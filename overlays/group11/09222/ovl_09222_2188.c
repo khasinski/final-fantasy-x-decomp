@@ -27,25 +27,25 @@ typedef struct {
     u8 f824[4];             /* 0x824 */
 } SeedCannonShot;
 
-extern struct Oef2Hdr *D_01B00410;
-extern u8 D_01B00428;
-extern EgoVec D_01B00540;
-extern EgoStdMat D_01B005D0;
-extern EgoTaskTag D_01B007E0;
-extern EgoNode D_01B007F8;
-extern EgoNode D_01B00818;
-extern EgoIVec D_01B00880;
-extern float D_01B009B0[4][4];
-extern EgoFloat4 D_01B00A80;
-extern EgoStdMat D_01B00B20;
-extern EgoSe D_01B00DE0[2];
-extern struct HeapMgr D_01B0F6D0;
-extern EgoPartRes *D_01B0F6FC;
+extern struct Oef2Hdr *g_effect_oef2;
+extern u8 g_target_ids;
+extern EgoVec g_root_pos;
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoIVec g_caster_ang;
+extern float g_caster_world_mtx[4][4];
+extern EgoFloat4 g_target_pos_vec;
+extern EgoStdMat g_target_mat;
+extern EgoSe g_shot_ses[2];
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern float Ch_GetJimen(void *);
 extern void seed_cannon_shot_task(EgoTaskCall *);
-extern void func_01B082E0(void *);
-extern void func_01B09C10(void *);
+extern void EgoTrwGdHit_init(void *);
+extern void EgoAddIVec_init(void *);
 extern void func_01B0C360(void *);
 
 static __inline__ void init_spin(EgoIVec *obj, EgoIVec *target)
@@ -53,7 +53,7 @@ static __inline__ void init_spin(EgoIVec *obj, EgoIVec *target)
     struct { EgoIVec *obj; EgoIVec *target; } m;
     m.obj = obj;
     m.target = target;
-    func_01B09C10(&m);
+    EgoAddIVec_init(&m);
 }
 
 static __inline__ void init_traj(
@@ -78,7 +78,7 @@ static __inline__ void init_traj(
     m.w5 = w5;
     m.f6 = f6;
     m.out = out;
-    func_01B082E0(&m);
+    EgoTrwGdHit_init(&m);
 }
 
 static __inline__ void init_mdl(void *obj, EgoNode *parent, EgoStdMat *mat, void *res)
@@ -97,32 +97,32 @@ void seed_cannon_shot_start(SeedCannonShot *s1)
     float fval;
     void *res;
 
-    ego_vec_init(&s1->pos100, &D_01B007F8);
+    ego_vec_init(&s1->pos100, &g_scene_root);
     v0[0] = 0.0f;
     v0[1] = -7.5f;
     v0[2] = -10.0f;
     v0[3] = 1.0f;
-    sceVu0ApplyMatrix(&s1->pos100.v, D_01B009B0, v0);
+    sceVu0ApplyMatrix(&s1->pos100.v, g_caster_world_mtx, v0);
 
-    ego_vec_init(&s1->scl130, &D_01B007F8);
+    ego_vec_init(&s1->scl130, &g_scene_root);
     s1->scl130.v.x = 1.0f;
     s1->scl130.v.y = 1.0f;
     s1->scl130.v.z = 1.0f;
     s1->scl130.v.w = 0.6f;
 
-    ego_std_mat_init(&s1->mat160, &D_01B007F8, &D_01B005D0, &s1->pos100, &D_01B00880, &s1->scl130);
-    ego_part_init(&s1->part000, &D_01B00818, &s1->mat160, D_01B0F6FC, &D_01B0F6D0, 1);
+    ego_std_mat_init(&s1->mat160, &g_scene_root, &g_root_mat, &s1->pos100, &g_caster_ang, &s1->scl130);
+    ego_part_init(&s1->part000, &g_effect_root, &s1->mat160, g_particle_cfg, &g_particle_heap_mgr, 1);
 
-    ego_vec_init(&s1->pos2F0, &D_01B007F8);
+    ego_vec_init(&s1->pos2F0, &g_scene_root);
     *(int128 *)&s1->pos2F0.v = *(int128 *)&s1->pos100.v;
 
-    ego_vec_init(&s1->scl320, &D_01B007F8);
+    ego_vec_init(&s1->scl320, &g_scene_root);
     s1->scl320.v.x = 1.0f;
     s1->scl320.v.y = 1.0f;
     s1->scl320.v.z = 1.0f;
     s1->scl320.v.w = 0.002f;
 
-    ego_ivec_init(&s1->rot350, &D_01B007F8);
+    ego_ivec_init(&s1->rot350, &g_scene_root);
     *(unsigned long *)&s1->rot350.v.x = 0;
     *(unsigned long *)&s1->rot350.v.z = 0;
 
@@ -131,27 +131,27 @@ void seed_cannon_shot_start(SeedCannonShot *s1)
     s1->spin380.v.y = 0x1000;
     *(unsigned long *)&s1->spin380.v.z = 0;
 
-    ego_std_mat_init(&s1->mat3B0, &D_01B007F8, &D_01B005D0, &s1->pos2F0, &s1->rot350, &s1->scl320);
+    ego_std_mat_init(&s1->mat3B0, &g_scene_root, &g_root_mat, &s1->pos2F0, &s1->rot350, &s1->scl320);
 
-    sceVu0CopyVector(&s1->dst550, &D_01B00A80);
-    fval = Ch_GetJimen(MsGetChrHandle(D_01B00428));
+    sceVu0CopyVector(&s1->dst550, &g_target_pos_vec);
+    fval = Ch_GetJimen(MsGetChrHandle(g_target_ids));
     init_traj(s1->traj500, &s1->pos2F0, &s1->dst550, fval, 0.63f, 0, 3.0f, s1->f824);
 
     s1->f530 = 0.5f;
     s1->f534 = 0.5f;
-    res = op_oef2_a_get(D_01B00410, 4, 0);
-    init_mdl(s1->mdl2C8, &D_01B00818, &s1->mat3B0, res);
+    res = op_oef2_a_get(g_effect_oef2, 4, 0);
+    init_mdl(s1->mdl2C8, &g_effect_root, &s1->mat3B0, res);
 
     ego_task_init(&s1->task2B0, seed_cannon_shot_task, s1);
-    ego_task_push_back(&D_01B007E0, &s1->task2B0);
+    ego_task_push_back(&g_task_tag, &s1->task2B0);
 
     s1->state560 = 0;
 
-    ego_se_init(&D_01B00DE0[1], &D_01B007F8, &D_01B00B20, &D_01B00540, D_01B00410, 0);
-    ego_se_start(&D_01B00DE0[1], 0);
+    ego_se_init(&g_shot_ses[1], &g_scene_root, &g_target_mat, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_shot_ses[1], 0);
 
-    ego_se_init(&D_01B00DE0[0], &D_01B007F8, &s1->mat160, &D_01B00540, D_01B00410, 2);
-    ego_se_start(&D_01B00DE0[0], 0);
+    ego_se_init(&g_shot_ses[0], &g_scene_root, &s1->mat160, &g_root_pos, g_effect_oef2, 2);
+    ego_se_start(&g_shot_ses[0], 0);
 
     s1->timer820 = 0;
 }

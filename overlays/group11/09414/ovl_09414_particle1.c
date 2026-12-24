@@ -1,14 +1,14 @@
 #include "particle_runtime.h"
-extern HeapMgr D_01B00478;
-extern int D_01B00458;
-int func_01B01EB0(char *,...);
-extern char D_01B02B20[];
-extern Slot80 D_01B004B0;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+int effect_debug_log(char *,...);
+extern char g_msg_smoke_close[];
+extern Slot80 g_smoke_part;
 
 int sahagin_eaten_smoke_close(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00478;
-    _pppAllFreePObject(&D_01B004B0);
-    func_01B01EB0(D_01B02B20,D_01B00458);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_smoke_part);
+    effect_debug_log(g_msg_smoke_close,g_effect_frame);
     return 1;
 }

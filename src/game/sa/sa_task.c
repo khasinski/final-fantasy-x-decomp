@@ -8,13 +8,13 @@
 #include "ffx/movie_work.h"
 
 #if defined(_R5900) || defined(__R5900__)
-INCLUDE_HASM("game/sa/sa_task", func_00171530);
+INCLUDE_HASM("game/sa/sa_task", SaCallOnStack);
 
 INCLUDE_HASM("game/sa/sa_task", printf_hook_set);
 
 
-void func_001715C0(char *message);
-INCLUDE_HASM("game/sa/sa_task", func_001715C0);
+void printf_unhooked(char *message);
+INCLUDE_HASM("game/sa/sa_task", printf_unhooked);
 
 
 /* Compact four 32-bit movie pixels to twelve RGB bytes in place. */
@@ -24,21 +24,21 @@ INCLUDE_HASM("game/sa/sa_task", SaPackRgba32ToRgb24);
 
 /* Calls fn(arg) with the stack pointer at the end of the given memory. A port gives its tasks stacks that are large enough
  * and needs no other stack here. */
-void func_00171530(void *stack, int size, void (*fn)(), void *arg)
+void SaCallOnStack(void *stack, int size, void (*fn)(), void *arg)
 {
     fn(arg);
 }
 
 void (*g_SaPrintfHook)(void);
 
-/* The original writes a jump to fn over the first two instructions of printf, and moves these to func_001715C0 */
+/* The original writes a jump to fn over the first two instructions of printf, and moves these to printf_unhooked */
 void printf_hook_set(void (*fn)(void))
 {
     g_SaPrintfHook = fn;
 }
 
 /* The printf from before the hook */
-void func_001715C0(char *message)
+void printf_unhooked(char *message)
 {
     saHostPrint(message);
 }

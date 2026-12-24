@@ -496,8 +496,8 @@ BattleCtbEntry *MsGetRomCTBbase(int a) {
 }
 
 BattleUpgrade *MsGetRomSummonGrow(s32 *out) {
-    int v = MsGetExcelDataNum(D_003172F0.summonGrowTable, 0);
-    BattleUpgrade *r = MsGetExcelData(0, D_003172F0.summonGrowTable, 0);
+    int v = MsGetExcelDataNum(btl.summonGrowTable, 0);
+    BattleUpgrade *r = MsGetExcelData(0, btl.summonGrowTable, 0);
     if (out != 0) {
         *out = v;
     }
@@ -505,8 +505,8 @@ BattleUpgrade *MsGetRomSummonGrow(s32 *out) {
 }
 
 BattleUpgrade *MsGetRomKaizou(s32 *out) {
-    int v = MsGetExcelDataNum(D_003172F0.kaizouTable, 0);
-    BattleUpgrade *r = MsGetExcelData(0, D_003172F0.kaizouTable, 0);
+    int v = MsGetExcelDataNum(btl.kaizouTable, 0);
+    BattleUpgrade *r = MsGetExcelData(0, btl.kaizouTable, 0);
     if (out != 0) {
         *out = v;
     }

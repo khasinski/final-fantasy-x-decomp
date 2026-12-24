@@ -2,11 +2,11 @@
 #define OVL_09436_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09436. */
-extern unsigned char D_01B09290[];
-extern void *D_01B092D4;
-extern unsigned char *D_01B09358;
-extern unsigned char D_01B10360[];
-extern unsigned char D_01BD9FC0[];
+extern unsigned char g_particle_mgr[];
+extern void *g_ppp_packet_buf;
+extern unsigned char *g_scene_work;
+extern unsigned char g_effect_oef2_data[];
+extern unsigned char g_work_mem[];
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_width(int);
 extern void effect_sound_seq_init(void *, void *, void *);

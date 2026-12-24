@@ -19,7 +19,7 @@ void EgoCirLine_eval_point(OrbitCommand *command)
     ORBIT_POINT(command->point, basis->origin, basis->axisX, basis->axisY, weights);
 }
 
-extern EgoClass D_01B04FE8; /* EgoCirLine */
+extern EgoClass g_ego_cir_line_class; /* EgoCirLine */
 
 void EgoCirLine_init(OrbitInitCommand *command)
 {
@@ -27,7 +27,7 @@ void EgoCirLine_init(OrbitInitCommand *command)
     OrbitNode *node = command->node;
     EgoNode *parent = command->parent;
 
-    node->node.klass = &D_01B04FE8;
+    node->node.klass = &g_ego_cir_line_class;
     node->node.mark = 0xFF;
     node->node.last = &node->node;
     node->node.first = &node->node;

@@ -26,22 +26,22 @@ typedef struct {
     u8 pad298[0x8];
 } Work2A0_09329_0970;
 
-extern u8 D_01BA4000[];
-extern u8 *D_01B07398;
-extern u8 *D_01B0739C;
-extern u8 *D_01B07350;
-extern u8 D_01B0C690[];
-extern P8PppMgr D_01B07358;
-extern u8 D_01B00040[];
-extern P8PObj D_01B06E50[];
-extern float D_01B004C8[];
-extern u8 D_01B004E0[];
-extern Work2A0_09329_0970 D_01B06540[];
-extern P8Motion D_01B07330;
-extern const P8MotCmd D_01B004F8[];
+extern u8 g_work_mem[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern P8PppMgr g_particle_mgr;
+extern u8 g_particle_prop_ops[];
+extern P8PObj g_launch_particles[];
+extern float g_launch_y_offsets[];
+extern u8 g_caster_sound_cmds[];
+extern Work2A0_09329_0970 g_projectiles[];
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern u8 D_01B071E0[];
+extern u8 g_bounce_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern float effect_target_get_yaw(s32);
@@ -62,7 +62,7 @@ s32 doze_ball_scene_init(void)
     Vec4 v00;
     Vec4 v10;
     Vec4 v20;
-    u8 *mem = D_01BA4000;
+    u8 *mem = g_work_mem;
     u8 *res;
     float f20;
     P8PObj *s4;
@@ -71,13 +71,13 @@ s32 doze_ball_scene_init(void)
     P8Task *n;
     P8PppMgr *ctx;
 
-    D_01B0739C = mem + 0x40000;
-    D_01B07350 = mem + 0x140000;
-    res = D_01B0C690;
-    D_01B07398 = mem;
-    ctx = &D_01B07358;
+    g_ppp_packet_buf = mem + 0x40000;
+    g_shape_packet_buf = mem + 0x140000;
+    res = g_effect_oef2_data;
+    g_particle_heap_buf = mem;
+    ctx = &g_particle_mgr;
     ctx->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(ctx, D_01B00040, D_01B07398, 0x40000);
+    particle_mgr_init(ctx, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     f20 = effect_target_get_yaw(-1);
     v10.x = 0.0f;
@@ -92,20 +92,20 @@ s32 doze_ball_scene_init(void)
     v00.y -= 40.0f;
     vec3_add_rotated_offset(&v10, &v00, &v20);
 
-    s4 = D_01B06E50;
+    s4 = g_launch_particles;
     particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
     MMI_COPY_VEC_A3(&s4->trans, &v00);
     {
         s32 r = rand() % 5;
         s4->rot.v.y = f20;
-        s4->trans.v.y += D_01B004C8[r];
+        s4->trans.v.y += g_launch_y_offsets[r];
     }
     mem += 0x160000;
-    effect_sound_seq_init(mem, res, D_01B004E0);
+    effect_sound_seq_init(mem, res, g_caster_sound_cmds);
     s4->attachment = mem;
 
     {
-        Work2A0_09329_0970 *s1 = D_01B06540;
+        Work2A0_09329_0970 *s1 = g_projectiles;
         MMI_COPY_VEC_A3(&s1->pos, &s4->trans);
         effect_target_get_pos(0, &s1->pos260, 1);
         s4++;
@@ -120,7 +120,7 @@ s32 doze_ball_scene_init(void)
             particle_mgr_start(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
             MMI_COPY_VEC_A3(&s4->trans, &v00);
             s4->rot.v.y = f20;
-            s4->trans.v.y += D_01B004C8[rand() % 5];
+            s4->trans.v.y += g_launch_y_offsets[rand() % 5];
             {
                 void *p = &s1->pos;
                 MMI_COPY_VEC_A3(p, &s4->trans);
@@ -142,11 +142,11 @@ s32 doze_ball_scene_init(void)
         }
     }
 
-    effect_motion_seq_init(-1, &D_01B07330, D_01B004F8);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
-    bounce_particle_pool_init(D_01B071E0, 3);
+    bounce_particle_pool_init(g_bounce_particles, 3);
     n = effect_task_alloc(effect_script_particles_poll);
     n->group = 2;
     effect_task_enqueue(n);

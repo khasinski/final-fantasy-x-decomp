@@ -232,17 +232,17 @@ void SqsReportStandby(void)
 
 int SqsIopSoundSystemStatus(void)
 {
-    return D_0069BF80[0];
+    return g_SqsIopStatus[0];
 }
 
 int SqsIopSoundErrorStatus(void)
 {
-    return D_0069BF80[1];
+    return g_SqsIopStatus[1];
 }
 
 int SqsReportIopSoundStatus(int i)
 {
-    return D_0069BF80[i];
+    return g_SqsIopStatus[i];
 }
 
 int SqsGetBattleWaveSendFlags(void)
@@ -859,7 +859,7 @@ int SqsStraightStreamingNextHalf(void)
 {
     int b;
 
-    g_SqsStraightPlaybackIndex = D_0069BF80[4];
+    g_SqsStraightPlaybackIndex = g_SqsIopStatus[4];
     if (g_SqsDebugFlags & 2) {
         printf(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
     }
@@ -870,7 +870,7 @@ int SqsStraightStreamingNextHalf(void)
             g_SqsStraightHalfReadyMask |= 1 << b;
         }
     }
-    return D_0069BF80[4];
+    return g_SqsIopStatus[4];
 }
 
 int SqsStraightStreamingDigitalModeSet(int a)
@@ -1365,7 +1365,7 @@ int SqsInitIop(int a)
     g_SqsIopInitArg = a;
     g_SqsRpcSendBuf[0] = a;
     g_SqsStandbyEndFunc = 0;
-    g_SqsRpcSendBuf[1] = (u32)(uptr)D_0069BF80;
+    g_SqsRpcSendBuf[1] = (u32)(uptr)g_SqsIopStatus;
     Sqs_CallRpc(1, 1);
     g_SqsIopMusicBufAddr = g_SqsRpcRecvBuf[0];
     g_SqsIopWaveInfoBuf = g_SqsRpcRecvBuf[1];
@@ -1374,7 +1374,7 @@ int SqsInitIop(int a)
     g_SqsIopShoutBufAddr = g_SqsRpcRecvBuf[4];
     g_SqsStraightStreamAreaSize = 0xC800;
     g_SqsDebugFlags = 1;
-    p = &D_0069BF80[15];
+    p = &g_SqsIopStatus[15];
     for (i = 16; i != 0; i--) {
         *p-- = 0;
     }

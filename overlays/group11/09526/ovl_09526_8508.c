@@ -24,11 +24,11 @@ struct Msg8508 {
 };
 
 void sceVu0ApplyMatrix(void *dst, void *m, void *v);
-void func_01B087D0(Msg8508 *m);
+void EgoVec_visit(Msg8508 *m);
 
 void EgoRtPos2_visit(register Msg8508 *m)
 {
-    func_01B087D0(m);
+    EgoVec_visit(m);
     if (!(m->f4 & 1)) {
         return;
     }

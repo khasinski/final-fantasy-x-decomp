@@ -4,9 +4,9 @@ typedef MeshEffect09206 MeshSceneWork;
 #include "mesh_blend.inc.c"
 
 #include "ovl_resident.h"
-extern MeshEffect09206 *D_01B0C888;
-extern void *D_01B0C890;
-extern void *D_01B0C894;
+extern MeshEffect09206 *g_scene_work;
+extern void *g_shiva_mdc;
+extern void *g_prop_mdc;
 
 void effect_camera_get_slot(s32);
 void mtx_rot_zxy(void *, void *);
@@ -33,7 +33,7 @@ void shiva_summon_blend_draw_task(P8Task *task) {
     float m_90[4][4] __attribute__((aligned(16)));
     float m_D0[4][4] __attribute__((aligned(16)));
     float m_110[4][4] __attribute__((aligned(16)));
-    MeshEffect09206 *work = D_01B0C888;
+    MeshEffect09206 *work = g_scene_work;
     s32 finalWeight;
     s32 overlayWeight;
     void *s7;
@@ -58,7 +58,7 @@ void shiva_summon_blend_draw_task(P8Task *task) {
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
     mtx_rot_zxy(m_90, work->poses[1].rotation.f);
-    mesh_draw_two_pass(s7, D_01B0C890, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
+    mesh_draw_two_pass(s7, g_shiva_mdc, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
 
     s7 = effect_target_get_handle(1);
     Ch_TextureSetImageBase(s7, -1, 15360);
@@ -67,7 +67,7 @@ void shiva_summon_blend_draw_task(P8Task *task) {
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
     mtx_rot_zxy(m_90, work->poses[2].rotation.f);
-    mesh_draw_two_pass(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
-    mesh_draw_two_pass(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
+    mesh_draw_two_pass(s7, g_prop_mdc, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
+    mesh_draw_two_pass(s7, g_prop_mdc, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
     effect_gs_restore_test_zbuf();
 }

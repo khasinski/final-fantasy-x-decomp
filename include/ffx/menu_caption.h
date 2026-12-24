@@ -261,7 +261,7 @@ typedef struct R4Rgb3 {
 } R4Rgb3; /* DEBT(NAME) */
 extern R4Rgb3 D_00571140;
 
-#define R4PT(i) (D_0068F0A8[i])
+#define R4PT(i) (g_TOMessageWindows[i])
 void TOFuncPadMessageSelect(int id);
 
 extern BattleMenuWindow g_TOBtlMenuWindowStack[8];

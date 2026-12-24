@@ -1,11 +1,11 @@
 #include "effect_camera.h"
 #include "vu0.h"
 
-EffectTrack *func_01B0A0D0(EffectCamera *a0, s32 a1);
+EffectTrack *effect_camera_get_track(EffectCamera *a0, s32 a1);
 
 void effect_camera_track_set_lerp(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {
-    EffectTrack *p = func_01B0A0D0(a0, a1);
+    EffectTrack *p = effect_camera_get_track(a0, a1);
 
     MMI_COPY_VEC_A3(&p->from, a2);
     MMI_COPY_VEC_A3(&p->to, a3);
@@ -18,7 +18,7 @@ void effect_camera_track_set_lerp(EffectCamera *a0, s32 a1, void *a2, void *a3, 
 
 void effect_camera_track_set_vel(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {
-    EffectTrack *p = func_01B0A0D0(a0, a1);
+    EffectTrack *p = effect_camera_get_track(a0, a1);
     float z;
 
     MMI_COPY_VEC_A3(&p->from, a2);

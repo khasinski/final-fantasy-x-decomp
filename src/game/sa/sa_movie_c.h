@@ -121,7 +121,7 @@ void SaMovFillBlackMacroblock(void *buffer)
 }
 
 /* Clears a macroblock */
-void func_00170E14(void *buffer)
+void SaMovClearMacroblock(void *buffer)
 {
     __builtin_memset(buffer, 0, sizeof(SaMacroblock));
 }

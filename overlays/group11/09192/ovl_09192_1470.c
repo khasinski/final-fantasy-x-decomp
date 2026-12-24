@@ -7,7 +7,7 @@ typedef struct {
 } Struct4990;
 
 extern int g_OpuKind1EffectKey;
-extern int D_0054D5EC;
+extern int g_OpusOverlayPool;
 extern Struct4990 g_OpRuntimeState;
 
 extern int MsGetEff2Chr(int);
@@ -23,7 +23,7 @@ void opus_ovl_shutdown_restore_chr_dir(void)
 
     chr = MsGetEff2Chr(g_OpuKind1EffectKey);
     MsSetChrDirF(chr, MsGetChrBtlDir(chr));
-    D_0054D5EC = 0;
+    g_OpusOverlayPool = 0;
     p = &g_OpRuntimeState;
     p->b11 = 0;
     if (p->b10 != 0) {

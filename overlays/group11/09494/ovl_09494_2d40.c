@@ -18,8 +18,8 @@ typedef struct {
     int w1F24;
 } Work2D40_09494_2d40;
 
-extern Work2D40_09494_2d40 *D_01B0A310;
-extern u8 D_01B0A228[];
+extern Work2D40_09494_2d40 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
@@ -34,14 +34,14 @@ static inline void copy_vec(float *dst, float *src)
 
 void blitz_ace_ball_shot_sparks_emit(void)
 {
-    Work2D40_09494_2d40 *s0 = D_01B0A310;
+    Work2D40_09494_2d40 *s0 = g_scene_work;
     int i;
 
     if (--s0->w1F24 == 0) {
         Ctx2D40_09494_2d40 *s1 = particle_obj_pool_alloc();
         if (s1 != 0) {
             float s = (op_random(0.2f) + 1.0f) * 0.02f;
-            particle_mgr_start(D_01B0A228, s1, s, 11, 0, 0, 0);
+            particle_mgr_start(g_particle_mgr, s1, s, 11, 0, 0, 0);
             copy_vec(s1->pos, s0->vec1C00);
             s1->rot[0] = s0->vec1C50[0];
             s1->rot[1] = s0->vec1C50[1];
@@ -55,7 +55,7 @@ void blitz_ace_ball_shot_sparks_emit(void)
         if (p == 0) {
             return;
         }
-        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0A228, 7));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 7));
         copy_vec(p->pos, s0->vec1C00);
         p->pos[0] += op_random(4.0f);
         p->pos[1] += op_random(4.0f);

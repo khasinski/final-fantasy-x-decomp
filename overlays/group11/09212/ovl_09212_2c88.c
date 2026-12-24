@@ -3,8 +3,8 @@
 #include "effect_script.h"
 #include "model_trail.h"
 
-extern u8 *D_01B0A8E8;
-extern u8 D_01B0A7A0[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 int particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
@@ -12,9 +12,9 @@ void effect_target_set_transparent(int a0, int a1, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 #define SHARED_FN bahamut_summon_fade_ascent_emitters_step
-#define SHARED_S1 D_01B0A8E8
+#define SHARED_S1 g_scene_work
 #define SHARED_S2 particle_mgr_free
-#define SHARED_S3 D_01B0A7A0
+#define SHARED_S3 g_particle_mgr
 #include "shared/func_01B02C88_09212.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -23,12 +23,12 @@ void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 void bahamut_summon_start_descent(void)
 {
-    u8 *s1 = D_01B0A8E8;
+    u8 *s1 = g_scene_work;
     FadeScene *scene = (FadeScene *)s1;
     u8 *s0 = s1 + 0x130;
     float ang;
 
-    particle_mgr_start(D_01B0A7A0, s0, 1, 0, 0, 0, 0.25f);
+    particle_mgr_start(g_particle_mgr, s0, 1, 0, 0, 0, 0.25f);
     {
         u8 *dst = s1 + 0x200;
         u8 *src = s1 + 0xAC0;
@@ -61,7 +61,7 @@ void bahamut_summon_fade_in_opaque(void)
 
 void bahamut_summon_descent_spin_step(void)
 {
-    u8 *s0 = D_01B0A8E8;
+    u8 *s0 = g_scene_work;
     float *p;
     float vel;
     float ang;

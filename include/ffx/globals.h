@@ -23,7 +23,7 @@ extern s8 g_ChrDrawFourceSpec;
 extern s8 g_ChrDrawDisableSpec;
 extern s32 g_ChrPacketLocalLightMatrix;
 extern s32 g_ChrEffectTexLinear;
-extern s8 D_00303860;
+extern s8 g_ChrSkipNextSetPos3;
 extern s32 g_ChrDefaultMoves[];
 extern s32 g_ChrMotionHalf;
 extern s32 D_003038E0;
@@ -34,8 +34,8 @@ extern s32 g_SgAccCurrentRequest;
 extern s8 g_SgClearIgnoreCount;
 extern s8 g_SgClearIgnoreZFlag;
 extern float g_SgCameraRef[];
-extern sptr D_00307F08; /* address of the user name */
-extern s32 D_00307F38;
+extern sptr g_SgUserName; /* address of the user name */
+extern s32 g_SgFrameStepFixed;
 extern float g_SgFrameStepScale;
 extern s32 g_SgScreenWidth;
 extern s32 g_SgScreenHeight;
@@ -43,7 +43,7 @@ extern s32 g_SgMemErrorIgnore;
 extern s32 g_SgPcReadErrIgnore;
 extern s8 g_SgCaptureMode;
 extern s8 g_SgCaptureFilter;
-extern s32 D_00307FE0;
+extern s32 g_SgCaptureFramesLeft;
 extern float g_SgIdMaxStepHeight;
 extern s32 g_SgMapDirSelect;
 extern u8 g_TkFirstCallFlag;
@@ -56,14 +56,14 @@ extern int g_RcefMainColorActive;
 extern int g_RcefMainShakeActive;
 extern int g_RcefMainBlurActive;
 extern u8 g_ScreenMatrix[];
-extern u8 D_003142A0[]; /* camera matrix: MsCameraMatrix writes it, MsCopyCameraMatrix copies it */
+extern u8 ms_camera_matrix[]; /* camera matrix: MsCameraMatrix writes it, MsCopyCameraMatrix copies it */
 extern MsScreen ms_screen[3];
 extern MsCameraState g_MsCameras[];
 extern MsCameraState *ms_camera_now;
 extern s32 ms_effect_camera_flag;
 extern s32 g_MsRndSeed; /* seed of the LCG in c_1ABFD8.c (x * 0x5D588B65 + 0x3C35) */
 extern s8 g_MsMenuTextPreloadIds[];
-extern GameState D_003172F0;
+extern GameState btl;
 extern s8 g_BtlStatus;
 extern s8 g_BtlEncountRequest;
 extern u8 g_BtlCameraState;
@@ -87,8 +87,8 @@ extern u8 *g_MsBtlEncounterFile; /* GameState.encounterData */
 extern u8 g_BtlStartedByScript;
 extern u8 g_BtlEncountOn;
 extern BattleCommandQueue g_BtlCommandCue;
-extern u8 D_0031880D;
-extern BattleCommand g_BtlMimic; /* D_003172F0.mimicCommand */
+extern u8 g_BtlRandPosFlag;
+extern BattleCommand g_BtlMimic; /* btl.mimicCommand */
 extern s32 g_BtlGilAmount;
 extern u8 g_BtlReadCueCount;
 extern u8 g_BtlMainPhaseStarted;
@@ -147,7 +147,7 @@ extern PartySlot g_SavePartySlots[];
 extern SaveCharacterName g_SaveChrNames[];
 extern BattleDamagePercent g_MsDamagePercentMods[31];
 extern BattleStatusEffect g_StatusTable[12 + 1]; /* includes terminator */
-extern BattleEffectTables D_0031FA50;
+extern BattleEffectTables g_BtlEffectTables;
 extern BattleStatusEffect g_StatusTable2[16 + 1]; /* includes terminator */
 extern BattleRewards btlgetdata;
 extern BattleRewards btlgetdata_mes;
@@ -181,22 +181,22 @@ extern struct YanagiGridWork *g_pppDrawMdlInfActive;
 extern u32 g_KeRandSeed;
 extern u8 g_KeLnsLpTPhaseCounter;
 extern OpCharacterStatus owu_chr_status[OP_CHARACTER_COUNT];
-extern ScriptThread *D_0054D5E0; /* active script thread during command execution */
+extern ScriptThread *g_OpActiveThread; /* active script thread during command execution */
 extern OpEffectStatus owu_eff_status[OP_EFFECT_STATUS_COUNT];
 extern Chr *owu_chr_hd[OP_CHARACTER_COUNT];
 extern u8 owu_chr_drawoff_back[OP_CHARACTER_COUNT];
 extern u8 owu_chr_drawoff[OP_CHARACTER_COUNT];
 extern u8 g_SndDefaultCommonWaveList[];
 extern int g_TkIopModLoadedMask;
-extern int D_005661EC;
+extern int g_TkHddEnable;
 extern s8 ffx_debugmode;
 extern GsGParam g_SceGsGParam;
 /* DEBT(FAKE): the original codegen keeps the access out of the jr delay slot, which only a volatile
  * access gives (decomp-permuter, ~700k iterations without type mutations: no plain form matches).
  * No interrupt user known for these sound-module bytes. */
 extern volatile u8 g_TkLang;
-extern volatile u8 D_00567EB1;
-extern u8 D_00567EB2;
+extern volatile u8 g_FFXVideoMode;
+extern u8 g_TkTGSFlag;
 extern volatile u8 g_FFXAsiaMode;
 extern struct _reent *_impure_ptr;
 #define stderr (_impure_ptr->_stderr)
@@ -225,7 +225,7 @@ extern Chr *g_ChrCalcNormCursor;
 extern s8 g_ChrEnableTexture;
 extern s8 g_ChrDrawIcon;
 extern s8 g_ChrDrawIcon2;
-extern s8 D_0057EAE8;
+extern s8 g_ChrTextureAnimOn;
 extern s8 g_ChrTexFixedUploaded;
 extern u8 g_ChrShadowMode;
 extern u8 g_ChrShadowSemi;
@@ -342,8 +342,8 @@ extern struct GuideSrc *g_SgIdMapPtr;
 extern s8 g_SgIdEffectTableIndex;
 extern s8 g_SgIdShadeFlag;
 extern s8 g_SgMapEnableShade;
-extern s32 D_00580E40;
-extern s32 D_00580E48;
+extern s32 g_TkCtrlStepDone;
+extern s32 g_TkEventJumpDelay;
 extern s32 g_TkStartMapId;
 extern s32 g_TkStartMapEventIndex;
 extern s32 g_TkLocalStartMapId;
@@ -351,10 +351,10 @@ extern s32 g_TkLocalStartMapEventIndex;
 extern s32 g_TkEncountCounterEventStart;
 extern u8 g_TkDebugMenuStatus;
 extern u8 g_TkOutputEncount;
-extern u8 D_00580E66;
+extern u8 g_TkVU1ChainRequest;
 extern u8 g_TkHddErrReported;
 extern u8 g_TkSavedLang;
-extern s32 D_00580E6C;
+extern s32 g_TkCycleCounter;
 extern SqsMusicHeader g_TkSqsMusicHeader;
 extern u8 g_TkFFXConfig[];
 extern AtelRumbleBank g_TkCommonVibrate;
@@ -372,11 +372,11 @@ extern u8 *g_MsBtlChrMemBase; /* 31 BtlChr records (0xC50 each), allocated by Ms
 extern BtlChr *g_MsBtlMonTable;
 extern u8 *g_MsBtlChrWeaponMem; /* 0x50-byte weapon records (MsGetWeapon) */
 extern BtlItemSlot *g_BtlItemMem;
-extern s32 D_006625E8;
+extern s32 g_BtlOrderCount;
 extern u8 g_BtlOrders[];
 extern s32 g_BtlDebugCameraSleep;
 extern BattleEffectOverlay *g_MsEventEffectOverlay;
-extern s8 D_00662618;
+extern s8 g_MsEventEffectState;
 extern BattleEffectScript *g_MsDebugEffectScript;
 extern s32 g_MsEventEffectId;
 extern struct Oef2Hdr *g_MsEtEffectBuf;
@@ -391,7 +391,7 @@ extern int g_TkMenuHelpParamLow;
 extern int g_SqsStraightStreamSendFlags;
 extern int g_SqsBattleWaveSendFlags;
 extern int g_SqsBattleWaveSendBlockedFlags;
-extern int D_0069BF80[]; /* status words that the sound IOP module writes (address sent in SqsInitIop); [4] is the straight playback index */
+extern int g_SqsIopStatus[]; /* status words that the sound IOP module writes (address sent in SqsInitIop); [4] is the straight playback index */
 extern int g_SqsStraightIopPlaybackIndex;
 extern int g_SqsShoutPlayState;
 extern int g_SqsVoicePlayFlag;
@@ -424,11 +424,11 @@ extern HeapMgr g_pppFpHeapMgr;
 extern HeapMgr g_OpPartHeapMgr;
 extern FpPdtTbl *g_pppFpPdt;
 extern ParticleAttachment g_pppFpAttachments[];
-extern Oef2SoundQueue D_006EA790;
+extern Oef2SoundQueue g_OpOef2SoundQueue;
 extern s8 g_OpTimedActiveIds[]; /* per bank: ordered list of active record ids, -1 = end */
 extern OpTimedCallback g_OpTimedCallbacks[OP_TIMED_CAPACITY]; /* records, bank * 0x20 + id */
 extern HandlePool g_OpusHandlePool;
-extern SysFlags D_00703FF0;
+extern SysFlags g_OpSysFlags;
 extern u8 g_OpTexVdispLoadTrigger;
 extern u8 g_OpWotTrigger;
 extern s8 g_OpDebugMode;
@@ -466,7 +466,7 @@ extern s32 g_SndShoutStreamBusy;
 extern s32 g_SndVagStreamBusy;
 extern s32 g_SndStandbyVoiceFlag;
 extern s32 g_SndDataSendingFlag;
-extern u32 D_0078BA1C;
+extern u32 g_SndStandbyBusy;
 extern s32 g_SndStreamDVDSectorCount;
 extern SndFootStatus g_SndFoot3dMask;
 extern SndFootStatus g_SndFootMask;
@@ -498,14 +498,14 @@ extern int g_TkMcPortSel;
 extern int g_TkMcExecPort;
 extern int g_TkMcDebugLock;
 extern int g_TkMcLoadFilePos[];
-extern SysVt D_0078E498;
+extern SysVt g_CdSys;
 extern CdReadRequest g_CdChannels[64];
 extern CdDecodeWork g_CdDecodeWork;
 extern int g_CdModuleFileBase;
 extern s16 *g_CdModuleFileTable;
 extern fp_number_type g_FpTheNanDf; /* libgcc fp-bit.c __thenan_df (all-zero CLASS_SNAN), returned by nan() for inf-inf, 0*inf, 0/0, inf/inf */
 extern fp_number_sf g_FpTheNanSf; /* libgcc fp-bit.c __thenan_sf, the single-precision counterpart */
-extern HwRegs2008250 D_2008250;
+extern HwRegs2008250 g_OpDebugControls;
 
 /* DMA from scratchpad channel control register; hardware clears STR (bit 8). */
 #define DMA_FROM_SPR_CHCR (*(volatile u32 *)0x1000D000) /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
@@ -520,7 +520,7 @@ extern u8 g_SgPadRightStickY;
 extern char g_SgStringWorkBuf[];
 extern char g_AtelCardPathBuf[];
 extern s32 g_HddSystemCnfSize;
-extern u8 D_00323910[];
+extern u8 g_TONameSeparatorMacro[];
 extern s16 g_TkMenuMainBaseX;
 extern s16 g_TkMenuMainBaseY;
 extern s16 g_TkMenuMainRowStep;

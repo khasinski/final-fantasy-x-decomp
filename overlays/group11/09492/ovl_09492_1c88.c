@@ -32,7 +32,7 @@ int slice_dice_near_dest_3d(TargetMotion_09492 *motion)
 
 void slice_dice_combo_init(void)
 {
-    TargetScene *scene = D_01B09098;
+    TargetScene *scene = g_scene;
     TargetMotion_09492 *motion = &scene->motion;
 
     motion->count = effect_targets_pick_weighted_hits(motion->targets);
@@ -50,7 +50,7 @@ void slice_dice_combo_init(void)
 
 void slice_dice_set_pos_clamped(float *pos)
 {
-    TargetScene *scene = D_01B09098;
+    TargetScene *scene = g_scene;
 
     if (scene->motion.limitRadius == 1) {
         float center[4];
@@ -90,7 +90,7 @@ void slice_dice_uw_emit_bubbles(void)
     ShapeAnimation *tex;
     int i;
 
-    tex = *particle_mgr_get_shape_anim(&D_01B08FD0, 3);
+    tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 3);
     effect_target_get_pos(-1, pos, 0);
     for (i = 0; i < 1; i++) {
         AnimatedParticleSlot *p = animated_particle_pool_alloc();

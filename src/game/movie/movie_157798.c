@@ -77,7 +77,7 @@ void MovieSysInit(void)
     D_0058FE68 = 0;
     D_0058FE6C = 0;
     g_MovieMode = 0;
-    D_0030D414 = 0;
+    g_MovieDebugUpdateMode = 0;
     g_MovieMemInUse = 0;
     if (FFXIsDebug()) {
         func_206DC28();
@@ -91,11 +91,11 @@ void func_00157938(void) {
 void func_00157940(void) {
 }
 
-void func_00157948(int a) {
+void MovieSetDebugUpdate(int a) {
     if (a != 0) {
-        D_0030D414 = 3;
+        g_MovieDebugUpdateMode = 3;
     } else {
-        D_0030D414 = 0;
+        g_MovieDebugUpdateMode = 0;
     }
 }
 
@@ -111,7 +111,7 @@ void MovieMainUpdate(void)
 
     g_MovieFrameOutFlag = 0;
     read_err_disp_check();
-    if (D_0030D414 == 3) {
+    if (g_MovieDebugUpdateMode == 3) {
         func_20700F8();
     }
     ChrMovie_MainIfActive();
@@ -126,7 +126,7 @@ void MovieMainUpdate(void)
                 return;
             }
             Sg_MFIFOSync();
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             if (FFXIsPC() == 1) {
                 func_20728C0();
             }
@@ -397,14 +397,14 @@ void MovieDrawMemFrame(void) {
 
     if (mode == 2 && g_MovieMemActive != 0) {
         if (g_MovieMemWork->frameReady != 0 && g_MovieMemWork->wF7148 != 0) {
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             ch = sceDmaGetChan(2);
             psm = (g_MovieMemWork->output16 == 0) ? 0 : mode;
             pkt = Sg_PacketGetPtr();
             MovieBuildFramePacket(pkt, g_MovieMemFrameTbp, g_MovieMemWork->wF714C, g_MovieMemWork->wF7150, g_MovieMemWork->width, g_MovieMemWork->height, psm);
             FlushCache(0);
             sceDmaSend(ch, pkt);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
         }
     }
     FileReadMain();
@@ -475,7 +475,7 @@ void MovieResetCameraMatrix(void)
     }
 }
 
-void func_00158758(int *p) {
+void MovieClearIntPair(int *p) {
     p[0] = 0;
     p[1] = 0;
 }
@@ -810,7 +810,7 @@ void MovieStartByName(char *a0, char *a1, int arg2)
     if (g_MovieWorkBase != 0) {
         movie_err(g_MovieAssertBuffOrgNull, g_MovieSrcFileName, 0x564);
     }
-    cd = &D_0078E498;
+    cd = &g_CdSys;
     if (cd->mode != 0) {
         movie_err(g_MovieAssertCdReadModePc, g_MovieSrcFileName, 0x565);
     }
@@ -995,7 +995,7 @@ void MovieStartById(int a0, int a1)
     cd->f10(v80);
     D_0058FE68 = 0;
     D_0058FE6C = 0;
-    if (cd->mode == 0 && D_005661F4 == 0) {
+    if (cd->mode == 0 && g_HddMode == 0) {
         u8 *str = (u8 *)cd->fileName.pc(v84);
         int i = 0;
         while (1) {

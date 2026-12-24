@@ -16,13 +16,13 @@ typedef struct {
     u8 b594[4];
 } Ovl09662Obj;
 
-extern int g_4f4;
-extern void fn_9878(void *);
-extern void fn_9780(void *);
-extern void fn_a9b0(void *);
-extern void fn_a908(void *);
-extern void fn_c300(void *);
-extern void fn_c1f8(void *);
+extern int g_caster_id;
+extern void EgoVec_detach_thunk(void *);
+extern void EgoVec_free(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoStdMat_free_thunk(void *);
+extern void EgoSe_detach_thunk(void *);
+extern void EgoSe_free_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 void ego_multi_hit_strike_damage_task_025s(void **arg)
@@ -34,7 +34,7 @@ void ego_multi_hit_strike_damage_task_025s(void **arg)
     switch (o->state) {
     case 0:
         if (o->f580 >= 0.25f) {
-            MsSetDamage(g_4f4, o->p590->id, 0x20);
+            MsSetDamage(g_caster_id, o->p590->id, 0x20);
             o->state++;
         }
         break;
@@ -46,21 +46,21 @@ void ego_multi_hit_strike_damage_task_025s(void **arg)
             u8 *p3 = o->b594;
 
             end[0] = p0;
-            fn_9878(&end[0]);
+            EgoVec_detach_thunk(&end[0]);
             end[1] = p0;
-            fn_9780(&end[1]);
+            EgoVec_free(&end[1]);
             end[2] = p1;
-            fn_9878(&end[2]);
+            EgoVec_detach_thunk(&end[2]);
             end[3] = p1;
-            fn_9780(&end[3]);
+            EgoVec_free(&end[3]);
             end[4] = p2;
-            fn_a9b0(&end[4]);
+            EgoStdMat_detach_thunk(&end[4]);
             end[5] = p2;
-            fn_a908(&end[5]);
+            EgoStdMat_free_thunk(&end[5]);
             end[6] = p3;
-            fn_c300(&end[6]);
+            EgoSe_detach_thunk(&end[6]);
             end[7] = p3;
-            fn_c1f8(&end[7]);
+            EgoSe_free_thunk(&end[7]);
             end[8] = arg[0];
             EgoListItm_unlink(&end[8]);
             o->state = 0xFF;

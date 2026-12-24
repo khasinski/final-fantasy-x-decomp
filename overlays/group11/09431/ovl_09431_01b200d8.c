@@ -3,10 +3,10 @@
 #include "sprite_animation.h"
 #include "ovl_resident.h"
 
-extern int D_01B00040;                  /* paused */
-extern void *D_01B00048;                /* end of the draw packets */
-extern EgoFloat4 D_01B00A30[4];
-extern EgoFloat4 D_01B00A70[4];
+extern int g_update_paused;                  /* paused */
+extern void *g_ego_packet_ptr;                /* end of the draw packets */
+extern EgoFloat4 g_ego_camera_mtx[4];
+extern EgoFloat4 g_ego_screen_mtx[4];
 
 extern void EgoLzrMv_visit(EgoIter *);
 extern void trail_draw_three_vertex_ribbon(EgoLzr *, int);
@@ -76,9 +76,9 @@ static __inline__ void draw_beam(EgoIter *visit)
         draw.color = 0x80808080;
         draw.packedParams = 0;
         draw.field18 = 0;
-        draw.packet = D_01B00048;
+        draw.packet = g_ego_packet_ptr;
 
-        step = D_01B00040 == 0;
+        step = g_update_paused == 0;
         cursor = beam->animation;
         count = beam->spriteCount < spans.count[0] ? beam->spriteCount : spans.count[0];
         for (i = 0; i < count; i++) {
@@ -106,9 +106,9 @@ static __inline__ void draw_beam(EgoIter *visit)
                 matrix[0].x = matrix[1].y = matrix[2].z = beam->offsets[i].w;
                 sceVu0AddVector(&position, &point, &beam->offsets[i]);
                 position.w = 1.0f;
-                sceVu0ApplyMatrix(&matrix[3], D_01B00A30, &position);
+                sceVu0ApplyMatrix(&matrix[3], g_ego_camera_mtx, &position);
                 matrix[3].z -= 10.0f;
-                sceVu0MulMatrix(screenMatrix, D_01B00A70, matrix);
+                sceVu0MulMatrix(screenMatrix, g_ego_screen_mtx, matrix);
                 draw.packet = op_shape_draw((u8 *)sprite + frame->offset, &draw);
                 cursor->timer += step << 9;
                 if (cursor->timer >= frame->duration) {
@@ -118,7 +118,7 @@ static __inline__ void draw_beam(EgoIter *visit)
             }
             cursor++;
         }
-        D_01B00048 = draw.packet;
+        g_ego_packet_ptr = draw.packet;
     }
 }
 

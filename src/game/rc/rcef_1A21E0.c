@@ -167,7 +167,7 @@ void rcefChrDraw(RcefObj100 *obj) {
     float *mC0 = obj->mC0;
     float *m80 = obj->m80;
 
-    sceVu0MulMatrix(m80, D_003142A0, mC0);
+    sceVu0MulMatrix(m80, ms_camera_matrix, mC0);
     sceVu0MulMatrix(m80, g_ScreenMatrix, m80);
     Ch_TextureLoadImage(obj->chr, -1);
     Ch_TextureLoadClut(obj->chr, -1);
@@ -214,7 +214,7 @@ void rcefSetTargets(int a, int b, int c, int d)
     RcefMainCtx *cb;
 
     memset(&g_RcefTargetGroup, 0, sizeof(g_RcefTargetGroup));
-    cb = &D_00313CB0;
+    cb = &g_RcefMainCtx;
     g_RcefTargetGroup.count = cb->target_count;
     if (g_RcefTargetGroup.count > 16) {
         g_RcefTargetGroup.count = 16;
@@ -231,7 +231,7 @@ void rcefSetTargets(int a, int b, int c, int d)
 
     slot = g_RcefTargetGroup.slots;
     for (i = 0; i < g_RcefTargetGroup.count; i++, slot++) {
-        s32 id = D_00313CB0.targets[i];
+        s32 id = g_RcefMainCtx.targets[i];
         Vec4 *horizontal;
         slot->id = id;
         if (d != 0) {
@@ -366,7 +366,7 @@ Chr *rcuiMotionProc(int a0)
 }
 
 void rcefEffectReady(s32 arg0) {
-    MsEffectReady(D_00313CB0.eff_id, arg0 != 0);
+    MsEffectReady(g_RcefMainCtx.eff_id, arg0 != 0);
 }
 
 void rcefResetCasterMotion(void) {
@@ -387,7 +387,7 @@ void rcefResetMotion(s32 arg0) {
 }
 
 void rcefShuffleTargets(void) {
-    RcefMainCtx *ctx = &D_00313CB0;
+    RcefMainCtx *ctx = &g_RcefMainCtx;
     s32 count = ctx->target_count;
     s32 i;
 
@@ -401,7 +401,7 @@ void rcefShuffleTargets(void) {
 
 void rcefReverseList(void)
 {
-    RcefMainCtx *ctx = &D_00313CB0;
+    RcefMainCtx *ctx = &g_RcefMainCtx;
     int n = ctx->target_count;
     int last = n - 1;
     int half = n / 2;
@@ -701,7 +701,7 @@ void rcefColorSet(u8 r, u8 g, u8 b, u8 a, int frames)
     c.y = g;
     c.z = b;
     c.w = a;
-    rcefWorkSetFromVf00(&D_00313CB0, &c, frames);
+    rcefWorkSetFromVf00(&g_RcefMainCtx, &c, frames);
 }
 
 void rcefColorFade(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int frames)
@@ -717,35 +717,35 @@ void rcefColorFade(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int f
     c1.y = g1;
     c1.z = b1;
     c1.w = a1;
-    rcefWorkSet(&D_00313CB0, &c0, &c1, frames);
+    rcefWorkSet(&g_RcefMainCtx, &c0, &c1, frames);
 }
 
 void rcefColorSwap(void) {
-    rcefWorkSwap(&D_00313CB0);
+    rcefWorkSwap(&g_RcefMainCtx);
 }
 
 void rcefSetDamage(s32 arg0, s32 arg1) {
-    MsSetDamage(D_00313CB0.eff_id, arg0, arg1);
+    MsSetDamage(g_RcefMainCtx.eff_id, arg0, arg1);
 }
 
 void rcefScreenShakeStart(int a0, int a1, int a2, int a3, float f12)
 {
-    D_00313CB0.shake.active = 1;
-    D_00313CB0.shake.mode = a0;
-    D_00313CB0.shake.phaseStep = f12;
-    D_00313CB0.shake.duration = a1;
-    D_00313CB0.shake.amplitude = a2;
-    D_00313CB0.shake.randomRange = a3;
-    D_00313CB0.shake.elapsed = 0;
+    g_RcefMainCtx.shake.active = 1;
+    g_RcefMainCtx.shake.mode = a0;
+    g_RcefMainCtx.shake.phaseStep = f12;
+    g_RcefMainCtx.shake.duration = a1;
+    g_RcefMainCtx.shake.amplitude = a2;
+    g_RcefMainCtx.shake.randomRange = a3;
+    g_RcefMainCtx.shake.elapsed = 0;
 }
 
 void rcefBlurStart(int a0, int a1, int a2)
 {
-    D_00313CB0.blur.active = 1;
-    D_00313CB0.blur.mode = a0;
-    D_00313CB0.blur.intensity = a1;
-    D_00313CB0.blur.duration = a2;
-    D_00313CB0.blur.elapsed = 0;
+    g_RcefMainCtx.blur.active = 1;
+    g_RcefMainCtx.blur.mode = a0;
+    g_RcefMainCtx.blur.intensity = a1;
+    g_RcefMainCtx.blur.duration = a2;
+    g_RcefMainCtx.blur.elapsed = 0;
 }
 
 void rcefCreateChrClut(s32 arg0) {
@@ -1009,22 +1009,22 @@ void rcefCalcRotMatrix(float *m, float *rot)
 }
 
 void rcefPlaySe(s32 id) {
-    Oef2SoundCue *se = op_oef2_a_get(D_00313CB0.res, 6, id);
+    Oef2SoundCue *se = op_oef2_a_get(g_RcefMainCtx.res, 6, id);
 
     op_oef2_sep_number_get(se);
     op_oef2_se_on(se, 0x40, 0x100);
 }
 
 void rcefPlayStream(s32 id, s32 cue) {
-    op_oef2_stream_cue(op_oef2_a_get(D_00313CB0.res, 6, id), cue, 0x800);
+    op_oef2_stream_cue(op_oef2_a_get(g_RcefMainCtx.res, 6, id), cue, 0x800);
 }
 
 void rcefPlaySeIfCueIdle(s32 id) {
     if (op_oef2_sound_cue_check(0x800) == 0) {
-        op_oef2_se_on(op_oef2_a_get(D_00313CB0.res, 6, id), 0x40, 0x100);
+        op_oef2_se_on(op_oef2_a_get(g_RcefMainCtx.res, 6, id), 0x40, 0x100);
     }
 }
 
 void rcefSetVibrate(s32 id, s32 b) {
-    TkSetVibrateStream(7, b, op_oef2_a_get(D_00313CB0.res, 5, id));
+    TkSetVibrateStream(7, b, op_oef2_a_get(g_RcefMainCtx.res, 5, id));
 }

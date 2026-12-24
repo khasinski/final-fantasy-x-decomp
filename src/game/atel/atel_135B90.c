@@ -111,7 +111,7 @@ s32 AtelCountCallbackQue(s32 arg0) {
     return count;
 }
 
-void func_00135E28(s32 a)
+void AtelWalkCallbackQueStub(s32 a)
 {
     s32 remaining;
 

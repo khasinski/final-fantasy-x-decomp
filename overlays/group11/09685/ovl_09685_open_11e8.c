@@ -25,24 +25,24 @@ typedef struct DrawCtx_09685 {
     u8 pad08[0x28];
 } DrawCtx_09685;
 
-extern u8 *D_01B00460;
-extern u8 *D_01B00464;
-extern void *D_01B00DB0;
-extern DrawCtx_09685 D_01B00DC0;
-extern void *D_01B00DF0;
-extern u8 D_01B00E00[];
-extern void *D_01B00E78;
-extern char D_01B043A0[];
-extern char D_01B043B0[];
-extern char D_01B043C0[];
-extern char D_01B043C8[];
-extern char D_01B043E8[];
+extern u8 *g_anim_particle_packet_buf;
+extern u8 *g_anim_particle_packet_ptr;
+extern void *g_trail_shape_anim;
+extern DrawCtx_09685 g_shape_draw_work;
+extern void *g_trail_particles;
+extern u8 g_trail_particle_pool[];
+extern void *g_ball_chr;
+extern char g_msg_per_overflow[];
+extern char g_msg_s2_trail_init[];
+extern char g_msg_ball_hd[];
+extern char g_msg_packet_oanm_overflow[];
+extern char g_msg_s2_trail_close[];
 
 extern void jecht_shot_window_flags_clear(void);
 extern void jecht_shot_window_flags_poll(void);
 extern void jecht_shot_windows_state_update(int);
-extern void func_01B02910(const char *);
-extern void func_01B02940(const char *);
+extern void effect_debug_log(const char *);
+extern void effect_debug_error(const char *);
 extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern PObj9685 *anim_particle_pool_alloc(void *, void *);
@@ -62,7 +62,7 @@ void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
 
     p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
-        func_01B02910(D_01B043A0);
+        effect_debug_log(g_msg_per_overflow);
         return;
     }
     p->w34 = 0x10;
@@ -91,17 +91,17 @@ void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
 
 int jecht_shot_trail_init(void)
 {
-    func_01B02910(D_01B043B0);
-    D_01B00E78 = AtelGetCharHandleFromBindPC2(0x14);
-    if (D_01B00E78 == 0) {
-        func_01B02940(D_01B043C0);
+    effect_debug_log(g_msg_s2_trail_init);
+    g_ball_chr = AtelGetCharHandleFromBindPC2(0x14);
+    if (g_ball_chr == 0) {
+        effect_debug_error(g_msg_ball_hd);
     }
-    D_01B00DB0 = op_oef2_a_get(D_01B00470, 4, 0);
-    memset(&D_01B00DC0, 0, 0x30);
-    D_01B00DC0.h02 = 0x80;
-    D_01B00DC0.w04 = 0x80808080;
-    anim_particle_pool_init(D_01B00E00, D_01B00DF0, 0x64);
-    anim_particle_pool_set_forces(D_01B00E00, 0, 0.0f, 0.0f);
+    g_trail_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    memset(&g_shape_draw_work, 0, 0x30);
+    g_shape_draw_work.h02 = 0x80;
+    g_shape_draw_work.w04 = 0x80808080;
+    anim_particle_pool_init(g_trail_particle_pool, g_trail_particles, 0x64);
+    anim_particle_pool_set_forces(g_trail_particle_pool, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -109,21 +109,21 @@ int jecht_shot_trail_update(void)
 {
     float pos[4];
 
-    Ch_ElemGetPos(D_01B00E78, 0, 0, (struct Vec4 *)pos);
-    jecht_shot_trail_spawn_particle(D_01B00E00, D_01B00DB0, pos);
-    jecht_shot_trail_spawn_particle(D_01B00E00, D_01B00DB0, pos);
-    anim_particle_pool_update(D_01B00E00);
-    D_01B00464 = anim_particle_pool_draw(D_01B00E00, &D_01B00DC0, D_01B00464, 0.0f);
-    if (D_01B00464 >= D_01B00460 + 0x80000) {
-        func_01B02940(D_01B043C8);
+    Ch_ElemGetPos(g_ball_chr, 0, 0, (struct Vec4 *)pos);
+    jecht_shot_trail_spawn_particle(g_trail_particle_pool, g_trail_shape_anim, pos);
+    jecht_shot_trail_spawn_particle(g_trail_particle_pool, g_trail_shape_anim, pos);
+    anim_particle_pool_update(g_trail_particle_pool);
+    g_anim_particle_packet_ptr = anim_particle_pool_draw(g_trail_particle_pool, &g_shape_draw_work, g_anim_particle_packet_ptr, 0.0f);
+    if (g_anim_particle_packet_ptr >= g_anim_particle_packet_buf + 0x80000) {
+        effect_debug_error(g_msg_packet_oanm_overflow);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     return 1;
 }
 
 int jecht_shot_trail_close(void)
 {
-    func_01B02910(D_01B043E8);
+    effect_debug_log(g_msg_s2_trail_close);
     return 1;
 }
 
@@ -140,7 +140,7 @@ void jecht_shot_window_before_wot_cb(void *arg0, void *arg1)
         jecht_shot_window_flags_poll();
         jecht_shot_windows_state_update(1);
     }
-    timed_effect_ring_update(D_01B00F98);
+    timed_effect_ring_update(g_s1_tt_scene);
 }
 
 void jecht_shot_window_flags_clear(void)
@@ -148,8 +148,8 @@ void jecht_shot_window_flags_clear(void)
     int i;
 
     for (i = 0; i < 9; i++) {
-        D_01B00EA8[i] = D_01B00E80[i];
-        D_01B00E80[i] = 0;
+        g_window_flags_prev[i] = g_window_flags[i];
+        g_window_flags[i] = 0;
     }
 }
 
@@ -158,13 +158,13 @@ void jecht_shot_window_flags_poll(void)
     int i;
 
     for (i = 0; i < 9; i++) {
-        D_01B00EA8[i] = D_01B00E80[i];
+        g_window_flags_prev[i] = g_window_flags[i];
     }
     for (i = 0; i < 9; i++) {
         if (AtelGetEffectFlag(i) != 0) {
-            D_01B00E80[i] = 1;
+            g_window_flags[i] = 1;
         } else {
-            D_01B00E80[i] = 0;
+            g_window_flags[i] = 0;
         }
     }
 }

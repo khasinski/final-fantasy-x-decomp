@@ -1,22 +1,22 @@
 #include "ego_init.h"
 
-extern void fn_ovl_1788(EgoTaskCall *);
-extern void fn_ovl_5ff8(void *msg);
+extern void ego_strike_damage_task(EgoTaskCall *);
+extern void EgoBgVal_init(void *msg);
 extern void EgoBgVal_start_fade(void *msg);
 
-extern EgoTaskTag g_ovl_dat_9c0;
-extern EgoChr g_ovl_dat_cb0;
-extern u8 g_ovl_b_608;
-extern EgoNode g_ovl_dat_9d8;
-extern EgoStdMat g_ovl_dat_7b0;
-extern EgoIVec g_ovl_dat_a60;
-extern EgoPartRes *g_ovl_ptr_d94c;
-extern EgoNode g_ovl_dat_9f8;
-extern struct HeapMgr g_ovl_dat_d920;
-extern struct Oef2Hdr *g_ovl_ptr_5f0;
-extern EgoSe g_ovl_dat_c40[2];
-extern EgoVec g_ovl_dat_720;
-extern u8 g_ovl_dat_d50[];
+extern EgoTaskTag g_task_tag;
+extern EgoChr g_target_ego_chr;
+extern u8 g_target_ids;
+extern EgoNode g_scene_root;
+extern EgoStdMat g_root_mat;
+extern EgoIVec g_effect_rot;
+extern EgoPartRes *g_particle_cfg;
+extern EgoNode g_effect_root;
+extern struct HeapMgr g_particle_heap_mgr;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoSe g_scene_ses[2];
+extern EgoVec g_root_pos;
+extern u8 g_bg_light[];
 
 typedef struct {
     EgoTask task;           /* 0x000 */
@@ -36,7 +36,7 @@ static __inline__ void call_5ff8(void *obj, EgoNode *parent) {
     } m;
     m.obj = obj;
     m.parent = parent;
-    fn_ovl_5ff8(&m);
+    EgoBgVal_init(&m);
 }
 
 static __inline__ void call_EgoBgVal_start_fade(void *obj, int mode, float speed) {
@@ -52,65 +52,65 @@ static __inline__ void call_EgoBgVal_start_fade(void *obj, int mode, float speed
 }
 
 void OVL_9130_FUNC(Ovl9130Eff *eff) {
-    ego_task_init(&eff->task, fn_ovl_1788, eff);
-    ego_task_push_back(&g_ovl_dat_9c0, &eff->task);
+    ego_task_init(&eff->task, ego_strike_damage_task, eff);
+    ego_task_push_back(&g_task_tag, &eff->task);
 
     eff->w2D0 = 0;
     eff->h2D4 = 0;
 
-    ego_chr_init(&g_ovl_dat_cb0, &g_ovl_dat_9d8, g_ovl_b_608, 0);
+    ego_chr_init(&g_target_ego_chr, &g_scene_root, g_target_ids, 0);
 
 #ifdef OVL_9130_2FB8_EARLY
-    ego_chr_get_optpos17_grounded(&g_ovl_dat_cb0, &eff->b150.v, 0);
+    ego_chr_get_optpos17_grounded(&g_target_ego_chr, &eff->b150.v, 0);
 #endif
 
-    ego_vec_init(&eff->b150, &g_ovl_dat_9d8);
+    ego_vec_init(&eff->b150, &g_scene_root);
 
 #if !defined(OVL_9130_2FB8_AFTER) && !defined(OVL_9130_2FB8_EARLY)
-    ego_chr_get_optpos17_grounded(&g_ovl_dat_cb0, &eff->b150.v, 0);
+    ego_chr_get_optpos17_grounded(&g_target_ego_chr, &eff->b150.v, 0);
 #endif
 
-    ego_vec_init(&eff->b120, &g_ovl_dat_9d8);
+    ego_vec_init(&eff->b120, &g_scene_root);
     eff->b120.v.x = 1.0f;
     eff->b120.v.y = 1.0f;
     eff->b120.v.z = 1.0f;
     eff->b120.v.w = OVL_9130_F1;
     ego_std_mat_init(
-        &eff->b180, &g_ovl_dat_9d8, &g_ovl_dat_7b0,
-        &eff->b150, &g_ovl_dat_a60, &eff->b120
+        &eff->b180, &g_scene_root, &g_root_mat,
+        &eff->b150, &g_effect_rot, &eff->b120
     );
 
 #ifdef OVL_9130_2FB8_AFTER
-    ego_chr_get_optpos17_grounded(&g_ovl_dat_cb0, &eff->b150.v, 0);
+    ego_chr_get_optpos17_grounded(&g_target_ego_chr, &eff->b150.v, 0);
 #endif
 
     ego_part_init(
-        &eff->b20, &g_ovl_dat_9f8, &eff->b180,
-        g_ovl_ptr_d94c, &g_ovl_dat_d920, 0
+        &eff->b20, &g_effect_root, &eff->b180,
+        g_particle_cfg, &g_particle_heap_mgr, 0
     );
 
 #ifdef OVL_9130_SINGLE_AD10
-    ego_se_init(&g_ovl_dat_c40[0], &g_ovl_dat_9d8, &eff->b180, &g_ovl_dat_720, g_ovl_ptr_5f0, 0);
-    ego_se_start(&g_ovl_dat_c40[0], 0);
+    ego_se_init(&g_scene_ses[0], &g_scene_root, &eff->b180, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_scene_ses[0], 0);
 #else
-    ego_se_init(&g_ovl_dat_c40[0], &g_ovl_dat_9d8, &eff->b180, &g_ovl_dat_720, g_ovl_ptr_5f0, 0);
-    ego_se_start(&g_ovl_dat_c40[0], 0);
+    ego_se_init(&g_scene_ses[0], &g_scene_root, &eff->b180, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_scene_ses[0], 0);
 
-    ego_se_init(&g_ovl_dat_c40[1], &g_ovl_dat_9d8, &eff->b180, &g_ovl_dat_720, g_ovl_ptr_5f0, 1);
-    ego_se_start(&g_ovl_dat_c40[1], 0);
+    ego_se_init(&g_scene_ses[1], &g_scene_root, &eff->b180, &g_root_pos, g_effect_oef2, 1);
+    ego_se_start(&g_scene_ses[1], 0);
 #endif
 
 #ifdef OVL_9130_HAS_TAIL
-    call_5ff8(g_ovl_dat_d50, &g_ovl_dat_9f8);
+    call_5ff8(g_bg_light, &g_effect_root);
 
-    *(float *)(g_ovl_dat_d50 + 108) = 0.5f;
-    *(float *)(g_ovl_dat_d50 + 104) = 0.5f;
-    *(float *)(g_ovl_dat_d50 + 100) = 0.5f;
-    *(float *)(g_ovl_dat_d50 + 96) = 0.5f;
-    *(float *)(g_ovl_dat_d50 + 56) = 0.5f;
-    *(float *)(g_ovl_dat_d50 + 52) = 0.5f;
-    *(float *)(g_ovl_dat_d50 + 48) = 0.5f;
+    *(float *)(g_bg_light + 108) = 0.5f;
+    *(float *)(g_bg_light + 104) = 0.5f;
+    *(float *)(g_bg_light + 100) = 0.5f;
+    *(float *)(g_bg_light + 96) = 0.5f;
+    *(float *)(g_bg_light + 56) = 0.5f;
+    *(float *)(g_bg_light + 52) = 0.5f;
+    *(float *)(g_bg_light + 48) = 0.5f;
 
-    call_EgoBgVal_start_fade(g_ovl_dat_d50, 0, 0.1f);
+    call_EgoBgVal_start_fade(g_bg_light, 0, 0.1f);
 #endif
 }

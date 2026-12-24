@@ -4,24 +4,24 @@
 #include "p8_particle_setup.h"
 #include "vu0.h"
 
-extern u8 D_01B00040[];
-extern u8 D_01B00568[];
-extern u8 D_01B00580[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_target_sound_cmds[];
+extern u8 g_hit_sound_cmds[];
 extern void effect_task_terminate_after_delay(P8Task *);
 extern u8 effect_apply_damage_all[];
-extern ColorTrack D_01B05780;
-extern ParticleShake D_01B05820;
-extern P8Fade D_01B05850[];
-extern P8SoundFollower D_01B058D0;
-extern P8PObj D_01B05930[];
-extern float D_01B05CC0;
-extern s32 D_01B05CC4;
-extern P8PppMgr D_01B05CC8;
-extern P8PObj D_01B05D10[];
-extern u8 *D_01B06300;
-extern u8 *D_01B06304;
-extern u8 D_01B0C030[];
-extern u8 D_01BC9940[];
+extern ColorTrack g_hit_flash;
+extern ParticleShake g_screen_shake;
+extern P8Fade g_screen_fades[];
+extern P8SoundFollower g_target_sound_follower;
+extern P8PObj g_fall_trail_particles[];
+extern float g_fall_end_y;
+extern s32 g_vibrate_delay_frames;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_particles[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
@@ -50,8 +50,8 @@ static inline void copy_vec(P8Vec *dst, P8Vec *src)
 
 int heavenly_strike_scene_init(void)
 {
-    u8 *p = D_01BC9940;
-    P8PppMgr *mgr = &D_01B05CC8;
+    u8 *p = g_work_mem;
+    P8PppMgr *mgr = &g_particle_mgr;
     P8PObj *ctx;
     P8Vec pos0;
     P8Vec pos1;
@@ -61,10 +61,10 @@ int heavenly_strike_scene_init(void)
     int delay;
     P8Task *t;
 
-    D_01B06304 = p + 0x40000;
-    D_01B06300 = p;
-    mgr->cfg = P8ParticleConfig(D_01B0C030, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B06300, 0x40000);
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     rot = effect_target_get_yaw(0);
     if (effect_target_get_model_id(0) == 0x108C) {
         effect_target_get_pos(0, &pos0, 5);
@@ -72,36 +72,36 @@ int heavenly_strike_scene_init(void)
         effect_target_get_pos(0, &pos0, 0);
     }
 
-    ctx = &D_01B05D10[1];
+    ctx = &g_particles[1];
     particle_mgr_start(mgr, ctx, 0.08f, 1, 0, 0, 0);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
-    D_01B05CC0 = ctx->trans.v.y;
+    g_fall_end_y = ctx->trans.v.y;
     ctx->on_tick = heavenly_strike_fall_cb;
     pos1p = &pos1;
     ctx->trans.v.y -= 150.0f;
     MMI_COPY_VEC_A3(pos1p, &ctx->trans);
 
-    ctx = &D_01B05D10[0];
+    ctx = &g_particles[0];
     particle_mgr_start(mgr, ctx, 0.06f, 0, 16, 0, effect_apply_damage_all);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
     {
         u8 *buf = p + 0x140000;
-        effect_sound_seq_init(buf, D_01B0C030, D_01B00580);
+        effect_sound_seq_init(buf, g_effect_oef2_data, g_hit_sound_cmds);
         ctx->attachment = buf;
     }
 
     if (effect_target_is_flying(0) == 0) {
-        ctx = &D_01B05D10[3];
+        ctx = &g_particles[3];
         particle_mgr_start(mgr, ctx, 0.06f, 3, 16, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 0.5f;
 
-        ctx = &D_01B05D10[4];
+        ctx = &g_particles[4];
         particle_mgr_start(mgr, ctx, 0.08f, 4, 14, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
@@ -109,7 +109,7 @@ int heavenly_strike_scene_init(void)
     }
 
     pos1.v.y += 75.0f;
-    ctx = D_01B05930;
+    ctx = g_fall_trail_particles;
     delay = 8;
     for (i = 0; i < 3; i++, ctx++) {
         delay += 2;
@@ -119,36 +119,36 @@ int heavenly_strike_scene_init(void)
         copy_vec(&ctx->trans, pos1p);
     }
 
-    D_01B05CC4 = 14;
-    effect_screen_shake_start(&D_01B05820, 12);
-    D_01B05820.curve[0][0] = 1.0f;
-    D_01B05820.curve[0][1] = 1.0f;
-    D_01B05820.curve[0][2] = 0.0f;
-    D_01B05820.curve[1][0] = 4.0f;
-    D_01B05820.curve[1][1] = 4.0f;
-    D_01B05820.curve[1][2] = 0.0f;
-    D_01B05820.delay = 16;
-    D_01B05820.flags |= 3;
+    g_vibrate_delay_frames = 14;
+    effect_screen_shake_start(&g_screen_shake, 12);
+    g_screen_shake.curve[0][0] = 1.0f;
+    g_screen_shake.curve[0][1] = 1.0f;
+    g_screen_shake.curve[0][2] = 0.0f;
+    g_screen_shake.curve[1][0] = 4.0f;
+    g_screen_shake.curve[1][1] = 4.0f;
+    g_screen_shake.curve[1][2] = 0.0f;
+    g_screen_shake.delay = 16;
+    g_screen_shake.flags |= 3;
 
-    effect_screen_fade_gray_start(&D_01B05850[0], 1.0f, 0.5f, 8, 0);
-    effect_screen_fade_gray_start(&D_01B05850[1], 0.5f, 1.0f, 16, 55);
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.5f, 8, 0);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 16, 55);
     effect_set_map_color_mod(1);
 
-    D_01B05780.start[2] = 128;
-    D_01B05780.start[1] = 128;
-    D_01B05780.start[0] = 128;
-    D_01B05780.start[3] = 96;
-    D_01B05780.end[0] = 128;
-    D_01B05780.end[1] = 128;
-    D_01B05780.end[2] = 128;
-    D_01B05780.end[3] = 0;
-    D_01B05780.delay = 16;
-    D_01B05780.blend = 72;
-    D_01B05780.fix = 0;
-    effect_color_flash_start(&D_01B05780, 32);
+    g_hit_flash.start[2] = 128;
+    g_hit_flash.start[1] = 128;
+    g_hit_flash.start[0] = 128;
+    g_hit_flash.start[3] = 96;
+    g_hit_flash.end[0] = 128;
+    g_hit_flash.end[1] = 128;
+    g_hit_flash.end[2] = 128;
+    g_hit_flash.end[3] = 0;
+    g_hit_flash.delay = 16;
+    g_hit_flash.blend = 72;
+    g_hit_flash.fix = 0;
+    effect_color_flash_start(&g_hit_flash, 32);
 
-    effect_sound_follower_start(&D_01B058D0, D_01B0C030, D_01B00568, 1);
-    D_01B058D0.target = 0;
+    effect_sound_follower_start(&g_target_sound_follower, g_effect_oef2_data, g_target_sound_cmds, 1);
+    g_target_sound_follower.target = 0;
     t = effect_task_alloc(heavenly_strike_main_task);
     t->group = 2;
     effect_task_enqueue(t);
@@ -157,12 +157,12 @@ int heavenly_strike_scene_init(void)
 
 void heavenly_strike_main_task(P8Task *a0)
 {
-    if (D_01B05CC4 > 0) {
-        if (--D_01B05CC4 == 0) {
-            effect_vibrate_stream_play(D_01B0C030, 0, 0);
+    if (g_vibrate_delay_frames > 0) {
+        if (--g_vibrate_delay_frames == 0) {
+            effect_vibrate_stream_play(g_effect_oef2_data, 0, 0);
         }
     }
-    if (particle_mgr_update(&D_01B05CC8, D_01B06304) == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }

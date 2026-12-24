@@ -12,7 +12,7 @@ typedef struct {
     int active;
 } EgoBgAmb;
 
-extern EgoClass D_01B08CF0; /* EgoBgAmb */
+extern EgoClass g_ego_bg_amb_class; /* EgoBgAmb */
 extern void EgoNode_attach(EgoBgAmb **);
 
 void EgoBgAmb_init(EgoBgAmb **command)
@@ -20,7 +20,7 @@ void EgoBgAmb_init(EgoBgAmb **command)
     EgoBgAmb *effect;
     int packed[4] __attribute__((aligned(16)));
 
-    (*command)->klass = &D_01B08CF0;
+    (*command)->klass = &g_ego_bg_amb_class;
     effect = *command;
     EgoNode_attach(command);
     OVL_SET_128(effect->startColor, effect->endColor, packed);

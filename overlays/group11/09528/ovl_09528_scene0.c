@@ -7,23 +7,23 @@
 #include "ovl_resident.h"
 extern int D_01B0048C;
 extern int D_01B00490;
-extern int D_01B00494;
-extern u8 *D_01B00498;
-extern u8 *D_01B0049C;
-extern int D_01B004A0;
-extern Oef2Hdr *D_01B004A4;
-extern HeapCfg *D_01B004A8;
-extern HeapMgr D_01B004B0;
-extern void *D_01B005E0;
-extern char D_01B01410[];
+extern int g_motion_ready;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern void *g_lulu_chr;
+extern char g_msg_pc_lulu[];
 void *AtelGetCharHandleFromBindPC2(int);
-extern int D_01B005E4;
-extern TtRing D_01B005E8;
-extern TtEnt D_01B00450[];
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B01490[];
-extern u8 D_01B11610[];
-extern char D_01B01400[];
+extern int g_effect_frame;
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
+extern char g_msg_op_effect_init[];
 
 extern u8 g_pppWorldMatrix[];
 extern u8 g_pppCameraMatrix[];
@@ -32,33 +32,33 @@ extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-int func_01B01020(char *fmt, ...);
-void func_01B01050(char *fmt, ...);
-int func_01B01078(char *fmt, ...);
-void func_01B010B8(int a, int b);
+int effect_debug_log(char *fmt, ...);
+void effect_debug_error(char *fmt, ...);
+int effect_debug_screen_print(char *fmt, ...);
+void effect_debug_screen_locate(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-extern int D_01B00488;
-extern float D_01B00480;
-extern float D_01B00484;
-extern float D_01B00700[4];
-extern char D_01B01390[], D_01B013A8[], D_01B013B8[], D_01B013D0[], D_01B013E8[], D_01B01418[], D_01B01428[], D_01B01438[];
+extern int g_flash_alpha;
+extern float g_light_rise_speed;
+extern float g_light_radius;
+extern float g_light_last_pos[4];
+extern char g_msg_s1_light_init[], g_msg_radius[], g_msg_s1_light_close[], g_msg_s1_flash_init[], g_msg_s1_flash_close[], g_msg_s0time[], g_msg_s1time[], g_msg_tt_ms_effect_terminate_time[];
 void Sg_PLightAllocate(int);
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
 int Sg_FilterAdd(int,int,int,int);
 
-int func_01B00718(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
 void salvage_light_part0_start(Slot80 *p)
 {
-    func_01B01020(D_01B01390, D_01B005E4);
-    g_PppCurrentHeapMgr = &D_01B004B0;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 0), 1);
+    effect_debug_log(g_msg_s1_light_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -73,57 +73,57 @@ void salvage_light_part0_start(Slot80 *p)
     p->pose.scale[3] = 1.0f;
     Sg_PLightAllocate(1);
     Sg_PLightDefine(0, 0.0f, 0.0f, 0.0f, 1000.0f, 0xFF, 0, 0, 0);
-    Ch_PLightSetEnable(D_01B005E0, 4);
+    Ch_PLightSetEnable(g_lulu_chr, 4);
 }
 
 int salvage_light_part0_update(Slot80 *p)
 {
-    if (D_01B005E8.frame < 0x9C) {
+    if (g_tt_scene.frame < 0x9C) {
         float pos[4];
         pos[0] = 0.0f;
         pos[1] = 0.0f;
         pos[2] = 1500.0f;
         pos[3] = 1.0f;
-        Ch_ElemGetPos(D_01B005E0, 0x5D, pos, &p->pose.position.x);
-        Sg_PLightDefine(0, p->pose.position.x, p->pose.position.y, p->pose.position.z, D_01B00484, 0xDC, 0xC8, 0xA0, 2);
-        D_01B00484 += 2.0f / 7.0f;
-        if (D_01B00484 > 10.0f) {
-            D_01B00484 = 10.0f;
+        Ch_ElemGetPos(g_lulu_chr, 0x5D, pos, &p->pose.position.x);
+        Sg_PLightDefine(0, p->pose.position.x, p->pose.position.y, p->pose.position.z, g_light_radius, 0xDC, 0xC8, 0xA0, 2);
+        g_light_radius += 2.0f / 7.0f;
+        if (g_light_radius > 10.0f) {
+            g_light_radius = 10.0f;
         }
-        func_01B01020(D_01B013A8, (double)D_01B00484);
+        effect_debug_log(g_msg_radius, (double)g_light_radius);
     } else {
-        p->pose.position.y -= D_01B00480;
-        D_01B00480 -= 0.3f;
-        sceVu0CopyVector(D_01B00700, &p->pose.position.x);
+        p->pose.position.y -= g_light_rise_speed;
+        g_light_rise_speed -= 0.3f;
+        sceVu0CopyVector(g_light_last_pos, &p->pose.position.x);
     }
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B004B0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B004B0;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B004B0;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 0), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
     return 1;
 }
 
 int salvage_light_part0_end(Slot80 *p)
 {
-    func_01B01020(D_01B013B8, D_01B005E4);
+    effect_debug_log(g_msg_s1_light_close, g_effect_frame);
     Sg_PLightDispose();
-    g_PppCurrentHeapMgr = &D_01B004B0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }
 
 int salvage_light_part1_start(Slot80 *p)
 {
-    func_01B01020(D_01B013D0, D_01B005E4);
-    g_PppCurrentHeapMgr = &D_01B004B0;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 1), 1);
-    sceVu0CopyVector(&p->pose.position.x, D_01B00700);
+    effect_debug_log(g_msg_s1_flash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
+    sceVu0CopyVector(&p->pose.position.x, g_light_last_pos);
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
@@ -139,24 +139,24 @@ int salvage_light_part1_update(Slot80 *p)
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B004B0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B004B0;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B004B0;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 1), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     }
-    Sg_FilterAdd(160, 150, 139, D_01B00488);
-    D_01B00488 -= 6;
-    if (D_01B00488 < 0) { D_01B00488 = 0; }
+    Sg_FilterAdd(160, 150, 139, g_flash_alpha);
+    g_flash_alpha -= 6;
+    if (g_flash_alpha < 0) { g_flash_alpha = 0; }
     return 1;
 }
 
 int salvage_light_part1_end(Slot80 *p)
 {
-    func_01B01020(D_01B013E8, D_01B005E4);
+    effect_debug_log(g_msg_s1_flash_close, g_effect_frame);
     Sg_PLightDispose();
-    g_PppCurrentHeapMgr = &D_01B004B0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }
@@ -166,33 +166,33 @@ int salvage_light_init(int a)
     u8 *base;
     HeapCfg *c;
 
-    func_01B01020(D_01B01400);
-    base = D_01B11610;
-    D_01B00498 = base;
-    D_01B0049C = base + 0x80000;
-    D_01B004A0 = a;
-    D_01B004A4 = (Oef2Hdr *)D_01B01490;
-    op_oef2_set2(D_01B004A4);
-    op_oef2_tex_clut_cue_multi(D_01B004A4, 0, 1000, 0x2000);
-    D_01B004A8 = op_oef2_a_get(D_01B004A4, 8, 0);
-    _pppInitData(D_01B004A8, D_01B00040);
-    pppInitEnv(&D_01B004B0, D_01B004A8, D_01B00498, 0x80000);
-    c = D_01B004A8;
-    BindParticleResources(&D_01B004B0, c);
-    timed_effect_ring_init(&D_01B005E8, D_01B00450, 2);
-    D_01B005E0 = AtelGetCharHandleFromBindPC2(5);
-    if (D_01B005E0 == 0) {
-        func_01B01050(D_01B01410);
+    effect_debug_log(g_msg_op_effect_init);
+    base = g_work_mem;
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x80000;
+    g_effect_id = a;
+    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 2);
+    g_lulu_chr = AtelGetCharHandleFromBindPC2(5);
+    if (g_lulu_chr == 0) {
+        effect_debug_error(g_msg_pc_lulu);
     }
     return 1;
 }
 
-int func_01B00D68(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B00D70(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -200,8 +200,8 @@ int func_01B00D70(void)
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B0048C
 #define SHARED_S2 D_01B00490
-#define SHARED_S3 D_01B004A0
-#define SHARED_S4 D_01B00494
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B010A0_09299.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -211,26 +211,26 @@ int func_01B00D70(void)
 
 int salvage_light_update(void)
 {
-    if (D_01B00494 == 0) { return 0; }
-    g_PppCurrentHeapMgr = &D_01B004B0;
+    if (g_motion_ready == 0) { return 0; }
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B0049C;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B010B8(0x20, 0x1A);
-        func_01B01078(D_01B01418, D_01B005E8.frame);
-        timed_effect_ring_update(&D_01B005E8);
+        effect_debug_screen_locate(0x20, 0x1A);
+        effect_debug_screen_print(g_msg_s0time, g_tt_scene.frame);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B010B8(0x20, 0x1A);
-        func_01B01078(D_01B01428, D_01B005E8.frame + 1);
+        effect_debug_screen_locate(0x20, 0x1A);
+        effect_debug_screen_print(g_msg_s1time, g_tt_scene.frame + 1);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        timed_effect_ring_end_quiet(&D_01B005E8);
-        func_01B01020(D_01B01438, D_01B005E4);
-        MsEffectTerminate(D_01B004A0);
+        timed_effect_ring_end_quiet(&g_tt_scene);
+        effect_debug_log(g_msg_tt_ms_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B005E4++;
+    g_effect_frame++;
     return 1;
 }

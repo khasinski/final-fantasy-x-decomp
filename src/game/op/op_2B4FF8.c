@@ -532,8 +532,8 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
     }
 }
 
-extern double D_00575CB8;
-extern double D_00575CC0;
+extern double g_RcAngle2DHalfPi;
+extern double g_RcAngle2DQuadrantAngle;
 double atan(double);
 double dpmul(double, double);
 
@@ -571,14 +571,14 @@ float rcAngle2D(float x0, float y0, float x1, float y1)
         double r;
         MIPS_SET_ISA3();
         r = atan(fptodp(dx / dy));
-        MIPS_LD_CONST(d, D_00575CB8);
+        MIPS_LD_CONST(d, g_RcAngle2DHalfPi);
         a = dptofp(dpsub(d, r));
     } else {
         a = dptofp(atan(fptodp(dy / dx)));
     }
     da = fptodp(a);
     dq = litodp(quad);
-    MIPS_LD_CONST(d, D_00575CC0);
+    MIPS_LD_CONST(d, g_RcAngle2DQuadrantAngle);
     return dptofp(dpadd(da, dpmul(dq, d)));
 }
 

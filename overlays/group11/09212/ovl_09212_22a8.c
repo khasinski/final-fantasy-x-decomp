@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern u8 *D_01B0A8E8;
+extern u8 *g_scene_work;
 
 void effect_color_flash_start(void *a0, int a1);
 void effect_zoom_blur_start(void *a0, int a1, int a2);
@@ -14,7 +14,7 @@ void bahamut_summon_intro_flash_zoom_start(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    s0 = D_01B0A8E8;
+    s0 = g_scene_work;
     a2 = s0 + 0xB00;
     a2[0x80] = 0xFF;
     a2[0x81] = 0xFF;

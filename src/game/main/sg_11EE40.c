@@ -179,7 +179,7 @@ void Sg_CaptureToFile(char *name)
     int y;
     int x;
 
-    if (D_00307F2C & 1) {
+    if (g_SgFrameCount & 1) {
         tbp1 = 0;
         tbp2 = 0xD00;
     } else {
@@ -196,7 +196,7 @@ void Sg_CaptureToFile(char *name)
     FlushCache(0);
     sceGsExecStoreImage(&g_SgCaptureStoreImages[0], buf1);
     sceGsExecStoreImage(&g_SgCaptureStoreImages[1], buf2);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     {
         s8 *hdr = (s8 *)g_SgCaptureBmpHeader;
 
@@ -297,11 +297,11 @@ void Sg_CaptureToFileZ(char *name)
     sceGsSetDefStoreImage(&g_SgCaptureStoreImageZ, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecStoreImage(&g_SgCaptureStoreImageZ, buf1);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefStoreImage(&g_SgCaptureStoreImageZ, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecStoreImage(&g_SgCaptureStoreImageZ, buf2);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceWrite(fd, g_SgCaptureBmpHeader, 0x36);
     for (y = 0x1A0; y >= 0; y--) {
         dst = line;

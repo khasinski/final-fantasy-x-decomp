@@ -225,7 +225,7 @@ void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat
     int i;
     u64 prim;
 
-    sceVu0MulMatrix(m, D_003142A0, mat);
+    sceVu0MulMatrix(m, ms_camera_matrix, mat);
     sceVu0MulMatrix(m, g_ScreenMatrix, m);
     cur->d.lo = 0x1000000000000001UL;
     cur->d.hi = 1;

@@ -2,7 +2,7 @@
 
 #include "common.h"
 
-int ovl_09227_0930(void)
+int effect_callback08_stub(void)
 {
     return 0;
 }

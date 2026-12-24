@@ -341,7 +341,7 @@ void Ch_TextureSetTex0(Chr *chr)
     ChrTextureInfo *base = chr->textureLinks;
     int i;
 
-    D_003036A8 = base;
+    g_ChrCurTextureLinks = base;
     if (base == 0) {
         return;
     }
@@ -384,7 +384,7 @@ s32 Ch_ModelCalcSizeEffectPacket(Chr *chr, int i)
 {
     ChrEnt *e = &chr->ents[i];
 
-    D_003036A8 = 0;
+    g_ChrCurTextureLinks = 0;
     Ch_EffectPacketSetPtr(0);
     Ch_EffectPacketCreateMain(e);
     return Ch_EffectPacketGetSize();
@@ -395,8 +395,8 @@ void Ch_ModelCreateEffectPacket(Chr *chr, s32 index, sptr value)
     ChrEnt *entry;
 
     entry = &chr->ents[index];
-    func_00123878(entry->positions, entry->normals);
-    D_003036A8 = g_ChrEnableTexture ? chr->textureLinks : 0;
+    sg_setvtex_and_normal(entry->positions, entry->normals);
+    g_ChrCurTextureLinks = g_ChrEnableTexture ? chr->textureLinks : 0;
     Ch_TextureSetTex0(chr);
     Ch_EffectPacketSetPtr(value);
     Ch_EffectPacketCreateMain(entry);
@@ -443,12 +443,12 @@ void Ch_TextureAnimSetEnable(Chr *chr, s32 v)
 
 void Sg_GuiSetTextureAnim(s8 v)
 {
-    D_0057EAE8 = v;
+    g_ChrTextureAnimOn = v;
 }
 
 s8 Sg_GuiGetTextureAnim(void)
 {
-    return D_0057EAE8;
+    return g_ChrTextureAnimOn;
 }
 
 s32 Chr_RangeClass(s32 a, s32 b, s32 c, s32 d)
@@ -502,11 +502,11 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
     s32 need_flush;
 
     if (!g_ChrEnableTexture) {
-        D_003036A8 = 0;
+        g_ChrCurTextureLinks = 0;
         return pkt;
     }
-    D_003036A8 = chr->textureLinks;
-    if (D_003036A8 != 0) {
+    g_ChrCurTextureLinks = chr->textureLinks;
+    if (g_ChrCurTextureLinks != 0) {
         t = chr->clutUploads;
         first = -1;
         prev_start = g_ChrClutPrevStart;
@@ -616,7 +616,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
         }
         g_ChrImagePrevEnd = last_end;
         g_ChrImagePrevStart = first;
-        if (chr->textureAnim != 0 && ((s32)((u64)chr->flags.raw >> 40) & 1) && D_0057EAE8 != 0) {
+        if (chr->textureAnim != 0 && ((s32)((u64)chr->flags.raw >> 40) & 1) && g_ChrTextureAnimOn != 0) {
             pkt = chr_texanim_draw(chr->textureAnimSlot, pkt, first);
         }
         FlushCache(0);
@@ -635,11 +635,11 @@ QwPkt *Ch_TextureUploadFixed(Chr *chr, QwPkt *pkt)
     s32 i;
 
     if (!g_ChrEnableTexture) {
-        D_003036A8 = 0;
+        g_ChrCurTextureLinks = 0;
         return pkt;
     }
-    D_003036A8 = chr->textureLinks;
-    if (D_003036A8 != 0) {
+    g_ChrCurTextureLinks = chr->textureLinks;
+    if (g_ChrCurTextureLinks != 0) {
         Ch_TextureSetImageBase(chr, 1, 0x3400);
         g_ChrTexFixedUploaded = 1;
         t = chr->imageUploads;

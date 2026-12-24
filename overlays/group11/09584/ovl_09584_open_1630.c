@@ -1,26 +1,26 @@
 /* Battle-effect overlay 09584: 0x01B01630..0x01B01850 */
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00920;
-extern HeapMgr D_01B00928;
-extern Slot80 D_01B00A60[];
-extern int D_01B00D60;
-extern char D_01B02810[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_swarm_parts[];
+extern int g_effect_frame;
+extern char g_msg_s1_genko_init[];
 
-int func_01B023F0(char *, ...);
+int effect_debug_log(char *, ...);
 
 int seymour_pyrefly_swarm_init(Slot80 *p)
 {
     int idx;
 
-    func_01B023F0(D_01B02810, D_01B00D60);
-    idx = p - D_01B00A60;
+    effect_debug_log(g_msg_s1_genko_init, g_effect_frame);
+    idx = p - g_swarm_parts;
     if (idx != 3) {
-        g_PppCurrentHeapMgr = &D_01B00928;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00920->parts, 0), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     } else {
-        g_PppCurrentHeapMgr = &D_01B00928;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00920->parts, 1), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     }
     switch (idx) {
     case 0:

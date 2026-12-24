@@ -184,7 +184,7 @@ typedef struct BattleReadCue {
     s32 w8;
 } BattleReadCue;
 
-/* Game/system work area at D_003172F0 (0x2148 bytes).
+/* Game/system work area at btl (0x2148 bytes).
    About a hundred named globals between 0x3172F0 and 0x319438 (g_BtlCameraState, g_BtlDebugCameraSleepOn, ...) are
    members of it, and those members have their names.
    DEBT(NAME): the meaning of the members named by letter and offset is unknown: f25, f37 and f4F are never written,

@@ -178,7 +178,7 @@ typedef struct {
     u8 b11[0x10];
 } Cfg2D7480;
 
-extern s8 D_005661F4;
+extern s8 g_HddMode;
 extern char g_SndStreamEmptyFileName[];
 extern char *get_hdd_name(int a);
 extern int hdd_module_file_sector_rel(int a, int b);
@@ -188,7 +188,7 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
     s32 sp10;
     Cfg2D7480 *cfg = (Cfg2D7480 *)TkGetFFXCofingAdrs();
 
-    if (g_FFXPcFlag != 0 && D_005661F4 == 0) {
+    if (g_FFXPcFlag != 0 && g_HddMode == 0) {
         if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
             SndStreamPCName(id, buf);
             g_SndStreamFileNameTimer = 0x78;
@@ -214,7 +214,7 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
         } else {
             flag = 1;
         }
-        if (D_005661F4 != 0 && flag != 0) {
+        if (g_HddMode != 0 && flag != 0) {
             name = get_hdd_name(a1);
             off = hdd_module_file_sector_rel(a1, sp10) + (v & 0xFFFF);
         }
@@ -222,7 +222,7 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
     }
     SndSqsIopFrame();
     g_SndStandbyState.pend |= 1;
-    D_0078BA1C |= g_SndStandbyState.pend;
+    g_SndStandbyBusy |= g_SndStandbyState.pend;
 }
 
 void SndStandbyStream(s32 v)
@@ -274,7 +274,7 @@ void SndStartBattleStream(int a, int b, int c)
 {
     SqsBattleStreamingStart(a, b, c);
     g_SndStandbyState.pend |= 1;
-    D_0078BA1C |= g_SndStandbyState.pend;
+    g_SndStandbyBusy |= g_SndStandbyState.pend;
 }
 
 void SndStandbyShoutStream(void *buffer, int size)
@@ -302,7 +302,7 @@ void SndStartStream(void) {
     temp_3 = g_SndStandbyState.pend | 1;
     temp_5 = g_SndVagStreamState.pend | 1;
     g_SndVagStreamState.pend = temp_5;
-    D_0078BA1C |= temp_3;
+    g_SndStandbyBusy |= temp_3;
     g_SndVagStreamBusy |= temp_5;
     g_SndStandbyState.pend = temp_3;
 }
@@ -318,7 +318,7 @@ void SndStartStream2(s32 a, s32 b) {
     temp_3 = g_SndStandbyState.pend | 1;
     temp_5 = g_SndVagStreamState.pend | 1;
     g_SndVagStreamState.pend = temp_5;
-    D_0078BA1C |= temp_3;
+    g_SndStandbyBusy |= temp_3;
     g_SndVagStreamBusy |= temp_5;
     g_SndStandbyState.pend = temp_3;
 }
@@ -345,9 +345,9 @@ int SndGetStreamState(void)
     return (c | b) | a;
 }
 
-u32 func_002D7970(void)
+u32 SndGetStandbyBusyFlag(void)
 {
-    return D_0078BA1C;
+    return g_SndStandbyBusy;
 }
 
 void SndSepPlaySimple(int handle)

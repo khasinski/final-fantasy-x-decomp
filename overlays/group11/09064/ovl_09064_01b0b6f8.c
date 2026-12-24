@@ -6,7 +6,7 @@ extern void _pppAllFreePObject(struct PppMngFull *);
 
 int scan_part_free(struct PppMngFull *slot)
 {
-    g_PppCurrentHeapMgr = D_01B004F8;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     _pppAllFreePObject(slot);
     return 1;
 }

@@ -574,7 +574,7 @@ u16 *opu_unit(ScriptThread *th, u16 *pc);
 extern int g_SqsIopWaveInfoBuf;
 
 /* ---- PcReadFunc_set ---- */
-#define T6_VT (&D_0078E498)
+#define T6_VT (&g_CdSys)
 s32 CDfileSize_PC(s32 id);
 void sa_HddExFileRead(void);
 
@@ -673,7 +673,7 @@ enum {
 };
 extern char g_BtlFatIndexFileName[], g_BtlGroupOffsetsFileName[], g_BtlFileNamesFileName[];
 extern char g_CdIdxFatFileName[], g_CdIdxGroupOffsetsFileName[], g_CdIdxSizeTblFileName[], g_CdIdxModuleSizeFileName[];
-extern s8 D_005661F4;
+extern s8 g_HddMode;
 
 /* KeThAttr_Step adds the key to its own work at frameTime, and that work to the KeThWork of pppKeTh in every frame.
  * values: added to sub.f0C, sub.lerp, f6C and sub.w0 of KeThWork. */

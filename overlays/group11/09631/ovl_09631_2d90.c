@@ -15,7 +15,7 @@ void bahamut_summon_fading_model_task(P8Task *);
 
 void bahamut_summon_start_lit_descent(void)
 {
-    CompactFadeScene *scene = (CompactFadeScene *)D_01B0A1E0;
+    CompactFadeScene *scene = (CompactFadeScene *)g_scene_work;
     void *s4;
     ModelTrail *trail;
     FadeActor *first;
@@ -24,7 +24,7 @@ void bahamut_summon_start_lit_descent(void)
     P8Task *t;
     int i;
 
-    s4 = *particle_mgr_get_shape_anim(D_01B0A0B8, 8);
+    s4 = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
         model_trail_init(trail, s4);
@@ -34,9 +34,9 @@ void bahamut_summon_start_lit_descent(void)
         trail++;
     }
     scene->set.enabled = 1;
-    particle_mgr_free(D_01B0A0B8, &scene->actors[1]);
+    particle_mgr_free(g_particle_mgr, &scene->actors[1]);
     first = &scene->actors[6];
-    particle_mgr_start(D_01B0A0B8, first, 6, 0, 0, 0, 0.3f);
+    particle_mgr_start(g_particle_mgr, first, 6, 0, 0, 0, 0.3f);
     {
         u8 *dst = (u8 *)scene->actors[6].position;
         u8 *src = (u8 *)scene->origin;
@@ -46,7 +46,7 @@ void bahamut_summon_start_lit_descent(void)
     first->rotation[1] = scene->set.yaw;
     first->scale[1] *= 1.5f;
     second = &scene->actors[7];
-    particle_mgr_start(D_01B0A0B8, second, 7, 0, 0, 0, 0.075f);
+    particle_mgr_start(g_particle_mgr, second, 7, 0, 0, 0, 0.075f);
     {
         u8 *dst = (u8 *)scene->actors[7].position;
         u8 *src = (u8 *)scene->origin;

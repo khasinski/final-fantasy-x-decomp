@@ -14,8 +14,8 @@ typedef struct {
     int idx62AC;
 } Ovl09209State_01b032b0;
 
-extern u8 D_01B0BC30[];
-extern Ovl09209State_01b032b0 *D_01B0BD58;
+extern u8 g_particle_mgr[];
+extern Ovl09209State_01b032b0 *g_scene_work;
 
 extern void diamond_dust_get_hand_pos(void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
@@ -27,10 +27,10 @@ static inline void copy_vec(void *dst, void *src)
 
 void diamond_dust_ice_block_start(void)
 {
-    Ovl09209State_01b032b0 *s = D_01B0BD58;
+    Ovl09209State_01b032b0 *s = g_scene_work;
     P8PObj *it = &s->items[s->idx62AC];
 
-    particle_mgr_start(D_01B0BC30, it, s->idx62AC, 0, 0, 0, 0.18f);
+    particle_mgr_start(g_particle_mgr, it, s->idx62AC, 0, 0, 0, 0.18f);
     copy_vec(&it->trans.f, &s->vec9F0);
     it->rot.v.y = s->f6278;
     it->offset.v.z = 90.0f;
@@ -39,10 +39,10 @@ void diamond_dust_ice_block_start(void)
 
 void diamond_dust_shiva_aura_start(void)
 {
-    P8PObj *it = &D_01B0BD58->items[1];
-    Ovl09209State_01b032b0 *s = D_01B0BD58;
+    P8PObj *it = &g_scene_work->items[1];
+    Ovl09209State_01b032b0 *s = g_scene_work;
 
-    particle_mgr_start(D_01B0BC30, it, 1, 0, 0, 0, 0.13f);
+    particle_mgr_start(g_particle_mgr, it, 1, 0, 0, 0, 0.13f);
     copy_vec(&s->items[1].trans.f, &s->vec9E0);
     it->rot.v.y = s->f6278;
     it->offset.v.z = -5.0f;

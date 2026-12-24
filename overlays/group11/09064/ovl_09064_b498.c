@@ -3,12 +3,12 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern s32 D_01B0A7C0;
-extern float D_01B003F0;
-extern float D_01B003F4;
-extern float D_01B003F8;
-extern HeapMgr D_01B004F8;
-extern Slot80 D_01B00530[];
+extern s32 g_scan_reticle_tt_scene;
+extern float g_reticle_part1_z;
+extern float g_reticle_part1_z_speed;
+extern float g_reticle_part0_z;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_scan_parts[];
 extern float g_pppWorldMatrix[4][4];
 extern float g_pppCameraMatrix[4][4];
 extern float g_pppWorldViewMatrix[4][4];
@@ -31,7 +31,7 @@ s32 scan_reticle_part_update(Slot80 *a0)
     float m40[4][4];
     float m80[4][4];
     float vC0[4];
-    int idx = a0 - D_01B00530;
+    int idx = a0 - g_scan_parts;
 
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
@@ -45,17 +45,17 @@ s32 scan_reticle_part_update(Slot80 *a0)
     sceVu0MulMatrix(m00, m00, m80);
 
     if (idx == 0) {
-        set_offset(vC0, &D_01B003F8, 0x800, a0);
+        set_offset(vC0, &g_reticle_part0_z, 0x800, a0);
     } else if (idx == 1) {
-        if (D_01B0A7C0 >= 116) {
-            D_01B003F0 -= D_01B003F4;
-            D_01B003F4 += 1.0f;
+        if (g_scan_reticle_tt_scene >= 116) {
+            g_reticle_part1_z -= g_reticle_part1_z_speed;
+            g_reticle_part1_z_speed += 1.0f;
             a0->scale[3] = (u16)((float)a0->scale[3] * 0.800000012f);
         }
         vC0[0] = 0.0f;
         vC0[1] = 0.0f;
         vC0[3] = 0.0f;
-        vC0[2] = D_01B003F0;
+        vC0[2] = g_reticle_part1_z;
     }
 
     sceVu0ApplyMatrix(vC0, m40, vC0);
@@ -67,9 +67,9 @@ s32 scan_reticle_part_update(Slot80 *a0)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
 
-    SelectParticleHeap(&D_01B004F8);
+    SelectParticleHeap(&g_particle_heap_mgr);
     if (_pppRunPart(a0, PARTICLE_STEP_CALLBACKS) != 0) {
-        SelectParticleHeap(&D_01B004F8);
+        SelectParticleHeap(&g_particle_heap_mgr);
         _pppAllFreePObject(a0);
         return 0;
     }

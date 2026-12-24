@@ -1,15 +1,15 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern int g_state_0044;
-extern int g_sym_0048;
-extern int g_sym_004c;
-extern u8 g_tick_0cfc;
-extern int g_sym_0908;
-extern u8 g_sym_0cd0[];
-extern u8 g_sym_0d20[];
-extern u8 g_sym_0d60[];
-extern u8 g_sym_b6f0[];
+extern int g_start_state;
+extern int g_ego_packet_ptr;
+extern int g_packet_buf_start;
+extern u8 g_ego_visit_mark;
+extern int g_effect_id;
+extern u8 g_precam_task_tag[];
+extern u8 g_precam_scene_root[];
+extern u8 g_precam_effect_root[];
+extern u8 g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
 
 extern int op_oef2_tex_clut_cue_check(int);
@@ -29,23 +29,23 @@ int ego_effect_wait_ready_and_step(void)
     void *m1[4];
 
     for (;;) {
-        switch (g_state_0044) {
+        switch (g_start_state) {
         case 0:
             if (op_et_cue_busy_check(2) == 0) {
-                g_state_0044++;
+                g_start_state++;
                 continue;
             }
             return 0;
         case 1:
             if (op_oef2_tex_clut_cue_check(2) == 0) {
-                g_state_0044++;
+                g_start_state++;
                 continue;
             }
             return 0;
         case 2:
             if (op_oef2_sound_cue_check(2) == 0) {
-                MsEffectReady(g_sym_0908, 0);
-                g_state_0044 = 4;
+                MsEffectReady(g_effect_id, 0);
+                g_start_state = 4;
                 break;
             }
             return 0;
@@ -53,18 +53,18 @@ int ego_effect_wait_ready_and_step(void)
         break;
     }
 
-    if (g_state_0044 >= 4) {
+    if (g_start_state >= 4) {
         func_002B37A0();
-        g_PppCurrentHeapMgr = g_sym_b6f0;
-        g_sym_0048 = g_sym_004c;
-        g_tick_0cfc++;
-        m1[0] = g_sym_0cd0;
+        g_PppCurrentHeapMgr = g_particle_heap_mgr;
+        g_ego_packet_ptr = g_packet_buf_start;
+        g_ego_visit_mark++;
+        m1[0] = g_precam_task_tag;
         EgoTaskTag_run_tasks(m1);
-        m0.node = g_sym_0d20;
-        m0.tag = g_tick_0cfc;
+        m0.node = g_precam_scene_root;
+        m0.tag = g_ego_visit_mark;
         EgoCtrl_visit(&m0);
-        m0.node = g_sym_0d60;
-        m0.tag = g_tick_0cfc;
+        m0.node = g_precam_effect_root;
+        m0.tag = g_ego_visit_mark;
         EgoCtrl_visit(&m0);
     }
     return 0;

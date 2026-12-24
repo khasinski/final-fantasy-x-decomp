@@ -17,8 +17,8 @@ typedef struct {
     void *pC8;
 } ObjAE0;
 
-extern ObjAE0 D_01B00AE0;
-extern ObjA310 *D_01B0A310;
+extern ObjAE0 g_targets;
+extern ObjA310 *g_scene_work;
 
 extern void *OVL_9437_GET_ELEM(int);
 extern int Ch_EnClip(void *, int);
@@ -26,8 +26,8 @@ extern void Ch_BindToElem(void *, void *, int);
 
 void OVL_9437_FUNC(void)
 {
-    ObjA310 *s3 = D_01B0A310;
-    ObjAE0 *s1 = &D_01B00AE0;
+    ObjA310 *s3 = g_scene_work;
+    ObjAE0 *s1 = &g_targets;
     void *s2 = 0;
     void *s0;
 

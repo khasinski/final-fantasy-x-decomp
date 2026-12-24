@@ -106,7 +106,7 @@ void rcdtTm2SendImage(Tim2Img *t, int bp, int bw) {
     sceGsSetDefLoadImage(li, bp, bw, t->texType, 0, 0, pic->width, pic->height);
     FlushCache(0);
     sceGsExecLoadImage(li, t->image);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 /* sends the w x h block at (x, y) of the image to GS memory at bp, position (dx, dy) */
@@ -121,7 +121,7 @@ void rcdtTm2SendRect(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int
     sceGsSetDefLoadImage(li, bp, bw, t->texType, dx, dy, bw8, bh2);
     FlushCache(0);
     sceGsExecLoadImage(li, buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     _rcFree(buf);
 }
 
@@ -151,7 +151,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
         sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, pic->clutColors / 16);
         FlushCache(0);
         sceGsExecLoadImage(li, t->clut);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
     } else if (pic->clutColors == 0x10) {
         memset(buf, 0, 0x400);
         *(Tim2Clut8 *)&buf[0] = ((Tim2Clut8 *)t->clut)[0];
@@ -159,7 +159,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
         sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
         FlushCache(0);
         sceGsExecLoadImage(li, buf);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
     }
 }
 

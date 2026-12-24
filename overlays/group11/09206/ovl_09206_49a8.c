@@ -6,8 +6,8 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern MeshEffect09206 *D_01B0C888;
-extern P8PppMgr D_01B0C700;
+extern MeshEffect09206 *g_scene_work;
+extern P8PppMgr g_particle_mgr;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -17,17 +17,17 @@ void effect_color_flash_start(ColorTrack *, s32);
 void effect_zoom_blur_start(Burst *, s32);
 
 void shiva_summon_cloak_burst_start(void) {
-    MeshEffect09206 *s3 = D_01B0C888;
+    MeshEffect09206 *s3 = g_scene_work;
     P8PObj *s2 = &s3->objects[4];
     float a, b;
 
-    particle_mgr_start(&D_01B0C700, s2, 0, 0, 0, 0, 0.0007f);
+    particle_mgr_start(&g_particle_mgr, s2, 0, 0, 0, 0, 0.0007f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     *(s2->rot.f + 1) = s3->heading;
     *(s2->trans.f + 1) -= 15.0f;
 
     s2 = &s3->objects[5];
-    particle_mgr_start(&D_01B0C700, s2, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&g_particle_mgr, s2, 0, 0, 0, 0, 0.000525f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     a = s3->heading + 0.785398185f;
     if (a > 3.14159274f) {
@@ -41,7 +41,7 @@ void shiva_summon_cloak_burst_start(void) {
     *(s2->trans.f + 1) -= 15.0f;
 
     s2++;
-    particle_mgr_start(&D_01B0C700, s2, 0, 0, 0, 0, 0.00035f);
+    particle_mgr_start(&g_particle_mgr, s2, 0, 0, 0, 0, 0.00035f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     b = s3->heading + -0.785398185f;
     if (b > 3.14159274f) {

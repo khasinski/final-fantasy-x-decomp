@@ -15,7 +15,7 @@ extern sceCdRMode g_MovieCdModeTable; /* read mode of the movie stream */
 
 extern struct MovWork *g_MovieDecodeWork;
 
-extern u8 D_0030DE25;
+extern u8 g_CdDiskOpenCheck;
 
 extern u8 *g_CdReadBuffer;
 
@@ -23,11 +23,11 @@ extern s8 g_CdReadErrDisp;
 
 extern char g_CdMediaNameDvdFile[]; /* "DVD FILE" */
 
-extern u8 D_0030DE41;
+extern u8 g_CdHddAvailable;
 
-extern int D_0030DE44;
+extern int g_CdInitStandbyFlag;
 
-extern s8 D_0030DE50;
+extern s8 g_HddErr;
 
 extern s8 g_HddMounted;
 
@@ -354,7 +354,7 @@ extern int g_MsCameraPriorityMask;
 
 extern sptr g_MovieWorkBase;
 
-extern int D_00307F2C;
+extern int g_SgFrameCount;
 
 extern float g_RcbgWorldMatrix[16];
 
@@ -382,7 +382,7 @@ extern char g_CdAssertDvdModeOnlyPcLoad[]; /* assert text "PCload  DVD MODE ONLY
 
 extern u8 g_SaReadBuf[0x4000]; /* stack for the completion callback, see sa_read_callback */
 
-extern int D_0030D414;
+extern int g_MovieDebugUpdateMode;
 
 extern int g_HddInstallBusy;
 
@@ -420,9 +420,9 @@ typedef struct HddHead {
     u8 pad_11[7];
 } HddHead;
 
-extern TexAnimSlot D_0078D898[64];
+extern TexAnimSlot g_TexAnimSlots[64];
 
-extern HddHead D_00597490[];
+extern HddHead g_HddHeads[];
 
 extern s8 g_HddInstallInfo;
 
@@ -460,7 +460,7 @@ extern s8 g_SaMenuMoveAllowed;
 
 extern u16 g_SaMenuPadRep;
 
-extern s8 D_005661F4;
+extern s8 g_HddMode;
 
 void yiRender_destroy(YiRenderWork *s);
 
@@ -476,7 +476,7 @@ typedef struct MovieAc3Block {
     u8 b[0x2300];
 } MovieAc3Block;
 
-/* The work of the movie player in movie_str.c: g_MovieWork, D_0030DDF0. (MovieWork belongs to the movies played from memory.) */
+/* The work of the movie player in movie_str.c: g_MovieWork, g_MovieStrWork. (MovieWork belongs to the movies played from memory.) */
 typedef struct MovieStrWork {
     u8 quantMatrix[2][0x40];     /* intra and non-intra, in the scan order of the IPU */
     u8 taskStack[0x10000];       /* for MovieViewer_PlayLoop */
@@ -590,7 +590,7 @@ void set_movie_camera_data(float *data, int width, int height, MovieStrWork *wor
 extern int g_MovieReady;
 
 extern MovieStrWork *g_MovieWork;
-extern MovieStrWork *D_0030DDF0; /* the same, set by MovieViewer_Init */
+extern MovieStrWork *g_MovieStrWork; /* the same, set by MovieViewer_Init */
 
 extern char g_MovieSyncWaitMsg[]; /* "SYNC WAIT !!!" */
 

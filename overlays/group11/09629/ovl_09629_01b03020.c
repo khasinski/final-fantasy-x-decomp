@@ -13,7 +13,7 @@ typedef struct Obj3020 {
 
 extern u8 draws_sword_blade_trail_task[];
 
-extern void func_01B05E20(void *msg);
+extern void EgoChr_get_bone_mtx_thunk(void *msg);
 
 void draws_sword_blade_trail_start(Obj3020 *a0, void *a1)
 {
@@ -34,7 +34,7 @@ void draws_sword_blade_trail_start(Obj3020 *a0, void *a1)
     p[1] = (void *)250;
     msg[0] = a1;
     msg[2] = mtx;
-    func_01B05E20(p);
+    EgoChr_get_bone_mtx_thunk(p);
 
     vec[0] = 0.0f;
     vec[1] = 10.0f;

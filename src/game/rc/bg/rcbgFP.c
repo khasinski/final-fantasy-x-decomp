@@ -13,13 +13,13 @@ void rcbgSetWorldMatrix(void *dst) {
 }
 
 void rcbgSetClipMatrix(float a, float b, float c, float d, float e) {
-    sceVu0UnitMatrix(D_00313910);
-    D_00313910[15] = 0;
-    D_00313910[11] = 1.0f;
-    D_00313910[0] = (c + c) / a;
-    D_00313910[5] = (c + c) / b;
-    D_00313910[10] = (e + d) / (e - d);
-    D_00313910[14] = e * -2.0f * d / (e - d);
+    sceVu0UnitMatrix(g_RcbgClipMatrix);
+    g_RcbgClipMatrix[15] = 0;
+    g_RcbgClipMatrix[11] = 1.0f;
+    g_RcbgClipMatrix[0] = (c + c) / a;
+    g_RcbgClipMatrix[5] = (c + c) / b;
+    g_RcbgClipMatrix[10] = (e + d) / (e - d);
+    g_RcbgClipMatrix[14] = e * -2.0f * d / (e - d);
 }
 
 void rcbgSetClipMatrixFromScreen(void) {
@@ -27,8 +27,8 @@ void rcbgSetClipMatrixFromScreen(void) {
 }
 
 void rcbgUpdateMatrix(void) {
-    sceVu0MulMatrix(g_RcbgViewWorldMatrix, D_003142A0, g_RcbgWorldMatrix);
-    sceVu0MulMatrix(g_RcbgClipWorldMatrix, D_00313910, g_RcbgViewWorldMatrix);
+    sceVu0MulMatrix(g_RcbgViewWorldMatrix, ms_camera_matrix, g_RcbgWorldMatrix);
+    sceVu0MulMatrix(g_RcbgClipWorldMatrix, g_RcbgClipMatrix, g_RcbgViewWorldMatrix);
     sceVu0MulMatrix(g_RcbgScreenWorldMatrix, g_ScreenMatrix, g_RcbgViewWorldMatrix);
 }
 

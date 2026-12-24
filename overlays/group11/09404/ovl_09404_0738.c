@@ -1,8 +1,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 1: 0x01B00738..0x01B00D68, 15 functions) */
 #include "rcef_overlay.h"
 
-extern RcefObj *D_01B01370;
-extern s32 D_01B01374;
+extern RcefObj *g_shell_obj;
+extern s32 g_smoke_trail_frames_left;
 extern s32 g_RcefMainCaster;
 
 void rcefColorFade(unsigned char r0, unsigned char g0, unsigned char b0, unsigned char a0, unsigned char r1, unsigned char g1, unsigned char b1, unsigned char a1, int frames);
@@ -26,8 +26,8 @@ extern void mortar_ground_blast_par_task(W3Task *t);
 
 void mortar_seq_init_wait_cue(W3Task *t)
 {
-    D_01B01370 = 0;
-    D_01B01374 = 60;
+    g_shell_obj = 0;
+    g_smoke_trail_frames_left = 60;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -59,7 +59,7 @@ void mortar_seq_darken_and_charge(W3Task *t)
 {
     rcefColorSet(0, 0, 0, 0x40, 15);
     rcefPlaySe(0);
-    rcefMainCreateTask(&D_00313CB0, mortar_charge_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, mortar_charge_par_task);
     rcefTaskSetSeq(t, mortar_seq_fire_motion_delay24);
     rcefTaskWait(t, 36);
 }
@@ -73,13 +73,13 @@ void mortar_seq_fire_motion_delay24(W3Task *t)
 
 void mortar_seq_launch_shell_wait_motion(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
     RcefObj *r;
 
     rcefColorFade(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 8);
-    rcefMainCreateTask(&D_00313CB0, mortar_muzzle_par_task);
-    r = rcefMainCreateTask(&D_00313CB0, mortar_shell_arc_par_task);
-    D_01B01370 = r;
+    rcefMainCreateTask(&g_RcefMainCtx, mortar_muzzle_par_task);
+    r = rcefMainCreateTask(&g_RcefMainCtx, mortar_shell_arc_par_task);
+    g_shell_obj = r;
     rcefTaskSetSeq(t, mortar_seq_recoil_motion_delay30);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -97,7 +97,7 @@ void mortar_seq_impact_flash_damage(W3Task *t)
     rcefColorFade(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 12);
     rcefPlaySe(1);
     rcefSetDamage(-5, 0);
-    rcefMainCreateTask(&D_00313CB0, mortar_ground_blast_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, mortar_ground_blast_par_task);
     rcefTaskSetSeq(t, mortar_seq_restore_color_delay20);
     rcefTaskCallSeq(t, rcefTaskWaitColorSeq);
 }
@@ -135,7 +135,7 @@ void mortar_charge_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.caster, 6);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 6);
     o->pos[0] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = -20.0f;
@@ -146,7 +146,7 @@ void mortar_charge_par_task(W3Task *t)
     o->rot[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.25f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 3);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -155,7 +155,7 @@ void mortar_muzzle_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.caster, 6);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 6);
     o->pos[0] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = -13.0f;
@@ -166,7 +166,7 @@ void mortar_muzzle_par_task(W3Task *t)
     o->rot[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.15f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }

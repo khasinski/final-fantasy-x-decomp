@@ -18,21 +18,21 @@ again:
 
     case 0x10:
         w->index = 0;
-        w->timer = D_01B00710[0];
+        w->timer = g_laser_burst_delay_frames[0];
         w->state = 0x11;
         /* fallthrough */
     case 0x11:
         if (w->timer > 0) {
             break;
         }
-        ego_vec_init(&w->chargePos[w->index], &D_01B00B08);
-        point.x = D_01B00720[w->index];
+        ego_vec_init(&w->chargePos[w->index], &g_scene_root);
+        point.x = g_laser_burst_offset_x[w->index];
         point.y = 0.0f;
         point.z = 0.0f;
         point.w = 1.0f;
         sceVu0ApplyMatrix(&w->chargePos[w->index].v, w->mat.mA0, &point);
 
-        ego_vec_init(&w->chargeScale[w->index], &D_01B00B08);
+        ego_vec_init(&w->chargeScale[w->index], &g_scene_root);
         w->chargeScale[w->index].v.x = 1.0f;
         w->chargeScale[w->index].v.y = 1.0f;
         w->chargeScale[w->index].v.z = 1.0f;
@@ -41,13 +41,13 @@ again:
         } else {
             w->chargeScale[w->index].v.w = (frnd() * 0.3f + 0.0f) * 0.8f;
         }
-        ego_std_mat_init(&w->chargeMat[w->index], &D_01B00B08, &D_01B008E0, &w->chargePos[w->index], &D_01B008B0,
+        ego_std_mat_init(&w->chargeMat[w->index], &g_scene_root, &g_root_mat, &w->chargePos[w->index], &g_root_rot,
                          &w->chargeScale[w->index]);
-        ego_part_init(&w->chargePart[w->index], &D_01B00B28, &w->chargeMat[w->index], D_01B2E0D4, &D_01B2E0A8, 0);
+        ego_part_init(&w->chargePart[w->index], &g_effect_root, &w->chargeMat[w->index], g_particle_cfg, &g_particle_heap_mgr, 0);
         point.x = w->chargeScale[w->index].v.w;
         ego_shake_start(w->shake, point.x * 3.0f, point.x * 8.0f, point.x * 12.0f, point.x * 20.0f, 25.0f, 0);
         if (w->index == 0) {
-            ego_se_init(&w->se, &D_01B00B08, &D_01B008E0, &w->position, D_01B00640, 2);
+            ego_se_init(&w->se, &g_scene_root, &g_root_mat, &w->position, g_effect_oef2, 2);
             ego_se_start(&w->se, 0);
         }
         w->index++;
@@ -58,16 +58,16 @@ again:
             for (i = 0; i < w->targets->count; i++) {
                 LaserTarget *target = LASER_TARGET(w->targets, i);
 
-                MsDamageSetMotion(target->chr.id, D_01B006A0[MsRnd() & 1], 1);
+                MsDamageSetMotion(target->chr.id, g_damage_motion_kinds[MsRnd() & 1], 1);
             }
-            w->timer = D_01B00710[w->index];
+            w->timer = g_laser_burst_delay_frames[w->index];
         }
         break;
 
     case 0x12:
         if (w->timer <= 0) {
             for (i = 0; i < w->targets->count; i++) {
-                MsSetDamage(D_01B00730, w->targets->chrs[i].id, 0);
+                MsSetDamage(g_caster_id, w->targets->chrs[i].id, 0);
             }
             w->state = 0x1000;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

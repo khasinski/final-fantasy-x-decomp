@@ -1,8 +1,8 @@
 #include "particle_draw_setup.h"
 
-extern ParticleScene9649 *D_01B0B1F8;
+extern ParticleScene9649 *g_scene_work;
 
 void hellfire_draw_state_init(void)
 {
-    InitParticleDraw(&D_01B0B1F8->draw);
+    InitParticleDraw(&g_scene_work->draw);
 }

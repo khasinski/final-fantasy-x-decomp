@@ -14,10 +14,10 @@ void TkSetSyncH(s32 unused, u16 b, s32 c) {
     D_0078B138[c] = -1;
 }
 
-void func_002D41D8(void) {
+void TkInitPadStub(void) {
 }
 
-void func_002D41E0(void) {
+void TkSyncVStub(void) {
 }
 
 void TkRestartSyncH(int v) {
@@ -30,7 +30,7 @@ s32 TkGetSyncH(s32 i) {
     return g_TkSyncHTable[i];
 }
 
-void func_002D4210(void) {
+void TkInitWorkStub(void) {
 }
 
 float CIsin(float x) {
@@ -129,7 +129,7 @@ s32 Math_CosTable(s32 a) {
     return Math_SinTable(a + 0x2000);
 }
 
-extern float D_00576040;
+extern float g_MathAtan2XZZeroAngle;
 
 float Math_Atan2XZ(float a, float b, float c, float d)
 {
@@ -144,7 +144,7 @@ float Math_Atan2XZ(float a, float b, float c, float d)
     }
     if (__builtin_fabsf(dy) == 0.0f) {
         if (dx >= 0.0f) {
-            return D_00576040;
+            return g_MathAtan2XZZeroAngle;
         }
         return 3.1415927f;
     }

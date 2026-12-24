@@ -57,7 +57,7 @@ int TkGetIopModLoadedMask(void)
 
 int FFXGetHddEnable(void)
 {
-    return D_005661EC;
+    return g_TkHddEnable;
 }
 
 int TkInitHddEnable(void)
@@ -73,7 +73,7 @@ int TkInitHddEnable(void)
         ok = 0;
     }
     ret = printf(g_TkHddEnableFmt, ok);
-    D_005661EC = ok;
+    g_TkHddEnable = ok;
     return ret;
 }
 
@@ -248,8 +248,8 @@ void TkSg_IOPInit(void)
             }
         }
 
-    func_001660B8();
-    EE_PROTO(s32 (*)(int), func_00164A70)(hdd_flag);
+    hdd_IopInitHookStub();
+    EE_PROTO(s32 (*)(int), CdSetHddAvailable)(hdd_flag);
     if (ffx_debugmode != 0) {
         func_2031988();
     }

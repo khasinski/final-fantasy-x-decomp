@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void g_fn_ba8(void *);
-extern void g_fn_c88(void *);
+extern void EgoChr_check_motion_thunk(void *);
+extern void EgoChr_play_motion_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef struct {
@@ -28,12 +28,12 @@ loop:
     case 10:
         msg0.a = *(int *)(s0 + 0x1C);
         msg0.b = 0xB8;
-        g_fn_c88(&msg0);
+        EgoChr_play_motion_thunk(&msg0);
         *(u32 *)(s0 + 0x18) += 1;
         break;
     case 11:
         msg0.a = *(int *)(s0 + 0x1C);
-        g_fn_ba8(&msg0);
+        EgoChr_check_motion_thunk(&msg0);
         if (msg0.b != 0) {
             *(u32 *)(s0 + 0x18) = 20;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -43,7 +43,7 @@ loop:
         Msg *p = &msg1;
         p->a = *(int *)(s0 + 0x1C);
         p->b = 0xB9;
-        g_fn_c88(p);
+        EgoChr_play_motion_thunk(p);
         *(u32 *)(s0 + 0x18) += 1;
         break;
     }
@@ -53,13 +53,13 @@ loop:
         Msg *p = &msg1;
         p->a = *(int *)(s0 + 0x1C);
         p->b = 0xBA;
-        g_fn_c88(p);
+        EgoChr_play_motion_thunk(p);
         *(u32 *)(s0 + 0x18) += 1;
         break;
     }
     case 31:
         msg1.a = *(int *)(s0 + 0x1C);
-        g_fn_ba8(&msg1);
+        EgoChr_check_motion_thunk(&msg1);
         if (msg1.b != 0) {
             *(u32 *)(s0 + 0x18) = 40;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -69,7 +69,7 @@ loop:
         Msg *p = &msg2;
         p->a = *(int *)(s0 + 0x1C);
         p->b = 0xBB;
-        g_fn_c88(p);
+        EgoChr_play_motion_thunk(p);
         *(u32 *)(s0 + 0x18) += 1;
         break;
     }
@@ -84,18 +84,18 @@ loop:
         Msg *p = &msg2;
         p->a = *(int *)(s0 + 0x1C);
         p->b = 0xBD;
-        g_fn_c88(p);
+        EgoChr_play_motion_thunk(p);
         *(u32 *)(s0 + 0x18) += 1;
         break;
     }
     case 61:
         msg2.a = *(int *)(s0 + 0x1C);
-        g_fn_ba8(&msg2);
+        EgoChr_check_motion_thunk(&msg2);
         if (msg2.b != 0) {
             Msg *p = &msg3;
             p->a = *(int *)(s0 + 0x1C);
             p->b = 0xBC;
-            g_fn_c88(p);
+            EgoChr_play_motion_thunk(p);
             *(u32 *)(s0 + 0x18) += 1;
         }
         break;

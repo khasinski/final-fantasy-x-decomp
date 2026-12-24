@@ -3,7 +3,7 @@
  */
 #include "common.h"
 
-extern u8 D_01B00740[];
+extern u8 g_targets[];
 
 int rand(void);
 void hellbiter_bite_strike_task(void);
@@ -12,7 +12,7 @@ void effect_task_enqueue(void *p);
 
 void hellbiter_spawn_bite_tasks(void)
 {
-    int n = *(int *)(D_01B00740 + 4) - 3;
+    int n = *(int *)(g_targets + 4) - 3;
     int i;
     u8 *t;
 

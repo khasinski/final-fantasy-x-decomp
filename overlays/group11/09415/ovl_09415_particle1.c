@@ -2,24 +2,24 @@
 #include "particle_runtime.h"
 #include "ovl_globals.h"
 void sceVu0MulMatrix(void *,void *,void *);
-extern HeapMgr D_01B005B8;
-extern int D_01B00594;
-int func_01B01CA8(char *,...);
-extern char D_01B02910[];
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+int effect_debug_log(char *,...);
+extern char g_msg_splash_close[];
 
 int sahagin_dive_splash_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B005B8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int sahagin_dive_splash_close(Slot80 *p)
 {
-    g_PppCurrentHeapMgr = &D_01B005B8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
-    func_01B01CA8(D_01B02910,D_01B00594);
+    effect_debug_log(g_msg_splash_close,g_effect_frame);
     return 1;
 }

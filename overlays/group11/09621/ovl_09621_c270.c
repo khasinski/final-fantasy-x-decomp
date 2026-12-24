@@ -10,7 +10,7 @@ typedef struct {
     float depth;
 } EgoCamInit;
 
-extern EgoClass D_01B05170; /* EgoCam */
+extern EgoClass g_ego_cam_class; /* EgoCam */
 extern int MsEffectCameraGet(int, int, int);
 extern int MsCameraResetMove(int, int);
 
@@ -18,7 +18,7 @@ int EgoCam_init_no_pause(EgoCamInit *arg)
 {
     EgoCam *cam = arg->cam;
 
-    EgoAttachNode(&cam->node, arg->parent, &D_01B05170);
+    EgoAttachNode(&cam->node, arg->parent, &g_ego_cam_class);
     OVL_CAMERA_RESET(&cam->eye);
     cam->targetSource = 0;
     cam->eyeSource = 0;

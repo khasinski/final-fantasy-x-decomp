@@ -1,6 +1,6 @@
 /* 09535 rank helper (112 B). */
 
-extern int g_ovl_64a0;
+extern int g_effect_id;
 
 extern int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC);
 extern int effect_target_get_chr_id(int);
@@ -9,7 +9,7 @@ int osmose_beam_get_damage_tier(void)
 {
     int dmg;
 
-    MsGetDamageInfoNext(g_ovl_64a0, effect_target_get_chr_id(-1), 0, &dmg, 0);
+    MsGetDamageInfoNext(g_effect_id, effect_target_get_chr_id(-1), 0, &dmg, 0);
     if (dmg >= 0) {
         return 0;
     }

@@ -143,7 +143,7 @@ s32 CDfileSize_PC(s32 id) {
     if (size != 0) {
         return size;
     }
-    if (D_005661F4 != 0) {
+    if (g_HddMode != 0) {
         size = CDfileSize_CD(id);
     } else {
         idx = cd->groupBase + id;
@@ -298,7 +298,7 @@ void sa_HddExFileRead(void)
                 }
                 sceClose(fd);
                 FlushCache(0);
-            } else if (D_005661F4 != 0) {
+            } else if (g_HddMode != 0) {
                 int total;
                 int sectors;
                 int rest;
@@ -397,17 +397,17 @@ void sa_HddExFileRead(void)
 
 void PcFileTblSet(const char *name)
 {
-    if (D_0078E498.fileNames != 0) {
-        user_free(D_0078E498.fileNames, 10);
+    if (g_CdSys.fileNames != 0) {
+        user_free(g_CdSys.fileNames, 10);
     }
-    D_0078E498.fileNames = pc_ReadWholeFileDebugMem(name, 0);
+    g_CdSys.fileNames = pc_ReadWholeFileDebugMem(name, 0);
 }
 
 void pc_fat_index_filename_set(void)
 {
     u8 language[3]; /* two-letter code and the terminating NUL */
     MsSetCountryName(language);
-    if (D_005661F4 == 0)
+    if (g_HddMode == 0)
     {
         g_BtlFatIndexFileName[BATTLE_LANG_OFFSET] = language[0];
         g_BtlFatIndexFileName[BATTLE_LANG_OFFSET + 1] = language[1];
@@ -415,18 +415,18 @@ void pc_fat_index_filename_set(void)
         g_BtlGroupOffsetsFileName[BATTLE_LANG_OFFSET + 1] = language[1];
         g_BtlFileNamesFileName[BATTLE_LANG_OFFSET] = language[0];
         g_BtlFileNamesFileName[BATTLE_LANG_OFFSET + 1] = language[1];
-        D_0078E498.fat = pc_ReadWholeFile(g_BtlFatIndexFileName, 0);
-        D_0078E498.groupOffsets = pc_ReadWholeFile(g_BtlGroupOffsetsFileName, 0);
-        D_0078E498.fileNames = pc_ReadWholeFileDebugMem(g_BtlFileNamesFileName, 0);
+        g_CdSys.fat = pc_ReadWholeFile(g_BtlFatIndexFileName, 0);
+        g_CdSys.groupOffsets = pc_ReadWholeFile(g_BtlGroupOffsetsFileName, 0);
+        g_CdSys.fileNames = pc_ReadWholeFileDebugMem(g_BtlFileNamesFileName, 0);
         return;
     }
     g_CdIdxFatFileName[CDIDX_LANG_OFFSET] = language[0];
     g_CdIdxFatFileName[CDIDX_LANG_OFFSET + 1] = language[1];
     g_CdIdxGroupOffsetsFileName[CDIDX_LANG_OFFSET] = language[0];
     g_CdIdxGroupOffsetsFileName[CDIDX_LANG_OFFSET + 1] = language[1];
-    D_0078E498.fat = pc_ReadWholeFile(g_CdIdxFatFileName, 0);
-    D_0078E498.groupOffsets = pc_ReadWholeFile(g_CdIdxGroupOffsetsFileName, 0);
-    D_0078E498.fileNames = 0;
+    g_CdSys.fat = pc_ReadWholeFile(g_CdIdxFatFileName, 0);
+    g_CdSys.groupOffsets = pc_ReadWholeFile(g_CdIdxGroupOffsetsFileName, 0);
+    g_CdSys.fileNames = 0;
 }
 
 u8 *pc_module_sizetbl_set(void)

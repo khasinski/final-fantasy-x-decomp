@@ -3,15 +3,15 @@
 
 /* Shared extern declarations for overlay container 09086. */
 extern unsigned char D_01B00890[];
-extern unsigned char D_01B008C0[];
+extern unsigned char g_root_rot[];
 extern unsigned char D_01B008F0[];
 extern unsigned char D_01B00B00[];
 extern unsigned char D_01B00B40[];
 extern unsigned char D_01B00DE0[];
-extern unsigned char D_01B01EF0[];
+extern unsigned char g_prop_pos[];
 extern unsigned char D_01B022F0[];
 extern void fn_01b12760(void *);
-extern void func_01B0B330(void *);
+extern void EgoChr_set_clip_thunk(void *);
 extern void func_01B0F5A0(void *);
 extern void func_01B11310(void *);
 extern unsigned char g_sym_0860[];

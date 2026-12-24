@@ -8,7 +8,7 @@ typedef struct {
     EgoNode *parent;
 } BgLightInit;
 
-extern EgoClass D_01B050F0; /* EgoBgValL */
+extern EgoClass g_ego_bg_val_l_class; /* EgoBgValL */
 extern void yiGetBackColor(void *);
 extern void yiGetFogColor(void *);
 extern void yiSetColorScale(void *);
@@ -20,7 +20,7 @@ void EgoBgValL_init(void *message)
     BgLightInit *arg = message;
     EgoBgValL *light = arg->light;
 
-    EgoAttachNode(&light->node, arg->parent, &D_01B050F0);
+    EgoAttachNode(&light->node, arg->parent, &g_ego_bg_val_l_class);
     yiGetBackColor(&light->mapColor);
     yiGetFogColor(&fog);
     {

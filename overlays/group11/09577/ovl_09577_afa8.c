@@ -1,7 +1,7 @@
 #include "p6_overlay.h"
 #include "p6_attach.h"
 
-extern EgoClass D_01B05AE0; /* EgoDttTail */
+extern EgoClass g_ego_dtt_tail_class; /* EgoDttTail */
 
 typedef struct {
     EgoNode node;
@@ -16,6 +16,6 @@ typedef struct {
 
 void EgoDttTail_init(ArgAFA8 *a)
 {
-    EgoAttachNode(&a->obj->node, a->parent, &D_01B05AE0);
+    EgoAttachNode(&a->obj->node, a->parent, &g_ego_dtt_tail_class);
     a->obj->p1C = a->p08;
 }

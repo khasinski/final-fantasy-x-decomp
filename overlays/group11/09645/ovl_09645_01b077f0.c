@@ -8,7 +8,7 @@ typedef struct Ovl09645Work2 {
     float f29F0;
 } Ovl09645Work2;
 
-extern u8 D_01B00B18[];
+extern u8 g_task_tag[];
 
 void unused_anima_summon_scene_task(void *);
 void EgoTask_init(void *);
@@ -23,7 +23,7 @@ void unused_anima_summon_scene_start(Ovl09645Work2 *a0)
     args[2] = a0;
     EgoTask_init(args);
 
-    args[0] = D_01B00B18;
+    args[0] = g_task_tag;
     args[1] = a0->f29D0;
     EgoTaskTag_push_back(args);
 

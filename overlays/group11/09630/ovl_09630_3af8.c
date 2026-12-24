@@ -1,20 +1,20 @@
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
 
-extern P8PppMgr D_01B0BF48;
-extern MeshEffect09630 *D_01B0C0B0;
+extern P8PppMgr g_particle_mgr;
+extern MeshEffect09630 *g_scene_work;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 
 void shiva_summon_ice_pillar_start(void) {
-    MeshEffect09630 *s0 = D_01B0C0B0;
+    MeshEffect09630 *s0 = g_scene_work;
     P8PObj *s1 = &s0->objects[3];
     BlurTrack *v1;
     ParticleShake *p;
 
-    particle_mgr_start(&D_01B0BF48, s1, 3, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, s1, 3, 0, 0, 0, 0.12f);
     MMI_COPY_VEC_A3(s1->trans.f, s0->emissionPosition.f);
     *(s1->rot.f + 1) = s0->heading;
     *(s1->trans.f + 1) -= 1.0f;

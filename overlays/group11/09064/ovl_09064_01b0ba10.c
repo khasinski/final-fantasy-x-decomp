@@ -3,21 +3,21 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B003FC;
-extern s32 D_01B00400;
-extern float D_01B00408;
-extern s32 D_01B00344;
-extern s32 D_01B00460;
-extern s32 D_01B00468;
+extern s32 g_cue_done;
+extern s32 g_ready_sent;
+extern float g_target_radius_scale;
+extern s32 g_scene_started;
+extern s32 g_before_wot_hook_id;
+extern s32 g_target_count;
 struct Chr;
-extern struct Chr *D_01B00470[];
-extern struct Chr *D_01B00338[];
+extern struct Chr *g_target_chrs[];
+extern struct Chr *g_target_weapon_chrs[];
 extern void scan_before_wot_draw_cb(void *arg0, void *arg1);
-extern u8 D_01B0A780[];
-extern float D_01B0A790[];
-extern float D_01B0A7A0;
-extern float D_01B0A7A4;
-extern float D_01B0E8E0;
+extern u8 g_target_center_pos[];
+extern float g_target_neg_z_dir[];
+extern float g_target_thickness;
+extern float g_target_height;
+extern float g_target_diagonal_scaled;
 
 extern void MsGetChrCenterPos(s32 a0, void *a1);
 extern float Ch_GetThicknessBtlCam(struct Chr *chr);
@@ -37,63 +37,63 @@ s32 scan_ovl_ready_update(void)
         return 0;
     }
 
-    if (D_01B003FC == 0) {
+    if (g_cue_done == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
-        D_01B003FC++;
+        g_cue_done++;
     }
 
-    if (D_01B00400 == 0) {
-        D_01B00400 = 1;
-        MsEffectReady(D_01B0045C, 1);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 1);
     }
 
-    if (D_01B00404 == 0) {
-        if (MsEffectMotionLevel(D_01B0045C) > 0) {
-            D_01B00404++;
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) > 0) {
+            g_motion_ready++;
         } else {
             return 1;
         }
     }
 
-    if (D_01B00340 == 0) {
+    if (g_scan_success == 0) {
         return 1;
     }
 
-    if (D_01B00344 == 0) {
-        D_01B00460 = op_func_before_wot_set(scan_before_wot_draw_cb, 0, 0, 0);
+    if (g_scene_started == 0) {
+        g_before_wot_hook_id = op_func_before_wot_set(scan_before_wot_draw_cb, 0, 0, 0);
         op_wot_triger(1);
 
-        for (i = 0; i < D_01B00468; i++) {
-            Ch_DrawSetSituation(D_01B00470[i], 1);
+        for (i = 0; i < g_target_count; i++) {
+            Ch_DrawSetSituation(g_target_chrs[i], 1);
         }
 
         for (i = 0; i < 2; i++) {
-            if (D_01B00338[i] != 0) {
-                Ch_DrawSetSituation(D_01B00338[i], 1);
+            if (g_target_weapon_chrs[i] != 0) {
+                Ch_DrawSetSituation(g_target_weapon_chrs[i], 1);
             }
         }
 
-        MsGetChrCenterPos(*D_01B00464, D_01B0A780);
-        D_01B0A7A0 = Ch_GetThicknessBtlCam(D_01B00470[0]);
-        D_01B0A7A4 = Ch_GetFixHeight(D_01B00470[0]);
-        Ch_GetRootGlobalMatrix(D_01B00470[0], mtx);
-        sceVu0CopyVector(D_01B0A790, &mtx[8]);
-        sceVu0Normalize(D_01B0A790, D_01B0A790);
-        sceVu0ScaleVectorXYZ(D_01B0A790, D_01B0A790, -1.0f);
+        MsGetChrCenterPos(*g_target_ids, g_target_center_pos);
+        g_target_thickness = Ch_GetThicknessBtlCam(g_target_chrs[0]);
+        g_target_height = Ch_GetFixHeight(g_target_chrs[0]);
+        Ch_GetRootGlobalMatrix(g_target_chrs[0], mtx);
+        sceVu0CopyVector(g_target_neg_z_dir, &mtx[8]);
+        sceVu0Normalize(g_target_neg_z_dir, g_target_neg_z_dir);
+        sceVu0ScaleVectorXYZ(g_target_neg_z_dir, g_target_neg_z_dir, -1.0f);
         scan_set_party_visible(0);
 
-        p = MsGetTargetLinkList(D_01B0045C, &cnt);
+        p = MsGetTargetLinkList(g_effect_id, &cnt);
         for (j = 0; j < cnt; j++) {
             MsSetChrVisible(p[j], 1);
         }
 
-        D_01B00344++;
+        g_scene_started++;
     }
 
-    if (D_01B00344 != 0) {
-        D_01B0E8E0 = (float)sqrt(D_01B0A7A0 * D_01B0A7A0 + D_01B0A7A4 * D_01B0A7A4) * D_01B00408;
+    if (g_scene_started != 0) {
+        g_target_diagonal_scaled = (float)sqrt(g_target_thickness * g_target_thickness + g_target_height * g_target_height) * g_target_radius_scale;
     }
 
     return 1;

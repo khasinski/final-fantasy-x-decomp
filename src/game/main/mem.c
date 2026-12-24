@@ -304,7 +304,7 @@ void _Sg_MemCheckMCBerr(R0Blk *b)
 
 void Sg_MemErrMCB(R0Blk *blk, char *msg, int c) /* DEBT(TYPE): msg and c are passed by the callers but unused here */
 {
-    func_0011CB08(blk, 0);
+    Sg_MemDumpMCB(blk, 0);
     _Sg_MemDump(&g_SgMemHeaps[(blk->flags >> 27) & 3]);
 }
 
@@ -329,19 +329,19 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
         do {
             if (blk->chk) {
                 if (blk->sum != Sg_MemGetSum((R0Blk *)blk)) {
-                    func_0011CB08((R0Blk *)blk, 0);
+                    Sg_MemDumpMCB((R0Blk *)blk, 0);
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&g_SgMemHeaps[blk->heap_id]);
-                    func_0011CB08((R0Blk *)blk, 0);
+                    Sg_MemDumpMCB((R0Blk *)blk, 0);
                     yiAssert(0, g_SgMemCheckHeapAssertName, g_SgMemChecksumErrorMsg);
                 }
             }
             if (blk->end != 0) {
                 if (Sg_MemCheckMCB((R0Blk *)blk->end) != 0) {
-                    func_0011CB08((R0Blk *)blk, 0);
+                    Sg_MemDumpMCB((R0Blk *)blk, 0);
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&g_SgMemHeaps[blk->heap_id]);
-                    func_0011CB08((R0Blk *)blk, 0);
+                    Sg_MemDumpMCB((R0Blk *)blk, 0);
                     yiAssert(0, g_SgMemCheckHeapAssertName, g_SgMemBrokenMsg);
                 }
             }
@@ -614,7 +614,7 @@ void Sg_MemDumpFile(s32 *p, s32 a)
     }
 }
 
-void func_0011CB08(R0Blk *h, s32 idx) /* DEBT(TYPE): second argument is passed by the callers but unused here */
+void Sg_MemDumpMCB(R0Blk *h, s32 idx) /* DEBT(TYPE): second argument is passed by the callers but unused here */
 {
     s32 k = h->flags & 0xF;
 
@@ -636,7 +636,7 @@ void _Sg_MemDump(void *heap)
     if (block != 0) {
         do {
             if ((u32)((char *)block->end - (char *)block - sizeof(R0Blk)) >= 0x40U || (block->flags & 0xF)) {
-                func_0011CB08(block, index);
+                Sg_MemDumpMCB(block, index);
             }
             block = block->end;
             index++;

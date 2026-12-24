@@ -94,9 +94,9 @@ s8 Native_70db_btlGetAnimaChainOff(void) {
 int Native_70d9_btlExeAnimaChainOff(void) {
     BtlChr *c = MsGetChr(0xD);
     if (c->chr != 0) {
-        Ch_ModelSetHide(c->chr, 1, D_003172F0.animaChainOff);
+        Ch_ModelSetHide(c->chr, 1, btl.animaChainOff);
     }
-    return D_003172F0.animaChainOff;
+    return btl.animaChainOff;
 }
 
 int Native_7102_btlFaseTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -129,8 +129,8 @@ int Native_7103_btlFaseTargetXYZ(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
 }
 
 s8 Native_710a_btlSetSummonTiming(void) {
-    s8 r = D_003172F0.chrMotionOutStarted;
-    D_003172F0.chrMotionOutStarted = 1;
+    s8 r = btl.chrMotionOutStarted;
+    btl.chrMotionOutStarted = 1;
     return r;
 }
 
@@ -1360,12 +1360,12 @@ int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         c = MsGetChr(owner);
         if (c->soundReady != 0 && slot >= 0 && slot < 0x20) {
             h = c->sepIds[slot];
-            if (D_003172F0.debugTrace != 0) {
+            if (btl.debugTrace != 0) {
                 printf(g_MsSePlayDebugFmt, h, target, owner);
             }
-            if (h != 0 && D_003172F0.lastChrSound != h) {
+            if (h != 0 && btl.lastChrSound != h) {
                 MsSEP3Dregist(3, target, h, 0, 0);
-                D_003172F0.lastChrSound = h;
+                btl.lastChrSound = h;
             }
         }
     }
@@ -1569,8 +1569,8 @@ int Native_707d_btlSetDebug(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         g_BtlDebugNoDamageParty = f;
         break;
     case 2:
-        D_003172F0.debugNoDamageParty = f;
-        D_003172F0.debugNoDamageMonster = f;
+        btl.debugNoDamageParty = f;
+        btl.debugNoDamageMonster = f;
         break;
     case 3:
         g_BtlAutoOff = f;
@@ -1663,8 +1663,8 @@ int Native_707e_btlGetDebug(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         r = g_BtlDebugNoDamageParty;
         break;
     case 2:
-        if (D_003172F0.debugNoDamageParty != 0) {
-            r = D_003172F0.debugNoDamageMonster != 0;
+        if (btl.debugNoDamageParty != 0) {
+            r = btl.debugNoDamageMonster != 0;
         }
         break;
     case 3:

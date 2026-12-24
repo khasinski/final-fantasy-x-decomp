@@ -78,16 +78,16 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
     vt->readFile(id, &pkt[7], 0, 0);
     vt->f8(0);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(dma, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     user_free(pkt, 2);
 }
 
 int TODVDFileGetSize(int a)
 {
-    D_0078E498.f10(0x12);
-    return D_0078E498.f14(a);
+    g_CdSys.f10(0x12);
+    return g_CdSys.f14(a);
 }
 
 void *TOMeswinGetBuildDateString(void)

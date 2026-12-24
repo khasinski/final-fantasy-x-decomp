@@ -1,8 +1,8 @@
 #include "v6_runtime.h"
 
-extern Oef2Hdr D_01B0D110;
-extern u8 D_01C54610[];
-extern u8 D_01BAB4F0[];
+extern Oef2Hdr g_effect_oef2;
+extern u8 g_work_mem[];
+extern u8 g_tex_data_oef2[];
 
 OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 void opus_ovl_init(OvlR6Obj *);
@@ -10,21 +10,21 @@ void op_oef2_set(Oef2Hdr *, void *);
 
 void opus_ovl_boot_with_bank_late(int a)
 {
-    V6DebugState *hw = &D_2008250;
-    void *end = D_01C54610;
+    V6DebugState *hw = &g_OpDebugControls;
+    void *end = g_work_mem;
     Oef2Hdr *h;
     void *p;
 
     if (g_OpDebugMode == 0) {
-        (&g_OpusHandlePool)->ovl = &D_01B0D110;
+        (&g_OpusHandlePool)->ovl = &g_effect_oef2;
     } else if (hw->h40 & 0x10) {
         (&g_OpusHandlePool)->ovl = hw->wA8;
     } else {
-        (&g_OpusHandlePool)->ovl = &D_01B0D110;
+        (&g_OpusHandlePool)->ovl = &g_effect_oef2;
     }
     h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
     p = op_oef2_a_get(h, 1, 0);
-    op_oef2_set(h, D_01BAB4F0);
+    op_oef2_set(h, g_tex_data_oef2);
     opus_ovl_init(opu_init(1, p, h, end, 0x200, 0, a));
 }

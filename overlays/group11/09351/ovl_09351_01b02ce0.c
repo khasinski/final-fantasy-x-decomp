@@ -1,10 +1,10 @@
 #include "model_particle_scene.h"
 
-extern ParticleScene9351 *g_st_e828;
+extern ParticleScene9351 *g_scene_work;
 extern void hellfire_bezier_beams_task(P8Task *);
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void g_fn_2ae0(BeamPath *, float *, float *, float);
+extern void hellfire_bezier_beam_init(BeamPath *, float *, float *, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_screen_blur_start(BlurTrack *, int);
@@ -12,16 +12,16 @@ extern void effect_screen_blur_start(BlurTrack *, int);
 void hellfire_bezier_beams_start(void)
 {
     float start[4];
-    ParticleScene9351 *scene = g_st_e828;
+    ParticleScene9351 *scene = g_scene_work;
     float *end;
     BlurTrack *blur;
 
     effect_target_get_bone_pos(-1, 17, 0, start);
     end = scene->groundCopy;
-    g_fn_2ae0(&scene->beams[0], start, end, 90.0f);
+    hellfire_bezier_beam_init(&scene->beams[0], start, end, 90.0f);
 
     effect_target_get_bone_pos(-1, 55, 0, start);
-    g_fn_2ae0(&scene->beams[1], start, end, -90.0f);
+    hellfire_bezier_beam_init(&scene->beams[1], start, end, -90.0f);
 
     effect_task_enqueue(effect_task_alloc(hellfire_bezier_beams_task));
 

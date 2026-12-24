@@ -50,7 +50,7 @@ typedef struct {
     void *f1C;
 } ArgAd28;
 
-extern EgoClass g_vtbl_ad28; /* EgoLzrMv */
+extern EgoClass g_ego_lzr_mv_class; /* EgoLzrMv */
 extern u32 MsGetChrModelID(void *);
 struct Chr;
 
@@ -127,5 +127,5 @@ void EgoLzrMv_init_with_mdc(ArgAd28 *a0) {
         break;
     }
 
-    a0->obj->klass = &g_vtbl_ad28;
+    a0->obj->klass = &g_ego_lzr_mv_class;
 }

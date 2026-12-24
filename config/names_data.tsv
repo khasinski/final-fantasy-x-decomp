@@ -26,7 +26,7 @@ D_003036A4	EnableClothSystem	switch	dataref-cooccurrence	high	switch@710114bda4 
 D_003036A5	g_ChrDrawParaEdit	ffxsym	agent-pc	high	pc@0x13007d9 Ch_DrawSet/GetParaEdit byte
 D_003036A6	g_ChrDrawFourceSpec	ffxsym	agent-pc	high	pc@0x13007da Ch_DrawSet/GetFourceSpec byte
 D_003036A7	g_ChrDrawDisableSpec	ffxsym	agent-pc	high	pc@0x13007db Ch_DrawSet/GetDisableSpec byte
-D_003036A8	timdat	steam	dataref-cooccurrence	medium	steam@23c44a0 co-refs=8 ps2refs=8 portrefs=13
+D_003036A8	g_ChrCurTextureLinks	ps2	agent-review	high	chr->textureLinks of the character whose packet is being built, or 0 when textures are off (ch_10AD70.c:348,403,521-525,654-658); indexed by texture number in Ch_PacketSetTex0Alpha (chr_10EA50.c:362) and Ch_EffectPacketStorePoly (ch_113938.c:109).
 D_003036B0	g_ChrPacketLocalLightMatrix	ps2	agent-review	high	g_SgLightDirMatrix * bone rotation matrix, light directions in local space, to VU1 packet
 D_003036F4	g_ChrVif1ChainEndCount	ps2	agent-review	high	incremented when D1_CHCR tag is IRQ+END (0xF000) in func_0010D048
 D_00303704	g_ChrShadowHideFlagPtr	ps2	agent-review	high	= save event address + 0xD2, the byte Ch_IsShadowHidden returns
@@ -36,7 +36,7 @@ D_00303760	g_ChrPacketLocalWorldMatrix	ps2	agent-review	high	rootBone.matrix10 *
 D_003037A0	g_ChrPacketLocalClipMatrix	ps2	agent-review	high	(view clip * screen matrix) * local-to-world, to VU1 packet
 D_003037E0	g_ChrPacketShadowClipMatrix	ps2	agent-review	high	clip matrix * drop-shadow local matrix (modes 2,3)
 D_00303820	g_ChrPacketShadowScreenMatrix	ps2	agent-review	high	g_ChrWorldToScreen * drop-shadow local matrix (modes 2,3)
-D_00303860	gChHideCount	switch	dataref-cooccurrence	low	switch@7139d61c00 co-refs=2 ps2refs=2 portrefs=2
+D_00303860	g_ChrSkipNextSetPos3	ps2	agent-review	high	One-shot latch: Ch_GetPosSg sets it to 1 (ch_110158.c:40); the next Ch_SetPos3 clears it and returns without moving the character (ch_110158.c:45-48). No other use. The port hint gChHideCount does not fit: it is neither a count nor about hiding.
 D_00303868	g_ChrDefaultMoves	ffxsym	agent-pc	high	pc@0xc49680 default table used when Ch_MotionSetMoves value is -1
 D_003038B8	g_ChrMotionHalf	ffxsym	agent-pc	high	pc@0x13017f8 halves motion step; Set/GetHalf pair
 D_003038C0	g_ChrRomModuleByKind	ps2	agent-review	high	chr id kind -> argument of g_CdSetModuleFunc in Ch_RomGetNum
@@ -63,12 +63,12 @@ D_00307EE0	g_SgCameraRefOffset	ps2	agent-review	high	xyz pan offset added to g_S
 D_00307EF0	g_SgCameraAngle	ps2	agent-descr	high	camera rotation angles in radians accumulated in Sg_ControlCamera
 D_00307F00	g_SgMouseCameraYawStep	ps2	agent-review	high	squared mouse x, added to g_SgCameraAngle[1] (Y rotation)
 D_00307F04	g_SgMouseCameraPitchStep	ps2	agent-review	high	squared mouse y, added to g_SgCameraAngle[0] (X rotation)
-D_00307F08	sg_user_name	steam	dataref-cooccurrence	low	steam@c494a8 co-refs=2 ps2refs=2 portrefs=3
+D_00307F08	g_SgUserName	ps2	agent-review	high	Pointer to the copy of the user name: Sg_SetUserName stores Sg_StrDupD(s) (argv[1] in debug mode), Sg_GetUserName and Sg_GetUserName2 return it (sg_11A428.c:16, 26, 31); ROM start value is a pointer to a string. Counterpart of g_SgViewerUserName.
 D_00307F10	g_SgScreenSizeTable	ps2	agent-descr	high	W,H pairs indexed by g_SgDispMode to Sg_SetScreenWH
-D_00307F2C	sg_count	steam	dataref-cooccurrence	medium	steam@23cbbf0 co-refs=8 ps2refs=8 portrefs=14
+D_00307F2C	g_SgFrameCount	ps2	agent-review	high	Counter of main loop frames: 0 in Sg_MainInit (sg_11A538.c:500), ++ once per Sg_MainLoop pass after TkSyncV, then given to sceGsSwapDBuffDc (762-763). Bit 0 selects the draw/display buffer (sg_117D78.c:654), & 3 / & 7 blink or throttle effects; yiGetFCount returns it << 1 (yirender_174FF8.c:143), next to yiGetVCount = g_SgVCount.
 D_00307F30	g_SgVCount	ps2	agent-descr	high	yiGetVCount returns it; ++ in vsync handler func_0011AD90
 D_00307F34	g_SgVCount2	ps2	agent-review	high	second counter incremented next to g_SgVCount in the vsync handler
-D_00307F38	sg_rate	steam	dataref-cooccurrence	low	steam@23cbbec co-refs=2 ps2refs=2 portrefs=2
+D_00307F38	g_SgFrameStepFixed	ps2	agent-review	high	Returned by Sg_GetFrameStepFixed (sg_11A538.c:385). Sg_MainCalcRate sets it to elapsed vsyncs << 7 (0x100 = 2 vsyncs = 1.0) and g_SgFrameStepScale to the same value / 256 as float (sg_11A538.c:541-546); ch_111B50.c:696 multiplies the motion step by it and shifts >> 8.
 D_00307F3C	g_SgFrameStepScale	ps2	agent-descr	high	Sg_MainCalcRate float step (1.0 default) used by Ch_CalcMain
 D_00307F40	g_SgScreenWidth	ps2	agent-descr	high	set by Sg_SetScreenWH, read by getter
 D_00307F44	g_SgScreenHeight	ps2	agent-descr	high	set by Sg_SetScreenWH, read by getter
@@ -80,7 +80,7 @@ D_00307FA0	g_SgPcReadErrIgnore	ps2	agent-descr	high	set by Sg_PcReadSetErrIgnore
 D_00307FA8	g_SgCaptureBmpHeader	ps2	agent-descr	high	0x36-byte BMP header written by Sg_CaptureToFile
 D_00307FDE	g_SgCaptureMode	ps2	agent-descr	high	set by Sg_CaptureSetMode
 D_00307FDF	g_SgCaptureFilter	ps2	agent-descr	high	set/get by Sg_CaptureSetFilter
-D_00307FE0	sg_buf2	switch	dataref-cooccurrence	medium	switch@7139d65620 co-refs=6 ps2refs=6 portrefs=8
+D_00307FE0	g_SgCaptureFramesLeft	ps2	agent-review	high	Number of screen captures still to do, 0 = capture off: Sg_CaptureEnable sets 1, Sg_CaptureEnable_Kari sets the count argument b, Sg_Capture decrements it after each saved picture and returns 0 when it is 0 (sg_11F8D0.c:22,38,67,99). In continuous mode it stays 1 until Sg_CaptureEnable_KariOff.
 D_00307FE4	g_SgCaptureDelay	ps2	agent-descr	high	set to 3 at enable, counted down in Sg_Capture
 D_00307FE8	g_SgCaptureId	ps2	agent-descr	high	set by Sg_CaptureEnable_Kari arg; used in capture filename format
 D_00307FEC	g_SgCaptureContinuous	ps2	agent-review	high	1 from Sg_CaptureEnable_KariOn: captures each frame, no delay or count
@@ -157,7 +157,7 @@ D_0030DCF0	g_MovIntraQuantMatrix	ps2	agent-review	high	ROM 8,16,19,22,26,27,29,3
 D_0030DD30	g_MovNonIntraQuantMatrix	ps2	agent-review	high	ROM 16,17,18,..23,17,18.. = MPEG (TM5) non-intra quantiser matrix; src data reordered into D_00591F08
 D_0030DD70	g_MovZigzagScanTable	ps2	agent-review	high	ROM 0,1,8,16,9,2,3,10,17,24.. = MPEG zigzag scan order (alt==0)
 D_0030DDB0	g_MovAlternateScanTable	ps2	agent-review	high	ROM 0,8,16,24,1,9,2,10,17,25.. = MPEG-2 alternate scan order (alt!=0)
-D_0030DDF0	AtelmoviefuncCallFunc	switch	dataref-cooccurrence	low	switch@7101140630 co-refs=2 ps2refs=2 portrefs=4
+D_0030DDF0	g_MovieStrWork	ps2	agent-review	high	pointer of movie_str.c to the MovieStrWork record being played, set in MovieViewer_Init (movie_str.c:1676), used as MovieStrWork by all of the file (:15,81,90,226). The hint AtelmoviefuncCallFunc is wrong: it is no function.
 D_0030DDF4	g_MovieDecodeWork	ps2	agent-descr	high	MovWork pointer with decoder stack and macroblock buffers
 D_0030DDF8	g_CdReadId	ffxsym	agent-pc	high	pc@0x1128a80 request id counter wraps to 1 past 0xffff
 D_0030DDFD	g_CdSaFileReadInit	ps2	agent-review	high	assert string 'sa_file_read_init!=0' checks this variable
@@ -169,7 +169,7 @@ D_0030DE18	g_CdDefaultReadMode	ps2	agent-review	high	sceCdRMode passed to all no
 D_0030DE19	g_CdDefaultReadModeSpindle	ps2	agent-review	high	byte 1 (spindlctrl) of the read mode at 0030DE18
 D_0030DE20	g_CdRetryReadMode	ps2	agent-review	high	sceCdRMode used after 3 failed tries and in cd_CheckDisk re-read
 D_0030DE24	g_CdReadErrDisp	ps2	agent-descr	high	byte set by read_err_disp_set
-D_0030DE25	file_size_tbl_Ex_size	steam	dataref-cooccurrence	medium	steam@1128a94 co-refs=3 ps2refs=3 portrefs=5
+D_0030DE25	g_CdDiskOpenCheck	ps2	agent-review	high	Flag set by disk_open_check_set (libmscd.c:217). When it is not 0, CdWaitDisc reads the disc again and compares it with the saved SYSTEM.CNF before it accepts the disc (:432-452). Cleared in CdEnvInit (:1202).
 D_0030DE28	g_CdReadRetryCount	ps2	agent-descr	high	zeroed on CdReadDirect, ++ in Sa_CdRead_task
 D_0030DE2C	g_CdSectorBase	ps2	agent-descr	high	added to sector table entries in cd_file_sector
 D_0030DE30	g_CdHddInstallCount	ps2	agent-descr	high	reset when install table allocated
@@ -180,7 +180,7 @@ D_0030DE4C	g_PrintfDumpAppend	ps2	agent-descr	high	selects open mode 0x602 vs 0x
 D_0030DE4D	g_PrintfOutputMode	ps2	agent-descr	high	set by printf_init_over; 3 console, 4 file dump
 D_0030DE4E	g_PrintfMaskMode	ps2	agent-descr	high	filter polarity set by printf_mask_set
 D_0030DE4F	g_PrintfInitDone	ps2	agent-descr	high	set once by printf_init_over
-D_0030DE50	task_this	switch	dataref-cooccurrence	medium	switch@7139add0d8 co-refs=6 ps2refs=6 portrefs=18
+D_0030DE50	g_HddErr	ps2	agent-review	high	HDD read error flag: get_hdd_err / set_hdd_err (hddcopy.c:60-66) return and set it, 1 on a failed sceOpen, sceLseek or sceRead (:292,:365,:376), cleared in hdd_inst_start_sub (:1335), get_hdd_inst_info returns 2 when it is set (:1123).
 D_0030DE51	g_HddInstallState	ps2	agent-descr	high	install state 1/2/-1/-2 mapped by hdd_InstallResult
 D_0030DE54	g_HddHeadCount	ps2	agent-descr	high	head count 50, loop bound over head table
 D_0030DE58	g_HddInstallBusy	ps2	agent-descr	high	set 1 at thread start, 0 at end
@@ -304,7 +304,7 @@ D_00313780	g_RcbgGuideMarkerColors	ps2	agent-review	high	RGBA float vectors for 
 D_00313850	g_RcbgWorldMatrix	ps2	agent-descr	high	set by rcbgSetWorldMatrix, first input of matrix concat
 D_00313890	g_RcbgViewWorldMatrix	ps2	agent-descr	high	g_CameraMatrix * g_RcbgWorldMatrix in rcbgUpdateMatrix
 D_003138D0	g_RcbgScreenWorldMatrix	ps2	agent-descr	high	g_ScreenMatrix * D_00313890 in rcbgUpdateMatrix
-D_00313910	g_rcMatViewClip	steam	dataref-cooccurrence	low	steam@25d58e0 co-refs=2 ps2refs=2 portrefs=2
+D_00313910	g_RcbgClipMatrix	ps2	agent-review	high	Projection matrix for clip tests: rcbgSetClipMatrix builds it from width, height, screen distance, near and far (rcbgFP.c:15-23), rcbgInit sets it to unit (rcbgMain.c:27), rcbgUpdateMatrix multiplies it with g_RcbgViewWorldMatrix into g_RcbgClipWorldMatrix (rcbgFP.c:31).
 D_00313950	g_RcbgClipWorldMatrix	ps2	agent-descr	high	g_RcbgClipMatrix * D_00313890; used for clipping in rcbgModelDraw
 D_00313990	g_RcbgFPm097List	ps2	agent-descr	high	9 FieldParticleEntry for map 0x61 (PC 0xc5e4b8)
 D_00313BD0	g_RcbgFPm565List	ps2	agent-descr	high	3 FieldParticleEntry for map 0x235 (PC 0xc5e6b0)
@@ -318,7 +318,7 @@ D_00313E4C	g_RcefMainTargetCount	ps2	agent-review	high	RcefMainCtx.target_count
 D_00313EAC	g_RcefMainColorActive	ps2	agent-review	high	RcefMainCtx.color.active (+0x1FC); wait polls it
 D_00313ED0	g_RcefMainShakeActive	ps2	agent-review	high	RcefMainCtx.shake.active (+0x220); wait polls it
 D_00313EE4	g_RcefMainBlurActive	ps2	agent-review	high	RcefMainCtx.blur.active (+0x234); wait polls it
-D_00313EF0	g_rcefMatSyoumen	steam	dataref-cooccurrence	low	steam@25d59e0 co-refs=2 ps2refs=2 portrefs=2
+D_00313EF0	g_RcefInvCameraRotMatrix	ps2	agent-review	high	rcefMainProcRunAfter copies g_pppCameraMatrix, zeroes the translation (elements 12-14) and inverts it in place (rcef_19FC00.c:103-105). rcefObjCalcLocalMatrix multiplies it in front of the rotation for objects with flag 0x4000, which makes them face the camera (:664-671).
 D_00313F30	g_RcefTargetGroup	ps2	agent-review	high	cleared and filled by rcefSetTargets
 D_00314230	g_RcefTargetCount	ps2	agent-descr	high	rcefTargetGetCount returns it
 D_00314232	g_RcefTargetDelay	ps2	agent-descr	high	rcefTargetSetDelay sets it
@@ -500,7 +500,7 @@ D_0031F988	g_MsDamagePercentMods	ps2	agent-descr	high	BattleDamagePercent[31] cl
 D_0031FA08	g_BtlAccuracyTable	ffxsym	agent-pc	high	pc@0xc421f0 9-entry hit chance table in CheckHit
 D_0031FA14	g_MsEventEffectCounter	ps2	agent-descr	high	incremented per MsEventEffectStart for MsGetEffID
 D_0031FA18	g_StatusTable	ffxsym	agent-pc	high	pc@0xc423e8 MsCheckStat table, first of MsEtEffectInit's three
-D_0031FA50	ms_stat_count_data	steam	dataref-cooccurrence	medium	steam@c42454 co-refs=7 ps2refs=8 portrefs=9
+D_0031FA50	g_BtlEffectTables	ps2	agent-review	high	BattleEffectTables object: timed status effects (ms_1CE8E0.c:117,247,484), the permanent table behind it (also g_StatusTable2) and the summon effects indexed by id - 8 (ms_1D00D8.c:755). The hint ms_stat_count_data would cover only the timed part.
 D_0031FA88	g_StatusTable2	ffxsym	agent-pc	high	pc@0xc42420 MsCheckStat2 table; third of MsEtEffectInit's tables
 D_0031FB70	g_BtlNumberLabelKind3	ps2	agent-review	high	label glyphs ';' for MsNumberRegist kind 3
 D_0031FB78	g_BtlNumberLabelKind4	ps2	agent-review	high	label glyphs '<' for MsNumberRegist kind 4
@@ -554,11 +554,11 @@ D_003238E6	g_TOMenuPadRepeat	ps2	agent-descr	high	returned by TOMenuGetControlPa
 D_003238E8	g_TOMenuPadHold2	ps2	agent-descr	high	returned by TOMenuGetControlPad2
 D_003238EA	g_TOMenuPadTrigger2	ps2	agent-descr	high	returned by TOMenuGetControlPadTrg2
 D_003238EC	g_TOMenuPadRepeat2	ps2	agent-descr	high	returned by TOMenuGetControlPadRep2
-D_00323910	separator	steam	dataref-cooccurrence	high	steam@25d09bc co-refs=6 ps2refs=6 portrefs=6
+D_00323910	g_TONameSeparatorMacro	ps2	agent-review	high	Message bytes 0x12 0x50 0 written at init (to_209460.c:191-193): macro 0x12 index 0x50 = row 0 of g_TOChangeMacroTablePtr (TOGetChangeMacroAddress, to_204080.c). Its width and word count are added between the speaker name prefix and the text, and it is drawn at the first line break when creditName == 1 and prefixWords > 0 (to_2021E8.c:628,736,850,924-947; to_204080.c:626-644).
 D_00323918	g_TOTextItem	ps2	agent-descr	high	TextItem work (box, colour, style) zeroed and filled by every MesFontL/FontS text builder
 D_00323930	g_TOGlyphInfo	ps2	agent-descr	high	R4CharInfo glyph record zeroed then filled per character by the text builders
 D_00323950	g_TOMenuOpenFlag	ps2	agent-descr	high	1 in TOMenuOpen, 0 in TOMenuInit, tested in TOGetFontInfo
-D_00323954	toStdWindowColor0	steam	dataref-cooccurrence	low	steam@25d16b4 co-refs=2 ps2refs=2 portrefs=3
+D_00323954	g_TkMenuTutoActive	ps2	agent-review	high	1 while the menu tutorial runs: set by the activate slot MenuTuto_SetChoice and cleared by the remove slot MenuTuto_ClearChosen of the tutorial menu record at 0x326300 (tk_23C658.c:154,162), cleared in TOMenuInit (to_21FDD8.c:12). TOSetMessageAuto then uses the primary text also as the English alternate (to_204080.c:561).
 D_00323958	g_TODebugPrintFlag	ps2	agent-review	high	nonzero draws TOMkpPadButtonState and prints Daps state text; nothing is skipped
 D_00323960	g_TOSjisConvTable	ps2	agent-review	high	func_00208458 copies 2 bytes per char from it to build the SJIS save title; not widths (those come from TOGetFontWidthTblAdrs)
 D_00324140	g_TOChangeMacroBuf	ps2	agent-descr	high	file 6 read here, pointed to by D_003241C0 macro table
@@ -731,7 +731,7 @@ D_0032498E	g_TOBtlCtbScrollTarget	ps2	agent-review	high	swapped pair: jumps by 2
 D_00324990	g_TOBtlCtbTopIndex	ps2	agent-descr	high	s8 index decremented/bounded 0..8 in CtbWindow
 D_003249A0	g_TOBtlWindowActive	ps2	agent-descr	high	1 in TOInitBtlWindow, 0 in Clear, gates TODrawBtlWindow
 D_003249A4	g_TOBtlTwoSelectMode	ps2	agent-review	high	0x100 for cmd 0x311E (two items, one target), 0x10000 for 0x3029 (two commands); 0 = normal
-D_003249AA	keyMode	steam	dataref-cooccurrence	medium	steam@c58ef0 co-refs=3 ps2refs=3 portrefs=4
+D_003249AA	g_TOBtlStatusWinDisp	ps2	agent-review	high	set to 1 in TOInitBtlWindow (to_214650.c:65), set by TOBtlSetStatusWinDisp (:473); TODrawBtlWindow draws the status window only when it is 1 (:159). Not a key mode.
 D_003249AB	g_TOBtlHelpWinOpenFlag	ps2	agent-review	high	1 in TOBtlOpenHelpWin, 0 in Close/Clear; TOBtlDrawHelpWin draws when 1
 D_003249AC	g_TOBtlInfoWinOpen	ps2	agent-descr	high	toggled in TOBtlCtrlInfoWin, gates draw
 D_003249AD	g_TOBtlInfoWinMesOpen	ps2	agent-descr	high	toggled in TOBtlCtrlInfoWinMes
@@ -781,7 +781,7 @@ D_003258D0	g_TkMenuFaceSlideToPos	ps2	agent-review	high	Menu_CursorEase sets it 
 D_003258D4	g_TkMenuFacePlayerPos	ps2	agent-descr	high	set to TkMenuGetCurrentPlayerPos in MenuEquip_Open
 D_003258D8	g_TkMenuEquipProcs	ps2	agent-descr	high	V5Proc registered for equip menu (TkMenuCtrlEquip)
 D_003258F4	g_TkMenuEquipLinkDummy	ps2	agent-review	high	zero word after g_TkMenuEquipProcs; only summed in func_00138738
-D_00325900	TkMenuConfig	steam	dataref-cooccurrence	medium	steam@c5a5e4 co-refs=3 ps2refs=3 portrefs=4
+D_00325900	g_TkMenuSummonGrowStats	ps2	agent-review	high	AeonStat[10]: one row per stat of the aeon growth window with help id, offsets of the current/base value in PartySlot, width, limit and material cost function. Used by MenuSummon_DrawGrowRow, MenuSummon_GrowStat, MenuSummon_GrowInfo (tk_22CE70.c:496-613) with the row or stat index.
 D_00325A18	g_TkMenuSummonProcs	ps2	agent-descr	high	V5Proc registered for summon menu (TkMenuCtrlSummon)
 D_00325A34	g_TkMenuSummonLinkDummy	ps2	agent-review	high	zero word after g_TkMenuSummonProcs; only summed in func_00138738
 D_00325A40	g_TkMn2SummonItemPlate	ps2	agent-descr	high	FlagRec plate for TkMn2ItemRequireWindow in summon
@@ -893,12 +893,12 @@ D_003263E0	g_TkMenuSaveLoadLangSwapPending	ps2	agent-review	high	1 when a load f
 D_003263E8	g_TkMenuLoadProcs	ps2	agent-descr	high	V5Proc registered id 0xF with TOLoadMenuOpen
 D_00326404	g_TkMenuLoadLinkDummy	ps2	agent-review	high	zero word after g_TkMenuLoadProcs; only summed in func_00138738
 D_00326410	g_TkMenuSaveProcs	ps2	agent-descr	high	V5Proc registered id 0x10 (SaveLoad ctrl)
-D_00326438	isWeaponTuto	steam	dataref-cooccurrence	medium	steam@1340814 co-refs=3 ps2refs=3 portrefs=4
-D_00326439	TOMenuFirstReadEnd	steam	dataref-cooccurrence	medium	steam@1340819 co-refs=3 ps2refs=3 portrefs=5
+D_00326438	g_TkMenuAbmActive	ps2	agent-review	high	1 while the ability map menu is active: set by TOMenuEndScreenX2 (activate slot of the ability map menu record 0x326DB0) and cleared by TkMenuAbmExit (sleep slot) (tk_249928.c:918,923). TkMenuMainLoop then waits TkSyncV(2) instead of 0 and runs the message windows every frame (tk_242040.c:1275,1296).
+D_00326439	g_TOMenuFirstReadEndFlag	ps2	agent-review	high	Returned by TOMenuGetFirstReadEndFlag (tk_242040.c:1558); 0 in TkMenuStart (1525), 1 in the last state of TOMenuFirstReadProc when all first files are read (819).
 D_0032643C	g_TkMenuSkipUpperLayersFlag	ps2	agent-review	high	TkMenuDrawLayer: when 1, layers 6 and up are not drawn
 D_00326440	g_TkMenuFirstReadProcs	ps2	agent-descr	high	V5Proc registered id 0 with TOMenuFirstReadProc
 D_00326468	g_TkMenuBtlEndProcs	ps2	agent-descr	high	V5Proc with TkBtlEndCtrl/Draw/Init
-D_0032648C	SMONITOR_TEX_NAME	steam	dataref-cooccurrence	low	steam@25d16cc co-refs=2 ps2refs=2 portrefs=2
+D_0032648C	g_TkMenuSaveIconSize	ps2	agent-review	high	Size in bytes of CD file (0x2A,0) (TkCdSize, tk_242040.c:1529), which is loaded to 0x1D60000 (tk_242040.c, TOMenuFirstReadProc case 22). The save code writes that many bytes from there to the file of MenuSave_PathIcon, compares it in KB with the existing file and adds it to the slot size (tk_23CBD0.c:1072,2020,2076).
 D_00326490	g_TkMenuCdGroup25File0Size	ps2	agent-review	high	TkCdSize(0x25, 0) stored at TkMenuStart; never read
 D_003264A0	g_TkMenuSpriteTable	ps2	agent-descr	high	TkSpriteTable used by all menu sprite draw bodies
 D_00326D50	g_TkMenuMainProcs	ps2	agent-descr	high	V5Proc with TkMenuCtrlMain/DrawMain, id 1
@@ -1036,9 +1036,9 @@ D_0036E988	g_TkLegendAbilitySetsChr17	ps2	agent-review	high	func_00227FD8 case 1
 D_0036F0F0	g_TkMenuItemSortOrder	ps2	agent-descr	high	0xFFFF-terminated item id order used by inventory sort
 D_0036F1D8	g_TkMn2OverDriveTypeOrder	ps2	agent-review	high	20 values tested as bits of mask = TkMn2GetOverDriveType(chr) (variable chr is reused); overdrive types in list order, not characters
 D_0036F1F0	g_pppOtList	ps2	agent-descr	high	ObjTable callback list run by op_ot_draw; PC g_pppOtList
-D_0036F204	ppvMemAllocErrorF	steam	dataref-cooccurrence	low	steam@230fd3c co-refs=2 ps2refs=2 portrefs=2
+D_0036F204	g_pppMemAllocFailed	ps2	agent-review	high	Cleared by pppMemAlloc and _pppRunPartFp, set to 1 when neither heap can give the block (ppp_266F10.c:32,36,649); the Fp runner stops when it is set (:489-519,651,658).
 D_0036F20C	g_pppAdvancePropertyCount	ps2	agent-descr	high	accumulates cls->count in advanceProperties
-D_0036F210	pppSysProgTbl	steam	dataref-cooccurrence	low	steam@c3a500 co-refs=2 ps2refs=2 portrefs=2
+D_0036F210	g_pppPropOps	ps2	agent-review	high	Resident T6_PrOps table with the particle property callbacks (pppFloat4Key..., KeBornPt..., pppDrawMdl...). It is the ops argument of _pppInitData (op_2B1720.c:129, ppp_268680.c:108); _pppInitPdt turns the ops index of each property into &ops[index] (ppp_266F10.c:337-362). Counterpart of g_particle_prop_ops in the overlays.
 D_003708B8	g_pppFpDispFlag	ps2	agent-descr	high	set by pppFpSetDisp, selects debug text
 D_003708BC	g_pppFpPointLightNext	ps2	agent-descr	high	next point light slot index
 D_003708C0	g_pppFpPointLightMax	ps2	agent-descr	high	limit compared against next slot
@@ -1101,7 +1101,7 @@ D_004F4050	g_OpViewScreenMatrix	ps2	agent-review	high	built by sceVu0ViewScreenM
 D_004F4110	g_OpSprTailTop	ps2	agent-descr	high	top index of the tail scratch stack
 D_004F4120	g_OpAxisYVec	ps2	agent-descr	high	const (0,1,0,1) vector arg to vector_m
 D_004F4130	g_OpAxisZVec	ps2	agent-descr	high	const (0,0,1,1) vector arg to vector_m
-D_004F4140	owu_prog1	steam	dataref-cooccurrence	low	steam@c88a98 co-refs=2 ps2refs=2 portrefs=3
+D_004F4140	g_OpMdPrimSizeTable	ps2	agent-review	high	s32 byte size of one primitive record by OMD type (ptype & 7): 0x14, 0x1C, 0x20, 0x28, 0x18, 0x20, 0x28, 0x30 for G3, G3L, GT3, GT3L, G4, G4L, GT4, GT4L (enum in types_task.h). size * pc steps to the next group (op_2B6B50.c:62,132,163,218,249). Only these 8 entries belong to it, the data after them is something else.
 D_004F4210	g_OpMdEtcLightColors	ps2	agent-descr	high	lightColors of block.request in opu_md_etc_draw
 D_004F4250	g_OpMdEtcLightMarkerColors	ps2	agent-review	high	4 RGBA quads for the 4 light marker sprites in opu_md_etc_draw
 D_004F4304	g_OpMdEtcLightAngle0	ps2	agent-review	high	angle (4096 = full turn) used to compute light vector 004F4310
@@ -1127,8 +1127,8 @@ D_0054B7D0	g_OpuDebugCamDist	ps2	agent-descr	high	radius used with sin/cos
 D_0054B7D4	g_OpuDebugCamHeight	ps2	agent-descr	high	assigned to pos.y, pad up/down
 D_0054B7D8	g_OpuDebugCamAngle	ps2	agent-review	high	opu_debug_check: angle (4096 = full turn) orbiting g_OpuDebugCamPos round the target
 D_0054B7E0	owu_chr_status	steam	dataref-cooccurrence	high	steam@12a2280 co-refs=36 ps2refs=38 portrefs=40
-D_0054D5E0	owu_osc	steam	dataref-cooccurrence	low	steam@12a12bc co-refs=2 ps2refs=2 portrefs=2
-D_0054D5E8	owu_osua_ta	steam	dataref-cooccurrence	medium	steam@12a4080 co-refs=10 ps2refs=10 portrefs=18
+D_0054D5E0	g_OpActiveThread	ps2	agent-review	high	ScriptThread* that points to the scratchpad thread while the command loop runs: set to th at the start (opus_294CD8.c:63), 0 at the end (:257). opus_prog_off then works on its pool copy instead of the passed pool (:818), op_chr_status_reset_exception_wrap hides it for one call (op_2967E8.c:1450-1456).
+D_0054D5E8	g_OpusPools	ps2	agent-review	high	RESIDENT main program table 0x0054D5E8 of OpusPool pointers by pool kind, stored by opu_init (op_2967E8.c:230); [1] is the pool of the overlay (opus_ovl_run_post_09065.inc.c:4). Same as S001-002, G007-019.
 D_0054D630	owu_eff_status	steam	dataref-cooccurrence	high	steam@12a40c0 co-refs=32 ps2refs=33 portrefs=34
 D_00551630	owu_chr_hd	steam	dataref-cooccurrence	high	steam@12a80c0 co-refs=39 ps2refs=41 portrefs=40
 D_005519F0	owu_chr_drawoff_back	steam	dataref-cooccurrence	high	steam@12a8480 co-refs=10 ps2refs=10 portrefs=11
@@ -1150,12 +1150,12 @@ D_00565F50	g_TkDeci2Packet	ps2	agent-review	high	0x10C-byte message: func_002D88
 D_005660C8	g_TkIopModListPrimary	ps2	agent-descr	high	IopModEntry table iterated by TkSg_IOPInit
 D_00566188	g_TkIopModListSecondary	ps2	agent-descr	high	second IopModEntry table iterated by TkSg_IOPInit
 D_005661E8	g_TkIopModLoadedMask	ps2	agent-descr	high	TkSg_IOPInit ORs 1<<i per loaded module; getter func_002D92B8
-D_005661EC	atelactorbuf	steam	dataref-cooccurrence	low	steam@23cbd78 co-refs=2 ps2refs=2 portrefs=4
+D_005661EC	g_TkHddEnable	ps2	agent-review	high	Set by TkInitHddEnable to 1 only for language 0 without Asia mode, else 0 (tk_2D9188.c:64-79, printed with g_TkHddEnableFmt), returned by FFXGetHddEnable (:61). The hint atelactorbuf is wrong.
 D_005661F0	ffx_debugmode	steam	dataref-cooccurrence	high	steam@133c8d0 co-refs=17 ps2refs=21 portrefs=19
 D_005661F1	g_TkIopRebootFlag	ps2	agent-review	high	TkSg_IOPInit reboots the IOP with IOPRP234.IMG when nonzero
 D_005661F2	g_TkIopModHostRootFlag	ps2	agent-review	high	with the module's b2, loads 'host0:%s.irx' instead of the project irx path
 D_005661F3	g_TkIopModFromHostFlag	ps2	agent-review	high	with the module's b3, loads the module from host0: instead of the disc
-D_005661F4	ffx_hddmode	steam	dataref-cooccurrence	medium	steam@133c8d3 co-refs=12 ps2refs=12 portrefs=17
+D_005661F4	g_HddMode	ps2	agent-review	high	1 = read files from the hard disk instead of the DVD. hdd_SetMode sets it (menu_1709E0.c:69-75), g_HddInstallSavedHddMode saves and restores it (hddcopy.c:1034,1057), TkRefreshHDDMode picks HDD paths by it (tklib.c:897), a read error clears it (libmscd.c:508).
 D_005661F5	g_TkIopCdMediaFlag	ps2	agent-review	high	0: sceCdMmode(2) = DVD, nonzero: sceCdMmode(1) = CD
 D_00566210	g_SceGsGParam	ps2	agent-descr	high	returned by sceGsGetGParam
 D_00566220	g_SceGsResetPathVif1Packet	ps2	agent-review	high	two quadwords of VIF codes written to VIF1_FIFO in sceGsResetPath
@@ -1204,8 +1204,8 @@ D_00567E08	g_SceCdSCmdClient	ps2	agent-descr	high	SifClientData bound to 0x80000
 D_00567E40	g_IpuIntraQuantMatrix	ps2	agent-descr	high	MPEG default intra quant matrix fed to IPU FIFO
 D_00567E90	g_IpuVqClut	ps2	agent-descr	high	RGB16 palette words fed to IPU FIFO
 D_00567EB0	g_TkLang	ps2	agent-review	high	written by TkSetLang/FFXSetLang, returned by TkGetLang
-D_00567EB1	ffx_langmode	steam	dataref-cooccurrence	low	steam@13307f0 co-refs=2 ps2refs=2 portrefs=2
-D_00567EB2	TkTGSFlag	steam	dataref-cooccurrence	low	steam@13307f2 co-refs=2 ps2refs=2 portrefs=3
+D_00567EB1	g_FFXVideoMode	ps2	agent-review	high	Mode 0 or 1 stored by FFXSetVideoMode and returned by FFXGetVideoMode (ffx_2D9730.c:65,79), printed with g_FfxVideoModeFmt; form of the neighbour g_FFXAsiaMode. The hint ffx_langmode is wrong (that is g_TkLang).
+D_00567EB2	g_TkTGSFlag	ps2	agent-review	high	Byte set by TkSetTGS and returned by TkGetTGS (tklib.c:37-50); script natives c051_SetTgs and c052_GetTGS use it, and when it is not 0 the demo paths are taken (tk_2D9188.c:151,186, tklib.c:734).
 D_00567EB3	g_FFXAsiaMode	ps2	agent-review	high	FFXSetAsiaMode/FFXGetAsiaMode accessors
 D_00567EB4	g_CrtFuncListCursor	ps2	agent-descr	high	walks a null-terminated function pointer list calling each
 D_005681A4	_impure_ptr	newlib	source	high	global variable of newlib
@@ -2807,8 +2807,8 @@ D_00578D80	g_SifRebootIopTooLongFmt	ps2	agent-review	high	'too long parameter '%
 D_00578E00	g_ChrVu1SetupRefTag	ps2	agent-review	high	DMA REF tag (qwc 0xCF) to the VIF/VU1 upload data at 0x578E10, Ch_DrawBuildSetupPacket
 D_00579B00	g_YiRenderVu1ProgramPacket	ps2	agent-review	high	DMA tag qwc 0x2B3 then VIF MPG blocks (VU1 microcode), sent by yiRender_draw
 D_0057CB80	g_CdDecodeWork	ps2	agent-descr	high	CdDecodeWork struct with request, used by CdEnvInit/cd_read_thread_file
-D_0057CB84	g_HddHeadSectorTable	ps2	agent-descr	high	per-head sector counts shifted 11 into sizes
-D_0057CB88	g_HddWallNextFrameProgress	ps2	agent-review	high	install progress (x/64) that triggers the next wall frame; += 14, 9999 after the last
+D_0057CB84	g_HddModuleSectorCounts	ps2	agent-review	high	Pointer to the size in sectors of every module file: hdd_head_init sets size = table[i] << 11 for the 50 files (hddcopy.c:109). Loaded from g_HddModuleSizePath or pc_sizetbl_set (libmscd.c:1207,1270-1281). In the link it is g_CdDecodeWork+4.
+D_0057CB88	g_HddWallNextProgress	ps2	agent-review	high	Install progress (g_HddInstallDone * 64 / total) at which hdd_kabe_disp loads the next wall picture; += 14 each time, 9999 after the last one (hddcopy.c:1445-1453), start 0 (to_1691C8.c:1723).
 D_0057CB8C	g_HddWallFrameIndex	ps2	agent-review	high	index passed to hdd_WallFrame, incremented up to 5; cleared in sa_menu_start
 D_0057CB90	g_HddResourceSize	ps2	agent-descr	high	set to size in sa_menu_start, len in HddResourceWrite
 D_0057CB94	g_HddProgressFrame	ps2	agent-review	high	value is (done << 6) / total = 0..64, passed to hdd_HelpPicture as picture index; percent (*100) is computed elsewhere (hddcopy.c:1094)
@@ -2839,7 +2839,7 @@ D_0057DAA8	g_ChrNameBuf	ps2	agent-descr	high	result buffer of ch_create_name
 D_0057DAB8	g_ChrPathBuf	ps2	agent-descr	high	sprintf'd path returned by ch_create_chrpath
 D_0057DAD8	g_ChrSequences	ffxsym	agent-pc	high	pc@0x1300a08 100 sequence records
 D_0057E2A8	g_ChrSequenceHead	ffxsym	agent-pc	high	pc@0x13011d8 first chain head of sequence table
-D_0057E2B0	loopCount	switch	dataref-cooccurrence	low	switch@7139d61c68 co-refs=2 ps2refs=2 portrefs=3
+D_0057E2B0	g_ChrMotionGroups	ps2	agent-review	high	Table of the 50 loaded motion groups (MotionGroupEntry: data, kind, id, sub): filled by SG_AddMotionGroup, searched by SG_FindMotionGroup, cleared by SG_RemoveMotionGroup and Ch_MotionTablesClear (ch_104718.c:92-143,1012). Sibling of g_ChrSequences; the loopCount hint is wrong.
 D_0057E508	g_ChrMotionNameCache	ps2	agent-descr	high	50 entry motion name cache
 D_0057E828	g_ChrMotionNameBuf	ps2	agent-descr	high	motion name sprintf buffer returned by Ch_MotionGetName
 D_0057E868	g_ChrMotionIdNameBuf	ps2	agent-descr	high	motion id name buffer returned by Ch_MotionGetName
@@ -2869,7 +2869,7 @@ D_0057EAD8	g_ChrClutVramLimit	ps2	agent-descr	high	limit checked against cursor+
 D_0057EADC	g_ChrClutVramBase	ps2	agent-descr	high	wrap-around base for the clut cursor
 D_0057EAE0	g_ChrClutPrevStart	ps2	agent-descr	high	previous clut VRAM range start
 D_0057EAE4	g_ChrClutPrevEnd	ps2	agent-descr	high	previous clut VRAM range end
-D_0057EAE8	sg_local_light	switch	dataref-cooccurrence	medium	switch@7139d61ab0 co-refs=3 ps2refs=3 portrefs=5
+D_0057EAE8	g_ChrTextureAnimOn	ps2	agent-review	high	Global switch of the texture animation: set and read by Sg_GuiSetTextureAnim / Sg_GuiGetTextureAnim (ch_10AD70.c:450,455), gates chr_texanim_draw (ch_10AD70.c:635, ch_10D0A0.c:155). The sg_local_light hint is wrong.
 D_0057EAE9	g_ChrTexFixedUploaded	ps2	agent-descr	high	set 1 by Ch_TextureUploadFixed, cleared in Ch_DrawMain
 D_0057EAEA	g_ChrShadowMode	ffxsym	agent-pc	high	pc@0x13008bd byte of Ch_DrawSetShadowMode / GetShadowMode
 D_0057EAEB	g_ChrShadowSemi	ps2	agent-descr	high	semi-shadow byte, getter Ch_DrawGetShadowSemi
@@ -3089,10 +3089,10 @@ D_00580DDC	g_SgMapCurName	ps2	agent-descr	high	set from D_00580C58 in Sg_MapInit
 D_00580DE0	g_SgMapEnableShade	ps2	agent-descr	high	byte set by Sg_MapSetEnableShade
 D_00580DE4	g_SgIdPacketIndex	ps2	agent-descr	high	write index into draw packet
 D_00580DE8	g_SgIdPacket	ps2	agent-descr	high	draw packet base pointer
-D_00580E00	sg_draw_vtex	steam	dataref-cooccurrence	low	steam@1303650 co-refs=2 ps2refs=2 portrefs=2
-D_00580E04	sg_draw_norm	steam	dataref-cooccurrence	low	steam@1303654 co-refs=2 ps2refs=2 portrefs=4
+D_00580E00	g_SgVtexTable	ps2	agent-review	high	Address of the current vertex position table: set by func_00123878 from positions, returned by sg_getvtex, indexed with 16-byte entries by the Sg_ExpandVtexNorm / Sg_CopyIndexedVtexNorm / Sg_RotTransPersIndexedVtex code (vu0_sg.h:14,41,58,85; sg_c.h:30).
+D_00580E04	g_SgNormTable	ps2	agent-review	high	Address of the current vertex normal table: set by func_00123878 from normals, returned by sg_getnorm, indexed with 16-byte entries for the normal of each vertex (vu0_sg.h:16,42; sg_c.h:31).
 D_00580E44	g_TkEventJumpRequest	ffxsym	agent-pc	high	pc@0x133084c set 1 by TkSetEventJump, cleared on scene init
-D_00580E48	TkEventMapInfo	switch	dataref-cooccurrence	low	switch@7139da1f70 co-refs=2 ps2refs=2 portrefs=3
+D_00580E48	g_TkEventJumpDelay	ps2	agent-review	high	While g_TkEventJumpRequest is set, TkCtrl counts it down once per call and starts the new scene when it is <= 0 (tklib.c:463-468). TkSetFadeOut sets it to the map fade frames (atel_138588.c:957-968); TkSetupScene and TkJumpToResumeEvent clear it. The hint TkEventMapInfo is wrong.
 D_00580E4C	g_TkSceneActive	ps2	agent-review	high	1 after AtelEventSetUp; TkRemoveScene removes the event only if set, then clears
 D_00580E50	g_TkStartMapId	ps2	agent-descr	high	TkSetStartMapIndex a, TkGetStartMapEventId
 D_00580E54	g_TkStartMapEventIndex	ps2	agent-descr	high	TkSetStartMapIndex b
@@ -3128,7 +3128,7 @@ D_0058D43C	g_AtelAlbhedDicFound	ps2	agent-review	high	AtelRegistAlbhedDic(op->ca
 D_0058D440	g_AtelAlbhedDicBits	ps2	agent-descr	high	second word of the pair written by AtelRegistAlbhedDic
 D_0058D448	g_TkMessageSpeed	ps2	agent-descr	high	float[2] message speed, default 2.0
 D_0058D450	g_AtelCtrlWorks	ps2	agent-descr	high	EvGameState array used by AtelGetCtrlWork
-D_0058E3D8	atel_apad	switch	dataref-cooccurrence	medium	switch@7139d8c259 co-refs=34 ps2refs=35 portrefs=68
+D_0058E3D8	g_AtelCurCtrlWork	ps2	agent-review	high	Pointer to the current EvGameState controller work: AtelGetCurCtrlWork returns it (atel_138588.c:1121), AtelSetCurrentCtrl replaces it and returns the old one (:1129-1134). The array is g_AtelCtrlWorks.
 D_0058E3DC	g_AtelCurActorIndex	ps2	agent-descr	high	current actor index in ctrl loops; fallback for bad ids
 D_0058E3E0	g_AtelCtrlWorkIndex	ps2	agent-descr	high	set to i in Atel_ExecCtrlWorks, <2 checks
 D_0058E3E4	g_AtelBattleEndSepGroup	ps2	agent-descr	high	next separate group index in sep step
@@ -3196,7 +3196,7 @@ D_0058E9E8	atelShapeSlots	ps2	agent-review	high	shape (sprite) slot array: brigh
 D_0058F7E8	g_AtelShapeBuffer	ps2	agent-descr	high	set by shape setup; buffer start
 D_0058F7EC	g_AtelShapeBufferLimit	ps2	agent-descr	high	buffer + size - 0xA0
 D_0058F7F0	g_AtelShapeTexture	ps2	agent-descr	high	texture passed to setup
-D_0058F7F4	AtelShapeTextureAdrs	switch	dataref-cooccurrence	medium	switch@7139d8c730 co-refs=3 ps2refs=3 portrefs=4
+D_0058F7F4	g_AtelShapeEnable	ps2	agent-review	high	Set by AtelSetShapeEnable (atel_14C3A8.c:153) and to 1 in AtelSetupShape (:150); if 0, Atel_StepSprites and AtelExecDrawShape do nothing (:18,:92). It is no texture address, that is g_AtelShapeTexture.
 D_0058F7F8	g_AtelRumbleSlots	ps2	agent-review	high	AtelRumbleSlot[8], base of RUMBLE_SLOT(i)
 D_0058F918	g_TkVibrateVolume0	ps2	agent-descr	high	max level channel 0
 D_0058F919	g_TkVibrateVolume1	ps2	agent-descr	high	max level channel 1
@@ -3209,7 +3209,7 @@ D_0058F92C	g_AtelMovieBuffer	ps2	agent-descr	high	AtelMovieBuffer allocation/wor
 D_0058F930	g_AtelPageState	ps2	agent-descr	high	pending page state 0/1/2
 D_0058F931	g_AtelPreBgPage	ps2	agent-descr	high	pre-bg page id
 D_0058F932	g_AtelIdPage	ps2	agent-descr	high	id page
-D_0058F933	atelmesbuf	switch	dataref-cooccurrence	medium	switch@7139d8aa10 co-refs=3 ps2refs=3 portrefs=7
+D_0058F933	g_AtelMenuOtakaraFlag	ps2	agent-review	high	The flag behind AtelClearMenuOtakaraFlag / AtelSetMenuOtakaraFlag / AtelCheckMenuOtakaraFlag (atel_14D940.c:934-944), its only uses. The atelmesbuf hint is wrong: it is one byte 0/1.
 D_0058F934	g_AtelExpandFTCAdrs	ps2	agent-review	high	AtelRegistExpandFTCAdrs / AtelGetExpandFTCAdrs
 D_0058F938	g_AtelHalfTurnAngle	ps2	agent-review	high	AtelSetHalfTurnAngle / AtelGetHalfTurnAngle
 D_0058F93C	g_AtelEventMode	ps2	agent-descr	high	event mode byte
@@ -3262,7 +3262,7 @@ D_00595F6C	g_CdHddInstallTable	ps2	agent-descr	high	512 HddInstallEntry allocate
 D_00595F70	g_CdFileNameBuf	ps2	agent-descr	high	filename buffer for hdd file reads
 D_00596070	g_PrintfLogRing	ps2	agent-descr	high	128 log lines of 0x28 bytes written by printf2
 D_00597470	g_PrintfMaskString	ps2	agent-descr	high	filter prefix copied by printf_mask_set
-D_00597490	hdd_inst_info	steam	dataref-cooccurrence	medium	steam@112a509 co-refs=11 ps2refs=11 portrefs=36
+D_00597490	g_HddHeads	ps2	agent-review	high	Array of HddHead (lba, size, rmode), one per disc module file that can be installed: hdd_head_reset, hdd_head_init, hdd_rmode_set/get, hdd_head_sectors (hddcopy.c:68-115); the count is g_HddHeadCount.
 D_00597958	g_HddNameBuf	ps2	agent-descr	high	get_hdd_name returns it
 D_00597978	g_HddInstallTotal	ps2	agent-descr	high	total bytes, denominator of percent
 D_00597980	g_HddInstallDone	ps2	agent-descr	high	progress numerator of percent
@@ -3365,11 +3365,11 @@ D_00662574	g_MsBtlMonTable	ps2	agent-descr	high	MsGetMon indexes it
 D_00662578	g_MsBtlChrWeaponMem	ps2	agent-descr	high	malloc 0x1360 block, MsGetWeapon/MsGetChr
 D_00662580	g_MsPlayerCommandData	ps2	agent-descr	high	PlayerCommandData returned by MsGetComData
 D_006625E0	g_BtlItemMem	ffxsym	agent-pc	high	pc@0x1136068 item mem pointer reset by MsBtlInitItemMem
-D_006625E8	g_MsSetDeath_NoDeathMotion	switch	dataref-cooccurrence	medium	switch@7139ae144c co-refs=3 ps2refs=3 portrefs=4
+D_006625E8	g_BtlOrderCount	ps2	agent-review	high	Number of entries in g_BtlOrders: 0 in MsOrderInit, incremented with each append and limited to 31 in MsOrderRegist, loop limit and output of MsOrderCalc (ms_1C5E90.c:869-899). The NoDeathMotion hint is wrong.
 D_006625F0	g_BtlOrders	ffxsym	agent-pc	high	pc@0x11333c4 order actor list used by MsOrderRegist/Calc
 D_00662610	g_BtlDebugCameraSleep	ffxsym	agent-pc	high	pc@0x11334c8 used by MsDebugCameraSleepInit and camera sleep func
 D_00662614	g_MsEventEffectOverlay	ps2	agent-descr	high	BattleEffectOverlay ptr, release called
-D_00662618	ms_effect_from_magicfile	steam	dataref-cooccurrence	medium	steam@113335c co-refs=10 ps2refs=10 portrefs=14
+D_00662618	g_MsEventEffectState	ps2	agent-review	high	State of the event effect overlay, returned by MsEventEffectGetStat: 0 none, 1 reading, 3 read, 4 started, 5 set from 4 by the kind 0x80 branch (ms_1CCC10.c:565), 6 terminated (MsEventEffectRead/Start/Process, 856-932). The hint ms_effect_from_magicfile does not fit.
 D_0066261C	g_MsDebugEffectScript	ps2	agent-review	high	BattleEffectScript pointer from func_204E8D0(eff_id) when debugEffectScript is on, user_free'd; not a read status
 D_00662620	g_MsEventEffectId	ps2	agent-descr	high	set from id in MsEventEffectStart
 D_00662624	g_MsEtEffectBuf	ps2	agent-descr	high	malloc buffer of Oef2Hdr file
@@ -3430,14 +3430,14 @@ D_00667600	g_TOMacroTextBuf	ps2	agent-descr	high	int-to-message output buffer in
 D_00667620	g_TONumberFmtBuf	ps2	agent-descr	high	output buffer of the formatted number with group marks
 D_00667640	g_TOMsgWindowBufA	ps2	agent-descr	high	g_TOMsgWindows[i] pointers
 D_00667EC0	g_TOMsgWindowBufB	ps2	agent-descr	high	g_TOMsgWindows[i] pointers
-D_00668740	eternalcalm_cur_frame_count	switch	dataref-cooccurrence	medium	switch@713a4b3e20 co-refs=8 ps2refs=12 portrefs=11
+D_00668740	g_TOMsgWindows	ps2	agent-review	high	Table of 8 TOMsgWindow pointers: TOSetExeMessageArea points it at g_TOMsgWindowBufA or g_TOMsgWindowBufB (to_204080.c:71,81), _TOGetMessageStructAdrs returns an entry, all TO*Message functions index it with the message id. Sibling of g_TOMsgSelects and g_TOWindows; not a frame counter as the hint says.
 D_00668760	g_TOMsgSelectBufA	ps2	agent-descr	high	g_TOMsgSelects[i] pointers
 D_00668FEA	g_TOMsgSelectBufA7Cursor	ps2	agent-review	high	g_TOMsgSelectBufA[7].cursor (0x668760+7*0x138+2)
 D_00669120	g_TOMsgSelectBufB	ps2	agent-descr	high	g_TOMsgSelects[i] pointers
 D_00669AE0	g_TOMsgSelects	ps2	agent-descr	high	pointer table of select/input records (PC 0x1868a90)
 D_00669B00	g_TOMacroCmdBufA	ps2	agent-descr	high	g_TOMacroCmds[i][j] pointers
 D_0066A300	g_TOMacroCmdBufB	ps2	agent-descr	high	g_TOMacroCmds[i][j] pointers
-D_0066AB00	toSeparatorData	steam	dataref-cooccurrence	medium	steam@1869a70 co-refs=10 ps2refs=10 portrefs=30
+D_0066AB00	g_TOMacroCmds	ps2	agent-review	high	Pointers to MenuMacroArg, [message id][32]: TOSetExeMessageArea points them at g_TOMacroCmdBufA or g_TOMacroCmdBufB (to_204080.c:76,86); TOInitMacroCmd, TOSetMacroCommand* and TOGetChangeMacroAddress use baseType/type/value per macro slot.
 D_0066AF00	g_TOMacroDic	ps2	agent-descr	high	macro dictionary section tables (normal and swapped language)
 D_0066AF40	g_TOMacroDicFile	ps2	agent-review	high	last macro dictionary file read in MacroDic_Load, offsets relocated against it
 D_0066AF48	g_TOWindowBufA	ps2	agent-descr	high	g_TOWindows[i] pointers
@@ -3464,7 +3464,7 @@ D_0068EEDC	g_TOExeMessageWindowArea	ps2	agent-review	high	area set by TOSetExeMe
 D_0068EEE0	g_TOMessageWindowMode	ps2	agent-descr	high	set by func_0020B6F0, read by TOGetMessageWindowMode
 D_0068EEE8	g_TOMessageWindowBufA	ps2	agent-review	high	R4Ptrs[8] bank selected for area 0 in TOSetExeMessageWindowArea
 D_0068EFC8	g_TOMessageWindowBufB	ps2	agent-review	high	R4Ptrs[8] bank selected for nonzero area in TOSetExeMessageWindowArea
-D_0068F0A8	gFontInfo	switch	dataref-cooccurrence	medium	switch@713a4dc990 co-refs=9 ps2refs=11 portrefs=28
+D_0068F0A8	g_TOMessageWindows	ps2	agent-review	high	Table of 8 pointers to the message window records: TOSetExeMessageWindowArea points it at g_TOMessageWindowBufA or g_TOMessageWindowBufB (to_209460.c:512,516); each record joins window slot, TOMsgWindow and MessageInput (TOInitMessageWindow, :572-586) with priority and focus (:881,:927). Not font info as the hint says.
 D_0068F0D0	g_TOGsCopyPacket	ps2	agent-descr	high	GIF packet buffer for GS local copy and TOTransImageHL
 D_0068F190	g_TOLang	ps2	agent-descr	high	current language id set by TOInitLanguage, read by TOGetFFXLang
 D_0068F194	g_TOLangSwapFlag	ps2	agent-descr	high	swap flag returned by TOGetFFXLangSwapFlag
@@ -3486,7 +3486,7 @@ D_00690262	g_TODapsPosY	ps2	agent-descr	high	daps locate y in TODapsMakePkt
 D_00690268	g_TkMenuSceneBankTable	ps2	agent-descr	high	Get/SetSceneDataAdrs table of 8
 D_00690288	g_TkMenuSceneOffsetX	ps2	agent-review	high	scene x set in TkMenuExecScene, pair of g_TkMenuSceneOffsetY
 D_0069028C	g_TkMenuSceneOffsetY	ps2	agent-descr	high	added to y in KeyLerp, set from e->y
-D_00690298	g_autoBtlLastGil	steam	dataref-cooccurrence	medium	steam@1340400 co-refs=3 ps2refs=3 portrefs=9
+D_00690298	g_TOBtlMainWinFirstOpen	ps2	agent-review	high	TOBtlInitAnm (called when a character becomes active, to_214650.c:216) sets 1; while 1, TOBtlSetCallback gives window kind 0 the TOOpenBtlLimitBreak opening (to_210340.c:34); the first TOWaitBtlWinMain plays click 2 and clears it (:274-276). Not a gil value.
 D_006902A0	g_TOBtlGilInputBox	ps2	agent-descr	high	number box for gil input
 D_006902BC	g_TOBtlCtbWindowVisibleMask	ps2	agent-descr	high	bitmask tested per entry id in draw
 D_006902C0	g_TOBtlCtbWindowPtrs	ps2	agent-descr	high	pointer array into entry pool
@@ -4059,7 +4059,7 @@ D_006EA450	g_KeLensDummy	ps2	agent-descr	high	used as sentinel lens pointer in K
 D_006EA550	g_OpOef2SepRefTable	ps2	agent-descr	high	Oef2SoundRef table; sep_is_loaded lookup
 D_006EA650	g_OpOef2SoundRefTableAlt	ps2	agent-descr	high	second Oef2SoundRef table initialised with first
 D_006EA750	g_Op3dSoundParam	ps2	agent-descr	high	Op3dSoundParam used by op_3d_vol_pan_get
-D_006EA790	os_soundcue	steam	dataref-cooccurrence	medium	steam@23c3540 co-refs=3 ps2refs=3 portrefs=6
+D_006EA790	g_OpOef2SoundQueue	ps2	agent-review	high	Oef2SoundQueue: ring of pending SEP cues with flags, head, count and phase, plus two stream cues. Reset in op_oef2_sound_init, filled by op_oef2_sound_cue_push and op_oef2_stream_cue, tested by op_oef2_sound_cue_check, worked off by op_oef2_sound_cue_loop (op_2931B0.c:637,794,816,847,886).
 D_006EA8A0	g_OpOef2StreamCueRefs	ps2	agent-descr	high	two stream cue pointers set by stream load
 D_006EA8B0	g_OpPartSlotKeys	ps2	agent-descr	high	per-slot particle keys (resource<<16|serial)
 D_006EACB0	g_OpPartSlots	ps2	agent-descr	high	array of 0x80 particle slot records
@@ -4077,7 +4077,7 @@ D_006F2EE0	g_OpGsStoreImage	ps2	agent-descr	high	GsStoreImage work used by op_gs
 D_006F2F58	g_OpGsZbufReg	ps2	agent-descr	high	zbuf & mask in op_gs1_init
 D_006F2F60	g_OpTimedActiveIds	ps2	agent-review	high	per bank ordered ids of active g_OpTimedCallbacks records, -1 = end
 D_006F2FE0	g_OpTimedCallbacks	ps2	agent-review	high	OpTimedCallback records of op_func_ot_set / op_func_ot
-D_006F37E0	os_omdc_cue	steam	dataref-cooccurrence	medium	steam@11a11c0 co-refs=3 ps2refs=3 portrefs=4
+D_006F37E0	g_OpMdcTransferCues	ps2	agent-review	high	MdcTransferCue[8] of {chr, model}: filled by op_mdc_mem_transfer_cue, worked off by op_mdc_mem_transfer, cleared by op_mdc_mem_transfer_cue_free(_all) (opu_2A6FE8.c:176-250). The message for a full table is g_OpMdcMakeCueOverMsg.
 D_006F3960	g_OpOtBucketMain	ps2	agent-descr	high	ordering-table chain for op_ot_draw DMA
 D_006F3A20	g_OpWotBucket	ps2	agent-descr	high	chain initialised in op_wot_chain_init
 D_006F3B20	g_OpModelOrderingTable	ps2	agent-descr	high	assigned to MODEL_RENDER orderingTable
@@ -4091,7 +4091,7 @@ D_00703E28	g_OpEtEncountOef2Hdr	ps2	agent-descr	high	Oef2Hdr passed to encounter
 D_00703F20	g_OpScratchStack	ps2	agent-descr	high	scratchpad cursor stack
 D_00703FA0	g_OpFogParam	ps2	agent-review	high	V6Env struct: col[3], then near/far/limit and scale terms set by op_fog_param_set, plus three vectors; colour is only the first 3 bytes
 D_00703FB0	g_OpFogParamScale	ps2	agent-review	high	g_OpFogParam + 0x10: f10..f1C set by op_fog_param_set, fog ramp of the vertex transform
-D_00703FF0	os_fog	steam	dataref-cooccurrence	medium	steam@119fff0 co-refs=11 ps2refs=12 portrefs=32
+D_00703FF0	g_OpSysFlags	ps2	agent-review	high	The SysFlags struct (types_op.h:626) of the op module, cleared and preset in ops_init_work (op_2931B0.c:168-171): triggers and states such as g_OpEtTexLoadTrigger, g_OpWotTrigger, g_OpOvlEffect, g_OpCameraLimit, plus the saved focus and back colour. The fog hint is wrong: no field is about fog, g_OpFogParam is another variable.
 D_00703FF3	g_OpEtTexLoadTrigger	ps2	agent-descr	high	set by op_et_tex_load_triger tested in pool_load
 D_00703FF4	g_OpFrameTexFullSize	ps2	agent-review	high	SysFlags.b[4]; op_oef2_tex0_get gives a 512x512 CT24 frame texture, else 512x128
 D_00703FF5	g_OpEtBindEffOff	ps2	agent-review	high	SysFlags.b[5]; set by op_et_bindeff_off_all, cleared by on_all; blocks op_et_bindeff
@@ -4173,7 +4173,7 @@ D_0078BA0C	g_SndShoutStreamBusy	ps2	agent-descr	high	shout stream busy status
 D_0078BA10	g_SndVagStreamBusy	ps2	agent-descr	high	vag stream busy status
 D_0078BA14	g_SndStandbyVoiceFlag	ps2	agent-descr	high	set in SndStandbyStream
 D_0078BA18	g_SndDataSendingFlag	ps2	agent-descr	high	SqsDataSendingCompleted result
-D_0078BA1C	TkClipBuf	switch	dataref-cooccurrence	medium	switch@7139d94d00 co-refs=12 ps2refs=12 portrefs=41
+D_0078BA1C	g_SndStandbyBusy	ps2	agent-review	high	Nonzero while sound data is being loaded or prepared: collects g_SndStandbyState.pend and SndSyncStandby(0) by OR, is set to 1 when wave loads start (snd_2D7C20.c:73-136) and cleared per frame in TkSndUpdateMain before SndStatusUpdate fills it again (snd_2D5B90.c:364-383). TkSndReportStatus and TkSndIsRead test it. Sibling of g_SndVagStreamBusy and g_SndShoutStreamBusy.
 D_0078BA20	g_SndStreamDVDSectorCount	ps2	agent-review	high	next position - position in SndStreamDVDPos; * 2048 bytes in SndCalcVoiceWait
 D_0078BA28	g_SndFoot3dMask	ps2	agent-review	high	bit per character, SndSetFoot3dStatus; selects 3D foot sound
 D_0078BA30	g_SndFootMask	ps2	agent-review	high	bit per character, SndSetFootStatus
@@ -4235,8 +4235,8 @@ D_0078D828	g_CdInitRpcClient	ps2	agent-review	high	bound to 0x80000592 in sceCdI
 D_0078D850	g_CdDiskReadyRpcClient	ps2	agent-descr	high	SifClientData in sceCdDiskReady
 D_0078D880	g_CdInitSendBuf	ps2	agent-review	high	mode word sent by the sceCdInit RPC
 D_0078D890	g_CdDiskReadyBuf	ps2	agent-descr	high	send buffer in sceCdDiskReady
-D_0078D898	tex_anim_wk	steam	dataref-cooccurrence	medium	steam@2310000 co-refs=9 ps2refs=14 portrefs=9
-D_0078E498	cd_read	steam	dataref-cooccurrence	medium	steam@2310c40 co-refs=18 ps2refs=19 portrefs=23
+D_0078D898	g_TexAnimSlots	ps2	agent-review	high	Array of 64 TexAnimSlot records (yi_map.h:425) with file header, work memory, version and speed of each running texture animation; chr_texanim_init clears all 64 (tex_anim.c:69-79), chr_texanim_set takes the first with header == 0 (movie_str.c:2047-2051). The port hint tex_anim_wk (Steam, 9 of 9 co-references) may be the original name, but nothing in the PS2 code shows it.
+D_0078E498	g_CdSys	ps2	agent-review	high	The CD file system object (SysVt: readFile and other method pointers, fat, group offsets, current group, HDD file descriptor); GetCD returns its address (libmscd.c:257), CdEnvInit and CdSetReadFuncs fill it (:1188-1196). mode at +0x18 is also labelled g_CdReadFuncsMode.
 D_0078E4A0	g_CdReadSyncFunc	ps2	agent-review	high	= D_0078E498 (CD SysVt)+8, slot f8 = CdReadSync; belongs to the CD table, not Ch
 D_0078E4A8	g_CdSetModuleFunc	ps2	agent-review	high	= D_0078E498+0x10, slot f10 = CdSetModule; Ch_RomGetNum calls it to select the module, it returns no Ch number
 D_0078E4B0	g_CdReadFuncsMode	ps2	agent-review	high	= D_0078E498+0x18, SysVt.mode set by CdSetReadFuncs(a): 0 = PC functions, else CD functions; keeping names is only a side effect
@@ -4289,3 +4289,41 @@ D_00308940	g_MathExpEaseTable	ps2	agent-review	high	corrected from g_MathSinLook
 D_00693ED0	g_TkMenuNameEntrySideNamePos	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)
 D_00693ED4	g_TkMenuNameEntrySideNameStepY	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)
 D_00693F18	g_TkMenuNameEntrySidePlate	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)
+D_0030893C	g_TkMapInfo	ps2	agent-review	high	Pointer to the malloced file 0x18/4 that TkLoadMapInfo reads (tklib.c:662-665); TkInit prints g_TkMsgMapInfo right before that call, TkInitStartMap clears it (:748). No reader.
+D_0030D414	g_MovieDebugUpdateMode	ps2	agent-review	high	Set to 0 by MovieSysInit (movie_157798.c:80), to 3 or 0 by func_00157948 (:96,98); its only reader calls the debug code func_20700F8 (above 32 MB, not in the ELF) once per MovieMainUpdate when it is 3 (:114). The neighbour func_206DC28 of that range is guarded by FFXIsDebug() (:82).
+D_0030DE41	g_CdHddAvailable	ps2	agent-review	high	Written only by func_00164A70 with hdd_flag of TkSg_IOPInit (HDD enabled and its IOP modules loaded; libmscd.c:1168, tk_2D9188.c:156-162,240-254). No reader found.
+D_0030DE44	g_CdInitStandbyFlag	ps2	agent-review	high	Set by CdSetInitStandbyFlag (libmscd.c:1173); if not 0, CdEnvInit runs sceCdStandby until it succeeds before the disc type is read (:1214-1221).
+D_0030E9D0	g_YiEmptyGifTag	ps2	agent-review	high	ROM quadword 0x00008000, 0, 0, 0 = GIF tag with NLOOP 0 and EOP 1. yiRender_draw unpacks it as one quadword to VU1 address 0x2C (yirender_174FF8.c:1085). Declared as float[] but not a float.
+D_00313E50	g_RcefMainFirstTarget	ps2	agent-review	high	0x00313CB0 + 0x1A0 = RcefMainCtx.targets[0] (rcef_obj.h:109); passed as target character id to rcefSetDamage, MsDamageSetMotion, rcefObjAttachChrOpt (ovl_09240.c:41, ovl_09400.c:207, ovl_09356.c:201). Prefix like the applied g_RcefMainCaster (+0x198).
+D_0031880D	g_BtlRandPosFlag	ps2	agent-review	high	Set to the argument & 1 by the script function btlSetRandPosFlag (original name, ms_1E4CD0.c:627), its only use; never read.
+D_00370918	g_pppPropOpsFull	ps2	agent-review	high	T6_PrOps[247] (40-byte rows with the slots of types_abm.h:399, ROM 0x370918-0x372FB0, e.g. row 196 = pppKeShpTailPht/Draw/Con/Con2). Contains every row of the 146-row table D_0036F210 that op_2B1720.c:129 gives to _pppInitData, plus more. The u8[] declaration (particle_entry.h:56) also covers the words behind it up to 0x372FF4.
+D_003735C0	g_OpVectorOperandScaleTable	ps2	agent-review	high	Fixed-point factor (0x1000 = 1.0) multiplied into the s16 operands of the vector commands, one row per vector: position/angle 4096, velocity 16, acceleration 1 (ROM). Used by opu_v, opu_vr, opu_vran (opu_29DC40.c:357,376,396) and opp_anmm_v* (opp_2AE320.c:34); applied in op_vector_c.h:15.
+D_00373620	g_OpVector256OperandScaleTable	ps2	agent-review	high	The same factor table for opu_v_256 (opu_29DC40.c:333,367): ROM rows 0x100000, 0x1000, 0x100, i.e. 256 times the rows of D_003735C0.
+D_0054D5EC	g_OpusOverlayPool	ps2	agent-review	high	Resident 0x0054D5EC = element [1] of the OpusPool pointer table g_OpusPools (0x0054D5E8; opu_init stores g_OpusPools[kind] = obj, op_2967E8.c:230; the overlay boot calls opu_init with kind 1, func_01B00E60_09044.inc.c). Cleared at shutdown (init_a.c:45); v6_runtime0.inc.c:73 writes the same as [1] = 0.
+D_00566300	g_Vu0SinCoeffs	ps2	agent-review	high	Four Taylor coefficients of the sine for x^9, x^7, x^5, x^3; ROM values 2.6019e-06, -1.9807e-04, 8.3330e-03, -1.6667e-01. Only used by _sceVu0ecossin and its inline C form (ffx_2DCE38.c:126-139).
+D_0056C300	g_YiRenderUnusedUnitXInit	ps2	agent-review	high	ROM 0x0056C300 = floats 1, 0, 0, 1 (unit x with w = 1); its only use is as initializer of the local v20 of yiRender_init (yirender_174FF8.c:319-320), and v20 is not read afterwards in that function. The name states the value and that it is an unused initializer.
+D_0056F7E8	g_MsBallThrowStepDecay	ps2	agent-review	high	Double 0.001 in the ROM, subtracted from the curve step dt per point in MsSetBallSpline for motionLevel 0/1, where the ball path goes from moveStartPos to the target (ms_1DFC50.c:370). Compiler literal with this single use.
+D_0056F7F0	g_MsBallReturnStepDecay	ps2	agent-review	high	Double 0.001 in the ROM, subtracted from the curve step dt per point in MsSetBallSpline for motionLevel 2/3, where the ball path ends at option position 11 of the owner (ms_1DFC50.c:403). Compiler literal with this single use.
+D_0056F8D8	g_MsLimitApMultiplierDecay	ps2	agent-review	high	Double 0.9 in the ROM: MsLimitUp multiplies params.apMultiplier by it after each conversion of overdrive to AP (ability Overdrive to AP), ms_1E2360.c:148-149. Compiler literal with this single use.
+D_00573F88	g_pppPropOpsAndMatrixPtrs	ps2	agent-review	high	Constant {D_00370918 (particle program table), g_pppScreenMatrix, g_pppCameraMatrix}, initializer of the unused local in func_00266F10 (ppp_266F10.c:15, asm/data/rodata/piece_00573F88.s:11).
+D_005743E8	g_pppKeThAnglePi	ps2	agent-review	high	double 3.141592654 (ROM), first factor of sub->angle = h54 * pi * (pi/180) in pppKeTh (ke_2803C0.c:1430).
+D_005743F0	g_pppKeThAngleDegToRad	ps2	agent-review	high	double 0.0174532925222 = 3.141592654/180 (ROM), second factor of sub->angle in pppKeTh (ke_2803C0.c:1432).
+D_005743F8	g_KeBornPtOriTimedPiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of rot[2] in KeBornPtOriTimed_Spawn (ke_2803C0.c:2291-2292).
+D_00574400	g_KeBornPtOriTimedPiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for rot[0] in KeBornPtOriTimed_Spawn (ke_2803C0.c:2299-2300).
+D_00574408	g_KeDirAnglePiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of angles[2] in KeDirAngle_Step (ppp_2856F0.c:147-148).
+D_00574410	g_KeDirAnglePiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for angles[0] in KeDirAngle_Step (ppp_2856F0.c:155-156).
+D_005744A8	g_pppKeHitChkPxBMinTime	ps2	agent-review	high	float -0.0 (ROM), lower limit of the hit time ball.t along the displacement in pppKeHitChkPxB; the upper limit is 1.0f (ppp_28B480.c:807).
+D_00575B48	g_OpSplineDrawStep	ps2	agent-review	high	Double 0.02 in the ROM (0x3F947AE147AE147B). op_spline_draw_path3 multiplies the point index by it to get the curve parameter of each point given to op_spline_xyz (op_2B33F8.c:60-75), so it is the step between drawn points.
+D_00575CB8	g_RcAngle2DHalfPi	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D subtracts atan(dx / dy) from it when dx < dy (op_2B4FF8.c:574-575). The same value in g_RcAngle2DQuadrantAngle is a separate constant.
+D_00575CC0	g_RcAngle2DQuadrantAngle	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D multiplies the quadrant number 0-3 by it and adds the product to the angle inside the quadrant (op_2B4FF8.c:580-582).
+D_00576040	g_MathAtan2XZZeroAngle	ps2	agent-review	high	Float -0.0 in the ROM, returned by Math_Atan2XZ when dy is 0 and dx >= 0, so the angle of the +x direction; the other branches return +-pi/2 and pi as literals (tk_2D41A8.c:140-151). Its only use.
+D_00580E40	g_TkCtrlStepDone	ps2	agent-review	high	TkCtrl clears it directly before its step func_00124E70, which sets it to 1 as its last statement (tklib.c:450-472); TkInitPadAndEventJump starts it with 1 (:538). So it is 0 only while that step runs. Its getter func_00124B50 is never called, only its address is tested (atel_13A940.c:9).
+D_00580E66	g_TkVU1ChainRequest	ps2	agent-review	high	Byte of TkSetVU1ChainRequest / TkGetVU1ChainRequest (tklib.c:121-129); TkSendVU1ChainIfRequested sends the chain on VU1 when it is set and then clears it (:495-506).
+D_00580E6C	g_TkCycleCounter	ps2	agent-review	high	Counter that goes up by 0x14 to 0x14C and then back to 0 (tklib.c:680-688), reset by func_00125510 from TkInitWork (:677, 705). All uses are in these two functions; what it drove is unknown and not claimed.
+D_00580E70	g_TkCycleStepCount	ps2	agent-review	high	Incremented once per call of func_00125520, the function that steps the cycle counter (tklib.c:682), cleared in TkInitWork (:706). No other use; the name states only this.
+D_00692C00	g_TOMenuQueueA	ps2	agent-review	high	four-entry queue (count, h[4], w[4]) filled only by TOMenuQueuePushA (to_21FDD8.c:313-318), count reset in TOMenuInit (:14); nothing reads the entries
+D_00692C20	g_TOMenuQueueB	ps2	agent-review	high	second queue of the same form, filled only by TOMenuQueuePushB (to_21FDD8.c:324-329), count reset in TOMenuInit (:15)
+D_006F2D10	g_GsEnvZbufEntry	ps2	agent-review	high	Symbol of the main program inside g_GsEnvInitPacket (0x006F2CE0) at +0x30 = member zbuf (gs_env.h), here its data half, copied to the draw context (ovl_09470_4bb0.c:220). Same symbol and name as L043-028 (accepted); form of g_GsEnvFrameEntry (+0x20).
+D_006F2E50	g_OpInitOneVec	ps2	agent-review	high	float[4] set to (1, 1, 1, 1) in ops_init_draw_work (op_2B1E08.c:79-82), the only reference in the main ELF. The name states only its value, like g_OpInitUnitMatrices and g_OpInitDrawColor, which the same function sets.
+D_00703E24	g_OpusOverlayOef2Hdr	ps2	agent-review	high	Resident 0x00703E24 = field ovl (+4) of g_OpusHandlePool (0x00703E20): the OEF2 header of the loaded overlay, set in func_01B00E60_09044.inc.c; here chunk 8 is searched for a particle config (init_e.c:13-18). v6_runtime0.inc.c reads the same as g_OpusHandlePool.ovl. Form as its neighbour g_OpEtEncountOef2Hdr (0x00703E28).
+D_2008250	g_OpDebugControls	ps2	agent-review	high	Shared debug controls at 0x02008250 (types_op.h:586): bit 0x10 of the resource mask h40 selects the test archive wA8 (func_01B012B8_09065.inc.c:8-14). Same name as S001-009.

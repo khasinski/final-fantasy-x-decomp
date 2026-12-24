@@ -14,7 +14,7 @@ extern float vec3_distance(float *, float *);
 void reels_aurochs_ball_flight_task(P8Task *arg0) {
     float pos[4];
     TrailFlight *item = arg0->arg.work;
-    TrailScene *work = D_01B0B398;
+    TrailScene *work = g_scene;
     TrailBurst *blk = &work->burst;
     float t;
     s32 i;
@@ -46,11 +46,11 @@ void reels_aurochs_ball_flight_task(P8Task *arg0) {
             cb = 0;
         }
         sub = &item->impact;
-        particle_mgr_start(&D_01B0B2D0, sub, id, 0, 0, cb, 0.4f);
+        particle_mgr_start(&g_particle_mgr, sub, id, 0, 0, cb, 0.4f);
         MMI_COPY_VEC_A3(item->impact.trans.f, item->end);
         sub->rot.v.y = work->yaw;
         sub->trans.f[1] -= 0.5f;
-        particle_mgr_free(&D_01B0B2D0, &item->moving);
+        particle_mgr_free(&g_particle_mgr, &item->moving);
         blk->completed++;
         effect_task_free(arg0);
     }
@@ -61,7 +61,7 @@ void reels_aurochs_throw_triple(void) {
     float v1[4];
     float v2[4];
     float v3[4];
-    TrailScene *work = D_01B0B398;
+    TrailScene *work = g_scene;
     TrailBurst *blk = &work->burst;
     P8PObj *source = &work->objects[34];
     TrailFlight *item;
@@ -110,7 +110,7 @@ void reels_aurochs_throw_triple(void) {
             item->remaining += 2;
         }
         item->duration = item->remaining;
-        particle_mgr_start(&D_01B0B2D0, &item->moving, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&g_particle_mgr, &item->moving, 3, 0, 0, 0, 0.08f);
         {
             float *c0 = item->moving.rot.f;
             MMI_COPY_VEC_A3(c0, item->angles);
@@ -123,6 +123,6 @@ void reels_aurochs_throw_triple(void) {
 
     blk->completed = 0;
     blk->count = 3;
-    particle_mgr_free(&D_01B0B2D0, source);
+    particle_mgr_free(&g_particle_mgr, source);
     effect_caster_weapon_hide();
 }

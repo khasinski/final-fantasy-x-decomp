@@ -1,10 +1,10 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern s32 D_01B00F6C;
-extern float D_01B00FE0;
-extern s32 D_01B011EC;
-extern s32 D_01B011F8;
+extern s32 g_no_target_dies;
+extern float g_screen_color_scale;
+extern s32 g_flash_frames;
+extern s32 g_tt_scene;
 
 int mega_death_screen_tint_update(void)
 {
@@ -12,17 +12,17 @@ int mega_death_screen_tint_update(void)
     int c[4];
     float a;
 
-    if (D_01B011EC > 0 || (D_01B00F6C != 0 && D_01B011F8 >= 221)) {
-        D_01B00FE0 += 0.01f;
-        D_01B00FE0 = (D_01B00FE0 < 0.80000004f) ? 0.80000004f : ((D_01B00FE0 > 1.0f) ? 1.0f : D_01B00FE0);
-        if (D_01B00FE0 == 1.0f) {
+    if (g_flash_frames > 0 || (g_no_target_dies != 0 && g_tt_scene >= 221)) {
+        g_screen_color_scale += 0.01f;
+        g_screen_color_scale = (g_screen_color_scale < 0.80000004f) ? 0.80000004f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
+        if (g_screen_color_scale == 1.0f) {
             return 0;
         }
     } else {
-        D_01B00FE0 -= 0.013333333f;
-        D_01B00FE0 = (D_01B00FE0 < 0.80000004f) ? 0.80000004f : ((D_01B00FE0 > 1.0f) ? 1.0f : D_01B00FE0);
+        g_screen_color_scale -= 0.013333333f;
+        g_screen_color_scale = (g_screen_color_scale < 0.80000004f) ? 0.80000004f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
     }
-    a = D_01B00FE0;
+    a = g_screen_color_scale;
     c[1] = 0x80;
     c[2] = 0x80;
     c[3] = 0x80;

@@ -100,9 +100,9 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
     *(u_long128 *)(p + 0x50) = v0;
     *(u_long128 *)(p + 0x60) = v1;
     *(u_long128 *)(p + 0x70) = gs->test.quad;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(0x100);
 }
 
@@ -239,8 +239,8 @@ void op_frame_draw_acc_path3(int arg0)
     pkt.gs8 = gs->texa.quad;
     pkt.dma_tag = 0x70000016ULL;
     pkt.dma_pad = 0ULL;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, &pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

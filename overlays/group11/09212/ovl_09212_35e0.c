@@ -4,8 +4,8 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern u8 *D_01B0A8E8;
-extern u8 D_01B0A7A0[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 void particle_mgr_free(void *a0, void *a1);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
@@ -16,9 +16,9 @@ void effect_screen_shake_start(ParticleShake *a0, int a1);
 void effect_set_map_draw_group2(int a0);
 
 #define SHARED_FN bahamut_summon_landing_impact_start
-#define SHARED_S1 D_01B0A8E8
+#define SHARED_S1 g_scene_work
 #define SHARED_S2 particle_mgr_free
-#define SHARED_S3 D_01B0A7A0
+#define SHARED_S3 g_particle_mgr
 #define SHARED_S4 vec3_add_rotated_offset
 #define SHARED_S5 effect_target_make_scale_rot_mtx
 #define SHARED_S6 particle_mgr_start

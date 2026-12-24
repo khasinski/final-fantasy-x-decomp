@@ -1815,7 +1815,7 @@ int Native_01d1_WaitFrames_Poll(Actor *a, AtelOpState *op) {
     if (g_FFXPcFlag == 0) {
         return 5;
     }
-    if (D_005661F4 != 0) {
+    if (g_HddMode != 0) {
         return 5;
     }
     op->args.v0 -= 1;
@@ -2005,7 +2005,7 @@ void Native_01ed_DebugHang(Actor *actor, void *op, ScriptCtx *ctx)
     }
 }
 
-int func_00133A10(Actor *actor, void *op, ScriptCtx *ctx)
+int Native_01eb_VibrateSetStreamCommon(Actor *actor, void *op, ScriptCtx *ctx)
 {
     int value = AtelPopStackInteger(actor,ctx);
     AtelRumbleBank *bank = TkGetCommonVibrate();
