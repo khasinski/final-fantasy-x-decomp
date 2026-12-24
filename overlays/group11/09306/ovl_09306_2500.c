@@ -1,6 +1,7 @@
 /* PAL 0x01B02500, container 09306 (1,292 B). */
 struct Oef2Hdr;
 #include "ego_init.h"
+#include "ego_ofs_ivec.h"
 #include "ovl_resident.h"
 
 typedef struct {
@@ -9,18 +10,6 @@ typedef struct {
     u8 pad1C[0x10];
     s32 timer; /* 0x2C */
 } SwallowScene;
-
-typedef struct {
-    u8 pad00[0x34];
-    u8 b34; /* 0x34 */
-} ChrAng1040;
-
-typedef struct {
-    u8 pad00[0x30];
-    s32 w30; /* 0x30 */
-    s32 w34; /* 0x34 */
-    s32 w38; /* 0x38 */
-} Rot0FB0;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
@@ -32,8 +21,8 @@ extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern void *g_target_id;
 extern EgoChr g_caster_ego_chr;
-extern Rot0FB0 g_caster_ofs_ang;
-extern ChrAng1040 g_caster_ang;
+extern EgoOfsIVec g_caster_ofs_ang;
+extern EgoChrAng g_caster_ang;
 extern EgoBoneMat g_caster_bone_mat;
 extern u8 g_caster_bone_pos[];
 extern u8 g_caster_bone_offset_pos[];
@@ -79,17 +68,17 @@ static __inline__ void call_bone_pos_init(void *obj, EgoNode *parent, Chr *chr, 
     EgoBonePos_init(&m);
 }
 
-static __inline__ void call_chr_ang_init(ChrAng1040 *obj, EgoNode *parent)
+static __inline__ void call_chr_ang_init(EgoChrAng *obj, EgoNode *parent)
 {
-    struct { ChrAng1040 *obj; EgoNode *parent; } m;
+    struct { EgoChrAng *obj; EgoNode *parent; } m;
     m.obj = obj;
     m.parent = parent;
     EgoChrAng_init(&m);
 }
 
-static __inline__ void call_9b40(Rot0FB0 *obj, EgoNode *parent, ChrAng1040 *ang)
+static __inline__ void call_9b40(EgoOfsIVec *obj, EgoNode *parent, EgoChrAng *ang)
 {
-    struct { Rot0FB0 *obj; EgoNode *parent; ChrAng1040 *ang; } m;
+    struct { EgoOfsIVec *obj; EgoNode *parent; EgoChrAng *ang; } m;
     m.obj = obj;
     m.parent = parent;
     m.ang = ang;
@@ -120,9 +109,9 @@ void ego_swallow_scene_task(EgoTaskCall *task)
     switch (work->state) {
     case 0: {
         EgoBoneMat *p1080 = &g_caster_bone_mat;
-        ChrAng1040 *p1040 = &g_caster_ang;
+        EgoChrAng *p1040 = &g_caster_ang;
         u8 *p11e0 = g_caster_bone_pos;
-        Rot0FB0 *p0fb0 = &g_caster_ofs_ang;
+        EgoOfsIVec *p0fb0 = &g_caster_ofs_ang;
         u8 *p1270 = g_caster_bone_offset_pos;
         EgoVec *p1310 = &g_caster_bone_offset;
 
@@ -138,11 +127,11 @@ void ego_swallow_scene_task(EgoTaskCall *task)
         call_8658(p1270, &g_scene_root, p1310, p1080);
         call_bone_pos_init(p11e0, &g_scene_root, MsGetChrHandle(g_caster_id), 0xC);
         call_chr_ang_init(p1040, &g_scene_root);
-        p1040->b34 = (u8)g_caster_id;
+        p1040->chrId = (u8)g_caster_id;
         call_9b40(p0fb0, &g_scene_root, p1040);
-        p0fb0->w30 = 0x1555;
-        p0fb0->w34 = 0;
-        p0fb0->w38 = 0;
+        p0fb0->offset[0] = 0x1555;
+        p0fb0->offset[1] = 0;
+        p0fb0->offset[2] = 0;
         ego_swallow_pull_start(g_pull_task);
         work->state = 10;
     }
@@ -174,14 +163,14 @@ void ego_swallow_scene_task(EgoTaskCall *task)
             EgoStdMat *p13a0 = &D_01B013A0;
             EgoNdPart *p1640 = &D_01B01640;
             u8 *p11e0 = g_caster_bone_pos;
-            Rot0FB0 *p0fb0 = &g_caster_ofs_ang;
+            EgoOfsIVec *p0fb0 = &g_caster_ofs_ang;
 
             ego_vec_init(p12b0, &g_scene_root);
             p12b0->v.x = 1.0f;
             p12b0->v.y = 1.0f;
             p12b0->v.z = 1.0f;
             p12b0->v.w = 0.15f;
-            ego_std_mat_init(p13a0, &g_scene_root, &D_01B00760, (EgoVec *)p11e0, (EgoIVec *)p0fb0, p12b0);
+            ego_std_mat_init(p13a0, &g_scene_root, &D_01B00760, (EgoVec *)p11e0, &p0fb0->rotation, p12b0);
             p13a0->order = 1;
             ego_part_init(p1640, &g_effect_root, p13a0, g_particle_cfg, &g_particle_heap_mgr, 0);
             ego_se_init(&g_scene_ses[0], &g_scene_root, p13a0, &g_root_pos, g_effect_oef2, 0);
