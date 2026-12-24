@@ -74,6 +74,27 @@ enum {
     TK_ROW_ITEM = 18
 };
 
+/* Task.listMode, argument of MenuItem_OpenListWindow */
+enum { TK_LIST_WINDOW_ITEM = 0, TK_LIST_WINDOW_IMPORTANT = 1, TK_LIST_WINDOW_ABILITY = 2 };
+
+/* TkMenuItemRefresh: which items go into the list. 1, 2, 3 and 5 leave it empty. */
+enum {
+    TK_ITEMS_MENU = 0, /* all, only those for the menu can be chosen */
+    TK_ITEMS_ALL = 4,  /* all, each can be chosen */
+    TK_ITEMS_SPHERE = 6
+};
+
+/* Window with the characters or aeons an item or ability is used on: arguments of MenuItem_OpenTargetWindow */
+enum { TK_TARGET_PLAYER = 0, TK_TARGET_SUMMON = 1 };
+enum { TK_TARGET_LEFT = 1, TK_TARGET_RIGHT = 2 }; /* side of the screen */
+
+/* g_TkMenuTargetMode: what the item or ability does */
+enum { TK_EFFECT_HP = 0, TK_EFFECT_MP = 1, TK_EFFECT_HP_MP = 2, TK_EFFECT_RENAME = 3 /* a new name for an aeon */ };
+
+/* BattleActionData.menuTargetFlags, bit numbers and the bit that is tested as a mask */
+enum { MENU_TARGET_RENAME_BIT = 4, MENU_TARGET_PLAYER_BIT = 6, MENU_TARGET_SUMMON_BIT = 7 };
+#define MENU_TARGET_WORLD_MAP 8
+
 /* The picture, in pixels, and where its corner lies in the coordinates of the primitives (XYOFFSET, which counts 1/16 pixels) */
 enum { MENU_SCREEN_W = 512, MENU_SCREEN_H = 416, MENU_ORIGIN_X = 0x700, MENU_ORIGIN_Y = 0x730 };
 

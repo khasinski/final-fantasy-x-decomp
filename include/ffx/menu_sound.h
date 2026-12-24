@@ -9,6 +9,7 @@
 #define MENU_SE_CANCEL 0x80000004 /* also a change of the page or character */
 #define MENU_SE_GIL 0x8000000E /* bought or sold */
 #define MENU_SE_EQUIP 0x80000038
+#define MENU_SE_HEAL 0x80000062 /* an item or command gives HP or MP back */
 #define MENU_SE_OVERDRIVE_MODE 0x80000064 /* another mode is set */
 
 #define PLAY_SE(h) EE_PROTO(int (*)(int), SndSepPlaySimple)(h)
