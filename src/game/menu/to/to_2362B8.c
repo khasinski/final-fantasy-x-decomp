@@ -271,7 +271,6 @@ void MenuSubCmd_FlipWindowCtrl(Task *o)
     }
     st = o->state;
     state = &o->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
 again:
     {
         switch (st) {
@@ -376,7 +375,7 @@ again:
             *state = 9;
         case 9:
             st = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 10:
             *state = 11;
             break;

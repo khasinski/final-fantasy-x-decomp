@@ -802,19 +802,19 @@ again:
         MenuIShop_Start();
         *state = 5;
         st = 5;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 5:
         if (TkMn2GetMainFrameRatio() > 0) {
             break;
         }
         *state = 7;
         st = 7;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 6:
         EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
         *state = 7;
         st = 7;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 7:
         switch (g_TkMenuSubCmdWindow0->selection) {
         case 0:
@@ -835,7 +835,7 @@ again:
         if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
             *state = 0x1E;
             st = 0x1E;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (g_TkMenuSubCmdWindow0->selectionStep != 0) {
             switch (g_TkMenuSubCmdWindow0->selection) {
@@ -848,7 +848,7 @@ again:
             case 2:
                 *state = 0x1E;
                 st = 0x1E;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             default:
                 *state = 6;
                 break;
@@ -867,7 +867,7 @@ again:
         }
         if (g_TkMenuIShopSelWindow->selectionStep != 0) {
             st = MenuIShop_BuySelected();
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0xB:
@@ -907,7 +907,7 @@ again:
         } else {
             break;
         }
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x11:
     case 0x12:
         TkMenuIShopCloseWindow();
@@ -926,7 +926,7 @@ again:
         if (g_TkMenuIShopSellListWindow->selectionStep != 0) {
             PLAY_SE(0x80000001);
             st = 0x16;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x16:
@@ -948,7 +948,7 @@ again:
         } else {
             break;
         }
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x1C:
         TkMenuIShopCloseWindow2();
         TkMn2RefreshList(7);

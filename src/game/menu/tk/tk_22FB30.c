@@ -543,12 +543,12 @@ loop:
     case 1:
         *statep = 3;
         state = 3;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 2:
         EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
         *statep = 3;
         state = 3;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 3: {
         Task *subWindow = g_TkMenuSubCmdWindow0;
         s16 selection = subWindow->selection;
@@ -590,15 +590,15 @@ loop:
             switch (selection) {
             case 0:
                 state = 8;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             case 1:
                 state = 4;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         if (step < 0) {
             state = 10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }

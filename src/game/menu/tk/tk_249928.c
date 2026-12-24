@@ -185,7 +185,7 @@ again:
                     *state = 6;
                     break;
                 }
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             } else {
                 SndSepPlaySimple(0x80000003);
             }
@@ -216,7 +216,7 @@ again:
             if (TkMenuGetCurrentPlayerPos() < TkMenuGetPlayerListMax()) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
                 st = TkMenuMainOpenSelected(state);
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SndSepPlaySimple(0x80000003);
         } else if (trg & OP_PAD_CROSS) {
