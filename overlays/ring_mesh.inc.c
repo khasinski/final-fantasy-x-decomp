@@ -15,18 +15,11 @@ float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 #define RING_UV_SCALE(v) (v)
 #endif
 
-/* DEBT(TYPE): pinned $6 holds angle index in loop 2 and normal column pointer in loop 3; unpinned Vec4 * shrinks ovl_09335_ringmesh .text from 0x7ec to 0x7e4. */
-typedef union {
-    int i;
-    Vec4 *p;
-} RegRing6;
-
 void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
 {
-    register float c_f0_0 __asm__("$f0");
-    register float r_f1 __asm__("$f1");
-    register RegRing6 r6 __asm__("$6");
+    register float c_f0_0 __asm__("$f0"); /* DEBT(REG): VU0_SQRT("0") otherwise ties y*y to root ($f12); also holds 1/256 in twist */
+    register float r_f1 __asm__("$f1"); /* DEBT(REG): keeps wave z in $f1 (mul.s operand order and $f5-$f7 save order) and rg->scale in twist */
     Vec4 m[4] __attribute__((aligned(16)));
     union {
         u_long128 packed;
@@ -40,19 +33,15 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     Vec4 *np;
     int k;
     int i;
-    register int j __asm__("$11"); /* DEBT(REG): the loops count in $11 */
+    int j;
+    int index;
     int a;
     int c;
-    int cur;
     int n;
-    int q;
     float r;
-    float dr;
     float te;
     float ang;
     float t;
-    float rEnd;
-    float cs;
     float x;
     float y;
     float ox;
@@ -62,7 +51,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float y0;
     float y1;
 #ifdef RING_MESH_TWIST
-    register float sc __asm__("$f9"); /* DEBT(REG): the texture scale lives in $f9 */
+    register float sc __asm__("$f9"); /* DEBT(REG): t (refs=62/len=388) barely beats sc (refs=25/len=129) for $f9 without pin */
 #else
     float sc;
 #endif
@@ -99,7 +88,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
 #endif
-        for (j = 32; j >= 0; j--) {
+        for (j = 0; j < 33; j++) {
 #ifdef RING_MESH_TWIST
             a = (int)(i * 128.0f + height) & 0xFFF;
             c = (a + 0x400) & 0xFFF;
@@ -137,29 +126,28 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        int off;
-
-        off = i * 16;
-        vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset + off);
-        r6.i = (int)(ox - ang) & 0xFFF;
+        vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
+        index = (int)(ox - ang);
+        index &= 0xFFF;
         r_f1 = te - t;
-        r_f1 = eff_sin_t[r6.i] * r_f1;
-        if (r6.i < 0x800) {
-            k = r6.i / 2;
+        r_f1 = eff_sin_t[index] * r_f1;
+        if (index < 0x800) {
+            k = index / 2;
+            k += 0x200;
         } else {
-            k = r6.i - 0x800;
+            k = index - 0x800;
             k = k / 2;
+            k += 0x200;
         }
-        k += 0x200;
-        cs = eff_sin_t[k];
+        y = eff_sin_t[k];
         {
             register float root __asm__("$f12"); /* DEBT(REG): the unused root lands in $f12 */
-            c_f0_0 = cs * cs;
+            c_f0_0 = y * y;
             VU0_SQRT(root, c_f0_0);
             /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
             __asm__("" : : "f"(root));
         }
-        for (j = 32; j >= 0; j--) {
+        for (j = 0; j < 33; j++) {
             vp->z = r_f1;
             vp->w = 1.0f;
             vp += 33;
@@ -175,6 +163,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     n = (int)ang;
     n = ((u32)n - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
+        int cur;
         if (i == 0) {
             cur = n;
         } else {
@@ -194,18 +183,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             n -= 0x1000;
         }
         n = ((cur + n) / 2) & 0xFFF;
-        {
-            register Vec4 *q __asm__("$3"); /* DEBT(REG): the normal block base is formed in $3 */
-            q = (Vec4 *)((u8 *)mesh + mesh->normalOffset);
-            r6.p = q + i;
-        }
+        np = (Vec4 *)((u8 *)mesh + mesh->normalOffset) + i;
         horizontalExtent = eff_sin_t[n];
-        cs = eff_sin_t[(n + 0x400) & 0xFFF];
-        for (j = 32; j >= 0; j--) {
-            r6.p->z = cs;
-            r6.p->x *= horizontalExtent;
-            r6.p->y *= horizontalExtent;
-            r6.p += 33;
+        y = eff_sin_t[(n + 0x400) & 0xFFF];
+        for (j = 0; j < 33; j++) {
+            np->z = y;
+            np->x *= horizontalExtent;
+            np->y *= horizontalExtent;
+            np += 33;
         }
     }
 
@@ -263,41 +248,31 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
 #endif
 
     pr = mesh->prim;
-    rEnd = wv->params[0].xyz[0];
-    dr = wv->params[0].xyz[1];
     for (i = 0; i < 32; i++) {
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
         t = 0.0f;
-        r = rEnd;
+        r = wv->params[0].xyz[0];
         k = i * 33;
         for (j = 0; j < 32; j++) {
             float ax, ay, bx, by, cx, cy, dx, dy;
-            register int n1 __asm__("$2"); /* DEBT(REG): the second corner index lives in $2 */
-            int n33;
-            int n34;
-            int a4;
-            q = k + j;
-            a4 = j * 4;
-            n34 = q + 34;
-            n1 = q + 1;
-            n33 = q + 33;
-            pr->vertex[0] = q;
-            pr->normal[0] = q;
-            pr->normal[1] = n1;
-            pr->normal[2] = n33;
-            pr->normal[3] = n34;
-            pr->vertex[1] = n1;
-            pr->vertex[2] = n33;
-            pr->vertex[3] = n34;
-            q = 128 - a4;
+            index = k + j;
+            pr->normal[0] = index;
+            pr->vertex[0] = index;
+            pr->normal[1] = index + 1;
+            pr->normal[2] = index + 33;
+            pr->normal[3] = index + 34;
+            pr->vertex[1] = index + 1;
+            pr->vertex[2] = index + 33;
+            pr->vertex[3] = index + 34;
+            index = 128 - (j * 4);
             /* DEBT(ORDER): the index stores end before the alpha ramp. */
-            __asm__ volatile("" : "+r"(q));
+            __asm__ volatile("" : "+r"(index));
             {
                 register u64 alpha __asm__("$6"); /* DEBT(REG): the shifted alpha lives in $6 */
                 u64 color;
 
-                alpha = (u64)(u8)q << 24;
+                alpha = (u64)(u8)index << 24;
                 /* DEBT(ORDER): the alpha shift precedes the grey constant. */
                 __asm__("");
                 color = 0x808080;
@@ -307,16 +282,18 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
                 /* DEBT(FAKE): the original computes this color with the alpha ramp and then does not use it. */
                 __asm__("" : : "r"(color));
             }
-            n1 = (int)0x80808080;
-            pr->rgba[1] = (u32)n1;
-            pr->rgba[2] = (u32)n1;
-            pr->rgba[3] = (u32)n1;
-            pr->rgba[0] = (u32)n1;
+            {
+                register int rgba __asm__("$2") = (int)0x80808080; /* DEBT(REG): keeps 0x80808080 in $2 inside the loop */
+                pr->rgba[1] = (u32)rgba;
+                pr->rgba[2] = (u32)rgba;
+                pr->rgba[3] = (u32)rgba;
+                pr->rgba[0] = (u32)rgba;
+            }
             /* DEBT(ORDER): the texture coordinates are computed after the color stores. */
             __asm__("");
             x = eff_sin_t[c] * t;
             y = eff_sin_t[a] * t;
-            r += dr;
+            r += wv->params[0].xyz[1];
             ax = x * x0;
             ay = y * y0;
             x = eff_sin_t[(c + 0x80) & 0xFFF] * t;
