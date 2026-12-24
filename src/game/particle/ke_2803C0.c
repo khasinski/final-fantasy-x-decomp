@@ -113,14 +113,10 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     void KeThBP_MkGifPkStripStart(void)
     {
         KeQw *tags = g_KeThGifTagTable;
-        register KeStrip *s __asm__("$11") = st; /* DEBT(REG): hold strip state in t3 matching original strip asm */
+        KeStrip *s = st;
 
         KE_STRIP_START(s, tags);
-        {
-            register s32 n __asm__("$10") = s->left; /* DEBT(REG): decrement strip count in t2 */
-            n--;
-            s->left = n;
-        }
+        s->left--;
     }
     /* strip body: one segment (two vertices) per pass */
     void KeThBP_MkGifPkStripBody(void)
@@ -133,8 +129,8 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     /* strip end */
     void KeThBP_MkGifPkStripEnd(void)
     {
-        register KeQw *tags __asm__("$11") = g_KeThGifTagTable; /* DEBT(REG): hold tag table in t3 matching original strip asm */
-        register KeStrip *s __asm__("$10"); /* DEBT(REG): hold strip state in t2 matching original strip asm */
+        KeQw *tags = g_KeThGifTagTable;
+        KeStrip *s;
 
         st->tagAt = st->pkt;
         s = st;

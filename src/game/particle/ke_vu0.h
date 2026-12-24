@@ -210,6 +210,7 @@ VU0_CHECK_OFFSET(KeStrip, clip, 0x38);
     __asm__ volatile("lqc2 $vf11, 0(%0)" : : "r"(cur))
 #define KE_STRIP_LOAD_SECOND(cur) \
     __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(cur))
+/* DEBT(REG): clobbers beyond the text: $6, proved by KeThBP_MkGifPkStripStart (10 off without it); KE_STRIP_BODY uses $6 */
 #define KE_STRIP_START(s, tags) \
     __asm__ volatile("ori      $2, $0, 0x8000\n" \
                      "ctc2.ni  $2, $vi5\n" \
@@ -485,7 +486,7 @@ VU0_CHECK_OFFSET(KeStrip, clip, 0x38);
                      "sw       $8, 0x0(%1)" \
                      : \
                      : "r"(tags), "r"(s) \
-                     : "$2", "$3", "$5", "$7", "$8", "$9", "memory")
+                     : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "memory")
 #define KE_STRIP_BODY(s, tags) \
     __asm__ volatile("ori      $2, $0, 0x8000\n" \
                      "ctc2.ni  $2, $vi5\n" \
@@ -789,6 +790,7 @@ VU0_CHECK_OFFSET(KeStrip, clip, 0x38);
                      : \
                      : "r"(tags), "r"(s) \
                      : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "memory")
+/* DEBT(REG): clobbers beyond the text: $6, proved by KeThBP_MkGifPkStripEnd (12 off without it); KE_STRIP_BODY uses $6 */
 #define KE_STRIP_END(s, tags) \
     __asm__ volatile("ori      $2, $0, 0x8000\n" \
                      "ctc2.ni  $2, $vi5\n" \
@@ -933,7 +935,7 @@ VU0_CHECK_OFFSET(KeStrip, clip, 0x38);
                      "sw       $8, 0x0(%1)" \
                      : \
                      : "r"(tags), "r"(s) \
-                     : "$2", "$3", "$5", "$7", "$8", "$9", "memory")
+                     : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "memory")
 #else
 /* The VU0 registers that the stages of a ribbon share */
 typedef struct KeRibbon {
