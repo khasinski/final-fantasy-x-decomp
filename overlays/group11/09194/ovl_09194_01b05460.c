@@ -19,7 +19,7 @@ void energy_ray_beam_motion_task(EgoTaskCall *call)
     void *m1;
     void *m2;
     void *m3;
-    EnergyRayBeam *beam;
+    EnergyRayLongBeam *beam;
 
     beam = call->context;
     if (g_update_paused != 0) {
@@ -30,9 +30,9 @@ void energy_ray_beam_motion_task(EgoTaskCall *call)
         int t0 = beam->rotation.v.x;
         int v1 = beam->rotation.v.y;
         int v0 = beam->rotation.v.z;
-        int a2 = beam->rotationStep[0];
-        int a3 = beam->rotationStep[1];
-        int t1 = beam->rotationStep[2];
+        int a2 = beam->spin[0];
+        int a3 = beam->spin[1];
+        int t1 = beam->spin[2];
         t0 += a2;
         beam->rotation.v.x = t0;
         beam->rotation.v.y = v1 + a3;
@@ -47,23 +47,23 @@ void energy_ray_beam_motion_task(EgoTaskCall *call)
         sceVu0AddVector(g_beam_aim_pos_vec, g_beam_sweep_start, v);
     }
 
-    switch (beam->motionState) {
+    switch (beam->state) {
     case 0:
         if (beam->emitter.elapsedSquared > 0.75f) {
-            beam->strip.effect.stripOpacity -= 0.15f;
+            beam->laser.stripOpacity -= 0.15f;
         }
-        if (beam->strip.effect.stripOpacity < 0.0f) {
-            beam->strip.effect.stripOpacity = 0.0f;
-            beam->motionState = 2;
+        if (beam->laser.stripOpacity < 0.0f) {
+            beam->laser.stripOpacity = 0.0f;
+            beam->state = 2;
             beam->emitter.recording = 0;
-            beam->strip.effect.stripOpacity = 0.0f;
-            beam->fadeTime = 0.0f;
+            beam->laser.stripOpacity = 0.0f;
+            beam->time = 0.0f;
         }
         break;
     case 2:
-        beam->fadeTime += 0.033333335f;
-        if (beam->fadeTime >= 2.0f) {
-            TrailEffect *s0 = &beam->strip.effect;
+        beam->time += 0.033333335f;
+        if (beam->time >= 2.0f) {
+            TrailEffect *s0 = &beam->laser;
             m1 = s0;
             EgoNode_detach(&m1);
             m2 = s0;

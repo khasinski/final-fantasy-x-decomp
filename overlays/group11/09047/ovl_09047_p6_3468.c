@@ -1,15 +1,10 @@
 /* Shared P6 -O2 helper: EgoNode append child (hash 2c52c1, 52B). */
-#include "p6_overlay.h"
+#include "ego_children.h"
 
-typedef struct {
-    EgoNode *parent;
-    EgoNode *node;
-} EgoAppendArg;
-
-void EgoNode_append_child(EgoAppendArg *arg)
+void EgoNode_append_child(EgoAppendChildArg *arg)
 {
     EgoNode *p = arg->parent;
-    EgoNode *n = arg->node;
+    EgoNode *n = arg->child;
 
     n->next = p;
     p->count++;

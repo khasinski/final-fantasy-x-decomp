@@ -1,67 +1,59 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "scene.h"
+#include "ego_init.h"
+
+/* Using the TargetDrawable union here moves the parent store before the
+ * angle addition. Keep the direct transform and check it against Target. */
 typedef struct {
-    u8 pad00[0x1CC];
-    void *p1CC;      /* 0x1CC */
-    u8 pad1D0[0x48];
-    int w218;        /* 0x218 */
-    u8 pad21C[0x24];
-    float f240;      /* 0x240 */
-    float f244;      /* 0x244 */
-    u8 pad248[4];
-    float f24C;      /* 0x24C */
-    u8 pad250[0x30];
+    EgoChr character;
+    EgoStdMat transform;
+    EgoIVec rotation;
+    EgoVec position;
+    EgoVec scale;
     float f280;      /* 0x280 */
     s16 h284;        /* 0x284 */
-    u16 h286;        /* 0x286 */
+    u16 age;        /* 0x286 */
     int w288;        /* 0x288 */
-    float f28C;      /* 0x28C */
-} ItemE068;          /* 0x290 */
+    float heightAboveGround;      /* 0x28C */
+} FallingTarget;          /* 0x290 */
 
-typedef struct {
-    u8 pad00[0xB0];
-    ItemE068 items[1]; /* 0xB0 */
-    u8 pad340[0x13D0];
-    int count;       /* 0x1710 */
-    float f1714;     /* 0x1714 */
-    u8 pad1718[0x0C];
-    u8 flags1724;    /* 0x1724 */
-} ObjE068;
+#if defined(__R5900__)
+typedef char FallingTargetLayout[
+    sizeof(FallingTarget) == sizeof(Target) &&
+    offsetof(FallingTarget, transform.u120.p.parent) == offsetof(Target, drawable.transform.u120.p.parent) &&
+    offsetof(FallingTarget, rotation.v.z) == offsetof(Target, rotation.v.z) &&
+    offsetof(FallingTarget, position.v.x) == offsetof(Target, position.v.x) ? 1 : -1];
+#endif
 
-typedef struct {
-    ObjE068 *obj;    /* 0x00 */
-    float f04;       /* 0x04 */
-    float f08;       /* 0x08 */
-} ArgE068;
-
-extern u8 g_root_mat[];
 extern void EgoChr_get_btl_pos_thunk(void *);
 
-void EgoTgts_start_fall(ArgE068 *a0)
+void EgoTgts_start_fall(IxionFall *a0)
 {
-    ObjE068 *s2 = a0->obj;
-    ItemE068 *it;
+    TargetGroup *s2 = a0->group;
+    void *slots = s2->targets;
+    FallingTarget *it;
     int i;
 
-    s2->flags1724 = (s2->flags1724 & ~2) | 4;
-    it = s2->items;
+    s2->flags = (s2->flags & ~2) | 4;
+    it = slots;
     for (i = 0; i < s2->count; i++, it++) {
-        void *m[4];
+        EgoChrQuery m;
         int r = MsRnd();
         float f;
 
-        m[0] = it;
-        m[1] = &it->f240;
-        EgoChr_get_btl_pos_thunk(m);
-        it->f24C = 1.0f;
+        m.chr = &it->character;
+        m.out = &it->position.v;
+        EgoChr_get_btl_pos_thunk(&m);
+        it->position.v.w = 1.0f;
         f = frnd();
-        it->f244 -= (f - 0.99f) * 300.0f + 100.0f;
-        it->w218 += 0x8000;
-        it->p1CC = g_root_mat;
+        it->position.v.y -= (f - 0.99f) * 300.0f + 100.0f;
+        it->rotation.v.z += 0x8000;
+        it->transform.u120.p.parent = &g_root_mat.transform;
         it->w288 = (1 - (r & 2)) * (r & 0xFFF);
         it->h284 = 0;
-        it->f280 = a0->f04;
+        it->f280 = a0->velocity;
     }
-    s2->f1714 = a0->f08;
+    s2->f1714 = a0->gravity;
 }

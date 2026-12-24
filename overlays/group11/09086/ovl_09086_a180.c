@@ -1,4 +1,4 @@
-#include "p6_overlay.h"
+#include "ego_cam_mat.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
@@ -8,53 +8,13 @@ extern void EgoNode_append_child(void *);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraGetID(int);
 
-typedef struct {
-    EgoNode node;        /* 0x000 */
-    u8 pad01C[0x110];
-    void *p12C;         /* 0x12C */
-    u8 pad130[0x10];
-    void *p140;         /* 0x140 */
-    void *p144;         /* 0x144 */
-    void *p148;         /* 0x148 */
-    u8 b14C;            /* 0x14C */
-    u8 pad14D[0x13];
-    s32 w160;           /* 0x160 */
-    s32 w164;           /* 0x164 */
-    s32 w168;           /* 0x168 */
-    s32 w16C;           /* 0x16C */
-    u8 pad170[4];
-    s32 w174;           /* 0x174 */
-    u8 pad178[4];
-    u8 b17C;            /* 0x17C */
-    u8 pad17D[3];
-    u8 x180[0x20];      /* 0x180 */
-    u8 x1A0[0x10];      /* 0x1A0 */
-    u8 x1B0[0x20];      /* 0x1B0 */
-    u8 x1D0[0x10];      /* 0x1D0 */
-    u8 x1E0[0x20];      /* 0x1E0 */
-    u8 x200[0x10];      /* 0x200 */
-} ObjA180;
-
-typedef struct {
-    ObjA180 *obj;       /* 0x00 */
-    EgoNode *parent;     /* 0x04 */
-    void *p08;          /* 0x08 */
-    void *p0C;          /* 0x0C */
-    void *p10;          /* 0x10 */
-    void *p14;          /* 0x14 */
-    s32 w18;            /* 0x18 */
-    s32 w1C;            /* 0x1C */
-    s32 w20;            /* 0x20 */
-    s32 w24;            /* 0x24 */
-} ArgA180;
-
-void EgoCamMat_init(ArgA180 *a0)
+void EgoCamMat_init(EgoCamMatInit *a0)
 {
     void *m[2];
-    ObjA180 *s0 = a0->obj;
-    void *s2 = s0->x1E0;
-    void *s3 = s0->x1B0;
-    void *s4 = s0->x180;
+    EgoCamMat *s0 = a0->cam;
+    void *s2 = &s0->rotation;
+    void *s3 = &s0->scale;
+    void *s4 = &s0->position;
     EgoNode *p;
 
     m[0] = s2;
@@ -70,42 +30,42 @@ void EgoCamMat_init(ArgA180 *a0)
     func_01B0F5A0(m);
 
     {
-        ObjA180 *a2 = a0->obj;
+        EgoCamMat *a2 = a0->cam;
         p = a0->parent;
-        a0->p0C = a2->x180;
-        a0->p10 = a2->x1E0;
-        a0->p14 = a2->x1B0;
-        a2->node.mark = 0xFF;
-        a2->node.last = &a2->node;
-        a2->node.first = &a2->node;
-        a2->node.parent = p;
-        a2->node.b1B = 0;
+        a0->position = &a2->position;
+        a0->rotation = &a2->rotation;
+        a0->scale = &a2->scale;
+        a2->base.node.mark = 0xFF;
+        a2->base.node.last = &a2->base.node;
+        a2->base.node.first = &a2->base.node;
+        a2->base.node.parent = p;
+        a2->base.node.b1B = 0;
         if (p != 0) {
-            a2->node.next = p;
-            a2->node.prev = p->last;
+            a2->base.node.next = p;
+            a2->base.node.prev = p->last;
             if (p->last == p) {
-                p->first = &a2->node;
+                p->first = &a2->base.node;
             } else {
-                p->last->next = &a2->node;
+                p->last->next = &a2->base.node;
             }
-            p->last = &a2->node;
+            p->last = &a2->base.node;
             p->count++;
         }
 
         {
-            void *p0C = a0->p0C;
+            void *p0C = a0->position;
             void **mp = m;
-            void *p10 = a0->p10;
+            void *p10 = a0->rotation;
             void *p08;
             void *p14;
-            a2->p140 = p0C;
-            p08 = a0->p08;
-            p14 = a0->p14;
-            a2->b14C = 0;
+            a2->base.n0 = p0C;
+            p08 = a0->parentMat;
+            p14 = a0->scale;
+            a2->base.order = 0;
             __asm__ volatile("" : "+r"(mp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a2->p144 = p14;
-            a2->p12C = p08;
-            a2->p148 = p10;
+            a2->base.n2 = p14;
+            a2->base.u120.p.parent = p08;
+            a2->base.n1 = p10;
             m[0] = s0;
             m[1] = s2;
             EgoNode_append_child(mp);
@@ -120,23 +80,23 @@ void EgoCamMat_init(ArgA180 *a0)
     m[1] = s4;
     EgoNode_append_child(m);
 
-    OVL_STORE_UNIT_W_ONE(s0->x200, s0->x1D0, s0->x1A0);
+    OVL_STORE_UNIT_W_ONE(&s0->rotation.v, &s0->scale.v, &s0->position.v);
 
-    s0->b17C = 0;
+    s0->flags = 0;
     {
-        s32 w1C = a0->w1C;
-        s32 w18 = a0->w18;
-        s0->w160 = w1C;
-        s0->w168 = w18;
+        EgoStdMat *target = a0->target;
+        EgoVec *targetOffset = a0->targetOffset;
+        s0->target = target;
+        s0->targetOffset = targetOffset;
     }
     {
-        s32 w24 = a0->w24;
-        s32 w20 = a0->w20;
-        s0->w164 = w24;
-        s0->w16C = w20;
+        EgoStdMat *eye = a0->eye;
+        EgoVec *eyeOffset = a0->eyeOffset;
+        s0->eye = eye;
+        s0->eyeOffset = eyeOffset;
     }
     MsBattleSpecialCameraPause(1);
-    s0->w174 = MsCameraGetID(0);
+    s0->id = MsCameraGetID(0);
 
-    a0->obj->node.klass = &g_ego_cam_mat_class;
+    a0->cam->base.node.klass = &g_ego_cam_mat_class;
 }

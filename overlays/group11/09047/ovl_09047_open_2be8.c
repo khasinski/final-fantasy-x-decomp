@@ -3,13 +3,7 @@
  */
 #include "p6_character_group.h"
 #include "externs.h"
-
-typedef struct {
-    void *w00;
-    void *w04;
-    int w08;
-    float f0C;
-} ArgRot;
+#include "ovl_msg_types.h"
 
 extern u8 g_root_pos[];
 extern EgoIVec g_root_rot;
@@ -39,7 +33,7 @@ void ego_group_effect_task(EgoTaskCall *arg)
     union {
         void *p[6];
         EgoTgtsInit grp;
-        ArgRot rot;
+        ArgRotF rot;
         EgoStdMatInit link;
         EgoPartArg part;
         EgoGroupMotion mot;
@@ -89,7 +83,7 @@ void ego_group_effect_task(EgoTaskCall *arg)
 
             msg.rot.w00 = P6_GROUP_SLOT(grp, eff->index);
             msg.rot.w04 = &scl->v;
-            msg.rot.w08 = 0;
+            msg.rot.f08 = 0.0f;
             msg.rot.f0C = 100.0f;
             EgoChr_get_clamped_width_thunk(&msg);
             scl->v.w *= 0.2f;

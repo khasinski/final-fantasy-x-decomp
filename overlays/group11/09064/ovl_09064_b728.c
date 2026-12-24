@@ -2,35 +2,22 @@
 #include "ffx/oef2.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x14];
-    int w14;
-    void **w18;
-    char *w1C;
-} ParticleData_09064_b728;
+#include "particle_runtime.h"
 
-typedef struct {
-    u8 pad00[0x20];
-    int w20;
-    void **w24;
-    char *w28;
-} ParticleEnvironment_09064_b728;
-
-extern u8 g_work_mem[], g_effect_oef2_data[], g_particle_prop_ops[];
+extern u8 g_work_mem[], g_effect_oef2_data[];
+extern T6_PrOps g_particle_prop_ops[];
 extern u8 *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern void *g_unused_work_block;
 extern void *g_effect_oef2;
 extern int g_effect_id, g_target_count, g_blur_stop_layer, g_saved_focus_0, g_saved_focus_1, g_scan_success;
 extern void *g_sound_cue_0, *g_target_chrs[], *g_target_weapon_chrs[];
-extern ParticleData_09064_b728 *g_particle_cfg;
-extern ParticleEnvironment_09064_b728 g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
 extern u8 g_scan_reticle_tt_scene[], g_scan_ring_part_tt_scene[], g_scan_blur_tt_scene[], g_scan_libra_tt_scene[];
 extern u8 g_scan_reticle_effect_timeline[], g_scan_ring_part_effect_timeline[], g_scan_blur_effect_timeline[], g_scan_libra_effect_timeline[];
 extern u8 *g_target_ids;
 
-extern void _pppInitData(void *, void *);
-extern void pppInitEnv(void *, void *, void *, int);
 extern void timed_effect_ring_init_quiet(void *, void *, int);
 extern u8 *MsGetTargetLinkList(int, int *);
 extern void *MsGetWeaponHandle(int, int);
@@ -69,9 +56,7 @@ int scan_ovl_init(int id)
     g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    g_particle_heap_mgr.w20 = g_particle_cfg->w14;
-    g_particle_heap_mgr.w24 = g_particle_cfg->w18;
-    g_particle_heap_mgr.w28 = g_particle_cfg->w1C;
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
     timed_effect_ring_init_quiet(g_scan_reticle_tt_scene, g_scan_reticle_effect_timeline, 1);
     timed_effect_ring_init_quiet(g_scan_ring_part_tt_scene, g_scan_ring_part_effect_timeline, 1);
     timed_effect_ring_init_quiet(g_scan_blur_tt_scene, g_scan_blur_effect_timeline, 3);
