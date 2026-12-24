@@ -136,8 +136,6 @@ static inline void draw_emitter(EgoIter *it)
         count = (MsRnd() & 3) + 1;
         for (j = 0; j < count; j++) {
             i = e->cursor & 63;
-            /* DEBT(REG): the empty asm adds a use/set of i so global alloc ranks it above v and keeps i in s1. */
-            __asm__("" : "+r"(i));
             state[i].timer = state[i].frame = 0;
             sceVu0CopyVector(&p[i], &position);
             if (e->projected) {
@@ -184,7 +182,7 @@ static inline void draw_emitter(EgoIter *it)
         sceVu0MulMatrix(matrices.projected, g_ego_screen_mtx, matrices.local);
         step_sprite_animation(state, animation, &spriteDraw, 1);
         if (!g_update_paused) {
-            OVL_VEC3_ADD_SPLIT(p, p, v);
+            OVL_VEC3_ADD(p, p, v);
             if (e->projected) {
                 v->x = 0.85f;
                 OVL_VEC3_SCALE_BY_X_SPLIT(v, v, v);
