@@ -154,8 +154,9 @@
 /* ---- lengths ---- */
 
 /*   VU0_ABM_LENGTH_XYZ(len, v)             len = |v.xyz|, a float ($vf10)
- *   VU0_ABM_NORMALIZE_XYZ(len, v), _SPLIT  len = |v.xyz|, a float (or its bits in a u32), v.xyz /= len; v.w is left over
- *                                          ($vf8-$vf10). _SPLIT is the same in single statements
+ *   VU0_ABM_NORMALIZE_XYZ(len, v)          len = |v.xyz|, a float (or its bits in a u32), v.xyz /= len; v.w is left over
+ *                                          ($vf8-$vf10). v is one operand for the load and one for the store: the registers
+ *                                          that gcc takes behind the block depend on it
  *   VU0_ABM_SQRT_SPLIT(out, in)            out = square root of in, both floats, in two statements ($vf2) */
 #if VU0_ASM
 #define VU0_ABM_LENGTH_XYZ(len, v) \
@@ -182,25 +183,10 @@
                      "vdiv     Q, $vf0w, $vf10x\n" \
                      "vwaitq\n" \
                      "vmulq.xyz $vf9, $vf8, Q\n" \
-                     "sqc2     $vf9, 0(%1)" \
+                     "sqc2     $vf9, 0(%2)" \
                      : "=&r"(len) \
-                     : "r"(v) \
+                     : "r"(v), "r"(v) \
                      : "memory")
-#define VU0_ABM_NORMALIZE_XYZ_SPLIT(len, v) \
-    __asm__ volatile("lqc2 $vf10, 0(%0)" : : "r"(v) : "memory"); \
-    __asm__ volatile("vadd.xyz $vf8, $vf0, $vf10"); \
-    __asm__ volatile("vmul.xyz $vf10, $vf10, $vf10"); \
-    __asm__ volatile("vmove.xyz $vf9, $vf10"); \
-    __asm__ volatile("vaddx.y $vf9, $vf9, $vf9x"); \
-    __asm__ volatile("vaddy.z $vf9, $vf9, $vf9y"); \
-    __asm__ volatile("vsqrt Q, $vf9z"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vaddq.x $vf10, $vf0, Q"); \
-    __asm__ volatile("qmfc2.ni %0, $vf10" : "=r"(len)); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf10x"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyz $vf9, $vf8, Q"); \
-    __asm__ volatile("sqc2 $vf9, 0(%0)" : : "r"(v) : "memory")
 #define VU0_ABM_SQRT_SPLIT(out, in) \
     __asm__ volatile("qmtc2.ni %0, $vf2\n" \
                      "vsqrt    Q, $vf2x\n" \
@@ -213,7 +199,6 @@
 #else
 #define VU0_ABM_LENGTH_XYZ(len, v) VU0M_SET_RAW(len, vu0m_len3v(vu0m_load(v)))
 #define VU0_ABM_NORMALIZE_XYZ(len, v) (VU0_ABM_LENGTH_XYZ(len, v), vu0m_store(v, vu0m_normalizev(vu0m_load(v))))
-#define VU0_ABM_NORMALIZE_XYZ_SPLIT(len, v) VU0_ABM_NORMALIZE_XYZ(len, v)
 #define VU0_ABM_SQRT_SPLIT(out, in) ((out) = vu0m_sqrt(in))
 #endif
 
