@@ -1,3 +1,7 @@
+/* Effect 09622 (Power Wave): the task that directs the scene of three fixed enemies, found by their model numbers in
+ * the battle slots 20 to 22. All other characters are faded out. The two side enemies play their motions with
+ * particles, then each gets a pair of beams between itself and a bone of the leader, and the leader glows. When its
+ * motion is over, the others are shown again. The scene has no damage call. */
 #include "paired_effect.h"
 #include "p6_beam.h"
 #include "p6_fade_model.h"

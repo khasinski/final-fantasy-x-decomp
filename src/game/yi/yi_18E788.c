@@ -1,4 +1,7 @@
 /* tu_143 0x18e788-0x18e9c8: low; unk_18E788 (config/tu_map.tsv) */
+/* Atel script functions 8052 to 8057 of native table 8. They set and read the X and Y of the scale center of a 2D
+ * background layer, the point of its texture that a scaled layer is centered on, at once or by a move over a number
+ * of frames. */
 #include "common.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"

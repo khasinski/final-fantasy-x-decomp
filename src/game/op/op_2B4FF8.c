@@ -1,4 +1,8 @@
 /* tu_330 0x2b4ff8-0x2b6b50: low; ~op (config/tu_map.tsv) */
+/* Math functions of the effect scripts, used by the opu, opp and opf files. Matrices: rotation with the axes in any
+ * order, translation, scale, product and applying them to points; the angles are in steps of 1/4096 turn. Splines: a
+ * smooth curve through given points, used for paths. Geometry on the ground plane: direction and distance between
+ * points, and where a line crosses a circle. */
 /* DEBT(NAME): module and names guessed: resource loader wrappers (see w10.h). */
 #include "common.h"
 #include "vu0.h"

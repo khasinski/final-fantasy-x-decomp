@@ -1,4 +1,8 @@
 /* tu_065 0x137250-0x137a00: low; unk_137250 (config/tu_map.tsv) */
+/* Atel script functions of table 12, which the script interpreter calls by opcode; some work only in the debug mode.
+ * They clear or give all 26 Al Bhed primers, give all items and commands, and copy a message text into the name of
+ * the first character. Others read a file from CD, set the water height for the camera, start a shout voice and set
+ * the sound mode. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

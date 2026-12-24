@@ -1,5 +1,10 @@
 /* tu_288 0x268680-0x26a9a8: medium; ~ppp (config/tu_map.tsv) */
+/* Field particles (Fp): the particle effects of the current map. yi_171EF0.c loads their table with the map and calls
+ * the loop that runs and draws them through ppp_266F10.c; effects without an id are skipped when out of view. The
+ * rest is the interface by effect id or group for the field scripts: start, stop, hide, attach to a character bone or
+ * map object, and save and restore the state around a battle. It also manages their point lights. */
 #include "common.h"
+#include "ffx/particle_step.h"
 #include "ffx/oef2_range.h"
 #include "vu0.h"
 #include "ffx/particle_abm_ext.h"
@@ -474,7 +479,7 @@ void pppFpLoop(void)
             s80->scale[2] = (s16)col[2];
             s80->scale[3] = (s16)col[3];
             g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-            if (_pppRunPartFp(s80, 0x30) != 0) {
+            if (_pppRunPartFp(s80, PARTICLE_STEP_CALLBACKS) != 0) {
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
                 _pppAllFreePObject(s80);
                 s80->status = PPP_SLOT_IDLE;

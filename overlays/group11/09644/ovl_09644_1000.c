@@ -1,3 +1,7 @@
+/* Effect 09644: starts a summoning scene, a short form of 09474. Two effect scripts run every frame, one for the
+ * characters and effects, one for camera and sound. With a white flash the caster appears together with a prop model
+ * (0x3016), while the opponents are hidden and particles repeat. After 60 frames the caster is moved and plays its
+ * next motion under a screen blur; at the end the picture fades to black. The scene deals no damage. */
 #include "effect_script.h"
 #include "effect_target_table.h"
 #include "ffx/oef2.h"

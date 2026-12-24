@@ -1,4 +1,8 @@
 /* tu_272 0x249928-0x24b828: low; ~Tk (config/tu_map.tsv) */
+/* Main menu screen: party list with HP, MP and sphere level, gil, play time and place name, and the option window.
+ * The controller moves the option cursor, lets the player pick or swap characters and opens the chosen screen; which
+ * options are listed depends on story progress. For shops, naming, load and save the option window shows only one
+ * title. The end of the file runs the Sphere Grid screen of the menu. */
 #include "common.h"
 #include "ffx/menu_packet.h"
 #include "ffx/menu_transition.h"

@@ -1,4 +1,8 @@
 /* tu_181 0x1b15c8-0x1b3388: medium; ~Ms (config/tu_map.tsv) */
+/* Connects the battle to the Atel script engine. It registers three groups of scripts (battle scene, monsters, camera
+ * script of the running effect), runs them through one update callback each, and finds the script actor that belongs
+ * to a tag of a scene or monster. The request functions start camera and system scripts: they collect candidates
+ * (battle scene, monster, effect, common scene) and run the first one that exists. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

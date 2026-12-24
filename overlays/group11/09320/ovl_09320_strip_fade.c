@@ -1,6 +1,6 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/funcs.h"
-#include "ffx/gs_regs.h"
 #include "ffx/gs_values.h"
 #include "ffx/gs_prim.h"
 

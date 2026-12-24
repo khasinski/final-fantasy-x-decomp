@@ -1,3 +1,7 @@
+/* Effect 09222 (Seed Cannon): the start entry of the overlay. It builds the transforms of the caster and its target,
+ * turns the caster to the target, loads the particles, textures and sounds, and starts the scene task. That task
+ * fires one shot 0.85 seconds into the caster's motion. The seed flies in an arc to the target, bounces off, and
+ * applies the damage when it hits. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 #include "transform_node_init.h"

@@ -1,4 +1,8 @@
 /* tu_255 0x22ce70-0x22fb30: high; ~Tk (config/tu_map.tsv) */
+/* Aeon screen of the main menu. The player picks an aeon and then opens its status pages, teaches it an ability, or
+ * raises one of ten stats. The last two are paid with items and appear only when certain key items are owned. The
+ * aeon growth table gives the item and amount for each ability, and the item and size of the increase for each stat;
+ * the number of items for a stat is computed from its present value. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

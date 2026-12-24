@@ -1,7 +1,10 @@
+/* Effect 09154 (Cura; also Hi-Potion and Auto-Potion): starts the scene once the battle code lets the effect begin.
+ * Every target gets a particle part and a sound list, each target 15 frames after the one before, and its own result
+ * at particle frame 18. The map is dimmed to half brightness and comes back after the last target has started. The
+ * effect ends when all particles are finished. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09154 effect initializer (520 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

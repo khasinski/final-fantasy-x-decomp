@@ -1,6 +1,7 @@
 #ifndef FFX_T6_H
 #define FFX_T6_H
 
+#include "ffx/gs_regs.h"
 #include "common.h"
 #include "ffx/oef2.h"
 #include "ffx/types.h"
@@ -41,7 +42,6 @@ void TkMenuItemCloseWindow(void);
     ((u64)(x0) | ((u64)(x1) << 16) | ((u64)(y0) << 32) | ((u64)(y1) << 48))
 #endif
 #ifndef GS_REG_SCISSOR_1
-#define GS_REG_SCISSOR_1 0x40
 #endif
 void abmap_draw_window_frame(int x0, int y0, int x1, int y1);
 void abmap_packet_add_gs_reg(s64 val, s64 reg);

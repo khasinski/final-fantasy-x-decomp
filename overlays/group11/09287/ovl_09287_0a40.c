@@ -1,3 +1,7 @@
+/* Effect 09287 (Bash, Nautilus Charge): The caster runs along a spline of 14 fixed points and back to its battle
+ * position in 128 frames. For the first 90 frames dust from the simple particle pool rises at its node 6. After 58
+ * frames a hit particle of particle_mgr starts on every target and applies the damage of that target. The sound
+ * follows the caster. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_effects.h"

@@ -1,3 +1,7 @@
+/* Effect 09319 (Voodoo): makes a doll of the first target and crushes it. The init creates a second character with
+ * the target's model and darker colors; ovl_09319_0e80.c lets it grow to a small size in front of the caster, starts
+ * a particle at the doll and one at the target that applies the damage to all targets, and at the end presses the
+ * doll flat until it vanishes. The size of the doll depends on which character is the target. */
 #include "p8_motion.h"
 #include "ffx/oef2.h"
 #include "scene.h"

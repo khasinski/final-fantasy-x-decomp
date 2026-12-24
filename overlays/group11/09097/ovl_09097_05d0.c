@@ -1,6 +1,9 @@
+/* Effect 09097 (Provoke): start of the scene; the caster's motion and sound begin here, and a voice line if the
+ * caster is Tidus. If the command will give the target the Provoke status, the target is tinted red for a moment and
+ * three puffs of four particles come from its attach point 1. provoke_main_task ends the effect when motion,
+ * particles and voice are done. The underwater version is 09109. */
 #include "p8_motion.h"
 #include "p8_effects.h"
-/* 09097 effect init (472 B). */
 
 typedef struct {
     float f00;

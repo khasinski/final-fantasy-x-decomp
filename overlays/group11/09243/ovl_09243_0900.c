@@ -1,3 +1,7 @@
+/* Effect 09243 (GNAW): the caster rushes to the first target and hits it. The start function sends the caster there
+ * in 28 frames and starts three hit particles: two at a random offset and 0 to 7 frames after the arrival, and one
+ * exactly on arrival that deals the damage. The main task ends the effect when the caster has arrived and its motions
+ * and the particles are finished. */
 #include "p8_character_path.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"

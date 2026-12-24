@@ -1,3 +1,7 @@
+/* Effect 09207 (Heavenly Strike): The whole scene. A particle object falls from 150 units above onto the first target
+ * in 16 frames. At the impact the damage goes to all targets, with an impact effect, screen shake, white flash,
+ * controller vibration and extra particles on the ground if the target does not fly. The init function sets all of
+ * this up with delays, and a small task updates the particles until they are finished. */
 #include "particle_shake.h"
 #include "color_track.h"
 #include "p8_effects.h"

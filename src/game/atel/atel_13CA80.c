@@ -1,4 +1,8 @@
 /* tu_074 0x13ca80-0x141ff0: low; ~Atel (config/tu_map.tsv) */
+/* The interpreter of the event script bytecode (Atel). Its main function runs one actor: it fetches commands, works
+ * on the actor's stack and variables, calls the natives and sends requests to other actors. The default handlers
+ * around each run are here too: they move and turn the actor, copy that to its character model, and test whether the
+ * player touches it or crosses its trigger line or box. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

@@ -1,4 +1,8 @@
 /* tu_273 0x24b828-0x250d00: low; ~Tk (config/tu_map.tsv) */
+/* Item screen and Ability screen of the main menu, which share one two-column list window and one target window. The
+ * Item screen uses items on characters or aeons, sorts or swaps items and equipment and shows the key items; an item
+ * can also open the name entry window for an aeon. The Ability screen casts healing commands outside battle: it takes
+ * the MP and adds HP to the targets. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

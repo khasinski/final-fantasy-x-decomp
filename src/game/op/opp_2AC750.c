@@ -1,4 +1,8 @@
 /* tu_323 0x2ac750-0x2ae320: low; ~opp (config/tu_map.tsv) */
+/* Draw pass of the effect scripts. It goes through the draw list of a script pool and calls the draw function of each
+ * slot. Here are the functions for a shape animation, two kinds of trail (one along the path of a slot, one like a
+ * hanging rope that stops at the ground), a color flash, a haze that distorts the picture, and a list of shapes that
+ * each run a small script. Called from op_2B1720.c for the resident pool, by overlays for theirs. */
 #include "common.h"
 #include "ffx/haze.h"
 #include "ffx/gs_env.h"

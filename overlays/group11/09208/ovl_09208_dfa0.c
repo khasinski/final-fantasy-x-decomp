@@ -1,3 +1,7 @@
+/* Effect 09208 (Thor's Hammer): the director of the scene. It steps through the attack by frame count and switches
+ * the states of four other tasks: caster motion, hits, bolts and camera. It starts the particles, a white flash, a
+ * blur and the sounds itself. The bolts run from bone 114 of the caster to the center of the targets. All targets
+ * take damage at the end, then the four tasks are told to stop. */
 struct Oef2Hdr;
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "ego_objects.h"

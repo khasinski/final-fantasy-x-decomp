@@ -1,4 +1,8 @@
 /* tu_186 0x1b72f0-0x1b89d8: low; ~Ms (config/tu_map.tsv) */
+/* Battle places, directions and target sets. It gives the place of a character in the formation, computes the
+ * directions in which party and monsters face each other, and stores the angles between a character and its targets
+ * for the battle camera and scripts. Its central function changes a target code (party, monsters, actor, targets of
+ * the command) into a bit mask of characters. After a command it resets the display state of all characters. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"

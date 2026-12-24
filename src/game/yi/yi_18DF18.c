@@ -1,4 +1,7 @@
 /* tu_141 0x18df18-0x18e228: medium; unk_18DF18 (config/tu_map.tsv) */
+/* Atel script functions 8034 to 803d of native table 8. The first prints a debug list of the field particle effects,
+ * the next two start or stop, and show or hide, a whole group of these effects. The others set and read the three fog
+ * parameters of the map (near distance, far distance and strength), together or one at a time. */
 #include "common.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"

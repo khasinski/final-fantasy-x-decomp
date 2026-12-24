@@ -1,5 +1,6 @@
 /* Shared arc renderer. A point or line-strip GIF packet is emitted for each active arc. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
@@ -93,7 +94,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     *(u_long64 *)(buf->data + 24) = 0xEEEEEEEEUL;
     *(u32 *)(buf->data + 32) = effect[0xC2];
     *(u32 *)(buf->data + 36) = effect[0xC3];
-    *(u_long64 *)(buf->data + 40) = 0x42;
+    *(u_long64 *)(buf->data + 40) = GS_REG_ALPHA_1;
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(buf));
     sceGsSyncPath(0, 0);

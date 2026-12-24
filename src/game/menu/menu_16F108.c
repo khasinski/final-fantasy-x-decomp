@@ -1,4 +1,7 @@
 /* tu_117 0x16f108-0x170398: low; unk_16F108 (config/tu_map.tsv) */
+/* Getters of the help menu (to_1691C8.c), which calls them through its table of condition functions to fill in texts.
+ * Almost every one returns the name of an item or ability whose id stands in one of the monster records that the menu
+ * loads when it starts; id 0 gives an empty text. The ability names go on in menu_170398.c. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

@@ -1,5 +1,8 @@
 /* tu_312 0x28fdd8-0x291120: low; unk_28FDD8 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Two shape trails for particle objects. The object position is recorded every frame in a ring of points, and copies
+ * of an animated 2D shape are drawn along that path, fading from a start to an end color and size; the distance
+ * between them changes with the size. Tail2X takes both colors from the key. Tail3X changes the colors over time with
+ * speed and acceleration and gives each copy a random animation frame, random size and, if set, a random roll. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_prog_ext.h"

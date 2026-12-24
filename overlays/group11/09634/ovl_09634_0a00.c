@@ -1,3 +1,6 @@
+/* Effect 09634 (Negation): sets up the whole scene. One particle part follows bone 151 of the caster from the start.
+ * A second one starts after 70 frames, 120 units away from the caster on the line along which it faces, and applies
+ * the hit result to all targets on its frame 130. The effect ends when all particles are done. */
 #include "p8_particle_setup.h"
 
 extern u8 g_ovl_buf[];

@@ -1,5 +1,7 @@
+/* Effect 09709: water effects around Tidus and Yuna. While Atel effect flag 0 is set, one timeline plays a splash at
+ * a fixed place, a light ripple at Tidus, ripples around both, a splash at the head of Tidus, the waves of his
+ * swimming and at last a splash of a hand. Flag 1 ends the effect. No battle command uses this effect. */
 #include "particle_scene_setup.h"
-/* Battle-effect overlay 09709: 0x01B019D0..0x01B01CC8 */
 
 extern void *g_pppPacketPtr;
 

@@ -1,4 +1,8 @@
 /* tu_230 0x208448-0x209460: low; ~TOInitWindowCallBack (config/tu_map.tsv) */
+/* Open, idle, close and draw callbacks of the message window frames. The window style picks one row of the callback
+ * table: grow to the right, appear at once, slide in from one of the four screen edges, or the fixed strip with the
+ * help plate. The callbacks move the current rectangle of the window and clip the text to it; TOSetWindowKind in
+ * to_209460.c installs them. An unrelated helper converts message text to Shift-JIS for the save title. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -38,7 +42,6 @@ void TOMesToSjis(u8 *src, u8 *dst)
     *dst = 0;
 }
 
-/* Menu/window slide animation callbacks (MenuSlot). Module guess: meswin.c-like (string "meswin.c" exists in the ELF). */
 
 void TOInitWindowCallBack(MenuSlot *window)
 {

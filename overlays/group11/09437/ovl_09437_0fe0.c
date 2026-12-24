@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_image.h"
 
@@ -33,11 +34,11 @@ void effect_framebuffer_capture(void) {
         p++;
 
         p->ul64[0] = 0x0A0800D0ULL;
-        p->ul64[1] = 0x4CULL;
+        p->ul64[1] = GS_REG_FRAME_1;
         p++;
 
         p->ul64[0] = 0x0003000DULL;
-        p->ul64[1] = 0x47ULL;
+        p->ul64[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -76,15 +77,15 @@ void effect_framebuffer_capture(void) {
     p++;
 
     p->ul64[0] = 0;
-    p->ul64[1] = 0x3FULL;
+    p->ul64[1] = GS_REG_TEXFLUSH;
     p++;
 
     p->ul64[0] = g_GsEnvInitPacket[4];
-    p->ul64[1] = 0x4CULL;
+    p->ul64[1] = GS_REG_FRAME_1;
     p++;
 
     p->ul64[0] = g_GsEnvInitPacket[12];
-    p->ul64[1] = 0x47ULL;
+    p->ul64[1] = GS_REG_TEST_1;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);

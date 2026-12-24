@@ -1,3 +1,6 @@
+/* Effect 09415: water splashes of an event scene with Tidus and monsters 1 to 3. One timeline, started by effect flag
+ * 0 of the event script, shows six splashes at fixed places, one of them named after Tidus, and makes bubbles around
+ * a bone of each monster. Effect flag 1 ends the effect. No battle command uses it. */
 #include "common.h"
 
 #include "ovl_resident.h"

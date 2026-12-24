@@ -1,7 +1,9 @@
+/* Effect 09718 (Heat Blaster, Brimstone): Starts one hit on a target: a particle at a slightly random position, its
+ * sound and a task that deals the damage after 0.25 seconds. A target on the ground gets a different particle and
+ * task than a flying one. The scene task in 09662 calls it once per hit, picks the targets at random by their number
+ * of hits and dims the map light meanwhile. Also used by 09455 (Fira Fury). */
 #include "../09726/multi_hit_burst.h"
 #include "ovl_resident.h"
-
-/* Start of one hit of Heat Blaster (shared by 09455 and 09718). */
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoTaskTag g_task_tag;

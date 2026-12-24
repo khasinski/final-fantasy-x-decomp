@@ -1,4 +1,8 @@
 /* tu_069 0x138588-0x13a5d8: low; ~Atel (config/tu_map.tsv) */
+/* Small services of the event script system (Atel) that the script natives and the event setup call. The main groups
+ * read the optional expansion block of a script binary (map, music, foot sounds, sound table), clear, start and fade
+ * the sound effects of an event, and load maps or jump to another event with an optional fade. It also keeps the play
+ * time counter, the love values and the pointer to the current script controller. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

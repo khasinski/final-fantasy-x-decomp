@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 
 #include "ovl_resident.h"
@@ -18,29 +19,29 @@ void scan_dma_blend_fb_offset(ScanBlitPacket *pkt, float alpha, float u0, float 
     pkt->setupTag[1] = 0x000000EEEEEEEEEEULL;
 
     pkt->clamp[0] = 5;
-    pkt->clamp[1] = 8;
+    pkt->clamp[1] = GS_REG_CLAMP_1;
 
     pkt->test[0] = 0x00030003ULL;
-    pkt->test[1] = 71;
+    pkt->test[1] = GS_REG_TEST_1;
 
     pkt->texa[0] = 0x0000008000000080ULL;
     pkt->texa[1] = 59;
 
     pkt->alpha[0] = 68;
-    pkt->alpha[1] = 66;
+    pkt->alpha[1] = GS_REG_ALPHA_1;
 
     env = (idx & 1) ? (db + 0x1D0) : (db + 0x60);
     pkt->tex0[0] = ((u64)(s32)((*(u64 *)env & 0x1FF) << 5) | 0x24120000ULL) | 0x0000000240000000ULL;
-    pkt->tex0[1] = 6;
+    pkt->tex0[1] = GS_REG_TEX0_1;
 
     pkt->tex1[0] = 97;
-    pkt->tex1[1] = 20;
+    pkt->tex1[1] = GS_REG_TEX1_1;
 
     pkt->frame[0] = ((u64)(s32)(*(u64 *)env & 0x1FF) | 0x01080000ULL) | 0x0000000100000000ULL;
-    pkt->frame[1] = 76;
+    pkt->frame[1] = GS_REG_FRAME_1;
 
     pkt->xyOffset[0] = *(u64 *)(env + 0x20);
-    pkt->xyOffset[1] = 24;
+    pkt->xyOffset[1] = GS_REG_XYOFFSET_1;
 
     pkt->spriteTag[0] = 0x502B400000000001ULL;
     pkt->spriteTag[1] = 0x00042412ULL;

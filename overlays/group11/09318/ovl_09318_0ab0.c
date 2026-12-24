@@ -1,3 +1,7 @@
+/* Effect 09318 (Stone Gaze, Cold Stare): a small scene of two particles. The first one starts after 22 frames at the
+ * place where bone 14 of the caster is at that moment, together with a short gray flash of the screen. The second one
+ * starts after 38 frames at the first target, turned against the caster's direction, and applies the damage to all
+ * targets. */
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_particle_setup.h"

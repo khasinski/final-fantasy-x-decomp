@@ -1,4 +1,8 @@
 /* tu_116 0x16ea68-0x16f108: low; unk_16EA68 (config/tu_map.tsv) */
+/* Getters of the help menu (to_1691C8.c), which calls them through its table of condition functions to test values
+ * and fill in texts. The first ones tell whether a character has learned a command (0x3113 to 0x311E). The others
+ * return the monster name or a number of one of the records that the menu loads when it starts; the numbers are named
+ * only by their offset. */
 #include "common.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"

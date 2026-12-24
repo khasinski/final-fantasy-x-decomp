@@ -1,4 +1,8 @@
 /* tu_078 0x145938-0x148660: low; ~Atel (config/tu_map.tsv) */
+/* Moves the Atel event script world into a battle and back. Before a battle it stores the state of the actors,
+ * lights, guide map and field particles and switches the music. The battle end callback starts the battle end entries
+ * of the script and queues steps: first a movie or an effect if one was set, then restoring music, sound effects, map
+ * and characters. It also initializes the Atel system at start and does the soft reset and the game over reset. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"
@@ -1106,7 +1110,7 @@ int Atel_EffectCallback(int *state)
         }
         break;
     case 1:
-        if (AtelCheckEventEffectStart(g_AtelEffectStartArg) & 1) {
+        if (AtelCheckEventEffectStart(g_AtelEffectStartArg) & ATEL_POLL_DONE) {
             r = 1;
         }
         break;
@@ -1129,7 +1133,7 @@ int Atel_EffectDoneCallback(int *st)
     if (*st == 0) {
         *st = 1;
     }
-    return r & 1;
+    return r & ATEL_POLL_DONE;
 }
 
 void AtelRegistBattleEndEffectDone(void)

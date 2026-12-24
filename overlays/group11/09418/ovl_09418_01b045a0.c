@@ -1,3 +1,7 @@
+/* Effect 09418: event scene effect in which Tidus falls into the water. One task starts seven particle effects on the
+ * water surface. Another watches the height of Tidus: it starts one more effect just above the surface before he
+ * arrives, and when he passes the surface it stops these and starts the final effects at the point where he fell in
+ * and at a fixed place. No battle command uses it. */
 #include "collapse_scene.h"
 
 #include "ovl_resident.h"

@@ -1,5 +1,8 @@
 /* tu_319 0x2a0820-0x2a2220: medium; ~opu (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Commands of the effect scripts, called by opu_main_host in opus_294CD8.c. They create script units, one per target
+ * if wanted, and extra tasks in a unit; choose the motion type of a unit or move it along a spline; and start a shape
+ * animation, a trail of shapes along its past positions, an animation list or a full-screen flash. The last group
+ * sets the color of a unit and of the map with its background color, which can be restored. */
 #include "common.h"
 #include "ffx/opus_operand.h"
 #include "ffx/op_trail.h"

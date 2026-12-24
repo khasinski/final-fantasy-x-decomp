@@ -1,3 +1,7 @@
+/* Effect 09520: init and main task of a scene without a battle command. It works on the caster only: four particles
+ * start at its position after 0, 30, 150 and 300 frames, the map gets darker, and during the first 120 frames
+ * ovl_09520_0f68.c shifts hue, saturation and brightness of its textures. The caster plays two motions. No damage is
+ * applied. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"

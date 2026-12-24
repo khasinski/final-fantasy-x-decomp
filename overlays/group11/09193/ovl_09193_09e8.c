@@ -1,3 +1,7 @@
+/* Effect 09193 (Sonic Wings): init of the scene. It places four particle parts: one at the caster, one halfway to the
+ * first target and two at the target; one of these two applies the damage to all targets. It also starts the caster's
+ * motion and the sounds. The task in ovl_09193_0d98.c then updates everything and vibrates the pad after 25 and 48
+ * frames. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_effects.h"

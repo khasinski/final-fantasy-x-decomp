@@ -1,4 +1,8 @@
 /* tu_297 0x270220-0x270bb8: low; unk_270220 (config/tu_map.tsv) */
+/* Particle callbacks for random values and for wind. The first part ends the SRand family of particle_26FBF8.c:
+ * random changes of four bytes (down) and of four shorts (plain, up, down) with a separate factor for each component.
+ * The second part is a wind cone: one callback keeps its direction, length and strength, the other pushes a particle
+ * inside the cone away from the origin, weaker toward the end and the edge of the cone. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_abm_ext.h"

@@ -1,4 +1,8 @@
 /* tu_103 0x15b340-0x15bbf8: low; movie_cd (config/tu_map.tsv) */
+/* Reads movie data for movie_str.c in whole sectors, from the disc or from the installed copy on the hard disk. It
+ * keeps the last sector so that reads of any length can follow each other, and checks when a read has ended. After a
+ * read error on the disc it reads the sectors again; while the disc drive is open it stops the movie sound and waits
+ * for the disc. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

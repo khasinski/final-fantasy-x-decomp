@@ -1,3 +1,7 @@
+/* Effect 09212: starts and runs the scene in which the caster arrives, turning and with four trails behind it. It
+ * sets up particles, camera and a copy of the caster's model, starts two effect scripts, runs them every frame and
+ * restores the character and map drawing at the end. In 09212 the caster is hidden first, rises, then comes down from
+ * above and lands with a blur and a camera shake. Also used by 09643. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"

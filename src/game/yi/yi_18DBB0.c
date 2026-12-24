@@ -1,4 +1,8 @@
 /* tu_140 0x18dbb0-0x18df18: low; unk_18DBB0 (config/tu_map.tsv) */
+/* Atel script functions 8026 to 8033 of native table 8, mostly for the 2D background scene of the map. They start and
+ * stop a sine wave that shakes its screen offset and another one that rocks its bank angle, set the bank angle
+ * directly, and switch the drawing of its layers on and off. The rest set the animation speed and alpha of one layer,
+ * jump to its last animation frame, and set the height limit of the guide map camera. */
 #include "common.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"

@@ -1,4 +1,8 @@
 /* tu_291 0x26b218-0x26bde0: low; unk_26B218 (config/tu_map.tsv) */
+/* Particle programs that work with the points of a model. Three of them spawn new particles in bursts on a group of
+ * points, in order or at random, and hand over the point in world space, in local space, or only its index; another
+ * looks up the world position of such an index. The last ones blend the points of two models into a new list, which
+ * then replaces the object's own points. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_key.h"

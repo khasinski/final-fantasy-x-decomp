@@ -1,4 +1,8 @@
 /* tu_351 0x2dce38-0x2ddb48: low; ~FFXVu0InnerProduct (config/tu_map.tsv) */
+/* Matrix and vector library on VU0 (sceVu0*), used by the graphics modules and the battle-effect overlays. It has
+ * products, normalizing, interpolation, number conversion and rotation about the axes, the camera, view-screen, light
+ * and drop-shadow matrices, and the projection and clip test of points. The last function resets VIF0 and VU0 and
+ * sends VIF0 a reset packet; Sg_MainInit calls it at program start. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

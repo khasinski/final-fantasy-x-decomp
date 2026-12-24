@@ -1,4 +1,8 @@
 /* tu_200 0x1d27c0-0x1d48d0: low; ~Ms (config/tu_map.tsv) */
+/* Movement and motion start of a battle character. MsMoveChrOne, called each frame through MsMoveChr, moves one
+ * character along a spline, at a fixed velocity, homing to its goal, or with acceleration and braking, and turns it.
+ * Helpers compute the goal of each move mode (target, battle position, escape position, summoner) and predict where a
+ * moving character will be. MsSetMotion starts a motion by requests to the battle scripts. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/battle_core_ext.h"

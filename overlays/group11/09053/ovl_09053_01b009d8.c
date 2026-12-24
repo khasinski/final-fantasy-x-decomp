@@ -1,3 +1,7 @@
+/* Effect 09053 (Lancet): sets up the scene; the item Soul Spring uses it too. One particle part starts at the first
+ * target at once, a second one at the caster after 18 frames, and each applies its own hit result to the character it
+ * stands on. Between them ovl_09053_01b00f30.c moves four rotating shapes with trails in 20 frames from the target to
+ * the caster. The effect ends when all particles are done. */
 #include "rotating_beam.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"

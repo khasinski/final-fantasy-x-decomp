@@ -1,4 +1,8 @@
 /* tu_256 0x22fb30-0x2315e8: high; ~Tk (config/tu_map.tsv) */
+/* Overdrive screen of the main menu. One list shows the overdrives of the current character, the other sets the
+ * overdrive mode among the modes already learned; L1 and R1 change the character, and the cursor of each list is kept
+ * per character. The file also has the general control for two-column lists, which the sell list of the item shop
+ * uses too, and the function that shows the help text of the selected row. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

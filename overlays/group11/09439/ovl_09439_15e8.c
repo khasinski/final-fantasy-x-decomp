@@ -1,3 +1,7 @@
+/* Effect 09439 (Dragon Fang): the init starts the scene script and the particle task of ovl_09439_16e8.c. The script
+ * waits for the overdrive input first; then a particle starts in front of the caster, and one burst after the other
+ * appears at the targets, each with damage and a screen shake. If the input was good, other burst particles are used,
+ * the shakes are stronger and the battle map is dark from the first particle until after the bursts begin. */
 /* EE Battle-Effect Overlay: group 0x11, file 09439 (0x01B015E8..0x01B016E8)
  * Load base: 0x01B00000, .text: 0x01B015E8..0x01B016E8 (1 function)
  */

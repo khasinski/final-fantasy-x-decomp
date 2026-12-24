@@ -1,4 +1,7 @@
 /* tu_245 0x21f9a8-0x21fdd8: low; ~TOBtlInitActiveChrCursor (config/tu_map.tsv) */
+/* The rotating marker over the head of the character whose turn it is in the battle menu. A small 3D triangle turns
+ * around the vertical axis, is projected with the battle camera and is drawn only if all its corners are on the
+ * screen. The battle window code in to_214650.c sets it up, turns it every frame and draws it. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

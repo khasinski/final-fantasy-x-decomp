@@ -1,6 +1,10 @@
 /* tu_317 0x29a8a8-0x29dc40: low; ~opu (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Commands of the effect scripts that opu_main_host in opus_294CD8.c runs: jumps on many battle and field conditions,
+ * calls and loops, choice of the target character, visibility, camera, damage, and signals to battle and event code.
+ * Before them comes the debug mode for effects: it loads test files and lets the pad restart, pause and move effects
+ * and steer a camera. Between the two are a few helpers called by the battle code and the effect overlays. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -1759,9 +1763,9 @@ void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target)
     pkt->tex0[1] = target[1];
     pkt->tex0[2] = target[2];
     pkt->tex0[3] = target[3];
-    pkt->tex0Reg = 6ULL;
+    pkt->tex0Reg = GS_REG_TEX0_1;
     pkt->tex1.data = 1ULL;
-    pkt->tex1.reg = 0x14ULL;
+    pkt->tex1.reg = GS_REG_TEX1_1;
     pkt->st0 = U128(000000003F800000, 0000000000000000);
     pkt->rgbaq = U128(0000008000000080, 0000008000000080);
     pkt->xyz0 = U128(00000000FFFFFFFE, 0000780000007200);

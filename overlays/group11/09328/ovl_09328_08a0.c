@@ -1,3 +1,7 @@
+/* Effect 09328 (Blitzball Rush): the caster throws a quick series of balls. The init launches 14 balls that miss and
+ * spread out in front of the caster, and one ball per hit at targets drawn at random. A ball that reaches its target
+ * starts a particle that applies damage to this target; the others start one where they touch the ground. After each
+ * impact a ball bounces off and fades (ovl_09328_01b010d8.c, shared with Doze Ball). */
 #include "p8_motion.h"
 #include "particle_flight.h"
 #include "bounce_particle.h"

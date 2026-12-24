@@ -1,4 +1,8 @@
 /* tu_110 0x1691c8-0x16cd98: low; ~TOMenuMainHelpSleep (config/tu_map.tsv) */
+/* Help menu driven by a data file: lists of records for texts, shapes, numbers and pictures with links for the
+ * cursor, conditions and sounds. The start function loads the file of the wanted page, one function moves the cursor
+ * each frame and one draws the records; the help screen calls all three through function pointers. The HDD
+ * installation page uses the same code. The small functions at the end read save data, pad buttons and HDD state. */
 #include "common.h"
 #include "ffx/menu_vram.h"
 #include "ffx/dma_channel.h"

@@ -1,3 +1,7 @@
+/* Effect 09400 (1000 Needles, and 10000 Needles 40BC): the caster shoots needles at the first target, two per frame
+ * for 60 frames. Each reaches a random point of the target after 15 frames; about half of them end there with a hit
+ * animation, the others fly on. The target plays its hit motion twice before the damage is applied. rcef_ovl_init
+ * starts it as a sequence of rcef tasks. 09401 is the stronger version. */
 /* EE Battle-Effect Overlay: group 0x11, file 09400
  * Load base: 0x01B00000, .text: 0x01B00418..0x01B00D60 (24 functions)
  *

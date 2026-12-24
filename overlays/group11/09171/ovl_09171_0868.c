@@ -1,7 +1,10 @@
+/* Effect 09171 (Shell and Lunar Curtain under water): init of the scene. As in 09170, the version on land, every
+ * target gets a particle part with sounds, 15 frames after the previous one and scaled to its height, but there is no
+ * separate part for flying targets. Each part applies the command's result to its target; meanwhile the map is dimmed
+ * to half brightness. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09171 effect initializer (572 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

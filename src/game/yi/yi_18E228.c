@@ -1,4 +1,7 @@
 /* tu_142 0x18e228-0x18e788: medium; unk_18E228 (config/tu_map.tsv) */
+/* Atel script functions 803e to 8051 of native table 8. Two groups set and read the fog color and the back color of
+ * the map, all of it or one of red, green and blue. The last group sets and reads the X and Y scale of a 2D
+ * background layer (map part), at once or by a change over a number of frames. */
 #include "common.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"

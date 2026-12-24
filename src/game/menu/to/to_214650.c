@@ -1,4 +1,8 @@
 /* tu_240 0x214650-0x216fa0: low; ~TOBtlInit (config/tu_map.tsv) */
+/* Main control of the battle menu. TOControlBtlWindow, called every battle frame, runs a stack of up to eight
+ * windows; choosing goes one level deeper, cancel goes back. The finished command, with its targets if it needs any,
+ * goes to the battle with MsSetBtlCommand; until then the current choice is sent each frame as a preview for the turn
+ * order. TODrawBtlWindow draws the windows; the rest reads the pad and checks if a command can be used. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

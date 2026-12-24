@@ -1,4 +1,8 @@
 /* tu_211 0x1e2360-0x1e4c30: medium; ~Ms (config/tu_map.tsv) */
+/* Overdrive rules. It fills the gauge by a character's Overdrive mode (damage, healing, statuses, deaths, turns,
+ * escape, victory), counts down the events that unlock new modes and teaches Tidus new Overdrives by number of uses.
+ * It turns the input windows of Tidus, Auron and Lulu (to_218A78.c) and Wakka's reels (effects 09609 and 09688) into
+ * damage, and the two items of Rikku's mix into a command. The rest chooses whom a character's head looks at. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"

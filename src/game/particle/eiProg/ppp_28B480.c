@@ -1,5 +1,8 @@
 /* tu_310 0x28b480-0x28d740: low; ~ppp (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle programs for lens flares and for steering. The flare programs keep a light source and draw its parts with
+ * ke_27F2E8.c, at once or from the callback list that op_ot_draw runs after the 3D packets; one light reads the Z
+ * buffer back and dims by the hidden share of its area. The others make a particle home in on a target, pull it to a
+ * point, test it against a sphere and spawn an object at the hit, set matrices, or fade a palette. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/particle_prog_ext.h"

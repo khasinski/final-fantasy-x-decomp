@@ -1,7 +1,10 @@
+/* Effect 09172 (Protect, Light Curtain): init of the scene. It starts one particle part with its sounds on every
+ * target, 15 frames apart, turned like the target and scaled to its height. Each part applies the command's result to
+ * its target through a callback after 20 frames. The map is dimmed to half brightness until the last target has its
+ * result. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09172 effect initializer (564 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

@@ -157,7 +157,7 @@ void EgoLzr_draw_strip(TrailEffect *effect, void *unused)
       n_a2.u = (u8 *)prim_v1 - (u8 *)pkt_t1;
     }
     ((TrailHeader *)pkt_v0)->blend.b.alphafix = 0;
-    r2_9_1.u = 4;
+    r2_9_1.u = OMD_G4;
     ((TrailHeader *)pkt_v0)->nc = 0;
     r2_5_1.p = tipPosition;
     /* DEBT(ORDER): Form the tip argument before writing packet offsets. */

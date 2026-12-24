@@ -1,3 +1,7 @@
+/* Effect 09527: an event effect in three scenes that no battle command uses. The event script picks the scene with
+ * effect flags 0 to 2. Each scene plays particle parts at or near one character, the one bound to number 20: at bone
+ * 14 and beside it, then at bone 21, last between bones 52 and 58 and at bones 12 and 8. The effect ends itself 140
+ * frames into the last scene. */
 #include "particle_runtime.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09527
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B011D0 (9 functions)

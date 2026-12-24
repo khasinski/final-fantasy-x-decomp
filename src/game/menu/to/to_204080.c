@@ -1,3 +1,7 @@
+/* Core of the eight message windows of field, battle and menu. It opens, steps, draws and closes a window through its
+ * handlers, sets its text, type and area, and measures the text to place the choices and number fields. It looks up
+ * font glyphs, fills in the variable parts (macros) from arguments, names and the macro dictionary file, and reads
+ * the pad for the windows. to_209460.c calls it every frame. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

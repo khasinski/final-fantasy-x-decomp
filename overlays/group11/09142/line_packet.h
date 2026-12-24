@@ -1,6 +1,7 @@
 #ifndef OVL_09142_LINE_PACKET_H
 #define OVL_09142_LINE_PACKET_H
 
+#include "ffx/gs_regs.h"
 #include "debug_gif_packet.h"
 
 extern int g_debug_line_pkt_index;
@@ -21,7 +22,7 @@ static __inline__ void emitLine(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, 
     pkt->q20 = rgba;
     pkt->q28 = 0x1ULL;
     pkt->q30 = 0x31000108ULL;
-    pkt->q38 = 0x4EULL;
+    pkt->q38 = GS_REG_ZBUF_1;
     pkt->q40 = 0x2000C00000000001ULL;
     pkt->q48 = 0x55ULL;
     pkt->w50 = x0;

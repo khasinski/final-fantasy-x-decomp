@@ -1,7 +1,10 @@
+/* Effect 09663 (Snow Flurry and Black Ice, underwater): sets up the scene. For each hit of the attack one particle
+ * effect with a sound is placed at a target, 20 frames after the one before; the target is drawn at random, weighted
+ * by the number of hits it has to take. Each one deals its damage at its frame 20. The ice is drawn with the turning
+ * reflection map of Blizzara (09128, 09129). The picture is darkened to half until after the last hit. */
 #include "ffx/oef2.h"
 #include "p8_hit_effect.h"
 #include "ovl_resident.h"
-/* 09663 unique init function (596 B). */
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

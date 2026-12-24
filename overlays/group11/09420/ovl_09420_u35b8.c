@@ -1,3 +1,7 @@
+/* Effect 09420: event scene effect with Tidus and a monster in four timelines that start on effect flags 1 to 4 of
+ * the event script; flag 5 ends it. The first shows a crash, falling rocks, water and smoke, the third a splash. The
+ * last shows poles, smoke at Tidus, then an "absorb" effect that follows a bone of the monster, and two swim
+ * splashes. No battle command uses it. */
 #include "common.h"
 
 #include "ovl_resident.h"

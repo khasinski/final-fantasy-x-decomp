@@ -1,3 +1,7 @@
+/* Effect 09357 (Flamethrower): scene as steps of the resident RCEF task system. Two flame particles attached to the
+ * caster swing from the direction of the first target to that of the last one and back; their length follows the
+ * distance to the farthest target. Meanwhile the first, the middle and the last target of the list get their hit
+ * particle and their damage, one after another. */
 /* EE Battle-Effect Overlay: group 0x11, file 09357
  * .text: 0x01B00768..0x01B01040 (18 functions, 2264B).
  */

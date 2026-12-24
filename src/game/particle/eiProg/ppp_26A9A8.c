@@ -1,4 +1,8 @@
 /* tu_289 0x26a9a8-0x26ac38: low; ~ppp (config/tu_map.tsv) */
+/* Heap of the ppp particle system: a linked list of blocks inside a given buffer, with create, allocate, free and
+ * dump. ppp_266F10.c uses it for all particle objects. The file also has the flag that pauses all particle updates,
+ * set by a field script command, and the property callback that calls a function from the slot callback table by the
+ * class index of the object. */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_prog_ext.h"

@@ -1,3 +1,7 @@
+/* Effect 09566 (Wrong!, Self-Destruct): the caster blows itself up. A chain of RCEF tasks: the caster plays its
+ * motion, after 84 frames a charge particle starts on it, then ten times six small sprites fly out of two of its
+ * bones, growing and fading. Then the blast particle starts; the caster becomes invisible 8 frames later and all
+ * targets take the damage 2 frames after that. */
 /* EE Battle-Effect Overlay: group 0x11, file 09566 (group_index 522)
  * Load base: 0x01B00000, .text: 0x01B005D0..0x01B00EC0
  *

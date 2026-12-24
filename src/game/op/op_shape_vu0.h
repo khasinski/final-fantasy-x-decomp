@@ -9,6 +9,7 @@
  * each carries its mnemonic in a comment.
  */
 
+#include "ffx/gs_regs.h"
 #include "vu0.h"
 #include "ffx/model_draw.h"
 
@@ -1384,7 +1385,7 @@ static inline u8 *opShapeTransform(const OpShapePacket *shape, const ShapeDrawPa
         vu0m_copy(out, tag);
         tag[0] = attrs[4];
         tag[1] = attrs[5];
-        tag[2] = 0x42;
+        tag[2] = GS_REG_ALPHA_1;
         vu0m_copy(out + 0x10, tag);
         out += 0x20;
         for (k = 0; k < corners; k++) {

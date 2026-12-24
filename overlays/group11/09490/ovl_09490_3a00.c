@@ -1,3 +1,7 @@
+/* Effect 09490 (Power Shot): starts and runs the scene. The caster throws the weapon at the first target; it applies
+ * the damage, the screen flashes, and the weapon bounces off and fades out. Also used by 09587 to 09590 and 09599 to
+ * 09603, the elemental and status shots, Aurochs Shot and Attack Reels: all of them hold the same effect scripts, and
+ * a table that differs per container selects the one that is played. */
 #include "effect_script.h"
 #include "trail_scene.h"
 #include "ffx/oef2.h"

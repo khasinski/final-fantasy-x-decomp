@@ -1,3 +1,7 @@
+/* Effect 09198 (Oblivion): Start of the effect. The scene itself is no C code but a script in the effect's resource
+ * data (OEF2), which the opu script interpreter of the main program runs. This function links the resource header
+ * with its separate data block and starts the interpreter on that script; ovl_09198_next500_runtime0.c adds the
+ * callbacks for each frame and for the particle parts. */
 #include "v6_runtime.h"
 
 extern Oef2Hdr D_01B0D050;

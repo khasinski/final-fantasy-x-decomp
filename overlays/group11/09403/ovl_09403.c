@@ -1,3 +1,7 @@
+/* Effect 09403 (Body Splash): the caster moves to the target and comes down with its body: a shock wave of particles,
+ * a screen shake and a blur start, and the damage is applied to all targets. Then it goes back to its battle
+ * position. In the jump, dust comes from two bones of the caster and from its attach point 0; at the landing only
+ * from the latter. rcef_ovl_init starts it as a sequence of rcef tasks. */
 /* EE Battle-Effect Overlay: group 0x11, file 09403 (group_index 517)
  * Load base: 0x01B00000, .text: 0x01B00530..0x01B00F28
  *

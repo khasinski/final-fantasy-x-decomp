@@ -1,4 +1,8 @@
 /* tu_150 0x1944c0-0x194f80: medium; rcbgMain (config/tu_map.tsv) */
+/* Main file of the map background module (rcbg). It creates and frees the main work with the guide map, runs and
+ * draws the current scene each frame, and reads the chunks of the background data into scenes, layers, models and
+ * textures. It also adds the field particle object of the current map and lets other code add, find and delete scene
+ * objects. The Yn_ functions in yn_19BAD8.c start it, load the data and run it each frame. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

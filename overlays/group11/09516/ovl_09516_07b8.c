@@ -1,7 +1,9 @@
+/* Effect 09516 (command "Enters shell."): init of the scene. The caster plays one motion and its motion level is set
+ * to 0. Two particles start at the position of the caster, one after 75 and one after 100 frames, and a sound follows
+ * the caster. The effect touches no target and applies no damage; it ends when the motion and the particles are done. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09516 effect initializer (428 B). */
 
 extern u8 g_work_mem[];
 extern u8 g_effect_oef2_data[];

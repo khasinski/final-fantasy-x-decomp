@@ -1,4 +1,7 @@
-/* Battle-effect overlay 9405: byte-exact C helpers and callbacks. */
+/* Effect 09405 (Munch, Chow Time): the caster goes to the first target, sucks it in, chews it twice and spits it out;
+ * while it is held, the target follows a bone of the caster. The target bounces three times, gets the damage at the
+ * first bounce, and a yellow tint on it fades away. This file has the entry points of the overlay; rcef_ovl_init
+ * starts the first step in ovl_09405_open_05f8.c. */
 #include "rcef_overlay.h"
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];

@@ -1,3 +1,7 @@
+/* Effect 09051 (Luck): the scene task, run every tick by the Ego task queue. For each target of the effect, 16 ticks
+ * apart, it starts a particle effect and a positional sound, placed from the top of the character. Size and height
+ * follow the width of the target, and four character models have their own height correction. After the last target
+ * the task removes itself. */
 /* EE Battle-Effect Overlay: group 0x11, file 09051
  * .text: 0x01B02BE8..0x01B030E4 (1 function).
  */

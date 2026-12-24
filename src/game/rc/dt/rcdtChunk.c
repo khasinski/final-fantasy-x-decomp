@@ -1,4 +1,8 @@
 /* tu_165 0x19d458-0x19d608: low; rcdtChunk (config/tu_map.tsv) */
+/* A block of file data for the rc loaders: pointer and size. It either points at data already in memory, as
+ * rcbgLoadBin in rcbgMain.c does with the map's background data, or loads a whole file into new memory. Only code
+ * that the game never calls uses the second way: the RSD and TIM2 loaders and two debug loaders in rcbgDebug.c, for
+ * field particles and the minimap. The parser in rcdtRsd2.c reads from the block. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

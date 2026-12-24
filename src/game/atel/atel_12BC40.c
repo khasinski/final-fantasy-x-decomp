@@ -1,5 +1,7 @@
 /* tu_052 0x12bc40-0x12bec0: low; unk_12BC40 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. They return random numbers, enable
+ * or disable a worker, and read or set the battle status flags. The others write and read what the save event data
+ * keeps about the place: the location id and the battle scene group. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

@@ -1,4 +1,8 @@
 /* tu_261 0x235c38-0x2362b8: low; unk_235C38 (config/tu_map.tsv) */
+/* Control of the question windows of the menu: a message with two answers. Up and down switch the answer, confirm
+ * takes it, cancel refuses, and it starts on the second answer; without answers it only waits for a button or is done
+ * at once. The file has two versions: a complete window (open, control, draw, close) that no other source file opens,
+ * and the control function of the yes/no window of to_2362B8.c, used by shops and other screens. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

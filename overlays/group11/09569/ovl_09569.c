@@ -1,3 +1,7 @@
+/* Effect 09569 (Megaton): attack on the first target, a chain of RCEF tasks. The caster moves to the target; then a
+ * hit particle and the damage start on the target while the caster moves back to its battle position. If the damage
+ * does not kill the target, it is also knocked down: it plays the motions 72 to 74 and gets up again as far as its HP
+ * state allows. */
 /* Overlay 09569, Megaton: the caster moves to the target, hits it and moves back. A target that survives plays motions of its own. */
 #include "rcef_overlay.h"
 #include "rcef_pose.h"

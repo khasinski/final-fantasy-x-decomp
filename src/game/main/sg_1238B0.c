@@ -1,3 +1,7 @@
+/* Vertex code of the character models, on the EE handwritten VU0 assembly. It expands indexed vertices into packets
+ * for VU1, as strips or as single triangles, for the model drawing in chr_10EA50.c. For skinning it transforms the
+ * vertices of one bone and adds them up by weight, called by Apply_Envelope in ch_1074A8.c; the same for normals is
+ * in chr_124058.c. The rest are small helpers, most of them for VU0 and without a caller. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/vu0_sg.h"

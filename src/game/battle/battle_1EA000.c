@@ -1,4 +1,8 @@
 /* tu_215 0x1ea000-0x1ef4e8: low; unk_1EA000 (config/tu_map.tsv) */
+/* ATEL script functions of the battle group (0x70xx and 0x71xx), used by battle scripts. They give commands and
+ * search targets, read and set character properties, move characters straight or along splines, and play voices and
+ * sounds. Others set and read the debug switches, or return angles and sizes for the camera. Most act on the
+ * character of the calling script or on characters it selects. */
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "ffx/battle_excel.h"
@@ -135,7 +139,7 @@ s8 Native_710a_btlSetSummonTiming(void) {
 }
 
 int Native_710b_btlWaitSummonTiming(Actor *a) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     AtelGetBattleIdAdrs2(a);
     if (g_BtlChrMotionOutStarted == 0) {
         r = 0;
@@ -1291,7 +1295,7 @@ void Native_7064_btlVoiceStandby(Actor *ctx, int *out, ScriptCtx *arg)
 }
 
 int Native_7064_btlVoiceStandby_Poll(void) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     GetCD();
     if (MsBattleStatusMenuless() != 0) {
         if (msVoiceCheckStanby(1) != 0) {
@@ -1311,7 +1315,7 @@ int Native_7064_btlVoiceStandby_Result(Actor *a, int *p) {
 }
 
 int Native_7065_btlVoiceStart_Poll(void) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     GetCD();
     if (MsBattleStatusMenuless() != 0) {
         if (msVoiceCheckStanby(0) != 0) {
@@ -1387,7 +1391,7 @@ int Native_706d_btlSoundStreamNormal(Actor *a, int *out, ScriptCtx *c) {
 int Native_706d_btlSoundStreamNormal_Poll(void) {
     int r = 0;
     if (SndSyncMusicStandby(0) == 0 || g_BtlUnderwater != 0) {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }
@@ -1427,7 +1431,7 @@ int Native_706e_btlReqVoice_Poll(int unused, int *p) {
 }
 
 int Native_707c_btlWaitSound(Actor *a) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     u8 id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c;
     if (id != 0xFF) {

@@ -1,4 +1,7 @@
-/* PAL overlay 09307 at 0x01B02F58. */
+/* Effect 09307 (Regurgitate): The caster plays motion 0xBA and spits out the character it has swallowed.
+ * ego_regurgitate_scene_task drives the caster, three particle parts and two sounds. The task in ovl_09307_01b027f8.c
+ * frees the character from attachment point 15 of the caster, throws it spinning at the centre of the targets, starts
+ * a fourth particle part there and applies the damage of all targets. */
 struct Oef2Hdr;
 #include "ego_init.h"
 #include "ego_ofs_ivec.h"

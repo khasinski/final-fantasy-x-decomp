@@ -1,3 +1,7 @@
+/* Effect 09488 (Flare Fury): init of the scene, which sets up all hits of the command at once. The hits come 35
+ * frames apart, each at a target picked at random, weighted by the number of hits it takes; each one is a particle
+ * with sound at the target that applies the damage after 30 frames. The screen is dark red meanwhile. The task that
+ * waits for the caster's motion and the particles is in ovl_09486_0e70.c. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_hit_effect.h"

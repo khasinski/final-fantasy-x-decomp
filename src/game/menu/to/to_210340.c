@@ -1,4 +1,8 @@
 /* tu_238 0x210340-0x212ea8: low; ~TOBtlInitAnm (config/tu_map.tsv) */
+/* The command windows of the battle menu. For each kind of window (main list, left and right lists, submenus, summon,
+ * weapon and armor, full item list, gil input) it holds the functions that open, update, close and draw it, and sets
+ * its place and columns. to_214650.c calls these functions through the window stack. The gil window lets the player
+ * set the amount digit by digit. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_queue.h"

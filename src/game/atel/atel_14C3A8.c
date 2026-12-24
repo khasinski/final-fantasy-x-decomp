@@ -1,4 +1,8 @@
 /* tu_082 0x14c3a8-0x14ce18: low; ~Atel (config/tu_map.tsv) */
+/* Draws and animates the 128 sprites (shapes) of the event scripts. The sprite natives set the animation, position,
+ * scale, color and alpha of a slot; the event frame steps the animations, and the draw step builds the packets in a
+ * buffer that the script supplies. Nothing is stepped or drawn during a battle. The end of the file has text helpers:
+ * numbers to digits, removing or replacing leading characters, and reading a hex number. */
 #include "common.h"
 #include "ffx/gs_env.h"
 #include "ffx/chr_motion_names.h"

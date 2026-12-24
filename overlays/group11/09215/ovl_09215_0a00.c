@@ -1,3 +1,7 @@
+/* Effect 09215 (Breath): starts the scene. It sets up the particle manager and a pool of 256 sparks, and queues three
+ * tasks: packet reset, the shot sequence and the main update. The sequence turns the caster to one target after the
+ * other and fires a burst that flies at it and sprays sparks; each target takes damage when its burst arrives. The
+ * effect ends when all shots, the motion and the particles are done. */
 #include "sequence.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"

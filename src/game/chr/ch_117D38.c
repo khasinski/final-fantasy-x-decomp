@@ -1,4 +1,7 @@
 /* tu_024 0x117d38-0x117d78: medium; ~Ch (config/tu_map.tsv) */
+/* Two wrappers for the animated texture of a character: one selects the picture shown for a texture group, the other
+ * sets its playing speed (0 stops it). They do nothing when the model has no animated texture, else they call
+ * tex_anim.c. Motion start, battle code and ATEL scripts use them. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

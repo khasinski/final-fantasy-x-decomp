@@ -1,4 +1,8 @@
 /* tu_213 0x1e4cd0-0x1e7af0: low; ~Ms (config/tu_map.tsv) */
+/* Two groups of battle code. The first is helpers: target lists of a command (linked, per hit, sorted by side), the
+ * queue of death effects for petrified characters, characters leaving and returning for an effect, and the special
+ * actions of Yojimbo and the Magus Sisters. The second is script functions 0x70xx and 0x71xx of battle scripts:
+ * messages, camera requests, waiting, battle rules, and ending a character's action, effect or motion. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"
@@ -580,9 +584,9 @@ void MsStoneMove(int a, BtlChr *c)
 int MsGetNativePollResult(int *p)
 {
     if (*p != 0) {
-        return 1;
+        return ATEL_POLL_DONE;
     }
-    return 5;
+    return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 void Native_7002_btlExe(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
@@ -593,7 +597,7 @@ void Native_7002_btlExe(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
 }
 
 int Native_7002_btlExe_Poll(void) {
-    return 1;
+    return ATEL_POLL_DONE;
 }
 
 int Native_708a_btlInitEncount(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
@@ -851,7 +855,7 @@ extern char g_MsWaitIdleChrDeathFmt[];
 extern char g_MsWaitIdleCountsFmt[];
 
 int Native_703e_btlWait_Poll(void) {
-    int ret = 5;
+    int ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     int i;
 
     if (btl.cameraState != 0 && btl.systemRequestIsVoice == 1) {
@@ -896,7 +900,7 @@ int Native_703e_btlWait_Poll(void) {
 int Native_7081_btlWaitExe_Poll(void)
 {
     if (g_BtlMainPhaseStarted == 1) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return 0;
 }
@@ -1037,7 +1041,7 @@ int Native_7043_btlMesWait(Actor *ctx, int *out, ScriptCtx *arg)
 int Native_7043_btlMesWait_Poll(Actor *ctx, int *p)
 {
     int id = *p;
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (TOGetMessageStatus(id) != 0) {
         if (TOIsMessageStatus3Pressed(id) == 0) {
@@ -1056,7 +1060,7 @@ int Native_70a9_btlmeswait_voice(Actor *ctx, int *out, ScriptCtx *arg)
 
 int Native_70a9_btlmeswait_voice_Poll(int unused, int *p) {
     int h = *p;
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     int v = TOGetMessageStatus(h);
     if (v != 0) {
         if (TOIsMessageStatus3Pressed(h) == 1 || (SndGetStreamState() == 0 && v == 3)) {
@@ -1142,7 +1146,7 @@ void Native_70a2_btlMotionRead(Actor *ctx, int *out, ScriptCtx *arg)
 }
 
 int Native_70a2_btlMotionRead_Poll(void) {
-    return g_BtlRegMotionFlag != 0 ? 5 : 0;
+    return g_BtlRegMotionFlag != 0 ? ATEL_POLL_DONE | ATEL_POLL_CONTINUE : 0;
 }
 
 int Native_70a4_btlMotionDispose(void) {

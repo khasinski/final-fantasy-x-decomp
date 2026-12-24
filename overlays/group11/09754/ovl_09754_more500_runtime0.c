@@ -1,3 +1,7 @@
+/* Effect 09754: no battle command uses it. The scene is no C code but an Opus program in the embedded OEF2 archive,
+ * with 13 textures, one particle file and no sound. The boot function here hands the program to the Opus interpreter
+ * of the main program; the other functions run it each frame and manage up to 64 particle parts for it. The init in
+ * ovl_09754_0848.c differs from the usual one: it does not clear video memory first. */
 #define V6_RT0_PR_OPS g_particle_prop_ops
 #define V6_RT0_PART_PTRS g_part_pointers
 #define V6_RT0_ERR_MEM g_packet_overflow_text

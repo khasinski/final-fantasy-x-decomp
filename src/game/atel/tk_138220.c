@@ -1,4 +1,7 @@
 /* tu_067 0x138220-0x1382e0: medium; ~Tk (config/tu_map.tsv) */
+/* Holds the text speed factor of the message windows: one value for the normal and one for the English text, both 2.0
+ * at start. An event script native changes it, and the text scroll of the message windows multiplies the speed of the
+ * text with it. The other two functions only pass on the Asia mode and the English text option. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

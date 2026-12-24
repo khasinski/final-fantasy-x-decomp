@@ -1,3 +1,7 @@
+/* Effect 09320 (Sonic Tail, Space-Time Vorpal): an attack on several targets at once. A particle stays on bone 0x77
+ * of the caster from frame 22, and at frame 46 a second one starts at every target, turned by the direction from the
+ * caster, and applies the damage to all targets. Meanwhile 64 horizontal strips of the screen picture per frame, with
+ * random place, height and stretch, are drawn over the screen, tinted and faded in and out. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"

@@ -1,3 +1,6 @@
+/* Effect 09374 (Fire 6039): the scene task, run once per frame. It takes the hits of the command in random order and
+ * starts a burst for each on its target, one after another. A burst is a task of its own (ovl_09374_30c58.c): four
+ * fire particles at slightly random places around the target, the damage together with the third. */
 #include "scene.h"
 #include "externs.h"
 #include "ego_api.h"

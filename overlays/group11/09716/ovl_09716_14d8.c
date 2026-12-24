@@ -1,3 +1,7 @@
+/* Effect 09716: Scene on the caster alone: it plays a motion while a transparent moving texture covers its model and
+ * particles appear at random places near and above its position. Then a white flash follows and the colors of the
+ * model shift over 80 frames. The init here copies the mesh and colors of the caster and starts the effect script and
+ * the particle task. At the end the original palettes are put back. */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "externs.h"

@@ -1,3 +1,7 @@
+/* Effect 09440 (Banishing Blade): script and particle tasks and the callbacks of the scene script. The script waits
+ * for the overdrive input, puts a glow on the caster's weapon, and then sends particles from the caster to the first
+ * target on curved paths: four with a good input, three otherwise (ovl_09440_four_paths.c, ovl_09440_three_paths.c).
+ * Each leaves a particle where it arrives, and the first one applies the damage to all targets. */
 #include "p8_motion.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09440 (0x01B01868..0x01B0227C)
  * .text: 15 functions (2,580 bytes)

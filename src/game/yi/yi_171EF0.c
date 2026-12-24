@@ -1,5 +1,10 @@
 /* tu_123 0x171ef0-0x174ff8: low; ~yi (config/tu_map.tsv) */
+/* The interface of the map renderer to the other modules, all on the one work g_YiRenderWork. It reads the texture
+ * and object files of a field or battle map from CD, at once or in the background, and hands their sections to the
+ * map, guide map and particle code. The main loop calls it every frame to animate and draw the map. The rest gets and
+ * sets fog, colors, matrices, objects and the ripple screen effect for scripts and effects. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
@@ -1017,17 +1022,17 @@ int yiGetLastGSaddr(void)
         bp = g_YiRenderWork.res[i].bp;
         size = g_YiRenderWork.res[i].w * g_YiRenderWork.res[i].h;
         switch (g_YiRenderWork.res[i].psm) {
-        case 0x14:
+        case SCE_GS_PSMT4:
             size /= 8;
             break;
-        case 0x13:
+        case SCE_GS_PSMT8:
             size /= 4;
             break;
-        case 2:
+        case SCE_GS_PSMCT16:
             size /= 2;
             break;
-        case 0:
-        case 1:
+        case SCE_GS_PSMCT32:
+        case SCE_GS_PSMCT24:
             break;
         }
         size /= 64;

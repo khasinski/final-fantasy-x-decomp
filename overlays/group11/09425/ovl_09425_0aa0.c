@@ -1,7 +1,10 @@
+/* Effect 09425: plays motions on the caster and the first target, starts two particle effects at the caster and
+ * changes the colour of the screen for a while. During the second particle effect the caster and the target fade out
+ * together within 45 frames. The scene works on field characters instead of battle characters, and no battle command
+ * uses it. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09425 effect initializer (580 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

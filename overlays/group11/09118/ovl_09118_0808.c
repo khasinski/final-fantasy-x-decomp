@@ -1,3 +1,6 @@
+/* Effect 09118 (Blizzard): sets up the scene. It starts one particle effect with sound for every hit on every target,
+ * each 15 frames after the one before, at the point where the target is aimed at. Frame 18 of each particle effect
+ * deals the damage to its target. A task then updates the particles and ends the effect when all are gone. */
 #include "p8_particle_setup.h"
 
 extern u8 g_work_mem[];

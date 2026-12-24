@@ -1,5 +1,8 @@
 /* tu_336 0x2d25c8-0x2d3d68: low; ~Tk (config/tu_map.tsv) */
-/* controllers: TkUpdateScanControler reads the pads through libpad, TkScanControler appends a sample to the history */
+/* Controller input for two ports. At every vertical blank TkUpdateScanControler reads the pads through libpad and
+ * handles pad mode, pressure buttons and vibration motors. TkScanControler, called by Sg_SyncVCallback, then adds a
+ * sample to a history of four: held, pressed, released and repeated buttons and the stick values. Menus, event
+ * scripts, battle and movies read that history. Also holds the button assignment. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

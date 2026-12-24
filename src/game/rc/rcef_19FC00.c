@@ -1,7 +1,13 @@
 /* tu_169 0x19fc00-0x1a21e0: low; ~rcef (config/tu_map.tsv) */
+/* Core of RCEF, the framework that a group of effect overlays is built on. The overlay starts it with its OEF2
+ * archive and particle tables and runs it every frame; when no task is left, the effect is ended. It has a task list
+ * with waiting steps, and objects that move, follow a character or map object and draw a particle, a sprite animation
+ * or a model. Also here: screen color fade, screen shake and blur. */
 #include "ffx/model_draw.h"
+#include "ffx/particle_step.h"
 #include "ffx/dma_channel.h"
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/oef2_range.h"
 #include "ffx/gs_env.h"
 #include "ffx/yi_map.h"
@@ -340,14 +346,14 @@ void *rcefColorDrawBuffered(void *prio, void *buf, u32 rgba, u8 alpha_lo, u8 alp
     p->ul64[1] = 0xE;
     p++;
     p->ul64[0] = 0;
-    p->ul64[1] = 0x47;
+    p->ul64[1] = GS_REG_TEST_1;
     p++;
     p->ul64[0] = 0x0000000131000108UL;
-    p->ul64[1] = 0x4E;
+    p->ul64[1] = GS_REG_ZBUF_1;
     p++;
     p->ui32[0] = alpha_lo;
     p->ui32[1] = alpha_hi;
-    p->ul64[1] = 0x42;
+    p->ul64[1] = GS_REG_ALPHA_1;
     p++;
     p->ul64[0] = rgba;
     p->ul64[1] = 1;
@@ -406,14 +412,14 @@ void rcefColorDrawImmediate(void *unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
     p->ul64[1] = 0xE;
     p++;
     p->ul64[0] = 0;
-    p->ul64[1] = 0x47;
+    p->ul64[1] = GS_REG_TEST_1;
     p++;
     p->ul64[0] = 0x0000000131000108UL;
-    p->ul64[1] = 0x4E;
+    p->ul64[1] = GS_REG_ZBUF_1;
     p++;
     p->ui32[0] = alpha_lo;
     p->ui32[1] = alpha_hi;
-    p->ul64[1] = 0x42;
+    p->ul64[1] = GS_REG_ALPHA_1;
     p++;
     p->ul64[0] = rgba;
     p->ul64[1] = 1;
@@ -956,7 +962,7 @@ void rcefParProc(void *b)
         /* Self-stores of the heap pointer (likely a heap-select macro): reload deletes them, but the %hi base and its
            copy stay allocated across the calls (s4/s8 in the frame). */
         g_PppCurrentHeapMgr = g_PppCurrentHeapMgr;
-        if (_pppRunPart(pp, 0x30)) {
+        if (_pppRunPart(pp, PARTICLE_STEP_CALLBACKS)) {
             g_PppCurrentHeapMgr = g_PppCurrentHeapMgr;
             _pppAllFreePObject(pp);
             o->flags = 0;

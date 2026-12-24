@@ -1,3 +1,7 @@
+/* Effect 09206: Summoning scene of an aeon. This task runs two scripts every frame, one for the characters and
+ * effects, one for camera and sound, then updates motions and cameras. The background darkens, the aeon, hidden at
+ * first, comes down in front of the first target of the effect, a crystal of 20 parts is drawn, and a flash and blur
+ * follow. Effect 09630 (command Summon) is a variant with the same prop models. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "three_pass_mesh_state.h"

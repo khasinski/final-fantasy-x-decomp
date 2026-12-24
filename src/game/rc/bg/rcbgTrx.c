@@ -1,5 +1,10 @@
 /* tu_158 0x199e00-0x19a1a0: medium; rcbgTrx (config/tu_map.tsv) */
+/* Pictures of the pre-rendered background that have several frames in main memory (RcbgTrx): create, free, set the GS
+ * transfer registers and allocate the frames, in 8-bit or 32-bit pixels. The background layers use them for their
+ * picture cells and palettes; the sending is in rcbgTrxTex.c. In front stands a query for the alpha of one pixel of a
+ * layer, which nothing calls. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/rc_bg_ext.h"
@@ -99,10 +104,10 @@ void rcbgTrxAllocEntries(void *p, short kind, short w, short h, int n)
 
     img->frameCount = n;
     switch (kind) {
-    case 0x13:
+    case SCE_GS_PSMT8:
         img->stride = w * h + 0x10;
         break;
-    case 0:
+    case SCE_GS_PSMCT32:
         img->stride = w * h * 4 + 0x10;
         break;
     }

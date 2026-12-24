@@ -1,4 +1,8 @@
 /* tu_084 0x14d610-0x14d940: low; ~Atel (config/tu_map.tsv) */
+/* Small helpers of the Atel event system. One group converts names between two text codes when the game language is 0
+ * and otherwise only copies them; the name entry menu and the character names use it. Another stores which background
+ * page or map id page a script asked for; the event frame applies it, and it is set again after a battle. The rest
+ * are an empty debug print and two stored values. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"

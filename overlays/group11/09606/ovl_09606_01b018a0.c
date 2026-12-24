@@ -1,3 +1,7 @@
+/* Effect 09606 (Death): the dying caster dissolves, in the same scene as 09293. This init starts the caster's
+ * motions, six particles, the sounds, a flash and the darkening of the picture, which goes back after 350 frames. A
+ * copy of the caster's model is then drawn that is transparent inside six growing spheres, until nothing is left. The
+ * tasks that move and draw all this every frame are in 09293/ovl_09293_01b01de0.c. */
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_effects.h"

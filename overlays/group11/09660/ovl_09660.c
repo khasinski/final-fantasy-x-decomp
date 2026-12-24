@@ -1,3 +1,7 @@
+/* Effect 09660: one particle effect at a fixed place of an event scene; the log strings call it s1_trans. It is a
+ * timed list with a single entry that starts at frame 0 and draws particle part 0 until it ends; then the effect ends
+ * too. The list runs only while the event script has effect flag 1 set. The init looks for Lulu in the scene, but
+ * only to report when she is missing. */
 /* Overlay 09660: a dome and a column of light, one particle part that the list of timed effects starts, runs and closes. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"

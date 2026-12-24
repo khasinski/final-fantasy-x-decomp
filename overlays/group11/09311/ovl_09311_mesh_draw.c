@@ -1,6 +1,6 @@
 #include "common.h"
-#include "ffx/types.h"
 #include "ffx/gs_regs.h"
+#include "ffx/types.h"
 #include "ffx/gs_values.h"
 #include "ffx/gs_prim.h"
 #include "vu0.h"

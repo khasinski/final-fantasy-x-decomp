@@ -1,3 +1,7 @@
+/* Effect 09424 (Desperado): the caster fires five shots, 7 frames apart, from a point at its bone 6, each with its
+ * own muzzle particles. Every impact blurs and shakes the screen. A target takes damage 12 frames after the
+ * horizontal direction of that bone has come within 36 degrees of it. This file sets the scene up; the shots and the
+ * hit test run as separate tasks. */
 #include "p8_motion.h"
 #include "blur_track.h"
 #include "particle_shake.h"

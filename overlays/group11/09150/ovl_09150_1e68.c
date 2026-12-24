@@ -1,4 +1,7 @@
-/* Sequence the target effects, hide excluded battle actors, and restore them before release. */
+/* Effect 09150 (Ultima; also Supreme Gem): the task that runs the scene as a state machine, started by ultima_init.
+ * After the first particles the map goes black and every battle character that is not a target fades out. The main
+ * particles then start above the centre of the targets, followed by a white flash, the last particles and, 90 frames
+ * later, the damage. At the end the hidden characters and the light come back. */
 #include "color_transition.h"
 #include "ego_ofs_vec.h"
 #include "ego_tgts.h"

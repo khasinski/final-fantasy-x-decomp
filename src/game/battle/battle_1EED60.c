@@ -1,4 +1,8 @@
 /* tu_215 0x1ea000-0x1ef4e8: low; unk_1EA000 (config/tu_map.tsv) */
+/* ATEL script functions of the battle group (0x70xx and 0x71xx) that start visual effects on a character: normal and
+ * hit effects, critical hits, the weapon afterimage and the bind effect. They also start magic effects and wait until
+ * the normal effects of a character are over. The first four do other work: two read the result of Wakka's overdrive
+ * reels, one forces the camera at the end of an action, one returns the number of Doublecast actions. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -192,7 +196,7 @@ int Native_7041_btlMagicEnd(Actor *a)
 
 int Native_7051_btlWaitNormalEffect(Actor *ctx)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->normalEffectCount != 0) {
         r = 0;

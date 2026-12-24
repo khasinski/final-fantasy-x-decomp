@@ -1,3 +1,7 @@
+/* Effect 09621 (Ultimate Jecht Shot): the task that directs the scene, started by jecht_shot_init. It starts the
+ * tasks for the motions of the caster, a burst, the meteor and the motions of each target; the camera has its own
+ * task in ovl_09621_5808.c. The meteor falls towards the caster, stays at a bone of the caster, flies to the center
+ * of the targets and breaks into 20 pieces. The damage comes at the end. */
 #include "jecht_shot.h"
 #include "vector_ops.h"
 #include "ovl_resident.h"

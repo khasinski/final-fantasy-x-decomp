@@ -1,4 +1,7 @@
-/* PAL 0x01B02500, container 09306 (1,292 B). */
+/* Effect 09306 (Swallow): The caster plays motion 0xB2 and swallows its target. ego_swallow_scene_task drives the
+ * caster, the particles and the sounds. It also starts a second task (ovl_09306_1f48.c) that pulls the target to the
+ * caster and shrinks it to half size, then lets it grow back while it spins, and at the end binds it to attachment
+ * point 15 of the caster. 09307 (Regurgitate) is the counterpart. */
 struct Oef2Hdr;
 #include "ego_init.h"
 #include "ego_ofs_ivec.h"

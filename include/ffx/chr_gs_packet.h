@@ -1,5 +1,6 @@
 #ifndef FFX_V0_H
 #define FFX_V0_H
+#include "ffx/gs_regs.h"
 /* declarations added by worker v0 (round 8) */
 
 void Ch_RomReadEventMGRPcb(CdReadRequest *req);
@@ -103,14 +104,6 @@ void Ch_TextureSetImage(ChrTextureImage *h, ChrTextureUpload *t);
 void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t);
 
 /* GS register numbers and value builders (Sony libgraph names/layout) for the c_11D178 writers */
-#define GS_REG_RGBAQ      0x01
-#define GS_REG_XYOFFSET_1 0x18
-#define GS_REG_XYOFFSET_2 0x19
-#define GS_REG_ZBUF_2     0x4F
-#define GS_REG_TEX1_1     0x14
-#define GS_REG_ALPHA_1    0x42
-#define GS_REG_TEST_1     0x47
-#define GS_REG_TEST_2     0x48
 #define SCE_GS_PSMZ24     0x31
 #define SCE_GS_SET_RGBAQ(r, g, b, a, q) \
     ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))

@@ -1,4 +1,8 @@
 /* tu_183 0x1b4100-0x1b5298: low; ~Ms (config/tu_map.tsv) */
+/* Owns the character records of a battle: 31 characters (party, aeons, monsters, special weapons) and two weapon
+ * records for each of them. It allocates, clears and frees the records, turns a character id into its record, and
+ * creates and frees the character models. The rest creates weapon models and attaches them to the character or
+ * detaches them; the weapons of three characters also get a character record of their own. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

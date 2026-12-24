@@ -1,5 +1,7 @@
 /* tu_051 0x12b4f0-0x12bc40: low; unk_12B4F0 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. They move or place an actor on a
+ * spline from script data, choose the actor that a trigger reacts to, set the variable parts (macros) and the colour
+ * of a message window, and return the position of a worker or the distance between two workers. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

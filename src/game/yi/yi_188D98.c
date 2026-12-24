@@ -1,5 +1,10 @@
 /* tu_135 0x188d98-0x18aa10: medium; unk_188D98 (config/tu_map.tsv) */
+/* Ripple effect over the whole screen (Hamon in the Atel script, which switches it on and sets its wave, color and
+ * fade line). The frame is copied to texture memory and drawn again as a grid of 8 by 8 cells whose texture
+ * coordinates swing with two sine waves. It runs at the end of the frame, after the movie frame, and only in the
+ * normal display mode. Two more functions, a frame capture and an unsent clear packet, are not called. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -176,28 +181,28 @@ void yiScreff_draw(YiRenderWork *s)
     zbp |= 0x8000;
     yi_gs_tag(pkt, 0x8000, 0x10000000, 0xE);
     p = pkt + 1;
-    yi_gs_ad(p++, 0x01080000 | (tbp / 2048), 0x4C);
-    yi_gs_ad(p++, 0, 0x3F);
-    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x01000000) | ((u64)1 << 32), 0x4E);
-    yi_gs_ad(p++, 0x730000007000LL, 0x18);
-    yi_gs_ad(p++, 0x44, 0x42);
-    yi_gs_ad(p++, 0x20000, 0x47);
+    yi_gs_ad(p++, 0x01080000 | (tbp / 2048), GS_REG_FRAME_1);
+    yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
+    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x01000000) | ((u64)1 << 32), GS_REG_ZBUF_1);
+    yi_gs_ad(p++, 0x730000007000LL, GS_REG_XYOFFSET_1);
+    yi_gs_ad(p++, 0x44, GS_REG_ALPHA_1);
+    yi_gs_ad(p++, 0x20000, GS_REG_TEST_1);
     yiHighestBit16(0x200);
     yiHighestBit16(0x1A0);
     yi_gs_ad(p++, 0x6800080000ALL, 8);
     yi_gs_ad(p++, 0x8000000080LL, 0x3B);
-    yi_gs_ad(p++, 0x200, 0x14);
+    yi_gs_ad(p++, 0x200, GS_REG_TEX1_1);
     if (s->wC0E10 > 0) {
-        yi_gs_ad(p++, YI_TEX0_HI | 0x24A21A00, 6);
+        yi_gs_ad(p++, YI_TEX0_HI | 0x24A21A00, GS_REG_TEX0_1);
         yi_gs_ad(p++, 0x116, 0);
         yi_gs_ad(p++, 0x3F80000080808080LL, 1);
         yi_gs_ad(p++, 0, 3);
         yi_gs_ad(p++, 0x73007000, 0xD);
         yi_gs_ad(p++, 0x1A002000, 3);
         yi_gs_ad(p++, 0x8D009000, 5);
-        yi_gs_ad(p++, 0, 0x3F);
+        yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
     }
-    yi_gs_ad(p++, YI_TEX0(fbp / 64), 6);
+    yi_gs_ad(p++, YI_TEX0(fbp / 64), GS_REG_TEX0_1);
     if (s->wC0E10 == 0) {
         yi_gs_ad(p++, 0x116, 0);
         yi_gs_ad(p++, 0x3F800000FF808080LL, 1);
@@ -210,17 +215,17 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_ad(p++, 0x1A002000, 3);
     xy = 0x8D009000;
     yi_gs_ad(p++, xy, 5);
-    yi_gs_ad(p++, 0, 0x3F);
+    yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
     n = p - pkt;
     pkt->w[0] |= n - 1;
     yiScreff_SendPacket(pkt, n);
 
     pkt = p;
     yi_gs_tag(p++, 0, 0x10000000, 0xE);
-    yi_gs_ad(p++, 0x01080000 | (fbp / 2048), 0x4C);
-    yi_gs_ad(p++, 0, 0x3F);
-    yi_gs_ad(p++, YI_TEX0(tbp / 64), 6);
-    yi_gs_ad(p++, 0x261, 0x14);
+    yi_gs_ad(p++, 0x01080000 | (fbp / 2048), GS_REG_FRAME_1);
+    yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
+    yi_gs_ad(p++, YI_TEX0(tbp / 64), GS_REG_TEX0_1);
+    yi_gs_ad(p++, 0x261, GS_REG_TEX1_1);
     step = s->fC0DFC * 64.0f;
     yi_gs_ad(p++, (u64)s->bC0E0C | ((u64)s->bC0E0D << 8) | ((u64)s->bC0E0E << 16)
                       | 0x80000000 | 0x3F80000000000000LL, 1);
@@ -397,17 +402,17 @@ void yiScreff_draw(YiRenderWork *s)
     tag = p;
     yi_gs_tag(tag, 0x8000, 0x10000000, 0xE);
     p++;
-    yi_gs_ad(p++, 0x0A080000 | (zbp / 2048), 0x4C);
-    yi_gs_ad(p++, 0, 0x3F);
-    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), 0x4E);
-    yi_gs_ad(p++, 0x20000, 0x47);
+    yi_gs_ad(p++, 0x0A080000 | (zbp / 2048), GS_REG_FRAME_1);
+    yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
+    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), GS_REG_ZBUF_1);
+    yi_gs_ad(p++, 0x20000, GS_REG_TEST_1);
     yi_gs_ad(p++, 1, 0x45);
     yi_gs_ad(p++, -4, 0x44);
     yiHighestBit16(0x200);
     yiHighestBit16(0x1A0);
     yi_gs_ad(p++, 0x6800080000ALL, 8);
-    yi_gs_ad(p++, YI_TEX0(fbp / 64), 6);
-    yi_gs_ad(p++, 0x200, 0x14);
+    yi_gs_ad(p++, YI_TEX0(fbp / 64), GS_REG_TEX0_1);
+    yi_gs_ad(p++, 0x200, GS_REG_TEX1_1);
     yi_gs_ad(p++, 0x8000000080LL, 0x3B);
     yi_gs_ad(p++, 0x116, 0);
     yi_gs_ad(p++, 0x3F80000080808080LL, 1);
@@ -415,16 +420,16 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_ad(p++, 0x173007000LL, 0xD);
     yi_gs_ad(p++, 0x1A002000, 3);
     yi_gs_ad(p++, 0x18D009000LL, 5);
-    yi_gs_ad(p++, 0, 0x3F);
+    yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
     tag->w[0] |= (p - tag) - 1;
 
     yi_gs_tag(p, 0x8000, 0x10000000, 0xE);
     tag = p++;
-    yi_gs_ad(p++, 0x01080000 | (fbp / 2048), 0x4C);
-    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), 0x4E);
+    yi_gs_ad(p++, 0x01080000 | (fbp / 2048), GS_REG_FRAME_1);
+    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), GS_REG_ZBUF_1);
     yi_gs_ad(p++, 0, 0x45);
-    yi_gs_ad(p++, 0x20000, 0x47);
-    yi_gs_ad(p++, 0xFFC00FFC00ALL, 8);
+    yi_gs_ad(p++, 0x20000, GS_REG_TEST_1);
+    yi_gs_ad(p++, 0xFFC00FFC00ALL, GS_REG_CLAMP_1);
     tag->w[0] |= (p - tag) - 1;
     yiScreff_SendPacket(pkt, p - pkt);
     sceGsSyncPath(0, 0);
@@ -447,13 +452,13 @@ void yiScreff_BuildClearPacket(void)
     p1 = &pkt[4];
     p1[0] = 0x010800D0;
     p1[1] = 0;
-    p1[2] = 0x4C;
+    p1[2] = GS_REG_FRAME_1;
     p1[3] = 0;
 
     p2 = &pkt[8];
     p2[0] = 0x20000;
     p2[1] = 0;
-    p2[2] = 0x47;
+    p2[2] = GS_REG_TEST_1;
     p2[3] = 0;
 
     p3 = &pkt[12];
@@ -483,7 +488,7 @@ void yiScreff_BuildClearPacket(void)
     p7 = &pkt[28];
     p7[0] = 0;
     p7[1] = 0;
-    p7[2] = 0x3F;
+    p7[2] = GS_REG_TEXFLUSH;
     p7[3] = 0;
 }
 
@@ -529,7 +534,7 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
     pkt = (YiGifQword *)Sg_PacketGetPtr();
     yi_gif_tag(pkt, 0x8000, 0x10000000, 0xE);
     p = pkt + 1;
-    yi_gif_ad(p++, 0x020800D0, 0x4C);
+    yi_gif_ad(p++, 0x020800D0, GS_REG_FRAME_1);
     {
         YiGifQword *q = p++;
         q->w[0] = 0;
@@ -537,17 +542,17 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
         *(void **)&q->w[2] = (void *)0x3F;
         q->w[3] = 0;
     }
-    yi_gif_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x01000000) | ((u64)1 << 32), 0x4E);
+    yi_gif_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x01000000) | ((u64)1 << 32), GS_REG_ZBUF_1);
     yi_gif_ad(p++, 0, 0x45);
-    yi_gif_ad(p++, 0x20000, 0x47);
+    yi_gif_ad(p++, 0x20000, GS_REG_TEST_1);
     {
         int c1 = 1;
         yiHighestBit16(0x200);
         yiHighestBit16(0x1A0);
-        yi_gif_ad(p++, 0x68000800005LL, 8);
+        yi_gif_ad(p++, 0x68000800005LL, GS_REG_CLAMP_1);
         yi_gif_ad(p++, 0x8000000080LL, 0x3B);
-        yi_gif_ad(p++, YI_TEX0(fbp / 64), 6);
-        yi_gif_ad(p++, 0x261, 0x14);
+        yi_gif_ad(p++, YI_TEX0(fbp / 64), GS_REG_TEX0_1);
+        yi_gif_ad(p++, 0x261, GS_REG_TEX1_1);
         yi_gif_ad(p++, 0x16, 0);
         yi_gif_ad(p++, 0x3F80000080808080LL, c1);
     }
@@ -555,7 +560,7 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
     yi_gif_ad(p++, 0x73007000, 0xD);
     yi_gif_ad(p++, 0x3F5000003F800000LL, 2);
     yi_gif_ad(p++, 0x8D009000, 5);
-    yi_gif_ad(p++, 0, 0x3F);
+    yi_gif_ad(p++, 0, GS_REG_TEXFLUSH);
     n = p - pkt;
     pkt->w[0] |= n - 1;
     yiScreff_SendPacket(pkt, n);
@@ -563,10 +568,10 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
     pkt = p;
     yi_gif_tag(pkt, 0x8000, 0x10000000, 0xE);
     p++;
-    yi_gif_ad(p++, (s32)(0x01080000 | (fbp / 2048)), 0x4C);
+    yi_gif_ad(p++, (s32)(0x01080000 | (fbp / 2048)), GS_REG_FRAME_1);
     yi_gif_ad(p++, 0, 0x45);
-    yi_gif_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), 0x4E);
-    yi_gif_ad(p++, 0x20000, 0x47);
+    yi_gif_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), GS_REG_ZBUF_1);
+    yi_gif_ad(p++, 0x20000, GS_REG_TEST_1);
     n = p - pkt;
     pkt->w[0] |= n - 1;
     yiScreff_SendPacket(pkt, n);

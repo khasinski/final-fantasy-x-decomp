@@ -1,4 +1,8 @@
 /* tu_075 0x141ff0-0x143910: low; ~Atel (config/tu_map.tsv) */
+/* Signals between script actors: a request is queued at the receiving actor by its level, and a signal above the
+ * actor's current level starts the entry point it names; a waiting sender gets a reply at the start or at the end.
+ * The second part gives access to the position and rotation of the event actors, and updates the water flag and the
+ * random encounters, fed with the distance the player walked. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"

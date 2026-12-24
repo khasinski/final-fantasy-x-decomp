@@ -1,3 +1,7 @@
+/* Effect 09631 (Summon): starts the scene and runs its two scripts, one for the caster and the effects, one for
+ * camera and sound. The map is switched off in front of a dark blue background. The caster flies in turning, with
+ * trails on four bones, shoots up, falls back from high above and lands on the map, which is visible again; the
+ * landing brings particles, blur and a camera shake. */
 #include "vector_ops.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"

@@ -1,6 +1,9 @@
+/* Effect 09146 (Demi; also Nega Burst, Black Hole, Shadow Gem and Mega-Graviton): starts the scene once the battle
+ * code lets the effect begin. Two particle parts start above the centre of all targets, 40 units over the ground, but
+ * at the body of the first target for three listed models. The damage comes at particle frame 30 and the map is
+ * brightened to 1.5 for a while. Two caster models have their own sound list. The underwater version is 09147. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09146 effect initializer (724 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

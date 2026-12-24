@@ -1,4 +1,8 @@
 /* tu_011 0x10d6d0-0x10de98: medium; ~Sg (config/tu_map.tsv) */
+/* The list of point lights: each has a position, a color, a radius and a falloff. Event scripts (sg_14F708.c) and
+ * particle effects (ppp_268680.c, particle_2781C8.c) allocate the list and set the lights. Ch_PLightCalc adds up, for
+ * one character, the lights that reach it into four color and direction pairs; ch_10AD70.c calls it, and
+ * Sg_LightSetChr in sg_106440.c uses the result when the character is drawn. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

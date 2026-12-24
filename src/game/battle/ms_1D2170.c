@@ -1,4 +1,8 @@
 /* tu_199 0x1d2170-0x1d27c0: low; ~Ms (config/tu_map.tsv) */
+/* Per-frame upkeep of motion and position for all 31 battle characters. MsBattleProcess calls the part that moves
+ * them, ties linked characters to a part of their parent, turns heads to a target and notes who is away from the
+ * battle position. The battle script update calls MsMotionProcess, which starts a waiting motion, or motion 0 for an
+ * idle character away from its position, unless it touches another character. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

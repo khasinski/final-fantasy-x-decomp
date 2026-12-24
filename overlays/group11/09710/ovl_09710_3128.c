@@ -1,3 +1,7 @@
+/* Effect 09710: Water effects of an event scene with Tidus and Yuna: ripples that follow both, splashes, wakes of
+ * Yuna's movement and ripples at the hands. The init here loads the particles, finds the two characters and sets up
+ * three timelines, one per part of the scene. The update function plays them; the ATEL script switches to the next
+ * part with effect flags 0 to 2 and ends the effect with flag 3. */
 #include "particle_scene_setup.h"
 
 extern u8 g_s1_effect_timeline;

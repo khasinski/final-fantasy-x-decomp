@@ -1,4 +1,8 @@
 /* tu_167 0x19d688-0x19f190: medium; rcdtRsd2 (config/tu_map.tsv) */
+/* The data parser of the rc module and the loader for RSD models. The parser reads a data block as binary values or
+ * as text tokens; the background loader (rcbgLoad.c, rcbgMain.c) uses its binary mode for the map data. The RSD
+ * loader reads the text files of a model: vertices, normals and polygons from the ply file, colors and texture
+ * coordinates from the mat or ma2 file. Nothing in the game calls the RSD loader. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

@@ -1,4 +1,8 @@
 /* tu_178 0x1ac0b8-0x1acfd8: low; ~Ms (config/tu_map.tsv) */
+/* Math and random numbers for the battle and camera code. After two tests for running shakes come vector and matrix
+ * functions on VU0: products, lengths, rotations, polar coordinates, camera and screen matrices. Then the random
+ * generators: MsRnd with one seed, brnd with 68 separate streams, and one that mixes in the vertical sync counter.
+ * The seeds are set from the console clock and that counter when the starting save data is set up. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

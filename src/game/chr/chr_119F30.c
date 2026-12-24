@@ -1,4 +1,8 @@
 /* tu_027 0x119f30-0x11a428: medium; unk_119F30 (config/tu_map.tsv) */
+/* Debug symbols: loads the symbol table of an ELF file from the host PC, sorts it with the functions first and finds
+ * the name, address and size of the function that contains a code address. The assert message in sg_11FC58.c and the
+ * out-of-memory message in mem.c print these names. No C code in the game calls the loader, and without a loaded
+ * table every name is empty. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

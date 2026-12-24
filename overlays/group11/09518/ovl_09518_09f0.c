@@ -1,8 +1,11 @@
+/* Effect 09518 (Gaze): init of the scene. The map gets darker and one particle starts at the caster. After 60 frames
+ * a second one starts at the first target, and the damage of all targets is applied in the same moment. If the first
+ * target is an aeon, that particle is larger and the screen flashes white. The caster has a motion of its own for
+ * each of its four motion levels. */
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09518 effect initializer (704 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

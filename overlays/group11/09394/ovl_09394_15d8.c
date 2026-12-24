@@ -1,3 +1,7 @@
+/* Effect 09394 (Metamorphosis, command 607F): start, tasks and end of the scene; the party is hidden while it runs.
+ * The scene script dims and shakes the screen, draws a texture that scrolls over the model of the caster, lets motes
+ * rise from five of its bones, starts particles at two more bones and at last brings the lights back. It applies no
+ * damage. The other Metamorphosis (607E) is 09392. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"

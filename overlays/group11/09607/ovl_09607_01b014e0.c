@@ -1,3 +1,7 @@
+/* Effect 09607 (Hellfire): task that runs the scene script and a second script for the camera every frame. The caster
+ * leaps up, two beams fly on curves from its bones 17 and 55 to the ground at the targets, and a burst goes off
+ * there. The caster then holds up a slab with the texture of the map floor and throws it; it breaks into 18 pieces.
+ * At the end three particles hit each target, and the last one applies the damage. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "model_particle_scene.h"

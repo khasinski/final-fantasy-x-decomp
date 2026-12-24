@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/types.h"
 #include "ffx/gs_prim.h"

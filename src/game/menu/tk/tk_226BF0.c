@@ -1,4 +1,8 @@
 /* tu_251 0x226bf0-0x227c88: low; ~Tk (config/tu_map.tsv) */
+/* Second part of the drawing code of the TkMn2 menu screens, based on tk_224930.c. It draws numbers, shapes, plates,
+ * windows and the hand cursor, reads positions, rectangles and colours from the menu layout data by name, and gives
+ * the names and help texts of commands and abilities and the help texts of items. For Customize and for teaching an
+ * aeon an ability it draws the window with the needed item, the owned number and what is left after paying. */
 #include "common.h"
 #include "ffx/menu_packet.h"
 #include "ffx/menu_aeon.h"

@@ -1,4 +1,7 @@
 /* tu_174 0x1a4fc8-0x1a5358: medium; rcfxWind (config/tu_map.tsv) */
+/* Two parts of the particle simulation in rcfxParticle.c. The nail functions, for the object made in rcfxNail.c, move
+ * the held particles to their anchor points and clear the force on them. The rest creates the wind force and sets its
+ * direction, variation and interval; the wind itself is calculated in rcfxGravity.c. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

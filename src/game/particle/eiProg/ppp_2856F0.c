@@ -1,6 +1,10 @@
 /* tu_307 0x2856f0-0x288570: low; ~ppp (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle programs for spawning, palette fades and two special model draws. An object can spawn others at the points
+ * of a model or evenly spaced along its own path, and a direction can become rotation angles. The fade programs draw
+ * a model with a 256 color palette blended between two colors. The other two draw a model that refracts the picture
+ * in the frame buffer, and a bump-mapped model lit from one point. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "vu0.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_entry.h"
@@ -498,16 +502,16 @@ void pppRefract_BuildPackets(Req6630 *req)
     *(u64 *)(spr + 0x00) = 0xC02DC00000008001ULL;
     *(u64 *)(spr + 0x08) = 0x412412412EEEULL;
     *(u64 *)(spr + 0x10) = req->x08;
-    *(u64 *)(spr + 0x18) = 6ULL;
+    *(u64 *)(spr + 0x18) = GS_REG_TEX0_1;
     *(u64 *)(spr + 0x30) = 0x44ULL;
-    *(u64 *)(spr + 0x38) = 0x42ULL;
+    *(u64 *)(spr + 0x38) = GS_REG_ALPHA_1;
     cachePtr = (u32)req->x38;
     {
         u64 xy = req->x28;
         u64 maxv = ((xy >> 48) & 0x7FFULL) - 1;
         u64 maxu = ((xy >> 16) & 0x7FFULL) - 1;
         u64 minu = xy & 0x7FFULL;
-        *(u64 *)(spr + 0x58) = 8ULL;
+        *(u64 *)(spr + 0x58) = GS_REG_CLAMP_1;
         *(u32 *)(spr + 0xD0) = cachePtr;
         *(u64 *)(spr + 0x50) = 0xAULL | (minu << 4) | (maxu << 14) | (((xy >> 32) & 0x7FFULL) << 24) | (maxv << 34);
     }
@@ -801,24 +805,24 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
 
     wk->tag[0] = 0xE02DC00000000001;
     wk->tag[1] = 0x412412412EEEEE;
-    wk->tag[3] = 6;
+    wk->tag[3] = GS_REG_TEX0_1;
     wk->tag[4] = 0x53001;
-    wk->tag[5] = 0x47;
+    wk->tag[5] = GS_REG_TEST_1;
     wk->tag[6] = 0x8000000064;
-    wk->tag[7] = 0x42;
+    wk->tag[7] = GS_REG_ALPHA_1;
     wk->tag[8] = 0x61;
-    wk->tag[9] = 0x14;
+    wk->tag[9] = GS_REG_TEX1_1;
     wk->tag[10] = 0;
-    wk->tag[11] = 8;
+    wk->tag[11] = GS_REG_CLAMP_1;
     wk->tag[12] = 0x8000000068;
-    wk->tag[13] = 0x42;
-    wk->tag[15] = 6;
+    wk->tag[13] = GS_REG_ALPHA_1;
+    wk->tag[15] = GS_REG_TEX0_1;
     wk->tag[16] = 0xB029C00000000001;
     wk->tag[17] = 0x412412412EE;
     wk->tag[18] = 0xB029C00000008001;
     wk->tag[19] = 0x412412412EE;
     wk->tag[20] = 0x8000000062;
-    wk->tag[21] = 0x42;
+    wk->tag[21] = GS_REG_ALPHA_1;
     wk->tail[0] = 0x4C00000008001;
     wk->tail[1] = 0x4141414141414141;
     keBmpSetup(wk, req);

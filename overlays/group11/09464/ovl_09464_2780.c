@@ -1,3 +1,7 @@
+/* Effect 09464 (Seed Cannon): sets up the scene and turns the caster to the target. ovl_09464_25c8.c plays the
+ * motions of the caster; ovl_09464_21b0.c starts a particle at bone 11 of the caster and throws a spinning seed model
+ * from there at the target. On the hit ovl_09464_1f00.c starts the hit particles, sound and vibration and applies the
+ * damage; the seed bounces back, falls to the ground and fades out. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 #include "effect.h"

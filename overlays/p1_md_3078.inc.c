@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/model_draw.h"
 #include "p1_md_vu0.h"
 
@@ -72,7 +73,7 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     spr->dma_pad = 0UL;
     spr->state_tag = 0x4000000000008001UL;
     spr->state_regs = 0xEEEEEEEEUL;
-    spr->tex0_reg = 6UL;
+    spr->tex0_reg = GS_REG_TEX0_1;
 
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
     vtx_buf = spr->vtx_buf;
@@ -92,7 +93,7 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
-    case 0x10:
+    case MDC_TRIANGLE_GROUP:
 #ifdef P1_MD_3078_UNPACK_PRIM_COLOR
         spr->tag0 = 0x903DC00000008001UL;
         spr->tag1 = 0x9035C00000008001UL;

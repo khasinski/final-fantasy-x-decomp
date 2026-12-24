@@ -1,5 +1,8 @@
 /* tu_305 0x27f2e8-0x2803c0: low; ~KeLnsLp (config/tu_map.tsv) */
-/* Particle shape animation and lens flare rendering. */
+/* Lens flare drawing for the particle programs in ppp_28B480.c. The update finds the light source, the axis of the
+ * flare and its brightness, which falls with distance and, for a directional light, with the angle. Four kinds of
+ * parts use that result: a row of shapes along the axis, one shape at the light, one turned along the axis that grows
+ * with the distance, and one that fades with the distance while its width and height can shrink or grow. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_vector.h"

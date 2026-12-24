@@ -1,4 +1,8 @@
 /* tu_275 0x250f68-0x251178: medium; ~Tk (config/tu_map.tsv) */
+/* Hard disk check screen of the menu: it starts a task that compares the installed files with the disc and returns to
+ * the main menu when the task is done. The screen draws nothing itself, and the main menu never lists the option that
+ * opens it. The file also holds the CRC-16 checksum that the save screen writes into a save file and tests when it
+ * loads one. */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"

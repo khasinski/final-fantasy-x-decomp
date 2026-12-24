@@ -1,3 +1,7 @@
+/* Effect 09432: event scene of one actor that the event script has placed. The actor plays its motions while it
+ * sinks, then rises, drifts away and turns; sparks appear at random places around it, the first ones with screen
+ * flashes. Three more particle effects follow, one with another flash, and then the actor fades out in 60 frames.
+ * This main task starts the three smaller tasks and ends when they have ended. No command record names this effect. */
 #include "ego_spark.h"
 #include "ovl_resident.h"
 

@@ -1,3 +1,7 @@
+/* Effect 09717: Scene of particles, white flashes, screen shakes and blur, run by two effect scripts. The main script
+ * starts the parts in order, most of the particles at places from a table; the other one only drives a scroll value
+ * that some of the particles read. Small sprites fly up from bone 10 of the caster. The effect ends when the main
+ * script is done and all particles are gone. */
 #include "effect_script.h"
 #include "blur_track.h"
 #include "particle_shake.h"

@@ -1,4 +1,8 @@
 /* tu_071 0x13a7e0-0x13a940: low; ~TOSetHideSubtitleFlag (config/tu_map.tsv) */
+/* Looks up message texts by number in the text tables of the current script controller. Each entry holds the offsets
+ * of two strings and an options value; a second table with alternate texts is the one used when the English setting
+ * of the save is on. The message natives take the window texts and options from here; without a table the text is a
+ * shared empty message. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

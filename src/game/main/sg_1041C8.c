@@ -1,5 +1,9 @@
 /* tu_002 0x1041c8-0x104528: low; ~Sg (config/tu_map.tsv) */
+/* Small settings store of the debug tools: 20 values in a 1 KB block that is kept in video memory. Sg_InitAll reads
+ * the block back at start and creates an empty one if its two mark bytes are wrong. After a change, Sg_RegUpdate
+ * waits 30 calls and then writes the block again. sg_1229D0.c keeps the map names chosen in debug mode here. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -57,7 +61,7 @@ void Sg_RegUploadVram(void) {
         g_SgRegBytes[0] = 0x29;
         g_SgRegBytes[1] = 0xFFU;
     }
-    sceGsSetDefLoadImage(&sp, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(&sp, 0x2EFC, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecLoadImage(&sp, g_SgRegBytes);
     sceGsSyncPath(0, 0);
@@ -73,7 +77,7 @@ void Sg_LoadVramResource(void)
         g_SgRegTable[i].off = off;
         off += g_SgRegTable[i].size;
     }
-    sceGsSetDefStoreImage(&ctx, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefStoreImage(&ctx, 0x2EFC, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecStoreImage(&ctx, g_SgRegBytes);
     sceGsSyncPath(0, 0);

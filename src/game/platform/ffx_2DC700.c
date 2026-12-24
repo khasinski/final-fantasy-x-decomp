@@ -1,4 +1,7 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
+/* Control of VU1 through VU0 control registers: turns the D bit and T bit stops on and off, reads them back, reports
+ * whether VU1 is idle, running or how it was stopped, and starts a microprogram at an address. ffx_2DC650.c uses the
+ * state and the start function to pause and continue VU1. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

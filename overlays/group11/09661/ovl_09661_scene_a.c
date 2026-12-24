@@ -1,3 +1,7 @@
+/* Effect 09661: a particle effect that repeats at a fixed place of an event scene; the log strings call it s1_dead.
+ * The init sets up a timed list with three copies of particle part 0, which start at frames 0, 97 and 195, and each
+ * copy starts again when it has ended. The event script controls the list with two effect flags, read in
+ * ovl_09661_scene_b.c: flag 0 lets it run, flag 1 stops it and ends the effect. */
 /* EE battle-effect overlay 09661: byte-exact C.
  * .text 0x01B008A0..0x01B00BB4.
  * Shared vector/matrix, particle scene, and timed callback helpers.

@@ -1,4 +1,8 @@
 /* tu_266 0x23cbd0-0x2414f0: medium; ~Tk (config/tu_map.tsv) */
+/* Save and load screens for the memory card. One state machine serves both: choice of the card slot, scan of the 99
+ * files, file list with the party faces, formatting, and writing or reading the file with its CRC. The file also
+ * builds the save paths, the icon.sys data with its title, and the summary at the start of each save.
+ * TOMenuMakeSaveFileName sets the product code of the game language as the base of the file names. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

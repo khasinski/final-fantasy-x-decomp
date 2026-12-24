@@ -1,3 +1,7 @@
+/* Effect 09460 (Bad Breath): the whole scene, a chain of tasks on the rcef system of the main program. The caster
+ * blows 60 cloud puffs in 20 frames from bone 11 towards the middle of all targets; the puffs move up and down in
+ * waves, grow and fade. After the breath all targets get their damage at once, each with a hit particle. The tasks
+ * that start a puff and a hit particle are shared with 09237 (Bad Breath, Putrid Breath). */
 /* EE Battle-Effect Overlay: group 0x11, file 09460
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B014B8 (27 functions)
  */

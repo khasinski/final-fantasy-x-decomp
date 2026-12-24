@@ -1,3 +1,7 @@
+/* Effect 09348: battle scene in which the caster makes its entrance. It is hidden at first, then rises from below the
+ * ground with two particle models and lifts target 0 up. The models burst into pieces, and the caster and target 0
+ * rise further and then drop to the ground, where the screen shakes and blurs. One script drives the scene, a second
+ * one the camera. This init starts both scripts and the particle managers. */
 #include "effect_script.h"
 #include "particle_part_scene.h"
 #include "p8_particle_setup.h"

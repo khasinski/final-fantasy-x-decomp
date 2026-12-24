@@ -1,4 +1,8 @@
 /* tu_168 0x19f190-0x19fc00: medium; rcdtTm2 (config/tu_map.tsv) */
+/* Loader for TIM2 pictures with 4-bit or 8-bit pixels: reads the file, converts the palette's alpha to the PS2 range,
+ * and sends the picture, a part of it or the palette to GS memory. Two more functions find the rectangle that holds
+ * the pixels of black palette colors or the visible pixels. The game does not use it: only rcDummyLinkRefs in
+ * rc_19D3C0.c refers to it. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -148,7 +152,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
     Tim2Pic *pic = &t->pic;
 
     if (pic->clutColors == 0x100) {
-        sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, pic->clutColors / 16);
+        sceGsSetDefLoadImage(li, (short)bp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, pic->clutColors / 16);
         FlushCache(0);
         sceGsExecLoadImage(li, t->clut);
         sceGsSyncPath(0, 0);
@@ -156,7 +160,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
         memset(buf, 0, 0x400);
         *(Tim2Clut8 *)&buf[0] = ((Tim2Clut8 *)t->clut)[0];
         *(Tim2Clut8 *)&buf[0x40] = ((Tim2Clut8 *)t->clut)[1];
-        sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(li, (short)bp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
         FlushCache(0);
         sceGsExecLoadImage(li, buf);
         sceGsSyncPath(0, 0);

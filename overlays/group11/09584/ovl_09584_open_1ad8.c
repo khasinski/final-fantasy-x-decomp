@@ -1,4 +1,7 @@
-/* Battle-effect overlay 09584: 0x01B01AD8..0x01B01F38 */
+/* Effect 09584: particle scene of an event with Kimahri, Seymour and seven monsters. Effect flags of the event script
+ * drive it. Flag 2 runs the main timeline: "genko" parts start at four fixed points, four of the monsters fade out,
+ * and two "seymour" parts follow at frames 150 and 750. Flag 3 adds the part "tame" and a darkening that is drawn
+ * behind the characters; 180 frames later the map is hidden. Flag 1 ends the effect. */
 #include "particle_scene_setup.h"
 #include "ffx/op_timed.h"
 

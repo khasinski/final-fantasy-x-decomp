@@ -1,4 +1,7 @@
-/* Group 11 effect 09614 (summon of Dark Ixion): the target, the particles, their sounds, blur, flash and light. */
+/* Effect 09614 (Summon): the task that directs the scene, started by dark_ixion_summon_init. The caster is hidden at
+ * the start; the task plays its motions and adds particles, sounds, white flashes, blur and pad vibration. It chooses
+ * each camera shot by writing the state of the camera task in ovl_09614_b6f8.c. Most of the data is the same as in
+ * 09114 and in Aerospark (09641). */
 #include "../../ego_scene_calls.h"
 #include "../../ego_chr_draw.h"
 #include "../../directional_sprite_emitter.h"

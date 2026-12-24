@@ -1,4 +1,8 @@
 /* tu_171 0x1a43b0-0x1a4a38: medium; rcfxParticle (config/tu_map.tsv) */
+/* Particle system for simulated models: position, velocity and force of every particle, and a list of forces sorted
+ * by priority (spring, nail, wind, gravity, damping in the other rcfx files). Each call advances the time by half a
+ * unit in small steps: collect the forces, then update velocity and position. rcbgPSim.c makes one particle for each
+ * vertex of a model and runs it every frame. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"

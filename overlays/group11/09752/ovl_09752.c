@@ -1,3 +1,7 @@
+/* Effect 09752 (Death, 4124): the whole scene, in which the caster itself dies. The characters with the next two ids
+ * are hidden, and a copy of its model is drawn instead of it, drifting back and up. The model turns white while
+ * particles leave its surface; from frame 220 its vertices move onto a sphere that shrinks to its centre. At frame
+ * 370 a last particle part, a sound and a white flash follow, and the caster stays hidden. */
 #include "ffx/model_work.h"
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"

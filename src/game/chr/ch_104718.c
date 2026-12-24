@@ -1,4 +1,8 @@
 /* tu_004 0x104718-0x106380: low; ~Ch (config/tu_map.tsv) */
+/* Motion groups and motion sequences of characters. It registers up to 50 loaded groups and 100 sequence resources
+ * and corrects pointers when a group moves in memory. The groups of a character and the common battle group are kept
+ * in cache.c, event groups outside it. Ch_SetSysMotion and Ch_SetSequence start a motion on a character. A sequence
+ * is a small bytecode (play, wait, jump, end) that ch_111B50.c advances with every animation step. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

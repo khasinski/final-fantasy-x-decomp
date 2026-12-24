@@ -1,3 +1,7 @@
+/* Effect 09438 (Shooting Star): the init sets up the particles and starts the scene script. The caster runs to the
+ * first target and skids to a stop in dust, the script waits for the overdrive input, and the impact applies the
+ * damage to all targets. If the input was good and the hit inflicted a status, the first target flies away spinning
+ * and disappears. Then the caster returns. Also used by 09440 (Banishing Blade). */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "scene.h"

@@ -1,3 +1,7 @@
+/* Effect 09642: short version of the last part of the scene in 09206; no battle command uses it. This task runs two
+ * scripts every frame, one for the characters and effects, one for camera and sound. The caster appears with a prop
+ * model (0x3013) in a burst of particles and disappears after 50 frames; then the prop gives off sparks. At the end
+ * the first target appears with the prop, plays a motion, and the picture brightens. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "scene.h"

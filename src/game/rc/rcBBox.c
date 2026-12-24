@@ -1,4 +1,8 @@
 /* tu_145 0x18ef98-0x18fce0: medium; rcBBox (config/tu_map.tsv) */
+/* Basic helpers of the rc module: vector and matrix math, a bounding box of points, and memory functions that call
+ * the user heap with file name and line. The box gives the scale for storing a model's vertices as 16-bit numbers,
+ * used by the minimap in rcbgGuide.c. The dump functions for textures, RSD and OMD models have no effect, because
+ * their print function is empty. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

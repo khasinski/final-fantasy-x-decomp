@@ -1,3 +1,7 @@
+/* Effect 09755: no battle command uses it; an ATEL script controls it with effect flags. Flag 0 adds a callback to
+ * the drawing of the frame, which saves two areas of video memory, loads the effect's textures there, draws one
+ * repeating particle part and puts the saved areas back. The part keeps a fixed place in front of the camera. Flag 1
+ * ends the effect. */
 #include "particle_step.h"
 #include "p8_particle_setup.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09755

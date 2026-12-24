@@ -1,3 +1,7 @@
+/* Effect 09476 (Wakizashi): starts the scene of the sword attack: its particles, its effect script and the two tasks
+ * that run them. The script plays the caster's motion with a glint at the sword, then the slash, a particle with a
+ * glowing ribbon along the blade. Three frames later one wave per target flies from the caster to that target; when
+ * it arrives, a particle applies the damage. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 

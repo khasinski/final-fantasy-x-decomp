@@ -1,4 +1,8 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
+/* Two parts of the device library, plus the product of a matrix and a vector on VU0. The first part reads the program
+ * counter of VU1 and, while no VU runs, saves and restores its float, integer and control registers, which it reaches
+ * through VU0 data memory. The second part drives VIF0: reset, pause, continue, error mask, state, copy of its
+ * registers, and writing quadwords to its FIFO. Sg_MainInit calls the VIF0 reset at program start. */
 #include "common.h"
 #include "ffx/vu0_lib.h"
 #include "ffx/platform_cd.h"

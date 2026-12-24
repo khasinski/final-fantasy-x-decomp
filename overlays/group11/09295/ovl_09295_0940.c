@@ -1,3 +1,6 @@
+/* Effect 09295 (Thwack): The caster rushes to the middle of the targets with dust and debris on its way, and all
+ * targets take the damage. Each target is then thrown off its place on a curve of its own, turning over in the air,
+ * and is hidden when the scene ends. The screen blurs from the moment of the damage. */
 #include "motion_path.h"
 #include "bounce_particle.h"
 #include "p8_character_path.h"

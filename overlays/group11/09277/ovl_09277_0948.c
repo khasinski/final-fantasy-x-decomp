@@ -1,3 +1,6 @@
+/* Effect 09277 (Eye Drops): start function of the item effect. It plays the same particle part with its sounds at
+ * every target, each one 15 frames after the one before; each copy applies the result of the item to its own target
+ * on its frame 20. The effect ends when all particles are finished. */
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
 #include "p8_api.h"

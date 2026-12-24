@@ -1,4 +1,7 @@
-/* PAL 0x01B026A0, container 09316. Effect state dispatcher. */
+/* Effect 09316 (Leaping Swing, Shinryudan): scene task of the attack, a state machine that plays the caster's motions
+ * one after the other. The caster moves to the target with a particle at the place it leaves, strikes, and 5 frames
+ * into the strike the damage is applied and a particle starts at the target; then it moves back to its place. Written
+ * with the Ego object classes; the init in ovl_09316_2da0.c starts the task. */
 #include "scene.h"
 #include "ego_init.h"
 #include "ovl_resident.h"

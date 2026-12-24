@@ -1,3 +1,7 @@
+/* Effect 09456 (Thundara Fury): scene task that throws all hits of the attack one by one. The number of hits comes
+ * from the damage records of the targets, and each hit picks its target at random, weighted by the hits that are
+ * still left for it. A helper of the container starts the particle, the sound and the damage of a hit. The light of
+ * the battle map is halved until the last hit. Also used by 09458 (Watera Fury) with another helper. */
 #define DIRECTOR_TASK ovl_09456_p6_2d80
 #define STRIKE_TYPE MultiHitStrike
 #define START_STRIKE ego_multi_hit_strike_start

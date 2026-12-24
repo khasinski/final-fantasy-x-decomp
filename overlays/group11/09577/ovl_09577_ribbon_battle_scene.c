@@ -1,3 +1,7 @@
+/* Effect 09577 (Summon, Summon Anima): task that drives the scene; code in overlays/update_ribbon_battle_scene.inc.c,
+ * shared with 09196. A prop model falls from above and rises again, two copies of a second model appear, then the
+ * caster becomes visible, moves and gets the first model on one of its bones. It also steers the camera task in
+ * ovl_09577_01b06218.c. If MsGetAnimaChainOff is set, the second motion of the copies and its particles are skipped. */
 #define UPDATE_SCENE anima_summon_scene_task
 #define SYM_actors "g_prop_pair_chrs"
 #define SYM_character "g_caster_id"

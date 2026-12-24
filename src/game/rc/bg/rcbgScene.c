@@ -1,4 +1,8 @@
 /* tu_157 0x198f10-0x199e00: medium; rcbgScene (config/tu_map.tsv) */
+/* One scene of the pre-rendered background: a list of picture layers, a list of objects with their own update and
+ * draw functions, and the fixed camera. Called every frame through rcbgMain.c. It draws the layers in order of depth,
+ * some only after the 3D scene, and an extra pass, switched on by the map script, draws only the layers not nearer
+ * than the player. It also shakes the screen offset, rocks the camera tilt and sets the camera matrices. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

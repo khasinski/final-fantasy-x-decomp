@@ -1,7 +1,9 @@
+/* Effect 09304 (Spines): The caster shoots five spines, which are particle projectiles with a trail
+ * (ParticleProjectile), within three frames at the first target. Each one starts an impact particle where it arrives.
+ * The first impact also plays the hit sound and applies the damage of all targets. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "particle_projectile.h"
-/* Battle-effect overlay 09304: 0x01B00A00..0x01B00DC4 */
 #include "common.h"
 
 #include "ovl_resident.h"

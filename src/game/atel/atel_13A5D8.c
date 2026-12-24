@@ -1,4 +1,8 @@
 /* tu_070 0x13a5d8-0x13a7e0: low; ~Atel (config/tu_map.tsv) */
+/* Four helpers of the event script system. One adds up the bytes that the actors, lines, backgrounds and namespaces
+ * of a script binary need, for the event setup and the battle script setup; one returns the position data of an actor
+ * by its type. The other two serve the message natives: they limit the start and cancel choices of a window before it
+ * opens, and close it. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

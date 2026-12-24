@@ -1,7 +1,12 @@
 /* tu_152 0x195378-0x197cd8: medium; rcbgGuide (config/tu_map.tsv) */
+/* The guide map drawn over the field. Its model comes from the map data or is built from the triangles of the map's
+ * ID data; each frame it draws grid, model, actor markers and the player's arrow, and fades in and out. On some maps
+ * it shows only the cells of a 64 x 64 grid, kept in the save data, that the player has been near. The first part
+ * holds functions of the background models: build, scale, alpha and draw. */
 #include "ffx/model_draw.h"
 #include "ffx/guide_actor.h"
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -43,7 +48,7 @@ void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
     s32 x;
 
     half = size * 0.5f;
-    rcbgModelCreateOnePrimH(o, 6, n * n, (n + 1) * (n + 1), 0);
+    rcbgModelCreateOnePrimH(o, OMD_GT4, n * n, (n + 1) * (n + 1), 0);
     p = (RcQuad *)rcbgModelGetPrim(o, 0);
     for (y = 0; y < n; y++) {
         for (x = 0; x < n; x++) {
@@ -317,6 +322,7 @@ void rcbgGuideFini(void *p) {
 void func_00195BE8(void) {
 }
 
+/* Uses the model that is passed in; only without one the guide makes its model from an id. */
 void rcbgGuideSetModelFromIdMap(struct RcbgGuide *g, void *item) {
     if (g->model != 0) {
         rcbgModelDelete(g->model);
@@ -363,7 +369,7 @@ void rcbgGuideMakeModelFromId(struct RcbgGuide *g) {
         }
         nv = src->nvtx;
         m = rcbgModelNew();
-        rcbgModelCreateOnePrimH(m, 0, total, nv, 0);
+        rcbgModelCreateOnePrimH(m, OMD_G3, total, nv, 0);
         v = _rcAlloc(nv * sizeof(Vec4), g_RcbgGuideSrcFileName, 229);
         inv = 1.0f / src->scale;
         for (i = 0; i < nv; i++) {
@@ -642,8 +648,8 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
 {
     /* GS register lists (value, register); the compiler emits both initialisers and the pooled
      * constant for (float)gh into this unit's .rodata (config/c_rodata.json). */
-    u64 gs0[8] = { 0, 0x47, 0, 0x4E, 0, 0x42, 0, -1 };
-    u64 gs1[4] = { 0, 0x40, 0, -1 };
+    u64 gs0[8] = { 0, GS_REG_TEST_1, 0, GS_REG_ZBUF_1, 0, GS_REG_ALPHA_1, 0, -1 };
+    u64 gs1[4] = { 0, GS_REG_SCISSOR_1, 0, -1 };
     float mvp[16];
     float proj[16];
     float view[16];
@@ -966,13 +972,13 @@ void rcbgGuideUpdateWalk(struct RcbgGuide *arg0, void *mtx, float *pos)
     q->d.hi = 0xE;
     q++;
     q->d.lo = 0x30000;
-    q->d.hi = 0x47;
+    q->d.hi = GS_REG_TEST_1;
     q++;
     q->d.hi = 1;
     q->d.lo = 0;
     q++;
     q->d.lo = 0x31000108;
-    q->d.hi = 0x4E;
+    q->d.hi = GS_REG_ZBUF_1;
     q++;
     next = q + 1;
     lo = pos[1] + neg;
@@ -1046,10 +1052,10 @@ void rcbgGuideUpdateWalk(struct RcbgGuide *arg0, void *mtx, float *pos)
     q->d.hi = 0xE;
     q = next;
     q->d.lo = 0x50000;
-    q->d.hi = 0x47;
+    q->d.hi = GS_REG_TEST_1;
     q++;
     q->d.lo = 0x31000108 | ((u64)1 << 32);
-    q->d.hi = 0x4E;
+    q->d.hi = GS_REG_ZBUF_1;
     q++;
     pkt.cur = q;
     rcPacketDataCloseAdr(&pkt);

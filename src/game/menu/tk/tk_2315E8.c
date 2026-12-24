@@ -1,4 +1,8 @@
 /* tu_257 0x2315e8-0x232c88: medium; ~Tk (config/tu_map.tsv) */
+/* Customize screen of the main menu: adds an ability to a weapon or armor and pays with items. The first window lists
+ * the owned gear, the second the abilities for the chosen piece with the items they need. Gear whose last ability
+ * slot is taken, or that is flagged as unchangeable, is refused with a message. After the change the gear gets its
+ * new name, and both names are shown if they differ. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

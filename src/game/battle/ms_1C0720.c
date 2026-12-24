@@ -1,4 +1,8 @@
 /* tu_192 0x1c0720-0x1c0c98: low; ~Ms (config/tu_map.tsv) */
+/* Turn timing (CTB) and weak state of the battle characters. At the start of a battle it rolls for a preemptive
+ * attack by the party or an ambush and sets the first CTB value of everyone; later it computes the CTB until a
+ * character's next turn from agility, Haste and Slow. The rest grades HP into four levels and picks the matching weak
+ * state, with sleep, silence, darkness, death and being underwater taken into account. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

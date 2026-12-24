@@ -1,3 +1,7 @@
+/* Effect 09199 (Thor's Hammer): Main task of the scene. It steers the other tasks of the effect by setting their
+ * states: caster motions, camera, lightning arcs and hits. Particles and arcs start at a bone of the caster; then the
+ * targets are lifted, and a strike, a blur and a white flash follow. Last the targets fall back; ovl_09199_01b0e6b8.c
+ * deals the damage when each one hits the ground. */
 struct Oef2Hdr;
 #include "ego_init.h"
 #include "p8_particle_setup.h"

@@ -1,4 +1,8 @@
 /* tu_263 0x237888-0x23a450: low; ~Tk (config/tu_map.tsv) */
+/* Weapon shop. It loads the ability prices, the stock of all shops and the shop weapons from disc, and runs the buy
+ * and sell lists, the comparison with the gear now worn by the owner, and the yes/no windows. The buy price comes
+ * from the abilities and slots and is scaled by the shop price ratio; the sell price is a quarter of the unscaled
+ * value. After a purchase the player can equip the piece at once. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

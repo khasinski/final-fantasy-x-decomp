@@ -1,3 +1,7 @@
+/* Effect 09050 (Aim): the scene task, run every tick by the Ego task queue. For each target of the effect, 8 ticks
+ * apart, it starts a particle effect and a positional sound that follow the centre of the character. The effect is
+ * turned to the direction the target faces, and its size follows the width of the target. After the last target the
+ * task removes itself. */
 /* EE Battle-Effect Overlay: group 0x11, file 09050
  */
 #include "p6_character_group.h"

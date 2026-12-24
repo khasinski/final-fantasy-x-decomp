@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "p4_overlay.h"
 
@@ -21,14 +22,14 @@ void opus_scanline_sprites_draw_wave(P4Prm *prm, int alpha)
         pkt[2] = 0x4000000000000001;
         pkt[3] = 0xEEEE;
         pkt[4] = 0x264A21A00;
-        pkt[5] = 6;
+        pkt[5] = GS_REG_TEX0_1;
         pkt[6] = 1;
-        pkt[7] = 0x14;
+        pkt[7] = GS_REG_TEX1_1;
         pkt[8] = 0;
-        pkt[9] = 8;
+        pkt[9] = GS_REG_CLAMP_1;
         ((s32 *)pkt)[20] = alpha;
         ((s32 *)pkt)[21] = 0x80;
-        pkt[11] = 0x42;
+        pkt[11] = GS_REG_ALPHA_1;
         pkt[12] = 0x502B400000000010;
         pkt[13] = 0x42412;
         s = (P4Sprite *)(pkt + 14);

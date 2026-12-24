@@ -1,3 +1,7 @@
+/* Effect 09116 (Breath): sets up the scene of a breath attack. The picture darkens, the caster plays its motions, and
+ * cone_breath_emit_cloud_step sends clouds of sprites from bone 16 of the caster. The distance to the farthest target
+ * sets how long the clouds live and when the targets are hit; each target gets its own particle, which deals its
+ * damage. cone_breath_main_task runs the scene every frame. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "impact_particle.h"

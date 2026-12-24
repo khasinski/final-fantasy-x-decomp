@@ -1,4 +1,8 @@
 /* tu_207 0x1df1c0-0x1dfc50: low; ~Ms (config/tu_map.tsv) */
+/* Loading of battle sounds into sound memory. The sound data of characters and of the battle itself is split into
+ * sequence and wave parts, put in a 16-entry queue and transferred one after the other by the battle main loop; a
+ * character's sounds count as ready when its last part is done. Also frees these sounds, starts character voice lines
+ * through the event scripts, and reads the music for the end of the battle. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

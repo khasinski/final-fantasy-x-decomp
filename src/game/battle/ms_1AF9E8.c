@@ -1,4 +1,8 @@
 /* tu_180 0x1af9e8-0x1b15c8: low; ~Ms (config/tu_map.tsv) */
+/* Loads a battle step by step. A state machine, called every frame by the battle process, reads the scene file, the
+ * map, models and weapons, monster files, motions and sounds, places the characters, starts the scripts and shows the
+ * Preemptive or Ambush message. The second half is a queue of 32 read requests (model, motion, weapon data) that is
+ * also used in the middle of a battle, when a character is exchanged or changes weapon or armor. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

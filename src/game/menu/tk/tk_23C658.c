@@ -1,4 +1,8 @@
 /* tu_265 0x23c658-0x23cbd0: medium; ~TOClearMessageWindowForMenu (config/tu_map.tsv) */
+/* Controls the menu tutorials (menu mode 0x800000). It backs up the save data, reads a prepared save from the disc
+ * over it but keeps the current character names, then asks the event script for the tutorial and opens the menu it is
+ * about. Meanwhile the menu takes its input from the dummy controller. When that menu closes, the real save data is
+ * put back. */
 #include "common.h"
 #include "ffx/menu_transition.h"
 #include "ffx/menu_aeon.h"

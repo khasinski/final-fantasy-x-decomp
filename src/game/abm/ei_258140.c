@@ -1,4 +1,8 @@
 /* tu_282 0x258140-0x25aeb0: low; ~ei (config/tu_map.tsv) */
+/* Data side of the Sphere Grid screen. It loads the map of nodes and links and the textures for the grid type in the
+ * save, and copies activated nodes, links and positions from and to the save. It finds the S.Lv cost of the nodes a
+ * character can reach and the path to one, uses a sphere on a node, and builds the curves of the links and the places
+ * of the name tags. It also sums the activated nodes into each character's stat bonuses and commands. */
 #include "common.h"
 #include "ffx/oef2_range.h"
 #include "abm_vu0.h"
@@ -103,7 +107,7 @@ void abmap_set_node_flags(u8 mask)
 
 void abmap_select_nodes_by_cost(int a, u8 mask)
 {
-    u32 lim = (a * 4) & 0xFFFC;
+    u32 lim = (a * ABM_COST_PER_LEVEL) & 0xFFFC;
     AbmNode *e = lpamng->nodes;
     int n = lpamng->nodeCount;
 
@@ -175,7 +179,7 @@ int AbmapCalcMoveCost(u16 id, u16 dist)
 void AbmapCalcMoveCosts(u16 id, u16 n, int bit)
 {
     abmap_set_node_costs(0xFFFF);
-    abmap_mask_link_flags(0xF0);
+    abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE | ABM_LINK_PENDING));
     AbmapFlagConnectedLinks(ABM_LINK_BLOCKED);
     g_AbmapMoveCostLimit = n * ABM_COST_PER_LEVEL;
     g_AbmapMoveTraversedBit = 1 << bit;

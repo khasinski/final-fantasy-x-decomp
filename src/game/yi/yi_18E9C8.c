@@ -1,4 +1,8 @@
 /* tu_144 0x18e9c8-0x18ef98: low; unk_18E9C8 (config/tu_map.tsv) */
+/* Atel script functions 8058 to 806a of native table 8. The field particle ones attach an effect to a character, a
+ * map object or a point, free an effect or a group, pause all updates, and restart all effects and layer animations.
+ * The render ones choose the palette mode of the map and its HSV or multiply and add values. Others pick the guide
+ * map, test a map object number, and enable a pass that draws the 2D layers behind the player before the map. */
 #include "common.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"

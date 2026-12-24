@@ -1,3 +1,7 @@
+/* Effect 09250: event effect on the field actor that is bound to character number 21; the log strings call its parts
+ * s1_shield, s1_hit, s1_smoke and s2_particle. This init loads the particles and sets up a timeline of five entries:
+ * the shield, small blue and white sprites from random bones of the actor, the hit, and two clouds of smoke. Script
+ * effect flag 0 runs the timeline, flag 1 ends the effect. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 

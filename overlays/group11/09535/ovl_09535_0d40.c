@@ -1,4 +1,6 @@
-/* 09535 rank helper (112 B). */
+/* Effect 09535 (Osmose Fury): tells how much MP the caster gets back from the next hit, in three steps (below 100,
+ * below 500, more). The burst at the caster uses it to choose its particles. The scene comes from 09391 (Drain Fury):
+ * for every hit a light flies on a curve from a target to the caster, 25 frames apart, over a darkened map. */
 
 extern int g_effect_id;
 

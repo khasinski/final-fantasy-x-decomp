@@ -1,4 +1,8 @@
 /* tu_202 0x1d8078-0x1d8c28: low; ~Ms (config/tu_map.tsv) */
+/* The numbers over the characters in battle. The damage code (ms_1C5E90.c) registers HP, MP and CTB changes and the
+ * Overkill label; each digit is an entry with its own delay, age and color (green for recovery). MsBattleProcess ages
+ * the entries every frame, and TODrawBtlWindow has them drawn with the battle windows. The file also projects the
+ * cursor and number positions of each character to the screen and draws the Doom countdown. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

@@ -1,4 +1,8 @@
 /* tu_190 0x1bc440-0x1bf978: low; ~Ms (config/tu_map.tsv) */
+/* Access to the party part of the save data, used by battle, menus and event scripts: who is in the party, gil, AP
+ * and sphere levels, learned commands, options and names. It fills the save for a new game from the start tables on
+ * disc, computes the final stats of characters and aeons from base values, Sphere Grid and equipment, and writes the
+ * party back to the save when a battle ends. The first part also has debug functions (all items, full stats). */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

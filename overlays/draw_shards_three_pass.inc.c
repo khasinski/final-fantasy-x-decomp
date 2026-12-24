@@ -166,7 +166,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
         tex = ((u64)group->tex0.words[1] << 32) | group->tex0.words[0];
         tri = (ShardTriangle *)(group + 1);
         overlay = (ShardTriangle *)(otherGroup + 1);
-        if (group->ptype == 3) {
+        if (group->ptype == OMD_GT3L) {
             for (i = 0; i < group->pc; i++, tri++, overlay++) {
                 u32 clipped;
 

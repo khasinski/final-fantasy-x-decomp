@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/types.h"
 #include "ovl_resident.h"
 #include "fade_quad_packet.h"

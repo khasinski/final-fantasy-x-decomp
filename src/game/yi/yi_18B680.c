@@ -1,4 +1,8 @@
 /* tu_137 0x18b680-0x18d0f8: low; unk_18B680 (config/tu_map.tsv) */
+/* Color changes of the 72 map palettes. While the palette flag is set, yiRender_draw calls this file in every pass to
+ * make changed copies of the palettes: mode 4 shifts them in HSV, mode 8 multiplies and adds in YIQ. Another function
+ * changes the original palettes for good, for the opu script command that colors the map. The rest are helpers on VU0
+ * or in C (RGB to HSL and HSV, HSV to RGB, gamma, contrast, blue tint) that no running code uses. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -560,13 +564,13 @@ int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
             continue;
         }
         switch (ctx->images[i].psm) {
-        case 0x14:
-        case 0x24:
-        case 0x2C:
+        case SCE_GS_PSMT4:
+        case SCE_GS_PSMT4HL:
+        case SCE_GS_PSMT4HH:
             cnt = 0x10;
             break;
-        case 0x13:
-        case 0x1B:
+        case SCE_GS_PSMT8:
+        case SCE_GS_PSMT8H:
             cnt = 0x100;
             break;
         default:
@@ -577,13 +581,13 @@ int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
             a[0] = ctx->ent[ctx->images[i].fadeIndex].fadeScale;
             yiColor_ScaleContrast(buf, ctx->images[i].clutData, cnt, a[0]);
             switch (ctx->images[i].psm) {
-            case 0x14:
-            case 0x24:
-            case 0x2C:
+            case SCE_GS_PSMT4:
+            case SCE_GS_PSMT4HL:
+            case SCE_GS_PSMT4HH:
                 yiClutAlloc_copy16(ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex, ctx->images[i].csa);
                 break;
-            case 0x13:
-            case 0x1B:
+            case SCE_GS_PSMT8:
+            case SCE_GS_PSMT8H:
                 yiClutAlloc_copy256(ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex);
                 break;
             }

@@ -1,4 +1,8 @@
 /* tu_194 0x1c5e90-0x1c8c80: medium; ~Ms (config/tu_map.tsv) */
+/* Applies the hits that ms_1C0C98.c has calculated. Mostly called by attack effects at the moment of the hit, it
+ * changes HP, MP, CTB and status, shows the numbers and starts the damage motion, then handles death, revival,
+ * petrification, ejection and Threaten. It also queues automatic reactions (Auto-Potion, Auto-Med, Auto-Phoenix,
+ * Auto-Life), and gives the order of characters whose turns fall together and the CTB cost of commands. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -1048,7 +1052,7 @@ void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
                         int rom = MsGetRomCTBcount(cb->params.agility) * 3;
                         ctb[j] += (rom * mul) / 2;
                     }
-                    if (cmd->status.rate[11] != 0 || (ca->params.attackStatus.rate[11] != 0 && flg != 0)) {
+                    if (cmd->status.rate[BTL_ST_THREATEN] != 0 || (ca->params.attackStatus.rate[BTL_ST_THREATEN] != 0 && flg != 0)) {
                         ctb[j] = ca->params.ctb + MsGetNextCTB(ca, arg2, ca->params.statusTurns[BTL_HASTE], ca->params.statusTurns[BTL_SLOW]);
                         p3[j] = 0;
                         p4[j] = 0;
@@ -1216,19 +1220,19 @@ int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5,
         int f3 = 0;
         cnt = 0;
 
-        if (((c->params.statusFlags >> BTL_ST_POISON) & 1) && arg3 == 0 && !((c->params.autoStatus.flags >> 3) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_POISON) & 1) && arg3 == 0 && !((c->params.autoStatus.flags >> BTL_ST_POISON) & 1)) {
             cnt = 1;
             f0 = 1;
         }
-        if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) && arg4 == 0 && !((c->params.autoStatus.flags >> 1) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) && arg4 == 0 && !((c->params.autoStatus.flags >> BTL_ST_ZOMBIE) & 1)) {
             cnt++;
             f1 = 1;
         }
-        if (c->params.statusTurns[BTL_DARKNESS] != 0 && arg5 == 0 && !((c->params.autoStatus.timed >> 2) & 1)) {
+        if (c->params.statusTurns[BTL_DARKNESS] != 0 && arg5 == 0 && !((c->params.autoStatus.timed >> BTL_DARKNESS) & 1)) {
             cnt++;
             f2 = 1;
         }
-        if (c->params.statusTurns[BTL_SILENCE] != 0 && arg6 == 0 && !((c->params.autoStatus.timed >> 1) & 1)) {
+        if (c->params.statusTurns[BTL_SILENCE] != 0 && arg6 == 0 && !((c->params.autoStatus.timed >> BTL_SILENCE) & 1)) {
             cnt++;
             f3 = 1;
         }
@@ -1290,7 +1294,7 @@ int MsAutoPhenixProcess(int id, BtlChr *b, int c) {
 
 int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags) {
     int r = -1;
-    if ((flags >> 9) & 1) {
+    if ((flags >> BTL_ST2_AUTO_LIFE) & 1) {
         MsAutoInsertAbility(a, a, d, 0x311F, 0x40);
         r = 0;
     } else {

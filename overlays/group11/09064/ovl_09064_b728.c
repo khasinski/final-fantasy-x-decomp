@@ -1,3 +1,7 @@
+/* Effect 09064 (Scan): sets up four timelines: two with particles in front of the camera, one for screen blur and
+ * darkening, and one for the Libra window (HP, stats, elements, immunities), which the player closes. If the target
+ * gets or already has the Scan status, everybody in the battle but the targets is hidden and a draw hook
+ * (ovl_09064_aff8.c) runs the timelines; otherwise ovl_09064_01b0bcf0.c only applies the result and ends the effect. */
 #include "common.h"
 #include "ffx/oef2.h"
 

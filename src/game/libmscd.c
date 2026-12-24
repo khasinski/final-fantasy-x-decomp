@@ -1,4 +1,8 @@
 /* tu_108 0x162618-0x165eb8: high; libmscd (config/tu_map.tsv) */
+/* File reading from the game disc. Requests go into a queue of 64 entries; a task takes them one by one, reads
+ * sectors from the DVD or the installed copy on the hard disk (hddcopy.c), retries on errors, unpacks compressed
+ * files and runs the callback. Callers use the function table that GetCD returns; CdEnvInit fills it and loads the
+ * file tables, which differ per language. At the end is a separate printf replacement that keeps the last 128 lines. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/types.h"
 #include "opus_subdiv.h"
@@ -61,7 +62,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
         buf2 = buf;
         setup->alpha_lo = sub->data.draw.mode.alpha.low;
         setup->alpha_hi = sub->data.draw.mode.alpha.high;
-        setup->alpha_reg = 0x42ULL;
+        setup->alpha_reg = GS_REG_ALPHA_1;
     }
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));

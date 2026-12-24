@@ -1,4 +1,8 @@
 /* tu_248 0x220f30-0x224430: medium; ~Tk (config/tu_map.tsv) */
+/* The result screen after a battle, menu number 17 in the process table of the menu (tk_242040.c). It counts the won
+ * AP into the sphere levels of the party, then it shows the won items and equipment and counts up the gil. If the
+ * inventory has no room for the new equipment, a last page lets the player swap it with owned pieces. At the end it
+ * adds the items, clears the rewards (btlgetdata) and changes back to the field music or fades the music out. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

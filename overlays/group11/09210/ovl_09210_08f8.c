@@ -1,3 +1,6 @@
+/* Effect 09210: starts a short scene without damage. It plays a motion of the caster, a sound sequence and one
+ * particle effect at the caster's place, and sets a timer that hides the caster after 30 frames. The effect ends when
+ * the motion and the particles are finished. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"
