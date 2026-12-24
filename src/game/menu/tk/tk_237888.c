@@ -176,10 +176,10 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
     if (is_buy != 0) {
         cur = MenuWShop_GetRecord(list->ids[t->selection]);
     } else {
-        int idx = t->selection;
-        uptr ptr = (uptr)SYS_TBL;
-        ptr = (u32)(idx * 4) + ptr;
-        cur = MsGetSaveWeapon(*(u16 *)ptr, &buf0);
+        MenuListRow *row = SYS_TBL;
+
+        row += t->selection;
+        cur = MsGetSaveWeapon(row->id, &buf0);
     }
     if (cur->kind != 0) {
         eq_idx = TkMenuGetArmor(g_MenuWShopStockOwner);
@@ -1175,7 +1175,7 @@ again:
             *st_p = 8;
             return;
         case 0x1C: {
-            u16 id = *(u16 *)&SYS_TBL[g_MenuWShopSubWindow1->selection];
+            u16 id = SYS_TBL[g_MenuWShopSubWindow1->selection].id;
             u8 *msg;
             if (id != 0) {
                 u8 *buf;
@@ -1223,7 +1223,7 @@ again:
             MenuListRow *tbl;
             EE_PROTO(s32 (*)(int), SndSepPlaySimple)(0x8000000E);
             tbl = SYS_TBL;
-            id = *(u16 *)&tbl[g_MenuWShopSubWindow1->selection];
+            id = tbl[g_MenuWShopSubWindow1->selection].id;
             price = MenuShop_WeaponSellPrice(MsGetSaveWeapon(id, &buf));
             MsRemoveSaveWeapon(id);
             MsPayGIL(-price);

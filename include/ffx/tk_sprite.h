@@ -32,7 +32,7 @@ void MenuWShop_InitCursor(Task *t);
 s32 TkMn2GetListCount(void);
 s32 TkMn2GetListMax(void);
 void MenuIShop_DrawSellWindow(Task *t);
-void MenuSummon_StatusWindowDraw();
+void MenuSummon_StatusWindowDraw(struct Task *unused);
 void MenuSummon_GrowWindowDraw(Task *t);
 void MenuSummon_GrowWindowCtrl(Task *t);
 void MenuItem_DrawGearList(Task *o);

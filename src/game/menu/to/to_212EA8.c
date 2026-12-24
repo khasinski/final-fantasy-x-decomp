@@ -556,7 +556,7 @@ int TODrawWaitBtlWinChange(BattleMenuWindow *o)
     TOMakePktBoxXYWHRGBA(0, g_TOBtlChangeListY + o->cursor * g_TOBtlSummonListRowPitch, g_TOBtlSummonListX + g_TOBtlSummonPrimW + 16, g_TOBtlSummonPrimH, 0x80, 0x80, 0x80, 0x80);
     TOMkpShapeXY(0x1AC, g_TOBtlSummonListX + 36, g_TOBtlChangeListY);
     for (; i < g_TOBtlChangeWinSel.count; i++) {
-        TOBtlDrawChangePrim(((s16 *)o->items)[i], g_TOBtlSummonListX, g_TOBtlChangeListY + i * g_TOBtlSummonListRowPitch);
+        TOBtlDrawChangePrim(o->items[i], g_TOBtlSummonListX, g_TOBtlChangeListY + i * g_TOBtlSummonListRowPitch);
     }
     return 0;
 }

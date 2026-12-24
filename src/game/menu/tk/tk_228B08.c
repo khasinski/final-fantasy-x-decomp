@@ -281,7 +281,7 @@ void TkMenuCtrlStatus(Task *t)
         break;
     case 19:
         TkMenuMainSleepMenu(6);
-        ((u8 *)g_TkMenuStatusMainWindow)[0x41] = 1;
+        g_TkMenuStatusMainWindow->closeRequested = 1;
         if (t->startArg == 0) {
             TkMenuMainActiveMenu(1, 0);
         }

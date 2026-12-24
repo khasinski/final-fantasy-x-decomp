@@ -320,7 +320,7 @@ void MenuKaizou_DrawRow(Task *t, int x, int y, int i, int b)
     if (b == 0) {
         y -= t->transition / 128;
     }
-    if (i < 0 || i >= *(u16 *)&t->itemCount) {
+    if (i < 0 || i >= (u16)t->itemCount) {
         return;
     }
     TkMn2DrawShapeByKind(x, y, 0);

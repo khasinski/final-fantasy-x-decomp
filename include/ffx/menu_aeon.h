@@ -18,7 +18,7 @@ extern int g_TkMenuWeaponKindCount;
 extern ExcelTable *g_MenuWShopWeaponTable;
 
 extern Task *g_TkMenuNameEntryWindow;
-extern u8 *g_TkMenuPacketBase;
+extern GsAdPacket *g_TkMenuPacketBase;
 extern char g_TkMenuTargetSeqPosLinmLine[];
 extern char g_TkMenuTargetSeqPosRinmLine[];
 extern s16 g_TkMenuTargetIconPosA[];
@@ -105,7 +105,7 @@ extern char g_TkMenuEquipSeqPosSobiplt[];
 extern char g_TkMenuEquipSeqRectSomojiplt2[];
 extern char g_TkMenuEquipSeqPosSoabplt[];
 extern char g_TkMenuEquipSeqRectSoscrol[];
-extern CmdRec *g_TkMn2DrawCursor;
+extern GsAdPacket *g_TkMn2DrawCursor;
 extern s16 g_TkMenuEquipFrameRectA[];
 extern s16 g_TkMenuEquipListPos[];
 extern s16 g_TkMenuEquipFrameRectB[];

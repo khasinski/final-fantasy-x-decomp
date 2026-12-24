@@ -146,8 +146,9 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
         TOMesToSjis(AtelGetSaveDicName(area, MsGetSaveConfigEnglish()), buf);
         strcat(dst, buf);
     } else {
-        u8 *tbl = (u8 *)MacroDic_SaveDicSection(MsGetSaveConfigEnglish());
-        TOMesToSjis(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
+        u16 *dic = MacroDic_SaveDicSection(MsGetSaveConfigEnglish()); /* two offsets for each name */
+
+        TOMesToSjis((u8 *)dic + dic[area * 2 + 1], buf);
         strcat(dst, buf);
     }
 }
@@ -805,10 +806,9 @@ void TkMenuDrawSavePartyFaces(Task *o, int x, int y)
     if (state == 1) {
         TOMenuTransSmallFacePlyTex();
         TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-        /* Byte offsets of the seven party IDs in the slot summary. */
-        for (i = 5; i < 12; i++) {
-            if (((u8 *)rec)[i] != 0xFF) {
-                int id = ((u8 *)rec)[i];
+        for (i = 0; i < 7; i++) {
+            if (rec->party[i] != 0xFF) {
+                int id = rec->party[i];
 
                 if (id == 6 && rec->alternatePortrait != 0) {
                     id = 7;
@@ -2493,7 +2493,7 @@ loop:
                 break;
             }
         } else {
-            if (*(u16 *)0x01D5DFF4 != 0) {
+            if ((u16)body->checksum != 0) {
                 *state = 0x6B;
                 break;
             }

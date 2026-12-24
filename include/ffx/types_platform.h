@@ -232,16 +232,6 @@ typedef struct PadBuffer {
     PadFrame frames[2];
 } PadBuffer;
 
-/* 16-byte command record (type 0x70 in b3) */
-typedef struct CmdRec {
-    s16 w0;
-    u8 b2;
-    u8 b3;
-    s32 w4;
-    s32 w8;
-    s32 wC;
-} CmdRec;
-
 typedef struct Rec0E {
     s16 h0;
     u16 h2;

@@ -157,7 +157,7 @@ extern s32 g_TOMenuHelpExtArg;
 
 extern s32 g_BtlGetDataGil;
 
-extern CmdRec *g_TkMn2DrawEndMax;
+extern GsAdPacket *g_TkMn2DrawEndMax;
 
 extern u32 g_TkMn2DrawUsedMax;
 
@@ -361,7 +361,7 @@ extern s32 g_TkMenuTutoActive;
 
 void TOMenuClearControlPadBuff(void);
 
-extern CmdRec *g_TkMn2DrawCursor;
+extern GsAdPacket *g_TkMn2DrawCursor;
 
 extern Task *g_TkMenuSummonGrowWindow;
 

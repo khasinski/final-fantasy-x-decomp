@@ -493,7 +493,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         }
         if (g_BtlActionDepth > 0) {
             TOBtlSetPrevAction();
-            ((u8 *)o)[1]++;
+            o->state++;
             SndPlayClick(1);
         }
         return;
@@ -663,7 +663,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         }
         if (g_BtlActionDepth > 0) {
             TOBtlSetPrevAction();
-            ((u8 *)o)[1]++;
+            o->state++;
             SndPlayClick(1);
         }
         return;
@@ -1146,7 +1146,7 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *work)
         if (g_BtlActionDepth > 0) {
             g_TOBtlGilInputAmount = 0;
             TOBtlSetPrevAction();
-            ((u8 *)o)[1]++;
+            o->state++;
             SndPlayClick(4);
         }
         NO_RESULT;

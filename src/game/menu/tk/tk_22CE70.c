@@ -167,7 +167,7 @@ void MenuSummon_StatusWindowCtrl(Task *o)
     }
 }
 
-void MenuSummon_StatusWindowDraw(void)
+void MenuSummon_StatusWindowDraw(Task *unused)
 {
     int k = TkMenuGetCurrentSummon();
 
@@ -181,7 +181,7 @@ void MenuSummon_StatusWindowDraw(void)
     TkMn2DrawKickSyncPacket();
 }
 
-int MenuSummon_StatusWindowCanClose(void) { return 1; }
+int MenuSummon_StatusWindowCanClose(Task *unused) { return 1; }
 
 void TkMenuFlushSummonCommand(int);
 
@@ -190,11 +190,11 @@ void MenuSummon_OpenStatusWindow(void)
     Task *t = (Task *)TkMenuMainAllocWindow();
 
     g_TkMenuSummonStatusWindow = t;
-    *(void **)((u8 *)t + 0x0C) = MenuSummon_StatusWindowCtrl;
-    *(void **)((u8 *)t + 0x10) = MenuSummon_StatusWindowDraw;
-    *(void **)((u8 *)t + 0x14) = MenuSummon_StatusWindowCanClose;
-    ((u8 *)t)[0x36] = 3;
-    ((u8 *)t)[0x45] = 0;
+    t->update = MenuSummon_StatusWindowCtrl;
+    t->draw = MenuSummon_StatusWindowDraw;
+    t->canClose = MenuSummon_StatusWindowCanClose;
+    t->group = 3;
+    t->selectionStep = 0;
     g_TkMenuFaceSlideRatio = 0;
     g_TkMenuFaceSlideFromPos = TkMenuGetCurrentSummonPos();
     g_TkMenuFaceSlideToPos = TkMenuGetCurrentSummonPos();
@@ -1204,7 +1204,7 @@ void TkMn2DrawCrossSummonBattleCountPlate(int x, int y, int id)
     TkMn2DrawMesL(dx, dy, TkMenuStatusMes(0x18), 0x53);
     dx = g_TkMn2SummonCountPosB[0] + box.rect[0];
     dy = g_TkMn2SummonCountPosB[1] + box.rect[1];
-    TkMn2SetMacroParam(4, 1, (int)((u8 *)p)[0x3D]);
+    TkMn2SetMacroParam(4, 1, p->recoveryBattles);
     TkMn2DrawMesExtL(dx, dy, TkMenuStatusMes(0x19), 0);
 }
 

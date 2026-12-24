@@ -243,11 +243,9 @@ void MenuCursorStep(SaMenuValue *arg0)
             target = (To169278Ent *)(g_SaMenuData + g_SaMenuCurRecord->links[dir].off);
             if (target != 0 && g_SaMenuLists != 0) {
                 for (i = 0; i < g_SaMenuListCount; i++) {
-                    s32 idx8 = i * 8;
-                    s32 *hdr = (s32 *)(idx8 + (sptr)g_SaMenuLists);
                     register sptr base __asm__("$4") = g_SaMenuData;
-                    register s32 off __asm__("$2") = hdr[0];
-                    int n = *(s16 *)(hdr + 1);
+                    register s32 off __asm__("$2") = g_SaMenuLists[i].off;
+                    int n = g_SaMenuLists[i].cnt;
                     register To169278Ent *p __asm__("$17") = (To169278Ent *)(base + off);
                     register int j __asm__("$18");
 
@@ -283,7 +281,7 @@ void MenuCursorStep(SaMenuValue *arg0)
                                 }
                                 g_SaMenuCurRecordOffset = g_SaMenuCurList - g_SaMenuData;
                                 if (p->h1C != 0) {
-                                    s32 *tbl = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E << 3));
+                                    s32 *tbl = g_SaMenuValuePairs[p->h1E];
                                     int k;
 
                                     for (k = 0; k < p->h1C; k++, tbl += 2) {
@@ -466,19 +464,18 @@ retry_top:
                     }
                 }
             } else {
-                MsgExpandCodes(g_MsgExpandBuf, (u8 *)g_SaMenuData + *(s32 *)((argA * 4) + ((p->h16 * 4) + (sptr)g_SaMenuTexts)), argB, &flag0, 0);
+                MsgExpandCodes(g_MsgExpandBuf, (u8 *)g_SaMenuData + (&g_SaMenuTexts[p->h16])[argA], argB, &flag0, 0);
                 if (flag0 != 0) {
                     for (idx = 0; idx < g_SaMenuListCount; idx++) {
-                        s32 *hdr2 = (s32 *)((idx * 8) + (sptr)g_SaMenuLists);
 
-                        p = (To169278Ent *)(g_SaMenuData + hdr2[0]);
-                        n = *(s16 *)(hdr2 + 1);
+                        p = (To169278Ent *)(g_SaMenuData + g_SaMenuLists[idx].off);
+                        n = g_SaMenuLists[idx].cnt;
                         for (i = 0; i < n; i++, p++) {
                             if (p == g_SaMenuCurRecord) {
                                 g_SaMenuCurList = idx;
                                 g_SaMenuCurRecordOffset = idx - g_SaMenuData;
                                 if (p->h1C != 0) {
-                                    s32 *initPairs = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E * 8));
+                                    s32 *initPairs = g_SaMenuValuePairs[p->h1E];
                                     int r;
                                     for (r = 0; r < p->h1C; r++, initPairs += 2) {
                                         g_SaMenuValueSlots[initPairs[0]].w = initPairs[1];
@@ -1172,7 +1169,7 @@ void menu_list_draw(void)
             switch (ent->b00) {
             case 0:
                 if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
-                    u8 *src = (u8 *)g_SaMenuData + *(s32 *)((textIndex * 4) + ((ent->h16 * 4) + (sptr)g_SaMenuTexts));
+                    u8 *src = (u8 *)g_SaMenuData + (&g_SaMenuTexts[ent->h16])[textIndex];
                     g_MenuListTextCodeFlag = 0;
                     g_SaMenuNumFlag = 0;
                     MsgExpandCodes(g_MsgExpandBuf, src, textArg, 0, &flag);
@@ -1331,6 +1328,14 @@ typedef union {
     s32 raw[4];
 } To16B5B0Ent;
 
+/* Head of the texture file; the offsets of its entries count from the head. */
+typedef struct SaMenuTexFile {
+    /* 0x00 */ s32 w00;
+    /* 0x04 */ s32 count;
+    /* 0x08 */ s32 w08[2];
+    /* 0x10 */ To16B5B0Ent entries[1]; /* of count */
+} SaMenuTexFile;
+
 typedef union {
     struct {
         s32 psm;
@@ -1348,26 +1353,26 @@ extern To16B5B0Tex _to_g_SaMenuTextures[] __asm__("g_SaMenuTextures");
 int SaMenu_loadSbinTextures(sptr arg0)
 {
     u8 sp[0x60];
-    u8 *base = (u8 *)arg0;
-    To16B5B0Ent *ents = (To16B5B0Ent *)(base + 0x10);
+    SaMenuTexFile *file = (SaMenuTexFile *)arg0;
+    To16B5B0Ent *ents = file->entries;
     To16B5B0Ent *e;
     int vram = g_SaMenuVramBase;
     int i;
 
     sceGsSyncPath(0, 0);
     e = ents;
-    for (i = 0; i < *(s32 *)(base + 4); i++, e++) {
+    for (i = 0; i < file->count; i++, e++) {
         _to_g_SaMenuTextures[i].s.w = e->s.w;
         _to_g_SaMenuTextures[i].s.h = e->s.h;
         _to_g_SaMenuTextures[i].s.cbp = vram;
         sceGsSetDefLoadImage(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
         vram += 4;
         FlushCache(0);
-        sceGsExecLoadImage(sp, base + e->s.clutOff);
+        sceGsExecLoadImage(sp, (u8 *)file + e->s.clutOff);
         sceGsSyncPath(0, 0);
     }
     e = ents;
-    for (i = 0; i < *(s32 *)(base + 4); i++, e++) {
+    for (i = 0; i < file->count; i++, e++) {
         int psm;
         int w;
         u16 h;
@@ -1395,23 +1400,33 @@ int SaMenu_loadSbinTextures(sptr arg0)
         h = e->s.h;
         sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
         FlushCache(0);
-        sceGsExecLoadImage(sp, base + e->s.imgOff);
+        sceGsExecLoadImage(sp, (u8 *)file + e->s.imgOff);
         sceGsSyncPath(0, 0);
         vram += (s32)(w * h * e->s.bpp) / 2048;
     }
     return vram;
 }
 
+/* Head of the file at g_SaMenuData; the offsets count from the head. */
+typedef struct SaMenuHead {
+    /* 0x00 */ s32 w00;
+    /* 0x04 */ s32 listCount;
+    /* 0x08 */ s32 listsOffset;      /* SaMenuList */
+    /* 0x0C */ s32 shapeRectsOffset; /* struct ToSprRect */
+    /* 0x10 */ s32 textsOffset;      /* s32, offsets of the texts */
+    /* 0x14 */ s32 valuePairsOffset; /* s32 [2] */
+} SaMenuHead;
+
 void SetFileTables(void)
 {
-    s32 *hdr = (s32 *)g_SaMenuData;
+    SaMenuHead *hdr = (SaMenuHead *)g_SaMenuData;
 
     if (hdr != 0) {
-        g_SaMenuLists = (SaMenuList *)((u8 *)hdr + hdr[2]);
-        g_SaMenuListCount = hdr[1];
-        g_SaMenuShapeRects = (struct ToSprRect *)((u8 *)hdr + hdr[3]);
-        g_SaMenuTexts = (s32 *)((u8 *)hdr + hdr[4]);
-        g_SaMenuValuePairs = (s32 (*)[2])((u8 *)hdr + hdr[5]);
+        g_SaMenuLists = (SaMenuList *)((u8 *)hdr + hdr->listsOffset);
+        g_SaMenuListCount = hdr->listCount;
+        g_SaMenuShapeRects = (struct ToSprRect *)((u8 *)hdr + hdr->shapeRectsOffset);
+        g_SaMenuTexts = (s32 *)((u8 *)hdr + hdr->textsOffset);
+        g_SaMenuValuePairs = (s32 (*)[2])((u8 *)hdr + hdr->valuePairsOffset);
     }
 }
 
@@ -1468,7 +1483,7 @@ void FindRecordFlagged(void)
                 g_SaMenuCurList = i;
                 g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->h1C != 0) {
-                    s32 *q = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E << 3));
+                    s32 *q = g_SaMenuValuePairs[p->h1E];
                     int k;
 
                     for (k = 0; k < p->h1C; k++, q += 2) {
@@ -1505,7 +1520,7 @@ void FindRecordAt(void)
                 g_SaMenuCurList = i;
                 g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->h1C != 0) {
-                    s32 *q = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E << 3));
+                    s32 *q = g_SaMenuValuePairs[p->h1E];
                     int k;
 
                     for (k = 0; k < p->h1C; k++, q += 2) {
@@ -2017,7 +2032,7 @@ s8 KernelEventByte(int i) {
 }
 
 s32 KernelEventBit(s32 arg0) {
-    return ((s8) *(s8 *)(MsGetSaveEventFlag() + (((s32)arg0 / 8))) >> (arg0 & 7)) & 1;
+    return (((s8 *)MsGetSaveEventFlag())[arg0 / 8] >> (arg0 & 7)) & 1;
 }
 
 int AtelGetScenarioFlag_thunk(void) {

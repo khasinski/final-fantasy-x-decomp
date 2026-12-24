@@ -42,20 +42,19 @@ void TkMenuDrawScissorClear(void) { TkMenuDrawScissorRect(0, 0, 0x1FF, 0x19F); }
 
 void TkMenuDrawEndTag(void)
 {
-    TkDmaTag *p = (TkDmaTag *)g_TkMenuPacketPtr;
+    TkDmaTag *tag = (TkDmaTag *)g_TkMenuPacketPtr;
 
-    p->control = 0x70;
-    p->qwc = 0;
-    p->address = 0;
-    p->vifNop = 0;
-    p->vifDirect = 0;
+    tag->control = 0x70;
+    tag->qwc = 0;
+    tag->address = 0;
+    tag->vifNop = 0;
+    tag->vifDirect = 0;
 }
 
 void TkMenuDrawEnv(void)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
-    GsAdPacket *q = (GsAdPacket *)(p + 0x10);
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    GsAdPacket *q = packet + 1;
 
     q[0].data = 0x1000000000008004UL;
     q[0].reg = 0xE;
@@ -68,8 +67,8 @@ void TkMenuDrawEnv(void)
     q[4].data = 0;
     q[4].reg = 0x49;
     q += 5;
-    tkFinishPacket(tag, (u8 *)q);
-    g_TkMenuPacketPtr = (u8 *)q;
+    tkFinishPacket(packet, q);
+    g_TkMenuPacketPtr = q;
 }
 
 void TkMenuDrawSp3StretchD(TkSpr *a, int b, int c, int d);
@@ -120,8 +119,7 @@ void TkMenuDrawFrameBox(int id, int x, int y, int w, int h)
 
 void TkMenuDrawScissorRect(int x, int y, int w, int h)
 {
-    u8 *p;
-    TkDmaTag *tag;
+    GsAdPacket *packet;
     GsAdPacket *q;
     int dx, dy;
     int x0, x1, y0, y1;
@@ -152,9 +150,8 @@ void TkMenuDrawScissorRect(int x, int y, int w, int h)
     } else {
         y1 = 0;
     }
-    p = g_TkMenuPacketPtr;
-    tag = (TkDmaTag *)p;
-    q = (GsAdPacket *)(p + 0x10);
+    packet = g_TkMenuPacketPtr;
+    q = packet + 1;
     q[0].data = 0x2000000000008001UL;
     q[0].reg = 0xEE;
     q[1].data = ((u64)x0) | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
@@ -162,15 +159,14 @@ void TkMenuDrawScissorRect(int x, int y, int w, int h)
     q[2].data = 0x3000C;
     q[2].reg = 0x47;
     q += 3;
-    tkFinishPacket(tag, (u8 *)q);
-    g_TkMenuPacketPtr = (u8 *)q;
+    tkFinishPacket(packet, q);
+    g_TkMenuPacketPtr = q;
 }
 
 void TkMenuDrawRect(int x, int y, int w, int h, u32 c0, u32 c1)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
-    GsAdPacket *q = (GsAdPacket *)(p + 0x10);
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    GsAdPacket *q = packet + 1;
     int x0 = (x + 0x700) << 4;
     int y0 = (y + 0x730) << 4;
     int x1 = (x + w + 0x700) << 4;
@@ -189,39 +185,36 @@ void TkMenuDrawRect(int x, int y, int w, int h, u32 c0, u32 c1)
     q[5].data = x1 | ((u64)y1 << 16);
     q[5].reg = 0;
     q += 6;
-    tkFinishPacket(tag, (u8 *)q);
-    g_TkMenuPacketPtr = (u8 *)q;
+    tkFinishPacket(packet, q);
+    g_TkMenuPacketPtr = q;
 }
 
 void TkMenuDrawBarCaps(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpBarCapsDefault(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpBarCapsDefault(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawCursor2(int a, int b) {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
     int y = b - 3;
     int x = a - 0x16;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpCursorFlip(p + 0x10, x, y, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpCursorFlip(packet + 1, x, y, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawBarCaps2(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpBarCapsDefault(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpBarCapsDefault(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void func_00245CF8(void) {
@@ -229,92 +222,83 @@ void func_00245CF8(void) {
 
 void TkMenuDrawEndCapBarRSprite20(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarR((GsAdPacket *)(tag + 1), a, b, 0x20, c, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarR(packet + 1, a, b, 0x20, c, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarRSprite24(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarR((GsAdPacket *)(tag + 1), a, b, 0x24, c, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarR(packet + 1, a, b, 0x24, c, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarRSprite26(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarR((GsAdPacket *)(tag + 1), a, b, 0x26, c, 0x1);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarR(packet + 1, a, b, 0x26, c, 0x1);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarRSprite22(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarR((GsAdPacket *)(tag + 1), a, b, 0x22, c, 0x1);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarR(packet + 1, a, b, 0x22, c, 0x1);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarLSprite20(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarL((GsAdPacket *)(tag + 1), a, b, 0x20, c, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarL(packet + 1, a, b, 0x20, c, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarLSprite24(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarL((GsAdPacket *)(tag + 1), a, b, 0x24, c, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarL(packet + 1, a, b, 0x24, c, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarLSprite26(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarL((GsAdPacket *)(tag + 1), a, b, 0x26, c, 0x1);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarL(packet + 1, a, b, 0x26, c, 0x1);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEndCapBarLSprite22(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawEndCapBarL((GsAdPacket *)(tag + 1), a, b, 0x22, c, 0x1);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawEndCapBarL(packet + 1, a, b, 0x22, c, 0x1);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3ThreeSegmentBar(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TkMenuDrawThreeSegmentBar((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TkMenuDrawThreeSegmentBar(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawBarCaps_thunk(int a0, int a1, int a2) { TkMenuDrawBarCaps(a0, a1, a2); }
@@ -330,210 +314,186 @@ void TkMenuDrawSp3R0(int a0, int a1, int a2) { TkMenuDrawSp3R(a0, a1, 0); }
 
 void TkMenuDrawEasyMes1612(u8 *a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMesFontL(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMesFontL(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEasyMes1612WithMacro(u8 *a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMesFontLKey(p + 0x10, b, a, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMesFontLKey(packet + 1, b, a, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawBaseMesClutNonEmpty(char *s, int x, int y, int a)
 {
-    TkDmaTag *c = (TkDmaTag *)g_TkMenuPacketPtr;
-    u8 *end;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
     if (strlen(s) != 0) {
-        g_TkMenuPacketPtr = (u8 *)(c + 1);
-        end = TOAddPktBaseMesFont(c + 1, s, x, y, a);
-        g_TkMenuPacketPtr = (u8 *)end;
-        tkFinishPacket(c, end);
+        g_TkMenuPacketPtr = packet + 1;
+        g_TkMenuPacketPtr = TOAddPktBaseMesFont(packet + 1, s, x, y, a);
+        tkFinishPacket(packet, g_TkMenuPacketPtr);
     }
 }
 
 void TkMenuDrawEasyMes1612ClutRight(u8 *s, int y, int a, int b)
 {
-    TkDmaTag *c = (TkDmaTag *)g_TkMenuPacketPtr;
-    u8 *end;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = (u8 *)(c + 1);
-    end = TOAddPktMesFontLStyle(g_TkMenuPacketPtr, s, y - TkMenuDraw1612Width(s), a, b);
-    g_TkMenuPacketPtr = (u8 *)end;
-    tkFinishPacket(c, end);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMesFontLStyle(g_TkMenuPacketPtr, s, y - TkMenuDraw1612Width(s), a, b);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEasyMes1612ClutAlpha(u8 *a, int b, int c, int d, int e)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMesFontLStyleAlpha(p + 0x10, a, b, c, d, e);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMesFontLStyleAlpha(packet + 1, a, b, c, d, e);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawChar1612(u8 *a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMesFontLChar(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMesFontLChar(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawValueFontS(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpValueFontS(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpValueFontS(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawValueFontSRight(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpValueFontSRight(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpValueFontSRight(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawValueFontLRight(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpValueFontLRight(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpValueFontLRight(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEasyMes1208(u8 *a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAdpStrFontS(p + 0x10, a, b, c, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpStrFontS(packet + 1, a, b, c, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawMes1208Clut(u8 *a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAdpStrFontS(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpStrFontS(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawEasyMes1208Right(u8 *a, int b, int c)
 {
-    u8 *p;
-    TkDmaTag *tag;
+    GsAdPacket *packet;
     u16 w = TkMenuDraw1208Width(a);
 
-    p = g_TkMenuPacketPtr;
-    tag = (TkDmaTag *)p;
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAdpStrFontS(p + 0x10, a, b - w, c, 0);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    packet = g_TkMenuPacketPtr;
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpStrFontS(packet + 1, a, b - w, c, 0);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawItemNameIcon(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMenuItemNameIcon(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMenuItemNameIcon(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawWeaponNameIcon(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMenuWeaponNameIcon(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMenuWeaponNameIcon(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawAbilityNameIcon(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMenuAbilityNameIcon(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMenuAbilityNameIcon(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawChrNameIcon(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktChrNameIcon(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktChrNameIcon(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawKeyItemNameIcon(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMenuKeyItemNameIcon(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMenuKeyItemNameIcon(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawActionNameIcon(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAddPktMenuActionNameIcon(p + 0x10, a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktMenuActionNameIcon(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawThreePartBarH14(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpThreePartBarH14(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpThreePartBarH14(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 int TkMenuDrawWindowFrameSetScissor(int x, int y, int w, int h)
 {
-    TkDmaTag *c = (TkDmaTag *)g_TkMenuPacketPtr;
-    u8 *end;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = (u8 *)(c + 1);
-    end = TOAdpWindowFrameSheet3E00(c + 1, x, y, x + w - 1, y + h - 1);
-    g_TkMenuPacketPtr = (u8 *)end;
-    tkFinishPacket(c, end);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpWindowFrameSheet3E00(packet + 1, x, y, x + w - 1, y + h - 1);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
     if (w >= 0x29) {
         if (h >= 9) {
             TkMenuDrawScissorRect(x + 0x14, y + 4, w - 0x28, h - 8);
@@ -546,53 +506,46 @@ int TkMenuDrawWindowFrameSetScissor(int x, int y, int w, int h)
 
 void TkMenuDrawWindowFrame(int x, int y, int w, int h)
 {
-    TkDmaTag *c = (TkDmaTag *)g_TkMenuPacketPtr;
-    u8 *end;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = (u8 *)(c + 1);
-    end = TOAdpWindowFrameSheet3E00(c + 1, x, y, x + w - 1, y + h - 1);
-    g_TkMenuPacketPtr = (u8 *)end;
-    tkFinishPacket(c, end);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpWindowFrameSheet3E00(packet + 1, x, y, x + w - 1, y + h - 1);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawThreePartBarH18(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpThreePartBarH18(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpThreePartBarH18(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawBlackBarFullWidth(int a) {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpBlackBarXYWDefault(p + 0x10, 0, a, 0x200);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpBlackBarXYWDefault(packet + 1, 0, a, 0x200);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawBlackBar(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAdpBlackBarXYWDefault(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpBlackBarXYWDefault(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 int TkMenuDrawWindow1612(int x, int y, int w, int h)
 {
-    TkDmaTag *c = (TkDmaTag *)g_TkMenuPacketPtr;
-    u8 *end;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = (u8 *)(c + 1);
-    end = TOAdpWindow1612Frame(c + 1, x, y, w, h);
-    g_TkMenuPacketPtr = (u8 *)end;
-    tkFinishPacket(c, end);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpWindow1612Frame(packet + 1, x, y, w, h);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
     if (w >= 0x25) {
         if (h >= 0xB) {
             TkMenuDrawScissorRect(x + 0x12, y + 5, w - 0x24, h - 0xA);
@@ -604,12 +557,11 @@ int TkMenuDrawWindow1612(int x, int y, int w, int h)
 }
 
 void TkMenuDrawCurvedBox(int a, struct TkBoxParam *b) {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = MenuDraw_CurvedBox(p + 0x10, a, b);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_CurvedBox(packet + 1, a, b);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawScissorWipeY(MenuClipBounds *o, int mode, int v)
@@ -666,98 +618,87 @@ void TkMenuDrawScissorWipeYTrimTop10(MenuClipBounds *o, int mode, int v) {
 }
 
 void TkMenuDrawIconSpriteTriple(int a, int b) {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = TOAdpIconSpriteTriple(p + 0x10, a, b);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpIconSpriteTriple(packet + 1, a, b);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawIconSprite(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAdpIconSprite(p + 0x10, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAdpIconSprite(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP((GsAdPacket *)(tag + 1), a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3A(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpritePA((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpritePA(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3AHalf(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP8A((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP8A(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3Half(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP8((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP8(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3StretchD(TkSpr *a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_Bar((GsAdPacket *)(tag + 1), d, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_Bar(packet + 1, d, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3StretchR(TkSpr *a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_BarV((GsAdPacket *)(tag + 1), d, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_BarV(packet + 1, d, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3StretchRD(TkSpr *a, int b, int c, int d, int e)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_Bar2((GsAdPacket *)(tag + 1), d, e, a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_Bar2(packet + 1, d, e, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
-static inline u8 *_tk_PutTex0(u8 *p, u64 tex, u32 col)
+static inline GsAdPacket *_tk_PutTex0(GsAdPacket *cur, u64 tex, u32 col)
 {
-    GsAdPacket *cur = (GsAdPacket *)p;
-
     cur[0].data = 0x1000000000000001UL;
     cur[0].reg = 0xE;
     cur[1].data = 1;
@@ -768,18 +709,18 @@ static inline u8 *_tk_PutTex0(u8 *p, u64 tex, u32 col)
     cur[1].data = tex;
     cur[1].reg = col;
     cur += 2;
-    return (u8 *)cur;
+    return cur;
 }
 
 void TkMenuDrawSp3Tex0(u64 tex, u32 col)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    TkDmaTag *tag = (TkDmaTag *)packet;
     u32 n;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = _tk_PutTex0(0x10 + p, tex, col);
-    n = (u32)(g_TkMenuPacketPtr - p);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = _tk_PutTex0(packet + 1, tex, col);
+    n = (u8 *)g_TkMenuPacketPtr - (u8 *)packet;
     n = (n + 15) >> 4;
     tag->control = 0x10;
     tag->mark = 0;
@@ -791,73 +732,67 @@ void TkMenuDrawSp3Tex0(u64 tex, u32 col)
 
 void TkMenuDrawSp3R(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_Sprite((GsAdPacket *)(tag + 1), a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_Sprite(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3RA(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteA((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteA(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3UR(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteV((GsAdPacket *)(tag + 1), a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteV(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3AUR(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteVA((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteVA(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3URHalf(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteV8((GsAdPacket *)(tag + 1), a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteV8(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3AURHalf(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteV8A((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteV8A(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3WithBorder(int x, int y, int z)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    TkDmaTag *tag = (TkDmaTag *)packet;
     u32 n;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP1((GsAdPacket *)(tag + 1), x, y, z);
-    n = g_TkMenuPacketPtr - (u8 *)tag;
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP1(packet + 1, x, y, z);
+    n = (u8 *)g_TkMenuPacketPtr - (u8 *)packet;
     n += 15; /* round up to quadwords, the tag itself does not count */
     n = n / 16 - 1;
     tag->control = 0x10;
@@ -874,13 +809,13 @@ void TkMenuDrawSp3WithBorder(int x, int y, int z)
 
 void TkMenuDrawSp3AWithBorder(int x, int y, int z, int w)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    TkDmaTag *tag = (TkDmaTag *)packet;
     u32 n;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP1A((GsAdPacket *)(tag + 1), x, y, z, w);
-    n = g_TkMenuPacketPtr - (u8 *)tag;
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP1A(packet + 1, x, y, z, w);
+    n = (u8 *)g_TkMenuPacketPtr - (u8 *)packet;
     n += 15; /* round up to quadwords, the tag itself does not count */
     n = n / 16 - 1;
     tag->control = 0x10;
@@ -897,22 +832,20 @@ void TkMenuDrawSp3AWithBorder(int x, int y, int z, int w)
 
 void TkMenuDrawSp3P2(int a, int b, int c)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP2((GsAdPacket *)(tag + 1), a, b, c);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP2(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3P2A(int a, int b, int c, int d)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP2A((GsAdPacket *)(tag + 1), a, b, c, d);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP2A(packet + 1, a, b, c, d);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 TkSpr *TkMenuGetTableEntry(u32 i, TkSpriteTable *tbl)
@@ -1470,9 +1403,8 @@ GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w
 
 void TkMenuDrawTriangle(int x0, int y0, int x1, int y1, int x2, int y2)
 {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
-    GsAdPacket *q = (GsAdPacket *)(p + 0x10);
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    GsAdPacket *q = packet + 1;
 
 
     q[0].data = 0x8400000000008001UL;
@@ -1486,8 +1418,8 @@ void TkMenuDrawTriangle(int x0, int y0, int x1, int y1, int x2, int y2)
     q[4].data = (x2 << 4) | ((u64)(y2 << 4) << 16);
     q[4].reg = 0;
     q += 5;
-    tkFinishPacket(tag, (u8 *)q);
-    g_TkMenuPacketPtr = (u8 *)q;
+    tkFinishPacket(packet, q);
+    g_TkMenuPacketPtr = q;
 }
 
 void TkMenuDrawScrollListRows(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 (*arg6)(s32, s32, s32)) {
@@ -1522,7 +1454,7 @@ void TkMenuDrawScrollListRows(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     }
 }
 
-void TkMenuSendDmaVif1(u8 *buf) /* the argument is not used, the global is read again */
+void TkMenuSendDmaVif1(void *buf) /* the argument is not used, the global is read again */
 {
     DmaChannel *h = sceDmaGetChan(1);
 

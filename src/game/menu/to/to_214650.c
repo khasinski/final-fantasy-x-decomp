@@ -303,7 +303,7 @@ int TOBtlSetNextAction(int id, int cmd_arg)
         }
     }
     if (MsGetSaveConfigCursorSave() == 1
-        && ((s8 *)g_TOBtlCursorMemorySetFlags)[g_TOBtlActiveChrIdx] == 1
+        && (s8)g_TOBtlCursorMemorySetFlags[g_TOBtlActiveChrIdx] == 1
         && (u16)(g_TOBtlMenuWindowStack[1].commandId + 2) >= 2) {
         BattleMenuWindow *window = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
 

@@ -510,7 +510,7 @@ void MenuEquip_WeaponWindowInit(Task *o);
 int MenuEquip_WeaponSelectionCheck(Task *window, int index, int action);
 void TkMenuEquipInitScene(void);
 void MenuEquip_RemoveNop(void);
-int MenuSummon_StatusWindowCanClose(void);
+int MenuSummon_StatusWindowCanClose(struct Task *unused);
 void MenuSummon_DrawGrowCursor(Task *o, int a1, int a2);
 int MenuSummon_GrowWindowCanClose(Task *window);
 BattleUpgrade *MenuSummon_GrowEntry(int a0);

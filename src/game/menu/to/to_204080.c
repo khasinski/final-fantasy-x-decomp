@@ -1162,22 +1162,23 @@ int MacroDic_Load(void)
 {
     int i;
 
-    g_TOMacroDicFile = (void *)TODVDFileReadAuto(0x12, 4);
+    g_TOMacroDicFile = (MacroDic *)TODVDFileReadAuto(0x12, 4);
     g_TOMacroDic[0] = g_TOMacroDicFile;
     for (i = 0; i < 16; i++) {
-        if (((s32 *)g_TOMacroDicFile)[i] > 0) {
-            g_TOMacroDic[0]->sections[i] = DISC_ADDR(g_TOMacroDicFile) + ((s32 *)g_TOMacroDicFile)[i];
+        if (g_TOMacroDicFile->sections[i] > 0) {
+            g_TOMacroDic[0]->sections[i] = DISC_ADDR(g_TOMacroDicFile) + g_TOMacroDicFile->sections[i];
         } else {
             g_TOMacroDic[0]->sections[i] = 0;
         }
     }
     if (TOGetFFXLangSwapFlag() == 1) {
-        s32 *p = (s32 *)TODVDFileReadAuto(4, 4);
+        MacroDic *p = (MacroDic *)TODVDFileReadAuto(4, 4);
+
         g_TOMacroDicFile = p;
-        g_TOMacroDic[1] = (void *)p;
+        g_TOMacroDic[1] = p;
         for (i = 0; i < 16; i++) {
-            if (((s32 *)g_TOMacroDicFile)[i] > 0) {
-                ((s32 *)g_TOMacroDic[1])[i] = DISC_ADDR(g_TOMacroDicFile) + ((s32 *)g_TOMacroDicFile)[i];
+            if (g_TOMacroDicFile->sections[i] > 0) {
+                ((s32 *)g_TOMacroDic[1])[i] = DISC_ADDR(g_TOMacroDicFile) + g_TOMacroDicFile->sections[i];
             } else {
                 ((s32 *)g_TOMacroDic[1])[i] = 0;
             }
@@ -1278,7 +1279,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
             }
         } else {
             tbl = g_TOChangeMacroTablePtr;
-            off = *(u16 *)(tbl + (s[1] - 0x50) * 4 + g_TOMsgWindows[id]->macroColumn * 2);
+            off = ((u16 (*)[2])tbl)[s[1] - 0x50][g_TOMsgWindows[id]->macroColumn];
             ret = tbl + off;
         }
         break;
@@ -1306,7 +1307,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     case 0x21:
     case 0x22:
         tbl = DISC_PTR(u8, (g_TOMacroDic[MsGetSaveConfigEnglish()]->sections - 19)[s[0]]);
-        off = *(u16 *)(tbl + idx * 4 + g_TOMsgWindows[id]->macroColumn * 2);
+        off = ((u16 (*)[2])tbl)[idx][g_TOMsgWindows[id]->macroColumn];
         ret = tbl + off;
         break;
     case 0x23:

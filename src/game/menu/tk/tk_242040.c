@@ -1370,15 +1370,15 @@ void TkMenuPause(int flag)
     int step;
     int mask = 0x800;
     EvGameState *prev;
-    u8 *work;
+    EvGameState *work;
 
     prev = AtelChangeCurrentCtrl(0);
-    work = (u8 *)AtelGetCurCtrlWork();
+    work = AtelGetCurCtrlWork();
     EE_PROTO(int (*)(s32, s32, s32, s32), TkMn2SetFontShade)(0x80, 0x80, 0x80, 0x80);
     if (flag != 0) {
         mask = 0xFFFF;
     }
-    if ((*(u32 *)(work + 0x210) >> 4) & 1) {
+    if (work->f210.b.b4) {
         SgDBuffDc *db = Sg_GetDBuffDC(&dc);
         int alpha = 0x80;
         int waitRel = 1;

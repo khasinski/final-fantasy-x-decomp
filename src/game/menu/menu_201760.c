@@ -187,7 +187,7 @@ void TOClearEntry(int i)
     }
 }
 
-CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
+void *TOAddPktWindowEntryBar(int i, void *list)
 {
     if (g_TOWindowEntries[i].h0 == 0) return list;
     {
