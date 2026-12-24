@@ -95,7 +95,7 @@ void SqsStraightStreamingStart(void);
 void SqsStraightStreamingVolumeDirect(int a);
 void SqsStraightStreamingVolumeTranslate(int a, int b);
 void SqsBattleStreamingStart(int a, int b, int c);
-void SqsShoutStreamingStart(int a);
+void SqsShoutStreamingStart(int a, int unusedB, int unusedC);
 int SqsShoutStreamingPlayState(int a);
 int SqsSetProjectBase(const char *a);
 int *SqsGetIopBuildDate(void);

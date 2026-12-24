@@ -650,7 +650,7 @@ float Math_CrossHeightGap(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
         } else {
             s = (dz2 * t + z2) / dz1;
         }
-        ret = (p3->y - p2->y) * t + p2->y; /* DEBT(ORDER): the first height is staged in ret */
+        ret = (p3->y - p2->y) * t + p2->y;
         ret = fabsf(ret - ((p1->y - p0->y) * s + p0->y));
     } else {
         ret = -1.0f;
