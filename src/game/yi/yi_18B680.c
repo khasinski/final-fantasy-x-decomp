@@ -464,7 +464,7 @@ void yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
         VU0_LQC2(12, 0, cp);
     }
     {
-        register int cnt __asm__("$2") = n / 4;
+        register int cnt __asm__("$2") = n / 4; /* DEBT(REG): 15 without the pin */
         int limit;
         src = (u32 *)src_p;
         dst = (u32 *)dst_p;

@@ -152,8 +152,8 @@ void yiScreff_draw(YiRenderWork *s)
     R2Qw *p;
     uptr sv; /* DEBT(FAKE): copy of s, only there to build z */
     u32 z; /* DEBT(FAKE): zero for packet 2's tag w0; see the assignment below */
-    register u32 k1 __asm__("$5");
-    register u32 k2 __asm__("$6");
+    register u32 k1 __asm__("$5"); /* DEBT(REG): k1 and k2, the constants of packet 2's tag; 5 without the two pins */
+    register u32 k2 __asm__("$6"); /* DEBT(REG): see k1 */
     int n;
     int i;
     int j;

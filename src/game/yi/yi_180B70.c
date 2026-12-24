@@ -99,39 +99,38 @@ typedef union {
 
 
 
+/* the two-bit fields of an UNPACK command: vl at bit 0, vn at bit 2 */
+static inline u64 yi_vif_field(u64 v, int pos)
+{
+    return (v >> pos) & 3;
+}
+
 s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
 {
+    u64 vl = yi_vif_field(code->s.cmd, 0);
+    u64 vn = yi_vif_field(code->s.cmd, 2);
+    u64 flag = code->s.imm >> 15;
+    u32 addr = code->s.imm & 0x3FF;
     u32 *p = packet;
-    u8 cmd = code->s.cmd;
-    u32 vl = cmd & 3;
-    u64 vn_tmp = cmd;
-    u64 vn;
-    u32 imm = code->s.imm;
-    u32 addr;
-    u32 word;
+    u32 data;
+    int bits;
     int i;
     int j;
-    int rem;
 
-    vn_tmp >>= 2;
-    addr = imm & 0x3FF;
-    __asm__("" : "+r"(imm), "+r"(vn_tmp));
-    vn = vn_tmp & 3;
-    if ((imm >> 15) == 1) {
+    if (flag == 1) {
         addr += ctx->tops;
     }
-
     switch (vl) {
     case 0:
         switch (vn) {
         case 0:
             for (i = 0; i < code->s.num; i++) {
                 u32 *dst = ctx->vu[addr].w;
-                word = *p++;
-                dst[0] = word;
-                dst[1] = word;
-                dst[2] = word;
-                dst[3] = word;
+                data = *p++;
+                dst[0] = data;
+                dst[1] = data;
+                dst[2] = data;
+                dst[3] = data;
                 addr++;
                 if (addr >= 0x400) {
                     BREAK();
@@ -143,8 +142,8 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         case 3:
             for (i = 0; i < code->s.num; i++) {
                 for (j = 0; j <= vn; j++) {
-                    word = *p++;
-                    ctx->vu[addr].w[j] = word;
+                    data = *p++;
+                    ctx->vu[addr].w[j] = data;
                 }
                 addr++;
                 if (addr >= 0x400) {
@@ -155,22 +154,22 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         }
         break;
     case 1:
-        rem = 0;
+        bits = 0;
         switch (vn) {
         case 0:
             for (i = 0; i < code->s.num; i++) {
                 u32 *dst = ctx->vu[addr].w;
-                if (rem == 0) {
-                    word = *p++;
-                    rem = 16;
+                if (bits == 0) {
+                    data = *p++;
+                    bits = 16;
                 } else {
-                    word >>= 16;
-                    rem -= 16;
+                    data >>= 16;
+                    bits -= 16;
                 }
-                dst[0] = word & 0xFFFF;
-                dst[1] = word & 0xFFFF;
-                dst[2] = word & 0xFFFF;
-                dst[3] = word & 0xFFFF;
+                dst[0] = data & 0xFFFF;
+                dst[1] = data & 0xFFFF;
+                dst[2] = data & 0xFFFF;
+                dst[3] = data & 0xFFFF;
                 addr++;
                 if (addr >= 0x400) {
                     BREAK();
@@ -182,14 +181,14 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         case 3:
             for (i = 0; i < code->s.num; i++) {
                 for (j = 0; j <= vn; j++) {
-                    if (rem == 0) {
-                        word = *p++;
-                        rem = 16;
+                    if (bits == 0) {
+                        data = *p++;
+                        bits = 16;
                     } else {
-                        word >>= 16;
-                        rem -= 16;
+                        data >>= 16;
+                        bits -= 16;
                     }
-                    ctx->vu[addr].w[j] = word & 0xFFFF;
+                    ctx->vu[addr].w[j] = data & 0xFFFF;
                 }
                 addr++;
                 if (addr >= 0x400) {
@@ -200,22 +199,22 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         }
         break;
     case 2:
-        rem = 0;
+        bits = 0;
         switch (vn) {
         case 0:
             for (i = 0; i < code->s.num; i++) {
                 u32 *dst = ctx->vu[addr].w;
-                if (rem == 0) {
-                    word = *p++;
-                    rem = 24;
+                if (bits == 0) {
+                    data = *p++;
+                    bits = 24;
                 } else {
-                    word >>= 8;
-                    rem -= 8;
+                    data >>= 8;
+                    bits -= 8;
                 }
-                dst[0] = word & 0xFF;
-                dst[1] = word & 0xFF;
-                dst[2] = word & 0xFF;
-                dst[3] = word & 0xFF;
+                dst[0] = data & 0xFF;
+                dst[1] = data & 0xFF;
+                dst[2] = data & 0xFF;
+                dst[3] = data & 0xFF;
                 addr++;
                 if (addr >= 0x400) {
                     BREAK();
@@ -227,14 +226,14 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         case 3:
             for (i = 0; i < code->s.num; i++) {
                 for (j = 0; j <= vn; j++) {
-                    if (rem == 0) {
-                        word = *p++;
-                        rem = 24;
+                    if (bits == 0) {
+                        data = *p++;
+                        bits = 24;
                     } else {
-                        word >>= 8;
-                        rem -= 8;
+                        data >>= 8;
+                        bits -= 8;
                     }
-                    ctx->vu[addr].w[j] = word & 0xFF;
+                    ctx->vu[addr].w[j] = data & 0xFF;
                 }
                 addr++;
                 if (addr >= 0x400) {
@@ -245,20 +244,20 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         }
         break;
     case 3:
-        rem = 0;
+        bits = 0;
         for (i = 0; i < code->s.num; i++) {
             u32 *dst = ctx->vu[addr].w;
-            if (rem == 0) {
-                word = *p++;
-                rem = 16;
+            if (bits == 0) {
+                data = *p++;
+                bits = 16;
             } else {
-                word >>= 16;
-                rem -= 16;
+                data >>= 16;
+                bits -= 16;
             }
-            dst[0] = (word & 0x1F) << 3;
-            dst[1] = (word >> 2) & 0xF8;
-            dst[2] = (word >> 7) & 0xF8;
-            dst[3] = (word >> 8) & 0x80;
+            dst[0] = (data & 0x1F) << 3;
+            dst[1] = ((data >> 5) & 0x1F) << 3;
+            dst[2] = ((data >> 10) & 0x1F) << 3;
+            dst[3] = ((data >> 15) & 1) << 7;
             addr++;
             if (addr >= 0x400) {
                 BREAK();
@@ -266,7 +265,6 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
         }
         break;
     }
-
     return p - packet;
 }
 
@@ -1221,7 +1219,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                     u32 x = vu[3].w[0];
                     u32 y = vu[3].w[1];
 
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): keeps the first store out of the code shared with the else part; 4 without */
                     sub.w10 = x;
                     sub.w14 = y;
                 } else {
