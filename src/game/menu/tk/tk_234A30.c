@@ -6,6 +6,7 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/op_pad.h"
 
 void MenuConfig_LoadLayout(void)
 {
@@ -350,14 +351,14 @@ void TkMenuCtrlConfig(Task *task)
             *step = 3;
             break;
         case 3:
-            if (rep & 0x1000) {
+            if (rep & OP_PAD_UP) {
                 SndSepPlaySimple(0x80000001);
                 MenuConfig_CursorPrev();
-            } else if (rep & 0x4000) {
+            } else if (rep & OP_PAD_DOWN) {
                 SndSepPlaySimple(0x80000001);
                 MenuConfig_CursorNext();
             } else {
-                if (trg & 0x8000) {
+                if (trg & OP_PAD_LEFT) {
                     MenuConfigItem *item;
                     SndSepPlaySimple(0x80000001);
                     item = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
@@ -366,7 +367,7 @@ void TkMenuCtrlConfig(Task *task)
                     }
                     item->apply(item);
                 }
-                if (trg & 0x2000) {
+                if (trg & OP_PAD_RIGHT) {
                     MenuConfigItem *item;
                     SndSepPlaySimple(0x80000001);
                     item = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
@@ -375,7 +376,7 @@ void TkMenuCtrlConfig(Task *task)
                     }
                     item->apply(item);
                 }
-                if (trg & 0x40) {
+                if (trg & OP_PAD_CROSS) {
                     *step = 4;
                 }
             }
