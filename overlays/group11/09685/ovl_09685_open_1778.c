@@ -29,7 +29,7 @@ extern char g_msg_s1_winclose_close[];
 extern char g_msg_s1_window_close[];
 
 extern void mtx_make_scale_uniform(float *, float);
-extern int effect_debug_log(const char *, int);
+extern int effect_debug_log(const char *, ...);
 /* Empty in the retail game; it stands behind effect_debug_draw_axis_cross and takes a matrix and a length. */
 extern void effect_debug_draw_matrix_axes(void *, float);
 

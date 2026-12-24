@@ -3,8 +3,8 @@
 extern int g_effect_id;
 extern u8 g_particle_mgr[];
 extern ParticleScene9649 *g_scene_work;
-extern int g_ppp_packet_ptr;
-extern int particle_mgr_update(void *, int);
+extern void *g_ppp_packet_ptr;
+extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
 void hellfire_particle_task(P8Task *task)
 {

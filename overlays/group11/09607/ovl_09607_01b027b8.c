@@ -5,7 +5,7 @@ extern ParticleScene9607 *g_scene_work;
 
 void hellfire_bezier_beams_task(P8Task *task);
 void hellfire_bezier_beam_init(BeamPath *a0, float *a1, float *a2, float a3);
-void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
+void effect_target_get_bone_pos(int a0, int a1, void *a2, float *a3);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void effect_screen_blur_start(BlurTrack *a0, int a1);

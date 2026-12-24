@@ -3,11 +3,11 @@
 extern float g_swim_float_move_y;
 extern Slot80 g_floatmove_parts[];
 extern int g_effect_frame;
-extern int g_yuna_chr;
+extern struct Chr *g_yuna_chr;
 extern char g_msg_s2_floatmove_init[];
 
 
-extern void chr_get_elem_mtx_normalized(int, int, void *);
+extern void chr_get_elem_mtx_normalized(void *, int, void *);
 extern void mtx_make_scale_uniform(void *, float);
 extern void mtx_look_dir(void *, void *);
 extern int effect_debug_log(char *, ...);
@@ -31,31 +31,31 @@ int macalania_spring3_floatmove_init(Slot80 *p)
 
 int macalania_spring3_floatmove_update(Slot80 *p)
 {
-    float m0[4][4];
-    float m1[4][4];
-    float m2[4][4];
-    float v0[4];
-    float v1[4];
+    float world_mtx[4][4];
+    float bone_mtx[4][4];
+    float scale_mtx[4][4];
+    float dir[4];
+    float world_pos[4];
 
     if (p - g_floatmove_parts == 0) {
-        chr_get_elem_mtx_normalized(g_yuna_chr, 0x64, m1);
-        sceVu0CopyVector(v0, m1[1]);
-        sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
+        chr_get_elem_mtx_normalized(g_yuna_chr, 0x64, bone_mtx);
+        sceVu0CopyVector(dir, bone_mtx[1]);
+        sceVu0ScaleVectorXYZ(dir, dir, -1.0f);
     } else {
-        chr_get_elem_mtx_normalized(g_yuna_chr, 7, m1);
-        sceVu0CopyVector(v0, m1[0]);
-        sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
+        chr_get_elem_mtx_normalized(g_yuna_chr, 7, bone_mtx);
+        sceVu0CopyVector(dir, bone_mtx[0]);
+        sceVu0ScaleVectorXYZ(dir, dir, -1.0f);
     }
-    v0[1] = 0.0f;
-    mtx_look_dir(m0, v0);
-    sceVu0CopyVector(m0[3], m1[3]);
-    m0[3][1] = g_swim_float_move_y;
-    sceVu0ApplyMatrix(v1, m0, &p->pose.position.x);
-    sceVu0CopyVector(m0[3], v1);
-    func_01B04860(m0, 20.0f);
-    mtx_make_scale_uniform(m2, p->pose.scale[0]);
-    sceVu0MulMatrix(m0, m0, m2);
-    sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
+    dir[1] = 0.0f;
+    mtx_look_dir(world_mtx, dir);
+    sceVu0CopyVector(world_mtx[3], bone_mtx[3]);
+    world_mtx[3][1] = g_swim_float_move_y;
+    sceVu0ApplyMatrix(world_pos, world_mtx, &p->pose.position.x);
+    sceVu0CopyVector(world_mtx[3], world_pos);
+    func_01B04860(world_mtx, 20.0f);
+    mtx_make_scale_uniform(scale_mtx, p->pose.scale[0]);
+    sceVu0MulMatrix(world_mtx, world_mtx, scale_mtx);
+    sceVu0CopyMatrix(&g_pppWorldMatrix, world_mtx);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     return RunLoopingPart(p, 10);

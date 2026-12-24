@@ -3,10 +3,10 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern u8 g_reaper_anchor_mtx;
-extern int g_caster_chr;
+extern struct Chr *g_caster_chr;
 extern u8 g_reaper_org_mtx;
 
-extern void reaper_compute_anchor_mtx(void *, int);
+extern void reaper_compute_anchor_mtx(void *, struct Chr *);
 extern void effect_sys_motion_seq_update(void *);
 
 int death_fury_chr_update(void)

@@ -16,7 +16,7 @@ extern EffectScriptWord g_camera_script_code[];
 extern P8PppMgr g_particle_mgr;
 extern P8Motion g_caster_motion_seq;
 extern u32 g_effect_id;
-extern u32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern u32 g_caster_motion_seq_done;
 extern void *g_bahamut_mdc;

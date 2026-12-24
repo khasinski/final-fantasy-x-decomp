@@ -36,7 +36,7 @@ extern u8 g_work_mem[];
 
 int effect_debug_log(char *, ...);
 void effect_debug_error(char *, ...);
-void effect_debug_screen_print(char *, int);
+void effect_debug_screen_print(char *, ...);
 void effect_debug_screen_locate(int, int);
 void timed_effect_ring_init(TtRing *, TtEnt *, int);
 int timed_effect_ring_update(TtRing *);

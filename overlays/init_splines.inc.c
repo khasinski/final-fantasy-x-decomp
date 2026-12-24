@@ -24,11 +24,11 @@ extern u8 RESOURCES[];
 extern void sceVu0UnitMatrix(float *), sceVu0RotMatrixY(float *, float *, float);
 extern void sceVu0RotMatrixZ(float *, float *, float), sceVu0RotMatrixX(float *, float *, float);
 extern void sceVu0ApplyMatrix(float *, float *, float *), sceVu0MulMatrix(float *, float *, float *);
-extern int *GET_RESOURCE(void *, int);
+extern void **GET_RESOURCE(void *, int);
 extern void GET_ANGLES(float *, float *, float *);
 extern float op_random(float), op_random_p(float);
 extern int rand(void);
-extern void INIT_RENDER(void *, int, float *);
+extern void INIT_RENDER(void *, void *, float *);
 extern void UPDATE_SPLINES(void), QUEUE_UPDATE(u8 *);
 extern u8 *CREATE_UPDATE(void (*)(void));
 extern void INIT_TRACK(void *, int, int, float, float);
@@ -45,7 +45,7 @@ static inline void copy_vec(float *dst, float *src) {
 void INIT_SPLINES(void) {
     Matrix identity, temp, facing;
     Vec start, end, angles, offset, bend, rotated;
-    int resource;
+    void *resource;
     Spline *s;
     u8 *effect;
     float *offsetPtr, *origin;

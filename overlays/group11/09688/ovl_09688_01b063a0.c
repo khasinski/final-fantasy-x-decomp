@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern s32 g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern int g_effect_id;
 extern s32 g_target_count;
 

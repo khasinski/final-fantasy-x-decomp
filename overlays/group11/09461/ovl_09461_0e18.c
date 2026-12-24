@@ -12,7 +12,7 @@ extern s32 g_breath_travel_frames;
 extern u8 g_effect_oef2_data;
 extern u8 g_particle_mgr;
 
-extern void effect_target_get_bone_pos(s32, s32, s32, float *);
+extern void effect_target_get_bone_pos(s32, s32, void *, float *);
 extern float effect_target_get_yaw(s32);
 extern ScaledImpactParticle *scaled_impact_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);

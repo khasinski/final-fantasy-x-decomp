@@ -5,7 +5,7 @@
 extern int g_ready_sent;
 
 extern void effect_targets_init_battle(int);
-extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_save_screen_color(void);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);

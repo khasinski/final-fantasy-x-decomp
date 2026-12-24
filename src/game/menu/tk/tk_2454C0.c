@@ -60,7 +60,7 @@ void TkMenuDrawEnv(void)
     GsAdPacket *cur = packet + 1;
 
     cur[0].data = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
-    cur[0].reg = 0xE;
+    cur[0].reg = GIF_REG_AD;
     cur[1].data = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
     cur[1].reg = GS_REG_CLAMP_1;
     cur[2].data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
@@ -154,7 +154,7 @@ void TkMenuDrawScissorRect(int x, int y, int w, int h)
     packet = g_TkMenuPacketPtr;
     cur = packet + 1;
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 2);
-    cur[0].reg = 0xEE;
+    cur[0].reg = GIF_REGS2(GIF_REG_AD, GIF_REG_AD);
     cur[1].data = SCE_GS_SET_SCISSOR(x0, x1, y0, y1);
     cur[1].reg = GS_REG_SCISSOR_1;
     cur[2].data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 1);
@@ -174,7 +174,7 @@ void TkMenuDrawRect(int x, int y, int w, int h, u32 colorLeft, u32 colorRight)
     int y1 = (y + h + MENU_ORIGIN_Y) << 4;
 
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 10);
-    cur[0].reg = 0xF515151510UL;
+    cur[0].reg = MENU_REGS_QUAD;
     cur[1].data = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_UV;
     cur[1].reg = colorLeft;
     cur[2].data = x0 | ((u64)y0 << 16);
@@ -837,14 +837,14 @@ static __inline__ void spriteTexture(GsAdPacket *packet, u64 tex, u32 alpha)
 
     packet[0].data = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
     {
-        register u64 adReg __asm__("$3") = 0xE; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
+        register u64 adReg __asm__("$3") = GIF_REG_AD; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
         packet[0].reg = adReg;
     }
     packet[1].data = SCE_GS_SET_TEX1(1, 0, 0, 0, 0, 0, 0);
     packet[1].reg = GS_REG_TEX1_1;
     packet[2].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 2);
     texPacket = packet + 2;
-    texPacket[0].reg = 0x16;
+    texPacket[0].reg = GIF_REGS2(GIF_REG_TEX0_1, GIF_REG_RGBAQ);
     texPacket[1].data = tex;
     /* DEBT(FAKE): A second use of tex keeps the result live until GCC folds the shifted term to zero. */
     texPacket[1].reg = (u32)((alpha << 24) | 0x808080) | ((tex >> 32) >> 32);
@@ -902,7 +902,7 @@ GsAdPacket *MenuDraw_Sp3Body(GsAdPacket *packet, int unused, int x, int y, int i
             packet[3].data = x1 | ((u64)y1 << 16);
             part++;
             packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-            packet[0].reg = 0xF53530UL;
+            packet[0].reg = MENU_REGS_SPRITE;
             packet[1].data = MENU_PRIM_SPRITE;
             packet += 4;
         }
@@ -948,7 +948,7 @@ GsAdPacket *MenuDraw_Sp3RBody(GsAdPacket *packet, int unused, int x, int y, int 
             packet[3].data = (x0 - (part->w << 4)) | ((u64)(y0 + (part->h << 4)) << 16);
             part++;
             packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-            packet[0].reg = 0xF53530UL;
+            packet[0].reg = MENU_REGS_SPRITE;
             packet[1].data = MENU_PRIM_SPRITE;
             packet += 4;
         }
@@ -1013,7 +1013,7 @@ GsAdPacket *MenuDraw_Sp3UBody(GsAdPacket *packet, int unused, int x, int y, int 
             packet[3].data = x1 | ((u64)y0 << 16);
             part++;
             packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-            packet[0].reg = 0xF53530UL;
+            packet[0].reg = MENU_REGS_SPRITE;
             packet[1].data = MENU_PRIM_SPRITE;
             packet += 4;
         }
@@ -1151,7 +1151,7 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w
         x0 <<= 4;
         x1 <<= 4;
         cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-        cur[0].reg = 0xF53530UL;
+        cur[0].reg = MENU_REGS_SPRITE;
         cur[1].data = MENU_PRIM_SPRITE;
         cur[1].reg = u | ((u64)v << 16);
         cur[2].data = x0 | ((u64)y0 << 16);
@@ -1215,7 +1215,7 @@ GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w
         x0 <<= 4;
         x1 <<= 4;
         cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-        cur[0].reg = 0xF53530UL;
+        cur[0].reg = MENU_REGS_SPRITE;
         cur[1].data = MENU_PRIM_SPRITE;
         cur[1].reg = u | ((u64)v << 16);
         cur[2].data = x0 | ((u64)y0 << 16);
@@ -1248,7 +1248,7 @@ GsAdPacket *MenuDraw_BarV(GsAdPacket *packet, int w, TkSpr *spr, int x, int y)
         x1 <<= 4;
 
         packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-        packet[0].reg = 0xF53530UL;
+        packet[0].reg = MENU_REGS_SPRITE;
         packet[1].data = MENU_PRIM_SPRITE;
         packet[1].reg = u | ((u64)v << 16);
         packet[2].data = x0 | ((u64)y0 << 16);
@@ -1280,7 +1280,7 @@ GsAdPacket *MenuDraw_Bar(GsAdPacket *packet, int h, TkSpr *spr, int x, int y)
         vBits = (u64)v << 16;
 
         packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-        packet[0].reg = 0xF53530UL;
+        packet[0].reg = MENU_REGS_SPRITE;
         packet[1].data = MENU_PRIM_SPRITE;
         packet[1].reg = u | vBits;
         packet[2].data = x0 | ((u64)y0 << 16);
@@ -1311,7 +1311,7 @@ GsAdPacket *MenuDraw_Bar2(GsAdPacket *packet, int w, int h, TkSpr *spr, int x, i
         vBits = (u64)v << 16;
 
         packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-        packet[0].reg = 0xF53530UL;
+        packet[0].reg = MENU_REGS_SPRITE;
         packet[1].data = MENU_PRIM_SPRITE;
         packet[1].reg = u | ((u64)v << 16);
         packet[2].data = x0 | ((u64)y0 << 16);
@@ -1351,7 +1351,7 @@ void TkMenuDrawTriangle(int x0, int y0, int x1, int y1, int x2, int y2)
 
 
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 8);
-    cur[0].reg = 0xF5151510UL;
+    cur[0].reg = MENU_REGS_TRIANGLE;
     cur[1].data = GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_UV;
     cur[1].reg = 0x80FFFFFFFFUL;
     cur[2].data = (x0 << 4) | ((u64)(y0 << 4) << 16);

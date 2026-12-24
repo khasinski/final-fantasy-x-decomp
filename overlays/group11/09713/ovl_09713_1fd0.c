@@ -8,7 +8,7 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 *g_anim_particle_packet_buf;
 extern u8 *g_particle_work_mem;
-extern void *g_effect_id;
+extern int g_effect_id;
 extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
@@ -26,7 +26,7 @@ extern u8 g_work_mem[];
 extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 
-int yu_yevon_effect_init(void *a0)
+int yu_yevon_effect_init(int a0)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = g_work_mem;
