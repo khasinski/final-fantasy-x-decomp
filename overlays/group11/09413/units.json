@@ -12,7 +12,7 @@
       "effect_target_get_yaw": "0x01B00CF8",
       "effect_target_get_pos": "0x01B00E20",
       "particle_mgr_start": "0x01B03740",
-      "g_ovl_ctx": "0x01B06760",
+      "g_caster_particle": "0x01B06760",
       "g_ovl_mgr": "0x01B068F0"
     },
     "cflags": [
@@ -35,15 +35,15 @@
       "effect_task_enqueue": "0x01B035A8",
       "particle_mgr_init": "0x01B03668",
       "effect_script_start": "0x01B06620",
-      "g_ovl_3d0": "0x01B003D0",
-      "g_ovl_6750": "0x01B06750",
-      "g_ovl_6890": "0x01B06890",
+      "g_targets": "0x01B003D0",
+      "g_effect_id": "0x01B06750",
+      "g_scene_script": "0x01B06890",
       "g_ovl_buf": "0x01B3A2C0",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0388": "0x01B00388",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_scene_script_code": "0x01B00388",
       "g_ovl_mgr": "0x01B068F0",
-      "g_ovl_ptr_6930": "0x01B06930",
-      "g_ovl_ptr_6934": "0x01B06934",
+      "g_particle_heap_buf": "0x01B06930",
+      "g_ppp_packet_buf": "0x01B06934",
       "g_ovl_res": "0x01B0C0C0"
     },
     "cflags": [

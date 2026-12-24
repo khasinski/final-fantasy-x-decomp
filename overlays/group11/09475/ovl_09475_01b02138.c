@@ -11,7 +11,7 @@ s32 kozuka_find_hit_triangles(Hit *out, Matrix transform, float *reference) {
     s32 ret;
 
     kozuka_capture_target_mdc();
-    model = D_01B0A070;
+    model = g_target_mdc;
     projected = Sg_PacketGetPtr();
     ret = kozuka_project_target_bounds(model, transform, projected, low, high);
     if (ret < 3) {

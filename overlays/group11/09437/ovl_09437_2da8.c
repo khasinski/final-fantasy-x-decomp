@@ -30,8 +30,8 @@ typedef struct {
     s32 w1F28;
 } Work2DA8;
 
-extern Work2DA8 *D_01B0A5F0;
-extern u8 D_01B0A508[];
+extern Work2DA8 *g_scene_work;
+extern u8 g_particle_mgr[];
 extern u8 blitz_ace_ball_trail_track[];
 
 extern void particle_mgr_free(void *, void *);
@@ -53,10 +53,10 @@ void blitz_ace_ball_shot_init(void)
     float sp0[4];
     float sp10[4];
     float sp20[4];
-    Work2DA8 *w = D_01B0A5F0;
+    Work2DA8 *w = g_scene_work;
     Sub130 *sub;
 
-    particle_mgr_free(D_01B0A508, w->f5F0);
+    particle_mgr_free(g_particle_mgr, w->f5F0);
     if (effect_target_is_flying(0) == 0) {
         effect_target_get_pos(0, sp0, 6);
         sp0[1] -= 0.5f;
@@ -88,7 +88,7 @@ void blitz_ace_ball_shot_init(void)
     effect_target_set_org_mtx(1, w->f1BB0);
 
     sub = &w->f130;
-    particle_mgr_start(D_01B0A508, sub, 0.04f, 1, 0, 0, 0);
+    particle_mgr_start(g_particle_mgr, sub, 0.04f, 1, 0, 0, 0);
     vec3_dir_to_pitch_yaw(sp10, w->f1C30, w->f1C40);
 
     sub->rot[0] = sp10[0];

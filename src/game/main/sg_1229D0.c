@@ -171,7 +171,7 @@ s8 Sg_MapGetEnableShade(void)
     return g_SgMapEnableShade;
 }
 
-void func_00122D50(void) {
+void Sg_MapInitNop(void) {
 }
 
 extern char *g_SgMapCurDirName;
@@ -190,7 +190,7 @@ void Sg_MapInit(void)
     char base[0x50];
     GuideSrc *p;
 
-    func_00122D50();
+    Sg_MapInitNop();
     yiReset();
     g_SgStringWorkBuf[0] = 0;
     g_SgMapCurDirName = (char *)g_SgMapDirNames[g_SgMapDirSelect].text;
@@ -492,7 +492,7 @@ void Sg_IdDrawMain(void)
             Sg_IdDrawLines(DISC_PTR(GuideVtx, m->vtx), &DISC_PTR(GuideGrp, m->grp)[i], m1, pkt, dmaGif);
             FlushCache(0);
             sceDmaSend(dmaGif, pkt);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
         }
     }
 }

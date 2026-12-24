@@ -68,11 +68,11 @@ typedef struct Ovl09493Work {
     s32 unk572C;
 } Ovl09493Work;
 
-extern u8 D_01B00778[];
-extern u8 D_01B00790[];
-extern Ovl09493Cfg D_01B00880;
+extern u8 g_explosion_success_sound_cmds[];
+extern u8 g_explosion_miss_sound_cmds[];
+extern Ovl09493Cfg g_targets;
 extern void energy_rain_targets_knockback_task(void);
-extern Ovl09493Work *D_01B08E28;
+extern Ovl09493Work *g_scene_work;
 
 struct Chr;
 
@@ -94,7 +94,7 @@ void energy_rain_explosion_start(void) {
     float mat40[16];
     float vec80[4];
     float ang90[4];
-    Ovl09493Work *work = D_01B08E28;
+    Ovl09493Work *work = g_scene_work;
     u8 *tbl;
     s32 idx;
     P8PObj *obj;
@@ -106,19 +106,19 @@ void energy_rain_explosion_start(void) {
 
     if (work->unk572C != 0) {
         idx = 0;
-        tbl = D_01B00778;
+        tbl = g_explosion_success_sound_cmds;
     } else {
         idx = 9;
-        tbl = D_01B00790;
+        tbl = g_explosion_miss_sound_cmds;
     }
 
     obj = &work->objs[idx];
-    particle_mgr_start(D_01B08D60, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(g_particle_mgr, obj, idx, 0, 0, 0, 0.3f);
     obj->rot.v.y = work->unkFB4;
     MMI_COPY_VEC_A3(obj->trans.f, work->vecFC0);
     obj->trans.f[1] -= 0.5f;
 
-    effect_sound_seq_init(work->unk56D0, D_01B0F3A0, tbl);
+    effect_sound_seq_init(work->unk56D0, g_effect_oef2_data, tbl);
     obj->attachment = work->unk56D0;
 
     fade = &work->fade;
@@ -151,7 +151,7 @@ void energy_rain_explosion_start(void) {
     sceVu0UnitMatrix(mat0);
 
     item = work->items;
-    for (i = 0; i < D_01B00880.count; i++, item++) {
+    for (i = 0; i < g_targets.count; i++, item++) {
         effect_target_get_root_mtx(i, item->mat40);
         MMI_COPY_VEC_A3(item->vA0, item->v70);
         effect_target_set_org_mtx(i, item->mat40);

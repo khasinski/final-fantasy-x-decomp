@@ -3,7 +3,7 @@
 #include "externs.h"
 #include "vu0_overlay.h"
 
-extern EgoClass D_01B057B0; /* EgoCamMat */
+extern EgoClass g_ego_cam_mat_class; /* EgoCamMat */
 extern void EgoNode_append_child(void *);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraGetID(int);
@@ -138,5 +138,5 @@ void EgoCamMat_init(ArgA180 *a0)
     MsBattleSpecialCameraPause(1);
     s0->w174 = MsCameraGetID(0);
 
-    a0->obj->node.klass = &D_01B057B0;
+    a0->obj->node.klass = &g_ego_cam_mat_class;
 }

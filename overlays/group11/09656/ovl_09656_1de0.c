@@ -5,14 +5,14 @@ static __inline__ void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern ParticleScene9607 *D_01B0A988;
+extern ParticleScene9607 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_zoom_blur_start(Burst *, int);
 
 void dark_hellfire_short_rear_stance_start(void) {
-    ParticleScene9607 *s = D_01B0A988;
+    ParticleScene9607 *s = g_scene_work;
     ParticleShake *s0;
     Burst *impact;
     float f;

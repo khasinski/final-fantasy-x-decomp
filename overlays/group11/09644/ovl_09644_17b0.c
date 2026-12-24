@@ -14,7 +14,7 @@ typedef struct {
     float fCCC;
 } Ovl09644Work_17b0;
 
-extern Ovl09644Work_17b0 *D_01B08A90;
+extern Ovl09644Work_17b0 *g_scene;
 
 extern void effect_target_set_hide_effect(int, int);
 extern void effect_target_set_org_mtx(int, void *);
@@ -22,7 +22,7 @@ extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 
 void yojimbo_summon_short_gate_show_raised(void)
 {
-    Ovl09644Work_17b0 *s0 = D_01B08A90;
+    Ovl09644Work_17b0 *s0 = g_scene;
     void *s1 = s0->fB90;
     u_long128 *pCB0;
 

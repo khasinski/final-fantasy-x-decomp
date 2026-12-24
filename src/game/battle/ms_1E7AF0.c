@@ -20,11 +20,11 @@ int Native_710c_btlTerminateStone(Actor *a) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         MsGetChr(id);
-        if (D_003172F0.effects.bytes.stoneMoves > 0) {
-            D_003172F0.effects.bytes.stoneMoves--;
+        if (btl.effects.bytes.stoneMoves > 0) {
+            btl.effects.bytes.stoneMoves--;
         }
     }
-    return D_003172F0.effects.bytes.stoneMoves;
+    return btl.effects.bytes.stoneMoves;
 }
 
 int Native_7031_btlStartMotion(Actor *a) {

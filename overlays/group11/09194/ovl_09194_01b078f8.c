@@ -23,20 +23,20 @@ typedef struct {
     u16 count;
 } ObjAB8;
 
-extern int D_01B00044;
-extern int D_01B0067C;
-extern u8 D_01B00830[];
-extern int D_01B00A58;
-extern ObjA60 D_01B00A60;
-extern u8 D_01B00A74;
-extern u8 D_01B00A78[];
-extern ObjAB8 D_01B00AB8;
-extern void *D_01B17B58[];
+extern int g_start_state;
+extern int g_effect_id;
+extern u8 g_root_mat[];
+extern int g_precam_task_tag_flags;
+extern ObjA60 g_task_tag;
+extern u8 g_ego_visit_mark;
+extern u8 g_scene_root[];
+extern ObjAB8 g_effect_root;
+extern void *g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
 
 extern void ego_sync_camera_and_pause(void);
 extern void EgoTaskTag_run_tasks(Msg78F8B *);
-extern void func_01B127C8(Msg78F8 *);
+extern void EgoStdMat_visit_thunk(Msg78F8 *);
 extern void EgoCtrl_visit(Msg78F8 *);
 
 int ego_effect_tick_tasks_first(void)
@@ -44,31 +44,31 @@ int ego_effect_tick_tasks_first(void)
     Msg78F8 m0;
     Msg78F8B m1;
 
-    if (D_01B00044 < 4) {
+    if (g_start_state < 4) {
         return 0;
     }
 
-    g_PppCurrentHeapMgr = D_01B17B58;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     ego_sync_camera_and_pause();
 
-    m1.p0 = &D_01B00A60;
+    m1.p0 = &g_task_tag;
     EgoTaskTag_run_tasks(&m1);
 
-    m0.p0 = D_01B00830;
-    m0.tag = D_01B00A74;
-    func_01B127C8(&m0);
+    m0.p0 = g_root_mat;
+    m0.tag = g_ego_visit_mark;
+    EgoStdMat_visit_thunk(&m0);
 
-    m0.p0 = D_01B00A78;
-    m0.tag = D_01B00A74;
+    m0.p0 = g_scene_root;
+    m0.tag = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
 
-    m0.p0 = &D_01B00AB8;
-    m0.tag = D_01B00A74;
+    m0.p0 = &g_effect_root;
+    m0.tag = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
 
-    if (D_01B00A60.f10 & D_01B00A58) {
-        if (D_01B00AB8.count == 0) {
-            MsEffectTerminate(D_01B0067C);
+    if (g_task_tag.f10 & g_precam_task_tag_flags) {
+        if (g_effect_root.count == 0) {
+            MsEffectTerminate(g_effect_id);
         }
     }
 

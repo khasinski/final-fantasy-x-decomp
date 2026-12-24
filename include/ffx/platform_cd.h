@@ -25,7 +25,7 @@ extern SifCmdSlot *g_SifCmdStateUserTable;
 u32 sceSifGetReg(u32 reg);
 void supplement_crt0(void);
 void InitAlarm(void);
-int func_002F9240(void);
+int InitThread(void);
 void __do_global_dtors(void);
 void func_001000B8(int a);
 
@@ -94,7 +94,7 @@ void op_rt_m_xzy(void *a, void *b, void *c, void *d);
 void op_rt_m_yzx(void *a, void *b, void *c, void *d);
 void op_rt_m_zxy(void *a, void *b, void *c, void *d);
 
-void func_002E06A8(void);
+void cdDelayThreadAlarm(void);
 extern SifClientData g_PadRpcClients[2];
 
 float floorf(float x); /* newlib libm floorf (sf_floor.c) */

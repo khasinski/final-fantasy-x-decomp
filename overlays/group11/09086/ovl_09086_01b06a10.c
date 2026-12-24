@@ -19,15 +19,15 @@ typedef struct {
 
 extern u8 g_sym_0b00[];
 extern u8 g_sym_0b40[];
-extern u8 g_sym_0b70[];
-extern u8 g_sym_2580[];
-extern u8 g_sym_2640[];
+extern u8 g_camera_mat[];
+extern u8 g_bg_light[];
+extern u8 g_screen_blur[];
 
 extern void anima_summon_event_camera_task(EgoTaskCall *);
 extern void EgoCamMat_init(void *);
 extern void EgdBlur_init_zero_flag(void *);
 extern void EgdBlur2_init(void *);
-extern void fn_01b0e8e8(void *);
+extern void EgoBgVal_init(void *);
 
 extern void MsCameraGetPosNow(s32, float *);
 
@@ -69,7 +69,7 @@ static __inline__ void call_fn_01b0e8e8(void *a, void *b) {
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_01b0e8e8(m);
+    EgoBgVal_init(m);
 }
 
 void anima_summon_event_camera_start(Obj6A10 *s0) {
@@ -94,17 +94,17 @@ void anima_summon_event_camera_start(Obj6A10 *s0) {
     MsCameraGetPosNow(0, &s0->f360.v.x);
     s0->f360.v.w = 1.0f;
 
-    call_EgoCamMat_init(g_sym_0b70, g_sym_0b20, g_sym_08f0, 0, 0, 0, &s0->f360, g_sym_1fc0, &s0->f330, g_sym_08f0);
-    *(float *)(g_sym_0b70 + 0x170) = 1.0f;
+    call_EgoCamMat_init(g_camera_mat, g_sym_0b20, g_sym_08f0, 0, 0, 0, &s0->f360, g_sym_1fc0, &s0->f330, g_sym_08f0);
+    *(float *)(g_camera_mat + 0x170) = 1.0f;
 
     call_EgdBlur_init_zero_flag(s0->f390, g_sym_0b40);
     s0->f3AC = 1;
 
-    call_EgdBlur2_init(g_sym_2640, g_sym_0b40, g_sym_22f0, g_sym_08f0);
+    call_EgdBlur2_init(g_screen_blur, g_sym_0b40, g_sym_22f0, g_sym_08f0);
 
     yiSetDrawMask(yiGetDrawMask() & ~4U);
 
-    call_fn_01b0e8e8(g_sym_2580, g_sym_0b40);
+    call_fn_01b0e8e8(g_bg_light, g_sym_0b40);
 
     s0->f18 = s0->f1C = 0.0f;
     g_sym_0b18 = 0;

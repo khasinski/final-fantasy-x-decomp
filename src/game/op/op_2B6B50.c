@@ -14,7 +14,7 @@
 #include "op_vu0.h"
 #include "op_md_scratch.h"
 
-extern s32 D_004F4140[];
+extern s32 g_OpMdPrimSizeTable[];
 
 /* Resolve the two optional table overrides independently. The point
  * pointer is read before the packet cursor is aligned. */
@@ -59,7 +59,7 @@ s32 op_md_size_get(void *model)
         }
         type = (u8)group->ptype & 7;
         count = group->pc;
-        type = D_004F4140[type];
+        type = g_OpMdPrimSizeTable[type];
         bytes = type * count;
         group = (OmdPrimH *)(bytes + (u8 *)group);
         group++;
@@ -129,7 +129,7 @@ void op_md_tex0_change_limit(OmdH *a, u64 tex0, s32 c, s32 e)
                     cmin = d;
                 }
             }
-            k = D_004F4140[flag & 7];
+            k = g_OpMdPrimSizeTable[flag & 7];
             n = p->pc;
             p = (OmdPrimH *)(k * n + (u8 *)p);
             p++;
@@ -160,7 +160,7 @@ void op_md_tex0_change_limit(OmdH *a, u64 tex0, s32 c, s32 e)
                 p->tex0.words[1] = (p->tex0.words[1] & 0xFFF8001F) | (d << 5);
             }
         }
-        k = D_004F4140[flag2 & 7];
+        k = g_OpMdPrimSizeTable[flag2 & 7];
         n = p->pc;
         p = (OmdPrimH *)(k * n + (u8 *)p);
         p++;
@@ -215,7 +215,7 @@ void op_md_tex0_reset(void *p, u64 v)
         flags = (u8)q->ptype;
         /* DEBT(FAKE): reproduce the in-loop split and stores. EE GCC hoists both halves in C. */
         OP_STORE_TEX0(q, v, hi);
-        q = (OmdPrimH *)(D_004F4140[flags & 7] * q->pc + (u8 *)q) + 1;
+        q = (OmdPrimH *)(g_OpMdPrimSizeTable[flags & 7] * q->pc + (u8 *)q) + 1;
     }
 }
 
@@ -246,7 +246,7 @@ void op_md_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4)
                 group->tex0.words[1] = (word & 0xFFF8001F) | s4;
             }
         }
-        group = (OmdPrimH *)((u8 *)group + D_004F4140[type] * group->pc) + 1;
+        group = (OmdPrimH *)((u8 *)group + g_OpMdPrimSizeTable[type] * group->pc) + 1;
     }
 }
 

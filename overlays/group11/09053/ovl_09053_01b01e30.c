@@ -3,7 +3,7 @@
 
 void effect_targets_get_center_pos(float *out)
 {
-    P7Targets *t = &D_01B005A0;
+    P7Targets *t = &g_targets;
     float pos[4];
     float z = 0.0f;
     float y = 0.0f;
@@ -12,7 +12,7 @@ void effect_targets_get_center_pos(float *out)
     int i;
 
     for (i = 0; i < t->count; i++) {
-        func_01B017E8(i, pos, 0);
+        effect_target_get_pos(i, pos, 0);
         x += pos[0];
         y += pos[1];
         z += pos[2];

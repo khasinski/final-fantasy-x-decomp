@@ -13,7 +13,7 @@ void Ch_TextureLoadImage(struct Chr *a0, int a1);
 void Ch_TextureLoadClut(void *a0, int a1);
 void GET_MATRICES(void *a0, void *a1);
 void sceVu0MulMatrix(void *a0, void *a1, void *a2);
-int func_002DA610(int a0, int a1);
+int sceGsSyncPath(int a0, int a1);
 void op_oef2_tex_clut_ovl_trans(u32 a0);
 void INIT_RESOURCE(ModelTrail *, TrailRes *);
 
@@ -94,7 +94,7 @@ void DRAW_MODEL(void)
     draw.lightPositions = scene->lightPositions;
     draw.localMatrix = model;
     op1_mdc_draw(MODEL, mdcRequest(&draw), model, local, camera);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     SET_RANGE(-1, -1, -1);
     op_oef2_tex_clut_ovl_trans(0xFFFFFFFFU);
 }

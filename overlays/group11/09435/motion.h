@@ -35,10 +35,10 @@ typedef struct {
     int unk0, count;
 } TargetList;
 
-extern TargetList D_01B00718;
-extern P8PppMgr D_01B09180;
-extern P8Motion D_01B09228;
-extern TargetScene *D_01B09248;
+extern TargetList g_targets;
+extern P8PppMgr g_particle_mgr;
+extern P8Motion g_caster_motion_seq;
+extern TargetScene *g_scene_work;
 
 extern void effect_get_map_center(float *);
 extern void effect_target_get_pos(int, float *, int);

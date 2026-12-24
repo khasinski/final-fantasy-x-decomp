@@ -1,6 +1,6 @@
 #include "p6_attach.h"
 
-extern EgoClass D_01B02E20; /* EgoAncBld */
+extern EgoClass g_ego_anc_bld_class; /* EgoAncBld */
 
 typedef struct {
     EgoRing ring;
@@ -27,7 +27,7 @@ void EgoAncBld_init_source(Arg4110 *a)
     Obj4110 *o = a->obj;
     EgoNode *p = a->parent;
 
-    o->ring.node.klass = &D_01B02E20;
+    o->ring.node.klass = &g_ego_anc_bld_class;
     a->capacity = 0x80;
     a->storage = o->storage;
     a->stride = 0x40;

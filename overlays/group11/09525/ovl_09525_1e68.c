@@ -1,12 +1,12 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u32 *D_01B06320;
-extern u32 *D_01B06324;
-extern u32 *D_01B06328;
-extern char D_01B04600[];
-extern char D_01B04620[];
-extern char D_01B04628[];
+extern u32 *g_mem_snapshot_top;
+extern u32 *g_mem_snapshot_end;
+extern u32 *g_mem_snapshot_wk;
+extern char g_msg_top_end_wk[];
+extern char g_msg_str[];
+extern char g_msg_find_error_mem[];
 
 void oef2_cue_tex_and_sound_100(void *res)
 {
@@ -19,10 +19,10 @@ void debug_mem_snapshot_save(u32 *a0, u32 *a1, u32 *a2)
 {
     int cond;
 
-    D_01B06320 = a0;
-    D_01B06324 = a1;
-    D_01B06328 = a2;
-    printf(D_01B04600, a0, a1, a2);
+    g_mem_snapshot_top = a0;
+    g_mem_snapshot_end = a1;
+    g_mem_snapshot_wk = a2;
+    printf(g_msg_top_end_wk, a0, a1, a2);
     cond = (a0 < a1);
     if (cond) {
         do {
@@ -33,16 +33,16 @@ void debug_mem_snapshot_save(u32 *a0, u32 *a1, u32 *a2)
 
 void debug_mem_snapshot_diff(int a0)
 {
-    u32 *p = D_01B06320;
-    u32 *end = D_01B06324;
-    u32 *q = D_01B06328;
+    u32 *p = g_mem_snapshot_top;
+    u32 *end = g_mem_snapshot_end;
+    u32 *q = g_mem_snapshot_wk;
 
     while (p < end) {
         if (*q != *p) {
             if (a0 != 0) {
-                printf(D_01B04620);
+                printf(g_msg_str);
             }
-            printf(D_01B04628, p, *q, *p);
+            printf(g_msg_find_error_mem, p, *q, *p);
         }
         p++;
         q++;

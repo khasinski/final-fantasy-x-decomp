@@ -11,7 +11,7 @@ typedef struct Ovl09396Ctx {
     u8 b126;
 } Ovl09396Ctx;
 
-extern u8 *D_01B07B68;
+extern u8 *g_scene_work;
 
 
 float effect_camera_get_depth_scale(void);
@@ -19,10 +19,10 @@ int particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 void mind_blast_pre_shatter_lens_start(void)
 {
-    Ovl09396Ctx *ctx = (Ovl09396Ctx *)(D_01B07B68 + 0x5F0);
+    Ovl09396Ctx *ctx = (Ovl09396Ctx *)(g_scene_work + 0x5F0);
     float sc = effect_camera_get_depth_scale() * 0.008f;
 
-    particle_mgr_start(D_01B07AA0, ctx, 5, 0, sc, 0, 0);
+    particle_mgr_start(g_particle_mgr, ctx, 5, 0, sc, 0, 0);
     {
         int two = 2;
         ctx->b126 = two;

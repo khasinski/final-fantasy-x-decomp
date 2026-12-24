@@ -6,7 +6,7 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-extern void *D_01B00048;
+extern void *g_ego_packet_ptr;
 extern void *op_flash_ot(u8 *, u32, u8, u8);
 extern void sceVu0SubVector(EffectColor *, EffectColor *, EffectColor *);
 
@@ -27,8 +27,8 @@ static inline void UpdateColorTransition(EgoIter *it)
             EffectColor *delta = &o->delta;
             float *progress = &o->phase;
             OVL_STEP_Y_FTOI0(color, delta, progress, col);
-            D_01B00048 = op_flash_ot(
-                D_01B00048,
+            g_ego_packet_ptr = op_flash_ot(
+                g_ego_packet_ptr,
                 (col[0] | (col[2] << 16)) | ((col[3] << 24) | (col[1] << 8)),
                 o->drawMode,
                 0x80

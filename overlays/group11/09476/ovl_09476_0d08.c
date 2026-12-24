@@ -9,9 +9,9 @@ typedef struct {
     int w3388;
 } Ovl09476Work_0d08;
 
-extern int D_01B0063C;
-extern int D_01B0885C;
-extern Ovl09476Work_0d08 *D_01B08868;
+extern int g_target_count;
+extern int g_caster_motion_seq_done;
+extern Ovl09476Work_0d08 *g_scene;
 
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -25,12 +25,12 @@ void wakizashi_init_state(void)
     int s2;
     Ovl09476Work_0d08 *s1;
 
-    if (D_01B0063C == 1) {
+    if (g_target_count == 1) {
         s2 = 0;
     } else {
         s2 = 1;
     }
-    s1 = D_01B08868;
+    s1 = g_scene;
 
     effect_target_get_pos(-1, sp00, 0);
     effect_target_get_pos(0, sp10, 0);
@@ -39,5 +39,5 @@ void wakizashi_init_state(void)
     s1->f3380 = effect_target_get_yaw(-1);
     s1->w3384 = s2;
     s1->w3388 = 0;
-    D_01B0885C = 1;
+    g_caster_motion_seq_done = 1;
 }

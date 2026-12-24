@@ -2,16 +2,16 @@
 
 #include "ovl_resident.h"
 extern void _pppAllFreePObject(void *);
-extern struct Chr *D_01B00658;
+extern struct Chr *g_reaper_chr;
 extern u8 D_01B00708;
-extern float D_01B00748;
-extern u8 D_01B007B8;
+extern float g_reaper_scale;
+extern u8 g_particle_heap_mgr;
 extern float D_01B00A10[4];
 extern float D_01B00A20[4];
-extern u8 D_01B00A30;
-extern int D_01B00AA8;
-extern u8 D_01B033D8;
-extern u8 D_01B05B80;
+extern u8 g_reaper_anchor_mtx;
+extern int g_reaper_fade_done;
+extern u8 g_reaper_motion_seq;
+extern u8 g_reaper_org_mtx;
 
 extern void *g_PppCurrentHeapMgr;
 
@@ -22,18 +22,18 @@ struct Chr;
 
 int particle_free_pobject_done(void *a0)
 {
-    g_PppCurrentHeapMgr = &D_01B007B8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(a0);
     return 1;
 }
 
 #define SHARED_FN reaper_chr_init
-#define SHARED_S1 D_01B00AA8
+#define SHARED_S1 g_reaper_fade_done
 #define SHARED_S2 D_01B00A20
-#define SHARED_S3 D_01B00748
+#define SHARED_S3 g_reaper_scale
 #define SHARED_S4 D_01B00A10
 #define SHARED_S5 effect_sys_motion_seq_init
-#define SHARED_S6 D_01B033D8
+#define SHARED_S6 g_reaper_motion_seq
 #define SHARED_S7 D_01B00708
 #include "shared/func_01B04540_09487.inc.c"
 #undef SHARED_FN
@@ -49,9 +49,9 @@ int farplane_wind_chr_update(void)
 {
     float mat[4][4];
 
-    mtx_make_scale_uniform(mat, D_01B00748 * 0.00100000005f);
-    sceVu0MulMatrix(&D_01B05B80, &D_01B00A30, mat);
-    Ch_SetOrgMatrix(D_01B00658, &D_01B05B80);
-    effect_sys_motion_seq_update(&D_01B033D8);
-    return D_01B00AA8 == 0;
+    mtx_make_scale_uniform(mat, g_reaper_scale * 0.00100000005f);
+    sceVu0MulMatrix(&g_reaper_org_mtx, &g_reaper_anchor_mtx, mat);
+    Ch_SetOrgMatrix(g_reaper_chr, &g_reaper_org_mtx);
+    effect_sys_motion_seq_update(&g_reaper_motion_seq);
+    return g_reaper_fade_done == 0;
 }

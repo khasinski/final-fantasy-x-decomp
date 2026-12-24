@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern u8 *D_01B0A1E0;
+extern u8 *g_scene_work;
 
 void Sg_SetFocus(int a0, int a1);
 void effect_color_flash_start(void *a0, int a1);
 
 void dark_bahamut_summon_intro_flash_start(void)
 {
-    u8 *s0 = D_01B0A1E0;
+    u8 *s0 = g_scene_work;
     u8 *p;
 
     Sg_SetFocus(0, 0x10000);

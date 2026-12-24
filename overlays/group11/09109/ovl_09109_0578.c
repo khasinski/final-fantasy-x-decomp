@@ -16,18 +16,18 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern int g_ovl_tab_0040[];
-extern int g_ovl_dat_0060[];
-extern int g_ovl_dat_0088[];
-extern const P8MotCmd g_ovl_dat_00b0[];
-extern int g_ovl_210;
-extern P8Motion g_ovl_52d8;
-extern OvlParam_09109_0578 g_ovl_52f8;
-extern P8SoundFollower g_ovl_5330;
-extern void *g_ovl_5390;
-extern int g_ovl_5394;
-extern int g_ovl_5398;
-extern int g_ovl_539c;
+extern int g_hit_delay_frames[];
+extern int g_target_success_sound_cmds[];
+extern int g_target_miss_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern int g_target_new_status_flags;
+extern P8Motion g_caster_motion_seq;
+extern OvlParam_09109_0578 g_target_shade_pulse;
+extern P8SoundFollower g_target_sound_follower;
+extern void *g_shape_packet_buf;
+extern int g_provoke_frame;
+extern int g_hit_frame;
+extern int g_provoke_succeeded;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void provoke_uw_main_task(P8Task *);
@@ -50,17 +50,17 @@ int provoke_uw_scene_init(void)
     int *dat;
     P8Task *t;
 
-    a0 = g_ovl_210;
-    g_ovl_5390 = p;
+    a0 = g_target_new_status_flags;
+    g_shape_packet_buf = p;
     flag = a0 >> 10;
     flag &= 1;
-    g_ovl_539c = flag;
+    g_provoke_succeeded = flag;
     idx = effect_get_caster_chr_id(a0);
-    g_ovl_5394 = 0;
-    val = g_ovl_tab_0040[idx];
-    g_ovl_5398 = val;
+    g_provoke_frame = 0;
+    val = g_hit_delay_frames[idx];
+    g_hit_frame = val;
     if (flag == 1) {
-        OvlParam_09109_0578 *q = &g_ovl_52f8;
+        OvlParam_09109_0578 *q = &g_target_shade_pulse;
         q->f00 = 1.5f;
         q->f04 = 0.5f;
         q->f08 = 0.5f;
@@ -70,14 +70,14 @@ int provoke_uw_scene_init(void)
         q->w24 = 0x28;
         q->w28 = 0;
         effect_target_shade_pulse_start(q);
-        dat = g_ovl_dat_0060;
+        dat = g_target_success_sound_cmds;
     } else {
-        dat = g_ovl_dat_0088;
+        dat = g_target_miss_sound_cmds;
     }
-    dat[1] = g_ovl_5398;
-    effect_sound_follower_start(&g_ovl_5330, g_ovl_res, dat, 1);
-    g_ovl_5330.target = 0;
-    effect_motion_seq_init(-1, &g_ovl_52d8, g_ovl_dat_00b0);
+    dat[1] = g_hit_frame;
+    effect_sound_follower_start(&g_target_sound_follower, g_ovl_res, dat, 1);
+    g_target_sound_follower.target = 0;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);

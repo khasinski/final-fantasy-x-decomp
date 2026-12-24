@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 effect_target_get_handle(s32);
-extern void fn_00110300(s32, float);
+extern void Ch_SetRot(s32, float);
 
 void effect_target_set_rot(s32 a0, float f12) {
-    fn_00110300(effect_target_get_handle(a0), f12);
+    Ch_SetRot(effect_target_get_handle(a0), f12);
 }
 
 void effect_target_set_yaw(s32 a0, float f12) {

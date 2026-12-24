@@ -1,6 +1,6 @@
 #include "script.h"
 
-extern EgoClass D_01B05008; /* EgoCirPos */
+extern EgoClass g_ego_cir_pos_class; /* EgoCirPos */
 
 void EgoCirPos_init(AttachFollower *a0)
 {
@@ -8,7 +8,7 @@ void EgoCirPos_init(AttachFollower *a0)
     EgoNode *n = &follower->node;
     EgoNode *p = a0->parent;
 
-    n->klass = &D_01B05008;
+    n->klass = &g_ego_cir_pos_class;
     n->mark = 0xFF;
     n->last = n;
     n->first = n;

@@ -112,5 +112,5 @@ void scan_dma_blend_half_to_fb(PktE490 *pkt, float alpha, float x0, float y0, fl
     ch->chcr.word |= 0x40;
     FlushCache(0);
     sceDmaSend(ch, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

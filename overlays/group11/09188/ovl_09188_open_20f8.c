@@ -15,45 +15,45 @@ typedef struct {
     float f3C;              /* 0x3C */
 } EgoFade9188;
 
-extern void *D_01B00500;
-extern int D_01B00504;
-extern u8 D_01B00630[];
-extern EgoIVec D_01B00690;
-extern EgoStdMat D_01B006C0;
-extern EgoNode D_01B008E8;
-extern EgoNode D_01B00908;
-extern EgoTgts D_01B00930;
-extern EgoVec D_01B00E70;
-extern EgoVec D_01B00EA0;
-extern EgoVec D_01B00ED0;
-extern EgoVec D_01B00F00;
-extern EgoPosNode50 D_01B00F30;
-extern EgoPosNode50 D_01B00F80;
-extern EgoPosNode50 D_01B00FD0;
-extern EgoStdMat D_01B01020;
-extern EgoStdMat D_01B01170;
-extern EgoStdMat D_01B012C0;
-extern EgoStdMat D_01B01410;
-extern EgoNdPart D_01B01560;
-extern EgoNdPart D_01B01660;
-extern EgoNdPart D_01B01760;
-extern EgoNdPart D_01B01860;
-extern EgoFade9188 D_01B01960;
-extern EgoMotionSlot D_01B01A20;
-extern float D_01B0DCA0;
-extern struct HeapMgr D_01B0DCA8;
-extern void *D_01B0DCD4;
+extern void *g_effect_oef2;
+extern int g_effect_id;
+extern u8 g_root_pos[];
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoTgts g_target_group;
+extern EgoVec g_part3_scale;
+extern EgoVec g_part0_scale;
+extern EgoVec g_part1_scale;
+extern EgoVec g_part2_scale;
+extern EgoPosNode50 g_above_target_pos;
+extern EgoPosNode50 g_target_top_pos;
+extern EgoPosNode50 g_target_center_pos;
+extern EgoStdMat g_part3_mat;
+extern EgoStdMat g_part0_mat;
+extern EgoStdMat g_part1_mat;
+extern EgoStdMat g_part2_mat;
+extern EgoNdPart g_part3;
+extern EgoNdPart g_part0;
+extern EgoNdPart g_part1;
+extern EgoNdPart g_part2;
+extern EgoFade9188 g_bg_light;
+extern EgoMotionSlot g_auto_life_se;
+extern float g_target_top_offset_y;
+extern struct HeapMgr g_particle_heap_mgr;
+extern void *g_particle_cfg;
 
 extern void EgoTgts_init(EgoTgtsInit *);
-extern void func_01B06EF0(void *);
+extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void func_01B07BA8(void *);
-extern void func_01B08078(void *);
-extern void func_01B097A0(EgoStdMatInit *);
-extern void func_01B0B058(void *);
-extern void func_01B0B090(EgoGroupMotion *);
-extern void func_01B0B900(EgoPartArg *);
+extern void EgoVec_init(void *);
+extern void EgoChrPos2_init(void *);
+extern void EgoStdMat_init(EgoStdMatInit *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoSe_init(EgoGroupMotion *);
+extern void EgoNdPart_init(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
 void auto_life_scene_task(EgoGroupCallback *arg)
@@ -77,26 +77,26 @@ retry:
         case 0:
             {
                 int one;
-            msg.grp.group = &D_01B00930;
-            msg.grp.parent = &D_01B008E8;
-            msg.grp.sourceId = D_01B00504;
+            msg.grp.group = &g_target_group;
+            msg.grp.parent = &g_scene_root;
+            msg.grp.sourceId = g_effect_id;
             msg.grp.context = 0;
             one = 1;
             msg.grp.flags = one;
             EgoTgts_init(&msg.grp);
 
-            msg.p[0] = &D_01B01960;
-            msg.p[1] = &D_01B008E8;
-            func_01B06EF0(&msg);
-            D_01B01960.f20 = 1.0f;
-            D_01B01960.f24 = 1.0f;
-            D_01B01960.f28 = 1.0f;
-            D_01B01960.f2C = 1.0f;
-            D_01B01960.f3C = 1.0f / 3.0f;
-            D_01B01960.f38 = 1.0f / 3.0f;
-            D_01B01960.f34 = 1.0f / 3.0f;
-            D_01B01960.f30 = 1.0f / 3.0f;
-            msg.fade.obj = &D_01B01960;
+            msg.p[0] = &g_bg_light;
+            msg.p[1] = &g_scene_root;
+            EgoBgVal_init(&msg);
+            g_bg_light.f20 = 1.0f;
+            g_bg_light.f24 = 1.0f;
+            g_bg_light.f28 = 1.0f;
+            g_bg_light.f2C = 1.0f;
+            g_bg_light.f3C = 1.0f / 3.0f;
+            g_bg_light.f38 = 1.0f / 3.0f;
+            g_bg_light.f34 = 1.0f / 3.0f;
+            g_bg_light.f30 = 1.0f / 3.0f;
+            msg.fade.obj = &g_bg_light;
             msg.fade.mode = one;
             msg.fade.step = 0.03f;
             EgoBgVal_start_fade(&msg);
@@ -106,57 +106,57 @@ retry:
             /* fallthrough */
         case 10:
             {
-                EgoTgts *grp = &D_01B00930;
-                EgoPosNode50 *pos = &D_01B00F30;
-                EgoStdMat *xf = &D_01B01020;
-                EgoVec *scl = &D_01B00E70;
-                EgoNdPart *ppp = &D_01B01560;
+                EgoTgts *grp = &g_target_group;
+                EgoPosNode50 *pos = &g_above_target_pos;
+                EgoStdMat *xf = &g_part3_mat;
+                EgoVec *scl = &g_part3_scale;
+                EgoNdPart *ppp = &g_part3;
 
                 void *slot = P6_GROUP_SLOT(grp, eff->index);
 
                 msg.p[0] = pos;
-                msg.p[1] = &D_01B008E8;
+                msg.p[1] = &g_scene_root;
                 msg.p[2] = slot;
-                func_01B08078(&msg);
+                EgoChrPos2_init(&msg);
                 pos->mode = 0;
                 pos->off_y = -26.0f;
 
                 msg.p[0] = scl;
-                msg.p[1] = &D_01B008E8;
-                func_01B07BA8(&msg);
+                msg.p[1] = &g_scene_root;
+                EgoVec_init(&msg);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.5f;
 
                 msg.link.obj = xf;
-                msg.link.ringParent = &D_01B008E8;
-                msg.link.parent = &D_01B006C0;
+                msg.link.ringParent = &g_scene_root;
+                msg.link.parent = &g_root_mat;
                 msg.link.n0 = &pos->position;
-                msg.link.n1 = &D_01B00690;
+                msg.link.n1 = &g_root_rot;
                 msg.link.n2 = scl;
-                func_01B097A0(&msg.link);
+                EgoStdMat_init(&msg.link);
                 xf->order = 1;
 
                 msg.part.obj = ppp;
-                msg.part.parent = &D_01B00908;
+                msg.part.parent = &g_effect_root;
                 msg.part.transform = xf;
-                msg.part.res = D_01B0DCD4;
-                msg.part.heap = &D_01B0DCA8;
+                msg.part.res = g_particle_cfg;
+                msg.part.heap = &g_particle_heap_mgr;
                 msg.part.idx = 3;
-                func_01B0B900(&msg.part);
+                EgoNdPart_init(&msg.part);
 
-                msg.mot.obj = &D_01B01A20;
-                msg.mot.parent = &D_01B008E8;
+                msg.mot.obj = &g_auto_life_se;
+                msg.mot.parent = &g_scene_root;
                 msg.mot.transform = xf;
-                msg.mot.data = D_01B00630;
-                msg.mot.resource = D_01B00500;
+                msg.mot.data = g_root_pos;
+                msg.mot.resource = g_effect_oef2;
                 msg.mot.mode = 0;
-                func_01B0B090(&msg.mot);
+                EgoSe_init(&msg.mot);
 
-                msg.p[0] = &D_01B01A20;
+                msg.p[0] = &g_auto_life_se;
                 msg.p[1] = 0;
-                func_01B0B058(&msg);
+                EgoSe_start_thunk(&msg);
 
                 eff->frame = 0;
                 eff->state++;
@@ -170,45 +170,45 @@ retry:
             break;
         case 20:
             {
-                EgoTgts *grp = &D_01B00930;
-                EgoPosNode50 *pos = &D_01B00F80;
-                EgoStdMat *xf = &D_01B01170;
-                EgoVec *scl = &D_01B00EA0;
-                EgoNdPart *ppp = &D_01B01660;
+                EgoTgts *grp = &g_target_group;
+                EgoPosNode50 *pos = &g_target_top_pos;
+                EgoStdMat *xf = &g_part0_mat;
+                EgoVec *scl = &g_part0_scale;
+                EgoNdPart *ppp = &g_part0;
 
                 void *slot = P6_GROUP_SLOT(grp, eff->index);
 
                 msg.p[0] = pos;
-                msg.p[1] = &D_01B008E8;
+                msg.p[1] = &g_scene_root;
                 msg.p[2] = slot;
-                func_01B08078(&msg);
+                EgoChrPos2_init(&msg);
                 pos->mode = 4;
-                pos->off_y = D_01B0DCA0;
+                pos->off_y = g_target_top_offset_y;
 
                 msg.p[0] = scl;
-                msg.p[1] = &D_01B008E8;
-                func_01B07BA8(&msg);
+                msg.p[1] = &g_scene_root;
+                EgoVec_init(&msg);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.0f;
 
                 msg.link.obj = xf;
-                msg.link.ringParent = &D_01B008E8;
-                msg.link.parent = &D_01B006C0;
+                msg.link.ringParent = &g_scene_root;
+                msg.link.parent = &g_root_mat;
                 msg.link.n0 = &pos->position;
-                msg.link.n1 = &D_01B00690;
+                msg.link.n1 = &g_root_rot;
                 msg.link.n2 = scl;
-                func_01B097A0(&msg.link);
+                EgoStdMat_init(&msg.link);
                 xf->order = 1;
 
                 msg.part.obj = ppp;
-                msg.part.parent = &D_01B00908;
+                msg.part.parent = &g_effect_root;
                 msg.part.transform = xf;
-                msg.part.res = D_01B0DCD4;
-                msg.part.heap = &D_01B0DCA8;
+                msg.part.res = g_particle_cfg;
+                msg.part.heap = &g_particle_heap_mgr;
                 msg.part.idx = 0;
-                func_01B0B900(&msg.part);
+                EgoNdPart_init(&msg.part);
 
                 eff->frame = 0;
                 eff->state++;
@@ -222,45 +222,45 @@ retry:
             break;
         case 30:
             {
-                EgoTgts *grp = &D_01B00930;
-                EgoPosNode50 *pos = &D_01B00FD0;
-                EgoStdMat *xf = &D_01B012C0;
-                EgoVec *scl = &D_01B00ED0;
-                EgoNdPart *ppp = &D_01B01760;
+                EgoTgts *grp = &g_target_group;
+                EgoPosNode50 *pos = &g_target_center_pos;
+                EgoStdMat *xf = &g_part1_mat;
+                EgoVec *scl = &g_part1_scale;
+                EgoNdPart *ppp = &g_part1;
 
                 void *slot = P6_GROUP_SLOT(grp, eff->index);
 
                 msg.p[0] = pos;
-                msg.p[1] = &D_01B008E8;
+                msg.p[1] = &g_scene_root;
                 msg.p[2] = slot;
-                func_01B08078(&msg);
+                EgoChrPos2_init(&msg);
                 pos->mode = 3;
                 pos->off_y = -1.5f;
 
                 msg.p[0] = scl;
-                msg.p[1] = &D_01B008E8;
-                func_01B07BA8(&msg);
+                msg.p[1] = &g_scene_root;
+                EgoVec_init(&msg);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.2f;
 
                 msg.link.obj = xf;
-                msg.link.ringParent = &D_01B008E8;
-                msg.link.parent = &D_01B006C0;
+                msg.link.ringParent = &g_scene_root;
+                msg.link.parent = &g_root_mat;
                 msg.link.n0 = &pos->position;
-                msg.link.n1 = &D_01B00690;
+                msg.link.n1 = &g_root_rot;
                 msg.link.n2 = scl;
-                func_01B097A0(&msg.link);
+                EgoStdMat_init(&msg.link);
                 xf->order = 1;
 
                 msg.part.obj = ppp;
-                msg.part.parent = &D_01B00908;
+                msg.part.parent = &g_effect_root;
                 msg.part.transform = xf;
-                msg.part.res = D_01B0DCD4;
-                msg.part.heap = &D_01B0DCA8;
+                msg.part.res = g_particle_cfg;
+                msg.part.heap = &g_particle_heap_mgr;
                 msg.part.idx = 1;
-                func_01B0B900(&msg.part);
+                EgoNdPart_init(&msg.part);
 
                 eff->frame = 0;
                 eff->state++;
@@ -274,35 +274,35 @@ retry:
             break;
         case 40:
             {
-                EgoVec *scl = &D_01B00F00;
-                EgoStdMat *xf = &D_01B01410;
-                EgoPosNode50 *pos = &D_01B00F80;
-                EgoNdPart *ppp = &D_01B01860;
+                EgoVec *scl = &g_part2_scale;
+                EgoStdMat *xf = &g_part2_mat;
+                EgoPosNode50 *pos = &g_target_top_pos;
+                EgoNdPart *ppp = &g_part2;
 
                 msg.p[0] = scl;
-                msg.p[1] = &D_01B008E8;
-                func_01B07BA8(&msg);
+                msg.p[1] = &g_scene_root;
+                EgoVec_init(&msg);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.0f;
 
                 msg.link.obj = xf;
-                msg.link.ringParent = &D_01B008E8;
-                msg.link.parent = &D_01B006C0;
+                msg.link.ringParent = &g_scene_root;
+                msg.link.parent = &g_root_mat;
                 msg.link.n0 = &pos->position;
-                msg.link.n1 = &D_01B00690;
+                msg.link.n1 = &g_root_rot;
                 msg.link.n2 = scl;
-                func_01B097A0(&msg.link);
+                EgoStdMat_init(&msg.link);
                 xf->order = 1;
 
                 msg.part.obj = ppp;
-                msg.part.parent = &D_01B00908;
+                msg.part.parent = &g_effect_root;
                 msg.part.transform = xf;
-                msg.part.res = D_01B0DCD4;
-                msg.part.heap = &D_01B0DCA8;
+                msg.part.res = g_particle_cfg;
+                msg.part.heap = &g_particle_heap_mgr;
                 msg.part.idx = 2;
-                func_01B0B900(&msg.part);
+                EgoNdPart_init(&msg.part);
 
                 eff->frame = 0;
                 eff->state++;
@@ -310,11 +310,11 @@ retry:
             /* fallthrough */
         case 41:
             if (eff->frame > 24) {
-                D_01B01960.f30 = 1.0f;
-                D_01B01960.f34 = 1.0f;
-                D_01B01960.f38 = 1.0f;
-                D_01B01960.f3C = 1.0f;
-                msg.fade.obj = &D_01B01960;
+                g_bg_light.f30 = 1.0f;
+                g_bg_light.f34 = 1.0f;
+                g_bg_light.f38 = 1.0f;
+                g_bg_light.f3C = 1.0f;
+                msg.fade.obj = &g_bg_light;
                 msg.fade.mode = 0;
                 msg.fade.step = 0.025f;
                 msg.fade.value = 1.0f;

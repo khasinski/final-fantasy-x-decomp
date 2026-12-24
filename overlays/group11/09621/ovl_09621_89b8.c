@@ -2,7 +2,7 @@
 #include "vector_ops.h"
 #include "ovl_resident.h"
 
-extern JechtShotCamera D_01B00D20;
+extern JechtShotCamera g_camera_task;
 
 extern void op_et_tex_load_triger(int);
 extern int op_oef2_tex_clut_cue_check(int);
@@ -30,49 +30,49 @@ void jecht_shot_scene_task(EgoTaskCall *call)
 again:
     switch (w->state) {
     case 0:
-        ego_tgts_init(&w->targets, &D_01B00BB0, D_01B007BC, 0, 0);
-        ego_vec_init(&w->bodyPosition, &D_01B00BB0);
+        ego_tgts_init(&w->targets, &g_scene_root, D_01B007BC, 0, 0);
+        ego_vec_init(&w->bodyPosition, &g_scene_root);
         ego_chr_get_pos(w->actor, &w->bodyPosition.v);
         w->bodyPosition.v.w = 1.0f;
-        ego_ivec_init(&w->bodyRotation, &D_01B00BB0);
+        ego_ivec_init(&w->bodyRotation, &g_scene_root);
         w->bodyRotation.v.x = 0;
         w->bodyRotation.v.y = 0x10000;
         w->bodyRotation.v.z = 0;
-        ego_vec_init(&w->bodyScale, &D_01B00BB0);
+        ego_vec_init(&w->bodyScale, &g_scene_root);
         ego_chr_get_scale(w->actor, &w->bodyScale.v);
-        ego_std_mat_init(&w->bodyFrame, &D_01B00BB0, &D_01B00970, &w->bodyPosition, &w->bodyRotation, &w->bodyScale);
+        ego_std_mat_init(&w->bodyFrame, &g_scene_root, &g_root_mat, &w->bodyPosition, &w->bodyRotation, &w->bodyScale);
         ego_chr_set_org_mtx(w->actor, &w->bodyFrame);
-        ego_bone_mat_init(&w->footBone, &D_01B00BB0, &D_01B008E0, &D_01B00940, &D_01B00910);
+        ego_bone_mat_init(&w->footBone, &g_scene_root, &g_root_pos, &D_01B00940, &D_01B00910);
         w->footBone.chr = (struct Chr *)*(sptr *)&w->actor->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
         w->footBone.bone = 70;
-        ego_flash_init(&w->flash, &D_01B00BF0);
+        ego_flash_init(&w->flash, &g_effect_root);
         jecht_shot_caster_motion_start(&w->motion, w->actor, &w->bodyFrame);
         w->state = 10;
-        ego_se_init(&w->sound, &D_01B00BB0, &D_01B00970, &D_01B008E0, D_01B0070C, 0);
+        ego_se_init(&w->sound, &g_scene_root, &g_root_mat, &g_root_pos, g_tex_se_oef2, 0);
         w->sound.flags |= 6;
         ego_se_start(&w->sound, 0);
         break;
     case 10:
-        ego_bone_mat_init(&w->handBone, &D_01B00BB0, &D_01B008E0, &D_01B00940, &D_01B00910);
+        ego_bone_mat_init(&w->handBone, &g_scene_root, &g_root_pos, &D_01B00940, &D_01B00910);
         w->handBone.chr = (struct Chr *)*(sptr *)&w->actor->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
         w->handBone.bone = 12;
-        ego_rt_pos2_init(&w->left, &D_01B00BB0, &w->handBone.base);
+        ego_rt_pos2_init(&w->left, &g_scene_root, &w->handBone.base);
         w->left.translation[0] = 1.65f;
         w->left.translation[1] = -0.14f;
         w->left.translation[2] = -0.4f;
-        ego_rt_pos2_init(&w->right, &D_01B00BB0, &w->handBone.base);
+        ego_rt_pos2_init(&w->right, &g_scene_root, &w->handBone.base);
         w->right.translation[0] = 1.65f;
         w->right.translation[1] = -0.14f;
         w->right.translation[2] = 0.4f;
-        ego_vec_init(&w->handScale, &D_01B00BB0);
+        ego_vec_init(&w->handScale, &g_scene_root);
         w->handScale.v.x = 1.0f;
         w->handScale.v.y = 1.0f;
         w->handScale.v.z = 1.0f;
         w->handScale.v.w = 0.05f;
-        ego_std_mat_init(&w->leftFrame, &D_01B00BB0, &D_01B00970, &w->left.node, &D_01B00940, &w->handScale);
-        ego_part_init(&w->leftGlow, &D_01B00BF0, &w->leftFrame, D_01B17EB4, &D_01B17E88, 6);
-        ego_std_mat_init(&w->rightFrame, &D_01B00BB0, &D_01B00970, &w->right.node, &D_01B00940, &w->handScale);
-        ego_part_init(&w->rightGlow, &D_01B00BF0, &w->rightFrame, D_01B17EB4, &D_01B17E88, 6);
+        ego_std_mat_init(&w->leftFrame, &g_scene_root, &g_root_mat, &w->left.node, &D_01B00940, &w->handScale);
+        ego_part_init(&w->leftGlow, &g_effect_root, &w->leftFrame, g_particle_cfg, &g_particle_heap_mgr, 6);
+        ego_std_mat_init(&w->rightFrame, &g_scene_root, &g_root_mat, &w->right.node, &D_01B00940, &w->handScale);
+        ego_part_init(&w->rightGlow, &g_effect_root, &w->rightFrame, g_particle_cfg, &g_particle_heap_mgr, 6);
         w->state = 20;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 20:
@@ -81,19 +81,19 @@ again:
         /* fallthrough */
     case 21:
         if (w->timer <= 0) {
-            ego_vec_init(&w->position, &D_01B00BB0);
+            ego_vec_init(&w->position, &g_scene_root);
             w->position.v.x = -15.0f;
             w->position.v.y = 19.7f;
             w->position.v.z = -57.0f;
             w->position.v.w = 1.0f;
-            ego_vec_init(&w->scale, &D_01B00BB0);
+            ego_vec_init(&w->scale, &g_scene_root);
             w->scale.v.x = 1.0f;
             w->scale.v.y = 1.0f;
             w->scale.v.z = 1.0f;
             w->scale.v.w = 6.0f;
-            ego_std_mat_init(&w->effectFrame, &D_01B00BB0, &w->bodyFrame, &w->position, &D_01B00940, &w->scale);
-            ego_part_init(&w->effect, &D_01B00BF0, &w->effectFrame, D_01B17EB4, &D_01B17E88, 7);
-            ego_bg_val_l_init(&w->light, &D_01B00BF0);
+            ego_std_mat_init(&w->effectFrame, &g_scene_root, &w->bodyFrame, &w->position, &D_01B00940, &w->scale);
+            ego_part_init(&w->effect, &g_effect_root, &w->effectFrame, g_particle_cfg, &g_particle_heap_mgr, 7);
+            ego_bg_val_l_init(&w->light, &g_effect_root);
             screen_shake_start(w->shake, 1.0f, 2.0f, 4.0f, 8.0f, 1.0f, 0.0f, 15.0f, 0);
             w->state = 40;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -144,26 +144,26 @@ again:
             w->scale.v.y = 1.0f;
             w->scale.v.z = 1.0f;
             w->scale.v.w = 0.36f;
-            w->effectFrame.u120.p.parent = &D_01B00970;
-            w->effectFrame.n0 = &D_01B008E0;
+            w->effectFrame.u120.p.parent = &g_root_mat;
+            w->effectFrame.n0 = &g_root_pos;
             if (!(w->effect.flags & 4)) {
                 ego_part_free(&w->effect);
             }
             ego_part_stop(&w->effect);
-            ego_part_init(&w->effect, &D_01B00BF0, &w->effectFrame, D_01B17EB4, &D_01B17E88, 3);
+            ego_part_init(&w->effect, &g_effect_root, &w->effectFrame, g_particle_cfg, &g_particle_heap_mgr, 3);
             jecht_shot_meteor_start(&w->meteor, &w->footBone.base, &w->bodyFrame, w->shake);
             w->state = 50;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 50:
-        if (D_01B00D20.state >= 170) {
+        if (g_camera_task.state >= 170) {
             ego_part_set_active(&w->effect, 0);
             w->state++;
         }
         break;
     case 51:
-        if (D_01B00D20.state >= 410) {
+        if (g_camera_task.state >= 410) {
             ego_part_set_active(&w->effect, 1);
             w->state = 60;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -222,8 +222,8 @@ again:
                 ego_part_free(&w->effect);
             }
             ego_part_stop(&w->effect);
-            ego_part_init(&w->effect, &D_01B00BF0, &w->effectFrame, D_01B17EB4, &D_01B17E88, 8);
-            op_oef2_tex_clut_cue_multi(D_01B0070C, 21, 25, 2);
+            ego_part_init(&w->effect, &g_effect_root, &w->effectFrame, g_particle_cfg, &g_particle_heap_mgr, 8);
+            op_oef2_tex_clut_cue_multi(g_tex_se_oef2, 21, 25, 2);
             v.x = 200.0f;
             v.y = 200.0f;
             v.z = 200.0f;
@@ -250,8 +250,8 @@ again:
                     ego_part_free(&w->leftGlow);
                 }
                 ego_part_stop(&w->leftGlow);
-                ego_part_init(&w->leftGlow, &D_01B00BF0, &w->leftFrame, D_01B17EB4, &D_01B17E88, 12);
-                ego_se_init(&w->finish, &D_01B00BB0, &D_01B00970, &D_01B008E0, D_01B0070C, 3);
+                ego_part_init(&w->leftGlow, &g_effect_root, &w->leftFrame, g_particle_cfg, &g_particle_heap_mgr, 12);
+                ego_se_init(&w->finish, &g_scene_root, &g_root_mat, &g_root_pos, g_tex_se_oef2, 3);
                 w->finish.flags |= 6;
                 ego_se_start(&w->finish, 0);
                 for (i = 0; i < w->targets.count; i++) {
@@ -275,7 +275,7 @@ again:
     case 65:
         if (op_oef2_tex_clut_cue_check(2) == 0) {
             w->handScale.v.w = 0.05f;
-            ego_part_init(&w->leftGlow, &D_01B00BF0, &w->leftFrame, D_01B17EB4, &D_01B17E88, 0);
+            ego_part_init(&w->leftGlow, &g_effect_root, &w->leftFrame, g_particle_cfg, &g_particle_heap_mgr, 0);
             for (i = 0; i < w->targets.count; i++) {
                 w->hits[i].state = 10000;
             }
@@ -302,8 +302,8 @@ again:
             ego_tgts_free(&w->targets);
             ego_task_unlink(call->task);
             op_et_tex_load_triger(1);
-            ego_blur_detach(&D_01B00C60);
-            ego_blur_free(&D_01B00C60);
+            ego_blur_detach(&g_screen_blur);
+            ego_blur_free(&g_screen_blur);
         }
         break;
     }

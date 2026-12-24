@@ -29,7 +29,7 @@ typedef struct {
 void energy_rain_beams_task(void) {
     float mat[16];
     float vec[4];
-    u8 *s = D_01B09358;
+    u8 *s = g_scene_work;
     Item1CA0_09436_1ca0 *it;
     s32 i;
 
@@ -50,7 +50,7 @@ void energy_rain_beams_task(void) {
             animated_trail_draw(it->unk170, mat, vec);
             if (it->unk3A0 == 0) {
                 u8 *obj = it->unk40;
-                particle_mgr_start(D_01B09290, obj, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(g_particle_mgr, obj, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->unk40 + 0xD0, it->p30);
                 *(float *)(obj + 0xD4) -= 0.5f;

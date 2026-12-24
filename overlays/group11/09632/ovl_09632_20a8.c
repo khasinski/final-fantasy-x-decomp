@@ -34,7 +34,7 @@ typedef struct {
     int wE14;
 } Ovl09632State_20a8;
 
-extern Ovl09632State_20a8 *D_01B096A0;
+extern Ovl09632State_20a8 *g_scene_work;
 
 
 extern void effect_target_set_org_mtx(int, void *);
@@ -52,15 +52,15 @@ void yojimbo_summon_petals_loop_task(P8Task *);
 
 void dark_yojimbo_summon_petals_start(void)
 {
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
     P8PObj *m1 = &s->sub130;
 
-    particle_mgr_start(D_01B09558, m1, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, m1, 1, 0, 0, 0, 0.01f);
     MMI_COPY_VEC_A3(m1->trans.f, s->vecC10);
     m1->rot.v.y = s->fE08;
     m1->trans.f[1] -= 3000.0f;
 
-    particle_mgr_start(D_01B09558, &s->sub000, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, &s->sub000, 0, 0, 0, 0, 0.02f);
     MMI_COPY_VEC_A3(s->sub000.trans.f, s->vecC10);
     s->sub000.rot.v.y = s->fE08;
     s->sub000.trans.f[1] -= 3000.0f;
@@ -69,13 +69,13 @@ void dark_yojimbo_summon_petals_start(void)
 void dark_yojimbo_summon_portal_close_fade(void)
 {
     u8 buf[0x10];
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
     SubObjD80 *d = &s->subD80;
 
     effect_screen_fade_gray_start(d, 1, 0, 0.0f, 0.3f);
     d->f0C = 0.0f;
     d->f1C = 1.0f;
-    particle_mgr_free(D_01B09558, &s->sub980);
+    particle_mgr_free(g_particle_mgr, &s->sub980);
     s->sub130.trans.f[1] = s->vecC10[1];
     s->sub000.trans.f[1] = s->vecC10[1];
     effect_get_saved_back_color(buf);
@@ -84,7 +84,7 @@ void dark_yojimbo_summon_portal_close_fade(void)
 
 void yojimbo_summon_petals_loop_task(P8Task *task)
 {
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
     P8PObj *m;
 
     s->wE14--;
@@ -96,7 +96,7 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
     if (m == 0) {
         return;
     }
-    particle_mgr_start(D_01B09558, m, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, m, 1, 0, 0, 0, 0.01f);
     MMI_COPY_VEC_A3(m->trans.f, s->vecC10);
     m->rot.v.y = s->fE08;
 
@@ -104,14 +104,14 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
     if (m == 0) {
         return;
     }
-    particle_mgr_start(D_01B09558, m, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, m, 0, 0, 0, 0, 0.02f);
     MMI_COPY_VEC_A3(m->trans.f, s->vecC10);
     m->rot.v.y = s->fE08;
 }
 
 void yojimbo_summon_petals_loop_start(void)
 {
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
     P8Task *t;
 
     s->wE14 = 1;
@@ -123,7 +123,7 @@ void yojimbo_summon_petals_loop_start(void)
 
 void yojimbo_summon_petals_loop_stop(void)
 {
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
 
     if (s->taskE00 != 0) {
         effect_task_free(s->taskE00);
@@ -133,7 +133,7 @@ void yojimbo_summon_petals_loop_stop(void)
 
 void dark_yojimbo_summon_gate_show_raised(void)
 {
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
 
     effect_target_set_org_mtx(1, s->subB10);
     MMI_COPY_VEC_A3(s->vecBF0, s->vecBD0);
@@ -157,7 +157,7 @@ void yojimbo_summon_offset_yojimbo(void)
 {
     float v0[4];
     float v1[4];
-    Ovl09632State_20a8 *s = D_01B096A0;
+    Ovl09632State_20a8 *s = g_scene_work;
 
     v0[0] = 0.0f;
     v0[1] = s->fE08;

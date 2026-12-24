@@ -19,8 +19,8 @@ typedef struct {
     s32 val;
 } MsgC458;
 
-extern void func_01B137F8(void *msg);
-extern void func_01B138D8(void *msg);
+extern void EgoChr_check_motion_thunk(void *msg);
+extern void EgoChr_play_motion_thunk(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
 void thors_hammer_caster_task(CtxC458 *ctx)
@@ -43,7 +43,7 @@ retry:
             break;
         case 11:
             m0.p00 = o->p1C;
-            func_01B137F8(&m0);
+            EgoChr_check_motion_thunk(&m0);
             if (m0.val != 0) {
                 o->state = 20;
                 goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -53,7 +53,7 @@ retry:
             MsgC458 *p = &m1;
             m1.p00 = o->p1C;
             p->val = 185;
-            func_01B138D8(p);
+            EgoChr_play_motion_thunk(p);
             o->state++;
             break;
         }
@@ -63,13 +63,13 @@ retry:
             MsgC458 *p = &m1;
             m1.p00 = o->p1C;
             p->val = 186;
-            func_01B138D8(p);
+            EgoChr_play_motion_thunk(p);
             o->state++;
             break;
         }
         case 31:
             m1.p00 = o->p1C;
-            func_01B137F8(&m1);
+            EgoChr_check_motion_thunk(&m1);
             if (m1.val != 0) {
                 o->state = 40;
                 goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -79,7 +79,7 @@ retry:
             MsgC458 *p = &m2;
             m2.p00 = o->p1C;
             p->val = 187;
-            func_01B138D8(p);
+            EgoChr_play_motion_thunk(p);
             o->state++;
             break;
         }
@@ -89,18 +89,18 @@ retry:
             MsgC458 *p = &m2;
             m2.p00 = o->p1C;
             p->val = 190;
-            func_01B138D8(p);
+            EgoChr_play_motion_thunk(p);
             o->state++;
             break;
         }
         case 51:
             m2.p00 = o->p1C;
-            func_01B137F8(&m2);
+            EgoChr_check_motion_thunk(&m2);
             if (m2.val != 0) {
                 MsgC458 *p = &m3;
                 m3.p00 = o->p1C;
                 p->val = 188;
-                func_01B138D8(p);
+                EgoChr_play_motion_thunk(p);
                 o->state++;
             }
             break;
@@ -110,18 +110,18 @@ retry:
             MsgC458 *p = &m3;
             m3.p00 = o->p1C;
             p->val = 189;
-            func_01B138D8(p);
+            EgoChr_play_motion_thunk(p);
             o->state++;
             break;
         }
         case 61:
             m3.p00 = o->p1C;
-            func_01B137F8(&m3);
+            EgoChr_check_motion_thunk(&m3);
             if (m3.val != 0) {
                 MsgC458 *p = &m4;
                 m4.p00 = o->p1C;
                 p->val = 188;
-                func_01B138D8(p);
+                EgoChr_play_motion_thunk(p);
                 o->w30 = 0;
                 o->state++;
             }

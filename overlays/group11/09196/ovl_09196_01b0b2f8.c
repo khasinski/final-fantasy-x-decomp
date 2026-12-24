@@ -43,13 +43,13 @@ typedef struct ArgB390_09196_01b0b2f8 {
     u8 *ptr2;       /* 0x10 */
 } ArgB390_09196_01b0b2f8;
 
-extern EgoClass D_01B05D70; /* EgoVecStk */
+extern EgoClass g_ego_vec_stk_class; /* EgoVecStk */
 
 void EgoVecStk_init(ArgB2F8 *a)
 {
     EgoVecStk *n = a->n;
     EgoVecStk *p = a->p;
-    n->klass = &D_01B05D70;
+    n->klass = &g_ego_vec_stk_class;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;

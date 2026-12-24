@@ -3,27 +3,27 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-extern float D_01B007D0;
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
-extern Slot80 D_01B00BC0[];
-extern int D_01B012C0;
-extern int D_01B012C8;
-extern char D_01B04C70[];
+extern float g_swim_float_move_y;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_floatmove_parts[];
+extern int g_effect_frame;
+extern int g_yuna_chr;
+extern char g_msg_s2_floatmove_init[];
 
 
 extern void chr_get_elem_mtx_normalized(int, int, void *);
 extern void mtx_make_scale_uniform(void *, float);
 extern void mtx_look_dir(void *, void *);
-extern int func_01B03970(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void func_01B04860(void *, float);
 
 int macalania_spring3_floatmove_init(Slot80 *p)
 {
-    func_01B03970(D_01B04C70, D_01B012C0);
-    g_PppCurrentHeapMgr = &D_01B00808;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 10), 1);
-    if (p - D_01B00BC0 == 0) {
+    effect_debug_log(g_msg_s2_floatmove_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 10), 1);
+    if (p - g_floatmove_parts == 0) {
         p->pose.position.x = 0.0f;
         p->pose.position.y = 0.0f;
         p->pose.position.z = 2.0f;
@@ -53,19 +53,19 @@ int macalania_spring3_floatmove_update(Slot80 *p)
     float v0[4];
     float v1[4];
 
-    if (p - D_01B00BC0 == 0) {
-        chr_get_elem_mtx_normalized(D_01B012C8, 0x64, m1);
+    if (p - g_floatmove_parts == 0) {
+        chr_get_elem_mtx_normalized(g_yuna_chr, 0x64, m1);
         sceVu0CopyVector(v0, m1[1]);
         sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
     } else {
-        chr_get_elem_mtx_normalized(D_01B012C8, 7, m1);
+        chr_get_elem_mtx_normalized(g_yuna_chr, 7, m1);
         sceVu0CopyVector(v0, m1[0]);
         sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
     }
     v0[1] = 0.0f;
     mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
-    m0[3][1] = D_01B007D0;
+    m0[3][1] = g_swim_float_move_y;
     sceVu0ApplyMatrix(v1, m0, &p->pose.position.x);
     sceVu0CopyVector(m0[3], v1);
     func_01B04860(m0, 20.0f);
@@ -74,12 +74,12 @@ int macalania_spring3_floatmove_update(Slot80 *p)
     sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00808;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00808;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B00808;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 10), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 10), 1);
     }
     return 1;
 }

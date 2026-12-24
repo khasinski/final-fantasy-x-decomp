@@ -2,15 +2,15 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00628[];
-extern void *D_01B00924;
-extern int D_01B09178;
-extern int D_01B091C0;
-extern void *D_01B091C4;
-extern EffectScript D_01B091C8;
-extern void *D_01B0924C;
-extern u8 D_01B6F700[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern void *g_shape_packet_ptr;
+extern int g_effect_id;
+extern int g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern void *g_shape_packet_buf;
+extern u8 g_work_mem[];
 
 extern void MsEffectTerminate(int);
 extern void slice_dice_init_state(void);
@@ -33,18 +33,18 @@ void slice_dice_particle_task(P8Task *);
 
 int slice_dice_scene_start(void)
 {
-    u8 *base = D_01B6F700;
-    P8PppMgr *particles = &D_01B09180;
+    u8 *base = g_work_mem;
+    P8PppMgr *particles = &g_particle_mgr;
     P8Task *t;
 
-    D_01B091C4 = base + 0x40000;
-    D_01B091C0 = 0;
-    D_01B0924C = base + 0x140000;
-    D_01B09248 = (TargetScene *)(base + 0x190000);
-    particles->cfg = P8ParticleConfig(D_01B0ED00, 0);
-    particle_mgr_init(particles, D_01B00040, base, 0x40000);
+    g_ppp_packet_buf = base + 0x40000;
+    g_particle_heap_buf = 0;
+    g_shape_packet_buf = base + 0x140000;
+    g_scene_work = (TargetScene *)(base + 0x190000);
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, base, 0x40000);
     slice_dice_init_state();
-    effect_script_start(&D_01B091C8, D_01B00628);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(slice_dice_script_task);
     t->group = 1;
@@ -58,14 +58,14 @@ int slice_dice_scene_start(void)
 
 void slice_dice_script_task(P8Task *task)
 {
-    TargetScene *scene = D_01B09248;
+    TargetScene *scene = g_scene_work;
     int scriptDone;
     int motionDone;
 
     shape_draw_work_reset();
-    D_01B00924 = D_01B0924C;
-    scriptDone = effect_script_run(&D_01B091C8);
-    motionDone = effect_motion_seq_update(&D_01B09228);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    scriptDone = effect_script_run(&g_scene_script);
+    motionDone = effect_motion_seq_update(&g_caster_motion_seq);
     if (scriptDone != 0 && motionDone != 0) {
         scene->done = 1;
         slice_dice_restore_target_weights();
@@ -75,10 +75,10 @@ void slice_dice_script_task(P8Task *task)
 
 void slice_dice_particle_task(P8Task *task)
 {
-    TargetScene *scene = D_01B09248;
-    int idle = particle_mgr_update(&D_01B09180, D_01B091C4);
+    TargetScene *scene = g_scene_work;
+    int idle = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
 
     if (idle == 1 && animated_particle_pool_get_active_count() == 0 && scene->done == 1) {
-        MsEffectTerminate(D_01B09178);
+        MsEffectTerminate(g_effect_id);
     }
 }

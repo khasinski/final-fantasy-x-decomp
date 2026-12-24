@@ -38,11 +38,11 @@ retry:
             EgoFloat4 matrix[4];
             EgoFloat4 offset;
 
-            ego_chr_init(&s->characters[0], &D_01B009F8, 0x14, 0);
-            ego_chr_init(&s->characters[1], &D_01B009F8, 0x15, 0);
-            ego_chr_init(&s->characters[2], &D_01B009F8, 0x16, 0);
-            ego_chr_init(&s->characters[3], &D_01B009F8, 0x17, 0);
-            ego_chr_init(&s->characters[4], &D_01B009F8, 0x18, 0);
+            ego_chr_init(&s->characters[0], &g_scene_root, 0x14, 0);
+            ego_chr_init(&s->characters[1], &g_scene_root, 0x15, 0);
+            ego_chr_init(&s->characters[2], &g_scene_root, 0x16, 0);
+            ego_chr_init(&s->characters[3], &g_scene_root, 0x17, 0);
+            ego_chr_init(&s->characters[4], &g_scene_root, 0x18, 0);
 
             s->characters[0].i70 = 1;
             Ch_EffectSetEffectLevel(s->characters[0].chr, Ch_EffectGetEffectLevel(s->characters[0].chr) & ~0x30);
@@ -50,14 +50,14 @@ retry:
             ego_death_burst_spawner_start(&s->spawner, &s->characters[0]);
             ego_death_cluster_start(&s->cluster, &s->characters[1]);
 
-            ego_flash_init(&s->flash, &D_01B00A18);
+            ego_flash_init(&s->flash, &g_effect_root);
             s->flash.color.x = s->flash.color.y = s->flash.color.z = 255.0f;
             s->flash.color.w = 128.0f;
             s->flash.targetColor.x = s->flash.targetColor.y = s->flash.targetColor.z = 0.0f;
             s->flash.targetColor.w = 128.0f;
             ego_flash_start_fade_and_detach(&s->flash, 0.025f, 1);
 
-            ego_vec_init(&s->blastPosition, &D_01B009F8);
+            ego_vec_init(&s->blastPosition, &g_scene_root);
             offset.x = 0.0f;
             offset.y = 0.0f;
             offset.z = -1000.0f;
@@ -65,7 +65,7 @@ retry:
             ego_chr_get_root_mtx(&s->characters[0], matrix);
             sceVu0ApplyMatrix(&s->blastPosition.v, matrix, &offset);
 
-            ego_se_init(&s->sound, &D_01B009F8, &D_01B007D0, &s->blastPosition, D_01B00618, 0);
+            ego_se_init(&s->sound, &g_scene_root, &g_root_mat, &s->blastPosition, g_effect_oef2, 0);
             ego_se_start(&s->sound, 0);
 
             s->timer = 30;
@@ -81,13 +81,13 @@ retry:
             break;
         case 10:
             if (s->timer <= 0) {
-                ego_vec_init(&s->blastScale, &D_01B009F8);
+                ego_vec_init(&s->blastScale, &g_scene_root);
                 s->blastScale.v.x = 1.0f;
                 s->blastScale.v.y = 1.0f;
                 s->blastScale.v.z = 1.0f;
                 s->blastScale.v.w = 0.3f;
-                ego_std_mat_init(&s->blastTransform, &D_01B009F8, &D_01B007D0, &s->blastPosition, &D_01B007A0, &s->blastScale);
-                ego_part_init(&s->blast, &D_01B00A18, &s->blastTransform, D_01B12D24, &D_01B12CF8, 0);
+                ego_std_mat_init(&s->blastTransform, &g_scene_root, &g_root_mat, &s->blastPosition, &g_root_rot, &s->blastScale);
+                ego_part_init(&s->blast, &g_effect_root, &s->blastTransform, g_particle_cfg, &g_particle_heap_mgr, 0);
 
                 s->spawner.state = 10000;
                 s->motion.state = 10000;

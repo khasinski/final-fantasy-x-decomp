@@ -5,8 +5,8 @@ extern void power_wave_orb_decay_task(EgoTaskCall *);
 
 #define SHARED_FN power_wave_orb_decay_start
 #define SHARED_TASK power_wave_orb_decay_task
-#define SHARED_RES D_01B181CC
-#define SHARED_HEAP D_01B181A0
+#define SHARED_RES g_particle_cfg
+#define SHARED_HEAP g_particle_heap_mgr
 #include "shared/func_01B0B3B8_09622.inc.c"
 #undef SHARED_FN
 #undef SHARED_TASK

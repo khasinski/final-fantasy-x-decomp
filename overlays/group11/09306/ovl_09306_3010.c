@@ -1,6 +1,6 @@
 #include "p6_overlay.h"
 
-extern EgoClass D_01B01830; /* EgoSpinAng */
+extern EgoClass g_ego_spin_ang_class; /* EgoSpinAng */
 
 typedef struct {
     EgoNode node;
@@ -36,5 +36,5 @@ void EgoSpinAng_init(Arg3010 *a)
         p->count++;
     }
     o->f48 = a->f08;
-    a->obj->node.klass = &D_01B01830;
+    a->obj->node.klass = &g_ego_spin_ang_class;
 }

@@ -2,13 +2,13 @@
 #include "ovl_09468_node.h"
 #include "ovl_resident.h"
 
-extern EgoClass g_ovl_dat_1650; /* EgoWotPart */
+extern EgoClass g_ego_wot_part_class; /* EgoWotPart */
 extern void EgoWotPart_draw_cb(void *arg0, void *arg1);
 
 void EgoWotPart_init(Msg2AC8 *m) {
     Ovl9468Node *o = m->obj;
     Ovl9468Node *p = m->parent;
-    o->klass = &g_ovl_dat_1650;
+    o->klass = &g_ego_wot_part_class;
     o->b1A = 0xFF;
     o->head = o;
     o->tail = o;

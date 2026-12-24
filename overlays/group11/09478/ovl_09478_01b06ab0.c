@@ -8,7 +8,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void zanmato_slash_wave_start(void)
 {
-    u8 *s1 = D_01B102F0;
+    u8 *s1 = g_scene;
 
     particle_mgr_free(D_01B101A8, s1 + 0x980);
     particle_mgr_start(D_01B101A8, s1, 0, 0, 0, 0, 0.009f);

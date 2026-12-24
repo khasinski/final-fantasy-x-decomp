@@ -21,20 +21,20 @@ typedef struct {
     s32 idx;
 } State33f0;
 
-extern State33f0 *D_01B0BD58;
-extern u8 D_01B0BC30[];
+extern State33f0 *g_scene_work;
+extern u8 g_particle_mgr[];
 extern void diamond_dust_track_hand_pos(void);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 
 void diamond_dust_hand_charge_start(void)
 {
-    State33f0 *s = D_01B0BD58;
+    State33f0 *s = g_scene_work;
     Item33f0 *obj = &s->items[2];
     Item33f0 *cur;
     BlurTrack *p;
 
-    particle_mgr_start(D_01B0BC30, obj, 2, 0, 0, 0, 0.11f);
+    particle_mgr_start(g_particle_mgr, obj, 2, 0, 0, 0, 0.11f);
     {
         void (*fn)(void) = diamond_dust_track_hand_pos;
         s32 v80 = 0x50;

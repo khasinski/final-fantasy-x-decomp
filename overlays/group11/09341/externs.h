@@ -2,8 +2,8 @@
 #define OVL_09341_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09341. */
-extern unsigned char D_01B009B8[];
-extern unsigned char D_01B009D8[];
-extern unsigned char D_01B0DEC0[];
+extern unsigned char g_scene_root[];
+extern unsigned char g_effect_root[];
+extern unsigned char g_particle_heap_mgr[];
 
 #endif /* OVL_09341_EXTERNS_H */

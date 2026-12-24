@@ -9,7 +9,7 @@ void zanmato_screen_overlay_start(void)
     u8 *sub = g_state_db20 + 0x260;
     float s = effect_camera_get_depth_scale() * 0.0005f;
 
-    particle_mgr_start(g_sym_d9d8, sub, 2, 0, 0, 0, s);
+    particle_mgr_start(g_particle_mgr, sub, 2, 0, 0, 0, s);
     {
         u32 two = 2;
         void *fn = zanmato_screen_overlay_sync_cam;

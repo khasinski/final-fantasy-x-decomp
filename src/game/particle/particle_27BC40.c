@@ -388,7 +388,7 @@ void pppDrawShapeFieldSpdDraw(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0027C8B0(ParticleGifPacket *packet) {
+void pppDrawShapeFieldSpdPacketDraw(ParticleGifPacket *packet) {
     prcPacketDataDraw(packet);
 }
 

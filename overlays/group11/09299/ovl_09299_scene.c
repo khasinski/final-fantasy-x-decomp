@@ -7,30 +7,30 @@
 extern int D_01B00728;
 extern int D_01B0072C;
 extern int D_01B00730;
-extern u8 *D_01B00734;
-extern u8 *D_01B00738;
-extern int D_01B0073C;
-extern Oef2Hdr *D_01B00740;
-extern HeapCfg *D_01B00744;
-extern HeapMgr D_01B00748;
-extern void *D_01B00904;
-extern char D_01B01B08[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern void *g_monster4_chr;
+extern char g_msg_monster4[];
 void *AtelGetCharHandleFromBindPC2(int);
-extern int D_01B00900;
-extern TtRing D_01B00908;
-extern TtEnt D_01B006F8[];
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B01B80[];
-extern u8 D_01B5D360[];
-extern char D_01B01AF8[];
+extern int g_effect_frame;
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
+extern char g_msg_op_effect_init[];
 extern char D_01B01B18[];
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-int func_01B016D8(char *fmt, ...);
-void func_01B01708(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
+void effect_debug_error(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
@@ -40,33 +40,33 @@ int event_death_effect_init(int a)
     u8 *base;
     HeapCfg *c;
 
-    func_01B016D8(D_01B01AF8);
-    base = D_01B5D360;
-    D_01B00734 = base;
-    D_01B00738 = base + 0x80000;
-    D_01B0073C = a;
-    D_01B00740 = (Oef2Hdr *)D_01B01B80;
-    op_oef2_set2(D_01B00740);
-    op_oef2_tex_clut_cue_multi(D_01B00740, 0, 1000, 0x2000);
-    D_01B00744 = op_oef2_a_get(D_01B00740, 8, 0);
-    _pppInitData(D_01B00744, D_01B00040);
-    pppInitEnv(&D_01B00748, D_01B00744, D_01B00734, 0x80000);
-    c = D_01B00744;
-    BindParticleResources(&D_01B00748, c);
-    timed_effect_ring_init(&D_01B00908, D_01B006F8, 2);
-    D_01B00904 = AtelGetCharHandleFromBindPC2(23);
-    if (D_01B00904 == 0) {
-        func_01B01708(D_01B01B08);
+    effect_debug_log(g_msg_op_effect_init);
+    base = g_work_mem;
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x80000;
+    g_effect_id = a;
+    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 2);
+    g_monster4_chr = AtelGetCharHandleFromBindPC2(23);
+    if (g_monster4_chr == 0) {
+        effect_debug_error(g_msg_monster4);
     }
     return 1;
 }
 
-int func_01B01090(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B01098(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -74,7 +74,7 @@ int func_01B01098(void)
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00728
 #define SHARED_S2 D_01B0072C
-#define SHARED_S3 D_01B0073C
+#define SHARED_S3 g_effect_id
 #define SHARED_S4 D_01B00730
 #include "shared/func_01B010A0_09299.inc.c"
 #undef SHARED_FN
@@ -85,15 +85,15 @@ int func_01B01098(void)
 
 #define SHARED_FN timed_effect_flag_update
 #define SHARED_S1 D_01B00730
-#define SHARED_S2 D_01B00748
-#define SHARED_S3 D_01B00738
+#define SHARED_S2 g_particle_heap_mgr
+#define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 timed_effect_ring_update
-#define SHARED_S5 D_01B00908
+#define SHARED_S5 g_tt_scene
 #define SHARED_S6 timed_effect_ring_end
-#define SHARED_S7 func_01B016D8
+#define SHARED_S7 effect_debug_log
 #define SHARED_S8 D_01B01B18
-#define SHARED_S9 D_01B00900
-#define SHARED_S10 D_01B0073C
+#define SHARED_S9 g_effect_frame
+#define SHARED_S10 g_effect_id
 #include "shared/func_01B01158_09299.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -107,12 +107,12 @@ int func_01B01098(void)
 #undef SHARED_S9
 #undef SHARED_S10
 
-int func_01B01220(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B01228(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }

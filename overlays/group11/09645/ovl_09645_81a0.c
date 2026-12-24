@@ -19,13 +19,13 @@ typedef struct {
     EgdBlur *p;
 } Arg81A0;
 
-extern EgoClass D_01B05CB0; /* EgdBlur */
+extern EgoClass g_egd_blur_class; /* EgdBlur */
 
 void EgdBlur_init_zero_flag(Arg81A0 *a)
 {
     EgdBlur *n = a->n;
     EgdBlur *p = a->p;
-    n->klass = &D_01B05CB0;
+    n->klass = &g_egd_blur_class;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;

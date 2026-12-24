@@ -596,7 +596,7 @@ int _TOFirstInitMessageNamesp(TOMsgWindow *win)
         p = _TOGetMessageWH(win->id, p, &w, &h, win->fontMode, win->albhed | 3);
         if (win->creditName == 1) {
             if (w > 0) {
-                w += TOGetChangeMacroWidth(0, D_00323910, win->fontMode);
+                w += TOGetChangeMacroWidth(0, g_TONameSeparatorMacro, win->fontMode);
             }
             w0 = w;
             h = 0;
@@ -704,7 +704,7 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
         case 1:
             if (line == 0) {
                 if (win->creditName == 1 && win->prefixWords > 0) {
-                    u8 *macro = D_00323910;
+                    u8 *macro = g_TONameSeparatorMacro;
                     __asm__("" : "+r"(macro), "+r"(p));
                     TODrawChangeMacro2(win, macro, p);
                 }
@@ -818,7 +818,7 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
         case 1:
             if (line == 0) {
                 if (win->creditName == 1 && win->prefixWords > 0) {
-                    TODrawChangeMacro2(win, D_00323910, p);
+                    TODrawChangeMacro2(win, g_TONameSeparatorMacro, p);
                 }
                 start_x = p->box.x0;
             } else {
@@ -892,12 +892,12 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
     win->prefixWords = TOGetWordCountLimit(win->id, p, 3);
     win->totalWords = win->prefixWords;
     if (win->prefixWords > 0) {
-        win->totalWords += TOGetWordCountLimit(win->id, D_00323910, 0);
+        win->totalWords += TOGetWordCountLimit(win->id, g_TONameSeparatorMacro, 0);
     }
     if (win->creditName == 1) {
         p = _TOGetMessageWH(win->id, p, &w, &h, win->fontMode, win->albhed | 3);
         if (w > 0) {
-            w += TOGetChangeMacroWidth(win->id, D_00323910, win->fontMode);
+            w += TOGetChangeMacroWidth(win->id, g_TONameSeparatorMacro, win->fontMode);
         }
         win->prefixWidth = w;
         _TOGetMessageWH(win->id, p, &win->textW, &win->textH, win->fontMode, win->albhed | 1);
@@ -915,7 +915,7 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
     win->pageWords = TOGetWordCount(win->id, win->pageStart);
     if (win->creditName == 1) {
         if (win->prefixWords > 0) {
-            win->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
+            win->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, g_TONameSeparatorMacro));
         }
     }
     if (win->prefixWords > 0) {

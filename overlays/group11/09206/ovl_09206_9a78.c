@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern int D_01B115A4;
+extern int g_effect_camera_id;
 
 void effect_camera_track_step(EffectTrack *a0, EffectVec *a1);
 void effect_camera_roll_step(EffectRamp *a0, float *a1);
@@ -40,7 +40,7 @@ void effect_camera_update(EffectCamera *a0)
             sceVu0ApplyMatrix(&v1, a0, &a0->target);
         }
 
-        cam = D_01B115A4;
+        cam = g_effect_camera_id;
         MsCameraSetRect(cam, 1, &v0);
         MsCameraSetRect(cam, 0, &v1);
         MsCameraSetRoll(cam, a0->roll);

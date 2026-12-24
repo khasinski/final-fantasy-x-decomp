@@ -322,8 +322,8 @@ int MsSetChrVisibleEvent(int arg, s32 v) {
 }
 
 void MsReturnCameraVisible(void) {
-    if (D_003172F0.cameraVisibleChanged != 0) {
-        D_003172F0.cameraVisibleChanged = 0;
+    if (btl.cameraVisibleChanged != 0) {
+        btl.cameraVisibleChanged = 0;
         MsSetChrVisibleCameraAll(1);
     }
 }

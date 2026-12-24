@@ -21,7 +21,7 @@ typedef struct Arg3580 {
     EgoSpinVec *parent;
 } Arg3580;
 
-extern EgoClass D_01B02098; /* EgoSpinVec */
+extern EgoClass g_ego_spin_vec_class; /* EgoSpinVec */
 
 void EgoSpinVec_init(Arg3580 *a0)
 {
@@ -44,7 +44,7 @@ void EgoSpinVec_init(Arg3580 *a0)
         p->head = n;
         p->count += 1;
     }
-    a0->node->klass = &D_01B02098;
+    a0->node->klass = &g_ego_spin_vec_class;
     n->f44 = 0;
     n->f40 = 0;
     n->f3C = 0;

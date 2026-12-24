@@ -97,7 +97,7 @@ int MsCheckChrTouch(int id, BtlChr *c) {
     int r = -1;
     int check = 1;
 
-    if (c->actionState != 0 || ((D_003172F0.touchIgnoredChrs >> id) & 1) || (D_003172F0.cameraState != 0 && D_003172F0.commandQueue.count == 0) || D_003172F0.battlePhase == 0x1B) {
+    if (c->actionState != 0 || ((btl.touchIgnoredChrs >> id) & 1) || (btl.cameraState != 0 && btl.commandQueue.count == 0) || btl.battlePhase == 0x1B) {
         check = 0;
     }
     if (check != 0) {
@@ -111,8 +111,8 @@ int MsCheckChrTouch(int id, BtlChr *c) {
                 MsGetChrPos(i, pos2);
                 if (MsPointLen2D(pos1, pos2) < w) {
                     r = 0;
-                    D_003172F0.effects.bytes.actorId = i;
-                    D_003172F0.effects.bytes.effectId = 0xFC;
+                    btl.effects.bytes.actorId = i;
+                    btl.effects.bytes.effectId = 0xFC;
                     break;
                 }
             }

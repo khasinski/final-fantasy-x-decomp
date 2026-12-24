@@ -3,10 +3,10 @@
  */
 #include "common.h"
 
-void func_0029A890(void);
+void op_et_notice3_origin_on(void);
 
 int ultima_cleanup(void)
 {
-    func_0029A890();
+    op_et_notice3_origin_on();
     return 0;
 }

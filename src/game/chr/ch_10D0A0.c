@@ -146,13 +146,13 @@ s32 Ch_TextureSetClutBase(Chr *chr, s32 v, s32 w)
     return Ch_TextureSetBase(chr->clutUploads, chr->clutCount, w, v);
 }
 
-extern DmaChannel *D_00307F4C; /* DMA channel handle passed to sceDmaSend */
+extern DmaChannel *dmaVif1; /* DMA channel handle passed to sceDmaSend */
 void Ch_TextureLoadAnim(Chr *chr) {
     u64 sp[0xA00 / 8];
     u64 *temp_2;
 
     if (chr->textureAnim != 0) {
-        if (D_0057EAE8 != 0) {
+        if (g_ChrTextureAnimOn != 0) {
             temp_2 = chr_texanim_draw(chr->textureAnimSlot, sp, Ch_TextureGetImageAddr(chr, 0));
             if (temp_2 != sp) {
                 temp_2[1] = 0;
@@ -160,7 +160,7 @@ void Ch_TextureLoadAnim(Chr *chr) {
                 FlushCache(0);
                 do {
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
-                sceDmaSend(D_00307F4C, sp);
+                sceDmaSend(dmaVif1, sp);
                 do {
 
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */

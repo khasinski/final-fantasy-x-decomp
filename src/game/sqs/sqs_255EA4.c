@@ -8,17 +8,17 @@
 
 
 #if defined(_R5900) || defined(__R5900__)
-INCLUDE_HASM("game/sqs/sqs_255EA4", func_00255EA4);
+INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth01dec_split_check_end);
 
 INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth02dec_split);
 
-INCLUDE_HASM("game/sqs/sqs_255EA4", func_00256074);
+INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth02dec_split_check_end);
 #else
 #include "sa_lz_c.h"
 
 /* The step after each byte in sa_meth01dec_split. The original has its arguments and results in $a0, $a2, $a3 and $t0;
  * here the decompressors use the inline function. */
-void func_00255EA4(SaLzInput *in)
+void sa_meth01dec_split_check_end(SaLzInput *in)
 {
     saLzCheckEnd(in);
 }
@@ -28,8 +28,8 @@ int sa_meth02dec_split(u8 *src, u8 *dst, int length, u8 *next)
     return saLzDecodeSplit(src, dst, length, next, 4);
 }
 
-/* The same as func_00255EA4, for sa_meth02dec_split */
-void func_00256074(SaLzInput *in)
+/* The same as sa_meth01dec_split_check_end, for sa_meth02dec_split */
+void sa_meth02dec_split_check_end(SaLzInput *in)
 {
     saLzCheckEnd(in);
 }

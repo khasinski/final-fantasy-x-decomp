@@ -12,22 +12,22 @@ typedef struct {
     u8 pad00[0x40];
 } Sub40_09291_08d0;
 
-extern u8 D_01B6B180[];
-extern void *D_01B06918;
-extern void *D_01B0691C;
-extern u8 D_01B0BEC0[];
-extern P8PppMgr D_01B068D8;
-extern u8 D_01B00040[];
-extern Cfg4D8 D_01B004D8;
-extern P8PObj D_01B04E90[][6];
+extern u8 g_work_mem[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern P8PppMgr g_particle_mgr;
+extern u8 g_particle_prop_ops[];
+extern Cfg4D8 g_targets;
+extern P8PObj g_hit_particles[][6];
 extern u8 particle_apply_hit_motion_only[];
-extern Sub40_09291_08d0 D_01B06450[][6];
-extern u8 D_01B00468[];
-extern s32 D_01B068D0;
-extern P8SoundFollower D_01B063F0;
-extern u8 D_01B00450[];
-extern P8Motion D_01B04E68;
-extern const P8MotCmd D_01B00480[];
+extern Sub40_09291_08d0 g_hit_sound_seqs[][6];
+extern u8 g_hit_sound_cmds[];
+extern s32 g_damage_applied;
+extern P8SoundFollower g_caster_sound_follower;
+extern u8 g_caster_sound_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void effect_motion_particles_damage_on_end_task(P8Task *);
 
 extern double sqrt(double);
@@ -46,21 +46,21 @@ s32 hundred_thorns_scene_init(void)
     float v0[4];
     float v1[4];
     /* DEBT(REG): Keep p in $2 to avoid an extra move. */
-    register u8 *p __asm__("$2") = D_01B6B180;
-    P8PppMgr *mgr = &D_01B068D8;
+    register u8 *p __asm__("$2") = g_work_mem;
+    P8PppMgr *mgr = &g_particle_mgr;
     s32 i, j;
 
-    D_01B06918 = p;
+    g_particle_heap_buf = p;
     {
         /* DEBT(REG): Keep end in $3 to avoid an extra move. */
         register u8 *end __asm__("$3") = p + 0x40000;
-        D_01B0691C = end;
+        g_ppp_packet_buf = end;
     }
-    mgr->cfg = P8ParticleConfig(D_01B0BEC0, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B06918, 0x40000);
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     effect_target_get_pos(-1, v0, 0);
-    for (i = 0; i < D_01B004D8.w04; i++) {
+    for (i = 0; i < g_targets.w04; i++) {
         s32 delay = 92;
 
         effect_target_get_pos(i, v1, 0);
@@ -70,7 +70,7 @@ s32 hundred_thorns_scene_init(void)
             delay = 84;
         }
         for (j = 0; j < 6; j++) {
-            P8PObj *ctx = &D_01B04E90[i][j];
+            P8PObj *ctx = &g_hit_particles[i][j];
             Sub40_09291_08d0 *sub;
 
             particle_mgr_start(mgr, ctx, 0, delay, 0.3f, 0, particle_apply_hit_motion_only);
@@ -80,17 +80,17 @@ s32 hundred_thorns_scene_init(void)
             ctx->trans.f[1] += op_random(5.0f);
             ctx->trans.f[2] += op_random(5.0f);
             ctx->param.chr = effect_target_get_chr_id(i);
-            sub = &D_01B06450[i][j];
-            effect_sound_seq_init(sub, D_01B0BEC0, D_01B00468);
+            sub = &g_hit_sound_seqs[i][j];
+            effect_sound_seq_init(sub, g_effect_oef2_data, g_hit_sound_cmds);
             ctx->attachment = sub;
             delay += 8 + (rand() % 4);
         }
     }
 
-    D_01B068D0 = 0;
-    effect_sound_follower_start(&D_01B063F0, D_01B0BEC0, D_01B00450, 1);
-    D_01B063F0.target = -1;
-    effect_motion_seq_init(-1, &D_01B04E68, D_01B00480);
+    g_damage_applied = 0;
+    effect_sound_follower_start(&g_caster_sound_follower, g_effect_oef2_data, g_caster_sound_cmds, 1);
+    g_caster_sound_follower.target = -1;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_motion_particles_damage_on_end_task));
     return 0;
 }

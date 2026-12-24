@@ -3,11 +3,11 @@
 #include "ovl_resident.h"
 #include "../../types/Elem3900.h"
 
-extern int D_01B00A78;
-extern u8 *D_01B00A7C;
-extern int D_01B007A0;
-extern int D_01B032C0;
-extern int D_01B032C4;
+extern int g_target_count;
+extern u8 *g_target_ids;
+extern int g_effect_id;
+extern int g_hit_target_count;
+extern int g_hit_started_count;
 
 
 #define SHARED_FN reaper_targets_init

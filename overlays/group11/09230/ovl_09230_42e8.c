@@ -37,7 +37,7 @@ typedef struct {
     int element, relative, channel, animating, elapsed, duration;
 } EgoOvrMat;
 
-extern void (*D_01B022C8[])(Matrix, Vector);
+extern void (*g_ego_rot_mtx_funcs[])(Matrix, Vector);
 extern void Ch_ModelSetAlpha(struct Chr *chr, s32 i, float v);
 extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 i, void *v);
@@ -100,7 +100,7 @@ void EgoOvrMat_visit(Update_09230_42e8 *ctx)
             }
             Ch_ModelSetAlpha(m->actor, m->channel, m->value);
         }
-        D_01B022C8[m->rotation_type](m->orientation, m->rotation->pos);
+        g_ego_rot_mtx_funcs[m->rotation_type](m->orientation, m->rotation->pos);
         sceVu0CopyVector(m->scale, m->scaling->pos);
         if (m->relative) {
             sceVu0CopyVector(m->local[3], m->origin);

@@ -2,7 +2,7 @@
 #define OVL_09470_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09470. */
-extern unsigned char D_01B00670;
-extern unsigned char D_01B00898;
+extern unsigned char g_root_mat;
+extern unsigned char g_scene_root;
 
 #endif /* OVL_09470_EXTERNS_H */

@@ -1,9 +1,9 @@
 #include "particle_runtime.h"
-extern HeapCfg *D_01B0042C;
-extern HeapMgr D_01B00430;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
 
 int title_part0_start(Slot80 *p) {
-    { DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), D_01B0042C->parts); g_PppCurrentHeapMgr = &D_01B00430; _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1); }
+    { DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), g_particle_cfg->parts); g_PppCurrentHeapMgr = &g_particle_heap_mgr; _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1); }
     p->pose.position.x = -16.0f;
     p->pose.position.y = -13.0f;
     p->pose.position.z = 259.0f;

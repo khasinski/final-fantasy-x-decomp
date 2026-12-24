@@ -20,7 +20,7 @@ void effect_screen_blur_start(BlurTrack *a0, int a1);
 void bahamut_summon_approach_spin_step(void)
 {
     float m[4][4];
-    u8 *s0 = D_01B0A8E8;
+    u8 *s0 = g_scene_work;
     u8 *s1 = s0 + 0x9C0;
     u8 *v0;
     float *p;
@@ -57,10 +57,10 @@ void bahamut_summon_approach_spin_step(void)
 
 void bahamut_summon_start_emblem_burst(void)
 {
-    u8 *s0 = D_01B0A8E8;
+    u8 *s0 = g_scene_work;
     u8 *s1 = s0 + 0x4C0;
 
-    particle_mgr_start(D_01B0A7A0, s1, 4, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, s1, 4, 0, 0, 0, 0.8f);
     {
         u8 *dst = s0 + 0x590;
         u8 *src = s0 + 0xAC0;
@@ -71,7 +71,7 @@ void bahamut_summon_start_emblem_burst(void)
 
 void bahamut_summon_start_ascent_burst(void)
 {
-    u8 *s3 = D_01B0A8E8;
+    u8 *s3 = g_scene_work;
     FadeScene *scene = (FadeScene *)s3;
     u8 *s1 = s3 + 0x390;
     u8 *s2 = s3 + 0xAC0;
@@ -80,8 +80,8 @@ void bahamut_summon_start_ascent_burst(void)
     BlurTrack *s4;
     int i;
 
-    particle_mgr_free(D_01B0A7A0, s3 + 0x5F0);
-    particle_mgr_start(D_01B0A7A0, s1, 3, 0, 0, 0, 0.8f);
+    particle_mgr_free(g_particle_mgr, s3 + 0x5F0);
+    particle_mgr_start(g_particle_mgr, s1, 3, 0, 0, 0, 0.8f);
     {
         u8 *dst = s3 + 0x460;
         MMI_COPY_VEC_A3(dst, s2);
@@ -98,7 +98,7 @@ void bahamut_summon_start_ascent_burst(void)
         MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s3 + 0xAB4) += 100.0f;
-    tex = *particle_mgr_get_shape_anim(D_01B0A7A0, 8);
+    tex = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
         model_trail_init(trail, tex);
@@ -118,13 +118,13 @@ void bahamut_summon_start_ascent_burst(void)
 
 void bahamut_summon_rise_step(void)
 {
-    u8 *v1 = D_01B0A8E8;
+    u8 *v1 = g_scene_work;
     *(float *)(v1 + 0xAB4) -= 15.0f;
 }
 
 void bahamut_summon_decel_rise_step(void)
 {
-    u8 *v1 = D_01B0A8E8;
+    u8 *v1 = g_scene_work;
     float f = *(float *)(v1 + 0xAE4) - *(float *)(v1 + 0xAF4);
 
     *(float *)(v1 + 0xAE4) = f;

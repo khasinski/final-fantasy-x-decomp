@@ -2,11 +2,11 @@
 #define OVL_09196_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09196. */
-extern int D_01B00740;
-extern unsigned char D_01B00B00[];
-extern unsigned char D_01B00B18[];
+extern int g_caster_id;
+extern unsigned char g_precam_task_tag[];
+extern unsigned char g_task_tag[];
 struct Chr;
-extern struct Chr *D_01B02410;
-extern struct Chr *D_01B02650;
+extern struct Chr *g_caster_chr;
+extern struct Chr *g_target_chr;
 
 #endif /* OVL_09196_EXTERNS_H */

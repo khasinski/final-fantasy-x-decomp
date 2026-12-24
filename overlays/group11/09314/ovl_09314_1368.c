@@ -63,7 +63,7 @@ void mana_beam_hit_sparks_task(Task1368 *a0)
 
     s0 = simple_particle_pool_alloc();
     if (s0 != 0) {
-        shape_player_init(s0, op_oef2_a_get(&D_01B0E110, 9, 1));
+        shape_player_init(s0, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
         s0->pos.x = v00.x + op_random(3.0f);
         s0->pos.y = v00.y + op_random(6.0f);
         s0->pos.z = v00.z + op_random(3.0f);

@@ -26,21 +26,21 @@ typedef struct {
     s32 speed[3];       /* 0x3C */
 } EgoSpinAng;
 
-extern s32 D_01B005A8;
-extern u8 D_01B005B8;
-extern EgoStdMat D_01B00760;
-extern EgoNode D_01B00988;
-extern EgoTgts D_01B009D0;
-extern void *D_01B00F68;
-extern EgoIVec D_01B00FB0;
-extern EgoSpinAng D_01B00FF0;
-extern EgoIVec D_01B01040;
-extern EgoVec D_01B011E0;
-extern EgoVec D_01B01230;
-extern EgoVec D_01B01270;
-extern EgoVec D_01B012E0;
-extern EgoMoveVec D_01B01340;
-extern EgoStdMat D_01B014F0;
+extern s32 g_caster_id;
+extern u8 g_target_ids;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoTgts g_target_group;
+extern void *g_caster_chr;
+extern EgoIVec g_caster_ofs_ang;
+extern EgoSpinAng g_target_spin_ang;
+extern EgoIVec g_caster_ang;
+extern EgoVec g_caster_bone_pos;
+extern EgoVec g_caster_optpos;
+extern EgoVec g_caster_bone_offset_pos;
+extern EgoVec g_target_scale;
+extern EgoMoveVec g_target_move_pos;
+extern EgoStdMat g_target_mat;
 
 extern void MsSetBindToElem(s32 a0, s32 a1, s32 a2);
 extern void MsEffectSetSpeed(s32 a0, s32 a1);
@@ -50,7 +50,7 @@ extern void EgoMoveVec_init(void *msg);
 extern void EgoSpinAng_init(void *msg);
 extern void EgoTgts_cleanup_simple(void *msg);
 extern void EgoTgts_detach_all(void *msg);
-extern void func_01B04480(void *msg);
+extern void EgoChr_play_motion_loop_thunk(void *msg);
 extern void func_01B044F0(void *msg);
 extern void EgoOptpos_init(void *msg);
 
@@ -103,7 +103,7 @@ static __inline__ void call_4480(EgoChr *chr, int motion)
     struct { EgoChr *chr; int motion; } m;
     m.chr = chr;
     m.motion = motion;
-    func_01B04480(&m);
+    EgoChr_play_motion_loop_thunk(&m);
 }
 
 static __inline__ void call_tgts_detach_all(EgoTgts *tgts)
@@ -121,7 +121,7 @@ static __inline__ void call_tgts_cleanup_simple(EgoTgts *tgts)
 void ego_swallow_pull_task(EgoTaskCall *a0)
 {
     SwallowPullWork *fp = a0->context;
-    EgoChr *tgt = &D_01B009D0.slots[0].character;
+    EgoChr *tgt = &g_target_group.slots[0].character;
 
     switch (fp->state) {
     case 0:
@@ -141,21 +141,21 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
 
     case 11:
         if (fp->timer >= 45) {
-            EgoMoveVec *s1340 = &D_01B01340;
-            EgoVec *s11e0 = &D_01B011E0;
-            EgoStdMat *s14f0 = &D_01B014F0;
-            EgoVec *s12e0 = &D_01B012E0;
-            EgoIVec *s0fb0 = &D_01B00FB0;
+            EgoMoveVec *s1340 = &g_target_move_pos;
+            EgoVec *s11e0 = &g_caster_bone_pos;
+            EgoStdMat *s14f0 = &g_target_mat;
+            EgoVec *s12e0 = &g_target_scale;
+            EgoIVec *s0fb0 = &g_caster_ofs_ang;
 
-            call_move_vec_init(s1340, &D_01B00988, s11e0);
+            call_move_vec_init(s1340, &g_scene_root, s11e0);
             call_44f0(tgt, &s1340->startPos);
             s1340->accel = 0.0005f;
-            ego_vec_init(s12e0, &D_01B00988);
+            ego_vec_init(s12e0, &g_scene_root);
             s12e0->v.x = 0.001f;
             s12e0->v.y = 0.001f;
             s12e0->v.z = 0.001f;
             s12e0->v.w = 1.0f;
-            ego_std_mat_init(s14f0, &D_01B00988, &D_01B00760, &s1340->base, s0fb0, s12e0);
+            ego_std_mat_init(s14f0, &g_scene_root, &g_root_mat, &s1340->base, s0fb0, s12e0);
             s14f0->order = 1;
             ego_chr_set_org_mtx(tgt, s14f0);
             call_4480(tgt, 0x51);
@@ -170,31 +170,31 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
     case 12:
         if (fp->timer >= 90) {
             MsEffectSetSpeed(tgt->id, 0x300);
-            D_01B01340.f50 = 0.00008f;
+            g_target_move_pos.f50 = 0.00008f;
             fp->state++;
             fp->timer = 0;
         }
         break;
 
     case 13:
-        D_01B012E0.v.w -= 1.0f / 60.0f;
+        g_target_scale.v.w -= 1.0f / 60.0f;
         if (fp->timer >= 30) {
             fp->state = 20;
         }
         break;
 
     case 20: {
-        EgoVec *s1230 = &D_01B01230;
-        EgoNode *s988 = &D_01B00988;
-        EgoMoveVec *s1340 = &D_01B01340;
-        EgoVec *s1270 = &D_01B01270;
-        EgoStdMat *s14f0 = &D_01B014F0;
-        EgoSpinAng *s0ff0 = &D_01B00FF0;
-        EgoIVec *s1040 = &D_01B01040;
+        EgoVec *s1230 = &g_caster_optpos;
+        EgoNode *s988 = &g_scene_root;
+        EgoMoveVec *s1340 = &g_target_move_pos;
+        EgoVec *s1270 = &g_caster_bone_offset_pos;
+        EgoStdMat *s14f0 = &g_target_mat;
+        EgoSpinAng *s0ff0 = &g_target_spin_ang;
+        EgoIVec *s1040 = &g_caster_ang;
         float z;
         s32 r;
 
-        call_optpos_init(s1230, s988, D_01B00F68, 0xF);
+        call_optpos_init(s1230, s988, g_caster_chr, 0xF);
         sceVu0CopyVector(&s1340->startPos, &s1270->v);
         call_move_vec_rebind(s1340, s1230);
         z = 0.0f;
@@ -217,9 +217,9 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
     }
 
     case 21:
-        D_01B012E0.v.w += 0.1f;
-        if (D_01B012E0.v.w >= 1.0f) {
-            D_01B012E0.v.w = 1.0f;
+        g_target_scale.v.w += 0.1f;
+        if (g_target_scale.v.w >= 1.0f) {
+            g_target_scale.v.w = 1.0f;
         }
         if (fp->timer >= 10) {
             fp->timer = 0;
@@ -236,9 +236,9 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
         break;
 
     case 10000:
-        MsSetBindToElem(D_01B005B8, D_01B005A8, 15);
-        call_tgts_detach_all(&D_01B009D0);
-        call_tgts_cleanup_simple(&D_01B009D0);
+        MsSetBindToElem(g_target_ids, g_caster_id, 15);
+        call_tgts_detach_all(&g_target_group);
+        call_tgts_cleanup_simple(&g_target_group);
         ego_task_unlink(a0->task);
         break;
     }

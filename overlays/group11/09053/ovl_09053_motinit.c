@@ -3,12 +3,12 @@
 
 /* Motion primitive context reset and keyframe player init (family F11, TU rank 155). */
 
-extern ShapeDrawWork D_01B007A0;
+extern ShapeDrawWork g_shape_draw_work;
 
 void shape_draw_work_reset(void)
 {
-    memset(&D_01B007A0, 0, sizeof(D_01B007A0));
-    D_01B007A0.draw.flags |= 0x80;
+    memset(&g_shape_draw_work, 0, sizeof(g_shape_draw_work));
+    g_shape_draw_work.draw.flags |= 0x80;
 }
 
 void shape_player_init(ShapePlayer *head, ShapeAnimation *data)

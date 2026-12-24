@@ -277,24 +277,24 @@ typedef struct {
     Laser lasers[2];            /* 0xBC0 */
 } DualLaser;
 
-extern struct Oef2Hdr *D_01B00640;
-extern ParticlePathTiming D_01B00650;
-extern int D_01B006A0[2];
-extern float D_01B006A8[2];
-extern int D_01B006B0[2];
-extern ParticlePathTiming D_01B006C0;
-extern int D_01B00710[3];
-extern float D_01B00720[3];
-extern s32 D_01B00730;                  /* battle id of the caster */
-extern EgoVec D_01B00850;               /* origin */
-extern EgoVec D_01B00880;               /* scale 1 */
-extern EgoIVec D_01B008B0;              /* rotation 0 */
-extern EgoStdMat D_01B008E0;            /* world */
-extern EgoTaskTag D_01B00AF0;
-extern EgoNode D_01B00B08;
-extern EgoNode D_01B00B28;
-extern struct HeapMgr D_01B2E0A8;
-extern EgoPartRes *D_01B2E0D4;
+extern struct Oef2Hdr *g_effect_oef2;
+extern ParticlePathTiming g_bolt_path_params;
+extern int g_damage_motion_kinds[2];
+extern float g_bolt_side_offset_x[2];
+extern int g_bolt_side_roll[2];
+extern ParticlePathTiming g_arc_path_params;
+extern int g_laser_burst_delay_frames[3];
+extern float g_laser_burst_offset_x[3];
+extern s32 g_caster_id;                  /* battle id of the caster */
+extern EgoVec g_root_pos;               /* origin */
+extern EgoVec g_ego_unit_scale;               /* scale 1 */
+extern EgoIVec g_root_rot;              /* rotation 0 */
+extern EgoStdMat g_root_mat;            /* world */
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern void EgoLzrMv_init(EgoLzrMvInit *);
 extern void EgoLzr_init(EgoLzrInit *);
@@ -376,10 +376,10 @@ static __inline__ void ego_lzr_mv_free(EgoLzrMv *emitter)
 
 extern void EgoAddVec_init(void *);
 extern void EgoMovMat_init(void *);
-extern void EgoAddVec_detach(void *);
+extern void EgoAddVec_detach_thunk(void *);
 extern void EgoAddVec_free(void *);
-extern void EgoAddIVec_detach(void *);
-extern void EgoAddIVec_free(void *);
+extern void EgoAddIVec_detach_thunk(void *);
+extern void EgoAddIVec_free_thunk(void *);
 extern void EgoMovMat_detach(void *);
 extern void EgoMovMat_free(void *);
 
@@ -406,7 +406,7 @@ static __inline__ void ego_add_vec_detach(EgoVec *vec)
 {
     struct { EgoVec *vec; } m;
     m.vec = vec;
-    EgoAddVec_detach(&m);
+    EgoAddVec_detach_thunk(&m);
 }
 
 static __inline__ void ego_add_vec_free(EgoVec *vec)
@@ -420,14 +420,14 @@ static __inline__ void ego_add_ivec_detach(EgoIVec *vec)
 {
     struct { EgoIVec *vec; } m;
     m.vec = vec;
-    EgoAddIVec_detach(&m);
+    EgoAddIVec_detach_thunk(&m);
 }
 
 static __inline__ void ego_add_ivec_free(EgoIVec *vec)
 {
     struct { EgoIVec *vec; } m;
     m.vec = vec;
-    EgoAddIVec_free(&m);
+    EgoAddIVec_free_thunk(&m);
 }
 
 static __inline__ void ego_mov_mat_detach(EgoMovMat *mat)

@@ -35,7 +35,7 @@ typedef struct {
 } TriDst;
 
 struct Chr;
-extern s32 g_fn_2f90(MdcHdr *, void *, void *, float *, float *, void *, void *);
+extern s32 mesh_light_project_bounds(MdcHdr *, void *, void *, float *, float *, void *, void *);
 extern void vu0_transform_points(void *, void *, s32);
 
 static inline void copy_vec(void *dst, void *src)
@@ -216,7 +216,7 @@ void *zanmato_slice_target_mesh(
     vtx_base = *p_vtx_io;
     lo_buf = (u8 *)pkt + 0x50000;
     col_src = (u8 *)pkt + 0xA0000;
-    num_vtx = g_fn_2f90(pkt, a1, vtx_base, minV, maxV, a2, col_src);
+    num_vtx = mesh_light_project_bounds(pkt, a1, vtx_base, minV, maxV, a2, col_src);
 
     half_h = (maxV[1] - minV[1]) * 0.5f;
     vtx_cur = vtx_base + num_vtx * 4;

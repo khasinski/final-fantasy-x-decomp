@@ -12,7 +12,7 @@ void power_wave_dual_beam_task(EgoTaskCall *call)
             w->state++;
         case 1:
             if (w->timer <= 0) {
-                PairPalette *d = &D_01B004F0[w->side];
+                PairPalette *d = &g_beam_path_cfgs[w->side];
                 d->f24 += 0.05f;
                 if (d->f24 >= 0.7f) {
                     w->state = 10;
@@ -55,14 +55,14 @@ void power_wave_dual_beam_task(EgoTaskCall *call)
                 w->state = 20;
                 continue;
             } else {
-                D_01B004F0[w->side].col[0] = (u8)((float)D_01B004F0[w->side].col[0] * w->fade);
-                D_01B004F0[w->side].col[1] = (u8)((float)D_01B004F0[w->side].col[1] * w->fade);
-                D_01B004F0[w->side].col[2] = (u8)((float)D_01B004F0[w->side].col[2] * w->fade);
-                D_01B004F0[w->side].col[3] = (u8)((float)D_01B004F0[w->side].col[3] * w->fade);
-                D_01B004F0[w->side].col[4] = (u8)((float)D_01B004F0[w->side].col[4] * w->fade);
-                D_01B004F0[w->side].col[5] = (u8)((float)D_01B004F0[w->side].col[5] * w->fade);
-                D_01B004F0[w->side].col[6] = (u8)((float)D_01B004F0[w->side].col[6] * w->fade);
-                D_01B004F0[w->side].col[7] = (u8)((float)D_01B004F0[w->side].col[7] * w->fade);
+                g_beam_path_cfgs[w->side].col[0] = (u8)((float)g_beam_path_cfgs[w->side].col[0] * w->fade);
+                g_beam_path_cfgs[w->side].col[1] = (u8)((float)g_beam_path_cfgs[w->side].col[1] * w->fade);
+                g_beam_path_cfgs[w->side].col[2] = (u8)((float)g_beam_path_cfgs[w->side].col[2] * w->fade);
+                g_beam_path_cfgs[w->side].col[3] = (u8)((float)g_beam_path_cfgs[w->side].col[3] * w->fade);
+                g_beam_path_cfgs[w->side].col[4] = (u8)((float)g_beam_path_cfgs[w->side].col[4] * w->fade);
+                g_beam_path_cfgs[w->side].col[5] = (u8)((float)g_beam_path_cfgs[w->side].col[5] * w->fade);
+                g_beam_path_cfgs[w->side].col[6] = (u8)((float)g_beam_path_cfgs[w->side].col[6] * w->fade);
+                g_beam_path_cfgs[w->side].col[7] = (u8)((float)g_beam_path_cfgs[w->side].col[7] * w->fade);
             }
             break;
         case 20:

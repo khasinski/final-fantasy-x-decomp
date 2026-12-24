@@ -25,18 +25,18 @@ typedef struct {
     u8 f0C;
 } MsgC8F0;
 
-extern u8 g_sym_0690;
-extern u8 g_sym_0a60[];
-extern u8 g_sym_0b00[];
-extern u8 g_sym_0b30[];
+extern u8 g_target_ids;
+extern u8 g_task_tag[];
+extern u8 g_caster_pos[];
+extern u8 g_caster_rot[];
 extern u8 g_sym_12e0[];
-extern u8 g_sym_1380[];
+extern u8 g_target_ego_chr[];
 
 extern void energy_ray_scene_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoLookAng_init(void *);
-extern void fn_01b0c8f0(void *);
+extern void EgoChr_init(void *);
 
 typedef union {
     u8 b[4];
@@ -54,15 +54,15 @@ void energy_ray_scene_start(Obj6DB8 *s0) {
     msg.p[2] = s0;
     EgoTask_init(&msg);
 
-    msg.p[0] = g_sym_0a60;
+    msg.p[0] = g_task_tag;
     msg.p[1] = s0;
     EgoTaskTag_push_back(&msg);
 
     s0->f1C = 0;
     msg.p[0] = s0->f20;
-    msg.p[1] = g_sym_0b30;
+    msg.p[1] = g_caster_rot;
     msg.p[2] = g_sym_0cb0;
-    msg.p[3] = g_sym_0b00;
+    msg.p[3] = g_caster_pos;
     EgoLookAng_init(&msg);
 
     {
@@ -87,20 +87,20 @@ void energy_ray_scene_start(Obj6DB8 *s0) {
             msg.c.f04 = g_sym_0a78;
             msg.c.f08 = 1;
             msg.c.f0C = 0;
-            fn_01b0c8f0(&msg);
+            EgoChr_init(&msg);
         } else {
             s32 v = MsGetSummonerNum(g_sym_0680);
             msg.c.f00 = p12e0;
             msg.c.f04 = g_sym_0a78;
             msg.c.f08 = v;
             msg.c.f0C = 0;
-            fn_01b0c8f0(&msg);
+            EgoChr_init(&msg);
         }
 
-        msg.c.f00 = g_sym_1380;
+        msg.c.f00 = g_target_ego_chr;
         msg.c.f04 = g_sym_0a78;
-        msg.c.f08 = g_sym_0690;
+        msg.c.f08 = g_target_ids;
         msg.c.f0C = 0;
-        fn_01b0c8f0(&msg);
+        EgoChr_init(&msg);
     }
 }

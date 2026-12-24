@@ -39,19 +39,19 @@ void slice_dice_strike_start(TargetMotion_09492 *motion)
             commands = D_01B00600;
         }
     }
-    effect_motion_seq_init(-1, &D_01B09078, commands);
+    effect_motion_seq_init(-1, &g_motion_seq, commands);
 
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     hit = motion->next - 1;
     effect = &motion->parts[hit];
-    particle_mgr_start(&D_01B08FD0, effect, 0, 3, 0, particle_apply_damage, scale);
+    particle_mgr_start(&g_particle_mgr, effect, 0, 3, 0, particle_apply_damage, scale);
     effect_target_get_pos(motion->targets[hit], effect->trans.f, 4);
     effect->rot.v.y = motion->initialRotation[1];
     effect->param.chr = effect_target_get_chr_id(motion->targets[hit]);
     sound = motion->attachments[hit];
-    effect_sound_seq_init(sound, D_01B0EA20, D_01B00540);
+    effect_sound_seq_init(sound, g_effect_oef2_data, D_01B00540);
     effect->attachment = sound;
-    effect_vibrate_stream_play(D_01B0EA20, 1, 0);
+    effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
     effect_target_get_pos(-1, motion->start, 0);
     copy_vec4_a3(motion->end, motion->pivot);
     motion->duration = 0x24;
