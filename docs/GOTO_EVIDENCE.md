@@ -10,7 +10,6 @@
 | File in src/game | Function | goto | Evidence |
 |---|---|---|---|
 | `atel/atel_145938.c` | `Atel_BattleEndMovieStep` | 1 | label at 0x00147A48; A/B/C differ by 95/95/96 lines: constants moved out of the loop, frame 160 instead of 64 |
-| `chr/ch_120CF8.c` | `Sg_IdMatchChr` | 1 | label at 0x00121354 (mod 8 = 4); two loop forms differ by 76 lines: constants moved out of the loop |
 | `menu/menu_235C38.c` | `TkMenuCtrlAskYesNoWindow` | 4 | label at 0x00235C74 (mod 8 = 4) |
 | `menu/menu_235C38.c` | `TOMenuCtrlYesNoWindow` | 4 | label at 0x002360CC (mod 8 = 4) |
 | `menu/tk/tk_220F30.c` | `TkBtlEndCtrl` | 21 | label at 0x00221934 (mod 8 = 4) |
