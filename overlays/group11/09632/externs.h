@@ -1,10 +1,9 @@
 #ifndef OVL_09632_EXTERNS_H
 #define OVL_09632_EXTERNS_H
 
-#include "scene.h"
-
 /* Shared extern declarations for overlay container 09632. */
 extern int g_effect_id;
+extern unsigned char g_particle_mgr[];
 extern void *g_ppp_packet_buf;
 extern void *g_shape_packet_buf;
 extern void *effect_target_get_handle(int);

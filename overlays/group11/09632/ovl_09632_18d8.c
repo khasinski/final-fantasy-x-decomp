@@ -1,6 +1,6 @@
 #include "effect_script.h"
 #include "ffx/oef2.h"
-#include "externs.h"
+#include "p8_types.h"
 
 extern u8 g_work_mem[];
 extern Oef2Hdr g_effect_oef2_data;
@@ -11,7 +11,11 @@ extern EffectScript g_camera_script;
 extern EffectScriptWord g_camera_script_code[];
 extern void dark_yojimbo_summon_script_task(P8Task *);
 extern void yojimbo_summon_particle_task(P8Task *);
+extern P8PppMgr g_particle_mgr;
 extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern void *g_scene_work;
+extern void *g_shape_packet_buf;
 extern s32 g_warp_grid_hook_id;
 
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -32,7 +36,7 @@ int dark_yojimbo_summon_scene_start(void) {
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = p + 0x40000;
     g_shape_packet_buf = p + 0x140000;
-    g_scene_work = (DarkYojimboWork *)(p + 0x1D1400);
+    g_scene_work = p + 0x1D1400;
     env->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
     particle_mgr_init(env, g_particle_prop_ops, p, 0x40000);
     dark_yojimbo_summon_init_state();
