@@ -1,37 +1,31 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-#include "ovl_qword.h"
-#include "ovl_resident.h"
-typedef unsigned long u64;
-typedef unsigned int u128 __attribute__((mode(TI)));
+#include "gs_packet.h"
 
 extern u64 g_GsEnvInitPacket[];
 
+/* Restore default GS TEST_1 and ZBUF_1 registers from g_GsEnvInitPacket. */
 void effect_gs_restore_test_zbuf(void)
 {
-    DmaChannel *ch;
+    DmaChannel *gifChan;
     Qword *spad;
 
-    ch = sceDmaGetChan(2);
+    gifChan = sceDmaGetChan(2);
 
-    spad = (Qword *)0x70000000;
+    spad = GS_PACKET;
     spad->q = 0;
-    spad->w[0] = 0x70000003;
+    spad->w[0] = 0x70000000 | 3;
 
-    spad = (Qword *)0x70000010;
+    spad = GS_PACKET + 1;
     spad->q = 0;
-    spad->d[0] = 0x2000000000008001UL;
-    spad->d[1] = 0xEE;
+    spad->d[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 2);
+    spad->d[1] = GIF_REGS2(GIF_REG_AD, GIF_REG_AD);
 
-    spad = (Qword *)0x70000020;
-    spad->d[0] = g_GsEnvInitPacket[12];
-    spad->d[1] = 71;
+    spad = GS_PACKET + 2;
+    spad->d[0] = g_GsEnvInitPacket[GS_ENV_TEST];
+    spad->d[1] = GS_REG_TEST_1;
 
-    spad = (Qword *)0x70000030;
-    spad->d[0] = g_GsEnvInitPacket[6];
-    spad->d[1] = 78;
+    spad = GS_PACKET + 3;
+    spad->d[0] = g_GsEnvInitPacket[GS_ENV_ZBUF];
+    spad->d[1] = GS_REG_ZBUF_1;
 
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_SEND(gifChan);
 }

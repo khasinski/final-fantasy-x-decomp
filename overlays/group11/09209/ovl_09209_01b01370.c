@@ -1,58 +1,47 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
-#include "ovl_resident.h"
+#include "gs_packet.h"
 
-typedef unsigned long u64;
-typedef unsigned int u128 __attribute__((mode(TI)));
+extern void effect_get_fog_params(s32 *fogDist, s32 *fogColor);
 
-typedef union {
-    u128 q;
-    u64 d[2];
-    u32 w[4];
-} Qword1370;
-
-extern void effect_get_fog_params(s32 *a0, s32 *a1);
-
+/* Upload GS TEST/TEX1/ZBUF/CLAMP/FOGCOL registers for Diamond Dust ice-shard rendering. */
 void effect_gs_setup_shards_fog(void)
 {
-    s32 buf0[4];
-    s32 buf1[4];
-    DmaChannel *ch;
-    Qword1370 *spad;
+    s32 fogDist[4];
+    s32 fogColor[4];
+    DmaChannel *gifChan;
+    Qword *spad;
 
     sceGsSyncPath(0, 0);
-    effect_get_fog_params(buf0, buf1);
-    ch = sceDmaGetChan(2);
+    effect_get_fog_params(fogDist, fogColor);
+    gifChan = sceDmaGetChan(2);
 
-    spad = (Qword1370 *)0x70000000;
+    spad = GS_PACKET;
     spad->q = 0;
-    spad->w[0] = 0x70000006;
+    spad->w[0] = 0x70000000 | 6;
 
-    spad = (Qword1370 *)0x70000010;
+    spad = GS_PACKET + 1;
     spad->q = 0;
-    spad->d[0] = 0x1000000000008005UL;
-    spad->d[1] = 14;
+    spad->d[0] = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
+    spad->d[1] = GIF_REG_AD;
 
-    spad = (Qword1370 *)0x70000020;
-    spad->d[0] = 0x0005000DUL;
-    spad->d[1] = 71;
+    spad = GS_PACKET + 2;
+    spad->d[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+    spad->d[1] = GS_REG_TEST_1;
 
-    spad = (Qword1370 *)0x70000030;
-    spad->d[0] = 33;
-    spad->d[1] = 20;
+    spad = GS_PACKET + 3;
+    spad->d[0] = SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0);
+    spad->d[1] = GS_REG_TEX1_1;
 
-    spad = (Qword1370 *)0x70000040;
-    spad->d[0] = 0x000131000108UL;
-    spad->d[1] = 78;
+    spad = GS_PACKET + 4;
+    spad->d[0] = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 1);
+    spad->d[1] = GS_REG_ZBUF_1;
 
-    spad = (Qword1370 *)0x70000050;
-    spad->d[0] = 0;
-    spad->d[1] = 8;
+    spad = GS_PACKET + 5;
+    spad->d[0] = SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0);
+    spad->d[1] = GS_REG_CLAMP_1;
 
-    spad = (Qword1370 *)0x70000060;
-    spad->d[0] = (u64)buf1[0] | ((u64)buf1[1] << 8) | ((u64)buf1[2] << 16);
-    spad->d[1] = 61;
+    spad = GS_PACKET + 6;
+    spad->d[0] = SCE_GS_SET_FOGCOL(fogColor[0], fogColor[1], fogColor[2]);
+    spad->d[1] = GS_REG_FOGCOL;
 
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_SEND(gifChan);
 }

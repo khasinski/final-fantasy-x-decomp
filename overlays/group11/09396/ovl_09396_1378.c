@@ -1,13 +1,9 @@
-#include "ffx/dma_channel.h"
 #include "scene.h"
-#include "ovl_qword.h"
 #include "externs.h"
-#include "ovl_resident.h"
+#include "gs_primitive.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B01378..0x01B01798)
  * Load base: 0x01B00000, .text: 0x01B01378..0x01B01798 (1 function)
  */
-
-typedef unsigned long u64;
 
 extern MindBlastWork *g_scene_work;
 extern void *g_screen_capture_buf;
@@ -20,48 +16,44 @@ int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, shor
 int sceGsExecStoreImage(void *, void *);
 P8PObj *particle_mgr_start(void *, P8PObj *, int, int, float, int, void *);
 
+/* Capture the front framebuffer to RAM, spawn shatter screen-piece particles, flash, and zoom blur. */
 void mind_blast_shatter_screen_start(void)
 {
-    u8 buf[0x70];
-    int disp[4];
-    int d;
-    DmaChannel *ch;
+    u8 storeImg[0x70];
+    int dbuff[4];
+    int unused;
+    DmaChannel *gifChan;
     Qword *p;
-    MindBlastWork *w;
+    MindBlastWork *work;
     u8 *mgr;
     P8PObj *ctx;
-    float sc;
-    float sc2;
-    P8PObj *r;
-    ColorTrack *s9;
-    ScreenProjection *sa;
+    float pieceScale;
+    float pieceScaleY;
+    P8PObj *started;
+    ColorTrack *flash;
+    ScreenProjection *zoom;
 
     sceGsSyncPath(0, 0);
-    ch = sceDmaGetChan(2);
+    gifChan = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
+    p = GS_PACKET;
     p->q = 0;
-    p->w[0] = 0x7000000C;
+    p->w[0] = 0x70000000 | 12;
     p++;
 
-    Sg_GetDBuffDC(disp);
+    Sg_GetDBuffDC(dbuff);
     {
-        int d = disp[0];
+        int field = dbuff[0];
         int tbp;
 
-        p->q = 0;
-        p->d[0] = 0xB08B400000008001ULL;
-        p->d[1] = 0x0EEE535136EEULL;
-        p++;
+        GS_PRIMITIVE_TAG(p,
+            SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_UV, 0, 11),
+            0x0EEE535136EEULL);
 
-        p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
-        p++;
+        GS_PACKET_ADD(p, SCE_GS_SET_FRAME(0xD0, 8, SCE_GS_PSMCT16S, 0), GS_REG_FRAME_1);
 
-        tbp = (d & 1) ? 0xD00 : 0;
-        p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
-        p++;
+        tbp = (field & 1) ? 0xD00 : 0;
+        GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
 
         {
             u64 tex0 = (u64)(long)(0x24020000 | tbp);
@@ -75,110 +67,90 @@ void mind_blast_shatter_screen_start(void)
     p->w[1] = 0;
     p++;
 
-    p->w[0] = 0x80;
-    p->w[1] = 0x80;
-    p->w[2] = 0x80;
-    p->w[3] = 0x80;
+    GS_PRIMITIVE_COLOR(p, 0x80, 0x80, 0x80, 0x80);
+    GS_PRIMITIVE_POINT(p, GS_SCREEN_X(0), GS_SCREEN_Y(0));
+
+    p->w[0] = 512 << 4;
+    p->w[1] = 416 << 4;
     p++;
 
-    p->w[0] = 0x6FF8;
-    p->w[1] = 0x72F8;
-    p->w[2] = 0;
-    p->w[3] = 0;
-    p++;
+    GS_PRIMITIVE_POINT(p, GS_SCREEN_X(512), GS_SCREEN_Y(416));
+    GS_PACKET_ADD(p, 0, GS_REG_TEXFLUSH);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[GS_ENV_FRAME], GS_REG_FRAME_1);
 
-    p->w[0] = 0x2000;
-    p->w[1] = 0x1A00;
-    p++;
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_TEST];
+    p->d[1] = GS_REG_TEST_1;
 
-    p->w[0] = 0x8FF8;
-    p->w[1] = 0x8CF8;
-    p->w[2] = 0;
-    p->w[3] = 0;
-    p++;
+    GS_PACKET_SEND(gifChan);
 
-    p->d[0] = 0;
-    p->d[1] = 0x3FULL;
-    p++;
-
-    p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
-    p++;
-
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
-
-    sceGsSetDefStoreImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
+    sceGsSetDefStoreImage(storeImg, 0x1A00, 8, SCE_GS_PSMCT16S, 0, 0, 512, 416);
     FlushCache(0);
-    sceGsExecStoreImage(buf, g_screen_capture_buf);
+    sceGsExecStoreImage(storeImg, g_screen_capture_buf);
     {
         int keep_v0 = sceGsSyncPath(0, 0);
-        w = g_scene_work;
+        work = g_scene_work;
         mgr = g_particle_mgr;
-        particle_mgr_free(mgr, &w->shatter[5]);
+        particle_mgr_free(mgr, &work->shatter[5]);
     }
 
-    sc = effect_camera_get_depth_scale() * 0.000157f;
-    ctx = &w->shatter[4];
-    r = particle_mgr_start(mgr, ctx, 4, 0, sc, 0, 0);
-    sc2 = sc * 0.9285714f;
+    pieceScale = effect_camera_get_depth_scale() * 0.000157f;
+    ctx = &work->shatter[4];
+    started = particle_mgr_start(mgr, ctx, 4, 0, pieceScale, 0, 0);
+    pieceScaleY = pieceScale * 0.9285714f;
     ctx->mode = 2;
     ctx->on_tick = mind_blast_upload_capture_cb;
-    r->scale.v.y = sc2;
+    started->scale.v.y = pieceScaleY;
 
-    ctx = &w->shatter[3];
-    r = particle_mgr_start(mgr, ctx, 3, 0, sc, 0, 0);
+    ctx = &work->shatter[3];
+    started = particle_mgr_start(mgr, ctx, 3, 0, pieceScale, 0, 0);
     ctx->mode = 2;
-    r->scale.v.y = sc2;
+    started->scale.v.y = pieceScaleY;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
 
-    ctx = &w->shatter[2];
-    r = particle_mgr_start(mgr, ctx, 2, 0, sc, 0, 0);
+    ctx = &work->shatter[2];
+    started = particle_mgr_start(mgr, ctx, 2, 0, pieceScale, 0, 0);
     ctx->mode = 2;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
     {
-        float *sy = &r->scale.v.y;
-        *sy = sc2;
+        float *sy = &started->scale.v.y;
+        *sy = pieceScaleY;
     }
 
-    ctx = &w->shatter[1];
-    r = particle_mgr_start(mgr, ctx, 1, 0, sc, 0, 0);
+    ctx = &work->shatter[1];
+    started = particle_mgr_start(mgr, ctx, 1, 0, pieceScale, 0, 0);
     ctx->mode = 2;
-    r->scale.v.y = sc2;
+    started->scale.v.y = pieceScaleY;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
 
-    s9 = &w->flash;
-    s9->start[2] = 0xFF;
-    s9->start[1] = 0xFF;
-    s9->start[0] = 0xFF;
-    s9->start[3] = 0x80;
-    s9->end[0] = 0xFF;
-    s9->end[1] = 0xFF;
-    s9->end[2] = 0xFF;
-    s9->end[3] = 0;
-    s9->delay = 0;
-    s9->blend = 0x48;
-    s9->fix = 0;
-    effect_color_flash_start(s9, 12);
+    flash = &work->flash;
+    flash->start[2] = 0xFF;
+    flash->start[1] = 0xFF;
+    flash->start[0] = 0xFF;
+    flash->start[3] = 0x80;
+    flash->end[0] = 0xFF;
+    flash->end[1] = 0xFF;
+    flash->end[2] = 0xFF;
+    flash->end[3] = 0;
+    flash->delay = 0;
+    flash->blend = 0x48;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 12);
 
-    sa = &w->zoomBlur;
-    sa->rgba[0] = 0x80;
-    sa->rgba[1] = 0x80;
-    sa->rgba[2] = 0x80;
-    sa->rgba[3] = 0x30;
-    sa->screenX = 0x100;
-    sa->screenY = 0xD0;
-    sa->params[1] = 0.05f;
-    sa->mode = 0;
-    sa->w110 = 0;
-    sa->params[0] = 0.0f;
-    sa->params[2] = 0.0f;
-    effect_zoom_blur_start(sa, 0x32);
+    zoom = &work->zoomBlur;
+    zoom->rgba[0] = 0x80;
+    zoom->rgba[1] = 0x80;
+    zoom->rgba[2] = 0x80;
+    zoom->rgba[3] = 0x30;
+    zoom->screenX = 0x100;
+    zoom->screenY = 0xD0;
+    zoom->params[1] = 0.05f;
+    zoom->mode = 0;
+    zoom->w110 = 0;
+    zoom->params[0] = 0.0f;
+    zoom->params[2] = 0.0f;
+    effect_zoom_blur_start(zoom, 0x32);
 
-    w->whiteFadeDelay = 0xC;
-    w->whiteFadeFrames = 0x1E;
+    work->whiteFadeDelay = 0xC;
+    work->whiteFadeFrames = 0x1E;
     effect_task_enqueue(effect_task_alloc(mind_blast_white_fade_task));
 }

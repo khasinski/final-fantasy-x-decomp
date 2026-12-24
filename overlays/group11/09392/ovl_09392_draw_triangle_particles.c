@@ -6,8 +6,7 @@
 
 #include "../../triangle_particle_mesh.h"
 #include "../../textured_mesh_matrix.h"
-#include "ovl_qword.h"
-#include "ovl_resident.h"
+#include "gs_primitive.h"
 #include "p8_api.h"
 typedef float Matrix[4][4];
 
@@ -67,13 +66,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     Qword *bank;
 
     sceGsSyncPath(0, 0);
-    p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 14;
+    GS_PACKET_BEGIN(p, 1);
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
@@ -82,14 +75,14 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     /* Prefill both scratchpad banks with the triangle GIF tags and the base color. */
     for (i = 0; i < 2; i = next) {
         next = i + 1;
-        p = (i & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
+        p = SCRATCHPAD_BANK_AT(i & 1, 16);
         p->q = 0;
-        p->w[0] = 0x700000C8;
+        p->w[0] = 0x70000000 | 200;
         p++;
         for (k = 19; k >= 0; k--) {
             p->q = 0;
-            p->d[0] = 0x302DC00000008003ULL;
-            p->d[1] = 0x412;
+            p->d[0] = SCE_GIF_SET_TAG(3, 1, 1, GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 3);
+            p->d[1] = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2);
             copy_qword(&p[2], color);
             copy_qword(&p[5], color);
             copy_qword(&p[8], color);
@@ -107,21 +100,21 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     VU0_SET_GUARD_BAND(20);
     grp = (Group *)((u8 *)mesh + mesh->groups);
     vertices = (Vertex *)((u8 *)mesh + mesh->vertices);
-    pkt = (Qword *)0x70000100;
-    p = (Qword *)0x70000110;
+    pkt = SCRATCHPAD_BANK_AT(0, 16);
+    p = SCRATCHPAD_BANK_AT(0, 17);
     drawn = 0;
     multiply_matrix(combined, view, model);
     multiply_matrix(combined, screen, combined);
     OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, combined);
     for (left = mesh->count; left > 0; left -= grp->count, grp = (Group *)tri) {
-        bank = (Qword *)0x70000100;
-        tag = 0x700000C8;
+        bank = SCRATCHPAD_BANK_AT(0, 16);
+        tag = 0x70000000 | 200;
         tex = ((unsigned long)grp->tex0[1] << 32) | grp->tex0[0];
-        ((Qword *)0x70000020)->d[1] = 6;
-        ((Qword *)0x70000020)->d[0] = tex;
+        (GS_PACKET + 2)->d[1] = GS_REG_TEX0_1;
+        (GS_PACKET + 2)->d[0] = tex;
         tri = (Triangle *)(grp + 1);
         sceGsSyncPath(0, 0);
-        sceDmaSend(ch, (void *)0xF0000000U);
+        sceDmaSend(ch, GS_PACKET_DMA);
         if (grp->type == 2) {
             for (i = 0; i < grp->count; i++, tri++, part++) {
                 if (part->remaining <= 0) {
