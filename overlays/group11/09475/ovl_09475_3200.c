@@ -14,7 +14,7 @@ extern s32 effect_apply_damage(s32, s32);
 /* out.xyz = a.xyz + b.xyz */
 static __inline__ void vec_add(float *out, float *a, float *b)
 {
-    OVL_ADD_XYZ_DST_SECOND(out, a, b);
+    VU0_ADD_XYZ_SRC_FIRST(out, a, b);
 }
 
 /* out.xyz = v.xyz / divisor, given as the bits of a float */
