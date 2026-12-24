@@ -69,7 +69,7 @@ void AtelInitTotal(void)
     AtelSetOverlayStatus(0);
     g_AtelErrorCount = 0;
     g_AtelPlayTimeFrames = 0;
-    EE_PROTO(s32 (*)(s32, void (*)(void)), TkSetThreadFunc)(2, Atel_PlayTimeUpdate);
+    TkSetThreadFunc(2, Atel_PlayTimeUpdate);
     g_AtelBattleEndStatus = ATEL_END_DEFAULT;
     AtelSetEffectState(0);
     AtelRegistEventHooks(0, 0);
@@ -725,7 +725,7 @@ int Atel_BattleEndMapStep(s32 *state)
         yiPopRenderState();
         FlushCache(0);
         Yn_GuideMapSetMapNo(g_AtelBattleGuideMapNo);
-        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles);
+        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles); /* an int result is reserved here, the definition can only be void */
         *state = 5;
     case 5:
         busy = 1;
@@ -749,7 +749,7 @@ void Atel_BattleEndMapStart(int a)
         yiPopRenderState();
         AtelSetMapIdPage(TkGetNowEventJumpMapIdNo());
         Yn_GuideMapSetMapNo(g_AtelBattleGuideMapNo);
-        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles);
+        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles); /* an int result is reserved here, the definition can only be void */
         yiSetDrawMask(g_AtelBattleDrawMask);
         AtelSetGuideMapFlag();
         Yn_Dummy();
@@ -1068,7 +1068,7 @@ loop:
         break;
     case 2:
         MovieStartById(g_AtelBattleEndMovieId, g_AtelBattleEndMovieArg);
-        EE_PROTO(int (*)(void), MovieReleaseStartHold)();
+        EE_PROTO(int (*)(void), MovieReleaseStartHold)(); /* an int result is reserved here, the definition can only be void */
         *state = 3;
         break;
     case 3:

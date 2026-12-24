@@ -250,7 +250,7 @@ void MsEffectStart(void)
             }
             break;
         case 12:
-            if (EE_PROTO(int (*)(int), MsEffectLimitSync)(i) < 0) {
+            if (MsEffectLimitSync(i) < 0) {
                 if (btl.effectFadeStep < 6) {
                     btl.effectFadeStep++;
                 }

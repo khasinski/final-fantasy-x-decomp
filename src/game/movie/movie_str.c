@@ -1546,7 +1546,7 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
             }
             sceGsSyncPath(0, 0);
             if (arg->flags & 0x400) {
-                EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&buf_idx);
+                EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&buf_idx); /* no result is reserved here, other callers use it */
                 buf_idx = (buf_idx + 1) & 1;
             }
             GsGifDmaStartChain((sptr)arg->displayTags[buf_idx]);

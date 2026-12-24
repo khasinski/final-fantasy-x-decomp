@@ -108,7 +108,7 @@ typedef struct YiRenderBCB {
 } YiRenderBCB;
 
 /* declared int (no value is returned): yiRender_draw allocates as after an int call, see there */
-void yiRender_sendTagsToMFIFO(YiRenderBCB *s)
+int yiRender_sendTagsToMFIFO(YiRenderBCB *s)
 {
     u_long128 *src;
     u_long128 *dst;
@@ -133,6 +133,7 @@ void yiRender_sendTagsToMFIFO(YiRenderBCB *s)
         }
         dst = Sg_MFIFOSendOrGetSpadPtr(dst);
     }
+    NO_RESULT;
 }
 
 int yiGetVCount(void) {
@@ -420,7 +421,7 @@ void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
     s->w9F1F4 = 0;
     s->f68250[0] = s->f68250[1] = s->f68250[2] = 0.0f;
     s->f68250[3] = 1.0f;
-    EE_PROTO(int (*)(YiAnimInfo *), yiAnimInfo_init)(&s->anim9F1FC);
+    yiAnimInfo_init(&s->anim9F1FC);
     s->wA0108 = 0;
     s->w67F34 = 0;
     yiImage_GSSInit(0, 0);
@@ -559,7 +560,7 @@ void yiRender_resetobj(YiRenderWork *sys)
     yiRender_setupparamVU1(sys);
     yiRender_setupparamGS(sys);
     yiAnimInfo_init(&s->anim9F1FC);
-    EE_PROTO(int (*)(struct S2ClrBig *), yiTexSwap_init)(sys);
+    yiTexSwap_init(sys);
     s->w67F48 = -1;
 }
 
@@ -937,12 +938,12 @@ void yiRender_draw(void *p, int v)
     s->wC0E18 = 0x400;
     r778_ref(s, s->textureHead, 0x4008);
     if (s->w67F20 & 0x100) {
-        EE_PROTO(s32 (*)(void *), yiPalette_Update)(s);
+        yiPalette_Update(s);
         r778_ref(s, s->outputHead, s->clutPacketQwc);
     } else {
         r778_ref(s, s, s->clutPacketQwc);
     }
-    EE_PROTO(int (*)(YiRenderBCB *), yiRender_sendTagsToMFIFO)((YiRenderBCB *)s);
+    yiRender_sendTagsToMFIFO((YiRenderBCB *)s);
     s->chainCount = 0;
     s->chainEnd = s->chain;
     sceVu0MulMatrix(m50, s->screenMatrix.m, s->cameraMatrix.m);
@@ -1180,7 +1181,7 @@ void yiRender_draw(void *p, int v)
     }
     yiRender_addZbufTest2(s);
     r778_pkt(s, g_YiVifFlushEndPacket);
-    EE_PROTO(int (*)(YiRenderBCB *), yiRender_sendTagsToMFIFO)((YiRenderBCB *)s);
+    yiRender_sendTagsToMFIFO((YiRenderBCB *)s);
 }
 
 typedef struct YiSysVU1 {
