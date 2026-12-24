@@ -27,7 +27,7 @@ void blitz_ace_backflip_return_update(void)
             copy_vec(&w->particles[0].trans, &w->origin);
             w->particles[0].rot.f[1] = w->yaw;
             w->particles[0].trans.f[1] -= 0.5f;
-            effect_screen_fade_gray_start(&w->fades[1], 30, 0, 0.5f, 1.0f);
+            effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 30, 0);
         }
     }
 }

@@ -6,7 +6,7 @@ extern u32 g_ready_sent;
 extern u8 g_effect_oef2_data[];
 extern u8 g_sound_oef2_data[];
 
-void effect_targets_init_battle(void);
+void effect_targets_init_battle(int);
 void effect_save_screen_color(void);
 void effect_task_pool_init(void);
 void effect_list_pool_init(void);
@@ -17,7 +17,7 @@ void effect_sound_stream_cue(void *res, int index, int stream);
 int yojimbo_summon_effect_init(u32 eff_id)
 {
     g_effect_id = eff_id;
-    effect_targets_init_battle();
+    effect_targets_init_battle(eff_id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

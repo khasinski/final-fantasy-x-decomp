@@ -61,9 +61,6 @@ extern char g_TOSwapEnvReadStateFmt[];
 extern char g_TOSwapEnvCountFmt[];
 void *TOGetFFXToAlbhedTblAdrs(void);
 void TOSeqInitAllScene(int bank);
-void TODapsSetPos(int x, int y);
-
-void TODapsPrintf(char *fmt, ...);
 
 /* 2D draw primitive keyframe (c_20E7E0); the low 11 bits of the flags select the kind:
    4 TOSeqDrawRect, 5 TOMkpUiPrimLine, 6 TOMakePktSeqPrimLayout, 7 TOMakePktSeqPrimMes, 10 TOMakePktSeqPrimFunc.
@@ -97,11 +94,11 @@ typedef struct UiPrim {
 
 extern s32 g_TkMenuSceneOffsetX; /* screen offset x */
 extern s32 g_TkMenuSceneOffsetY; /* screen offset y */
-void TOSeqDrawRect(UiPrim *p);
-void TOMkpUiPrimLine(UiPrim *p);
-void TOMakePktSeqPrimLayout(UiPrim *p);
-void TOMakePktSeqPrimMes(UiPrim *p);
-void TOMakePktSeqPrimFunc(UiPrim *p);
+void TOSeqDrawRect(UiPrim *prim);
+void TOMkpUiPrimLine(UiPrim *prim);
+void TOMakePktSeqPrimLayout(UiPrim *prim);
+void TOMakePktSeqPrimMes(UiPrim *prim);
+void TOMakePktSeqPrimFunc(UiPrim *prim);
 
 /* group of animation tracks: count, then the tracks */
 typedef struct MenuTrackGroup {
@@ -121,7 +118,6 @@ typedef struct R4Frame {
     u16 h;
 } R4Frame;
 extern R4Frame g_TOMessageWindowFrameTable[];
-s32 TOGetMessageWindowMode(void);
 
 /* Limit of a window position; the upper bound is tested first. */
 #define MENU_CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : (v) < (lo) ? (lo) : (v))
@@ -132,33 +128,18 @@ void TOInitGilInput(int limit);
 int TOOpenBtlWinMain(BattleMenuWindow *window);
 int TODrawWaitBtlWinMain(BattleMenuWindow *window);
 int TOOpenBtlWinRight(BattleMenuWindow *window);
-int TOWaitBtlWinRight(BattleMenuWindow *window);
-int TOCloseBtlWinRight(BattleMenuWindow *window);
 int TODrawWaitBtlWinRight(BattleMenuWindow *window);
 int TOOpenBtlWinLeft(BattleMenuWindow *window);
-int TOWaitBtlWinLeft(BattleMenuWindow *window);
-int TOCloseBtlWinLeft(BattleMenuWindow *window);
 int TODrawWaitBtlWinLeft(BattleMenuWindow *window);
 int TOOpenBtlWinSub(BattleMenuWindow *window);
-int TOWaitBtlWinStd(BattleMenuWindow *window);
-int TOCloseBtlWinSub(BattleMenuWindow *window);
 int TODrawWaitBtlWinSub(BattleMenuWindow *window);
 int TOOpenBtlWinWeapon(BattleMenuWindow *window);
-int TOWaitBtlWinWeapon(BattleMenuWindow *window);
-int TOCloseBtlWinWeapon(BattleMenuWindow *window);
 int TODrawWaitBtlWinWeapon(BattleMenuWindow *window);
 int TOOpenBtlWinSummon(BattleMenuWindow *window);
-int TOWaitBtlWinSummon(BattleMenuWindow *window);
-int TOCloseBtlWinSummon(BattleMenuWindow *window);
 int TODrawWaitBtlWinSummon(BattleMenuWindow *window);
 int TOInitBtlWinChange(BattleMenuWindow *window);
-int TOOpenBtlWinChange(BattleMenuWindow *window);
-int TOWaitBtlWinChange(BattleMenuWindow *window);
-int TOCloseBtlWinChange(BattleMenuWindow *window);
 int TODrawWaitBtlWinChange(BattleMenuWindow *window);
 int TOOpenBtlWinPrepare(BattleMenuWindow *window);
-int TOWaitBtlWinPrepare(BattleMenuWindow *window);
-int TOCloseBtlWinPrepare(BattleMenuWindow *window);
 int TODrawWaitBtlWinPrepare(BattleMenuWindow *window);
 int TOOpenBtlWinInputGil(BattleMenuWindow *window);
 int TOWaitBtlWinInputGil(BattleMenuWindow *window);
@@ -173,8 +154,6 @@ void TOMkpButtonIcon(int id, int x, int y);
 
 /* GS image upload packet: GIF tag + BITBLTBUF/TRXPOS/TRXREG/TRXDIR (A+D), then the IMAGE tag */
 extern u64 g_TOGsCopyPacket[24];
-
-int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
 extern char g_TOMeswinSrcFileName[];
 void TODVDFileRead(int group, int id, void *buf);
@@ -192,7 +171,6 @@ int TOMkpPlainDrawRegs(void); /* no return value */
 
 void MsGetChrTargetPos(int id, s32 *x, s32 *y);
 void TOMkpSetEnvWindowSheet(void);
-void TOMakePktShapeCursor(int mode, int x, int y);
 
 void TOMkpSetEnvSubFont(void);
 
@@ -200,8 +178,5 @@ int MenuScene_TrackStep(u8 *root, MenuTrackGroup *group, MenuTrack *track, s32 *
 int TkMenuExecScene(int bank, int handle);
 int TkMenuGetSceneHandle(int bank, const char *name);
 int strcmp(const void *a, const void *b);
-
-void TOMkpWindowPlain(int x, int y, int w, int h);
-void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 #endif

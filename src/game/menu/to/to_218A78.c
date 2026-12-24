@@ -104,7 +104,8 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
             } else {
                 TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x16, 5);
             }
-            EE_PROTO(int (*)(int, int, int), TOBtlDrawInfoWinStatus)(chr, rowX, rowY + 2);
+            TOBtlDrawInfoWinStatus(chr, rowX, rowY + 2);
+            rowY += 0x10; /* as after each part; without it the call becomes a jump */
         }
     }
 }
@@ -1464,6 +1465,28 @@ extern s32 g_TOBtlStatusWinColorB1;
 void ToMakeBtlEasyEdgeFontChrName(int x0, int y0, int x1, int y1, u32 c0, u32 c1);
 void TOBtlDrawStatusLimitGauge(int fillW, int x, int y);
 
+/* Mark behind a row: a bar with a light upper and a dark lower edge, both fade in over the first 50 pixels */
+#define DRAW_ROW_MARK(x, y, width, color) \
+    { \
+        TOMkpShapePair(0x199, 0x19A, x, y, width, color[0], color[1]); \
+        ToMakeBtlEasyEdgeFontChrName(x, y, x + 0x32, y, 0x00808080, 0x80A0A0A0); \
+        ToMakeBtlEasyEdgeFontChrName(x + 0x32, y, x + 0x32 + width, y, 0x80A0A0A0, 0x80A0A0A0); \
+        ToMakeBtlEasyEdgeFontChrName(x, y + 0x13, x + 0x32, y + 0x13, 0x00808080, 0x80000000); \
+        ToMakeBtlEasyEdgeFontChrName(x + 0x32, y + 0x13, x + 0x32 + width, y + 0x13, 0x80000000, 0x80000000); \
+    }
+
+/* Name of the character in row i, its right end at x. Uses w and h. */
+#define DRAW_ROW_NAME(i, x, y) \
+    { \
+        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) { \
+            w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1); \
+            TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color, 1); \
+        } else { \
+            _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0); \
+            TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color); \
+        } \
+    }
+
 void TOBtlDrawStatusWin(void)
 {
     s16 pos[2];
@@ -1523,19 +1546,9 @@ void TOBtlDrawStatusWin(void)
             switch (g_TOBtlStatusWinMode) {
             case 3:
                 if (g_TOBtlActiveChrIdx == g_TOBtlStatusWinChrIds[i]) {
-                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, activeColor[0], activeColor[1]);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
+                    DRAW_ROW_MARK(pos[0], pos[1], width, activeColor);
                 }
-                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-                    w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
-                } else {
-                    _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
-                }
+                DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 TOMkpShapeXY(0xEA, mpIconPos[0], mpIconPos[1]);
@@ -1544,19 +1557,9 @@ void TOBtlDrawStatusWin(void)
                 break;
             case 0:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
-                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, targetColor[0], targetColor[1]);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
+                    DRAW_ROW_MARK(pos[0], pos[1], width, targetColor);
                 }
-                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-                    w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
-                } else {
-                    _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
-                }
+                DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
@@ -1564,19 +1567,9 @@ void TOBtlDrawStatusWin(void)
                 break;
             case 1:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
-                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, targetColor[0], targetColor[1]);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
+                    DRAW_ROW_MARK(pos[0], pos[1], width, targetColor);
                 }
-                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-                    w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
-                } else {
-                    _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
-                }
+                DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 TOMkpShapeXY(0xEA, hpIconPos[0], hpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
@@ -1584,19 +1577,9 @@ void TOBtlDrawStatusWin(void)
                 break;
             case 2:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
-                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, targetColor[0], targetColor[1]);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
+                    DRAW_ROW_MARK(pos[0], pos[1], width, targetColor);
                 }
-                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-                    w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
-                } else {
-                    _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
-                }
+                DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 if (g_TOBtlStatusWinEnt[i].st_cnt != 0) {
                     if (g_TOBtlStatusWinEnt[i].timer-- <= 0) {
                         g_TOBtlStatusWinEnt[i].timer = 0x14;

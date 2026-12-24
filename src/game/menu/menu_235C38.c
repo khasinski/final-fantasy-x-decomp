@@ -6,78 +6,80 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/op_pad.h"
+
+/* One step of the window. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void MenuAskYesNo_Step(Task *window, int step, int trig, int held)
+{
+    s32 *state = &window->state;
+
+    switch (step) {
+    case 0:
+        window->selection = 1;
+        window->selectionStep = 0;
+        if (window->data.prompt.first != 0) {
+            *state = 1;
+        } else if (window->data.prompt.waitForInput == 1) {
+            *state = 2;
+        } else {
+            *state = 3;
+        }
+        return;
+    case 1:
+        if (trig & OP_PAD_CIRCLE) {
+            PLAY_SE(0x80000001);
+            MenuAskYesNo_Step(window, 4, trig, held);
+            return;
+        }
+        if (trig & OP_PAD_CROSS) {
+            PLAY_SE(0x80000004);
+            MenuAskYesNo_Step(window, 6, trig, held);
+            return;
+        }
+        if (held & (OP_PAD_UP | OP_PAD_DOWN)) {
+            PLAY_SE(0x80000001);
+            window->selection = window->selection == 0;
+        }
+        return;
+    case 2:
+        if (trig == 0) {
+            return;
+        }
+        if (window->playSound != 0) {
+            PLAY_SE(0x80000001);
+        }
+    case 3:
+        *state = 4;
+        return;
+    case 4:
+        window->selectionStep = 1;
+        window->results[0] = window->selection;
+        *state = 5;
+        MenuAskYesNo_Step(window, 5, trig, held);
+        return;
+    case 6:
+        window->results[0] = (window->selectionStep = 1);
+        window->selection = 1;
+        *state = 7;
+        MenuAskYesNo_Step(window, 7, trig, held);
+        return;
+    case 5:
+    case 7:
+    default:
+        return;
+    }
+}
 
 void TkMenuCtrlAskYesNoWindow(Task *window)
 {
-    s32 *state = &window->state;
     u16 trig;
     u16 held;
-    int st;
 
     TOMenuGetControlPad();
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
-    st = window->state;
-again:
-    {
-        switch (st) {
-        case 0:
-            window->selection = 1;
-            window->selectionStep = 0;
-            if (window->data.prompt.first != 0) {
-                *state = 1;
-            } else if (window->data.prompt.waitForInput == 1) {
-                *state = 2;
-            } else {
-                *state = 3;
-            }
-            return;
-        case 1:
-            if (trig & 0x20) {
-                PLAY_SE(0x80000001);
-                st = 4;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (trig & 0x40) {
-                PLAY_SE(0x80000004);
-                st = 6;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (held & 0x5000) {
-                PLAY_SE(0x80000001);
-                window->selection = window->selection == 0;
-            }
-            return;
-        case 2:
-            if (trig == 0) {
-                return;
-            }
-            if (window->playSound != 0) {
-                PLAY_SE(0x80000001);
-            }
-        case 3:
-            *state = 4;
-            return;
-        case 4:
-            window->selectionStep = 1;
-            window->results[0] = window->selection;
-            *state = 5;
-            st = 5;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        case 6:
-            window->results[0] = (window->selectionStep = 1);
-            window->selection = 1;
-            *state = 7;
-            st = 7;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        case 5:
-        case 7:
-        default:
-            return;
-        }
-    }
+    MenuAskYesNo_Step(window, window->state, trig, held);
 }
-
 void TkMenuDrawEasyMes1612(u8 *text, int x, int y);
 void TkMenuDrawEasyMes1612WithMacro(u8 *text, int key, int x, int y);
 
@@ -174,80 +176,80 @@ Task *TkMenuGetAskYesNoWindow(void) {
     return g_TkMenuAskYesNoWindow;
 }
 
-void TOMenuCtrlYesNoWindow(Task *window)
+/* One step of the window. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void MenuYesNo_Step(Task *window, int step, int trig, int held)
 {
     s32 *state = &window->state;
+
+    switch (step) {
+    case 0:
+        window->selection = 1;
+        window->selectionStep = 0;
+        if (window->data.prompt.first != 0) {
+            *state = 1;
+        } else if (window->data.prompt.waitForInput == 1) {
+            *state = 2;
+        } else {
+            *state = 3;
+        }
+        return;
+    case 1:
+        if (trig & OP_PAD_CIRCLE) {
+            if (window->playSound != 0) {
+                PLAY_SE(0x80000001);
+            }
+            MenuYesNo_Step(window, 4, trig, held);
+            return;
+        }
+        if (trig & OP_PAD_CROSS) {
+            PLAY_SE(0x80000004);
+            MenuYesNo_Step(window, 6, trig, held);
+            return;
+        }
+        if (held & (OP_PAD_UP | OP_PAD_DOWN)) {
+            PLAY_SE(0x80000001);
+            window->selection = window->selection == 0;
+        }
+        return;
+    case 2:
+        if (trig == 0) {
+            return;
+        }
+        PLAY_SE(0x80000001);
+        *state = 4;
+        return;
+    case 3:
+        *state = 4;
+        return;
+    case 4:
+        window->selectionStep = 1;
+        window->results[0] = window->selection;
+        *state = 5;
+        MenuYesNo_Step(window, 5, trig, held);
+        return;
+    case 6:
+        window->results[0] = 1;
+        window->selectionStep = -1;
+        *state = 7;
+        MenuYesNo_Step(window, 7, trig, held);
+        return;
+    case 5:
+    case 7:
+    default:
+        return;
+    }
+}
+
+void TOMenuCtrlYesNoWindow(Task *window)
+{
     u16 trig;
     u16 held;
-    int st;
 
     TOMenuGetControlPad();
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
-    st = window->state;
-again:
-    {
-        switch (st) {
-        case 0:
-            window->selection = 1;
-            window->selectionStep = 0;
-            if (window->data.prompt.first != 0) {
-                *state = 1;
-            } else if (window->data.prompt.waitForInput == 1) {
-                *state = 2;
-            } else {
-                *state = 3;
-            }
-            return;
-        case 1:
-            if (trig & 0x20) {
-                if (window->playSound != 0) {
-                    PLAY_SE(0x80000001);
-                }
-                st = 4;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (trig & 0x40) {
-                PLAY_SE(0x80000004);
-                st = 6;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (held & 0x5000) {
-                PLAY_SE(0x80000001);
-                window->selection = window->selection == 0;
-            }
-            return;
-        case 2:
-            if (trig == 0) {
-                return;
-            }
-            PLAY_SE(0x80000001);
-            st = 4;
-            *state = st;
-            return;
-        case 3:
-            *state = 4;
-            return;
-        case 4:
-            window->selectionStep = 1;
-            window->results[0] = window->selection;
-            *state = 5;
-            st = 5;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        case 6:
-            window->results[0] = 1;
-            window->selectionStep = -1;
-            *state = 7;
-            st = 7;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        case 5:
-        case 7:
-        default:
-            return;
-        }
-    }
+    MenuYesNo_Step(window, window->state, trig, held);
 }
-
 int TkMenuGetYesNoWindowHeight(Task *window)
 {
     union { s16 low; s32 word; } width, height;

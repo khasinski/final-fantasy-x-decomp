@@ -83,7 +83,7 @@ int ixion_summon_init(int id)
 
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 9, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 5), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 5), 0, 2);
     MsSetChrVisibleAppear(g_caster_id, 1);
     MsSetChrVisible(g_caster_id, 0);
     ixion_summon_scene_start(&g_scene_task);

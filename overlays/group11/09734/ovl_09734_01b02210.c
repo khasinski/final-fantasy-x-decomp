@@ -1,7 +1,8 @@
 #include "common.h"
 
-extern int g_reaper_chr;
-extern void Ch_Dispose(int);
+struct Chr;
+extern struct Chr *g_reaper_chr;
+extern void Ch_Dispose(struct Chr *);
 extern void ChN_DisposeSystemMGRP(int, int);
 
 int reaper_chr_dispose(void)

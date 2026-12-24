@@ -272,7 +272,6 @@ void MenuSubCmd_FlipWindowCtrl(Task *window)
     }
     state = window->state;
     statePtr = &window->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
 again:
     {
         switch (state) {
@@ -377,7 +376,7 @@ again:
             *statePtr = 9;
         case 9:
             state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 10:
             *statePtr = 11;
             break;
@@ -454,6 +453,7 @@ void MenuSubCmd_DrawRow(Task *window)
         clut = (enabled == 0);
         TODrawScissorXYWH(clipX, 0, clipW, 0x19F);
         TOMkpBaseMesFont(label, x, y, clut);
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == window->selection) {
             if (window->selectionStep <= 0) {

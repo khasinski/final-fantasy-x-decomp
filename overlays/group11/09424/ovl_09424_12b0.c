@@ -19,7 +19,7 @@ void desperado_muzzle_attach_cb(P8PObj *muzzle)
     muzzle->mode = 2;
 }
 
-void desperado_blur_shake_reset(void)
+void desperado_blur_shake_reset(P8PObj *particle)
 {
     g_screen_blur.start = 80;
     g_screen_blur.end = 0;

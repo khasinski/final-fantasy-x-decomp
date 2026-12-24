@@ -3,7 +3,6 @@ void SHARED_FN(EgoTaskCall *call)
 {
     EgoDecayEffect *w = call->context;
 
-loop:
     switch (w->state) {
     case 0:
         w->timer = 30;
@@ -13,7 +12,8 @@ loop:
         if (w->remaining <= 0.0f) {
             w->remaining = 0.0f;
             w->state = 20;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            SHARED_FN(call);
+            return;
         }
         break;
     case 20:

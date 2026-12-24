@@ -26,7 +26,7 @@ extern int MsMenuBitStatus2(int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = op_oef2_a_get(res, 6, idx);
+    *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
 }
 
 static __inline__ void get_targets(u8 **slot, int id, int *count)
@@ -53,7 +53,7 @@ int scan_ovl_init(int id)
     op_oef2_set2((char *)g_effect_oef2_data);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     load_se(&g_sound_cue_0, g_effect_oef2, 0);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);

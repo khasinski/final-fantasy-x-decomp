@@ -37,7 +37,7 @@ s16 *opus_cmd_md_y_fade(ScriptThread *th, s16 *pc)
     switch (op & 0xF000) {
     case 0x0000:
         m80_p = th->modelMatrix;
-        model = op_oef2_a_get(res, 4, pc[1]);
+        model = op_oef2_a_get(res, OEF2_TABLE_MODELS, pc[1]);
         min = sub->data.localMatrix[1];
         pc += 2;
         opus_rt_m_chara(m80_p, sub->characterId, 256.0f, th, sub->pos, th->inBattle);

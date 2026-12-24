@@ -10,6 +10,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
+#include "ffx/btl_menu_window.h"
 
 int func_00212EA8(void)
 {
@@ -146,6 +147,46 @@ void TOBtlInitCtbWindow(void)
     }
 }
 
+/* The shown numbers run to their new values, 3 a frame. */
+static inline void ctbCountToTarget(void)
+{
+    int i;
+
+    for (i = 0; i < 32; i++) {
+        if (g_TOBtlCtbWindowPtrs[i] != 0 && g_TOBtlCtbWindowPtrs[i]->targetCtb != g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
+            if (g_TOBtlCtbWindowPtrs[i]->targetCtb < g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
+                g_TOBtlCtbWindowPtrs[i]->displayedCtb -= 3;
+                if (g_TOBtlCtbWindowPtrs[i]->targetCtb >= g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
+                    g_TOBtlCtbWindowPtrs[i]->displayedCtb = g_TOBtlCtbWindowPtrs[i]->targetCtb;
+                }
+            }
+            if (g_TOBtlCtbWindowPtrs[i]->targetCtb > g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
+                g_TOBtlCtbWindowPtrs[i]->displayedCtb += 3;
+                if (g_TOBtlCtbWindowPtrs[i]->targetCtb <= g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
+                    g_TOBtlCtbWindowPtrs[i]->displayedCtb = g_TOBtlCtbWindowPtrs[i]->targetCtb;
+                }
+            }
+        }
+    }
+}
+
+/* The list scrolls half a row a frame. */
+static inline void ctbScrollToTarget(void)
+{
+    if (g_TOBtlCtbScrollTarget < g_TOBtlCtbScrollPos) {
+        g_TOBtlCtbScrollPos -= 11;
+        if (g_TOBtlCtbScrollTarget >= g_TOBtlCtbScrollPos) {
+            g_TOBtlCtbScrollPos = g_TOBtlCtbScrollTarget;
+        }
+    }
+    if (g_TOBtlCtbScrollTarget > g_TOBtlCtbScrollPos) {
+        g_TOBtlCtbScrollPos += 11;
+        if (g_TOBtlCtbScrollTarget <= g_TOBtlCtbScrollPos) {
+            g_TOBtlCtbScrollPos = g_TOBtlCtbScrollTarget;
+        }
+    }
+}
+
 void TOBtlCtrlCtbWindow(int command, int mask)
 {
     CtbWindowEntry *newPtrs[32];
@@ -253,22 +294,7 @@ void TOBtlCtrlCtbWindow(int command, int mask)
             g_TOBtlCtbWindowPtrs[i]->step(g_TOBtlCtbWindowPtrs[i]);
         }
     }
-    for (i = 0; i < 32; i++) {
-        if (g_TOBtlCtbWindowPtrs[i] != 0 && g_TOBtlCtbWindowPtrs[i]->targetCtb != g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
-            if (g_TOBtlCtbWindowPtrs[i]->targetCtb < g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
-                g_TOBtlCtbWindowPtrs[i]->displayedCtb -= 3;
-                if (g_TOBtlCtbWindowPtrs[i]->targetCtb >= g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
-                    g_TOBtlCtbWindowPtrs[i]->displayedCtb = g_TOBtlCtbWindowPtrs[i]->targetCtb;
-                }
-            }
-            if (g_TOBtlCtbWindowPtrs[i]->targetCtb > g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
-                g_TOBtlCtbWindowPtrs[i]->displayedCtb += 3;
-                if (g_TOBtlCtbWindowPtrs[i]->targetCtb <= g_TOBtlCtbWindowPtrs[i]->displayedCtb) {
-                    g_TOBtlCtbWindowPtrs[i]->displayedCtb = g_TOBtlCtbWindowPtrs[i]->targetCtb;
-                }
-            }
-        }
-    }
+    ctbCountToTarget();
     if (toPad.hold & OP_PAD_R1) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex > 0) {
             g_TOBtlCtbTopIndex--;
@@ -280,18 +306,7 @@ void TOBtlCtrlCtbWindow(int command, int mask)
             g_TOBtlCtbScrollTarget -= 22;
         }
     }
-    if (g_TOBtlCtbScrollTarget < g_TOBtlCtbScrollPos) {
-        g_TOBtlCtbScrollPos -= 11;
-        if (g_TOBtlCtbScrollTarget >= g_TOBtlCtbScrollPos) {
-            g_TOBtlCtbScrollPos = g_TOBtlCtbScrollTarget;
-        }
-    }
-    if (g_TOBtlCtbScrollTarget > g_TOBtlCtbScrollPos) {
-        g_TOBtlCtbScrollPos += 11;
-        if (g_TOBtlCtbScrollTarget <= g_TOBtlCtbScrollPos) {
-            g_TOBtlCtbScrollPos = g_TOBtlCtbScrollTarget;
-        }
-    }
+    ctbScrollToTarget();
 }
 
 extern s32 g_TOCursorColorMode4;
@@ -519,7 +534,7 @@ int TOInitBtlWinChange(BattleMenuWindow *window)
     g_TOBtlChangeWinSel.h0 = 3;
     g_TOBtlChangeWinSel.owner = window->owner;
     window->cursor = 0;
-    window->items = TOGetSaveWindow(window->owner, 10, &g_TOBtlChangeWinSel.count);
+    window->items = TOGetSaveWindow(window->owner, BTL_WINDOW_CHANGE, &g_TOBtlChangeWinSel.count);
     TOSeqInitScene(2);
     TOSeqStartScene(2, g_TOBtlWinSeqBclose);
     return 0;

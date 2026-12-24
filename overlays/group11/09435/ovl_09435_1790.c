@@ -1,6 +1,8 @@
 #include "motion.h"
 #include "ovl_resident.h"
 
+extern double fabs(double);
+
 static __inline__ float target_clearance(int targetId)
 {
     return effect_target_get_width(targetId) + 7.0f;
@@ -43,16 +45,10 @@ void slice_dice_compute_dash_path(TargetMotion_09435 *motion)
         int next = motion->targets[motion->next + 1];
 
         if (targetId != next) {
-            double diff;
-
             effect_target_get_pos(next, nextTarget, 0);
             vec3_dir_to_pitch_yaw(nextRotation, pivot, nextTarget);
             nextRotation[1] = angle_unwrap_signed(rotation[1], nextRotation[1]);
-            diff = nextRotation[1] - rotation[1];
-            if (diff < 0.0) {
-                diff = -diff;
-            }
-            if (diff < 0.3490658700466156) {
+            if (fabs(nextRotation[1] - rotation[1]) < 0.3490658700466156) {
                 if (rotation[1] <= nextRotation[1]) {
                     motion->side = 0;
                 } else {

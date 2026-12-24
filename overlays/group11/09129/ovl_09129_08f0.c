@@ -42,7 +42,7 @@ int blizzara_uw_scene_init(void)
         g_env_tri_packet_buf = p2;
     }
     s1 = &g_particle_mgr;
-    s1->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+    s1->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     s0 = &g_hit_particle;

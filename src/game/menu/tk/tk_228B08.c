@@ -7,6 +7,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/op_pad.h"
 
 Task *MenuStatus_OpenMainWindow(void);
 
@@ -163,18 +164,18 @@ void TkMenuCtrlStatus(Task *task)
         *state = 4;
         break;
     case 4:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuMainFreeWindowGroup(0);
             *state = 5;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             *state = 0x11;
         } else if (TkMenuGetPlayerListMax() >= 2 && TkMenuGetPlayerSwitchEnabled() != 0) {
-            if ((rep & 4) && pad == 4) {
+            if ((rep & OP_PAD_L1) && pad == OP_PAD_L1) {
                 SndSepPlaySimple(0x80000004);
                 TkMenuSetPrevPlayer();
-            } else if ((rep & 8) && pad == 8) {
+            } else if ((rep & OP_PAD_R1) && pad == OP_PAD_R1) {
                 SndSepPlaySimple(0x80000004);
                 TkMenuSetNextPlayer();
             }
@@ -187,11 +188,11 @@ void TkMenuCtrlStatus(Task *task)
         *state = 6;
         break;
     case 6:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(0);
             *state = 7;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(0);
             *state = 3;
@@ -202,11 +203,11 @@ void TkMenuCtrlStatus(Task *task)
         *state = 8;
         break;
     case 8:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(1);
             *state = 9;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(1);
             *state = 3;
@@ -217,11 +218,11 @@ void TkMenuCtrlStatus(Task *task)
         *state = 10;
         break;
     case 10:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(2);
             *state = 11;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(2);
             *state = 3;
@@ -232,11 +233,11 @@ void TkMenuCtrlStatus(Task *task)
         *state = 12;
         break;
     case 12:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(3);
             *state = 13;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(3);
             *state = 3;
@@ -247,22 +248,22 @@ void TkMenuCtrlStatus(Task *task)
         *state = 14;
         break;
     case 14:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(4);
             *state = 15;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(4);
             *state = 3;
         }
         break;
     case 16:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(5);
             *state = 3;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(5);
             *state = 3;

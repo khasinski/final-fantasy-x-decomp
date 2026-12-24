@@ -6,7 +6,7 @@ typedef __typeof__(((P8Vec *)0)->v) VecF;
 
 extern Scene9642 *g_scene_work;
 
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void shiva_summon_short_yuna_reposition_fade_out(void)
 {
@@ -38,5 +38,5 @@ void shiva_summon_short_yuna_reposition_fade_out(void)
     copy_vec4_a3(&work->poses[2].rotation.v, &work->poses[0].rotation.v);
     copy_vec4_a3(&work->poses[2].position.v, &work->poses[0].position.v);
     effect_target_make_scale_rot_mtx(1, work->transforms[2].r, &work->poses[2].rotation.v);
-    effect_screen_fade_gray_start(&work->fades[1], 0x1E, 0x55, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&work->fades[1], 0.5f, 1.0f, 0x1E, 0x55);
 }

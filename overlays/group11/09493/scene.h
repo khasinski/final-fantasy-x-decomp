@@ -67,6 +67,6 @@ extern EnergyRainWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 
 extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 #endif

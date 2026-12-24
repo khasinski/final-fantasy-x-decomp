@@ -61,7 +61,7 @@ void opus_draw_spline_shapes(ScriptThread *obj_arg, OpusPool *ctx_arg)
         b1e.u = node->resourceIndex;
         b1e.u <<= 2;
         b1e.p = (u8 *)ctx + b1e.u;
-        res = op_oef2_a_get(*(void **)(b1e.p + 0x60), 4, sub[1]);
+        res = op_oef2_a_get(*(void **)(b1e.p + 0x60), OEF2_TABLE_MODELS, sub[1]);
     }
     {
         void *m40;

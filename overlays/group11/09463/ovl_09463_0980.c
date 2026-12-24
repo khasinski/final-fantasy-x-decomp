@@ -25,14 +25,14 @@ extern void bomb_self_destruct_vibrate_cb(P8PObj *);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_width(s32);
-extern void effect_target_set_shade_color(s32, s32, float, float, float);
+extern void effect_target_set_shade_color(s32, float, float, float, s32);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
@@ -42,75 +42,75 @@ extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern void animated_particle_pool_init(void *, s32);
 
 s32 bomb_self_destruct_scene_init(void) {
-    float vec0[4];
-    float vec1[4];
-    float vec2[4];
-    float vec3[4];
-    s32 n;
-    s32 t;
+    float caster_pos[4];
+    float target_pos[4];
+    float direction[4];
+    float offset[4];
+    s32 path_frames;
+    s32 fade_frames;
     u8 *base;
-    u8 *p;
-    P8PppMgr *s6638;
+    u8 *sounds;
+    P8PppMgr *mgr;
     P8Task *task;
 
     base = g_work_mem;
     g_particle_heap_buf = base;
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
-    s6638 = &g_particle_mgr;
+    mgr = &g_particle_mgr;
 
-    s6638->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s6638, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    effect_target_get_pos(-1, vec0, 0);
+    effect_target_get_pos(-1, caster_pos, 0);
     {
-        float *pvec1 = vec1;
-        effect_target_get_pos(0, pvec1, 0);
-        vec1[1] = vec0[1];
-        vec3_dir_to_pitch_yaw(vec2, vec0, pvec1);
-        vec2[0] = 0.0f;
-        vec3[0] = 0.0f;
-        vec3[1] = 0.0f;
-        vec3[2] = effect_target_get_width(0);
-        vec3_add_rotated_offset(vec2, pvec1, vec3);
+        float *to = target_pos;
+        effect_target_get_pos(0, to, 0);
+        target_pos[1] = caster_pos[1];
+        vec3_dir_to_pitch_yaw(direction, caster_pos, to);
+        direction[0] = 0.0f;
+        offset[0] = 0.0f;
+        offset[1] = 0.0f;
+        offset[2] = effect_target_get_width(0);
+        vec3_add_rotated_offset(direction, to, offset);
 
-        n = (s32)(vec3_distance(vec0, pvec1) / 3.0f);
-        particle_mgr_start(s6638, &g_explosion_particle, 0, n + 3, 0.07f, 2, effect_apply_damage_all);
+        path_frames = (s32)(vec3_distance(caster_pos, to) / 3.0f);
+        particle_mgr_start(mgr, &g_explosion_particle, 0, path_frames + 3, 2, effect_apply_damage_all, 0.07f);
         effect_target_get_pos(-1, &g_explosion_particle.trans.v.x, 3);
         g_explosion_particle.rot.v.y = effect_target_get_yaw(-1);
         g_explosion_particle.trans.v.y -= 20.0f;
         g_explosion_particle.on_tick = bomb_self_destruct_vibrate_cb;
 
-        p = base + 0x188000;
-        effect_sound_seq_init(p, g_effect_oef2_data, g_explosion_sound_cmds);
-        g_explosion_particle.attachment = p;
-        g_explosion_particle.trans.v.x = vec1[0];
-        g_explosion_particle.trans.v.z = vec1[2];
+        sounds = base + 0x188000;
+        effect_sound_seq_init(sounds, g_effect_oef2_data, g_explosion_sound_cmds);
+        g_explosion_particle.attachment = sounds;
+        g_explosion_particle.trans.v.x = target_pos[0];
+        g_explosion_particle.trans.v.z = target_pos[2];
 
-        effect_chr_path_start(&g_caster_path, -1, pvec1, 0.25f, 0.7f, 1.0f, n);
+        effect_chr_path_start(&g_caster_path, -1, to, 0.25f, 0.7f, 1.0f, path_frames);
     }
     effect_motion_seq_init(-1, &g_caster_path.motion, g_caster_motion_cmds);
     g_caster_path.flags = P8_PATH_RUN_SEQUENCE_DURING_DELAY;
     g_caster_path.delay = 9;
-    effect_target_set_shade_color(-1, n, 2.0f, 0.3f, 0.3f);
+    effect_target_set_shade_color(-1, 2.0f, 0.3f, 0.3f, path_frames);
 
     {
         ColorTrack *flash = &g_explosion_flash;
         flash->start[0] = flash->start[1] = flash->start[2] = 0xFF;
         flash->start[3] = 0x80;
-        flash->delay = n + 5;
+        flash->delay = path_frames + 5;
         flash->blend = 0x48;
         flash->end[0] = flash->end[1] = flash->end[2] = flash->end[3] = 0;
         flash->fix = 0;
         effect_color_flash_start(flash, 0x14);
         g_detonation_timer = flash->delay;
     }
-    t = 16;
-    if (6 >= n) {
-        t = 9;
+    fade_frames = 16;
+    if (path_frames <= 6) {
+        fade_frames = 9;
     }
-    effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.5f, t, 0);
-    effect_screen_fade_gray_start(g_screen_fades + 0x40, 0.5f, 1.0f, 16, t + n - 1);
+    effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.5f, fade_frames, 0);
+    effect_screen_fade_gray_start(g_screen_fades + 0x40, 0.5f, 1.0f, 16, fade_frames + path_frames - 1);
     effect_set_map_color_mod(1);
 
     task = effect_task_alloc(shape_draw_work_reset_packet);

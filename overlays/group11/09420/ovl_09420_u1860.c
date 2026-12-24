@@ -19,12 +19,8 @@ int geosgano_swimsplash_init(Slot80 *p)
         p->pose.position.y = -121.0739441f;
         p->pose.position.z = 146.0440063f;
         p->pose.position.w = 0.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0x7183;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.1104919985f;
-        p->pose.scale[3] = 1.0f;
+        SetPartAngles(p, 0, 0x7183, 0);
+        SetPartScale(p, 0.1104919985f);
     } else {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 16), 1);
@@ -32,12 +28,8 @@ int geosgano_swimsplash_init(Slot80 *p)
         p->pose.position.y = -121.0054626f;
         p->pose.position.z = 137.3176575f;
         p->pose.position.w = 0.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0x6A24;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.1003910005f;
-        p->pose.scale[3] = 1.0f;
+        SetPartAngles(p, 0, 0x6A24, 0);
+        SetPartScale(p, 0.1003910005f);
     }
     return 1;
 }

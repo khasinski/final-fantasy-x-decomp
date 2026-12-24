@@ -294,6 +294,7 @@ void MenuWShop_StockWindowCtrl(Task *t)
 {
     g_MenuWShopStockOwner = -1;
     if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != 2) {
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(s32 (*)(Task *), TkMenuCtrlSelFileWindow)(t);
         if (t->selection >= 0) {
             ShopStock *l = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
@@ -549,79 +550,84 @@ void MenuWShop_CloseSubWindow1(void) {
     }
 }
 
-void MenuWShop_BuyConfirmCtrl(Task *window)
+/* One step of the window. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void MenuWShop_BuyConfirmStep(Task *window, int step, int price)
 {
     s32 *state = &window->state;
     Task *yesNo;
     Task *cur;
-    u8 *message, *yes;
-    int st;
-    int price;
-    int affordable;
+    u8 *message;
+    u8 *yes;
     int y;
     s16 choice;
+
+    switch (step) {
+    case 0:
+        *state = 1;
+    case 1:
+        MenuWShop_BuyConfirmStep(window, 2, price);
+        return;
+    case 2:
+        message = TkMenuMainMes(0x1B);
+        yes = TkMenuMainMes(0x1C);
+        TkMenuOpenSubCmdWindow(message, yes, TkMenuMainMes(0x1D));
+        yesNo = TOMenuGetYesNoWindow();
+        yesNo->playSound = 0;
+        yesNo->layer = 5;
+        y = TkMenuGetYesNoWindowHeight(yesNo);
+        y = -y / 2 - 0xD4;
+        MENU_SHOP(yesNo)->price = y + g_TkMn2WShopPanelPosY;
+        *state = 3;
+    case 3:
+        cur = TOMenuGetYesNoWindow();
+        if (cur->selectionStep < 0) {
+            TOMenuCloseYesNoWindow();
+            MenuWShop_BuyConfirmStep(window, 6, price);
+            return;
+        } else if (cur->selectionStep == 0) {
+            return;
+        } else {
+            choice = cur->selection;
+            TOMenuCloseYesNoWindow();
+            if (choice == 0) {
+                MenuWShop_BuyConfirmStep(window, 4, price);
+                return;
+            } else {
+                SndSepPlaySimple(0x80000001);
+                MenuWShop_BuyConfirmStep(window, 6, price);
+                return;
+            }
+        }
+    case 4:
+        SndSepPlaySimple(0x8000000E);
+        g_TkMenuWShopBoughtSlot = MsAddEquipment((SaveEquipment *)MENU_SHOP(window)->item);
+        MsPayGIL(MENU_SHOP(window)->price);
+        window->selectionStep = 1;
+        *state = 5;
+        return;
+    case 6:
+        window->selectionStep = -1;
+        *state = 7;
+        return;
+    case 5:
+    case 7:
+    default:
+        return;
+    }
+}
+
+void MenuWShop_BuyConfirmCtrl(Task *window)
+{
+    int price;
+    int affordable;
 
     price = MENU_SHOP(window)->price;
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
     affordable = MsGetGIL() / price;
-    st = window->state;
-again:
-    {
-        switch (st) {
-        case 0:
-            *state = 1;
-        case 1:
-            st = 2;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        case 2:
-            message = TkMenuMainMes(0x1B);
-            yes = TkMenuMainMes(0x1C);
-            TkMenuOpenSubCmdWindow(message, yes, TkMenuMainMes(0x1D));
-            yesNo = TOMenuGetYesNoWindow();
-            yesNo->playSound = 0;
-            yesNo->layer = 5;
-            y = TkMenuGetYesNoWindowHeight(yesNo);
-            y = -y / 2 - 0xD4;
-            MENU_SHOP(yesNo)->price = y + g_TkMn2WShopPanelPosY;
-            *state = 3;
-        case 3:
-            cur = TOMenuGetYesNoWindow();
-            if (cur->selectionStep < 0) {
-                TOMenuCloseYesNoWindow();
-                st = 6;
-            } else if (cur->selectionStep == 0) {
-                return;
-            } else {
-                choice = cur->selection;
-                TOMenuCloseYesNoWindow();
-                st = 4;
-                if (choice != 0) {
-                    SndSepPlaySimple(0x80000001);
-                    st = 6;
-                }
-            }
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        case 4:
-            SndSepPlaySimple(0x8000000E);
-            g_TkMenuWShopBoughtSlot = MsAddEquipment((SaveEquipment *)MENU_SHOP(window)->item);
-            MsPayGIL(MENU_SHOP(window)->price);
-            window->selectionStep = 1;
-            *state = 5;
-            return;
-        case 6:
-            window->selectionStep = -1;
-            *state = 7;
-            return;
-        case 5:
-        case 7:
-        default:
-            return;
-        }
-    }
+    MenuWShop_BuyConfirmStep(window, window->state, price);
 }
-
 void MenuWShop_DrawBuyPanel(Task *t) {
     TkMenuDrawKick();
     TkMenuDrawKick();
@@ -899,30 +905,12 @@ Task *MenuWShop_OpenSubWindow4(void) {
 extern char g_TkMn2WShopModelQueueName[];
 extern s32 g_TkMenuWShopPart0Size, g_TkMenuWShopPart4Size, g_TkMenuWShopPart2Size;
 
-/* Checks whether the selected weapon can be bought, with sound. Returns the next state of TkMenuCtrlWShop. */
-static inline int MenuWShop_BuySelected(void)
+/* One step of the menu. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void MenuWShop_Step(V5Proc *task, int step)
 {
-    ShopStock *p = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
+    s32 *state = &task->state;
 
-    if (MenuWShop_CanAfford(MenuWShop_GetRecord(p->ids[g_MenuWShopListWindow->selection])) != 0) {
-        SndSepPlaySimple(0x80000001);
-        return 0xD;
-    }
-    SndSepPlaySimple(0x80000003);
-    return 0xF;
-}
-
-void TkMenuCtrlWShop(V5Proc *t)
-{
-    s32 *st_p = &t->state;
-    int st;
-
-    TOMenuGetControlPad();
-    TOMenuGetControlPadRep();
-    TOMenuGetControlPadTrg();
-    st = t->state;
-again:
-    switch (st) {
+    switch (step) {
         case 0: {
             s32 sz2;
             g_TkMenuWShopPart0Size = TkCdSize(0x2F, 0);
@@ -932,34 +920,34 @@ again:
             sz2 = g_TkMenuWShopPart2Size;
             g_MenuWShopStockTable = (ExcelTable *)((u8 *)g_MenuWShopAbilityPriceTable + ((g_TkMenuWShopPart0Size + 0x3F) / 64) * 64);
             g_MenuWShopWeaponTable = (ExcelTable *)((u8 *)g_MenuWShopStockTable + ((sz2 + 0x3F) / 64) * 64);
-            *st_p = 1;
+            *state = 1;
             return;
         }
         case 1:
             if (TkCdReadSync(1) != 0) {
                 return;
             }
-            MENU_READ_AND_SET_STATE(0x2F, 0, g_MenuWShopAbilityPriceTable, st_p, 2);
+            MENU_READ_AND_SET_STATE(0x2F, 0, g_MenuWShopAbilityPriceTable, state, 2);
             return;
         case 2:
             if (TkCdReadSync(1) != 0) {
                 return;
             }
-            *st_p = 3;
-            st = 3;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            *state = 3;
+            MenuWShop_Step(task, 3);
+            return;
         case 3:
-            MENU_READ_AND_SET_STATE(0x2F, 2, g_MenuWShopStockTable, st_p, 4);
+            MENU_READ_AND_SET_STATE(0x2F, 2, g_MenuWShopStockTable, state, 4);
             return;
         case 4:
             if (TkCdReadSync(1) != 0) {
                 return;
             }
-            *st_p = 5;
-            st = 5;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            *state = 5;
+            MenuWShop_Step(task, 5);
+            return;
         case 5:
-            MENU_READ_AND_SET_STATE(0x2F, 4, g_MenuWShopWeaponTable, st_p, 6);
+            MENU_READ_AND_SET_STATE(0x2F, 4, g_MenuWShopWeaponTable, state, 6);
             return;
         case 6:
             if (TkCdReadSync(1) != 0) {
@@ -969,21 +957,21 @@ again:
             TkMn2RefreshWeaponShopSell();
             TkMn2SetMainFrameRatioDiff(-0x10);
             MenuWShop_OpenCommandWindow();
-            *st_p = 7;
-            st = 7;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            *state = 7;
+            MenuWShop_Step(task, 7);
+            return;
         case 7:
             if (TkMn2GetMainFrameRatio() > 0) {
                 return;
             }
-            *st_p = 9;
-            st = 9;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            *state = 9;
+            MenuWShop_Step(task, 9);
+            return;
         case 8:
             EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
-            *st_p = 9;
-            st = 9;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            *state = 9;
+            MenuWShop_Step(task, 9);
+            return;
         case 9:
             switch (g_TkMenuSubCmdWindow0->selection) {
             case 0:
@@ -1002,45 +990,53 @@ again:
                 break;
             }
             if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
-                *st_p = 0x22;
-                st = 0x22;
+                *state = 0x22;
+                MenuWShop_Step(task, 0x22);
+                return;
             } else if (g_TkMenuSubCmdWindow0->selectionStep != 0) {
                 switch (g_TkMenuSubCmdWindow0->selection) {
                 case 0:
-                    *st_p = 0xA;
+                    *state = 0xA;
                     return;
                 case 1:
-                    *st_p = 0x17;
+                    *state = 0x17;
                     return;
                 case 2:
-                    *st_p = 0x22;
-                    st = 0x22;
-                    break;
+                    *state = 0x22;
+                    MenuWShop_Step(task, 0x22);
+                    return;
                 default:
-                    *st_p = 8;
+                    *state = 8;
                     return;
                 }
             } else {
                 return;
             }
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 0xA:
         case 0xB:
             MenuWShop_RestartListWindow();
-            *st_p = 0xC;
+            *state = 0xC;
             return;
         case 0xC:
             if (g_MenuWShopListWindow->selectionStep < 0) {
-                *st_p = 0xE;
+                *state = 0xE;
                 return;
             }
             if (g_MenuWShopListWindow->selectionStep != 0) {
-                st = MenuWShop_BuySelected();
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                ShopStock *stock = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
+
+            if (MenuWShop_CanAfford(MenuWShop_GetRecord(stock->ids[g_MenuWShopListWindow->selection])) != 0) {
+                SndSepPlaySimple(0x80000001);
+                MenuWShop_Step(task, 0xD);
+                return;
+            }
+            SndSepPlaySimple(0x80000003);
+            MenuWShop_Step(task, 0xF);
+            return;
             }
             return;
         case 0xD:
-            *st_p = 0x11;
+            *state = 0x11;
             return;
         case 0xF: {
             u8 *msg;
@@ -1051,39 +1047,40 @@ again:
             }
             TkMenuOpenSubCmdWindow(msg, 0, 0);
             TOMenuGetYesNoWindow()->layer = 4;
-            *st_p = 0x10;
+            *state = 0x10;
             return;
         }
         case 0x10: {
             Task *yn = TOMenuGetYesNoWindow();
             if (yn != 0 && yn->selectionStep != 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *st_p = 0xB;
+                *state = 0xB;
             }
             return;
         }
         case 0x11:
             MenuWShop_OpenSubWindow2(g_MenuWShopListWindow);
-            *st_p = 0x12;
+            *state = 0x12;
             return;
         case 0x12:
             if (g_MenuWShopBuyWindow->selectionStep < 0) {
-                st = 0x14;
+                MenuWShop_Step(task, 0x14);
+                return;
             } else if (g_MenuWShopBuyWindow->selectionStep != 0) {
-                st = 0x13;
+                MenuWShop_Step(task, 0x13);
+                return;
             } else {
                 return;
             }
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 0x13:
             MenuWShop_CloseSubWindow2();
             MenuWShop_InitList();
             TkMn2RefreshWeaponShopSell();
-            *st_p = 0x15;
+            *state = 0x15;
             return;
         case 0x14:
             MenuWShop_CloseSubWindow2();
-            *st_p = 0xB;
+            *state = 0xB;
             return;
         case 0x15: {
             int r = MenuWShop_EquipLoss(g_TkMenuWShopBoughtSlot);
@@ -1111,7 +1108,7 @@ again:
                 yn->layer = 5;
                 yn->playSound = 0;
             }
-            *st_p = 0x16;
+            *state = 0x16;
             return;
         }
         case 0x16: {
@@ -1120,7 +1117,7 @@ again:
                 MenuWShop_InitList();
                 TkMn2RefreshWeaponShopSell();
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *st_p = 0xB;
+                *state = 0xB;
                 return;
             }
             if (yn->selectionStep != 0) {
@@ -1134,7 +1131,7 @@ again:
                 }
                 MenuWShop_InitList();
                 TkMn2RefreshWeaponShopSell();
-                *st_p = 0xB;
+                *state = 0xB;
             }
             return;
         }
@@ -1143,16 +1140,16 @@ again:
             TkMn2RefreshWeaponShopSell();
         case 0x17:
             MenuWShop_ClampSubWindow1();
-            *st_p = 0x19;
+            *state = 0x19;
             return;
         case 0x19:
             if (g_MenuWShopSubWindow1->selectionStep < 0) {
-                *st_p = 0x1B;
+                *state = 0x1B;
                 return;
             }
             if (g_MenuWShopSubWindow1->selectionStep != 0) {
-                st = 0x1A;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                MenuWShop_Step(task, 0x1A);
+                return;
             }
             return;
         case 0x1A: {
@@ -1161,15 +1158,15 @@ again:
             tbl = &tbl[g_MenuWShopSubWindow1->selection];
             canSell = tbl->b3;
             if (canSell == 0) {
-                MENU_CALL_AND_SET_STATE(EE_PROTO(s32 (*)(int), SndSepPlaySimple)(0x80000003), st_p, 0x1C);
+                MENU_CALL_AND_SET_STATE(EE_PROTO(s32 (*)(int), SndSepPlaySimple)(0x80000003), state, 0x1C);
             } else {
-                MENU_CALL_AND_SET_STATE(EE_PROTO(s32 (*)(int), SndSepPlaySimple)(0x80000001), st_p, 0x1E);
+                MENU_CALL_AND_SET_STATE(EE_PROTO(s32 (*)(int), SndSepPlaySimple)(0x80000001), state, 0x1E);
             }
             return;
         }
         case 0xE:
         case 0x1B:
-            *st_p = 8;
+            *state = 8;
             return;
         case 0x1C: {
             u16 id = SYS_TBL[g_MenuWShopSubWindow1->selection].id;
@@ -1189,30 +1186,31 @@ again:
             }
             TkMenuOpenSubCmdWindow(msg, 0, 0);
             TOMenuGetYesNoWindow()->layer = 4;
-            *st_p = 0x1D;
+            *state = 0x1D;
             return;
         }
         case 0x1D: {
             Task *yn = TOMenuGetYesNoWindow();
             if (yn != 0 && yn->selectionStep != 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *st_p = 0x18;
+                *state = 0x18;
             }
             return;
         }
         case 0x1E:
             MenuWShop_OpenSubWindow3(g_MenuWShopSubWindow1);
-            *st_p = 0x1F;
+            *state = 0x1F;
             return;
         case 0x1F:
             if (g_MenuWShopSellWindow->selectionStep < 0) {
-                st = 0x21;
+                MenuWShop_Step(task, 0x21);
+                return;
             } else if (g_MenuWShopSellWindow->selectionStep != 0) {
-                st = 0x20;
+                MenuWShop_Step(task, 0x20);
+                return;
             } else {
                 return;
             }
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 0x20: {
             u8 *buf;
             u16 id;
@@ -1227,18 +1225,18 @@ again:
         }
         case 0x21:
             MenuWShop_CloseSubWindow3();
-            *st_p = 0x18;
+            *state = 0x18;
             return;
         case 0x22:
             AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, g_TkMn2WShopModelQueueName);
             MenuWShop_CloseSubWindow1();
             MenuWShop_CloseSubWindow0();
             TkMn2SetMainFrameRatioDiff(0x10);
-            *st_p = 0x23;
+            *state = 0x23;
             return;
         case 0x23:
             if (TkMn2GetMainFrameRatio() >= 0x80) {
-                *st_p = 0x24;
+                *state = 0x24;
             }
             return;
         case 0x24:
@@ -1250,6 +1248,13 @@ again:
     }
 }
 
+void TkMenuCtrlWShop(V5Proc *task)
+{
+    TOMenuGetControlPad();
+    TOMenuGetControlPadRep();
+    TOMenuGetControlPadTrg();
+    MenuWShop_Step(task, task->state);
+}
 void TkMenuWShopDrawDebug(void) {
     TkMenuDrawKick();
     TkMenuDrawKick();

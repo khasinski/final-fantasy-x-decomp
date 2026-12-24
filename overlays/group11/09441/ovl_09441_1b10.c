@@ -63,5 +63,5 @@ void tornado_vortex_start(void)
     work->objects[0].on_tick = tornado_vortex_follow_tick;
     work->objects[0].rot.v.y = work->targetYaw;
     work->objects[0].trans.v.y -= 0.5f;
-    effect_screen_fade_gray_start(&work->effects[0], 0x28, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&work->effects[0], 1.0f, 0.5f, 0x28, 0);
 }

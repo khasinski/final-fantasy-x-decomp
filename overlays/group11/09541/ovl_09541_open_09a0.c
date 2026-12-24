@@ -10,7 +10,7 @@ extern T6_PrOps g_particle_prop_ops[];
 extern u8 g_effect_timeline[];
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
-extern void *g_effect_id;
+extern int g_effect_id;
 extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
@@ -19,12 +19,12 @@ extern char g_msg_pc_seymour[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern void effect_debug_log(const char *);
-extern void effect_debug_error(const char *);
+extern int effect_debug_log(char *, ...);
+extern void effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int bevelle_transform_init(void *effect_id)
+int bevelle_transform_init(int effect_id)
 {
     HeapCfg *c;
 

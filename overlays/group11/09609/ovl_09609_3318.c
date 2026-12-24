@@ -20,9 +20,9 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
 
     p = GS_PACKET;
     x0 = x;
-    x1 = x + 0x37;
+    x1 = x + REEL_WIDTH;
     y0 = y;
-    y1 = y + 0x69;
+    y1 = y + REEL_HEIGHT;
     if (x0 > 0x200) {
         x0 = 0;
         x1 = 0x200;
@@ -51,7 +51,7 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
     GS_PACKET_SEND(ch);
 
     idx = r->pos >> 16;
-    draw_y = (y << 4) - (((r->pos & 0xFFFF) * 0x23) >> 12);
+    draw_y = (y << 4) - (((r->pos & 0xFFFF) * REEL_SYMBOL_HEIGHT) >> 12);
     strip = r->strip;
     symbols = strip->symbols;
 
@@ -62,21 +62,21 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
 
     for (i = 0; i < 4; i++) {
         s32 sym = symbols[idx];
-        s32 rgb;
+        s32 gray;
         if (sym == 10) {
             s32 d = 3;
-            rgb = r->pulse_phase;
-            if (rgb < 0) rgb = -rgb;
-            rgb = (rgb * 0x80 + (d - rgb) * 0xF0) / d;
+            gray = r->pulse_phase;
+            if (gray < 0) gray = -gray;
+            gray = (gray * 0x80 + (d - gray) * 0xF0) / d;
         } else {
-            rgb = 0x80;
+            gray = 0x80;
         }
-        reels_slot_draw_symbol(sym, x, draw_y, 0x37, 0x23, rgb, 0x80);
+        reels_slot_draw_symbol(sym, x, draw_y, REEL_WIDTH, REEL_SYMBOL_HEIGHT, gray, 0x80);
         idx++;
         if (idx >= strip->count) {
             idx = 0;
         }
-        draw_y += 0x230;
+        draw_y += REEL_SYMBOL_HEIGHT * 16;
     }
 
     sceGsSyncPath(0, 0);

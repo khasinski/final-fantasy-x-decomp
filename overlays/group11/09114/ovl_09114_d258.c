@@ -350,7 +350,7 @@ retry:
         Msg60 *m;
         SceneTranslation *t;
         ResourceNode *e;
-        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         m = &m60;
         m->translation.parent = &g_scene_root;
         m60.translation.source = p5600;
@@ -1093,8 +1093,8 @@ retry:
             (&command->joint)->scale = g_ego_unit_scale;
             (&command->joint)->parent = f70;
             EgoBoneMat_init(&command->joint);
-            ((JointAttachment *)r_18_p)->transform.joint = 0x72;
             ((JointAttachment *)r_18_p)->transform.character = p4b90->chr;
+            ((JointAttachment *)r_18_p)->transform.joint = 0x72;
             m60.translation.object = p4cd0;
             (&command->translation)->parent = f70;
             m60.translation.source = &((JointAttachment *)r_18_p)->transform.node;
@@ -1162,7 +1162,7 @@ retry:
             struct Oef2Hdr *header;
             D_01B0ACA8.camera.state = 700;
             op_et_bindeff(p4b90->chr);
-            TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
             header = g_effect_oef2;
             {
                 ResourceNodeInit *message = &m60.resource;
@@ -1422,7 +1422,7 @@ retry:
 
     case 90:
         D_01B0ACA8.camera.state = 900;
-        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         action->state++;
         break;
 

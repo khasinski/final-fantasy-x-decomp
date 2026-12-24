@@ -179,7 +179,7 @@ again:
         if (w->frames < 25) {
             break;
         }
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_model_se_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
         w->state++;
         break;
 
@@ -273,7 +273,7 @@ again:
             sceVu0CopyVector(&w->scaleSteps[w->index].v, &D_01B00860.v);
             w->scaleSteps[w->index].v.w = (frnd() - 0.99f) * 0.0004f + 0.0001f;
             call_EgoStdMat_init(&w->transforms[w->index], &D_01B00B20, D_01B008F0, &w->positions[w->index], &w->rotations[w->index], &w->scales[w->index]);
-            call_EgoOmd_init(&w->models[w->index], D_01B00B40, &w->transforms[w->index], op_oef2_a_get(g_model_se_oef2, 4, 0));
+            call_EgoOmd_init(&w->models[w->index], D_01B00B40, &w->transforms[w->index], op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_MODELS, 0));
             w->models[w->index].alpha = 64;
             w->timer = 0.0f;
             w->index++;

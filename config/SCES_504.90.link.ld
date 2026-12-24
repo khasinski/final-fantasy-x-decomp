@@ -1398,11 +1398,17 @@ SECTIONS
         . = 0x575a90 - 0x568f00;
         build/src/game/op/opp_2AF1D0.c.o(.rodata.cjt0)
         . = 0x575aa8 - 0x568f00;
-        build/asm/data/rodata/piece_00575AA8.s.o(.rodata)
+        build/build/cut/piece_00575AA8_00575AA8.s.o(.rodata)
+        . = 0x575b48 - 0x568f00;
+        build/src/game/op/op_2B33F8.c.o(.rodata)
+        . = 0x575b50 - 0x568f00;
+        build/build/cut/piece_00575AA8_00575B50.s.o(.rodata)
         . = 0x575ca0 - 0x568f00;
         build/src/game/op/op_2B4FF8.c.o(.rodata.cjt0)
         . = 0x575cb8 - 0x568f00;
-        build/asm/data/rodata/piece_00575CB8.s.o(.rodata)
+        build/src/game/op/op_2B4FF8.c.o(.rodata)
+        . = 0x575cc8 - 0x568f00;
+        build/build/cut/piece_00575CB8_00575CC8.s.o(.rodata)
         . = 0x575d30 - 0x568f00;
         build/src/game/op/op_2B6B50.c.o(.rodata.cjt0)
         . = 0x575d50 - 0x568f00;
@@ -1662,3 +1668,6 @@ g_pppKeThAnglePi = 0x5743e8;
 g_pppKeThAngleDegToRad = 0x5743f0;
 g_KeBornPtOriTimedPiRotZ = 0x5743f8;
 g_KeBornPtOriTimedPiRotX = 0x574400;
+g_OpSplineDrawStep = 0x575b48;
+g_RcAngle2DHalfPi = 0x575cb8;
+g_RcAngle2DQuadrantAngle = 0x575cc0;

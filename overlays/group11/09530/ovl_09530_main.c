@@ -42,7 +42,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 int effect_debug_log(char *, ...);
-void effect_debug_error(char *);
+void effect_debug_error(char *, ...);
 void timed_effect_ring_init(void *, void *, int);
 void timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
@@ -87,7 +87,7 @@ int oasis_splash_part1_update(void)
     g_smallsplash_part.pose.position.x = g_smallsplash_base_pos[0];
     g_smallsplash_part.pose.position.y = g_smallsplash_base_pos[1] - 0.5f + 0.2f;
     g_smallsplash_part.pose.position.z = g_smallsplash_base_pos[2] + 1.0f;
-    run_splash_part(&g_smallsplash_part);
+    RunPart(&g_smallsplash_part);
     return 1;
 }
 
@@ -116,7 +116,7 @@ int oasis_splash_part2_update(void)
     g_splash_part.pose.position.x = g_splash_base_pos[0];
     g_splash_part.pose.position.y = g_splash_base_pos[1] - 0.2f - 0.1f;
     g_splash_part.pose.position.z = g_splash_base_pos[2] + 1.0f;
-    run_splash_part(&g_splash_part);
+    RunPart(&g_splash_part);
     return 1;
 }
 

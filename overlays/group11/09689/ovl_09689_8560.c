@@ -5,7 +5,7 @@
 
 extern void ego_death_burst_wait_task(EgoTaskCall *);
 
-void ego_death_burst_start(DeathBurst *burst, void *position) {
+void ego_death_burst_start(DeathBurst *burst, void *position, float unused) {
     ego_task_init(&burst->task, ego_death_burst_wait_task, burst);
     ego_task_push_back(&g_task_tag, &burst->task);
 

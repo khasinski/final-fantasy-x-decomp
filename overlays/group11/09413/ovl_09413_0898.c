@@ -20,7 +20,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_task_alloc(void *);
 extern void effect_task_enqueue(s32);
-extern void effect_script_particles_poll(void);
+extern void effect_script_particles_poll(P8Task *);
 
 s32 field_aura_scene_init(void)
 {

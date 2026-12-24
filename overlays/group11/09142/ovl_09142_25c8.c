@@ -44,7 +44,7 @@ extern void death_build_reaper_mtx(void *, void *);
 extern void death_compute_cardinal_offsets(void *);
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = op_oef2_a_get(res, 6, idx);
+    *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
 }
 
 static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena, int *id_slot, u8 **end, u8 **last, void **oef2)
@@ -72,7 +72,7 @@ int death_effect_setup(int id)
     load_se(&g_sound_cue_1, g_effect_oef2, 1);
     load_se(&g_sound_cue_2, g_effect_oef2, 2);
     load_se(&g_sound_cue_3, g_effect_oef2, 3);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);

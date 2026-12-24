@@ -8,7 +8,7 @@ extern void effect_target_set_texture_base(s32, s32, s32);
 extern void *effect_target_get_handle(s32);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
-void yojimbo_summon_draw_yuna_mdc_task(void) {
+void yojimbo_summon_draw_yuna_mdc_task(P8Task *task) {
     OverlayDraw draw;
     float model_screen_mtx[16];
     float screen_mtx[16];
