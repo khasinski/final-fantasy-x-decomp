@@ -16,18 +16,17 @@
       "EgoBgVal_start_fade": "0x01B07A10",
       "EgoBgVal_start_fade_with_threshold": "0x01B07AF0",
       "EgoListItm_unlink": "0x01B0C8D8",
-      "fn_sys_1aced8": "0x001ACED8",
-      "fn_sys_1bb3f0": "0x001BB3F0",
-      "fn_sys_1ce050": "0x001CE050",
-      "fn_sys_1ce1a8": "0x001CE1A8",
-      "fn_sys_1ce2f0": "0x001CE2F0",
+      "frnd": "0x001ACED8",
+      "MsGetDamageInfo": "0x001BB3F0",
+      "MsEffectSetMotion": "0x001CE050",
+      "MsEffectCheckMotion": "0x001CE1A8",
+      "MsEffectEndMotion": "0x001CE2F0",
       "g_scene_root": "0x01B00A38",
       "g_effect_root": "0x01B00A58",
       "g_bg_light": "0x01B00A80",
       "g_target_group": "0x01B00B40",
       "g_effect_id": "0x01B00658",
-      "g_ovl_ptr_634": "0x01B0065C",
-      "g_ovl_ptr_65c": "0x01B0065C"
+      "g_caster_id": "0x01B0065C"
     },
     "cflags": [
       "-O2"
@@ -44,18 +43,17 @@
           "EgoBgVal_start_fade": "0x01B07A10",
           "EgoBgVal_start_fade_with_threshold": "0x01B07AF0",
           "EgoListItm_unlink": "0x01B0C8D8",
-          "fn_sys_1aced8": "0x001ACED8",
-          "fn_sys_1bb3f0": "0x001BB3F0",
-          "fn_sys_1ce050": "0x001CE050",
-          "fn_sys_1ce1a8": "0x001CE1A8",
-          "fn_sys_1ce2f0": "0x001CE2F0",
+          "frnd": "0x001ACED8",
+          "MsGetDamageInfo": "0x001BB3F0",
+          "MsEffectSetMotion": "0x001CE050",
+          "MsEffectCheckMotion": "0x001CE1A8",
+          "MsEffectEndMotion": "0x001CE2F0",
           "g_scene_root": "0x01B00A38",
           "g_effect_root": "0x01B00A58",
           "g_bg_light": "0x01B00A80",
           "g_target_group": "0x01B00B40",
           "g_effect_id": "0x01B00658",
-          "g_ovl_ptr_634": "0x01B0065C",
-          "g_ovl_ptr_65c": "0x01B0065C"
+          "g_caster_id": "0x01B0065C"
         }
       },
       {
@@ -69,18 +67,17 @@
           "EgoBgVal_start_fade": "0x01B07970",
           "EgoBgVal_start_fade_with_threshold": "0x01B07A50",
           "EgoListItm_unlink": "0x01B0C838",
-          "fn_sys_1aced8": "0x001ACED8",
-          "fn_sys_1bb3f0": "0x001BB3F0",
-          "fn_sys_1ce050": "0x001CE050",
-          "fn_sys_1ce1a8": "0x001CE1A8",
-          "fn_sys_1ce2f0": "0x001CE2F0",
+          "frnd": "0x001ACED8",
+          "MsGetDamageInfo": "0x001BB3F0",
+          "MsEffectSetMotion": "0x001CE050",
+          "MsEffectCheckMotion": "0x001CE1A8",
+          "MsEffectEndMotion": "0x001CE2F0",
           "g_scene_root": "0x01B008F8",
           "g_effect_root": "0x01B00918",
           "g_bg_light": "0x01B00940",
           "g_target_group": "0x01B00A00",
           "g_effect_id": "0x01B00518",
-          "g_ovl_ptr_634": "0x01B0051C",
-          "g_ovl_ptr_65c": "0x01B0051C"
+          "g_caster_id": "0x01B0051C"
         }
       }
     ]

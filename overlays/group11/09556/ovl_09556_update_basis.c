@@ -1,98 +1,64 @@
-#include "p6_node.h"
-#include "vu0.h"
-
+#include "razzia.h"
+#include "p6_visit.h"
 #include "ovl_resident.h"
+#include "vu0.h"
 #include "vu0_overlay.h"
-typedef struct EgoMovMat EgoMovMat;
-typedef struct Update_09556_update_basis Update_09556_update_basis;
-struct EgoMovMat {
-    EgoClass *klass;
-    u8 pad4[4];
-    EgoMovMat *next;
-    u8 padC[4];
-    EgoMovMat *child;
-    u8 pad14[6];
-    u8 tick;
-    u8 pad1B[5];
-    float right[4], up[4], forward[4];
-    u8 pad50[0x50];
-    float matrix[16];
-    u8 padE0[0x50];
-    float scale[4];
-    EgoMovMat *start, *width;
-    u8 pad148[8];
-    float blend;
-    int horizontal;
-    EgoMovMat *end;
-};
-struct Update_09556_update_basis {
-    EgoMovMat *node;
-    u8 dirty, tick;
-    u8 pad[10];
-};
 
-extern void sceVu0InterVector(float *, float *, float *, float);
+extern void sceVu0InterVector(void *, void *, void *, float);
 
-static inline void update_child(EgoMovMat *child, Update_09556_update_basis *ctx)
+static inline void visit_node(EgoNode *node, u8 mark)
 {
-    Update_09556_update_basis msg;
-    msg.node = child;
-    msg.tick = ctx->tick;
-    child->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&msg);
+    EgoIter m;
+    m.mark = mark;
+    m.cur = node;
+    EgoVisitNode(&m);
 }
 
-static inline float horizontal_length(float *v)
+static inline float horizontal_length(EgoFloat4 *v)
 {
     float len;
     OVL_LENGTH_XZ(len, v);
     return len;
 }
 
-void EgoMovMat_visit(Update_09556_update_basis *ctx)
+void EgoMovMat_visit(EgoIter *visit)
 {
-    EgoMovMat *n = ctx->node;
-    if (n->tick == ctx->tick) {
-        ctx->dirty = 0;
-    } else {
-        EgoMovMat *c = n->child;
-        while (c != n) {
-            ctx->node = c;
-            c = c->next;
-            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
-        }
-        ctx->node = n;
-        n->tick = ctx->tick;
-        ctx->dirty = 1;
-    }
-    if (ctx->dirty & 1) {
-        float v[4];
+    RazziaSpan *n = (RazziaSpan *)visit->cur;
+
+    EgoVisitChildren(visit);
+    if (visit->done & 1) {
+        EgoFloat4 v;
         float length;
-        update_child(n->start, ctx);
-        update_child(n->end, ctx);
-        update_child(n->width, ctx);
-        sceVu0SubVector(v, n->end->right, n->start->right);
-        length = VU0_KE_LENGTH_XYZ(v);
-        sceVu0Normalize(v, v);
+
+        visit_node(&n->base.n0->node, visit->mark);
+        visit_node(&n->end->node, visit->mark);
+        visit_node(&n->base.n2->node, visit->mark);
+
+        sceVu0SubVector(&v, &n->end->v, &n->base.n0->v);
+        length = VU0_KE_LENGTH_XYZ(&v);
+        sceVu0Normalize(&v, &v);
         if (n->horizontal) {
-            length *= horizontal_length(v);
-            v[1] = 0;
-            sceVu0Normalize(v, v);
+            length *= horizontal_length(&v);
+            v.y = 0.0f;
+            sceVu0Normalize(&v, &v);
         }
-        sceVu0ScaleVector(v, v,-1.0f);
-        sceVu0InterVector(v, v, n->forward, n->blend);
-        sceVu0Normalize(n->forward, v);
-        v[0] = 0;
-        v[1] = 1;
-        v[2] = 0;
-        v[3] = 1;
-        sceVu0OuterProduct(n->right, v, n->forward);
-        sceVu0OuterProduct(n->up, n->forward, n->right);
-        sceVu0CopyVector(n->scale, n->width->right);
-        sceVu0ScaleVector(v, n->scale, n->scale[3]);
-        sceVu0ScaleVector(n->right, n->right, v[0]);
-        sceVu0ScaleVector(n->up, n->up, v[1]);
-        sceVu0ScaleVector(n->forward, n->forward, v[2] * length * 0.05f);
-        sceVu0CopyMatrix(n->matrix, n->right);
-        sceVu0CopyVector(n->matrix + 12, n->start->right);
+        sceVu0ScaleVector(&v, &v, -1.0f);
+        sceVu0InterVector(&v, &v, &n->base.m20[2], n->blend);
+        sceVu0Normalize(&n->base.m20[2], &v);
+
+        v.x = 0.0f;
+        v.y = 1.0f;
+        v.z = 0.0f;
+        v.w = 1.0f;
+        sceVu0OuterProduct(&n->base.m20[0], &v, &n->base.m20[2]);
+        sceVu0OuterProduct(&n->base.m20[1], &n->base.m20[2], &n->base.m20[0]);
+
+        sceVu0CopyVector(&n->base.scale, &n->base.n2->v);
+        sceVu0ScaleVector(&v, &n->base.scale, n->base.scale.w);
+        sceVu0ScaleVector(&n->base.m20[0], &n->base.m20[0], v.x);
+        sceVu0ScaleVector(&n->base.m20[1], &n->base.m20[1], v.y);
+        sceVu0ScaleVector(&n->base.m20[2], &n->base.m20[2], v.z * length * 0.05f);
+        sceVu0CopyMatrix(n->base.mA0, n->base.m20);
+        sceVu0CopyVector(&n->base.mA0[3], &n->base.n0->v);
     }
 }

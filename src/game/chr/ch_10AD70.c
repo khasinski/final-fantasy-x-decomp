@@ -7,8 +7,6 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 #include "chr_packet.h"
-/* DEBT(TYPE): this caller reserves v0 for an unused result after setting the GS base. */
-
 
 extern char g_ChrCheckLineFmt[];
 
@@ -415,9 +413,9 @@ u16 Ch_GetNbElem(Chr *chr)
     return chr->hdr->boneCount;
 }
 
-s32 *Ch_PacketGetLocalLightMatrixPtr(void)
+QwVec4 *Ch_PacketGetLocalLightMatrixPtr(void)
 {
-    return &g_ChrPacketLocalLightMatrix;
+    return g_ChrPacketLocalLightMatrix;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
@@ -528,7 +526,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
                 }
                 t->tbp = g_ChrClutVramCursor;
                 g_ChrClutVramCursor += t->blocks;
-                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t); /* DEBT(TYPE): called as if it returned an int */
                 pkt = Ch_TextureUploadPktWrite(pkt, t);
                 {
                     TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
@@ -567,7 +565,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
                 }
                 t->tbp = g_ChrTexDynCursor;
                 g_ChrTexDynCursor += t->blocks;
-                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t); /* DEBT(TYPE): called as if it returned an int */
                 if (t->data != 0) {
                     pkt = Ch_TextureUploadPktWrite(pkt, t);
                     {
@@ -613,7 +611,7 @@ QwPkt *Ch_TextureUploadFixed(Chr *chr, QwPkt *pkt)
         for (i = 0; i < chr->imageCount; i++, t++) {
             if ((s16)t->fixedBase != -1) {
                 t->tbp = t->fixedBase;
-                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t); /* DEBT(TYPE): called as if it returned an int */
                 if (t->data != 0) {
                     TexDataHdr *h;
 
@@ -790,11 +788,6 @@ float Ch_DrawGetModelAlpha(Chr *chr, s32 i)
     return chr->ents[i].alpha * chr->tweens[CHR_TWEEN_ALPHA].cur;
 }
 
-extern float g_ChrPacketLocalScreenMatrix[4][4];
-extern float g_ChrPacketLocalClipMatrix[4][4];
-extern float g_ChrPacketShadowClipMatrix[4][4];
-extern float g_ChrPacketShadowScreenMatrix[4][4];
-
 void Ch_PacketSetCull(s32);
 void Ch_PacketSetShadowSemi(u8);
 void Ch_PacketSetSpecular(s8);
@@ -891,7 +884,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
         if (ent->hidden == 0 && ent->alpha != 0.0f) {
             Ch_EffectSetAlpha(ent->alpha * alpha);
             sceVu0MulMatrix(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].baseMatrix);
-            sceVu0MulMatrix(&g_ChrPacketLocalLightMatrix, camMat, mat0);
+            sceVu0MulMatrix(g_ChrPacketLocalLightMatrix, camMat, mat0);
             sceVu0MulMatrix(g_ChrPacketLocalWorldMatrix, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].baseMatrix);
             sceVu0MulMatrix(g_ChrPacketLocalClipMatrix, mat140, g_ChrPacketLocalWorldMatrix);
             sceVu0MulMatrix(g_ChrPacketLocalScreenMatrix, g_ChrWorldToScreen, g_ChrPacketLocalWorldMatrix);

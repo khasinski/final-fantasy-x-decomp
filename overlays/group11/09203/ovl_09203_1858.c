@@ -36,6 +36,15 @@ typedef struct {
     void *p00;
     void *p04;
     void *p08;
+    OvlVec30 *p0C;
+    OvlVec30 *p10;
+    void *p14;
+} OvlStdMatArgs_09203;
+
+typedef struct {
+    void *p00;
+    void *p04;
+    void *p08;
     void *p0C;
     void *p10;
     void *p14;
@@ -109,7 +118,7 @@ void ego_effect_scene_task(OvlTask_09203_1858 *task)
         OvlArgs7388 a7388;
         OvlArgs2E60 a2e60;
     } args;
-    OvlArgs6_09203_1858 args10;
+    OvlStdMatArgs_09203 args10;
     void *a30;
     void *a34;
     int a38;
@@ -156,13 +165,13 @@ void ego_effect_scene_task(OvlTask_09203_1858 *task)
             EgoChr_get_yaw16_thunk(&args);
 
             {
-                OvlArgs6_09203_1858 *a10 = &args10;
+                OvlStdMatArgs_09203 *a10 = &args10;
                 args10.p0C = pC70;
-                *(volatile void **)&args10.p00 = caster_mat;
-                *(volatile void **)&a10->p08 = g_root_mat;
+                args10.p00 = caster_mat;
+                a10->p08 = g_root_mat;
                 args10.p10 = caster_rot;
-                *(volatile void **)&a10->p14 = g_ego_unit_scale;
-                *(volatile void **)&a10->p04 = g_scene_root;
+                a10->p14 = g_ego_unit_scale;
+                a10->p04 = g_scene_root;
                 EgoStdMat_init(a10);
             }
 

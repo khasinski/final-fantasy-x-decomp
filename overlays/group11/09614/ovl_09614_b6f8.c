@@ -1,5 +1,6 @@
 /* Group 11 effect 09614 (summon of Dark Ixion): the camera, the anchors of the caster, blur and flash. */
 #include "../../ego_scene_calls.h"
+#include "../../ego_screen_blur.h"
 #include "ovl_resident.h"
 
 typedef struct CameraWork {
@@ -11,24 +12,6 @@ typedef struct CameraWork {
     s32 stateFrames;            /* 0x38 */
     s32 angularStep;            /* 0x3C */
 } CameraWork;
-
-/* Blur of the previous picture; `alpha` 0 ends it. The member names are inferred from their use. */
-typedef struct EgdBlur {
-    EgoNode node;
-    u8 alpha;                   /* 0x1C */
-    u8 pad1D[3];
-    float scale;                /* 0x20 */
-    s32 w24;
-} EgdBlur;
-
-/* The members of EgoCam that the scene changes itself. */
-typedef struct CameraSources {
-    EgoNode node;
-    u8 pad1C[0x10C];
-    EgoVec *eyeSource;          /* 0x128 */
-    EgoVec *targetSource;       /* 0x12C */
-    s32 flags;                  /* 0x130 */
-} CameraSources;
 
 extern int g_caster_id;          /* target */
 extern u8 g_target_ids;           /* caster */
@@ -53,79 +36,6 @@ extern EgoIVec g_scene_rots[];
 extern EgoStdMat g_scene_mats[];
 
 extern void MsGetMapCenter(void *);
-extern void EgdBlur_init_zero_flag(void *);
-extern void EgdBlur_detach(void *);     /* name inferred, the same code as EgoNode_detach, one copy per class */
-extern void EgoCam_start_orbit(void *);
-extern void EgoCam_set_target(void *);
-extern void EgoCam_set_target_goal(void *);
-extern void EgoCam_set_eye(void *);
-extern void EgoCam_set_flag(void *);
-
-static __inline__ void ego_cam_set_target(EgoCam *cam, EgoFloat4 *position)
-{
-    struct { EgoCam *cam; EgoFloat4 *position; } m;
-    m.cam = cam;
-    m.position = position;
-    EgoCam_set_target(&m);
-}
-
-static __inline__ void ego_cam_set_target_goal(EgoCam *cam, EgoFloat4 *position)
-{
-    struct { EgoCam *cam; EgoFloat4 *position; } m;
-    m.cam = cam;
-    m.position = position;
-    EgoCam_set_target_goal(&m);
-}
-
-static __inline__ void ego_cam_set_eye(EgoCam *cam, EgoFloat4 *position)
-{
-    struct { EgoCam *cam; EgoFloat4 *position; } m;
-    m.cam = cam;
-    m.position = position;
-    EgoCam_set_eye(&m);
-}
-
-/* Only these two values occur here. The names are inferred, but the member has a type other than int: retail does not
- * keep its store in order with the stores to the angles. */
-enum CamOrbitMode {
-    CAM_ORBIT_START = 0,
-    CAM_ORBIT_CHANGE = 1
-};
-
-/* The camera turns by `angles`, damped by `rates`. */
-static __inline__ void ego_cam_start_orbit(EgoCam *cam, EgoInt4 *angles, EgoFloat4 *rates, int mode)
-{
-    struct { EgoCam *cam; EgoInt4 *angles; EgoFloat4 *rates; enum CamOrbitMode mode; } m;
-    m.cam = cam;
-    m.angles = angles;
-    m.rates = rates;
-    m.mode = mode;
-    EgoCam_start_orbit(&m);
-}
-
-static __inline__ void ego_cam_set_flag(EgoCam *cam, u32 shift, u32 set)
-{
-    struct { EgoCam *cam; u32 shift; u32 set; } m;
-    m.cam = cam;
-    m.shift = shift;
-    m.set = set;
-    EgoCam_set_flag(&m);
-}
-
-static __inline__ void egd_blur_init(EgdBlur *blur, EgoNode *parent)
-{
-    struct { EgdBlur *blur; EgoNode *parent; } m;
-    m.blur = blur;
-    m.parent = parent;
-    EgdBlur_init_zero_flag(&m);
-}
-
-static __inline__ void egd_blur_detach(EgdBlur *blur)
-{
-    struct { EgdBlur *blur; } m;
-    m.blur = blur;
-    EgdBlur_detach(&m);
-}
 
 void dark_ixion_summon_camera_task(EgoTaskCall *call)
 {
@@ -230,9 +140,9 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
         ego_cam_set_target_goal(cam, &position);
         ego_cam_set_target_damp(cam, 0.985f);
-        egd_blur_init(picture, &g_effect_root);
-        picture->w24 = 0;
-        picture->scale = 1.0f;
+        ego_screen_blur_init(picture, &g_effect_root);
+        picture->bufferOffset = 0;
+        picture->zoom = 1.0f;
         picture->alpha = 0;
         work->stateFrames = 0;
         work->state++;
@@ -417,10 +327,10 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.z = 0.0f;
         ego_cam_start_orbit(cam, &turn, &position, CAM_ORBIT_CHANGE);
         picture->alpha = 0;
-        picture->scale = 1.0f;
+        picture->zoom = 1.0f;
         ego_cam_set_flag(cam, 0, 1);
         ego_cam_set_flag(cam, 1, 0);
-        ((CameraSources *)cam)->flags &= ~8;
+        cam->flags &= ~8;
         position.x = 30.0f;
         position.y = -9.0f;
         position.z = -25.0f;
@@ -515,7 +425,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
     case 1000:
         ego_cam_set_flag(cam, 0, 1);
         ego_cam_set_flag(cam, 1, 0);
-        ((CameraSources *)cam)->flags &= ~8;
+        cam->flags &= ~8;
         ego_cam_set_eye_src(cam, 0);
         sceVu0ApplyMatrix(&position, casterMat->mA0, g_offset_positions[0].translation);
         ego_cam_set_eye_damp(cam, 0.0f);
@@ -680,7 +590,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
 
     case 10000:
         ego_blur_detach(blur);
-        egd_blur_detach(picture);
+        ego_screen_blur_detach(picture);
         ego_node_detach(&cam->node);
         ego_cam_free(cam);
         ego_task_unlink(call->task);

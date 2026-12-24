@@ -18,8 +18,8 @@ extern u8 g_pppScreenMatrix;
 extern void *g_pppPacketPtr;
 
 extern int effect_debug_log(char *, ...);
-extern void func_01B01D00(char *, ...);
-extern void func_01B01D40(int, int);
+extern int effect_debug_screen_print(char *, ...);
+extern void effect_debug_screen_locate(int, int);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
@@ -29,8 +29,8 @@ extern int timed_effect_ring_end_quiet(void *);
 #define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 g_shape_packet_ptr
 #define SHARED_S5 g_shape_packet_buf
-#define SHARED_S6 func_01B01D40
-#define SHARED_S7 func_01B01D00
+#define SHARED_S6 effect_debug_screen_locate
+#define SHARED_S7 effect_debug_screen_print
 #define SHARED_S8 D_01B029C8
 #define SHARED_S9 g_tt_scene
 #define SHARED_S10 timed_effect_ring_update

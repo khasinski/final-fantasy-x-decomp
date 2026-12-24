@@ -77,16 +77,13 @@ void pppSetFpTex(Oef2Hdr *h)
     }
 }
 
-extern char *_fp_tex_buf __asm__("g_pppFpTexBuf");
-
-
 void pppSetFpTex2(char *src, int n)
 {
-    if (_fp_tex_buf == 0 && n > 0) {
-        _fp_tex_buf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
-        memcpy(_fp_tex_buf, src, n);
-        op_oef2_set2(_fp_tex_buf);
-        op_oef2_tex_clut_cue_multi((Oef2Hdr *)_fp_tex_buf, 0, 10000, 0x40000000);
+    if (g_pppFpTexBuf == 0 && n > 0) {
+        g_pppFpTexBuf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
+        memcpy(g_pppFpTexBuf, src, n);
+        op_oef2_set2(g_pppFpTexBuf);
+        op_oef2_tex_clut_cue_multi((Oef2Hdr *)g_pppFpTexBuf, 0, 10000, 0x40000000);
     }
 }
 

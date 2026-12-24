@@ -1236,7 +1236,7 @@ again:
             AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, g_TkMn2WShopModelQueueName);
             MenuWShop_CloseSubWindow1();
             MenuWShop_CloseSubWindow0();
-            EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10);
+            TkMn2SetMainFrameRatioDiff(0x10);
             *st_p = 0x23;
             return;
         case 0x23:

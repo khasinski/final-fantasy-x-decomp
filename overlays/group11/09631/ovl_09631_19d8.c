@@ -8,5 +8,6 @@
 #define BUILD_MODEL bahamut_summon_build_mdc_model
 #define DRAW_MODEL bahamut_summon_draw_fading_model
 #define INIT_TRAIL model_trail_init
-#define SCENE_TYPE CompactFadeScene
+#define SCENE_TYPE DarkBahamutWork
+#include "scene.h"
 #include "draw_fading_model.inc.c"

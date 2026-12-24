@@ -20,13 +20,5 @@ extern EgoStdMat *g_water_surface_mats;   /* transforms */
 
 extern EgoVec g_part_transform_vecs[6];
 extern float Sg_GetSuimen(void);
-extern void func_01B0C098(void *);
-
-/* Second step of releasing a particle, after ego_part_free. */
-static __inline__ void ego_part_release(EgoNdPart *part)
-{
-    EgoNdPart *m = part;
-    func_01B0C098(&m);
-}
 
 #endif

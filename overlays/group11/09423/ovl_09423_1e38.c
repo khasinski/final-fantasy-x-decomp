@@ -1,204 +1,227 @@
-#include "externs.h"
-typedef unsigned char u8;
+#include "ego_objects.h"
+#include "ego_tgts.h"
+#include "ovl_resident.h"
+
 typedef struct {
     u8 pad00[24];
-    unsigned int state;
+    u32 state;
     u8 pad1c[16];
     int frame;
-} Ovl9423Ctx;
+} BanishScene;
 
-typedef struct { void *a, *b, *c, *d; u8 e; u8 pad[3]; } Msg2758;
-typedef struct { void *a, *b; } Msg2_09423;
-typedef struct { void *a, *b, *c; } Msg3_09423;
-typedef struct { void *a, *b, *c, *d, *e, *f; } Msg6_09423;
-typedef struct { void *a, *b; float c; } Msg6bd8;
-typedef struct { void *a, *b; float c, d; } Msg6cb8;
+/* Angle of a character plus an offset. */
+typedef struct {
+    EgoIVec base;
+    int offset;                 /* 0x30: 0x10000 = full turn */
+    u8 chrId;                   /* 0x34 */
+    u8 pad35[11];
+} ChrAngle;
 
-extern void EgoTgts_init(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoChrScl_init(void *);
-extern void EgoBgVal_init(void *);
-extern void EgoVec_init(void *);
+/* The scene stores the character at 0x34; EgoChrScl of ego_init.h has it at 0x40. */
+typedef struct {
+    EgoVec base;
+    u8 pad30[4];
+    u8 chrId;                   /* 0x34 */
+    u8 pad35[0x1B];
+} ChrScale;
+
+/* Position that follows a character. */
+typedef struct {
+    EgoVec base;
+    EgoFloat4 offset;           /* 0x30 */
+    u8 pad40[4];
+    u8 b44;
+    u8 pad45[11];
+} ChrFollowPos;
+
+/* Another vector times a factor. */
+typedef struct {
+    EgoVec base;
+    EgoFloat4 factor;           /* 0x30 */
+    EgoVec *source;             /* 0x40 */
+    u8 pad44[12];
+} MulVec;
+
 extern void EgoChr_get_center_pos_thunk(void *);
-extern void EgoStdMat_init(void *);
-extern void EgoNdPart_init(void *);
-extern void EgoSe_init(void *);
-extern void EgoSe_start_thunk(void *);
-extern void EgoBgVal_start_fade(void *);
 extern void EgoChrPos2_init(void *);
 extern void EgoMulVec_init(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoChr_set_transparent_thunk(void *);
-extern void EgoListItm_unlink(void *);
-extern int fn_sys_1ce050(void *, int);
-extern int fn_sys_1ce1a8(void *);
 
-extern void *g_effect_id;
+extern int g_effect_id;
 extern u8 g_caster_id;
-extern u8 g_root_pos[];
-extern u8 g_root_rot[];
-extern u8 g_root_mat[];
-extern u8 g_bg_val[];
-extern u8 g_target_group[];
-extern u8 g_caster_back_angle[];
-extern u8 g_chr_scale[];
-extern u8 g_ground_part_scale[];
-extern u8 g_ground_part_pos[];
-extern u8 g_center_part_vecs[];
-extern u8 g_ground_part_mat[];
-extern u8 g_center_part_mat[];
-extern u8 g_ground_part[];
-extern u8 g_center_part[];
-extern u8 g_center_se[];
-extern u8 g_ground_se[];
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoPartRes *g_particle_cfg;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoNode g_scene_root;        /* parent of the transforms */
+extern EgoNode g_effect_root;       /* parent of the drawn objects */
+extern EgoVec g_root_pos;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern ModelLight g_bg_val;
+extern EgoTgts g_target_group;
+extern ChrAngle g_caster_back_angle;
+extern ChrScale g_chr_scale;
+extern MulVec g_ground_part_scale;
+extern ChrFollowPos g_ground_part_pos;
+extern EgoVec g_center_part_vecs[2];    /* position, scale */
+extern EgoStdMat g_ground_part_mat, g_center_part_mat;
+extern EgoNdPart g_ground_part, g_center_part;
+extern EgoSe g_center_se, g_ground_se;
 
-static __inline__ void call_2758(void *a, void *b, void *c, void *d, u8 e) { Msg2758 m; m.a=a; m.b=b; m.c=c; m.d=d; m.e=e; EgoTgts_init(&m); }
-static __inline__ void call_98f0(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; EgoChrAng_init(&m); }
-static __inline__ void call_86a0(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; EgoChrScl_init(&m); }
-static __inline__ void call_6aa8(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; EgoBgVal_init(&m); }
-static __inline__ void call_7760(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; EgoVec_init(&m); }
-static __inline__ void call_39f8(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; EgoChr_get_center_pos_thunk(&m); }
-static __inline__ void call_a858(void *a, void *b, void *c, void *d, void *e, void *f) { Msg6_09423 m; m.a=a; m.b=b; m.c=c; m.d=d; m.e=e; m.f=f; EgoStdMat_init(&m); }
-static __inline__ void call_c9b8(void *a, void *b, void *c, void *d, void *e, void *f) { Msg6_09423 m; m.a=a; m.b=b; m.c=c; m.d=d; m.e=e; m.f=f; EgoNdPart_init(&m); }
-static __inline__ void call_c148(void *a, void *b, void *c, void *d, void *e, void *f) { Msg6_09423 m; m.a=a; m.b=b; m.c=c; m.d=d; m.e=e; m.f=f; EgoSe_init(&m); }
-static __inline__ void call_c110(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; EgoSe_start_thunk(&m); }
-static __inline__ void call_6bd8(void *a, void *b, float c) { Msg6bd8 m; m.a=a; m.b=b; m.c=c; EgoBgVal_start_fade(&m); }
-static __inline__ void call_7c30(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; EgoChrPos2_init(&m); }
-static __inline__ void call_8d78(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; EgoMulVec_init(&m); }
-static __inline__ void call_6cb8(void *a, void *b, float c, float d) { Msg6cb8 m; m.a=a; m.b=b; m.c=c; m.d=d; EgoBgVal_start_fade_with_threshold(&m); }
-static __inline__ void call_3790(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; EgoChr_set_transparent_thunk(&m); }
+static __inline__ void chr_get_center_pos(EgoChr *chr, EgoFloat4 *out)
+{
+    EgoChrQuery m;
+    m.chr = chr;
+    m.out = out;
+    EgoChr_get_center_pos_thunk(&m);
+}
 
-void banish_scene_task(void **arg) {
-    Ovl9423Ctx *ctx = (Ovl9423Ctx *)arg[1];
-    void *m_end;
+static __inline__ void chr_follow_pos_init(ChrFollowPos *position, EgoNode *parent, EgoChr *chr)
+{
+    struct { ChrFollowPos *position; EgoNode *parent; EgoChr *chr; } m;
+    m.position = position;
+    m.parent = parent;
+    m.chr = chr;
+    EgoChrPos2_init(&m);
+}
+
+static __inline__ void mul_vec_init(MulVec *vec, EgoNode *parent, EgoVec *source)
+{
+    struct { MulVec *vec; EgoNode *parent; EgoVec *source; } m;
+    m.vec = vec;
+    m.parent = parent;
+    m.source = source;
+    EgoMulVec_init(&m);
+}
+
+void banish_scene_task(EgoTaskCall *call) {
+    BanishScene *scene = call->context;
 
 retry:
-    switch (ctx->state) {
+    switch (scene->state) {
     case 0: {
-        u8 *pb50 = g_target_group;
-        u8 *pa48 = g_scene_root;
-        u8 *p1090 = g_caster_back_angle;
-        u8 *p10d0 = g_chr_scale;
-        call_2758(pb50, pa48, g_effect_id, 0, 1);
-        call_98f0(p1090, pa48);
-        *(int *)(p1090 + 48) = 0x8000;
-        *(u8 *)(p1090 + 52) = g_caster_id;
-        call_86a0(p10d0, pa48);
-        *(u8 *)(p10d0 + 52) = g_caster_id;
-        call_6aa8(g_bg_val, g_effect_root);
-        ctx->state = 10;
+        EgoTgts *targets = &g_target_group;
+        EgoNode *root = &g_scene_root;
+        ChrAngle *angle = &g_caster_back_angle;
+        ChrScale *chrScale = &g_chr_scale;
+        ego_tgts_init(targets, root, g_effect_id, 0, 1);
+        ego_chr_ang_init((EgoChrAng *)angle, root);
+        angle->offset = 0x8000;
+        angle->chrId = g_caster_id;
+        ego_chr_scl_init((EgoChrScl *)chrScale, root);
+        chrScale->chrId = g_caster_id;
+        ego_bg_val_init(&g_bg_val, &g_effect_root);
+        scene->state = 10;
         break;
     }
 
     case 10: {
-        u8 *p11c0 = g_center_part_vecs;
-        u8 *pa48 = g_scene_root;
-        u8 *pb50 = g_target_group;
-        u8 *p1370 = g_center_part_mat;
-        u8 *p15c0 = g_center_part;
-        u8 *p1090 = g_caster_back_angle;
-        u8 *p11f0 = p11c0 + 48;
-        call_7760(p11c0, pa48);
-        call_39f8(pb50 + 32, p11c0 + 32);
-        call_7760(p11f0, pa48);
-        *(float *)(p11f0 + 32) = 1.0f;
-        *(float *)(p11f0 + 36) = 1.0f;
-        *(float *)(p11f0 + 40) = 1.0f;
-        *(float *)(p11f0 + 44) = 2.3f;
-        call_a858(p1370, pa48, g_root_mat, p11c0, p1090, p11f0);
-        *(u8 *)(p1370 + 332) = 1;
-        call_c9b8(p15c0, g_effect_root, p1370, g_particle_cfg, g_particle_heap_mgr, 0);
-        fn_sys_1ce050(*(void **)(pb50 + 116), 64);
-        call_c148(g_center_se, pa48, p1370, g_root_pos, g_effect_oef2, 0);
-        call_c110(g_center_se, 0);
+        EgoVec *position = &g_center_part_vecs[0];
+        EgoNode *root = &g_scene_root;
+        EgoTgts *targets = &g_target_group;
+        EgoStdMat *matrix = &g_center_part_mat;
+        EgoNdPart *part = &g_center_part;
+        ChrAngle *angle = &g_caster_back_angle;
+        EgoVec *scale = &g_center_part_vecs[1];
+        ego_vec_init(position, root);
+        chr_get_center_pos(&targets->chrs[0], &position->v);
+        ego_vec_init(scale, root);
+        scale->v.x = 1.0f;
+        scale->v.y = 1.0f;
+        scale->v.z = 1.0f;
+        scale->v.w = 2.3f;
+        ego_std_mat_init(matrix, root, &g_root_mat, position, &angle->base, scale);
+        matrix->order = 1;
+        ego_part_init(part, &g_effect_root, matrix, g_particle_cfg, &g_particle_heap_mgr, 0);
+        MsEffectSetMotion(targets->chrs[0].id, 64);
+        ego_se_init(&g_center_se, root, matrix, &g_root_pos, g_effect_oef2, 0);
+        ego_se_start(&g_center_se, 0);
         {
-            u8 *pa90 = g_bg_val;
-            *(float *)(pa90 + 108) = 0.1f;
-            *(float *)(pa90 + 104) = 0.1f;
-            *(float *)(pa90 + 100) = 0.1f;
-            *(float *)(pa90 + 96) = 0.1f;
-            *(float *)(pa90 + 56) = 0.1f;
-            *(float *)(pa90 + 52) = 0.1f;
-            *(float *)(pa90 + 48) = 0.1f;
-            call_6bd8(pa90, 0, 0.07f);
+            ModelLight *light = &g_bg_val;
+            light->factors[3] = 0.1f;
+            light->factors[2] = 0.1f;
+            light->factors[1] = 0.1f;
+            light->factors[0] = 0.1f;
+            light->color[2] = 0.1f;
+            light->color[1] = 0.1f;
+            light->color[0] = 0.1f;
+            ego_bg_val_start_fade(light, 0, 0.07f);
         }
-        ctx->state += 1;
+        scene->state += 1;
         break;
     }
 
     case 11:
-        if (fn_sys_1ce1a8(*(void **)(g_target_group + 116)) != 0) {
-            ctx->state = 20;
+        if (MsEffectCheckMotion(g_target_group.chrs[0].id) != 0) {
+            scene->state = 20;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 20:
-        fn_sys_1ce050(*(void **)(g_target_group + 116), 24);
-        ctx->state += 1;
+        MsEffectSetMotion(g_target_group.chrs[0].id, 24);
+        scene->state += 1;
         break;
 
     case 21: {
-        u8 *pb50 = g_target_group;
-        if (fn_sys_1ce1a8(*(void **)(pb50 + 116)) == 0) {
+        EgoTgts *targets = &g_target_group;
+        if (MsEffectCheckMotion(targets->chrs[0].id) == 0) {
             break;
         }
         {
-            u8 *p1170 = g_ground_part_pos;
-            u8 *pa48 = g_scene_root;
-            u8 *p1220 = g_ground_part_mat;
-            u8 *p1120 = g_ground_part_scale;
-            u8 *p10d0 = g_chr_scale;
-            u8 *p14c0 = g_ground_part;
-            call_7c30(p1170, pa48, pb50 + 32);
-            *(u8 *)(p1170 + 68) = 6;
-            *(float *)(p1170 + 52) = -0.1f;
-            call_8d78(p1120, pa48, p10d0);
-            *(float *)(p1120 + 52) = 1.2f;
-            *(float *)(p1120 + 60) = 0.1f;
-            call_a858(p1220, pa48, g_root_mat, p1170, g_root_rot, p1120);
-            *(u8 *)(p1220 + 332) = 1;
-            call_c9b8(p14c0, g_effect_root, p1220, g_particle_cfg, g_particle_heap_mgr, (void *)1);
-            fn_sys_1ce050(*(void **)(pb50 + 116), 25);
-            call_c148(g_ground_se, pa48, p1220, g_root_pos, g_effect_oef2, (void *)1);
-        call_c110(g_ground_se, 0);
-        {
-            u8 *pa90 = g_bg_val;
-            *(float *)(pa90 + 108) = 1.0f;
-            *(float *)(pa90 + 104) = 1.0f;
-            *(float *)(pa90 + 100) = 1.0f;
-            *(float *)(pa90 + 96) = 1.0f;
-            *(float *)(pa90 + 56) = 1.0f;
-            *(float *)(pa90 + 52) = 1.0f;
-            *(float *)(pa90 + 48) = 1.0f;
-            call_6cb8(pa90, 0, 0.02f, 1.0f);
-        }
-        ctx->frame = 0;
-        ctx->state += 1;
-        break;
+            ChrFollowPos *position = &g_ground_part_pos;
+            EgoNode *root = &g_scene_root;
+            EgoStdMat *matrix = &g_ground_part_mat;
+            MulVec *scale = &g_ground_part_scale;
+            ChrScale *chrScale = &g_chr_scale;
+            EgoNdPart *part = &g_ground_part;
+            chr_follow_pos_init(position, root, &targets->chrs[0]);
+            position->b44 = 6;
+            position->offset.y = -0.1f;
+            mul_vec_init(scale, root, &chrScale->base);
+            scale->factor.y = 1.2f;
+            scale->factor.w = 0.1f;
+            ego_std_mat_init(matrix, root, &g_root_mat, &position->base, &g_root_rot, &scale->base);
+            matrix->order = 1;
+            ego_part_init(part, &g_effect_root, matrix, g_particle_cfg, &g_particle_heap_mgr, 1);
+            MsEffectSetMotion(targets->chrs[0].id, 25);
+            ego_se_init(&g_ground_se, root, matrix, &g_root_pos, g_effect_oef2, 1);
+            ego_se_start(&g_ground_se, 0);
+            {
+                ModelLight *light = &g_bg_val;
+                light->factors[3] = 1.0f;
+                light->factors[2] = 1.0f;
+                light->factors[1] = 1.0f;
+                light->factors[0] = 1.0f;
+                light->color[2] = 1.0f;
+                light->color[1] = 1.0f;
+                light->color[0] = 1.0f;
+                ego_bg_val_start_fade_with_threshold(light, 0, 0.02f, 1.0f);
+            }
+            scene->frame = 0;
+            scene->state += 1;
+            break;
         }
     }
 
     case 22:
-        if (ctx->frame < 30) {
+        if (scene->frame < 30) {
             break;
         }
-        call_3790(g_target_group + 32, 0, (void *)20);
-        ctx->frame = 0;
-        ctx->state += 1;
+        ego_chr_set_transparent(&g_target_group.chrs[0], 0.0f, 20);
+        scene->frame = 0;
+        scene->state += 1;
         break;
 
     case 23:
-        if (ctx->frame < 30) {
+        if (scene->frame < 30) {
             break;
         }
-        ctx->state = 10000;
+        scene->state = 10000;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10000:
-        m_end = arg[0];
-        EgoListItm_unlink(&m_end);
+        ego_task_unlink(call->task);
         break;
     }
-    ctx->frame += 1;
+    scene->frame += 1;
 }

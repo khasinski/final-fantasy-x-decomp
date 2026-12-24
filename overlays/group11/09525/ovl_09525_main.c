@@ -1,6 +1,7 @@
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 #include "oef_overlay.h"
+#include "debris.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
@@ -36,8 +37,6 @@ void yiRenderEnable(int flags);
 void yiRenderDisable(int flags);
 void op_spline_xyz_table(float *curve, float *points, int count);
 void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
-void salvage_sin_debris_emit(void *model, int count, float bias, float scale);
-void salvage_sin_debris_update_draw(void);
 void particle_slot_start_transform(Slot80 *o, int id, float x, float y, float z, float rx, float ry, float rz,
                    float sx, float sy, float sz);
 void particle_slot_update_active(Slot80 *o);
@@ -73,7 +72,7 @@ int salvage_sin_update(void)
         g_pppUpdatePaused = 0;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    EE_PROTO(int (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_mem;
 
     if (AtelGetEffectFlag(10) != 0) {

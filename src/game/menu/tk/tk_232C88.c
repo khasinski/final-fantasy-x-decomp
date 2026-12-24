@@ -143,7 +143,7 @@ void MenuNameEntry_DrawTargetFace(Task *window)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    EE_PROTO(int (*)(int, int), TkMn2DrawStatusBG)(TkMn2GetStatusBG(), 4);
+    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 4);
     if (g_TkMenuNameEntryChrId >= 0) {
         if (g_TkMenuNameEntryChrId < 8) {
             TkMn2TransFaceTex(0);
@@ -500,7 +500,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
         }
         break;
     case 2:
-        EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-0x10);
+        TkMn2SetMainFrameRatioDiff(-0x10);
         *state = 4;
     case 3:
         *state = 4;

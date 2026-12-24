@@ -4,7 +4,7 @@
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
-#include "externs.h"
+#include "scene.h"
 extern u8 *g_shape_packet_ptr;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
@@ -18,7 +18,7 @@ extern s32 effect_script_run(EffectScript *);
 
 void blitz_ace_script_task(void *a0)
 {
-    u8 *s0 = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     s32 s2;
     s32 s1;
 
@@ -31,11 +31,11 @@ void blitz_ace_script_task(void *a0)
     s1 = effect_motion_seq_update(&g_caster_motion_seq);
     effect_motion_seq_update(&g_partner_motion_seq);
     if (s2 == 0 || s1 == 0) {
-        copy_vec(s0 + 0x1B80, s0 + 0x1BA0);
-        copy_vec(s0 + 0x1BE0, s0 + 0x1C00);
+        copy_vec(&w->casterMatrix.r[3], &w->casterPosition);
+        copy_vec(&w->ballMatrix.r[3], &w->ballPosition);
         return;
     }
-    *(s32 *)(s0 + 0x1F30) = 1;
+    w->finished = 1;
     blitz_ace_cleanup();
     effect_task_free(a0);
 }
