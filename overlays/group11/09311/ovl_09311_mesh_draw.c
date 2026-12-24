@@ -67,13 +67,10 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     Qword *p;
     Qword *pkt;
     u64 alpha;
-    int next_x;
     int j;
-    int i = 0;
-    /* DEBT(REG): retail keeps the triangle cursor in s0 and the normal pointer in s1. */
-    register OmdG3L *tri __asm__("$16");
+    int i;
+    OmdG3L *tri;
     s16 *src;
-    float *dst;
     float (*vert_buf)[4];
     float (*uv_buf)[4];
     float min_x, max_x, min_y, max_y;
@@ -183,8 +180,7 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     color[1] = 0x80;
     color[2] = 0x80;
     color[3] = 0x80;
-    for (; i < 2; i = next_x) {
-        next_x = i + 1;
+    for (i = 0; i < 2; i++) {
         p = SCRATCHPAD_BANK_AT(i & 1, 16);
         p->ul128 = 0;
         p->ui32[0] = 0x70000000 | 12;
@@ -195,7 +191,6 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
             u64 regs = 0x05125125126EULL;
             u64 alphareg = GS_REG_ALPHA_1;
             u64 tex0 = SCE_GS_SET_TEX0(0x1A00, 8, SCE_GS_PSMCT16S, 9, 9, 1, 0, 0, 0, 0, 0, 0);
-            u32 *c = color;
 
             p->ul128 = 0;
             p->ul64[0] = giftag;
@@ -206,9 +201,9 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
             p++;
             p->ul64[0] = tex0;
             p++;
-            copy_qword(&p[1], c);
-            copy_qword(&p[4], c);
-            copy_qword(&p[7], c);
+            copy_qword(&p[1], color);
+            copy_qword(&p[4], color);
+            copy_qword(&p[7], color);
             p += 9;
         }
     }
@@ -256,17 +251,17 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
             }
             vu0_project_points_both(vert_buf[0], proj_buf[0], mesh->vc, view_buf[0], mC0);
             nrm[3] = 1.0f;
-            dst = norm_buf[0];
+            nv = norm_buf[0];
             for (i = 0; i < mesh->nc; i++) {
-                s16 *nv = &nsrc[i * 3];
+                s16 *ns = &nsrc[i * 3];
 
-                nrm[0] = nv[0] * (1.0f / 4096.0f);
-                nrm[1] = nv[1] * (1.0f / 4096.0f);
-                nrm[2] = nv[2] * (1.0f / 4096.0f);
-                OVL_XFORM_VF18(dst, nrm);
-                dst[0] = fabs(dst[0]);
-                dst[1] = fabs(dst[1]);
-                dst += 4;
+                nrm[0] = ns[0] * (1.0f / 4096.0f);
+                nrm[1] = ns[1] * (1.0f / 4096.0f);
+                nrm[2] = ns[2] * (1.0f / 4096.0f);
+                OVL_XFORM_VF18(nv, nrm);
+                nv[0] = fabs(nv[0]);
+                nv[1] = fabs(nv[1]);
+                nv += 4;
             }
         }
     }
@@ -331,8 +326,7 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
         tri = (OmdG3L *)(grp + 1);
         if (grp->ptype == 1) {
             for (i = 0; i < grp->pc; i++, tri++) {
-                /* DEBT(ORDER): pointer indexing (&proj_buf[tri->face.v[k]]) flips addu operand order with sll. */
-                OVL_FACE_NORMAL(face, tri->face.v[0] * 16 + (uptr)proj_buf, tri->face.v[1] * 16 + (uptr)proj_buf, tri->face.v[2] * 16 + (uptr)proj_buf);
+                ovl_triangle_normal(face, proj_buf[tri->face.v[0]], proj_buf[tri->face.v[1]], proj_buf[tri->face.v[2]]);
                 if (face[2] < 0.0f) {
                     continue;
                 }
