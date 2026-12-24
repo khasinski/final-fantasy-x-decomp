@@ -42,15 +42,14 @@ extern s32 AtelGetEventActorType(s32 id);
 
 extern u_long128 g_AtelSndZeroVec;
 
-void Snd3dFootRequest(Snd3dWork *work, int b, int c)
+void Snd3dFootRequest(Snd3dWork *w, int b, int c)
 {
     float v0[4];
     float v1[4];
     float v2[4];
-    register Snd3dWork *w __asm__("$19") = work; /* DEBT(REG): retain the sound slot in s3 across actor and camera calls. */
     Snd3dParam *param;
     s32 flags;
-    register float t __asm__("$f4"); /* DEBT(REG): gcc otherwise uses f1 for the interpolation factor. */
+    float t;
     float dist;
     float angle;
     float s;
@@ -139,16 +138,15 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     {
         float min_d = param->volumeNear;
         if (dist < min_d) {
-            vol = (s32)((float)param->nearVolume * g_AtelSnd3dVolumeTotalRatio);
+            vol = (s32)(param->nearVolume * g_AtelSnd3dVolumeTotalRatio);
         } else {
             float max_d = param->volumeFar;
             if (dist > max_d || max_d == min_d) {
-                vol = (s32)((float)param->farVolume * g_AtelSnd3dVolumeTotalRatio);
+                vol = (s32)(param->farVolume * g_AtelSnd3dVolumeTotalRatio);
             } else {
-                float u = (dist - min_d) / (max_d - min_d);
-                float d = g_AtelSnd3dVolumeTotalRatio;
-                u = (float)param->nearVolume * (1.0f - u) + (float)param->farVolume * u;
-                vol = (s32)(u * d);
+                t = (dist - min_d) / (max_d - min_d);
+                t = param->nearVolume * (1.0f - t) + param->farVolume * t;
+                vol = (s32)(t * g_AtelSnd3dVolumeTotalRatio);
                 vol = (vol < 0) ? 0 : ((vol >= 0x80) ? 0x7F : vol);
             }
         }
@@ -161,12 +159,11 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     if (b == 0) {
         SndSepVolumeDirect(w->sep, vol);
         SndSepPanDirect(w->sep, pan);
-        w->volume = vol;
     } else {
         SndSepPlay(w->sep, pan, vol);
-        w->volume = vol;
     }
     w->pan = pan;
+    w->volume = vol;
 }
 
 void AtelCalcSound(Snd3dWork *a, int b) {
@@ -181,32 +178,21 @@ void AtelSetSnd3dVolumeDiffRatio(float v) {
     g_AtelSnd3dVolumeDiffRatio = v;
 }
 
-/* DEBT(CAST): the loop compares EE addresses as signed words. */
 void AtelExecSound(void)
 {
-    Snd3dWork *next;
-    Snd3dWork *entry;
-    float value;
+    int i;
 
-    value = g_AtelSnd3dVolumeTotalRatio + g_AtelSnd3dVolumeDiffRatio;
-    g_AtelSnd3dVolumeTotalRatio = value;
-    if (value < 0.0f)
-    {
+    g_AtelSnd3dVolumeTotalRatio += g_AtelSnd3dVolumeDiffRatio;
+    if (g_AtelSnd3dVolumeTotalRatio < 0.0f) {
         g_AtelSnd3dVolumeTotalRatio = 0.0f;
     }
-    if (g_AtelSnd3dVolumeTotalRatio > 1.0f)
-    {
+    if (g_AtelSnd3dVolumeTotalRatio > 1.0f) {
         g_AtelSnd3dVolumeTotalRatio = 1.0f;
     }
     AtelSetSndCameraPos();
-    next = g_AtelSnd3dWork;
-    entry = g_AtelSnd3dWork;
-    do
-    {
-        next++;
-        Snd3dFootRequest(entry, 0, 0x100);
-        entry = next;
-    } while ((sptr)next < (sptr)(g_AtelSnd3dWork + ATEL_SOUND_SLOTS));
+    for (i = 0; i < ATEL_SOUND_SLOTS; i++) {
+        Snd3dFootRequest(&g_AtelSnd3dWork[i], 0, 0x100);
+    }
 }
 
 Snd3dWork *AtelGetSnd3dWork(s32 id) {

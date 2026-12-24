@@ -92,22 +92,16 @@ static inline void advancePalette(RcPaletteAnimation *anim)
     }
 }
 
-/* DEBT(CAST): adding byte offsets as EE words keeps the offset first in addu. */
-static inline void *paletteAt(u8 *base, int bytes)
-{
-    return (void *)(bytes + (uptr)base);
-}
-
 void rcbgPalRotate(RcPaletteAnimation *anim)
 {
-    u8 *src = rcbgPalGetEntryData(anim, anim->sourceFrame);
-    u8 *dst = rcbgPalGetLastEntryData(anim);
+    u32 *src = (u32 *)rcbgPalGetEntryData(anim, anim->sourceFrame);
+    u32 *dst = (u32 *)rcbgPalGetLastEntryData(anim);
     int offset = anim->colorOffset;
-    int bytes = (256 - offset) * 4;
+    int rest = 256 - offset;
     RcbgTrx *img;
 
-    memcpy(dst, paletteAt(src, offset * 4), bytes);
-    memcpy(paletteAt(dst, bytes), src, anim->colorOffset * 4);
+    memcpy(dst, &src[offset], rest * 4);
+    memcpy(&dst[rest], src, anim->colorOffset * 4);
     img = anim->img;
     rcbgTrxSetNo(img, img->frameCount - 1);
     advancePalette(anim);
@@ -115,14 +109,14 @@ void rcbgPalRotate(RcPaletteAnimation *anim)
 
 void rcbgPalShift(RcPaletteAnimation *anim)
 {
-    u8 *src = rcbgPalGetEntryData(anim, anim->sourceFrame);
-    u8 *dst = rcbgPalGetLastEntryData(anim);
+    u32 *src = (u32 *)rcbgPalGetEntryData(anim, anim->sourceFrame);
+    u32 *dst = (u32 *)rcbgPalGetLastEntryData(anim);
     int offset = anim->colorOffset;
-    int bytes = (256 - offset) * 4;
+    int rest = 256 - offset;
     RcbgTrx *img;
 
-    memcpy(dst, paletteAt(src, offset * 4), bytes);
-    memset(dst + bytes, 0, anim->colorOffset * 4);
+    memcpy(dst, &src[offset], rest * 4);
+    memset(&dst[rest], 0, anim->colorOffset * 4);
     img = anim->img;
     rcbgTrxSetNo(img, img->frameCount - 1);
     advancePalette(anim);

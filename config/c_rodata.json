@@ -173,5 +173,22 @@
       "D_0056C330": 16,
       "D_0056C334": 20
     }
+  },
+  "game/battle/ms_1DFC50": {
+    "piece": "piece_0056F7E8",
+    "address": 5699560,
+    "size": 16,
+    "symbols": {
+      "D_0056F7E8": 0,
+      "D_0056F7F0": 8
+    }
+  },
+  "game/battle/ms_1E2360": {
+    "piece": "piece_0056F8D8",
+    "address": 5699800,
+    "size": 8,
+    "symbols": {
+      "D_0056F8D8": 0
+    }
   }
 }

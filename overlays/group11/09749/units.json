@@ -6,6 +6,7 @@
     ],
     "text_start": "0x01B00618",
     "text_end": "0x01B019A8",
+    "rodata_start": "0x01B019B0",
     "functions": 20,
     "discovered_code_bytes": 5008,
     "syms": {
@@ -14,7 +15,6 @@
       "g_ready_sent": "0x01B00544",
       "g_motion_ready": "0x01B00548",
       "g_attached_part_offsets": "0x01B00550",
-      "g_penance_motion_jump_table": "0x01B019B0",
       "g_gs_env_restore_packet": "0x01B01A00",
       "g_fb_fade_packet": "0x01B01AB0",
       "g_effect_id": "0x01B01BB0",

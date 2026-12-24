@@ -549,29 +549,33 @@ int yiScreff_entryIfEnabled(void) {
     return 0;
 }
 
-void yiScreff_enable(void)
+int yiScreff_enable(void)
 {
     yiRenderEnable(0x1000000);
     g_YiRenderWork.w67F40 = 0;
     g_YiRenderWork.wC0E10 = 0;
+    NO_RESULT;
 }
 
-void yiScreff_disable(void) {
+int yiScreff_disable(void) {
     yiRenderDisable(0x1000000);
     g_YiRenderWork.w67F40 = 0;
+    NO_RESULT;
 }
 
-void yiScreff_setWave(int a, float x, float y, float z) {
-    g_YiRenderWork.fC0DF8 = x;
-    g_YiRenderWork.fC0DFC = y;
-    g_YiRenderWork.fC0E00 = z;
-    g_YiRenderWork.wC0E08 = a;
+int yiScreff_setWave(float phaseSpeed, float frequency, float amplitude, int alpha) {
+    g_YiRenderWork.fC0DF8 = phaseSpeed;
+    g_YiRenderWork.fC0DFC = frequency;
+    g_YiRenderWork.fC0E00 = amplitude;
+    g_YiRenderWork.wC0E08 = alpha;
+    NO_RESULT;
 }
 
-void yiScreff_setColor(int a, int b, int c) {
-    g_YiRenderWork.bC0E0C = a;
-    g_YiRenderWork.bC0E0D = b;
-    g_YiRenderWork.bC0E0E = c;
+int yiScreff_setColor(int r, int g, int b) {
+    g_YiRenderWork.bC0E0C = r;
+    g_YiRenderWork.bC0E0D = g;
+    g_YiRenderWork.bC0E0E = b;
+    NO_RESULT;
 }
 
 void yiScreff_setFadeLine(int a, float x, float y) {

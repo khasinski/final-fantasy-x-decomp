@@ -589,13 +589,10 @@ int Atel_BattleEndMusicStep(s32 *state)
         if (SndIsReadStatus_thunk() == 0) {
             if (AtelGetKeepPlayStatusRecover() != 0) {
                 *state = 2;
-            } else if (SndGetNowPlayMusic() >= 0) {
-                ret = 1;
-                if (AtelGetKeepPlayStatusOtakara() != 0) {
-                    break;
-                }
-                goto fade; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else {
+                if (SndGetNowPlayMusic() >= 0 && AtelGetKeepPlayStatusOtakara() == 0) {
+                    SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
+                }
                 ret = 1;
             }
         } else {
@@ -610,22 +607,34 @@ int Atel_BattleEndMusicStep(s32 *state)
         break;
     case 3:
         if (SndSyncMusicStandby(0) == 0) {
-            if (AtelGetKeepPlayStatusNoStopFanfare() != 0) {
-                ret = 1;
-            } else if (AtelGetKeepPlayStatusOtakara() != 0) {
-                ret = 1;
-            } else if (AtelGetMusicNumber() >= 0) {
-                SndMusicCrossStart(AtelGetMusicNumber(), 0x78);
-                ret = 1;
-            } else {
-            fade:
-                SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
-                ret = 1;
+            if (AtelGetKeepPlayStatusNoStopFanfare() == 0 && AtelGetKeepPlayStatusOtakara() == 0) {
+                if (AtelGetMusicNumber() >= 0) {
+                    SndMusicCrossStart(AtelGetMusicNumber(), 0x78);
+                } else {
+                    SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
+                }
             }
+            ret = 1;
         }
         break;
     }
     return ret;
+}
+
+/* Transfer the next sound group in use and wait for it (state 2), or go on when none is left (state 5). */
+static inline void AtelBattleEndNextSepGroup(s32 *state)
+{
+    while (g_AtelBattleEndSepGroup < 7) {
+        int mask = AtelGetSepGroupMask();
+        int group = g_AtelBattleEndSepGroup++;
+
+        if ((mask >> group) & 1) {
+            Atel_TransSepGroup(g_AtelCurCtrlWork->script, g_AtelCurCtrlWork->sepHeader, 0, group, 1);
+            *state = 2;
+            return;
+        }
+    }
+    *state = 5;
 }
 
 int Atel_BattleEndSepStep(s32 *state)
@@ -653,18 +662,7 @@ int Atel_BattleEndSepStep(s32 *state)
         }
         break;
     case 4:
-        while (g_AtelBattleEndSepGroup < 7) {
-            int i;
-            int m = AtelGetSepGroupMask();
-            i = g_AtelBattleEndSepGroup;
-            g_AtelBattleEndSepGroup = i + 1;
-            if ((m >> i) & 1) {
-                Atel_TransSepGroup(g_AtelCurCtrlWork->script, g_AtelCurCtrlWork->sepHeader, 0, i, 1);
-                *state = 2;
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-        }
-        *state = 5;
+        AtelBattleEndNextSepGroup(state);
         break;
     case 5:
         if (SndIsReadStatus() == 0) {
@@ -680,7 +678,6 @@ int Atel_BattleEndSepStep(s32 *state)
     default:
         break;
     }
-done:
     AtelSetCurrentCtrl(h);
     return ret;
 }

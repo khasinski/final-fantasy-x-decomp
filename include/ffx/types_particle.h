@@ -193,13 +193,9 @@ typedef struct ParticleModelMatrix {
 
 typedef struct ParticleLensWork {
     Vec4 transform[4];
-    union {
-        Vec4 rows[4];
-        struct {
-            Vec4 axes[3];
-            float x, y, z, intensity;
-        } offset;
-    } basis;
+    /* A second matrix. The lane w of its last row holds the intensity. */
+    Vec4 axes[3];
+    float x, y, z, intensity;
     float position[3];
     u8 phase;
     u8 intervalMinusOne;

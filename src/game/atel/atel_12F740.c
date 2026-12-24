@@ -1061,12 +1061,13 @@ int Native_01a6_PartyFillSlots(void) {
         }
     }
     j = 0;
-    for (i = 0; i < 3; i++) {
+    i = 0;
+    do {
         if (party[i] == 0xFF) {
             if (mask == 0) {
-                goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
+                break;
             }
-            for (; ; j++) {
+            for (;; j++) {
                 if ((mask >> j) & 1) {
                     party[i] = j;
                     mask &= ~(1 << j);
@@ -1075,8 +1076,8 @@ int Native_01a6_PartyFillSlots(void) {
                 }
             }
         }
-    }
-out:
+        i++;
+    } while (i < 3);
     MsSetSavePartyMember(party[0], party[1], party[2]);
     return 1;
 }
@@ -1657,7 +1658,6 @@ again:
         ret = 5;
         break;
     }
-done:
     return ret;
 }
 
@@ -2050,27 +2050,21 @@ int Native_01e1_ChrGetEffectLevel(Actor *a) {
     return 0;
 }
 
-void Native_01e2_EnableHamonEffect(void) {
-    yiScreff_enable();
-    __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
+int Native_01e2_EnableHamonEffect(void) {
+    return yiScreff_enable();
 }
 
-void Native_01e3_DisableHamonEffect(void) {
-    yiScreff_disable();
-    __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
+int Native_01e3_DisableHamonEffect(void) {
+    return yiScreff_disable();
 }
 
-void Native_01e4_SetHamonWave(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int id = AtelPopStackInteger(a, ctx);
-    float z = AtelPopStackFloat(a, ctx);
-    float y = AtelPopStackFloat(a, ctx);
-    float x = AtelPopStackFloat(a, ctx);
-    float fy = y; /* DEBT(FAKE): y/z are moved to the argument registers before id */
-    float fz = z;
+int Native_01e4_SetHamonWave(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    int alpha = AtelPopStackInteger(a, ctx);
+    float amplitude = AtelPopStackFloat(a, ctx);
+    float frequency = AtelPopStackFloat(a, ctx);
+    float phaseSpeed = AtelPopStackFloat(a, ctx);
 
-    __asm__("" : "+f"(fz) : "f"(fy)); /* DEBT(ORDER): prepare y and z before id. */
-    yiScreff_setWave(id, x, fy, fz);
-    __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
+    return yiScreff_setWave(phaseSpeed, frequency, amplitude, alpha);
 }
 
 int Native_021e_InitHamonParam(void) {
@@ -2078,13 +2072,12 @@ int Native_021e_InitHamonParam(void) {
     return 1;
 }
 
-void Native_01e5_SetHamonColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+int Native_01e5_SetHamonColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    int b = AtelPopStackInteger(a, ctx);
+    int g = AtelPopStackInteger(a, ctx);
+    int r = AtelPopStackInteger(a, ctx);
 
-    yiScreff_setColor(z, y, x);
-    __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
+    return yiScreff_setColor(r, g, b);
 }
 
 int Native_01e6_SetHamonFadeLine(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

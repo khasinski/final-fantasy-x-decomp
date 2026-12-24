@@ -2,22 +2,21 @@
 #include "ffx/oef2.h"
 
 #include "ovl_resident.h"
+#include "p8_types.h"
 extern s32 g_detonation_timer;
 extern Oef2Hdr g_effect_oef2_data;
 
 extern void effect_target_get_bone_pos(int, int, int, AnimatedParticleSlot *);
-extern void effect_task_free(void);
+extern void effect_task_free(P8Task *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void bomb_self_destruct_emit_embers_task(void)
+void bomb_self_destruct_emit_embers_task(P8Task *task)
 {
     int i;
-    /* DEBT(REG): Keep v0 in $2 to preserve the EE register allocation. */
-    register s32 v0 __asm__("$2") = g_detonation_timer;
 
-    if (v0 <= 0) {
-        effect_task_free();
+    if (g_detonation_timer <= 0) {
+        effect_task_free(task);
         return;
     }
     i = 0;
