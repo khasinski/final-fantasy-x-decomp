@@ -36,91 +36,94 @@ extern Obj9394_2 *g_scene_work;
 extern void metamorphosis2_uv_shell_task(P8Task *);
 
 
+/* Start the Metamorphosis2 intro burst, screen fade, three-stage camera shake, and cool blue lighting. */
 void metamorphosis2_intro_quake_start(void)
 {
-    float v3[4];
-    float v2[2];
-    Obj9394_2 *s0 = g_scene_work;
-    P8PObj *s1 = &s0->sub130;
-    ParticleShake *s3;
-    SubC30_9394 *s2;
+    float lightColor[4];
+    float lightDir[2];
+    Obj9394_2 *work = g_scene_work;
+    P8PObj *aura = &work->sub130;
+    ParticleShake *shake;
+    SubC30_9394 *lightMgr;
 
-    particle_mgr_start(g_particle_mgr, s1, 1, 0, 0, 0, 0.23f);
-    MMI_COPY_VEC_A3((u8 *)s0 + 0x200, &s0->q990);
-    s1->rot.v.y = s0->f984;
-    s1->trans.v.y -= 0.5f;
-    s3 = &s0->subB18[0];
-    s2 = &s0->subC30;
-    effect_screen_fade_gray_start(s0->subBB0, 1.0f, 0.5f, 30, 0);
+    particle_mgr_start(g_particle_mgr, aura, 1, 0, 0, 0, 0.23f);
+    MMI_COPY_VEC_A3((u8 *)work + 0x200, &work->q990);
+    aura->rot.v.y = work->f984;
+    aura->trans.v.y -= 0.5f;
+    shake = &work->subB18[0];
+    lightMgr = &work->subC30;
+    effect_screen_fade_gray_start(work->subBB0, 1.0f, 0.5f, 30, 0);
 
-    effect_screen_shake_start(s3, 150);
-    s3->curve[0][0] = 0.0f;
-    s3->curve[0][1] = 0.2f;
-    s3->curve[0][2] = 0.0f;
-    s3->curve[1][0] = 0.0f;
-    s3->curve[1][1] = 5.0f;
-    s3->curve[1][2] = 0.5f;
-    s3->flags |= 3;
+    effect_screen_shake_start(shake, 150);
+    shake->curve[0][0] = 0.0f;
+    shake->curve[0][1] = 0.2f;
+    shake->curve[0][2] = 0.0f;
+    shake->curve[1][0] = 0.0f;
+    shake->curve[1][1] = 5.0f;
+    shake->curve[1][2] = 0.5f;
+    shake->flags |= 3;
 
-    s3 = &s0->subB18[1];
-    effect_screen_shake_start(s3, 100);
-    s3->curve[0][0] = 0.0f;
-    s3->curve[0][1] = 0.2f;
-    s3->curve[0][2] = 0.0f;
-    s3->curve[1][0] = 0.5f;
-    s3->curve[1][1] = 5.0f;
-    s3->curve[1][2] = 0.0f;
-    s3->flags |= 3;
-    s3->delay = 150;
+    shake = &work->subB18[1];
+    effect_screen_shake_start(shake, 100);
+    shake->curve[0][0] = 0.0f;
+    shake->curve[0][1] = 0.2f;
+    shake->curve[0][2] = 0.0f;
+    shake->curve[1][0] = 0.5f;
+    shake->curve[1][1] = 5.0f;
+    shake->curve[1][2] = 0.0f;
+    shake->flags |= 3;
+    shake->delay = 150;
 
-    s3 = &s0->subB18[2];
-    effect_screen_shake_start(s3, 40);
-    s3->curve[0][0] = 0.0f;
-    s3->curve[0][1] = 0.2f;
-    s3->curve[0][2] = 0.0f;
-    s3->curve[1][0] = 4.0f;
-    s3->curve[1][1] = 1.0f;
-    s3->curve[1][2] = 0.0f;
-    s3->flags |= 3;
-    s3->delay = 352;
+    shake = &work->subB18[2];
+    effect_screen_shake_start(shake, 40);
+    shake->curve[0][0] = 0.0f;
+    shake->curve[0][1] = 0.2f;
+    shake->curve[0][2] = 0.0f;
+    shake->curve[1][0] = 4.0f;
+    shake->curve[1][1] = 1.0f;
+    shake->curve[1][2] = 0.0f;
+    shake->flags |= 3;
+    shake->delay = 352;
 
-    v2[0] = 2.4434611797332764f;
-    v2[1] = -3.071779727935791f;
-    effect_light_mgr_set_dir(s2, 2, v2, 60);
+    lightDir[0] = 2.4434611797332764f;
+    lightDir[1] = -3.071779727935791f;
+    effect_light_mgr_set_dir(lightMgr, 2, lightDir, 60);
 
-    v3[0] = 0.0f;
-    v3[1] = 0.0f;
-    v3[2] = 0.0f;
-    effect_light_mgr_set_color(s2, 0, v3, 120);
-    effect_light_mgr_set_color(s2, 1, v3, 120);
+    lightColor[0] = 0.0f;
+    lightColor[1] = 0.0f;
+    lightColor[2] = 0.0f;
+    effect_light_mgr_set_color(lightMgr, 0, lightColor, 120);
+    effect_light_mgr_set_color(lightMgr, 1, lightColor, 120);
 
-    v3[0] = 0.8f;
-    v3[1] = 0.8352941274642944f;
-    v3[2] = 1.0f;
-    effect_light_mgr_set_color(s2, 2, v3, 120);
+    lightColor[0] = 0.8f;
+    lightColor[1] = 0.8352941274642944f;
+    lightColor[2] = 1.0f;
+    effect_light_mgr_set_color(lightMgr, 2, lightColor, 120);
 
-    v3[0] = s2->f250 * 0.5f;
-    v3[1] = s2->f254 * 0.5f;
-    v3[2] = s2->f258 * 0.5f;
-    effect_light_mgr_set_color(s2, 3, v3, 120);
+    lightColor[0] = lightMgr->f250 * 0.5f;
+    lightColor[1] = lightMgr->f254 * 0.5f;
+    lightColor[2] = lightMgr->f258 * 0.5f;
+    effect_light_mgr_set_color(lightMgr, 3, lightColor, 120);
 }
 
+/* Arm fade counters and enqueue the animated UV-shell overlay task. */
 void metamorphosis2_uv_shell_start(void)
 {
-    Obj9394_2 *v0 = g_scene_work;
+    Obj9394_2 *work = g_scene_work;
 
-    v0->wEA0 = 0;
-    v0->wEA4 = 30;
-    v0->wEA8 = 30;
-    v0->wEAC = 222;
-    v0->wEB0 = 222;
+    work->wEA0 = 0;
+    work->wEA4 = 30;
+    work->wEA8 = 30;
+    work->wEAC = 222;
+    work->wEB0 = 222;
     effect_task_enqueue(effect_task_alloc(metamorphosis2_uv_shell_task));
 }
 
+/* Arm the 100-frame bone-mote emission window. */
 void metamorphosis2_bone_motes_start(void)
 {
-    Obj9394_2 *v1 = g_scene_work;
+    Obj9394_2 *work = g_scene_work;
 
-    v1->wEB4 = 100;
-    v1->wEB8 = 100;
+    work->wEB4 = 100;
+    work->wEB8 = 100;
 }

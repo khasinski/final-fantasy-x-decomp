@@ -9,68 +9,70 @@ extern float g_screen_offset_y;
 
 void effect_screen_shake_task(P8Task *t);
 
-void effect_screen_shake_start(void *arg, s32 a1)
+/* Start a screen-shake track for `duration` frames and enqueue its update task. */
+void effect_screen_shake_start(void *arg, s32 duration)
 {
-    ParticleShake *a0 = arg;
-    float step = 1.0f / (float)a1;
-    P8Task *t;
+    ParticleShake *shake = arg;
+    float step = 1.0f / (float)duration;
+    P8Task *task;
 
-    a0->onFinish = 0;
-    a0->phase = 0.0f;
-    a0->delay = 0;
-    a0->flags = 0;
-    a0->remaining = a1;
-    a0->increment = step;
-    t = effect_task_alloc(effect_screen_shake_task);
-    t->arg.work = a0;
-    t->group = 1;
-    effect_task_enqueue(t);
+    shake->onFinish = 0;
+    shake->phase = 0.0f;
+    shake->delay = 0;
+    shake->flags = 0;
+    shake->remaining = duration;
+    shake->increment = step;
+    task = effect_task_alloc(effect_screen_shake_task);
+    task->arg.work = shake;
+    task->group = 1;
+    effect_task_enqueue(task);
 }
 
 double fabs(double x);
 
-void effect_screen_shake_task(P8Task *t)
+/* Evaluate quadratic screen-shake curves and update global screen offset maxima. */
+void effect_screen_shake_task(P8Task *task)
 {
-    ParticleShake *s0 = t->arg.work;
-    float f20;
-    float f21;
+    ParticleShake *shake = task->arg.work;
+    float offsetX;
+    float offsetY;
 
-    if (s0->delay > 0) {
-        s0->delay--;
+    if (shake->delay > 0) {
+        shake->delay--;
         return;
     }
 
-    if (s0->remaining > 0 && --s0->remaining > 0) {
-        s0->phase += s0->increment;
-        f20 = bezier_eval_quad(s0->curve[0][0], s0->curve[0][1], s0->curve[0][2], s0->phase);
-        f21 = bezier_eval_quad(s0->curve[1][0], s0->curve[1][1], s0->curve[1][2], s0->phase);
-        if (s0->flags & 1) {
-            f20 = op_random(f20);
+    if (shake->remaining > 0 && --shake->remaining > 0) {
+        shake->phase += shake->increment;
+        offsetX = bezier_eval_quad(shake->curve[0][0], shake->curve[0][1], shake->curve[0][2], shake->phase);
+        offsetY = bezier_eval_quad(shake->curve[1][0], shake->curve[1][1], shake->curve[1][2], shake->phase);
+        if (shake->flags & 1) {
+            offsetX = op_random(offsetX);
         }
-        if (s0->flags & 2) {
-            f21 = op_random(f21);
+        if (shake->flags & 2) {
+            offsetY = op_random(offsetY);
         }
     } else {
-        f21 = 0.0f;
-        f20 = f21;
-        if (s0->onFinish != 0) {
-            s0->onFinish(s0);
+        offsetY = 0.0f;
+        offsetX = offsetY;
+        if (shake->onFinish != 0) {
+            shake->onFinish(shake);
         }
-        if (!(s0->flags & 4)) {
-            s0->flags |= 0x8000;
-            effect_task_free(t);
+        if (!(shake->flags & 4)) {
+            shake->flags |= 0x8000;
+            effect_task_free(task);
         }
     }
 
-    if (s0->remaining & 1) {
-        f20 = -f20;
-        f21 = -f21;
+    if (shake->remaining & 1) {
+        offsetX = -offsetX;
+        offsetY = -offsetY;
     }
 
-    if (fabs(g_screen_offset_x) < fabs(f20)) {
-        g_screen_offset_x = f20;
+    if (fabs(g_screen_offset_x) < fabs(offsetX)) {
+        g_screen_offset_x = offsetX;
     }
-    if (fabs(g_screen_offset_y) < fabs(f21)) {
-        g_screen_offset_y = f21;
+    if (fabs(g_screen_offset_y) < fabs(offsetY)) {
+        g_screen_offset_y = offsetY;
     }
 }

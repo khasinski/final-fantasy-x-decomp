@@ -26,82 +26,83 @@ extern void effect_targets_sort_list(s32, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void mana_beam_select_script(void);
 
+/* Partition Mana Beam work memory, spawn caster beam particles, screen flash/fades, and enqueue tasks. */
 s32 mana_beam_scene_init(void)
 {
-    u8 *s4 = g_work_mem;
-    struct Oef2Hdr *s2;
-    P8PppMgr *s1;
-    P8PObj *s6;
-    P8Fade *s0;
-    ColorTrack *v0;
-    P8Task *n;
+    u8 *workMem = g_work_mem;
+    struct Oef2Hdr *res;
+    P8PppMgr *mgr;
+    P8PObj *part;
+    P8Fade *fades;
+    ColorTrack *flash;
+    P8Task *task;
 
-    g_particle_heap_buf = s4;
-    g_ppp_packet_buf = s4 + 0x40000;
-    g_shape_packet_buf = s4 + 0x140000;
+    g_particle_heap_buf = workMem;
+    g_ppp_packet_buf = workMem + 0x40000;
+    g_shape_packet_buf = workMem + 0x140000;
     effect_targets_sort_list(g_effect_id, 0);
 
-    s2 = &g_effect_oef2_data;
-    s1 = &g_particle_mgr;
-    s1->cfg = P8ParticleConfig(s2, 0);
-    particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    res = &g_effect_oef2_data;
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(res, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     {
-        u8 *s5;
-        void (*s3)(P8PObj *);
-        s6 = g_caster_particles;
-        particle_mgr_start(s1, s6, 0, 16, 0, 0, 0.192f);
-        s5 = (u8 *)s6->trans.f;
-        effect_target_get_pos(-1, s5, 0);
-        s6->trans.v.y -= 28.0f;
-        s6->offset.v.z -= 32.0f;
-        s3 = mana_beam_sync_caster_yaw;
-        s6->on_tick = s3;
-        effect_sound_seq_init(s4 + 0x16C000, s2, g_caster_sound_cmds);
-        s6->attachment = s4 + 0x16C000;
-        s6++;
+        u8 *firstTrans;
+        void (*syncYaw)(P8PObj *);
+        part = g_caster_particles;
+        particle_mgr_start(mgr, part, 0, 16, 0, 0, 0.192f);
+        firstTrans = (u8 *)part->trans.f;
+        effect_target_get_pos(-1, firstTrans, 0);
+        part->trans.v.y -= 28.0f;
+        part->offset.v.z -= 32.0f;
+        syncYaw = mana_beam_sync_caster_yaw;
+        part->on_tick = syncYaw;
+        effect_sound_seq_init(workMem + 0x16C000, res, g_caster_sound_cmds);
+        part->attachment = workMem + 0x16C000;
+        part++;
 
-        particle_mgr_start(s1, s6, 1, 122, 0, 0, 0.216f);
-        effect_target_get_pos(-1, s6->trans.f, 0);
-        s6->trans.v.y -= 23.0f;
-        s6->offset.v.z -= 30.0f;
-        s6->on_tick = s3;
+        particle_mgr_start(mgr, part, 1, 122, 0, 0, 0.216f);
+        effect_target_get_pos(-1, part->trans.f, 0);
+        part->trans.v.y -= 23.0f;
+        part->offset.v.z -= 30.0f;
+        part->on_tick = syncYaw;
 
-        s6 = (P8PObj *)(s5 + 400);
-        particle_mgr_start(s1, s6, 2, 16, 0, 0, 1.08f);
-        effect_target_get_pos(-1, s5 + 608, 3);
-        s6->trans.v.y -= 0.1f;
-        s6->offset.v.z -= 30.0f;
-        s6->on_tick = s3;
+        part = (P8PObj *)(firstTrans + 400);
+        particle_mgr_start(mgr, part, 2, 16, 0, 0, 1.08f);
+        effect_target_get_pos(-1, firstTrans + 608, 3);
+        part->trans.v.y -= 0.1f;
+        part->offset.v.z -= 30.0f;
+        part->on_tick = syncYaw;
     }
 
-    v0 = &g_screen_flash;
-    v0->start[2] = 255;
-    v0->start[1] = 255;
-    v0->start[0] = 255;
-    v0->start[3] = 128;
-    v0->delay = 121;
-    v0->blend = 72;
-    v0->end[3] = 0;
-    v0->end[2] = 0;
-    v0->end[1] = 0;
-    v0->end[0] = 0;
-    v0->fix = 0;
-    effect_color_flash_start(v0, 16);
+    flash = &g_screen_flash;
+    flash->start[2] = 255;
+    flash->start[1] = 255;
+    flash->start[0] = 255;
+    flash->start[3] = 128;
+    flash->delay = 121;
+    flash->blend = 72;
+    flash->end[3] = 0;
+    flash->end[2] = 0;
+    flash->end[1] = 0;
+    flash->end[0] = 0;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 16);
 
-    s0 = g_screen_fades;
-    effect_screen_fade_gray_start(&s0[0], 1.0f, 0.5f, 32, 32);
-    effect_screen_fade_gray_start(&s0[1], 0.5f, 1.0f, 16, 220);
+    fades = g_screen_fades;
+    effect_screen_fade_gray_start(&fades[0], 1.0f, 0.5f, 32, 32);
+    effect_screen_fade_gray_start(&fades[1], 0.5f, 1.0f, 16, 220);
     effect_set_map_color_mod(1);
     effect_caster_face_target(0, 2, 12);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     mana_beam_select_script();
-    n = effect_task_alloc(shape_draw_work_reset_packet);
-    n->group = 1;
-    effect_task_enqueue(n);
-    simple_particle_pool_init(s4 + 0x160000, 512);
-    n = effect_task_alloc(mana_beam_main_task);
-    n->group = 2;
-    effect_task_enqueue(n);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
+    task->group = 1;
+    effect_task_enqueue(task);
+    simple_particle_pool_init(workMem + 0x160000, 512);
+    task = effect_task_alloc(mana_beam_main_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

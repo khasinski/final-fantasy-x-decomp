@@ -50,81 +50,84 @@ extern void dissolve_death_uv_shell_task(P8Task *);
 extern Spawn9397 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
+/* Start four intro screen flashes, warm directional lighting, and a gray fade for dissolve death. */
 void dissolve_death_intro_flashes_start(void)
 {
-    float v3[4];
-    float v2[2];
-    Obj9397_B *v1 = g_scene_work;
-    ColorTrack *s0 = v1->subE60;
-    Sub1110_9397 *s6 = &v1->sub1110;
-    u8 *s5 = v1->sub1190;
+    float lightColor[4];
+    float lightDir[2];
+    Obj9397_B *work = g_scene_work;
+    ColorTrack *flash = work->subE60;
+    Sub1110_9397 *fade = &work->sub1110;
+    u8 *lightMgr = work->sub1190;
     int i;
 
-    for (i = 0; i < 4; i++, s0++) {
-        s0->start[2] = 0xFF;
-        s0->start[1] = 0xFF;
-        s0->start[0] = 0xFF;
-        s0->start[3] = 0x80;
-        s0->end[3] = 0;
-        s0->end[2] = 0;
-        s0->end[1] = 0;
-        s0->end[0] = 0;
-        s0->delay = g_flash_delay_frames[i];
-        s0->blend = 0x48;
-        s0->fix = 0;
-        effect_color_flash_start(s0, g_flash_duration_frames[i]);
+    for (i = 0; i < 4; i++, flash++) {
+        flash->start[2] = 0xFF;
+        flash->start[1] = 0xFF;
+        flash->start[0] = 0xFF;
+        flash->start[3] = 0x80;
+        flash->end[3] = 0;
+        flash->end[2] = 0;
+        flash->end[1] = 0;
+        flash->end[0] = 0;
+        flash->delay = g_flash_delay_frames[i];
+        flash->blend = 0x48;
+        flash->fix = 0;
+        effect_color_flash_start(flash, g_flash_duration_frames[i]);
     }
 
-    effect_screen_fade_gray_start(s6, 1.0f, 0.5f, 30, 0);
-    s6->f10 = 0.65f;
+    effect_screen_fade_gray_start(fade, 1.0f, 0.5f, 30, 0);
+    fade->f10 = 0.65f;
 
-    v3[0] = 0.0f;
-    v3[1] = 0.0f;
-    v3[2] = 0.0f;
-    effect_light_mgr_set_color(s5, 0, v3, 1);
-    effect_light_mgr_set_color(s5, 1, v3, 1);
-    effect_light_mgr_set_color(s5, 3, v3, 1);
+    lightColor[0] = 0.0f;
+    lightColor[1] = 0.0f;
+    lightColor[2] = 0.0f;
+    effect_light_mgr_set_color(lightMgr, 0, lightColor, 1);
+    effect_light_mgr_set_color(lightMgr, 1, lightColor, 1);
+    effect_light_mgr_set_color(lightMgr, 3, lightColor, 1);
 
-    v3[0] = 1.0f;
-    v3[1] = 0.8196078539f;
-    v3[2] = 0.6823529601f;
-    effect_light_mgr_set_color(s5, 2, v3, 1);
+    lightColor[0] = 1.0f;
+    lightColor[1] = 0.8196078539f;
+    lightColor[2] = 0.6823529601f;
+    effect_light_mgr_set_color(lightMgr, 2, lightColor, 1);
 
-    v2[0] = -1.500983119f;
-    v2[1] = 0.0f;
-    effect_light_mgr_set_dir(s5, 2, v2, 1);
+    lightDir[0] = -1.500983119f;
+    lightDir[1] = 0.0f;
+    effect_light_mgr_set_dir(lightMgr, 2, lightDir, 1);
 }
 
+/* Arm fade counters and enqueue the animated UV-shell overlay task. */
 void dissolve_death_uv_shell_start(void)
 {
-    Obj9397_B *v0 = g_scene_work;
+    Obj9397_B *work = g_scene_work;
 
-    v0->w144C = 120;
-    v0->w1454 = 185;
-    v0->w1458 = 185;
-    v0->w1450 = 120;
-    v0->f1448 = 0.0f;
+    work->w144C = 120;
+    work->w1454 = 185;
+    work->w1458 = 185;
+    work->w1450 = 120;
+    work->f1448 = 0.0f;
     effect_task_enqueue(effect_task_alloc(dissolve_death_uv_shell_task));
 }
 
-void dissolve_death_spawn_sparks_step(TaskArg9397 *a0)
+/* Periodically allocate and spawn a rising spark particle around the dissolving character. */
+void dissolve_death_spawn_sparks_step(TaskArg9397 *timer)
 {
-    Obj9397_B *s1 = g_scene_work;
-    Spawn9397 *s0;
+    Obj9397_B *work = g_scene_work;
+    Spawn9397 *spark;
 
-    a0->w2C--;
-    if (a0->w2C > 0) {
+    timer->w2C--;
+    if (timer->w2C > 0) {
         return;
     }
 
-    a0->w2C = (rand() % 11) + 10;
-    s0 = particle_obj_pool_alloc();
-    if (s0 != 0) {
-        particle_mgr_start(g_particle_mgr, s0, 1, 0, 0, 0, 0.2f);
-        P8CopyTaskVector(&s0->qD0, &s1->qE50);
-        s0->fC4 = s1->fE44;
-        s0->fE0 = op_random(30.0f);
-        s0->fE4 = op_random(10.0f) + -30.0f;
-        s0->fE8 = op_random(30.0f);
+    timer->w2C = (rand() % 11) + 10;
+    spark = particle_obj_pool_alloc();
+    if (spark != 0) {
+        particle_mgr_start(g_particle_mgr, spark, 1, 0, 0, 0, 0.2f);
+        P8CopyTaskVector(&spark->qD0, &work->qE50);
+        spark->fC4 = work->fE44;
+        spark->fE0 = op_random(30.0f);
+        spark->fE4 = op_random(10.0f) + -30.0f;
+        spark->fE8 = op_random(30.0f);
     }
 }
