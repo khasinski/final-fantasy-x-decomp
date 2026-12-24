@@ -1,3 +1,4 @@
+#define V6_SHARED_POOL
 #include "ffx/particle_step.h"
 #include "particle_bindings.h"
 #ifdef V6_RT0_FN_INIT_SLOT
@@ -7,7 +8,7 @@
 #endif
 
 #ifdef V6_RT0_FN_INIT
-extern u8 V6_RT0_VT50[];
+extern OpusCallbacks V6_RT0_VT50;
 #endif
 #ifdef V6_RT0_FN_INIT_SLOT
 extern T6_PrOps *V6_RT0_PR_OPS[];
@@ -24,30 +25,30 @@ extern HeapMgr V6_RT0_HEAP;
 extern Oef2Hdr V6_RT0_OEF2_HDR;
 extern u8 V6_RT0_OEF2_END[];
 
-OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
+OpusPool *opu_init(int poolKind, u16 *entryPc, Oef2Hdr *effect, OpusPool *pool, int capacity, int unused, int effectKey);
 #endif
 
 void V6_RT0_FN_RESET(int a);
 
 #ifdef V6_RT0_FN_INIT
-void V6_RT0_FN_INIT(OvlR6Obj *o)
+void V6_RT0_FN_INIT(OpusPool *o)
 {
     Slot80 *s;
     int i;
 
     op_vram_clear(0x3400, 0x800);
     if (g_OpDebugMode != 0) {
-        V6DebugState *hw = &g_OpDebugControls;
+        HwRegs2008250 *hw = &g_OpDebugControls;
 
-        if (hw->h40 & 0x10) {
+        if (hw->h40 & OP_TEST_EXTRA) {
             s16 saved = hw->h40;
 
-            hw->h40 = 0x10;
+            hw->h40 = OP_TEST_EXTRA;
             opu_test_data_read(1);
             hw->h40 = saved;
         }
     }
-    o->vt50 = V6_RT0_VT50;
+    o->callbacks = &V6_RT0_VT50;
     s = V6_RT0_SLOTS;
     for (i = 0; i < 64; i++) {
         memset(s, 0, sizeof(Slot80));
@@ -59,10 +60,10 @@ void V6_RT0_FN_INIT(OvlR6Obj *o)
         V6_RT0_CFGS[i] = 0;
     }
     memset(&V6_RT0_HEAP, 0, sizeof(HeapMgr));
-    o->p0C = (char *)o + 0x21200;
+    o->slots.memory = (u8 *)o + 0x21200;
 }
 #elif defined(V6_RT0_FN_INIT_DECL)
-void V6_RT0_FN_INIT_DECL(OvlR6Obj *o);
+void V6_RT0_FN_INIT_DECL(OpusPool *o);
 #endif
 
 #ifdef V6_RT0_FN_SHUTDOWN
@@ -86,46 +87,46 @@ void V6_RT0_FN_NOOP1(void)
 
 void V6_RT0_FN_STEP(void)
 {
-    OvlR6Obj *o = g_OpusPools[1];
-    u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    OpusPool *o = g_OpusPools[1];
+    u16 startTime = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
-    if (o->w58 != 0) {
-        o->w54 = o->w58;
+    if (o->packetBase != 0) {
+        o->packetCursor = o->packetBase;
     } else {
-        o->w54 = g_OpEffectPacketCursor;
+        o->packetCursor = g_OpEffectPacketCursor;
     }
     opu_main_host(1, 0);
-    if (o->w58 == 0) {
-        g_OpEffectPacketCursor = o->w54;
-    } else if (o->w58 != o->w54) {
+    if (o->packetBase == 0) {
+        g_OpEffectPacketCursor = o->packetCursor;
+    } else if (o->packetBase != o->packetCursor) {
         DebugPrintf(V6_RT0_ERR_MEM);
         func_002EA328(1);
     }
-    g_OpEffectRunBeforeTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    g_OpEffectRunBeforeTime = *(volatile u32 *)0x10000000 - startTime; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 }
 
 void V6_RT0_FN_DRAW(void)
 {
-    OvlR6Obj *o = g_OpusPools[1];
-    u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    OpusPool *o = g_OpusPools[1];
+    u16 startTime = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
-    if (o->w58 != 0) {
-        o->w54 = o->w58;
+    if (o->packetBase != 0) {
+        o->packetCursor = o->packetBase;
     } else {
-        o->w54 = g_OpEffectPacketCursor;
+        o->packetCursor = g_OpEffectPacketCursor;
     }
     MsCopyCameraMatrix(g_OpCameraMatrix);
     MsCopyScreenMatrix(g_OpScreenMatrix);
     opu_main_host(1, 1);
     opp_main(1);
-    if (o->w58 == 0) {
-        g_OpEffectPacketCursor = o->w54;
+    if (o->packetBase == 0) {
+        g_OpEffectPacketCursor = o->packetCursor;
     }
     if (g_OpDebugMode != 0) {
-        g_OpEffectRunAfterTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
-        if (o->heapBuffer != 0) {
-            opd_heap_display_set_par(o->w54 - o->w58, o->wB0, 1);
-            opd_heap_display_set_par(opd_heap_seg_size_sum(o->pA8), o->wAC, 2);
+        g_OpEffectRunAfterTime = *(volatile u32 *)0x10000000 - startTime; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+        if (o->buffer != 0) {
+            opd_heap_display_set_par(o->packetCursor - o->packetBase, o->packetSize, 1);
+            opd_heap_display_set_par(opd_heap_seg_size_sum(o->heap), o->heapSize, 2);
         }
     }
 }
@@ -136,16 +137,16 @@ void V6_RT0_FN_NOOP2(void)
 
 void V6_RT0_FN_POST(void)
 {
-    OvlR6Obj *o = g_OpusPools[1];
+    OpusPool *o = g_OpusPools[1];
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
     if (o != 0) {
-        if (o->w58 == 0) {
-            o->w54 = g_OpEffectPacketCursor;
+        if (o->packetBase == 0) {
+            o->packetCursor = g_OpEffectPacketCursor;
         }
         opu_main_host(1, 2);
-        if (o->w58 == 0) {
-            g_OpEffectPacketCursor = o->w54;
+        if (o->packetBase == 0) {
+            g_OpEffectPacketCursor = o->packetCursor;
         }
     }
 }
@@ -273,12 +274,12 @@ void V6_RT0_FN_UNLOAD(Oef2Hdr *res)
     }
 }
 
-void V6_RT0_FN_INIT_HEAP(OvlR6Obj *o)
+void V6_RT0_FN_INIT_HEAP(OpusPool *o)
 {
     HeapMgr *m = &V6_RT0_HEAP;
 
     if (m->res == 0) {
-        pppInitEnv(m, 0, o->heapBuffer, o->heapSize);
+        pppInitEnv(m, 0, o->buffer, o->bufferSize);
         if (g_OpDebugMode != 0) {
             op_heap_display_set_heap(m, 0x8003);
         }
@@ -310,25 +311,25 @@ int V6_RT0_FN_FIND_CFG(void *target)
 }
 
 #ifdef V6_RT0_FN_BOOT
-void V6_RT0_FN_BOOT(int a)
+void V6_RT0_FN_BOOT(int effectKey)
 {
-    V6DebugState *hw = &g_OpDebugControls;
-    void *end = V6_RT0_OEF2_END;
+    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpusPool *pool = (OpusPool *)V6_RT0_OEF2_END;
     Oef2Hdr *h;
 
     if (g_OpDebugMode == 0) {
         (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
-    } else if (hw->h40 & 0x10) {
-        (&g_OpusHandlePool)->ovl = hw->wA8;
+    } else if (hw->h40 & OP_TEST_EXTRA) {
+        (&g_OpusHandlePool)->ovl = hw->extra.header;
     } else {
         (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
     }
     h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
 #ifdef V6_RT0_FN_INIT
-    V6_RT0_FN_INIT(opu_init(1, op_oef2_a_get(h, 1, 0), h, end, 0x200, 0, a));
+    V6_RT0_FN_INIT(opu_init(1, op_oef2_a_get(h, 1, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
 #else
-    V6_RT0_FN_INIT_DECL(opu_init(1, op_oef2_a_get(h, 1, 0), h, end, 0x200, 0, a));
+    V6_RT0_FN_INIT_DECL(opu_init(1, op_oef2_a_get(h, 1, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
 #endif
 }
 #endif
