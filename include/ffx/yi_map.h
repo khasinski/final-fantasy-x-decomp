@@ -71,7 +71,7 @@ typedef struct YiPacketNode {
     float v20[4];
     u16 h30;
     u16 h32;
-    u16 dobj;       /* index of the object */
+    u16 dobj;       /* index of the object; unsigned: all eight loads of it are lhu (yiRender_draw, yiPacketNodeSave) */
     u16 h36;
     float f38;
     float f3C;      /* depth, set and sorted by yiRender_draw */

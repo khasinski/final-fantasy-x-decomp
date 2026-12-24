@@ -419,12 +419,11 @@ void yiTexReadCallback(CdReadRequest *req)
 
 int yiObjReadNB(int id, int n, int c)
 {
-    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes here, the size of a CdReadArgs; in yiTexReadNB behind req */
     int file = n * 2 + 1;
     SysVt *vt;
     int size;
     void *buf;
-    CdReadArgs req;
+    CdReadArgs req[2]; /* 0: texture (yiTexReadNB), 1: object, as is_object in CdModelArgs */
 
     vt = GetCD();
     sceGsSyncPath(0, 0);
@@ -438,12 +437,12 @@ int yiObjReadNB(int id, int n, int c)
         }
         buf = yiMalloc64(size);
         g_YiRenderWork.w67F20 |= 0xA0;
-        req.key = 1;
-        req.kind = c;
-        req.index = n;
-        req.value = (sptr)buf;
+        req[1].key = 1;
+        req[1].kind = c;
+        req[1].index = n;
+        req[1].value = (sptr)buf;
         vt->f10(id);
-        return vt->readFile(file, buf, yiObjReadCallback, &req);
+        return vt->readFile(file, buf, yiObjReadCallback, &req[1]);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
@@ -454,8 +453,7 @@ int yiTexReadNB(int id, int n)
     SysVt *vt;
     int size;
     void *buf;
-    CdReadArgs req;
-    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes here, the size of a CdReadArgs; in yiObjReadNB in front of req */
+    CdReadArgs req[2]; /* 0: texture, 1: object (yiObjReadNB), as is_object in CdModelArgs */
 
     vt = GetCD();
     sceGsSyncPath(0, 0);
@@ -469,11 +467,11 @@ int yiTexReadNB(int id, int n)
         }
         buf = yiMalloc64(size);
         g_YiRenderWork.w67F20 |= 0xC0;
-        req.index = n;
-        req.key = 0;
-        req.value = (sptr)buf;
+        req[0].index = n;
+        req[0].key = 0;
+        req[0].value = (sptr)buf;
         vt->f10(id);
-        return vt->readFile(file, buf, yiTexReadCallback, &req);
+        return vt->readFile(file, buf, yiTexReadCallback, &req[0]);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
