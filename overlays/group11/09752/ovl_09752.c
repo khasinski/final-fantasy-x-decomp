@@ -132,9 +132,9 @@ float MsGetChrHeight(int id);
 float MsGetChrWidth(int id);
 int MsEffectMotionLevel(int id);
 void MsEffectEndMotion(int h, int v);
-int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
+int MsEffectSetMotion(int h, int v);
 int MsGetEff2Chr(int id);
-int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
+int op_et_cue_busy_check(int id);
 int op_oef2_se_on(void *h, int a, int b);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
@@ -150,21 +150,21 @@ void op_md_chara_path3(void *sub, void *ctx);
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 struct Chr;
 struct T6_PackBuf;
-void func_002A3BD8_v(struct Chr *chr, struct T6_PackBuf *buf) __asm__("op_chara_hsv_make");
-int func_001B57F0_v(int chr, int v) __asm__("MsSetChrVisibleAppear");
+void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);
+int MsSetChrVisibleAppear(int chr, int v);
 s32 Ch_TextureSetImageBase(void *h, int a, int b);
 s32 Ch_TextureSetClutBase(void *h, int a, int b);
 void Ch_TextureLoadImage(struct Chr *h, int a);
-void func_0010D4D8_v(void *h, int a) __asm__("Ch_TextureLoadClut");
+void Ch_TextureLoadClut(void *h, int a);
 void Ch_ClutDispose(void *h);
 void Ch_ClutCreate(void *h);
 int op_chara_hsv_size_get(void *h);
 void Ch_SetOrgMatrix(struct Chr *h, float *m);
-int func_002A7120_v(void *a, int b, int c) __asm__("op_mdc_size_get");
+int op_mdc_size_get(void *a, int b, int c);
 void *pppMemAlloc(HHead *heap, HHead *sub, int size);
 float frnd(void);
 int MsGetChrPos(int chr, float *pos);
-void op_chara_hsv_v(void *chr, void *buf, int a, int b, int c, int d) __asm__("op_chara_hsv");
+void op_chara_hsv(void *chr, void *buf, int a, int b, int c, int d);
 
 void effect_path3_flash_trapezoid(int cur, int start, int in, int hold_end, int out, u32 color, int max, int prio)
 {
@@ -266,7 +266,7 @@ void penance_actor_set_motion(P52Ent *e, int state)
     if (e->chr != 255) {
         e->cnt = 0;
         e->state = state;
-        e->dur = func_001CE050_i(e->chr, state);
+        e->dur = MsEffectSetMotion(e->chr, state);
     }
 }
 
@@ -282,7 +282,7 @@ void penance_death_hsv_fade_step(void *hnd, void *buf, int cur, int start, int d
 
     if (t > 0 && t <= dur) {
         val = (v1 - v0) * t / dur + v0;
-        op_chara_hsv_v(hnd, buf, 0, -val, val, 0);
+        op_chara_hsv(hnd, buf, 0, -val, val, 0);
         g_caster_actor.bAC = -0x80 - (t << 7) / dur;
     }
 }
@@ -428,7 +428,7 @@ int penance_death_update(void)
     int sz;
 
     if (g_cue_done == 0) {
-        if (func_0029B830_i(g_effect_id) != 0) {
+        if (op_et_cue_busy_check(g_effect_id) != 0) {
             return 0;
         }
         g_cue_done++;
@@ -454,11 +454,11 @@ int penance_death_update(void)
         HOST_ONLY(return g_pppUpdatePaused;)
     }
     if (g_effect_frame == 0) {
-        func_001B57F0_v(g_caster_id + 1, 0);
-        func_001B57F0_v(g_caster_id + 2, 0);
+        MsSetChrVisibleAppear(g_caster_id + 1, 0);
+        MsSetChrVisibleAppear(g_caster_id + 2, 0);
         Ch_TextureSetImageBase(g_caster_actor.hnd, -1, 0x3C00);
         Ch_TextureSetClutBase(g_caster_actor.hnd, -1, 0x2EE0);
-        sz = func_002A7120_v(g_caster_actor.hnd, 1, 1);
+        sz = op_mdc_size_get(g_caster_actor.hnd, 1, 1);
         g_caster_actor.p80 = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, sz + 0x400);
         op_mdc_all_make_delhide(g_caster_actor.p80, g_caster_actor.hnd, 1, 0);
         g_caster_actor.cntA4 = mdc_count_total_vertices(g_caster_actor.p80);
@@ -469,7 +469,7 @@ int penance_death_update(void)
         Ch_SetOrgMatrix(g_caster_actor.hnd, g_caster_actor.m20);
         op_oef2_se_on(g_sound_cue_0, 64, 256);
     }
-    func_002A3BD8_v(g_caster_actor.hnd, g_caster_actor.pA8);
+    op_chara_hsv_make(g_caster_actor.hnd, g_caster_actor.pA8);
     penance_death_hsv_fade_step(g_caster_actor.hnd, g_caster_actor.pA8, g_effect_frame, 120, 150, 0, 255);
     if (g_effect_frame == 0) {
         penance_actor_set_motion(&g_caster_actor, 0x48);
@@ -547,7 +547,7 @@ int penance_death_draw(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     effect_path3_flash_trapezoid(g_effect_frame, 0, 90, 460, 90, 0, 0x58, 0x44);
     Ch_TextureLoadImage(g_caster_actor.hnd, -1);
-    func_0010D4D8_v(g_caster_actor.hnd, -1);
+    Ch_TextureLoadClut(g_caster_actor.hnd, -1);
     sceVu0CopyMatrix(mi, g_caster_actor.m20);
     sceVu0MulMatrix(mv, g_pppCameraMatrix, mi);
     sceVu0MulMatrix(mv, g_pppScreenMatrix, mv);
@@ -629,7 +629,7 @@ skip:
         Ch_TextureSetClutBase(g_caster_actor.hnd, -1, -1);
         Ch_ClutDispose(g_caster_actor.hnd);
         Ch_SetOrgMatrix(g_caster_actor.hnd, 0);
-        func_001B57F0_v(g_caster_actor.chr, 0);
+        MsSetChrVisibleAppear(g_caster_actor.chr, 0);
         MsEffectEndMotion(g_caster_actor.chr, 0);
         MsEffectTerminate(g_effect_id);
     }

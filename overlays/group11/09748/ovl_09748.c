@@ -45,10 +45,10 @@ float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
 void MsEffectEndMotion(int h, int v);
-int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
+int MsEffectSetMotion(int h, int v);
 int MsGetEff2Chr(int id);
 int op_oef2_se_on(void *h, int a, int b);
-int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
+int op_et_cue_busy_check(int id);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
 void Ch_ModelSetHide(void *h, int a, int b);
@@ -106,7 +106,7 @@ void penance_actor_set_motion(P48Ent *e, int state)
     if (e->chr != 255) {
         e->cnt = 0;
         e->state = state;
-        e->dur = func_001CE050_i(e->chr, state);
+        e->dur = MsEffectSetMotion(e->chr, state);
     }
 }
 
@@ -175,7 +175,7 @@ int immolation_update(void)
     float v[4];
 
     if (g_cue_done == 0) {
-        if (func_0029B830_i(g_effect_id) != 0) {
+        if (op_et_cue_busy_check(g_effect_id) != 0) {
             return 0;
         }
         g_cue_done++;
