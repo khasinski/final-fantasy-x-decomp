@@ -38,9 +38,9 @@ extern s32 g_CdReadFuncsMode;
 extern char g_HddProductPassPathFmt[];
 extern char g_HddFileCheckInMsg[];
 extern char g_HddFileCheckOutMsg[];
-extern s32 *g_HddModuleSectorCounts __asm__("g_CdDecodeWork+4");
-extern s32 g_HddWallNextProgress __asm__("g_CdDecodeWork+8");
-extern s32 g_HddWallFrameIndex __asm__("g_CdDecodeWork+12");
+extern s32 *g_HddModuleSectorCounts __asm__("g_CdDecodeWork+4"); /* DEBT(TYPE): a variable of its own without a symbol; as a member of g_CdDecodeWork hdd_head_init is 6 off */
+extern s32 g_HddWallNextProgress;
+extern s32 g_HddWallFrameIndex;
 extern int g_HddProgressFrame;
 s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
 int hdd_ins_check(HddInstallEntry *out);
