@@ -40,19 +40,10 @@ void karma_trail_update_task(P8Task *task)
         if (elem->remaining == 0) {
             P8PObj *s0 = &elem->impact;
             particle_mgr_start(&g_particle_mgr, s0, 2, 0.15f, 0, 0, 0);
-            {
-                /* DEBT(REG): Keep the impact translation address in a0 for the quadword store. */
-                register u_long128 *dst __asm__("$4") = &s0->trans.q;
-                u_long128 *src = &elem->control[3].q;
-                /* DEBT(ORDER): Form both addresses before copying the endpoint. */
-                MMI_COPY_VEC_A3(dst, src);
-            }
-            {
-                /* DEBT(REG): Hold the expired countdown in v1 across the yaw store. */
-                register int cnt __asm__("$3") = elem->remaining - 1;
-                s0->rot.v.y = base->yaw;
-                elem->remaining = cnt;
-            }
+            MMI_COPY_VEC_A3(&s0->trans.q, &elem->control[3].q);
+            /* As a float array: through the union of P8Vec the store would hold up the counter below. */
+            ((float *)&s0->rot)[1] = base->yaw;
+            elem->remaining--;
         }
         if (sub->steps > 0) {
             sub->steps--;

@@ -5,21 +5,14 @@
 #include "ffx/oef2.h"
 #include "p8_api.h"
 
-extern void *g_wisp_particles;
+extern void *g_wisp_particles[]; /* filled as a table of resources, see ovl_09395_31d8.c */
 extern u8 g_wisp_pool[];
-
 
 void mega_death_wisp_pool_init(void)
 {
-    void *s0;
-    void *a1;
-
     g_wisp_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     memset(g_wisp_draw_work, 0, 0x30);
     *(s16 *)(g_wisp_draw_work + 2) = 0x80;
-    s0 = g_wisp_pool;
-    a1 = g_wisp_particles;
-    __asm__("" : "+r"(a1) : "r"(s0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    anim_particle_pool_init(s0, a1, 1000);
-    anim_particle_pool_set_forces(s0, 0.0f, 0.0f, 0);
+    anim_particle_pool_init(g_wisp_pool, g_wisp_particles[0], 1000);
+    anim_particle_pool_set_forces(g_wisp_pool, 0.0f, 0.0f, 0);
 }
