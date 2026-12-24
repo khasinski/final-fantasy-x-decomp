@@ -13,7 +13,7 @@
 #include "vu0.h"
 #undef g_HddMode
 
-extern s8 g_CdBGRequest; /* DEBT(TYPE): HDD polling uses a signed, nonvolatile view of the decode flag. */
+extern s8 g_CdBGRequest; /* DEBT(TYPE): the HDD functions read this flag without volatile, the header has it volatile. */
 int hdd_ReadModuleFiles(void);
 
 extern s8 g_HddMode;
