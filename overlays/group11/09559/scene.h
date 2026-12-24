@@ -4,34 +4,6 @@
 #include "scene_camera.h"
 #include "scene_objects.h"
 
-/* A shape that moves along a spline and leaves copies of itself behind. `shape` is null in a free slot. */
-typedef struct SceneCurve {
-    float points[4][4];
-    float tangents[4][4];       /* 0x40 */
-    void *shape;                /* 0x80 */
-    u8 segments, samples, mode, pad87;
-    s16 frame, duration;        /* 0x88 */
-    u32 color, colorStep;       /* 0x8C */
-    float scale, scaleStep, scaleAccel, spacing; /* 0x94 */
-    u8 padA4[12];
-} SceneCurve;
-
-typedef union LineTrailPoint {
-    float pos[4];
-    u_long128 quad;
-} LineTrailPoint;
-
-/* Shapes on a line between two points; they run from `start` to `end` in `duration` frames.
- * `shape` is null in a free slot. */
-typedef struct LineTrail {
-    LineTrailPoint end, start;
-    void *shape;                /* 0x20 */
-    int count, frame, duration; /* 0x24 */
-    u32 color;                  /* 0x30 */
-    float scale;                /* 0x34 */
-    u8 pad38[8];
-} LineTrail;
-
 /* One view of the camera script. Without `curve` depth goes straight from its first value to the second. */
 typedef struct CameraKeyframe {
     CameraPoint *eyePoints;
@@ -46,8 +18,7 @@ typedef struct CameraKeyframe {
 
 #if defined(__R5900__)
 typedef char SceneLayout[
-    sizeof(SceneCurve) == 0xB0 && offsetof(SceneCurve, frame) == 0x88 &&
-    sizeof(LineTrail) == 0x40 && offsetof(CameraKeyframe, endFrame) == 0x24 ? 1 : -1];
+    offsetof(CameraKeyframe, endFrame) == 0x24 ? 1 : -1];
 #endif
 
 extern SceneCurve g_curve_pool[32];

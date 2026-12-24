@@ -1,5 +1,4 @@
 #include "rcef_overlay.h"
-#include "target_spread.h"
 
 extern float g_sweep_angles[3];
 extern float g_breath_distance;
@@ -14,6 +13,8 @@ extern int g_target_hit_flags[16];
 
 extern void aqua_breath_ready_seq(W3Task *);
 
+extern float rcAngleDiff(float, float);
+extern float rcefTargetGetAngle(int);
 extern float rcefTargetGetDist(int);
 extern float rcefTargetGetOriginAngle(void);
 extern float rcefTargetGetHeight(int);
@@ -50,7 +51,10 @@ void aqua_breath_init_bone0b_seq(W3Task *t)
             g_breath_travel_frames = (int)(dist / 3.0f);
             g_breath_height_delta = rcefTargetGetHeight(i);
         }
-        max_ang = targetSpread(i, base_ang, max_ang);
+        dist = rcAngleDiff(rcefTargetGetAngle(i), base_ang);
+        if (max_ang < dist) {
+            max_ang = dist;
+        }
         rcefGetChrPosOptY0(g_RcefMainCtx.targets[i], 0, g_target_ground_pos[i]);
     }
     if (max_ang < 0.436332315f) {

@@ -25,7 +25,7 @@ extern float g_smallsplash2_base_pos[4];
 extern float g_headsplash_pos[4];
 extern float g_jumpsplash_pos[4];
 
-extern char D_01B1AF48[];
+extern char g_msg_s1_bubble_init[];
 extern char g_msg_s1_bubble_close[];
 extern char g_msg_s2_smallsplash_init[];
 extern char g_msg_s2_smallsplash_close[];
@@ -92,7 +92,7 @@ void besaid_splash_spawn_ball_spray(AnimatedParticlePool *pool, ShapeAnimation *
 
 #define SHARED_FN besaid_splash_bubble_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B1AF48
+#define SHARED_S2 g_msg_s1_bubble_init
 #define SHARED_S3 g_particle_heap_mgr
 #define SHARED_S4 g_bubble_part
 #define SHARED_S5 g_particle_cfg

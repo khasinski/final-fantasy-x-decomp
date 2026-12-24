@@ -1,4 +1,4 @@
-    D_01B0AA58 = a0;
+    g_effect_id = a0;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
@@ -7,7 +7,7 @@
     op_oef2_set2(g_effect_oef2_data);
     effect_tex_clut_cue_range(g_effect_oef2_data, 0, 1000);
     effect_sound_cue_range(g_effect_oef2_data, 0, 1000);
-    op_oef2_set2(D_01BEC260);
-    effect_sound_cue_range(D_01BEC260, 0, 1000);
+    op_oef2_set2(g_se_oef2_data);
+    effect_sound_cue_range(g_se_oef2_data, 0, 1000);
     g_ready_sent = 0;
     return 0;

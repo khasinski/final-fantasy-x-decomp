@@ -9,13 +9,13 @@ extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void zanmato_slash_wave_start(void)
 {
-    Scene9478 *w = g_scene;
-    P8PObj *wave = &w->scene.particles.objects[0];
+    Scene9478 *work = g_scene;
+    P8PObj *wave = &work->scene.particles.objects[0];
 
-    particle_mgr_free(D_01B101A8, &w->scene.particles.objects[8]);
+    particle_mgr_free(D_01B101A8, &work->scene.particles.objects[8]);
     particle_mgr_start(D_01B101A8, wave, 0, 0, 0, 0, 0.009f);
-    wave->rot.f[1] = w->scene.heading;
-    MMI_COPY_VEC_A3(&wave->trans, &w->scene.origin);
+    wave->rot.f[1] = work->scene.heading;
+    MMI_COPY_VEC_A3(&wave->trans, &work->scene.origin);
     wave->offset.f[0] = 2.0f;
     wave->offset.f[2] = -11.5f;
     wave->trans.f[1] -= 0.5f;

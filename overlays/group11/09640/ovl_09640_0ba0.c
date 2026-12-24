@@ -1,12 +1,12 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void *g_effect_id;
+extern int g_effect_id;
 extern s32 g_ready_sent;
 extern u8 g_effect_oef2_data[];
 extern u8 g_sound_oef2_data[];
 
-extern void effect_targets_init_battle(void);
+extern void effect_targets_init_battle(int id);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
@@ -14,10 +14,10 @@ extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);
 
-int rock_swirl_init(void *a0)
+int rock_swirl_init(int id)
 {
-    g_effect_id = a0;
-    effect_targets_init_battle();
+    g_effect_id = id;
+    effect_targets_init_battle(id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

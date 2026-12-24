@@ -106,7 +106,7 @@ CASES.update({
     "OVL_VEC3_SCALE_SPLIT": call("OVL_VEC3_SCALE_SPLIT", "ppf"),
     "OVL_VEC3_SCALE_SPLIT_PAIR": call("OVL_VEC3_SCALE_SPLIT_PAIR", "ppf"),
     "OVL_SCALE_FTOI0_REVERSED3": ("pppppppf", "u32 k; T_RAW(k, a7); OVL_SCALE_FTOI0_REVERSED3(a0, a1, a2, T_POINTERS3(a3, a4, a5, a6), 8, k);"),
-    "OVL_SCALE_FTOI0_PTR": ("pppppf", "u32 k; void *v; T_RAW(k, a5); OVL_SET_FACTOR_VF31X(k); OVL_SCALE_FTOI0_PTR(a0, v, T_POINTERS3(a1, a2, a3, a4), 8);"),
+    "OVL_SCALE_FTOI0_PTR": ("ppppp", "void *v; OVL_LOAD_255_VF31X(); OVL_SCALE_FTOI0_PTR(a0, v, T_POINTERS3(a1, a2, a3, a4), 8);"),
     "OVL_LENGTH_XYZ_V0": call("OVL_LENGTH_XYZ_V0", "Fp"),
     "OVL_LENGTH_XZ": call("OVL_LENGTH_XZ", "Fp"),
     "OVL_SQRT_Y": call("OVL_SQRT_Y", "Fp"),
@@ -344,6 +344,7 @@ CASES.update({
     "OP_STORE_ST_PLUS_ONE": ("pp", "u_long128 q; MMI_LQV(q, 0, a1); OP_STORE_ST_PLUS_ONE(a0, q);"),
     "OP_XYZ2_FAR": ("p", "u_long128 q; OP_XYZ2_FAR_7000(q); MMI_SQV(q, 0, a0); OP_XYZ2_FAR_9000(q); MMI_SQV(q, 16, a0);"),
     "OP_TEX0": ("IIpb", "u_long128 q; u32 k; MMI_LQV(q, 0, a3); OP_TEX0_BASES(a0, a1, q); OP_STORE_TEX0((TexGroup *)a2, q, k);"),
+    "OP_TEX0_SET_BASES": ("buu", "u64 t; t = 0xFEDCBA9876543210ULL; OP_TEX0_SET_BASES(t, a1, a2); *(u64 *)(a0) = t;"),
     "OP_MD_BBOX_TRANSFORM_VERTS": ("Ippp", "Vu0Vec *v; VU0_LQC2(16, 0, a3); VU0_LQC2(17, 16, a3); v = (Vu0Vec *)a2; a0 = 9; "
                                    "OP_MD_BBOX_TRANSFORM_VERTS(a1, v, a0); a0 = 0; VU0_SQC2(16, 0, a3); VU0_SQC2(17, 16, a3);"),
 })
@@ -365,12 +366,12 @@ MD_RECORDS = {"TRI_UNTEX": (0x14, 0xC, 3, 6), "TRI_TEX": (0x20, 0xC, 3, 9), "QUA
 CASES.update({
     "OPP_RANDOM_SCALED": ("In", "OPP_RANDOM_SCALED(a0, a1); OPP_RANDOM_SCALED(a0, a1);"),
     "OPP_RANDOM_BELOW": ("Inu", "OPP_RANDOM_COUNT(a1); a2 = 0x3F800000; OPP_RANDOM_BELOW(a0, a2); OPP_RANDOM_COUNT(a1); OPP_RANDOM_BELOW(a0, a2);"),
-    "OPP_RANDOM_BELOW_SPLIT": ("Inuu", "OPP_RANDOM_BELOW_SPLIT(a0, a1, a2, a3); OPP_RANDOM_BELOW_SPLIT(a0, a1, a2, a3);"),
+    "OPP_RANDOM_BELOW_COUNT": ("In", "OPP_RANDOM_BELOW_COUNT(a0, a1); OPP_RANDOM_BELOW_COUNT(a0, a1 + 1);"),
     "OPP_COPY_MATRIX": call("OPP_COPY_MATRIX", "pp"),
     "OPP_ZERO_TWO_MATRICES": call("OPP_ZERO_TWO_MATRICES", "pp"),
     "OPP_PACK_COLOR": ("Xp", "T_SEL(OPP_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
     "OPP_CLAMP_ALPHA": ("ppu", "T_SEL(OPP_CLAMP_ALPHA(a0, 0, a1, a2), a1[7] = vu0m_clamp_byte(T_F(a0, 0x3C)));"),
-    "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pbu"),
+    "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pb"),
     "OPP_LOAD_FTOI0": ("Xp", "T_SEL(OPP_LOAD_FTOI0(a0, a1, pos[0]), a0 = vu0m_ftoi(T_F(a1, 0x90)));"),
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
@@ -507,7 +508,8 @@ CASES.update({
                        "atel_snd_distance_xyz(); atel_snd_store_distance(a3);"),
     "OPF_POS_FROM_PARAM": ("p", "T_SEL(int r; OPF_POS_FROM_PARAM(r, a0, a0), ScriptSub s; u8 *r; __builtin_memcpy(&s.params[1], a0 + 0x10, 16); "
                            "OPF_POS_FROM_PARAM(r, &s, a0); __builtin_memcpy(r + 0x60, s.pos, 16));"),
-    "opf_lerp": ("Xpppp", "u_long128 q; q = opf_lerp(a2, a3, a4); OPF_STORE_XY(a1, 16, q); OPF_GET_Z(a0, q);"),
+    "OPF_LERP_POS": ("ppppp", "OPF_LERP_POS((float *)a0, (float *)a2, (float *)a3, (float *)a4);"),
+    "OPF_GET_Z": ("Xpp", "u_long128 q; MMI_LQV(q, 0, a2); OPF_STORE_XY(a1, 16, q); OPF_GET_Z(a0, q);"),
     "OPF_GET_Z_APART": ("Xp", "u_long128 q; MMI_LQV(q, 0, a1); OPF_GET_Z_APART(a0, q);"),
     "OP_LIGHT_COLOR": ("XXp", "OP_LIGHT_COLOR_RGBA(a0, a2); OP_LIGHT_COLOR_RGB(a1, a2);"),
 })
@@ -951,6 +953,11 @@ class Machine:
                 if not delay_slot[pc - 1]:      # the assembler fills the delay slot with a nop
                     pc, jump = jump, None
 
+    @staticmethod
+    def wide(op, x, y):
+        """Whether `and` or `or` of registers with the upper halves x and y needs 64 bits: the lanes of `or` cover two known halves."""
+        return (x is None) != (y is None) or op == "and" and x is not None
+
     def step(self, line, ops):
         op, _, rest = line.partition(" ")
         args = [a.strip() for a in rest.split(",")] if rest.strip() else []
@@ -1030,6 +1037,10 @@ class Machine:
             n = int(args[2], 0)
             x = val(args[1])
             put_reg(args[0], [None] * 4 if x is None else word(x & n if op == "andi" else x + n))
+        elif op == "xor" or op in ("and", "or") and self.wide(op, reg(args[1])[1], reg(args[2])[1]):
+            # 64 bits; an unknown upper half is the sign of the lower one
+            x, y = ([v, (U32 if v >> 31 else 0) if hi is None else hi] for v, hi in (reg(r)[:2] for r in args[1:]))
+            put_reg(args[0], [m ^ n if op == "xor" else m & n if op == "and" else m | n for m, n in zip(x, y)] + [None, None])
         elif op in ("add", "and"):
             a, b = val(args[1]), val(args[2])
             put_reg(args[0], word(a & b if op == "and" else a + b))

@@ -1,4 +1,4 @@
-#define MESH_CENTROID_INIT func_01B01968
+#define MESH_CENTROID_INIT hellfire_slab_centroids_init
 #define MESH_MODEL_ENTRY particle_mgr_get_resource
 #define MESH_MODEL_TABLE g_particle_mgr
 #define MESH_WORK g_scene_work

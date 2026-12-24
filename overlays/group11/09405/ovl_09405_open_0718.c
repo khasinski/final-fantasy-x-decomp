@@ -5,7 +5,7 @@
 
 extern int g_use_long_approach_dist;
 
-extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f0, float f1, float f2, float f3, float f4);
+extern void rcefSetMove(int chr_id, int mode, int target, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);
 extern void munch_swallow_motion_seq(W3Task *t);
 
 void munch_approach_target_seq(W3Task *t)

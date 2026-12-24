@@ -4,17 +4,10 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-typedef struct {
-    EgoVec position;
-    u8 pad30[4];
-    float f34;
-    u32 flags;
-} MotionNode_09657;
-
 extern int g_caster_id;                  /* battle id of the caster */
 extern EgoStdMat g_root_mat;            /* world */
 extern EgoNode g_precam_effect_root;
-extern MotionNode_09657 g_camera_arc_tracker;
+extern ParticleTracker g_arc_trackers[2];   /* 0: lightning, 1: camera */
 extern EgoCam g_ego_cam;
 extern EgoBoneMat g_caster_bone_mat;
 extern SceneTranslation g_arc_waypoint_pos;     /* point at a bone of the caster */
@@ -69,7 +62,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
     TargetGroup *group = &g_target_group;
     ModelLight *light = &g_bg_light;
     EgoCam *camera = &g_ego_cam;
-    MotionNode_09657 *motion = &g_camera_arc_tracker;
+    ParticleTracker *head = &g_arc_trackers[1];
     SceneController *obj = call->context;
     SceneTranslation *eye = &g_camera_offset_positions[1];
     EgoIVec *casterRot = &g_scene_rots[0];
@@ -204,7 +197,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
         vector.z = 0.0f;
         ego_cam_set_screen_offset(camera, &vector);
         ego_cam_set_roll(camera, 0);
-        ego_cam_set_eye_src(camera, &motion->position);
+        ego_cam_set_eye_src(camera, (EgoVec *)head);
         obj->state++;
         break;
     }
@@ -213,10 +206,10 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
         obj->state++;
         /* fallthrough */
     case 402:
-        motion->f34 += 7.0f;
-        if (motion->flags & 1) {
+        head->sampleTime += 7.0f;
+        if (head->flags & 1) {
             eye->source = (ComponentTransformNode *)&g_root_mat;
-            sceVu0CopyVector(eye->translation, &motion->position.v);
+            sceVu0CopyVector(eye->translation, head->position);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;
         }

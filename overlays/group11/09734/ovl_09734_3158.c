@@ -1,7 +1,7 @@
 #include "debug_packet.h"
 
 #define SHARED_FN effect_debug_emit_line_xy
-#define SHARED_S1 D_01B00BE8
+#define SHARED_S1 g_debug_line_pkt_index
 #define SHARED_S2 g_debug_line_pkts
 #define SHARED_S3 effect_gif_dma_send_scratchpad
 #include "shared/func_01B01B28_09541.inc.c"

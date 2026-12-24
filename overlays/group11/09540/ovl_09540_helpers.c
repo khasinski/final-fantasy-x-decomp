@@ -5,9 +5,7 @@ extern char g_msg_tt_scene_init[];
 extern char g_msg_tt_scene_close[];
 
 void *memset(void *p, int v, int n);
-double fptodp(float f);
 double sqrt(double d);
-float dptofp(double d);
 
 #define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"

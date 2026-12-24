@@ -1,21 +1,6 @@
 #include "ego_init.h"
+#include "multi_hit.h"
 #include "ovl_resident.h"
-
-/* Burst of one hit. */
-typedef struct FlashFloodBurst {
-    EgoTask task;
-    u8 pad018[8];
-    EgoNdPart part;             /* 0x020 */
-    EgoVec position;            /* 0x120 */
-    EgoVec scale;               /* 0x150 */
-    EgoStdMat transform;        /* 0x180 */
-    int w2D0;
-    float size;                 /* 0x2D4 */
-    int w2D8;
-    int w2DC;
-    EgoChr *target;             /* 0x2E0 */
-    EgoSe se;                   /* 0x2E4 */
-} FlashFloodBurst;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoIVec g_root_rot;      /* default rotation */
@@ -28,7 +13,7 @@ extern EgoPartRes *g_ovl_res;
 
 extern void ego_multi_hit_strike_damage_task_09s(EgoTaskCall *);
 
-void flash_flood_uw_burst_start(FlashFloodBurst *burst, EgoChr *target, float size)
+void flash_flood_uw_burst_start(MultiHitStrike *burst, EgoChr *target, float size)
 {
     ego_task_init(&burst->task, ego_multi_hit_strike_damage_task_09s, burst);
     ego_task_push_back(&g_task_tag, &burst->task);
@@ -49,7 +34,7 @@ void flash_flood_uw_burst_start(FlashFloodBurst *burst, EgoChr *target, float si
     burst->position.v.z += (frnd() - 0.99f) * 10.0f + (-5.0f);
     burst->size = size;
     burst->target = target;
-    burst->w2D0 = 0;
+    burst->time = 0.0f;
     burst->w2D8 = 0;
-    burst->w2DC = 0;
+    burst->state = 0;
 }

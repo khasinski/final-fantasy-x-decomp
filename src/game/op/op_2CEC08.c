@@ -6,12 +6,13 @@
 #include "ffx/op_packed_resource.h"
 #include "op_vu0.h"
 
-extern s32 g_OpCameraMatrix;
-extern s32 g_OpScreenMatrix;
+extern Vec4 g_OpCameraMatrix[4];
+extern Vec4 g_OpScreenMatrix[4];
 void sceVu0MulMatrix(void *, const void *, const void *);
 void op_rot_m(void *, void *, void *);
 
 
+/* A point whose w is written as an integer */
 typedef struct {
     float x;
     float y;
@@ -19,55 +20,44 @@ typedef struct {
     s32 w;
 } OpPos4;
 
-typedef struct {
-    u8 pad0[0x18];
-    u32 tblOff;
-} OpResHdr;
-
-void op_shape_draw_at(void *a0, void *a1, void *a2) {
-    u_long128 q[4];
-    ShapeDrawParams *ctx = a1;
-    OpPos4 *pos = a2;
-    MMI_UNIT_MATRIX(q);
-    pos->w = 0x3F800000;
-    sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
-    sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
-    ctx->secondMatrix = 0;
-    ctx->matrix = q;
-    op_shape_draw(a0, ctx);
+void op_shape_draw_at(OpShapePacket *shape, ShapeDrawParams *draw, OpPos4 *pos) {
+    u_long128 matrix[4];
+    MMI_UNIT_MATRIX(matrix);
+    pos->w = 0x3F800000; /* 1.0f */
+    sceVu0ApplyMatrix(&matrix[3], g_OpCameraMatrix, pos);
+    sceVu0MulMatrix(matrix, g_OpScreenMatrix, matrix);
+    draw->secondMatrix = 0;
+    draw->matrix = matrix;
+    op_shape_draw(shape, draw);
 }
 
-void op_shape_draw_at_dual(void *a0, void *a1, void *a2) {
-    u_long128 q[4];
-    ShapeDrawParams *ctx = a1;
-    OpPos4 *pos = a2;
-    MMI_UNIT_MATRIX(q);
-    pos->w = 0x3F800000;
-    sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
-    sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
-    ctx->matrix = q;
-    ctx->secondMatrix = q;
-    op_shape_draw_dual(a0, ctx);
+void op_shape_draw_at_dual(OpShapePacket *shape, ShapeDrawParams *draw, OpPos4 *pos) {
+    u_long128 matrix[4];
+    MMI_UNIT_MATRIX(matrix);
+    pos->w = 0x3F800000; /* 1.0f */
+    sceVu0ApplyMatrix(&matrix[3], g_OpCameraMatrix, pos);
+    sceVu0MulMatrix(matrix, g_OpScreenMatrix, matrix);
+    draw->matrix = matrix;
+    draw->secondMatrix = matrix;
+    op_shape_draw_dual(shape, draw);
 }
 
-void op_shape_draw_at_rot_dual(void *a0, void *a1, void *a2, void *a3) {
-    u_long128 q[4];
-    ShapeDrawParams *ctx = a1;
-    OpPos4 *pos = a2;
+void op_shape_draw_at_rot_dual(OpShapePacket *shape, ShapeDrawParams *draw, OpPos4 *pos, void *angles) {
+    u_long128 matrix[4];
 
-    MMI_UNIT_MATRIX(q);
-    op_rot_m(q, q, a3);
-    pos->w = 0x3F800000;
-    sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
-    sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
-    ctx->matrix = q;
-    ctx->secondMatrix = q;
-    op_shape_draw_dual(a0, ctx);
+    MMI_UNIT_MATRIX(matrix);
+    op_rot_m(matrix, matrix, angles);
+    pos->w = 0x3F800000; /* 1.0f */
+    sceVu0ApplyMatrix(&matrix[3], g_OpCameraMatrix, pos);
+    sceVu0MulMatrix(matrix, g_OpScreenMatrix, matrix);
+    draw->matrix = matrix;
+    draw->secondMatrix = matrix;
+    op_shape_draw_dual(shape, draw);
 }
 
-void op_shape_tex0_set_range(ShapeAnimation *table, s64 value, int first, int last) {
-    int count = table->packetCount;
-    ShapeFrame *start = table->frames;
+void op_shape_tex0_set_range(ShapeAnimation *animation, s64 value, int first, int last) {
+    int count = animation->packetCount;
+    ShapeFrame *frames = animation->frames;
     ShapeFrame *entry;
 
     first &= 0xFFFF;
@@ -75,88 +65,67 @@ void op_shape_tex0_set_range(ShapeAnimation *table, s64 value, int first, int la
     /* The original makes a count-only pass before updating packets. */
     for (; count > 0; count--) {
     }
-    count = table->packetCount;
-    entry = start;
+    count = animation->packetCount;
+    entry = frames;
     for (; count > 0; count--, entry++) {
-        OpShapePacket *packet = shapePacketAt(table, entry->offset);
-        int id = packet->tex0.words[0] & 0x3FFF;
+        OpShapePacket *packet = shapePacketAt(animation, entry->offset);
+        int tbp = packet->tex0.words[0] & 0x3FFF;
 
-        if (id >= (u16)first && id <= last) {
+        if (tbp >= (u16)first && tbp <= last) {
             packet->tex0.value = value;
         }
     }
 }
 
 
-void op_shape_tex0_set_all(ShapeAnimation *a, s32 b) {
-    op_shape_tex0_set_range(a, b, 0, 0x4000);
+void op_shape_tex0_set_all(ShapeAnimation *animation, s32 tex0) {
+    op_shape_tex0_set_range(animation, tex0, 0, 0x4000);
 }
 
 void op_shape_tex0_set_uv_range(ShapeAnimation *table, s32 x, s32 y, s32 first, s32 last)
 {
+    OpShapePacket *packet = shapePacketAt(table, table->frames[0].offset);
+    u64 value = packet->tex0.value;
+    u32 u = (u16)x;
+    u32 v = (u16)y;
     u32 start = (u16)first;
-    register int offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the texture-table entry's packet address. */
-    u32 stop;
-    u64 v;
-    u64 u;
-    OpShapePacket *packet;
-    u64 value;
-    register u64 low __asm__("$2"); /* DEBT(REG): low in $2 holds the all-ones mask and later the combined coordinate field. */
-    register u64 mask __asm__("$3"); /* DEBT(REG): mask in $3 holds the clearing mask and later the shifted high coordinate. */
+    u32 stop = (u16)last;
 
-    offset = table->frames[0].offset;
-    stop = (u16)last;
-    v = (u16)y;
-    u = (u16)x;
-    packet = (OpShapePacket *)((u8 *)table + offset);
-    value = packet->tex0.value;
-    MIPS_ADDI0(low, -1);
-    mask = 0x3fff;
-    __asm__("" : "+r"(mask)); /* DEBT(ORDER): Keep mask live here before the update of mask. */
-    mask <<= 37;
-    MIPS_ASM_ORI(mask, 0x3fff);
-    mask ^= low;
-    value &= mask;
-    low = u & 0x3fff;
-    mask = v & 0x3fff;
-    mask <<= 37;
-    low |= mask;
-    __asm__(""); /* DEBT(ORDER): Keep low live here before the update of value. */
-    value |= low;
+    OP_TEX0_SET_BASES(value, u, v);
     op_shape_tex0_set_range(table, value, start, stop);
 }
 
-void op_shape_tex0_set_uv(ShapeAnimation *a, u16 b, u16 c) {
-    op_shape_tex0_set_uv_range(a, b, c, 0, 0x4000);
+void op_shape_tex0_set_uv(ShapeAnimation *animation, u16 tbp, u16 cbp) {
+    op_shape_tex0_set_uv_range(animation, tbp, cbp, 0, 0x4000);
 }
 
-void op_shape_tex0_set(ShapeAnimation *a, s32 b) {
-    op_shape_tex0_set_all(a, b);
+void op_shape_tex0_set(ShapeAnimation *animation, s32 tex0) {
+    op_shape_tex0_set_all(animation, tex0);
 }
 
-void op_shape_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
-    ShapeAnimation *table = arg0;
+/* Moves the textures at oldTbp and the palettes at oldCbp. The mask keeps bits 10 to 13 of the old TBP; op_md_tex0_remap clears all 14. */
+void op_shape_tex0_remap(ShapeAnimation *animation, u16 oldTbp, u16 oldCbp, u16 newTbp, u16 newCbp) {
     ShapeFrame *entry;
     s32 count;
     u32 word;
     u32 base;
     OpShapePacket *packet;
-    u32 s2 = arg2 << 5;
-    u32 s4 = arg4 << 5;
+    u32 oldCbpBits = oldCbp << 5;
+    u32 newCbpBits = newCbp << 5;
 
-    count = table->packetCount;
-    entry = table->frames;
+    count = animation->packetCount;
+    entry = animation->frames;
     for (; count > 0; count--, entry++) {
-        packet = shapePacketAt(arg0, entry->offset);
+        packet = shapePacketAt(animation, entry->offset);
         word = packet->tex0.words[0];
         base = word & 0x3FFF;
-        if (base == arg1) {
-            packet->tex0.words[0] = (word & 0xFFFFFC00) | arg3;
+        if (base == oldTbp) {
+            packet->tex0.words[0] = (word & 0xFFFFFC00) | newTbp;
         }
         word = packet->tex0.words[1];
         base = word & 0x7FFE0;
-        if (base == s2) {
-            packet->tex0.words[1] = (word & 0xFFF8001F) | s4;
+        if (base == oldCbpBits) {
+            packet->tex0.words[1] = (word & 0xFFF8001F) | newCbpBits;
         }
     }
 }
@@ -168,12 +137,11 @@ int op_shape_packet_size(OpShapePacket *packet)
     return (multiplier * packet->count + 7) * 16;
 }
 
-void *op_shape_entry_link(u8 *resource, int index) {
-    OpResHdr *hdr = (OpResHdr *)resource;
+void *op_shape_entry_link(HeapCfg *resource, int index) {
     uptr entryAddress;
     u32 value;
 
-    entryAddress = hdr->tblOff;
+    entryAddress = DISC_ADDR(resource->tbl);
     if (entryAddress > 0xFFFFF) {
         entryAddress += index * 4;
         value = *DISC_PTR(u32, entryAddress);

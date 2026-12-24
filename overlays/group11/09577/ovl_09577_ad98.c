@@ -1,3 +1,4 @@
+#include "p6_overlay.h"
 #include "p6_short_visit.h"
 #include "p6_consume.h"
 
@@ -29,6 +30,6 @@ void EgoVecStk_visit(EgoShortVisit *m)
         arg.ring = &o->ring;
         arg.count = 1;
         EgoRing_reserve_full_wrap(&arg);
-        sceVu0CopyVector(arg.segments[0], (u8 *)o->source + 0x20);
+        sceVu0CopyVector(arg.segments[0], &((EgoVec *)o->source)->v);
     }
 }

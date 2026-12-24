@@ -176,10 +176,10 @@
     "functions": 1,
     "discovered_code_bytes": 160,
     "syms": {
-      "D_01B0AA58": "0x01B0AA58",
+      "g_effect_id": "0x01B0AA58",
       "g_ready_sent": "0x01B0AA5C",
       "g_effect_oef2_data": "0x01B10320",
-      "D_01BEC260": "0x01BEC260",
+      "g_se_oef2_data": "0x01BEC260",
       "effect_targets_init_battle": "0x01B038A0",
       "effect_tex_clut_cue_range": "0x01B052D8",
       "effect_save_screen_color": "0x01B05A08",

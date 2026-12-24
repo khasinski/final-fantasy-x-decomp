@@ -13,9 +13,11 @@ VU0_CHECK_OFFSET(ScriptSub, velocity, 0x50);
 VU0_CHECK_OFFSET(ScriptSub, acceleration, 0x70);
 VU0_CHECK_OFFSET(ScriptSub, pos, 0x90);
 
-void opus_v_en_all(OpEffectStatus *e, float *out, int check_flag);
+void opus_v_en_all(OpEffectStatus *status, float *out, int flaggedOnly);
 void opus_v_chara_all(float *out);
 
+/* Flags of the pool, 0x8000 selects the upper 16. 0: set. 0x1000: clear. 0x2000 / 0x3000: jump if one of them is / none is set.
+ * 0x4000 / 0x5000: wait while one is / none is set. 0x6000: set them if this unit is that of the last target. */
 u16 *opu_f(ScriptThread *th, u16 *pc)
 {
     IdList *slots = &th->pool.slots;
@@ -74,6 +76,7 @@ u16 *opu_f(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* The same modes for the flags of the unit */
 u16 *opu_f0(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -128,6 +131,7 @@ u16 *opu_f0(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* The same modes for the flags of another unit */
 u16 *opu_fu(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = opus_no_get(&th->pool, th->sub, (s16)pc[1]);
@@ -182,6 +186,7 @@ u16 *opu_fu(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* The same modes, without the last one, for the 32 flags of the effect */
 u16 *opu_fc(ScriptThread *th, u16 *pc)
 {
     OpEffectStatus *status = &owu_eff_status[th->sub->effectIndex];
@@ -228,6 +233,9 @@ u16 *opu_fc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Effect level of the character. 0 / 0x1000: jump if it is / is not the operand. 0x2000 / 0x3000: jump if they share a / no bit.
+ * 0x4000 / 0x5000: wait while it is / is not the operand. 0x6000: set it.
+ * 0x8000 to 0xB000 use the motion signals: jump if a bit of the operand is / none is set, wait while one is / none is set. */
 u16 *opu_level(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -332,7 +340,7 @@ INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vr);
 
 extern s32 g_OpVector256OperandScaleTable[6][4]; /* factors of opu_v_256 */
 
-/* Vector number n: position, angle, and their velocities and accelerations */
+/* Vector number n: params[0] (angle), params[1] (position), and their velocities and accelerations */
 static inline float *opuVector(ScriptSub *sub, int n)
 {
     OpusParameterVector *pair = n < 2 ? sub->params : n < 4 ? sub->velocity : sub->acceleration;
@@ -427,6 +435,8 @@ static inline void opusClearXYZ(OpusParameterVector *v)
     v->xyz[2] = 0.0f;
 }
 
+/* Clears both parameter vectors, or x, y and z of params[1] (0x1000) or params[0] (0x2000). From 0x4000 on the same for the
+ * velocities and accelerations. */
 u16 *opu_vzero(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -459,6 +469,7 @@ u16 *opu_vzero(ScriptThread *th, u16 *pc)
     return pc + 1;
 }
 
+/* Copies the selected components of one of the six vectors from another unit, with 0x10 the position too */
 u16 *opu_v_get(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -502,6 +513,10 @@ u16 *opu_v_get(ScriptThread *th, u16 *pc)
 
 /* DEBT(TYPE): the original call does not reload the live flag in a1 after opus_cheight_get. */
 
+/* Position of the unit from its character. 0: its position. 0x1000: x and z of bone point 3, y its own, minus half the
+ * height (in battle, on land, not flying). 0x2000: average of all targets, 0x5000: of those with MsEffectGetTargetFlag.
+ * 0x3000: battle position. 0x4000: position, y plus half the height if it flies or the battle is in water. 0x6000 /
+ * 0x7000: bone point 0x10 / 0x11. 0x8000: average of the characters of the battle. */
 u16 *opu_v_en(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -569,15 +584,19 @@ void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
 int MsSetChrPos2D(u8 id, float *pos);
 float MsGetChrBtlDir(int id);
 
+/* Moves the character. 0: to the unit. 0x2000: turned like the unit. 0x3000 / 0x4000: move flag on / off (0x800: of the source).
+ * 0x5000: back to battle position and direction. 0x6000 / 0x7000: MsSetMove of the source with mode 2 to the target / mode 1.
+ * 0x8000 / 0x9000: turn the source, mode 2 / 1. In these four 0x800 takes the frames from a field of the unit.
+ * 0xA000: x and z only. 0xB000: MsMotionSpeedResetChr. */
 u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     OpEffectStatus *status = &owu_eff_status[sub->effectIndex];
     float value;
     float dir;
-    float d;
-    int id;
-    int t;
+    float targetOffset;
+    int character;
+    int frames;
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
@@ -592,21 +611,21 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
     case 0x3000:
         opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
-            id = status->sources[0];
+            character = status->sources[0];
         } else {
-            id = sub->characterId;
+            character = sub->characterId;
         }
-        MsSetChrMoveFlag(id, 1);
+        MsSetChrMoveFlag(character, 1);
         pc += 1;
         break;
     case 0x4000:
         opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
-            id = status->sources[0];
+            character = status->sources[0];
         } else {
-            id = sub->characterId;
+            character = sub->characterId;
         }
-        MsSetChrMoveFlag(id, 0);
+        MsSetChrMoveFlag(character, 0);
         pc += 1;
         break;
     case 0x5000:
@@ -619,48 +638,48 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         break;
     case 0x6000:
         opu_code_name_print(th, pc);
-        d = (float)(s16)pc[2] * (1.0f / 16.0f);
+        targetOffset = (float)(s16)pc[2] * (1.0f / 16.0f);
         if (th->flags & 0x800) {
             value = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
-            t = (int)value;
+            frames = (int)value;
         } else {
-            t = (s16)pc[1];
+            frames = (s16)pc[1];
         }
-        MsSetMove(status->sources[0], 2, status->targets[0], 0.0f, t, 0, 0, d, 1.0f, 0.0f, 0.0f);
+        MsSetMove(status->sources[0], 2, status->targets[0], 0.0f, frames, 0, 0, targetOffset, 1.0f, 0.0f, 0.0f);
         pc += 3;
         break;
     case 0x7000:
         opu_code_name_print(th, pc);
-        d = (float)(s16)pc[2] * (1.0f / 16.0f);
+        targetOffset = (float)(s16)pc[2] * (1.0f / 16.0f);
         if (th->flags & 0x800) {
             value = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
-            t = (int)value;
+            frames = (int)value;
         } else {
-            t = (s16)pc[1];
+            frames = (s16)pc[1];
         }
-        MsSetMove(status->sources[0], 1, status->sources[0], 0.0f, t, 0, 0, d, 1.0f, 0.0f, 0.0f);
+        MsSetMove(status->sources[0], 1, status->sources[0], 0.0f, frames, 0, 0, targetOffset, 1.0f, 0.0f, 0.0f);
         pc += 3;
         break;
     case 0x8000:
         opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             value = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
-            t = (int)value;
+            frames = (int)value;
         } else {
-            t = (s16)pc[1];
+            frames = (s16)pc[1];
         }
-        MsSetChrDirTarget(status->sources[0], 2, 0, status->targets[0], 0, t);
+        MsSetChrDirTarget(status->sources[0], 2, 0, status->targets[0], 0, frames);
         pc += 2;
         break;
     case 0x9000:
         opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             HOST_ONLY(value = *OPUS_FLOAT_AT(sub, (s16)pc[1]);) /* not loaded in the original */
-            t = (int)value;
+            frames = (int)value;
         } else {
-            t = (s16)pc[1];
+            frames = (s16)pc[1];
         }
-        MsSetChrDirTarget(status->sources[0], 1, 0, status->targets[0], 0, t);
+        MsSetChrDirTarget(status->sources[0], 1, 0, status->targets[0], 0, frames);
         pc += 2;
         break;
     case 0xA000:
@@ -677,18 +696,20 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Between two units, params[1] has a weight for each component, 256 is the second unit */
 u16 *opu_v_lerp(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     OpusPool *pool = &th->pool;
-    ScriptSub *a = opus_no_get(pool, sub, (s16)pc[1]);
-    ScriptSub *b = opus_no_get(pool, sub, (s16)pc[2]);
+    ScriptSub *from = opus_no_get(pool, sub, (s16)pc[1]);
+    ScriptSub *to = opus_no_get(pool, sub, (s16)pc[2]);
     float *factor = sub->params[1].xyz;
 
-    VU0_LERP3_256(sub->pos, a->pos, b->pos, factor);
+    VU0_LERP3_256(sub->pos, from->pos, to->pos, factor);
     return pc + 3;
 }
 
+/* Between two units, one weight, 4096 is the second unit. 0x1000: also a height from a field, 16 to a unit of length. */
 u16 *opu_v_u2(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -734,12 +755,15 @@ u16 *opu_v_u2(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Direction of the character, 0: as the only angle. 0x1000: into params[1].z. 0x2000: into the y angle. 0x5000 / 0x6000: into a
+ * field, now / of the battle position. 0x3000: turn the source to the character. 0x4000: direction to the average of the
+ * targets into a field, with 0x800 the distance into another. */
 u16 *opu_r_en(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     float dir;
-    u8 ofs1;
-    u8 ofs2;
+    u8 angleOffset;
+    u8 distanceOffset;
 
     opus_get_chr_dirf(sub->characterId, th->result.values[0]);
     dir = opus_ffxdeg_to_normaldeg(th->result.vectors[0].x);
@@ -767,11 +791,11 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
         opu_code_name_print(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 0);
         dir = op_deg_get(th->result.values[1], sub->pos[0], sub->pos[2], th->result.vectors[0].x, th->result.vectors[0].z);
-        ofs1 = ((u8 *)pc)[2];
-        ofs2 = ((u8 *)pc)[3];
-        *OPUS_FLOAT_AT(sub, ofs1) = dir;
+        angleOffset = ((u8 *)pc)[2];
+        distanceOffset = ((u8 *)pc)[3];
+        *OPUS_FLOAT_AT(sub, angleOffset) = dir;
         if (th->flags & 0x800) {
-            *OPUS_FLOAT_AT(sub, ofs2) = th->result.vectors[1].x;
+            *OPUS_FLOAT_AT(sub, distanceOffset) = th->result.vectors[1].x;
         }
         pc += 2;
         break;
@@ -789,28 +813,29 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Direction to another unit into a field, 0x800: plus half a circle. 0x1000: also the distance times 16. */
 u16 *opu_r_u(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ScriptSub *tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
-    float deg = op_deg_get(th->result.values[0], sub->pos[0], sub->pos[2], tgt->pos[0], tgt->pos[2]);
-    u8 ofs1 = ((u8 *)pc)[4];
-    u8 ofs2 = ((u8 *)pc)[5];
+    ScriptSub *target = opus_no_get(&th->pool, sub, (s16)pc[1]);
+    float angle = op_deg_get(th->result.values[0], sub->pos[0], sub->pos[2], target->pos[0], target->pos[2]);
+    u8 angleOffset = ((u8 *)pc)[4];
+    u8 distanceOffset = ((u8 *)pc)[5];
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
         if (th->flags & 0x800) {
-            deg += 2048.0f;
+            angle += 2048.0f;
         }
-        *OPUS_FLOAT_AT(sub, ofs1) = deg;
+        *OPUS_FLOAT_AT(sub, angleOffset) = angle;
         pc += 3;
         break;
     case 0x1000:
         if (th->flags & 0x800) {
-            deg += 2048.0f;
+            angle += 2048.0f;
         }
-        *OPUS_FLOAT_AT(sub, ofs1) = deg;
-        *OPUS_FLOAT_AT(sub, ofs2) = th->result.vectors[0].x * 16.0f;
+        *OPUS_FLOAT_AT(sub, angleOffset) = angle;
+        *OPUS_FLOAT_AT(sub, distanceOffset) = th->result.vectors[0].x * 16.0f;
         pc += 3;
         break;
     }
@@ -832,10 +857,13 @@ typedef struct OpusRotateAdd {
     s8 destination[3];
 } OpusRotateAdd;
 
+/* 0: y of the centre of the map. 0x1000: height of the character times the operand / 16 into a parameter. 0x2000: move the unit
+ * now. 0x3000: add an offset, see OpusRotateAdd. 0x4000: y of the battle position. 0x5000: speed from the last point of the
+ * trail to here. 0x6000: centre of the map. 0x7000: y of the water. 0x8000: jump if the first target is at least that far away. */
 u16 *opu_v_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    float y;
+    float value;
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
@@ -850,12 +878,12 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             u8 *base = (u8 *)sub->params[0].xyz;
             float *dst;
             dst = (float *)(base + ((s16)pc[1] << 2));
-            y = opus_cheight_get(sub->characterId, th->inBattle);
+            value = opus_cheight_get(sub->characterId, th->inBattle);
             opus_cwidth_get(sub->characterId, th->inBattle);
-            y *= (float)pc[2];
-            y *= 1.0f / 16.0f;
+            value *= (float)pc[2];
+            value *= 1.0f / 16.0f;
             pc += 3;
-            *dst = y;
+            *dst = value;
         }
         break;
     case 0x2000:
@@ -875,7 +903,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             th->result.vectors[0].y = *rotationY;
             th->result.vectors[0].z = *rotationZ;
             MMI_SQ_ZERO(0x10, th);
-            m40 = th->m40;
+            m40 = th->workMatrix.values;
             op_unit_m(m40[0]);
             op_rt_m_6(m40, m40, th->result.values[0], th->result.values[1], cmd->order);
             deltaX = cmd->delta[0];
@@ -898,9 +926,9 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
     case 0x4000:
         opu_code_name_print(th, pc);
         pc += 1;
-        y = MsGetChrBtlPosHeight(sub->characterId);
-        sub->pos[1] = y;
-        sub->params[1].xyz[1] = y * 16.0f;
+        value = MsGetChrBtlPosHeight(sub->characterId);
+        sub->pos[1] = value;
+        sub->params[1].xyz[1] = value * 16.0f;
         break;
     case 0x5000: {
         OpPointFifo *fifo = sub->work.fifo;
@@ -920,9 +948,9 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         break;
     case 0x7000:
         pc += 1;
-        y = Sg_GetSuimen();
-        sub->pos[1] = y;
-        sub->params[1].xyz[1] = y * 16.0f;
+        value = Sg_GetSuimen();
+        sub->pos[1] = value;
+        sub->params[1].xyz[1] = value * 16.0f;
         break;
     case 0x8000:
         {
@@ -930,9 +958,9 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             s32 radius;
             opus_get_chr_pos(status->targets[0], th->result.values[0]);
             radius = (s16)pc[1];
-            y = (float)radius;
-            y *= 1.0f / 16.0f;
-            if (op_length_get(sub->pos, th->result.values[0]) >= y) {
+            value = (float)radius;
+            value *= 1.0f / 16.0f;
+            if (op_length_get(sub->pos, th->result.values[0]) >= value) {
                 pc = opusJumpAt(pc, 2);
             } else {
                 pc += 3;
@@ -943,6 +971,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Jumps if one angle is within a tolerance of the other. Both modes are the same. */
 u16 *opu_r_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -978,6 +1007,8 @@ u16 *opu_r_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Scales the selected ones of the eight parameters, or x, y and z of params[1] (0x1000, factor times 16). 0: scale of the
+ * character. 0x2000: y of its battle scale. 0x4000: scale of its width. */
 u16 *opu_v_scale(ScriptThread *th, u16 *pc)
 {
     s16 mask = pc[1];
@@ -1030,6 +1061,7 @@ u16 *opu_v_scale(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
+/* Jumps if y of the unit is up to (0) or from (0x1000) that of the ground under the character */
 u16 *opu_ground(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub;
@@ -1057,44 +1089,46 @@ u16 *opu_ground(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Acceleration that ends the selected speeds after a number of ticks. 0: of params[0], 0x200: of params[1]. */
 u16 *opu_s_div(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    float n = pc[1];
+    float ticks = pc[1];
 
     switch (th->flags & 0xE00) {
     case 0x000:
         if (th->flags & 0x1000) {
-            sub->acceleration[0].xyz[0] = -(sub->velocity[0].xyz[0] / n);
+            sub->acceleration[0].xyz[0] = -(sub->velocity[0].xyz[0] / ticks);
         }
         if (th->flags & 0x2000) {
-            sub->acceleration[0].xyz[1] = -(sub->velocity[0].xyz[1] / n);
+            sub->acceleration[0].xyz[1] = -(sub->velocity[0].xyz[1] / ticks);
         }
         if (th->flags & 0x4000) {
-            sub->acceleration[0].xyz[2] = -(sub->velocity[0].xyz[2] / n);
+            sub->acceleration[0].xyz[2] = -(sub->velocity[0].xyz[2] / ticks);
         }
         if (th->flags & 0x8000) {
-            sub->acceleration[0].w = -(sub->velocity[0].w / n);
+            sub->acceleration[0].w = -(sub->velocity[0].w / ticks);
         }
         break;
     case 0x200:
         if (th->flags & 0x1000) {
-            sub->acceleration[1].xyz[0] = -(sub->velocity[1].xyz[0] / n);
+            sub->acceleration[1].xyz[0] = -(sub->velocity[1].xyz[0] / ticks);
         }
         if (th->flags & 0x2000) {
-            sub->acceleration[1].xyz[1] = -(sub->velocity[1].xyz[1] / n);
+            sub->acceleration[1].xyz[1] = -(sub->velocity[1].xyz[1] / ticks);
         }
         if (th->flags & 0x4000) {
-            sub->acceleration[1].xyz[2] = -(sub->velocity[1].xyz[2] / n);
+            sub->acceleration[1].xyz[2] = -(sub->velocity[1].xyz[2] / ticks);
         }
         if (th->flags & 0x8000) {
-            sub->acceleration[1].w = -(sub->velocity[1].w / n);
+            sub->acceleration[1].w = -(sub->velocity[1].w / ticks);
         }
         break;
     }
     return pc + 2;
 }
 
+/* Changes the sign of the selected components, with 0x8000 those of the position too */
 u16 *opu_v_rev(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -1138,6 +1172,8 @@ u16 *opu_v_rev(ScriptThread *th, u16 *pc)
 
 extern void op_rt_m(void *, void *, void *, void *);
 
+/* Random position. 0: around params[1], at the distance in a parameter, in any direction. 0x1000: up to params[0] away from
+ * params[1]. 0x2000: params[1] moves by a random vector with a smallest share for each component, turned by a field. */
 u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -1147,16 +1183,16 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
         int index;
         float *operands;
         op_unit_m(th->result.values[0]);
-        th->m80[0][0] = op_random(4096.0f);
-        th->m80[0][1] = op_random(4096.0f);
-        th->m80[0][2] = op_random(4096.0f);
-        op_rt_m(th->result.values[0], th->result.values[0], th->m80, sub->params[1].xyz);
+        th->modelMatrix[0][0] = op_random(4096.0f);
+        th->modelMatrix[0][1] = op_random(4096.0f);
+        th->modelMatrix[0][2] = op_random(4096.0f);
+        op_rt_m(th->result.values[0], th->result.values[0], th->modelMatrix, sub->params[1].xyz);
         index = pc[1] & 0xF;
         operands = OPUS_FLOAT_AT(sub, offsetof(ScriptSub, params));
         MMI_SQ_ZERO(0x90, th);
-        th->m80[1][2] = operands[index];
+        th->modelMatrix[1][2] = operands[index];
         pc += 2;
-        op_apply_m_w1((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->m80[1]);
+        op_apply_m_w1((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->modelMatrix[1]);
         op_xyz_scale(sub->pos, sub->params[1].xyz, 1.0f / 16.0f);
         break;
     }
@@ -1185,17 +1221,18 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Distance to another unit times 16 into a field */
 u16 *opu_length(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ScriptSub *tgt;
-    u16 ofs;
+    ScriptSub *target;
+    u16 offset;
 
     if (((s16)th->flags & 0xF000) == 0) {
-        ofs = pc[2];
-        tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
+        offset = pc[2];
+        target = opus_no_get(&th->pool, sub, (s16)pc[1]);
         pc += 3;
-        *OPUS_FLOAT_AT(sub, ofs) = op_length_get(sub->pos, tgt->pos) * 16.0f;
+        *OPUS_FLOAT_AT(sub, offset) = op_length_get(sub->pos, target->pos) * 16.0f;
     }
     return pc;
 }
@@ -1204,6 +1241,7 @@ void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation);
 void *opus_local_get(ScriptThread *th, ScriptSub *sub);
 void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 
+/* Position of another unit on the screen, params[1].x / 256 scales it */
 u16 *opu_v_2d(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -1212,13 +1250,13 @@ u16 *opu_v_2d(ScriptThread *th, u16 *pc)
 
     if (((s16)th->flags & 0xF000) == 0) {
         tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
-        op_unit_m(th->m80[0]);
-        op_trans_m((Vec4 *)th->m80, (const Vec4 *)th->m80, (const Vec4 *)tgt->pos);
-        op_mul_m(th->m80, opus_local_get(th, tgt), th->m80);
-        op_mul_m(th->mC0, th->m2C0, th->m80);
+        op_unit_m(th->modelMatrix[0]);
+        op_trans_m((Vec4 *)th->modelMatrix, (const Vec4 *)th->modelMatrix, (const Vec4 *)tgt->pos);
+        op_mul_m(th->modelMatrix, opus_local_get(th, tgt), th->modelMatrix);
+        op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
         MMI_SQ_ZERO(0x0, th);
         pc += 2;
-        op_rtp_w1((u_long128 *)th->result.words, (const Vec4 *)th->mC0, &th->result.vectors[0]);
+        op_rtp_w1((u_long128 *)th->result.words, (const Vec4 *)th->drawMatrix, &th->result.vectors[0]);
         sub->pos[0] = (float)((projected[0] - 0x8000) >> 4) * sub->params[1].xyz[0] * (1.0f / 256.0f);
         sub->pos[1] = (float)((projected[1] - 0x8000) >> 4) * sub->params[1].xyz[0] * (1.0f / 256.0f);
     }
@@ -1227,49 +1265,51 @@ u16 *opu_v_2d(ScriptThread *th, u16 *pc)
 
 u8 *MsGetBattleList(int mode, int *count);
 
-void opus_v_en_all(OpEffectStatus *status, float *out, int check_flag)
+/* Average position of the targets of an effect */
+void opus_v_en_all(OpEffectStatus *status, float *out, int flaggedOnly)
 {
     int i;
     int count = 0;
-    float x;
-    float y;
-    float z;
+    float sumX;
+    float sumY;
+    float sumZ;
 
-    x = y = z = 0.0f;
+    sumX = sumY = sumZ = 0.0f;
     for (i = 0; i < status->targetCount; i++) {
-        if (check_flag == 0 || MsEffectGetTargetFlag(status->targets[i]) != 0) {
+        if (flaggedOnly == 0 || MsEffectGetTargetFlag(status->targets[i]) != 0) {
             opus_get_chr_pos(status->targets[i], out);
             count++;
-            x += out[0];
-            y += out[1];
-            z += out[2];
+            sumX += out[0];
+            sumY += out[1];
+            sumZ += out[2];
         }
     }
-    out[0] = x / (float)count;
-    out[1] = y / (float)count;
-    out[2] = z / (float)count;
+    out[0] = sumX / (float)count;
+    out[1] = sumY / (float)count;
+    out[2] = sumZ / (float)count;
 }
 
+/* Average position of the characters of list 0x10 of MsGetBattleList */
 void opus_v_chara_all(float *out)
 {
     int listCount;
     int i;
     int count = 0;
-    float x;
-    float y;
-    float z;
+    float sumX;
+    float sumY;
+    float sumZ;
     u8 *list;
 
-    x = y = z = 0.0f;
+    sumX = sumY = sumZ = 0.0f;
     list = MsGetBattleList(0x10, &listCount);
     for (i = 0; i < listCount; i++) {
         opus_get_chr_pos((s8)*list++, out);
         count++;
-        x += out[0];
-        y += out[1];
-        z += out[2];
+        sumX += out[0];
+        sumY += out[1];
+        sumZ += out[2];
     }
-    out[0] = x / (float)count;
-    out[1] = y / (float)count;
-    out[2] = z / (float)count;
+    out[0] = sumX / (float)count;
+    out[1] = sumY / (float)count;
+    out[2] = sumZ / (float)count;
 }

@@ -20,17 +20,17 @@ static __inline__ void wrap_ang_9649(float *p, float d) {
 
 void hellfire_targets_lift_task(P8Task *task) {
     float mat[16];
-    float v0[4];
-    float v1[4];
+    float radius[4];
+    float orbit[4];
     ParticleScene9649 *work = g_scene_work;
     ParticleTarget *elem = work->targets;
     s32 allDone = 1;
     s32 i;
     float dist;
 
-    v0[0] = 0.0f;
-    v0[1] = 0.0f;
-    v0[3] = 0.0f;
+    radius[0] = 0.0f;
+    radius[1] = 0.0f;
+    radius[3] = 0.0f;
 
     for (i = 0; i < g_targets.count; i++, elem++) {
         if (effect_motion_seq_update(&elem->motion) == 0) {
@@ -68,11 +68,11 @@ void hellfire_targets_lift_task(P8Task *task) {
             wrap_ang_9649(&elem->rotation[2], 0.31415927f);
         }
 
-        v0[2] = -dist;
+        radius[2] = -dist;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, elem->angle);
         {
-            sceVu0ApplyMatrix(v1, mat, v0);
+            sceVu0ApplyMatrix(orbit, mat, radius);
             effect_target_make_scale_rot_mtx(i, elem->matrix, elem->rotation);
             sceVu0ScaleVectorXYZ(&elem->matrix[0], &elem->matrix[0], elem->scale[0]);
             sceVu0ScaleVectorXYZ(&elem->matrix[4], &elem->matrix[4], elem->scale[1]);
@@ -80,7 +80,7 @@ void hellfire_targets_lift_task(P8Task *task) {
 
             if (elem->mode == 1) {
                 float *dst = &elem->matrix[12];
-                VU0_ADD_XYZ_SRC_FIRST(dst, work->ground, v1);
+                VU0_ADD_XYZ_SRC_FIRST(dst, work->ground, orbit);
             } else {
                 elem->matrix[12] = elem->position[0];
                 elem->matrix[14] = elem->position[2];

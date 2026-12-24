@@ -118,18 +118,12 @@ void *op_flash_ot(u8 *buffer, u32 color, u8 blend, u8 fix)
     return packet + 1;
 }
 
-/* The same at once, over PATH3. */
-void op_flash_path3(s32 color, s32 blend, s32 fix)
+/* The packet of op_flash_path3. blend and fix are s16 because the bytes ask for it: with int parameters gcc gives op_flash_path3 other registers. */
+static inline void opFlashFillPacket(OpFlashPath3Packet *packet, s32 color, s16 blend, s16 fix)
 {
-    /* DEBT(REG): without the pins color takes $17, blendByte and fixByte take $18 and $19 */
-    register u32 fixByte __asm__("$18") = fix & 0xFF;
-    register u32 blendByte __asm__("$17") = blend & 0xFF; /* DEBT(REG): see fixByte */
-    OpFlashPath3Packet *packet;
+    GsEnvPacket *env = &g_GsEnvInitPacket;
     u_long128 corner0, corner1;
-    GsEnvPacket *env;
 
-    packet = (OpFlashPath3Packet *)op_spr_alloc(0x100);
-    env = &g_GsEnvInitPacket;
     packet->dmaTag = DMA_TAG_END(sizeof(*packet) / sizeof(Qword) - 1);
     packet->gif.tag = SCE_GIF_SET_TAG(1, 1, 1, FLASH_PRIM, 0, 6);
     packet->gif.registers = 0xE441EEULL; /* A+D, A+D, RGBAQ, XYZF2, XYZF2, A+D */
@@ -137,14 +131,24 @@ void op_flash_path3(s32 color, s32 blend, s32 fix)
     packet->alpha.reg = GS_REG_ALPHA_1;
     packet->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1); /* alpha > 0, any depth */
     packet->test.reg = GS_REG_TEST_1;
-    packet->alpha.blend = blendByte;
-    packet->alpha.fix = fixByte;
+    packet->alpha.blend = blend;
+    packet->alpha.fix = fix;
     MMI_EXPAND_U8X4_SQ(packet, 0x40, color); /* rgba */
     OP_XYZ2_FAR_7000(corner0);
     OP_XYZ2_FAR_9000(corner1);
     packet->xyz0 = corner0;
     packet->xyz1 = corner1;
     packet->restoreTest = env->test.quad;
+}
+
+/* The same at once, over PATH3. */
+void op_flash_path3(s32 color, s32 blend, s32 fix)
+{
+    u8 blendByte = blend;
+    u8 fixByte = fix;
+    OpFlashPath3Packet *packet = (OpFlashPath3Packet *)op_spr_alloc(0x100);
+
+    opFlashFillPacket(packet, color, blendByte, fixByte);
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
     sceGsSyncPath(0, 0);

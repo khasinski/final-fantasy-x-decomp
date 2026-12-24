@@ -391,31 +391,20 @@ int op_debug_file_size_get(const char *path)
     return size;
 }
 
-static inline int opRandomInteger(int range, int signedRange)
-{
-    register s32 input __asm__("$6") = range; /* DEBT(REG): input in $6 holds the integer range transferred to the VU before scaling. */
-    register s64 result __asm__("$7"); /* DEBT(REG): result in $7 holds the vector-unit result before narrowing it to a scalar integer. */
-    s32 integer;
-
-    if (signedRange) {
-        OP_RAND_INT(result, input);
-        result = (s32)result;
-    } else {
-        OP_RAND_INT_POSITIVE(result, input);
-    }
-    HOST_ONLY(integer = result;)
-    __asm__("" : "=r"(integer) : "0"(result)); /* DEBT(FAKE): Narrow s64 result to s32 without re-sign-extending. */
-    return integer;
-}
-
 int op_irandom(int range)
 {
-    return opRandomInteger(range, 1);
+    int value;
+
+    OP_RAND_INT(value, range);
+    return value;
 }
 
 int op_irandom_p(int range)
 {
-    return opRandomInteger(range, 0);
+    int value;
+
+    OP_RAND_INT_POSITIVE(value, range);
+    return value;
 }
 
 static inline float scaledOpRandom(float range, int signedRange)

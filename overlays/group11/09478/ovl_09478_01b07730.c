@@ -11,9 +11,9 @@ void zanmato_screen_slash_blur_start(void)
     Scene9478 *base = g_state_ptr;
     P8PObj *particle = &base->scene.particles.objects[7];
     ScreenProjection *zoom_blur;
-    float s = effect_camera_get_depth_scale() * 0.0018f;
+    float scale = effect_camera_get_depth_scale() * 0.0018f;
 
-    particle_mgr_start(g_sym_1a8, particle, 7, 0, 0, 0, s);
+    particle_mgr_start(g_sym_1a8, particle, 7, 0, 0, 0, scale);
     particle->on_tick = zanmato_screen_slash_sync_cam;
     particle->mode = 2;
 

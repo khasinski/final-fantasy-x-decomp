@@ -4,7 +4,7 @@
 #define HORIZONTAL_SPEED 0.12f
 #define VERTICAL_SPEED -6.0f
 #define VERTICAL_JITTER 1.0f
-#define EMIT_PARTICLES func_01B03988
+#define EMIT_PARTICLES hellfire_slab_emitter_throw_step
 #define EFFECT g_scene_work
 #define RESOURCES g_particle_mgr
 #define OBJECTS g_targets

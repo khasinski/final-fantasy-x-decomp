@@ -155,10 +155,8 @@ static __inline__ void call_th_cst_init(ThCst7910 *cst, EgoNode *parent, ThTgt7A
 void ego_breath_scene_task(EgoTaskCall *ctx)
 {
     BreathSceneWork *obj = ctx->context;
-    register u32 k160 __asm__("$2"); /* DEBT(REG): keep stride 0xA0 in $v0 for mult $v1,$s1,$v0 in case 20 */
-    register u8 *hv1_a __asm__("$3"); /* DEBT(REG): keep $v1 for split 0x01B00000 bases across case 20/21 */
-    register union { u8 *b; s32 s; } ha0 __asm__("$4"); /* DEBT(REG): keep $a0 for split 0x01B10000 base and loop bound in case 20 */
-    register u8 *ha1 __asm__("$5"); /* DEBT(REG): keep $a1 for split 0x01B00000/0x01B10000 bases across case 20/21 */
+    register u8 *hv1_a __asm__("$3"); /* DEBT(REG): keep $v1 for split 0x01B00000 base in case 21 */
+    register u8 *ha1 __asm__("$5"); /* DEBT(REG): keep $a1 for split 0x01B10000 base in case 21 */
 
     switch (obj->state) {
     case 0:
@@ -214,55 +212,29 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
 
     case 20:
         if (obj->timer >= 20) {
-            void *p0b20;
-            ThCst7910 *cst;
-            ThTgt7A30 *tgt;
-            ChrPos80A0 *pos;
-            EgoTgts *list;
+            void *p0b20 = D_01B00B20;
+            ThCst7910 *cst = g_breath_paths;
+            ThTgt7A30 *tgt = D_01B07A30;
+            EgoTgts *list = &g_target_group;
+            ChrPos80A0 *pos = g_target_positions;
             BonePos8190 *p8190 = &g_breath_origin_pos;
             Data6A0 *p6a0 = &D_01B006A0;
             EgoChrAng *p8060 = &g_caster_ang;
-            register s32 i __asm__("$17"); /* DEBT(REG): keep loop counter in $s1 over tgt ($s2) / cst ($s3) */
-            {
-                u8 *hv0 = (u8 *)0x01B00000;
-                register u8 *ha2 __asm__("$6") = (u8 *)0x01B00000; /* DEBT(REG): keep g_breath_paths high half in $a2 */
-                ha1 = (u8 *)0x01B00000;
-                ha0.b = (u8 *)0x01B10000;
-                __asm__ volatile("" : "+r"(hv0), "+r"(ha2), "+r"(ha1), "+r"(ha0.b)); /* DEBT(ORDER): keep 4 lui bases before addiu s6,v0,2848 */
-                p0b20 = hv0 + 0x0B20;
-                hv1_a = (u8 *)0x01B00000;
-                __asm__ volatile("" : "+r"(hv1_a)); /* DEBT(ORDER): keep lui v1 before addiu s3/s2/s4/s5 */
-                cst = (ThCst7910 *)(ha2 + 0x7910);
-                tgt = (ThTgt7A30 *)(ha1 + 0x7A30);
-                pos = (ChrPos80A0 *)(ha0.b - 0x7F60);
-                list = (EgoTgts *)(hv1_a + 0x7B20);
-            }
+            s32 i;
 
             KeThResHd_Init(p0b20, 6, 0x60);
-            i = 0;
-            if (list->count > 0) {
-                do {
-                    {
-                        u32 v1m;
-                        EgoChr *chr;
-                        k160 = sizeof(list->slots[0]);
-                        v1m = k160 * i;
-                        chr = &((EgoTgts *)((u8 *)list + v1m))->slots[0].character;
-                        i++;
-                        call_chr_pos_init(pos, &g_scene_root, chr);
-                    }
-                    call_th_tgt_init_mode3(tgt, &g_scene_root, pos, 0);
-                    pos++;
-                    tgt->f30 = 15.0f;
-                    tgt->f34 = 1.0f;
-                    tgt->f38 = 6.0f;
-                    call_th_cst_init(cst, &g_scene_root, tgt, p8190, p0b20, p6a0, p8060);
-                    tgt++;
-                    ha0.s = list->count;
-                    cst->b34 |= 0x10;
-                    cst->b54 |= 0x01;
-                    cst++;
-                } while (i < ha0.s);
+            for (i = 0; i < list->count; i++) {
+                call_chr_pos_init(pos, &g_scene_root, &list->slots[i].character);
+                call_th_tgt_init_mode3(tgt, &g_scene_root, pos, 0);
+                pos++;
+                tgt->f30 = 15.0f;
+                tgt->f34 = 1.0f;
+                tgt->f38 = 6.0f;
+                call_th_cst_init(cst, &g_scene_root, tgt, p8190, p0b20, p6a0, p8060);
+                tgt++;
+                cst->b34 |= 0x10;
+                cst->b54 |= 0x01;
+                cst++;
             }
             ego_se_init(&g_breath_ses[1], &g_scene_root, &g_root_mat, &p8190->base, g_effect_oef2, 1);
             ego_se_start(&g_breath_ses[1], 0);

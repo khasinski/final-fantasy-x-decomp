@@ -62,7 +62,7 @@ void pppDrawFilterPacket(void *base, struct U4WrapKey *k, T6_PrEnt *ctx);
 
 extern char g_OpEtBattleEffectFreeMsg[]; /* "(op)\top_et_battle_effect_free( battle end )\n" */
 void opus_change_chrhd_battle_to_ffx(void);
-void op_et_battle_init(struct Oef2Hdr *h);
+void op_et_battle_init(struct Oef2Hdr *effect);
 
 extern T6_PrOps g_pppPropOps[];
 
@@ -123,8 +123,8 @@ void pppShapeFieldRevStep(PtEmitter *e, PtOwner *o);
 void pppDrawShapeFieldStep(PtEmitter *e, PtOwner *o);
 
 /* Resource color/visibility helpers used by op_et_astatus_effect_off. */
-void opus_chara_rgba_set(Chr *, int, s32);
-void opus_chara_status_rgb_set(Chr *, s32);
+void opus_chara_rgba_set(Chr *chr, int rgba, s32 inBattle);
+void opus_chara_status_rgb_set(Chr *chr, s32 inBattle);
 extern s8 g_OpEtAstatusChangeOffFmt;
 
 #endif

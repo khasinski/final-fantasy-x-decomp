@@ -2,13 +2,7 @@
 #include "oef_overlay.h"
 #include "ffx/op_timed.h"
 #include "externs.h"
-
-typedef struct BattleActorSlot {
-    int id;            /* 0x00 */
-    u8 pad04[0x3C];
-    float pos1[4];     /* 0x40 */
-    u8 pad50[0x80];
-} BattleActorSlot;             /* 0xD0 */
+#include "scene_objects.h"
 
 extern int g_effect_id;
 extern void *g_opening_sound;
@@ -76,10 +70,10 @@ extern float g_initial_scene_center[16];
 extern int g_target_count;
 extern int g_other_actor_count;
 extern s32 g_after_ot3d_handle;
-extern BattleActorSlot g_caster_actors[3];
-extern BattleActorSlot g_target_actors[8];
-extern BattleActorSlot g_other_actors[8];
-extern BattleActorSlot g_summoner_actor;
+extern SceneActor g_caster_actors[3];
+extern SceneActor g_target_actors[8];
+extern SceneActor g_other_actors[8];
+extern SceneActor g_summoner_actor;
 extern u8 g_sound_oef2_data[];
 extern u8 g_stage_texture_oef2_data[];
 
@@ -89,22 +83,22 @@ void sceVu0CopyVector(void *, void *);
 int MsGetSummonerNum(int);
 u8 *MsGetBattleList(int, int *);
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
-void scene_actor_init_from_chr(BattleActorSlot *);
-int scene_actor_find_by_id(BattleActorSlot *, int, int);
+void scene_actor_init_from_chr(SceneActor *);
+int scene_actor_find_by_id(SceneActor *, int, int);
 void scene_cue_dual_oef2_textures(void);
 void effect_camera_init_prio8(int);
 void effect_camera_set_active(int);
 void scene_slot80_pool_clear(void);
 void scene_curve_pool_init(void);
 void scene_slot64_pool_clear(void);
-void scene_after_ot3d_draw_pools(void *arg0, void *arg1);
+void scene_after_ot3d_draw_pools(void *unused0, void *unused1);
 
 int delta_attack_formation_init(int eff_id)
 {
-    int cnt;
+    int battleCount;
     int i;
-    u8 *tlist;
-    u8 *blist;
+    u8 *targetIds;
+    u8 *battleIds;
 
     g_effect_id = eff_id;
     g_draw_frame_count = 0;
@@ -117,10 +111,10 @@ int delta_attack_formation_init(int eff_id)
         g_caster_actors[2].id = g_caster_actors[0].id - 2;
     }
     for (i = 0; i < 3; i++) {
-        BattleActorSlot *p = &g_caster_actors[i];
-        scene_actor_init_from_chr(p);
-        g_scene_center[0] += p->pos1[0];
-        g_scene_center[2] += p->pos1[2];
+        SceneActor *actor = &g_caster_actors[i];
+        scene_actor_init_from_chr(actor);
+        g_scene_center[0] += actor->position.pos[0];
+        g_scene_center[2] += actor->position.pos[2];
     }
     g_scene_center[0] /= 3.0f;
     g_scene_center[2] /= 3.0f;
@@ -128,9 +122,9 @@ int delta_attack_formation_init(int eff_id)
     g_scene_center[3] = 1.0f;
     sceVu0CopyVector(g_initial_scene_center, g_scene_center);
 
-    tlist = MsGetTargetList(g_effect_id, &g_target_count);
+    targetIds = MsGetTargetList(g_effect_id, &g_target_count);
     for (i = 0; i < g_target_count; i++) {
-        g_target_actors[i].id = tlist[i];
+        g_target_actors[i].id = targetIds[i];
         scene_actor_init_from_chr(&g_target_actors[i]);
     }
     if (MsGetRamChrMonster(g_caster_actors[0].id) == 0) {
@@ -140,16 +134,16 @@ int delta_attack_formation_init(int eff_id)
     }
     scene_actor_init_from_chr(&g_summoner_actor);
 
-    blist = MsGetBattleList(16, &cnt);
+    battleIds = MsGetBattleList(16, &battleCount);
     g_other_actor_count = 0;
-    for (i = 0; i < cnt; i++) {
-        u8 id = blist[i];
+    for (i = 0; i < battleCount; i++) {
+        u8 id = battleIds[i];
         if (!scene_actor_find_by_id(g_caster_actors, 3, id) &&
             !scene_actor_find_by_id(g_target_actors, g_target_count, id) &&
             !scene_actor_find_by_id(&g_summoner_actor, 1, id)) {
-            BattleActorSlot *q = &g_other_actors[g_other_actor_count++];
-            q->id = id;
-            scene_actor_init_from_chr(q);
+            SceneActor *actor = &g_other_actors[g_other_actor_count++];
+            actor->id = id;
+            scene_actor_init_from_chr(actor);
         }
     }
     scene_cue_dual_oef2_textures();
@@ -183,8 +177,8 @@ int delta_attack_formation_init(int eff_id)
     g_finale_shake_frame = 0x7FFF;
     MsGetDamageInfo(g_effect_id, g_target_actors[0].id, 0, 0, 0);
     {
-        int n = g_target_count;
-        g_burst_hits_left = n * 5;
+        int targetCount = g_target_count;
+        g_burst_hits_left = targetCount * 5;
         g_burst_hit_delay_frames = 0;
     }
 

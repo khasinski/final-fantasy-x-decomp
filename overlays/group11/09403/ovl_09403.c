@@ -7,15 +7,15 @@
  */
 #include "rcef_overlay.h"
 
-extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
+extern void rcefSetMove(int chr_id, int mode, int target, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[8];
 extern u8 g_effect_oef2_packet[8];
 extern int g_emit_steps_left; /* remaining ring steps */
 extern int g_emit_steps_total; /* ring step total */
 
-void rcefScreenShakeStart(int a0, int a1, int a2, int a3, float f12);
-void rcefBlurStart(int a0, int a1, int a2);
+void rcefScreenShakeStart(int mode, int duration, int amplitude, int randomRange, float phaseStep);
+void rcefBlurStart(int mode, int intensity, int duration);
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void body_splash_seq_leap_start(W3Task *t);
