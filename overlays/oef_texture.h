@@ -5,7 +5,7 @@
 
 static inline Oef2Texture *oef2Texture(Oef2Hdr *base, int index)
 {
-    return op_oef2_a_get(base, 2, index);
+    return op_oef2_a_get(base, OEF2_TABLE_TEXTURES, index);
 }
 
 #endif

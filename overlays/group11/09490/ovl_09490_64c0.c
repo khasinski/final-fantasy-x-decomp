@@ -29,7 +29,7 @@ s32 effect_motion_seq_update_gated(P8Motion *seq) {
             ready = MsEffectCheckMotion(seq->slot);
         } else {
             s32 ok = 1;
-            if (Ch_GetWaitMotion(seq->handle.chr) != 0) {
+            if (Ch_GetWaitMotion((void *)seq->handle) != 0) {
                 ok = 0;
             }
             ready = ok;
@@ -48,7 +48,7 @@ s32 effect_motion_seq_update_gated(P8Motion *seq) {
                 effect_motion_seq_set_speed(seq, entry->arg);
                 continue;
             case -3:
-                Ch_MotionSetNextHokan(seq->handle.chr, 0);
+                Ch_MotionSetNextHokan((void *)seq->handle, 0);
                 continue;
             case -4:
                 effect_target_cloth_reset_with_norm(seq->id);
@@ -62,14 +62,14 @@ s32 effect_motion_seq_update_gated(P8Motion *seq) {
                     frames = MsEffectSetMotion(seq->slot, entry->cmd);
                     break;
                 case 1:
-                    Ch_ResetMotion(seq->handle.chr);
-                    Ch_SetSequence(seq->handle.chr, entry->cmd);
-                    frames = Ch_GetSeqFrame(seq->handle.chr);
+                    Ch_ResetMotion((void *)seq->handle);
+                    Ch_SetSequence((void *)seq->handle, entry->cmd);
+                    frames = Ch_GetSeqFrame((void *)seq->handle);
                     break;
                 case 2:
-                    Ch_ResetMotion(seq->handle.chr);
-                    Ch_SetSysMotion(seq->handle.chr, 1, entry->cmd);
-                    frames = Ch_GetSeqFrame(seq->handle.chr);
+                    Ch_ResetMotion((void *)seq->handle);
+                    Ch_SetSysMotion((void *)seq->handle, 1, entry->cmd);
+                    frames = Ch_GetSeqFrame((void *)seq->handle);
                     break;
                 default:
                     frames = 1;

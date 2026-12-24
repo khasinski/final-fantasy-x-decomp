@@ -53,6 +53,6 @@ void blitz_ace_ball_shot_init(void)
     trail->on_tick = blitz_ace_ball_trail_track;
     copy_vec(w->shotRotation.f, ang);
 
-    w->ballFrames = 12;
+    w->pathFrames = 12;
     w->sparkDelay = 1;
 }

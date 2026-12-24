@@ -144,7 +144,7 @@ again:
             w->scale.v.y = 1.0f;
             w->scale.v.z = 1.0f;
             w->scale.v.w = 0.36f;
-            w->effectFrame.u120.p.parent = &g_root_mat;
+            w->effectFrame.parent = &g_root_mat;
             w->effectFrame.n0 = &g_root_pos;
             if (!(w->effect.flags & 4)) {
                 ego_part_free(&w->effect);

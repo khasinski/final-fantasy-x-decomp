@@ -3,6 +3,7 @@
 
 #include "ego.h"
 #include "particle_step.h"
+#include "particle_node_config.h"
 #include "ffx/script_slot.h"
 
 typedef struct {
@@ -43,5 +44,26 @@ struct EffectNode {
     void *parameter;                /* 0x104 */
     EffectNode *modulator;          /* 0x108 */
 };
+
+typedef struct {
+    EffectNode *obj;
+    int val;
+} EffectNodeParam;
+
+typedef struct {
+    EffectNode *node;
+    void *vec;
+    u16 frames;
+} EffectNodeScaleLerp;
+
+typedef struct {
+    EffectNode *node;
+    EffectNode *parent;
+    Transform *owner;
+    ParticleNodeConfig *cfg;
+    HeapMgr *mgr;
+    s32 idx;
+    EffectNode *modulator;
+} EffectNodeInit;
 
 #endif

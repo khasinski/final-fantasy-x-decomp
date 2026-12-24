@@ -31,11 +31,11 @@ void TOBtlMemoryCursorPos(void);
 void TOBtlCloseHelpWin(void);
 extern char g_MsRandCheckDebugFmt[];
 
-void TOMakePktShapeCursor(int kind, int x, int y);
+void TOMakePktShapeCursor(int mode, int x, int y);
 
-void TOMoveEntry(int i, int x, int y, int v);
-void TOMoveWindowEntry(int i, int x, int y, int v);
-void *TOAddPktWindowEntryBar(int a, void *list);
+void TOMoveEntry(int entry, int x, int y, int width);
+void TOMoveWindowEntry(int entry, int x, int y, int width);
+void *TOAddPktWindowEntryBar(int entry, void *list);
 typedef struct MenuCharacterName {
     u8 text[0x20];
 } MenuCharacterName;
@@ -53,9 +53,9 @@ extern BtlChangeWinSel g_TOBtlChangeWinSel;
 extern GsAdPacket *g_TkMn2DrawBase;
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
-void TOMkpEasyMesFontLCenter(void *a, int b, int c);
-void TOBtlDrawParamPlate(int a, int b, int c);
-u8 *TOBtlGetChrName(int a);
+void TOMkpEasyMesFontLCenter(void *text, int x, int y);
+void TOBtlDrawParamPlate(int chr, int x, int y);
+u8 *TOBtlGetChrName(int chr);
 int MsGetCommandTarget(int id, int v, int flag, int d);
 
 
@@ -66,14 +66,14 @@ void MenuSummon_DrawCommandRow(int x, int y, int index);
 extern s16 g_TkMenuSummonGrowRowsPos[];
 struct Task;
 void MenuWeapon_DrawRow(struct Task *t, int x, int y, int index, int mode);
-void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
-void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
+void MenuSummon_DrawGrowItemRow(struct Task *window, int x, int y, int index, int mode);
+void MenuSummon_DrawGrowRow(struct Task *window, int x, int y, int index, int mode);
 
-u8 *TOGetChangeMacroAddress(int a, u8 *b);
-int TOGetChangeMacroWordCount(int a, u8 *b);
+u8 *TOGetChangeMacroAddress(int id, u8 *code);
+int TOGetChangeMacroWordCount(int id, u8 *code);
 
-void TOSetMessageFunc(int i, int v);
-void TOGetControlPadStatus(int i);
+void TOSetMessageFunc(int id, int func);
+void TOGetControlPadStatus(int id);
 
 typedef struct BattleMessagePopup {
     s16 state;
@@ -96,9 +96,9 @@ extern R4Ptrs g_TOMessageWindowBufB[8];
 extern MenuSlot g_TOWindowBufA[8];
 extern MenuSlot g_TOWindowBufB[8];
 void TOGetPadStatus(void);
-void TOStoreExeMessageWindowArea(int a);
-void TOSetExeWindowArea(int a);
-void TOSetExeMessageArea(int a);
+void TOStoreExeMessageWindowArea(int area);
+void TOSetExeWindowArea(int area);
+void TOSetExeMessageArea(int area);
 
 void TOMkpBtlWindowFrame(int x, int y, int w, int h);
 extern s16 g_TOBtlSummonPrimW;
@@ -121,11 +121,11 @@ typedef struct BtlGilInputBox {
 extern BtlGilInputBox g_TOBtlGilInputBox;
 extern char g_TOBtlGilInputFmt[];
 
-int MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
+int MenuStatus_DrawPage(int x, int y, int chr, int mode, s32 *slideRatio, s32 *slideFrom, s32 *slideTo, s32 *playerPos, int openRatio);
 void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int openRatio);
 s16 TkMn2GetStatusBG(void);
 int TkMn2DrawStatusBG(int ratio, int mode);
-void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int a, int b, int c, int d);
+void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
 extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;
@@ -149,22 +149,22 @@ extern FlagRec g_TkMenuLimitWindowPlate;
 extern s16 g_TkMenuSelListScrollBarRect[];
 extern s16 g_TkMenuLimitFrameRect[];
 int MsGetSameTarget(int a, int b, int c, int d);
-struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
-struct TOMsgWindow *_TOGetMessageStructAdrs(s32 idx);
-struct MessageInput *_TOGetSelectStructAdrs(s32 idx);
+struct MenuSlot *TOGetWindowStructAdrs(s32 id);
+struct TOMsgWindow *_TOGetMessageStructAdrs(s32 id);
+struct MessageInput *_TOGetSelectStructAdrs(s32 id);
 
-void TOInitMessage(int i);
+void TOInitMessage(int id);
 
-void BtlEnd_AddAP(int id, int pos, int c);
+void BtlEnd_AddAP(int id, int amount, int index);
 extern char g_TkMn2GillSeqPosGilshape2[];
 void TkMn2DrawShapeXY(int x, int y, int shape);
 void TkMn2DrawValueSR(int x, int y, int value, int color);
 extern s16 g_TkMn2GillPlateValueOfs[2];
 extern s16 g_TkMn2GillPlateBaseOfs[2];
 
-void *TODrawFont3d80SmallGlyph(void *list, char *s, int x, int a, int b, int c, int d, int e, int f);
+void *TODrawFont3d80SmallGlyph(void *list, char *text, int x, int y, int clut, int r, int g, int b, int alpha);
 
-void *TOAddPktSheetCellPlateRGBA(void *list, int a, int x, int y, u32 c0, u32 c1);
+void *TOAddPktSheetCellPlateRGBA(void *list, int cell, int x, int y, u32 color0, u32 color1);
 
 extern char g_TOFmtDecimal2[];
 extern s16 g_TkMn2FaceSlideOfs[2];

@@ -1485,7 +1485,7 @@ void Sg_EventjumpInit(s32 n)
     Sg_EnableCalcChr(1);
     Sg_SetMapAlphaFast(1);
     Sg_SetMovieGomiAvoid(0);
-    EE_PROTO(int (*)(), Sg_PlayerSetDirFix)(0, 0);
+    EE_PROTO(int (*)(), Sg_PlayerSetDirFix)(0, 0); /* called without a prototype: the second 0 is an int, the callee reads a float */
     Ch_SysDrawSetSituation(0);
     EE_PROTO(int (*)(), Sg_SetSuimen)(1000000); /* DEBT(TYPE): called unprototyped in the original (the int goes in a0, the callee reads f12) */
     Sg_SetWaterLimit(1000000.0f);

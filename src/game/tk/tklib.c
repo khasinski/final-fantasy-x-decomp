@@ -1068,7 +1068,7 @@ void TkInit(void)
         g_HddMode = c[0xE];
     }
     TkInitStartMap();
-    EE_PROTO(s32 (*)(void), read_thread_init)();
+    read_thread_init();
     if (g_FFXPcFlag == 0) {
         printf_cut();
     }

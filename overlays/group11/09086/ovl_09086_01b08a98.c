@@ -3,36 +3,8 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-typedef struct EgdBlur2 {
-    EgoClass *klass;              /* 0x00 */
-    u32 unk04;                  /* 0x04 */
-    struct EgdBlur2 *next; /* 0x08 */
-    u32 unk0C;                  /* 0x0C */
-    struct EgdBlur2 *head; /* 0x10 */
-    u32 unk14;                  /* 0x14 */
-    u16 unk18;                  /* 0x18 */
-    u8 b1A;                     /* 0x1A */
-    u8 pad1B[5];
-    float v20[4];               /* 0x20 */
-    float v30[4];               /* 0x30 */
-    float v40[4];               /* 0x40 */
-    float v50[2];               /* 0x50..0x57 */
-    float f58;                  /* 0x58 */
-    float f5C;                  /* 0x5C */
-    float f60;                  /* 0x60 */
-    float f64;                  /* 0x64 */
-    float f68;                  /* 0x68 */
-    u32 flags;                  /* 0x6C */
-    u8 *p70;                    /* 0x70 */
-    u8 *p74;                    /* 0x74 */
-    u8 b78;                     /* 0x78 */
-} EgdBlur2;
-
-typedef struct Ovl09086BCtx {
-    EgdBlur2 *cur;
-    u8 b04;
-    u8 b05;
-} Ovl09086BCtx;
+#include "blur_node.h"
+#include "ovl_qword.h"
 
 typedef union {
     unsigned long ul;
@@ -59,36 +31,27 @@ extern u8 *g_ego_packet_ptr;
 extern float g_ego_world_screen_mtx[4][4];
 
 
-void EgdBlur2_visit(Ovl09086BCtx *arg0) {
+typedef struct {
+    BlurNode *cur;
+    u8 done;
+    u8 mark;
+} BlurVisit;
+
+void EgdBlur2_visit(BlurVisit *arg0) {
     float mat[4][4];            /* 0x00 */
     BlurParams3D p;             /* 0x40 */
     float proj[4];              /* 0x90 */
     s32 xyoff_i[4];             /* 0xA0 */
     s32 col[4];                 /* 0xB0 */
     s32 dbIdx;                  /* 0xC0 */
-    EgdBlur2 *s2;
+    BlurNode *s2;
 
-    s2 = arg0->cur;
-    if (s2->b1A == arg0->b05) {
-        arg0->b04 = 0;
-    } else {
-        EgdBlur2 *s0 = s2->head;
-        while (s0 != s2) {
-            arg0->cur = s0;
-            s0 = s0->next;
-            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
-        }
-        arg0->cur = s2;
-        s2->b1A = arg0->b05;
-        arg0->b04 = 1;
-    }
-
-    if (!(arg0->b04 & 1)) {
+    EgoVisitShortChildren((EgoShortVisit *)arg0);
+    if (!(arg0->done & 1)) {
         return;
     }
-
     s2 = arg0->cur;
-    if ((s2->flags & 1) && s2->v20[3] > 0.0f) {
+    if ((s2->fade.flags & 1) && s2->fade.currentColor[3] > 0.0f) {
         u8 *dbuf;
         u8 *base;
         GsDword *t2;
@@ -103,14 +66,14 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
         float *pproj;
         s32 *pxy;
 
-        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, (float (*)[4])(s2->p74 + 0xA0));
-        v20 = s2->v20;
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, s2->transform->matrix);
+        v20 = s2->fade.currentColor;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
         inv1024 = 1.0f / 1024.0f;
-        p.frame = *(unsigned long *)(dbuf + ((dbIdx + arg0->cur->b78) & 1) * 40 + 16);
+        p.frame = *(unsigned long *)(dbuf + ((dbIdx + arg0->cur->bufferOffset) & 1) * 40 + 16);
         base = g_ego_packet_ptr;
-        pos3d = (float *)(s2->p70 + 0x20);
+        pos3d = &s2->position->v.x;
         p.pos3d = pos3d;
         p.pkt = base + 0x10;
         p.mat = mat;
@@ -120,7 +83,7 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
         ox = (s32)((xyoff & 0xFFFF) - 8);
         oy = (s32)(((xyoff >> 32) & 0xFFFF) - 8);
         p.alpha = 0x44;
-        p.zoom = s2->f60;
+        p.zoom = s2->fade.currentScalar;
         p.b41 = 1;
         xyoff_i[0] = ox;
         xyoff_i[1] = oy;
@@ -129,7 +92,7 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
         pxy = xyoff_i;
         OVL_SCREEN_OFFSET_SPLIT(pproj, mat, pos3d, pxy);
 
-        col[0] = (s32)s2->v20[0];
+        col[0] = (s32)s2->fade.currentColor[0];
         col[1] = (s32)v20[1];
         col[2] = (s32)v20[2];
         col[3] = (s32)v20[3];
@@ -165,8 +128,7 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
         t1[3].f[0] = 1.0f;
 
         {
-            typedef union { u_long128 q; s32 w[4]; } QWord;
-            ((QWord *)&t1[4])->q = ((QWord *)col)->q;
+            ((Qword *)&t1[4])->q = ((Qword *)col)->q;
         }
         t1[6].w[0] = xyoff_i[0];
         t1[6].w[1] = xyoff_i[1];
@@ -197,36 +159,36 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
         g_ego_packet_ptr = p.pkt;
     }
 
-    if (s2->flags & 2) {
-        float *v30 = s2->v30;
+    if (s2->fade.flags & 2) {
+        float *v30 = s2->fade.targetColor;
         float *v50;
         float f60;
         float f64;
-        v50 = s2->v50;
-        OVL_APPROACH(s2->v20, v30, v50);
-        f60 = s2->f60;
-        f64 = s2->f64;
-        s2->f60 = f60 + (f64 - f60) * s2->f58;
+        v50 = &s2->fade.colorRate;
+        OVL_APPROACH(s2->fade.currentColor, v30, v50);
+        f60 = s2->fade.currentScalar;
+        f64 = s2->fade.targetScalar;
+        s2->fade.currentScalar = f60 + (f64 - f60) * s2->fade.scalarRate;
     } else {
-        float t = s2->v50[1];
+        float t = s2->fade.colorPhase;
         if (t >= 1.0f) {
         set_v30:
-            VU0_COPY_VEC_VF31(s2->v20, s2->v30);
+            VU0_COPY_VEC_VF31(s2->fade.currentColor, s2->fade.targetColor);
         } else {
-            float *v40 = s2->v40;
+            float *v40 = s2->fade.colorDelta;
             float *v50;
-            v50 = s2->v50;
-            OVL_STEP(s2->v20, v40, v50);
+            v50 = &s2->fade.colorRate;
+            OVL_STEP(s2->fade.currentColor, v40, v50);
             if (t >= 1.0f) {
                 goto set_v30; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
-        if (s2->f5C >= 1.0f) {
+        if (s2->fade.scalarPhase >= 1.0f) {
         set_f64:
-            s2->f60 = s2->f64;
+            s2->fade.currentScalar = s2->fade.targetScalar;
         } else {
-            s2->f5C += s2->f58;
-            s2->f60 += s2->f68 * s2->f58;
+            s2->fade.scalarPhase += s2->fade.scalarRate;
+            s2->fade.currentScalar += s2->fade.scalarDelta * s2->fade.scalarRate;
             if (t >= 1.0f) {
                 goto set_f64; /* DEBT(GOTO): preserve ee-gcc CFG */
             }

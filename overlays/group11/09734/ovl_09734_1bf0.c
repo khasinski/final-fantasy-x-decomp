@@ -1,7 +1,4 @@
-#include "externs.h"
-extern unsigned char g_particle_heap_mgr[];
-int particle_free_pobject_done(void *pobj) {
-    g_PppCurrentHeapMgr = g_particle_heap_mgr;
-    _pppAllFreePObject(pobj);
-    return 1;
+#include "looping_particle.h"
+int particle_free_pobject_done(Slot80 *slot) {
+    return FreePart(slot);
 }

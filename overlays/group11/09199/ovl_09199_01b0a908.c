@@ -3,20 +3,10 @@
 #include "ego_init.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    EgoTask task;
-    u32 state;
-    TargetGroup *targets;
-    u8 pad20[0x0C];
-    int stateFrames;
-    int frames;
-    int pending;                /* one bit per target still falling */
-    EgoSe sounds[8];
-} IxionHits;
+#include "scene.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoVec g_root_pos;
-extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern EgoVec g_target_part_vecs[2][8]; /* positions and scales */
@@ -27,38 +17,38 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern float MsGetChrWidth(int);
-extern void EgoTgts_start_fall(void *);
+extern void EgoTgts_start_fall(IxionFall *);
 
-static inline void ego_tgts_start_fall(TargetGroup *group, int mode, float rate)
+static inline void ego_tgts_start_fall(TargetGroup *group, float velocity, float gravity)
 {
-    struct { TargetGroup *group; int mode; float rate; } m;
-    m.group = group;
-    m.mode = mode;
-    m.rate = rate;
-    EgoTgts_start_fall(&m);
+    IxionFall fall;
+    fall.group = group;
+    fall.velocity = velocity;
+    fall.gravity = gravity;
+    EgoTgts_start_fall(&fall);
 }
 
 void ixion_thors_hammer_hits_task(EgoTaskCall *call)
 {
     IxionHits *w = call->context;
-    TargetGroup *targets = w->targets;
+    TargetGroup *targets = w->actor.subject;
     EgoVec *center = &targets->center;
     EgoIVec *rotation = &targets->rotation;
     EgoIVec *casterRot = &g_scene_rots[0];
     int i;
 
-    switch (w->state) {
+    switch (w->actor.state) {
     case 0:
     case 1:
         break;
     case 30:
         targets->flags |= 2;
-        w->frames = 0;
-        w->state++;
+        w->actor.frames = 0;
+        w->actor.state++;
         /* fallthrough */
     case 31:
-        if (w->frames >= 20) {
-            w->state++;
+        if (w->actor.frames >= 20) {
+            w->actor.state++;
         }
         break;
     case 32:
@@ -66,21 +56,21 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
 
     case 10:
         targets->flags |= 2;
-        w->frames = 0;
-        w->state++;
+        w->actor.frames = 0;
+        w->actor.state++;
         /* fallthrough */
     case 11:
         center->v.y -= 0.5f;
-        if (w->frames >= 40) {
-            w->state++;
+        if (w->actor.frames >= 40) {
+            w->actor.state++;
         }
         break;
     case 12:
         rotation->v.x -= 0x200;
         rotation->v.y -= 0x200;
         center->v.y -= 1.0f;
-        if (w->frames >= 130) {
-            w->state++;
+        if (w->actor.frames >= 130) {
+            w->actor.state++;
         }
         break;
     case 13:
@@ -89,9 +79,9 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
         break;
 
     case 20:
-        ego_tgts_start_fall(targets, 0, 0.5f);
+        ego_tgts_start_fall(targets, 0.0f, 0.5f);
         w->pending = 7;
-        w->state++;
+        w->actor.state++;
         /* fallthrough */
     case 21:
         for (i = 0; i < targets->count; i++) {
@@ -112,7 +102,7 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
                 scale->v.y = 1.0f;
                 scale->v.z = 1.0f;
                 scale->v.w = MsGetChrWidth(target->character.id) * (1.0f / 60.0f);
-                ego_std_mat_init(mat, &g_scene_root, &g_root_mat, position, casterRot, scale);
+                ego_std_mat_init(mat, &g_scene_root, &g_root_mat.transform, position, casterRot, scale);
                 ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 1);
                 ego_se_init(&w->sounds[i], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 4);
                 ego_se_start(&w->sounds[i], 0);
@@ -121,7 +111,7 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
             }
         }
         if (w->pending == 0) {
-            w->state++;
+            w->actor.state++;
         }
         break;
     case 22:
@@ -132,6 +122,6 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
         break;
     }
 
-    w->frames++;
-    w->stateFrames++;
+    w->actor.frames++;
+    w->actor.stateFrames++;
 }

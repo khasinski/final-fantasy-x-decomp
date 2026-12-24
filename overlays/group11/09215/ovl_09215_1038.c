@@ -1,24 +1,16 @@
 /* 09215 particle burst callback (560 B). */
 
+#include "particle_projectile.h"
 #include "shape_particle.h"
-
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0xD0];
-    u8 pos[0x10];
-    u8 padE0[0x290];
-    float sx;
-    float sy;
-    float sz;
-} Ovl09215Obj;
 
-extern u8 g_ovl_mgr[];
+extern P8PppMgr g_ovl_mgr;
 
-extern void **particle_mgr_get_shape_anim(void *, int);
+extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(void *, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
 
-void burst_breath_emit_sparks_cb(Ovl09215Obj *obj)
+void burst_breath_emit_sparks_cb(ParticleProjectile *obj)
 {
     int i;
 
@@ -27,8 +19,8 @@ void burst_breath_emit_sparks_cb(Ovl09215Obj *obj)
         if (part == 0) {
             return;
         }
-        shape_player_init(part, *particle_mgr_get_shape_anim(g_ovl_mgr, 0));
-        sceVu0CopyVector(&part->position[0], obj->pos);
+        shape_player_init(part, *particle_mgr_get_shape_anim(&g_ovl_mgr, 0));
+        sceVu0CopyVector(&part->position[0], obj->object.trans.f);
         part->velocity[0] = (frnd() - 1.5f) * 0.6f;
         part->velocity[1] = (frnd() - 1.5f) * 0.6f;
         part->velocity[2] = (frnd() - 1.5f) * 0.6f;
@@ -44,11 +36,11 @@ void burst_breath_emit_sparks_cb(Ovl09215Obj *obj)
         if (part == 0) {
             return;
         }
-        shape_player_init(part, *particle_mgr_get_shape_anim(g_ovl_mgr, 1));
-        sceVu0CopyVector(&part->position[0], obj->pos);
-        part->position[0] += obj->sx * (frnd() - 1.5f);
-        part->position[1] += obj->sy * (frnd() - 1.5f);
-        part->position[2] += obj->sz * (frnd() - 1.5f);
+        shape_player_init(part, *particle_mgr_get_shape_anim(&g_ovl_mgr, 1));
+        sceVu0CopyVector(&part->position[0], obj->object.trans.f);
+        part->position[0] += obj->velocity[0] * (frnd() - 1.5f);
+        part->position[1] += obj->velocity[1] * (frnd() - 1.5f);
+        part->position[2] += obj->velocity[2] * (frnd() - 1.5f);
         part->velocity[0] = (frnd() - 1.5f) * 0.6f;
         part->velocity[1] = (frnd() - 1.5f) * 0.6f;
         part->velocity[2] = (frnd() - 1.5f) * 0.6f;

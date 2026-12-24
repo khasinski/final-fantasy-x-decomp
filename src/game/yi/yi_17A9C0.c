@@ -38,7 +38,7 @@ void yiObjInit(YiDObj *o)
     *o->m10 = m;
 }
 
-void yiPacketNodeInit(YiPacketNode *o) {
+int yiPacketNodeInit(YiPacketNode *o) {
     o->h30 = 0;
     o->h32 = 0;
     o->h36 = 0;
@@ -48,6 +48,7 @@ void yiPacketNodeInit(YiPacketNode *o) {
     o->prevDrawn = 0;
     o->next = 0;
     o->prev = 0;
+    NO_RESULT;
 }
 
 typedef struct {
@@ -497,7 +498,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             }
             ctx->nodeCount = idx + 1;
             node = &ctx->nodes[idx];
-            EE_PROTO(int (*)(YiPacketNode *), yiPacketNodeInit)(node);
+            yiPacketNodeInit(node);
             curEnt->nodeCount++;
             yiPacketNodeLoad(node, (YiPacketNodeChunk *)data);
             data += 0x40;
@@ -1181,12 +1182,14 @@ void yiStoreVramToTextureData(YiRenderWork *ctx) {
     yiExecStoreImage(&sp, ctx->textureData);
 }
 
-void yiArc_ClearFileHeader(void *p) {
+int yiArc_ClearFileHeader(void *p) {
     memset(p, 0, 0x40);
+    NO_RESULT;
 }
 
-void yiArc_ClearChunkHeader(void *arg0) {
+int yiArc_ClearChunkHeader(void *arg0) {
     memset(arg0, 0, 0x40);
+    NO_RESULT;
 }
 
 
@@ -1211,7 +1214,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     int k;
 
     fd = sceOpen(filename, 0x602);
-    EE_PROTO(int (*)(void *), yiArc_ClearFileHeader)(hdr);
+    yiArc_ClearFileHeader(hdr);
     hdr[0] = 0x214365;
     hdr[1] = 0x110;
     hdr[2] = 0;
@@ -1291,7 +1294,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             break;
         }
 
-        EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+        yiArc_ClearChunkHeader(chunk);
         chunk[0] = 2;
         chunk[1] = size + 0x40;
         yiTexHeaderSave(&header, &ctx->res[i]);
@@ -1337,7 +1340,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     }
     }
     FlushCache(0);
-    EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+    yiArc_ClearChunkHeader(chunk);
     chunk[0] = 3;
     chunk[1] = size;
     {
@@ -1409,7 +1412,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
     for (i = 0; i < ctx->w687B8; i++) {
         YiPacketNode *p;
 
-        EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+        yiArc_ClearChunkHeader(chunk);
         chunk[0] = 0;
         chunk[1] = 0x40;
         sceWrite(fd, chunk, 0x40);
@@ -1432,7 +1435,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
     }
 
     yiFogSave(&buf100, ctx);
-    EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+    yiArc_ClearChunkHeader(chunk);
     chunk[0] = 4;
     chunk[1] = 0x40;
     sceWrite(fd, chunk, 0x40);
@@ -1442,7 +1445,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
 
     if (ctx->w68260 > 0) {
         yiSaveMatrixChunk(ctx, &vectors);
-        EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+        yiArc_ClearChunkHeader(chunk);
         chunk[0] = 7;
         chunk[1] = 0x140;
         sceWrite(fd, chunk, 0x40);
@@ -1456,7 +1459,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
         u32 *sub = &chunk[8];
         do {
             if (ctx->anim.headers[i] != 0) {
-                EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+                yiArc_ClearChunkHeader(chunk);
                 chunk[0] = 5;
                 chunk[1] = ctx->anim.keyCounts[i] << 7;
                 chunk[8] = 1;
@@ -1468,7 +1471,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
                 hdr.w0C++;
             }
             if (ctx->anim.keys[i] != 0) {
-                EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+                yiArc_ClearChunkHeader(chunk);
                 chunk[0] = 8;
                 if (ctx->anim.keyCounts[i] & 1) {
                     chunk[1] = (ctx->anim.keyCounts[i] + 1) << 5;
@@ -1494,7 +1497,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
         for (j = 0; j < ctx->grp[i].frameCount; j++) {
             int k;
 
-            EE_PROTO(int (*)(void *), yiArc_ClearChunkHeader)(chunk);
+            yiArc_ClearChunkHeader(chunk);
             sub6.w00 = i;
             chunk[0] = 6;
             chunk[1] = (ctx->grp[i].frames[j].qwc << 4) + 0x40;

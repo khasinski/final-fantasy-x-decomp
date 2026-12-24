@@ -1,35 +1,32 @@
-#include "common.h"
+#include "anima_scene.h"
 
-typedef struct Work79D0 {
-    u8 pad00[0x18];
-    float f18;          /* 0x18 */
-    float f1C;          /* 0x1C */
-} Work79D0;
-
-extern u8 g_precam_task_tag[];
+extern EgoTaskTag g_precam_task_tag;
 extern int g_camera_state;
 
-void anima_summon_camera_task(void *);
+void anima_summon_camera_task(EgoTaskCall *);
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
 
-void anima_summon_camera_start(Work79D0 *w)
+void anima_summon_camera_start(AnimaCameraTask *camera)
 {
-    void *m[3];
+    union {
+        EgoTaskInit init;
+        EgoTaskArg queue;
+    } m;
 
-    m[0] = w;
-    m[1] = (void *)anima_summon_camera_task;
-    m[2] = w;
-    EgoTask_init(m);
+    m.init.obj = &camera->task;
+    m.init.func = anima_summon_camera_task;
+    m.init.context = camera;
+    EgoTask_init(&m.init);
 
-    m[0] = g_precam_task_tag;
-    m[1] = w;
-    EgoTaskTag_push_back(m);
+    m.queue.task = &g_precam_task_tag;
+    m.queue.link = &camera->task.link;
+    EgoTaskTag_push_back(&m.queue);
 
     {
-        float z = 0.0f;
-        w->f1C = z;
-        w->f18 = z;
+        float zero = 0.0f;
+        camera->stateTime = zero;
+        camera->time = zero;
     }
     g_camera_state = 0;
 }

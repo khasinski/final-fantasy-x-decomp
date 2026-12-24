@@ -1,32 +1,18 @@
-#include "common.h"
+#include "animated_particle.h"
 #include "externs.h"
-
-typedef struct {
-    int active;
-    u8 pad04[0x30];
-    int remaining;
-    u8 pad38[0x4C];
-    float alpha;
-    u8 pad88[0x38];
-} Particle_09395;
-
-typedef struct {
-    int count;
-    Particle_09395 *items;
-} Pool;
 
 extern int g_target_count, g_target_death_flags[3], g_tt_scene;
 extern float g_soul_positions[3][4], g_wisp_alpha_curve[17];
-extern Pool g_wisp_pool;
+extern AnimatedParticlePool g_wisp_pool;
 extern int g_anim_particle_packet_ptr;
-extern void mega_death_wisp_spawn(Pool *, void *, float *);
-extern void anim_particle_pool_update(Pool *);
-extern int anim_particle_pool_draw(Pool *, void *, int, float);
+extern void mega_death_wisp_spawn(AnimatedParticlePool *, void *, float *);
+extern void anim_particle_pool_update(AnimatedParticlePool *);
+extern int anim_particle_pool_draw(AnimatedParticlePool *, void *, int, float);
 
-int mega_death_wisp_pool_update(Pool *pool)
+int mega_death_wisp_pool_update(AnimatedParticlePool *pool)
 {
     int i;
-    Particle_09395 *particle;
+    AnimatedParticle *particle;
     {
         int *enabled;
         float (*position)[4];
@@ -53,7 +39,7 @@ int mega_death_wisp_pool_update(Pool *pool)
     particle = pool->items;
     for (i = 0; i < pool->count; i++, particle++) {
         if (particle->active) {
-            particle->alpha = g_wisp_alpha_curve[16 - particle->remaining];
+            particle->anim.alpha = g_wisp_alpha_curve[16 - particle->remaining];
         }
     }
     anim_particle_pool_update(&g_wisp_pool);

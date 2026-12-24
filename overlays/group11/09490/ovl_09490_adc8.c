@@ -2,21 +2,12 @@
 #include "trail_scene.h"
 #include "shape_player_gated.h"
 #include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
-
-static inline void wrap_angle(float *a, float d) {
-    float v = *a + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *a = v;
-}
 
 void animated_particle_pool_update_gated(P8Task *task) {
     float m0[4][4];

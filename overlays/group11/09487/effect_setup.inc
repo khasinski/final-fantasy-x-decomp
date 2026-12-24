@@ -1,5 +1,6 @@
 #include "common.h"
 #include "particle_runtime.h"
+#include "ffx/oef2.h"
 
 extern u8 arena_base[], effect_set_data[];
 extern u8 *arena_start;
@@ -37,7 +38,7 @@ static __inline__ void get_targets(void **out, int id, int *count)
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = op_oef2_a_get(res, 6, idx);
+    *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
 }
 
 static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena, void **set, int *id_slot, u8 **end, u8 **last)
@@ -59,7 +60,7 @@ int EFFECT_SETUP(int id)
     op_oef2_sound_cue_multi(effect_set, 0, 1000, 0x2000);
     load_se(&sound_resource_0, effect_set, 0);
     load_se(&sound_resource_1, effect_set, 1);
-    particle_data = op_oef2_a_get(effect_set, 8, 0);
+    particle_data = op_oef2_a_get(effect_set, OEF2_TABLE_PARTICLES, 0);
     _pppInitData(particle_data, particle_data_header);
     pppInitEnv(&particle_environment, particle_data, arena_start, 0x80000);
     BindParticleResources(&particle_environment, particle_data);

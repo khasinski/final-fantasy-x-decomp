@@ -1,4 +1,7 @@
 /* tu_323 0x2ae320-0x2ae5f0: low; ~opp (config/tu_map.tsv) */
+/* Three commands of the small scripts that opp_2AC750.c runs for each shape of a list. They set the position,
+ * velocity or acceleration of the shape, add to it, or add a random amount to it. The other commands of these scripts
+ * are in opp_2AC750.c and opp_2AE5F0.c. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/platform_cd.h"

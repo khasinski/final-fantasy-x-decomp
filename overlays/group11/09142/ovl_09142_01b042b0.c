@@ -1,14 +1,9 @@
 /* Debug spline point editor for 09142 (0x01B042B0..0x01B04480) and 09395 (0x01B055B8..0x01B05788). */
-#include "common.h"
+#include "p6_node.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-typedef unsigned int u_long128 __attribute__((mode(TI)));
-
-typedef struct Vec4_09142_01b042b0 {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec4_09142_01b042b0;
 
 extern s32 g_debug_spline_point_index;
 extern u_long128 g_debug_cursor_pos;
@@ -19,10 +14,10 @@ extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
 extern void effect_debug_draw_axis_cross(void);
 extern void effect_debug_print_vec4_array(void *, int);
 
-void effect_debug_spline_editor(float *a0, Vec4_09142_01b042b0 *pts, int count)
+void effect_debug_spline_editor(float *a0, EgoFloat4 *pts, int count)
 {
     float mtx[16];
-    Vec4_09142_01b042b0 *p;
+    EgoFloat4 *p;
 
     p = &pts[g_debug_spline_point_index];
     g_debug_cursor_pos = *(u_long128 *)p;
@@ -53,5 +48,5 @@ reload:
     }
     effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
-    op_spline_draw_path3((u8 *)pts, a0, count, mtx, g_debug_spline_packet_buf);
+    op_spline_draw_path3(&pts[0].x, a0, count, mtx, g_debug_spline_packet_buf);
 }

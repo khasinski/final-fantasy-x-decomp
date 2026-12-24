@@ -313,7 +313,7 @@ void Cache_Entry_NotYet(int a, int b, int c)
             return;
         }
     }
-    EE_PROTO(s32 (*)(s32), Sg_MemDump)(0);
+    Sg_MemDump(0);
     yiAssert(0, g_CacheAssertModuleName, g_CacheNotFoundFmt, c, ch_create_name(b), b >> 16, a == 1 ? g_CacheKindNameChr : (a == 2 ? g_CacheKindNameMot : g_CacheAssertEmptyTypeName));
 }
 
