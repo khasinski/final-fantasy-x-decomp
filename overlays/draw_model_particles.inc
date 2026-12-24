@@ -8,14 +8,14 @@
         sceVu0ApplyMatrix(rotatedCenter, &mtx[0][0], particle->offset);
         sceVu0ApplyMatrix(mtx[3], scene->emitter.matrix[0], particle->offset);
 
-        OVL_SUB_XYZ_SPLIT(mtx[3], mtx[3], rotatedCenter);
+        OVL_SUB_XYZ_SRC_FIRST(mtx[3], mtx[3], rotatedCenter);
 
         sceVu0ScaleVectorXYZ(mtx[3], mtx[3], 0.045f);
 
-        OVL_ADD_XYZ_SPLIT(mtx[3], mtx[3], scene->emitter.position);
+        VU0_ADD_XYZ_SRC_FIRST(mtx[3], mtx[3], scene->emitter.position);
 
         displacement = particle->position;
-        OVL_ADD_XYZ_SPLIT(mtx[3], mtx[3], displacement);
+        VU0_ADD_XYZ_SRC_FIRST(mtx[3], mtx[3], displacement);
 
         MESH_SCALE(&mtx[0][0], 0.045f);
         MESH_DRAW(entry->model, &mtx[0][0]);

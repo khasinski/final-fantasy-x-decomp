@@ -13,8 +13,6 @@
  * dst.w is the w of the first source where only xyz is computed, unless it says "w kept". s is a float or its raw bits.
  *   OVL_SUB_XYZ(dst, a, b)                 dst.xyz = a.xyz - b.xyz
  *   OVL_SUB_XYZ_SRC_FIRST(dst, a, b)       the same
- *   OVL_SUB_XYZ_FROM(v, a)                 v.xyz = a.xyz - v.xyz
- *   OVL_ADD_XYZ_DST_SECOND(dst, a, b)      dst.xyz = a.xyz + b.xyz
  *   OVL_ADD_XYZ_NR(dst, a, b)              the same in $vf31, .set noreorder
  *   OVL_SUB_XYZW(dst, a, b)                dst = a - b
  *   OVL_SUB_XYZW_DST_SECOND(dst, a, b)     the same in $vf31
@@ -35,7 +33,6 @@
  *   OVL_SCALE_XYZ_VF9(v, f, bits)          v.xyz *= f in $vf9/$vf10; bits as above
  *   OVL_SCALE_ROW(v, s)                    v.xyz *= s in $vf9/$vf10
  *   OVL_DIV_XYZ(dst, src, s)               dst.xyz = src.xyz / s
- *   OVL_DIV_XYZ_INPLACE(v, s)              v.xyz /= s
  *   OVL_DIV_XYZ_F(dst, src, f, bits)       dst.xyz = src.xyz / f; bits as above
  *   OVL_VEC3_SUB(dst, a, b)                dst.xyz = a.xyz - b.xyz, w kept */
 #if VU0_ASM
@@ -47,14 +44,6 @@
     __asm__ volatile( \
         "lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" \
         : : "r"(a), "r"(b), "r"(dst) : "memory")
-#define OVL_SUB_XYZ_FROM(v, a) \
-    __asm__ volatile( \
-        "lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%1)" \
-        : : "r"(a), "r"(v) : "memory")
-#define OVL_ADD_XYZ_DST_SECOND(dst, a, b) \
-    __asm__ volatile( \
-        "lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%1)" \
-        : : "r"(a), "r"(dst), "r"(b) : "memory")
 #define OVL_ADD_XYZ_NR(dst, a, b) \
     __asm__ volatile( \
         ".set noreorder\n\tlqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\t" \
@@ -144,11 +133,6 @@
         "lqc2 $vf1, 0(%1)\n\tqmtc2 %2, $vf2\n\tvdiv Q,$vf0w,$vf2x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q\n\t" \
         "sqc2 $vf1, 0(%0)" \
         : : "r"(dst), "r"(src), "r"(s) : "memory")
-#define OVL_DIV_XYZ_INPLACE(v, s) \
-    __asm__ volatile( \
-        "lqc2 $vf1, 0(%0)\n\tqmtc2 %1, $vf2\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\t" \
-        "sqc2 $vf1, 0(%0)" \
-        : : "r"(v), "r"(s) : "memory")
 #define OVL_DIV_XYZ_F(dst, src, f, bits) \
     __asm__ volatile( \
         "mfc1 %0, %1\n\tlqc2 $vf1, 0(%2)\n\tqmtc2.ni %0, $vf2\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\t" \
@@ -161,8 +145,6 @@
 #else
 #define OVL_SUB_XYZ(dst, a, b) vu0m_sub(dst, a, b, 3)
 #define OVL_SUB_XYZ_SRC_FIRST(dst, a, b) vu0m_sub(dst, a, b, 3)
-#define OVL_SUB_XYZ_FROM(v, a) vu0m_sub(v, a, v, 3)
-#define OVL_ADD_XYZ_DST_SECOND(dst, a, b) vu0m_add(dst, a, b, 3)
 #define OVL_ADD_XYZ_NR(dst, a, b) vu0m_add(dst, a, b, 3)
 #define OVL_SUB_XYZW(dst, a, b) vu0m_sub(dst, a, b, 4)
 #define OVL_SUB_XYZW_DST_SECOND(dst, a, b) vu0m_sub(dst, a, b, 4)
@@ -183,16 +165,17 @@
 #define OVL_SCALE_XYZ_VF9(v, f, bits) (vu0m_scale(v, v, f, 3), VU0M_SET_RAW(bits, f))
 #define OVL_SCALE_ROW(v, s) vu0m_scale(v, v, VU0M_RAW(s), 3)
 #define OVL_DIV_XYZ(dst, src, s) vu0m_scale(dst, src, vu0m_div(1.0f, VU0M_RAW(s)), 3)
-#define OVL_DIV_XYZ_INPLACE(v, s) vu0m_scale(v, v, vu0m_div(1.0f, VU0M_RAW(s)), 3)
 #define OVL_DIV_XYZ_F(dst, src, f, bits) (vu0m_scale(dst, src, vu0m_div(1.0f, f), 3), VU0M_SET_RAW(bits, f))
 #define OVL_VEC3_SUB(dst, a, b) vu0m_store3(dst, vu0m_subv(vu0m_load(a), vu0m_load(b), 3))
 #endif
 
+/* Old names, still used in the overlays 09116, 09206 and 09392 */
+#define OVL_ADD_XYZ_SPLIT(dst, a, b) VU0_ADD_XYZ_SRC_FIRST(dst, a, b)
+#define OVL_DIV_XYZ_INPLACE(v, s) OVL_DIV_XYZ(v, v, s)
+
 /* ---- vectors in single statements ----
- * As above, for places where the instructions of one operation are separate statements. OVL_ADD_XYZ_SPLIT names a, b and dst in turn;
- * _IN2 and _IN3 name more pointers in the first statement, which makes the PS2 compiler prepare them earlier.
- *   OVL_ADD_XYZ_SPLIT(dst, a, b)            dst.xyz = a.xyz + b.xyz
- *   OVL_SUB_XYZ_SPLIT(dst, a, b)            dst.xyz = a.xyz - b.xyz
+ * As above, for places where the instructions of one operation are separate statements. _IN2 and _IN3 name more pointers in the
+ * first statement, which makes the PS2 compiler prepare them earlier.
  *   OVL_ADD_XYZ_SPLIT_IN2(dst, a, b)        dst.xyz = a.xyz + b.xyz
  *   OVL_ADD_XYZ_SPLIT_PAIR(dst, a, b)       the same, both loads in one statement
  *   OVL_ADD_XYZ_SPLIT_LOAD(dst, a, b)       the same, only the first load on its own
@@ -209,16 +192,6 @@
  *   OVL_SCALE_FTOI0_PTR(dst, ptr, base, offset)
  *                                          ptr = the pointer at `offset` in *base, dst = (int)(*ptr * factor) */
 #if VU0_ASM
-#define OVL_ADD_XYZ_SPLIT(dst, a, b) \
-    __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(b) : "memory"); \
-    __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2"); \
-    __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(dst) : "memory")
-#define OVL_SUB_XYZ_SPLIT(dst, a, b) \
-    __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(b) : "memory"); \
-    __asm__ volatile("vsub.xyz $vf1, $vf1, $vf2"); \
-    __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(dst) : "memory")
 #define OVL_ADD_XYZ_SPLIT_IN2(dst, a, b) \
     __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(a), "r"(b) : "memory"); \
     __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(b) : "memory"); \
@@ -288,8 +261,6 @@
                      "vftoi0.xyzw $vf30, $vf30\n\tsqc2 $vf30, 0(%2)" \
                      : "=&r"(ptr) : "r"(base), "r"(dst), "i"(offset) : "memory")
 #else
-#define OVL_ADD_XYZ_SPLIT(dst, a, b) vu0m_add(dst, a, b, 3)
-#define OVL_SUB_XYZ_SPLIT(dst, a, b) vu0m_sub(dst, a, b, 3)
 #define OVL_ADD_XYZ_SPLIT_IN2(dst, a, b) vu0m_add(dst, a, b, 3)
 #define OVL_ADD_XYZ_SPLIT_PAIR(dst, a, b) vu0m_add(dst, a, b, 3)
 #define OVL_ADD_XYZ_SPLIT_LOAD(dst, a, b) vu0m_add(dst, a, b, 3)
@@ -712,7 +683,6 @@ static inline void ovl_center_triangle(void *rec, const void *a, const void *b, 
  *   OVL_STORE_UNIT_W_ONE_SPLIT(u, one, u2)        the same
  *   OVL_FILL_FTOI0(dst, bits)                     all lanes of dst = (int)the float with these bits
  *   OVL_ONE_FTOI0(one, src, out)                  one = (1, 1, 1, 1), out = (int)src
- *   OVL_ONE_FTOI0_OUT_SECOND(one, src, out)       the same
  *   OVL_LIGHT_INIT(src, dst, zero, zero2, one, one2, one3, one4)
  *                                                 dst = (float)src (integers), zero... = 0, one... = 1 in all lanes
  *   OVL_LIGHT_INIT_ONE_FIRST(src, dst, zero, zero2, one, one2, one3, one4)
@@ -831,14 +801,9 @@ static inline void ovl_center_triangle(void *rec, const void *a, const void *b, 
         : : "r"(dst), "r"(bits) : "memory")
 #define OVL_ONE_FTOI0(one, src, out) \
     __asm__ volatile( \
-        "vaddw.xyz $vf31, $vf0, $vf0w\n\tvmove.w $vf31, $vf0\n\tsqc2 $vf31, 0(%0)\n\tlqc2 $vf31, 0(%1)\n\t" \
-        "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%2)" \
-        : : "r"(one), "r"(src), "r"(out) : "memory")
-#define OVL_ONE_FTOI0_OUT_SECOND(one, src, out) \
-    __asm__ volatile( \
-        "vaddw.xyz $vf31, $vf0, $vf0\n\tvmove.w $vf31, $vf0\n\tsqc2 $vf31, 0(%0)\n\tlqc2 $vf31, 0(%2)\n\t" \
-        "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%1)\n\t" \
-        : : "r"(one), "r"(out), "r"(src) : "memory")
+        "vaddw.xyz $vf31, $vf0, $vf0w\n\tvmove.w $vf31, $vf0\n\tsqc2 $vf31, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t" \
+        "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)" \
+        : : "r"(out), "r"(one), "r"(src) : "memory")
 #define OVL_LIGHT_INIT(src, dst, zero, zero2, one, one2, one3, one4) \
     __asm__ volatile( \
         "lqc2 $vf31, 0(%0)\n\tvitof0.xyzw $vf30, $vf31\n\tsqc2 $vf30, 0(%1)\n\tvsub.xyzw $vf31, $vf0, $vf0\n\t" \
@@ -999,7 +964,6 @@ static inline void ovl_camera_reset(void *v)
 #define OVL_STORE_UNIT_W_ONE_SPLIT(u, one, u2) (vu0m_unit_w(u), vu0m_unit_w(u2), vu0m_fill(one, 1.0f))
 #define OVL_FILL_FTOI0(dst, bits) ovl_fill_ftoi0(dst, VU0M_RAW(bits))
 #define OVL_ONE_FTOI0(one, src, out) (vu0m_fill(one, 1.0f), vu0m_store_ftoi(out, src, 0))
-#define OVL_ONE_FTOI0_OUT_SECOND(one, src, out) (vu0m_fill(one, 1.0f), vu0m_store_ftoi(out, src, 0))
 #define OVL_LIGHT_INIT(src, dst, zero, zero2, one, one2, one3, one4) ovl_light_init(src, dst, zero, zero2, one, one2, one3, one4)
 #define OVL_LIGHT_INIT_ONE_FIRST(src, dst, zero, zero2, one, one2, one3, one4) ovl_light_init(src, dst, zero, zero2, one, one2, one3, one4)
 #define OVL_CAMERA_TRACK_X(v) ovl_track(v, 0)
