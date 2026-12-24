@@ -301,9 +301,6 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
     Vec4 *vp;
     u8 *b40;
     u8 *p20;
-    u8 *p10;
-    Vec4 *m3;
-    void *m;
 
     vu0_scale_basis_vf9(mat, b10, mng60);
 
@@ -314,39 +311,16 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
 
     switch (*(u8 *)(param + 0x30)) {
     case 0:
-        {
-            void *m0;
-            Vec4 *m30;
-            p10 = param + 0x10;
-            VU0_ADD_XYZW_VF10_INPLACE(vp, p10);
-
-            m0 = g_pppWorldViewMatrix;
-            m30 = &mat[3];
-            VU0_ABM_APPLY_POINT_SRC_FIRST(m30, m0, vp);
-        }
+        VU0_ADD_XYZW_VF10(vp, vp, param + 0x10);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldViewMatrix, vp);
         break;
     case 1:
-        {
-            register u8 *p10_1 __asm__("$4");
-            m = g_pppWorldViewMatrix;
-            m3 = &mat[3];
-            VU0_ABM_APPLY_POINT_SRC_FIRST(m3, m, vp);
-
-            p10_1 = param + 0x10;
-            VU0_ADD_XYZW_VF10_INPLACE(m3, p10_1);
-        }
+        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldViewMatrix, vp);
+        VU0_ADD_XYZW_VF10(&mat[3], &mat[3], param + 0x10);
         break;
     case 2:
-        {
-            Vec4 *m3_2;
-            register u8 *p10_2 __asm__("$3");
-            m = g_pppWorldMatrix;
-            m3_2 = &mat[3];
-            VU0_ABM_APPLY_POINT_SRC_FIRST(m3_2, m, vp);
-
-            p10_2 = param + 0x10;
-            VU0_MUL_ADD_XYZ_VF10(m3_2, p10_2, mng60);
-        }
+        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldMatrix, vp);
+        VU0_MUL_ADD_XYZ_VF10(&mat[3], param + 0x10, mng60);
         break;
     }
 
