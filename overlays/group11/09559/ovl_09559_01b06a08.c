@@ -106,7 +106,7 @@ void effect_camera_set_active(int);
 void scene_slot80_pool_clear(void);
 void scene_curve_pool_init(void);
 void scene_slot64_pool_clear(void);
-void scene_after_ot3d_draw_pools(void *arg0, void *arg1);
+void scene_after_ot3d_draw_pools(void *, void *);
 
 int delta_attack_init(int eff_id)
 {

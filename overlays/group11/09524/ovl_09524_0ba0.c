@@ -7,8 +7,8 @@ extern LightMgr g_light_mgr;
 
 void baaj_spark_multi_light_cb(void)
 {
-    Vec4 v0;
-    Vec4 v1;
+    Vec4 pitch_yaw;
+    Vec4 color;
     float zero = 0.0f;
     LightMgr *l = &g_light_mgr;
     float *vp;
@@ -16,31 +16,31 @@ void baaj_spark_multi_light_cb(void)
 
     {
         float f = -2.3911011f;
-        LightMgr *a0_ = l;
-        v0.x = zero;
-        v0.y = f;
-        effect_light_mgr_set_dir(a0_, 1, &v0.x, 1);
+        LightMgr *lights = l;
+        pitch_yaw.x = zero;
+        pitch_yaw.y = f;
+        effect_light_mgr_set_dir(lights, 1, &pitch_yaw.x, 1);
     }
 
-    v0.x = zero;
-    v0.y = 1.7453293f;
-    effect_light_mgr_set_dir(l, 2, &v0.x, 1);
+    pitch_yaw.x = zero;
+    pitch_yaw.y = 1.7453293f;
+    effect_light_mgr_set_dir(l, 2, &pitch_yaw.x, 1);
 
     two = 2.0f;
     {
         LightFade *s = &l->color[1];
-        vp = &v1.x;
+        vp = &color.x;
         {
-            LightMgr *a0_ = l;
+            LightMgr *lights = l;
             l->color[1].cur[0] = two;
             {
-                float *a2_ = vp;
+                float *color_ptr = vp;
                 s->cur[1] = two;
                 {
-                    int a1_ = 1;
+                    int light_idx = 1;
                     s->cur[2] = two;
                     {
-                        int a3_ = 5;
+                        int frames = 5;
                         l->color[2].cur[0] = two;
                         s = &l->color[2];
                         s->cur[1] = two;
@@ -49,10 +49,10 @@ void baaj_spark_multi_light_cb(void)
                         s = &l->color[3];
                         s->cur[1] = zero;
                         s->cur[2] = zero;
-                        v1.x = zero;
-                        v1.y = zero;
-                        v1.z = zero;
-                        effect_light_mgr_set_color(a0_, a1_, a2_, a3_);
+                        color.x = zero;
+                        color.y = zero;
+                        color.z = zero;
+                        effect_light_mgr_set_color(lights, light_idx, color_ptr, frames);
                     }
                 }
             }

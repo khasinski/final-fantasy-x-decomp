@@ -3,8 +3,8 @@
 
 void sceVu0ScaleVector(void *, void *, float);
 
-void mtx_scale_3x3(float (*a0)[4], float (*a1)[4], float f12) {
-    sceVu0ScaleVector(a0[0], a1[0], f12);
-    sceVu0ScaleVector(a0[1], a1[1], f12);
-    sceVu0ScaleVector(a0[2], a1[2], f12);
+void mtx_scale_3x3(float (*dst)[4], float (*src)[4], float scale) {
+    sceVu0ScaleVector(dst[0], src[0], scale);
+    sceVu0ScaleVector(dst[1], src[1], scale);
+    sceVu0ScaleVector(dst[2], src[2], scale);
 }

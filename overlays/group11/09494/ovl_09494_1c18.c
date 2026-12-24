@@ -27,7 +27,7 @@ extern int effect_script_run(EffectScript *);
 
 void blitz_ace_uw_cleanup(void);
 
-void blitz_ace_script_task(void *a0)
+void blitz_ace_script_task(void *task)
 {
     BlitzAceUwWork *w = g_scene_work;
     int r;
@@ -36,15 +36,15 @@ void blitz_ace_script_task(void *a0)
     g_shape_packet_ptr = g_shape_packet_buf;
     r = effect_script_run(&g_scene_script);
     if (Sg_GetPause() == 0) {
-        int r1 = effect_motion_seq_update(&g_caster_motion_seq);
+        int motion_done = effect_motion_seq_update(&g_caster_motion_seq);
         effect_motion_seq_update(&g_partner_motion_seq);
-        if (r == 0 || r1 == 0) {
+        if (r == 0 || motion_done == 0) {
             copy_vec(&w->casterMatrix.r[3], &w->casterPosition);
             copy_vec(&w->ballMatrix.r[3], &w->ballPosition);
         } else {
             w->finished = 1;
             blitz_ace_uw_cleanup();
-            effect_task_free(a0);
+            effect_task_free(task);
         }
     }
 }
