@@ -825,13 +825,15 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
 
     {
         Shadow2PHdr *hdr;
+        s16 *half; /* the packet as halfwords */
         u64 tag = (s64)((count * 2) | 0x8000) | 0x2026400000000000ULL;
         cur = pkt;
         hdr = (Shadow2PHdr *)cur;
+        half = (s16 *)cur;
         hdr->q10 = 0x1000000000000001ULL;
         hdr->q18 = 0xE;
-        hdr->h20 = alpha_mode;
-        *(s16 *)((u8 *)hdr + 0x34) = alpha_mode >> 8; /* DEBT(CAST): overlaps q30; union access changes ee-gcc codegen/DSE */
+        half[0x10] = alpha_mode;
+        half[0x1A] = alpha_mode >> 8; /* game bug: FIX of ALPHA_1 is halfword 0x12; the tag below overwrites this one */
         hdr->q28 = 0x42;
         hdr->q30 = tag;
         hdr->q38 = 0x41;
@@ -1547,28 +1549,28 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
     float rx = sub->velocity[0].xyz[0];
     float ry = sub->velocity[0].xyz[1];
     float rz;
+    float f; /* the scale of the slot, then the wrapped coordinates */
     s32 span;
     s32 halfSpan;
     s32 x, r; /* wrapped coordinate, and its signed remainder */
     s32 i;
 
     {
-        register float k_sc __asm__("$f12") = 1.0f / 2097152.0f; /* DEBT(REG): scale constant starts in the float argument register */
-        register u16 h8 __asm__("$3"); /* DEBT(REG): copy draw ID through v1 */
-        float sc;
-        void *p4;
+        float unit;
+        uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
         ctx->color.packed = 0x80808080;
         mC0 = th->mC0;
         m40 = th->m40;
-        h8 = sub->data.draw.mode.drawId;
-        ctx->drawId = h8;
+        value = sub->data.draw.mode.drawId;
+        ctx->drawId = value;
         *(u64 *)&ctx->uv.packed = 0;
-        sc = sub->params[0].w * k_sc;
+        f = sub->params[0].w;
+        unit = f * (1.0f / 2097152.0f);
         rz = sub->velocity[0].xyz[2];
         th->scratch.draw.flags = sub->data.draw.flags;
         {
             u32 offsets;
-            p4 = *(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
+            value = (uptr)*(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
             offsets = sub->data.draw.textureOffsets.packed;
             *(volatile u32 *)&ctx->specular = 0;
             ctx->textureOffsets.packed = offsets;
@@ -1579,10 +1581,10 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             u32 w40 = sub->data.draw.params.word;
             ctx->x40 = w40;
             ctx->matrix = mC0;
-            __asm__("" : "+r"(w40), "+r"(p4)); /* DEBT(ORDER): load parameters before writing the matrix */
-            *(void **)&ctx->workBuffer = p4; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
+            __asm__("" : "+r"(w40), "+r"(value)); /* DEBT(ORDER): load parameters before writing the matrix */
+            *(void **)&ctx->workBuffer = (void *)value; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
         }
-        op_unit_m_scale(m40, sc);
+        op_unit_m_scale(m40, unit);
     }
     th->m40[1][1] *= sub->params[1].w * (1.0f / 256.0f);
     __asm__("" : "+r"(grid) : "m"(th->m40[1][1])); /* DEBT(ORDER): finish scaling before loading grid dimensions */
@@ -1602,17 +1604,20 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         r = x % span;
         x = r >= 0 ? r : r + span;
         x -= halfSpan;
-        th->result.vectors[0].x = (float)x;
+        f = (float)x;
+        th->result.vectors[0].x = f;
         x = (s32)p->position[1];
         r = x % span;
         x = r >= 0 ? r : r + span;
         x -= halfSpan;
-        th->result.vectors[0].y = (float)x;
+        f = (float)x;
+        th->result.vectors[0].y = f;
         x = (s32)p->position[2];
         r = x % span;
         x = r >= 0 ? r : r + span;
         x -= halfSpan;
-        th->result.vectors[0].z = (float)x;
+        f = (float)x;
+        th->result.vectors[0].z = f;
         th->result.vectors[0].w = 1.0f;
 
         op_rt_m(th->m80, m40, p->rotation, th);
@@ -1653,52 +1658,35 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     Oef2TextureCopy buf;
     EncSurface *surface;
     register ScriptThread *mem __asm__("$19") = op_spr_alloc(0x400); /* DEBT(REG): retain the temporary thread in s3 across setup calls */
-    register EncSurfaceCommand *command __asm__("$22") = w->command; /* DEBT(REG): keep the command stream in s6 across resource lookup */
+    EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
-    register void *scaleMatrix __asm__("$23") = mem->m80; /* DEBT(REG): reserve s7 for the scale matrix */
+    void *scaleMatrix = mem->m80;
     OpusPool *pool = w->pool;
     void *projected = mem->mC0;
-    register ScriptSub *target __asm__("$16") = w->target; /* DEBT(REG): preserve the target script in s0 across resource lookup */
+    ScriptSub *target = w->target;
 
     op_oef2_tex0_get(w->resource, command->texture, &buf);
     surface = pool->slots.workBuffer;
-    {
-        ScriptSub *_a1 = target;
-        ScriptSub *_a0 = source;
-        EncWork *_t0 = w;
-        Oef2TextureHeader *_a2 = &buf.packed;
-        EncSurface *m = surface;
-        __asm__("" : "+r"(_a1) : "r"(surface)); /* DEBT(ORDER): prepare the target after loading the model */
-        __asm__("" : "+r"(_a0) : "r"(_a1)); /* DEBT(ORDER): prepare the source script after the target */
-        __asm__("" : "+r"(_t0) : "r"(_a0)); /* DEBT(ORDER): pass the work record after the source */
-        __asm__("" : "+r"(_a2), "+r"(m) : "r"(_t0)); /* DEBT(ORDER): set the texture descriptor after the work record */
-        op_ota_encount1_surface_make(_a0, _a1, _a2, m, _t0);
-    }
+    op_ota_encount1_surface_make(source, target, &buf.packed, surface, w);
     opps_md_init_notc(request, mem, pool, source, -1);
+    mem->scratch.draw.flags = 0x44C;
+    request->specular = 0;
+    request->workBuffer = (void *)(uptr)0x01F80000;
+    opps_md_point4_init(request, mem, pool, source, command->lights);
     {
-        u32 c44c = 0x44C;
-        u32 c1f8 = 0x01F80000;
-        __asm__("" :  : "r"(pool), "r"(pool), "r"(pool), "r"(projected), "r"(projected)); /* DEBT(ORDER): keep pool, request and transform pointers live across setup */
-        mem->scratch.draw.flags = c44c;
-        *(volatile u32 *)&request->specular = 0;
-        *(u8 *volatile *)&request->workBuffer = (u8 *)(uptr)c1f8;
-        __asm__("" : "+r"(mem) : "r"(w), "r"(w), "r"(w), "m"(request->workBuffer)); /* DEBT(ORDER): finish request stores before reusing the thread pointer */
-        __asm__("" : "+r"(source) : "r"(mem)); /* DEBT(ORDER): prepare the script slot after the thread */
-        opps_md_point4_init(request, mem, pool, source, command->lights);
-    }
-    {
-        s16 c511 = 0x1FF;
-        register s16 c1 __asm__("$6") = 1; /* DEBT(REG): reuse a2 for the minimum X and Y coordinates */
-        float f4C;
+        s16 right = 0x1FF;
+        register s16 low __asm__("$6") = 1; /* DEBT(REG): reuse a2 for the minimum X and Y coordinates */
+        float light;
+
         request->baseLevel = (s32)(source->params[0].w * 0.5f);
-        f4C = *(volatile float *)&source->params[1].w; /* DEBT(FAKE): keeps the load in place */
-        *(volatile s16 *)&request->right = c511;
-        f4C *= 0.5f;
-        *(volatile s16 *)&request->top = c1;
+        light = *(volatile float *)&source->params[1].w; /* DEBT(FAKE): volatile keeps this load before the four stores and the stores in this order */
+        __asm__("" : "+f"(light) : "r"(mem)); /* DEBT(ORDER): the thread lives past the call, so that its argument copy stays behind the stores */
+        *(volatile s16 *)&request->right = right;
+        *(volatile s16 *)&request->top = low;
         *(volatile s16 *)&request->bottom = 0x19F;
-        *(volatile s16 *)&request->left = c1;
-        request->lightLevel = (s32)f4C;
+        *(volatile s16 *)&request->left = low;
+        request->lightLevel = (s32)(light * 0.5f);
     }
     op_m_copy(scaleMatrix, w->scale);
     op_mul_m(projected, w->local, scaleMatrix);
@@ -2770,7 +2758,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     int k;
     u32 color;
     int nb;
-    register MdcHdr *header __asm__("$7"); /* DEBT(REG): keeps the address of the entries behind the loop over the lights */
+    MdcHdr *header;
 
     sub = thread->sub;
     pool = &thread->pool;
@@ -2832,7 +2820,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     for (k = 0; k < 16; k++) {
         lights[k] = 0;
     }
-    header = mdc;
+    header = w->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
     entry = header->entries;
     nb = Ch_GetNbModel(chr2);
     for (k = 0; k < nb; k++, entry++) {

@@ -5754,7 +5754,10 @@ typedef char OmdDrawRecordCheck[
     }
 
 /* INLINE_ASM: Load MVP and near-plane clipping matrices plus Z-bias into VU0 registers. Evidence: COP2 macro-mode
- * instructions (lqc2, qmtc2.ni), which ee-gcc never emits. */
+ * instructions (lqc2, qmtc2.ni), which ee-gcc never emits.
+ * No "memory" clobber: the block only reads memory, and in op_md_path3_clip gcc has replaced a load behind it by a
+ * copy of the value stored in front of it. There op_mul_m writes clip_mtx, so the call keeps the order; a caller that
+ * stores a matrix itself right in front of this block has to check that the store stays there. */
 #define OP_MD_LOAD_CLIP_MTX(mvp, clip_mtx, z_bias) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -5768,11 +5771,13 @@ typedef char OmdDrawRecordCheck[
         "lqc2 $vf23, 0x30(%1)\n\t" \
         "qmtc2.ni %2, $vf19\n\t" \
         ".set reorder\n\t" \
-        : : "r"(mvp), "r"(clip_mtx), "r"(z_bias) \
-        : "memory")
+        : : "r"(mvp), "r"(clip_mtx), "r"(z_bias))
 
 /* INLINE_ASM: Transform f32 model vertices into screen, raw and clip-space scratchpad buffers. Evidence: vnop padding
- * for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; COP2 macro-mode instructions. */
+ * for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; COP2 macro-mode instructions.
+ * It writes the three rows, but has no "memory" clobber: in op_md_path3_clip gcc has moved loads of header, request
+ * and scratchpad fields in front of the loop around this block, which the clobber forbids. A caller must not keep a
+ * value of the written rows in a variable across it. */
 #define OP_MD_TRANSFORM_CLIP_VERT_F32(src, dst_scr, dst_raw, dst_clip) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -5805,11 +5810,12 @@ typedef char OmdDrawRecordCheck[
         "3:\n\t" \
         ".set reorder\n\t" \
         : : "r"(src), "r"(dst_scr), "r"(dst_raw), "r"(dst_clip) \
-        : "$6", "memory")
+        : "$6")
 
 /* INLINE_ASM: Unpack and transform s16 model vertices into screen, raw and clip-space scratchpad buffers. Evidence:
  * vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; MMI/128-bit and COP2 macro-mode
- * instructions. */
+ * instructions.
+ * Writes the three rows without a "memory" clobber, see OP_MD_TRANSFORM_CLIP_VERT_F32. */
 #define OP_MD_TRANSFORM_CLIP_VERT_S16(src, dst_scr, dst_raw, dst_clip) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -5856,7 +5862,7 @@ typedef char OmdDrawRecordCheck[
         "3:\n\t" \
         ".set reorder\n\t" \
         : : "r"(src), "r"(dst_scr), "r"(dst_raw), "r"(dst_clip) \
-        : "$6", "$7", "$8", "$9", "memory")
+        : "$6", "$7", "$8", "$9")
 
 /* INLINE_ASM: Clip against view frustum planes, project and emit untextured triangles as GIF packets. Evidence: vnop
  * padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi; MMI/128-bit and
@@ -12384,8 +12390,11 @@ typedef char OmdDrawRecordCheck[
         : : "r"(mtx_buf), "r"(req_buf) \
         : "$2")
 
-/* INLINE_ASM: VU0 S16 single-normal directional lighting step (op_md_path3 / op_md_prim_ot_fog).
- * Evidence: VU0 COP2 (qmtc2/vitof12/vmulax/vmax/sqc2), MMI (pcpyld), .set noreorder. */
+/* INLINE_ASM: VU0 S16 single-normal directional lighting step (op_md_path3 / op_md_one8 / op_md_prim_ot).
+ * Evidence: VU0 COP2 (qmtc2/vitof12/vmulax/vmax/sqc2), MMI (pcpyld), .set noreorder.
+ * It writes norm_dst, but has no "memory" clobber: in op_md_one8 gcc has moved four loads (header, request and
+ * scratchpad fields) in front of the loop around this block, which the clobber forbids. A caller must not keep a
+ * value of the written rows in a variable across it. */
 #define OP_MD_LIGHT_NORMAL_S16(norm_src, norm_dst) \
     __asm__( \
         ".set noreorder\n\t" \
@@ -12418,7 +12427,7 @@ typedef char OmdDrawRecordCheck[
         "sqc2 $vf30, 0x0(%1)\n\t" \
         ".set reorder\n\t" \
         : : "r"(norm_src), "r"(norm_dst) \
-        : "$6", "$7", "$8", "$9", "memory")
+        : "$6", "$7", "$8", "$9")
 
 /* INLINE_ASM: Wait for SPR-to-RAM DMA channel (0x1000D000) to finish (op_md_prim_ot_fog).
  * Evidence: .set noreorder polling loop on DMA CHCR 0x1000D000 with explicit R5900 nop. */

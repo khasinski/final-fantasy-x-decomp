@@ -6,6 +6,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_entry.h"
+#include "ffx/particle_light.h"
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
@@ -63,8 +64,6 @@ void pppDrawFilterScrollStep(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
     }
 }
 
-/* ppvMng is declared (with its struct) further down in this unit */
-extern u8 *ppvMng_27EED0 __asm__("ppvMng");
 typedef union {
     u_long128 q;
     unsigned long d[2];
@@ -97,7 +96,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     base = SLOT_WORK(U4WrapPos, base, ctx, 1);
     p = base;
     pkt.size = 0x7FFFFFFF;
-    MMI_MUL_COLOR(&col, src, ppvMng_27EED0 + 0x70);
+    MMI_MUL_COLOR(&col, src, ppvMng->scale);
     rcCalcTex0Prm(k->w, k->h, &tw, &th, &tbw);
     q->d[0] = 0x1000000000000006ULL;
     q->d[1] = 0xE;
@@ -164,8 +163,6 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
 void pppDrawFilterPacketFinalDraw(void *packet, void *unused) {
     prcPacketDataDrawPtr(packet);
 }
-
-#include "ffx/particle_light.h"
 
 int KeBornPtBurst(ScriptWork *base, const ParticlePointEvent *event, ParticlePointCallback cb, u16 *nextPoint, int groupIndex, int randomOrder, int burstCount)
 {

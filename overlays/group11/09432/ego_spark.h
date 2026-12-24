@@ -28,6 +28,17 @@ typedef struct EgoSparkShower {
     EgoSpark sparks[12];        /* 0x0D0 */
 } EgoSparkShower;
 
+/* Task that moves a transform up, then sideways; see ego_rise_and_drift_task. The field names are guessed from their use. */
+typedef struct EgoRiseAndDrift {
+    EgoTask task;
+    u32 state;                  /* 0x18 */
+    int timer;                  /* 0x1C */
+    int spin;                   /* 0x20 added to the angle every frame */
+    float speed;                /* 0x24 */
+    float riseSpeed;            /* 0x28 */
+    EgoStdMat *transform;       /* 0x2C */
+} EgoRiseAndDrift;
+
 #if defined(__R5900__)
 typedef char EgoSparkLayout[
     offsetof(EgoSpark, part) == 0x1D0 && sizeof(EgoSpark) == 0x2D0 &&
@@ -44,5 +55,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 void ego_spark_spawn(EgoSpark *spark, EgoFloat4 *position, float size);
+void ego_rise_and_drift_start(EgoRiseAndDrift *drift, EgoStdMat *transform);
 
 #endif

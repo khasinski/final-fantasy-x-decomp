@@ -16,27 +16,15 @@ void yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *
 void yiPalette_Update(void *arg)
 {
     YiRenderWork *ctx = arg;
+    int i;
 
     switch (ctx->paletteMode) {
-    case 4: {
-        /* DEBT(ORDER): form the upper address once and use signed load displacements. */
-        enum { paletteOffset = offsetof(YiRenderWork, palette), page = paletteOffset & ~0x7FFF };
-        u8 *base = (u8 *)ctx + page;
-#define HSV_PARAMS ((YiPaletteTransform *)(base + (paletteOffset - page)))->hsv
-        u8 *dst = (u8 *)ctx + offsetof(YiRenderWork, output[0].colors);
-        u8 *src = (u8 *)ctx + offsetof(YiRenderWork, source[0].colors);
-        s32 i = YI_PALETTE_COUNT - 1;
-
-        do {
-            i--;
-            EE_PROTO(void (*)(void *, const void *, int, double, double, double, double), op_map_hsv)(dst, src, YI_PALETTE_COLORS,
-                HSV_PARAMS[0], HSV_PARAMS[1], HSV_PARAMS[2], HSV_PARAMS[3]);
-            src += sizeof(YiPaletteRow);
-            dst += sizeof(YiPaletteRow);
-        } while (i >= 0);
-#undef HSV_PARAMS
+    case 4:
+        for (i = 0; i < YI_PALETTE_COUNT; i++) {
+            EE_PROTO(void (*)(void *, const void *, int, double, double, double, double), op_map_hsv)(ctx->output[i].colors, ctx->source[i].colors, YI_PALETTE_COLORS,
+                ctx->palette.hsv[0], ctx->palette.hsv[1], ctx->palette.hsv[2], ctx->palette.hsv[3]);
+        }
         break;
-    }
     case 8:
         yiPalette_TransformAll(ctx);
         break;
@@ -89,28 +77,15 @@ void yiColor_TestHsvRoundTrip(void)
 void yiPalette_AddBlueBias(YiRenderWork *p)
 {
     u8 unused[0x1000];
-    float a[4];
-    float b[4];
-    u8 *q;
+    float mul[4] = { 1.0f, 0.0f, 0.0f, 0.0f };
+    float add[4] = { 0.0f, 0.0f, 64.0f, 0.0f };
     int i;
 
-    memset(a, 0, 0x10);
-    q = (u8 *)p + offsetof(YiRenderWork, source[0].colors);
-    i = YI_PALETTE_COUNT - 1;
-    a[0] = 1.0f;
-    memset(b, 0, 0x10);
-    {
-        register volatile int *reg __asm__("$2") = (volatile int *)0x10000000; /* DEBT(REG): issue the timer reset via v0. */
-        __asm__("" : "+r"(reg)); /* DEBT(ORDER): load the timer address before setting the blue bias. */
-        b[2] = 64.0f;
-        *reg = 0;
+    *(volatile int *)0x10000000 = 0; /* EE T0_COUNT: the function measures its own time */
+    for (i = 0; i < YI_PALETTE_COUNT; i++) {
+        yiColor_TransformMulAdd(p->source[i].colors, p->source[i].colors, mul, add, YI_PALETTE_COLORS);
     }
-    do {
-        yiColor_TransformMulAdd((u32 *)q, (u32 *)q, a, b, YI_PALETTE_COLORS);
-        q += sizeof(YiPaletteRow);
-        i--;
-    } while (i >= 0);
-    *(volatile int *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+    *(volatile int *)0x10000000;
 }
 
 extern float g_YiColorHslVuConstVec[4];
@@ -489,7 +464,7 @@ void yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
         VU0_LQC2(12, 0, cp);
     }
     {
-        register int cnt __asm__("$2") = n / 4;
+        register int cnt __asm__("$2") = n / 4; /* DEBT(REG): 15 without the pin */
         int limit;
         src = (u32 *)src_p;
         dst = (u32 *)dst_p;
@@ -561,9 +536,8 @@ void yiPalette_TransformAll(YiRenderWork *sys)
     }
 }
 
-void yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
-
-int yiPalette_ApplyFadeContrast(YiRenderWork *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
+/* int, but it returns nothing: with void the branch at the end of the loop is bne, in the original it is bnel. */
+int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
 {
     u8 buf[0x400];
     float a[4];

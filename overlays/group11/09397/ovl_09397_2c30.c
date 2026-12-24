@@ -11,32 +11,26 @@ extern void *effect_target_get_handle(int actor);
 extern void op_chara_hsv(void *character, void *buffer, int hue, int saturation, int value, int flags);
 extern void effect_task_free(void *task);
 
-static inline int apply_hsv_fade(int rem, int dur, int ds, int dv)
+static inline int lerp_int(int x, int t, int d)
 {
-    int elapsed = dur - rem;
-    int s = elapsed * ds;
-    int v = elapsed * dv;
-    /* DEBT(REG): Keep a second copy of dur in $2 across the divisions. */
-    register int durationAtCall __asm__("$2");
-    int actor;
-    v /= dur;
-    s /= dur;
-    actor = -1;
-    durationAtCall = dur;
-    /* DEBT(ORDER): Require durationAtCall and actor at this point to constrain instruction scheduling. */
-    __asm__("" : : "r"(durationAtCall), "r"(actor));
-    op_chara_hsv(effect_target_get_handle(actor), g_caster_hsv_palette, 0, s, v, 0);
-    return 0;
+    return (t * x) / d;
 }
 
 void dissolve_death_hsv_desat_task(void *task)
 {
     FadeEffect *effect = g_scene_work;
+    int t, s, v;
 
     if (effect->framesRemaining > 0) {
         effect->framesRemaining--;
     }
-    apply_hsv_fade(effect->framesRemaining, 80, -48, -16);
+    {
+        int d = 80;
+        t = d - effect->framesRemaining;
+        s = lerp_int(-48, t, d);
+        v = lerp_int(-16, t, 80);
+    }
+    op_chara_hsv(effect_target_get_handle(-1), g_caster_hsv_palette, 0, s, v, 0);
     if (effect->framesRemaining <= 0) {
         effect_task_free(task);
     }

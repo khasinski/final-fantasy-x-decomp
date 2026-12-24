@@ -28,7 +28,7 @@ float opus_normaldeg_to_ffxdeg(float x)
     return (float)((-(i & 0xFFF) + 0x400) & 0xFFF) * 3.141592f * 0.00048828125f;
 }
 
-void opus_get_chr_pos(int id, float *out)
+int opus_get_chr_pos(int id, float *out)
 {
     Chr *chr;
 
@@ -37,6 +37,7 @@ void opus_get_chr_pos(int id, float *out)
     if (chr != 0) {
         Ch_GetPos(chr, out, out + 1, out + 2);
     }
+    NO_RESULT;
 }
 
 void opus_get_chr_dirf(int id, float *out)

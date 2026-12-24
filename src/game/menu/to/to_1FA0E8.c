@@ -1,5 +1,6 @@
 /* tu_223 0x1fa0e8-0x2004d0: low; ~locNameTmpSetLanguage (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_work_addr.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_track.h"
@@ -1869,17 +1870,17 @@ void TOMkpSheetBSprite178x65Scale(int x, int y, int scale, int alpha)
 
 void TOMenuTransSmallFacePlyTex(void)
 {
-    TOTransImageHL((void *)0x1CC0000, 0x3100, 0x13, 0, 0, 0x100, 0x80);
+    TOTransImageHL((void *)TO_BUF_SMALL_FACE_ADDR, 0x3100, 0x13, 0, 0, 0x100, 0x80);
 }
 
 void TOMenuTransFacePlyTex(void)
 {
-    TOTransImageHL((void *)0x1C80000, 0x3A00, 0x13, 0, 0, 0x200, 0x100);
+    TOTransImageHL((void *)TO_BUF_SUB0_ADDR, 0x3A00, 0x13, 0, 0, 0x200, 0x100);
 }
 
 void TOMenuTransFaceSmnTex(void)
 {
-    TOTransImageHL((void *)0x1CA0000, 0x3800, 0x13, 0, 0, 0x200, 0x100);
+    TOTransImageHL((void *)TO_BUF_SUB1_ADDR, 0x3800, 0x13, 0, 0, 0x200, 0x100);
 }
 
 void TOMkpFaceSprite(int a, int b, int c)

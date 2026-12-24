@@ -1,17 +1,7 @@
-#include "vu0.h"
+#include "model_particle_scene.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    char pad00[0x1474];
-    float ang;
-    char pad1478[8];
-    float v1480[4];
-    char pad1490[0x80];
-    float v1510[4];
-    float v1520[4];
-} Work1318;
-
-extern Work1318 *g_scene_work;
+extern ParticleScene9649 *g_scene_work;
 extern void *g_ground_slab_mesh;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 
@@ -24,7 +14,7 @@ void hellfire_init_ground_slab_bounds(void)
     float off[4];
     float pmin[4];
     float pmax[4];
-    Work1318 *s3;
+    ParticleScene9649 *s3;
     float a;
     s32 bits;
 
@@ -35,7 +25,7 @@ void hellfire_init_ground_slab_bounds(void)
     s3 = g_scene_work;
 
     rot[0] = 0.0f;
-    a = s3->ang - 1.22173059f;
+    a = s3->facing[1] - 1.22173059f;
     if (a > 3.14159274f) {
         a -= 6.28318548f;
     } else if (a < -3.14159274f) {
@@ -45,10 +35,10 @@ void hellfire_init_ground_slab_bounds(void)
     rot[2] = 0.0f;
     rot[3] = 0.0f;
 
-    MMI_COPY_VEC_A3(v0, s3->v1480);
+    MMI_COPY_VEC_A3(v0, s3->front);
     vec3_add_rotated_offset(rot, v0, off);
 
-    a = s3->ang - 1.74532926f;
+    a = s3->facing[1] - 1.74532926f;
     if (a > 3.14159274f) {
         a -= 6.28318548f;
     } else if (a < -3.14159274f) {
@@ -79,8 +69,8 @@ void hellfire_init_ground_slab_bounds(void)
     yiRectToOMD(g_ground_slab_mesh, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
     {
-        float *pcc0 = s3->v1510;
+        float *pcc0 = s3->bounds.min;
         MMI_COPY_VEC_A3(pcc0, pmin);
     }
-    MMI_COPY_VEC_A3(s3->v1520, pmax);
+    MMI_COPY_VEC_A3(s3->bounds.max, pmax);
 }

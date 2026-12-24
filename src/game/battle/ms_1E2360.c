@@ -20,45 +20,41 @@ int MsCountChrActing(void) {
 }
 
 void MsLimitTypeProcess(void) {
-    register GameState *g __asm__("s0") = &btl; /* DEBT(REG): retain the game state in s0 across the party scan. */
-    int flag;
     int i;
-    int j;
-    u8 id;
-    PartySlot *p;
-    s32 m;
-    u16 *h;
-    u16 cmd;
+    int k;
+    int found;
+    int command;
 
-    if (g->cameraState == 0 && g->mainPhaseStarted == 1 && g->pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
-        flag = 0;
+    if (btl.cameraState == 0 && btl.mainPhaseStarted == 1 && btl.pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
+        found = 0;
         for (i = 0; i < 7; i++) {
-            id = g_BtlParty[i];
+            int id = btl.activeParty[i];
             if (id != 0xFF) {
-                p = &g_SavePartySlots[id];
+                PartySlot *slot;
+                int mask;
                 MsGetChr(id);
-                m = p->learnedModeMask;
-                h = p->modeUsesRemaining;
-                for (j = 0; j < 20; j++, h++) {
-                    if (!((m >> j) & 1) && *h == 0) {
-                        flag = 1;
-                        if (MsMessageCueRegist(BTL_MSG_LEARN_MODE, id, j, 0x1E, 0x32) != 0) {
-                            m |= 1 << j;
+                slot = &g_SavePartySlots[id];
+                mask = slot->learnedModeMask;
+                for (k = 0; k < 20; k++) {
+                    if (!((mask >> k) & 1) && slot->modeUsesRemaining[k] == 0) {
+                        found = 1;
+                        if (MsMessageCueRegist(BTL_MSG_LEARN_MODE, id, k, 0x1E, 0x32) != 0) {
+                            mask |= 1 << k;
                         }
                     }
                 }
-                p->learnedModeMask = m;
+                slot->learnedModeMask = mask;
             }
         }
-        cmd = btl.limitCommand;
-        if (cmd != 0) {
-            flag = 1;
-            if (MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, 0, cmd, 0x1E, 0x32) != 0) {
-                MsSetSaveCommand(0, cmd, 1);
+        command = btl.limitCommand;
+        if (command != 0) {
+            found = 1;
+            if (MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, 0, command, 0x1E, 0x32) != 0) {
+                MsSetSaveCommand(0, command, 1);
                 btl.limitCommand = 0;
             }
         }
-        if (flag == 0) {
+        if (found == 0) {
             btl.pendingOverdriveUnlocks = 0;
         }
     }
@@ -514,88 +510,86 @@ extern u8 *MsGetTargetRandomList(int, int *, int);
 int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
 {
     s8 hits[31];
-    s32 drain[4];
+    int damage[3];
     BtlDamageSlot *recs[31];
-    s32 cmd_id;
-    s32 sub_cmd_id;
-    s32 out0;
-    s32 out1;
-    s32 rand_cnt;
-    int cnt;
+    int cmd;
+    int sub_cmd_id;
+    int out1;
+    int out2;
+    int total;
+    int i;
+    int j;
+    int n = 0;
     int sub;
     int kind;
-    BattleCommand *cc;
-    BtlDamageSlot *drain_rec;
-    BattleActionData *cmd;
-    BattleActionData *sub_cmd;
-    BtlDamageSlot *r;
-    int i, j;
     int diff;
-    u32 mask;
+    int mask;
+    u8 *list;
+    BattleCommand *command;
+    BattleActionData *t;
+    BattleActionData *u;
+    BtlDamageSlot *special;
+    BtlDamageSlot *slot;
+    BtlChr *c;
 
-    cc = MsGetChrCommand(id);
-    cnt = 0;
-    sub = cc->actionIndex;
-    cmd_id = chr->currentCommandId;
-    drain_rec = 0;
-    cmd = MsGetCommand(id, 0, -1, 0, &cmd_id);
-    kind = cmd->overdriveKind;
-
+    command = MsGetChrCommand(id);
+    sub = command->actionIndex;
+    special = 0;
+    cmd = chr->currentCommandId;
+    t = MsGetCommand(id, 0, -1, 0, &cmd);
+    kind = t->overdriveKind;
     for (i = 0; i < 31; i++) {
-        BtlChr *c = MsGetChr(i);
+        c = MsGetChr(i);
         hits[i] = 0;
         recs[i] = 0;
         for (j = 0; j < 2; j++) {
-            r = &c->damage[j];
-            if (r->id == id && r->sub == sub) {
-                recs[i] = r;
-                cnt++;
-                if (!(r->flags & 4)) {
-                    hits[i] = r->count - r->first;
+            slot = &c->damage[j];
+            if (slot->id == id && slot->sub == sub) {
+                recs[i] = slot;
+                n++;
+                if (!(slot->flags & 4)) {
+                    hits[i] = slot->count - slot->first;
                 } else {
-                    drain_rec = r;
-                    r->count = 0;
+                    special = slot;
+                    slot->count = 0;
                 }
                 break;
             }
         }
     }
-
     if (id == 0 || id == 2) {
         chr->limitBonusOn = 1;
     }
-
     diff = 0;
-    sub_cmd = 0;
+    u = 0;
     switch (kind) {
     case 0x30:
         if (flag == 0) {
             sub_cmd_id = 0x30EC;
-            sub_cmd = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
-            diff = cmd->hitCount - sub_cmd->hitCount;
+            u = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
+            diff = t->hitCount - u->hitCount;
         }
         break;
     case 0x52:
         if (flag == 0) {
             sub_cmd_id = 0x310D;
-            sub_cmd = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
-            diff = cmd->hitCount - sub_cmd->hitCount;
+            u = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
+            diff = t->hitCount - u->hitCount;
         }
         break;
     case 0x25:
-        sub_cmd = cmd;
+        u = t;
         if (flag <= 0) {
             flag = 1;
         }
-        diff = sub_cmd->hitCount - flag;
+        diff = u->hitCount - flag;
         if (diff < 0) {
             diff = 0;
         }
         break;
     }
-
     if (diff != 0) {
-        if (sub_cmd != 0 && !((sub_cmd->flags >> 15) & 1)) {
+        if (u != 0 && !((u->flags >> 15) & 1)) {
             for (j = 0; j < 31; j++) {
                 if (hits[j] > 0) {
                     hits[j] -= diff;
@@ -607,30 +601,29 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             }
         } else {
             for (i = 0; i < diff; i++) {
-                u8 max_h = 0;
+                int max = 0;
+
                 for (j = 0; j < 31; j++) {
-                    if (hits[j] > max_h) {
-                        max_h = hits[j];
+                    if (max < hits[j]) {
+                        max = (u8)hits[j];
                     }
                 }
-                if (max_h != 0) {
-                    int n = 0;
-                    int pick;
-                    int t;
-                    t = max_h;
-                    /* DEBT(ORDER): initialize the tie count before comparing hit totals. */
-                    __asm__("" : "+r"(t) : "r"(n));
+                if (max != 0) {
+                    int k;
+                    int num = 0;
+                    s64 most = max; /* DEBT(FAKE): a 64-bit copy of max for this loop only; the natural form without it has distance 4 */
+
                     for (j = 0; j < 31; j++) {
-                        if (hits[j] == t) {
-                            n++;
+                        if (hits[j] == most) {
+                            num++;
                         }
                     }
-                    pick = brnd(0x10) % n;
-                    n = 0;
+                    k = brnd(16) % num;
+                    num = 0;
                     for (j = 0; j < 31; j++) {
-                        if (hits[j] == max_h) {
-                            n++;
-                            if (n > pick) {
+                        if (hits[j] == max) {
+                            num++;
+                            if (num > k) {
                                 hits[j]--;
                                 if (hits[j] <= 0) {
                                     hits[j] = 0;
@@ -644,60 +637,59 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             }
         }
     }
-
     mask = 0;
-    cmd = 0;
+    t = 0;
     for (i = 0; i < 31; i++) {
-        r = recs[i];
-        if (r != 0 && hits[i] > 0) {
-            BtlChr *tc;
+        slot = recs[i];
+        if (slot != 0 && hits[i] > 0) {
             int mode;
+
             mask |= 1 << i;
-            tc = MsGetChr(i);
+            c = MsGetChr(i);
             sub_cmd_id = 0;
             mode = 0;
             switch (kind) {
             case 0x20:
                 if (flag != 0) {
-                    mode = 1;
                     sub_cmd_id = 0x3060;
+                    mode = 1;
                 } else {
                     sub_cmd_id = 0x30EB;
                 }
                 break;
             case 0x30:
                 if (flag != 0) {
-                    mode = 1;
                     sub_cmd_id = 0x3061;
+                    mode = 1;
                 } else {
                     sub_cmd_id = 0x30EC;
                 }
                 break;
             case 0x40:
                 if (flag != 0) {
-                    mode = 1;
                     sub_cmd_id = 0x3062;
+                    mode = 1;
                 } else {
                     sub_cmd_id = 0x30ED;
                 }
                 break;
             case 0x50:
                 if (flag != 0) {
-                    mode = 1;
                     sub_cmd_id = 0x3112;
+                    mode = 1;
                 } else {
                     hits[i] = 0;
-                    r->count = r->first;
+                    slot->count = slot->first;
                 }
                 break;
             case 0x22:
                 if (flag != 0) {
-                    if (r->b16 != 0) {
-                        mode = 1;
+                    if (slot->b16 != 0) {
                         sub_cmd_id = 0x3064;
+                        mode = 1;
                     } else {
-                        mode = 2;
                         sub_cmd_id = 0x310E;
+                        mode = 2;
                     }
                 } else {
                     sub_cmd_id = 0x310A;
@@ -705,12 +697,12 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case 0x32:
                 if (flag != 0) {
-                    if (r->b16 != 0) {
-                        mode = 1;
+                    if (slot->b16 != 0) {
                         sub_cmd_id = 0x3065;
+                        mode = 1;
                     } else {
-                        mode = 2;
                         sub_cmd_id = 0x310F;
+                        mode = 2;
                     }
                 } else {
                     sub_cmd_id = 0x310B;
@@ -718,12 +710,12 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case 0x42:
                 if (flag != 0) {
-                    if (r->b16 != 0) {
-                        mode = 1;
+                    if (slot->b16 != 0) {
                         sub_cmd_id = 0x3066;
+                        mode = 1;
                     } else {
-                        mode = 2;
                         sub_cmd_id = 0x3110;
+                        mode = 2;
                     }
                 } else {
                     sub_cmd_id = 0x310C;
@@ -731,55 +723,52 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case 0x52:
                 if (flag != 0) {
-                    if (r->b16 != 0) {
-                        mode = 1;
+                    if (slot->b16 != 0) {
                         sub_cmd_id = 0x3067;
+                        mode = 1;
                     } else {
-                        mode = 2;
                         sub_cmd_id = 0x3111;
+                        mode = 2;
                     }
                 } else {
                     sub_cmd_id = 0x310D;
                 }
                 break;
             case 0x25:
-                sub_cmd_id = cmd_id;
+                sub_cmd_id = cmd;
                 break;
             }
-            r->limitMode = mode;
+            slot->limitMode = mode;
             if (sub_cmd_id != 0) {
-                r->first = 0;
-                cmd = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
-                MsCalcDamage(id, chr, i, tc, cmd, sub_cmd_id, r, 0, &out0, &out1, hits[i]);
+                slot->first = 0;
+                t = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
+                MsCalcDamage(id, chr, i, c, t, sub_cmd_id, slot, 0, &out1, &out2, hits[i]);
             }
         }
     }
-
     chr->targets = mask;
-    if (sub < cc->actionCount) {
-        cc->actions[sub].targets = mask;
+    if (sub < command->actionCount) {
+        command->actions[sub].targets = mask;
     }
     chr->limitBonusOn = 0;
-
-    if (drain_rec != 0 && cmd != 0) {
-        u8 *rlist;
+    if (special != 0 && t != 0) {
         for (i = 0; i < 31; i++) {
             hits[i] = 0;
         }
-        rlist = MsGetTargetRandomList(id, &rand_cnt, 1);
-        btl.effects.bytes.randomTargetCount = rand_cnt;
-        for (i = 0; i < rand_cnt; i++) {
-            u8 tid = rlist[i];
-            r = recs[tid];
+        list = MsGetTargetRandomList(id, &total, 1);
+        btl.effects.bytes.randomTargetCount = total;
+        for (i = 0; i < total; i++) {
+            int k = list[i];
+
+            slot = recs[k];
             for (j = 0; j < 3; j++) {
-                drain[j] = -r->ent[hits[tid]].value[j];
+                damage[j] = -slot->ent[hits[k]].value[j];
             }
-            MsCalcDrainResult(id, chr, cmd, drain_rec, drain, 0);
-            hits[tid]++;
+            MsCalcDrainResult(id, chr, t, special, damage, 0);
+            hits[k]++;
         }
     }
-
-    return cnt;
+    return n;
 }
 
 void MsRikkuLimitReadDone(CdReadRequest *req)
@@ -808,41 +797,35 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
 
 int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
 {
+    BattleAction *act;
     int items[2];
+    int n;
     int i;
     int j;
     int cmd;
-    int tgt;
+    int targets;
     int ret;
+    int item;
 
     if (c->readPending != 0) {
         ret = 1;
     } else if (c->params.mixResolved != 0) {
-        ret = (s8)c->fF5 != 0;
+        ret = c->fF5 != 0;
     } else {
-        register BattleAction *sub __asm__("s0"); /* DEBT(REG): retain the first action in s0 across command lookups */
-        int cnt;
-        u32 n = e->actionCount;
-        int ff = 0xFF;
-        items[0] = ff;
-        items[1] = ff;
-        cnt = 0;
-        for (i = 0; i != (int)n;) {
-            u16 *p = &e->actions[i].commandIds[0];
-            for (j = 0; j < 2; j++, p++) {
-                u16 v = *p;
-                if (v != 0xFF && v != 0x311E && v != 0x3001 && cnt < 2) {
-                    items[cnt] = v;
-                    cnt++;
+        items[0] = 0xFF;
+        items[1] = 0xFF;
+        n = 0;
+        for (i = 0; i < e->actionCount; i++) {
+            act = &e->actions[i];
+            for (j = 0; j < 2; j++) {
+                item = act->commandIds[j];
+
+                if (item != 0xFF && item != 0x311E && item != 0x3001 && n < 2) {
+                    items[n++] = item;
                 }
             }
-            i++;
-            if (i >= (int)n) {
-                break;
-            }
         }
-        sub = &e->actions[0];
-        if (cnt < 2) {
+        if (n < 2) {
             MsSaveItemUse(items[0], -1);
             cmd = items[0];
         } else {
@@ -856,43 +839,26 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
             if (items[1] < 0) {
                 items[1] = 0;
             }
-            {
-                MixCommandRow *row;
-                int x = items[0];
-                int y = items[1];
-
-                if (x > y) {
-                    int tmp = x;
-
-                    x = y;
-                    y = tmp;
-                    items[0] = x;
-                    items[1] = y;
-                }
-                row = MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0);
-                cmd = row->commandIds[items[0]];
+            if (items[0] > items[1]) {
+                item = items[0];
+                i = items[1];
+                items[0] = i;
+                items[1] = item;
             }
+            cmd = ((MixCommandRow *)MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0))->commandIds[items[0]];
         }
-        {
-            int one = 1;
-            int ff = 0xFF;
-            /* DEBT(REG): hold the actor ID in a0 for MsGetCommandTarget. */
-            register int a0 __asm__("$4");
-            e->actions[0].commandIds[0] = cmd;
-            e->actionCount = one;
-            a0 = id;
-            /* DEBT(ORDER): prepare the actor before clearing the second command. */
-            __asm__("" : "+r"(a0));
-            sub->commandIds[1] = ff;
-            tgt = MsGetCommandTarget(a0, cmd, -1, 1);
-        }
-        sub->targets = tgt;
-        MsSetTargetDir(id, tgt);
-        if (tgt != 0 && cnt >= 2) {
+        act = e->actions;
+        e->actionCount = 1;
+        act->commandIds[0] = cmd;
+        act->commandIds[1] = 0xFF;
+        targets = MsGetCommandTarget(id, cmd, -1, 1);
+        act->targets = targets;
+        MsSetTargetDir(id, targets);
+        if (targets != 0 && n >= 2) {
             MsSetSaveCommand(id, cmd, 1);
         }
-        ret = tgt == 0;
         c->params.mixResolved = 1;
+        ret = targets == 0;
     }
     return ret;
 }
