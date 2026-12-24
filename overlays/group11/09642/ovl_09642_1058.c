@@ -25,23 +25,23 @@ extern int effect_script_run(EffectScript *);
 
 void shiva_summon_short_script_task(P8Task *task)
 {
-    Scene9642 *w = g_scene_work;
-    int r;
+    Scene9642 *work = g_scene_work;
+    int finished;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    r = effect_script_run(&g_scene_script);
+    finished = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
-    if (r == 0) {
-        copy_vec4_a3(w->transforms[0].r[3].f, w->poses[0].position.f);
-        copy_vec4_a3(w->transforms[1].r[3].f, w->poses[1].position.f);
-        copy_vec4_a3(w->transforms[2].r[3].f, w->poses[2].position.f);
+    if (finished == 0) {
+        copy_vec4_a3(work->transforms[0].r[3].f, work->poses[0].position.f);
+        copy_vec4_a3(work->transforms[1].r[3].f, work->poses[1].position.f);
+        copy_vec4_a3(work->transforms[2].r[3].f, work->poses[2].position.f);
         effect_motion_seq_update(&g_yuna_motion_seq);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_motion_seq_update(&g_cloak_motion_seq);
         effect_camera_update_all();
     } else {
-        w->finished = 1;
+        work->finished = 1;
         effect_task_free(task);
     }
 }

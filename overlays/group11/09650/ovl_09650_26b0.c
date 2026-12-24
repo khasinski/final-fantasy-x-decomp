@@ -1,13 +1,9 @@
 #include "common.h"
 #include "ovl_resident.h"
 #include "scene.h"
+#include "effect_target_table.h"
 
-typedef struct {
-    int w00;
-    int count;
-} Info968;
-
-extern Info968 g_targets;
+extern EffectTargetTable g_targets;
 extern u8 g_particle_mgr[];
 
 extern void effect_target_get_bone_pos(int, int, int, void *);

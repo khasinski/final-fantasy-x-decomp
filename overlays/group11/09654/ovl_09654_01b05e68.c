@@ -6,9 +6,9 @@ extern void zanmato_screen_overlay_sync_cam(P8PObj *);
 void zanmato_screen_overlay_start(void)
 {
     P8PObj *overlay = &g_state_db20->particles.objects[2];
-    float s = effect_camera_get_depth_scale() * 0.0005f;
+    float scale = effect_camera_get_depth_scale() * 0.0005f;
 
-    particle_mgr_start(g_particle_mgr, overlay, 2, 0, 0, 0, s);
+    particle_mgr_start(g_particle_mgr, overlay, 2, 0, 0, 0, scale);
     overlay->mode = 2;
     overlay->on_tick = zanmato_screen_overlay_sync_cam;
 }

@@ -4,23 +4,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09751
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B00F08 (14 functions)
  */
-#include "oef_overlay.h"
-
-typedef struct P51Part {
-    u8 pad00[8];
-    int cnt;           /* 0x08 */
-    u8 pad0C[0x12];
-    u16 enabled;       /* 0x1E */
-    u8 pad20[0x20];
-    union {
-        float f[4];
-        u_long128 q;
-    } position_09751;        /* 0x40 */
-    int rotation[3];   /* 0x50 */
-    int flag5C;        /* 0x5C */
-    float scale[4];    /* 0x60 */
-    u8 pad70[0x10];
-} P51Part;
+#include "oef_particle_slot.h"
 
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
@@ -31,7 +15,7 @@ extern void *g_sound_cue_0;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_particle_heap_mem[];
 extern u8 g_ppp_packet_mem[];
-extern P51Part g_attached_parts[16];
+extern OefParticleSlot g_attached_parts[16];
 extern int g_effect_frame;
 extern int g_caster_id;
 extern PenanceActor g_caster_actor;
@@ -39,27 +23,27 @@ extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
 
 void pppGetRotMatrixY(void *mtx, int angle);
-void sceVu0ApplyMatrix(void *out, void *m, void *in);
+void sceVu0ApplyMatrix(void *out, void *matrix, void *in);
 float MsGetChrBtlDir(int id);
 int MsEffectMotionLevel(int id);
-void MsEffectEndMotion(int h, int v);
-int MsEffectSetMotion(int h, int v);
+void MsEffectEndMotion(int id, int motion);
+int MsEffectSetMotion(int id, int motion);
 int MsGetEff2Chr(int id);
 int op_et_cue_busy_check(int id);
-int op_oef2_se_on(void *h, int a, int b);
+int op_oef2_se_on(void *se, int pan, int volumeScale);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
-void Ch_ModelSetHide(void *h, int a, int b);
+void Ch_ModelSetHide(void *chr, int index, int hide);
 float frnd(void);
 
-P51Part *particle_slot_pool_alloc(P51Part *p, int n)
+OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
 {
     do {
-        if (p->enabled == 0) {
-            return p;
+        if (slot->effect.enabled == 0) {
+            return slot;
         }
-        p++;
-    } while (--n);
+        slot++;
+    } while (--count);
     return 0;
 }
 
@@ -70,70 +54,44 @@ void vec3_from_yaw_len(float *out, int angle, float len)
 
 void separation_cue_resources(void *res)
 {
-    void **p0 = &g_sound_cue_0;
+    void **cue0 = &g_sound_cue_0;
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *p0 = op_oef2_a_get(res, 6, 0);
+    *cue0 = op_oef2_a_get(res, 6, 0);
 }
 
-void penance_actor_init(PenanceActor *e, int chr)
+void penance_actor_init(PenanceActor *actor, int chr)
 {
-    int v;
-    int pad[4];
+    int yaw;
+    int pad[4]; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
 
-    e->id = chr;
+    actor->id = chr;
     if (chr != 255) {
-        e->handle = MsGetChrHandle(e->id);
-        v = (int)(MsGetChrBtlDir(e->id) * 32768.0f / 3.1415927f);
-        e->yaw = v;
-        e->battleYaw = v;
+        actor->handle = MsGetChrHandle(actor->id);
+        yaw = (int)(MsGetChrBtlDir(actor->id) * 32768.0f / 3.1415927f);
+        actor->yaw = yaw;
+        actor->battleYaw = yaw;
     }
 }
 
-void penance_actor_set_motion(PenanceActor *e, int motion)
+void penance_actor_set_motion(PenanceActor *actor, int motion)
 {
-    if (e->id != 255) {
-        e->frame = 0;
-        e->motion = motion;
-        e->endFrame = MsEffectSetMotion(e->id, motion);
+    if (actor->id != 255) {
+        actor->frame = 0;
+        actor->motion = motion;
+        actor->endFrame = MsEffectSetMotion(actor->id, motion);
     }
 }
 
-void particle_slot_start_transform(P51Part *o, int id,
-    float x, float y, float z, float rx, float ry, float rz,
-    float sx, float sy, float sz)
-{
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart((struct PppMngFull *)o, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    o->rotation[0] = (int)rx;
-    o->rotation[1] = (int)ry;
-    o->position_09751.f[0] = x;
-    o->rotation[2] = (int)rz;
-    o->position_09751.f[1] = y;
-    o->position_09751.f[2] = z;
-    o->scale[0] = sx;
-    o->scale[1] = sy;
-    o->scale[2] = sz;
-    o->position_09751.f[3] = 1.0f;
-    o->enabled = 1;
-    o->flag5C = 1;
-    o->scale[3] = 1.0f;
-}
+#include "oef_slot_start.inc.c"
 
-void particle_slot_update_active(P51Part *o)
-{
-    if (o->enabled != 0) {
-        pppSetMatrix((Slot80 *)o);
-        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        if (_pppRunPart((Slot80 *)o, PARTICLE_STEP_CALLBACKS) != 0) {
-            o->enabled = 0;
-        }
-    }
-}
+#define SHARED_FN particle_slot_update_active
+#define SHARED_S1 g_particle_heap_mgr
+#include "shared/func_01B00B28_09748.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
 
 int separation_init(int eff_id)
 {
@@ -159,14 +117,12 @@ int effect_callback08_stub(void)
 
 int separation_update(void)
 {
-    unsigned n;
-    P51Part *p;
-    float s;
-    float a;
-    float r4;
-    float k;
-    float b;
-    float v[4];
+    unsigned frame;
+    OefParticleSlot *part;
+    float yaw;
+    float random;
+    float scale;
+    float offset[4];
 
     if (g_cue_done == 0) {
         if (op_et_cue_busy_check(g_effect_id) != 0) {
@@ -213,22 +169,22 @@ int separation_update(void)
     case 202:
         break;
     }
-    n = g_effect_frame - 5;
-    if (n < 300 && (n & 7) == 0) {
-        p = particle_slot_pool_alloc(g_attached_parts, 16);
-        if (p != 0) {
-            a = frnd() - 1.0f;
-            a = a * 1000.0f + 5000.0f;
-            s = frnd() - 1.0f;
-            s = s * 65536.0f;
-            vec3_from_yaw_len(v, (int)s, a);
-            v[1] = v[0];
-            a = frnd() - 1.0f;
-            v[0] = a * 25000.0f;
-            b = frnd() - 1.0f; b = 0.15f + b * 0.075f;
-            particle_slot_start_transform(p, 0, v[0], v[1], v[2], 0.0f, s, 0.0f, b, b, b);
+    frame = g_effect_frame - 5;
+    if (frame < 300 && (frame & 7) == 0) {
+        part = particle_slot_pool_alloc(g_attached_parts, 16);
+        if (part != 0) {
+            random = frnd() - 1.0f;
+            random = random * 1000.0f + 5000.0f;
+            yaw = frnd() - 1.0f;
+            yaw = yaw * 65536.0f;
+            vec3_from_yaw_len(offset, (int)yaw, random);
+            offset[1] = offset[0];
+            random = frnd() - 1.0f;
+            offset[0] = random * 25000.0f;
+            scale = frnd() - 1.0f; scale = 0.15f + scale * 0.075f;
+            particle_slot_start_transform(part, 0, offset[0], offset[1], offset[2], 0.0f, yaw, 0.0f, scale, scale, scale);
         }
-        if (n == 0) {
+        if (frame == 0) {
             op_oef2_se_on(g_sound_cue_0, 64, 256);
         }
     }
@@ -240,9 +196,9 @@ int separation_update(void)
 
 int separation_draw(void)
 {
-    float m[16];
-    union { float f[4]; u_long128 q; } t;
-    P51Part *p;
+    float boneMatrix[16];
+    union { float f[4]; u_long128 q; } localPosition;
+    OefParticleSlot *part;
     int i;
 
     if (g_motion_ready == 0) {
@@ -256,14 +212,14 @@ int separation_draw(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
     i = 16;
-    p = g_attached_parts;
-    Ch_ElemGetMatrix(g_caster_actor.handle, 6, m);
-    for (; i != 0; i--, p++) {
-        if (p->enabled != 0) {
-            t.q = p->position_09751.q;
-            sceVu0ApplyMatrix(&p->position_09751, m, &t);
-            particle_slot_update_active(p);
-            p->position_09751.q = t.q;
+    part = g_attached_parts;
+    Ch_ElemGetMatrix(g_caster_actor.handle, 6, boneMatrix);
+    for (; i != 0; i--, part++) {
+        if (part->effect.enabled != 0) {
+            localPosition.q = part->savedPose.position;
+            sceVu0ApplyMatrix(part->effect.position, boneMatrix, &localPosition);
+            particle_slot_update_active(part);
+            part->savedPose.position = localPosition.q;
         }
     }
     if (g_caster_actor.motion == 202 && g_caster_actor.frame == g_caster_actor.endFrame) {

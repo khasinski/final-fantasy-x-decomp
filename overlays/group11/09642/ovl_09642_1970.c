@@ -18,24 +18,24 @@ void shiva_summon_short_cloak_sparkle_step(void)
     VecF rot;
     VecF offset;
     VecF bone_pos;
-    Scene9642 *w = g_scene_work;
+    Scene9642 *work = g_scene_work;
 
     rot.x = 0.0f;
-    rot.y = w->heading;
+    rot.y = work->heading;
     rot.z = 0.0f;
     rot.w = 0.0f;
     offset.x = 1.0f;
     offset.y = 0.0f;
     offset.z = 0.0f;
     offset.w = 1.0f;
-    vec3_add_rotated_offset(&rot, &w->poses[2].position.v, &offset);
+    vec3_add_rotated_offset(&rot, &work->poses[2].position.v, &offset);
 
-    if (w->emissionFrames > 0) {
+    if (work->emissionFrames > 0) {
         ShapeAnimation **shape_anim;
         ShapeAnimation *tex;
         int i;
 
-        w->emissionFrames--;
+        work->emissionFrames--;
         shape_anim = particle_mgr_get_shape_anim(&g_particle_mgr, 3);
         tex = *shape_anim;
         for (i = 0; i < 2; i++) {

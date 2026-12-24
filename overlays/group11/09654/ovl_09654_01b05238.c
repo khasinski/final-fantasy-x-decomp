@@ -65,11 +65,11 @@ void zanmato_spawn_slice_sparks(int target_idx, int alpha, float height)
             p->acceleration[2] = p->velocity[2] * drag;
             p->accelerationScale = accel_scale;
             {
-                float s = op_random(0.025f) + 0.15f;
+                float scale = op_random(0.025f) + 0.15f;
                 p->life = 0x1B;
                 p->endColor.rgba[3] = alpha;
                 p->colorDuration = 0;
-                p->baseScale = s;
+                p->baseScale = scale;
             }
         }
     } while (i <= 0);
