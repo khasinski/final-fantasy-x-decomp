@@ -89,11 +89,11 @@ void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback
 extern int g_SceFsIobSema;
 extern int g_SceFsSemaSlotsSema;
 
-void op_rt_m(void *a, void *b, void *c, void *d);
-void op_rt_m_xyz(void *a, void *b, void *c, void *d);
-void op_rt_m_xzy(void *a, void *b, void *c, void *d);
-void op_rt_m_yzx(void *a, void *b, void *c, void *d);
-void op_rt_m_zxy(void *a, void *b, void *c, void *d);
+void op_rt_m(void *dst, void *src, void *angles, void *translation);
+void op_rt_m_xyz(void *dst, void *src, void *angles, void *translation);
+void op_rt_m_xzy(void *dst, void *src, void *angles, void *translation);
+void op_rt_m_yzx(void *dst, void *src, void *angles, void *translation);
+void op_rt_m_zxy(void *dst, void *src, void *angles, void *translation);
 
 void cdDelayThreadAlarm(void);
 extern SifClientData g_PadRpcClients[2];

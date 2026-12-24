@@ -483,13 +483,13 @@ typedef float T6_Row[4]; /* one matrix row / vector */
 extern s8 g_OpEtTexLoadTrigger;
 
 /* ---- op_oef2_sep_wave_load ---- */
-int op_oef2_sep_is_loaded(Oef2SoundCue *o);
+int op_oef2_sep_is_loaded(Oef2SoundCue *cue);
 
 /* ---- op_oef2_sep_wave_load_all ---- */
-int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
+int op_oef2_sep_wave_load(Oef2SoundCue *cue, int flags);
 
 /* ---- op_oef2_sound_cue_multi ---- */
-int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
+int op_oef2_sound_cue_push(Oef2SoundCue *cue, int flags);
 
 /* ---- op_oef2_sound_cue_check ---- */
 

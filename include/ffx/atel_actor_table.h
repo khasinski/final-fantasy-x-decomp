@@ -108,7 +108,7 @@ int AtelGetBinHdrExpandMusic(ScrBlobQ *p);
 extern char g_AtelStrLoadMusicStart[];
 extern char g_AtelStrLoadMusicSyncWait[];
 extern u64 g_GsEnvTex1EntryReg;
-void op_packet_add_ot_main(void *p, int a, int b, int c);
+void op_packet_add_ot_main(void *pkt, int qwc, int prio, int unused);
 extern u16 g_TkVibrateMask;
 void Sg_DrawSetFrame(void);
 GsDmaPkt *Sg_GsEnd2(void);
