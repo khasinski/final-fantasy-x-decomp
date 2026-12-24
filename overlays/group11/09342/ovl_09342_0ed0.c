@@ -10,7 +10,7 @@ extern TargetMotion_09342 g_target_launches[];
 extern u8 g_particle_mgr[];
 extern u8 *g_ppp_packet_buf;
 
-extern void *MsGetWeaponHandle(u32, int);
+extern void *MsGetWeaponHandle(int, int);
 
 
 void earthquake_crack_set_all_draw_situation(int a0);

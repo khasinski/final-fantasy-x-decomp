@@ -11,7 +11,7 @@ extern ShapeDrawParams g_shape_draw_work;
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 extern unsigned long g_GsEnvInitPacket[];
-extern void op_packet_add_ot_model(void *, u32, s32, int);
+extern void op_packet_add_ot_model(void *, s32, s32, int);
 
 static inline void hazeSetFlags(KeHazeArg *a, s32 flags)
 {

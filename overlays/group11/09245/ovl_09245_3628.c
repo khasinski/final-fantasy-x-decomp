@@ -27,7 +27,7 @@ extern HeaveLaunchWork g_launch_task;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-void MsSetChrShadow(u8, s32);
+void MsSetChrShadow(s32, s32);
 int MsCheckChrDisableJump(s32);
 
 void heave_build_ground_omd(void *, EgoVec *, EgoIVec *);

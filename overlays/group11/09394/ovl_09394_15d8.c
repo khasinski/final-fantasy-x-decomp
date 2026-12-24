@@ -22,7 +22,7 @@ extern EffectScriptWord g_scene_script_code[];
 extern u8 *g_shape_packet_ptr;
 extern int g_effect_id;
 extern P8PppMgr g_particle_mgr;
-extern int g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;

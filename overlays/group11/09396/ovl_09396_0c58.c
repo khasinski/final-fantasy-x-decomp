@@ -18,7 +18,7 @@ extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 
 u8 *particle_mgr_get_resource(void *a0, int a1);
-void op_md_tex0_reset(int a0, u64 a1);
+void op_md_tex0_reset(void *a0, u64 a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 
 void mind_blast_cleanup_stub(void);
@@ -66,7 +66,7 @@ void mind_blast_rebind_shatter_tex0(void)
 
     for (i = 3; i < 0x36; i++) {
         u8 *p = particle_mgr_get_resource(g_particle_mgr, i);
-        op_md_tex0_reset(*(int *)(p + 0x1C), 0x000664A21A00ULL);
+        op_md_tex0_reset(*(void **)(p + 0x1C), 0x000664A21A00ULL);
     }
 }
 

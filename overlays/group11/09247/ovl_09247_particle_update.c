@@ -10,8 +10,8 @@ extern float g_pppWorldMatrix[16];
 extern float g_pppWorldViewMatrix[16];
 extern float g_pppWorldScreenMatrix[16];
 extern float g_pppChrScale[4];
-extern int g_pppPacketPtr;
-extern int g_ego_packet_ptr;
+extern void *g_pppPacketPtr;
+extern void *g_ego_packet_ptr;
 
 extern void EgoNode_detach(void *);
 

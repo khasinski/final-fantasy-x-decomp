@@ -48,7 +48,7 @@ extern u8 g_ppp_packet_mem[];
 struct Chr;
 struct Vec4;
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
-void pppGetRotMatrixY(float *mtx, int angle);
+void pppGetRotMatrixY(float *mtx, u32 angle);
 #define ROW_SCALE(row, f, ki) \
     OVL_SCALE_XYZ_VF9(row, f, ki)
 

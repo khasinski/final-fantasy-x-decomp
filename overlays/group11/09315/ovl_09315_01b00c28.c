@@ -11,7 +11,7 @@ extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_hit_sound_cmds[];
 
 void seeded_trail_init(SeededTrail *, ShapeAnimation *);
-void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
+void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 void karma_spawn_trails_task(P8Task *arg0) {
     float mat[16];

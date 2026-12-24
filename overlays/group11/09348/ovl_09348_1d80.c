@@ -8,7 +8,7 @@ extern u8 g_particle_prop_ops_cfg1[];
 extern u8 g_particle_prop_ops_cfg2[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern s32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_particle_mgr_cfg1[];
 extern u8 g_particle_mgr_cfg2[];

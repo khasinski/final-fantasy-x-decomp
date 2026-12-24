@@ -25,7 +25,7 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int shield_break_effect_init(void *a0)
+int shield_break_effect_init(int a0)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;

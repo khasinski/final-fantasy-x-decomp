@@ -24,7 +24,7 @@ extern EffectScriptWord g_camera_script_code[];
 extern void *g_shape_packet_ptr;
 extern s32 g_effect_id;
 extern P8PppMgr g_particle_mgr;
-extern s32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern EffectScript g_camera_script;

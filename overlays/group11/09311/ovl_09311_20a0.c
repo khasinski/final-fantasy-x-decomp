@@ -11,7 +11,7 @@ typedef float sceVu0FMATRIX[4][4];
 extern float g_orb_normal_rot_x;
 extern float g_orb_normal_rot_y;
 
-extern void mesh_draw_lit_dual_mode(void *, void *, void *, int, int);
+extern void mesh_draw_lit_dual_mode(void *, void *, void *, u32, int);
 
 void orb_death_mesh_draw_cb(void *arg0, void *arg1)
 {

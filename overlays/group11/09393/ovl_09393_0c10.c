@@ -11,7 +11,7 @@ extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern P8Targets g_targets;
 extern P8PppMgr g_particle_mgr;
-extern int g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern HellbiterWork *g_scene_work;
