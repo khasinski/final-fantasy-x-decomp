@@ -17,23 +17,23 @@ static inline void copy_vec(void *dst, void *src)
 
 void hellfire_bezier_beams_start(void)
 {
-    float v00[4];
-    float v10[4];
-    ParticleScene9607 *w = g_scene_work;
+    float bonePos[4];
+    float target[4];
+    ParticleScene9607 *scene = g_scene_work;
     BlurTrack *blur;
 
-    copy_vec(v10, w->ground);
-    v10[1] -= 30.0f;
+    copy_vec(target, scene->ground);
+    target[1] -= 30.0f;
 
-    effect_target_get_bone_pos(-1, 0x11, 0, v00);
-    hellfire_bezier_beam_init(&w->beams[0], v00, v10, 90.0f);
+    effect_target_get_bone_pos(-1, 0x11, 0, bonePos);
+    hellfire_bezier_beam_init(&scene->beams[0], bonePos, target, 90.0f);
 
-    effect_target_get_bone_pos(-1, 0x37, 0, v00);
-    hellfire_bezier_beam_init(&w->beams[1], v00, v10, -90.0f);
+    effect_target_get_bone_pos(-1, 0x37, 0, bonePos);
+    hellfire_bezier_beam_init(&scene->beams[1], bonePos, target, -90.0f);
 
     effect_task_enqueue(effect_task_alloc(hellfire_bezier_beams_task));
 
-    blur = &w->beamBlur;
+    blur = &scene->beamBlur;
     blur->onFinish = 0;
     blur->start = 0x3C;
     blur->delay = 2;
