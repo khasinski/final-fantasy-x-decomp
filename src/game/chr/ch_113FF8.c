@@ -235,7 +235,6 @@ void Ch_ClothReset(void *a)
     Ch_ClothReset2(a);
 }
 
-/* DEBT(TYPE): global type guessed from the access width only */
 void func_001148E0(float v)
 {
     D_0057F640 = v;
@@ -340,13 +339,11 @@ s8 Ch_ClothGetParaEdit(void)
     return g_ChrClothParaEdit;
 }
 
-/* DEBT(TYPE): global type guessed from the access width only */
 void Ch_ClothSetY(float v)
 {
     g_ChrClothY = v;
 }
 
-/* DEBT(TYPE): global type guessed from the access width only */
 void Ch_ClothSetXZ(float v)
 {
     g_ChrClothXZ = v;

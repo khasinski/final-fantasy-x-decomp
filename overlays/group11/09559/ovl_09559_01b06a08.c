@@ -3,14 +3,7 @@
 #include "oef_overlay.h"
 #include "ffx/op_timed.h"
 #include "externs.h"
-
-typedef struct ChrInfo_09559 {
-    int chr;           /* 0x00 */
-    void *hnd;         /* 0x04 */
-    u8 pad08[0x38];
-    float pos40[4];    /* 0x40 */
-    u8 pad50[0x80];
-} ChrInfo_09559;             /* 0xD0 */
+#include "scene.h"
 
 extern int g_effect_id;
 extern Slot80 g_opening_part;
@@ -90,10 +83,10 @@ extern int g_after_ot3d_handle;
 extern int g_is_battle_567_0;
 extern int g_is_battle_583_0;
 extern int g_is_battle_586_0;
-extern ChrInfo_09559 g_caster_actors[3];
-extern ChrInfo_09559 g_target_actors[];
-extern ChrInfo_09559 g_other_actors[];
-extern ChrInfo_09559 g_summoner_actor;
+extern SceneActor g_caster_actors[3];
+extern SceneActor g_target_actors[];
+extern SceneActor g_other_actors[];
+extern SceneActor g_summoner_actor;
 extern u8 g_sound_oef2_data[];
 extern u8 g_stage_texture_oef2_data[];
 
@@ -105,8 +98,8 @@ int MsGetSummonerNum(int);
 u8 *MsGetBattleList(int, int *);
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
 
-void scene_actor_init_from_chr(ChrInfo_09559 *);
-int scene_actor_find_by_id(ChrInfo_09559 *, int, int);
+void scene_actor_init_from_chr(SceneActor *);
+int scene_actor_find_by_id(SceneActor *, int, int);
 void scene_cue_dual_oef2_textures(void);
 void effect_camera_init_prio8(int);
 void effect_camera_set_active(int);
@@ -156,41 +149,41 @@ int delta_attack_init(int eff_id)
         g_is_battle_395_70 = 0;
     }
 
-    g_caster_actors[0].chr = MsGetEff2Chr(g_effect_id);
-    if (MsGetRamChrMonster(g_caster_actors[0].chr) == 0) {
-        g_caster_actors[1].chr = g_caster_actors[0].chr + 1;
-        g_caster_actors[2].chr = g_caster_actors[0].chr + 2;
+    g_caster_actors[0].id = MsGetEff2Chr(g_effect_id);
+    if (MsGetRamChrMonster(g_caster_actors[0].id) == 0) {
+        g_caster_actors[1].id = g_caster_actors[0].id + 1;
+        g_caster_actors[2].id = g_caster_actors[0].id + 2;
     } else {
-        g_caster_actors[1].chr = g_caster_actors[0].chr - 1;
-        g_caster_actors[2].chr = g_caster_actors[0].chr - 2;
+        g_caster_actors[1].id = g_caster_actors[0].id - 1;
+        g_caster_actors[2].id = g_caster_actors[0].id - 2;
     }
 
     for (i = 0; i < 3; i++) {
-        ChrInfo_09559 *p = &g_caster_actors[i];
+        SceneActor *p = &g_caster_actors[i];
         scene_actor_init_from_chr(p);
-        g_scene_center[0] += p->pos40[0];
-        g_scene_center[2] += p->pos40[2];
+        g_scene_center[0] += p->position.pos[0];
+        g_scene_center[2] += p->position.pos[2];
     }
     g_scene_center[0] /= 3.0f;
     g_scene_center[2] /= 3.0f;
-    g_scene_center[1] = MsGetChrGround(g_caster_actors[0].chr);
+    g_scene_center[1] = MsGetChrGround(g_caster_actors[0].id);
     g_scene_center[3] = 1.0f;
     if (g_is_battle_565_0 != 0) {
-        g_scene_center[0] = g_caster_actors[0].pos40[0];
-        g_scene_center[2] = g_caster_actors[0].pos40[2];
+        g_scene_center[0] = g_caster_actors[0].position.pos[0];
+        g_scene_center[2] = g_caster_actors[0].position.pos[2];
     }
     sceVu0CopyVector(g_initial_scene_center, g_scene_center);
 
     tgt_list = MsGetTargetList(g_effect_id, &g_target_count);
     for (i = 0; i < g_target_count; i++) {
-        g_target_actors[i].chr = tgt_list[i];
+        g_target_actors[i].id = tgt_list[i];
         scene_actor_init_from_chr(&g_target_actors[i]);
     }
 
-    if (MsGetRamChrMonster(g_caster_actors[0].chr) == 0) {
-        g_summoner_actor.chr = MsGetSummonerNum(g_caster_actors[0].chr);
+    if (MsGetRamChrMonster(g_caster_actors[0].id) == 0) {
+        g_summoner_actor.id = MsGetSummonerNum(g_caster_actors[0].id);
     } else {
-        g_summoner_actor.chr = 0xFF;
+        g_summoner_actor.id = 0xFF;
     }
     scene_actor_init_from_chr(&g_summoner_actor);
 
@@ -201,8 +194,8 @@ int delta_attack_init(int eff_id)
         if (scene_actor_find_by_id(g_caster_actors, 3, c) == 0 &&
             scene_actor_find_by_id(g_target_actors, g_target_count, c) == 0 &&
             scene_actor_find_by_id(&g_summoner_actor, 1, c) == 0) {
-            ChrInfo_09559 *p = &g_other_actors[g_other_actor_count++];
-            p->chr = c;
+            SceneActor *p = &g_other_actors[g_other_actor_count++];
+            p->id = c;
             scene_actor_init_from_chr(p);
         }
     }
@@ -261,7 +254,7 @@ int delta_attack_init(int eff_id)
     g_opening_started = 0;
     g_finale_shake_frame = 0x7FFF;
 
-    MsGetDamageInfo(g_effect_id, g_target_actors[0].chr, 0, 0, 0);
+    MsGetDamageInfo(g_effect_id, g_target_actors[0].id, 0, 0, 0);
     {
         int t = g_target_count;
         g_burst_hits_left = t * 5;

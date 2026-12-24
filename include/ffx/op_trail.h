@@ -215,7 +215,7 @@ typedef struct OpPointFifo {
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter);
 void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
-void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
+int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
 
 /* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
 extern char *g_ScePadStateStrTable[8];

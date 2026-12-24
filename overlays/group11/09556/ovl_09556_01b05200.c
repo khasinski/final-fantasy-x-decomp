@@ -3,13 +3,12 @@
 #include "externs.h"
 
 extern void razzia_slash_arc_task(EgoTaskCall *);
-extern void EgoMovMat_init(void *);
 
-static __inline__ void call_EgoMovMat_init(RazziaSpan *obj, EgoNode *parent, EgoVec *start, EgoVec *width, EgoVec *end,
+static __inline__ void ego_mov_mat_init(RazziaSpan *span, EgoNode *parent, EgoVec *start, EgoVec *width, EgoVec *end,
                                            int horizontal)
 {
-    struct { RazziaSpan *obj; EgoNode *parent; EgoVec *start, *width, *end; int horizontal; } m;
-    m.obj = obj;
+    RazziaSpanInit m;
+    m.span = span;
     m.parent = parent;
     m.start = start;
     m.width = width;
@@ -45,8 +44,8 @@ void razzia_slash_arc_start(RazziaSlashArc *o, EgoStdMat *from, EgoVec *end, int
     o->width.v.z = -0.5f;
     o->width.v.w = 1.0f;
 
-    call_EgoMovMat_init(&o->span, &g_scene_root, &o->start, &o->width, end, 0);
-    call_EgoMovMat_init(&o->groundSpan, &g_scene_root, &o->groundStart, &o->width, end, 1);
+    ego_mov_mat_init(&o->span, &g_scene_root, &o->start, &o->width, end, 0);
+    ego_mov_mat_init(&o->groundSpan, &g_scene_root, &o->groundStart, &o->width, end, 1);
 
     o->state = 0;
     o->targetFlying = targetFlying;

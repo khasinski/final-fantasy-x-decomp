@@ -9,5 +9,6 @@
 #define UPDATE_TRAILS bahamut_summon_wing_trails_task
 #define CREATE_TASK effect_task_alloc
 #define QUEUE_TASK effect_task_enqueue
-#define SCENE_TYPE CompactFadeScene
+#define SCENE_TYPE DarkBahamutWork
+#include "scene.h"
 #include "start_trails.inc.c"

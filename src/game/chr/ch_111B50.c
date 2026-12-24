@@ -613,7 +613,7 @@ void Ch_AnimCopy2(Chr *chr)
     }
 }
 
-s8 Ch_SysGetKeepSpeed(void)
+int Ch_SysGetKeepSpeed(void)
 {
     return Sg_GetKeepFps();
 }

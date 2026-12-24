@@ -271,8 +271,8 @@ typedef struct TextItem {
     V4Rgba4 col;
     U3Rect box;
     u8 pad0C[6];
-    u8 f12;
-    u8 f13;
+    u8 fontMode; /* 0, 1 or 3, see TOMsgWindow */
+    u8 clut;     /* low half: edge, high half: fill (guess) */
 } TextItem;
 
 /* CTB window rows move horizontally and vertically in four-frame steps. */
@@ -456,10 +456,10 @@ typedef struct MenuConfigItem {
 
 typedef struct FlagRec {
     s16 rect[4]; /* x, y, width, height */
-    s32 x08; /* plate color 1 */
-    s32 x0C; /* plate color 2 */
-    s32 x10;
-    s32 x14;
+    s32 color0;
+    s32 color1;
+    s32 shapeLeft;  /* guess, see TkMn2DrawCommonPlateL */
+    s32 shapeRight;
 } FlagRec;
 
 /* Position read by TkMn2SeqGetPos. */

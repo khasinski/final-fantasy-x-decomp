@@ -1,41 +1,8 @@
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_types.h"
+#include "shade_pulse.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    int pad0[121];
-    int count;
-} Ovl09536Ctx;
-
-typedef struct {
-    float r0;
-    float g0;
-    float b0;
-    float r1;
-    float g1;
-    float b1;
-    int t0;
-    int d0;
-    int t1;
-    int d1;
-    int id;
-    int d2;
-    unsigned short flags;
-} Ovl09536ColorFade;
-
-typedef struct {
-    unsigned char pad0[0x04];
-    float f04;
-    unsigned char pad08[0x0C];
-    float f14;
-    unsigned char pad18[0x28];
-} Ovl09536Fade;
-
-typedef struct {
-    unsigned char pad0[0x18];
-    unsigned char b18;
-} Ovl09536Task;
 
 extern unsigned char g_ovl_buf[];
 extern unsigned char *g_particle_heap_buf;
@@ -43,16 +10,15 @@ extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_particle_prop_ops[];
 extern unsigned char g_hit_sound_cmds[];
 extern P8MotCmd g_caster_motion_cmds[];
-extern Ovl09536Ctx g_ovl_ctx;
+extern P8Targets g_ovl_ctx;
 extern unsigned char particle_apply_damage[];
 extern P8Motion g_caster_motion_seq;
-extern Ovl09536Fade g_screen_fades[];
-extern Ovl09536ColorFade *g_last_target_shade_pulse;
+extern P8Fade g_screen_fades[];
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_hit_particles[];
 extern unsigned char g_effect_oef2_data[];
 
-extern int bio_fury_main_task(void);
+extern void bio_fury_main_task(P8Task *);
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
@@ -61,12 +27,12 @@ extern int effect_targets_pick_weighted_hits(signed char *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern Ovl09536Task *effect_task_alloc(int (*)(void));
-extern void effect_task_enqueue(Ovl09536Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
-extern void effect_screen_fade_gray_start(Ovl09536Fade *, float, float, int, int);
-extern void effect_target_shade_pulse_start(Ovl09536ColorFade *);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
+extern void effect_target_shade_pulse_start(TargetShadePulse *);
 
 int bio_fury_scene_init(void) {
     signed char targets[16];
@@ -76,9 +42,9 @@ int bio_fury_scene_init(void) {
     unsigned char *p;
     P8PppMgr *mgr;
     P8PObj *obj;
-    Ovl09536ColorFade *cf;
-    Ovl09536Fade *f;
-    Ovl09536Task *t;
+    TargetShadePulse *cf;
+    P8Fade *f;
+    P8Task *t;
     float base_f;
 
     p = g_ovl_buf;
@@ -90,11 +56,11 @@ int bio_fury_scene_init(void) {
     effect_targets_pick_weighted_hits(targets);
 
     obj = g_hit_particles;
-    cf = (Ovl09536ColorFade *)(p + 0x140400);
+    cf = (TargetShadePulse *)(p + 0x140400);
     delay = 0;
     base_f = effect_target_get_yaw(-1);
 
-    for (i = 0; i < g_ovl_ctx.count; i++) {
+    for (i = 0; i < g_ovl_ctx.total; i++) {
         int id = targets[i];
         float scale = (op_random_p(0.2f) + 1.0f) * 0.12f;
         void *slot;
@@ -114,14 +80,14 @@ int bio_fury_scene_init(void) {
         effect_sound_seq_init(slot, g_effect_oef2_data, g_hit_sound_cmds);
         obj->attachment = slot;
 
-        cf->r0 = 0.5f;
-        cf->g0 = 1.3f;
-        cf->b0 = 0.5f;
-        cf->t0 = 32;
-        cf->d0 = delay + 12;
-        cf->t1 = 16;
-        cf->d1 = 58;
-        cf->id = id;
+        cf->inner[0] = 0.5f;
+        cf->inner[1] = 1.3f;
+        cf->inner[2] = 0.5f;
+        cf->inDuration = 32;
+        cf->inDelay = delay + 12;
+        cf->outDuration = 16;
+        cf->outDelay = 58;
+        cf->target = id;
         effect_target_shade_pulse_start(cf);
         g_last_target_shade_pulse = cf;
 
@@ -136,13 +102,13 @@ int bio_fury_scene_init(void) {
 
     f = g_screen_fades;
     effect_screen_fade_gray_start(&f[0], 1.0f, 0.5f, 8, 0);
-    f[0].f14 = 0.7f;
+    f[0].end[1] = 0.7f;
     effect_screen_fade_gray_start(&f[1], 0.5f, 1.0f, 16, delay + 20);
-    f[1].f04 = 0.7f;
+    f[1].start[1] = 0.7f;
 
     effect_set_map_color_mod(1);
     t = effect_task_alloc(bio_fury_main_task);
-    t->b18 = 2;
+    t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }

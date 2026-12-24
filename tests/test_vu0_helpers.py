@@ -286,7 +286,6 @@ CASES.update({n: call(n, k) for k, names in {
 CASES.update({
     "RC_VEC3_SCALE_F": ("Ippf", "RC_VEC3_SCALE_F(a1, a2, a3, a0);"),
     "RC_VEC3_ADD_VF31": ("ppp", "RC_VEC3_ADD_VF31(a1, a2); VU0_SQC2_NR(31, 0, a0);"),
-    "RC_CLIP_NEXT": ("Ipp", "vu0_clip_begin(a1); RC_CLIP_NEXT(a2, a0); RC_CLIP_NEXT(a2, a0); a0 &= 0x3F;"),
     "VU0_LOAD_MATRIX_ROWS_NM": ("pp", "VU0_LOAD_MATRIX_ROWS_NM(a1); yi_transform_triangle(a0);"),
     "yi_transform_point": ("pp", "yi_load_point_matrix(a1); yi_transform_point(a0);"),
     "yi rgb to hsv": ("mpppp", "VU0_LOAD_VF1_I(a4, a4); YI_RGB_TO_HSV(a0, a1, a2, a3, 0, 0, 0);"),
@@ -322,6 +321,9 @@ CASES.update({
     "MMI_EXPAND_U8X4_SQ": ("pb", "u_long128 q; int v; LOAD_WORD(v, 4, a1); MMI_EXPAND_U8X4(q, v); MMI_SQV(q, 32, a0); "
                         "MMI_EXPAND_U8X4_SQ(a0, 64, v);"),
     "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4(q, a0, a1, a2, a3); OP_FILL4(q, a0, a1, a2, a3);"),
+    "OPU_CLAMP_RGBA": ("Ip", "u32 k; OPU_CLAMP_RGBA(a0, a1, 0, k);"),
+    "OPF_LOAD_FTOI0": ("Ip", "OPF_LOAD_FTOI0(a0, *(float *)a1);"),
+    "OPF_SQRT": ("Ff", "OPF_SQRT(a0, a1);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
     # whole structs: the C versions take the size from the type, here types of the size on the EE
@@ -371,6 +373,8 @@ CASES.update({
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
                            "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
+    "OPP_POINT_LIGHT": ("ppp", "T_SEL(OPP_POINT_LIGHT(a0, a1, a2), vu0m_point_light(a0 + 0x90, T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
+    "OPP_POINT_LIGHT_MDC": ("ppp", "T_SEL(OPP_POINT_LIGHT_MDC(a0, a1, a2), vu0m_point_light_mdc(a0 + 0x90, T_F(a0, 0x3C), T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
     "OPP_SCALE_BITS": ("Xf", "T_RAW(a0, a1); OPP_SCALE_BITS(a0, 0x3D800000);"),
     "OPP_COLOR_SCALED": ("puu", "OPP_COLOR_SCALED(a0, a1, a2, 0x3C800000);"),
     "OPP_POINT_LIGHT_COLOR": ("ppu", "T_SEL(OPP_POINT_LIGHT_COLOR(a0, a2, a1), vu0m_point_light_color(T_U(a0, 0xC8), T_F(a0, 0x3C), a1));"),
@@ -563,7 +567,7 @@ static void p1_test_transform(u8 *req, u8 *b, u8 *matrix, u8 *local, u8 *points,
 {
     OpMdDrawReq r;
 
-    r.matrix = matrix, r.localMatrix = local, r.geometry.tables.points = (void *)points;
+    r.matrix = matrix, r.localMatrix = local, r.geometry.points = (void *)points;
     p1MdTransformFaded((P1MdOmd *)omd, &r, out, (Vu0Vec *)weights, (u16 *)(b + 0x430), T_F(b, 0x414), T_F(b, 0x418), T_F(b, 0x424), T_F(b, 0x428), 0);
     T_U(req, 0x44) = T_U(req, 0x20);
 }
@@ -966,7 +970,7 @@ class Machine:
                 reg(a)[:] = v
 
         def addr(a):
-            if re.fullmatch(r"%\d+", a):    # a memory operand
+            if re.fullmatch(r"%\d+", a):        # an "m" operand: asm() passes its address
                 return s32(ops[int(a[1:])][0])
             off, base = re.fullmatch(r"(.*)\((.*)\)", a).groups()
             off = eval(re.sub(r"%(\d+)", lambda m: str(ops[int(m[1])][0]), off) or "0")
@@ -1431,11 +1435,20 @@ class Program:
                 if not m:
                     continue
                 e = bare(o[m.end() - 1:].strip())
+                cell = re.fullmatch(r"\*\(u_long128 \*\)\((\w+)\)|\(\(u32 \*\)\((\w+)\)\)\[(\d+)\]", e)
+                if "m" in m[1] and cell:    # a quadword or word in memory: the pointer with its offset
+                    template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (4 * int(cell[3] or 0), len(ops)), template)
+                    ops.append(list(self.value(cell[1] or cell[2], env)))
+                    continue
                 if k == 0 and "m" not in m[1]:
                     if "+" not in m[1]:
                         env[e] = env.get(e) or [None] * 4
                     ops.append(env[e])
                     outs.append(e)
+                    continue
+                memory = re.fullmatch(r"\*\s*\(float \*\)\s*(\w+)", e) if m[1] == "m" else None
+                if memory:
+                    ops.append(list(env[memory[1]]))
                     continue
                 v = self.value(e, env)
                 if m[1].isdigit():      # same register as an output

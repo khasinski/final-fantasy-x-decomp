@@ -551,40 +551,32 @@ int MsSetDeath(int id, int arg1) {
             MsEffectResetMotionDisable(c);
             MsResetChrPos(id, c);
             MsSetDeathProcess(id, c);
-            if (c->f109 != 1) {
-                if (c->f109 == 6) {
-                    goto L_type6; /* DEBT(GOTO): preserve ee-gcc CFG */
+            switch (c->f109) {
+            case 1:
+                if (c->condition.bytes.escaped) {
+                    MsSetMotion(id, 0x39, 1, 0, arg1, 0, 0);
+                } else {
+                    MsDeathTerminate(id, c);
                 }
-                if (c->condition.bytes.escaped == 0) {
-                    goto L_no_A8D; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (c->condition.bytes.stone == 0) {
-                    goto L_no_A8E; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                MsStoneRegist(id);
-                MsSetMotion(id, 0x3A, 1, 0, arg1, 0, 0);
-            } else if (c->condition.bytes.escaped != 0) {
-                MsSetMotion(id, 0x39, 1, 0, arg1, 0, 0);
-            } else {
-                if (0) {
-                L_type6:
-                    MsDeathEffectStart(id, c->deathPattern);
-                }
+                break;
+            case 6:
+                MsDeathEffectStart(id, c->deathPattern);
                 MsDeathTerminate(id, c);
-            }
-            if (0) {
-            L_no_A8E:
-                MsSetMotion(id, 0x39, 1, 0, arg1, 0, 0);
-            }
-            if (0) {
-            L_no_A8D:
-                if (c->captureOnDeath != 0) {
+                break;
+            default:
+                if (c->condition.bytes.escaped && c->condition.bytes.stone) {
+                    MsStoneRegist(id);
+                    MsSetMotion(id, 0x3A, 1, 0, arg1, 0, 0);
+                } else if (c->condition.bytes.escaped) {
+                    MsSetMotion(id, 0x39, 1, 0, arg1, 0, 0);
+                } else if (c->captureOnDeath) {
                     MsDeathEffectStart(id, 2);
                     MsSetMotion(id, 0x40, 1, 0, arg1, 0, 0);
                 } else {
                     MsDeathEffectStart(id, c->deathPattern);
                     MsSetMotion(id, 8, 1, 0, arg1, 0, 0);
                 }
+                break;
             }
             ret = 1;
         }
