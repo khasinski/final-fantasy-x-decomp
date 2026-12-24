@@ -2840,13 +2840,15 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
     u16 vertexCount;
     int spIdx;
     int value; /* the size of a row of vertices, then the depth of the scratch stack */
+    s32 work; /* the flags of the request, then the number of vertices */
 
     HOST_ONLY(reqBuf = reqArg; frameMask = frameMaskArg; zValue = zValueArg; omd = omdArg;)
     __asm__("" : "=r"(reqBuf), "=r"(frameMask), "=r"(zValue), "=r"(omd)
             : "0"(reqArg), "1"(frameMaskArg), "2"(zValueArg), "3"(omdArg)); /* DEBT(ORDER): copy the arguments in this order */
     __asm__(""); /* DEBT(ORDER): keep prologue saves before body */
 
-    reqBuf->flags |= 8;
+    work = reqBuf->flags | 8;
+    reqBuf->flags = work;
     spIdx = g_OpScratchStackIdx;
     {
         u8 **spTab = g_OpScratchStack.cursor;
@@ -2879,9 +2881,8 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
         float z = (float)zValue;
         s32 limit = vertexCount << 16;
         Vec4 *vertex = (Vec4 *)MODEL_RENDER(spr)->vertices;
-        register s32 last __asm__("$2"); /* DEBT(REG): hold the loop limit in v0. */
 
-        for (count = 0; count < (last = limit >> 16); count++, vertex++) {
+        for (count = 0; count < (work = limit >> 16); count++, vertex++) {
             vertex->z = z;
             __asm__("" : "+r"(limit), "+r"(vertex)); /* DEBT(ORDER): shift limit in every pass, after the store */
         }
@@ -3047,8 +3048,15 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     u16 flags;
     u16 shapeFlags;
     s16 *verts;
-    register u8 *attrs __asm__("$7"); /* DEBT(REG): pass the attribute stream to VU blocks in a3 */
-    u32 drawn;
+    union {
+        u8 *attrs;
+        u32 count;
+    } stream; /* DEBT(TYPE): one register for the attributes of the VU0 blocks, then the number of primitives drawn */
+    union {
+        u32 count;
+        ShapeRestore *restore;
+    } drawn; /* DEBT(TYPE): one register for the count from the VU0 blocks, then the packet that restores the GS state */
+    u32 total; /* tells whether the packet changes the GS state, then the number of shapes drawn so far */
     u32 primFog;
     s32 qwc;
     s32 otIdx;
@@ -3073,7 +3081,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
         ModelClipData *clipTab;
         attrOfs = shape->attrOffset;
         prevCnt = st->submittedShapes;
-        attrs = (u8 *)shape + attrOfs;
+        stream.attrs = (u8 *)shape + attrOfs;
         clipTab = &g_OpClipBounds;
         nextCnt = prevCnt + cnt0;
         hdr = (ShapeChainHeader *)pkt;
@@ -3085,9 +3093,11 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     pkt += offsetof(ShapeChainHeader, body.draw) + sizeof(ShapeGifTag);
     shapeFlags = shape->flags;
     {
-        u32 hasEnv = flags & 0x18;
-        u8 *pktExt = pkt + 2 * sizeof(GsAdPacket);
-        if (hasEnv) {
+        u8 *pktExt;
+
+        total = flags & 0x18;
+        pktExt = pkt + 2 * sizeof(GsAdPacket);
+        if (total) {
             pkt = pktExt;
         }
     }
@@ -3095,36 +3105,36 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     if (!(shapeFlags & 8)) {
         if (!(flags & 0xC00)) {
             if (draw->secondMatrix == 0) {
-                OP_SHAPE_TRANSFORM_SPRITE(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_SPRITE(shape, draw, verts, stream.attrs, pkt, drawn.count);
             } else {
-                OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, verts, stream.attrs, pkt, drawn.count);
             }
         } else {
-            OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, verts, attrs, pkt, drawn);
+            OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, verts, stream.attrs, pkt, drawn.count);
         }
     } else {
         if (!(flags & 0xC00)) {
             if (draw->secondMatrix == 0) {
-                OP_SHAPE_TRANSFORM_QUAD(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_QUAD(shape, draw, verts, stream.attrs, pkt, drawn.count);
             } else {
-                OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, verts, stream.attrs, pkt, drawn.count);
             }
         } else {
-            OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, verts, attrs, pkt, drawn);
+            OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, verts, stream.attrs, pkt, drawn.count);
         }
     }
     __asm__("" : "+r"(flags), "+r"(shapeFlags)); /* DEBT(ORDER): recompute flag tests after VU0 loop */
 
     {
-        register u32 cnt __asm__("$7") = drawn; /* DEBT(REG): reuse a3 for the emitted primitive count */
-        register s32 total __asm__("$4") = g_OpDrawStats.drawnShapes + cnt; /* DEBT(REG): update the cumulative count in a0 before testing draw flags */
+        stream.count = drawn.count;
+        total = g_OpDrawStats.drawnShapes + stream.count;
         g_OpDrawStats.drawnShapes = total;
         primFog = (flags & 0x800) ? 0x20 : 0;
-        if (cnt != 0) {
+        if (stream.count != 0) {
             if (flags & 0x18) {
                 GsEnvPacket *env = &g_GsEnvInitPacket;
-                ShapeRestore *restore = (ShapeRestore *)pkt;
 
+                drawn.restore = (ShapeRestore *)pkt;
                 hdr->setup.control = 0x3000000000000001ULL;
                 hdr->setup.registers = 0xEE8ULL;
                 hdr->clamp[0] = 5ULL;
@@ -3142,39 +3152,39 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
                 }
 
                 if (shapeFlags & 8) {
-                    u64 lo = (u64)(u16)cnt | 0xE000000000000000ULL;
+                    u64 lo = (u64)(u16)stream.count | 0xE000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x54) << 47) | 0x0000400000000000ULL;
                     hdr->body.override.draw.registers = 0x00412412412412E6ULL;
                     hdr->body.override.draw.control = lo | hi;
                 } else {
-                    u64 lo = (u64)(u16)cnt | 0x7000000000000000ULL;
+                    u64 lo = (u64)(u16)stream.count | 0x7000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x56) << 47) | 0x0000400000000000ULL;
                     hdr->body.override.draw.registers = 0x042412E6ULL;
                     hdr->body.override.draw.control = lo | hi;
                 }
 
-                restore->setup.control = 0x2000000000008001ULL;
-                restore->test = gsEnvQuad(&env->test);
-                restore->setup.registers = 0xEEULL;
-                restore->zbuf = gsEnvQuad(&env->zbuf);
+                drawn.restore->setup.control = 0x2000000000008001ULL;
+                drawn.restore->test = gsEnvQuad(&env->test);
+                drawn.restore->setup.registers = 0xEEULL;
+                drawn.restore->zbuf = gsEnvQuad(&env->zbuf);
                 pkt += sizeof(ShapeRestore);
             } else {
                 hdr->setup.control = 0x1000000000000001ULL;
                 hdr->setup.registers = 8ULL;
                 hdr->clamp[0] = 5ULL;
                 if (shapeFlags & 8) {
-                    u64 lo = (((u64)cnt | 0x8000ULL) & 0xFFFFULL) | 0xE000000000000000ULL;
+                    u64 lo = (((u64)stream.count | 0x8000ULL) & 0xFFFFULL) | 0xE000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x54) << 47) | 0x0000400000000000ULL;
                     hdr->body.draw.control = lo | hi;
                     hdr->body.draw.registers = 0x00412412412412E6ULL;
                 } else {
-                    u64 lo = (((u64)cnt | 0x8000ULL) & 0xFFFFULL) | 0x7000000000000000ULL;
+                    u64 lo = (((u64)stream.count | 0x8000ULL) & 0xFFFFULL) | 0x7000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x56) << 47) | 0x0000400000000000ULL;
                     hdr->body.draw.control = lo | hi;
                     hdr->body.draw.registers = 0x042412E6ULL;
                 }
             }
-            __asm__("" :  : "r"(cnt), "r"(primFog));
+            __asm__("" :  : "r"(stream.count), "r"(primFog));
 
             qwc = (s32)(pkt - (u8 *)hdr) / 16;
             if (flags & 4) {
