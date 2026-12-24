@@ -35,14 +35,24 @@ for chunk in chunks:
     text_inputs.append(f"        build/{SOURCE[chunk]}.o(.text)")
 text_objs = "\n".join(text_inputs)
 
+# Newlib objects are linked whole: config/newlib_sections.tsv has the place of their .rodata and .data.
+NEWLIB = [(f[0], f[1], int(f[2], 16), int(f[3], 16)) for f in
+          (l.split() for l in open("config/newlib_sections.tsv") if l.strip() and not l.startswith("#"))]
+
 # Explicit ownership of compiler-emitted literal blocks, verified by ccwrap.
 C_RODATA = json.load(open("config/c_rodata.json")) if os.path.exists("config/c_rodata.json") else {}
 C_PIECES = {}
 C_SKIP_PIECES = set()
+_layout_pieces = {l.split()[1] for l in open("config/rodata_layout.txt")}
 for _unit, _v in C_RODATA.items():
     _plist = _v["piece"] if isinstance(_v["piece"], list) else [_v["piece"]]
+    if _plist[0] not in _layout_pieces:
+        # inside a longer piece of an older split: cut out of it like a newlib section
+        NEWLIB.append((_unit, ".rodata", _v["address"], _v["size"]))
+        continue
     C_PIECES[_plist[0]] = (_unit, _v)
     C_SKIP_PIECES.update(_plist[1:])
+NEWLIB.sort(key=lambda n: n[2])
 
 # Explicit ownership of compiler-emitted .lit4 blocks (-G4/-G8), verified by ccwrap.
 C_LIT4 = json.load(open("config/c_lit4.json")) if os.path.exists("config/c_lit4.json") else {}
@@ -76,9 +86,6 @@ def lit4_objs():
     return "\n".join(out)
 
 
-# Newlib objects are linked whole: config/newlib_sections.tsv has the place of their .rodata and .data.
-NEWLIB = [(f[0], f[1], int(f[2], 16), int(f[3], 16)) for f in
-          (l.split() for l in open("config/newlib_sections.tsv") if l.strip() and not l.startswith("#"))]
 CUT = {}    # splat file that newlib sections overlap -> the files with the rest of it
 ADDR = re.compile(r"/\* [0-9A-F]+ ([0-9A-F]{8})")
 
@@ -87,7 +94,7 @@ def cut(path, base, ranges):
     """Write the parts of a splat data file that lie in the address ranges to build/cut/. Returns [(address, file)]."""
     out = [(lo, f"build/cut/{os.path.basename(path)[:-2]}_{lo:08X}.s") for lo, hi in ranges]
     CUT[path] = [f for _, f in out]
-    newest = max(os.path.getmtime(f) for f in (path, "config/newlib_sections.tsv", "configure.py"))
+    newest = max(os.path.getmtime(f) for f in (path, "config/newlib_sections.tsv", "config/c_rodata.json", "configure.py"))
     if all(os.path.exists(f) and os.path.getmtime(f) > newest for _, f in out):
         return out
     lines = open(path).read().split("\n")

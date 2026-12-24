@@ -143,7 +143,7 @@
     }
 #endif
     while (1) {
-        keVecToBytes(&shapeWork.draw.color.channel[0], &color);
+        keVecToBytes(SHAPE_RGBA(shapeWork.draw), &color);
         if (extended) {
             particleScaleRow(&projected[0], &basis[0], t * mng->pose.scale[0]);
             particleScaleRow(&projected[1], &basis[1], t * mng->pose.scale[1]);

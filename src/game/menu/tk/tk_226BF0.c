@@ -351,7 +351,7 @@ u8 *TkMn2ArmsMes(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()
 
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
 
-void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
+int TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
 {
     FlagRec plate = g_TkMn2SummonItemPlate;
     int px;
@@ -391,6 +391,7 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
             TkMn2DrawValueMR(x3, y3, val, lack);
         }
     }
+    NO_RESULT;
 }
 
 void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)

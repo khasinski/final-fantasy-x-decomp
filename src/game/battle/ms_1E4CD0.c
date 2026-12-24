@@ -545,26 +545,21 @@ int MsStoneRegist(int id) {
 }
 
 int MsStoneEffectProcess(void) {
-    GameState *g;
     int r = 0;
     int i;
     int k;
 
     if (btl.effects.bytes.stoneCount > 0 && btl.effects.bytes.stoneEnabled != 0) {
         r = 1;
-        while (btl.effects.bytes.stoneActive < BATTLE_STONE_CONCURRENT) {
+        while (btl.effects.bytes.stoneCount > 0 && btl.effects.bytes.stoneActive < BATTLE_STONE_CONCURRENT) {
             i = btl.stoneQueue[0];
             btl.stoneStartedMask |= 1 << i;
             btl.effects.bytes.stoneCount--;
-            g = &btl; /* DEBT(FAKE): alias only steers the base register of the loop tests */
             for (k = 0; k < btl.effects.bytes.stoneCount; k++) {
                 btl.stoneQueue[k] = btl.stoneQueue[k + 1];
             }
             if (MsDeathEffectStart(i, 7)) {
                 btl.effects.bytes.stoneActive++;
-            }
-            if (g->effects.bytes.stoneCount <= 0) {
-                break;
             }
         }
     }
@@ -1155,21 +1150,15 @@ int Native_70a4_btlMotionDispose(void) {
     return 0;
 }
 
-typedef struct {
-    float f0[4];
-    u8 pad10[0x212D - 0x10];
-    u8 f212D;
-} GameState7510;
-extern GameState7510 _gs_7510 __asm__("btl");
 extern char g_MsSetMapCenterFmt[];
 
 int Native_70a5_btlSetMapCenter(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
-    _gs_7510.f0[3] = 1.0f;
-    _gs_7510.f0[2] = AtelPopStackFloat(a, ctx);
-    _gs_7510.f0[1] = AtelPopStackFloat(a, ctx);
-    _gs_7510.f0[0] = AtelPopStackFloat(a, ctx);
-    _gs_7510.f212D = 1;
-    printf(g_MsSetMapCenterFmt, _gs_7510.f0[0], _gs_7510.f0[1], _gs_7510.f0[2]);
+    btl.mapCenter[3] = 1.0f;
+    btl.mapCenter[2] = AtelPopStackFloat(a, ctx);
+    btl.mapCenter[1] = AtelPopStackFloat(a, ctx);
+    btl.mapCenter[0] = AtelPopStackFloat(a, ctx);
+    btl.mapCenterOn = 1;
+    printf(g_MsSetMapCenterFmt, btl.mapCenter[0], btl.mapCenter[1], btl.mapCenter[2]);
     return 0;
 }
 

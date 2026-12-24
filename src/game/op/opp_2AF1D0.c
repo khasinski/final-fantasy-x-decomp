@@ -532,10 +532,6 @@ void opp_md(ScriptThread *o, OpusPool *b)
     float sc;
     s8 *mode;
     OpMdDrawReq *d;
-    u32 params;
-    void *work;
-    u8 *packet;
-    register u8 *a1 __asm__("$5"); /* DEBT(REG): prepare the draw argument in a1 before the request stores. */
 
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
         return;
@@ -580,23 +576,17 @@ void opp_md(ScriptThread *o, OpusPool *b)
     req->textureOffsets.packed = sub->data.draw.textureOffsets.packed;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
     op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
-    a1 = opus_local_get(o, sub);
-    op_mul_m(p80, a1, p80);
+    op_mul_m(p80, opus_local_get(o, sub), p80);
     op_mul_m(pC0, o->m2C0, p80);
-    work = b->slots.workBuffer;
-    a1 = (u8 *)req;
+    req->workBuffer = b->slots.workBuffer;
     req->specular = 0;
-    req->workBuffer = work;
-    params = sub->data.draw.params.word;
-    __asm__("" : "+r"(a1), "+r"(params) :  : "memory"); /* DEBT(ORDER): Load the work buffer before clearing the specular color. */
-    packet = b->packetCursor;
-    req->x40 = params;
+    req->x40 = sub->data.draw.params.word;
     req->matrix = pC0;
     req->viewMatrix = p80;
-    req->secondMatrix = 0;
-    req->packet = packet;
+    req->packet = b->packetCursor;
     req->geometry.packed = 0;
-    b->packetCursor = op1_md_draw((OmdH *)sub->data.draw.playback.resource, (OpMdDrawReq *)a1);
+    req->secondMatrix = 0;
+    b->packetCursor = op1_md_draw((OmdH *)sub->data.draw.playback.resource, req);
 }
 
 
@@ -633,44 +623,41 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
     arg1->packetCursor = op1_md_draw(ret, p100);
 }
 
-void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, ScriptSub *p3, s32 arg4)
+/* Two neighbouring words of a draw request cleared by one 64-bit store */
+static inline void opMdClearPair(unsigned long *pair)
 {
-    ScriptThread *p1 = arg1;
-    u32 c80 = 0x80;
-    void *pC0 = p1->mC0;
-    void *p40 = p1->m40;
-    void *p80 = p1->m80;
-    u32 color;
-    void *work;
-    u8 *packet;
-    u32 flags;
-    u16 id;
+    *pair = 0;
+}
 
-    color = p3->data.draw.color.word;
-    d->specular = 0;
-    d->color.packed = color;
-    *(u64 *)&d->uv.packed = 0;
-    work = p2->slots.workBuffer;
-    flags = p3->data.draw.flags;
-    *(volatile u8 *)&d->lightLevel = c80;
-    *(volatile u8 *)&d->baseLevel = c80;
-    d->workBuffer = work;
-    d->flags = flags;
-    packet = p2->packetCursor;
-    id = p3->data.draw.mode.drawId;
-    d->packet = packet;
-    d->drawId = id;
-    d->lightPositions = (Vec4 *)p40;
-    d->localMatrix = p80;
-    d->matrix = pC0;
-    d->secondMatrix = 0;
-    d->textureOffsets.packed = 0;
-    d->x40 = 0;
-    d->geometry.packed = 0;
-    __asm__(""); /* DEBT(ORDER): write light colours after the point reset */
-    d->lightColors = (Vec4 *)p1;
-    if (arg4 >= 0) {
-        return op_oef2_a_get(p2->resources[p3->resourceIndex].effect, 4, arg4);
+/* The model draws from its own vertex and normal tables. */
+#define OP_MD_OWN_TABLES(req) do { opMdClearPair(&(req)->geometry.packed); } while (0)
+
+void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
+{
+    void *pC0 = thread->mC0;
+    void *p40 = thread->m40;
+    void *p80 = thread->m80;
+    const u16 *drawId = &sub->data.draw.mode.drawId;
+
+    req->color.packed = sub->data.draw.color.word;
+    req->specular = 0;
+    opMdClearPair(&req->uv.packed);
+    req->flags = sub->data.draw.flags;
+    req->workBuffer = pool->slots.workBuffer;
+    req->baseLevel = 0x80;
+    req->lightLevel = 0x80;
+    req->packet = pool->packetCursor;
+    req->drawId = *drawId;
+    req->lightPositions = (Vec4 *)p40;
+    req->localMatrix = p80;
+    req->matrix = pC0;
+    req->secondMatrix = 0;
+    req->textureOffsets.packed = 0;
+    req->x40 = 0;
+    OP_MD_OWN_TABLES(req);
+    req->lightColors = thread->result.vectors;
+    if (index >= 0) {
+        return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, 4, index);
     }
     return 0;
 }
@@ -699,26 +686,22 @@ static inline void opSetLightLevels(OpMdDrawReq *req, ScriptSub *sub)
 
 static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
-    const s16 *p = args + 1;
     Vec4 *positions = req->lightPositions;
     Vec4 *colors = req->lightColors;
-    u32 scratchAddr;
+    const s16 *ids = args + 1;
+    u32 scratch;
     s32 i;
 
     OPP_ZERO_TWO_MATRICES(colors, positions);
-    scratchAddr = 0x70003F00;
-    i = 3;
-    do {
-        if (*p != 0) {
-            register ScriptSub *t __asm__("$4") = opus_no_get(pool, sub, *p); /* DEBT(REG): keep the target in a0 for VU loads */
+    scratch = 0x70003F00;
+    for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
+        if (*ids != 0) {
+            register ScriptSub *light __asm__("$4") = opus_no_get(pool, sub, *ids); /* DEBT(REG): keep the light in a0 for the VU loads */
 
-            OPP_PARALLEL_LIGHT(sub, t, positions, colors);
-            __asm__ volatile("" : "+r"(scratchAddr) : "r"(thread)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
+            OPP_PARALLEL_LIGHT(sub, light, positions, colors);
+            __asm__ volatile("" : "+r"(scratch) : "r"(thread)); /* DEBT(ORDER): the match keeps the scratchpad address and the thread in registers through the loop, no instruction reads them */
         }
-        colors++;
-        positions++;
-        p++;
-    } while (--i >= 0);
+    }
     opSetLightLevels(req, sub);
 }
 
@@ -730,14 +713,11 @@ void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *po
 
 void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
-    register OpusPool *lightPool __asm__("$23") = pool; /* DEBT(REG): retain the pool across light lookups */
-    OpMdDrawReq *draw = req;
-    ScriptSub *source = sub;
-    Vec4 *colors = draw->lightColors;
-    register Vec4 *positions __asm__("$17") = draw->lightPositions; /* DEBT(REG): advance the position vector in s1 */
-    u32 scratchAddr;
-    u32 fp;
-    const s16 *p = args + 1;
+    Vec4 *colors = req->lightColors;
+    register Vec4 *positions __asm__("$17") = req->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    const s16 *ids = args + 1;
+    u32 scratch;
+    u32 zero;
     register s32 i __asm__("$19"); /* DEBT(REG): count point lights in s3 */
 
     MMI_SQ_ZERO(0x0, colors);
@@ -748,28 +728,25 @@ void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     MMI_SQ_ZERO(0x10, positions);
     MMI_SQ_ZERO(0x20, positions);
     MMI_SQ_ZERO(0x30, positions);
-    scratchAddr = 0x70003F00;
-    fp = 0;
-    i = 3;
-    do {
-        if (*p != 0) {
-            register ScriptSub *t __asm__("$4") = opus_no_get(lightPool, source, *p); /* DEBT(REG): keep the target in a0 for VU loads */
-            u32 v0;
-            u_long128 q;
+    scratch = 0x70003F00;
+    zero = 0;
+    for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
+        if (*ids != 0) {
+            register ScriptSub *light __asm__("$4") = opus_no_get(pool, sub, *ids); /* DEBT(REG): keep the light in a0 for the VU loads */
+            u32 level;
+            u32 rgba;
+            u_long128 words;
 
-            OPP_COPY_SUB_POS(positions, t);
-            v0 = *(u32 *)&t->params[1].w;
-            OPP_SCALE_BITS(v0, 0x3D800000);
-            *(u32 *)&positions->w = v0;
-            v0 = t->data.draw.color.word;
-            OPP_COLOR_SCALED(colors, q, v0, 0x3C800000);
+            OPP_COPY_SUB_POS(positions, light);
+            level = *(u32 *)&light->params[1].w;
+            OPP_SCALE_BITS(level, 0x3D800000);
+            *(u32 *)&positions->w = level;
+            rgba = light->data.draw.color.word;
+            OPP_COLOR_SCALED(colors, words, rgba, 0x3C800000);
+            __asm__ volatile("" : : "r"(scratch), "r"(zero)); /* DEBT(ORDER): the match keeps the scratchpad address and a zero in registers through the loop, no instruction reads them */
         }
-        colors++;
-        positions++;
-        p++;
-    } while (--i >= 0);
-    __asm__ volatile("" : "+r"(scratchAddr), "+r"(fp)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
-    opSetLightLevels(draw, source);
+    }
+    opSetLightLevels(req, sub);
 }
 
 void opp_gline(ScriptThread *arg0, OpusPool *arg1)
@@ -872,124 +849,72 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
 }
 
-void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *a3, s32 a4)
+void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    u32 c808080;
-    u32 c80;
-    ScriptThread *r_a1;
-    void *pC0;
-    void *p40;
-    register uptr v1 __asm__("$3"); /* DEBT(REG): reuse v1 for colour and draw ID */
-    void *p80;
-    u32 alpha;
-    u32 flg;
-    u32 params;
-    u8 *pkt;
-    Chr *hd;
+    void *pC0 = thread->mC0;
+    void *p40 = thread->m40;
+    void *p80 = thread->m80;
+    const u16 *drawId = &sub->data.draw.mode.drawId;
+    Chr *chr;
 
-    c808080 = 0x808080;
-    c80 = 0x80;
-    r_a1 = a1;
-    pC0 = r_a1->mC0;
-    p40 = r_a1->m40;
-    v1 = a3->data.draw.color.word;
-    p80 = r_a1->m80;
-    a0->color.packed = c808080;
-    a0->specular = v1;
-    ((u8 *)&a0->specular)[3] = 0;
-    alpha = a3->data.draw.color.channel[3];
-    a0->uv.packed = 0;
-    a0->color.channel[3] = alpha;
-    flg = a3->data.draw.flags;
-    a0->textureOffsets.packed = 0;
-    a0->flags = flg;
-    v1 = (uptr)a2->slots.workBuffer;
-    params = a3->data.draw.params.word;
-    a0->baseLevel = c80;
-    a0->lightLevel = c80;
-    a0->workBuffer = (void *)v1;
-    v1 = a3->data.draw.mode.drawId;
-    pkt = a2->packetCursor;
-    a0->x40 = params;
-    a0->packet = pkt;
-    a0->drawId = v1;
-    a0->lightPositions = (Vec4 *)p40;
-    a0->localMatrix = p80;
-    a0->matrix = pC0;
-    a0->secondMatrix = 0;
-    {
-        unsigned long *pair = &a0->geometry.packed;
-        *pair = 0;
-    }
-    __asm__("" : "+r"(a0)); /* DEBT(ORDER): clear point data before light colours */
-    a0->lightColors = (Vec4 *)r_a1;
-    hd = owu_chr_hd[a3->characterId];
-    Ch_TextureLoadImage(hd, -1);
-    EE_PROTO(int (*)(Chr *, int), Ch_TextureLoadClut)(hd, -1);
-    if (a4 != -1) {
-        return (void *)op_oef2_a_get(a2->resources[a3->resourceIndex].effect, 4, a4);
+    req->specular = sub->data.draw.color.word;
+    req->color.packed = 0x808080;
+    ((u8 *)&req->specular)[3] = 0;
+    req->color.channel[3] = sub->data.draw.color.channel[3];
+    opMdClearPair(&req->uv.packed);
+    req->flags = sub->data.draw.flags;
+    req->textureOffsets.packed = 0;
+    req->x40 = sub->data.draw.params.word;
+    req->workBuffer = pool->slots.workBuffer;
+    req->baseLevel = 0x80;
+    req->lightLevel = 0x80;
+    req->packet = pool->packetCursor;
+    req->drawId = *drawId;
+    req->lightPositions = (Vec4 *)p40;
+    req->localMatrix = p80;
+    req->matrix = pC0;
+    req->secondMatrix = 0;
+    opMdClearPair(&req->geometry.packed);
+    __asm__("" : "+r"(req)); /* DEBT(ORDER): clear point data before light colours */
+    req->lightColors = thread->result.vectors;
+    chr = owu_chr_hd[sub->characterId];
+    Ch_TextureLoadImage(chr, -1);
+    EE_PROTO(int (*)(Chr *, int), Ch_TextureLoadClut)(chr, -1);
+    if (index != -1) {
+        return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, 4, index);
     }
     return 0;
 }
 
-void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *a3, int a4)
+void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    ScriptSub *r_a3 = a3;
-    u32 c808080;
-    OpusPool *r_a2;
-    u32 spec;
-    u32 c80;
-    void *pC0;
-    void *p40;
-    void *p80;
-    int r_a4;
-    int neg1;
-    u32 flg;
-    void *work;
-    u32 params;
-    u8 *pkt;
-    u32 did;
+    void *pC0 = thread->mC0;
+    void *p40 = thread->m40;
+    void *p80 = thread->m80;
+    const u16 *drawId = &sub->data.draw.mode.drawId;
+    s32 none = -1;
 
-    c808080 = 0x808080;
-    r_a2 = a2;
-    spec = r_a3->data.draw.color.word;
-    c80 = 0x80;
-    a0->color.packed = c808080;
-    pC0 = a1->mC0;
-    a0->specular = spec;
-    p40 = a1->m40;
-    ((u8 *)&a0->specular)[3] = 0;
-    p80 = a1->m80;
-    r_a4 = a4;
-    spec = r_a3->data.draw.color.channel[3];
-    neg1 = -1;
-    a0->uv.packed = 0;
-    a0->color.channel[3] = spec;
-    flg = r_a3->data.draw.flags;
-    a0->textureOffsets.packed = 0;
-    a0->flags = flg;
-    work = r_a2->slots.workBuffer;
-    params = r_a3->data.draw.params.word;
-    {
-        volatile OpMdDrawReq *draw = a0; /* DEBT(FAKE): forces reloads of the request */
-        draw->lightLevel = c80;
-        draw->workBuffer = work;
-        draw->baseLevel = c80;
-    }
-    a0->x40 = params;
-    pkt = r_a2->packetCursor;
-    did = r_a3->data.draw.mode.drawId;
-    a0->packet = pkt;
-    a0->drawId = did;
-    a0->lightPositions = (Vec4 *)p40;
-    a0->localMatrix = p80;
-    a0->matrix = pC0;
-    a0->secondMatrix = 0;
-    a0->geometry.packed = 0;
-    __asm__(""); /* DEBT(ORDER): clear point data before light colours */
-    a0->lightColors = (Vec4 *)a1;
-    if (r_a4 != neg1) {
-        return op_oef2_a_get(r_a2->resources[r_a3->resourceIndex].effect, 4, r_a4);
+    req->specular = sub->data.draw.color.word;
+    req->color.packed = 0x808080;
+    ((u8 *)&req->specular)[3] = 0;
+    req->color.channel[3] = sub->data.draw.color.channel[3];
+    opMdClearPair(&req->uv.packed);
+    req->flags = sub->data.draw.flags;
+    req->textureOffsets.packed = 0;
+    req->x40 = sub->data.draw.params.word;
+    req->workBuffer = pool->slots.workBuffer;
+    req->baseLevel = 0x80;
+    req->lightLevel = 0x80;
+    req->packet = pool->packetCursor;
+    req->drawId = *drawId;
+    req->lightPositions = (Vec4 *)p40;
+    req->localMatrix = p80;
+    req->matrix = pC0;
+    req->secondMatrix = 0;
+    OP_MD_OWN_TABLES(req);
+    req->lightColors = thread->result.vectors;
+    if (index != none) {
+        return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, 4, index);
     }
     return 0;
 }
@@ -1000,16 +925,13 @@ void opps_mdc_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *p
 }
 
 
-void opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
+int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
-    register OpusPool *lightPool __asm__("$23") = pool; /* DEBT(REG): retain the pool across light lookups */
-    OpMdDrawReq *draw = req;
-    ScriptSub *source = sub;
-    Vec4 *colors = draw->lightColors;
-    register Vec4 *positions __asm__("$17") = draw->lightPositions; /* DEBT(REG): advance the position vector in s1 */
-    u32 scratchAddr;
-    u32 fp;
-    const s16 *p = args + 1;
+    Vec4 *colors = req->lightColors;
+    register Vec4 *positions __asm__("$17") = req->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    const s16 *ids = args + 1;
+    u32 scratch;
+    u32 zero;
     register s32 i __asm__("$19"); /* DEBT(REG): count point lights in s3 */
 
     MMI_SQ_ZERO(0x0, colors);
@@ -1020,26 +942,23 @@ void opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool
     MMI_SQ_ZERO(0x10, positions);
     MMI_SQ_ZERO(0x20, positions);
     MMI_SQ_ZERO(0x30, positions);
-    scratchAddr = 0x70003F00;
-    fp = 0;
-    i = 3;
-    do {
-        if (*p != 0) {
-            ScriptSub *t = opus_no_get(lightPool, source, *p);
-            u32 v0;
+    scratch = 0x70003F00;
+    zero = 0;
+    for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
+        if (*ids != 0) {
+            ScriptSub *light = opus_no_get(pool, sub, *ids);
+            u32 level;
 
-            OPP_COPY_SUB_POS(positions, t);
-            v0 = *(u32 *)&t->params[1].w;
-            OPP_SCALE_BITS(v0, 0x3D800000);
-            *(u32 *)&positions->w = v0;
-            OPP_POINT_LIGHT_COLOR(t, v0, colors);
+            OPP_COPY_SUB_POS(positions, light);
+            level = *(u32 *)&light->params[1].w;
+            OPP_SCALE_BITS(level, 0x3D800000);
+            *(u32 *)&positions->w = level;
+            OPP_POINT_LIGHT_COLOR(light, level, colors);
+            __asm__ volatile("" : : "r"(scratch), "r"(zero)); /* DEBT(ORDER): the match keeps the scratchpad address and a zero in registers through the loop, no instruction reads them */
         }
-        colors++;
-        positions++;
-        p++;
-    } while (--i >= 0);
-    __asm__ volatile("" : "+r"(scratchAddr), "+r"(fp)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
-    opSetLightLevels(draw, source);
+    }
+    opSetLightLevels(req, sub);
+    NO_RESULT;
 }
 
 

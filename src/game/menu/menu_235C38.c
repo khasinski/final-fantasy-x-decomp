@@ -254,19 +254,18 @@ again:
 
 int TkMenuGetYesNoWindowHeight(Task *t)
 {
-    int w;
-    int h;
+    union { s16 low; s32 word; } w, h;
 
-    _TOGetMessageWH(0, t->message, (s16 *)&w, (s16 *)&h, 0, 0); /* DEBT(CAST): dimensions are held in word-sized slots */
+    _TOGetMessageWH(0, t->message, &w.low, &h.low, 0, 0);
     if (t->data.prompt.first != 0) {
-        h += 0x30;
+        h.word += 0x30;
     }
-    h += 0x10;
+    h.word += 0x10;
     if (t->data.prompt.style != 0) {
-        h += 0xA;
-        if (h < 30) {
-            h = 30;
+        h.word += 0xA;
+        if (h.word < 30) {
+            h.word = 30;
         }
     }
-    return h;
+    return h.word;
 }

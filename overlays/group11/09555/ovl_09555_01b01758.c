@@ -24,8 +24,7 @@ typedef struct Ovl09555D1258 {
     u8 b15;
     u8 b16;
     u8 pad17[0x2D];
-    /* DEBT(TYPE): alias-set-0 union keeps w44[idx] store ordered before w4 = 3. */
-    union { void *p; s32 i; } w44[16];
+    sptr w44[16];               /* character handles */
 } Ovl09555D1258;
 
 typedef struct Ovl09555Work {
@@ -138,9 +137,9 @@ s32 magus_summon_scene_init(void)
     d1258 = &g_targets;
     idx = effect_target_get_chr_id(-1);
     d1258->b15 = ++idx;
-    d1258->w44[idx].p = MsGetChrHandle(idx);
+    d1258->w44[idx] = (sptr)MsGetChrHandle(idx);
     d1258->b16 = ++idx;
-    d1258->w44[idx].p = MsGetChrHandle(idx);
+    d1258->w44[idx] = (sptr)MsGetChrHandle(idx);
     d1258->w4 = 3;
 
     mgr = &g_particle_mgr;

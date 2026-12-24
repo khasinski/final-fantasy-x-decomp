@@ -888,13 +888,13 @@ again:
                 TkMn2CloseSummonGrowWindow();
                 *st = 9;
                 s = 9;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (g_TkMenuSummonGrowWindow->selectionStep != 0) {
+            } else if (g_TkMenuSummonGrowWindow->selectionStep != 0) {
                 TkMn2InitStatusBG();
                 s = 0x13;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                break;
             }
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 19:

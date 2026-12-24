@@ -80,9 +80,10 @@ s8 Sg_GetLRButtonMode(void)
     return g_SgLRButtonMode;
 }
 
-void Sg_SetLRButtonMode(s32 v)
+int Sg_SetLRButtonMode(s32 v)
 {
     g_SgLRButtonMode = v & 0x1;
+    NO_RESULT;
 }
 
 void Sg_SetExecSpecialSpeed(s8 v)
@@ -270,6 +271,7 @@ void Sg_ControlPlayer(void)
     float fx;
     float fy;
     float len;
+    float yaw;
     s32 ay;
     s32 pad;
     Chr *player;
@@ -411,64 +413,33 @@ void Sg_ControlPlayer(void)
             Ch_AddGrav(player, 0.2f);
         }
     }
-    {
-        register float fzero __asm__("$f23");
-        g_SgPlayerStickDir = atan2(fy, ({
-            double _b;
-            _b = (double)fx;
-            __asm__("" :  : "m"(g_SgPlayerCameraYaw));
-            fzero = 0.0f;
-            __asm__ volatile("" : "+f"(fzero));
-            _b;
-        }));
-        {
-            register s32 c3 __asm__("$4") = 3;
-            if (g_SgPlayerCameraFollowFlags == c3) {
-            g_SgPlayerStickDir = atan2(fy, fx);
-            g_SgPlayerPadDir = pad & 0xF000;
-            if (g_SgPlayerPadDir != 0) {
-                if (g_SgPlayerPadDir != g_SgPlayerPadDirPrev) {
-                    g_SgPlayerCameraYaw = Sg_CameraGetYaw();
-                    g_SgPlayerPadDirPrev = g_SgPlayerPadDir;
-                }
-            } else {
-                if (moving) {
-                    if (len != fzero) {
-                        float thresh = 20.0f * 3.141592f / 180.0f;
-                        float d;
-                        __asm__("" : : "m"(g_SgPlayerDirOffset) : "memory");
-                        d = g_SgPlayerStickDir - g_SgPlayerStickDirPrev;
-                        if (d < 0.0f) {
-                            d = -d;
-                            if (d > thresh) {
-                                goto update_cam; /* DEBT(GOTO): preserve ee-gcc CFG */
-                            }
-                        } else {
-                            if (!(d > thresh)) {
-                                goto after_cam; /* DEBT(GOTO): preserve ee-gcc CFG */
-                            }
-                            goto update_cam; /* DEBT(GOTO): preserve ee-gcc CFG */
-                        }
-                    }
-                } else {
-                    __asm__("" : : "m"(g_SgPlayerStickDirPrev));
-                update_cam:
-                    g_SgPlayerCameraYaw = Sg_CameraGetYaw();
-                    g_SgPlayerStickDirPrev = g_SgPlayerStickDir;
-                    if (moving) {
-                        g_SgPlayerDirOffset = 0;
-                    }
-                }
+    g_SgPlayerStickDir = atan2(fy, fx);
+    /* DEBT(FAKE): yaw is not used. Retail holds 0.0f and the address of g_SgPlayerCameraYaw in saved registers from here on;
+     * without this line both are made again at every use. */
+    yaw = FABS_M(g_SgPlayerCameraYaw);
+    if (g_SgPlayerCameraFollowFlags == 3) {
+        g_SgPlayerStickDir = atan2(fy, fx);
+        g_SgPlayerPadDir = pad & 0xF000;
+        if (g_SgPlayerPadDir != 0) {
+            if (g_SgPlayerPadDir != g_SgPlayerPadDirPrev) {
+                g_SgPlayerCameraYaw = Sg_CameraGetYaw();
+                g_SgPlayerPadDirPrev = g_SgPlayerPadDir;
             }
-        } else {
+        } else if (!moving
+                   || (len != 0.0f
+                       && FABS_M(g_SgPlayerStickDir - g_SgPlayerStickDirPrev) > player_direction_radians(20.0f))) {
             g_SgPlayerCameraYaw = Sg_CameraGetYaw();
+            g_SgPlayerStickDirPrev = g_SgPlayerStickDir;
             if (moving) {
-                g_SgPlayerDirOffset = fzero;
+                g_SgPlayerDirOffset = 0.0f;
             }
         }
+    } else {
+        g_SgPlayerCameraYaw = Sg_CameraGetYaw();
+        if (moving) {
+            g_SgPlayerDirOffset = 0.0f;
         }
     }
-after_cam:
     if (moving) {
         if (Ch_GetMotionType(player) == 2) {
             Ch_SetSp(player, (g_SgPlayerSpeed12 * len) / 256.0);
