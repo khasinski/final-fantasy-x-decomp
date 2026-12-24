@@ -5,44 +5,8 @@
 #include "ovl_qword.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "reels_slot.h"
 typedef unsigned long u64;
-
-typedef struct {
-    s32 count;
-    u8 *data;
-} ReelTbl;
-
-typedef struct {
-    ReelTbl *tbl;
-    s32 pos;
-    s32 speed;
-    s32 timer;
-    s32 target;
-    s32 unk14;
-    s32 state;
-} Reel;
-
-typedef struct {
-    Reel reels[3];
-    s32 unk54;
-    s32 unk58;
-    s32 unk5C;
-    s32 unk60;
-    s32 unk64;
-    s32 state;
-    s32 unk6C;
-    s32 unk70;
-    s32 unk74;
-    float unk78;
-} ReelGroup;
-
-typedef struct {
-    ReelGroup groups[4];
-    s32 unk1F0[4];
-    s32 cur_idx;
-    s32 count;
-    s32 state;
-} SlotMgr;
 
 extern s32 g_reel_stop_bounce_offsets[];
 extern s32 g_effect_id;
@@ -91,18 +55,18 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
         case 1:
             r->timer--;
             if (r->timer <= 0) {
-                r->speed = grp->unk54;
+                r->speed = grp->speed;
                 r->state = 2;
             } else {
                 s32 d = 20;
-                r->speed = (grp->unk54 * (d - r->timer)) / d;
+                r->speed = (grp->speed * (d - r->timer)) / d;
             }
             r->pos -= r->speed;
             break;
         case 2:
             {
                 s32 trig = 0;
-                if (grp->unk64 == i) {
+                if (grp->stopped == i) {
                     s32 pad = effect_controller_get_trig_hist(0);
                     float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
@@ -145,22 +109,22 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
             break;
         }
         if (r->pos < 0) {
-            r->pos += r->tbl->count << 16;
+            r->pos += r->strip->count << 16;
         }
     }
 
     if (stopped == 1) {
-        grp->unk64++;
+        grp->stopped++;
     }
     return done >= 3;
 }
 
 s32 reels_slot_get_symbol(Reel *r) {
-    s32 idx = *(s16 *)((u8 *)&r->pos + 2) + 1;
-    if (idx >= r->tbl->count) {
+    s32 idx = (r->pos >> 16) + 1;
+    if (idx >= r->strip->count) {
         idx = 0;
     }
-    return r->tbl->data[idx];
+    return r->strip->symbols[idx];
 }
 
 s32 reels_slot_group_check_match(ReelGroup *grp) {
@@ -177,7 +141,7 @@ s32 reels_slot_group_check_match(ReelGroup *grp) {
             break;
         }
     }
-    grp->unk70 = match;
+    grp->matched = match;
     return match;
 }
 
@@ -187,58 +151,58 @@ s32 reels_slot_group_step(SlotMgr *mgr) {
 
     switch (grp->state) {
     case 0:
-        grp->unk60--;
-        if (grp->unk60 <= 0) {
+        grp->timer--;
+        if (grp->timer <= 0) {
             TOBtlInitLimitTimer();
             TOBtlSetLimitTimerDuration(20.0f);
             TOBtlSetLimitTimerPos(0x138, 0x81);
             TOBtlStandbyLimitTimer();
             TOBtlStartLimitTimer();
-            grp->unk58 = 0xA6;
+            grp->x = 0xA6;
             reels_slot_group_spin_start(grp);
             grp->state = 1;
         } else {
-            float t = curve_blend_5pt(0.0f, -0.05f, -0.1f, 0.2f, 1.0f, (float)grp->unk60 / 15.0f);
-            grp->unk58 = (s32)((1.0f - t) * 166.0f + t * 512.0f);
+            float t = curve_blend_5pt(0.0f, -0.05f, -0.1f, 0.2f, 1.0f, (float)grp->timer / 15.0f);
+            grp->x = (s32)((1.0f - t) * 166.0f + t * 512.0f);
         }
         break;
     case 1:
         if (reels_slot_group_spin_step(grp) == 1) {
             TOBtlStopLimitTimer();
-            grp->unk78 = TOBtlGetLimitTimerNowTime();
+            grp->timeLeft = TOBtlGetLimitTimerNowTime();
             if (reels_slot_group_check_match(grp) == 1) {
                 effect_se_play(g_tex_se_oef2_data, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
-                grp->unk60 = 1;
+                grp->timer = 1;
             } else {
-                grp->unk60 = 5;
+                grp->timer = 5;
             }
             grp->state = 2;
         }
         break;
     case 2:
-        if (grp->unk70 == 1) {
+        if (grp->matched == 1) {
             if (TOBtlGetWakkaSuccessAnmStatus() == 0) {
                 break;
             }
         }
-        grp->unk60--;
-        if (grp->unk60 <= 0) {
+        grp->timer--;
+        if (grp->timer <= 0) {
             TOBtlClearLimitTimer();
-            grp->unk60 = 10;
+            grp->timer = 10;
             grp->state = 3;
         }
         break;
     case 3:
-        grp->unk60--;
-        if (grp->unk60 <= 0) {
-            grp->unk74 = 0;
-            grp->unk6C = 8;
-            grp->unk58 = 0xB5;
+        grp->timer--;
+        if (grp->timer <= 0) {
+            grp->visible = 0;
+            grp->resultFrames = 8;
+            grp->x = 0xB5;
             grp->state = 4;
         } else {
-            float t = curve_blend_5pt(0.0f, 0.6f, 0.9f, 0.999f, 1.0f, (float)grp->unk60 / 10.0f);
-            grp->unk58 = (s32)((1.0f - t) * -231.0f + t * 166.0f);
+            float t = curve_blend_5pt(0.0f, 0.6f, 0.9f, 0.999f, 1.0f, (float)grp->timer / 10.0f);
+            grp->x = (s32)((1.0f - t) * -231.0f + t * 166.0f);
         }
         break;
     case 4:
@@ -292,13 +256,13 @@ void reels_slot_commit_result(void) {
     g = mgr->groups;
     for (i = 0; i < mgr->count; i++, g++) {
         Reel *r = g->reels;
-        s32 idx = mgr->unk1F0[i] * 3;
+        s32 idx = mgr->reelSet[i] * 3;
         for (j = 0; j < 3; j++, r++, idx++) {
             res[idx] = reels_slot_get_symbol(r);
         }
     }
 
-    MsSetReelResult(g_effect_id, res, mgr->groups[0].unk78, 20.0f);
+    MsSetReelResult(g_effect_id, res, mgr->groups[0].timeLeft, 20.0f);
 }
 
 void effect_gs_set_test_always(void) {

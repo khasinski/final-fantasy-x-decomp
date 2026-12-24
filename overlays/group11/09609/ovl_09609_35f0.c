@@ -1,55 +1,30 @@
 #include "common.h"
 #include "ffx/oef2.h"
 #include "externs.h"
+#include "reels_slot.h"
 
-typedef struct {
-    u8 pad0[0x1C];
-} Reel35F0;
-
-typedef struct {
-    Reel35F0 reels[3];
-    s32 unk54;
-    s32 unk58;
-    s32 unk5C;
-    s32 unk60;
-    s32 unk64;
-    s32 unk68;
-    s32 unk6C;
-    s32 unk70;
-    s32 unk74;
-    float unk78;
-} ReelGroup35F0;
-
-typedef struct {
-    ReelGroup35F0 groups[4];
-    s32 unk1F0[4];
-    s32 cur_idx;
-    s32 count;
-    s32 state;
-} SlotMgr35F0;
-
-extern SlotMgr35F0 g_reels_slot;
+extern SlotMgr g_reels_slot;
 extern Oef2Hdr g_tex_se_oef2_data;
 
-extern s32 reels_slot_get_symbol(Reel35F0 *);
+extern s32 reels_slot_get_symbol(Reel *);
 extern void effect_gs_set_test_always(void);
 extern void effect_gs_restore_test(void);
-extern void reels_slot_draw_reel(Reel35F0 *, s32, s32);
+extern void reels_slot_draw_reel(Reel *, s32, s32);
 
-void reels_slot_draw_result_strip(ReelGroup35F0 *grp, s32 x, s32 y) {
+void reels_slot_draw_result_strip(ReelGroup *grp, s32 x, s32 y) {
     s32 i;
     s32 alpha;
-    Reel35F0 *r;
+    Reel *r;
     s32 sx = x;
     s32 sy = y << 4;
 
-    if (grp->unk6C > 0) {
-        grp->unk6C--;
+    if (grp->resultFrames > 0) {
+        grp->resultFrames--;
     }
 
     {
         s32 d = 8;
-        alpha = ((d - grp->unk6C) * 0x80) / d;
+        alpha = ((d - grp->resultFrames) * 0x80) / d;
     }
     r = grp->reels;
     for (i = 0; i < 3; i++, r++) {
@@ -62,8 +37,8 @@ void reels_slot_draw_result_strip(ReelGroup35F0 *grp, s32 x, s32 y) {
 }
 
 void reels_slot_draw(void *arg0, void *arg1) {
-    SlotMgr35F0 *mgr = &g_reels_slot;
-    ReelGroup35F0 *g;
+    SlotMgr *mgr = &g_reels_slot;
+    ReelGroup *g;
     s32 i, j;
 
     for (i = 0xC; i < 0x17; i++) {
@@ -75,10 +50,10 @@ void reels_slot_draw(void *arg0, void *arg1) {
 
     g = mgr->groups;
     for (i = 0; i < mgr->count; i++, g++) {
-        if (g->unk74 == 1) {
-            Reel35F0 *r = g->reels;
+        if (g->visible == 1) {
+            Reel *r = g->reels;
             for (j = 0; j < 3; j++) {
-                reels_slot_draw_reel(r++, g->unk58 + j * 0x3F, g->unk5C);
+                reels_slot_draw_reel(r++, g->x + j * 0x3F, g->y);
             }
         }
     }
