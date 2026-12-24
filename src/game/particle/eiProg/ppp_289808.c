@@ -512,13 +512,13 @@ void pppKeShpTailPhtCon2(ScriptWork *base, T6_PrEnt *ctx)
     w->haze.offset.value = w->haze.offset.velocity = w->haze.offset.acceleration = 0.0f;
 }
 
-void func_0028B100(void) {
+void KeStubProg_Step(void) {
 }
 
-void func_0028B108(void) {
+void KeStubProg_Draw(void) {
 }
 
-void func_0028B110(char *base, T6_PrEnt *ctx) {
+void KeStubProg_Con(char *base, T6_PrEnt *ctx) {
     Wkb0b1h2h4b6 *w = SLOT_WORK(Wkb0b1h2h4b6, base, ctx, 0);
 
     w->h2 = 0;

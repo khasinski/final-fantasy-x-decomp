@@ -65,7 +65,7 @@ void effect_motion_seq_init(int id, P8Motion *r, const P8MotCmd *cmds)
     r->done = 0;
     r->wait = 1;
     r->timer = 0;
-    if (D_01B005A0.mode == 0) {
+    if (g_targets.mode == 0) {
         r->kind = 0;
     } else {
         r->kind = 1;

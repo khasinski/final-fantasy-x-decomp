@@ -20,7 +20,7 @@ typedef struct {
     int detach;
 } EgoShakeStart;
 
-extern EgoClass D_01B02310; /* EgoShake */
+extern EgoClass g_ego_shake_class; /* EgoShake */
 
 void EgoShake_start(EgoShakeStart *a)
 {
@@ -44,7 +44,7 @@ void EgoShake_init(EgoAttachArg *a)
 {
     EgoShake *shake = (EgoShake *)a->node;
 
-    EgoAttachNode(&shake->node, a->parent, &D_01B02310);
+    EgoAttachNode(&shake->node, a->parent, &g_ego_shake_class);
     shake->flags = 0;
     shake->level = 0.0f;
 }

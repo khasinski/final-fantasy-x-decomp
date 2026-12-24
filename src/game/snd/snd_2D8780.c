@@ -42,7 +42,7 @@ int SndSqsIopSoundErrorStatus(void)
     return mask;
 }
 
-void func_002D8870(int a, int b)
+void SndSoundMuteSet(int a, int b)
 {
     SqsSoundMuteSet(a, b);
 }

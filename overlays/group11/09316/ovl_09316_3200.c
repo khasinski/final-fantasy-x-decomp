@@ -28,12 +28,12 @@ typedef struct CtorArg3200 {
     int chr;
 } CtorArg3200;
 
-extern EgoClass D_01B01DA0; /* EgoChrs */
+extern EgoClass g_ego_chrs_class; /* EgoChrs */
 
 u8 *MsGetBattleList(int chr, int *out_cnt);
-void func_01B04A38(void *m);
-void func_01B04BE0(void *m);
-void func_01B04AD8(void *m);
+void EgoChr_init(void *m);
+void EgoChr_detach_thunk(void *m);
+void EgoChr_restore_thunk(void *m);
 
 void EgoChrs_init(CtorArg3200 *a0)
 {
@@ -49,7 +49,7 @@ void EgoChrs_init(CtorArg3200 *a0)
     int i;
     u8 *it;
 
-    s->klass = &D_01B01DA0;
+    s->klass = &g_ego_chrs_class;
     s->flag1A = 0xFF;
     s->child_t = s;
     s->child_h = s;
@@ -75,7 +75,7 @@ void EgoChrs_init(CtorArg3200 *a0)
         m.parent = a0->parent;
         m.idx = idx;
         m.flag = 0;
-        func_01B04A38(&m);
+        EgoChr_init(&m);
     }
 }
 
@@ -89,8 +89,8 @@ void EgoChrs_cleanup(EgoChrs **a0)
 
     for (i = 0; i < s->count; i++, it += 0xA0) {
         m0 = it;
-        func_01B04BE0(&m0);
+        EgoChr_detach_thunk(&m0);
         m1 = it;
-        func_01B04AD8(&m1);
+        EgoChr_restore_thunk(&m1);
     }
 }

@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern s32 D_01B00B20[];
-extern float D_01B00B38[];
+extern s32 g_attack_hit_particle_ids[];
+extern float g_attack_hit_scales[];
 extern void particle_apply_damage(P8PObj *);
 
 extern s32 MsGetSaveChrWeaponModel(s32);
@@ -11,13 +11,13 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void reels_attack_aura_start(void) {
-    TrailScene *s = D_01B0B398;
+    TrailScene *s = g_scene;
     P8PObj *w = &s->objects[16];
     P8Vec *dst;
     P8Vec *src;
     u8 *hi;
 
-    particle_mgr_start(&D_01B0B2D0, w, 0x10, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, w, 0x10, 0, 0, 0, 0.5f);
     dst = &w->trans;
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
@@ -32,7 +32,7 @@ void reels_attack_hit_start(BounceFlight *arg0, float *arg1) {
 
     idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
     w = &arg0->impact;
-    particle_mgr_start(&D_01B0B2D0, w, D_01B00B20[idx], 0, 0, particle_apply_damage, D_01B00B38[idx]);
+    particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], 0, 0, particle_apply_damage, g_attack_hit_scales[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];
@@ -52,7 +52,7 @@ void reels_attack_ball_rebound_task(P8Task *arg0) {
     s32 alpha;
 
     obj = arg0->arg.work;
-    s = D_01B0B398;
+    s = g_scene;
     sub = &s->bounce;
 
     if (obj->remaining > 0 && Sg_GetCurExecFrames() != 0) {
@@ -164,7 +164,7 @@ void reels_attack_ball_flight_task(P8Task *arg0) {
     s32 i;
 
     obj = arg0->arg.work;
-    s = D_01B0B398;
+    s = g_scene;
     sub = &s->bounce;
 
     if (obj->remaining > 0 && Sg_GetCurExecFrames() != 0) {

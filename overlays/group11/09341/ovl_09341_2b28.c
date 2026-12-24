@@ -87,11 +87,11 @@ typedef struct {
 } DrawFrame;
 
 extern s8 g_KeMdlClutBlockOfs[];
-extern unsigned long D_006F2D10;
-extern s32 D_01B00040;
-extern float D_01B00960[][4];
-extern u_long128 D_01B014C0[];
-extern Copy16 D_01B0DEF0;
+extern unsigned long g_GsEnvZbufEntry;
+extern s32 g_update_paused;
+extern float g_ego_world_screen_mtx[][4];
+extern u_long128 g_chr_ovr_gif_consts[];
+extern Copy16 g_vec4_ones;
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
@@ -179,7 +179,7 @@ void EgoChrOvr_visit(Visitor *visitor)
     }
 
     node = visitor->node;
-    if (D_01B00040 == 0) {
+    if (g_update_paused == 0) {
         if (--node->countdown == -1) {
             frame.arg1 = node;
             EgoNode_detach(&frame.arg1);
@@ -204,7 +204,7 @@ void EgoChrOvr_visit(Visitor *visitor)
         }
     }
 
-    frame.v120.copy = D_01B0DEF0;
+    frame.v120.copy = g_vec4_ones;
     frame.v130.copy = frame.v120.copy;
 
     if (node->flags & 2) {
@@ -215,7 +215,7 @@ void EgoChrOvr_visit(Visitor *visitor)
     if (node->flags & 8) {
         s32 zero_cnt;
         s32 width;
-        if (D_01B00040 == 0) {
+        if (g_update_paused == 0) {
             node->fA4 -= node->fA8;
         }
         r_8.i = (s32)(node->fA4 * 256.0f);
@@ -282,7 +282,7 @@ void EgoChrOvr_visit(Visitor *visitor)
     transform_light(frame.light_dir[1], frame.mtx);
     transform_light(frame.light_dir[2], frame.mtx);
 
-    sceVu0MulMatrix(frame.mtx, D_01B00960, node->transform->matrix);
+    sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->matrix);
 
     scale = Ch_GetDataScale(node->owner->chr);
     frame.v130.values[3] = scale;
@@ -291,7 +291,7 @@ void EgoChrOvr_visit(Visitor *visitor)
         u8 *ctx = (u8 *)&frame.ctx;
         frame.ctx.q08 = node->q80;
         frame.ctx.payload = node->payload;
-        frame.ctx.q58 = D_006F2D10;
+        frame.ctx.q58 = g_GsEnvZbufEntry;
         frame.ctx.vector30 = &frame.v120;
         f94 = node->f94 * scale * 10.0f;
         frame.ctx.f54 = f94;
@@ -321,10 +321,10 @@ void EgoChrOvr_visit(Visitor *visitor)
                 spr->buf_start = spr->dma_buf[0];
                 spr->buf_end = spr->dma_buf[1];
                 spr->cur = spr->dma_buf[0];
-                spr->gif_tag = D_01B014C0[0];
+                spr->gif_tag = g_chr_ovr_gif_consts[0];
                 spr->fog_tex0 = frame.ctx.q08;
                 spr->fog_reg = 6UL;
-                tbl = D_01B014C0 - 1;
+                tbl = g_chr_ovr_gif_consts - 1;
                 mtx = frame.ctx.matrix;
                 col = frame.ctx.vector30;
                 scl = frame.ctx.vector4C;

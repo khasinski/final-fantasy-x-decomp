@@ -21,10 +21,10 @@ void unused_anima_summon_camera_start(Ovl09645Work1 *a0)
     args[2] = a0;
     EgoTask_init(args);
 
-    args[0] = D_01B00B00;
+    args[0] = g_precam_task_tag;
     args[1] = a0;
     EgoTaskTag_push_back(args);
 
     a0->f18 = a0->f1C = 0.0f;
-    D_01B00B2C = 0x3C;
+    g_camera_state = 0x3C;
 }

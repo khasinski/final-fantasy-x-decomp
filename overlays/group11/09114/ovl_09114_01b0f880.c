@@ -2,7 +2,7 @@
 #include "ixion_chr_draw.h"
 #include "p6_attach.h"
 
-extern EgoClass g_vtbl_f880; /* EgoTbl */
+extern EgoClass g_ego_tbl_class; /* EgoTbl */
 
 void EgoChrDraw_visit_simple(EgoShortVisit *visit)
 {
@@ -21,8 +21,8 @@ void EgoChrDraw_detach(EgoNode **node)
 
 void EgoTbl_init(EgoTblInit *arg)
 {
-    EgoAttachBuffer(arg, &g_vtbl_f880);
+    EgoAttachBuffer(arg, &g_ego_tbl_class);
 }
 
-void ovl_09114_01b0fa48(void) {
+void EgoTbl_free(void) {
 }

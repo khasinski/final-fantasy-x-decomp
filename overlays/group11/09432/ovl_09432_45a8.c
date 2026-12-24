@@ -1,7 +1,7 @@
 #include "ego_spark.h"
 #include "ovl_resident.h"
 
-extern struct Oef2Hdr *D_01B00780;
+extern struct Oef2Hdr *g_effect_oef2;
 
 void ego_spark_shower_task(EgoTaskCall *call)
 {
@@ -34,14 +34,14 @@ void ego_spark_shower_task(EgoTaskCall *call)
         position.z = center.z + (-60.0f) + frnd() * 40.0f;
         ego_spark_spawn(&shower->sparks[3], &position, frnd());
 
-        ego_flash_init(&shower->flash, &D_01B00B88);
+        ego_flash_init(&shower->flash, &g_effect_root);
         shower->flash.current.r = shower->flash.current.g = shower->flash.current.b = 128.0f;
         shower->flash.current.a = 128.0f;
         shower->flash.target.r = shower->flash.target.g = shower->flash.target.b = 0.0f;
         shower->flash.target.a = 128.0f;
         ego_flash_start_fade(&shower->flash, 0.1f, 1);
 
-        ego_se_init(&shower->se, &D_01B00B68, &D_01B00940, &D_01B008B0, D_01B00780, 0);
+        ego_se_init(&shower->se, &g_scene_root, &g_root_mat, &g_root_pos, g_effect_oef2, 0);
         shower->se.flags |= 6;
         ego_se_start(&shower->se, 0);
 

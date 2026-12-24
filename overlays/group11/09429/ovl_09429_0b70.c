@@ -26,20 +26,20 @@ typedef struct {
 } OvlA1;
 
 extern u8 g_heap_base[];
-extern u8 *g_ptr_6920;
-extern u8 *g_ptr_6924;
-extern u8 *g_ptr_68dc;
-extern P8PppMgr g_mgr_68e0;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_shape_packet_buf;
+extern P8PppMgr g_particle_mgr;
 extern Oef2Hdr g_res_data;
-extern u8 g_hdr_40[];
-extern struct { int w00; int w04; } g_738;
-extern int g_tbl_0688[];
-extern u8 g_0630[];
-extern u8 g_0658[];
-extern const P8MotCmd g_06e0[];
-extern P8Motion g_68a8;
-extern BlurTrack *g_68d4;
-extern ParticleShake *g_68d8;
+extern u8 g_particle_prop_ops[];
+extern struct { int w00; int w04; } g_targets;
+extern int g_caster_joint_ids[];
+extern u8 g_caster_sound_cmds[];
+extern u8 g_targets_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_motion_seq;
+extern BlurTrack *g_screen_blur;
+extern ParticleShake *g_screen_shake;
 extern u8 shape_draw_work_reset_packet[];
 extern u8 rainbow_main_task[];
 extern u8 rainbow_emit_rays_task[];
@@ -79,15 +79,15 @@ int rainbow_scene_init(void)
     u8 *p;
     u8 *q;
 
-    g_ptr_6920 = heap;
-    g_ptr_6924 = heap + 0x40000;
-    g_ptr_68dc = heap + 0x140000;
+    g_particle_heap_buf = heap;
+    g_ppp_packet_buf = heap + 0x40000;
+    g_shape_packet_buf = heap + 0x140000;
     {
-        P8PppMgr *mgr = &g_mgr_68e0;
+        P8PppMgr *mgr = &g_particle_mgr;
         int chr = 0;
 
         mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-        particle_mgr_init(mgr, g_hdr_40, g_ptr_6920, 0x40000);
+        particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
         effect_target_get_yaw(-1);
 
         t = 40;
@@ -107,7 +107,7 @@ int rainbow_scene_init(void)
         }
     }
 
-    for (i = 0; i < g_738.w04; i++) {
+    for (i = 0; i < g_targets.w04; i++) {
         obj = (P8PObj *)(heap + 0x166A20 + i * 912);
         effect_target_get_pos(i, v00, 0);
         t = 140;
@@ -115,7 +115,7 @@ int rainbow_scene_init(void)
             P8PObjFn cb;
             t += rand() % 8 + 13;
             cb = (j == 2) ? particle_apply_damage : particle_apply_hit_motion_only;
-            particle_mgr_start(&g_mgr_68e0, obj, 0, 0.2f, t, 0, cb);
+            particle_mgr_start(&g_particle_mgr, obj, 0, 0.2f, t, 0, cb);
             obj->rot.v.x = op_random(0.17453293f);
             obj->rot.v.y = op_random(6.2831855f);
             obj->rot.v.z = op_random(0.17453293f);
@@ -135,10 +135,10 @@ int rainbow_scene_init(void)
         if (n == 0) {
             break;
         }
-        shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_mgr_68e0, 3));
+        shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 3));
         n->target = -1;
         n->baseScale = 0.2f;
-        n->joint = g_tbl_0688[i];
+        n->joint = g_caster_joint_ids[i];
         n->angle = 0.0f;
         n->angularVelocity = 0.0f;
         n->life = 40;
@@ -160,7 +160,7 @@ int rainbow_scene_init(void)
     s0->end = 0;
     s0->delay = 144;
     effect_screen_blur_start(s0, 76);
-    g_68d4 = s0;
+    g_screen_blur = s0;
 
     s1 = (ParticleShake *)(heap + 0x1686BC);
     effect_screen_shake_start(s1, 76);
@@ -172,10 +172,10 @@ int rainbow_scene_init(void)
     s1->curve[1][1] = 4.0f;
     s1->curve[1][2] = 0.0f;
     s1->flags |= 3;
-    g_68d8 = s1;
-    g_68cc = 140;
-    g_68d0 = 64;
-    g_68c8 = 0;
+    g_screen_shake = s1;
+    g_ray_emit_delay_frames = 140;
+    g_ray_emit_frames_left = 64;
+    g_ray_emit_interval_timer = 0;
 
     a1 = (OvlA1 *)(heap + 0x1686EC);
     a1->f00 = 2.0f;
@@ -189,11 +189,11 @@ int rainbow_scene_init(void)
     effect_target_shade_pulse_start(a1);
 
     p = heap + 0x169520;
-    effect_sound_follower_start(p, &g_res_data, g_0630, 1);
+    effect_sound_follower_start(p, &g_res_data, g_caster_sound_cmds, 1);
     *(int *)(p + 0x54) = -1;
-    effect_sound_follower_start(p + 0x60, &g_res_data, g_0658, 2);
+    effect_sound_follower_start(p + 0x60, &g_res_data, g_targets_sound_cmds, 2);
 
-    effect_motion_seq_init(-1, &g_68a8, g_06e0);
+    effect_motion_seq_init(-1, &g_motion_seq, g_caster_motion_cmds);
     q = effect_task_alloc(shape_draw_work_reset_packet);
     q[0x18] = 1;
     effect_task_enqueue(q);

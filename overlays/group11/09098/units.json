@@ -502,12 +502,12 @@
       "particle_mgr_init": "0x01B038A0",
       "particle_mgr_start": "0x01B03978",
       "g_ovl_buf": "0x01B88280",
-      "g_ovl_ctx": "0x01B044C0",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0680": "0x01B00680",
+      "g_particles": "0x01B044C0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_caster_sound_cmds": "0x01B00680",
       "g_ovl_mgr": "0x01B04478",
-      "g_ovl_ptr_4720": "0x01B04720",
-      "g_ovl_ptr_4724": "0x01B04724",
+      "g_particle_heap_buf": "0x01B04720",
+      "g_ppp_packet_buf": "0x01B04724",
       "g_ovl_res": "0x01B0C250"
     },
     "cflags": [
@@ -527,12 +527,12 @@
           "particle_mgr_init": "0x01B038A0",
           "particle_mgr_start": "0x01B03978",
           "g_ovl_buf": "0x01B88280",
-          "g_ovl_ctx": "0x01B044C0",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_0680": "0x01B00680",
+          "g_particles": "0x01B044C0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_caster_sound_cmds": "0x01B00680",
           "g_ovl_mgr": "0x01B04478",
-          "g_ovl_ptr_4720": "0x01B04720",
-          "g_ovl_ptr_4724": "0x01B04724",
+          "g_particle_heap_buf": "0x01B04720",
+          "g_ppp_packet_buf": "0x01B04724",
           "g_ovl_res": "0x01B0C250"
         }
       }

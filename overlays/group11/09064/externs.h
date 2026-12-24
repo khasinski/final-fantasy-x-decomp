@@ -4,18 +4,18 @@
 /* Shared extern declarations for overlay container 09064. */
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
-extern int D_01B00340;
-extern float D_01B00348;
-extern int D_01B00350;
-extern int D_01B00404;
-extern void *D_01B00454;
-extern int D_01B0045C;
-extern unsigned char *D_01B00464;
-extern void *D_01B004EC;
-extern unsigned char D_01B004F8[];
-extern int D_01B0A7B0;
-extern unsigned char D_01B0AAF0[];
-extern void g_fn_c9b8(int, int);
+extern int g_scan_success;
+extern float g_blur_alpha;
+extern int g_libra_window_closed;
+extern int g_motion_ready;
+extern void *g_ppp_packet_buf;
+extern int g_effect_id;
+extern unsigned char *g_target_ids;
+extern void *g_effect_oef2;
+extern unsigned char g_particle_heap_mgr[];
+extern int g_blur_stop_layer;
+extern unsigned char g_scan_libra_tt_scene[];
+extern void effect_debug_screen_locate(int, int);
 extern void scan_dma_blend_fb_offset(void *, float, float, float, float, float, float, float, float, float);
 
 #endif /* OVL_09064_EXTERNS_H */

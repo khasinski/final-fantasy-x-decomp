@@ -20,7 +20,7 @@ void yiResetObj(void)
     int sync[16]; /* DEBT(PADDING): only 4 elements written, frame size 0x70 */
     int i;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     TkFlushSyncH(5);
     TkRestartSyncH(5);
     Sg_MapSetPtr(0);
@@ -57,7 +57,7 @@ void yiResetObj(void)
 }
 
 void yiResetTex(void) {
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiRender_resettex(&g_YiRenderWork);
     yiClearLoadedObjTexIds(1);
 }
@@ -243,7 +243,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) {
     YiMapHeader *p;
     void *h;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiReset();
     yiClearLoadedObjTexIds(0);
     if (a != g_YiLoadedTexGroup || b != g_YiLoadedTexFile) {
@@ -427,7 +427,7 @@ int yiObjReadNB(int id, int n, int c)
     CdReadArgs req;
 
     vt = GetCD();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiResetObj();
     yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedObjGroup || file != g_YiLoadedObjFile) {
@@ -457,7 +457,7 @@ int yiTexReadNB(int id, int n)
     struct { CdReadArgs args; u8 pad[0x20]; } req; /* DEBT(PADDING): texture loader reserves 0x40 bytes. */
 
     vt = GetCD();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiResetTex();
     yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedTexGroup || file != g_YiLoadedTexFile) {
@@ -708,7 +708,7 @@ int yiGetMapFlags(void) {
     return g_YiRenderWork.mapFile->w04;
 }
 
-int func_001736C0(void) {
+int yiGetMapFlags2(void) {
     if (g_YiRenderWork.mapFile == 0) {
         return -1;
     }

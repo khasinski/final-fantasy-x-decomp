@@ -7,7 +7,7 @@ void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 
 void tornado_turn_step(void)
 {
-    SceneWork_09441 *s0 = D_01B093A8;
+    SceneWork_09441 *s0 = g_scene;
     float f0;
     float t;
     float ang;
@@ -31,7 +31,7 @@ void tornado_vortex_follow_tick(P8PObj *a0)
     float v0[4];
     float v1[4];
     float v2[4];
-    SceneWork_09441 *v = D_01B093A8;
+    SceneWork_09441 *v = g_scene;
 
     if (a0->frame < 0xC0) {
         effect_target_get_bone_pos(-1, 1, 0, v0);
@@ -52,9 +52,9 @@ void tornado_vortex_follow_tick(P8PObj *a0)
 
 void tornado_vortex_start(void)
 {
-    SceneWork_09441 *s0 = D_01B093A8;
+    SceneWork_09441 *s0 = g_scene;
 
-    particle_mgr_start(&D_01B092E0, &s0->objects[0], 0.04f, 0, 0, 0, 0);
+    particle_mgr_start(&g_particle_mgr, &s0->objects[0], 0.04f, 0, 0, 0, 0);
     {
         float *dst = s0->objects[0].trans.f;
         float *src = s0->origin;

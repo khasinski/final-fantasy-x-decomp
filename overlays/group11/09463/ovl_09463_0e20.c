@@ -3,8 +3,8 @@
 
 #include "ovl_resident.h"
 #include "p8_types.h"
-extern s32 D_01B06630;
-extern Oef2Hdr D_01B0C420;
+extern s32 g_detonation_timer;
+extern Oef2Hdr g_effect_oef2_data;
 
 extern void effect_target_get_bone_pos(int, int, int, AnimatedParticleSlot *);
 extern void effect_task_free(P8Task *);
@@ -15,7 +15,7 @@ void bomb_self_destruct_emit_embers_task(P8Task *task)
 {
     int i;
 
-    if (D_01B06630 <= 0) {
+    if (g_detonation_timer <= 0) {
         effect_task_free(task);
         return;
     }
@@ -25,7 +25,7 @@ void bomb_self_destruct_emit_embers_task(P8Task *task)
         if (p == 0) {
             break;
         }
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0C420, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
         effect_target_get_bone_pos(-1, (rand() % 155) + 2, 0, p);
         p->velocity[0] = (frnd() - 1.5f) * 0.5f;
         p->velocity[1] = (frnd() - 1.0f) * 0.4f;

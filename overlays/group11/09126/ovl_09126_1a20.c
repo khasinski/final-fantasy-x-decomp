@@ -45,7 +45,7 @@ typedef struct {
     void *p0C;
 } Args16;
 
-extern ObjC30_09126_1a20 D_01B00C30;
+extern ObjC30_09126_1a20 g_bg_light;
 
 
 void fira_multi_task(Task9126_09126_1a20 *a0)
@@ -55,7 +55,7 @@ void fira_multi_task(Task9126_09126_1a20 *a0)
         void *m0[10];
     } u;
     void *end_p;
-    ObjC30_09126_1a20 *o = &D_01B00C30;
+    ObjC30_09126_1a20 *o = &g_bg_light;
     Work9126_09126_1a20 *w = a0->work;
     float t;
 
@@ -65,31 +65,31 @@ void fira_multi_task(Task9126_09126_1a20 *a0)
     case 0:
         if (t >= 0.25f) {
             u.args.p00 = w->sub250;
-            u.args.p04 = D_01B008B8;
-            func_01B07188(&u.args);
+            u.args.p04 = g_scene_root;
+            EgoVec_init(&u.args);
 
-            u.args.p00 = D_01B00B90;
+            u.args.p00 = g_target_ego_chr;
             u.args.p04 = &w->pos270;
             u.args.p08 = (void *)1;
-            func_01B03490(&u.args);
+            EgoChr_get_optpos17_grounded_thunk(&u.args);
 
             {
                 float y = w->pos270.y - 0.2f;
                 u.args.p00 = w->sub2B0;
-                u.args.p04 = D_01B008B8;
+                u.args.p04 = g_scene_root;
                 w->pos270.y = y;
-                func_01B07188(&u.args);
+                EgoVec_init(&u.args);
             }
 
             {
                 float one = 1.0f;
-                void *c690 = D_01B00690;
-                register void *c940 __asm__("$5") = D_01B00940; /* DEBT(REG): pin to match ee-gcc register allocation */
+                void *c690 = g_root_mat;
+                register void *c940 __asm__("$5") = g_target_ang; /* DEBT(REG): pin to match ee-gcc register allocation */
                 u.m0[4] = w->sub430;
                 {
                     void **v0 = u.m0 + 4;
                     w->scale2D0.w = one;
-                    v0[1] = D_01B008B8;
+                    v0[1] = g_scene_root;
                     v0[2] = c690;
                     u.m0[7] = w->sub250;
                     v0[4] = c940;
@@ -97,22 +97,22 @@ void fira_multi_task(Task9126_09126_1a20 *a0)
                     w->scale2D0.y = one;
                     w->scale2D0.z = one;
                     w->scale2D0.x = one;
-                    func_01B098F8(v0);
+                    EgoStdMat_init(v0);
                 }
             }
 
             {
                 struct { void *a, *b, *c; s32 d; void *e; int f; } *b = (void *)&u.args;
                 b->a = w->sub120;
-                b->b = D_01B008D8;
+                b->b = g_effect_root;
                 b->c = w->sub430;
-                b->d = D_01B0DE1C;
-                b->e = D_01B0DDF0;
+                b->d = g_particle_cfg;
+                b->e = g_particle_heap_mgr;
                 b->f = 0;
-                func_01B0BA58(b);
+                EgoNdPart_init(b);
             }
 
-            MsSetDamage(D_01B004E0, -5, 0);
+            MsSetDamage(g_caster_id, -5, 0);
             w->state++;
         }
         break;

@@ -1,7 +1,7 @@
 #include "impact_particle.h"
 #include "externs.h"
-extern ScaledImpactParticle *D_01B06D68;
-extern s32 D_01B06D6C;
+extern ScaledImpactParticle *g_scaled_impact_particle_pool;
+extern s32 g_scaled_impact_particle_next_index;
 extern void stone_breath_particles_draw_task(P8Task *);
 
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -12,14 +12,14 @@ P8Task *scaled_impact_particle_pool_init(ScaledImpactParticle *a0, s32 a1)
     s32 i;
     P8Task *s0;
 
-    D_01B06D68 = a0;
+    g_scaled_impact_particle_pool = a0;
     for (i = 0; i < a1; i++) {
         a0->active = 0;
         a0++;
     }
-    D_01B06D6C = 0;
-    D_01B06D70 = a1;
-    D_01B06D74 = 0;
+    g_scaled_impact_particle_next_index = 0;
+    g_scaled_impact_particle_pool_size = a1;
+    g_scaled_impact_particle_active_count = 0;
     s0 = effect_task_alloc(&stone_breath_particles_draw_task);
     effect_task_enqueue(s0);
     return s0;
@@ -31,11 +31,11 @@ ScaledImpactParticle *scaled_impact_particle_pool_alloc(void)
     s32 idx;
     ScaledImpactParticle *e;
 
-    idx = D_01B06D6C;
-    for (i = 0; i < D_01B06D70; i++) {
-        e = &D_01B06D68[idx];
+    idx = g_scaled_impact_particle_next_index;
+    for (i = 0; i < g_scaled_impact_particle_pool_size; i++) {
+        e = &g_scaled_impact_particle_pool[idx];
         idx++;
-        if (idx >= D_01B06D70) {
+        if (idx >= g_scaled_impact_particle_pool_size) {
             idx = 0;
         }
         if (e->active == 0) {
@@ -46,7 +46,7 @@ ScaledImpactParticle *scaled_impact_particle_pool_alloc(void)
             e->stopOnLastFrame = 0;
             e->colorFrame = 0;
             e->scaleDuration = 0;
-            D_01B06D6C = idx;
+            g_scaled_impact_particle_next_index = idx;
             return e;
         }
     }

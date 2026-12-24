@@ -10,7 +10,7 @@ void yiScreff_SendPacket(void *arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     temp_2 = sceDmaGetChan(2);
     sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
@@ -188,7 +188,7 @@ void yiScreff_draw(YiRenderWork *s)
     sv = (uptr)s;
     spr = (u8 *)0x70000000;
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     fbp = 0x30000;
     if (s->wC0DE0 & 1) {
         off = yiScreff_CalcFadeLine(s);
@@ -469,7 +469,7 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_ad(p++, 0xFFC00FFC00ALL, 8);
     tag->w[0] |= (p - tag) - 1;
     yiScreff_SendPacket(pkt, p - pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     s->fC0DE8 += s->fC0DF8 * 1.5;
     s->wC0E10++;
     s->fC0DEC += s->fC0DF8;
@@ -613,6 +613,6 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
     pkt->w[0] |= n - 1;
     yiScreff_SendPacket(pkt, n);
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     s->wC0E10++;
 }

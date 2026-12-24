@@ -49,27 +49,27 @@ typedef struct {
     EgoTgtsView *parent;
 } ArgE968;
 
-extern void *g_sym_0904;
-extern void fn_002dd0b0(void *, void *);
-extern void fn_01b11998(void *);
-extern float fn_001b63b8(s32);
-extern s32 fn_001b53c0(s32);
-extern s32 fn_001b4e18(s32);
-extern void fn_01b11ab0(void *);
-extern void fn_001c5e90(void *, s32, s32);
+extern void *g_caster_id;
+extern void sceVu0CopyVector(void *, void *);
+extern void EgoChr_get_ground_pos_thunk(void *);
+extern float MsGetChrHeight(s32);
+extern s32 MsGetChrFly(s32);
+extern s32 MsGetChrModelID(s32);
+extern void EgoChr_get_yaw16_thunk(void *);
+extern void MsSetDamage(void *, s32, s32);
 
 static inline void call_1998(void *a, void *b) {
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_01b11998(m);
+    EgoChr_get_ground_pos_thunk(m);
 }
 
 static inline void call_1ab0(void *a, void *b) {
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_01b11ab0(m);
+    EgoChr_get_yaw16_thunk(m);
 }
 
 void EgoTgts_visit_fall(CtxE6B8 *a0) {
@@ -97,7 +97,7 @@ void EgoTgts_visit_fall(CtxE6B8 *a0) {
         if (o->flags & 2) {
             it = o->items;
             for (i = 0; i < o->count; i++, it++) {
-                fn_002dd0b0(it->f240, o->vecs[i]);
+                sceVu0CopyVector(it->f240, o->vecs[i]);
             }
         }
         if (o->flags & 4) {
@@ -112,9 +112,9 @@ void EgoTgts_visit_fall(CtxE6B8 *a0) {
                 call_1998(it, pos);
                 pos[0] = it->f240[1];
                 if (it->f284 <= 0) {
-                    pos[1] -= fn_001b63b8(it->f54) * 0.5f;
+                    pos[1] -= MsGetChrHeight(it->f54) * 0.5f;
                 } else {
-                    if (fn_001b53c0(it->f54) != 0 || fn_001b4e18(it->f54) == 4217) {
+                    if (MsGetChrFly(it->f54) != 0 || MsGetChrModelID(it->f54) == 4217) {
                         pos[1] += it->f28C;
                     }
                 }
@@ -130,7 +130,7 @@ void EgoTgts_visit_fall(CtxE6B8 *a0) {
                         it->f240[1] = ground - vel * t;
                         if (it->f284 > 0) {
                             call_1ab0(it, &it->f210);
-                            fn_001c5e90(g_sym_0904, it->f54, 0);
+                            MsSetDamage(g_caster_id, it->f54, 0);
                         }
                     }
                 } else {

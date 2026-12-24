@@ -2,8 +2,8 @@
 #include "thors_hammer.h"
 #include "ovl_resident.h"
 
-extern EgoCam D_01B05310;
-extern float D_01B1B6E8;
+extern EgoCam g_ego_cam;
+extern float g_neg_zero;
 
 extern void EgoTgts_init_height_offset(void *);
 
@@ -45,23 +45,23 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
     EgoFloat4 inverse[4];
     EgoFloat4 vector;
     EgoFloat4 unused[2]; /* DEBT(PADDING): 32 bytes of the stack, nothing uses them */
-    EgoIVec *casterRot = &D_01B07760[0];
-    EgoVec *position = &D_01B07280[9];
-    SceneTranslation *target = &D_01B07190[1];
-    EgoStdMat *transform = &D_01B077C0[7];
-    EgoChr *caster = &D_01B070A0;
-    EgoCam *camera = &D_01B05310;
-    EgoVec *groupPos = &D_01B06E00;
-    EgoIVec *rotation = &D_01B07760[1];
-    EgoBoneMat *bone = &D_01B06BE0;
-    EgoStdMat *casterMat = &D_01B077C0[6];
-    EgoVec *casterPos = &D_01B07280[4];
-    ModelLight *light = &D_01B06D40;
-    SceneTranslation *eye = &D_01B07190[2];
-    TargetGroup *group = &D_01B05450;
+    EgoIVec *casterRot = &g_scene_rots[0];
+    EgoVec *position = &g_scene_vecs[9];
+    SceneTranslation *target = &g_offset_positions[1];
+    EgoStdMat *transform = &g_scene_mats[7];
+    EgoChr *caster = &g_caster_ego_chr;
+    EgoCam *camera = &g_ego_cam;
+    EgoVec *groupPos = &g_target_center;
+    EgoIVec *rotation = &g_scene_rots[1];
+    EgoBoneMat *bone = &g_caster_bone_mat;
+    EgoStdMat *casterMat = &g_scene_mats[6];
+    EgoVec *casterPos = &g_scene_vecs[4];
+    ModelLight *light = &g_bg_light;
+    SceneTranslation *eye = &g_offset_positions[2];
+    TargetGroup *group = &g_target_group;
     ShortCamera *obj = call->context;
-    ParticleTracker *head = &D_01B05290[1];
-    SceneTranslation *bonePoint = &D_01B07190[0];
+    ParticleTracker *head = &g_arc_trackers[1];
+    SceneTranslation *bonePoint = &g_offset_positions[0];
     int count;
     u8 *list;
     int i;
@@ -73,49 +73,49 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
     case 1:
         break;
     case 410:
-        ego_chr_init(caster, &D_01B00D20, D_01B0090C, 0);
-        thors_hammer_short_caster_start(&D_01B09DD0, caster);
+        ego_chr_init(caster, &g_precam_scene_root, g_caster_id, 0);
+        thors_hammer_short_caster_start(&g_caster_task, caster);
 
-        ego_vec_init(casterPos, &D_01B00D20);
+        ego_vec_init(casterPos, &g_precam_scene_root);
         ego_chr_get_ground_pos(caster, &casterPos->v);
         casterPos->v.w = 1.0f;
-        ego_ivec_init(casterRot, &D_01B00D20);
+        ego_ivec_init(casterRot, &g_precam_scene_root);
         ego_chr_get_yaw16(caster, &casterRot->v);
-        ego_std_mat_init(casterMat, &D_01B00D20, &D_01B00AC0, casterPos, casterRot, &D_01B00A60);
+        ego_std_mat_init(casterMat, &g_precam_scene_root, &g_root_mat, casterPos, casterRot, &g_ego_unit_scale);
 
-        ego_bg_val_init(light, &D_01B00D60);
+        ego_bg_val_init(light, &g_precam_effect_root);
         light->factors[0] = light->factors[1] = light->factors[2] = light->factors[3] = 0.5f;
         light->color[0] = light->color[1] = light->color[2] = 0.5f;
         ego_bg_val_start_fade(light, 0, 1.0f);
 
-        ego_tgts_init(group, &D_01B00D20, D_01B0090C, 0, 0, -112.0f);
-        thors_hammer_short_hits_start(&D_01B09BD8, group);
-        ego_grp_pos_init(groupPos, &D_01B00D20, group);
-        ego_rt_pos2_init(bonePoint, &D_01B00D00, (ComponentTransformNode *)bone);
+        ego_tgts_init(group, &g_precam_scene_root, g_caster_id, 0, 0, -112.0f);
+        thors_hammer_short_hits_start(&g_hits_task, group);
+        ego_grp_pos_init(groupPos, &g_precam_scene_root, group);
+        ego_rt_pos2_init(bonePoint, &g_scene_root, (ComponentTransformNode *)bone);
         bonePoint->translation[0] = -0.55f;
         bonePoint->translation[1] = 15.0f;
         bonePoint->translation[2] = -0.1f;
 
-        ego_vec_init(position, &D_01B00D20);
+        ego_vec_init(position, &g_precam_scene_root);
         position->v.x = -10.0f;
         position->v.y = -18.0f;
-        position->v.z = D_01B1B6E8;
+        position->v.z = g_neg_zero;
         position->v.w = 1.0f;
-        ego_ivec_init(rotation, &D_01B00D20);
+        ego_ivec_init(rotation, &g_precam_scene_root);
         rotation->v.x = 0;
         rotation->v.y = -0x2000;
         rotation->v.z = 0;
-        ego_std_mat_init(transform, &D_01B00D20, casterMat, position, rotation, &D_01B00A60);
-        ego_rt_pos2_init(eye, &D_01B00D20, (ComponentTransformNode *)casterMat);
+        ego_std_mat_init(transform, &g_precam_scene_root, casterMat, position, rotation, &g_ego_unit_scale);
+        ego_rt_pos2_init(eye, &g_precam_scene_root, (ComponentTransformNode *)casterMat);
         eye->translation[0] = position->v.x;
         eye->translation[1] = position->v.y;
         eye->translation[2] = position->v.z;
-        ego_rt_pos2_init(target, &D_01B00D20, (ComponentTransformNode *)transform);
+        ego_rt_pos2_init(target, &g_precam_scene_root, (ComponentTransformNode *)transform);
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = -40.0f;
 
-        ego_cam_init(camera, &D_01B00D20, 786.0f);
+        ego_cam_init(camera, &g_precam_scene_root, 786.0f);
         ego_cam_set_target_damp(camera, 0.0f);
         ego_cam_set_eye_src(camera, &eye->node);
         ego_cam_set_target_src(camera, &target->node);
@@ -137,7 +137,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
 
         list = MsGetBattleList(16, &count);
         for (i = 0; i < count; list++, i++) {
-            if (*list == D_01B0090C) {
+            if (*list == g_caster_id) {
                 continue;
             }
             hide_bystander(group, list);
@@ -183,7 +183,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
     case 402:
         head->sampleTime += 7.0f;
         if (head->flags & 1) {
-            eye->source = (ComponentTransformNode *)&D_01B00AC0;
+            eye->source = (ComponentTransformNode *)&g_root_mat;
             sceVu0CopyVector(eye->translation, head->position);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;

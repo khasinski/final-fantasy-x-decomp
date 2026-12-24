@@ -4,7 +4,7 @@
  */
 #include "common.h"
 
-extern u8 D_01B00A80[];
+extern u8 g_task_tag[];
 void jecht_beam_motion_task(void *);
 void EgoTask_init(void *m);
 void EgoTaskTag_push_back(void *m);
@@ -17,7 +17,7 @@ void jecht_beam_motion_start(u8 *a0, int a1)
     m[1] = jecht_beam_motion_task;
     m[2] = a0;
     EgoTask_init(m);
-    m[0] = D_01B00A80;
+    m[0] = g_task_tag;
     m[1] = a0;
     EgoTaskTag_push_back(m);
     *(int *)(a0 + 0x3C) = a1;

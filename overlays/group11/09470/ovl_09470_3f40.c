@@ -2,7 +2,7 @@
 #include "chr_vu0.h"
 
 #include "ovl_resident.h"
-extern u_long128 D_01B02E30[];
+extern u_long128 g_chr_ovr_gif_consts[];
 
 void EgoChrOvr_draw_mdc(void *ctxArg)
 {
@@ -25,7 +25,7 @@ void EgoChrOvr_draw_mdc(void *ctxArg)
 
         {
             ctx = ctxArg;
-            spr->gif_tag = D_01B02E30[0];
+            spr->gif_tag = g_chr_ovr_gif_consts[0];
             spr->tex0_reg = 6UL;
             spr->buf_toggle = 0;
             spr->buf_start = spr->dma_buf[0];
@@ -33,7 +33,7 @@ void EgoChrOvr_draw_mdc(void *ctxArg)
             spr->cur = spr->dma_buf[0];
             spr->fog_tex0 = ctx->q08;
             spr->fog_reg = 6UL;
-            tbl = D_01B02E30 - 1;
+            tbl = g_chr_ovr_gif_consts - 1;
         }
 
         {

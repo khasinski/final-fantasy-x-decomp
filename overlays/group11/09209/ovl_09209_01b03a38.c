@@ -5,12 +5,12 @@ extern void effect_zoom_blur_start(void *, int);
 
 void diamond_dust_ice_layers_free_blur(void)
 {
-    u8 *s0 = D_01B0BD58;
+    u8 *s0 = g_scene_work;
     u8 *p;
 
-    particle_mgr_free(D_01B0BC30, s0 + *(int *)(s0 + 0x62AC) * 0x130);
-    particle_mgr_free(D_01B0BC30, s0 + 0x390);
-    particle_mgr_free(D_01B0BC30, s0 + 0x4C0);
+    particle_mgr_free(g_particle_mgr, s0 + *(int *)(s0 + 0x62AC) * 0x130);
+    particle_mgr_free(g_particle_mgr, s0 + 0x390);
+    particle_mgr_free(g_particle_mgr, s0 + 0x4C0);
     p = s0 + 0x5DC0;
     *(u8 *)(p + 0xF0) = 0x80;
     *(u8 *)(p + 0xF1) = 0x80;

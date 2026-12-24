@@ -6,8 +6,8 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern u8 *D_01B0A478;
-extern s32 D_01B0A46C;
+extern u8 *g_scene_work;
+extern s32 g_caster_motion_seq_done;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_yaw(s32);
@@ -22,7 +22,7 @@ extern void diamond_dust_ice_shards_init(void);
 void diamond_dust_short_init_state(void) {
     float v0[4];
     float v1[4];
-    u8 *s = D_01B0A478;
+    u8 *s = g_scene_work;
     void *p;
     float y;
 
@@ -51,5 +51,5 @@ void diamond_dust_short_init_state(void) {
     *(s32 *)(s + 0x6270) = 0;
     *(s32 *)(s + 0x6274) = 0;
     *(s32 *)(s + 0x628C) = 0;
-    D_01B0A46C = 1;
+    g_caster_motion_seq_done = 1;
 }

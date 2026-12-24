@@ -37,9 +37,9 @@ typedef struct {
     u8 b0C;
 } Ovl4ab8Args;
 
-extern EgoClass D_01B01838; /* EgoTgts */
+extern EgoClass g_ego_tgts_class; /* EgoTgts */
 extern u8 *MsGetTargetLinkList(int, int *);
-extern void func_01B04AB8(Ovl4ab8Args *);
+extern void EgoChr_init(Ovl4ab8Args *);
 
 static __inline__ void call_4ab8(void *p00, void *p04, int w08, u8 b0C)
 {
@@ -48,7 +48,7 @@ static __inline__ void call_4ab8(void *p00, void *p04, int w08, u8 b0C)
     a.p04 = p04;
     a.w08 = w08;
     a.b0C = b0C;
-    func_01B04AB8(&a);
+    EgoChr_init(&a);
 }
 
 void EgoTgts_init_link_list(Ovl2eb0Args *args)
@@ -58,7 +58,7 @@ void EgoTgts_init_link_list(Ovl2eb0Args *args)
     u8 *p;
     int i;
 
-    node->klass = &D_01B01838;
+    node->klass = &g_ego_tgts_class;
     node->b1A = 0xFF;
     node->p10 = node;
     node->p0C = node;

@@ -2,17 +2,17 @@
 #include "effect_script.h"
 #include "common.h"
 
-extern u8 D_01C00A80[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00788[];
-extern P8PppMgr D_01B0A508;
-extern s32 D_01B0A548;
-extern u8 *D_01B0A54C;
-extern EffectScript D_01B0A550;
-extern u8 *D_01B0A5F0;
-extern u8 *D_01B0A5F4;
-extern u8 *D_01B0A5F8;
-extern u8 D_01B12470[];
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern u8 *g_scene_work;
+extern u8 *g_framebuffer_save_buf;
+extern u8 *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
 
 extern void blitz_ace_script_task(void);
 extern void blitz_ace_particle_task(void);
@@ -27,21 +27,21 @@ extern void particle_obj_pool_init(void *, s32);
 
 s32 blitz_ace_scene_start(void)
 {
-    u8 *s1 = D_01C00A80;
+    u8 *s1 = g_work_mem;
     P8PppMgr *s0;
     u8 *p;
 
-    D_01B0A548 = 0;
-    D_01B0A54C = s1 + 0x040000;
-    D_01B0A5F8 = s1 + 0x140000;
-    D_01B0A5F4 = s1 + 0x180000;
-    D_01B0A5F0 = s1 + 0x1F5000;
-    s0 = &D_01B0A508;
-    s0->cfg = P8ParticleConfig(D_01B12470, 0);
-    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = s1 + 0x040000;
+    g_shape_packet_buf = s1 + 0x140000;
+    g_framebuffer_save_buf = s1 + 0x180000;
+    g_scene_work = s1 + 0x1F5000;
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
     blitz_ace_init_state();
     particle_obj_pool_init(s1 + 0x1F0000, 0x40);
-    effect_script_start(&D_01B0A550, D_01B00788);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     p = effect_task_alloc(blitz_ace_script_task);
     p[0x18] = 1;

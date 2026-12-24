@@ -26,7 +26,7 @@ typedef struct {
     u32 xyz3[4];
 } Pkt5F60;
 
-extern Pkt5F60 D_01B05F60;
+extern Pkt5F60 g_fb_fade_packet;
 extern void earthquake_restore_gs_env(void);
 
 void event_scene_draw_fb_fade_quad(u32 alpha)
@@ -36,68 +36,68 @@ void event_scene_draw_fb_fade_quad(u32 alpha)
     u8 *buf;
     unsigned long tex;
 
-    D_01B05F60.gif0 = 0xE02A400000008001ULL;
-    D_01B05F60.gif1 = 0x005252525216EEEEULL;
-    D_01B05F60.w20 = 0x0000008000000080ULL;
-    D_01B05F60.w28 = 0x3B;
-    D_01B05F60.w30 = 0x44;
-    D_01B05F60.w38 = 0x42;
+    g_fb_fade_packet.gif0 = 0xE02A400000008001ULL;
+    g_fb_fade_packet.gif1 = 0x005252525216EEEEULL;
+    g_fb_fade_packet.w20 = 0x0000008000000080ULL;
+    g_fb_fade_packet.w28 = 0x3B;
+    g_fb_fade_packet.w30 = 0x44;
+    g_fb_fade_packet.w38 = 0x42;
 
     buf = ((idx & 1) == 0) ? (p + 0x1D0) : (p + 0x60);
-    D_01B05F60.w40 = *(unsigned long *)(buf + 0x20);
-    D_01B05F60.w48 = 0x18;
-    D_01B05F60.w50 = 0x067C007FC00AULL;
-    D_01B05F60.w58 = 8;
+    g_fb_fade_packet.w40 = *(unsigned long *)(buf + 0x20);
+    g_fb_fade_packet.w48 = 0x18;
+    g_fb_fade_packet.w50 = 0x067C007FC00AULL;
+    g_fb_fade_packet.w58 = 8;
 
     tex = *(unsigned long *)buf;
-    D_01B05F60.w60 = (unsigned long)(((s32)(tex & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;
-    D_01B05F60.w68 = 0;
+    g_fb_fade_packet.w60 = (unsigned long)(((s32)(tex & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;
+    g_fb_fade_packet.w68 = 0;
 
-    D_01B05F60.rgba[2] = 0x80;
-    D_01B05F60.rgba[1] = 0x80;
-    D_01B05F60.rgba[0] = 0x80;
-    D_01B05F60.rgba[3] = alpha;
+    g_fb_fade_packet.rgba[2] = 0x80;
+    g_fb_fade_packet.rgba[1] = 0x80;
+    g_fb_fade_packet.rgba[0] = 0x80;
+    g_fb_fade_packet.rgba[3] = alpha;
 
-    D_01B05F60.stq0[0] = 0.0f;
-    D_01B05F60.stq0[1] = 0.0f;
-    D_01B05F60.stq0[2] = 1.0f;
-    D_01B05F60.stq0[3] = 0.0f;
+    g_fb_fade_packet.stq0[0] = 0.0f;
+    g_fb_fade_packet.stq0[1] = 0.0f;
+    g_fb_fade_packet.stq0[2] = 1.0f;
+    g_fb_fade_packet.stq0[3] = 0.0f;
 
-    D_01B05F60.xyz0[0] = 0x6FE0;
-    D_01B05F60.xyz0[1] = 0x72E0;
-    D_01B05F60.xyz0[2] = 0x00FFFFFF;
-    D_01B05F60.xyz0[3] = 0;
+    g_fb_fade_packet.xyz0[0] = 0x6FE0;
+    g_fb_fade_packet.xyz0[1] = 0x72E0;
+    g_fb_fade_packet.xyz0[2] = 0x00FFFFFF;
+    g_fb_fade_packet.xyz0[3] = 0;
 
-    D_01B05F60.stq1[0] = 1.0f;
-    D_01B05F60.stq1[1] = 0.0f;
-    D_01B05F60.stq1[2] = 1.0f;
-    D_01B05F60.stq1[3] = 0.0f;
+    g_fb_fade_packet.stq1[0] = 1.0f;
+    g_fb_fade_packet.stq1[1] = 0.0f;
+    g_fb_fade_packet.stq1[2] = 1.0f;
+    g_fb_fade_packet.stq1[3] = 0.0f;
 
-    D_01B05F60.xyz1[0] = 0x9010;
-    D_01B05F60.xyz1[1] = 0x72E0;
-    D_01B05F60.xyz1[2] = 0x00FFFFFF;
-    D_01B05F60.xyz1[3] = 0;
+    g_fb_fade_packet.xyz1[0] = 0x9010;
+    g_fb_fade_packet.xyz1[1] = 0x72E0;
+    g_fb_fade_packet.xyz1[2] = 0x00FFFFFF;
+    g_fb_fade_packet.xyz1[3] = 0;
 
-    D_01B05F60.stq2[0] = 0.0f;
-    D_01B05F60.stq2[1] = 0.8125f;
-    D_01B05F60.stq2[2] = 1.0f;
-    D_01B05F60.stq2[3] = 0.0f;
+    g_fb_fade_packet.stq2[0] = 0.0f;
+    g_fb_fade_packet.stq2[1] = 0.8125f;
+    g_fb_fade_packet.stq2[2] = 1.0f;
+    g_fb_fade_packet.stq2[3] = 0.0f;
 
-    D_01B05F60.xyz2[0] = 0x6FE0;
-    D_01B05F60.xyz2[1] = 0x8D10;
-    D_01B05F60.xyz2[2] = 0x00FFFFFF;
-    D_01B05F60.xyz2[3] = 0;
+    g_fb_fade_packet.xyz2[0] = 0x6FE0;
+    g_fb_fade_packet.xyz2[1] = 0x8D10;
+    g_fb_fade_packet.xyz2[2] = 0x00FFFFFF;
+    g_fb_fade_packet.xyz2[3] = 0;
 
-    D_01B05F60.stq3[0] = 1.0f;
-    D_01B05F60.stq3[1] = 0.8125f;
-    D_01B05F60.stq3[2] = 1.0f;
-    D_01B05F60.stq3[3] = 0.0f;
+    g_fb_fade_packet.stq3[0] = 1.0f;
+    g_fb_fade_packet.stq3[1] = 0.8125f;
+    g_fb_fade_packet.stq3[2] = 1.0f;
+    g_fb_fade_packet.stq3[3] = 0.0f;
 
-    D_01B05F60.xyz3[0] = 0x9010;
-    D_01B05F60.xyz3[1] = 0x8D10;
-    D_01B05F60.xyz3[2] = 0x00FFFFFF;
-    D_01B05F60.xyz3[3] = 0;
+    g_fb_fade_packet.xyz3[0] = 0x9010;
+    g_fb_fade_packet.xyz3[1] = 0x8D10;
+    g_fb_fade_packet.xyz3[2] = 0x00FFFFFF;
+    g_fb_fade_packet.xyz3[3] = 0;
 
-    op_packet_add_ot_after_ppp(&D_01B05F60, 16, 1, 0);
+    op_packet_add_ot_after_ppp(&g_fb_fade_packet, 16, 1, 0);
     earthquake_restore_gs_env();
 }

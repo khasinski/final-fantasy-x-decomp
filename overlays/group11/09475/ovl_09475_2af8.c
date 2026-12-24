@@ -16,7 +16,7 @@ void kozuka_draw_embedded_knife(Matrix model)
     float mat2[4][4];
     float mat3[4][4];
     float mat4[4][4];
-    TriangleScene *s = D_01B0A068;
+    TriangleScene *s = g_scene;
 
     draw.flags = 28;
     draw.packetStart = Sg_PacketGetPtr();
@@ -55,5 +55,5 @@ void kozuka_draw_embedded_knife(Matrix model)
     draw.lightColors = mat3;
     draw.lightPositions = mat4;
     draw.localMatrix = model;
-    op1_mdc_draw(D_01B0A078, mdcRequest(&draw), model, mat2, mat1);
+    op1_mdc_draw(g_embedded_knife_mdc, mdcRequest(&draw), model, mat2, mat1);
 }

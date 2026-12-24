@@ -4,24 +4,24 @@
 void EgoNdPart_set_delay(void *);
 void EgoNdPart_set_active(void *);
 void EgoNdPart_start_color_fade(void *);
-void func_01B0AE60(void *);
+void EgoNdPart_stub(void *);
 
-void func_01B0A9C8(void *arg)
+void EgoNdPart_set_delay_thunk(void *arg)
 {
     EgoNdPart_set_delay(arg);
 }
 
-void func_01B0AA00(void *arg)
+void EgoNdPart_set_active_thunk(void *arg)
 {
     EgoNdPart_set_active(arg);
 }
 
-void func_01B0AA38(void *arg)
+void EgoNdPart_start_color_fade_thunk(void *arg)
 {
     EgoNdPart_start_color_fade(arg);
 }
 
-void func_01B0AA70(void *arg)
+void EgoNdPart_stub_thunk(void *arg)
 {
-    func_01B0AE60(arg);
+    EgoNdPart_stub(arg);
 }

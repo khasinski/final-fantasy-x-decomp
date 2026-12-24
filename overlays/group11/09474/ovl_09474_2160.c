@@ -1,9 +1,9 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u8 D_01B0A400[];
-extern u8 D_01B0A420[];
-extern u8 D_01B0A2F8[];
+extern u8 g_yuna_motion_seq[];
+extern u8 g_caster_motion_seq[];
+extern u8 g_particle_mgr[];
 
 void *effect_target_get_handle(int a0);
 void effect_chr_dispose_with_mgrp(int a0);
@@ -13,7 +13,7 @@ void effect_target_set_visible(int a0, int a1);
 void effect_set_opponents_visible(int a0);
 void effect_camera_free(void);
 void particle_mgr_free_all(void *a0);
-void func_0029A890(void);
+void op_et_notice3_origin_on(void);
 
 void yojimbo_summon_scene_cleanup(void)
 {
@@ -22,14 +22,14 @@ void yojimbo_summon_scene_cleanup(void)
     effect_target_set_org_mtx(0, 0);
     effect_target_set_org_mtx(-1, 0);
     effect_target_set_org_mtx(1, 0);
-    effect_motion_seq_end(D_01B0A400, 0);
-    effect_motion_seq_end(D_01B0A420, 0);
+    effect_motion_seq_end(g_yuna_motion_seq, 0);
+    effect_motion_seq_end(g_caster_motion_seq, 0);
     effect_target_set_visible(0, 1);
     effect_set_opponents_visible(1);
     effect_target_set_visible(-1, 1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     effect_camera_free();
-    particle_mgr_free_all(D_01B0A2F8);
-    func_0029A890();
+    particle_mgr_free_all(g_particle_mgr);
+    op_et_notice3_origin_on();
 }

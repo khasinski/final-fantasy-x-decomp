@@ -7,8 +7,8 @@
 #define ENDPOINT_DELTA(end, delta)                                                                 \
     OVL_SUB_XYZ_FROM(delta, end)
 
-extern u8 *D_01B08E28;
-extern u8 D_01B08D60[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 extern void mtx_scale_xyz(float *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);
@@ -47,7 +47,7 @@ void energy_rain_uw_beams_task(void)
 {
     float mat[16];
     float vec[4];
-    u8 *s = D_01B08E28;
+    u8 *s = g_scene_work;
     Item1CA0_09493 *it;
     s32 i;
     s32 j;
@@ -68,7 +68,7 @@ void energy_rain_uw_beams_task(void)
             if (it->remaining == 0) {
                 u8 *obj = it->object;
 
-                particle_mgr_start(D_01B08D60, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(g_particle_mgr, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->object + 0xD0, it->p30);
                 copy_vec(it->p40, it->p30);

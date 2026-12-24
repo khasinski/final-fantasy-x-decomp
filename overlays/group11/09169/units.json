@@ -9,18 +9,18 @@
     "functions": 20,
     "discovered_code_bytes": 2948,
     "syms": {
-      "D_01B00000": "0x01B00000",
-      "D_01B0A7E0": "0x01B0A7E0",
-      "D_01B0A6E0": "0x01B0A6E0",
-      "D_01B0A4E0": "0x01B0A4E0",
-      "D_01B0C7E0": "0x01B0C7E0",
+      "g_overlay_header": "0x01B00000",
+      "g_particle_slots": "0x01B0A7E0",
+      "g_particle_slot_keys": "0x01B0A6E0",
+      "g_particle_cfgs": "0x01B0A4E0",
+      "g_particle_heap_mgr": "0x01B0C7E0",
       "D_01B0A4A0": "0x01B0A4A0",
       "D_01B0A4D0": "0x01B0A4D0",
-      "D_01B0A5E0": "0x01B0A5E0",
-      "D_01B00520": "0x01B00520",
+      "g_saved_particle_cfgs": "0x01B0A5E0",
+      "g_part_pointers": "0x01B00520",
       "D_01B7DD30": "0x01B7DD30",
       "D_01B0D720": "0x01B0D720",
-      "D_01B003F0": "0x01B003F0"
+      "g_particle_prop_ops_tbl": "0x01B003F0"
     }
   }
 ]

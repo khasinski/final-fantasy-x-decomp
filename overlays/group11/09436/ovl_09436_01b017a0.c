@@ -28,17 +28,17 @@ typedef struct {
     s32 i54B0;
 } Work17A0;
 
-extern Work17A0 *D_01B09358;
-extern P8Motion D_01B09338;
-extern const P8MotCmd D_01B008A0[];
-extern u8 D_01B09290[];
+extern Work17A0 *g_scene_work;
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_leap_off_motion_cmds[];
+extern u8 g_particle_mgr[];
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_target_set_damage_motion(s32, s32);
 
 void energy_rain_vault_step(EffectScript *a0)
 {
-    Work17A0 *s1 = D_01B09358;
+    Work17A0 *s1 = g_scene_work;
     float *s2;
 
     if (s1->i54B0 > 0) {
@@ -48,11 +48,11 @@ void energy_rain_vault_step(EffectScript *a0)
     VU0_ADD_XYZ_INPLACE(s2, s1->vFD0);
 
     if (s1->i54B0 == 8) {
-        effect_motion_seq_init(-1, &D_01B09338, D_01B008A0);
+        effect_motion_seq_init(-1, &g_caster_motion_seq, g_leap_off_motion_cmds);
     }
     if (s1->i54B0 == 1) {
         Sub17A0 *s0 = &s1->sub;
-        particle_mgr_start(D_01B09290, s0, 6, 0, 0, 0, 0.25f);
+        particle_mgr_start(g_particle_mgr, s0, 6, 0, 0, 0, 0.25f);
         MMI_COPY_VEC_A3(s0->vD0, s1->vF90);
         s0->fC4 = s1->f54A0;
         s0->fE4 = -4.0f;

@@ -2,8 +2,8 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern P8PppMgr D_01B0BF48;
-extern MeshEffect09630 *D_01B0C0B0;
+extern P8PppMgr g_particle_mgr;
+extern MeshEffect09630 *g_scene_work;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -17,20 +17,20 @@ static inline void copy_vec(void *dst, void *src) {
 }
 
 void dark_shiva_summon_cloak_burst_start(void) {
-    MeshEffect09630 *s3 = D_01B0C0B0;
+    MeshEffect09630 *s3 = g_scene_work;
     P8PObj *s2;
     u8 *v0;
     float ang1;
     float ang2;
 
     s2 = &s3->objects[4];
-    particle_mgr_start(&D_01B0BF48, s2, 0, 0, 0, 0, 0.0007f);
+    particle_mgr_start(&g_particle_mgr, s2, 0, 0, 0, 0, 0.0007f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     *(s2->rot.f + 1) = s3->heading;
     *(s2->trans.f + 1) -= 15.0f;
 
     s2 = &s3->objects[5];
-    particle_mgr_start(&D_01B0BF48, s2, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&g_particle_mgr, s2, 0, 0, 0, 0, 0.000525f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     ang1 = s3->heading + 0.7853982f;
     if (ang1 > 3.1415927f) {
@@ -44,7 +44,7 @@ void dark_shiva_summon_cloak_burst_start(void) {
     *(s2->trans.f + 1) -= 15.0f;
 
     s2++;
-    particle_mgr_start(&D_01B0BF48, s2, 0, 0, 0, 0, 0.00035f);
+    particle_mgr_start(&g_particle_mgr, s2, 0, 0, 0, 0, 0.00035f);
     MMI_COPY_VEC_A3(s2->trans.f, s3->emissionPosition.f);
     ang2 = s3->heading + -0.7853982f;
     if (ang2 > 3.1415927f) {

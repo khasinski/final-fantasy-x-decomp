@@ -17,19 +17,19 @@ typedef struct {
     u32 w64;
 } Obj930;
 
-extern struct Oef2Hdr *g_500;
-extern EgoIVec g_690;           /* default rotation */
-extern EgoStdMat g_6c0;         /* world */
-extern EgoNode g_8e8;           /* parent of the transforms */
-extern EgoNode g_908;           /* parent of the drawn objects */
-extern Obj930 g_930;
-extern EgoChr g_29a0;
-extern EgoVec g_2a40[2];        /* position and scale */
-extern EgoStdMat g_2aa0;
-extern EgoNdPart g_2bf0;
-extern ModelLight g_2cf0;
-extern struct HeapMgr g_e8d0;
-extern EgoPartRes *g_e8fc;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoIVec g_root_rot;           /* default rotation */
+extern EgoStdMat g_root_mat;         /* world */
+extern EgoNode g_scene_root;           /* parent of the transforms */
+extern EgoNode g_effect_root;           /* parent of the drawn objects */
+extern Obj930 g_anchored_billboards;
+extern EgoChr g_spherimorph_ego_chr;
+extern EgoVec g_spawn_part_pos_scale[2];        /* position and scale */
+extern EgoStdMat g_spawn_part_mat;
+extern EgoNdPart g_spawn_part;
+extern ModelLight g_bg_light;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern void EgoChr_play_motion(void *);
 extern void EgoAncBld_init_source(void *);
@@ -71,19 +71,19 @@ top:
     switch (scene->phase) {
     case 0:
         {
-            EgoChr *chr = &g_29a0;
-            ego_bg_val_init(&g_2cf0, &g_908);
-            ego_chr_init(chr, &g_8e8, 20, 1);
+            EgoChr *chr = &g_spherimorph_ego_chr;
+            ego_bg_val_init(&g_bg_light, &g_effect_root);
+            ego_chr_init(chr, &g_scene_root, 20, 1);
         }
         scene->phase = 10;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         {
-            EgoChr *chr = &g_29a0;
-            g_2cf0.factors[0] = g_2cf0.factors[1] = g_2cf0.factors[2] = g_2cf0.factors[3] = 0.5f;
-            g_2cf0.color[0] = g_2cf0.color[1] = g_2cf0.color[2] = 0.5f;
-            ego_bg_val_start_fade(&g_2cf0, 0, 0.01f);
+            EgoChr *chr = &g_spherimorph_ego_chr;
+            g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 0.5f;
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 0.5f;
+            ego_bg_val_start_fade(&g_bg_light, 0, 0.01f);
             ego_chr_play_motion(chr, 0x10791000);
         }
         scene->phase++;
@@ -95,20 +95,20 @@ top:
             break;
         }
         {
-            EgoVec *position = &g_2a40[0];
-            EgoVec *scale = &g_2a40[1];
-            EgoStdMat *transform = &g_2aa0;
-            EgoNdPart *part = &g_2bf0;
-            ego_vec_init(position, &g_8e8);
-            ego_chr_get_ground_pos(&g_29a0, &position->v);
+            EgoVec *position = &g_spawn_part_pos_scale[0];
+            EgoVec *scale = &g_spawn_part_pos_scale[1];
+            EgoStdMat *transform = &g_spawn_part_mat;
+            EgoNdPart *part = &g_spawn_part;
+            ego_vec_init(position, &g_scene_root);
+            ego_chr_get_ground_pos(&g_spherimorph_ego_chr, &position->v);
             position->v.y -= 5.0f;
             position->v.w = 1.0f;
 
-            ego_vec_init(scale, &g_8e8);
+            ego_vec_init(scale, &g_scene_root);
             scale->v.z = scale->v.y = scale->v.x = 1.0f;
             scale->v.w = 0.5f;
-            ego_std_mat_init(transform, &g_8e8, &g_6c0, position, &g_690, scale);
-            ego_part_init(part, &g_908, transform, g_e8fc, &g_e8d0, 0);
+            ego_std_mat_init(transform, &g_scene_root, &g_root_mat, position, &g_root_rot, scale);
+            ego_part_init(part, &g_effect_root, transform, g_particle_cfg, &g_particle_heap_mgr, 0);
         }
         scene->phase = 20;
         scene->timer = 0;
@@ -119,11 +119,11 @@ top:
             break;
         }
         {
-            Obj930 *anchor = &g_930;
-            EgoChr *chr = &g_29a0;
-            anc_bld_init_source(anchor, &g_908, 0, 0, 0, chr);
-            anchor->p54 = op_oef2_a_get(g_500, 9, 0);
-            anchor->p58 = op_oef2_a_get(g_500, 9, 0);
+            Obj930 *anchor = &g_anchored_billboards;
+            EgoChr *chr = &g_spherimorph_ego_chr;
+            anc_bld_init_source(anchor, &g_effect_root, 0, 0, 0, chr);
+            anchor->p54 = op_oef2_a_get(g_effect_oef2, 9, 0);
+            anchor->p58 = op_oef2_a_get(g_effect_oef2, 9, 0);
         }
         scene->phase++;
         scene->timer = 0;
@@ -133,21 +133,21 @@ top:
         if (scene->timer < 90) {
             break;
         }
-        g_2cf0.factors[0] = g_2cf0.factors[1] = g_2cf0.factors[2] = g_2cf0.factors[3] = 1.0f;
-        g_2cf0.color[0] = g_2cf0.color[1] = g_2cf0.color[2] = 1.0f;
-        ego_bg_val_start_fade_with_threshold(&g_2cf0, 0, 0.01f, 1.0f);
-        g_930.w64 = 1;
+        g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
+        g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1.0f;
+        ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.01f, 1.0f);
+        g_anchored_billboards.w64 = 1;
         scene->phase++;
         break;
 
     case 22:
-        if (ego_chr_check_motion(&g_29a0) != 0) {
+        if (ego_chr_check_motion(&g_spherimorph_ego_chr) != 0) {
             scene->phase = 10000;
         }
         break;
 
     case 10000:
-        ego_chr_restore(&g_29a0);
+        ego_chr_restore(&g_spherimorph_ego_chr);
         ego_task_unlink(call->task);
         break;
     }

@@ -12,7 +12,7 @@ typedef struct {
     s32 ids[4];
 } SceneResources;
 
-extern SceneResources D_01B00628;
+extern SceneResources g_targets;
 
 extern int Ch_EnClip(s32, s32);
 struct Oef2Hdr;
@@ -46,14 +46,14 @@ static inline void add_angle(float *p, float d) {
 
 void kozuka_draw_glint_task(SceneTask *task) {
     float mat[4][4];
-    TriangleScene *work = D_01B0A068;
+    TriangleScene *work = g_scene;
     struct Chr *p;
     u64 val;
     float ang;
 
     effect_gs_set_test_tex1_zbuf_clamp_nowait();
     p = effect_target_get_handle(1);
-    val = *(u64 *)op_oef2_a_get(&D_01B0FCB0, 2, 5);
+    val = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
     add_angle(&work->angle, 0.062831856f);
 
     sceVu0UnitMatrix(mat);
@@ -64,12 +64,12 @@ void kozuka_draw_glint_task(SceneTask *task) {
         ang += 6.2831855f;
     }
     sceVu0RotMatrixY(mat, mat, ang);
-    kozuka_draw_env_mesh(p, D_01B0A074, work->model, mat, val, 0x80);
+    kozuka_draw_env_mesh(p, g_caster_prop_mdc, work->model, mat, val, 0x80);
     effect_gs_restore_test_zbuf();
 }
 
 void kozuka_alloc_props_start(void) {
-    SceneResources *tbl = &D_01B00628;
+    SceneResources *tbl = &g_targets;
     TriangleScene *work;
     s32 id;
 
@@ -97,7 +97,7 @@ void kozuka_alloc_props_start(void) {
         s32 five = 5;
         tbl->unk04 = five;
     }
-    work = D_01B0A068;
+    work = g_scene;
     effect_target_set_org_mtx(1, work->model);
     effect_target_get_root_mtx(-1, work->model);
     kozuka_capture_props_mdc();

@@ -7,14 +7,14 @@ typedef struct {
 } OvlArg_09523_0bd0;
 
 extern u8 g_ovl_mgr[];
-extern P8PObj g_ovl_ctx[];
+extern P8PObj g_explosion_particles[];
 
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void particle_mgr_free(void *, void *);
 
 void baaj_door_expl_start_cb(OvlArg_09523_0bd0 *arg)
 {
-    P8PObj *ctx = &g_ovl_ctx[arg->idx];
+    P8PObj *ctx = &g_explosion_particles[arg->idx];
 
     particle_mgr_start(g_ovl_mgr, ctx, 0, 0, 0.03f, 0, 0);
     ctx->trans.v.z = -190.0f;
@@ -25,5 +25,5 @@ void baaj_door_expl_start_cb(OvlArg_09523_0bd0 *arg)
 
 void baaj_door_expl_stop_cb(OvlArg_09523_0bd0 *arg)
 {
-    particle_mgr_free(g_ovl_mgr, &g_ovl_ctx[arg->idx]);
+    particle_mgr_free(g_ovl_mgr, &g_explosion_particles[arg->idx]);
 }

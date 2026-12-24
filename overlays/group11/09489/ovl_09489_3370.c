@@ -49,23 +49,23 @@ typedef struct {
     Controller_09489_3370 *controller;
 } Update_09489_3370;
 
-extern struct Oef2Hdr *D_01B00708;
-extern int D_01B00720, D_01B00724, D_01B00728;
-extern void *D_01B0EA8C;
-extern u8 D_01B00730[], D_01B008A0[], D_01B00AF8[], D_01B00B18[], D_01B0EA60[];
+extern struct Oef2Hdr *g_effect_oef2;
+extern int g_effect_id, g_caster_id, g_target_count;
+extern void *g_particle_cfg;
+extern u8 g_target_ids[], g_root_rot[], g_scene_root[], g_effect_root[], g_particle_heap_mgr[];
 extern float D_01B00860[4];
-extern VectorNode_09489_3370 D_01B00840;
-extern Emitter_09489_3370 D_01B011A0[2];
-extern TargetGroup_09489_3370 D_01B00C00;
-extern ColorTransition D_01B01210;
-extern Fade_09489_3370 D_01B00B40;
-extern VectorNode_09489_3370 D_01B01140[2];
-extern ComponentTransformNode D_01B008D0, D_01B01270;
-extern AnimationNode D_01B013C0[2];
-extern void EgoTgts_init(void *), func_01B093D8(void *), func_01B0BE50(void *), func_01B0BE18(void *),
-    func_01B08720(void *), EgoFlash_init(void *), func_01B0C6C0(void *), EgoBgVal_start_fade(void *),
-    func_01B0A560(void *), EgoFlash_start_fade(void *), EgoBgVal_start_fade_with_threshold(void *),
-    EgoListItm_unlink(void *), EgoNode_detach(void *), func_01B04118(void *);
+extern VectorNode_09489_3370 g_root_pos;
+extern Emitter_09489_3370 g_intro_ses[2];
+extern TargetGroup_09489_3370 g_target_group;
+extern ColorTransition g_screen_flash;
+extern Fade_09489_3370 g_bg_light;
+extern VectorNode_09489_3370 g_center_vecs[2];
+extern ComponentTransformNode g_root_mat, g_center_part_mat;
+extern AnimationNode g_intro_parts[2];
+extern void EgoTgts_init(void *), EgoVec_init(void *), EgoSe_init(void *), EgoSe_start_thunk(void *),
+    EgoBgVal_init(void *), EgoFlash_init(void *), EgoNdPart_init(void *), EgoBgVal_start_fade(void *),
+    EgoStdMat_init(void *), EgoFlash_start_fade(void *), EgoBgVal_start_fade_with_threshold(void *),
+    EgoListItm_unlink(void *), EgoNode_detach(void *), EgoFlash_free(void *);
 extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b);
 extern int MsGetDamageInfo(int, int, int *, int *, int *), MsEffectCheckMotion(int v);
 extern void MsEffectEndMotion(int id, int value), MsEffectPlayEndMotion(int);
@@ -76,9 +76,9 @@ extern u8 *MsGetBattleList(int, int *);
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 DEF_CALL1(EgoListItm_unlink)
 DEF_CALL1(EgoNode_detach)
-DEF_CALL1(func_01B04118)
-DEF_CALL2(func_01B093D8)
-DEF_CALL2(func_01B08720)
+DEF_CALL1(EgoFlash_free)
+DEF_CALL2(EgoVec_init)
+DEF_CALL2(EgoBgVal_init)
 DEF_CALL2(EgoFlash_init)
 
 typedef union {
@@ -102,7 +102,7 @@ static __inline__ void start_sound(void *sound, void *parent, void *frame, void 
     m[3].p = position;
     m[4].p = resource;
     m[5].i = index;
-    func_01B0BE50(m);
+    EgoSe_init(m);
 }
 
 static __inline__ void play_sound(void *sound, int delay)
@@ -110,7 +110,7 @@ static __inline__ void play_sound(void *sound, int delay)
     Word m[2];
     m[0].p = sound;
     m[1].i = delay;
-    func_01B0BE18(m);
+    EgoSe_start_thunk(m);
 }
 
 static __inline__ void start_particles(void *node, void *parent, void *transform, void *resource, void *data, int index)
@@ -122,11 +122,11 @@ static __inline__ void start_particles(void *node, void *parent, void *transform
     m[3].p = resource;
     m[4].p = data;
     m[5].i = index;
-    func_01B0C6C0(m);
+    EgoNdPart_init(m);
 }
 
 #define SHARED_FN start_transform
-#define SHARED_S1 func_01B0A560
+#define SHARED_S1 EgoStdMat_init
 #include "shared/start_transform_09150.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -161,8 +161,8 @@ static __inline__ void start_color(ColorTransition *transition, float step, int 
 
 #define SHARED_FN calc_center
 #define SHARED_S1 D_01B00860
-#define SHARED_S2 D_01B00728
-#define SHARED_S3 D_01B00730
+#define SHARED_S2 g_target_count
+#define SHARED_S3 g_target_ids
 #include "shared/calc_center_09150.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -187,33 +187,33 @@ static __inline__ void hide_bystander(TargetGroup_09489_3370 *targets, Controlle
 void ultima_fury_scene_task(Update_09489_3370 *u)
 {
     Controller_09489_3370 *s = u->controller;
-    TargetGroup_09489_3370 *targets = &D_01B00C00;
+    TargetGroup_09489_3370 *targets = &g_target_group;
     int i, j;
 again:
     switch (s->state) {
     case 0:
-        start_group(targets, D_01B00AF8, D_01B00720, 0, 1);
-        call_func_01B093D8(&D_01B01140[0], D_01B00AF8);
-        calc_center(D_01B01140[0].value);
-        D_01B01140[0].value[1] -= 10.0f;
-        start_sound(&D_01B011A0[0], D_01B00AF8, &D_01B008D0, &D_01B01140[0], D_01B00708, 0);
-        D_01B011A0[0].flags |= 6;
-        play_sound(&D_01B011A0[0], 0);
-        call_func_01B08720(&D_01B00B40, D_01B00B18);
-        D_01B00B40.currentColor[0] = D_01B00B40.currentColor[1] = D_01B00B40.currentColor[2] = D_01B00B40.currentColor[3] = D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetColor[3] = 1;
-        call_EgoFlash_init(&D_01B01210, D_01B00B18);
+        start_group(targets, g_scene_root, g_effect_id, 0, 1);
+        call_EgoVec_init(&g_center_vecs[0], g_scene_root);
+        calc_center(g_center_vecs[0].value);
+        g_center_vecs[0].value[1] -= 10.0f;
+        start_sound(&g_intro_ses[0], g_scene_root, &g_root_mat, &g_center_vecs[0], g_effect_oef2, 0);
+        g_intro_ses[0].flags |= 6;
+        play_sound(&g_intro_ses[0], 0);
+        call_EgoBgVal_init(&g_bg_light, g_effect_root);
+        g_bg_light.currentColor[0] = g_bg_light.currentColor[1] = g_bg_light.currentColor[2] = g_bg_light.currentColor[3] = g_bg_light.targetColor[0] = g_bg_light.targetColor[1] = g_bg_light.targetColor[2] = g_bg_light.targetColor[3] = 1;
+        call_EgoFlash_init(&g_screen_flash, g_effect_root);
         s->state = 70;
         /* fall through */
     case 70:
-        start_particles(&D_01B013C0[0], D_01B00B18, &D_01B008D0, D_01B0EA8C, D_01B0EA60, 2);
+        start_particles(&g_intro_parts[0], g_effect_root, &g_root_mat, g_particle_cfg, g_particle_heap_mgr, 2);
         s->frame = 0;
         s->state++;
         break;
     case 71:
         if (s->frame < 10)
             break;
-        D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetAmbient[0] = D_01B00B40.targetAmbient[1] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[3] = 0;
-        fade_light(&D_01B00B40, 0, 0.05f);
+        g_bg_light.targetColor[0] = g_bg_light.targetColor[1] = g_bg_light.targetColor[2] = g_bg_light.targetAmbient[0] = g_bg_light.targetAmbient[1] = g_bg_light.targetAmbient[2] = g_bg_light.targetAmbient[3] = 0;
+        fade_light(&g_bg_light, 0, 0.05f);
         {
             int listCount;
             u8 *list;
@@ -238,16 +238,16 @@ again:
         s->state = 80;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 80: {
-        VectorNode_09489_3370 *scale = &D_01B01140[1];
-        ComponentTransformNode *transform = &D_01B01270;
-        AnimationNode *particles = &D_01B013C0[1];
-        call_func_01B093D8(scale, D_01B00AF8);
+        VectorNode_09489_3370 *scale = &g_center_vecs[1];
+        ComponentTransformNode *transform = &g_center_part_mat;
+        AnimationNode *particles = &g_intro_parts[1];
+        call_EgoVec_init(scale, g_scene_root);
         scale->value[2] = scale->value[1] = scale->value[0] = 1;
         scale->value[3] = 0.56f;
-        start_transform(transform, D_01B00AF8, &D_01B008D0, &D_01B01140[0], D_01B008A0, scale);
-        start_particles(particles, D_01B00B18, &D_01B01270, D_01B0EA8C, D_01B0EA60, 1);
-        start_sound(&D_01B011A0[1], D_01B00AF8, &D_01B01270, &D_01B00840, D_01B00708, 1);
-        play_sound(&D_01B011A0[1], 0);
+        start_transform(transform, g_scene_root, &g_root_mat, &g_center_vecs[0], g_root_rot, scale);
+        start_particles(particles, g_effect_root, &g_center_part_mat, g_particle_cfg, g_particle_heap_mgr, 1);
+        start_sound(&g_intro_ses[1], g_scene_root, &g_center_part_mat, &g_root_pos, g_effect_oef2, 1);
+        play_sound(&g_intro_ses[1], 0);
         s->frame = 0;
         s->state++;
         break;
@@ -262,7 +262,7 @@ again:
         /* MsGetDamageInfo writes all three summaries here; only its hit count is used. */
         int unused;
         int k;
-        s->remaining = MsGetDamageInfo(D_01B00724, targets->targets[0].actor, &unused, &unused, &unused);
+        s->remaining = MsGetDamageInfo(g_caster_id, targets->targets[0].actor, &unused, &unused, &unused);
         for (k = 5; k >= 0; k--)
             s->effects[k].state = 255;
         s->emitted = 0;
@@ -277,21 +277,21 @@ again:
         j = s->remaining % 5;
         if (s->effects[j].state != 255)
             break;
-        D_01B01210.current.r = D_01B01210.current.g = D_01B01210.current.b = 255;
-        D_01B01210.current.a = 128;
-        D_01B01210.target.r = D_01B01210.target.g = D_01B01210.target.b = 0;
-        D_01B01210.target.a = 128;
-        start_color(&D_01B01210, 0.05f, 1);
+        g_screen_flash.current.r = g_screen_flash.current.g = g_screen_flash.current.b = 255;
+        g_screen_flash.current.a = 128;
+        g_screen_flash.target.r = g_screen_flash.target.g = g_screen_flash.target.b = 0;
+        g_screen_flash.target.a = 128;
+        start_color(&g_screen_flash, 0.05f, 1);
         {
             DamageEffect *effect = &s->effects[j];
-            float *center = D_01B01140[0].value;
+            float *center = g_center_vecs[0].value;
             float scale = (frnd() - 0.99f) * 0.4f + 0.8f;
             ultima_fury_blast_start(effect, targets, center, s->emitted == 0, scale);
         }
         s->remaining--;
         s->emitted++;
         if (s->remaining == 0) {
-            MsEffectPlayEndMotion(D_01B00720);
+            MsEffectPlayEndMotion(g_effect_id);
             s->state = 60;
         } else {
             s->delay = 85;
@@ -302,8 +302,8 @@ again:
         s->frame = 0;
         break;
     case 61:
-        if (MsEffectCheckMotion(D_01B00724)) {
-            MsEffectEndMotion(D_01B00724, 0);
+        if (MsEffectCheckMotion(g_caster_id)) {
+            MsEffectEndMotion(g_caster_id, 0);
             s->state++;
         }
         break;
@@ -320,10 +320,10 @@ again:
     case 63:
         if (s->frame < 15)
             break;
-        D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetAmbient[0] = D_01B00B40.targetAmbient[1] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[3] = 1;
-        restore_light(&D_01B00B40, 0, 0.05f, 1);
-        call_EgoNode_detach(&D_01B01210);
-        call_func_01B04118(&D_01B01210);
+        g_bg_light.targetColor[0] = g_bg_light.targetColor[1] = g_bg_light.targetColor[2] = g_bg_light.targetAmbient[0] = g_bg_light.targetAmbient[1] = g_bg_light.targetAmbient[2] = g_bg_light.targetAmbient[3] = 1;
+        restore_light(&g_bg_light, 0, 0.05f, 1);
+        call_EgoNode_detach(&g_screen_flash);
+        call_EgoFlash_free(&g_screen_flash);
         s->state = 10000;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:

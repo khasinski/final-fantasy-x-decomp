@@ -4,8 +4,8 @@ void SHARED_FN(W3Task *t)
     int i = t->frame[t->sp].count;
     W3Task *r;
     if (SHARED_S1[i] != 0) {
-        rcefSetDamage(D_00313CB0.targets[i], 0);
-        r = RcefStartTask(&D_00313CB0, SHARED_S2);
+        rcefSetDamage(g_RcefMainCtx.targets[i], 0);
+        r = RcefStartTask(&g_RcefMainCtx, SHARED_S2);
         r->frame[r->sp].count = i;
         t->flags |= 4;
     }

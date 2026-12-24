@@ -63,7 +63,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     p->halves[0] = 0x8000000048ULL;
     p->halves[1] = 0x42;
     sceDmaSend(dma, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     copyQuad(&r->left[r->next], left);
     copyQuad(&r->right[r->next], right);
     newest = r->next;
@@ -132,12 +132,12 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
         packXyz(p, &scr3);
         if (!sceVu0ClipScreen3(&scr0, &scr1, &scr2) &&
             !sceVu0ClipScreen3(&scr1, &scr2, &scr3)) {
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             ++submitted;
             sceDmaSend(dma, DMA_SCRATCHPAD_CHAIN(packet));
         }
         copyQuad(&prev0, &next0);
         copyQuad(&prev1, &next1);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

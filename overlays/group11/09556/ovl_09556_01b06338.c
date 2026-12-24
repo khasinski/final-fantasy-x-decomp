@@ -44,10 +44,10 @@ typedef struct {
     s32 w14;        /* 0x14 */
 } Msg6338;
 
-extern u8 g_sym_0680[];
-extern u8 g_sym_0690[];
-extern u8 g_sym_06c0[];
-extern EgoClass g_sym_37c0; /* EgoMovMat */
+extern u8 g_ego_unit_scale_vec[];
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern EgoClass g_ego_mov_mat_class; /* EgoMovMat */
 
 void EgoMovMat_init(Msg6338 *msg)
 {
@@ -90,9 +90,9 @@ void EgoMovMat_init(Msg6338 *msg)
         n->f124 = 0.0f;
         n->f120 = 0.0f;
         n->w140 = w8;
-        n->p148 = g_sym_0690;
+        n->p148 = g_root_rot;
         n->w144 = wC;
-        n->p12C = g_sym_06c0;
+        n->p12C = g_root_mat;
         n->w154 = w14;
         n->f150 = 1.0f;
         n->fB4 = 1.0f;
@@ -102,7 +102,7 @@ void EgoMovMat_init(Msg6338 *msg)
     sceVu0UnitMatrix(m60);
     sceVu0CopyMatrix(n->mE0, m60);
     sceVu0CopyMatrix(n->m20, m60);
-    sceVu0CopyVector(n->v130, g_sym_0680);
+    sceVu0CopyVector(n->v130, g_ego_unit_scale_vec);
 
-    msg->p0->klass = &g_sym_37c0;
+    msg->p0->klass = &g_ego_mov_mat_class;
 }

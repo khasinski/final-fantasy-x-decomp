@@ -28,7 +28,7 @@ void kozuka_choose_hit_triangles(void)
 {
     Matrix world, matrix;
     Vec origin, position, angles, a, b, c;
-    TriangleScene *work = D_01B0A068;
+    TriangleScene *work = g_scene;
     Hit *hits = (Hit *)((u8 *)Sg_PacketGetPtr() + 0x80000);
     Selected *item;
     Hit *hit;

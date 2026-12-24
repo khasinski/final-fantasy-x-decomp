@@ -122,7 +122,7 @@ void jecht_bomber_hit_task(Ovl09522Ctx *a0)
         break;
 
     case 10:
-        MsSetDamage(g_ovl_760, *(int *)(s0->p40 + 0x54), 0);
+        MsSetDamage(g_caster_id, *(int *)(s0->p40 + 0x54), 0);
         s0->substate++;
         break;
     }

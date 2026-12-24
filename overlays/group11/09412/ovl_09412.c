@@ -18,16 +18,16 @@ extern u8 *D_01B003D4;
 extern u8 *D_01B003D8;
 extern int D_01B003DC;
 extern Oef2Hdr *D_01B003E0;
-extern HeapCfg *D_01B003E4;
-extern HeapMgr D_01B003E8;
-extern Slot80 D_01B00420;
-extern int D_01B004A4;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_bubble_part;
+extern int g_effect_frame;
 extern TtRing D_01B004A8;
 extern TtEnt D_01B003B0[];
-extern T6_PrOps D_01B00040[];
+extern T6_PrOps g_particle_prop_ops[];
 extern u8 D_01B00EF0[];
 extern u8 D_01B2B0B0[];
-extern char D_01B00E68[];
+extern char g_msg_bubble_close[];
 extern char D_01B00E80[];
 extern char D_01B00E90[];
 extern char D_01B00E98[];
@@ -41,24 +41,24 @@ extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-int func_01B00AF8(char *fmt, ...);
-int func_01B00B50(char *fmt, ...);
-void func_01B00B90(int a, int b);
+int effect_debug_log(char *fmt, ...);
+int effect_debug_screen_print(char *fmt, ...);
+void effect_debug_screen_locate(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B005C0(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
 int extractor_bubbles_part0_start(void)
 {
-    Slot80 *p = &D_01B00420;
+    Slot80 *p = &g_bubble_part;
 
-    g_PppCurrentHeapMgr = &D_01B003E8;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B003E4->parts, 0), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = 13.0f;
     p->pose.position.y = 70.0f;
     p->pose.position.z = -57.0f;
@@ -75,23 +75,23 @@ int extractor_bubbles_part0_start(void)
 
 int extractor_bubbles_part0_update(void)
 {
-    pppSetMatrix(&D_01B00420);
+    pppSetMatrix(&g_bubble_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B003E8;
-    return _pppRunPart(&D_01B00420, PARTICLE_STEP_CALLBACKS) == 0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    return _pppRunPart(&g_bubble_part, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int extractor_bubbles_part0_end(void)
 {
-    func_01B00AF8(D_01B00E68, D_01B004A4);
-    g_PppCurrentHeapMgr = &D_01B003E8;
-    _pppAllFreePObject(&D_01B00420);
+    effect_debug_log(g_msg_bubble_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_bubble_part);
     return 1;
 }
 
 #define SHARED_FN timed_effect_single_ring_init
-#define SHARED_S1 func_01B00AF8
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B00E80
 #define SHARED_S3 D_01B2B0B0
 #define SHARED_S4 D_01B003D4
@@ -99,8 +99,8 @@ int extractor_bubbles_part0_end(void)
 #define SHARED_S6 D_01B003DC
 #define SHARED_S7 D_01B003E0
 #define SHARED_S8 D_01B00EF0
-#define SHARED_S9 D_01B003E4
-#define SHARED_S10 D_01B003E8
+#define SHARED_S9 g_particle_cfg
+#define SHARED_S10 g_particle_heap_mgr
 #define SHARED_S11 timed_effect_ring_init
 #define SHARED_S12 D_01B004A8
 #define SHARED_S13 D_01B003B0
@@ -120,12 +120,12 @@ int extractor_bubbles_part0_end(void)
 #undef SHARED_S12
 #undef SHARED_S13
 
-int func_01B00870(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B00878(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -144,17 +144,17 @@ int func_01B00878(void)
 
 #define SHARED_FN timed_effect_atel_main_update
 #define SHARED_S1 D_01B003D0
-#define SHARED_S2 D_01B003E8
+#define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 D_01B003D8
-#define SHARED_S4 func_01B00B90
-#define SHARED_S5 func_01B00B50
+#define SHARED_S4 effect_debug_screen_locate
+#define SHARED_S5 effect_debug_screen_print
 #define SHARED_S6 D_01B00E90
 #define SHARED_S7 D_01B004A8
 #define SHARED_S8 timed_effect_ring_update
 #define SHARED_S9 timed_effect_ring_end_quiet
-#define SHARED_S10 func_01B00AF8
+#define SHARED_S10 effect_debug_log
 #define SHARED_S11 D_01B00E98
-#define SHARED_S12 D_01B004A4
+#define SHARED_S12 g_effect_frame
 #define SHARED_S13 D_01B003DC
 #include "shared/func_01B00990_09337.inc.c"
 #undef SHARED_FN
@@ -172,12 +172,12 @@ int func_01B00878(void)
 #undef SHARED_S12
 #undef SHARED_S13
 
-int func_01B00A28(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B00A30(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }
@@ -187,16 +187,16 @@ float vec3_normalize_len(float *v)
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
 
-int func_01B00AF8(char *fmt, ...)
+int effect_debug_log(char *fmt, ...)
 {
     return 0;
 }
 
-void func_01B00B28(char *fmt, ...)
+void effect_debug_error(char *fmt, ...)
 {
 }
 
-int func_01B00B50(char *fmt, ...)
+int effect_debug_screen_print(char *fmt, ...)
 {
     return 0;
 }
@@ -209,14 +209,14 @@ void func_01B00B88(void)
 {
 }
 
-void func_01B00B90(int a, int b)
+void effect_debug_screen_locate(int a, int b)
 {
 }
 
 #define SHARED_FN timed_effect_ring_init
-#define SHARED_S1 func_01B00AF8
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B00EB8
-#define SHARED_S3 func_01B00B28
+#define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -229,7 +229,7 @@ int timed_effect_ring_update(TtRing *r)
 }
 
 #define SHARED_FN timed_effect_ring_end_quiet
-#define SHARED_S1 func_01B00B28
+#define SHARED_S1 effect_debug_error
 #define SHARED_S2 D_01B00EC8
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN

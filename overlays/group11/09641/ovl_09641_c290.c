@@ -7,7 +7,7 @@ typedef struct {
     int w34;
 } WorkC290;
 
-extern u8 D_01B00F40[];
+extern u8 g_precam_task_tag[];
 extern void aerospark_uw_camera_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
@@ -23,7 +23,7 @@ void aerospark_uw_camera_start(WorkC290 *w)
     m[2] = w;
     EgoTask_init(mp);
     m[1] = w;
-    m[0] = D_01B00F40;
+    m[0] = g_precam_task_tag;
     EgoTaskTag_push_back(mp);
     w->w34 = 0;
     w->state = 900;

@@ -4,8 +4,8 @@
 #include "ovl_vec.h"
 #include "particle_shake.h"
 #include "ovl_resident.h"
-extern BlurTrack D_01B08250;
-extern ParticleShake D_01B08270;
+extern BlurTrack g_screen_blur;
+extern ParticleShake g_screen_shake;
 
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
@@ -22,13 +22,13 @@ void desperado_muzzle_attach_cb(u8 *a0)
 
 void desperado_blur_shake_reset(void)
 {
-    D_01B08250.start = 80;
-    D_01B08250.end = 0;
-    D_01B08250.duration = 16;
-    D_01B08250.remaining = 16;
-    D_01B08270.increment = 0.1f;
-    D_01B08270.phase = 0;
-    D_01B08270.remaining = 10;
+    g_screen_blur.start = 80;
+    g_screen_blur.end = 0;
+    g_screen_blur.duration = 16;
+    g_screen_blur.remaining = 16;
+    g_screen_shake.increment = 0.1f;
+    g_screen_shake.phase = 0;
+    g_screen_shake.remaining = 10;
 }
 
 void *desperado_get_actor_handle(void)

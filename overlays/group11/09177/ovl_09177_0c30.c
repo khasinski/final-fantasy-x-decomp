@@ -8,7 +8,7 @@
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 
-extern u8 g_ovl_dat_04c8[];
+extern u8 g_beam_sound_cmds[];
 
 extern float effect_target_get_ground_y(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -29,11 +29,11 @@ void drain_beam_uw_trail_init(BeamWork *work)
 
     effect_target_get_pos(work->target, p0, 5);
     effect_target_get_pos(-1, p1, 5);
-    particle_mgr_start(&g_ovl_mgr, &work->projectile, 1, 0, 16, g_ovl_dat_4680, 0.06f);
+    particle_mgr_start(&g_ovl_mgr, &work->projectile, 1, 0, 16, particle_apply_damage, 0.06f);
     MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
     work->projectile.rot.v.y = effect_target_get_yaw(0);
     work->projectile.param.chr = effect_target_get_chr_id(work->target);
-    effect_sound_seq_init(work->attachment, &g_ovl_res, g_ovl_dat_04c8);
+    effect_sound_seq_init(work->attachment, &g_ovl_res, g_beam_sound_cmds);
     work->projectile.attachment = work->attachment;
 
     dx = (p1[0] - p0[0]) / 3.0f;

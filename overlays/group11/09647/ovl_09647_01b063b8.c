@@ -33,17 +33,17 @@ typedef struct {
     u8 beam[1];                 /* 0x620 */
 } EnergyRayScene;
 
-extern struct Oef2Hdr *D_01B00668;
-extern EgoVec D_01B007A0;               /* origin */
-extern EgoIVec D_01B00800;              /* no rotation */
-extern EgoStdMat D_01B00830;            /* world */
-extern EgoNode D_01B00A78;
-extern EgoVec D_01B00B00;               /* position of the caster */
-extern EgoVec D_01B00CB0;               /* center of the targets */
-extern EgoVec D_01B00F80;
-extern SceneTranslation D_01B01000;     /* mouth of the caster */
-extern EgoChr D_01B012E0[2];
-extern EgoSe D_01B01490;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoVec g_root_pos;               /* origin */
+extern EgoIVec g_root_rot;              /* no rotation */
+extern EgoStdMat g_root_mat;            /* world */
+extern EgoNode g_scene_root;
+extern EgoVec g_caster_pos;               /* position of the caster */
+extern EgoVec g_target_center;               /* center of the targets */
+extern EgoVec g_caster_ground_pos;
+extern SceneTranslation g_beam_origin;     /* mouth of the caster */
+extern EgoChr g_summoner_ego_chr[2];
+extern EgoSe g_beam_se;
 
 extern void EgoLookAng_init(void *);
 extern void energy_ray_short_beam_start(void *beam, EgoStdMat *transform);
@@ -65,7 +65,7 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
     scene->time += 1.0f / 30.0f;
     switch (scene->state) {
     case 0:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00668, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
         scene->time = 0.0f;
         scene->state = 1;
         /* fallthrough */
@@ -73,30 +73,30 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
         scene->state = 2;
         /* fallthrough */
     case 2:
-        ego_vec_init(&scene->glowScale, &D_01B00A78);
+        ego_vec_init(&scene->glowScale, &g_scene_root);
         scene->glowScale.v.x = 1.0f;
         scene->glowScale.v.y = 1.0f;
         scene->glowScale.v.z = 1.0f;
         scene->glowScale.v.w = 0.6f;
-        ego_std_mat_init(&scene->glowTransform, &D_01B00A78, &D_01B00830, &D_01B00F80, &D_01B00800, &scene->glowScale);
+        ego_std_mat_init(&scene->glowTransform, &g_scene_root, &g_root_mat, &g_caster_ground_pos, &g_root_rot, &scene->glowScale);
         scene->state = 3;
         /* fallthrough */
     case 3:
-        D_01B00B00.v.y -= 76.0f;
+        g_caster_pos.v.y -= 76.0f;
         scene->speed = 0.1f;
         scene->state = 4;
         /* fallthrough */
     case 4:
-        ego_ivec_init(&scene->beamRotation, &D_01B00A78);
-        ego_vec_init(&scene->beamScale, &D_01B00A78);
+        ego_ivec_init(&scene->beamRotation, &g_scene_root);
+        ego_vec_init(&scene->beamScale, &g_scene_root);
         scene->beamScale.v.x = 1.0f;
         scene->beamScale.v.y = 1.0f;
         scene->beamScale.v.z = 1.0f;
         scene->beamScale.v.w = 0.13f;
-        ego_std_mat_init(&scene->beamTransform, &D_01B00A78, &D_01B00830, &D_01B01000.node, &scene->beamRotation,
+        ego_std_mat_init(&scene->beamTransform, &g_scene_root, &g_root_mat, &g_beam_origin.node, &scene->beamRotation,
                          &scene->beamScale);
         scene->beamTransform.order = 1;
-        ego_look_ang_init(&scene->look, &scene->beamRotation, &D_01B00CB0, &D_01B01000.node);
+        ego_look_ang_init(&scene->look, &scene->beamRotation, &g_target_center, &g_beam_origin.node);
         scene->look.weight[0] = 1.0f;
         scene->look.weight[1] = 1.0f;
         scene->look.weight[2] = 1.0f;
@@ -104,15 +104,15 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
         break;
     case 5:
         energy_ray_short_beam_start(scene->beam, &scene->beamTransform);
-        ego_se_init(&D_01B01490, &D_01B00A78, &scene->beamTransform, &D_01B007A0, D_01B00668, 2);
-        ego_se_start(&D_01B01490, 0);
+        ego_se_init(&g_beam_se, &g_scene_root, &scene->beamTransform, &g_root_pos, g_effect_oef2, 2);
+        ego_se_start(&g_beam_se, 0);
         scene->state++;
         break;
     case 6:
-        ego_chr_detach(&D_01B012E0[0]);
-        ego_chr_restore(&D_01B012E0[0]);
-        ego_chr_detach(&D_01B012E0[1]);
-        ego_chr_restore(&D_01B012E0[1]);
+        ego_chr_detach(&g_summoner_ego_chr[0]);
+        ego_chr_restore(&g_summoner_ego_chr[0]);
+        ego_chr_detach(&g_summoner_ego_chr[1]);
+        ego_chr_restore(&g_summoner_ego_chr[1]);
         ego_task_unlink(call->task);
         break;
     }

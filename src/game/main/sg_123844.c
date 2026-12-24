@@ -6,13 +6,13 @@
 #include "ffx/atel_actor_table.h"
 
 #if VU0_ASM
-INCLUDE_HASM("game/main/sg_123844", func_00123844);
+INCLUDE_HASM("game/main/sg_123844", Sg_Vu0LoadMatrices);
 
-INCLUDE_HASM("game/main/sg_123844", func_00123878);
+INCLUDE_HASM("game/main/sg_123844", sg_setvtex_and_normal);
 #else
 /* Loads the matrices that later code expects in VU0 registers: $vf4-$vf7, $vf17-$vf19, and $vf21-$vf23 with its
  * translation in $vf20. Not called in the game. */
-void func_00123844(const Vec4 *transform, const Vec4 *second, const Vec4 *third)
+void Sg_Vu0LoadMatrices(const Vec4 *transform, const Vec4 *second, const Vec4 *third)
 {
     vu0m_load4(&vu0_regs.vf[4], transform);
     __builtin_memcpy(&vu0_regs.vf[17], second, 3 * sizeof(Vu0Vec));
@@ -21,10 +21,10 @@ void func_00123844(const Vec4 *transform, const Vec4 *second, const Vec4 *third)
 }
 
 /* Selects the tables that the indexed vertex functions read. The callers ignore the result, which the original does not set. */
-int func_00123878(Vec4 *positions, Vec4 *normals)
+int sg_setvtex_and_normal(Vec4 *positions, Vec4 *normals)
 {
-    D_00580E00 = (sptr)positions;
-    D_00580E04 = (sptr)normals;
+    g_SgVtexTable = (sptr)positions;
+    g_SgNormTable = (sptr)normals;
     return 0;
 }
 #endif

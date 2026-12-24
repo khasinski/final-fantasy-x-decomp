@@ -2,7 +2,7 @@
 
 /* F2 TU rank 67: EgoTask check / constructor. Compiled with -O0. */
 
-extern EgoClass D_01B02790; /* EgoTask */
+extern EgoClass g_ego_task_class; /* EgoTask */
 
 void EgoTaskItm_run(EgoTaskMsg *a)
 {
@@ -23,7 +23,7 @@ void EgoTask_init(EgoTaskInit *a)
 {
     EgoListItm *t;
 
-    a->obj->link.klass = &D_01B02790;
+    a->obj->link.klass = &g_ego_task_class;
     t = &a->obj->link;
     t->next = t->prev = t;
     a->obj->func = a->func;

@@ -11,7 +11,7 @@ extern float g_pppWorldViewMatrix[16];
 extern float g_pppWorldScreenMatrix[16];
 extern float g_pppChrScale[4];
 extern int g_pppPacketPtr;
-extern int g_ovl_w_48;
+extern int g_ego_packet_ptr;
 
 extern void EgoWotPart_cleanup(void *);
 
@@ -71,7 +71,7 @@ void EgoWotPart_draw_cb(void *node, void *unused)
     sceVu0CopyVector(o->particle.pose.scale, scale);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_pppPacketPtr = g_ovl_w_48;
+    g_pppPacketPtr = g_ego_packet_ptr;
     g_PppCurrentHeapMgr = o->mgr;
     if (_pppRunPart(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = o->mgr;
@@ -80,7 +80,7 @@ void EgoWotPart_draw_cb(void *node, void *unused)
         EgoWotPart_cleanup(msg);
         o->flags |= 4U;
     }
-    g_ovl_w_48 = g_pppPacketPtr;
+    g_ego_packet_ptr = g_pppPacketPtr;
     if (g_pppUpdatePaused == 0 && o->partCallbacks != 0) {
         pppCallObjectCallbacks(pobj, o->partCallbacks, o->wF8);
     }

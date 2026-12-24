@@ -2,8 +2,8 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-extern u8 *D_01B102F0;
-extern struct { int unused; int count; } D_01B00EE8;
+extern u8 *g_scene;
+extern struct { int unused; int count; } g_targets;
 
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_width(int);
@@ -17,12 +17,12 @@ void zanmato_compute_target_depth_anchors(void)
 {
     float matrix[4][4];
     float relative[4], world[4], rotation[4], displacement[4];
-    u8 *state = D_01B102F0;
+    u8 *state = g_scene;
     int i;
     displacement[2] = -100000.0f;
     sceVu0UnitMatrix(matrix);
     sceVu0RotMatrixY(matrix, matrix, -*(float *)(state + 0x1B08));
-    for (i = 1; i < D_01B00EE8.count; i++) {
+    for (i = 1; i < g_targets.count; i++) {
         effect_target_get_pos(i, world, 0);
         DIFFERENCE(relative, world, state + 0xCA0);
         relative[3] = 1.0f;

@@ -32,13 +32,13 @@ typedef struct UpdArg3540 {
     u8 f5;
 } UpdArg3540;
 
-extern EgoClass D_01B01DC0; /* EgoChrDraw */
+extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 
 void Ch_DrawMainSituation(int a0);
-void func_01B03448(void *m);
-void func_01B03308(void *m);
+void ego_obj_detach(void *m);
+void ego_obj_restore(void *m);
 void EgoNode_detach(void *m);
-void func_01B03538(void *m);
+void EgoChrDraw_free(void *m);
 
 void EgoChrDraw_mark_done(EgoChrDraw **a0)
 {
@@ -50,7 +50,7 @@ void EgoChrDraw_init(CtorArg34C8 *a0)
     EgoChrDraw *s = a0->self;
     EgoChrDraw *p = a0->parent;
 
-    s->klass = &D_01B01DC0;
+    s->klass = &g_ego_chr_draw_class;
     s->flag1A = 0xFF;
     s->child_t = s;
     s->child_h = s;
@@ -71,7 +71,7 @@ void EgoChrDraw_init(CtorArg34C8 *a0)
     s->f20 = a0->f20;
 }
 
-void func_01B03538(void *m)
+void EgoChrDraw_free(void *m)
 {
     (void)m;
 }
@@ -104,13 +104,13 @@ void EgoChrDraw_visit(UpdArg3540 *a0)
         Ch_DrawMainSituation(o->f20);
         if (o->flags & 1) {
             m0 = o->p1C;
-            func_01B03448(&m0);
+            ego_obj_detach(&m0);
             m1 = o->p1C;
-            func_01B03308(&m1);
+            ego_obj_restore(&m1);
             m2 = o;
             EgoNode_detach(&m2);
             m3 = o;
-            func_01B03538(&m3);
+            EgoChrDraw_free(&m3);
         }
     }
 }

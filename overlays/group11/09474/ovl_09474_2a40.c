@@ -15,29 +15,29 @@ typedef struct {
     float fEC8;            /* 0xEC8 */
 } State9474;
 
-extern u8 D_01B0A2F8[];
-extern State9474 *D_01B0A480;
+extern u8 g_particle_mgr[];
+extern State9474 *g_scene;
 extern void yojimbo_summon_emit_point_light(void);
 extern s32 particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void yojimbo_summon_petals_lights_start(void)
 {
-    State9474 *s = D_01B0A480;
+    State9474 *s = g_scene;
     P8PObj *obj;
     int i;
 
     obj = &s->sub1;
-    particle_mgr_start(D_01B0A2F8, obj, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, obj, 1, 0, 0, 0, 0.01f);
     MMI_COPY_VEC_A3(obj->trans.f, s->vCD0);
     obj->rot.v.y = s->fEC8;
     obj->trans.v.y -= 3000.0f;
     obj = &s->sub0;
-    particle_mgr_start(D_01B0A2F8, obj, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, obj, 0, 0, 0, 0, 0.02f);
     MMI_COPY_VEC_A3(obj->trans.f, s->vCD0);
     obj->rot.v.y = s->fEC8;
     obj->trans.v.y -= 3000.0f;
     obj = &s->sub2;
-    particle_mgr_start(D_01B0A2F8, obj, 7, 80, 0, 0, 0.005f);
+    particle_mgr_start(g_particle_mgr, obj, 7, 80, 0, 0, 0.005f);
     MMI_COPY_VEC_A3(obj->trans.f, s->vCD0);
     obj->trans.v.y += 10.0f;
     obj->rot.v.y = s->fEC8;

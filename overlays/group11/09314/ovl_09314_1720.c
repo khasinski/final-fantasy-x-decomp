@@ -28,7 +28,7 @@ typedef struct {
 
 extern u8 mana_beam_charge_sparks_task[];
 extern u8 mana_beam_hit_sparks_task[];
-extern Pair8_09314_1720 D_01B085B0[];
+extern Pair8_09314_1720 g_hit_spark_emitters[];
 
 extern Node14 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -55,7 +55,7 @@ void mana_beam_apply_hit(Arg2C *s2)
 
     effect_apply_damage(effect_target_get_chr_id(s1), 0);
     {
-        Pair8_09314_1720 *tbl = D_01B085B0;
+        Pair8_09314_1720 *tbl = g_hit_spark_emitters;
         s0 = &tbl[s1];
     }
     s0->w00 = s1;

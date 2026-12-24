@@ -7,7 +7,7 @@
 #include "character_node_init.h"
 
 float ego_vec3_len(P5Vec *v);
-void func_01B03A40(P5Args *a);
+void EgoCtrl_init(P5Args *a);
 void EgoNode_attach(CharacterNodeInit *a);
 void EgoNode_visit(P5Args *a);
 float ego_vec_angle_xz(P5Vec *v);
@@ -622,7 +622,7 @@ void EgoChr_get_root_mtx(register P5Args *a)
     r = 0;
 }
 
-void EgoChr_init(register CharacterNodeInit *a)
+void EgoChr_init_base(register CharacterNodeInit *a)
 {
     EgoChr *c;
     int r;
@@ -644,10 +644,10 @@ void EgoChr_init(register CharacterNodeInit *a)
     r = 0;
 }
 
-void EgoChr_init_from_handle(register P5Args *a)
+void EgoChr_init_from_handle_base(register P5Args *a)
 {
-    func_01B03A40(a);
-    a->c->klass = &D_01B02650;
+    EgoCtrl_init(a);
+    a->c->klass = &g_ego_chr_class;
     a->c->flags = a->a[2].b;
     a->c->chr = a->a[1].chr;
     a->c->flags |= 0x80;

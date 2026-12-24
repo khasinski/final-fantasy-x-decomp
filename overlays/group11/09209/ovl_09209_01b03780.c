@@ -54,8 +54,8 @@ typedef struct {
     int w30;
 } Work38B8;
 
-extern InfoE48 D_01B00E48;
-extern OvlState_09209_01b03780 *D_01B0BD58;
+extern InfoE48 g_targets;
+extern OvlState_09209_01b03780 *g_scene_work;
 
 extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_set_shade_color(int, float, float, float, int);
@@ -65,17 +65,17 @@ void diamond_dust_targets_tint_ice(void)
 {
     int i;
 
-    for (i = 0; i < D_01B00E48.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_shade_color(i, 0.7f, 0.7f, 1.4f, 0x3C);
     }
 }
 
 void diamond_dust_targets_thaw_fade_out(void)
 {
-    OvlState_09209_01b03780 *s = D_01B0BD58;
+    OvlState_09209_01b03780 *s = g_scene_work;
     int i;
 
-    for (i = 0; i < D_01B00E48.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 0x3C);
     }
     effect_screen_fade_gray_start(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
@@ -83,7 +83,7 @@ void diamond_dust_targets_thaw_fade_out(void)
 
 void diamond_dust_targets_slow_step(Work38B8 *w)
 {
-    OvlState_09209_01b03780 *s = D_01B0BD58;
+    OvlState_09209_01b03780 *s = g_scene_work;
     int t = w->w30;
     int i;
 
@@ -91,7 +91,7 @@ void diamond_dust_targets_slow_step(Work38B8 *w)
         t--;
         w->w30 = t;
     }
-    for (i = 0; i < D_01B00E48.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_motion_speed(i, (s->arr627C[i] * t) / 60);
     }
 }
@@ -100,14 +100,14 @@ void diamond_dust_targets_resume_motion(void)
 {
     int i;
 
-    for (i = 0; i < D_01B00E48.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_motion_speed(i, -1);
     }
 }
 
 void diamond_dust_ice_layers_hide(void)
 {
-    OvlState_09209_01b03780 *s = D_01B0BD58;
+    OvlState_09209_01b03780 *s = g_scene_work;
     Item130 *it = &s->items[s->idx62AC];
 
     it->flags124 |= 1;
@@ -116,7 +116,7 @@ void diamond_dust_ice_layers_hide(void)
 
 void diamond_dust_ice_layers_show(void)
 {
-    OvlState_09209_01b03780 *s = D_01B0BD58;
+    OvlState_09209_01b03780 *s = g_scene_work;
     Item130 *it = &s->items[s->idx62AC];
 
     it->flags124 &= ~1;

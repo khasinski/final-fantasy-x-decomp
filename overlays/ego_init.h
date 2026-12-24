@@ -93,7 +93,7 @@ extern void EgoChrAng_init(void *);
 extern void EgoChrScl_init(void *);
 extern void EgoIVec_init(void *);
 extern void EgoStdMat_init(void *);
-extern void EgoStdMat_visit(void *);
+extern void EgoStdMat_visit_thunk(void *);
 extern void EgoBoneMat_init(void *);
 
 /* Node that only holds others. */
@@ -164,7 +164,7 @@ static __inline__ void ego_std_mat_visit(EgoStdMat *mat, u8 mark)
     struct { EgoStdMat *mat; u8 done, mark; } m;
     m.mat = mat;
     m.mark = mark;
-    EgoStdMat_visit(&m);
+    EgoStdMat_visit_thunk(&m);
 }
 
 static __inline__ void ego_bone_mat_init(EgoBoneMat *mat, EgoNode *parent, EgoVec *position, EgoIVec *rotation,
@@ -183,12 +183,12 @@ static __inline__ void ego_bone_mat_init(EgoBoneMat *mat, EgoNode *parent, EgoVe
 
 extern void EgoNode_detach(void *);
 extern void EgoNode_free(void *);
-extern void EgoVec_detach(void *);
-extern void EgoIVec_detach(void *);
-extern void EgoIVec_free(void *);
+extern void EgoVec_detach_thunk(void *);
+extern void EgoIVec_detach_thunk(void *);
+extern void EgoIVec_free_thunk(void *);
 extern void EgoVec_free(void *);
-extern void EgoStdMat_detach(void *);
-extern void EgoStdMat_free(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoStdMat_free_thunk(void *);
 
 static __inline__ void ego_node_detach(EgoNode *node)
 {
@@ -205,7 +205,7 @@ static __inline__ void ego_node_free(EgoNode *node)
 static __inline__ void ego_vec_detach(EgoVec *vec)
 {
     EgoVec *m = vec;
-    EgoVec_detach(&m);
+    EgoVec_detach_thunk(&m);
 }
 
 static __inline__ void ego_vec_free(EgoVec *vec)
@@ -217,34 +217,34 @@ static __inline__ void ego_vec_free(EgoVec *vec)
 static __inline__ void ego_ivec_detach(EgoIVec *vec)
 {
     EgoIVec *m = vec;
-    EgoIVec_detach(&m);
+    EgoIVec_detach_thunk(&m);
 }
 
 static __inline__ void ego_ivec_free(EgoIVec *vec)
 {
     EgoIVec *m = vec;
-    EgoIVec_free(&m);
+    EgoIVec_free_thunk(&m);
 }
 
 static __inline__ void ego_std_mat_detach(EgoStdMat *mat)
 {
     EgoStdMat *m = mat;
-    EgoStdMat_detach(&m);
+    EgoStdMat_detach_thunk(&m);
 }
 
 static __inline__ void ego_std_mat_free(EgoStdMat *mat)
 {
     EgoStdMat *m = mat;
-    EgoStdMat_free(&m);
+    EgoStdMat_free_thunk(&m);
 }
 
 /* --- particles --- */
 
 extern void EgoNdPart_init(void *);
-extern void EgoNdPart_start_color_fade(void *);
-extern void EgoNdPart_set_delay(void *);
+extern void EgoNdPart_start_color_fade_thunk(void *);
+extern void EgoNdPart_set_delay_thunk(void *);
 extern void EgoNdPart_free(void *);
-extern void EgoNdPart_stop(void *);
+extern void EgoNdPart_stop_thunk(void *);
 
 static __inline__ void ego_part_init(EgoNdPart *part, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res,
                                      struct HeapMgr *heap, int index)
@@ -265,7 +265,7 @@ static __inline__ void ego_part_start_color_fade(EgoNdPart *part, EgoFloat4 *col
     m.part = part;
     m.color = color;
     m.duration = duration;
-    EgoNdPart_start_color_fade(&m);
+    EgoNdPart_start_color_fade_thunk(&m);
 }
 
 static __inline__ void ego_part_set_delay(EgoNdPart *part, int delay)
@@ -273,7 +273,7 @@ static __inline__ void ego_part_set_delay(EgoNdPart *part, int delay)
     EgoPartControl m;
     m.obj = part;
     m.val = delay;
-    EgoNdPart_set_delay(&m);
+    EgoNdPart_set_delay_thunk(&m);
 }
 
 static __inline__ void ego_part_free(EgoNdPart *part)
@@ -285,7 +285,7 @@ static __inline__ void ego_part_free(EgoNdPart *part)
 static __inline__ void ego_part_stop(EgoNdPart *part)
 {
     EgoNdPart *m = part;
-    EgoNdPart_stop(&m);
+    EgoNdPart_stop_thunk(&m);
 }
 
 /* --- meshes --- */
@@ -300,6 +300,7 @@ typedef struct EgoOmd {
 
 extern void EgoOmd_init(void *);
 extern void EgoOmd_detach(void *);
+extern void EgoOmd_detach_thunk(void *);
 extern void EgoOmd_free(void *);
 
 static __inline__ void ego_omd_init(EgoOmd *omd, EgoNode *parent, EgoStdMat *transform, void *mesh)
@@ -318,6 +319,12 @@ static __inline__ void ego_omd_detach(EgoOmd *omd)
     EgoOmd_detach(&m);
 }
 
+static __inline__ void ego_omd_detach_thunk(EgoOmd *omd)
+{
+    EgoOmd *m = omd;
+    EgoOmd_detach_thunk(&m);
+}
+
 static __inline__ void ego_omd_free(EgoOmd *omd)
 {
     EgoOmd *m = omd;
@@ -327,7 +334,7 @@ static __inline__ void ego_omd_free(EgoOmd *omd)
 /* --- sounds --- */
 
 extern void EgoSe_init(void *);
-extern void EgoSe_start(void *);
+extern void EgoSe_start_thunk(void *);
 
 static __inline__ void ego_se_init(EgoSe *se, EgoNode *parent, EgoStdMat *frame, EgoVec *position, struct Oef2Hdr *res,
                                    int index)
@@ -347,32 +354,32 @@ static __inline__ void ego_se_start(EgoSe *se, int delay)
     struct { EgoSe *se; int delay; } m;
     m.se = se;
     m.delay = delay;
-    EgoSe_start(&m);
+    EgoSe_start_thunk(&m);
 }
 
 /* --- characters --- */
 
 extern void EgoChr_init(void *);
 extern void EgoChr_init_from_handle(void *);
-extern void EgoChr_restore(void *);
-extern void EgoChr_detach(void *);
-extern void EgoChr_get_pos(void *);
-extern void EgoChr_get_ground_pos(void *);
-extern void EgoChr_get_btl_pos(void *);
-extern void EgoChr_get_optpos17(void *);
-extern void EgoChr_get_optpos17_grounded(void *);
-extern void EgoChr_get_bone_pos(void *);
-extern void EgoChr_get_scale(void *);
-extern void EgoChr_get_clamped_width(void *);
-extern void EgoChr_get_yaw16(void *);
-extern void EgoChr_get_root_mtx(void *);
+extern void EgoChr_restore_thunk(void *);
+extern void EgoChr_detach_thunk(void *);
+extern void EgoChr_get_pos_thunk(void *);
+extern void EgoChr_get_ground_pos_thunk(void *);
+extern void EgoChr_get_btl_pos_thunk(void *);
+extern void EgoChr_get_optpos17_thunk(void *);
+extern void EgoChr_get_optpos17_grounded_thunk(void *);
+extern void EgoChr_get_bone_pos_thunk(void *);
+extern void EgoChr_get_scale_thunk(void *);
+extern void EgoChr_get_clamped_width_thunk(void *);
+extern void EgoChr_get_yaw16_thunk(void *);
+extern void EgoChr_get_root_mtx_thunk(void *);
 extern void EgoChr_get_bone_mtx(void *);
 extern void EgoChr_set_hide(void *);
 extern void EgoChr_set_clip(void *);
-extern void EgoChr_set_org_mtx(void *);
-extern void EgoChr_clear_org_mtx(void *);
-extern void EgoChr_set_transparent(void *);
-extern void EgoChr_set_draw_situation(void *);
+extern void EgoChr_set_org_mtx_thunk(void *);
+extern void EgoChr_clear_org_mtx_thunk(void *);
+extern void EgoChr_set_transparent_thunk(void *);
+extern void EgoChr_set_draw_situation_thunk(void *);
 
 /* A block of a character and the place for the result. */
 typedef struct EgoChrQuery {
@@ -404,13 +411,13 @@ static __inline__ void ego_chr_init_from_handle(EgoChr *chr, EgoNode *parent, Ch
 static __inline__ void ego_chr_restore(EgoChr *chr)
 {
     EgoChr *m = chr;
-    EgoChr_restore(&m);
+    EgoChr_restore_thunk(&m);
 }
 
 static __inline__ void ego_chr_detach(EgoChr *chr)
 {
     EgoChr *m = chr;
-    EgoChr_detach(&m);
+    EgoChr_detach_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_pos(EgoChr *chr, EgoFloat4 *out)
@@ -418,7 +425,7 @@ static __inline__ void ego_chr_get_pos(EgoChr *chr, EgoFloat4 *out)
     EgoChrQuery m;
     m.chr = chr;
     m.out = out;
-    EgoChr_get_pos(&m);
+    EgoChr_get_pos_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_ground_pos(EgoChr *chr, EgoFloat4 *out)
@@ -426,7 +433,7 @@ static __inline__ void ego_chr_get_ground_pos(EgoChr *chr, EgoFloat4 *out)
     EgoChrQuery m;
     m.chr = chr;
     m.out = out;
-    EgoChr_get_ground_pos(&m);
+    EgoChr_get_ground_pos_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_btl_pos(EgoChr *chr, EgoFloat4 *out)
@@ -434,7 +441,7 @@ static __inline__ void ego_chr_get_btl_pos(EgoChr *chr, EgoFloat4 *out)
     EgoChrQuery m;
     m.chr = chr;
     m.out = out;
-    EgoChr_get_btl_pos(&m);
+    EgoChr_get_btl_pos_thunk(&m);
 }
 
 /* Position of the point that is aimed at. */
@@ -443,7 +450,7 @@ static __inline__ void ego_chr_get_optpos17(EgoChr *chr, EgoFloat4 *out)
     EgoChrQuery m;
     m.chr = chr;
     m.out = out;
-    EgoChr_get_optpos17(&m);
+    EgoChr_get_optpos17_thunk(&m);
 }
 
 /* Position of the point that is aimed at, or the ground below it. */
@@ -453,7 +460,7 @@ static __inline__ void ego_chr_get_optpos17_grounded(EgoChr *chr, EgoFloat4 *out
     m.chr = chr;
     m.out = out;
     m.ground = ground;
-    EgoChr_get_optpos17_grounded(&m);
+    EgoChr_get_optpos17_grounded_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_bone_pos(EgoChr *chr, int bone, EgoFloat4 *out)
@@ -462,7 +469,7 @@ static __inline__ void ego_chr_get_bone_pos(EgoChr *chr, int bone, EgoFloat4 *ou
     m.chr = chr;
     m.bone = bone;
     m.out = out;
-    EgoChr_get_bone_pos(&m);
+    EgoChr_get_bone_pos_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_scale(EgoChr *chr, EgoFloat4 *out)
@@ -470,7 +477,7 @@ static __inline__ void ego_chr_get_scale(EgoChr *chr, EgoFloat4 *out)
     EgoChrQuery m;
     m.chr = chr;
     m.out = out;
-    EgoChr_get_scale(&m);
+    EgoChr_get_scale_thunk(&m);
 }
 
 /* Scale 1 with the width of the character, held between `min` and `max`, as the uniform factor w. */
@@ -481,7 +488,7 @@ static __inline__ void ego_chr_get_clamped_width(EgoChr *chr, EgoFloat4 *out, fl
     m.out = out;
     m.min = min;
     m.max = max;
-    EgoChr_get_clamped_width(&m);
+    EgoChr_get_clamped_width_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_yaw16(EgoChr *chr, EgoInt4 *out)
@@ -489,7 +496,7 @@ static __inline__ void ego_chr_get_yaw16(EgoChr *chr, EgoInt4 *out)
     struct { EgoChr *chr; EgoInt4 *out; } m;
     m.chr = chr;
     m.out = out;
-    EgoChr_get_yaw16(&m);
+    EgoChr_get_yaw16_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_root_mtx(EgoChr *chr, EgoFloat4 *matrix)
@@ -497,7 +504,7 @@ static __inline__ void ego_chr_get_root_mtx(EgoChr *chr, EgoFloat4 *matrix)
     EgoChrQuery m;
     m.chr = chr;
     m.out = matrix;
-    EgoChr_get_root_mtx(&m);
+    EgoChr_get_root_mtx_thunk(&m);
 }
 
 static __inline__ void ego_chr_get_bone_mtx(EgoChr *chr, int bone, EgoFloat4 *matrix)
@@ -531,13 +538,13 @@ static __inline__ void ego_chr_set_org_mtx(EgoChr *chr, EgoStdMat *mat)
     struct { EgoChr *chr; EgoStdMat *mat; } m;
     m.chr = chr;
     m.mat = mat;
-    EgoChr_set_org_mtx(&m);
+    EgoChr_set_org_mtx_thunk(&m);
 }
 
 static __inline__ void ego_chr_clear_org_mtx(EgoChr *chr)
 {
     EgoChr *m = chr;
-    EgoChr_clear_org_mtx(&m);
+    EgoChr_clear_org_mtx_thunk(&m);
 }
 
 static __inline__ void ego_chr_set_transparent(EgoChr *chr, float level, int frames)
@@ -546,7 +553,7 @@ static __inline__ void ego_chr_set_transparent(EgoChr *chr, float level, int fra
     m.chr = chr;
     m.level = level;
     m.frames = frames;
-    EgoChr_set_transparent(&m);
+    EgoChr_set_transparent_thunk(&m);
 }
 
 static __inline__ void ego_chr_set_draw_situation(EgoChr *chr, u8 situation)
@@ -554,7 +561,7 @@ static __inline__ void ego_chr_set_draw_situation(EgoChr *chr, u8 situation)
     struct { EgoChr *chr; u8 situation; } m;
     m.chr = chr;
     m.situation = situation;
-    EgoChr_set_draw_situation(&m);
+    EgoChr_set_draw_situation_thunk(&m);
 }
 
 #endif

@@ -2,9 +2,9 @@
 #define OVL_09212_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09212. */
-extern unsigned char D_01B0A7A0[];
-extern unsigned char *D_01B0A8E8;
-extern unsigned char D_01B0FE70[];
-extern unsigned char D_01BEC690[];
+extern unsigned char g_particle_mgr[];
+extern unsigned char *g_scene_work;
+extern unsigned char g_effect_oef2_data[];
+extern unsigned char g_stream_oef2_data[];
 
 #endif /* OVL_09212_EXTERNS_H */

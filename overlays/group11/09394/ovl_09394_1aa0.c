@@ -32,7 +32,7 @@ typedef struct {
     int wEB8;
 } Obj9394_2;
 
-extern Obj9394_2 *D_01B097A8;
+extern Obj9394_2 *g_scene_work;
 extern void metamorphosis2_uv_shell_task(P8Task *);
 
 extern void effect_screen_shake_start(ParticleShake *, int);
@@ -45,12 +45,12 @@ void metamorphosis2_intro_quake_start(void)
 {
     float v3[4];
     float v2[2];
-    Obj9394_2 *s0 = D_01B097A8;
+    Obj9394_2 *s0 = g_scene_work;
     P8PObj *s1 = &s0->sub130;
     ParticleShake *s3;
     SubC30_9394 *s2;
 
-    particle_mgr_start(D_01B096E0, s1, 1, 0, 0, 0, 0.23f);
+    particle_mgr_start(g_particle_mgr, s1, 1, 0, 0, 0, 0.23f);
     MMI_COPY_VEC_A3((u8 *)s0 + 0x200, &s0->q990);
     s1->rot.v.y = s0->f984;
     s1->trans.v.y -= 0.5f;
@@ -112,7 +112,7 @@ void metamorphosis2_intro_quake_start(void)
 
 void metamorphosis2_uv_shell_start(void)
 {
-    Obj9394_2 *v0 = D_01B097A8;
+    Obj9394_2 *v0 = g_scene_work;
 
     v0->wEA0 = 0;
     v0->wEA4 = 30;
@@ -124,7 +124,7 @@ void metamorphosis2_uv_shell_start(void)
 
 void metamorphosis2_bone_motes_start(void)
 {
-    Obj9394_2 *v1 = D_01B097A8;
+    Obj9394_2 *v1 = g_scene_work;
 
     v1->wEB4 = 100;
     v1->wEB8 = 100;

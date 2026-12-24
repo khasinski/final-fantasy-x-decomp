@@ -1,24 +1,24 @@
 #include "v6_runtime.h"
 
-extern HeapCfg *D_01B085D0[64];
-extern int D_01B087D0[64];
-extern Slot80 D_01B088D0[64];
-extern HeapMgr D_01B0A8D0;
+extern HeapCfg *g_particle_cfgs[64];
+extern int g_particle_slot_keys[64];
+extern Slot80 g_particle_slots[64];
+extern HeapMgr g_particle_heap_mgr;
 
 void opus_ovl_part_reset_all(int a)
 {
     int i;
     int j;
 
-    g_PppCurrentHeapMgr = &D_01B0A8D0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     for (i = 63; i >= 0; i--) {
-        D_01B085D0[i] = 0;
+        g_particle_cfgs[i] = 0;
     }
     for (j = 0; j < 64; j++) {
-        if (D_01B087D0[j] != 0) {
-            D_01B087D0[j] = 0;
-            g_PppCurrentHeapMgr = &D_01B0A8D0;
-            _pppAllFreePObject(&D_01B088D0[j]);
+        if (g_particle_slot_keys[j] != 0) {
+            g_particle_slot_keys[j] = 0;
+            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+            _pppAllFreePObject(&g_particle_slots[j]);
         }
     }
 }
@@ -30,11 +30,11 @@ int opus_ovl_part_free(V6HeapOwner *o)
     if (o->state == 3) {
         s = o->slot;
         if (s != 0) {
-            HeapMgr *m = &D_01B0A8D0;
+            HeapMgr *m = &g_particle_heap_mgr;
 
             g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
-            D_01B087D0[s->slotIndex] = 0;
+            g_particle_slot_keys[s->slotIndex] = 0;
             o->slot = 0;
             o->state = 0;
         }

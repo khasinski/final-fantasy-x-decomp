@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 D_01B08A50[];
+extern u8 g_caster_motion_seq[];
 
 extern void effect_set_opponents_visible(int);
 extern void effect_target_set_org_mtx(int, int);
@@ -18,12 +18,12 @@ void yojimbo_summon_short_scene_cleanup(void)
     effect_target_set_org_mtx(0, 0);
     effect_target_set_org_mtx(-1, 0);
     effect_target_set_org_mtx(1, 0);
-    effect_motion_seq_end(D_01B08A50, 0);
+    effect_motion_seq_end(g_caster_motion_seq, 0);
     effect_target_set_visible(0, 1);
     effect_set_opponents_visible(1);
     effect_target_set_visible(-1, 1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     effect_camera_free();
-    particle_mgr_free_all(D_01B08948);
+    particle_mgr_free_all(g_particle_mgr);
 }

@@ -1,17 +1,17 @@
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00878;
-extern HeapMgr D_01B00880;
-extern int D_01B01258;
-extern char D_01B04620[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s1_nuki_init[];
 
-int func_01B03858(char *, ...);
+int effect_debug_log(char *, ...);
 
 void geosgano_nuki_init(Slot80 *p)
 {
-    func_01B03858(D_01B04620, D_01B01258);
-    g_PppCurrentHeapMgr = &D_01B00880;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 1), 1);
+    effect_debug_log(g_msg_s1_nuki_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.295498997f;
     p->pose.scale[3] = 1.0f;
     p->pose.position.x = -201.7202606f;

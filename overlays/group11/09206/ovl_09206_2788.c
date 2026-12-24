@@ -12,7 +12,7 @@ void effect_gs_copy_fb_to_vram_d00(void) {
     DmaChannel *ch;
     Qword *p;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -85,5 +85,5 @@ void effect_gs_copy_fb_to_vram_d00(void) {
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

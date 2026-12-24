@@ -1,11 +1,11 @@
 #include "ffx/types.h"
 
-int func_01B00C68(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B00C70(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }

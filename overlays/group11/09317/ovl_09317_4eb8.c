@@ -28,10 +28,10 @@ typedef struct Ctx4EB8 {
     u8 b05;
 } Ctx4EB8;
 
-extern u8 *D_01B00048;
+extern u8 *g_ego_packet_ptr;
 
 extern void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
-extern void func_01B04EB0(void *p);
+extern void EgdBlur_free(void *p);
 extern void EgoNode_detach(void *p);
 
 void EgdBlur_visit(Ctx4EB8 *arg0) {
@@ -85,7 +85,7 @@ void EgdBlur_visit(Ctx4EB8 *arg0) {
             arg80 = cur;
             EgoNode_detach(&arg80);
             arg84 = cur;
-            func_01B04EB0(&arg84);
+            EgdBlur_free(&arg84);
         }
         return;
     }
@@ -93,7 +93,7 @@ void EgdBlur_visit(Ctx4EB8 *arg0) {
     alpha = (float)cur->b2A * weight;
     if (alpha > 0.0f) {
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
-        base = D_01B00048;
+        base = g_ego_packet_ptr;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
         p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
@@ -108,6 +108,6 @@ void EgdBlur_visit(Ctx4EB8 *arg0) {
         p.zoom = cur->f2C;
         build_blur_pkt(&p);
         op_packet_add_ot_model(base, (u32)(p.pkt - base) >> 4, 4096, 0);
-        D_01B00048 = p.pkt;
+        g_ego_packet_ptr = p.pkt;
     }
 }

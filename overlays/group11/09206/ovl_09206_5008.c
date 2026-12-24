@@ -1,7 +1,7 @@
 #include "three_pass_mesh_state.h"
 
 #include "vector_ops.h"
-extern MeshEffect09206 *D_01B0C888;
+extern MeshEffect09206 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
@@ -21,7 +21,7 @@ void shiva_summon_yuna_reposition_fade_out(void)
 {
     float v0[4];
     float v1[4];
-    MeshEffect09206 *s2 = D_01B0C888;
+    MeshEffect09206 *s2 = g_scene_work;
     float *s1;
     float *s0;
 

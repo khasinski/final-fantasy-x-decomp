@@ -43,7 +43,7 @@ void effect_hide_opponents_if_allowed(void)
     int v = MsGetBattleScene();
     int *p;
 
-    for (p = D_01B00598; *p != -1; p++) {
+    for (p = g_keep_opponents_visible_scenes; *p != -1; p++) {
         if (*p == v) {
             return;
         }
