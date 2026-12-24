@@ -885,31 +885,25 @@ void AbmapDrawNodeHalos(void)
     int ang;
     u8 *tbl;
     int alpha8;
-    float *view;
-    int matoff;
-    OpMdDrawReq *pp;
-    u_long128 bright;
-    u8 *base = (u8 *)lpamng;
-    u8 *hi = base + 0x10000;
+    AbmWork *w = lpamng;
     AbmNode *rec;
     int n;
     float r2, rinv;
     int k60 = 0x60;
     s32 *dp = &g_AbmapNodeMarkerPulseBright;
-    tbl = ((AbmWork *)base)->visibleCells;
-    rec = ((AbmWork *)base)->nodes;
-    n = *(s16 *)(base + 2);
-    if (dpcmp(fptodp(*(float *)(hi + 0x1340)), 0.5) >= 0) {
+    tbl = w->visibleCells;
+    rec = w->nodes;
+    n = w->nodeCount;
+    if (dpcmp(fptodp(w->scale[0]), 0.5) >= 0) {
         alpha = 0x80;
-    } else if (*(float *)(hi + 0x1340) <= 0.375f) {
+    } else if (w->scale[0] <= 0.375f) {
         alpha = 0;
     } else {
-        alpha = (*(float *)(hi + 0x1340) - 0.375f) * 8.0f * 128.0f;
+        alpha = (w->scale[0] - 0.375f) * 8.0f * 128.0f;
     }
     alpha8 = (alpha << 8) & 0xFFFF;
     ang = lpamng->frameCounter << 11;
     param.workBuffer = (void *)0x01F00000;
-    view = viewMatrix;
     param.specular = 0;
     param.x0A = 0;
     param.geometry.normals = 0;
@@ -917,7 +911,7 @@ void AbmapDrawNodeHalos(void)
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
     param.x40 = 0;
-    param.matrix = view;
+    param.matrix = viewMatrix;
     param.secondMatrix = placementMatrix;
     param.lightPositions = 0;
     param.lightColors = 0;
@@ -936,12 +930,11 @@ void AbmapDrawNodeHalos(void)
         param.lightColors = b->lightColors;
     }
     if (n-- != 0) {
-        matoff = 0x113D0;
         do {
             if (rec->parameterId != 0xFFFF && tbl[rec->cell] != 0) {
                 AbmNodeIcon *obj = &lpamng->icons[rec->parameterId];
                 float s;
-                int bits;
+                float dist2;
                 int d;
                 u32 mask;
                 AbmOffset *offs;
@@ -953,27 +946,19 @@ void AbmapDrawNodeHalos(void)
                 VU0_ABM_PACK_XYZ1(&modelMatrix[12], rec);
                 {
                     Vec4 *c = lpamng->lightPositions;
-                    VU0_ABM_DIST2(bits, &modelMatrix[12], c);
+                    VU0_ABM_DIST2(dist2, &modelMatrix[12], c);
                 }
-                if (*(float *)&bits < r2) {
-                    int q;
+                if (dist2 < r2) {
+                    float q;
                     float l;
 
                     param.flags = 0x44;
-                    VU0_ABM_SQRT(q, bits);
-                    l = *(float *)&q;
-                    l *= rinv;
+                    VU0_ABM_SQRT(q, dist2);
+                    l = q * rinv;
                     VU0_ABM_FTOI0(d, l);
-                    if (d < 0x4000) {
-                        register int k14 __asm__("$2") = 0x14000; /* DEBT(REG) */
-                        d = k14 - (d << 2);
-                        if (d > 0xFFFF) {
-                            goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
-                        }
-                        __asm__("" : : "r"(k14));
-                    }
-                    {
+                    if (d >= 0x4000 || (d = 0x14000 - (d << 2)) <= 0xFFFF) {
                         int e;
+                        u8 *mat;
 
                         d = 0x10000 - d;
                         e = (k60 * d) >> 16;
@@ -983,32 +968,32 @@ void AbmapDrawNodeHalos(void)
                         placementMatrix[14] = 16896.0f;
                         param.lightLevel = d;
                         param.color.channel[3] = (u32)d >> 1;
-                    }
-                    param.baseLevel = 0;
-                    {
-                        u8 *mat = (u8 *)lpamng + matoff;
-                        VU0_ABM_MUL_MATRIX(view, mat, modelMatrix);
-                    }
-                    pp = &param;
-                    {
-                        register OpMdDrawReq *arg __asm__("$5") = pp; /* DEBT(REG): keep the request in a1 while preparing the model argument */
+                        param.baseLevel = 0;
+                        mat = lpamng->gridToScreen;
+                        VU0_ABM_MUL_MATRIX(viewMatrix, mat, modelMatrix);
+                        {
+                            OpMdDrawReq *req = &param;
 
-                        /* DEBT(ORDER): no instruction (arg = arg); makes the scheduler load the argument before
-                         * the model address, as in the original */
-                        __asm__("" : "=r"(arg) : "0"(arg));
-                        op1_md_draw((OmdH *)g_AbmapNodeHaloModel, arg);
+                            {
+                                /* DEBT(REG): 11 off when declared together with req */
+                                register OpMdDrawReq *arg __asm__("$5") = req;
+
+                                /* DEBT(ORDER): loads the request before the address of the model, as in the original; 2 off without
+                                 * the barrier and the pin. The load needs a longer path to the call, a copy in C is folded. */
+                                __asm__("" : "=r"(arg) : "0"(arg));
+                                op1_md_draw((OmdH *)g_AbmapNodeHaloModel, arg);
+                            }
+                        }
                     }
                 } else {
                     param.lightLevel = 0;
                 }
-            skip:
                 if (alpha != 0 && obj->offsets[0].x != 0x1000) {
                     int j;
-                    int k80, k2c, k24;
-                    float fa, fb, fc;
+                    u_long128 bright;
 
-                    offs = obj->offsets;
                     mask = rec->flags & lpamng->joinedMask;
+                    offs = obj->offsets;
                     if (mask != 0) {
                         int k = k60;
                         int v;
@@ -1019,24 +1004,18 @@ void AbmapDrawNodeHalos(void)
                         MMI_ABM_SPLAT(bright, v, v);
                     }
                     param.drawId = alpha8 | 0x64;
-                    fc = 0.0008f;
-                    fa = 28928.0f;
-                    fb = 12544.0f;
                     for (j = 0; j < 7; j++, offs++, mask >>= 1) {
-                        k80 = 0x80;
-                        k2c = 0x2C;
-                        k24 = 0x24;
                         if (mask & 1) {
                             u32 c;
                             MMI_ABM_COLOR_SCALE(c, &g_AbmapNodeMarkerLitColors[j], bright);
                             param.color.packed = c;
-                            param.color.channel[3] = k80;
-                            param.flags = k2c;
-                            placementMatrix[14] = fa;
+                            param.color.channel[3] = 0x80;
+                            param.flags = 0x2C;
+                            placementMatrix[14] = 28928.0f;
                         } else {
-                            param.flags = k24;
+                            param.flags = 0x24;
                             param.color.packed = g_AbmapNodeMarkerUnlitColors[j];
-                            placementMatrix[14] = fb;
+                            placementMatrix[14] = 12544.0f;
                         }
                         s = obj->scale;
                         MMI_ZERO_MAT4(modelMatrix);
@@ -1045,13 +1024,13 @@ void AbmapDrawNodeHalos(void)
                         modelMatrix[0] = s;
                         VU0_ABM_PACK_XYZ1(&modelMatrix[12], rec);
                         MMI_ZERO_MAT4(modelMatrix);
-                        modelMatrix[10] = fc;
-                        modelMatrix[5] = fc;
-                        modelMatrix[0] = fc;
+                        modelMatrix[10] = 0.0008f;
+                        modelMatrix[5] = 0.0008f;
+                        modelMatrix[0] = 0.0008f;
                         VU0_ABM_PACK_XY_OFS(&modelMatrix[12], rec, offs);
                         {
-                            u8 *mat = (u8 *)lpamng + matoff;
-                            VU0_ABM_MUL_MATRIX(view, mat, modelMatrix);
+                            u8 *mat = lpamng->gridToScreen;
+                            VU0_ABM_MUL_MATRIX(viewMatrix, mat, modelMatrix);
                         }
                         op1_md_draw((OmdH *)g_AbmapNodeMarkerModel, &param);
                     }
