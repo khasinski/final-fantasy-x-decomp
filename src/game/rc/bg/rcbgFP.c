@@ -300,8 +300,7 @@ void rcbgFPm097Proc001(FPm097 *o)
                         rcbgFPmGetElemMatrix(m160, chr, e->arg2);
                         m160[13] = o->f14;
                         sceVu0UnitMatrix(m120);
-                        VU0_RELOAD_FIRST_A0(m120_row3); /* DEBT(REG) */
-                        VU0_COPY_VEC_VF31(m120_row3, m160_row3);
+                        RC_VEC4_COPY(m120_row3, m160_row3);
                         sceVu0MulMatrix(m160, me, ma);
                         sceVu0MulMatrix(m160, m120, m160);
                         sceVu0MulMatrix(m160, m0, m160);
@@ -372,8 +371,7 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
         }
         break;
     }
-    /* DEBT(CAST): one-based table addressing relocates against the preceding matrix. */
-    ent = (FieldParticleEntry *)((u8 *)g_RcbgClipWorldMatrix + o->w4 * sizeof(*ent));
+    ent = &g_RcbgFPm097List[o->w4 - 1];
     ent->scale.y = ratio;
     rcbgFPmGetMatrix(ent, mtx);
     pppFpGetMngPtr(ent->id, 0, &mng);

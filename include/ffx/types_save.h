@@ -32,7 +32,7 @@ typedef struct PartySlot {
     s32 battles;
     s32 kills;
     s32 knockouts;
-    u8 pad5C[4];
+    s32 overdriveFills; /* times the overdrive gauge became full */
     u16 modeUsesRemaining[20];
     s32 learnedModeMask;
     u8 pad8C[0x94 - 0x8C];
@@ -130,8 +130,7 @@ typedef struct SaveParty {
     s32 gil;
     s32 seedOffset;
     u8 pad08[8];
-    u8 active[3];
-    u8 reserve[17];
+    u8 members[20]; /* three active, then the reserve */
     u16 sharedCommandBits[16]; /* IDs starting at 0x3060 */
     u16 startingItems[8];
     u8 startingCounts[8];

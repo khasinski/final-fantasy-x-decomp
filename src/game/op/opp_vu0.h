@@ -140,7 +140,8 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
 
 /* ---- colours ---- */
 
-/* OPP_PACK_COLOR(rgba, sub): rgba = the four floats of sub->params[1], limited to 0..255, as bytes */
+/* OPP_PACK_COLOR(rgba, sub): rgba = the four floats of sub->params[1], limited to 0..255, as bytes.
+ * DEBT(REG): rgba is "+r" although the block only writes it: opp_flash keeps it in $6 as if it were live from the start. */
 #if VU0_ASM
 #define OPP_PACK_COLOR(rgba, sub) \
     __asm__ volatile("lqc2        $vf31, 0x40(%1)\n\t" \
@@ -153,7 +154,7 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
                      "qmfc2.ni    %0, $vf31\n\t" \
                      "ppach       %0, $0, %0\n\t" \
                      "ppacb       %0, $0, %0" \
-                     : "=r"(rgba) \
+                     : "+r"(rgba) \
                      : "r"(sub) \
                      : "$2", "memory")
 #else
@@ -557,7 +558,7 @@ static inline u32 vu0m_trail_color_next(void *color, const void *step)
     vu0m_trail_color_ramp((w)->color.channels, (w)->colorStep, from, (u32)(to), (s32)(count), (s32)(first))
 #define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
     ((c) = vu0m_trail_color_next((w)->color.channels, (w)->colorStep), \
-     ((ShapeDrawParams *)(void *)(draw))->color.word = (c))
+     ((ShapeDrawParams *)(void *)(draw))->color = (c))
 #endif
 
 /* ---- script animations: $vf16 = position, $vf17 = velocity, $vf18 = acceleration of the entry e ---- */
@@ -611,7 +612,7 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
      (e)->acceleration.parts.angle.parts.value += (e)->acceleration.parts.angle.parts.step, \
      (e)->position.parts.color.word = \
          vu0m_add_u8x4((e)->position.parts.color.word, (e)->velocity.parts.colorStep.word), \
-     (th)->result.shape.color.word = (e)->position.parts.color.word)
+     (th)->result.shape.color = (e)->position.parts.color.word)
 #endif
 
 /* Steps from script units to the position of the sprite, on $vf16. k holds the bits of a factor (1/16).

@@ -52,7 +52,7 @@ extern void scene_camera_update_all(void);
 extern void scene_camera_set_yaw_pos(void *, int);
 extern void scene_camera_seq_start(void *);
 extern void scene_camera_seq_stop(void);
-extern void scene_camera_seq_step(void);
+extern int scene_camera_seq_step(void);
 extern void event_scene_draw_fb_fade_quad(int);
 extern void scene_screen_flash_draw(int, int, int, int, int, int, int, int);
 extern void event_particle_group_update(void *);

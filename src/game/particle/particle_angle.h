@@ -10,7 +10,7 @@ static inline int particleDirectionAngle(const Vec4 *v, float *out)
     float a;
     double t;
 
-    a = x * y; /* DEBT(FAKE): the product shares the result variable (register steering) */
+    a = x * y;
     if (a > 0.0f) {
         a = -3.1415927f;
         if (x > 0.0f) {

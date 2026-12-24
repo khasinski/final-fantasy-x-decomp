@@ -6,24 +6,19 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
-/* DEBT(CAST) */
 s32 MsCheckMotionPosEnable(BtlChr *c) {
-    s32 var_18;
-    u8 temp_17;
+    int r = 0;
+    u8 id;
 
-    var_18 = 0;
     if (c->linkParent == 0xFF) {
-        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->deathReturn != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->id, (MsCheckInputCueExe((s32) temp_17) != 0)) || (MsCheckCommandCueExe((s32) temp_17) != 0)))) {
-            var_18 = 1;
+        if ((c->condition.bytes.death != 2 && c->condition.bytes.stone == 0
+                && (c->participation.bytes.active != 0 || c->participation.bytes.fA8B != 0 || c->deathReturn != 0))
+            || ((c->inputCueCount != 0 || c->commandCueCount != 0)
+                && (id = c->id, MsCheckInputCueExe(id) != 0 || MsCheckCommandCueExe(id) != 0))) {
+            r = 1;
         }
-        if (var_18 != 0) {
-            if (c->motionReady != 0) {
-                if (c->liveMotion == 0) {
-                    if (c->adjustPosFlag == 0) {
-                        return 1;
-                    }
-                }
-            }
+        if (r != 0 && c->motionReady != 0 && c->liveMotion == 0 && c->adjustPosFlag == 0) {
+            return 1;
         }
     }
     return 0;

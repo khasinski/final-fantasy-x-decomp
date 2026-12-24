@@ -652,8 +652,12 @@ extern SifClientData g_SqsIopRpcClient2; /* second client, also addressed direct
 int sceSifDmaStat(int a);
 
 /* ---- SqsReportStandbyStatus ---- */
-extern int *g_SqsCmdPacketBase;
-extern int *g_SqsCmdPacketCursor;
+/* One command for the IOP sound driver */
+typedef struct {
+    int w0, w4, w8, wC, w10, w14, w18, w1C;
+} SqsCmdPkt;
+extern SqsCmdPkt *g_SqsCmdPacketBase;
+extern SqsCmdPkt *g_SqsCmdPacketCursor;
 
 extern char g_SqsMusicHeadErrFmt[]; /* "Music Data Head Error !! ( Head = %2.2X %2.2X %2.2X %2.2X )\n" */
 extern char g_SqsMusicSizeErrFmt[]; /* "Music Data Size Error !! ( Size = 0x%8.8X )\n" */
@@ -698,11 +702,6 @@ typedef struct AbmStripPoint {
     int x, y, z, w;
 } AbmStripPoint;
 
-typedef union AbmScreenPoint {
-    AbmStripPoint pos;
-    u_long128 q;
-} AbmScreenPoint;
-
 typedef union AbmColorQuad {
     int w[4];
     u_long128 q;
@@ -723,8 +722,8 @@ typedef struct AbmPlainStrip {
 typedef struct AbmLitStrip {
     float input[3][4];
     float projected[3][4];
-    AbmScreenPoint previous[7];
-    AbmScreenPoint current[7];
+    AbmStripPoint previous[7];
+    AbmStripPoint current[7];
     int colors[8];
     AbmColorQuad unvisited[2];
     AbmColorQuad traversed[2];
