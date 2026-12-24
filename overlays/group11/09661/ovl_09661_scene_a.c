@@ -5,6 +5,7 @@
  */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
+#include "particle_slot_pose.h"
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
@@ -38,18 +39,7 @@ int dome_death_dissolve_init(Slot80 *p)
     effect_debug_log(g_msg_s1_dead_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = 0.0f;
-    p->pose.position.y = 9.999999974752427e-07f;
-    p->pose.position.z = 9.799854278564453f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.09459800273180008f;
-    p->pose.scale[1] = 0.09459800273180008f;
-    p->pose.scale[2] = 0.09459800273180008f;
-    p->pose.scale[3] = 1.0f;
+    particle_pose_set(p, 0.0f, 9.999999974752427e-07f, 9.799854278564453f, 0.09459800273180008f);
 }
 
 int dome_death_dissolve_update(Slot80 *p)

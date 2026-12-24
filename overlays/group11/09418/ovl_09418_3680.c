@@ -9,10 +9,10 @@ extern u8 g_pppScreenMatrix[];
 extern u16 g_debug_pad_held;
 extern u16 g_debug_pad_trig;
 extern u8 g_debug_move_mode;
-extern int D_01B0005C;
+extern int g_debug_spline_point_index;
 extern char g_msg_vec4_entry[];
-extern char D_01B0E490[];
-extern char D_01B0E4B0[];
+extern char g_msg_spline_point[];
+extern u8 g_debug_spline_packet_buf[];
 extern u_long128 g_debug_cursor_pos;
 
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
@@ -70,16 +70,16 @@ void debug_spline_init_linear(float *a0, float (*pts)[4], int n,
 }
 
 #define SHARED_FN debug_spline_editor_update
-#define SHARED_S1 D_01B0005C
+#define SHARED_S1 g_debug_spline_point_index
 #define SHARED_S2 g_debug_cursor_pos
 #define SHARED_S3 effect_debug_pad_transform_ctrl
 #define SHARED_S4 g_debug_pad_held
 #define SHARED_S5 g_debug_pad_trig
 #define SHARED_S6 debug_print_vec4_array
 #define SHARED_S7 g_debug_move_mode
-#define SHARED_S8 D_01B0E490
+#define SHARED_S8 g_msg_spline_point
 #define SHARED_S9 debug_draw_axis_cross
-#define SHARED_S10 D_01B0E4B0
+#define SHARED_S10 g_debug_spline_packet_buf
 #include "shared/func_01B03AA0_09418.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

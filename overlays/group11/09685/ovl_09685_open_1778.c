@@ -2,6 +2,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09685
  * .text: 0x01B01778..0x01B02080 (11 functions).
  */
+#include "particle_slot_pose.h"
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
@@ -87,18 +88,7 @@ void jecht_shot_winclose_part_start(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    o->pose.position.x = 0.0f;
-    o->pose.position.y = 0.0f;
-    o->pose.position.z = 0.0f;
-    o->pose.position.w = 1.0f;
-    o->pose.angles[0] = 0;
-    o->pose.angles[1] = 0;
-    o->pose.angles[2] = 0;
-    o->pose.angles[3] = 1;
-    o->pose.scale[0] = 1.0f;
-    o->pose.scale[1] = 1.0f;
-    o->pose.scale[2] = 1.0f;
-    o->pose.scale[3] = 1.0f;
+    particle_pose_set(o, 0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 void jecht_shot_winclose_part_draw(int idx, Slot80 *o)
@@ -169,18 +159,7 @@ void jecht_shot_window_part_start(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
-    o->pose.position.x = 0.0f;
-    o->pose.position.y = 0.0f;
-    o->pose.position.z = 0.0f;
-    o->pose.position.w = 1.0f;
-    o->pose.angles[0] = 0;
-    o->pose.angles[1] = 0;
-    o->pose.angles[2] = 0;
-    o->pose.angles[3] = 1;
-    o->pose.scale[0] = 1.0f;
-    o->pose.scale[1] = 1.0f;
-    o->pose.scale[2] = 1.0f;
-    o->pose.scale[3] = 1.0f;
+    particle_pose_set(o, 0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 void jecht_shot_window_part_draw(int idx, Slot80 *o, float alpha)

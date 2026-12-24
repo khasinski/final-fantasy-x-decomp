@@ -1,31 +1,28 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
+#include "particle_runtime.h"
 
-extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
-extern u8 g_particle_prop_ops;
-extern u8 g_black_back_color;
+extern T6_PrOps g_particle_prop_ops[];
+extern int g_black_back_color;
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
 extern CameraKeyframe g_camera_keyframes[];
-extern u8 g_particle_heap_mgr;
-extern u8 g_saved_back_color;
-extern u8 g_particle_cfg_data;
-extern u8 g_work_mem;
-extern u8 g_ppp_packet_mem;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_saved_back_color;
+extern HeapCfg g_particle_cfg_data;
+extern u8 g_work_mem[];
+extern u8 g_ppp_packet_mem[];
 
-extern void yiGetBackColor(void *);
+extern void yiGetBackColor(int *);
 extern int MsEffectCameraGet(int, int, int);
-struct PppMngFull;
-extern void _pppAllFreePObject(struct PppMngFull *);
-extern void _pppInitData(void *, void *);
-extern void pppInitEnv(void *, void *, void *, int);
-extern void pppCreateHeap(void *, void *, int);
+extern void pppCreateHeap(HeapMgr *, void *, int);
 
-extern void particle_slot_start_transform(void *, int, float, float, float, float, float, float, float, float, float);
+extern void particle_slot_start_transform(Slot80 *slot, int part, float x, float y, float z,
+    float angleX, float angleY, float angleZ, float scaleX, float scaleY, float scaleZ);
 extern void scene_camera_update_all(void);
 extern void scene_camera_set_yaw_pos(void *, int);
 extern void scene_camera_seq_stop(void);
@@ -35,24 +32,27 @@ extern void scene_screen_flash_draw(int, int, int, int, int, int, int, int);
 extern void event_hide_all_chr_effects(void);
 extern void event_show_all_chr_effects(void);
 
-void vec3_rotate_yaw_neg90(void *a0, float *a1, int a2) {
+/* yaw: 0x10000 = full turn */
+void vec3_rotate_yaw_neg90(float *dst, float *src, int yaw) {
     float mat[16];
-    pppGetRotMatrixY(mat, -a2 - 0x4000);
-    a1[3] = 1.0f;
-    sceVu0ApplyMatrix(a0, mat, a1);
+    pppGetRotMatrixY(mat, -yaw - 0x4000);
+    src[3] = 1.0f;
+    sceVu0ApplyMatrix(dst, mat, src);
 }
 
 void event_particle_entry_start(EventParticle *particle, int part, int mode, int bone, int secondBone,
-                   float f0, float f1, float f2, float f3, float f4, float f5,
-                   float f6, float f7, float f8) {
+                   float x, float y, float z,
+                   float angleX, float angleY, float angleZ,
+                   float scaleX, float scaleY, float scaleZ) {
     particle->mode = mode;
     particle->bone = bone;
     particle->secondBone = secondBone;
-    particle->offset[0] = f0;
-    particle->offset[1] = f1;
-    particle->offset[2] = f2;
+    particle->offset[0] = x;
+    particle->offset[1] = y;
+    particle->offset[2] = z;
     particle->offset[3] = 1.0f;
-    particle_slot_start_transform(&particle->slot, part, f0, f1, f2, f3, f4, f5, f6, f7, f8);
+    particle_slot_start_transform(&particle->slot, part, x, y, z,
+        angleX, angleY, angleZ, scaleX, scaleY, scaleZ);
 }
 
 void event_particle_entry_stop(EventParticle *particle) {
@@ -72,7 +72,7 @@ void event_particle_groups_clear_heap(void) {
         }
         g++;
     }
-    pppCreateHeap(&g_particle_heap_mgr, &g_work_mem, 0x80000);
+    pppCreateHeap(&g_particle_heap_mgr, g_work_mem, 0x80000);
 }
 
 int event_scene_ovl_update(void) {
@@ -96,8 +96,8 @@ int event_scene_ovl_update(void) {
     }
     if (g_particle_env_ready == 0) {
         g_particle_env_ready = 1;
-        _pppInitData(&g_particle_cfg_data, &g_particle_prop_ops);
-        pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, &g_work_mem, 0x80000);
+        _pppInitData(&g_particle_cfg_data, g_particle_prop_ops);
+        pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, g_work_mem, 0x80000);
     }
 
     if (AtelGetEffectFlag(7) != 0) {
@@ -198,7 +198,7 @@ int event_scene_ovl_update(void) {
             vec[0] = z;
             g_effect_camera_id = MsEffectCameraGet(8, 0, 7);
             scene_camera_set_yaw_pos(vec, 0);
-            scene_camera_seq_start(&g_camera_keyframes);
+            scene_camera_seq_start(g_camera_keyframes);
             event_particle_entry_start(&g_particle_groups[0].objs[0], 5, 0, -1, -1,
                           z, z, z,
                           z, z, z, 0.1f, 0.1f, 0.1f);
@@ -281,7 +281,7 @@ int event_scene_ovl_draw(void) {
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = &g_ppp_packet_mem;
+    g_pppPacketPtr = g_ppp_packet_mem;
     event_particle_group_update(&g_particle_groups[0]);
     event_particle_group_update(&g_particle_groups[1]);
 
