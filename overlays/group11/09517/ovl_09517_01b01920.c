@@ -24,8 +24,8 @@ void giga_graviton_uv_shell_task(P8Task *task) {
     GigaGravitonWork *work = g_scene_work;
     ShellGlow *glow;
     s32 dt, r, g, b, a;
-    unsigned long t1, t2;
-    void *s3;
+    unsigned long tex_reg1, tex_reg2;
+    void *chr;
 
     if (work->shellFrames > 0) {
         work->shellFrames--;
@@ -127,9 +127,9 @@ void giga_graviton_uv_shell_task(P8Task *task) {
     col2.rgba[2] = b + 128;
     col2.rgba[3] = a;
 
-    t1 = oef2Texture(&g_effect_oef2_data, 2)->header.tex0;
-    t2 = oef2Texture(&g_effect_oef2_data, 10)->header.tex0;
-    s3 = effect_target_get_handle(-1);
+    tex_reg1 = oef2Texture(&g_effect_oef2_data, 2)->header.tex0;
+    tex_reg2 = oef2Texture(&g_effect_oef2_data, 10)->header.tex0;
+    chr = effect_target_get_handle(-1);
     effect_target_get_root_mtx(-1, model);
     sceVu0UnitMatrix(texture);
     sceVu0RotMatrixZ(texture, texture, 3.1415927f);
@@ -137,6 +137,6 @@ void giga_graviton_uv_shell_task(P8Task *task) {
     sceVu0UnitMatrix(texture2);
     sceVu0RotMatrixY(texture2, texture2, -1.5707964f);
     effect_gs_set_test_tex1_zbuf_texa();
-    mesh_draw_dual_scrolling_uv(s3, g_caster_mdc, model, texture, texture2, t1, t2, &col1, &col2, work->scroll[0], 0.0f, work->scroll[1], 0.0f);
+    mesh_draw_dual_scrolling_uv(chr, g_caster_mdc, model, texture, texture2, tex_reg1, tex_reg2, &col1, &col2, work->scroll[0], 0.0f, work->scroll[1], 0.0f);
     effect_gs_restore_test_zbuf();
 }
