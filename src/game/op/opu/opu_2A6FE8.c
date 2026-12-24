@@ -1721,6 +1721,14 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
     s32 n;
     float x1;
     float deg; /* wave angle, then the angle between two points of the ring */
+    register s32 a8 __asm__("$3"); /* DEBT(REG): hold the angular step of both sector loops in v1. */
+    register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
+    u32 ib;
+    u32 ic;
+    s32 prev;
+    s32 cur;
+    s32 sum;
+    Vec4 *base;
     u64 tex0;
     register uptr t __asm__("$2"); /* DEBT(REG): reuse v0 for table indices, cosine pointer, and vertex base. */
     register u32 a4 __asm__("$4"); /* DEBT(REG): reuse a0 for wrapped cosine index. */
@@ -1745,19 +1753,15 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
     tex0 = src->tex0;
     *(u64 *)&sub->tex0 = tex0; /* DEBT(CAST): aligned TEX0 store before publishing the group count. */
     {
-    Vec4 *pa;
     r = (Vec4 *)((u8 *)out + out->na);
-    {
-        s32 tA = out->va;
-        pa = (Vec4 *)((u8 *)out + tA);
-        vertexOffset = tA;
-    }
+    q = (Vec4 *)((u8 *)out + out->va);
+    vertexOffset = out->va;
     for (i = 0; i <= ENC_SECTORS; i++) {
+        u32 po;
         /* DEBT(REG)/DEBT(ORDER): table pointers in the temporaries of the original, computed in its order
          * (empty asm statements are scheduling barriers) */
-        register s32 a8 __asm__("$3") = i << 8; /* DEBT(REG): hold the angular step in v1. */
-        u32 po;
         float *ps;
+        a8 = i << 8;
         po = i << 10;
         t = a8 + 0x400;
         __asm__("" : "+r"(t) :  : "memory");
@@ -1777,10 +1781,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                 float ts = *ps;
                 tc = tc * f9;
                 c = ts * f9;
-                pa->x = tc;
-                pa->y = c;
+                q->x = tc;
+                q->y = c;
             }
-            pa++;
+            q++;
             f8 += A->params[0].xyz[1];
             f9 += f8;
         }
@@ -1790,7 +1794,6 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         float g4;
         /* DEBT(REG): loop invariants and temporaries in the registers of the original */
         float *sinb;
-        u8 *base;
         /* DEBT(FAKE): the table address is materialised again here (not shared with the first loop) */
         /* DEBT(ORDER): empty asm statements keep the statement order of the original */
         MIPS_HI(t, eff_sin_t);
@@ -1802,7 +1805,7 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         deg = B->params[0].xyz[0];
         i = 0;
         g4 = B->params[0].xyz[1];
-        base = (u8 *)out + vertexOffset;
+        base = (Vec4 *)((u8 *)out + vertexOffset);
         __asm__ volatile("" : "+r"(base));
         for (; i < ENC_RING_POINTS; i++) {
             float y;
@@ -1811,7 +1814,7 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             idx = (s32)deg;
             idx &= 0xFFF;
             y = sinb[idx] * f9;
-            q = (Vec4 *)base + i;
+            q = base + i;
             if (idx < 0x800) {
                 n = idx / 2;
             } else {
@@ -1837,15 +1840,11 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         }
     }
     {
-        s32 prev;
-        s32 cur;
-        register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
         q = (Vec4 *)((u8 *)out + vertexOffset);
         deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
         prev = (s32)deg;
         prev = (prev - 0x400) & 0xFFF;
         for (i = 0; i < ENC_RING_POINTS; i++) {
-            s32 sum;
             /* DEBT(FAKE): one extra (code-free) statement keeps this loop above the loop pass's size threshold, so
              * the constant 0x18 stays inside the loop as in the original */
             __asm__(""); /* DEBT(ORDER): keep the segment limit in the loop. */
@@ -1945,20 +1944,18 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             float s = A->params[0].xyz[0];
             float d = A->params[0].xyz[1];
             OmdGT4L *p = pkt;
-            register int inext __asm__("$12"); /* DEBT(REG)/DEBT(ORDER): i + 1, computed where the original does */
-            for (i = 0; i < ENC_SECTORS; i = inext) {
-                s32 a8 = i << 8;
+            for (i = 0; i < ENC_SECTORS; i++) {
                 u32 po;
-                u32 ib;
-                u32 ic;
                 float *pc0;
                 float *ps0;
+                float *pc1;
                 float *ps1;
                 float c0;
                 float s0;
                 float c1;
                 float s1;
                 /* DEBT(ORDER): empty asm statements keep the statement order of the original */
+                a8 = i << 8;
                 po = i << 10;
                 t = a8 + 0x400;
                 n = i * ENC_RING_POINTS;
@@ -1973,13 +1970,12 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                 ic <<= 2;
                 pc0 = (float *)((u8 *)eff_sin_t + a4);
                 ps0 = (float *)((u8 *)eff_sin_t + po);
-                t = (uptr)((u8 *)eff_sin_t + ic);
+                pc1 = (float *)((u8 *)eff_sin_t + ic);
                 ps1 = (float *)((u8 *)eff_sin_t + ib);
                 c0 = *pc0;
-                inext = i + 1;
                 s0 = *ps0;
                 f8 = s;
-                c1 = *(float *)t;
+                c1 = *pc1;
                 j = 0;
                 s1 = *ps1;
                 f9 = 0.0f;
