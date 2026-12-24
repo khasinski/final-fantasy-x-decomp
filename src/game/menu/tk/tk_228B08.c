@@ -13,8 +13,8 @@ Task *MenuStatus_OpenMainWindow(void);
 /* tk_224930 draw helpers (not in funcs.h: other units call them without a prototype) */
 void TkMn2SaveFontShade(void);
 void TkMn2RestoreFontShade(void);
-void MenuDrawChrNameOrCommand(int id, int x, int y, int z);
-void TkMenuDrawMenuAbility(int id, int x, int y, int z);
+void MenuDrawChrNameOrCommand(int id, int x, int y, int color);
+void TkMenuDrawMenuAbility(int id, int x, int y, int color);
 
 int TkMn2InitStatusBG(void)
 {
@@ -450,8 +450,8 @@ void MenuStatus_OffsetRect(int dx, int dy, FlagRec *dst, FlagRec *src, int useSu
 
 extern u16 g_TkMenuSummonCommands[];
 
-extern void TkMn2DrawCommonPlateL(FlagRec *);
-extern void TkMn2DrawWeaponName(int, int, int, int);
+extern void TkMn2DrawCommonPlateL(FlagRec *plate);
+extern void TkMn2DrawWeaponName(int x, int y, int weapon, int color);
 
 void DrawLimitPageOverDrive(int x, int y, int chr)
 {
@@ -667,7 +667,7 @@ int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *slideRatio, int *s
 
 typedef struct { s32 labelId; s32 statOffset; } StatEntry; /* text of the status menu, offset in PartySlot; labelId < 0 ends the table */
 extern StatEntry g_TkMn2StatusStatEntryTable[];
-extern void TkMn2DrawStatusPlate(int, int, int, int, int, int, int);
+extern void TkMn2DrawStatusPlate(int x, int y, int w, int h, int chr, int label, int offset);
 
 void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int openRatio)
 {

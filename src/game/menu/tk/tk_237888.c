@@ -136,8 +136,8 @@ SaveEquipment *MenuWShop_GetRecord(int id)
 
 int AbmapScaledLevelValue(int a, int b, int c);
 int NkzGetWeaponSellPrice(int a, int b);
-void TkMenuDrawMenuAbility(int a, int x, int y, int d);
-void TkMn2DrawCommonPlateL(FlagRec *rect);
+void TkMenuDrawMenuAbility(int id, int x, int y, int color);
+void TkMn2DrawCommonPlateL(FlagRec *plate);
 
 void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *weapon)
 {
@@ -305,14 +305,14 @@ void MenuWShop_StockWindowCtrl(Task *t)
     }
 }
 
-void TkMn2DrawCommonPlateL(FlagRec *rect);
+void TkMn2DrawCommonPlateL(FlagRec *plate);
 
-void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock)
+void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int mode, ShopStock *stock)
 {
     FlagRec rect;
     SaveEquipment *weapon;
     int value;
-    if (!fixed) y -= list->transition / 128;
+    if (!mode) y -= list->transition / 128;
     if (index >= 0 && index < (u16)list->itemCount) {
         weapon = MenuWShop_GetRecord(stock->ids[index]);
         value=MenuShop_WeaponPrice(weapon);
@@ -433,13 +433,13 @@ void MenuWShop_SubWindow1Ctrl(Task *t)
     }
 }
 
-void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused)
+void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int mode, ShopStock *unused)
 {
     FlagRec rect;
     u8 *count;
     SaveEquipment *weapon;
     MenuListRow *entry = SYS_TBL;
-    if (!fixed) y -= list->transition / 128;
+    if (!mode) y -= list->transition / 128;
     if (index >= 0 && index < (u16)list->itemCount) {
         entry+=index;
         rect=g_TkMn2IShopRowPlate;

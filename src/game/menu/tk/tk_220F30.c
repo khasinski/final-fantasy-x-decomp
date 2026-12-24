@@ -309,7 +309,7 @@ extern s16 g_TkBtlEndFadeNoticeStep;
 extern s32 g_BtlEndTextFrames;
 extern s32 D_00693318;
 extern s32 g_BtlEndEquipOverflow;
-extern s32 g_BtlEndSpoilWeaponCount;
+extern s32 g_BtlEndSaveWeaponCount;
 extern s32 g_BtlEndSpoilWeaponScroll;
 extern s32 g_BtlEndSpoilWeaponTarget;
 extern s32 g_BtlEndSpoilWeaponSpeed;
@@ -648,7 +648,7 @@ again:
                     SndSepPlaySimple(0x80000001);
                 } else {
                     g_TkBtlEndSpoilWeaponCursor[0] = 5;
-                    if (g_BtlEndSpoilWeaponTop <= g_BtlEndSpoilWeaponCount - 7) {
+                    if (g_BtlEndSpoilWeaponTop <= g_BtlEndSaveWeaponCount - 7) {
                         g_BtlEndSpoilWeaponTop++;
                         g_BtlEndSpoilWeaponScroll = 0x1000;
                         g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop;
@@ -700,8 +700,8 @@ again:
                     break;
                 }
                 g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop + 6;
-                if (g_BtlEndSpoilWeaponTarget >= g_BtlEndSpoilWeaponCount - 6) {
-                    g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponCount - 6;
+                if (g_BtlEndSpoilWeaponTarget >= g_BtlEndSaveWeaponCount - 6) {
+                    g_BtlEndSpoilWeaponTarget = g_BtlEndSaveWeaponCount - 6;
                     if (g_BtlEndSpoilWeaponTarget < 0) {
                         g_BtlEndSpoilWeaponTarget = 0;
                     }
@@ -812,7 +812,7 @@ again:
                     SndSepPlaySimple(0x80000001);
                 } else {
                     g_TkBtlEndSpoilWeaponCursor[0] = 5;
-                    if (g_BtlEndSpoilWeaponTop <= g_BtlEndSpoilWeaponCount - 7) {
+                    if (g_BtlEndSpoilWeaponTop <= g_BtlEndSaveWeaponCount - 7) {
                         g_BtlEndSpoilWeaponTop++;
                         g_BtlEndSpoilWeaponScroll = 0x1000;
                         g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop;
@@ -848,8 +848,8 @@ again:
             }
             if ((rep & 2) && g_BtlEndSpoilWeaponSide != 0) {
                 g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop + 6;
-                if (g_BtlEndSpoilWeaponTarget >= g_BtlEndSpoilWeaponCount - 6) {
-                    g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponCount - 6;
+                if (g_BtlEndSpoilWeaponTarget >= g_BtlEndSaveWeaponCount - 6) {
+                    g_BtlEndSpoilWeaponTarget = g_BtlEndSaveWeaponCount - 6;
                     if (g_BtlEndSpoilWeaponTarget < 0) {
                         g_BtlEndSpoilWeaponTarget = 0;
                     }
@@ -989,7 +989,7 @@ void BtlEnd_DrawChrSpRow(Rec0E *entry, int x)
     TkMenuDrawIconSpriteTriple(x + 0xB2, (s16)y - 2);
     px = x + 0x26;
     py = entry->y + 4;
-    TkMenuDrawBaseMesClutNonEmpty((char *)TOGetSaveChrName(entry->chr), px, py, (s8)entry->pad8[0]);
+    TkMenuDrawBaseMesClutNonEmpty((char *)TOGetSaveChrName(entry->chr), px, py, entry->damageColor);
     px = valueX;
     py = entry->y + 6;
     TkMenuDrawValueFontSRight(MsGetSaveSP(entry->chr), px, py, 0);
@@ -1186,7 +1186,7 @@ void BtlEnd_DrawWeaponPlate(s32 index, s32 x, s32 y, s32 fixed)
     u16 id;
     SaveEquipment *weapon;
 
-    if (index < g_BtlEndSpoilWeaponCount && index >= 0) {
+    if (index < g_BtlEndSaveWeaponCount && index >= 0) {
         id = g_BtlEndSaveWeaponList[index];
         if (fixed == 0) {
             y += g_BtlEndSpoilWeaponScroll / 128;
@@ -1242,7 +1242,7 @@ void BtlEnd_DrawSpoilListPage(int x)
     }
     if (x == 0) {
         TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-        TODrawScrollBar(0x100, 0x36, 0xA, 0xD0, g_BtlEndSpoilWeaponTop, 6, g_BtlEndSpoilWeaponCount);
+        TODrawScrollBar(0x100, 0x36, 0xA, 0xD0, g_BtlEndSpoilWeaponTop, 6, g_BtlEndSaveWeaponCount);
     }
     TOMenuDrawKickTmp();
 }
@@ -1515,8 +1515,8 @@ void BtlEnd_BuildList(void)
             entry->slide = row * 6;
             entry->state = 0;
             entry->chr = i;
-            entry->pad8[0] = TkMenuGetPlayerDamegedColor(i);
-            entry->pad8[1] = BtlEnd_InParty(i);
+            entry->damageColor = TkMenuGetPlayerDamegedColor(i);
+            entry->inParty = BtlEnd_InParty(i);
             entry->y = BtlEnd_RowX(row, total);
             entry->flashFrames = 0;
             row++;
@@ -1589,17 +1589,17 @@ void TkBtlEndInit(int unused, int kind)
     g_TkBtlEndFadeNoticeStep = 0;
     g_BtlEndSpoilWeaponScroll = 0;
     g_BtlEndSwapping = 0;
-    g_BtlEndSaveWeaponList = MsGetSaveWeaponList(-1, -1, 0, &g_BtlEndSpoilWeaponCount);
+    g_BtlEndSaveWeaponList = MsGetSaveWeaponList(-1, -1, 0, &g_BtlEndSaveWeaponCount);
     top = 0;
-    for (i = 0; i < g_BtlEndSpoilWeaponCount; i++) {
+    for (i = 0; i < g_BtlEndSaveWeaponCount; i++) {
         if (MsGetSaveWeapon(g_BtlEndSaveWeaponList[i], &buf0)->occupied == 0) {
             freeIndex = i;
             top = freeIndex - 3;
             break;
         }
     }
-    if (top + 6 >= g_BtlEndSpoilWeaponCount) {
-        top = g_BtlEndSpoilWeaponCount - 7;
+    if (top + 6 >= g_BtlEndSaveWeaponCount) {
+        top = g_BtlEndSaveWeaponCount - 7;
     }
     if (top < 0) {
         top = 0;

@@ -15067,7 +15067,7 @@
 0x00693310	D_00693310	g_BtlEndFadeTicker	data	bss
 0x00693314	D_00693314	g_BtlEndTextFrames	data	bss
 0x0069331C	D_0069331C	g_BtlEndEquipOverflow	data	bss
-0x00693320	D_00693320	g_BtlEndSpoilWeaponCount	data	bss
+0x00693320	D_00693320	g_BtlEndSaveWeaponCount	data	bss
 0x00693324	D_00693324	g_BtlEndSpoilWeaponScroll	data	bss
 0x00693328	D_00693328	g_BtlEndSpoilWeaponTop	data	bss
 0x0069332C	D_0069332C	g_BtlEndSpoilWeaponTarget	data	bss

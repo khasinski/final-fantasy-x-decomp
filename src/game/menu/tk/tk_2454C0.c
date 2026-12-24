@@ -697,21 +697,6 @@ void TkMenuDrawSp3StretchRD(TkSpr *spr, int x, int y, int w, int h)
     tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
-static inline GsAdPacket *_tk_PutTex0(GsAdPacket *cur, u64 tex, u32 col)
-{
-    cur[0].data = 0x1000000000000001UL;
-    cur[0].reg = 0xE;
-    cur[1].data = 1;
-    cur[1].reg = 0x14;
-    cur += 2;
-    cur[0].data = 0x2400000000008001UL;
-    cur[0].reg = 0x16;
-    cur[1].data = tex;
-    cur[1].reg = col;
-    cur += 2;
-    return cur;
-}
-
 /* tkFinishPacket with the count computed in steps; the original has both forms. */
 static inline void tkFinishSpritePacket(TkDmaTag *tag, void *end)
 {
@@ -733,7 +718,7 @@ void TkMenuDrawSp3Tex0(u64 tex, u32 col)
     TkDmaTag *tag = (TkDmaTag *)packet;
 
     g_TkMenuPacketPtr = packet + 1;
-    g_TkMenuPacketPtr = _tk_PutTex0(packet + 1, tex, col);
+    g_TkMenuPacketPtr = tkPutTex0(packet + 1, tex, col);
     tkFinishSpritePacket(tag, g_TkMenuPacketPtr);
 }
 

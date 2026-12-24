@@ -217,7 +217,7 @@ void MenuSummon_CloseStatusWindow(void)
 }
 
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
-void TkMn2DrawShapeByKind(int x, int y, int k);
+void TkMn2DrawShapeByKind(int x, int y, int kind);
 
 void MenuSummon_DrawGrowItemRow(Task *window, int x, int y, int index, int mode)
 {
@@ -258,9 +258,9 @@ typedef struct {
     s32 wC;
 } Box16;
 
-void TkMn2DrawCommonWindow(FlagRec *a);
-void TkMn2DrawScissorWipeY(int y, int h, int mode, int a3);
-void TkMn2DrawVertBar(int a, int b, int c, int d, int e, int f, int g);
+void TkMn2DrawCommonWindow(FlagRec *plate);
+void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio);
+void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int count);
 
 void MenuSummon_GrowWindowDraw(Task *window)
 {
@@ -1187,7 +1187,7 @@ void MenuSummon_CmdWindowCtrl(Task *window)
     }
 }
 
-void TkMn2DrawCommonWindow(FlagRec *a);
+void TkMn2DrawCommonWindow(FlagRec *plate);
 
 void TkMn2DrawCrossSummonBattleCountPlate(int x, int y, int id)
 {

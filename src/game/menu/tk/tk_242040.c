@@ -855,8 +855,8 @@ void TkMenuMainRegistMenu(int menu, V5Proc *procs)
     g_TkMenuMainMenus[index] = procs;
     procs->active = 0;
     procs->visible = 0;
-    if (procs != 0 && procs->fn8 != 0) {
-        procs->fn8(procs, g_TkMenuMainMode);
+    if (procs != 0 && procs->onRegister != 0) {
+        procs->onRegister(procs, g_TkMenuMainMode);
     }
 }
 
@@ -1021,7 +1021,7 @@ extern V5Proc g_TkMenuAbilityMap2Procs, g_TkMenuStatusProcs, g_TkMenuFirstReadPr
 extern V5Proc g_TkMenuItemProcs, g_TkMenuSummonProcs, g_TkMenuAbilityProcs, g_TkMenuConfigProcs, g_TkMenuWorldMapProcs;
 extern V5Proc g_TkMenuHelpProcs, g_TkMenuLimitProcs, g_TkMenuHddProcTable, g_TkMenuEquipProcs, g_TkMenuKaizouProcs;
 extern V5Proc g_TkMenuBtlEndProcs, g_TkMenuNameEntryProcs, g_TkMenuIShopProcs, g_TkMenuWShopProcs, g_TkMenuTutoProcs, g_TkMenuMainProcs;
-extern void TkMenuAppearMainCmdWindow(int, int);
+extern void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode);
 
 void TkMenuMainOpenMode(u32 mode, u32 arg)
 {
@@ -1139,7 +1139,7 @@ void MenuMain_SaveFrameBuffer(void)
     }
 }
 
-extern void TkMn2DrawScreenStrip(int, int, int, int);
+extern void TkMn2DrawScreenStrip(int x, int y, int alpha, int gray);
 
 void TkMn2DrawScreenStrips(int alpha, int gray, int pos, int unused)
 {
