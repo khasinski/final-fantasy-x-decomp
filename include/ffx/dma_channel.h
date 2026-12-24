@@ -47,6 +47,13 @@ typedef struct DmaRegisterMap {
     DmaChannel gif;
 } DmaRegisterMap;
 
+/* Tags of a DMA chain, for packets of qwc quadwords. CNT: the next tag follows the data; NEXT: it is at the address of
+ * the tag; REF: the data is at the address and the next tag follows this one; END: the last packet. */
+#define DMA_TAG_CNT(qwc) (0x10000000ULL | (qwc))
+#define DMA_TAG_NEXT(qwc) (0x20000000ULL | (qwc))
+#define DMA_TAG_REF(qwc) (0x30000000ULL | (qwc))
+#define DMA_TAG_END(qwc) (0x70000000ULL | (qwc))
+
 /* MADR and TADR select scratchpad memory with bit 31. */
 #define DMA_SCRATCHPAD_ADDR(packet) ((u32)(uptr)(packet) | 0x80000000U)
 #define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)((uptr)(packet) | 0x80000000U))
