@@ -74,7 +74,7 @@ void energy_ray_short_scene_start(Obj66E0 *s0) {
     s0->f1C = 0;
     msg.p[0] = s0->f20;
     msg.p[1] = g_caster_rot;
-    msg.p[2] = g_sym_0cb0;
+    msg.p[2] = g_target_center;
     msg.p[3] = g_caster_pos;
     EgoLookAng_init(&msg);
 

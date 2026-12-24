@@ -342,6 +342,17 @@ CASES.update({
     "OP_MD_BBOX_TRANSFORM_VERTS": ("Ippp", "Vu0Vec *v; VU0_LQC2(16, 0, a3); VU0_LQC2(17, 16, a3); v = (Vu0Vec *)a2; a0 = 9; "
                                    "OP_MD_BBOX_TRANSFORM_VERTS(a1, v, a0); a0 = 0; VU0_SQC2(16, 0, a3); VU0_SQC2(17, 16, a3);"),
 })
+# op_md_vu0.h, unlit faces straight to the GIF: a1 = records, a2 = their number, a3 = ModelRenderScratch in the EE layout with the
+# packet buffers behind it, a4 = projected vertices, a5 = clip bounds. a0 = first word behind the last record.
+MD_DIRECT = "T_LOAD(27, a5); T_LOAD(28, a5 + 16); T_LOAD(29, a5 + 32); T_MD_BEGIN(a3); %s; T_MD_END(a3); T_GET(a0, a1, 0);"
+CASES.update({n: ("Xtctpp", MD_DIRECT % (n + "(a1, a2, a3, a4)")) for n in (
+    "OP_MD_DRAW_DIRECT_TRI_UNTEX", "OP_MD_DRAW_DIRECT_TRI_TEX", "OP_MD_DRAW_DIRECT_QUAD_UNTEX", "OP_MD_DRAW_DIRECT_QUAD_TEX",
+    "OP_MD_DRAW_DIRECT_TRI_UNTEX_20")})
+CASES["OP_MD_DRAW_DIRECT_TRI_TEX_22"] = (
+    "Xtctppp", MD_DIRECT % "OP_MD_DRAW_DIRECT_TRI_TEX_22(a1, a2, a3, a4, a5, *(u8 **)a6)")
+# name: size of a record, offset of its vertex indices, corners, registers in the GIF tag
+MD_RECORDS = {"TRI_UNTEX": (0x14, 0xC, 3, 6), "TRI_TEX": (0x20, 0xC, 3, 9), "QUAD_UNTEX": (0x18, 0x10, 4, 8), "QUAD_TEX": (0x28, 0x10, 4, 12),
+              "TRI_UNTEX_20": (0x20, 0xC, 3, 9), "TRI_TEX_22": (0x20, 0xC, 3, 9)}
 
 
 # op/opp, op/opu, abm and particle. More kinds: u = u32 value, n = int value, c = count 1..60, X = exact u32 out, t = table of
@@ -369,7 +380,7 @@ CASES.update({
                          "vu0m_trail_follow(a0, a1 + 0x40, a2, a3, a4, (s32 *)(a1 + 0x50)));"),
     "OPP_TRAIL_COLOR_RAMP": ("puucn", "T_SEL(OPP_TRAIL_COLOR_RAMP(a0, a1, a2, a3, a4), "
                              "vu0m_trail_color_ramp(a0 + 0x10, a0 + 0x20, a1, a2, a3, a4));"),
-    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a1, a2), "
+    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a2), "
                              "T_U(a1, 4) = vu0m_trail_color_next(a0 + 0x10, a0 + 0x20));"),
     "OPP_ANM_INTEGRATE": ("pp", "T_LOAD(16, a0 + 0x10); T_LOAD(17, a0 + 0x20); T_LOAD(18, a0 + 0x30); T_SEL(OPP_ANM_INTEGRATE(a0, a1), "
                           "(vu0m_anm_move(a0 + 0x10, a0 + 0x20), T_H(a0, 0xC) += T_H(a0, 0xE), T_H(a0, 0x3C) += T_H(a0, 0x3E), "
@@ -393,8 +404,6 @@ CASES.update({
     "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),
     "VU0_ABM_FTOI4_XY_SRC_FIRST": call("VU0_ABM_FTOI4_XY_SRC_FIRST", "pp"),
     "VU0_ABM_SCALE_ST": call("VU0_ABM_SCALE_ST", "ppf"),
-    "VU0_ABM_SCALE_ST_DST_LAST": call("VU0_ABM_SCALE_ST_DST_LAST", "ppf"),
-    "VU0_ABM_SCALE_ST_SPLIT": call("VU0_ABM_SCALE_ST_SPLIT", "ppf"),
     "VU0_ABM_LENGTH_XYZ": call("VU0_ABM_LENGTH_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ": call("VU0_ABM_NORMALIZE_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ_SPLIT": call("VU0_ABM_NORMALIZE_XYZ_SPLIT", "Fp"),
@@ -404,7 +413,8 @@ CASES.update({
     "VU0_ABM_RANGE_XY4": ("Xpppp", "VU0_ABM_SET_LOW(0xC2200000C2300000ULL); "
                           "VU0_ABM_RANGE_XY4(a0, a1, a2, a3, a4, 0x4238000042300000ULL); a0 &= 0xC0;"),
     "VU0_ABM_ON_SCREEN": ("Xpu", "VU0_ABM_ON_SCREEN(a0, a1, T_SEL(a2, *(u64 *)(a1 + 0x40))); a0 &= 0xC0;"),
-    "MMI_ABM_SPLAT": ("pun", "T_SEL(, AbmWeight4 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_SPLAT": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_SPLAT_V": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT_V(T_SEL(a2, q), a1); T_STOREQ(T_SEL(a2, q), a0);"),
     "MMI_ABM_COLOR_SCALE_BY": ("Xu", "a0 = 0x5A; MMI_ABM_COLOR_SCALE_BY(a0, a1);"),
     # op/opu
     "OPU_POS_DELTA": ("ppp", "T_SEL(OPU_POS_DELTA(a0, a1, a2), vu0m_sub(a0, a2 + 0x90, a1 + 0x90, 4));"),
@@ -504,6 +514,30 @@ KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *point
     s.pkt = (KeQw *)end_packet; s.clip = T_U(end, 0x38); KE_STRIP_END(&s, tags);
 }"""
 
+# the members of a ModelRenderScratch that the drawers use, from their EE offsets to those of the compiler here, and back
+MD_SCRATCH = """
+static u8 t_md_ee[0x400];
+#define T_MD_BEGIN(p) t_md_begin(p)
+#define T_MD_END(p) t_md_end(p)
+static void t_md_begin(u8 *p) {
+    ModelRenderScratch *s = (ModelRenderScratch *)p;
+    __builtin_memcpy(t_md_ee, p, 0x400);
+    __builtin_memset(p, 0, 0x400);
+    s->triangles = T_U(t_md_ee, 0x1E0);
+    s->quads = T_U(t_md_ee, 0x1E4);
+    __builtin_memcpy(&s->primitiveTag, t_md_ee + 0x1F0, 16);
+    s->state.request.flags = T_U(t_md_ee, 0x300);
+    __builtin_memcpy(&s->state.shading.color, t_md_ee + 0x350, 48);
+}
+static void t_md_end(u8 *p) {
+    ModelRenderScratch s = *(ModelRenderScratch *)p;
+    __builtin_memcpy(p, t_md_ee, 0x400);
+    T_U(p, 0x1E0) = s.triangles;
+    T_U(p, 0x1E4) = s.quads;
+    *(u16 *)(p + 0x2C0) = s.packetBytes;
+    *(u16 *)(p + 0x2C2) = s.packetQwords;
+}
+"""
 OVL_ARC = """
 /* the triangle loops of the p1 model drawers, with the scratchpad block in its 32-bit layout at b */
 static void p1_test_draw(u8 *b, u8 *records, u8 *vertices, u8 *lights, u8 *table, u8 *index, u8 *pieces, u8 *clip, int count, int shift, int form)
@@ -570,6 +604,9 @@ static void ovl_test_arc(u8 *b, u8 *a, u8 *p, const float *sine)
 
 # (pointer argument, offset) of lanes that the asm fills from left-over or scratch registers and nobody reads
 IGNORE = {**{n: {(0, o) for o in (0x2C0, 0x434, *(b + 0x30 * i + 0xC for b in (0x820, 0x1020) for i in range(24)))} for n in ("p1 reflection", "p1 reflection unlit", "p1 fade", "p1 fade fog", "p1 pieces", "p1 pieces fog")},
+          # the GS does not read the fourth word of packed texture coordinates
+          **{"OP_MD_DRAW_DIRECT_" + n: {(1, b + 0x30 * i + 0xC) for b in (0x820, 0x1020) for i in range(32)}
+             for n in ("TRI_TEX", "QUAD_TEX", "TRI_TEX_22")},
           "tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}, "KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)},
           "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)},
           **{"yi rgb to hs" + c: {(p, o) for p in (1, 2, 3) for o in (4, 8, 12)} for c in "vl"}}
@@ -594,6 +631,20 @@ def fix_view(m):
 def fixup(name, mem, rng):
     """Data for the helpers that only make sense with integers and matrices in the right places."""
     ints = lambda n, k: [rng.randint(-k, k) for _ in range(n)]
+    if name.startswith("OP_MD_DRAW_DIRECT_"):
+        size, first, corners, regs = MD_RECORDS[name[len("OP_MD_DRAW_DIRECT_"):]]
+        prim, spr, vtx, bounds = mem[:4]
+        prim[:] = bytes(rng.randrange(256) for _ in range(len(prim)))
+        for i in range(61):
+            put(prim, i * size + first, "%dH" % corners, *[rng.randrange(64) for _ in range(corners)])
+        for i in range(64):                             # some outside of the view, as in the game
+            put(vtx, i * 16, "4f", rng.uniform(1700, 2400), rng.uniform(1800, 2300), rng.uniform(100, 60000), rng.uniform(.001, 2))
+        put(bounds, 0, "12f", 2048, 2048, 30000, 25000, 0, 0, 0, 150, 0, 0, 0, 250)
+        put(spr, 0x1E0, "2i", *ints(2, 1000))
+        put(spr, 0x1F0, "2IQ", 0x8000, regs << 28 | 0x303E4000, rng.randrange(1 << 64))
+        put(spr, 0x300, "i", rng.choice([0, 0x10, 0x31, 0x2F]))
+        put(spr, 0x350, "4f4i4f", *[rng.uniform(0, 1.5) for _ in range(4)], *ints(4, 5000), *[rng.uniform(-60, 90) for _ in range(4)])
+        return
     if name in ("ovl faded triangle", "ovl orbit point", "ovl arc", "ovl fade by height", "OVL_SPLIT_TRIANGLE_6"):
         fix_projection(mem[-1 if name == "OVL_SPLIT_TRIANGLE_6" else 2])
         if name == "OVL_SPLIT_TRIANGLE_6":
@@ -907,8 +958,10 @@ class Machine:
                 reg(a)[:] = v
 
         def addr(a):
+            if re.fullmatch(r"%\d+", a):    # a memory operand
+                return s32(ops[int(a[1:])][0])
             off, base = re.fullmatch(r"(.*)\((.*)\)", a).groups()
-            off = ops[int(off[1:])][0] if off[:1] == "%" else eval(off or "0")
+            off = eval(re.sub(r"%(\d+)", lambda m: str(ops[int(m[1])][0]), off) or "0")
             return s32(reg(base)[0]) + s32(off & U32)
         word = lambda v: [v & U32, None, None, None]
         val = lambda a: reg(a)[0]
@@ -1268,6 +1321,12 @@ class Program:
         m = re.fullmatch(r"\(?(\w+)\)?->params\[0\]\.xyz", e)   # OPF_POS_FROM_PARAM: offsets count from there
         if m:
             return env[m[1]]
+        m = re.fullmatch(r"\*\(u8 \*\*\)(\w+)", e)     # a pointer in memory, as "m" operand: its address
+        if m:
+            return env[m[1]]
+        m = re.search(r"\(\(ModelRenderScratch \*\)0\)->(savedS2|state\.shading\.color|state\.request\.packet)\)*$", e)
+        if m:
+            return [{"savedS2": 0x3D0, "state.shading.color": 0x350, "state.request.packet": 0x334}[m[1]], 0, None, None]
         if re.fullmatch(r"-?\d+\.\d*f", e):
             return [f2b(float(e[:-1])), 0, None, None]
         if re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+(ULL|UL|U)?", e):
@@ -1405,9 +1464,10 @@ class Vu0Helpers(unittest.TestCase):
                "#undef DMA_GIF_CHANNEL", "#define DMA_GIF_CHANNEL (test_dma.chcr.word = 0, &test_dma) /* always idle */", "#endif", '#include "game/op/opu/opu_vu0.h"',
                '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"',
                '#include "game/op/opf_vu0.h"', '#include "game/battle/ms_vu0.h"', '#include "game/tk/tk_vu0.h"', '#include "game/atel/atel_vu0.h"',
-               '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
+               '#include "op_md_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
+               "#define T_MD_BEGIN(p)", "#define T_MD_END(p)",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
                '#define T_STORE3(n, p) __asm__ volatile("qmfc2.ni $2, $vf" #n "\\n\\tsd $2, 0(%0)\\n\\tpexew $2, $2\\n\\tsw $2, 8(%0)" : : "r"(p))',
                '#define T_GET(d, p, o) __asm__ volatile("lw %0, " #o "(%1)" : "=r"(d) : "r"(p))',
@@ -1423,7 +1483,7 @@ class Vu0Helpers(unittest.TestCase):
                "#define T_U(p, o) (*(u32 *)((p) + (o)))", "#define T_H(p, o) (*(s16 *)((p) + (o)))",
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",
                "#define T_GET(d, p, o) ((d) = T_U(p, o))",
-               "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)",
+               "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)", MD_SCRATCH,
                "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", OVL_ARC, KE_RIBBON, "#endif"]
         for n, (kinds, body) in enumerate(CASES.values()):
             params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d", "X": "int *o%d", "u": "u32 a%d", "n": "int a%d", "c": "int a%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))

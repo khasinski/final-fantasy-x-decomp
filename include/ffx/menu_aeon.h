@@ -41,7 +41,6 @@ extern int g_TkMenuNameEntryChrId;
 typedef struct Flag4 { u8 on; u8 b1; u8 b2; u8 pad3; } Flag4; /* g_TkMenuNameEntryChars: text cells, on = first byte of the character */
 extern Flag4 g_TkMenuNameEntryChars[];
 extern Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **help, s32 count, s32 width, s32 mode);
-/* DEBT(TYPE): the shop sign-extends the result of this call. The definition returns int. */
 int NkzGetItemSellPrice(int a, int b);
 
 extern Task g_TkMenuMainWindows[32];

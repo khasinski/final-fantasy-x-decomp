@@ -272,8 +272,6 @@ int opus_motion_set(int id, int seq, int flag)
             DebugPrintf(g_OpusMotionSetExMotionFmt, chr, seq);
             Ch_ResetMotion(chr);
             Ch_SetSysMotion(chr, 1, seq);
-            ret = Ch_GetSeqFrame(chr);
-            goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     } else {
         if (flag == 0) {
@@ -287,7 +285,11 @@ int opus_motion_set(int id, int seq, int flag)
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
-    DebugPrintf(g_OpusMotionSetNoHandleMsg);
+    if (chr != 0) {
+        ret = Ch_GetSeqFrame(chr);
+    } else {
+        DebugPrintf(g_OpusMotionSetNoHandleMsg);
+    }
 out:
     return ret;
 }
@@ -1378,29 +1380,27 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
     ScriptSub *sub = th->sub;
     s16 mode = pc[1];
     Oef2Hdr *res = th->pool.resources[sub->resourceIndex].effect;
-    u8 stack_pad[0x20];
+    u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 more bytes, no instruction touches them */
+    EncGrid *grid;
 
     switch (mode) {
     case 0: {
-        Oef2Hdr *a0;
-        EncGrid *p0 = op_malloc(th->pool.heap, sizeof(EncGrid));
-        EncGrid *p = p0;
-        int c12 = ENC_GRID_SIDE;
-        int a1;
-        __asm__ volatile("" : "+r"(p0)); /* DEBT(ORDER): keep the allocation and grid size live before publishing the pointer */
-        sub->work.grid = p0;
-        a0 = res;
-        a1 = 4;
-        p->width = c12;
-        p->height = c12;
-        p->depth = c12;
-        p->model = op_oef2_a_get(a0, a1, pc[2]);
+        EncGrid *created = op_malloc(th->pool.heap, sizeof(EncGrid));
+        EncGrid **slot = &sub->work.grid; /* typed pointer: a store through the union would order all later accesses behind it */
+
+        *slot = created;
+        grid = created;
+        grid->width = ENC_GRID_SIDE;
+        grid->height = ENC_GRID_SIDE;
+        grid->depth = ENC_GRID_SIDE;
+        grid->model = op_oef2_a_get(res, 4, pc[2]);
         pc += 3;
-        opus_encount0_init(p);
+        opus_encount0_init(grid);
         break;
     }
     case 1:
-        opus_encount0_draw(th, sub, sub->work.grid);
+        grid = sub->work.grid;
+        opus_encount0_draw(th, sub, grid);
         pc += 2;
         break;
     case 2: {
@@ -1435,14 +1435,13 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         }
         break;
     case 8: {
-        EncModels *p = op_malloc(th->pool.heap, opus_encount4_size_get(res, pc[2], pc[3]));
-        EncModelInitCommand *old_pc = (EncModelInitCommand *)pc;
-        OpusPool *p324;
-        __asm__(""); /* DEBT(ORDER): preserve the command start before advancing past the operands */
-        p324 = th->pool.slots.owner;
-        sub->work.models = p;
+        EncModels *models = op_malloc(th->pool.heap, opus_encount4_size_get(res, pc[2], pc[3]));
+        EncModelInitCommand *command = (EncModelInitCommand *)pc;
+        EncModels **slot = &sub->work.models;
+
+        *slot = models;
         pc += 5;
-        opus_encount4_init(p, res, p324, sub, old_pc);
+        opus_encount4_init(models, res, th->pool.slots.owner, sub, command);
         break;
     }
     case 9: {
@@ -1482,7 +1481,6 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         pc += 1;
         break;
     }
-    (void)stack_pad;
     return (u16 *)pc;
 }
 
@@ -1582,7 +1580,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             ctx->x40 = w40;
             ctx->matrix = mC0;
             __asm__("" : "+r"(w40), "+r"(p4)); /* DEBT(ORDER): load parameters before writing the matrix */
-            ctx->workBuffer = p4;
+            *(void **)&ctx->workBuffer = p4; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
         }
         op_unit_m_scale(m40, sc);
     }
@@ -1684,7 +1682,7 @@ void op_ota_encount1_draw(void *arg0, void *slot)
         __asm__("" :  : "r"(pool), "r"(pool), "r"(pool), "r"(projected), "r"(projected)); /* DEBT(ORDER): keep pool, request and transform pointers live across setup */
         mem->scratch.draw.flags = c44c;
         *(volatile u32 *)&request->specular = 0;
-        *(void *volatile *)&request->workBuffer = (void *)(uptr)c1f8;
+        *(u8 *volatile *)&request->workBuffer = (u8 *)(uptr)c1f8;
         __asm__("" : "+r"(mem) : "r"(w), "r"(w), "r"(w), "m"(request->workBuffer)); /* DEBT(ORDER): finish request stores before reusing the thread pointer */
         __asm__("" : "+r"(source) : "r"(mem)); /* DEBT(ORDER): prepare the script slot after the thread */
         opps_md_point4_init(request, mem, pool, source, command->lights);
@@ -1711,366 +1709,250 @@ void op_ota_encount1_draw(void *arg0, void *slot)
 }
 
 /* op_ota_encount1_surface_make (tier-1 VU0: one vsqrt sequence).
- * DEBT(REG): `...` variables pin temporaries to the registers of the original.
- * DEBT(ORDER): every empty `__asm__ volatile("" ...)` / `__asm__("" ...)` statement is a code-free scheduling
- * barrier or allocation hint; none of them emits an instruction. */
+ * The empty `__asm__` statements at the quad colour emit no instruction: they give the registers and the order of
+ * the original there. */
 extern float eff_sin_t[];
+
+#define ENC_VERTICES(omd) ((Vec4 *)((u8 *)(omd) + (omd)->va))
+#define ENC_NORMALS(omd) ((Vec4 *)((u8 *)(omd) + (omd)->na))
 
 void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th)
 {
     OmdH *out = &surface->model;
+    OmdPrimH *sub = out->prim;
+    void *scale, *local, *projection;
+    OmdGT4L *quads = surface->quads;
+    OmdGT4L *p;
     float mtx[16];
     s32 scr[4];
     float vec[4];
-    void *scale;
-    void *local;
-    void *projection;
-    OmdGT4L *pkt;
-    OmdPrimH *sub;
-    int i;
-    int j;
-    Vec4 *r;
-    register s32 vertexOffset __asm__("$13"); /* DEBT(REG): retain the vertex offset in t5 across the first pass. */
-    float f8, f9;
-    float acc;
-    Vec4 *q;
-    float c;
-    s32 n;
-    float x1;
-    u64 tex0;
-    register uptr t __asm__("$2"); /* DEBT(REG): reuse v0 for table indices, cosine pointer, and vertex base. */
-    register u32 a4 __asm__("$4"); /* DEBT(REG): reuse a0 for wrapped cosine index. */
-    register s32 idx __asm__("$6"); /* DEBT(REG): reuse a2 for wave angle mask and quad vertex index. */
+    Vec4 *q; /* a vertex */
+    Vec4 *r; /* a normal */
+    int n;     /* a table index, then the first point of a row of quads */
+    int i, j;
+    int index; /* a table index, then a point, then the opacity */
+    int angle, phase;
+    int prev; /* direction of the segment before */
+    float turn; /* the wave, then the direction of a segment */
+    float turnStep;
+    float size, sizeStep; /* the distance from the centre, or the height of the wave */
+    float height;
+    float radius;
+    float cx, cy;     /* centre of the texture */
+    float sx, sy;     /* texture units for one unit of length */
+    float x2, y2;
+    float y;
+    u32 bits;
 
-    register s32 pointCount __asm__("$11") = ENC_POINT_COUNT; /* DEBT(REG): reuse t3 for both point counts. */
-    register s32 primitiveType __asm__("$10") = OMD_GT4L; /* DEBT(REG): set the group type from t2. */
-
-    pkt = surface->quads;
-    sub = out->prim;
-    out->pc = ENC_QUAD_COUNT;
+    out->flag = 0x10;
+    out->pa = offsetof(OmdH, prim);
     out->va = offsetof(EncSurface, vertices);
     out->na = offsetof(EncSurface, normals);
-    out->vc = pointCount;
-    out->flag = 0x10;
-    out->nc = pointCount;
-    out->pa = offsetof(OmdH, prim);
+    out->pc = ENC_QUAD_COUNT;
+    out->vc = ENC_POINT_COUNT;
+    out->nc = ENC_POINT_COUNT;
     local = th->local;
     scale = th->scale;
     projection = th->projection;
-    sub->ptype = primitiveType;
+    sub->ptype = OMD_GT4L;
     sub->pc = out->pc;
-    /* DEBT(FAKE): the second definition in the quad loop keeps this copy in a1. */
-    tex0 = src->tex0;
-    *(u64 *)&sub->tex0 = tex0; /* DEBT(CAST): aligned TEX0 store before publishing the group count. */
-    {
-    Vec4 *pa;
-    r = (Vec4 *)((u8 *)out + out->na);
-    {
-        s32 tA = out->va;
-        pa = (Vec4 *)((u8 *)out + tA);
-        vertexOffset = tA;
-    }
+    *(u64 *)&sub->tex0 = src->tex0; /* DEBT(CAST): aligned TEX0 store */
+
+    q = ENC_VERTICES(out);
+    r = ENC_NORMALS(out);
     for (i = 0; i <= ENC_SECTORS; i++) {
-        /* DEBT(REG)/DEBT(ORDER): table pointers in the temporaries of the original, computed in its order
-         * (empty asm statements are scheduling barriers) */
-        register s32 a8 __asm__("$3") = i << 8; /* DEBT(REG): hold the angular step in v1. */
-        u32 po;
-        float *ps;
-        po = i << 10;
-        t = a8 + 0x400;
-        __asm__("" : "+r"(t) :  : "memory");
-        f9 = 0.0f;
-        a4 = t & 0xFFF;
-        f8 = A->params[0].xyz[0];
-        a4 <<= 2;
-        __asm__("");
-        ps = (float *)((u8 *)eff_sin_t + po);
-        t = (uptr)((u8 *)eff_sin_t + a4);
-        for (j = ENC_SEGMENTS; j >= 0; j--) {
-            r->x = *(float *)t;
-            r->y = *ps;
+        angle = i << 8;
+        phase = (angle + 0x400) & 0xFFF;
+        size = 0.0f;
+        sizeStep = A->params[0].xyz[0];
+        for (j = 0; j < ENC_RING_POINTS; j++) {
+            float x;
+
+            r->x = eff_sin_t[phase];
+            r->y = eff_sin_t[angle];
             r++;
-            {
-                float tc = *(float *)t;
-                float ts = *ps;
-                tc = tc * f9;
-                c = ts * f9;
-                pa->x = tc;
-                pa->y = c;
-            }
-            pa++;
-            f8 += A->params[0].xyz[1];
-            f9 += f8;
+            x = eff_sin_t[phase] * size;
+            y = eff_sin_t[angle] * size;
+            q->x = x;
+            q->y = y;
+            q++;
+            sizeStep += A->params[0].xyz[1];
+            size += sizeStep;
         }
     }
-    }
-    {
-        float g4;
-        register float g3 __asm__("$f3"); /* DEBT(REG): retain the evolving wave angle in f3. */
-        /* DEBT(REG): loop invariants and temporaries in the registers of the original */
-        float *sinb;
-        u8 *base;
-        /* DEBT(FAKE): the table address is materialised again here (not shared with the first loop) */
-        /* DEBT(ORDER): empty asm statements keep the statement order of the original */
-        MIPS_HI(t, eff_sin_t);
-        f9 = B->params[1].xyz[0];
-        f8 = B->params[1].xyz[1];
-        __asm__("");
-        MIPS_LO(sinb, t, eff_sin_t);
-        __asm__("" : "+r"(vertexOffset) : "r"(sinb)); /* DEBT(FAKE): keeps out + vertexOffset from being shared across the sections */
-        g3 = B->params[0].xyz[0];
-        i = 0;
-        g4 = B->params[0].xyz[1];
-        base = (u8 *)out + vertexOffset;
-        __asm__ volatile("" : "+r"(base));
-        for (; i < ENC_RING_POINTS; i++) {
-            float y;
-            float c2, one;
-            u32 bits;
-            idx = (s32)g3 & 0xFFF;
-            y = sinb[idx] * f9;
-            q = (Vec4 *)base + i;
-            if (idx < 0x800) {
-                n = idx / 2;
-            } else {
-                n = idx - 0x800;
-                n = n / 2;
-            }
+
+    size = B->params[1].xyz[0];
+    sizeStep = B->params[1].xyz[1];
+    turn = B->params[0].xyz[0];
+    turnStep = B->params[0].xyz[1];
+    for (i = 0; i < ENC_RING_POINTS; i++) {
+        index = (s32)turn;
+        index &= 0xFFF;
+        height = eff_sin_t[index] * size;
+        q = ENC_VERTICES(out) + i;
+        if (index < 0x800) {
+            n = index / 2;
             n += 0x200;
-            __asm__("" : "+r"(n), "+r"(vertexOffset)); /* DEBT(ORDER): finish the angle before reading the sine table. */
-            c = sinb[n];
-            c2 = c * c;
-            /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
-            OPU_UNUSED_SQRT(c2, bits);
-            one = 1.0f;
-            for (j = ENC_SECTORS; j >= 0; j--) {
-                q->z = y;
-                q->w = one;
-                q += ENC_RING_POINTS;
-            }
-            f8 += B->params[1].xyz[2];
-            g4 += B->params[0].xyz[2];
-            f9 += f8;
-            g3 += g4;
+        } else {
+            n = index - 0x800;
+            n = n / 2;
+            n += 0x200;
         }
+        y = eff_sin_t[n];
+        /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
+        OPU_UNUSED_SQRT(y * y, bits);
+        for (j = 0; j <= ENC_SECTORS; j++) {
+            q->z = height;
+            q->w = 1.0f;
+            q += ENC_RING_POINTS;
+        }
+        sizeStep += B->params[1].xyz[2];
+        size += sizeStep;
+        turnStep += B->params[0].xyz[2];
+        turn += turnStep;
     }
-    {
-        float deg;
-        s32 prev;
-        s32 cur;
-        register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
-        q = (Vec4 *)((u8 *)out + vertexOffset);
-        deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
-        prev = (s32)deg;
-        prev = (prev - 0x400) & 0xFFF;
-        for (i = 0; i < ENC_RING_POINTS; i++) {
-            s32 sum;
-            /* DEBT(FAKE): one extra (code-free) statement keeps this loop above the loop pass's size threshold, so
-             * the constant 0x18 stays inside the loop as in the original */
-            __asm__(""); /* DEBT(ORDER): keep the segment limit in the loop. */
-            if (i == 0) {
-                cur = prev;
-                off = 0;
+
+    q = ENC_VERTICES(out);
+    turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
+    prev = (s32)turn;
+    prev = (prev - 0x400) & 0xFFF;
+    for (i = 0; i < ENC_RING_POINTS; i++) {
+        if (i == 0) {
+            index = prev;
+        } else {
+            if (i == ENC_SEGMENTS) {
+                /* there is no next point: the direction of the last segment stays */
+                q = ENC_VERTICES(out) + i; /* DEBT(FAKE): not read afterwards; the original has it */
             } else {
-                if (i == ENC_SEGMENTS) {
-                    off = ENC_SEGMENTS * sizeof(Vec4);
-                } else {
-                    t = (uptr)((u8 *)out + out->va);
-                    off = i << 4;
-                    q = (Vec4 *)((u8 *)t + off);
-                    __asm__("" : "+r"(q)); /* DEBT(ORDER): hold the vertex address before loading the next point. */
-                    deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
-                }
-                cur = (s32)deg;
-                cur = (cur - 0x400) & 0xFFF;
+                q = ENC_VERTICES(out) + i;
+                turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
             }
-            if (cur >= 0x800) {
-                cur -= 0x1000;
-            }
-            if (prev >= 0x800) {
-                prev -= 0x1000;
-            }
-            sum = cur + prev;
-            r = (Vec4 *)((u8 *)out + out->na + off);
-            prev = (sum / 2) & 0xFFF;
-            x1 = eff_sin_t[prev];
-            c = eff_sin_t[(prev + 0x400) & 0xFFF];
-            for (j = ENC_SECTORS; j >= 0; j--) {
-                r->x *= x1;
-                r->y *= x1;
-                r->z = c;
-                r += ENC_RING_POINTS;
-            }
+            index = (s32)turn;
+            index = (index - 0x400) & 0xFFF;
+        }
+        if (index >= 0x800) {
+            index -= 0x1000;
+        }
+        if (prev >= 0x800) {
+            prev -= 0x1000;
+        }
+        prev = ((index + prev) / 2) & 0xFFF;
+        r = ENC_NORMALS(out) + i;
+        x2 = eff_sin_t[prev];
+        y = eff_sin_t[(prev + 0x400) & 0xFFF];
+        for (j = 0; j <= ENC_SECTORS; j++) {
+            r->x *= x2;
+            r->y *= x2;
+            r->z = y;
+            r += ENC_RING_POINTS;
         }
     }
-    acc = 0.0f;
-    {
-        f8 = A->params[0].xyz[0];
-        for (i = ENC_SEGMENTS; i >= 0; i--) {
-            f8 += A->params[0].xyz[1];
-            acc += f8;
-        }
+
+    radius = 0.0f;
+    sizeStep = A->params[0].xyz[0];
+    for (i = 0; i < ENC_RING_POINTS; i++) {
+        sizeStep += A->params[0].xyz[1];
+        radius += sizeStep;
     }
     op_mul_m(mtx, local, scale);
     op_mul_m(mtx, projection, mtx);
-    {
-        float k;
-        float nacc;
-        float cx, cy, x2, y1, y2;
-        float sy, sx;
-        MMI_SQ_ZERO(0, vec);
-        k = 0.0001220703125f;
-        op_rtp_w1(scr, mtx, vec);
-        nacc = -acc;
-        vec[0] = acc;
-        cx = (float)(scr[0] - 0x7000) * k;
-        cy = (float)(scr[1] - 0x7300) * k;
-        op_rtp_w1(scr, mtx, vec);
-        vec[0] = nacc;
-        x2 = (float)(scr[0] - 0x7000) * k;
-        op_rtp_w1(scr, mtx, vec);
-        x1 = (float)(scr[0] - 0x7000) * k;
-        MMI_SQ_ZERO(0, vec);
-        vec[1] = acc;
-        op_rtp_w1(scr, mtx, vec);
-        x2 = x2 - cx;
-        vec[1] = nacc;
-        y1 = (float)(scr[1] - 0x7300) * k;
-        op_rtp_w1(scr, mtx, vec);
-        y2 = (float)(scr[1] - 0x7300) * k;
-        if (x2 < 0.0f) {
-            x2 = 0.0f - x2;
-        }
-        x1 = x1 - cx;
-        if (x1 < 0.0f) {
-            x1 = 0.0f - x1;
-        }
-        y1 = y1 - cy;
-        if (y1 < 0.0f) {
-            y1 = 0.0f - y1;
-        }
-        y2 = y2 - cy;
-        if (y2 < 0.0f) {
-            y2 = 0.0f - y2;
-        }
-        {
-            float den = acc + acc;
-            x2 = (x2 + x1) / den;
-            y1 = (y1 + y2) / den;
-        }
-        sx = x2;
-        sy = y1;
-        {
-            float s = A->params[0].xyz[0];
-            float d = A->params[0].xyz[1];
-            OmdGT4L *p = pkt;
-            register int inext __asm__("$12"); /* DEBT(REG)/DEBT(ORDER): i + 1, computed where the original does */
-            for (i = 0; i < ENC_SECTORS; i = inext) {
-                s32 a8 = i << 8;
-                u32 po;
-                u32 ib;
-                u32 ic;
-                float *pc0;
-                float *ps0;
-                float *ps1;
-                float c0;
-                float s0;
-                float c1;
-                float s1;
-                /* DEBT(ORDER): empty asm statements keep the statement order of the original */
-                po = i << 10;
-                t = a8 + 0x400;
-                n = i * ENC_RING_POINTS;
-                __asm__ volatile("" : "+r"(t) : "r"(n));
-                a4 = t & 0xFFF;
-                ib = a8 + 0x100;
-                ic = a4 + 0x100;
-                ib &= 0xFFF;
-                ic &= 0xFFF;
-                ib <<= 2;
-                a4 <<= 2;
-                ic <<= 2;
-                pc0 = (float *)((u8 *)eff_sin_t + a4);
-                ps0 = (float *)((u8 *)eff_sin_t + po);
-                t = (uptr)((u8 *)eff_sin_t + ic);
-                ps1 = (float *)((u8 *)eff_sin_t + ib);
-                c0 = *pc0;
-                inext = i + 1;
-                s0 = *ps0;
-                f8 = s;
-                c1 = *(float *)t;
-                j = 0;
-                s1 = *ps1;
-                f9 = 0.0f;
-                for (; j < ENC_SEGMENTS; j++) {
-                    s32 fade;
-                    s32 nextCorner;
-                    s32 nextPoint;
-                    s32 nextRow;
-                    u64 col;
-                    u64 al;
-                    float ax, ay, bx, by, dy;
-                    float cx2;
-                    float cy2;
-                    float dx;
-                    float x;
-                    float y;
-                    idx = n + j;
-                    nextCorner = idx + ENC_RING_POINTS + 1;
-                    nextPoint = idx + 1;
-                    nextRow = idx + ENC_RING_POINTS;
-                    p->vertex[0] = idx;
-                    p->normal[0] = idx;
-                    p->normal[1] = nextPoint;
-                    p->normal[2] = nextRow;
-                    p->normal[3] = nextCorner;
-                    p->vertex[1] = nextPoint;
-                    p->vertex[2] = nextRow;
-                    p->vertex[3] = nextCorner;
-                    fade = (j << 7) / ENC_SEGMENTS;
-                    idx = 0x80 - fade;
-                    /* DEBT(FAKE): tex0 is named as an output of this empty statement (no instruction writes
-                     * it, and it is not read afterwards); see the header copy at the top */
-                    al = (u64)(idx & 0xFF) << 24;
-                    __asm__ volatile("" : "=r"(tex0)); /* DEBT(ORDER) */
-                    col = 0x808080;
-                    __asm__ volatile("" : "+r"(col), "+f"(f9)); /* DEBT(ORDER): prevent loop.c from hoisting 0x808080 */
-                    col |= al;
-                    /* DEBT(FAKE): orig emits andi+dsll (64-bit u64); plain C p->color[0..3] narrows col and interleaves mul.s */
-                    MIPS_FILL_4W(p, col);
-                    x = c0 * f9;
-                    y = s0 * f9;
-                    f8 += d;
-                    ax = x * sx;
-                    ay = y * sy;
-                    x = c1 * f9;
-                    y = s1 * f9;
-                    f9 += f8;
-                    bx = x * sx;
-                    by = y * sy;
-                    x = c0 * f9;
-                    y = s0 * f9;
-                    cx2 = x * sx;
-                    cy2 = y * sy;
-                    x = c1 * f9;
-                    y = s1 * f9;
-                    dx = x * sx;
-                    dy = y * sy;
-                    p->uv[0].u = (s32)((ax + cx) * 4096.0f);
-                    p->uv[0].v = (s32)((ay + cy) * 4096.0f);
-                    p->uv[2].u = (s32)((bx + cx) * 4096.0f);
-                    p->uv[2].v = (s32)((by + cy) * 4096.0f);
-                    p->uv[1].u = (s32)((cx2 + cx) * 4096.0f);
-                    p->uv[1].v = (s32)((cy2 + cy) * 4096.0f);
-                    p->uv[3].u = (s32)((dx + cx) * 4096.0f);
-                    p->uv[3].v = (s32)((dy + cy) * 4096.0f);
-                    p++;
-                }
-            }
-            ((OmdPrimH *)p)->ptype = -1;
+    MMI_SQ_ZERO(0, vec);
+    op_rtp_w1(scr, mtx, vec);
+    cx = (float)(scr[0] - 0x7000) / 8192.0f;
+    cy = (float)(scr[1] - 0x7300) / 8192.0f;
+    vec[0] = radius;
+    op_rtp_w1(scr, mtx, vec);
+    sx = (float)(scr[0] - 0x7000) / 8192.0f;
+    vec[0] = -radius;
+    op_rtp_w1(scr, mtx, vec);
+    x2 = (float)(scr[0] - 0x7000) / 8192.0f;
+    MMI_SQ_ZERO(0, vec);
+    vec[1] = radius;
+    op_rtp_w1(scr, mtx, vec);
+    sy = (float)(scr[1] - 0x7300) / 8192.0f;
+    vec[1] = -radius;
+    op_rtp_w1(scr, mtx, vec);
+    y2 = (float)(scr[1] - 0x7300) / 8192.0f;
+    sx -= cx;
+    if (sx < 0.0f) {
+        sx = 0.0f - sx;
+    }
+    x2 -= cx;
+    if (x2 < 0.0f) {
+        x2 = 0.0f - x2;
+    }
+    sy -= cy;
+    if (sy < 0.0f) {
+        sy = 0.0f - sy;
+    }
+    y2 -= cy;
+    if (y2 < 0.0f) {
+        y2 = 0.0f - y2;
+    }
+    sx = (sx + x2) / (radius + radius);
+    sy = (sy + y2) / (radius + radius);
+
+    p = quads;
+    for (i = 0; i < ENC_SECTORS; i++) {
+        angle = i << 8;
+        phase = (angle + 0x400) & 0xFFF;
+        n = i * ENC_RING_POINTS;
+        sizeStep = A->params[0].xyz[0];
+        size = 0.0f;
+        for (j = 0; j < ENC_SEGMENTS; j++) {
+            u64 color;
+            register u64 alpha __asm__("$6"); /* DEBT(REG): the opacity stays in the register of index */
+            float x00, y00, x01, y01, x10, y10, x11, y11;
+            float x;
+
+            index = n + j;
+            p->normal[0] = index;
+            p->vertex[0] = index;
+            p->normal[1] = index + 1;
+            p->normal[2] = index + ENC_RING_POINTS;
+            p->normal[3] = index + ENC_RING_POINTS + 1;
+            p->vertex[1] = index + 1;
+            p->vertex[2] = index + ENC_RING_POINTS;
+            p->vertex[3] = index + ENC_RING_POINTS + 1;
+            index = 0x80 - (j << 7) / ENC_SEGMENTS;
+            __asm__ volatile("" : "=r"(alpha) : "0"(index)); /* DEBT(REG): alpha = index, without a register preference */
+            alpha = (alpha & 0xFF) << 24;
+            __asm__ volatile("" : : "r"(n)); /* DEBT(REG): one more use of n, which gives it $10 before j */
+            color = 0x808080;
+            __asm__ volatile("" : "+r"(color)); /* DEBT(ORDER): load the constant here, for every quad */
+            color |= alpha;
+            MIPS_FILL_4W(p, color);
+            x = eff_sin_t[phase] * size;
+            y = eff_sin_t[angle] * size;
+            x00 = x * sx;
+            y00 = y * sy;
+            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
+            x10 = x * sx;
+            y10 = y * sy;
+            sizeStep += A->params[0].xyz[1];
+            size += sizeStep;
+            x = eff_sin_t[phase] * size;
+            y = eff_sin_t[angle] * size;
+            x01 = x * sx;
+            y01 = y * sy;
+            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
+            x11 = x * sx;
+            y11 = y * sy;
+            p->uv[0].u = (s32)((x00 + cx) * 4096.0f);
+            p->uv[0].v = (s32)((y00 + cy) * 4096.0f);
+            p->uv[2].u = (s32)((x10 + cx) * 4096.0f);
+            p->uv[2].v = (s32)((y10 + cy) * 4096.0f);
+            p->uv[1].u = (s32)((x01 + cx) * 4096.0f);
+            p->uv[1].v = (s32)((y01 + cy) * 4096.0f);
+            p->uv[3].u = (s32)((x11 + cx) * 4096.0f);
+            p->uv[3].v = (s32)((y11 + cy) * 4096.0f);
+            p++;
         }
     }
-    return (u8 *)out + out->na + out->nc * sizeof(Vec4);
+    ((OmdPrimH *)p)->ptype = -1;
+    return ENC_NORMALS(out) + out->nc;
 }
 
 
@@ -2863,115 +2745,65 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
 void op_xyzw_scale(Vec4 *dst, const Vec4 *src, float scale);
 void opus_chara_root_m_get(void *dst, Chr *chr);
 
-/* DEBT(FAKE): plain (non-volatile) access to one of the stack-slot pointers, so the load can sit in a delay slot */
-#define OPP_MIMIC_NV(x) (*(void **)&(x))
+/* a macro body with its own scope; the plain statement would let the store sink into the delay slot of the next call */
+#define OPU_COPY_QUAD(dst, src) do { *(u_long128 *)(dst) = *(const u_long128 *)(src); } while (0)
 
 void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
 {
-    s16 buf[16];
-    float pad[4];
-    u8 root[0x40];
-    /* DEBT(FAKE): these eight pointers live in stack slots in the original and are reloaded at every
-       use; volatile reproduces the slots, their order and the reloads */
-    u8 *volatile pool; /* DEBT(FAKE): stack slots the original keeps */
-    ScriptSub *volatile sub; /* DEBT(FAKE): stack slots the original keeps */
-    u8 *volatile m80; /* DEBT(FAKE): stack slots the original keeps */
-    Chr *volatile chr; /* DEBT(FAKE): stack slots the original keeps */
-    Chr *volatile chr2; /* DEBT(FAKE): stack slots the original keeps */
-    u8 *volatile rootp; /* DEBT(FAKE): stack slots the original keeps */
-    u8 *volatile mdc; /* DEBT(FAKE): stack slots the original keeps */
-    MimicPart *volatile p0; /* DEBT(FAKE): stack slots the original keeps */
-    u8 *t280;
-    register u8 *mC0 __asm__("$23"); /* DEBT(REG): retain the output matrix in s7 across both passes */
-    register OpMdDrawReq *req __asm__("$22"); /* DEBT(REG): retain the request in s6 across matrix calls */
+    s16 lights[16];
+    float pad[4]; /* DEBT(PADDING): 16 unused bytes between the light list and the root matrix */
+    Vec4 root[4];
+    OpusPool *pool;
+    ScriptSub *sub;
+    Vec4 *m80;
+    Vec4 *mC0;
+    OpMdDrawReq *req;
     OpuMimicWork *w;
-    ScriptSub *partSub;
+    Chr *chr;
+    Chr *chr2;
+    Vec4 *rootMatrix;
+    MdcHdr *mdc;
+    MdcModelEntry *entry;
     MimicPart *p;
-    register int k __asm__("$17"); /* DEBT(REG): keep the model loop index in s1 */
-    u8 *m40;
-    MdcModelEntry *slot;
+    ScriptSub *partSub;
     int i;
+    int k;
+    u32 color;
     int nb;
-    u8 *v50;
-    u8 *t2C0;
-    int spd;
-    register void *a0v __asm__("$4"); /* DEBT(REG): reuse a0 for motion speed and output matrix staging */
-    register uptr r2 __asm__("$2"); /* DEBT(REG): reuse v0 for source character and base level */
-    register u8 *r3p __asm__("$3"); /* DEBT(REG): reuse v1 for destination character, root matrix, colour, and model base */
-    register u8 *r7p __asm__("$7"); /* DEBT(REG): reuse a3 for colour destination and MDC header */
+    register MdcHdr *header __asm__("$7"); /* DEBT(REG): keeps the address of the entries behind the loop over the lights */
 
-    {
-        u8 *a;
-        u8 *b;
-        ScriptSub *s0;
-        a = (u8 *)&thread->pool;
-        b = (u8 *)thread->m80;
-        mC0 = (u8 *)thread->mC0;
-        req = &thread->scratch.draw;
-        s0 = thread->sub;
-        OPP_MIMIC_NV(m80) = b; /* DEBT(ORDER): plain store, lets the scheduler emit &thread->pool first */
-        sub = s0;
-        pool = a;
-        {
-            u8 **bytes = &s0->work.bytes;
-            w = (OpuMimicWork *)*bytes; /* DEBT(CAST): preserve the work load after the pool pointer spill. */
-        }
-    }
-    {
-        r2 = (uptr)w->srcEntry;
-        r3p = (u8 *)w->dstEntry;
-        r2 = (uptr)((OpCharacterStatus *)r2)->chr;
-        chr = (Chr *)r2;
-        a0v = (void *)r2;
-        r3p = (u8 *)((volatile OpCharacterStatus *)r3p)->chr;
-        __asm__(""); /* DEBT(ORDER): load the destination character before saving its pointer */
-        chr2 = (Chr *)r3p;
-        spd = Ch_GetMotionSpeed(a0v);
-    }
-    if (spd != 0) {
+    sub = thread->sub;
+    pool = &thread->pool;
+    m80 = (Vec4 *)thread->m80;
+    mC0 = (Vec4 *)thread->mC0;
+    req = &thread->scratch.draw;
+    w = sub->work.mimic;
+    __asm__("" : "+r"(w) : "r"(sub), "r"(pool), "r"(m80)); /* DEBT(ORDER): save the three pointers first; makes a0 a reload register */
+    chr = w->srcEntry->chr;
+    chr2 = w->dstEntry->chr;
+    if (Ch_GetMotionSpeed(chr) != 0) {
         w->paused = 0;
     } else {
         w->paused = 1;
     }
     p = w->parts;
-    p0 = p;
-    i = 0;
-    if (w->numParts != 0) {
-        m40 = (u8 *)thread->m40;
-        v50 = (u8 *)thread->m40[1];
-        do {
-            partSub = p->sub;
-            if (w->paused != 0) {
-                partSub->params[0].xyz[1] = p->pos[3];
-            } else {
-                p->pos[3] = partSub->params[0].xyz[1];
-            }
-            {
-                OpCharacterStatus *h = w->srcEntry;
-                u8 *a0v;
-                void *a1v;
-                int a2v;
-                a0v = m80;
-                a2v = p->boneIdx;
-                __asm__("" :  : "r"(a2v)); /* DEBT(ORDER): prepare output and bone index before the character argument */
-                a1v = h->chr;
-                opus_get_bone_matrix(a0v, a1v, a2v);
-            }
-            *(volatile u_long128 *)thread->m40[3] = *(u_long128 *)thread->m80[3];
-            op_unit_m(m80);
-            *(u_long128 *)thread->m80[3] = *(u_long128 *)thread->m40[3];
-            __asm__("" :  : "r"(i)); /* DEBT(ORDER): restore translation before computing rotation */
-            op_xyz_scale((float *)m40, p->pos, p->pos[3]);
-            MMI_SQ_ZERO(0x50, thread);
-            i++;
-            {
-                register float c256 __asm__("$f12") = 0.00390625f; /* DEBT(REG): keep 1/256 in $f12; otherwise loop.c hoists it to $f20 and grows frame to 336B */
-                op_unit_m_scale(thread, partSub->params[0].w * c256);
-            }
-            op_rt_m(mC0, thread, m40, v50);
-            op_mul_m(p->mat, m80, mC0);
-            p++;
-        } while (i < w->numParts);
+    for (i = 0; i < w->numParts; i++, p++) {
+        partSub = p->sub;
+        if (w->paused != 0) {
+            partSub->params[0].xyz[1] = p->pos[3];
+        } else {
+            p->pos[3] = partSub->params[0].xyz[1];
+        }
+        opus_get_bone_matrix(m80, w->srcEntry->chr, p->boneIdx);
+        OPU_COPY_QUAD(thread->m40[3], thread->m80[3]);
+        op_unit_m((float *)m80);
+        *(u_long128 *)thread->m80[3] = *(const u_long128 *)thread->m40[3];
+        __asm__("" : : "r"(i)); /* DEBT(ORDER): restore the translation before the scale is set up */
+        op_xyz_scale(thread->m40[0], p->pos, p->pos[3]);
+        MMI_SQ_ZERO(0x50, thread);
+        op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
+        op_rt_m(mC0, thread, thread->m40[0], thread->m40[1]);
+        op_mul_m(p->mat, m80, mC0);
     }
     if (Ch_GetHide(w->srcEntry->chr) != 0) {
         return;
@@ -2986,110 +2818,52 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     Ch_DrawCalcShade(chr, &thread->result.vectors[0].x, &thread->result.vectors[0].y, &thread->result.vectors[0].z);
     thread->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, -1);
     op_xyzw_scale(&thread->result.vectors[0], &thread->result.vectors[0], 128.0f);
+    __asm__("" : : "r"(sub)); /* DEBT(ORDER): load the slot before the colour block */
     {
-        u32 v;
-        r7p = (u8 *)sub;
+        u32 rgba;
+
         OPU_COLOR_LOAD_RESULT(thread);
-        v = 0x437F0000;
-        OPU_COLOR_PACK_IN_PLACE(v);
-        ((ScriptSub *)r7p)->data.draw.color.word = v;
+        OPU_COLOR_PACK(rgba);
+        sub->data.draw.color.word = rgba;
     }
-    {
-        u8 *md = w->mdcBuf;
-        __asm__(""); /* DEBT(ORDER): read the MDC address before preparing the root matrix */
-        r3p = root;
-        __asm__(""); /* DEBT(ORDER): finish the root address before saving it */
-        rootp = r3p;
-        k = 15;
-        mdc = md;
+    __asm__(""); /* DEBT(ORDER): store the colour before reading the model data */
+    mdc = w->mdcBuf;
+    rootMatrix = root;
+    for (k = 0; k < 16; k++) {
+        lights[k] = 0;
     }
-    {
-        s16 *b = &buf[15];
-        for (; k >= 0; k--) {
-            *b-- = 0;
-        }
+    header = mdc;
+    entry = header->entries;
+    nb = Ch_GetNbModel(chr2);
+    for (k = 0; k < nb; k++, entry++) {
+        OmdH *model = mdcModel(entry);
+
+        model->va = Ch_ModelGetVtexPtr(chr2, k) - (sptr)model;
+        model->na = Ch_ModelGetNromPtr(chr2, k) - (sptr)model;
     }
-    {
-        r7p = mdc;
-        k = 0;
-        slot = ((MdcHdr *)r7p)->entries;
-        nb = Ch_GetNbModel(chr2);
-    }
-    for (; k < nb;) {
-        OmdH *e = mdcModel(slot);
-        slot++;
-        {
-            s32 d = Ch_ModelGetVtexPtr(chr2, k) - (sptr)e;
-            int kk;
-            __asm__(""); /* DEBT(ORDER): keep subu v0,v0,s0 ahead of move a1,s1 (scheduler otherwise hides v0 latency) */
-            kk = k;
-            e->va = d;
-            k++;
-            __asm__(""); /* DEBT(ORDER): store e->va before requesting normals */
-            e->na = Ch_ModelGetNromPtr(chr2, kk) - (sptr)e;
-        }
-    }
-    {
-        register void *c __asm__("$5") = OPP_MIMIC_NV(chr); /* DEBT(REG): load the root matrix character into a1 */
-        i = 0;
-        opus_chara_root_m_get(rootp, c);
-    }
-    p = OPP_MIMIC_NV(p0);
-    if (w->numParts != 0) {
-        t280 = (u8 *)thread->localMatrix;
-        t2C0 = (u8 *)thread->m2C0;
-        do {
-            partSub = p->sub;
-            opps_mdc_init_notc(req, thread, (OpusPool *)pool, partSub, -1);
-            i++;
-            opps_mdc_point4_init(req, thread, (OpusPool *)pool, partSub, buf);
-            {
-                register MdcModelEntry *sl __asm__("$18"); /* DEBT(REG): keep the entry in s2 across matrix calls */
-                u8 *q;
-                u8 *rp;
-                r2 = 0x80;
-                req->flags = 0x21C;
-                __asm__(""); /* DEBT(ORDER): set flags before computing the part matrix address */
-                q = p->mat;
-                a0v = mC0;
-                {
-                    ScriptSub *s = sub;
-                    __asm__(""); /* DEBT(ORDER): read the script slot before the root matrix */
-                    rp = rootp;
-                    __asm__(""); /* DEBT(ORDER): load the root matrix before reading colour */
-                    r3p = (u8 *)(uptr)s->data.draw.color.word;
-                    req->baseLevel = r2;
-                    req->lightLevel = 0;
-                    req->specular = 0;
-                    req->matrix = mC0;
-                    __asm__(""); /* DEBT(ORDER): set the matrix before loading the model index */
-                    {
-                        u32 n = p->modelIdx;
-                        u8 *m = m80;
-                        p++;
-                        req->color.packed = (u32)(uptr)r3p;
-                        __asm__(""); /* DEBT(ORDER): write the colour before scaling the entry index */
-                        n *= sizeof(MdcModelEntry);
-                        __asm__(""); /* DEBT(ORDER): scale the index before storing the local matrix */
-                        *(u8 **)&req->localMatrix = m;
-                        n += sizeof(MdcHdr);
-                        {
-                            r3p = mdc;
-                            sl = (MdcModelEntry *)(r3p + n);
-                            __asm__("" : "+r"(sl)); /* DEBT(ORDER): keep sl in $s2 and prevent n coalescing into sl across matrix calls */
-                        }
-                    }
-                    op_mul_m(a0v, rp, q);
-                    op_mul_m(mC0, t280, mC0);
-                    op_mul_m(mC0, t2C0, mC0);
-                    op_md_chara_path3(mdcModel(sl), req);
-                }
-            }
-        } while (i < w->numParts);
+    opus_chara_root_m_get(rootMatrix, chr);
+    p = w->parts;
+    for (i = 0; i < w->numParts; i++, p++) {
+        partSub = p->sub;
+        opps_mdc_init_notc(req, thread, pool, partSub, -1);
+        opps_mdc_point4_init(req, thread, pool, partSub, lights);
+        req->flags = 0x21C;
+        color = sub->data.draw.color.word;
+        req->baseLevel = 0x80;
+        req->lightLevel = 0;
+        req->specular = 0;
+        req->matrix = mC0;
+        entry = &mdc->entries[p->modelIdx];
+        req->color.packed = color;
+        req->localMatrix = m80;
+        op_mul_m(mC0, rootMatrix, p->mat);
+        op_mul_m(mC0, thread->localMatrix, mC0);
+        op_mul_m(mC0, thread->m2C0, mC0);
+        op_md_chara_path3(mdcModel(entry), req);
     }
 }
 
-#undef OPP_MIMIC_NV
+#undef OPU_COPY_QUAD
 
 OpCharacterStatus *opus_mimic_check(Chr *key)
 {

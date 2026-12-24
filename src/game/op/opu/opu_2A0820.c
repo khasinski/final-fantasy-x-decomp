@@ -525,11 +525,13 @@ u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
         a = ((u8 *)pc)[2];
         b = ((u8 *)pc)[3];
         if (a != 0) {
-            f = *OPUS_FLOAT_AT(sub, a); /* DEBT(FAKE): temp f only on this path (keeps it in $f20) */
+            f = *OPUS_FLOAT_AT(sub, a);
             sub->data.draw.playback.anim.scale = f;
         }
         if (b != 0) {
-            sub->data.draw.playback.anim.rotation = *OPUS_FLOAT_AT(sub, b);
+            float rotation = *OPUS_FLOAT_AT(sub, b);
+
+            sub->data.draw.playback.anim.rotation = rotation;
         }
         pc += 3;
         break;
@@ -753,10 +755,12 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                 entry->animation = 0;
                 entry->pc = (u8 *)pc + v;
                 OPU_CLEAR_ANIM_TAIL(entry);
-                {
-                    register u32 d __asm__("$3") = ((uptr)orig_sub - (uptr)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
-                    entry->subIndex = d;
-                }
+                /* slot number of the source unit: a ScriptSub has 0x100 bytes on the EE, and retail shifts */
+                v = (uptr)th->pool.slots.subs;
+                v = (uptr)orig_sub - v;
+                EE_ONLY(v >>= 8;)
+                HOST_ONLY(v /= sizeof(ScriptSub);)
+                entry->subIndex = v;
                 /* the unions keep these copies behind the store of subIndex */
                 q = ((OppAnimVelocity *)&orig_sub->velocity[1])->quad;
                 entry->velocity.quad = q;

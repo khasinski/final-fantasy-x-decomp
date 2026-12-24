@@ -40,7 +40,7 @@ void blitzoff_bubble_init(void)
     g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     memset(&g_shape_draw_work, 0, 0x30);
     g_shape_draw_work.draw.flags = 0x80;
-    g_shape_draw_work.draw.color.word = 0x80808080;
+    g_shape_draw_work.draw.color = 0x80808080;
     anim_particle_pool_init(&g_bubble_pool, &g_bubble_particles, 100);
     anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.100000001f, 0.0f);
 }
@@ -83,7 +83,7 @@ int blitzoff_effect_init(void *a0)
     g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     memset(&g_shape_draw_work, 0, 0x30);
     g_shape_draw_work.draw.flags = 0x80;
-    g_shape_draw_work.draw.color.word = 0x80808080;
+    g_shape_draw_work.draw.color = 0x80808080;
     anim_particle_pool_init(&g_bubble_pool, &g_bubble_particles, 100);
     anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.100000001f, 0.0f);
     return 1;

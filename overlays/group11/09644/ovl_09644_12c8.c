@@ -15,9 +15,9 @@ typedef struct {
     u8 padC90[0x40];
     u_long128 vCD0;
     u8 padCE0[0x1E0];
-    s32 wEC0;
-    s32 wEC4;
-    float fEC8;
+    float fEC0;                 /* floats as in 09474 */
+    float fEC4;
+    float fEC8;                 /* yaw of the target */
     u8 padECC[0x10];
     s32 wEDC;
 } Work8A90;
@@ -71,13 +71,10 @@ void yojimbo_summon_short_init_state(void)
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
 
-    {
-        float fy = v1.f[1];
-        w->wEDC = 0;
-        *(volatile float *)&w->fEC8 = fy;
-        *(volatile s32 *)&w->wEC0 = 0;
-        *(volatile s32 *)&w->wEC4 = 0;
-        g_caster_motion_seq_done = 1;
-        g_gate_motion_seq_done = 1;
-    }
+    w->fEC8 = v1.f[1];
+    w->fEC0 = 0.0f;
+    w->fEC4 = 0.0f;
+    w->wEDC = 0;
+    g_caster_motion_seq_done = 1;
+    g_gate_motion_seq_done = 1;
 }

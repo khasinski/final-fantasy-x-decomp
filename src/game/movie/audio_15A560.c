@@ -59,14 +59,14 @@ void audioInit(MovieStrWork *s)
     s->w506CC = 0;
     s->w506D0 = 0;
     s->w506D4 = -1;
-    s->b5076A = 0;
-    s->b5076B = 0;
-    s->b50768 = 0;
-    s->b50769 = 0;
+    s->b5076A[0] = 0;
+    s->b5076A[1] = 0;
+    s->b50768[0] = 0;
+    s->b50768[1] = 0;
     s->b50766 = 0;
     s->w50720 = 0;
-    s->w50724 = -1;
-    s->w50728 = -1;
+    s->w50724[0] = -1;
+    s->w50724[1] = -1;
     s->w5072C = -1;
     SqsSetStraightStreamAreaSize(s->w50758 * 2);
     SndSetStraightStreamVolumeDirect(0);
@@ -122,51 +122,26 @@ void AudioStartOnce(MovieStrWork *s)
     }
 }
 
-typedef struct {
-    u8 b[0x2300];
-} AudioSubBlk;
-
-typedef struct {
-    u8 pad0[0x3CDC0];
-    u8 buf3CDC0[2][0x7800];
-    AudioSubBlk buf4BDC0[2];
-    u8 pad503C0[0x50714 - 0x503C0];
-    s32 w50714;
-    u8 pad50718[8];
-    s32 w50720;
-    s32 w50724[2];
-    u8 pad5072C[0x50758 - 0x5072C];
-    s32 w50758;
-    u8 pad5075C[10];
-    s8 b50766;
-    s8 b50767;
-    s8 b50768[2];
-    s8 b5076A[2];
-    u8 pad5076C[4];
-    u8 b50770;
-} __attribute__((aligned(8))) AudioDmaCtx;
-
 int SqsStraightStreamingDataEnableStatus(void);
 
-void audioDma(s16 *buf, void *sub, MovieStrWork *s0)
+void audioDma(s16 *buf, void *sub, MovieStrWork *s)
 {
-    AudioDmaCtx *s = (AudioDmaCtx *)s0;
     int idx;
     void *sub_ptr;
 
     if (s->b50766 != 0) {
         return;
     }
-    alreadyStarted_inc(s0);
+    alreadyStarted_inc(s);
     if (SqsStraightStreamingDataEnableStatus() == 0) {
         if (s->b5076A[0] != 0 && s->b5076A[1] != 0) {
             s->b50770++;
         }
         idx = (s->w50724[0] > s->w50724[1]);
         s->b5076A[idx] = 1;
-        memcpy((u8 *)s + idx * 0x7800 + 0x3CDC0, buf, s->w50758);
+        memcpy(s->buf3CDC0[idx], buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
-            s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
+            s->buf4BDC0[idx] = *(MovieAc3Block *)sub;
             s->b50768[idx] = 1;
         }
         s->w50724[idx] = s->w50720;
@@ -183,10 +158,10 @@ void audioDma(s16 *buf, void *sub, MovieStrWork *s0)
         if (s->w50714 != 0 && sub != 0) {
             sub_ptr = &s->buf4BDC0[idx];
         }
-        SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s0);
-        memcpy((void *)((idx * 0x7800 + (uptr)s) + 0x3CDC0), buf, s->w50758);
+        SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s);
+        memcpy(s->buf3CDC0[idx], buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
-            s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
+            s->buf4BDC0[idx] = *(MovieAc3Block *)sub;
             s->b50768[idx] = 1;
         }
         s->w50724[idx] = s->w50720;
@@ -194,21 +169,15 @@ void audioDma(s16 *buf, void *sub, MovieStrWork *s0)
         if (s->w50714 != 0) {
             sub_ptr = sub;
         }
-        SndDataSendStraightStream_sub(buf, sub_ptr, 0, s->w50720, s0);
+        SndDataSendStraightStream_sub(buf, sub_ptr, 0, s->w50720, s);
     }
     SndDataSendSync(1);
 }
 
-typedef struct {
-    u8 pad0[0x505B0];
-    s32 w505B0[2][2]; /* two decoder state words per channel, taken from the block header */
-} AudioDecCtx; /* DEBT(NAME): guess */
-
 void MovieViewer_AdpcmDecode(const u8 *src, s16 *out, s32 *state);
 
-void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s0)
+void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s)
 {
-    AudioDecCtx *s = (AudioDecCtx *)s0;
     s32 *hdr = (s32 *)a;
     s16 *out = (s16 *)b;
     int i;
@@ -226,7 +195,7 @@ void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s0)
         a += 0x90;
         b += 0x200;
     }
-    audioDma(out, c, s0);
+    audioDma(out, c, s);
 }
 
 extern s32 g_AdpcmFilterTable[][2];
@@ -300,12 +269,7 @@ void AudioMixHalves(s16 *buf, void *sub, MovieStrWork *s)
     audioDma(buf, sub, s);
 }
 
-
-/* Sign-extends the 7-bit value of a delta byte.
-   DEBT(ORDER): the do/while (0) is needed. Its loop notes keep the index increment behind the shifts in the
-   scheduler; written as a plain statement the two change places. */
-#define DELTA7(d, v) do { (d) = ((v) << 25) >> 25; } while (0) /* DEBT(NAME): guess */
-
+/* Bit 7 of a byte: it holds a 7-bit difference; otherwise two bytes hold a 15-bit one. The shift and the division extend the sign. */
 void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, MovieStrWork *s)
 {
     int prev;
@@ -321,22 +285,16 @@ void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, MovieStrWork *s)
     while (i < len) {
         v = src[i];
         if (v & 0x80) {
-            DELTA7(d, v);
+            d = (s8)(v << 1) / 2;
             i += 1;
         } else {
-            DELTA7(d, v);
+            d = (s8)(v << 1) / 2;
             d = src[i + 1] | (d << 8);
             i += 2;
         }
         cur = d + prev;
         buf[j++] = cur;
         prev = cur;
-    }
-    if (0) {
-        /* DEBT(PADDING): the original keeps 16 unused bytes of outgoing-argument space and still ends in a
-           tail call. A call with a ninth argument that is compiled and then dropped as unreachable leaves
-           exactly that (a local would cost the tail call). Which call it was is not known. */
-        printf(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AudioMixHalves(buf, sub, s);
 }
@@ -358,20 +316,16 @@ void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, MovieStrWork *s)
     while (i < n) {
         v = buf[i];
         if (v & 0x80) {
-            DELTA7(d, v);
+            d = (s8)(v << 1) / 2;
             i += 1;
         } else {
-            DELTA7(d, v);
+            d = (s8)(v << 1) / 2;
             d = buf[i + 1] | (d << 8);
             i += 2;
         }
         cur = d + prev;
         out[j++] = cur;
         prev = cur;
-    }
-    if (0) {
-        /* DEBT(PADDING): 16 unused bytes of outgoing-argument space, as in AudioDeltaDecode. */
-        printf(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AudioMixHalves(out, sub, s);
 }
@@ -380,41 +334,42 @@ typedef struct {
     u8 b[0x700];
 } Ac3NullBlk;
 
+/* DEBT(FAKE): plain s16 samples. The union only makes the store in null_ac3_data_ten alias everything, so that the length is read again after it. */
+typedef union PcmSample {
+    s16 value;
+    u8 byte[2];
+} PcmSample;
+
 extern Ac3NullBlk g_Ac3NullBlock;
 void movie_wait(void);
 
-void null_ac3_data_ten(int frames, MovieStrWork *s0)
+void null_ac3_data_ten(int frames, MovieStrWork *s)
 {
-    AudioDmaCtx *s = (AudioDmaCtx *)s0;
-    s16 *pcm = (s16 *)((u8 *)s + 0x2DDC0);
+    PcmSample *pcm = (PcmSample *)s->buf2DDC0;
     Ac3NullBlk *ac3;
     int i;
 
-    i = 0;
-    if (s->w50758 / 2 > 0) {
-        do {
-            ((volatile s16 *)pcm)[i] = -(i & 1); /* DEBT(FAKE): plain PCM buffer; keeps the stores in the loop */
-            i++;
-        } while (i < ((volatile AudioDmaCtx *)s)->w50758 / 2); /* DEBT(FAKE): forces the per-iteration reload */
+    for (i = 0; i < s->w50758 / 2; i++) {
+        pcm[i].value = -(i & 1);
     }
-    ac3 = (Ac3NullBlk *)((u8 *)s + 0x4BDC0);
+    ac3 = (Ac3NullBlk *)s->buf4BDC0;
     for (i = 0; i < 5; i++) {
-        __builtin_memcpy(&ac3[i], &g_Ac3NullBlock, 0x700);
+        ac3[i] = g_Ac3NullBlock;
     }
     s->w50720 = 0;
-    ((MovieStrWork *)s)->w5072C = -1;
+    s->w5072C = -1;
     frames /= 4;
     frames = ((frames + 5) / 6) * 6;
     i = 0;
     while (i < frames) {
         if (SqsStraightStreamingDataEnableStatus() != 0) {
-            SndDataSendStraightStream_sub(pcm, ac3, 0, s->w50720, s0);
+            SndDataSendStraightStream_sub(pcm, ac3, 0, s->w50720, s);
             i++;
             SndDataSendSync(1);
             s->w50720++;
         }
-        alreadyStarted_inc(s0);
-        AudioStartOnce(s0);
+        alreadyStarted_inc(s);
+        AudioStartOnce(s);
         movie_wait();
     }
 }

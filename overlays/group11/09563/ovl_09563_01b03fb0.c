@@ -8,7 +8,7 @@ extern void scene_camera_set_ref_table_eased_until(CameraPoint *, float *, int, 
 extern void scene_camera_set_depth_table_eased_until(float *, float *, int, int);
 extern void scene_camera_set_roll_lerp_until(float, float, int);
 
-void scene_camera_apply_keyframe(CameraKeyframe *key)
+int scene_camera_apply_keyframe(CameraKeyframe *key)
 {
     if (key->ease == 0) {
         scene_camera_set_eye_table_until(key->eyePoints, key->eyeCount, key->endFrame);
@@ -20,4 +20,5 @@ void scene_camera_apply_keyframe(CameraKeyframe *key)
         scene_camera_set_depth_table_eased_until(key->depth, key->ease, 2, key->endFrame);
     }
     scene_camera_set_roll_lerp_until(key->roll[0], key->roll[1], key->endFrame);
+    NO_RESULT;
 }

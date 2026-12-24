@@ -743,6 +743,22 @@ class Handwritten(unittest.TestCase):
             getattr(self.lib, name)(c)
             self.equal(m, c, exact=True, what=name)
 
+    def test_expand_fields(self):
+        for groups in (1, 3):
+            rng = random.Random(groups)
+            size = groups * 0x400
+            first, second = (bytes(rng.randrange(256) for _ in range(size)) for _ in range(2))
+            for name in ("SaExpandFieldsOneSource", "SaExpandFieldsTwoSources"):
+                two = name == "SaExpandFieldsTwoSources"
+                cpu = self.cpu()
+                m = cpu.region(0x10000, b"\xA5" * (2 * size + 0x10))
+                c = self.buf(m)
+                cpu.region(0x20000, first)
+                cpu.region(0x30000, second)
+                cpu.call(name, 0x10000, 0x20000, groups, *[0x30000] * two)
+                getattr(self.lib, name)(c, self.buf(first), ctypes.c_uint64(groups), *[self.buf(second)] * two)
+                self.equal(m, c, exact=True, what="%s %d groups" % (name, groups))
+
     def test_rgb24(self):
         for count in (4, 16, 31, 64):
             rng = random.Random(count)

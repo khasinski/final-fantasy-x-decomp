@@ -53,7 +53,7 @@ extern int g_camera_keyframe_index;
 extern void event_particle_group_reset(EventParticleGroup *);
 extern void event_particle_group_bind_chr(EventParticleGroup *, int);
 extern void event_particle_group_update(EventParticleGroup *);
-extern void scene_camera_apply_keyframe(CameraKeyframe *);
+extern int scene_camera_apply_keyframe(CameraKeyframe *);
 extern void scene_camera_seq_start(CameraKeyframe *);
 
 #endif

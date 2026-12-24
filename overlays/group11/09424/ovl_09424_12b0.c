@@ -1,26 +1,11 @@
 #include "common.h"
 
+#include "blur_track.h"
 #include "ovl_vec.h"
+#include "particle_shake.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x4];
-    s32 w04;
-    s32 w08;
-    u8 pad0C[0x4];
-    s32 w10;
-    s32 w14;
-} Obj8250;
-
-typedef struct {
-    u8 pad00[0x1C];
-    s32 w1C;
-    float f20;
-    u8 pad24[0x4];
-    s32 w28;
-} Obj8270;
-
-extern Obj8250 g_screen_blur;
-extern Obj8270 g_screen_shake;
+extern BlurTrack g_screen_blur;
+extern ParticleShake g_screen_shake;
 
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
@@ -37,25 +22,13 @@ void desperado_muzzle_attach_cb(u8 *a0)
 
 void desperado_blur_shake_reset(void)
 {
-    Obj8250 *o1 = &g_screen_blur;
-    s32 c16 = 16;
-    Obj8270 *o2;
-    register s32 c10 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    s32 c80;
-    float f0;
-
-    o2 = &g_screen_shake;
-    f0 = 0.1f;
-    c10 = 10;
-    o1->w10 = c16;
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    c80 = 80;
-    o2->w28 = c10;
-    *(volatile s32 *)&o1->w04 = c80;
-    *(volatile float *)&o2->f20 = f0;
-    *(volatile s32 *)&o1->w08 = 0;
-    *(volatile s32 *)&o1->w14 = c16;
-    o2->w1C = 0;
+    g_screen_blur.start = 80;
+    g_screen_blur.end = 0;
+    g_screen_blur.duration = 16;
+    g_screen_blur.remaining = 16;
+    g_screen_shake.increment = 0.1f;
+    g_screen_shake.phase = 0;
+    g_screen_shake.remaining = 10;
 }
 
 void *desperado_get_actor_handle(void)

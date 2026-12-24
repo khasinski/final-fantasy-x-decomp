@@ -10,7 +10,6 @@ extern s32 g_limit_window_state;
 extern s32 g_framebuffer_captured;
 extern s32 g_limit_window_visible;
 
-extern void Sg_SetFocus(s32, s32);
 extern void TOBtlInitWakkaLimitWindow(void);
 extern void TOBtlOpenWakkaLimitWindow(void);
 extern void TOBtlCloseWakkaLimitWindow(void);
