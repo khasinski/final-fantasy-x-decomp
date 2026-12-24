@@ -552,8 +552,8 @@ void op_et_prayeff_send_read_through(int key) {
     op_et_eff_send_signal(key, 0x1000);
 }
 
-/* DEBT(CAST): the void call signature prevents sibling calls in this wrapper. */
-typedef void (*EncounterUnitCall)(struct Oef2Hdr *, int, int, int);
+/* The original calls opu_et_unit here as a void function: with its real result type the calls become jumps. */
+#define OPU_ET_UNIT_VOID EE_PROTO(void (*)(struct Oef2Hdr *, int, int, int), opu_et_unit)
 
 void op_et_encount_effect_on(int a, int b)
 {
@@ -561,13 +561,13 @@ void op_et_encount_effect_on(int a, int b)
 
     if (g_OpDebugMode == 0) {
         if (g_OpEtEncountOef2Hdr != 0) {
-            ((EncounterUnitCall)opu_et_unit)(g_OpEtEncountOef2Hdr, 0, a + 8, b);
+            OPU_ET_UNIT_VOID(g_OpEtEncountOef2Hdr, 0, a + 8, b);
         }
     } else if (hw->h40 & OP_TEST_ENCOUNTER) {
-        ((EncounterUnitCall)opu_et_unit)(hw->encounter.header, 0, hw->encounterIndex, b);
+        OPU_ET_UNIT_VOID(hw->encounter.header, 0, hw->encounterIndex, b);
     } else {
         if (g_OpEtEncountOef2Hdr != 0) {
-            ((EncounterUnitCall)opu_et_unit)(g_OpEtEncountOef2Hdr, 0, a + 8, b);
+            OPU_ET_UNIT_VOID(g_OpEtEncountOef2Hdr, 0, a + 8, b);
         }
     }
 }
@@ -578,8 +578,7 @@ u16 *opu_unit_max(ScriptThread *th, u16 *pc) {
     ScriptSub *p = th->pool.slots.subs + th->pool.slots.count;
 
     for (; n > 0; n--, p++) {
-        u_long128 *tasks = &p->tasks.packed;
-        *tasks = 0;
+        opusClearTasks(p);
     }
     pc += 2;
     th->pool.slots.count = max;
@@ -616,8 +615,8 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     case 0x1000:
         opu_code_name_print(th, pc);
         v = MsEffectGetLastMagicNum();
-        if (g_OpDebugMode != 0 && (s16)th->h3B8 != 0) {
-            v = (s16)th->h3B8;
+        if (g_OpDebugMode != 0 && (s16)th->pool.debugMagicNum != 0) {
+            v = (s16)th->pool.debugMagicNum;
         }
         if (v != (s16)pc[1]) {
             pc += 3;
@@ -628,8 +627,8 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     case 0x2000:
         opu_code_name_print(th, pc);
         v = MsEffectGetLastMagicNum();
-        if (g_OpDebugMode != 0 && (s16)th->h3B8 != 0) {
-            v = (s16)th->h3B8;
+        if (g_OpDebugMode != 0 && (s16)th->pool.debugMagicNum != 0) {
+            v = (s16)th->pool.debugMagicNum;
         }
         if (v == (s16)pc[1]) {
             pc += 3;
@@ -1505,7 +1504,7 @@ u16 *opu_dbg(ScriptThread *th, u16 *pc)
         pc += 3;
         break;
     case 4:
-        th->h3B8 = pc[2];
+        th->pool.debugMagicNum = pc[2];
         pc += 3;
         break;
     }

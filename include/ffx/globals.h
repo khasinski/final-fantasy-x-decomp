@@ -122,7 +122,7 @@ extern s8 g_BtlAnimaChainOff;
 extern s8 g_BtlRandomTargetCount;
 extern s8 g_BtlChrMotionOutStarted;
 extern u8 g_BtlNoSummonReturn;
-extern u8 g_BtlCounterOn;
+extern s8 g_BtlCounterOn;
 extern s8 g_BtlMessageOff;
 extern u16 g_MsBtlReadCueWeaponModels[];
 extern BtlPlyWin *btl_ply_win;
@@ -203,7 +203,7 @@ extern struct _reent *_impure_ptr;
 extern int g_SceFsSema; /* kernel semaphore id stored from CreateSema and passed to WaitSema/SignalSema */
 extern s32 g_TkBuildDateStringA;
 extern s32 g_TkBuildDateStringB;
-extern s8 g_FFXPcFlag;
+extern const s8 g_FFXPcFlag; /* never written by the program */
 extern s32 g_ChrAllocateErr;
 extern s32 g_ChrHandleCursor;
 extern s8 g_ChrMemMoveTrigger;

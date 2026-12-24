@@ -22,6 +22,12 @@ extern void effect_list_remove(P8List *, P8PObj *);
 extern void effect_list_iter_next(P8List *);
 extern P8PObj *effect_list_iter_get(P8List *);
 
+/* The links of a list seen as a node: prev is the head, val the cursor. */
+static inline void effect_list_iter_begin(P8Node *ends)
+{
+    ends->val = ends->prev;
+}
+
 s32 particle_mgr_update_gated(P8PppMgr *manager, u8 *packet) {
     float mat[4][4];
     float id_mat[4][4];
@@ -31,8 +37,7 @@ s32 particle_mgr_update_gated(P8PppMgr *manager, u8 *packet) {
     P8List *list;
 
     list = &manager->list;
-    /* DEBT(ORDER): Keep the cursor reset before the simulation flag store. */
-    *(P8Node **)&list->links.iter.cur = *(P8Node **)&manager->list.links.iter.head;
+    effect_list_iter_begin(&list->links.node);
     g_pppUpdatePaused = 1;
     count = 0;
     if (Sg_GetCurExecFrames() != 0) {

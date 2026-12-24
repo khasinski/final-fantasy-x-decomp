@@ -17,6 +17,7 @@ typedef struct BattleEffectScript {
 typedef union BattleEffectEntry {
     int (*withResult)(void);
     void (*withoutResult)(void);
+    void (*withEffectId)(int effectId); /* +0x20, called by MsEffectForceFree */
 } BattleEffectEntry;
 
 /* Names describe the call sites in Sg_Main. Either phase can advance a scene. */
