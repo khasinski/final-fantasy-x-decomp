@@ -45,15 +45,15 @@ float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
 void MsEffectEndMotion(int h, int v);
-int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
+int MsEffectSetMotion(int h, int v);
 int MsGetEff2Chr(int id);
 int op_oef2_se_on(void *h, int a, int b);
-int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
+int op_et_cue_busy_check(int id);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
 void Ch_ModelSetHide(void *h, int a, int b);
 
-void vec3_from_yaw_len(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, int angle, float len)
 {
     float m[16];
     float z;
@@ -106,7 +106,7 @@ void penance_actor_set_motion(P48Ent *e, int state)
     if (e->chr != 255) {
         e->cnt = 0;
         e->state = state;
-        e->dur = func_001CE050_i(e->chr, state);
+        e->dur = MsEffectSetMotion(e->chr, state);
     }
 }
 
@@ -175,7 +175,7 @@ int immolation_update(void)
     float v[4];
 
     if (g_cue_done == 0) {
-        if (func_0029B830_i(g_effect_id) != 0) {
+        if (op_et_cue_busy_check(g_effect_id) != 0) {
             return 0;
         }
         g_cue_done++;
@@ -185,13 +185,10 @@ int immolation_update(void)
         MsEffectReady(g_effect_id, 0);
     }
     if (g_motion_ready == 0) {
-        if (MsEffectMotionLevel(g_effect_id) > 0) {
-            g_motion_ready += 1;
-        } else {
-            /* DEBT(ORDER): keep this early return separate from the common exit. */
-            __asm__("");
+        if (MsEffectMotionLevel(g_effect_id) <= 0) {
             return 0;
         }
+        g_motion_ready++;
     }
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
@@ -199,7 +196,9 @@ int immolation_update(void)
         g_pppUpdatePaused = 0;
     }
     if (g_pppUpdatePaused != 0) {
-        return g_pppUpdatePaused;
+        /* The original has no value here and leaves the flag in the result register. */
+        EE_ONLY(return;)
+        HOST_ONLY(return g_pppUpdatePaused;)
     }
     if (g_effect_frame == 0) {
         op_oef2_se_on(g_sound_cue_0, 64, 256);
@@ -220,9 +219,7 @@ int immolation_update(void)
                 particle_slot_start_transform(&g_caster_part, 0, 0.0f, 0.0f, 0.0f, 0.0f,
                     (float)(-e->a16 - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
                 Ch_ElemGetPos(g_penance_actors[0].hnd, 38, 0, &g_caster_part.runtime.pose.position);
-                /* DEBT(REG): stage the angle in a1 for the vector helper. */
-                { register int ang __asm__("$5") = g_penance_actors[0].a16;
-                vec3_from_yaw_len(v, 10.0f, ang); }
+                vec3_from_yaw_len(v, g_penance_actors[0].a16, 10.0f);
                 g_caster_part.effect.position[0] += v[0];
                 g_caster_part.effect.position[1] -= 20.0f;
                 g_caster_part.effect.position[2] += v[2];
