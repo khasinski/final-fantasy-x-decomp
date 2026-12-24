@@ -631,6 +631,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
 
         if (yesNo != 0) {
             if (yesNo->selectionStep < 0) {
+                /* EE_PROTO: the original probably had no prototype here: the code keeps $v0 free for an int result. */
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *state = 3;
             } else if (yesNo->selectionStep != 0) {

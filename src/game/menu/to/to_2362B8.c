@@ -454,6 +454,7 @@ void MenuSubCmd_DrawRow(Task *window)
         clut = (enabled == 0);
         TODrawScissorXYWH(clipX, 0, clipW, 0x19F);
         TOMkpBaseMesFont(label, x, y, clut);
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == window->selection) {
             if (window->selectionStep <= 0) {

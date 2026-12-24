@@ -160,6 +160,7 @@ loop:
         st = 2;
         break;
     case 2:
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(window);
         if (window->selectionStep > 0) {
             st = MenuKaizou_SelectWeapon(window);

@@ -294,6 +294,7 @@ void MenuWShop_StockWindowCtrl(Task *t)
 {
     g_MenuWShopStockOwner = -1;
     if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != 2) {
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(s32 (*)(Task *), TkMenuCtrlSelFileWindow)(t);
         if (t->selection >= 0) {
             ShopStock *l = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);

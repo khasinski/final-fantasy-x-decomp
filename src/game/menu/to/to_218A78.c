@@ -104,7 +104,8 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
             } else {
                 TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x16, 5);
             }
-            EE_PROTO(int (*)(int, int, int), TOBtlDrawInfoWinStatus)(chr, rowX, rowY + 2);
+            TOBtlDrawInfoWinStatus(chr, rowX, rowY + 2);
+            rowY += 0x10; /* as after each part; without it the call becomes a jump */
         }
     }
 }
