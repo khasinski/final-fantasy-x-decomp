@@ -816,13 +816,12 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
                     frame = (u8)(animation->frameCount - 1);
                     entry = &animation->frames[frame];
                     if (entry->flags & 0x80) {
+                    reset:
                         work->control.state.frame = 0;
-                    zero:
                         frame = 0;
                     } else {
                         if (work->control.state.flags & 0x80) {
-                            work->control.state.frame = 0;
-                            goto zero; /* DEBT(GOTO): the two tests share only the second assignment */
+                            goto reset; /* DEBT(GOTO): both restarts share this block */
                         }
                         work->pc = 0;
                         continue;
