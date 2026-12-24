@@ -27,12 +27,12 @@ extern s32 g_OpMdPrimSizeTable[];
     } else { \
         vp = (pointsArg); \
     } \
-    np = (req)->geometry.tables.normals; \
+    np = (req)->geometry.normals; \
     if (np == 0) { \
         np = (u8 *)(model) + (model)->na; \
     } \
-    (req)->geometry.tables.points = vp; \
-    (req)->geometry.tables.normals = np; \
+    (req)->geometry.points = vp; \
+    (req)->geometry.normals = np; \
 }
 
 s32 op_md_size_get(void *model)
@@ -333,14 +333,14 @@ void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
     op_light_flip_directions(a1);
     *(u32 *)(a1 + 0x0C) = one;
     *(u32 *)(a1 + 0x1C) = one;
-    __asm__("");
+    __asm__(""); /* DEBT(ORDER): without it the third w is stored first */
     *(u32 *)(a1 + 0x2C) = one;
     Sg_LightGetColor(0, a0);
     Sg_LightGetColor(1, a0 + 0x10);
     Sg_LightGetColor(2, a0 + 0x20);
     MMI_SQ_ZERO(0x30, a0);
     EE_PROTO(int (*)(int, void *), Sg_LightGetColor)(3, col);
-    __asm__("" : : "r"(0x70003F00));
+    __asm__("" : : "r"(0x70003F00)); /* DEBT(FAKE): the original loads the scratchpad base here and never uses it */
     OP_LIGHT_COLOR_RGBA(res, col);
     *a2 = res;
 }
@@ -400,11 +400,11 @@ OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr)
 
     __builtin_memcpy(copy, req, MODEL_REQUEST_PREFIX);
     vu0m_zero(&scratch->triangles, 16);
-    if (copy->geometry.tables.points == 0) {
-        copy->geometry.tables.points = (void *)((u8 *)omd + omd->va);
+    if (copy->geometry.points == 0) {
+        copy->geometry.points = (void *)((u8 *)omd + omd->va);
     }
-    if (copy->geometry.tables.normals == 0) {
-        copy->geometry.tables.normals = (u8 *)omd + omd->na;
+    if (copy->geometry.normals == 0) {
+        copy->geometry.normals = (u8 *)omd + omd->na;
     }
     work = copy->workBuffer;
     scratch->vertices = work;
@@ -544,7 +544,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     block.request.lightPositions = (Vec4 *)g_OpMdEtcLightPositions;
     block.request.localMatrix = local;
     block.request.packet = (u8 *)0x6C00000;
-    block.request.geometry.packed = 0;
+    __builtin_memset(&block.request.geometry, 0, sizeof(ModelGeometry));
     block.request.x40 = 0;
     op_md_chara_path3(model, &block.request);
 }
@@ -563,7 +563,7 @@ void op_md_draw_map_test(OmdH *model, void *matrix, void *packet)
     req.specular = 0;
     req.secondMatrix = 0;
     req.packet = 0;
-    req.geometry.packed = 0;
+    __builtin_memset(&req.geometry, 0, sizeof(ModelGeometry));
     req.x40 = 0;
     op_md_path3(model, &req);
 }
@@ -829,7 +829,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
-    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.tables.points);
+    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.points);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
@@ -856,7 +856,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                 op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                 {
-                    u8 *nsrc = reqBuf->geometry.tables.normals;
+                    u8 *nsrc = reqBuf->geometry.normals;
 
                     count = omd->nc;
                     if (count > 0) {
@@ -1108,7 +1108,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 
 u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
-    volatile u32 savedPacket; /* volatile: the packet word is stored but never read back */
+    volatile u32 savedPacket; /* DEBT(FAKE): volatile only keeps the store, the packet word is never read back */
     u8 *reqPtr = (u8 *)reqArg;
     register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *spr;
@@ -1141,7 +1141,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
-    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.tables.points);
+    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.points);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
@@ -1363,7 +1363,7 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
                     op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                     OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                     {
-                        u8 *nsrc = reqBuf->geometry.tables.normals;
+                        u8 *nsrc = reqBuf->geometry.normals;
                         count = omd->nc;
                         if (count > 0) {
                             nbOut = MODEL_RENDER(spr)->normals;
@@ -1654,7 +1654,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
     req = reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
-        void *table = reqBuf->geometry.tables.points;
+        void *table = reqBuf->geometry.points;
         void *points;
         void *normals;
 
@@ -1664,12 +1664,12 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
         } else {
             points = table;
         }
-        normals = reqBuf->geometry.tables.normals;
+        normals = reqBuf->geometry.normals;
         if (normals == 0) {
             normals = (u8 *)omd + omd->na;
         }
-        reqBuf->geometry.tables.points = points;
-        reqBuf->geometry.tables.normals = normals;
+        reqBuf->geometry.points = points;
+        reqBuf->geometry.normals = normals;
     }
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
@@ -1800,32 +1800,19 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     spIdx = g_OpScratchStackIdx;
     {
         u8 **stack = g_OpScratchStack.cursor;
-        u8 *nextSpr;
         spr = stack[spIdx];
         spIdx++;
         g_OpScratchStackIdx = spIdx;
         spr2 = spr;
-        nextSpr = spr + 0x1800;
         reqBuf = &MODEL_RENDER(spr)->state.request;
-        __asm__("" : "+r"(reqBuf) : "r"(spr2), "r"(nextSpr)); /* DEBT(ORDER): move $s4, addiu $v1 before addiu $s6 */
-        stack[spIdx] = nextSpr;
+        stack[spIdx] = spr + 0x1800;
     }
 
-    {
-        u8 *reqPtr = (u8 *)reqArg;
-        OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-        {
-            u8 *src4 = reqPtr + 0x40;
-            OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
-        }
-    }
+    opMdCopyRequest(reqBuf, (u8 *)reqArg);
     MMI_SQ_ZERO(0x1E0, spr2);
 
     {
-        u8 *vs = (void *)reqBuf->geometry.tables.points;
+        u8 *vs = (void *)reqBuf->geometry.points;
         vertSrc = vs;
         if (vs == 0) {
             index = omd->va;
@@ -1833,13 +1820,17 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         }
     }
     {
-        u8 *normSrc = reqBuf->geometry.tables.normals;
-        if (normSrc == 0) {
+        void *table = reqBuf->geometry.normals;
+        u8 *normSrc;
+
+        if (table == 0) {
             normSrc = (u8 *)omd + omd->na;
+        } else {
+            normSrc = table;
         }
-        reqBuf->geometry.tables.normals = normSrc;
+        reqBuf->geometry.normals = normSrc;
     }
-    reqBuf->geometry.tables.points = (T6_LtPt *)vertSrc;
+    reqBuf->geometry.points = (T6_LtPt *)vertSrc;
 
     tmp15 = reqBuf->color.packed;
     OP_MD_UNPACK_COLOR(tmp15);
@@ -2118,7 +2109,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
     req = reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
-        void *points = reqBuf->geometry.tables.points;
+        void *points = reqBuf->geometry.points;
 
         reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
         OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, points);
@@ -2142,7 +2133,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
 
                 op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
-                source = reqBuf->geometry.tables.normals;
+                source = reqBuf->geometry.normals;
                 for (count = omd->nc; count > 0; count--) {
                     OP_MD_LIGHT_NORMAL_S16(source, normal);
                     normal += 0x10;
@@ -2313,7 +2304,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
     req = reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
-        void *points = reqBuf->geometry.tables.points;
+        void *points = reqBuf->geometry.points;
         reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
         OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, points);
     }
@@ -2470,7 +2461,7 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     __asm__("" : "+r"(reqBuf)); /* DEBT(ORDER): the geometry is read through reqBuf, not through spr */
-    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.tables.points);
+    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.points);
 
     {
         register u32 col __asm__("$7") = reqBuf->color.packed; /* DEBT(REG): feed the VU0 color unpack from the original register. */
@@ -2738,13 +2729,15 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
     u16 vertexCount;
     int spIdx;
     int value; /* the size of a row of vertices, then the depth of the scratch stack */
+    s32 work; /* the flags of the request, then the number of vertices */
 
     HOST_ONLY(reqBuf = reqArg; frameMask = frameMaskArg; zValue = zValueArg; omd = omdArg;)
     __asm__("" : "=r"(reqBuf), "=r"(frameMask), "=r"(zValue), "=r"(omd)
             : "0"(reqArg), "1"(frameMaskArg), "2"(zValueArg), "3"(omdArg)); /* DEBT(ORDER): copy the arguments in this order */
     __asm__(""); /* DEBT(ORDER): keep prologue saves before body */
 
-    reqBuf->flags |= 8;
+    work = reqBuf->flags | 8;
+    reqBuf->flags = work;
     spIdx = g_OpScratchStackIdx;
     {
         u8 **spTab = g_OpScratchStack.cursor;
@@ -2777,9 +2770,8 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
         float z = (float)zValue;
         s32 limit = vertexCount << 16;
         Vec4 *vertex = (Vec4 *)MODEL_RENDER(spr)->vertices;
-        register s32 last __asm__("$2"); /* DEBT(REG): hold the loop limit in v0. */
 
-        for (count = 0; count < (last = limit >> 16); count++, vertex++) {
+        for (count = 0; count < (work = limit >> 16); count++, vertex++) {
             vertex->z = z;
             __asm__("" : "+r"(limit), "+r"(vertex)); /* DEBT(ORDER): shift limit in every pass, after the store */
         }
@@ -2945,8 +2937,15 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     u16 flags;
     u16 shapeFlags;
     s16 *verts;
-    register u8 *attrs __asm__("$7"); /* DEBT(REG): pass the attribute stream to VU blocks in a3 */
-    u32 drawn;
+    union {
+        u8 *attrs;
+        u32 count;
+    } stream; /* DEBT(TYPE): one register for the attributes of the VU0 blocks, then the number of primitives drawn */
+    union {
+        u32 count;
+        ShapeRestore *restore;
+    } drawn; /* DEBT(TYPE): one register for the count from the VU0 blocks, then the packet that restores the GS state */
+    u32 total; /* tells whether the packet changes the GS state, then the number of shapes drawn so far */
     u32 primFog;
     s32 qwc;
     s32 otIdx;
@@ -2971,7 +2970,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
         ModelClipData *clipTab;
         attrOfs = shape->attrOffset;
         prevCnt = st->submittedShapes;
-        attrs = (u8 *)shape + attrOfs;
+        stream.attrs = (u8 *)shape + attrOfs;
         clipTab = &g_OpClipBounds;
         nextCnt = prevCnt + cnt0;
         hdr = (ShapeChainHeader *)pkt;
@@ -2983,9 +2982,11 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     pkt += offsetof(ShapeChainHeader, body.draw) + sizeof(ShapeGifTag);
     shapeFlags = shape->flags;
     {
-        u32 hasEnv = flags & 0x18;
-        u8 *pktExt = pkt + 2 * sizeof(GsAdPacket);
-        if (hasEnv) {
+        u8 *pktExt;
+
+        total = flags & 0x18;
+        pktExt = pkt + 2 * sizeof(GsAdPacket);
+        if (total) {
             pkt = pktExt;
         }
     }
@@ -2993,36 +2994,36 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     if (!(shapeFlags & 8)) {
         if (!(flags & 0xC00)) {
             if (draw->secondMatrix == 0) {
-                OP_SHAPE_TRANSFORM_SPRITE(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_SPRITE(shape, draw, verts, stream.attrs, pkt, drawn.count);
             } else {
-                OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, verts, stream.attrs, pkt, drawn.count);
             }
         } else {
-            OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, verts, attrs, pkt, drawn);
+            OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, verts, stream.attrs, pkt, drawn.count);
         }
     } else {
         if (!(flags & 0xC00)) {
             if (draw->secondMatrix == 0) {
-                OP_SHAPE_TRANSFORM_QUAD(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_QUAD(shape, draw, verts, stream.attrs, pkt, drawn.count);
             } else {
-                OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, verts, attrs, pkt, drawn);
+                OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, verts, stream.attrs, pkt, drawn.count);
             }
         } else {
-            OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, verts, attrs, pkt, drawn);
+            OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, verts, stream.attrs, pkt, drawn.count);
         }
     }
     __asm__("" : "+r"(flags), "+r"(shapeFlags)); /* DEBT(ORDER): recompute flag tests after VU0 loop */
 
     {
-        register u32 cnt __asm__("$7") = drawn; /* DEBT(REG): reuse a3 for the emitted primitive count */
-        register s32 total __asm__("$4") = g_OpDrawStats.drawnShapes + cnt; /* DEBT(REG): update the cumulative count in a0 before testing draw flags */
+        stream.count = drawn.count;
+        total = g_OpDrawStats.drawnShapes + stream.count;
         g_OpDrawStats.drawnShapes = total;
         primFog = (flags & 0x800) ? 0x20 : 0;
-        if (cnt != 0) {
+        if (stream.count != 0) {
             if (flags & 0x18) {
                 GsEnvPacket *env = &g_GsEnvInitPacket;
-                ShapeRestore *restore = (ShapeRestore *)pkt;
 
+                drawn.restore = (ShapeRestore *)pkt;
                 hdr->setup.control = 0x3000000000000001ULL;
                 hdr->setup.registers = 0xEE8ULL;
                 hdr->clamp[0] = 5ULL;
@@ -3040,44 +3041,44 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
                 }
 
                 if (shapeFlags & 8) {
-                    u64 lo = (u64)(u16)cnt | 0xE000000000000000ULL;
+                    u64 lo = (u64)(u16)stream.count | 0xE000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x54) << 47) | 0x0000400000000000ULL;
                     hdr->body.override.draw.registers = 0x00412412412412E6ULL;
                     hdr->body.override.draw.control = lo | hi;
                 } else {
-                    u64 lo = (u64)(u16)cnt | 0x7000000000000000ULL;
+                    u64 lo = (u64)(u16)stream.count | 0x7000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x56) << 47) | 0x0000400000000000ULL;
                     hdr->body.override.draw.registers = 0x042412E6ULL;
                     hdr->body.override.draw.control = lo | hi;
                 }
 
-                restore->setup.control = 0x2000000000008001ULL;
-                restore->test = gsEnvQuad(&env->test);
-                restore->setup.registers = 0xEEULL;
-                restore->zbuf = gsEnvQuad(&env->zbuf);
+                drawn.restore->setup.control = 0x2000000000008001ULL;
+                drawn.restore->test = gsEnvQuad(&env->test);
+                drawn.restore->setup.registers = 0xEEULL;
+                drawn.restore->zbuf = gsEnvQuad(&env->zbuf);
                 pkt += sizeof(ShapeRestore);
             } else {
                 hdr->setup.control = 0x1000000000000001ULL;
                 hdr->setup.registers = 8ULL;
                 hdr->clamp[0] = 5ULL;
                 if (shapeFlags & 8) {
-                    u64 lo = (((u64)cnt | 0x8000ULL) & 0xFFFFULL) | 0xE000000000000000ULL;
+                    u64 lo = (((u64)stream.count | 0x8000ULL) & 0xFFFFULL) | 0xE000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x54) << 47) | 0x0000400000000000ULL;
                     hdr->body.draw.control = lo | hi;
                     hdr->body.draw.registers = 0x00412412412412E6ULL;
                 } else {
-                    u64 lo = (((u64)cnt | 0x8000ULL) & 0xFFFFULL) | 0x7000000000000000ULL;
+                    u64 lo = (((u64)stream.count | 0x8000ULL) & 0xFFFFULL) | 0x7000000000000000ULL;
                     u64 hi = ((u64)(primFog | 0x56) << 47) | 0x0000400000000000ULL;
                     hdr->body.draw.control = lo | hi;
                     hdr->body.draw.registers = 0x042412E6ULL;
                 }
             }
-            __asm__("" :  : "r"(cnt), "r"(primFog));
+            __asm__("" :  : "r"(stream.count), "r"(primFog));
 
             qwc = (s32)(pkt - (u8 *)hdr) / 16;
             if (flags & 4) {
                 hdr->dma = qwc + 0x6FFFFFFF;
-                EE_PROTO(int (*)(void), op_gif_dma_wait)();
+                op_gif_dma_wait();
                 sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(hdr));
                 op_gif_dma_wait();
                 op_spr_free(0x1800);

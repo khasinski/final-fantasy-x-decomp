@@ -75,10 +75,10 @@ void geosgano_collapse_debris_task(EgoTaskCall *call)
             break;
         }
         ego_part_free(&g_tidus_fall_part);
-        ego_part_release(&g_tidus_fall_part);
+        ego_part_stop(&g_tidus_fall_part);
         for (i = 0; i < 7; i++) {
             ego_part_free(&g_water_surface_parts[i]);
-            ego_part_release(&g_water_surface_parts[i]);
+            ego_part_stop(&g_water_surface_parts[i]);
         }
 
         ego_vec_init(&g_part_transform_vecs[3], &g_scene_root);

@@ -119,7 +119,8 @@ void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
     }
 }
 
-int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
+/* int, but it returns nothing: with void the branch at the end of the loop is bne, in the original it is bnel. */
+int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode)
 {
     GsStoreImage tag;
     int addr;

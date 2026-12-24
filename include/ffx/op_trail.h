@@ -167,7 +167,7 @@ typedef struct OpImageTransfer {
     s16 x, y, width, height;
 } OpImageTransfer;
 
-void op_gs_loadImage(const OpImageTransfer *image, u8 *src);
+void op_gs_loadImage(const s16 *operands, u8 *src); /* operands: an OpImageTransfer */
 void op_gs_store(const OpImageTransfer *image, u_long128 *dst);
 
 enum { OEF2_QUEUE_CAPACITY = 64, OEF2_TEXTURE = 0, OEF2_CLUT = 1 };
@@ -215,7 +215,7 @@ typedef struct OpPointFifo {
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter);
 void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
-void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
+int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
 
 /* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
 extern char *g_ScePadStateStrTable[8];

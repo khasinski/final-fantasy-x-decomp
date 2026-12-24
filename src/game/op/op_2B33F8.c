@@ -179,11 +179,12 @@ void op_view_screen_set(void)
     sceVu0ViewScreenMatrix(g_OpViewScreenMatrix, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
-void op_gif_dma_wait(void)
+int op_gif_dma_wait(void)
 {
     if (GIF_CHCR & 0x100) {
         op_gif_dma_wait();
     }
+    NO_RESULT;
 }
 
 void func_002B37A0(void) {
@@ -464,103 +465,81 @@ void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
     fifo->head = 0xFFFF;
 }
 
-void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
+int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
 {
     int i;
 
     for (i = 0; i < fifo->capacity; i++) {
         op_mfifo_set(fifo, point, 0, parameter);
     }
+    NO_RESULT;
 }
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter)
 {
-    /* Two variables with more than one use: slotOrPoint is the head, then its slot and offset, at the end the address of the point;
-     * slotOrCount is the slot, then its offset, then the new count. */
-    register uptr slotOrPoint __asm__("$2");
-    register u32 ringCapacity __asm__("$3");
-    register u32 slotOrCount __asm__("$4");
-    const u_long128 *point = (const u_long128 *)position;
-
-    u16 offset;
-    register u8 *points __asm__("$10") = (u8 *)fifo->points; /* DEBT(REG): points in $10 holds the base of the point ring. */
+    u8 *points = (u8 *)fifo->points;
+    u16 value; /* first the byte offset of the point, then the new count */
+    u32 count;
 
     if (!prepend) {
-        u_long128 data;
-        u_long128 *output;
-        ringCapacity = ((volatile OpPointFifo *)fifo)->capacity; /* DEBT(FAKE): keeps the load in place */
-        slotOrCount = ++fifo->head;
-        slotOrCount = slotOrCount % ringCapacity;
-        data = *point;
-        slotOrCount *= sizeof(OpFifoPoint);
-        offset = slotOrCount;
-        output = (u_long128 *)(points + offset);
-        slotOrCount = (u16)(fifo->count + 1);
-        *output = data;
-        if (slotOrCount <= ringCapacity)
-            fifo->count = slotOrCount;
-        if (parameter)
+        value = ++fifo->head;
+        value = value % fifo->capacity * sizeof(OpFifoPoint);
+        *(u_long128 *)(points + value) = *(const u_long128 *)position;
+        value = fifo->count + 1;
+        if (value <= fifo->capacity) {
+            fifo->count = value;
+        }
+        if (parameter) {
             fifo->parameter = parameter;
+        }
     } else {
-        unsigned used = fifo->count;
-        unsigned capLimit = fifo->capacity;
-        unsigned shortUsed;
-        u_long128 *output;
-        shortUsed = (u16)used;
-        if (shortUsed < capLimit) {
-            slotOrPoint = fifo->head;
-            if (!shortUsed) {
-                slotOrCount = 0;
-                __asm__(""); /* DEBT(ORDER): Keep the head and the offset live here before the store to fifo->head. */
-                fifo->head = slotOrPoint + 1;
+        count = fifo->count;
+        if ((u16)count < fifo->capacity) {
+            if ((u16)count == 0) {
+                value = 0;
+                fifo->head++;
             } else {
-                unsigned cap = ((volatile OpPointFifo *)fifo)->capacity;
-                __asm__("" : "+r"(cap) : "r"(slotOrCount)); /* DEBT(ORDER): Keep cap and slotOrCount live here before the slot is computed. */
-                slotOrCount = (u16)(slotOrPoint - used);
-                slotOrPoint = slotOrCount % cap;
-                slotOrPoint *= sizeof(OpFifoPoint);
-                __asm__("" : "+r"(slotOrPoint)); /* DEBT(ORDER): Keep the offset live here before it is copied. */
-                slotOrCount = (u16)slotOrPoint;
+                value = fifo->head - count;
+                value = value % fifo->capacity * sizeof(OpFifoPoint);
             }
-            output = (u_long128 *)(points + slotOrCount);
-            *output = *point;
-            {
-                slotOrCount = used + 1;
-                fifo->count = slotOrCount;
-            }
+            *(u_long128 *)(points + value) = *(const u_long128 *)position;
+            fifo->count = count + 1;
         }
     }
     if (fifo->flags & 0x8000) {
-        u32 index;
+        /* Store in every point its distance along the trail, from the newest to the oldest. */
         u32 capacity;
-        int remaining;
+        u32 index;
+        u32 slot;
+        int length;
+        int i;
+        int hasOlder;
+        register u32 offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the byte displacement of a point in the ring. */
+        register OpFifoPoint *newest __asm__("$2"); /* DEBT(REG): address of the newest point in $2. */
+
         OP_FIFO_LENGTH_BEGIN();
         capacity = fifo->capacity;
         index = fifo->head;
-        {
-            unsigned slot = index % capacity;
-            register unsigned offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the byte displacement of a point in the ring. */
-            int length = fifo->count;
-            int more;
-            remaining = 1;
-            more = remaining < length;
-            offset = slot * sizeof(OpFifoPoint);
-            slotOrPoint = (uptr)(points + offset);
-            __asm__("" :  : "r"(slot), "r"(slotOrPoint)); /* DEBT(ORDER): Keep slot live here before the update of offset. */
-            ((OpFifoPoint *)slotOrPoint)->point.distance.bits = 0;
-            if (more) {
-                remaining = length - 1;
-                do {
-                    u32 currentSlot = index % capacity;
-                    u32 previousIndex = (u16)(index - 1);
-                    register u32 previousSlot __asm__("$5") = previousIndex % capacity; /* DEBT(REG): previousSlot in $5 holds the slot index selecting a point in the circular buffer. */
-                    register u32 previousOffset __asm__("$11"); /* DEBT(REG): previousOffset in $11 holds the byte displacement of a point in the ring. */
-                    offset = currentSlot * sizeof(OpFifoPoint);
-                    __asm__("" :  : "r"(currentSlot)); /* DEBT(ORDER): Keep currentSlot live here before the update of currentOffset. */
-                    previousOffset = previousSlot * sizeof(OpFifoPoint);
-                    OP_FIFO_LENGTH_ADD(points, offset, previousOffset);
-                    index = previousIndex;
-                } while (--remaining);
+        slot = index % capacity;
+        length = fifo->count;
+        i = 1;
+        hasOlder = i < length;
+        offset = slot * sizeof(OpFifoPoint);
+        newest = (OpFifoPoint *)(points + offset);
+        __asm__("" : : "r"(slot), "r"(newest)); /* DEBT(ORDER): Keep slot live here before the update of offset. */
+        newest->point.distance.bits = 0;
+        if (hasOlder) {
+            for (; i < length; i++) {
+                u32 currentSlot = index % capacity;
+                u32 previousIndex = (u16)(index - 1);
+                register u32 previousSlot __asm__("$5") = previousIndex % capacity; /* DEBT(REG): previousSlot in $5 holds the slot index selecting a point in the circular buffer. */
+                register u32 previousOffset __asm__("$11"); /* DEBT(REG): previousOffset in $11 holds the byte displacement of a point in the ring. */
+
+                offset = currentSlot * sizeof(OpFifoPoint);
+                __asm__("" : : "r"(currentSlot)); /* DEBT(ORDER): Keep currentSlot live here before the update of currentOffset. */
+                previousOffset = previousSlot * sizeof(OpFifoPoint);
+                OP_FIFO_LENGTH_ADD(points, offset, previousOffset);
+                index = previousIndex;
             }
         }
     }

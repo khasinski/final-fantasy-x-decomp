@@ -1,41 +1,18 @@
-#include "common.h"
+#include "p8_effects.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    s32 type;
-    s32 arg1;
-    s16 arg2;
-    s16 arg3;
-} Cmd6B30;
 
-typedef struct {
-    void *head;
-    void *tail;
-    void *cur;
-    s32 count;
-} List6B30;
+extern void effect_se_play(void *, s32, s16, s16);
+extern void effect_se_3d_play(void *, s32, P8SoundSequence *, s16);
+extern s32 effect_se_3d_move(void *, s32, P8SoundSequence *, s16);
+extern void effect_list_push_back(P8List *, P8SeqCmd *);
+extern void effect_list_remove(P8List *, P8SeqCmd *);
+extern void effect_list_iter_next(P8List *);
+extern P8SeqCmd *effect_list_iter_get(P8List *);
 
-typedef struct {
-    u8 pad00[0x10];
-    List6B30 list;
-    s32 unk20;
-    Cmd6B30 *cmds;
-    s32 idx;
-    s32 wait;
-    u16 flags;
-} Ctrl6B30;
-
-extern void effect_se_play(s32, s32, s16, s16);
-extern void effect_se_3d_play(s32, s32, Ctrl6B30 *, s16);
-extern s32 effect_se_3d_move(s32, s32, Ctrl6B30 *, s16);
-extern void effect_list_push_back(List6B30 *, Cmd6B30 *);
-extern void effect_list_remove(List6B30 *, Cmd6B30 *);
-extern void effect_list_iter_next(List6B30 *);
-extern Cmd6B30 *effect_list_iter_get(List6B30 *);
-
-s32 effect_sound_seq_update_gated(Ctrl6B30 *ctrl) {
-    List6B30 *list;
-    Cmd6B30 *node;
+s32 effect_sound_seq_update_gated(P8SoundSequence *sequence) {
+    P8List *list;
+    P8SeqCmd *node;
     s32 loop;
     u16 flags;
     s32 done;
@@ -43,14 +20,14 @@ s32 effect_sound_seq_update_gated(Ctrl6B30 *ctrl) {
     if (Sg_GetCurExecFrames() == 0) {
         return 0;
     }
-    if (ctrl->wait > 0) {
-        ctrl->wait--;
+    if (sequence->wait > 0) {
+        sequence->wait--;
     }
 
-    list = &ctrl->list;
-    list->cur = list->head;
+    list = &sequence->list;
+    list->links.iter.cur = list->links.iter.head;
     while ((node = effect_list_iter_get(list)) != 0) {
-        if (effect_se_3d_move(ctrl->unk20, node->arg1, ctrl, node->arg3) == 1) {
+        if (effect_se_3d_move(sequence->resource, node->arg1, sequence, node->arg3) == 1) {
             effect_list_remove(list, node);
         }
         if (node == effect_list_iter_get(list)) {
@@ -58,26 +35,26 @@ s32 effect_sound_seq_update_gated(Ctrl6B30 *ctrl) {
         }
     }
 
-    if (ctrl->wait == 0) {
+    if (sequence->wait == 0) {
         loop = 1;
         do {
-            node = &ctrl->cmds[ctrl->idx++];
+            node = &sequence->commands[sequence->pc++];
             switch (node->type) {
             case 0:
-                effect_se_play(ctrl->unk20, node->arg1, node->arg2, node->arg3);
+                effect_se_play(sequence->resource, node->arg1, node->arg2, node->arg3);
                 break;
             case 2:
                 effect_list_push_back(list, node);
             case 1:
-                effect_se_3d_play(ctrl->unk20, node->arg1, ctrl, node->arg3);
+                effect_se_3d_play(sequence->resource, node->arg1, sequence, node->arg3);
                 break;
             case 3:
-                ctrl->wait = node->arg1;
+                sequence->wait = node->arg1;
                 loop = 0;
                 break;
             case 5:
-                ctrl->idx--;
-                ctrl->flags |= 0x8000;
+                sequence->pc--;
+                sequence->flags |= 0x8000;
                 loop = 0;
                 break;
             case 4:
@@ -86,10 +63,10 @@ s32 effect_sound_seq_update_gated(Ctrl6B30 *ctrl) {
         } while (loop != 0);
     }
 
-    flags = ctrl->flags;
+    flags = sequence->flags;
     done = flags >> 15;
     if (done == 1 && list->count == 0) {
-        ctrl->flags = flags | 0x4000;
+        sequence->flags = flags | 0x4000;
     }
     return done;
 }

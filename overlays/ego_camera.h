@@ -2,15 +2,9 @@
 #define FFX_EGO_CAMERA_H
 
 #include "ego_init.h"
+#include "ego_cam_type.h"
 
 /* Calls of the camera of an effect (EgoCam), see ego_init.h. */
-
-typedef struct EgoCam {
-    EgoNode node;
-    u8 pad1C[0x118];
-    int id;                     /* 0x134 of the battle camera */
-    u8 pad138[8];
-} EgoCam;
 
 extern void EgoCam_init(void *);
 extern void EgoCam_set_eye_src(void *);
@@ -22,6 +16,11 @@ extern void EgoCam_set_screen_offset(void *);
 extern void EgoCam_start_depth_ramp(void *);
 extern void EgoCam_start_depth_ramp_apply(void *);
 extern void EgoCam_init_no_pause(void *);
+extern void EgoCam_start_orbit(void *);
+extern void EgoCam_set_target(void *);
+extern void EgoCam_set_target_goal(void *);
+extern void EgoCam_set_eye(void *);
+extern void EgoCam_set_flag(void *);
 extern void EgoCam_detach(void *);
 extern void EgoCam_free(void *);
 
@@ -115,6 +114,57 @@ static __inline__ void ego_cam_init_no_pause(EgoCam *cam, EgoNode *parent, float
     m.parent = parent;
     m.depth = depth;
     EgoCam_init_no_pause(&m);
+}
+
+static __inline__ void ego_cam_set_target(EgoCam *cam, EgoFloat4 *position)
+{
+    struct { EgoCam *cam; EgoFloat4 *position; } m;
+    m.cam = cam;
+    m.position = position;
+    EgoCam_set_target(&m);
+}
+
+static __inline__ void ego_cam_set_target_goal(EgoCam *cam, EgoFloat4 *position)
+{
+    struct { EgoCam *cam; EgoFloat4 *position; } m;
+    m.cam = cam;
+    m.position = position;
+    EgoCam_set_target_goal(&m);
+}
+
+static __inline__ void ego_cam_set_eye(EgoCam *cam, EgoFloat4 *position)
+{
+    struct { EgoCam *cam; EgoFloat4 *position; } m;
+    m.cam = cam;
+    m.position = position;
+    EgoCam_set_eye(&m);
+}
+
+/* Only these two values occur here. The names are inferred, but the member has a type other than int: retail does not
+ * keep its store in order with the stores to the angles. */
+enum CamOrbitMode {
+    CAM_ORBIT_START = 0,
+    CAM_ORBIT_CHANGE = 1
+};
+
+/* The camera turns by `angles`, damped by `rates`. */
+static __inline__ void ego_cam_start_orbit(EgoCam *cam, EgoInt4 *angles, EgoFloat4 *rates, int mode)
+{
+    struct { EgoCam *cam; EgoInt4 *angles; EgoFloat4 *rates; enum CamOrbitMode mode; } m;
+    m.cam = cam;
+    m.angles = angles;
+    m.rates = rates;
+    m.mode = mode;
+    EgoCam_start_orbit(&m);
+}
+
+static __inline__ void ego_cam_set_flag(EgoCam *cam, u32 shift, u32 set)
+{
+    struct { EgoCam *cam; u32 shift; u32 set; } m;
+    m.cam = cam;
+    m.shift = shift;
+    m.set = set;
+    EgoCam_set_flag(&m);
 }
 
 static __inline__ void ego_cam_detach(EgoCam *cam)

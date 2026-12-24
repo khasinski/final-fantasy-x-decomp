@@ -1,15 +1,14 @@
 #include "common.h"
+#include "yojimbo_scene.h"
 #include "ovl_resident.h"
-
-extern u8 *g_scene;
 
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float f0, float f1);
 
 void yojimbo_summon_fade_in(void)
 {
-    u8 *s0 = g_scene;
+    YojimboWork *w = g_scene;
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    effect_screen_fade_gray_start(s0 + 0xE40, 0x1E, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fade, 0x1E, 0, 1.0f, 0.5f);
 }

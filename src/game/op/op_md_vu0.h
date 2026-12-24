@@ -304,7 +304,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$4", "$7", "$8", "$9", "$10", "$11", "memory")
@@ -1082,7 +1082,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory")
@@ -2059,7 +2059,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory")
@@ -3185,7 +3185,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), "r"(fog_tab), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)), \
             "i"(offsetof(ModelRenderScratch, fog)) \
@@ -12367,7 +12367,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10")
@@ -12390,7 +12390,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(mtx_buf), "r"(req_buf) \
         : "$2")
 
-/* INLINE_ASM: VU0 S16 single-normal directional lighting step (op_md_path3 / op_md_prim_ot_fog).
+/* INLINE_ASM: VU0 S16 single-normal directional lighting step (op_md_path3 / op_md_one8 / op_md_prim_ot).
  * Evidence: VU0 COP2 (qmtc2/vitof12/vmulax/vmax/sqc2), MMI (pcpyld), .set noreorder.
  * It writes norm_dst, but has no "memory" clobber: in op_md_one8 gcc has moved four loads (header, request and
  * scratchpad fields) in front of the loop around this block, which the clobber forbids. A caller must not keep a

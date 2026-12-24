@@ -4,6 +4,7 @@
 
 #include "particle_emit_types.h"
 #include "particle_shake.h"
+#include "p8_effects.h"
 #include "p8_motion.h"
 #include "mdc_draw.h"
 #include "vu0.h"
@@ -138,7 +139,9 @@ typedef struct {
     ParticleShake shakes[8];
     u8 pad2DE4[0xC];
     u8 effect[0x10];
-    u8 pad2E00[0x80];
+    u8 pad2E00[0x30];
+    P8Fade fade;                /* 0x2E30 */
+    u8 pad2E70[0x10];
     Burst impact;
     u8 pad2FA8[0x18];
     Burst burst;

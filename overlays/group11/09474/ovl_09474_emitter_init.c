@@ -1,6 +1,6 @@
-#define BASIS_OFFSET 0xB90
-#define POSITION_OFFSET 0xC80
-#define DESTINATION_OFFSET 0xCC0
+#include "yojimbo_scene.h"
+
+#define EFFECT_WORK YojimboWork
 #define EFFECT_STATE g_scene
 #define APPLY_OFFSET vec3_add_rotated_offset
 #define SET_EMITTER effect_color_flash_start

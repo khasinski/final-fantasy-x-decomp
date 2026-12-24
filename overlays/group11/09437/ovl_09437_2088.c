@@ -1,30 +1,28 @@
 #include "common.h"
 
 #include "vector_ops.h"
-#include "externs.h"
-
-extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+#include "scene.h"
 
 void blitz_ace_dash_start(void)
 {
-    u8 *s0 = g_scene_work;
-    u8 *s1 = s0 + 0xBE0;
-    u8 *s2;
-    u8 *s3;
+    BlitzAceWork *w = g_scene_work;
+    P8PObj *dash = &w->particles[10];
+    P8Vec *origin;
+    P8Mtx *matrix;
 
-    particle_mgr_start(g_particle_mgr, s1, 10, 0, 0, 0, 0.015f);
-    s2 = s0 + 0x1C10;
-    copy_vec(s0 + 0xCB0, s2);
-    *(float *)(s1 + 0xC4) = *(float *)(s0 + 0x1F10);
-    *(float *)(s1 + 0xD4) -= 0.5f;
-    s3 = s0 + 0x1B50;
-    *(float *)(s0 + 0x1B90) = 0.0f;
-    *(float *)(s0 + 0x1B94) = *(float *)(s0 + 0x1F10);
-    *(float *)(s0 + 0x1B98) = 0.0f;
-    *(float *)(s0 + 0x1B9C) = 0.0f;
-    effect_target_make_scale_rot_mtx(-1, s3, s0 + 0x1B90);
-    copy_vec(s0 + 0x1B80, s2);
-    copy_vec(s0 + 0x1BA0, s2);
-    effect_target_set_org_mtx(-1, s3);
-    effect_screen_fade_gray_start(s0 + 0x1DD0, 30, 0, 1.0f, 0.5f);
+    particle_mgr_start(&g_particle_mgr, dash, 10, 0, 0, 0, 0.015f);
+    origin = &w->origin;
+    copy_vec(&w->particles[10].trans, origin);
+    dash->rot.f[1] = w->yaw;
+    dash->trans.f[1] -= 0.5f;
+    matrix = &w->casterMatrix;
+    w->casterRotation.f[0] = 0.0f;
+    w->casterRotation.f[1] = w->yaw;
+    w->casterRotation.f[2] = 0.0f;
+    w->casterRotation.f[3] = 0.0f;
+    effect_target_make_scale_rot_mtx(-1, matrix, &w->casterRotation);
+    copy_vec(&w->casterMatrix.r[3], origin);
+    copy_vec(&w->casterPosition, origin);
+    effect_target_set_org_mtx(-1, matrix);
+    effect_screen_fade_gray_start(&w->fades[0], 30, 0, 1.0f, 0.5f);
 }
