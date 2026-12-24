@@ -1,4 +1,5 @@
 #include "scene_camera.h"
+#include "p8_math.h"
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
@@ -39,17 +40,6 @@ void effect_camera_depth_set_table(SceneCamera *, float *, int, int);
 void effect_get_map_center(float *);
 void Cam_GetPos(int, int, float *, float *, float *);
 float vec3_distance(float *, float *);
-
-static inline void wrap_angle(float *p, float d)
-{
-    float v = *p + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *p = v;
-}
 
 void scene_camera_debug_print_edit(void)
 {

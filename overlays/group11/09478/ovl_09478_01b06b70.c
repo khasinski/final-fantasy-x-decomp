@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "p8_math.h"
 #include "paired_scene.h"
 #include "animated_particle_slot.h"
 #include "effect_script.h"
@@ -33,17 +34,6 @@ extern void effect_gs_set_overlay_blend_state(void);
 extern void zanmato_draw_blade_reflection(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
 extern void effect_gs_restore_test_zbuf(void);
 extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
-
-static inline void wrap_angle(float *dst, float delta)
-{
-    float a = *dst + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *dst = a;
-}
 
 /* Two sparks a frame at the tip of the blade; the first register of the script is the time they have left. */
 void zanmato_blade_sparks_cb(EffectScript *script)

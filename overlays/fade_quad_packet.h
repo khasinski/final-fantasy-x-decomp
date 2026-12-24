@@ -2,6 +2,8 @@
 #define FFX_FADE_QUAD_PACKET_H
 
 #include "ffx/types.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
 
 /* A full-screen quad with the last frame as its texture. */
 typedef struct {
@@ -26,17 +28,17 @@ static __inline__ void fade_quad_fill(int alpha)
     SgDrawEnv *other;           /* draw environment of the page that is shown */
     u64 frame;
 
-    g_fb_fade_packet.giftag[0] = 0xE02A400000008001ULL;
+    g_fb_fade_packet.giftag[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x54, 0, 14); /* textured, blended strip */
     g_fb_fade_packet.giftag[1] = 0x005252525216EEEEULL;
     g_fb_fade_packet.texa.data = 0x0000008000000080ULL;
-    g_fb_fade_packet.texa.reg = 0x3B;
-    g_fb_fade_packet.alpha.data = 0x44;
-    g_fb_fade_packet.alpha.reg = 0x42;
+    g_fb_fade_packet.texa.reg = GS_REG_TEXA;
+    g_fb_fade_packet.alpha.data = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
+    g_fb_fade_packet.alpha.reg = GS_REG_ALPHA_1;
     other = ((idx & 1) == 0) ? &dbuff->page[1].draw[0] : &dbuff->page[0].draw[0];
     g_fb_fade_packet.xyoffset.data = other->ad.xyoffset.data;
-    g_fb_fade_packet.xyoffset.reg = 0x18;
-    g_fb_fade_packet.clamp.data = 0x067C007FC00AULL;
-    g_fb_fade_packet.clamp.reg = 8;
+    g_fb_fade_packet.xyoffset.reg = GS_REG_XYOFFSET_1;
+    g_fb_fade_packet.clamp.data = SCE_GS_SET_CLAMP(2, 2, 0, 511, 0, 415);
+    g_fb_fade_packet.clamp.reg = GS_REG_CLAMP_1;
     frame = other->ad.frame.data;
     g_fb_fade_packet.tex0[0] = (u64)(((s32)(frame & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;
     g_fb_fade_packet.tex0[1] = 0;
