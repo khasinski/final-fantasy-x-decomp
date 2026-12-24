@@ -9,7 +9,7 @@ extern void *g_tail_particles;
 extern char g_msg_s1_tail_genko_init[];
 
 extern void anim_particle_pool_init(void *, void *, int);
-extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern void anim_particle_pool_set_forces(void *, float, float, int);
 
 int yu_yevon_s1_tail_genko_init(void)
 {
@@ -22,6 +22,6 @@ int yu_yevon_s1_tail_genko_init(void)
     g_shape_draw_work.draw.color = 0x80808080;
     g_shape_draw_work.draw.flags = 0x80;
     anim_particle_pool_init(g_tail_particle_pool, g_tail_particles, 500);
-    anim_particle_pool_set_forces(g_tail_particle_pool, 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(g_tail_particle_pool, 0.0f, 0.0f, 0);
     return 1;
 }

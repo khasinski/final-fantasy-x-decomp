@@ -25,7 +25,7 @@ extern void bomb_self_destruct_vibrate_cb(P8PObj *);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_width(s32);
-extern void effect_target_set_shade_color(s32, s32, float, float, float);
+extern void effect_target_set_shade_color(s32, float, float, float, s32);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -92,7 +92,7 @@ s32 bomb_self_destruct_scene_init(void) {
     effect_motion_seq_init(-1, &g_caster_path.motion, g_caster_motion_cmds);
     g_caster_path.flags = P8_PATH_RUN_SEQUENCE_DURING_DELAY;
     g_caster_path.delay = 9;
-    effect_target_set_shade_color(-1, n, 2.0f, 0.3f, 0.3f);
+    effect_target_set_shade_color(-1, 2.0f, 0.3f, 0.3f, n);
 
     {
         ColorTrack *flash = &g_explosion_flash;

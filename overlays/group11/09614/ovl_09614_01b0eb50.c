@@ -28,18 +28,18 @@ extern int g_caster_id;
 extern u8 g_scene_task[];
 extern u8 g_camera_task[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
 extern void ego_effect_start_task_reset_frame(void *);
 extern void ixion_summon_camera_start(void *);
 
-int dark_ixion_summon_init(void)
+int dark_ixion_summon_init(int effect_id)
 {
     int i;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(effect_id);
 
     g_refract_cache_start = g_refract_cache_and_packet_mem;
     g_packet_buf_start = g_refract_cache_and_packet_mem + 0x5190;

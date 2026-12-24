@@ -34,7 +34,7 @@ extern PowerWaveModels g_actor_model_ids;      /* model of each character of the
 extern u8 g_chr_glow_mdc_buf[];
 
 extern void power_wave_caster_motion_start(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
-extern int MsSetChrTransparent(s32, s32, float);
+extern int MsSetChrTransparent(s32, float, s32);
 extern int MsGetMotionNum(s32);
 extern void power_wave_chr_glow_start(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 
@@ -97,7 +97,7 @@ loop:
             if (*id == 20 || *id == 21 || *id == 22) {
                 continue;
             }
-            MsSetChrTransparent(*id, 10, 0.0f);
+            MsSetChrTransparent(*id, 0.0f, 10);
             w->ids[w->idCount] = *id;
             w->idCount++;
         }
@@ -147,7 +147,7 @@ loop:
             MsEffectEndMotion(w->lead.id, 0);
             for (i = 0; i < w->idCount; i++) {
                 MsSetChrVisible(w->ids[i], 1);
-                MsSetChrTransparent(w->ids[i], 15, 1.0f);
+                MsSetChrTransparent(w->ids[i], 1.0f, 15);
             }
             w->state = 10000;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
