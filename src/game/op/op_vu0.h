@@ -476,6 +476,19 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
 #define OP_XYZ2_FAR_9000(q) ((q) = U128(00000000FFFFFFFE, 0000900000009000))
 #endif
 
+/* *dst = the four bytes of color as four words, for RGBAQ. The block of the original computes in a scratch register and stores the result
+ * itself: with a separate store gcc gives other registers to the constants of op_frame_draw_acc_path3. */
+static inline void op_store_rgba_words(u_long128 *dst, u32 color)
+{
+#if VU0_ASM
+    u_long128 words;
+
+    __asm__ volatile("pextlb %0, $0, %2\n\tpextlh %0, $0, %0\n\tsq %0, %1" : "=r"(words), "=m"(*dst) : "r"(color));
+#else
+    *dst = vu0m_expand_u8x4(color);
+#endif
+}
+
 /* texture and palette base address of a TEX0 value */
 #if VU0_ASM
 #define OP_TEX0_BASES(tbp, cbp, tex0) \
