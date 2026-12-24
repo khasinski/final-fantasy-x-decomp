@@ -9,7 +9,6 @@
 
 | File in src/game | Function | goto | Evidence |
 |---|---|---|---|
-| `atel/atel_145938.c` | `Atel_BattleEndMovieStep` | 1 | label at 0x00147A48; A/B/C differ by 95/95/96 lines: constants moved out of the loop, frame 160 instead of 64 |
 | `menu/tk/tk_22B9F8.c` | `TkMenuCtrlEquip` | 8 | label at 0x0022C4E4 (mod 8 = 4); self call 56 off, a step cannot keep its four tail calls |
 | `menu/tk/tk_22CE70.c` | `MenuSummon_GrowWindowCtrl` | 1 | label at 0x0022DB54 (mod 8 = 4); self call 377 off, a step with a tail call is not inlined |
 | `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 7 | label at 0x0022E934 (mod 8 = 4); self call 28 off, its two tail calls become `jal` |
@@ -33,7 +32,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 169 in 23 functions.
+Total: 168 in 22 functions.
 
 ## Overlays
 

@@ -1323,7 +1323,10 @@ extern s32 g_AtelCardSlotUsedMask[4];
 extern McTblGetDir g_AtelCardDirEntry;
 extern char g_MenuSaveFilePath[];
 
-int Native_01c5_AlBhedDictionary_Poll(Actor *a, AtelOpState *op)
+/* One step of the search for Al Bhed dictionaries on the memory card. op->card.phase is where the next call goes on; a step that needs
+ * no wait continues with the next one at once. Step 0x12 ends the search with 5, until then the result is 0. ret is a parameter as in
+ * Atel_ChrRegCallback (atel_145938.c), where it can change on the way; here only step 0x12 sets it. */
+static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
 {
     s32 res4;
     s32 res6;
@@ -1331,10 +1334,7 @@ int Native_01c5_AlBhedDictionary_Poll(Actor *a, AtelOpState *op)
     s32 res13;
     s32 res15;
     s32 res17;
-    int ret = 0;
-    int state = op->card.phase;
 
-again:
     switch (state) {
     case 0:
         op->card.phase = 1;
@@ -1342,8 +1342,7 @@ again:
     case 1:
         if (MenuSave_McSync(1, 0, 0) != 0) {
             op->card.phase = 3;
-            state = 3;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 3, ret);
         }
         break;
     case 2:
@@ -1372,8 +1371,7 @@ again:
                 } else {
                     op->card.result = 0;
                 }
-                state = 0x12;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0x12, ret);
             }
             op->card.phase = 2;
         }
@@ -1387,16 +1385,14 @@ again:
             if (g_AtelCardType != 2) {
                 op->card.result = 0;
             }
-            state = 0x12;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 0x12, ret);
         case -1:
             if (op->card.firstAttempt == 0) {
                 op->card.result = 5;
                 if (g_AtelCardType != 2) {
                     op->card.result = 0;
                 }
-                state = 0x12;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0x12, ret);
             }
             /* fallthrough */
         case 0:
@@ -1415,31 +1411,26 @@ again:
                         op->card.result = 2;
                     }
                 }
-                state = 0x12;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0x12, ret);
             }
             if (g_AtelCardType != 2) {
                 op->card.result = 0;
-                state = 0x12;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0x12, ret);
             }
             if (op->card.mode == 1 && g_AtelCardFreeKB >= TkCdSizeKBCached()) {
                 op->card.result = 4;
-                state = 0x12;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0x12, ret);
             }
             op->card.slot = 0;
             op->card.phase = 5;
-            state = 5;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 5, ret);
         default:
             if (op->card.slot != 0) {
                 op->card.result = 5;
             } else {
                 op->card.result = 0;
             }
-            state = 0x12;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 0x12, ret);
         }
     }
     case 5: {
@@ -1450,8 +1441,7 @@ again:
         TkMcMakePath(g_AtelCardPathBuf, g_MenuSaveFilePath);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 6;
-            state = 6;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 6, ret);
         }
         op->card.phase = 2;
         break;
@@ -1459,8 +1449,7 @@ again:
     case 7:
         if (TkMcGetDir(g_AtelCardPathBuf, 1, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 6;
-            state = 6;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 6, ret);
         }
         op->card.phase = 2;
         break;
@@ -1477,35 +1466,30 @@ again:
             int idx = TkParseLast2Digits(g_AtelCardDirEntry.name);
             g_AtelCardSlotUsedMask[idx / 32] |= 1 << idx;
             op->card.phase = 7;
-            state = 7;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 7, ret);
         }
         if (res6 != 0) {
             op->card.phase = 2;
             break;
         }
         op->card.phase = 8;
-        state = 8;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 8, ret);
     }
     case 8: {
         int idx;
         if (op->card.slot >= 0x63) {
             op->card.result = 6;
-            state = 0x12;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 0x12, ret);
         }
         idx = op->card.slot;
         if (!((g_AtelCardSlotUsedMask[idx / 32] >> idx) & 1)) {
             op->card.slot = idx + 1;
-            state = 8;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 8, ret);
         }
         TkMcMakeFilePath(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 9;
-            state = 9;
-            goto again; /* DEBT(GOTO): 34 off as a loop */
+            return AlBhedDictionary_Step(op, 9, ret);
         }
         op->card.phase = 2;
         break;
@@ -1527,17 +1511,14 @@ again:
             if (g_AtelCardDirEntry.size == sizeof(SaveFile)) {
                 if (op->card.mode == 1) {
                     op->card.result = 4;
-                    state = 0x12;
-                    goto again; /* DEBT(GOTO): 34 off as a loop */
+                    return AlBhedDictionary_Step(op, 0x12, ret);
                 }
                 op->card.phase = 0xA;
-                state = 0xA;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0xA, ret);
             }
             if (op->card.mode == 1 && g_AtelCardFreeKB + (int)((u32)(g_AtelCardDirEntry.size + 0x3FF) >> 10) >= 0x1A) {
                 op->card.result = 4;
-                state = 0x12;
-                goto again; /* DEBT(GOTO): 34 off as a loop */
+                return AlBhedDictionary_Step(op, 0x12, ret);
             }
             op->card.phase = 8;
             op->card.slot++;
@@ -1557,8 +1538,7 @@ again:
             break;
         }
         op->card.phase = 0xB;
-        state = 0xB;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0xB, ret);
     case 0xB: {
         int st = MenuSave_McSync(1, 0, &g_AtelCardFileHandle);
         if (st == 0) {
@@ -1572,8 +1552,7 @@ again:
             op->card.slot++;
         }
         op->card.phase = 0xC;
-        state = 0xC;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0xC, ret);
     }
     case 0xC:
         if (TkMcSeek(g_AtelCardFileHandle, 0x3D50, 0) != 0) {
@@ -1581,8 +1560,7 @@ again:
             break;
         }
         op->card.phase = 0xD;
-        state = 0xD;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0xD, ret);
     case 0xD: {
         int st = MenuSave_McSync(1, 0, &res13);
         if (st == 0) {
@@ -1596,8 +1574,7 @@ again:
             break;
         }
         op->card.phase = 0xE;
-        state = 0xE;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0xE, ret);
     }
     case 0xE:
         if (TkMcRead(g_AtelCardFileHandle, &g_AtelCardDictionaryBuf, sizeof(g_AtelCardDictionaryBuf)) != 0) {
@@ -1605,8 +1582,7 @@ again:
             break;
         }
         op->card.phase = 0xF;
-        state = 0xF;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0xF, ret);
     case 0xF: {
         int st = MenuSave_McSync(1, 0, &res15);
         if (st == 0) {
@@ -1621,8 +1597,7 @@ again:
             break;
         }
         op->card.phase = 0x10;
-        state = 0x10;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0x10, ret);
     }
     case 0x10:
         if (TkMcClose(g_AtelCardFileHandle) != 0) {
@@ -1630,8 +1605,7 @@ again:
             break;
         }
         op->card.phase = 0x11;
-        state = 0x11;
-        goto again; /* DEBT(GOTO): 34 off as a loop */
+        return AlBhedDictionary_Step(op, 0x11, ret);
     case 0x11: {
         int st = MenuSave_McSync(1, 0, &res17);
         if (st == 0) {
@@ -1655,6 +1629,11 @@ again:
         break;
     }
     return ret;
+}
+
+int Native_01c5_AlBhedDictionary_Poll(Actor *a, AtelOpState *op)
+{
+    return AlBhedDictionary_Step(op, op->card.phase, 0);
 }
 
 int Native_01c5_AlBhedDictionary_Result(Actor *a, AtelOpState *op)
