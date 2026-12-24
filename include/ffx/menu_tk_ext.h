@@ -82,10 +82,10 @@ extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
-int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int leftId, int rightId, int x, int y, int w, u32 leftColor, u32 rightColor);
 void TOMkpShapeXY(int id, int x, int y);
 int BtlEnd_GetApLeft(int id);
-void TOMkpShapeXYWHC2(int id, int x, int y, int w, int h, int c0, int c1);
+void TOMkpShapeXYWHC2(int id, int x, int y, int w, int h, int leftColor, int rightColor);
 int TOMkpValueFontMClutRight(int value, int x, int y, int clut); /* no return value */
 int BtlEnd_GetSP(int id);
 void TOMkpFont3d80StringColour(char *text, int x, int y, int clut);
