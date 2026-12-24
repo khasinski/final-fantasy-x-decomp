@@ -1,79 +1,54 @@
-#include "p8_types.h"
+#include "vector_ops.h"
+#include "yojimbo_scene.h"
 
-typedef struct {
-    u8 pad000[0xCD0];
-    u_long128 vCD0;
-    u8 padCE0[0x1E0];
-    P8Task *pEC0;
-    u8 padEC4[0x4];
-    float fEC8;
-    u8 padECC[0x8];
-    s32 wED4;
-} WorkA480;
-
-typedef struct {
-    u8 pad00[0xC4];
-    float fC4;
-    u8 padC8[0x8];
-    u_long128 vD0;
-} EffObj_09474_2f08;
-
-extern WorkA480 *g_scene;
-extern u8 g_particle_mgr[];
-
-extern EffObj_09474_2f08 *particle_obj_pool_alloc(void);
-extern int particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
+extern P8PObj *particle_obj_pool_alloc(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 
-#define SHARED_FN copy_q
-#include "shared/copy_q_09474.inc.c"
-#undef SHARED_FN
-
 void yojimbo_summon_petals_loop_task(P8Task *task)
 {
-    WorkA480 *w = g_scene;
-    EffObj_09474_2f08 *e;
+    YojimboWork *w = g_scene;
+    P8PObj *e;
 
-    if (--w->wED4 > 0) {
+    if (--w->petalsFrames > 0) {
         return;
     }
-    w->wED4 = 100;
+    w->petalsFrames = 100;
 
     e = particle_obj_pool_alloc();
     if (e != 0) {
-        particle_mgr_start(g_particle_mgr, e, 1, 0, 0, 0, 0.01f);
-        copy_q(&e->vD0, &w->vCD0);
-        e->fC4 = w->fEC8;
+        particle_mgr_start(&g_particle_mgr, e, 1, 0, 0, 0, 0.01f);
+        copy_vec(&e->trans, &w->origin);
+        e->rot.f[1] = w->yaw;
 
         e = particle_obj_pool_alloc();
         if (e != 0) {
-            particle_mgr_start(g_particle_mgr, e, 0, 0, 0, 0, 0.02f);
-            copy_q(&e->vD0, &w->vCD0);
-            e->fC4 = w->fEC8;
+            particle_mgr_start(&g_particle_mgr, e, 0, 0, 0, 0, 0.02f);
+            copy_vec(&e->trans, &w->origin);
+            e->rot.f[1] = w->yaw;
         }
     }
 }
 
 void yojimbo_summon_petals_loop_start(void)
 {
-    WorkA480 *s2 = g_scene;
-    P8Task *s0;
+    YojimboWork *w = g_scene;
+    P8Task *task;
 
-    s2->wED4 = 1;
-    s0 = effect_task_alloc(yojimbo_summon_petals_loop_task);
-    s0->group = 1;
-    effect_task_enqueue(s0);
-    s2->pEC0 = s0;
+    w->petalsFrames = 1;
+    task = effect_task_alloc(yojimbo_summon_petals_loop_task);
+    task->group = 1;
+    effect_task_enqueue(task);
+    w->petalsTask = task;
 }
 
 void yojimbo_summon_petals_loop_stop(void)
 {
-    WorkA480 *s0 = g_scene;
+    YojimboWork *w = g_scene;
 
-    if (s0->pEC0 != 0) {
-        effect_task_free(s0->pEC0);
-        s0->pEC0 = 0;
+    if (w->petalsTask != 0) {
+        effect_task_free(w->petalsTask);
+        w->petalsTask = 0;
     }
 }

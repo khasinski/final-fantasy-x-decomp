@@ -35,7 +35,7 @@ void TOMakePktShapeCursor(int kind, int x, int y);
 
 void TOMoveEntry(int i, int x, int y, int v);
 void TOMoveWindowEntry(int i, int x, int y, int v);
-CmdRec *TOAddPktWindowEntryBar(int a, CmdRec *p);
+void *TOAddPktWindowEntryBar(int a, void *list);
 typedef struct MenuCharacterName {
     u8 text[0x20];
 } MenuCharacterName;
@@ -50,7 +50,7 @@ typedef struct BtlChangeWinSel {
     u8 pad10[8];
 } BtlChangeWinSel;
 extern BtlChangeWinSel g_TOBtlChangeWinSel;
-extern CmdRec *g_TkMn2DrawBase;
+extern GsAdPacket *g_TkMn2DrawBase;
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);

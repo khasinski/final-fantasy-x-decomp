@@ -404,9 +404,9 @@ void *MsGetMenuChrInfo(int id, int kind)
             case 0:
                 break;
             case 1:
-                return result = tbl->text + tbl->info[hira].offset;
+                return result = tbl->text + tbl->info.parts[hira].offset;
             case 2:
-                return result = tbl->text + tbl->detail[hira].offset;
+                return result = tbl->text + tbl->detail.parts[hira].offset;
             }
         }
     }

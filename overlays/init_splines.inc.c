@@ -34,8 +34,9 @@ extern u8 *CREATE_UPDATE(void (*)(void));
 extern void INIT_TRACK(void *, int, int, float, float);
 
 /* Scale xyz in place, preserving the homogeneous component. */
-#define SCALE_XYZ(control, factor)                                                                 \
-    OVL_SCALE_XYZ_INPLACE(control, factor)
+static inline void scale_xyz(float *v, float factor) {
+    OVL_SCALE_XYZ_INPLACE(v, factor);
+}
 
 static inline void copy_vec(float *dst, float *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -44,28 +45,17 @@ static inline void copy_vec(float *dst, float *src) {
 void INIT_SPLINES(void) {
     Matrix identity, temp, facing;
     Vec start, end, angles, offset, bend, rotated;
-#ifndef SPLINE_HEIGHT_JITTER
-    int color;
-#endif
     int resource;
     Spline *s;
-#ifndef SPLINE_HEIGHT_JITTER
-    float *offsetPtr;
-    /* DEBT(REG): Keep rotatedPtr in $22 for the assignment from rotated. */
-    register float *rotatedPtr __asm__("$22");
-    float *origin, *anglePtr, *track, *bendPtr;
-#else
-    float *origin;
-#endif
     u8 *effect;
-    SplineBody *body;
+    float *offsetPtr, *origin;
 #ifdef SPLINE_HEIGHT_JITTER
-    float *bendPtr;
-    float *track;
-    float *anglePtr;
+    float *bendPtr, *track, *anglesPtr;
+#else
+    float *anglesPtr, *track;
 #endif
-    /* DEBT(REG): Keep i in $23 for the test (i = 15; i >= 0; s++, body = (SplineBody *)((u8 *)body + sizeof(Spline)), i--). */
-    register int i __asm__("$23");
+    int i;
+
     effect = WORK;
     s = (Spline *)(effect + SPLINE_ARRAY);
     sceVu0UnitMatrix(identity);
@@ -80,63 +70,52 @@ void INIT_SPLINES(void) {
     bend[0] = 0.0f;
     bend[2] = 0.0f;
     sceVu0RotMatrixY(temp, identity, *(float *)(effect + 0xFB4));
-#ifndef SPLINE_HEIGHT_JITTER
     offsetPtr = offset;
-#endif
-    sceVu0ApplyMatrix(start, temp, OFFSET_VECTOR);
+    sceVu0ApplyMatrix(start, temp, offsetPtr);
     VU0_ADD_XYZ(start, start, effect + 0xF60);
     origin = (float *)(effect + 0xFC0);
     track = (float *)(effect + TRACK_OFFSET);
     start[1] -= 10.0f;
-    body = &s->body;
     resource = *GET_RESOURCE(RESOURCES, 4);
-#ifndef SPLINE_HEIGHT_JITTER
-    color = 32;
-#endif
     sceVu0UnitMatrix(facing);
     facing[10] = 0.5f;
     sceVu0RotMatrixY(facing, facing, *(float *)(effect + 0xFB4));
 
-    anglePtr = angles;
-#ifndef SPLINE_HEIGHT_JITTER
-    rotatedPtr = rotated;
-#endif
+    anglesPtr = angles;
+#ifdef SPLINE_HEIGHT_JITTER
     bendPtr = bend;
-    for (i = 15; i >= 0; s++, body = (SplineBody *)((u8 *)body + sizeof(Spline)), i--) {
+#endif
+    for (i = 15; i >= 0; s++, i--) {
+        SplineBody *body = &s->body;
         int frames;
-        /* DEBT(REG): Keep factor in SCALE_REGISTER for the assignment from 0x3DCCCCCD. */
-        register int factor __asm__(SCALE_REGISTER);
 #ifdef SPLINE_HEIGHT_JITTER
         offset[1] = op_random(20.0f);
 #endif
         offset[2] = op_random(50.0f);
         sceVu0RotMatrixY(temp, identity, op_random(3.1415927f));
         sceVu0MulMatrix(temp, facing, temp);
-        sceVu0ApplyMatrix(end, temp, OFFSET_VECTOR);
+        sceVu0ApplyMatrix(end, temp, offsetPtr);
         VU0_ADD_XYZ(end, end, origin);
         end[3] = 1.0f;
         copy_vec(s->start, start);
         copy_vec(s->body.points[2], end);
         OVL_SUB_XYZ(body, end, start);
-        factor = 0x3DCCCCCD;
-        SCALE_XYZ(body, factor);
+        scale_xyz(body->points[0], 0.1f);
         VU0_ADD_XYZ(body, body, start);
-        GET_ANGLES(anglePtr, start, end);
+        GET_ANGLES(anglesPtr, start, end);
         sceVu0RotMatrixZ(temp, identity, op_random(3.1415927f));
         sceVu0RotMatrixX(temp, temp, angles[0]);
         sceVu0RotMatrixY(temp, temp, angles[1]);
         bend[1] = op_random_p(100.0f);
 #ifndef SPLINE_HEIGHT_JITTER
-        /* DEBT(ORDER): Keep rotatedPtr live across this point with offset[2] available. */
-        __asm__("" : "+r"(rotatedPtr) : "m"(offset[2]), "r"(color));
+        sceVu0ApplyMatrix(rotated, temp, bend);
+#else
+        sceVu0ApplyMatrix(rotated, temp, bendPtr);
 #endif
-        sceVu0ApplyMatrix(ROTATED_VECTOR, temp, bendPtr);
-        VU0_ADD_XYZ(body, body, ROTATED_VECTOR);
+        VU0_ADD_XYZ(body, body, rotated);
         body->points[0][3] = 1.0f;
         copy_vec(s->body.points[1], (float *)body);
 
-#ifndef SPLINE_HEIGHT_JITTER
-#endif
         frames = rand() % 6 + 20;
         body->duration = frames;
         body->remaining = frames;
@@ -145,12 +124,12 @@ void INIT_SPLINES(void) {
         body->count = 50;
         body->opacity = 0.75f;
         body->scale = 2.0f;
-        body->color[0] = COLOR_COMPONENT;
-        body->color[1] = COLOR_COMPONENT;
+        body->color[0] = 32;
+        body->color[1] = 32;
         body->color[2] = 128;
         body->color[3] = 128;
         body->color[5] = 0;
-        body->color[6] = COLOR_COMPONENT;
+        body->color[6] = 32;
         body->color[7] = 0;
     }
     QUEUE_UPDATE(CREATE_UPDATE(UPDATE_SPLINES));

@@ -22,15 +22,15 @@ extern void dark_ifrit_summon_work_init(void);
 extern void ifrit_summon_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
-extern u8 *effect_task_alloc(void *);
-extern void effect_task_enqueue(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void animated_particle_pool_init(void *, s32);
-extern void dark_ifrit_summon_script_task(void);
-extern void ifrit_summon_particles_task(void);
+extern void dark_ifrit_summon_script_task(P8Task *);
+extern void ifrit_summon_particles_task(P8Task *);
 
 s32 dark_ifrit_summon_scene_init(void) {
     u8 *base = g_work_mem;
-    u8 *p;
+    P8Task *task;
     P8PppMgr *t;
 
     g_particle_heap_buf = 0;
@@ -58,15 +58,15 @@ s32 dark_ifrit_summon_scene_init(void) {
 
     effect_set_map_color_mod(1);
 
-    p = effect_task_alloc((void *)dark_ifrit_summon_script_task);
-    p[0x18] = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(dark_ifrit_summon_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
 
     animated_particle_pool_init(base + 0x1A0000, 0x400);
 
-    p = effect_task_alloc((void *)ifrit_summon_particles_task);
-    p[0x18] = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(ifrit_summon_particles_task);
+    task->group = 2;
+    effect_task_enqueue(task);
 
     return 0;
 }

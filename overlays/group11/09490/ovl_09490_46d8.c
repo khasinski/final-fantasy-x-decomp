@@ -1,40 +1,30 @@
-#include "common.h"
+#include "p8_types.h"
 
-typedef struct {
-    s32 unk00;
-    s32 unk04;
-    u8 *unk08;
-    s32 unk0C;
-    s32 unk10;
-    u8 unk14[0x30];
-    s32 unk44[0x20];
-} Unk46D8;
-
-extern Unk46D8 g_targets;
+extern P8Targets g_targets;
 
 extern s32 MsGetEff2Chr(int);
 extern u8 *MsGetTargetList(int, int *);
 extern s32 effect_chr_get_handle(s32);
-extern void effect_targets_fill_damage_info(s32, Unk46D8 *, u8 *);
+extern void effect_targets_fill_damage_info(s32, P8Targets *, u8 *);
 
 void effect_targets_init_battle_no_arg(s32 arg0) {
-    Unk46D8 *p = &g_targets;
+    P8Targets *p = &g_targets;
 
-    p->unk0C = 0;
-    p->unk00 = MsGetEff2Chr(arg0);
-    p->unk10 = effect_chr_get_handle(p->unk00);
-    effect_targets_fill_damage_info(arg0, p, MsGetTargetList(arg0, &p->unk04));
+    p->mode = 0;
+    p->chr = MsGetEff2Chr(arg0);
+    p->handle = (void *)effect_chr_get_handle(p->chr);
+    effect_targets_fill_damage_info(arg0, p, MsGetTargetList(arg0, &p->count));
 }
 
 void effect_targets_init_field_no_arg(void) {
-    Unk46D8 *p = &g_targets;
+    P8Targets *p = &g_targets;
     s32 i;
 
-    p->unk0C = 1;
-    p->unk10 = effect_chr_get_handle(p->unk00);
-    for (i = 0; i < p->unk04; i++) {
-        u8 idx = p->unk14[i];
-        p->unk44[idx] = effect_chr_get_handle(idx);
+    p->mode = 1;
+    p->handle = (void *)effect_chr_get_handle(p->chr);
+    for (i = 0; i < p->count; i++) {
+        u8 idx = p->ids[i];
+        p->handles[idx] = effect_chr_get_handle(idx);
     }
-    p->unk08 = p->unk14;
+    p->list = p->ids;
 }

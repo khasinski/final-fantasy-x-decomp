@@ -156,7 +156,7 @@ extern s32 g_TOMenuHelpExtArg;
 
 extern s32 g_BtlGetDataGil;
 
-extern CmdRec *g_TkMn2DrawEndMax;
+extern GsAdPacket *g_TkMn2DrawEndMax;
 
 extern u32 g_TkMn2DrawUsedMax;
 
@@ -360,7 +360,7 @@ extern s32 g_TkMenuTutoActive;
 
 void TOMenuClearControlPadBuff(void);
 
-extern CmdRec *g_TkMn2DrawCursor;
+extern GsAdPacket *g_TkMn2DrawCursor;
 
 extern Task *g_TkMenuSummonGrowWindow;
 
@@ -368,15 +368,16 @@ extern char g_TkMenuSummonSeqScene16[];
 
 extern Task *g_TkMenuSummonWindow2;
 
+/* Title bar that opens to its width; the names are guessed from TOMoveEntry and TOAddPktWindowEntryBar. */
 typedef struct Slot16 {
-    s16 h0; /* dirty flag */
-    s16 h2; /* x */
-    s16 h4; /* y */
-    s16 h6;
-    s16 h8;
-    s16 hA;
-    s16 hC;
-    s16 hE;
+    s16 active;
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 drawWidth; /* grows to width */
+    s16 frame;
+    s16 frameCount;
+    s16 keepWidth; /* 1: a move does not start the opening again */
 } Slot16;
 extern Slot16 g_TOWindowEntries[];
 
@@ -426,13 +427,12 @@ extern s32 g_TkMenuSummonGrowState;
 void TOSetNewPageMessage(int id);
 
 typedef struct Ent32 {
-    s16 h0;
-    s16 h2;
-    s16 h4;
+    s16 state;     /* names guessed from TOSeqDraw and TOSeqStartScene. 0: free, 1: start, 2: runs, 3: loops, 4: stop */
+    s16 keep;      /* 1: stays when all scenes are stopped */
+    s16 loop;
     u8 pad6[2];
-    s8 b8; /* first byte of the name */
-    u8 pad9[0x13];
-    s32 w1C; /* table index for TkMenuIsTermScene */
+    char name[0x14];
+    s32 scene;     /* handle, see TkMenuGetSceneHandle */
 } Ent32;
 extern Ent32 g_TOSeqSlots[][8];
 
@@ -482,11 +482,11 @@ extern s32 g_BtlMessageLast;
 extern Rec0E g_BtlEndListEntries[];
 
 typedef struct Rec12 {
-    s16 h0;
+    s16 active; /* names guessed from TODrawNumberQueue */
     s16 h2;
-    s16 h4;
-    s16 h6;
-    s32 w8;
+    s16 x;
+    s16 y;
+    s32 value;
 } Rec12;
 extern Rec12 g_TONumberQueue[];
 

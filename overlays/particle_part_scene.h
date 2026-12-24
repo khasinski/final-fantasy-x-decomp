@@ -3,7 +3,8 @@
 #define FFX_PARTICLE_PART_SCENE_H
 
 #include "particle_shake.h"
-#include "p8_types.h"
+#include "p8_effects.h"
+#include "zoom_blur.h"
 
 typedef struct {
     u8 pad00[0x28];
@@ -38,18 +39,24 @@ typedef struct {
     int finished;
 } PartScene9348;
 
+/* Work area of the Dark Ifrit summoning (09612). The field names are guessed from their use. */
 typedef struct {
     ParticleParts parts;
-    u8 buf14B0[0x30];
-    float vec14E0[4], vec14F0[4];
-    float vec1500[4], vec1510[4], vec1520[4];
+    float matrix[4][4];               /* 0x14B0: of Ifrit, the last row is the position */
+    float angles[4];                  /* 0x14F0 */
+    float position[4];                /* 0x1500 */
+    float origin[4];                  /* 0x1510: where the caster stands */
+    float eruption[4];                /* 0x1520: origin plus (0, 0, -5) turned by the yaw */
     BlurTrack blurs[2];
     ParticleShake shakes[2];
     u8 pad15C8[8];
-    u8 buf15D0[0xB0];
-    u8 buf1680[0x140];
-    u8 buf17C0[0x40];
-    float f1800;
+    P8Fade fade;                      /* 0x15D0 */
+    u8 pad1610[0x70];
+    Burst impact;                     /* 0x1680 */
+    u8 pad17A8[0x18];
+    P8SoundSequence sound;            /* 0x17C0 */
+    u8 pad17F4[0x0C];
+    float yaw;                        /* 0x1800 */
     int w1804;
     float phase;
     int finished;

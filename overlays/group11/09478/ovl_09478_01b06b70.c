@@ -109,7 +109,7 @@ void zanmato_slash_flash_start(void)
     s2->translation[1] -= 0.5f;
     s2->rotation[1] = g->scene.heading;
 
-    v0 = &g->scene.effects.screen.color;
+    v0 = &g->scene.effects.screen.flashes[0];
     v0->start[3] = 128;
     v0->start[2] = 128;
     v0->start[1] = 128;
@@ -122,7 +122,7 @@ void zanmato_slash_flash_start(void)
     v0->blend = 72;
     v0->fix = 0;
     effect_color_flash_start(v0, 20);
-    effect_screen_fade_gray_start(g->scene.effects.screen.sub17F0, 30, 0, 0.7f, 0.5f);
+    effect_screen_fade_gray_start(&g->scene.effects.screen.fades[1], 30, 0, 0.7f, 0.5f);
 }
 
 void zanmato_blade_draw_task(void)

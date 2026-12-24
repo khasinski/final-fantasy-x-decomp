@@ -17,6 +17,17 @@ typedef struct RazziaSpan {
     u8 pad15C[4];
 } RazziaSpan;
 
+typedef struct RazziaSpanInit {
+    RazziaSpan *span;
+    EgoNode *parent;
+    EgoVec *start;
+    EgoVec *width;
+    EgoVec *end;
+    int horizontal;
+} RazziaSpanInit;
+
+extern void EgoMovMat_init(RazziaSpanInit *);
+
 /* Plays the motions of Sandy. */
 typedef struct {
     EgoTask task;

@@ -1,30 +1,17 @@
-#include "common.h"
+#include "animated_particle.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x10];
-    float pos[4];
-    float vel[4];
-    int max_life;
-    int life;
-    int flags;
-    u8 pad3c[0x34];
-    float scale;
-    float rot;
-    int rgb[3];
-} PartItem_09713_14a0;
-
 extern float D_518;
 extern float D_520;
 extern float D_528;
 extern float D_530;
 extern char D_STR[];
 extern int func_DBG(char *, ...);
-extern PartItem_09713_14a0 *anim_particle_pool_alloc(void *, void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 
 void yu_yevon_tail_genko_spawn_white(void *a0, void *a1, float *a2)
 {
-    PartItem_09713_14a0 *p;
+    AnimatedParticle *p;
 
     p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
@@ -32,13 +19,13 @@ void yu_yevon_tail_genko_spawn_white(void *a0, void *a1, float *a2)
         return;
     }
     p->flags = 2;
-    p->max_life = p->life = (int)D_528;
+    p->life = p->remaining = (int)D_528;
     p->pos[0] = a2[0] + D_518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->pos[1] = a2[1] + D_518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->pos[2] = a2[2] + D_518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->vel[0] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->vel[1] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->vel[2] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->rot = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->scale = D_520 * 0.899999976f + (D_520 * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
+    p->velocity[0] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[1] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[2] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = D_520 * 0.899999976f + (D_520 * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
 }

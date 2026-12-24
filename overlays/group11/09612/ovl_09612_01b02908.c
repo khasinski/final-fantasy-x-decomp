@@ -35,7 +35,7 @@ void ifrit_summon_spawn_rising_sparks(void) {
             }
             tex = particle_mgr_get_shape_anim(&g_particle_mgr_cfg1, 2);
             shape_player_init(&p->animation, *tex);
-            copy_vec(p->pos, s->vec1500);
+            copy_vec(p->pos, s->position);
             p->pos[1] += op_random(20.0f) - 30.0f;
             r = op_random(3.14159274f);
             sceVu0RotMatrixY(mat1, mat0, r);
@@ -64,14 +64,14 @@ void ifrit_summon_spawn_rising_sparks(void) {
 
 void dark_ifrit_summon_ascent_step(void) {
     PartScene9612 *s = g_scene_work;
-    s->vec1500[1] -= 1.0f;
+    s->position[1] -= 1.0f;
 }
 
 void ifrit_summon_pillar_flame_start(void) {
     PartScene9612 *s = g_scene_work;
     P8PObj *obj = &s->parts.objects[6];
     particle_mgr_start(&g_particle_mgr_cfg2, obj, 1, 0, 0, 0, 0.055f);
-    copy_vec(obj->trans.f, s->vec1500);
-    obj->rot.v.y = s->f1800;
+    copy_vec(obj->trans.f, s->position);
+    obj->rot.v.y = s->yaw;
     obj->trans.f[1] += 20.0f;
 }

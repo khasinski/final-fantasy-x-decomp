@@ -3,7 +3,9 @@
 
 /* More vector operations of the rc library (rcbg, rcef, rcfx), next to RC_VEC3_* in vu0.h: one asm block each on $vf31/$vf30.
  * They are macros and name their sources before the destination, both for the register allocation of the PS2 build.
- * A scale factor is a float or an integer that holds the bits of one. */
+ * A scale factor is a float or an integer that holds the bits of one.
+ * RC_VEC3_SCALE_INPLACE is under .set noreorder: at the end of a function the retail code has a nop in the delay slot of jr $ra,
+ * where the assembler would else move the store. */
 
 #include "vu0.h"
 
@@ -35,7 +37,8 @@
     __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tvsub.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%2)" \
                      : : "r"(a), "r"(b), "r"(dst) : "memory")
 #define RC_VEC3_SCALE_INPLACE(v, s) \
-    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)" \
+    __asm__ volatile(".set noreorder\n\tlqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\t" \
+                     "sqc2 $vf31, 0(%0)\n\t.set reorder" \
                      : : "r"(v), "r"(s) : "memory")
 #define RC_VEC3_SCALE_F(dst, src, f, i) \
     __asm__ volatile("mfc1 %0, %1\n\tlqc2 $vf31, 0(%2)\n\tqmtc2.ni %0, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\t" \
@@ -53,19 +56,6 @@
 #define RC_VEC3_SCALE_INPLACE(v, s) vu0m_scale(v, v, VU0M_RAW(s), 3)
 #define RC_VEC3_SCALE_F(dst, src, f, i) (vu0m_scale(dst, src, f, 3), VU0M_SET_RAW(i, f))
 #define RC_VEC3_ADD_VF31(a, b) (vu0_regs.vf[31] = vu0m_addv(vu0m_load(a), vu0m_load(b), 3))
-#endif
-
-/* RC_CLIP_NEXT(v, flags): flags = clip tests of m * *v++, with m from vu0_clip_begin (bits as in VU0_CLIP_NEXT; on the PS2 the
- * bits above 5 hold the three tests before). */
-#if VU0_ASM
-#define RC_CLIP_NEXT(v, flags) \
-    __asm__ volatile( \
-        "lqc2 $vf8, 0(%2)\n\taddi %0, %0, 0x10\n\tvmulax.xyzw ACC, $vf4, $vf8x\n\tvmadday.xyzw ACC, $vf5, $vf8y\n\t" \
-        "vmaddaz.xyzw ACC, $vf6, $vf8z\n\tvmaddw.xyzw $vf9, $vf7, $vf8w\n\tvclipw.xyz $vf9, $vf9w\n\t" \
-        "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2.ni %1, $vi18" \
-        : "+r"(v), "=r"(flags) : "r"(v) : "memory")
-#else
-#define RC_CLIP_NEXT(v, flags) ((flags) = vu0m_clip_flags(&vu0_regs.vf[4], v), (v) = (void *)((u8 *)(v) + 16))
 #endif
 
 /* Inline function forms of the same operations. With an array element as argument the PS2 compiler adds index and base in the other
