@@ -2,54 +2,36 @@
 /* 09421 particle spawner task (596 B). */
 
 #include "vu0.h"
+#include "pollen.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x130];
-    float pos2[4];
-    s32 w140;
-    s32 w144;
-} Ovl09421Ctx_0f00;
-
-typedef struct {
-    u8 pad00[0x14];
-    Ovl09421Ctx_0f00 *w14;
-} Ovl09421TaskObj;
-
-typedef struct {
-    void *w00;
-} OvlTex;
-
-extern u8 g_ovl_mgr[];
-
-extern void effect_task_free(Ovl09421TaskObj *);
-extern OvlTex *particle_mgr_get_shape_anim(void *, s32);
+extern void effect_task_free(P8Task *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void pollen_emit_cloud_task(Ovl09421TaskObj *task)
+void pollen_emit_cloud_task(P8Task *task)
 {
-    Ovl09421Ctx_0f00 *ctx = task->w14;
-    float *pos2;
+    PollenTarget *target = task->arg.work;
+    float *position;
     s32 i;
     u8 *color;
     AnimatedParticleSlot *p;
 
-    if (ctx->w140 > 0) {
-        ctx->w140--;
+    if (target->cloudDelay > 0) {
+        target->cloudDelay--;
         return;
     }
-    ctx->w144--;
-    if (ctx->w144 <= 0) {
+    target->cloudFrames--;
+    if (target->cloudFrames <= 0) {
         effect_task_free(task);
         return;
     }
-    pos2 = ctx->pos2;
+    position = target->cloudPosition;
     for (i = 0; i < 1 && (p = animated_particle_pool_alloc()) != 0; i++) {
-        ShapeAnimation *animation = particle_mgr_get_shape_anim(g_ovl_mgr, 0)->w00;
+        ShapeAnimation *animation = *particle_mgr_get_shape_anim(&g_ovl_mgr, 0);
 
         shape_player_init(&p->animation, animation);
-        MMI_COPY_VEC_A3(p->pos, pos2);
+        MMI_COPY_VEC_A3(p->pos, position);
         p->pos[0] += op_random(20.0f);
         p->pos[1] += op_random(5.0f);
         p->pos[2] += op_random(20.0f);

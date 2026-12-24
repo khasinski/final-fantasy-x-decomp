@@ -5,9 +5,9 @@ extern void effect_task_free(void *);
 
 void shiva_summon_crystal_draw_stop(void)
 {
-    MeshEffect09630 *s0 = g_scene_work;
-    if (s0->meshTask != 0) {
-        effect_task_free(s0->meshTask);
-        s0->meshTask = 0;
+    MeshEffect09630 *work = g_scene_work;
+    if (work->meshTask != 0) {
+        effect_task_free(work->meshTask);
+        work->meshTask = 0;
     }
 }

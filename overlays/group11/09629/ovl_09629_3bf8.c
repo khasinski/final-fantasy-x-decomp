@@ -1,5 +1,5 @@
 /* Group 11 effect 09629 (overdrive Draws Sword of Auron): the scene. */
-#include "../../ego_init.h"
+#include "draws_sword_tasks.h"
 #include "light_pulse.h"
 #include "ovl_resident.h"
 
@@ -20,14 +20,12 @@ typedef struct SceneWork {
     EgoStdMat partMat;          /* 0x340 */
     EgoNdPart part;             /* 0x490 */
     EgoSe se[2];                /* 0x590 */
-    u8 trail[0xE6C];            /* 0x600 draws_sword_blade_trail_task */
-    s32 trailState;             /* 0x146C */
-    u8 pad1470[0x10];
+    TrailWork trail;            /* 0x600 */
     u8 glow[0x100];             /* 0x1480 draws_sword_chr_glow_task */
     LightPulse light;           /* 0x1580 */
     u8 pad165C[4];
-    u8 fpEnable[8][0x44];       /* 0x1660 draws_sword_fp_enable_task */
-    u8 aura[0x40];              /* 0x1880 draws_sword_aura_fp_task */
+    FpEnableWork fpEnable[8];   /* 0x1660 */
+    AuraFpWork aura;            /* 0x1880 */
 } SceneWork;
 
 extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */
@@ -46,9 +44,6 @@ extern u8 *MsGetBattleList(int list, int *count);
 extern struct Chr *MsGetChrHandle(int id);
 extern int MsSetChrVisible(int id, int visible);
 
-extern void draws_sword_blade_trail_start(void *trail, EgoChr *caster);
-extern void draws_sword_fp_enable_start(void *work, int index);
-extern void draws_sword_aura_fp_start(void *work);
 extern void draws_sword_chr_glow_start(void *work, EgoChr *caster, EgoStdMat *mat, void *a3, int a4);
 
 void draws_sword_scene_task(EgoTaskCall *call)
@@ -100,62 +95,62 @@ retry:
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 40:
-        draws_sword_fp_enable_start(work->fpEnable[0], 0);
+        draws_sword_fp_enable_start(&work->fpEnable[0], 0);
         work->frames = 30;
         work->state++;
         break;
     case 41:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[1], 1);
+            draws_sword_fp_enable_start(&work->fpEnable[1], 1);
             work->frames = 30;
             work->state++;
         }
         break;
     case 42:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[2], 2);
+            draws_sword_fp_enable_start(&work->fpEnable[2], 2);
             work->frames = 30;
             work->state++;
         }
         break;
     case 43:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[3], 3);
+            draws_sword_fp_enable_start(&work->fpEnable[3], 3);
             work->frames = 30;
             work->state++;
         }
         break;
     case 44:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[4], 4);
+            draws_sword_fp_enable_start(&work->fpEnable[4], 4);
             work->frames = 30;
             work->state++;
         }
         break;
     case 45:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[5], 5);
+            draws_sword_fp_enable_start(&work->fpEnable[5], 5);
             work->frames = 30;
             work->state++;
         }
         break;
     case 46:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[6], 6);
+            draws_sword_fp_enable_start(&work->fpEnable[6], 6);
             work->frames = 30;
             work->state++;
         }
         break;
     case 47:
         if (work->frames <= 0) {
-            draws_sword_fp_enable_start(work->fpEnable[7], 7);
+            draws_sword_fp_enable_start(&work->fpEnable[7], 7);
             work->frames = 50;
             work->state++;
         }
         break;
     case 48:
         if (work->frames <= 0) {
-            draws_sword_aura_fp_start(work->aura);
+            draws_sword_aura_fp_start(&work->aura);
             work->frames = 70;
             work->state = 10;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -183,7 +178,7 @@ retry:
             ego_se_init(&work->se[1], &g_scene_root, &work->partMat, &g_root_pos, g_effect_oef2, 2);
             ego_se_start(&work->se[1], 0);
             ego_part_init(&work->part, &g_effect_root, &work->partMat, g_particle_cfg, &g_particle_heap_mgr, 0);
-            draws_sword_blade_trail_start(work->trail, &work->caster);
+            draws_sword_blade_trail_start(&work->trail, &work->caster);
             work->frames = 120;
             work->state++;
         }
@@ -197,7 +192,7 @@ retry:
 
     case 10000:
         if (MsEffectCheckMotion(g_caster_id) != 0) {
-            work->trailState = 10000;
+            work->trail.state = 10000;
             {
                 int count;
                 u8 *id = MsGetBattleList(9, &count);

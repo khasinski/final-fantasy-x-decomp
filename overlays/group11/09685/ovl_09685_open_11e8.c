@@ -1,34 +1,15 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09685
  * .text: 0x01B011E8..0x01B01778 (7 functions).
  */
-#include "common.h"
+#include "particle_runtime.h"
+#include "animated_particle.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct PObj9685 {
-    u8 pad00[0x10];
-    float x, y, z, w;
-    float vx, vy, vz, vw;
-    s32 w30, w34, w38;
-    u8 pad3c[0x34];
-    float f70, f74;
-    u8 pad78[0x18];
-    s32 c90, c94, c98, c9c;
-    s32 ca0, ca4, ca8, cac;
-    float fb0, fb4;
-} PObj9685;
-
-typedef struct DrawCtx_09685 {
-    u16 h00;
-    u16 h02;
-    u32 w04;
-    u8 pad08[0x28];
-} DrawCtx_09685;
-
 extern u8 *g_anim_particle_packet_buf;
 extern u8 *g_anim_particle_packet_ptr;
 extern void *g_trail_shape_anim;
-extern DrawCtx_09685 g_shape_draw_work;
+extern ShapeDrawWork g_shape_draw_work;
 extern void *g_trail_particles;
 extern u8 g_trail_particle_pool[];
 extern void *g_ball_chr;
@@ -45,7 +26,7 @@ extern void effect_debug_log(const char *);
 extern void effect_debug_error(const char *);
 extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
-extern PObj9685 *anim_particle_pool_alloc(void *, void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern u8 *anim_particle_pool_draw(void *, void *, void *, float);
 extern void anim_particle_pool_set_forces(void *, int, float, float);
 extern void timed_effect_ring_update(void *);
@@ -55,38 +36,38 @@ struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
+void jecht_shot_trail_spawn_particle(void *pool, void *shape_anim, float *pos)
 {
-    PObj9685 *p;
+    AnimatedParticle *p;
     float f;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return;
     }
-    p->w34 = 0x10;
-    p->w30 = 0x10;
-    p->w38 = 0xC;
-    p->x = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->y = pos[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->z = pos[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->vx = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->vy = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->vz = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->f74 = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->f70 = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
+    p->remaining = 0x10;
+    p->life = 0x10;
+    p->flags = 0xC;
+    p->pos[0] = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->pos[1] = pos[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->pos[2] = pos[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->velocity[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->velocity[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->velocity[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
     f = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
-    p->c90 = 0x62;
-    p->c94 = 0x74;
-    p->c98 = 0xBA;
-    p->c9c = 0x10;
-    p->ca0 = 0x2B;
-    p->ca4 = 0x2A;
-    p->ca8 = 0x6B;
-    p->cac = 0;
-    p->fb0 = f;
-    p->fb4 = f * 4.0f;
+    p->color0[0] = 0x62;
+    p->color0[1] = 0x74;
+    p->color0[2] = 0xBA;
+    p->color0[3] = 0x10;
+    p->color1[0] = 0x2B;
+    p->color1[1] = 0x2A;
+    p->color1[2] = 0x6B;
+    p->color1[3] = 0;
+    p->scale0 = f;
+    p->scale1 = f * 4.0f;
 }
 
 int jecht_shot_trail_init(void)
@@ -98,8 +79,8 @@ int jecht_shot_trail_init(void)
     }
     g_trail_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     memset(&g_shape_draw_work, 0, 0x30);
-    g_shape_draw_work.h02 = 0x80;
-    g_shape_draw_work.w04 = 0x80808080;
+    g_shape_draw_work.draw.flags = 0x80;
+    g_shape_draw_work.draw.color = 0x80808080;
     anim_particle_pool_init(g_trail_particle_pool, g_trail_particles, 0x64);
     anim_particle_pool_set_forces(g_trail_particle_pool, 0, 0.0f, 0.0f);
     return 1;

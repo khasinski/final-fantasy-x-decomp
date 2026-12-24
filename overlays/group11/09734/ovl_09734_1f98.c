@@ -37,18 +37,18 @@ static __inline__ void load_se(void **dst, void *res, int idx)
     *dst = op_oef2_a_get(res, 6, idx);
 }
 
-int candle_effect_setup(int a0)
+int candle_effect_setup(int effect_id)
 {
     float mat[4][4];
-    int sp40;
-    int sp44;
+    int target_count;
+    int added_status2;
     u8 *p;
 
     g_particle_heap_buf = g_work_mem;
     g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
     g_model_draw_work_buf = g_ppp_packet_buf + 0x80000;
     g_reaper_mdc_buf = g_model_draw_work_buf + 0x80000;
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_effect_oef2 = &g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
@@ -62,7 +62,7 @@ int candle_effect_setup(int a0)
     ChN_ReadSystemMGRPstart(0x3015, 1);
     g_caster_id = MsGetEff2Chr(g_effect_id);
     g_caster_chr = MsGetChrHandle(g_caster_id);
-    p = MsGetTargetList(g_effect_id, &sp40);
+    p = MsGetTargetList(g_effect_id, &target_count);
     g_target_id = *p;
     g_target_chr = MsGetChrHandle(g_target_id);
     Ch_GetRootGlobalMatrix(g_target_chr, mat);
@@ -73,9 +73,9 @@ int candle_effect_setup(int a0)
     g_target_thickness = Ch_GetThicknessBtl(g_target_chr);
     g_target_height = Ch_GetFixHeight(g_target_chr);
     doom_compute_anchor_pos(g_reaper_pos, g_target_chr);
-    MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &sp44, 0, 0, 0);
+    MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &added_status2, 0, 0, 0);
     {
-        int f = (sp44 >> 14) & 1;
+        int f = (added_status2 >> 14) & 1;
         g_doom_inflicted = f;
     }
     timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, 7);

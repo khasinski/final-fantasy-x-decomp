@@ -23,7 +23,7 @@ extern s32 effect_script_run(EffectScript *);
 
 void reels_overdrive_build_target_slots(void);
 
-void reels_overdrive_script_task(P8Task *arg0) {
+void reels_overdrive_script_task(P8Task *task) {
     FlightScene *work = g_scene;
 
     shape_draw_work_reset();
@@ -54,7 +54,7 @@ void reels_overdrive_script_task(P8Task *arg0) {
             if (work->next >= work->count) {
                 work->done = 1;
                 reels_scene_cleanup_unpause();
-                effect_task_free(arg0);
+                effect_task_free(task);
             } else {
                 work->state = 2;
             }

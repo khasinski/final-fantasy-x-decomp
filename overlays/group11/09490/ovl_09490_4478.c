@@ -18,14 +18,14 @@ extern void effect_get_light_dir_mtx(Mtx4);
 
 void blitz_weapon_draw_mdc(float *angles, float *position, s32 alpha) {
     OverlayDraw draw;
-    Mtx4 mtx0;
-    Mtx4 mtx1;
-    Mtx4 mtx2;
-    Mtx4 mtx3;
-    Mtx4 mtx4;
-    Mtx4 mtx5;
-    struct Chr *ch;
-    float s;
+    Mtx4 world;
+    Mtx4 screenWorld;
+    Mtx4 screen;
+    Mtx4 camera;
+    Mtx4 lightColors;
+    Mtx4 lightDirections;
+    struct Chr *chr;
+    float scale;
 
     draw.flags = 0x1C;
     draw.packetStart = Sg_PacketGetPtr();
@@ -54,33 +54,33 @@ void blitz_weapon_draw_mdc(float *angles, float *position, s32 alpha) {
     draw.clear48 = 0.0f;
     draw.lightLevel = 0;
 
-    ch = effect_caster_weapon_get_handle();
-    sceVu0UnitMatrix(mtx0);
-    s = Ch_GetDataScale(ch) * 0.001f;
-    mtx0[0][0] = mtx0[1][1] = mtx0[2][2] = s;
-    mtx0[0][0] *= Ch_GetScaleX(ch);
-    mtx0[1][1] *= Ch_GetScaleY(ch);
-    mtx0[2][2] *= Ch_GetScaleZ(ch);
+    chr = effect_caster_weapon_get_handle();
+    sceVu0UnitMatrix(world);
+    scale = Ch_GetDataScale(chr) * 0.001f;
+    world[0][0] = world[1][1] = world[2][2] = scale;
+    world[0][0] *= Ch_GetScaleX(chr);
+    world[1][1] *= Ch_GetScaleY(chr);
+    world[2][2] *= Ch_GetScaleZ(chr);
 
-    mtx_rot_zxy(mtx0, angles);
-    MMI_COPY_VEC_A3(mtx0[3], position);
+    mtx_rot_zxy(world, angles);
+    MMI_COPY_VEC_A3(world[3], position);
 
-    effect_copy_screen_camera_mtx(mtx2, mtx3);
-    sceVu0MulMatrix(mtx1, mtx3, mtx0);
-    sceVu0MulMatrix(mtx1, mtx2, mtx1);
-    effect_get_light_color_mtx(mtx4);
-    effect_get_light_dir_mtx(mtx5);
+    effect_copy_screen_camera_mtx(screen, camera);
+    sceVu0MulMatrix(screenWorld, camera, world);
+    sceVu0MulMatrix(screenWorld, screen, screenWorld);
+    effect_get_light_color_mtx(lightColors);
+    effect_get_light_dir_mtx(lightDirections);
 
-    draw.matrix = mtx1;
-    draw.lightColors = mtx4;
-    draw.lightPositions = mtx5;
-    draw.localMatrix = mtx0;
+    draw.matrix = screenWorld;
+    draw.lightColors = lightColors;
+    draw.lightPositions = lightDirections;
+    draw.localMatrix = world;
 
-    Ch_TextureSetImageBase(ch, -1, 0x3C00);
-    Ch_TextureSetClutBase(ch, -1, 0x2EE0);
-    Ch_TextureLoadImage(ch, -1);
-    Ch_TextureLoadClut(ch, -1);
-    op1_mdc_draw(g_weapon_mdc, mdcRequest(&draw), mtx0, mtx3, mtx2);
-    Ch_TextureSetImageBase(ch, -1, -1);
-    Ch_TextureSetClutBase(ch, -1, -1);
+    Ch_TextureSetImageBase(chr, -1, 0x3C00);
+    Ch_TextureSetClutBase(chr, -1, 0x2EE0);
+    Ch_TextureLoadImage(chr, -1);
+    Ch_TextureLoadClut(chr, -1);
+    op1_mdc_draw(g_weapon_mdc, mdcRequest(&draw), world, camera, screen);
+    Ch_TextureSetImageBase(chr, -1, -1);
+    Ch_TextureSetClutBase(chr, -1, -1);
 }

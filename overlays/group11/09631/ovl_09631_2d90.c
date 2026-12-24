@@ -15,7 +15,7 @@ void bahamut_summon_fading_model_task(P8Task *);
 void bahamut_summon_start_lit_descent(void)
 {
     DarkBahamutWork *scene = g_scene_work;
-    void *s4;
+    void *tex;
     ModelTrail *trail;
     FadeActor *first;
     FadeActor *second;
@@ -23,10 +23,10 @@ void bahamut_summon_start_lit_descent(void)
     P8Task *t;
     int i;
 
-    s4 = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
+    tex = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
-        model_trail_init(trail, s4);
+        model_trail_init(trail, tex);
         trail->steps = 0x96;
         trail->spacing = 2.0f;
         trail->startColor.rgba[3] = 0x18;
