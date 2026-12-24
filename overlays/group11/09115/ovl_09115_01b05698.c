@@ -139,29 +139,18 @@ again:
     case 10: /* Spawn three more follower pairs as the lead follower advances. */
         if (g_orbit_stream_positions[0][0].progress - work->previousProgress >= work->scale * 0.05f) {
             OrbitNode *orbit = &g_orbit_circle;
-            /* DEBT(REG): keep g_effect_root in $18 (s2) across both p6_11798 calls in case 10. */
-            register void *pAA8 __asm__("$18");
             work->scale *= 0.9f;
             {
                 s32 idx = work->pairIndex;
                 OrbitFollower *f0 = &g_orbit_stream_positions[0][0];
-                OrbitFollower *o40 = &g_orbit_stream_positions[0][1] + idx;
-                EgoVec *o30 = &g_orbit_stream_scales[0][1] + idx;
-                EgoNode *a88 = &g_scene_root;
-                EgoStdMat *oE7 = &g_orbit_stream_mats[0][1] + idx;
-                EgoNdPart *o100;
-                EgoIVec *rot;
+                OrbitFollower *o40 = &g_orbit_stream_positions[0][idx + 1];
+                EgoNdPart *o100 = &g_orbit_stream_parts[0][idx + 1];
+                EgoVec *o30 = &g_orbit_stream_scales[0][idx + 1];
+                EgoStdMat *oE7 = &g_orbit_stream_mats[0][idx + 1];
+                EgoIVec *rot = &g_orbit_stream_rots[0];
+                work->previousProgress = f0->progress;
 
-                {
-                    float prog = f0->progress;
-                    rot = &g_orbit_stream_rots[0];
-                    /* DEBT(ORDER): delay o100 (idx << 8) until f0->progress loads so high(g_scene_root) precedes high(g_orbit_stream_parts+256) and mult1 stays in $4. */
-                    __asm__("" : "+r"(idx) : "f"(prog));
-                    work->previousProgress = prog;
-                    o100 = &g_orbit_stream_parts[0][1] + idx;
-                }
-
-                ego_vec_init(o30, a88);
+                ego_vec_init(o30, &g_scene_root);
                 o30->v.x = 1.0f;
                 o30->v.y = 1.0f;
                 o30->v.z = 1.0f;
@@ -173,8 +162,7 @@ again:
 
                 ego_std_mat_init(oE7, &g_scene_root, &g_root_mat, (EgoVec *)o40, rot, o30);
                 oE7->order = 0;
-                pAA8 = &g_effect_root;
-                ego_part_init(o100, pAA8, oE7, g_particle_cfg, &g_particle_heap_mgr, g_orbit_follower_particle_ids[work->pairIndex]);
+                ego_part_init(o100, &g_effect_root, oE7, g_particle_cfg, &g_particle_heap_mgr, g_orbit_follower_particle_ids[work->pairIndex]);
             }
             {
                 s32 idx = work->pairIndex;
@@ -197,7 +185,7 @@ again:
 
                 ego_std_mat_init(oE7, &g_scene_root, &g_root_mat, (EgoVec *)o40, rot, o30);
                 oE7->order = 0;
-                ego_part_init(o100, pAA8, oE7, g_particle_cfg, &g_particle_heap_mgr, g_orbit_follower_particle_ids[work->pairIndex]);
+                ego_part_init(o100, &g_effect_root, oE7, g_particle_cfg, &g_particle_heap_mgr, g_orbit_follower_particle_ids[work->pairIndex]);
             }
 
             if (++work->pairIndex >= 3) {
