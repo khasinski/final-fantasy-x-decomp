@@ -1,6 +1,7 @@
 /* The effect of Extract Power, Mana, Speed and Ability (09744 to 09747): the target flashes and one particle plays on it.
  * The includer defines EXTRACT_INIT, EXTRACT_UPDATE, EXTRACT_DRAW and EXTRACT_PART (index of the particle). */
 #include "particle_runtime.h"
+#include "particle_slot_pose.h"
 #include "ffx/particle_step.h"
 #include "oef_overlay.h"
 
@@ -39,19 +40,7 @@ void particle_slot_start_transform(Slot80 *slot, int part,
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(slot, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, part), 1);
-    slot->pose.angles[0] = (int)rx;
-    slot->pose.angles[1] = (int)ry;
-    slot->pose.position.x = x;
-    slot->pose.angles[2] = (int)rz;
-    slot->pose.position.y = y;
-    slot->pose.position.z = z;
-    slot->pose.scale[0] = sx;
-    slot->pose.scale[1] = sy;
-    slot->pose.scale[2] = sz;
-    slot->pose.position.w = 1.0f;
-    slot->slotIndex = 1;
-    slot->pose.angles[3] = 1;
-    slot->pose.scale[3] = 1.0f;
+    SetSlotTransform(slot, x, y, z, rx, ry, rz, sx, sy, sz);
 }
 
 void particle_slot_update_active(Slot80 *slot)

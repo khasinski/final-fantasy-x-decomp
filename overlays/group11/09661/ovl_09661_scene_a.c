@@ -1,12 +1,10 @@
-#include "ffx/particle_step.h"
 /* EE battle-effect overlay 09661: byte-exact C.
  * .text 0x01B008A0..0x01B00BB4.
  * Shared vector/matrix, particle scene, and timed callback helpers.
  */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_slot_pose.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
@@ -14,8 +12,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_dead_init[];
 extern void *g_lulu_chr;
 extern char g_msg_pc_lulu[];
@@ -47,22 +43,13 @@ int dome_death_dissolve_update(Slot80 *slot)
     pppSetMatrix(slot);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(slot, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(slot);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppStartPart(slot, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    }
-    return 1;
+    return RunLoopingPart(slot, 0);
 }
 
 int dome_death_dissolve_close(Slot80 *slot)
 {
     effect_debug_log(g_msg_s1_dead_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(slot);
-    return 1;
+    return FreePart(slot);
 }
 
 int dome_death_effect_init(int id)

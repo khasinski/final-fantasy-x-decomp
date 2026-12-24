@@ -4,35 +4,12 @@
 #include "ovl_globals.h"
 #include "ovl_resident.h"
 #include "particle_runtime.h"
+#include "particle_slot_pose.h"
 #include "particle_step.h"
 
 /* Particles of the scenes with one heap and one configuration (09580, 09581, 09583, 09584, 09702, 09705, 09708 to 09710, 09713). */
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
-
-/* The pose is set after _pppStartPart. That call stands in the units: gcc does not inline a helper that ends in a call, and with
- * the position as arguments of the same helper the numbers would be loaded before the call. */
-static inline void SetPartPosition(Slot80 *slot, float x, float y, float z)
-{
-    slot->pose.position.x = x;
-    slot->pose.position.y = y;
-    slot->pose.position.z = z;
-    slot->pose.position.w = 1.0f;
-}
-
-static inline void SetPartAngles(Slot80 *slot, int x, int y, int z)
-{
-    slot->pose.angles[0] = x;
-    slot->pose.angles[1] = y;
-    slot->pose.angles[2] = z;
-    slot->pose.angles[3] = 1;
-}
-
-static inline void SetPartScale(Slot80 *slot, float scale)
-{
-    slot->pose.scale[2] = slot->pose.scale[1] = slot->pose.scale[0] = scale;
-    slot->pose.scale[3] = 1.0f;
-}
 
 /* One step at the pose of the slot. Returns whether the particle is still running. */
 static inline int RunPart(Slot80 *slot)
