@@ -363,8 +363,7 @@ static inline void VU0_LERP3_256(void *dst, const void *a, const void *b, const 
  * soff(src) and the result is stored at doff(dst).
  *   VU0_FTOI0_CLAMP255_SB   byte  = (int)max(min(f, 255.0), 0.0)
  *   VU0_FTOI0_SHL16_SW      word  = (int)f << 16
- * DEBT(REG): the scratch GPRs are $v0/$v1 as in the original blocks; dst is an in/out operand there (the caller
- * keeps its own copy of the pointer for these blocks). */
+ * DEBT(REG): the conversion uses $v0 for the value and only the clamp needs $v1 for the upper limit. */
 #if VU0_ASM
 #define VU0_FTOI0_CLAMP255_SB(dst, doff, src, soff) \
     __asm__ volatile( \
@@ -387,7 +386,7 @@ static inline void VU0_LERP3_256(void *dst, const void *a, const void *b, const 
         "qmfc2.ni $2, $vf31\n" \
         "dsll $2, $2, 16\n" \
         "sw $2, %2(%0)" \
-        : : "r"(dst), "r"(src), "i"(doff), "i"(soff) : "$2", "$3", "memory")
+        : : "r"(dst), "r"(src), "i"(doff), "i"(soff) : "$2", "memory")
 #else
 static inline void VU0_FTOI0_CLAMP255_SB(void *dst, int doff, const void *src, int soff)
 {
@@ -932,13 +931,12 @@ static inline void YIR_CULL_XFORM(const void *pos, const void *rad, const void *
 }
 #endif
 /* Named block (§4 rule 5): out.x = length of $vf5.xyz (.word = vsqrt Q, $vf5x).
- * DEBT(FAKE): no "memory" clobber although the block stores to out: with the clobber GCSE drops the c[2] value the
- * original keeps in a register across the block.  out is only read after the block, never cached before it. */
+ * sqc2 writes a full quadword. The address register and memory output describe the same aligned vector. */
 #if VU0_ASM
 #define YIR_VF5_LENGTH(out) \
     __asm__ volatile("vmul.xyz $vf5, $vf5, $vf5\n\tvaddz.y $vf5, $vf5, $vf5z\n\tvaddy.x $vf5, $vf5, $vf5y\n" \
-                     "\t.word 0x4A0503BD\n\tvwaitq\n\tvaddq.x $vf5, $vf0, Q\n\tsqc2 $vf5, 0(%0)" \
-                     : : "r"(out))
+                     "\t.word 0x4A0503BD\n\tvwaitq\n\tvaddq.x $vf5, $vf0, Q\n\tsqc2 $vf5, 0(%1)" \
+                     : "=m"(*(u_long128 *)(out)) : "r"(out))
 #else
 /* the asm stores the whole register: (length, y * y + z * z, z * z, w) */
 static inline void YIR_VF5_LENGTH(void *out)
@@ -1320,13 +1318,19 @@ static inline void vu0_scale_basis_vf9(void *dst, const void *src, const void *s
 /* out = (length of v.xyz, v.y * v.y, v.z * v.z, v.w): callers only use x ($vf9/$vf10).
  * VU0_LENGTH_XYZ_TO is the
  * macro form, for pointers in variables tied to a hard register (an inline function would copy them to another one).
- * VU0_LENGTH_XYZ_TO_V0 also names $v0 as scratch, which the original block does not use but evidently declared. */
+ * VU0_LENGTH_XYZ_TO_V0 also names $v0 as scratch, which the original block does not use but evidently declared.
+ * It writes 16 bytes at out, but has no "memory" clobber, as in the original: there gcc keeps the result of the first
+ * block in $f0 over the next two, which write new lengths to the same address, and never loads it again:
+ *   pppDrawMdlInfDraw     load 0x273DB0, blocks store at 0x273DD8 and 0x273E00, $f0 stored at 0x273DDC and 0x273E20
+ *   pppDrawMdlCameraDraw  load 0x275790, blocks store at 0x2757BC and 0x2757E8, $f0 stored at 0x2757C0 and 0x2757F8
+ * So C that reads out again after a second block with the same out sees the first length on the EE. All users were
+ * looked at for this: they read out once, use the first length openly, or have a comment (and HOST_ONLY where it matters). */
 #if VU0_ASM
 #define VU0_LENGTH_XYZ_TO_INSNS(out, v) \
     "lqc2 $vf10, 0(" v ")\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\tvaddx.y $vf9, $vf9, $vf9x\n\t" \
     "vaddy.z $vf9, $vf9, $vf9y\n\tvsqrt Q, $vf9z\n\tvwaitq\n\tvaddq.x $vf10, $vf0, Q\n\tsqc2 $vf10, 0(" out ")"
 #define VU0_LENGTH_XYZ_TO(out, v) __asm__ volatile(VU0_LENGTH_XYZ_TO_INSNS("%1", "%0") : : "r"(v), "r"(out) : "memory")
-#define VU0_LENGTH_XYZ_TO_V0(out, v) __asm__ volatile(VU0_LENGTH_XYZ_TO_INSNS("%0", "%1") : : "r"(out), "r"(v) : "$2", "memory")
+#define VU0_LENGTH_XYZ_TO_V0(out, v) __asm__ volatile(VU0_LENGTH_XYZ_TO_INSNS("%0", "%1") : : "r"(out), "r"(v) : "$2")
 #else
 #define VU0_LENGTH_XYZ_TO(out, v) vu0_length_xyz_to(out, v)
 #define VU0_LENGTH_XYZ_TO_V0(out, v) vu0_length_xyz_to(out, v)
@@ -1659,7 +1663,8 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 
 /* Clear 20 or 32 bytes, or one 0x100-byte record */
 #if VU0_ASM
-#define MMI_ZERO_20(p) __asm__ volatile("sq $0, 0(%0); sw $0, 0x10(%0)" : : "r"(p) : "memory")
+#define MMI_ZERO_20(p) \
+    __asm__ volatile("sq $0, %0; sw $0, %1" : "=m"(*(u_long128 *)(p)), "=m"(((u32 *)(p))[4]) : : "memory")
 #define MMI_ZERO_32(p) __asm__ volatile("sq $0, 0(%0)\n\tsq $0, 0x10(%0)" : : "r"(p) : "memory")
 #define MMI_ZERO_256(p) \
     __asm__ volatile("sq $0, 0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\t" \

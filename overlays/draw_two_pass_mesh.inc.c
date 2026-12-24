@@ -45,17 +45,14 @@ extern void PROJECT_VERTICES(Vec *, Vec *, int);
 /* Face normal of the projected triangle (corners stay in vf22..vf24); returns its z. */
 static inline float face_z(Vec normal, Triangle *tri, Vec *projected)
 {
-    /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-    OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
-                tri->vertex[2] * 16 + (uptr)projected);
+    ovl_triangle_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]],
+                        projected[tri->vertex[2]]);
     return normal[2];
 }
 
 static inline void copy_qword(void *dst, void *src)
 {
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps scratchpad base 0x700001cc in t0 and loop index s4+1 in t1 (merging swaps t0/t1). */
-    MMI_COPY_LQ_A3(src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMatrix, Matrix light, Matrix texture,
@@ -73,8 +70,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     Qword *pkt;
     u64 tex;
     int full;
-    int i, k, info, cnt, left, next;
-    int j = 0;
+    int i, j, k, info, cnt, left;
     Submesh *sub;
     Group *grp;
     Triangle *tri;
@@ -88,8 +84,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     tex = *(u64 *)op_oef2_a_get(&TEXTURE_TABLE, 2, 14);
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
-    for (; j < 2; j = next) {
-        next = j + 1;
+    for (j = 0; j < 2; j++) {
         p = (j & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
         p->q = 0;
         p->w[0] = 0x700001CC;

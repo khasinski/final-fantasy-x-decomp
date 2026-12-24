@@ -14,7 +14,7 @@
 typedef struct MenuFont {
     u8 *pixels;
     u8 *widths;
-    u32 w8;
+    u32 pixelSize; /* bytes */
     s16 width;
     s16 height;
 } MenuFont;
@@ -256,10 +256,12 @@ void TOBtlDrawChangeSeqAnm0(int a, int b, int c);
 void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style);
 void TONumberFontString(const char *s, u8 *d);
 extern char g_TOSeqPrimMesTestStr[];
-typedef struct R4Rgb3 {
-    s8 c[3];
-} R4Rgb3; /* DEBT(NAME) */
-extern R4Rgb3 D_00571140;
+/* TOBtlPadScrollUp and TOBtlPadScrollDown copy {5, 4, 5} to the stack.
+ * Neither routine reads the local copy. */
+typedef struct BtlPadScrollData {
+    s8 values[3];
+} BtlPadScrollData;
+extern BtlPadScrollData D_00571140;
 
 #define R4PT(i) (g_TOMessageWindows[i])
 void TOFuncPadMessageSelect(int id);

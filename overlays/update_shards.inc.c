@@ -1,23 +1,21 @@
+/* The includer defines SHARD_WORK_TYPE, a type with focus, shards and damageDelay, or only SHARD_COUNTDOWN_OFFSET. */
 #include "animated_particle_slot.h"
+#include "ice_shard.h"
 #include "ffx/types.h"
 #include "vu0.h"
-/* Each record drives two transforms, a pair of mesh materials, and two independent UV phases. */
+#ifndef SHARD_WORK_TYPE
+#include "p8_types.h"
 typedef struct {
-    float pos[4], angles[4], velocity[4], acceleration[4], angularVelocity[4], angularAccel[4];
-    float lightAngles[4], lightStep[4], scale[4];
-    float uv[2], uvStep[2];
-    s32 fadeDuration, fadeLeft, hold, delay, scaleDuration, scaleLeft, color1, color2, material, drawFlags;
-    u8 pad[8];
-} Shard;
-typedef struct {
-    u8 data[0x9f0];
-    float origin[4];
-    Shard shards[100];
-    u8 rest[SHARD_COUNTDOWN_OFFSET - 0x5b40];
-    int countdown;
-} Work;
+    u8 pad0000[0x9F0];
+    P8Vec focus;            /* 0x09F0 */
+    IceShard shards[100];   /* 0x0A00 */
+    u8 pad5B40[SHARD_COUNTDOWN_OFFSET - 0x5B40];
+    int damageDelay;
+} ShardWork;
+#define SHARD_WORK_TYPE ShardWork
+#endif
 typedef float Matrix[4][4];
-extern Work *SHARD_WORK;
+extern SHARD_WORK_TYPE *SHARD_WORK;
 struct Oef2Hdr;
 extern struct Oef2Hdr SHARD_RESOURCES;
 extern u8 PARTICLE_MATERIALS[];
@@ -68,20 +66,20 @@ static inline float lerp(float a, float b, float t)
 {
     return (1.f - t) * a + t * b;
 }
-static inline float strength(Shard *s)
+static inline float strength(IceShard *s)
 {
     return lerp(.5f, 1.f, (float)s->scaleLeft / (float)s->scaleDuration);
 }
 void UPDATE_SHARDS(void)
 {
-    Work *w = SHARD_WORK;
+    SHARD_WORK_TYPE *w = SHARD_WORK;
     Matrix identity, scale, world, light;
     u64 tag0, tag1;
-    Shard *s;
+    IceShard *s;
     float k;
     AnimatedParticleSlot *p;
     int i;
-    if (w->countdown > 0 && --w->countdown == 0)
+    if (w->damageDelay > 0 && --w->damageDelay == 0)
         SET_TIMER(-5, 0);
     BEGIN_SHARDS();
     tag0 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 7);
@@ -126,7 +124,7 @@ void UPDATE_SHARDS(void)
         sceVu0RotMatrixZ(world, scale, s->angles[2]);
         sceVu0RotMatrixX(world, world, s->angles[0]);
         sceVu0RotMatrixY(world, world, s->angles[1]);
-        add(world[3], w->origin, s->pos);
+        add(world[3], w->focus.f, s->pos);
         wrapStep(&s->lightAngles[0], s->lightStep[0]);
         wrapStep(&s->lightAngles[1], s->lightStep[1]);
         wrapStep(&s->lightAngles[2], s->lightStep[2]);
@@ -151,7 +149,7 @@ void UPDATE_SHARDS(void)
         wrapUV(&s->uv[0], s->uvStep[0], 2.f);
         wrapUV(&s->uv[1], s->uvStep[1], 2.f);
         if (alpha > 0)
-            DRAW_SHARD(mesh, pass, world, light, tag0, tag1, alpha, c1, c2, s->drawFlags, s->uv[0], s->uv[1]);
+            DRAW_SHARD(mesh, pass, world, light, tag0, tag1, alpha, c1, c2, s->tint, s->uv[0], s->uv[1]);
     }
     END_SHARDS();
     for (i = 0; i < 2; i++) {
@@ -163,7 +161,7 @@ void UPDATE_SHARDS(void)
             continue;
         k = strength(s);
         INIT_MATERIAL(&p->animation, *GET_MATERIAL(PARTICLE_MATERIALS, 1));
-        add(p->pos, w->origin, s->pos);
+        add(p->pos, w->focus.f, s->pos);
         p->pos[0] += op_random(5.f);
         p->pos[1] += op_random(5.f);
         p->pos[2] += op_random(5.f);
@@ -190,7 +188,7 @@ void UPDATE_SHARDS(void)
             continue;
         m = GET_MATERIAL(PARTICLE_MATERIALS, 0);
         INIT_MATERIAL(&p->animation, *m);
-        add(p->pos, w->origin, s->pos);
+        add(p->pos, w->focus.f, s->pos);
         p->pos[0] += op_random(5.f);
         p->pos[1] += op_random(5.f);
         p->pos[2] += op_random(5.f);

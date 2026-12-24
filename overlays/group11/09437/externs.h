@@ -4,9 +4,7 @@
 /* Shared extern declarations for overlay container 09437. */
 extern unsigned long g_GsEnvInitPacket[];
 extern int g_effect_id;
-extern unsigned char g_particle_mgr[];
 extern unsigned char *g_ppp_packet_buf;
-extern unsigned char *g_scene_work;
 extern unsigned char *g_shape_packet_buf;
 extern int g_limit_draw_hook_id;
 extern unsigned char g_effect_oef2_data[];

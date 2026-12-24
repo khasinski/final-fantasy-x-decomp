@@ -1,3 +1,5 @@
+#include "scene.h"
+
 #define UPDATE_SHARDS diamond_dust_shards_update_task
 #define BEGIN_SHARDS effect_gs_setup_shards_fog
 #define END_SHARDS effect_gs_restore_test_zbuf
@@ -9,5 +11,5 @@
 #define SHARD_WORK g_scene_work
 #define SHARD_RESOURCES g_effect_oef2_data
 #define PARTICLE_MATERIALS g_particle_mgr
-#define SHARD_COUNTDOWN_OFFSET 0x6284
+#define SHARD_WORK_TYPE DiamondDustWork
 #include "../../update_shards.inc.c"

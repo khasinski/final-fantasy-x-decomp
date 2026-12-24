@@ -1,57 +1,59 @@
-#include "common.h"
+/* Project a scene target into screen coordinates. */
+#include "screen_projection.h"
+#include "effect_camera.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void effect_target_get_pos(void *a0, float *a1, s32 a2);
-extern void effect_target_get_bone_pos(void *a0, s32 a1, void *a2, float *a3);
-extern u8 *effect_camera_get_slot(s32 a0);
-extern void effect_copy_screen_camera_mtx(float (*a0)[4], float (*a1)[4]);
-extern void sceVu0RotTransPers(s32 *dst, float (*mat)[4], float *src, s32 a3);
+void effect_target_get_pos(int a0, void *a1, int a2);
+void effect_target_get_bone_pos(int a0, int a1, void *a2, void *a3);
+EffectCamera *effect_camera_get_slot(int a0);
+void effect_copy_screen_camera_mtx(void *a0, void *a1);
+void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
-void effect_project_target_to_screen(u8 *a0)
+void effect_project_target_to_screen(ScreenProjection *a0)
 {
-    float m0[4][4];
-    float m1[4][4];
-    float m2[4][4];
-    float vC0[4];
-    s32 out[4];
-    s32 flag = 0;
+    float m0[16];
+    float m1[16];
+    float m2[16];
+    float pos[4];
+    int scr[4];
+    int flag = 0;
 
-    switch (*(s16 *)(a0 + 292)) {
-        case 0:
-            break;
-        case 1:
-            effect_target_get_pos(*(void **)(a0 + 284), vC0, *(s32 *)(a0 + 288));
-            flag = 1;
-            break;
-        case 2:
-            effect_target_get_bone_pos(*(void **)(a0 + 284), *(s32 *)(a0 + 288), 0, vC0);
-            flag = 1;
-            break;
-        case 3:
-            effect_target_get_bone_pos(*(void **)(a0 + 284), *(s32 *)(a0 + 288), a0 + 224, vC0);
-            flag = 1;
-            break;
-        case 4: {
-            u8 *p = effect_camera_get_slot(*(s32 *)(a0 + 288));
-            if (*(s8 *)(p + 326) == 0) {
-                MMI_COPY_VEC_A3(vC0, p + 96);
-            } else {
-                sceVu0ApplyMatrix(vC0, p, p + 96);
-            }
-            flag = 1;
-            break;
+    switch (a0->mode) {
+    case 0:
+        break;
+    case 1:
+        effect_target_get_pos(a0->actor, pos, a0->target);
+        flag = 1;
+        break;
+    case 2:
+        effect_target_get_bone_pos(a0->actor, a0->target, 0, pos);
+        flag = 1;
+        break;
+    case 3:
+        effect_target_get_bone_pos(a0->actor, a0->target, a0->offset, pos);
+        flag = 1;
+        break;
+    case 4: {
+        EffectCamera *p = effect_camera_get_slot(a0->target);
+        if (p->useTransform == 0) {
+            MMI_COPY_VEC_A3(pos, &p->target);
+        } else {
+            sceVu0ApplyMatrix(pos, p, &p->target);
         }
-        case 5:
-            (*(void (*)(u8 *))(*(void **)(a0 + 244)))(a0);
-            break;
+        flag = 1;
+        break;
+    }
+    case 5:
+        a0->project(a0);
+        break;
     }
 
     if (flag == 1) {
         effect_copy_screen_camera_mtx(m1, m2);
         sceVu0MulMatrix(m0, m1, m2);
-        sceVu0RotTransPers(out, m0, vC0, 0);
-        *(s32 *)(a0 + 276) = (out[0] >> 4) - 1792;
-        *(s32 *)(a0 + 280) = (out[1] >> 4) - 1840;
+        sceVu0RotTransPers(scr, m0, pos, 0);
+        a0->screenX = (scr[0] >> 4) - 0x700;
+        a0->screenY = (scr[1] >> 4) - 0x730;
     }
 }

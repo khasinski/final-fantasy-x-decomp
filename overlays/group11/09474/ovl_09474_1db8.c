@@ -1,12 +1,9 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "common.h"
-#include "vu0.h"
+#include "vector_ops.h"
+#include "yojimbo_scene.h"
 #include "externs.h"
-
-static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern u8 *g_shape_packet_ptr;
 extern EffectScript g_scene_script;
@@ -22,8 +19,8 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
 extern void yojimbo_summon_scene_cleanup(void);
 
-void yojimbo_summon_script_task(void *a0) {
-    u8 *s = g_scene;
+void yojimbo_summon_script_task(P8Task *task) {
+    YojimboWork *w = g_scene;
     s32 r;
 
     shape_draw_work_reset();
@@ -31,18 +28,18 @@ void yojimbo_summon_script_task(void *a0) {
     r = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
     if (r == 0) {
-        copy_vec(s + 0xB00, s + 0xC60);
-        copy_vec(s + 0xB40, s + 0xC80);
-        copy_vec(s + 0xB80, s + 0xCA0);
-        copy_vec(s + 0xBC0, s + 0xCC0);
+        copy_vec(&w->yunaMatrix.r[3], &w->yunaPosition);
+        copy_vec(&w->casterMatrix.r[3], &w->casterPosition);
+        copy_vec(&w->daigoroMatrix.r[3], &w->daigoroPosition);
+        copy_vec(&w->gateMatrix.r[3], &w->gatePosition);
         effect_motion_seq_update(&g_yuna_motion_seq);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_motion_seq_update(&g_daigoro_motion_seq);
         effect_motion_seq_update(&g_gate_motion_seq);
         effect_camera_update_all();
     } else {
-        *(s32 *)(s + 0xEDC) = 1;
+        w->finished = 1;
         yojimbo_summon_scene_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

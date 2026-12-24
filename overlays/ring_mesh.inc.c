@@ -53,6 +53,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float t;
     float rEnd;
     float cs;
+    float x;
+    float y;
     float ox;
     float oy;
     float x0;
@@ -102,25 +104,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             a = (int)(i * 128.0f + height) & 0xFFF;
             c = (a + 0x400) & 0xFFF;
 #endif
-            {
-                float vx;
-                register float vy __asm__("$f2"); /* DEBT(REG): the scaled sine lands in $f2 */
-                np->x = eff_sin_t[c];
-                np->y = eff_sin_t[a];
-#ifdef RING_MESH_TWIST
-                r_f1 = eff_sin_t[a];
-                vy = r_f1 * t;
-                vx = eff_sin_t[c] * t;
-                vp->y = vy;
-                vp->x = vx;
-#else
-                vx = eff_sin_t[c] * t;
-                r_f1 = eff_sin_t[a];
-                vy = r_f1 * t;
-                vp->x = vx;
-                vp->y = vy;
-#endif
-            }
+            np->x = eff_sin_t[c];
+            np->y = eff_sin_t[a];
+            x = eff_sin_t[c] * t;
+            y = eff_sin_t[a] * t;
+            vp->x = x;
+            vp->y = y;
             np++;
             vp++;
             r += wv->params[0].xyz[1];
@@ -135,7 +124,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     r = rg->dr;
     ang = rg->a;
     g = rg->da;
-    for (i = 32; i >= 0; i--) {
+    for (i = 0; i < 33; i++) {
         r += rg->ddr;
         g += rg->dda;
         t += r;
@@ -186,19 +175,17 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     n = (int)ang;
     n = ((u32)n - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
-
         if (i == 0) {
             cur = n;
         } else {
             if (i == 32) {
-                /* DEBT(ORDER): the closing sector keeps its own block so it jumps into the shared angle conversion. */
-                __asm__("");
+                cur = (int)ang;
             } else {
                 vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
                 ang = op_deg_get(0, vp[1].x, vp[1].z, vp[0].x, vp[0].z);
+                cur = (int)ang;
             }
-            cur = (int)ang;
-            cur = ((u32)cur - 0x400U) & 0xFFFU;
+            cur = (cur - 0x400) & 0xFFF;
         }
         if (cur >= 0x800) {
             cur -= 0x1000;
@@ -224,7 +211,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
 
     s1 = 0.0f;
     r = wv->params[0].xyz[0];
-    for (i = 32; i >= 0; i--) {
+    for (i = 0; i < 33; i++) {
         r += wv->params[0].xyz[1];
         s1 += r;
     }
@@ -285,7 +272,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         r = rEnd;
         k = i * 33;
         for (j = 0; j < 32; j++) {
-            float x, y, ax, ay, bx, by, cx, cy, dx, dy;
+            float ax, ay, bx, by, cx, cy, dx, dy;
             register int n1 __asm__("$2"); /* DEBT(REG): the second corner index lives in $2 */
             int n33;
             int n34;
@@ -304,21 +291,21 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             pr->vertex[2] = n33;
             pr->vertex[3] = n34;
             q = 128 - a4;
-            /* DEBT(ORDER): Finish the index stores and keep the alpha ramp separate from the shift. */
+            /* DEBT(ORDER): the index stores end before the alpha ramp. */
             __asm__ volatile("" : "+r"(q));
             {
-                register u64 al __asm__("$6"); /* DEBT(REG): the shifted alpha lives in $6 */
-                u64 cc;
-                al = (u8)q;
-                al <<= 24;
+                register u64 alpha __asm__("$6"); /* DEBT(REG): the shifted alpha lives in $6 */
+                u64 color;
+
+                alpha = (u64)(u8)q << 24;
                 /* DEBT(ORDER): the alpha shift precedes the grey constant. */
                 __asm__("");
-                cc = 0x808080;
-                /* DEBT(FAKE): keeps the grey constant from folding into the OR. */
-                __asm__("" : "+r"(cc));
-                cc |= al;
-                /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
-                __asm__("" : : "r"(cc));
+                color = 0x808080;
+                /* DEBT(FAKE): keeps the grey constant in the loop and first in the OR. */
+                __asm__("" : "+r"(color));
+                color |= alpha;
+                /* DEBT(FAKE): the original computes this color with the alpha ramp and then does not use it. */
+                __asm__("" : : "r"(color));
             }
             n1 = (int)0x80808080;
             pr->rgba[1] = (u32)n1;

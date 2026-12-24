@@ -1892,77 +1892,73 @@ int DmgCalc_IsDistill(int x) {
 
 int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, BattleActionData *cmd, BattleEffectCounts *applied, BattleEffectCounts *cleared, BtlDamageEntry *out,
                   int ret_val, int *damage, int mask) {
-    register int t2 __asm__("$3");
-    int t1;
-    register BtlChr *c_r __asm__("$19") = c; /* DEBT(REG): keep the target in s3 across status checks */
     int i;
     int st;
     int resisted;
-    int m8;
-    int m1;
-    int m2;
 
     if ((out->statusFlags >> BTL_ST_STONE) & 1) {
         if ((brnd(MsGetRndChr(id, 2)) % 0x65) < cmd->shatterChance) {
-            mask |= 0x100;
+            mask |= 1 << BTL_ST2_EJECT;
             out->statusFlags |= 1;
         }
     }
-    {
-        t1 = (mask >> 1) & 1;
-        m8 = ((mask >> 8) & 1);
-        i = 0;
-        m1 = t1;
-    }
-    {
-        t2 = mask >> 2;
-        m2 = t2 & 1;
-    }
-    for (; i < 16; i++) {
+    for (i = 0; i < 16; i++) {
         int bit = 1 << i;
-        t1 = mask & bit;
-        if (t1) {
+        if (mask & bit) {
             int added = 0;
             int removed = 0;
             st = MsCheckStat2(i);
             resisted = 0;
 
             if (btl.f4F == 0) {
-                __asm__("" : "+r"(mask)); /* DEBT(ORDER): keep the mask live across the status branch */
                 if (!((out->statusFlags >> BTL_ST_STONE) & 1) ||
-                    m8 || (mask & 1) || m1 || m2 ||
-                    ((mask >> 3) & 1) || ((mask >> 4) & 1) || ((mask >> 5) & 1)) {
+                    ((mask >> BTL_ST2_EJECT) & 1) || (mask & 1) || ((mask >> BTL_ST2_DISTILL_POWER) & 1) || ((mask >> BTL_ST2_DISTILL_MANA) & 1) ||
+                    ((mask >> BTL_ST2_DISTILL_SPEED) & 1) || ((mask >> BTL_ST2_DISTILL_MOVE) & 1) || ((mask >> BTL_ST2_DISTILL_ABILITY) & 1)) {
                     if ((cmd->attackFlags >> 5) & 1) {
-                        if ((out->statusFlags2 & bit) && !(c_r->params.autoStatus.flags2 & bit)) {
-                            if ((bit >> 9) & 1) {
-                                c_r->params.autoLifeBoosted = 0;
+                        if ((out->statusFlags2 & bit) && !(c->params.autoStatus.flags2 & bit)) {
+                            if ((bit >> BTL_ST2_AUTO_LIFE) & 1) {
+                                c->params.autoLifeBoosted = 0;
                             }
-                            removed = 1;
+                            removed++;
                             out->statusFlags2 &= ~bit;
                         }
-                    } else if (c_r->params.extraStatusResist & bit) {
+                    } else if (c->params.extraStatusResist & bit) {
                         resisted = 1;
-                    } else if (!((c_r->params.statusFlags2 & bit) && !(bit & 1))) {
-                        if (DmgCalc_IsDistill(c_r->params.autoStatus.flags2) == 0 || DmgCalc_IsDistill(bit) == 0) {
-                            added = 1;
-                            if ((bit >> 1) & 1) {
-                                out->statusFlags2 &= 0xFFC3;
-                            } else if ((bit >> 2) & 1) {
-                                out->statusFlags2 &= 0xFFC5;
-                            } else if ((bit >> 3) & 1) {
-                                out->statusFlags2 &= 0xFFC9;
-                            } else if ((bit >> 4) & 1) {
-                                out->statusFlags2 &= 0xFFD1;
-                            } else if ((bit >> 5) & 1) {
-                                out->statusFlags2 &= 0xFFE1;
-                            } else if ((bit >> 14) & 1) {
-                                c_r->params.doomCount = c_r->params.doomDuration;
-                            } else if ((bit >> 8) & 1) {
-                                out->statusFlags &= 0xF7FF;
-                            } else if ((bit >> 9) & 1) {
+                    } else if (!((c->params.statusFlags2 & bit) && !(bit & 1))) {
+                        if (DmgCalc_IsDistill(c->params.autoStatus.flags2) == 0 || DmgCalc_IsDistill(bit) == 0) {
+                            added++;
+                            if ((bit >> BTL_ST2_DISTILL_POWER) & 1) {
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MANA);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_SPEED);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MOVE);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_ABILITY);
+                            } else if ((bit >> BTL_ST2_DISTILL_MANA) & 1) {
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_POWER);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_SPEED);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MOVE);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_ABILITY);
+                            } else if ((bit >> BTL_ST2_DISTILL_SPEED) & 1) {
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_POWER);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MANA);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MOVE);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_ABILITY);
+                            } else if ((bit >> BTL_ST2_DISTILL_MOVE) & 1) {
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_POWER);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MANA);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_SPEED);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_ABILITY);
+                            } else if ((bit >> BTL_ST2_DISTILL_ABILITY) & 1) {
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_POWER);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MANA);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_SPEED);
+                                out->statusFlags2 &= ~(1 << BTL_ST2_DISTILL_MOVE);
+                            } else if ((bit >> BTL_ST2_DOOM) & 1) {
+                                c->params.doomCount = c->params.doomDuration;
+                            } else if ((bit >> BTL_ST2_EJECT) & 1) {
+                                out->statusFlags &= ~(1 << BTL_ST_THREATEN);
+                            } else if ((bit >> BTL_ST2_AUTO_LIFE) & 1) {
                                 if (DmgCalc_MagicBooster(caster, cmd, 0, 0) != 0) {
-                                    t2 = 1;
-                                    c_r->params.autoLifeBoosted = t2;
+                                    c->params.autoLifeBoosted = 1;
                                 }
                             }
                             out->statusFlags2 |= bit;
@@ -1971,8 +1967,7 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
                 }
             }
             if (added == 0 && removed == 0) {
-                t1 = resisted;
-                if (t1 != 0) {
+                if (resisted) {
                     applied->immune++;
                 } else {
                     applied->missed++;

@@ -32,61 +32,62 @@ void TOInitPadData(void)
     toPad.b21 = 0x80;
 }
 
+/* Head of a font file; the names are guessed from TOFTCTransfer, offsets count from the head. */
 typedef struct FtcHdr {
     u8 pad00[4];
-    u16 h04;
+    /* 0x04 */ u16 version;
     u16 pad06;
-    u16 h08;
+    /* 0x08 */ u16 font; /* index in g_TOFonts */
     u8 pad0A[6];
-    u32 w10;
+    /* 0x10 */ u32 widthsSize;
     u8 pad14[0xC];
-    u32 w20;
-    u32 w24;
-    u16 h28;
-    u16 h2A;
+    /* 0x20 */ u32 pixelsOffset;
+    /* 0x24 */ u32 pixelsSize;
+    /* 0x28 */ u16 width;
+    /* 0x2A */ u16 height;
     u8 pad2C[4];
-    u32 w30;
+    /* 0x30 */ u32 widthsOffset;
 } FtcHdr;
 
 
 int TOFTCTransfer(FtcHdr *p)
 {
-    if (p->h04 < 0xC8) {
+    if (p->version < 0xC8) {
         return 1;
     }
-    g_TOFonts[p->h08].pixels = (u8 *)p + p->w20;
-    g_TOFonts[p->h08].w8 = p->w24;
-    g_TOFonts[p->h08].width = p->h28;
-    g_TOFonts[p->h08].height = p->h2A;
-    if (p->h08 == 0) {
-        memcpy(g_TOFont0PixelBuf, (u8 *)p + p->w20, p->w24);
-        g_TOFonts[p->h08].pixels = g_TOFont0PixelBuf;
+    g_TOFonts[p->font].pixels = (u8 *)p + p->pixelsOffset;
+    g_TOFonts[p->font].pixelSize = p->pixelsSize;
+    g_TOFonts[p->font].width = p->width;
+    g_TOFonts[p->font].height = p->height;
+    if (p->font == 0) {
+        memcpy(g_TOFont0PixelBuf, (u8 *)p + p->pixelsOffset, p->pixelsSize);
+        g_TOFonts[p->font].pixels = g_TOFont0PixelBuf;
     }
-    if (p->h08 == 4) {
-        memcpy(g_TOFontPixelBuf, (u8 *)p + p->w20, p->w24);
-        g_TOFonts[p->h08].pixels = g_TOFontPixelBuf;
+    if (p->font == 4) {
+        memcpy(g_TOFontPixelBuf, (u8 *)p + p->pixelsOffset, p->pixelsSize);
+        g_TOFonts[p->font].pixels = g_TOFontPixelBuf;
     }
-    switch (p->h08) {
+    switch (p->font) {
     case 0:
-        g_TOFonts[p->h08].widths = g_TOFont0Widths;
+        g_TOFonts[p->font].widths = g_TOFont0Widths;
         break;
     case 1:
-        g_TOFonts[p->h08].widths = g_TOFont1Widths;
+        g_TOFonts[p->font].widths = g_TOFont1Widths;
         break;
     case 2:
-        g_TOFonts[p->h08].widths = g_TOFont2Widths;
+        g_TOFonts[p->font].widths = g_TOFont2Widths;
         break;
     case 3:
-        g_TOFonts[p->h08].widths = g_TOFont3Widths;
+        g_TOFonts[p->font].widths = g_TOFont3Widths;
         break;
     case 4:
-        g_TOFonts[p->h08].widths = g_TOFont4Widths;
+        g_TOFonts[p->font].widths = g_TOFont4Widths;
         break;
     default:
-        g_TOFonts[p->h08].widths = 0;
+        g_TOFonts[p->font].widths = 0;
         return 1;
     }
-    memcpy(g_TOFonts[p->h08].widths, (u8 *)p + p->w30, p->w10);
+    memcpy(g_TOFonts[p->font].widths, (u8 *)p + p->widthsOffset, p->widthsSize);
     return 0;
 }
 
