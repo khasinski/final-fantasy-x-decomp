@@ -1,4 +1,5 @@
 #include "razzia.h"
+#include "ego_objects.h"
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"
 #include "externs.h"
@@ -7,15 +8,12 @@ extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
 extern EgoIVec g_root_rot;
 extern int g_caster_id;                  /* battle id of Sandy */
-extern EgoFadeObj g_bg_light;           /* brightness of the background */
+extern ModelLight g_bg_light;           /* brightness of the background */
 
 struct AtelRumbleBank;
 extern void EgoTgts_init(void *m);
 extern s32 ego_chr_is_flying(s32 a0);
 extern float MsGetChrWidth(s32 a0);
-extern void EgoBgVal_init(void *m);
-extern void EgoBgVal_start_fade(void *m);
-extern void EgoBgVal_start_fade_with_threshold(void *m);
 
 static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, int sourceId, void *context, u8 flags)
 {
@@ -26,33 +24,6 @@ static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, int source
     m.context = context;
     m.flags = flags;
     EgoTgts_init(&m);
-}
-
-static __inline__ void ego_bg_val_init(EgoFadeObj *obj, EgoNode *parent)
-{
-    struct { EgoFadeObj *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    EgoBgVal_init(&m);
-}
-
-static __inline__ void ego_bg_val_start_fade(EgoFadeObj *obj, int mode, float step)
-{
-    struct { EgoFadeObj *obj; int mode; float step; } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.step = step;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void ego_bg_val_start_fade_with_threshold(EgoFadeObj *obj, int mode, float step, float value)
-{
-    struct { EgoFadeObj *obj; int mode; float step, value; } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.step = step;
-    m.value = value;
-    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 void razzia_scene_task(EgoTaskCall *call)
@@ -100,8 +71,8 @@ retry:
         sceVu0SubVector(&o->toTarget, &o->toTarget, &direction);
 
         ego_bg_val_init(&g_bg_light, &g_effect_root);
-        g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 0.5f;
-        g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 = 0.5f;
+        g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 0.5f;
+        g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 0.5f;
         ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
 
         ego_se_init(&o->sound, &g_scene_root, &g_root_mat, &o->sandyPosition, g_effect_oef2, 0);
@@ -150,8 +121,8 @@ retry:
         /* fallthrough */
     case 61:
         if (o->timer <= 0) {
-            g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 1.0f;
-            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 = 1.0f;
+            g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1.0f;
             ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.02f, 1.0f);
             o->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

@@ -1,22 +1,11 @@
 #include "common.h"
 
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "scene.h"
 
 extern void blitz_ace_ball_shot_sparks_emit(void);
 extern void effect_target_set_visible(s32, s32);
 extern void effect_color_flash_start(void *, s32);
-
-static inline void lerp_vec(void *dst, float *a, float *b, float t) {
-    float v[4];
-    float u = 1.0f - t;
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        v[i] = b[i] * u + a[i] * t;
-    }
-    v[3] = 1.0f;
-    copy_vec(dst, v);
-}
 
 void blitz_ace_ball_shot_update(void)
 {

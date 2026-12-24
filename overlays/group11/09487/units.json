@@ -9,8 +9,8 @@
     "functions": 9,
     "discovered_code_bytes": 1044,
     "syms": {
-      "D_01B05CD0": "0x01B05CD0",
-      "D_01B05CE0": "0x01B05CE0"
+      "g_look_dir_up": "0x01B05CD0",
+      "g_look_at_up": "0x01B05CE0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -447,10 +447,10 @@
     "discovered_code_bytes": 204,
     "syms": {
       "g_reaper_chr": "0x01B00658",
-      "D_01B00720": "0x01B00720",
+      "g_reaper_motion_cmds": "0x01B00720",
       "g_reaper_scale": "0x01B00760",
-      "D_01B00A30": "0x01B00A30",
-      "D_01B00A40": "0x01B00A40",
+      "g_reaper_anchor_rot": "0x01B00A30",
+      "g_reaper_anchor_scale": "0x01B00A40",
       "g_reaper_fade_done": "0x01B00AC8",
       "g_reaper_motion_seq": "0x01B03408",
       "effect_sys_motion_seq_init": "0x01B05A90"
@@ -472,13 +472,13 @@
     "discovered_code_bytes": 236,
     "syms": {
       "g_motion_ready": "0x01B007AC",
-      "D_01B007B4": "0x01B007B4",
+      "g_ppp_packet_buf": "0x01B007B4",
       "g_effect_id": "0x01B007C0",
-      "D_01B007C8": "0x01B007C8",
+      "g_reaper_sound_cue": "0x01B007C8",
       "g_particle_heap_mgr": "0x01B007D8",
-      "D_01B00A10": "0x01B00A10",
+      "g_effect_frame": "0x01B00A10",
       "g_reaper_anchor_pos": "0x01B00A20",
-      "D_01B032F8": "0x01B032F8",
+      "g_tt_scene": "0x01B032F8",
       "timed_effect_ring_update": "0x01B05328"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -547,7 +547,7 @@
     "discovered_code_bytes": 388,
     "syms": {
       "g_effect_id": "0x01B007C0",
-      "D_01B007CC": "0x01B007CC",
+      "g_hit_sound_cue": "0x01B007CC",
       "g_hits_done": "0x01B00AC4",
       "g_hit_target_count": "0x01B032F0",
       "g_hit_started_count": "0x01B032F4",
@@ -571,7 +571,7 @@
     "discovered_code_bytes": 248,
     "syms": {
       "g_reaper_chr": "0x01B00658",
-      "D_01B0076C": "0x01B0076C",
+      "g_reaper_fade_frames": "0x01B0076C",
       "g_reaper_alpha": "0x01B00AC0",
       "g_hits_done": "0x01B00AC4",
       "g_reaper_fade_done": "0x01B00AC8",

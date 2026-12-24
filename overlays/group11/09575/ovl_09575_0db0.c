@@ -19,8 +19,7 @@ int blaster_hit_part_update(Slot80 *arg)
 {
     sceVu0FMATRIX m0;
     sceVu0FMATRIX m1;
-    sceVu0FVECTOR pad;
-    (void)pad;
+    sceVu0FVECTOR v; /* DEBT(PADDING): not used; blaster_beam_part_update (09574) has the position there */
 
     if (g_death_inflicted == 0) {
         return 0;

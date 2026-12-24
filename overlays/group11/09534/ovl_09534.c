@@ -11,9 +11,9 @@
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
-extern int D_01B003A0;
-extern int D_01B003A4;
-extern int D_01B003A8;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
@@ -32,10 +32,10 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 extern char g_msg_splash_close[];
 extern char g_msg_effect_init[];
-extern char D_01B00E90[];
-extern char D_01B00EA0[];
-extern char D_01B00EC0[];
-extern char D_01B00ED0[];
+extern char g_msg_frame[];
+extern char g_msg_effect_terminate_time[];
+extern char g_msg_tt_scene_init[];
+extern char g_msg_tt_scene_end[];
 
 extern u8 g_pppWorldMatrix[];
 extern u8 g_pppCameraMatrix[];
@@ -132,10 +132,10 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN ss_liki_splash_ready_check
-#define SHARED_S1 D_01B003A0
-#define SHARED_S2 D_01B003A4
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
-#define SHARED_S4 D_01B003A8
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B03510_09420.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -144,17 +144,17 @@ int effect_callback08_stub(void)
 #undef SHARED_S4
 
 #define SHARED_FN timed_effect_atel_main_update
-#define SHARED_S1 D_01B003A8
+#define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 effect_debug_screen_locate
 #define SHARED_S5 effect_debug_screen_print
-#define SHARED_S6 D_01B00E90
+#define SHARED_S6 g_msg_frame
 #define SHARED_S7 g_tt_scene
 #define SHARED_S8 timed_effect_ring_update
 #define SHARED_S9 timed_effect_ring_end_quiet
 #define SHARED_S10 effect_debug_log
-#define SHARED_S11 D_01B00EA0
+#define SHARED_S11 g_msg_effect_terminate_time
 #define SHARED_S12 g_effect_frame
 #define SHARED_S13 g_effect_id
 #include "shared/func_01B00990_09337.inc.c"
@@ -216,7 +216,7 @@ void effect_debug_screen_locate(int a, int b)
 
 #define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B00EC0
+#define SHARED_S2 g_msg_tt_scene_init
 #define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
@@ -231,7 +231,7 @@ int timed_effect_ring_update(TtRing *r)
 
 #define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 effect_debug_error
-#define SHARED_S2 D_01B00ED0
+#define SHARED_S2 g_msg_tt_scene_end
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

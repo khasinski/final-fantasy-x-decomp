@@ -1,18 +1,13 @@
 #include "light_mgr.h"
 /* 09524 light init (420 B, shared by 9524, 9392, 9394, 9397, 9517). */
 
-#include "vu0.h"
+#include "vector_ops.h"
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-
-static __inline__ void copy_vec4_a3(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void effect_light_mgr_init(LightMgr *m)
 {
@@ -40,22 +35,22 @@ void effect_light_mgr_init(LightMgr *m)
         vec3_dir_to_pitch_yaw(pitch_yaw, m->originalDir[i], origin);
         pitch_yaw[2] = 0.0f;
         pitch_yaw[3] = 0.0f;
-        copy_vec4_a3(dir->cur, pitch_yaw);
-        copy_vec4_a3(dir->start, pitch_yaw);
-        copy_vec4_a3(dir->end, pitch_yaw);
-        copy_vec4_a3(m->originalAngles[i], pitch_yaw);
+        copy_vec(dir->cur, pitch_yaw);
+        copy_vec(dir->start, pitch_yaw);
+        copy_vec(dir->end, pitch_yaw);
+        copy_vec(m->originalAngles[i], pitch_yaw);
         dir->timer = 0;
         dir->duration = 1;
         dir++;
 
-        copy_vec4_a3(col->cur, m->originalColor[i]);
-        copy_vec4_a3(col->end, col->cur);
+        copy_vec(col->cur, m->originalColor[i]);
+        copy_vec(col->end, col->cur);
         col->timer = 0;
         col->duration = 1;
     }
 
-    copy_vec4_a3(col->cur, m->originalColor[i]);
-    copy_vec4_a3(col->end, col->cur);
+    copy_vec(col->cur, m->originalColor[i]);
+    copy_vec(col->end, col->cur);
     col->timer = 0;
     col->duration = 1;
 

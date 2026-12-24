@@ -1,5 +1,5 @@
 #include "animated_particle_slot.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "ovl_resident.h"
 #include "scene.h"
 
@@ -7,11 +7,6 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern P8PObj *particle_obj_pool_alloc(void);
-
-static inline void copy_vec(float *dst, float *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void blitz_ace_ball_shot_sparks_emit(void)
 {

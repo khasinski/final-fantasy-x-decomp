@@ -1,14 +1,9 @@
 #include "common.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "scene.h"
 
 extern void blitz_ace_ball_trail_track(P8PObj *);
 extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
-
-static inline void copy_vec(float *dst, float *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void blitz_ace_ball_shot_init(void)
 {

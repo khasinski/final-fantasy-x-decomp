@@ -2,12 +2,13 @@
 #include "vu0.h"
 
 #include "ovl_qword.h"
+#include "scene_camera.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
 extern int g_camera_marker_enabled;
 extern float g_camera_marker_triangle[3][4], g_camera_marker_yaw;
 extern void effect_copy_screen_camera_mtx(void *, void *);
-extern u8 *scene_camera_get_slot(int);
+extern SceneCamera *scene_camera_get_slot(int);
 extern int sceVu0ClipScreen3(void *, void *, void *);
 
 /* Transform a homogeneous point and divide xyz by its projected w. */
@@ -26,7 +27,7 @@ void effect_camera_draw_debug_marker(void) {
     float local[4][4], projection[4][4], view[4][4], screen[3][4];
     Qword *p;
     DmaChannel *channel;
-    u8 *actor;
+    SceneCamera *camera;
     float angle;
     int i;
     if (!g_camera_marker_enabled)
@@ -34,7 +35,7 @@ void effect_camera_draw_debug_marker(void) {
     sceGsSyncPath(0, 0);
     channel = sceDmaGetChan(2);
     effect_copy_screen_camera_mtx(projection, view);
-    actor = scene_camera_get_slot(-1);
+    camera = scene_camera_get_slot(-1);
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000009;
@@ -57,9 +58,9 @@ void effect_camera_draw_debug_marker(void) {
     g_camera_marker_yaw = angle;
     sceVu0UnitMatrix(local);
     sceVu0RotMatrixY(local, local, g_camera_marker_yaw);
-    MMI_COPY_VEC_A3(local[3], actor + 0xA0);
-    if (*(s8 *)(actor + 0x18A) == 1)
-        sceVu0ApplyMatrix(local[3], actor, local[3]);
+    MMI_COPY_VEC_A3(local[3], camera->ref);
+    if (camera->useMatrix == 1)
+        sceVu0ApplyMatrix(local[3], camera->transform, local[3]);
     sceVu0MulMatrix(local, view, local);
     sceVu0MulMatrix(local, projection, local);
     for (i = 0; i < 3; i++) {

@@ -2,16 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-
-static inline void add_angle(float *dst, float delta) {
-    float a = *dst + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *dst = a;
-}
+#include "p8_math.h"
 
 void tornado_targets_drop_task(P8Task *task) {
     float mat[4][4];
@@ -46,15 +37,15 @@ void tornado_targets_drop_task(P8Task *task) {
             p->angularVelocity = -0.12566371f;
         }
 
-        add_angle(&p->angle, p->angularVelocity);
+        wrap_angle(&p->angle, p->angularVelocity);
 
         if (p->frames == 0) {
             effect_target_set_org_mtx(i, 0);
             effect_target_play_foot_se(i, 1);
         }
 
-        add_angle(&p->rotation[0], 0.31415927f);
-        add_angle(&p->rotation[1], -0.31415927f);
+        wrap_angle(&p->rotation[0], 0.31415927f);
+        wrap_angle(&p->rotation[1], -0.31415927f);
 
         offset[2] = -r;
         sceVu0UnitMatrix(mat);

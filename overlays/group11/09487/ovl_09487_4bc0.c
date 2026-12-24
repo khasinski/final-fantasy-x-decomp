@@ -2,13 +2,13 @@
 
 #include "ovl_resident.h"
 extern int g_motion_ready;
-extern int D_01B007B4;
+extern int g_ppp_packet_buf;
 extern int g_effect_id;
-extern struct PtrHolder8 *D_01B007C8;
+extern struct PtrHolder8 *g_reaper_sound_cue;
 extern u8 g_particle_heap_mgr;
-extern int D_01B00A10;
+extern int g_effect_frame;
 extern float g_reaper_anchor_pos[4];
-extern int D_01B032F8;
+extern int g_tt_scene;
 
 extern void *g_PppCurrentHeapMgr;
 extern u8 g_pppCameraMatrix;
@@ -21,13 +21,13 @@ extern int timed_effect_ring_update(void *);
 #define SHARED_FN reaper_main_update
 #define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
-#define SHARED_S3 D_01B007B4
+#define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 timed_effect_ring_update
-#define SHARED_S5 D_01B032F8
+#define SHARED_S5 g_tt_scene
 #define SHARED_S6 g_effect_id
-#define SHARED_S7 D_01B007C8
+#define SHARED_S7 g_reaper_sound_cue
 #define SHARED_S8 g_reaper_anchor_pos
-#define SHARED_S9 D_01B00A10
+#define SHARED_S9 g_effect_frame
 #include "shared/func_01B04BC0_09487.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

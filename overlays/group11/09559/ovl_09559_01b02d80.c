@@ -21,10 +21,10 @@ extern char D_01B0B630[];
 extern char D_01B0B640[];
 extern char D_01B0B650[];
 extern int g_effect_camera_id;
-extern Vec3 D_01B0BFC0[];
-extern Vec3 D_01B0C2C0[];
-extern float D_01B0C5C0[];
-extern float D_01B0C6C0[];
+extern Vec3 g_camera_edit_eyes[];
+extern Vec3 g_camera_edit_refs[];
+extern float g_camera_edit_rolls[];
+extern float g_camera_edit_depths[];
 extern int g_camera_edit_last_key;
 
 int scene_pad_get_held(int);
@@ -73,12 +73,12 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S16 D_01B0B5D0
 #define SHARED_S17 g_camera_edit_last_key
 #define SHARED_S18 effect_camera_track_set_table
-#define SHARED_S19 D_01B0BFC0
-#define SHARED_S20 D_01B0C2C0
+#define SHARED_S19 g_camera_edit_eyes
+#define SHARED_S20 g_camera_edit_refs
 #define SHARED_S21 effect_camera_roll_set_table
-#define SHARED_S22 D_01B0C5C0
+#define SHARED_S22 g_camera_edit_rolls
 #define SHARED_S23 effect_camera_depth_set_table
-#define SHARED_S24 D_01B0C6C0
+#define SHARED_S24 g_camera_edit_depths
 #define SHARED_S25 D_01B0B5E8
 #define SHARED_S26 D_01B0B5F8
 #define SHARED_S27 D_01B0B608

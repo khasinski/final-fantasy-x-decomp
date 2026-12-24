@@ -13,39 +13,39 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ifrit_summon_spawn_rising_sparks(void) {
-    float mat0[16];
-    float mat1[16];
-    float v80[4];
-    float v90[4];
+    float unit[16];
+    float turn[16];
+    float direction[4];
+    float radius[4];
     PartScene9612 *s = g_scene_work;
     int i, j;
 
-    sceVu0UnitMatrix(mat0);
-    v90[0] = 0.0f;
-    v90[1] = 0.0f;
-    v90[3] = 1.0f;
+    sceVu0UnitMatrix(unit);
+    radius[0] = 0.0f;
+    radius[1] = 0.0f;
+    radius[3] = 1.0f;
 
     for (i = 0; i < 25; i++) {
         for (j = 0; j < 8; j++) {
             AnimatedParticleSlot *p = animated_particle_pool_alloc();
-            ShapeAnimation **tex;
+            ShapeAnimation **shapes;
             float r;
             if (p == 0) {
                 break;
             }
-            tex = particle_mgr_get_shape_anim(&g_particle_mgr_cfg1, 2);
-            shape_player_init(&p->animation, *tex);
+            shapes = particle_mgr_get_shape_anim(&g_particle_mgr_cfg1, 2);
+            shape_player_init(&p->animation, *shapes);
             copy_vec(p->pos, s->position);
             p->pos[1] += op_random(20.0f) - 30.0f;
             r = op_random(3.14159274f);
-            sceVu0RotMatrixY(mat1, mat0, r);
-            v90[2] = op_random(25.0f);
-            sceVu0ApplyMatrix(v80, mat1, v90);
-            p->pos[0] += v80[0];
-            p->pos[2] += v80[2];
-            p->velocity[0] = v80[0] * 0.015f + op_random(0.02f);
+            sceVu0RotMatrixY(turn, unit, r);
+            radius[2] = op_random(25.0f);
+            sceVu0ApplyMatrix(direction, turn, radius);
+            p->pos[0] += direction[0];
+            p->pos[2] += direction[2];
+            p->velocity[0] = direction[0] * 0.015f + op_random(0.02f);
             p->velocity[1] = -op_random_p(2.0f);
-            p->velocity[2] = v80[2] * 0.015f + op_random(0.02f);
+            p->velocity[2] = direction[2] * 0.015f + op_random(0.02f);
             p->angle = op_random(3.14159274f);
             p->acceleration[0] = 0.0f;
             p->acceleration[1] = op_random(0.01f) + 0.035f;

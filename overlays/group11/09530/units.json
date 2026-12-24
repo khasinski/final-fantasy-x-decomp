@@ -20,8 +20,8 @@
     "functions": 3,
     "discovered_code_bytes": 704,
     "syms": {
-      "D_01B01AC8": "0x01B01AC8",
-      "D_01B01AD8": "0x01B01AD8",
+      "g_msg_tt_scene_init": "0x01B01AC8",
+      "g_msg_tt_scene_end": "0x01B01AD8",
       "effect_debug_log": "0x01B016A0",
       "effect_debug_error": "0x01B016D0"
     }
@@ -60,7 +60,7 @@
       "g_bubble_pos": "0x01B00B80",
       "g_smallsplash_base_pos": "0x01B00B90",
       "g_splash_base_pos": "0x01B00BA0",
-      "D_01B01A10": "0x01B01A10",
+      "g_msg_s1_bubble_init": "0x01B01A10",
       "g_msg_s1_bubble_close": "0x01B01A20",
       "g_msg_s2_smallsplash_init": "0x01B01A38",
       "g_msg_s2_smallsplash_close": "0x01B01A50",

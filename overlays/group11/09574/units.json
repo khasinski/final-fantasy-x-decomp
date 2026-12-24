@@ -90,8 +90,8 @@
     "functions": 9,
     "discovered_code_bytes": 1044,
     "syms": {
-      "D_01B02DC0": "0x01B02DC0",
-      "D_01B02DD0": "0x01B02DD0"
+      "g_look_dir_up": "0x01B02DC0",
+      "g_look_at_up": "0x01B02DD0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "scene.h"
 
 extern u8 g_return_blend_curve[];
@@ -8,27 +8,6 @@ extern u8 g_return_pitch_curve[];
 
 extern float float_table_sample_smooth(void *, s32, s32, float);
 extern float angle_table_sample_smooth(void *, s32, s32, float);
-
-static inline void wrap_angle(float *p, float d) {
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
-}
-
-static inline void lerp_vec(void *dst, float *a, float *b, float t) {
-    float v[4];
-    float u = 1.0f - t;
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        v[i] = b[i] * u + a[i] * t;
-    }
-    v[3] = 1.0f;
-    copy_vec(dst, v);
-}
 
 void blitz_ace_uw_landing_start(void) {
     BlitzAceUwWork *w = g_scene_work;

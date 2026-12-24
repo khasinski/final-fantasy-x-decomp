@@ -97,8 +97,8 @@
     "functions": 10,
     "discovered_code_bytes": 1028,
     "syms": {
-      "D_01B015C0": "0x01B015C0",
-      "D_01B015D0": "0x01B015D0"
+      "g_msg_tt_scene_init": "0x01B015C0",
+      "g_msg_tt_scene_end": "0x01B015D0"
     }
   },
   {

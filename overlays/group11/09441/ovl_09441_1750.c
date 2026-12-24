@@ -3,13 +3,13 @@
 #include "scene.h"
 
 extern u8 g_particle_prop_ops[];
-extern EffectScriptWord D_01B005B0[];
-extern void *D_01B09320;
+extern EffectScriptWord g_scene_script_code[];
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern void *g_framebuffer_save_buf;
 extern Oef2Hdr g_effect_oef2_data;
-extern u8 D_01C01380[];
+extern u8 g_work_mem[];
 
 void particle_mgr_init(void *, void *, void *, int);
 void tornado_init_state(void);
@@ -17,18 +17,18 @@ void effect_script_start(EffectScript *, EffectScriptWord *);
 void effect_set_map_color_mod(int);
 
 #define SHARED_FN effect_script_work_scene_init
-#define SHARED_S1 D_01C01380
+#define SHARED_S1 g_work_mem
 #define SHARED_S2 g_particle_mgr
 #define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 g_framebuffer_save_buf
 #define SHARED_S5 g_scene
-#define SHARED_S6 D_01B09320
+#define SHARED_S6 g_particle_heap_buf
 #define SHARED_S7 g_effect_oef2_data
 #define SHARED_S8 particle_mgr_init
 #define SHARED_S9 tornado_init_state
 #define SHARED_S10 effect_script_start
 #define SHARED_S11 g_scene_script
-#define SHARED_S12 D_01B005B0
+#define SHARED_S12 g_scene_script_code
 #define SHARED_S13 effect_set_map_color_mod
 #define SHARED_S14 effect_task_alloc
 #define SHARED_S15 tornado_script_task
