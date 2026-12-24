@@ -12,9 +12,9 @@ extern void magus_summon_load_sisters(void);
 extern void effect_tex_clut_cue_range(void *, s32, s32);
 extern void effect_sound_cue_range(void *, s32, s32);
 
-s32 magus_summon_short_init(s32 a0)
+s32 magus_summon_short_init(s32 effect_id)
 {
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();

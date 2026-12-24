@@ -1,5 +1,6 @@
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
+#include "penance_actor.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09751
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B00F08 (14 functions)
  */
@@ -21,16 +22,6 @@ typedef struct P51Part {
     u8 pad70[0x10];
 } P51Part;
 
-typedef struct P51Ent {
-    int chr;           /* 0x00 */
-    struct Chr *hnd;   /* 0x04 */
-    int state;         /* 0x08 */
-    int dur;           /* 0x0C */
-    int cnt;           /* 0x10 */
-    short a14;         /* 0x14 */
-    short a16;         /* 0x16 */
-} P51Ent;
-
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
@@ -43,7 +34,7 @@ extern u8 g_ppp_packet_mem[];
 extern P51Part g_attached_parts[16];
 extern int g_effect_frame;
 extern int g_caster_id;
-extern P51Ent g_caster_actor;
+extern PenanceActor g_caster_actor;
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
 
@@ -87,26 +78,26 @@ void separation_cue_resources(void *res)
     *p0 = op_oef2_a_get(res, 6, 0);
 }
 
-void penance_actor_init(P51Ent *e, int chr)
+void penance_actor_init(PenanceActor *e, int chr)
 {
     int v;
     int pad[4];
 
-    e->chr = chr;
+    e->id = chr;
     if (chr != 255) {
-        e->hnd = MsGetChrHandle(e->chr);
-        v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
-        e->a16 = v;
-        e->a14 = v;
+        e->handle = MsGetChrHandle(e->id);
+        v = (int)(MsGetChrBtlDir(e->id) * 32768.0f / 3.1415927f);
+        e->yaw = v;
+        e->battleYaw = v;
     }
 }
 
-void penance_actor_set_motion(P51Ent *e, int state)
+void penance_actor_set_motion(PenanceActor *e, int motion)
 {
-    if (e->chr != 255) {
-        e->cnt = 0;
-        e->state = state;
-        e->dur = MsEffectSetMotion(e->chr, state);
+    if (e->id != 255) {
+        e->frame = 0;
+        e->motion = motion;
+        e->endFrame = MsEffectSetMotion(e->id, motion);
     }
 }
 
@@ -205,17 +196,17 @@ int separation_update(void)
     }
     if (g_effect_frame == 0) {
         penance_actor_set_motion(&g_caster_actor, 200);
-        Ch_ModelSetHide(g_caster_actor.hnd, 0, 0);
-        Ch_ModelSetHide(g_caster_actor.hnd, 3, 0);
+        Ch_ModelSetHide(g_caster_actor.handle, 0, 0);
+        Ch_ModelSetHide(g_caster_actor.handle, 3, 0);
     }
-    switch (g_caster_actor.state) {
+    switch (g_caster_actor.motion) {
     case 200:
-        if (g_caster_actor.cnt == g_caster_actor.dur) {
+        if (g_caster_actor.frame == g_caster_actor.endFrame) {
             penance_actor_set_motion(&g_caster_actor, 201);
         }
         break;
     case 201:
-        if (g_caster_actor.cnt == 90) {
+        if (g_caster_actor.frame == 90) {
             penance_actor_set_motion(&g_caster_actor, 202);
         }
         break;
@@ -242,7 +233,7 @@ int separation_update(void)
         }
     }
     if (g_pppUpdatePaused == 0) {
-        g_caster_actor.cnt++;
+        g_caster_actor.frame++;
     }
     return 0;
 }
@@ -266,7 +257,7 @@ int separation_draw(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     i = 16;
     p = g_attached_parts;
-    Ch_ElemGetMatrix(g_caster_actor.hnd, 6, m);
+    Ch_ElemGetMatrix(g_caster_actor.handle, 6, m);
     for (; i != 0; i--, p++) {
         if (p->enabled != 0) {
             t.q = p->position_09751.q;
@@ -275,10 +266,10 @@ int separation_draw(void)
             p->position_09751.q = t.q;
         }
     }
-    if (g_caster_actor.state == 202 && g_caster_actor.cnt == g_caster_actor.dur) {
-        Ch_ModelSetHide(g_caster_actor.hnd, 0, 1);
-        Ch_ModelSetHide(g_caster_actor.hnd, 3, 0);
-        MsEffectEndMotion(g_caster_actor.chr, 0);
+    if (g_caster_actor.motion == 202 && g_caster_actor.frame == g_caster_actor.endFrame) {
+        Ch_ModelSetHide(g_caster_actor.handle, 0, 1);
+        Ch_ModelSetHide(g_caster_actor.handle, 3, 0);
+        MsEffectEndMotion(g_caster_actor.id, 0);
         MsEffectTerminate(g_effect_id);
     }
     if (g_pppUpdatePaused != 0) {

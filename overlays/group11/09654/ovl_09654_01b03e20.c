@@ -1,15 +1,9 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
+#include "effect_target_table.h"
 #include "common.h"
 
-typedef struct {
-    u8 pad00[4];
-    s32 count;
-    u8 pad08[12];
-    u8 arr[256];
-} Sym0aa8;
-
-extern Sym0aa8 g_targets;
+extern EffectTargetTable g_targets;
 extern u8 g_buf_base[];
 extern u8 *g_ppp_packet_buf;
 extern s32 g_particle_heap_buf;
@@ -42,7 +36,7 @@ s32 zanmato_short_scene_start(void)
     s32 i;
     P8Task *task;
     u8 *base = g_buf_base;
-    Sym0aa8 *sym = &g_targets;
+    EffectTargetTable *targets = &g_targets;
 
     g_ppp_packet_buf = base + 0x40000;
     g_particle_heap_buf = 0;
@@ -51,10 +45,10 @@ s32 zanmato_short_scene_start(void)
     g_slice_tri_buf = base + 0x190000;
     g_scene = base + 0x22FD00;
 
-    for (i = sym->count - 1; i >= 0; i--) {
-        sym->arr[i + 1] = sym->arr[i];
+    for (i = targets->count - 1; i >= 0; i--) {
+        targets->ids[i + 1] = targets->ids[i];
     }
-    sym->count++;
+    targets->count++;
 
     {
         P8PppMgr *d9d8 = &g_particle_mgr;

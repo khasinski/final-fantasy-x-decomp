@@ -217,11 +217,12 @@ static inline u8 vu0m_clamp_byte(float f)
 
 /* OPP_LOAD_FTOI0(i, sub, field): i = (int)sub->field, a float field of a ScriptSub. One block of the original: the word is loaded
  * into the output register and converted there through $vf31. The compiler does not know that the block reads memory (the original
- * moves it between stores to a packet), so use it only where the function has not stored to the field before. */
+ * moves it between stores to a packet), so use it only where the function has not stored to the field before.
+ * DEBT(REG): clobbers beyond the text: $1 (opp_blur, opus_frame_grab_path3) */
 #if VU0_ASM
 #define OPP_LOAD_FTOI0(i, sub, field) \
     __asm__("lw %0, %2(%1)\n\tqmtc2.ni %0, $vf31\n\tvftoi0.xyzw $vf31, $vf31\n\tqmfc2.ni %0, $vf31" \
-            : "=r"(i) : "r"(sub), "i"(offsetof(ScriptSub, field)))
+            : "=r"(i) : "r"(sub), "i"(offsetof(ScriptSub, field)) : "$1")
 #else
 #define OPP_LOAD_FTOI0(i, sub, field) ((i) = vu0m_ftoi((sub)->field))
 #endif

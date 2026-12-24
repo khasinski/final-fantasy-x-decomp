@@ -15,11 +15,11 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
 void shiva_summon_crystal_draw_task(P8Task *task) {
-    float m0[16];
-    float m1[16];
-    float m2[16];
-    MeshEffect09630 *s2 = g_scene_work;
-    float *p = &s2->mesh.rotation.vectors.reflection[1];
+    float mtx[16];
+    float screen_mtx[16];
+    float camera_mtx[16];
+    MeshEffect09630 *work = g_scene_work;
+    float *p = &work->mesh.rotation.vectors.reflection[1];
     float ang;
     s32 i;
 
@@ -32,76 +32,76 @@ void shiva_summon_crystal_draw_task(P8Task *task) {
     *p = ang;
     effect_gs_copy_fb_to_vram_d00();
 
-    effect_copy_screen_camera_mtx(m1, m2);
-    sceVu0UnitMatrix(m0);
-    m0[10] = 0.002f;
-    m0[5] = 0.002f;
-    m0[0] = 0.002f;
-    sceVu0RotMatrix(m0, m0, s2->mesh.modelRotation);
-    MMI_COPY_VEC_A3(&m0[12], s2->mesh.modelPosition);
-    sceVu0MulMatrix(m0, m2, m0);
-    sceVu0MulMatrix(m0, m1, m0);
+    effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
+    sceVu0UnitMatrix(mtx);
+    mtx[10] = 0.002f;
+    mtx[5] = 0.002f;
+    mtx[0] = 0.002f;
+    sceVu0RotMatrix(mtx, mtx, work->mesh.modelRotation);
+    MMI_COPY_VEC_A3(&mtx[12], work->mesh.modelPosition);
+    sceVu0MulMatrix(mtx, camera_mtx, mtx);
+    sceVu0MulMatrix(mtx, screen_mtx, mtx);
 
     for (i = 0; i < 20; i++) {
         void *q = op_oef2_a_get(&g_effect_oef2_data, 4, i);
-        mesh_draw_three_pass(q, m0, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
+        mesh_draw_three_pass(q, mtx, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }
 
 void dark_shiva_summon_crystal_draw_start(void) {
-    float sp0[4];
-    float sp10[4];
-    MeshEffect09630 *s1 = g_scene_work;
-    P8Task *s0;
+    float offset[4];
+    float rot[4];
+    MeshEffect09630 *work = g_scene_work;
+    P8Task *task;
 
-    particle_mgr_free(&g_particle_mgr, &s1->objects[3]);
-    MMI_COPY_VEC_A3(s1->mesh.modelRotation, s1->poses[0].rotation.f);
-    MMI_COPY_VEC_A3(s1->mesh.modelPosition, s1->poses[0].position.f);
-    sp0[0] = 0.0f;
-    sp0[1] = -16.0f;
-    sp0[2] = -2.0f;
-    vec3_add_rotated_offset(s1->mesh.modelRotation, s1->mesh.modelPosition, sp0);
+    particle_mgr_free(&g_particle_mgr, &work->objects[3]);
+    MMI_COPY_VEC_A3(work->mesh.modelRotation, work->poses[0].rotation.f);
+    MMI_COPY_VEC_A3(work->mesh.modelPosition, work->poses[0].position.f);
+    offset[0] = 0.0f;
+    offset[1] = -16.0f;
+    offset[2] = -2.0f;
+    vec3_add_rotated_offset(work->mesh.modelRotation, work->mesh.modelPosition, offset);
 
-    s1->mesh.rotation.vectors.overlay[0] = 0;
-    s1->mesh.rotation.vectors.overlay[2] = 0;
-    s1->mesh.rotation.vectors.reflection[0] = -0.75f;
-    s1->mesh.rotation.vectors.reflection[1] = 1.0f;
-    s1->mesh.rotation.vectors.overlay[1] = 0.62831855f;
+    work->mesh.rotation.vectors.overlay[0] = 0;
+    work->mesh.rotation.vectors.overlay[2] = 0;
+    work->mesh.rotation.vectors.reflection[0] = -0.75f;
+    work->mesh.rotation.vectors.reflection[1] = 1.0f;
+    work->mesh.rotation.vectors.overlay[1] = 0.62831855f;
     Sg_SetFocus(0, 0x50000);
     Sg_SetFocus(1, 0x50000);
 
     if (MsRnd() & 1) {
         float ang1;
         float ang2;
-        MMI_COPY_VEC_A3(sp10, s1->poses[0].rotation.f);
-        ang1 = sp10[1] - 1.0995574f;
+        MMI_COPY_VEC_A3(rot, work->poses[0].rotation.f);
+        ang1 = rot[1] - 1.0995574f;
         if (ang1 > 3.1415927f) {
             ang1 -= 6.2831855f;
         } else if (ang1 < -3.1415927f) {
             ang1 += 6.2831855f;
         }
-        sp10[1] = ang1;
-        effect_target_make_scale_rot_mtx(-1, s1->transforms[0].r, sp10);
-        effect_target_make_scale_rot_mtx(1, s1->transforms[1].r, sp10);
+        rot[1] = ang1;
+        effect_target_make_scale_rot_mtx(-1, work->transforms[0].r, rot);
+        effect_target_make_scale_rot_mtx(1, work->transforms[1].r, rot);
 
-        ang2 = s1->poses[0].rotation.v.y - 1.5707964f;
+        ang2 = work->poses[0].rotation.v.y - 1.5707964f;
         if (ang2 > 3.1415927f) {
             ang2 -= 6.2831855f;
         } else if (ang2 < -3.1415927f) {
             ang2 += 6.2831855f;
         }
-        sp10[1] = ang2;
-        sp0[0] = 0.0f;
-        sp0[1] = 0.6f;
-        sp0[2] = 1.5f;
-        vec3_add_rotated_offset(sp10, s1->poses[0].position.f, sp0);
-        MMI_COPY_VEC_A3(s1->poses[1].position.f, s1->poses[0].position.f);
-        s1->restorePose = 1;
+        rot[1] = ang2;
+        offset[0] = 0.0f;
+        offset[1] = 0.6f;
+        offset[2] = 1.5f;
+        vec3_add_rotated_offset(rot, work->poses[0].position.f, offset);
+        MMI_COPY_VEC_A3(work->poses[1].position.f, work->poses[0].position.f);
+        work->restorePose = 1;
     } else {
-        s1->restorePose = 0;
+        work->restorePose = 0;
     }
 
-    s0 = effect_task_alloc(shiva_summon_crystal_draw_task);
-    effect_task_enqueue(s0);
-    s1->meshTask = s0;
+    task = effect_task_alloc(shiva_summon_crystal_draw_task);
+    effect_task_enqueue(task);
+    work->meshTask = task;
 }
