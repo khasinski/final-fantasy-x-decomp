@@ -1671,25 +1671,21 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
     float halfHeight;
     float dist;
     u32 flags;
+    /* DEBT(FAKE): holding 1 in a local lowers its priority below bindingType so it takes $4 instead of $3 (diff=4 without). */
+    int one = 1;
     HOST_ONLY(hit = ret;)
     __asm__("" : "=r"(hit) : "0"(ret)); /* DEBT(ORDER): start the collision result in a separate live range */
 
-    {
-        register int stAA __asm__("$3") = a->bindingType; /* DEBT(REG): hold actor state in v1 across the coordinate loads */
-        int one = 1;
-        __asm__("" : "+r"(stAA)); /* DEBT(ORDER): read actor state before the collision inputs */
-        __asm__("" : "+r"(one) : "r"(stAA)); /* DEBT(ORDER): keep actor state live across the second scheduling boundary */
-        flags = a->flags34.w;
-        halfHeight = st->halfHeight;
-        px = st->x;
-        py = st->y;
-        pz = st->z;
-        cx = g_AtelCurCtrlWork->motion.current[0];
-        cy = g_AtelCurCtrlWork->motion.current[1];
-        cz = g_AtelCurCtrlWork->motion.current[2];
-        if (stAA != one) {
-            return 0;
-        }
+    flags = a->flags34.w;
+    halfHeight = st->halfHeight;
+    px = st->x;
+    py = st->y;
+    pz = st->z;
+    cx = g_AtelCurCtrlWork->motion.current[0];
+    cy = g_AtelCurCtrlWork->motion.current[1];
+    cz = g_AtelCurCtrlWork->motion.current[2];
+    if (a->bindingType != one) {
+        return 0;
     }
     a->flags34.w = flags & ~ATEL_TRIGGER_DIRTY;
     if (fabsf(cy - py) < halfHeight) {
@@ -2517,7 +2513,10 @@ check_wait:
         break;
     case 0x55:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
-        goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x30:
+        advance = 0;
+        AtelJumpToTarget(a, bind, arg);
+        break;
     case 0x56:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
     case 0x31:
@@ -2535,11 +2534,6 @@ check_wait:
             advance = 0;
             AtelJumpToTarget(a, bind, arg);
         }
-        break;
-    case 0x30:
-    do_jump:
-        advance = 0;
-        AtelJumpToTarget(a, bind, arg);
         break;
     case 0x33: {
         int depth = bind->callDepth;
@@ -2570,25 +2564,19 @@ check_wait:
     }
     case 0x35:
     case 0x58: {
-        int one = 1;
-        int r;
+        int r = 1;
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
         advance = 0;
         running = 0;
         switch (bind->externalState) {
         case 0:
             slot = &bind->pending;
-            bind->externalState = one;
+            bind->externalState = r;
             AtelCallNative(arg, a, slot, ctx);
             /* fallthrough */
         case 1:
             slot = &bind->pending;
-            {
-                /* DEBT(REG): the poll result is consumed in a0. */
-                register int r4 __asm__("$4") = AtelPollNative(arg, a, slot);
-                __asm__("" :  : "r"(r4)); /* DEBT(ORDER): keep the move before testing the result. */
-                r = r4;
-            }
+            r = AtelPollNative(arg, a, slot);
             if (r & ATEL_POLL_CLEAR_FLAG_3) {
                 flag10 = 0;
             }
@@ -2597,15 +2585,12 @@ check_wait:
             } else {
                 running = 0;
             }
-            {
-                register int r1 __asm__("$2") = r & ATEL_POLL_DONE; /* DEBT(REG): test the completion bit in v0 before fetching the result */
-                if (r1) {
-                    AtelCallNativeWithResult(arg, a, slot, ctx);
-                    advance = 1;
-                    bind->externalState = 0;
-                    if (op == 0x58) {
-                        bind->floatReg = AtelPopStackFloat(a, ctx);
-                    }
+            if (r & ATEL_POLL_DONE) {
+                AtelCallNativeWithResult(arg, a, slot, ctx);
+                advance = 1;
+                bind->externalState = 0;
+                if (op == 0x58) {
+                    bind->floatReg = AtelPopStackFloat(a, ctx);
                 }
             }
             break;
