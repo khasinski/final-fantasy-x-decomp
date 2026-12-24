@@ -5,7 +5,7 @@
 extern int g_ready_sent;
 extern u8 g_sound_oef2_data[];
 
-extern void effect_targets_init_battle(void);
+extern void effect_targets_init_battle(int effect_id);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
@@ -16,7 +16,7 @@ extern void effect_sound_stream_cue(void *, int, int);
 int dark_shiva_summon_effect_init(int effect_id)
 {
     g_effect_id = effect_id;
-    effect_targets_init_battle();
+    effect_targets_init_battle(effect_id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

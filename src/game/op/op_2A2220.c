@@ -343,7 +343,7 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
         p += 2;
         break;
     case 0x1000:
-        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.resourceMask & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
             idx = opus_get_monster_index(effect);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -381,7 +381,7 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
         p += 2;
         break;
     case 0x2000:
-        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.resourceMask & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
             idx = opus_get_monster_index(effect);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */

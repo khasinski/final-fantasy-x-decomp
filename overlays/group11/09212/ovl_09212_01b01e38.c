@@ -79,6 +79,7 @@ void model_trail_draw(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
     i = 0;
     if (tr->steps > 0) {
         int prev;
+        /* DEBT(REG): Keep -1 in $3 for the initial wraparound check; unpinned shifts registers (diff=16). */
         register int neg1 __asm__("$3") = -1;
         int c127 = 127;
         prev = idx - 1;
@@ -132,8 +133,10 @@ draw_step:
                     i++;
                 }
                 {
+                    /* DEBT(REG): Hold loop condition (i < steps) in $2; unpinned swaps $2/$3 (diff=8). */
                     register int cmp __asm__("$2");
                     int steps = tr->steps;
+                    /* DEBT(ORDER): Preserve evaluation order of tr->steps load before cmp. */
                     __asm__("" : : "r"(cmp));
                     cmp = (i < steps);
                     if (!cmp) {

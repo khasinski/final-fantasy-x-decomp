@@ -10,10 +10,8 @@ extern int g_effect_frame;
 extern void *g_tail_red_shape_anim;
 extern void *g_tail_white_shape_anim;
 extern unsigned char g_tail_particle_pool[];
-extern char D_01B02B78[];
-extern char D_STR[];
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
-extern int func_01B020A0(const char *, int);
+extern int effect_debug_log(char *, ...);
 
 #endif /* OVL_09713_EXTERNS_H */

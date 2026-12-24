@@ -21,17 +21,17 @@ extern int effect_script_run(EffectScript *);
 
 void kozuka_script_task(P8Task *task)
 {
-    TriangleScene *s = g_scene;
-    int r0, r1;
+    TriangleScene *scene = g_scene;
+    int script_done, motion_done;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    r0 = effect_script_run(&g_scene_script);
+    script_done = effect_script_run(&g_scene_script);
     effect_script_run(&g_unused_script);
-    r1 = effect_motion_seq_update(&g_caster_motion_seq);
+    motion_done = effect_motion_seq_update(&g_caster_motion_seq);
     effect_motion_seq_update(&g_caster_prop_motion_seq);
-    if (r0 != 0 && r1 != 0) {
-        s->ready = 1;
+    if (script_done != 0 && motion_done != 0) {
+        scene->ready = 1;
         kozuka_dispose_props();
         effect_task_free(task);
     }
@@ -39,9 +39,9 @@ void kozuka_script_task(P8Task *task)
 
 void kozuka_particle_task(P8Task *task)
 {
-    TriangleScene *s = g_scene;
+    TriangleScene *scene = g_scene;
 
-    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && s->ready == 1) {
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && scene->ready == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }

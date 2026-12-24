@@ -6,9 +6,9 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern int D_01B00478;
-extern int D_01B0047C;
-extern int D_01B00480;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern HeapMgr g_particle_heap_mgr;
@@ -33,10 +33,10 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B00478
-#define SHARED_S2 D_01B0047C
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
-#define SHARED_S4 D_01B00480
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B010A0_09299.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -45,7 +45,7 @@ int effect_callback08_stub(void)
 #undef SHARED_S4
 
 #define SHARED_FN timed_effect_atel_main_update
-#define SHARED_S1 D_01B00480
+#define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 effect_debug_screen_locate

@@ -3,11 +3,11 @@
 #include "ovl_resident.h"
 extern void _pppAllFreePObject(void *);
 extern struct Chr *g_reaper_chr;
-extern u8 D_01B00708;
+extern u8 g_reaper_motion_cmds;
 extern float g_reaper_scale;
 extern u8 g_particle_heap_mgr;
-extern float D_01B00A10[4];
-extern float D_01B00A20[4];
+extern float g_reaper_rot[4];
+extern float g_reaper_scale_vec[4];
 extern u8 g_reaper_anchor_mtx;
 extern int g_reaper_fade_done;
 extern u8 g_reaper_motion_seq;
@@ -20,21 +20,21 @@ extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 extern void effect_sys_motion_seq_update(void *);
 struct Chr;
 
-int particle_free_pobject_done(void *a0)
+int particle_free_pobject_done(void *object)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(a0);
+    _pppAllFreePObject(object);
     return 1;
 }
 
 #define SHARED_FN reaper_chr_init
 #define SHARED_S1 g_reaper_fade_done
-#define SHARED_S2 D_01B00A20
+#define SHARED_S2 g_reaper_scale_vec
 #define SHARED_S3 g_reaper_scale
-#define SHARED_S4 D_01B00A10
+#define SHARED_S4 g_reaper_rot
 #define SHARED_S5 effect_sys_motion_seq_init
 #define SHARED_S6 g_reaper_motion_seq
-#define SHARED_S7 D_01B00708
+#define SHARED_S7 g_reaper_motion_cmds
 #include "shared/func_01B04540_09487.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

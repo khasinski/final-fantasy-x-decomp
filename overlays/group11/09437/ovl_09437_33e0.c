@@ -1,17 +1,7 @@
 #include "common.h"
 
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "scene.h"
-
-static inline void wrap_angle(float *p, float d) {
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
-}
 
 void blitz_ace_landing_start(void) {
     BlitzAceWork *w = g_scene_work;

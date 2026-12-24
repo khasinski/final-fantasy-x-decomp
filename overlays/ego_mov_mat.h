@@ -8,15 +8,26 @@ typedef struct EgoMovMat {
     EgoStdMat base;             /* 0x000 */
     EgoStdMat *newParent;       /* 0x150 */
     u8 pad154[0x0C];
-    EgoFloat4 m160[4];          /* 0x160 */
-    EgoFloat4 position;         /* 0x1A0 */
-    u8 pad1B0[0x0C];
+    EgoFloat4 turn[4];          /* 0x160 rotation from the former parent to the present one */
+    EgoFloat4 position;         /* 0x1A0 under the parent */
+    u8 pad1B0[4];
+    float scaleFactor;          /* 0x1B4 for the scale; at a move also for the position */
+    float newScaleFactor;       /* 0x1B8 takes effect at the move */
     EgoChr *character;          /* 0x1BC */
 } EgoMovMat;
 
+/* 0x14D, behind the rotation order of EgoStdMat: the next visit moves the matrix over. */
+#define EGO_MOV_MAT_MOVING(mat) ((&(mat)->base.order)[1])
+
+typedef struct {
+    EgoMovMat *mat;
+    EgoStdMat *parent;
+    float scaleFactor;
+} EgoMovMatMove;
+
 extern void EgoMovMat_init_scaled(void *);
-extern void EgoMovMat_set_target_scale(void *);
-extern void EgoMovMat_visit(void *);
+extern void EgoMovMat_set_target_scale(EgoMovMatMove *);
+extern void EgoMovMat_visit(EgoIter *);
 extern void EgoMovMat_free(void *);
 
 static __inline__ void ego_mov_mat_init_scaled(EgoMovMat *mat, EgoNode *ringParent, EgoStdMat *parent, EgoIVec *rotation,
@@ -39,13 +50,13 @@ static __inline__ void ego_mov_mat_init_scaled(EgoMovMat *mat, EgoNode *ringPare
     EgoMovMat_init_scaled(&m);
 }
 
-/* Moves the matrix over to another parent; at `blend` 1 at once. */
-static __inline__ void ego_mov_mat_set_parent(EgoMovMat *mat, EgoStdMat *parent, float blend)
+/* Moves the matrix over to another parent with the next visit. */
+static __inline__ void ego_mov_mat_set_parent(EgoMovMat *mat, EgoStdMat *parent, float scaleFactor)
 {
-    struct { EgoMovMat *mat; EgoStdMat *parent; float blend; } m;
+    EgoMovMatMove m;
     m.mat = mat;
     m.parent = parent;
-    m.blend = blend;
+    m.scaleFactor = scaleFactor;
     EgoMovMat_set_target_scale(&m);
 }
 

@@ -441,10 +441,10 @@ int MsCheckDefenseMotion(BtlChr *c);
 void MsPaymentProcessStart(BtlChr *c);
 int MsPaymentProcess(BtlChr *c);
 u8 *MsMenuGetBtlEndText(int a, int b);
-void *TkBtlEndGetText(int id);
+void *TkBtlEndGetText(int textId);
 u8 *MsGetRomBtlText(int a, int b);
-int TkMenuGetCommandMax(MenuCommandEntry *table, int flag, int group, int subgroup);
-int TkMenuGetCommandOffset(MenuCommandEntry *table, int flag, int group, int subgroup);
+int TkMenuGetCommandMax(MenuCommandEntry *entry, int flag, int group, int subgroup);
+int TkMenuGetCommandOffset(MenuCommandEntry *entry, int flag, int group, int subgroup);
 MenuCommandEntry *MsMenuStatusNum(int a, u8 **b);
 int MsMenuStatusNumSize(void);
 int MsMenuCheckLook(void);
@@ -672,6 +672,6 @@ int Clamp0To6(int a);
 int MsWaitMotionPick(Chr *w, BtlChr *c, int v);
 int TOIsMessageStatus3Pressed(int a);
 int TOGetWindowStatus(int a);
-int TOBtlOpenSignWindow(u16 a);
+int TOBtlOpenSignWindow(u16 id);
 
 #endif /* FFX_FUNCS_BATTLE_H */

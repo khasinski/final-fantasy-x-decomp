@@ -1,17 +1,16 @@
-/* 9647 copy of the 9194 06F20 effect setup; the character handle is fetched after the
- * centre is computed. Overlay-local data keeps the 9194 names (D_01B00xxx at their 9194
- * addresses); units.json maps them to the 9647 layout. */
+/* Set-up of the short energy ray: caster, beam origin and the line on the ground that the beam sweeps. */
 #include "ego_objects.h"
 #include "vector_ops.h"
 #include "ffx/oef2.h"
 #include "ovl_resident.h"
 
-/* Transform like EgoStdMat, of another class. */
-typedef struct TurnMat {
+/* Transform of a character: an EgoStdMat of another class. */
+typedef struct EgoChrMat {
     EgoStdMat base;
-} TurnMat;
+} EgoChrMat;
 
 struct HeapMgr;
+struct HeapCfg;
 extern void *g_packet_buf_start;
 extern u8 g_particle_prop_ops[];
 extern struct Oef2Hdr *g_effect_oef2;
@@ -33,7 +32,7 @@ extern EgoNode g_effect_root;
 extern EgoNode g_precam_effect_root;
 extern EgoVec g_caster_pos;               /* position of the caster */
 extern EgoIVec g_caster_rot;              /* rotation of the caster */
-extern TurnMat g_caster_mat;              /* transform of the caster */
+extern EgoChrMat g_caster_mat;              /* transform of the caster */
 extern EgoVec g_target_center;               /* center of the targets */
 extern EgoVec g_caster_ground_pos;
 extern float g_caster_start_pos[4];
@@ -48,8 +47,8 @@ extern s32 g_target_model_kind;
 extern s32 g_target_model_id;
 extern EgoVec g_caster_scale;               /* scale of the caster */
 extern u8 g_scene_work_data[];
-extern u8 g_particle_heap_mgr[];
-extern void *g_particle_cfg;
+extern struct HeapMgr g_particle_heap_mgr;
+extern struct HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_mdc_and_packet_buf[];
 
@@ -61,19 +60,19 @@ float Ch_GetDataScale(struct Chr *chr);
 int MsGetChrModelID(s32);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
-void _pppInitData(void *, void *);
-void pppInitEnv(void *, void *, void *, s32);
+void _pppInitData(struct HeapCfg *, void *);
+void pppInitEnv(struct HeapMgr *, struct HeapCfg *, void *, s32);
 
-void ego_targets_init_battle(void);
+void ego_targets_init_battle(int id);
 void energy_ray_short_camera_start(void);
 void energy_ray_short_scene_start(void *);
 void EgoChrMat_init(void *);
 void EgoChrMat_visit_thunk(void *);
 
-static __inline__ void turn_mat_init(TurnMat *mat, EgoNode *parent, EgoStdMat *parentMat, EgoVec *position,
+static __inline__ void ego_chr_mat_init(EgoChrMat *mat, EgoNode *parent, EgoStdMat *parentMat, EgoVec *position,
                                      EgoIVec *rotation, EgoVec *scale)
 {
-    struct { TurnMat *mat; EgoNode *parent; EgoStdMat *parentMat; EgoVec *position; EgoIVec *rotation; EgoVec *scale; } m;
+    struct { EgoChrMat *mat; EgoNode *parent; EgoStdMat *parentMat; EgoVec *position; EgoIVec *rotation; EgoVec *scale; } m;
     m.mat = mat;
     m.parent = parent;
     m.parentMat = parentMat;
@@ -83,9 +82,9 @@ static __inline__ void turn_mat_init(TurnMat *mat, EgoNode *parent, EgoStdMat *p
     EgoChrMat_init(&m);
 }
 
-static __inline__ void turn_mat_visit(TurnMat *mat, u8 mark)
+static __inline__ void ego_chr_mat_visit(EgoChrMat *mat, u8 mark)
 {
-    struct { TurnMat *mat; u8 done, mark; } m;
+    struct { EgoChrMat *mat; u8 done, mark; } m;
     m.mat = mat;
     m.mark = mark;
     EgoChrMat_visit_thunk(&m);
@@ -95,17 +94,13 @@ static __inline__ void turn_mat_visit(TurnMat *mat, u8 mark)
 #include "shared/calc_center_09194.inc.c"
 #undef SHARED_FN
 
-s32 energy_ray_short_init(void)
+s32 energy_ray_short_init(int id)
 {
     float dir[4];
     float ofs[4];
     float angle;
 
-    /* DEBT(FAKE): an empty asm that claims to write dir[0]. It emits nothing, but the call
-       below must wait for it, which delays that call one issue slot in the first scheduling
-       pass and gives retail's order for the setup that follows it. */
-    __asm__("" : "=m"(dir[0]));
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     {
         u8 *base = g_mdc_and_packet_buf;
         g_target_mdc = base;
@@ -141,9 +136,9 @@ s32 energy_ray_short_init(void)
     g_caster_scale.v.y = Ch_GetScaleY(g_caster_chr);
     g_caster_scale.v.z = Ch_GetScaleZ(g_caster_chr);
     g_caster_scale.v.w = Ch_GetDataScale(g_caster_chr);
-    turn_mat_init(&g_caster_mat, &g_scene_root, &g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
+    ego_chr_mat_init(&g_caster_mat, &g_scene_root, &g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
     g_caster_mat.base.order = 1;
-    turn_mat_visit(&g_caster_mat, g_ego_visit_mark);
+    ego_chr_mat_visit(&g_caster_mat, g_ego_visit_mark);
     ego_bone_mat_init(&g_caster_bone_mat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
     g_caster_bone_mat.bone = 0x10;
     g_caster_bone_mat.chr = g_caster_chr;
@@ -229,7 +224,7 @@ s32 energy_ray_short_init(void)
 
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
 
-    pppInitEnv(g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
 
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
 

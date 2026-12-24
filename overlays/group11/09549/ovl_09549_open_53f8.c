@@ -35,11 +35,11 @@ void blitzoff_spawn_bubble(void *pool, void *shape_anim, float *center)
     p->remaining = 0x14;
     p->life = 0x14;
     p->flags = 2;
-    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
-    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
-    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
+    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.7f;
+    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.7f;
+    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.7f;
     p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f * 0.100000001f;
+    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f * 0.1f;
 }
 
 void blitzoff_spinball_init(void)
@@ -55,9 +55,9 @@ void blitzoff_spinball_init(void)
     g_spinball_part.pose.angles[1] = 0;
     g_spinball_part.pose.angles[2] = 0;
     g_spinball_part.pose.angles[3] = 1;
-    g_spinball_part.pose.scale[0] = 0.0187500007f;
-    g_spinball_part.pose.scale[1] = 0.0187500007f;
-    g_spinball_part.pose.scale[2] = 0.0187500007f;
+    g_spinball_part.pose.scale[0] = 0.01875f;
+    g_spinball_part.pose.scale[1] = 0.01875f;
+    g_spinball_part.pose.scale[2] = 0.01875f;
     g_spinball_part.pose.scale[3] = 1.0f;
     g_spinball_pos[0] = 0.0f;
     g_spinball_pos[1] = -503.5f;

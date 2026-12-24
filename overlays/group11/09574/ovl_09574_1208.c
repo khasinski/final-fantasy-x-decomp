@@ -40,32 +40,14 @@ static __inline__ void init_resources(Oef2Hdr **oef2, u8 **work, u8 *mem, u8 **p
     *slot = id;
 }
 
-static __inline__ void finish_setup(int input)
+int blaster_beam_init(int eff_id)
 {
-    int value;
-    int *out;
-    int mode;
-    out = &g_stone_inflicted;
-    value = input;
-    mode = g_caster_motion_variant;
-    value >>= 2;
-    value &= 1;
-    *out = value;
-    if (mode == 0) {
-        timed_effect_ring_init_quiet(g_motion_177_tt_scene, g_motion_177_effect_timeline, 5);
-    } else {
-        timed_effect_ring_init_quiet(g_motion_185_tt_scene, g_motion_185_effect_timeline, 5);
-    }
-}
+    int target_count;
+    int damage_status;
+    u8 *target_ids;
+    int motion;
 
-int blaster_beam_init(int a0)
-{
-    int sp00;
-    int sp04;
-    u8 *p;
-    int v;
-
-    init_resources(&g_effect_oef2, &g_particle_heap_buf, g_work_mem, &g_ppp_packet_buf, &g_effect_id, a0);
+    init_resources(&g_effect_oef2, &g_particle_heap_buf, g_work_mem, &g_ppp_packet_buf, &g_effect_id, eff_id);
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
@@ -77,16 +59,21 @@ int blaster_beam_init(int a0)
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
     g_caster_id = MsGetEff2Chr(g_effect_id);
     g_caster_chr = MsGetChrHandle(g_caster_id);
-    p = MsGetTargetList(g_effect_id, &sp00);
-    g_target_id = *p;
+    target_ids = MsGetTargetList(g_effect_id, &target_count);
+    g_target_id = *target_ids;
     g_target_chr = MsGetChrHandle(g_target_id);
-    v = MsGetMotionNum(g_caster_id);
-    if (v == 0xB1) {
+    motion = MsGetMotionNum(g_caster_id);
+    if (motion == 0xB1) {
         g_caster_motion_variant = 0;
-    } else if (v == 0xB9) {
+    } else if (motion == 0xB9) {
         g_caster_motion_variant = 1;
     }
-    MsGetDamageStatus(g_effect_id, g_target_id, &sp04, 0, 0, 0, 0, 0);
-    finish_setup(sp04);
+    MsGetDamageStatus(g_effect_id, g_target_id, &damage_status, 0, 0, 0, 0, 0);
+    g_stone_inflicted = (damage_status >> 2) & 1;
+    if (g_caster_motion_variant == 0) {
+        timed_effect_ring_init_quiet(g_motion_177_tt_scene, g_motion_177_effect_timeline, 5);
+    } else {
+        timed_effect_ring_init_quiet(g_motion_185_tt_scene, g_motion_185_effect_timeline, 5);
+    }
     return 1;
 }

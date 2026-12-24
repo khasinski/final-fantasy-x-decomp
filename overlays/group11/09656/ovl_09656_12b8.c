@@ -18,41 +18,41 @@ extern void hellfire_slab_centroids_init(void);
     MMI_COPY_VEC_A3(dst, src)
 
 void dark_hellfire_init_arena_layout(void) {
-    float v0[4];
-    float v1[4];
-    float v2[4];
+    float casterPos[4];
+    float angles[4];
+    float offset[4];
     ParticleScene9607 *scene = g_scene_work;
     float *start = scene->start;
     float *ground;
 
-    effect_target_get_pos(-1, v0, 0);
-    COPY_VEC(start, v0);
+    effect_target_get_pos(-1, casterPos, 0);
+    COPY_VEC(start, casterPos);
 
     ground = scene->ground;
     scene->ground[1] = effect_target_get_ground_y(effect_targets_get_focus_pos(ground));
 
-    vec3_dir_to_pitch_yaw(v1, v0, ground);
-    v1[0] = 0.0f;
-    COPY_VEC(scene->facing, v1);
+    vec3_dir_to_pitch_yaw(angles, casterPos, ground);
+    angles[0] = 0.0f;
+    COPY_VEC(scene->facing, angles);
     {
         float *source = scene->source;
-        COPY_VEC(source, v0);
+        COPY_VEC(source, casterPos);
     }
 
     effect_target_set_org_mtx(-1, scene->transform);
-    effect_target_make_scale_rot_mtx(-1, scene->transform, v1);
+    effect_target_make_scale_rot_mtx(-1, scene->transform, angles);
 
-    scene->heading = v1[1];
+    scene->heading = angles[1];
     {
         float *offsetPoint = scene->offsetPoint;
-        float f_neg60 = -60.0f;
-        float f_one = 1.0f;
-        v2[2] = f_neg60;
-        v2[3] = f_one;
-        v2[0] = 0.0f;
-        v2[1] = 0.0f;
+        float z = -60.0f;
+        float w = 1.0f;
+        offset[2] = z;
+        offset[3] = w;
+        offset[0] = 0.0f;
+        offset[1] = 0.0f;
         COPY_VEC(offsetPoint, start);
-        vec3_add_rotated_offset(v1, offsetPoint, v2);
+        vec3_add_rotated_offset(angles, offsetPoint, offset);
     }
 
     scene->updateTask = 0;

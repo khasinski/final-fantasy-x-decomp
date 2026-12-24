@@ -37,15 +37,14 @@ static __inline__ void load_se(void **dst, void *res, int idx)
     *dst = op_oef2_a_get(res, 6, idx);
 }
 
-static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena, int *id_slot, u8 **end, u8 **last)
+static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena, int *id_slot, u8 **end, u8 **last, void **oef2)
 {
     *work = arena;
+    *id_slot = id;
     *middle = arena + 0x80000;
     *end = arena + 0x100000;
     *last = arena + 0x180000;
-    /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-    *(void *volatile *)&(g_effect_oef2) = g_effect_oef2_data;
-    *id_slot = id;
+    *oef2 = g_effect_oef2_data;
 }
 
 int death_effect_setup(int id)
@@ -55,7 +54,7 @@ int death_effect_setup(int id)
     struct { int source, target; } sides;
     struct { int count; int flags; } info __attribute__((aligned(16)));
     u8 *targets;
-    init_resources(&g_particle_heap_buf, id, &g_ppp_packet_buf, g_work_mem, &g_effect_id, &g_model_draw_work_buf, &g_reaper_mdc_buf);
+    init_resources(&g_particle_heap_buf, id, &g_ppp_packet_buf, g_work_mem, &g_effect_id, &g_model_draw_work_buf, &g_reaper_mdc_buf, &g_effect_oef2);
     op_oef2_set2((char *)g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

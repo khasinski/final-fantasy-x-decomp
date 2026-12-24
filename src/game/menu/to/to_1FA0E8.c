@@ -891,7 +891,7 @@ void TOMkpBtlRatioNumber(float value, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    sprintf(buf, g_TOFmtFixed2, fptodp(value));
+    sprintf(buf, g_TOFmtFixed2, value);
     for (i = 0; i < 16 && buf[i] != 0; i++, b += 20) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1B0, b, c, rgba, rgba);

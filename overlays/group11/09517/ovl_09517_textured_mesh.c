@@ -1,4 +1,6 @@
 #include "ffx/dma_channel.h"
+#include "ffx/gs_regs.h"
+#include "ffx/types.h"
 /* Dual-texture textured mesh renderer: like the 9392 normal-mapped renderer, but every visible triangle is
  * emitted twice in one GIF packet, once per texture, with its STQ taken from a different texture matrix
  * (vf5..vf8 and vf9..vf12) and offset (vf17 / vf15). Triangles are back-face and guard-band culled on VU0 and
@@ -7,7 +9,6 @@
 #include "vu0_overlay.h"
 #include "../../dual_texture_mesh.h"
 
-typedef unsigned long u64;
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
@@ -18,7 +19,6 @@ extern void vu0_project_points_pipelined(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
 
-#include "ovl_qword.h"
 #include "ovl_resident.h"
 
 /* One corner of both passes (the second is 11 quadwords later): the STQs and, two quadwords on, the XYZF. */
@@ -73,29 +73,29 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
     for (; bank < 2; bank = next) {
         next = bank + 1;
         p = (bank & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
-        p->q = 0;
-        p->w[0] = 0x700001CC;
+        p->ul128 = 0;
+        p->ui32[0] = 0x700001CC;
         p++;
         for (k = 19; k >= 0; k--) {
-            p->q = 0;
-            p->d[0] = 0xB02DC00000008002ULL;
-            p->d[1] = 0x04124124126EULL;
+            p->ul128 = 0;
+            p->ul64[0] = 0xB02DC00000008002ULL;
+            p->ul64[1] = 0x04124124126EULL;
             p++;
-            p->d[0] = 0x0000008000000042ULL;
-            p->d[1] = 0x42;
+            p->ul64[0] = 0x0000008000000042ULL;
+            p->ul64[1] = GS_REG_ALPHA_1;
             p++;
-            p->d[0] = tex0;
-            p->d[1] = 6;
+            p->ul64[0] = tex0;
+            p->ul64[1] = GS_REG_TEX0_1;
             p++;
             copy_qword(&p[1], color0);
             copy_qword(&p[4], color0);
             copy_qword(&p[7], color0);
             p += 9;
-            p->d[0] = 0x0000008000000048ULL;
-            p->d[1] = 0x42;
+            p->ul64[0] = 0x0000008000000048ULL;
+            p->ul64[1] = GS_REG_ALPHA_1;
             p++;
-            p->d[0] = tex1;
-            p->d[1] = 6;
+            p->ul64[0] = tex1;
+            p->ul64[1] = GS_REG_TEX0_1;
             p++;
             copy_qword(&p[1], color1);
             copy_qword(&p[4], color1);
@@ -184,23 +184,23 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
                         info ^= 1;
                         p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
                         pkt = p;
-                        p->q = 0;
-                        p->w[0] = 0x700001CC;
+                        p->ul128 = 0;
+                        p->ui32[0] = 0x700001CC;
                         p++;
                     }
                 }
             }
             if (cnt != 0) {
-                pkt->q = 0;
-                pkt->w[0] = (cnt * 23) | 0x70000000;
+                pkt->ul128 = 0;
+                pkt->ui32[0] = (cnt * 23) | 0x70000000;
                 cnt = 0;
                 sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
                 pkt = p;
-                p->q = 0;
-                p->w[0] = 0x700001CC;
+                p->ul128 = 0;
+                p->ui32[0] = 0x700001CC;
                 p++;
             }
         }

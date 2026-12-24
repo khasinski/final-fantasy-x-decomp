@@ -12,11 +12,11 @@ int sahagin_dive_tidus_splash_init(Slot80 *p)
     effect_debug_log(g_msg_tida_splash_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
-    p->pose.position.x = -25.6375732f;
-    p->pose.position.y = -121.324089f;
-    p->pose.position.z = -29.2202148f;
+    p->pose.position.x = -25.637573f;
+    p->pose.position.y = -121.32409f;
+    p->pose.position.z = -29.220215f;
     p->pose.position.w = 1.0f;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.0430000015f;
+    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.043f;
     p->pose.scale[3] = 1.0f;
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;

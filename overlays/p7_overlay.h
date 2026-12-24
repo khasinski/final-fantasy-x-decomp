@@ -9,6 +9,7 @@
 
 #include "common.h"
 #include "ffx/chr_shade.h"
+#include "p8_types.h"
 
 /* Target set of the running effect (file09053: g_targets, .bss). */
 typedef struct P7Targets {
@@ -16,9 +17,11 @@ typedef struct P7Targets {
     int count;          /* 0x004 number of targets */
     u8 *list;           /* 0x008 target chr ids (MsGetTargetList result or ids[]) */
     int mode;           /* 0x00C 0: battle chr ids, 1: ids[] / handles[] set by effect_targets_init_field */
-    void *handle;       /* 0x010 owner handle */
+    struct Chr *handle; /* 0x010 owner handle */
     u8 ids[48];         /* 0x014 */
-    void *handles[105]; /* 0x044 indexed by chr id */
+    struct Chr *handles[48]; /* 0x044 indexed by chr id */
+    P8Dmg dmg[8];       /* 0x104 indexed by target list position */
+    int total;          /* 0x1E4 sum of damage amounts */
     int arg;            /* 0x1E8 */
 } P7Targets;
 
@@ -43,7 +46,7 @@ void effect_target_set_hide_effect(int idx, int a1);
 void effect_set_opponents_visible(int visible);
 void effect_set_party_visible(int visible);
 float effect_target_get_data_scale(int idx);
-void *effect_chr_get_handle(int chr);
+struct Chr *effect_chr_get_handle(int chr);
 void effect_targets_fill_damage_info(int arg, P7Targets *t, u8 *list);
 
 /* resident */
@@ -79,7 +82,7 @@ void Ch_ElemGetMatrix(struct Chr *chr, int i, void *dst);
 void sceVu0ScaleVectorXYZ(float *dst, float *src, float s);
 int MsGetBattleScene(void);
 u8 *MsGetBattleList(int kind, int *count);
-void *MsGetChrHandle(int chr);
+struct Chr *MsGetChrHandle(int chr);
 int MsGetChrFly(int chr);
 int MsCheckChrDisableMove(int chr);
 int MsCheckChrDisableJump(int chr);
@@ -147,6 +150,6 @@ void yiSetBackColor(void *p);
 void yiRenderEnable(int a0);
 void yiRenderDisable(int a0);
 void TkSetVibrateStream(int a0, int a1, void *a2);
-void *AtelGetCharHandleFromBindPC(int chr);
+struct Chr *AtelGetCharHandleFromBindPC(int chr);
 
 #endif /* P7_OVERLAY_H */

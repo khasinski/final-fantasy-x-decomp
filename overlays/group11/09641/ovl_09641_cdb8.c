@@ -25,16 +25,16 @@ extern void *g_refract_cache_start;
 extern u8 g_work_mem[];
 extern u8 g_refract_cache_and_packet_mem[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int id);
 struct Oef2Hdr;
 extern int MsSetChrVisibleAppear(s32, s32);
 extern void ego_effect_start_task_reset_frame(SceneWork *);
 extern void aerospark_uw_camera_start(CameraWork *);
 
-s32 aerospark_uw_init(void) {
+s32 aerospark_uw_init(int effect_id) {
     s32 i;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(effect_id);
     g_refract_cache_start = g_refract_cache_and_packet_mem;
     g_packet_buf_start = g_refract_cache_and_packet_mem + 0x5190;
 
