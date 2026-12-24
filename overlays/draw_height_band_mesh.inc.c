@@ -23,13 +23,6 @@ extern void CHARACTER_POSITION(int, Vec, int);
 extern float CHARACTER_HEIGHT(int);
 #define BASE ((Word *)0x70000000)
 static inline Word *bank(int n) { return n ? (Word *)0x70002100 : (Word *)0x70000100; }
-/* DEBT(REG): retail addresses the TEX0/ALPHA header quadwords through a3. */
-#define ad(w, val, reg)                                                                                            \
-    {                                                                                                              \
-        register Word *header __asm__("$7") = (w);                                                                 \
-        header->d[0] = (val);                                                                                      \
-        header->d[1] = (reg);                                                                                      \
-    }
 #define kick(ch, w)                                                                                                    \
     {                                                                                                                  \
         sceGsSyncPath(0, 0);                                                                                           \
@@ -188,8 +181,14 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
         OVL_LOAD_ROWS3(9, 10, 11, transform);
         for (remaining = sub->faces; remaining > 0;) {
             Triangle *face;
-            ad(BASE + 2, ((unsigned long)group->tex0[1] << 32) | group->tex0[0], 6);
-            ad(BASE + 3, ((unsigned long)group->alpha[1] << 32) | group->alpha[0], 66);
+            Word *header = BASE + 2;
+
+            /* TEX0 and ALPHA of the group */
+            header->d[0] = ((unsigned long)group->tex0[1] << 32) | group->tex0[0];
+            header->d[1] = 6;
+            header++;
+            header->d[0] = ((unsigned long)group->alpha[1] << 32) | group->alpha[0];
+            header->d[1] = 66;
             face = (Triangle *)(group + 1);
             {
                 Word *packet = BASE;
