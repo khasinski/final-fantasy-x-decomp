@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern float g_mote_spread;
 extern float g_blue_mote_scale;
 extern float g_white_mote_scale;
@@ -88,8 +89,8 @@ void shield_break_spawn_white_mote(void *a0, void *a1, float *a2)
 int shield_break_particle_init(void)
 {
     effect_debug_log(g_msg_s2_particle_init);
-    g_white_mote_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 1);
-    g_blue_mote_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_white_mote_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 1);
+    g_blue_mote_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     memset(&g_shape_draw_work, 0, 0x30);
     g_shape_draw_work.draw.color = 0x80808080;
     g_shape_draw_work.draw.flags = 0x80;

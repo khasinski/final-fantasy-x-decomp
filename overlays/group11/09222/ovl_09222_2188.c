@@ -2,6 +2,7 @@
 #include "scene.h"
 #include "ego_objects.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 typedef int int128 __attribute__((mode(TI)));
 
@@ -99,7 +100,7 @@ void seed_cannon_shot_start(SeedCannonShot *s1)
 
     s1->motion.bounce = 0.5f;
     s1->motion.friction = 0.5f;
-    res = op_oef2_a_get(g_effect_oef2, 4, 0);
+    res = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     init_mdl(&s1->seedModel, &g_effect_root, &s1->seedMat, res);
 
     ego_task_init(&s1->task, seed_cannon_shot_task, s1);

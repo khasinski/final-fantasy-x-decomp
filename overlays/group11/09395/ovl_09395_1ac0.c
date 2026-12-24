@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 
 extern void *g_wisp_particles;
 extern u8 g_wisp_pool[];
@@ -14,7 +15,7 @@ void mega_death_wisp_pool_init(void)
     void *s0;
     void *a1;
 
-    g_wisp_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_wisp_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     memset(g_wisp_draw_work, 0, 0x30);
     *(s16 *)(g_wisp_draw_work + 2) = 0x80;
     s0 = g_wisp_pool;
