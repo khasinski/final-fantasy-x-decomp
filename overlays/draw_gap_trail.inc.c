@@ -154,30 +154,7 @@ advance:
     PUT_CROSS_SECTION();
     ((TrailPrim *)faces)->ptype = -1; /* end of the groups */
 
-    draw.flags = 0x404;
-    draw.material = 0x44;
-    draw.vertices = firstVertex;
-    draw.context = g_SgPacketPtr;
-    draw.color = 0x80808080;
-    draw.zero1C = 0;
-    draw.normals = 0;
-    draw.zeroC = 0;
-    draw.offset = 0;
-    draw.zero40 = 0;
-    draw.projection[0] = &world;
-    if (e->projected) {
-        sceVu0CopyMatrix(override, view);
-        override[3].z -= 10.0f;
-        sceVu0MulMatrix(override, g_ego_screen_mtx, override);
-        draw.override = &override;
-    } else {
-        draw.override = 0;
-    }
-    draw.projection[1] = &world;
-    draw.projection[2] = &world;
-    draw.light = &view;
-    draw.projection[3] = &world;
-    draw.packet = g_ego_packet_ptr;
+    FILL_TRAIL_DRAW(e->projected);
     g_ego_packet_ptr = op1_md_draw(h, &draw);
 }
 

@@ -8,7 +8,7 @@
 
 extern u8 g_laser_ribbon_omd[];
 extern void *g_ego_packet_ptr, *g_SgPacketPtr;
-extern Matrix g_root_world_mtx, g_ego_world_screen_mtx, g_ego_camera_mtx;
+extern Matrix g_root_world_mtx, g_ego_world_screen_mtx, g_ego_camera_mtx, g_ego_screen_mtx;
 extern void EgoRing_get_spans(PointSpans *);
 extern void *op1_md_draw(TrailHeader *, TrailDraw *);
 
@@ -62,8 +62,7 @@ void trail_draw_three_vertex_ribbon(void *data, int unused)
 {
     Vec prev, next, delta, side, center, edge, older;
     PointSpans spans;
-    Matrix world, view;
-    Matrix override; /* DEBT(PADDING): not used here; draw_gap_trail builds its projected matrix in it, and retail keeps the space */
+    Matrix world, view, override;
     int counts[2];
     TrailDraw draw;
     Vec *cursor, *firstVertex;
@@ -157,22 +156,6 @@ advance:
     end = (TrailPrim *)faces;
     end->ptype = -1; /* end of the groups */
 
-    draw.flags = 0x404;
-    draw.material = 0x44;
-    draw.vertices = firstVertex;
-    draw.context = g_SgPacketPtr;
-    draw.color = 0x80808080;
-    draw.zero1C = 0;
-    draw.normals = 0;
-    draw.zeroC = 0;
-    draw.offset = 0;
-    draw.zero40 = 0;
-    draw.projection[0] = &world;
-    draw.override = 0;
-    draw.projection[1] = &world;
-    draw.projection[2] = &world;
-    draw.light = &view;
-    draw.projection[3] = &world;
-    draw.packet = g_ego_packet_ptr;
+    FILL_TRAIL_DRAW(0);
     g_ego_packet_ptr = op1_md_draw(h, &draw);
 }

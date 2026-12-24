@@ -40,4 +40,32 @@ static inline void connect_sections(QuadPair *faces, int vertex, u32 centerColor
     faces->secondIndex[3] = vertex + 2;
 }
 
+/* Fills the draw request of a trail from the locals of the drawing function. With `projected` the model gets a view matrix of its
+ * own, 10 units nearer to the camera; the trail function keeps it in `override` until the model is drawn. */
+#define FILL_TRAIL_DRAW(projected)                             \
+    draw.flags = 0x404;                                        \
+    draw.material = 0x44;                                      \
+    draw.vertices = firstVertex;                               \
+    draw.context = g_SgPacketPtr;                              \
+    draw.color = 0x80808080;                                   \
+    draw.zero1C = 0;                                           \
+    draw.normals = 0;                                          \
+    draw.zeroC = 0;                                            \
+    draw.offset = 0;                                           \
+    draw.zero40 = 0;                                           \
+    draw.projection[0] = &world;                               \
+    if (projected) {                                           \
+        sceVu0CopyMatrix(override, view);                      \
+        override[3].z -= 10.0f;                                \
+        sceVu0MulMatrix(override, g_ego_screen_mtx, override); \
+        draw.override = &override;                             \
+    } else {                                                   \
+        draw.override = 0;                                     \
+    }                                                          \
+    draw.projection[1] = &world;                               \
+    draw.projection[2] = &world;                               \
+    draw.light = &view;                                        \
+    draw.projection[3] = &world;                               \
+    draw.packet = g_ego_packet_ptr
+
 #endif
