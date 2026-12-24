@@ -1,8 +1,8 @@
 #include "vector_ops.h"
 #include "yojimbo_scene.h"
 
-void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-void yojimbo_summon_get_staff_tip_pos(void *a0);
+void vec3_add_rotated_offset(void *rotation, void *position, void *offset);
+void yojimbo_summon_get_staff_tip_pos(void *out_pos);
 
 void yojimbo_summon_staff_burst_start(void)
 {

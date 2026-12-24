@@ -50,10 +50,8 @@ void opus_dissolve_sparks_emit(Ovl7030Pool *pool, float *src, u_long128 *vel)
 
     it = &pool->items[pool->cursor % pool->count];
     op_xyz_scale(it->pos, src, 16.0f);
-    it->v.q = *vel;
+    MMI_COPY_VEC_V0_MEM(&it->v, vel);
     c = pool->cursor;
     it->v.s.h0C = 0;
-    /* DEBT(ORDER): prevent ee-gcc from hoisting epilogue ld ra/s2/s0 above sq/sh */
-    __asm__("");
     pool->cursor = c + 1;
 }

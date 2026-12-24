@@ -9,28 +9,28 @@
 #include "ffx/menu_aeon.h"
 #include "ffx/particle_tables.h"
 
-void TkMn2DrawGillPlate(int p, int x, int y)
+void TkMn2DrawGillPlate(int x, int y, int gil)
 {
-    s32 v[2];
+    s32 step[2];
 
-    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &v[0], &v[1]);
-    TkMn2DrawShapeXY(p + 0x60, x, 0xD5);
-    TkMn2DrawShapeXY(p + 0x60 + v[0], x, 0xD6);
-    TkMn2DrawValueSR(p + g_TkMn2GillPlateValueOfs[0] - g_TkMn2GillPlateBaseOfs[0] + 0x60, x + g_TkMn2GillPlateValueOfs[1] - g_TkMn2GillPlateBaseOfs[1], y, 0x25);
+    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &step[0], &step[1]);
+    TkMn2DrawShapeXY(x + 0x60, y, 0xD5);
+    TkMn2DrawShapeXY(x + 0x60 + step[0], y, 0xD6);
+    TkMn2DrawValueSR(x + g_TkMn2GillPlateValueOfs[0] - g_TkMn2GillPlateBaseOfs[0] + 0x60, y + g_TkMn2GillPlateValueOfs[1] - g_TkMn2GillPlateBaseOfs[1], gil, 0x25);
 }
 
-void TkMsSetSaveParam(int idx) {
-    int cur;
-    int cur2;
+void TkMsSetSaveParam(int chr) {
+    int hp;
+    int mp;
 
-    MsSetSaveParam(idx);
-    cur = TkMenuGetHP(idx);
-    if (TkMenuGetMaxHP(idx) < cur) {
-        TkMenuSetHP(idx, TkMenuGetMaxHP(idx));
+    MsSetSaveParam(chr);
+    hp = TkMenuGetHP(chr);
+    if (TkMenuGetMaxHP(chr) < hp) {
+        TkMenuSetHP(chr, TkMenuGetMaxHP(chr));
     }
-    cur2 = TkMenuGetMP(idx);
-    if (TkMenuGetMaxMP(idx) < cur2) {
-        TkMenuSetMP(idx, TkMenuGetMaxMP(idx));
+    mp = TkMenuGetMP(chr);
+    if (TkMenuGetMaxMP(chr) < mp) {
+        TkMenuSetMP(chr, TkMenuGetMaxMP(chr));
     }
 }
 
@@ -38,31 +38,31 @@ void TkMsSetSaveParamAll(void) { MsSetSaveParamAll(); }
 
 void SetSummonGrowMax(void)
 {
-    BattleUpgrade *p;
-    s32 n;
+    BattleUpgrade *upgrade;
+    s32 count;
 
     if (g_TkMn2SummonGrowMax == 0) {
-        p = TkMn2GetSummonGrow();
-        MsGetRomSummonGrow(&n);
-        if (n == 0) return;
-        if (p->isStat != 0) return;
+        upgrade = TkMn2GetSummonGrow();
+        MsGetRomSummonGrow(&count);
+        if (count == 0) return;
+        if (upgrade->isStat != 0) return;
         /* DEBT(ORDER): the first increment precedes the loop that decrements the count. */
         g_TkMn2SummonGrowMax++;
-        p++;
+        upgrade++;
         for (;;) {
-            n--;
-            if (n == 0) return;
-            if (p->isStat != 0) return;
+            count--;
+            if (count == 0) return;
+            if (upgrade->isStat != 0) return;
             g_TkMn2SummonGrowMax++;
-            p++;
+            upgrade++;
         }
     }
 }
 
 BattleUpgrade *TkMn2GetSummonGrow(void) {
-    s32 buf;
+    s32 count;
 
-    return MsGetRomSummonGrow(&buf);
+    return MsGetRomSummonGrow(&count);
 }
 
 int TkMn2GetSummonGrowMax(void)
@@ -72,113 +72,113 @@ int TkMn2GetSummonGrowMax(void)
 }
 
 BattleUpgrade *TkMn2GetKaizou(void) {
-    s32 buf;
+    s32 count;
 
-    return MsGetRomKaizou(&buf);
+    return MsGetRomKaizou(&count);
 }
 
 int TkMn2GetKaizouMax(void) {
-    int v;
+    int count;
 
-    MsGetRomKaizou(&v);
-    return v;
+    MsGetRomKaizou(&count);
+    return count;
 }
 
 extern char g_TkLegendWeaponFoundFmt[];
 extern char g_TkLegendWeaponNotFoundFmt[];
 
-SaveEquipment *TkFindLegendWeapon(int id)
+SaveEquipment *TkFindLegendWeapon(int chr)
 {
     s32 count;
-    u8 *idx;
+    u8 *name;
     u16 *list;
-    SaveEquipment *w;
+    SaveEquipment *weapon;
 
-    list = MsGetSaveWeaponList(id, -1, 0, &count);
+    list = MsGetSaveWeaponList(chr, -1, 0, &count);
     for (; count > 0; count--, list++) {
-        w = MsGetSaveWeapon(*list, &idx);
-        if (((w->flags >> 2) & 1) && w->owner == id) {
-            printf(g_TkLegendWeaponFoundFmt, id);
-            return w;
+        weapon = MsGetSaveWeapon(*list, &name);
+        if (((weapon->flags >> 2) & 1) && weapon->owner == chr) {
+            printf(g_TkLegendWeaponFoundFmt, chr);
+            return weapon;
         }
     }
-    printf(g_TkLegendWeaponNotFoundFmt, id);
+    printf(g_TkLegendWeaponNotFoundFmt, chr);
     return 0;
 }
 
-int TkSetLegendAbility(int id, int sel)
+int TkSetLegendAbility(int chr, int set)
 {
     u16 *src;
     u16 *dst;
-    SaveEquipment *rec;
+    SaveEquipment *weapon;
     int ok;
     int i;
 
-    sel--;
-    switch (id) {
+    set--;
+    switch (chr) {
     case 0:
-        src = g_TkLegendAbilitySetsChr0[sel];
+        src = g_TkLegendAbilitySetsChr0[set];
         break;
     case 1:
-        src = g_TkLegendAbilitySetsChr1[sel];
+        src = g_TkLegendAbilitySetsChr1[set];
         break;
     case 2:
-        src = g_TkLegendAbilitySetsChr2[sel];
+        src = g_TkLegendAbilitySetsChr2[set];
         break;
     case 3:
-        src = g_TkLegendAbilitySetsChr3[sel];
+        src = g_TkLegendAbilitySetsChr3[set];
         break;
     case 4:
-        src = g_TkLegendAbilitySetsChr4[sel];
+        src = g_TkLegendAbilitySetsChr4[set];
         break;
     case 5:
-        src = g_TkLegendAbilitySetsChr5[sel];
+        src = g_TkLegendAbilitySetsChr5[set];
         break;
     case 6:
-        src = g_TkLegendAbilitySetsChr6[sel];
+        src = g_TkLegendAbilitySetsChr6[set];
         break;
     case 7:
-        src = g_TkLegendAbilitySetsChr7[sel];
+        src = g_TkLegendAbilitySetsChr7[set];
         break;
     case 8:
-        src = g_TkLegendAbilitySetsChr8[sel];
+        src = g_TkLegendAbilitySetsChr8[set];
         break;
     case 9:
-        src = g_TkLegendAbilitySetsChr9[sel];
+        src = g_TkLegendAbilitySetsChr9[set];
         break;
     case 10:
-        src = g_TkLegendAbilitySetsChr10[sel];
+        src = g_TkLegendAbilitySetsChr10[set];
         break;
     case 11:
-        src = g_TkLegendAbilitySetsChr11[sel];
+        src = g_TkLegendAbilitySetsChr11[set];
         break;
     case 12:
-        src = g_TkLegendAbilitySetsChr12[sel];
+        src = g_TkLegendAbilitySetsChr12[set];
         break;
     case 13:
-        src = g_TkLegendAbilitySetsChr13[sel];
+        src = g_TkLegendAbilitySetsChr13[set];
         break;
     case 14:
-        src = g_TkLegendAbilitySetsChr14[sel];
+        src = g_TkLegendAbilitySetsChr14[set];
         break;
     case 15:
-        src = g_TkLegendAbilitySetsChr15[sel];
+        src = g_TkLegendAbilitySetsChr15[set];
         break;
     case 16:
-        src = g_TkLegendAbilitySetsChr16[sel];
+        src = g_TkLegendAbilitySetsChr16[set];
         break;
     case 17:
-        src = g_TkLegendAbilitySetsChr17[sel];
+        src = g_TkLegendAbilitySetsChr17[set];
         break;
     default:
         src = 0;
         break;
     }
     ok = 0;
-    rec = TkFindLegendWeapon(id);
-    if (rec != 0) {
+    weapon = TkFindLegendWeapon(chr);
+    if (weapon != 0) {
         if (src != 0) {
-            dst = rec->abilities;
+            dst = weapon->abilities;
             for (i = 0; i < 4; i++) {
                 *dst++ = *src++;
             }
@@ -199,16 +199,16 @@ void *TkMn2GetExcelData(int id, ExcelTable *table) {
     return MsGetExcelData(id, table, &text);
 }
 
-void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int unit_price, int gil)
+void TkMn2BuySellWindow(int x, int y, int item, int count, int maxCount, int price, int gil)
 {
     FlagRec plate;
-    s32 pt0;
-    s32 pt1;
+    s32 stepX;
+    s32 stepY;
     int px;
     int py;
-    int rem;
+    int remaining;
 
-    unit_price *= count;
+    price *= count;
 
     plate = g_TkMn2IShopBuySellPlate;
     plate.rect[0] = x;
@@ -235,39 +235,39 @@ void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int un
     py = y + g_TkMn2IShopBuySellItemPlate.rect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellCountIconOfs[1];
     TkMn2DrawShapeXY(px + 0x10, py, 0xFF);
     TkMn2DrawValueMR(px + g_TkMn2IShopBuySellCountOfs[0], py + g_TkMn2IShopBuySellCountOfs[1], count, 0);
-    TkMn2DrawValueMR(px + g_TkMn2IShopBuySellMaxCountOfs[0], py + g_TkMn2IShopBuySellMaxCountOfs[1], max_count, 0);
+    TkMn2DrawValueMR(px + g_TkMn2IShopBuySellMaxCountOfs[0], py + g_TkMn2IShopBuySellMaxCountOfs[1], maxCount, 0);
 
     px = x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0];
     py = y + g_TkMn2IShopBuySellGilPlateRect[1] - g_TkMn2IShopBuySellPlate.rect[1];
     TkMn2DrawSheetCellPlate(px, py, 0x14);
-    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
+    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &stepX, &stepY);
     TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD5);
-    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60 + stepX, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD6);
     TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD5);
-    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60 + stepX, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD6);
 
     TkMn2DrawValueSR(
         x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs1[0] + g_TkMn2IShopBuySellPriceOfs[0],
         y + g_TkMn2IShopBuySellGilPlateRect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellGilShapeOfs1[1] + g_TkMn2IShopBuySellPriceOfs[1],
-        unit_price < 0 ? -unit_price : unit_price,
+        price < 0 ? -price : price,
         0x25);
 
-    rem = gil - unit_price;
+    remaining = gil - price;
     TkMn2DrawValueSR(
         x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs2[0] + g_TkMn2IShopBuySellRemainGilOfs[0],
         y + g_TkMn2IShopBuySellGilPlateRect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellGilShapeOfs2[1] + g_TkMn2IShopBuySellRemainGilOfs[1],
-        rem > 999999999 ? 999999999 : rem,
+        remaining > 999999999 ? 999999999 : remaining,
         0x25);
 }
 
 void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil)
 {
     FlagRec plate;
-    s32 pt0;
-    s32 pt1;
+    s32 stepX;
+    s32 stepY;
     int px;
     int py;
-    int rem;
+    int remaining;
 
     plate = g_TkMn2WShopBuySellPlate;
     plate.rect[0] = x;
@@ -288,11 +288,11 @@ void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil)
     px = x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0];
     py = y + g_TkMn2WShopBuySellGilPlateRect[1] - g_TkMn2WShopBuySellPlate.rect[1];
     TkMn2DrawSheetCellPlate(px, py, 0x14);
-    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
+    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &stepX, &stepY);
     TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD5);
-    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60 + stepX, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD6);
     TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD5);
-    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60 + stepX, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD6);
 
     TkMn2DrawValueSR(
         x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs1[0] + g_TkMn2WShopBuySellPriceOfs[0],
@@ -300,11 +300,11 @@ void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil)
         price < 0 ? -price : price,
         0x25);
 
-    rem = gil - price;
+    remaining = gil - price;
     TkMn2DrawValueSR(
         x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs2[0] + g_TkMn2WShopBuySellRemainGilOfs[0],
         y + g_TkMn2WShopBuySellGilPlateRect[1] - g_TkMn2WShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellGilShapeOfs2[1] + g_TkMn2WShopBuySellRemainGilOfs[1],
-        rem > 999999999 ? 999999999 : rem,
+        remaining > 999999999 ? 999999999 : remaining,
         0x25);
 }
 

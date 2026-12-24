@@ -50,9 +50,9 @@ void opus_ring_wave_draw(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const
         mesh->flags = (mesh->flags | 0x10) & ~4;
     }
 
-    op_m_copy(thread->m80, a5);
-    op_mul_m(thread->mC0, a6, thread->m80);
-    op_mul_m(thread->mC0, a7, thread->mC0);
+    op_m_copy(thread->modelMatrix, a5);
+    op_mul_m(thread->drawMatrix, a6, thread->modelMatrix);
+    op_mul_m(thread->drawMatrix, a7, thread->drawMatrix);
     op1_md_draw((OmdH *)mesh, ctx);
     op_spr_free(0x400);
 }

@@ -7,47 +7,47 @@ extern int g_warp_grid_hook_id;
 
 extern void warp_grid_draw(float, int);
 
-void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1)
+void yojimbo_summon_warp_grid_cb(void *unused0, void *unused1)
 {
-    YojimboScene *s = g_scene_work;
-    float f = 0.0f;
+    YojimboScene *scene = g_scene_work;
+    float angle = 0.0f;
     int intensity = 128;
 
-    if (s->warpGridFramesLeft > 0) {
-        s->warpGridFramesLeft--;
+    if (scene->warpGridFramesLeft > 0) {
+        scene->warpGridFramesLeft--;
     }
 
-    switch (s->warpGridPhase) {
+    switch (scene->warpGridPhase) {
     case 0: {
-        int c = s->warpGridFramesLeft;
-        int n = 50;
-        float t;
+        int framesLeft = scene->warpGridFramesLeft;
+        int duration = 50;
+        float remaining;
 
-        intensity = (c * 128) / n;
-        t = (float)c / 50.0f;
-        f = (1.0f - t) * 1.5707963705062866f + t * f;
-        if (c == 0) {
-            s->warpGridFramesLeft = n;
-            s->warpGridPhase = 1;
+        intensity = (framesLeft * 128) / duration;
+        remaining = (float)framesLeft / 50.0f;
+        angle = (1.0f - remaining) * 1.5707963705062866f + remaining * angle;
+        if (framesLeft == 0) {
+            scene->warpGridFramesLeft = duration;
+            scene->warpGridPhase = 1;
         }
         break;
     }
     case 1: {
-        int c = s->warpGridFramesLeft;
-        int n = 50;
-        float t;
+        int framesLeft = scene->warpGridFramesLeft;
+        int duration = 50;
+        float remaining;
 
-        intensity = ((n - c) * 128) / n;
-        t = (float)c / 50.0f;
-        f = (1.0f - t) * f + t * 1.5707963705062866f;
-        if (c == 0) {
+        intensity = ((duration - framesLeft) * 128) / duration;
+        remaining = (float)framesLeft / 50.0f;
+        angle = (1.0f - remaining) * angle + remaining * 1.5707963705062866f;
+        if (framesLeft == 0) {
             op_func_after_ot3d_free(g_warp_grid_hook_id);
             g_warp_grid_hook_id = -1;
-            s->warpGridPhase++;
+            scene->warpGridPhase++;
         }
         break;
     }
     }
 
-    warp_grid_draw(f, intensity);
+    warp_grid_draw(angle, intensity);
 }

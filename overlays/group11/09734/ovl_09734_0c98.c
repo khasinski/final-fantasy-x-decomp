@@ -5,7 +5,7 @@
 extern void *g_effect_oef2;
 extern void *g_model_draw_work_buf;
 
-int op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *rootMatrix, void *cameraMatrix, void *screenMatrix, void *envTex, float scale, void *envRootMatrix);
 
 void doom_draw_glow_model(float opacity) {
     float scale[4][4] __attribute__((aligned(16)));

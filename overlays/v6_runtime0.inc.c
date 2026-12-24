@@ -36,12 +36,12 @@ void V6_RT0_FN_INIT(OpusPool *o)
     if (g_OpDebugMode != 0) {
         HwRegs2008250 *hw = &g_OpDebugControls;
 
-        if (hw->h40 & OP_TEST_EXTRA) {
-            s16 saved = hw->h40;
+        if (hw->resourceMask & OP_TEST_EXTRA) {
+            s16 saved = hw->resourceMask;
 
-            hw->h40 = OP_TEST_EXTRA;
+            hw->resourceMask = OP_TEST_EXTRA;
             opu_test_data_read(1);
-            hw->h40 = saved;
+            hw->resourceMask = saved;
         }
     }
     o->callbacks = &V6_RT0_VT50;
@@ -318,7 +318,7 @@ void V6_RT0_FN_BOOT(int effectKey)
 
     if (g_OpDebugMode == 0) {
         (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
-    } else if (hw->h40 & OP_TEST_EXTRA) {
+    } else if (hw->resourceMask & OP_TEST_EXTRA) {
         (&g_OpusHandlePool)->ovl = hw->extra.header;
     } else {
         (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;

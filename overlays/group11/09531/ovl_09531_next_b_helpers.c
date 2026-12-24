@@ -2,7 +2,6 @@
 #include "timed_effect.h"
 
 void *memset(void *, int, int);
-double fptodp(float);
 double sqrt(double);
 float dptofp(double);
 extern char g_msg_tt_scene_init[];

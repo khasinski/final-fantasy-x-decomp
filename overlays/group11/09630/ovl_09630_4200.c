@@ -19,17 +19,17 @@ void shiva_summon_crystal_draw_task(P8Task *task) {
     float screen_mtx[16];
     float camera_mtx[16];
     MeshEffect09630 *work = g_scene_work;
-    float *p = &work->mesh.rotation.vectors.reflection[1];
+    float *yaw = &work->mesh.rotation.vectors.reflection[1];
     float ang;
     s32 i;
 
-    ang = *p + 0.015707964f;
+    ang = *yaw + 0.015707964f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    *p = ang;
+    *yaw = ang;
     effect_gs_copy_fb_to_vram_d00();
 
     effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
@@ -43,8 +43,8 @@ void shiva_summon_crystal_draw_task(P8Task *task) {
     sceVu0MulMatrix(mtx, screen_mtx, mtx);
 
     for (i = 0; i < 20; i++) {
-        void *q = op_oef2_a_get(&g_effect_oef2_data, 4, i);
-        mesh_draw_three_pass(q, mtx, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
+        void *model = op_oef2_a_get(&g_effect_oef2_data, 4, i);
+        mesh_draw_three_pass(model, mtx, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }
 

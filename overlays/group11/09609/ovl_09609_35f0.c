@@ -36,7 +36,7 @@ void reels_slot_draw_result_strip(ReelGroup *grp, s32 x, s32 y) {
     reels_slot_draw_frame_border(x - 2, y - 2, 0x7C, 0x1D, 0x40, 0x20, alpha);
 }
 
-void reels_slot_draw(void *arg0, void *arg1) {
+void reels_slot_draw(void *unused1, void *unused2) {
     ReelsSlot *slot = &g_reels_slot;
     ReelGroup *g;
     s32 i, j;

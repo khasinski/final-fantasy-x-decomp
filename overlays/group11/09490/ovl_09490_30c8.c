@@ -12,32 +12,32 @@ void reels_attack_throw_step(EffectScript *script) {
     P8Vec pos;
     EffectVec rot;
     EffectVec offset;
-    TrailScene *s;
-    BounceGroup *sub;
-    BounceFlight *obj;
-    EffectVec *destinationPtr;
-    EffectVec *positionPtr;
+    TrailScene *scene;
+    BounceGroup *group;
+    TrailFlight *obj;
+    float *end;
+    float *start;
     P8Task *task;
 
-    s = g_scene;
-    sub = &s->bounce;
+    scene = g_scene;
+    group = &scene->bounce;
 
-    if (sub->delay > 0) {
+    if (group->delay > 0) {
         if (Sg_GetCurExecFrames() != 0) {
-            sub->delay--;
+            group->delay--;
         }
         return;
     }
 
-    if (sub->mode == 0) {
-        MMI_COPY_VEC_A3(&pos, &s->origin);
+    if (group->mode == 0) {
+        MMI_COPY_VEC_A3(&pos, &scene->origin);
     } else {
         effect_caster_weapon_get_pos(pos.f);
     }
 
     rot.x = 0.0f;
-    obj = &sub->items[sub->next];
-    rot.y = s->yaw;
+    obj = &group->items[group->next];
+    rot.y = scene->yaw;
     rot.z = 0.0f;
     rot.w = 0.0f;
     offset.x = 0.0f;
@@ -45,25 +45,25 @@ void reels_attack_throw_step(EffectScript *script) {
     offset.z = 0.0f;
     offset.w = 1.0f;
 
-    if (sub->mode == 0) {
+    if (group->mode == 0) {
         offset.x = op_random(5.0f);
         offset.y = op_random(2.0f) + -16.0f;
         vec3_add_rotated_offset(&rot, &pos, &offset);
     }
 
-    positionPtr = &obj->position;
-    MMI_COPY_VEC_A3(positionPtr, &pos);
+    start = obj->start;
+    MMI_COPY_VEC_A3(start, &pos);
 
-    destinationPtr = &obj->motion.destination;
-    effect_target_get_pos(0, &destinationPtr->x, 4);
-    if (sub->mode == 0) {
-        obj->motion.destination.x += op_random(4.0f);
-        obj->motion.destination.y += op_random(4.0f);
-        obj->motion.destination.z += op_random(4.0f);
+    end = obj->end;
+    effect_target_get_pos(0, end, 4);
+    if (group->mode == 0) {
+        obj->end[0] += op_random(4.0f);
+        obj->end[1] += op_random(4.0f);
+        obj->end[2] += op_random(4.0f);
     }
 
-    vec3_dir_to_pitch_yaw(&obj->angles, positionPtr, destinationPtr);
-    obj->remaining = (s32)(vec3_distance(positionPtr, destinationPtr) / 6.0f);
+    vec3_dir_to_pitch_yaw(obj->angles, start, end);
+    obj->remaining = (s32)(vec3_distance(start, end) / 6.0f);
     if (obj->remaining < 0) {
         obj->remaining = 1;
     }
@@ -74,10 +74,10 @@ void reels_attack_throw_step(EffectScript *script) {
     task->arg.work = obj;
     effect_task_enqueue(task);
 
-    sub->delay = (MsRnd() % 8) + 4;
-    sub->next++;
-    if (sub->next >= sub->count) {
-        P8PObj *w = &s->objects[16];
+    group->delay = (MsRnd() % 8) + 4;
+    group->next++;
+    if (group->next >= group->count) {
+        P8PObj *w = &scene->objects[16];
         w->on_tick = particle_fade_out_60f_tick;
         w->param.countdown = 0x3C;
         script->state = EFFECT_SCRIPT_RUNNING;

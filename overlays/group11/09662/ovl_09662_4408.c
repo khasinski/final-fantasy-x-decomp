@@ -17,12 +17,12 @@ extern HeapCfg *g_particle_cfg;
 extern u8 g_heap1[];
 extern u8 g_heap2[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int id);
 extern void ego_effect_start_task(void *);
 
-int ego_effect_init_cfg3_1m(void)
+int ego_effect_init_cfg3_1m(int id)
 {
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_4c = g_heap2;
     ego_task_tag_init(&g_task_tag);
     ego_ctrl_init(&g_8c8, 0);

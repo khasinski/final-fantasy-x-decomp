@@ -9,7 +9,6 @@ extern float g_finger_beam_offset_y;
 extern void *g_reaper_mdc;
 extern int g_motion_ready;
 extern int g_effect_id;
-extern unsigned char D_01B00800[];
 extern float g_reaper_scale_vec[4];
 extern unsigned char g_reaper_org_mtx[];
 extern void *g_target_chr;

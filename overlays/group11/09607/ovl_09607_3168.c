@@ -7,6 +7,6 @@
 #define ALLOC_SLOT animated_particle_pool_alloc
 #define PLAY_SHAPE shape_player_init
 #define END_TASK effect_task_free
-#define EMIT_SLOTS func_01B03168
+#define EMIT_SLOTS hellfire_slab_pieces_emit_task
 #define ANIMATION_ID 9
 #include "../../emit_timed_slots.inc.c"

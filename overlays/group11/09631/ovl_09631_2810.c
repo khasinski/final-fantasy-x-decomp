@@ -3,7 +3,7 @@
 #include "externs.h"
 #include "scene.h"
 
-void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
 
 void bahamut_summon_start_emblem_burst(void)
 {

@@ -1,34 +1,14 @@
 #include "p6_short_visit.h"
-
-typedef struct EgdBlur {
-    EgoClass *klass;
-    u32 unk04;
-    struct EgdBlur *next;
-    u32 unk0C;
-    struct EgdBlur *head;
-    u32 unk14;
-    u16 unk18;
-    u8 b1A;
-    u8 b1B;
-    u8 b1C;
-    u8 pad1D[3];
-    float f20;
-} EgdBlur;
-
-typedef struct Ovl09647Ctx {
-    EgdBlur *cur;
-    u8 b04;
-    u8 b05;
-} Ovl09647Ctx;
+#include "ego_screen_blur.h"
 
 typedef struct {
     float x;
     float y;
-} BlurVec2_09647_01b07360;
+} BlurVec2;
 
-typedef struct BlurPktParams_09647_01b07360 {
+typedef struct BlurPktParams {
     u32 col[4];          /* 0x00 */
-    BlurVec2_09647_01b07360 pos;        /* 0x10 */
+    BlurVec2 pos;        /* 0x10 */
     float pad18[2];      /* 0x18 */
     unsigned long frame; /* 0x20 */
     unsigned long alpha; /* 0x28 */
@@ -39,7 +19,7 @@ typedef struct BlurPktParams_09647_01b07360 {
     u8 pad44[28];        /* 0x44 */
     u8 ctx;              /* 0x60 */
     u8 pad61[15];        /* 0x61 */
-} BlurPktParams_09647_01b07360;
+} BlurPktParams;
 
 extern u_long128 g_GsEnvTestEntry;
 extern u8 *g_ego_packet_ptr;
@@ -63,7 +43,7 @@ typedef union {
     u32 w[4];
 } GsQword;
 
-static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
+static inline void build_blur_pkt(BlurPktParams *p) {
     GsDword *t2 = (GsDword *)p->pkt;
     GsDword *t1 = t2 + 12;
     unsigned long f;
@@ -135,35 +115,22 @@ static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
     p->pkt += 272;
 }
 
-void EgdBlur_visit(Ovl09647Ctx *arg0) {
-    BlurPktParams_09647_01b07360 p;
-    s32 dbIdx;
-    EgdBlur *s1;
-    u8 *dbuf;
-    u8 *base;
+void EgdBlur_visit(EgoShortVisit *visit)
+{
+    BlurPktParams p;
+    s32 bufferIndex;
+    u8 *drawBuffers;
+    u8 *packet;
 
-    s1 = arg0->cur;
-    if (s1->b1A == arg0->b05) {
-        arg0->b04 = 0;
-    } else {
-        EgdBlur *s0 = s1->head;
-        while (s0 != s1) {
-            arg0->cur = s0;
-            s0 = s0->next;
-            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
-        }
-        arg0->cur = s1;
-        s1->b1A = arg0->b05;
-        arg0->b04 = 1;
-    }
+    EgoVisitShortChildren(visit);
 
-    if (arg0->cur->b1C != 0) {
-        EgdBlur *cur;
-        dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
-        base = g_ego_packet_ptr;
-        p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
-        p.pkt = base + 16;
-        p.xyoff = *(unsigned long *)(dbuf + 128);
+    if (((EgdBlur *)visit->cur)->alpha != 0) {
+        EgdBlur *blur;
+        drawBuffers = (u8 *)Sg_GetDBuffDC(&bufferIndex);
+        packet = g_ego_packet_ptr;
+        p.frame = *(unsigned long *)(drawBuffers + (bufferIndex & 1) * 40 + 16);
+        p.pkt = packet + 16;
+        p.xyoff = *(unsigned long *)(drawBuffers + 128);
         p.ctx = 0;
         p.alpha = 68;
         p.pos.x = 255.5f;
@@ -171,11 +138,11 @@ void EgdBlur_visit(Ovl09647Ctx *arg0) {
         p.col[0] = 128;
         p.col[1] = 128;
         p.col[2] = 128;
-        cur = arg0->cur;
-        p.col[3] = cur->b1C;
-        p.zoom = cur->f20;
+        blur = (EgdBlur *)visit->cur;
+        p.col[3] = blur->alpha;
+        p.zoom = blur->zoom;
         build_blur_pkt(&p);
-        op_packet_add_ot_after_ppp(base, (u32)(p.pkt - base) >> 4, 0, 0);
+        op_packet_add_ot_after_ppp(packet, (u32)(p.pkt - packet) >> 4, 0, 0);
         g_ego_packet_ptr = p.pkt;
     }
 }

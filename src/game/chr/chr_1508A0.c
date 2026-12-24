@@ -108,7 +108,7 @@ int Native_500a_ChrSetHiju(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    EE_PROTO(void (*)(), Ch_SetHiju)(c, v); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
+    EE_PROTO(int (*)(), Ch_SetHiju)(c, v); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
     return 0;
 }
 

@@ -35,7 +35,7 @@ void EMIT_SLOTS(P8Task *task) {
         SCALE_MATRIX(matrix, 0.045f);
 
         for (i = 0; i < 18; source++, i++) {
-            /* One particle per source; the original counts j too (09607 has the same loop with four passes). */
+            /* One slot per source. The loop is in the original: the binary counts j and tests it (hellfire_bezier_beams_task emits four). */
             for (j = 0; j < 1; j++) {
                 AnimatedParticleSlot *p = ALLOC_SLOT();
                 if (p == 0) {

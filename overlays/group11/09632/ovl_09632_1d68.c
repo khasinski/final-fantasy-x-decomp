@@ -16,8 +16,8 @@ void dark_yojimbo_summon_alloc_gate(void)
     targets->ids[1] = 0x20;
     Ch_EnClip(gate, 0);
     {
-        int v = 2;
-        targets->count = v;
+        int count = 2;
+        targets->count = count;
     }
     effect_target_set_hide_effect(1, 1);
 }

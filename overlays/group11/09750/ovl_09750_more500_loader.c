@@ -3,7 +3,7 @@
 extern Oef2Hdr D_01B0CF30;
 extern u8 D_01C2FCC0[];
 
-OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
+OvlR6Obj *opu_init(int poolKind, void *entryPc, Oef2Hdr *effect, void *obj, int capacity, int unused, int effectKey);
 
 void opus_ovl_init(OvlR6Obj *);
 void op_oef2_set(Oef2Hdr *, void *);

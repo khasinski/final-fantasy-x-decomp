@@ -5,25 +5,25 @@ extern P8PObj *particle_obj_pool_alloc(void);
 
 void yojimbo_summon_petals_loop_task(P8Task *task)
 {
-    YojimboWork *w = g_scene;
-    P8PObj *e;
+    YojimboWork *work = g_scene;
+    P8PObj *petals;
 
-    if (--w->petalsFrames > 0) {
+    if (--work->petalsFrames > 0) {
         return;
     }
-    w->petalsFrames = 100;
+    work->petalsFrames = 100;
 
-    e = particle_obj_pool_alloc();
-    if (e != 0) {
-        particle_mgr_start(&g_particle_mgr, e, 1, 0, 0, 0, 0.01f);
-        copy_vec(&e->trans, &w->origin);
-        e->rot.f[1] = w->yaw;
+    petals = particle_obj_pool_alloc();
+    if (petals != 0) {
+        particle_mgr_start(&g_particle_mgr, petals, 1, 0, 0, 0, 0.01f);
+        copy_vec(&petals->trans, &work->origin);
+        petals->rot.f[1] = work->yaw;
 
-        e = particle_obj_pool_alloc();
-        if (e != 0) {
-            particle_mgr_start(&g_particle_mgr, e, 0, 0, 0, 0, 0.02f);
-            copy_vec(&e->trans, &w->origin);
-            e->rot.f[1] = w->yaw;
+        petals = particle_obj_pool_alloc();
+        if (petals != 0) {
+            particle_mgr_start(&g_particle_mgr, petals, 0, 0, 0, 0, 0.02f);
+            copy_vec(&petals->trans, &work->origin);
+            petals->rot.f[1] = work->yaw;
         }
     }
 }
