@@ -3,12 +3,10 @@
  */
 #include "ego_chrs.h"
 #include "ovl_resident.h"
+#include "ego_init.h"
 
 extern EgoClass g_ego_chrs_class; /* EgoChrs */
 
-void EgoChr_init(void *m);
-void EgoChr_detach_thunk(void *m);
-void EgoChr_restore_thunk(void *m);
 
 void EgoChrs_init(EgoChrsInit *a0)
 {

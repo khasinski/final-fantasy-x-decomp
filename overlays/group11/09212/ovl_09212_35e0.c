@@ -4,11 +4,11 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "externs.h"
 
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void effect_set_map_draw_group2(int a0);
 
 #define SHARED_FN bahamut_summon_landing_impact_start
 #define SHARED_S1 g_scene_work

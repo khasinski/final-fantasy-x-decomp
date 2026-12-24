@@ -1,6 +1,6 @@
 #include "gs_packet.h"
+#include "p8_api.h"
 
-extern void effect_get_fog_params(s32 *fogDist, s32 *fogColor);
 
 /* Upload GS TEST/TEX1/ZBUF/CLAMP/FOGCOL registers for Diamond Dust ice-shard rendering. */
 void effect_gs_setup_shards_fog(void)

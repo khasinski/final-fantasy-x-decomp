@@ -2,6 +2,9 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_targets_init.h"
+#include "particle_runtime.h"
 extern void *g_packet_buf_start;
 extern u8 g_particle_prop_ops[];
 extern struct Oef2Hdr *g_effect_oef2;
@@ -18,14 +21,8 @@ extern P8PppCfg *g_particle_cfg;
 extern u8 g_buf_start[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(int);
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
-extern void ego_effect_start_task_reset_frame(void *);
 extern void thors_hammer_camera_start(void *);
 
-extern void _pppInitData(P8PppCfg *, void *);
-extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
 int ego_effect_init_1m(int id)
 {

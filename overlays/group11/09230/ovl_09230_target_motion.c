@@ -1,6 +1,8 @@
 #include "p6_node.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "ego_api.h"
+#include "ego_init.h"
 
 typedef float Vector[4];
 typedef struct Node_09230_target_motion Node_09230_target_motion;
@@ -42,10 +44,7 @@ typedef struct {
     float *result;
 } IndexedQuery;
 
-extern void EgoChr_get_pos_thunk(Query_09230_target_motion *);
 extern void EgoChr_get_bottom_pos_thunk(Query_09230_target_motion *);
-extern void EgoChr_get_optpos_thunk(IndexedQuery *);
-extern void EgoChr_get_center_pos_thunk(Query_09230_target_motion *);
 extern void EgoChr_get_top_pos_thunk(Query_09230_target_motion *);
 
 /* Project the target direction to the current travel distance. Return its original length in target.x. */

@@ -4,8 +4,6 @@
 #include "ovl_vec.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
-float float_table_sample_smooth(float t, float *p, s32 n, int stride);
-float angle_table_sample_smooth(float t, float *p, s32 n, int stride);
 
 void effect_camera_track_step_orbit(EffectTrack *tr, float *dst)
 {

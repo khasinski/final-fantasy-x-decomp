@@ -7,14 +7,12 @@ extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_particle_prop_ops[];
 extern PartCallback g_droplet_part_callbacks[];
 extern unsigned char g_sound_cmds[];
-extern void effect_apply_damage_all(P8PObj *);
 extern float g_target_ground_y;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];
 extern unsigned char g_effect_oef2_data[];
 
 extern void curse_droplet_floor_hit_cb(struct ScriptWork *, void *);
-extern void particle_obj_pool_init(void *, int);
 
 int curse_scene_init(void) {
     unsigned char *p;

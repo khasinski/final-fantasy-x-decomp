@@ -9,7 +9,6 @@ extern Metamorphosis2Work *g_scene_work;
 extern s32 g_mote_bone_ids[5];
 extern u8 g_particle_mgr[];
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void metamorphosis2_bone_motes_step(void)
 {

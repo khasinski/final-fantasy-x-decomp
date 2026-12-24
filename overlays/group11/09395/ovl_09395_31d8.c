@@ -3,6 +3,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[], g_effect_oef2_data[], g_effect_timeline[];
 extern T6_PrOps g_particle_prop_ops[];
@@ -15,7 +16,6 @@ extern u8 *g_target_chr_ids;
 extern int g_target_count, g_target_death_flags[3], g_no_target_dies, g_flash_frames, g_tt_scene;
 extern float g_reaper_pos[4];
 extern u8 *MsGetTargetSortList(int, int *, int);
-extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **slot, void *res, int i)
 {

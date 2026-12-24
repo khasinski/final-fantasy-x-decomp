@@ -2,11 +2,11 @@
 #include "p8_types.h"
 #include "model_trail.h"
 #include "p8_api.h"
+#include "externs.h"
 
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void model_trail_init(ModelTrail *trail, TrailRes *resource);
 void bahamut_summon_fading_model_task(P8Task *);
 
 #define SHARED_FN bahamut_summon_start_lit_descent

@@ -2,6 +2,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "ego_init.h"
+#include "p6_beam.h"
 typedef struct {
     u8 pad00[0x18];
     u32 state;
@@ -51,16 +53,7 @@ struct Chr;
 extern void MsSetMove(int, int, int, float, int, int, int, float, float, float, float);
 extern int MsSetChrDirTarget(int, int, int, int, int, int);
 
-extern void EgoChrPos_init(void *);
-extern void EgoOptpos_init(void *);
-extern void EgoIVec_init(void *);
-extern void EgoVec_init(void *);
-extern void EgoStdMat_init(void *);
-extern void EgoNdPart_init(void *);
-extern void EgoSe_init(void *);
-extern void EgoSe_start_thunk(void *);
 extern void EgoOptpos_free(void *);
-extern void EgoListItm_unlink(void *);
 
 typedef union {
     void *p;

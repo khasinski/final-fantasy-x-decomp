@@ -31,7 +31,6 @@ extern Obj5E8 g_targets;
 extern P8Motion g_actor_motion_seq;
 extern const P8MotCmd g_actor_motion_cmds[];
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void rising_actor_spawn(void)
 {

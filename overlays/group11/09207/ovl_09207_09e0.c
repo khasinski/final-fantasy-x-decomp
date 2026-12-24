@@ -8,7 +8,6 @@
 extern u8 g_particle_prop_ops[];
 extern u8 g_target_sound_cmds[];
 extern u8 g_hit_sound_cmds[];
-extern u8 effect_apply_damage_all[];
 extern ColorTrack g_hit_flash;
 extern ParticleShake g_screen_shake;
 extern P8Fade g_screen_fades[];

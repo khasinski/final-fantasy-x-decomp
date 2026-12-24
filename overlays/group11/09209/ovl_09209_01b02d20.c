@@ -7,7 +7,6 @@ extern DiamondDustScene *g_scene_work;
 extern MdcHdr *g_shiva_mdc;
 
 struct Chr;
-extern void diamond_dust_get_hand_pos(float *out);
 
 static inline s32 lerp_i(s32 a, s32 b, s32 t, s32 max_t)
 {

@@ -6,6 +6,7 @@
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern int g_shot_muzzle_bones[];
@@ -28,13 +29,10 @@ void rcRandomDirXZ(float *out);
 
 #define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void full_auto_seq_start_salvo_wave(W3Task *t);
 void full_auto_seq_shot_delay(W3Task *t);
 void full_auto_seq_fire_shot(W3Task *t);
 void full_auto_seq_next_shot_or_wave(W3Task *t);
-void rcef_seq_reset_caster_motion(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void full_auto_muzzle_par_task(W3Task *t);
 void full_auto_bolt_par_task(W3Task *t);
 void full_auto_spawn_impact_and_finish(W3Task *t);

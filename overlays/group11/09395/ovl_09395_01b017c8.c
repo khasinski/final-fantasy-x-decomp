@@ -2,7 +2,7 @@
 #include "random_unit.h"
 
 #include "ovl_resident.h"
-extern u8 *anim_particle_pool_alloc(void *, void *);
+#include "p8_api.h"
 
 void mega_death_wisp_spawn(void *a0, void *a1, float *s1)
 {

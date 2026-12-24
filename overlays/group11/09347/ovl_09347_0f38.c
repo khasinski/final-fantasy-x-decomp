@@ -18,8 +18,6 @@ extern P8PObj g_burst_particle;
 extern u8 g_camera_position_keys_1[];
 extern u8 g_camera_position_keys_2[];
 
-extern void effect_target_set_transparent(s32, s32, float);
-extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
 extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 
 void float_death_main_task(P8Task *s3)
@@ -39,7 +37,7 @@ void float_death_main_task(P8Task *s3)
 
 void float_death_fade_out_cb(P8PObj *obj)
 {
-    effect_target_set_transparent(-1, 16, 0.0f);
+    effect_target_set_transparent(-1, 0.0f, 16);
     effect_target_bindeff_off(-1);
 }
 

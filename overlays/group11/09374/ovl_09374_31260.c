@@ -1,16 +1,13 @@
 #include "externs.h"
-typedef unsigned char u8;
+#include "ego_api.h"
+#include "ego_targets_init.h"
 
-extern void ego_targets_init_battle(int);
-extern void EgoTaskTag_init(void *msg);
-extern void EgoCtrl_init(void *msg);
 extern void fn_sys_2b4980(void *a0);
 extern void *fn_sys_2b49a0(void *a0, int a1, int a2);
 extern void fn_sys_2678e0(void *a0, void *a1);
 extern void fn_sys_267a68(void *a0, void *a1, void *a2, int a3);
 extern void fn_sys_2d02e8(void *a0, int a1, int a2, int a3);
 extern void fn_sys_2944b0(void *a0, int a1, int a2, int a3);
-extern void ego_group_effect_start(void *a0);
 
 extern void *g_packet_buf_start;
 extern u8 g_particle_prop_ops[];

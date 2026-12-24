@@ -1,6 +1,6 @@
 #include "ego_bone_pos.h"
+#include "ego_api.h"
 
-extern void EgoVec_visit(EgoBonePosVisitMsg *msg);
 extern void fn_sys_107428(struct Chr *, int, int, EgoFloat4 *);
 extern void fn_sys_2dd020(EgoFloat4 *, EgoFloat4 *, EgoFloat4 *);
 

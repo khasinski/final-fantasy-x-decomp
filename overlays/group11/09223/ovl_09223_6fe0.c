@@ -1,10 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void EgoNode_attach(void *);
-extern void vu0_vec3_sub(void *, void *, void *);
-extern float vu0_vec3_length_xz(void *);
-extern float ego_vec_angle_xz(void *);
+#include "p8_api.h"
+#include "ego_api.h"
 extern s32 ego_solve_arc_intercept(s32, float, float, float, float, float *, float *);
 
 typedef struct {

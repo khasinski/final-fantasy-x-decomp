@@ -18,7 +18,6 @@ typedef struct {
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 effect_apply_damage_all[];
 extern int g_throw_delay_frames[];
 extern u8 g_hit_sound_cmds[];
 extern u8 g_thrown_item_sound_cmds[];

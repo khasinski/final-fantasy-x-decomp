@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 extern u8 g_work_mem[];
 extern struct Oef2Hdr g_effect_oef2_data;
 extern T6_PrOps g_particle_prop_ops[];
@@ -31,7 +32,6 @@ extern float g_target_thickness;
 extern float g_target_height;
 
 extern void doom_compute_anchor_pos(void *, void *);
-extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {

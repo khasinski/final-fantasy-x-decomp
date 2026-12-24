@@ -7,14 +7,12 @@
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
-BounceParticle *bounce_particle_pool_alloc(void);
-void shape_projectile_start(Flight *, float);
 
 void bounce_particle_cull_arena_bounds(BounceParticle *p);
 
-void shape_projectile_launch_trail(Flight *s)
+void shape_projectile_launch_trail(void *arg)
 {
+    Flight *s = arg;
     ShapeAnimation *res;
     AnimatedTrail *trail = &s->trail;
 
@@ -34,8 +32,9 @@ void shape_projectile_launch_trail(Flight *s)
     shape_projectile_start(s, 10.0f);
 }
 
-void shape_projectile_spawn_bounce_debris(Flight *s)
+void shape_projectile_spawn_bounce_debris(void *arg)
 {
+    Flight *s = arg;
     BounceParticle *p;
 
     p = bounce_particle_pool_alloc();

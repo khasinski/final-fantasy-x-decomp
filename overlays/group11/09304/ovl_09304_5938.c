@@ -2,7 +2,6 @@
 #include "ovl_resident.h"
 #include "p8_api.h"
 
-extern void animated_trail_draw(AnimatedTrail *, float *, float *);
 
 void particle_projectile_trail_fade_task(P8Task *t)
 {

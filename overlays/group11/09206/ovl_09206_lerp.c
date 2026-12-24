@@ -5,8 +5,9 @@
 
 float angle_unwrap_signed(float a, float b);
 
-void effect_camera_track_set_table(EffectCamera *obj, int sel, float *src, int count, int n)
+void effect_camera_track_set_table(void *arg, int sel, float *src, int count, int n)
 {
+    EffectCamera *obj = arg;
     EffectTrack *t = effect_camera_get_track(obj, sel);
 
     t->src = src;

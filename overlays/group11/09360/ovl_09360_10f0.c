@@ -8,7 +8,6 @@ extern SparkDeathWork *g_scene_work;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-extern void effect_target_set_transparent(int, int, float);
 
 void spark_death_hide_target_cb(P8PObj *obj);
 
@@ -51,7 +50,7 @@ void spark_death_brighten_target(void)
 
 void spark_death_fade_out_cb(P8PObj *a0)
 {
-    effect_target_set_transparent(-1, 0x1E, 0.0f);
+    effect_target_set_transparent(-1, 0.0f, 0x1E);
     a0->trigger = 0x5A;
     a0->on_frame = spark_death_hide_target_cb;
 }

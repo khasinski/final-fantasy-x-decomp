@@ -3,6 +3,7 @@
 #include "p6_short_visit.h"
 #include "externs.h"
 #include "ovl_resident.h"
+#include "ego_init.h"
 
 typedef struct {
     EgoNode *obj;
@@ -13,7 +14,6 @@ extern int g_caster_id;
 extern float MsGetChrHeight(s32);
 extern s32 MsGetChrFly(s32);
 extern float MsGetChrBtlPosHeight(s32);
-extern void EgoChr_get_yaw16_thunk(void *);
 
 static inline void call_3bb0(void *a, void *b) {
     void *m[2];

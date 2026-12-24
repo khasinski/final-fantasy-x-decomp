@@ -1,9 +1,9 @@
 #include "scene.h"
 #include "p8_api.h"
+#include "ffx/particle_light.h"
 
 extern DissolveDeathWork *g_scene_work;
 extern void *g_caster_hsv_palette;
-extern void op_chara_hsv(void *character, void *buffer, int hue, int saturation, int value, int flags);
 
 static inline int lerp_int(int x, int t, int d)
 {

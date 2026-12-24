@@ -7,7 +7,6 @@ typedef unsigned long u64;
 
 extern Metamorphosis2Work *g_scene_work;
 extern Oef2Hdr g_effect_oef2_data;
-extern void mesh_draw_animated_uv(void *, void *, float *, float *, u64, float, float, s32);
 
 void metamorphosis2_uv_shell_task(P8Task *a0)
 {

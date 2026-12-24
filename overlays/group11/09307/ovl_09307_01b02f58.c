@@ -4,6 +4,7 @@ struct Oef2Hdr;
 #include "ego_ofs_ivec.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ego_api.h"
 
 typedef struct {
     EgoTask task;
@@ -45,12 +46,7 @@ extern EgoPartRes *g_particle_cfg;
 extern float Ch_GetDataScale(Chr *);
 
 extern void ego_regurgitate_spit_start(void *);
-extern void EgoBonePos_init(void *);
-extern void EgoRtPos_init(void *);
 extern void EgoRtPos_detach_thunk(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoOfsIVec_init(void *);
-extern void EgoChr_start_lerp_offset_thunk(void *);
 extern void EgoChr_calc_arc_height_to_pos_thunk(void *);
 
 static __inline__ void call_8de0(void *obj, EgoNode *parent, EgoVec *vec, EgoBoneMat *mat)

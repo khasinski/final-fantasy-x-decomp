@@ -10,7 +10,6 @@ extern ParticleScene9351 *g_scene_work;
 extern ParticleModel g_blast_wave_models[];
 extern void hellfire_meteor_impact_cb(ParticleImpactModel *);
 
-extern void particle_projectile_start(ParticleImpactModel *a0, s32 a1, float f0);
 
 void hellfire_meteor_launch_start(void)
 {

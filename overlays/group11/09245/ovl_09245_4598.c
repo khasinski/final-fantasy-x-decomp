@@ -1,6 +1,6 @@
 #include "common.h"
+#include "ffx/particle_light.h"
 
-extern void MsScreenOffset(float, float);
 
 static __inline__ int set_screen_offset_ret(float x, float y) {
     MsScreenOffset(x, y);

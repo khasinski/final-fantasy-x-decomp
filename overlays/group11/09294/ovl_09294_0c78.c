@@ -11,7 +11,6 @@ extern P8Motion g_caster_motion_seq;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_particle_mgr;
 
-extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void thwack_main_task(P8Task *task)
 {

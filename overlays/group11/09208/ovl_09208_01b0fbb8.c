@@ -1,6 +1,9 @@
 #include "p6_node.h"
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_init.h"
+#include "ego_visit.h"
 
 extern int g_start_state;
 extern u8 g_particle_heap_mgr[];
@@ -13,10 +16,6 @@ extern EgoNode g_effect_root;
 extern u32 g_precam_task_tag_flags;
 extern int g_effect_id;
 
-extern void ego_sync_camera_and_pause(void);
-extern void EgoStdMat_visit_thunk(void *);
-extern void EgoTaskTag_run_tasks(void *);
-extern void EgoCtrl_visit(void *);
 
 int thors_hammer_update(void)
 {

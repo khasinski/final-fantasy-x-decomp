@@ -15,7 +15,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle[];
 
-extern void death_hide_and_terminate_task(P8Task *);
 
 int fade_death_scene_init(void)
 {

@@ -31,11 +31,9 @@ extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_target_motion_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void thwack_launch_main_task(P8Task *);
 extern void thwack_launch_path_task(P8Task *);
 extern void thwack_launch_debris_cb(P8CharacterPath *);
-extern void effect_apply_damage_all_no_motion(void);
 
 s32 thwack_launch_scene_init(void)
 {

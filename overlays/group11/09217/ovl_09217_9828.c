@@ -4,6 +4,7 @@
 #include "ego_init.h"
 #include "ego_th.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 typedef struct {
     EgoTask task;
@@ -68,10 +69,6 @@ extern EgoPartRes *g_particle_cfg;
 
 extern void EgoThTgt_init_with_aux(void *);
 extern void EgoThCst_get_flag_800(void *);
-extern void EgoThCst_init(void *);
-extern void EgoTgts_init(void *);
-extern void EgoChrPos2_init(void *);
-extern void EgoBonePos_init(void *);
 
 static __inline__ void call_tgts_init(EgoTgts *group, EgoNode *parent, u32 sourceId, u32 context, u8 flags)
 {

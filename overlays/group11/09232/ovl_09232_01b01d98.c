@@ -1,6 +1,7 @@
 #include "common.h"
 #include "externs.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern void *g_reaper_chr;
 extern u8 g_target_root_pos[];
@@ -9,7 +10,6 @@ extern int g_reaper_fade_done;
 
 extern void doom_build_reaper_mtx(void *);
 struct Chr;
-extern void effect_sys_motion_seq_update(void *);
 extern void func_01B03780(void *, float);
 
 int doom_chr_update(void)

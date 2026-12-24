@@ -7,7 +7,6 @@
 extern u8 g_particle_mgr[];
 extern MeshEffect09206 *g_scene_work;
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void shiva_summon_cloak_sparkle_step(void)
 {

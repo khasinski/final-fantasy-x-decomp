@@ -3,9 +3,7 @@
 
 extern BahamutSummonWork *g_scene_work;
 
-void bahamut_summon_back_color_lerp_start(void *a0, int a1);
 void effect_get_saved_back_color(void *a0);
-void effect_set_map_draw_group2(int a0);
 
 void bahamut_summon_restore_bg_and_fade(void)
 {

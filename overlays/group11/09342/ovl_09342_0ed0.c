@@ -13,7 +13,6 @@ extern u8 *g_ppp_packet_buf;
 extern void *MsGetWeaponHandle(int, int);
 
 
-void earthquake_crack_set_all_draw_situation(int a0);
 void earthquake_crack_set_list_draw_situation(u8 *a0, int a1, int a2);
 
 void earthquake_crack_main_task(P8Task *a0)

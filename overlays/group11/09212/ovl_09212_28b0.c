@@ -6,7 +6,6 @@
 #include "externs.h"
 
 
-void model_trail_init(ModelTrail *trail, TrailRes *resource);
 
 /* Advance Bahamut's spinning approach pose and fade the trailing ring particle. */
 void bahamut_summon_approach_spin_step(void)

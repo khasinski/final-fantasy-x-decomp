@@ -1,6 +1,7 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "target_group.h"
 #include "ovl_resident.h"
+#include "ego_init.h"
 
 typedef struct {
     TargetGroup *obj;    /* 0x00 */
@@ -9,7 +10,6 @@ typedef struct {
 } EgoTgtsStartFallArg;
 
 extern EgoStdMat g_root_mat;
-extern void EgoChr_get_btl_pos_thunk(void *);
 
 void EgoTgts_start_fall(EgoTgtsStartFallArg *a0)
 {

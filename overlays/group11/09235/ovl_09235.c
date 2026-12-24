@@ -4,6 +4,7 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -26,13 +27,11 @@ void rcefBindEffDrawOn(struct Chr *arg0);
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void flame_ball_seq_face_target(W3Task *t);
 void flame_ball_seq_windup_delay22(W3Task *t);
 void flame_ball_seq_fire_and_wait_motion(W3Task *t);
 void flame_ball_seq_next_target_or_end(W3Task *t);
 void flame_ball_seq_restore_bindeff_reset(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void flame_ball_bone15_flare_par_task(W3Task *t);
 void flame_ball_stream_par_task(W3Task *t);
 void fire_breath_stream_trail_tick(W3Task *t);

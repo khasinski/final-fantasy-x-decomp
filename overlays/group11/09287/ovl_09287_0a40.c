@@ -23,7 +23,6 @@ extern const P8MotCmd g_caster_motion_cmds[];
 extern void MsMoveSplineSet(u32);
 extern void MsMoveSplineRegist(u32, s32, s32, void *);
 extern void MsMoveSpline(s32, s32, s32, float, s32);
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void bash_charge_main_task(P8Task *);
 extern void bash_charge_emit_dust_task(P8Task *);
 extern void bash_charge_orient_targets_cb(void);

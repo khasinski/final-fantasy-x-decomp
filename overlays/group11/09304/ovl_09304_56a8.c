@@ -5,8 +5,9 @@
 #include "p8_api.h"
 extern void particle_projectile_move_task(P8Task *);
 
-void particle_projectile_start(ParticleProjectile *o, int mode, float speed)
+void particle_projectile_start(void *arg, int mode, float speed)
 {
+    ParticleProjectile *o = arg;
     float mat[16];
     float ang[4];
     P8Task *t;

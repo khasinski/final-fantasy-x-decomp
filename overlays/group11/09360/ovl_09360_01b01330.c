@@ -6,7 +6,6 @@
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void spark_death_burst_particles(void)
 {

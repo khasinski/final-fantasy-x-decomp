@@ -1,11 +1,11 @@
 #include "model_trail.h"
 #include "p8_api.h"
 #include "ovl_resident.h"
+#include "externs.h"
 
 extern u8 *g_scene_work;
 extern int g_wing_trail_bone_ids[];
 
-void bahamut_summon_back_color_lerp_start(void *a0, int a1);
 void model_trail_draw(void *a0, void *a1, void *a2);
 
 void bahamut_summon_set_back_color_from_script(u8 *a0)

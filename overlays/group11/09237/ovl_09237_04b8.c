@@ -2,11 +2,11 @@
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B005A0 (3 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
 
 extern int g_emit_frame;
 
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void bad_breath_seq_start_motion_delay30(W3Task *t);
 void bad_breath_seq_setup_cloud_path_bone119(W3Task *t);
 void bad_breath_caster_motion_7a_wait(W3Task *t);

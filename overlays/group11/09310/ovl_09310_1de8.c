@@ -6,7 +6,6 @@
 #include "p8_api.h"
 extern u8 *g_caster_mdc;
 
-extern void mesh_draw_animated_uv(void *, void *, float *, float *, unsigned long, float, float, int);
 
 void blender_draw_uv_overlay(void)
 {

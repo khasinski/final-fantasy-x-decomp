@@ -8,7 +8,6 @@
 
 extern u8 g_ovl_mgr[];
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void meteor_strike_emit_sparks_cb(P8PObj *obj)
 {

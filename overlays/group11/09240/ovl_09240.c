@@ -2,17 +2,12 @@
  * Load base: 0x01B00000, .text: 0x01B005D0..0x01B00968 (920 bytes, 17 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
 extern u8 g_effect_oef2_packet[];
 
-void rcef_seq_ready_wait_motion(W3Task *t);
-void rcef_seq_spawn_target_par_darken(W3Task *t);
-void rcef_seq_apply_damage_wait_only(W3Task *t);
-void rcef_seq_restore_color_wait(W3Task *t);
-void rcef_seq_reset_caster_wait_only(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void rcef_par_target_opt3_scale007(W3Task *t);
 
 void rcef_seq_wait_cue_idle(W3Task *t)

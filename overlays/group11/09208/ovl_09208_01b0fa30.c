@@ -1,8 +1,8 @@
 #include "common.h"
 #include "externs.h"
+#include "ego_init.h"
 
 extern u8 g_caster_ego_chr[];
-extern void EgoChr_restore_thunk(void *);
 
 int thors_hammer_cleanup(void)
 {

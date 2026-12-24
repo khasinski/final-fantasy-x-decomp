@@ -7,7 +7,6 @@
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void effect_target_set_transparent(int a0, int a1, float f0);
 
 #define SHARED_FN bahamut_summon_fade_ascent_emitters_step
 #define SHARED_S1 g_scene_work
@@ -39,7 +38,7 @@ void bahamut_summon_start_descent(void)
         }
     }
     *(float *)(s1 + 0xAB4) -= 260.0f;
-    effect_target_set_transparent(-1, 1, 0.0f);
+    effect_target_set_transparent(-1, 0.0f, 1);
     ang = scene->set.yaw + 0.62831855f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
@@ -54,7 +53,7 @@ void bahamut_summon_start_descent(void)
 
 void bahamut_summon_fade_in_opaque(void)
 {
-    effect_target_set_transparent(-1, 10, 1.0f);
+    effect_target_set_transparent(-1, 1.0f, 10);
 }
 
 void bahamut_summon_descent_spin_step(void)

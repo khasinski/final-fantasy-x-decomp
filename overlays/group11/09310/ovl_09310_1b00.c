@@ -7,7 +7,6 @@
 #include "p8_api.h"
 extern P8PppMgr g_particle_mgr;
 
-extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void blender_emit_sparks_step(P8Task *task)
 {

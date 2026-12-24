@@ -10,7 +10,6 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_targets;
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void death_effect_update_task(P8Task *);
 extern void death_blade_spark_emitter_task(P8Task *);
 extern u8 death_sync_par_to_bone45_cb[];

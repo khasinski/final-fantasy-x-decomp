@@ -2,6 +2,7 @@ struct Oef2Hdr;
 #include "scene.h"
 #include "ego_init.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 extern int g_caster_id;
 extern EgoStdMat g_root_mat;
@@ -18,16 +19,9 @@ extern EgoNdPart g_slash_parts[8];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern void EgoChrDraw_mark_done(void *);
-extern void EgoChr_check_motion_thunk(void *);
-extern void EgoChr_play_motion_thunk(void *);
-extern void EgoChr_get_center_pos_thunk(void *);
 extern void func_01B06818(void *);
 extern void func_01B068C0(void *);
-extern void EgoChr_start_motion_move_thunk(void *);
-extern void EgoChr_face_pos_thunk(void *);
 extern void func_01B069D8(void *);
-extern void EgoChr_get_yaw16_to_pos_thunk(void *);
 extern void func_01B06AE8(void *);
 extern void func_01B06BF0(void *);
 

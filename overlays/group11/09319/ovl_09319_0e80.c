@@ -7,7 +7,6 @@
 #define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern u8 g_target_sound_cmds[];
-extern u8 effect_apply_damage_all[];
 extern VoodooWork *g_scene_work;
 extern P8PObj g_particles[];
 extern u8 g_effect_oef2_data[];

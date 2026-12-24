@@ -17,10 +17,7 @@ extern void water_spurt_trail_cb(Flight *);
 extern void water_spurt_impact_cb(Flight *);
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
-extern void effect_motion_particles_done_task(P8Task *);
 
-extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 
 s32 water_spurt_scene_init(void)
 {

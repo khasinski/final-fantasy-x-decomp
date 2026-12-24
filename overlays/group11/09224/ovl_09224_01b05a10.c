@@ -5,13 +5,13 @@
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
 void shape_draw_object_list(Flight *s, float m[4][4], int a2);
-void animated_trail_draw(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
 void shape_projectile_move_task(P8Task *task);
 void shape_projectile_trail_fade_task(P8Task *task);
 
-void shape_projectile_start(Flight *s, float speed)
+void shape_projectile_start(void *arg, float speed)
 {
+    Flight *s = arg;
     float m[4][4];
     EffectVec rot;
     P8Task *task;

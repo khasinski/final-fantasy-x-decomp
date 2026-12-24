@@ -1,13 +1,12 @@
 #include "animated_particle.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern int g_target_count, g_target_death_flags[3], g_tt_scene;
 extern float g_soul_positions[3][4], g_wisp_alpha_curve[17];
 extern AnimatedParticlePool g_wisp_pool;
 extern void *g_anim_particle_packet_ptr;
 extern void mega_death_wisp_spawn(AnimatedParticlePool *, void *, float *);
-extern void anim_particle_pool_update(AnimatedParticlePool *);
-extern void *anim_particle_pool_draw(AnimatedParticlePool *, void *, void *, float);
 
 int mega_death_wisp_pool_update(AnimatedParticlePool *pool)
 {

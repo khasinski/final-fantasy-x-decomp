@@ -2,6 +2,7 @@
 #include "ffx/oef2.h"
 #include "ego_tgts.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 typedef float Vector[4];
 typedef struct {
@@ -29,9 +30,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern float sceVu0InnerProduct(Vector, Vector);
-extern void EgoChr_check_motion_thunk(void *);
-extern void EgoChr_play_motion_thunk(void *);
-extern void EgoChr_get_yaw16_to_pos_thunk(void *);
 
 static __inline__ void call_chr_play_motion_thunk(EgoChr *chr, int motion)
 {

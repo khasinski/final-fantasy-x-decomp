@@ -3,7 +3,6 @@
 
 #include "ovl_resident.h"
 #include "p8_api.h"
-extern void animated_trail_draw(AnimatedTrail *, float *, float *);
 extern void particle_projectile_trail_fade_task(P8Task *);
 
 static inline float vu0_vec3_len(float *v)

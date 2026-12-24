@@ -1,10 +1,10 @@
 #include "ego_trw_gd_hit.h"
 #include "p6_short_visit.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
+#include "ego_api.h"
 
-extern void EgoVec_visit(EgoShortVisit *);
 extern void ego_vec3_scale(void *, void *, float);
-extern void vu0_vec3_sub(void *, void *, void *);
 
 void EgoTrwGdHit_visit(register EgoShortVisit *s0)
 {

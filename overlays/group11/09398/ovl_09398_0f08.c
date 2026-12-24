@@ -7,7 +7,6 @@
 
 extern u8 g_particle_mgr[];
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void bulldoze_path_dust_cb(P8CharacterPath *path)
 {

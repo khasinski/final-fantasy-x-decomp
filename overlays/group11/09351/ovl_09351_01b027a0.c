@@ -10,7 +10,6 @@ extern ParticleScene9351 *g_scene_work;
 extern u8 g_particle_mgr[];
 extern void particle_model_track_caster_bone(ParticleModel *);
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void hellfire_hand_flames_start(void)
 {

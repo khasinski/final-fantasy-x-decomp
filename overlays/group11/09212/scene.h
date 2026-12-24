@@ -68,4 +68,9 @@ typedef char BahamutSummonWorkLayout[
     offsetof(BahamutSummonWork, finished) == 0x31D8 ? 1 : -1];
 #endif
 
+extern void bahamut_summon_back_color_lerp_start(void *a0, int a1);
+extern void effect_set_map_draw_group2(int a0);
+extern void op_et_tex_load_triger(int a0);
+extern int MsPauseChrEffectAll(int a0);
+
 #endif

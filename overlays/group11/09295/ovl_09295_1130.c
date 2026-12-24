@@ -14,8 +14,6 @@ static inline void copy_vec(void *dst, void *src)
 
 
 extern int MsGetChrDir(s32, void *);
-extern ShapeParticle *simple_particle_pool_alloc(void);
-extern BounceParticle *bounce_particle_pool_alloc(void);
 
 void thwack_launch_debris_cb(P8CharacterPath *arg)
 {

@@ -8,7 +8,6 @@
 extern s32 g_dust_emit_frames_left;
 extern u8 g_particle_mgr[];
 
-extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void bash_charge_emit_dust_task(P8Task *task)
 {

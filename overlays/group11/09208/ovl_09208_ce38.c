@@ -3,6 +3,7 @@
 #include "ego_camera.h"
 #include "ego_objects.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 typedef struct {
     EgoTask task;
@@ -25,7 +26,6 @@ extern void func_01B11220(void *);
 extern void func_01B11820(void *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
-extern void EgoChr_play_motion_thunk(void *);
 
 extern int g_caster_id;
 extern EgoVec g_root_pos;

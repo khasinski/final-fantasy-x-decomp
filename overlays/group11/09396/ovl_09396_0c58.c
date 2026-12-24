@@ -7,6 +7,7 @@
 
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "externs.h"
 typedef unsigned long u64;
 
 extern u8 *g_ppp_packet_buf;
@@ -21,7 +22,6 @@ u8 *particle_mgr_get_resource(void *a0, int a1);
 void op_md_tex0_reset(void *a0, u64 a1);
 
 void mind_blast_cleanup_stub(void);
-void mind_blast_calc_camera_front_pose(void *a0, float *a1);
 
 void mind_blast_script_task(P8Task *a0)
 {

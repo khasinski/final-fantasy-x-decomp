@@ -2,6 +2,7 @@
 #include "p8_types.h"
 #include "externs.h"
 #include "p8_api.h"
+#include "ffx/particle_light.h"
 /* 09332 task update & completion check (616 B). */
 
 
@@ -11,7 +12,6 @@ extern float g_screen_offset_y;
 extern u8 g_ovl_mgr[];
 extern P8PObj g_particles[];
 
-extern void MsScreenOffset(float, float);
 extern void effect_target_set_model_hide(int, int, int);
 
 void crane_main_task(P8Task *t)

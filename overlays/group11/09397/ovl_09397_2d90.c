@@ -67,7 +67,6 @@ typedef struct {
 extern Obj9397_D *g_scene_work;
 extern void particle_fade_out_60f_tick(Slot9397_D *);
 
-extern void mesh_draw_influence_spheres(struct Chr *, void *, void *, void *, void *, void *, int);
 
 void dissolve_death_arm_fade60_cb(Slot9397_D *a0)
 {

@@ -1,4 +1,5 @@
 #include "ego_init.h"
+#include "ego_objects.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -24,7 +25,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void EgoChr_set_shade_color_thunk(void *);
-extern void EgoBonePos_init(void *);
 
 static __inline__ void init_bonepos(EgoVec *obj, EgoNode *parent, Chr *chr, int bone) {
     struct { EgoVec *obj; EgoNode *parent; Chr *chr; int bone; } m;

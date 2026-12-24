@@ -16,7 +16,7 @@ void *simple_particle_pool_init(void *arg, int count)
 #include "shared/pool_part_09286_body.inc.c"
 }
 
-SimpleParticle *simple_particle_pool_alloc(void)
+void *simple_particle_pool_alloc(void)
 {
     int i;
     int idx = g_simple_particle_next_index;

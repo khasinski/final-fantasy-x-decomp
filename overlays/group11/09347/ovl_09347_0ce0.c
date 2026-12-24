@@ -24,7 +24,6 @@ extern EffectScript g_camera_script;
 extern EffectScriptWord g_camera_script_code[];
 extern P8SoundFollower g_caster_sound_follower;
 extern u8 g_caster_sound_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void float_death_main_task(P8Task *);
 extern s32 g_caster_sink_speed;
 

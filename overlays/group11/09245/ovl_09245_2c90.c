@@ -5,10 +5,10 @@ extern void *g_effect_oef2;
 extern u8 g_ego_visit_mark;
 
 extern void func_01B09EF8(void *);
-extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
 #include "externs.h"
 #include "ffx/oef2.h"
+#include "init_model_emitter.h"
 
 typedef struct {
     u8 pad00[0x18];

@@ -7,7 +7,6 @@
 extern u8 g_particle_prop_ops[];
 extern u8 g_explosion_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void effect_apply_damage_all(P8PObj *);
 extern P8CharacterPath g_caster_path;
 extern ColorTrack g_explosion_flash;
 extern P8Fade g_screen_fades[];

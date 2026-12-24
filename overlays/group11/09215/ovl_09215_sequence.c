@@ -12,8 +12,6 @@ extern P8PObj g_breath_start_particles[], g_hit_particles[];
 extern ParticleProjectile g_breath_projectiles[];
 extern u8 g_projectile_sound_seqs[][64], g_effect_oef2_data[], g_projectile_sound_cmds[];
 extern void burst_breath_emit_sparks_cb(ParticleProjectile *);
-extern void animated_trail_init(AnimatedTrail *, void *, float *);
-extern void particle_projectile_start(ParticleProjectile *, int, float);
 
 void ovl_09215_sequence(void)
 {

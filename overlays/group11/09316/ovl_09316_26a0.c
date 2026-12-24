@@ -2,6 +2,8 @@
 #include "scene.h"
 #include "ego_init.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_chr_pos2.h"
 
 extern u8 g_root_mat[];
 extern u8 g_scene_root[];
@@ -26,10 +28,6 @@ extern void *g_particle_cfg;
 extern int g_target_part_flags;
 
 extern void ego_build_ground_omd_256(void *, void *, void *);
-extern void EgoChrs_init(void *);
-extern void EgoChrDraw_mark_done(void *);
-extern void EgoChrDraw_init(void *);
-extern void EgoChrPos2_init(void *);
 extern void EgoChrPos2_visit_thunk(void *);
 
 extern void MsSetMove(int, int, int, float, int, int, int, float, float, float, float);

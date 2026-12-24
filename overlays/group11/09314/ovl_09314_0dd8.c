@@ -19,10 +19,8 @@ extern ColorTrack g_screen_flash;
 extern P8Fade g_screen_fades[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void mana_beam_main_task(P8Task *);
 
-extern void effect_targets_sort_list(s32, s32);
 extern void mana_beam_select_script(void);
 
 /* Partition Mana Beam work memory, spawn caster beam particles, screen flash/fades, and enqueue tasks. */

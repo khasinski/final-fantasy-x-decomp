@@ -1,8 +1,8 @@
 /* Shared 09339-family -O0 update helper (136 B, 6 containers). */
 #include "ego_optpos.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
-extern void EgoVec_visit(EgoOptposVisit *);
 
 void EgoOptpos_visit(register EgoOptposVisit *a0)
 {

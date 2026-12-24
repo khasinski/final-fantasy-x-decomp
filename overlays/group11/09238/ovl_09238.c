@@ -3,6 +3,7 @@
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -15,13 +16,10 @@ void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 void rcefChrNew(void *obj, int a1, int a2, int a3);
 void rcefChrDraw(void *obj);
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void gastric_juice_seq_windup_delay(W3Task *t);
 void gastric_juice_seq_fire_bolt(W3Task *t);
 void gastric_juice_seq_spawn_impact(W3Task *t);
 void gastric_juice_seq_damage_wait_motion(W3Task *t);
-void rcef_seq_reset_caster_wait_only(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void gastric_juice_muzzle_par_task(W3Task *t);
 void gastric_juice_bolt_par_task(W3Task *t);
 void gastric_juice_impact_par_task(W3Task *t);

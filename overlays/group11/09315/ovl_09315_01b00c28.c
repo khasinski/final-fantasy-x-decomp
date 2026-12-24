@@ -7,7 +7,6 @@ typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void karma_trail_update_task(P8Task *);
 extern P8PObj g_hit_particle;
-extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_hit_sound_cmds[];
 
 void seeded_trail_init(SeededTrail *, ShapeAnimation *);

@@ -31,7 +31,6 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern OvlTbl538 g_targets;
-extern u8 effect_apply_damage_all[];
 extern P8Motion g_caster_motion_seq;
 extern Ovl09320Ctx g_target_particles[];
 extern OvlWork6060 g_strip_fade;
@@ -41,7 +40,6 @@ extern Ovl09320Ctx g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void effect_motion_particles_done_task(P8Task *);
 extern void sonic_tail_attach_bone77_cb(u8 *);
 extern void sonic_tail_strip_fade_task(P8Task *);
 

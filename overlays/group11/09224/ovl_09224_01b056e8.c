@@ -3,13 +3,13 @@
 #include "p9_overlay.h"
 #include "vu0.h"
 #include "p8_api.h"
+#include "ffx/funcs_chr.h"
 
 extern ShapeDrawParams g_shape_draw_work;
 extern FlightParticle *g_simple_particle_pool;
 extern int g_simple_particle_pool_size;
 extern int g_active_particle_count;
 
-void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
 
 void simple_particle_pool_update(P8Task *task)
 {

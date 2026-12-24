@@ -28,8 +28,6 @@ extern void *g_ppp_packet_buf;
 
 struct Chr;
 
-void mesh_draw_influence_spheres(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, int a6);
-ShapeParticle *simple_particle_pool_alloc(void);
 
 int death_aura_draw_update(void);
 int death_aura_nodes_step(void);

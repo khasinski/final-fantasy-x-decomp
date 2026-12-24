@@ -29,11 +29,6 @@ extern char g_msg_packet_oanm_overflow[];
 extern char g_msg_s2_particle_close[];
 extern char g_msg_s1_hit_init[];
 
-extern void anim_particle_pool_init(void *, void *, int);
-extern void anim_particle_pool_update(void *);
-extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
-extern void *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, float gravity, float drag, float *matrix);
 extern int anim_particle_pool_count_active(void *);
 struct Chr;
 struct Vec4;

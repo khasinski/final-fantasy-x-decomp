@@ -6,7 +6,6 @@
 #include "externs.h"
 
 extern P8PObj g_hit_particles[];
-extern void effect_apply_damage_all(P8PObj *);
 extern P8PppMgr g_particle_mgr;
 extern u8 g_hit_sound_seq[];
 extern u8 g_hit_sound_cmds[];

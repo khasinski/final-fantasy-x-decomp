@@ -10,6 +10,5 @@ extern unsigned char g_effect_oef2_data[];
 extern unsigned char g_tex_se_oef2_data[];
 
 struct AnimatedParticleSlot;
-extern struct AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 #endif /* OVL_09348_EXTERNS_H */

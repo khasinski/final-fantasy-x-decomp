@@ -7,7 +7,6 @@
 
 extern u8 g_particle_mgr[];
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 /* Tier-1 MMI quadword vector copy (matches Sony libvu0 inline copy). */
 static inline void copyVec128(float *dst, const float *src)

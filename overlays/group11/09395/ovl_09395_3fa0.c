@@ -1,6 +1,6 @@
 #include "animated_particle.h"
+#include "p8_api.h"
 
-void particle_anim_init(ParticleAnimation *, ShapeAnimation *);
 
 void anim_particle_spawn(AnimatedParticle *p, ShapeAnimation *a)
 {

@@ -82,7 +82,6 @@ extern u8 *g_caster_mdc;
 extern struct Oef2Hdr g_effect_oef2_data;
 
 struct Chr;
-extern void mesh_draw_animated_uv(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
 extern void triangle_particles_gs_setup(void);
 extern int triangle_particles_update_draw(void *, void *, void *, int);
 extern void triangle_particles_gs_restore(void);
@@ -250,7 +249,7 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
     s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 6))->header.tex0;
     sceVu0UnitMatrix(mat2);
     effect_target_get_root_mtx(-1, mat1);
-    mesh_draw_animated_uv(s2, g_caster_mdc, mat1, mat2, s1, 0.0f, s4, s3->fD800);
+    mesh_draw_animated_uv(s2, g_caster_mdc, mat1, mat2, s1, 0.0f, s3->fD800, s4);
     effect_gs_restore_test_zbuf();
 }
 

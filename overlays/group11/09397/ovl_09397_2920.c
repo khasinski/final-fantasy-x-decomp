@@ -47,7 +47,6 @@ extern int g_flash_duration_frames[];
 extern Obj9397_B *g_scene_work;
 extern void dissolve_death_uv_shell_task(P8Task *);
 
-extern Spawn9397 *particle_obj_pool_alloc(void);
 
 /* Start four intro screen flashes, warm directional lighting, and a gray fade for dissolve death. */
 void dissolve_death_intro_flashes_start(void)

@@ -10,6 +10,5 @@ extern unsigned char D_01B13FE0[];
 extern unsigned char g_se_oef2_data[];
 
 struct AnimatedParticleSlot;
-extern struct AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 #endif /* OVL_09351_EXTERNS_H */

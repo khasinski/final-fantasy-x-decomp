@@ -1,6 +1,7 @@
 struct Oef2Hdr;
 #include "scene.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
@@ -33,17 +34,9 @@ int MsCheckChrDisableJump(s32);
 void heave_build_ground_omd(void *, EgoVec *, EgoIVec *);
 void heave_launch_start(HeaveLaunchWork *, EgoChr *, EgoChrs *, EgoChr *);
 void EgoShake_init(void *);
-void effect_clear_screen_offset(void *);
-void EgoNode_detach(void *);
-void EgoChrs_init(void *);
-void EgoChr_check_motion_thunk(void *);
-void EgoChr_play_motion_thunk(void *);
-void EgoChr_get_center_pos_thunk(void *);
 void func_01B05D18(void *);
 void func_01B05DC0(void *);
-void EgoChr_start_motion_move_thunk(void *);
 void EgoChr_start_motion_move_delayed_thunk(void *);
-void EgoChr_face_pos_thunk(void *);
 void func_01B05ED8(void *);
 void func_01B05FE8(void *);
 void func_01B060F0(void *);

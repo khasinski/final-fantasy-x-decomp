@@ -10,8 +10,6 @@ extern P8Motion g_caster_motion_seq;
 extern P8PppMgr g_particle_mgr;
 extern void *g_ppp_packet_buf;
 
-extern P8PObj *particle_obj_pool_alloc(void);
-extern void shape_projectile_spawn_bounce_debris(Flight *);
 
 void blitzball_rush_main_task(P8Task *s2)
 {

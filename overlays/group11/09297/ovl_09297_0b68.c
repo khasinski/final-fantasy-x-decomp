@@ -24,7 +24,6 @@ extern float g_camera_position_keys[];
 extern float g_camera_target_keys[];
 
 extern void Ch_EnMapID(void *, int);
-extern void effect_camera_track_set_table(EffectCamera *, int, float *, int, int);
 
 void sink_death_main_task(P8Task *task);
 

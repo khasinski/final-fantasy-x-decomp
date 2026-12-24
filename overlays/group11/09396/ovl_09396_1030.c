@@ -3,12 +3,12 @@
  */
 #include "p8_api.h"
 #include "gs_primitive.h"
+#include "externs.h"
 
 extern u8 *g_scene_work;
 extern u8 *g_screen_capture_buf;
 extern u64 g_GsEnvInitPacket[];
 
-void mind_blast_calc_camera_front_pose(void *mtx, float *pos);
 int sceGsSetDefLoadImage(void *loadImg, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
 int sceGsExecLoadImage(void *loadImg, void *src);
 

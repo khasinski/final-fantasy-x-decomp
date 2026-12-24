@@ -1,9 +1,9 @@
 #include "particle_part_scene.h"
+#include "p8_api.h"
 
 
 extern PartScene9348 *g_scene_work;
 extern u8 g_platform_rise_y_offsets[];
-extern float float_table_sample_smooth(float, void *, int, int);
 
 void ifrit_summon_platform_rise_step(void) {
     PartScene9348 *s = g_scene_work;

@@ -17,9 +17,7 @@ extern Ovl09286State_0c78 g_thrown_item_arc;
 extern P8PObj g_particles;
 extern u8 g_ovl_mgr[];
 
-extern void effect_get_caster_bone_pos_indexed(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
-extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void thrown_item_arc_spark_task(P8Task *arg0)
 {

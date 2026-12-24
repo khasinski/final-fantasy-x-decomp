@@ -40,14 +40,11 @@ extern u8 g_stream_oef2_data[];
 extern u8 g_work_mem[];
 
 void *memcpy(void *, const void *, u32);
-void op_et_tex_load_triger(s32);
-int MsPauseChrEffectAll(s32);
 void op_et_notice3_origin_on(void);
 
 void bahamut_summon_back_color_lerp_step(void *);
 void bahamut_summon_build_mdc_model(void);
 void effect_target_set_shadow(s32, s32);
-void effect_target_set_transparent(s32, s32, float);
 void effect_set_map_render(s32);
 
 void bahamut_summon_script_task(P8Task *a0);
@@ -55,7 +52,6 @@ void bahamut_summon_particles_task(P8Task *);
 void bahamut_summon_work_init(void);
 void bahamut_summon_camera_init(void);
 void bahamut_summon_scene_cleanup(void);
-void bahamut_summon_back_color_lerp_start(void *a0, s32 a1);
 
 s32 bahamut_summon_scene_init(void)
 {
@@ -177,7 +173,7 @@ void bahamut_summon_scene_cleanup(void)
 {
     effect_target_set_draw_en_effect(-1, 0);
     effect_target_set_shadow(-1, -1);
-    effect_target_set_transparent(-1, 1, 1.0f);
+    effect_target_set_transparent(-1, 1.0f, 1);
     effect_camera_free();
     op_et_tex_load_triger(1);
     MsPauseChrEffectAll(1);

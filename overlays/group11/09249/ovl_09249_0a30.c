@@ -10,7 +10,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_particle_prop_ops[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void rising_actor_main_task(P8Task *);
 extern void rising_actor_particles_task(P8Task *);
 

@@ -1,4 +1,6 @@
 #include "ego_trw_gd_hit.h"
+#include "p8_api.h"
+#include "ego_api.h"
 
 typedef struct {
     float f00;
@@ -9,10 +11,6 @@ typedef struct {
     float f14;
 } St8458;
 
-extern void EgoNode_attach(EgoTrwGdHitInit *);
-extern void vu0_vec3_sub(float *, void *, void *);
-extern float vu0_vec3_length_xz(float *);
-extern float ego_vec_angle_xz(float *);
 extern int ballistic_solve_time(int, float, float, float, float *);
 
 void EgoTrwGdHit_init_base(register EgoTrwGdHitInit *s0)

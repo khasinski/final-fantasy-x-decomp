@@ -1,11 +1,9 @@
 #include "flight.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_hit_sound_seq[];
 extern u8 g_hit_sound_cmds[];
 
-extern FlightParticle *simple_particle_pool_alloc(void);
 
 void water_spurt_trail_cb(Flight *flight)
 {

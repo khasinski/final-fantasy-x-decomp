@@ -1,7 +1,6 @@
 #include "effect_script_commands.h"
 #include "p8_api.h"
 
-void effect_target_set_transparent(int target, float alpha, int frames);
 
 void *effect_script_op_target_shade(EffectScript *vm, EffectScriptShade *cmd)
 {

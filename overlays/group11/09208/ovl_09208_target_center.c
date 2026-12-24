@@ -3,6 +3,7 @@
 #include "vector_ops.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
+#include "ego_init.h"
 
 typedef struct {
     EgoChr *target;
@@ -22,7 +23,6 @@ typedef struct {
     const float *origin;
 } EgoTgtsFallCenterArg;
 
-extern void EgoChr_get_optpos17_thunk(PositionQuery *);
 
 static __inline__ float *copy_origin_vec(float *dst, const float *src)
 {

@@ -11,7 +11,6 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern s32 g_spine_extra_delay_frames[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern ParticleProjectile g_spines[];
 extern u8 *g_shape_packet_buf;
@@ -23,8 +22,6 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_work_mem[];
 
 extern void spines_impact_cb(ParticleProjectile *);
-extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
-extern void particle_projectile_start(void *, int, float);
 
 int spines_scene_init(void)
 {

@@ -29,12 +29,10 @@ extern P8Motion g_caster_motion_seq;
 
 extern signed char MsGetChrFormation(s32);
 extern int MsSetChrFormation(s32, s32);
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void thwack_main_task(P8Task *);
 extern void thwack_path_dust_cb(P8CharacterPath *);
 extern void thwack_path_debris_cb(P8CharacterPath *);
 extern void thwack_return_path_cb(P8CharacterPath *);
-extern void effect_apply_damage_all_no_motion(void);
 
 s32 thwack_scene_init(void)
 {

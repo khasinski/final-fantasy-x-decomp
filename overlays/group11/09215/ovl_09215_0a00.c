@@ -13,10 +13,8 @@ extern P8PppMgr g_ovl_mgr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void burst_breath_sequence_task(P8Task *);
 extern void burst_breath_main_task(P8Task *);
-extern void effect_targets_sort_list(int, int);
 
 int burst_breath_scene_init(void)
 {

@@ -19,7 +19,6 @@ extern P8PObj g_caster_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void death_hide_and_terminate_task(P8Task *);
 
 int quick_fade_death_scene_init(void)
 {

@@ -21,13 +21,10 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_meteor_sound_cmds[];
 extern u8 g_hit_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void meteor_strike_main_task(P8Task *);
 extern void meteor_strike_attach_bone92_cb(P8PObj *);
 extern void meteor_strike_emit_sparks_cb(ParticleProjectile *);
-extern u8 effect_apply_damage_all[];
 
-extern void particle_projectile_start(void *, int, float);
 
 static inline void copy_vec(void *dst, void *src)
 {

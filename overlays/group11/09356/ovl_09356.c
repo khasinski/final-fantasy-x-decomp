@@ -4,6 +4,7 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "rcef_seq.h"
 
 extern int rcefGetChrElemNo(int, int);
 
@@ -34,14 +35,11 @@ void rcefCalcChrElemRotMatrix(int chr_id, int a1, void *out, float *in);
 void rcefColorFade(unsigned char a0, unsigned char a1, unsigned char a2, unsigned char a3, unsigned char t0, unsigned char t1, unsigned char t2, unsigned char t3, int s0);
 void MsDamageSetMotion(int chr_id, int a1, int a2);
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void thrust_kick_seq_approach_kick_motion(W3Task *t);
 void thrust_kick_seq_impact_burst_delay24(W3Task *t);
 void thrust_kick_seq_wait_kick_motion(W3Task *t);
 void thrust_kick_seq_retreat_motion_178(W3Task *t);
 void thrust_kick_seq_land_motion_179(W3Task *t);
-void rcef_seq_reset_caster_wait_sound(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void thrust_kick_caster_opt7_par_task(W3Task *t);
 void thrust_kick_target_opt6_par_task(W3Task *t);
 void thrust_kick_target_dust_delay23(W3Task *t);

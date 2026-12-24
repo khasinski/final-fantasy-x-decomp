@@ -12,7 +12,6 @@ extern P8PObj g_caster_bone_particle;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void karma_spawn_trails_task(P8Task *);
 extern void effect_anchor_sync_pobj_pos(P8PObj *);
 

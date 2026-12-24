@@ -3,6 +3,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_targets_init.h"
 extern u8 g_ground_omd_buf[];
 extern u8 g_work_mem[];
 extern T6_PrOps g_particle_prop_ops;
@@ -16,10 +18,6 @@ extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern void *g_ground_omd;
 
-void ego_targets_init_battle(int);
-void EgoTaskTag_init(void *);
-void EgoCtrl_init(void *);
-void ego_effect_start_task(void *);
 
 int heave_init(int id)
 {

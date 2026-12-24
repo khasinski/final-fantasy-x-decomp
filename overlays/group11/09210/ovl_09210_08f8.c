@@ -15,7 +15,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle[];
 
-extern void effect_motion_particles_hide_caster_task(P8Task *);
 
 int hide_caster_short_scene_init(void)
 {

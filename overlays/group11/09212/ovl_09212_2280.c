@@ -2,7 +2,6 @@
 #include "externs.h"
 #include "ovl_resident.h"
 
-int MsPauseChrEffectAll(int a0);
 
 void bahamut_summon_pause_chr_effects(void)
 {

@@ -30,9 +30,7 @@ extern P8PObj g_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void thrown_item_arc_spark_task(P8Task *);
-extern void effect_apply_damage_all(P8PObj *);
 
 int thrown_item_arc_spark_scene_init(void)
 {

@@ -10,7 +10,6 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern OvlHdr g_ovl_hdr;
-extern u8 effect_apply_damage_all[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_target_particles[];
 extern P8PppMgr g_ovl_mgr;

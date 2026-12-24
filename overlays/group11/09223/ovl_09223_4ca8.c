@@ -4,20 +4,12 @@
 
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
-extern void ego_targets_init_battle(int);
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
-extern void EgoChrPos_init(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoChrScl_init(void *);
-extern void EgoStdMat_init(void *);
-extern void EgoVec_init(void *);
+#include "ego_api.h"
+#include "ego_targets_init.h"
 extern void EgoIVec_init(void *);
-extern float ego_vec_angle_xz(void *);
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 extern s32 MsGetDamageResult(s32, s32, void *, void *, void *);
-extern void ego_effect_start_task_clear_frame(void);
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;

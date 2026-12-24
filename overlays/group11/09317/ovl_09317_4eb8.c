@@ -1,6 +1,7 @@
 #include "p6_short_visit.h"
 #include "blur_pkt.h"
 #include "ovl_resident.h"
+#include "ego_init.h"
 
 typedef struct EgdBlur {
     EgoClass *klass;
@@ -32,7 +33,6 @@ extern u8 *g_ego_packet_ptr;
 
 extern void op_packet_add_ot_model(void *pkt, s32 qwc, s32 pri, s32 flag);
 extern void EgdBlur_free(void *p);
-extern void EgoNode_detach(void *p);
 
 void EgdBlur_visit(Ctx4EB8 *arg0) {
     BlurPktParams p;

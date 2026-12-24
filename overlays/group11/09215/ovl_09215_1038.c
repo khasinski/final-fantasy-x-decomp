@@ -7,7 +7,6 @@
 
 extern P8PppMgr g_ovl_mgr;
 
-extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void burst_breath_emit_sparks_cb(ParticleProjectile *obj)
 {

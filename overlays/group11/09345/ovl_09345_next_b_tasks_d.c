@@ -1,7 +1,6 @@
 /* Battle-effect overlay 09345: byte-exact C helpers and callbacks. */
 #include "rcef_overlay.h"
 #include "externs.h"
-void all_attack_damage_delay_seq(W3Task *t);
 void all_attack_first_damage_seq(W3Task *t);
 void all_attack_final_damage_seq(W3Task *t);
 void all_attack_impact_se_wait_seq(W3Task *t)

@@ -1,5 +1,6 @@
 #include "particle_part_scene.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -9,7 +10,6 @@ extern PartScene9348 *g_scene_work;
 extern u8 g_particle_mgr_cfg1[];
 extern u8 g_particle_mgr_cfg2[];
 
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, float, int, int, P8PObjFn);
 
 void ifrit_summon_rock_pillars_start(void) {
     PartScene9348 *s = g_scene_work;

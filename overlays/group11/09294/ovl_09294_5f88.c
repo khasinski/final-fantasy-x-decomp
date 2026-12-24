@@ -23,7 +23,7 @@ P8Task *bounce_particle_pool_init(void *arg, s32 count) {
     return task;
 }
 
-BounceParticle *bounce_particle_pool_alloc(void) {
+void *bounce_particle_pool_alloc(void) {
     s32 i;
     s32 idx;
 

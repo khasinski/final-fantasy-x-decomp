@@ -1,5 +1,6 @@
 #ifndef OVL_09307_EXTERNS_H
 #define OVL_09307_EXTERNS_H
+#include "ego_init.h"
 
 /* Shared extern declarations for overlay container 09307. */
 extern unsigned char D_01B007C0[];
@@ -16,6 +17,5 @@ extern void effect_calc_target_group_center(void *);
 extern void func_01B08360(void *);
 extern void func_01B0B200(void *);
 extern void func_01B0E1D8(void *);
-extern void EgoListItm_unlink(void *);
 
 #endif /* OVL_09307_EXTERNS_H */

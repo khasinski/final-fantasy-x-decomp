@@ -24,11 +24,6 @@ extern u8 g_caster_sound_cmds[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 
-extern void particle_obj_pool_init(void *, s32);
-extern P8PObj *particle_obj_pool_alloc(void);
-extern void shape_projectile_launch_trail(Flight *);
-extern int effect_targets_pick_weighted_hits(s8 *);
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void blitzball_rush_main_task(P8Task *);
 extern void blitzball_rush_ground_hit_cb(Flight *);
 extern void blitzball_rush_target_hit_cb(Flight *);

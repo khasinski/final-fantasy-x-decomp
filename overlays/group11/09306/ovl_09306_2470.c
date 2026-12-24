@@ -1,5 +1,6 @@
 #include "p6_character_group.h"
 #include "ego_init.h"
+#include "ego_api.h"
 
 typedef struct {
     EgoTask task;
@@ -11,7 +12,6 @@ extern EgoTaskTag g_task_tag;
 extern EgoNode g_scene_root;
 extern EgoTgts g_target_group;
 extern void ego_swallow_pull_task(EgoTaskCall *);
-extern void EgoTgts_init(EgoTgtsInit *);
 
 static __inline__ void init_targets(EgoTgts *group, EgoNode *parent, int sourceId, int context, u8 flags)
 {

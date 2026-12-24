@@ -34,7 +34,6 @@ typedef struct {
 extern Work62B0_09249 *g_scene_work;
 extern u8 g_spawn_sound_cmds[];
 extern u8 g_arrival_sound_cmds[];
-extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_impact_sound_cmds[];
 extern P8Motion g_actor_motion_seq;
 

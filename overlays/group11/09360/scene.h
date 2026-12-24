@@ -3,6 +3,7 @@
 
 #include "color_track.h"
 #include "p8_effects.h"
+#include "p8_api.h"
 
 /* Scene work of spark_death (09360). */
 typedef struct {
@@ -20,6 +21,5 @@ typedef char SparkDeathWorkLayout[
 #endif
 
 struct AnimatedParticleSlot;
-extern struct AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 #endif

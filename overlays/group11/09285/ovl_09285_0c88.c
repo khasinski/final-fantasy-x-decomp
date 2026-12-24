@@ -14,7 +14,6 @@ extern Ovl09285Arc g_thrown_item_arc;
 extern P8PObj g_particles[];
 extern u8 g_ovl_mgr[];
 
-extern void effect_get_caster_bone_pos_indexed(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 
 void thrown_item_arc_task(void *task)

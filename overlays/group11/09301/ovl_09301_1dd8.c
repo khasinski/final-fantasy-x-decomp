@@ -1,6 +1,7 @@
 /* Battle-effect overlay 09301: 0x01B01DD8..0x01B02234 */
 #include "ego_tgts.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 struct Oef2Hdr;
 extern struct Oef2Hdr *g_effect_oef2;
@@ -26,7 +27,6 @@ extern EgoPartRes *g_particle_cfg;
 s32 Ch_EffectGetEffectLevel(Chr *chr);
 void Ch_EffectSetEffectLevel(Chr *a0, s32 a1);
 
-void EgoChr_get_center_pos_thunk(void *arg);
 
 typedef struct {
     u8 pad00[0x18];

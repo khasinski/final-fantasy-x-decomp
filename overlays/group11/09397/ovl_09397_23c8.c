@@ -36,7 +36,6 @@ extern u8 *g_caster_mdc;
 extern u8 *g_caster_hsv_palette;
 extern u8 g_effect_oef2_data[];
 
-extern void particle_obj_pool_init(void *, int);
 struct Chr;
 extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;

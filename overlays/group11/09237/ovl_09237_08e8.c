@@ -2,6 +2,8 @@
  * Load base: 0x01B00000, .text: 0x01B008E8..0x01B00E10 (7 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
+#include "externs.h"
 
 extern int g_emit_frame;
 extern int g_cloud_life_frames;
@@ -11,9 +13,6 @@ extern float g_cloud_velocity[4];
 
 void bad_breath_seq_emit_clouds_loop(W3Task *t);
 void bad_breath_seq_apply_all_damage_wait(W3Task *t);
-void rcef_seq_reset_caster_wait_sound(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
-void bad_breath_bone119_mouth_par_task(W3Task *t);
 void bad_breath_cloud_puff_spawn_task(W3Task *t);
 void bad_breath_cloud_puff_wave_tick(W3Task *t);
 void bad_breath_target_hit_par_task(W3Task *t);

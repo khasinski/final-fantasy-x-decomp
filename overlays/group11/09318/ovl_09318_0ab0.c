@@ -7,7 +7,6 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 effect_apply_damage_all[];
 extern u8 g_caster_sound_cmds[];
 extern u8 g_target_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];

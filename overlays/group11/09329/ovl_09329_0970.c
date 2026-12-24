@@ -26,10 +26,8 @@ extern u8 g_caster_sound_cmds[];
 extern Flight g_projectiles[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern u8 g_bounce_particles[];
 
-extern void shape_projectile_launch_trail(Flight *);
 extern void doze_ball_impact_cb(Flight *);
 extern void shape_projectile_ground_impact_cb(Flight *);
 

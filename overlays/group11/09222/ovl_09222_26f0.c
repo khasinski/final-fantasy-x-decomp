@@ -3,6 +3,8 @@
 #include "transform_node_init.h"
 
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_targets_init.h"
 typedef struct {
     void *p00;
     void *p04;
@@ -38,20 +40,10 @@ extern u8 g_packet_buf[];
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 
-extern void ego_targets_init_battle(int);
 extern void seed_cannon_init_stub_1(void);
 extern void seed_cannon_init_stub_2(void);
-extern void ego_effect_start_task_clear_frame(void);
-extern void EgoCtrl_init(void *);
 extern void EgoChr_get_optpos17_thunk(void *);
 extern void EgoChr_init(void *);
-extern void EgoVec_init(void *);
-extern void EgoChrPos_init(void *);
-extern void EgoChrScl_init(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoStdMat_init(void *);
-extern void EgoTaskTag_init(void *);
-extern float ego_vec_angle_xz(float *);
 
 int seed_cannon_init(int id)
 {

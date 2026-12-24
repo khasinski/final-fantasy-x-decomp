@@ -9,6 +9,7 @@
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
 #include "p8_api.h"
+#include "init_model_emitter.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -27,7 +28,6 @@ extern P8PObj g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 extern void earthquake_crack_main_task(P8Task *);

@@ -1,5 +1,6 @@
 #include "scene.h"
 #include "externs.h"
+#include "ego_api.h"
 
 extern HeaveTaskTagSlot g_task_tag;
 extern EgoIVec g_launch_rots[3];
@@ -10,13 +11,6 @@ extern u8 g_target_base_mat[];
 float MsGetChrHeight(s32);
 float MsGetChrBtlPosHeight(s32);
 void heave_launch_task(void *);
-void EgoChrDraw_init(void *);
-void EgoChr_get_scale_thunk(void *);
-void EgoChr_set_draw_situation_thunk(void *);
-void EgoChr_set_org_mtx_thunk(void *);
-void EgoChr_play_motion_loop_thunk(void *);
-void EgoChr_get_pos_thunk(void *);
-void EgoChr_get_yaw16_thunk(void *);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }

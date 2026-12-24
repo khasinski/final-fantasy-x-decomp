@@ -2,7 +2,6 @@
 #include "rcef_overlay.h"
 #include "externs.h"
 extern s32 g_RcefMainCaster;
-void all_attack_ready_seq(W3Task *t);
 void all_attack_prep_motion_seq(W3Task *t);
 void all_attack_face_first_target_seq(W3Task *t);
 void all_attack_first_volley_delay_seq(W3Task *t);

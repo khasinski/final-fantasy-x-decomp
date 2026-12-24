@@ -9,10 +9,6 @@
 extern DiamondDustScene *g_scene_work;
 extern u8 g_particle_mgr[];
 
-extern void diamond_dust_get_hand_pos(float *);
-extern void animated_trail_draw(void *, float (*)[4], float *);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern void animated_trail_init(void *, void *, float *);
 
 void diamond_dust_hand_trail_task(P8Task *task)
 {

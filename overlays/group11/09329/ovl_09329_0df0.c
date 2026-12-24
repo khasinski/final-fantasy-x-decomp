@@ -2,10 +2,10 @@
 #include "vu0.h"
 
 #include "externs.h"
+#include "p8_api.h"
 
 extern P8PObj g_ground_impact_particles[];
 
-extern void particle_mgr_start(void *, P8PObj *, s32, float, s32, s32, s32);
 
 void shape_projectile_ground_impact_cb(Flight *s2)
 {

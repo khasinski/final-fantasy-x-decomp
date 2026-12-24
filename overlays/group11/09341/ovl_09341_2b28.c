@@ -4,6 +4,7 @@
 #include "p1_overlay.h"
 #include "ego_chr_ovr.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 #define GIF_CHANNEL_BUSY 0x100
@@ -88,7 +89,6 @@ extern int sceGsSetDefLoadImage(void *, s16, s16, s16, s16, s16, s16, s16);
 extern s32 sceGsExecLoadImage(void *, void *);
 
 extern int EgoChrOvr_cleanup(EgoChrOvr **);
-extern void EgoNode_detach(EgoChrOvr **);
 
 static __inline__ float *light_get_color(s32 index, float *dst)
 {

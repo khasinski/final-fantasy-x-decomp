@@ -1,6 +1,6 @@
 #include "gs_packet.h"
+#include "p8_api.h"
 
-extern void effect_get_fog_params(s32 *fogDist, s32 *fogColor);
 
 /* Upload GS TEST/TEX1/ZBUF/CLAMP/ALPHA registers for additive triangle-particle draws. */
 void triangle_particles_gs_setup(void)
