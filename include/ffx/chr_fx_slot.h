@@ -43,12 +43,13 @@ typedef struct FxSlot {
     u8 r;
     u8 g;
     u8 b;
-    u16 counter; /* frames left, 0 is off */
+    s16 counter; /* frames left, 0 is off */
     s16 h6; /* DEBT(NAME): length of a fade or flash, but the present alpha of the other kinds */
     s16 target; /* kind 0: alpha to reach, and the change per frame */
     s16 step;
     u8 pad0C[4];
 } FxSlot;
+extern FxSlot g_SgFxSlots[5];
 extern GsDmaPkt g_SgDrawEnvPacket[];
 void Sg_GsStart(void);
 void Sg_GsEnd(void);

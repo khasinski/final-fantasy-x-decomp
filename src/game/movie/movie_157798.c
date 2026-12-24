@@ -792,7 +792,6 @@ int Native_b008_DebugPrint_Poll(Actor *a, AtelOpState *op) {
     return TkSndIsRead_thunk() ? 0 : 5;
 }
 
-extern s8 _mov_g_MovieMemInUse __asm__("g_MovieMemInUse");
 extern char g_MovieAssertPictureFlgZero[];
 extern u8 g_MovieAssertBuffOrgNull[];
 void MovieMemDecodeTask(MovieWork *work);
@@ -814,7 +813,7 @@ void MovieStartByName(char *a0, char *a1, int arg2)
     if (cd->mode != 0) {
         movie_err(g_MovieAssertCdReadModePc, g_MovieSrcFileName, 0x565);
     }
-    if (_mov_g_MovieMemInUse != 0) {
+    if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x566);
     }
     g_MovieCameraMatrixActive = 0;
@@ -868,7 +867,7 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (cd->mode != 0) {
         movie_err(g_MovieAssertCdModePc, g_MovieSrcFileName, 0x5A1);
     }
-    if (_mov_g_MovieMemInUse != 0) {
+    if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x5A2);
     }
     g_MovieCameraMatrixActive = 0;
@@ -977,7 +976,7 @@ void MovieStartById(int a0, int a1)
     if (g_MovieWorkBase != 0) {
         movie_err(g_MovieAssertBuffOrgNull, g_MovieSrcFileName, 0x5FF);
     }
-    if (_mov_g_MovieMemInUse != 0) {
+    if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x601);
     }
     g_MovieCameraMatrixActive = 0;
@@ -1117,10 +1116,10 @@ void MovieStartFromMemory(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaT
     SaTask *task;
     MovieWork *p;
 
-    if (_mov_g_MovieMemInUse != 0) {
+    if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x6CC);
     }
-    _mov_g_MovieMemInUse = 1;
+    g_MovieMemInUse = 1;
     g_MovieTaskGroup = sa_task_init2(1, group, 0);
     g_MovieMemDataAlloc = (sptr)a1;
     g_MovieMemWorkAlloc = (sptr)a3;
@@ -1181,10 +1180,10 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
 
     flags = AtelPopStackInteger(a0, a2);
     id = AtelPopStackInteger(a0, a2);
-    if (_mov_g_MovieMemInUse != 0) {
+    if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x773);
     }
-    _mov_g_MovieMemInUse = 1;
+    g_MovieMemInUse = 1;
     cd = GetCD();
     MovieGetCdFileInfo(id, &group, &source);
     cd->f10(group);

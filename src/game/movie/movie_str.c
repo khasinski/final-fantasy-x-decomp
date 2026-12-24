@@ -217,7 +217,7 @@ void MovieResetCameraMatrix(void);
 void MovieEndMessageAndCamera(void);
 void mpegstrendsub(MovieStrWork *s, int a);
 
-/* DEBT(ALIAS): the first part of PlayLoop must not share its address load with the rest; the second string must keep its own */
+/* DEBT(ALIAS): the first part of PlayLoop must not share its address load with the rest; the second string must keep its own. Without the alias of the work 57 off, without the one of the string 7 */
 extern MovieStrWork *_movm_D_0030DDF0 __asm__("g_MovieStrWork");
 extern char _movm_g_MovieAssertEndAdrsMagic[] __asm__("g_MovieAssertEndAdrsMagic");
 void MovieViewer_PlayLoop(void)
