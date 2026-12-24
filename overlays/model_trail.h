@@ -1,7 +1,7 @@
 #ifndef FFX_MODEL_TRAIL_H
 #define FFX_MODEL_TRAIL_H
 
-#include "common.h"
+#include "p8_effects.h"
 
 typedef struct {
     float x, y, z, w;
@@ -40,7 +40,7 @@ typedef struct {
     void *updateTask;
     void *drawTask;
     float yaw;
-    s32 state;
+    s32 state;                  /* the lit descent of 09631 counts the frames until the next pass of its light here */
     s32 fadeFrames;
     s32 enabled;
 } ModelTrailSet;
@@ -73,7 +73,9 @@ typedef struct {
     FadeActor actors[8];
     float model[4][4], lightColors[4][4], lightPositions[4][4];
     float angles[4], position[4], origin[4], padA70[4], velocity[4], target[4];
-    u8 padAA0[0x3E0];
+    u8 padAA0[0x1E0];
+    P8Fade fade;                /* 0xC80 */
+    u8 padCC0[0x1C0];
     ModelTrailSet set;
 } CompactFadeScene;
 
