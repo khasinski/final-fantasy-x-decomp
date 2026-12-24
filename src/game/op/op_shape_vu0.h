@@ -36,12 +36,12 @@
         "dsll $2, %2, 4\n\t" \
         "add $2, $2, %0\n\t" \
         "lw $3, 8($2)\n\t" \
-        "sw %1, 8($2)\n\t" \
+        "sw %4, 8($2)\n\t" \
         "addiu $2, $2, 0x10\n\t" \
-        "sw %1, 4($3)\n\t" \
-        "sw $2, 4(%1)\n\t" \
+        "sw %5, 4($3)\n\t" \
+        "sw $2, 4(%6)\n\t" \
         ".set reorder\n\t" \
-        : : "r"(ot_base), "r"(hdr), "r"(ot_idx), "r"(qwc) \
+        : : "r"(ot_base), "r"(hdr), "r"(ot_idx), "r"(qwc), "r"(hdr), "r"(hdr), "r"(hdr) \
         : "$2", "$3", "memory")
 
 /* INLINE_ASM: 2-vertex sprite loop (single matrix, no fog). Evidence: vnop padding for VU0 pipeline hazards; COP2

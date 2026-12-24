@@ -6,6 +6,7 @@
 /* DEBT(NAME): module and names guessed: misc wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_prim.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -60,11 +61,8 @@ enum { OMD_EXTENDED_G3 = 0x20, OMD_EXTENDED_GT3 = 0x22 };
 #define DMA_TAG_END(qwc) (0x70000000ULL | (qwc))
 #define DMA_CHANNEL_BUSY 0x100 /* STR of CHCR */
 
-/* PRIM register: the primitive and the attributes used here */
+/* PRIM register: the primitives of the models */
 enum {
-    GS_PRIM_TRIANGLE = 3, GS_PRIM_TRIANGLE_STRIP = 4, GS_PRIM_TRIANGLE_FAN = 5, GS_PRIM_SPRITE = 6,
-    GS_PRIM_GOURAUD = 0x8, GS_PRIM_TEXTURED = 0x10, GS_PRIM_FOG = 0x20, GS_PRIM_BLEND = 0x40,
-
     MODEL_TRIANGLE = GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD | GS_PRIM_BLEND,
     MODEL_QUAD = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND,
     MODEL_CLIPPED = GS_PRIM_TRIANGLE_FAN | GS_PRIM_GOURAUD | GS_PRIM_BLEND
@@ -2960,7 +2958,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x80 stack frame */
     u8 *cursor; /* end of the packet so far */
     register OpShapePacket *shape __asm__("$17") = shapeArg; /* DEBT(REG): retain the shape in s1 through VU setup. */
-    register ShapeChainHeader *hdr __asm__("$18"); /* DEBT(REG): retain the packet header in s2 across VU calls */
+    ShapeChainHeader *hdr;
     u16 flags;
     u16 shapeFlags;
     s16 *vertices;
