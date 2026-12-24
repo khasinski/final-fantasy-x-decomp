@@ -4,7 +4,7 @@
 int effect_target_get_chr_id(int id);
 void *effect_target_get_handle(int id);
 void effect_target_make_scale_mtx(int id, P8Mtx *m);
-void *effect_chr_get_handle(int slot);
+struct Chr *effect_chr_get_handle(int slot);
 
 P8Mtx *Sg_GetLightDirMatrix(void);
 struct Chr;
