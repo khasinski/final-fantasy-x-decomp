@@ -4,16 +4,16 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 g_9d0[];
-extern u8 g_910[];
-extern void *g_4f0;
+extern u8 g_target_group[];
+extern u8 g_bg_light[];
+extern void *g_effect_id;
 
 extern void EgoTgts_init(void *msg);
-extern void fn_8a78(void *msg);
+extern void EgoBgVal_init(void *msg);
 extern void EgoBgVal_start_fade(void *msg);
 extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
-extern void fn_3cc8(void *a0, void *a1, float farg);
+extern void heat_blaster_burst_start(void *a0, void *a1, float farg);
 
 typedef struct {
     void *a;
@@ -53,7 +53,7 @@ static __inline__ void call_8a78(void *a, void *b)
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_8a78(m);
+    EgoBgVal_init(m);
 }
 
 static __inline__ void call_8ba8(void *a, void *b, float c)
@@ -95,15 +95,15 @@ typedef struct {
 void heat_blaster_scene_task(void **arg)
 {
     Ovl9662Ctx *ctx = (Ovl9662Ctx *)arg[1];
-    Ovl9662Mgr *b10 = (Ovl9662Mgr *)g_9d0;
-    u8 *a50 = g_910;
+    Ovl9662Mgr *b10 = (Ovl9662Mgr *)g_target_group;
+    u8 *a50 = g_bg_light;
     int i;
     int dummy;
     void *m_end;
 
     switch (ctx->state) {
     case 0:
-        call_4728(b10, g_8c8, g_4f0, 0, 1);
+        call_4728(b10, g_8c8, g_effect_id, 0, 1);
         call_8a78(a50, g_8e8);
         *(float *)(a50 + 108) = 0.5f;
         *(float *)(a50 + 104) = 0.5f;
@@ -117,7 +117,7 @@ void heat_blaster_scene_task(void **arg)
     case 10:
         ctx->total = 0;
         for (i = 0; i < b10->count; i++) {
-            int n = MsGetDamageInfo(g_4f4, *(int *)(b10->items[i] + 84), &dummy, &dummy, &dummy);
+            int n = MsGetDamageInfo(g_caster_id, *(int *)(b10->items[i] + 84), &dummy, &dummy, &dummy);
             ctx->counts[i] = n;
             ctx->total += n;
         }
@@ -146,7 +146,7 @@ void heat_blaster_scene_task(void **arg)
                 if (r < ctx->probs[dummy]) break;
                 r -= ctx->probs[dummy];
             }
-            fn_3cc8(ctx->slots[i], b10->items[dummy],
+            heat_blaster_burst_start(ctx->slots[i], b10->items[dummy],
                     (frnd() - 0.99f) * 0.4f + 0.8f);
             ctx->total -= 1;
             if (ctx->total == 0) {

@@ -1,8 +1,8 @@
 /* One function shared by containers 09549, 09549: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
 int SHARED_FN(void)
 {
-    g_PppCurrentHeapMgr = &D_01B004C0;
-    BindParticleResources(&D_01B004C0, D_01B004BC);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
     SHARED_S1.pose.position.x = SHARED_S2[0];
@@ -11,7 +11,7 @@ int SHARED_FN(void)
     pppSetMatrix(&SHARED_S1);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B004C0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppRunPart(&SHARED_S1, PARTICLE_STEP_CALLBACKS);
     return 1;
 }

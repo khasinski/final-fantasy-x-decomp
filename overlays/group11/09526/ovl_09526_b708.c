@@ -8,10 +8,10 @@ extern float eff_sin_t[];
 #define P6_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
 #define P6_COS(a) eff_sin_t[((a) + 0x4000 & 0xFFFF) >> 4]
 
-void func_01B08A70(void *m);
+void EgoIVec_visit_thunk(void *m);
 void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
 
-void func_01B0B708(register void *a0, register unsigned char a1)
+void ego_ivec_visit(register void *a0, register unsigned char a1)
 {
     struct {
         void *p;
@@ -21,7 +21,7 @@ void func_01B0B708(register void *a0, register unsigned char a1)
 
     m.p = a0;
     m.f5 = a1;
-    func_01B08A70(&m);
+    EgoIVec_visit_thunk(&m);
 }
 
 #define SHARED_FN ego_mtx_rot_xyz

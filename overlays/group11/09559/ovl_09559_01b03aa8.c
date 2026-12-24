@@ -1,8 +1,8 @@
 /* Overlay 09559: rank 69 track selector and dispatcher (0x01B03AA8..0x01B03B9C). */
 #include "scene_camera.h"
 
-extern char D_01B0B4D0[];
-extern char D_01B0B678[];
+extern char g_kacam_file_name[];
+extern char g_msg_illegal_move_camera_sts[];
 
 void effect_camera_track_step_lerp(CameraTrack *, float *);
 void effect_camera_track_step_vel(CameraTrack *, float *);
@@ -40,8 +40,8 @@ void effect_camera_track_step_checked(CameraTrack *a0, float *a1) {
             effect_camera_track_step_orbit_eased(a0, a1);
             break;
         default:
-            printf(D_01B0B678, a0->mode);
-            effect_debug_error_screen(14, D_01B0B4D0, 0x59C);
+            printf(g_msg_illegal_move_camera_sts, a0->mode);
+            effect_debug_error_screen(14, g_kacam_file_name, 0x59C);
             break;
     }
 }

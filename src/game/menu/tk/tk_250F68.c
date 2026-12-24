@@ -46,12 +46,12 @@ void TkMenuCtrlHdd(Task *t)
 
 /* Callbacks of the HDD menu; most of them have nothing to do. */
 
-void func_00251068(void) {
+void MenuHdd_DrawNop_Inner(void) {
 }
 
 void MenuHdd_DrawNop(void)
 {
-    func_00251068();
+    MenuHdd_DrawNop_Inner();
 }
 
 void MenuHdd_RegistNop(void) {

@@ -8,10 +8,10 @@ void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, fl
 
 void bahamut_summon_start_emblem_burst(void)
 {
-    u8 *s0 = D_01B0A1E0;
+    u8 *s0 = g_scene_work;
     u8 *s1 = s0 + 0x4C0;
 
-    particle_mgr_start(D_01B0A0B8, s1, 4, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, s1, 4, 0, 0, 0, 0.8f);
     {
         u8 *dst = s0 + 0x590;
         MMI_COPY_VEC_A3(dst, s0 + 0xA60);

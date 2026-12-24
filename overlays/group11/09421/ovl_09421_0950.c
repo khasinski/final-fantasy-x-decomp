@@ -30,19 +30,19 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_04a0[];
-extern u8 g_ovl_dat_04b8[];
-extern const P8MotCmd g_ovl_dat_04d0[];
-extern OvlCount_09421_0950 g_ovl_dat_0528;
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern u8 g_target_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern OvlCount_09421_0950 g_targets;
 extern u8 particle_apply_damage[];
-extern P8Motion g_ovl_5578;
-extern OvlCtx_09421_0950 g_ovl_55a0[];
-extern void *g_ovl_ptr_6020;
+extern P8Motion g_motion_seq;
+extern OvlCtx_09421_0950 g_target_particles[];
+extern void *g_shape_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern OvlCtx_09421_0950 g_ovl_6070;
-extern void *g_ovl_ptr_62d0;
-extern void *g_ovl_ptr_62d4;
+extern OvlCtx_09421_0950 g_caster_particle;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void pollen_main_task(P8Task *);
@@ -68,27 +68,27 @@ int pollen_scene_init(void)
     P8Task *t;
     int i;
 
-    g_ovl_ptr_62d0 = p;
-    g_ovl_ptr_62d4 = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
     res = g_ovl_res;
-    g_ovl_ptr_6020 = p + 0x140000;
+    g_shape_packet_buf = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    particle_mgr_start(mgr, &g_ovl_6070, 0, 23, 0, 0, 0.15f);
-    effect_target_get_pos(-1, g_ovl_6070.pos, 0);
-    g_ovl_6070.fC4 = effect_target_get_yaw(-1);
-    g_ovl_6070.pos[1] -= 8.0f;
-    g_ovl_6070.w104 = (void *)pollen_emit_spores_cb;
+    particle_mgr_start(mgr, &g_caster_particle, 0, 23, 0, 0, 0.15f);
+    effect_target_get_pos(-1, g_caster_particle.pos, 0);
+    g_caster_particle.fC4 = effect_target_get_yaw(-1);
+    g_caster_particle.pos[1] -= 8.0f;
+    g_caster_particle.w104 = (void *)pollen_emit_spores_cb;
     {
         u8 *sub = p + 0x190000;
-        effect_sound_seq_init(sub, res, g_ovl_dat_04a0);
-        g_ovl_6070.w110 = sub;
+        effect_sound_seq_init(sub, res, g_caster_sound_cmds);
+        g_caster_particle.w110 = sub;
     }
 
-    ctx = g_ovl_55a0;
-    for (i = 0; i < g_ovl_dat_0528.count; i++, ctx++) {
+    ctx = g_target_particles;
+    for (i = 0; i < g_targets.count; i++, ctx++) {
         float *pos = ctx->pos;
         int d = rand() % 10 + 163;
         u8 *sub;
@@ -98,7 +98,7 @@ int pollen_scene_init(void)
         ctx->fC4 = effect_target_get_yaw(i);
         ctx->w120 = effect_target_get_chr_id(i);
         sub = p + ((i << 6) + 0x190040);
-        effect_sound_seq_init(sub, g_ovl_res, g_ovl_dat_04b8);
+        effect_sound_seq_init(sub, g_ovl_res, g_target_sound_cmds);
         ctx->w110 = sub;
         MMI_COPY_VEC_A3(ctx->pos2, pos);
         ctx->pos2[1] -= 50.0f;
@@ -112,7 +112,7 @@ int pollen_scene_init(void)
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
-    effect_motion_seq_init(-1, &g_ovl_5578, g_ovl_dat_04d0);
+    effect_motion_seq_init(-1, &g_motion_seq, g_caster_motion_cmds);
     animated_particle_pool_init(p + 0x180000, 512);
     t = effect_task_alloc(pollen_main_task);
     t->group = 2;

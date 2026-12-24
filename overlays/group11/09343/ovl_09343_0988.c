@@ -22,22 +22,22 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_04f0[];
-extern u8 g_ovl_dat_0508[];
-extern u8 g_ovl_dat_0520[];
-extern const P8MotCmd g_ovl_dat_0538[];
-extern OvlCount_09343_0988 g_ovl_dat_0590;
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern u8 g_caster_particle_sound_cmds[];
+extern u8 g_target_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern OvlCount_09343_0988 g_targets;
 extern u8 particle_apply_damage[];
-extern P8Motion g_ovl_5308;
-extern P8PObj g_ovl_5330[];
-extern BlurTrack g_ovl_5cb0[];
-extern OvlLight g_ovl_5cf0[];
-extern P8SoundFollower g_ovl_5d70;
+extern P8Motion g_caster_motion_seq;
+extern P8PObj g_hit_particles[];
+extern BlurTrack g_screen_blurs[];
+extern OvlLight g_screen_fades[];
+extern P8SoundFollower g_caster_sound_follower;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_5f40;
-extern void *g_ovl_ptr_6070;
-extern void *g_ovl_ptr_6074;
+extern P8PObj g_caster_particle;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 
 extern void effect_script_particles_poll(P8Task *);
 extern int effect_target_get_chr_id(int);
@@ -68,25 +68,25 @@ int ochu_dance_scene_init(void)
     BlurTrack *f;
     int i;
 
-    g_ovl_ptr_6070 = p;
-    g_ovl_ptr_6074 = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6070, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    ctx = &g_ovl_5f40;
+    ctx = &g_caster_particle;
     particle_mgr_start(mgr, ctx, 0.75f, 1, 27, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 3);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] -= 8.0f;
-    effect_sound_seq_init(p + 0x140000, g_ovl_res, g_ovl_dat_0508);
+    effect_sound_seq_init(p + 0x140000, g_ovl_res, g_caster_particle_sound_cmds);
     ctx->attachment = p + 0x140000;
 
     MMI_COPY_VEC_A3(pos0, ctx->trans.f);
     pos0[1] = 0.0f;
 
-    ctx = g_ovl_5330;
-    for (i = 0; i < g_ovl_dat_0590.count; i++, ctx++) {
+    ctx = g_hit_particles;
+    for (i = 0; i < g_targets.count; i++, ctx++) {
         effect_target_get_pos(i, pos1, 0);
         pos1[1] = 0.0f;
         vec3_dir_to_pitch_yaw(vec, pos1, pos0);
@@ -94,11 +94,11 @@ int ochu_dance_scene_init(void)
         effect_target_get_pos(i, ctx->trans.f, 1);
         ctx->rot.v.y = vec[1];
         ctx->param.chr = effect_target_get_chr_id(i);
-        effect_sound_seq_init(p + ((i << 6) + 0x140040), g_ovl_res, g_ovl_dat_0520);
+        effect_sound_seq_init(p + ((i << 6) + 0x140040), g_ovl_res, g_target_sound_cmds);
         ctx->attachment = p + ((i << 6) + 0x140040);
     }
 
-    l = g_ovl_5cf0;
+    l = g_screen_fades;
     effect_screen_fade_gray_start(l, 1.0f, 0.5f, 30, 0);
     l->f10 = 0.65f;
     l->f14 = 0.65f;
@@ -109,7 +109,7 @@ int ochu_dance_scene_init(void)
 
     effect_set_map_color_mod(1);
 
-    f = g_ovl_5cb0;
+    f = g_screen_blurs;
     f->end = 80;
     f->start = 0;
     f->delay = 0;
@@ -122,9 +122,9 @@ int ochu_dance_scene_init(void)
     f->delay = 110;
     effect_screen_blur_start(f, 16);
 
-    effect_sound_follower_start(&g_ovl_5d70, g_ovl_res, g_ovl_dat_04f0, 1);
-    g_ovl_5d70.target = -1;
-    effect_motion_seq_init(-1, &g_ovl_5308, g_ovl_dat_0538);
+    effect_sound_follower_start(&g_caster_sound_follower, g_ovl_res, g_caster_sound_cmds, 1);
+    g_caster_sound_follower.target = -1;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

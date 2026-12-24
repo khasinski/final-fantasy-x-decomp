@@ -21,12 +21,12 @@ static inline void wrap_angle(float *dst, float delta)
     *dst = a;
 }
 
-extern u8 D_01B17B30[];
-extern u8 D_01BFC030[];
-extern s32 D_01B00DB0[];
-extern float D_01B00DC8[];
-extern P8Motion D_01B0DC88;
-extern const P8MotCmd D_01B00FB8[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_tex_se_oef2_data[];
+extern s32 g_attack_hit_particle_ids[];
+extern float g_attack_hit_scales[];
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_ball_return_motion_cmds[];
 
 void effect_caster_weapon_get_pos(void *a0);
 void effect_target_get_pos(u32 a0, void *a1, s32 a2);
@@ -55,7 +55,7 @@ void reels_attack_ball_return_task_underwater(P8Task *task);
 void reels_status_throw_selected_targets(void)
 {
     float v0[4];
-    Scene9688 *base = D_01B0DCA8;
+    Scene9688 *base = g_scene;
     DirectGroup *group = &base->subB;
     SceneMotion *sub = group->entries;
     s32 cnt;
@@ -85,14 +85,14 @@ void reels_status_throw_selected_targets(void)
     }
     group->count = cnt;
     group->completed = 0;
-    particle_mgr_free(&D_01B0DBE0, group->source);
+    particle_mgr_free(&g_particle_mgr, group->source);
     effect_caster_weapon_hide();
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
 void reels_status_wait_done(EffectScript *task)
 {
-    DirectGroup *group = &D_01B0DCA8->subB;
+    DirectGroup *group = &g_scene->subB;
 
     if (group->count == group->completed) {
         group->done = 1;
@@ -102,10 +102,10 @@ void reels_status_wait_done(EffectScript *task)
 
 void reels_attack_aura_start(void)
 {
-    Scene9688 *base = D_01B0DCA8;
+    Scene9688 *base = g_scene;
     P8PObj *w = &base->items[15];
 
-    particle_mgr_start(&D_01B0DBE0, w, 15, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, w, 15, 0, 0, 0, 0.5f);
     {
         u8 *hi;
         copy_vec(&w->trans.q, base->origin);
@@ -122,7 +122,7 @@ void reels_attack_hit_start_with_se(SceneMotion *sub, float *ang)
     s32 id;
 
     idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 16425;
-    particle_mgr_start(&D_01B0DBE0, w, D_01B00DB0[idx], 0, 0, particle_apply_damage, D_01B00DC8[idx]);
+    particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], 0, 0, particle_apply_damage, g_attack_hit_scales[idx]);
     copy_vec(&w->trans.q, sub->end);
     *w->rot.f = ang[0];
     *(w->rot.f + 1) = ang[1];
@@ -132,25 +132,25 @@ void reels_attack_hit_start_with_se(SceneMotion *sub, float *ang)
         s32 flag;
         /* DEBT(ORDER): Form the vector pointer separately from the v1 temporary. */
         w->param.chr = p120;
-        base = D_01B0DCA8;
+        base = g_scene;
         /* DEBT(ORDER): Adjust the work base before accessing the next field. */
         flag = base->subC.mode;
         if (flag == 0) {
             id = 13;
-            effect_vibrate_stream_play(D_01B17B30, 1, 0);
+            effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
         } else {
             id = 11;
-            effect_vibrate_stream_play(D_01B17B30, 1, 1);
+            effect_vibrate_stream_play(g_effect_oef2_data, 1, 1);
         }
     }
-    effect_se_3d_play(D_01BFC030, id, &w->trans.q, 256);
+    effect_se_3d_play(g_tex_se_oef2_data, id, &w->trans.q, 256);
 }
 
 void reels_attack_ball_drift_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
-    BurstGroup *group = &D_01B0DCA8->subC;
+    BurstGroup *group = &g_scene->subC;
     float a;
     s32 alpha;
 
@@ -184,7 +184,7 @@ void reels_attack_ball_return_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
-    BurstGroup *group = &D_01B0DCA8->subC;
+    BurstGroup *group = &g_scene->subC;
     float t;
     float omt;
     s32 i;
@@ -192,7 +192,7 @@ void reels_attack_ball_return_task_underwater(P8Task *task)
     if (sub->remaining > 0) {
         sub->remaining--;
         if (sub->remaining == 8) {
-            effect_motion_seq_init(-1, &D_01B0DC88, D_01B00FB8);
+            effect_motion_seq_init(-1, &g_caster_motion_seq, g_ball_return_motion_cmds);
             group->delay = 39;
         }
         if (sub->remaining == 0) {
@@ -227,7 +227,7 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
     float v1[4];
     float v2[4];
     SceneMotion *sub = task->arg.work;
-    Scene9688 *base = D_01B0DCA8;
+    Scene9688 *base = g_scene;
     BurstGroup *group = &base->subC;
     s32 rem;
     float t;
@@ -334,7 +334,7 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
 
 void reels_attack_volley_init_selected(void)
 {
-    Scene9688 *base = D_01B0DCA8;
+    Scene9688 *base = g_scene;
     BurstGroup *group = &base->subC;
 
     if (group->mode == 1) {

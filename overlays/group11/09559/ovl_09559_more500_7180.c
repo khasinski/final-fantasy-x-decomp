@@ -1,6 +1,6 @@
 #include "common.h"
 
-int func_01B07180(void)
+int effect_stub_return_0(void)
 {
     return 0;
 }

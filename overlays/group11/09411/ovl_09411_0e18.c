@@ -8,14 +8,14 @@ typedef struct {
     float posD0[4];
 } EffSlot_09411;
 
-extern EffSlot_09411 g_slot_7b60;
+extern EffSlot_09411 g_splash_part;
 
 
 void klikk_appear_start_splash(void)
 {
-    EffSlot_09411 *s = &g_slot_7b60;
+    EffSlot_09411 *s = &g_splash_part;
 
-    particle_mgr_start(g_mgr_7f50, s, 4, 0, 0, 0, 0.1f);
+    particle_mgr_start(g_particle_mgr, s, 4, 0, 0, 0, 0.1f);
     s->posD0[0] = 0.0f;
     s->posD0[1] = 0.0f;
     s->posD0[2] = 0.0f;

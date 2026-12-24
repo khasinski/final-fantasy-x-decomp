@@ -1,8 +1,8 @@
 #include "scene.h"
 
-extern u16 D_01B049F0;
+extern u16 g_task_free_count;
 
 u16 effect_task_pool_free_count(void)
 {
-    return D_01B049F0;
+    return g_task_free_count;
 }

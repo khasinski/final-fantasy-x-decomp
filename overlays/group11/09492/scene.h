@@ -33,10 +33,10 @@ typedef struct {
     int unk0, count;
 } TargetList;
 
-extern P8Motion D_01B09078;
-extern TargetList D_01B00678;
-extern P8PppMgr D_01B08FD0;
-extern TargetScene *D_01B09098;
+extern P8Motion g_motion_seq;
+extern TargetList g_targets;
+extern P8PppMgr g_particle_mgr;
+extern TargetScene *g_scene;
 
 extern void slice_dice_compute_dash_path(TargetMotion_09492 *);
 

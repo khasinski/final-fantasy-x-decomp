@@ -52,7 +52,7 @@ int MsEffectChrGetLoveLoveMax(void) {
     for (i = 0; i < 7; i++) {
         if (MsGetRamChrFemale(i) != 0 && MsGetSavePlyJoin(i) != 0 &&
             MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 &&
-            (D_003172F0.underwater == 0 || i == 6)) {
+            (btl.underwater == 0 || i == 6)) {
             int val = g_SaveData.loveParams[i];
             if (best_val < val) {
                 best_val = val;
@@ -66,9 +66,9 @@ int MsEffectChrGetLoveLoveMax(void) {
 void *MsGetEffectMemory(int *out)
 {
     if (out != 0) {
-        *out = D_003172F0.effectMemorySize;
+        *out = btl.effectMemorySize;
     }
-    return D_003172F0.effectMemory;
+    return btl.effectMemory;
 }
 
 int MsGetBtlGilAmount(int unused)
@@ -116,7 +116,7 @@ u8 *MsGetBattleList(int mode, int *out) {
         }
         for (i = 0; i < 0x12; i++) {
             BtlChr *c = MsGetChr(i);
-            if ((c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) || D_003172F0.exchangedForSummonId == i) {
+            if ((c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) || btl.exchangedForSummonId == i) {
                 int add = 1;
                 for (j = 0; j < count; j++) {
                     if (res[j] == i) {
@@ -151,15 +151,15 @@ u8 *MsGetBattleList(int mode, int *out) {
     case 10:
         for (i = 0; i < 0x11; i++) {
             BtlChr *c;
-            id = D_003172F0.reserves[i];
+            id = btl.reserves[i];
             c = MsGetChr(id);
-            if (id != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && D_003172F0.exchangedForSummonId != i) {
+            if (id != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && btl.exchangedForSummonId != i) {
                 res[count++] = id;
             }
         }
         for (i = 0; i < 8; i++) {
             BtlChr *c = MsGetChr(i);
-            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && D_003172F0.exchangedForSummonId != i) {
+            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && btl.exchangedForSummonId != i) {
                 int add = 1;
                 for (j = 0; j < count; j++) {
                     if (res[j] == i) {
@@ -518,28 +518,28 @@ int MsDeathYoujinbou(int a) {
 
 void MsStoneInit(void)
 {
-    D_003172F0.effects.bytes.stoneEnabled = 0;
-    D_003172F0.effects.bytes.stoneCount = 0;
-    D_003172F0.effects.bytes.stoneActive = 0;
-    D_003172F0.stoneStartedMask = 0;
-    D_003172F0.effects.bytes.stoneMoves = 0;
+    btl.effects.bytes.stoneEnabled = 0;
+    btl.effects.bytes.stoneCount = 0;
+    btl.effects.bytes.stoneActive = 0;
+    btl.stoneStartedMask = 0;
+    btl.effects.bytes.stoneMoves = 0;
 }
 
 int MsStoneRegist(int id) {
     int r = 1;
     int i;
-    for (i = 0; i < D_003172F0.effects.bytes.stoneCount; i++) {
-        if (D_003172F0.stoneQueue[i] == id) {
+    for (i = 0; i < btl.effects.bytes.stoneCount; i++) {
+        if (btl.stoneQueue[i] == id) {
             r = 0;
             break;
         }
     }
-    if ((D_003172F0.stoneStartedMask >> id) & 1) {
+    if ((btl.stoneStartedMask >> id) & 1) {
         r = 0;
     }
-    if (r != 0 && D_003172F0.effects.bytes.stoneCount < BATTLE_STONE_CAPACITY) {
-        D_003172F0.stoneQueue[D_003172F0.effects.bytes.stoneCount] = id;
-        D_003172F0.effects.bytes.stoneCount++;
+    if (r != 0 && btl.effects.bytes.stoneCount < BATTLE_STONE_CAPACITY) {
+        btl.stoneQueue[btl.effects.bytes.stoneCount] = id;
+        btl.effects.bytes.stoneCount++;
     }
     return r;
 }
@@ -549,17 +549,17 @@ int MsStoneEffectProcess(void) {
     int i;
     int k;
 
-    if (D_003172F0.effects.bytes.stoneCount > 0 && D_003172F0.effects.bytes.stoneEnabled != 0) {
+    if (btl.effects.bytes.stoneCount > 0 && btl.effects.bytes.stoneEnabled != 0) {
         r = 1;
-        while (D_003172F0.effects.bytes.stoneCount > 0 && D_003172F0.effects.bytes.stoneActive < BATTLE_STONE_CONCURRENT) {
-            i = D_003172F0.stoneQueue[0];
-            D_003172F0.stoneStartedMask |= 1 << i;
-            D_003172F0.effects.bytes.stoneCount--;
-            for (k = 0; k < D_003172F0.effects.bytes.stoneCount; k++) {
-                D_003172F0.stoneQueue[k] = D_003172F0.stoneQueue[k + 1];
+        while (btl.effects.bytes.stoneCount > 0 && btl.effects.bytes.stoneActive < BATTLE_STONE_CONCURRENT) {
+            i = btl.stoneQueue[0];
+            btl.stoneStartedMask |= 1 << i;
+            btl.effects.bytes.stoneCount--;
+            for (k = 0; k < btl.effects.bytes.stoneCount; k++) {
+                btl.stoneQueue[k] = btl.stoneQueue[k + 1];
             }
             if (MsDeathEffectStart(i, 7)) {
-                D_003172F0.effects.bytes.stoneActive++;
+                btl.effects.bytes.stoneActive++;
             }
         }
     }
@@ -568,12 +568,12 @@ int MsStoneEffectProcess(void) {
 
 int MsStoneEffectCheck(void)
 {
-    return D_003172F0.effects.bytes.stoneCount + D_003172F0.effects.bytes.stoneActive;
+    return btl.effects.bytes.stoneCount + btl.effects.bytes.stoneActive;
 }
 
 void MsStoneMove(int a, BtlChr *c)
 {
-    D_003172F0.effects.bytes.stoneMoves++;
+    btl.effects.bytes.stoneMoves++;
     MsSetMotion(a, 0x4F, 1, 0, 1, 0, 0);
 }
 
@@ -619,7 +619,7 @@ int Native_7001_btlSetRandPosFlag(Actor *ctx, AtelOpState *unused, ScriptCtx *ar
 {
     int v = AtelPopStackInteger(ctx, arg);
 
-    D_0031880D = v & 1;
+    g_BtlRandPosFlag = v & 1;
     return 0;
 }
 
@@ -758,9 +758,9 @@ int Native_70df_btlCheckBtlScene(Actor *ctx, AtelOpState *unused, ScriptCtx *arg
     int r = 0;
     int v = AtelPopStackInteger(ctx, arg);
 
-    if (D_003172F0.battlePhase != 0) {
-        if (D_003172F0.currentField != 0) {
-            if (D_003172F0.currentField->id == v >> 16) {
+    if (btl.battlePhase != 0) {
+        if (btl.currentField != 0) {
+            if (btl.currentField->id == v >> 16) {
                 r = 1;
             }
         }
@@ -794,9 +794,9 @@ int Native_702f_btlOut(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 
 int Native_7034_btlComplete(Actor *a, AtelOpState *u, ScriptCtx *c) {
     int v = AtelPopStackInteger(a, c);
-    D_003172F0.ending.bytes.result = v;
-    if (D_003172F0.battlePhase == 1) {
-        D_003172F0.battlePhase = 2;
+    btl.ending.bytes.result = v;
+    if (btl.battlePhase == 1) {
+        btl.battlePhase = 2;
     }
     return v;
 }
@@ -809,14 +809,14 @@ u8 Native_7035_btlGetCompInfo(void)
 int Native_703c_btlOff(Actor *a, int *out, ScriptCtx *ctx) {
     int v = 0;
     int x = AtelPopStackInteger(a, ctx);
-    if (D_003172F0.cameraState == 0) {
-        D_003172F0.cameraState = 2;
+    if (btl.cameraState == 0) {
+        btl.cameraState = 2;
         if (MsAtelRequestSystem(x, 2, a, &v) < 0) {
-            D_003172F0.cameraState = 0;
+            btl.cameraState = 0;
         }
     }
     *out = v;
-    return printf(g_MsBtlOffInitFmt, v, D_003172F0.cameraState);
+    return printf(g_MsBtlOffInitFmt, v, btl.cameraState);
 }
 
 int Native_703c_btlOff_Poll(int a, int *b) {
@@ -826,14 +826,14 @@ int Native_703c_btlOff_Poll(int a, int *b) {
 int Native_7097_btlOff2(Actor *a, int *out, ScriptCtx *ctx) {
     int v = 0;
     int x = AtelPopStackInteger(a, ctx);
-    if (D_003172F0.cameraState == 0) {
-        D_003172F0.cameraState = 1;
+    if (btl.cameraState == 0) {
+        btl.cameraState = 1;
         if (MsAtelRequestSystem(x, 2, a, &v) < 0) {
-            D_003172F0.cameraState = 0;
+            btl.cameraState = 0;
         }
     }
     *out = v;
-    return printf(g_MsBtlOff2InitFmt, v, D_003172F0.cameraState);
+    return printf(g_MsBtlOff2InitFmt, v, btl.cameraState);
 }
 
 int Native_7097_btlOff2_Poll(int a, int *b) {
@@ -854,15 +854,15 @@ int Native_703e_btlWait_Poll(void) {
     int ret = 5;
     int i;
 
-    if (D_003172F0.cameraState != 0 && D_003172F0.systemRequestIsVoice == 1) {
-        D_003172F0.systemRequestIsVoice = 0;
+    if (btl.cameraState != 0 && btl.systemRequestIsVoice == 1) {
+        btl.systemRequestIsVoice = 0;
     }
-    if (D_003172F0.turnEndActor >= 0 || D_003172F0.pauseCount != 0 || D_003172F0.effectOverlayBusy != 0 || D_003172F0.commandQueue.count != 0 || D_003172F0.messages.count != 0) {
-        D_003172F0.effects.bytes.actorId = -1;
+    if (btl.turnEndActor >= 0 || btl.pauseCount != 0 || btl.effectOverlayBusy != 0 || btl.commandQueue.count != 0 || btl.messages.count != 0) {
+        btl.effects.bytes.actorId = -1;
         ret = 0;
-        D_003172F0.effects.bytes.effectId = 0xDE;
-        if (D_003172F0.debugTrace != 0) {
-            printf(g_MsWaitIdleCountsFmt, D_003172F0.turnEndActor, D_003172F0.pauseCount, D_003172F0.effectOverlayBusy, D_003172F0.commandQueue.count);
+        btl.effects.bytes.effectId = 0xDE;
+        if (btl.debugTrace != 0) {
+            printf(g_MsWaitIdleCountsFmt, btl.turnEndActor, btl.pauseCount, btl.effectOverlayBusy, btl.commandQueue.count);
         }
     } else {
         for (i = 0; i < 0x1F; i++) {
@@ -870,16 +870,16 @@ int Native_703e_btlWait_Poll(void) {
             int hit = 0;
 
             if (c->participation.bytes.active != 0 && (c->adjustPos != 0 || c->motionPlaying != 0 || c->effectState != 0)) {
-                D_003172F0.effects.bytes.effectId = 0xDF;
-                D_003172F0.effects.bytes.actorId = i;
-                if (D_003172F0.debugTrace != 0) {
+                btl.effects.bytes.effectId = 0xDF;
+                btl.effects.bytes.actorId = i;
+                if (btl.debugTrace != 0) {
                     printf(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->motionPlaying, c->effectState);
                 }
                 hit = 1;
             } else if (c->inUse != 0 && (c->dying != 0 || c->actionState != 0)) {
-                D_003172F0.effects.bytes.effectId = 0xDD;
-                D_003172F0.effects.bytes.actorId = i;
-                if (D_003172F0.debugTrace != 0) {
+                btl.effects.bytes.effectId = 0xDD;
+                btl.effects.bytes.actorId = i;
+                if (btl.debugTrace != 0) {
                     printf(g_MsWaitIdleChrDeathFmt, i, c->dying, c->actionState);
                 }
                 hit = 1;
@@ -944,8 +944,8 @@ s32 Native_7042_btlMes(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     temp_19 = AtelPopStackInteger(arg0, arg2);
     temp_18 = AtelPopStackInteger(arg0, arg2);
     temp_17 = Clamp0To6(AtelPopStackInteger(arg0, arg2));
-    temp_16 = D_003172F0.sceneBanks[1].messages;
-    D_003172F0.lastMessage = temp_18;
+    temp_16 = btl.sceneBanks[1].messages;
+    btl.lastMessage = temp_18;
     if (temp_16 != 0) {
         TODrawAMES(temp_17, (u8 *)temp_16 + temp_16[temp_18 * 2 + MsGetSaveConfigHiragana()].offset, temp_19, temp_20, temp_21);
     }
@@ -965,8 +965,8 @@ s32 Native_711f_BtlMsgDrawAmes(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) 
     temp_19 = AtelPopStackInteger(arg0, arg2);
     temp_18 = AtelPopStackInteger(arg0, arg2);
     temp_17 = Clamp0To6(AtelPopStackInteger(arg0, arg2));
-    temp_16 = D_003172F0.sceneBanks[0].messages;
-    D_003172F0.lastMessage = temp_18;
+    temp_16 = btl.sceneBanks[0].messages;
+    btl.lastMessage = temp_18;
     if (temp_16 != 0) {
         if (MsGetBattleMessageFlag() != 0) {
             TODrawAMES(temp_17, (u8 *)temp_16 + temp_16[temp_18 * 2 + MsGetSaveConfigHiragana()].offset, temp_19, temp_20, temp_21);
@@ -980,7 +980,7 @@ int Native_7072_btlmes2(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = Clamp0To6(AtelPopStackInteger(a, ctx));
-    GameState *g = &D_003172F0;
+    GameState *g = &btl;
     BattleTextOffset *p;
 
     g->lastMessage = x;
@@ -1005,7 +1005,7 @@ int Native_70b7_btlmesa(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = Clamp0To6(AtelPopStackInteger(a, ctx));
-    GameState *g = &D_003172F0;
+    GameState *g = &btl;
     BattleTextOffset *p;
 
     g->lastMessage = x;
@@ -1019,7 +1019,7 @@ int Native_70b7_btlmesa(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 int Native_7121_BtlMsgDrawAlbhed(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = Clamp0To6(AtelPopStackInteger(a, ctx));
-    GameState *g = &D_003172F0;
+    GameState *g = &btl;
     BattleTextOffset *p;
     g->lastMessage = x;
     p = g->sceneBanks[0].messages;
@@ -1128,8 +1128,8 @@ void Native_7099_btlSetCursorType(Actor *ctx, void *unused, ScriptCtx *arg)
 }
 
 int Native_70a0_btlSetUpVectorFlag(Actor *a, AtelOpState *u, ScriptCtx *c) {
-    s8 old = D_003172F0.summonCameraOn;
-    D_003172F0.summonCameraOn = AtelPopStackInteger(a, c) & 1;
+    s8 old = btl.summonCameraOn;
+    btl.summonCameraOn = AtelPopStackInteger(a, c) & 1;
     return old;
 }
 
@@ -1153,12 +1153,12 @@ int Native_70a4_btlMotionDispose(void) {
 extern char g_MsSetMapCenterFmt[];
 
 int Native_70a5_btlSetMapCenter(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
-    D_003172F0.mapCenter[3] = 1.0f;
-    D_003172F0.mapCenter[2] = AtelPopStackFloat(a, ctx);
-    D_003172F0.mapCenter[1] = AtelPopStackFloat(a, ctx);
-    D_003172F0.mapCenter[0] = AtelPopStackFloat(a, ctx);
-    D_003172F0.mapCenterOn = 1;
-    printf(g_MsSetMapCenterFmt, D_003172F0.mapCenter[0], D_003172F0.mapCenter[1], D_003172F0.mapCenter[2]);
+    btl.mapCenter[3] = 1.0f;
+    btl.mapCenter[2] = AtelPopStackFloat(a, ctx);
+    btl.mapCenter[1] = AtelPopStackFloat(a, ctx);
+    btl.mapCenter[0] = AtelPopStackFloat(a, ctx);
+    btl.mapCenterOn = 1;
+    printf(g_MsSetMapCenterFmt, btl.mapCenter[0], btl.mapCenter[1], btl.mapCenter[2]);
     return 0;
 }
 
@@ -1220,7 +1220,7 @@ int Native_70eb_btlGetYoujinboRandom(void) {
 
 int Native_70e3_btlGetEffectMemory(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int size = AtelPopStackInteger(a, ctx);
-    GameState *g = &D_003172F0;
+    GameState *g = &btl;
     if (g->effectMemory == 0) {
         g->effectMemorySize = size;
         Sg_MemSetAlign(0x40);

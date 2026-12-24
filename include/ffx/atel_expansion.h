@@ -53,7 +53,7 @@ void AtelMovieReload(void);
 void AtelSetBattleEnd(int v);
 void AtelSetDispatchBattleEndSignals(int v);
 
-extern s8 D_005661F4;
+extern s8 g_HddMode;
 
 int TkTakeFirstCallFlag(void);
 void AtelBindEff2OffSome(Actor *a, int v);

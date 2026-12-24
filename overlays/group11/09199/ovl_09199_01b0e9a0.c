@@ -15,9 +15,9 @@ void EgoTgts_detach_children(ArgE9A0 *a)
 
     for (i = 0; i < *(s32 *)(obj + 0x1710); i++) {
         m[0] = p;
-        g_fn_1cc8(&m[0]);
+        EgoChr_detach_thunk(&m[0]);
         m[1] = p + 0xA0;
-        g_fn_6e90(&m[1]);
+        EgoStdMat_detach_thunk(&m[1]);
         p += 0x290;
     }
 }

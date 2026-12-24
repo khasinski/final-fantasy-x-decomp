@@ -150,7 +150,7 @@ void MsSetRamChrData(void)
         c->ownsResources = 1;
         c->modelOn = 1;
         c->hideCalc = 1;
-        if (D_003172F0.underwater != 0) {
+        if (btl.underwater != 0) {
             a = (i <= 0x11) ? 3 : 1;
             b = 0;
         } else {
@@ -236,7 +236,7 @@ void MsSetRamChrData(void)
         c->battleHeight = 0;
         c->heightMode = 1;
         c->params.guardedId = 0xFF;
-        if (D_003172F0.underwater != 0) {
+        if (btl.underwater != 0) {
             c->gravityMode = 0;
         } else {
             c->gravityMode = 1;
@@ -319,7 +319,7 @@ void MsSetRamChrData(void)
     j = 0;
     for (i = 0; i < 8; i++) {
         c = MsGetMon(i);
-        c->chrNum = D_003172F0.sceneBanks[1].scene->monsterIds[i];
+        c->chrNum = btl.sceneBanks[1].scene->monsterIds[i];
         MsGetChrID(c);
         if (c->chrNum != 0xFFFF) {
             MsSetMonsterCheck(c->chrNum, MsGetSaveMonsterMeet());
@@ -515,7 +515,7 @@ void MsSetRamChr(int unused, int id)
 
     MsStructClear(params, sizeof(*params));
     if (MsGetRamChrMonster(id) == 0) {
-        BattlePlayerData *ex = MsGetExcelData(id, D_003172F0.playerTable, 0);
+        BattlePlayerData *ex = MsGetExcelData(id, btl.playerTable, 0);
         PartySlot *ps = &g_SavePartySlots[id];
         u8 *name = ((u8 *)g_SavePartySlots) + 0xD80 + id * 0x14;
         int j;
@@ -577,10 +577,10 @@ void MsSetRamChr(int unused, int id)
         MsSetChrImageDamageAttack(c);
         MsSetRamChrAbility(id, c);
         MsBuildGearList(id);
-        if (D_003172F0.underwater != 0 || D_003172F0.battleType == 2) {
+        if (btl.underwater != 0 || btl.battleType == 2) {
             MsSetCommandUse(id, 0x3002, 1);
         }
-        if (D_003172F0.forcePartyHpOne != 0) {
+        if (btl.forcePartyHpOne != 0) {
             params->currentHp = 1;
         }
     } else {
@@ -710,7 +710,7 @@ void MsSetRamChr(int unused, int id)
         for (; cnt < 0x14; cnt++) {
             btl_ply_win[id].commands[cnt] = 0xFF;
         }
-        if (D_003172F0.forceMonsterHpOne != 0) {
+        if (btl.forceMonsterHpOne != 0) {
             params->currentHp = 1;
         }
     }

@@ -1,10 +1,10 @@
 #include "ego_init.h"
 
 #include "ovl_resident.h"
-extern void *D_01B00848;
-extern u8 D_01B009B0[];
-extern u8 D_01B00A10[];
-extern u8 D_01B00C34;
+extern void *g_effect_oef2;
+extern u8 g_ego_unit_scale[];
+extern u8 g_root_mat[];
+extern u8 g_ego_visit_mark;
 
 extern void func_01B0B2D8(void *);
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
@@ -33,14 +33,14 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
     float v1[4];
     u32 *tex;
 
-    tex = op_oef2_a_get(D_01B00848, 2, 5);
+    tex = op_oef2_a_get(g_effect_oef2, 2, 5);
 
-    ego_vec_init(&a0->pos, (EgoNode *)D_01B00C38);
+    ego_vec_init(&a0->pos, (EgoNode *)g_scene_root);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
     a0->pos.v.w = 1.0f;
 
-    ego_std_mat_init(&a0->mat, (EgoNode *)D_01B00C38, (EgoStdMat *)D_01B00A10, &a0->pos, a2, (EgoVec *)D_01B009B0);
-    set_mat_order(&a0->mat, D_01B00C34);
+    ego_std_mat_init(&a0->mat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &a0->pos, a2, (EgoVec *)g_ego_unit_scale);
+    set_mat_order(&a0->mat, g_ego_visit_mark);
 
     v0[0] = -8.0f;
     v0[1] = 0.0f;
@@ -55,9 +55,9 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
     sceVu0CopyMatrix(mat, a0->mat.mA0);
     sceVu0InversMatrix(mat, mat);
 
-    yiRectToOMD(D_01B0F780, 0x40000, 0, 0, mat, v0, v1, 1);
+    yiRectToOMD(g_ground_omd, 0x40000, 0, 0, mat, v0, v1, 1);
     yiRectToOMD_maketex(
-        D_01B0F780,
+        g_ground_omd,
         v0,
         v1,
         0x80,

@@ -1,7 +1,7 @@
 #include "p6_overlay.h"
 #include "p6_attach.h"
 
-extern EgoClass g_vt_77a8; /* EgoTbl */
+extern EgoClass g_ego_tbl_class; /* EgoTbl */
 
 typedef struct {
     EgoNode node;
@@ -20,7 +20,7 @@ typedef struct {
 
 void EgoTbl_init(Arg77A8 *a)
 {
-    EgoAttachNode(&a->obj->node, a->parent, &g_vt_77a8);
+    EgoAttachNode(&a->obj->node, a->parent, &g_ego_tbl_class);
     a->obj->h20 = a->h0C;
     a->obj->p1C = a->p08;
     a->obj->h22 = a->h0E;

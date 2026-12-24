@@ -75,12 +75,12 @@ typedef struct {
     SceneCallback draw;
 } SceneDispatch;
 
-extern SceneTargets D_01B00620;
-extern SceneDispatch D_01B00000;
-extern int D_01B02C40, D_01B02C44;
+extern SceneTargets g_targets;
+extern SceneDispatch g_overlay_header;
+extern int g_effect_id, g_ready_sent;
 
 int effect_run_update_tasks(void);
-int func_01B008D8(int);
+int effect_empty_callback_stub(int);
 void effect_save_screen_color_no_bg(void);
 void effect_restore_screen_color_no_bg(void);
 void effect_list_pool_init(void);

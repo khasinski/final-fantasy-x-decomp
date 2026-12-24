@@ -46,45 +46,45 @@ typedef struct {
     EgoSe sounds[8];
 } ShortHits;
 
-extern struct Oef2Hdr *D_01B00848;
-extern s32 D_01B00850[2];               /* bones of the hands */
-extern ParticlePathTiming D_01B00860;
-extern ParticlePathTiming D_01B008B0;
-extern int D_01B0090C;                  /* battle id of the caster */
-extern EgoVec D_01B00A30;               /* origin */
-extern EgoVec D_01B00A60;               /* scale 1 */
-extern EgoStdMat D_01B00AC0;            /* world */
-extern EgoNode D_01B00D00;
-extern EgoNode D_01B00D20;
-extern EgoNode D_01B00D40;
-extern EgoNode D_01B00D60;
-extern struct Pool D_01B00D80;
-extern struct Pool D_01B01FE0;
-extern ParticleNode D_01B05130;
-extern ParticleNode D_01B05190;
-extern LinkedEffectNode D_01B051F0[2];
-extern ParticleTracker D_01B05290[2];   /* 0: lightning, 1: camera */
-extern TargetGroup D_01B05450;
-extern EgoBoneMat D_01B06BE0;
-extern ModelLight D_01B06D40;
-extern EgoVec D_01B06E00;               /* center of the targets */
-extern BlurNode D_01B06E40;
-extern ColorTransition D_01B06F40;
-extern EgoChr D_01B07000;               /* summoner */
-extern EgoChr D_01B070A0;               /* caster */
-extern SceneTranslation D_01B07140;     /* hammer */
-extern SceneTranslation D_01B07190[3];  /* point at a bone; target and eye of the camera */
-extern EgoVec D_01B07280[10];           /* positions and scales; 4: caster, 9: camera */
-extern EgoIVec D_01B07760[2];           /* rotation of the caster and of the camera */
-extern EgoStdMat D_01B077C0[8];         /* 6: caster, 7: camera */
-extern EgoNdPart D_01B08CC0[6];
-extern EgoSe D_01B09B30[3];
-extern ShortHits D_01B09BD8;
-extern ShortCaster D_01B09DD0;
-extern ShortArcs D_01B09E08;
-extern ShortCamera D_01B09E50;
-extern struct HeapMgr D_01B1B6F0;
-extern EgoPartRes *D_01B1B71C;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_caster_part_bones[2];               /* bones of the hands */
+extern ParticlePathTiming g_main_arc_path_params;
+extern ParticlePathTiming g_extra_arc_path_params;
+extern int g_caster_id;                  /* battle id of the caster */
+extern EgoVec g_root_pos;               /* origin */
+extern EgoVec g_ego_unit_scale;               /* scale 1 */
+extern EgoStdMat g_root_mat;            /* world */
+extern EgoNode g_scene_root;
+extern EgoNode g_precam_scene_root;
+extern EgoNode g_effect_root;
+extern EgoNode g_precam_effect_root;
+extern struct Pool g_main_arc_pool;
+extern struct Pool g_extra_arc_pool;
+extern ParticleNode g_main_arc;
+extern ParticleNode g_extra_arcs;
+extern LinkedEffectNode g_arc_targets[2];
+extern ParticleTracker g_arc_trackers[2];   /* 0: lightning, 1: camera */
+extern TargetGroup g_target_group;
+extern EgoBoneMat g_caster_bone_mat;
+extern ModelLight g_bg_light;
+extern EgoVec g_target_center;               /* center of the targets */
+extern BlurNode g_screen_blur;
+extern ColorTransition g_screen_flash;
+extern EgoChr g_summoner_ego_chr;               /* summoner */
+extern EgoChr g_caster_ego_chr;               /* caster */
+extern SceneTranslation g_arc_origin_pos;     /* hammer */
+extern SceneTranslation g_offset_positions[3];  /* point at a bone; target and eye of the camera */
+extern EgoVec g_scene_vecs[10];           /* positions and scales; 4: caster, 9: camera */
+extern EgoIVec g_scene_rots[2];           /* rotation of the caster and of the camera */
+extern EgoStdMat g_scene_mats[8];         /* 6: caster, 7: camera */
+extern EgoNdPart g_scene_parts[6];
+extern EgoSe g_scene_ses[3];
+extern ShortHits g_hits_task;
+extern ShortCaster g_caster_task;
+extern ShortArcs g_arcs_task;
+extern ShortCamera g_camera_task;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern void thors_hammer_short_caster_start(ShortCaster *, EgoChr *);
 extern void thors_hammer_short_hits_start(ShortHits *, TargetGroup *);

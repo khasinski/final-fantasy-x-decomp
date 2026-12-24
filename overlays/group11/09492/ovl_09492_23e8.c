@@ -14,7 +14,7 @@ extern void effect_se_3d_play(void *, int, void *, int);
 void slice_dice_combo_update(EffectScript *script)
 {
     float pos[4];
-    TargetMotion_09492 *motion = &D_01B09098->motion;
+    TargetMotion_09492 *motion = &g_scene->motion;
 
     switch (motion->phase) {
     case 0:
@@ -39,12 +39,12 @@ void slice_dice_combo_update(EffectScript *script)
                 if (motion->next < motion->count) {
                     motion->phase = 0;
                 } else {
-                    effect_motion_seq_end(&D_01B09078, 0);
+                    effect_motion_seq_end(&g_motion_seq, 0);
                     script->state = done;
                 }
             } else if (motion->remaining == 0x17) {
                 effect_target_get_pos(-1, pos, 0);
-                effect_se_3d_play(D_01B0EA20, 2, pos, 0x100);
+                effect_se_3d_play(g_effect_oef2_data, 2, pos, 0x100);
                 copy_vec4_a3(motion->turnRotation, motion->targetRotation);
                 motion->turnFrames = 10;
             }

@@ -1,9 +1,9 @@
 #include "common.h"
 
 /* Scene-node forwarding methods, compiled with -O0. */
-void func_01B03868(void *);
+void ego_forward_target(void *);
 
-void func_01B03670(void *arg)
+void ego_forward_method(void *arg)
 {
-    func_01B03868(arg);
+    ego_forward_target(arg);
 }

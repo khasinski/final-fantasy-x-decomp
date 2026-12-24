@@ -4,7 +4,7 @@
 #include "p6_overlay.h"
 #include "vu0_overlay.h"
 
-extern void *D_01B00048;
+extern void *g_ego_packet_ptr;
 extern EgoFloat4 g_pppWorldMatrix[4];
 extern EgoFloat4 g_pppWorldViewMatrix[4];
 extern EgoFloat4 g_pppWorldScreenMatrix[4];
@@ -14,7 +14,7 @@ extern void *g_pppPacketPtr;
 extern void EgoNode_visit(EgoIter *it);
 extern void ego_vec3_scale(EgoFloat4 *dst, EgoFloat4 *src, float s);
 extern int ego_ppp_run_part(HeapMgr *mgr, Slot80 *pobj, int flags);
-extern void func_01B09948(EgoNdPart *o);
+extern void ego_part_free(EgoNdPart *o);
 
 void EgoNdPart_visit(register EgoIter *it)
 {
@@ -65,12 +65,12 @@ void EgoNdPart_visit(register EgoIter *it)
     sceVu0CopyVector(o->particle.pose.scale, &scl);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_pppPacketPtr = D_01B00048;
+    g_pppPacketPtr = g_ego_packet_ptr;
     if (ego_ppp_run_part(o->heap, pobj, PARTICLE_STEP_CALLBACKS) != 0) {
-        func_01B09948(o);
+        ego_part_free(o);
         o->flags |= 4;
     }
-    D_01B00048 = g_pppPacketPtr;
+    g_ego_packet_ptr = g_pppPacketPtr;
     if (g_pppUpdatePaused == 0 && o->partCallbacks != 0) {
         pppCallObjectCallbacks(pobj, o->partCallbacks, o->context);
     }

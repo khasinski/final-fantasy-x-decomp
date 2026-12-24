@@ -4,17 +4,17 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern u8 effect_apply_damage_all[];
-extern u8 g_ovl_dat_06a8[];
-extern u8 g_ovl_dat_06d0[];
-extern int g_ovl_tab_06f8[];
-extern int g_ovl_tab_0708[];
-extern P8Fade g_ovl_fade[];
+extern u8 g_sound_cmds[];
+extern u8 g_sound_cmds_alt_caster[];
+extern int g_optpos17_target_models[];
+extern int g_alt_sound_caster_models[];
+extern P8Fade g_screen_fades[];
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
-extern void *g_ovl_ptr_4c10;
-extern void *g_ovl_ptr_4c14;
+extern P8PObj g_particles[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_targets_get_center_pos(float *);
@@ -43,14 +43,14 @@ int demi_scene_init(void)
     float pos[4];
     float y;
 
-    g_ovl_ptr_4c14 = p + 0x40000;
-    g_ovl_ptr_4c10 = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4c10, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_get_center_pos(pos);
     id = effect_target_get_model_id(0);
     found = 0;
-    for (tp = g_ovl_tab_06f8; *tp != -1; tp++) {
+    for (tp = g_optpos17_target_models; *tp != -1; tp++) {
         if (*tp == id) {
             found = 1;
             break;
@@ -63,7 +63,7 @@ int demi_scene_init(void)
         y = pos[1];
     }
     id = effect_target_get_model_id(-1);
-    tp = g_ovl_tab_0708;
+    tp = g_alt_sound_caster_models;
     found = 0;
     for (; *tp != -1; tp++) {
         if (*tp == id) {
@@ -72,11 +72,11 @@ int demi_scene_init(void)
         }
     }
     if (!found) {
-        dat = g_ovl_dat_06a8;
+        dat = g_sound_cmds;
     } else {
-        dat = g_ovl_dat_06d0;
+        dat = g_sound_cmds_alt_caster;
     }
-    ctx = g_ovl_ctx;
+    ctx = g_particles;
     particle_mgr_start(mgr, ctx, 0, 0, 0.27f, 30, effect_apply_damage_all);
     ctx->trans.v.x = pos[0];
     ctx->trans.v.y = y;
@@ -89,7 +89,7 @@ int demi_scene_init(void)
     ctx->trans.v.x = pos[0];
     ctx->trans.v.y = y;
     ctx->trans.v.z = pos[2];
-    fade = g_ovl_fade;
+    fade = g_screen_fades;
     effect_screen_fade_gray_start(&fade[0], 8, 0, 1.0f, 1.5f);
     effect_screen_fade_gray_start(&fade[1], 16, 80, 1.5f, 1.0f);
     effect_set_map_color_mod(1);

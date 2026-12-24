@@ -60,7 +60,7 @@ void Sg_RegUploadVram(void) {
     sceGsSetDefLoadImage(&sp, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecLoadImage(&sp, g_SgRegBytes);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void Sg_LoadVramResource(void)
@@ -76,7 +76,7 @@ void Sg_LoadVramResource(void)
     sceGsSetDefStoreImage(&ctx, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecStoreImage(&ctx, g_SgRegBytes);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     if (g_SgRegBytes[0] != 0x29 || g_SgRegBytes[1] != 0xFF) {
         Sg_RegUploadVram();

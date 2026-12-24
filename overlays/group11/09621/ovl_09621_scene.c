@@ -21,24 +21,24 @@ again:
         if (w->timer > 0) {
             break;
         }
-        ego_rt_pos2_init(&w->center, &D_01B00BB0, &w->tracking.base);
+        ego_rt_pos2_init(&w->center, &g_scene_root, &w->tracking.base);
         w->center.translation[0] = 0.0f;
         w->center.translation[1] = 0.0f;
         w->center.translation[2] = 0.0f;
-        ego_ivec_init(&w->rotation, &D_01B00BB0);
+        ego_ivec_init(&w->rotation, &g_scene_root);
         w->rotation.v.x = w->sourceRotation.v.x;
         w->rotation.v.y = w->sourceRotation.v.y + 0x4000;
         w->rotation.v.z = w->sourceRotation.v.z;
-        ego_std_mat_init(&w->transforms[0], &D_01B00BB0, &D_01B00970, &w->center.node, &w->rotation, &D_01B00910);
+        ego_std_mat_init(&w->transforms[0], &g_scene_root, &g_root_mat, &w->center.node, &w->rotation, &D_01B00910);
         w->transforms[0].order = w->tracking.base.order;
-        ego_vec_init(&w->initialScale, &D_01B00BB0);
+        ego_vec_init(&w->initialScale, &g_scene_root);
         w->initialScale.v.x = 1.0f;
         w->initialScale.v.y = 1.0f;
         w->initialScale.v.z = 1.0f;
         w->initialScale.v.w = 0.1f;
-        ego_std_mat_init(&w->transforms[3], &D_01B00BB0, &D_01B00970, &w->center.node, &D_01B00940, &w->initialScale);
-        ego_part_init(&w->parts[2], &D_01B00BF0, &w->transforms[3], D_01B17EB4, &D_01B17E88, 2);
-        ego_se_init(&w->sound, &D_01B00BB0, &D_01B00970, &w->center.node, D_01B0070C, 1);
+        ego_std_mat_init(&w->transforms[3], &g_scene_root, &g_root_mat, &w->center.node, &D_01B00940, &w->initialScale);
+        ego_part_init(&w->parts[2], &g_effect_root, &w->transforms[3], g_particle_cfg, &g_particle_heap_mgr, 2);
+        ego_se_init(&w->sound, &g_scene_root, &g_root_mat, &w->center.node, g_tex_se_oef2, 1);
         ego_se_start(&w->sound, 0);
         w->timer = 30;
         w->state++;
@@ -51,19 +51,19 @@ again:
         break;
 
     case 20:
-        ego_vec_init(&w->offset, &D_01B00BB0);
+        ego_vec_init(&w->offset, &g_scene_root);
         w->offset.v.x = 0.0f;
         w->offset.v.y = 0.0f;
         w->offset.v.z = 0.0f;
         w->offset.v.w = 1.0f;
-        ego_vec_init(&w->scale, &D_01B00BB0);
+        ego_vec_init(&w->scale, &g_scene_root);
         w->scale.v.x = 1.0f;
         w->scale.v.y = 1.0f;
         w->scale.v.z = 1.0f;
         w->scale.v.w = 0.5f;
-        ego_std_mat_init(&w->transforms[1], &D_01B00BB0, &w->transforms[0], &w->offset, &D_01B00940, &w->scale);
+        ego_std_mat_init(&w->transforms[1], &g_scene_root, &w->transforms[0], &w->offset, &D_01B00940, &w->scale);
         w->transforms[1].order = w->transforms[0].order;
-        ego_part_init(&w->parts[0], &D_01B00BF0, &w->transforms[1], D_01B17EB4, &D_01B17E88, 1);
+        ego_part_init(&w->parts[0], &g_effect_root, &w->transforms[1], g_particle_cfg, &g_particle_heap_mgr, 1);
         ego_chr_set_transparent(&w->model, 1.0f, 10);
         w->modelSize = w->modelScale.v.w;
         w->glowSize = w->scale.v.w;
@@ -117,20 +117,20 @@ again:
 
     case 50:
         ego_mov_mat_set_parent(&w->tracking, w->hand, 0.25f);
-        ego_vec_init(&w->endOffset, &D_01B00BB0);
+        ego_vec_init(&w->endOffset, &g_scene_root);
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = -100.0f;
         v.w = 0.0f;
         sceVu0ApplyMatrix(&v, w->transforms[1].mA0, &v);
         sceVu0AddVector(&w->endOffset.v, &w->center.node.v, &v);
-        ego_vec_init(&w->endScale, &D_01B00BB0);
+        ego_vec_init(&w->endScale, &g_scene_root);
         w->endScale.v.x = 1.0f;
         w->endScale.v.y = 1.0f;
         w->endScale.v.z = 1.0f;
         w->endScale.v.w = 0.1f;
-        ego_std_mat_init(&w->transforms[2], &D_01B00BB0, &D_01B00970, &w->endOffset, &w->rotation, &w->endScale);
-        ego_part_init(&w->parts[1], &D_01B00BF0, &w->transforms[2], D_01B17EB4, &D_01B17E88, 10);
+        ego_std_mat_init(&w->transforms[2], &g_scene_root, &g_root_mat, &w->endOffset, &w->rotation, &w->endScale);
+        ego_part_init(&w->parts[1], &g_effect_root, &w->transforms[2], g_particle_cfg, &g_particle_heap_mgr, 10);
         screen_shake_start(w->shake, 3.0f, 8.0f, 3.0f, 8.0f, 1.0f, 1.0f, 15.0f, 0);
         w->timer = 30;
         w->state++;
@@ -147,7 +147,7 @@ again:
                 ego_part_free(&w->parts[2]);
             }
             ego_part_stop(&w->parts[2]);
-            ego_part_init(&w->parts[2], &D_01B00BF0, &w->transforms[3], D_01B17EB4, &D_01B17E88, 11);
+            ego_part_init(&w->parts[2], &g_effect_root, &w->transforms[3], g_particle_cfg, &g_particle_heap_mgr, 11);
             w->state++;
         }
         /* fallthrough */
@@ -189,8 +189,8 @@ again:
         break;
 
     case 10:
-        ego_mov_mat_set_parent(&w->tracking, &D_01B00970, 1.0f);
-        ego_mov_mat_visit(&w->tracking, D_01B00CE0);
+        ego_mov_mat_set_parent(&w->tracking, &g_root_mat, 1.0f);
+        ego_mov_mat_visit(&w->tracking, g_ego_visit_mark);
         sceVu0CopyVector(&w->endOffset.v, &w->center.node.v);
         w->endScale.v.x = 1.0f;
         w->endScale.v.y = 1.0f;
@@ -207,7 +207,7 @@ again:
         {
             int index = 0;
 
-            ego_part_init(&w->parts[1], &D_01B00BF0, &w->transforms[2], D_01B17EB4, &D_01B17E88, 9);
+            ego_part_init(&w->parts[1], &g_effect_root, &w->transforms[2], g_particle_cfg, &g_particle_heap_mgr, 9);
             sceVu0CopyVector(&w->start, &w->tracking.position);
             {
                 /* Center of all characters that are hit, relative to `base`. */

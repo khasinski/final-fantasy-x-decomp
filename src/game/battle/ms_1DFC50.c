@@ -115,7 +115,7 @@ u32 MsChrSeGet(u32 id, int idx)
         switch (v & 0xF000) {
         case 0x1000:
             {
-                Gs1DFD60 *gs = (Gs1DFD60 *)&D_003172F0;
+                Gs1DFD60 *gs = (Gs1DFD60 *)&btl;
                 v &= 0xFF;
                 v += add;
                 if (gs->b1759 != 0 && v < 10) {
@@ -152,9 +152,9 @@ int MsChrSePlay(int id, int b) {
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
         r = MsChrSeGet(id, b);
-        if (r != 0 && D_003172F0.lastChrSound != r) {
+        if (r != 0 && btl.lastChrSound != r) {
             MsSEP3Dregist(3, id, r, 0, 0);
-            D_003172F0.lastChrSound = r;
+            btl.lastChrSound = r;
             return r;
         }
     }
@@ -212,9 +212,9 @@ int MsRegSEplay(int id, u32 key) {
     if (key != 0) {
         key |= 0x80000000;
         id = (u8)id;
-        if (D_003172F0.lastRegSound != key) {
+        if (btl.lastRegSound != key) {
             MsSEP3Dregist(3, id, key, 0, 0);
-            D_003172F0.lastRegSound = key;
+            btl.lastRegSound = key;
             return key;
         }
     }

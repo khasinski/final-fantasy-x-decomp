@@ -1736,11 +1736,11 @@ int MsCameraResetMove(int id, int which) {
 }
 
 void *MsGetCameraMatrix(void) {
-    return D_003142A0;
+    return ms_camera_matrix;
 }
 
 void MsCopyCameraMatrix(void *a0) {
-    sceVu0CopyMatrix(a0, D_003142A0);
+    sceVu0CopyMatrix(a0, ms_camera_matrix);
 }
 
 void Cam_GetPos(u32 id, int which, float *x, float *y, float *z) {
@@ -1814,7 +1814,7 @@ void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e) {
     g_MsCameraMatrixOverride = temp_4;
     if (temp_4 != 0) {
         sceVu0CopyMatrix(g_ScreenMatrix, b);
-        sceVu0CopyMatrix(D_003142A0, c);
+        sceVu0CopyMatrix(ms_camera_matrix, c);
         MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[0], d);
         MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[1], e);
         g_MsCameraOverrideDepth = f;
@@ -1964,10 +1964,10 @@ int MsScreenProcess(int idx)
         }
         if (ms_effect_camera_flag != 0) {
             MsScreenMatrix(g_ScreenMatrix, p);
-            MsCameraMatrix(D_003142A0, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
+            MsCameraMatrix(ms_camera_matrix, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
         } else if (g_MsCameraMatrixOverride == 0) {
             MsScreenMatrix(g_ScreenMatrix, p);
-            MsCameraMatrix(D_003142A0, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
+            MsCameraMatrix(ms_camera_matrix, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
         }
         if (ms_camera_now->wCB0 != 0) {
             if (ms_screen_now->fD0 != ms_camera_now->wCB4 || ms_screen_now->fD4 != ms_camera_now->wCB8[0] || ms_screen_now->fD8 != ms_camera_now->wCB8[1]) {

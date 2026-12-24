@@ -1,11 +1,11 @@
 #include "common.h"
 #include "vu0.h"
 
-extern u8 *g_ptr_bd58;
+extern u8 *g_scene_work;
 
 void diamond_dust_pillar_rescale_target(void)
 {
-    u8 *s = g_ptr_bd58;
+    u8 *s = g_scene_work;
     u8 *p = s + 912;
 
     *(float *)(p + 108) = 0.26f;

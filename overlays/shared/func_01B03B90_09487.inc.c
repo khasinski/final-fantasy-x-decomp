@@ -1,16 +1,16 @@
 /* One function shared by containers 09487, 09730: the includer defines SHARED_FN and declares the types and externs. */
 int SHARED_FN(Slot80 *p)
 {
-    HeapCfg *cfg = D_01B007B0;
+    HeapCfg *cfg = particle_data;
     PppPdt **arr = cfg->parts;
     float s;
     float y;
 
     g_PppCurrentHeapMgr = h;
     _pppStartPart(p, 0x1000, arr[2], 1);
-    sceVu0CopyVector(&p->pose.position.x, D_01B00A00);
-    y = D_01B0075C;
-    s = D_01B00748 * D_01B00758;
+    sceVu0CopyVector(&p->pose.position.x, g_reaper_anchor_pos);
+    y = g_aura_offset_y;
+    s = g_reaper_scale * g_aura_scale;
     p->pose.position.y += y;
     p->pose.angles[3] = 1;
     p->pose.scale[3] = 1.0f;

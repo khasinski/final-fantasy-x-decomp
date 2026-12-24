@@ -19,9 +19,9 @@ int MsCheckStartEffect(int id, int mask) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
             if ((id != i && c->adjustPos != 0) || c->dying != 0) {
-                D_003172F0.effects.bytes.actorId = id;
+                btl.effects.bytes.actorId = id;
                 n++;
-                D_003172F0.effects.bytes.effectId = 0xFF;
+                btl.effects.bytes.effectId = 0xFF;
             }
         }
     }
@@ -632,7 +632,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos);
         break;
     case 18:
-        MsGetSummonerPos(MsGetChr(D_003172F0.summoner), D_003172F0.summoner, 3, pos);
+        MsGetSummonerPos(MsGetChr(btl.summoner), btl.summoner, 3, pos);
         break;
     case 5:
         c = MsGetChr(g_BtlSummoner);

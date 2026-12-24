@@ -36,10 +36,10 @@ void TOApplyMacroCommandBaseType(int i)
     int j;
 
     for (j = 0; j < 32; j++) {
-        D_0066AB00[i][j]->type = D_0066AB00[i][j]->baseType;
+        g_TOMacroCmds[i][j]->type = g_TOMacroCmds[i][j]->baseType;
     }
     for (j = 0; j < 32; j++) {
-        D_0066AB00[i][j]->baseType = -1;
+        g_TOMacroCmds[i][j]->baseType = -1;
     }
 }
 
@@ -47,11 +47,11 @@ void TOInitMessage(int i)
 {
     int j;
 
-    memset(D_00668740[i], 0, 0x110);
+    memset(g_TOMsgWindows[i], 0, 0x110);
     memset(g_TOMsgSelects[i], 0, sizeof(MessageInput));
-    D_00668740[i]->slot = g_TOMsgSelects[i];
+    g_TOMsgWindows[i]->slot = g_TOMsgSelects[i];
     for (j = 0; j < 32; j++) {
-        D_0066AB00[i][j]->type = D_0066AB00[i][j]->baseType;
+        g_TOMacroCmds[i][j]->type = g_TOMacroCmds[i][j]->baseType;
     }
 }
 
@@ -68,22 +68,22 @@ void TOSetExeMessageArea(s32 a)
 
     if (a == 0) {
         for (i = 0; i < 8; i++) {
-            D_00668740[i] = &g_TOMsgWindowBufA[i];
+            g_TOMsgWindows[i] = &g_TOMsgWindowBufA[i];
             g_TOMsgSelects[i] = &g_TOMsgSelectBufA[i];
         }
         for (i = 0; i < 8; i++) {
             for (j = 0; j < 32; j++) {
-                D_0066AB00[i][j] = &g_TOMacroCmdBufA[i][j];
+                g_TOMacroCmds[i][j] = &g_TOMacroCmdBufA[i][j];
             }
         }
     } else {
         for (i = 0; i < 8; i++) {
-            D_00668740[i] = &g_TOMsgWindowBufB[i];
+            g_TOMsgWindows[i] = &g_TOMsgWindowBufB[i];
             g_TOMsgSelects[i] = &g_TOMsgSelectBufB[i];
         }
         for (i = 0; i < 8; i++) {
             for (j = 0; j < 32; j++) {
-                D_0066AB00[i][j] = &g_TOMacroCmdBufB[i][j];
+                g_TOMacroCmds[i][j] = &g_TOMacroCmdBufB[i][j];
             }
         }
     }
@@ -94,15 +94,15 @@ void TOInitMacroCmd(int r)
     int c;
 
     for (c = 0; c < 32; c++) {
-        D_0066AB00[r][c]->baseType = -1;
-        D_0066AB00[r][c]->type = -1;
-        D_0066AB00[r][c]->value = -1;
+        g_TOMacroCmds[r][c]->baseType = -1;
+        g_TOMacroCmds[r][c]->type = -1;
+        g_TOMacroCmds[r][c]->value = -1;
     }
 }
 
 TOMsgWindow *_TOGetMessageStructAdrs(s32 idx)
 {
-    return D_00668740[idx];
+    return g_TOMsgWindows[idx];
 }
 
 MessageInput *_TOGetSelectStructAdrs(s32 idx)
@@ -112,16 +112,16 @@ MessageInput *_TOGetSelectStructAdrs(s32 idx)
 
 void TOOpenMessage(int i)
 {
-    D_00668740[i]->open = 1;
-    D_00668740[i]->state = 0;
-    D_00668740[i]->fn[0](D_00668740[i]);
-    D_00668740[i]->fn[5] = D_00668740[i]->fn[1];
-    D_00668740[i]->initWindow(D_00668740[i]);
+    g_TOMsgWindows[i]->open = 1;
+    g_TOMsgWindows[i]->state = 0;
+    g_TOMsgWindows[i]->fn[0](g_TOMsgWindows[i]);
+    g_TOMsgWindows[i]->fn[5] = g_TOMsgWindows[i]->fn[1];
+    g_TOMsgWindows[i]->initWindow(g_TOMsgWindows[i]);
 }
 
 int TOControlMessage(int i)
 {
-    TOMsgWindow *c = D_00668740[i];
+    TOMsgWindow *c = g_TOMsgWindows[i];
 
     if (c->open != 1) {
         return 0;
@@ -134,7 +134,7 @@ int TOControlMessage(int i)
 
 void TOCloseMessage(int i)
 {
-    TOMsgWindow *m = D_00668740[i];
+    TOMsgWindow *m = g_TOMsgWindows[i];
 
     if (m->open != 0) {
         m->state = 3;
@@ -145,22 +145,22 @@ void TOCloseMessage(int i)
 void TODrawSelectCursor(int);
 void TODrawMessage(int id)
 {
-    if (D_00668740[id]->open == 0) {
+    if (g_TOMsgWindows[id]->open == 0) {
         return;
     }
-    if (D_00668740[id]->hidden == 1) {
+    if (g_TOMsgWindows[id]->hidden == 1) {
         return;
     }
     {
-        if (D_00668740[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && D_00668740[id]->inputMode == MESSAGE_INPUT_NUMBER) {
+        if (g_TOMsgWindows[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && g_TOMsgWindows[id]->inputMode == MESSAGE_INPUT_NUMBER) {
             TODrawSelectCursor(id);
         }
         if (TOGetMessageWindowMode() == 1) {
-            _TODrawMovieMessageWaitNamesp(D_00668740[id]);
+            _TODrawMovieMessageWaitNamesp(g_TOMsgWindows[id]);
         } else {
-            D_00668740[id]->draw(D_00668740[id]);
+            g_TOMsgWindows[id]->draw(g_TOMsgWindows[id]);
         }
-        if (D_00668740[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && D_00668740[id]->inputMode == MESSAGE_INPUT_CHOICE) {
+        if (g_TOMsgWindows[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && g_TOMsgWindows[id]->inputMode == MESSAGE_INPUT_CHOICE) {
             TODrawSelectCursor(id);
         }
     }
@@ -174,7 +174,7 @@ void TODrawSelectCursor(int i)
     TextItem *p = &g_TOTextItem;
 
     memset(p, 0, 0x14);
-    if (D_00668740[i]->state == 2) {
+    if (g_TOMsgWindows[i]->state == 2) {
         if (g_TOMsgSelects[i]->state == 0) {
             g_TOMsgSelects[i]->state = 1;
         }
@@ -184,11 +184,11 @@ void TODrawSelectCursor(int i)
         p->col.c[1] = 0x70;
         p->col.c[2] = 0x10;
         p->col.c[3] = 0x80;
-        p->box.x0 = D_00668740[i]->box.x0 + g_TOMsgSelects[i]->entries[g_TOMsgSelects[i]->cursor].x;
-        p->box.y0 = D_00668740[i]->box.y0 + g_TOMsgSelects[i]->entries[g_TOMsgSelects[i]->cursor].y - 2;
+        p->box.x0 = g_TOMsgWindows[i]->box.x0 + g_TOMsgSelects[i]->entries[g_TOMsgSelects[i]->cursor].x;
+        p->box.y0 = g_TOMsgWindows[i]->box.y0 + g_TOMsgSelects[i]->entries[g_TOMsgSelects[i]->cursor].y - 2;
         p->box.x1 = p->box.x0 + g_TOMsgSelects[i]->entries[g_TOMsgSelects[i]->cursor].width;
         p->box.y1 = p->box.y0 + 2;
-        if (D_00668740[i]->inputMode == MESSAGE_INPUT_NUMBER) {
+        if (g_TOMsgWindows[i]->inputMode == MESSAGE_INPUT_NUMBER) {
             if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                 TODrawBoxXYWHC2(p->box.x0, p->box.y0 - 0x12, 0xC, 0x16, 0x80008080, 0x80008080);
             } else {
@@ -204,48 +204,48 @@ void TOInitMessageCallBack(TOMsgWindow *m);
 
 int TOSetMessageType(int i, int v)
 {
-    D_00668740[i]->type = v & 0xF;
+    g_TOMsgWindows[i]->type = v & 0xF;
     if (v & 0x4000) {
-        D_00668740[i]->albhed = 0x4000;
+        g_TOMsgWindows[i]->albhed = 0x4000;
     } else {
-        D_00668740[i]->albhed = 0;
+        g_TOMsgWindows[i]->albhed = 0;
     }
     if (v & 0x2000) {
         if (v & 0x8000) {
-            D_00668740[i]->fontMode = 3;
+            g_TOMsgWindows[i]->fontMode = 3;
         } else {
-            D_00668740[i]->fontMode = 1;
+            g_TOMsgWindows[i]->fontMode = 1;
         }
     } else {
-        D_00668740[i]->fontMode = 0;
+        g_TOMsgWindows[i]->fontMode = 0;
     }
     if (v & 0x1000) {
-        D_00668740[i]->alwaysDraw = 1;
+        g_TOMsgWindows[i]->alwaysDraw = 1;
     } else {
-        D_00668740[i]->alwaysDraw = 0;
+        g_TOMsgWindows[i]->alwaysDraw = 0;
     }
     if (v & 0x400) {
-        D_00668740[i]->autoPage = 1;
+        g_TOMsgWindows[i]->autoPage = 1;
     } else {
-        D_00668740[i]->autoPage = 0;
+        g_TOMsgWindows[i]->autoPage = 0;
     }
     if (!((MsGetSaveMenu()->options.flags >> 8) & 1)) {
-        D_00668740[i]->alwaysDraw = 1;
+        g_TOMsgWindows[i]->alwaysDraw = 1;
     }
-    if (D_00668740[i]->type == 3) {
+    if (g_TOMsgWindows[i]->type == 3) {
         if (v & 0x8000) {
-            D_00668740[i]->fontMode = 3;
+            g_TOMsgWindows[i]->fontMode = 3;
         } else {
-            D_00668740[i]->fontMode = 1;
+            g_TOMsgWindows[i]->fontMode = 1;
         }
     }
-    TOInitMessageCallBack(D_00668740[i]);
+    TOInitMessageCallBack(g_TOMsgWindows[i]);
     return 0;
 }
 
 void TOSetMessageFunc(s32 i, s32 k)
 {
-    TOMsgWindow *m = D_00668740[i];
+    TOMsgWindow *m = g_TOMsgWindows[i];
 
     if (m->open != 0) {
         if (m->fn[k] != 0) {
@@ -310,7 +310,7 @@ u8 *TOGetPageEndAddress(u8 *s)
 
 void TOSetNewPageMessage(int i)
 {
-    TOMsgWindow *m = D_00668740[i];
+    TOMsgWindow *m = g_TOMsgWindows[i];
 
     if (*m->text != 0) {
         m->initWindow(m);
@@ -558,9 +558,9 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
     var_17 = b;
     temp_2 = TOGetFFXLangSwapFlag();
     if ((temp_2 == 1) && (MsGetSaveConfigEnglish() == temp_2)) {
-        var_17 = ((D_00323954 ^ 1) == 0) ? a : var_17;
+        var_17 = ((g_TkMenuTutoActive ^ 1) == 0) ? a : var_17;
     }
-    temp_20 = &D_00668740[w];
+    temp_20 = &g_TOMsgWindows[w];
     temp_3 = *temp_20;
     temp_3->primaryText = a;
     temp_3->alternateText = var_17;
@@ -572,17 +572,17 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
         temp_2_3->messageStart = temp_2_3->alternateText;
         temp_2_3->pageStart = temp_2_3->alternatePage;
     } else {
-        temp_3_2 = D_00668740[w];
+        temp_3_2 = g_TOMsgWindows[w];
         temp_3_2->messageStart = temp_3_2->primaryText;
         temp_3_2->pageStart = temp_3_2->primaryPage;
     }
-    D_00668740[w]->macroColumn = 0;
+    g_TOMsgWindows[w]->macroColumn = 0;
     if (MsGetSaveConfigCreditName() == 1) {
-        D_00668740[w]->creditName = 1;
+        g_TOMsgWindows[w]->creditName = 1;
     } else {
-        D_00668740[w]->creditName = 0;
+        g_TOMsgWindows[w]->creditName = 0;
     }
-    temp_4 = D_00668740[w];
+    temp_4 = g_TOMsgWindows[w];
     return temp_4->initText(temp_4);
 }
 
@@ -623,12 +623,12 @@ int TOSwapRenewMessage(TOMsgWindow *m)
         m->prefixWords = TOGetWordCountLimit(m->id, p, 3);
         m->totalWords = m->prefixWords;
         if (m->prefixWords > 0) {
-            m->totalWords += TOGetWordCountLimit(m->id, D_00323910, 0);
+            m->totalWords += TOGetWordCountLimit(m->id, g_TONameSeparatorMacro, 0);
         }
         if (m->creditName == 1) {
             p = _TOGetMessageWH(m->id, p, &w, &h, m->fontMode, m->albhed | 3);
             if (w > 0) {
-                w += TOGetChangeMacroWidth(m->id, D_00323910, m->fontMode);
+                w += TOGetChangeMacroWidth(m->id, g_TONameSeparatorMacro, m->fontMode);
             }
             m->prefixWidth = w;
             _TOGetMessageWH(m->id, p, &m->textW, &m->textH, m->fontMode, m->albhed | 1);
@@ -641,7 +641,7 @@ int TOSwapRenewMessage(TOMsgWindow *m)
         TOSetRectDirect(&m->box.x0, (s16)(m->x + (m->w - m->textW) / 2), (s16)(m->y + (m->h - m->textH) / 2), m->textW, m->textH);
         m->pageWords = TOGetWordCount(m->id, m->pageStart);
         if (m->creditName == 1 && m->prefixWords > 0) {
-            m->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
+            m->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, g_TONameSeparatorMacro));
         }
         if (m->prefixWords > 0) {
             if (m->creditName == 1) {
@@ -665,13 +665,13 @@ int TOSwapRenewMessage(TOMsgWindow *m)
 
 void TOSetMessageText(int i, u8 *text)
 {
-    D_00668740[i]->pageStart = text;
-    D_00668740[i]->text = TOGetPageEndAddress(text);
+    g_TOMsgWindows[i]->pageStart = text;
+    g_TOMsgWindows[i]->text = TOGetPageEndAddress(text);
 }
 
 void TOSetMessageArea(int i, int x, int y, int w, int h)
 {
-    TOMsgWindow *m = D_00668740[i];
+    TOMsgWindow *m = g_TOMsgWindows[i];
 
     m->w = w;
     m->h = h;
@@ -716,79 +716,79 @@ void TOGetPadStatus(void)
     u16 *p_cur;
     u16 *p_trg;
     u16 *p_rep;
-    u16 old12 = D_003238D0.hold;
-    u16 old22 = D_003238D0.stickHold;
+    u16 old12 = toPad.hold;
+    u16 old22 = toPad.stickHold;
 
-    D_003238D0.hold = 0;
-    D_003238D0.trigger = 0;
-    D_003238D0.repeat = 0;
-    D_003238D0.stickHold = 0;
-    D_003238D0.stickTrigger = 0;
-    D_003238D0.stickRepeat = 0;
-    if (D_003238D0.scanRequest == 0 && D_003238D0.b1 == 0) {
+    toPad.hold = 0;
+    toPad.trigger = 0;
+    toPad.repeat = 0;
+    toPad.stickHold = 0;
+    toPad.stickTrigger = 0;
+    toPad.stickRepeat = 0;
+    if (toPad.scanRequest == 0 && toPad.b1 == 0) {
         return;
     }
-    D_003238D0.hold = TkGetControlerHist(0, 0, 0);
-    D_003238D0.trigger = D_003238D0.hold & (old12 ^ D_003238D0.hold);
-    D_003238D0.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
-    D_003238D0.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
-    D_003238D0.stickHold = D_003238D0.hold & 0xFFF;
-    if (D_003238D0.leftY < 0x18) {
-        D_003238D0.stickHold |= 0x1000;
+    toPad.hold = TkGetControlerHist(0, 0, 0);
+    toPad.trigger = toPad.hold & (old12 ^ toPad.hold);
+    toPad.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
+    toPad.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
+    toPad.stickHold = toPad.hold & 0xFFF;
+    if (toPad.leftY < 0x18) {
+        toPad.stickHold |= 0x1000;
     }
-    if (D_003238D0.leftY > 0xE8) {
-        D_003238D0.stickHold |= 0x4000;
+    if (toPad.leftY > 0xE8) {
+        toPad.stickHold |= 0x4000;
     }
-    if (D_003238D0.leftX < 0x18) {
-        D_003238D0.stickHold |= 0x8000;
+    if (toPad.leftX < 0x18) {
+        toPad.stickHold |= 0x8000;
     }
-    if (D_003238D0.leftX > 0xE8) {
-        D_003238D0.stickHold |= 0x2000;
+    if (toPad.leftX > 0xE8) {
+        toPad.stickHold |= 0x2000;
     }
-    D_003238D0.stickTrigger = D_003238D0.stickHold & (old22 ^ D_003238D0.stickHold);
-    if ((D_003238D0.hold & 0xF000) == 0) {
-        p_cur = &D_003238D0.stickHold;
-        p_trg = &D_003238D0.stickTrigger;
-        p_rep = &D_003238D0.stickRepeat;
+    toPad.stickTrigger = toPad.stickHold & (old22 ^ toPad.stickHold);
+    if ((toPad.hold & 0xF000) == 0) {
+        p_cur = &toPad.stickHold;
+        p_trg = &toPad.stickTrigger;
+        p_rep = &toPad.stickRepeat;
     } else {
-        p_cur = &D_003238D0.hold;
-        p_trg = &D_003238D0.trigger;
-        p_rep = &D_003238D0.repeat;
+        p_cur = &toPad.hold;
+        p_trg = &toPad.trigger;
+        p_rep = &toPad.repeat;
     }
     for (i = 0; i < 16; i++) {
         mask = 1 << i;
         if (mask == 0x800 || mask == 0x100) {
             continue;
         }
-        if ((*p_trg & mask) && D_003238D0.repeatTimer[i] == 0) {
+        if ((*p_trg & mask) && toPad.repeatTimer[i] == 0) {
             *p_rep |= mask;
         }
         if (!(*p_trg & mask)) {
-            D_003238D0.repeatTimer[i]++;
+            toPad.repeatTimer[i]++;
         }
         if (!(*p_cur & mask)) {
-            D_003238D0.repeatTimer[i] = 0;
+            toPad.repeatTimer[i] = 0;
         }
-        if (D_003238D0.repeatTimer[i] == 7) {
+        if (toPad.repeatTimer[i] == 7) {
             *p_rep |= mask;
-            D_003238D0.repeatTimer[i] = 4;
+            toPad.repeatTimer[i] = 4;
         }
     }
-    if ((D_003238D0.hold & 0xF000) == 0) {
-        D_003238D0.hold = D_003238D0.stickHold;
-        D_003238D0.trigger = D_003238D0.stickTrigger;
-        D_003238D0.repeat = D_003238D0.stickRepeat;
+    if ((toPad.hold & 0xF000) == 0) {
+        toPad.hold = toPad.stickHold;
+        toPad.trigger = toPad.stickTrigger;
+        toPad.repeat = toPad.stickRepeat;
     } else {
-        D_003238D0.stickHold = D_003238D0.hold;
-        D_003238D0.stickTrigger = D_003238D0.trigger;
-        D_003238D0.stickRepeat = D_003238D0.repeat;
+        toPad.stickHold = toPad.hold;
+        toPad.stickTrigger = toPad.trigger;
+        toPad.stickRepeat = toPad.repeat;
     }
-    D_003238D0.scanRequest = 0;
+    toPad.scanRequest = 0;
 }
 
 void TOGetControlPadStatus(int i)
 {
-    TOMsgWindow *m = D_00668740[i];
+    TOMsgWindow *m = g_TOMsgWindows[i];
 
     if (m->state == 2) {
         m->handlePad(i);
@@ -797,12 +797,12 @@ void TOGetControlPadStatus(int i)
 
 int TOGetMessageStatus(int i)
 {
-    return D_00668740[i]->status;
+    return g_TOMsgWindows[i]->status;
 }
 
 void TOSetMessageStatus(s32 i, s16 v)
 {
-    D_00668740[i]->status = v;
+    g_TOMsgWindows[i]->status = v;
 }
 
 int TOGetTableKind(int i)
@@ -906,7 +906,7 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
     do {
         switch (TOGetGroup(*s)) {
         case 4:
-            if (id >= 0 && D_00668740[id]->albhed == 0x4000) {
+            if (id >= 0 && g_TOMsgWindows[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(s, buf);
                 TOGetFontWidthInterMode(buf, a4, &charW);
             } else {
@@ -952,8 +952,8 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
             break;
         case 2:
             if (*s == 7) {
-                if (id >= 0 && s[1] == 0x38 && D_00668740[id]->prefixWords == 0) {
-                    ((s16 *)D_00668740[id])[7] = 1;
+                if (id >= 0 && s[1] == 0x38 && g_TOMsgWindows[id]->prefixWords == 0) {
+                    ((s16 *)g_TOMsgWindows[id])[7] = 1;
                 }
                 if ((s8)(s[1] - 0x40) >= 0) {
                     curW = (s[1] - 0x40) * 4;
@@ -978,11 +978,11 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
                     if (s[1] >= 0x50 && s[1] < 0x60) {
                         TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, a4, 0);
-                        D_00668740[id]->hasInput = 1;
+                        g_TOMsgWindows[id]->hasInput = 1;
                         curW += subW;
                     }
                     if (!(flagHi & 0x100) && s[1] != 0xFF) {
-                        D_00668740[id]->hasInput = 1;
+                        g_TOMsgWindows[id]->hasInput = 1;
                     }
                 }
             }
@@ -1025,7 +1025,7 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
     do {
         switch (TOGetGroup(*s)) {
         case 4:
-            if (D_00668740[id]->albhed == 0x4000) {
+            if (g_TOMsgWindows[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(s, buf);
                 TOGetFontWidthInterMode(buf, a2, &charW);
             } else {
@@ -1039,9 +1039,9 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
                 curEnt = 0;
             }
             curW = 0;
-            if (((s16 *)D_00668740[id])[7] == 1) {
+            if (((s16 *)g_TOMsgWindows[id])[7] == 1) {
                 _TOGetMessageWH(id, s + 1, &subW, &subH, a2, 3);
-                curW = (((s16 *)D_00668740[id])[0x22] - ((s16 *)D_00668740[id])[0x20] - subW) / 2;
+                curW = (((s16 *)g_TOMsgWindows[id])[0x22] - ((s16 *)g_TOMsgWindows[id])[0x20] - subW) / 2;
             }
             switch (*s) {
             case 0:
@@ -1069,10 +1069,10 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
             if (*s == 7) {
                 _TOGetMessageWH(id, s + 2, &subW, &subH, a2, 3);
                 if (s[1] == 0x38) {
-                    curW = (((s16 *)D_00668740[id])[0x22] - ((s16 *)D_00668740[id])[0x20] - subW) / 2;
+                    curW = (((s16 *)g_TOMsgWindows[id])[0x22] - ((s16 *)g_TOMsgWindows[id])[0x20] - subW) / 2;
                 } else {
                     if (s[1] == 0x31) {
-                        curW = (((s16 *)D_00668740[id])[0x22] - ((s16 *)D_00668740[id])[0x20] - subW) / 2;
+                        curW = (((s16 *)g_TOMsgWindows[id])[0x22] - ((s16 *)g_TOMsgWindows[id])[0x20] - subW) / 2;
                     }
                     if ((s8)(s[1] - 0x40) >= 0) {
                         curW = (s[1] - 0x40) * 4;
@@ -1124,38 +1124,38 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
 
 void TOSetMacroCommandBaseType(int r, int c, int v)
 {
-    D_0066AB00[r][c]->baseType = v;
+    g_TOMacroCmds[r][c]->baseType = v;
 }
 
 void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v)
 {
-    D_0066AB00[r][c]->value = v;
+    g_TOMacroCmds[r][c]->value = v;
 }
 
 void TOBtlSetMacroCommandType(int r, int c, int v)
 {
-    D_0066AB00[r][c]->baseType = v;
-    D_0066AB00[r][c]->type = v;
+    g_TOMacroCmds[r][c]->baseType = v;
+    g_TOMacroCmds[r][c]->type = v;
 }
 
 void TOBtlSetMacroCommandValue(int r, int c, MenuMacroValue v)
 {
-    D_0066AB00[r][c]->value = v;
+    g_TOMacroCmds[r][c]->value = v;
 }
 
 void TOMenuSetMacroCommandType(int r, int c, int v)
 {
-    D_0066AB00[r][c]->type = v;
+    g_TOMacroCmds[r][c]->type = v;
 }
 
 void TOMenuSetMacroCommandValue(int r, int c, MenuMacroValue v)
 {
-    D_0066AB00[r][c]->value = v;
+    g_TOMacroCmds[r][c]->value = v;
 }
 
 sptr TOGetMacroCommandValue(int r, int c)
 {
-    return D_0066AB00[r][c]->value;
+    return g_TOMacroCmds[r][c]->value;
 }
 
 int MacroDic_Load(void)
@@ -1202,39 +1202,39 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     switch (s[0]) {
     case 0x12:
         if (s[1] < 0x50) {
-            if (D_0066AB00[id][idx]->type == -1) {
+            if (g_TOMacroCmds[id][idx]->type == -1) {
                 return g_TOMacroFallbackText;
             }
-            if (D_0066AB00[id][idx]->type == 0) {
-                ret = (u8 *)D_0066AB00[id][idx]->value;
+            if (g_TOMacroCmds[id][idx]->type == 0) {
+                ret = (u8 *)g_TOMacroCmds[id][idx]->value;
             }
-            if (D_0066AB00[id][idx]->type == 1) {
-                ret = (u8 *)TOFuncMacroCmdValue(D_0066AB00[id][idx]);
+            if (g_TOMacroCmds[id][idx]->type == 1) {
+                ret = (u8 *)TOFuncMacroCmdValue(g_TOMacroCmds[id][idx]);
             }
-            if (D_0066AB00[id][idx]->type == 2) {
-                ret = (u8 *)TOFuncMacroCmdValue(D_0066AB00[id][idx]);
+            if (g_TOMacroCmds[id][idx]->type == 2) {
+                ret = (u8 *)TOFuncMacroCmdValue(g_TOMacroCmds[id][idx]);
             }
-            if (D_0066AB00[id][idx]->type == 0x33) {
-                ret = TOStdGetItemName(D_0066AB00[id][idx]->value);
+            if (g_TOMacroCmds[id][idx]->type == 0x33) {
+                ret = TOStdGetItemName(g_TOMacroCmds[id][idx]->value);
                 break;
             }
-            if (D_0066AB00[id][idx]->type == 0x34) {
-                ret = TOStdGetWeaponName(D_0066AB00[id][idx]->value);
+            if (g_TOMacroCmds[id][idx]->type == 0x34) {
+                ret = TOStdGetWeaponName(g_TOMacroCmds[id][idx]->value);
                 break;
             }
-            if (D_0066AB00[id][idx]->type == 0x35) {
-                ret = TOGetComName(D_0066AB00[id][idx]->value);
+            if (g_TOMacroCmds[id][idx]->type == 0x35) {
+                ret = TOGetComName(g_TOMacroCmds[id][idx]->value);
                 break;
             }
-            if (D_0066AB00[id][idx]->type == 0x36) {
-                ret = TOGetAbilityName(D_0066AB00[id][idx]->value);
+            if (g_TOMacroCmds[id][idx]->type == 0x36) {
+                ret = TOGetAbilityName(g_TOMacroCmds[id][idx]->value);
                 break;
             }
-            if (D_0066AB00[id][idx]->type == 0x37) {
+            if (g_TOMacroCmds[id][idx]->type == 0x37) {
                 BattleRewards *b;
                 s16 total;
 
-                MsFieldItemGetMes(D_0066AB00[id][idx]->value);
+                MsFieldItemGetMes(g_TOMacroCmds[id][idx]->value);
                 b = &btlgetdata_mes;
                 total = 0;
                 if (b->gil > 0) {
@@ -1264,21 +1264,21 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                     break;
                 }
             }
-            if ((u8)D_0066AB00[id][idx]->type >= 0x13 && (u8)D_0066AB00[id][idx]->type <= 0x23) {
-                D_0066AB00[id][idx]->type += D_0066AB00[id][idx]->value / 0xD0;
-                D_0066AB00[id][idx]->value %= 0xD0;
-                tmp[0] = D_0066AB00[id][idx]->type;
-                tmp[1] = D_0066AB00[id][idx]->value + 0x30;
+            if ((u8)g_TOMacroCmds[id][idx]->type >= 0x13 && (u8)g_TOMacroCmds[id][idx]->type <= 0x23) {
+                g_TOMacroCmds[id][idx]->type += g_TOMacroCmds[id][idx]->value / 0xD0;
+                g_TOMacroCmds[id][idx]->value %= 0xD0;
+                tmp[0] = g_TOMacroCmds[id][idx]->type;
+                tmp[1] = g_TOMacroCmds[id][idx]->value + 0x30;
                 tmp[2] = 0;
                 ret = TOGetChangeMacroAddress(id, tmp);
             }
-            if ((u8)D_0066AB00[id][idx]->type >= 0x2B && (u8)D_0066AB00[id][idx]->type <= 0x32) {
-                TOIntToMes(D_0066AB00[id][idx]->value, g_TOMacroTextBuf, D_0066AB00[id][idx]->type - 0x2A, 0);
+            if ((u8)g_TOMacroCmds[id][idx]->type >= 0x2B && (u8)g_TOMacroCmds[id][idx]->type <= 0x32) {
+                TOIntToMes(g_TOMacroCmds[id][idx]->value, g_TOMacroTextBuf, g_TOMacroCmds[id][idx]->type - 0x2A, 0);
                 ret = g_TOMacroTextBuf;
             }
         } else {
             tbl = g_TOChangeMacroTablePtr;
-            off = *(u16 *)(tbl + (s[1] - 0x50) * 4 + D_00668740[id]->macroColumn * 2);
+            off = *(u16 *)(tbl + (s[1] - 0x50) * 4 + g_TOMsgWindows[id]->macroColumn * 2);
             ret = tbl + off;
         }
         break;
@@ -1306,7 +1306,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     case 0x21:
     case 0x22:
         tbl = DISC_PTR(u8, (g_TOMacroDic[MsGetSaveConfigEnglish()]->sections - 19)[s[0]]);
-        off = *(u16 *)(tbl + idx * 4 + D_00668740[id]->macroColumn * 2);
+        off = *(u16 *)(tbl + idx * 4 + g_TOMsgWindows[id]->macroColumn * 2);
         ret = tbl + off;
         break;
     case 0x23:
@@ -1488,7 +1488,7 @@ char *TOFuncMacroCmdValue(MenuMacroArg *arg)
 
 int TOGetMessageInputCursor(int i)
 {
-    if (D_00668740[i]->hasInput == 1) {
+    if (g_TOMsgWindows[i]->hasInput == 1) {
         MessageInput *z = g_TOMsgSelects[i];
 
         if (z->state > 0) {

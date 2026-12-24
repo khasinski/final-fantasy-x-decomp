@@ -8,7 +8,7 @@ void effect_targets_init_battle(int a0_in)
     int i;
     int sum;
     u8 *p;
-    SceneTargets *ctx = &D_01B00620;
+    SceneTargets *ctx = &g_targets;
 
     ctx->mode = 0;
     i = zero;

@@ -226,9 +226,9 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
         if ((u32)b >= 2) {
             return 0;
         }
-        res = MsAtelFindTarget(D_003172F0.sceneBanks[b].requests, c, &sp0);
+        res = MsAtelFindTarget(btl.sceneBanks[b].requests, c, &sp0);
         for (i = 0; i < b; i++) {
-            off += D_003172F0.sceneBanks[i].actorCount;
+            off += btl.sceneBanks[i].actorCount;
         }
         break;
     case 3:
@@ -287,7 +287,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
             case 2:
                 bin = g_MsAtelRequestCandidates[i].source;
                 kind = 0;
-                found = MsAtelFindTarget(D_003172F0.sceneBanks[bin].requests, g_MsAtelRequestCandidates[i].tag, &req_val);
+                found = MsAtelFindTarget(btl.sceneBanks[bin].requests, g_MsAtelRequestCandidates[i].tag, &req_val);
                 break;
             case 3:
                 {
@@ -577,7 +577,7 @@ void MsAtelBlur(void) {
 }
 
 int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h) {
-    if (D_003172F0.cameraRequestsOff != 0 || (g == 0 && (D_003172F0.cameraState == 2 || D_003172F0.effectCameraOn != 0))) {
+    if (btl.cameraRequestsOff != 0 || (g == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0))) {
         return -1;
     }
     if (e != 0) {
@@ -612,7 +612,7 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
     int type;
     int base;
 
-    if (D_003172F0.cameraRequestsOff != 0 || (h == 0 && (D_003172F0.cameraState == 2 || D_003172F0.effectCameraOn != 0))) {
+    if (btl.cameraRequestsOff != 0 || (h == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0))) {
         return -1;
     }
     if (f != 0) {
@@ -675,8 +675,8 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
 }
 
 s32 MsGetVoiceEventFlag(void) {
-    if (D_003172F0.sceneBanks[1].scene->flags != 0) {
-        if (D_003172F0.underwater == 0) {
+    if (btl.sceneBanks[1].scene->flags != 0) {
+        if (btl.underwater == 0) {
             return 1;
         }
     }

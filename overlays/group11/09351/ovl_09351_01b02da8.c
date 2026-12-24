@@ -3,9 +3,9 @@
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
-extern u8 D_01B0D6B8[];
-extern ParticleModel D_01B0DE20[];
-extern ParticleScene9351 *D_01B0E828;
+extern u8 g_particle_mgr[];
+extern ParticleModel g_ground_burst_models[];
+extern ParticleScene9351 *g_scene_work;
 
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
@@ -14,7 +14,7 @@ extern int particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float
 
 void hellfire_ground_burst_start(void)
 {
-    ParticleScene9351 *scene = D_01B0E828;
+    ParticleScene9351 *scene = g_scene_work;
     ColorTrack *color = &scene->colors[0];
     ParticleShake *shake = &scene->shakes[0];
     float *ground = scene->ground;
@@ -50,14 +50,14 @@ void hellfire_ground_burst_start(void)
     shake->curve[1][2] = 0;
     shake->flags |= 3;
 
-    model = &D_01B0DE20[0];
-    particle_mgr_start(D_01B0D6B8, model, 6, 0, 0, 0, 0.2f);
+    model = &g_ground_burst_models[0];
+    particle_mgr_start(g_particle_mgr, model, 6, 0, 0, 0, 0.2f);
     COPY_VEC(model->position, ground);
     model->heading = scene->heading;
     model->position[1] -= 10.0f;
 
-    model = &D_01B0DE20[6];
-    particle_mgr_start(D_01B0D6B8, model, 12, 1, 0, 0, 0.11f);
+    model = &g_ground_burst_models[6];
+    particle_mgr_start(g_particle_mgr, model, 12, 1, 0, 0, 0.11f);
     COPY_VEC(model->position, ground);
     model->heading = scene->heading;
     model->position[1] -= 1.0f;

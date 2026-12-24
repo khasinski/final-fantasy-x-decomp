@@ -7,20 +7,20 @@ extern void ego_death_burst_wait_task(EgoTaskCall *);
 
 void ego_death_burst_start(DeathBurst *burst, void *position) {
     ego_task_init(&burst->task, ego_death_burst_wait_task, burst);
-    ego_task_push_back(&D_01B009E0, &burst->task);
+    ego_task_push_back(&g_task_tag, &burst->task);
 
-    ego_vec_init(&burst->position, &D_01B009F8);
+    ego_vec_init(&burst->position, &g_scene_root);
     sceVu0CopyVector(&burst->position.v, position);
     burst->position.v.w = 1.0f;
 
-    ego_vec_init(&burst->scale, &D_01B009F8);
+    ego_vec_init(&burst->scale, &g_scene_root);
     burst->scale.v.x = 1.0f;
     burst->scale.v.y = 1.0f;
     burst->scale.v.z = 1.0f;
     burst->scale.v.w = 0.2f;
 
-    ego_std_mat_init(&burst->transform, &D_01B009F8, &D_01B007D0, &burst->position, &D_01B007A0, &burst->scale);
-    ego_part_init(&burst->particle, &D_01B00A18, &burst->transform, D_01B12D24, &D_01B12CF8, 1);
+    ego_std_mat_init(&burst->transform, &g_scene_root, &g_root_mat, &burst->position, &g_root_rot, &burst->scale);
+    ego_part_init(&burst->particle, &g_effect_root, &burst->transform, g_particle_cfg, &g_particle_heap_mgr, 1);
 
     burst->state = 0;
 }

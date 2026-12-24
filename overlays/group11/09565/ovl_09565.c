@@ -3,9 +3,9 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B00518[];
-extern u8 D_01B00520[0x38];
-extern u8 D_01B00A90[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern u8 g_effect_oef2_packet[];
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void bingo_seq_start_caster_motion(W3Task *t);
@@ -34,14 +34,14 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 
 void bingo_seq_start_caster_motion(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, bingo_caster_motion_186_wait);
+    rcefMainCreateTask(&g_RcefMainCtx, bingo_caster_motion_186_wait);
     rcefTaskSetSeq(t, bingo_seq_spawn_bone35_par);
     rcefTaskWait(t, 70);
 }
 
 void bingo_seq_spawn_bone35_par(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, bingo_caster_bone35_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, bingo_caster_bone35_par_task);
     rcefTaskSetSeq(t, bingo_seq_play_se0_delay);
     rcefTaskWait(t, 5);
 }
@@ -55,7 +55,7 @@ void bingo_seq_play_se0_delay(W3Task *t)
 
 void bingo_seq_spawn_opt0_par_wait(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, bingo_caster_opt0_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, bingo_caster_opt0_par_task);
     rcefTaskSetSeq(t, rcef_seq_reset_caster_motion);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
@@ -75,7 +75,7 @@ void bingo_caster_bone35_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 35);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 35);
     rcefObjSetMode(o, 0x10);
     o->pos[0] = 0.0f;
     o->pos[1] = -2.0f;
@@ -83,7 +83,7 @@ void bingo_caster_bone35_par_task(W3Task *t)
     o->pos[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.13f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -92,7 +92,7 @@ void bingo_caster_opt0_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.caster, 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 0);
     rcefObjSetMode(o, 0x10);
     o->rot[0] = 0.0f;
     o->rot[1] = 180.0f;
@@ -100,14 +100,14 @@ void bingo_caster_opt0_par_task(W3Task *t)
     o->rot[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.13f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void bingo_caster_motion_186_wait(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefSetMotion(caster, 186);
     rcefTaskSetSeq(t, bingo_caster_motion_187_finish);
@@ -117,57 +117,57 @@ void bingo_caster_motion_186_wait(W3Task *t)
 
 void bingo_caster_motion_187_finish(W3Task *t)
 {
-    rcefSetMotion(D_00313CB0.caster, 187);
+    rcefSetMotion(g_RcefMainCtx.caster, 187);
     t->flags |= 4;
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00A90, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00518, (struct HeapMgr *)D_01B00520);
-    rcefMainCreateTask(&D_00313CB0, rcef_seq_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_seq_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
-int func_01B00A68(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B00A70(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B00A78(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B00A80(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

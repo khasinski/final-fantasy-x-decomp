@@ -6,47 +6,47 @@
 #include "ovl_resident.h"
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
-extern void func_01B05798(void *);
-extern void func_01B06130(void *);
+extern void EgoCtrl_init(void *);
+extern void EgoChrPos_init(void *);
 extern void EgoChrAng_init(void *);
-extern void func_01B067D8(void *);
-extern void func_01B08CB0(void *);
-extern void func_01B05C60(void *);
-extern void func_01B07790(void *);
+extern void EgoChrScl_init(void *);
+extern void EgoStdMat_init(void *);
+extern void EgoVec_init(void *);
+extern void EgoIVec_init(void *);
 extern float ego_vec_angle_xz(void *);
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 extern s32 MsGetDamageResult(s32, u8, void *, void *, void *);
 extern void ego_effect_start_task_clear_frame(void);
 
-extern void *D_01B0004C;
-extern T6_PrOps D_01B00050;
-extern struct Oef2Hdr *D_01B004D8;
-extern s32 D_01B004E8;
-extern s32 D_01B004EC;
-extern u8 D_01B004F8;
-extern u8 D_01B006A0[];
-extern u8 D_01B008B0[];
-extern u8 D_01B008C8[];
-extern u8 D_01B008E8[];
-extern u8 D_01B00910[];
-extern u8 D_01B00950[];
-extern u8 D_01B00990[];
-extern u8 D_01B009E0[];
-extern u8 D_01B00B30[];
-extern u8 D_01B00B70[];
-extern u8 D_01B00BB0[];
-extern u8 D_01B00C00[];
-extern u8 D_01B00D50[];
-extern u8 D_01B00D80[];
-extern u8 D_01B00DB0[];
-extern u8 D_01B00DE0[];
-extern float D_01B00E10;
-extern s32 D_01B00E14;
-extern HeapMgr D_01B0D1C8;
-extern HeapCfg *D_01B0D1F4;
-extern u8 D_01D58200[];
-extern u8 D_01B58200[];
+extern void *g_packet_buf_start;
+extern T6_PrOps g_particle_prop_ops;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_effect_id;
+extern s32 g_caster_id;
+extern u8 g_target_ids;
+extern u8 g_root_mat[];
+extern u8 g_task_tag[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern u8 g_caster_pos[];
+extern u8 g_caster_ang[];
+extern u8 g_caster_scale[];
+extern u8 g_caster_mat[];
+extern u8 g_target_pos[];
+extern u8 g_target_ang[];
+extern u8 g_target_scale[];
+extern u8 g_target_mat[];
+extern u8 g_seed_scale[];
+extern u8 g_seed_rot[];
+extern u8 g_hit_effect_scale[];
+extern u8 g_hit_effect_rot[];
+extern float g_caster_yaw;
+extern s32 g_attack_missed;
+extern HeapMgr g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
+extern u8 g_packet_buf[];
+extern u8 g_work_mem[];
 
 s32 seed_burst_init(void) {
     union {
@@ -63,118 +63,118 @@ s32 seed_burst_init(void) {
     s32 tmp;
 
     ego_targets_init_battle();
-    D_01B0004C = D_01D58200;
-    p0 = D_01B008B0;
+    g_packet_buf_start = g_packet_buf;
+    p0 = g_task_tag;
     EgoTaskTag_init(&p0);
 
-    arg.p.a = D_01B008C8;
+    arg.p.a = g_scene_root;
     arg.p.b = 0;
-    func_01B05798(&arg.p);
-    D_01B008C8[0x1B] = 1;
+    EgoCtrl_init(&arg.p);
+    g_scene_root[0x1B] = 1;
 
-    arg.p.a = D_01B008E8;
+    arg.p.a = g_effect_root;
     arg.p.b = 0;
-    func_01B05798(&arg.p);
+    EgoCtrl_init(&arg.p);
 
-    arg.p.a = D_01B00910;
-    arg.p.b = D_01B008C8;
-    func_01B06130(&arg.p);
+    arg.p.a = g_caster_pos;
+    arg.p.b = g_scene_root;
+    EgoChrPos_init(&arg.p);
 
-    arg.p.a = D_01B00950;
-    arg.p.b = D_01B008C8;
+    arg.p.a = g_caster_ang;
+    arg.p.b = g_scene_root;
     EgoChrAng_init(&arg.p);
 
-    arg.p.a = D_01B00990;
-    arg.p.b = D_01B008C8;
-    func_01B067D8(&arg.p);
+    arg.p.a = g_caster_scale;
+    arg.p.b = g_scene_root;
+    EgoChrScl_init(&arg.p);
 
     {
         Args6 *q = &arg.vecs.u.q;
-        u8 id = (u8)D_01B004EC;
-        arg.vecs.u.q.a = D_01B009E0;
-        q->f = D_01B00990;
-        D_01B00910[0x30] = id;
-        D_01B00950[0x34] = id;
-        q->d = D_01B00910;
-        q->e = D_01B00950;
-        D_01B00990[0x40] = id;
-        q->b = D_01B008C8;
-        q->c = D_01B006A0;
-        func_01B08CB0(q);
+        u8 id = (u8)g_caster_id;
+        arg.vecs.u.q.a = g_caster_mat;
+        q->f = g_caster_scale;
+        g_caster_pos[0x30] = id;
+        g_caster_ang[0x34] = id;
+        q->d = g_caster_pos;
+        q->e = g_caster_ang;
+        g_caster_scale[0x40] = id;
+        q->b = g_scene_root;
+        q->c = g_root_mat;
+        EgoStdMat_init(q);
     }
 
-    arg.p.a = D_01B00B30;
-    arg.p.b = D_01B008C8;
-    func_01B06130(&arg.p);
+    arg.p.a = g_target_pos;
+    arg.p.b = g_scene_root;
+    EgoChrPos_init(&arg.p);
 
-    arg.p.a = D_01B00B70;
-    arg.p.b = D_01B008C8;
+    arg.p.a = g_target_ang;
+    arg.p.b = g_scene_root;
     EgoChrAng_init(&arg.p);
 
-    arg.p.a = D_01B00BB0;
-    arg.p.b = D_01B008C8;
-    func_01B067D8(&arg.p);
+    arg.p.a = g_target_scale;
+    arg.p.b = g_scene_root;
+    EgoChrScl_init(&arg.p);
 
     {
-        u8 id = D_01B004F8;
-        arg.p.c = D_01B006A0;
-        arg.p.f = D_01B00BB0;
-        arg.p.a = D_01B00C00;
-        D_01B00B30[0x30] = id;
-        D_01B00B70[0x34] = id;
-        arg.p.d = D_01B00B30;
-        arg.p.e = D_01B00B70;
-        D_01B00BB0[0x40] = id;
-        arg.p.b = D_01B008C8;
-        func_01B08CB0(&arg.p);
+        u8 id = g_target_ids;
+        arg.p.c = g_root_mat;
+        arg.p.f = g_target_scale;
+        arg.p.a = g_target_mat;
+        g_target_pos[0x30] = id;
+        g_target_ang[0x34] = id;
+        arg.p.d = g_target_pos;
+        arg.p.e = g_target_ang;
+        g_target_scale[0x40] = id;
+        arg.p.b = g_scene_root;
+        EgoStdMat_init(&arg.p);
     }
 
-    arg.p.a = D_01B00D50;
-    arg.p.b = D_01B008C8;
-    func_01B05C60(&arg.p);
-    *(float *)(D_01B00D50 + 0x20) = 1.0f;
-    *(float *)(D_01B00D50 + 0x24) = 1.0f;
-    *(float *)(D_01B00D50 + 0x28) = 1.0f;
-    *(float *)(D_01B00D50 + 0x2C) = 0.1f;
+    arg.p.a = g_seed_scale;
+    arg.p.b = g_scene_root;
+    EgoVec_init(&arg.p);
+    *(float *)(g_seed_scale + 0x20) = 1.0f;
+    *(float *)(g_seed_scale + 0x24) = 1.0f;
+    *(float *)(g_seed_scale + 0x28) = 1.0f;
+    *(float *)(g_seed_scale + 0x2C) = 0.1f;
 
-    arg.p.a = D_01B00DB0;
-    arg.p.b = D_01B008C8;
-    func_01B05C60(&arg.p);
-    *(float *)(D_01B00DB0 + 0x20) = 1.0f;
-    *(float *)(D_01B00DB0 + 0x24) = 1.0f;
-    *(float *)(D_01B00DB0 + 0x28) = 1.0f;
-    *(float *)(D_01B00DB0 + 0x2C) = 0.6f;
+    arg.p.a = g_hit_effect_scale;
+    arg.p.b = g_scene_root;
+    EgoVec_init(&arg.p);
+    *(float *)(g_hit_effect_scale + 0x20) = 1.0f;
+    *(float *)(g_hit_effect_scale + 0x24) = 1.0f;
+    *(float *)(g_hit_effect_scale + 0x28) = 1.0f;
+    *(float *)(g_hit_effect_scale + 0x2C) = 0.6f;
 
-    arg.p.a = D_01B00D80;
-    arg.p.b = D_01B008C8;
-    func_01B07790(&arg.p);
-    *(s32 *)(D_01B00D80 + 0x20) = 0;
-    *(s32 *)(D_01B00D80 + 0x24) = 0;
-    *(s32 *)(D_01B00D80 + 0x28) = 0;
+    arg.p.a = g_seed_rot;
+    arg.p.b = g_scene_root;
+    EgoIVec_init(&arg.p);
+    *(s32 *)(g_seed_rot + 0x20) = 0;
+    *(s32 *)(g_seed_rot + 0x24) = 0;
+    *(s32 *)(g_seed_rot + 0x28) = 0;
 
     {
-        u8 id = D_01B004F8;
-        MsGetChrPos(D_01B004EC, arg.vecs.v0);
+        u8 id = g_target_ids;
+        MsGetChrPos(g_caster_id, arg.vecs.v0);
         MsGetChrPos(id, arg.vecs.u.v1);
         sceVu0SubVector(arg.vecs.v0, arg.vecs.u.v1, arg.vecs.v0);
-        D_01B00E10 = ego_vec_angle_xz(arg.vecs.v0);
-        MsSetChrRot(D_01B004EC, D_01B00E10);
+        g_caster_yaw = ego_vec_angle_xz(arg.vecs.v0);
+        MsSetChrRot(g_caster_id, g_caster_yaw);
     }
 
-    arg.p.a = D_01B00DE0;
-    arg.p.b = D_01B008C8;
-    func_01B07790(&arg.p);
-    *(s32 *)(D_01B00DE0 + 0x28) = 0;
-    *(s32 *)(D_01B00DE0 + 0x20) = 0;
-    *(s32 *)(D_01B00DE0 + 0x24) = (s32)((4.712389f - D_01B00E10) * 32768.0f / 3.1415927f);
+    arg.p.a = g_hit_effect_rot;
+    arg.p.b = g_scene_root;
+    EgoIVec_init(&arg.p);
+    *(s32 *)(g_hit_effect_rot + 0x28) = 0;
+    *(s32 *)(g_hit_effect_rot + 0x20) = 0;
+    *(s32 *)(g_hit_effect_rot + 0x24) = (s32)((4.712389f - g_caster_yaw) * 32768.0f / 3.1415927f);
 
-    op_oef2_set2(D_01B004D8);
-    D_01B0D1F4 = P8ParticleConfig(D_01B004D8, 0);
-    _pppInitData(D_01B0D1F4, &D_01B00050);
-    pppInitEnv(&D_01B0D1C8, D_01B0D1F4, D_01B58200, 0x200000);
-    op_oef2_tex_clut_cue_multi(D_01B004D8, 0, 1000, 2);
-    op_oef2_sound_cue_multi(D_01B004D8, 0, 1000, 2);
-    D_01B00E14 = (MsGetDamageResult(D_01B004E8, D_01B004F8, &tmp, &tmp, &tmp) == 1);
+    op_oef2_set2(g_effect_oef2);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x200000);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    g_attack_missed = (MsGetDamageResult(g_effect_id, g_target_ids, &tmp, &tmp, &tmp) == 1);
     ego_effect_start_task_clear_frame();
     return 0;
 }

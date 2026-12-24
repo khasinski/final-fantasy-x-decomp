@@ -16,12 +16,12 @@ typedef struct {
     u32 w0c;
 } OvlArgs_09339_33c8;
 
-extern EgoClass g_vtbl_0fb8; /* EgoOptpos */
+extern EgoClass g_ego_optpos_class; /* EgoOptpos */
 extern void EgoNode_attach(OvlArgs_09339_33c8 *);
 
 void EgoOptpos_init(OvlArgs_09339_33c8 *a0)
 {
-    a0->obj->klass = &g_vtbl_0fb8;
+    a0->obj->klass = &g_ego_optpos_class;
     EgoNode_attach(a0);
     a0->obj->f2c = 1.0f;
     a0->obj->w30 = a0->w08;

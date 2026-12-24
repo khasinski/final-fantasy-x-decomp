@@ -24,8 +24,8 @@ typedef struct {
     int w6C;
 } Ovl65C0_09311_1dd0;
 
-extern Ovl65C0_09311_1dd0 D_01B065C0;
-extern int D_01B06720;
+extern Ovl65C0_09311_1dd0 g_caster_shrink;
+extern int g_orb_draw_hook_id;
 
 extern void effect_target_bindeff_off(int);
 extern void effect_target_set_visible(int, void *);
@@ -45,7 +45,7 @@ static __inline__ void wrap_angle(float *p, float d)
 void orb_death_spin_scale_task(void)
 {
     sceVu0FMATRIX m;
-    Ovl65C0_09311_1dd0 *s1 = &D_01B065C0;
+    Ovl65C0_09311_1dd0 *s1 = &g_caster_shrink;
 
     if (s1->w6C > 0) {
         s1->w6C -= 1;
@@ -65,13 +65,13 @@ void orb_death_spin_scale_task(void)
         s1->f64 = 0.0f;
         s1->f68 = 0.0f;
     }
-    D_01B06710 -= 0.085f / 90.0f;
+    g_orb_scale -= 0.085f / 90.0f;
     if (s1->f64 == 0.0f) {
         effect_target_set_org_mtx(-1, 0);
         effect_target_set_visible(-1, 0);
-        D_01B06710 = 0.0f;
-        op_func_after_ot3d_free(D_01B06720);
-        D_01B06720 = -1;
+        g_orb_scale = 0.0f;
+        op_func_after_ot3d_free(g_orb_draw_hook_id);
+        g_orb_draw_hook_id = -1;
     }
     s1->pos.y += 0.4f;
     effect_target_make_scale_mtx(-1, m);

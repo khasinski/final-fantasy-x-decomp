@@ -1,7 +1,7 @@
 #include "effect_script.h"
 #include "model_particle_scene.h"
 
-extern u8 D_01BABFD0[];
+extern u8 g_se_oef2_data[];
 /* Both scenes use the same arena layout. units.json relocates the symbols per scene. */
 typedef struct {
     u8 heap[0x40000];
@@ -12,32 +12,32 @@ typedef struct {
     ParticleScene9607 scene;
 } ParticleSceneArena;
 
-extern ParticleSceneArena D_01BC7140;
+extern ParticleSceneArena g_work_mem;
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B100E0;
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00810[];
-extern EffectScriptWord D_01B009B0[];
-extern P8PppMgr D_01B0A860[];
-extern u32 D_01B0A8A0;
-extern void *D_01B0A8A4;
-extern EffectScript D_01B0A8A8;
-extern EffectScript D_01B0A908;
-extern ParticleScene9607 *D_01B0A988;
-extern struct YiMesh1854D8 *D_01B0A98C;
-extern u8 *D_01B0A990;
+extern struct Oef2Hdr g_effect_oef2_data;
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScriptWord g_camera_script_code[];
+extern P8PppMgr g_particle_mgr[];
+extern u32 g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern ParticleScene9607 *g_scene_work;
+extern struct YiMesh1854D8 *g_ground_slab_mesh;
+extern u8 *g_shape_packet_buf;
 
 void op_oef2_set2(void *a0);
 void *op_oef2_a_get(struct Oef2Hdr *a0, int a1, int a2);
 void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
-void func_01B012B8(void);
-void func_01B01A90(void);
+void dark_hellfire_init_arena_layout(void);
+void hellfire_camera_init(void);
 void effect_set_map_color_mod(int a0);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *task);
 void animated_particle_pool_init(void *a0, int a1);
-void func_01B011A0(P8Task *task);
+void dark_hellfire_script_task(P8Task *task);
 void model_particle_scene_particles_task(P8Task *task);
 
 int model_particle_scene_init(void)
@@ -46,22 +46,22 @@ int model_particle_scene_init(void)
     P8PppMgr *manager;
     P8Task *task;
 
-    op_oef2_set2(D_01BABFD0);
-    arena = &D_01BC7140;
-    D_01B0A8A0 = 0;
-    D_01B0A8A4 = arena->work;
-    D_01B0A990 = arena->scriptBuffer;
-    D_01B0A98C = (struct YiMesh1854D8 *)arena->meshBuffer;
-    D_01B0A988 = &arena->scene;
-    manager = D_01B0A860;
-    manager->cfg = op_oef2_a_get(&D_01B100E0, 8, 0);
-    particle_mgr_init(manager, D_01B00040, arena->heap, sizeof(arena->heap));
-    func_01B012B8();
-    func_01B01A90();
+    op_oef2_set2(g_se_oef2_data);
+    arena = &g_work_mem;
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = arena->work;
+    g_shape_packet_buf = arena->scriptBuffer;
+    g_ground_slab_mesh = (struct YiMesh1854D8 *)arena->meshBuffer;
+    g_scene_work = &arena->scene;
+    manager = g_particle_mgr;
+    manager->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    particle_mgr_init(manager, g_particle_prop_ops, arena->heap, sizeof(arena->heap));
+    dark_hellfire_init_arena_layout();
+    hellfire_camera_init();
     effect_set_map_color_mod(1);
-    effect_script_start(&D_01B0A8A8, D_01B00810);
-    effect_script_start(&D_01B0A908, D_01B009B0);
-    task = effect_task_alloc(func_01B011A0);
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
+    task = effect_task_alloc(dark_hellfire_script_task);
     task->group = 1;
     effect_task_enqueue(task);
     animated_particle_pool_init(arena->scratch, 0x200);

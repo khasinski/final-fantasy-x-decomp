@@ -61,7 +61,7 @@ void effect_target_set_visible(int idx, int visible)
 {
     int chr;
 
-    if (D_01B005A0.mode == 0) {
+    if (g_targets.mode == 0) {
         chr = effect_target_get_chr_id(idx);
         if (chr < 32) {
             MsSetChrVisible(chr, visible);

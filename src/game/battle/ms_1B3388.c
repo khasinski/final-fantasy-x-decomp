@@ -14,18 +14,18 @@ float cosf(float x);
 float sinf(float x);
 
 void MsBtlListInit(void) {
-    GsTbl *t = D_003172F0.btlSceneTable;
+    GsTbl *t = btl.btlSceneTable;
 
-    D_003172F0.fieldCount = (u32)(t->off8 - t->off4) / sizeof(BattleFieldEntry);
-    D_003172F0.fields = (BattleFieldEntry *)((u8 *)t + t->off4);
-    D_003172F0.encounterData = (u8 *)t + t->off8;
+    btl.fieldCount = (u32)(t->off8 - t->off4) / sizeof(BattleFieldEntry);
+    btl.fields = (BattleFieldEntry *)((u8 *)t + t->off4);
+    btl.encounterData = (u8 *)t + t->off8;
 }
 
 BattleFieldEntry *MsBtlListField(int i) {
-    if (i < 0 || i >= D_003172F0.fieldCount) {
+    if (i < 0 || i >= btl.fieldCount) {
         i = 0;
     }
-    return D_003172F0.fields + i;
+    return btl.fields + i;
 }
 
 BattleEncounterTable *MsBtlListEncount(int id) {
@@ -75,8 +75,8 @@ int MsBtlListCDpos(int id, int *group, int *member) {
 int MsBtlListFieldNum(int id) {
     int r = -1;
     int i;
-    for (i = 0; i < D_003172F0.fieldCount; i++) {
-        if (D_003172F0.fields[i].id == id && id > 0) {
+    for (i = 0; i < btl.fieldCount; i++) {
+        if (btl.fields[i].id == id && id > 0) {
             r = i;
             break;
         }
@@ -207,7 +207,7 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
 
 void MsSelectRandomFormation(int arg0)
 {
-    BattleFormation *p = (BattleFormation *)D_003172F0.sceneBanks[0].data;
+    BattleFormation *p = (BattleFormation *)btl.sceneBanks[0].data;
     int n = p->formationCount;
     int first = -1;
     int last = -1;
@@ -231,8 +231,8 @@ void MsSelectRandomFormation(int arg0)
         last = idx;
     }
     idx = first + MsRnd() % (last - first);
-    D_003172F0.selectedFormation = idx + 1;
-    MsCopyPointsOffset(D_003172F0.sceneBanks[0].data, D_003172F0.sceneBanks[1].data, idx);
+    btl.selectedFormation = idx + 1;
+    MsCopyPointsOffset(btl.sceneBanks[0].data, btl.sceneBanks[1].data, idx);
 }
 
 void MsCopyPointsOffset(u8 *src_base, u8 *dst_base, int idx)

@@ -3,39 +3,39 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern int D_01B0065C;
-extern u8 D_01B00678;
-extern u8 D_01B00C40;
-extern char D_01B028F8[];
+extern int g_motion_ready;
+extern u8 g_particle_heap_mgr;
+extern u8 g_tt_scene;
+extern char g_msg_effect_terminate_time[];
 
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
-extern int func_01B02430(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 int macalania_spring1_effect_update(void)
 {
-    if (D_01B0065C == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = &D_01B00678;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00664;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        timed_effect_ring_update(&D_01B00C40);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        timed_effect_ring_update(&D_01B00D50);
+        timed_effect_ring_update(&g_dive_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end(&D_01B00C40);
-        timed_effect_ring_end(&D_01B00D50);
-        func_01B02430(D_01B028F8, D_01B00C30);
-        MsEffectTerminate(D_01B00668);
+        timed_effect_ring_end(&g_tt_scene);
+        timed_effect_ring_end(&g_dive_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B00C30++;
+    g_effect_frame++;
     return 1;
 }

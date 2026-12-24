@@ -49,14 +49,14 @@ typedef struct V6DebugState {
 } V6DebugState;
 
 extern int g_OpEffectPacketCursor;
-extern OvlR6Obj *D_0054D5E8[];
+extern OvlR6Obj *g_OpusPools[];
 extern u16 g_OpEffectRunBeforeTime;
 extern u16 g_OpEffectRunAfterTime;
 extern u8 g_OpCameraMatrix[];
 extern u8 g_OpScreenMatrix[];
 extern HandlePool g_OpusHandlePool;
 extern s8 g_OpDebugMode;
-extern V6DebugState D_2008250;
+extern V6DebugState g_OpDebugControls;
 
 void DebugPrintf(char *fmt, ...);
 void MsCopyCameraMatrix(void *a);
@@ -70,7 +70,7 @@ void op_vram_clear(int a, int b);
 void op_oef2_set2(Oef2Hdr *a);
 void func_002EA328(int a) __attribute__((noreturn));
 void *memset(void *dst, int val, int size);
-void func_206C3B8(int a);
-void func_206C3F8(int a, int b, int c);
+void opd_heap_display_set(int a);
+void opd_heap_display_set_par(int a, int b, int c);
 
 #endif

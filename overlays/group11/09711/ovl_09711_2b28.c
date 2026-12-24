@@ -3,28 +3,28 @@
 #include "ovl_vec.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern int D_01B000E0;
-extern char D_01B0AE60[];
-extern char D_01B0AE88[];
-extern char D_01B0AE98[];
-extern char D_01B0AEA8[];
-extern char D_01B0AEB8[];
-extern char D_01B0AEC8[];
-extern char D_01B0AEE0[];
-extern char D_01B0AEF8[];
-extern char D_01B0AF10[];
-extern char D_01B0AF28[];
-extern char D_01B0AF38[];
-extern char D_01B0AF48[];
-extern char D_01B0AF58[];
-extern char D_01B0AF70[];
-extern char D_01B0AF80[];
-extern char D_01B0AF90[];
-extern Vec3 D_01B0B8E0[];
-extern Vec3 D_01B0BBE0[];
-extern float D_01B0BEE0[];
-extern float D_01B0BFE0[];
-extern int D_01B0C0E0;
+extern int g_camera_marker_enabled;
+extern char g_msg_ka_camera_info[];
+extern char g_msg_now_cam[];
+extern char g_msg_mode_cam[];
+extern char g_msg_mode_ref[];
+extern char g_msg_tick[];
+extern char g_msg_dump_ang[];
+extern char g_msg_dump_pos[];
+extern char g_msg_dump_lok[];
+extern char g_msg_dump_len_projection[];
+extern char g_msg_ang[];
+extern char g_msg_pos[];
+extern char g_msg_lok[];
+extern char g_msg_len_projection[];
+extern char g_msg_key_cam[];
+extern char g_msg_key_lok[];
+extern char g_msg_ka_camera_info_end[];
+extern Vec3 g_camera_edit_eye_keys[];
+extern Vec3 g_camera_edit_ref_keys[];
+extern float g_camera_edit_roll_keys[];
+extern float g_camera_edit_depth_keys[];
+extern int g_camera_edit_last_key;
 
 int scene_pad_get_held(int);
 int scene_pad_get_trigger(int);
@@ -74,8 +74,8 @@ void scene_camera_debug_print_edit(void)
     pad1_h = scene_pad_get_held(1);
     pad1_t = scene_pad_get_trigger(1);
 
-    op_num(D_01B0AE60);
-    op_num(D_01B0AE88, effect_camera_get_active_index());
+    op_num(g_msg_ka_camera_info);
+    op_num(g_msg_now_cam, effect_camera_get_active_index());
 
     if (pad1_t & 0x10) {
         if (effect_camera_get_active_index() == 0) {
@@ -86,10 +86,10 @@ void scene_camera_debug_print_edit(void)
     }
     btn_b = pad1_t & 0x2;
     if (btn_b) {
-        if (D_01B000E0 == 1) {
-            D_01B000E0 = 0;
+        if (g_camera_marker_enabled == 1) {
+            g_camera_marker_enabled = 0;
         } else {
-            D_01B000E0 = 1;
+            g_camera_marker_enabled = 1;
         }
     }
     c = scene_camera_get_slot(-1);
@@ -97,9 +97,9 @@ void scene_camera_debug_print_edit(void)
         c->targetSelect = (c->targetSelect + 1) & 1;
     }
     if (c->targetSelect == 0) {
-        op_num(D_01B0AE98);
+        op_num(g_msg_mode_cam);
     } else {
-        op_num(D_01B0AEA8);
+        op_num(g_msg_mode_ref);
     }
     if (pad0_h & 0x40) {
         rot_step = 0.034906585f;
@@ -184,43 +184,43 @@ void scene_camera_debug_print_edit(void)
         c->screenDepth -= 10.0f;
     }
     if (pad1_t & 0x80) {
-        printf(D_01B0AEB8, c->frame);
-        printf(D_01B0AEC8, (double)c->pitch, (double)c->yaw, (double)c->roll);
-        printf(D_01B0AEE0, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
-        printf(D_01B0AEF8, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
-        printf(D_01B0AF10, (double)c->dist, (double)c->screenDepth);
+        printf(g_msg_tick, c->frame);
+        printf(g_msg_dump_ang, (double)c->pitch, (double)c->yaw, (double)c->roll);
+        printf(g_msg_dump_pos, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
+        printf(g_msg_dump_lok, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
+        printf(g_msg_dump_len_projection, (double)c->dist, (double)c->screenDepth);
     } else if (pad1_t & 0x8) {
-        if (D_01B0C0E0 >= 0) {
-            D_01B0C0E0--;
+        if (g_camera_edit_last_key >= 0) {
+            g_camera_edit_last_key--;
         }
     } else if (!btn_b && (pad1_t & 0x1)) {
-        if (D_01B0C0E0 >= 0) {
-            effect_camera_track_set_table(c, 0, D_01B0B8E0, D_01B0C0E0 + 1, 32);
-            effect_camera_track_set_table(c, 1, D_01B0BBE0, D_01B0C0E0 + 1, 32);
-            effect_camera_roll_set_table(c, D_01B0BEE0, D_01B0C0E0 + 1, 32);
-            effect_camera_depth_set_table(c, D_01B0BFE0, D_01B0C0E0 + 1, 32);
+        if (g_camera_edit_last_key >= 0) {
+            effect_camera_track_set_table(c, 0, g_camera_edit_eye_keys, g_camera_edit_last_key + 1, 32);
+            effect_camera_track_set_table(c, 1, g_camera_edit_ref_keys, g_camera_edit_last_key + 1, 32);
+            effect_camera_roll_set_table(c, g_camera_edit_roll_keys, g_camera_edit_last_key + 1, 32);
+            effect_camera_depth_set_table(c, g_camera_edit_depth_keys, g_camera_edit_last_key + 1, 32);
         }
     }
     sceVu0SubVector(delta, c->ref, c->eye);
     c->dist = (float)sqrt((double)(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]));
-    op_num(D_01B0AF28, (double)c->pitch, (double)c->yaw, (double)c->roll);
-    op_num(D_01B0AF38, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
-    op_num(D_01B0AF48, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
-    op_num(D_01B0AF58, (double)c->dist, (double)c->screenDepth);
+    op_num(g_msg_ang, (double)c->pitch, (double)c->yaw, (double)c->roll);
+    op_num(g_msg_pos, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
+    op_num(g_msg_lok, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
+    op_num(g_msg_len_projection, (double)c->dist, (double)c->screenDepth);
     v1[0] = 0.0f;
     v1[1] = 0.0f;
     v1[2] = 0.0f;
     v1[3] = 1.0f;
     effect_get_map_center(v1);
-    Cam_GetPos(D_01B0B41C, 1, &v0[0], &v0[1], &v0[2]);
+    Cam_GetPos(g_effect_camera_id, 1, &v0[0], &v0[1], &v0[2]);
     v0[3] = 1.0f;
     v0[1] = 0.0f;
-    op_num(D_01B0AE20, (double)vec3_distance(v1, v0));
-    for (i = 0; i <= D_01B0C0E0; i++) {
-        Vec3 *p = &D_01B0B8E0[i];
-        op_num(D_01B0AF70, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BEE0[i]);
-        p = &D_01B0BBE0[i];
-        op_num(D_01B0AF80, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BFE0[i]);
+    op_num(g_msg_field_len, (double)vec3_distance(v1, v0));
+    for (i = 0; i <= g_camera_edit_last_key; i++) {
+        Vec3 *p = &g_camera_edit_eye_keys[i];
+        op_num(g_msg_key_cam, (double)p->x, (double)p->y, (double)p->z, (double)g_camera_edit_roll_keys[i]);
+        p = &g_camera_edit_ref_keys[i];
+        op_num(g_msg_key_lok, (double)p->x, (double)p->y, (double)p->z, (double)g_camera_edit_depth_keys[i]);
     }
-    op_num(D_01B0AF90);
+    op_num(g_msg_ka_camera_info_end);
 }

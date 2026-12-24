@@ -1,4 +1,4 @@
-extern void func_01B0C930(void *);
+extern void ego_bg_amb_detach(void *);
 extern void func_002B37A8(void);
 extern void yiSetColorOffset(int *);
 extern void yiRenderDisable(int);
@@ -20,7 +20,7 @@ void EgoBgAmb_cleanup(void **command)
 {
     int packed[4] __attribute__((aligned(16)));
 
-    func_01B0C930(*command);
+    ego_bg_amb_detach(*command);
     packedColorDestination = packed;
     func_002B37A8();
     /* DEBT(FAKE): Handwritten template uses nop to control the emitted instructions. */

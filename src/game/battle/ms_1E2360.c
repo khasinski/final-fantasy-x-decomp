@@ -20,7 +20,7 @@ int MsCountChrActing(void) {
 }
 
 void MsLimitTypeProcess(void) {
-    register GameState *g __asm__("s0") = &D_003172F0; /* DEBT(REG): retain the game state in s0 across the party scan. */
+    register GameState *g __asm__("s0") = &btl; /* DEBT(REG): retain the game state in s0 across the party scan. */
     int flag;
     int i;
     int j;
@@ -50,16 +50,16 @@ void MsLimitTypeProcess(void) {
                 p->learnedModeMask = m;
             }
         }
-        cmd = D_003172F0.limitCommand;
+        cmd = btl.limitCommand;
         if (cmd != 0) {
             flag = 1;
             if (MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, 0, cmd, 0x1E, 0x32) != 0) {
                 MsSetSaveCommand(0, cmd, 1);
-                D_003172F0.limitCommand = 0;
+                btl.limitCommand = 0;
             }
         }
         if (flag == 0) {
-            D_003172F0.pendingOverdriveUnlocks = 0;
+            btl.pendingOverdriveUnlocks = 0;
         }
     }
 }
@@ -71,15 +71,15 @@ int MsLimitTidusLearn(int id) {
     int r = 0;
     int i;
 
-    if (id == 0 && D_003172F0.battleType != 2) {
+    if (id == 0 && btl.battleType != 2) {
         MsGetChr(0);
         g_SaveData.party.tidusOverdriveUses++;
         for (i = 0; i < 4; i++) {
             u16 cmd = g_TidusLimits[i];
             if (MsGetSaveCommand(id, cmd) == 0 && g_SaveData.party.tidusOverdriveUses >= g_TidusLimitNeeds[i]) {
                 r = 1;
-                D_003172F0.limitCommand = cmd;
-                D_003172F0.pendingOverdriveUnlocks = 1;
+                btl.limitCommand = cmd;
+                btl.pendingOverdriveUnlocks = 1;
             }
         }
     }
@@ -87,7 +87,7 @@ int MsLimitTidusLearn(int id) {
 }
 
 int MsLimitTypeExpGet(int i, int k, int force) {
-    GameState *g = &D_003172F0;
+    GameState *g = &btl;
     int r = 0;
     BtlChr *c;
     s32 bits;
@@ -406,7 +406,7 @@ int MsLimitCommandProcess(int id, BtlChr *chr, BattleCommand *ent, int idx) {
         chr->params.useOverdriveAll = 0;
         chr->params.useOverdrive = chr->params.maxOverdrive;
     }
-    D_003172F0.summonLimit = flag;
+    btl.summonLimit = flag;
     return 0;
 }
 
@@ -767,7 +767,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             hits[i] = 0;
         }
         rlist = MsGetTargetRandomList(id, &rand_cnt, 1);
-        D_003172F0.effects.bytes.randomTargetCount = rand_cnt;
+        btl.effects.bytes.randomTargetCount = rand_cnt;
         for (i = 0; i < rand_cnt; i++) {
             u8 tid = rlist[i];
             r = recs[tid];

@@ -110,7 +110,7 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
                                 slot->gilPending = 0;
                                 slot->stolenGil = 0;
                             }
-                            if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> BTL_AB2_CAPTURE) & 1) && D_003172F0.battleType == 0) {
+                            if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> BTL_AB2_CAPTURE) & 1) && btl.battleType == 0) {
                                 tgt->captureOnDeath = 1;
                             } else {
                                 tgt->captureOnDeath = 0;
@@ -286,7 +286,7 @@ int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, in
                 }
                 new_mask |= 1 << cover_id;
                 if (i != cover_id) {
-                    ((BtlWork14F0 *)&D_003172F0)->b212B = 1;
+                    ((BtlWork14F0 *)&btl)->b212B = 1;
                     chr = MsGetChr(cover_id);
                     chr->params.guardAttackerId = a0;
                     chr->params.guardedId = i;
@@ -333,9 +333,9 @@ int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, in
         }
     }
     if (reflect_mask != 0) {
-        ((BtlWork14F0 *)&D_003172F0)->b212A = 1;
+        ((BtlWork14F0 *)&btl)->b212A = 1;
     }
-    ((BtlWork14F0 *)&D_003172F0)->w1FF8 = new_mask;
+    ((BtlWork14F0 *)&btl)->w1FF8 = new_mask;
     *a5 = new_mask;
     *a6 = hit_total;
     return reflect_mask;
@@ -507,11 +507,11 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                 if (hit_flags & 1) {
                     dmg = 0;
                     DmgCalc_QueueRemoveStatusOnHit(a2, target, cmd, &applied.counts, &removed.counts, res);
-                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 1, var_dc - D_003172F0.debugNoVariance, &t4_val, &t0_val, dmg);
+                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 1, var_dc - btl.debugNoVariance, &t4_val, &t0_val, dmg);
                     dmg = DmgCalc_ShieldBoost(target, &hit_flags, dmg);
                     dmg = DmgCalc_Shell(cmd, &hit_flags, &mode_flag, res, dmg);
                     dmg = DmgCalc_Protect(cmd, &hit_flags, &mode_flag, res, dmg);
-                    if (D_003172F0.debugNoCrit == 0) {
+                    if (btl.debugNoCrit == 0) {
                         dmg = DmgCalc_Crit(caster, target, cmd, &hit_flags, dmg);
                     }
                     dmg = DmgCalc_Berserk(caster, dmg);
@@ -530,7 +530,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                 }
                 if (hit_flags & 2) {
                     dmg = 0;
-                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 2, 1 - D_003172F0.debugNoVariance, 0, 0, 0);
+                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 2, 1 - btl.debugNoVariance, 0, 0, 0);
                     DmgCalc_MagicBooster(caster, cmd, a5, &dmg);
                     dmg = DmgCalc_Alchemy(caster, cmd, a5, param_cc, dmg);
                     if (dmg > 0 && dmg > target->params.mpBeforeDamage) {
@@ -542,7 +542,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                 if (hit_flags & 4) {
                     eff_flags &= ~4U;
                     dmg = 0;
-                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 4, 1 - D_003172F0.debugNoVariance, 0, 0, 0);
+                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 4, 1 - btl.debugNoVariance, 0, 0, 0);
                     dmg = DmgCalc_ApplyZombieDrainInteraction(caster, cmd, res, dmg);
                     dmg_arr[2] = dmg;
                 }
@@ -550,7 +550,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
             hit_flags = DmgCalc_Delay(target, cmd, hit_flags, dmg_arr);
             hit_flags = DmgCalc_Threaten(target, res, &eff_flags, 4, hit_flags, &failures, dmg_arr);
             res14 = res->statusFlags;
-            if (D_003172F0.noStatusChange == 0) {
+            if (btl.noStatusChange == 0) {
                 hit_flags = DmgCalc_InflictStatus(a0, caster, a2, target, cmd, &applied.counts, &removed.counts, res, hit_flags, p_dmg, &varBC);
                 hit_flags = DmgCalc_InflictStatus_Extra(a0, caster, a2, target, cmd, &applied.counts, &removed.counts, res, hit_flags, p_dmg, status_mask);
                 if (!((res->statusFlags >> BTL_ST_STONE) & 1)) {
@@ -570,21 +570,21 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
     if (var_dc != 0) {
         DmgCalc_CheckCounter(1, a0, caster, a2, target, cmd, dmg_arr);
     }
-    if (D_003172F0.forceDamage1 != 0) {
+    if (btl.forceDamage1 != 0) {
         for (i = 0; i < 2; i++) {
             if ((hit_flags >> i) & 1) {
                 p_dmg[i] = 1;
             }
         }
     }
-    if (D_003172F0.forceDamage10000 != 0) {
+    if (btl.forceDamage10000 != 0) {
         for (i = 0; i < 2; i++) {
             if ((hit_flags >> i) & 1) {
                 p_dmg[i] = 10000;
             }
         }
     }
-    if (D_003172F0.forceDamage100000 != 0) {
+    if (btl.forceDamage100000 != 0) {
         for (i = 0; i < 2; i++) {
             if ((hit_flags >> i) & 1) {
                 p_dmg[i] = 100000;
@@ -1518,7 +1518,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
     if ((b->statusFlags >> BTL_ST_STONE) & 1) {
         return 0;
     }
-    if (D_003172F0.f4F != 0) {
+    if (btl.f4F != 0) {
         return 1;
     }
     r = brnd(MsGetRndChr(src->id, 1)) % 101;
@@ -1564,7 +1564,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
         }
         break;
     }
-    if ((r < hit && mode != 2) || D_003172F0.forceHit != 0) {
+    if ((r < hit && mode != 2) || btl.forceHit != 0) {
         return 0;
     }
     return 1;
@@ -1652,7 +1652,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
             undid = 0;
             immune = 0;
             st = 0;
-            if (hit && D_003172F0.f4F == 0) {
+            if (hit && btl.f4F == 0) {
                 if (j < 0) {
                     bit = 1 << i;
                     st = MsCheckStat(i);
@@ -1747,7 +1747,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                     *(res->statusTurns + k) = 0;
                                 }
                                 res->statusFlags2 &= 0x813F;
-                                if (MsGetRamChrMonster(target->id) != 0 || D_003172F0.underwater != 0) {
+                                if (MsGetRamChrMonster(target->id) != 0 || btl.underwater != 0) {
                                     res->statusFlags2 |= 0x100;
                                     res->statusFlags |= 1;
                                 }
@@ -1779,7 +1779,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     } else {
                         if (a0 == a2) {
                             if (dur < 0xFD) {
-                                if (D_0031FA50.timed[j].flags & BTL_TICK_TURN) {
+                                if (g_BtlEffectTables.timed[j].flags & BTL_TICK_TURN) {
                                     dur++;
                                 }
                             }
@@ -1927,7 +1927,7 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
             st = MsCheckStat2(i);
             resisted = 0;
 
-            if (D_003172F0.f4F == 0) {
+            if (btl.f4F == 0) {
                 __asm__("" : "+r"(mask)); /* DEBT(ORDER): keep the mask live across the status branch */
                 if (!((out->statusFlags >> BTL_ST_STONE) & 1) ||
                     m8 || (mask & 1) || m1 || m2 ||
@@ -2000,11 +2000,11 @@ s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, Battl
     int success = 0;
 
     if ((s32)command->flags < 0) {
-        int threshold = ((u32)((D_003172F0.commandGil + target->params.bribeGil) << 8) / (u32)target->params.maxHp) / 20U - 0x40;
+        int threshold = ((u32)((btl.commandGil + target->params.bribeGil) << 8) / (u32)target->params.maxHp) / 20U - 0x40;
         int roll = brnd(MsGetRndChr(casterId, 2)) & 0xFF;
         if (((target->params.specialFlags >> 10) & 1) || hit->statusTurns[BTL_SLEEP] != 0) {
             counts->immune++;
-        } else if ((roll < threshold && D_003172F0.commandGil > 0) || D_003172F0.forceHit != 0) {
+        } else if ((roll < threshold && btl.commandGil > 0) || btl.forceHit != 0) {
             target->params.bribeThreshold = threshold;
             target->params.deathCause = 2;
             success = 1;
@@ -2013,7 +2013,7 @@ s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, Battl
         } else {
             counts->missed++;
         }
-        target->params.bribeGil = MsCheckRange(target->params.bribeGil + D_003172F0.commandGil, 0, 0x3B9AC9FF);
+        target->params.bribeGil = MsCheckRange(target->params.bribeGil + btl.commandGil, 0, 0x3B9AC9FF);
     }
     return success;
 }
@@ -2114,12 +2114,12 @@ int Battle_Steal(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int
 int Battle_StealGil(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int a4) {
     if (a2 != 0) {
         a3->gilPending = 1;
-        if (a2->gilStealBase == 0 || D_003172F0.battleType == 2) {
+        if (a2->gilStealBase == 0 || btl.battleType == 2) {
             a3->stolenGil = -1;
         } else {
             s16 r = a1->params.gilStealRate;
             a3->stolenGil = 0;
-            if (((brnd(10) % 255) < r || D_003172F0.forceHit != 0) && a4 == 0) {
+            if (((brnd(10) % 255) < r || btl.forceHit != 0) && a4 == 0) {
                 int tmp = brnd(10);
                 int baseGil = a2->gilStealBase;
                 int pct = ((tmp % 101) + 100) * 100;

@@ -62,7 +62,7 @@ void FFXSetVideoMode(int a)
     if ((u32)a >= 2) {
         a = 0;
     }
-    D_00567EB1 = a;
+    g_FFXVideoMode = a;
     switch (a) {
     case 0:
         SndSetCycleMode(0);
@@ -71,12 +71,12 @@ void FFXSetVideoMode(int a)
         SndSetCycleMode(1);
         break;
     }
-    printf(g_FfxVideoModeFmt, (s8)D_00567EB1);
+    printf(g_FfxVideoModeFmt, (s8)g_FFXVideoMode);
 }
 
 int FFXGetVideoMode(void)
 {
-    return (s8)D_00567EB1;
+    return (s8)g_FFXVideoMode;
 }
 
 u8 FFXGetAsiaMode(void)

@@ -16,8 +16,8 @@ typedef struct {
     u16 secondIndex[4];
 } QuadPair;
 extern u8 GAP_TRAIL_HEADER[];
-extern void *D_01B00048;
-extern Matrix D_01B00980, D_01B00A00, D_01B009C0;
+extern void *g_ego_packet_ptr;
+extern Matrix g_ego_camera_mtx, g_ego_world_screen_mtx, g_ego_screen_mtx;
 extern void QUERY_TRAIL(TrailQuery *);
 extern void *op1_md_draw(OmdH *, TrailDraw *);
 
@@ -61,9 +61,9 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
     QUERY_TRAIL(&q);
     sceVu0CopyVector(&tip, e->tip->world[3]);
     worldPtr = world;
-    sceVu0MulMatrix(worldPtr, D_01B00A00, trailWorldMatrix(e));
+    sceVu0MulMatrix(worldPtr, g_ego_world_screen_mtx, trailWorldMatrix(e));
     viewPtr = view;
-    sceVu0MulMatrix(viewPtr, D_01B00980, trailWorldMatrix(e));
+    sceVu0MulMatrix(viewPtr, g_ego_camera_mtx, trailWorldMatrix(e));
     {
         Vec *pp = &prev;
         prevPtr = pp;
@@ -456,21 +456,21 @@ last:
             if (proj) {
             sceVu0CopyMatrix(override, viewPtr);
             override[3].z -= 10.0f;
-            sceVu0MulMatrix(override, D_01B009C0, override);
+            sceVu0MulMatrix(override, g_ego_screen_mtx, override);
             draw.override = &override;
             } else {
                 draw.override = 0;
             }
         }
         {
-            /* DEBT(REG): Keep projection/packet/header/light/request pointers in a2/v0/v1/a0/a1 across D_01B00048 load so lui picks a3. */
+            /* DEBT(REG): Keep projection/packet/header/light/request pointers in a2/v0/v1/a0/a1 across g_ego_packet_ptr load so lui picks a3. */
             register void *wp __asm__("$6");
             register void *pkt __asm__("$2");
             register void *vp __asm__("$3");
             register OmdH *hp __asm__("$4");
             register TrailDraw *dp __asm__("$5");
             wp = (Matrix *)worldPtr;
-            pkt = D_01B00048;
+            pkt = g_ego_packet_ptr;
             hp = h;
             vp = (Matrix *)viewPtr;
             dp = drawPtr;
@@ -484,7 +484,7 @@ last:
                 void *ret = op1_md_draw(hp, dp);
                 u32 e3, e4 __asm__("$4"), e5 __asm__("$5"), e6 __asm__("$6");
                 __asm__ volatile("" : "=r"(e3), "=r"(e4), "=r"(e5), "=r"(e6)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                D_01B00048 = ret;
+                g_ego_packet_ptr = ret;
                 __asm__("" : : "r"(e3), "r"(e4), "r"(e5), "r"(e6));
             }
         }

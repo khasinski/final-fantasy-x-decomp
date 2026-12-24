@@ -4,7 +4,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern P8PppMgr D_01B07170;
+extern P8PppMgr g_particle_mgr;
 
 extern ShapeParticle *simple_particle_pool_alloc(void);
 extern void effect_target_get_bone_pos(int, int, float *, float *);
@@ -19,10 +19,10 @@ void blender_emit_sparks_step(void)
     ShapeParticle *p;
     int t;
 
-    if (D_01B07164 <= 0) {
+    if (g_spark_frames_left <= 0) {
         return;
     }
-    D_01B07164--;
+    g_spark_frames_left--;
 
     p = simple_particle_pool_alloc();
     if (p == 0) {
@@ -39,7 +39,7 @@ void blender_emit_sparks_step(void)
         effect_target_get_bone_pos(-1, b, v0, v1);
     }
 
-    shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&D_01B07170, 1));
+    shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 1));
     p->position[0] = v1[0] + op_random(5.0f);
     p->position[1] = v1[1] + op_random(5.0f);
     p->position[2] = v1[2] + op_random(5.0f);
@@ -61,7 +61,7 @@ void blender_emit_sparks_step(void)
     }
 
     {
-        void *cbd = &D_01B0CBD0;
+        void *cbd = &g_effect_oef2_data;
         /* DEBT(ORDER): Form the resource address before loading the animation arguments. */
         __asm__("");
         shape_player_init(&p->animation, op_oef2_a_get(cbd, 9, 0));

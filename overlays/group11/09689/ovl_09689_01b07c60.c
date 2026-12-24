@@ -50,12 +50,12 @@ void ego_death_sprite_batch_start(OvlEmitter *a0, void *a1) {
     arg.p08 = a0;
     EgoTask_init(&arg);
 
-    arg.p00 = &D_01B009E0;
+    arg.p00 = &g_task_tag;
     arg.p04 = pE54;
     EgoTaskTag_push_back(&arg);
 
     a0->flagE7C = 0;
-    a0->pE50 = op_oef2_a_get(D_01B00618, 9, 0);
+    a0->pE50 = op_oef2_a_get(g_effect_oef2, 9, 0);
     a0->pE80 = a1;
     a0->stateE6C = 0;
 }
@@ -97,7 +97,7 @@ retry:
             arg0.p00 = s->p10A0;
             arg0.p04 = 0;
             arg0.p08 = 64;
-            func_01B0A350(&arg0);
+            EgoChr_set_transparent_thunk(&arg0);
             s->f108C = 1;
             s->timer1C = 64;
             s->state18++;

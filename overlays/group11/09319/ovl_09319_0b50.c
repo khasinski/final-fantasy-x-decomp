@@ -33,21 +33,21 @@ typedef struct {
     s32 w110;
 } Work09319_09319_0b50;
 
-extern u8 D_01B00040[];
-extern u8 D_01B006A8[];
-extern const P8MotCmd D_01B00700[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void voodoo_main_task(P8Task *);
 extern void voodoo_doll_task(P8Task *);
-extern P8Motion D_01B056C8;
-extern u8 *D_01B056E8;
-extern Work09319_09319_0b50 *D_01B056EC;
-extern u8 *D_01B056F0;
-extern P8PppMgr D_01B056F8;
-extern ObjEff D_01B059A0;
-extern u8 *D_01B05C00;
-extern u8 *D_01B05C04;
-extern Oef2Hdr D_01B0B310;
-extern u8 D_01B93040[];
+extern P8Motion g_caster_motion_seq;
+extern u8 *g_clone_mdc;
+extern Work09319_09319_0b50 *g_scene_work;
+extern u8 *g_clone_hsv_palette;
+extern P8PppMgr g_particle_mgr;
+extern ObjEff g_clone_appear_particle;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern Oef2Hdr g_effect_oef2_data;
+extern u8 g_work_mem[];
 
 extern void voodoo_spawn_clone(void);
 extern void voodoo_set_clone_scale(void);
@@ -74,23 +74,23 @@ int voodoo_scene_init(void)
 {
     float mat[16];
     Vec4 v40;
-    u8 *heap = D_01B93040;
-    P8PppMgr *mgr = &D_01B056F8;
+    u8 *heap = g_work_mem;
+    P8PppMgr *mgr = &g_particle_mgr;
     Work09319_09319_0b50 *w;
     ObjEff *eff;
     P8Task *t;
     float ang;
 
-    D_01B05C00 = heap;
-    D_01B05C04 = heap + 0x40000;
-    D_01B056E8 = heap + 0x140000;
-    D_01B056F0 = heap + 0x190000;
-    D_01B056EC = (Work09319_09319_0b50 *)(heap + 0x194000);
-    mgr->cfg = op_oef2_a_get(&D_01B0B310, 8, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B05C00, 0x40000);
-    w = D_01B056EC;
+    g_particle_heap_buf = heap;
+    g_ppp_packet_buf = heap + 0x40000;
+    g_clone_mdc = heap + 0x140000;
+    g_clone_hsv_palette = heap + 0x190000;
+    g_scene_work = (Work09319_09319_0b50 *)(heap + 0x194000);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    w = g_scene_work;
     ang = effect_target_get_yaw(-1);
-    eff = &D_01B059A0;
+    eff = &g_clone_appear_particle;
     particle_mgr_start(mgr, eff, 2, 0.05f, 50, 0, 0);
     effect_target_get_pos(-1, &eff->vD0, 3);
     eff->fC4 = ang;
@@ -116,10 +116,10 @@ int voodoo_scene_init(void)
     voodoo_set_clone_scale();
     {
         P8SoundFollower *sub = &w->subA0;
-        effect_sound_follower_start(sub, &D_01B0B310, D_01B006A8, 1);
+        effect_sound_follower_start(sub, &g_effect_oef2_data, g_caster_sound_cmds, 1);
         sub->target = -1;
     }
-    effect_motion_seq_init(-1, &D_01B056C8, D_01B00700);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(voodoo_doll_task));
     t = effect_task_alloc(voodoo_main_task);
     t->group = 2;

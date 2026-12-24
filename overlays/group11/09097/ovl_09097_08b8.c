@@ -2,14 +2,14 @@
 
 #include "common.h"
 
-extern int g_54bc;
+extern int g_voice_started;
 extern int MsVoiceStart(void);
 extern void effect_task_free(void *);
 
 void voice_start_task(void *t)
 {
     if (MsVoiceStart() == 0) {
-        g_54bc = 1;
+        g_voice_started = 1;
         effect_task_free(t);
     }
 }

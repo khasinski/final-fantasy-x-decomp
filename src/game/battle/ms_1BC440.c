@@ -61,7 +61,7 @@ void MsSetSaveStartGame(void)
             } else if (first == p) {
                 break;
             }
-            if (i >= 0x23 && D_003172F0.loadExtraEquipment == 0) {
+            if (i >= 0x23 && btl.loadExtraEquipment == 0) {
                 break;
             }
             *dst = *p;
@@ -332,7 +332,7 @@ int MsGetCheckEnglish(void) {
 }
 
 void MsChangeBattleMessageFlag(void) {
-    D_003172F0.messageOff = (D_003172F0.messageOff + 1) & 1;
+    btl.messageOff = (btl.messageOff + 1) & 1;
 }
 
 int MsGetBattleMessageFlag(void) {
@@ -439,7 +439,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         cnt = 8;
         break;
     case 5:
-        res = D_003172F0.selection.shared.summons;
+        res = btl.selection.shared.summons;
         cnt = 10;
         k = -1;
         for (id = 0, n = 0; id < 0x12; id++) {
@@ -460,7 +460,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 8:
-        res = D_003172F0.selection.shared.party.characters;
+        res = btl.selection.shared.party.characters;
         cnt = 0x1F;
         for (id = 0, n = 0; id < 0x12; id++) {
             BtlChr *c = MsGetChr(id);
@@ -473,12 +473,12 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 9:
-        res = D_003172F0.selection.active;
+        res = btl.selection.active;
         cnt = 0x1F;
         n = 0;
         for (id = 0; id < 7; id++) {
             BtlChr *c;
-            k = D_003172F0.activeParty[id];
+            k = btl.activeParty[id];
             c = MsGetChr(k);
             if (k != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[n++] = k;
@@ -504,12 +504,12 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 18:
-        res = D_003172F0.selection.selectable;
+        res = btl.selection.selectable;
         cnt = 0x1F;
         n = 0;
         for (id = 0; id < 7; id++) {
             BtlChr *c;
-            k = D_003172F0.activeParty[id];
+            k = btl.activeParty[id];
             c = MsGetChr(k);
             if (k != 0xFF && c->hpListOn != 0 && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[n++] = k;
@@ -535,12 +535,12 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 10:
-        res = D_003172F0.selection.inactive;
+        res = btl.selection.inactive;
         cnt = 0x1F;
         n = 0;
         for (id = 0; id < 0x11; id++) {
             BtlChr *c;
-            k = D_003172F0.reserves[id];
+            k = btl.reserves[id];
             c = MsGetChr(k);
             if (k != 0xFF && c->inUse != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
                 res[n++] = k;
@@ -566,7 +566,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 11: {
-        res = D_003172F0.selection.monsters;
+        res = btl.selection.monsters;
         cnt = 8;
         id = 0;
         n = 0;
@@ -575,19 +575,19 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
             if (c->inUse == 0) continue;
             if (c->condition.bytes.escaped != 0) continue;
             if ((c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) == 0) continue;
-            D_003172F0.selection.monsters[n++] = id + 0x14;
+            btl.selection.monsters[n++] = id + 0x14;
         }
         for (; n < 8; n++) {
-            D_003172F0.selection.monsters[n] = 0xFF;
+            btl.selection.monsters[n] = 0xFF;
         }
         break;
     }
     case 6:
-        res = D_003172F0.inventory.items;
+        res = btl.inventory.items;
         cnt = 0x14;
         break;
     case 17:
-        res = D_003172F0.inventory.useItems;
+        res = btl.inventory.useItems;
         cnt = 0x32;
         break;
     case 20:
@@ -603,12 +603,12 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         cnt = 0xC8;
         break;
     case 21:
-        res = &D_003172F0.selection.command;
+        res = &btl.selection.command;
         *res = 0x3121;
         cnt = 1;
         break;
     case 22:
-        res = &D_003172F0.selection.command;
+        res = &btl.selection.command;
         *res = 0x3122;
         cnt = 1;
         break;
@@ -982,7 +982,7 @@ void MsSetSaveParam(int id)
         pct.values[i] = 0;
     }
     if (id >= 8) {
-        BattlePlayerData *e = MsGetExcelData(id, D_003172F0.playerTable, 0);
+        BattlePlayerData *e = MsGetExcelData(id, btl.playerTable, 0);
         int sum;
         int n;
 
@@ -1015,7 +1015,7 @@ void MsSetSaveParam(int id)
             if (n > 20) {
                 n = 20;
             }
-            q = MsGetExcelData((n - 1) * 10 + id - 8, D_003172F0.aeonMinimumTable, 0);
+            q = MsGetExcelData((n - 1) * 10 + id - 8, btl.aeonMinimumTable, 0);
             if (a.fields.maxHp < q->hp) a.fields.maxHp = q->hp;
             if (a.fields.maxMp < q->mp) a.fields.maxMp = q->mp;
             if (a.fields.stats[0] < q->strength) a.fields.stats[0] = q->strength;
@@ -1067,7 +1067,7 @@ void MsSetSaveParam(int id)
                 int ab = w->abilities[j];
 
                 if (ab != 0 && ab != 0xFF) {
-                    BattleAutoAbility *g = MsGetExcelData(ab & 0xFFF, D_003172F0.autoAbilityTable, 0);
+                    BattleAutoAbility *g = MsGetExcelData(ab & 0xFFF, btl.autoAbilityTable, 0);
                     int bits, v;
 
                     {
@@ -1169,13 +1169,13 @@ SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
 
 u8 MsSaveEncountCheck(void) {
     int i;
-    D_003172F0.encountOn = 1;
+    btl.encountOn = 1;
     for (i = 0; i < 0x12; i++) {
         if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
-            D_003172F0.encountOn = 0;
+            btl.encountOn = 0;
         }
     }
-    return D_003172F0.encountOn;
+    return btl.encountOn;
 }
 
 void MsInitParamData(void) {
