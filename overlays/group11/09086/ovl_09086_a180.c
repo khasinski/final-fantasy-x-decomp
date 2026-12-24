@@ -64,7 +64,7 @@ void EgoCamMat_init(EgoCamMatInit *a0)
             a2->base.order = 0;
             __asm__ volatile("" : "+r"(mp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             a2->base.n2 = p14;
-            a2->base.u120.p.parent = p08;
+            a2->base.parent = p08;
             a2->base.n1 = p10;
             m[0] = s0;
             m[1] = s2;

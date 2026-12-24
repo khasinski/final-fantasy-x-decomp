@@ -12,6 +12,6 @@ void EgoBoneMat_init_base(register TransformNodeInit *a0) {
     bone->base.n0 = a0->position;
     bone->base.n1 = a0->rotation;
     bone->base.n2 = a0->scale;
-    bone->base.u120.p.parent = 0;
+    bone->base.parent = 0;
     bone->base.order = 0;
 }

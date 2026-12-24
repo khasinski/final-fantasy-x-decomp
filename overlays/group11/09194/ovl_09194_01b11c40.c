@@ -10,7 +10,7 @@ void sceVu0MulVector(void *, void *, void *);
 void EgoChrMat_visit(register EgoChrMatVisit *arg)
 {
     EgoStdMat *node = arg->node;
-    EgoStdMat *parent = node->u120.p.parent;
+    EgoStdMat *parent = node->parent;
     float vec[4] __attribute__((aligned(16)));
 
     EgoMat_visit(arg);
@@ -35,9 +35,9 @@ void EgoChrMat_visit(register EgoChrMatVisit *arg)
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
-    if (node->u120.p.parent != 0) {
+    if (node->parent != 0) {
         EgoIter c;
-        c.cur = &node->u120.p.parent->node;
+        c.cur = &node->parent->node;
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
@@ -49,7 +49,7 @@ void EgoChrMat_visit(register EgoChrMatVisit *arg)
     sceVu0CopyVector(&node->m20[3], &node->n0->v);
     if (parent == 0) {
 #if defined(_R5900) || defined(__R5900__)
-        *(u_long128 *)&node->u120 = *(u_long128 *)&node->n1->v;
+        *(u_long128 *)&node->rot = *(u_long128 *)&node->n1->v;
 #else
         ego_root_rotation(node);
 #endif
@@ -58,9 +58,9 @@ void EgoChrMat_visit(register EgoChrMatVisit *arg)
         sceVu0CopyMatrix(node->mE0, node->m60);
         sceVu0CopyMatrix(node->mA0, node->m20);
     } else {
-        node->u120.rot.x = parent->u120.rot.x + node->n1->v.x;
-        node->u120.rot.y = parent->u120.rot.y + node->n1->v.y;
-        node->u120.rot.z = parent->u120.rot.z + node->n1->v.z;
+        node->rot.x = parent->rot.x + node->n1->v.x;
+        node->rot.y = parent->rot.y + node->n1->v.y;
+        node->rot.z = parent->rot.z + node->n1->v.z;
         sceVu0MulVector(&node->scale, &parent->scale, &node->n2->v);
         node->scale.w *= 1000.0f;
         sceVu0MulMatrix(node->mE0, parent->mE0, node->m60);

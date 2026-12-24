@@ -77,7 +77,7 @@ void EgoChrMat2_visit(EgoShortVisit *s1)
         }
         EgoChr_get_pos_thunk(cp);
 
-        ((Vec128 *)&s4->base.u120)->q = vec10.q;
+        ((Vec128 *)&s4->base.rot)->q = vec10.q;
         s4->base.m20[3].w = 1.0f;
         sceVu0CopyVector(&s4->base.scale, &g_ego_unit_scale_vec);
         s4->base.scale.w *= 1000.0f;

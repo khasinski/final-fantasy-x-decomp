@@ -31,9 +31,9 @@ void EgoBoneMat_visit(register IxionVisit *visit)
     sceVu0ScaleVector(&bone->base.m20[1], &bone->base.m60[1], scale[1]);
     sceVu0ScaleVector(&bone->base.m20[2], &bone->base.m60[2], scale[2]);
     sceVu0CopyVector(&bone->base.m20[3], &bone->base.n0->v);
-    bone->base.u120.rot.x = bone->base.n1->v.x;
-    bone->base.u120.rot.y = bone->base.n1->v.y;
-    bone->base.u120.rot.z = bone->base.n1->v.z;
+    bone->base.rot.x = bone->base.n1->v.x;
+    bone->base.rot.y = bone->base.n1->v.y;
+    bone->base.rot.z = bone->base.n1->v.z;
     sceVu0CopyVector(&bone->base.scale, &bone->base.n2->v);
     bone->base.scale.w *= Ch_GetDataScale(bone->chr);
     sceVu0Normalize(rotation[0], boneMatrix[0]);

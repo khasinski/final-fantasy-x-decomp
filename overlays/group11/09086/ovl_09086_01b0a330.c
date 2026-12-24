@@ -18,7 +18,7 @@ static inline void call_update(EgoIter *sub, EgoNode *node, u8 mark)
 static inline void update_base(EgoIter *ctx)
 {
     EgoStdMat *node = &((EgoCamMat *)ctx->cur)->base;
-    EgoStdMat *parent = node->u120.p.parent;
+    EgoStdMat *parent = node->parent;
 
     EgoVisitChildren(ctx);
     if (ctx->done & 1) {
@@ -31,8 +31,8 @@ static inline void update_base(EgoIter *ctx)
         call_update(&sub30, &node->n0->node, ctx->mark);
         call_update(&sub40, &node->n1->node, ctx->mark);
         call_update(&sub50, &node->n2->node, ctx->mark);
-        if (node->u120.p.parent != 0) {
-            call_update(&sub60, &node->u120.p.parent->node, ctx->mark);
+        if (node->parent != 0) {
+            call_update(&sub60, &node->parent->node, ctx->mark);
         }
 
         g_ego_rot_mtx_funcs[node->order](node->m60, &node->n1->v);
@@ -48,9 +48,9 @@ static inline void update_base(EgoIter *ctx)
             sceVu0CopyMatrix(node->mE0, node->m60);
             sceVu0CopyMatrix(node->mA0, node->m20);
         } else {
-            node->u120.rot.x = parent->u120.rot.x + node->n1->v.x;
-            node->u120.rot.y = parent->u120.rot.y + node->n1->v.y;
-            node->u120.rot.z = parent->u120.rot.z + node->n1->v.z;
+            node->rot.x = parent->rot.x + node->n1->v.x;
+            node->rot.y = parent->rot.y + node->n1->v.y;
+            node->rot.z = parent->rot.z + node->n1->v.z;
             sceVu0MulVector(&node->scale, &parent->scale, &node->n2->v);
             sceVu0MulMatrix(node->mE0, parent->mE0, node->m60);
             sceVu0MulMatrix(node->mA0, parent->mA0, node->m20);

@@ -14,6 +14,6 @@ void EgoChrMat_init_base(register EgoStdMatInit *s0)
     n->n0 = s0->n0;
     n->n1 = s0->n1;
     n->n2 = s0->n2;
-    n->u120.p.parent = s0->parent;
+    n->parent = s0->parent;
     n->order = 0;
 }

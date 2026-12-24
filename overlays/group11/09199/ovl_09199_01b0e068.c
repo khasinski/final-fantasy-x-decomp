@@ -22,7 +22,7 @@ typedef struct {
 #if defined(__R5900__)
 typedef char FallingTargetLayout[
     sizeof(FallingTarget) == sizeof(Target) &&
-    offsetof(FallingTarget, transform.u120.p.parent) == offsetof(Target, drawable.transform.u120.p.parent) &&
+    offsetof(FallingTarget, transform.parent) == offsetof(Target, drawable.transform.parent) &&
     offsetof(FallingTarget, rotation.v.z) == offsetof(Target, rotation.v.z) &&
     offsetof(FallingTarget, position.v.x) == offsetof(Target, position.v.x) ? 1 : -1];
 #endif
@@ -50,7 +50,7 @@ void EgoTgts_start_fall(IxionFall *a0)
         f = frnd();
         it->position.v.y -= (f - 0.99f) * 300.0f + 100.0f;
         it->rotation.v.z += 0x8000;
-        it->transform.u120.p.parent = &g_root_mat.transform;
+        it->transform.parent = &g_root_mat.transform;
         it->w288 = (1 - (r & 2)) * (r & 0xFFF);
         it->h284 = 0;
         it->f280 = a0->velocity;
