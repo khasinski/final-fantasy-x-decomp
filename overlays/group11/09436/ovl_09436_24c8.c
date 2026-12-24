@@ -1,4 +1,5 @@
 #include "particle_shake.h"
+#include "p8_types.h"
 #include "common.h"
 #include "vu0.h"
 
@@ -23,9 +24,9 @@ extern void effect_target_get_root_mtx(s32, void *);
 extern void effect_target_set_org_mtx(s32, void *);
 extern s32 effect_target_can_jump(s32);
 extern float effect_target_get_height(s32);
-extern u8 *effect_task_alloc(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(void *);
-extern void energy_rain_targets_knockback_task(void);
+extern void energy_rain_targets_knockback_task(P8Task *);
 struct Chr;
 
 typedef struct {
@@ -65,7 +66,7 @@ void energy_rain_explosion_start(void) {
     ParticleShake *s1;
     Item24C8 *it;
     s32 i;
-    u8 *task;
+    P8Task *task;
 
     if (*(s32 *)(s + 0x54C0) != 0) {
         idx = 3;
@@ -152,8 +153,8 @@ void energy_rain_explosion_start(void) {
         }
     }
 
-    task = effect_task_alloc((void *)energy_rain_targets_knockback_task);
-    task[0x18] = 1;
+    task = effect_task_alloc(energy_rain_targets_knockback_task);
+    task->group = 1;
     effect_task_enqueue(task);
     effect_screen_fade_gray_start(s + 0x11E0, 30, 50, 0.5f, 1.0f);
     *(float *)(s + 0x11E0) = 0.6f;

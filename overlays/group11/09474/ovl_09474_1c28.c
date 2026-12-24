@@ -29,17 +29,17 @@ extern void yojimbo_summon_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
 extern void particle_obj_pool_init(void *, s32);
-extern u8 *effect_task_alloc(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(void *);
 extern void animated_particle_pool_init(void *, s32);
-extern void yojimbo_summon_particle_task(void);
+extern void yojimbo_summon_particle_task(P8Task *);
 
-extern void yojimbo_summon_script_task(void);
+extern void yojimbo_summon_script_task(P8Task *);
 
 s32 yojimbo_summon_scene_start(void) {
     u8 *base = g_work_mem;
     P8PppMgr *t;
-    u8 *p;
+    P8Task *task;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
@@ -70,15 +70,15 @@ s32 yojimbo_summon_scene_start(void) {
     g_warp_grid_hook_id = -1;
     particle_obj_pool_init(base + 0x1D0000, 0x10);
 
-    p = effect_task_alloc((void *)yojimbo_summon_script_task);
-    p[0x18] = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(yojimbo_summon_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
 
     animated_particle_pool_init(base + 0x1B0000, 0x400);
 
-    p = effect_task_alloc((void *)yojimbo_summon_particle_task);
-    p[0x18] = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(yojimbo_summon_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
 
     return 0;
 }

@@ -16,13 +16,13 @@ extern u8 *g_ground_slab_mesh;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 
-extern void hellfire_script_task(void);
-extern void hellfire_particle_task(void);
+extern void hellfire_script_task(P8Task *);
+extern void hellfire_particle_task(P8Task *);
 extern void hellfire_init_arena_layout(void);
 extern void hellfire_camera_init(void);
 extern void effect_set_map_color_mod(s32);
-extern u8 *effect_task_alloc(void (*)(void));
-extern void effect_task_enqueue(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void animated_particle_pool_init(void *, s32);
@@ -31,7 +31,7 @@ s32 hellfire_scene_start(void)
 {
     u8 *s1;
     P8PppMgr *s0;
-    u8 *p;
+    P8Task *task;
 
     op_oef2_set2(g_sound_oef2_data);
     s1 = g_work_mem;
@@ -47,12 +47,12 @@ s32 hellfire_scene_start(void)
     hellfire_camera_init();
     effect_set_map_color_mod(1);
     effect_script_start(&g_scene_script, g_scene_script_code);
-    p = effect_task_alloc(hellfire_script_task);
-    p[0x18] = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(hellfire_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
     animated_particle_pool_init(s1 + 0x210000, 0x200);
-    p = effect_task_alloc(hellfire_particle_task);
-    p[0x18] = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(hellfire_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

@@ -71,7 +71,7 @@ typedef struct Ovl09493Work {
 extern u8 g_explosion_success_sound_cmds[];
 extern u8 g_explosion_miss_sound_cmds[];
 extern Ovl09493Cfg g_targets;
-extern void energy_rain_targets_knockback_task(void);
+extern void energy_rain_targets_knockback_task(P8Task *);
 extern Ovl09493Work *g_scene_work;
 
 struct Chr;
@@ -81,8 +81,8 @@ extern float effect_target_get_width(s32);
 extern void effect_target_get_root_mtx(s32, float *);
 extern s32 effect_target_can_move(s32);
 extern void effect_target_set_org_mtx(s32, float *);
-extern u8 *effect_task_alloc(void (*)(void));
-extern void effect_task_enqueue(u8 *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void effect_color_flash_start(Ovl09493Fade *, s32);
@@ -102,7 +102,7 @@ void energy_rain_explosion_start(void) {
     Ovl09493Sub1130 *sub1130;
     Ovl09493Item *item;
     s32 i;
-    u8 *p;
+    P8Task *task;
 
     if (work->unk572C != 0) {
         idx = 0;
@@ -188,9 +188,9 @@ void energy_rain_explosion_start(void) {
         }
     }
 
-    p = effect_task_alloc(energy_rain_targets_knockback_task);
-    p[0x18] = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(energy_rain_targets_knockback_task);
+    task->group = 1;
+    effect_task_enqueue(task);
     effect_screen_fade_gray_start(&work->unk1210, 30, 50, 0.5f, 1.0f);
     work->unk1210 = 0.6f;
     op_et_weapon_afterimage_fade(work->unk5728);
