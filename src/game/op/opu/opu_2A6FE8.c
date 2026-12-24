@@ -1711,366 +1711,250 @@ void op_ota_encount1_draw(void *arg0, void *slot)
 }
 
 /* op_ota_encount1_surface_make (tier-1 VU0: one vsqrt sequence).
- * DEBT(REG): `...` variables pin temporaries to the registers of the original.
- * DEBT(ORDER): every empty `__asm__ volatile("" ...)` / `__asm__("" ...)` statement is a code-free scheduling
- * barrier or allocation hint; none of them emits an instruction. */
+ * The empty `__asm__` statements at the quad colour emit no instruction: they give the registers and the order of
+ * the original there. */
 extern float eff_sin_t[];
+
+#define ENC_VERTICES(omd) ((Vec4 *)((u8 *)(omd) + (omd)->va))
+#define ENC_NORMALS(omd) ((Vec4 *)((u8 *)(omd) + (omd)->na))
 
 void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th)
 {
     OmdH *out = &surface->model;
+    OmdPrimH *sub = out->prim;
+    void *scale, *local, *projection;
+    OmdGT4L *quads = surface->quads;
+    OmdGT4L *p;
     float mtx[16];
     s32 scr[4];
     float vec[4];
-    void *scale;
-    void *local;
-    void *projection;
-    OmdGT4L *pkt;
-    OmdPrimH *sub;
-    int i;
-    int j;
-    Vec4 *r;
-    register s32 vertexOffset __asm__("$13"); /* DEBT(REG): retain the vertex offset in t5 across the first pass. */
-    float f8, f9;
-    float acc;
-    Vec4 *q;
-    float c;
-    s32 n;
-    float x1;
-    u64 tex0;
-    register uptr t __asm__("$2"); /* DEBT(REG): reuse v0 for table indices, cosine pointer, and vertex base. */
-    register u32 a4 __asm__("$4"); /* DEBT(REG): reuse a0 for wrapped cosine index. */
-    register s32 idx __asm__("$6"); /* DEBT(REG): reuse a2 for wave angle mask and quad vertex index. */
+    Vec4 *q; /* a vertex */
+    Vec4 *r; /* a normal */
+    int n;     /* a table index, then the first point of a row of quads */
+    int i, j;
+    int index; /* a table index, then a point, then the opacity */
+    int angle, phase;
+    int prev; /* direction of the segment before */
+    float turn; /* the wave, then the direction of a segment */
+    float turnStep;
+    float size, sizeStep; /* the distance from the centre, or the height of the wave */
+    float height;
+    float radius;
+    float cx, cy;     /* centre of the texture */
+    float sx, sy;     /* texture units for one unit of length */
+    float x2, y2;
+    float y;
+    u32 bits;
 
-    register s32 pointCount __asm__("$11") = ENC_POINT_COUNT; /* DEBT(REG): reuse t3 for both point counts. */
-    register s32 primitiveType __asm__("$10") = OMD_GT4L; /* DEBT(REG): set the group type from t2. */
-
-    pkt = surface->quads;
-    sub = out->prim;
-    out->pc = ENC_QUAD_COUNT;
+    out->flag = 0x10;
+    out->pa = offsetof(OmdH, prim);
     out->va = offsetof(EncSurface, vertices);
     out->na = offsetof(EncSurface, normals);
-    out->vc = pointCount;
-    out->flag = 0x10;
-    out->nc = pointCount;
-    out->pa = offsetof(OmdH, prim);
+    out->pc = ENC_QUAD_COUNT;
+    out->vc = ENC_POINT_COUNT;
+    out->nc = ENC_POINT_COUNT;
     local = th->local;
     scale = th->scale;
     projection = th->projection;
-    sub->ptype = primitiveType;
+    sub->ptype = OMD_GT4L;
     sub->pc = out->pc;
-    /* DEBT(FAKE): the second definition in the quad loop keeps this copy in a1. */
-    tex0 = src->tex0;
-    *(u64 *)&sub->tex0 = tex0; /* DEBT(CAST): aligned TEX0 store before publishing the group count. */
-    {
-    Vec4 *pa;
-    r = (Vec4 *)((u8 *)out + out->na);
-    {
-        s32 tA = out->va;
-        pa = (Vec4 *)((u8 *)out + tA);
-        vertexOffset = tA;
-    }
+    *(u64 *)&sub->tex0 = src->tex0; /* DEBT(CAST): aligned TEX0 store */
+
+    q = ENC_VERTICES(out);
+    r = ENC_NORMALS(out);
     for (i = 0; i <= ENC_SECTORS; i++) {
-        /* DEBT(REG)/DEBT(ORDER): table pointers in the temporaries of the original, computed in its order
-         * (empty asm statements are scheduling barriers) */
-        register s32 a8 __asm__("$3") = i << 8; /* DEBT(REG): hold the angular step in v1. */
-        u32 po;
-        float *ps;
-        po = i << 10;
-        t = a8 + 0x400;
-        __asm__("" : "+r"(t) :  : "memory");
-        f9 = 0.0f;
-        a4 = t & 0xFFF;
-        f8 = A->params[0].xyz[0];
-        a4 <<= 2;
-        __asm__("");
-        ps = (float *)((u8 *)eff_sin_t + po);
-        t = (uptr)((u8 *)eff_sin_t + a4);
-        for (j = ENC_SEGMENTS; j >= 0; j--) {
-            r->x = *(float *)t;
-            r->y = *ps;
+        angle = i << 8;
+        phase = (angle + 0x400) & 0xFFF;
+        size = 0.0f;
+        sizeStep = A->params[0].xyz[0];
+        for (j = 0; j < ENC_RING_POINTS; j++) {
+            float x;
+
+            r->x = eff_sin_t[phase];
+            r->y = eff_sin_t[angle];
             r++;
-            {
-                float tc = *(float *)t;
-                float ts = *ps;
-                tc = tc * f9;
-                c = ts * f9;
-                pa->x = tc;
-                pa->y = c;
-            }
-            pa++;
-            f8 += A->params[0].xyz[1];
-            f9 += f8;
+            x = eff_sin_t[phase] * size;
+            y = eff_sin_t[angle] * size;
+            q->x = x;
+            q->y = y;
+            q++;
+            sizeStep += A->params[0].xyz[1];
+            size += sizeStep;
         }
     }
-    }
-    {
-        float g4;
-        register float g3 __asm__("$f3"); /* DEBT(REG): retain the evolving wave angle in f3. */
-        /* DEBT(REG): loop invariants and temporaries in the registers of the original */
-        float *sinb;
-        u8 *base;
-        /* DEBT(FAKE): the table address is materialised again here (not shared with the first loop) */
-        /* DEBT(ORDER): empty asm statements keep the statement order of the original */
-        MIPS_HI(t, eff_sin_t);
-        f9 = B->params[1].xyz[0];
-        f8 = B->params[1].xyz[1];
-        __asm__("");
-        MIPS_LO(sinb, t, eff_sin_t);
-        __asm__("" : "+r"(vertexOffset) : "r"(sinb)); /* DEBT(FAKE): keeps out + vertexOffset from being shared across the sections */
-        g3 = B->params[0].xyz[0];
-        i = 0;
-        g4 = B->params[0].xyz[1];
-        base = (u8 *)out + vertexOffset;
-        __asm__ volatile("" : "+r"(base));
-        for (; i < ENC_RING_POINTS; i++) {
-            float y;
-            float c2, one;
-            u32 bits;
-            idx = (s32)g3 & 0xFFF;
-            y = sinb[idx] * f9;
-            q = (Vec4 *)base + i;
-            if (idx < 0x800) {
-                n = idx / 2;
-            } else {
-                n = idx - 0x800;
-                n = n / 2;
-            }
+
+    size = B->params[1].xyz[0];
+    sizeStep = B->params[1].xyz[1];
+    turn = B->params[0].xyz[0];
+    turnStep = B->params[0].xyz[1];
+    for (i = 0; i < ENC_RING_POINTS; i++) {
+        index = (s32)turn;
+        index &= 0xFFF;
+        height = eff_sin_t[index] * size;
+        q = ENC_VERTICES(out) + i;
+        if (index < 0x800) {
+            n = index / 2;
             n += 0x200;
-            __asm__("" : "+r"(n), "+r"(vertexOffset)); /* DEBT(ORDER): finish the angle before reading the sine table. */
-            c = sinb[n];
-            c2 = c * c;
-            /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
-            OPU_UNUSED_SQRT(c2, bits);
-            one = 1.0f;
-            for (j = ENC_SECTORS; j >= 0; j--) {
-                q->z = y;
-                q->w = one;
-                q += ENC_RING_POINTS;
-            }
-            f8 += B->params[1].xyz[2];
-            g4 += B->params[0].xyz[2];
-            f9 += f8;
-            g3 += g4;
+        } else {
+            n = index - 0x800;
+            n = n / 2;
+            n += 0x200;
         }
+        y = eff_sin_t[n];
+        /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
+        OPU_UNUSED_SQRT(y * y, bits);
+        for (j = 0; j <= ENC_SECTORS; j++) {
+            q->z = height;
+            q->w = 1.0f;
+            q += ENC_RING_POINTS;
+        }
+        sizeStep += B->params[1].xyz[2];
+        size += sizeStep;
+        turnStep += B->params[0].xyz[2];
+        turn += turnStep;
     }
-    {
-        float deg;
-        s32 prev;
-        s32 cur;
-        register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
-        q = (Vec4 *)((u8 *)out + vertexOffset);
-        deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
-        prev = (s32)deg;
-        prev = (prev - 0x400) & 0xFFF;
-        for (i = 0; i < ENC_RING_POINTS; i++) {
-            s32 sum;
-            /* DEBT(FAKE): one extra (code-free) statement keeps this loop above the loop pass's size threshold, so
-             * the constant 0x18 stays inside the loop as in the original */
-            __asm__(""); /* DEBT(ORDER): keep the segment limit in the loop. */
-            if (i == 0) {
-                cur = prev;
-                off = 0;
+
+    q = ENC_VERTICES(out);
+    turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
+    prev = (s32)turn;
+    prev = (prev - 0x400) & 0xFFF;
+    for (i = 0; i < ENC_RING_POINTS; i++) {
+        if (i == 0) {
+            index = prev;
+        } else {
+            if (i == ENC_SEGMENTS) {
+                /* there is no next point: the direction of the last segment stays */
+                q = ENC_VERTICES(out) + i; /* DEBT(FAKE): not read afterwards; the original has it */
             } else {
-                if (i == ENC_SEGMENTS) {
-                    off = ENC_SEGMENTS * sizeof(Vec4);
-                } else {
-                    t = (uptr)((u8 *)out + out->va);
-                    off = i << 4;
-                    q = (Vec4 *)((u8 *)t + off);
-                    __asm__("" : "+r"(q)); /* DEBT(ORDER): hold the vertex address before loading the next point. */
-                    deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
-                }
-                cur = (s32)deg;
-                cur = (cur - 0x400) & 0xFFF;
+                q = ENC_VERTICES(out) + i;
+                turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
             }
-            if (cur >= 0x800) {
-                cur -= 0x1000;
-            }
-            if (prev >= 0x800) {
-                prev -= 0x1000;
-            }
-            sum = cur + prev;
-            r = (Vec4 *)((u8 *)out + out->na + off);
-            prev = (sum / 2) & 0xFFF;
-            x1 = eff_sin_t[prev];
-            c = eff_sin_t[(prev + 0x400) & 0xFFF];
-            for (j = ENC_SECTORS; j >= 0; j--) {
-                r->x *= x1;
-                r->y *= x1;
-                r->z = c;
-                r += ENC_RING_POINTS;
-            }
+            index = (s32)turn;
+            index = (index - 0x400) & 0xFFF;
+        }
+        if (index >= 0x800) {
+            index -= 0x1000;
+        }
+        if (prev >= 0x800) {
+            prev -= 0x1000;
+        }
+        prev = ((index + prev) / 2) & 0xFFF;
+        r = ENC_NORMALS(out) + i;
+        x2 = eff_sin_t[prev];
+        y = eff_sin_t[(prev + 0x400) & 0xFFF];
+        for (j = 0; j <= ENC_SECTORS; j++) {
+            r->x *= x2;
+            r->y *= x2;
+            r->z = y;
+            r += ENC_RING_POINTS;
         }
     }
-    acc = 0.0f;
-    {
-        f8 = A->params[0].xyz[0];
-        for (i = ENC_SEGMENTS; i >= 0; i--) {
-            f8 += A->params[0].xyz[1];
-            acc += f8;
-        }
+
+    radius = 0.0f;
+    sizeStep = A->params[0].xyz[0];
+    for (i = 0; i < ENC_RING_POINTS; i++) {
+        sizeStep += A->params[0].xyz[1];
+        radius += sizeStep;
     }
     op_mul_m(mtx, local, scale);
     op_mul_m(mtx, projection, mtx);
-    {
-        float k;
-        float nacc;
-        float cx, cy, x2, y1, y2;
-        float sy, sx;
-        MMI_SQ_ZERO(0, vec);
-        k = 0.0001220703125f;
-        op_rtp_w1(scr, mtx, vec);
-        nacc = -acc;
-        vec[0] = acc;
-        cx = (float)(scr[0] - 0x7000) * k;
-        cy = (float)(scr[1] - 0x7300) * k;
-        op_rtp_w1(scr, mtx, vec);
-        vec[0] = nacc;
-        x2 = (float)(scr[0] - 0x7000) * k;
-        op_rtp_w1(scr, mtx, vec);
-        x1 = (float)(scr[0] - 0x7000) * k;
-        MMI_SQ_ZERO(0, vec);
-        vec[1] = acc;
-        op_rtp_w1(scr, mtx, vec);
-        x2 = x2 - cx;
-        vec[1] = nacc;
-        y1 = (float)(scr[1] - 0x7300) * k;
-        op_rtp_w1(scr, mtx, vec);
-        y2 = (float)(scr[1] - 0x7300) * k;
-        if (x2 < 0.0f) {
-            x2 = 0.0f - x2;
-        }
-        x1 = x1 - cx;
-        if (x1 < 0.0f) {
-            x1 = 0.0f - x1;
-        }
-        y1 = y1 - cy;
-        if (y1 < 0.0f) {
-            y1 = 0.0f - y1;
-        }
-        y2 = y2 - cy;
-        if (y2 < 0.0f) {
-            y2 = 0.0f - y2;
-        }
-        {
-            float den = acc + acc;
-            x2 = (x2 + x1) / den;
-            y1 = (y1 + y2) / den;
-        }
-        sx = x2;
-        sy = y1;
-        {
-            float s = A->params[0].xyz[0];
-            float d = A->params[0].xyz[1];
-            OmdGT4L *p = pkt;
-            register int inext __asm__("$12"); /* DEBT(REG)/DEBT(ORDER): i + 1, computed where the original does */
-            for (i = 0; i < ENC_SECTORS; i = inext) {
-                s32 a8 = i << 8;
-                u32 po;
-                u32 ib;
-                u32 ic;
-                float *pc0;
-                float *ps0;
-                float *ps1;
-                float c0;
-                float s0;
-                float c1;
-                float s1;
-                /* DEBT(ORDER): empty asm statements keep the statement order of the original */
-                po = i << 10;
-                t = a8 + 0x400;
-                n = i * ENC_RING_POINTS;
-                __asm__ volatile("" : "+r"(t) : "r"(n));
-                a4 = t & 0xFFF;
-                ib = a8 + 0x100;
-                ic = a4 + 0x100;
-                ib &= 0xFFF;
-                ic &= 0xFFF;
-                ib <<= 2;
-                a4 <<= 2;
-                ic <<= 2;
-                pc0 = (float *)((u8 *)eff_sin_t + a4);
-                ps0 = (float *)((u8 *)eff_sin_t + po);
-                t = (uptr)((u8 *)eff_sin_t + ic);
-                ps1 = (float *)((u8 *)eff_sin_t + ib);
-                c0 = *pc0;
-                inext = i + 1;
-                s0 = *ps0;
-                f8 = s;
-                c1 = *(float *)t;
-                j = 0;
-                s1 = *ps1;
-                f9 = 0.0f;
-                for (; j < ENC_SEGMENTS; j++) {
-                    s32 fade;
-                    s32 nextCorner;
-                    s32 nextPoint;
-                    s32 nextRow;
-                    u64 col;
-                    u64 al;
-                    float ax, ay, bx, by, dy;
-                    float cx2;
-                    float cy2;
-                    float dx;
-                    float x;
-                    float y;
-                    idx = n + j;
-                    nextCorner = idx + ENC_RING_POINTS + 1;
-                    nextPoint = idx + 1;
-                    nextRow = idx + ENC_RING_POINTS;
-                    p->vertex[0] = idx;
-                    p->normal[0] = idx;
-                    p->normal[1] = nextPoint;
-                    p->normal[2] = nextRow;
-                    p->normal[3] = nextCorner;
-                    p->vertex[1] = nextPoint;
-                    p->vertex[2] = nextRow;
-                    p->vertex[3] = nextCorner;
-                    fade = (j << 7) / ENC_SEGMENTS;
-                    idx = 0x80 - fade;
-                    /* DEBT(FAKE): tex0 is named as an output of this empty statement (no instruction writes
-                     * it, and it is not read afterwards); see the header copy at the top */
-                    al = (u64)(idx & 0xFF) << 24;
-                    __asm__ volatile("" : "=r"(tex0)); /* DEBT(ORDER) */
-                    col = 0x808080;
-                    __asm__ volatile("" : "+r"(col), "+f"(f9)); /* DEBT(ORDER): prevent loop.c from hoisting 0x808080 */
-                    col |= al;
-                    /* DEBT(FAKE): orig emits andi+dsll (64-bit u64); plain C p->color[0..3] narrows col and interleaves mul.s */
-                    MIPS_FILL_4W(p, col);
-                    x = c0 * f9;
-                    y = s0 * f9;
-                    f8 += d;
-                    ax = x * sx;
-                    ay = y * sy;
-                    x = c1 * f9;
-                    y = s1 * f9;
-                    f9 += f8;
-                    bx = x * sx;
-                    by = y * sy;
-                    x = c0 * f9;
-                    y = s0 * f9;
-                    cx2 = x * sx;
-                    cy2 = y * sy;
-                    x = c1 * f9;
-                    y = s1 * f9;
-                    dx = x * sx;
-                    dy = y * sy;
-                    p->uv[0].u = (s32)((ax + cx) * 4096.0f);
-                    p->uv[0].v = (s32)((ay + cy) * 4096.0f);
-                    p->uv[2].u = (s32)((bx + cx) * 4096.0f);
-                    p->uv[2].v = (s32)((by + cy) * 4096.0f);
-                    p->uv[1].u = (s32)((cx2 + cx) * 4096.0f);
-                    p->uv[1].v = (s32)((cy2 + cy) * 4096.0f);
-                    p->uv[3].u = (s32)((dx + cx) * 4096.0f);
-                    p->uv[3].v = (s32)((dy + cy) * 4096.0f);
-                    p++;
-                }
-            }
-            ((OmdPrimH *)p)->ptype = -1;
+    MMI_SQ_ZERO(0, vec);
+    op_rtp_w1(scr, mtx, vec);
+    cx = (float)(scr[0] - 0x7000) / 8192.0f;
+    cy = (float)(scr[1] - 0x7300) / 8192.0f;
+    vec[0] = radius;
+    op_rtp_w1(scr, mtx, vec);
+    sx = (float)(scr[0] - 0x7000) / 8192.0f;
+    vec[0] = -radius;
+    op_rtp_w1(scr, mtx, vec);
+    x2 = (float)(scr[0] - 0x7000) / 8192.0f;
+    MMI_SQ_ZERO(0, vec);
+    vec[1] = radius;
+    op_rtp_w1(scr, mtx, vec);
+    sy = (float)(scr[1] - 0x7300) / 8192.0f;
+    vec[1] = -radius;
+    op_rtp_w1(scr, mtx, vec);
+    y2 = (float)(scr[1] - 0x7300) / 8192.0f;
+    sx -= cx;
+    if (sx < 0.0f) {
+        sx = 0.0f - sx;
+    }
+    x2 -= cx;
+    if (x2 < 0.0f) {
+        x2 = 0.0f - x2;
+    }
+    sy -= cy;
+    if (sy < 0.0f) {
+        sy = 0.0f - sy;
+    }
+    y2 -= cy;
+    if (y2 < 0.0f) {
+        y2 = 0.0f - y2;
+    }
+    sx = (sx + x2) / (radius + radius);
+    sy = (sy + y2) / (radius + radius);
+
+    p = quads;
+    for (i = 0; i < ENC_SECTORS; i++) {
+        angle = i << 8;
+        phase = (angle + 0x400) & 0xFFF;
+        n = i * ENC_RING_POINTS;
+        sizeStep = A->params[0].xyz[0];
+        size = 0.0f;
+        for (j = 0; j < ENC_SEGMENTS; j++) {
+            u64 color;
+            register u64 alpha __asm__("$6"); /* DEBT(REG): the opacity stays in the register of index */
+            float x00, y00, x01, y01, x10, y10, x11, y11;
+            float x;
+
+            index = n + j;
+            p->normal[0] = index;
+            p->vertex[0] = index;
+            p->normal[1] = index + 1;
+            p->normal[2] = index + ENC_RING_POINTS;
+            p->normal[3] = index + ENC_RING_POINTS + 1;
+            p->vertex[1] = index + 1;
+            p->vertex[2] = index + ENC_RING_POINTS;
+            p->vertex[3] = index + ENC_RING_POINTS + 1;
+            index = 0x80 - (j << 7) / ENC_SEGMENTS;
+            __asm__ volatile("" : "=r"(alpha) : "0"(index)); /* DEBT(REG): alpha = index, without a register preference */
+            alpha = (alpha & 0xFF) << 24;
+            __asm__ volatile("" : : "r"(n)); /* DEBT(REG): one more use of n, which gives it $10 before j */
+            color = 0x808080;
+            __asm__ volatile("" : "+r"(color)); /* DEBT(ORDER): load the constant here, for every quad */
+            color |= alpha;
+            MIPS_FILL_4W(p, color);
+            x = eff_sin_t[phase] * size;
+            y = eff_sin_t[angle] * size;
+            x00 = x * sx;
+            y00 = y * sy;
+            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
+            x10 = x * sx;
+            y10 = y * sy;
+            sizeStep += A->params[0].xyz[1];
+            size += sizeStep;
+            x = eff_sin_t[phase] * size;
+            y = eff_sin_t[angle] * size;
+            x01 = x * sx;
+            y01 = y * sy;
+            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
+            x11 = x * sx;
+            y11 = y * sy;
+            p->uv[0].u = (s32)((x00 + cx) * 4096.0f);
+            p->uv[0].v = (s32)((y00 + cy) * 4096.0f);
+            p->uv[2].u = (s32)((x10 + cx) * 4096.0f);
+            p->uv[2].v = (s32)((y10 + cy) * 4096.0f);
+            p->uv[1].u = (s32)((x01 + cx) * 4096.0f);
+            p->uv[1].v = (s32)((y01 + cy) * 4096.0f);
+            p->uv[3].u = (s32)((x11 + cx) * 4096.0f);
+            p->uv[3].v = (s32)((y11 + cy) * 4096.0f);
+            p++;
         }
     }
-    return (u8 *)out + out->na + out->nc * sizeof(Vec4);
+    ((OmdPrimH *)p)->ptype = -1;
+    return ENC_NORMALS(out) + out->nc;
 }
 
 
