@@ -665,7 +665,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         p += 1;
         break;
     case 0x6000:
-        /* DEBT(CAST): The direct entry takes only arg0 and ignores the extra EE argument register. */
+        /* The handler takes only the first of the two arguments that op_func_final_set passes on, as an integer: depth 0. */
         op_func_final_set((OpTimedHandler)op_zbuf_fill, 0, 0, 1);
         p += 1;
         break;
