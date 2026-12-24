@@ -1,8 +1,9 @@
 /* Draws the Delta Attack of the Magus Sisters: the particles, then the fades and flashes of the running phase.
  * The includer defines DELTA_ATTACK_DRAW, and DELTA_ATTACK_SHORT for the short form: it fades in at its start and in
- * the burst, where all times are 30 frames later. */
+ * the burst, where all times are 30 frames later.
+ * Include it behind update_formation_scene.inc.c, in the same file: gcc keeps the widest mode in which a register was
+ * set for the rest of the file, so this function saves $16 with sq because the scene had a 128-bit value in it. */
 #include "particle_runtime.h"
-#include "oef_overlay.h"
 
 #ifdef DELTA_ATTACK_SHORT
 #define BURST_DELAY 30
@@ -10,7 +11,7 @@
 #define BURST_DELAY 0
 #endif
 
-extern int g_motion_ready;
+extern u32 g_motion_ready, g_particles_ready, g_scene_state, g_pppUpdatePaused;
 extern Slot80 g_opening_part;
 extern Slot80 g_opening_ground_part;
 extern Slot80 g_map_hidden_part;
@@ -27,16 +28,17 @@ extern Slot80 g_finale_party2_part;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_draw_scene_state;
 extern int g_draw_frame_count;
-extern int g_scene_state;
-extern int g_particles_ready;
 extern s16 g_opening_frame;
 extern s16 g_gather_frame;
 extern s16 g_beam_triangle_frame;
 extern s16 g_burst_frame;
 extern s16 g_sparks_frame;
 extern void *g_saved_ppp_packet_ptr;
-extern u8 g_ppp_packet_mem[];
+extern u8 g_ppp_packet_mem[], *g_pppPacketPtr;
+extern u8 g_pppScreenMatrix[], g_pppCameraMatrix[];
 
+void MsCopyScreenMatrix(void *);
+void MsCopyCameraMatrix(void *);
 void op_zbuf_fill(int);
 void scene_draw_formation_ground_model(void);
 void scene_ppp_step_part(void *);
@@ -47,8 +49,6 @@ void scene_sprite_pool_draw(void);
 
 int DELTA_ATTACK_DRAW(void)
 {
-    /* DEBT(REG): reserve s0 to reproduce the saved register set. */
-    register u_long128 _s0 __asm__("$16");
     if (g_motion_ready == 0) {
         return 0;
     }
@@ -125,8 +125,6 @@ int DELTA_ATTACK_DRAW(void)
         }
         break;
     }
-    /* DEBT(FAKE): force the original s0 save and restore with a dummy output. */
-    __asm__ volatile("" : "=r"(_s0));
     scene_sprite_pool_draw();
     if (g_pppUpdatePaused == 0) {
         g_draw_scene_state = g_scene_state;

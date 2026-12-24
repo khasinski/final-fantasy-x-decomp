@@ -4244,23 +4244,23 @@
       9559
     ],
     "text_start": "0x01B072A8",
-    "text_end": "0x01B0AD84",
+    "text_end": "0x01B0B0C8",
     "rodata_start": "0x01B0B760",
-    "functions": 1,
-    "discovered_code_bytes": 15068,
+    "functions": 2,
+    "discovered_code_bytes": 15900,
     "cflags": [
       "-O2",
       "-Btools/cc/ee-as-delay-r5900/"
     ],
     "syms": {
-      "D_01B00128": "0x01B00128",
-      "D_01B009F0": "0x01B009F0",
-      "D_01B00A00": "0x01B00A00",
-      "D_01B00A10": "0x01B00A10",
-      "D_01B00A1C": "0x01B00A1C",
-      "D_01B00A20": "0x01B00A20",
-      "D_01B00A24": "0x01B00A24",
-      "D_01B00B08": "0x01B00B08",
+      "g_particle_prop_ops": "0x01B00128",
+      "g_black_color": "0x01B009F0",
+      "g_party_curve_styles": "0x01B00A00",
+      "g_party_curve_colors": "0x01B00A10",
+      "g_resource_ready": "0x01B00A1C",
+      "g_ready_sent": "0x01B00A20",
+      "g_motion_ready": "0x01B00A24",
+      "g_opening_camera_script": "0x01B00B08",
       "g_gather_script": "0x01B00CE0",
       "g_gather_effects": "0x01B00D58",
       "g_climb_script": "0x01B00DB8",
@@ -4299,7 +4299,6 @@
       "g_opening_ground_part": "0x01B0C880",
       "g_map_hidden_part": "0x01B0C900",
       "g_party_parts": "0x01B0C980",
-      "g_formation_trails": "0x01B0C9C0",
       "g_gather_shrink_part": "0x01B0CB00",
       "g_world_origin_part": "0x01B0CB80",
       "g_ascent_flash_part": "0x01B0CC00",
@@ -4408,7 +4407,16 @@
       "scene_camera_start_script": "0x01B06918",
       "scene_camera_seq_step": "0x01B06968",
       "dptoli": "0x002EC2A0",
-      "scene_camera_seq_stop": "0x01B06958"
+      "scene_camera_seq_stop": "0x01B06958",
+      "scene_draw_formation_ground_model": "0x01B07190",
+      "g_ppp_packet_mem": "0x01D98DF0",
+      "scene_ppp_step_part": "0x01B04720",
+      "g_draw_scene_state": "0x01B0D1B8",
+      "scene_screen_fade_in_draw": "0x01B047B8",
+      "scene_screen_flash_draw": "0x01B048A8",
+      "scene_sprite_pool_draw": "0x01B06038",
+      "g_draw_frame_count": "0x01B0D1B0",
+      "g_saved_ppp_packet_ptr": "0x01B1DBAC"
     }
   }
 ]
