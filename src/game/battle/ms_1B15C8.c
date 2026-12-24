@@ -802,7 +802,7 @@ int MsAtelCamRegist(BattleEffectScript *o) {
         MsAtelActorWorkInit(2, 0, 0);
         MsAtelActorWorkInit(2, 0, 1);
         MsAtelActorWorkInit(2, 0, 2);
-        g_MsAtelCamScript = (ScrBlobQ *)((u8 *)o + o->scriptOffset);
+        g_MsAtelCamScript = (u8 *)o + o->scriptOffset;
         g_MsAtelCamRequestTable = (MsAtelRequestTable *)((u8 *)o + o->requestTableOffset);
         MsAtelRegist(2, 0, g_MsAtelCamScript);
         MsAtelSetUp(2);
@@ -813,19 +813,14 @@ int MsAtelCamRegist(BattleEffectScript *o) {
 }
 
 void MsAtelCamInit(void) {
-    MsAtelRegistry *registry = g_MsAtelRegistry;
-    s8 *active = &g_MsAtelCamActive;
-    ScrBlobQ **script = &g_MsAtelCamScript;
-
-    __asm__("" : : "r"(registry)); /* DEBT(ORDER): form the three addresses before the first store. */
-    *script = 0;
-    *active = 0;
+    g_MsAtelCamActive = 0;
+    g_MsAtelCamScript = 0;
     g_MsAtelCamRequestTable = 0;
-    registry[2].count = 0;
-    registry[2].actorWork = 0;
-    registry[2].actorBytes = 0;
-    registry[2].localWork = 0;
-    registry[2].localBytes = 0;
+    g_MsAtelRegistry[2].count = 0;
+    g_MsAtelRegistry[2].actorWork = 0;
+    g_MsAtelRegistry[2].actorBytes = 0;
+    g_MsAtelRegistry[2].localWork = 0;
+    g_MsAtelRegistry[2].localBytes = 0;
 }
 
 void MsAtelCamFree(void) {

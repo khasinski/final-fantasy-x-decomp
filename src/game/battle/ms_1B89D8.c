@@ -908,25 +908,23 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
 }
 
 void MsBuildGearList(int id) {
-    register BtlPlyWin *win __asm__("$5") = btl_ply_win; /* DEBT(REG): keep the window in a1 across both equipment passes. */
-    int k;
+    BtlPlyWin *win = btl_ply_win;
+    int kind;
+    int i;
+    int n;
+    u16 *dst;
 
-    win = &win[id];
-    for (k = 0; k < 2; k++) {
-        u16 *h2 = win->armor;
-        u16 *dst = win->weapons;
-        int i;
-
-        if (k != 0) {
-            dst = h2;
+    for (kind = 0; kind < 2; kind++) {
+        n = 0;
+        if (kind == 0) {
+            dst = win[id].weapons;
+        } else {
+            dst = win[id].armor;
         }
-
-        for (i = 0; i < 0xC8; i++) {
-            SaveEquipment *p = &g_SaveEquipment[i];
-            if (p->occupied != 0 && p->kind == k && p->owner == id && !((p->flags >> 1) & 1)) {
-                *dst++ = i + 0x5000;
+        for (i = 0; i < 200; i++) {
+            if (g_SaveEquipment[i].occupied != 0 && g_SaveEquipment[i].kind == kind && g_SaveEquipment[i].owner == id && !((g_SaveEquipment[i].flags >> 1) & 1)) {
+                dst[n++] = i + 0x5000;
             }
         }
-        __asm__("" : "+r"(win)); /* DEBT(ORDER): recompute the destination for the armor pass. */
     }
 }

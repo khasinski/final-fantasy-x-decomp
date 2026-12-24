@@ -808,41 +808,35 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
 
 int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
 {
+    BattleAction *act;
     int items[2];
+    int n;
     int i;
     int j;
     int cmd;
-    int tgt;
+    int targets;
     int ret;
+    int item;
 
     if (c->readPending != 0) {
         ret = 1;
     } else if (c->params.mixResolved != 0) {
-        ret = (s8)c->fF5 != 0;
+        ret = c->fF5 != 0;
     } else {
-        register BattleAction *sub __asm__("s0"); /* DEBT(REG): retain the first action in s0 across command lookups */
-        int cnt;
-        u32 n = e->actionCount;
-        int ff = 0xFF;
-        items[0] = ff;
-        items[1] = ff;
-        cnt = 0;
-        for (i = 0; i != (int)n;) {
-            u16 *p = &e->actions[i].commandIds[0];
-            for (j = 0; j < 2; j++, p++) {
-                u16 v = *p;
-                if (v != 0xFF && v != 0x311E && v != 0x3001 && cnt < 2) {
-                    items[cnt] = v;
-                    cnt++;
+        items[0] = 0xFF;
+        items[1] = 0xFF;
+        n = 0;
+        for (i = 0; i < e->actionCount; i++) {
+            act = &e->actions[i];
+            for (j = 0; j < 2; j++) {
+                item = act->commandIds[j];
+
+                if (item != 0xFF && item != 0x311E && item != 0x3001 && n < 2) {
+                    items[n++] = item;
                 }
             }
-            i++;
-            if (i >= (int)n) {
-                break;
-            }
         }
-        sub = &e->actions[0];
-        if (cnt < 2) {
+        if (n < 2) {
             MsSaveItemUse(items[0], -1);
             cmd = items[0];
         } else {
@@ -856,43 +850,26 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
             if (items[1] < 0) {
                 items[1] = 0;
             }
-            {
-                MixCommandRow *row;
-                int x = items[0];
-                int y = items[1];
-
-                if (x > y) {
-                    int tmp = x;
-
-                    x = y;
-                    y = tmp;
-                    items[0] = x;
-                    items[1] = y;
-                }
-                row = MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0);
-                cmd = row->commandIds[items[0]];
+            if (items[0] > items[1]) {
+                item = items[0];
+                i = items[1];
+                items[0] = i;
+                items[1] = item;
             }
+            cmd = ((MixCommandRow *)MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0))->commandIds[items[0]];
         }
-        {
-            int one = 1;
-            int ff = 0xFF;
-            /* DEBT(REG): hold the actor ID in a0 for MsGetCommandTarget. */
-            register int a0 __asm__("$4");
-            e->actions[0].commandIds[0] = cmd;
-            e->actionCount = one;
-            a0 = id;
-            /* DEBT(ORDER): prepare the actor before clearing the second command. */
-            __asm__("" : "+r"(a0));
-            sub->commandIds[1] = ff;
-            tgt = MsGetCommandTarget(a0, cmd, -1, 1);
-        }
-        sub->targets = tgt;
-        MsSetTargetDir(id, tgt);
-        if (tgt != 0 && cnt >= 2) {
+        act = e->actions;
+        e->actionCount = 1;
+        act->commandIds[0] = cmd;
+        act->commandIds[1] = 0xFF;
+        targets = MsGetCommandTarget(id, cmd, -1, 1);
+        act->targets = targets;
+        MsSetTargetDir(id, targets);
+        if (targets != 0 && n >= 2) {
             MsSetSaveCommand(id, cmd, 1);
         }
-        ret = tgt == 0;
         c->params.mixResolved = 1;
+        ret = targets == 0;
     }
     return ret;
 }

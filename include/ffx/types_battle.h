@@ -644,7 +644,7 @@ typedef struct BtlChr {
     s8 motionPlaying;
     s8 hitTerminateFlag; /* stat_hit_terminate_flag */
     s8 fF4;
-    u8 fF5;
+    s8 fF5;
     s8 dying;
     u8 neckTargetFlag; /* stat_neck_target_flag */
     u8 headTargetId;

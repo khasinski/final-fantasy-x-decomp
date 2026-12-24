@@ -366,7 +366,7 @@ extern BattleSoundBank *g_MsBtlReadSoundBank;
 extern MsAtelRegistry g_MsAtelRegistry[3];
 extern s32 g_MsAtelRequestCount;
 extern s8 g_MsAtelCamActive;
-extern ScrBlobQ *g_MsAtelCamScript;
+extern void *g_MsAtelCamScript;
 extern MsAtelRequestTable *g_MsAtelCamRequestTable;
 extern u8 *g_MsBtlChrMemBase; /* 31 BtlChr records (0xC50 each), allocated by MsBtlChrGetMem */
 extern BtlChr *g_MsBtlMonTable;
