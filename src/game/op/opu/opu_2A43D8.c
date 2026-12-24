@@ -1029,7 +1029,6 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         {
             MdcModelEntry *modelEntry;
             int entryIndex;
-            float *fp;
             u_long128 tmp;
 
             slot = th->m80[0];

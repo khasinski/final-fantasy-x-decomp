@@ -2584,7 +2584,6 @@ u16 *opu_file(ScriptThread *th, u16 *pc)
     int height;
     int colorCount;
     int number;
-    int idx;
     Chr *chr;
     int imageCount;
     int clutCount;
