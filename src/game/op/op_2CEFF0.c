@@ -34,15 +34,14 @@ void op_oef2_tex_clut_init(void)
 /* DEBT(TYPE): this unit passes full words. The SDK's s16 prototype adds
  * sign extensions to the strip coordinates in op_oef2_texture_load. */
 
-void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
+void op_gs_loadImage(const s16 *operands, u8 *src)
 {
+    const OpImageTransfer *v = (const OpImageTransfer *)operands;
     u16 dbp;
     u16 w;
     int i;
-    const OpImageTransfer *strip;
     u16 lines;
 
-    strip = v; /* DEBT(FAKE): a second pointer keeps the size check's loads out of the strip loop */
     if (v->width * v->height <= 0x3FFFF) {
         sceGsSetDefLoadImage(&g_OpGsLoadImage, v->base, v->bufferWidth, v->format, v->x, v->y, v->width, v->height);
         FlushCache(0);
@@ -52,11 +51,11 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
         return;
     }
     /* Upload large images in strips of 256 lines. */
-    dbp = strip->base;
-    w = strip->width;
+    dbp = v->base;
+    w = v->width;
     lines = 0x100;
-    for (i = 0; i < strip->height; i += 0x100) {
-        sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, strip->bufferWidth, strip->format, strip->x, 0, strip->width,
+    for (i = 0; i < v->height; i += 0x100) {
+        sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, v->bufferWidth, v->format, v->x, 0, v->width,
                       (s16)lines);
         FlushCache(0);
         sceGsSyncPath(0, 0);
