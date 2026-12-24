@@ -12,7 +12,7 @@ extern void effect_apply_damage_all(P8PObj *);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void *effect_target_get_handle(int);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern void effect_target_set_pos(int, void *);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -38,7 +38,7 @@ void spiral_cut_uw_approach_start(void)
     copy_vec(&w->pathEnd, &w->approach);
     w->pathFrames = w->pathDuration = 30;
     w->afterimage = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
-    effect_screen_fade_gray_start(&w->fades[0], 20, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fades[0], 1.0f, 0.5f, 20, 0);
 }
 
 void spiral_cut_uw_move_update(void)
@@ -89,7 +89,7 @@ void spiral_cut_uw_impact_start(void)
     flash->blend = 0x48;
     flash->fix = 0;
     effect_color_flash_start(flash, 20);
-    effect_screen_fade_gray_start(&w->fades[1], 30, 35, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 30, 35);
 }
 
 void spiral_cut_uw_return_start(void)

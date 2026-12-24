@@ -37,7 +37,7 @@ void rainbow_main_task(P8Task *task)
     }
 }
 
-void rainbow_emit_rays_task(void)
+void rainbow_emit_rays_task(P8Task *task)
 {
     float ray_mtx[16];
     float base_mtx[16];

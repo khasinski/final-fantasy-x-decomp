@@ -31,7 +31,7 @@ void zanmato_screen_fade_out_start(void)
     flash->blend = 0x48;
     flash->fix = 0;
     effect_color_flash_start(flash, 0x14);
-    effect_screen_fade_gray_start(&scene->effects.screen.fades[2], 0x1E, 0x6E, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&scene->effects.screen.fades[2], 0.5f, 1.0f, 0x1E, 0x6E);
 }
 
 void zanmato_finisher_flash_start(void)
@@ -67,5 +67,5 @@ void zanmato_finisher_flash_start(void)
     flash->delay = 0x33;
     effect_color_flash_start(flash, 0x1E);
 
-    effect_screen_fade_gray_start(&scene->effects.screen.fades[2], 0x1E, 0x28, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&scene->effects.screen.fades[2], 0.5f, 1.0f, 0x1E, 0x28);
 }

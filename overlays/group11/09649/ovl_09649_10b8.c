@@ -6,7 +6,7 @@ extern ParticleScene9649 *g_scene_work;
 extern int g_ppp_packet_ptr;
 extern int particle_mgr_update(void *, int);
 extern void MsEffectTerminate(int);
-void hellfire_particle_task(void)
+void hellfire_particle_task(P8Task *task)
 {
     ParticleScene9649 *w = g_scene_work;
     if (particle_mgr_update(g_particle_mgr, g_ppp_packet_ptr) == 1 && w->acknowledged == 1) {

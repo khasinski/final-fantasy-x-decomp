@@ -26,7 +26,7 @@ extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern void *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern void anim_particle_pool_set_forces(void *, float, float, int);
 
 void luca_water_spawn_bubble(void *pool, void *shape_anim, float *center)
 {
@@ -53,7 +53,7 @@ int luca_water_saha_bubble_init(void)
     g_bubble_draw_work.draw.color = 0x80808080;
     g_bubble_draw_work.draw.flags = 0x80;
     anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 1000);
-    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0.0f, 0.0f, 0);
     return 1;
 }
 

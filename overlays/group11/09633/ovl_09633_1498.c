@@ -58,7 +58,7 @@ extern void effect_chr_load_start(s32);
 extern void *effect_chr_alloc_with_mgrp(s32);
 extern void mtx_scale_xyz(P8Mtx *, float);
 extern void effect_target_set_org_mtx_scale(s32, float);
-extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, s32, s32);
 extern void effect_color_flash_start(ColorTrack *, s32);
 
 void dark_magus_summon_script_task(P8Task *task);
@@ -283,7 +283,7 @@ void dark_magus_summon_brighten_flash(void)
     MagusSummonWork *work = g_scene_work;
     ColorTrack *flash;
 
-    effect_screen_fade_gray_start(&work->fades[0], 1, 0, 1.0f, 1.2f);
+    effect_screen_fade_gray_start(&work->fades[0], 1.0f, 1.2f, 1, 0);
     flash = &work->flashes[0];
     flash->start[2] = 0xFF;
     flash->start[1] = 0xFF;
