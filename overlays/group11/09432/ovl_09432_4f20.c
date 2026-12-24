@@ -1,14 +1,6 @@
 #include "ego_spark.h"
 #include "ovl_resident.h"
 
-/* Task that lets the character sway; see ego_actor_motion_wait_task. */
-typedef struct EgoActorMotion {
-    EgoTask task;
-    u32 state;                  /* 0x18 */
-    int timer;                  /* 0x1C */
-    EgoChr *chr;                /* 0x20 */
-} EgoActorMotion;
-
 typedef struct SparkDeathScene {
     EgoTask task;
     u32 state;                  /* 0x0018 */

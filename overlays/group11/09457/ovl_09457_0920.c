@@ -54,7 +54,7 @@ int blizzara_fury_scene_init(void)
     P8PObj *ctx;
     int i;
     int delay;
-    float f21;
+    float yaw;
 
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
@@ -64,28 +64,28 @@ int blizzara_fury_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_pick_weighted_hits(order);
     ctx = g_hit_particles;
-    f21 = effect_target_get_yaw(-1);
+    yaw = effect_target_get_yaw(-1);
     g_ground_hit_slot_callbacks[10] = effect_env_tri_draw_shape1;
     g_flying_hit_slot_callbacks[13] = effect_env_tri_draw_shape8;
 
     delay = 0;
     for (i = 0; i < g_targets.total; i++, ctx++) {
         int id = order[i];
-        float f20 = 0.2f;
+        float scale = 0.2f;
         P8HitSound *hit;
 
-        f20 = op_random_p(f20) * f20 + f20;
+        scale = op_random_p(scale) * scale + scale;
         if (effect_target_is_flying(id) == 0) {
-            particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, f20);
+            particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, scale);
             effect_target_get_pos(id, &ctx->trans.v.x, 7);
             ctx->slotCallbacks = g_ground_hit_slot_callbacks;
             ctx->trans.v.y -= 0.5f;
         } else {
-            particle_mgr_start(mgr, ctx, 1, delay, 20, particle_apply_damage, f20);
+            particle_mgr_start(mgr, ctx, 1, delay, 20, particle_apply_damage, scale);
             effect_target_get_pos(id, &ctx->trans.v.x, 5);
             ctx->slotCallbacks = g_flying_hit_slot_callbacks;
         }
-        ctx->rot.v.y = f21;
+        ctx->rot.v.y = yaw;
         ctx->param.chr = effect_target_get_chr_id(id);
         delay += 20;
         hit = (P8HitSound *)(p + 0x1c0000) + i;

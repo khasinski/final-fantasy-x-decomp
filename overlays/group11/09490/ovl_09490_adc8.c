@@ -5,15 +5,6 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef union {
-    u_long128 q;
-    float f[4];
-} VecQ;
-
-typedef struct {
-    VecQ row[4];
-} Mat4;
-
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
@@ -28,11 +19,11 @@ static inline void wrap_angle(float *a, float d) {
 }
 
 void animated_particle_pool_update_gated(P8Task *task) {
-    Mat4 m0;
-    Mat4 m1;
-    Mat4 m2;
-    Mat4 m3;
-    Mat4 m4;
+    float m0[4][4];
+    float m1[4][4];
+    float m2[4][4];
+    float m3[4][4];
+    float m4[4][4];
     s32 i;
     AnimatedParticleSlot *p;
     ShapeDrawParams *draw;
@@ -43,11 +34,11 @@ void animated_particle_pool_update_gated(P8Task *task) {
     }
 
     p = g_animated_particle_pool;
-    effect_copy_screen_camera_mtx(&m1, &m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     active = 0;
     draw = &g_shape_draw_work;
-    draw->matrix = &m3;
-    sceVu0UnitMatrix(&m0);
+    draw->matrix = m3;
+    sceVu0UnitMatrix(m0);
 
     for (i = 0; i < g_animated_particle_pool_size; i++, p++) {
         float sc;
@@ -89,22 +80,22 @@ void animated_particle_pool_update_gated(P8Task *task) {
             sc *= p->scaleFactor;
         }
 
-        m0.row[2].f[2] = sc;
-        m0.row[1].f[1] = sc;
-        m0.row[0].f[0] = sc;
+        m0[2][2] = sc;
+        m0[1][1] = sc;
+        m0[0][0] = sc;
 
         wrap_angle(&p->angle, p->angularVelocity);
-        sceVu0RotMatrixZ(&m3, &m0, p->angle);
-        sceVu0ApplyMatrix(&m3.row[3], &m2, &p->pos);
+        sceVu0RotMatrixZ(m3, m0, p->angle);
+        sceVu0ApplyMatrix(m3[3], m2, &p->pos);
 
         draw->secondMatrix = 0;
         if ((p->flags & 1) != 0) {
-            sceVu0CopyMatrix(&m4, &m3);
-            m4.row[3].f[2] += p->zOffset;
-            sceVu0MulMatrix(&m4, &m1, &m4);
-            draw->secondMatrix = &m4;
+            sceVu0CopyMatrix(m4, m3);
+            m4[3][2] += p->zOffset;
+            sceVu0MulMatrix(m4, m1, m4);
+            draw->secondMatrix = m4;
         }
-        sceVu0MulMatrix(&m3, &m1, &m3);
+        sceVu0MulMatrix(m3, m1, m3);
 
         if (p->colorDuration > 0) {
             s32 t = p->colorFrame;

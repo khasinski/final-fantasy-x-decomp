@@ -7,6 +7,7 @@
 
 extern void EgoVec_visit(EgoShortVisit *);
 
+/* Built without optimization: `register` keeps the parameter out of the stack, so it stands in the original. */
 void EgoRtPos2_visit(register EgoShortVisit *visit)
 {
     EgoVec_visit(visit);

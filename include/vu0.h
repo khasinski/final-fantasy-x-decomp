@@ -104,10 +104,17 @@
 /* 128-bit vector copy through $t0 ($8), matching Square's inline asm copy block. */
 #define MMI_COPY_VEC_T0(dst, src) \
     __asm__ volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory")
+/* DEBT(REG): one copy with a fixed $v0 ($2) instead of a C copy: gcc counts load and store as two uses of its register, retail has one. _MEM for an address that stays base + offset. */
+#define MMI_COPY_VEC_V0(dst, src) \
+    __asm__ volatile("lq $2, 0(%1)\n\tsq $2, 0(%0)" : : "r"(dst), "r"(src) : "$2", "memory")
+#define MMI_COPY_VEC_V0_MEM(dst, src) \
+    __asm__ volatile("lq $2, %1\n\tsq $2, %0" : "=m"(*(u_long128 *)(dst)) : "m"(*(const u_long128 *)(src)) : "$2")
 #else
 #define MMI_COPY_VEC_A3(dst, src) vu0m_copy(dst, src)
 #define MMI_COPY_VEC_A3_SRC_FIRST(dst, src) vu0m_copy(dst, src)
 #define MMI_COPY_VEC_T0(dst, src) vu0m_copy(dst, src)
+#define MMI_COPY_VEC_V0(dst, src) vu0m_copy(dst, src)
+#define MMI_COPY_VEC_V0_MEM(dst, src) vu0m_copy(dst, src)
 #endif
 /* Scale a 3D vector's xyz components by a float scalar on VU0 ($vf4..$vf6, $t0 scratch). */
 #if VU0_ASM

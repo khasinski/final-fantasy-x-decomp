@@ -209,9 +209,9 @@
     "functions": 2,
     "discovered_code_bytes": 424,
     "syms": {
-      "D_01B00784": "0x01B00784",
-      "D_01B00788": "0x01B00788",
-      "D_01B0078C": "0x01B0078C",
+      "g_cue_done": "0x01B00784",
+      "g_ready_sent": "0x01B00788",
+      "g_motion_ready": "0x01B0078C",
       "D_01B00794": "0x01B00794",
       "g_effect_id": "0x01B007A0",
       "D_01B007A8": "0x01B007A8",

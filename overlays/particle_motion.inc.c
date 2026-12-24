@@ -23,9 +23,6 @@ void PARTICLE_UPDATE(void)
     const int stride = sizeof(Particle) / sizeof(float);
     int i;
     for (i = 17; i >= 0; position += stride, velocity += stride, i--, p++) {
-        /* The original aligns this loop entry to eight bytes. */
-        /* DEBT(FAKE): Handwritten template uses .align to control the emitted instructions. */
-        __asm__ volatile(".align 3");
         EMITTER_ADD_VECTOR(velocity, p->acceleration);
         EMITTER_ADD_VECTOR(position, velocity);
         ANGLE(velocity, 0) = advance_angle(SPIN(velocity, 0), ANGLE(velocity, 0));

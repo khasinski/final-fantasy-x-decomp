@@ -4,8 +4,6 @@ game/platform/ffx_2DC580 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DCE38 -Btools/cc/ee-as-delay/ -Wa,-mips4 -malign-loops=2
 # Assemble compiler-emitted angle conversions without extra coprocessor move delays.
 game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-as-delay/ -Wa,-mips4
-# Preserve the cached count and link writes in the list insertion entry.
-game/particle/particle_266A48_266EB8 -fno-schedule-insns -fno-schedule-insns2
 # Period assembler: fills the jr $ra delay slot of whole-function VU0/MMI inline-asm blocks (tools/vu0lift.py).
 game/rc/rcef_19FC00 -Btools/cc/ee-as-delay-r5900/
 game/op/opf_2B0FC0 -Btools/cc/ee-as-delay/
@@ -40,6 +38,7 @@ game/platform/ffx_2DC7D8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC1A0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC2B0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
+game/battle/ms_1ACFD8 -Btools/cc/ee-as-delay-r5900/
 game/battle/battle_1EED50 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # Assembly task helpers start at an address aligned to four bytes.
@@ -103,3 +102,5 @@ sdk/newlib/libc/stdlib/mallocr -DINTERNAL_NEWLIB -DDEFINE_MALLOC
 sdk/newlib/libc/stdlib/freer -DINTERNAL_NEWLIB
 sdk/newlib/libc/stdlib/callocr -DINTERNAL_NEWLIB
 sdk/newlib/libc/stdlib/reallocr -DINTERNAL_NEWLIB
+# Period assembler: puts the dsra32 of an s64 to int conversion into the delay slot of a branch (hd_file_read).
+game/hddcopy -Btools/cc/ee-as-delay/

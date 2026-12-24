@@ -1,56 +1,35 @@
-#include "p6_overlay.h"
+#include "ego_look_ang.h"
 
 extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
 
-typedef struct {
-    EgoNode node;
-    u8 pad1C[0x14];
-    void *p30;
-    void *p34;
-    int w38;
-    int w3C;
-    int w40;
-    u8 pad44[0x0C];
-    u8 b50;
-    u8 b51;
-    u8 b52;
-} Obj8028;
-
-typedef struct {
-    Obj8028 *obj;
-    EgoNode *parent;
-    void *p08;
-    void *p0C;
-} Arg8028;
-
-void EgoLookAng_init(Arg8028 *a)
+void EgoLookAng_init(EgoLookAngInit *a)
 {
-    Obj8028 *o = a->obj;
+    EgoLookAng *o = a->obj;
     EgoNode *p = a->parent;
 
-    o->node.mark = 0xFF;
-    o->node.last = &o->node;
-    o->node.first = &o->node;
-    o->node.parent = p;
-    o->node.b1B = 0;
+    o->base.node.mark = 0xFF;
+    o->base.node.last = &o->base.node;
+    o->base.node.first = &o->base.node;
+    o->base.node.parent = p;
+    o->base.node.b1B = 0;
     if (p != 0) {
-        o->node.next = p;
-        o->node.prev = p->last;
+        o->base.node.next = p;
+        o->base.node.prev = p->last;
         if (p->last == p) {
-            p->first = &o->node;
+            p->first = &o->base.node;
         } else {
-            p->last->next = &o->node;
+            p->last->next = &o->base.node;
         }
-        p->last = &o->node;
+        p->last = &o->base.node;
         p->count++;
     }
-    o->p30 = a->p08;
-    o->w3C = 0;
-    o->w40 = 0;
-    o->p34 = a->p0C;
-    o->b52 = 0;
-    o->b50 = 0;
-    o->b51 = 0;
-    o->w38 = 0;
-    a->obj->node.klass = &g_ego_look_ang_class;
+    o->targetPos = a->target;
+    o->angleOffset[1] = 0;
+    o->angleOffset[2] = 0;
+    o->originPos = a->origin;
+    o->flag52 = 0;
+    o->flag50 = 0;
+    o->flag51 = 0;
+    o->angleOffset[0] = 0;
+    a->obj->base.node.klass = &g_ego_look_ang_class;
 }

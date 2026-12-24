@@ -23,7 +23,7 @@ static __inline__ void call_51e8(void *a, void *b) { void *m[2]; m[0] = a; m[1] 
 
 int draws_sword_init(void)
 {
-    HeapCfg *v0;
+    HeapCfg *cfg;
 
     ego_targets_init_battle();
     g_packet_buf_start = g_packet_buf;
@@ -32,9 +32,9 @@ int draws_sword_init(void)
     D_01B00A38[0x1B] = 1;
     call_51e8(D_01B00A58, 0);
     op_oef2_set2(D_01B00618);
-    v0 = P8ParticleConfig(D_01B00618, 0);
-    g_particle_cfg = v0;
-    _pppInitData(v0, &g_particle_prop_ops);
+    cfg = P8ParticleConfig(D_01B00618, 0);
+    g_particle_cfg = cfg;
+    _pppInitData(cfg, &g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x00100000);
     op_oef2_tex_clut_cue_multi(D_01B00618, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00618, 0, 1000, 2);

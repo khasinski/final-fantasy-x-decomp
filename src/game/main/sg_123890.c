@@ -10,6 +10,3 @@ sptr sg_getnorm(void)
 {
     return g_SgNormTable;
 }
-
-/* The next routine starts on a 16-byte boundary. */
-__asm__(".align 4");

@@ -3,21 +3,31 @@
 
 #include "ffx/types.h"
 
-typedef struct {
-    int id;
-    struct Chr *handle;
-    int motion, motionResult, counter;
-    s16 battleYaw, rotY;
-    u8 pad18[16];
-    float scale;
+/* Battle character of a scene, filled by scene_actor_init_from_chr. */
+typedef struct SceneActor {
+    int id;                     /* 0x00 */
+    struct Chr *handle;         /* 0x04 */
+    int motion, endFrame;       /* 0x08 */
+    int frame;                  /* 0x10 */
+    s16 battleYaw, yaw;         /* 0x14 */
+    u16 phase, age;             /* 0x18 */
+    float width, height;        /* 0x1C */
+    float baseScale;            /* 0x24 */
+    float scale;                /* 0x28 current scale of the matrix */
     u8 pad2C[4];
-    float battlePos[4];
     union {
         float pos[4];
         u_long128 quad;
-    } position;
-    u8 pad50[0x40];
-    u_long128 mat[4];
+    } battlePos;                /* 0x30 */
+    union {
+        float pos[4];
+        u_long128 quad;
+    } position;                 /* 0x40 */
+    float battleMtx[16];        /* 0x50 */
+    union {
+        u_long128 q[4];
+        float f[16];
+    } mtx;                      /* 0x90 */
 } SceneActor;
 
 typedef struct {
@@ -37,10 +47,10 @@ typedef struct {
 typedef struct {
     float pos[4], vel[3], acc[3];
     ShapeAnimation *animation;
-    int flag2C;
+    int inViewSpace;            /* 0x2C pos is a camera-space position: no rotation, no camera matrix */
     void *cb;
     float scale, scaleVel, scaleAcc;
-    s16 unk40, pad42;
+    s16 rotation, pad42;
     u32 color;
     s16 timer, frame;
     u8 pad4C[4];

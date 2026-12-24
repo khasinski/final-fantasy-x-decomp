@@ -11,27 +11,27 @@ int MsSetChrVisible(int, int);
 int MsSetChrShadow(int, int);
 float atan2f(float y, float x);
 
-void scene_actors_bindeff_draw_off(SceneActor *a0, int a1) {
-    while (a1-- != 0) {
-        if (a0->id != 0xFF) {
-            op_et_bindeff_draw_off(a0->handle);
+void scene_actors_bindeff_draw_off(SceneActor *actor, int count) {
+    while (count-- != 0) {
+        if (actor->id != 0xFF) {
+            op_et_bindeff_draw_off(actor->handle);
         }
     }
 }
 
-void scene_actors_bindeff_draw_on(SceneActor *a0, int a1) {
-    while (a1-- != 0) {
-        if (a0->id != 0xFF) {
-            op_et_bindeff_draw_on(a0->handle);
+void scene_actors_bindeff_draw_on(SceneActor *actor, int count) {
+    while (count-- != 0) {
+        if (actor->id != 0xFF) {
+            op_et_bindeff_draw_on(actor->handle);
         }
     }
 }
 
-void scene_targets_set_visible(int a0) {
+void scene_targets_set_visible(int visible) {
     int i;
     for (i = 0; i < g_target_count; i++) {
         if (g_target_actors[i].id != 0xFF) {
-            MsSetChrVisible(g_target_actors[i].id, a0);
+            MsSetChrVisible(g_target_actors[i].id, visible);
         }
     }
 }

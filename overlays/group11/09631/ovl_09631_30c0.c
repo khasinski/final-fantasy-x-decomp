@@ -25,7 +25,7 @@ void bahamut_summon_lit_descent_step(void) {
     float mtx[4][4];
     float vec[4];
     float t;
-    float val;
+    float light_level;
     s32 cnt;
 
     wrap_angle(&w->angles[1], 0.031415928f);
@@ -58,10 +58,10 @@ void bahamut_summon_lit_descent_step(void) {
 
     t = (float)w->set.state / 40.0f;
     w->lightPositions[0][1] = (w->position[1] - 100.0f) * (1.0f - t) + (w->position[1] + 100.0f) * t;
-    val = bezier_eval_quad(0.0f, 1.0f, 0.0f, t);
-    w->lightColors[0][2] = val;
-    w->lightColors[0][1] = val;
-    w->lightColors[0][0] = val;
+    light_level = bezier_eval_quad(0.0f, 1.0f, 0.0f, t);
+    w->lightColors[0][2] = light_level;
+    w->lightColors[0][1] = light_level;
+    w->lightColors[0][0] = light_level;
 
     Sg_SetFocus(0, rand() % 0x8000);
     Sg_SetFocus(1, rand() % 0x8000);

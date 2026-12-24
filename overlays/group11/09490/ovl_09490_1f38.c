@@ -6,10 +6,10 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void reels_elem_ball_flight_task(P8Task *arg0) {
+void reels_elem_ball_flight_task(P8Task *task) {
     EffectVec mat[4];
     float pos[4];
-    TrailFlight *item = arg0->arg.work;
+    TrailFlight *item = task->arg.work;
     TrailGroup *blk = &g_scene->group;
     SeededTrail *trail = &item->trail;
     s32 i;
@@ -38,7 +38,7 @@ void reels_elem_ball_flight_task(P8Task *arg0) {
             if (blk->mode != 0) {
                 particle_mgr_free(&g_particle_mgr, &item->moving);
                 blk->completed++;
-                effect_task_free(arg0);
+                effect_task_free(task);
                 return;
             }
             item->remaining--;
@@ -51,7 +51,7 @@ void reels_elem_ball_flight_task(P8Task *arg0) {
             MMI_COPY_VEC_A3(pos, item->end);
         } else {
             blk->completed++;
-            effect_task_free(arg0);
+            effect_task_free(task);
             return;
         }
     }
