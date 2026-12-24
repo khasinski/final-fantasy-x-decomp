@@ -233,60 +233,38 @@ void Pad_ResetSlots(TkControler *p) {
 /* button masks scanned by Pad_RepeatButtons */
 extern u16 g_PadRepeatMasks[4];
 
-s32 Pad_RepeatButtons(TkControler *arg0, TkControlerHist *entry, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_5;
-    s32 temp_3_2;
-    s32 var_10;
-    s32 var_12;
-    u16 *var_11;
-    u16 *var_8;
-    u32 temp_3;
-    s32 var_9;
-    s32 diff;
-    /* DEBT(REG): Form the repeat counter address from v1. */
-    register u8 *base __asm__("$3");
-    u16 *end;
+u16 Pad_RepeatButtons(TkControler *p, TkControlerHist *entry, u16 now, u16 old, s32 kind)
+{
+    u16 ret = 0;
+    s32 i;
 
-    var_11 = g_PadRepeatMasks;
-    base = (u8 *)arg0->repCnt;
-    end = &var_11[4];
-    var_8 = (u16 *)((arg4 * 8) + (sptr)base);
-    arg2 &= 0xFFFF;
-    arg3 &= 0xFFFF;
-    var_12 = 0;
-    do {
-        temp_3 = *var_11;
-        var_10 = 0;
-        var_9 = *var_8;
-        temp_3_2 = arg3 & temp_3;
-        temp_5 = arg2 & temp_3;
-        diff = temp_3_2 & (temp_3_2 ^ temp_5);
-        if (temp_5 != 0) {
-            if (temp_5 == temp_3_2) {
-                var_9 -= 1;
-                if (var_9 <= 0) {
-                    var_10 = temp_5;
-                    var_9 = arg0->repRate;
+    for (i = 0; i < 4; i++) {
+        u16 mask = g_PadRepeatMasks[i];
+        s32 o = old & mask;
+        s32 b = now & mask;
+        s32 rel = o & (o ^ b);
+        s32 hit = 0;
+        s32 cnt = p->repCnt[kind][i];
+        long all; /* wider than 32 bits: retail keeps the `andi 0xffff` when it goes into ret, with an int the compiler drops it */
+
+        if (b != 0) {
+            if (b == o) {
+                if (--cnt <= 0) {
+                    hit = b;
+                    cnt = p->repRate;
                 }
             } else {
-                var_10 = temp_5;
-                /* DEBT(ORDER): Keep the repeat result separate from the current button mask. */
-                __asm__("" : "+r"(var_10));
-                var_9 = arg0->repDelay;
-                if (diff) {
-                    var_10 = 0;
+                if (rel == 0) {
+                    hit = b;
                 }
+                cnt = p->repDelay;
             }
         }
-        {
-            s32 or_v0 = var_12 | var_10;
-            var_12 = or_v0 & 0xFFFF;
-        }
-        *var_8 = var_9;
-        var_11++;
-        var_8++;
-    } while ((sptr)var_11 < (sptr)end);
-    return var_12;
+        all = hit | ret;
+        ret = all;
+        p->repCnt[kind][i] = cnt;
+    }
+    return ret;
 }
 
 void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)

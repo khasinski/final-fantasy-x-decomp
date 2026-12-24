@@ -139,12 +139,11 @@ void TexAnim_SetQword(int *p, int a, long b) {
     p[0] = (int)(b & 0xFFFFFFFF);
 }
 
-/* DEBT(ORDER): bitfield terms are grouped to preserve the original instruction order. */
 void TexAnim_setTag(int *packet, u32 b, u32 c, u32 d, int flag)
 {
     u64 bits;
     if (flag == 0) {
-        bits = (((u64)d << 24) | ((u64)c << 48)) | (((u64)b << 32) | ((u64)d << 56));
+        bits = ((u64)d << 24) | ((u64)d << 56) | ((u64)c << 48) | ((u64)b << 32);
     } else {
         bits = ((u64)d << 56) | ((u64)c << 48) | ((u64)b << 32);
     }
