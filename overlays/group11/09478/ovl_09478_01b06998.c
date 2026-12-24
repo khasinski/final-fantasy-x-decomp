@@ -1,7 +1,7 @@
 #include "paired_scene.h"
 #include "externs.h"
 
-extern Scene9478 *g_state_ptr;
+extern Scene9478 *g_scene;
 extern void zanmato_screen_overlay_sync_cam(P8PObj *);
 
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
@@ -9,17 +9,17 @@ extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 
 void zanmato_draw_flash_start(void)
 {
-    Scene9478 *base = g_state_ptr;
+    Scene9478 *base = g_scene;
     P8PObj *particle = &base->scene.particles.objects[8];
     ScreenProjection *zoom_blur;
     float scale = effect_camera_get_depth_scale() * 0.0022f;
 
-    particle_mgr_start(g_sym_1a8, particle, 8, 0, 0, 0, scale);
+    particle_mgr_start(g_particle_mgr, particle, 8, 0, 0, 0, scale);
     particle->mode = 2;
     particle->on_tick = zanmato_screen_overlay_sync_cam;
 
     particle = &base->scene.particles.objects[1];
-    particle_mgr_start(g_sym_1a8, particle, 1, 0, 0, 0, 0.005f);
+    particle_mgr_start(g_particle_mgr, particle, 1, 0, 0, 0, 0.005f);
     particle->rot.v.y = base->scene.heading;
     effect_target_get_bone_pos(-1, 0x73, 0, base->scene.particles.objects[1].trans.f);
 

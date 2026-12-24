@@ -1,53 +1,36 @@
-#include "common.h"
+#include "scene_objects.h"
 #include "ovl_resident.h"
 
-
-typedef struct {
-    u_long128 pts[4];
-    float spline_table[16];
-    void *tex;
-    u8 count;
-    u8 samples;
-    u8 mode;
-    u8 pad87;
-    s16 frame;
-    s16 duration;
-    int color;
-    int color_step;
-    float scale;
-    float scale_step;
-    float scale_accel;
-    float spacing;
-} Obj5318;
-
-void scene_curve_init(Obj5318 *curve, u_long128 *pts, int count, int duration, int mode, int rev,
-                   u8 *tex, int color, float scale, float scale_step, float scale_accel, int color_step, int samples)
+/* Starts a shape on the spline through `count` points, from the last one to the first if `reverse` is set. */
+void scene_curve_init(SceneCurve *curve, float (*points)[4], int count, int duration, int mode, int reverse,
+                      ShapeAnimation *shape, float scale, float scaleStep, float scaleAccel, u32 color, u32 colorStep,
+                      int samples)
 {
     int i;
 
-    curve->tex = tex + *(s16 *)(tex + 0x10);
+    curve->shape = (u8 *)shape + shape->frames[0].offset;
     curve->mode = mode;
     curve->duration = duration;
     curve->samples = samples;
     curve->scale = scale;
-    curve->scale_step = scale_step;
-    curve->scale_accel = scale_accel;
+    curve->scaleStep = scaleStep;
+    curve->scaleAccel = scaleAccel;
     curve->spacing = 0.005f;
     curve->color = color;
-    curve->color_step = color_step;
-    curve->count = count;
+    curve->colorStep = colorStep;
+    curve->segments = count;
     curve->frame = 0;
 
     count--;
     i = count;
     do {
-        if (rev == 0) {
-            curve->pts[i] = pts[i];
+        if (reverse == 0) {
+            *(u_long128 *)curve->points[i] = *(u_long128 *)points[i];
         } else {
-            curve->pts[i] = pts[count - i];
+            *(u_long128 *)curve->points[i] = *(u_long128 *)points[count - i];
         }
         i--;
     } while (i != -1);
 
-    op_spline_xyz_table(curve->spline_table, (float *)curve->pts, count + 1);
+    op_spline_xyz_table(curve->tangents[0], curve->points[0], count + 1);
 }
