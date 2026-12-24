@@ -528,7 +528,7 @@ void TkMn2DrawHLine(int x, int y, int w, u32 colorLeft, u32 colorRight)
     int x1 = x0 + (w << 4);
 
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-    cur[0].reg = 0xF51510UL;
+    cur[0].reg = MENU_REGS_LINE;
     cur[1].data = GS_PRIM_LINE | GS_PRIM_GOURAUD | GS_PRIM_BLEND | 0x80 | GS_PRIM_UV; /* 0x80: antialiased */
     cur[1].reg = colorLeft;
     cur[2].data = x0 | ((u64)y0 << 16);
@@ -550,7 +550,7 @@ void TkMn2DrawRect(int x, int y, int w, int h, int colorLeft, int colorRight)
     int y1 = (y + h + MENU_ORIGIN_Y) << 4;
 
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 10);
-    cur[0].reg = 0xF515151510UL;
+    cur[0].reg = MENU_REGS_QUAD;
     cur[1].data = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_UV;
     cur[1].reg = (u32)colorLeft;
     cur[2].data = x0 | ((u64)y0 << 16);
@@ -602,7 +602,7 @@ void TkMn2DrawScissorRect(int x, int y, int w, int h)
     packet = g_TkMn2DrawCursor;
     cur = packet + 1;
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 2);
-    cur[0].reg = 0xEE;
+    cur[0].reg = GIF_REGS2(GIF_REG_AD, GIF_REG_AD);
     cur[1].data = SCE_GS_SET_SCISSOR(x0, x1, y0, y1);
     cur[1].reg = GS_REG_SCISSOR_1;
     cur[2].data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 1);
@@ -730,7 +730,7 @@ GsAdPacket *TkMn2AddPktScreenStrip(GsAdPacket *cur, int x, int y, int alpha, int
     /* 0x1A00: where TkMn2DrawScreenStrips puts the strip. Width 0 and format 9 as in the original. */
     cur = tkPutTex0(cur, SCE_GS_SET_TEX0(0x1A00, 0, 9, 9, 7, 0, 0, 0, 0, 0, 0, 0), color);
     cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-    cur[0].reg = 0xF53530UL;
+    cur[0].reg = MENU_REGS_SPRITE;
     cur[1].data = MENU_PRIM_SPRITE;
     cur[1].reg = 0;
     cur[2].data = x | ((u64)y << 16);
