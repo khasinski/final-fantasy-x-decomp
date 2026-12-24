@@ -1,5 +1,6 @@
 #include "trail_scene.h"
 #include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 extern s32 g_attack_hit_particle_ids[];

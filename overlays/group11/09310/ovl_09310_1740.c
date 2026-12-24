@@ -1,13 +1,8 @@
 #include "p8_motion.h"
-#include "common.h"
+#include "p8_types.h"
 #include "externs.h"
 
-typedef struct {
-    int w00;
-    int count;
-} Info510_09310_1740;
-
-extern Info510_09310_1740 g_targets;
+extern P8Targets g_targets;
 extern int g_effect_id;
 extern P8Motion g_caster_motion_seq;
 extern u8 g_particle_mgr[];

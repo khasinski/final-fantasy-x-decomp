@@ -850,7 +850,7 @@ int hdd_InstalledMb(int unused)
     return ((total >> 20) + 0xFF & 0x1F80) + 0x80;
 }
 
-int hdd_InstalledMb2(void)
+int hdd_InstalledMb2(int unused)
 {
     u32 total = 0;
     int n = g_HddHeadCount;
@@ -934,7 +934,7 @@ void hdd_ins_size_check(void)
         cur_size++;
     }
     hdd_set_pass_names();
-    need = ((u32)EE_PROTO(int (*)(int), hdd_InstalledMb2)(EE_ONLY(0)) >> 7) - cur_size;
+    need = ((u32)hdd_InstalledMb2(0) >> 7) - cur_size;
     if (!hdd_FreeSpaceOk(g_HddDeviceName, need)) {
         g_HddFreeSpaceError = -1;
     }

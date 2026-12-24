@@ -1,20 +1,11 @@
-#include "common.h"
+#include "scene.h"
 #include "oef_texture.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
 typedef unsigned long u64;
 
-typedef struct {
-    char pad00[0xEA0];
-    float fEA0;
-    s32 iEA4;
-    s32 iEA8;
-    s32 iEAC;
-    s32 iEB0;
-} Work1928;
-
-extern Work1928 *g_scene_work;
+extern Metamorphosis2Work *g_scene_work;
 extern Oef2Hdr g_effect_oef2_data;
 extern void effect_gs_set_overlay_blend_state(void);
 extern s32 effect_target_get_handle(s32);
@@ -26,29 +17,29 @@ void metamorphosis2_uv_shell_task(void *a0)
 {
     float m0[16];
     float m1[16];
-    Work1928 *w = g_scene_work;
+    Metamorphosis2Work *w = g_scene_work;
     s32 alpha;
     s32 id;
     u64 tex;
     float f;
 
-    if (w->iEAC <= 0) {
+    if (w->fadeOutFrames <= 0) {
         effect_task_free(a0);
         return;
     }
 
-    if (w->iEA4 > 0) {
-        w->iEA4--;
-        alpha = ((w->iEA8 - w->iEA4) * 80) / w->iEA8;
+    if (w->fadeInFrames > 0) {
+        w->fadeInFrames--;
+        alpha = ((w->fadeInDuration - w->fadeInFrames) * 80) / w->fadeInDuration;
     } else {
-        w->iEAC--;
-        alpha = (w->iEAC * 80) / w->iEB0;
+        w->fadeOutFrames--;
+        alpha = (w->fadeOutFrames * 80) / w->fadeOutDuration;
     }
 
-    f = w->fEA0 - 0.015f;
-    w->fEA0 = f;
+    f = w->uvScroll - 0.015f;
+    w->uvScroll = f;
     if (f < 0.0f) {
-        w->fEA0 = f + 1.0f;
+        w->uvScroll = f + 1.0f;
     }
 
     effect_gs_set_overlay_blend_state();
@@ -56,6 +47,6 @@ void metamorphosis2_uv_shell_task(void *a0)
     tex = oef2Texture(&g_effect_oef2_data, 6)->header.tex0;
     sceVu0UnitMatrix(m1);
     effect_target_get_root_mtx(-1, m0);
-    mesh_draw_animated_uv(id, g_caster_mdc, m0, m1, tex, 0.0f, alpha, w->fEA0);
+    mesh_draw_animated_uv(id, g_caster_mdc, m0, m1, tex, 0.0f, alpha, w->uvScroll);
     effect_gs_restore_test_zbuf();
 }

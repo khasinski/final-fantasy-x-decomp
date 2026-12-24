@@ -1,3 +1,4 @@
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 
 extern u64 g_GsEnvInitPacket[];
@@ -153,7 +154,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
         p->w[0] = DMA_TAG_END(13);
         p++;
         p->q = 0;
-        p->d[0] = SCE_GIF_SET_TAG(4, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_STRIP, 1, 1, 0, 0, 0, 0, 0, 0), 0, 3);
+        p->d[0] = SCE_GIF_SET_TAG(4, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE_STRIP, 1, 1, 0, 0, 0, 0, 0, 0), 0, 3);
         p->d[1] = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZ2);
         {
             Qword *colors = p + 2;

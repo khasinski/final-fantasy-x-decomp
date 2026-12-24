@@ -33,8 +33,9 @@ void AtelSetSndCameraPos(void)
     AtelSetCurrentCtrl(old);
 }
 
-void AtelClearCameraMatrixFlag(void) {
+int AtelClearCameraMatrixFlag(void) {
     g_AtelSndVu0MatrixKind = -1;
+    NO_RESULT;
 }
 
 extern float Math_SegmentNearestT(void *p0, void *p1, void *p2);

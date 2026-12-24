@@ -27,7 +27,7 @@ void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 int MenuAbility_RefreshList(int player);
 int MenuAbility_GetRows(void);
-void MenuItem_RefreshHelp(Task *t);
+void MenuItem_RefreshHelp(Task *window);
 int MenuAbility_CommandTargetMask(int id);
 void TkMenuMainFreeWindowGroup(int group);
 void MenuItem_OpenTargetWindow(int kind, int mode, int side);
@@ -49,7 +49,7 @@ void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view);
 void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs);
 
 /* ---- NkzSetLuluLimitTbl: per-level growth digit tables ("1122333344444444") ---- */
-void TOBtlSetLuluLimitTbl(u8 *s);
+void TOBtlSetLuluLimitTbl(u8 *digits);
 extern u8 g_NkzLuluLimitSteps1122333344444444[];
 extern u8 g_NkzLuluLimitSteps1111222222233333[];
 extern u8 g_NkzLuluLimitSteps1111122222222222[];

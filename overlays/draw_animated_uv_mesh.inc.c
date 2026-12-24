@@ -4,6 +4,7 @@
  * MATERIAL_RED, MATERIAL_GREEN and MATERIAL_UV_SCALE. */
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 
 typedef float Vec[4];

@@ -16,6 +16,7 @@ extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
 
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 
 #define PACKET_TRIANGLES 20

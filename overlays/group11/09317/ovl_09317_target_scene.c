@@ -1,42 +1,12 @@
 /* Target scene callback registered by ego_effect_start_task. */
-#include "ego.h"
+#include "scene.h"
 #include "../../vector_ops.h"
-typedef struct {
-    u8 bytes[0x54];
-    s32 id;
-    u8 rest[0x48];
-} __attribute__((aligned(16))) Actor;
-typedef struct {
-    u8 hdr[32];
-    Actor actors[8];
-    s32 count;
-} Collection;
-typedef struct {
-    EgoTask task;
-    u32 state;
-    u8 rest[16];
-    u32 frame;
-    int count;
-    u8 align[12];
-    u8 children[3][0xa0];
-    Actor *selected[16];
-    u8 follow[1];
-} Scene_09317;
-typedef struct {
-    u8 hdr[32];
-    float v[4];
-} Transform_09317;
-typedef struct {
-    u8 hdr[0x14c];
-    u8 active;
-    u8 pad14D[3]; /* The second emitter starts at offset 0x150. */
-} Emitter_09317;
 /* DEBT(ORDER): Keep the camera initialization address independent of the
  * reference saved for the later binding call. Both refer to g_monster2_ego_chr. */
 extern u8 cameraInit[] __asm__("g_monster2_ego_chr");
-extern Collection g_battle_chrs;
-extern Transform_09317 g_scene_vecs[4];
-extern Emitter_09317 g_scene_mats[2];
+extern EgoChrs g_battle_chrs;
+extern EgoVec g_scene_vecs[4];
+extern EgoStdMat g_scene_mats[2];
 extern int g_caster_id, g_target_count;
 extern float g_caster_ground_y, g_root_pos_vec[4];
 extern u8 g_target_ids[];
@@ -313,8 +283,8 @@ static __inline__ void calc_center(float *dst)
 
 void double_reaper_scene_task(EgoTaskCall *call)
 {
-    Collection *c = &g_battle_chrs;
-    Scene_09317 *w = call->context;
+    EgoChrs *c = &g_battle_chrs;
+    DoubleReaperScene *w = call->context;
     int i;
 again:
     switch (w->state) {
@@ -323,7 +293,7 @@ again:
         int i, j;
         u8 *list;
         void *cam, *data;
-        Transform_09317 *pos;
+        EgoVec *pos;
         float *center;
         void *model = g_monster2_rot;
         int kind = 21;
@@ -334,24 +304,24 @@ again:
         list = MsGetTargetList(g_caster_id, &count);
         w->count = 0;
         for (i = 0; i < c->count; i++, list++) {
-            show_actor(&c->actors[i], 255);
+            show_actor(&c->chrs[i], 255);
             /* The scan compares every slot against the cursor's byte, and the cursor moves once per actor. */
             for (j = 0; j < count; j++) {
-                if (c->actors[i].id == *list) {
-                    w->selected[w->count] = &c->actors[i];
+                if (c->chrs[i].id == *list) {
+                    w->selected[w->count] = &c->chrs[i];
                     w->count++;
                     break;
                 }
             }
         }
-        center = pos->v;
+        center = &pos->v.x;
         start_camera(cameraInit, g_scene_root, kind, 0);
         call_EgoShake_init(g_screen_shake, g_scene_root);
         start_group(g_chr_draw, g_effect_root, c, 255);
         call_EgdBlur_init(g_screen_blur, g_effect_root);
         init_transform(pos, g_scene_root);
         calc_center(center);
-        pos->v[1] = g_caster_ground_y;
+        pos->v.y = g_caster_ground_y;
         call_EgoIVec_init(model, g_scene_root);
         call_EgoChr_get_yaw16_thunk(cam, data);
         ego_build_ground_omd_256(w->follow, pos, model);
@@ -359,17 +329,17 @@ again:
         break;
     }
     case 10: {
-        Transform_09317 *pos = &g_scene_vecs[3];
+        EgoVec *pos = &g_scene_vecs[3];
         call_EgoChr_play_motion_thunk(g_monster2_ego_chr, 184);
-        call_EgoChr_face_pos_thunk(g_monster2_ego_chr, pos->v);
+        call_EgoChr_face_pos_thunk(g_monster2_ego_chr, &pos->v);
         double_reaper_slash_start(g_slash_task, w->selected, w->count);
         w->state++;
         break;
     }
     case 11: {
         void *poll[2];
-        Transform_09317 *pos, *color, *target;
-        Emitter_09317 *e;
+        EgoVec *pos, *color, *target;
+        EgoStdMat *e;
         void *model, *effect;
         poll[0] = g_monster2_ego_chr;
         EgoChr_check_motion_thunk(poll);
@@ -381,18 +351,18 @@ again:
         e = &g_scene_mats[1];
         effect = g_monster2_part;
         model = g_monster2_rot;
-        aim_camera(g_monster2_ego_chr, 185, target->v, 20.f);
+        aim_camera(g_monster2_ego_chr, 185, &target->v, 20.f);
         init_transform(pos, g_scene_root);
-        call_EgoChr_get_ground_pos_thunk(g_monster2_ego_chr, pos->v);
-        pos->v[1] -= .1f;
-        pos->v[3] = 1.f;
+        call_EgoChr_get_ground_pos_thunk(g_monster2_ego_chr, &pos->v);
+        pos->v.y -= .1f;
+        pos->v.w = 1.f;
         init_transform(color, g_scene_root);
-        color->v[0] = 1.f;
-        color->v[1] = 1.f;
-        color->v[2] = 1.f;
-        color->v[3] = 1.f;
+        color->v.x = 1.f;
+        color->v.y = 1.f;
+        color->v.z = 1.f;
+        color->v.w = 1.f;
         attach_emitter(e, g_scene_root, g_root_mat, pos, model, color);
-        e->active = 1;
+        e->order = 1;
         start_effect(effect, g_effect_root, e, g_particle_cfg, g_particle_heap_mgr, 0);
         start_light(g_targets_center_se, g_scene_root, g_root_mat, &g_scene_vecs[3], g_effect_oef2, 0);
         call_EgoSe_start_thunk(g_targets_center_se, 0);
@@ -416,8 +386,8 @@ again:
         w->state++;
         break;
     case 21: {
-        Transform_09317 *pos, *color;
-        Emitter_09317 *e;
+        EgoVec *pos, *color;
+        EgoStdMat *e;
         void *model, *effect;
         if ((s32)w->frame < 5)
             break;
@@ -427,17 +397,17 @@ again:
         effect = g_impact_part;
         model = g_monster2_rot;
         init_transform(color, g_scene_root);
-        color->v[0] = 1.f;
-        color->v[1] = 1.f;
-        color->v[2] = 1.f;
-        color->v[3] = .08f;
+        color->v.x = 1.f;
+        color->v.y = 1.f;
+        color->v.z = 1.f;
+        color->v.w = .08f;
         attach_emitter(e, g_scene_root, g_root_mat, pos, model, color);
-        e->active = 1;
+        e->order = 1;
         start_effect(effect, g_effect_root, e, g_particle_cfg, g_particle_heap_mgr, 1);
         for (i = 0; i < w->count; i++) {
             set_motion(w->selected[i], 72, 73);
             shake(w->selected[i], 20.f, .065f, .25f, 1, .4f);
-            double_reaper_hit_burst_start(w->children[i], w->selected[i], w->count);
+            double_reaper_hit_burst_start(&w->children[i], w->selected[i], w->count);
         }
         quake(g_screen_shake, 0, 1.f, .3f, 10.f, 20.f, 1);
         w->state++;

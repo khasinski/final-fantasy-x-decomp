@@ -1,5 +1,6 @@
 #include "ffx/dma_channel.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_prim.h"
 #include "ffx/gs_values.h"
 #include "ovl_qword.h"
 /* Lit, fogged textured mesh renderer whose vertex alpha follows a set of influence spheres: back-face and

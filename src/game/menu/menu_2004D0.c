@@ -7,23 +7,23 @@
 
 Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int g, int b, int a);
 
-void TOMkpMovieMessageImage(int a, int b, int c, int d, int e)
+void TOMkpMovieMessageImage(int tex, int x, int y, int w, int h)
 {
-    g_TOPktCursor = TOAdpMovieImage(g_TOPktCursor, a, b, c, d, e);
+    g_TOPktCursor = TOAdpMovieImage(g_TOPktCursor, tex, x, y, w, h);
 }
 
 void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)
 {
-    GsAdPacket *p = list;
+    GsAdPacket *packet = list;
     void *cur;
 
-    p[0].data = 0xF08E400000008001UL;
-    p[0].reg = 0x0431431431431EEEUL;
-    p[1].data = 0x8000000044UL;
-    p[1].reg = 0x42;
-    p[2].data = 0xF;
-    p[2].reg = 0x47;
-    cur = TOAdpTEX0(p + 3, tex, 8, 0, 9, 7, 1, 0, 0, 0, 0, 0, 2);
+    packet[0].data = SCE_GIF_SET_TAG(1, 1, 1, 0x11C, 0, 15);
+    packet[0].reg = 0x0431431431431EEEUL;
+    packet[1].data = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
+    packet[1].reg = GS_REG_ALPHA_1;
+    packet[2].data = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0);
+    packet[2].reg = GS_REG_TEST_1;
+    cur = TOAdpTEX0(packet + 3, tex, 8, 0, 9, 7, 1, 0, 0, 0, 0, 0, 2);
     cur = TOAdpWords4(cur, 0x80, 0x80, 0x80, 0x80);
     cur = TOAdpXY2(cur, 0, 0);
     cur = TOAdpXYZ2Offset(cur, x, y);
@@ -39,88 +39,88 @@ void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)
     return cur;
 }
 
-void TODrawMesBox(u8 *id, int x, int y, int z)
+void TODrawMesBox(u8 *text, int x, int y, int color)
 {
     TOMakePktBoxXYWHRGBA(x + 4, y + 4, g_TOMesBoxW, g_TOMesBoxH, 0, 0, 0, 0x80);
     TOMkpSheetABoxXYWHC2(x, y, g_TOMesBoxW, g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
-    TOMkpBaseMesFont(id, x + 15, y + 2, z);
+    TOMkpBaseMesFont(text, x + 15, y + 2, color);
 }
 
-void TODrawMesBoxFit(u8 *text, int x, int y, int z)
+void TODrawMesBoxFit(u8 *text, int x, int y, int color)
 {
     s16 size[2];
 
     _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
     TOMakePktBoxXYWHRGBA(x + 4, y + 4, 0x1DE - size[0], g_TOMesBoxH, 0, 0, 0, 0x80);
     TOMkpSheetABoxXYWHC2(x, y, 0x1E2 - size[0], g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
-    TOMkpBaseMesFont(text, x + 0xF, y + 2, z);
+    TOMkpBaseMesFont(text, x + 0xF, y + 2, color);
 }
 
 void *TOAdpScrollBar(void *pkt, int x, int y, int w, int h, int pos, int page, int total)
 {
-    int y2;
-    double dx1;
-    double dx2;
-    int x2;
-    int ix2;
-    double dy1;
-    double dy2;
+    int bottom;
+    double barLeft;
+    double barRight;
+    int right;
+    int innerRight;
+    double barTop;
+    double barBottom;
     double step;
 
-    x2 = x + w;
-    y2 = y + h;
-    ix2 = x2 - 1;
-    dx1 = x + 1;
-    dy1 = y;
-    dx2 = ix2;
-    dy2 = y2;
+    right = x + w;
+    bottom = y + h;
+    innerRight = right - 1;
+    barLeft = x + 1;
+    barTop = y;
+    barRight = innerRight;
+    barBottom = bottom;
     if (page >= total) {
         return pkt;
     }
-    step = (dy2 - dy1) / (double)total;
-    dy1 += step * (double)pos;
-    dy2 = dy1 + step * (double)page;
+    step = (barBottom - barTop) / (double)total;
+    barTop += step * (double)pos;
+    barBottom = barTop + step * (double)page;
     if (pos == 0) {
-        dy1 = y;
+        barTop = y;
     }
     if (pos + page >= total) {
-        dy2 = y2;
+        barBottom = bottom;
     }
-    pkt = TOAdpBoxXY2RGBA(pkt, x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
-    return TOAdpBoxXY2RGBA(pkt, (int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
+    pkt = TOAdpBoxXY2RGBA(pkt, x, y, right, bottom, 0x11, 0x11, 0x11, 0x80);
+    return TOAdpBoxXY2RGBA(pkt, (int)barLeft, (int)barTop, (int)barRight, (int)barBottom, 0xF0, 0xF0, 0xF0, 0x80);
 }
 
 void TODrawScrollBar(int x, int y, int w, int h, int pos, int page, int total)
 {
-    int y2;
-    double dx1;
-    double dx2;
-    int x2;
-    int ix2;
-    double dy1;
-    double dy2;
+    int bottom;
+    double barLeft;
+    double barRight;
+    int right;
+    int innerRight;
+    double barTop;
+    double barBottom;
     double step;
 
-    x2 = x + w;
-    y2 = y + h;
-    ix2 = x2 - 1;
-    dx1 = x + 1;
-    dy1 = y;
-    dx2 = ix2;
-    dy2 = y2;
+    right = x + w;
+    bottom = y + h;
+    innerRight = right - 1;
+    barLeft = x + 1;
+    barTop = y;
+    barRight = innerRight;
+    barBottom = bottom;
     if (page >= total) {
         return;
     }
-    step = (dy2 - dy1) / (double)total;
-    dy1 += step * (double)pos;
-    dy2 = dy1 + step * (double)page;
+    step = (barBottom - barTop) / (double)total;
+    barTop += step * (double)pos;
+    barBottom = barTop + step * (double)page;
     if (pos == 0) {
-        dy1 = y;
+        barTop = y;
     }
     if (pos + page >= total) {
-        dy2 = y2;
+        barBottom = bottom;
     }
-    TOMakePktBoxXY2RGBA(x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
-    TOMakePktBoxXY2RGBA((int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
+    TOMakePktBoxXY2RGBA(x, y, right, bottom, 0x11, 0x11, 0x11, 0x80);
+    TOMakePktBoxXY2RGBA((int)barLeft, (int)barTop, (int)barRight, (int)barBottom, 0xF0, 0xF0, 0xF0, 0x80);
     TOCtrlPkt();
 }

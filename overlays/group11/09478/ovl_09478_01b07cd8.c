@@ -1,4 +1,5 @@
 #include "effect_target_table.h"
+#include "p8_math.h"
 #include "paired_scene.h"
 #include "vu0.h"
 
@@ -18,16 +19,6 @@ extern void effect_apply_damage(s32, s32);
 extern void effect_task_free(P8Task *task);
 extern void mtx_rot_zxy(float transform[4][4], float *rot);
 
-
-static inline void wrap_add(float *p, float d) {
-    float v = *p + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *p = v;
-}
 
 static inline void vu0_add_xyz(float *dst, float *src) {
     VU0_ADD_XYZ_INPLACE(dst, src);
@@ -64,9 +55,9 @@ void zanmato_sliced_targets_task(P8Task *task) {
                 effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         } else {
-            wrap_add(&item->rot[0], item->drot[0]);
-            wrap_add(&item->rot[1], item->drot[1]);
-            wrap_add(&item->rot[2], item->drot[2]);
+            wrap_angle(&item->rot[0], item->drot[0]);
+            wrap_angle(&item->rot[1], item->drot[1]);
+            wrap_angle(&item->rot[2], item->drot[2]);
 
             if (item->fadeDelay > 0) {
                 item->fadeDelay--;

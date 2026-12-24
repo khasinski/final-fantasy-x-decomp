@@ -7,6 +7,7 @@
 #include "vu0_overlay.h"
 #include "color_modulate.h"
 #include "ffx/oef2.h"
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));

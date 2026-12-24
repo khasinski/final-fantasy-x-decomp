@@ -8,10 +8,6 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-typedef struct {
-    int pad00;
-    int count;
-} OvlCount_09342_0990;
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -19,7 +15,7 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern const P8MotCmd g_target_motion_cmds[];
-extern OvlCount_09342_0990 g_targets;
+extern P8Targets g_targets;
 extern P8Motion g_caster_motion_seq;
 extern BlurTrack g_screen_blur;
 extern ParticleShake g_screen_shake;

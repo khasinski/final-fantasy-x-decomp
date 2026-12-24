@@ -1,4 +1,5 @@
 #include "attached_particle.h"
+#include "p8_math.h"
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
@@ -32,8 +33,6 @@ void attached_particle_pool_update(P8Task *task)
 
     for (i = 0; i < g_attached_particle_pool_size; i++, p++) {
         float scale;
-        float *angp;
-        float ang;
         ShapePlayer *anim;
         ShapeAnimation *adata;
         ShapeFrame *fr;
@@ -80,17 +79,7 @@ void attached_particle_pool_update(P8Task *task)
         scale_mtx[5] = scale;
         scale_mtx[0] = scale;
 
-        {
-            float d = p->angularVelocity;
-            angp = &p->angle;
-            ang = *angp + d;
-            if (ang > 3.1415927f) {
-                ang -= 6.2831855f;
-            } else if (ang < -3.1415927f) {
-                ang += 6.2831855f;
-            }
-            *angp = ang;
-        }
+        wrap_angle(&p->angle, p->angularVelocity);
 
         sceVu0RotMatrixZ(draw_mtx, scale_mtx, p->angle);
         effect_target_get_bone_pos(p->target, p->joint, (p->flags & 2) ? p->offset : 0, v140);

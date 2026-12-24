@@ -144,7 +144,7 @@ void Sg_GsFRAME2(int a, int b)
     g_SgGsPacketIndex = i + 1;
 }
 
-void Sg_GsFRAME_16(int a, int b)
+int Sg_GsFRAME_16(int a, int b)
 {
     s32 i = g_SgGsPacketIndex;
     GsFramePkt *p = &g_SgGsPacket[i].frame;
@@ -156,6 +156,7 @@ void Sg_GsFRAME_16(int a, int b)
     p->id.d = GS_REG_FRAME_1;
     p->f.FBMSK = b;
     g_SgGsPacketIndex = i + 1;
+    NO_RESULT;
 }
 
 void Sg_GsFRAME2_16(int a, int b)

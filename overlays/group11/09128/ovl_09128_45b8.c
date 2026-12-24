@@ -1,18 +1,15 @@
 /* Shared 09128-family VU0 triangle/env-map renderer (1932 B, 10 containers). */
 #include "common.h"
+#include "ovl_qword.h"
+#include "ovl_vec.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "ovl_resident.h"
 
 typedef unsigned long u_long64;
 
-typedef union {
-    u_long128 q;
-    u_long64 d[2];
-} Qword;
-
 extern Qword *g_env_tri_packet_ptr;
-extern float g_rot_vec[4];
+extern Vec4 g_rot_vec;
 
 extern u32 fptoui(float z);
 extern void op_packet_add_ot_model(void *pkt, s32 qwc, u32 z, s32 flag);
@@ -46,7 +43,7 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
     s2 = g_env_tri_packet_ptr;
 
     sceVu0UnitMatrix(rot_mtx);
-    sceVu0RotMatrix(rot_mtx, rot_mtx, g_rot_vec);
+    sceVu0RotMatrix(rot_mtx, rot_mtx, &g_rot_vec.x);
 
     vec_one[0] = 1.0f;
     vec_one[1] = 1.0f;

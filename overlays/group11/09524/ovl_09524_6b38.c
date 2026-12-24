@@ -1,5 +1,5 @@
 #include "light_mgr.h"
-#include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 
@@ -27,8 +27,8 @@ void effect_light_mgr_set_dir(LightMgr *mgr, int idx, float *target, int duratio
 {
     LightFade *s = &mgr->dir[idx];
 
-    MMI_COPY_VEC_A3(s->start, s->cur);
-    MMI_COPY_VEC_A3(s->end, target);
+    copy_vec(s->start, s->cur);
+    copy_vec(s->end, target);
     s->duration = duration;
     s->timer = duration;
 }
@@ -37,15 +37,15 @@ void effect_light_mgr_set_color(LightMgr *mgr, int idx, float *target, int durat
 {
     LightFade *s = &mgr->color[idx];
 
-    MMI_COPY_VEC_A3(s->start, s->cur);
-    MMI_COPY_VEC_A3(s->end, target);
+    copy_vec(s->start, s->cur);
+    copy_vec(s->end, target);
     s->duration = duration;
     s->timer = duration;
 }
 
 void effect_light_mgr_task(P8Task *task)
 {
-    float id[16];
+    float identity[16];
     float rot[16];
     float base[4];
     float out[4];
@@ -60,7 +60,7 @@ void effect_light_mgr_task(P8Task *task)
     base[1] = 0.0f;
     base[2] = 1.0f;
     base[3] = 1.0f;
-    sceVu0UnitMatrix(id);
+    sceVu0UnitMatrix(identity);
 
     for (i = 0; i < 3; i++) {
         if (d->timer > 0) {
@@ -68,15 +68,9 @@ void effect_light_mgr_task(P8Task *task)
         }
         t = (float)d->timer / (float)d->duration;
         for (j = 0; j < 2; j++) {
-            float a = angle_unwrap_signed(d->start[j], d->end[j]) * (1.0f - t) + d->start[j] * t;
-            if (a > 3.1415927f) {
-                a -= 6.2831855f;
-            } else if (a < -3.1415927f) {
-                a += 6.2831855f;
-            }
-            d->cur[j] = a;
+            d->cur[j] = lerp_ang(angle_unwrap_signed(d->start[j], d->end[j]), d->start[j], t);
         }
-        sceVu0RotMatrixX(rot, id, d->cur[0]);
+        sceVu0RotMatrixX(rot, identity, d->cur[0]);
         sceVu0RotMatrixY(rot, rot, d->cur[1]);
         d++;
         sceVu0ApplyMatrix(out, rot, base);

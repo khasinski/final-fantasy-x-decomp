@@ -1,7 +1,7 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "effect_camera.h"
-#include "../../magus_scene.h"
+#include "../../magus_summon_work.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"
 
@@ -12,25 +12,6 @@ static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
-
-typedef struct {
-    MagusParticles particles;
-    P8Mtx transforms[7];        /* 0x17C0 in the order of poses */
-    MagusPose poses[7];         /* 0x1980 0: summoner, 1 to 3: targets -1, 1 and 2 (places of the left, center and right
-                                 * sister), 4 to 6: the models of the sisters */
-    float origin[4];            /* 0x1A60 */
-    MagusVec glideFrom[3];      /* 0x1A70 left, center, right */
-    MagusVec glideTo[3];        /* 0x1AA0 */
-    ColorTrack flashes[2];      /* 0x1AD0 */
-    P8Fade fades[2];            /* 0x1C10 0: change at once, 1: change over time */
-    u8 pad1C90[0x70];
-    ScreenProjection blurs[3];  /* 0x1D00 one per revealed sister */
-    u8 pad20C0[0x230];
-    float heading;              /* 0x22F0 */
-    u8 pad22F4[0xC];
-    s32 glideFrames[3];         /* 0x2300 frames left */
-    s32 finished;               /* 0x230C the script has ended */
-} MagusWork;
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -49,7 +30,7 @@ extern P8Motion g_center_sister_motion_seq;
 extern s32 g_center_sister_motion_seq_done;
 extern P8Motion g_right_sister_motion_seq;
 extern s32 g_right_sister_motion_seq_done;
-extern MagusWork *g_scene_work;
+extern MagusSummonWork *g_scene_work;
 
 extern void effect_chr_load_start(s32);
 extern s32 effect_chr_load_poll(s32);
@@ -130,7 +111,7 @@ s32 magus_summon_scene_init(void)
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
-    g_scene_work = (MagusWork *)(base + 0x1A0000);
+    g_scene_work = (MagusSummonWork *)(base + 0x1A0000);
 
     targets = &g_targets;
     id = effect_target_get_chr_id(-1);
@@ -163,18 +144,18 @@ s32 magus_summon_scene_init(void)
 
 void magus_summon_script_task(P8Task *task)
 {
-    MagusWork *work = g_scene_work;
+    MagusSummonWork *work = g_scene_work;
     s32 finished;
 
     finished = run_scene_scripts();
     if (finished == 0) {
-        copy_vec(work->transforms[0].r[3].f, work->poses[0].position);
-        copy_vec(work->transforms[1].r[3].f, work->poses[1].position);
-        copy_vec(work->transforms[2].r[3].f, work->poses[2].position);
-        copy_vec(work->transforms[3].r[3].f, work->poses[3].position);
-        copy_vec(work->transforms[4].r[3].f, work->poses[4].position);
-        copy_vec(work->transforms[5].r[3].f, work->poses[5].position);
-        copy_vec(work->transforms[6].r[3].f, work->poses[6].position);
+        copy_vec(work->chrMatrices[0].r[3].f, work->poses[0].position.f);
+        copy_vec(work->chrMatrices[1].r[3].f, work->poses[1].position.f);
+        copy_vec(work->chrMatrices[2].r[3].f, work->poses[2].position.f);
+        copy_vec(work->chrMatrices[3].r[3].f, work->poses[3].position.f);
+        copy_vec(work->chrMatrices[4].r[3].f, work->poses[4].position.f);
+        copy_vec(work->chrMatrices[5].r[3].f, work->poses[5].position.f);
+        copy_vec(work->chrMatrices[6].r[3].f, work->poses[6].position.f);
         effect_motion_seq_update(&g_summoner_motion_seq);
         effect_motion_seq_update(&g_left_sister_motion_seq);
         effect_motion_seq_update(&g_center_sister_motion_seq);
@@ -189,7 +170,7 @@ void magus_summon_script_task(P8Task *task)
 
 void magus_summon_particles_task(P8Task *task)
 {
-    MagusWork *work = g_scene_work;
+    MagusSummonWork *work = g_scene_work;
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && work->finished == 1) {
         MsEffectTerminate(g_effect_id);
     }
@@ -199,43 +180,43 @@ void magus_summon_work_init(void)
 {
     float casterPos[4];
     float casterAngles[4];
-    MagusWork *work;
+    MagusSummonWork *work;
     float *angles;
 
     work = g_scene_work;
     effect_target_get_pos(0, casterPos, 0);
-    copy_vec(work->origin, casterPos);
+    copy_vec(work->origin.f, casterPos);
     casterAngles[0] = 0.0f;
     casterAngles[1] = effect_target_get_yaw(0);
     {
-        float *dst = work->poses[0].rotation;
+        float *dst = work->poses[0].rotation.f;
         casterAngles[2] = 0.0f;
         casterAngles[3] = 0.0f;
         angles = casterAngles;
         copy_vec(dst, angles);
     }
-    copy_vec(work->poses[0].position, casterPos);
-    effect_target_set_org_mtx(0, &work->transforms[0]);
-    effect_target_make_scale_rot_mtx(0, &work->transforms[0], angles);
-    copy_vec(work->transforms[0].r[3].f, work->poses[0].position);
+    copy_vec(work->poses[0].position.f, casterPos);
+    effect_target_set_org_mtx(0, &work->chrMatrices[0]);
+    effect_target_make_scale_rot_mtx(0, &work->chrMatrices[0], angles);
+    copy_vec(work->chrMatrices[0].r[3].f, work->poses[0].position.f);
 
-    copy_vec(work->poses[1].rotation, angles);
-    copy_vec(work->poses[1].position, casterPos);
-    effect_target_set_org_mtx(-1, &work->transforms[1]);
-    effect_target_make_scale_rot_mtx(-1, &work->transforms[1], angles);
-    copy_vec(work->transforms[1].r[3].f, work->poses[1].position);
+    copy_vec(work->poses[1].rotation.f, angles);
+    copy_vec(work->poses[1].position.f, casterPos);
+    effect_target_set_org_mtx(-1, &work->chrMatrices[1]);
+    effect_target_make_scale_rot_mtx(-1, &work->chrMatrices[1], angles);
+    copy_vec(work->chrMatrices[1].r[3].f, work->poses[1].position.f);
 
-    copy_vec(work->poses[2].rotation, angles);
-    copy_vec(work->poses[2].position, casterPos);
-    effect_target_set_org_mtx(1, &work->transforms[2]);
-    effect_target_make_scale_rot_mtx(1, &work->transforms[2], angles);
-    copy_vec(work->transforms[2].r[3].f, work->poses[2].position);
+    copy_vec(work->poses[2].rotation.f, angles);
+    copy_vec(work->poses[2].position.f, casterPos);
+    effect_target_set_org_mtx(1, &work->chrMatrices[2]);
+    effect_target_make_scale_rot_mtx(1, &work->chrMatrices[2], angles);
+    copy_vec(work->chrMatrices[2].r[3].f, work->poses[2].position.f);
 
-    copy_vec(work->poses[3].rotation, angles);
-    copy_vec(work->poses[3].position, casterPos);
-    effect_target_set_org_mtx(2, &work->transforms[3]);
-    effect_target_make_scale_rot_mtx(2, &work->transforms[3], angles);
-    copy_vec(work->transforms[3].r[3].f, work->poses[3].position);
+    copy_vec(work->poses[3].rotation.f, angles);
+    copy_vec(work->poses[3].position.f, casterPos);
+    effect_target_set_org_mtx(2, &work->chrMatrices[3]);
+    effect_target_make_scale_rot_mtx(2, &work->chrMatrices[3], angles);
+    copy_vec(work->chrMatrices[3].r[3].f, work->poses[3].position.f);
 
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible_appear(1, 1);
@@ -245,7 +226,7 @@ void magus_summon_work_init(void)
     effect_target_set_visible(2, 0);
 
     work->finished = 0;
-    work->heading = casterAngles[1];
+    work->yaw = casterAngles[1];
     g_summoner_motion_seq_done = 1;
     g_left_sister_motion_seq_done = 1;
     g_center_sister_motion_seq_done = 1;
@@ -254,15 +235,15 @@ void magus_summon_work_init(void)
 
 void magus_summon_camera_init(void)
 {
-    MagusWork *work = g_scene_work;
+    MagusSummonWork *work = g_scene_work;
     EffectCamera *camera;
 
     effect_camera_init(0);
     camera = effect_camera_get_slot(0);
     camera->useTransform = 1;
     sceVu0UnitMatrix(camera);
-    sceVu0RotMatrixY(camera, camera, work->heading);
-    copy_vec(camera->transform.m[3], work->poses[0].position);
+    sceVu0RotMatrixY(camera, camera, work->yaw);
+    copy_vec(camera->transform.m[3], work->poses[0].position.f);
 }
 
 void magus_summon_cleanup(void)
@@ -281,7 +262,7 @@ void magus_summon_spawn_sisters_ready(void)
 {
     float rot[4];
     float offset[4];
-    MagusWork *work = g_scene_work;
+    MagusSummonWork *work = g_scene_work;
     EffectTargetTable *targets = &g_targets;
     void *chr;
 
@@ -303,64 +284,64 @@ void magus_summon_spawn_sisters_ready(void)
     targets->count += 3;
 
     rot[0] = 0.0f;
-    rot[1] = work->heading;
+    rot[1] = work->yaw;
     rot[2] = 0.0f;
     rot[3] = 0.0f;
     offset[1] = 0.0f;
     offset[3] = 1.0f;
 
-    copy_vec(work->poses[1].position, work->origin);
+    copy_vec(work->poses[1].position.f, work->origin.f);
     offset[0] = -16.5f;
     offset[2] = -0.8f;
-    vec3_add_rotated_offset(rot, work->poses[1].position, offset);
+    vec3_add_rotated_offset(rot, work->poses[1].position.f, offset);
 
-    copy_vec(work->poses[2].position, work->origin);
+    copy_vec(work->poses[2].position.f, work->origin.f);
     offset[0] = 0.0f;
     offset[2] = 15.5f;
-    vec3_add_rotated_offset(rot, work->poses[2].position, offset);
+    vec3_add_rotated_offset(rot, work->poses[2].position.f, offset);
 
-    copy_vec(work->poses[3].position, work->origin);
+    copy_vec(work->poses[3].position.f, work->origin.f);
     offset[0] = 16.5f;
     offset[2] = -0.8f;
-    vec3_add_rotated_offset(rot, work->poses[3].position, offset);
+    vec3_add_rotated_offset(rot, work->poses[3].position.f, offset);
 
-    effect_target_set_org_mtx(3, &work->transforms[4]);
-    copy_vec(work->poses[4].rotation, work->poses[1].rotation);
+    effect_target_set_org_mtx(3, &work->chrMatrices[4]);
+    copy_vec(work->poses[4].rotation.f, work->poses[1].rotation.f);
     {
-        float *dst = work->poses[4].position;
-        copy_vec(dst, work->poses[1].position);
+        float *dst = work->poses[4].position.f;
+        copy_vec(dst, work->poses[1].position.f);
     }
-    work->poses[4].position[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(3, &work->transforms[4], work->poses[4].rotation);
-    mtx_scale_xyz(&work->transforms[4], 2.2f);
+    work->poses[4].position.f[1] -= 1.0f;
+    effect_target_make_scale_rot_mtx(3, &work->chrMatrices[4], work->poses[4].rotation.f);
+    mtx_scale_xyz(&work->chrMatrices[4], 2.2f);
     effect_target_set_org_mtx_scale(3, 2.2f);
 
-    effect_target_set_org_mtx(4, &work->transforms[5]);
-    copy_vec(work->poses[5].rotation, work->poses[2].rotation);
+    effect_target_set_org_mtx(4, &work->chrMatrices[5]);
+    copy_vec(work->poses[5].rotation.f, work->poses[2].rotation.f);
     {
-        float *dst = work->poses[5].position;
-        copy_vec(dst, work->poses[2].position);
+        float *dst = work->poses[5].position.f;
+        copy_vec(dst, work->poses[2].position.f);
     }
-    work->poses[5].position[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(4, &work->transforms[5], work->poses[5].rotation);
-    mtx_scale_xyz(&work->transforms[5], 2.0f);
+    work->poses[5].position.f[1] -= 1.0f;
+    effect_target_make_scale_rot_mtx(4, &work->chrMatrices[5], work->poses[5].rotation.f);
+    mtx_scale_xyz(&work->chrMatrices[5], 2.0f);
     effect_target_set_org_mtx_scale(4, 2.0f);
 
-    effect_target_set_org_mtx(5, &work->transforms[6]);
-    copy_vec(work->poses[6].rotation, work->poses[3].rotation);
+    effect_target_set_org_mtx(5, &work->chrMatrices[6]);
+    copy_vec(work->poses[6].rotation.f, work->poses[3].rotation.f);
     {
-        float *dst = work->poses[6].position;
-        copy_vec(dst, work->poses[3].position);
+        float *dst = work->poses[6].position.f;
+        copy_vec(dst, work->poses[3].position.f);
     }
-    work->poses[6].position[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(5, &work->transforms[6], work->poses[6].rotation);
-    mtx_scale_xyz(&work->transforms[6], 2.0f);
+    work->poses[6].position.f[1] -= 1.0f;
+    effect_target_make_scale_rot_mtx(5, &work->chrMatrices[6], work->poses[6].rotation.f);
+    mtx_scale_xyz(&work->chrMatrices[6], 2.0f);
     effect_target_set_org_mtx_scale(5, 2.0f);
 }
 
 void magus_summon_short_dim_focus(void)
 {
-    MagusWork *work = g_scene_work;
+    MagusSummonWork *work = g_scene_work;
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
     effect_screen_fade_gray_start(&work->fades[0], 1, 0, 1.0f, 0.34f);

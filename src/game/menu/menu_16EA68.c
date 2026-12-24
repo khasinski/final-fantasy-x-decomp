@@ -45,8 +45,6 @@ int KernelSaveCommand_311c(int chr) {
     return MsGetSaveCommand(chr, 0x311C);
 }
 
-/* Slot record accessors: the numbers in the names of the KernelGetSlot functions are offsets in KernelSlotRecord. */
-
 int KernelSaveCommand_311d(int chr) {
     return MsGetSaveCommand(chr, 0x311D);
 }
@@ -54,6 +52,8 @@ int KernelSaveCommand_311d(int chr) {
 int KernelSaveCommand_311e(int chr) {
     return MsGetSaveCommand(chr, 0x311E);
 }
+
+/* Slot record accessors: the numbers in the names of the KernelGetSlot functions are offsets in KernelSlotRecord. */
 
 u8 *KernelGetSlotMonsterName(int i) {
     return g_KernelSlotRecords[i].name;

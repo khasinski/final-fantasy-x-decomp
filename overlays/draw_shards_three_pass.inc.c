@@ -7,6 +7,7 @@
 #include "vu0_overlay.h"
 #include "ffx/yi_image.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_prim.h"
 #include "ffx/gs_values.h"
 
 typedef float ShardVec[4] __attribute__((aligned(16)));

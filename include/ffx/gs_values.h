@@ -46,9 +46,6 @@
 #define SCE_GS_SET_PRIM(prim, iip, tme, fge, abe, aa1, fst, ctxt, fix) \
     ((u64)(prim) | ((u64)(iip) << 3) | ((u64)(tme) << 4) | ((u64)(fge) << 5) | ((u64)(abe) << 6) | \
      ((u64)(aa1) << 7) | ((u64)(fst) << 8) | ((u64)(ctxt) << 9) | ((u64)(fix) << 10))
-#define GS_PRIM_TRIANGLE 3
-#define GS_PRIM_STRIP    4
-#define GS_PRIM_SPRITE   6
 
 #define SCE_GS_PSMCT16S 0x0A
 #define SCE_GS_PSMZ24 0x31

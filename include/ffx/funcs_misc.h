@@ -153,7 +153,7 @@ int yiKeyFrame_attachDObj(void *p, int a, int b, int c);
 
 SgDBuffDc *Sg_GetDBuffDC(s32 *p);
 
-void op_frame_draw_acc_path3(int v);
+void op_frame_draw_acc_path3(int otherBuffer);
 
 void yiSendGifDma(sptr a, int b);
 

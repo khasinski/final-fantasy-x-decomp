@@ -1,6 +1,7 @@
 /* Lit, fogged textured mesh renderer with a dark back: guard-band culls each triangle on VU0 and streams 20-triangle GIF packets
  * from two alternating scratchpad banks. The colours of the corners are in the mesh.
  * The including file defines DRAW_LIT_MESH, PROJECTION_MATRICES and DEPTH_PARAMS. */
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 #include "vu0.h"
 #include "vu0_overlay.h"

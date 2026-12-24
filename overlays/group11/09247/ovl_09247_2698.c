@@ -1,32 +1,25 @@
-#include "common.h"
+#include "scene.h"
 
-extern void EgoListItm_unlink(void *);
-
-typedef struct {
-    void *f0;
-    u8 *f4;
-} Arg2698;
-
-void meteor_decal_wait_task(Arg2698 *arg) {
-    u8 *s = arg->f4;
+void meteor_decal_wait_task(EgoTaskCall *arg) {
+    MeteorDecalWork *s = arg->context;
 
 loop:
-    switch (*(u32 *)(s + 0x18)) {
+    switch (s->state) {
     case 0:
-        *(s32 *)(s + 0x40) = 90;
-        *(u32 *)(s + 0x18) += 1;
+        s->timer = 90;
+        s->state += 1;
         break;
     case 1:
-        if (*(s32 *)(s + 0x40) > 0) {
+        if (s->timer > 0) {
             break;
         }
-        *(u32 *)(s + 0x18) = 10000;
+        s->state = 10000;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000: {
-        void *p = arg->f0;
+        void *p = arg->task;
         EgoListItm_unlink(&p);
         break;
     }
     }
-    *(s32 *)(s + 0x40) -= 1;
+    s->timer -= 1;
 }

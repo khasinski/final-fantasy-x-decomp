@@ -16,7 +16,7 @@ extern void EgoTgts_init(void *m);
 extern s32 ego_chr_is_flying(s32 a0);
 extern float MsGetChrWidth(s32 a0);
 
-static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, int sourceId, void *context, u8 flags)
+static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, int sourceId, int context, u8 flags)
 {
     EgoTgtsInit m;
     m.group = group;
