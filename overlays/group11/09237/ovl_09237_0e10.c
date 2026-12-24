@@ -22,19 +22,15 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
     float x;
     float y;
     float d;
-    float e;
     float a;
-    register float g __asm__("$f2"); /* DEBT(REG): pin to match ee-gcc register allocation */
     float dy;
     int i;
     int n;
 
     a = (float)t->frame[t->sp].arg1;
-    e = g_cloud_side_accel_range * a / 255.0f;
-    g = g_cloud_side_accel_min;
     i = t->frame[t->sp].count;
-    g = g + e;
-    OVL_SCALE_XYZ_A3(tmp, g_caster_mtx, g);
+    x = g_cloud_side_accel_min + g_cloud_side_accel_range * a / 255.0f;
+    OVL_SCALE_XYZ_A3(tmp, g_caster_mtx, x);
 
     if (i == 0) {
         o->acc[0] = tmp[0];
@@ -67,9 +63,8 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
         n = (int)((x - g_cloud_big_wave_start_frame) * 32768.0f / ((float)g_cloud_path_frames - g_cloud_big_wave_start_frame));
         y = -eff_sin_t[(n & 0xFFFF) >> 4] * 15.0f;
     }
-    g = *(float *)&t->frame[t->sp].arg2;
+    x = *(float *)&t->frame[t->sp].arg2;
     *(float *)&t->frame[t->sp].arg2 = y;
-    x = g;
     VU0_COPY_VEC_VF31(p, o->pos);
     dy = y - x;
     p[1] += dy;

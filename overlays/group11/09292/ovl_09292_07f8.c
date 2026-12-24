@@ -32,19 +32,16 @@ int transform_scene_init(void) {
 
     delay = 10;
     {
-        P8PObj *it0 = g_caster_particles;
-        /* DEBT(CAST): Advance the translation pointer so EE GCC uses a -12 displacement for yaw. */
-        u8 *pd0 = (u8 *)&it0->trans;
+        P8PObj *particles = g_caster_particles;
         for (i = 0; i < 3; i++) {
-            particle_mgr_start(mgr, &it0[i], 0, 0.4f, delay, 0, 0);
-            effect_target_get_pos(-1, pd0, 0);
-            *(float *)(pd0 - 12) = effect_target_get_yaw(-1);
+            particle_mgr_start(mgr, &g_caster_particles[i], 0, 0.4f, delay, 0, 0);
+            effect_target_get_pos(-1, particles[i].trans.f, 0);
+            particles[i].rot.v.y = effect_target_get_yaw(-1);
             if (i == 0) {
                 delay += 30;
             } else {
                 delay += 15;
             }
-            pd0 += sizeof(P8PObj);
         }
     }
 

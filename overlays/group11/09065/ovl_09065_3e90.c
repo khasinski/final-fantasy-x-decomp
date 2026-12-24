@@ -15,6 +15,7 @@ void opus_ring_wave_draw(OpusPool *pool, P2Wave *wave, const P2Ring *ring, const
     ScriptThread *thread;
     P2Mesh *mesh;
     OpMdDrawReq *ctx;
+    float lightLevel;
 
     thread = op_spr_alloc(0x400);
     mesh = pool->slots.workBuffer;
@@ -28,17 +29,13 @@ void opus_ring_wave_draw(OpusPool *pool, P2Wave *wave, const P2Ring *ring, const
     ctx->workBuffer = (void *)0x01F80000;
     opps_md_point4_init(ctx, thread, pool, (ScriptSub *)wave, lights);
 
-    {
-        /* DEBT(ORDER): Read the light level between the base level and ordered scissor stores. */
-        float lightLevel;
-        ctx->baseLevel = (int)(wave->params[0].w * 0.5f);
-        lightLevel = (*(volatile float *)&wave->params[1].w) * 0.5f;
-        *(volatile s16 *)&ctx->right = 0x1FF;
-        *(volatile s16 *)&ctx->top = 1;
-        *(volatile s16 *)&ctx->bottom = 0x19F;
-        *(volatile s16 *)&ctx->left = 1;
-        ctx->lightLevel = (u8)(int)lightLevel;
-    }
+    ctx->baseLevel = (s32)(wave->params[0].lane3.w * 0.5f);
+    lightLevel = wave->params[1].lane3.w;
+    ctx->left = 1;
+    ctx->right = 0x1FF;
+    ctx->top = 1;
+    ctx->bottom = 0x19F;
+    ctx->lightLevel = (s32)(lightLevel * 0.5f);
 
     if ((texture->words[0] & 0x3FFF) >= 0x3400) {
         mesh->flags = (mesh->flags & ~0x10) | 4;

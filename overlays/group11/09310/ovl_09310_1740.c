@@ -11,7 +11,7 @@ extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;
 
 extern int blender_spin_targets_step(void);
-extern void blender_draw_uv_overlay(void);
+extern s32 blender_draw_uv_overlay(void);
 
 void blender_main_task(P8Task *task)
 {

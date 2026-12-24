@@ -42,20 +42,14 @@ s32 earthquake_update(void) {
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
 
-    {
-        s32 f = g_effect_frame;
-        u32 d = (u32)(f - 0x28);
-        g_pppPacketPtr = g_ppp_packet_mem;
-        if (d < 0x43) {
-            /* DEBT(ORDER): Keep d live across the branch so global-alloc assigns $6 instead of coalescing into $3 (diff=4). */
-            __asm__("" : : "r"(d));
-            sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix);
-            earthquake_debris_draw();
-            f = g_effect_frame;
-        }
-        t0 = f - 0x65;
-        t1 = f - 0x6F;
+    g_pppPacketPtr = g_ppp_packet_mem;
+    t0 = g_effect_frame - 0x28;
+    if (t0 >= 0 && t0 < 0x43) {
+        sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix);
+        earthquake_debris_draw();
     }
+    t0 = g_effect_frame - 0x65;
+    t1 = g_effect_frame - 0x6F;
     if (t0 >= 0 || t1 >= 0) {
         BindParticleResources(&g_particle_heap_mgr, &g_particle_cfg_data);
         SelectParticleHeap(&g_particle_heap_mgr);
@@ -72,68 +66,63 @@ s32 earthquake_update(void) {
             DRAW_SCENE_PART(g_neg_x_part, g_neg_x_part_mtx, 0.2f);
         }
 
-        {
-            s32 v = t1;
-            /* DEBT(ORDER): Keep a separate frame counter across the target loops. */
-            __asm__("" : "+r"(v));
-            if (v >= 0) {
-                if (v == 0) {
-                    s32 i1;
-                    for (i1 = 0; i1 < g_target_count; i1++) {
-                        MsEffectSetMotion(g_targets[i1].id, 0x40);
-                    }
+        t2 = t1;
+        if (t2 >= 0) {
+            if (t2 == 0) {
+                s32 i1;
+                for (i1 = 0; i1 < g_target_count; i1++) {
+                    MsEffectSetMotion(g_targets[i1].id, 0x40);
                 }
-                if ((u32)(v - 10) < 10) {
-                    s32 i2;
-                    for (i2 = 0; i2 < g_target_count; i2++) {
-                        SceneTarget *a = &g_targets[i2];
-                        Ch_SetMotionSpeed(a->chr, 0);
-                    }
+            }
+            if ((u32)(t2 - 10) < 10) {
+                s32 i2;
+                for (i2 = 0; i2 < g_target_count; i2++) {
+                    SceneTarget *a = &g_targets[i2];
+                    Ch_SetMotionSpeed(a->chr, 0);
                 }
-                if (v >= 20) {
-                    s32 i34;
-                    if (t1 == 20) {
-                        for (i34 = 0; i34 < g_target_count; i34++) {
-                            SceneTarget *a = &g_targets[i34];
-                            Ch_SetMotionSpeed(a->chr, 0x100);
-                        }
-                    }
+            }
+            if (t2 >= 20) {
+                s32 i34;
+                if (t1 == 20) {
                     for (i34 = 0; i34 < g_target_count; i34++) {
-                        if (MsTestCheckMotion(g_targets[i34].id) != 0) {
-                            MsEffectEndMotion(g_targets[i34].id, 0);
-                        }
+                        SceneTarget *a = &g_targets[i34];
+                        Ch_SetMotionSpeed(a->chr, 0x100);
                     }
                 }
-                if (v < 50) {
-                    float f = (float)(1.0 - (double)((float)t1 / 50.0f));
-                    /* Eight phases spaced 512 floats apart. */
-                    float tbl = eff_sin_t[(t1 << 9) & 0xE00];
-                    MsScreenOffset(0.0f, tbl * f * f * 16.0f);
-                } else if (t1 == 50) {
-                    MsScreenOffset(0.0f, 0.0f);
-                }
-                if (v < 20) {
-                    s32 i5;
-                    float f = (float)(1.0 - (double)((float)t1 / 40.0f));
-                    for (i5 = 0; i5 < g_target_count; i5++) {
-                        float tbl = eff_sin_t[((t1 + i5) << 9) & 0xE00];
-                        float r = (float)((double)tbl + 1.0) * f * 10.0f;
-                        SceneTarget *a = &g_targets[i5];
-                        a->displaced.matrix[3][1] = a->root.matrix[3][1] - r;
-                        Ch_SetOrgMatrix(a->chr, a->displaced.matrix[0]);
-                    }
-                } else if (t1 == 20) {
-                    s32 i6;
-                    for (i6 = 0; i6 < g_target_count; i6++) {
-                        SceneTarget *a = &g_targets[i6];
-                        Ch_SetOrgMatrix(a->chr, 0);
-                        MsSetDamage(g_effect_id, -5, 0);
+                for (i34 = 0; i34 < g_target_count; i34++) {
+                    if (MsTestCheckMotion(g_targets[i34].id) != 0) {
+                        MsEffectEndMotion(g_targets[i34].id, 0);
                     }
                 }
             }
-
-            t2 = v - 10;
+            if (t2 < 50) {
+                float f = (float)(1.0 - (double)((float)t1 / 50.0f));
+                /* Eight phases spaced 512 floats apart. */
+                float tbl = eff_sin_t[(t1 << 9) & 0xE00];
+                MsScreenOffset(0.0f, tbl * f * f * 16.0f);
+            } else if (t1 == 50) {
+                MsScreenOffset(0.0f, 0.0f);
+            }
+            if (t2 < 20) {
+                s32 i5;
+                float f = (float)(1.0 - (double)((float)t1 / 40.0f));
+                for (i5 = 0; i5 < g_target_count; i5++) {
+                    float tbl = eff_sin_t[((t1 + i5) << 9) & 0xE00];
+                    float r = (float)((double)tbl + 1.0) * f * 10.0f;
+                    SceneTarget *a = &g_targets[i5];
+                    a->displaced.matrix[3][1] = a->root.matrix[3][1] - r;
+                    Ch_SetOrgMatrix(a->chr, a->displaced.matrix[0]);
+                }
+            } else if (t1 == 20) {
+                s32 i6;
+                for (i6 = 0; i6 < g_target_count; i6++) {
+                    SceneTarget *a = &g_targets[i6];
+                    Ch_SetOrgMatrix(a->chr, 0);
+                    MsSetDamage(g_effect_id, -5, 0);
+                }
+            }
         }
+        t2 -= 10;
         if (t2 >= 0) {
             if (t2 < 20) {
                 earthquake_draw_screen_blur(0x60);
