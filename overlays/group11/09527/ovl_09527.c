@@ -2,12 +2,14 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09527
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B011D0 (9 functions)
  */
-#include "oef_overlay.h"
-#include "run_part.h"
+#include "looping_particle.h"
 #include "vu0_overlay.h"
 
 int printf(const char *format, ...); /* printf */
+void *AtelGetCharHandleFromBindPC2(int chr_id);
+void pppEffectInitStub(void);
 
+extern void *g_pppPacketPtr;
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
@@ -103,7 +105,7 @@ void oblitzerator_dust_slot_update(Slot80 *o, int bone, float dx)
         o->pose.position.x -= dx;
         o->pose.position.y -= 4.0f;
         o->pose.position.z -= 6.0f;
-        if (run_part(o) != 0) {
+        if (!RunPart(o)) {
             o->slotIndex = 0;
         }
     }
@@ -134,7 +136,7 @@ int oblitzerator_dust_update(void)
     g_pppPacketPtr = g_ppp_packet_mem;
     if (AtelGetEffectFlag(2) != 0) {
         if (g_phase2_frame == 0 && g_phase2_started == 0) {
-            FREE_PART(&g_phase1_part);
+            FreePart(&g_phase1_part);
             g_PppCurrentHeapMgr = &g_particle_heap_mgr;
             _pppStartPart(&g_phase2_midpoint_part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 0), 1);
             pd = PARTICLE_PART(g_particle_cfg_data.parts, 4);
@@ -167,7 +169,7 @@ int oblitzerator_dust_update(void)
             part->pose.position.x = x;
             part->pose.position.y = y;
             part->pose.position.z = z;
-            if (run_part(part) != 0) {
+            if (!RunPart(part)) {
                 part->slotIndex = 0;
             }
         }
@@ -180,8 +182,8 @@ int oblitzerator_dust_update(void)
         }
     } else if (AtelGetEffectFlag(1) != 0) {
         if (g_phase1_frame == 0 && g_phase1_started == 0) {
-            FREE_PART(&g_phase0_bone_part);
-            FREE_PART(&g_phase0_fixed_part);
+            FreePart(&g_phase0_bone_part);
+            FreePart(&g_phase0_fixed_part);
             Ch_ElemGetPos(g_target_chr, 21, 0, (struct Vec4 *)g_phase1_bone_pos);
             g_PppCurrentHeapMgr = &g_particle_heap_mgr;
             _pppStartPart(&g_phase1_part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 1), 1);
@@ -202,7 +204,7 @@ int oblitzerator_dust_update(void)
         if (g_phase1_frame >= 10) {
             part = &g_phase1_part;
             if (part->slotIndex != 0) {
-                if (run_part(part) != 0) {
+                if (!RunPart(part)) {
                     part->slotIndex = 0;
                 }
             }
@@ -248,14 +250,14 @@ int oblitzerator_dust_update(void)
                 part->pose.position.x += -1.0f;
                 part->pose.position.y += -3.0f;
                 part->pose.position.z += -2.0f;
-                if (run_part(part) != 0) {
+                if (!RunPart(part)) {
                     part->slotIndex = 0;
                 }
             }
             if (g_phase0_frame >= 60) {
                 part = &g_phase0_fixed_part;
                 if (part->slotIndex != 0) {
-                    if (run_part(part) != 0) {
+                    if (!RunPart(part)) {
                         part->slotIndex = 0;
                     }
                 }

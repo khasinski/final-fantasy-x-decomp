@@ -1,7 +1,7 @@
 #ifndef OVERLAYS_SPLASH_PART_H
 #define OVERLAYS_SPLASH_PART_H
 
-#include "run_part.h"
+#include "looping_particle.h"
 
 extern HeapCfg *g_particle_cfg;
 

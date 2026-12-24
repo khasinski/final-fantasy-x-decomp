@@ -84,7 +84,6 @@ Total: 191 in 23 functions.
 | `group11/09432/ovl_09432_3ff8.c` | `ego_rise_and_drift_task` | 2 | forms A=193 B=193 C=193 lines off; first difference: constant moved in front of the loop: li $8,10 |
 | `group11/09432/ovl_09432_4f20.c` | `ego_spark_death_scene_task` | 4 | label at 0x01B04F54 (mod 8 = 4) |
 | `group11/09433/ovl_09433_3458.c` | `spherimorph_spawn_scene_task` | 2 | label at 0x01B0348C (mod 8 = 4) |
-| `group11/09470/ovl_09470_34e8.c` | `vitality_chr_aura_task` | 1 | label at 0x01B0350C (mod 8 = 4) |
 | `group11/09526/ovl_09526_21d8.c` | `jecht_beam_scene_task` | 2 | forms A=614 B=618 C=622 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b040d0.c` | `razzia_lance_aura_task` | 1 | forms A=258 B=241 C=241 lines off; first difference: larger frame (208 -> 224) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b04470.c` | `razzia_lance_trail_task` | 1 | forms A=565 B=560 C=660 lines off; first difference: larger frame (768 -> 896) for the constants that the loop moves out |
@@ -92,18 +91,11 @@ Total: 191 in 23 functions.
 | `group11/09556/ovl_09556_01b04fb0.c` | `razzia_slash_arc_task` | 1 | label at 0x01B04FD4 (mod 8 = 4) |
 | `group11/09556/ovl_09556_01b05478.c` | `razzia_target_hit_task` | 1 | forms A=308 B=303 C=303 lines off; first difference: larger frame (160 -> 224) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b05990.c` | `razzia_scene_task` | 4 | forms A=768 B=776 C=786 lines off; first difference: constant moved in front of the loop: lui $2,%hi(D_01B008E8) |
-| `group11/09557/ovl_09557_2c48.c` | `camisade_leap_burst_task` | 1 | forms A=37 B=37 C=37 lines off; first difference: larger frame (64 -> 80) for the constants that the loop moves out |
 | `group11/09557/ovl_09557_2f60.c` | `camisade_charge_burst_task` | 1 | label at 0x01B02F74 (mod 8 = 4) |
-| `group11/09557/ovl_09557_3250.c` | `camisade_landing_burst_task` | 1 | forms A=37 B=37 C=37 lines off; first difference: larger frame (64 -> 80) for the constants that the loop moves out |
 | `group11/09557/ovl_09557_34a0.c` | `camisade_impact_hit_task` | 1 | forms A=91 B=85 C=85 lines off; first difference: larger frame (96 -> 112) for the constants that the loop moves out |
 | `group11/09557/ovl_09557_3760.c` | `camisade_scene_task` | 5 | forms A=1125 B=1131 C=1241 lines off; first difference: larger frame (288 -> 304) for the constants that the loop moves out |
-| `group11/09558/ovl_09558_01b03e98.c` | `passado_chr_glow_task` | 3 | label at 0x01B03EAC (mod 8 = 4) |
-| `group11/09558/ovl_09558_01b04488.c` | `passado_needle_hit_task` | 1 | label at 0x01B044AC (mod 8 = 4) |
-| `group11/09558/ovl_09558_01b04870.c` | `passado_needle_mesh_task` | 1 | label at 0x01B04894 (mod 8 = 4) |
-| `group11/09558/ovl_09558_4b18.c` | `passado_volley_task` | 2 | label at 0x01B04B3C (mod 8 = 4) |
 | `group11/09558/ovl_09558_50d8.c` | `passado_scene_task` | 4 | forms A=703 B=682 C=682 lines off; first difference: constant moved in front of the loop: lui $2,%hi(D_01B00B98) |
 | `group11/09614/ovl_09614_d248.c` | `dark_ixion_summon_scene_task` | 6 | label at 0x01B0D2AC (mod 8 = 4) |
-| `group11/09617/ovl_09617_2ee0.c` | `triumphant_grasp_caster_motion_task` | 2 | forms A=185 B=185 C=185 lines off; first difference: larger frame (80 -> 128) for the constants that the loop moves out |
 | `group11/09617/ovl_09617_3310.c` | `triumphant_grasp_grab_task` | 3 | label at 0x01B03344 (mod 8 = 4) |
 | `group11/09617/ovl_09617_3900.c` | `triumphant_grasp_scene_task` | 4 | label at 0x01B0393C (mod 8 = 4) |
 | `group11/09621/ovl_09621_5808.c` | `jecht_shot_camera_task` | 8 | forms A=1781 B=1943 C=1873 lines off; first difference: larger frame (336 -> 400) for the constants that the loop moves out |
@@ -128,7 +120,6 @@ Total: 191 in 23 functions.
 | `group11/09689/ovl_09689_01b08050.c` | `ego_death_cluster_task` | 2 | label at 0x01B080CC (mod 8 = 4) |
 | `group11/09689/ovl_09689_7788.c` | `ego_death_sprite_batch_task` | 2 | forms A=113 B=108 C=108 lines off; first difference: constant moved in front of the loop: addu $3,$sp,288 |
 | `group11/09689/ovl_09689_8a20.c` | `ego_death_scene_task` | 3 | forms A=582 B=580 C=558 lines off; first difference: larger frame (336 -> 368) for the constants that the loop moves out |
-| `group11/09693/ovl_09693_b768.c` | `power_wave_side_beam_task` | 4 | label at 0x01B0B784 (mod 8 = 4) |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 230 in 92 functions.
+Total: 213 in 82 functions.

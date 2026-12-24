@@ -1,11 +1,11 @@
 #include "particle_runtime.h"
-#include "oef_overlay.h"
-#include "run_part.h"
+#include "looping_particle.h"
 #include "debris.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
 
+extern void *g_pppPacketPtr;
 extern T6_PrOps g_particle_prop_ops[];
 extern float g_flag3_path_points[];
 extern float g_flag2_path_points[];
@@ -53,7 +53,7 @@ static inline void free_trail_parts(void)
     int i;
 
     for (i = 0; i < 8; i++) {
-        FREE_PART(&g_flag2_trail_parts[i]);
+        FreePart(&g_flag2_trail_parts[i]);
     }
 }
 
@@ -105,7 +105,7 @@ int salvage_sin_update(void)
     if (AtelGetEffectFlag(10) != 0) {
         if (g_flag10_started == 0) {
             yiRenderDisable(0x400);
-            FREE_PART(&g_flag11_part);
+            FreePart(&g_flag11_part);
             particle_slot_start_transform(&g_flag10_part, 5, -163.646606f, 248.576172f, -70.399f, 0.0f, -16384.0f, 0.0f,
                           0.5f, 0.5f, 0.5f);
             g_flag10_started = 1;
@@ -118,8 +118,8 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(11) != 0) {
         if (g_flag11_started == 0) {
-            FREE_PART(&g_flag7_part10);
-            FREE_PART(&g_flag7_part11);
+            FreePart(&g_flag7_part10);
+            FreePart(&g_flag7_part11);
             particle_slot_start_transform(&g_flag11_part, 12, -52.1817f, 1.5f, -10.386513f, 0.0f, -15872.0f, 0.0f,
                           0.024f, 0.024f, 0.024f);
             g_flag11_started = 1;
@@ -131,10 +131,10 @@ int salvage_sin_update(void)
     } else if (AtelGetEffectFlag(8) != 0) {
     } else if (AtelGetEffectFlag(7) != 0) {
         if (g_flag7_started == 0) {
-            FREE_PART(&g_flag6_fade_part);
-            FREE_PART(&g_flag6_tidus_part);
-            FREE_PART(&g_flag6_view_part8);
-            FREE_PART(&g_flag6_view_part9);
+            FreePart(&g_flag6_fade_part);
+            FreePart(&g_flag6_tidus_part);
+            FreePart(&g_flag6_view_part8);
+            FreePart(&g_flag6_view_part9);
             particle_slot_start_transform(&g_flag7_part10, 10, -13.91475f, -4.416324f, -72.74751f, 0.0f, -19456.0f, 0.0f,
                           0.159998f, 0.159998f, 0.159998f);
             particle_slot_start_transform(&g_flag7_part11, 11, -50.0f, -1.5f, -42.0f, 0.0f, -16384.0f, 0.0f,
@@ -152,7 +152,7 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(6) != 0) {
         if (g_flag6_started == 0) {
-            FREE_PART(&g_flag5_part);
+            FreePart(&g_flag5_part);
             particle_slot_start_transform(&g_flag6_fade_part, 7, -37.0f, -0.5f, -70.0f, 0.0f, -16384.0f, 0.0f,
                           0.04f, 0.04f, 0.04f);
             particle_slot_start_transform(&g_flag6_view_part8, 8, 2.0f, 8.0f, 15.0f, 0.0f, -36352.0f, 0.0f, 0.1f, 0.1f, 0.1f);
@@ -185,7 +185,7 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(5) != 0) {
         if (g_flag5_started == 0) {
-            FREE_PART(&g_flag4_part);
+            FreePart(&g_flag4_part);
             particle_slot_start_transform(&g_flag5_part, 2, 0.0f, 0.0f, 0.0f, 0.0f, -16384.0f, 0.0f, 0.5f, 0.5f, 0.5f);
             g_flag5_started = 1;
         }
@@ -230,7 +230,7 @@ int salvage_sin_update(void)
             WORLD_MATRIX[3][0] = position[0];
             WORLD_MATRIX[3][1] = position[1];
             WORLD_MATRIX[3][2] = position[2];
-            if (run_part_at_world(part) != 0) {
+            if (!RunPartAtWorld(part)) {
                 part->slotIndex = 0;
             }
         }
@@ -243,7 +243,7 @@ int salvage_sin_update(void)
         if (g_flag2_started == 0) {
             g_flag2_started = 1;
             op_spline_xyz_table(g_flag2_path_table, g_flag2_path_points, 4);
-            FREE_PART(&g_flag1_path_part);
+            FreePart(&g_flag1_path_part);
             {
                 int k;
 
@@ -259,7 +259,7 @@ int salvage_sin_update(void)
                 Slot80 *p = &g_flag2_trail_parts[g_flag2_next_part_index];
 
                 if (p->slotIndex != 0) {
-                    FREE_PART(p);
+                    FreePart(p);
                 }
                 op_spline_xyz(pos, t, g_flag2_path_points, g_flag2_path_table, 4);
                 particle_slot_start_transform(p, 0, pos[0], pos[1], pos[2], 0.0f, 0.0f, 0.0f, 0.4f, 0.4f, 0.4f);
@@ -281,7 +281,7 @@ int salvage_sin_update(void)
 
         if (g_flag1_started == 0) {
             yiRenderEnable(0x400);
-            FREE_PART(&g_flag0_part);
+            FreePart(&g_flag0_part);
             g_flag1_started = 1;
             op_spline_xyz_table(g_flag1_path_table, g_flag1_path_points, 4);
             start_path_part(&g_flag1_path_part);
@@ -300,7 +300,7 @@ int salvage_sin_update(void)
             WORLD_MATRIX[3][0] = pos[0];
             WORLD_MATRIX[3][1] = pos[1];
             WORLD_MATRIX[3][2] = pos[2];
-            if (run_part_at_world(part) != 0) {
+            if (!RunPartAtWorld(part)) {
                 part->slotIndex = 0;
             }
         }

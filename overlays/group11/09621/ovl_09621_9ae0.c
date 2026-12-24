@@ -14,7 +14,7 @@ extern JechtShot g_scene_task;
 extern u8 g_packet_buf[];
 extern u8 g_work_mem[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int id);
 extern void EgoShake_init(void *);
 extern void jecht_shot_camera_start(JechtShotCamera *, EgoChr *, ScreenShake *);
 extern void jecht_shot_scene_start(JechtShot *, EgoChr *, ScreenShake *);
@@ -27,9 +27,9 @@ static __inline__ void screen_shake_init(ScreenShake *shake, EgoNode *parent)
     EgoShake_init(&m);
 }
 
-s32 jecht_shot_init(void)
+s32 jecht_shot_init(int id)
 {
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
     ego_task_tag_init(&g_task_tag);
     ego_task_tag_init(&g_precam_task_tag);
@@ -47,15 +47,9 @@ s32 jecht_shot_init(void)
     g_screen_blur.fade.targetScalar = g_screen_blur.fade.currentScalar = 1.0f;
     op_oef2_set2(D_01B00708);
     op_oef2_set2(g_tex_se_oef2);
-    {
-        /* DEBT(REG): retain the high half of the config address across particle init */
-        register u8 *s6 __asm__("$22") = (u8 *)0x01B10000;
-        HeapCfg *config = P8ParticleConfig(D_01B00708, 0);
-
-        *(HeapCfg **)(s6 + 0x7EB4) = config; /* D_01B17EB4 */
-        _pppInitData(config, &g_particle_prop_ops);
-        pppInitEnv(&g_particle_heap_mgr, *(HeapCfg **)(s6 + 0x7EB4), g_work_mem, 0x00100000);
-    }
+    g_particle_cfg = (EgoPartRes *)P8ParticleConfig(D_01B00708, 0);
+    _pppInitData(&g_particle_cfg->config, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg->config, g_work_mem, 0x00100000);
     op_oef2_tex_clut_cue_multi(g_tex_se_oef2, 0, 10, 2);
     op_oef2_sound_cue_multi(g_tex_se_oef2, 0, 1000, 2);
     ChN_ReadSystemMGRPstart(0x301E, 1);

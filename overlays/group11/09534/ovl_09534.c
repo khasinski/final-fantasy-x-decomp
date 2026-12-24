@@ -10,7 +10,7 @@
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
-#include "run_part.h"
+#include "looping_particle.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -79,14 +79,13 @@ int ss_liki_splash_part0_start(void)
 
 int ss_liki_splash_part0_update(void)
 {
-    return run_part(&g_splash_part) == 0;
+    return RunPart(&g_splash_part);
 }
 
 int ss_liki_splash_part0_end(void)
 {
     effect_debug_log(g_msg_splash_close, g_effect_frame);
-    FREE_PART(&g_splash_part);
-    return 1;
+    return FreePart(&g_splash_part);
 }
 
 int ss_liki_splash_init(int a)

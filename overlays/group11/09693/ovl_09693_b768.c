@@ -1,11 +1,8 @@
 #include "ego_init.h"
 #include "paired_effect.h"
 
-void power_wave_side_beam_task(EgoTaskCall *call)
+static inline void power_wave_side_beam_step(EgoTaskCall *call, SideEffect *w)
 {
-    SideEffect *w = call->context;
-
-loop:
     switch (w->state) {
     case 0:
         w->timer = 5;
@@ -16,7 +13,8 @@ loop:
             d->f24 += 0.05f;
             if (d->f24 >= 0.7f) {
                 w->state = 10;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                power_wave_side_beam_step(call, w);
+                return;
             }
         }
         break;
@@ -28,7 +26,8 @@ loop:
         if (w->timer <= 0) {
             if (w->count == 0) {
                 w->state = 40;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                power_wave_side_beam_step(call, w);
+                return;
             }
             w->count--;
             w->timer = 15;
@@ -42,7 +41,8 @@ loop:
         if (w->timer <= 0) {
             w->fade = 1.0f;
             w->state++;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            power_wave_side_beam_step(call, w);
+            return;
         }
         break;
     case 42:
@@ -51,7 +51,8 @@ loop:
             ego_node_detach(&w->emitter.node);
             ego_node_free(&w->emitter.node);
             w->state = 20;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            power_wave_side_beam_step(call, w);
+            return;
         } else {
             g_beam_path_cfgs[w->side].col[0] = (u8)((float)g_beam_path_cfgs[w->side].col[0] * w->fade);
             g_beam_path_cfgs[w->side].col[1] = (u8)((float)g_beam_path_cfgs[w->side].col[1] * w->fade);
@@ -69,4 +70,9 @@ loop:
         break;
     }
     w->timer--;
+}
+
+void power_wave_side_beam_task(EgoTaskCall *call)
+{
+    power_wave_side_beam_step(call, call->context);
 }

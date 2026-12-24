@@ -11,14 +11,20 @@
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 
-/* One step at the pose of the slot. Returns whether the particle is still running. */
-static inline int RunPart(Slot80 *slot)
+/* One step with g_pppWorldMatrix as the place of the slot. Returns whether the particle is still running. */
+static inline int RunPartAtWorld(Slot80 *slot)
 {
-    pppSetMatrix(slot);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(slot, PARTICLE_STEP_CALLBACKS) == 0;
+}
+
+/* The same at the pose of the slot. */
+static inline int RunPart(Slot80 *slot)
+{
+    pppSetMatrix(slot);
+    return RunPartAtWorld(slot);
 }
 
 /* Frees the objects of a particle. Returns 1 for the callback. */

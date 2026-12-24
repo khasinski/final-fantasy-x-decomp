@@ -4,11 +4,7 @@
 
 extern s32 g_caster_motion_ids[][5];
 
-void triumphant_grasp_caster_motion_task(EgoTaskCall *call) {
-    EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
-    GraspCasterMotion *o = call->context;
-
-retry:
+static inline void triumphant_grasp_caster_motion_step(EgoTaskCall *call, GraspCasterMotion *o) {
     switch (o->state) {
         case 0:
             MsEffectSetMotion(o->caster->id, g_caster_motion_ids[o->motionSet][0]);
@@ -24,7 +20,8 @@ retry:
         case 2:
             if (o->timer <= 0) {
                 o->state = 10;
-                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                triumphant_grasp_caster_motion_step(call, o);
+                return;
             }
             break;
         case 10:
@@ -41,7 +38,8 @@ retry:
         case 12:
             if (o->timer <= 0) {
                 o->state = 10000;
-                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                triumphant_grasp_caster_motion_step(call, o);
+                return;
             }
             break;
         case 10000:
@@ -67,4 +65,10 @@ retry:
         }
     }
     o->timer--;
+}
+
+void triumphant_grasp_caster_motion_task(EgoTaskCall *call) {
+    EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
+
+    triumphant_grasp_caster_motion_step(call, call->context);
 }

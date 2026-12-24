@@ -4,7 +4,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-#include "run_part.h"
+#include "looping_particle.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -95,8 +95,8 @@ int salvage_light_part0_update(Slot80 *p)
         g_light_rise_speed -= 0.3f;
         sceVu0CopyVector(g_light_last_pos, &p->pose.position.x);
     }
-    if (run_part(p) != 0) {
-        FREE_PART(p);
+    if (!RunPart(p)) {
+        FreePart(p);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
@@ -107,8 +107,7 @@ int salvage_light_part0_end(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_light_close, g_effect_frame);
     Sg_PLightDispose();
-    FREE_PART(p);
-    return 1;
+    return FreePart(p);
 }
 
 int salvage_light_part1_start(Slot80 *p)
@@ -129,8 +128,8 @@ int salvage_light_part1_start(Slot80 *p)
 
 int salvage_light_part1_update(Slot80 *p)
 {
-    if (run_part(p) != 0) {
-        FREE_PART(p);
+    if (!RunPart(p)) {
+        FreePart(p);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     }
@@ -144,8 +143,7 @@ int salvage_light_part1_end(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_flash_close, g_effect_frame);
     Sg_PLightDispose();
-    FREE_PART(p);
-    return 1;
+    return FreePart(p);
 }
 
 int salvage_light_init(int a)
