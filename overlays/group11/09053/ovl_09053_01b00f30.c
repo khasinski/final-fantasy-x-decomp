@@ -53,55 +53,45 @@ void lancet_beam_draw_task(void *task)
     scale[0][0] = scale[1][1] = scale[2][2] = 0.05f;
 
     if (beam->timer) {
-        BeamSegment *cursor;
-        float *z_axis = object[2];
         float step = 0.15707964f;
-        float *rotation_base = rotation[0];
 
-        i = 3;
-        cursor = seg;
-        for (; i >= 0; seg++, i--, cursor++) {
-            BeamSegment *active = cursor;
+        for (i = 0; i < 4; seg++, i++) {
             ShapeFrame *frame;
-            /* DEBT(REG): Keep the segment position in $20 across the transform and trail callbacks. */
-            register float *point __asm__("$20");
-            float angle = active->angle + step;
-            g_shape_draw_work.draw.matrix = object;
-            g_shape_draw_work.draw.secondMatrix = 0;
+            ShapeDrawParams *draw = &g_shape_draw_work.draw;
+            float angle;
+            float *point;
+
+            draw->matrix = object;
+            draw->secondMatrix = 0;
+            angle = seg->angle + step;
             if (angle > 3.1415927f)
                 angle -= 6.2831855f;
             else if (angle < -3.1415927f)
                 angle += 6.2831855f;
-            active->angle = angle;
-            sceVu0UnitMatrix(rotation_base);
-            sceVu0RotMatrixZ(rotation_base, rotation_base, active->angle);
-            sceVu0MulMatrix(rotation_base, basis, rotation_base);
-            sceVu0ApplyMatrix(position, rotation_base, offset);
+            seg->angle = angle;
+            sceVu0UnitMatrix(rotation);
+            sceVu0RotMatrixZ(rotation, rotation, seg->angle);
+            sceVu0MulMatrix(rotation, basis, rotation);
+            sceVu0ApplyMatrix(position, rotation, offset);
             addPosition(position, position, center);
             sceVu0ApplyMatrix(position, beam, position);
             addPosition(position, beam->origin, position);
-            point = active->position;
-            /* DEBT(ORDER): Materialize the destination address before copying the transformed position. */
-            __asm__("" : "+r"(point));
-            MMI_COPY_LQ_A3_IN2(active->position, position); /* DEBT(ORDER) */
+            point = seg->position;
+            MMI_COPY_LQ_A3_IN2(seg->position, position); /* DEBT(ORDER): the load names the destination too; without it the registers of the loop change (28 off) */
             MMI_COPY_SQ_A3(point);
-            g_shape_draw_work.draw.color = active->color.packed;
+            draw->color = seg->color.packed;
             sceVu0UnitMatrix(object);
-            sceVu0ScaleVectorXYZ(object[0], object[0], active->scale);
-            sceVu0ScaleVectorXYZ(object[1], object[1], active->scale);
-            sceVu0ScaleVectorXYZ(z_axis, z_axis, active->scale);
-            sceVu0ApplyMatrix(object[3], projection, active->position);
+            sceVu0ScaleVectorXYZ(object[0], object[0], seg->scale);
+            sceVu0ScaleVectorXYZ(object[1], object[1], seg->scale);
+            sceVu0ScaleVectorXYZ(object[2], object[2], seg->scale);
+            sceVu0ApplyMatrix(object[3], projection, seg->position);
             sceVu0MulMatrix(object, view, object);
 
             frame = ShapePlayerTick(&seg->player);
-            g_shape_draw_work.draw.packet = op_shape_draw((u8 *)seg->player.data + frame->offset, &g_shape_draw_work.draw);
-            animated_trail_draw(&seg->trail, (EffectVec *)scale, (EffectVec *)point);
+            draw->packet = op_shape_draw((u8 *)seg->player.data + frame->offset, draw);
+            animated_trail_draw(&seg->trail, (EffectVec *)scale, (EffectVec *)seg->position);
         }
-        /* DEBT(FAKE): Two extra uses of the Z-axis address around the sequence-state copy raise its allocation
-         * priority above the hoisted Y-axis address, so the Z axis keeps $fp and the Y axis is spilled. */
-        __asm__("" : : "r"(z_axis));
         effect_vec_copy(g_beam_sound_seq, position);
-        __asm__("" : : "m"(g_beam_sound_seq[0]));
         effect_sound_seq_update(g_beam_sound_seq);
     } else if (seg->trail.steps > 0) {
         for (i = 0; i < 4; i++, seg++) {
