@@ -591,8 +591,13 @@ void opp_flash(ScriptThread *o, OpusPool *b)
 
 void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused);
 
-/* DEBT(ORDER): empty asm statement, a scheduling barrier */
-#define DTT_SEQ() __asm__("")
+/* The register value of an A+D pair through a pointer of its own type, like gsEnvQuad. Read as a member of the union it would be
+ * ordered behind all stores before it. */
+static inline u64 gsEnvData(const GsEnvEntry *entry)
+{
+    const u64 *data = &entry->ad.data;
+    return *data;
+}
 
 void opp_dtt(ScriptThread *th, OpusPool *b)
 {
@@ -635,36 +640,18 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     op_apply_m_w1((Vec4 *)th->m40, &th->result.vectors[0], (Vec4 *)th->m40);
     MMI_SQ_ZERO(0xB0, th);
     op_apply_m_w1(&th->result.vectors[0], (Vec4 *)th->m80, (Vec4 *)th->m40);
-    {
-        u64 frame;
-        u32 dim;
-        float scale;
-        float ox;
-        float oy;
-
-        w->tbl = th->m2C0;
-        w->mtx = th->m2C0;
-        sx = (float)tp[1] * 0.0625f;
-        scale = 0.00390625f;
-        ox = th->result.vectors[0].x;
-        dim = tp[2];
-        w->offset[0] = ox;
-        DTT_SEQ();
-        sy = (float)(s32)dim;
-        frame = g->frame.ad.data;
-        oy = th->result.vectors[0].y;
-        DTT_SEQ();
-        frame &= 0x1FF;
-        swap = tp[0];
-        DTT_SEQ();
-        w->offset[1] = oy;
-        sy *= 0.0625f;
-        tbp = (s32)frame;
-        w->offset[2] = th->result.vectors[0].z;
-        w->offset[3] = 0.0f;
-        w->width = sx * sub->params[0].w * scale;
-        w->height = sy * sub->params[0].w * scale;
-    }
+    w->tbl = th->m2C0;
+    w->mtx = th->m2C0;
+    w->offset[0] = th->result.vectors[0].x;
+    w->offset[1] = th->result.vectors[0].y;
+    w->offset[2] = th->result.vectors[0].z;
+    w->offset[3] = 0.0f;
+    sx = (float)tp[1] * 0.0625f;
+    sy = (float)tp[2] * 0.0625f;
+    tbp = gsEnvData(&g->frame) & 0x1FF;
+    swap = tp[0];
+    w->width = sx * sub->params[0].w * 0.00390625f;
+    w->height = sy * sub->params[0].w * 0.00390625f;
     if (swap != 0) {
         if (tbp == 0) {
             tbp = 0xD00;
@@ -676,21 +663,12 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
             tbp = 0xD00;
         }
     }
-    {
-        KeHazeArg *arg = w;
-        u64 tex0;
-        u64 height = 0x200000000ULL; /* TH = 8 */
-
-        tex0 = tbp | 0x24020000ULL;
-        pkt = b->packetCursor;
-        __asm__ volatile("" : "+r"(arg)); /* DEBT(ORDER): Prepare the haze argument before finishing TEX0. */
-        tex0 |= height;
-        w->tex0 = tex0;
-        w->out = pkt + 0x10;
-        w->scissor = g->scissor.ad.data;
-        w->xyoffset = g->xyoffset.ad.data;
-        KeHaze_InitDrawRegs(arg);
-    }
+    pkt = b->packetCursor;
+    w->tex0 = tbp | 8 << 14 | 9 << 26 | 8ULL << 30; /* TBW, TW and TH: 512 x 256 texels, 512 wide */
+    w->out = pkt + 0x10;
+    w->scissor = gsEnvData(&g->scissor);
+    w->xyoffset = gsEnvData(&g->xyoffset);
+    KeHaze_InitDrawRegs(w);
     if (KeHaze_MkGifPk(w)) {
         u8 *end = w->out;
         b->packetCursor = end;
