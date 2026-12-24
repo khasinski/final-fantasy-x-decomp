@@ -661,7 +661,7 @@ void op_oef2_sound_init(void)
     s->f14 = 768.0f;
     s->maxPan = 96.0f;
     s->minPan = 32.0f;
-    /* DEBT(ORDER): set f28 before the volume coefficients to preserve the floating-point load order. */
+    /* f28 is the middle of the pan range */
     s->f28 = (s->minPan + s->maxPan) * 0.5f;
     s->volumeSlope = (s->minVolume - s->maxVolume) / (s->f04 - s->f00);
     s->volumeIntercept = s->maxVolume - s->volumeSlope * s->f00;
