@@ -41,25 +41,9 @@ static __inline__ u16 chr_index(const u16 *index)
     return *index;
 }
 
-/* Draws the triangles of a character with height fog through path 3, from two buffers in the scratchpad. */
-void EgoChrOvr_draw_mdc(ChrDrawCtx *ctx)
+/* Walks the meshes and their groups of triangles. A group of another kind ends the walk. */
+static __inline__ void chr_draw_meshes(ChrSpr *spr, ChrDrawCtx *ctx)
 {
-    ChrSpr *spr = op_spr_alloc(sizeof(ChrSpr));
-
-    spr->gif_tag = g_chr_ovr_gif_consts[0];
-    spr->tex0_reg = 6;
-    spr->buf_toggle = 0;
-    spr->buf_start = spr->dma_buf[0];
-    spr->buf_end = spr->dma_buf[1];
-    spr->cur = spr->dma_buf[0];
-    spr->fog_tex0 = ctx->q08;
-    spr->fog_reg = 6;
-    {
-        void *mtx = ctx->mtx, *col = ctx->col, *scl = ctx->scl;
-
-        CHR_VU0_INIT_STATE(spr, ctx, g_chr_ovr_gif_consts - 1, mtx, scl, col, *ctx);
-    }
-
     spr->mesh = ctx->payload->meshes;
     for (spr->mesh_cnt = ctx->payload->mesh_cnt; spr->mesh_cnt != 0; spr->mesh_cnt--, spr->mesh++) {
         ChrModel *model;
@@ -75,7 +59,7 @@ void EgoChrOvr_draw_mdc(ChrDrawCtx *ctx)
             ChrTri *tri;
 
             if (spr->prim->type != 0x10) {
-                goto end; /* DEBT(GOTO): leaves both loops */
+                return;
             }
             tri = (ChrTri *)(spr->prim + 1);
             for (spr->tri_cnt = spr->prim->tri_cnt; (s16)spr->tri_cnt > 0; spr->tri_cnt--) {
@@ -114,7 +98,27 @@ void EgoChrOvr_draw_mdc(ChrDrawCtx *ctx)
             spr->prim = (ChrPrim *)tri;
         } while (spr->prim->type != -1);
     }
-end:
+}
+
+/* Draws the triangles of a character with height fog through path 3, from two buffers in the scratchpad. */
+void EgoChrOvr_draw_mdc(ChrDrawCtx *ctx)
+{
+    ChrSpr *spr = op_spr_alloc(sizeof(ChrSpr));
+
+    spr->gif_tag = g_chr_ovr_gif_consts[0];
+    spr->tex0_reg = 6;
+    spr->buf_toggle = 0;
+    spr->buf_start = spr->dma_buf[0];
+    spr->buf_end = spr->dma_buf[1];
+    spr->cur = spr->dma_buf[0];
+    spr->fog_tex0 = ctx->q08;
+    spr->fog_reg = 6;
+    {
+        void *mtx = ctx->mtx, *col = ctx->col, *scl = ctx->scl;
+
+        CHR_VU0_INIT_STATE(spr, ctx, g_chr_ovr_gif_consts - 1, mtx, scl, col, *ctx);
+    }
+    chr_draw_meshes(spr, ctx);
     if (spr->cur != spr->buf_start) {
         chr_flush(spr);
         while (GIF_CHCR & GIF_CHANNEL_BUSY) {
