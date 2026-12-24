@@ -6,6 +6,7 @@
 #include "ffx/mdc_model.h"
 
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 typedef unsigned long u64;
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
@@ -187,7 +188,7 @@ void zanmato_blade_draw_task(void)
 
     {
         MdcHdr *blade2 = g_blade_mdc;
-        tex = (u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 11);
+        tex = (u64 *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 11);
         zanmato_draw_blade_reflection(chr_handle, &blade2->entries[2], bladeMatrix, reflectionMatrix, envMatrix, textureMatrix, *tex, 96, 80.0f);
     }
     effect_gs_restore_test_zbuf();

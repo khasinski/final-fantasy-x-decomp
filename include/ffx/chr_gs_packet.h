@@ -137,8 +137,8 @@ void Atel_SetLevelVectors(Actor *a, float x, float y, float z); /* same as q1.h 
 
 void Atel_SetSpritePos(int i, int a, int b);
 void Atel_SetSpriteScale(s32 a, float x, float y);
-void TOSetMacroCommandBaseType(int r, int c, int v);
-void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
+void TOSetMacroCommandBaseType(int id, int index, int type);
+void TOSetMacroCommandNumber(int id, int index, MenuMacroValue value);
 void AtelSetEncountBattleEndStatus(s32 a, s32 b, s32 c);
 
 void AtelSetCurMoveDuration(Actor *a, float v);

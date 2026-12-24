@@ -1,4 +1,5 @@
 #include "particle_runtime.h"
+#include "random_unit.h"
 
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
@@ -47,6 +48,6 @@ void geosgano_fallrock_init(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.03f + 0.07f;
+    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = RANDOM_UNIT() * 0.03f + 0.07f;
     p->pose.scale[3] = 1.0f;
 }

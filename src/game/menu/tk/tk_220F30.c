@@ -320,8 +320,6 @@ extern char g_TkBtlEndSeqScene5[];
 extern char g_TkBtlEndSeqScene6[];
 void TODebugClearPrintFlag(void);
 int AtelGetKeepPlayStatusFanfare(void);
-int TkSndReportStatus(void);
-int SndSyncMusicStandby(int a);
 int AtelGetKeepPlayStatusFadeIn(void);
 void Sg_FadeIn(int a);
 
@@ -944,7 +942,7 @@ void BtlEnd_TakeSpoils(void)
 }
 
 void Math_SemicircleTable(void *a, int b, int c);
-int MsGetSaveWeaponAmount(s32 *a);
+int MsGetSaveWeaponAmount(int *out);
 extern s32 D_00693344;
 extern s32 D_00693348;
 extern s32 D_0069334C;
@@ -957,7 +955,6 @@ extern u8 g_TkBtlEndSemicircleTable121[];
 extern u8 g_TkBtlEndSemicircleTable44[];
 extern u8 g_TkBtlEndSemicircleTable34[];
 
-void TkMenuDrawSp3(int x, int y, int id);
 void TkMenuDrawIconSpriteTriple(int x, int y);
 void TkMenuDrawBaseMesClutNonEmpty(char *text, int x, int y, int clut);
 
@@ -1248,8 +1245,6 @@ void BtlEnd_DrawSpoilListPage(int x)
 }
 
 void TOMkpMenuIconAbilityName(int, int, int, int);
-int TkMenuGetFrameCount(void);
-void BtlEnd_DrawSheetCellPlate(int cell, int x, int y);
 
 void BtlEnd_DrawExchangePage(int x)
 {

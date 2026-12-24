@@ -6,21 +6,18 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
 
 extern int g_provoke_frame;
 extern int g_hit_frame;
 
 extern void effect_task_free(void);
-extern void effect_target_get_opt_pos(int, int, Vec4 *);
+extern void effect_target_get_opt_pos(int, int, EffectVec *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void effect_timed_opt1_particle_burst_task(void)
 {
-    Vec4 pos;
+    EffectVec pos;
     int i;
     int trigger;
 

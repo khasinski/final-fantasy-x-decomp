@@ -2,6 +2,7 @@
  * .text: 0x01B02D08..0x01B03054 (1 function).
  */
 #include "p6_character_group.h"
+#include "ego_chr_pos2.h"
 
 #include "ovl_msg_types.h"
 extern void *g_effect_oef2;
@@ -13,7 +14,7 @@ extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern EgoTgts g_target_group;
 extern EgoVec g_target_part_scales[8];
-extern EgoPosNode50 g_target_part_positions[8];
+extern EgoChrPos2 g_target_part_positions[8];
 extern EgoStdMat g_target_part_mats[8];
 extern EgoNdPart g_target_parts[8];
 extern EgoMotionSlot g_target_ses[8];
@@ -23,7 +24,6 @@ extern void *g_particle_cfg;
 extern void EgoTgts_init(EgoTgtsInit *);
 extern void EgoChr_get_clamped_width_thunk(void *);
 extern void EgoVec_init(void *);
-extern void EgoChrPos2_init(void *);
 extern void EgoStdMat_init(EgoStdMatInit *);
 extern void EgoSe_start_thunk(void *);
 extern void EgoSe_init(EgoGroupMotion *);
@@ -35,6 +35,7 @@ void ego_group_effect_task(EgoGroupCallback *arg)
     union {
         void *p[6];
         EgoTgtsInit grp;
+        EgoChrPos2Init position;
         ArgRotF rot;
         EgoStdMatInit link;
         EgoPartArg part;
@@ -65,17 +66,17 @@ void ego_group_effect_task(EgoGroupCallback *arg)
         if (eff->frame > 15) {
             int i = eff->index;
             EgoTgts *grp = &g_target_group;
-            EgoPosNode50 *pos = &g_target_part_positions[i];
+            EgoChrPos2 *pos = &g_target_part_positions[i];
             EgoStdMat *xf = &g_target_part_mats[i];
             EgoVec *scl = &g_target_part_scales[i];
             EgoNdPart *ppp = &g_target_parts[i];
 
-            msg.p[0] = pos;
-            msg.p[1] = &g_scene_root;
-            msg.p[2] = P6_GROUP_SLOT(grp, i);
+            msg.position.obj = pos;
+            msg.position.parent = &g_scene_root;
+            msg.position.chr = &P6_GROUP_SLOT(grp, i)->character;
             EgoChrPos2_init(&msg);
             pos->mode = 3;
-            pos->off_y = -2.5f;
+            pos->offY = -2.5f;
 
             msg.p[0] = scl;
             msg.p[1] = &g_scene_root;
@@ -91,7 +92,7 @@ void ego_group_effect_task(EgoGroupCallback *arg)
             msg.link.obj = xf;
             msg.link.ringParent = &g_scene_root;
             msg.link.parent = &g_root_mat;
-            msg.link.n0 = &pos->position;
+            msg.link.n0 = &pos->base;
             msg.link.n1 = &g_root_rot;
             msg.link.n2 = scl;
             EgoStdMat_init(&msg.link);

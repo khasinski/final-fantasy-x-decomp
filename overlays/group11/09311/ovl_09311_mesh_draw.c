@@ -1,36 +1,9 @@
 #include "common.h"
+#include "ffx/types.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-#include "ovl_qword.h"
 #include "ovl_resident.h"
-typedef unsigned long u64;
-
-typedef struct {
-    u8 pad00[0xC];
-    u16 vi[3];
-    u16 pad12;
-    u16 ni[3];
-    u16 pad1A;
-} MeshTri; /* size 0x1C */
-
-typedef struct {
-    u8 pad00;
-    s8 type;
-    s16 ntris;
-    u8 pad04[0xC];
-    MeshTri tris[1];
-} MeshGroup;
-
-typedef struct {
-    u8 pad00[4];
-    s32 groups;
-    s32 verts;
-    s32 norms;
-    s16 nprims;
-    s16 nverts;
-    s16 nnorms;
-} Mesh_09311;
 
 extern u64 g_GsEnvInitPacket[];
 
@@ -54,8 +27,8 @@ static inline void copy_qword(void *dst, void *src)
         float v;                                                                                   \
                                                                                                    \
         p += 3;                                                                                    \
-        nv = norm_buf[tri->ni[k]];                                                                 \
-        pv = view_buf[tri->vi[k]];                                                                 \
+        nv = norm_buf[tri->n[k]];                                                                  \
+        pv = view_buf[tri->face.v[k]];                                                             \
         x = pv[0];                                                                                 \
         y = pv[1];                                                                                 \
         x = x * bezier_eval_quad(0.5f, 1.0f, 1.0f, nv[0]) - min_x;                                    \
@@ -68,7 +41,7 @@ static inline void copy_qword(void *dst, void *src)
         OVL_PUT_XYZ(vf, p + 2);                                                             \
     }
 
-void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mode)
+void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int mode)
 {
     float m00[16];
     float m40[16];
@@ -86,7 +59,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     float (*proj_buf)[4];
     float (*view_buf)[4];
     float (*norm_buf)[4];
-    MeshGroup *grp;
+    OmdPrimH *grp;
     int cnt;
     Qword *p;
     Qword *pkt;
@@ -95,7 +68,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     int j;
     int i = 0;
     /* DEBT(REG): retail keeps the triangle cursor in s0 and the normal pointer in s1. */
-    register MeshTri *tri __asm__("$16");
+    register OmdG3L *tri __asm__("$16");
     s16 *src;
     float *dst;
     float (*vert_buf)[4];
@@ -109,8 +82,8 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000013;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000013;
     p++;
 
     Sg_GetDBuffDC(&info);
@@ -118,17 +91,17 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
         s32 field = info;
         s32 tbp;
 
-        p->q = 0;
-        p->d[0] = 0xB08B400000008001ULL;
-        p->d[1] = 0x0EEE535136EEULL;
+        p->ul128 = 0;
+        p->ul64[0] = 0xB08B400000008001ULL;
+        p->ul64[1] = 0x0EEE535136EEULL;
         p++;
 
-        p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
+        p->ul64[0] = 0x0A0800D0ULL;
+        p->ul64[1] = 0x4CULL;
         p++;
 
-        p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
+        p->ul64[0] = 0x0003000DULL;
+        p->ul64[1] = 0x47ULL;
         p++;
 
         if (field & 1) {
@@ -136,69 +109,69 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
         } else {
             tbp = 0xD00;
         }
-        p->d[0] = (u64)(tbp | (8 << 14) | (9 << 26)) | ((u64)9 << 30);
+        p->ul64[0] = (u64)(tbp | (8 << 14) | (9 << 26)) | ((u64)9 << 30);
         p++;
     }
 
-    p->w[0] = 0;
-    p->w[1] = 0;
+    p->ui32[0] = 0;
+    p->ui32[1] = 0;
     p++;
 
-    p->w[0] = 0x80;
-    p->w[1] = 0x80;
-    p->w[2] = 0x80;
-    p->w[3] = 0x80;
+    p->ui32[0] = 0x80;
+    p->ui32[1] = 0x80;
+    p->ui32[2] = 0x80;
+    p->ui32[3] = 0x80;
     p++;
 
-    p->w[0] = 0x6FF8;
-    p->w[1] = 0x72F8;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = 0x6FF8;
+    p->ui32[1] = 0x72F8;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->w[0] = 0x2000;
-    p->w[1] = 0x1A00;
+    p->ui32[0] = 0x2000;
+    p->ui32[1] = 0x1A00;
     p++;
 
-    p->w[0] = 0x8FF8;
-    p->w[1] = 0x8CF8;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = 0x8FF8;
+    p->ui32[1] = 0x8CF8;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->ul64[0] = 0;
+    p->ul64[1] = 0x3FULL;
     p++;
 
-    p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
+    p->ul64[0] = g_GsEnvInitPacket[4];
+    p->ul64[1] = 0x4CULL;
     p++;
 
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
+    p->ul64[0] = g_GsEnvInitPacket[12];
+    p->ul64[1] = 0x47ULL;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x1000000000008006ULL;
-    p->d[1] = 0xE;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008006ULL;
+    p->ul64[1] = 0xE;
     p++;
-    p->d[0] = 0x50000;
-    p->d[1] = 0x47;
+    p->ul64[0] = 0x50000;
+    p->ul64[1] = 0x47;
     p++;
-    p->d[0] = 0x21;
-    p->d[1] = 0x14;
+    p->ul64[0] = 0x21;
+    p->ul64[1] = 0x14;
     p++;
-    p->d[0] = 0x31000108;
-    p->d[1] = 0x4E;
+    p->ul64[0] = 0x31000108;
+    p->ul64[1] = 0x4E;
     p++;
-    p->d[0] = 0x067C007FC00AULL;
-    p->d[1] = 8;
+    p->ul64[0] = 0x067C007FC00AULL;
+    p->ul64[1] = 8;
     p++;
-    p->d[0] = 0x8000008080ULL;
-    p->d[1] = 0x3B;
+    p->ul64[0] = 0x8000008080ULL;
+    p->ul64[1] = 0x3B;
     p++;
-    p->d[0] = 1;
-    p->d[1] = 0x45;
+    p->ul64[0] = 1;
+    p->ul64[1] = 0x45;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 
@@ -210,8 +183,8 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     for (; i < 2; i = next_x) {
         next_x = i + 1;
         p = (i & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
-        p->q = 0;
-        p->w[0] = 0x7000000C;
+        p->ul128 = 0;
+        p->ui32[0] = 0x7000000C;
         p++;
         /* One packet bank per pass; retail counts the bank loop down to -1. */
         for (j = 0; j >= 0; j--) {
@@ -221,14 +194,14 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
             u64 rgbaq = 0x664A21A00ULL;
             u32 *c = color;
 
-            p->q = 0;
-            p->d[0] = giftag;
-            p->d[1] = regs;
+            p->ul128 = 0;
+            p->ul64[0] = giftag;
+            p->ul64[1] = regs;
             p++;
-            p->d[0] = alpha | 0x64;
-            p->d[1] = alphareg;
+            p->ul64[0] = alpha | 0x64;
+            p->ul64[1] = alphareg;
             p++;
-            p->d[0] = rgbaq;
+            p->ul64[0] = rgbaq;
             p++;
             copy_qword(&p[1], c);
             copy_qword(&p[4], c);
@@ -244,7 +217,6 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     st[2] = 1.0f;
     st[3] = 0.0f;
     nrm[3] = 1.0f;
-    /* DEBT(ORDER): retail builds I = 255.0f in a3 right before the ctc2. */
     VU0_SET_I_255();
     OVL_ZERO_VF21();
     VU0_SET_GUARD_BAND(20);
@@ -252,10 +224,10 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     VU0_LQC2(6, 16, light);
     VU0_LQC2(7, 32, light);
     VU0_LQC2(8, 48, light);
-    grp = (MeshGroup *)((u8 *)mesh + mesh->groups);
-    src = (s16 *)((u8 *)mesh + mesh->verts);
+    grp = (OmdPrimH *)((u8 *)mesh + mesh->pa);
+    src = (s16 *)((u8 *)mesh + mesh->va);
     {
-        nsrc = (s16 *)((u8 *)mesh + mesh->norms);
+        nsrc = (s16 *)((u8 *)mesh + mesh->na);
 
         pkt = (Qword *)0x70000100;
         p = (Qword *)0x70000110;
@@ -272,17 +244,17 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
         norm_buf = (float (*)[4])((u8 *)Sg_PacketGetPtr() + 0x40000);
         if (mode == 1) {
             pv = vert_buf[0];
-            for (i = 0; i < mesh->nverts; i++) {
+            for (i = 0; i < mesh->vc; i++) {
                 pv[0] = src[i * 3 + 0];
                 pv[1] = src[i * 3 + 1];
                 pv[2] = src[i * 3 + 2];
                 pv[3] = 1.0f;
                 pv += 4;
             }
-            vu0_project_points_both(vert_buf[0], proj_buf[0], mesh->nverts, view_buf[0], mC0);
+            vu0_project_points_both(vert_buf[0], proj_buf[0], mesh->vc, view_buf[0], mC0);
             nrm[3] = 1.0f;
             dst = norm_buf[0];
-            for (i = 0; i < mesh->nnorms; i++) {
+            for (i = 0; i < mesh->nc; i++) {
                 s16 *nv = &nsrc[i * 3];
 
                 nrm[0] = nv[0] * (1.0f / 4096.0f);
@@ -302,7 +274,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     max_y = -100000.0f;
     {
     pv = view_buf[0];
-    for (i = 0; i < mesh->nverts; i++) {
+    for (i = 0; i < mesh->vc; i++) {
         float vx = pv[0];
         float vy = pv[1];
 
@@ -329,7 +301,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
 
         s_min = t_min = 1.0f;
         s_max = t_max = -1.0f;
-        for (i = 0; i < mesh->nverts; i++) {
+        for (i = 0; i < mesh->vc; i++) {
             float ux = (ps[0] - 1792.0f) * (1.0f / 512.0f);
             float uy = (ps[1] - 1840.0f) * (1.0f / 512.0f);
 
@@ -352,12 +324,12 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
         }
     }
 
-    for (remaining = mesh->nprims; remaining > 0; remaining -= grp->ntris, grp = (MeshGroup *)tri) {
-        tri = grp->tris;
-        if (grp->type == 1) {
-            for (i = 0; i < grp->ntris; i++, tri++) {
-                /* DEBT(ORDER): pointer indexing (&proj_buf[tri->vi[k]]) flips addu operand order with sll. */
-                OVL_FACE_NORMAL(face, tri->vi[0] * 16 + (uptr)proj_buf, tri->vi[1] * 16 + (uptr)proj_buf, tri->vi[2] * 16 + (uptr)proj_buf);
+    for (remaining = mesh->pc; remaining > 0; remaining -= grp->pc, grp = (OmdPrimH *)tri) {
+        tri = (OmdG3L *)(grp + 1);
+        if (grp->ptype == 1) {
+            for (i = 0; i < grp->pc; i++, tri++) {
+                /* DEBT(ORDER): pointer indexing (&proj_buf[tri->face.v[k]]) flips addu operand order with sll. */
+                OVL_FACE_NORMAL(face, tri->face.v[0] * 16 + (uptr)proj_buf, tri->face.v[1] * 16 + (uptr)proj_buf, tri->face.v[2] * 16 + (uptr)proj_buf);
                 if (face[2] < 0.0f) {
                     continue;
                 }
@@ -380,38 +352,38 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
                     info = (info + 1) & 1;
                     p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
                     pkt = p;
-                    p->q = 0;
-                    p->w[0] = 0x7000000C;
+                    p->ul128 = 0;
+                    p->ui32[0] = 0x7000000C;
                     p++;
                 }
             }
         }
         if (cnt != 0) {
-            pkt->q = 0;
-            pkt->w[0] = (cnt * 12) | 0x70000000;
+            pkt->ul128 = 0;
+            pkt->ui32[0] = (cnt * 12) | 0x70000000;
             cnt = 0;
             sceGsSyncPath(0, 0);
             sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
             info = (info + 1) & 1;
             p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
             pkt = p;
-            p->q = 0;
-            p->w[0] = 0x7000000C;
+            p->ul128 = 0;
+            p->ui32[0] = 0x7000000C;
             p++;
         }
     }
 
     sceGsSyncPath(0, 0);
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000002;
     p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0xE;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008001ULL;
+    p->ul64[1] = 0xE;
     p++;
-    p->d[0] = 0;
-    p->d[1] = 0x45;
+    p->ul64[0] = 0;
+    p->ul64[1] = 0x45;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 }

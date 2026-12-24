@@ -732,7 +732,7 @@ ChrVmRec *Ch_SeqGetFastMotion(Chr *chr)
 extern char g_ChrAssertSeqFrameFunc[];
 extern char g_ChrAssertSeqErrMsg[];
 
-void Ch_SeqFrame(Chr *chr)
+int Ch_SeqFrame(Chr *chr)
 {
     s32 r;
 
@@ -770,6 +770,7 @@ void Ch_SeqFrame(Chr *chr)
         chr->vm.waitMotion = 0;
         chr->vm.ended = 1;
     }
+    NO_RESULT;
 }
 
 extern char g_ChrFmtNameHex[];
@@ -904,7 +905,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
         vm->nextHokan = 1;
     }
     vm->sequence = seq;
-    EE_PROTO(int (*)(Chr *), Ch_ClothSetAtariJimenCheck)(chr);
+    Ch_ClothSetAtariJimenCheck(chr);
     seq &= 0xFFFF;
     {
         hdl = g_ChrSequenceHead;

@@ -172,9 +172,10 @@ void Sg_FlashReset(void)
     g_SgFlashCounter = 0;
 }
 
-void Sg_FilterReset(void)
+int Sg_FilterReset(void)
 {
     g_SgFilterCounter = 0;
+    NO_RESULT;
 }
 
 void Sg_FadeReset(void)
@@ -482,7 +483,7 @@ void Sg_AccDrawAlphaQuad(int a)
     Sg_GsXYZF2(0x200, 0x1A0);
 }
 
-void sg_AccSetCurrent(void)
+int sg_AccSetCurrent(void)
 {
     if (g_SgAccCurrentRequest != 0) {
         GsTex0Pkt *p;
@@ -512,6 +513,7 @@ void sg_AccSetCurrent(void)
         g_SgAccCurrentRequest = 0;
         Sg_GsEnd();
     }
+    NO_RESULT;
 }
 
 void Sg_DrawSetFrame(void)
@@ -526,7 +528,7 @@ void Sg_DrawSetFrame(void)
         Sg_GsFRAME2_16(0xD0, 0);
         break;
     case 2:
-        EE_PROTO(s32 (*)(s32, s32), Sg_GsFRAME_16)(((s32)g_SgDrawTargetAddr / 2048), 0);
+        Sg_GsFRAME_16(((s32)g_SgDrawTargetAddr / 2048), 0);
         Sg_GsFRAME2_16(((s32)g_SgDrawTargetAddr / 2048), 0);
         break;
     }
@@ -568,7 +570,7 @@ void Sg_AccDrawBG(void)
     SendSpadToMFIFO(Sg_GsEnd2());
 }
 
-void Sg_AccSetFrameMap(void)
+int Sg_AccSetFrameMap(void)
 {
     GsDmaPkt *buffer;
 
@@ -583,6 +585,7 @@ void Sg_AccSetFrameMap(void)
         Sg_GsZBUF(0);
         SendSpadToMFIFO(Sg_GsEnd2());
     }
+    NO_RESULT;
 }
 
 void Sg_AccSetClear(int a, int b, int c, int d)

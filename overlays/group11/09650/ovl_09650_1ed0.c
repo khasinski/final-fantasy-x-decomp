@@ -4,6 +4,7 @@
 #include "ffx/types.h"
 #include "externs.h"
 #include "scene.h"
+#include "ffx/oef2.h"
 
 typedef struct {
     s16 x, y, z;
@@ -32,7 +33,7 @@ void diamond_dust_ice_shards_init(void)
     float ang;
     IceShard *shard;
 
-    model = op_oef2_a_get(&g_effect_oef2_data, 4, 0);
+    model = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
     min_z = 50000.0f;
     max_z = -50000.0f;
     group = (OmdPrimH *)((u8 *)model + model->pa);

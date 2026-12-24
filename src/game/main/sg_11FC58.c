@@ -141,7 +141,7 @@ void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr
     Sg_SjisToEucStr_thunk(buf1, buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
-        EE_PROTO(int (*)(int), Sg_MemDump)(0);
+        Sg_MemDump(0);
         sprintf(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
         Sg_SjisToEucStr_thunk(buf1, buf2);
         sprintf(buf1, g_SgAssertTitleFmt, s_ra, msg);

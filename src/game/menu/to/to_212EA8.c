@@ -9,6 +9,7 @@
 #include "ffx/menu_panel.h"
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
+#include "ffx/op_pad.h"
 
 int func_00212EA8(void)
 {
@@ -268,12 +269,12 @@ void TOBtlCtrlCtbWindow(int command, int mask)
             }
         }
     }
-    if (toPad.hold & 8) {
+    if (toPad.hold & OP_PAD_R1) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex > 0) {
             g_TOBtlCtbTopIndex--;
             g_TOBtlCtbScrollTarget += 22;
         }
-    } else if (toPad.hold & 2) {
+    } else if (toPad.hold & OP_PAD_R2) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex < 8) {
             g_TOBtlCtbTopIndex++;
             g_TOBtlCtbScrollTarget -= 22;
@@ -576,12 +577,12 @@ void _TOBtlGetChangePad(BattleMenuWindow *window)
 {
     int previousCursor = window->cursor;
 
-    if (!((toPad.hold & 0x4004) && (toPad.hold & 0x1001))) {
-        if ((toPad.hold & 0x4004) != 0x4004 && (toPad.repeat & 0x4004)) {
+    if (!((toPad.hold & (OP_PAD_L1 | OP_PAD_DOWN)) && (toPad.hold & (OP_PAD_L2 | OP_PAD_UP)))) {
+        if ((toPad.hold & (OP_PAD_L1 | OP_PAD_DOWN)) != (OP_PAD_L1 | OP_PAD_DOWN) && (toPad.repeat & (OP_PAD_L1 | OP_PAD_DOWN))) {
             window->cursor++;
         }
-        if (!((toPad.hold & 0x1000) && (toPad.hold & 1))) {
-            if ((toPad.repeat & 0x1000) || (toPad.repeat & 1)) {
+        if (!((toPad.hold & OP_PAD_UP) && (toPad.hold & OP_PAD_L2))) {
+            if ((toPad.repeat & OP_PAD_UP) || (toPad.repeat & OP_PAD_L2)) {
                 window->cursor--;
             }
         }
@@ -599,7 +600,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *window)
         SndPlayClick(1);
         return;
     }
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         if (g_BtlActionDepth > 0) {
             u32 state;
             TOBtlSetPrevAction();
@@ -608,7 +609,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *window)
             SndPlayClick(4);
             return;
         }
-    } else if (toPad.trigger & 0x20) {
+    } else if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOCheckBtlCommandUse(window->owner, (u16)window->selectedItems[0]) >= 0) {
             window->state++;
             TOBtlSetNextAction(window->owner, (u16)window->selectedItems[0]);

@@ -10,14 +10,14 @@
 extern void (*g_MenuHelpStartFunc)(int);
 extern void (*g_MenuHelpStepFunc)(void);
 
-void TkMenuCtrlHelp(Task *o)
+void TkMenuCtrlHelp(Task *task)
 {
-    s32 *state = &o->control.step;
+    s32 *state = &task->control.step;
 
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    switch (o->control.step) {
+    switch (task->control.step) {
     case 0:
         *state = 1;
     case 1:
@@ -59,10 +59,10 @@ void HddMenuEnter(void)
     g_HddMenuEnterFunc();
 }
 
-void TkMenuHelpSetParam(Task *t, int v) {
-    g_TkMenuHelpParam = v & 0xFFFF;
-    g_TkMenuHelpParamLow = v & 0xFFF;
-    t->control.step = 0;
+void TkMenuHelpSetParam(Task *task, int param) {
+    g_TkMenuHelpParam = param & 0xFFFF;
+    g_TkMenuHelpParamLow = param & 0xFFF;
+    task->control.step = 0;
 }
 
 void HddMenuFunc(void)

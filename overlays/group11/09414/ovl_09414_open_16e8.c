@@ -1,17 +1,11 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-#include "ovl_resident.h"
-#include "ovl_globals.h"
 struct Chr;
 extern struct Chr *g_monster4_chr;
 extern int g_effect_frame;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_sahagin_part;
 extern float g_sahagin_part_pos[4];
 extern char g_msg_sahagin_init[];
-
 
 extern int effect_debug_log(char *, ...);
 struct Chr;
@@ -27,12 +21,8 @@ int sahagin_eaten_sahagin_init(void)
     g_sahagin_part.pose.position.y = 0.0f;
     g_sahagin_part.pose.position.z = 0.0f;
     g_sahagin_part.pose.position.w = 1.0f;
-    g_sahagin_part.pose.angles[0] = 0;
-    g_sahagin_part.pose.angles[1] = 0;
-    g_sahagin_part.pose.angles[2] = 0;
-    g_sahagin_part.pose.angles[3] = 1;
-    g_sahagin_part.pose.scale[2] = g_sahagin_part.pose.scale[1] = g_sahagin_part.pose.scale[0] = 0.125f;
-    g_sahagin_part.pose.scale[3] = 1.0f;
+    SetPartAngles(&g_sahagin_part, 0, 0, 0);
+    SetPartScale(&g_sahagin_part, 0.125f);
     return 1;
 }
 
@@ -45,9 +35,5 @@ int sahagin_eaten_sahagin_update(void)
     g_sahagin_part.pose.position.x = g_sahagin_part_pos[0];
     g_sahagin_part.pose.position.y = g_sahagin_part_pos[1];
     g_sahagin_part.pose.position.z = g_sahagin_part_pos[2];
-    pppSetMatrix(&g_sahagin_part);
-    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
-    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(&g_sahagin_part, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(&g_sahagin_part);
 }

@@ -2,16 +2,9 @@
 #define FFX_09251_ELECTROCUTE_H
 
 #include "ffx/oef2.h"
-#include "ego_tgts.h"
+#include "p6_character_group.h"
 #include "ego_objects.h"
-
-typedef struct {
-    EgoVec base;
-    float offX, offY, offZ;
-    EgoChr *chr;
-    int bone;
-    u8 mode;
-} EgoChrPos2;
+#include "ego_chr_pos2.h"
 
 typedef struct {
     EgoTask task;
@@ -40,6 +33,8 @@ typedef struct {
 
 #if defined(_R5900) || defined(__R5900__)
 typedef char ElectrocuteLayout[
+    sizeof(EgoTgts) == 0x540 && offsetof(EgoTgts, slots) == 0x20 &&
+    sizeof(EgoTgtsInit) == 0x14 && offsetof(EgoTgtsInit, flags) == 0x10 &&
     offsetof(ElectrocuteScene, sound) == 0xC0 &&
     offsetof(ElectrocuteScene, targets) == 0x130 &&
     offsetof(ElectrocuteScene, angles) == 0x670 &&
@@ -55,7 +50,5 @@ typedef char ElectrocuteLayout[
     offsetof(ElectrocuteTask, state) == 0x18 &&
     offsetof(ElectrocuteTask, timer) == 0x2C ? 1 : -1];
 #endif
-
-extern void EgoChrPos2_init(void *);
 
 #endif

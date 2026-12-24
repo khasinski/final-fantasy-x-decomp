@@ -72,7 +72,7 @@ extern s32 g_SgMouseCameraPitchStep;
 void Sg_CaptureEnable(void);
 int Sg_GetPlayerPos(float *);
 
-void Sg_CalcViewClipMatrix(float (*m)[4], s32 mode)
+void Sg_CalcViewClipMatrix(float (*m)[4], u64 mode)
 {
     float dpt;
     float near;

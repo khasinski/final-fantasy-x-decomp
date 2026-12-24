@@ -21,7 +21,8 @@ void Ch_Check(const char *file, s32 line)
     }
 }
 
-void func_0010AE48(void) {
+int func_0010AE48(void) {
+    NO_RESULT;
 }
 
 s32 Ch_EnableSetTexture(s32 v)
@@ -667,7 +668,7 @@ s8 Ch_GetEnableClothSystem(void)
     return EnableClothSystem;
 }
 
-void Ch_EngineSetFast(void) {
+void Ch_EngineSetFast(Chr *chr, int fast) {
 }
 
 void Ch_DrawSetParaEdit(s8 v)
@@ -803,7 +804,7 @@ void Ch_TextureSetTex0(Chr *);
 void Sg_CreateVectorFromHV(float *, float, float);
 void sceVu0DropShadowMatrix(float *out, float *p, float x, float y, float z, int flag);
 
-void Ch_DrawSetPacketParams(Chr *chr)
+void Ch_DrawSetPacketParams(Chr *chr, void *unused)
 {
     float mat0[4][4];
     float mat40[4][4];
@@ -832,16 +833,16 @@ void Ch_DrawSetPacketParams(Chr *chr)
     }
     Ch_TextureSetTex0(chr);
     Ch_PacketSetCull((s32)(chr->flags.raw >> 19) & 1);
-    EE_PROTO(s32 (*)(int), Ch_PacketSetTexture)(Ch_EnableGetTexture());
+    Ch_PacketSetTexture(Ch_EnableGetTexture());
     if (mode == 2 || mode == 3) {
-        EE_PROTO(s32 (*)(int), Ch_PacketSetShadow)(1);
-        EE_PROTO(s32 (*)(int), Ch_PacketSetShadowTexture)(chr->param->shadowTexture);
-        EE_PROTO(s32 (*)(int, int, int), Ch_PacketSetShadowColor)(g_ChrShadowColor, g_ChrShadowColorG, g_ChrShadowColorB);
+        Ch_PacketSetShadow(1);
+        Ch_PacketSetShadowTexture(chr->param->shadowTexture);
+        Ch_PacketSetShadowColor(g_ChrShadowColor, g_ChrShadowColorG, g_ChrShadowColorB);
         Ch_PacketSetShadowSemi(g_ChrShadowSemi);
     } else {
         Ch_PacketSetShadow(0);
     }
-    EE_PROTO(s32 (*)(int), Ch_PacketSetFSpecular)(g_ChrDrawFourceSpec);
+    Ch_PacketSetFSpecular(g_ChrDrawFourceSpec);
     Ch_PacketSetSpecular(g_ChrDrawDisableSpec == 0);
     if (g_ChrDrawParaEdit == 0) {
         float f = chr->tweens[CHR_TWEEN_EFFECT].cur;
@@ -864,7 +865,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
     Ch_DrawCalcShade(chr, &shadeX, &shadeY, &shadeZ);
     Ch_EffectSetColor(shadeX, shadeY, shadeZ);
     Ch_PacketSetName(chr->hdr->materials);
-    EE_PROTO(void (*)(void *, u64), Sg_CalcViewClipMatrix)(mat180, ((u64)chr->flags.raw >> 35) & 1);
+    Sg_CalcViewClipMatrix(mat180, ((u64)chr->flags.raw >> 35) & 1);
     sceVu0MulMatrix(mat140, mat180, Ch_SysGetScreenMatrixPtr());
     if (mode == 2 || mode == 3) {
         if (mode == 2) {
@@ -1097,7 +1098,7 @@ void Ch_DrawMain(void)
                 op_et_chr_draw_on(p);
             }
         }
-        EE_PROTO(s32 (*)(s32, s32), Ch_SetFuka)(3, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
+        Ch_SetFuka(3, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
 
         for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
             if (!p->active) {
@@ -1153,7 +1154,7 @@ void Ch_DrawMain(void)
             head = list[0];
             list[count - 1]->drawNext = 0;
 
-            EE_PROTO(s32 (*)(void), Ch_DrawReserveCalcNorm)();
+            EE_PROTO(s32 (*)(void), Ch_DrawReserveCalcNorm)(); /* an int result is reserved here, the definition can only be void */
             *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
             timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
             pkt = Ch_DrawBuildSetupPacket(Sg_GetSpadPtr());
@@ -1175,7 +1176,7 @@ void Ch_DrawMain(void)
                 }
                 pkt = SendSpadToMFIFO(pkt);
                 func_0010F9E0(0);
-                EE_PROTO(void (*)(Chr *, void *), Ch_DrawSetPacketParams)(p EE_ONLY(, pkt));
+                Ch_DrawSetPacketParams(p, pkt);
             }
 
             if (Ch_IsShadowDrawDeferred() == 0) {

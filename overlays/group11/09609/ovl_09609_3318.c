@@ -1,10 +1,8 @@
 #include "common.h"
-#include "ffx/dma_channel.h"
 
-#include "ffx/gs_image.h"
-#include "ovl_resident.h"
 #include "externs.h"
 #include "reels_slot.h"
+#include "gs_packet.h"
 
 
 extern void reels_slot_draw_reel_shade(s32, s32);
@@ -20,7 +18,7 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
+    p = GS_PACKET;
     x0 = x;
     x1 = x + 0x37;
     y0 = y;
@@ -41,20 +39,16 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
         if (y1 > 0x1A0) y1 = 0x1A0;
     }
 
-    p->ul128 = 0;
-    p->ui32[0] = 0x70000002;
+    /* GS_PACKET_BEGIN(p, 1), but p is set above, before the clipping. */
+    p->q = 0;
+    p->w[0] = 0x70000002;
     p++;
-
-    p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008001ULL;
-    p->ul64[1] = 0xEULL;
+    p->q = 0;
+    p->d[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    p->d[1] = 0xE; /* address and data */
     p++;
-
-    p->ul64[0] = (u64)x0 | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
-    p->ul64[1] = 0x40ULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_ADD(p, SCE_GS_SET_SCISSOR(x0, x1, y0, y1), GS_REG_SCISSOR_1);
+    GS_PACKET_SEND(ch);
 
     idx = r->pos >> 16;
     draw_y = (y << 4) - (((r->pos & 0xFFFF) * 0x23) >> 12);
@@ -88,21 +82,9 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
-    p->ul128 = 0;
-    p->ui32[0] = 0x70000002;
-    p++;
-
-    p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008001ULL;
-    p->ul64[1] = 0xEULL;
-    p++;
-
-    p->ul64[0] = g_GsEnvInitPacket[10];
-    p->ul64[1] = 0x40ULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 1);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[10], GS_REG_SCISSOR_1);
+    GS_PACKET_SEND(ch);
 
     reels_slot_draw_reel_shade(x, y);
 }

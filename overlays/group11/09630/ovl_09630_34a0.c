@@ -2,18 +2,13 @@
 #include "effect_script.h"
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
+#include "scene_scripts.h"
 
-extern s32 g_shape_packet_ptr;
-extern EffectScript g_scene_script;
-extern EffectScript g_camera_script;
 extern P8Motion g_caster_motion_seq;
 extern P8Motion g_prop_motion_seq;
 extern P8Motion g_cloak_motion_seq;
 extern MeshEffect09630 *g_scene_work;
-extern s32 g_shape_packet_buf;
 
-extern void shape_draw_work_reset(void);
-extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
 extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
@@ -24,10 +19,7 @@ void dark_shiva_summon_script_task(void *task) {
     MeshEffect09630 *work = g_scene_work;
     s32 script_done;
 
-    shape_draw_work_reset();
-    g_shape_packet_ptr = g_shape_packet_buf;
-    script_done = effect_script_run(&g_scene_script);
-    effect_script_run(&g_camera_script);
+    script_done = run_scene_scripts();
     if (script_done == 0) {
         MMI_COPY_VEC_A3(work->transforms[0].r[3].f, work->poses[0].position.f);
         MMI_COPY_VEC_A3(work->transforms[1].r[3].f, work->poses[1].position.f);

@@ -38,7 +38,7 @@ s32 doom_chr_init(void) {
 }
 
 s32 doom_chr_update(void) {
-    u8 unused[0xA0];
+    u8 unused[0xA0]; /* DEBT(PADDING): stack space that nothing uses */
 
     g_reaper_scale_vec[0] = g_reaper_scale;
     g_reaper_scale_vec[1] = g_reaper_scale;

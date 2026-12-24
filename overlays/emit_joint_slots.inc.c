@@ -2,19 +2,9 @@
 #include "animated_particle_slot.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "p8_math.h"
 
 #define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
-
-static inline void wrap_angle(float *dst, float delta)
-{
-    float a = *dst + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *dst = a;
-}
 
 extern PARTICLE_SCENE *EFFECT;
 extern P8PppMgr RESOURCES[];

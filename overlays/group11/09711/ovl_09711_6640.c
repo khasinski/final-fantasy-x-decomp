@@ -151,19 +151,19 @@ int delta_attack_formation_init(int eff_id)
     op_oef2_set2(g_stage_texture_oef2_data);
     g_sound_oef2 = g_sound_oef2_data;
     op_oef2_set2(g_sound_oef2_data);
-    g_opening_sound = op_oef2_a_get(g_sound_oef2, 6, 0);
-    g_gather_sound = op_oef2_a_get(g_sound_oef2, 6, 1);
-    g_climb_sound = op_oef2_a_get(g_sound_oef2, 6, 2);
-    g_ascent_sound = op_oef2_a_get(g_sound_oef2, 6, 3);
-    g_projectile_sound = op_oef2_a_get(g_sound_oef2, 6, 4);
-    g_impact_sound = op_oef2_a_get(g_sound_oef2, 6, 5);
-    g_beam_triangle_sound = op_oef2_a_get(g_sound_oef2, 6, 6);
-    g_burst_sound = op_oef2_a_get(g_sound_oef2, 6, 7);
-    g_finale_sound = op_oef2_a_get(g_sound_oef2, 6, 8);
-    g_short_burst_sound = op_oef2_a_get(g_sound_oef2, 6, 9);
-    g_short_finale_sound = op_oef2_a_get(g_sound_oef2, 6, 10);
+    g_opening_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 0);
+    g_gather_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 1);
+    g_climb_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 2);
+    g_ascent_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 3);
+    g_projectile_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 4);
+    g_impact_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 5);
+    g_beam_triangle_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 6);
+    g_burst_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 7);
+    g_finale_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 8);
+    g_short_burst_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 9);
+    g_short_finale_sound = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_SOUNDS, 10);
     op_oef2_sound_cue_multi(g_sound_oef2, 0, 10, 256);
-    g_vibrate_bank = op_oef2_a_get(g_sound_oef2, 5, 1);
+    g_vibrate_bank = op_oef2_a_get(g_sound_oef2, OEF2_TABLE_VIBRATIONS, 1);
 
     g_opening_started = g_opening_wait_started = g_gather_started = g_climb_started =
     g_ascent_started = g_projectile_started = g_party_rays_started = g_beam_triangle_started =

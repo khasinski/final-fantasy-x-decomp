@@ -118,17 +118,17 @@ void SndVagStreamPanTranslate(int a, int b)
     iVoicePanTranslate(a, b);
 }
 
-void SndMusicStop(u32 id)
+void SndMusicStop(int id)
 {
-    if (id < 0x100) {
+    if ((u32)id < 0x100) {
         iMusicStop(id);
         SndClearNowPlayMusic(id);
     }
 }
 
-void SndMusicClear(u32 id)
+void SndMusicClear(int id)
 {
-    if (id < 0x100) {
+    if ((u32)id < 0x100) {
         iMusicClear(id);
         SndClearNowPlayMusic(id);
     }

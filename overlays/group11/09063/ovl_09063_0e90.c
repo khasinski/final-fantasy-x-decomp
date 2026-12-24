@@ -1,48 +1,32 @@
-typedef unsigned char u8;
+#include "scene.h"
 
-typedef struct {
-    u8 pad00[0xC0];
-    float fC0;
-    float fC4;
-    float fC8;
-    u8 padCC[0x2CC];
-    int idx;
-    u8 pad39C[0x134];
-    float f4D0;
-    float f4D4;
-    float f4D8;
-    u8 pad4DC[0x14];
-} Ovl09063Obj;
-
-extern Ovl09063Obj *g_coins;
-
-void particle_step_euler_angles_cb(Ovl09063Obj *obj)
+void particle_step_euler_angles_cb(ParticleProjectile *obj)
 {
-    Ovl09063Obj *p;
+    CoinEffect *p;
     float a;
 
-    p = &g_coins[obj->idx];
-    a = obj->fC0 + p->f4D0;
+    p = &g_coins[obj->index];
+    a = obj->object.rot.v.x + p->spin[0];
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {
         a += 6.2831855f;
     }
-    obj->fC0 = a;
+    obj->object.rot.v.x = a;
 
-    a = obj->fC4 + p->f4D4;
+    a = obj->object.rot.v.y + p->spin[1];
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {
         a += 6.2831855f;
     }
-    obj->fC4 = a;
+    obj->object.rot.v.y = a;
 
-    a = obj->fC8 + p->f4D8;
+    a = obj->object.rot.v.z + p->spin[2];
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {
         a += 6.2831855f;
     }
-    obj->fC8 = a;
+    obj->object.rot.v.z = a;
 }
