@@ -1,12 +1,9 @@
 #include "total_annihilation.h"
 #include "ovl_resident.h"
 
-void total_annihilation_damage_seq_task(EgoTaskCall *call)
+/* A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void total_annihilation_damage_seq_step(EgoTaskCall *call, DamageSequence *w)
 {
-    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-    DamageSequence *w = call->context;
-
-retry:
     switch (w->state) {
     case 0:
         w->timer = 90;
@@ -15,7 +12,8 @@ retry:
     case 1:
         if (w->timer <= 0) {
             w->state = 10;
-            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            total_annihilation_damage_seq_step(call, w);
+            return;
         }
         break;
 
@@ -38,7 +36,8 @@ retry:
             MsSetDamage(g_caster_id, w->targets->chrs[target].id, 6);
             if (--w->pending <= 0) {
                 w->state = 10000;
-                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                total_annihilation_damage_seq_step(call, w);
+                return;
             }
             w->weights[target]--;
             for (i = 0; i < w->targets->count; i++) {
@@ -55,4 +54,12 @@ retry:
         break;
     }
     w->timer--;
+}
+
+void total_annihilation_damage_seq_task(EgoTaskCall *call)
+{
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+    DamageSequence *w = call->context;
+
+    total_annihilation_damage_seq_step(call, w);
 }

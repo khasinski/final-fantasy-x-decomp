@@ -75,13 +75,11 @@ Total: 176 in 23 functions.
 | `group11/09431/ovl_09431_01b1a340.c` | `total_annihilation_bolt_task` | 1 | label at 0x01B1A36C (mod 8 = 4) |
 | `group11/09431/ovl_09431_01b1a910.c` | `total_annihilation_bolt_volley_task` | 2 | forms A=762 B=771 C=771 lines off; first difference: constants moved in front of the loop (li $fp,336; li $23,10; li $22,1) |
 | `group11/09431/ovl_09431_01b1ba30.c` | `total_annihilation_missile_task` | 4 | label at 0x01B1BA5C (mod 8 = 4) |
-| `group11/09431/ovl_09431_01b1c9b8.c` | `total_annihilation_damage_seq_task` | 2 | label at 0x01B1C9D4 (mod 8 = 4) |
 | `group11/09431/ovl_09431_01b1cd50.c` | `total_annihilation_arc_task` | 4 | forms A=337 B=262 C=272 lines off; first difference: larger frame (224 -> 288) for the constants that the loop moves out |
 | `group11/09431/ovl_09431_01b1d1f0.c` | `total_annihilation_laser_task` | 3 | forms A=473 B=443 C=443 lines off; first difference: larger frame (208 -> 384) for the constants that the loop moves out |
 | `group11/09431/ovl_09431_01b1dee0.c` | `total_annihilation_scene_task` | 4 | label at 0x01B1DF14 (mod 8 = 4) |
 | `group11/09431/ovl_09431_1c2b0.c` | `total_annihilation_barrage_task` | 2 | label at 0x01B1C2E4 (mod 8 = 4) |
 | `group11/09431/ovl_09431_1d718.c` | `total_annihilation_dual_laser_task` | 1 | forms A=489 B=426 C=507 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
-| `group11/09432/ovl_09432_3ff8.c` | `ego_rise_and_drift_task` | 2 | forms A=193 B=193 C=193 lines off; first difference: constant moved in front of the loop: li $8,10 |
 | `group11/09432/ovl_09432_4f20.c` | `ego_spark_death_scene_task` | 4 | label at 0x01B04F54 (mod 8 = 4) |
 | `group11/09433/ovl_09433_3458.c` | `spherimorph_spawn_scene_task` | 2 | label at 0x01B0348C (mod 8 = 4) |
 | `group11/09470/ovl_09470_34e8.c` | `vitality_chr_aura_task` | 1 | label at 0x01B0350C (mod 8 = 4) |
@@ -120,7 +118,6 @@ Total: 176 in 23 functions.
 | `group11/09645/ovl_09645_01b07100.c` | `unused_anima_summon_scene_task` | 1 | label at 0x01B0716C (mod 8 = 4) |
 | `group11/09647/ovl_09647_01b057a0.c` | `energy_ray_short_camera_task` | 1 | label at 0x01B05804 (mod 8 = 4) |
 | `group11/09653/ovl_09653_01b0a638.c` | `thors_hammer_short_caster_task` | 2 | forms A=239 B=231 C=231 lines off; first difference: larger frame (128 -> 208) for the constants that the loop moves out |
-| `group11/09653/ovl_09653_01b0ad20.c` | `thors_hammer_short_arcs_task` | 1 | label at 0x01B0AD44 (mod 8 = 4) |
 | `group11/09653/ovl_09653_01b0b938.c` | `thors_hammer_short_scene_task` | 7 | label at 0x01B0B98C (mod 8 = 4) |
 | `group11/09657/ovl_09657_01b0b4a0.c` | `thors_hammer_uw_scene_task` | 7 | label at 0x01B0B4EC (mod 8 = 4) |
 | `group11/09689/ovl_09689_01b07c60.c` | `ego_death_subpart_task` | 2 | label at 0x01B07D6C (mod 8 = 4) |
@@ -130,4 +127,4 @@ Total: 176 in 23 functions.
 | `group11/09693/ovl_09693_b768.c` | `power_wave_side_beam_task` | 4 | label at 0x01B0B784 (mod 8 = 4) |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 228 in 90 functions.
+Total: 223 in 87 functions.
