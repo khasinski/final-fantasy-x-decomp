@@ -18,11 +18,9 @@ extern EgoChr g_target_ego_chr;
 extern EgoVec g_hit_part_vecs[2];
 extern EgoVec g_orbit_stream_scales[2][4];
 extern EgoIVec g_orbit_stream_rots[2];
-extern EgoIVec g_orbit_reverse_stream_rot;
 extern EgoStdMat g_orbit_stream_mats[2][4];
 extern EgoStdMat g_hit_part_mat;
 extern EgoNdPart g_orbit_stream_parts[2][4];
-extern EgoNdPart g_orbit_reverse_stream_parts[4];
 extern EgoNdPart g_hit_part;
 extern OrbitFollower g_orbit_stream_positions[2][4];
 extern EgoSe g_hit_se;
@@ -85,106 +83,6 @@ static __inline__ void p6_7fb0(OrbitFollower *a0, void *a1, OrbitNode *a2)
     EgoCirPos_init(&msg);
 }
 
-static __inline__ void p6_e7c0_c10(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
-{
-    struct {
-        void *a0;
-        void *a1;
-        void *a2;
-        void *a3;
-        void *a4;
-        void *a5;
-    } msg;
-    msg.a3 = a3;
-    msg.a5 = a5;
-    msg.a0 = a0;
-    /* DEBT(ORDER): split msg.a3/a5/a0 stores before msg.a4/a1/a2 around o40->multiplier write. */
-    __asm__("" : "+m"(msg.a3), "+m"(msg.a5), "+m"(msg.a0));
-    msg.a4 = a4;
-    msg.a1 = a1;
-    msg.a2 = a2;
-    EgoStdMat_init(&msg);
-}
-
-static __inline__ void p6_e7c0_c10b(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
-{
-    struct {
-        void *a0;
-        void *a1;
-        void *a2;
-        void *a3;
-        void *a4;
-        void *a5;
-    } msg;
-    void *mp = &msg;
-    msg.a0 = a0;
-    msg.a1 = a1;
-    msg.a2 = a2;
-    msg.a3 = a3;
-    msg.a4 = a4;
-    msg.a5 = a5;
-    /* DEBT(ORDER): keep a4/a5 live through msg stores so sched1 preserves a0->a4->a5 order and reload places oE7 in v1. */
-    __asm__("" : "+r"(mp) : "r"(a4), "r"(a5));
-    EgoStdMat_init(mp);
-}
-
-static __inline__ void p6_11798_c0a(void *a1, void *a2, void *a3, void *a4, s32 a5)
-{
-    struct {
-        void *a0;
-        void *a1;
-        void *a2;
-        void *a3;
-        void *a4;
-        s32 a5;
-    } msg;
-    /* DEBT(REG): keep g_particle_cfg in $2 (v0) instead of $3 (v1) during case 0 stream 0 setup. */
-    register void *r2 __asm__("$2") = a3;
-    void *p42f0;
-    /* DEBT(REG): keep &msg in $4 (a0) so obj->order = 0 schedules after lui v0, %hi(g_orbit_stream_parts). */
-    register void *mp __asm__("$4");
-    msg.a3 = r2;
-    /* DEBT(ORDER): store msg.a3 before materializing &g_orbit_stream_parts[0][0] and keep $4 free for mp. */
-    __asm__("" : "+m"(msg.a3), "=m"(msg.a0) : "r"(a1), "r"(a4), "r"(a5) : "$4");
-    p42f0 = &g_orbit_stream_parts[0][0];
-    mp = &msg;
-    /* DEBT(ORDER): emit move a0, sp ahead of msg.a0 = p42f0 store. */
-    __asm__("" : "+r"(mp) : "r"(p42f0) : "memory");
-    msg.a0 = p42f0;
-    msg.a1 = a1;
-    msg.a2 = a2;
-    msg.a4 = a4;
-    msg.a5 = a5;
-    EgoNdPart_init(mp);
-}
-
-static __inline__ void p6_11798_c0b(void *a0, void *a1, void *a2, void *a3, void *a4, s32 a5)
-{
-    struct {
-        void *a0;
-        void *a1;
-        void *a2;
-        void *a3;
-        void *a4;
-        s32 a5;
-    } msg;
-    /* DEBT(REG): keep g_particle_cfg in $2 (v0) instead of swapping $2/$3 with &g_orbit_reverse_stream_parts[0]. */
-    register void *r2 __asm__("$2") = a3;
-    void *mp;
-    /* DEBT(ORDER): keep $4 free for &msg and hold a0/a2/a5 live across r2 load. */
-    __asm__("" : "+r"(r2) : "r"(a0), "r"(a2), "r"(a5) : "$4");
-    msg.a0 = a0;
-    msg.a1 = a1;
-    mp = &msg;
-    /* DEBT(ORDER): order move a0, sp after msg.a0 store. */
-    __asm__("" : "+r"(mp) : "m"(msg.a0));
-    msg.a2 = a2;
-    msg.a3 = r2;
-    msg.a4 = a4;
-    msg.a5 = a5;
-    EgoNdPart_init(mp);
-}
-
 void aerospark_orbit_streams_task(EgoTaskCall *task)
 {
     OrbitWork *work = task->context;
@@ -198,6 +96,7 @@ again:
             OrbitFollower *fol = &g_orbit_stream_positions[0][0];
             EgoStdMat *obj = &g_orbit_stream_mats[0][0];
             EgoIVec *rot = &g_orbit_stream_rots[0];
+            EgoNdPart *part = &g_orbit_stream_parts[0][0];
 
             ego_vec_init(node, &g_scene_root);
             node->v.x = 1.0f;
@@ -217,13 +116,14 @@ again:
 
             ego_std_mat_init(obj, &g_scene_root, &g_root_mat, (EgoVec *)fol, rot, node);
             obj->order = 0;
-            p6_11798_c0a(&g_effect_root, obj, g_particle_cfg, &g_particle_heap_mgr, 1);
+            ego_part_init(part, &g_effect_root, obj, g_particle_cfg, &g_particle_heap_mgr, 1);
         }
         {
             EgoVec *node = &g_orbit_stream_scales[1][0];
             EgoIVec *rot = &g_orbit_stream_rots[1];
             OrbitFollower *fol = &g_orbit_stream_positions[1][0];
             EgoStdMat *obj = &g_orbit_stream_mats[1][0];
+            EgoNdPart *part = &g_orbit_stream_parts[1][0];
 
             ego_vec_init(node, &g_scene_root);
             node->v.w = 0.12f;
@@ -241,7 +141,7 @@ again:
 
             ego_std_mat_init(obj, &g_scene_root, &g_root_mat, (EgoVec *)fol, rot, node);
             obj->order = 0;
-            p6_11798_c0b(&g_orbit_reverse_stream_parts[0], &g_effect_root, obj, g_particle_cfg, &g_particle_heap_mgr, 1);
+            ego_part_init(part, &g_effect_root, obj, g_particle_cfg, &g_particle_heap_mgr, 1);
         }
 
         work->scale = 1.0f;
@@ -260,7 +160,7 @@ again:
                 OrbitFollower *f0 = &g_orbit_stream_positions[0][0];
                 OrbitFollower *o40 = &g_orbit_stream_positions[0][1] + idx;
                 EgoVec *o30 = &g_orbit_stream_scales[0][1] + idx;
-                void *a88 = &g_scene_root;
+                EgoNode *a88 = &g_scene_root;
                 EgoStdMat *oE7 = &g_orbit_stream_mats[0][1] + idx;
                 EgoNdPart *o100;
                 EgoIVec *rot;
@@ -284,7 +184,7 @@ again:
                 o40->step = g_orbit_stream_positions[0][0].step;
                 o40->multiplier = g_orbit_stream_positions[0][0].multiplier;
 
-                p6_e7c0_c10(oE7, &g_scene_root, &g_root_mat, o40, rot, o30);
+                ego_std_mat_init(oE7, &g_scene_root, &g_root_mat, (EgoVec *)o40, rot, o30);
                 oE7->order = 0;
                 pAA8 = &g_effect_root;
                 ego_part_init(o100, pAA8, oE7, g_particle_cfg, &g_particle_heap_mgr, g_orbit_follower_particle_ids[work->pairIndex]);
@@ -296,6 +196,7 @@ again:
                 EgoNdPart *o100 = &g_orbit_stream_parts[1][idx + 1];
                 EgoVec *o30 = &g_orbit_stream_scales[1][idx + 1];
                 EgoStdMat *oE7 = &g_orbit_stream_mats[1][idx + 1];
+                EgoIVec *rot = &g_orbit_stream_rots[1];
 
                 ego_vec_init(o30, &g_scene_root);
                 o30->v.x = -1.0f;
@@ -307,7 +208,7 @@ again:
                 o40->step = f1->step;
                 o40->multiplier = f1->multiplier;
 
-                p6_e7c0_c10b(oE7, &g_scene_root, &g_root_mat, o40, &g_orbit_reverse_stream_rot, o30);
+                ego_std_mat_init(oE7, &g_scene_root, &g_root_mat, (EgoVec *)o40, rot, o30);
                 oE7->order = 0;
                 ego_part_init(o100, pAA8, oE7, g_particle_cfg, &g_particle_heap_mgr, g_orbit_follower_particle_ids[work->pairIndex]);
             }
