@@ -195,7 +195,9 @@ typedef struct {
 
 /* INLINE_ASM: Multiply per-mesh local matrix ($vf27..$vf30) by scratchpad
  * view-projection matrix (spr+0x120..0x150) into $vf16..$vf19.
- * Evidence: VU0 COP2 macro-mode (lqc2, vmulax, vmadday, vmaddaz, vmaddw). */
+ * Evidence: VU0 COP2 macro-mode (lqc2, vmulax, vmadday, vmaddaz, vmaddw).
+ * Read-only on memory (only lqc2 loads into VU0), so no "memory" clobber:
+ * retail keeps spr->cur live across this block via GCSE PRE. */
 #define CHR_VU0_MUL_MTX(spr, local_mtx)                                      \
     __asm__ volatile(                                                        \
         ".set noreorder\n\t"                                                 \
@@ -225,8 +227,7 @@ typedef struct {
         "vmaddw.xyzw $vf19, $vf24, $vf30w\n\t"                               \
         ".set reorder"                                                       \
         :                                                                    \
-        : "r"(spr), "r"(local_mtx)                                           \
-        : "memory")
+        : "r"(spr), "r"(local_mtx))
 
 /* INLINE_ASM: Transform, frustum-clip, backface-cull, 3-light Gouraud shade,
  * and emit 1 or 2 GIF triangle packets (base + height-fog pass) in VU0.

@@ -31,7 +31,7 @@ loop:
         w->draw.alpha -= 4;
         if (w->draw.alpha == 0) {
             w->state = 10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:

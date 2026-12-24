@@ -70,7 +70,7 @@ int meteor_strike_scene_init(void)
     g_ppp_packet_buf = heap + 0x40000;
     g_shape_packet_buf = heap + 0x140000;
     mgr = &g_particle_mgr;
-    mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     y = effect_target_get_ground_y(0) - 10.0f;

@@ -16,7 +16,7 @@ void EgoSe_init_base(register EgoSeInit *a)
     EgoSe *obj = a->obj;
 
     EgoNode_attach(a);
-    obj->se = op_oef2_a_get(a->res, 6, a->index);
+    obj->se = op_oef2_a_get(a->res, OEF2_TABLE_SOUNDS, a->index);
     obj->frame = a->frame;
     obj->pos = a->pos;
     obj->vol = 64;

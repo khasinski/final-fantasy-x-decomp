@@ -2,6 +2,7 @@
 #include "ffx/model_draw.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 ScriptSub *opus_no_get(OpusPool *, ScriptSub *, s16);
 ScriptSub *opus_osu_set(OpusPool *, ScriptSub *, u16 *, int);
@@ -83,7 +84,7 @@ u8 *opus_cmd_md_band_spawn(ScriptThread *ctx, u8 *cmd)
                 u8 *data;
                 u8 *vert;
 
-                list = op_oef2_a_get(resource, 4, *(s16 *)(cmd + 4));
+                list = op_oef2_a_get(resource, OEF2_TABLE_MODELS, *(s16 *)(cmd + 4));
                 idx = sub->a8.operands[1];
                 ent = list->entries;
                 ent += idx;

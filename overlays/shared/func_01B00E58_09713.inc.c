@@ -8,7 +8,7 @@ int SHARED_FN(void)
         func_01B04678(g_path_points[i], 20.0f);
     }
     func_01B033E8(g_path_points[(int)g_path_point_index], 0, 0, 1.0f, 0, 0.0f);
-    op_spline_xyz(&g_spirit_path_pos, g_path_points, &g_path_spline_table, 3, g_path_t);
+    op_spline_xyz(&g_spirit_path_pos, g_path_t, g_path_points, &g_path_spline_table, 3);
     if (g_path_paused == 0.0f) {
         g_path_t += 1.0f / g_path_frames;
     }

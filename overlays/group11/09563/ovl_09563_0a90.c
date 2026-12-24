@@ -1,4 +1,5 @@
 #include "particle_runtime.h"
+#include "particle_slot_pose.h"
 #include "ffx/particle_step.h"
 #include "oef_overlay.h"
 
@@ -12,19 +13,7 @@ void particle_slot_start_transform(Slot80 *o, int id,
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    o->pose.angles[0] = (int)rx;
-    o->pose.angles[1] = (int)ry;
-    o->pose.position.x = x;
-    o->pose.angles[2] = (int)rz;
-    o->pose.position.y = y;
-    o->pose.position.z = z;
-    o->pose.scale[0] = sx;
-    o->pose.scale[1] = sy;
-    o->pose.scale[2] = sz;
-    o->pose.position.w = 1.0f;
-    o->slotIndex = 1;
-    o->pose.angles[3] = 1;
-    o->pose.scale[3] = 1.0f;
+    SetSlotTransform(o, x, y, z, rx, ry, rz, sx, sy, sz);
 }
 
 void particle_slot_update_active(Slot80 *o)

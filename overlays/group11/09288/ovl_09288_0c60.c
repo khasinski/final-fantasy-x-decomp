@@ -29,7 +29,7 @@ s32 boss_appear_scene_init(void)
     g_particle_heap_bufs[1] = g_particle_heap_mem_cfg1;
     g_ppp_packet_bufs[1] = g_ppp_packet_mem_cfg1;
 
-    mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops_cfg0, g_particle_heap_bufs[0], 0x80000);
     sub = g_appear_particles;
     particle_mgr_start(mgr, sub, 0, 0, 0, 0, 0.01f);
@@ -38,7 +38,7 @@ s32 boss_appear_scene_init(void)
     sub->trans.f[2] = 566.0f;
 
     mgr++;
-    mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 8, 1);
+    mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, OEF2_TABLE_PARTICLES, 1);
     sub++;
     particle_mgr_init(mgr, g_particle_prop_ops_cfg1, g_particle_heap_bufs[1], 0x80000);
     particle_mgr_start(mgr, sub, 0, 0x8C, 0, 0, 0.09f);

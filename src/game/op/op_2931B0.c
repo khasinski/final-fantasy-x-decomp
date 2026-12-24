@@ -544,7 +544,8 @@ void op_fog_param_init(void)
 void op_fog_param_set(void)
 {
     OpFogParam *param = &g_OpFogParam;
-    int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
+    int rgb[4]; /* yiGetFogColor writes four */
+    int unused[4]; /* DEBT(PADDING): 16 more bytes in the original frame, as in op_fog_param_init */
 
     yiGetFogColor(rgb);
     param->color[0] = rgb[0];

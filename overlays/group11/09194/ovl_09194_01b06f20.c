@@ -4,6 +4,7 @@
 #include "energy_ray.h"
 #include "ego_objects.h"
 #include "vector_ops.h"
+#include "ffx/oef2.h"
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
@@ -59,7 +60,6 @@ int MsGetChrMotionLevel(int);
 s8 MsEffectGetTargetFlag(u8);
 extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, u16, u16, int);
 void op_oef2_set2(void *);
-void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
 void sceVu0Normalize(float *, float *);
 void sceVu0AddVector(float *, float *, float *);
@@ -302,7 +302,7 @@ s32 energy_ray_init(int id)
     g_beam_sweep_vec[1] = 0.0f;
 
     op_oef2_set2(g_effect_oef2);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
 
     _pppInitData(g_particle_cfg, &g_particle_prop_ops);
 
@@ -312,7 +312,7 @@ s32 energy_ray_init(int id)
 
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
 
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 4), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 4), 0, 2);
 
     energy_ray_scene_start(&g_scene_work_data);
 

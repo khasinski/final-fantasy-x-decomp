@@ -4,6 +4,7 @@
 #include "externs.h"
 
 #include "energy_ray.h"
+#include "ffx/oef2.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 D_01B00680;
@@ -35,12 +36,12 @@ void energy_ray_scene_task(EgoTaskCall *s2)
     case 0:
         if (g_target_model_kind == 1) {
             if (g_target_model_id == 0x1071) {
-                TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 1));
+                TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 1));
             } else {
-                TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 2));
+                TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 2));
             }
         } else {
-            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         }
         s5->time = 0.0f;
         s5->state = 1;

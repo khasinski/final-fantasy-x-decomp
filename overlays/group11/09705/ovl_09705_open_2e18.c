@@ -7,7 +7,7 @@ extern char g_msg_s1_hikari_init[];
 
 int celestial_mirror_find_active_slot(void);
 int effect_debug_log(char *, ...);
-void effect_debug_error(char *);
+void effect_debug_error(char *, ...);
 
 int celestial_mirror_light_init(Slot80 *p)
 {

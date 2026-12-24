@@ -689,6 +689,17 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *work)
     OPP_ANM_LOAD_POLAR(th);
 }
 
+/* Run the commands from pc on until one of them yields; returns where to go on, 0 at the end. */
+static inline u8 *oppAnmmRunCommand(ScriptThread *th, OpusPool *pool, u8 *pc, AnimWork *work)
+{
+    th->flags = *(u16 *)pc;
+    pc = g_OppAnimHandlerTable[th->flags & 0xFF](th, pool, pc, work);
+    if (th->yieldTicks == 0) {
+        return oppAnmmRunCommand(th, pool, pc, work);
+    }
+    return pc;
+}
+
 void opp_anmm(ScriptThread *th, OpusPool *pool)
 {
     ScriptSub *sub;
@@ -730,13 +741,7 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
             OPP_ANM_LOAD(16, work, position);
         } else {
             if (--work->control.state.commandDelay == 0) {
-                /* a do-while would align the loop to 8 bytes, which the original does not */
-            again:
-                th->flags = *(u16 *)pc;
-                pc = g_OppAnimHandlerTable[th->flags & 0xFF](th, pool, pc, work);
-                if (th->yieldTicks == 0) {
-                    goto again; /* DEBT(GOTO): loop without alignment */
-                }
+                pc = oppAnmmRunCommand(th, pool, pc, work);
                 work->control.state.commandDelay = th->yieldTicks;
                 work->pc = pc;
                 th->yieldTicks = 0;

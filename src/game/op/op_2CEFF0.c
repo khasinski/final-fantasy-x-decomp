@@ -333,7 +333,7 @@ int op_oef2_tex_pos_replace(Oef2Texture *tex, int base)
 }
 
 /* The same, but the page offset of the old address (without its lowest two bits) is added; returns the new address. */
-int op_oef2_tex_pos_set(Oef2Texture *tex, int base)
+u16 op_oef2_tex_pos_set(Oef2Texture *tex, int base)
 {
     int newBase = (base & 0x3FFF) + (tex->header.halfwords[0] & 0xFC);
 
@@ -352,7 +352,7 @@ u16 op_oef2_clut_change(Oef2Clut *clut, s32 address)
 }
 
 /* Adds the place of the palette inside its page and returns the new address. */
-s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 address)
+u16 op_oef2_clut_change_monster(Oef2Clut *clut, s32 address)
 {
     u16 newAddress = (address & 0x3FFF) + (clut->address & 0x3C);
 

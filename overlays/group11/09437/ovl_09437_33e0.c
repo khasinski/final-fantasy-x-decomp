@@ -12,7 +12,7 @@ void blitz_ace_landing_start(void) {
     particle_mgr_start(&g_particle_mgr, o, 9, 96, 0, 0, 0.016f);
     copy_vec(&o->trans, &w->origin);
     o->rot.f[1] = w->yaw;
-    effect_screen_fade_gray_start(&w->fades[1], 30, 60, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 30, 60);
 }
 
 void blitz_ace_backflip_return_start(void) {

@@ -13,7 +13,7 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 
 s32 desperado_is_target_in_arc(s32 target_idx);
 
-void desperado_hit_scan_task(void)
+void desperado_hit_scan_task(P8Task *task)
 {
     DesperadoTarget *hit_state = g_target_hit_states;
     s32 i;

@@ -68,33 +68,33 @@ static inline s32 in_tri(float *p, float *a, float *b, float *c)
 
 static inline s32 in_seg_box(float *pt, float *p1, float *p2)
 {
-    float min_v, max_v;
+    float low, high;
 
     if (p1[0] < p2[0]) {
-        min_v = p1[0];
-        max_v = p2[0];
+        low = p1[0];
+        high = p2[0];
     } else {
-        min_v = p2[0];
-        max_v = p1[0];
+        low = p2[0];
+        high = p1[0];
     }
-    if (pt[0] < min_v) {
+    if (pt[0] < low) {
         return 0;
     }
-    if (pt[0] > max_v) {
+    if (pt[0] > high) {
         return 0;
     }
 
     if (p1[1] < p2[1]) {
-        min_v = p1[1];
-        max_v = p2[1];
+        low = p1[1];
+        high = p2[1];
     } else {
-        min_v = p2[1];
-        max_v = p1[1];
+        low = p2[1];
+        high = p1[1];
     }
-    if (pt[1] < min_v) {
+    if (pt[1] < low) {
         return 0;
     }
-    if (pt[1] > max_v) {
+    if (pt[1] > high) {
         return 0;
     }
     return 1;
@@ -167,19 +167,19 @@ void *zanmato_slice_target_mesh(
     float triA[4];
     float triB[4];
     float triC[4];
-    float iv0[4];
-    float iv1[4];
-    float iv2[4];
-    u16 uv0[2];
-    u16 uv1[2];
-    u16 uv2[2];
-    u8 col0[4];
-    u8 col1[4];
-    u8 col2[4];
+    float cutPoint0[4];
+    float cutPoint1[4];
+    float cutPoint2[4];
+    u16 cutUv0[2];
+    u16 cutUv1[2];
+    u16 cutUv2[2];
+    u8 cutColor0[4];
+    u8 cutColor1[4];
+    u8 cutColor2[4];
     s32 hit[3];
-    float edge0;
-    float edge1;
-    float edge2;
+    float cutPlace0;    /* of the cut on edge 0-1, 0 at corner 0 and 1 at corner 1 */
+    float cutPlace1;
+    float cutPlace2;
 
     MdcModelEntry *entry;
     MdcHdr *mdc;
@@ -222,9 +222,9 @@ void *zanmato_slice_target_mesh(
     lowerGroup = lowerMesh;
     lowerFaces = 0;
     halfGap = op_random_p(halfHeight * 0.3f) + 10.0f + halfHeight * 0.05f;
-    col0[3] = 0x80;
-    col1[3] = 0x80;
-    col2[3] = 0x80;
+    cutColor0[3] = 0x80;
+    cutColor1[3] = 0x80;
+    cutColor2[3] = 0x80;
 
     midY = minV[1] + halfHeight;
     *planeY = -(minV[1] + halfHeight * 0.5f);
@@ -257,35 +257,35 @@ void *zanmato_slice_target_mesh(
             if (group->kind == 0x10) {
                 for (triIndex = 0; triIndex < group->count; triIndex++) {
                     s32 whole = 1024;
-                    float *v0 = vertices + tri->vertex[0] * 4;
-                    float *v1 = vertices + tri->vertex[1] * 4;
-                    float *v2 = vertices + tri->vertex[2] * 4;
-                    s32 le0 = (v0[1] <= cutFrom);
-                    s32 le1 = (v1[1] <= cutFrom);
-                    s32 le2 = (v2[1] <= cutFrom);
-                    s32 ge0 = (v0[1] >= cutTo);
-                    s32 ge1 = (v1[1] >= cutTo);
-                    s32 ge2 = (v2[1] >= cutTo);
+                    float *corner0 = vertices + tri->vertex[0] * 4;
+                    float *corner1 = vertices + tri->vertex[1] * 4;
+                    float *corner2 = vertices + tri->vertex[2] * 4;
+                    s32 inUpper0 = (corner0[1] <= cutFrom);
+                    s32 inUpper1 = (corner1[1] <= cutFrom);
+                    s32 inUpper2 = (corner2[1] <= cutFrom);
+                    s32 inLower0 = (corner0[1] >= cutTo);
+                    s32 inLower1 = (corner1[1] >= cutTo);
+                    s32 inLower2 = (corner2[1] >= cutTo);
                     s32 state = 0;      /* 0: cut in two, 1: in the upper half, 2: in the lower half */
 
-                    if (le0 == 1 && le1 == 1 && le2 == 1) {
+                    if (inUpper0 == 1 && inUpper1 == 1 && inUpper2 == 1) {
                         state = 1;
                     }
-                    if (ge0 == 1 && ge1 == 1 && ge2 == 1) {
+                    if (inLower0 == 1 && inLower1 == 1 && inLower2 == 1) {
                         state = 2;
                     }
                     if (state == 0) {
                         above0 = 1;
                         above1 = 1;
                         above2 = 1;
-                        if (le0 == 0) {
-                            above0 = in_tri(v0, triA, triB, triC);
+                        if (inUpper0 == 0) {
+                            above0 = in_tri(corner0, triA, triB, triC);
                         }
-                        if (le1 == 0) {
-                            above1 = in_tri(v1, triA, triB, triC);
+                        if (inUpper1 == 0) {
+                            above1 = in_tri(corner1, triA, triB, triC);
                         }
-                        if (le2 == 0) {
-                            above2 = in_tri(v2, triA, triB, triC);
+                        if (inUpper2 == 0) {
+                            above2 = in_tri(corner2, triA, triB, triC);
                         }
                         if (above0 == 1) {
                             if (above1 == 1) {
@@ -305,175 +305,176 @@ void *zanmato_slice_target_mesh(
                     switch (state) {
                     case 0:
                     {
-                        s32 w0, w1, w2;
-                        CutTriangle *t0, *t1, *t2;
-                        hit[0] = intersect_edge(v0, v1, triB, triC, iv0, &edge0);
-                        hit[1] = intersect_edge(v1, v2, triB, triC, iv1, &edge1);
-                        hit[2] = intersect_edge(v2, v0, triB, triC, iv2, &edge2);
+                        s32 weight0, weight1, weight2;
+                        CutTriangle *pairFirst, *pairSecond;   /* of the half with two corners */
+                        CutTriangle *single;                   /* of the other half */
+                        hit[0] = intersect_edge(corner0, corner1, triB, triC, cutPoint0, &cutPlace0);
+                        hit[1] = intersect_edge(corner1, corner2, triB, triC, cutPoint1, &cutPlace1);
+                        hit[2] = intersect_edge(corner2, corner0, triB, triC, cutPoint2, &cutPlace2);
                         if (hit[0] + hit[1] + hit[2] != 2) {
                             upperEnd = copy_triangle(upperEnd, colors, tri);
                             upperCount++;
                         } else if (hit[0] == 0) {
-                            w1 = (s32)(edge1 * 1024.0f);
-                            w2 = (s32)(edge2 * 1024.0f);
+                            weight1 = (s32)(cutPlace1 * 1024.0f);
+                            weight2 = (s32)(cutPlace2 * 1024.0f);
 
-                            BLEND_UV(uv1, tri->uv[2], tri->uv[1], w1, whole);
-                            BLEND_UV(uv2, tri->uv[0], tri->uv[2], w2, whole);
-                            BLEND_COLOR(col1, colors, 2, 1, w1, whole);
-                            BLEND_COLOR(col2, colors, 0, 2, w2, whole);
+                            BLEND_UV(cutUv1, tri->uv[2], tri->uv[1], weight1, whole);
+                            BLEND_UV(cutUv2, tri->uv[0], tri->uv[2], weight2, whole);
+                            BLEND_COLOR(cutColor1, colors, 2, 1, weight1, whole);
+                            BLEND_COLOR(cutColor2, colors, 0, 2, weight2, whole);
 
-                            copy_vec(vertexEnd, iv1);
-                            copy_vec(vertexEnd + 4, iv2);
+                            copy_vec(vertexEnd, cutPoint1);
+                            copy_vec(vertexEnd + 4, cutPoint2);
 
                             if (above0 == 1) {
-                                t0 = (CutTriangle *)upperEnd;
+                                pairFirst = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t1 = (CutTriangle *)upperEnd;
+                                pairSecond = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t2 = (CutTriangle *)lowerEnd;
+                                single = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
                                 upperCount += 2;
                                 lowerCount += 1;
                             } else {
-                                t0 = (CutTriangle *)lowerEnd;
+                                pairFirst = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t1 = (CutTriangle *)lowerEnd;
+                                pairSecond = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t2 = (CutTriangle *)upperEnd;
+                                single = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
                                 upperCount += 1;
                                 lowerCount += 2;
                             }
                             vertexEnd += 8;
-                            t0->vertex[2] = points;
-                            t0->uv[2] = *(u32 *)uv1;
-                            t0->col[2] = *(u32 *)col1;
-                            t1->vertex[1] = points;
-                            t1->vertex[2] = points + 1;
-                            t1->uv[1] = *(u32 *)uv1;
-                            t1->uv[2] = *(u32 *)uv2;
-                            t1->col[1] = *(u32 *)col1;
-                            t1->col[2] = *(u32 *)col2;
-                            t2->vertex[1] = points;
-                            t2->vertex[0] = points + 1;
-                            t2->uv[0] = *(u32 *)uv2;
-                            t2->uv[1] = *(u32 *)uv1;
-                            t2->col[0] = *(u32 *)col2;
-                            t2->col[1] = *(u32 *)col1;
+                            pairFirst->vertex[2] = points;
+                            pairFirst->uv[2] = *(u32 *)cutUv1;
+                            pairFirst->col[2] = *(u32 *)cutColor1;
+                            pairSecond->vertex[1] = points;
+                            pairSecond->vertex[2] = points + 1;
+                            pairSecond->uv[1] = *(u32 *)cutUv1;
+                            pairSecond->uv[2] = *(u32 *)cutUv2;
+                            pairSecond->col[1] = *(u32 *)cutColor1;
+                            pairSecond->col[2] = *(u32 *)cutColor2;
+                            single->vertex[1] = points;
+                            single->vertex[0] = points + 1;
+                            single->uv[0] = *(u32 *)cutUv2;
+                            single->uv[1] = *(u32 *)cutUv1;
+                            single->col[0] = *(u32 *)cutColor2;
+                            single->col[1] = *(u32 *)cutColor1;
                             points += 2;
                         } else if (hit[1] == 0) {
-                            w0 = (s32)(edge0 * 1024.0f);
-                            w2 = (s32)(edge2 * 1024.0f);
+                            weight0 = (s32)(cutPlace0 * 1024.0f);
+                            weight2 = (s32)(cutPlace2 * 1024.0f);
 
-                            BLEND_UV(uv0, tri->uv[1], tri->uv[0], w0, whole);
-                            BLEND_UV(uv2, tri->uv[0], tri->uv[2], w2, whole);
-                            BLEND_COLOR(col0, colors, 1, 0, w0, whole);
-                            BLEND_COLOR(col2, colors, 0, 2, w2, whole);
+                            BLEND_UV(cutUv0, tri->uv[1], tri->uv[0], weight0, whole);
+                            BLEND_UV(cutUv2, tri->uv[0], tri->uv[2], weight2, whole);
+                            BLEND_COLOR(cutColor0, colors, 1, 0, weight0, whole);
+                            BLEND_COLOR(cutColor2, colors, 0, 2, weight2, whole);
 
-                            copy_vec(vertexEnd, iv2);
-                            copy_vec(vertexEnd + 4, iv0);
+                            copy_vec(vertexEnd, cutPoint2);
+                            copy_vec(vertexEnd + 4, cutPoint0);
 
                             if (above1 == 1) {
-                                t0 = (CutTriangle *)upperEnd;
+                                pairFirst = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t1 = (CutTriangle *)upperEnd;
+                                pairSecond = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t2 = (CutTriangle *)lowerEnd;
+                                single = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
                                 upperCount += 2;
                                 lowerCount += 1;
                             } else {
-                                t0 = (CutTriangle *)lowerEnd;
+                                pairFirst = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t1 = (CutTriangle *)lowerEnd;
+                                pairSecond = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t2 = (CutTriangle *)upperEnd;
+                                single = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
                                 upperCount += 1;
                                 lowerCount += 2;
                             }
                             vertexEnd += 8;
-                            t0->vertex[0] = points;
-                            t0->uv[0] = *(u32 *)uv2;
-                            t0->col[0] = *(u32 *)col2;
-                            t1->vertex[2] = points;
-                            t1->vertex[0] = points + 1;
-                            t1->uv[0] = *(u32 *)uv0;
-                            t1->uv[2] = *(u32 *)uv2;
-                            t1->col[0] = *(u32 *)col0;
-                            t1->col[2] = *(u32 *)col2;
-                            t2->vertex[2] = points;
-                            t2->vertex[1] = points + 1;
-                            t2->uv[1] = *(u32 *)uv0;
-                            t2->uv[2] = *(u32 *)uv2;
-                            t2->col[1] = *(u32 *)col0;
-                            t2->col[2] = *(u32 *)col2;
+                            pairFirst->vertex[0] = points;
+                            pairFirst->uv[0] = *(u32 *)cutUv2;
+                            pairFirst->col[0] = *(u32 *)cutColor2;
+                            pairSecond->vertex[2] = points;
+                            pairSecond->vertex[0] = points + 1;
+                            pairSecond->uv[0] = *(u32 *)cutUv0;
+                            pairSecond->uv[2] = *(u32 *)cutUv2;
+                            pairSecond->col[0] = *(u32 *)cutColor0;
+                            pairSecond->col[2] = *(u32 *)cutColor2;
+                            single->vertex[2] = points;
+                            single->vertex[1] = points + 1;
+                            single->uv[1] = *(u32 *)cutUv0;
+                            single->uv[2] = *(u32 *)cutUv2;
+                            single->col[1] = *(u32 *)cutColor0;
+                            single->col[2] = *(u32 *)cutColor2;
                             points += 2;
                         } else {
-                            w0 = (s32)(edge0 * 1024.0f);
-                            w1 = (s32)(edge1 * 1024.0f);
+                            weight0 = (s32)(cutPlace0 * 1024.0f);
+                            weight1 = (s32)(cutPlace1 * 1024.0f);
 
-                            BLEND_UV(uv0, tri->uv[1], tri->uv[0], w0, whole);
-                            BLEND_UV(uv1, tri->uv[2], tri->uv[1], w1, whole);
-                            BLEND_COLOR(col0, colors, 1, 0, w0, whole);
-                            BLEND_COLOR(col1, colors, 2, 1, w1, whole);
+                            BLEND_UV(cutUv0, tri->uv[1], tri->uv[0], weight0, whole);
+                            BLEND_UV(cutUv1, tri->uv[2], tri->uv[1], weight1, whole);
+                            BLEND_COLOR(cutColor0, colors, 1, 0, weight0, whole);
+                            BLEND_COLOR(cutColor1, colors, 2, 1, weight1, whole);
 
-                            copy_vec(vertexEnd, iv0);
-                            copy_vec(vertexEnd + 4, iv1);
+                            copy_vec(vertexEnd, cutPoint0);
+                            copy_vec(vertexEnd + 4, cutPoint1);
 
                             if (above2 == 1) {
-                                t0 = (CutTriangle *)upperEnd;
+                                pairFirst = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t1 = (CutTriangle *)upperEnd;
+                                pairSecond = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t2 = (CutTriangle *)lowerEnd;
+                                single = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
                                 upperCount += 2;
                                 lowerCount += 1;
                             } else {
-                                t0 = (CutTriangle *)lowerEnd;
+                                pairFirst = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t1 = (CutTriangle *)lowerEnd;
+                                pairSecond = (CutTriangle *)lowerEnd;
                                 lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t2 = (CutTriangle *)upperEnd;
+                                single = (CutTriangle *)upperEnd;
                                 upperEnd = copy_triangle(upperEnd, colors, tri);
 
                                 upperCount += 1;
                                 lowerCount += 2;
                             }
                             vertexEnd += 8;
-                            t0->vertex[1] = points;
-                            t0->uv[1] = *(u32 *)uv0;
-                            t0->col[1] = *(u32 *)col0;
-                            t1->vertex[0] = points;
-                            t1->vertex[1] = points + 1;
-                            t1->uv[0] = *(u32 *)uv0;
-                            t1->uv[1] = *(u32 *)uv1;
-                            t1->col[0] = *(u32 *)col0;
-                            t1->col[1] = *(u32 *)col1;
-                            t2->vertex[0] = points;
-                            t2->vertex[2] = points + 1;
-                            t2->uv[0] = *(u32 *)uv0;
-                            t2->uv[2] = *(u32 *)uv1;
-                            t2->col[0] = *(u32 *)col0;
-                            t2->col[2] = *(u32 *)col1;
+                            pairFirst->vertex[1] = points;
+                            pairFirst->uv[1] = *(u32 *)cutUv0;
+                            pairFirst->col[1] = *(u32 *)cutColor0;
+                            pairSecond->vertex[0] = points;
+                            pairSecond->vertex[1] = points + 1;
+                            pairSecond->uv[0] = *(u32 *)cutUv0;
+                            pairSecond->uv[1] = *(u32 *)cutUv1;
+                            pairSecond->col[0] = *(u32 *)cutColor0;
+                            pairSecond->col[1] = *(u32 *)cutColor1;
+                            single->vertex[0] = points;
+                            single->vertex[2] = points + 1;
+                            single->uv[0] = *(u32 *)cutUv0;
+                            single->uv[2] = *(u32 *)cutUv1;
+                            single->col[0] = *(u32 *)cutColor0;
+                            single->col[2] = *(u32 *)cutColor1;
                             points += 2;
                         }
                         break;
@@ -507,7 +508,7 @@ void *zanmato_slice_target_mesh(
     }
 
     {
-        s32 lo_words = (s32)(lowerGroup - lowerMesh) / 4;
+        s32 lowerWords = (s32)(lowerGroup - lowerMesh) / 4;
         u32 *dst;
         u32 *src;
         s32 k;
@@ -520,7 +521,7 @@ void *zanmato_slice_target_mesh(
         ((Submesh *)upperGroup)->faces = lowerFaces;
         dst = (u32 *)(upperGroup + HALF_HEADER_SIZE);
         src = (u32 *)lowerMesh;
-        for (k = 0; k < lo_words; k++) {
+        for (k = 0; k < lowerWords; k++) {
             *dst++ = *src++;
         }
         *lowerMeshOut = (Submesh *)upperGroup;
