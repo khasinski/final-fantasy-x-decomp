@@ -127,7 +127,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     setup();
     VU0_TAIL_LOAD_RING(&wk.current, &wk.previous, &wk.delta, &wk.next);
     if (ev->drawFirst == 0) {
-        goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto skip; /* DEBT(GOTO): enters the loop behind the first copy (without it 230 off) */
     }
     while (1) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
@@ -170,7 +170,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps (without it 60 off) */
             }
             VU0_TAIL_NEXT(&pts[idx]);
             rest -= seg;
@@ -418,7 +418,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     hazeInitRoll(roll);
     seed = w->seed;
     if (ev->drawFirst == 0) {
-        goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto skip; /* DEBT(GOTO): enters the loop behind the first copy (without it 384 off) */
     }
     while (1) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
@@ -474,7 +474,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps (without it 155 off) */
             }
             keVecCopy(&previous, &next);
             keVecCopy(&next, &pts[idx]);

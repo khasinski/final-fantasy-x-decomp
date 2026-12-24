@@ -1,4 +1,4 @@
-/* tu_286 0x266a48-0x266eb8: low; unk_266A48; split at 0x266eb8: flag split: func_00266EB8 needs -fno-schedule-insns -fno-schedule-insns2 (config/cflags.txt), the functions before it do not (config/tu_map.tsv) */
+/* tu_286 0x266a48-0x266eb8: low; unk_266A48; the callback list is one module with _266EB8 and _266EE8; the split at 0x266eb8 was made for scheduler flags that the code does not need (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"
@@ -400,24 +400,24 @@ void pppCallbackListRun(ObjTable *tbl)
 {
     ListNode *n;
     int frame;
-    u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 more bytes */
+    u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes (without them 12 off, all stack offsets) */
     int i;
 
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    frame = tbl->u.head.frame;
+    frame = tbl->frame;
     n = tbl->prev;
-    for (i = 0; i < tbl->u.head.count; i++) {
-        n->callback(n->u.context, i, frame);
+    for (i = 0; i < tbl->count; i++) {
+        n->callback(n->context, i, frame);
         n = n->prev;
     }
-    tbl->u.head.frame++;
+    tbl->frame++;
 }
 
-void pppCallbackListInit(ListNode *n)
+void pppCallbackListInit(ObjTable *tbl)
 {
-    n->next = n;
-    n->prev = n;
-    n->u.head.count = 0;
-    n->u.head.frame = 0;
+    tbl->next = (ListNode *)tbl;
+    tbl->prev = (ListNode *)tbl;
+    tbl->count = 0;
+    tbl->frame = 0;
 }

@@ -38,7 +38,9 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
     q = MsGetWeaponSpecial(kind, i);
     if (q != 0) {
         MsBtlChrInfoFree(q);
-        *(sptr *)&q->chr = *(sptr *)&p->chr; /* DEBT(CAST): preserve the load of chr before f04. */
+        /* DEBT(CAST): retail loads chr before modelId, as if chr were an integer like BtlChr.effectOverlay; with pointers 4 off in
+           all 24 orders. Everything else uses chr as a pointer, so this one function does not decide the type. */
+        *(sptr *)&q->chr = *(sptr *)&p->chr;
         q->modelId = p->modelId;
         q->motionGroupId = p->motionGroupId;
         q->motionReady = p->motionReady;
@@ -202,7 +204,6 @@ void MsMemCheckRegist(void *handle, int size) {
 void MsMemCheckSum(int n) {
     int sz = n - g_BtlMemCheck - 0x10;
     if (sz > 0) {
-        /* DEBT(TYPE): storing the address as a word preserves the original allocation sequence. */
         g_BtlMemCheckBuf = (sptr)user_malloc(sz / 64 * 64, 5, g_MsMemReserveLabel, -1);
     }
     if (n < g_BtlMemCheck) {

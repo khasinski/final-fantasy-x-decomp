@@ -327,9 +327,10 @@ static inline void OPUS_MOTION_INTEGRATE(void *p)
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
                      "\n\tdsll32   %0, %0, 0\n\tdsra32   %0, %0, 0" \
                      : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
+/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq) */
 #define OP_RAND_INT_POSITIVE(out, range) \
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_UNSIGNED_INSNS("vitof0.x $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
-                     : "=r"(out) : "r"(range) : "$3", "$5")
+                     : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
 #else
 static inline float vu0m_op_rand(int signedRange)
 {

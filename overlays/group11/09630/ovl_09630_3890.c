@@ -3,18 +3,8 @@
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x04];
-    int w04;
-    u8 pad08[0x0D];
-    u8 b15;
-    u8 b16;
-    u8 pad17[0xAD];
-    void *pC4;
-    void *pC8;
-} StateB48_09630_3890;
-
-extern StateB48_09630_3890 g_targets;
+#include "effect_target_table.h"
+extern EffectTargetTable g_targets;
 extern P8PppMgr g_particle_mgr;
 extern u8 g_caster_motion_seq[];
 extern MeshEffect09630 *g_scene_work;
@@ -81,20 +71,20 @@ void shiva_summon_load_props(void)
 
 void shiva_summon_alloc_props(void)
 {
-    StateB48_09630_3890 *s = &g_targets;
+    EffectTargetTable *targets = &g_targets;
     void *h;
 
     h = effect_chr_alloc_with_mgrp(0x3011);
-    s->pC4 = h;
-    s->b15 = 0x20;
+    targets->handles[0x20] = (uptr)h;
+    targets->ids[1] = 0x20;
     Ch_EnClip(h, 0);
 
     h = effect_chr_alloc_with_mgrp(0x3013);
-    s->pC8 = h;
-    s->b16 = 0x21;
+    targets->handles[0x21] = (uptr)h;
+    targets->ids[2] = 0x21;
     Ch_EnClip(h, 0);
 
-    s->w04 = 3;
+    targets->count = 3;
     shiva_summon_capture_prop_mdc();
 }
 

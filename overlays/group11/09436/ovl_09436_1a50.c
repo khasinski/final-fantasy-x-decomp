@@ -8,12 +8,12 @@ extern float angle_unwrap_signed(float, float);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void energy_rain_charge_orb_start(void);
 
-void energy_rain_backflip_step(EffectScript *a0) {
+void energy_rain_backflip_step(EffectScript *vm) {
     EnergyRainWork *w = g_scene_work;
     s32 rem;
     float t;
-    float *p0;
-    float *p1;
+    float *start_pos;
+    float *end_pos;
     float *dst;
     float ang;
     s32 i;
@@ -23,12 +23,12 @@ void energy_rain_backflip_step(EffectScript *a0) {
     }
 
     t = (float)w->backflipFrames / (float)w->backflipDuration;
-    p1 = w->backflipEnd.f;
+    end_pos = w->backflipEnd.f;
     dst = w->casterPosition.f;
-    p0 = w->vaultEnd.f;
+    start_pos = w->vaultEnd.f;
     for (i = 0; i < 3; i++) {
-        float diff = p1[i] - p0[i];
-        dst[i] = p0[i] + curve_blend_5pt(diff, diff * 1.01f, diff * 1.5f, diff, 0.0f, t);
+        float diff = end_pos[i] - start_pos[i];
+        dst[i] = start_pos[i] + curve_blend_5pt(diff, diff * 1.01f, diff * 1.5f, diff, 0.0f, t);
     }
 
     ang = angle_unwrap_signed(w->casterRotation.f[1], w->backflipRotation.f[1]) * (1.0f - t) + w->casterRotation.f[1] * t;
@@ -45,7 +45,7 @@ void energy_rain_backflip_step(EffectScript *a0) {
         energy_rain_charge_orb_start();
     }
     if (w->backflipFrames <= 0) {
-        copy_vec(dst, p1);
-        a0->state = EFFECT_SCRIPT_RUNNING;
+        copy_vec(dst, end_pos);
+        vm->state = EFFECT_SCRIPT_RUNNING;
     }
 }

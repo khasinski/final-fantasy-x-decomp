@@ -15,18 +15,6 @@
 #undef g_SgAccClearB
 
 typedef struct {
-    u8 kind;
-    u8 r;
-    u8 g;
-    u8 b;
-    s16 counter;
-    FxSlotValue value;
-    s16 target;
-    s16 step;
-    s32 wC;
-} FxSlotSigned;
-
-typedef struct {
     u64 tbp0 : 14; u64 tbw : 6; u64 psm : 6; u64 tw : 4; u64 th : 4; u64 tcc : 1; u64 tfx : 2;
     u64 cbp : 14; u64 cpsm : 4; u64 csm : 1; u64 csa : 5; u64 cld : 3;
 } GsTex0;
@@ -73,12 +61,9 @@ void Sg_Flash(int a, int b, int c, int d)
     g_SgFlashCmd.b = d;
 }
 
-extern FxSlot _sg_fx_slots[] __asm__("g_SgFxSlots");
-extern FxSlotSigned _sg_fx_signed[] __asm__("g_SgFxSlots");
-
 void Sg_Fade_Common(int a, int b, int c)
 {
-    FxSlot *s = &_sg_fx_slots[4];
+    FxSlot *s = &g_SgFxSlots[4];
 
     g_SgFilterActiveMask |= 0x10;
     if (b) {
@@ -138,7 +123,7 @@ s16 Sg_AccGetAlpha(void)
 
 void Sg_AccSetAlpha(int a, int b)
 {
-    FxSlotSigned *s = _sg_fx_signed;
+    FxSlot *s = g_SgFxSlots;
 
     s->kind = 0;
     g_SgFilterActiveMask |= 1;
@@ -258,7 +243,7 @@ void Sg_FocusReset(void)
 
 void Sg_InitFilter(void)
 {
-    CALL_bzero_INT(g_SgFxSlots, 0x50U);
+    CALL_bzero_INT(g_SgFxSlots, sizeof(g_SgFxSlots));
     g_SgFilterActiveMask = 0;
     g_SgFocusMask = 0;
     Sg_FocusReset();
@@ -332,7 +317,7 @@ void Sg_DrawFilter(void)
     }
     Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 1);
     for (i = 0; i < 5; i++) {
-        FxSlotSigned *s = &((FxSlotSigned *)g_SgFxSlots)[i];
+        FxSlot *s = &g_SgFxSlots[i];
         s32 v;
 
         if (s->counter == 0) {
@@ -343,13 +328,13 @@ void Sg_DrawFilter(void)
         case 6:
             v = (s->counter * 127) / s->value.duration;
             Sg_GsALPHA(0, 1, 2, 1, v);
-            Sg_DrawFilterFill((FxSlot *)s, v);
+            Sg_DrawFilterFill(s, v);
             s->counter--;
             break;
         case 4:
             v = (s->counter * 255) / s->value.duration;
             Sg_GsALPHA(0, 1, 2, 1, v);
-            Sg_DrawFilterFill((FxSlot *)s, v);
+            Sg_DrawFilterFill(s, v);
             s->counter--;
             break;
         case 5:
@@ -361,13 +346,13 @@ void Sg_DrawFilter(void)
                 v = 0xFF - (s->counter * 255) / s->value.duration;
             }
             Sg_GsALPHA(0, 1, 2, 1, v);
-            Sg_DrawFilterFill((FxSlot *)s, v);
+            Sg_DrawFilterFill(s, v);
             break;
         case 2:
             s->counter--;
             v = 0x7F - (s->counter * 127) / s->value.duration;
             Sg_GsALPHA(1, 2, 2, 2, v);
-            Sg_DrawFilterFill((FxSlot *)s, v);
+            Sg_DrawFilterFill(s, v);
             break;
         case 3:
             s->counter--;
@@ -378,7 +363,7 @@ void Sg_DrawFilter(void)
                 v = (s->counter * 127) / s->value.duration;
             }
             Sg_GsALPHA(1, 2, 2, 2, v);
-            Sg_DrawFilterFill((FxSlot *)s, v);
+            Sg_DrawFilterFill(s, v);
             break;
         case 1:
             if (g_SgScreenWidth == 0x200) {
@@ -409,11 +394,11 @@ void Sg_DrawFilter(void)
             break;
         case 7:
             Sg_GsALPHA(0, 1, 2, 1, s->value.alpha);
-            Sg_DrawFilterFill((FxSlot *)s, 0);
+            Sg_DrawFilterFill(s, 0);
             break;
         case 8:
             Sg_GsALPHA(1, 0, 2, 2, s->value.alpha);
-            Sg_DrawFilterFill((FxSlot *)s, 0);
+            Sg_DrawFilterFill(s, 0);
             break;
         }
     }

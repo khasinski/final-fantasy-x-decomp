@@ -93,8 +93,8 @@ void rcef_seq_task_finish(W3Task *t)
 void needles_projectile_task_1k(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    float m1[16];
-    float m2[16];
+    float caster_mtx[16];
+    float tgt_mtx[16];
     float va[4];
     float vb[4];
     float d[4];
@@ -106,8 +106,8 @@ void needles_projectile_task_1k(W3Task *t)
 
     a = (float)rand() * 4.656612873077393e-10f;
     b = (float)rand() * 4.656612873077393e-10f;
-    rcefGetChrMatrixOpt(caster, 0, m1);
-    rcefGetChrMatrixOpt(tgt, 0, m2);
+    rcefGetChrMatrixOpt(caster, 0, caster_mtx);
+    rcefGetChrMatrixOpt(tgt, 0, tgt_mtx);
     lc = rcefGetChrEyeHeight(caster);
     lt = rcefGetChrEyeHeight(tgt);
     hc = rcefGetChrWidth(caster);
@@ -121,8 +121,8 @@ void needles_projectile_task_1k(W3Task *t)
     x = -hc;
     va[2] = x + x;
     vb[1] = -b * lt;
-    sceVu0ApplyMatrix(va, m1, va);
-    sceVu0ApplyMatrix(vb, m2, vb);
+    sceVu0ApplyMatrix(va, caster_mtx, va);
+    sceVu0ApplyMatrix(vb, tgt_mtx, vb);
     VEC3_SUB(d, vb, va);
     k = 0.06666667f;
     VEC3_SCALE(d, d, k);

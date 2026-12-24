@@ -1,25 +1,8 @@
 /* Group 11 effect 09629 (Draws Sword): the trail that the tip of the blade leaves. The motion of joint 250 spawns
  * sprites; each has a frame of an animation, a fixed rotation and a velocity with a downward acceleration. */
-#include "../../ego_init.h"
-#include "../../sprite_animation.h"
+#include "draws_sword_tasks.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-
-#define TRAIL_SPRITES 96
-
-typedef struct TrailWork {
-    EgoFloat4 previous;         /* 0x000 place of the tip in the last frame */
-    EgoFloat4 position[TRAIL_SPRITES];  /* 0x010 */
-    EgoFloat4 velocity[TRAIL_SPRITES];  /* 0x610 w = size of the sprite */
-    u16 angle[TRAIL_SPRITES];           /* 0xC10 0x10000 = full turn */
-    SpriteFrameCursor frames[TRAIL_SPRITES]; /* 0xCD0 */
-    ShapeAnimation *animation;  /* 0xE50 */
-    EgoTask task;               /* 0xE54 */
-    u32 state;                  /* 0xE6C */
-    s32 timer;                  /* 0xE70 */
-    s32 count;                  /* 0xE74 sprites in use */
-    EgoChr *caster;             /* 0xE78 */
-} TrailWork;
 
 extern void *g_ego_packet_ptr;        /* GS packet */
 extern float g_ego_camera_mtx[4][4], g_ego_screen_mtx[4][4];    /* view, projection */

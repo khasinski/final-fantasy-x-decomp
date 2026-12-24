@@ -9,14 +9,14 @@ extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 struct Chr;
 extern struct Chr *g_tidus_chr;
-extern char D_01B02568[];
+extern char g_msg_s1_hamonlight_init[];
 
 int effect_debug_log(char *, ...);
 void lake_build_surface_mtx_bone(float (*)[4], void *, int, float, float);
 
 #define SHARED_FN lake_ripple_light_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B02568
+#define SHARED_S2 g_msg_s1_hamonlight_init
 #define SHARED_S3 g_effect_frame
 #define SHARED_S4 g_particle_heap_mgr
 #define SHARED_S5 g_particle_cfg

@@ -2,10 +2,10 @@
 
 extern s32 g_status_charge_particle_ids[];
 
-void reels_status_charge_start(EffectScript *arg0) {
+void reels_status_charge_start(EffectScript *script) {
     TrailScene *s = g_scene;
     TrailVolley *sub = &s->volley;
-    s32 id = arg0->reg[0].number;
+    s32 id = script->reg[0].number;
     s32 idx;
     P8PObj *w;
 

@@ -85,10 +85,10 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             s32 y0;
             s32 x1;
             s32 y1;
-            __asm__("");
+            __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
             x0 = p->a.w[0];
             c80 = 0x80;
-            __asm__ volatile("" : "+r"(c80));
+            __asm__ volatile("" : "+r"(c80)); /* DEBT(ORDER): the constant stands between the loads of x0 and y0 */
             y0 = p->a.w[1];
             cc = c80 - c;
             x1 = p->b.w[0];
@@ -96,19 +96,19 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             y1 = p->b.w[1];
             y0 -= 8;
             x1 += 8;
-            __asm__("" :  : "r"(x1));
+            __asm__("" :  : "r"(x1)); /* DEBT(ORDER): x1 is complete before x0 is stored */
             p->a.w[0] = x0;
             y1 += 8;
             p->b.w[0] = x1;
             p->a.w[1] = y0;
-            __asm__("" :  : "r"(y1));
+            __asm__("" :  : "r"(y1)); /* DEBT(ORDER): y1 is complete before it is stored */
             p->b.w[1] = y1;
             more = i < 0x32;
             p->rgba[2] = cc;
-            __asm__("" : "+r"(cc) :  : "memory");
+            __asm__("" : "+r"(cc) :  : "memory"); /* DEBT(ORDER): store blue before alpha */
             p->rgba[3] = c80;
             p->rgba[0] = cc;
-            __asm__("");
+            __asm__(""); /* DEBT(ORDER): store red before green */
             p->rgba[1] = cc;
             p++;
             if (!more) {
@@ -137,7 +137,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
                 s32 y0;
                 s32 x1;
                 s32 y1;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
                 x0 = p->a.w[0];
                 pv += 4;
                 y0 = p->a.w[1];
@@ -162,7 +162,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     }
     i = (u8 *)p - pkt;
     {
-        register int q __asm__("$3") = i / 16;
+        register int q __asm__("$3") = i / 16; /* DEBT(REG): the quotient stays in $3 */
         i = q - 1;
     }
     MMI_SQ_ZERO(0x0, head);
@@ -223,7 +223,7 @@ extern OpPadState g_OpPadState[];
 
 void op_pad_set(int pad, int unused_arg, u16 in)
 {
-    u8 unused_stack[0x20];
+    u8 unused_stack[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes here */
     HwRegs2008250 *hw = &g_OpDebugControls;
     OpPadState *p;
 
@@ -373,7 +373,7 @@ int op_file_read(const char *path, void *buffer)
 }
 int op_debug_file_size_get(const char *a)
 {
-    u8 unused[0x400];
+    u8 unused[0x400]; /* DEBT(PADDING): the original frame has 1024 unused bytes, perhaps a path buffer */
     int fd;
     int size;
 

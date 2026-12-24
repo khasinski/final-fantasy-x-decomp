@@ -21,7 +21,7 @@ void scene_sprite_pool_spawn_on_bones(SceneActor *actor, ShapeAnimation *animati
         if (p == 0) {
             break;
         }
-        p->flag2C = 0;
+        p->inViewSpace = 0;
         p->cb = scene_sprite_step_anim;
         p->animation = animation;
         p->color = 0x40808080;
@@ -29,7 +29,7 @@ void scene_sprite_pool_spawn_on_bones(SceneActor *actor, ShapeAnimation *animati
         p->frame = 0;
         p->timer = 0;
         p->scale = scale * r;
-        p->unk40 = MsRnd();
+        p->rotation = MsRnd();
         r = frnd() - 1.0f;
         Ch_ElemGetPos(actor->handle, (int)(r * (float)nbones), 0, (struct Vec4 *)p->pos);
         p->pos[3] = 1.0f;

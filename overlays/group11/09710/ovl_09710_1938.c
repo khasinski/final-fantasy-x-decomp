@@ -10,7 +10,7 @@ extern Slot80 D_01B00940[];
 extern int g_effect_frame;
 extern int g_tidus_chr;
 extern int g_yuna_chr;
-extern char D_01B04BB0[];
+extern char g_msg_s1_hamon_light_init[];
 
 extern u8 g_pppWorldMatrix;
 extern u8 g_pppCameraMatrix;
@@ -23,7 +23,7 @@ extern int effect_debug_log(char *, ...);
 
 #define SHARED_FN lake_ripple_light_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B04BB0
+#define SHARED_S2 g_msg_s1_hamon_light_init
 #define SHARED_S3 g_effect_frame
 #define SHARED_S4 g_particle_heap_mgr
 #define SHARED_S5 g_particle_cfg

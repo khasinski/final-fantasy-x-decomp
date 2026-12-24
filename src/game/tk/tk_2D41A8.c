@@ -675,7 +675,7 @@ float TkDegtoRad(float angle)
     return Math_WrapAngle(angle * 0.01745329238474369f);
 }
 
-/* DEBT(NAME): quaternion-to-matrix shape; the fourth component reads q[2] again in the target */
+/* The original takes q[2] for both y and z and never reads q[3]. */
 void Math_QuaternionToMatrix(float m[4][4], float *q)
 {
     float w = q[0];
