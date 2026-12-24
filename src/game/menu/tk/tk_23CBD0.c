@@ -753,7 +753,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
     sprintf(buf, g_MenuSaveNumber2DigitFmt, idx + 1);
     TOMkpStrFontM(buf, x5a, y + 2, 0x25);
     x5a = x + 0x92;
-    x92 = x5a;
+    x92 = x + 0x92;
     rec = TkMenuGetSaveFileInfo(idx);
     title = MenuSave_KindText(state, rec);
     if (TOGetFFXLang() == 0) {
