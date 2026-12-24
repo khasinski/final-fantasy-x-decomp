@@ -79,7 +79,7 @@ void opus_draw_spline_shapes(ScriptThread *obj_arg, OpusPool *ctx_arg)
         packet = ctx->packetCursor;
         ((ShapeDrawParams *)obj_arg)->params = (ShapeParams){ 0 };
         __asm__(""); /* DEBT(ORDER): Clear the shape parameters before setting the color and matrix. */
-        obj_arg->result.shape.color.word = color;
+        obj_arg->result.shape.color = color;
         obj_arg->result.shape.matrix = m40;
         __asm__(""); /* DEBT(ORDER): Set the matrix before the packet and second matrix. */
         obj_arg->result.shape.packet = packet;
