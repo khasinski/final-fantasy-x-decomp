@@ -29,7 +29,7 @@ extern char g_msg_s1_winclose_close[];
 extern char g_msg_s1_window_close[];
 
 extern void mtx_make_scale_uniform(float *, float);
-extern int effect_debug_log(const char *, int);
+extern int effect_debug_log(const char *, ...);
 extern void func_01B04080(void *, float);
 
 static inline float clamp_val(float v, float lo, float hi)

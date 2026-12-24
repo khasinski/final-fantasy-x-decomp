@@ -73,7 +73,7 @@ static inline void section(Vec *delta, Vec *side, const Vec *next, const Vec *pr
     OVL_TRAIL_SIDE(side, delta, prev, next, tmp);
 }
 
-void trail_draw_three_vertex_ribbon(void *arg)
+void trail_draw_three_vertex_ribbon(void *arg, int unused)
 {
     register RegF7D8 r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register RegF7D8 r3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */

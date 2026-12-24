@@ -15,12 +15,12 @@ extern EffectScriptWord g_scene_script_code[];
 extern EffectScript g_scene_script;
 extern P8PppMgr g_ovl_mgr;
 
-extern void effect_targets_init_field(u32);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_task_alloc(void *);
-extern void effect_task_enqueue(s32);
-extern void effect_script_particles_poll(void);
+extern void effect_task_enqueue(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 
 s32 field_aura_scene_init(void)
 {

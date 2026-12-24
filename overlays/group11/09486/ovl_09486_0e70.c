@@ -8,7 +8,7 @@ extern int g_ovl_cnt;
 extern int g_screen_fade_in_frames_left;
 
 extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, int);
+extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
 void effect_motion_particles_wait_done_task(P8Task *t)

@@ -7,7 +7,7 @@ extern int g_ready_sent;
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
-extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, unsigned short, unsigned short);
 extern void effect_sound_cue_range(void *, int, int);
 
 int tanker_explosion_init(int effectId)

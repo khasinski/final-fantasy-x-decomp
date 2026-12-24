@@ -2,7 +2,7 @@
 #define OVL_09629_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09629. */
-extern int g_SgPacketPtr;
+extern void *g_SgPacketPtr;
 extern void EgoSe_start_thunk(void *msg);
 extern void EgoSe_init(void *msg);
 extern void EgoTask_init(void *msg);

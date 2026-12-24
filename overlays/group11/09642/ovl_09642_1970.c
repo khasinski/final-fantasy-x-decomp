@@ -7,7 +7,7 @@ typedef __typeof__(((P8Vec *)0)->v) VecF;
 extern P8PppMgr g_particle_mgr;
 extern Scene9642 *g_scene_work;
 
-extern void effect_target_get_bone_pos(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, void *, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);

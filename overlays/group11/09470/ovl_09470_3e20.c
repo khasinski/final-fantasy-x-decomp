@@ -10,8 +10,8 @@ extern void EgoTaskTag_run_tasks(EgoTaskTag **);
 extern void EgoCtrl_visit(EgoShortVisit *);
 
 extern s32 g_start_state;
-extern u32 g_ego_packet_ptr;
-extern u32 g_packet_buf_start;
+extern void *g_ego_packet_ptr;
+extern void *g_packet_buf_start;
 extern u32 g_effect_id;                      /* key of the effect */
 extern EgoStdMat g_root_mat;
 extern EgoTaskTag g_task_tag;

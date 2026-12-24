@@ -5,17 +5,17 @@ extern int g_effect_id;
 extern int g_ready_sent;
 extern unsigned char g_ovl_res[];
 
-extern void effect_targets_init_battle(void);
+extern void effect_targets_init_battle(int);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
-extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, unsigned short, unsigned short);
 extern void effect_sound_cue_range(void *, int, int);
 
 int effect_ovl_init(int arg)
 {
     g_effect_id = arg;
-    effect_targets_init_battle();
+    effect_targets_init_battle(arg);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

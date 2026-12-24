@@ -4,8 +4,8 @@
 #include "externs.h"
 extern int g_ready_sent;
 
-extern void effect_targets_init_battle(void);
-extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_targets_init_battle(int);
+extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_save_screen_color(void);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);
@@ -15,7 +15,7 @@ extern void effect_list_pool_init(void);
 int dark_ifrit_summon_init(int effectId)
 {
     g_effect_id = effectId;
-    effect_targets_init_battle();
+    effect_targets_init_battle(effectId);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

@@ -7,7 +7,7 @@ extern u8 g_effect_oef2_data[];
 
 extern void reels_cue_extra_tex(void);
 extern void effect_targets_init_battle_no_arg(s32);
-extern void effect_tex_clut_cue_range(void *, s32, s32);
+extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_save_screen_color(void);
 extern void effect_sound_cue_range(void *, s32, s32);
 extern void effect_task_pool_init(void);

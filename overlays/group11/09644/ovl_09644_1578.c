@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 extern void effect_color_flash_start(void *, int);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void yojimbo_summon_short_fade_flash_in(void)
 {
@@ -11,7 +11,7 @@ void yojimbo_summon_short_fade_flash_in(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    effect_screen_fade_gray_start(&work->fade, 1, 0, 1.0f, 0.3f);
+    effect_screen_fade_gray_start(&work->fade, 1.0f, 0.3f, 1, 0);
     flash = &work->flash;
     flash->start[3] = 0x80;
     flash->start[2] = 0xFF;

@@ -7,10 +7,10 @@ extern u32 g_caster_motion_seq_done;
 int particle_mgr_update(void *mgr, void *packet);
 extern void MsEffectTerminate(int);
 int effect_target_get_chr_id(int idx);
-int MsGetDamageLimit(u32, int);
+int MsGetDamageLimit(int, int);
 void effect_caster_face_target(int, int, int);
 
-void energy_rain_particle_task(void)
+void energy_rain_particle_task(P8Task *task)
 {
     EnergyRainWork *w = g_scene_work;
 

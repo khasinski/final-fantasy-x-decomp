@@ -5,7 +5,7 @@
 #include "vu0_overlay.h"
 
 extern EgoClass g_ego_cam_class; /* EgoCam */
-extern int MsEffectCameraGet(int, int, int);
+extern int MsEffectCameraGet(int, u32, int);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraResetMove(s32, int);
 

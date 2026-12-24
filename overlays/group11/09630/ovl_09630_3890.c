@@ -27,7 +27,7 @@ extern void effect_camera_init(int);
 extern void effect_camera_free(void);
 extern EffectCamera *effect_camera_get_slot(int);
 extern void effect_screen_blur_start(BlurTrack *, int);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void shiva_summon_camera_init(void)
 {
@@ -93,7 +93,7 @@ void shiva_summon_fade_blur_in(void)
     MeshEffect09630 *work = g_scene_work;
     BlurTrack *blur;
 
-    effect_screen_fade_gray_start(&work->fades[0], 0x1E, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&work->fades[0], 1.0f, 0.5f, 0x1E, 0);
     blur = &work->blur;
     blur->start = 0x64;
     blur->onFinish = 0;
