@@ -1134,27 +1134,12 @@ s32 Get_g_AtelShopRatio(void)
 
 void AtelBindElemOff(Actor *actor, s32 index)
 {
-    int offset;
-    Chr **base;
-    Chr **entry;
-    Chr *chr;
-    Chr *attached;
-
-    /* DEBT(ORDER): calculate the slot displacement before resolving its base. */
-    offset = index * sizeof(Chr *);
-    base = actor->attachments.bindings.parts.characters;
-    /* DEBT(CAST): byte displacement; indexing base[index] schedules the address add differently. */
-    entry = (Chr **)((u8 *)base + offset);
-    chr = *entry;
-    if (chr != 0) {
-        TkCh_Dispose(chr);
-        *entry = 0;
+    if (actor->attachments.bindings.parts.characters[index] != 0) {
+        TkCh_Dispose(actor->attachments.bindings.parts.characters[index]);
+        actor->attachments.bindings.parts.characters[index] = 0;
     }
-    if ((index == 0) && (actor->bindingId == 7)) {
-        attached = actor->character;
-        if (attached != 0) {
-            Ch_ModelSetHide(attached, 1, 0);
-        }
+    if (index == 0 && actor->bindingId == 7 && actor->character != 0) {
+        Ch_ModelSetHide(actor->character, 1, 0);
     }
     actor->attachmentMask &= ~(1 << index);
 }

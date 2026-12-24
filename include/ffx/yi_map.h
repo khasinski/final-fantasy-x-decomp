@@ -221,7 +221,8 @@ typedef struct YiMatrix {
 typedef struct YiRenderWork {
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
-    u8 pad_13B10[0x20];
+    s32 clutPacketQwc; /* length of the CLUT upload packet including the quadword before source */
+    u8 pad_13B14[0x1C];
     YiPaletteRow output[YI_PALETTE_COUNT];
     u8 pad_27630[0x80];
     u8 textureData[0x40000]; /* copy of the texture memory from block 0x3C00 on (yiStoreVramToTextureData) */

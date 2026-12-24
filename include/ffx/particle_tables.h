@@ -31,7 +31,7 @@ extern char g_OpDvdDebugPrintFmt[]; /* printf format of op_dvd_debug_print/op_dv
 
 void TkMenuDrawInitString(void);
 void TkMenuDrawEndTag(void);
-void TkMenuSendDmaVif1(u8 *buf);
+void TkMenuSendDmaVif1(void *buf);
 
 /* GS privileged registers of read circuit 2 */
 #define GS_DISPFB2  (*(volatile unsigned long *)0x12000090) /* volatile: GS DISPFB2 (HW MMIO) */
@@ -78,7 +78,10 @@ void op_et_eff_send_andsignal(int key, int b);
 extern int g_pppMemAllocFailed;
 extern char g_pppMemAllocErrFmt[];
 extern char g_OpEtWeaponFreeMsg[];
-typedef struct U4Id4 { u16 id; u8 pad2[2]; } U4Id4;
+typedef struct U4Id4 {
+    /* 0x00 */ u16 id;
+    /* 0x02 */ u16 maxLength; /* of the typed name, in characters; name guessed from MenuNameEntry_TypeKey */
+} U4Id4;
 extern U4Id4 g_TkMenuNameEntryCharInfoJp[];
 extern U4Id4 g_TkMenuNameEntryCharInfoIntl[];
 void MenuNameEntry_ParseName(u8 *s);
@@ -199,7 +202,7 @@ void MenuNameEntry_DrawKeys(Task *a);
 void MenuNameEntry_DrawKeyCursor(Task *a, int b, int c);
 
 int TkMenuMainGetIgnoreJoinFlag(void);
-extern int g_pppFpTexBuf;
+extern char *g_pppFpTexBuf;
 extern char g_pppFpTexAllocName[];
 
 void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock);

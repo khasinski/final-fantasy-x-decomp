@@ -144,21 +144,15 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     /* next segment position into $vf11 */
     void KeThBP_MkGifPkLoadFirst(void)
     {
-        KeStrip *s = st;
-        u8 *cur = s->cur;
-
-        KE_STRIP_LOAD_FIRST(cur);
-        s->cur = cur + s->stride;
+        KE_STRIP_LOAD_FIRST(st->cur);
+        st->cur += st->stride;
         st->left--;
     }
     /* next segment position into $vf12 */
     void KeThBP_MkGifPkLoadSecond(void)
     {
-        KeStrip *s = st;
-        u8 *cur = s->cur;
-
-        KE_STRIP_LOAD_SECOND(cur);
-        s->cur = cur + s->stride;
+        KE_STRIP_LOAD_SECOND(st->cur);
+        st->cur += st->stride;
         st->left--;
     }
 
@@ -457,7 +451,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             sceVu0Normalize(&dir, &dir);
         }
     }
-    for (;;) {
+    while (1) {
         sceVu0SubVector(&d, &tgt, &cur);
         q.dist = KeVu0VecLen(&d);
         if ((q.k != 0.0f && p->r0 < q.dist) || (q.k == 0.0f && q.dist < p->r0)) {
@@ -478,8 +472,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                 if (fl & 0x80) {
                     fl |= 0x20;
                 }
-                /* DEBT(GOTO): a break here makes ee-gcc rotate the loop (stmt.c expand_end_loop) */
-                goto done;
+                break;
             }
             p = p->next;
             sceVu0CopyVector(&tgt, p->pos);
@@ -494,8 +487,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         i++;
         if (lim2 < i) {
             o->tailIdx = head;
-            /* DEBT(GOTO): as above */
-            goto done;
+            break;
         }
         prev = v;
         if (++head == size) {
@@ -594,7 +586,6 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         }
         KeVu0CopyVecXYZ(&v->dir, &dir);
     }
-done:
     i = o->headIdx;
     head = o->tailIdx;
     if (i < head) {
@@ -851,7 +842,7 @@ int KeAngleXY(float *v, float *out)
     float a;
     double t;
 
-    a = x * y; /* DEBT(FAKE): the product shares the result variable (register steering) */
+    a = x * y;
     if (a > 0.0f) {
         a = -3.1415927f;
         if (x > 0.0f) {
@@ -1089,28 +1080,17 @@ void KeIdPoolInit(IdPool *pool, u16 *next, u16 count) {
 
 void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
 {
-    Vec4 step_col;
-    Vec4 cur_col;
-    ParticleDrawColor endColor;
-    ParticleDrawColor startColor;
-    ParticleClutSteps *steps;
-    s32 n;
-    s32 i;
+    Vec4 delta;
+    Vec4 color;
+    int n;
+    int i;
     u32 *p;
-    float cnt;
-    u8 *p1;
-    u8 *p0;
+    float span;
+    ParticleClutSteps *steps = op_spr_alloc(sizeof(*steps));
 
-    endColor.word = c1;
-    startColor.word = c0;
-    n = (s32)f;
-    {
-        register ParticleClutSteps *s __asm__("$4"); /* DEBT(REG): load the palette step table in a0 before saving the scratch address. */
-        steps = op_spr_alloc(sizeof(*steps));
-        s = &g_KeMdlClutSteps;
-        steps->quad[0] = s->quad[0];
-        steps->quad[1] = s->quad[1];
-    }
+    n = (int)f;
+    steps->quad[0] = g_KeMdlClutSteps.quad[0];
+    steps->quad[1] = g_KeMdlClutSteps.quad[1];
     if (n < 0) {
         if (n < -PARTICLE_CLUT_COUNT) {
             n = -PARTICLE_CLUT_COUNT;
@@ -1118,44 +1098,40 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
         n += PARTICLE_CLUT_COUNT;
         p = dst + (n & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + g_KeMdlClutBlockOfs[n & (PARTICLE_CLUT_BLOCK - 1)];
         for (i = n; i < PARTICLE_CLUT_COUNT; i++) {
-            *p = startColor.word;
+            *p = c0;
             p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
         }
-        cnt = (float)n;
-        p = dst;
+        span = n;
         i = 0;
+        p = dst;
     } else {
         if (n >= PARTICLE_CLUT_COUNT) {
             n = PARTICLE_CLUT_COUNT - 1;
         }
         p = dst;
         for (i = 0; i < n; i++) {
-            *p = endColor.word;
+            *p = c1;
             p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
         }
-        cnt = (float)PARTICLE_CLUT_COUNT - (float)n;
+        span = (float)PARTICLE_CLUT_COUNT - n;
         n = PARTICLE_CLUT_COUNT;
     }
-    p1 = endColor.channel;
-    p0 = startColor.channel;
-    cur_col.x = p1[0];
-    cur_col.y = p1[1];
-    cur_col.z = p1[2];
-    cur_col.w = p1[3];
-    step_col.x = p0[0];
-    step_col.y = p0[1];
-    step_col.z = p0[2];
-    step_col.w = p0[3];
-    sceVu0SubVector(&step_col, &step_col, &cur_col);
-    sceVu0DivVector(&step_col, &step_col, cnt);
+    color.x = ((u8 *)&c1)[0];
+    color.y = ((u8 *)&c1)[1];
+    color.z = ((u8 *)&c1)[2];
+    color.w = ((u8 *)&c1)[3];
+    delta.x = ((u8 *)&c0)[0];
+    delta.y = ((u8 *)&c0)[1];
+    delta.z = ((u8 *)&c0)[2];
+    delta.w = ((u8 *)&c0)[3];
+    sceVu0SubVector(&delta, &delta, &color);
+    sceVu0DivVector(&delta, &delta, span);
     for (; i < n; i++) {
-        u32 c = ((u32)cur_col.w << 24) | (u32)cur_col.x;
-        c |= ((u32)cur_col.y << 8) | ((u32)cur_col.z << 16);
-        *p = c;
-        sceVu0AddVector(&cur_col, &cur_col, &step_col);
+        *p = ((u32)color.w << 24) | ((u32)color.z << 16) | ((u32)color.y << 8) | (u32)color.x;
+        sceVu0AddVector(&color, &color, &delta);
         p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
     }
-    op_spr_free(sizeof(*steps));
+    op_spr_free(sizeof(ParticleClutSteps));
 }
 
 
@@ -1209,8 +1185,8 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     }
     draw.drawId = omdDrawId(mdl);
     draw.specular = specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.base.palette = paletteOffset;
     draw.uv.offset.u = u_off << 16;
@@ -1757,7 +1733,7 @@ void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
         }
     } else {
         while (o != 0) {
-            if ((*(u64 *)&o->activeTail & 0x0840000000000000ULL) == 0x0800000000000000ULL) { /* DEBT(TYPE): 64-bit mask on activeTail..flags (bits 0x0840 of flags) */
+            if ((o->flags & 0x800) && !(o->flags & 0x40)) {
                 T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->tailPosition);
                 ScriptWork *m;
                 if (e != 0) {
@@ -1883,9 +1859,9 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
         return;
     }
     res = g_PppCurrentHeapMgr;
-    directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (uptr)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
     nextPoint = SLOT_WORK(u16, base, ctx, 0);
-    directionPoints = DISC_PTR(T6_LtPt, res->res[directionGroup->res].pts);
+    directionPoints = DISC_PTR(T6_LtPt, res->res[res->grp[ev->directionGroup].res].pts);
+    directionGroup = &res->grp[ev->directionGroup];
     positionGroup = &res->grp[ev->positionGroup];
     positionPoints = base->pts;
     if (positionGroup->n != directionGroup->n) {

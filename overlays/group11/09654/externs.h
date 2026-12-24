@@ -1,6 +1,8 @@
 #ifndef OVL_09654_EXTERNS_H
 #define OVL_09654_EXTERNS_H
 
+#include "paired_scene.h"
+
 /* Shared extern declarations for overlay container 09654. */
 extern int g_cnt_ee8[2];
 extern void *zanmato_slice_target_mesh(void *, void *, void *, void *, void *, void *, void *, void *, void *);
@@ -20,7 +22,7 @@ extern void effect_target_set_visible_appear(int, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern unsigned char *g_state_db20;
+extern PairedScene *g_state_db20;
 extern void *g_slice_vertex_buf;
 extern void *g_slice_tri_buf;
 extern unsigned char g_particle_mgr[];

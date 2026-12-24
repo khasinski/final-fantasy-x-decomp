@@ -381,27 +381,27 @@ void TOPlayerListInit(int a)
 
 void TkMenuExchangePlayerPos(int first, int target)
 {
-    int a1_in HOST_ONLY(= target); /* the EE code reads the second argument from $a1 */
-    int count[2];
-    int position = a1_in;
+    int outCount;
+    int inCount;
+    int position = target;
     int player = g_TkMenuPlayerList[first];
-    int second = position;
+    int second = target;
     int other;
     int i;
     u8 *party;
     if (second >= g_TkMenuInPartyCount) {
         other = g_TkMenuPlayerList[second];
         position = -1;
-        party = MsGetSaveOutParty(&count[0]);
-        for (i = 0; i < count[0]; i++) {
+        party = MsGetSaveOutParty(&outCount);
+        for (i = 0; i < outCount; i++) {
             if (other == party[i]) {
                 position = i + 3;
                 break;
             }
         }
     } else {
-        u8 *in_party = MsGetSaveInParty(&count[1]);
-        for (i = 0; i < count[1]; i++) {
+        u8 *in_party = MsGetSaveInParty(&inCount);
+        for (i = 0; i < inCount; i++) {
             if (player == in_party[i]) break;
         }
     }
@@ -754,7 +754,7 @@ void TOMenuFirstReadProc(Task *o)
         }
         break;
     case 5:
-        TODVDFileStartRead(0x12, 0xC, (void *)0x1D36B00);
+        TODVDFileStartRead(0x12, 0xC, MENU_ATEL_SCRIPT);
         *state = 6;
         break;
     case 6:
@@ -763,16 +763,16 @@ void TOMenuFirstReadProc(Task *o)
         }
         break;
     case 7:
-        TODVDFileStartRead(TOGetMenuLangFileGroup(), 0xD, (void *)0x1D3EB00);
+        TODVDFileStartRead(TOGetMenuLangFileGroup(), 0xD, MENU_ATEL_TEXT);
         *state = 8;
         break;
     case 8:
         if (TODVDFileReadPoll() == 0) {
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(void), TOMenuAtelStart)(), state, 9);
+            MENU_CALL_AND_SET_STATE(TOMenuAtelStart(), state, 9);
         }
         break;
     case 9:
-        TODVDFileStartRead(0x12, 0x12, (void *)0x1CC0000);
+        TODVDFileStartRead(0x12, 0x12, (void *)TO_BUF_SMALL_FACE_ADDR);
         *state = 11;
         break;
     case 11:
@@ -783,7 +783,7 @@ void TOMenuFirstReadProc(Task *o)
         *state = 13;
         break;
     case 13:
-        TODVDFileStartRead(0x12, 0x10, (void *)0x1C80000);
+        TODVDFileStartRead(0x12, 0x10, (void *)TO_BUF_SUB0_ADDR);
         *state = 15;
         break;
     case 15:
@@ -792,7 +792,7 @@ void TOMenuFirstReadProc(Task *o)
         }
         break;
     case 17:
-        TODVDFileStartRead(0x12, 0x11, (void *)0x1CA0000);
+        TODVDFileStartRead(0x12, 0x11, (void *)TO_BUF_SUB1_ADDR);
         *state = 19;
         break;
     case 19:
@@ -801,7 +801,7 @@ void TOMenuFirstReadProc(Task *o)
         }
         break;
     case 22:
-        MENU_READ_AND_SET_STATE(0x2A, 0, (void *)0x1D60000, state, 23);
+        MENU_READ_AND_SET_STATE(0x2A, 0, MENU_SAVE_ICON, state, 23);
         break;
     case 23:
         if (TkCdReadSync(1) == 0) {
@@ -829,11 +829,11 @@ void TkMenuMainSleepMenu(int i)
     j = i < 0 ? 0 : (i > 24 ? 24 : i);
     o = g_TkMenuMainMenus[j];
     if (o != 0) {
-        if (o->b18 == 1 && o->sleep != 0) {
+        if (o->active == 1 && o->sleep != 0) {
             o->sleep(o);
         }
-        o->b18 = 0;
-        o->b19 = 0;
+        o->active = 0;
+        o->visible = 0;
         g_TkMenuMainActiveMask &= ~(1 << j);
     }
 }
@@ -851,10 +851,10 @@ void TkMenuMainRegistMenu(int i, V5Proc *p)
     } else {
         j = 0;
     }
-    p->w1C = 0;
+    p->state = 0;
     g_TkMenuMainMenus[j] = p;
-    p->b18 = 0;
-    p->b19 = 0;
+    p->active = 0;
+    p->visible = 0;
     if (p != 0 && p->fn8 != 0) {
         p->fn8(p, g_TkMenuMainMode);
     }
@@ -870,7 +870,7 @@ void TkMenuMainActiveMenu(int i, int b)
     }
     p = g_TkMenuMainMenus[i];
     if (p != 0) {
-        if (p->b18 == 0) {
+        if (p->active == 0) {
             if (p->activate != 0) {
                 p->activate(p, b);
             }
@@ -878,8 +878,8 @@ void TkMenuMainActiveMenu(int i, int b)
                 p->update(p);
             }
         }
-        p->b18 = 1;
-        p->b19 = 1;
+        p->active = 1;
+        p->visible = 1;
         g_TkMenuMainActiveMask |= 1 << i;
     }
 }
@@ -896,7 +896,7 @@ void TkMenuUpdateAll(void)
     entry = g_TkMenuMainMenus;
     do {
         handle = *entry;
-        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (handle->b18 || handle->b1A)) {
+        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (handle->active || handle->alwaysUpdate)) {
             update = handle->update;
             if (update != 0) {
                 update(handle);
@@ -944,7 +944,7 @@ void TkMenuDrawAll(void)
     entry = g_TkMenuMainMenus;
     do {
         handle = *entry;
-        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (handle->b19 || handle->b1B)) {
+        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (handle->visible || handle->alwaysDraw)) {
             draw = handle->draw;
             if (draw != 0) {
                 draw(handle);
@@ -1370,15 +1370,15 @@ void TkMenuPause(int flag)
     int step;
     int mask = 0x800;
     EvGameState *prev;
-    u8 *work;
+    EvGameState *work;
 
     prev = AtelChangeCurrentCtrl(0);
-    work = (u8 *)AtelGetCurCtrlWork();
-    EE_PROTO(int (*)(s32, s32, s32, s32), TkMn2SetFontShade)(0x80, 0x80, 0x80, 0x80);
+    work = AtelGetCurCtrlWork();
+    TkMn2SetFontShade(0x80, 0x80, 0x80, 0x80);
     if (flag != 0) {
         mask = 0xFFFF;
     }
-    if ((*(u32 *)(work + 0x210) >> 4) & 1) {
+    if (work->f210.b.b4) {
         SgDBuffDc *db = Sg_GetDBuffDC(&dc);
         int alpha = 0x80;
         int waitRel = 1;
@@ -1508,7 +1508,7 @@ void TkMenuStart(int a)
     if (sa_task_buff_size_get(2) > 0x7FFF) {
         yiAssert(1, g_TkMenuSaTaskOverflowMsg, g_TkMenuStartAssertEmptyMsg);
     }
-    g_TkMenuMainSaTask = sa_task_init2(2, (SaTaskGroup *)0x1D46B00, 0);
+    g_TkMenuMainSaTask = sa_task_init2(2, MENU_SA_TASK_WORK, 0);
     TOPlayerListInit(mode);
     TOSummonListInit(mode);
     Sg_GetDBuffDC(&sp);
@@ -1535,7 +1535,7 @@ void AtelInitTotalMenuHookStub(void) {
 
 u32 func_00245458(void) { return 0x1D4EB00; }
 
-u32 func_00245468(void) { return 0x1E00000; }
+u32 func_00245468(void) { return TO_BUF_TK_MENU_ADDR; }
 
 SgDBuffDc *TOMenuGetDBuffDC(int *p) {
     SgDBuffDc *r = Sg_GetDBuffDC(0);

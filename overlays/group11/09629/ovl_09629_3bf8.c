@@ -1,5 +1,6 @@
 /* Group 11 effect 09629 (overdrive Draws Sword of Auron): the scene. */
 #include "../../ego_init.h"
+#include "light_pulse.h"
 #include "ovl_resident.h"
 
 typedef struct SceneWork {
@@ -23,7 +24,8 @@ typedef struct SceneWork {
     s32 trailState;             /* 0x146C */
     u8 pad1470[0x10];
     u8 glow[0x100];             /* 0x1480 draws_sword_chr_glow_task */
-    u8 light[0xE0];             /* 0x1580 draws_sword_light_pulse_task */
+    LightPulse light;           /* 0x1580 */
+    u8 pad165C[4];
     u8 fpEnable[8][0x44];       /* 0x1660 draws_sword_fp_enable_task */
     u8 aura[0x40];              /* 0x1880 draws_sword_aura_fp_task */
 } SceneWork;
@@ -48,7 +50,6 @@ extern void draws_sword_blade_trail_start(void *trail, EgoChr *caster);
 extern void draws_sword_fp_enable_start(void *work, int index);
 extern void draws_sword_aura_fp_start(void *work);
 extern void draws_sword_chr_glow_start(void *work, EgoChr *caster, EgoStdMat *mat, void *a3, int a4);
-extern void draws_sword_light_pulse_start(void *work, EgoChr *caster, EgoStdMat *mat);
 
 void draws_sword_scene_task(EgoTaskCall *call)
 {
@@ -168,7 +169,7 @@ retry:
             int i;
 
             draws_sword_chr_glow_start(work->glow, &work->caster, &work->casterMat, g_chr_glow_mdc_buf, 0x60000);
-            draws_sword_light_pulse_start(work->light, &work->caster, &work->casterMat);
+            draws_sword_light_pulse_start(&work->light, &work->caster, &work->casterMat);
             id = MsGetBattleList(9, &count);
             for (i = 0; i < count; i++)
                 MsSetChrVisible(*id++, 0);

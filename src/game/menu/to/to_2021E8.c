@@ -256,10 +256,10 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         break;
     case 10:
         if ((text[1] & 0xF) != 0) {
-            out->f13 = (out->f13 & 0xF0) | ((text[1] & 0xF) - 1);
+            out->clut = (out->clut & 0xF0) | ((text[1] & 0xF) - 1);
         }
         if ((text[1] & 0xF0) >= 0x40) {
-            out->f13 = (out->f13 & 0xF) | ((text[1] & 0xF0) - 0x40);
+            out->clut = (out->clut & 0xF) | ((text[1] & 0xF0) - 0x40);
         }
         break;
     case 11:
@@ -272,16 +272,16 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         break;
     case 14:
         if ((u8)(text[1] - 0x30) < 4) {
-            out->f12 = text[1] - 0x30;
+            out->fontMode = text[1] - 0x30;
         }
-        if (out->f12 == 3 && text[1] == 0x41) {
+        if (out->fontMode == 3 && text[1] == 0x41) {
             out->box.x0 += 5;
         }
         if (text[1] == 0x40) {
-            out->f12 = 3;
+            out->fontMode = 3;
         }
         if (text[1] == 0x41) {
-            out->f12 = 1;
+            out->fontMode = 1;
         }
         break;
     case 8:
@@ -411,7 +411,7 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
     item = win->pageItem;
     item.box = win->box;
     item.col = win->color;
-    item.f12 = win->fontMode;
+    item.fontMode = win->fontMode;
     win->wordIndex = 0;
     while (win->wordIndex < win->shownWords) {
         switch (TOGetGroup(*win->cursor)) {
@@ -423,13 +423,13 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
             if (win->albhed == 0x4000) {
                 switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
-                    item.f13 = 0x60;
+                    item.clut = 0x60;
                     break;
                 case 1:
-                    item.f13 = 0x60;
+                    item.clut = 0x60;
                     break;
                 case 2:
-                    item.f13 = 0x56;
+                    item.clut = 0x56;
                     break;
                 }
                 TOGetFontInfo(albhed_buf, font_buf);
@@ -469,7 +469,7 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
             break;
         case 3:
             if (win->albhed == 0x4000) {
-                item.f13 = 0x56;
+                item.clut = 0x56;
             }
             TODrawChangeMacro2(win, win->cursor, &item);
             break;
@@ -658,6 +658,7 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
     u8 albhed_buf[0x10];
     int line = 0;
     s16 start_x;
+    u8 *text; /* macro to draw */
     TextItem *p = &g_TOTextItem;
     u8 *buf = g_TOGlyphInfo;
 
@@ -665,7 +666,7 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
     g_TOTextItem = win->pageItem;
     p->box = win->box;
     g_TOTextItem.col = win->color;
-    p->f12 = win->fontMode;
+    p->fontMode = win->fontMode;
     win->wordIndex = 0;
     start_x = win->box.x0;
     while (win->wordIndex < win->shownWords) {
@@ -680,19 +681,19 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
                     break;
                 }
                 if (win->albhed == 0x4000) {
-                    p->f13 = 0;
+                    p->clut = 0;
                 }
                 TOGetFontInfo(win->cursor, buf);
             } else if (win->albhed == 0x4000) {
                 switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
-                    p->f13 = 0x60;
+                    p->clut = 0x60;
                     break;
                 case 1:
-                    p->f13 = 0x60;
+                    p->clut = 0x60;
                     break;
                 case 2:
-                    p->f13 = 0x56;
+                    p->clut = 0x56;
                     break;
                 }
                 TOGetFontInfo(albhed_buf, buf);
@@ -704,9 +705,8 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
         case 1:
             if (line == 0) {
                 if (win->creditName == 1 && win->prefixWords > 0) {
-                    u8 *macro = g_TONameSeparatorMacro;
-                    __asm__("" : "+r"(macro), "+r"(p));
-                    TODrawChangeMacro2(win, macro, p);
+                    text = g_TONameSeparatorMacro;
+                    TODrawChangeMacro2(win, text, p);
                 }
                 start_x = p->box.x0;
             } else {
@@ -743,9 +743,10 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
                 win->wordIndex += TOGetChangeMacroWordCount(win->id, win->cursor);
             } else {
                 if (win->albhed == 0x4000 && line > 0) {
-                    p->f13 = 0x56;
+                    p->clut = 0x56;
                 }
-                TODrawChangeMacro2(win, win->cursor, p);
+                text = win->cursor;
+                TODrawChangeMacro2(win, text, p);
             }
             break;
         }
@@ -779,7 +780,7 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
     item = win->pageItem;
     item.box = win->box;
     item.col = win->color;
-    p->f12 = win->fontMode;
+    p->fontMode = win->fontMode;
     win->wordIndex = 0;
     start_x = win->box.x0;
     while (win->wordIndex < win->shownWords) {
@@ -794,19 +795,19 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
                     break;
                 }
                 if (win->albhed == 0x4000) {
-                    p->f13 = 0;
+                    p->clut = 0;
                 }
                 TOGetFontInfo(win->cursor, buf);
             } else if (win->albhed == 0x4000) {
                 switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
-                    p->f13 = 0x60;
+                    p->clut = 0x60;
                     break;
                 case 1:
-                    p->f13 = 0x60;
+                    p->clut = 0x60;
                     break;
                 case 2:
-                    p->f13 = 0x56;
+                    p->clut = 0x56;
                     break;
                 }
                 TOGetFontInfo(albhed_buf, buf);
@@ -855,7 +856,7 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
                 win->wordIndex += TOGetChangeMacroWordCount(win->id, win->cursor);
             } else {
                 if (win->albhed == 0x4000 && line > 0) {
-                    p->f13 = 0x56;
+                    p->clut = 0x56;
                 }
                 TODrawMovieChangeMacro2(win, win->cursor, p);
             }

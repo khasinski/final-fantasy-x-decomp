@@ -339,14 +339,6 @@ float AbmapGetNodePosRadius(u16 id, float *out)
 
 extern float eff_sin_t[];
 
-static inline float abmapLengthFromBits(u32 bits)
-{
-    float length;
-
-    __builtin_memcpy(&length, &bits, sizeof(length));
-    return length;
-}
-
 void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, float t)
 {
     float v0[4];
@@ -354,9 +346,8 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
     float a0;
     float a1;
     float da;
-    register float l0 __asm__("$f5"); /* DEBT(REG): match the length temporary across normalization */
+    float l0;
     float l1;
-    float rad;
     s16 idx;
 
     v0[0] = p0[0] - center[0];
@@ -371,18 +362,8 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
     v1[3] = 1.0f;
     a1 = atan2f(v1[1], v1[0]);
 
-    {
-        u32 lengthBits;
-
-        VU0_ABM_NORMALIZE_XYZ(lengthBits, v0);
-        l0 = abmapLengthFromBits(lengthBits);
-    }
-    {
-        u32 lengthBits;
-
-        VU0_ABM_NORMALIZE_XYZ(lengthBits, v1);
-        l1 = abmapLengthFromBits(lengthBits);
-    }
+    VU0_ABM_NORMALIZE_XYZ(l0, v0);
+    VU0_ABM_NORMALIZE_XYZ(l1, v1);
 
     da = a1 - a0;
     if (a1 >= a0) {
@@ -395,10 +376,10 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
         }
     }
     a0 += da * t;
-    rad = l0 + (l1 - l0) * t;
+    l0 += (l1 - l0) * t;
     idx = (s16)(s32)(a0 * 32768.0f / 3.1415927f);
-    out[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * rad + center[0];
-    out[1] = eff_sin_t[((u16)idx) >> 4] * rad + center[1];
+    out[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * l0 + center[0];
+    out[1] = eff_sin_t[((u16)idx) >> 4] * l0 + center[1];
     out[2] = center[2];
     out[3] = 1.0f;
 }
@@ -450,7 +431,7 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     float t1[4];
     float a0;
     float a1;
-    register float da __asm__("$f1"); /* DEBT(REG): keep the angle delta in the original FPU register */
+    float da;
     float a;
     float l0;
     float l1;
@@ -479,19 +460,8 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     v1[3] = 1.0f;
     a1 = atan2f(v1[1], v1[0]);
 
-    {
-        float *p = v0;
-        register u32 r3 __asm__("$3"); /* DEBT(REG): preserve the VU0 normalization result register */
-        VU0_ABM_NORMALIZE_XYZ_SPLIT(r3, p);
-        l0 = abmapLengthFromBits(r3);
-    }
-    {
-        float *p = v1;
-        u32 lengthBits;
-
-        VU0_ABM_NORMALIZE_XYZ_SPLIT(lengthBits, p);
-        l1 = abmapLengthFromBits(lengthBits);
-    }
+    VU0_ABM_NORMALIZE_XYZ(l0, v0);
+    VU0_ABM_NORMALIZE_XYZ(l1, v1);
 
     da = a1 - a0;
     if (a1 >= a0) {
@@ -504,17 +474,11 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
         }
     }
     if (da > 0.0f) {
-        float d0 = r0 / l0;
-        float d1 = r1 / l1;
-        da -= d0;
-        a = a0 + d0;
-        dd = da - d1;
+        a = a0 + r0 / l0;
+        dd = da - r0 / l0 - r1 / l1;
     } else {
-        float d0 = r0 / l0;
-        float d1 = r1 / l1;
-        da += d0;
-        a = a0 - d0;
-        dd = da + d1;
+        a = a0 - r0 / l0;
+        dd = da + r0 / l0 + r1 / l1;
     }
     len = dd * (l0 + l1);
     if (len < 0.0f) {
@@ -702,26 +666,21 @@ extern s32 g_AbmapPlyTagTextOffsetYLower;
 
 void AbmapSetupPlyTag(AbmGridPoint *h)
 {
-    s32 w = 14;
-    /* DEBT(REG): Keep the name width in s5 so the height store uses s4 for its address. */
-    register s32 x __asm__("$21") = h->nameWidth;
-    s32 y = h->nameHeight;
-
-    g_AbmapPlyTagNameWidth = x;
-    g_AbmapPlyTagLabelHeight = y + 2;
-    h->labelHeight = (s16)g_AbmapPlyTagLabelHeight;
-    g_AbmapPlyTagNameHeight = y;
-    g_AbmapPlyTagLabelWidth = x + w;
+    h->labelPadding = 14;
+    g_AbmapPlyTagNameWidth = h->nameWidth;
+    g_AbmapPlyTagNameHeight = h->nameHeight;
+    g_AbmapPlyTagLabelWidth = g_AbmapPlyTagNameWidth + 14;
+    g_AbmapPlyTagLabelHeight = g_AbmapPlyTagNameHeight + 2;
     g_AbmapPlyTagLabelOffsetX = 0;
     g_AbmapPlyTagLabelOffsetY = 0;
-    g_AbmapPlyTagLabelOffsetXAlt = ((y + 4) / 2) << 4;
-    g_AbmapPlyTagLabelOffsetYAlt = (y + 4) << 4;
+    g_AbmapPlyTagLabelOffsetXAlt = (g_AbmapPlyTagLabelHeight + 2) / 2 * 16;
+    g_AbmapPlyTagLabelOffsetYAlt = (g_AbmapPlyTagLabelHeight + 2) * 16;
     g_AbmapPlyTagTextOffsetXRight = 11;
     g_AbmapPlyTagTextMarginLeft = 10;
     g_AbmapPlyTagTextOffsetYUpper = -18;
     g_AbmapPlyTagTextOffsetYLower = 0;
     h->halfLabelHeight = g_AbmapPlyTagLabelHeight >> 1;
-    h->labelPadding = w;
+    h->labelHeight = g_AbmapPlyTagLabelHeight;
 }
 
 AbmGridPoint *AbmapPositionPlyTag(int i)
@@ -869,21 +828,21 @@ int AbmapRectsOverlap(float *a, float *b)
 void AbmapSpreadPlyTags(void)
 {
     float box[7][4];
+    AbmGridPoint *ent;
     int i;
-    int j;
     int idx;
 
-    {
-        for (i = 0; i < 7; i++) {
-            lpamng->points[i].placement = 0;
-            AbmapPositionPlyTag(i);
-        }
+    for (i = 0; i < 7; i++) {
+        lpamng->points[i].placement = 0;
+        AbmapPositionPlyTag(i);
     }
 
     idx = lpamng->currentPlayer;
     for (i = 0; i < 7; i++) {
-        AbmGridPoint *ent = &lpamng->points[idx];
         float *bi = box[i];
+        int j;
+
+        ent = &lpamng->points[idx];
         AbmapPlyTagRect(ent, bi);
         while (1) {
             for (j = 0; j < i; j++) {
@@ -898,30 +857,31 @@ void AbmapSpreadPlyTags(void)
                 break;
             }
         }
-        idx++;
-        if (idx >= 7) {
+        if (++idx >= 7) {
             idx = 0;
         }
     }
 
     idx = lpamng->currentPlayer;
     for (i = 0; i < 7; i++) {
-        AbmGridPoint *ent = &lpamng->points[idx];
         float *bi = box[i];
-    retry2:
-        for (j = 0; j < 7; j++) {
-            if (i != j && AbmapRectsOverlap(bi, box[j]) != 0) {
-                ent->placement++;
-                AbmapPositionPlyTag(idx);
-                AbmapPlyTagRect(ent, bi);
-                if (ent->placement < 7) {
-                    goto retry2; /* DEBT(GOTO): preserve ee-gcc CFG */
+        int j;
+
+        ent = &lpamng->points[idx];
+        while (1) {
+            for (j = 0; j < 7; j++) {
+                if (i != j && AbmapRectsOverlap(bi, box[j]) != 0) {
+                    ent->placement++;
+                    AbmapPositionPlyTag(idx);
+                    AbmapPlyTagRect(ent, bi);
+                    break;
                 }
+            }
+            if (j >= 7 || ent->placement >= 7) {
                 break;
             }
         }
-        idx++;
-        if (idx >= 7) {
+        if (++idx >= 7) {
             idx = 0;
         }
     }
@@ -1189,55 +1149,40 @@ void AbmapSetupKindShapes(void)
     for (i = 0; i < 0x82; i++) {
         AbmNodeIcon *dst = &lpamng->icons[i];
         AbmNodeParam *p = abmap_get_node_param(i, &out);
-        ShapeAnimation *hdr;
-        OpShapePacket *tex;
-        int off;
-        OpShapePacket *tmp;
-        register int wshift __asm__("$6"); /* DEBT(REG): match the register used for icon width arithmetic */
-        u32 flags;
-        int wcmp;
-        register u32 w __asm__("$3"); /* DEBT(REG): match the register used for icon width arithmetic */
+        ShapeAnimation *anim;
+        OpShapePacket *shape;
 
-        hdr = g_AbmapIconShapePrimaryTable[p->icon];
-        off = hdr->frames[0].offset;
-        tmp = (OpShapePacket *)((u8 *)hdr + off);
-        dst->active = tmp;
-        tex = tmp;
-        hdr = g_AbmapIconShapeSecondaryTable[p->icon];
-        off = hdr->frames[0].offset;
-        tmp = (OpShapePacket *)((u8 *)hdr + off);
-        dst->inactive = tmp;
-        if (tex != 0) {
-            s16 *v = tex->vertices;
+        anim = g_AbmapIconShapePrimaryTable[p->icon];
+        shape = (OpShapePacket *)((u8 *)anim + anim->frames[0].offset);
+        dst->active = shape;
+        anim = g_AbmapIconShapeSecondaryTable[p->icon];
+        shape = (OpShapePacket *)((u8 *)anim + anim->frames[0].offset);
+        dst->inactive = shape;
+        if (dst->active != 0) {
+            s16 *v = dst->active->vertices;
             dst->width = (v[6] - v[0]) >> 4;
             dst->height = (v[7] - v[1]) >> 4;
         } else {
             dst->width = c16;
             dst->height = c16;
         }
-        wcmp = dst->width;
-        w = (u16)dst->width;
-        if (wcmp < 0x18) {
-            hdr = &g_AbmapNodeHighlightShapeSmall;
-        } else if (wcmp < 0x20) {
-            hdr = &g_AbmapNodeHighlightShapeMedium;
+        if (dst->width < 0x18) {
+            anim = &g_AbmapNodeHighlightShapeSmall;
+        } else if (dst->width < 0x20) {
+            anim = &g_AbmapNodeHighlightShapeMedium;
         } else {
-            hdr = &g_AbmapNodeHighlightShapeLarge;
+            anim = &g_AbmapNodeHighlightShapeLarge;
         }
-        wshift = w << 16;
-        off = hdr->frames[0].offset;
-        flags = p->flags;
-        tmp = (OpShapePacket *)((u8 *)hdr + off);
-        dst->highlight = tmp;
-        dst->scale = (float)(wshift >> 16) * 0.000078125f;
-        if (flags == 0 || (flags & 0x8000)) {
+        shape = (OpShapePacket *)((u8 *)anim + anim->frames[0].offset);
+        dst->highlight = shape;
+        dst->scale = dst->width * 0.000078125f;
+        if (p->flags == 0 || (p->flags & 0x8000)) {
             dst->offsets[0].x = 0x1000;
         } else {
             AbmOffset *q = dst->offsets;
             float rad;
             float ang = 0.0f;
-            w = wshift >> 17;
-            rad = (float)(int)w + 3.0f;
+            rad = (dst->width >> 1) + 3.0f;
             j = 7;
             do {
                 int idx = (int)ang;

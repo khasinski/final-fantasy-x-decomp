@@ -49,7 +49,7 @@ SaveEquipment *TkFindLegendWeapon(int id);
 
 int TkCdReadSync(int v);
 void TkCdReadNB(int group, int file, void *dest);
-void TOMenuAtelStart(void);
+int TOMenuAtelStart(void); /* no return value */
 int TkMenuRefreshSubCmdHelp(void); /* no return value */
 int TOMenuGetFirstReadEndFlag(void);
 int TkMenuGetSummonListMax(void);
@@ -92,7 +92,7 @@ void TOMkpFont3d80StringColour(char *a, int b, int c, int d);
 
 #include "ffx/menu_sound.h"
 
-#define SYS_TBL2 ((u16 *)0x1D56F00)
+#include "ffx/menu_work_addr.h"
 
 int TkMenuGetPlayerListMax(void);
 extern u8 g_TkMenuTargetIsSingle;

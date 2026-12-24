@@ -106,11 +106,13 @@ typedef struct ActorRotation {
 
 enum {
     ATEL_TRIGGER_ENABLED = 1 << 7,
-    ATEL_TRIGGER_DIRTY = 1 << 16
+    ATEL_TRIGGER_DIRTY = 1 << 16,
+    ATEL_CAMERA_ATTACHED = 1 << 20,
+    ATEL_CAMERA_OP_UNATTACHED = 1 << 21
 };
 
-/* Flag word of an Actor. The scripts set most bits through natives, which give them their names.
-   DEBT(NAME): b0 and b15 are only cleared, and AtelCallNative only sets b21. */
+/* AtelInitBasicWork clears bits 0 and 15. Neither is tested or set again.
+ * AtelCallNative records group 6 dispatches without a camera in bit 21. No reader tests it. */
 typedef struct ActorFlags {
     unsigned b0 : 1;
     unsigned enabled : 1;            /* Native_00a8_WorkerEnable */
@@ -129,7 +131,7 @@ typedef struct ActorFlags {
     unsigned crossingSide : 2;
     unsigned ucCtrlCharEnabled : 1;  /* AtelSetActorUcEnableCtrlChar */
     unsigned cameraAttached : 1;     /* Native_0002_AttachCamera */
-    unsigned b21 : 1;
+    unsigned cameraOpUnattached : 1;
     unsigned runInBattle : 1;        /* Native_0177_WorkerSetRunInBattle */
     unsigned activeCycles : 2;
     unsigned queuedCycles : 2;
@@ -869,7 +871,7 @@ typedef struct __attribute__((aligned(8))) ShapeParams {
 typedef struct ShapeDrawParams {
     u16 field00;
     u16 flags;
-    union { u32 word; u8 channel[4]; } color;
+    u32 color; /* red, green, blue, alpha; see SHAPE_RGBA */
     ShapeParams params;
     void *matrix;
     void *packet;
@@ -878,8 +880,10 @@ typedef struct ShapeDrawParams {
     void *secondMatrix;
 } ShapeDrawParams;
 
-/* Standalone callers reserve a trailing quadword. Particle players embed
-   just the 0x20-byte parameter block. */
+/* The four colour channels of a ShapeDrawParams, as bytes. */
+#define SHAPE_RGBA(draw) ((u8 *)&(draw).color)
+
+/* Standalone callers and particle players reserve a trailing quadword. */
 typedef struct ShapeDrawWork {
     ShapeDrawParams draw;
     u8 pad20[16];

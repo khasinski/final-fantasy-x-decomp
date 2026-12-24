@@ -1,5 +1,6 @@
 /* tu_251 0x226bf0-0x227c88: low; ~Tk (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_packet.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/menu_popup.h"
@@ -10,166 +11,96 @@
 
 void TkMn2DrawValueLR(int a, int b, int c, int d)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)TOAdpValueFontLClutRight(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpValueFontLClutRight(packet + 1, c, a, b, d);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawValueMR(int a, int b, int c, int d)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)TOAdpValueFontMClutRight(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpValueFontMClutRight(packet + 1, c, a, b, d);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawValueSR(int a, int b, int c, int d)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)TOAdpValueFont3d80(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpValueFont3d80(packet + 1, c, a, b, d);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawShapeByKind(int a, int b, int c)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = TOAdpShapeByKind(p + 1, a, b, c);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpShapeByKind(packet + 1, a, b, c);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawShapeXY(int a, int b, int c)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)TOAddPktShapeXY(p + 1, c, a, b);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAddPktShapeXY(packet + 1, c, a, b);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawCommonPlateL(FlagRec *a)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = TOAdpShapePair(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpShapePair(packet + 1, a->shapeLeft, a->shapeRight, a->rect[0], a->rect[1], a->rect[2], a->color0, a->color1);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawCommonPlateR(FlagRec *a)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = TOAdpShapeLeftRight(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpShapeLeftRight(packet + 1, a->shapeLeft, a->shapeRight, a->rect[0], a->rect[1], a->rect[2], a->color0, a->color1);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawRectPlate(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->x08, r->x0C); }
+void TkMn2DrawRectPlate(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->color0, r->color1); }
 
 void TkMn2DrawCommonWindow(FlagRec *a)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = TOAdpWindowFrame(p + 1, a->rect[0], a->rect[1], a->rect[2], a->rect[3], a->x08, a->x0C);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpWindowFrame(packet + 1, a->rect[0], a->rect[1], a->rect[2], a->rect[3], a->color0, a->color1);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawWeaponName(int a, int b, int c, int d)
 {
-    CmdRec *p = g_TkMn2DrawCursor;
-    u32 n;
+    GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)TOAdpMenuIconWeaponName(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-    p->b3 = 0x10;
-    p->b2 = 0;
-    p->w0 = n - 1;
-    p->w4 = 0;
-    p->w8 = 0;
-    p->wC = 0x50000000 | (n - 1);
+    g_TkMn2DrawCursor = packet + 1;
+    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName(packet + 1, c, a, b, d);
+    tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
 void TkMn2DrawHandCursor(int a, int b, int c)
 {
-    CmdRec *p;
-    u32 n;
+    GsAdPacket *packet;
 
     if (!(TkMenuGetFrameCount() & 2) || c == 0) {
-        p = g_TkMn2DrawCursor;
-        g_TkMn2DrawCursor = p + 1;
-        g_TkMn2DrawCursor = TOAdpShapeCursorId45Id9(p + 1, 0, a, b);
-        n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
-        p->b3 = 0x10;
-        p->b2 = 0;
-        p->w0 = n - 1;
-        p->w4 = 0;
-        p->w8 = 0;
-        p->wC = 0x50000000 | (n - 1);
+        packet = g_TkMn2DrawCursor;
+        g_TkMn2DrawCursor = packet + 1;
+        g_TkMn2DrawCursor = TOAdpShapeCursorId45Id9(packet + 1, 0, a, b);
+        tkFinishPacket(packet, g_TkMn2DrawCursor);
     }
 }
 
@@ -187,18 +118,18 @@ void TkMn2GetCommonPlate(void *o_, const void *a1, const void *a2, const void *a
     FlagRec *o = o_;
 
     TkMn2SeqGetRect(a1, o->rect);
-    o->x08 = TkMn2SeqGetColor(a2);
-    o->x0C = TkMn2SeqGetColor(a3);
-    o->x10 = t0;
-    o->x14 = t1;
+    o->color0 = TkMn2SeqGetColor(a2);
+    o->color1 = TkMn2SeqGetColor(a3);
+    o->shapeLeft = t0;
+    o->shapeRight = t1;
 }
 
 void TkMn2GetCommonPlateCustom(int a0, FlagRec *o, const void *a2, const void *a3, const void *t0, int t1, int t2) {
     TkMn2SeqGetRectCustom(a0, a2, o->rect);
-    o->x08 = TkMn2SeqGetColorCustom(a0, a3);
-    o->x0C = TkMn2SeqGetColorCustom(a0, t0);
-    o->x10 = t1;
-    o->x14 = t2;
+    o->color0 = TkMn2SeqGetColorCustom(a0, a3);
+    o->color1 = TkMn2SeqGetColorCustom(a0, t0);
+    o->shapeLeft = t1;
+    o->shapeRight = t2;
 }
 
 void TkMn2SeqGetRect(const void *name, void *rect_) {
@@ -295,8 +226,8 @@ void TkMn2DumpPlate(FlagRec *a)
     printf(g_TkMn2DumpPlateYFmt, a->rect[1]);
     printf(g_TkMn2DumpPlateWFmt, a->rect[2]);
     printf(g_TkMn2DumpPlateHFmt, a->rect[3]);
-    printf(g_TkMn2DumpPlateC0Fmt, a->x08);
-    printf(g_TkMn2DumpPlateC1Fmt, a->x0C);
+    printf(g_TkMn2DumpPlateC0Fmt, a->color0);
+    printf(g_TkMn2DumpPlateC1Fmt, a->color1);
 }
 
 u8 *TkMn2GetCommandName(int id) {
@@ -351,7 +282,7 @@ u8 *TkMn2ArmsMes(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()
 
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
 
-void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
+int TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
 {
     FlagRec plate = g_TkMn2SummonItemPlate;
     int px;
@@ -391,6 +322,7 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
             TkMn2DrawValueMR(x3, y3, val, lack);
         }
     }
+    NO_RESULT;
 }
 
 void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)

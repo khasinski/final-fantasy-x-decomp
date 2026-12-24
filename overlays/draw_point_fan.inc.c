@@ -105,7 +105,6 @@ void DRAW_FAN(EgoIter *it)
             u8 *base, *fan;
             int flags;
             int z;
-            int *dp;
             sceVu0ApplyMatrix(local[3], g_ego_camera_mtx, point);
             sceVu0CopyVector(&p.position, local[3]);
             local[0][0] = local[1][1] = local[2][2] = 1.0f;
@@ -119,15 +118,9 @@ void DRAW_FAN(EgoIter *it)
              * while preserving the point cursor, index and next group across the packet call. */
             __asm__("" : : "r"(depth), "r"(group + 1), "r"(local[3]), "r"(point), "r"(i));
             OVL_GET_STATUS(flags);
-            /* DEBT(FAKE): the address of depth is taken before the branch and copied inside it; the original
-             * block computed it unconditionally, which is what lets it be hoisted out of the loop. */
-            dp = depth;
             flags &= 0x80;
             if (flags == 0) {
-                int *dp2 = dp;
-                OVL_PUT_FAN(&p, fan, dp2);
-                /* DEBT(FAKE): flags is also an input so that it stays live across the block; otherwise the
-                 * second mask below is copied into the delay slot of the branch around it. */
+                OVL_PUT_FAN(&p, fan, depth);
                 OVL_CLEAR(flags);
             }
             OVL_AND(flags, 0x80);

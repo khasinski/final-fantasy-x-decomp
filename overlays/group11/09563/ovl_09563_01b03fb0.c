@@ -1,23 +1,24 @@
-#include "common.h"
+#include "scene.h"
 
-extern void scene_camera_set_eye_table_until(int, int, int);
-extern void scene_camera_set_ref_table_until(int, int, int);
+extern void scene_camera_set_eye_table_until(CameraPoint *, int, int);
+extern void scene_camera_set_ref_table_until(CameraPoint *, int, int);
 extern void scene_camera_set_depth_lerp_until(float, float, int);
-extern void scene_camera_set_eye_table_eased_until(int, int, int, int);
-extern void scene_camera_set_ref_table_eased_until(int, int, int, int);
-extern void scene_camera_set_depth_table_eased_until(void *, int, int, int);
+extern void scene_camera_set_eye_table_eased_until(CameraPoint *, float *, int, int);
+extern void scene_camera_set_ref_table_eased_until(CameraPoint *, float *, int, int);
+extern void scene_camera_set_depth_table_eased_until(float *, float *, int, int);
 extern void scene_camera_set_roll_lerp_until(float, float, int);
 
-void scene_camera_apply_keyframe(u8 *s0)
+int scene_camera_apply_keyframe(CameraKeyframe *key)
 {
-    if (*(int *)(s0 + 0x10) == 0) {
-        scene_camera_set_eye_table_until(*(int *)(s0 + 0x0), *(int *)(s0 + 0x4), *(int *)(s0 + 0x28));
-        scene_camera_set_ref_table_until(*(int *)(s0 + 0x8), *(int *)(s0 + 0xC), *(int *)(s0 + 0x28));
-        scene_camera_set_depth_lerp_until(*(float *)(s0 + 0x14), *(float *)(s0 + 0x18), *(int *)(s0 + 0x28));
+    if (key->ease == 0) {
+        scene_camera_set_eye_table_until(key->eyePoints, key->eyeCount, key->endFrame);
+        scene_camera_set_ref_table_until(key->refPoints, key->refCount, key->endFrame);
+        scene_camera_set_depth_lerp_until(key->depth[0], key->depth[1], key->endFrame);
     } else {
-        scene_camera_set_eye_table_eased_until(*(int *)(s0 + 0x0), *(int *)(s0 + 0x10), *(int *)(s0 + 0x4), *(int *)(s0 + 0x28));
-        scene_camera_set_ref_table_eased_until(*(int *)(s0 + 0x8), *(int *)(s0 + 0x10), *(int *)(s0 + 0xC), *(int *)(s0 + 0x28));
-        scene_camera_set_depth_table_eased_until(s0 + 0x14, *(int *)(s0 + 0x10), 2, *(int *)(s0 + 0x28));
+        scene_camera_set_eye_table_eased_until(key->eyePoints, key->ease, key->eyeCount, key->endFrame);
+        scene_camera_set_ref_table_eased_until(key->refPoints, key->ease, key->refCount, key->endFrame);
+        scene_camera_set_depth_table_eased_until(key->depth, key->ease, 2, key->endFrame);
     }
-    scene_camera_set_roll_lerp_until(*(float *)(s0 + 0x1C), *(float *)(s0 + 0x20), *(int *)(s0 + 0x28));
+    scene_camera_set_roll_lerp_until(key->roll[0], key->roll[1], key->endFrame);
+    NO_RESULT;
 }

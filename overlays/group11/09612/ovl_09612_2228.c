@@ -18,7 +18,7 @@ void dark_ifrit_summon_platform_rise_step(void)
     float f4;
     float f1;
 
-    f3 = s->vec1510[1];
+    f3 = s->origin[1];
     f2 = 65.0f;
     f6 = 47.0f;
     f5 = f3;
@@ -39,7 +39,9 @@ void dark_ifrit_summon_platform_rise_step(void)
     /* DEBT(ORDER): Finish the displacements before storing the results. */
     __asm__("" : "+f"(f4), "+f"(f3) : "f"(f5));
     s->parts.objects[5].trans.v.y = f5;
+    /* DEBT(ORDER): volatile keeps this store behind the one before it. */
     *(volatile float *)&s->parts.objects[3].trans.v.y = f3;
     s->phase = f1;
-    *(volatile float *)&s->vec1500[1] = f4;
+    /* DEBT(ORDER): volatile keeps this store last. */
+    *(volatile float *)&s->position[1] = f4;
 }

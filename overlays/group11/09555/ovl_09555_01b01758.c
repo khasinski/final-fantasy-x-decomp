@@ -2,76 +2,16 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "effect_camera.h"
-#include "p8_types.h"
 
 #include "ovl_resident.h"
-#include "vu0.h"
-
-static inline void copy_q(void *dst, const void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-static inline void copy_q2(void *dst, const void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-typedef struct Ovl09555D1258 {
-    u8 pad00[0x4];
-    s32 w4;
-    u8 pad08[0xD];
-    u8 b15;
-    u8 b16;
-    u8 pad17[0x2D];
-    /* DEBT(TYPE): alias-set-0 union keeps w44[idx] store ordered before w4 = 3. */
-    union { void *p; s32 i; } w44[16];
-} Ovl09555D1258;
-
-typedef struct Ovl09555Work {
-    u8 pad00[0x17C0];
-    u8 f17C0[0x30];
-    u_long128 q17F0;
-    u8 f1800[0x30];
-    u_long128 q1830;
-    u8 f1840[0x30];
-    u_long128 q1870;
-    u8 f1880[0x30];
-    u_long128 q18B0;
-    u8 f18C0[0x30];
-    u_long128 q18F0;
-    u8 f1900[0x30];
-    u_long128 q1930;
-    u8 f1940[0x30];
-    u_long128 q1970;
-    u_long128 q1980;
-    u_long128 q1990;
-    u_long128 q19A0;
-    u_long128 q19B0;
-    u_long128 q19C0;
-    u_long128 q19D0;
-    u_long128 q19E0;
-    u_long128 q19F0;
-    u_long128 q1A00;
-    u_long128 q1A10;
-    u_long128 q1A20;
-    u_long128 q1A30;
-    u_long128 q1A40;
-    u_long128 q1A50;
-    u_long128 q1A60;
-    u8 pad1A70[0x880];
-    float f22F0;
-    u8 pad22F4[0x18];
-    s32 w230C;
-} Ovl09555Work;
+#include "vector_ops.h"
+#include "scene.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern Ovl09555D1258 g_targets;
 extern void *g_shape_packet_ptr;
 extern s32 g_effect_id;
-extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
@@ -84,7 +24,6 @@ extern P8Motion g_center_sister_motion_seq;
 extern s32 g_center_sister_motion_seq_done;
 extern P8Motion g_right_sister_motion_seq;
 extern s32 g_right_sister_motion_seq_done;
-extern Ovl09555Work *g_scene_work;
 extern void *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_se_oef2_data[];
@@ -115,7 +54,7 @@ void effect_script_start(EffectScript *, EffectScriptWord *);
 s32 effect_script_run(EffectScript *);
 void animated_particle_pool_init(void *, s32);
 
-void magus_summon_script_task(P8Task *a0);
+void magus_summon_script_task(P8Task *task);
 void magus_summon_particles_task(P8Task *);
 void magus_summon_work_init(void);
 void magus_summon_camera_init(void);
@@ -123,7 +62,7 @@ void magus_summon_camera_init(void);
 s32 magus_summon_scene_init(void)
 {
     u8 *base;
-    Ovl09555D1258 *d1258;
+    MagusTargets *targets;
     P8PppMgr *mgr;
     s32 idx;
     P8Task *t;
@@ -133,15 +72,15 @@ s32 magus_summon_scene_init(void)
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
-    g_scene_work = (Ovl09555Work *)(base + 0x1A0000);
+    g_scene_work = (MagusSummonWork *)(base + 0x1A0000);
 
-    d1258 = &g_targets;
+    targets = &g_targets;
     idx = effect_target_get_chr_id(-1);
-    d1258->b15 = ++idx;
-    d1258->w44[idx].p = MsGetChrHandle(idx);
-    d1258->b16 = ++idx;
-    d1258->w44[idx].p = MsGetChrHandle(idx);
-    d1258->w4 = 3;
+    targets->ids[1] = ++idx;
+    targets->handles[idx] = (sptr)MsGetChrHandle(idx);
+    targets->ids[2] = ++idx;
+    targets->handles[idx] = (sptr)MsGetChrHandle(idx);
+    targets->count = 3;
 
     mgr = &g_particle_mgr;
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
@@ -161,9 +100,9 @@ s32 magus_summon_scene_init(void)
     return 0;
 }
 
-void magus_summon_script_task(P8Task *a0)
+void magus_summon_script_task(P8Task *task)
 {
-    Ovl09555Work *w = g_scene_work;
+    MagusSummonWork *w = g_scene_work;
     s32 ret;
 
     shape_draw_work_reset();
@@ -171,69 +110,69 @@ void magus_summon_script_task(P8Task *a0)
     ret = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
     if (ret == 0) {
-        copy_q(&w->q17F0, &w->q1990);
-        copy_q(&w->q1830, &w->q19B0);
-        copy_q(&w->q1870, &w->q19D0);
-        copy_q(&w->q18B0, &w->q19F0);
-        copy_q(&w->q18F0, &w->q1A10);
-        copy_q(&w->q1930, &w->q1A30);
-        copy_q2(&w->q1970, &w->q1A50);
+        copy_vec(&w->chrMatrices[0].r[3], &w->poses[0].position);
+        copy_vec(&w->chrMatrices[1].r[3], &w->poses[1].position);
+        copy_vec(&w->chrMatrices[2].r[3], &w->poses[2].position);
+        copy_vec(&w->chrMatrices[3].r[3], &w->poses[3].position);
+        copy_vec(&w->chrMatrices[4].r[3], &w->poses[4].position);
+        copy_vec(&w->chrMatrices[5].r[3], &w->poses[5].position);
+        copy_vec(&w->chrMatrices[6].r[3], &w->poses[6].position);
         effect_motion_seq_update(&g_summoner_motion_seq);
         effect_motion_seq_update(&g_left_sister_motion_seq);
         effect_motion_seq_update(&g_center_sister_motion_seq);
         effect_motion_seq_update(&g_right_sister_motion_seq);
         effect_camera_update_all();
     } else {
-        w->w230C = 1;
+        w->finished = 1;
         magus_summon_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
 void magus_summon_particles_task(P8Task *task)
 {
-    Ovl09555Work *w = g_scene_work;
+    MagusSummonWork *w = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->w230C == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->finished == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }
 
 void magus_summon_work_init(void)
 {
-    Ovl09555Work *w = g_scene_work;
+    MagusSummonWork *w = g_scene_work;
     float pos[4];
-    float rot[4];
+    float rotation[4];
 
     effect_target_get_pos(0, pos, 0);
-    copy_q(&w->q1A60, pos);
-    rot[0] = 0.0f;
-    rot[1] = effect_target_get_yaw(0);
-    rot[2] = 0.0f;
-    rot[3] = 0.0f;
-    copy_q2(&w->q1980, rot);
-    copy_q(&w->q1990, pos);
-    effect_target_set_org_mtx(0, w->f17C0);
-    effect_target_make_scale_rot_mtx(0, w->f17C0, rot);
-    copy_q(&w->q17F0, &w->q1990);
+    copy_vec(&w->origin, pos);
+    rotation[0] = 0.0f;
+    rotation[1] = effect_target_get_yaw(0);
+    rotation[2] = 0.0f;
+    rotation[3] = 0.0f;
+    copy_vec(&w->poses[0].rotation, rotation);
+    copy_vec(&w->poses[0].position, pos);
+    effect_target_set_org_mtx(0, &w->chrMatrices[0]);
+    effect_target_make_scale_rot_mtx(0, &w->chrMatrices[0], rotation);
+    copy_vec(&w->chrMatrices[0].r[3], &w->poses[0].position);
 
-    copy_q(&w->q19A0, rot);
-    copy_q(&w->q19B0, pos);
-    effect_target_set_org_mtx(-1, w->f1800);
-    effect_target_make_scale_rot_mtx(-1, w->f1800, rot);
-    copy_q(&w->q1830, &w->q19B0);
+    copy_vec(&w->poses[1].rotation, rotation);
+    copy_vec(&w->poses[1].position, pos);
+    effect_target_set_org_mtx(-1, &w->chrMatrices[1]);
+    effect_target_make_scale_rot_mtx(-1, &w->chrMatrices[1], rotation);
+    copy_vec(&w->chrMatrices[1].r[3], &w->poses[1].position);
 
-    copy_q(&w->q19C0, rot);
-    copy_q(&w->q19D0, pos);
-    effect_target_set_org_mtx(1, w->f1840);
-    effect_target_make_scale_rot_mtx(1, w->f1840, rot);
-    copy_q(&w->q1870, &w->q19D0);
+    copy_vec(&w->poses[2].rotation, rotation);
+    copy_vec(&w->poses[2].position, pos);
+    effect_target_set_org_mtx(1, &w->chrMatrices[2]);
+    effect_target_make_scale_rot_mtx(1, &w->chrMatrices[2], rotation);
+    copy_vec(&w->chrMatrices[2].r[3], &w->poses[2].position);
 
-    copy_q(&w->q19E0, rot);
-    copy_q(&w->q19F0, pos);
-    effect_target_set_org_mtx(2, w->f1880);
-    effect_target_make_scale_rot_mtx(2, w->f1880, rot);
-    copy_q(&w->q18B0, &w->q19F0);
+    copy_vec(&w->poses[3].rotation, rotation);
+    copy_vec(&w->poses[3].position, pos);
+    effect_target_set_org_mtx(2, &w->chrMatrices[3]);
+    effect_target_make_scale_rot_mtx(2, &w->chrMatrices[3], rotation);
+    copy_vec(&w->chrMatrices[3].r[3], &w->poses[3].position);
 
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible_appear(1, 1);
@@ -242,8 +181,8 @@ void magus_summon_work_init(void)
     effect_target_set_visible(1, 0);
     effect_target_set_visible(2, 0);
 
-    w->w230C = 0;
-    w->f22F0 = rot[1];
+    w->finished = 0;
+    w->yaw = rotation[1];
     g_summoner_motion_seq_done = 1;
     g_left_sister_motion_seq_done = 1;
     g_center_sister_motion_seq_done = 1;
@@ -252,13 +191,13 @@ void magus_summon_work_init(void)
 
 void magus_summon_camera_init(void)
 {
-    Ovl09555Work *w = g_scene_work;
+    MagusSummonWork *w = g_scene_work;
     EffectCamera *obj;
 
     effect_camera_init(0);
     obj = effect_camera_get_slot(0);
     obj->useTransform = 1;
     sceVu0UnitMatrix(obj);
-    sceVu0RotMatrixY(obj, obj, w->f22F0);
-    copy_q(&obj->transform.q[3], &w->q1990);
+    sceVu0RotMatrixY(obj, obj, w->yaw);
+    copy_vec(&obj->transform.q[3], &w->poses[0].position);
 }

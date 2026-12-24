@@ -295,7 +295,7 @@ int TOMenuGetControlPadAnalogHist(int a, int b, int c, int d);
 void TODrawMenuBack(void);
 void TODrawMenuMode6Nop(void);
 void TODrawMenuMode2Nop(void);
-void TOMenuAtelStart(void);
+int TOMenuAtelStart(void); /* no return value */
 void TOMenuAtelReq(int a, int b, int c);
 void TOMenuToggleOpenParamHigh(s32 v);
 void func_002207E8(void);
@@ -430,7 +430,7 @@ int Menu_Scale32(int a0, int a1);
 void TkMn2RefreshList(int a0);
 void TkMn2BuildItemList_thunk(int a0, sptr a1);
 int TkMenuSetPlayerSwitchEnabled(int unused); /* no return value */
-void TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d);
+int TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d); /* no return value */
 u8 TkMn2GetOverDriveId(int idx);
 void TkMn2SetOverDriveId(int idx, int v);
 s32 TkMn2GetOverDriveType(int idx);
@@ -451,7 +451,7 @@ int TkMn2DrawSheetCellPlateShade(int a, int b, int c); /* no return value */
 void TkMn2DrawMesL(int a, int b, u8 *c, int d);
 void TkMn2DrawMesExtL(int a, int b, u8 *c, int d);
 int TkMn2GetMainFrameRatio(void);
-void TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2);
+int TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2); /* no return value */
 void TkMn2DrawMesMR(int x, int y, u8 *text, int d);
 void TkMenuDrawMenuCommand(int a, int b, int c, int d);
 void TkMn2DrawMenuItem(int a, int b, int c, int d);
@@ -480,7 +480,7 @@ u8 *TkMn2GetItemHelp(int id);
 u8 *TkMn2GetAbilityHelp(int id);
 u8 *TkMn2GetAbilityMes(int id);
 u8 *TkMn2ArmsMes(int a0);
-void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused);
+int TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused); /* no return value */
 void TkMsSetSaveParam(int idx);
 void TkMsSetSaveParamAll(void);
 BattleUpgrade *TkMn2GetSummonGrow(void);
@@ -510,7 +510,7 @@ void MenuEquip_WeaponWindowInit(Task *o);
 int MenuEquip_WeaponSelectionCheck(Task *window, int index, int action);
 void TkMenuEquipInitScene(void);
 void MenuEquip_RemoveNop(void);
-int MenuSummon_StatusWindowCanClose(void);
+int MenuSummon_StatusWindowCanClose(struct Task *unused);
 void MenuSummon_DrawGrowCursor(Task *o, int a1, int a2);
 int MenuSummon_GrowWindowCanClose(Task *window);
 BattleUpgrade *MenuSummon_GrowEntry(int a0);

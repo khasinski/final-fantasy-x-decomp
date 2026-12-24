@@ -6,7 +6,7 @@
    MP 12/84/33) and their battle use (MsSetRamChr, MsSetRamChrParam). */
 typedef struct PartySlot {
     u16 nameOffset;
-    u16 nameMetadata; /* DEBT(NAME): no code reads it */
+    u16 nameMetadata; /* Copied with the Excel row. Only nameOffset is used to fetch the name. */
     s32 baseHp;
     s32 baseMp;
     u8 baseStats[8]; /* same order as stats[] */
@@ -32,7 +32,7 @@ typedef struct PartySlot {
     s32 battles;
     s32 kills;
     s32 knockouts;
-    u8 pad5C[4];
+    s32 overdriveFills; /* times the overdrive gauge became full */
     u16 modeUsesRemaining[20];
     s32 learnedModeMask;
     u8 pad8C[0x94 - 0x8C];
@@ -130,8 +130,7 @@ typedef struct SaveParty {
     s32 gil;
     s32 seedOffset;
     u8 pad08[8];
-    u8 active[3];
-    u8 reserve[17];
+    u8 members[20]; /* three active, then the reserve */
     u16 sharedCommandBits[16]; /* IDs starting at 0x3060 */
     u16 startingItems[8];
     u8 startingCounts[8];
@@ -189,8 +188,7 @@ typedef struct MonsterCaptureEntry {
 typedef struct SaveBattleHistory {
     u16 itemsGained[16]; /* g_SaveItemCheck */
     u16 itemsSpent[16]; /* g_SaveItemUse */
-    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (AddMonsterCapture); a late save fills 139 entries.
-                                DEBT(TYPE): ATEL can pass unchecked 12-bit indices. */
+    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (AddMonsterCapture) */
     u16 monstersMet[32]; /* g_SaveMonsterMeet */
     u16 monstersDefeated[32]; /* g_SaveMonsterDefeat */
     u16 keyItems[8];
@@ -269,6 +267,13 @@ typedef struct SaveData {
     SaveCharacterName names[18];
     u32 checksum;
 } SaveData;
+
+/* ATEL supplies a 12-bit index. Indices above 511 access later bytes of
+ * the same save image, beyond the capture counters in SaveBattleHistory. */
+static inline u8 *saveCaptureCounts(SaveData *save)
+{
+    return (u8 *)save + offsetof(SaveData, history.monsterCaptures);
+}
 
 typedef struct SaveSummary {
     u32 sequence;
@@ -561,7 +566,6 @@ typedef struct MsCameraState {
 } MsCameraState;
 
 
-typedef struct Sub1C { u8 pad0[0x1C]; u32 f1C; } Sub1C;
 
 
 typedef struct MsScreen {

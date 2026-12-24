@@ -140,7 +140,8 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
 
 /* ---- colours ---- */
 
-/* OPP_PACK_COLOR(rgba, sub): rgba = the four floats of sub->params[1], limited to 0..255, as bytes */
+/* OPP_PACK_COLOR(rgba, sub): rgba = the four floats of sub->params[1], limited to 0..255, as bytes.
+ * DEBT(REG): rgba is "+r" although the block only writes it: opp_flash keeps it in $6 as if it were live from the start. */
 #if VU0_ASM
 #define OPP_PACK_COLOR(rgba, sub) \
     __asm__ volatile("lqc2        $vf31, 0x40(%1)\n\t" \
@@ -153,7 +154,7 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
                      "qmfc2.ni    %0, $vf31\n\t" \
                      "ppach       %0, $0, %0\n\t" \
                      "ppacb       %0, $0, %0" \
-                     : "=r"(rgba) \
+                     : "+r"(rgba) \
                      : "r"(sub) \
                      : "$2", "memory")
 #else
@@ -361,6 +362,80 @@ static inline void vu0m_point_light_color(u32 rgba, float level, void *dst)
     vu0m_point_light_color((light)->data.draw.color.word, (light)->params[0].w, dst)
 #endif
 
+/* Point light, one block like OPP_PARALLEL_LIGHT: pos.xyz = light->pos, pos.w = light->params[1].w / 16.
+ *   OPP_POINT_LIGHT(light, pos, color)       color = light colour / 64
+ *   OPP_POINT_LIGHT_MDC(light, pos, color)   color.xyz = light colour * light->params[0].w / 32768, color.w = alpha / 256 */
+#if VU0_ASM
+#define OPP_POINT_LIGHT(light, pos, color) \
+    __asm__ volatile("lqc2     $vf30, 0x90(%0)\n\t" \
+                     "sqc2     $vf30, 0x0(%1)\n\t" \
+                     "lw       $2, 0x4c(%0)\n\t" \
+                     "qmtc2.ni $2, $vf28\n\t" \
+                     "lui      $2, 0x3d80\n\t" \
+                     "qmtc2.ni $2, $vf26\n\t" \
+                     "vmulx.x  $vf28, $vf28, $vf26x\n\t" \
+                     "qmfc2.ni $2, $vf28\n\t" \
+                     "sw       $2, 0xc(%1)\n\t" \
+                     "lw       $2, 0xc8(%0)\n\t" \
+                     "pextlb   $2, $0, $2\n\t" \
+                     "pextlh   $2, $0, $2\n\t" \
+                     "qmtc2.ni $2, $vf31\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "lui      $2, 0x3c80\n\t" \
+                     "qmtc2.ni $2, $vf30\n\t" \
+                     "vmulx.xyzw $vf31, $vf31, $vf30x\n\t" \
+                     "sqc2     $vf31, 0x0(%2)" \
+                     : \
+                     : "r"(light), "r"(pos), "r"(color) \
+                     : "$2", "memory")
+#define OPP_POINT_LIGHT_MDC(light, pos, color) \
+    __asm__ volatile("lqc2     $vf30, 0x90(%0)\n\t" \
+                     "sqc2     $vf30, 0x0(%1)\n\t" \
+                     "lw       $2, 0x4c(%0)\n\t" \
+                     "qmtc2.ni $2, $vf28\n\t" \
+                     "lui      $2, 0x3d80\n\t" \
+                     "qmtc2.ni $2, $vf26\n\t" \
+                     "vmulx.x  $vf28, $vf28, $vf26x\n\t" \
+                     "qmfc2.ni $2, $vf28\n\t" \
+                     "sw       $2, 0xc(%1)\n\t" \
+                     "lw       $2, 0xc8(%0)\n\t" \
+                     "pextlb   $2, $0, $2\n\t" \
+                     "pextlh   $2, $0, $2\n\t" \
+                     "qmtc2.ni $2, $vf31\n\t" \
+                     "lw       $3, 0x3c(%0)\n\t" \
+                     "qmtc2.ni $3, $vf29\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "lui      $2, 0x3b80\n\t" \
+                     "qmtc2.ni $2, $vf30\n\t" \
+                     "lui      $3, 0x3800\n\t" \
+                     "qmtc2.ni $3, $vf28\n\t" \
+                     "vmulx.w  $vf31, $vf31, $vf30x\n\t" \
+                     "vmulx.xyz $vf31, $vf31, $vf29x\n\t" \
+                     "vmulx.xyz $vf31, $vf31, $vf28x\n\t" \
+                     "sqc2     $vf31, 0x0(%2)" \
+                     : \
+                     : "r"(light), "r"(pos), "r"(color) \
+                     : "$2", "$3", "memory")
+#else
+static inline void vu0m_point_light(const void *light, float falloff, u32 rgba, void *pos, void *color)
+{
+    Vu0Vec p = vu0m_load(light);
+
+    p.f[3] = falloff * (1.0f / 16.0f);
+    vu0m_store(pos, p);
+    vu0m_store(color, vu0m_scalev(vu0m_itofv(vu0m_unpack_u8x4(rgba), 0, 4), 1.0f / 64.0f, 4));
+}
+#define OPP_POINT_LIGHT(light, position, color_) \
+    vu0m_point_light((light)->pos, (light)->params[1].w, (light)->data.draw.color.word, position, color_)
+static inline void vu0m_point_light_mdc(const void *light, float level, float falloff, u32 rgba, void *pos, void *color)
+{
+    vu0m_point_light(light, falloff, rgba, pos, color);
+    vu0m_point_light_color(rgba, level, color);
+}
+#define OPP_POINT_LIGHT_MDC(light, position, color_) \
+    vu0m_point_light_mdc((light)->pos, (light)->params[0].w, (light)->params[1].w, (light)->data.draw.color.word, position, color_)
+#endif
+
 /* ---- trails: rings of OpFifoPoint, (x, y, z, distance from the newest point) ---- */
 
 /* Point at distance t between two neighbours: th->mC0[3].xyz = a + (b - a) * (t - a.distance) / |b - a|, just a if both are at the
@@ -501,40 +576,42 @@ static inline void vu0m_trail_follow(void *p, const void *move, float len, float
 /* Colour of a trail drawn in `count` segments (w is an OppTrailDrawState: color at 0x10, step at 0x20, four floats each).
  *   OPP_TRAIL_COLOR_RAMP(w, from, to, count, first)   step = (to - from) / count, color = from + step * first; from and to
  *                                                     are packed colours in variables that the block overwrites
- *   OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, extra, c)  draw->color = the bytes of (int)color, then color += step; c is a
+ *   OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c)  draw->color = the bytes of (int)color, then color += step; c is a
  *                                                     scratch variable, regDraw the register that holds draw */
 #if VU0_ASM
 #define OPP_TRAIL_COLOR_RAMP(w, from, to, count, first) \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(from) : "r"(from)); \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(from) : "r"(from)); \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(to) : "r"(to)); \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(to) : "r"(to)); \
-    __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(count)); \
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(to)); \
-    __asm__ volatile("qmtc2.ni %0, $vf31" : : "r"(from)); \
-    __asm__ volatile("vitof0.xyzw $vf29, $vf29"); \
-    __asm__ volatile("vitof0.xyzw $vf30, $vf30"); \
-    __asm__ volatile("vitof0.xyzw $vf31, $vf31"); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf29x"); \
-    __asm__ volatile("vsub.xyzw $vf28, $vf30, $vf31"); \
-    __asm__ volatile("qmtc2.ni %0, $vf27" : : "r"(first)); \
-    __asm__ volatile("vitof0.xyzw $vf27, $vf27"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyzw $vf28, $vf28, Q"); \
-    __asm__ volatile("sqc2 $vf28, 0x20(%0)" : : "r"(w) : "memory"); \
-    __asm__ volatile("vmulx.xyzw $vf28, $vf28, $vf27x"); \
-    __asm__ volatile("vadd.xyzw $vf31, $vf31, $vf28"); \
-    __asm__ volatile("sqc2 $vf31, 0x10(%0)" : : "r"(w) : "memory")
-#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, extra, c) \
-    __asm__ volatile("lqc2 $vf31, 0x10(%0)" : : "r"(w), "r"(regDraw), "r"(extra) : "memory"); \
-    __asm__ volatile("lqc2 $vf30, 0x20(%0)" : : "r"(w) : "memory"); \
-    __asm__ volatile("vftoi0.xyzw $vf29, $vf31"); \
-    __asm__ volatile("vadd.xyzw $vf28, $vf31, $vf30"); \
-    __asm__ volatile("qmfc2.ni %0, $vf29" : "=r"(c)); \
-    __asm__ volatile("ppach %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("sw %0, 4(%1)" : : "r"(c), "r"(regDraw) : "memory"); \
-    __asm__ volatile("sqc2 $vf28, 0x10(%0)" : : "r"(w) : "memory")
+    __asm__ volatile("pextlb %0, $0, %0\n\t" \
+                     "pextlh %0, $0, %0\n\t" \
+                     "pextlb %1, $0, %1\n\t" \
+                     "pextlh %1, $0, %1\n\t" \
+                     "qmtc2.ni %2, $vf29\n\t" \
+                     "qmtc2.ni %1, $vf30\n\t" \
+                     "qmtc2.ni %0, $vf31\n\t" \
+                     "vitof0.xyzw $vf29, $vf29\n\t" \
+                     "vitof0.xyzw $vf30, $vf30\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "vdiv Q, $vf0w, $vf29x\n\t" \
+                     "vsub.xyzw $vf28, $vf30, $vf31\n\t" \
+                     "qmtc2.ni %3, $vf27\n\t" \
+                     "vitof0.xyzw $vf27, $vf27\n\t" \
+                     "vwaitq\n\t" \
+                     "vmulq.xyzw $vf28, $vf28, Q\n\t" \
+                     "sqc2 $vf28, 0x20(%4)\n\t" \
+                     "vmulx.xyzw $vf28, $vf28, $vf27x\n\t" \
+                     "vadd.xyzw $vf31, $vf31, $vf28\n\t" \
+                     "sqc2 $vf31, 0x10(%4)" \
+                     : "+r"(from), "+r"(to) : "r"(count), "r"(first), "r"(w) : "memory")
+#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
+    __asm__ volatile("lqc2 $vf31, 0x10(%1)\n\t" \
+                     "lqc2 $vf30, 0x20(%1)\n\t" \
+                     "vftoi0.xyzw $vf29, $vf31\n\t" \
+                     "vadd.xyzw $vf28, $vf31, $vf30\n\t" \
+                     "qmfc2.ni %0, $vf29\n\t" \
+                     "ppach %0, $0, %0\n\t" \
+                     "ppacb %0, $0, %0\n\t" \
+                     "sw %0, 4(%2)\n\t" \
+                     "sqc2 $vf28, 0x10(%1)" \
+                     : "=&r"(c) : "r"(w), "r"(regDraw) : "memory")
 #else
 static inline void vu0m_trail_color_ramp(void *color, void *step, u32 from, u32 to, s32 count, s32 first)
 {
@@ -553,9 +630,9 @@ static inline u32 vu0m_trail_color_next(void *color, const void *step)
 }
 #define OPP_TRAIL_COLOR_RAMP(w, from, to, count, first) \
     vu0m_trail_color_ramp((w)->color.channels, (w)->colorStep, from, (u32)(to), (s32)(count), (s32)(first))
-#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, extra, c) \
+#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
     ((c) = vu0m_trail_color_next((w)->color.channels, (w)->colorStep), \
-     ((ShapeDrawParams *)(void *)(draw))->color.word = (c))
+     ((ShapeDrawParams *)(void *)(draw))->color = (c))
 #endif
 
 /* ---- script animations: $vf16 = position, $vf17 = velocity, $vf18 = acceleration of the entry e ---- */
@@ -609,7 +686,7 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
      (e)->acceleration.parts.angle.parts.value += (e)->acceleration.parts.angle.parts.step, \
      (e)->position.parts.color.word = \
          vu0m_add_u8x4((e)->position.parts.color.word, (e)->velocity.parts.colorStep.word), \
-     (th)->result.shape.color.word = (e)->position.parts.color.word)
+     (th)->result.shape.color = (e)->position.parts.color.word)
 #endif
 
 /* Steps from script units to the position of the sprite, on $vf16. k holds the bits of a factor (1/16).

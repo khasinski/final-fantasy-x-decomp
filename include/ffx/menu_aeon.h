@@ -8,9 +8,7 @@
 
 int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment);
 
-#ifndef SYS_TBL
-#define SYS_TBL ((MenuListRow *)0x1D57300)
-#endif
+#include "ffx/menu_work_addr.h"
 
 extern SgDBuffDc *g_TOMenuDBuffDc; /* draw environment from Sg_GetDBuffDC (TOInitMenuGraph) */
 extern s32 g_TOMenuDrawBuffIdx;
@@ -18,7 +16,7 @@ extern int g_TkMenuWeaponKindCount;
 extern ExcelTable *g_MenuWShopWeaponTable;
 
 extern Task *g_TkMenuNameEntryWindow;
-extern u8 *g_TkMenuPacketBase;
+extern GsAdPacket *g_TkMenuPacketBase;
 extern char g_TkMenuTargetSeqPosLinmLine[];
 extern char g_TkMenuTargetSeqPosRinmLine[];
 extern s16 g_TkMenuTargetIconPosA[];
@@ -41,7 +39,6 @@ extern int g_TkMenuNameEntryChrId;
 typedef struct Flag4 { u8 on; u8 b1; u8 b2; u8 pad3; } Flag4; /* g_TkMenuNameEntryChars: text cells, on = first byte of the character */
 extern Flag4 g_TkMenuNameEntryChars[];
 extern Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **help, s32 count, s32 width, s32 mode);
-/* DEBT(TYPE): the shop sign-extends the result of this call. The definition returns int. */
 int NkzGetItemSellPrice(int a, int b);
 
 extern Task g_TkMenuMainWindows[32];
@@ -106,7 +103,7 @@ extern char g_TkMenuEquipSeqPosSobiplt[];
 extern char g_TkMenuEquipSeqRectSomojiplt2[];
 extern char g_TkMenuEquipSeqPosSoabplt[];
 extern char g_TkMenuEquipSeqRectSoscrol[];
-extern CmdRec *g_TkMn2DrawCursor;
+extern GsAdPacket *g_TkMn2DrawCursor;
 extern s16 g_TkMenuEquipFrameRectA[];
 extern s16 g_TkMenuEquipListPos[];
 extern s16 g_TkMenuEquipFrameRectB[];

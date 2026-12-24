@@ -116,10 +116,10 @@ void AtelExecDrawShape(void) {
             mat.m[3][0] += (float)e->x;
             mat.m[3][1] += (float)e->y;
             shape = shapePacketAt(base, (e->frame + base->frames)->offset);
-            shapeWork.draw.color.channel[0] = (u32)(e->brightness * e->red) / 0xFFU;
-            shapeWork.draw.color.channel[1] = (u32)(e->brightness * e->green) / 0xFFU;
-            shapeWork.draw.color.channel[2] = (u32)(e->brightness * e->blue) / 0xFFU;
-            shapeWork.draw.color.channel[3] = e->alpha;
+            SHAPE_RGBA(shapeWork.draw)[0] = (u32)(e->brightness * e->red) / 0xFFU;
+            SHAPE_RGBA(shapeWork.draw)[1] = (u32)(e->brightness * e->green) / 0xFFU;
+            SHAPE_RGBA(shapeWork.draw)[2] = (u32)(e->brightness * e->blue) / 0xFFU;
+            SHAPE_RGBA(shapeWork.draw)[3] = e->alpha;
             shapeWork.draw.params.otIndex = 0x1030;
             if (e->drawMode != mode) {
                 if (e->drawMode != 0) {

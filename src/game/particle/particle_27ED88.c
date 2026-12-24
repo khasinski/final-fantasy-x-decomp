@@ -6,6 +6,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_entry.h"
+#include "ffx/particle_light.h"
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
@@ -63,8 +64,6 @@ void pppDrawFilterScrollStep(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
     }
 }
 
-/* ppvMng is declared (with its struct) further down in this unit */
-extern u8 *ppvMng_27EED0 __asm__("ppvMng");
 typedef union {
     u_long128 q;
     unsigned long d[2];
@@ -97,7 +96,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     base = SLOT_WORK(U4WrapPos, base, ctx, 1);
     p = base;
     pkt.size = 0x7FFFFFFF;
-    MMI_MUL_COLOR(&col, src, ppvMng_27EED0 + 0x70);
+    MMI_MUL_COLOR(&col, src, ppvMng->scale);
     rcCalcTex0Prm(k->w, k->h, &tw, &th, &tbw);
     q->d[0] = 0x1000000000000006ULL;
     q->d[1] = 0xE;
@@ -127,7 +126,8 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
         int y = p->y >> 4;
         int w = k->drawWidth;
         int h = k->drawHeight;
-        int sx = 0x6FF8; /* DEBT(ORDER): a named local; the constant is materialised here, before the tag below */
+        int sx = 0x6FF8;
+        int sy = 0x72F8;
 
     q->d[0] = 0x40AB400000000001ULL;
     q->d[1] = 0x5353;
@@ -136,7 +136,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     q->w[1] = y;
     q++;
     q->w[0] = sx;
-    q->w[1] = 0x72F8;
+    q->w[1] = sy;
     q->d[1] = 0;
     q++;
     q->w[0] = x + (w << 4);
@@ -163,8 +163,6 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
 void pppDrawFilterPacketFinalDraw(void *packet, void *unused) {
     prcPacketDataDrawPtr(packet);
 }
-
-#include "ffx/particle_light.h"
 
 int KeBornPtBurst(ScriptWork *base, const ParticlePointEvent *event, ParticlePointCallback cb, u16 *nextPoint, int groupIndex, int randomOrder, int burstCount)
 {

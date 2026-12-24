@@ -286,8 +286,8 @@ void AtelCallNative(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx
 
     if ((opcode >> 12) == 6) {
         flags = actor->flags34.w;
-        if (!(flags & 0x100000)) {
-            actor->flags34.w = flags | 0x200000;
+        if (!(flags & ATEL_CAMERA_ATTACHED)) {
+            actor->flags34.w = flags | ATEL_CAMERA_OP_UNATTACHED;
         }
     }
     invoke = AtelGetOperation(opcode)->invoke;
@@ -462,21 +462,24 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     EvGameState *ctrl;
     int actorId;
     char *localVars = localWork;
-    int total_actors = 0;
-    int total_lines = 0;
+    int total_actors;
+    int total_lines;
     int total_bgs;
     int total_elines;
-    int total_ns = 0;
+    int total_ns;
     int i;
     int j;
     ScrBlobQ *bin;
     s32 sub;
 
     ctrl = AtelRequireCtrlWork(ctrl_id, 0, actorWork, -1);
-    ((volatile EvGameState *)ctrl)->messages = 0; /* DEBT(FAKE): keeps both stores in place */
-    ((volatile EvGameState *)ctrl)->resolveLocal = AtelGetActorLocalVarAdrs; /* DEBT(FAKE): keeps both stores in place */
+    ctrl->messages = 0;
+    ctrl->resolveLocal = AtelGetActorLocalVarAdrs;
+    total_actors = 0;
+    total_lines = 0;
     total_elines = 0;
     total_bgs = 0;
+    total_ns = 0;
     for (i = 0; i < count; i++) {
         bin = bins[i];
 

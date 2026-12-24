@@ -1,9 +1,9 @@
 #include "common.h"
 
 #include "vector_ops.h"
-extern u8 *g_scene_work;
+#include "scene.h"
 
-void blitz_ace_ball_trail_track(u8 *a0)
+void blitz_ace_ball_trail_track(P8PObj *o)
 {
-    copy_vec(a0 + 0xD0, g_scene_work + 0x1C00);
+    copy_vec(&o->trans, &g_scene_work->ballPosition);
 }

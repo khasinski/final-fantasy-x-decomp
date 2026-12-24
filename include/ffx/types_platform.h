@@ -232,23 +232,13 @@ typedef struct PadBuffer {
     PadFrame frames[2];
 } PadBuffer;
 
-/* 16-byte command record (type 0x70 in b3) */
-typedef struct CmdRec {
-    s16 w0;
-    u8 b2;
-    u8 b3;
-    s32 w4;
-    s32 w8;
-    s32 wC;
-} CmdRec;
-
 typedef struct Rec0E {
-    s16 h0;
-    u16 h2;
-    s16 h4;
-    s16 h6;
+    s16 y;          /* names guessed from the end screen of a battle, tk_220F30.c */
+    u16 slide;      /* 0..0x1000 */
+    s16 state;
+    s16 chr;
     u8 pad8[2];
-    s8 b0A;
+    s8 flashFrames; /* left */
     u8 pad0B[3];
 } Rec0E;
 extern Rec0E g_BtlEndListEntries[];
@@ -411,16 +401,16 @@ typedef struct MessageInput {
 } MessageInput;
 
 typedef struct R4Ptrs {
-    s16 w00;
+    s16 active;
     u8 pad02[2];
-    s16 w04;
-    s16 w06;
-    s16 h8;
-    s16 hA;
-    s16 hC;
+    s16 priority; /* names guessed from to_209460.c */
+    s16 hasFocus;
+    s16 x;
+    s16 y;
+    s16 align;
     u8 pad0E[2];
-    MenuSlot *p10;
-    TOMsgWindow *p14;
+    MenuSlot *window;
+    TOMsgWindow *message;
     MessageInput *input;
 } R4Ptrs;
 
@@ -441,28 +431,28 @@ struct BattleMenuWindow {
     u16 commandId;
     u16 selectedRows[4];
     u16 selectedItems[4];
-    u16 h1E;
+    u16 selectedItem; /* guess: the item under the cursor or the last chosen one */
     /* 0x20 */ s16 *items;
     s32 count;
     s16 nfields;
     s16 showZero;
     u16 fields[6]; /* high byte is field kind, low byte is argument */
-    s16 cols, rows, h3C;
+    s16 cols, rows, scrollY;
     u8 pad3E[2];
-    s16 top, cursor, h44;
+    s16 top, cursor, itemCount; /* itemCount: guess, a copy of count */
     u8 pad46[0x56 - 0x46];
     s16 posX, posY;
     u8 pad5A[0x62 - 0x5A];
-    s16 colWidth, h64, nameWidth;
+    s16 colWidth, rowHeight, nameWidth;
     s16 frame[4], area[4];
     /* 0x78 */ void (*draw)(BattleMenuWindow *);
-    BattleMenuCallback f7C;
+    BattleMenuCallback control; /* guess */
     BattleMenuCallback render;
     BattleMenuCallback initialize;
     BattleMenuCallback open;
     BattleMenuCallback update;
     BattleMenuCallback close;
-    s16 h94, h96;
+    s16 commandCount, commandsDone; /* guess: 2 for a double command, counted by TOBtlSetTarget */
     u8 pad98[8];
     s32 nlabels;
     u8 *label[2];

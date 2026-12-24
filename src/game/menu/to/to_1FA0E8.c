@@ -1,5 +1,6 @@
 /* tu_223 0x1fa0e8-0x2004d0: low; ~locNameTmpSetLanguage (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_work_addr.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_track.h"
@@ -57,26 +58,36 @@ void TOMkpShapePartIndexXYWHC2(int, int, int, int, int, int, int);
 
 void TOMkpWindowPlain(int x, int y, int w, int h)
 {
-    register int rx __asm__("$21") = x;
     MenuShapePart *t = TOGetEasyShapeAdrs(0xC8)->parts;
+    int partX, partY, partW; /* place and width of the part drawn next */
 
     if (w < 16) {
-        register int xx __asm__("$18") = rx;
-        register int ww __asm__("$16") = w;
         t = TOGetEasyShapeAdrs(0xC8)->parts;
-        __asm__("" : "+r"(xx));
-        TOMkpShapePartIndexXYWHC2(0xC8, xx, y, ww, t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
-        TOMkpShapePartIndexXYWHC2(0xCA, xx, y + t->h, ww, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        partX = x;
+        partY = y;
+        partW = w;
+        TOMkpShapePartIndexXYWHC2(0xC8, partX, partY, partW, t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        partX = x;
+        partY = y + t->h;
+        partW = w;
+        TOMkpShapePartIndexXYWHC2(0xCA, partX, partY, partW, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
     } else {
-        register int xx __asm__("$18") = rx;
-        TOMkpShapeXYWHC2(0xC8, xx, y, 0, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
-        __asm__("" : "+r"(xx)); /* DEBT(ORDER): keep x copy in s2 across draw calls */
-        {
-            register int tw __asm__("$7") = t->w;
-            TOMkpShapeXYWHC2(0xC9, xx + tw, y, w - tw, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
-        }
-        TOMkpShapeXYWHC2(0xCA, xx, y + t->h, 0, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
-        TOMkpShapeXYWHC2(0xCB, xx + t->w, y + t->h, w - t->w, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
+        partX = x;
+        partY = y;
+        partW = 0;
+        TOMkpShapeXYWHC2(0xC8, partX, partY, partW, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        partX = x + t->w;
+        partY = y;
+        partW = w - t->w;
+        TOMkpShapeXYWHC2(0xC9, partX, partY, partW, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
+        partX = x;
+        partY = y + t->h;
+        partW = 0;
+        TOMkpShapeXYWHC2(0xCA, partX, partY, partW, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        partX = x + t->w;
+        partY = y + t->h;
+        partW = w - t->w;
+        TOMkpShapeXYWHC2(0xCB, partX, partY, partW, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
     }
     TOCtrlPkt();
 }
@@ -98,26 +109,23 @@ void TOMkpWindowFrame(int x, int y, int w, int h, int c0, int c1)
 
 void TOMkpBtlWindowFrame(int x, int y, int w, int h)
 {
-    register int x_r __asm__("$16") = x;
-    register u32 c1 __asm__("$9");
+    int partY; /* y of the part drawn next */
 
-    TOMkpShapeXYWHC2(0x194, x_r, y, w, h, 0x80808080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x190, x_r, y, 0, 0, c1 | 0x8080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x191, x_r, y, 0, h, c1 | 0x8080, 0x80808080);
-    TOMkpShapeXYWHC2(0x192, x_r, y + h, 0, 0, 0x80808080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x193, x_r, y, w, 0, c1 | 0x8080, 0x80808080);
-    TOMkpShapeXYWHC2(0x195, x_r, y + h, w, 0, 0x80808080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x196, x_r + w, y, 0, 0, c1 | 0x8080, 0x80808080);
-    TOMkpShapeXYWHC2(0x197, x_r + w, y, 0, h, 0x80808080, 0x80808080);
-    TOMkpShapeXYWHC2(0x198, x_r + w, y + h, 0, 0, 0x80808080, 0x80808080);
+    partY = y;
+    TOMkpShapeXYWHC2(0x194, x, partY, w, h, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x190, x, partY, 0, 0, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x191, x, partY, 0, h, 0x80808080, 0x80808080);
+    partY = y + h;
+    TOMkpShapeXYWHC2(0x192, x, partY, 0, 0, 0x80808080, 0x80808080);
+    partY = y;
+    TOMkpShapeXYWHC2(0x193, x, partY, w, 0, 0x80808080, 0x80808080);
+    partY = y + h;
+    TOMkpShapeXYWHC2(0x195, x, partY, w, 0, 0x80808080, 0x80808080);
+    partY = y;
+    TOMkpShapeXYWHC2(0x196, x + w, partY, 0, 0, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x197, x + w, partY, 0, h, 0x80808080, 0x80808080);
+    partY = y + h;
+    TOMkpShapeXYWHC2(0x198, x + w, partY, 0, 0, 0x80808080, 0x80808080);
     TOCtrlPkt();
 }
 
@@ -1437,9 +1445,9 @@ Qword *TOAdpShapeCursorId8Id9(Qword *p, int mode, int x, int y)
     return p;
 }
 
-CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p_in, int mode, int x, int y)
+void *TOAdpShapeCursorId45Id9(void *pkt, int mode, int x, int y)
 {
-    Qword *p = (Qword *)p_in; /* DEBT(CAST): CmdRec and Qword are both 16-byte GIF packet entries */
+    Qword *p = pkt;
     u32 col = g_TOCursorColorHand;
     int r = col & 0xFF;
     int g = (col >> 8) & 0xFF;
@@ -1492,7 +1500,7 @@ CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p_in, int mode, int x, int y)
             p = (Qword *)TOAdpXYZOffset(q, x + part->dx + part->w, y + part->dy + part->h, 1);
         }
     }
-    return (CmdRec *)p;
+    return p;
 }
 
 void TOMakePktShapeCursor(int mode, int x, int y)
@@ -1862,17 +1870,17 @@ void TOMkpSheetBSprite178x65Scale(int x, int y, int scale, int alpha)
 
 void TOMenuTransSmallFacePlyTex(void)
 {
-    TOTransImageHL((void *)0x1CC0000, 0x3100, 0x13, 0, 0, 0x100, 0x80);
+    TOTransImageHL((void *)TO_BUF_SMALL_FACE_ADDR, 0x3100, 0x13, 0, 0, 0x100, 0x80);
 }
 
 void TOMenuTransFacePlyTex(void)
 {
-    TOTransImageHL((void *)0x1C80000, 0x3A00, 0x13, 0, 0, 0x200, 0x100);
+    TOTransImageHL((void *)TO_BUF_SUB0_ADDR, 0x3A00, 0x13, 0, 0, 0x200, 0x100);
 }
 
 void TOMenuTransFaceSmnTex(void)
 {
-    TOTransImageHL((void *)0x1CA0000, 0x3800, 0x13, 0, 0, 0x200, 0x100);
+    TOTransImageHL((void *)TO_BUF_SUB1_ADDR, 0x3800, 0x13, 0, 0, 0x200, 0x100);
 }
 
 void TOMkpFaceSprite(int a, int b, int c)

@@ -1,41 +1,7 @@
-#include "p8_types.h"
-
 #include "ovl_resident.h"
 #include "externs.h"
+#include "scene.h"
 #include "vu0.h"
-
-typedef struct {
-    u8 pad00[0x0C];
-    float f0C;
-    u8 pad10[0x0C];
-    float f1C;
-} SubObjD80;
-
-typedef struct {
-    P8PObj sub000;
-    P8PObj sub130;
-    u8 pad260[0x720];
-    P8PObj sub980;
-    u8 padAB0[0x60];
-    u8 subB10[0xC0];
-    float vecBD0[4];
-    float vecBE0[4];
-    float vecBF0[4];
-    float vecC00[4];
-    float vecC10[4];
-    u8 padC20[0x160];
-    SubObjD80 subD80;
-    u8 padDA0[0x60];
-    P8Task *taskE00;
-    int wE04;
-    float fE08;
-    int wE0C;
-    int wE10;
-    int wE14;
-} Ovl09632State_20a8;
-
-extern Ovl09632State_20a8 *g_scene_work;
-
 
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
@@ -45,101 +11,101 @@ extern void effect_task_enqueue(P8Task *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern P8PObj *particle_obj_pool_alloc(void);
 
 void yojimbo_summon_petals_loop_task(P8Task *);
 
 void dark_yojimbo_summon_petals_start(void)
 {
-    Ovl09632State_20a8 *s = g_scene_work;
-    P8PObj *m1 = &s->sub130;
+    YojimboScene *s = g_scene_work;
+    FadeActor *petals = &s->parts[1];
 
-    particle_mgr_start(g_particle_mgr, m1, 1, 0, 0, 0, 0.01f);
-    MMI_COPY_VEC_A3(m1->trans.f, s->vecC10);
-    m1->rot.v.y = s->fE08;
-    m1->trans.f[1] -= 3000.0f;
+    particle_mgr_start(g_particle_mgr, petals, 1, 0, 0, 0, 0.01f);
+    MMI_COPY_VEC_A3(petals->position, s->origin);
+    petals->rotation[1] = s->yaw;
+    petals->position[1] -= 3000.0f;
 
-    particle_mgr_start(g_particle_mgr, &s->sub000, 0, 0, 0, 0, 0.02f);
-    MMI_COPY_VEC_A3(s->sub000.trans.f, s->vecC10);
-    s->sub000.rot.v.y = s->fE08;
-    s->sub000.trans.f[1] -= 3000.0f;
+    particle_mgr_start(g_particle_mgr, &s->parts[0], 0, 0, 0, 0, 0.02f);
+    MMI_COPY_VEC_A3(s->parts[0].position, s->origin);
+    s->parts[0].rotation[1] = s->yaw;
+    s->parts[0].position[1] -= 3000.0f;
 }
 
 void dark_yojimbo_summon_portal_close_fade(void)
 {
-    u8 buf[0x10];
-    Ovl09632State_20a8 *s = g_scene_work;
-    SubObjD80 *d = &s->subD80;
+    int color[4];
+    YojimboScene *s = g_scene_work;
+    P8Fade *fade = &s->fade;
 
-    effect_screen_fade_gray_start(d, 1, 0, 0.0f, 0.3f);
-    d->f0C = 0.0f;
-    d->f1C = 1.0f;
-    particle_mgr_free(g_particle_mgr, &s->sub980);
-    s->sub130.trans.f[1] = s->vecC10[1];
-    s->sub000.trans.f[1] = s->vecC10[1];
-    effect_get_saved_back_color(buf);
-    yiSetBackColor(buf);
+    effect_screen_fade_gray_start(fade, 1, 0, 0.0f, 0.3f);
+    fade->start[3] = 0.0f;
+    fade->end[3] = 1.0f;
+    particle_mgr_free(g_particle_mgr, &s->parts[8]);
+    s->parts[1].position[1] = s->origin[1];
+    s->parts[0].position[1] = s->origin[1];
+    effect_get_saved_back_color(color);
+    yiSetBackColor(color);
 }
 
 void yojimbo_summon_petals_loop_task(P8Task *task)
 {
-    Ovl09632State_20a8 *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
     P8PObj *m;
 
-    s->wE14--;
-    if (s->wE14 > 0) {
+    s->petalsTimer--;
+    if (s->petalsTimer > 0) {
         return;
     }
-    s->wE14 = 100;
+    s->petalsTimer = 100;
     m = particle_obj_pool_alloc();
     if (m == 0) {
         return;
     }
     particle_mgr_start(g_particle_mgr, m, 1, 0, 0, 0, 0.01f);
-    MMI_COPY_VEC_A3(m->trans.f, s->vecC10);
-    m->rot.v.y = s->fE08;
+    MMI_COPY_VEC_A3(m->trans.f, s->origin);
+    m->rot.v.y = s->yaw;
 
     m = particle_obj_pool_alloc();
     if (m == 0) {
         return;
     }
     particle_mgr_start(g_particle_mgr, m, 0, 0, 0, 0, 0.02f);
-    MMI_COPY_VEC_A3(m->trans.f, s->vecC10);
-    m->rot.v.y = s->fE08;
+    MMI_COPY_VEC_A3(m->trans.f, s->origin);
+    m->rot.v.y = s->yaw;
 }
 
 void yojimbo_summon_petals_loop_start(void)
 {
-    Ovl09632State_20a8 *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
     P8Task *t;
 
-    s->wE14 = 1;
+    s->petalsTimer = 1;
     t = effect_task_alloc(yojimbo_summon_petals_loop_task);
     t->group = 1;
     effect_task_enqueue(t);
-    s->taskE00 = t;
+    s->petalsTask = t;
 }
 
 void yojimbo_summon_petals_loop_stop(void)
 {
-    Ovl09632State_20a8 *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
 
-    if (s->taskE00 != 0) {
-        effect_task_free(s->taskE00);
-        s->taskE00 = 0;
+    if (s->petalsTask != 0) {
+        effect_task_free(s->petalsTask);
+        s->petalsTask = 0;
     }
 }
 
 void dark_yojimbo_summon_gate_show_raised(void)
 {
-    Ovl09632State_20a8 *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
 
-    effect_target_set_org_mtx(1, s->subB10);
-    MMI_COPY_VEC_A3(s->vecBF0, s->vecBD0);
-    MMI_COPY_VEC_A3(s->vecC00, s->vecBE0);
-    effect_target_make_scale_rot_mtx(1, s->subB10, s->vecBF0);
-    s->vecC00[1] -= 5.0f;
+    effect_target_set_org_mtx(1, s->gateMatrix);
+    MMI_COPY_VEC_A3(s->gateRotation, s->casterRotation);
+    MMI_COPY_VEC_A3(s->gatePosition, s->casterPosition);
+    effect_target_make_scale_rot_mtx(1, s->gateMatrix, s->gateRotation);
+    s->gatePosition[1] -= 5.0f;
     effect_target_set_hide_effect(1, 0);
 }
 
@@ -157,15 +123,15 @@ void yojimbo_summon_offset_yojimbo(void)
 {
     float v0[4];
     float v1[4];
-    Ovl09632State_20a8 *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
 
     v0[0] = 0.0f;
-    v0[1] = s->fE08;
+    v0[1] = s->yaw;
     v0[2] = 0.0f;
     v0[3] = 0.0f;
     v1[0] = -20.0f;
     v1[1] = 0.0f;
     v1[2] = -10.0f;
     v1[3] = 1.0f;
-    vec3_add_rotated_offset(v0, s->vecBE0, v1);
+    vec3_add_rotated_offset(v0, s->casterPosition, v1);
 }

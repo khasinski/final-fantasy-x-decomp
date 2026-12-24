@@ -35,7 +35,7 @@ void TOMakePktShapeCursor(int kind, int x, int y);
 
 void TOMoveEntry(int i, int x, int y, int v);
 void TOMoveWindowEntry(int i, int x, int y, int v);
-CmdRec *TOAddPktWindowEntryBar(int a, CmdRec *p);
+void *TOAddPktWindowEntryBar(int a, void *list);
 typedef struct MenuCharacterName {
     u8 text[0x20];
 } MenuCharacterName;
@@ -43,14 +43,14 @@ extern MenuCharacterName g_TOSaveChrNames[20];
 
 /* Block of the change window, TOInitBtlWinChange clears and fills it. */
 typedef struct BtlChangeWinSel {
-    s16 h0; /* DEBT(NAME): 3, never read */
+    s16 h0; /* TOInitBtlWinChange sets this to 3 after clearing the block. No reader. */
     s16 owner;
     u8 pad04[8];
     s32 count; /* rows, from TOGetSaveWindow */
     u8 pad10[8];
 } BtlChangeWinSel;
 extern BtlChangeWinSel g_TOBtlChangeWinSel;
-extern CmdRec *g_TkMn2DrawBase;
+extern GsAdPacket *g_TkMn2DrawBase;
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);
@@ -135,7 +135,7 @@ void TkMn2DrawEndTag(void);
 extern char g_TkMn2PacketOverMsg[];
 
 int TkMenuGetFrameCount(void);
-CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p, int a, int b, int c);
+void *TOAdpShapeCursorId45Id9(void *pkt, int mode, int x, int y);
 extern char g_TkMenuLimitSeqPos4nameplt[];
 extern char g_TkMenuLimitSeqRect2lgplt[];
 extern char g_TkMenuLimitSeqRectLwplt[];

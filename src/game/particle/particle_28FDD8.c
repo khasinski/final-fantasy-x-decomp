@@ -154,13 +154,13 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     setup();
     VU0_TAIL_LOAD_RING(&wk.current, &wk.previous, &wk.delta, &wk.next);
     if (ev->tail.drawFirst == 0) {
-        goto skip; /* goto: enter the rotated draw loop after the first draw */
+        goto skip; /* DEBT(GOTO): enters the loop behind the first draw (best form without it 175 off) */
     }
     while (1) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        keVecToBytes(&wk.shape.draw.color.channel[0], &wk.color);
+        keVecToBytes(SHAPE_RGBA(wk.shape.draw), &wk.color);
         r = 1.0f - r * ev->tail.scaleVariation;
         wk.tmp.x = t * r;
         VU0_TAIL_AXES_POS(&wk.tmp);
@@ -197,7 +197,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done; /* goto: leave both segment loops when the ring wraps */
+                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps (best form without it 40 off) */
             }
             VU0_TAIL_NEXT(&pts[idx]);
             rest -= seg;

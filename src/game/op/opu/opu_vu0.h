@@ -185,7 +185,8 @@ static inline void vu0m_normalize_basis(void *m)
  *   OPU_COPY_TRAIL_POINT(dst, src, off)   dst = the vector at src + off ($v0)
  *   OPU_CLEAR_ANIM_HEAD(e), _TAIL(e)      the fields of an AnimWork before position = 0, and those from finishArgs on = 0
  *   MMI_ZERO_3Q(a, b, c)                  three vectors = 0
- *   MIPS_FILL_4W(p, v)                    p[0..3] = the low word of v
+ *   MIPS_FILL_4W(p, v)                    p[0..3] = the low word of v; no "memory" clobber, because
+ *                                         the original moves loads over it: do not read p[] back
  *   MIPS_COPY_REG(d, s)                   d = s in a register of its own */
 #if VU0_ASM
 #define OPU_LOAD_TEX0(value, p) \
@@ -242,8 +243,7 @@ static inline void vu0m_normalize_basis(void *m)
                      "sw       %0, 8(%1)\n" \
                      "sw       %0, 12(%1)" \
                      : \
-                     : "r"(v), "r"(p) \
-                     : "memory")
+                     : "r"(v), "r"(p))
 #define MIPS_COPY_REG(d, s) __asm__ volatile("move %0, %1" : "=&r"(d) : "r"(s))
 #else
 static inline void vu0m_fill_4w(void *p, u32 v)
@@ -523,6 +523,32 @@ static inline void vu0m_break_move(MdcBreakPiece *e, const void *center)
                      : "$f5")
 #else
 #define OPU_UNUSED_SQRT(f, tmp) ((void)0)
+#endif
+
+/* ---- colours ---- */
+
+/* out = the four floats at base + off, limited to 0..255, as an RGBA word. tmp is an integer scratch variable, it may be out as well.
+ * The C version needs vu0m_pack_rgba of op_vu0.h. */
+#if VU0_ASM
+/* DEBT(REG): out is only a result, but "+r" keeps its register busy from the function start, as in the original. */
+#define OPU_CLAMP_RGBA(out, base, off, tmp) \
+    { \
+        VU0_LQC2(31, off, base); \
+        tmp = 0x437F0000U; \
+        __asm__ volatile( \
+            "ctc2.ni %1, $vi21\n\t" \
+            "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+            "vminii.xyzw $vf31, $vf31, I\n\t" \
+            "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+            "vftoi0.xyzw $vf31, $vf31\n\t" \
+            "qmfc2.ni %0, $vf31\n\t" \
+            "ppach %0, $0, %0\n\t" \
+            "ppacb %0, $0, %0" \
+            : "+r"(out) \
+            : "r"(tmp)); \
+    }
+#else
+#define OPU_CLAMP_RGBA(out, base, off, tmp) ((out) = vu0m_pack_rgba((const u8 *)(base) + (off)))
 #endif
 
 #endif /* FFX_OPU_VU0_H */

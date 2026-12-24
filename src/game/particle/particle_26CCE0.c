@@ -233,8 +233,8 @@ void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
     draw.lightColors = g_pppLightColors.vectors;
@@ -268,8 +268,8 @@ void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ct
     draw.x0A = 0;
     draw.drawId = param->drawId;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
@@ -317,8 +317,8 @@ void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
     draw.lightColors = g_pppLightColors.vectors;
@@ -365,7 +365,7 @@ void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
     shapeWork.draw.flags = 0x80;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
-    MMI_MUL_COLOR(shapeWork.draw.color.channel, col_src, (u8 *)ppvMng + 0x70);
+    MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), col_src, (u8 *)ppvMng + 0x70);
     data = DISC_PTR(ShapeAnimation, *entry);
     frame = &data->frames[w->h2];
     ofs = frame->offset;

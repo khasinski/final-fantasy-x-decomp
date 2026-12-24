@@ -27,7 +27,7 @@ ScriptSub *opus_osu_set(OpusPool *p, ScriptSub *arg, u16 *pc, int key)
     if ((u16)++p->slots.serial > 0xFFEF) {
         p->slots.serial = -0x8000;
     }
-    b->tasks.pc[0] = pc;
+    b->tasks[0] = pc;
     return b;
 }
 
@@ -56,7 +56,7 @@ u16 *opu_unit(ScriptThread *th, u16 *pc)
     if ((u16)serial > 0xFFEF) {
         th->pool.slots.serial = -0x8000;
     }
-    unit->tasks.pc[0] = opusJumpAt(pc, 1);
+    unit->tasks[0] = opusJumpAt(pc, 1);
     th->result.unit = unit;
     return pc + 2;
 }
@@ -161,13 +161,13 @@ u16 *opu_task(ScriptThread *th, u16 *pc)
 
     if (i == 0) {
         for (i = 1; i < OPUS_TASK_COUNT; i++) {
-            if (sub->tasks.tagged[i] == 0) {
+            if (sub->tasks[i] == 0) {
                 goto found; /* DEBT(GOTO): free slot shares the store with the explicit-slot path */
             }
         }
     } else {
 found:
-        sub->tasks.tagged[i] = (sptr)opusJumpAt(pc, 1) | flag;
+        sub->tasks[i] = (u16 *)((sptr)opusJumpAt(pc, 1) | flag);
         sub->waitTicks[i] = 0;
     }
     return pc + 2;
@@ -178,11 +178,11 @@ u16 *opu_task_off(ScriptThread *th, u16 *pc) {
     ScriptSub *sub = th->sub;
 
     if (idx == 0) {
-        sub->tasks.tagged[3] = 0;
-        sub->tasks.tagged[2] = 0;
-        sub->tasks.tagged[1] = 0;
+        sub->tasks[3] = 0;
+        sub->tasks[2] = 0;
+        sub->tasks[1] = 0;
     } else {
-        sub->tasks.tagged[idx] = 0;
+        sub->tasks[idx] = 0;
     }
     return pc + 1;
 }
@@ -290,9 +290,9 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
 
             p = pool->slots.subs + s;
             s = redirect->task & (OPUS_TASK_COUNT - 1);
-            next = p->tasks.tagged[s] & OPUS_PC_SECOND_PASS;
+            next = (sptr)p->tasks[s] & OPUS_PC_SECOND_PASS;
             next = (uptr)pc + next + redirect->jump;
-            p->tasks.tagged[s] = next;
+            p->tasks[s] = (u16 *)next;
             p->waitTicks[s] = 1;
         }
         pc += 4;
@@ -525,11 +525,13 @@ u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
         a = ((u8 *)pc)[2];
         b = ((u8 *)pc)[3];
         if (a != 0) {
-            f = *OPUS_FLOAT_AT(sub, a); /* DEBT(FAKE): temp f only on this path (keeps it in $f20) */
+            f = *OPUS_FLOAT_AT(sub, a);
             sub->data.draw.playback.anim.scale = f;
         }
         if (b != 0) {
-            sub->data.draw.playback.anim.rotation = *OPUS_FLOAT_AT(sub, b);
+            float rotation = *OPUS_FLOAT_AT(sub, b);
+
+            sub->data.draw.playback.anim.rotation = rotation;
         }
         pc += 3;
         break;
@@ -673,7 +675,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     case 0x1000: {
         u8 *base;
         sub->drawSelector = 17;
-        EE_PROTO(int (*)(OpPointFifo *, const float *, u16), op_mfifo_reset_data)(sub->work.fifo, sub->pos, 0);
+        op_mfifo_reset_data(sub->work.fifo, sub->pos, 0);
         base = sub->work.bytes;
         cur = base + base_sz;
         for (i = 0; i < cnt; i++) {
@@ -753,10 +755,12 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                 entry->animation = 0;
                 entry->pc = (u8 *)pc + v;
                 OPU_CLEAR_ANIM_TAIL(entry);
-                {
-                    register u32 d __asm__("$3") = ((uptr)orig_sub - (uptr)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
-                    entry->subIndex = d;
-                }
+                /* slot number of the source unit: a ScriptSub has 0x100 bytes on the EE, and retail shifts */
+                v = (uptr)th->pool.slots.subs;
+                v = (uptr)orig_sub - v;
+                EE_ONLY(v >>= 8;)
+                HOST_ONLY(v /= sizeof(ScriptSub);)
+                entry->subIndex = v;
                 /* the unions keep these copies behind the store of subIndex */
                 q = ((OppAnimVelocity *)&orig_sub->velocity[1])->quad;
                 entry->velocity.quad = q;

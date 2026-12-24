@@ -1,26 +1,6 @@
-#include "common.h"
-#include "ffx/particle_slot.h"
-
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-typedef struct {
-    u8 f00;
-    u8 pad01[3];
-    int f04;
-    int f08;
-    u8 pad0C[4];
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
-    Slot80 slot;
-} Ovl09563Obj;
-
-typedef struct {
-    u8 pad00[0x10];
-    Ovl09563Obj objs[12];
-} OvlGroup;
 
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
@@ -30,10 +10,8 @@ extern u8 g_black_back_color;
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
-extern u8 g_camera_keyframes;
+extern CameraKeyframe g_camera_keyframes[];
 extern u8 g_particle_heap_mgr;
-extern OvlGroup g_particle_groups[2];
-extern u8 g_second_particle_group;
 extern u8 g_saved_back_color;
 extern u8 g_particle_cfg_data;
 extern u8 g_work_mem;
@@ -50,12 +28,10 @@ extern void pppCreateHeap(void *, void *, int);
 extern void particle_slot_start_transform(void *, int, float, float, float, float, float, float, float, float, float);
 extern void scene_camera_update_all(void);
 extern void scene_camera_set_yaw_pos(void *, int);
-extern void scene_camera_seq_start(void *);
 extern void scene_camera_seq_stop(void);
-extern void scene_camera_seq_step(void);
+extern int scene_camera_seq_step(void);
 extern void event_scene_draw_fb_fade_quad(int);
 extern void scene_screen_flash_draw(int, int, int, int, int, int, int, int);
-extern void event_particle_group_update(void *);
 extern void event_hide_all_chr_effects(void);
 extern void event_show_all_chr_effects(void);
 
@@ -66,30 +42,30 @@ void vec3_rotate_yaw_neg90(void *a0, float *a1, int a2) {
     sceVu0ApplyMatrix(a0, mat, a1);
 }
 
-void event_particle_entry_start(Ovl09563Obj *a0, int a1, int a2, int a3, int a4,
+void event_particle_entry_start(EventParticle *particle, int part, int mode, int bone, int secondBone,
                    float f0, float f1, float f2, float f3, float f4, float f5,
                    float f6, float f7, float f8) {
-    a0->f00 = a2;
-    a0->f04 = a3;
-    a0->f08 = a4;
-    a0->f10 = f0;
-    a0->f14 = f1;
-    a0->f18 = f2;
-    a0->f1C = 1.0f;
-    particle_slot_start_transform(&a0->slot, a1, f0, f1, f2, f3, f4, f5, f6, f7, f8);
+    particle->mode = mode;
+    particle->bone = bone;
+    particle->secondBone = secondBone;
+    particle->offset[0] = f0;
+    particle->offset[1] = f1;
+    particle->offset[2] = f2;
+    particle->offset[3] = 1.0f;
+    particle_slot_start_transform(&particle->slot, part, f0, f1, f2, f3, f4, f5, f6, f7, f8);
 }
 
-void event_particle_entry_stop(Ovl09563Obj *a0) {
-    if (a0->slot.slotIndex != 0) {
+void event_particle_entry_stop(EventParticle *particle) {
+    if (particle->slot.slotIndex != 0) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(&a0->slot);
-        a0->slot.slotIndex = 0;
+        _pppAllFreePObject(&particle->slot);
+        particle->slot.slotIndex = 0;
     }
 }
 
 void event_particle_groups_clear_heap(void) {
     int i, j;
-    OvlGroup *g = g_particle_groups;
+    EventParticleGroup *g = g_particle_groups;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 12; j++) {
             g->objs[j].slot.slotIndex = 0;
@@ -135,7 +111,7 @@ int event_scene_ovl_update(void) {
     } else if (AtelGetEffectFlag(5) != 0) {
         if (g_pppUpdatePaused == 0) {
             if (++g_flag5_frame == 10) {
-                event_particle_group_bind_chr(&g_second_particle_group, 0x1084);
+                event_particle_group_bind_chr(&g_particle_groups[1], 0x1084);
             }
         }
     } else if (AtelGetEffectFlag(4) != 0) {

@@ -97,215 +97,201 @@ int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start);
 
 void MsCameraProcess(void)
 {
-    int i;
-    int j;
-    int k;
-    int m;
-    int n;
-    int st;
-    int id;
-    MsCameraState *cam;
-    MsCameraTrack *rec;
-    MsCameraTrack *other;
-    MsCameraArea *area;
-    MsCameraArea *oarea;
-    struct MsCameraSlotParams *ent;
-    float f;
-    float g;
-    /* DEBT(FAKE): three constants kept in variables. The original code has them as spilled constant pseudos
-     * (re-loaded with `li` into rotating scratch registers at every use, and `li s2,1` set ahead of the calls in the
-     * tail); plain literals are CSE'd/allocated locally instead. Values never change, so this is equivalent. */
-    int one;
-    int sz;
-    int c1;
+    int i, j, k, m, n;
+    float old;
+    MsScreen *scr;
 
     for (i = 0; i < 3; i++) {
         g_MsCameras[i].bC91 = 1;
     }
     for (i = 0; i < 3; i++) {
-        if (ms_screen[i].fC0 == 0) {
-            continue;
-        }
-        cam = &g_MsCameras[ms_screen[i].fC1];
-        if (cam->bC91 == 0) {
-            continue;
-        }
-        cam->bC91 = 0;
-        k = MsCameraFindTopSlot(ms_screen[i].fC1);
-        for (j = 0; j < 2; j++) {
-            rec = &cam->rec[j];
-            other = &cam->rec[1 - j];
-            area = &rec->area[k];
-            oarea = &other->area[k];
-            if (area->b02 != 0) {
-                rec->b2 = 0;
-                rec->b4 = 1;
-                rec->b5 = 1;
-                id = cam->slot[k].id;
-                switch (area->b02) {
-                case 1:
-                    rec->f6C = 0.0f;
-                    MMI_COPY_VEC_T0(rec->v50, area->v30);
-                    break;
-                case 7:
-                    rec->b4 = 0;
-                    rec->b5 = 0;
-                case 2:
-                    rec->f6C = 0.0f;
-                    rec->v60[0] = area->v40[0];
-                    rec->v60[1] = area->v40[1];
-                    rec->v60[2] = area->v40[2];
-                    break;
-                case 3:
-                    MsCameraAtelFocus(rec, area);
-                    break;
-                case 4:
-                    MsCameraAimPolar(rec, area);
-                    break;
-                case 5:
-                    MsCameraAimPolar2(rec, area);
-                    break;
-                case 6:
-                    MsCameraAimPolar3(rec, area);
-                    break;
-                case 9:
-                    MsCameraTargetPolar(rec, area);
-                case 8:
-                    MsCameraFocusWeights(rec, area);
-                    break;
-                case 10:
-                    MsCameraAtelYaw(rec, area, oarea);
-                    break;
-                case 11:
-                    MsCamSetBtl(id, 0, rec, area, other, oarea);
-                    break;
-                case 12:
-                    MsCamSetBtl(id, 1, rec, area, other, oarea);
-                    break;
-                case 13:
-                    MsCamSetBtl(id, 2, rec, area, other, oarea);
-                    break;
-                case 14:
-                    MsCameraSplineMove(id, j, cam, rec, area);
-                    break;
-                case 15:
-                    MsCamSetBtl(id, 3, rec, area, other, oarea);
-                    break;
-                case 16:
-                    MsCamSetBtl(id, 4, rec, area, other, oarea);
-                    break;
-                case 17:
-                    MsCameraSplinePos(id, j, rec, area, oarea);
-                    break;
+        if (ms_screen[i].fC0 != 0) {
+            int id = ms_screen[i].fC1;
+            MsCameraState *cam = &g_MsCameras[id];
+            MsCameraTrack *rec;
+            MsCameraTrack *other;
+            MsCameraArea *area;
+            MsCameraArea *other_area;
+            struct MsCameraSlotParams *p;
+
+            if (cam->bC91 != 0) {
+                cam->bC91 = 0;
+                k = MsCameraFindTopSlot(id);
+                for (j = 0; j < 2; j++) {
+                    rec = &cam->rec[j];
+                    other = &cam->rec[1 - j];
+                    area = &rec->area[k];
+                    other_area = &other->area[k];
+                    if (area->b02 != 0) {
+                        int h;
+
+                        rec->b2 = 0;
+                        rec->b4 = 1;
+                        rec->b5 = 1;
+                        h = cam->slot[k].id;
+                        switch (area->b02) {
+                        case 1:
+                            rec->f6C = 0.0f;
+                            MMI_COPY_VEC_T0(rec->v50, area->v30);
+                            break;
+                        case 7:
+                            rec->b4 = 0;
+                            rec->b5 = 0;
+                            rec->f6C = 0.0f;
+                            rec->v60[0] = area->v40[0];
+                            rec->v60[1] = area->v40[1];
+                            rec->v60[2] = area->v40[2];
+                            break;
+                        case 2:
+                            rec->f6C = 0.0f;
+                            rec->v60[0] = area->v40[0];
+                            rec->v60[1] = area->v40[1];
+                            rec->v60[2] = area->v40[2];
+                            break;
+                        case 3:
+                            MsCameraAtelFocus(rec, area);
+                            break;
+                        case 4:
+                            MsCameraAimPolar(rec, area);
+                            break;
+                        case 5:
+                            MsCameraAimPolar2(rec, area);
+                            break;
+                        case 6:
+                            MsCameraAimPolar3(rec, area);
+                            break;
+                        case 9:
+                            MsCameraTargetPolar(rec, area);
+                        case 8:
+                            MsCameraFocusWeights(rec, area);
+                            break;
+                        case 10:
+                            MsCameraAtelYaw(rec, area, other_area);
+                            break;
+                        case 11:
+                            MsCamSetBtl(h, 0, rec, area, other, other_area);
+                            break;
+                        case 12:
+                            MsCamSetBtl(h, 1, rec, area, other, other_area);
+                            break;
+                        case 13:
+                            MsCamSetBtl(h, 2, rec, area, other, other_area);
+                            break;
+                        case 14:
+                            MsCameraSplineMove(h, j, cam, rec, area);
+                            break;
+                        case 15:
+                            MsCamSetBtl(h, 3, rec, area, other, other_area);
+                            break;
+                        case 16:
+                            MsCamSetBtl(h, 4, rec, area, other, other_area);
+                            break;
+                        case 17:
+                            MsCameraSplinePos(h, j, rec, area, other_area);
+                            break;
+                        }
+                    }
+                    if (cam->bC94 != k) {
+                        MsCameraNearPoints(cam, rec, area);
+                    }
+                    area->b01 = MsCameraMoveStep(rec, other, area, area->b00);
                 }
-            }
-            if (cam->bC94 != k) {
-                MsCameraNearPoints(cam, rec, area);
-            }
-            area->b01 = MsCameraMoveStep(rec, other, area, area->b00);
-        }
-        sz = 0x620;
-        c1 = 1;
-        for (j = 0; j < 2; j++) {
-            rec = (MsCameraTrack *)((u8 *)cam->rec + j * sz);
-            area = &rec->area[k];
-            if (g_MsCameraMatrixOverride != 0) {
-                MMI_ASM_LQ_IN2(8, 0, 1, rec->v50, &g_MsCameraOverridePoints[j]); /* DEBT(ORDER) */
-                MMI_ASM_SQ_IN2(8, 0, 0, rec->v50, &g_MsCameraOverridePoints[j]);
-                MMI_ASM_LQ_IN2(8, 0, 1, rec->v20, rec->v50); /* DEBT(ORDER) */
-                MMI_ASM_SQ_IN2(8, 0, 0, rec->v20, rec->v50);
-                MMI_ASM_LQ_IN2(8, 0, 1, rec->v10, rec->v20); /* DEBT(ORDER) */
-                MMI_ASM_SQ_IN2(8, 0, 0, rec->v10, rec->v20);
-                continue;
-            }
-            if (area->b02 == 0) {
-                continue;
-            }
-            st = area->b01;
-            if (rec->b1 == c1) {
-                if (st == 0) {
-                    MsVectorRect2Polar(rec->v50, rec->origin, &rec->v60[0], &rec->v60[1], &rec->v60[2]);
-                }
-                n = MsCameraMoveCalc(rec->b4, &rec->v60[0], &rec->fade[0], rec->v80[0]);
-                n += MsCameraMoveCalc(rec->b5, &rec->v60[1], &rec->fade[1], rec->v80[1]);
-                n += MsCameraMoveCalc(0, &rec->v60[2], &rec->fade[2], rec->v80[2]);
-            } else {
-                if (st == c1) {
-                    MsVectorPolar2Rect(rec->v50, rec->origin, rec->v60[0], rec->v60[1], rec->v60[2]);
-                }
-                n = MsCameraMoveCalc(0, &rec->v50[0], &rec->fade[0], rec->v70[0]);
-                n += MsCameraMoveCalc(0, &rec->v50[1], &rec->fade[1], rec->v70[1]);
-                n += MsCameraMoveCalc(0, &rec->v50[2], &rec->fade[2], rec->v70[2]);
-            }
-            if (n != 0) {
-                st = rec->b1;
-            }
-            if (st == c1) {
-                MsVectorPolar2Rect(rec->v50, rec->origin, rec->v60[0], rec->v60[1], rec->v60[2]);
-            }
-            if (rec->b3 != 0) {
-                MsCameraProcessDirVector(rec);
-            }
-            if (cam->bC94 == k) {
-                for (m = 0; m < 3; m++) {
-                    if (area->v70.f[m] != 0.0) {
-                        g = rec->v20[m];
-                        f = g + (rec->v50[m] - g) / area->v70.f[m];
-                        rec->v50[m] = f;
-                        if (f != g) {
-                            rec->b2 = 1;
+                for (j = 0; j < 2; j++) {
+                    rec = &cam->rec[j];
+                    other = &cam->rec[1 - j]; /* DEBT(FAKE): not read in this loop; 29 without it, other spill slots */
+                    area = &rec->area[k];
+                    if (g_MsCameraMatrixOverride != 0) {
+                        MMI_COPY_VEC_T0(rec->v50, &g_MsCameraOverridePoints[j]);
+                        MMI_COPY_VEC_T0(rec->v20, rec->v50);
+                        MMI_COPY_VEC_T0(rec->v10, rec->v20);
+                    } else if (area->b02 != 0) {
+                        int polar = area->b01;
+
+                        if (rec->b1 == 1) {
+                            if (polar == 0) {
+                                MsVectorRect2Polar(rec->v50, rec->origin, &rec->v60[0], &rec->v60[1], &rec->v60[2]);
+                            }
+                            n = MsCameraMoveCalc(rec->b4, &rec->v60[0], &rec->fade[0], rec->v80[0]);
+                            n += MsCameraMoveCalc(rec->b5, &rec->v60[1], &rec->fade[1], rec->v80[1]);
+                            n += MsCameraMoveCalc(0, &rec->v60[2], &rec->fade[2], rec->v80[2]);
+                        } else {
+                            if (polar == 1) {
+                                MsVectorPolar2Rect(rec->v50, rec->origin, rec->v60[0], rec->v60[1], rec->v60[2]);
+                            }
+                            n = MsCameraMoveCalc(0, &rec->v50[0], &rec->fade[0], rec->v70[0]);
+                            n += MsCameraMoveCalc(0, &rec->v50[1], &rec->fade[1], rec->v70[1]);
+                            n += MsCameraMoveCalc(0, &rec->v50[2], &rec->fade[2], rec->v70[2]);
+                        }
+                        if (n != 0) {
+                            polar = rec->b1;
+                        }
+                        if (polar == 1) {
+                            MsVectorPolar2Rect(rec->v50, rec->origin, rec->v60[0], rec->v60[1], rec->v60[2]);
+                        }
+                        if (rec->b3 != 0) {
+                            MsCameraProcessDirVector(rec);
+                        }
+                        if (cam->bC94 == k) {
+                            for (m = 0; m < 3; m++) {
+                                if (area->v70.f[m] != 0.0) {
+                                    old = rec->v20[m];
+
+                                    rec->v50[m] = old + (rec->v50[m] - old) / area->v70.f[m];
+                                    if (rec->v50[m] != old) {
+                                        rec->b2 = 1;
+                                    }
+                                }
+                            }
+                        }
+                        MMI_COPY_VEC_T0(rec->v20, rec->v50);
+                        MMI_COPY_VEC_T0(area->v80, rec->v50);
+                        for (m = 0; m < 3; m++) {
+                            if (rec->e5B0[m].mode != 0) {
+                                MsShakeParam *sp = &rec->e5B0[m];
+                                float *shake = &rec->v90[m];
+
+                                MsCameraShakeProcess(sp, shake, shake[4]);
+                                shake[4] += shake[8];
+                            }
+                        }
+                        MsAddPoint(rec->v10, rec->v20, rec->v90);
+                        if (cam->fC92 != 0) {
+                            MsScaleAboutPoint(rec->v10, cam->v10, cam->v20);
                         }
                     }
                 }
-            }
-            MMI_ASM_LQ(8, 0, rec->v50); /* DEBT(ORDER) */
-            MMI_ASM_SQ(8, 0, rec->v20);
-            MMI_ASM_LQ(8, 0, rec->v50); /* DEBT(ORDER) */
-            MMI_ASM_SQ(8, 0, area->v80);
-            for (m = 0; m < 3; m++) {
-                if (rec->e5B0[m].mode != 0) {
-                    float *p;
-                    MsCameraShakeProcess(&rec->e5B0[m], p = &rec->v90[m], p[4]);
-                    p[4] += p[8];
+                if (MsBattleSpecialCameraKind() != 0) {
+                    MsSpCameraProcess(cam->rec[0].v10, cam->rec[1].v10, &cam->up);
                 }
+                p = &cam->slotParams[k];
+                cam->bC93 = 1; /* fC9C is an angle: passed as is_ang below, like b4 and b5 of the tracks */
+                cam->fC9C = p->f0;
+                cam->fCA8 = p->screenDepth;
+                cam->wCB4 = p->w10;
+                cam->wCB8[0] = p->w14[0];
+                cam->wCB8[1] = p->w14[1];
+                MsCameraMoveCalc(cam->bC93, &cam->fC9C, &cam->fadeD80[0], cam->fCA0);
+                MsCameraMoveCalc(0, &cam->fCA8, &cam->fadeD80[1], cam->fCAC);
+                if (cam->bC94 == k && area->v70.f[3] != 0.0) {
+                    old = cam->fC98;
+
+                    cam->fC9C = old + (MsNearRag(old, cam->fC9C) - old) / area->v70.f[3];
+                    if (cam->fC9C != old) {
+                        rec->b2 = 1;
+                    }
+                }
+                p->f1C = cam->fC98 = cam->fC9C;
+                if (ms_effect_camera_flag != 0) {
+                    cam->fCA8 = g_MsEffectCameraDepth;
+                } else if (g_MsCameraMatrixOverride != 0) {
+                    cam->fCA8 = g_MsCameraOverrideDepth;
+                }
+                p->f20 = cam->screenDepth = cam->fCA8;
+                scr = &ms_screen[i];
+                scr->f1C = cam->screenDepth;
+                cam->bC94 = k;
             }
-            MsAddPoint(rec->v10, rec->v20, rec->v90);
-            if (cam->fC92 != 0) {
-                MsScaleAboutPoint(rec->v10, cam->v10, cam->v20);
-            }
         }
-        if (MsBattleSpecialCameraKind() != 0) {
-            MsSpCameraProcess(cam->rec[0].v10, cam->rec[1].v10, &cam->up);
-        }
-        cam->bC93 = 1;
-        one = 1;
-        ent = &cam->slotParams[k];
-        cam->wCB4 = ent->w10;
-        cam->fC9C = ent->f0;
-        cam->wCB8[0] = ent->w14[0];
-        cam->fCA8 = ent->screenDepth;
-        cam->wCB8[1] = ent->w14[1];
-        MsCameraMoveCalc(1, &cam->fC9C, &cam->fadeD80[0], cam->fCA0);
-        MsCameraMoveCalc(0, &cam->fCA8, &cam->fadeD80[1], cam->fCAC);
-        if (cam->bC94 == k && area->v70.f[3] != 0.0) {
-            g = cam->fC98;
-            f = g + (MsNearRag(g, cam->fC9C) - g) / area->v70.f[3];
-            cam->fC9C = f;
-            if (f != g) {
-                rec->b2 = one;
-            }
-        }
-        cam->fC98 = cam->fC9C;
-        ent->f1C = cam->fC9C;
-        if (ms_effect_camera_flag != 0) {
-            cam->fCA8 = g_MsEffectCameraDepth;
-        } else if (g_MsCameraMatrixOverride != 0) {
-            cam->fCA8 = g_MsCameraOverrideDepth;
-        }
-        cam->screenDepth = cam->fCA8;
-        ent->f20 = cam->fCA8;
-        cam->bC94 = k;
-        (&ms_screen[i])->f1C = cam->screenDepth;
     }
 }
 
@@ -1814,19 +1800,13 @@ float MsCameraGetScrDpt(void) {
 
 ScriptSpline *MsCameraGetSplineAddress(int side)
 {
-    int screen = ms_screen_now->fC1;
-    u8 *data = (u8 *)&g_MsCameras[screen];
-    sptr area;
+    int id = ms_screen_now->fC1;
+    MsCameraState *cam = &g_MsCameras[id];
+    MsCameraArea *area;
 
     side &= 1;
-    area = MsCameraFindTopSlot(screen);
-    /* DEBT(CAST): byte-addressed lookup preserves the original address calculation. */
-    side *= sizeof(MsCameraTrack);
-    side += offsetof(MsCameraState, rec);
-    data += side;
-    area *= sizeof(MsCameraArea);
-    area += (uptr)data;
-    return ((MsCameraArea *)(area + offsetof(MsCameraTrack, area)))->obj;
+    area = &cam->rec[side].area[MsCameraFindTopSlot(id)];
+    return area->obj;
 }
 
 void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e) {

@@ -92,13 +92,13 @@ overlays/group11/09199/units.json	EgoNdPart_stop	EgoNdPart_stop_thunk
 overlays/group11/09199/units.json	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09208/units.json	EgoNdPart_stop	EgoNdPart_stop_thunk
 overlays/group11/09208/units.json	EgoSe_start	EgoSe_start_thunk
-overlays/group11/09217/ovl_09217_9828.c	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09217/units.json	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09222/ovl_09222_01b08458.c	EgoTrwGdHit_init	EgoTrwGdHit_init_base
 overlays/group11/09222/units.json	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09223/ovl_09223_6fe0.c	EgoVecThrow_init	EgoVecThrow_init_base
 overlays/group11/09223/units.json	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09245/units.json	EgoSe_start	EgoSe_start_thunk
+overlays/group11/09251/ovl_09251_2a78.c	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09306/ovl_09306_9c70.c	EgoOfsIVec_init	EgoOfsIVec_init_base
 overlays/group11/09307/units.json	EgoChr_clear_org_mtx	EgoChr_clear_org_mtx_thunk
 overlays/group11/09307/units.json	EgoChr_detach	EgoChr_restore_thunk

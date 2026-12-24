@@ -13315,12 +13315,9 @@
 0x0056F7C0	D_0056F7C0	g_MsFieldItemWeaponMemLabel	data	rodata
 0x0056F7D0	D_0056F7D0	g_MsImportantTextMemLabel	data	rodata
 0x0056F7E0	D_0056F7E0	g_MsWeaponNameMemLabel	data	rodata
-0x0056F7E8	D_0056F7E8	g_MsBallThrowStepDecay	data	rodata
-0x0056F7F0	D_0056F7F0	g_MsBallReturnStepDecay	data	rodata
 0x0056F7F8	D_0056F7F8	g_MsMemReserveLabel	data	rodata
 0x0056F800	D_0056F800	g_MsMemOverErrMsg	data	rodata
 0x0056F8D0	D_0056F8D0	g_MsRegMotionMemLabel	data	rodata
-0x0056F8D8	D_0056F8D8	g_MsLimitApMultiplierDecay	data	rodata
 0x0056F9F0	D_0056F9F0	g_MsTargetListOverErrMsg	data	rodata
 0x0056FA20	D_0056FA20	g_MsBtlExeDebugFmt	data	rodata
 0x0056FA38	D_0056FA38	g_MsScriptPrintStarFmt	data	rodata

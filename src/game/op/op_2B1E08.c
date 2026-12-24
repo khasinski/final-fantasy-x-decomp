@@ -177,7 +177,7 @@ void op_gs1_transfer(void)
 
 void op_random_seed(void)
 {
-    register int seed __asm__("$3") = rand();
+    register int seed __asm__("$3") = rand(); /* DEBT(REG): the original copies the result to $3 */
 
     VU0_RAND_SEED(seed);
 }
@@ -193,109 +193,149 @@ int op_log2_ceil(int n)
     return i;
 }
 
-/* One quadword of an image load packet. half[2] of BITBLTBUF is the destination base address. */
-typedef union OpImageQuad {
-    u_long128 quad;
-    u16 half[8];
-} OpImageQuad;
+/* One quadword as the DMA controller reads it, so the address is a 32-bit word on every host. */
+typedef struct OpDmaTag {
+    u32 tag;
+    u32 address;
+    u64 upper;
+} OpDmaTag;
+
+/* One upload of the 16x16 block in the scratchpad: transfer registers inline, pixels by reference. */
+typedef struct OpVramTransfer {
+    OpDmaTag count;
+    struct { u64 tag, registers; } gif;
+    union {
+        u_long128 quad;
+        struct {
+            u32 source;
+            u16 destination;
+        } bitblt;
+    } buffer;
+    u_long128 direction;
+    u_long128 imageTag;
+    OpDmaTag reference;
+} OpVramTransfer;
 
 void op_vram_clear(s32 x0, s32 n)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
     s32 xr = x0;
     u16 x;
-    u8 *buf;
-    u8 *p;
-    register u32 k0 __asm__("$4");
+    Qword *buf;
+    OpVramTransfer *packet;
     u8 *tex;
     u8 *c;
-    s32 k;
     s32 i;
+    s32 j;
+    s32 k;
+    register u32 tag __asm__("$4"); /* DEBT(REG): all tag words are built in $4 */
 
-    buf = (u8 *)op_spr_alloc(0xC00);
+    buf = (Qword *)op_spr_alloc(0xC00);
     x = xr;
     sceGsSetDefLoadImage(buf, (s16)x, 1, 0, 0, 0, 0x10, 0x10);
     {
+        u32 offset = 0x80000000;
+
+        tag = 0x30000000;
+        offset |= 0x800;
+        packet = (OpVramTransfer *)(buf + 16);
+        tex = (u8 *)buf + offset;
+        tag |= 5;
         /* DEBT(ORDER): the two constants are built interleaved */
-        u32 k1;
-        k1 = 0x80000000;
-        k0 = 0x30000000;
-        k1 |= 0x800;
-        p = buf + 0x100;
-        tex = buf + k1;
-        k0 |= 5;
-        __asm__("" : "+r"(k1), "+r"(k0), "+r"(p));
-        *(u32 *)p = k0;
-        __asm__("");
+        __asm__("" : "+r"(offset), "+r"(tag), "+r"(packet));
     }
-    *(u32 *)(p + 4) = (u32)(buf - (u8 *)0x80000000);
+    packet->count.tag = tag;
     __asm__(""); /* DEBT(ORDER) */
-    c = (u8 *)(DMA_SCRATCHPAD_CPU(tex) + 0x3F0);
-    for (k = 0x3F0; k >= 0; k -= 0x10) {
-        *(u_long128 *)c = 0;
-        c -= 0x10;
+    packet->count.address = (u32)((u8 *)buf - (u8 *)0x80000000);
+    __asm__(""); /* DEBT(ORDER) */
+    c = (u8 *)DMA_SCRATCHPAD_CPU(tex);
+    for (k = 0; k < 0x400; k += 0x10) {
+        *(u_long128 *)(c + k) = 0;
     }
     for (i = 0; i < n / 32; i++) {
-        s32 j;
         sceGsSyncPath(0, 0);
-        p = buf + 0x110;
+        packet = (OpVramTransfer *)(buf + 17);
         for (j = 0; j < 8; j++) {
-            /* DEBT(REG): the tag words are rebuilt in $4 on every iteration (not hoisted) */
-            MMI_SQ_ZERO(0, p);
-            k0 = 0x10000004;
-            *(u32 *)p = k0;
-            ((OpImageQuad *)(p + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
-            *(u64 *)(p + 0x10) = 0x2000000000000001ULL;
-            *(u64 *)(p + 0x18) = 0xEEEE;
-            ((OpImageQuad *)(p + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
+            MMI_SQ_ZERO(0, packet);
+            tag = 0x10000004;
+            packet->count.tag = tag;
+            packet->buffer.quad = buf[1].ul128;
+            packet->gif.tag = 0x2000000000000001ULL;
+            packet->gif.registers = 0xEEEE;
+            packet->direction = buf[4].ul128;
             __asm__(""); /* DEBT(ORDER) */
-            ((OpImageQuad *)(p + 0x20))->half[2] = x;
-            ((OpImageQuad *)(p + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
-            MMI_SQ_ZERO(0x50, p);
-            k0 = 0x30000040;
-            __asm__("");
-            *(u32 *)(p + 0x50) = k0;
-            *(u32 *)(p + 0x54) = (u32)(uptr)tex;
+            packet->buffer.bitblt.destination = x;
+            packet->imageTag = buf[5].ul128;
+            MMI_SQ_ZERO(0x50, packet);
+            tag = 0x30000040;
+            packet->reference.tag = tag;
+            __asm__(""); /* DEBT(ORDER) */
+            packet->reference.address = (u32)(uptr)tex;
             __asm__(""); /* DEBT(ORDER) */
             x += 4;
-            p += 0x60;
+            packet++;
         }
-        MMI_SQ_ZERO(0, p);
-        k0 = 0x70000000;
-        *(u32 *)p = k0;
+        MMI_SQ_ZERO(0, packet);
+        tag = 0x70000000;
+        packet->count.tag = tag;
         OP_GIF_DMA_KICK(buf);
     }
     sceGsSyncPath(0, 0);
     op_spr_free(0xC00);
 }
 
+/* One quadword of an image load packet. half[2] of BITBLTBUF is the destination base address. */
+typedef union OpImageQuad {
+    u_long128 quad;
+    u16 half[8];
+} OpImageQuad;
+
+/* DMA tag word of a packet: clears its quadword, then stores the word. The word goes through a variable of the caller. */
+#define OP_PACKET_TAG(packet, offset, tag, value) \
+    do { \
+        MMI_SQ_ZERO(offset, packet); \
+        (tag) = (value); \
+        *(u32 *)((packet) + (offset)) = (tag); \
+    } while (0)
+
+/* Head of an image upload: CNT tag, the GIF tag of the setup packet and the A+D address of BITBLTBUF. */
+#define OP_IMAGE_HEAD(packet, setup, tag) \
+    do { \
+        MMI_SQ_ZERO(0, packet); \
+        (tag) = 0x10000004; \
+        *(u32 *)(packet) = (tag); \
+        ((OpImageQuad *)((packet) + 0x20))->quad = ((OpImageQuad *)((setup) + 0x10))->quad; \
+        *(u64 *)((packet) + 0x10) = 0x2000000000000001ULL; \
+        *(u64 *)((packet) + 0x18) = 0xEEEE; \
+    } while (0)
+
 void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
     u8 *buf = (u8 *)op_spr_alloc(0xC00);
-    u32 *p;
+    u8 *p;
     u8 *tex;
     sptr c;
     sptr end;
     s8 r, g, b;
+    u32 tag;
     s32 i;
 
     sceGsSetDefLoadImage(buf, (s16)x, 1, (s16)y, 0, 0, 0x10, 0x10);
     {
         /* DEBT(ORDER): the two constants are built interleaved */
         u32 k1;
-        u32 k0;
         k1 = 0x80000000;
-        k0 = 0x30000000;
+        tag = 0x30000000;
         k1 |= 0x800;
-        p = (u32 *)(buf + 0x100);
+        p = buf + 0x100;
         tex = buf + k1;
-        k0 |= 5;
-        __asm__("" : "+r"(k1), "+r"(k0), "+r"(p));
-        p[0] = k0;
+        tag |= 5;
+        __asm__("" : "+r"(k1), "+r"(tag), "+r"(p));
+        *(u32 *)p = tag;
         __asm__("");
     }
-    p[1] = buf - (u8 *)0x80000000;
+    *(u32 *)(p + 4) = buf - (u8 *)0x80000000;
     __asm__(""); /* DEBT(ORDER) */
     c = DMA_SCRATCHPAD_CPU(tex);
     r = col;
@@ -315,33 +355,20 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         c += 9;
     } while (c < end);
     for (i = 0; i < n / 32; i++) {
-        u8 *q;
-        register s32 j __asm__("$3"); /* DEBT(REG) */
-        u32 k;
+        s32 j;
         sceGsSyncPath(0, 0);
-        q = buf + 0x110;
+        p = buf + 0x110;
         for (j = 7; j >= 0; j--) {
-            MMI_SQ_ZERO(0, q);
-            k = 0x10000004;
-            *(u32 *)q = k;
-            ((OpImageQuad *)(q + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
-            *(u64 *)(q + 0x10) = 0x2000000000000001ULL;
-            *(u64 *)(q + 0x18) = 0xEEEE;
-            ((OpImageQuad *)(q + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
-            __asm__(""); /* DEBT(ORDER) */
-            ((OpImageQuad *)(q + 0x20))->half[2] = x;
-            ((OpImageQuad *)(q + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
-            MMI_SQ_ZERO(0x50, q);
-            k = 0x30000030;
-            *(u32 *)(q + 0x50) = k;
-            __asm__(""); /* DEBT(ORDER) */
-            *(u32 *)(q + 0x54) = (u32)(uptr)tex;
+            OP_IMAGE_HEAD(p, buf, tag);
+            ((OpImageQuad *)(p + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
+            ((OpImageQuad *)(p + 0x20))->half[2] = x;
+            ((OpImageQuad *)(p + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
+            OP_PACKET_TAG(p, 0x50, tag, 0x30000030);
+            *(u32 *)(p + 0x54) = (u32)(uptr)tex;
             x += 4;
-            q += 0x60;
+            p += 0x60;
         }
-        MMI_SQ_ZERO(0, q);
-        k = 0x70000000;
-        *(u32 *)q = k;
+        OP_PACKET_TAG(p, 0, tag, 0x70000000);
         OP_GIF_DMA_KICK(buf);
     }
     sceGsSyncPath(0, 0);
@@ -409,7 +436,7 @@ void op_ot_draw(void) {
     if (g_OpSysFlags.b[7] != 0) {
         op_wot_chain_init();
     }
-    EE_PROTO(int (*)(), op_func_before_wot_run)();
+    op_func_before_wot_run();
     if (g_OpSysFlags.b[7] != 0) {
         sceGsSyncPath(0, 0);
         FlushCache(0);
@@ -419,7 +446,7 @@ void op_ot_draw(void) {
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
     sceGsSyncPath(0, 0);
-    EE_PROTO(int (*)(), op_func_final_run)();
+    op_func_final_run();
     g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
@@ -492,29 +519,32 @@ typedef struct OpBucket10 {
     u32 pad;
 } OpBucket10;
 
+/* Makes a packet the newest one of its bucket. */
+#define OP_BUCKET_APPEND(bucket, packet) \
+    do { \
+        (packet)->next = (bucket) + 1; \
+        (bucket)->last = (packet); \
+    } while (0)
+
 static inline void link_ordered_packet(OpChain10 *pkt_, int priority, OpChain10 *table, int limit)
 {
     /* DEBT(REG): Scale the bucket index in v1. */
     register int p __asm__("$3") = priority;
     /* DEBT(REG): Form the bucket address in v0. */
     register OpBucket10 *head __asm__("$2");
-    /* DEBT(REG): Reuse a1 for the tail once the packet length is stored. */
-    register OpBucket10 *last __asm__("$5");
+    OpBucket10 *last;
     OpBucket10 *pkt = (OpBucket10 *)pkt_;
 
-    head = (OpBucket10 *)table;
     if (p >= limit) {
         p = limit - 1;
     }
-    p <<= 4;
-    head = (OpBucket10 *)(p + (sptr)head);
+    head = (OpBucket10 *)table;
+    p *= sizeof(OpBucket10);
+    head = (OpBucket10 *)((u8 *)head + p);
 
     last = head->last;
     last->next = pkt;
-    /* DEBT(ORDER): Link the previous tail before setting the new packet link. */
-    __asm__("");
-    pkt->next = head + 1;
-    head->last = pkt;
+    OP_BUCKET_APPEND(head, pkt);
 }
 
 void op_packet_add_wot(OpChain10 *pkt, int qwc, int prio, int unused)
@@ -560,8 +590,8 @@ void op_ot_chain_check(void)
             DebugPrintf(g_OpOtChainCodeErrMsg);
             DebugPrintf(g_OpOtChainOldAddrFmt, prev);
             DebugPrintf(g_OpOtChainNowAddrFmt, p);
-            *(volatile OpChain10 **)0x70003F80 = prev; /* volatile: EE scratchpad RAM (HW SPR) */
-            *(volatile OpChain10 **)0x70003F90 = p; /* volatile: EE scratchpad RAM (HW SPR) */
+            *(OpChain10 **)0x70003F80 = prev; /* for the crash dump */
+            *(OpChain10 **)0x70003F90 = p;
             MIPS_CRASH();
         }
         prev = p;
@@ -610,12 +640,14 @@ void op_func_after_ot3d_run(void) {
     op_func_ot(OP_TIMED_BANK_1);
 }
 
-void op_func_before_wot_run(void) {
+int op_func_before_wot_run(void) {
     op_func_ot(OP_TIMED_BANK_2);
+    NO_RESULT;
 }
 
-void op_func_final_run(void) {
+int op_func_final_run(void) {
     op_func_ot(OP_TIMED_BANK_3);
+    NO_RESULT;
 }
 
 s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank)
@@ -623,16 +655,19 @@ s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 ban
     s8 *p = &g_OpTimedActiveIds[bank];
     s8 *end = p + OP_TIMED_BANK_SIZE;
     OpTimedCallback *e;
+    s8 active;
     s8 id;
 
     do {
-        if (*p < 0) {
-            goto search; /* DEBT(GOTO): preserve ee-gcc CFG */
+        active = *p;
+        if (active < 0) {
+            break;
         }
         p++;
     } while ((sptr)p < (sptr)end);
-    return -1;
-search:
+    if (active >= 0) {
+        return -1;
+    }
     e = &g_OpTimedCallbacks[bank];
     for (id = 0; id < OP_TIMED_BANK_SIZE; id++, e++) {
         if (e->fn == 0) {

@@ -109,8 +109,9 @@ void op_oef2_set(void *a, void *b)
             if (ep->type == OEF2_CUE_SEP) {
                 s32 bankRef = ep->bankRef.encoded;
                 if (bankRef < 0 && bankRef != (s32)0x80000000) {
-                    /* DEBT(CAST): Direct cue indexing reverses the EE address operands. */
-                    ep->bankRef.encoded = ((Oef2SoundCue *)((u8 *)base + ((bankRef & 0xFF) << 4)))->bankRef.encoded;
+                    Oef2SoundCue *source = &base[bankRef & 0xFF];
+
+                    ep->bankRef.encoded = source->bankRef.encoded;
                 }
             }
         }
@@ -151,7 +152,7 @@ void op_oef2_set2_16(char *a) {
 void *op_oef2_a_get(Oef2Hdr *base, int b, int c)
 {
     u32 idx = c & 0xFF;
-    register u32 off __asm__("$2");
+    register u32 off __asm__("$2"); /* DEBT(REG): one variable for the limit and for the table offset, in $2 */
 
     switch (b) {
     case 2: {

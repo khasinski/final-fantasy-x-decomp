@@ -18,7 +18,6 @@ extern int g_SceSifRpcInitFlag;
 extern SifRpcPkt g_SifRpcPktTable[SIF_RPC_PACKET_COUNT];
 extern SifRpcPkt g_SifRpcRdataTable[SIF_RPC_PACKET_COUNT];
 extern SifRpcPkt g_SifRpcClientTable[SIF_RPC_PACKET_COUNT];
-void sceSifSetReg(u32, int);
 void _request_end(void *packet, void *context);
 void _request_rdata(void *packet, void *context);
 void _request_bind(void *packet, void *context);

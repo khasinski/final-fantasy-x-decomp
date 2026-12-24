@@ -8,6 +8,29 @@ static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
     return (TrailPoint4 *)(index * sizeof(TrailPoint4) + (uptr)trail + ((u8 *)&((ModelTrail *)0)->pos - (u8 *)0));
 }
 
+static __inline__ TrailFrame *tickModelTrail(ModelTrail *tr)
+{
+    TrailFrame *fr = &tr->res->frames[tr->frame];
+    if (tr->active != 0) {
+        tr->timer -= 512;
+        if (tr->timer <= 0) {
+            tr->frame++;
+            if (tr->frame >= tr->res->count) {
+                if (fr->flags & 0x80) {
+                    tr->frame = 0;
+                } else {
+                    tr->frame--;
+                    tr->active = 0;
+                    return fr;
+                }
+            }
+            fr = &tr->res->frames[tr->frame];
+            tr->timer = fr->duration;
+        }
+    }
+    return fr;
+}
+
 extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
@@ -33,25 +56,7 @@ void model_trail_draw(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
     TrailFrame *fr;
 
     effect_copy_screen_camera_mtx(m1, m2);
-    fr = &tr->res->frames[tr->frame];
-    if (tr->active != 0) {
-        tr->timer -= 512;
-        if (tr->timer <= 0) {
-            tr->frame++;
-            if (tr->frame >= tr->res->count) {
-                if (fr->flags & 0x80) {
-                    tr->frame = 0;
-                } else {
-                    tr->frame--;
-                    tr->active = 0;
-                    goto done_anim; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            fr = &tr->res->frames[tr->frame];
-            tr->timer = fr->duration;
-        }
-    }
-done_anim:
+    fr = tickModelTrail(tr);
     {
         TrailPoint4 *dst = trailPosition(tr, tr->head);
         draw = &g_shape_draw_work;
@@ -94,10 +99,10 @@ done_anim:
                 }
                 if (segLen != 0.0f) {
 draw_step:
-                    draw->color.channel[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
-                    draw->color.channel[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
-                    draw->color.channel[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
-                    draw->color.channel[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
+                    SHAPE_RGBA(*draw)[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
+                    SHAPE_RGBA(*draw)[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
+                    SHAPE_RGBA(*draw)[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
+                    SHAPE_RGBA(*draw)[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
                     if (acc >= segLen) {
                         MMI_COPY_VEC_A3(&interp, &p0);
@@ -120,7 +125,7 @@ draw_step:
                         sceVu0MulMatrix(mat0, m1, mat0);
                     }
 
-                    if (draw->color.channel[3] != 0) {
+                    if (SHAPE_RGBA(*draw)[3] != 0) {
                         draw->packet = op_shape_draw((u8 *)tr->res + fr->shapeOffset, draw);
                     }
                 } else {

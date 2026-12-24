@@ -522,7 +522,7 @@ int MsSystemMessageCheck(void) {
 
 int MsGetMonsterCapture(int i)
 {
-    return g_SaveData.history.monsterCaptures[i & 0xFFF];
+    return saveCaptureCounts(&g_SaveData)[i & 0xFFF];
 }
 
 void MsSetMonsterCheck(int i, u16 *bits)
@@ -554,7 +554,7 @@ int AddMonsterCapture(int idx, int delta)
         if (v > 10) {
             v = 10;
         }
-        g_SaveData.history.monsterCaptures[i] = v;
+        saveCaptureCounts(&g_SaveData)[i] = v;
     }
     return v;
 }
@@ -627,64 +627,58 @@ W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx)
 void func_001E1C68(void) {
 }
 
+/* Motion table of a character: sorted entries, each with the offset of a list of offsets to records. */
+typedef struct MotBinEntry {
+    u16 id;
+    u16 offset;
+} MotBinEntry;
+
 int MsMotBinFrame(int arg0, BtlChr *chr, int key, int val)
 {
     int ret = 0;
-    register u8 *p0 __asm__("$2") = (u8 *)chr->motionBinEntry;
-    if (p0 != 0) {
-        u8 *base = p0;
+    u16 *p = chr->motionBinEntry;
+
+    if (p != 0) {
+        u8 *base = (u8 *)p;
         int lo = 0;
-        register u16 *tbl __asm__("$5") = (u16 *)(base + 2);
-        register int cnt __asm__("$2") = *(u16 *)base;
-        register int hi __asm__("$10") = cnt - 1;
-        u16 *found = 0;
-        if (hi >= 0) {
-            register int s __asm__("$2") = hi + ((u32)hi >> 31);
-            int mid;
-            u16 *ent;
-            goto loop_mid; /* DEBT(GOTO): preserve ee-gcc CFG */
-            for (;;) {
-                if (key < ent[0]) {
-                    hi = mid - 1;
-                } else {
-                    lo = mid + 1;
-                }
-                if (lo > hi) {
-                    break;
-                }
-                s = lo + hi;
-                s = s + ((u32)s >> 31);
-            loop_mid:
-                mid = s >> 1;
-                {
-                    register uptr off __asm__("$3") = (u32)mid * 4;
-                    ent = (u16 *)(off + (uptr)tbl);
-                }
-                if (ent[0] == key) {
-                    found = ent;
-                    break;
-                }
+        int hi = *p++ - 1;
+        MotBinEntry *entries = (MotBinEntry *)p;
+        MotBinEntry *found = 0;
+
+        while (lo <= hi) {
+            int mid = (lo + hi) / 2;
+            int id = entries[mid].id;
+
+            if (id == key) {
+                found = &entries[mid];
+                break;
+            }
+            if (key < id) {
+                hi = mid - 1;
+            } else {
+                lo = mid + 1;
             }
         }
         if (found != 0) {
+            u16 *offsets;
             int i;
-            found = (u16 *)(base + found[1]);
-            base = (u8 *)found;
-            hi = *(u16 *)base;
-            found++;
-            for (i = 0; i < hi; i++, found++) {
-                u8 *rec = base + *found;
-                u16 *p = (u16 *)(rec + 4);
+
+            base += found->offset;
+            offsets = (u16 *)base;
+            hi = *offsets++;
+            for (i = 0; i < hi; i++, offsets++) {
+                u8 *rec = base + *offsets;
+                u16 *values = (u16 *)(rec + 4);
                 int j;
                 for (j = 0; j < rec[1]; j++) {
-                    u16 v = *p++;
+                    u16 v = *values++;
                     if (v == 0xFFFF || v == val) {
                         ret = rec[0];
                         break;
                     }
                 }
                 for (j = 0; j < rec[2]; j++) {
-                    u16 v = *p++;
+                    u16 v = *values++;
                     if (v == 0xFFFF || v == val) {
                         ret = 0;
                         break;

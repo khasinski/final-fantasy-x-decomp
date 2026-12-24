@@ -18,6 +18,6 @@ extern void EgoCtrl_visit(void *);
 extern void EgoTaskTag_run_tasks(void *);
 extern unsigned char g_sym_0830[];
 extern unsigned char g_sym_0a78[];
-extern unsigned char g_sym_0cb0[];
+extern unsigned char g_target_center[];
 
 #endif /* OVL_09647_EXTERNS_H */

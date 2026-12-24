@@ -9,14 +9,6 @@ typedef struct EgoActorMotion {
     EgoChr *chr;                /* 0x20 */
 } EgoActorMotion;
 
-/* Task that moves a transform up, then sideways; see ego_rise_and_drift_task. */
-typedef struct EgoRiseAndDrift {
-    EgoTask task;
-    u32 state;                  /* 0x18 */
-    u8 pad1C[0x10];
-    EgoStdMat *transform;       /* 0x2C */
-} EgoRiseAndDrift;
-
 typedef struct SparkDeathScene {
     EgoTask task;
     u32 state;                  /* 0x0018 */
@@ -52,7 +44,6 @@ typedef char SparkDeathSceneLayout[
 
 extern s32 Ch_EffectGetEffectLevel(struct Chr *chr);
 extern void Ch_EffectSetEffectLevel(struct Chr *, int);
-extern void ego_rise_and_drift_start(EgoRiseAndDrift *, EgoStdMat *);
 extern void ego_spark_shower_start(EgoSparkShower *, EgoChr *);
 extern void ego_actor_motion_start(EgoActorMotion *, EgoChr *);
 

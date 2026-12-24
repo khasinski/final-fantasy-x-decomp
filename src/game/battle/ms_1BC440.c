@@ -566,18 +566,16 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 11: {
-        register u32 mask __asm__("$20"); /* DEBT(REG): keep the participation mask in s4 across monster lookups. */
         res = btl.selection.monsters;
         cnt = 8;
         id = 0;
         n = 0;
-        mask = BATTLE_ACTIVE_OR_SCRIPT_MASK;
         for (; id < 8; id++) {
             BtlChr *c = MsGetMon(id);
             if (c->inUse == 0) continue;
             if (c->condition.bytes.escaped != 0) continue;
-            if ((c->participation.packed & mask) == 0) continue;
-            res[n++] = id + 0x14;
+            if ((c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) == 0) continue;
+            btl.selection.monsters[n++] = id + 0x14;
         }
         for (; n < 8; n++) {
             btl.selection.monsters[n] = 0xFF;
@@ -803,7 +801,7 @@ void MsSetSaveParty(void) {
 
 void MsSetSaveOutParty(void) {
     SaveData *s = &g_SaveData;
-    u8 *d = s->party.reserve;
+    u8 *d = &s->party.members[3];
     int i;
 
     for (i = 0; i < 17; i++) {
@@ -972,78 +970,99 @@ SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out);
 
 void MsSetSaveParam(int id)
 {
-    PartyStatBlock a;
-    PartyStatBlock pct;
-    PartyStatBlock st;
-    PartySlot *p = &g_SavePartySlots[id];
-    int i = 0, j = 0, k = 0; /* DEBT(FAKE): preserve the spill order of the three stat blocks. */
-    int max;
+    PartyStatBlock stat;
+    PartyStatBlock percents;
+    PartyStatBlock sum;
+    PartySlot *slot = &g_SavePartySlots[id];
+    int i;
+    int j;
+    int k;
+    int limit;
+    BattleDamagePercent *mods;
 
     for (i = 0; i < 14; i++) {
-        a.values[i] = 0;
-        pct.values[i] = 0;
+        stat.values[i] = 0;
+        percents.values[i] = 0;
     }
     if (id >= 8) {
-        BattlePlayerData *e = MsGetExcelData(id, btl.playerTable, 0);
-        int sum;
-        int n;
+        BattlePlayerData *data = MsGetExcelData(id, btl.playerTable, 0);
+        int total;
+        int level;
 
-        MsGetChrAbilityMap(1, &st);
-        st.fields.maxHp = MsCheckRange(st.fields.maxHp, 0, 9999);
-        st.fields.maxMp = MsCheckRange(st.fields.maxMp, 0, 999);
-        st.fields.stats[0] = MsCheckRange(st.fields.stats[0], 1, 255);
-        st.fields.stats[1] = MsCheckRange(st.fields.stats[1], 1, 255);
-        st.fields.stats[2] = MsCheckRange(st.fields.stats[2], 1, 255);
-        st.fields.stats[3] = MsCheckRange(st.fields.stats[3], 1, 255);
-        st.fields.stats[4] = MsCheckRange(st.fields.stats[4], 1, 255);
-        st.fields.stats[5] = MsCheckRange(st.fields.stats[5], 1, 255);
-        st.fields.stats[6] = MsCheckRange(st.fields.stats[6], 0, 255);
-        st.fields.stats[7] = MsCheckRange(st.fields.stats[7], 1, 255);
-        sum = st.fields.stats[0] + st.fields.stats[1] + st.fields.stats[2] + st.fields.stats[3] + st.fields.stats[4] + st.fields.stats[6] + st.fields.stats[7] + st.fields.maxHp / 100 + st.fields.maxMp / 10;
-        a.fields.maxHp = sum * e->hpMultiplier + st.fields.maxHp * e->summonerHpPercent / 100;
-        a.fields.maxMp = sum * e->mpMultiplierTenths / 10 + st.fields.maxMp * e->summonerMpPercent / 100;
-        a.fields.stats[0] = sum / e->growth[0].divisor + st.fields.stats[0] * e->growth[0].summonerTenths / 10;
-        a.fields.stats[1] = sum / e->growth[1].divisor + st.fields.stats[1] * e->growth[1].summonerTenths / 10;
-        a.fields.stats[2] = sum / e->growth[2].divisor + st.fields.stats[2] * e->growth[2].summonerTenths / 10;
-        a.fields.stats[3] = sum / e->growth[3].divisor + st.fields.stats[3] * e->growth[3].summonerTenths / 10;
-        a.fields.stats[4] = sum / e->growth[4].divisor + st.fields.stats[4] * e->growth[4].summonerTenths / 10;
-        a.fields.stats[5] = st.fields.stats[5];
-        a.fields.stats[6] = sum / e->growth[5].divisor + st.fields.stats[6] * e->growth[5].summonerTenths / 10;
-        a.fields.stats[7] = sum / e->growth[6].divisor + st.fields.stats[7] * e->growth[6].summonerTenths / 10;
-        n = (u32)g_SaveMenu.battleCount / 30;
-        if (n > 0) {
-            AeonStatMinimum *q;
+        MsGetChrAbilityMap(1, &sum);
+        sum.fields.maxHp = MsCheckRange(sum.fields.maxHp, 0, 9999);
+        sum.fields.maxMp = MsCheckRange(sum.fields.maxMp, 0, 999);
+        sum.fields.stats[0] = MsCheckRange(sum.fields.stats[0], 1, 255);
+        sum.fields.stats[1] = MsCheckRange(sum.fields.stats[1], 1, 255);
+        sum.fields.stats[2] = MsCheckRange(sum.fields.stats[2], 1, 255);
+        sum.fields.stats[3] = MsCheckRange(sum.fields.stats[3], 1, 255);
+        sum.fields.stats[4] = MsCheckRange(sum.fields.stats[4], 1, 255);
+        sum.fields.stats[5] = MsCheckRange(sum.fields.stats[5], 1, 255);
+        sum.fields.stats[6] = MsCheckRange(sum.fields.stats[6], 0, 255);
+        sum.fields.stats[7] = MsCheckRange(sum.fields.stats[7], 1, 255);
+        total = sum.fields.stats[0] + sum.fields.stats[1] + sum.fields.stats[2] + sum.fields.stats[3] + sum.fields.stats[4] + sum.fields.stats[6] + sum.fields.stats[7] + sum.fields.maxHp / 100 + sum.fields.maxMp / 10;
+        stat.fields.maxHp = total * data->hpMultiplier + sum.fields.maxHp * data->summonerHpPercent / 100;
+        stat.fields.maxMp = total * data->mpMultiplierTenths / 10 + sum.fields.maxMp * data->summonerMpPercent / 100;
+        stat.fields.stats[0] = total / data->growth[0].divisor + sum.fields.stats[0] * data->growth[0].summonerTenths / 10;
+        stat.fields.stats[1] = total / data->growth[1].divisor + sum.fields.stats[1] * data->growth[1].summonerTenths / 10;
+        stat.fields.stats[2] = total / data->growth[2].divisor + sum.fields.stats[2] * data->growth[2].summonerTenths / 10;
+        stat.fields.stats[3] = total / data->growth[3].divisor + sum.fields.stats[3] * data->growth[3].summonerTenths / 10;
+        stat.fields.stats[4] = total / data->growth[4].divisor + sum.fields.stats[4] * data->growth[4].summonerTenths / 10;
+        stat.fields.stats[5] = sum.fields.stats[5];
+        stat.fields.stats[6] = total / data->growth[5].divisor + sum.fields.stats[6] * data->growth[5].summonerTenths / 10;
+        stat.fields.stats[7] = total / data->growth[6].divisor + sum.fields.stats[7] * data->growth[6].summonerTenths / 10;
+        level = (u32)g_SaveMenu.battleCount / 30;
+        if (level > 0) {
+            AeonStatMinimum *minimum;
 
-            if (n > 20) {
-                n = 20;
+            if (level > 20) {
+                level = 20;
             }
-            q = MsGetExcelData((n - 1) * 10 + id - 8, btl.aeonMinimumTable, 0);
-            if (a.fields.maxHp < q->hp) a.fields.maxHp = q->hp;
-            if (a.fields.maxMp < q->mp) a.fields.maxMp = q->mp;
-            if (a.fields.stats[0] < q->strength) a.fields.stats[0] = q->strength;
-            if (a.fields.stats[1] < q->defense) a.fields.stats[1] = q->defense;
-            if (a.fields.stats[2] < q->magic) a.fields.stats[2] = q->magic;
-            if (a.fields.stats[3] < q->magicDefense) a.fields.stats[3] = q->magicDefense;
-            if (a.fields.stats[7] < q->accuracy) a.fields.stats[7] = q->accuracy;
-            if (a.fields.stats[6] < q->evasion) a.fields.stats[6] = q->evasion;
-            if (a.fields.stats[4] < q->agility) a.fields.stats[4] = q->agility;
+            minimum = MsGetExcelData((level - 1) * 10 + id - 8, btl.aeonMinimumTable, 0);
+            if (stat.fields.maxHp < minimum->hp) {
+                stat.fields.maxHp = minimum->hp;
+            }
+            if (stat.fields.maxMp < minimum->mp) {
+                stat.fields.maxMp = minimum->mp;
+            }
+            if (stat.fields.stats[0] < minimum->strength) {
+                stat.fields.stats[0] = minimum->strength;
+            }
+            if (stat.fields.stats[1] < minimum->defense) {
+                stat.fields.stats[1] = minimum->defense;
+            }
+            if (stat.fields.stats[2] < minimum->magic) {
+                stat.fields.stats[2] = minimum->magic;
+            }
+            if (stat.fields.stats[3] < minimum->magicDefense) {
+                stat.fields.stats[3] = minimum->magicDefense;
+            }
+            if (stat.fields.stats[7] < minimum->accuracy) {
+                stat.fields.stats[7] = minimum->accuracy;
+            }
+            if (stat.fields.stats[6] < minimum->evasion) {
+                stat.fields.stats[6] = minimum->evasion;
+            }
+            if (stat.fields.stats[4] < minimum->agility) {
+                stat.fields.stats[4] = minimum->agility;
+            }
         }
-        a.fields.maxHp += p->baseHp;
-        a.fields.maxMp += p->baseMp;
-        a.fields.stats[0] += p->baseStats[0];
-        a.fields.stats[1] += p->baseStats[1];
-        a.fields.stats[2] += p->baseStats[2];
-        a.fields.stats[3] += p->baseStats[3];
-        a.fields.stats[4] += p->baseStats[4];
-        a.fields.stats[5] += p->baseStats[5];
-        a.fields.stats[6] += p->baseStats[6];
-        a.fields.stats[7] += p->baseStats[7];
+        stat.fields.maxHp += slot->baseHp;
+        stat.fields.maxMp += slot->baseMp;
+        stat.fields.stats[0] += slot->baseStats[0];
+        stat.fields.stats[1] += slot->baseStats[1];
+        stat.fields.stats[2] += slot->baseStats[2];
+        stat.fields.stats[3] += slot->baseStats[3];
+        stat.fields.stats[4] += slot->baseStats[4];
+        stat.fields.stats[5] += slot->baseStats[5];
+        stat.fields.stats[6] += slot->baseStats[6];
+        stat.fields.stats[7] += slot->baseStats[7];
     } else {
-        SphereGridBonuses *w = MsGetChrAbilityMap(id, &a);
+        SphereGridBonuses *grid = MsGetChrAbilityMap(id, &stat);
 
-        if (w != 0) {
+        if (grid != 0) {
             for (i = 0; i < 6; i++) {
-                p->commandBits[i] |= w->commandBits[i];
+                slot->commandBits[i] |= grid->commandBits[i];
             }
         }
     }
@@ -1054,36 +1073,29 @@ void MsSetSaveParam(int id)
             }
         }
     }
-    {
-        u16 *d = p->abilityFlags;
-
-        for (k = 2; k >= 0; k--) {
-            d[k] = 0;
-        }
+    for (k = 0; k < 3; k++) {
+        slot->abilityFlags[k] = 0;
     }
     for (i = 0; i < 2; i++) {
-        SaveEquipment *w = MsGetSaveWeapon(i == 0 ? p->weapon : p->armor, 0);
+        SaveEquipment *equip = MsGetSaveWeapon(i == 0 ? slot->weapon : slot->armor, 0);
 
-        if (w != 0) {
+        if (equip != 0) {
             for (j = 0; j < 4; j++) {
-                int ab = w->abilities[j];
+                u16 ability = equip->abilities[j];
 
-                if (ab != 0 && ab != 0xFF) {
-                    BattleAutoAbility *g = MsGetExcelData(ab & 0xFFF, btl.autoAbilityTable, 0);
-                    int bits, v;
+                if (ability != 0 && ability != 0xFF) {
+                    BattleAutoAbility *autoAbility = MsGetExcelData(ability & 0xFFF, btl.autoAbilityTable, 0);
+                    int mask;
+                    int percent;
 
-                    {
-                        u16 *d = p->abilityFlags;
-
-                        for (k = 0; k < 3; k++) {
-                            d[k] |= g->abilityFlags[k];
-                        }
+                    for (k = 0; k < 3; k++) {
+                        slot->abilityFlags[k] |= autoAbility->abilityFlags[k];
                     }
-                    bits = g->statMask;
-                    v = g->statPercent;
+                    mask = autoAbility->statMask;
+                    percent = autoAbility->statPercent;
                     for (k = 0; k < 14; k++) {
-                        if ((bits >> k) & 1) {
-                            pct.values[k] += v;
+                        if ((mask >> k) & 1) {
+                            percents.values[k] += percent;
                         }
                     }
                 }
@@ -1091,38 +1103,38 @@ void MsSetSaveParam(int id)
         }
     }
     for (k = 0; k < 14; k++) {
-        if (pct.values[k] != 0) {
-            a.values[k] += a.values[k] * pct.values[k] / 100;
+        if (percents.values[k] != 0) {
+            stat.values[k] += stat.values[k] * percents.values[k] / 100;
         }
     }
-    {
-        BattleDamagePercent *mod = &g_MsDamagePercentMods[id];
-        mod->physicalBoost = pct.fields.physicalBoost;
-        mod->magicBoost = pct.fields.magicBoost;
-        mod->physicalReduction = pct.fields.physicalReduction;
-        mod->magicReduction = pct.fields.magicReduction;
+    mods = &g_MsDamagePercentMods[id];
+    mods->physicalBoost = percents.fields.physicalBoost;
+    mods->magicBoost = percents.fields.magicBoost;
+    mods->physicalReduction = percents.fields.physicalReduction;
+    mods->magicReduction = percents.fields.magicReduction;
+    if ((slot->abilityFlags[1] >> BTL_AB1_BREAK_HP_LIMIT) & 1) {
+        limit = 99999;
+    } else {
+        limit = 9999;
     }
-    max = 9999;
-    if ((p->abilityFlags[1] >> BTL_AB1_BREAK_HP_LIMIT) & 1) {
-        max = 99999;
+    slot->maxHp = MsCheckRange(stat.fields.maxHp, 0, limit);
+    if ((slot->abilityFlags[1] >> BTL_AB1_BREAK_MP_LIMIT) & 1) {
+        limit = 9999;
+    } else {
+        limit = 999;
     }
-    p->maxHp = MsCheckRange(a.fields.maxHp, 0, max);
-    max = 999;
-    if ((p->abilityFlags[1] >> BTL_AB1_BREAK_MP_LIMIT) & 1) {
-        max = 9999;
-    }
-    p->maxMp = MsCheckRange(a.fields.maxMp, 0, max);
-    p->stats[0] = MsCheckRange(a.fields.stats[0], 1, 255);
-    p->stats[1] = MsCheckRange(a.fields.stats[1], 1, 255);
-    p->stats[2] = MsCheckRange(a.fields.stats[2], 1, 255);
-    p->stats[3] = MsCheckRange(a.fields.stats[3], 1, 255);
-    p->stats[4] = MsCheckRange(a.fields.stats[4], 1, 255);
-    p->stats[5] = MsCheckRange(a.fields.stats[5], 1, 255);
-    p->stats[6] = MsCheckRange(a.fields.stats[6], 0, 255);
-    p->stats[7] = MsCheckRange(a.fields.stats[7], 1, 255);
-    p->hp = MsCheckRange(p->hp, 0, p->maxHp);
-    p->mp = MsCheckRange(p->mp, 0, p->maxMp);
-    if (MsGetSavePlyJoin(id) != 0 && ((p->abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
+    slot->maxMp = MsCheckRange(stat.fields.maxMp, 0, limit);
+    slot->stats[0] = MsCheckRange(stat.fields.stats[0], 1, 255);
+    slot->stats[1] = MsCheckRange(stat.fields.stats[1], 1, 255);
+    slot->stats[2] = MsCheckRange(stat.fields.stats[2], 1, 255);
+    slot->stats[3] = MsCheckRange(stat.fields.stats[3], 1, 255);
+    slot->stats[4] = MsCheckRange(stat.fields.stats[4], 1, 255);
+    slot->stats[5] = MsCheckRange(stat.fields.stats[5], 1, 255);
+    slot->stats[6] = MsCheckRange(stat.fields.stats[6], 0, 255);
+    slot->stats[7] = MsCheckRange(stat.fields.stats[7], 1, 255);
+    slot->hp = MsCheckRange(slot->hp, 0, slot->maxHp);
+    slot->mp = MsCheckRange(slot->mp, 0, slot->maxMp);
+    if (MsGetSavePlyJoin(id) != 0 && ((slot->abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
         g_BtlEncountOn = 0;
     }
 }
@@ -1314,42 +1326,30 @@ int MsGetSaveCommand(int id, int cmd) {
     return r;
 }
 
-typedef struct {
-    u8 pad0[0x50];
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 pad60[0x34];
-} PartySlotInfo;
-
-typedef struct {
-    u8 pad0[0x55CC];
-    PartySlotInfo slot[18];
-} SaveDataInfoView;
-
-extern SaveDataInfoView _sd_info_view __asm__("g_SaveData");
-
 int MsSaveAddInfoData(int id, int kind) {
-    register int ret __asm__("$4") = 0;
+    int ret = 0;
 
     if (id < 0x12 && (u8)g_BtlBattleType != 2) {
         switch (kind) {
         case 0:
-            ret = MsCheckRange(_sd_info_view.slot[id].f50 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f50 = ret;
+            ret = g_SaveData.slot[id].battles;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].battles = ret;
             break;
         case 1:
-            ret = MsCheckRange(_sd_info_view.slot[id].f54 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f54 = ret;
+            ret = g_SaveData.slot[id].kills;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].kills = ret;
             break;
         case 2:
-            ret = MsCheckRange(_sd_info_view.slot[id].f58 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f58 = ret;
+            ret = g_SaveData.slot[id].knockouts;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].knockouts = ret;
             break;
         case 3:
-            ret = MsCheckRange(_sd_info_view.slot[id].f5C + 1, 0, 999999999);
-            _sd_info_view.slot[id].f5C = ret;
+            ret = g_SaveData.slot[id].overdriveFills;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].overdriveFills = ret;
             break;
         }
     }

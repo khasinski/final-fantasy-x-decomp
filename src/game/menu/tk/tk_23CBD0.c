@@ -76,7 +76,7 @@ SaveSummary *TkMenuGetSaveFileInfo(int n)
     } else {
         i = 0;
     }
-    return &((SaveSummary *)0x1D5E400)[i];
+    return &MENU_SAVE_LIST[i];
 }
 
 extern char g_MenuSaveNumber3DigitFmt[], g_MenuSaveNumber2DigitFmt[], g_MenuSaveSjisSpaceSlash[];
@@ -146,8 +146,9 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
         TOMesToSjis(AtelGetSaveDicName(area, MsGetSaveConfigEnglish()), buf);
         strcat(dst, buf);
     } else {
-        u8 *tbl = (u8 *)MacroDic_SaveDicSection(MsGetSaveConfigEnglish());
-        TOMesToSjis(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
+        u16 *dic = MacroDic_SaveDicSection(MsGetSaveConfigEnglish()); /* two offsets for each name */
+
+        TOMesToSjis((u8 *)dic + dic[area * 2 + 1], buf);
         strcat(dst, buf);
     }
 }
@@ -217,13 +218,13 @@ void MenuSave_DicText(char *arg0, int arg1, int arg2, int arg3);
 typedef struct McIconSys {
     u8 head[4];
     u8 pad4[2];
-    u16 h6;
+    u16 newLine;       /* byte of the title where the second line begins */
     u8 pad8[4];
-    s32 wC;
-    Blk40 b10;
-    Blk30 b50;
-    Blk30 b80;
-    Blk10 bB0;
+    s32 transparency;  /* of the background */
+    Blk40 backColors;  /* four corners */
+    Blk30 lightDirs;
+    Blk30 lightColors;
+    Blk10 ambient;
     char title[0x44];
     char icon1[0x40];
     char icon2[0x40];
@@ -234,19 +235,19 @@ typedef struct McIconSys {
 void MenuSave_BuildIconSys(int arg0, int arg1, int arg2)
 {
     char buf[0x100];
-    McIconSys *sys = (McIconSys *)0x01D5E000;
+    McIconSys *sys = MENU_SAVE_ICON_SYS;
 
     memset(sys, 0, sizeof(*sys));
     sys->head[0] = 'P';
     sys->head[1] = 'S';
     sys->head[2] = '2';
     sys->head[3] = 'D';
-    sys->h6 = 0x20;
-    sys->wC = 0x60;
-    sys->b10 = g_MenuSaveIconSysBgColors;
-    sys->b50 = g_MenuSaveIconSysLightDirs;
-    sys->b80 = g_MenuSaveIconSysLightColors;
-    sys->bB0 = g_MenuSaveIconSysAmbient;
+    sys->newLine = 0x20;
+    sys->transparency = 0x60;
+    sys->backColors = g_MenuSaveIconSysBgColors;
+    sys->lightDirs = g_MenuSaveIconSysLightDirs;
+    sys->lightColors = g_MenuSaveIconSysLightColors;
+    sys->ambient = g_MenuSaveIconSysAmbient;
     MenuSave_DicText(buf, arg0, arg1, arg2);
     strcpy(sys->title, buf);
     MenuSave_IconName(buf, arg0);
@@ -513,22 +514,26 @@ loop:
                 }
                 *state = 0xF;
             }
+            break;
         } else if (trg & 0x40) {
             PLAY_SE(0x80000004);
             *state = 0x11;
+            break;
         } else if ((rep & 0x1000) && t->selection > 0) {
             PLAY_SE(0x80000001);
             t->selection--;
             if (t->selection < t->firstRow) {
                 st = 7;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else if ((rep & 0x4000) && t->selection < (u16)t->itemCount - 1) {
             PLAY_SE(0x80000001);
             t->selection++;
             if (t->selection >= t->firstRow + t->extent) {
                 st = 0xB;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else {
             int next;
@@ -558,11 +563,14 @@ loop:
                 if (next != t->firstRow) {
                     t->targetRow = next;
                     st = 0xC;
-                    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                } else {
+                    break;
                 }
+            } else {
+                break;
             }
         }
-        break;
+        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3:
     case 4:
     case 5:
@@ -798,10 +806,9 @@ void TkMenuDrawSavePartyFaces(Task *o, int x, int y)
     if (state == 1) {
         TOMenuTransSmallFacePlyTex();
         TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-        /* Byte offsets of the seven party IDs in the slot summary. */
-        for (i = 5; i < 12; i++) {
-            if (((u8 *)rec)[i] != 0xFF) {
-                int id = ((u8 *)rec)[i];
+        for (i = 0; i < 7; i++) {
+            if (rec->party[i] != 0xFF) {
+                int id = rec->party[i];
 
                 if (id == 6 && rec->alternatePortrait != 0) {
                     id = 7;
@@ -1299,9 +1306,9 @@ loop:
             TkMenuSaveLoad_CloseChoice();
             if (g_TkMenuLoadMode != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
                 st = 0xB;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                st = 0x6D;
             }
-            st = 0x6D;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         } else if (rep & 0x5000) {
             PLAY_SE(0x80000001);
@@ -1324,15 +1331,14 @@ loop:
         if (w->selectionStep < 0) {
             TOMenuCloseYesNoWindow();
             st = 7;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if (w->selectionStep != 0) {
+        } else if (w->selectionStep != 0) {
             int sel = w->selection;
             TOMenuCloseYesNoWindow();
             st = (sel == 0) ? 0x6D : 7;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        } else {
+            break;
         }
-        break;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 0xD: {
         u8 *msg;
@@ -1465,7 +1471,7 @@ loop:
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *state = 0xE;
-        /* fallthrough? No, look at line 491: sw $2, 0($19) falls through to case 0x18! */
+        /* fallthrough */
     case 0x18: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
@@ -1482,15 +1488,14 @@ loop:
             g_AtelCardSlotUsedMask[n / 32] |= 1 << n;
             *state = 0x17;
             st = 0x17;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if (res == 0 || res == -2) {
+        } else if (res == 0 || res == -2) {
             *state = 0x19;
             st = 0x19;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        } else {
+            *state = 0xE;
+            break;
         }
-        *state = 0xE;
-        break;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 0x19: {
         int r = TkMcGetInfo(g_TkMenuSaveChoiceRow, 0, 0, 0);
@@ -1519,7 +1524,7 @@ loop:
         if (r < 0) {
             *state = 0xE;
         }
-        /* fallthrough to case 0x1B! */
+        /* fallthrough */
     }
     case 0x1B: {
         int r = MenuSaveLoad_ScanSlots(g_TkMenuSaveChoiceRow);
@@ -1581,19 +1586,16 @@ loop:
     }
     case 0x20:
         if (g_TkMenuLoadMode != 0) {
-            if (g_TkMenuSaveHasValidSlot != 0 || g_TkMenuMcFreeKB >= g_TkMenuSaveRequiredKB) {
-                *state = 0x21;
-                st = 0x21;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            PLAY_SE(0x80000003);
-            {
-                u8 *msg = (g_TkMenuSaveChoiceRow != 0) ? TkMenuSaveMes(0x202E) : TkMenuSaveMes(0x202B);
+            if (g_TkMenuSaveHasValidSlot == 0 && g_TkMenuMcFreeKB < g_TkMenuSaveRequiredKB) {
+                u8 *msg;
 
+                PLAY_SE(0x80000003);
+                msg = (g_TkMenuSaveChoiceRow != 0) ? TkMenuSaveMes(0x202E) : TkMenuSaveMes(0x202B);
                 TkMenuSetHelpRatioDiff2(-0x200);
                 TkMenuOpenSubCmdWindow(msg, 0, 0);
                 TkMenuSetHelpMessage(0);
                 *state = 0x22;
+                break;
             }
         } else {
             if (g_TkMenuSaveHasValidSlot == 0) {
@@ -1604,13 +1606,12 @@ loop:
                 TkMenuOpenSubCmdWindow(msg, 0, 0);
                 TkMenuSetHelpMessage(0);
                 *state = 0x22;
-            } else {
-                *state = 0x21;
-                st = 0x21;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                break;
             }
         }
-        break;
+        *state = 0x21;
+        st = 0x21;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x22:
         MenuSaveLoad_ResetToggles();
         *state = 0x23;
@@ -1728,11 +1729,11 @@ loop:
                 TOMenuCloseYesNoWindow();
                 *state = 0x29;
                 st = 0x29;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                TOMenuCloseYesNoWindow();
+                *state = 0x3F;
+                st = 0x3F;
             }
-            TOMenuCloseYesNoWindow();
-            *state = 0x3F;
-            st = 0x3F;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -1842,11 +1843,11 @@ loop:
                 TOMenuCloseYesNoWindow();
                 *state = 0x35;
                 st = 0x35;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                TOMenuCloseYesNoWindow();
+                *state = 0x37;
+                st = 0x37;
             }
-            TOMenuCloseYesNoWindow();
-            *state = 0x37;
-            st = 0x37;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -1882,10 +1883,10 @@ loop:
             if (res != 0) {
                 *state = 0x3D;
                 st = 0x3D;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                *state = 0x3B;
+                st = 0x3B;
             }
-            *state = 0x3B;
-            st = 0x3B;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -2021,10 +2022,10 @@ loop:
                 if ((g_TkMenuMcDirInfo.size + 0x3FF) / 1024 == (g_TkMenuSaveIconSize + 0x3FF) / 1024) {
                     *state = 0x4D;
                     st = 0x4D;
-                    goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                } else {
+                    *state = 0x47;
+                    st = 0x47;
                 }
-                *state = 0x47;
-                st = 0x47;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (res == -4 || res == 0) {
@@ -2075,7 +2076,7 @@ loop:
     }
     case 0x49: {
         int sz = g_TkMenuSaveIconSize;
-        int r = MenuSave_McWrite(g_TkMenuMcFileHandle, (void *)0x01D60000, sz);
+        int r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_ICON, sz);
 
         if (r == 0) {
             *state = 0x4A;
@@ -2171,11 +2172,11 @@ loop:
     case 0x4F: {
         int area = AtelGetPlaceId();
         SaveData *save = TkGetSaveEventAddress();
-        int secs = MenuSave_PackSave((SaveFile *)0x01D57B00, save, g_TkMenuSaveSelectedSlot);
+        int secs = MenuSave_PackSave(MENU_SAVE_FILE, save, g_TkMenuSaveSelectedSlot);
         int r;
 
         MenuSave_BuildIconSys(g_TkMenuSaveSelectedSlot, secs, area);
-        r = MenuSave_McWrite(g_TkMenuMcFileHandle, (McIconSys *)0x01D5E000, sizeof(McIconSys));
+        r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_ICON_SYS, sizeof(McIconSys));
         if (r == 0) {
             *state = 0x50;
             st = 0x50;
@@ -2268,7 +2269,7 @@ loop:
         break;
     }
     case 0x55: {
-        int r = MenuSave_McWrite(g_TkMenuMcFileHandle, (SaveFile *)0x01D57B00, sizeof(SaveFile));
+        int r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_FILE, sizeof(SaveFile));
 
         if (r == 0) {
             *state = 0x56;
@@ -2355,7 +2356,7 @@ loop:
     }
     case 0x5C:
         TOMenuCloseYesNoWindow();
-        memcpy(TkMenuGetSaveFileInfo(g_TkMenuSaveSelectedSlot), (void *)0x01D57B00, sizeof(SaveSummary));
+        memcpy(TkMenuGetSaveFileInfo(g_TkMenuSaveSelectedSlot), MENU_SAVE_FILE, sizeof(SaveSummary));
         g_TkMenuSaveSlotStates[g_TkMenuSaveSelectedSlot] = 1;
         g_TkMenuSaveLoadDoneFlag = 1;
         TkMcSetLoadFilePos(g_TkMenuSaveChoiceRow, g_TkMenuSaveSelectedSlot);
@@ -2420,7 +2421,7 @@ loop:
         break;
     }
     case 0x64: {
-        int r = TkMcRead(g_TkMenuMcFileHandle, (SaveFile *)0x01D57B00, sizeof(SaveFile));
+        int r = TkMcRead(g_TkMenuMcFileHandle, MENU_SAVE_FILE, sizeof(SaveFile));
 
         if (r == 0) {
             *state = 0x65;
@@ -2480,7 +2481,7 @@ loop:
         break;
     }
     case 0x68: {
-        SaveData *body = &((SaveFile *)0x01D57B00)->body;
+        SaveData *body = &MENU_SAVE_FILE->body;
         SaveSummary *rec = TkMenuGetSaveFileInfo(g_TkMenuSaveSelectedSlot);
 
         if (rec->checksum != 0) {
@@ -2492,7 +2493,7 @@ loop:
                 break;
             }
         } else {
-            if (*(u16 *)0x01D5DFF4 != 0) {
+            if ((u16)body->checksum != 0) {
                 *state = 0x6B;
                 break;
             }
@@ -2502,7 +2503,7 @@ loop:
         TkMcSetLoadFilePos(g_TkMenuSaveChoiceRow, g_TkMenuSaveSelectedSlot);
         TkMenuSaveLoadCloseWindow();
         TOMenuCloseYesNoWindow();
-        TkMenuCopyLoadedSave(TkGetSaveEventAddress(), (SaveFile *)0x01D57B00);
+        TkMenuCopyLoadedSave(TkGetSaveEventAddress(), MENU_SAVE_FILE);
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2008));
         TkRefreshSoundMode();
         TkRefreshHDD();

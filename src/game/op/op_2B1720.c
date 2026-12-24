@@ -204,34 +204,20 @@ void opu_free_all_pobjects(int unused)
     }
 }
 
-void op_part_free(ScriptSub *sub)
+int op_part_free(ScriptSub *sub)
 {
     if (sub->drawSelector == OPUS_PARTICLE_DRAW) {
         Slot80 **particle = &sub->work.particle;
         Slot80 *slot = *particle;
         if (slot != 0) {
-            /* DEBT(FAKE): split the g_PppCurrentHeapMgr store to put its high half
-             * in the branch delay slot before loading the manager address. */
-            u32 hi = 0x006A0000;
-            HeapMgr *manager;
-            Slot80 *arg;
-
-            __asm__(""); /* DEBT(ORDER): load the store base first */
-            manager = &g_OpPartHeapMgr;
-            __asm__(""); /* DEBT(ORDER): complete the manager address before a0 */
-            arg = slot;
-            __asm__ volatile("" : "+r"(arg)); /* DEBT(ORDER): keep the store in the call delay slot */
-#if defined(_R5900) || defined(__R5900__)
-            *(HeapMgr **)(hi + 0x3924) = manager;
-#else
-            g_PppCurrentHeapMgr = manager;
-#endif
-            _pppAllFreePObject(arg);
+            g_PppCurrentHeapMgr = &g_OpPartHeapMgr;
+            _pppAllFreePObject(slot);
             *particle = 0;
             g_OpPartSlotKeys[slot->slotIndex] = 0;
             sub->drawSelector = 0;
         }
     }
+    NO_RESULT;
 }
 
 void opus_callback_nop(void) {

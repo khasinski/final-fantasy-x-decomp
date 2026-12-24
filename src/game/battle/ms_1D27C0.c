@@ -63,11 +63,11 @@ int MsCameraMoveCalc(int, float *, R2Fade *, float);
 
 void MsMoveChrOne(int arg0)
 {
-    register float a0 __asm__("$f0");
     float pos[4];
     float target_pos[4];
     float vel[4];
     R2Fade fade;
+    int frames;
     float ang;
     float pitch;
     s32 out_ok;
@@ -107,7 +107,7 @@ void MsMoveChrOne(int arg0)
                 MsVectorRect2Polar(pos, 0, &ang, 0, 0);
                 ang = MsNearRag(chr->f150[0], ang);
                 d = ang - chr->f150[0];
-                flg = ((s8 *)chr)[0xEA];
+                flg = (s8)chr->fEA;
                 if (flg < 0 && d > 1.5707964f) {
                     d = -d;
                 } else if (flg > 0 && d < -1.5707964f) {
@@ -141,7 +141,7 @@ void MsMoveChrOne(int arg0)
             MMI_COPY_VEC_T0(g_BtlMoveTarget, tp);
         }
         if (chr->moveMode & 0x80) {
-            register float d __asm__("$f1");
+            float d;
 
             MsGetChrPos(arg0, pos);
             MsVectorRect2Polar(tp, pos, &ang, &pitch, 0);
@@ -158,22 +158,15 @@ void MsMoveChrOne(int arg0)
             if (d < -chr->yawSpeed) {
                 d = -chr->yawSpeed;
             }
-            {
-                float cur = chr->moveYaw + d;
-                chr->moveYaw = cur;
-                a0 = ang;
-                d = a0 - cur;
-                if (chr->moveFrame > chr->moveFrames) {
-                    int dt = chr->moveFrame - chr->moveFrames;
+            chr->moveYaw += d;
+            d = ang - chr->moveYaw;
+            if (chr->moveFrame > chr->moveFrames) {
+                int dt = chr->moveFrame - chr->moveFrames;
 
-                    a0 = d * dt;
-                    d = a0 / (chr->moveFrames * 4 + 1);
-                    d = cur + d;
-                    chr->moveYaw = d;
-                }
+                d = d * dt / (chr->moveFrames * 4 + 1);
+                chr->moveYaw += d;
             }
-            if (((s8 *)chr)[0x34] == 0) {
-
+            if (chr->gravityMode == 0) {
                 chr->pitchSpeed += chr->pitchAccel;
                 pitch = MsNearRag(chr->movePitch, pitch);
                 d = pitch - chr->movePitch;
@@ -183,13 +176,11 @@ void MsMoveChrOne(int arg0)
                 if (d < -chr->pitchSpeed) {
                     d = -chr->pitchSpeed;
                 }
-                a0 = chr->movePitch + d;
-                chr->movePitch = a0;
+                chr->movePitch += d;
             }
             MsVectorPolar2Rect(vel, 0, chr->moveYaw, chr->movePitch, chr->moveSpeed);
             MsAddPoint(pos, pos, vel);
             if ((double)chr->homingRate != 0.0) {
-
                 ang = MsNearRag(chr->f150[0], chr->moveYaw);
                 d = ang - chr->f150[0];
                 if (d > chr->homingRate) {
@@ -198,32 +189,28 @@ void MsMoveChrOne(int arg0)
                 if (d < -chr->homingRate) {
                     d = -chr->homingRate;
                 }
-                a0 = chr->f150[0] + d;
-                chr->f150[0] = a0;
-                Ch_SetDirF(chr->chr, a0);
+                chr->f150[0] += d;
+                Ch_SetDirF(chr->chr, chr->f150[0]);
             }
             chr->moveFrame += 1;
             MsSetChrPos(arg0, pos);
             {
                 int lim = chr->moveFrames;
                 if (chr->moveFrame > lim * 2) {
-                    float dist = (((s8 *)chr)[0x34] != 0) ? MsPointLen2D(pos, tp) : MsPointLen(pos, tp);
-                    register int f0 __asm__("$2") = (int)(dist / chr->maxSpeed);
-                    int frames = f0 | 1;
+                    float dist = (chr->gravityMode != 0) ? MsPointLen2D(pos, tp) : MsPointLen(pos, tp);
+                    frames = (int)(dist / chr->maxSpeed) | 1;
 
                     MsSetChrDirTarget(arg0, 8, 0, 0, frames / 4, 1);
                     MsSetMove(arg0, chr->moveMode & 0x7F, chr->moveTargetId, chr->moveSpeed, frames, 0, 0x20, chr->targetOffset, chr->f14C, chr->f150[2], chr->verticalAccel);
                 }
             }
         } else {
-            int cnt;
-
             chr->moveFrame += 1;
-            cnt = chr->moveFrame;
-            if (MsGetChrMoveAccelPos(chr, ret, cnt, tp, pos) != 0) {
+            frames = chr->moveFrame;
+            if (MsGetChrMoveAccelPos(chr, ret, frames, tp, pos) != 0) {
                 MsSetChrPos(arg0, pos);
             }
-            if (cnt >= chr->moveFrames) {
+            if (frames >= chr->moveFrames) {
                 chr->moveMode = 0;
                 chr->moveAttack = 0;
             }
@@ -613,10 +600,8 @@ float MsGetChrTargetDist(int id, int v)
     return result;
 }
 
-float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *out_flag)
+float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
 {
-    int id = arg_id;
-    float *pos = arg_pos;
     float tmp[4];
     float w;
     float h;
@@ -722,9 +707,9 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         pos[1] = MsGetChrGround(id);
         break;
     case 17: {
-        register int tid __asm__("$17") = c->ownerId;
-        MsGetChrPos(tid, tmp);
-        MsGetChrDir(tid, &w);
+        id = c->ownerId;
+        MsGetChrPos(id, tmp);
+        MsGetChrDir(id, &w);
         MsVectorPolar2Rect(pos, 0, w, 0.0f, 10.0f);
         MsAddPoint(pos, tmp, pos);
         break;
@@ -901,8 +886,8 @@ void MsGetChrPredictPos(int id, float *out)
     int mode;
     int cnt;
 
-    if (((u8 *)chr)[0xE5] != 0) {
-        MMI_COPY_VEC_T0(out, (u8 *)chr + 0x80);
+    if (chr->avoidFlag != 0) {
+        MMI_COPY_VEC_T0(out, chr->savedMovePos);
         return;
     }
     MsGetChrPos(id, out);
@@ -920,37 +905,38 @@ void MsGetChrPredictPos(int id, float *out)
     } else if (mode != 0) {
         float ret = MsGetMoveTargetPos(id, chr, chr->moveMode, tmp, &flag);
         if (flag == 0) {
+            float dist;
+            float len;
+
             if (chr->moveMode & 0x80) {
-                float max_spd = chr->maxSpeed;
-                int n = g_BtlMoveFrame;
-                float dist = 0.0f;
-                float spd = chr->moveSpeed;
+                float spd;
                 float accel;
-                __asm__("");
+                float max_spd;
+                int k;
+
+                dist = 0.0f;
+                spd = chr->moveSpeed;
                 accel = chr->moveAccel;
-                if (n > 0) {
-                    do {
-                        spd += accel;
-                        if (spd > max_spd) {
-                            spd = max_spd;
-                        }
-                        dist += spd;
-                    } while (--n != 0);
-                }
-                {
-                    register float d __asm__("$f20") = MsPointLen(out, tmp);
-                    if (dist > d) {
-                        dist = d;
+                max_spd = chr->maxSpeed;
+                for (k = 0; k < g_BtlMoveFrame; k++) {
+                    spd += accel;
+                    if (spd > max_spd) {
+                        spd = max_spd;
                     }
+                    dist += spd;
+                }
+                len = MsPointLen(out, tmp);
+                if (dist > len) {
+                    dist = len;
                 }
                 MsVectorNormal2(tmp, tmp, out, dist);
                 MsAddPoint(out, out, tmp);
             } else {
-                float s164 = chr->moveDistance;
-                float s160 = chr->distanceMoved;
+                dist = chr->moveDistance;
+                len = chr->distanceMoved;
                 MsGetChrMoveAccelPos(chr, ret, cnt + g_BtlMoveFrame, tmp, out);
-                chr->moveDistance = s164;
-                chr->distanceMoved = s160;
+                chr->moveDistance = dist;
+                chr->distanceMoved = len;
             }
         }
     }

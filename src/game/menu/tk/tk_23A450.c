@@ -82,11 +82,12 @@ void MenuIShop_Start(void)
 
 int MenuShop_Price(int id)
 {
-    long r;
+    s64 r;
 
     ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, g_TkMenuIShopPriceTable);
-    r = __muldi3((u32)price->gil, Get_g_AtelShopRatio());
-    r = __divdi3(r, 100);
+    r = (u32)price->gil;
+    r *= Get_g_AtelShopRatio();
+    r /= 100;
     if (r == 0) {
         r = 1;
     }
@@ -95,9 +96,11 @@ int MenuShop_Price(int id)
 
 int MenuShop_SellPrice(int a0)
 {
+    long r;
     ShopPrice *price = TkMn2GetExcelData(a0 & 0xFFF, g_TkMenuIShopPriceTable);
 
-    return EE_PROTO(long long (*)(int, int), NkzGetItemSellPrice)(g_TkMenuIShopShopId, price->gil);
+    r = NkzGetItemSellPrice(g_TkMenuIShopShopId, price->gil);
+    return r;
 }
 
 void MenuIShop_CountSlots(void)
@@ -571,7 +574,7 @@ void MenuIShop_SellWindowCtrl(Task *a)
 
 void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
 {
-    FlagRec box; /* DEBT(PADDING): preserve the unused plate slot in the shop row stack frame. */
+    FlagRec rec; /* DEBT(PADDING): not used; MenuItem_DrawGearRow fills the same plate and does not draw it either */
     MenuListRow *e = SYS_TBL;
 
     if (b == 0) {
@@ -901,13 +904,12 @@ again:
     case 0x10:
         if (g_TkMenuIShopBuyWindow->selectionStep < 0) {
             st = 0x12;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (g_TkMenuIShopBuyWindow->selectionStep != 0) {
+        } else if (g_TkMenuIShopBuyWindow->selectionStep != 0) {
             st = 0x11;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        } else {
+            break;
         }
-        break;
+        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x11:
     case 0x12:
         TkMenuIShopCloseWindow();
@@ -943,13 +945,12 @@ again:
     case 0x1B:
         if (g_TkMenuIShopSellWindow->selectionStep < 0) {
             st = 0x1D;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (g_TkMenuIShopSellWindow->selectionStep != 0) {
+        } else if (g_TkMenuIShopSellWindow->selectionStep != 0) {
             st = 0x1C;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        } else {
+            break;
         }
-        break;
+        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x1C:
         TkMenuIShopCloseWindow2();
         TkMn2RefreshList(7);
@@ -962,7 +963,7 @@ again:
     case 0x1E:
         MenuIShop_CloseSellWindow();
         MenuIShop_CloseSelWindow();
-        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10), state, 0x1F);
+        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x1F);
         break;
     case 0x1F:
         if (TkMn2GetMainFrameRatio() < 0x80) {

@@ -319,13 +319,13 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
     it->col.c[1] = g;
     it->col.c[2] = b;
     it->col.c[3] = a;
-    it->f12 = f12;
-    it->f13 = clut;
+    it->fontMode = f12;
+    it->clut = clut;
     while (*str != 0) {
         switch (TOGetGroup(*str)) {
         case 4:
             TOGetFontInfo(str, glyph);
-            if (it->f12 == 1) {
+            if (it->fontMode == 1) {
                 _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
                 it->box.x0 += glyph->width + 4;
@@ -337,7 +337,7 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
             break;
         case 1:
             it->box.x0 = x;
-            if (it->f12 == 0) {
+            if (it->fontMode == 0) {
                 it->box.y0 += 0x14;
             } else {
                 it->box.y0 += 0x16;
@@ -351,10 +351,10 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
             } else {
                 if (*str == 0xA) {
                     if ((str[1] & 0xF) != 0) {
-                        it->f13 = (it->f13 & 0xF0) | ((str[1] & 0xF) - 1);
+                        it->clut = (it->clut & 0xF0) | ((str[1] & 0xF) - 1);
                     }
                     if ((str[1] & 0xF0) >= 0x40) {
-                        it->f13 = (it->f13 & 0xF) | ((str[1] & 0xF0) - 0x40);
+                        it->clut = (it->clut & 0xF) | ((str[1] & 0xF0) - 0x40);
                     }
                 }
                 if (*str == 0xB) {
@@ -395,8 +395,8 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
     it->col.c[1] = g;
     it->col.c[2] = b;
     it->col.c[3] = a;
-    it->f12 = 0;
-    it->f13 = clut;
+    it->fontMode = 0;
+    it->clut = clut;
     while (*str != 0) {
         TOGetFontInfoInterMode(str, glyph, inter);
         _TOMakePktFont1612Shadow(it, glyph);

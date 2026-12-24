@@ -40,16 +40,16 @@ extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_motion_seq;
 extern BlurTrack *g_screen_blur;
 extern ParticleShake *g_screen_shake;
-extern u8 shape_draw_work_reset_packet[];
-extern u8 rainbow_main_task[];
-extern u8 rainbow_emit_rays_task[];
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void rainbow_main_task(P8Task *);
+extern void rainbow_emit_rays_task(P8Task *);
 extern void rainbow_attach_bone_cb(P8PObj *);
 extern void particle_apply_damage(P8PObj *);
 extern void particle_apply_hit_motion_only(P8PObj *);
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_target_get_yaw(int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern float effect_target_get_yaw(int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void particle_obj_pool_init(void *, int);
@@ -62,8 +62,8 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_target_shade_pulse_start(void *);
 extern void effect_sound_follower_start(void *, void *, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern u8 *effect_task_alloc(void *);
-extern void effect_task_enqueue(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int rainbow_scene_init(void)
 {
@@ -77,17 +77,14 @@ int rainbow_scene_init(void)
     ParticleShake *s1;
     OvlA1 *a1;
     u8 *p;
-    u8 *q;
+    P8Task *task;
 
     g_particle_heap_buf = heap;
     g_ppp_packet_buf = heap + 0x40000;
     g_shape_packet_buf = heap + 0x140000;
     {
         P8PppMgr *mgr = &g_particle_mgr;
-        int k0 = 0;
-        /* DEBT(REG): Keep the odd object index in s4 across both spawn calls. */
-        register int k1 __asm__("$20") = 1;
-        P8PObj *o1;
+        int chr = 0;
 
         mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
         particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
@@ -95,30 +92,23 @@ int rainbow_scene_init(void)
 
         t = 40;
         obj = (P8PObj *)(heap + 0x165000);
-        o1 = obj + 1;
         for (i = 0; i < 11; i++) {
             particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
-            obj->param.chr = k0;
+            obj->param.chr = chr++;
             obj->on_tick = rainbow_attach_bone_cb;
             obj->mode = 2;
-            particle_mgr_start(mgr, o1, 1, 0.15f, t, 0, 0);
-            o1->param.chr = k1;
-            o1->on_tick = rainbow_attach_bone_cb;
-            o1->mode = 2;
-            obj += 2;
-            o1 += 2;
-            k0 += 2;
-            k1 += 2;
+            obj++;
+            particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
+            obj->param.chr = chr++;
+            obj->on_tick = rainbow_attach_bone_cb;
+            obj->mode = 2;
+            obj++;
             t += 4;
         }
     }
 
     for (i = 0; i < g_targets.w04; i++) {
-        int c912 = 912;
-        int off = i * c912;
-        int c6a20 = 0x166A20;
-        off += c6a20;
-        obj = (P8PObj *)(heap + off);
+        obj = (P8PObj *)(heap + 0x166A20 + i * 912);
         effect_target_get_pos(i, v00, 0);
         t = 140;
         for (j = 0; j < 3; j++) {
@@ -139,41 +129,28 @@ int rainbow_scene_init(void)
     attached_particle_pool_init((AttachedParticle *)(heap + 0x168720), 32);
 
     t = 0;
-    i = 0;
-    {
-        int cm1 = -1;
-        int c40 = 40;
-        int c15 = 15;
-        for (; i < 22; i++) {
-            /* DEBT(ORDER): Preserve the store order from joint through scaleFrame. */
-            volatile AttachedParticle *ordered;
-            AttachedParticle *n = attached_particle_pool_alloc();
-            if (n == 0) {
-                break;
-            }
-            shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 3));
-            /* DEBT(FAKE): Keep s4 out of the loop constants across animation setup. */
-            __asm__("" : : : "$20");
-            n->target = cm1;
-            n->baseScale = 0.2f;
-            {
-                int v = g_caster_joint_ids[i];
-                n->delay = t;
-                ordered = n;
-                ordered->joint = v;
-            }
-            if (i & 1) {
-                t += 2;
-            }
-            ordered->angle = 0.0f;
-            ordered->angularVelocity = 0.0f;
-            ordered->life = c40;
-            ordered->colorDuration = 0;
-            ordered->scaleFactor = 0.0f;
-            ordered->growFrames = c15;
-            ordered->holdFrames = 10;
-            ordered->shrinkFrames = c15;
-            ordered->scaleFrame = 0;
+    for (i = 0; i < 22; i++) {
+        AttachedParticle *n = attached_particle_pool_alloc();
+
+        if (n == 0) {
+            break;
+        }
+        shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 3));
+        n->target = -1;
+        n->baseScale = 0.2f;
+        n->joint = g_caster_joint_ids[i];
+        n->angle = 0.0f;
+        n->angularVelocity = 0.0f;
+        n->life = 40;
+        n->colorDuration = 0;
+        n->scaleFactor = 0.0f;
+        n->growFrames = 15;
+        n->holdFrames = 10;
+        n->shrinkFrames = 15;
+        n->scaleFrame = 0;
+        n->delay = t;
+        if (i & 1) {
+            t += 2;
         }
     }
 
@@ -217,12 +194,12 @@ int rainbow_scene_init(void)
     effect_sound_follower_start(p + 0x60, &g_res_data, g_targets_sound_cmds, 2);
 
     effect_motion_seq_init(-1, &g_motion_seq, g_caster_motion_cmds);
-    q = effect_task_alloc(shape_draw_work_reset_packet);
-    q[0x18] = 1;
-    effect_task_enqueue(q);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
+    task->group = 1;
+    effect_task_enqueue(task);
     effect_task_enqueue(effect_task_alloc(rainbow_emit_rays_task));
-    q = effect_task_alloc(rainbow_main_task);
-    q[0x18] = 2;
-    effect_task_enqueue(q);
+    task = effect_task_alloc(rainbow_main_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

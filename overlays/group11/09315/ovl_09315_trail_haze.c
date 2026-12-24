@@ -108,7 +108,6 @@ void seeded_trail_draw_haze(SeededTrail *tr, EffectVec *basis, EffectVec *curPos
             }
             MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
             sceVu0SubVector(&diff, &tr->position[prev], &p0);
-            /* DEBT(FAKE): Handwritten template uses mtc1 to control the emitted instructions. */
             VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
             if (idx < 0) {
@@ -123,10 +122,10 @@ void seeded_trail_draw_haze(SeededTrail *tr, EffectVec *basis, EffectVec *curPos
         }
 
         seed = (seed * 0x80D + 7) & 0xFFFF;
-        draw->color.channel[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
         if (acc >= segLen) {
             interp = &interpolated;
@@ -152,7 +151,7 @@ void seeded_trail_draw_haze(SeededTrail *tr, EffectVec *basis, EffectVec *curPos
             sceVu0MulMatrix(mat0, m1, mat0);
         }
 
-        if (draw->color.channel[3] != 0) {
+        if (SHAPE_RGBA(*draw)[3] != 0) {
             draw->packet = op_shape_draw(SeededTrailImage(tr, seed), draw);
             haze.packet = (u8 *)draw->packet + 16;
             haze.height = haze.width = scale * 1.5f;

@@ -689,15 +689,16 @@ void Native_70d6_btlGetAssumeDamage(Actor *a, void *unused, ScriptCtx *ctx) {
 static inline int battleCheckSource(Actor *a, int checkStatus)
 {
     int r = 0;
-    int none = 0xFF; /* DEBT(FAKE): the compares against 0xFF go through one register */
+    int source;
     u8 id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c;
     BtlChr *t;
 
-    if (id != none) {
+    if (id != 0xFF) {
         c = MsGetChr(id);
-        if (c->actionSourceId != none) {
-            t = MsGetChr(c->actionSourceId);
+        source = c->actionSourceId;
+        if (source != 0xFF) {
+            t = MsGetChr(source);
             if (!checkStatus || MsAutoCommandStatusCheck(c, 0, 0, 1) != 0) {
                 r = t->activeCommandSub == 0;
             }
@@ -1339,11 +1340,14 @@ int Native_7067_btlGetVoiceStatus(void)
 }
 
 s32 Native_7068_btlVoiceSync_Poll(void) {
-    if (MsVoiceStatus() == 0) {
-        __asm__("");
-        return 1;
+    int status = MsVoiceStatus();
+
+    if (status == 0) {
+        status = 1;
+    } else {
+        status = 0;
     }
-    return 0;
+    return status;
 }
 
 int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)

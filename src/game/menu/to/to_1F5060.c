@@ -667,8 +667,8 @@ void *TOAddPktMesFontLChar(void *list, u8 *a, int b, int c)
     it->col.c[1] = 0x80;
     it->col.c[2] = 0x80;
     it->col.c[3] = 0x80;
-    it->f13 = 0;
-    it->f12 = 0;
+    it->clut = 0;
+    it->fontMode = 0;
     TOGetFontInfo(a, glyph);
     _TOMakePktFont1612Shadow(it, glyph);
     _TOMakePktFont1612Font(it, glyph);
@@ -706,8 +706,8 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, in
     it->col.c[1] = g;
     it->col.c[2] = b;
     it->col.c[3] = a;
-    it->f12 = 0;
-    it->f13 = style;
+    it->fontMode = 0;
+    it->clut = style;
     while (*s != 0) {
         switch (TOGetGroup(*s)) {
         case 4:
@@ -719,14 +719,15 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, in
         case 2:
             if (*s == 10) {
                 if ((s[1] & 0xF) != 0) {
-                    it->f13 = (it->f13 & 0xF0) | ((s[1] & 0xF) - 1);
+                    it->clut = (it->clut & 0xF0) | ((s[1] & 0xF) - 1);
                 }
                 if ((s[1] & 0xF0) >= 0x40) {
-                    it->f13 = (it->f13 & 0xF) | ((s[1] & 0xF0) - 0x40);
+                    it->clut = (it->clut & 0xF) | ((s[1] & 0xF0) - 0x40);
                 }
             }
             if (*s == 11) {
-                *(void *volatile *)&g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
+                list = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
+                g_TOPktCursor = list;
                 it->box.x0 += 0x16;
             }
             break;
@@ -767,8 +768,8 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
     it->col.c[1] = g;
     it->col.c[2] = b;
     it->col.c[3] = a;
-    it->f12 = 0;
-    it->f13 = style;
+    it->fontMode = 0;
+    it->clut = style;
     while (*s != 0) {
         switch (TOGetGroup(*s)) {
         case 4:
@@ -788,10 +789,10 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
             }
             if (*s == 10) {
                 if ((s[1] & 0xF) != 0) {
-                    it->f13 = (it->f13 & 0xF0) | ((s[1] & 0xF) - 1);
+                    it->clut = (it->clut & 0xF0) | ((s[1] & 0xF) - 1);
                 }
                 if ((s[1] & 0xF0) >= 0x40) {
-                    it->f13 = (it->f13 & 0xF) | ((s[1] & 0xF0) - 0x40);
+                    it->clut = (it->clut & 0xF) | ((s[1] & 0xF0) - 0x40);
                 }
             } else if (*s == 11) {
                 g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
@@ -828,7 +829,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
             s = TOSkipCode(s);
         } else {
             s = TOGetFontInfo(s, glyph);
-            if (it->f12 == 1) {
+            if (it->fontMode == 1) {
                 _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
                 it->box.x0 += glyph->width + 4;
@@ -856,8 +857,8 @@ void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style)
     it->col.c[1] = 0x80;
     it->col.c[2] = 0x80;
     it->col.c[3] = 0x80;
-    it->f12 = 0;
-    it->f13 = style;
+    it->fontMode = 0;
+    it->clut = style;
     for (; *text; text = TOSkipCode(text)) {
         TOFontGlyphSprite(text, glyph);
         TOGlyphAdvance(it, glyph);
@@ -890,8 +891,8 @@ void *TOAdpValueFontS(void *list, int number, int x, int y, int style)
     it->col.c[1] = 0x80;
     it->col.c[2] = 0x80;
     it->col.c[3] = 0x80;
-    it->f12 = 0;
-    it->f13 = style;
+    it->fontMode = 0;
+    it->clut = style;
     for (s = (u8 *)buf; *s; s = TOSkipCode(s)) {
         TOFontGlyphSprite(s, glyph);
         TOGlyphAdvance(it, glyph);
@@ -917,8 +918,8 @@ void *TOAdpValueFontSRight(void *list, int number, int x, int y, int style)
     it->col.c[1] = 0x80;
     it->col.c[2] = 0x80;
     it->col.c[3] = 0x80;
-    it->f12 = 0;
-    it->f13 = style;
+    it->fontMode = 0;
+    it->clut = style;
     for (s = (u8 *)buf; *s; s = TOSkipCode(s)) {
         TOFontGlyphSprite(s, glyph);
         TOGlyphAdvance(it, glyph);

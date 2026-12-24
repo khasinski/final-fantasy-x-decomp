@@ -6,17 +6,19 @@
 #include "ffx/types.h"
 #include "vu0.h"
 
+/* EE quadword copies of aligned vectors and colours. */
+#define ABM_QUAD(ptr) (*(u_long128 *)(ptr))
+
 /* ---- projection ---- */
 
 /*   VU0_ABM_LOAD_PRODUCT(m, a)             $vf28-$vf31 = m * a, the matrix of VU0_ABM_XFORM_XY4
- *   VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a)    dst = m * a, VU0_ABM_MUL_MATRIX in single statements
+ *   VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a)    dst = m * a, VU0_ABM_MUL_MATRIX in seven blocks: both loads, four rows, the store
  *   VU0_ABM_PERSP_DIV_TO(dst, src, w)      dst = (src.xyz / w, src.w), w a float or its raw bits
  *   VU0_ABM_PERSP_DIV_V1(p, w)             p.xyz /= w, w a float that passes through $v1
  *   VU0_ABM_PERSP_DIV_TMP(p, w, tmp)       the same through the u32 variable tmp
- *   VU0_ABM_PERSP_DIV_Q(p, bits, q)        p.xyzw /= w and q = 1 / w, both as raw bits, in single statements
+ *   VU0_ABM_PERSP_DIV_Q(p, w, q)           p.xyzw /= w and q = 1 / w, each a float or its raw bits
  *   VU0_ABM_FTOI4_XY(dst, src), _SRC_FIRST dst.xy = 28.4 fixed point of src.xy; dst.zw is left over and nobody reads it
- *   VU0_ABM_SCALE_ST(dst, src, k)          dst.xyz = src.xyz * k, dst.w = src.w, k a float or its raw bits. _DST_LAST has another
- *                                          operand order for the compiler, _SPLIT is the same in several statements */
+ *   VU0_ABM_SCALE_ST(dst, src, k)          dst.xyz = src.xyz * k, dst.w = src.w, k a float or its raw bits */
 #if VU0_ASM
 #define VU0_ABM_LOAD_PRODUCT(m, a) \
     __asm__ volatile("lqc2     $vf24, 0(%0)\n" \
@@ -47,34 +49,34 @@
                      : "r"(m), "r"(a) \
                      : "memory")
 #define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) \
-    __asm__ volatile("lqc2 $vf28, 0x0(%0)" : : "r"(m) : "memory"); \
-    __asm__ volatile("lqc2 $vf29, 0x10(%0)" : : "r"(m) : "memory"); \
-    __asm__ volatile("lqc2 $vf30, 0x20(%0)" : : "r"(m) : "memory"); \
-    __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(m) : "memory"); \
-    __asm__ volatile("lqc2 $vf24, 0x0(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("lqc2 $vf25, 0x10(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("lqc2 $vf26, 0x20(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("lqc2 $vf27, 0x30(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf24x"); \
-    __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf24y"); \
-    __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf24z"); \
-    __asm__ volatile("vmaddw.xyzw $vf24, $vf31, $vf24w"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf25x"); \
-    __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf25y"); \
-    __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf25z"); \
-    __asm__ volatile("vmaddw.xyzw $vf25, $vf31, $vf25w"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf26x"); \
-    __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf26y"); \
-    __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf26z"); \
-    __asm__ volatile("vmaddw.xyzw $vf26, $vf31, $vf26w"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf27x"); \
-    __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf27y"); \
-    __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf27z"); \
-    __asm__ volatile("vmaddw.xyzw $vf27, $vf31, $vf27w"); \
-    __asm__ volatile("sqc2 $vf24, 0x0(%0)" : : "r"(dst) : "memory"); \
-    __asm__ volatile("sqc2 $vf25, 0x10(%0)" : : "r"(dst) : "memory"); \
-    __asm__ volatile("sqc2 $vf26, 0x20(%0)" : : "r"(dst) : "memory"); \
-    __asm__ volatile("sqc2 $vf27, 0x30(%0)" : : "r"(dst) : "memory")
+    __asm__ volatile("lqc2 $vf28, 0x0(%0)\n" \
+                     "lqc2 $vf29, 0x10(%0)\n" \
+                     "lqc2 $vf30, 0x20(%0)\n" \
+                     "lqc2 $vf31, 0x30(%0)" : : "r"(m) : "memory"); \
+    __asm__ volatile("lqc2 $vf24, 0x0(%0)\n" \
+                     "lqc2 $vf25, 0x10(%0)\n" \
+                     "lqc2 $vf26, 0x20(%0)\n" \
+                     "lqc2 $vf27, 0x30(%0)" : : "r"(a) : "memory"); \
+    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf24x\n" \
+                     "vmadday.xyzw ACC, $vf29, $vf24y\n" \
+                     "vmaddaz.xyzw ACC, $vf30, $vf24z\n" \
+                     "vmaddw.xyzw $vf24, $vf31, $vf24w"); \
+    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf25x\n" \
+                     "vmadday.xyzw ACC, $vf29, $vf25y\n" \
+                     "vmaddaz.xyzw ACC, $vf30, $vf25z\n" \
+                     "vmaddw.xyzw $vf25, $vf31, $vf25w"); \
+    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf26x\n" \
+                     "vmadday.xyzw ACC, $vf29, $vf26y\n" \
+                     "vmaddaz.xyzw ACC, $vf30, $vf26z\n" \
+                     "vmaddw.xyzw $vf26, $vf31, $vf26w"); \
+    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf27x\n" \
+                     "vmadday.xyzw ACC, $vf29, $vf27y\n" \
+                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n" \
+                     "vmaddw.xyzw $vf27, $vf31, $vf27w"); \
+    __asm__ volatile("sqc2 $vf24, 0x0(%0)\n" \
+                     "sqc2 $vf25, 0x10(%0)\n" \
+                     "sqc2 $vf26, 0x20(%0)\n" \
+                     "sqc2 $vf27, 0x30(%0)" : : "r"(dst) : "memory")
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) \
     __asm__ volatile( \
         "lqc2 $vf4, 0x0(%1)\n" \
@@ -106,15 +108,18 @@
                      : "=&r"(tmp) \
                      : "f"(w), "r"(p) \
                      : "memory")
-#define VU0_ABM_PERSP_DIV_Q(p, bits, q) \
-    __asm__ volatile("lqc2 $vf4, 0x0(%0)" : : "r"(p) : "memory"); \
-    __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(bits)); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf5x"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyzw $vf4, $vf4, Q"); \
-    __asm__ volatile("vaddq.x $vf10, $vf0, Q"); \
-    __asm__ volatile("qmfc2.ni %0, $vf10" : "=r"(q)); \
-    __asm__ volatile("sqc2 $vf4, 0x0(%0)" : : "r"(p) : "memory")
+#define VU0_ABM_PERSP_DIV_Q(p, w, q) \
+    __asm__ volatile("lqc2     $vf4, 0x0(%1)\n" \
+                     "qmtc2.ni %2, $vf5\n" \
+                     "vdiv     Q, $vf0w, $vf5x\n" \
+                     "vwaitq\n" \
+                     "vmulq.xyzw $vf4, $vf4, Q\n" \
+                     "vaddq.x  $vf10, $vf0, Q\n" \
+                     "qmfc2.ni %0, $vf10\n" \
+                     "sqc2     $vf4, 0x0(%1)" \
+                     : "=r"(q) \
+                     : "r"(p), "r"(w) \
+                     : "memory")
 #define VU0_ABM_FTOI4_XY(dst, src) \
     __asm__ volatile( \
         "lqc2 $vf8, 0x0(%1)\n" \
@@ -134,41 +139,23 @@
                      : \
                      : "r"(src), "r"(dst), "r"(k) \
                      : "memory")
-#define VU0_ABM_SCALE_ST_DST_LAST(dst, src, k) \
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n" \
-                     "qmtc2.ni %1, $vf5\n" \
-                     "vmulx.xyz $vf4, $vf4, $vf5x\n" \
-                     "sqc2     $vf4, 0x0(%2)" \
-                     : \
-                     : "r"(src), "r"(k), "r"(dst) \
-                     : "memory")
-#define VU0_ABM_SCALE_ST_SPLIT(dst, src, k) \
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n" \
-                     "qmtc2.ni %1, $vf5" \
-                     : \
-                     : "r"(src), "r"(k) \
-                     : "memory"); \
-    __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x"); \
-    __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(dst) : "memory")
 #else
 #define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define VU0_ABM_LOAD_PRODUCT(m, a) vu0m_mul_matrix(&vu0_regs.vf[28], m, a)
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) vu0m_scale(dst, src, vu0m_div(1.0f, VU0M_RAW(w)), 3)
 #define VU0_ABM_PERSP_DIV_V1(p, w) VU0_ABM_PERSP_DIV_TO(p, p, w)
 #define VU0_ABM_PERSP_DIV_TMP(p, w, tmp) VU0_ABM_PERSP_DIV_TO(p, p, w)
-#define VU0_ABM_PERSP_DIV_Q(p, bits, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(bits))), vu0m_scale(p, p, VU0M_RAW(q), 4))
+#define VU0_ABM_PERSP_DIV_Q(p, w, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(w))), vu0m_scale(p, p, VU0M_RAW(q), 4))
 #define VU0_ABM_FTOI4_XY(dst, src) vu0m_store(dst, vu0m_ftoiv(vu0m_load(src), 4, 2))
 #define VU0_ABM_FTOI4_XY_SRC_FIRST(dst, src) VU0_ABM_FTOI4_XY(dst, src)
 #define VU0_ABM_SCALE_ST(dst, src, k) vu0m_scale(dst, src, VU0M_RAW(k), 3)
-#define VU0_ABM_SCALE_ST_DST_LAST(dst, src, k) VU0_ABM_SCALE_ST(dst, src, k)
-#define VU0_ABM_SCALE_ST_SPLIT(dst, src, k) VU0_ABM_SCALE_ST(dst, src, k)
 #endif
 
 /* ---- lengths ---- */
 
 /*   VU0_ABM_LENGTH_XYZ(len, v)             len = |v.xyz|, a float ($vf10)
- *   VU0_ABM_NORMALIZE_XYZ(len, v), _SPLIT  len = |v.xyz| as raw bits, v.xyz /= len; v.w is left over ($vf8-$vf10). _SPLIT is the same
- *                                          in single statements
+ *   VU0_ABM_NORMALIZE_XYZ(len, v), _SPLIT  len = |v.xyz|, a float (or its bits in a u32), v.xyz /= len; v.w is left over
+ *                                          ($vf8-$vf10). _SPLIT is the same in single statements
  *   VU0_ABM_SQRT_SPLIT(out, in)            out = square root of in, both floats, in two statements ($vf2) */
 #if VU0_ASM
 #define VU0_ABM_LENGTH_XYZ(len, v) \
@@ -238,7 +225,7 @@
  *   VU0_ABM_CLIP_XY(flag, p, hi)           p.xy against $vf4 and hi, and p.w against $vf4 (use with 0)
  *   VU0_ABM_RANGE_XY(flag, p, hi)          p.xy against $vf4 and hi
  *   VU0_ABM_RANGE_XY4(flag, a, b, c, d, hi)  the same for four points at once
- *   VU0_ABM_ON_SCREEN(flag, p, c)          p.xy against the visible part of the screen, in single statements; c is a u64 variable */
+ *   VU0_ABM_ON_SCREEN(flag, p, c)          p.xy against the visible part of the screen; c is a u64 variable */
 #define ABM_SCREEN_LOW 0x44E0000044D80000ULL  /* 1728, 1792 */
 #define ABM_SCREEN_HIGH 0x4510000045140000ULL /* 2368, 2304 */
 #if VU0_ASM
@@ -305,19 +292,9 @@
                      : "memory")
 #define VU0_ABM_ON_SCREEN(flag, p, c) \
     c = ABM_SCREEN_LOW; \
-    __asm__ volatile("qmtc2.ni %0, $vf4" : : "r"(c)); \
+    VU0_ABM_SET_LOW(c); \
     c = ABM_SCREEN_HIGH; \
-    __asm__ volatile("lqc2 $vf7, 0x0(%0)" : : "r"(p) : "memory"); \
-    __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(c)); \
-    __asm__ volatile("ctc2.ni $0, $vi16"); \
-    __asm__ volatile("vsub.xy $vf6, $vf7, $vf4"); \
-    __asm__ volatile("vsub.xy $vf6, $vf5, $vf7"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("cfc2.ni %0, $vi16" : "=r"(flag))
+    VU0_ABM_RANGE_XY(flag, p, c)
 #else
 static inline Vu0Vec vu0m_pair(u64 pair)
 {
@@ -350,31 +327,25 @@ static inline u32 vu0m_range_xy(const void *p, u64 high)
 
 /* ---- colours: a weight is a number 0..128, repeated in the four words of a 128-bit value ---- */
 
-/* An int on the EE, where it lives in a 128-bit register */
-#if VU0_ASM
-typedef int AbmWeight4;
-#else
-typedef u_long128 AbmWeight4;
-#endif
-
-/*   MMI_ABM_SPLAT(w4, tmp, v), _V          w4 = v in four words, by way of tmp; _V keeps its place
- *   MMI_ABM_COLOR_SCALE_BY(k, c)           k = the four bytes of the word c, each (byte * k) >> 7; k comes in as the weight
- *                                          and leaves as the colour, c is overwritten */
+/*   MMI_ABM_SPLAT(w4, tmp, v)          w4 = v in four words, by way of tmp
+ *   MMI_ABM_SPLAT_V(w4, v)             the same in one block, which keeps its place
+ *   MMI_ABM_COLOR_SCALE_BY(k, c)       k = the four bytes of the word c, each (byte * k) >> 7; k comes in as the weight
+ *                                      and leaves as the colour
+ * DEBT(FAKE): the block unpacks c in its own register but declares it as an input only. No honest form can give the original
+ * registers: C itself has to load c (the original addu takes its operands in the order of a C array access, a load inside the
+ * block swaps them, 1 off), and the block may name k only twice, while c as a second output makes gcc count k twice (23 to
+ * 29 off; separate blocks 9). The only user does not read c again. */
 #if VU0_ASM
 #define MMI_ABM_SPLAT(w4, tmp, v) \
     __asm__("pextlw %0, %1, %2" : "=r"(tmp) : "r"(v), "r"(v)); \
     __asm__("pextlw %0, %1, %2" : "=r"(w4) : "r"(tmp), "r"(tmp))
-#define MMI_ABM_SPLAT_V(w4, tmp, v) \
-    __asm__ volatile("pextlw %0, %1, %2" : "=r"(tmp) : "r"(v), "r"(v)); \
-    __asm__ volatile("pextlw %0, %1, %2" : "=r"(w4) : "r"(tmp), "r"(tmp))
+#define MMI_ABM_SPLAT_V(w4, v) \
+    __asm__ volatile("pextlw %0, %1, %1\n\tpextlw %0, %0, %0" : "=r"(w4) : "r"(v))
 #define MMI_ABM_COLOR_SCALE_BY(k, c) \
-    MMI_ABM_SPLAT(k, k, k); \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__("pmulth %0, %1, %2" : "=r"(k) : "r"(c), "r"(k)); \
-    __asm__("psrlw %0, %1, 7" : "=r"(k) : "r"(k)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(k) : "r"(k)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(k) : "r"(k))
+    __asm__ volatile( \
+        "pextlw %0, %0, %0\n\tpextlw %0, %0, %0\n\tpextlb %1, $0, %1\n\tpextlb %1, $0, %1\n\t" \
+        "pmulth %0, %1, %0\n\tpsrlw %0, %0, 7\n\tppacb %0, $0, %0\n\tppacb %0, $0, %0" \
+        : "+r"(k) : "r"(c))
 #else
 static inline Vu0Vec vu0m_splat_word(u32 v)
 {
@@ -394,7 +365,7 @@ static inline u32 vu0m_scale_u8x4(u32 bytes, s16 k)
     return vu0m_pack_u8x4(v);
 }
 #define MMI_ABM_SPLAT(w4, tmp, v) VU0M_SET_VEC(w4, vu0m_splat_word(v))
-#define MMI_ABM_SPLAT_V(w4, tmp, v) MMI_ABM_SPLAT(w4, tmp, v)
+#define MMI_ABM_SPLAT_V(w4, v) VU0M_SET_VEC(w4, vu0m_splat_word(v))
 #define MMI_ABM_COLOR_SCALE_BY(k, c) ((k) = vu0m_scale_u8x4(c, (s16)(k)))
 #endif
 

@@ -77,16 +77,13 @@ void pppSetFpTex(Oef2Hdr *h)
     }
 }
 
-extern char *_fp_tex_buf __asm__("g_pppFpTexBuf");
-
-
 void pppSetFpTex2(char *src, int n)
 {
-    if (_fp_tex_buf == 0 && n > 0) {
-        _fp_tex_buf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
-        memcpy(_fp_tex_buf, src, n);
-        op_oef2_set2(_fp_tex_buf);
-        op_oef2_tex_clut_cue_multi((Oef2Hdr *)_fp_tex_buf, 0, 10000, 0x40000000);
+    if (g_pppFpTexBuf == 0 && n > 0) {
+        g_pppFpTexBuf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
+        memcpy(g_pppFpTexBuf, src, n);
+        op_oef2_set2(g_pppFpTexBuf);
+        op_oef2_tex_clut_cue_multi((Oef2Hdr *)g_pppFpTexBuf, 0, 10000, 0x40000000);
     }
 }
 
@@ -240,13 +237,13 @@ void pppFpSetWoodMatrix(void) {
     q[2] = *(u_long128 *)c;
 }
 
+static inline void scaleBasis(Vec4 *v, float scale)
+{
+    VU0_SCALE_XYZ_BITS_INPLACE(v, scale);
+}
+
 void pppFpSetRotMatrix(Slot80 *slot, int order) {
-    s32 v4;
-    float f0;
     ParticleModelMatrix *m;
-    s32 v3;
-    Vec4 *p1;
-    register Vec4 *p2 __asm__("$4"); /* DEBT(REG): reuse a0 for the z basis address */
 
     switch (order & 0xFF) {
     case 0:
@@ -271,27 +268,13 @@ void pppFpSetRotMatrix(Slot80 *slot, int order) {
         pppGetRotMatrixXYZ(g_pppWorldMatrix, slot->pose.angles);
         break;
     }
-    f0 = slot->pose.scale[0];
-    __asm__(""); /* DEBT(ORDER): load scale before computing the row address */
     m = g_pppWorldMatrix;
-    VU0_SCALE_XYZ_VF9(m, f0, v3);
-
-    p1 = &m->basis[1];
-    f0 = slot->pose.scale[1];
-    VU0_SCALE_XYZ_BITS_INPLACE(p1, f0);
-
-    f0 = slot->pose.scale[2];
-    p2 = &m->basis[2];
-    VU0_SCALE_XYZ_VF9(p2, f0, v3);
-
-    {
-        register float f1 __asm__("$f1") = slot->pose.position.x; /* DEBT(REG): copy x and z through f1 */
-        m->x = f1;
-        f0 = slot->pose.position.y;
-        m->y = f0;
-        f1 = slot->pose.position.z;
-        m->z = f1;
-    }
+    scaleBasis(&m->basis[0], slot->pose.scale[0]);
+    scaleBasis(&m->basis[1], slot->pose.scale[1]);
+    scaleBasis(&m->basis[2], slot->pose.scale[2]);
+    m->x = slot->pose.position.x;
+    m->y = slot->pose.position.y;
+    m->z = slot->pose.position.z;
 }
 
 void pppFpSetDrawMatrix(s32 arg0) {
@@ -362,23 +345,17 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             sceVu0Normalize(m[2], m[2]);
         }
         if (attachment->flags & FP_EXTRACT_SCALE) {
-            u8 *gm = (u8 *)g_pppWorldMatrix;
-            float *out;
-            register u8 *r1 __asm__("$4"); /* DEBT(REG): address the second basis vector through a0 */
+            Vec4 *gm = g_pppWorldMatrix->basis;
             float v;
 
             sceVu0CopyMatrix(gm, attachment->mtx);
             EE_PROTO(s32 (*)(void *, void *, void *), sceVu0MulMatrix)(gm, m, gm);
-            out = tmp;
-            vu0_length_xyz_to(out, gm);
+            VU0_LENGTH_XYZ_TO_V0(tmp, &gm[0]);
             v = tmp[0];
             s80->pose.scale[0] = v;
-
-            r1 = gm + 0x10;
-            VU0_LENGTH_XYZ_TO(out, r1);
-            gm += 0x20;
+            VU0_LENGTH_XYZ_TO_V0(tmp, &gm[1]);
             s80->pose.scale[1] = v;
-            vu0_length_xyz_to(out, gm);
+            VU0_LENGTH_XYZ_TO_V0(tmp, &gm[2]);
             s80->pose.scale[2] = v;
         } else {
             u8 *gm = (u8 *)g_pppWorldMatrix;
