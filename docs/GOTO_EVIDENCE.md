@@ -12,9 +12,9 @@
 | `atel/atel_145938.c` | `Atel_BattleEndMovieStep` | 1 | label at 0x00147A48; A/B/C differ by 95/95/96 lines: constants moved out of the loop, frame 160 instead of 64 |
 | `menu/tk/tk_22B9F8.c` | `TkMenuCtrlEquip` | 8 | label at 0x0022C4E4 (mod 8 = 4); self call 56 off, a step cannot keep its four tail calls |
 | `menu/tk/tk_22CE70.c` | `MenuSummon_GrowWindowCtrl` | 1 | label at 0x0022DB54 (mod 8 = 4); self call 377 off, a step with a tail call is not inlined |
-| `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 8 | label at 0x0022E934 (mod 8 = 4); self call 28 off, its two tail calls become `jal` |
+| `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 7 | label at 0x0022E934 (mod 8 = 4); self call 28 off, its two tail calls become `jal` |
 | `menu/tk/tk_22FB30.c` | `TkMenuCtrlLimit` | 5 | label at 0x00230AE0 (aligned); forms A=285 B=285 C=285 instructions off: the six tail calls (TkMn2DrawSelItemsHelp in cases 6 and 9 and others) are `jal` in the loop, `j` in the original; self call 134 off, the same six are `jal` |
-| `menu/tk/tk_22FB30.c` | `TkMn2CtrlSelItemsWindow` | 8 | label at 0x0022FD24 (mod 8 = 4); self call 48 off, its three tail calls become `jal` |
+| `menu/tk/tk_22FB30.c` | `TkMn2CtrlSelItemsWindow` | 5 | label at 0x0022FD24 (mod 8 = 4); self call 48 off, its three tail calls become `jal` |
 | `menu/tk/tk_23A450.c` | `TkMenuCtrlIShop` | 9 | label at 0x0023BEA0 (aligned); forms A=187 B=193 C=187 instructions off: the tail call of the last case (TkMenuMainSleepMenu) is `jal` in the loop, `j` in the original; self call 17 off (best form), the tail call is `jal`; B also moves the jump table address out of the loop |
 | `menu/tk/tk_23CBD0.c` | `MenuSaveLoad_ScanSlots` | 4 | label at 0x0023EDD4 (mod 8 = 4). A step function that calls itself differs by 32 lines with `path` handed in and by 69 with `path` in the step: in the original the address of `path` is always `$sp`, the step keeps it in a register |
 | `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSelFileWindow` | 12 | label at 0x0023DE48 (aligned). Case 2 ends in a tail call, `j SndSepPlaySimple`. Four loop forms (`for`, `while`, `do`) differ by 49 lines each: first difference, the tail call becomes `jal`. A step function that calls itself cannot hold the tail call: it is not inlined and differs by 612 lines. With a constant returned behind the call it is inlined and differs by 35: the tail call becomes `jal` and a branch to the end, and nothing else is left. With the last sound moved to the caller 54 |
@@ -33,7 +33,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 173 in 23 functions.
+Total: 169 in 23 functions.
 
 ## Overlays
 
@@ -76,7 +76,9 @@ Total: 173 in 23 functions.
 | `group11/09431/ovl_09431_1d718.c` | `total_annihilation_dual_laser_task` | 1 | forms A=489 B=426 C=507 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09432/ovl_09432_4f20.c` | `ego_spark_death_scene_task` | 4 | label at 0x01B04F54 (mod 8 = 4) |
 | `group11/09433/ovl_09433_3458.c` | `spherimorph_spawn_scene_task` | 2 | label at 0x01B0348C (mod 8 = 4) |
+| `group11/09468/ovl_09468_01b01ca8.c` | `sunburst_scene_task` | 3 | forms A=593 B=552 C=572 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09489/ovl_09489_3370.c` | `ultima_fury_scene_task` | 3 | loop forms 418 off (for with break and do while); first difference: larger frame (288 -> 304) for the addresses that the loop moves out; self call 129 off and stays a call: inlined helpers keep 112 bytes of data on the stack of the step |
+| `group11/09522/ovl_09522_23f0.c` | `jecht_bomber_scene_task` | 2 | label at 0x01B0242C (mod 8 = 4) |
 | `group11/09526/ovl_09526_21d8.c` | `jecht_beam_scene_task` | 2 | forms A=614 B=618 C=622 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b040d0.c` | `razzia_lance_aura_task` | 1 | forms A=258 B=241 C=241 lines off; first difference: larger frame (208 -> 224) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b04470.c` | `razzia_lance_trail_task` | 1 | forms A=565 B=560 C=660 lines off; first difference: larger frame (768 -> 896) for the constants that the loop moves out |
@@ -115,4 +117,4 @@ Total: 173 in 23 functions.
 | `group11/09693/ovl_09693_bd88.c` | `power_wave_chr_glow_task` | 1 | loop forms 12 off (for with break and do while); first difference: `bgtzl` with the load of the target in its slot becomes `bgtz`; self call 48 off and stays a call, an inlined helper has its arguments on the stack |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 207 in 75 functions.
+Total: 212 in 77 functions.
