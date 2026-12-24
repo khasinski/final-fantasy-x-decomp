@@ -42,14 +42,14 @@ static __inline__ void init_resources(int id, Oef2Hdr **resource_slot, u8 **work
     *id_slot = id;
 }
 
-int blaster_init(int a0)
+int blaster_init(int eff_id)
 {
-    int sp00;
-    int sp04;
-    u8 *p;
-    int v;
+    int target_count;
+    int damage_status;
+    u8 *target_ids;
+    int motion;
 
-    init_resources(a0, &g_effect_oef2, &g_particle_heap_buf, &g_effect_id);
+    init_resources(eff_id, &g_effect_oef2, &g_particle_heap_buf, &g_effect_id);
     op_oef2_set2((char *)g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
@@ -61,13 +61,13 @@ int blaster_init(int a0)
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
     g_caster_id = MsGetEff2Chr(g_effect_id);
     g_caster_chr = MsGetChrHandle(g_caster_id);
-    p = MsGetTargetList(g_effect_id, &sp00);
-    g_target_id = *p;
+    target_ids = MsGetTargetList(g_effect_id, &target_count);
+    g_target_id = *target_ids;
     g_target_chr = MsGetChrHandle(g_target_id);
-    v = MsGetMotionNum(g_caster_id);
-    if (v == 0xB1) {
+    motion = MsGetMotionNum(g_caster_id);
+    if (motion == 0xB1) {
         g_caster_motion_variant = 0;
-    } else if (v == 0xB9) {
+    } else if (motion == 0xB9) {
         g_caster_motion_variant = 1;
     }
     if (g_caster_motion_variant == 0) {
@@ -75,7 +75,7 @@ int blaster_init(int a0)
     } else {
         timed_effect_ring_init_quiet(g_motion_185_tt_scene, g_motion_185_effect_timeline, 5);
     }
-    MsGetDamageStatus(g_effect_id, g_target_id, &sp04, 0, 0, 0, 0, 0);
-    g_death_inflicted = sp04 & 1;
+    MsGetDamageStatus(g_effect_id, g_target_id, &damage_status, 0, 0, 0, 0, 0);
+    g_death_inflicted = damage_status & 1;
     return 1;
 }
