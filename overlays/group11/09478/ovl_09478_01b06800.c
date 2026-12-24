@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern u8 D_01B00EE8[];
+extern u8 g_targets[];
 
 extern void *effect_chr_alloc_with_mgrp(int);
 extern void effect_target_set_org_mtx(int, void *);
@@ -12,8 +12,8 @@ extern void effect_target_set_hide_effect(int, int);
 
 void zanmato_alloc_blade_prop(void)
 {
-    u8 *s0 = D_01B102F0;
-    u8 *s1 = D_01B00EE8;
+    u8 *s0 = g_scene;
+    u8 *s1 = g_targets;
     u8 *s2 = s0 + 0xC20;
     void *r;
 

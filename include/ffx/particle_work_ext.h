@@ -64,7 +64,7 @@ extern char g_OpEtBattleEffectFreeMsg[]; /* "(op)\top_et_battle_effect_free( bat
 void opus_change_chrhd_battle_to_ffx(void);
 void op_et_battle_init(struct Oef2Hdr *h);
 
-extern T6_PrOps D_0036F210[];
+extern T6_PrOps g_pppPropOps[];
 
 /* Shared packet buffer: opu_run_battle_host lends the cursor to a pool without a buffer of its own. */
 extern u8 *g_OpEffectPacketBufPtr;

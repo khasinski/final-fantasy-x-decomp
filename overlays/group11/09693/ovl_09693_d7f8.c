@@ -14,9 +14,9 @@ typedef struct {
     EgoFloat4 *direction;
 } ThCpUpdate;
 
-extern s32 D_01B00040;                  /* pause */
-extern u8 *D_01B00048;                  /* next packet */
-extern u8 D_01B00920[];
+extern s32 g_update_paused;                  /* pause */
+extern u8 *g_ego_packet_ptr;                  /* next packet */
+extern u8 g_ego_world_screen_mtx[];
 
 extern void EgoThCst_add_bp(void *);
 extern void KeThCp_Update(ThCpUpdate *);
@@ -78,9 +78,9 @@ void EgoThCst_visit(EgoShortVisit *visit)
         step.position = position;
         step.direction = &direction;
 
-        if (D_01B00040 == 0) {
+        if (g_update_paused == 0) {
             KeThCp_Update(&step);
         }
-        KeThCp_Draw(&particle->pathState, D_01B00920, scale, particle->p40, &D_01B00048, 0x48, 0x51801, &particle->f20);
+        KeThCp_Draw(&particle->pathState, g_ego_world_screen_mtx, scale, particle->p40, &g_ego_packet_ptr, 0x48, 0x51801, &particle->f20);
     }
 }

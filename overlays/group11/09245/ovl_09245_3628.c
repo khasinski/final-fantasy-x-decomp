@@ -18,30 +18,30 @@ typedef struct HeaveScene {
     u8 sub70[0x10]; /* 0x70 */
 } HeaveScene;
 
-extern struct Oef2Hdr *D_01B00668;
-extern s32 D_01B00670;
-extern u8 D_01B00680;
-extern EgoStdMat D_01B00820;
-extern EgoNode D_01B00A48;
-extern EgoNode D_01B00A68;
-extern HeaveChrs D_01B00A90;
-extern u8 D_01B00FC0[];
-extern EgoIVec D_01B01090;
-extern EgoIVec D_01B010F0;
-extern EgoChr D_01B01120;
-extern EgoVec D_01B01320[2];
-extern EgoVec D_01B01380[2];
-extern EgoVec D_01B013E0;
-extern EgoVec D_01B01410[2];
-extern EgoStdMat D_01B01860;
-extern EgoStdMat D_01B019B0;
-extern EgoStdMat D_01B01B00;
-extern EgoNdPart D_01B01C50;
-extern EgoNdPart D_01B01D50;
-extern EgoSe D_01B02078;
-extern u8 D_01B020E8[];
-extern struct HeapMgr D_01B0E390;
-extern EgoPartRes *D_01B0E3BC;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_caster_id;
+extern u8 g_target_ids;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern HeaveChrs g_battle_chrs;
+extern u8 g_screen_shake[];
+extern EgoIVec g_launch_part_rot;
+extern EgoIVec g_hit_part_rot;
+extern EgoChr g_caster_ego_chr;
+extern EgoVec g_launch_part_vecs[2];
+extern EgoVec g_hit_part_vecs[2];
+extern EgoVec g_approach_target_pos;
+extern EgoVec g_landing_part_vecs[2];
+extern EgoStdMat g_launch_part_mat;
+extern EgoStdMat g_hit_part_mat;
+extern EgoStdMat g_landing_part_mat;
+extern EgoNdPart g_launch_part;
+extern EgoNdPart g_hit_part;
+extern EgoSe g_hit_se;
+extern u8 g_launch_task[];
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 void MsSetChrShadow(u8, s32);
 int MsCheckChrDisableJump(s32);
@@ -54,14 +54,14 @@ void EgoShake_init(void *);
 void effect_clear_screen_offset(void *);
 void EgoNode_detach(void *);
 void EgoChrs_init(void *);
-void func_01B05A08(void *);
-void func_01B05AE8(void *);
-void func_01B05C38(void *);
+void EgoChr_check_motion_thunk(void *);
+void EgoChr_play_motion_thunk(void *);
+void EgoChr_get_center_pos_thunk(void *);
 void func_01B05D18(void *);
 void func_01B05DC0(void *);
-void func_01B05DF8(void *);
-void func_01B05E30(void *);
-void func_01B05E68(void *);
+void EgoChr_start_motion_move_thunk(void *);
+void EgoChr_start_motion_move_delayed_thunk(void *);
+void EgoChr_face_pos_thunk(void *);
 void func_01B05ED8(void *);
 void func_01B05FE8(void *);
 void func_01B060F0(void *);
@@ -126,7 +126,7 @@ static __inline__ void call_5ae8(EgoChr *chr, s32 motion)
     struct { EgoChr *chr; s32 motion; } m;
     m.chr = chr;
     m.motion = motion;
-    func_01B05AE8(&m);
+    EgoChr_play_motion_thunk(&m);
 }
 
 static __inline__ void call_5c38(EgoChr *chr, EgoFloat4 *out)
@@ -134,7 +134,7 @@ static __inline__ void call_5c38(EgoChr *chr, EgoFloat4 *out)
     struct { EgoChr *chr; EgoFloat4 *out; } m;
     m.chr = chr;
     m.out = out;
-    func_01B05C38(&m);
+    EgoChr_get_center_pos_thunk(&m);
 }
 
 static __inline__ void call_5d18(EgoChr *chr, EgoFloat4 *out)
@@ -160,7 +160,7 @@ static __inline__ void call_5df8(EgoChr *chr, s32 motion, EgoFloat4 *pos, s32 fl
     m.motion = motion;
     m.pos = pos;
     m.flags = flags;
-    func_01B05DF8(&m);
+    EgoChr_start_motion_move_thunk(&m);
 }
 
 static __inline__ void call_5e30(EgoChr *chr, s32 motion, EgoFloat4 *pos, float dist, s32 frames)
@@ -171,7 +171,7 @@ static __inline__ void call_5e30(EgoChr *chr, s32 motion, EgoFloat4 *pos, float 
     m.pos = pos;
     m.dist = dist;
     m.frames = frames;
-    func_01B05E30(&m);
+    EgoChr_start_motion_move_delayed_thunk(&m);
 }
 
 static __inline__ void call_5e68(EgoChr *chr, EgoFloat4 *pos)
@@ -179,7 +179,7 @@ static __inline__ void call_5e68(EgoChr *chr, EgoFloat4 *pos)
     struct { EgoChr *chr; EgoFloat4 *pos; } m;
     m.chr = chr;
     m.pos = pos;
-    func_01B05E68(&m);
+    EgoChr_face_pos_thunk(&m);
 }
 
 static __inline__ void call_5ed8(EgoChr *chr, EgoInt4 *out)
@@ -193,7 +193,7 @@ static __inline__ void call_5ed8(EgoChr *chr, EgoInt4 *out)
 void heave_scene_task(EgoTaskCall *arg)
 {
     HeaveScene *ctx = arg->context;
-    HeaveChrs *pA90 = &D_01B00A90;
+    HeaveChrs *pA90 = &g_battle_chrs;
     s32 i;
 
 retry:
@@ -201,10 +201,10 @@ retry:
     case 0: {
         s32 count;
 
-        call_chrs_init(pA90, &D_01B00A48, D_01B00670, 0x10);
+        call_chrs_init(pA90, &g_scene_root, g_caster_id, 0x10);
         count = pA90->count;
         for (i = 0; i < count; i++) {
-            if (pA90->entries[i].id == D_01B00680) {
+            if (pA90->entries[i].id == g_target_ids) {
                 ctx->target = &pA90->entries[i];
                 break;
             }
@@ -214,38 +214,38 @@ retry:
             EgoVec *p1410a;
             EgoVec *p1410b;
 
-            ego_chr_init(&D_01B01120, &D_01B00A48, D_01B00670, 0);
-            p1B00 = &D_01B01B00;
-            p1410a = &D_01B01410[0];
-            p1410b = &D_01B01410[1];
+            ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
+            p1B00 = &g_landing_part_mat;
+            p1410a = &g_landing_part_vecs[0];
+            p1410b = &g_landing_part_vecs[1];
 
-            ego_vec_init(p1410a, &D_01B00A48);
+            ego_vec_init(p1410a, &g_scene_root);
             call_5dc0(ctx->target, &p1410a->v);
             p1410a->v.w = 1.0f;
 
-            ego_ivec_init(&ctx->rot, &D_01B00A48);
-            call_5ed8(&D_01B01120, &ctx->rot.v);
+            ego_ivec_init(&ctx->rot, &g_scene_root);
+            call_5ed8(&g_caster_ego_chr, &ctx->rot.v);
 
-            ego_vec_init(p1410b, &D_01B00A48);
+            ego_vec_init(p1410b, &g_scene_root);
             p1410b->v.x = 1.0f;
             p1410b->v.y = 1.0f;
             p1410b->v.z = 1.0f;
             p1410b->v.w = 1.4f;
 
-            ego_std_mat_init(p1B00, &D_01B00A48, &D_01B00820, p1410a, &ctx->rot, p1410b);
+            ego_std_mat_init(p1B00, &g_scene_root, &g_root_mat, p1410a, &ctx->rot, p1410b);
             p1B00->order = 1;
             heave_build_ground_omd(ctx->sub70, p1410a, &ctx->rot);
 
-            call_shake_init(D_01B00FC0, &D_01B00A68);
+            call_shake_init(g_screen_shake, &g_effect_root);
             ctx->state = 10;
         }
         break;
     }
 
     case 10: {
-        EgoChr *p1120 = &D_01B01120;
-        EgoVec *p13E0 = &D_01B013E0;
-        ego_vec_init(p13E0, &D_01B00A48);
+        EgoChr *p1120 = &g_caster_ego_chr;
+        EgoVec *p13E0 = &g_approach_target_pos;
+        ego_vec_init(p13E0, &g_scene_root);
         call_5d18(ctx->target, &p13E0->v);
         p13E0->v.y -= 0.1f;
         call_5e68(p1120, &p13E0->v);
@@ -254,20 +254,20 @@ retry:
     }
 
     case 11: {
-        EgoVec *p13E0 = &D_01B013E0;
-        call_5e30(&D_01B01120, 186, &p13E0->v, 44.0f, 11);
+        EgoVec *p13E0 = &g_approach_target_pos;
+        call_5e30(&g_caster_ego_chr, 186, &p13E0->v, 44.0f, 11);
         ctx->state = 50;
         break;
     }
 
     case 50: {
         struct { EgoChr *chr; s32 ret; } m;
-        m.chr = &D_01B01120;
-        func_01B05A08(&m);
+        m.chr = &g_caster_ego_chr;
+        EgoChr_check_motion_thunk(&m);
         if (m.ret == 0) {
             break;
         }
-        call_5ae8(&D_01B01120, 187);
+        call_5ae8(&g_caster_ego_chr, 187);
         ctx->timer = 0;
         ctx->state++;
     }
@@ -278,34 +278,34 @@ retry:
             break;
         }
         {
-            EgoIVec *p10F0 = &D_01B010F0;
-            EgoStdMat *p19B0 = &D_01B019B0;
-            EgoVec *p13B0 = &D_01B01380[1];
-            EgoNdPart *p1D50 = &D_01B01D50;
-            EgoChr *p1120 = &D_01B01120;
+            EgoIVec *p10F0 = &g_hit_part_rot;
+            EgoStdMat *p19B0 = &g_hit_part_mat;
+            EgoVec *p13B0 = &g_hit_part_vecs[1];
+            EgoNdPart *p1D50 = &g_hit_part;
+            EgoChr *p1120 = &g_caster_ego_chr;
             EgoVec *p1380;
             EgoSe *p2078;
 
-            ego_ivec_init(p10F0, &D_01B00A48);
+            ego_ivec_init(p10F0, &g_scene_root);
             call_5ed8(p1120, &p10F0->v);
 
-            p1380 = &D_01B01380[0];
-            ego_vec_init(p13B0, &D_01B00A48);
+            p1380 = &g_hit_part_vecs[0];
+            ego_vec_init(p13B0, &g_scene_root);
             call_5c38(ctx->target, &p13B0->v);
             p13B0->v.w = 1.0f;
 
-            ego_vec_init(p1380, &D_01B00A48);
+            ego_vec_init(p1380, &g_scene_root);
             p1380->v.x = 1.0f;
             p1380->v.y = 1.0f;
             p1380->v.z = 1.0f;
             p1380->v.w = 2.2f;
 
-            ego_std_mat_init(p19B0, &D_01B00A48, &D_01B00820, p13B0, p10F0, p1380);
+            ego_std_mat_init(p19B0, &g_scene_root, &g_root_mat, p13B0, p10F0, p1380);
             p19B0->order = 1;
-            ego_part_init(p1D50, &D_01B00A68, p19B0, D_01B0E3BC, &D_01B0E390, 1);
+            ego_part_init(p1D50, &g_effect_root, p19B0, g_particle_cfg, &g_particle_heap_mgr, 1);
 
-            p2078 = &D_01B02078;
-            ego_se_init(p2078, &D_01B00A48, &D_01B00820, p13B0, D_01B00668, 0);
+            p2078 = &g_hit_se;
+            ego_se_init(p2078, &g_scene_root, &g_root_mat, p13B0, g_effect_oef2, 0);
             ego_se_start(p2078, 0);
 
             call_5ae8(ctx->target, 56);
@@ -322,38 +322,38 @@ retry:
             break;
         }
         {
-            EgoVec *p1320 = &D_01B01320[0];
-            EgoVec *p1350 = &D_01B01320[1];
-            EgoStdMat *p1860 = &D_01B01860;
-            EgoNdPart *p1C50 = &D_01B01C50;
-            EgoIVec *p1090 = &D_01B01090;
-            EgoChr *p1120 = &D_01B01120;
+            EgoVec *p1320 = &g_launch_part_vecs[0];
+            EgoVec *p1350 = &g_launch_part_vecs[1];
+            EgoStdMat *p1860 = &g_launch_part_mat;
+            EgoNdPart *p1C50 = &g_launch_part;
+            EgoIVec *p1090 = &g_launch_part_rot;
+            EgoChr *p1120 = &g_caster_ego_chr;
 
             if (MsCheckChrDisableJump(ctx->target->id) == 0) {
-                ego_vec_init(p1320, &D_01B00A48);
+                ego_vec_init(p1320, &g_scene_root);
                 call_5dc0(ctx->target, &p1320->v);
                 p1320->v.w = 1.0f;
                 p1320->v.y -= 0.1f;
 
-                ego_ivec_init(p1090, &D_01B00A48);
+                ego_ivec_init(p1090, &g_scene_root);
                 call_5ed8(p1120, &p1090->v);
 
-                ego_vec_init(p1350, &D_01B00A48);
+                ego_vec_init(p1350, &g_scene_root);
                 p1350->v.x = 1.0f;
                 p1350->v.y = 1.0f;
                 p1350->v.z = 1.0f;
                 p1350->v.w = 3.0f;
 
-                ego_std_mat_init(p1860, &D_01B00A48, &D_01B00820, p1320, p1090, p1350);
+                ego_std_mat_init(p1860, &g_scene_root, &g_root_mat, p1320, p1090, p1350);
                 p1860->order = 1;
-                ego_part_init(p1C50, &D_01B00A68, p1860, D_01B0E3BC, &D_01B0E390, 2);
-                call_shake_start(D_01B00FC0, 0.0f, 1.0f, 0.3f, 10.0f, 10.0f, 0);
-                heave_launch_start(D_01B020E8, ctx->target, pA90, p1120);
-                MsSetChrShadow(D_01B00680, 0);
+                ego_part_init(p1C50, &g_effect_root, p1860, g_particle_cfg, &g_particle_heap_mgr, 2);
+                call_shake_start(g_screen_shake, 0.0f, 1.0f, 0.3f, 10.0f, 10.0f, 0);
+                heave_launch_start(g_launch_task, ctx->target, pA90, p1120);
+                MsSetChrShadow(g_target_ids, 0);
             } else {
-                MsSetDamage(D_01B00670, -5, 0);
-                call_node_detach(D_01B00FC0);
-                call_clear_screen_offset(D_01B00FC0);
+                MsSetDamage(g_caster_id, -5, 0);
+                call_node_detach(g_screen_shake);
+                call_clear_screen_offset(g_screen_shake);
             }
             ctx->state++;
         }
@@ -361,8 +361,8 @@ retry:
 
     case 22: {
         struct { EgoChr *chr; s32 ret; } m;
-        m.chr = &D_01B01120;
-        func_01B05A08(&m);
+        m.chr = &g_caster_ego_chr;
+        EgoChr_check_motion_thunk(&m);
         if (m.ret != 0) {
             ctx->state = 30;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -372,18 +372,18 @@ retry:
 
     case 30: {
         EgoFloat4 vec;
-        call_5d18(&D_01B01120, &vec);
-        call_5df8(&D_01B01120, 188, &vec, 0);
+        call_5d18(&g_caster_ego_chr, &vec);
+        call_5df8(&g_caster_ego_chr, 188, &vec, 0);
         ctx->state++;
         break;
     }
 
     case 31: {
         struct { EgoChr *chr; s32 ret; } m;
-        m.chr = &D_01B01120;
-        func_01B05A08(&m);
+        m.chr = &g_caster_ego_chr;
+        EgoChr_check_motion_thunk(&m);
         if (m.ret != 0) {
-            call_5ae8(&D_01B01120, 189);
+            call_5ae8(&g_caster_ego_chr, 189);
             ctx->state++;
         }
         break;
@@ -391,8 +391,8 @@ retry:
 
     case 32: {
         struct { EgoChr *chr; s32 ret; } m;
-        m.chr = &D_01B01120;
-        func_01B05A08(&m);
+        m.chr = &g_caster_ego_chr;
+        EgoChr_check_motion_thunk(&m);
         if (m.ret != 0) {
             ctx->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -401,8 +401,8 @@ retry:
     }
 
     case 10000:
-        call_60f0(&D_01B01120);
-        call_5fe8(&D_01B01120);
+        call_60f0(&g_caster_ego_chr);
+        call_5fe8(&g_caster_ego_chr);
         ego_task_unlink(arg->task);
         break;
     }

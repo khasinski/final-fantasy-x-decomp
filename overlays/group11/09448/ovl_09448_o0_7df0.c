@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
 extern void EgoNode_visit(void *);
-extern void func_01B084B8(void *);
+extern void ego_bg_val_restore(void *);
 extern void yiSetFogColor(int *);
 
 void EgoBgVal_visit(register EgoIter *it)
@@ -56,7 +56,7 @@ void EgoBgVal_visit(register EgoIter *it)
     }
     if ((obj->flags & 4) != 0) {
         if (obj->progress >= obj->endThreshold) {
-            func_01B084B8(obj);
+            ego_bg_val_restore(obj);
         }
     }
     zero = 0;

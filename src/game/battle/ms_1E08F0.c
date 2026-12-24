@@ -405,38 +405,38 @@ void MsEffectSignalMotion(int id, BtlChr *c, int a) {
 
 void MsMessageCueInit(void)
 {
-    D_003172F0.messages.drawResult = 0;
-    D_003172F0.messages.count = 0;
-    D_003172F0.messages.head = 0;
-    D_003172F0.messages.remaining = 0;
-    D_003172F0.messages.skipBelow = 0;
+    btl.messages.drawResult = 0;
+    btl.messages.count = 0;
+    btl.messages.head = 0;
+    btl.messages.remaining = 0;
+    btl.messages.skipBelow = 0;
 }
 
 int MsMessageCueRegist(int op, int arg0, int arg1, int skipBelow, int duration) {
     int r = 0;
-    if (D_003172F0.messages.count < BTL_MESSAGE_CAPACITY) {
+    if (btl.messages.count < BTL_MESSAGE_CAPACITY) {
         BattleMessage *c;
         MsMenuCloseTitleWindow(0);
         r = 1;
-        c = &D_003172F0.messages.entries[(D_003172F0.messages.head + D_003172F0.messages.count) % BTL_MESSAGE_CAPACITY];
+        c = &btl.messages.entries[(btl.messages.head + btl.messages.count) % BTL_MESSAGE_CAPACITY];
         c->op = op;
         c->arg0 = arg0;
         c->arg1 = arg1;
         c->skipBelow = skipBelow;
         c->duration = duration;
-        D_003172F0.messages.count++;
+        btl.messages.count++;
     }
     return r;
 }
 
 int MsMessageCueProcess(void) {
-    if (D_003172F0.messages.remaining != 0) {
-        D_003172F0.messages.remaining--;
+    if (btl.messages.remaining != 0) {
+        btl.messages.remaining--;
     }
-    while (D_003172F0.messages.count != 0) {
-        int r = D_003172F0.messages.drawResult;
+    while (btl.messages.count != 0) {
+        int r = btl.messages.drawResult;
         if (r == 0) {
-            BattleMessage *c = &D_003172F0.messages.entries[D_003172F0.messages.head & (BTL_MESSAGE_CAPACITY - 1)];
+            BattleMessage *c = &btl.messages.entries[btl.messages.head & (BTL_MESSAGE_CAPACITY - 1)];
             r = -1;
             switch (c->op) {
             case BTL_MSG_COMMAND:
@@ -466,11 +466,11 @@ int MsMessageCueProcess(void) {
                 r = TOBtlDrawFirstStrikeEnemyMessageWindow();
                 break;
             }
-            D_003172F0.messages.drawResult = r;
-            D_003172F0.messages.remaining = c->duration;
-            D_003172F0.messages.skipBelow = c->skipBelow;
+            btl.messages.drawResult = r;
+            btl.messages.remaining = c->duration;
+            btl.messages.skipBelow = c->skipBelow;
         } else {
-            GameState *g = &D_003172F0;
+            GameState *g = &btl;
             int done = 0;
             if (r < 0) {
                 done = 1;
@@ -484,22 +484,22 @@ int MsMessageCueProcess(void) {
                 if (r >= 0) {
                     TOBtlCloseSimpleHelpMes();
                 }
-                D_003172F0.messages.head = (D_003172F0.messages.head + 1) % BTL_MESSAGE_CAPACITY;
-                D_003172F0.messages.count--;
-                D_003172F0.messages.remaining = 0;
-                D_003172F0.messages.skipBelow = 0;
-                D_003172F0.messages.drawResult = 0;
+                btl.messages.head = (btl.messages.head + 1) % BTL_MESSAGE_CAPACITY;
+                btl.messages.count--;
+                btl.messages.remaining = 0;
+                btl.messages.skipBelow = 0;
+                btl.messages.drawResult = 0;
             } else {
                 break;
             }
         }
     }
-    return D_003172F0.messages.count;
+    return btl.messages.count;
 }
 
 int MsSystemMessageOpen(int a) {
-    BattleTextOffset *p = D_003172F0.sceneBanks[0].messages;
-    D_003172F0.lastMessage = a;
+    BattleTextOffset *p = btl.sceneBanks[0].messages;
+    btl.lastMessage = a;
     if (p != 0 && MsGetBattleMessageFlag() != 0) {
         TODrawAMES_CENTERMES(7, (u8 *)p + p[a * 2 + MsGetSaveConfigHiragana()].offset);
     }
@@ -589,9 +589,9 @@ int MsRegMotionRead(int a) {
     int size;
 
     if (ChN_SystemMgrpLoaded()) {
-        D_003172F0.regMotionFlag = 1;
+        btl.regMotionFlag = 1;
     } else if (Ch_RegMotionGetExistMem() == 0) {
-        D_003172F0.regMotionFlag = 0;
+        btl.regMotionFlag = 0;
         GetCD()->f10(0x2E);
         size = ((GetCD()->f14(0) + 0x8F) & 0xFFFFFF80) - 0x10;
         Sg_MemSetAlign(0x40);
@@ -599,7 +599,7 @@ int MsRegMotionRead(int a) {
         Ch_RegMotionEntryCache(g_BtlRegMotion);
         GetCD()->readFile(0, g_BtlRegMotion, MsRegMotionReadDone, 0);
     }
-    return D_003172F0.regMotionFlag;
+    return btl.regMotionFlag;
 }
 
 void MsRegMotionDispose(void) {
@@ -712,26 +712,26 @@ int msVoiceCheckStanby(int a)
 }
 
 int MsVoiceStandby(void) {
-    if (D_003172F0.voiceStreamId == 0) {
+    if (btl.voiceStreamId == 0) {
         return 0;
     }
     if (msVoiceCheckStanby(1) != 0) {
         return -1;
     }
-    SndStandbyStream(D_003172F0.voiceStreamId);
+    SndStandbyStream(btl.voiceStreamId);
     return 0;
 }
 
 int MsVoiceStart(void)
 {
-    if (D_003172F0.voiceStreamId != 0) {
+    if (btl.voiceStreamId != 0) {
         if (msVoiceCheckStanby(0) != 0) {
             return -1;
         }
         SndStartStream();
-        if (D_003172F0.pendingSystemMessage >= 0) {
-            MsSystemMessageOpen(D_003172F0.pendingSystemMessage);
-            D_003172F0.pendingSystemMessage = -1;
+        if (btl.pendingSystemMessage >= 0) {
+            MsSystemMessageOpen(btl.pendingSystemMessage);
+            btl.pendingSystemMessage = -1;
         }
     }
     return 0;

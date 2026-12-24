@@ -84,11 +84,11 @@ int AtelGetCtrlworkActorTotal(EvGameState *p) {
     return p->actorCount;
 }
 
-void func_0013ABD0(int v) {
+void Atel_TkCtrlHookStub(int v) {
 }
 
 int AtelGetCurrentActorTotal(void) {
-    EvGameState *s = D_0058E3D8;
+    EvGameState *s = g_AtelCurCtrlWork;
     int r = 0;
 
     if (s->flags.w & 1) {
@@ -109,24 +109,24 @@ Actor *AtelGetBasicWork(int id) {
     u8 *res;
     int lines, backgrounds, eventLines, fullActors;
 
-    if (g_AtelBasicWorkCacheActor != 0 && D_0058E3D8->controllerId == g_AtelBasicWorkCacheCtrlId && id == g_AtelBasicWorkCacheId) {
+    if (g_AtelBasicWorkCacheActor != 0 && g_AtelCurCtrlWork->controllerId == g_AtelBasicWorkCacheCtrlId && id == g_AtelBasicWorkCacheId) {
         return g_AtelBasicWorkCacheActor;
     }
-    g_AtelBasicWorkCacheCtrlId = D_0058E3D8->controllerId;
-    base = D_0058E3D8->actorWork;
+    g_AtelBasicWorkCacheCtrlId = g_AtelCurCtrlWork->controllerId;
+    base = g_AtelCurCtrlWork->actorWork;
     g_AtelBasicWorkCacheId = id;
     if (id < 0) {
         id = 0;
         AtelReportError(0, 9);
     }
-    if (id >= D_0058E3D8->namespaceCount) {
+    if (id >= g_AtelCurCtrlWork->namespaceCount) {
         id = 0;
         AtelReportError(0, 10);
     }
-    lines = D_0058E3D8->lineCount;
-    eventLines = D_0058E3D8->eventLineCount;
-    backgrounds = D_0058E3D8->backgroundCount;
-    fullActors = D_0058E3D8->actorCount - (lines + eventLines + backgrounds);
+    lines = g_AtelCurCtrlWork->lineCount;
+    eventLines = g_AtelCurCtrlWork->eventLineCount;
+    backgrounds = g_AtelCurCtrlWork->backgroundCount;
+    fullActors = g_AtelCurCtrlWork->actorCount - (lines + eventLines + backgrounds);
     if (id < fullActors) {
         res = base + id * ATEL_ACTOR_BYTES;
     } else {
@@ -165,11 +165,11 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
     switch (bank) {
     case ATEL_BANK_SAVE:
         uvar &= ATEL_VAR_CLEAR_BANK;
-        res = (char *)D_0058E3D8->saveVars->bytes + uvar;
+        res = (char *)g_AtelCurCtrlWork->saveVars->bytes + uvar;
         break;
     case ATEL_BANK_EXTERNAL:
         uvar &= ATEL_VAR_CLEAR_BANK;
-        res = D_0058E3D8->externalVars + uvar;
+        res = g_AtelCurCtrlWork->externalVars + uvar;
         break;
     case ATEL_BANK_SHARED:
         res = (char *)a->blob + a->blob->sharedVarsOffset;
@@ -182,12 +182,12 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         res += uvar;
         break;
     case ATEL_BANK_LOCAL:
-        if (D_0058E3D8->resolveLocal == 0) {
+        if (g_AtelCurCtrlWork->resolveLocal == 0) {
             res = (char *)a->blob + a->hdr->localsOffset;
             uvar &= ATEL_VAR_CLEAR_BANK;
             res += uvar;
         } else {
-            res = D_0058E3D8->resolveLocal(a, uvar & ATEL_VAR_CLEAR_BANK);
+            res = g_AtelCurCtrlWork->resolveLocal(a, uvar & ATEL_VAR_CLEAR_BANK);
         }
         break;
     case ATEL_BANK_EMBEDDED:
@@ -203,7 +203,7 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         AtelGetSlotBind(a, a->slotIdx);
         break;
     }
-    if (D_0058E3D8->controllerId == 0) {
+    if (g_AtelCurCtrlWork->controllerId == 0) {
         char *base = (char *)TkGetSaveEventAddress();
         char *blob = (char *)a->blob;
         if (!(res < blob + a->blob->byteSize && res >= blob)) {
@@ -216,7 +216,7 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
 }
 
 int AtelGetIDFromBindPC(int id) {
-    int n = D_0058E3D8->actorCount;
+    int n = g_AtelCurCtrlWork->actorCount;
     int i;
 
     for (i = 0; i < n; i++) {
@@ -557,9 +557,9 @@ void AtelSetPos(Actor *a, int flag, float x, float z) {
         Ch_SetPos(a->character, x, z);
         Ch_ClothReset(a->character);
     }
-    if (a->id == D_0058E3D8->controlledActorId) {
+    if (a->id == g_AtelCurCtrlWork->controlledActorId) {
         st2 = AtelGetPosWorkAdrs(a);
-        g = D_0058E3D8;
+        g = g_AtelCurCtrlWork;
         g->motion.previous[0] = g->motion.current[0];
         g->motion.previous[1] = g->motion.current[1];
         g->motion.previous[2] = g->motion.current[2];
@@ -587,7 +587,7 @@ void AtelSetPos(Actor *a, int flag, float x, float z) {
         st->py = st->y;
         st->pz = st->z;
     }
-    D_0058E3D8->flags.w |= 0x100000;
+    g_AtelCurCtrlWork->flags.w |= 0x100000;
 }
 
 void Ch_SetPos3_thunk(Chr *c, float x, float y, float z) {
@@ -619,20 +619,20 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
         MsCameraSetRect(a->cameraHandle, 1, v);
         break;
     }
-    if (a->id == D_0058E3D8->controlledActorId) {
-        D_0058E3D8->motion.previous[0] = D_0058E3D8->motion.current[0];
-        D_0058E3D8->motion.previous[1] = D_0058E3D8->motion.current[1];
-        D_0058E3D8->motion.previous[2] = D_0058E3D8->motion.current[2];
-        D_0058E3D8->motion.previous[3] = D_0058E3D8->motion.current[3];
-        D_0058E3D8->motion.current[0] = st->x;
-        D_0058E3D8->motion.current[1] = st->y;
-        D_0058E3D8->motion.current[2] = st->z;
-        D_0058E3D8->motion.current[3] = 1.0f;
+    if (a->id == g_AtelCurCtrlWork->controlledActorId) {
+        g_AtelCurCtrlWork->motion.previous[0] = g_AtelCurCtrlWork->motion.current[0];
+        g_AtelCurCtrlWork->motion.previous[1] = g_AtelCurCtrlWork->motion.current[1];
+        g_AtelCurCtrlWork->motion.previous[2] = g_AtelCurCtrlWork->motion.current[2];
+        g_AtelCurCtrlWork->motion.previous[3] = g_AtelCurCtrlWork->motion.current[3];
+        g_AtelCurCtrlWork->motion.current[0] = st->x;
+        g_AtelCurCtrlWork->motion.current[1] = st->y;
+        g_AtelCurCtrlWork->motion.current[2] = st->z;
+        g_AtelCurCtrlWork->motion.current[3] = 1.0f;
         if (!(a->flags34.w & 0x10) || flag) {
-            D_0058E3D8->motion.previous[0] = D_0058E3D8->motion.current[0];
-            D_0058E3D8->motion.previous[1] = D_0058E3D8->motion.current[1];
-            D_0058E3D8->motion.previous[2] = D_0058E3D8->motion.current[2];
-            D_0058E3D8->motion.previous[3] = D_0058E3D8->motion.current[3];
+            g_AtelCurCtrlWork->motion.previous[0] = g_AtelCurCtrlWork->motion.current[0];
+            g_AtelCurCtrlWork->motion.previous[1] = g_AtelCurCtrlWork->motion.current[1];
+            g_AtelCurCtrlWork->motion.previous[2] = g_AtelCurCtrlWork->motion.current[2];
+            g_AtelCurCtrlWork->motion.previous[3] = g_AtelCurCtrlWork->motion.current[3];
         }
         if (a->character != 0) {
             AtelSetBattleSceneGroup(Ch_IdGetEncount(a->character));
@@ -647,7 +647,7 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
         st->py = st->y;
         st->pz = st->z;
     }
-    D_0058E3D8->flags.w |= 0x100000;
+    g_AtelCurCtrlWork->flags.w |= 0x100000;
 }
 
 ActorMovement *AtelGetCurMoveBlock(Actor *a) {
@@ -839,13 +839,13 @@ void AtelExecInitFunc(EvGameState *p) {
 }
 
 void AtelSetInteractionEvent(int v) {
-    D_0058E3D8->interactionEvent = v;
-    D_0058E3D8->interactionActive = 1;
-    D_0058E3D8->interactionActorId = 0xFFFF;
+    g_AtelCurCtrlWork->interactionEvent = v;
+    g_AtelCurCtrlWork->interactionActive = 1;
+    g_AtelCurCtrlWork->interactionActorId = 0xFFFF;
 }
 
 void AtelClearInteractionActive(void) {
-    D_0058E3D8->interactionActive = 0;
+    g_AtelCurCtrlWork->interactionActive = 0;
 }
 
 extern int AtelGetPadHeld2(void);
@@ -880,11 +880,11 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
             }
             MsBattleEncountFlag(0);
             save->control10.flags = (save->control10.flags | 0x02000000) & ~0x04000000;
-            D_0058E3D8->flags.w &= ~0x10;
+            g_AtelCurCtrlWork->flags.w &= ~0x10;
             if (trig & 0xA0) {
                 switch (Atel_WindowsBusy()) {
                     case 0:
-                        if (D_0058E3D8->flags.w & 0x22) {
+                        if (g_AtelCurCtrlWork->flags.w & 0x22) {
                             int arg = 1;
                             if (trig & 0x20) {
                                 arg = 0;
@@ -918,10 +918,10 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
             res |= r;
         }
 
-        D_0058E3D8->flags.w &= ~0x00100000;
-        if (D_0058E3D8->interactionActive == 1 && D_0058E3D8->interactionActorId != 0xFFFF && (D_0058E3D8->flags.w & 0x22) && flag != 0) {
-            Atel_AddLoveParam(D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
-            AtelEventSystemRequestFreeLevel(0xFFFF, D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
+        g_AtelCurCtrlWork->flags.w &= ~0x00100000;
+        if (g_AtelCurCtrlWork->interactionActive == 1 && g_AtelCurCtrlWork->interactionActorId != 0xFFFF && (g_AtelCurCtrlWork->flags.w & 0x22) && flag != 0) {
+            Atel_AddLoveParam(g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
+            AtelEventSystemRequestFreeLevel(0xFFFF, g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
         }
 
         for (i = 0; i < total; i++) {
@@ -946,7 +946,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
         }
 
         if (res & 0x8000) {
-            D_0058E3D8->b08 = 3;
+            g_AtelCurCtrlWork->b08 = 3;
             res &= ~0x8000;
         }
         res &= ~0xC000;

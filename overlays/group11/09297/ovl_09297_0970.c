@@ -1,8 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int g_7430;
-extern int g_7434;
+extern int g_effect_id;
+extern int g_ready_sent;
 extern u8 g_res_data[];
 
 extern void effect_targets_init_battle(void);
@@ -14,7 +14,7 @@ extern void effect_sound_cue_range(void *, int, int);
 
 int sink_death_init(int arg0)
 {
-    g_7430 = arg0;
+    g_effect_id = arg0;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
@@ -23,6 +23,6 @@ int sink_death_init(int arg0)
     op_oef2_set2(g_res_data);
     effect_tex_clut_cue_range(g_res_data, 0, 8);
     effect_sound_cue_range(g_res_data, 0, 1000);
-    g_7434 = 0;
+    g_ready_sent = 0;
     return 0;
 }

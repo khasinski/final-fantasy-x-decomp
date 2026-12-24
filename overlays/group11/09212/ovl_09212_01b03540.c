@@ -6,7 +6,7 @@ typedef struct Ovl09212Work_09212_01b03540 {
     int w31C4;
 } Ovl09212Work_09212_01b03540;
 
-extern Ovl09212Work_09212_01b03540 *D_01B0A8E8;
+extern Ovl09212Work_09212_01b03540 *g_scene_work;
 
 void bahamut_summon_back_color_lerp_start(void *a0, int a1);
 void effect_get_saved_back_color(void *a0);
@@ -16,7 +16,7 @@ void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4)
 
 void bahamut_summon_restore_bg_and_fade(void)
 {
-    Ovl09212Work_09212_01b03540 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b03540 *w = g_scene_work;
     u8 buf[0x10];
 
     effect_get_saved_back_color(buf);
@@ -27,7 +27,7 @@ void bahamut_summon_restore_bg_and_fade(void)
 
 void bahamut_summon_stop_aux_task(void)
 {
-    Ovl09212Work_09212_01b03540 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b03540 *w = g_scene_work;
 
     if (w->w31C4 != 0) {
         effect_task_free(w->w31C4);

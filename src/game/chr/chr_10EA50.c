@@ -353,7 +353,7 @@ extern ChrTextureInfo *g_ChrPacketTexEntry;
 
 QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
 {
-    ChrTextureInfo *base = D_003036A8;
+    ChrTextureInfo *base = g_ChrCurTextureLinks;
     ChrTextureInfo *ent;
 
     if (base == 0) {
@@ -729,8 +729,8 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     Vu1Tag *tag;
     s32 m;
 
-    func_00123878(arg->positions, arg->normals);
-    if (D_003036A8 == 0) {
+    sg_setvtex_and_normal(arg->positions, arg->normals);
+    if (g_ChrCurTextureLinks == 0) {
         g_ChrPacketTexture = 0;
         g_ChrPacketShadowTexture = 0;
     }

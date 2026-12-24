@@ -4,7 +4,7 @@
 
 void slice_dice_afterimage_fade(void)
 {
-    TargetScene *scene = D_01B09248;
+    TargetScene *scene = g_scene_work;
 
     op_et_weapon_afterimage_fade(scene->afterimage);
     scene->afterimage = -1;

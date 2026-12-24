@@ -4,10 +4,10 @@
 /* 09289 task update & completion check (284 B). */
 
 extern OvlHdr g_ovl_hdr;
-extern P8Motion g_ovl_dat_4dc8;
+extern P8Motion g_caster_motion_seq;
 extern int g_ovl_timers[];
 extern char g_ovl_mgr[];
-extern void *g_ovl_ptr_4fe4;
+extern void *g_ppp_packet_buf;
 
 extern int effect_target_get_chr_id(int);
 extern void effect_apply_damage(int, int);
@@ -28,8 +28,8 @@ void toxic_cloud_main_task(P8Task *t)
             }
         }
     }
-    r0 = effect_motion_seq_update(&g_ovl_dat_4dc8);
-    r1 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_4fe4);
+    r0 = effect_motion_seq_update(&g_caster_motion_seq);
+    r1 = particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
     if (r1 == 1 && r0 == 1) {
         t->arg.value = 3;
         t->top->fn = effect_task_terminate_after_delay;

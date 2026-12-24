@@ -3,13 +3,13 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern int g_hdr_210;
-extern int g_tbl_40[];
+extern int g_target_new_status_flags;
+extern int g_hit_delay_frames[];
 
 extern int effect_get_caster_chr_id(void);
 
 void provoke_set_camera_buf(void)
 {
-    MsEffectSetCameraBuf(0, (g_hdr_210 >> 10) & 1);
-    MsEffectSetCameraBuf(1, g_tbl_40[effect_get_caster_chr_id()]);
+    MsEffectSetCameraBuf(0, (g_target_new_status_flags >> 10) & 1);
+    MsEffectSetCameraBuf(1, g_hit_delay_frames[effect_get_caster_chr_id()]);
 }

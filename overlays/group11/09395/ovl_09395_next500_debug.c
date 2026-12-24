@@ -3,16 +3,16 @@
 
 #include "../../types/TtVec.h"
 
-int func_01B03C10(char *fmt, ...)
+int effect_debug_log(char *fmt, ...)
 {
     return 0;
 }
 
-void func_01B03C60(char *fmt, ...)
+void effect_debug_error(char *fmt, ...)
 {
 }
 
-int func_01B03CA8(char *fmt, ...)
+int effect_debug_screen_print(char *fmt, ...)
 {
     return 0;
 }
@@ -25,7 +25,7 @@ void func_01B03D00(void)
 {
 }
 
-void func_01B03D08(int a, int b)
+void effect_debug_screen_locate(int a, int b)
 {
 }
 

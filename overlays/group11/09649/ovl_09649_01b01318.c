@@ -11,8 +11,8 @@ typedef struct {
     float v1520[4];
 } Work1318;
 
-extern Work1318 *D_01B0B1F8;
-extern void *D_01B0B1FC;
+extern Work1318 *g_scene_work;
+extern void *g_ground_slab_mesh;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 
 void hellfire_init_ground_slab_bounds(void)
@@ -32,7 +32,7 @@ void hellfire_init_ground_slab_bounds(void)
     off[1] = 0.0f;
     off[2] = -7.58119392f;
     off[3] = 1.0f;
-    s3 = D_01B0B1F8;
+    s3 = g_scene_work;
 
     rot[0] = 0.0f;
     a = s3->ang - 1.22173059f;
@@ -76,7 +76,7 @@ void hellfire_init_ground_slab_bounds(void)
     pmax[1] = 0.0f;
     pmax[2] = 4.80000019f;
     pmax[3] = 1.0f;
-    yiRectToOMD(D_01B0B1FC, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
+    yiRectToOMD(g_ground_slab_mesh, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
     {
         float *pcc0 = s3->v1510;

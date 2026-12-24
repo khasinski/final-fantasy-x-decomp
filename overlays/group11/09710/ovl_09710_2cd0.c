@@ -2,15 +2,15 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern float D_01B007B8;
-extern float D_01B007BC;
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
+extern float g_yuna_ripple_y;
+extern float g_tidus_ripple_y;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
 extern Slot80 D_01B01140[];
-extern int D_01B012C0;
-extern int D_01B012C4;
-extern int D_01B012C8;
-extern char D_01B04D60[];
+extern int g_effect_frame;
+extern int g_tidus_chr;
+extern int g_yuna_chr;
+extern char g_msg_s3_hamon_init[];
 
 extern u8 g_pppWorldMatrix;
 extern u8 g_pppCameraMatrix;
@@ -19,13 +19,13 @@ extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
 extern void lake_build_surface_mtx_bone3(void *, int, float, float);
-extern int func_01B03970(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int macalania_spring3_s3_ripple_init(Slot80 *p)
 {
-    func_01B03970(D_01B04D60, D_01B012C0);
-    g_PppCurrentHeapMgr = &D_01B00808;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 13), 1);
+    effect_debug_log(g_msg_s3_hamon_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 13), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;

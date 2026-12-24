@@ -3,7 +3,7 @@
 
 /* Shared extern declarations for overlay container 09314. */
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B0E110;
+extern struct Oef2Hdr g_effect_oef2_data;
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_caster_face_target(int, int, int);

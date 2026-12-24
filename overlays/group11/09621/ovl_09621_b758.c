@@ -13,7 +13,7 @@ typedef struct {
     EgoNode *parent;
 } ScreenShakeInit;
 
-extern EgoClass D_01B02310; /* EgoShake */
+extern EgoClass g_ego_shake_class; /* EgoShake */
 
 void EgoShake_start(void *message)
 {
@@ -39,7 +39,7 @@ void EgoShake_init(void *message)
     ScreenShakeInit *arg = message;
     ScreenShake *shake = arg->shake;
 
-    EgoAttachNode(&shake->node, arg->parent, &D_01B02310);
+    EgoAttachNode(&shake->node, arg->parent, &g_ego_shake_class);
     shake->flags = 0;
     *(float *)shake->pad34 = 0.0f;      /* the strength of the last frame, see EgoShake_visit */
 }

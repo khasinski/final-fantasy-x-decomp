@@ -14,7 +14,7 @@ void triangle_particles_gs_setup(void)
     DmaChannel *ch;
     Qword *spad;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     effect_get_fog_params(buf0, buf1);
     ch = sceDmaGetChan(2);
 
@@ -48,5 +48,5 @@ void triangle_particles_gs_setup(void)
     spad->d[1] = 66;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

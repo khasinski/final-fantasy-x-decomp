@@ -20,7 +20,7 @@ void TkRefreshHDD(void)
         flag = 0;
     }
     cfg[0xE] = flag;
-    D_005661F4 = flag;
+    g_HddMode = flag;
     TkRefreshHDDMode();
 }
 

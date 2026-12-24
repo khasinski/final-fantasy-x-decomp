@@ -4,12 +4,12 @@
 #include "ovl_resident.h"
 #include "../../types/Vec128.h"
 
-extern s32 D_01B06D58;
-extern s32 D_01B06D5C;
-extern s32 D_01B06D60;
-extern s32 D_01B06D54;
-extern u8 D_01B0D3E0;
-extern u8 D_01B06D78;
+extern s32 g_breath_start_delay;
+extern s32 g_breath_emit_frames;
+extern s32 g_breath_widen_frames;
+extern s32 g_breath_travel_frames;
+extern u8 g_effect_oef2_data;
+extern u8 g_particle_mgr;
 
 extern void effect_target_get_bone_pos(s32, s32, s32, float *);
 extern float effect_target_get_yaw(s32);
@@ -42,18 +42,18 @@ void stone_breath_emit_cloud_step(void)
     s32 d54;
     s32 i;
 
-    if (D_01B06D58 > 0) {
-        D_01B06D58--;
+    if (g_breath_start_delay > 0) {
+        g_breath_start_delay--;
         return;
     }
-    if (D_01B06D5C <= 0) {
+    if (g_breath_emit_frames <= 0) {
         return;
     }
-    D_01B06D5C--;
-    if (D_01B06D60 > 0) {
-        D_01B06D60--;
+    g_breath_emit_frames--;
+    if (g_breath_widen_frames > 0) {
+        g_breath_widen_frames--;
     }
-    cnt = D_01B06D60;
+    cnt = g_breath_widen_frames;
     t = (float)cnt / 60.0f;
     spread = (1.0f - t) * 0.7853981852531433f + t * 0.3141592741012573f;
     effect_target_get_bone_pos(-1, 11, 0, vec40.v);
@@ -78,7 +78,7 @@ void stone_breath_emit_cloud_step(void)
     sceVu0RotMatrixX(mat, mat, rx);
     sceVu0RotMatrixY(mat, mat, ry);
 
-    d54 = D_01B06D54;
+    d54 = g_breath_travel_frames;
 
     for (i = 0; i < 2; i++) {
         {
@@ -87,7 +87,7 @@ void stone_breath_emit_cloud_step(void)
             if (p1 == 0) {
                 return;
             }
-            data = call_2b49a0(&D_01B0D3E0, 9, 0);
+            data = call_2b49a0(&g_effect_oef2_data, 9, 0);
             copy_vec(p1->motion.position, vec40.v);
             p1->motion.velocity[0] = 0.0f;
             p1->motion.velocity[1] = 0.0f;
@@ -122,7 +122,7 @@ void stone_breath_emit_cloud_step(void)
             if (p2 == 0) {
                 return;
             }
-            data = *particle_mgr_get_shape_anim(&D_01B06D78, 1);
+            data = *particle_mgr_get_shape_anim(&g_particle_mgr, 1);
             copy_vec(p2->motion.position, vec40.v);
             p2->motion.velocity[0] = 0.0f;
             p2->motion.velocity[1] = 0.0f;
@@ -156,7 +156,7 @@ void stone_breath_emit_cloud_step(void)
         if (p3 == 0) {
             return;
         }
-        data = *particle_mgr_get_shape_anim(&D_01B06D78, 2);
+        data = *particle_mgr_get_shape_anim(&g_particle_mgr, 2);
         copy_vec(p3->motion.position, vec40.v);
         p3->motion.velocity[0] = 0.0f;
         p3->motion.velocity[1] = 0.0f;

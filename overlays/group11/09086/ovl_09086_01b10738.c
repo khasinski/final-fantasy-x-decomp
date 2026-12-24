@@ -19,11 +19,11 @@ struct Msg10738 {
     u8 pad06[0x0A];
 };
 
-extern void func_01B10A30(Msg10738 *);
+extern void EgoVec_visit(Msg10738 *);
 
 void EgoSumVec_visit(register Msg10738 *s0)
 {
-    func_01B10A30(s0);
+    EgoVec_visit(s0);
     if (!(s0->flags & 1)) {
         return;
     }

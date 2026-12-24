@@ -2,15 +2,15 @@
 #include "effect_script.h"
 #include "model_particle_scene.h"
 
-extern void *D_01B01404;
-extern int D_01B0D6B0;
-extern u8 D_01B0D6B8[];
-extern void *D_01B0E7A4;
-extern EffectScript D_01B0E7A8;
-extern P8Motion D_01B0E808;
-extern ParticleScene9351 *D_01B0E828;
-extern void *D_01B0E830;
-extern void *D_01B0E834;
+extern void *g_shape_packet_ptr;
+extern int g_effect_id;
+extern u8 g_particle_mgr[];
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern P8Motion g_caster_motion_seq;
+extern ParticleScene9351 *g_scene_work;
+extern void *g_ppp_packet_ptr;
+extern void *g_shape_packet_buf;
 
 extern void MsEffectTerminate(int);
 extern void hellfire_camera_free(void);
@@ -23,13 +23,13 @@ extern int effect_script_run(EffectScript *);
 
 void hellfire_script_task(P8Task *a0)
 {
-    ParticleScene9351 *s = D_01B0E828;
+    ParticleScene9351 *s = g_scene_work;
 
     shape_draw_work_reset();
-    D_01B01404 = D_01B0E834;
-    D_01B0E830 = D_01B0E7A4;
-    if (effect_script_run(&D_01B0E7A8) == 0) {
-        effect_motion_seq_update(&D_01B0E808);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    g_ppp_packet_ptr = g_ppp_packet_buf;
+    if (effect_script_run(&g_scene_script) == 0) {
+        effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();
     } else if (s->finished == 1) {
         s->acknowledged = 1;
@@ -40,9 +40,9 @@ void hellfire_script_task(P8Task *a0)
 
 void hellfire_particle_task(P8Task *task)
 {
-    ParticleScene9351 *s = D_01B0E828;
+    ParticleScene9351 *s = g_scene_work;
 
-    if (particle_mgr_update(D_01B0D6B8, D_01B0E830) == 1 && s->acknowledged == 1) {
-        MsEffectTerminate(D_01B0D6B0);
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_ptr) == 1 && s->acknowledged == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }

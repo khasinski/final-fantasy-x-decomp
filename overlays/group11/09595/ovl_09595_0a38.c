@@ -4,16 +4,16 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern u8 effect_apply_damage_all[];
-extern u8 g_ovl_dat_05b8[];
-extern u8 g_ovl_dat_05d0[];
-extern const P8MotCmd g_ovl_dat_05e8[];
-extern P8Motion g_ovl_dat_4468;
-extern void *g_ovl_ptr_4730;
-extern void *g_ovl_ptr_4734;
+extern u8 g_damage_particle_sound_cmds[];
+extern u8 g_caster_bone_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
+extern P8PObj g_caster_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
@@ -34,11 +34,11 @@ int boss_gravija_alt_scene_init(void)
     P8PObj *ctx;
     u8 *q;
 
-    g_ovl_ptr_4730 = p;
-    g_ovl_ptr_4734 = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4730, 0x40000);
-    ctx = g_ovl_ctx;
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    ctx = g_caster_particles;
     particle_mgr_start(mgr, ctx, 0, 70, 1.5f, 130, effect_apply_damage_all);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
@@ -46,16 +46,16 @@ int boss_gravija_alt_scene_init(void)
     ctx->offset.v.z = 200.0f;
     ctx->trans.v.y += 200.0f;
     q = p + 0x140000;
-    effect_sound_seq_init(q, res, g_ovl_dat_05b8);
+    effect_sound_seq_init(q, res, g_damage_particle_sound_cmds);
     ctx->attachment = q;
     ctx++;
     particle_mgr_start(mgr, ctx, 1, 0, 2.0f, 0, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->on_tick = boss_attach_bone153_cb;
     p += 0x140040;
-    effect_sound_seq_init(p, res, g_ovl_dat_05d0);
+    effect_sound_seq_init(p, res, g_caster_bone_sound_cmds);
     ctx->attachment = p;
-    effect_motion_seq_init(-1, &g_ovl_dat_4468, g_ovl_dat_05e8);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

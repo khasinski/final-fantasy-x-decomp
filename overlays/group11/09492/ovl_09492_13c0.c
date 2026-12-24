@@ -1,9 +1,9 @@
 #include "scene.h"
 
-extern float D_01B004C0[][4];
-extern float D_01B004F0[][4];
-extern float D_01B00520[][4];
-extern float D_01B00530[][4];
+extern float g_scene_first_dash_waypoints[][4];
+extern float g_scene_second_dash_waypoints[][4];
+extern float g_target_first_dash_waypoints[][4];
+extern float g_target_second_dash_waypoints[][4];
 
 void slice_dice_select_preset_waypoint(TargetMotion_09492 *motion)
 {
@@ -17,11 +17,11 @@ void slice_dice_select_preset_waypoint(TargetMotion_09492 *motion)
     float *last;
 
     if (motion->preset != -2) {
-        first = D_01B004C0[motion->preset];
-        last = D_01B004F0[motion->preset];
+        first = g_scene_first_dash_waypoints[motion->preset];
+        last = g_scene_second_dash_waypoints[motion->preset];
     } else {
-        first = D_01B00520[motion->alternate];
-        last = D_01B00530[motion->alternate];
+        first = g_target_first_dash_waypoints[motion->alternate];
+        last = g_target_second_dash_waypoints[motion->alternate];
         rotation[0] = 0.0f;
         rotation[1] = effect_target_get_yaw(0);
         rotation[2] = 0.0f;

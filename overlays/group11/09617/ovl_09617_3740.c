@@ -29,13 +29,13 @@ void triumphant_grasp_grab_start(GraspGrab *o, EgoChr *target, EgoChr *caster, E
     EgoFloat4 offset;
 
     ego_task_init(&o->task, triumphant_grasp_grab_task, o);
-    ego_task_push_back(&D_01B00B00, &o->task);
+    ego_task_push_back(&g_task_tag, &o->task);
 
-    ego_vec_init(&o->targetScale, &D_01B00B18);
+    ego_vec_init(&o->targetScale, &g_scene_root);
     ego_chr_get_scale(target, &o->targetScale.v);
-    ego_ivec_init(&o->rotation, &D_01B00B18);
+    ego_ivec_init(&o->rotation, &g_scene_root);
     ego_chr_get_yaw16(target, &o->rotation.v);
-    call_EgoMovMat_init_scaled(&o->matrix, &D_01B00B18, &D_01B008F0, &o->rotation, &o->targetScale, target);
+    call_EgoMovMat_init_scaled(&o->matrix, &g_scene_root, &g_root_mat, &o->rotation, &o->targetScale, target);
     o->matrix.base.order = 1;
 
     ego_chr_get_root_mtx(caster, matrix);

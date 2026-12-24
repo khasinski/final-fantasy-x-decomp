@@ -6,9 +6,9 @@
 #include "scene.h"
 #include "vu0.h"
 
-extern u8 D_01B0F660[];
-extern u8 D_01B00440[];
-extern int D_01B09070;
+extern u8 g_effect_oef2_data[];
+extern u8 g_impact_sound_cmds[];
+extern int g_limit_mode;
 extern void shooting_star_eject_flight_task(P8Task *);
 
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -28,12 +28,12 @@ void effect_target_set_pos(int a0, void *a1);
 
 void shooting_star_impact_start(void)
 {
-    SceneWork_09438 *w = D_01B09058;
+    SceneWork_09438 *w = g_scene_work;
     float ang;
     u8 *attachment;
     ColorTrack *color;
 
-    particle_mgr_start(&D_01B08F90, &w->object, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(&g_particle_mgr, &w->object, 0, 0, 0, 0, 0.35f);
     {
         float *dst = w->object.trans.f;
         float *src = w->target;
@@ -50,10 +50,10 @@ void shooting_star_impact_start(void)
     }
     w->object.rot.f[1] = ang;
     attachment = w->attachment;
-    effect_sound_seq_init(attachment, D_01B0F660, D_01B00440);
+    effect_sound_seq_init(attachment, g_effect_oef2_data, g_impact_sound_cmds);
     w->object.attachment = attachment;
     effect_apply_damage(-5, 0);
-    if (D_01B09070 == 1) {
+    if (g_limit_mode == 1) {
         float rot[4];
         float ofs[4];
         P8Task *t;
@@ -103,12 +103,12 @@ void shooting_star_impact_start(void)
     effect_color_flash_start(color, 0x14);
     effect_target_get_btl_pos(-1, w->returnPoint);
     {
-        int flag = D_01B09070;
+        int flag = g_limit_mode;
         w->moveFrames = 0xE;
         if (flag != 0) {
-            effect_vibrate_stream_play(D_01B0F660, 1, 1);
+            effect_vibrate_stream_play(g_effect_oef2_data, 1, 1);
         } else {
-            effect_vibrate_stream_play(D_01B0F660, 1, 2);
+            effect_vibrate_stream_play(g_effect_oef2_data, 1, 2);
         }
     }
 }
@@ -116,7 +116,7 @@ void shooting_star_impact_start(void)
 void shooting_star_return_step(EffectScript *command)
 {
     float pos[4];
-    SceneWork_09438 *w = D_01B09058;
+    SceneWork_09438 *w = g_scene_work;
     float *p1;
     float *p0;
     float t;

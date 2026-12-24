@@ -3,7 +3,7 @@
 #include "p6_attach.h"
 #include "group_position.h"
 
-extern EgoClass g_vtbl_d238; /* EgoGrpPos */
+extern EgoClass g_ego_grp_pos_class; /* EgoGrpPos */
 
 void EgoThLine_visit(EgoIter *visit)
 {
@@ -53,9 +53,9 @@ void EgoGrpPos_init(GroupPositionInit *init)
 {
     EgoLinkChild(&init->object->node, init->parent);
     init->object->group = init->group;
-    init->object->node.klass = &g_vtbl_d238;
+    init->object->node.klass = &g_ego_grp_pos_class;
 }
 
-void ovl_09653_01b0d430(void)
+void EgoGrpPos_free(void)
 {
 }

@@ -106,7 +106,7 @@ void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int u
         g_EffectPacketPrevPrg = g_EffectPacketPrg;
         Ch_EffectPrevTexAttr = Ch_EffectTexAttr;
         if (g_EffectPacketWritePtr != 0) {
-            g_EffectPacketTexInfo = D_003036A8 != 0 ? D_003036A8 + g_EffectPacketTexIdx : 0;
+            g_EffectPacketTexInfo = g_ChrCurTextureLinks != 0 ? g_ChrCurTextureLinks + g_EffectPacketTexIdx : 0;
             g_EffectPolyHdr = (EffectPolyHdr *)g_EffectPacketWritePtr;
             g_EffectPolyHdr->b00 = 0;
             g_EffectPolyHdr->h02 = 0;

@@ -10,12 +10,12 @@ typedef struct {
 } Obj4DB0_09247_4e40;
 
 extern void EgoChrs_cleanup(void **);
-extern void func_01B04D48(void **);
-extern void func_01B04F90(void **);
-extern void func_01B06710(void **);
-extern void func_01B06818(void **);
+extern void EgoChrs_detach(void **);
+extern void EgoChrDraw_detach(void **);
+extern void EgoChr_restore_thunk(void **);
+extern void EgoChr_detach_thunk(void **);
 
-void func_01B04E40(void **a)
+void EgoChrDraw_free(void **a)
 {
     (void)a;
 }
@@ -48,17 +48,17 @@ void EgoChrDraw_visit(EgoShortVisit *a)
             void *t3;
             void *t4;
             void *t5;
-            func_01B06818(&t0);
+            EgoChr_detach_thunk(&t0);
             t1 = obj->p1C;
-            func_01B06710(&t1);
+            EgoChr_restore_thunk(&t1);
             t2 = obj->p20;
-            func_01B04D48(&t2);
+            EgoChrs_detach(&t2);
             t3 = obj->p20;
             EgoChrs_cleanup(&t3);
             t4 = obj;
-            func_01B04F90(&t4);
+            EgoChrDraw_detach(&t4);
             t5 = obj;
-            func_01B04E40(&t5);
+            EgoChrDraw_free(&t5);
         }
     }
 }

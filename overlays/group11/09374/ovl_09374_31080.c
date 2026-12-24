@@ -4,9 +4,9 @@ typedef unsigned char u8;
 extern void EgoTgts64_init_random(void *msg);
 extern void boss_fire_burst_start(void *a0, int a1);
 
-extern void *g_ovl_ptr_388;
-extern u8 g_ovl_dat_3df0[];
-extern int g_ovl_cnt_2fd0;
+extern void *g_effect_id;
+extern u8 g_target_burst_tasks[];
+extern int g_target_group_count;
 
 typedef struct {
     void *a;
@@ -29,9 +29,9 @@ void boss_fire_scene_task(void **arg) {
 
     switch (*(unsigned int *)(ctx + 24)) {
     case 0:
-        ((Msg31580 *)m0)->a = g_ovl_dat_7b0;
-        ((Msg31580 *)m0)->b = g_ovl_dat_768;
-        ((Msg31580 *)m0)->c = g_ovl_ptr_388;
+        ((Msg31580 *)m0)->a = g_target_group;
+        ((Msg31580 *)m0)->b = g_scene_root;
+        ((Msg31580 *)m0)->c = g_effect_id;
         ((Msg31580 *)m0)->d = 0;
         ((Msg31580 *)m0)->e = 1;
         EgoTgts64_init_random(m0);
@@ -45,10 +45,10 @@ void boss_fire_scene_task(void **arg) {
         if (*(int *)(ctx + 40) < 26) {
             break;
         }
-        boss_fire_burst_start(g_ovl_dat_3df0 + *(int *)(ctx + 44) * 2848, *(int *)(ctx + 44));
+        boss_fire_burst_start(g_target_burst_tasks + *(int *)(ctx + 44) * 2848, *(int *)(ctx + 44));
         *(int *)(ctx + 44) += 1;
         *(int *)(ctx + 36) += 1;
-        if (*(int *)(ctx + 36) >= g_ovl_cnt_2fd0) {
+        if (*(int *)(ctx + 36) >= g_target_group_count) {
             *(unsigned int *)(ctx + 24) = 10000;
         }
         *(int *)(ctx + 40) = 0;

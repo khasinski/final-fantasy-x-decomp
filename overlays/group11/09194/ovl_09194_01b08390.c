@@ -44,12 +44,12 @@ typedef struct {
     EgoCamera *parent;
 } Arg8390;
 
-extern EgoClass g_vtbl_8390; /* EgoCamera */
-extern void fn_01b10348(void *);
-extern void fn_01b10eb0(void *);
-extern void fn_001d9f08(s32);
-extern void *fn_001cea70(s32, s32, s32);
-extern void fn_001a9db8(void *, s32);
+extern EgoClass g_ego_camera_class; /* EgoCamera */
+extern void EgoVec_init(void *);
+extern void EgoIVec_init(void *);
+extern void MsBattleSpecialCameraPause(s32);
+extern void *MsEffectCameraGet(s32, s32, s32);
+extern void MsCameraResetMove(void *, s32);
 
 void EgoCamera_init(Arg8390 *a0) {
     void *m0[4];
@@ -81,7 +81,7 @@ void EgoCamera_init(Arg8390 *a0) {
 
     m0[0] = s0->f180;
     m0[1] = s0;
-    fn_01b10348(m0);
+    EgoVec_init(m0);
     s0->f1AC = 1.0f;
     s0->f1A0 = 0.0f;
     s0->f1A4 = 0.0f;
@@ -89,7 +89,7 @@ void EgoCamera_init(Arg8390 *a0) {
 
     m0[0] = s0->f1B0;
     m0[1] = s0;
-    fn_01b10348(m0);
+    EgoVec_init(m0);
     s0->f1D0 = 1.0f;
     s0->f1D4 = 1.0f;
     s0->f1D8 = 1.0f;
@@ -97,7 +97,7 @@ void EgoCamera_init(Arg8390 *a0) {
 
     m0[0] = s0->f210;
     m0[1] = s0;
-    fn_01b10348(m0);
+    EgoVec_init(m0);
     s0->f23C = 1.0f;
     s0->f230 = 0.0f;
     s0->f234 = 0.0f;
@@ -105,7 +105,7 @@ void EgoCamera_init(Arg8390 *a0) {
 
     m0[0] = s0->f1E0;
     m0[1] = s0;
-    fn_01b10eb0(m0);
+    EgoIVec_init(m0);
     s0->f200 = 0.0f;
     s0->f204 = 0.0f;
     s0->f208 = 0.0f;
@@ -118,12 +118,12 @@ void EgoCamera_init(Arg8390 *a0) {
     m1[5] = s0->f1B0;
     fn_01b12740(m1);
 
-    fn_001d9f08(1);
-    s0->f260 = fn_001cea70(1, 0, 7);
-    fn_001a9db8(s0->f260, 0);
-    fn_001a9db8(s0->f260, 1);
-    a0->obj->klass = &g_vtbl_8390;
+    MsBattleSpecialCameraPause(1);
+    s0->f260 = MsEffectCameraGet(1, 0, 7);
+    MsCameraResetMove(s0->f260, 0);
+    MsCameraResetMove(s0->f260, 1);
+    a0->obj->klass = &g_ego_camera_class;
 }
 
-void ovl_09194_01b08538(void) {
+void EgoCamera_free(void) {
 }

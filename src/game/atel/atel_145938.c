@@ -65,7 +65,7 @@ void AtelInitTotal(void)
     AtelRegistExpandFTCAdrs(0);
     AtelRegistMusicNumber(-1);
     Atel_InitMovieState();
-    func_00245450();
+    AtelInitTotalMenuHookStub();
     AtelSetOverlayStatus(0);
     g_AtelErrorCount = 0;
     g_AtelPlayTimeFrames = 0;
@@ -299,7 +299,7 @@ int Atel_BattleMusicStep(s32 *st)
             }
             break;
         case 2:
-            AtelLoadEventSepsAllGroups(D_0058E3D8->script, 0);
+            AtelLoadEventSepsAllGroups(g_AtelCurCtrlWork->script, 0);
             *st = 3;
             break;
         case 3:
@@ -421,7 +421,7 @@ void AtelEventSetUpForBattle(int unused)
             }
         }
     }
-    D_0058E3D8->flags.w |= 0x80000000;
+    g_AtelCurCtrlWork->flags.w |= 0x80000000;
     AtelSetCurrentCtrl(saved);
     Atel_UcRestore();
     AtelEventRemoveGuideMap();
@@ -554,7 +554,7 @@ void AtelEventRemoveForBattle(int v)
 
 void Atel_RequestBattleEndEntries(int battleKey)
 {
-    ScrBlobQ *script = D_0058E3D8->script;
+    ScrBlobQ *script = g_AtelCurCtrlWork->script;
     int off;
 
     if (script != 0 && (off = script->battleEndSignalsOffset) != 0) {
@@ -629,7 +629,7 @@ static inline void AtelBattleEndNextSepGroup(s32 *state)
         int group = g_AtelBattleEndSepGroup++;
 
         if ((mask >> group) & 1) {
-            Atel_TransSepGroup(D_0058E3D8->script, D_0058E3D8->sepHeader, 0, group, 1);
+            Atel_TransSepGroup(g_AtelCurCtrlWork->script, g_AtelCurCtrlWork->sepHeader, 0, group, 1);
             *state = 2;
             return;
         }
@@ -671,7 +671,7 @@ int Atel_BattleEndSepStep(s32 *state)
         break;
     case 6:
         {
-            AtelEventKickBGSep(D_0058E3D8->script, 0);
+            AtelEventKickBGSep(g_AtelCurCtrlWork->script, 0);
             ret = 1;
         }
         break;
@@ -989,7 +989,7 @@ again:
         for (i = 0; i < g_AtelChrRegTotal; i++) {
             AtelGetBasicWork(i)->flags34.w |= 4;
         }
-        D_0058E3D8->b1EA = 3;
+        g_AtelCurCtrlWork->b1EA = 3;
         ret = 1;
         AtelClearNotAuronPatchFlag();
         break;
@@ -1013,12 +1013,12 @@ int Atel_BattleEndDoneStep(int *state)
 {
     EvGameState *saved = AtelChangeCurrentCtrl(0);
 
-    D_0058E3D8->flags.w &= ~0x03000000;
+    g_AtelCurCtrlWork->flags.w &= ~0x03000000;
     Atel_BattleEndTranslateBGSeps();
-    D_0058E3D8->motion.previous[0] = D_0058E3D8->motion.current[0];
-    D_0058E3D8->motion.previous[1] = D_0058E3D8->motion.current[1];
-    D_0058E3D8->motion.previous[2] = D_0058E3D8->motion.current[2];
-    D_0058E3D8->motion.previous[3] = D_0058E3D8->motion.current[3];
+    g_AtelCurCtrlWork->motion.previous[0] = g_AtelCurCtrlWork->motion.current[0];
+    g_AtelCurCtrlWork->motion.previous[1] = g_AtelCurCtrlWork->motion.current[1];
+    g_AtelCurCtrlWork->motion.previous[2] = g_AtelCurCtrlWork->motion.current[2];
+    g_AtelCurCtrlWork->motion.previous[3] = g_AtelCurCtrlWork->motion.current[3];
     AtelClearMenuOtakaraFlag();
     AtelSetCurrentCtrl(saved);
     AtelRegistBattleEndMovieFadeout(-1, 0, 0);
@@ -1355,8 +1355,8 @@ void AtelResetForSoftReset(void)
     TkSyncV(0);
     Sg_CacheClear();
     prev = AtelChangeCurrentCtrl(0);
-    D_0058E3D8->flags.w |= 0x80;
-    D_0058E3D8->f210.w |= 2;
+    g_AtelCurCtrlWork->flags.w |= 0x80;
+    g_AtelCurCtrlWork->f210.w |= 2;
     AtelResetScreenFilters();
     Atel_ResetTextLanguage();
     TOReset2();
@@ -1389,8 +1389,8 @@ void AtelResetForGameOver(void) {
     AtelClearSepGroupMask();
     AtelSetMovieState(ATEL_MOVIE_RELEASE);
     temp_16 = AtelChangeCurrentCtrl(0);
-    D_0058E3D8->flags.w |= 0x80;
-    D_0058E3D8->f210.w |= 2;
+    g_AtelCurCtrlWork->flags.w |= 0x80;
+    g_AtelCurCtrlWork->f210.w |= 2;
     AtelResetScreenFilters();
     Atel_ResetTextLanguage();
     TOReset2();
@@ -1442,12 +1442,12 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             AtelEventRequestBattleEndEntries(a, battleKey);
             Atel_SetRunInBattle();
             ok = 0;
-            if (D_0058E3D8->script != 0) {
-                AtelEventRegistFootInfo(D_0058E3D8->script);
+            if (g_AtelCurCtrlWork->script != 0) {
+                AtelEventRegistFootInfo(g_AtelCurCtrlWork->script);
                 SndPopFootStatus();
             }
             if (a == 1) {
-                D_0058E3D8->flags.u = (D_0058E3D8->flags.u & 0xFCFFFFFF) | 0x2000000;
+                g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & 0xFCFFFFFF) | 0x2000000;
                 if (!(g_AtelBattleEndStatus & 0x4000)) {
                     AtelRegistBattleEndCamera();
                 }
@@ -1468,7 +1468,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
                     break;
                 }
             } else {
-                D_0058E3D8->flags.u = (D_0058E3D8->flags.u & 0xFCFFFFFF) | 0x1000000;
+                g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & 0xFCFFFFFF) | 0x1000000;
                 ok = 1;
                 g_AtelBattleEndKeepStatus = 0;
                 AtelRegistBattleEndCamera();
@@ -1487,7 +1487,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             }
         }
         g_AtelBattleEndStatus = ATEL_END_DEFAULT;
-        func_00135E28(0);
+        AtelWalkCallbackQueStub(0);
         AtelSetCurrentCtrl(saved);
     }
     return 1;

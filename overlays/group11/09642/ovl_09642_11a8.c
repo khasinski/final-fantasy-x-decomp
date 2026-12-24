@@ -9,10 +9,10 @@ static __inline__ void copy_vec4_a3(void *dst, void *src)
 
 typedef __typeof__(((P8Vec *)0)->v) VecF;
 
-extern int D_01B090FC;
-extern int D_01B0911C;
-extern int D_01B0913C;
-extern Scene9642 *D_01B09148;
+extern int g_yuna_motion_seq_done;
+extern int g_caster_motion_seq_done;
+extern int g_cloak_motion_seq_done;
+extern Scene9642 *g_scene_work;
 
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -24,7 +24,7 @@ void shiva_summon_short_init_state(void)
     VecF v0;
     VecF v1;
     VecF v2;
-    Scene9642 *w = D_01B09148;
+    Scene9642 *w = g_scene_work;
 
     effect_target_get_pos(0, &v0, 0);
     copy_vec4_a3(&w->origin.v, &v0);
@@ -57,7 +57,7 @@ void shiva_summon_short_init_state(void)
     v2.z = 24.0f;
     vec3_add_rotated_offset(&v1, &w->restorePosition.v, &v2);
     w->finished = 0;
-    D_01B090FC = 1;
-    D_01B0911C = 1;
-    D_01B0913C = 1;
+    g_yuna_motion_seq_done = 1;
+    g_caster_motion_seq_done = 1;
+    g_cloak_motion_seq_done = 1;
 }

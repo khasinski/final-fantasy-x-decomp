@@ -1,4 +1,4 @@
-void func_01B035D8(void *arg, int count)
+void effect_debug_print_vec4_array(void *arg, int count)
 {
     int i;
 

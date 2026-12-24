@@ -75,16 +75,16 @@ void Sg_CopyIndexedVtexNorm(SgVertexPair *dst, const u16 *indices, int count)
 }
 
 #if VU0_ASM
-void func_00123C00(u_long128 *out, const s32 *coords);
-INCLUDE_HASM("game/main/sg_1238B0", func_00123C00);
+void Sg_Vu0TransformU16Vec(u_long128 *out, const s32 *coords);
+INCLUDE_HASM("game/main/sg_1238B0", Sg_Vu0TransformU16Vec);
 
-void func_00123C40(int value);
-INCLUDE_HASM("game/main/sg_1238B0", func_00123C40);
+void Sg_Vu0SetFbrst(int value);
+INCLUDE_HASM("game/main/sg_1238B0", Sg_Vu0SetFbrst);
 #else
 /* *out = M * (x, y, z, 0) with M in $vf4-$vf7 and the coordinates as four u16. The original does not convert w to a float:
  * the bits of an integer below 0x10000 count as 0. It joins the two words of coords after a signed load of the first, so
  * y >= 0x8000 turns z into 0xFFFF. Not called in the game. */
-void func_00123C00(u_long128 *out, const s32 *coords)
+void Sg_Vu0TransformU16Vec(u_long128 *out, const s32 *coords)
 {
     u16 v[4];
 
@@ -96,7 +96,7 @@ void func_00123C00(u_long128 *out, const s32 *coords)
 }
 
 /* Waits until VU1 is idle, then writes FBRST */
-void func_00123C40(int value)
+void Sg_Vu0SetFbrst(int value)
 {
     u32 status;
 

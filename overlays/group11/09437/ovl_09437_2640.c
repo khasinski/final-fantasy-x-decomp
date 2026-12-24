@@ -12,7 +12,7 @@ void blitz_ace_ball_toss_init(void)
     float v0[4];
     float v1[4];
     float v2[4];
-    u8 *s2 = D_01B0A5F0;
+    u8 *s2 = g_scene_work;
     u8 *s3 = s2 + 0x1C10;
     float a;
     u8 *s0;

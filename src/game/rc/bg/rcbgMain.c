@@ -24,7 +24,7 @@ void rcbgInit(void) {
     g_pMainWork->guide = rcbgGuideNew();
     sceVu0UnitMatrix(g_RcbgWorldMatrix);
     sceVu0UnitMatrix(g_RcbgScreenWorldMatrix);
-    sceVu0UnitMatrix(D_00313910);
+    sceVu0UnitMatrix(g_RcbgClipMatrix);
     sceVu0UnitMatrix(g_RcbgClipWorldMatrix);
     if (FFXIsDebug() && FFXIsPC()) {
         rcbgDebugInitStub();

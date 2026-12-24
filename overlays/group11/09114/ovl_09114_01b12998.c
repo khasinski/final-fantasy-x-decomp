@@ -29,7 +29,7 @@ typedef struct Visit12998 {
     u8 visit_id;              /* 0x05 */
 } Visit12998;
 
-extern void *g_pkt_0048;
+extern void *g_ego_packet_ptr;
 extern void *op_flash_ot(void *, u32, unsigned char, unsigned char);
 extern void EgoNode_detach(void *);
 
@@ -72,7 +72,7 @@ void EgoFlash_visit(Visit12998 *ctx)
 
             p0 = rgba[0] | (rgba[3] << 24);
             p1 = (rgba[2] << 16) | (rgba[1] << 8);
-            g_pkt_0048 = op_flash_ot(g_pkt_0048, p0 | p1, n->b5E, 128);
+            g_ego_packet_ptr = op_flash_ot(g_ego_packet_ptr, p0 | p1, n->b5E, 128);
             if (n->t[0] >= 0.999f) {
                 sceVu0SubVector(c, n->col2, s);
                 n->t[0] = 0.0f;

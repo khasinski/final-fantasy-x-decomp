@@ -2,15 +2,15 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u8 D_01D189F0[];
-extern u8 D_01CCF360[];
+extern u8 g_init_texture_oef2_heap_buf[];
+extern u8 g_init_texture_oef2_data[];
 
 void scene_cue_dual_oef2_textures(void) {
     u8 *p;
-    p = D_01D189F0;
+    p = g_init_texture_oef2_heap_buf;
     op_oef2_set2(p);
     op_oef2_tex_clut_cue_multi(p, 0, 10, 256);
-    p = D_01CCF360;
+    p = g_init_texture_oef2_data;
     op_oef2_set2(p);
     op_oef2_tex_clut_cue_multi(p, 0, 10, 256);
 }

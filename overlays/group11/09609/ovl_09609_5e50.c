@@ -5,8 +5,8 @@
 #include "externs.h"
 #include "vu0_overlay.h"
 
-extern u8 D_01B17DF0[];
-extern u8 D_01C03DD0[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_tex_se_oef2_data[];
 
 extern void *effect_caster_weapon_get_handle(void);
 extern void effect_caster_weapon_get_pos(void *);
@@ -28,7 +28,7 @@ void reels_aurochs_ball_flight_task_with_se(P8Task *arg0) {
     s32 i;
 
     obj = arg0->arg.work;
-    s = D_01B0DF78;
+    s = g_scene;
     sub = &s->burst;
 
     if (obj->remaining > 0) {
@@ -54,18 +54,18 @@ void reels_aurochs_ball_flight_task_with_se(P8Task *arg0) {
             for (i = 0; i < s->current->count; i++) {
                 effect_apply_damage(effect_target_get_chr_id(s->current->targets[i]), 0);
             }
-            effect_vibrate_stream_play(D_01B17DF0, 1, 2);
-            effect_se_3d_play(D_01C03DD0, 0x12, p270, 0x100);
+            effect_vibrate_stream_play(g_effect_oef2_data, 1, 2);
+            effect_se_3d_play(g_tex_se_oef2_data, 0x12, p270, 0x100);
         } else {
             type = 4;
         }
 
         w = &obj->impact;
-        particle_mgr_start(&D_01B0DEB0, w, type, 0, 0, 0, 0.4f);
+        particle_mgr_start(&g_particle_mgr, w, type, 0, 0, 0, 0.4f);
         MMI_COPY_VEC_A3(&obj->impact.trans.v, p270);
         w->rot.v.y = s->yaw;
         w->trans.v.y -= 0.5f;
-        particle_mgr_free(&D_01B0DEB0, &obj->moving);
+        particle_mgr_free(&g_particle_mgr, &obj->moving);
         sub->completed++;
         effect_task_free(arg0);
     }
@@ -83,7 +83,7 @@ void reels_aurochs_throw_triple_fade(void) {
     P8Task *task;
     s32 i;
 
-    s = D_01B0DF78;
+    s = g_scene;
     sub = &s->burst;
     p2730 = &s->objects[33];
     effect_caster_weapon_get_pos(&v0);
@@ -128,7 +128,7 @@ void reels_aurochs_throw_triple_fade(void) {
             obj->remaining += 2;
         }
         obj->duration = obj->remaining;
-        particle_mgr_start(&D_01B0DEB0, &obj->moving, 0x27, 0, 0, 0, 0.08f);
+        particle_mgr_start(&g_particle_mgr, &obj->moving, 0x27, 0, 0, 0, 0.08f);
         {
             P8Vec *c0 = &obj->moving.rot;
             MMI_COPY_VEC_A3(c0, &obj->angles);
@@ -141,7 +141,7 @@ void reels_aurochs_throw_triple_fade(void) {
 
     sub->completed = 0;
     sub->count = 3;
-    particle_mgr_free(&D_01B0DEB0, p2730);
+    particle_mgr_free(&g_particle_mgr, p2730);
     effect_caster_weapon_hide();
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }

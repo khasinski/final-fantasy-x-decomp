@@ -3,9 +3,9 @@
 
 /* Shared extern declarations for overlay container 09555. */
 extern int D_01B0AA58;
-extern unsigned char D_01B0AA60[];
+extern unsigned char g_particle_mgr[];
 #include "ffx/oef2.h"
-extern Oef2Hdr D_01B10320[];
+extern Oef2Hdr g_effect_oef2_data[];
 extern unsigned char D_01BEC260[];
 extern void particle_mgr_free(void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);

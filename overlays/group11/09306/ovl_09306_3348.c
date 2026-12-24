@@ -10,7 +10,7 @@ typedef struct {
     Obj3348 *obj;
 } Arg3348;
 
-extern void func_01B04948(void **);
+extern void EgoChr_restore_thunk(void **);
 
 void EgoTgts_cleanup_simple(Arg3348 *a)
 {
@@ -20,6 +20,6 @@ void EgoTgts_cleanup_simple(Arg3348 *a)
 
     for (i = 0; i < o->count; i++) {
         ptr = o->items[i];
-        func_01B04948(&ptr);
+        EgoChr_restore_thunk(&ptr);
     }
 }

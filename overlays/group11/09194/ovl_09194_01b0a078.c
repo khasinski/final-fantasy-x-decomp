@@ -11,7 +11,7 @@ typedef struct {
     u32 projected;
 } ArgA078;
 
-extern EgoClass g_vtbl_a078; /* EgoLzr */
+extern EgoClass g_ego_lzr_class; /* EgoLzr */
 extern void EgoLzr_draw_graded_strip(void *arg0, void *arg1);
 extern void EgoLzr_draw_strip(void *arg0, void *arg1);
 
@@ -75,5 +75,5 @@ void EgoLzr_init(ArgA078 *a0) {
         n->center = 0x28;
         n->edge = 0x32;
     }
-    a0->obj->node.klass = &g_vtbl_a078;
+    a0->obj->node.klass = &g_ego_lzr_class;
 }

@@ -20,8 +20,8 @@ typedef struct {
     float fE08;
 } Ovl09632State_1fa8;
 
-extern u8 D_01B09558[];
-extern Ovl09632State_1fa8 *D_01B096A0;
+extern u8 g_particle_mgr[];
+extern Ovl09632State_1fa8 *g_scene_work;
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_color_flash_start(void *, int);
@@ -30,11 +30,11 @@ extern void yiSetBackColor(int *);
 void yojimbo_summon_portal_open_start(void)
 {
     int arr[4];
-    Ovl09632State_1fa8 *s = D_01B096A0;
+    Ovl09632State_1fa8 *s = g_scene_work;
     Sub980 *sub = &s->sub980;
     ColorTrack *c20;
 
-    particle_mgr_start(D_01B09558, sub, 8, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, sub, 8, 0, 0, 0, 0.01f);
     MMI_COPY_VEC_A3(sub->vecD0, s->vecC10);
 
     sub->fC0 = -1.5707963705062866f;

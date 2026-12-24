@@ -2,17 +2,17 @@
 #define OVL_09614_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09614. */
-extern unsigned char D_01B00B90;
-extern unsigned char D_01B00F6C;
-extern unsigned char D_01B00FB0[];
+extern unsigned char g_target_ids;
+extern unsigned char g_ego_visit_mark;
+extern unsigned char g_effect_root[];
 extern void EgoFlash_init(void *);
-extern void func_01B126C0(void *);
-extern void func_01B128B8(void *);
-extern void func_01B12AE8(void *);
-extern void func_01B12E30(void *);
-extern void func_01B16A10(void *);
-extern void func_01B17578(void *);
-extern void func_01B182B8(void *);
+extern void EgoChr_get_scale_thunk(void *);
+extern void EgoChr_set_org_mtx_thunk(void *);
+extern void EgoChr_set_pos_thunk(void *);
+extern void EgoChr_get_ground_pos_thunk(void *);
+extern void EgoVec_init(void *);
+extern void EgoIVec_init(void *);
+extern void EgoStdMat_visit_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 #endif /* OVL_09614_EXTERNS_H */

@@ -20,7 +20,7 @@ void effect_gs_setup_shards_fog(void)
     DmaChannel *ch;
     Qword1370 *spad;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     effect_get_fog_params(buf0, buf1);
     ch = sceDmaGetChan(2);
 
@@ -54,5 +54,5 @@ void effect_gs_setup_shards_fog(void)
     spad->d[1] = 61;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

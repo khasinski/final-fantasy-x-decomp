@@ -4,7 +4,7 @@
 
 void *effect_target_get_handle(int idx)
 {
-    P7Targets *t = &D_01B005A0;
+    P7Targets *t = &g_targets;
 
     if (idx == -1) {
         return t->handle;

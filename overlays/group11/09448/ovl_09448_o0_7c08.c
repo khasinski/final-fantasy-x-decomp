@@ -8,7 +8,7 @@ extern void EgoNode_attach(void *);
 extern void yiGetBackColor(int *);
 extern void yiGetFogColor(int *);
 
-void EgoBgVal_init(register ModelLightInit *arg)
+void EgoBgVal_init_base(register ModelLightInit *arg)
 {
     ModelLight *obj = arg->object;
     int amb[4] __attribute__((aligned(16)));

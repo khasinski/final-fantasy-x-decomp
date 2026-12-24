@@ -28,10 +28,10 @@ typedef struct {
     s32 f14;
 } Ovl09209BD38;
 
-extern Ovl09209Work21a8 *D_01B0BD58;
-extern s32 D_01B00720[];
-extern Ovl09209E48_09209_01b021a8 D_01B00E48;
-extern Ovl09209BD38 D_01B0BD38;
+extern Ovl09209Work21a8 *g_scene_work;
+extern s32 g_alt_ice_block_scenes[];
+extern Ovl09209E48_09209_01b021a8 g_targets;
+extern Ovl09209BD38 g_caster_motion_seq;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_yaw(s32);
@@ -46,7 +46,7 @@ extern s32 effect_target_get_normal_motion_speed(s32);
 
 void diamond_dust_init_state(void)
 {
-    Ovl09209Work21a8 *w = D_01B0BD58;
+    Ovl09209Work21a8 *w = g_scene_work;
     float v0[4];
     float v1[4];
     s32 s7;
@@ -57,7 +57,7 @@ void diamond_dust_init_state(void)
 
     s7 = MsGetBattleScene();
     found = 0;
-    for (tbl = D_01B00720; *tbl != -1; tbl++) {
+    for (tbl = g_alt_ice_block_scenes; *tbl != -1; tbl++) {
         if (*tbl == s7) {
             found = 1;
             break;
@@ -89,11 +89,11 @@ void diamond_dust_init_state(void)
     w->f6278 = v1[1];
     effect_set_other_allies_visible(0);
     diamond_dust_ice_shards_init();
-    for (i = 0; i < D_01B00E48.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         w->arr627C[i] = effect_target_get_normal_motion_speed(i);
     }
     w->f6270 = 0;
     w->f6274 = 0;
     w->f62B0 = 0;
-    D_01B0BD38.f14 = 1;
+    g_caster_motion_seq.f14 = 1;
 }

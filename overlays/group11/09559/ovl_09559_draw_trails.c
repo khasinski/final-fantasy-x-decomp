@@ -13,7 +13,7 @@ typedef struct {
     u8 pad38[8];
 } Trail_09559;
 
-extern Trail_09559 D_01B10B90[512];
+extern Trail_09559 g_line_trail_pool[512];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern int dpcmp(double, double);
 extern void *op_shape_draw(void *, ShapeDraw *);
@@ -26,7 +26,7 @@ void scene_line_trail_pool_draw(void)
 {
     ShapeDraw draw;
     float model[4][4], projected[4][4], depth[4][4], point[4];
-    Trail_09559 *trail = D_01B10B90;
+    Trail_09559 *trail = g_line_trail_pool;
     int i = 512;
     draw.flags = 4;
     draw.matrix = projected;

@@ -20,11 +20,11 @@ typedef struct {
     s16 kind;
 } MotionControl;
 
-extern MeshEffect09206 *D_01B0C888;
-extern MotionControl D_01B0C808[];
-extern MotionControl D_01B0C828[];
-extern MotionControl D_01B0C848[];
-extern MotionControl D_01B0C868[];
+extern MeshEffect09206 *g_scene_work;
+extern MotionControl g_yuna_motion_seq[];
+extern MotionControl g_shiva_motion_seq[];
+extern MotionControl g_prop_motion_seq[];
+extern MotionControl g_cloak_motion_seq[];
 
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
@@ -41,7 +41,7 @@ void shiva_summon_init_state(void)
     Vec4f v0;
     Vec4f v1;
     Vec4f v2;
-    MeshEffect09206 *s = D_01B0C888;
+    MeshEffect09206 *s = g_scene_work;
 
     effect_target_get_pos(0, &v0, 0);
     copy_vec(&s->origin, &v0);
@@ -75,10 +75,10 @@ void shiva_summon_init_state(void)
     vec3_add_rotated_offset(&v1, &s->restorePosition, &v2);
     shiva_summon_build_crystal_uvs();
     {
-        MotionControl *motion0 = D_01B0C808;
-        MotionControl *motion1 = D_01B0C828;
+        MotionControl *motion0 = g_yuna_motion_seq;
+        MotionControl *motion1 = g_shiva_motion_seq;
         /* DEBT(REG): Keep the third motion address in a2 while clearing rotations. */
-        register MotionControl *motion2 __asm__("$6") = D_01B0C848;
+        register MotionControl *motion2 __asm__("$6") = g_prop_motion_seq;
         /* DEBT(REG): Reuse v1 for the completion flags. */
         register int enabled __asm__("$3") = 1;
         s->finished = 0;
@@ -99,6 +99,6 @@ void shiva_summon_init_state(void)
         s->meshTask = 0;
         motion1->done = enabled;
         motion2->done = enabled;
-        D_01B0C868->done = enabled;
+        g_cloak_motion_seq->done = enabled;
     }
 }

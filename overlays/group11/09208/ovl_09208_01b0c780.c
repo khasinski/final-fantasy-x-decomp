@@ -40,18 +40,18 @@ typedef struct {
     ObjC780 *obj;
 } MsgC780;
 
-extern void *D_01B00848;
-extern VecNodeC780 D_01B09260[];
-extern u8 D_01B09560[];
-extern u8 D_01B0A040[][0x150];
-extern u8 D_01B0B0C0[][0x100];
-extern void *D_01B1E36C;
+extern void *g_effect_oef2;
+extern VecNodeC780 g_target_part_vecs[];
+extern u8 g_scene_rots[];
+extern u8 g_target_part_mats[][0x150];
+extern u8 g_target_parts[][0x100];
+extern void *g_particle_cfg;
 
-extern void func_01B17790(void *);
+extern void EgoVec_init(void *);
 extern float MsGetChrWidth(int);
-extern void func_01B1BF88(void *);
-extern void func_01B1B718(void *);
-extern void func_01B1B6E0(void *);
+extern void EgoNdPart_init(void *);
+extern void EgoSe_init(void *);
+extern void EgoSe_start_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef struct {
@@ -149,29 +149,29 @@ case_21: {
         for (i = 0; i < base->count; i++) {
             TargetEntryC780 *s6 = &base->entries[i];
             if (((s7->f34 >> i) & 1) && s6->active != 0) {
-                VecNodeC780 *s0 = &D_01B09260[i];
-                VecNodeC780 *s1 = &D_01B09260[i + 8];
-                /* DEBT(REG): Retail scales the index by 0x150 in s2, then adds the D_01B0A040 base. */
+                VecNodeC780 *s0 = &g_target_part_vecs[i];
+                VecNodeC780 *s1 = &g_target_part_vecs[i + 8];
+                /* DEBT(REG): Retail scales the index by 0x150 in s2, then adds the g_target_part_mats base. */
                 register int off2 __asm__("$18") = i * 0x150;
-                u8 *s2 = (u8 *)D_01B0A040 + off2;
-                u8 *pB0C0 = D_01B0B0C0[i];
+                u8 *s2 = (u8 *)g_target_part_mats + off2;
+                u8 *pB0C0 = g_target_parts[i];
                 int stride;
 
                 u.m0[0] = s0;
-                u.m0[1] = D_01B00CF0;
-                func_01B17790(u.m0);
+                u.m0[1] = g_scene_root;
+                EgoVec_init(u.m0);
 
                 u.m0[0] = s6;
                 u.m0[1] = &s0->x;
-                func_01B13BB0(u.m0);
+                EgoChr_get_ground_pos_thunk(u.m0);
                 stride = 0x38;
 
                 s0->y -= 1.0f;
                 s0->w = 1.0f;
 
                 u.m0[0] = s1;
-                u.m0[1] = D_01B00CF0;
-                func_01B17790(u.m0);
+                u.m0[1] = g_scene_root;
+                EgoVec_init(u.m0);
 
                 s1->x = 1.0f;
                 s1->y = 1.0f;
@@ -182,39 +182,39 @@ case_21: {
                     /* DEBT(REG): Keep the rotation node address in $6 to match retail register allocation. */
                     register u8 *d560 __asm__("$6");
                     u.s.m1.object = s2;
-                    p->componentData = D_01B00AB0;
+                    p->componentData = g_root_mat;
                     u.s.m1.position = s0;
-                    d560 = D_01B09560;
+                    d560 = g_scene_rots;
                     s1->w = w;
                     /* DEBT(ORDER): Keep the scale W store before the remaining transform message fields. */
                     __asm__("" : "+m"(u.s.m1.object), "+m"(u.s.m1.position) : "m"(s1->w), "r"(p));
                     u.s.m1.scale = s1;
-                    p->parent = D_01B00CF0;
+                    p->parent = g_scene_root;
                     u.s.m1.rotation = d560;
-                    func_01B18FB0(p);
+                    EgoStdMat_init(p);
                 }
 
                 u.m0[0] = pB0C0;
-                u.m0[1] = D_01B00D30;
+                u.m0[1] = g_effect_root;
                 u.m0[2] = s2;
-                u.m0[3] = D_01B1E36C;
-                u.m0[4] = D_01B1E340;
+                u.m0[3] = g_particle_cfg;
+                u.m0[4] = g_particle_heap_mgr;
                 u.m0[5] = (void *)1;
-                func_01B1BF88(u.m0);
+                EgoNdPart_init(u.m0);
 
                 u.m0[0] = (u8 *)s7 + i * stride + 0x38;
-                u.m0[1] = D_01B00CF0;
+                u.m0[1] = g_scene_root;
                 u.m0[2] = s2;
-                u.m0[3] = D_01B00A20;
-                u.m0[4] = D_01B00848;
+                u.m0[3] = g_root_pos;
+                u.m0[4] = g_effect_oef2;
                 u.m0[5] = (void *)4;
-                func_01B1B718(u.m0);
+                EgoSe_init(u.m0);
 
                 /* DEBT(ORDER): Retail recomputes the 0x38-stride record address for the second callback. */
                 __asm__("" : "+r"(stride));
                 u.m0[0] = (u8 *)s7 + i * stride + 0x38;
                 u.m0[1] = 0;
-                func_01B1B6E0(u.m0);
+                EgoSe_start_thunk(u.m0);
 
                 s7->f34 &= ~(1 << i);
             }

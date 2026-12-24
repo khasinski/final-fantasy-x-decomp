@@ -8,12 +8,12 @@ typedef struct {
     ParticleNode *particle;
 } ThLineInit;
 
-extern EgoClass g_vtable_da50; /* EgoThLine */
+extern EgoClass g_ego_th_line_class; /* EgoThLine */
 
 void EgoThLine_init(ThLineInit *arg)
 {
     EgoLinkChild(&arg->tracker->node, arg->parent);
-    arg->tracker->node.klass = &g_vtable_da50;
+    arg->tracker->node.klass = &g_ego_th_line_class;
     arg->tracker->particle = arg->particle;
     arg->tracker->position[3] = 1.0f;
     arg->tracker->flags = 0;

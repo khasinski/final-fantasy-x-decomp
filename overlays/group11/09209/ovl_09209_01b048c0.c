@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "common.h"
 
-extern u8 *D_01B0BD58;
+extern u8 *g_scene_work;
 extern void effect_zoom_blur_start(void *, s32);
 
 static inline void copy_vec128(void *dst, void *src)
@@ -11,7 +11,7 @@ static inline void copy_vec128(void *dst, void *src)
 
 void diamond_dust_pillar_reset_zoom_blur(void)
 {
-    u8 *base = D_01B0BD58;
+    u8 *base = g_scene_work;
     u8 *a = base + 0x390;
     u8 *p;
 
