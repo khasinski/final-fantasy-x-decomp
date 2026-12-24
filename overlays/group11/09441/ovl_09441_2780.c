@@ -59,7 +59,7 @@ void tornado_targets_drop_start(void) {
             s32 flag;
             object = &base->impacts[i];
 
-            particle_mgr_start(&g_particle_mgr, object, 0.3f, 2, rnd + 48, 0, tornado_target_hit_cb);
+            particle_mgr_start(&g_particle_mgr, object, 2, 0.3f, rnd + 48, 0, tornado_target_hit_cb);
             {
                 float *d = object->trans.f;
                 MMI_COPY_VEC_A3(d, v);
@@ -76,7 +76,7 @@ void tornado_targets_drop_start(void) {
             if (flag != 0) {
                 float yaw;
                 object = &base->followers[i];
-                particle_mgr_start(&g_particle_mgr, object, 0.3f, 4, 20, 0, 0);
+                particle_mgr_start(&g_particle_mgr, object, 4, 0.3f, 20, 0, 0);
                 yaw = base->targetYaw;
                 object->param.chr = i;
                 object->on_tick = tornado_target_track_pos;
@@ -97,9 +97,9 @@ void tornado_targets_drop_start(void) {
         } else {
             object = &base->followers[i];
             if (g_limit_mode != 0) {
-                particle_mgr_start(&g_particle_mgr, object, 0.3f, 4, 0, 20, tornado_target_hit_cb);
+                particle_mgr_start(&g_particle_mgr, object, 4, 0.3f, 0, 20, tornado_target_hit_cb);
             } else {
-                particle_mgr_start(&g_particle_mgr, object, 0.0f, 4, 0, 20, tornado_target_hit_cb);
+                particle_mgr_start(&g_particle_mgr, object, 4, 0.0f, 0, 20, tornado_target_hit_cb);
             }
             effect_target_get_pos(i, object->trans.f, 4);
             object->rot.v.y = base->targetYaw;

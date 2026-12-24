@@ -11,7 +11,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -30,14 +30,14 @@ int entrust_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x60000);
     ctx = g_particles;
-    particle_mgr_start(mgr, ctx, 0, 0, 0.05f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.05f, 0, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->trans.v.y -= 12.0f;
     p += 0x160000;
     effect_sound_seq_init(p, res, g_caster_sound_cmds);
     ctx->attachment = p;
     ctx++;
-    particle_mgr_start(mgr, ctx, 1, 20, 0.05f, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.05f, 20, 0, 0);
     effect_target_get_pos(0, &ctx->trans.v.x, 0);
     ctx->trans.v.y -= 12.0f;
     effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));

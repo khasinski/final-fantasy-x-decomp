@@ -2,7 +2,7 @@
 
 extern void giga_graviton_uv_shell_task(P8Task *);
 
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_light_mgr_set_color(LightMgr *, int, float *, int);
@@ -23,7 +23,7 @@ void giga_graviton_start_shell_and_lights(void)
     GigaGravitonWork *w = g_scene_work;
     LightMgr *lights = &w->lights;
 
-    particle_mgr_start(&g_particle_mgr, &w->sphere, 0, 0, 0, 0, 0.15f);
+    particle_mgr_start(&g_particle_mgr, &w->sphere, 0, 0.15f, 0, 0, 0);
     zero = 0.0f;
     effect_target_get_pos(-1, &w->sphere.trans, 0);
     w->sphere.rot.f[1] = effect_target_get_yaw(-1);

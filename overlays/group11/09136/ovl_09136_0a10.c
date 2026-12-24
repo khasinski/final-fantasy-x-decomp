@@ -25,7 +25,7 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
 extern int effect_target_is_flying(int);
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float effect_target_get_ground_y(int);
 extern void vu0_env_tri_set_rot(float, float);
@@ -56,7 +56,7 @@ int blizzaga_scene_init(void)
         u8 *s0;
 
         s1 = &g_hit_particles[1];
-        particle_mgr_start(s2, s1, 1, 0, 0x12, effect_apply_damage_all, 0.4f);
+        particle_mgr_start(s2, s1, 1, 0.4f, 0, 0x12, effect_apply_damage_all);
         copy_vec(&s1->trans, &pos);
         *(s1->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
@@ -64,7 +64,7 @@ int blizzaga_scene_init(void)
         s1->attachment = s0;
 
         s1 = &g_hit_particles[0];
-        particle_mgr_start(s2, s1, 0, 0x14, 0, 0, 0.3f);
+        particle_mgr_start(s2, s1, 0, 0.3f, 0x14, 0, 0);
         copy_vec(&s1->trans, &pos);
         {
             float y = effect_target_get_ground_y(0) - 0.5f;
@@ -79,7 +79,7 @@ int blizzaga_scene_init(void)
         u8 *s0;
 
         s1 = &g_hit_particles[2];
-        particle_mgr_start(s2, s1, 2, 0, 0x12, effect_apply_damage_all, 0.3f);
+        particle_mgr_start(s2, s1, 2, 0.3f, 0, 0x12, effect_apply_damage_all);
         copy_vec(&s1->trans, &pos);
         *(s1->rot.f + 1) = f20;
         s0 = s3 + 0x140000;

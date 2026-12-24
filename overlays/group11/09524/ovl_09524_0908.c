@@ -48,7 +48,7 @@ extern void effect_task_enqueue(P8Task *);
 extern int effect_script_run(EffectScript *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_yaw(int);
 
@@ -94,7 +94,7 @@ void baaj_spark_flash_cb(SparkScript *script)
     SparkParticle *obj = &g_spark_particles[script->sparkIndex];
     float zero = 0.0f;
 
-    particle_mgr_start(&g_particle_mgr, (P8PObj *)obj, 0, 0, 0, 0, 0.025f);
+    particle_mgr_start(&g_particle_mgr, (P8PObj *)obj, 0, 0.025f, 0, 0, 0);
     effect_target_get_pos(-1, obj->position, 0);
     obj->position[1] -= 6.0f;
     obj->offset[2] = -4.0f;

@@ -9,14 +9,14 @@ void reels_elem_charge_start(EffectScript *script) {
     group->mode = element;
     id = g_elem_charge_particle_ids[element];
     object = &scene->objects[id];
-    particle_mgr_start(&g_particle_mgr, object, id, 0, 0, 0, 0.1f);
+    particle_mgr_start(&g_particle_mgr, object, id, 0.1f, 0, 0, 0);
     object->on_tick = effect_caster_weapon_sync_pobj_pos;
     *(object->rot.f + 1) = scene->yaw;
     {
         s32 mode = group->mode;
         if (mode == 2) {
             object = &scene->objects[REELS_WATER_CHARGE];
-            particle_mgr_start(&g_particle_mgr, object, REELS_WATER_CHARGE, 20, 0, 0, 0.06f);
+            particle_mgr_start(&g_particle_mgr, object, REELS_WATER_CHARGE, 0.06f, 20, 0, 0);
             object->mode = mode;
             object->on_tick = effect_caster_weapon_sync_pobj_mtx;
         }

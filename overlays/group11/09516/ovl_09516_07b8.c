@@ -16,7 +16,7 @@ extern P8PObj g_caster_particles[];
 extern P8SoundFollower g_caster_sound_follower;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
@@ -39,12 +39,12 @@ int enter_shell_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     particle = g_caster_particles;
-    particle_mgr_start(mgr, particle, 0, 100, 0.6f, 0, 0);
+    particle_mgr_start(mgr, particle, 0, 0.6f, 100, 0, 0);
     effect_target_get_pos(-1, &particle->trans.v.x, 0);
     particle->rot.v.y = effect_target_get_yaw(-1);
     particle->trans.v.y -= 0.5f;
     particle++;
-    particle_mgr_start(mgr, particle, 1, 75, 0.6f, 0, 0);
+    particle_mgr_start(mgr, particle, 1, 0.6f, 75, 0, 0);
     effect_target_get_pos(-1, &particle->trans.v.x, 0);
     particle->rot.v.y = effect_target_get_yaw(-1);
     particle->trans.v.y -= 0.5f;

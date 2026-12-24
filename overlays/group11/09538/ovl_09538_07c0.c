@@ -20,7 +20,7 @@ extern P8PObj g_hit_particles[];
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(signed char *);
 extern void effect_target_get_yaw(int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
@@ -50,7 +50,7 @@ int blizzard_fury_scene_init(void)
         int idx = order[i];
         P8HitSound *hit;
         float scale = op_random_p(0.2f) * 0.2f + 0.2f;
-        particle_mgr_start(mgr, ctx, 0, delay, 18, particle_apply_damage, scale);
+        particle_mgr_start(mgr, ctx, 0, scale, delay, 18, particle_apply_damage);
         delay += 15;
         effect_target_get_pos(idx, &ctx->trans.v.x, 5);
         ctx->param.chr = effect_target_get_chr_id(idx);

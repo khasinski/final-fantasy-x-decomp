@@ -12,7 +12,7 @@ extern void *effect_target_get_handle(int);
 extern void effect_task_free(void *);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern int particle_mgr_start(void *, void *, int, int, int, int, float);
+extern int particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_draw_flags_save(int);

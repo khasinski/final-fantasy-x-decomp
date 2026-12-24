@@ -28,11 +28,11 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern int particle_mgr_update(void *, void *);
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
 extern void vec3_add_rotated_offset(P8Vec *, P8Vec *, P8Vec *);
-extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, float, float, float, int);
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
@@ -56,7 +56,7 @@ int flan_self_destruct_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     ctx = &g_explosion_particle;
-    particle_mgr_start(mgr, ctx, 0.07f, 0, 30, 2, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.07f, 30, 2, effect_apply_damage_all);
     effect_target_get_pos(-1, &ctx->trans, 3);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 20.0f;
@@ -78,7 +78,7 @@ int flan_self_destruct_scene_init(void)
     ctx->trans.v.x = v10.v.x;
     ctx->trans.v.z = v10.v.z;
 
-    effect_chr_path_start(&g_caster_path, -1, &v10.v, 30, 0.5f, 1.2f, 0.99f);
+    effect_chr_path_start(&g_caster_path, -1, &v10.v, 0.5f, 1.2f, 0.99f, 30);
     effect_motion_seq_init(-1, &g_caster_path.motion, g_caster_motion_cmds);
 
     g_explosion_flash.start[2] = 255;

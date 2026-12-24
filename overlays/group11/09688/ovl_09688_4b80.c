@@ -54,7 +54,7 @@ void reels_attack_aura_start(void)
     ReelsScene *scene = g_scene;
     P8PObj *object = &scene->objects[15];
 
-    particle_mgr_start(&g_particle_mgr, object, 15, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, object, 15, 0.5f, 0, 0, 0);
     copy_vec(&object->trans.q, scene->origin);
     scene->bounce.mode = 0;
     object->rot.v.y = scene->yaw;

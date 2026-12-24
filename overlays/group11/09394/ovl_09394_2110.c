@@ -38,12 +38,12 @@ void metamorphosis2_hand_flares_start(void)
     u8 *s0 = g_particle_mgr;
     Sub720_9394 *s2 = &s1->sub720;
 
-    particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
+    particle_mgr_start(s0, s2, 5, 0.19f, 0, 0, 0);
     effect_target_get_bone_pos(-1, 0x17, 0, s2->subD0);
     s2->fC4 = s1->f984;
 
     s2 = &s1->sub850;
-    particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
+    particle_mgr_start(s0, s2, 5, 0.19f, 0, 0, 0);
     effect_target_get_bone_pos(-1, 0x1A, 0, s2->subD0);
     s2->fC4 = s1->f984;
 }

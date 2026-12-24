@@ -23,7 +23,7 @@ extern float g_camera_position_keys[];
 extern float g_camera_target_keys[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, void *, float, float, float, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_target_bindeff_off(int);
 extern void effect_camera_init(int);
@@ -38,7 +38,7 @@ extern void effect_motion_seq_end(P8Motion *, int);
 extern void effect_target_set_visible_appear(int, int);
 extern void effect_camera_free(void);
 extern void effect_task_terminate_after_delay(P8Task *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_set_gravity(int, int);
@@ -65,7 +65,7 @@ int sink_death_scene_init(void)
     pos[1] = 0.0f;
     pos[2] = 60.0f;
     pos[3] = 1.0f;
-    effect_chr_path_start(&g_caster_path, -1, pos, 28, 0.7f, 1.3f, 0.99f);
+    effect_chr_path_start(&g_caster_path, -1, pos, 0.7f, 1.3f, 0.99f, 28);
     effect_motion_seq_init(-1, &g_caster_path.motion, g_caster_motion_cmds);
     effect_target_bindeff_off(-1);
     effect_camera_init(1);
@@ -102,7 +102,7 @@ void sink_death_start_emitters(void)
     P8PObj *obj;
 
     obj = &g_particles[2];
-    particle_mgr_start(&g_particle_mgr, obj, 2, 0, 0, 0, 0.48f);
+    particle_mgr_start(&g_particle_mgr, obj, 2, 0.48f, 0, 0, 0);
     effect_target_get_pos(-1, obj->trans.f, 2);
     obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] -= 8.0f;
@@ -110,25 +110,25 @@ void sink_death_start_emitters(void)
     obj->offset.v.z = 20.0f;
 
     obj = &g_particles[0];
-    particle_mgr_start(&g_particle_mgr, obj, 0, 0x30, 0, 0, 0.8f);
+    particle_mgr_start(&g_particle_mgr, obj, 0, 0.8f, 0x30, 0, 0);
     effect_target_get_pos(-1, obj->trans.f, 1);
     obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] += 5.0f;
     obj->offset.v.z = 20.0f;
 
     obj = &g_particles[4];
-    particle_mgr_start(&g_particle_mgr, obj, 4, 0x30, 0, 0, 0.6f);
+    particle_mgr_start(&g_particle_mgr, obj, 4, 0.6f, 0x30, 0, 0);
     effect_target_get_pos(-1, obj->trans.f, 1);
     obj->rot.v.y = effect_target_get_yaw(-1);
 
     obj = &g_particles[1];
-    particle_mgr_start(&g_particle_mgr, obj, 1, 0x64, 0, 0, 0.6f);
+    particle_mgr_start(&g_particle_mgr, obj, 1, 0.6f, 0x64, 0, 0);
     obj->trans.f[0] = -194.0f;
     obj->trans.f[1] = 50.0f;
     obj->trans.f[2] = 60.0f;
 
     obj = &g_particles[5];
-    particle_mgr_start(&g_particle_mgr, obj, 5, 0x8A, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, obj, 5, 0.5f, 0x8A, 0, 0);
     obj->trans.f[0] = -224.0f;
     obj->trans.f[1] = 30.0f;
     obj->trans.f[2] = 60.0f;

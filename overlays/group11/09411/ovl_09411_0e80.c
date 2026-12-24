@@ -12,7 +12,7 @@ void klikk_appear_start_ripples(void)
 {
     P8PObj *ripples = &g_ripples_part;
 
-    particle_mgr_start(g_particle_mgr, ripples, 0, 0, 0, 0, 0.1f);
+    particle_mgr_start(g_particle_mgr, ripples, 0, 0.1f, 0, 0, 0);
     effect_target_get_pos(-1, ripples->trans.f, 3);
     ripples->trans.v.y -= 0.5f;
     ripples->rot.v.y = effect_target_get_yaw(-1);

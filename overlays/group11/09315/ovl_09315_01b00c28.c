@@ -107,7 +107,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
         P8PObj *s0 = &g_hit_particle;
         u8 *b1f00;
         float *v;
-        particle_mgr_start(&g_particle_mgr, s0, 1, 0x23, 0, effect_apply_damage_all, 0.18f);
+        particle_mgr_start(&g_particle_mgr, s0, 1, 0.18f, 0x23, 0, effect_apply_damage_all);
         b1f00 = w->attachment;
         v = w->fades[1].start;
         effect_target_get_pos(0, s0->trans.f, 0);

@@ -10,17 +10,17 @@ void yojimbo_summon_petals_lights_start(void)
     int i;
 
     obj = &s->particles[1];
-    particle_mgr_start(&g_particle_mgr, obj, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(&g_particle_mgr, obj, 1, 0.01f, 0, 0, 0);
     copy_vec(obj->trans.f, s->origin.f);
     obj->rot.v.y = s->yaw;
     obj->trans.v.y -= 3000.0f;
     obj = &s->particles[0];
-    particle_mgr_start(&g_particle_mgr, obj, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(&g_particle_mgr, obj, 0, 0.02f, 0, 0, 0);
     copy_vec(obj->trans.f, s->origin.f);
     obj->rot.v.y = s->yaw;
     obj->trans.v.y -= 3000.0f;
     obj = &s->particles[7];
-    particle_mgr_start(&g_particle_mgr, obj, 7, 80, 0, 0, 0.005f);
+    particle_mgr_start(&g_particle_mgr, obj, 7, 0.005f, 80, 0, 0);
     copy_vec(obj->trans.f, s->origin.f);
     obj->trans.v.y += 10.0f;
     obj->rot.v.y = s->yaw;

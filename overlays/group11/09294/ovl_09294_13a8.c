@@ -2,7 +2,7 @@
 extern P8CharacterPath g_caster_return_path;
 
 extern void effect_target_get_btl_pos(int, void *);
-extern void effect_chr_path_start(P8CharacterPath *, s32, float *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, s32, float *, float, float, float, int);
 
 void thwack_return_path_cb(P8CharacterPath *path)
 {
@@ -11,7 +11,7 @@ void thwack_return_path_cb(P8CharacterPath *path)
 
     obj = &g_caster_return_path;
     effect_target_get_btl_pos(-1, v);
-    effect_chr_path_start(obj, -1, v, 12, 0.25f, 0.5f, 0.75f);
+    effect_chr_path_start(obj, -1, v, 0.25f, 0.5f, 0.75f, 12);
     obj->delay = 19;
     obj->motion.done = 1;
 }

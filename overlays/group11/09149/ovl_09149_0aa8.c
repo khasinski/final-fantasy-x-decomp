@@ -14,7 +14,7 @@ extern P8PObj g_hit_particle[];
 extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
@@ -36,7 +36,7 @@ int flare_uw_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = g_hit_particle;
-    particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 30, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.4f, 0, 30, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, 5);
     p += 0x140000;
     effect_sound_seq_init(p, res, g_target_sound_cmds);

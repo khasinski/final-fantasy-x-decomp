@@ -24,7 +24,7 @@ void energy_rain_vault_step(EffectScript *script)
     }
     if (w->vaultFrames == 1) {
         ParticlePlacement *hit = (ParticlePlacement *)&w->particles[6];
-        particle_mgr_start(&g_particle_mgr, hit, 6, 0, 0, 0, 0.25f);
+        particle_mgr_start(&g_particle_mgr, hit, 6, 0.25f, 0, 0, 0);
         MMI_COPY_VEC_A3(hit->translation, w->vaultEnd.f);
         hit->rotation[1] = w->yaw;
         hit->offset[1] = -4.0f;

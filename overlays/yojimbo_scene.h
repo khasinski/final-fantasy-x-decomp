@@ -52,6 +52,6 @@ typedef char YojimboWorkLayout[
 extern YojimboWork *g_scene;
 extern P8PppMgr g_particle_mgr;
 
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 
 #endif

@@ -10,7 +10,7 @@ extern void sceVu0MulMatrix(void *, void *, void *);
 extern void sceVu0ApplyMatrix(void *, void *, void *);
 extern void sceVu0ScaleVectorXYZ(void *, void *, float);
 extern float op_random(float);
-extern s32 INIT_MODEL(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern s32 INIT_MODEL(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
 extern void MODEL_UPDATE(ParticleModel *);
 extern void INIT_COLOR(ColorTrack *, int);
 extern void SET_OBJECT(int, int);
@@ -52,7 +52,7 @@ void EMIT_PARTICLES(void) {
         }
 
         model = &effect->model;
-        INIT_MODEL(RESOURCES, model, MODEL_ID, 0, 0, 0, 0.2f);
+        INIT_MODEL(RESOURCES, model, MODEL_ID, 0.2f, 0, 0, 0);
         model->mode = 2;
         model->update = MODEL_UPDATE;
         MMI_COPY_VEC_A3(model->position, effect->origin);

@@ -9,7 +9,7 @@ extern void sceVu0UnitMatrix(float (*)[4]);
 extern void sceVu0RotMatrixX(float (*)[4], float (*)[4], float);
 extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
 extern void sceVu0ApplyMatrix(float *, float (*)[4], float *);
-extern void BEAM_SETUP(void *, ParticleModel *, s32, s32, s32, s32, float);
+extern void BEAM_SETUP(void *, ParticleModel *, s32, float, s32, s32, s32);
 
 /* The two inner control points lie at one and two thirds of the way; `bend`
  * moves them sideways in opposite directions. */
@@ -57,6 +57,6 @@ void BEAM_PATH_INIT(BeamPath *path, float *start, float *end, float bend)
 
     copy_vec(path->initialPosition, start);
 
-    BEAM_SETUP(BEAM_MODEL_TABLE, &path->model, BEAM_MODEL_ID, 0, 0, 0, 0.05f);
+    BEAM_SETUP(BEAM_MODEL_TABLE, &path->model, BEAM_MODEL_ID, 0.05f, 0, 0, 0);
     copy_vec(path->model.position, start);
 }

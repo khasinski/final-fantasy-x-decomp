@@ -8,8 +8,8 @@ extern u8 g_caster_motion_seq[];
 extern ParticleObjectConfig g_targets;
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_yaw(int);
-extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
-extern void particle_apply_damage(void);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
+extern void particle_apply_damage(ParticleModel *);
 extern void *effect_target_get_chr_id(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_motion_seq_end(void *, int);
@@ -32,7 +32,7 @@ void dark_hellfire_targets_hit_start(void)
         for (j = 0; j < 3; j++) {
             float speed = (op_random(0.2f) + 1.0f) * 0.2f;
 
-            particle_mgr_start(g_particle_mgr, obj, 9, delay, 0, 0, speed);
+            particle_mgr_start(g_particle_mgr, obj, 9, speed, delay, 0, 0);
             copy_vec(obj->position, buf);
             obj->scale[0] = op_random(20.0f);
             obj->scale[1] = op_random(20.0f);

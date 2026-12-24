@@ -3,11 +3,11 @@
 
 extern PartScene9348 *g_scene_work;
 extern u8 g_platform_rise_y_offsets[];
-extern float float_table_sample_smooth(void *, int, int, float);
+extern float float_table_sample_smooth(float, void *, int, int);
 
 void ifrit_summon_platform_rise_step(void) {
     PartScene9348 *s = g_scene_work;
-    float f = float_table_sample_smooth(g_platform_rise_y_offsets, 5, 1, s->phase);
+    float f = float_table_sample_smooth(s->phase, g_platform_rise_y_offsets, 5, 1);
     float first;
     float phase;
     /* DEBT(REG): Use f3 for the center height. */

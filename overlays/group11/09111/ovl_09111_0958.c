@@ -16,7 +16,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float vec3_distance(void *, void *);
-extern void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, void *, float, float, float, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -53,7 +53,7 @@ int bribe_uw_scene_init(void)
         int idx = effect_get_caster_chr_id();
         t = g_caster_path_delay_frames[idx];
     }
-    effect_chr_path_start(&g_caster_path, -1, v1, dist, 0.2f, 1.1f, 1.0f);
+    effect_chr_path_start(&g_caster_path, -1, v1, 0.2f, 1.1f, 1.0f, dist);
     g_caster_path.motion.done = 1;
     g_caster_path.delay = t;
     d = dist + t - 7;

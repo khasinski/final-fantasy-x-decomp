@@ -22,7 +22,7 @@ extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 extern void sceVu0DivVectorXYZ(void *, void *, float);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern float effect_target_get_width(s32);
 extern float effect_target_get_ground_y(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
@@ -91,7 +91,7 @@ void spare_change_uw_throw_coins_task(P8Task *task)
         delay = step;
         p = g_path_particles;
         for (i = 0; i < s6; i++, p++) {
-            P8PObj *r = particle_mgr_start(mgr, p, 8, delay, 0, 0, 0.0075f);
+            P8PObj *r = particle_mgr_start(mgr, p, 8, 0.0075f, delay, 0, 0);
             sceVu0AddVector(&v40, &v40, &v30);
             copy_vec(&p->trans.q, &v40);
             p->trans.f[3] = 1.0f;
@@ -121,7 +121,7 @@ void spare_change_uw_throw_coins_task(P8Task *task)
         if (s3 >= 24) {
             break;
         }
-        particle_mgr_start(mgr, &coin->flight.object, g_coin_particle_ids[i], 0, 0, 0, 0.01f);
+        particle_mgr_start(mgr, &coin->flight.object, g_coin_particle_ids[i], 0.01f, 0, 0, 0);
         copy_vec(&coin->flight.object.trans.q, &v00);
         copy_vec(coin->flight.target, &v10);
         d = 3.0f;

@@ -20,7 +20,7 @@ extern struct Oef2Hdr g_effect_oef2_data;
 extern void zanmato_get_blade_tip_pos(float *out);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern void particle_mgr_start(void *mgr, void *particle, s32 index, s32 delay, s32 trigger, s32 onFrame, float scale);
+extern void particle_mgr_start(void *mgr, void *particle, s32 index, float scale, s32 delay, s32 trigger, s32 onFrame);
 extern void effect_target_get_bone_pos(s32 idx, s32 bone, s32 offset, void *out);
 extern void effect_color_flash_start(void *flash, s32 duration);
 extern void effect_screen_fade_gray_start(void *fade, float from, float to, s32 frames, s32 delay);
@@ -81,12 +81,12 @@ void zanmato_slash_flash_start(void)
     ParticlePoseView *particle = &work->scene.particles.poses[5];
     ColorTrack *color_flash;
 
-    particle_mgr_start(g_particle_mgr, particle, 5, 0, 0, 0, 0.006f);
+    particle_mgr_start(g_particle_mgr, particle, 5, 0.006f, 0, 0, 0);
     particle->rotation[1] = work->scene.heading;
     effect_target_get_bone_pos(-1, 76, 0, particle->translation);
 
     particle = &work->scene.particles.poses[9];
-    particle_mgr_start(g_particle_mgr, particle, 9, 60, 0, 0, 0.03f);
+    particle_mgr_start(g_particle_mgr, particle, 9, 0.03f, 60, 0, 0);
     COPY_VEC(particle->translation, work->scene.origin.f);
     particle->translation[1] -= 0.5f;
     particle->rotation[1] = work->scene.heading;

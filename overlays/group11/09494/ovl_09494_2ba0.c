@@ -37,7 +37,7 @@ void blitz_ace_ball_shot_init(void)
     copy_vec(&w->ballPosition, position);
     effect_target_set_org_mtx(1, &w->ballMatrix);
     trail = &w->particles[1];
-    particle_mgr_start(&g_particle_mgr, trail, 1, 0, 0, 0, 0.04f);
+    particle_mgr_start(&g_particle_mgr, trail, 1, 0.04f, 0, 0, 0);
     vec3_dir_to_pitch_yaw(rotation, &w->pathStart, &w->pathEnd);
     trail->rot.f[0] = rotation[0];
     trail->rot.f[1] = rotation[1];

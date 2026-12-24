@@ -11,7 +11,7 @@ extern P8PppMgr g_particle_mgr;
 extern u8 g_hit_sound_seq[];
 extern u8 g_hit_sound_cmds[];
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 
 void spines_impact_cb(ParticleProjectile *o)
 {
@@ -19,7 +19,7 @@ void spines_impact_cb(ParticleProjectile *o)
     P8PObjFn extra = o->index == 0 ? effect_apply_damage_all : 0;
     float ang;
 
-    particle_mgr_start(&g_particle_mgr, s, 0, 0, 0, extra, 0.12f);
+    particle_mgr_start(&g_particle_mgr, s, 0, 0.12f, 0, 0, extra);
     sceVu0CopyVector(s->trans.f, o->target);
     ang = o->object.rot.v.y + 3.1415927f;
     if (ang > 3.1415927f) {

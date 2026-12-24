@@ -9,7 +9,7 @@ extern ParticleScene9607 *g_scene_work;
 float op_random(float a0);
 
 void effect_task_free(P8Task *task);
-ParticleModel *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
+ParticleModel *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, int a5);
 void particle_mgr_free(void *a0, void *a1);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
@@ -27,12 +27,12 @@ ParticleModel *hellfire_hand_flames_start(void)
     ParticleModel *s, *started;
 
     s = &w->pair[0];
-    particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
+    particle_mgr_start(g_particle_mgr, s, 1, 0.05f, 0, 0, 0);
     s->arg.value = 0x11;
     s->update = particle_model_track_caster_bone;
 
     s = &w->pair[1];
-    started = particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
+    started = particle_mgr_start(g_particle_mgr, s, 1, 0.05f, 0, 0, 0);
     s->arg.value = 0x37;
     s->update = particle_model_track_caster_bone;
     return started;

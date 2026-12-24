@@ -15,7 +15,7 @@ void reels_elem_throw_flash_start(void) {
     }
     idx = g_elem_throw_flash_particle_ids[sub->mode];
     elem = &work->objects[idx];
-    particle_mgr_start(&g_particle_mgr, elem, idx, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, elem, idx, 0.2f, 0, 0, 0);
     effect_caster_weapon_get_pos(elem->trans.f);
     *(elem->rot.f + 1) = work->yaw;
     elem->offset.v.y = 3.0f;
@@ -25,7 +25,7 @@ void reels_elem_throw_flash_start(void) {
 void reels_elem_hit_start(TrailFlight *obj, float *vec, s32 idx) {
     P8PObj *elem = &obj->impact;
 
-    particle_mgr_start(&g_particle_mgr, elem, g_elem_hit_particle_ids[idx], 0, 0, particle_apply_damage, 0.2f);
+    particle_mgr_start(&g_particle_mgr, elem, g_elem_hit_particle_ids[idx], 0.2f, 0, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(elem->trans.f, obj->end);
     /* EE GCC allocates the object and impact pointers differently for named lanes. */
     *elem->rot.f = vec[0];

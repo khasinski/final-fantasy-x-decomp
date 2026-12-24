@@ -54,7 +54,7 @@ void tornado_vortex_start(void)
 {
     SceneWork_09441 *work = g_scene;
 
-    particle_mgr_start(&g_particle_mgr, &work->objects[0], 0.04f, 0, 0, 0, 0);
+    particle_mgr_start(&g_particle_mgr, &work->objects[0], 0, 0.04f, 0, 0, 0);
     {
         float *dst = work->objects[0].trans.f;
         float *src = work->origin;

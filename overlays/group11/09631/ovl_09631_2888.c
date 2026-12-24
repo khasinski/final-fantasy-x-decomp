@@ -3,7 +3,7 @@
 #include "scene.h"
 
 void particle_mgr_free(void *mgr, void *particle);
-int particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+int particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 void **particle_mgr_get_shape_anim(void *mgr, int index);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
@@ -20,7 +20,7 @@ void bahamut_summon_start_ascent_burst(void)
     int i;
 
     particle_mgr_free(g_particle_mgr, &scene->actors[5]);
-    particle_mgr_start(g_particle_mgr, burst, 3, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, burst, 3, 0.8f, 0, 0, 0);
     MMI_COPY_VEC_A3(burst->position, scene->origin);
     burst->rotation[1] = scene->set.yaw;
     scene->angles[0] = 0.0f;

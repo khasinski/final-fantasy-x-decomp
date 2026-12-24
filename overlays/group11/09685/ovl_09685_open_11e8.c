@@ -29,7 +29,7 @@ extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern u8 *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern void anim_particle_pool_set_forces(void *, float, float, int);
 extern int timed_effect_ring_update(TtRing *);
 
 struct Chr;
@@ -87,7 +87,7 @@ int jecht_shot_trail_init(void)
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;
     anim_particle_pool_init(g_trail_particle_pool, g_trail_particles, 0x64);
-    anim_particle_pool_set_forces(g_trail_particle_pool, 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(g_trail_particle_pool, 0.0f, 0.0f, 0);
     return 1;
 }
 

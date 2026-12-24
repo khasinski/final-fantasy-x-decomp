@@ -33,7 +33,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, float, s32, s32, s32);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void shape_projectile_launch_trail(Flight *);
 extern void doze_ball_impact_cb(Flight *);
@@ -79,7 +79,7 @@ s32 doze_ball_scene_init(void)
     vec3_add_rotated_offset(&v10, &v00, &v20);
 
     s4 = g_launch_particles;
-    particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
+    particle_mgr_start(ctx, s4, ARG_A2, 0.12f, 4, ARG_T0, 0);
     MMI_COPY_VEC_A3(&s4->trans, &v00);
     {
         s32 r = rand() % 5;
@@ -103,7 +103,7 @@ s32 doze_ball_scene_init(void)
         shape_projectile_launch_trail(s1);
         s1++;
         for (i = 0; i < 2; i++, s5 += 2, s1++) {
-            particle_mgr_start(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
+            particle_mgr_start(ctx, s4, ARG_A2, 0.12f, s5, ARG_T0, 0);
             MMI_COPY_VEC_A3(&s4->trans, &v00);
             s4->rot.v.y = f20;
             s4->trans.v.y += g_launch_y_offsets[rand() % 5];

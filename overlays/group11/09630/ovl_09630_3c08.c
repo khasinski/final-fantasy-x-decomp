@@ -4,7 +4,7 @@
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09630 *g_scene_work;
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 
@@ -14,7 +14,7 @@ void dark_shiva_summon_descent_start(void) {
     float *pose_pos;
     P8Vec *target_mtx;
 
-    particle_mgr_start(&g_particle_mgr, obj, 2, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, obj, 2, 0.2f, 0, 0, 0);
     MMI_COPY_VEC_A3(obj->trans.f, work->restorePosition.f);
     *(obj->rot.f + 1) = work->heading;
     *(obj->trans.f + 1) -= 120.0f;

@@ -28,7 +28,7 @@ extern void effect_target_bindeff_off(s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_set_pos(s32, void *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern EffectCamera *effect_camera_get_slot(s32);
 extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
 extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
@@ -91,7 +91,7 @@ void float_death_burst_start(void)
 {
     P8PObj *s0 = &g_burst_particle;
 
-    particle_mgr_start(&g_particle_mgr, s0, 0, 0, 8, float_death_fade_out_cb, 0.4f);
+    particle_mgr_start(&g_particle_mgr, s0, 0, 0.4f, 0, 8, float_death_fade_out_cb);
     effect_target_get_pos(-1, s0->trans.f, 1);
     s0->trans.f[1] += 5.0f;
 }

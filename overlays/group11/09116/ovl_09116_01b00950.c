@@ -38,7 +38,7 @@ void effect_sound_seq_init(void *a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
+void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
 void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 float vec3_distance(float *a0, float *a1);
 void effect_screen_fade_gray_start(P8Fade *fade, float start, float end, int frames, int delay);
@@ -68,7 +68,7 @@ int cone_breath_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     obj = &g_caster_bone_particle;
-    particle_mgr_start(mgr, obj, 0, 0x1D, 0, 0, 0.12f);
+    particle_mgr_start(mgr, obj, 0, 0.12f, 0x1D, 0, 0);
     effect_target_get_pos(-1, obj->trans.f, 1);
     obj->on_tick = cone_breath_attach_bone16_cb;
     effect_sound_seq_init(base + 0x18E000, g_effect_oef2_data, g_caster_sound_cmds);
@@ -91,7 +91,7 @@ int cone_breath_scene_init(void)
 
     obj = g_target_hit_particles;
     for (i = 0; i < n; i++, obj++) {
-        particle_mgr_start(mgr, obj, 1, delay + (rand() % 10), 0, particle_apply_damage, 0.2f);
+        particle_mgr_start(mgr, obj, 1, 0.2f, delay + (rand() % 10), 0, particle_apply_damage);
         effect_target_get_pos(i, obj->trans.f, 1);
         obj->param.chr = effect_target_get_chr_id(i);
         vec3_dir_to_pitch_yaw(v20, obj->trans.f, v00);

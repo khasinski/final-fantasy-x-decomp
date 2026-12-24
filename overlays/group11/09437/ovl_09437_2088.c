@@ -10,7 +10,7 @@ void blitz_ace_dash_start(void)
     P8Vec *origin;
     P8Mtx *matrix;
 
-    particle_mgr_start(&g_particle_mgr, dash, 10, 0, 0, 0, 0.015f);
+    particle_mgr_start(&g_particle_mgr, dash, 10, 0.015f, 0, 0, 0);
     origin = &w->origin;
     copy_vec(&w->particles[10].trans, origin);
     dash->rot.f[1] = w->yaw;

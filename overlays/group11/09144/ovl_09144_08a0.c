@@ -23,7 +23,7 @@ extern void *g_ppp_packet_buf;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int effect_target_is_flying(int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_target_shade_pulse_start(void *);
@@ -48,12 +48,12 @@ int bio_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     if (effect_target_is_flying(0) == 0) {
         ctx = &g_hit_particles[0];
-        particle_mgr_start(mgr, ctx, 0, 0, 0.12f, 30, effect_apply_damage_all);
+        particle_mgr_start(mgr, ctx, 0, 0.12f, 0, 30, effect_apply_damage_all);
         effect_target_get_pos(0, &ctx->trans.v.x, 7);
         ctx->trans.v.y -= 0.5f;
     } else {
         ctx = &g_hit_particles[1];
-        particle_mgr_start(mgr, ctx, 1, 0, 0.12f, 30, effect_apply_damage_all);
+        particle_mgr_start(mgr, ctx, 1, 0.12f, 0, 30, effect_apply_damage_all);
         effect_target_get_pos(0, &ctx->trans.v.x, 5);
     }
     q = p + 0x140000;

@@ -29,11 +29,11 @@ extern void particle_apply_hit_motion_only(void);
 float op_random(float);
 void particle_mgr_init(void *, void *, void *, int);
 void effect_target_get_pos(int, void *, int);
-void *particle_mgr_start(void *, void *, int, int, float, int, void *);
+void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 int effect_target_get_chr_id(int);
 void vec3_dir_to_pitch_yaw(void *, void *, void *);
 void vec3_add_rotated_offset(void *, void *, void *);
-void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
+void effect_chr_path_start(P8CharacterPath *, int, void *, float, float, float, int);
 void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 u8 *effect_task_alloc(void *);
@@ -59,7 +59,7 @@ int blades_scene_init(void)
     ctx = g_hit_particles;
     effect_target_get_pos(0, &v0, 1);
     for (i = 0; i < 4; i++) {
-        particle_mgr_start(mgr, ctx, 0, g_hit_particle_delay_frames[i], 0.15f, 0,
+        particle_mgr_start(mgr, ctx, 0, 0.15f, g_hit_particle_delay_frames[i], 0,
                       (i == 3) ? particle_apply_damage : particle_apply_hit_motion_only);
         {
             float *vp = ctx->trans.f;
@@ -86,7 +86,7 @@ int blades_scene_init(void)
     v2.w = 0.0f;
     vec3_add_rotated_offset(&v2, &v0, &v1);
 
-    effect_chr_path_start(&g_caster_paths[0], -1, &v0, 0x1E, 0.5f, 0.7f, 0.99f);
+    effect_chr_path_start(&g_caster_paths[0], -1, &v0, 0.5f, 0.7f, 0.99f, 0x1E);
     g_return_started = 0;
     g_caster_paths[0].motion.done = 1;
     effect_sound_follower_start(&g_caster_sound_follower, &g_effect_oef2_data, g_caster_sound_cmds, 1);

@@ -20,7 +20,7 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
+extern void particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern s32 effect_target_get_chr_id(s32);
 extern void MsMoveSplineSet(s32);
@@ -54,13 +54,13 @@ s32 bash_charge_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x100000);
     e = &g_charge_particle;
-    particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)bash_charge_orient_targets_cb, 0.4f);
+    particle_mgr_start(mgr, e, 2, 0.4f, 0x30, 0xA, (void *)bash_charge_orient_targets_cb);
     effect_target_get_pos(0, e->trans.f, 0);
     e->on_tick = bash_charge_attach_bone6_cb;
 
     e = g_hit_particles;
     for (i = 0; i < g_targets.count; i++, e++) {
-        particle_mgr_start(mgr, e, 1, 0x3A, 0, (void *)particle_apply_damage, 0.4f);
+        particle_mgr_start(mgr, e, 1, 0.4f, 0x3A, 0, (void *)particle_apply_damage);
         effect_target_get_pos(i, e->trans.f, 1);
         e->param.chr = effect_target_get_chr_id(i);
     }

@@ -21,7 +21,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void particle_obj_pool_init(void *, int);
 
 int curse_scene_init(void) {
@@ -39,7 +39,7 @@ int curse_scene_init(void) {
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     obj = &g_particles[1];
-    particle_mgr_start(mgr, obj, 1, 0, 40, effect_apply_damage_all, 0.07f);
+    particle_mgr_start(mgr, obj, 1, 0.07f, 0, 40, effect_apply_damage_all);
     effect_target_get_pos(0, &obj->trans, 2);
     *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;
@@ -48,7 +48,7 @@ int curse_scene_init(void) {
     obj->attachment = slot;
 
     obj--;
-    particle_mgr_start(mgr, obj, 0, 20, 0, 0, 0.03f);
+    particle_mgr_start(mgr, obj, 0, 0.03f, 20, 0, 0);
     effect_target_get_pos(0, &obj->trans, 2);
     *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;

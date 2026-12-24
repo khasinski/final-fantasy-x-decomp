@@ -1,6 +1,6 @@
 /* Shared 09193-family spline interpolation (336 B, 159 containers). */
 
-float float_table_sample_smooth(float *arr, int count, int stride, float t)
+float float_table_sample_smooth(float t, float *arr, int count, int stride)
 {
     int idx = (int)t;
     float a = arr[idx * stride];

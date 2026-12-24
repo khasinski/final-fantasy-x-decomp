@@ -9,7 +9,7 @@ extern ParticleModel g_rear_stance_model[];
 extern ParticleScene9351 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern int particle_mgr_start(void *, void *, s32, float, s32, s32, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void effect_zoom_blur_start(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -41,7 +41,7 @@ void hellfire_rear_stance_start(void)
     COPY_VEC(s2->transform[3], s2->rear);
 
     s0 = g_rear_stance_model;
-    particle_mgr_start(g_particle_mgr, s0, 2, 0x11, 0, 0, 0.12f);
+    particle_mgr_start(g_particle_mgr, s0, 2, 0.12f, 0x11, 0, 0);
     COPY_VEC(s0->position, s2->rear);
     s0->pitch = s2->facing[0];
     s0->heading = s2->facing[1];

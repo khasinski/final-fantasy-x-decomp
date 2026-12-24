@@ -15,7 +15,7 @@ extern P8PObj g_target_particles[];
 extern u8 *MsGetTargetRandomList(int, int *, int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int effect_targets_find_chr_index(int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_chr_id(int);
@@ -42,7 +42,7 @@ int effect_random_targets_staggered_init(void)
         int idx = effect_targets_find_chr_index(list[i]);
         P8PObj *ctx = &g_target_particles[i];
         u8 *q;
-        particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, 0.12f);
+        particle_mgr_start(mgr, ctx, 0, 0.12f, delay, 20, particle_apply_damage);
         delay += 15;
         effect_target_get_pos(idx, &ctx->trans.v.x, 5);
         ctx->trans.v.y -= 3.0f;

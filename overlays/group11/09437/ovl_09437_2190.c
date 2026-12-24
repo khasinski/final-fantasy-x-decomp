@@ -28,14 +28,14 @@ void blitz_ace_approach_target(void)
 
     dust = &w->particles[12];
     r = (op_random(0.2f) + 1.0f) * 0.0125f;
-    particle_mgr_start(&g_particle_mgr, dust, 9, 0, 0, 0, r);
+    particle_mgr_start(&g_particle_mgr, dust, 9, r, 0, 0, 0);
     copy_vec(&w->particles[12].trans, approach);
     dust->rot.f[1] = w->yaw;
     dust->offset.f[2] = -5.0f;
 
     dust = &w->particles[13];
     r = (op_random(0.2f) + 1.0f) * 0.0125f;
-    particle_mgr_start(&g_particle_mgr, dust, 9, 5, 0, 0, r);
+    particle_mgr_start(&g_particle_mgr, dust, 9, r, 5, 0, 0);
     copy_vec(&w->particles[13].trans, approach);
     dust->rot.f[1] = w->yaw;
     dust->offset.f[2] = -13.0f;
@@ -43,7 +43,7 @@ void blitz_ace_approach_target(void)
 
     dust = &w->particles[14];
     r = (op_random(0.2f) + 1.0f) * 0.0125f;
-    particle_mgr_start(&g_particle_mgr, dust, 9, 8, 0, 0, r);
+    particle_mgr_start(&g_particle_mgr, dust, 9, r, 8, 0, 0);
     copy_vec(&w->particles[14].trans, approach);
     dust->rot.f[1] = w->yaw;
     dust->offset.f[2] = -17.0f;

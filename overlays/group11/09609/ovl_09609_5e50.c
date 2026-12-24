@@ -61,7 +61,7 @@ void reels_aurochs_ball_flight_task_with_se(P8Task *task) {
         }
 
         w = &obj->impact;
-        particle_mgr_start(&g_particle_mgr, w, type, 0, 0, 0, 0.4f);
+        particle_mgr_start(&g_particle_mgr, w, type, 0.4f, 0, 0, 0);
         MMI_COPY_VEC_A3(&obj->impact.trans.v, end);
         w->rot.v.y = scene->yaw;
         w->trans.v.y -= 0.5f;
@@ -128,7 +128,7 @@ void reels_aurochs_throw_triple_fade(void) {
             obj->remaining += 2;
         }
         obj->duration = obj->remaining;
-        particle_mgr_start(&g_particle_mgr, &obj->moving, 0x27, 0, 0, 0, 0.08f);
+        particle_mgr_start(&g_particle_mgr, &obj->moving, 0x27, 0.08f, 0, 0, 0);
         {
             P8Vec *ballRot = &obj->moving.rot;
             MMI_COPY_VEC_A3(ballRot, obj->angles);

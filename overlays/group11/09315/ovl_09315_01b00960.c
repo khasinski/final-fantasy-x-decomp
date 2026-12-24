@@ -44,7 +44,7 @@ int karma_scene_init(void)
     manager = &g_particle_mgr;
     manager->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
     particle_mgr_init(manager, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(manager, &g_caster_bone_particle, 0, 0x1E, 0, 0, 0.055f);
+    particle_mgr_start(manager, &g_caster_bone_particle, 0, 0.055f, 0x1E, 0, 0);
     effect_target_get_pos(-1, g_caster_bone_particle.trans.f, 0);
     g_caster_bone_particle.rot.v.y = effect_target_get_yaw(-1);
     g_caster_bone_particle.on_tick = effect_anchor_sync_pobj_pos;

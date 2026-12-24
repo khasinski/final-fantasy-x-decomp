@@ -18,7 +18,7 @@ extern P8PppMgr g_particle_mgr;
 extern P8PObj g_caster_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -41,7 +41,7 @@ int SCENE_INIT(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     particle = g_caster_particles;
-    particle_mgr_start(mgr, particle, 0, 70, 1.5f, 130, effect_apply_damage_all);
+    particle_mgr_start(mgr, particle, 0, 1.5f, 70, 130, effect_apply_damage_all);
     effect_target_get_pos(-1, &particle->trans.v.x, 0);
     particle->rot.v.y = effect_target_get_yaw(-1);
     particle->offset.v.x = BLAST_OFFSET_X;
@@ -51,7 +51,7 @@ int SCENE_INIT(void)
     effect_sound_seq_init(sound_seq, res, g_damage_particle_sound_cmds);
     particle->attachment = sound_seq;
     particle++;
-    particle_mgr_start(mgr, particle, 1, 0, 2.0f, 0, 0);
+    particle_mgr_start(mgr, particle, 1, 2.0f, 0, 0, 0);
     particle->rot.v.y = effect_target_get_yaw(-1);
     particle->on_tick = boss_attach_bone153_cb;
     mem += 0x140040;

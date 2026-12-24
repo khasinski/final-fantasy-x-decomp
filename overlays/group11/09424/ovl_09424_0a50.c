@@ -26,7 +26,7 @@ extern BlurTrack g_screen_blur;
 extern ParticleShake g_screen_shake;
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern int particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
+extern int particle_mgr_start(void *, void *, s32, float, s32, s32, P8PObjFn);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_sound_follower_start(void *, void *, void *, s32);
@@ -58,7 +58,7 @@ s32 desperado_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     muzzle = &g_muzzle_follow_particle;
-    particle_mgr_start(mgr, muzzle, 0, 0, 0, 0, 0.05f);
+    particle_mgr_start(mgr, muzzle, 0, 0.05f, 0, 0, 0);
     muzzle->on_tick = desperado_sync_muzzle_pobj_pos;
 
     muzzle = g_muzzle_particles;
@@ -66,7 +66,7 @@ s32 desperado_scene_init(void)
     delays = g_shot_delay_frames;
     for (i = 0; i < 5; i++, shot++) {
         s32 shot_delay = *delays;
-        particle_mgr_start(mgr, muzzle, 2, shot_delay, 0, desperado_muzzle_attach_cb, 0.08f);
+        particle_mgr_start(mgr, muzzle, 2, 0.08f, shot_delay, 0, desperado_muzzle_attach_cb);
         muzzle++;
         shot->delay = shot_delay;
         t = effect_task_alloc(desperado_shot_task);

@@ -12,7 +12,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_hit_particle;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -30,7 +30,7 @@ int curse_uw_scene_init(void)
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(mgr, &g_hit_particle, 0, 0, 40, effect_apply_damage_all, 0.07f);
+    particle_mgr_start(mgr, &g_hit_particle, 0, 0.07f, 0, 40, effect_apply_damage_all);
     effect_target_get_pos(0, &g_hit_particle.trans.v.x, 1);
     g_hit_particle.rot.v.y = effect_target_get_yaw(0);
     g_hit_particle.trans.v.y -= 3.0f;

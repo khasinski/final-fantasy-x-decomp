@@ -25,7 +25,7 @@ void effect_task_enqueue(P8Task *);
 void bahamut_summon_back_color_lerp_start(void *color, int frames);
 void bahamut_summon_draw_fading_model(void);
 void particle_mgr_free(void *mgr, void *particle);
-void particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 
 typedef FadeScene BahamutScene;

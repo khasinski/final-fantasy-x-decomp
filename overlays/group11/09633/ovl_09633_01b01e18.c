@@ -10,7 +10,7 @@ void magus_summon_set_back_color(int red, int green, int blue);
 void effect_target_set_org_mtx_scale(int idx, float scale);
 void effect_target_make_scale_rot_mtx(int, P8Mtx *, float *);
 void effect_get_saved_back_color(int *out);
-void particle_mgr_start(P8PppMgr *, void *, int, int, int, int, float);
+void particle_mgr_start(P8PppMgr *, void *, int, float, int, int, int);
 void particle_mgr_free(P8PppMgr *, void *);
 void vec3_add_rotated_offset(float *rot, float *pos, float *ofs);
 void mtx_scale_xyz(P8Mtx *, float);

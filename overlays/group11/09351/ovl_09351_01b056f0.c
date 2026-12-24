@@ -18,7 +18,7 @@ extern P8Motion g_caster_motion_seq;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
+extern s32 particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, ParticleModelUpdate);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
@@ -77,7 +77,7 @@ void hellfire_targets_fall_start(void)
         target->delay = delay;
         target->mode = 0;
         target->finished = 0;
-        particle_mgr_start(g_particle_mgr, model, 13, trigger, 0, hellfire_target_impact_cb, 0.1f);
+        particle_mgr_start(g_particle_mgr, model, 13, 0.1f, trigger, 0, hellfire_target_impact_cb);
 
         {
             void *dst = model->position;

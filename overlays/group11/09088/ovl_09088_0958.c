@@ -22,7 +22,7 @@ int effect_simple_single_particle_start(void)
     g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(mgr, &g_target_particle, 0, 0, 0, 0, 0.06f);
+    particle_mgr_start(mgr, &g_target_particle, 0, 0.06f, 0, 0, 0);
     effect_target_get_pos(0, g_target_particle.translation, 1);
     effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;

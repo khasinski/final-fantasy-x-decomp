@@ -8,7 +8,7 @@ extern int g_effect_id;
 extern void MsEffectTerminate(int);
 extern int particle_mgr_update(void *, void *);
 
-void wakizashi_particle_task(void)
+void wakizashi_particle_task(P8Task *task)
 {
     WakizashiScene *scene = g_scene;
 

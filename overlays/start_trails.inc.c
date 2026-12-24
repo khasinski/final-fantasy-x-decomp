@@ -4,7 +4,7 @@
 
 extern SCENE_TYPE *WORK;
 extern u8 MANAGER[];
-extern int START_EFFECT(void *, void *, int, int, int, void *, float);
+extern int START_EFFECT(void *, void *, int, float, int, int, void *);
 extern void sceVu0UnitMatrix(void *);
 extern void sceVu0RotMatrixY(void *, void *, float);
 extern void sceVu0ApplyMatrix(void *, void *, void *);
@@ -25,7 +25,7 @@ void START_TRAILS(void)
     void *resource, *task;
     int i;
 
-    START_EFFECT(MANAGER, effect, 5, 0, 0, 0, 4.2f);
+    START_EFFECT(MANAGER, effect, 5, 4.2f, 0, 0, 0);
     MMI_COPY_VEC_A3(effect->position, state->origin);
     effect->rotation[1] = state->set.yaw;
     sceVu0UnitMatrix(matrix);
