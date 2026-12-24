@@ -27,8 +27,6 @@ typedef struct {
 
 void EgoNdPartL_start_scale_lerp(Arg4078 *arg) {
     EffectNode *o = arg->node;
-    /* DEBT(ORDER): store the flags before the two frame counters. */
-    volatile EffectNode *ordered = o;
     u16 v;
 
     o->col30[0] = (float)o->particle.scale[0] * (1.0f / 4096.0f);
@@ -36,10 +34,10 @@ void EgoNdPartL_start_scale_lerp(Arg4078 *arg) {
     o->col30[2] = (float)o->particle.scale[2] * (1.0f / 4096.0f);
     o->col30[3] = (float)o->particle.scale[3] * (1.0f / 4096.0f);
     sceVu0CopyVector(o->dst40, arg->vec);
-    ordered->flags = o->flags | 1U;
     v = arg->frames;
-    ordered->remaining = v;
-    ordered->duration = v;
+    o->duration = v;
+    o->remaining = v;
+    o->flags |= 1U;
 }
 
 void EgoNdPartL_stub(void) {
