@@ -15,7 +15,7 @@ void bahamut_summon_fading_model_task(P8Task *);
 
 void bahamut_summon_start_lit_descent(void)
 {
-    CompactFadeScene *scene = (CompactFadeScene *)g_scene_work;
+    CompactFadeScene *scene = g_scene_work;
     void *s4;
     ModelTrail *trail;
     FadeActor *first;

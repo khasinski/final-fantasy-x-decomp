@@ -8,13 +8,13 @@ void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, fl
 
 void bahamut_summon_start_emblem_burst(void)
 {
-    u8 *s0 = g_scene_work;
-    u8 *s1 = s0 + 0x4C0;
+    CompactFadeScene *scene = g_scene_work;
+    FadeActor *emblem = &scene->actors[4];
 
-    particle_mgr_start(g_particle_mgr, s1, 4, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, emblem, 4, 0, 0, 0, 0.8f);
     {
-        u8 *dst = s0 + 0x590;
-        MMI_COPY_VEC_A3(dst, s0 + 0xA60);
+        float *dst = scene->actors[4].position;
+        MMI_COPY_VEC_A3(dst, scene->origin);
     }
-    *(float *)(s1 + 0xC4) = *(float *)(s0 + 0x3148);
+    emblem->rotation[1] = scene->set.yaw;
 }

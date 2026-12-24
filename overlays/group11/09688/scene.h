@@ -14,7 +14,8 @@ typedef struct {
 typedef struct {
     P8PObj object, impact;
     float start[4], end[4], rotation[4];
-    float spin[4], velocity[4], v2B0[4];
+    float spin[4], velocity[4];
+    float v2B0[4]; /* written when the ball bounces off, never read */
     SeededTrail trail; /* 0x2C0 */
     s32 remaining, duration, target, index;
 } SceneMotion; /* 0x520 */
@@ -48,10 +49,10 @@ typedef struct {
     float origin[4];
     ColorTrack flash;
     u8 pad2F00[0x80];
-    TrailGroup subA;   /* 0x2F80 */
-    DirectGroup subB;  /* 0x5B00 */
-    BurstGroup subC;   /* 0x8420 */
-    FinalGroup subD;   /* 0xD640 */
+    TrailGroup elem;     /* 0x2F80 */
+    DirectGroup status;  /* 0x5B00 */
+    BurstGroup attack;   /* 0x8420 */
+    FinalGroup aurochs;  /* 0xD640 */
     float heading;     /* 0xEAD0 */
     SceneSlot slots[4];
     SceneSlot *cur_slot;

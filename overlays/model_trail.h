@@ -1,7 +1,10 @@
 #ifndef FFX_MODEL_TRAIL_H
 #define FFX_MODEL_TRAIL_H
 
+#include "blur_track.h"
+#include "color_track.h"
 #include "p8_effects.h"
+#include "particle_shake.h"
 
 typedef struct {
     float x, y, z, w;
@@ -43,6 +46,7 @@ typedef struct {
     s32 state;                  /* the lit descent of 09631 counts the frames until the next pass of its light here */
     s32 fadeFrames;
     s32 enabled;
+    s32 finished;               /* the script has ended */
 } ModelTrailSet;
 
 typedef struct {
@@ -53,7 +57,9 @@ typedef struct {
 typedef struct {
     u8 pad00[0x60];
     float scale[3];
-    u8 pad6C[0x54];
+    u8 pad6C[4];
+    u16 channels[4];            /* 0x70; color, 4.12 */
+    u8 pad78[0x48];
     float rotation[4], position[4];
     u8 padE0[0x50];
 } FadeActor;
@@ -73,9 +79,16 @@ typedef struct {
     FadeActor actors[8];
     float model[4][4], lightColors[4][4], lightPositions[4][4];
     float angles[4], position[4], origin[4], padA70[4], velocity[4], target[4];
-    u8 padAA0[0x1E0];
+    ColorTrack introFlash;      /* 0xAA0 */
+    u8 padB40[0xA0];
+    BlurTrack ascentBlur;       /* 0xBE0 */
+    BlurTrack landingBlur;      /* 0xBFC */
+    ParticleShake shake;        /* 0xC18 */
+    u8 padC48[0x38];
     P8Fade fade;                /* 0xC80 */
-    u8 padCC0[0x1C0];
+    u8 padCC0[0x180];
+    ModelColorFade backColor;   /* 0xE40 */
+    u8 padE78[8];
     ModelTrailSet set;
 } CompactFadeScene;
 

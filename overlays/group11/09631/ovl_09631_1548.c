@@ -3,6 +3,7 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "effect_camera.h"
+#include "model_trail.h"
 #include "common.h"
 
 static __inline__ void copy_vec4(void *dst, void *src)
@@ -26,7 +27,7 @@ extern u32 g_effect_id;
 extern u32 g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern u32 g_caster_motion_seq_done;
-extern u8 *g_scene_work;
+extern CompactFadeScene *g_scene_work;
 extern void *g_bahamut_mdc;
 extern void *g_shape_packet_buf;
 extern void *g_shape_packet_ptr;
@@ -83,7 +84,7 @@ int dark_bahamut_summon_scene_init(void)
     g_ppp_packet_buf = s0 + 0x40000;
     g_shape_packet_buf = s0 + 0x140000;
     g_bahamut_mdc = s0 + 0x180000;
-    g_scene_work = s0 + 0x1C0000;
+    g_scene_work = (CompactFadeScene *)(s0 + 0x1C0000);
     s1 = &g_particle_mgr;
     s1->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(s1, g_particle_prop_ops, s0, 0x40000);
@@ -106,7 +107,7 @@ int dark_bahamut_summon_scene_init(void)
 
 void dark_bahamut_summon_script_task(void *a0)
 {
-    u8 *s1 = g_scene_work;
+    CompactFadeScene *scene = g_scene_work;
     int s0;
 
     shape_draw_work_reset();
@@ -114,12 +115,12 @@ void dark_bahamut_summon_script_task(void *a0)
     s0 = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
     if (s0 == 0) {
-        copy_vec(s1 + 0x9B0, s1 + 0xA50);
+        copy_vec(scene->model[3], scene->position);
         effect_motion_seq_update(&g_caster_motion_seq);
-        bahamut_summon_back_color_lerp_step(s1 + 0xE40);
+        bahamut_summon_back_color_lerp_step(&scene->backColor);
         effect_camera_update_all();
     } else {
-        *(int *)(s1 + 0x3158) = 1;
+        scene->set.finished = 1;
         dark_bahamut_summon_scene_cleanup();
         effect_task_free(a0);
     }
@@ -127,10 +128,10 @@ void dark_bahamut_summon_script_task(void *a0)
 
 void bahamut_summon_particles_task(void)
 {
-    u8 *s0 = g_scene_work;
+    CompactFadeScene *scene = g_scene_work;
 
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1) {
-        if (*(int *)(s0 + 0x3158) == 1) {
+        if (scene->set.finished == 1) {
             MsEffectTerminate(g_effect_id);
         }
     }
@@ -140,51 +141,51 @@ void dark_bahamut_summon_work_init(void)
 {
     float v0[4];
     float v1[4];
-    u8 *s1 = g_scene_work;
-    u8 *s0;
-    u8 *p;
+    CompactFadeScene *scene = g_scene_work;
+    float (*model)[4];
+    ModelColorFade *fade;
 
     effect_target_get_pos(-1, v0, 0);
-    copy_vec4(s1 + 0xA60, v0);
+    copy_vec4(scene->origin, v0);
     v1[0] = 0.0f;
     v1[1] = effect_target_get_yaw(-1);
     v1[2] = 0.0f;
     v1[3] = 0.0f;
     {
-        u8 *dst = s1 + 0xA40;
+        float *dst = scene->angles;
         MMI_COPY_VEC_A3(dst, v1);
     }
-    copy_vec4(s1 + 0xA50, v0);
-    s0 = s1 + 0x980;
-    effect_target_set_org_mtx(-1, s0);
-    effect_target_make_scale_rot_mtx(-1, s0, v1);
-    copy_vec4(s1 + 0x9B0, s1 + 0xA50);
+    copy_vec4(scene->position, v0);
+    model = scene->model;
+    effect_target_set_org_mtx(-1, model);
+    effect_target_make_scale_rot_mtx(-1, model, v1);
+    copy_vec4(scene->model[3], scene->position);
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
-    *(float *)(s1 + 0x3148) = v1[1];
-    p = s1 + 0xE40;
-    *(int *)(s1 + 0xE40) = 0;
-    *(int *)(p + 0x04) = 0;
-    *(int *)(p + 0x08) = 0;
-    *(int *)(p + 0x0C) = 0x80;
-    bahamut_summon_back_color_lerp_start(p, 1);
-    *(int *)(s1 + 0x3140) = 0;
-    *(int *)(s1 + 0x3144) = 0;
-    *(int *)(s1 + 0x3158) = 0;
+    scene->set.yaw = v1[1];
+    fade = &scene->backColor;
+    fade->current[0] = 0;
+    fade->current[1] = 0;
+    fade->current[2] = 0;
+    fade->current[3] = 0x80;
+    bahamut_summon_back_color_lerp_start(fade->current, 1);
+    scene->set.updateTask = 0;
+    scene->set.drawTask = 0;
+    scene->set.finished = 0;
     g_caster_motion_seq_done = 1;
 }
 
 void bahamut_summon_camera_init(void)
 {
-    u8 *s1 = g_scene_work;
+    CompactFadeScene *scene = g_scene_work;
     EffectCamera *s0;
 
     effect_camera_init(0);
     s0 = effect_camera_get_slot(0);
     s0->useTransform = 1;
     sceVu0UnitMatrix(s0);
-    sceVu0RotMatrixY(s0, s0, *(float *)(s1 + 0x3148));
-    copy_vec(s0->transform.m[3], s1 + 0xA50);
+    sceVu0RotMatrixY(s0, s0, scene->set.yaw);
+    copy_vec(s0->transform.m[3], scene->position);
 }
 
 void dark_bahamut_summon_scene_cleanup(void)
@@ -201,17 +202,17 @@ void dark_bahamut_summon_scene_cleanup(void)
 
 void bahamut_summon_back_color_lerp_start(void *a0, int a1)
 {
-    u8 *v0 = g_scene_work;
-    u8 *a2 = v0 + 0xE40;
+    CompactFadeScene *scene = g_scene_work;
+    ModelColorFade *fade = &scene->backColor;
 
     {
-        u8 *dst = v0 + 0xE50;
-        MMI_COPY_VEC_A3(dst, a2);
+        s32 *dst = scene->backColor.start;
+        MMI_COPY_VEC_A3(dst, fade);
     }
     {
-        u8 *dst = v0 + 0xE60;
+        s32 *dst = scene->backColor.end;
         MMI_COPY_VEC_A3(dst, a0);
     }
-    *(int *)(a2 + 0x34) = a1;
-    *(int *)(a2 + 0x30) = a1;
+    fade->remaining = a1;
+    fade->duration = a1;
 }

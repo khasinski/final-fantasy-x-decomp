@@ -7,7 +7,7 @@ extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);
 void reels_elem_charge_start(EffectScript *a0)
 {
     Scene9688 *g = g_scene;
-    TrailGroup *sub = &g->subA;
+    TrailGroup *sub = &g->elem;
     s32 mode = a0->reg[0].number;
     s32 idx;
     P8PObj *it;

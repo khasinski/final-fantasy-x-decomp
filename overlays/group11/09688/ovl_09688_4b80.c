@@ -56,7 +56,7 @@ void reels_status_throw_selected_targets(void)
 {
     float v0[4];
     Scene9688 *base = g_scene;
-    DirectGroup *group = &base->subB;
+    DirectGroup *group = &base->status;
     SceneMotion *sub = group->entries;
     s32 cnt;
     s32 i;
@@ -92,7 +92,7 @@ void reels_status_throw_selected_targets(void)
 
 void reels_status_wait_done(EffectScript *task)
 {
-    DirectGroup *group = &g_scene->subB;
+    DirectGroup *group = &g_scene->status;
 
     if (group->count == group->completed) {
         group->done = 1;
@@ -107,7 +107,7 @@ void reels_attack_aura_start(void)
 
     particle_mgr_start(&g_particle_mgr, w, 15, 0, 0, 0, 0.5f);
     copy_vec(&w->trans.q, base->origin);
-    base->subC.mode = 0;
+    base->attack.mode = 0;
     w->rot.v.y = base->heading;
 }
 
@@ -122,7 +122,7 @@ void reels_attack_hit_start_with_se(SceneMotion *sub, float *rotation)
     *w->rot.f = rotation[0];
     *(w->rot.f + 1) = rotation[1];
     w->param.chr = effect_target_get_chr_id(sub->target);
-    if (g_scene->subC.mode == 0) {
+    if (g_scene->attack.mode == 0) {
         sound = 13;
         effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
     } else {
@@ -136,7 +136,7 @@ void reels_attack_ball_drift_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
-    BurstGroup *group = &g_scene->subC;
+    BurstGroup *group = &g_scene->attack;
     float a;
     s32 alpha;
 
@@ -170,7 +170,7 @@ void reels_attack_ball_return_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
-    BurstGroup *group = &g_scene->subC;
+    BurstGroup *group = &g_scene->attack;
     float t;
     float omt;
     s32 i;
@@ -214,7 +214,7 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
     float v2[4];
     SceneMotion *sub = task->arg.work;
     Scene9688 *base = g_scene;
-    BurstGroup *group = &base->subC;
+    BurstGroup *group = &base->attack;
     float t;
     float omt;
     s32 i;
@@ -288,7 +288,7 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
 void reels_attack_volley_init_selected(void)
 {
     Scene9688 *base = g_scene;
-    BurstGroup *group = &base->subC;
+    BurstGroup *group = &base->attack;
 
     if (group->mode == 1) {
         effect_caster_weapon_hide();

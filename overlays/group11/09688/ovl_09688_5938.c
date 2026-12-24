@@ -83,7 +83,7 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
     float tmp[4];
     SceneMotion *sub = task->arg.work;
     Scene9688 *base = g_scene;
-    FinalGroup *group = &base->subD;
+    FinalGroup *group = &base->aurochs;
     s32 rem;
     float t;
     float omt;
@@ -139,7 +139,7 @@ void reels_aurochs_throw_triple_underwater(void)
     float v2[4];
     float v3[4];
     Scene9688 *base = g_scene;
-    FinalGroup *group = &base->subD;
+    FinalGroup *group = &base->aurochs;
     SceneMotion *sub = group->entries;
     s32 i;
 
@@ -203,7 +203,7 @@ void reels_aurochs_throw_triple_underwater(void)
 
 void reels_aurochs_wait_done(EffectScript *task)
 {
-    FinalGroup *group = &g_scene->subD;
+    FinalGroup *group = &g_scene->aurochs;
 
     if (group->count == group->completed) {
         group->done = 1;

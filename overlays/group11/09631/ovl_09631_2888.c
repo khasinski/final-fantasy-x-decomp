@@ -14,33 +14,32 @@ void effect_screen_blur_start(BlurTrack *a0, int a1);
 
 void bahamut_summon_start_ascent_burst(void)
 {
-    u8 *s3 = g_scene_work;
-    CompactFadeScene *scene = (CompactFadeScene *)s3;
-    u8 *s1 = s3 + 0x390;
-    u8 *s2 = s3 + 0xA60;
+    CompactFadeScene *scene = g_scene_work;
+    FadeActor *burst = &scene->actors[3];
+    float *origin = scene->origin;
     void *tex;
     ModelTrail *trail;
-    BlurTrack *s4;
+    BlurTrack *blur;
     int i;
 
-    particle_mgr_free(g_particle_mgr, s3 + 0x5F0);
-    particle_mgr_start(g_particle_mgr, s1, 3, 0, 0, 0, 0.8f);
+    particle_mgr_free(g_particle_mgr, &scene->actors[5]);
+    particle_mgr_start(g_particle_mgr, burst, 3, 0, 0, 0, 0.8f);
     {
-        u8 *dst = s3 + 0x460;
-        MMI_COPY_VEC_A3(dst, s2);
+        float *dst = scene->actors[3].position;
+        MMI_COPY_VEC_A3(dst, origin);
     }
-    *(float *)(s1 + 0xC4) = scene->set.yaw;
-    *(float *)(s3 + 0xA40) = 0.0f;
-    *(float *)(s3 + 0xA48) = 0.0f;
-    *(float *)(s3 + 0xA84) = 15.0f;
-    *(float *)(s3 + 0xA94) = 0.75f;
-    *(float *)(s3 + 0xA44) = scene->set.yaw;
-    effect_target_make_scale_rot_mtx(-1, s3 + 0x980, s3 + 0xA40);
+    burst->rotation[1] = scene->set.yaw;
+    scene->angles[0] = 0.0f;
+    scene->angles[2] = 0.0f;
+    scene->velocity[1] = 15.0f;
+    scene->target[1] = 0.75f;
+    scene->angles[1] = scene->set.yaw;
+    effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
     {
-        u8 *dst = s3 + 0xA50;
-        MMI_COPY_VEC_A3(dst, s2);
+        float *dst = scene->position;
+        MMI_COPY_VEC_A3(dst, origin);
     }
-    *(float *)(s3 + 0xA54) += 100.0f;
+    scene->position[1] += 100.0f;
     tex = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
@@ -50,11 +49,11 @@ void bahamut_summon_start_ascent_burst(void)
         trail->startColor.rgba[3] = 0x18;
         trail++;
     }
-    s4 = (BlurTrack *)(s3 + 0xBE0);
+    blur = &scene->ascentBlur;
     effect_target_set_shade_color(-1, 1, 1.0f, 1.0f, 1.0f);
-    s4->onFinish = 0;
-    s4->start = 0x50;
-    s4->end = 0;
-    s4->delay = 0;
-    effect_screen_blur_start(s4, 0x2D);
+    blur->onFinish = 0;
+    blur->start = 0x50;
+    blur->end = 0;
+    blur->delay = 0;
+    effect_screen_blur_start(blur, 0x2D);
 }

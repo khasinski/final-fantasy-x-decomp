@@ -15,8 +15,8 @@
       "EgoVec_detach_thunk": "0x01B09878",
       "EgoStdMat_free_thunk": "0x01B0A908",
       "EgoStdMat_detach_thunk": "0x01B0A9B0",
-      "EgoSe_free_thunk": "0x01B0C1F8",
-      "EgoSe_detach_thunk": "0x01B0C300",
+      "EgoSe_free": "0x01B0C1F8",
+      "EgoSe_detach": "0x01B0C300",
       "EgoListItm_unlink": "0x01B0DA70",
       "g_caster_id": "0x01B004F4"
     },
@@ -33,8 +33,8 @@
           "EgoVec_detach_thunk": "0x01B09878",
           "EgoStdMat_free_thunk": "0x01B0A908",
           "EgoStdMat_detach_thunk": "0x01B0A9B0",
-          "EgoSe_free_thunk": "0x01B0C1F8",
-          "EgoSe_detach_thunk": "0x01B0C300",
+          "EgoSe_free": "0x01B0C1F8",
+          "EgoSe_detach": "0x01B0C300",
           "EgoListItm_unlink": "0x01B0DA70",
           "g_caster_id": "0x01B004F4"
         }
@@ -48,8 +48,8 @@
           "EgoVec_detach_thunk": "0x01B099B0",
           "EgoStdMat_free_thunk": "0x01B0AA40",
           "EgoStdMat_detach_thunk": "0x01B0AAE8",
-          "EgoSe_free_thunk": "0x01B0C330",
-          "EgoSe_detach_thunk": "0x01B0C438",
+          "EgoSe_free": "0x01B0C330",
+          "EgoSe_detach": "0x01B0C438",
           "EgoListItm_unlink": "0x01B0DBA8",
           "g_caster_id": "0x01B004F4"
         }
@@ -63,8 +63,8 @@
           "EgoVec_detach_thunk": "0x01B099A0",
           "EgoStdMat_free_thunk": "0x01B0AA30",
           "EgoStdMat_detach_thunk": "0x01B0AAD8",
-          "EgoSe_free_thunk": "0x01B0C320",
-          "EgoSe_detach_thunk": "0x01B0C428",
+          "EgoSe_free": "0x01B0C320",
+          "EgoSe_detach": "0x01B0C428",
           "EgoListItm_unlink": "0x01B0DB98",
           "g_caster_id": "0x01B004F4"
         }
@@ -202,8 +202,8 @@
       "EgoListItm_unlink": "0x01B0DA70",
       "g_effect_id": "0x01B004F0",
       "g_caster_id": "0x01B004F4",
-      "g_8c8": "0x01B008C8",
-      "g_8e8": "0x01B008E8",
+      "g_scene_root": "0x01B008C8",
+      "g_effect_root": "0x01B008E8",
       "g_bg_light": "0x01B00910",
       "g_target_group": "0x01B009D0"
     },
@@ -224,8 +224,8 @@
           "EgoListItm_unlink": "0x01B0DA70",
           "g_effect_id": "0x01B004F0",
           "g_caster_id": "0x01B004F4",
-          "g_8c8": "0x01B008C8",
-          "g_8e8": "0x01B008E8",
+          "g_scene_root": "0x01B008C8",
+          "g_effect_root": "0x01B008E8",
           "g_bg_light": "0x01B00910",
           "g_target_group": "0x01B009D0"
         }
@@ -243,8 +243,8 @@
           "EgoListItm_unlink": "0x01B0DB98",
           "g_effect_id": "0x01B004F0",
           "g_caster_id": "0x01B004F4",
-          "g_8c8": "0x01B008C8",
-          "g_8e8": "0x01B008E8",
+          "g_scene_root": "0x01B008C8",
+          "g_effect_root": "0x01B008E8",
           "g_bg_light": "0x01B00910",
           "g_target_group": "0x01B009D0"
         }
