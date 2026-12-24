@@ -1,24 +1,7 @@
 /* Group 11 effect 09641 (Aerospark under water): the target, the hits of the sparks, their light and sound. */
 #include "../../ego_scene_calls.h"
+#include "aerospark_uw_work.h"
 #include "ovl_resident.h"
-
-typedef struct SceneWork {
-    EgoTask task;
-    u32 state;                  /* 0x18 */
-    u8 pad1C[0x0C];
-    s32 totalFrames;            /* 0x28 */
-    s32 stateFrames;            /* 0x2C */
-} SceneWork;
-
-/* The work of aerospark_uw_camera_task, see ovl_09641_b828.c. */
-typedef struct CameraWork {
-    EgoTask task;
-    u32 state;                  /* 0x18 */
-    float speed;                /* 0x1C */
-    u8 pad20[0x14];
-    s32 totalFrames;            /* 0x34 */
-    s32 stateFrames;            /* 0x38 */
-} CameraWork;
 
 extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */
 extern int D_01B00B78[];        /* bones that are hit */
@@ -40,7 +23,6 @@ extern EgoIVec g_scene_rots[];
 extern EgoStdMat g_scene_mats[];
 extern EgoNdPart g_caster_bone_part[];
 extern EgoSe g_cast_start_se[];
-extern CameraWork g_camera_task;
 extern struct HeapMgr D_01B1A040;
 extern EgoPartRes *g_particle_cfg;
 

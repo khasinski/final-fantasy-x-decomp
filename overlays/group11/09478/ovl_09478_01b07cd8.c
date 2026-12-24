@@ -122,9 +122,9 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
         sceVu0ApplyMatrix(v80, m0, v80);
         vu0_add_xyz(m1[3], v80);
 
-        mesh_draw_lit(item->pA0, m1, item->pA8, item->alpha);
+        mesh_draw_lit(item->upperMesh, m1, item->vertices, item->alpha);
         sceVu0CopyMatrix(m0, item->m1);
-        mesh_draw_lit(item->pA4, m0, item->pA8, item->alpha);
+        mesh_draw_lit(item->lowerMesh, m0, item->vertices, item->alpha);
 
         Ch_TextureSetImageBase(tex, -1, -1);
         Ch_TextureSetClutBase(tex, -1, -1);

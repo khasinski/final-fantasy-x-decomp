@@ -1,11 +1,8 @@
 #include "vu0.h"
 #include "p8_particle_setup.h"
 #include "animated_particle_slot.h"
+#include "effect_motion_types.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec7A08;
 
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
@@ -16,7 +13,7 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void zanmato_spawn_slice_sparks(int a0, int a1, float f12)
 {
-    Vec7A08 pos;
+    EffectVec pos;
     int i;
 
     effect_target_get_pos(a0, &pos, 0);

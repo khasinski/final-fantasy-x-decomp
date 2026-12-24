@@ -54,8 +54,8 @@ void zanmato_slice_targets_start(void)
             }
             sceVu0RotMatrixY(p_m90, m10, ang);
             sceVu0MulMatrix(p_m50, p_m90, p_m50);
-            it->pA8 = p140;
-            s6 = zanmato_slice_target_mesh(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
+            it->vertices = p140;
+            s6 = zanmato_slice_target_mesh(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->upperMesh, &it->lowerMesh, &it->planeY, &it->height);
             effect_target_get_root_mtx(i, it);
             effect_target_get_root_mtx(i, it->m1);
             v120[0] = 0.0f;

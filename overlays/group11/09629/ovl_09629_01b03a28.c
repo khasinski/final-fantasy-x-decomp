@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "light_pulse.h"
 
-extern EgoTaskTag g_sym_0a20;
+extern EgoTaskTag g_task_tag;
 
 extern void draws_sword_light_pulse_task(EgoTaskCall *);
 extern void Sg_LightGetColor(s32 idx, float *out);
@@ -14,7 +14,7 @@ void draws_sword_light_pulse_start(LightPulse *pulse, EgoChr *caster, EgoStdMat 
     float tmp[4];
 
     ego_task_init(&pulse->task, draws_sword_light_pulse_task, pulse);
-    ego_task_push_back(&g_sym_0a20, &pulse->task);
+    ego_task_push_back(&g_task_tag, &pulse->task);
 
     Sg_LightGetColor(3, pulse->ambientColor);
     tmp[0] = 0.3f;
