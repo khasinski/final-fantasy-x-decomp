@@ -3,12 +3,7 @@
 
 #define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
-typedef struct {
-    s32 s00;
-    s32 count;
-} Cfg11F0;
-
-extern Cfg11F0 g_targets;
+extern P8Targets g_targets;
 extern void hellfire_explosion_sparks_update(ParticleModel *);
 extern void hellfire_blast_wave_grow_update(ParticleModel *);
 extern u8 g_particle_mgr[];

@@ -1,9 +1,7 @@
 #include "p8_types.h"
 /* 09288 dual-manager task completion check (148 B). */
 
-typedef struct { char pad[0x40]; } OvlMgr_09288_0e18;
-
-extern OvlMgr_09288_0e18 g_ovl_mgr[];
+extern P8PppMgr g_ovl_mgr[];
 extern void *g_ppp_packet_bufs[];
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);

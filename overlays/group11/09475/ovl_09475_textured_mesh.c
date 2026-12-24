@@ -21,6 +21,11 @@ extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "ovl_resident.h"
 
+/* The packets are built in two halves of the scratchpad; one is filled while the other is sent. */
+#define SCRATCHPAD_BANK(bank) ((bank) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000)
+#define PACKET_TRIANGLES 20
+#define TRIANGLE_QWC 10
+
 /* One corner: the STQ by its view-space normal and, two quadwords on, the XYZ. */
 #define WRITE_VERTEX(vf, k) \
     OVL_PUT_STQ_NORMAL(vf, p, normals[tri->normal[k]]); \
@@ -52,36 +57,36 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
     /* Upload the blend and texture registers. */
     p = (Qword *)0x70000000;
     p->ul128 = 0;
-    p->ui32[0] = 0x70000003;
+    p->ui32[0] = DMA_TAG_END(3);
     p++;
     p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008002ULL;
-    p->ul64[1] = 14;
+    p->ul64[0] = 0x1000000000008002ULL; /* 2 registers by address */
+    p->ul64[1] = 14; /* A+D */
     p++;
-    p->ul64[0] = 0x0000008000000048ULL;
+    p->ul64[0] = 0x0000008000000048ULL; /* the texture added to the picture */
     p->ul64[1] = GS_REG_ALPHA_1;
     p++;
     p->ul64[0] = tex0;
     p->ul64[1] = GS_REG_TEX0_1;
     p++;
-    sceDmaSend(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(0x70000000));
     sceGsSyncPath(0, 0);
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(alpha << 7) / (int)color[2];
 
-    /* Prefill both scratchpad banks with 20 triangle packets (GIF tag and RGBAQ). */
+    /* Prefill both scratchpad banks with PACKET_TRIANGLES triangle packets (GIF tag and RGBAQ). */
     for (; bank < 2; bank = next) {
         next = bank + 1;
-        p = (bank & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+        p = SCRATCHPAD_BANK(bank & 1);
         p->ul128 = 0;
-        p->ui32[0] = 0x700000C8;
+        p->ui32[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
         p++;
-        for (k = 19; k >= 0; k--) {
+        for (k = PACKET_TRIANGLES - 1; k >= 0; k--) {
             p->ul128 = 0;
-            p->ul64[0] = 0x302DC00000008003ULL;
-            p->ul64[1] = 0x512;
+            p->ul64[0] = 0x302DC00000008003ULL; /* blended textured triangle, 3 times the 3 registers */
+            p->ul64[1] = 0x512; /* ST, RGBAQ, XYZ2 */
             copy_vec(&p[2], color);
             copy_vec(&p[5], color);
             copy_vec(&p[8], color);
@@ -141,30 +146,30 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
                     WRITE_VERTEX(22, 0);
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
-                    if (++cnt >= 20) {
+                    if (++cnt >= PACKET_TRIANGLES) {
                         sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
-                        p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+                        p = SCRATCHPAD_BANK(info);
                         pkt = p;
                         p->ul128 = 0;
-                        p->ui32[0] = 0x700000C8;
+                        p->ui32[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                         p++;
                     }
                 }
             }
             if (cnt != 0) {
                 pkt->ul128 = 0;
-                pkt->ui32[0] = (cnt * 10) | 0x70000000;
+                pkt->ui32[0] = DMA_TAG_END(cnt * TRIANGLE_QWC);
                 cnt = 0;
                 sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
-                p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+                p = SCRATCHPAD_BANK(info);
                 pkt = p;
                 p->ul128 = 0;
-                p->ui32[0] = 0x700000C8;
+                p->ui32[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                 p++;
             }
         }

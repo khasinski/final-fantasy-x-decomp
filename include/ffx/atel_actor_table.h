@@ -114,7 +114,7 @@ void Sg_DrawSetFrame(void);
 GsDmaPkt *Sg_GsEnd2(void);
 void Sg_GsFRAME(int a, int b);
 void Sg_GsFRAME2(int a, int b);
-void Sg_GsFRAME_16(int a, int b);
+int Sg_GsFRAME_16(int a, int b);
 void Sg_GsFRAME2_16(int a, int b);
 extern struct GuideTri *g_SgIdTriangles;
 extern struct GuideVtx *g_SgIdVertices;

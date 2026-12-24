@@ -1,4 +1,5 @@
 #include "three_pass_mesh_state.h"
+#include "p8_math.h"
 
 typedef MeshEffect09630 MeshSceneWork;
 #include "mesh_blend.inc.c"
@@ -17,16 +18,6 @@ void *effect_target_get_handle(s32);
 void mesh_draw_two_pass(void *, void *, void *, void *, void *, void *, s32, s32, s32);
 void effect_gs_restore_test_zbuf(void);
 
-static inline void add_angle(float *p, float d) {
-    float f = *p + d;
-    if (f > 3.14159274f) {
-        f -= 6.28318548f;
-    } else if (f < -3.14159274f) {
-        f += 6.28318548f;
-    }
-    *p = f;
-}
-
 void dark_shiva_summon_blend_draw_task(P8Task *task) {
     float screenMatrix[4][4] __attribute__((aligned(16)));
     float cameraMatrix[4][4] __attribute__((aligned(16)));
@@ -38,7 +29,7 @@ void dark_shiva_summon_blend_draw_task(P8Task *task) {
     s32 overlayWeight;
     void *chr;
 
-    add_angle(&work->mesh.rotation.vectors.overlay[1], 0.062831856f);
+    wrap_angle(&work->mesh.rotation.vectors.overlay[1], 0.062831856f);
 
     effect_camera_get_slot(0);
     sceVu0UnitMatrix(overlayMatrix);

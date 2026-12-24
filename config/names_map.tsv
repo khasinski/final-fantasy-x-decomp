@@ -6399,7 +6399,7 @@ func_002315E8	TkMenuKaizouLoadLayout	ps2	agent-review	high	name checked against 
 func_00231740	MenuKaizou_AddAbility	ffxsym	agent-pc	high	pc@0x8d5680 first 0/0xff ability slot gets id, tail TkMsSetSaveParamAll
 func_002317C0	MenuEquip_IsSelectable	ffxsym	agent-pc	high	pc@0x8d5750 MsGetSaveWeapon flags checks 0/1, same flow
 func_00231840	UpdateGearCustomizationMenuState	ffxsym	agent-pc	high	pc@0x8d5830 state machine: help 7, SummonMes 0x1a/0x1b, yes/no, MsSaveItemUse
-func_00231DC8	MenuKaizou_WeaponByte4	ffxsym	agent-pc	high	pc@0x8d56f0 -1 when slot empty else owner byte
+func_00231DC8	MenuKaizou_WeaponOwner	ffxsym	agent-pc	high	pc@0x8d56f0 -1 when slot empty else owner byte
 func_00231E68	MenuKaizou_DrawRow	ffxsym	agent-pc	high	pc@0x8d6760 weapon row on save weapon list, colour = !IsSelectable
 func_00231F88	MenuKaizou_DrawRows	ffxsym	agent-pc	high	pc@0x8d6560 rows first-1..first+10 loop calling DrawRow
 func_00232028	MenuKaizou_DrawWeaponAbilities	ffxsym	agent-pc	high	pc@0x8d63f0 slot plates per slots then ability icons not 0/0xff
@@ -6852,7 +6852,7 @@ func_0024AD20	TOMenuDrawTimer	ffxsym	agent-pc	high	pc@0x8e19f0 draws hh:mm play 
 func_0024AE38	TkMenuMainGetOptionMenu	ffxsym	agent-pc	high	pc@0x8e2270 returns option table entry word +0 (menu id)
 func_0024AE50	TkMenuMainGetOptionEnabled	ffxsym	agent-pc	high	pc@0x8e2290 returns option table entry halfword +4 (enabled)
 func_0024AE68	TkMenuMainGetMaxOptions	ffxsym	agent-pc	high	pc@0x8e2280 returns g_TkMenuMainMaxOptions
-func_0024AE78	MenuMain_OptionY	ffxsym	agent-pc	high	pc@0x8e2260 returns option table entry halfword +6 (y)
+func_0024AE78	MenuMain_OptionPlayerSelect	ffxsym	agent-pc	high	pc@0x8e2260 returns option table entry halfword +6 (y)
 func_0024AE90	MenuMain_UpdateCmdWindow	ps2	agent-review	high	name checked against the C body; per frame: cmd slide += 0x155 toward 0x1000, row delays then row slides += 0xe3
 func_0024AF68	MenuMain_DrawOptionRow	ffxsym	agent-pc	high	pc@0x8e22a0 option bar box, text dimmed by enabled, cursor on selected option when fade full
 func_0024B140	MenuMain_DrawCmdWindow	ffxsym	agent-review	high	name checked against the C body; pc@0x8e20f0 skips when ActiveMask & 0x80800; draws option rows with slide ratio, kicks

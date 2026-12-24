@@ -5,25 +5,25 @@ extern PairedScene *g_scene;
 
 typedef struct {
     float x, y, z;
-} Vec3_6158;
+} TargetKey;
 
-extern Vec3_6158 g_camera_target_keys[];
+extern TargetKey g_camera_target_keys[];
 
 extern void *effect_camera_get_slot(int);
 
 void zanmato_get_cam_local_target_pos(void *out_pos)
 {
-    u8 mat[0x40];
+    float worldToCamera[4][4];
     PairedScene *scene = g_scene;
 
-    sceVu0InversMatrix(mat, effect_camera_get_slot(0));
-    sceVu0ApplyMatrix(out_pos, mat, &scene->targetPosition);
+    sceVu0InversMatrix(worldToCamera, effect_camera_get_slot(0));
+    sceVu0ApplyMatrix(out_pos, worldToCamera, &scene->targetPosition);
 }
 
 void zanmato_update_cam_target_pair(void)
 {
     float target[4];
-    Vec3_6158 *key;
+    TargetKey *key;
 
     zanmato_get_cam_local_target_pos(target);
     key = g_camera_target_keys;

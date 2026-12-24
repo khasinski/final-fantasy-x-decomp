@@ -11,12 +11,5 @@ int SHARED_FN(Slot80 *p)
     sceVu0CopyMatrix(&g_pppWorldMatrix, m);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &SHARED_S7;
-    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &SHARED_S7;
-        _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &SHARED_S7;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(SHARED_S8->parts, 5), 1);
-    }
-    return 1;
+    return RunLoopingPart(p, 5);
 }

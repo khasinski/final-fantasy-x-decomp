@@ -1,3 +1,4 @@
+#include "p8_math.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09313 (0x01B007A8..0x01B01750)
@@ -330,17 +331,6 @@ void gatling_gun_shell_spawn_task(P8Task *a0)
     p->jitter = op_random_p(2.0f);
     p->active = 0x14;
     p->state = 0;
-}
-
-static inline void wrap_angle(float *dst, float delta)
-{
-    float r = *dst + delta;
-    if (r > 3.1415927f) {
-        r -= 6.2831855f;
-    } else if (r < -3.1415927f) {
-        r += 6.2831855f;
-    }
-    *dst = r;
 }
 
 void gatling_gun_shell_update_task(P8Task *task)

@@ -7832,7 +7832,7 @@
 0x00231780	func_00231780	MenuKaizou_BuildItemList	func	game/menu/tk/tk_2315E8
 0x002317C0	func_002317C0	MenuEquip_IsSelectable	func	game/menu/tk/tk_2315E8
 0x00231840	func_00231840	UpdateGearCustomizationMenuState	func	game/menu/tk/tk_2315E8
-0x00231DC8	func_00231DC8	MenuKaizou_WeaponByte4	func	game/menu/tk/tk_2315E8
+0x00231DC8	func_00231DC8	MenuKaizou_WeaponOwner	func	game/menu/tk/tk_2315E8
 0x00231E10	func_00231E10	MenuKaizou_DrawStatusBG	func	game/menu/tk/tk_2315E8
 0x00231E68	func_00231E68	MenuKaizou_DrawRow	func	game/menu/tk/tk_2315E8
 0x00231F88	func_00231F88	MenuKaizou_DrawRows	func	game/menu/tk/tk_2315E8
@@ -8426,7 +8426,7 @@
 0x0024AE38	func_0024AE38	TkMenuMainGetOptionMenu	func	game/menu/tk/tk_249928
 0x0024AE50	func_0024AE50	TkMenuMainGetOptionEnabled	func	game/menu/tk/tk_249928
 0x0024AE68	func_0024AE68	TkMenuMainGetMaxOptions	func	game/menu/tk/tk_249928
-0x0024AE78	func_0024AE78	MenuMain_OptionY	func	game/menu/tk/tk_249928
+0x0024AE78	func_0024AE78	MenuMain_OptionPlayerSelect	func	game/menu/tk/tk_249928
 0x0024AE90	func_0024AE90	MenuMain_UpdateCmdWindow	func	game/menu/tk/tk_249928
 0x0024AF68	func_0024AF68	MenuMain_DrawOptionRow	func	game/menu/tk/tk_249928
 0x0024B140	func_0024B140	MenuMain_DrawCmdWindow	func	game/menu/tk/tk_249928

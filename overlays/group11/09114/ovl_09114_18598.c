@@ -1,8 +1,8 @@
-typedef unsigned char u8;
-typedef struct { u8 pad[60]; float f3c; void *f40; } Obj_09114;
+#include "scene_translation.h"
+
 extern void EgoNode_attach(void *);
-void EgoRtPos2_init_base(register void **a0) {
+void EgoRtPos2_init_base(register SceneTranslationInit *a0) {
     EgoNode_attach(a0);
-    ((Obj_09114 *)a0[0])->f3c = 1.0f;
-    ((Obj_09114 *)a0[0])->f40 = a0[2];
+    a0->object->translation[3] = 1.0f;
+    a0->object->source = a0->source;
 }

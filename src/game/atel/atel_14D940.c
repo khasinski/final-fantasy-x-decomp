@@ -448,7 +448,7 @@ void Atel_CheckPause(void)
         ok = 0;
     }
     if (ok != 0 && g_AtelPauseFlag != 0) {
-        EE_PROTO(int (*)(s32), Sg_MenuSetReserve)(hdd | 0x41000000U);
+        Sg_MenuSetReserve(hdd | 0x41000000U);
         gs->f210.w |= 4;
         AtelClearPauseFlag();
         g_AtelPauseDelay = 12;

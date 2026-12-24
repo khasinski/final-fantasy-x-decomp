@@ -17,7 +17,8 @@ extern void *g_particle_cfg;
 extern void EgoStdMat_init(void *);
 extern void EgoSe_start_thunk(void *);
 
-#define ENERGY_RAY_SHORT
+#define SHARED_BEAM EnergyRayShortBeam
 #define SHARED_FN energy_ray_beam_damage_task
 #include "shared/ovl_09194_01b05008_09194.inc.c"
 #undef SHARED_FN
+#undef SHARED_BEAM

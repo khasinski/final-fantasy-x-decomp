@@ -1,4 +1,6 @@
+/* 09549: start of a blitzball match. One step of the effect; flag 2 ends it and loads the old textures again. */
 #include "common.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 extern int g_cue_done;
@@ -10,8 +12,8 @@ extern void *g_anim_particle_packet_ptr;
 extern int g_effect_id;
 extern void *g_effect_oef2;
 extern int g_effect_frame;
-extern u8 g_s1_tt_scene;
-extern u8 g_s2_tt_scene;
+extern TtRing g_s1_tt_scene;
+extern TtRing g_s2_tt_scene;
 extern char g_msg_texture_restore[];
 extern char g_msg_effect_terminate_time[];
 extern u8 g_restore_tex_oef2_data;
@@ -19,8 +21,8 @@ extern u8 g_restore_tex_oef2_data;
 extern void *g_pppPacketPtr;
 
 extern int effect_debug_log(char *, ...);
-extern void timed_effect_ring_update(void *);
-extern int timed_effect_ring_end(void *);
+extern int timed_effect_ring_update(TtRing *);
+extern int timed_effect_ring_end(TtRing *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
 #define SHARED_FN timed_effect_ready_poll

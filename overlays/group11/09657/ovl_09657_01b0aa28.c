@@ -1,6 +1,7 @@
 #include "ego_camera.h"
 #include "controller.h"
 #include "ego_objects.h"
+#include "hide_bystander.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -28,27 +29,6 @@ static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int so
     m.w0C = unk0C;
     m.flags = flags;
     EgoTgts_init_special_center(&m);
-}
-
-/* Hides a character that is not a target; three models stay visible. */
-static __inline__ void hide_bystander(TargetGroup *group, u8 *id)
-{
-    int i;
-
-    for (i = 0; i < group->count; i++) {
-        if (*id == group->targets[i].character.id) {
-            return;
-        }
-    }
-    switch (MsGetChrModelID(*id)) {
-    case 0x106A:
-    case 0x10F8:
-    case 0x10FA:
-        break;
-    default:
-        MsSetChrVisible(*id, 0);
-        break;
-    }
 }
 
 void thors_hammer_uw_camera_task(EgoTaskCall *call)
@@ -132,7 +112,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
         ego_cam_set_target_src(camera, &target->node);
 
         transform->order = 0;
-        eye->source = (ComponentTransformNode *)casterMat;
+        scene_translation_set_source(eye, casterMat);
         eye->translation[0] = -2.0453100204467773f;
         eye->translation[1] = -35.29838562011719f;
         eye->translation[2] = 11.155029296875f;
@@ -208,7 +188,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
     case 402:
         head->sampleTime += 7.0f;
         if (head->flags & 1) {
-            eye->source = (ComponentTransformNode *)&g_root_mat;
+            scene_translation_set_source(eye, &g_root_mat);
             sceVu0CopyVector(eye->translation, head->position);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;
@@ -224,14 +204,14 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
         eye->translation[1] = vector.y - 20.0f;
         sceVu0InversMatrix(inverse, casterMat->mA0);
         sceVu0ApplyMatrix(&position->v, inverse, eye->translation);
-        eye->source = (ComponentTransformNode *)casterMat;
+        scene_translation_set_source(eye, casterMat);
         eye->translation[0] = 50.0f;
         eye->translation[1] = 0.0f;
         eye->translation[2] = -400.0f;
         rotation->v.x = 0;
         rotation->v.y = 0;
         rotation->v.z = 0;
-        target->source = (ComponentTransformNode *)casterMat;
+        scene_translation_set_source(target, casterMat);
 
         switch (MsGetBattleScene()) {
         case 0x02370000:

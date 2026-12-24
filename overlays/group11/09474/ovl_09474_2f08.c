@@ -6,30 +6,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 
-void yojimbo_summon_petals_loop_task(P8Task *task)
-{
-    YojimboWork *w = g_scene;
-    P8PObj *petals;
-
-    if (--w->petalsFrames > 0) {
-        return;
-    }
-    w->petalsFrames = 100;
-
-    petals = particle_obj_pool_alloc();
-    if (petals != 0) {
-        particle_mgr_start(&g_particle_mgr, petals, 1, 0, 0, 0, 0.01f);
-        copy_vec(&petals->trans, &w->origin);
-        petals->rot.f[1] = w->yaw;
-
-        petals = particle_obj_pool_alloc();
-        if (petals != 0) {
-            particle_mgr_start(&g_particle_mgr, petals, 0, 0, 0, 0, 0.02f);
-            copy_vec(&petals->trans, &w->origin);
-            petals->rot.f[1] = w->yaw;
-        }
-    }
-}
+#include "../../yojimbo_petals_loop_task.inc.c"
 
 void yojimbo_summon_petals_loop_start(void)
 {

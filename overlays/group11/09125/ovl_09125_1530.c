@@ -1,3 +1,4 @@
+#include "ego_targets_init.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09125 (shared by 9120..9125)
@@ -6,16 +7,12 @@
 #include "p6_overlay.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x1B];
-    u8 b1B;             /* 0x1B */
-} Ovl9125S0;
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
 extern void *g_effect_oef2;
 extern u8 g_task_tag[];
-extern Ovl9125S0 g_scene_root;
+extern EgoNode g_scene_root;
 extern u8 g_effect_root[];
 extern u8 g_scene_task[];
 extern HeapMgr g_particle_heap_mgr;
@@ -23,7 +20,6 @@ extern HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(void *);
 extern void elemental_spell_ego_scene_init(void *);
@@ -35,11 +31,11 @@ static __inline__ void call_9f60(void *a0)
     EgoTaskTag_init(m);
 }
 
-int ego_effect_init_with_stream_1m(void)
+int ego_effect_init_with_stream_1m(int id)
 {
     void *m0[2];
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
 
     call_9f60(g_task_tag);

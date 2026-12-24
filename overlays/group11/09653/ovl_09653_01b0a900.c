@@ -69,7 +69,7 @@ void thors_hammer_short_hits_task(EgoTaskCall *call)
                 scale->v.w = MsGetChrWidth(target->character.id) * (1.0f / 60.0f);
                 ego_std_mat_init(mat, &g_scene_root, &g_root_mat, position, casterRot, scale);
                 ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 1);
-                TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
+                TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
                 ego_se_init(&work->sounds[i], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 4);
                 ego_se_start(&work->sounds[i], 0);
                 work->pending &= ~(1 << i);

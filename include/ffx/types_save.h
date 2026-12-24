@@ -106,10 +106,27 @@ typedef struct SaveEquipment {
 } SaveEquipment;
 
 /* New-game defaults from PAL group 13, files 3, 31 and 4 respectively.
- * options bits, from the accessors in ms_1BC440.c (port names where known):
- *   1  cursor memory (MsGetSaveConfigCursorSave)      3  hiragana text (MsGetSaveConfigHiragana)
- *   5  credit names (MsGetSaveConfigCreditName)       16 English (MsSetSaveConfigEnglish)
- *   14..15 Sphere Grid type: selects ability-map file 9, 10 or 11 (AbmapBuildInitialSave); all three occur in saves. */
+ * The bits of options.flags are named by SaveOptionBit. */
+/* Bit numbers in SaveMenu.options.flags. Most names come from the MsGetSaveConfig functions in ms_1BC440.c, the others from the user
+ * given behind them. Bit 7 has no name: TkRefreshSoundMode takes sound mode 0 for it, and the config menu only clears it. */
+enum SaveOptionBit {
+    SAVE_OPTION_STEREO = 0,
+    SAVE_OPTION_CURSOR_SAVE = 1,
+    SAVE_OPTION_CONTROLLER = 2,
+    SAVE_OPTION_HIRAGANA = 3,
+    SAVE_OPTION_VIBRATE = 4,
+    SAVE_OPTION_CREDIT_NAME = 5,
+    SAVE_OPTION_GUIDE_MAP = 6,
+    SAVE_OPTION_VOICE = 8, /* TkCheckPlayVoice */
+    SAVE_OPTION_SUBTITLE = 9,
+    SAVE_OPTION_BATTLE_HELP = 10,       /* help window of the battle menu, TOBtlDrawHelpWin */
+    SAVE_OPTION_FULL_MAGIC_EFFECT = 11, /* a command shows the effect of its first use every time (ms_1D00D8.c) */
+    SAVE_OPTION_HDD = 13,               /* TkRefreshHDD */
+    SAVE_OPTION_SPHERE_GRID = 14,       /* two bits: ability-map file 9, 10 or 11 (AbmapBuildInitialSave); all three occur in saves */
+    SAVE_OPTION_ENGLISH = 16
+};
+#define SAVE_OPTION_SPHERE_GRID_MASK 3
+
 typedef struct SaveMenu {
     union {
         s32 flags;

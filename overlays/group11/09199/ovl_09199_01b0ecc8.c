@@ -1,17 +1,13 @@
-#include "common.h"
+#include "ego_cam_type.h"
+#include "camera_commands.h"
 
-typedef struct {
-    u8 *obj;
-    s32 val;
-} ArgECC8_09199_01b0ecc8;
-
-void EgoCam_set_roll_rad(ArgECC8_09199_01b0ecc8 *a)
+void EgoCam_set_roll_rad(CameraAngle *a)
 {
-    s32 v = a->val;
-    u8 *o = a->obj;
+    s32 v = a->angle;
+    EgoCam *o = a->object;
     float f = (float)(v << 15) / 3.1415927f;
-    *(u32 *)(o + 0x78) = 0;
-    *(float *)(o + 0x8C) = (float)v;
-    *(float *)(o + 0x7C) = (float)v;
-    *(s16 *)(o + 0x94) = (s16)f;
+    o->angleLeft[2] = 0.0f;
+    o->baseRoll = (float)v;
+    o->roll = (float)v;
+    o->angles[2] = (s16)f;
 }

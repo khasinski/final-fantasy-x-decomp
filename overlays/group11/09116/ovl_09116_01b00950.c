@@ -1,10 +1,7 @@
 #include "p8_motion.h"
+#include "p8_effects.h"
 #include "impact_particle.h"
 #include "p8_particle_setup.h"
-
-typedef struct Ovl09116Fade {
-    u8 pad00[0x40];
-} Ovl09116Fade;
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
@@ -17,7 +14,7 @@ extern void cone_breath_attach_bone16_cb(P8PObj *);
 extern u8 particle_apply_damage[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_target_hit_particles[];
-extern Ovl09116Fade g_screen_fades[];
+extern P8Fade g_screen_fades[];
 extern u8 *g_shape_packet_buf;
 extern int g_breath_travel_frames;
 extern int g_breath_start_delay;
@@ -44,7 +41,7 @@ void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 float vec3_distance(float *a0, float *a1);
-void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
+void effect_screen_fade_gray_start(P8Fade *fade, float start, float end, int frames, int delay);
 
 int cone_breath_scene_init(void)
 {
@@ -103,8 +100,8 @@ int cone_breath_scene_init(void)
         obj->attachment = base + (i * 0x40 + 0x18E040);
     }
 
-    effect_screen_fade_gray_start(&g_screen_fades[0], 0x20, 0, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(&g_screen_fades[1], 0x20, 0x94, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.5f, 0x20, 0);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 0x20, 0x94);
     effect_set_map_color_mod(1);
     g_breath_start_delay = 0x1D;
     g_breath_emit_frames = 0x59;

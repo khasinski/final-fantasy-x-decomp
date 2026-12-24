@@ -4,7 +4,7 @@
 #include "effect_script.h"
 #include "common.h"
 #include "scene.h"
-#include "vu0.h"
+#include "p8_math.h"
 
 extern u8 g_effect_oef2_data[];
 extern u8 g_impact_sound_cmds[];
@@ -29,26 +29,15 @@ void effect_target_set_pos(int idx, void *pos);
 void shooting_star_impact_start(void)
 {
     SceneWork_09438 *w = g_scene_work;
-    float ang;
     u8 *attachment;
     ColorTrack *color;
 
     particle_mgr_start(&g_particle_mgr, &w->object, 0, 0, 0, 0, 0.35f);
-    {
-        float *dst = w->object.trans.f;
-        float *src = w->target;
-        MMI_COPY_VEC_A3(dst, src);
-    }
+    copy_vec(w->object.trans.f, w->target);
     w->object.trans.f[1] = w->origin[1] - 10.0f;
     w->object.offset.f[2] = 8.0f;
     w->object.rot.f[0] = 0.25132743f;
-    ang = w->yaw + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    w->object.rot.f[1] = ang;
+    w->object.rot.f[1] = wrapped_angle(w->yaw + 3.1415927f);
     attachment = w->attachment;
     effect_sound_seq_init(attachment, g_effect_oef2_data, g_impact_sound_cmds);
     w->object.attachment = attachment;

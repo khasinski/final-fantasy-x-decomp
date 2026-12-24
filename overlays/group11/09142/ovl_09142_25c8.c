@@ -1,8 +1,17 @@
-typedef struct { void * v; } ASlot;
 #include "ffx/oef2.h"
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+
+typedef struct {
+    struct Chr *handle;
+} DeathTarget;
+
+#if defined(__R5900__)
+typedef char DeathTargetLayout[
+    sizeof(DeathTarget) == 4 && offsetof(DeathTarget, handle) == 0 ? 1 : -1];
+#endif
+
 extern u8 g_work_mem[], g_effect_oef2_data[];
 extern T6_PrOps g_particle_prop_ops[];
 extern u8 *g_particle_heap_buf;
@@ -15,7 +24,8 @@ extern void *g_sound_cue_0, *g_sound_cue_1;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_caster_id, D_01B00A98;
-extern void *g_target_chr, *D_01B00A9C;
+extern DeathTarget g_target_chr;
+extern void *D_01B00A9C;
 extern float g_target_optpos16[4];
 extern u8 g_target_dies_tt_scene[], g_target_dies_effect_timeline[];
 extern int MsGetEff2Chr(int);
@@ -71,22 +81,22 @@ int death_effect_setup(int id)
     g_caster_id = MsGetEff2Chr(g_effect_id);
     targets = MsGetTargetList(g_effect_id, &info.count);
     g_target_id = *targets;
-    g_target_chr = MsGetChrHandle(g_target_id);
-    Ch_GetRootGlobalMatrix(g_target_chr, transform);
+    g_target_chr.handle = MsGetChrHandle(g_target_id);
+    Ch_GetRootGlobalMatrix(g_target_chr.handle, transform);
     sceVu0CopyVector(g_target_neg_z_axis, transform[2]);
     sceVu0Normalize(g_target_neg_z_axis, g_target_neg_z_axis);
     sceVu0ScaleVectorXYZ(g_target_neg_z_axis, g_target_neg_z_axis, -1.0f);
     sceVu0CopyVector(g_target_root_pos, transform[3]);
-    g_target_thickness = Ch_GetThicknessBtl(g_target_chr);
-    g_target_height = Ch_GetFixHeight(g_target_chr);
+    g_target_thickness = Ch_GetThicknessBtl(g_target_chr.handle);
+    g_target_height = Ch_GetFixHeight(g_target_chr.handle);
     sides.source = effect_chr_get_team_side(g_caster_id);
     sides.target = effect_chr_get_team_side(g_target_id);
     if (sides.source == 1 && sides.target == 1) {
-        death_compute_target_front_pos(g_reaper_pos, g_target_chr);
+        death_compute_target_front_pos(g_reaper_pos, g_target_chr.handle);
     } else if (sides.source == 0 && sides.target == 0) {
-        death_compute_target_front_pos(g_reaper_pos, g_target_chr);
+        death_compute_target_front_pos(g_reaper_pos, g_target_chr.handle);
     } else {
-        death_compute_caster_to_target_pos(g_reaper_pos, g_target_chr);
+        death_compute_caster_to_target_pos(g_reaper_pos, g_target_chr.handle);
     }
     D_01B00AE0[0] = 1.0f;
     D_01B00AE0[1] = 1.0f;
@@ -96,7 +106,7 @@ int death_effect_setup(int id)
     scale[1] = 0.0010000001f;
     scale[2] = 0.0010000001f;
     scale[3] = 1.0f;
-    Ch_OptposGet((void *)(((ASlot *)&g_target_chr)->v), 0x10, g_target_optpos16);
+    Ch_OptposGet(g_target_chr.handle, 0x10, g_target_optpos16);
     death_build_reaper_mtx(g_reaper_org_mtx, scale);
     death_compute_cardinal_offsets(g_reaper_org_mtx);
     MsEffectSetCameraBufFloat(0, g_reaper_pos[0]);

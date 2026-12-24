@@ -76,7 +76,7 @@ retry:
             sceVu0CopyVector(&g_camera_look_at.v, &g_beam_sweep_start);
             g_camera_look_at.v.y = g_caster_ground_y;
             MsCameraSetScrDpt(g_camera.id, 600.0f);
-            g_camera.frame.u120.p.parent = &g_root_mat;
+            g_camera.frame.parent = &g_root_mat;
             g_camera.flags |= 1;
             g_camera.frameScale.v.w = 1.0f;
             g_camera.target = &g_camera_look_at;
@@ -162,7 +162,7 @@ retry:
             {
                 s32 id;
                 g_camera.flags |= 1;
-                g_camera.frame.u120.p.parent = &g_root_mat;
+                g_camera.frame.parent = &g_root_mat;
                 g_camera.frameScale.v.w = 1.0f;
                 g_camera.target = &g_camera_look_at;
                 id = g_target_model_id;

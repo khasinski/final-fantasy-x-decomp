@@ -195,7 +195,6 @@ extern s32 g_TkMenuNameEntryLastSide;
 extern s32 g_TkMenuNameEntrySideFlag;
 extern u8 *g_TkMenuNameEntryHelp;
 
-void TkMn2DrawCommonPlateL(FlagRec *plate);
 
 void MenuNameEntry_DrawSideNames(Task *window)
 {

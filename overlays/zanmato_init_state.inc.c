@@ -1,7 +1,7 @@
 /* The state at the start of Yojimbo's Zanmato (09478, short form 09654). The includer defines ZanmatoScene. */
 #include "vu0.h"
 
-extern ZanmatoScene *g_state_ptr;
+extern ZanmatoScene *g_scene;
 extern s32 g_caster_motion_seq_done;
 extern s32 g_blade_motion_seq_done;
 
@@ -20,7 +20,7 @@ void zanmato_init_state(void)
 {
     float casterPos[4];
     float casterAngles[4];
-    ZanmatoScene *base = g_state_ptr;
+    ZanmatoScene *base = g_scene;
     P8Vec *matrix;
     float *position;
     float *angles;

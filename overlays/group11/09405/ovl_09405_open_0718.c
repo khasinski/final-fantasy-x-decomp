@@ -6,9 +6,9 @@
 extern int g_use_long_approach_dist;
 
 extern void rcefSetMove(int chr_id, int mode, int target, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);
-extern void munch_swallow_motion_seq(W3Task *t);
+extern void munch_swallow_motion_seq(W3Task *task);
 
-void munch_approach_target_seq(W3Task *t)
+void munch_approach_target_seq(W3Task *task)
 {
     int caster = g_RcefMainCtx.caster;
     int target = g_RcefMainCtx.targets[0];
@@ -29,7 +29,7 @@ void munch_approach_target_seq(W3Task *t)
         break;
     }
     rcefPlaySe(0);
-    rcefTaskSetSeq(t, munch_swallow_motion_seq);
-    rcefTaskCallSeq(t, rcefTaskWaitMoveSeq);
-    t->frame[t->sp].count = caster;
+    rcefTaskSetSeq(task, munch_swallow_motion_seq);
+    rcefTaskCallSeq(task, rcefTaskWaitMoveSeq);
+    task->frame[task->sp].count = caster;
 }

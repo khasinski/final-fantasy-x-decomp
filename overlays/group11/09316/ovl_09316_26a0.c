@@ -1,42 +1,20 @@
 /* PAL 0x01B026A0, container 09316. Effect state dispatcher. */
-#include "ego.h"
-#include "p6_overlay.h"
-
+#include "scene.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
-#include "externs.h"
-typedef struct {
-    u8 pad00[0x54];
-    s32 actor;
-    u8 pad58[0x48];
-} Entry0950;
 
-typedef struct {
-    u8 pad00[0x20];
-    Entry0950 entries[8];
-    s32 count;
-} Obj0950;
-
-typedef struct {
-    EgoTask task;
-    u32 state;
-    u8 pad1C[0x0C];
-    s32 counter28;
-    s32 counter2C;
-    Entry0950 *node;
-    u8 pad34[0x0C];
-    u8 sub40[0x40];
-} State_09316_26a0;
-
+extern u8 g_root_mat[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
 extern int g_caster_id;
 extern u8 g_target_ids[];
 extern u8 g_root_rot[];
 extern u8 g_ego_visit_mark[];
-extern Obj0950 g_battle_chrs;
+extern EgoChrs g_battle_chrs;
 extern u8 g_chr_draw[];
 extern u8 g_scene_se[];
 extern u8 g_caster_ang[];
-typedef struct { u8 pad00[0x34]; s32 w34; u8 pad38[0x0C]; u8 b44; } Obj1460;
-extern Obj1460 g_target_pos;
+extern EgoChrPos2Local g_target_pos;
 extern u8 g_target_part_scale[];
 extern u8 g_caster_btl_pos[];
 extern u8 g_target_part_mat[];
@@ -51,29 +29,18 @@ extern void ego_build_ground_omd_256(void *, void *, void *);
 extern void EgoChrs_init(void *);
 extern void EgoChrDraw_mark_done(void *);
 extern void EgoChrDraw_init(void *);
-extern void EgoChr_set_draw_situation_thunk(void *);
 extern void EgoChrPos2_init(void *);
 extern void EgoChrPos2_visit_thunk(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoSe_start_thunk(void *);
-extern void EgoSe_init(void *);
-extern void EgoNdPart_init(void *);
 
 extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, float);
 extern void MsEffectEndMotion(int, int);
 
-typedef struct EgoChrDraw316 EgoChrDraw316;
-typedef struct EgoSe316 EgoSe316;
-typedef struct EgoChrAng316 {
-    u8 pad00[0x34];
-    u8 chrId;
-} EgoChrAng316;
 struct Oef2Hdr;
 extern struct Oef2Hdr *g_effect_oef2;
 
-static __inline__ void call_chrs_init(Obj0950 *obj, EgoNode *parent, int actor, int flags)
+static __inline__ void call_chrs_init(EgoChrs *obj, EgoNode *parent, int actor, int flags)
 {
-    struct { Obj0950 *obj; EgoNode *parent; int actor; int flags; } m;
+    struct { EgoChrs *obj; EgoNode *parent; int actor; int flags; } m;
     m.obj = obj;
     m.parent = parent;
     m.actor = actor;
@@ -81,17 +48,17 @@ static __inline__ void call_chrs_init(Obj0950 *obj, EgoNode *parent, int actor, 
     EgoChrs_init(&m);
 }
 
-static __inline__ void call_chr_alpha(Entry0950 *chr, u8 alpha)
+static __inline__ void call_chr_alpha(EgoChr *chr, u8 alpha)
 {
-    struct { Entry0950 *chr; u8 alpha; } m;
+    struct { EgoChr *chr; u8 alpha; } m;
     m.chr = chr;
     m.alpha = alpha;
     EgoChr_set_draw_situation_thunk(&m);
 }
 
-static __inline__ void call_chr_draw_init(EgoChrDraw316 *obj, EgoNode *parent, Obj0950 *chrs, int alpha)
+static __inline__ void call_chr_draw_init(EgoChrDrawLocal *obj, EgoNode *parent, EgoChrs *chrs, int alpha)
 {
-    struct { EgoChrDraw316 *obj; EgoNode *parent; Obj0950 *chrs; int alpha; } m;
+    struct { EgoChrDrawLocal *obj; EgoNode *parent; EgoChrs *chrs; int alpha; } m;
     m.obj = obj;
     m.parent = parent;
     m.chrs = chrs;
@@ -99,34 +66,34 @@ static __inline__ void call_chr_draw_init(EgoChrDraw316 *obj, EgoNode *parent, O
     EgoChrDraw_init(&m);
 }
 
-static __inline__ void call_7ca8(Obj1460 *obj, EgoNode *parent, Entry0950 *chr)
+static __inline__ void call_7ca8(EgoChrPos2Local *obj, EgoNode *parent, EgoChr *chr)
 {
-    struct { Obj1460 *obj; EgoNode *parent; Entry0950 *chr; } m;
+    struct { EgoChrPos2Local *obj; EgoNode *parent; EgoChr *chr; } m;
     m.obj = obj;
     m.parent = parent;
     m.chr = chr;
     EgoChrPos2_init(&m);
 }
 
-static __inline__ void call_7d30(Obj1460 *obj, u8 v)
+static __inline__ void call_7d30(EgoChrPos2Local *obj, u8 v)
 {
-    struct { Obj1460 *obj; u8 pad; u8 v; } m;
+    struct { EgoChrPos2Local *obj; u8 pad; u8 v; } m;
     m.obj = obj;
     m.v = v;
     EgoChrPos2_visit_thunk(&m);
 }
 
-static __inline__ void call_chr_ang_init(EgoChrAng316 *obj, EgoNode *parent)
+static __inline__ void call_chr_ang_init(EgoChrAng *obj, EgoNode *parent)
 {
-    struct { EgoChrAng316 *obj; EgoNode *parent; } m;
+    struct { EgoChrAng *obj; EgoNode *parent; } m;
     m.obj = obj;
     m.parent = parent;
     EgoChrAng_init(&m);
 }
 
-static __inline__ void call_se_init(EgoSe316 *obj, EgoNode *parent, EgoStdMat *frame, Obj1460 *pos, struct Oef2Hdr *res, int idx)
+static __inline__ void call_se_init(EgoSe *obj, EgoNode *parent, EgoStdMat *frame, EgoChrPos2Local *pos, struct Oef2Hdr *res, int idx)
 {
-    struct { EgoSe316 *obj; EgoNode *parent; EgoStdMat *frame; Obj1460 *pos; struct Oef2Hdr *res; int idx; } m;
+    struct { EgoSe *obj; EgoNode *parent; EgoStdMat *frame; EgoChrPos2Local *pos; struct Oef2Hdr *res; int idx; } m;
     m.obj = obj;
     m.parent = parent;
     m.frame = frame;
@@ -178,33 +145,33 @@ static __inline__ void call_part_init(void *obj, void *parent, void *xf, void *r
 
 void leaping_swing_scene_task(EgoTaskCall *arg0)
 {
-    State_09316_26a0 *st = arg0->context;
-    Obj0950 *p950 = &g_battle_chrs;
+    LeapingSwingScene *st = arg0->context;
+    EgoChrs *p950 = &g_battle_chrs;
 
 again:
     switch (st->state) {
     case 0: {
         s32 i;
-        Obj1460 *p1460 = &g_target_pos;
-        EgoChrAng316 *chrAng = (EgoChrAng316 *)g_caster_ang;
+        EgoChrPos2Local *p1460 = &g_target_pos;
+        EgoChrAng *chrAng = (EgoChrAng *)g_caster_ang;
         call_chrs_init(p950, (EgoNode *)g_scene_root, g_caster_id, 0x10);
         for (i = 0; i < p950->count; i++) {
-            if (p950->entries[i].actor == *g_target_ids) {
-                st->node = &p950->entries[i];
+            if (p950->chrs[i].id == *g_target_ids) {
+                st->node = &p950->chrs[i];
                 break;
             }
         }
         for (i = 0; i < p950->count; i++) {
-            call_chr_alpha(&p950->entries[i], 255);
+            call_chr_alpha(&p950->chrs[i], 255);
         }
-        call_chr_draw_init((EgoChrDraw316 *)g_chr_draw, (EgoNode *)g_effect_root, p950, 0xFF);
+        call_chr_draw_init((EgoChrDrawLocal *)g_chr_draw, (EgoNode *)g_effect_root, p950, 0xFF);
         call_7ca8(p1460, (EgoNode *)g_scene_root, st->node);
-        p1460->b44 = 0;
-        p1460->w34 = 0;
+        p1460->mode = 0;
+        p1460->off_y_zero = 0;
         call_7d30(p1460, (*g_ego_visit_mark + 2) & 0xFF);
         call_chr_ang_init(chrAng, (EgoNode *)g_scene_root);
         chrAng->chrId = g_caster_id;
-        call_se_init((EgoSe316 *)g_scene_se, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, p1460, g_effect_oef2, 0);
+        call_se_init((EgoSe *)g_scene_se, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, p1460, g_effect_oef2, 0);
         ego_build_ground_omd_256(st->sub40, p1460, chrAng);
         st->state = 10;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -225,7 +192,7 @@ again:
             u8 *p908;
             int r = MsEffectSetMotion(g_caster_id, 0xB9);
             float f1 = 1.0f;
-            MsSetMove(g_caster_id, 2, st->node->actor,
+            MsSetMove(g_caster_id, 2, st->node->id,
                       r, 0, 0, 0.0f, 0.0f, f1, 0.0f, 0.0f);
             p14e0 = p1510 - 0x30;
             p908 = g_scene_root;
@@ -262,7 +229,7 @@ again:
             u8 *p14b0 = g_target_part_scale;
             u8 *p908 = g_scene_root;
             u8 *p1540 = g_target_part_mat;
-            Obj1460 *p1460 = &g_target_pos;
+            EgoChrPos2Local *p1460 = &g_target_pos;
             u8 *p17e0 = g_target_part;
             u8 *p1420 = g_caster_ang;
             call_vec_init(p14b0, p908);
@@ -291,7 +258,7 @@ again:
     case 30:
         {
             int r = MsEffectSetMotion(g_caster_id, 0xBB);
-            MsSetMove(g_caster_id, 1, st->node->actor,
+            MsSetMove(g_caster_id, 1, st->node->id,
                       r, 0, 0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f);
         }
         st->state++;
