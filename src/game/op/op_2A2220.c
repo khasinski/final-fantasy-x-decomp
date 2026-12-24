@@ -390,8 +390,8 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 /* the two slots of idx, addressed as entries of one flat array */
                 g_OpusHandlePool.tex[0][idx * 2] = 0;
                 g_OpusHandlePool.clut[0][idx * 2] = 0;
-                g_OpusHandlePool.tex[0][idx * 2 | 1] = 0;
-                g_OpusHandlePool.clut[0][idx * 2 | 1] = 0;
+                g_OpusHandlePool.tex[0][idx * 2 + 1] = 0;
+                g_OpusHandlePool.clut[0][idx * 2 + 1] = 0;
             }
         }
         p += 2;

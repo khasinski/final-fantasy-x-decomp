@@ -560,7 +560,6 @@ typedef struct MsCameraState {
 } MsCameraState;
 
 
-typedef struct Sub1C { u8 pad0[0x1C]; u32 f1C; } Sub1C;
 
 
 typedef struct MsScreen {

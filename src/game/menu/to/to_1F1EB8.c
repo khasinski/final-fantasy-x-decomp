@@ -34,7 +34,7 @@ void TOAdpGlyphEdge(TextItem *it, TOGlyphInfo *ci)
     GIF_AD(0x8000000044UL, 0x42);
     GIF_AD(0x3000F, 0x47);
     GIF_AD(0x2005D705A1313D80UL, 6);
-    GIF_AD(((u64)ci->psm << 20) | ((u64)0x2EB8 << 37) | ((u64)((it->f13 & 0xF) * 2 + ci->clut) << 56), 0x16);
+    GIF_AD(((u64)ci->psm << 20) | ((u64)0x2EB8 << 37) | ((u64)((it->clut & 0xF) * 2 + ci->clut) << 56), 0x16);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     TOGsXY2(ci->u0, ci->v0);
     TOGsXYZ2Offset(it->box.x0, it->box.y0);
@@ -51,7 +51,7 @@ void TOAdpGlyphFill(TextItem *it, TOGlyphInfo *ci)
     GIF_AD(0x8000000044UL, 0x42);
     GIF_AD(0x3000F, 0x47);
     GIF_AD(0x4005D785A1313D80UL, 6);
-    GIF_AD(((u64)((it->f13 >> 4) * 2 + ci->clut) << 56) | 0x5D785A1413D80UL, 6);
+    GIF_AD(((u64)((it->clut >> 4) * 2 + ci->clut) << 56) | 0x5D785A1413D80UL, 6);
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
     TOGsXY2(ci->u0, ci->v0);
     TOGsXYZ2Offset(it->box.x0 + 2, it->box.y0 + 1);

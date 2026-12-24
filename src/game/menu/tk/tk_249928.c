@@ -34,13 +34,11 @@ u8 *TkMenuGetCommandHelp(int id) {
 }
 
 void TkMenuDrawShapeXY(int a, int b, int c) {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktShapeXY(p + 0x10, c, a, b);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktShapeXY(packet + 1, c, a, b);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 int TkMenuMainGetCmdSlide(void) {
