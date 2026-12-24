@@ -49,9 +49,9 @@ int sahagin_eaten_pole_init(void)
         __asm__("" : "+r"(ret), "+r"(one) : "r"(bd0), "m"(bd0[3]), "m"(g_pole_part.pose.scale[1]), "m"(g_pole_part.pose.scale[3]));
         g_pole_part.pose.position.z = f3;
         g_pole_part.pose.scale[2] = f0;
+        /* DEBT(ORDER): Keep f4, f2 live across the preceding stores. */
         __asm__("" : "+f"(f1), "+f"(f2), "+f"(f0), "+f"(f4) : "m"(g_pole_part.pose.position.z), "m"(g_pole_part.pose.scale[2]) : "$f4");
         f4 = -40.2568626f;
-        /* DEBT(ORDER): Keep f4, f2 live across the preceding stores. */
         g_pole_pos[0] = f2;
         g_pole_part.pose.position.x = f2;
         g_pole_part.pose.position.y = f4;

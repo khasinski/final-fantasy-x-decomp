@@ -1,12 +1,10 @@
 #include "common.h"
 
 #include "vector_ops.h"
-#include "externs.h"
-extern u8 effect_apply_damage_all[];
+#include "scene.h"
 
 extern void blitz_ace_ball_shot_sparks_emit(void);
 extern void effect_target_set_visible(s32, s32);
-extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_color_flash_start(void *, s32);
 
 static inline void lerp_vec(void *dst, float *a, float *b, float t) {
@@ -22,44 +20,44 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
 
 void blitz_ace_ball_shot_update(void)
 {
-    u8 *s2 = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     float t;
 
-    if (*(s32 *)(s2 + 0x1F24) > 0) {
+    if (w->ballFrames > 0) {
         blitz_ace_ball_shot_sparks_emit();
-        *(s32 *)(s2 + 0x1F24) -= 1;
-        t = (float)(*(s32 *)(s2 + 0x1F24)) / 12.0f;
+        w->ballFrames -= 1;
+        t = (float)w->ballFrames / 12.0f;
     } else {
         t = 1.0f;
     }
-    lerp_vec(s2 + 0x1C00, (float *)(s2 + 0x1C30), (float *)(s2 + 0x1C40), t);
+    lerp_vec(&w->ballPosition, w->pathStart.f, w->pathEnd.f, t);
 
-    if (*(s32 *)(s2 + 0x1F24) == 0) {
+    if (w->ballFrames == 0) {
         s32 idx;
-        u8 *s0;
-        u8 *f;
+        P8PObj *hit;
+        ColorTrack *f;
 
-        particle_mgr_free(g_particle_mgr, s2 + 0x130);
+        particle_mgr_free(&g_particle_mgr, &w->particles[1]);
         idx = effect_target_is_flying(0) == 0 ? 4 : 3;
-        s0 = s2 + idx * 0x130;
-        particle_mgr_start(g_particle_mgr, s0, idx, 0, 0, effect_apply_damage_all, 0.02f);
-        copy_vec(s0 + 0xD0, s2 + 0x1C40);
-        *(float *)(s0 + 0xC4) = *(float *)(s2 + 0x1F10);
+        hit = &w->particles[idx];
+        particle_mgr_start(&g_particle_mgr, hit, idx, 0, 0, effect_apply_damage_all, 0.02f);
+        copy_vec(&hit->trans, &w->pathEnd);
+        hit->rot.f[1] = w->yaw;
 
-        f = s2 + 0x1C60;
-        f[0x82] = 0xFF;
-        f[0x81] = 0xFF;
-        f[0x80] = 0xFF;
-        f[0x83] = 0x80;
-        f[0x84] = 0xFF;
-        f[0x85] = 0xFF;
-        f[0x86] = 0xFF;
-        f[0x87] = 0;
-        *(s32 *)(f + 0x88) = 0;
-        f[0x98] = 0x48;
-        f[0x99] = 0;
+        f = &w->flash;
+        f->start[2] = 0xFF;
+        f->start[1] = 0xFF;
+        f->start[0] = 0xFF;
+        f->start[3] = 0x80;
+        f->end[0] = 0xFF;
+        f->end[1] = 0xFF;
+        f->end[2] = 0xFF;
+        f->end[3] = 0;
+        f->delay = 0;
+        f->blend = 0x48;
+        f->fix = 0;
         effect_color_flash_start(f, 0x14);
         effect_target_set_visible(1, 0);
-        *(s32 *)(s2 + 0x1F24) -= 1;
+        w->ballFrames -= 1;
     }
 }

@@ -25,7 +25,6 @@ extern s32 g_RcefMainCaster;
 void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
 void rcefGetChrPosOpt(int chr, int a1, float out[4]);
 void rcVec3fMul(float *out, float *a, float *b);
-void rcefMainKickPar_k(RcefMainCtx *ctx, RcefObj *o, int idx, int sub) __asm__("rcefMainKickPar");
 float rcVec3fLength(Vec4 *v);
 void rcVec3fNormalize(Vec4 *v);
 
@@ -149,7 +148,7 @@ void megiddo_flame_caster_spark_seq(W3Task *t)
     o->scale[3] = 0;
     o->pos[1] = o->pos[0] = 2.5f;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.02f;
-    rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -172,7 +171,7 @@ void megiddo_flame_orb_charge_seq(W3Task *t)
     rcefGetChrElemPos(c, 41, v, g_orb_start_pos);
     fs = 0.03f;
     if (g_orb_charge_frame == 0) {
-        rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 2);
+        rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     }
     n = ++g_orb_charge_frame;
     if (n < 50) {
@@ -300,7 +299,7 @@ void megiddo_flame_impact_hit_seq(W3Task *t)
     rcefObjSetMode(o, 0x40);
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.075f;
-    rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefSetDamage(tgt, 0);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -393,7 +392,7 @@ void megiddo_flame_charge_aura_seq(W3Task *t)
     o->scale[3] = 0;
     o->pos[1] = o->pos[0] = 2.5f;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.04f;
-    rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 3);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
