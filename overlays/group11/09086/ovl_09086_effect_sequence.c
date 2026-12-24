@@ -383,12 +383,14 @@ again:
             g_prop_parent_mat = D_01B00DE0;
             call_EgoChr_play_motion_thunk(&g_ego_chrs[1], (void *)0x300F1003);
             Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
-            for (i = 0; i < 4; i++) {
-                /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
-                __asm__("" : : "r"(i));
+            i = 0;
+            do {
                 m32[0] = &w->a990[i];
                 EgoOmd_detach_thunk(m32);
-            }
+                if (++i >= 4) {
+                    break;
+                }
+            } while (1);
             for (i = 0; i < 2; i++) {
                 /* DEBT(FAKE): Extra uses of i keep the loop counting up and let the g_prop_trails base hoist out of it. */
                 __asm__("");
