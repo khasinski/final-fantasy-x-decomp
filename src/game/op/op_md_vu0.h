@@ -269,7 +269,8 @@ typedef char OmdDrawRecordCheck[
 
 /* INLINE_ASM: Transform the model vertices through the VU0 matrix into the scratchpad buffer. Evidence: vnop padding
  * for VU0 pipeline hazards; COP2 macro-mode instructions, which ee-gcc never emits; .set noreorder with hand-filled
- * delay slots; trapping add/addi arithmetic. */
+ * delay slots; trapping add/addi arithmetic.
+ * DEBT(REG): clobbers beyond the text: $3-$6 (op_md_chara_path3) */
 #define OP_MD_TRANSFORM_VERTS(omd, req, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -332,7 +333,7 @@ typedef char OmdDrawRecordCheck[
             "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
-        : "$2", "$4", "$7", "$8", "$9", "$10", "$11", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "memory")
 
 /* INLINE_ASM: Load the clip bounds into VU0 registers. Evidence: COP2 macro-mode instructions, which ee-gcc never
  * emits. */
@@ -1635,7 +1636,8 @@ typedef char OmdDrawRecordCheck[
 /* INLINE_ASM: Clip, project and emit environment-mapped flat triangles. Evidence: vnop padding for VU0 pipeline
  * hazards; COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with
  * hand-filled delay slots; trapping add/addi arithmetic; explicit nop padding. Borrows callee-saved $16-$18 as extra
- * scratch: saved to the scratchpad on entry and restored on exit. */
+ * scratch: saved to the scratchpad on entry and restored on exit. The block does not read the
+ * normals (norm_buf): norm_buf only keeps the parameters like those of the other blocks. */
 #define OP_MD_DRAW_ENV_TRI_FLAT(prim, count, spr, vtx_buf, norm_buf) \
     { \
         __asm__ volatile(OP_MD_SAVE_S012_ASM(%0, %1) : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "memory"); \
@@ -1748,7 +1750,7 @@ typedef char OmdDrawRecordCheck[
         "vitof0.xyzw $vf1, $vf1\n\t" \
         "vitof0.xyzw $vf2, $vf2\n\t" \
         "vitof0.xyzw $vf3, $vf3\n\t" \
-        OP_MD_LOAD_SHADING_ASM(%6) \
+        OP_MD_LOAD_SHADING_ASM(%5) \
         "vmul.xyzw $vf1, $vf1, $vf10\n\t" \
         "vmul.xyzw $vf2, $vf2, $vf10\n\t" \
         "vmul.xyzw $vf3, $vf3, $vf10\n\t" \
@@ -1767,7 +1769,7 @@ typedef char OmdDrawRecordCheck[
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, %6+16(%2)\n\t" \
+        "lq $6, %5+16(%2)\n\t" \
         "lq $5, 0x400(%2)\n\t" \
         OP_MD_LOAD_TRI_NORMALS \
         "dsll $2, $2, 4\n\t" \
@@ -1869,9 +1871,9 @@ typedef char OmdDrawRecordCheck[
         "b 1b\n\t" \
         "nop\n\t" \
         "8:\n\t" \
-        OP_MD_LOAD_S012_ASM(%2, %5) \
+        OP_MD_LOAD_S012_ASM(%2, %4) \
         ".set reorder\n\t" \
-        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
+        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), OP_MD_DRAW_OFFSETS \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
@@ -5688,7 +5690,8 @@ typedef char OmdDrawRecordCheck[
  * instructions (lqc2, qmtc2.ni), which ee-gcc never emits.
  * No "memory" clobber: the block only reads memory, and in op_md_path3_clip gcc has replaced a load behind it by a
  * copy of the value stored in front of it. There op_mul_m writes clip_mtx, so the call keeps the order; a caller that
- * stores a matrix itself right in front of this block has to check that the store stays there. */
+ * stores a matrix itself right in front of this block has to check that the store stays there.
+ * DEBT(REG): clobbers beyond the text: $2, $4, $5 (op_md_path3_clip; its row pointers live across this block, its counters do not) */
 #define OP_MD_LOAD_CLIP_MTX(mvp, clip_mtx, z_bias) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -5702,7 +5705,8 @@ typedef char OmdDrawRecordCheck[
         "lqc2 $vf23, 0x30(%1)\n\t" \
         "qmtc2.ni %2, $vf19\n\t" \
         ".set reorder\n\t" \
-        : : "r"(mvp), "r"(clip_mtx), "r"(z_bias))
+        : : "r"(mvp), "r"(clip_mtx), "r"(z_bias) \
+        : "$2", "$4", "$5")
 
 /* INLINE_ASM: Transform f32 model vertices into screen, raw and clip-space scratchpad buffers. Evidence: vnop padding
  * for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; COP2 macro-mode instructions.
