@@ -1,4 +1,3 @@
-#include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09534
  * Load base: 0x01B00000, .text: 0x01B00598..0x01B00E4C
  *
@@ -11,6 +10,7 @@
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
+#include "looping_particle.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -19,7 +19,6 @@ extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_splash_part;
 extern void *g_wakka_chr;
 extern char g_msg_splash_hd[];
@@ -61,36 +60,30 @@ int ss_liki_splash_part0_start(void)
 
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = 76.98818969726562f;
-    p->pose.position.y = 1.8793909549713135f;
-    p->pose.position.z = 289.6595764160156f;
+    p->pose.position.x = 76.98819f;
+    p->pose.position.y = 1.879391f;
+    p->pose.position.z = 289.65958f;
     p->pose.position.w = 1.0f;
     p->pose.angles[0] = 0;
     p->pose.angles[1] = -0x4E00;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.12100200355052948f;
-    p->pose.scale[1] = 0.12100200355052948f;
-    p->pose.scale[2] = 0.12100200355052948f;
+    p->pose.scale[0] = 0.121002f;
+    p->pose.scale[1] = 0.121002f;
+    p->pose.scale[2] = 0.121002f;
     p->pose.scale[3] = 1.0f;
     return 1;
 }
 
 int ss_liki_splash_part0_update(void)
 {
-    pppSetMatrix(&g_splash_part);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(&g_splash_part, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(&g_splash_part);
 }
 
 int ss_liki_splash_part0_end(void)
 {
     effect_debug_log(g_msg_splash_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(&g_splash_part);
-    return 1;
+    return FreePart(&g_splash_part);
 }
 
 int ss_liki_splash_init(int a)

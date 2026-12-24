@@ -2,12 +2,8 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-void jecht_bomber_hit_task(EgoTaskCall *call)
+static inline void jecht_bomber_hit_step(EgoTaskCall *call, HitEffect *w)
 {
-    HitEffect *w = call->context;
-    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-
-again:
     switch (w->state) {
     case 0:
         w->state++;
@@ -26,7 +22,8 @@ again:
             break;
         }
         w->state = 20;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        jecht_bomber_hit_step(call, w);
+        return;
 
     case 20:
         w->timer = 25;
@@ -37,7 +34,8 @@ again:
         w->speed -= 0.02f;
         if (w->speed <= 0.0f) {
             w->state = 10;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            jecht_bomber_hit_step(call, w);
+            return;
         }
         w->squash -= w->speed;
         break;
@@ -57,7 +55,8 @@ again:
             break;
         }
         w->state = 30;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        jecht_bomber_hit_step(call, w);
+        return;
 
     case 30:
         w->reaction = 10;
@@ -68,7 +67,8 @@ again:
         if (w->squash >= 1.0f) {
             w->squash = 1.0f;
             w->state = 10000;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            jecht_bomber_hit_step(call, w);
+            return;
         }
         break;
 
@@ -97,4 +97,11 @@ again:
 
     w->timer--;
     w->origin.v.y = w->groundY - w->height * (1.0f - w->squash);
+}
+
+void jecht_bomber_hit_task(EgoTaskCall *call)
+{
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+
+    jecht_bomber_hit_step(call, call->context);
 }

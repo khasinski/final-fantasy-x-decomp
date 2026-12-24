@@ -53,7 +53,7 @@ int blades_scene_init(void)
     g_particle_heap_buf = buf;
     g_ppp_packet_buf = buf + 0x40000;
     mgr = &g_particle_mgr;
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     ctx = g_hit_particles;

@@ -1,11 +1,7 @@
 #include "scene.h"
 
-void passado_needle_hit_task(EgoTaskCall *call)
+static inline void passado_needle_hit_step(EgoTaskCall *call, SecondaryEffect *s)
 {
-    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-    SecondaryEffect *s = call->context;
-
-top:
     switch (s->state) {
     case 0:
         s->timer = 2;
@@ -16,7 +12,8 @@ top:
             break;
         }
         s->state = 10000;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        passado_needle_hit_step(call, s);
+        return;
     case 10000:
         if ((s->part.flags & 4) != 0) {
             ego_std_mat_detach(&s->transform);
@@ -31,4 +28,11 @@ top:
         break;
     }
     s->timer--;
+}
+
+void passado_needle_hit_task(EgoTaskCall *call)
+{
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+
+    passado_needle_hit_step(call, call->context);
 }

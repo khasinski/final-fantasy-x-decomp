@@ -9,12 +9,12 @@ extern u8 g_hit_sound_cmds[];
 extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_apply_damage(s32, s32);
+extern s32 effect_apply_damage(s32, s32);
 
 /* out.xyz = a.xyz + b.xyz */
 static __inline__ void vec_add(float *out, float *a, float *b)
 {
-    OVL_ADD_XYZ_DST_SECOND(out, a, b);
+    VU0_ADD_XYZ_SRC_FIRST(out, a, b);
 }
 
 /* out.xyz = v.xyz / divisor, given as the bits of a float */
@@ -63,12 +63,8 @@ void kozuka_impact_start(void) {
     }
 
     effect_apply_damage(-5, 0);
-    {
-        /* DEBT(REG): Use v1 for the hold duration while v0 holds the fade duration. */
-        register s32 hold __asm__("$3") = TRIANGLE_HOLD_FRAMES;
-        scene->holdFrames = hold;
-        scene->fadeFrames = TRIANGLE_FADE_FRAMES;
-    }
+    scene->holdFrames = TRIANGLE_HOLD_FRAMES;
+    scene->fadeFrames = TRIANGLE_FADE_FRAMES;
     task = effect_task_alloc(kozuka_embedded_knives_task);
     scene->triangleTask = task;
     effect_task_enqueue(task);

@@ -17,7 +17,7 @@ static __inline__ void vec_add(float *out, float *a, float *b)
 /* v.xyz /= divisor, given as the bits of a float */
 static __inline__ void vec_div(float *v, int divisor)
 {
-    OVL_DIV_XYZ_INPLACE(v, divisor);
+    OVL_DIV_XYZ(v, v, divisor);
 }
 
 /* v.xyz *= scale, given as the bits of a float */

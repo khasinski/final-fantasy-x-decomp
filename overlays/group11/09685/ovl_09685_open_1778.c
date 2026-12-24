@@ -30,7 +30,8 @@ extern char g_msg_s1_window_close[];
 
 extern void mtx_make_scale_uniform(float *, float);
 extern int effect_debug_log(const char *, ...);
-extern void func_01B04080(void *, float);
+/* Empty in the retail game; it stands behind effect_debug_draw_axis_cross and takes a matrix and a length. */
+extern void effect_debug_draw_matrix_axes(void *, float);
 
 static inline float clamp_val(float v, float lo, float hi)
 {
@@ -112,7 +113,7 @@ void jecht_shot_winclose_part_draw(int index, Slot80 *slot)
     mtx_make_scale_uniform(scaling, g_winclose_scale);
     sceVu0MulMatrix(world, world, scaling);
     sceVu0CopyMatrix(g_pppWorldMatrix, world);
-    func_01B04080(g_pppWorldMatrix, 50.0f);
+    effect_debug_draw_matrix_axes(g_pppWorldMatrix, 50.0f);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
@@ -184,7 +185,7 @@ void jecht_shot_window_part_draw(int index, Slot80 *slot, float alpha)
     scaling[0] = g_window_scale_x[index];
     sceVu0MulMatrix(world, world, scaling);
     sceVu0CopyMatrix(g_pppWorldMatrix, world);
-    func_01B04080(g_pppWorldMatrix, 50.0f);
+    effect_debug_draw_matrix_axes(g_pppWorldMatrix, 50.0f);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     slot->scale[3] = (s16)(alpha * 4096.0f);

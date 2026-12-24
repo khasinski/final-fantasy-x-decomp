@@ -15,7 +15,7 @@ int opus_ovl_part_find_cfg(void *sub)
 
     if (env != 0) {
         for (i = 0; i < env->cnt[8]; i++) {
-            if (op_oef2_a_get(env, 8, i) == sub) {
+            if (op_oef2_a_get(env, OEF2_TABLE_PARTICLES, i) == sub) {
                 return i;
             }
         }

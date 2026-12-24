@@ -230,7 +230,8 @@ extern SceneCurve *scene_curve_pool_alloc(void);
 /* Each batch connects all three actor pairs in both directions. Selected emissions use a three-point sprite
  * path. */
 
-
+/* SCENE_SHORT_OPENING is 0 or 1. The original tested a constant as well: both forms are compiled in every build, and the
+ * dead one moves the numbers of gcc's registers. */
 int UPDATE_FORMATION_SCENE(void)
 {
     int i;
@@ -263,13 +264,7 @@ int UPDATE_FORMATION_SCENE(void)
     switch (g_scene_state) {
     /* Start the full or abbreviated opening. */
     case 0:
-#ifdef SCENE_SHORT_OPENING
-    /* DEBT(FAKE): the abbreviated builds still compile the full opening behind a constant-false test. It
-     * emits nothing, but its pseudos shift the numbering of the later PRE registers so the burst sprite
-     * loop's spill slots come out in retail's order. */
-    if (0)
-#endif
-    {
+    if (!SCENE_SHORT_OPENING) {
         float scale;
         int i;
         float *layer;
@@ -326,10 +321,7 @@ int UPDATE_FORMATION_SCENE(void)
             }
         }
         break;
-    }
-#ifdef SCENE_SHORT_OPENING
-    else
-    {
+    } else {
         int i;
         if (!g_opening_started) {
             g_opening_started = 1;
@@ -360,7 +352,6 @@ int UPDATE_FORMATION_SCENE(void)
         }
         break;
     }
-#endif
     case 1:
         if (!g_pppUpdatePaused)
             g_opening_wait_frame++;
@@ -998,11 +989,7 @@ int UPDATE_FORMATION_SCENE(void)
     case 21: {
         int i, burstFrame, frame;
         float scale;
-#ifdef SCENE_SHORT_OPENING
-        const int delay = 30;
-#else
-        const int delay = 0;
-#endif
+        const int delay = SCENE_SHORT_OPENING ? 30 : 0;
         if (!g_burst_started) {
             g_burst_started = 1;
             op_oef2_tex_clut_cue_multi(g_stage_texture_oef2, 30, 32, 256);
@@ -1010,8 +997,7 @@ int UPDATE_FORMATION_SCENE(void)
             formationCenter[1] = formationCenter[0] = formationCenter[2] = 0;
             formationCenter[3] = 1;
             scene_camera_set_yaw_pos(formationCenter, 0);
-#ifdef SCENE_SHORT_OPENING
-            {
+            if (SCENE_SHORT_OPENING) {
                 SceneActor *a = g_target_actors;
 #ifdef SCENE_MODEL_PARTS
                 float k = 0.5f;
@@ -1020,17 +1006,15 @@ int UPDATE_FORMATION_SCENE(void)
 #endif
                 for (i = 0; i < g_target_count; i++, a++)
                     a->scale = a->baseScale * k;
+                scene_actors_apply_org_matrices(g_caster_actors, 3);
+                scene_actors_apply_org_matrices(g_target_actors, g_target_count);
+                scene_ppp_start_part(&g_map_hidden_part, 0, formationCenter[0], -410, formationCenter[2], 0, 5461, 0,
+                                   0.051f, 0.051f, 0.051f);
+            } else {
+                resetParticle(&g_impact_part);
+                resetParticle(&g_scene_center_part);
+                resetParticle(&g_projectile_target_part);
             }
-            scene_actors_apply_org_matrices(g_caster_actors, 3);
-            scene_actors_apply_org_matrices(g_target_actors, g_target_count);
-            scene_ppp_start_part(&g_map_hidden_part, 0, formationCenter[0], -410, formationCenter[2], 0, 5461, 0,
-                               0.051f, 0.051f, 0.051f);
-#else
-            do {} while (0); /* DEBT(FAKE): another empty debug-macro loop; keeps the particle-env high part after the centre call */
-            resetParticle(&g_impact_part);
-            resetParticle(&g_scene_center_part);
-            resetParticle(&g_projectile_target_part);
-#endif
             scene_camera_start_script(g_burst_camera_script);
             centerEffect(&g_world_origin_part, 21, 0.5f);
             scene_targets_set_visible(1);
@@ -1038,15 +1022,12 @@ int UPDATE_FORMATION_SCENE(void)
         }
         if (!g_pppUpdatePaused) {
             if (!g_burst_frame) {
-    #ifndef SCENE_SHORT_OPENING
-                op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
-    #endif
+                if (!SCENE_SHORT_OPENING)
+                    op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
                 TkSetVibrateStream(7, 2, g_vibrate_bank);
             }
-    #ifdef SCENE_SHORT_OPENING
-            if (g_burst_frame == 5)
+            if (SCENE_SHORT_OPENING && g_burst_frame == 5)
                 op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
-    #endif
             burstFrame = g_burst_frame;
             if (burstFrame == delay) {
                 sceVu0CopyVector(g_burst_path[0], formationCenter);
@@ -1059,8 +1040,8 @@ int UPDATE_FORMATION_SCENE(void)
             if (frame >= delay + 15 && frame < delay + 30) {
                 float *layer;
                 {
-                    /* DEBT(FAKE): hand-expanded u32->float; the asm stops gas from moving cvt.s.w into the
-                     * b delay slot, which retail leaves as a nop */
+                    /* DEBT(FAKE): written out by hand, it is 1.0f - (u32)(frame - delay - 15) / 15.0f. Retail's
+                     * assembler leaves the slot of the b empty, ee-as-delay-r5900 moves cvt.s.w into it. */
                     u32 d = frame - delay - 15;
                     float f;
                     if ((s32)d >= 0) {

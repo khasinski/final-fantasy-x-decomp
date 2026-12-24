@@ -1,7 +1,6 @@
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 #include "transform_node_init.h"
-#include "particle_scene_410.h"
 
 #include "ovl_resident.h"
 typedef struct {
@@ -14,6 +13,7 @@ typedef struct {
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
+extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
 extern u8 g_target_ids;
 extern u8 g_root_mat[];
@@ -38,7 +38,7 @@ extern u8 g_packet_buf[];
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void seed_cannon_init_stub_1(void);
 extern void seed_cannon_init_stub_2(void);
 extern void ego_effect_start_task_clear_frame(void);
@@ -53,10 +53,8 @@ extern void EgoStdMat_init(void *);
 extern void EgoTaskTag_init(void *);
 extern float ego_vec_angle_xz(float *);
 
-int seed_cannon_init(void)
+int seed_cannon_init(int id)
 {
-    /* DEBT(REG): keep the overlay base in s7 across resource lookups. */
-    register ParticleScene410 *scene __asm__("$23") = (ParticleScene410 *)0x01B00000;
     union {
         void *p[6];
         Msg3FE8 m3fe8;
@@ -79,7 +77,7 @@ int seed_cannon_init(void)
     } u;
     u8 *ca0;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
 
     g_packet_buf_start = g_packet_buf;
 
@@ -187,13 +185,13 @@ int seed_cannon_init(void)
         c70->vector[3] = 0.8f;
     }
 
-    op_oef2_set2(scene->resource);
-    g_particle_cfg = P8ParticleConfig(scene->resource, 0);
+    op_oef2_set2(g_effect_oef2);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(g_particle_cfg, &g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x100000);
-    op_oef2_tex_clut_cue_multi(scene->resource, 0, 1000, 2);
-    op_oef2_sound_cue_multi(scene->resource, 0, 1000, 2);
-    op_oef2_stream_cue(op_oef2_a_get(scene->resource, 6, 2), 0, 2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 2), 0, 2);
     seed_cannon_init_stub_1();
     seed_cannon_init_stub_2();
     ego_effect_start_task_clear_frame();

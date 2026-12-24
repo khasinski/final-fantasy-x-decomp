@@ -1,9 +1,7 @@
-#include "ffx/particle_step.h"
 /* Overlay 09660: a dome and a column of light, one particle part that the list of timed effects starts, runs and closes. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_slot_pose.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
@@ -15,8 +13,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_trans_init[];
 extern void *g_lulu_chr;
 extern char g_msg_pc_lulu[];
@@ -54,19 +50,13 @@ int dome_column_trans_init(Slot80 *slot)
 
 int dome_column_trans_update(Slot80 *slot)
 {
-    pppSetMatrix(slot);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(slot, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(slot);
 }
 
 int dome_column_trans_close(Slot80 *slot)
 {
     effect_debug_log(g_msg_s1_trans_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(slot);
-    return 1;
+    return FreePart(slot);
 }
 
 int dome_column_effect_init(int id)

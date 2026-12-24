@@ -15,10 +15,6 @@ extern char g_TOBtlLimitBreakSeqBlimitlay[];
 extern char g_TOBtlLimitBreakSeqBtwo[];
 extern char g_TOBtlLimitBreakSeqBtwolay[];
 
-/* same prototypes as in t4.h (not included by these chunks) */
-int MsCheckLeftWindow(int id);
-int TOOpenBtlWinMain(BattleMenuWindow *window);
-
 extern s8 g_TOBtlInfoWinMesOpen;
 /* popup window rectangle (follows the four BattleMessagePopup records at g_TOBtlInfoWinMesPopups) */
 extern s16 g_TOBtlInfoWinMesScissorX1;

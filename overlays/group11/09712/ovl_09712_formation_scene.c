@@ -1,5 +1,5 @@
 #define UPDATE_FORMATION_SCENE delta_attack_formation_scene_update
-#define SCENE_SHORT_OPENING
+#define SCENE_SHORT_OPENING 1
 #define SCENE_FINALE_SOUND g_short_finale_sound
 #define SCENE_TARGET_CIRCLE scene_formation_place_circle
 #define SCENE_BURST_SOUND g_short_burst_sound

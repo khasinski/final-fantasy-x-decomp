@@ -83,33 +83,21 @@ int orb_death_scene_init(void)
     w->rot[2] = 0.0f;
     w->rot[3] = 0.0f;
     effect_target_get_pos(-1, w->pos, 0);
-    {
-        float f64 = 1.0f;
-        int w6c = 0x70;
-        int c80;
-        int c48;
-        /* DEBT(REG): Keep cf0 in $7 to avoid an extra move. */
-        register int cf0 __asm__("$7");
-
-        w->scale = f64;
-        w->delay = w6c;
-        w->scaleStep = -1.0f / 90.0f;
-        g_screen_flash.start[2] = 0xFF;
-        g_screen_flash.start[1] = 0xFF;
-        g_screen_flash.start[0] = 0xFF;
-        c80 = 0x80;
-        g_screen_flash.start[3] = c80;
-        g_screen_flash.end[3] = 0;
-        g_screen_flash.end[2] = 0;
-        g_screen_flash.end[1] = 0;
-        g_screen_flash.end[0] = 0;
-        c48 = 0x48;
-        g_screen_flash.blend = c48;
-        w->spinStep = 0.0f;
-        cf0 = 0xF0;
-        g_screen_flash.delay = cf0;
-        g_screen_flash.fix = 0;
-    }
+    w->scale = 1.0f;
+    w->delay = 0x70;
+    w->scaleStep = -1.0f / 90.0f;
+    g_screen_flash.start[2] = 0xFF;
+    g_screen_flash.start[1] = 0xFF;
+    g_screen_flash.start[0] = 0xFF;
+    g_screen_flash.start[3] = 0x80;
+    g_screen_flash.end[3] = 0;
+    g_screen_flash.end[2] = 0;
+    g_screen_flash.end[1] = 0;
+    g_screen_flash.end[0] = 0;
+    g_screen_flash.delay = 0xF0;
+    g_screen_flash.blend = 0x48;
+    w->spinStep = 0.0f;
+    g_screen_flash.fix = 0;
     effect_color_flash_start(&g_screen_flash, 0x40);
 
     g_orb_scale = 0.085f;

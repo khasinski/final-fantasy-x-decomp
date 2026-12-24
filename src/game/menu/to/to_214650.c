@@ -11,6 +11,7 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_tables.h"
 #include "ffx/op_pad.h"
+#include "ffx/btl_menu_window.h"
 
 extern char g_TOBtlWindowSeqDumm79[];
 
@@ -220,7 +221,7 @@ void TOSetBtlActiveChr(int chr)
         TOBtlInitLimitTimer();
         g_TOBtlActiveChrMask |= 1 << chr;
         g_TOBtlActiveChrIdx = chr;
-        TOBtlSetNextAction(chr, 0xFE);
+        TOBtlSetNextAction(chr, BTL_OPEN_MAIN_WINDOW);
     }
 }
 
@@ -253,10 +254,10 @@ int TOBtlSetNextAction(int chr, int commandId)
     {
         int next;
         switch (commandId) {
-        case 0xFFFE:
+        case BTL_OPEN_RIGHT_WINDOW:
             next = 0xD;
             break;
-        case 0xFFFF:
+        case BTL_OPEN_LEFT_WINDOW:
             next = 0xC;
             break;
         default:
@@ -383,10 +384,10 @@ void TOControlMsSetMenuCommand(void)
     commandCount = 0;
     for (i = 0; i <= g_BtlActionDepth; i++) {
         int item = g_TOBtlMenuWindowStack[i].selectedItems[0];
-        if ((u16)item == 0xFFFF) {
+        if ((u16)item == BTL_OPEN_LEFT_WINDOW) {
             continue;
         }
-        if ((u16)item == 0xFFFE) {
+        if ((u16)item == BTL_OPEN_RIGHT_WINDOW) {
             continue;
         }
         if (g_TOBtlMenuWindowStack[i].isTarget == 0) {
@@ -528,13 +529,13 @@ u16 *TOGetSaveWindow(int chr, int kind, s32 *out)
     u16 *items = MsGetSaveWindow(chr, kind, &count);
 
     switch (kind) {
-    case 6:
-    case 17:
-    case 20:
+    case BTL_WINDOW_ITEM:
+    case BTL_WINDOW_ITEM_2:
+    case BTL_WINDOW_PREPARE:
         *out = count;
         break;
-    case 7:
-    case 15:
+    case BTL_WINDOW_EQUIPMENT:
+    case BTL_WINDOW_EQUIPMENT_2:
         for (; count > 0 && items[count - 1] == 0xFF; count--) {
         }
         *out = count;
@@ -557,18 +558,18 @@ void TOBtlSetCommand(int depth, int unusedChr, int commandId)
 
     window->isTarget = 0;
     switch (commandId) {
-    case 0xFE:
+    case BTL_OPEN_MAIN_WINDOW:
         window->selectionIndex = 0;
-        window->kind = 0;
+        window->kind = BTL_WINDOW_MAIN;
         window->selectionCount = 1;
         break;
-    case 0xFFFE:
-        window->kind = 0xD;
+    case BTL_OPEN_RIGHT_WINDOW:
+        window->kind = BTL_WINDOW_RIGHT;
         window->selectionCount = 1;
         window->selectionIndex = 0;
         break;
-    case 0xFFFF:
-        window->kind = 0xC;
+    case BTL_OPEN_LEFT_WINDOW:
+        window->kind = BTL_WINDOW_LEFT;
         window->selectionCount = 1;
         window->selectionIndex = 0;
         break;
@@ -657,16 +658,16 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
         case 3:
             width += 12;
             break;
-        case 2:
-        case 4:
+        case BTL_FIELD_ITEM_COUNT:
+        case BTL_FIELD_MP_COST:
             width += param * 12;
             width += 5;
             break;
-        case 1:
-        case 7:
+        case BTL_FIELD_ICON:
+        case BTL_FIELD_EQUIPMENT_ICON:
             width += 20;
             break;
-        case 17: {
+        case BTL_FIELD_LABEL: {
             u16 labelW;
             u16 oldWidth;
 
@@ -684,11 +685,11 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
             width = oldWidth + labelW;
             break;
         }
-        case 5:
-        case 6:
+        case BTL_FIELD_HP:
+        case BTL_FIELD_MP:
             width += param * 12;
             break;
-        case 18:
+        case BTL_FIELD_NUMBER:
             width += param * 12;
             break;
         }
@@ -701,6 +702,52 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
 
 void TOBtlPadScrollDown(BattleMenuWindow *window);
 void TOBtlPadScrollUp(BattleMenuWindow *window);
+
+/* All four directions, but nothing while two are held. Left and right stop at the ends of the list. */
+static inline void btlMoveCursor(BattleMenuWindow *window)
+{
+    if ((toPad.hold & (OP_PAD_UP | OP_PAD_LEFT)) != (OP_PAD_UP | OP_PAD_LEFT)
+        && (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT)) != (OP_PAD_UP | OP_PAD_RIGHT)
+        && (toPad.hold & (OP_PAD_DOWN | OP_PAD_LEFT)) != (OP_PAD_DOWN | OP_PAD_LEFT)
+        && (toPad.hold & (OP_PAD_RIGHT | OP_PAD_DOWN)) != (OP_PAD_RIGHT | OP_PAD_DOWN)) {
+        if (toPad.repeat == OP_PAD_UP) {
+            window->cursor -= window->cols;
+        }
+        if (toPad.repeat == OP_PAD_DOWN) {
+            window->cursor += window->cols;
+        }
+        if (toPad.repeat == OP_PAD_LEFT) {
+            window->cursor--;
+        }
+        if (toPad.repeat == OP_PAD_RIGHT) {
+            window->cursor++;
+        }
+        if (toPad.repeat == OP_PAD_UP || toPad.repeat == OP_PAD_DOWN) {
+            btlWrapCursorRows(window);
+        }
+        if (toPad.repeat == OP_PAD_LEFT || toPad.repeat == OP_PAD_RIGHT) {
+            if (window->cursor < 0) {
+                window->cursor = 0;
+            }
+            if (window->cursor >= window->itemCount) {
+                window->cursor = window->itemCount - 1;
+            }
+        }
+    }
+}
+
+/* The page follows the cursor by one row; draw then moves it over in the next frame. */
+static inline void btlScrollToCursor(BattleMenuWindow *window)
+{
+    if (window->cursor < window->top) {
+        window->top -= window->cols;
+        window->draw = TOBtlPadScrollDown;
+    }
+    if (window->cursor >= window->top + window->rows * window->cols) {
+        window->top += window->cols;
+        window->draw = TOBtlPadScrollUp;
+    }
+}
 
 void _TOBtlGetMainPad(BattleMenuWindow *window)
 {
@@ -717,17 +764,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
     if (toPad.trigger & OP_PAD_TRIANGLE) {
         int command = MsMenuGetChrSkipCommand(window->owner);
         if (command != 0) {
-            g_TOBtlPendingCommand.id = window->owner;
-            g_TOBtlPendingCommand.actionCount = 1;
-            g_TOBtlPendingCommand.actions[0].commandIds[0] = command;
-            g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
-            toTarget.selectedMask = 1 << window->owner;
-            g_TOBtlPendingCommand.actions[0].targets = 1 << window->owner;
-            MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
-            TOBtlCloseHelpWin();
-            TOSeqInitAllScene(2);
-            g_TOBtlActiveChrIdx = 0xFF;
+            btlSendSkipCommand(window, command);
             SndPlayClick(1);
             return;
         }
@@ -749,19 +786,19 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
 
     if (toPad.trigger & OP_PAD_LEFT) {
         if (MsCheckLeftWindow(window->owner) > 0) {
-            TOBtlSetNextAction(window->owner, 0xFFFF);
+            TOBtlSetNextAction(window->owner, BTL_OPEN_LEFT_WINDOW);
             SndPlayClick(1);
             return;
         }
     }
 
     if (toPad.trigger & OP_PAD_RIGHT) {
-        TOGetSaveWindow(window->owner, 0xD, &count);
+        TOGetSaveWindow(window->owner, BTL_WINDOW_RIGHT, &count);
         if (count == 0) {
             SndPlayClick(3);
             return;
         }
-        TOBtlSetNextAction(window->owner, 0xFFFE);
+        TOBtlSetNextAction(window->owner, BTL_OPEN_RIGHT_WINDOW);
         SndPlayClick(1);
         return;
     }
@@ -773,27 +810,13 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
     if (toPad.repeat & OP_PAD_DOWN) {
         window->cursor += window->cols;
     }
-    if (window->cursor < 0) {
-        window->cursor += window->cols;
-    }
-    if (window->cursor >= window->itemCount) {
-        if (window->cursor / window->cols > (window->itemCount - 1) / window->cols) {
-            window->cursor -= window->cols;
-        } else {
-            window->cursor = window->itemCount - 1;
-        }
-    }
+    btlWrapCursorRows(window);
 
-    window->selectedItems[window->selectionIndex] = window->items[window->cursor];
-    window->selectedRows[window->selectionIndex] = window->cursor;
+    btlStoreSelection(window);
 
     if (toPad.trigger & OP_PAD_CROSS) {
         if (window->selectionIndex > 0) {
-            window->selectedItems[window->selectionIndex] = 0xFF;
-            window->selectedRows[window->selectionIndex] = 0xFF;
-            window->selectionIndex--;
-            window->cursor = window->selectedRows[window->selectionIndex];
-            window->selectedItem = window->selectedItems[window->selectionIndex];
+            btlStepBackSelection(window);
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
@@ -812,8 +835,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
             SndPlayClick(3);
             return;
         }
-        window->selectedItems[window->selectionIndex] = window->items[window->cursor];
-        window->selectedRows[window->selectionIndex] = window->cursor;
+        btlStoreSelection(window);
         window->selectionIndex++;
         if (window->selectionIndex < window->selectionCount) {
             MsSetUseItem(window->selectedItems[0]);
@@ -828,14 +850,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
         return;
     }
 
-    if (window->cursor < window->top) {
-        window->top -= window->cols;
-        window->draw = TOBtlPadScrollDown;
-    }
-    if (window->cursor >= window->top + window->rows * window->cols) {
-        window->top += window->cols;
-        window->draw = TOBtlPadScrollUp;
-    }
+    btlScrollToCursor(window);
     if (window->rows * window->cols < window->itemCount) {
         /* count: the last possible top */
         count = ((window->itemCount + window->cols - 1) / window->cols - window->rows) * window->cols;
@@ -868,17 +883,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
         int command = MsMenuGetChrSkipCommand(window->owner);
         if (command != 0) {
             SndPlayClick(1);
-            g_TOBtlPendingCommand.id = window->owner;
-            g_TOBtlPendingCommand.actionCount = 1;
-            g_TOBtlPendingCommand.actions[0].commandIds[0] = command;
-            g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
-            toTarget.selectedMask = 1 << window->owner;
-            g_TOBtlPendingCommand.actions[0].targets = 1 << window->owner;
-            MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
-            TOBtlCloseHelpWin();
-            TOSeqInitAllScene(2);
-            g_TOBtlActiveChrIdx = 0xFF;
+            btlSendSkipCommand(window, command);
             return;
         }
         SndPlayClick(3);
@@ -904,72 +909,31 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
     if (g_BtlActionDepth == 0) {
         if (toPad.trigger & OP_PAD_LEFT) {
             if (MsCheckLeftWindow(window->owner) > 0) {
-                TOBtlSetNextAction(window->owner, 0xFFFF);
+                TOBtlSetNextAction(window->owner, BTL_OPEN_LEFT_WINDOW);
                 SndPlayClick(1);
                 return;
             }
         }
         if (toPad.trigger & OP_PAD_RIGHT) {
-            TOGetSaveWindow(window->owner, 0xD, &count);
+            TOGetSaveWindow(window->owner, BTL_WINDOW_RIGHT, &count);
             if (count == 0) {
                 SndPlayClick(3);
                 return;
             }
-            TOBtlSetNextAction(window->owner, 0xFFFE);
+            TOBtlSetNextAction(window->owner, BTL_OPEN_RIGHT_WINDOW);
             SndPlayClick(1);
             return;
         }
     }
 
     previousCursor = window->cursor;
-    if ((toPad.hold & (OP_PAD_UP | OP_PAD_LEFT)) != (OP_PAD_UP | OP_PAD_LEFT)
-        && (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT)) != (OP_PAD_UP | OP_PAD_RIGHT)
-        && (toPad.hold & (OP_PAD_DOWN | OP_PAD_LEFT)) != (OP_PAD_DOWN | OP_PAD_LEFT)
-        && (toPad.hold & (OP_PAD_RIGHT | OP_PAD_DOWN)) != (OP_PAD_RIGHT | OP_PAD_DOWN)) {
-        if (toPad.repeat == OP_PAD_UP) {
-            window->cursor -= window->cols;
-        }
-        if (toPad.repeat == OP_PAD_DOWN) {
-            window->cursor += window->cols;
-        }
-        if (toPad.repeat == OP_PAD_LEFT) {
-            window->cursor--;
-        }
-        if (toPad.repeat == OP_PAD_RIGHT) {
-            window->cursor++;
-        }
-        if (toPad.repeat == OP_PAD_UP || toPad.repeat == OP_PAD_DOWN) {
-            if (window->cursor < 0) {
-                window->cursor += window->cols;
-            }
-            if (window->cursor >= window->itemCount) {
-                if (window->cursor / window->cols > (window->itemCount - 1) / window->cols) {
-                    window->cursor -= window->cols;
-                } else {
-                    window->cursor = window->itemCount - 1;
-                }
-            }
-        }
-        if (toPad.repeat == OP_PAD_LEFT || toPad.repeat == OP_PAD_RIGHT) {
-            if (window->cursor < 0) {
-                window->cursor = 0;
-            }
-            if (window->cursor >= window->itemCount) {
-                window->cursor = window->itemCount - 1;
-            }
-        }
-    }
+    btlMoveCursor(window);
 
-    window->selectedItems[window->selectionIndex] = window->items[window->cursor];
-    window->selectedRows[window->selectionIndex] = window->cursor;
+    btlStoreSelection(window);
 
     if (toPad.trigger & OP_PAD_CROSS) {
         if (window->selectionIndex > 0) {
-            window->selectedItems[window->selectionIndex] = 0xFF;
-            window->selectedRows[window->selectionIndex] = 0xFF;
-            window->selectionIndex--;
-            window->cursor = window->selectedRows[window->selectionIndex];
-            window->selectedItem = window->selectedItems[window->selectionIndex];
+            btlStepBackSelection(window);
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
@@ -988,8 +952,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
             SndPlayClick(3);
             return;
         }
-        window->selectedItems[window->selectionIndex] = window->items[window->cursor];
-        window->selectedRows[window->selectionIndex] = window->cursor;
+        btlStoreSelection(window);
         window->selectionIndex++;
         if (window->selectionIndex < window->selectionCount) {
             MsSetUseItem(window->selectedItems[0]);
@@ -1004,14 +967,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
         return;
     }
 
-    if (window->cursor < window->top) {
-        window->top -= window->cols;
-        window->draw = TOBtlPadScrollDown;
-    }
-    if (window->cursor >= window->top + window->rows * window->cols) {
-        window->top += window->cols;
-        window->draw = TOBtlPadScrollUp;
-    }
+    btlScrollToCursor(window);
     if (window->rows * window->cols < window->itemCount) {
         /* count: the last possible top */
         count = ((window->itemCount + window->cols - 1) / window->cols - window->rows) * window->cols;
@@ -1041,11 +997,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
 
     if (toPad.trigger & OP_PAD_CROSS) {
         if (window->selectionIndex > 0) {
-            window->selectedItems[window->selectionIndex] = 0xFF;
-            window->selectedRows[window->selectionIndex] = 0xFF;
-            window->selectionIndex--;
-            window->cursor = window->selectedRows[window->selectionIndex];
-            window->selectedItem = window->selectedItems[window->selectionIndex];
+            btlStepBackSelection(window);
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
@@ -1064,8 +1016,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
             SndPlayClick(3);
             return;
         }
-        window->selectedItems[window->selectionIndex] = window->items[window->cursor];
-        window->selectedRows[window->selectionIndex] = window->cursor;
+        btlStoreSelection(window);
         window->selectionIndex++;
         if (window->selectionIndex < window->selectionCount) {
             MsSetUseItem(window->selectedItems[0]);
@@ -1086,61 +1037,12 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
     }
 
     previousCursor = window->cursor;
-    if ((toPad.hold & (OP_PAD_UP | OP_PAD_LEFT)) != (OP_PAD_UP | OP_PAD_LEFT)
-        && (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT)) != (OP_PAD_UP | OP_PAD_RIGHT)
-        && (toPad.hold & (OP_PAD_DOWN | OP_PAD_LEFT)) != (OP_PAD_DOWN | OP_PAD_LEFT)
-        && (toPad.hold & (OP_PAD_RIGHT | OP_PAD_DOWN)) != (OP_PAD_RIGHT | OP_PAD_DOWN)) {
-        if (toPad.repeat == OP_PAD_UP) {
-            window->cursor -= window->cols;
-        }
-        if (toPad.repeat == OP_PAD_DOWN) {
-            window->cursor += window->cols;
-        }
-        if (toPad.repeat == OP_PAD_LEFT) {
-            window->cursor--;
-        }
-        if (toPad.repeat == OP_PAD_RIGHT) {
-            window->cursor++;
-        }
-        if (toPad.repeat == OP_PAD_UP || toPad.repeat == OP_PAD_DOWN) {
-            if (window->cursor < 0) {
-                window->cursor += window->cols;
-            }
-            if (window->cursor >= window->itemCount) {
-                if (window->cursor / window->cols > (window->itemCount - 1) / window->cols) {
-                    window->cursor -= window->cols;
-                } else {
-                    window->cursor = window->itemCount - 1;
-                }
-            }
-        }
-        if (toPad.repeat == OP_PAD_LEFT || toPad.repeat == OP_PAD_RIGHT) {
-            if (window->cursor < 0) {
-                window->cursor = 0;
-            }
-            if (window->cursor >= window->itemCount) {
-                window->cursor = window->itemCount - 1;
-            }
-        }
-    }
+    btlMoveCursor(window);
 
-    window->selectedItems[window->selectionIndex] = window->items[window->cursor];
-    window->selectedRows[window->selectionIndex] = window->cursor;
+    btlStoreSelection(window);
 
-    if (window->cursor < window->top) {
-        window->top -= window->cols;
-        window->draw = TOBtlPadScrollDown;
-    }
-    if (window->cursor >= window->top + window->rows * window->cols) {
-        window->top += window->cols;
-        window->draw = TOBtlPadScrollUp;
-    }
-    if (window->rows * window->cols < window->itemCount) {
-        int maxTop = ((window->itemCount + window->cols - 1) / window->cols - window->rows) * window->cols;
-        window->top = (window->top > maxTop) ? maxTop : (window->top < 0 ? 0 : window->top);
-    } else {
-        window->top = 0;
-    }
+    btlScrollToCursor(window);
+    btlClampTop(window);
 
     if (window->cursor != previousCursor) {
         window->selectedItem = window->items[window->cursor];

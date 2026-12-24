@@ -11,17 +11,14 @@ void camisade_cindy_anim_start(CasterMotion *motion, EgoChr *caster, EgoVec *pos
     motion->state = 0;
 }
 
-void camisade_leap_burst_task(EgoTaskCall *call)
+static inline void camisade_leap_burst_step(EgoTaskCall *call, Burst *burst)
 {
-    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-    Burst *burst = call->context;
-
-retry:
     switch (burst->state) {
     case 0:
         if (burst->part.flags & 4) {
             burst->state = 10000;
-            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            camisade_leap_burst_step(call, burst);
+            return;
         }
         break;
     case 10000:
@@ -30,4 +27,11 @@ retry:
         break;
     }
     burst->timer--;
+}
+
+void camisade_leap_burst_task(EgoTaskCall *call)
+{
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+
+    camisade_leap_burst_step(call, call->context);
 }

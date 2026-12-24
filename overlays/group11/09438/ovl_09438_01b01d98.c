@@ -39,7 +39,7 @@ void shooting_star_eject_flight_task(P8Task *task)
     {
         float *acc = work->acc;
         vel = work->vel;
-        OVL_ADD_XYZ_SPLIT(vel, vel, acc);
+        VU0_ADD_XYZ_SRC_FIRST(vel, vel, acc);
     }
 
     pos = work->pos;
