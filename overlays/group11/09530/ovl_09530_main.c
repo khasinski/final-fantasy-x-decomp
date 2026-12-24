@@ -257,7 +257,7 @@ void oasis_splash_busy_wait(void)
 
 int oasis_splash_update(void)
 {
-    int pad[4]; /* DEBT(PADDING): match 0x20 stack frame */
+    int pad[4]; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them; the same in 09581 */
     if (Sg_GetCurExecFrames() == 0 || g_motion_ready == 0) {
         return 0;
     }
