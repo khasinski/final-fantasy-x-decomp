@@ -351,13 +351,14 @@ CASES.update({
 })
 # op_md_vu0.h, unlit faces straight to the GIF: a1 = records, a2 = their number, a3 = ModelRenderScratch in the EE layout with the
 # packet buffers behind it, a4 = projected vertices, a5 = clip bounds. a0 = first word behind the last record.
-MD_MEMBERS = {"triangles": 0x1E0, "quads": 0x1E4, "packetBytes": 0x2C0, "state.request.packet": 0x334}  # that are "m" operands
+MD_MEMBERS = {"triangles": 0x1E0, "quads": 0x1E4, "packetBytes": 0x2C0, "state.request.packet": 0x334,
+              "s2": 0x3D0, "s1": 0x3E0, "s0": 0x3F0}  # the last three of P1MdSavedRegs; members that are "m" operands
 MD_DIRECT = "T_LOAD(27, a5); T_LOAD(28, a5 + 16); T_LOAD(29, a5 + 32); T_MD_BEGIN(a3); %s; T_MD_END(a3); T_GET(a0, a1, 0);"
 CASES.update({n: ("Xtctpp", MD_DIRECT % (n + "(a1, a2, a3, a4)")) for n in (
     "OP_MD_DRAW_DIRECT_TRI_UNTEX", "OP_MD_DRAW_DIRECT_TRI_TEX", "OP_MD_DRAW_DIRECT_QUAD_UNTEX", "OP_MD_DRAW_DIRECT_QUAD_TEX",
     "OP_MD_DRAW_DIRECT_TRI_UNTEX_20")})
 CASES["OP_MD_DRAW_DIRECT_TRI_TEX_22"] = (
-    "Xtctppp", MD_DIRECT % "OP_MD_DRAW_DIRECT_TRI_TEX_22(a1, a2, a3, a4, a5, *(u8 **)a6)")
+    "Xtctpp", MD_DIRECT % "OP_MD_DRAW_DIRECT_TRI_TEX_22(a1, a2, a3, a4, a5)")
 # name: size of a record, offset of its vertex indices, corners, registers in the GIF tag
 MD_RECORDS = {"TRI_UNTEX": (0x14, 0xC, 3, 6), "TRI_TEX": (0x20, 0xC, 3, 9), "QUAD_UNTEX": (0x18, 0x10, 4, 8), "QUAD_TEX": (0x28, 0x10, 4, 12),
               "TRI_UNTEX_20": (0x20, 0xC, 3, 9), "TRI_TEX_22": (0x20, 0xC, 3, 9)}
@@ -1325,7 +1326,13 @@ def bare(e):
         e = new
 
 
+def jumps_out(text):
+    """Whether a statement jumps forward to a label that it does not define: the block goes on in the next statement"""
+    return any(not re.search(r"(?m)^\s*%s:" % m[1], text[m.end():]) for m in re.finditer(r"\b(\d+)f\b", text))
+
+
 class Program:
+    first = None        # template and operands of a statement that jumps into the next one
     """Runs the asm statements of a preprocessed function on a Machine. Only knows the C the helpers use."""
     def __init__(self, text):
         self.text = text
@@ -1457,7 +1464,7 @@ class Program:
                     template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (4 * int(cell[3] or 0), len(ops)), template)
                     ops.append(list(self.value(cell[1] or cell[2], env)))
                     continue
-                member = re.search(r"\(ModelRenderScratch \*\)\s*\((\w+)\)\s*\)\s*->\s*([\w.]+)$", e)
+                member = re.search(r"\((?:ModelRenderScratch|P1MdSavedRegs) \*\)\s*\((\w+)\)\s*\)\s*->\s*([\w.]+)$", e)
                 if "m" in m[1] and member:  # a member of the scratchpad block: the block with its offset
                     template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (MD_MEMBERS[member[2]], len(ops)), template)
                     ops.append(list(self.value(member[1], env)))
@@ -1479,6 +1486,13 @@ class Program:
                 assert v is not None or "m" in m[1], "operand " + o
                 # a pointer that the block advances although it is only listed as an input is shared, others are copies
                 ops.append(v if v is None or m[1].isdigit() or re.search(r"addi %%%d, %%%d," % (len(ops), len(ops)), template) else list(v))
+        if self.first:                  # the second half of a block: one text with the first, its operands behind those of the first
+            text, before = self.first
+            template = text + "\n" + re.sub(r"%(\d+)", lambda m: "%%%d" % (int(m[1]) + len(before)), template)
+            ops, self.first = before + ops, None
+        if jumps_out(template):
+            self.first = template, ops
+            return
         machine.run(template, ops)
 
 

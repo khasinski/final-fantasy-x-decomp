@@ -35,8 +35,6 @@ FOUR = {"TRI_UNLIT", "DIRECT_TRI_UNTEX", "DIRECT_TRI_TEX", "DIRECT_QUAD_UNTEX", 
 CASES = {}
 for name in MACROS:
     args = "prim, count, spr, vtx" + ("" if name in FOUR else ", rows")
-    if name == "DIRECT_TRI_TEX_22":     # the loop loads the row pointer again from the caller's copy
-        args += ", *(u_long128 *)savedRows"
     body = "OP_MD_LOAD_CLIP_BOUNDS(bounds); "
     if name.startswith("ONE8"):
         body += "OP_MD_INIT_ONE8_OT(spr); "
@@ -480,7 +478,13 @@ class DrawMachine(Machine):
         return None
 
 
+def jumps_out(text):
+    """Whether a statement jumps forward to a label that it does not define: the block goes on in the next statement"""
+    return any(not re.search(r"(?m)^\s*%s:" % m[1], text[m.end():]) for m in re.finditer(r"\b(\d+)f\b", text))
+
+
 class DrawProgram(Program):
+    first = None        # template and operands of a statement that jumps into the next one
     def operand(self, e, env):
         m = re.search(r"([\w.\[\]]+)\s*\)\s*\)?\s*$", e) if "offsetof" in e or "*)0)" in e else None
         if m:
@@ -531,7 +535,15 @@ class DrawProgram(Program):
                         ops.append(list(env[re.search(r"(\w+)\s*\)*\s*$", o)[1]]))
                     elif m:
                         ops.append(self.operand(o[m.end():].rstrip()[:-1], env))
+            if self.first:                  # the second half of a block: one text with the first, its operands behind those of the first
+                text, before = self.first
+                template = text + "\n" + re.sub(r"%(\d+)", lambda m: "%%%d" % (int(m[1]) + len(before)), template)
+                ops, self.first = before + ops, None
+            if jumps_out(template):
+                self.first = template, ops
+                continue
             machine.run(template, ops)
+        assert self.first is None, "a block without its second half"
 
 
 def vec(rng, *ranges):
