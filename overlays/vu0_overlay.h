@@ -1496,10 +1496,8 @@ static inline void ovl_put_xyzf(int corner, void *p) { vu0m_store(p, vu0m_ftoiv(
  *   OVL_PROJECT_CORNER(vf, v, st, p)         corner = M * v, divided by its w (w kept); p[0] = st.xyz / w, p[2] = corner with fog in w, 4
  *                                            fraction bits
  *   OVL_PROJECT_CORNER_S16(vf, dst, v)       dst = corner = M * v for three s16, (xyz / w, 1 / w)
- *   OVL_LOAD_S16_VF31(v)                     $vf31 = (v.x, v.y, v.z, 1), three s16
- *   OVL_LOAD_UV_VF31(uv)                     $vf31 = (u, v, 1, 0), two s16 with 12 fraction bits
- *   OVL_PROJECT_VF31(vf)                     corner = ($vf10-$vf13) * ($vf31.xyz - $vf19.xyz, $vf31.w), divided by its w
- *   OVL_STQ_VF31(vf)  OVL_XYZF_VF31(vf)      $vf31.xyz *= corner.w; $vf31 = corner with 4 fraction bits
+ *   OVL_PROJECT_S16_VF31(vf, v)              corner = ($vf10-$vf13) * (s16_to_f(v).xyz - $vf19.xyz, 1), divided by its w
+ *   OVL_XYZF_VF31(vf)                        $vf31 = corner with 4 fraction bits
  *   OVL_LOAD_STQ_VF31(vf, st)                $vf31 = st.xyz * corner.w
  *   OVL_PUT_STQ_SCROLL(vf, p, normal)        as OVL_PUT_STQ_NORMAL with the scale in $vf19, plus $vf17.xy
  *   OVL_PUT_STQ_SCROLL_POSITION(vf, p, normal, v)
@@ -1568,25 +1566,17 @@ static inline void ovl_put_xyzf(int corner, void *p) { vu0m_store(p, vu0m_ftoiv(
         OVL_ASM_LOAD_S16(31, "1", "%1") "\n\tvitof0.xyzw $vf31, $vf31\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) \
         "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\tvmulq.xyz $vf" #vf ", $vf30, Q\n\tvmulq.w $vf" #vf ", $vf0, Q\n\tsqc2 $vf" #vf ", 0(%0)" \
         : : "r"(dst), "r"(v) : "$7", "$8", "$9", "$10", "memory")
-#define OVL_LOAD_S16_VF31(v) \
-    __asm__ volatile(OVL_ASM_LOAD_S16(31, "1", "%0") : : "r"(v) : "$7", "$8", "$9", "$10"); \
-    __asm__ volatile("vitof0.xyzw $vf31, $vf31")
-/* DEBT(FAKE): the $3 clobber makes the PS2 compiler forget the flags of OVL_OFF_SCREEN_SPLIT that it holds there */
-#define OVL_LOAD_UV_VF31(uv) \
-    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\tpextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t" \
-                     "qmtc2 $7, $vf31" : : "r"(uv) : "$3", "$7", "$8", "$9"); \
-    __asm__ volatile("vitof12.xyzw $vf31, $vf31")
-#define OVL_PROJECT_VF31(vf) \
-    __asm__ volatile("vsub.xyz $vf31, $vf31, $vf19"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf10, $vf31x"); \
-    __asm__ volatile("vmadday.xyzw ACC, $vf11, $vf31y"); \
-    __asm__ volatile("vmaddaz.xyzw ACC, $vf12, $vf31z"); \
-    __asm__ volatile("vmaddw.xyzw $vf" #vf ", $vf13, $vf31w"); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf" #vf "w"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyz $vf" #vf ", $vf" #vf ", Q"); \
-    __asm__ volatile("vmulq.w $vf" #vf ", $vf" #vf ", Q")
-#define OVL_STQ_VF31(vf) __asm__ volatile("vmulw.xyz $vf31, $vf31, $vf" #vf "w")
+#define OVL_PROJECT_S16_VF31(vf, v) \
+    __asm__ volatile( \
+        OVL_ASM_LOAD_S16(31, "1", "%0") "\n\tvitof0.xyzw $vf31, $vf31\n\t" \
+        "vsub.xyz $vf31, $vf31, $vf19\n\t" \
+        "vmulax.xyzw ACC, $vf10, $vf31x\n\t" \
+        "vmadday.xyzw ACC, $vf11, $vf31y\n\t" \
+        "vmaddaz.xyzw ACC, $vf12, $vf31z\n\t" \
+        "vmaddw.xyzw $vf" #vf ", $vf13, $vf31w\n\t" \
+        "vdiv Q, $vf0w, $vf" #vf "w\n\tvwaitq\n\t" \
+        "vmulq.xyz $vf" #vf ", $vf" #vf ", Q\n\tvmulq.w $vf" #vf ", $vf" #vf ", Q" \
+        : : "r"(v) : "$7", "$8", "$9", "$10")
 #define OVL_XYZF_VF31(vf) __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf)
 #define OVL_LOAD_STQ_VF31(vf, st) \
     __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w" : : "r"(st) : "memory")
@@ -1777,10 +1767,7 @@ static inline void ovl_put_env_corner(int corner, void *p, const void *dir)
 #define OVL_PROJECT_CORNER(corner, v, st, p) ovl_project_corner(corner, v, st, p)
 #define OVL_PROJECT_CORNER_S16(corner, dst, v) \
     (vu0_regs.vf[corner] = ovl_perspective(ovl_xform(1, ovl_load_s16(v, 1, 0))), VU0_SQC2(corner, 0, dst))
-#define OVL_LOAD_S16_VF31(v) ((void)(vu0_regs.vf[31] = ovl_load_s16(v, 1, 0)))
-#define OVL_LOAD_UV_VF31(uv) ((void)(vu0_regs.vf[31] = ovl_load_uv(uv)))
-#define OVL_PROJECT_VF31(corner) ovl_project_vf31(corner)
-#define OVL_STQ_VF31(corner) ((void)(vu0_regs.vf[31] = ovl_stq(corner, vu0_regs.vf[31])))
+#define OVL_PROJECT_S16_VF31(corner, v) ((void)(vu0_regs.vf[31] = ovl_load_s16((v), 1, 0)), ovl_project_vf31(corner))
 #define OVL_XYZF_VF31(corner) ((void)(vu0_regs.vf[31] = vu0m_ftoiv(vu0_regs.vf[corner], 4, 4)))
 #define OVL_LOAD_STQ_VF31(corner, st) ((void)(vu0_regs.vf[31] = ovl_stq(corner, vu0m_load(st))))
 #define OVL_PUT_STQ_SCROLL(corner, p, normal) (VU0_LQC2(18, 0, normal), ovl_put_stq_scroll(corner, p))
