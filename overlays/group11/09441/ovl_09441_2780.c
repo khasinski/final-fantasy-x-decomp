@@ -3,15 +3,15 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0.h"
-extern u8 D_01B00598[];
-extern s32 D_01B093BC;
+extern u8 g_target_impact_sound_cmds[];
+extern s32 g_limit_mode;
 
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_screen_shake_start(TargetTrack *, s32);
 
 void tornado_targets_drop_start(void) {
     float v[4];
-    SceneWork_09441 *base = D_01B093A8;
+    SceneWork_09441 *base = g_scene;
     TargetTrack *track = base->tracks;
     TargetMotion_09441 *motion = base->motion;
     s32 count;
@@ -19,7 +19,7 @@ void tornado_targets_drop_start(void) {
     P8Task *t;
 
     effect_task_free(base->motionTask);
-    count = D_01B007C4;
+    count = g_target_count;
 
     for (i = 0; i < count; i++, motion++) {
         s32 rnd;
@@ -59,7 +59,7 @@ void tornado_targets_drop_start(void) {
             s32 flag;
             object = &base->impacts[i];
 
-            particle_mgr_start(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, tornado_target_hit_cb);
+            particle_mgr_start(&g_particle_mgr, object, 0.3f, 2, rnd + 48, 0, tornado_target_hit_cb);
             {
                 float *d = object->trans.f;
                 MMI_COPY_VEC_A3(d, v);
@@ -69,14 +69,14 @@ void tornado_targets_drop_start(void) {
             object->param.chr = effect_target_get_chr_id(i);
 
             attachment = base->attachments[i];
-            effect_sound_seq_init(attachment, D_01B10250, D_01B00598);
-            flag = D_01B093BC;
+            effect_sound_seq_init(attachment, g_effect_oef2_data, g_target_impact_sound_cmds);
+            flag = g_limit_mode;
             object->attachment = attachment;
 
             if (flag != 0) {
                 float yaw;
                 object = &base->followers[i];
-                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
+                particle_mgr_start(&g_particle_mgr, object, 0.3f, 4, 20, 0, 0);
                 yaw = base->targetYaw;
                 object->param.chr = i;
                 object->on_tick = tornado_target_track_pos;
@@ -96,10 +96,10 @@ void tornado_targets_drop_start(void) {
             effect_target_set_shadow(i, -1);
         } else {
             object = &base->followers[i];
-            if (D_01B093BC != 0) {
-                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 0, 20, tornado_target_hit_cb);
+            if (g_limit_mode != 0) {
+                particle_mgr_start(&g_particle_mgr, object, 0.3f, 4, 0, 20, tornado_target_hit_cb);
             } else {
-                particle_mgr_start(&D_01B092E0, object, 0.0f, 4, 0, 20, tornado_target_hit_cb);
+                particle_mgr_start(&g_particle_mgr, object, 0.0f, 4, 0, 20, tornado_target_hit_cb);
             }
             effect_target_get_pos(i, object->trans.f, 4);
             object->rot.v.y = base->targetYaw;

@@ -983,7 +983,7 @@ typedef struct EvGameState {
     s32 w214;
     AtelActorMotion motion;
 } EvGameState;
-extern EvGameState *D_0058E3D8;
+extern EvGameState *g_AtelCurCtrlWork;
 
 /* Each queue reserves its last slot for a null callback. */
 enum {

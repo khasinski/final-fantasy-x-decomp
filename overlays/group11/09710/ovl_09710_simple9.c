@@ -2,25 +2,25 @@
 #include "particle_runtime.h"
 #include "ovl_globals.h"
 
-extern HeapMgr D_01B00808;
-extern int D_01B012C0;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
 void sceVu0MulMatrix(void *a, void *b, void *c);
-int func_01B03970(char *fmt, ...);
-extern char D_01B04D48[];
+int effect_debug_log(char *fmt, ...);
+extern char g_msg_s2_yuna_hand_close[];
 
 int macalania_spring3_yuna_hand_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00808;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int macalania_spring3_yuna_hand_close(Slot80 *p)
 {
-    func_01B03970(D_01B04D48, D_01B012C0);
-    g_PppCurrentHeapMgr = &D_01B00808;
+    effect_debug_log(g_msg_s2_yuna_hand_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

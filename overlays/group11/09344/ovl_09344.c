@@ -9,9 +9,9 @@ extern void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
 
 
 extern void rcefGetChrPosOpt(int chr, int a1, float out[4]);
-extern u8 D_01B00608[8];
-extern u8 D_01B00610[8];
-extern u8 D_01B00F50[8];
+extern u8 g_particle_prop_ops_tbl[8];
+extern u8 g_particle_heap_mgr[8];
+extern u8 g_effect_oef2_packet[8];
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void single_shot_caster_motion_104_wait(W3Task *t);
@@ -53,7 +53,7 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 void single_shot_caster_motion_104_wait(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefSetMotion(caster, 104);
     rcefTaskSetSeq(t, single_shot_caster_motion_105);
@@ -64,7 +64,7 @@ void single_shot_caster_motion_104_wait(W3Task *t)
 /* caster motion 105 */
 void single_shot_caster_motion_105(W3Task *t)
 {
-    rcefSetMotion(D_00313CB0.caster, 105);
+    rcefSetMotion(g_RcefMainCtx.caster, 105);
     rcefTaskSetSeq(t, single_shot_seq_fire_start);
 }
 
@@ -73,7 +73,7 @@ void single_shot_seq_charge_delay20(W3Task *t)
 {
     W3Task *task = t;
 
-    rcefMainCreateTask(&D_00313CB0, single_shot_bone37_charge_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, single_shot_bone37_charge_par_task);
     rcefTaskSetSeq(task, single_shot_seq_fire_start);
     rcefTaskWait(task, 20);
 }
@@ -85,8 +85,8 @@ void single_shot_seq_fire_start(W3Task *t)
 
     rcefPlaySe(0);
     rcefPlaySeIfCueIdle(2);
-    rcefMainCreateTask(&D_00313CB0, single_shot_caster_motion_106_wait);
-    rcefMainCreateTask(&D_00313CB0, single_shot_bone37_muzzle_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, single_shot_caster_motion_106_wait);
+    rcefMainCreateTask(&g_RcefMainCtx, single_shot_bone37_muzzle_par_task);
     rcefTaskSetSeq(task, single_shot_seq_launch_ascent);
     rcefTaskWait(task, 8);
 }
@@ -96,7 +96,7 @@ void single_shot_seq_launch_ascent(W3Task *t)
 {
     W3Task *task = t;
 
-    rcefMainCreateTask(&D_00313CB0, single_shot_ascent_missile_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, single_shot_ascent_missile_par_task);
     rcefTaskSetSeq(task, single_shot_seq_launch_descent);
     rcefTaskWait(task, 20);
 }
@@ -106,8 +106,8 @@ void single_shot_seq_launch_descent(W3Task *t)
 {
     W3Task *task = t;
 
-    rcefMainCreateTask(&D_00313CB0, single_shot_descent_missile_par_task);
-    rcefMainCreateTask(&D_00313CB0, single_shot_target_impact_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, single_shot_descent_missile_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, single_shot_target_impact_par_task);
     rcefTaskSetSeq(task, single_shot_seq_impact_damage_wait);
     rcefTaskWait(task, 8);
 }
@@ -116,7 +116,7 @@ void single_shot_seq_launch_descent(W3Task *t)
 void single_shot_seq_impact_damage_wait(W3Task *t)
 {
     W3Task *task = t;
-    int tgt = D_00313CB0.targets[0];
+    int tgt = g_RcefMainCtx.targets[0];
 
     rcefPlaySe(1);
     rcefSetDamage(tgt, 0);
@@ -141,7 +141,7 @@ void rcef_seq_task_finish(W3Task *t)
 void single_shot_caster_motion_106_wait(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefSetMotion(caster, 106);
     rcefTaskSetSeq(t, rcef_seq_reset_caster_and_finish);
@@ -162,7 +162,7 @@ void single_shot_bone37_charge_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 37);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 37);
     o->pos[0] = 0;
     o->pos[1] = -23.0f;
     o->pos[2] = 0;
@@ -171,7 +171,7 @@ void single_shot_bone37_charge_par_task(W3Task *t)
     o->scale[1] = 0.075f;
     o->scale[2] = 0.075f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 3);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -181,7 +181,7 @@ void single_shot_bone37_muzzle_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 37);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 37);
     o->pos[0] = 0;
     o->pos[1] = -23.0f;
     o->pos[2] = 0;
@@ -190,7 +190,7 @@ void single_shot_bone37_muzzle_par_task(W3Task *t)
     o->scale[1] = 0.05f;
     o->scale[2] = 0.05f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 4);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 4);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -202,7 +202,7 @@ void single_shot_ascent_missile_par_task(W3Task *t)
     float v1[4];
     union { int i[4]; float f[4]; } v3;
     float v2[4];
-    RcefMainCtx *ctx = &D_00313CB0;
+    RcefMainCtx *ctx = &g_RcefMainCtx;
 
     v2[0] = 0;
     v2[1] = -23.0f;
@@ -236,7 +236,7 @@ void single_shot_descent_missile_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
     float v[4];
     union { int i[4]; float f[4]; } w;
-    RcefMainCtx *ctx = &D_00313CB0;
+    RcefMainCtx *ctx = &g_RcefMainCtx;
 
     rcefGetChrPosOpt(ctx->targets[0], 6, v);
     v[1] = v[1] - 150.0f;
@@ -266,7 +266,7 @@ void single_shot_target_impact_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 0);
     rcefObjSetMode(o, 16);
     o->pos[0] = 0;
     o->pos[1] = -0.1f;
@@ -276,58 +276,58 @@ void single_shot_target_impact_par_task(W3Task *t)
     o->scale[1] = 0.06f;
     o->scale[2] = 0.06f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00F50, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)D_01B00608, (struct HeapMgr *)D_01B00610);
-    rcefMainCreateTask(&D_00313CB0, rcef_seq_stream2_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_seq_stream2_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini(&D_00313CB0);
+    rcefMainFini(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
-int func_01B00F28(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B00F30(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B00F38(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B00F40(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

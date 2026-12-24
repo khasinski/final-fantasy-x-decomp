@@ -7,7 +7,7 @@ extern void blitz_weapon_draw_mdc(float *, float *, s32);
 void reels_status_ball_flight_task_with_se(P8Task *task) {
     float pos[4];
     TrailFlight *item = task->arg.work;
-    TrailVolley *blk = &D_01B0DF78->volley;
+    TrailVolley *blk = &g_scene->volley;
     float *p280;
     float t;
     float u;
@@ -27,7 +27,7 @@ void reels_status_ball_flight_task_with_se(P8Task *task) {
     MMI_COPY_VEC_A3(item->moving.trans.f, pos);
     if (item->remaining <= 0) {
         reels_status_hit_start_with_se(item, p280, blk->mode);
-        particle_mgr_free(&D_01B0DEB0, &item->moving);
+        particle_mgr_free(&g_particle_mgr, &item->moving);
         blk->completed++;
         effect_task_free(task);
     }

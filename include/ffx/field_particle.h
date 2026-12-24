@@ -86,7 +86,7 @@ extern void MsBtlReadCueManage(void);typedef struct S2RecTail { u8 pad0[0x5B0]; 
 extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char g_RcbgLoadSrcFileName[], g_RcbgPreSrcFileName[];
 extern float eff_sin_t[];
 extern void rcbgSceneInit(RcbgScene *p);
-extern float D_00313910[16];
+extern float g_RcbgClipMatrix[16];
 
 extern void rcefObjCalcLocalMatrix(RcefObj *o);
 extern void rcefObjCalcWorldMatrix(RcefObj *o);
@@ -201,7 +201,7 @@ extern void MsMulVector(float *v, float f);
 extern char g_MsBtlItemGetMemLabel[], g_MsBtlPlyWinMemLabel[];
 extern char g_RcPacketSrcFileName[];
 extern s8 g_BtlDebugPcFileTblSelect;
-extern char D_00319438[], g_MsCdromCdFndPathFmt[], g_MsCdromLcFndPathFmt[];
+extern char g_MsCountryName[], g_MsCdromCdFndPathFmt[], g_MsCdromLcFndPathFmt[];
 #define S2_PcFileTblSet(s, n) (EE_PROTO(void (*)(char *, int), PcFileTblSet)((s) EE_ONLY(, (n)))) /* the callee reads only the string */
 extern void rcfxParticleFiniForces(void *o);
 extern char g_RcbgTrxTexSrcFileName[], g_RcfxSpringSrcName[], g_RcfxNailSrcName[];

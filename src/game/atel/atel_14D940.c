@@ -48,7 +48,7 @@ int AtelGetEventMode(void)
     return g_AtelEventMode;
 }
 
-void func_0014D9E8(void) {
+void AtelEventSetUpHookStub(void) {
 }
 
 void yiReset_thunk(void)
@@ -702,7 +702,7 @@ void AtelEventSetUp(int id)
 
     AtelPs2DebugString(g_AtelSetupMsgInitWork);
     AtelResetMsgWindowBanks();
-    func_0014D9E8();
+    AtelEventSetUpHookStub();
     AtelSetOverlayStatus(0);
     AtelClearPauseFlag();
     MsBattleExeClear();
@@ -931,17 +931,17 @@ void AtelInitActorBuffer(void)
 
 void AtelClearMenuOtakaraFlag(void)
 {
-    D_0058F933 = 0;
+    g_AtelMenuOtakaraFlag = 0;
 }
 
 void AtelSetMenuOtakaraFlag(void)
 {
-    D_0058F933 = 1;
+    g_AtelMenuOtakaraFlag = 1;
 }
 
 s8 AtelCheckMenuOtakaraFlag(void)
 {
-    return D_0058F933;
+    return g_AtelMenuOtakaraFlag;
 }
 
 int TkCdSizeKBCached(void)

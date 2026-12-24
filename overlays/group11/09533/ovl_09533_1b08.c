@@ -2,11 +2,11 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern int D_01B006B8;
-extern void *D_01B00CB4;
+extern int g_anim_particle_packet_ptr;
+extern void *g_smoke_shape_anim;
 struct Chr;
-extern struct Chr *D_01B00DA4;
-extern float D_01B00DC0[2][4];
+extern struct Chr *g_monster4_chr;
+extern float g_monster4_pos_history[2][4];
 
 extern void ss_liki_spawn_smoke_particle(void *, void *, float *, float *);
 struct Chr;
@@ -18,10 +18,10 @@ int ss_liki_smoke_update(void *pool)
     float pos[4];
     float dir[4];
 
-    Ch_ElemGetPos(D_01B00DA4, 0, 0, (struct Vec4 *)pos);
-    dir[0] = D_01B00DC0[0][0] - D_01B00DC0[1][0];
-    dir[1] = D_01B00DC0[0][1] - D_01B00DC0[1][1];
-    dir[2] = D_01B00DC0[0][2] - D_01B00DC0[1][2];
+    Ch_ElemGetPos(g_monster4_chr, 0, 0, (struct Vec4 *)pos);
+    dir[0] = g_monster4_pos_history[0][0] - g_monster4_pos_history[1][0];
+    dir[1] = g_monster4_pos_history[0][1] - g_monster4_pos_history[1][1];
+    dir[2] = g_monster4_pos_history[0][2] - g_monster4_pos_history[1][2];
     vec3_normalize_len(dir);
     if (AtelGetEffectFlag(2) == 0) {
         pos[0] += dir[0] * 18.0f;
@@ -30,14 +30,14 @@ int ss_liki_smoke_update(void *pool)
     }
     sceVu0ScaleVectorXYZ(dir, dir, -1.0f);
     if (AtelGetEffectFlag(2) != 0) {
-        ss_liki_spawn_smoke_particle(pool, D_01B00CB4, pos, dir);
-        ss_liki_spawn_smoke_particle(pool, D_01B00CB4, pos, dir);
+        ss_liki_spawn_smoke_particle(pool, g_smoke_shape_anim, pos, dir);
+        ss_liki_spawn_smoke_particle(pool, g_smoke_shape_anim, pos, dir);
     }
-    ss_liki_spawn_smoke_particle(pool, D_01B00CB4, pos, dir);
+    ss_liki_spawn_smoke_particle(pool, g_smoke_shape_anim, pos, dir);
     anim_particle_pool_update(pool);
     {
-        int prev = D_01B006B8;
-        D_01B006B8 = anim_particle_pool_draw(pool, &D_01B00C80, prev, 0.0f);
+        int prev = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_shape_draw_work, prev, 0.0f);
     }
     return 1;
 }

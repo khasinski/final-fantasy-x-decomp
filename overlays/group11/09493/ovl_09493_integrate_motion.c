@@ -15,8 +15,8 @@ typedef struct {
     s32 count;
 } Cnt2258;
 
-extern u8 *D_01B08E28;
-extern Cnt2258 D_01B00880;
+extern u8 *g_scene_work;
+extern Cnt2258 g_targets;
 
 extern void effect_target_set_org_mtx(s32, s32);
 extern s32 effect_target_get_chr_id(s32);
@@ -48,12 +48,12 @@ static inline float lerp_ang(float a, float b, float t) {
 
 void energy_rain_targets_knockback_task(void) {
     float mat[16];
-    u8 *data = D_01B08E28;
+    u8 *data = g_scene_work;
     Item2258 *it;
     int i;
     it = (Item2258 *)(data + 0x4F50);
 
-    for (i = 0; i < D_01B00880.count; i++, it++) {
+    for (i = 0; i < g_targets.count; i++, it++) {
         State_09493_integrate_motion *m = &it->motion;
         float *velocity = it->motion.velocity;
         if (m->remaining > 0) {

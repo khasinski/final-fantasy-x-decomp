@@ -4,10 +4,10 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-extern int D_01B00540[];
-extern u8 D_01B00548[0x38];
-extern int D_01B00DE0;
-extern u8 D_01B00DF0[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern int g_target_index;
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 void rcefSetChrDirTarget2(int a0, int a1, int a2, int a3);
@@ -31,7 +31,7 @@ void slime_splash_hit_and_damage(W3Task *t);
 
 void slime_seq_wait_cue_idle(W3Task *t)
 {
-    D_01B00DE0 = 0;
+    g_target_index = 0;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -45,9 +45,9 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 
 void slime_seq_aim_first_target(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
-    rcefSetChrDirTarget2(caster, D_00313CB0.targets[0], 2, 4);
+    rcefSetChrDirTarget2(caster, g_RcefMainCtx.targets[0], 2, 4);
     rcefSetMotion(caster, 186);
     rcefTaskSetSeq(t, slime_seq_spit_muzzle_first);
     rcefTaskWait(t, 35);
@@ -55,17 +55,17 @@ void slime_seq_aim_first_target(W3Task *t)
 
 void slime_seq_spit_muzzle_first(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, slime_spit_muzzle_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, slime_spit_muzzle_par_task);
     rcefTaskSetSeqCont(t, slime_seq_launch_first_and_branch);
 }
 
 void slime_seq_launch_first_and_branch(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
-    rcefMainCreateTask(&D_00313CB0, slime_projectile_par_task);
-    D_01B00DE0++;
-    if (D_00313CB0.target_count >= 2) {
+    rcefMainCreateTask(&g_RcefMainCtx, slime_projectile_par_task);
+    g_target_index++;
+    if (g_RcefMainCtx.target_count >= 2) {
         rcefTaskSetSeq(t, slime_seq_aim_next_target);
         rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
         t->frame[t->sp].count = caster;
@@ -78,9 +78,9 @@ void slime_seq_launch_first_and_branch(W3Task *t)
 
 void slime_seq_aim_next_target(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
-    rcefSetChrDirTarget2(caster, D_00313CB0.targets[D_01B00DE0], 4, 8);
+    rcefSetChrDirTarget2(caster, g_RcefMainCtx.targets[g_target_index], 4, 8);
     rcefSetMotion(caster, 187);
     rcefTaskSetSeq(t, slime_seq_spit_muzzle_next);
     rcefTaskWait(t, 30);
@@ -88,19 +88,19 @@ void slime_seq_aim_next_target(W3Task *t)
 
 void slime_seq_spit_muzzle_next(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, slime_spit_muzzle_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, slime_spit_muzzle_par_task);
     rcefTaskSetSeqCont(t, slime_seq_launch_next_and_loop);
 }
 
 void slime_seq_launch_next_and_loop(W3Task *t)
 {
-    W3Task *r = RcefStartTask(&D_00313CB0, slime_projectile_par_task);
+    W3Task *r = RcefStartTask(&g_RcefMainCtx, slime_projectile_par_task);
     int i;
 
-    i = D_01B00DE0;
+    i = g_target_index;
     r->frame[r->sp].count = i;
-    D_01B00DE0 = i + 1;
-    if (i + 1 < D_00313CB0.target_count) {
+    g_target_index = i + 1;
+    if (i + 1 < g_RcefMainCtx.target_count) {
         rcefTaskSetSeqCont(t, slime_seq_aim_next_target);
     } else {
         rcefTaskSetSeqCont(t, slime_seq_end_motion_wait);
@@ -132,7 +132,7 @@ void slime_spit_muzzle_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 49);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 49);
     rcefObjSetMode(o, 16);
     o->pos[0] = 0;
     o->pos[1] = 0;
@@ -140,7 +140,7 @@ void slime_spit_muzzle_par_task(W3Task *t)
     o->pos[3] = 0;
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -151,7 +151,7 @@ void slime_projectile_par_task(W3Task *t)
     float p[4];
     float q[4];
     float d[4];
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
     int idx;
     int tgt;
     W3Task *r;
@@ -160,8 +160,8 @@ void slime_projectile_par_task(W3Task *t)
 
     rcefPlaySe(0);
     idx = t->frame[t->sp].count;
-    tgt = D_00313CB0.targets[idx];
-    r = RcefStartTask(&D_00313CB0, slime_splash_delay_task);
+    tgt = g_RcefMainCtx.targets[idx];
+    r = RcefStartTask(&g_RcefMainCtx, slime_splash_delay_task);
     r->frame[r->sp].count = idx;
     rcefGetChrPos(caster, 49, p);
     rcefGetChrPosOpt(tgt, 6, q);
@@ -179,7 +179,7 @@ void slime_projectile_par_task(W3Task *t)
     o->vel[3] = 0;
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskWait(t, 8);
 }
@@ -188,7 +188,7 @@ void slime_splash_delay_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[t->frame[t->sp].count], 6);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[t->frame[t->sp].count], 6);
     rcefObjSetMode(o, 16);
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.15f;
@@ -200,44 +200,44 @@ void slime_splash_hit_and_damage(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefSetDamage(D_00313CB0.targets[t->frame[t->sp].count], 0);
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefSetDamage(g_RcefMainCtx.targets[t->frame[t->sp].count], 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00DF0, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00540, (struct HeapMgr *)D_01B00548);
-    rcefMainCreateTask(&D_00313CB0, slime_seq_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, slime_seq_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
-int func_01B00DB8(void) { return 0; }
-int func_01B00DC0(void) { return 0; }
-int func_01B00DC8(void) { return 0; }
-int func_01B00DD0(void) { return 0; }
+int rcef_ovl_callback14_stub(void) { return 0; }
+int rcef_ovl_callback18_stub(void) { return 0; }
+int rcef_ovl_callback3c_stub(void) { return 0; }
+int rcef_ovl_callback20_stub(void) { return 0; }

@@ -29,8 +29,8 @@ typedef struct {
     s32 count, next, state, done;
 } FlightScene;
 
-extern FlightScene *D_01B0DF78;
-extern P8PppMgr D_01B0DEB0;
+extern FlightScene *g_scene;
+extern P8PppMgr g_particle_mgr;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);
 extern void effect_task_enqueue(P8Task *);

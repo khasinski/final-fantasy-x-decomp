@@ -1,13 +1,13 @@
 #include "chr_ovr.h"
 #include "p6_attach.h"
 
-extern EgoClass D_01B02E00; /* EgoChrOvr */
+extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 
 void EgoChrOvr_init(EgoChrOvrInit *arg)
 {
     EgoChrOvr *ovr = arg->ovr;
 
-    EgoAttachNode(&ovr->node, arg->parent, &D_01B02E00);
+    EgoAttachNode(&ovr->node, arg->parent, &g_ego_chr_ovr_class);
     ovr->model = 0;
     ovr->source = arg->source;
     ovr->flags = CHR_OVR_LOAD_TEXTURE;

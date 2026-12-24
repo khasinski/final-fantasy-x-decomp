@@ -1,10 +1,10 @@
 #include "common.h"
 #include "externs.h"
 
-extern void func_01B09E80(void *);
-extern void func_01B09D88(void *);
-extern void func_01B0B650(void *);
-extern void func_01B0B5A8(void *);
+extern void EgoVec_detach_thunk(void *);
+extern void EgoVec_free(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoStdMat_free_thunk(void *);
 
 void ego_spark_cleanup_task(void **s4)
 {
@@ -26,21 +26,21 @@ void ego_spark_cleanup_task(void **s4)
         u8 *s1 = s3 + 0x1A0;
         u8 *s2 = s3 + 0x20;
         a0 = s0;
-        func_01B09E80(&a0);
+        EgoVec_detach_thunk(&a0);
         a1 = s0;
-        func_01B09D88(&a1);
+        EgoVec_free(&a1);
         a2 = s1;
-        func_01B09E80(&a2);
+        EgoVec_detach_thunk(&a2);
         a3 = s1;
-        func_01B09D88(&a3);
+        EgoVec_free(&a3);
         a4 = s2;
-        func_01B0B650(&a4);
+        EgoStdMat_detach_thunk(&a4);
         a5 = s2;
-        func_01B0B5A8(&a5);
+        EgoStdMat_free_thunk(&a5);
         a6 = s4[0];
         EgoListItm_unlink(&a6);
         a7 = s4[0];
-        func_01B0E6E8(&a7);
+        EgoTask_free(&a7);
         *(int *)(s3 + 0x18) = 0x4E20;
     }
 }

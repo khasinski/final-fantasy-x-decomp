@@ -140,7 +140,7 @@ int yiGetVCount(void) {
 }
 
 int yiGetFCount(void) {
-    return D_00307F2C << 1;
+    return g_SgFrameCount << 1;
 }
 
 void func_00175358(V1Record1753 *record)
@@ -292,7 +292,7 @@ typedef struct YiSys5468 {
     u32 wC0E18;
 } YiSys5468;
 
-extern u64 D_0056C300[2];
+extern u64 g_YiRenderUnusedUnitXInit[2];
 extern const float g_YiRenderBoundsMinInit;
 extern const float g_YiRenderBoundsMaxInit;
 void sceVu0ViewScreenMatrix(void *, float, float, float, float, float, float, float, float, float);
@@ -316,8 +316,8 @@ void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
 
     memset(v10, 0, sizeof(v10));
     v10[3] = 1.0f;
-    v20[0] = D_0056C300[0];
-    v20[1] = D_0056C300[1];
+    v20[0] = g_YiRenderUnusedUnitXInit[0];
+    v20[1] = g_YiRenderUnusedUnitXInit[1];
     memset(m30, 0, sizeof(m30));
     m30[0][0] = 1.0f;
     m30[1][1] = 1.0f;
@@ -827,7 +827,7 @@ void yiRender_addZbufTest2(YiRenderWork *s) {
 extern u16 _r778_g_YiVifBaseOffsetPacket[] __asm__("g_YiVifBaseOffsetPacket");
 extern u16 _r778_g_YiVifFlushPacket[] __asm__("g_YiVifFlushPacket");
 extern u16 _r778_g_YiVifFlushEndPacket[] __asm__("g_YiVifFlushEndPacket");
-extern float _r778_D_0030E9D0[] __asm__("D_0030E9D0");
+extern float _r778_D_0030E9D0[] __asm__("g_YiEmptyGifTag");
 extern u16 _r778_g_YiRenderVu1ProgramPacket[] __asm__("g_YiRenderVu1ProgramPacket");
 struct R778Node;
 extern struct R778Node *_r778_g_YiRenderSortBuckets[0x200] __asm__("g_YiRenderSortBuckets");

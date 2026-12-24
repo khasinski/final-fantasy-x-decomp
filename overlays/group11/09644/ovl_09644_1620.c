@@ -16,8 +16,8 @@ typedef struct {
     u_long128 vD0;
 } EffObj_09644_1620;
 
-extern Work8A90_09644_1620 *D_01B08A90;
-extern u8 D_01B08948[];
+extern Work8A90_09644_1620 *g_scene;
+extern u8 g_particle_mgr[];
 
 extern EffObj_09644_1620 *particle_obj_pool_alloc(void);
 extern int particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, float);
@@ -28,7 +28,7 @@ extern int particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, f
 
 void yojimbo_summon_petals_loop_task(void)
 {
-    Work8A90_09644_1620 *w = D_01B08A90;
+    Work8A90_09644_1620 *w = g_scene;
     EffObj_09644_1620 *e;
 
     if (--w->wED4 > 0) {
@@ -38,13 +38,13 @@ void yojimbo_summon_petals_loop_task(void)
 
     e = particle_obj_pool_alloc();
     if (e != 0) {
-        particle_mgr_start(D_01B08948, e, 1, 0, 0, 0, 0.01f);
+        particle_mgr_start(g_particle_mgr, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
         e = particle_obj_pool_alloc();
         if (e != 0) {
-            particle_mgr_start(D_01B08948, e, 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(g_particle_mgr, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);
             e->fC4 = w->fEC8;
         }

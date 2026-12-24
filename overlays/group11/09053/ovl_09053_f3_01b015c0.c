@@ -4,7 +4,7 @@
 
 int effect_targets_find_chr_index(int chr)
 {
-    int n = D_01B005A0.count;
+    int n = g_targets.count;
     int found = 0;
     int i;
 

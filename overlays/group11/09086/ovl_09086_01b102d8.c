@@ -14,11 +14,11 @@ typedef struct {
     u8 flags;
 } Msg102D8;
 
-extern void func_01B10470(Msg102D8 *);
+extern void EgoVec_visit(Msg102D8 *);
 
 void EgoAddVec_visit(register Msg102D8 *s0)
 {
-    func_01B10470(s0);
+    EgoVec_visit(s0);
     if (!(s0->flags & 1)) {
         return;
     }

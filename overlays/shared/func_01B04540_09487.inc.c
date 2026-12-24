@@ -2,12 +2,12 @@
 int SHARED_FN(void)
 {
     SHARED_S1 = 0;
-    if (D_01B00658 == 0) {
-        D_01B00658 = Ch_Allocate(0x3015);
+    if (g_reaper_chr == 0) {
+        g_reaper_chr = Ch_Allocate(0x3015);
         ChN_ReadSystemMGRP(0x3015, 1);
-        Ch_SetMotionType(D_01B00658, 1);
-        Ch_SetFieldMode(D_01B00658, 1);
-        Ch_SetGravMode(D_01B00658, 0);
+        Ch_SetMotionType(g_reaper_chr, 1);
+        Ch_SetFieldMode(g_reaper_chr, 1);
+        Ch_SetGravMode(g_reaper_chr, 0);
     }
     SHARED_S2[2] = SHARED_S2[1] = SHARED_S2[0] = SHARED_S3;
     SHARED_S2[3] = 1.0f;
@@ -15,6 +15,6 @@ int SHARED_FN(void)
     SHARED_S4[1] = 0.0f;
     SHARED_S4[2] = 0.0f;
     SHARED_S4[3] = 0.0f;
-    SHARED_S5(&SHARED_S6, &SHARED_S7, D_01B00658);
+    SHARED_S5(&SHARED_S6, &SHARED_S7, g_reaper_chr);
     return 1;
 }

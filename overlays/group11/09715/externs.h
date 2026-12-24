@@ -3,8 +3,8 @@
 
 /* Shared extern declarations for overlay container 09715. */
 extern unsigned char g_ovl_mgr[];
-extern void *g_ovl_ptr_6b94;
-extern int g_ovl_w6a14;
-extern int g_ovl_w6a18;
+extern void *g_ppp_packet_buf;
+extern int g_white_flash_draw_hook_id;
+extern int g_end_requested;
 
 #endif /* OVL_09715_EXTERNS_H */

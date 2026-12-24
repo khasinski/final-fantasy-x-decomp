@@ -3,7 +3,7 @@
 void _pppAllFreePObject(void *);
 int particle_free_pobject_done(void *p)
 {
-    g_PppCurrentHeapMgr = D_01B007D8;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

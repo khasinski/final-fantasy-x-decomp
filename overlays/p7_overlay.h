@@ -10,7 +10,7 @@
 #include "common.h"
 #include "ffx/chr_shade.h"
 
-/* Target set of the running effect (file09053: D_01B005A0, .bss). */
+/* Target set of the running effect (file09053: g_targets, .bss). */
 typedef struct P7Targets {
     int chr;            /* 0x000 effect owner (MsGetEff2Chr) */
     int count;          /* 0x004 number of targets */
@@ -22,17 +22,17 @@ typedef struct P7Targets {
     int arg;            /* 0x1E8 */
 } P7Targets;
 
-extern P7Targets D_01B005A0;
-extern int D_01B00568[];    /* -1 terminated */
-extern int D_01B00578[];    /* -1 terminated */
-extern int D_01B00598[];    /* -1 terminated */
+extern P7Targets g_targets;
+extern int g_single_target_focus_scenes[];    /* -1 terminated */
+extern int g_flying_model_ids[];    /* -1 terminated */
+extern int g_keep_opponents_visible_scenes[];    /* -1 terminated */
 
 /* library functions (file09053 addresses) */
 int effect_target_get_chr_id(int idx);
 void *effect_target_get_handle(int idx);
 float effect_target_get_rot(int idx);
 void effect_target_set_rot(int idx, float dir);
-void func_01B017E8(int idx, float *out, int kind);
+void effect_target_get_pos(int idx, float *out, int kind);
 float effect_target_get_height(int idx);
 int effect_target_get_model_id(int idx);
 void effect_target_get_bone_mtx(int idx, int a1, void *a2);

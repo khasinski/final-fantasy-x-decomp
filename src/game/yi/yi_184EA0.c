@@ -10,7 +10,7 @@ void yiDrawAcc_SendPacket(void *arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     temp_2 = sceDmaGetChan(2);
     sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
@@ -19,7 +19,7 @@ void yiDrawAcc_SendPacket(void *arg0, s32 arg1) {
     DMA_SET_NORMAL_MODE(temp_2);
     FlushCache(0);
     sceDmaSendN(temp_2, arg0, arg1);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 typedef struct {
@@ -496,14 +496,14 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     mat[3][2] = 1000.0f - min[1];
     mat[3][3] = 1.0f;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_gs1_transfer();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiDrawAcc_SendClearPacket(a5, scissor, w, h);
     yiSendTexPacket((sptr)a0);
     yiSendClutPacket((struct YiRenderWork *)a0);
     op_md_draw_map_test((OmdH *)a1, mat, Sg_PacketGetPtr());
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiDrawAcc_SendFramePacket();
     yiPolyTexMapXZ(a1, min, max, a4, scale, a5, scissor);
     return 0;

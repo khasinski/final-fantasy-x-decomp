@@ -62,9 +62,9 @@ void opus_scanline_sprites_draw_wave(P4Prm *prm, int alpha)
         ((u_long128 *)tail)[1] = g_GsEnvInitPacket[7];
         ((u_long128 *)tail)[2] = g_GsEnvInitPacket[9];
         FlushCache(0);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceDmaSend(g_OpDmaGif, (void *)((sptr)pkt - (s32)0x80000000));
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
     }
     op_spr_free(0x1000);
 }

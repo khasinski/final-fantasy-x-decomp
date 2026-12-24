@@ -144,9 +144,9 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
 
             FlushCache(0);
             sceDmaSync(sceDmaGetChan(2), 0, 0x100);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSendN(sceDmaGetChan(2), pkt, p - pkt);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSync(sceDmaGetChan(2), 0, 0x1000);
             str++;
             x += 8;
@@ -262,9 +262,9 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
 
             FlushCache(0);
             sceDmaSync(sceDmaGetChan(2), 0, 0x100);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSendN(sceDmaGetChan(2), pkt, p - pkt);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSync(sceDmaGetChan(2), 0, 0x1000);
             str++;
             x += 8;
@@ -393,7 +393,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
     printf(g_YiAssertAbortMsg);
     func_002EA328(1);
   }
-  func_002DA610(0, 0);
+  sceGsSyncPath(0, 0);
   sceGsResetPath();
   pkt = g_YiGsPacketBuf;
   pkt->w[0] = 0x8000;
@@ -445,9 +445,9 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   pkt->w[0] |= n - 1;
   FlushCache(0);
   sceDmaSync(sceDmaGetChan(2), 0, 0x100);
-  func_002DA610(0, 0);
+  sceGsSyncPath(0, 0);
   sceDmaSendN(sceDmaGetChan(2), pkt, n);
-  func_002DA610(0, 0);
+  sceGsSyncPath(0, 0);
   sceDmaSync(sceDmaGetChan(2), 0, 0x100);
   yiPrintGs(g_YiAssertTitleStr, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
   clear.r = 0;
@@ -555,7 +555,7 @@ void yiDrawThreeSegmentMeter(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
     n = p - buf;
     buf->w[0] |= n - 1;
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSendN(sceDmaGetChan(2), buf, n);
 }
 

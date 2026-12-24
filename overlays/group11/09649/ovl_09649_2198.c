@@ -2,8 +2,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern ParticleScene9649 *D_01B0B1F8;
-extern ParticleObjectConfig D_01B008F0;
+extern ParticleScene9649 *g_scene_work;
+extern ParticleObjectConfig g_targets;
 extern void hellfire_targets_lift_task(P8Task *);
 
 extern void effect_target_get_pos(s32, float *, s32);
@@ -16,10 +16,10 @@ extern void effect_task_enqueue(P8Task *);
 void hellfire_targets_lift_start(void) {
     float position[4];
     float angles[4];
-    ParticleScene9649 *scene = D_01B0B1F8;
+    ParticleScene9649 *scene = g_scene_work;
     ParticleTarget *target = scene->targets;
     ParticleTarget *first = target;
-    s32 count = D_01B008F0.count;
+    s32 count = g_targets.count;
     float maxDistance = 0.0f;
     s32 i;
     P8Task *obj;
@@ -79,7 +79,7 @@ void hellfire_targets_lift_start(void) {
     if (35.0f < maxDistance) {
         target = first;
         maxDistance = 35.0f / maxDistance;
-        for (i = 0; i < D_01B008F0.count; i++) {
+        for (i = 0; i < g_targets.count; i++) {
             target->endRadius *= maxDistance;
             target++;
         }

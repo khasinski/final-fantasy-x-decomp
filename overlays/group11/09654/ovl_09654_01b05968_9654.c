@@ -23,9 +23,9 @@ void zanmato_slice_targets_start(void)
     void *s6;
     int i;
 
-    p140 = g_sym_2f4;
+    p140 = g_slice_vertex_buf;
     st = g_state_2f0;
-    s6 = g_sym_2f8;
+    s6 = g_slice_tri_buf;
     it = st->scene.effects.items;
     sceVu0UnitMatrix(m10);
     effect_target_get_pos(-1, v110, 0);

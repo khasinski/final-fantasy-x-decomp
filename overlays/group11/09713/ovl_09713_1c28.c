@@ -3,20 +3,20 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 
-extern float D_01B00870;
-extern HeapCfg *D_01B008A0;
-extern HeapMgr D_01B008A8;
-extern int D_01B00B20;
-extern char D_01B04A78[];
+extern float g_spirit2_scale;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s1_spirit2_init[];
 
 
-extern void func_01B027D8(char *, ...);
+extern void effect_debug_log(char *, ...);
 
 int yu_yevon_s1_spirit2_init(Slot80 *p)
 {
-    func_01B027D8(D_01B04A78, D_01B00B20);
-    g_PppCurrentHeapMgr = &D_01B008A8;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B008A0->parts, 2), 1);
+    effect_debug_log(g_msg_s1_spirit2_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -32,17 +32,17 @@ int yu_yevon_s1_spirit2_init(Slot80 *p)
 
 int yu_yevon_s1_spirit2_update(Slot80 *p)
 {
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = D_01B00870;
+    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = g_spirit2_scale;
     p->pose.scale[3] = 1.0f;
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B008A8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B008A8;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B008A8;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B008A0->parts, 2), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
     }
     return 1;
 }

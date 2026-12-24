@@ -10,9 +10,9 @@ typedef union Qw3970 {
 } Qw3970;
 
 extern void effect_get_fog_params(void *, void *);
-extern void func_002da610(s32, s32);
-extern void *func_002db6d8(s32);
-extern void func_002dba28(void *, void *);
+extern void sceGsSyncPath(s32, s32);
+extern void *sceDmaGetChan(s32);
+extern void sceDmaSend(void *, void *);
 
 void effect_gs_restore_zbuf_clamp_fog(void)
 {
@@ -22,8 +22,8 @@ void effect_gs_restore_zbuf_clamp_fog(void)
     Qw3970 *p;
 
     effect_get_fog_params(a, col);
-    func_002da610(0, 0);
-    ch = func_002db6d8(2);
+    sceGsSyncPath(0, 0);
+    ch = sceDmaGetChan(2);
 
     p = (Qw3970 *)0x70000000;
     p->q = 0;
@@ -46,6 +46,6 @@ void effect_gs_restore_zbuf_clamp_fog(void)
     p->d[0] = (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16);
     p->d[1] = 61;
 
-    func_002dba28(ch, (void *)0xF0000000);
-    func_002da610(0, 0);
+    sceDmaSend(ch, (void *)0xF0000000);
+    sceGsSyncPath(0, 0);
 }

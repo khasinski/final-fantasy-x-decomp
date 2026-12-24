@@ -36,7 +36,7 @@ typedef struct InitMsg20610 {
     EgoMovMat *p0C;
 } InitMsg20610;
 
-extern EgoClass g_vtbl_9a20; /* EgoMovMat */
+extern EgoClass g_ego_mov_mat_class; /* EgoMovMat */
 
 static inline void link_node(EgoMovMat *n, EgoMovMat *parent)
 {
@@ -63,11 +63,11 @@ void EgoMovMat_init(InitMsg20610 *msg)
     EgoMovMat *n = msg->node;
 
     link_node(n, msg->parent);
-    n->p144 = g_sym_0880;
+    n->p144 = g_ego_unit_scale;
     n->p140 = msg->p08;
     n->p154 = msg->p0C;
-    n->p148 = g_sym_08b0;
-    n->p12C = g_sym_08e0;
+    n->p148 = g_root_rot;
+    n->p12C = g_root_mat;
     n->b14C = 0;
     n->f150 = 0.0f;
     n->mA0[1][0] = 0.0f;
@@ -80,10 +80,10 @@ void EgoMovMat_init(InitMsg20610 *msg)
     sceVu0UnitMatrix(n->m60);
     sceVu0CopyMatrix(n->mE0, n->m60);
     sceVu0CopyMatrix(n->m20, n->m60);
-    sceVu0CopyVector(n->v130, g_sym_0880 + 0x20);
-    msg->node->klass = &g_vtbl_9a20;
+    sceVu0CopyVector(n->v130, g_ego_unit_scale + 0x20);
+    msg->node->klass = &g_ego_mov_mat_class;
 }
 
-void ovl_09431_01b20738(void)
+void EgoMovMat_free(void)
 {
 }

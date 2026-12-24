@@ -1,10 +1,10 @@
 #include "common.h"
 #include "externs.h"
 
-extern void *D_01B006A8;
-extern u8 D_01B00A50[];
-extern u8 D_01B00A80[];
-extern int D_01B00AB4;
+extern void *g_reaper_chr;
+extern u8 g_target_root_pos[];
+extern u8 g_target_optpos16[];
+extern int g_reaper_fade_done;
 
 extern void doom_build_reaper_mtx(void *);
 struct Chr;
@@ -15,17 +15,17 @@ extern void func_01B03780(void *, float);
 int doom_chr_update(void)
 {
     u8 unused[0xA0];
-    float f = D_01B00798;
+    float f = g_reaper_scale;
 
     (void)unused;
-    D_01B009F0[0] = f;
-    D_01B009F0[1] = f;
-    D_01B009F0[2] = f;
-    D_01B009F0[3] = 1.0f;
-    doom_build_reaper_mtx(D_01B00A00);
-    Ch_SetOrgMatrix(D_01B006A8, D_01B00A00);
-    effect_sys_motion_seq_update(D_01B00BC8);
-    func_01B03780(D_01B00A50, 5.0f);
-    func_01B03780(D_01B00A80, 5.0f);
-    return D_01B00AB4 == 0;
+    g_reaper_scale_vec[0] = f;
+    g_reaper_scale_vec[1] = f;
+    g_reaper_scale_vec[2] = f;
+    g_reaper_scale_vec[3] = 1.0f;
+    doom_build_reaper_mtx(g_reaper_org_mtx);
+    Ch_SetOrgMatrix(g_reaper_chr, g_reaper_org_mtx);
+    effect_sys_motion_seq_update(g_reaper_motion_seq);
+    func_01B03780(g_target_root_pos, 5.0f);
+    func_01B03780(g_target_optpos16, 5.0f);
+    return g_reaper_fade_done == 0;
 }

@@ -44,8 +44,8 @@ typedef struct {
     u8 pad48[0x28]; /* 0x98..0xC0 */
 } DrawParam141E8;
 
-extern void *D_01B00048;
-extern u8 D_01B00AC0[];
+extern void *g_ego_packet_ptr;
+extern u8 g_ego_world_screen_mtx[];
 extern u32 g_SgPacketPtr;
 extern void EgoNode_visit(Msg141E8 *);
 struct OpMdDrawReq;
@@ -80,13 +80,13 @@ void EgoOmd_visit(register Msg141E8 *s0)
         dp.f10 = 0;
         dp.f18 = *(u32 *)((u8 *)s0->node + 0x24); /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */
         dp.f40 = 0;
-        sceVu0MulMatrix(mat, D_01B00AC0, s0->node->p1C + 0xA0);
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, s0->node->p1C + 0xA0);
         dp.f20 = mat;
         dp.f44 = 0;
         dp.f24 = mat;
         dp.f28 = mat;
         dp.f2C = mat;
-        dp.f34 = D_01B00048;
-        D_01B00048 = op1_md_draw(p, (struct OpMdDrawReq *)&dp);
+        dp.f34 = g_ego_packet_ptr;
+        g_ego_packet_ptr = op1_md_draw(p, (struct OpMdDrawReq *)&dp);
     }
 }

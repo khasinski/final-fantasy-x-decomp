@@ -8,7 +8,7 @@ typedef struct {
 } ObjF278;
 
 extern void ixion_summon_scene_task(void);
-extern u8 D_01B00F58[];
+extern u8 g_task_tag[];
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
@@ -21,7 +21,7 @@ void ixion_summon_scene_start(ObjF278 *a0)
     m[2] = a0;
     EgoTask_init(m);
 
-    m[0] = D_01B00F58;
+    m[0] = g_task_tag;
     m[1] = a0;
     EgoTaskTag_push_back(m);
 

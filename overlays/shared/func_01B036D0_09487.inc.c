@@ -8,9 +8,9 @@ void SHARED_FN(float (*dst)[4], struct Chr *a1)
     Ch_GetRootGlobalMatrix(a1, mat);
     mtx_normalize_3x3(mat);
     d = Ch_GetThicknessBtl(a1);
-    sceVu0ScaleVectorXYZ(v, mat[2], -(d + D_01B0074C));
+    sceVu0ScaleVectorXYZ(v, mat[2], -(d + g_reaper_anchor_back_dist));
     sceVu0AddVector(mat[3], mat[3], v);
-    mat[3][1] += D_01B00750;
+    mat[3][1] += g_reaper_anchor_offset_y;
     sceVu0CopyMatrix(dst, mat);
-    sceVu0CopyVector(D_01B00A00, dst[3]);
+    sceVu0CopyVector(g_reaper_anchor_pos, dst[3]);
 }

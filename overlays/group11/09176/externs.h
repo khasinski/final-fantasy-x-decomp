@@ -5,7 +5,7 @@
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern void *g_ovl_ptr_641c;
+extern void *g_ppp_packet_buf;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_ovl_res;
 

@@ -3,9 +3,9 @@
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
-extern BounceParticle *D_01B0CC60;
-extern s32 D_01B0CC68;
-extern ShapeDrawParams D_01B006D0;
+extern BounceParticle *g_bounce_particle_pool;
+extern s32 g_bounce_particle_pool_size;
+extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void *op_shape_draw(void *a0, ShapeDrawParams *a1);
@@ -39,13 +39,13 @@ void bounce_particle_pool_update(P8Task *task)
     ShapeDrawParams *draw_ctx;
     s32 i;
 
-    p = D_01B0CC60;
+    p = g_bounce_particle_pool;
     effect_copy_screen_camera_mtx(m40, m80);
-    draw_ctx = &D_01B006D0;
+    draw_ctx = &g_shape_draw_work;
     draw_ctx->matrix = mC0;
     draw_ctx->secondMatrix = 0;
 
-    for (i = 0; i < D_01B0CC68; i++, p++) {
+    for (i = 0; i < g_bounce_particle_pool_size; i++, p++) {
         if (p->active != 0) {
             float vy;
             float vx;

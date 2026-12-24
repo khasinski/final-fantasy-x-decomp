@@ -2,7 +2,7 @@
 #include "p6_character_group.h"
 #include "externs.h"
 
-extern void func_01B02BE8(EgoTaskCall *);
+extern void ego_group_effect_task(EgoTaskCall *);
 extern void EgoTask_init(EgoTaskInit *);
 extern void EgoTaskTag_push_back(EgoTaskArg *);
 
@@ -14,11 +14,11 @@ void ego_group_effect_start(EgoGroupEffect *eff)
     } msg;
 
     msg.init.obj = &eff->task;
-    msg.init.func = func_01B02BE8;
+    msg.init.func = ego_group_effect_task;
     msg.init.context = eff;
     EgoTask_init(&msg.init);
 
-    msg.enqueue.task = &D_01B008A0;
+    msg.enqueue.task = &g_task_tag;
     msg.enqueue.link = &eff->task.link;
     EgoTaskTag_push_back(&msg.enqueue);
 

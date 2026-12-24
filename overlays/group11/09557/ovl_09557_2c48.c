@@ -4,7 +4,7 @@
 void camisade_cindy_anim_start(CasterMotion *motion, EgoChr *caster, EgoVec *position, EgoFloat4 *start)
 {
     ego_task_init(&motion->task, camisade_cindy_anim_task, motion);
-    ego_task_push_back(&D_01B00A10, &motion->task);
+    ego_task_push_back(&g_task_tag, &motion->task);
     sceVu0CopyVector(&motion->start, start);
     motion->position = position;
     motion->caster = caster;

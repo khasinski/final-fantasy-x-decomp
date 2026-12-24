@@ -23,14 +23,14 @@ typedef struct {
     void *p0C;
 } Arg1CE0_09114_01b11ce0;
 
-extern EgoClass g_vtable_1ce0; /* EgoThTgt */
+extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
 void EgoThTgt_init(Arg1CE0_09114_01b11ce0 *a)
 {
     EgoThTgt *n = a->node;
     EgoThTgt *p = a->parent;
 
-    n->klass = &g_vtable_1ce0;
+    n->klass = &g_ego_th_tgt_class;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

@@ -10,13 +10,13 @@ typedef struct {
     Ovl9386Obj84c8 *obj;
     u8 b04;
 } Ovl9386Msg84c8;
-extern void fn_ovl_8780(Ovl9386Msg84c8 *msg);
+extern void EgoVec_visit(Ovl9386Msg84c8 *msg);
 extern void fn_sys_107428(void *, void *, int, void *);
 extern void fn_sys_2dd020(void *, void *, void *);
 
 void EgoBonePos_visit(Ovl9386Msg84c8 *msg) {
     Ovl9386Obj84c8 *obj;
-    fn_ovl_8780(msg);
+    EgoVec_visit(msg);
     if ((u8)(msg->b04 & 1) == 0) {
         return;
     }

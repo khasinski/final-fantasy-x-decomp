@@ -1,8 +1,8 @@
 #include "particle_shake.h"
 #include "p8_types.h"
 
-extern float D_01B00F6C;
-extern float D_01B00F70;
+extern float g_screen_offset_x;
+extern float g_screen_offset_y;
 
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *t);
@@ -69,10 +69,10 @@ void effect_screen_shake_task(P8Task *t)
         f21 = -f21;
     }
 
-    if (fabs(D_01B00F6C) < fabs(f20)) {
-        D_01B00F6C = f20;
+    if (fabs(g_screen_offset_x) < fabs(f20)) {
+        g_screen_offset_x = f20;
     }
-    if (fabs(D_01B00F70) < fabs(f21)) {
-        D_01B00F70 = f21;
+    if (fabs(g_screen_offset_y) < fabs(f21)) {
+        g_screen_offset_y = f21;
     }
 }

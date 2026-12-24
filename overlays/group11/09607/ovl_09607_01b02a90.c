@@ -3,8 +3,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern u8 D_01B0BB70[];
-extern ParticleScene9607 *D_01B0BC98;
+extern u8 g_particle_mgr[];
+extern ParticleScene9607 *g_scene_work;
 
 float effect_target_get_ground_y(int a0);
 void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
@@ -23,7 +23,7 @@ void dark_hellfire_origin_sparks_update(void)
     float mat[16];
     float v40[4];
     float v50[4];
-    ParticleScene9607 *w = D_01B0BC98;
+    ParticleScene9607 *w = g_scene_work;
     int i;
 
     v50[0] = 0.0f;
@@ -35,7 +35,7 @@ void dark_hellfire_origin_sparks_update(void)
         if (p == 0) {
             break;
         }
-        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 5));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 5));
         copy_vec(p->pos, w->origin);
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
@@ -96,7 +96,7 @@ void hellfire_foot_sparks_task(P8Task *a0)
         if (p == 0) {
             break;
         }
-        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 9));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 9));
         copy_vec(p->pos, *vp);
         p->pos[0] += op_random(1.0f);
         p->pos[1] = y - 1.0f;

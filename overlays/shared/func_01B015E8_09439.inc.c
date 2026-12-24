@@ -10,7 +10,7 @@ int SHARED_FN(void)
     SHARED_S5 = (SceneWork *)(buf + 0x1A8000);
     SHARED_S6 = buf;
     mgr->cfg = op_oef2_a_get(&SHARED_S7, 8, 0);
-    SHARED_S8(mgr, D_01B00040, SHARED_S6, 0x40000);
+    SHARED_S8(mgr, g_particle_prop_ops, SHARED_S6, 0x40000);
     SHARED_S9();
     SHARED_S10(&SHARED_S11, SHARED_S12);
     SHARED_S13(1);

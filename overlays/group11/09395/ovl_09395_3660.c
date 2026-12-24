@@ -4,33 +4,33 @@
 #include "ovl_globals.h"
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
-extern s32 D_01B0099C;
-extern void *D_01B009A4;
-extern void *D_01B009B0;
-extern void *D_01B009B4;
-extern int D_01B009BC;
-extern u8 D_01B009D8[];
-extern s32 D_01B00F50;
-extern u8 D_01B011F8[];
+extern s32 g_motion_ready;
+extern void *g_ppp_packet_buf;
+extern void *g_anim_particle_packet_buf;
+extern void *g_anim_particle_packet_ptr;
+extern int g_effect_id;
+extern u8 g_particle_heap_mgr[];
+extern s32 g_effect_frame;
+extern u8 g_tt_scene[];
 
 extern s32 timed_effect_ring_update(void *);
 s32 mega_death_main_update(void) {
-    if (D_01B0099C == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
     g_pppUpdatePaused = 0;
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
     }
-    g_PppCurrentHeapMgr = D_01B009D8;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B009A4;
-    D_01B009B4 = D_01B009B0;
-    if (timed_effect_ring_update(D_01B011F8) == 0) {
-        MsEffectTerminate(D_01B009BC);
+    g_pppPacketPtr = g_ppp_packet_buf;
+    g_anim_particle_packet_ptr = g_anim_particle_packet_buf;
+    if (timed_effect_ring_update(g_tt_scene) == 0) {
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B00F50++;
+    g_effect_frame++;
     return 1;
 }

@@ -6,8 +6,8 @@ void banishing_blade_four_paths_start(void)
     Vec point;
     Vec offset;
     Vec rotation;
-    EffectWork *work = D_01B0A2C0;
-    void *shape = *particle_mgr_get_shape_anim(&D_01B0A1F8, 3);
+    EffectWork *work = g_scene_work;
+    void *shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 3);
     float angle;
     CurvedPath *path;
     PathTask *task;
@@ -31,7 +31,7 @@ void banishing_blade_four_paths_start(void)
         switch (i) {
         case 0:
             /* High arc, bent slightly towards the +x side of the effect. */
-            particle_mgr_start(&D_01B0A1F8, &path->moving, 1, 0, 0, 0, 0.012f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 1, 0, 0, 0, 0.012f);
             path->moving.rot.f[1] = work->angle;
             offset[0] = 0.0f;
             offset[2] = -20.0f;
@@ -67,7 +67,7 @@ void banishing_blade_four_paths_start(void)
             break;
         case 1:
             /* The same arc bent towards the -x side. */
-            particle_mgr_start(&D_01B0A1F8, &path->moving, 2, 0, 0, 0, 0.012f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 2, 0, 0, 0, 0.012f);
             path->moving.rot.f[1] = work->angle;
             offset[0] = 0.0f;
             offset[2] = -20.0f;
@@ -103,7 +103,7 @@ void banishing_blade_four_paths_start(void)
             break;
         case 2:
             /* Low path: the bends swing out to the +x side. */
-            particle_mgr_start(&D_01B0A1F8, &path->moving, 0, 0, 0, 0, 0.008f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0, 0, 0, 0.008f);
             path->moving.rot.f[1] = work->angle;
             offset[0] = 2.0f;
             offset[2] = -18.0f;
@@ -139,7 +139,7 @@ void banishing_blade_four_paths_start(void)
             break;
         default:
             /* The same path on the -x side. */
-            particle_mgr_start(&D_01B0A1F8, &path->moving, 0, 0, 0, 0, 0.008f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0, 0, 0, 0.008f);
             path->moving.rot.f[1] = work->angle;
             offset[0] = -2.0f;
             offset[2] = -18.0f;

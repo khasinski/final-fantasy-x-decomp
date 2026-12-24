@@ -14,7 +14,7 @@ void double_reaper_hit_burst_start(SceneTask09317 *a0, void *a1, s32 a2)
     args.init.context = a0;
     EgoTask_init(&args.init);
 
-    args.enqueue.task = &D_01B00990;
+    args.enqueue.task = &g_task_tag;
     args.enqueue.link = &a0->task.link;
     EgoTaskTag_push_back(&args.enqueue);
 

@@ -1,7 +1,7 @@
 #include "trail_scene.h"
 
 void reels_elem_wait_done(EffectScript *arg0) {
-    TrailGroup *p = &D_01B0B398->group;
+    TrailGroup *p = &g_scene->group;
 
     if (p->count == p->completed) {
         p->finished = 1;

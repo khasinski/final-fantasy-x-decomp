@@ -62,7 +62,7 @@ void TOInitBtlWindow(void)
         }
     }
     g_TOBtlActiveChrIdx = 0xFF;
-    D_003249AA = 1;
+    g_TOBtlStatusWinDisp = 1;
     g_TOBtlActiveChrMask = 0;
     g_TOBtlDamageGlyphCount = 0;
     TOBtlInitChrNum();
@@ -156,7 +156,7 @@ void TODrawBtlWindow(void)
     if (MsBattleGetStatus() != 2 && MsBattleGetStatus() != 1) {
         return;
     }
-    if (D_003249AA == 1) {
+    if (g_TOBtlStatusWinDisp == 1) {
         TOBtlDrawStatusWin();
     }
     TOBtlDrawEnemyLimit();
@@ -466,7 +466,7 @@ void func_002156B0(s16 v)
 
 void TOBtlSetStatusWinDisp(s8 v)
 {
-    D_003249AA = v;
+    g_TOBtlStatusWinDisp = v;
 }
 
 int MsGetCommandUse(int, int);
@@ -724,7 +724,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 0x10) {
+    if (toPad.trigger & 0x10) {
         int skip = MsMenuGetChrSkipCommand(wk->owner);
         if (skip != 0) {
             g_TOBtlPendingCommand.id = wk->owner;
@@ -744,7 +744,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
         SndPlayClick(3);
     }
 
-    if (D_003238D0.trigger & 4) {
+    if (toPad.trigger & 4) {
         if (MsGetSaveChrSummon(wk->owner) != 0) {
             SndPlayClick(3);
             return;
@@ -757,7 +757,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 0x8000) {
+    if (toPad.trigger & 0x8000) {
         if (MsCheckLeftWindow(wk->owner) > 0) {
             TOBtlSetNextAction(wk->owner, 0xFFFF);
             SndPlayClick(1);
@@ -765,7 +765,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
         }
     }
 
-    if (D_003238D0.trigger & 0x2000) {
+    if (toPad.trigger & 0x2000) {
         TOGetSaveWindow(wk->owner, 0xD, &winCnt);
         if (winCnt == 0) {
             SndPlayClick(3);
@@ -777,10 +777,10 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
     }
 
     oldCur = wk->cursor;
-    if (D_003238D0.repeat & 0x1000) {
+    if (toPad.repeat & 0x1000) {
         wk->cursor -= wk->cols;
     }
-    if (D_003238D0.repeat & 0x4000) {
+    if (toPad.repeat & 0x4000) {
         wk->cursor += wk->cols;
     }
     if (wk->cursor < 0) {
@@ -797,7 +797,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
     wk->selectedItems[wk->selectionIndex] = wk->items[wk->cursor];
     wk->selectedRows[wk->selectionIndex] = wk->cursor;
 
-    if (D_003238D0.trigger & 0x40) {
+    if (toPad.trigger & 0x40) {
         if (wk->selectionIndex > 0) {
             wk->selectedItems[wk->selectionIndex] = 0xFF;
             wk->selectedRows[wk->selectionIndex] = 0xFF;
@@ -817,7 +817,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 0x20) {
+    if (toPad.trigger & 0x20) {
         if (TOCheckBtlCommandUse(wk->owner, wk->selectedItems[wk->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -873,7 +873,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
         return;
     }
 
-    if (g_BtlActionDepth == 0 && (D_003238D0.trigger & 0x10)) {
+    if (g_BtlActionDepth == 0 && (toPad.trigger & 0x10)) {
         int skip = MsMenuGetChrSkipCommand(wk->owner);
         if (skip != 0) {
             SndPlayClick(1);
@@ -893,7 +893,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
         SndPlayClick(3);
     }
 
-    if (D_003238D0.trigger & 4) {
+    if (toPad.trigger & 4) {
         if (g_BtlActionDepth != 0) {
             SndPlayClick(3);
             return;
@@ -911,14 +911,14 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
     }
 
     if (g_BtlActionDepth == 0) {
-        if (D_003238D0.trigger & 0x8000) {
+        if (toPad.trigger & 0x8000) {
             if (MsCheckLeftWindow(wk->owner) > 0) {
                 TOBtlSetNextAction(wk->owner, 0xFFFF);
                 SndPlayClick(1);
                 return;
             }
         }
-        if (D_003238D0.trigger & 0x2000) {
+        if (toPad.trigger & 0x2000) {
             TOGetSaveWindow(wk->owner, 0xD, &winCnt);
             if (winCnt == 0) {
                 SndPlayClick(3);
@@ -931,23 +931,23 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
     }
 
     oldCur = wk->cursor;
-    if ((D_003238D0.hold & 0x9000) != 0x9000
-        && (D_003238D0.hold & 0x3000) != 0x3000
-        && (D_003238D0.hold & 0xC000) != 0xC000
-        && (D_003238D0.hold & 0x6000) != 0x6000) {
-        if (D_003238D0.repeat == 0x1000) {
+    if ((toPad.hold & 0x9000) != 0x9000
+        && (toPad.hold & 0x3000) != 0x3000
+        && (toPad.hold & 0xC000) != 0xC000
+        && (toPad.hold & 0x6000) != 0x6000) {
+        if (toPad.repeat == 0x1000) {
             wk->cursor -= wk->cols;
         }
-        if (D_003238D0.repeat == 0x4000) {
+        if (toPad.repeat == 0x4000) {
             wk->cursor += wk->cols;
         }
-        if (D_003238D0.repeat == 0x8000) {
+        if (toPad.repeat == 0x8000) {
             wk->cursor--;
         }
-        if (D_003238D0.repeat == 0x2000) {
+        if (toPad.repeat == 0x2000) {
             wk->cursor++;
         }
-        if (D_003238D0.repeat == 0x1000 || D_003238D0.repeat == 0x4000) {
+        if (toPad.repeat == 0x1000 || toPad.repeat == 0x4000) {
             if (wk->cursor < 0) {
                 wk->cursor += wk->cols;
             }
@@ -959,7 +959,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
                 }
             }
         }
-        if (D_003238D0.repeat == 0x8000 || D_003238D0.repeat == 0x2000) {
+        if (toPad.repeat == 0x8000 || toPad.repeat == 0x2000) {
             if (wk->cursor < 0) {
                 wk->cursor = 0;
             }
@@ -972,7 +972,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
     wk->selectedItems[wk->selectionIndex] = wk->items[wk->cursor];
     wk->selectedRows[wk->selectionIndex] = wk->cursor;
 
-    if (D_003238D0.trigger & 0x40) {
+    if (toPad.trigger & 0x40) {
         if (wk->selectionIndex > 0) {
             wk->selectedItems[wk->selectionIndex] = 0xFF;
             wk->selectedRows[wk->selectionIndex] = 0xFF;
@@ -992,7 +992,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 0x20) {
+    if (toPad.trigger & 0x20) {
         if (TOCheckBtlCommandUse(wk->owner, wk->selectedItems[wk->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -1047,7 +1047,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 0x40) {
+    if (toPad.trigger & 0x40) {
         if (wk->selectionIndex > 0) {
             wk->selectedItems[wk->selectionIndex] = 0xFF;
             wk->selectedRows[wk->selectionIndex] = 0xFF;
@@ -1067,7 +1067,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 0x20) {
+    if (toPad.trigger & 0x20) {
         if (TOCheckBtlCommandUse(wk->owner, wk->items[wk->cursor]) < 0) {
             SndPlayClick(3);
             return;
@@ -1088,29 +1088,29 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
         return;
     }
 
-    if (D_003238D0.trigger & 4) {
+    if (toPad.trigger & 4) {
         SndPlayClick(3);
         return;
     }
 
     oldCur = wk->cursor;
-    if ((D_003238D0.hold & 0x9000) != 0x9000
-        && (D_003238D0.hold & 0x3000) != 0x3000
-        && (D_003238D0.hold & 0xC000) != 0xC000
-        && (D_003238D0.hold & 0x6000) != 0x6000) {
-        if (D_003238D0.repeat == 0x1000) {
+    if ((toPad.hold & 0x9000) != 0x9000
+        && (toPad.hold & 0x3000) != 0x3000
+        && (toPad.hold & 0xC000) != 0xC000
+        && (toPad.hold & 0x6000) != 0x6000) {
+        if (toPad.repeat == 0x1000) {
             wk->cursor -= wk->cols;
         }
-        if (D_003238D0.repeat == 0x4000) {
+        if (toPad.repeat == 0x4000) {
             wk->cursor += wk->cols;
         }
-        if (D_003238D0.repeat == 0x8000) {
+        if (toPad.repeat == 0x8000) {
             wk->cursor--;
         }
-        if (D_003238D0.repeat == 0x2000) {
+        if (toPad.repeat == 0x2000) {
             wk->cursor++;
         }
-        if (D_003238D0.repeat == 0x1000 || D_003238D0.repeat == 0x4000) {
+        if (toPad.repeat == 0x1000 || toPad.repeat == 0x4000) {
             if (wk->cursor < 0) {
                 wk->cursor += wk->cols;
             }
@@ -1122,7 +1122,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
                 }
             }
         }
-        if (D_003238D0.repeat == 0x8000 || D_003238D0.repeat == 0x2000) {
+        if (toPad.repeat == 0x8000 || toPad.repeat == 0x2000) {
             if (wk->cursor < 0) {
                 wk->cursor = 0;
             }

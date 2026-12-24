@@ -15,7 +15,7 @@ typedef struct {
 
 extern void EgoNode_attach(Arg8B10 *);
 
-void EgoOfsVec_init(register Arg8B10 *a)
+void EgoOfsVec_init_base(register Arg8B10 *a)
 {
     EgoNode_attach(a);
     a->obj->p3C = a->p8;

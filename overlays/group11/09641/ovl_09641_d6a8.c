@@ -58,7 +58,7 @@ typedef struct {
     float f08;
 } Arg1168;
 
-extern EgoClass g_vtable_1168; /* EgoCam */
+extern EgoClass g_ego_cam_class; /* EgoCam */
 extern int MsEffectCameraGet(int, int, int);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraResetMove(s32, int);
@@ -95,7 +95,7 @@ int EgoCam_init(Arg1168 *a)
     u8 *v;
     float f;
 
-    n->klass = &g_vtable_1168;
+    n->klass = &g_ego_cam_class;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

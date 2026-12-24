@@ -11,8 +11,8 @@ typedef struct {
     EgoTask *task;
 } QueueOrbit;
 
-extern EgoTaskTag D_01B00A70;
-extern EgoNode D_01B00A88;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
 
 void EgoTask_init(StartOrbit *);
 void EgoTaskTag_push_back(QueueOrbit *);
@@ -30,12 +30,12 @@ void aerospark_orbit_streams_start(OrbitWork *work, const float *end, const floa
     args.init.work = work;
     EgoTask_init(&args.init);
 
-    args.enqueue.queue = &D_01B00A70;
+    args.enqueue.queue = &g_task_tag;
     args.enqueue.task = &work->task;
     EgoTaskTag_push_back(&args.enqueue);
 
-    args.orbit.node = &D_01B04BF0;
-    args.orbit.parent = &D_01B00A88;
+    args.orbit.node = &g_orbit_circle;
+    args.orbit.parent = &g_scene_root;
     args.orbit.end = end;
     args.orbit.start = start;
     EgoCirLine_init(&args.orbit);

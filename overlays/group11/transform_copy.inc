@@ -2,7 +2,7 @@
     EgoNode *n = &target->node;
     EgoNode *p = args->parent;
 
-    n->klass = &D_01B023A0;
+    n->klass = &g_ego_fix_mat_class;
     n->mark = 0xFF;
     n->last = n;
     n->first = n;

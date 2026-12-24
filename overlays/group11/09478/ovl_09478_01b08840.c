@@ -1,8 +1,8 @@
 #include "paired_scene.h"
 #include "ovl_resident.h"
 
-extern Scene9478 *D_01B102F0;
-extern u8 D_01B102B0[];
+extern Scene9478 *g_scene;
+extern u8 g_motion_seq[];
 
 extern void effect_task_free(void *);
 extern void effect_target_set_org_mtx(int, int);
@@ -14,7 +14,7 @@ extern void effect_camera_free(void);
 
 void zanmato_finish_camera_restore(void)
 {
-    Scene9478 *s0 = D_01B102F0;
+    Scene9478 *s0 = g_scene;
     P8Task *p = s0->scene.reflectionTask;
 
     if (p != 0) {
@@ -22,7 +22,7 @@ void zanmato_finish_camera_restore(void)
         s0->scene.reflectionTask = 0;
     }
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(D_01B102B0, 0);
+    effect_motion_seq_end(g_motion_seq, 0);
     effect_target_set_visible(-1, 1);
     effect_set_other_allies_visible(1);
     effect_set_opponents_visible(1);

@@ -29,8 +29,8 @@ typedef struct {
     u8 pad44[0xC];
 } Coin50;
 
-extern Coin50 *D_01B0612C;
-extern u8 D_01B06540[];
+extern Coin50 *g_bouncing_coins;
+extern u8 g_particle_mgr[];
 
 extern void particle_mgr_free(void *, void *);
 
@@ -52,7 +52,7 @@ static inline void wrap_add(float *p, float d)
 
 void spare_change_bounce_coins_task(void)
 {
-    Coin50 *c = D_01B0612C;
+    Coin50 *c = g_bouncing_coins;
     s32 i;
     s32 div20 = 20;
 
@@ -67,7 +67,7 @@ void spare_change_bounce_coins_task(void)
         o = c->p20;
         if (c->state == 1) {
             if (--c->timer == 0) {
-                particle_mgr_free(D_01B06540, o);
+                particle_mgr_free(g_particle_mgr, o);
                 continue;
             }
             alpha = (u16)((c->timer << 12) / div20);

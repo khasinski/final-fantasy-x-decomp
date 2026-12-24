@@ -19,7 +19,7 @@ GsAdPacket *MenuDraw_Bar(GsAdPacket *q, int n, TkSpr *src, int x, int y);
 GsAdPacket *MenuDraw_Bar2(GsAdPacket *q, int n1, int n, TkSpr *src, int x, int y);
 GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w2);
 
-u32 func_002454C0(void) { return 0x1D57B00; }
+u32 TkMenuGetSaveFileBuffer(void) { return 0x1D57B00; }
 
 void *TkMenuGetBuildDateStringB(void) {
     return g_TkMenuBuildDateStringB;
@@ -319,7 +319,7 @@ void TkMenuDrawSp3ThreeSegmentBar(int a, int b, int c, int d)
 
 void TkMenuDrawBarCaps_thunk(int a0, int a1, int a2) { TkMenuDrawBarCaps(a0, a1, a2); }
 
-void func_00246218(int a0, int a1, int a2) { TkMenuDrawBarCaps(a0, a1, a2); }
+void TkMenuDrawBarCaps_thunk2(int a0, int a1, int a2) { TkMenuDrawBarCaps(a0, a1, a2); }
 
 void TkMenuDrawSp30(int a0, int a1, int a2) { TkMenuDrawSp3(a0, a1, 0); }
 

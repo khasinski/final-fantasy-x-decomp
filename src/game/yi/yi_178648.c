@@ -11,7 +11,7 @@ void yiSendGifDma(sptr a, s32 b) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     temp_2 = sceDmaGetChan(2);
     sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
@@ -20,7 +20,7 @@ void yiSendGifDma(sptr a, s32 b) {
     DMA_SET_NORMAL_MODE(temp_2);
     FlushCache(0);
     sceDmaSendN(temp_2, (void *)a, b);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void yiSendTexPacket(sptr a) {

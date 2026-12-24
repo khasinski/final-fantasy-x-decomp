@@ -1,19 +1,19 @@
 #include "model_particle_scene.h"
 
-extern u32 D_01B0A858;
-extern P8PppMgr D_01B0A860[];
-extern void *D_01B0A8A4;
-extern ParticleScene9607 *D_01B0A988;
+extern u32 g_effect_id;
+extern P8PppMgr g_particle_mgr[];
+extern void *g_ppp_packet_buf;
+extern ParticleScene9607 *g_scene_work;
 
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
 void model_particle_scene_particles_task(P8Task *task)
 {
-    ParticleScene9607 *scene = D_01B0A988;
+    ParticleScene9607 *scene = g_scene_work;
 
-    if (particle_mgr_update(D_01B0A860, D_01B0A8A4) == 1) {
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1) {
         if (scene->finished == 1) {
-            MsEffectTerminate(D_01B0A858);
+            MsEffectTerminate(g_effect_id);
         }
     }
 }

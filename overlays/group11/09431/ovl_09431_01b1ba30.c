@@ -95,7 +95,7 @@ loop:
         ego_add_ivec_detach(&missile->spin);
         ego_add_ivec_free(&missile->spin);
         missile->scale.v.w *= ((frnd() - 0.99f) * 0.8f + 0.4f) * 1000.0f;
-        ego_part_init(&missile->part, &D_01B00B28, &missile->mat, D_01B2E0D4, &D_01B2E0A8, 5);
+        ego_part_init(&missile->part, &g_effect_root, &missile->mat, g_particle_cfg, &g_particle_heap_mgr, 5);
         length = missile->scale.v.w;
         ego_shake_start(missile->shake, length, length * 3.0f, length * 3.0f, length * 7.0f, 20.0f, 0);
         missile->state++;

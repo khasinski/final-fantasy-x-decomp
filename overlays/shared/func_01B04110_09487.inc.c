@@ -12,7 +12,7 @@ int SHARED_FN(void)
         SHARED_S2 -= 1.0f / SHARED_S3;
     }
     CLAMP_UNIT(SHARED_S2);
-    Ch_SetTransparent(D_01B00658, SHARED_S2, 0);
+    Ch_SetTransparent(g_reaper_chr, SHARED_S2, 0);
     SHARED_S4(SHARED_S2);
     if (SHARED_S2 == 0.0f) {
         SHARED_S5 = 1;

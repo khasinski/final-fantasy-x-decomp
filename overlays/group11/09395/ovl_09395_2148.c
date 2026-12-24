@@ -11,19 +11,19 @@ typedef struct {
     float v[16];
 } Mat4_2148;
 
-extern float D_01B00958;
-extern void *D_01B009C8;
-extern HeapCfg *D_01B009D0;
-extern u8 D_01B009D8[];
-extern Slot80 D_01B00C90[];
-extern s32 D_01B00F58;
-extern s32 D_01B00F60[];
-extern Vec4_2148 D_01B01020[];
-extern Mat4_2148 D_01B01050[];
-extern Mat4_2148 D_01B01110[];
-extern float D_01B011D0[];
-extern float D_01B011E0[];
-extern const s32 D_01B011EC;
+extern float g_soul_part_scale;
+extern void *g_sound_cue_1;
+extern HeapCfg *g_particle_cfg;
+extern u8 g_particle_heap_mgr[];
+extern Slot80 g_soul_parts[];
+extern s32 g_target_count;
+extern s32 g_target_death_flags[];
+extern Vec4_2148 g_soul_positions[];
+extern Mat4_2148 g_soul_path_spline_tables[];
+extern Mat4_2148 g_soul_path_points[];
+extern float g_soul_path_t[];
+extern float g_soul_path_step[];
+extern const s32 g_flash_frames;
 
 extern void op_spline_xyz(void *, void *, void *, s32, float);
 extern void op_oef2_se_3d_move(void *, void *, s32);
@@ -34,35 +34,35 @@ s32 mega_death_soul_spline_update(Slot80 *s3)
     s32 i;
     float f;
 
-    idx = s3 - D_01B00C90;
-    if (idx > D_01B00F58 - 1) {
+    idx = s3 - g_soul_parts;
+    if (idx > g_target_count - 1) {
         return 0;
     }
-    if (D_01B00F60[idx] == 0) {
+    if (g_target_death_flags[idx] == 0) {
         return 0;
     }
     i = idx;
     {
-        float *p11d0 = &D_01B011D0[idx];
-        *p11d0 += D_01B011E0[i];
+        float *p11d0 = &g_soul_path_t[idx];
+        *p11d0 += g_soul_path_step[i];
         if (*p11d0 > 1.0f) {
             *p11d0 = 1.0f;
         }
-        op_spline_xyz(&D_01B01020[idx], &D_01B01110[idx], &D_01B01050[i], 4, *p11d0);
+        op_spline_xyz(&g_soul_positions[idx], &g_soul_path_points[idx], &g_soul_path_spline_tables[i], 4, *p11d0);
     }
-    D_01B01020[i].v[3] = 1.0f;
-    sceVu0CopyVector(&s3->pose.position.x, &D_01B01020[i]);
-    f = D_01B00958;
+    g_soul_positions[i].v[3] = 1.0f;
+    sceVu0CopyVector(&s3->pose.position.x, &g_soul_positions[i]);
+    f = g_soul_part_scale;
     s3->pose.scale[2] = s3->pose.scale[1] = s3->pose.scale[0] = f;
     s3->pose.scale[3] = 1.0f;
-    if (D_01B011EC != 0) {
+    if (g_flash_frames != 0) {
         s3->scale[3] = (u16)(s3->scale[3] * 0.80000002f);
     }
     pppSetMatrix(s3);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     {
-        void *p9d8 = D_01B009D8;
+        void *p9d8 = g_particle_heap_mgr;
         HeapMgr **p6a = &g_PppCurrentHeapMgr;
         *p6a = p9d8;
         if (_pppRunPart(s3, PARTICLE_STEP_CALLBACKS) != 0) {
@@ -70,17 +70,17 @@ s32 mega_death_soul_spline_update(Slot80 *s3)
             _pppAllFreePObject(s3);
             idx = 0x1000;
             *p6a = p9d8;
-            _pppStartPart(s3, idx, PARTICLE_PART(D_01B009D0->parts, 3), 1);
+            _pppStartPart(s3, idx, PARTICLE_PART(g_particle_cfg->parts, 3), 1);
         }
     }
     for (i = 0; i < 3; i++) {
-        if (i > D_01B00F58 - 1) {
+        if (i > g_target_count - 1) {
             break;
         }
-        if (D_01B00F60[i] != 0 && D_01B011D0[i] != 1.0f) {
+        if (g_target_death_flags[i] != 0 && g_soul_path_t[i] != 1.0f) {
             return 1;
         }
     }
-    op_oef2_se_3d_move(D_01B009C8, &D_01B01020[i], 0x100);
+    op_oef2_se_3d_move(g_sound_cue_1, &g_soul_positions[i], 0x100);
     return 0;
 }

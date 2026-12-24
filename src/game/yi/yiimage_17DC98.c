@@ -298,7 +298,7 @@ int yiImage_AllocUploadClut(YiRenderWork *ctx, YiImage *d, void *clut) {
         return 0;
     }
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(buf, clut);
     NO_RESULT;
 }
@@ -835,10 +835,10 @@ int yiImage_readonlyTIM1(YiRenderWork *s, YiImage *img)
     }
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(buf, img->texData);
     yiImage_AllocUploadClut(s, img, img->clutData);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     yiImage_BuildTexRegs(s, img);
     img->flags |= 0x10;
     return 0;
@@ -855,7 +855,7 @@ int yiImage_Upload(YiRenderWork *s, YiImage *img)
     }
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(buf, img->texData);
     yiImage_AllocUploadClut(s, img, img->clutData);
     yiImage_BuildTexRegs(s, img);
