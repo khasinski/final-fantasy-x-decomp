@@ -357,6 +357,39 @@ typedef struct MonsterData {
     u8 text[1];
 } MonsterData;
 
+/* Record of a monster in the help menu, 0x1D8 bytes; g_KernelSlotRecords points at the array read from disc.
+ * 0x00 is laid out as MonsterData, 0x80 as BtlItemSlot; the member names are taken over from there. */
+typedef struct KernelSlotRecord {
+    u8  pad_00[0x14];
+    s32 maxHp;            /* MonsterData.hp */
+    u8  pad_18[8];
+    u8  stats[8];         /* 0x20, strength .. accuracy */
+    u8  pad_28[3];
+    u8  elements[4];      /* 0x2B, absorb, null, resist, weak */
+    u8  statusResist[25]; /* 0x2F */
+    u8  pad_48[6];
+    u16 extraStatusResist; /* 0x4E */
+    u8  pad_50[0x30];
+    u16 gil;              /* 0x80 */
+    u16 ap[2];
+    u8  pad_86[2];
+    u8  dropRates[2];     /* 0x88 */
+    u8  stealRate;
+    u8  equipmentRate;
+    BattleDropTable drops[2]; /* 0x8C, normal, overkill */
+    u16 stealItems[2];    /* 0xA4 */
+    u8  stealQuantities[2];
+    u16 bribeItem;        /* 0xAA; its text comes from Kernel_GetAbilityName here */
+    u8  pad_AC;           /* bribeQuantity */
+    u8  slotRollBase;
+    u8  pad_AE[3];
+    u8  abilityRollBase;  /* 0xB1 */
+    u16 equipmentAbilities[7][2][8]; /* 0xB2, owner, weapon/armor, ability */
+    u8  pad_192[2];
+    s32 gilCost;          /* 0x194, padding in BtlItemSlot */
+    u8  name[0x40];       /* 0x198 */
+} KernelSlotRecord;
+
 /* The same character slot owns a monster bundle or a sound bank. */
 typedef struct BattleSoundBank {
     s32 sectionCount;
