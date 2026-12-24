@@ -11,6 +11,8 @@
 #include "ffx/gs_regs.h"
 #include "ffx/gs_psm.h"
 #include "ffx/op_pad.h"
+#include "ffx/message_codes.h"
+#include "ffx/menu_screens.h"
 
 int get_hdd_inst_info_thunk(void) {
     return get_hdd_inst_info();
@@ -145,6 +147,18 @@ u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadTrg(void);
 u16 TOMenuGetControlPadRep(void);
 int SaMenu_loadSbinTextures(sptr);
+
+static inline void setRecordValues(SaMenuRecord *record)
+{
+    if (record->pairCount != 0) {
+        s32 *pair = g_SaMenuValuePairs[record->firstPair];
+        int k;
+
+        for (k = 0; k < record->pairCount; k++, pair += 2) {
+            g_SaMenuValueSlots[pair[0]].w = pair[1];
+        }
+    }
+}
 
 void MenuCursorBlocked(void)
 {
@@ -317,14 +331,7 @@ void MenuCursorStep(SaMenuValue *result)
                                         ResetRecords();
                                     }
                                     g_SaMenuCurRecordOffset = g_SaMenuCurList - g_SaMenuData;
-                                    if (record->pairCount != 0) {
-                                        s32 *tbl = g_SaMenuValuePairs[record->firstPair];
-                                        int k;
-
-                                        for (k = 0; k < record->pairCount; k++, tbl += 2) {
-                                            g_SaMenuValueSlots[tbl[0]].w = tbl[1];
-                                        }
-                                    }
+                                    setRecordValues(record);
                                     g_SaMenuPad = 0;
                                     g_SaMenuPadTrg = 0;
                                     g_SaMenuPadRep = 0;
@@ -753,19 +760,19 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
             yiAssert(0, g_AssertErrPrefix, g_MsgBufferOverMsg);
         }
         c = *src++;
-        if (c == 0) {
+        if (c == MESSAGE_END) {
             break;
         }
-        if (c < 0x30 && c != 3) {
+        if (c < 0x30 && c != MESSAGE_NEWLINE) {
             u8 second = *src++;
             u32 code = (second << 8) + c;
 
             if (code == TEXT_CODE_HIGHLIGHT) {
                 g_MenuListTextCodeFlag = 1;
-            } else if (c == 0x13 && (u32)(second - 0x30) < 8) {
+            } else if (c == MESSAGE_MACRO_CHARACTER && (u32)(second - 0x30) < 8) {
                 *dst++ = c;
                 *dst++ = second;
-            } else if (c == 0xB && ((u32)(second - 0x30) < 0x1A || second == 0x60)) {
+            } else if (c == MESSAGE_BUTTON && ((u32)(second - 0x30) < 0x1A || second == 0x60)) {
                 *dst++ = c;
                 *dst++ = second;
             } else if (code == TEXT_CODE_IF) {
@@ -826,10 +833,10 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
 
                     for (;;) {
                         c = *src++;
-                        if (c == 0) {
+                        if (c == MESSAGE_END) {
                             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
-                        if (c < 0x30 && c != 3) {
+                        if (c < 0x30 && c != MESSAGE_NEWLINE) {
                             second = *src++;
                             code = (second << 8) + c;
                             if (nest <= 0) {
@@ -870,10 +877,10 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
 
                     for (;;) {
                         c = *src++;
-                        if (c == 0) {
+                        if (c == MESSAGE_END) {
                             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
-                        if (c < 0x30 && c != 3) {
+                        if (c < 0x30 && c != MESSAGE_NEWLINE) {
                             second = *src++;
                             code = (second << 8) + c;
                             if (code == TEXT_CODE_IF) {
@@ -1137,20 +1144,20 @@ void menu_list_draw(void)
                 record->scrollX.f += record->speedX;
                 record->scrollY.f += record->speedY;
                 if (x < -w) {
-                    x += 0x200 + w;
-                    record->scrollX.f += (float)w + 512.0f;
+                    x += MENU_SCREEN_W + w;
+                    record->scrollX.f += (float)w + (float)MENU_SCREEN_W;
                 }
-                if (x > 0x200) {
-                    x -= 0x200 + w;
-                    record->scrollX.f -= (float)w + 512.0f;
+                if (x > MENU_SCREEN_W) {
+                    x -= MENU_SCREEN_W + w;
+                    record->scrollX.f -= (float)w + (float)MENU_SCREEN_W;
                 }
                 if (y < -h) {
-                    y += 0x1A0 + h;
-                    record->scrollY.f += (float)h + 416.0f;
+                    y += MENU_SCREEN_H + h;
+                    record->scrollY.f += (float)h + (float)MENU_SCREEN_H;
                 }
-                if (y > 0x1A0) {
-                    y -= 0x1A0 + h;
-                    record->scrollY.f -= (float)h + 416.0f;
+                if (y > MENU_SCREEN_H) {
+                    y -= MENU_SCREEN_H + h;
+                    record->scrollY.f -= (float)h + (float)MENU_SCREEN_H;
                 }
                 break;
             case SCROLL_SLIDE_IN:
@@ -1444,6 +1451,14 @@ void ResetRecords(void)
     }
 }
 
+static inline void selectRecord(SaMenuRecord *record, int i)
+{
+    g_SaMenuCurRecord = record;
+    g_SaMenuCurList = i;
+    g_SaMenuCurRecordOffset = i - g_SaMenuData;
+    setRecordValues(record);
+}
+
 void FindRecordFlagged(void)
 {
     int i;
@@ -1463,17 +1478,7 @@ void FindRecordFlagged(void)
         ResetRecords();
         for (j = 0; j < count; j++, record++) {
             if (record->flags & 1) {
-                g_SaMenuCurRecord = record;
-                g_SaMenuCurList = i;
-                g_SaMenuCurRecordOffset = i - g_SaMenuData;
-                if (record->pairCount != 0) {
-                    s32 *pair = g_SaMenuValuePairs[record->firstPair];
-                    int k;
-
-                    for (k = 0; k < record->pairCount; k++, pair += 2) {
-                        g_SaMenuValueSlots[pair[0]].w = pair[1];
-                    }
-                }
+                selectRecord(record, i);
                 return;
             }
         }
@@ -1500,17 +1505,7 @@ void FindRecordAt(void)
         ResetRecords();
         for (j = 0; j < count; j++, record++) {
             if (record == target) {
-                g_SaMenuCurRecord = record;
-                g_SaMenuCurList = i;
-                g_SaMenuCurRecordOffset = i - g_SaMenuData;
-                if (record->pairCount != 0) {
-                    s32 *pair = g_SaMenuValuePairs[record->firstPair];
-                    int k;
-
-                    for (k = 0; k < record->pairCount; k++, pair += 2) {
-                        g_SaMenuValueSlots[pair[0]].w = pair[1];
-                    }
-                }
+                selectRecord(record, i);
                 return;
             }
         }
@@ -1836,8 +1831,8 @@ void menu_list_drawShape(u8 *pkt, SaMenuRecord *record, int x, int y)
     SET_AD(&p[6], 0, GS_REG_PABE);
     SET_AD(&p[7], 0, GS_REG_TEX1_1);
     SET_AD(&p[8], SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 6), 0x413413);
-    x += 0x700;
-    y += 0x730;
+    x += MENU_ORIGIN_X;
+    y += MENU_ORIGIN_Y;
 
     {
         u32 one = 0x3F800000;
@@ -1890,8 +1885,8 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
     SET_AD(&p[8], SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 6), 0x413413);
     p[0].w.w0 = DMA_TAG_CNT(14);
 
-    x += 0x700;
-    y += 0x730;
+    x += MENU_ORIGIN_X;
+    y += MENU_ORIGIN_Y;
 
     {
         u32 z = 0xFFFFFF;
@@ -1918,8 +1913,8 @@ void HddKabe_FramePacket(ToGifQword *p, int x, int y, int w, int h)
     SET_AD(&p[5], 0, GS_REG_TEX1_1);
     SET_AD(&p[6], SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_BLEND, 0, 8), 0x41414141);
 
-    x += 0x700;
-    y += 0x730;
+    x += MENU_ORIGIN_X;
+    y += MENU_ORIGIN_Y;
 
     SET_W4(&p[7], 0x20, 0x20, 0x20, 0x40);
     SET_W4(&p[8], (x - 4) << 4, (y - 4) << 4, 0xFFFFFF, 0);
