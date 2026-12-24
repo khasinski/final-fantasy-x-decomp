@@ -66,11 +66,11 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             tt = dptofp(dpadd(e, fptodp(ph)));
             {
                 /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
-                float *r6 = table;
-                register float *r4 __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
-                float *r5 = spl;
-                int r7 = n;
-                op_spline_xyz(r4, tt, r5, r6, r7);
+                float *tbl = table;
+                register float *dst __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
+                float *pts = spl;
+                int count = n;
+                op_spline_xyz(dst, tt, pts, tbl, count);
             }
         }
         pv[3] = 1.0f;
@@ -249,38 +249,38 @@ void op_pad_set(int pad, int unused_arg, u16 in)
 
 void func_002EA328(int) __attribute__((noreturn));
 
-void *op_spr_alloc(s32 a) {
+void *op_spr_alloc(s32 size) {
     s32 idx = g_OpScratchStackIdx;
-    sptr v6;
-    sptr v7;
+    sptr address;
+    sptr end;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = g_OpScratchStack.address[idx];
-        v7 = v6 + a;
-        if (v7 <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
+        address = g_OpScratchStack.address[idx];
+        end = address + size;
+        if (end <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
             idx++;
             g_OpScratchStackIdx = idx;
-            g_OpScratchStack.address[idx] = v7;
-            return (void *)v6;
+            g_OpScratchStack.address[idx] = end;
+            return (void *)address;
         }
     }
-    *(s32 *)0x70003FE0 = a;
+    *(s32 *)0x70003FE0 = size;
     MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
 
-sptr op_spr_rev_alloc(s32 arg0) {
+sptr op_spr_rev_alloc(s32 size) {
     s32 idx = g_OpSprTailTop;
-    sptr v6;
-    sptr v4;
+    sptr top;
+    sptr address;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = g_OpSprTailStack.address[idx];
-        v4 = v6 - arg0;
-        if (v4 >= (sptr)g_OpScratchStack.address[idx]) {
+        top = g_OpSprTailStack.address[idx];
+        address = top - size;
+        if (address >= (sptr)g_OpScratchStack.address[idx]) {
             idx++;
             g_OpSprTailTop = idx;
-            g_OpSprTailStack.address[idx] = v6;
-            return v4;
+            g_OpSprTailStack.address[idx] = top;
+            return address;
         }
     }
     DebugPrintf(g_OpSprRevAllocErrMsg);
@@ -320,15 +320,15 @@ void op_spr_rev_free(s32 n) {
     *(s32 *)0 = 0;
 }
 
-s32 op_spr_rev_check(s32 arg0) {
-    if (arg0 + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
+s32 op_spr_rev_check(s32 size) {
+    if (size + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
         return -1;
     }
     return 0;
 }
 
-s32 op_spr_check(s32 arg0) {
-    if ((sptr)&g_OpSprTailStack - arg0 < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
+s32 op_spr_check(s32 size) {
+    if ((sptr)&g_OpSprTailStack - size < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
         return -1;
     }
     return 0;
