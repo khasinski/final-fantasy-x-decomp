@@ -1,12 +1,9 @@
-#include "particle_projectile.h"
+#include "scene.h"
 #include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern s32 g_throw_bones[];
 extern s32 g_coin_values[];
@@ -14,9 +11,7 @@ extern s32 g_coin_particle_ids[];
 extern float g_coin_impact_scales[];
 extern u8 g_coin_throw_sound_cmds[];
 extern P8PObj g_path_particles[];
-extern CoinEffect *g_coins;
 extern u8 g_coin_throw_sound_seq[];
-extern P8PppMgr g_particle_mgr[];
 extern u8 g_effect_oef2_data[];
 
 extern s32 effect_target_get_chr_id(s32);
@@ -84,7 +79,7 @@ void spare_change_uw_throw_coins_task(P8Task *task)
         s6 = 0;
     }
 
-    mgr = g_particle_mgr;
+    mgr = &g_particle_mgr;
     if (s6 > 0) {
         s32 step;
         s32 delay;
@@ -137,7 +132,7 @@ void spare_change_uw_throw_coins_task(P8Task *task)
         if (fs0f < coin->flight.target[1]) {
             coin->flight.target[1] = fs0f;
         }
-        coin->flight.manager = g_particle_mgr;
+        coin->flight.manager = &g_particle_mgr;
         coin->flight.delay = -1;
         coin->flight.onMove = particle_step_euler_angles_cb;
         coin->flight.onHit = spare_change_uw_coin_hit_cb;

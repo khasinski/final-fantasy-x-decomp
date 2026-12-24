@@ -1,12 +1,8 @@
 #include "common.h"
+#include "ffx/gs_env.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    unsigned long q[22];
-} Copy176_09229_04f8;
-
-extern Copy176_09229_04f8 g_GsEnvInitPacket;
-extern Copy176_09229_04f8 g_gs_env_restore_packet;
+extern GsEnvPacket g_gs_env_restore_packet;
 
 void earthquake_restore_gs_env(void)
 {

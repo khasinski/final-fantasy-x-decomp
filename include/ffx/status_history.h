@@ -19,7 +19,7 @@ extern MenuPos g_TkMn2MainPlatePos;
 extern s16 g_TkMn2MainPlateHeight;
 extern SifDmaTransfer g_SqsSifDmaTransfers[2];
 extern int g_SqsSifDmaId;
-void TOMenuDrawStatusPlayerPlate(int a, int b, int c);
+void TOMenuDrawStatusPlayerPlate(int chr, int x, int y);
 u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadRep(void);
 u16 TOMenuGetControlPadTrg(void);
@@ -57,12 +57,12 @@ extern SqsStreamStatus g_SqsStraightStreamStatus;
 extern char g_SqsStraightPlaybackIndexFmt[];
 long __divdi3(long a, long b); /* libgcc: 64-bit divide */
 
-void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
-void *TOAdpStrFontMCode(void *a, u8 *s, int c, int d, int e, int f, int g, int h, int i);
-u8 *TOAddPktMesValueRGBA(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
+void *TOAddPktBaseMesFontRGBA(void *list, void *text, int x, int y, int clut, int r, int g, int b, int a);
+void *TOAdpStrFontMCode(void *list, u8 *text, int x, int y, int clut, int r, int g, int b, int a);
+u8 *TOAddPktMesValueRGBA(void *list, int value, int x, int y, int clut, int r, int g, int b, int a);
 
-void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
-void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
+void *TOAddPktBaseMesFontPlain(void *list, void *text, int x, int y);
+void *TOAddPktBaseMesFontLClutRGBA(void *list, int id, void *text, int x, int y, int clut, int r, int g, int b, int a);
 extern char g_AbmapDumpBytesHeaderFmt[];
 extern char g_AbmapDumpBytesByteNewlineFmt[];
 extern char g_AbmapDumpBytesByteFmt[];
@@ -74,7 +74,7 @@ extern HeapMgr g_AbmapHeapMgr[];
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppFpWoodMatrix[];
 
-u8 *TOAdpValueFontLClutRightRGBA(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
+u8 *TOAdpValueFontLClutRightRGBA(void *list, int value, int x, int y, int clut, int r, int g, int b, int a);
 
 extern u8 g_AbmapKindSizeIndexTable[];
 int AbmapRangesOverlap(float a, float b, float c, float d);

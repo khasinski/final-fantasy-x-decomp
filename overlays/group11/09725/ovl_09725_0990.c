@@ -46,7 +46,7 @@ int icefall_uw_scene_init(void)
     g_ppp_packet_buf = heap + 0x40000;
     g_env_tri_packet_buf = heap + 0x120000;
     mgr = &g_particle_mgr;
-    mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_pick_weighted_hits(order);
     obj = g_hit_particles;

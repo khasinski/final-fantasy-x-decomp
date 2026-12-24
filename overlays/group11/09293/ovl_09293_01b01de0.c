@@ -6,11 +6,6 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct Ovl09293Sub {
-    u8 pad00[0x14];
-    s16 h14;
-    s16 h16;
-} Ovl09293Sub;
 
 typedef struct Ovl09293Node {
     u_long128 q00;
@@ -72,22 +67,22 @@ void death_effect_update_task(P8Task *a0)
     }
 }
 
-void death_blade_spark_emitter_task(Ovl09293Sub *a0)
+void death_blade_spark_emitter_task(P8Task *a0)
 {
     float pos[4];
     ShapeParticle *p;
     int i;
 
-    if (a0->h14 != 0) {
-        a0->h14--;
+    if (a0->arg.half[0] != 0) {
+        a0->arg.half[0]--;
         return;
     }
     {
-        int v = (u16)a0->h16 - 1;
+        int v = (u16)a0->arg.half[1] - 1;
         int t = v << 16;
         /* DEBT(ORDER): Keep v separate from t so sh fills the branch delay slot. */
         __asm__("");
-        a0->h16 = v;
+        a0->arg.half[1] = v;
         if (t == 0) {
             effect_task_free();
             return;
@@ -137,7 +132,7 @@ void death_blade_spark_emitter_task(Ovl09293Sub *a0)
     }
 }
 
-void death_sync_par_to_bone45_cb(u8 *a0)
+void death_sync_par_to_bone45_cb(P8PObj *a0)
 {
     float pos[4];
 
@@ -145,16 +140,16 @@ void death_sync_par_to_bone45_cb(u8 *a0)
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     pos[3] = 1.0f;
-    effect_target_get_bone_pos(-1, 0x45, pos, (float *)(a0 + 0xD0));
-    effect_target_get_bone_mtx_unscaled(-1, 0x45, a0 + 0x80);
-    a0[0x126] = 2;
+    effect_target_get_bone_pos(-1, 0x45, pos, a0->trans.f);
+    effect_target_get_bone_mtx_unscaled(-1, 0x45, a0->basis.mtx);
+    a0->mode = 2;
 }
 
-void death_aura_activate_cb(u8 *a0)
+void death_aura_activate_cb(P8PObj *a0)
 {
     g_dissolve_started = 1;
-    *(void (**)(void))(a0 + 0x100) = death_aura_start_fade_out_cb;
-    *(int *)(a0 + 0x11C) = 0x50;
+    a0->on_frame = (P8PObjFn)death_aura_start_fade_out_cb;
+    a0->trigger = 0x50;
 }
 
 void death_aura_start_fade_out_cb(void)

@@ -33,7 +33,7 @@ void AtelEnterMenuCallback(int unusedMode)
     AtelSetMenuExecStatus(1);
     Atel_ResetMsgWindowBank(1);
     TkMenuInitDummyControler();
-    EE_PROTO(void (*)(int), AtelSetOverlayStatus)(3);
+    EE_PROTO(void (*)(int), AtelSetOverlayStatus)(3); /* a plain call at the end becomes a jump */
 }
 
 void AtelSetSaveLocationArea(int v)

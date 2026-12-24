@@ -196,9 +196,6 @@ typedef struct {
     float colorStep[4];
 } OppTrailDrawState;
 
-/* DEBT(CAST): A byte pointer load keeps the pool spill after the slot lookup. */
-#define TRAIL_SLOT(th) ((ScriptSub *)*(u8 **)((u8 *)(th) + offsetof(ScriptThread, sub)))
-
 /* Start colour and colour step of a trail. The colour of the end is a variable of the caller. */
 #define INIT_TRAIL_COLOR(w, start, end, count, first, endColor) { \
     u32 startColor; \
@@ -242,7 +239,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     u32 stored;
     u32 oldest;
     int count;
-    int first; /* first segment that is drawn; in the draw loop the capacity of the ring */
+    int first; /* first segment that is drawn */
     int phaseStep;
     OpFifoPoint *from; /* the older end of a segment */
     u32 offset;
@@ -303,14 +300,13 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     packet = pool->packetCursor;
     left = count - first;
     if (left > 0) {
-        for (first = fifo->capacity;; first = fifo->capacity) {
-        search:
+        for (;;) {
             previous = (u16)(index - 1);
-            next = &points[previous % first];
+            next = &points[previous % fifo->capacity];
             value = next->point.distance.value;
             if (distance <= value) {
                 long z;
-                offset = index % first;
+                offset = index % fifo->capacity;
                 from = points;
                 offset *= sizeof(OpFifoPoint);
                 __asm__("" : : "r"(scratchpad)); /* DEBT(FAKE): preserve the dead scratchpad address load in a0 */
@@ -344,14 +340,13 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
                 if (i < left) {
                     continue;
                 }
-                goto done; /* DEBT(GOTO): leaves both the segment and the search */
+                goto done; /* DEBT(GOTO): with a break here gcc puts the second half of the loop first */
             }
             index = previous;
             passed++;
-            if (passed < fifo->count) {
-                goto search; /* DEBT(GOTO): the next older point, same segment */
+            if (passed >= fifo->count) {
+                break;
             }
-            break;
         }
     }
 done:

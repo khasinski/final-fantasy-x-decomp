@@ -1486,7 +1486,7 @@ int Native_7087_btlSoundEffectFade(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     int h = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1);
     int r = 0;
     if (h >= 0) {
-        r = EE_PROTO(int (*)(), MsChrSeFade)(h, y, x);
+        r = MsChrSeFade(h, y, x);
     }
     return r;
 }

@@ -1,4 +1,8 @@
 /* tu_232 0x20cc98-0x20d058: low; meswin (config/tu_map.tsv) */
+/* File loading for the menus and message windows: reads one file of a disc file group into newly allocated memory, or
+ * starts a read into a given buffer and lets the caller poll for its end. The startup of the interface loads the
+ * fonts and menu textures with it, and the first-read step of the menu loads its data in the background. One unused
+ * function uploads a file straight to GS memory. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/menu_queue.h"
@@ -84,10 +88,10 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
     user_free(pkt, 2);
 }
 
-int TODVDFileGetSize(int a)
+int TODVDFileGetSize(int id)
 {
     g_CdSys.f10(0x12);
-    return g_CdSys.f14(a);
+    return g_CdSys.f14(id);
 }
 
 void *TOMeswinGetBuildDateString(void)

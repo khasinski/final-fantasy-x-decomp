@@ -1,31 +1,9 @@
 /* PAL 0x01B01B78, container 09341. Effect state dispatcher. */
-struct Oef2Hdr;
+#include "ego_chr_ovr.h"
+#include "ego_chr_mat2.h"
 #include "ego_init.h"
+#include "color_transition.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    EgoTask task;
-    u32 state; /* 0x18 */
-    u8 pad1C[0x0C];
-    s32 timer; /* 0x28 */
-} OvlObj1B78;
-
-typedef struct {
-    EgoNode node;
-    u8 pad1C[4];
-    EgoFloat4 color0; /* 0x20 */
-    EgoFloat4 color1; /* 0x30 */
-} EgoFlash;
-
-typedef struct {
-    EgoVec base;
-    u8 pad30[0x14];
-    u8 b44;
-    u8 pad45[0x0B];
-} EgoChrVec;
-
-typedef struct { u8 pad[0xC0]; } EgoChrOvr;
-typedef struct { u8 pad[0x20]; } EgoChrMat2;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoVec g_ego_unit_scale;
@@ -34,9 +12,9 @@ extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern void *g_monster_mdc;
-extern EgoFlash g_screen_flash;
+extern ColorTransition g_screen_flash;
 extern EgoChr g_monster_ego_chr;
-extern EgoChrVec g_monster_pos;
+extern EgoChrPos2Local g_monster_pos;
 extern EgoVec g_part_vecs[3];
 extern EgoStdMat g_part_mats[3];
 extern EgoNdPart g_scene_parts[2];
@@ -85,9 +63,9 @@ static __inline__ void call_50c0(EgoChr *chr)
     func_01B050C0(&m);
 }
 
-static __inline__ void call_8290(EgoChrVec *vec, EgoNode *parent, EgoChr *chr)
+static __inline__ void call_8290(EgoChrPos2Local *vec, EgoNode *parent, EgoChr *chr)
 {
-    struct { EgoChrVec *vec; EgoNode *parent; EgoChr *chr; } m;
+    struct { EgoChrPos2Local *vec; EgoNode *parent; EgoChr *chr; } m;
     m.vec = vec;
     m.parent = parent;
     m.chr = chr;
@@ -96,10 +74,10 @@ static __inline__ void call_8290(EgoChrVec *vec, EgoNode *parent, EgoChr *chr)
 
 static __inline__ void call_chr_mat2_init(EgoChrMat2 *obj, EgoNode *parent, EgoChr *chr)
 {
-    struct { EgoChrMat2 *obj; EgoNode *parent; EgoChr *chr; } m;
+    EgoChrMat2Init m;
     m.obj = obj;
     m.parent = parent;
-    m.chr = chr;
+    m.character = chr;
     EgoChrMat2_init(&m);
 }
 
@@ -180,17 +158,17 @@ static __inline__ void call_chr_ovr_start_alpha_fade(EgoChrOvr *obj, s32 frames,
     EgoChrOvr_start_alpha_fade(&m);
 }
 
-static __inline__ void call_flash_init(EgoFlash *obj, EgoNode *parent)
+static __inline__ void call_flash_init(ColorTransition *obj, EgoNode *parent)
 {
-    struct { EgoFlash *obj; EgoNode *parent; } m;
+    struct { ColorTransition *obj; EgoNode *parent; } m;
     m.obj = obj;
     m.parent = parent;
     EgoFlash_init(&m);
 }
 
-static __inline__ void call_flash_start_fade(EgoFlash *obj, float speed, u32 flags)
+static __inline__ void call_flash_start_fade(ColorTransition *obj, float speed, u32 flags)
 {
-    struct { EgoFlash *obj; float speed; u32 flags; } m;
+    struct { ColorTransition *obj; float speed; u32 flags; } m;
     m.obj = obj;
     m.speed = speed;
     m.flags = flags;
@@ -199,14 +177,14 @@ static __inline__ void call_flash_start_fade(EgoFlash *obj, float speed, u32 fla
 
 void ego_chr_ovr_death_scene_task(EgoTaskCall *ctx)
 {
-    OvlObj1B78 *obj = ctx->context;
+    Ovl09341Scene *obj = ctx->context;
 
 again:
     switch (obj->state) {
     case 0: {
         EgoChr *pA60 = &g_monster_ego_chr;
         EgoNode *p9b8 = &g_scene_root;
-        EgoChrVec *pB00 = &g_monster_pos;
+        EgoChrPos2Local *pB00 = &g_monster_pos;
         EgoChrOvr *p1240 = &g_monster_chr_ovr;
         EgoChrMat2 *p1300 = &g_monster_mat;
 
@@ -223,7 +201,7 @@ again:
         call_flash_init(&g_screen_flash, &g_effect_root);
         call_8290(pB00, p9b8, pA60);
 
-        pB00->b44 = 0;
+        pB00->mode = 0;
         ego_se_init(&g_scene_se, p9b8, &g_root_mat, &pB00->base, g_effect_oef2, 0);
         ego_se_start(&g_scene_se, 0);
 
@@ -235,17 +213,17 @@ again:
         call_4bc0(&g_monster_ego_chr, 0x10751051);
         {
             float f255 = 255.0f;
-            EgoFlash *pa00 = &g_screen_flash;
+            ColorTransition *pa00 = &g_screen_flash;
             float fz = 0.0f;
             float f128 = 128.0f;
-            pa00->color0.z = f255;
-            pa00->color0.y = f255;
-            pa00->color0.x = f255;
-            pa00->color0.w = f128;
-            pa00->color1.z = fz;
-            pa00->color1.y = fz;
-            pa00->color1.x = fz;
-            pa00->color1.w = f128;
+            pa00->current.b = f255;
+            pa00->current.g = f255;
+            pa00->current.r = f255;
+            pa00->current.a = f128;
+            pa00->target.b = fz;
+            pa00->target.g = fz;
+            pa00->target.r = fz;
+            pa00->target.a = f128;
             call_flash_start_fade(pa00, 0.05f, 1);
         }
         obj->state++;
@@ -271,7 +249,7 @@ again:
             EgoChr *pA60 = &g_monster_ego_chr;
             EgoVec *pBB0 = &g_part_vecs[2];
             EgoStdMat *pBE0 = &g_part_mats[0];
-            EgoChrVec *pB00 = &g_monster_pos;
+            EgoChrPos2Local *pB00 = &g_monster_pos;
             EgoStdMat *pE80 = &g_part_mats[2];
             EgoVec *pB50 = &g_part_vecs[0];
             EgoNdPart *pFD0 = &g_scene_parts[0];

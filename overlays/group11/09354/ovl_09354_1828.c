@@ -1,17 +1,4 @@
-#include "ego_init.h"
-
-typedef struct {
-    u8 pad00[0x18];
-    unsigned int w18;
-    u8 pad1C[0x0C];
-    int w28;
-    int w2C;
-} Ovl9354State;
-
-typedef struct {
-    EgoTask *p00;
-    Ovl9354State *state;
-} Ovl9354Ctx;
+#include "scene.h"
 
 extern EgoVec g_root_pos;
 extern EgoIVec g_root_rot;
@@ -38,13 +25,13 @@ static __inline__ void get_chr_pos(EgoChr *obj, int bone, EgoFloat4 *out) {
     fn_ovl_2ca8(&m);
 }
 
-void dismiss_anima_scene_task(Ovl9354Ctx *ctx) {
-    Ovl9354State *st = ctx->state;
+void dismiss_anima_scene_task(EgoTaskCall *ctx) {
+    DismissAnimaState *st = (DismissAnimaState *)ctx->context;
 
-    switch (st->w18) {
+    switch (st->state) {
     case 0:
         ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
-        st->w18 = 10;
+        st->state = 10;
         /* fallthrough */
     case 10: {
         EgoVec *p950 = &g_part_vecs[0];
@@ -76,8 +63,8 @@ void dismiss_anima_scene_task(Ovl9354Ctx *ctx) {
 
         ego_chr_set_transparent(p8b0, 0.0f, 30);
 
-        st->w2C = 0;
-        st->w18 = 10000;
+        st->stateFrames = 0;
+        st->state = 10000;
         break;
     }
     case 10000:
@@ -86,11 +73,11 @@ void dismiss_anima_scene_task(Ovl9354Ctx *ctx) {
             g_caster_ego_chr.i70 = 2;
             ego_chr_detach(&g_caster_ego_chr);
             ego_chr_restore(&g_caster_ego_chr);
-            ego_task_unlink(ctx->p00);
+            ego_task_unlink(ctx->task);
         }
         break;
     }
 
-    st->w28++;
-    st->w2C++;
+    st->totalFrames++;
+    st->stateFrames++;
 }

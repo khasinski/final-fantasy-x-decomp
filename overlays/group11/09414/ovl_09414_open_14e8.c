@@ -1,15 +1,9 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-#include "ovl_resident.h"
-#include "ovl_globals.h"
 extern int g_effect_frame;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_pole_part;
 extern float g_pole_pos[4];
 extern char g_msg_pole_init[];
-
 
 extern int effect_debug_log(char *, ...);
 
@@ -36,10 +30,7 @@ int sahagin_eaten_pole_init(void)
     g_pole_pos[0] = x;
     g_pole_part.pose.position.x = x;
     g_pole_part.pose.position.y = y;
-    g_pole_part.pose.angles[0] = 0;
-    g_pole_part.pose.angles[1] = 0;
-    g_pole_part.pose.angles[2] = 0;
-    g_pole_part.pose.angles[3] = 1;
+    SetPartAngles(&g_pole_part, 0, 0, 0);
     return 1;
 }
 
@@ -48,10 +39,6 @@ int sahagin_eaten_pole_update(void)
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    pppSetMatrix(&g_pole_part);
-    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
-    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppRunPart(&g_pole_part, PARTICLE_STEP_CALLBACKS);
+    RunPart(&g_pole_part);
     return 1;
 }

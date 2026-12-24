@@ -22,9 +22,6 @@ extern s32 g_RcefMainCaster;
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
-#define VEC3_SCALEF(d, a, kf, tmp) \
-    OVL_VEC3_SCALE_F(d, a, kf, tmp)
-
 void rcefPlaySe(int se_id);
 void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
 void rcefSetMotion(int chr_id, int motion_id);

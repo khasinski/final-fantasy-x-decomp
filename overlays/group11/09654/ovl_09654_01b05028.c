@@ -5,8 +5,8 @@
 
 void zanmato_screen_slash_diag_sync_cam(P8PObj *particle)
 {
-    u8 screen_mtx[0x40];
-    u8 matrix[0x40];
+    float screen_mtx[4][4];
+    float matrix[4][4];         /* the camera, then the turn of the slash */
     float offset[4];
     P8Vec *basis = particle->basis.mtx;
     float scale;

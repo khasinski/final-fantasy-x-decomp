@@ -4,6 +4,7 @@
 #include "ovl_resident.h"
 #include "scene.h"
 
+/* 09517, Giga-Graviton: the shell over the model of the caster, two textures that scroll and swell in changing colours. */
 typedef float Vec4[4] __attribute__((aligned(16)));
 typedef Vec4 Mat4[4] __attribute__((aligned(16)));
 
@@ -14,6 +15,14 @@ void *effect_target_get_handle(s32);
 void effect_target_get_root_mtx(s32, Mat4);
 void effect_gs_set_test_tex1_zbuf_clamp_repeat(void);
 void effect_gs_restore_test_zbuf(void);
+
+/* level = the glow of one channel: up to the peak in the first half of the duration, back to zero in the second.
+ * An inline function gives other registers. */
+#define GLOW_LEVEL(level, glow, channel, elapsed) \
+    level = ((glow)->twicePeak[channel] * (elapsed)) / (glow)->duration; \
+    if (level > (glow)->peak[channel]) { \
+        level = (glow)->peak[channel] - (level - (glow)->peak[channel]); \
+    }
 
 void giga_graviton_uv_shell_task(P8Task *task) {
     Mat4 model;
@@ -46,10 +55,10 @@ void giga_graviton_uv_shell_task(P8Task *task) {
     }
 
     glow = &work->glows[0];
-    if (--work->glows[0].remaining < 0) {
+    if (--glow->remaining < 0) {
         s32 random = (rand() % 21) + 20;
         glow->duration = random;
-        work->glows[0].remaining = random;
+        glow->remaining = random;
         random = rand() % 33;
         glow->peak[0] = random;
         glow->twicePeak[0] = random * 2;
@@ -63,24 +72,12 @@ void giga_graviton_uv_shell_task(P8Task *task) {
     }
 
     {
-        s32 firstElapsed = glow->duration - work->glows[0].remaining;
-        a = (glow->twicePeak[3] * firstElapsed) / glow->duration;
-        if (a > glow->peak[3]) {
-            a = glow->peak[3] - (a - glow->peak[3]);
-        }
+        s32 firstElapsed = glow->duration - glow->remaining;
+        GLOW_LEVEL(a, glow, 3, firstElapsed);
         a = (a * work->fadeFrames) / work->fadeDuration;
-        r = (glow->twicePeak[0] * firstElapsed) / glow->duration;
-        if (r > glow->peak[0]) {
-            r = glow->peak[0] - (r - glow->peak[0]);
-        }
-        g = (glow->twicePeak[1] * firstElapsed) / glow->duration;
-        if (g > glow->peak[1]) {
-            g = glow->peak[1] - (g - glow->peak[1]);
-        }
-        b = (glow->twicePeak[2] * firstElapsed) / glow->duration;
-        if (b > glow->peak[2]) {
-            b = glow->peak[2] - (b - glow->peak[2]);
-        }
+        GLOW_LEVEL(r, glow, 0, firstElapsed);
+        GLOW_LEVEL(g, glow, 1, firstElapsed);
+        GLOW_LEVEL(b, glow, 2, firstElapsed);
         color0.rgba[0] = r + 32;
         color0.rgba[1] = g + 32;
         color0.rgba[2] = b + 32;
@@ -88,10 +85,10 @@ void giga_graviton_uv_shell_task(P8Task *task) {
     }
 
     glow = &work->glows[1];
-    if (--work->glows[1].remaining < 0) {
+    if (--glow->remaining < 0) {
         s32 random = (rand() % 21) + 20;
         glow->duration = random;
-        work->glows[1].remaining = random;
+        glow->remaining = random;
         glow->peak[0] = 0;
         glow->twicePeak[0] = 0;
         glow->peak[1] = 0;
@@ -104,24 +101,12 @@ void giga_graviton_uv_shell_task(P8Task *task) {
         glow->twicePeak[3] = random * 2;
     }
 
-    elapsed = glow->duration - work->glows[1].remaining;
-    a = (glow->twicePeak[3] * elapsed) / glow->duration;
-    if (a > glow->peak[3]) {
-        a = glow->peak[3] - (a - glow->peak[3]);
-    }
+    elapsed = glow->duration - glow->remaining;
+    GLOW_LEVEL(a, glow, 3, elapsed);
     a = (a * work->fadeFrames) / work->fadeDuration;
-    r = (glow->twicePeak[0] * elapsed) / glow->duration;
-    if (r > glow->peak[0]) {
-        r = glow->peak[0] - (r - glow->peak[0]);
-    }
-    g = (glow->twicePeak[1] * elapsed) / glow->duration;
-    if (g > glow->peak[1]) {
-        g = glow->peak[1] - (g - glow->peak[1]);
-    }
-    b = (glow->twicePeak[2] * elapsed) / glow->duration;
-    if (b > glow->peak[2]) {
-        b = glow->peak[2] - (b - glow->peak[2]);
-    }
+    GLOW_LEVEL(r, glow, 0, elapsed);
+    GLOW_LEVEL(g, glow, 1, elapsed);
+    GLOW_LEVEL(b, glow, 2, elapsed);
     color1.rgba[0] = r + 80;
     color1.rgba[1] = g + 80;
     color1.rgba[2] = b + 128;

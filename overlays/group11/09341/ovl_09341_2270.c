@@ -1,16 +1,8 @@
 #include "common.h"
 #include "ffx/oef2.h"
-
+#include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    void *p00;
-    int w04;
-} Call41F0;
-
-typedef struct {
-    void *p00;
-} CallCE18;
 
 extern u8 g_monster_mdc_buf[];
 extern u8 g_task_tag[];
@@ -23,15 +15,18 @@ extern void *g_effect_oef2;
 extern void *g_particle_cfg;
 
 extern void ego_targets_init_simple(void);
-extern void EgoTaskTag_init(CallCE18 *);
-extern void EgoCtrl_init(Call41F0 *);
+extern void EgoTaskTag_init(Arg4 *);
+extern void EgoCtrl_init(void *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern void ego_group_effect_start(void *);
 
 int ego_chr_ovr_death_init(void) {
-    Call41F0 c0;
-    CallCE18 c1;
+    struct {
+        void *p00;
+        int w04;
+    } c0;
+    Arg4 c1;
     u8 *p;
 
     ego_targets_init_simple();

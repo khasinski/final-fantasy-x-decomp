@@ -18,13 +18,6 @@ typedef struct {
     s32 roll;       /* 0x3C */
 } ThorsHammerCamWork;
 
-typedef struct {
-    EgoVec position;
-    u8 pad30[4];
-    float f34;
-    u32 flags;
-} MotionNode_09208;
-
 extern int MsGetChrModelID(int);
 extern void ego_task_start_with_arg(void *, EgoChr *);
 extern void EgoTgts_init_special_center(void *);
@@ -40,7 +33,7 @@ extern EgoVec g_ego_unit_scale;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_precam_scene_root;
 extern EgoNode g_effect_root;
-extern MotionNode_09208 g_camera_arc_tracker;
+extern ParticleTracker g_camera_arc_tracker;
 extern EgoCam g_ego_cam;
 extern TargetGroup g_target_group;
 extern EgoVec g_target_center;
@@ -109,7 +102,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     EgoCam *camera = &g_ego_cam;
     BlurNode *blur = &g_camera_blur;
     TargetGroup *group = &g_target_group;
-    MotionNode_09208 *motion = &g_camera_arc_tracker;
+    ParticleTracker *motion = &g_camera_arc_tracker;
     EgoIVec *rotation = &g_scene_rots[1];
     EgoVec *casterPos = &g_scene_vecs[4];
     ThorsHammerCamWork *obj = call->context;
@@ -365,7 +358,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     case 410:
         transform->order = 0;
         eye->source = (ComponentTransformNode *)&g_root_mat;
-        sceVu0CopyVector(eye->translation, &motion->position.v);
+        sceVu0CopyVector(eye->translation, motion->position);
         position->v.x = 0.0f;
         position->v.y = -14.0f;
         position->v.z = 0.0f;
@@ -423,7 +416,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         vector.z = 0.0f;
         ego_cam_set_screen_offset(camera, &vector);
         ego_cam_set_roll(camera, 0);
-        ego_cam_set_eye_src(camera, &motion->position);
+        ego_cam_set_eye_src(camera, (EgoVec *)motion);
         obj->state++;
         break;
     }
@@ -432,10 +425,10 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         obj->state++;
     /* fallthrough */
     case 402:
-        motion->f34 += 13.0f;
+        motion->sampleTime += 13.0f;
         if (motion->flags & 1) {
             eye->source = (ComponentTransformNode *)&g_root_mat;
-            sceVu0CopyVector(eye->translation, &motion->position.v);
+            sceVu0CopyVector(eye->translation, motion->position);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;
         }

@@ -5,23 +5,20 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-typedef unsigned long u64;
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
 #include "../../textured_mesh_geometry.h"
 
-extern void *sceDmaGetChan(int);
-extern void sceDmaSend(void *, void *);
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
+#include "gs_packet.h"
 
-#include "ovl_qword.h"
-#include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 #define WRITE_VERTEX(vf, k) \
     VU0_LQC2(18, 0, normals[tri->normal[k]]); \
@@ -44,7 +41,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     Vec v, scale, tmp;
     u32 color[4];
     Vec normal;
-    void *ch;
+    DmaChannel *ch;
     Vec *vertices, *normals, *projected;
     Qword *p;
     Qword *pkt;
@@ -60,27 +57,16 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     ch = sceDmaGetChan(2);
 
     /* Setup packet: ALPHA and the first texture. */
-    p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000003;
-    p = (Qword *)0x70000010;
-    p->q = 0;
-    p->d[0] = 0x1000000000008002ULL;
-    p->d[1] = 14;
-    p = (Qword *)0x70000020;
-    p->d[0] = 0x0000008000000048ULL;
-    p->d[1] = 0x42;
-    p = (Qword *)0x70000030;
-    p->d[0] = tex0;
-    p->d[1] = 6;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 2);
+    GS_PACKET_ADD(p, SCE_GS_SET_ALPHA(0, 2, 0, 1, 128), GS_REG_ALPHA_1);
+    GS_PACKET_ADD(p, tex0, GS_REG_TEX0_1);
+    GS_PACKET_SEND(ch);
 
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(alpha << 7) / (int)color[2];
-    tex = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
+    tex = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 5);
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */
     for (; bank < 2; bank = next) {

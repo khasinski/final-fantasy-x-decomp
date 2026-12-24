@@ -1,40 +1,14 @@
-#include "common.h"
-
+#include "scene.h"
 #include "ovl_resident.h"
-typedef struct Ovl09212SubAF {
-    u8 pad00[0x64];
-    float f64;
-    u8 pad68[0x5C];
-    float fC4;
-    u8 padC8[0xC];
-    float fD4;
-    u8 padD8[0x58];
-} Ovl09212SubAF;
 
-typedef struct Ovl09212Work_09212_01b032d0 {
-    u8 pad00[0x720];
-    Ovl09212SubAF s720;
-    Ovl09212SubAF s850;
-    u8 pad980[0x40];
-    u8 f9C0[0x40];
-    float fA00[4];
-    u8 padA10[0x30];
-    float fA40[4];
-    u8 padA50[0x50];
-    float fAA0[4];
-    float fAB0[4];
-    u8 padAC0[0x270C];
-    s32 w31CC;
-} Ovl09212Work_09212_01b032d0;
-
-extern Ovl09212Work_09212_01b032d0 *g_scene_work;
+extern BahamutSummonWork *g_scene_work;
 
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
 float bezier_eval_quad(float, float, float, float);
 
 void bahamut_summon_lit_descent_step(void)
 {
-    Ovl09212Work_09212_01b032d0 *w = g_scene_work;
+    BahamutSummonWork *w = g_scene_work;
     float mtx[4][4];
     float vec[4];
     float t;
@@ -42,7 +16,7 @@ void bahamut_summon_lit_descent_step(void)
     s32 cnt;
 
     {
-        float *p = &w->fAA0[1];
+        float *p = &w->casterRot.f[1];
         float a = *p + 0.031415928f;
         if (a > 3.1415927f) {
             a -= 6.2831855f;
@@ -52,16 +26,17 @@ void bahamut_summon_lit_descent_step(void)
         *p = a;
     }
 
-    effect_target_make_scale_rot_mtx(-1, w->f9C0, w->fAA0);
+    effect_target_make_scale_rot_mtx(-1, &w->casterMtx, w->casterRot.f);
 
     {
-        Ovl09212SubAF *sub = &w->s720;
-        sub->fD4 += 8.333333f;
-        cnt = --w->w31CC;
-        sub = &w->s850;
-        sub->fD4 += 8.333333f;
+        P8PObj *sub = &w->descentPartA;
+        float y = sub->trans.v.y + 8.333333f;
+        cnt = --w->lightCycleFrames;
+        sub->trans.v.y = y;
+        sub = &w->descentPartB;
+        sub->trans.v.y += 8.333333f;
     }
-    w->fAB0[1] += 8.333333f;
+    w->casterPos.f[1] += 8.333333f;
 
     if (cnt == 0) {
         sceVu0UnitMatrix(mtx);
@@ -71,19 +46,19 @@ void bahamut_summon_lit_descent_step(void)
         vec[2] = op_random_p(10.0f) + 30.0f;
         vec[3] = 1.0f;
         sceVu0ApplyMatrix(vec, mtx, vec);
-        w->w31CC = 40;
-        w->fA40[0] = w->fAB0[0] + vec[0];
-        w->fA40[1] = w->fAB0[1] + 50.0f;
-        w->fA40[2] = w->fAB0[2] + vec[2];
-        w->fA40[3] = 20.0f;
+        w->lightCycleFrames = 40;
+        w->lightPos[0] = w->casterPos.f[0] + vec[0];
+        w->lightPos[1] = w->casterPos.f[1] + 50.0f;
+        w->lightPos[2] = w->casterPos.f[2] + vec[2];
+        w->lightPos[3] = 20.0f;
     }
 
-    t = (float)w->w31CC / 40.0f;
-    w->fA40[1] = (w->fAB0[1] - 100.0f) * (1.0f - t) + (w->fAB0[1] + 100.0f) * t;
+    t = (float)w->lightCycleFrames / 40.0f;
+    w->lightPos[1] = (w->casterPos.f[1] - 100.0f) * (1.0f - t) + (w->casterPos.f[1] + 100.0f) * t;
     val = bezier_eval_quad(0.0f, 1.0f, 0.0f, t);
-    w->fA00[2] = val;
-    w->fA00[1] = val;
-    w->fA00[0] = val;
+    w->lightColor[2] = val;
+    w->lightColor[1] = val;
+    w->lightColor[0] = val;
 
     Sg_SetFocus(0, rand() % 0x8000);
     Sg_SetFocus(1, rand() % 0x8000);

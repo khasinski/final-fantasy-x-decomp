@@ -2,18 +2,21 @@
 #define FFX_EGO_TRAIL_H
 
 #include "p6_overlay.h"
+#include "p6_ring.h"
 
 /* Ribbon behind a moving point: EgoVecStk collects the positions, EgoDttTail draws them. */
 
 /* Ring buffer of the last positions of `source` (EgoVecStk). */
-typedef struct EgoVecStk {
-    EgoNode node;
-    u16 capacity;               /* 0x1C */
-    u16 elementSize;            /* 0x1E */
-    void *data;                 /* 0x20 */
-    u8 pad24[0x14];             /* read and write positions, see ovl_09196_01b0b2f8.c */
-    EgoVec *source;             /* 0x38 */
-} EgoVecStk;
+typedef EgoSourceRing EgoVecStk;
+
+typedef struct {
+    EgoVecStk *history;
+    EgoNode *parent;
+    void *data;
+    u16 capacity;
+    u16 elementSize;
+    EgoNode *source;
+} EgoVecStkInit;
 
 typedef struct EgoDttTail {
     EgoNode node;
@@ -38,6 +41,7 @@ typedef struct EgoSumVec {
 #if defined(__R5900__)
 typedef char EgoTrailLayout[
     offsetof(EgoVecStk, source) == 0x38 && sizeof(EgoVecStk) == 0x3C &&
+    offsetof(EgoVecStkInit, source) == 0x10 && sizeof(EgoVecStkInit) == 0x14 &&
     offsetof(EgoDttTail, priority) == 0x20 && sizeof(EgoDttTail) == 0x24 &&
     offsetof(EgoSumVec, b) == 0x34 && sizeof(EgoSumVec) == 0x40 ? 1 : -1];
 #endif
@@ -52,13 +56,13 @@ extern void EgoSumVec_detach_thunk(void *);
 static __inline__ void ego_vec_stk_init(EgoVecStk *history, EgoNode *parent, void *data, u16 capacity, u16 elementSize,
                                         EgoVec *source)
 {
-    struct { EgoVecStk *history; EgoNode *parent; void *data; u16 capacity, elementSize; EgoVec *source; } m;
+    EgoVecStkInit m;
     m.history = history;
     m.parent = parent;
     m.data = data;
     m.capacity = capacity;
     m.elementSize = elementSize;
-    m.source = source;
+    m.source = &source->node;
     EgoVecStk_init(&m);
 }
 

@@ -1,10 +1,8 @@
 #include "three_pass_mesh_state.h"
+#include "p8_motion.h"
+#include "ovl_vec.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
-
-typedef struct {
-    float x, y, z, w;
-} Vec4f;
 
 static __inline__ void copy_vec(void *dst, const void *src)
 {
@@ -12,19 +10,11 @@ static __inline__ void copy_vec(void *dst, const void *src)
     MMI_COPY_SQ_A3(dst);
 }
 
-typedef struct {
-    u8 pad00[0x14];
-    int done;
-    s16 wait;
-    u16 timer;
-    s16 kind;
-} MotionControl;
-
 extern MeshEffect09206 *g_scene_work;
-extern MotionControl g_yuna_motion_seq[];
-extern MotionControl g_shiva_motion_seq[];
-extern MotionControl g_prop_motion_seq[];
-extern MotionControl g_cloak_motion_seq[];
+extern P8Motion g_yuna_motion_seq[];
+extern P8Motion g_shiva_motion_seq[];
+extern P8Motion g_prop_motion_seq[];
+extern P8Motion g_cloak_motion_seq[];
 
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
@@ -38,9 +28,9 @@ extern void shiva_summon_build_crystal_uvs(void);
 
 void shiva_summon_init_state(void)
 {
-    Vec4f v0;
-    Vec4f v1;
-    Vec4f v2;
+    Vec4 v0;
+    Vec4 v1;
+    Vec4 v2;
     MeshEffect09206 *s = g_scene_work;
 
     effect_target_get_pos(0, &v0, 0);
@@ -75,10 +65,10 @@ void shiva_summon_init_state(void)
     vec3_add_rotated_offset(&v1, &s->restorePosition, &v2);
     shiva_summon_build_crystal_uvs();
     {
-        MotionControl *motion0 = g_yuna_motion_seq;
-        MotionControl *motion1 = g_shiva_motion_seq;
+        P8Motion *motion0 = g_yuna_motion_seq;
+        P8Motion *motion1 = g_shiva_motion_seq;
         /* DEBT(REG): Keep the third motion address in a2 while clearing rotations. */
-        register MotionControl *motion2 __asm__("$6") = g_prop_motion_seq;
+        register P8Motion *motion2 __asm__("$6") = g_prop_motion_seq;
         /* DEBT(REG): Reuse v1 for the completion flags. */
         register int enabled __asm__("$3") = 1;
         s->finished = 0;

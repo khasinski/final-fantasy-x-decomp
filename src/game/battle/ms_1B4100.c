@@ -421,7 +421,7 @@ void MsSetChrEngine(Chr *chr, BtlChr *c)
     Ch_EnMapID(chr, c->enMapId);
     Ch_SetGravMode(chr, c->gravityMode);
     Ch_SetCalcNorm(chr, c->calcNorm);
-    EE_PROTO(void (*)(Chr *, int), Ch_EngineSetFast)(EE_ONLY(chr, c->fastModelFlag)); /* the callee is empty */
+    Ch_EngineSetFast(chr, c->fastModelFlag); /* the callee is empty */
     Ch_EnClip(chr, 0);
     Ch_SetClipZ(chr, 5000.0f);
     msSetChrBodyHit(c, 2, 1);

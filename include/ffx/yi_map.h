@@ -535,7 +535,7 @@ extern sceCdRMode g_CdDefaultReadMode; /* read mode of all normal reads */
 
 extern SaTaskGroup *g_CdTaskGroup;
 
-void yiAnimInfo_init(YiAnimInfo *info);
+int yiAnimInfo_init(YiAnimInfo *info);
 
 /* memory-mapped EE register (DMA channel registers at 0x1000A000 / 0x1000B400) */
 

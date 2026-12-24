@@ -5,50 +5,51 @@
  * pulses, then sparks burst upward and the target flashes twice.
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
 extern u8 g_effect_oef2_packet[8];
 extern int g_shell_break_frame; /* blink tick counter */
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
-void broken_shell_seq_start_motion(W3Task *t);
-void broken_shell_seq_crack_and_fade(W3Task *t);
-void rcef_seq_advance_finish(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
-void broken_shell_spark_par_task(W3Task *t);
-void broken_shell_shatter_par_task(W3Task *o);
-void broken_shell_caster_motion_194_wait(W3Task *t);
-void rcef_seq_reset_caster_and_finish(W3Task *t);
-void broken_shell_seq_init_wait_cue(W3Task *t)
+void rcef_seq_ready0_wait_motion(W3Task *task);
+void broken_shell_seq_start_motion(W3Task *task);
+void broken_shell_seq_crack_and_fade(W3Task *task);
+void rcef_seq_advance_finish(W3Task *task);
+void rcef_seq_task_finish(W3Task *task);
+void broken_shell_spark_par_task(W3Task *task);
+void broken_shell_shatter_par_task(W3Task *task);
+void broken_shell_caster_motion_194_wait(W3Task *task);
+void rcef_seq_reset_caster_and_finish(W3Task *task);
+void broken_shell_seq_init_wait_cue(W3Task *task)
 {
     Chr *chr = rcefGetChrHandle(g_RcefMainCtx.caster);
 
     Ch_ModelSetAlpha(chr, 1, 1.0f);
     Ch_ModelSetHide(chr, 1, 0);
     g_shell_break_frame = 0;
-    rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
-    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
+    rcefTaskSetSeq(task, rcef_seq_ready0_wait_motion);
+    rcefTaskCallSeq(task, rcefTaskWaitCueIdleSeq);
 }
 
-void rcef_seq_ready0_wait_motion(W3Task *t)
+void rcef_seq_ready0_wait_motion(W3Task *task)
 {
     rcefEffectReady(0);
-    rcefTaskSetSeq(t, broken_shell_seq_start_motion);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
+    rcefTaskSetSeq(task, broken_shell_seq_start_motion);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionLevelSeq);
 }
 
-void broken_shell_seq_start_motion(W3Task *t)
+void broken_shell_seq_start_motion(W3Task *task)
 {
     rcefPlaySe(0);
     rcefMainCreateTask(&g_RcefMainCtx, broken_shell_caster_motion_194_wait);
-    rcefTaskSetSeqCont(t, broken_shell_seq_crack_and_fade);
+    rcefTaskSetSeqCont(task, broken_shell_seq_crack_and_fade);
 }
 
-void broken_shell_seq_crack_and_fade(W3Task *t)
+void broken_shell_seq_crack_and_fade(W3Task *task)
 {
     Chr *chr = rcefGetChrHandle(g_RcefMainCtx.caster);
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
 
     if (g_shell_break_frame < 20) {
         if ((g_shell_break_frame & 7) == 0) {
@@ -71,155 +72,87 @@ void broken_shell_seq_crack_and_fade(W3Task *t)
             Ch_ModelSetAlpha(chr, 1, 1.0f - v);
         } else {
             Ch_ModelSetHide(chr, 1, 1);
-            rcefTaskSetSeq(t, rcef_seq_advance_finish);
-            rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
+            rcefTaskSetSeq(task, rcef_seq_advance_finish);
+            rcefTaskCallSeq(task, rcefTaskWaitOnlyTaskSeq);
         }
     }
     g_shell_break_frame = g_shell_break_frame + 1;
 }
 
-void rcef_seq_advance_finish(W3Task *t)
+void rcef_seq_advance_finish(W3Task *task)
 {
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
 }
 
-void rcef_seq_task_finish(W3Task *t)
+void rcef_seq_task_finish(W3Task *task)
 {
-    t->flags |= 4;
+    task->flags |= RCEF_TASK_END;
 }
 /* rising spark with a random jitter, spawned at the target */
-void broken_shell_spark_par_task(W3Task *t)
+void broken_shell_spark_par_task(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
     float dir[4] __attribute__((aligned(16))); /* VU0 reads and writes a full quadword. */
     float pos[3];
     float vel[3];
-    float k = 4.656612873077393e-10f;
     float one = 1.0f;
     float h;
     int caster = g_RcefMainCtx.caster;
 
-    dir[0] = (float)rand() * k * 2.0f - one;
-    dir[1] = (float)rand() * k * 2.0f - one;
-    dir[2] = (float)rand() * k * 2.0f - one;
+    dir[0] = RCEF_RANDOM() * 2.0f - one;
+    dir[1] = RCEF_RANDOM() * 2.0f - one;
+    dir[2] = RCEF_RANDOM() * 2.0f - one;
     sceVu0Normalize(dir, dir);
-    h = (float)rand() * k * 20.0f + 10.0f;
+    h = RCEF_RANDOM() * 20.0f + 10.0f;
     sceVu0ScaleVectorXYZ(pos, dir, h);
     sceVu0ScaleVectorXYZ(vel, dir, 0.1f);
-    o->flagsBC |= 0x2000;
-    rcefObjAttachChr(o, caster, 235);
-    o->pos[0] = pos[0];
-    o->pos[1] = pos[1];
-    o->pos[2] = pos[2];
-    o->pos[3] = 0;
-    o->vel[0] = vel[0];
-    o->vel[1] = vel[1];
-    o->vel[2] = vel[2];
-    o->vel[3] = 0;
-    o->rot[0] = 90.0f;
-    o->rot[1] = 0;
-    o->rot[2] = 0;
-    o->rot[3] = 0;
-    o->scale[0] = 0.75f;
-    o->scale[1] = 0.75f;
-    o->scale[2] = 0.75f;
-    o->scale[3] = 0;
-    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
-    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
+    obj->flagsBC |= RCEF_OBJ_FACE_VELOCITY;
+    rcefObjAttachChr(obj, caster, 235);
+    rcef_obj_set_pos(obj, pos[0], pos[1], pos[2]);
+    obj->vel[0] = vel[0];
+    obj->vel[1] = vel[1];
+    obj->vel[2] = vel[2];
+    obj->vel[3] = 0;
+    rcef_obj_set_rot(obj, 90.0f, 0, 0);
+    rcef_obj_set_scale(obj, 0.75f);
+    rcefMainKickPar(&g_RcefMainCtx, obj, 0, 0);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
+    rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);
 }
 
 /* target flash: bind to the caster's chr, tint, kick a spark */
-void broken_shell_shatter_par_task(W3Task *t)
+void broken_shell_shatter_par_task(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
     int caster = g_RcefMainCtx.caster;
 
-    o->flagsBC |= 0x10;
-    rcefObjAttachChr(o, caster, 235);
-    o->pos[0] = 0;
-    o->pos[1] = 15.0f;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
-    o->rot[0] = -30.0f;
-    o->rot[1] = 0;
-    o->rot[2] = 0;
-    o->rot[3] = 0;
-    o->scale[0] = 0.65f;
-    o->scale[1] = 0.65f;
-    o->scale[2] = 0.65f;
-    o->scale[3] = 0;
-    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
-    rcefTaskSetSeq(&o->task, rcef_seq_task_finish);
-    rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
+    obj->flagsBC |= RCEF_OBJ_CHR_YAW;
+    rcefObjAttachChr(obj, caster, 235);
+    rcef_obj_set_pos(obj, 0, 15.0f, 0);
+    rcef_obj_set_rot(obj, -30.0f, 0, 0);
+    rcef_obj_set_scale(obj, 0.65f);
+    rcefMainKickPar(&g_RcefMainCtx, obj, 0, 2);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
+    rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);
 }
 
 /* second flash on the same target (bigger, tinted red) */
-void broken_shell_caster_motion_194_wait(W3Task *t)
+void broken_shell_caster_motion_194_wait(W3Task *task)
 {
     int caster = g_RcefMainCtx.caster;
 
     rcefSetMotion(caster, 194);
-    rcefTaskSetSeq(t, rcef_seq_reset_caster_and_finish);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
-    t->frame[t->sp].count = caster;
+    rcefTaskSetSeq(task, rcef_seq_reset_caster_and_finish);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionSeq);
+    task->frame[task->sp].count = caster;
 }
 
-void rcef_seq_reset_caster_and_finish(W3Task *t)
+void rcef_seq_reset_caster_and_finish(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
-
     rcefResetCasterMotion();
-    o->task.flags |= 4;
+    task->flags |= RCEF_TASK_END;
 }
 
-int rcef_ovl_init(int eff_id)
-{
-    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&g_RcefMainCtx, broken_shell_seq_init_wait_cue);
-    return 0;
-}
-
-int rcef_ovl_fini(void)
-{
-    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_set_env(void)
-{
-    rcefMainSetEnv(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_set_env2(void)
-{
-    rcefMainSetEnv2(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_run_after(void)
-{
-    rcefMainProcRunAfter(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_callback14_stub(void)
-{
-    return 0;
-}
-
-int rcef_ovl_callback18_stub(void)
-{
-    return 0;
-}
-
-int rcef_ovl_callback3c_stub(void)
-{
-    return 0;
-}
-
-int rcef_ovl_callback20_stub(void)
-{
-    return 0;
-}
+#define RCEF_FIRST_SEQ broken_shell_seq_init_wait_cue
+#define RCEF_PAR_HEAP_SIZE 0xC0000
+#include "../../rcef_ovl_api.inc.c"
