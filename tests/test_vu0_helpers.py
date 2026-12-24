@@ -318,11 +318,15 @@ CASES.update({
     "vu0_distance_xyz_gpr": ("Fpp", "a0 = vu0_distance_xyz_gpr(a1, a2);"),
     "MMI_EXPAND_U8X4_SQ": ("pb", "u_long128 q; int v; LOAD_WORD(v, 4, a1); MMI_EXPAND_U8X4(q, v); MMI_SQV(q, 32, a0); "
                         "MMI_EXPAND_U8X4_SQ(a0, 64, v);"),
-    "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4_STORE(q, a0, a1, a2, a3); OP_FILL4_NEXT(a2, a3); "
-                 "OP_FILL4_STORE(q, a0, a1, a2, a3);"),
+    "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4(q, a0, a1, a2, a3); OP_FILL4(q, a0, a1, a2, a3);"),
     "OP_CLAMP_RGBA": ("Ip", "u32 k; OP_CLAMP_RGBA(a0, a1, 0, k);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
+    # whole structs: the C versions take the size from the type, here types of the size on the EE
+    "OPUS_POOL_COPY": ("pp", "T_SEL(OPUS_POOL_COPY(a0, a1), OPUS_POOL_COPY((struct { u8 b[0x100]; } *)a0, a1));"),
+    "OPUS_SLOT_CLEAR": ("p", "T_SEL(OPUS_SLOT_CLEAR(a0), OPUS_SLOT_CLEAR((struct { u8 b[0x100]; } *)a0));"),
+    "OPUS_RESET_TASKS": ("p", "T_SEL(OPUS_RESET_TASKS(a0), OPUS_RESET_TASKS((struct { u32 tasks[4]; u8 waitTicks[4]; } *)a0));"),
+    "OP_CHR_STATUS_CLEAR": ("p", "T_SEL(OP_CHR_STATUS_CLEAR(a0), OP_CHR_STATUS_CLEAR((struct { u8 b[32]; } *)a0));"),
     "OPUS_MOTION": ("p", "OPUS_MOTION_LOAD_POSITION(a0); OPUS_MOTION_SET_SCALE(0x3F400000); OPUS_MOTION_LOAD_VELOCITY(a0); "
                     "OPUS_MOTION_INTEGRATE(a0); OPUS_MOTION_STORE_POS(a0);"),
     "OP_RAND_FLOAT": ("FFib", "u32 k; int v; LOAD_WORD(v, 4, a3); VU0_RAND_SEED(v); OP_RAND_FLOAT(a0, k, 40.0f); "
@@ -376,7 +380,7 @@ CASES.update({
                          "vu0m_trail_follow(a0, a1 + 0x40, a2, a3, a4, (s32 *)(a1 + 0x50)));"),
     "OPP_TRAIL_COLOR_RAMP": ("puucn", "T_SEL(OPP_TRAIL_COLOR_RAMP(a0, a1, a2, a3, a4), "
                              "vu0m_trail_color_ramp(a0 + 0x10, a0 + 0x20, a1, a2, a3, a4));"),
-    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a1, a2), "
+    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a2), "
                              "T_U(a1, 4) = vu0m_trail_color_next(a0 + 0x10, a0 + 0x20));"),
     "OPP_ANM_INTEGRATE": ("pp", "T_LOAD(16, a0 + 0x10); T_LOAD(17, a0 + 0x20); T_LOAD(18, a0 + 0x30); T_SEL(OPP_ANM_INTEGRATE(a0, a1), "
                           "(vu0m_anm_move(a0 + 0x10, a0 + 0x20), T_H(a0, 0xC) += T_H(a0, 0xE), T_H(a0, 0x3C) += T_H(a0, 0x3E), "
@@ -400,8 +404,6 @@ CASES.update({
     "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),
     "VU0_ABM_FTOI4_XY_SRC_FIRST": call("VU0_ABM_FTOI4_XY_SRC_FIRST", "pp"),
     "VU0_ABM_SCALE_ST": call("VU0_ABM_SCALE_ST", "ppf"),
-    "VU0_ABM_SCALE_ST_DST_LAST": call("VU0_ABM_SCALE_ST_DST_LAST", "ppf"),
-    "VU0_ABM_SCALE_ST_SPLIT": call("VU0_ABM_SCALE_ST_SPLIT", "ppf"),
     "VU0_ABM_LENGTH_XYZ": call("VU0_ABM_LENGTH_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ": call("VU0_ABM_NORMALIZE_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ_SPLIT": call("VU0_ABM_NORMALIZE_XYZ_SPLIT", "Fp"),
@@ -411,7 +413,8 @@ CASES.update({
     "VU0_ABM_RANGE_XY4": ("Xpppp", "VU0_ABM_SET_LOW(0xC2200000C2300000ULL); "
                           "VU0_ABM_RANGE_XY4(a0, a1, a2, a3, a4, 0x4238000042300000ULL); a0 &= 0xC0;"),
     "VU0_ABM_ON_SCREEN": ("Xpu", "VU0_ABM_ON_SCREEN(a0, a1, T_SEL(a2, *(u64 *)(a1 + 0x40))); a0 &= 0xC0;"),
-    "MMI_ABM_SPLAT": ("pun", "T_SEL(, AbmWeight4 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_SPLAT": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_SPLAT_V": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT_V(T_SEL(a2, q), a1); T_STOREQ(T_SEL(a2, q), a0);"),
     "MMI_ABM_COLOR_SCALE_BY": ("Xu", "a0 = 0x5A; MMI_ABM_COLOR_SCALE_BY(a0, a1);"),
     # op/opu
     "OPU_POS_DELTA": ("ppp", "T_SEL(OPU_POS_DELTA(a0, a1, a2), vu0m_sub(a0, a2 + 0x90, a1 + 0x90, 4));"),
@@ -421,14 +424,15 @@ CASES.update({
     "OPU_LENGTH_XYZ": ("p", "T_SEL(OPU_LENGTH_XYZ(a0), T_F(a0, 0x10) = vu0m_len3v(vu0m_load(a0)));"),
     "OPU_NORMALIZE_BASIS": call("OPU_NORMALIZE_BASIS", "p"),
     "OPU_LERP_POS": ("pppfffuu", "T_SEL(OPU_LERP_POS(a0, a1, a2, a3, a4, a5, a6, a7), vu0m_lerp_pos(a0, a1, a2, a3, a4, a5));"),
-    "OPU_COPY_XYZ": ("ppuu", "T_SEL(OPU_COPY_XYZ(a0, a1, a2, a3), vu0m_store3(a0, vu0m_load(a1)));"),
-    "OPU_ADD_PARAM_XYZ": ("ppuu", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2, a3), "
+    "OPU_COPY_RESULT_TO_POS": ("ppu", "T_SEL(OPU_COPY_RESULT_TO_POS(a0, a1, a2), vu0m_store3(a0 + 0x90, vu0m_load(a1)));"),
+    "OPU_ADD_PARAM_XYZ": ("ppu", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2), "
                           "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a1), vu0m_load(a0 + 0x40), 3)));"),
     "OPU_LOAD_TEX0": ("ph", "T_SEL(, u_long128 q = 0; u64 v;) OPU_LOAD_TEX0(T_SEL(a1, v), a1); T_SEL(, q = v;) T_STOREQ(T_SEL(a1, q), a0);"),
     "OPU_STORE_TRAIL_PAIR": call("OPU_STORE_TRAIL_PAIR", "ppp"),
     "MMI_ZERO_3Q": call("MMI_ZERO_3Q", "ppp"),
     "MIPS_FILL_4W": call("MIPS_FILL_4W", "pu"),
-    "OPU_COLOR_SHADED": ("Xpp", "T_SEL(OPU_COLOR_LOAD_SHADED(a1), vu0m_color_shade(a1 + 0x40)); OPU_COLOR_LOAD_ALPHA(a2); OPU_COLOR_PACK(a0);"),
+    "OPU_COLOR_SHADED": ("Xpp", "T_SEL(OPU_COLOR_LOAD_SHADED(a1, a2), (vu0m_color_shade(a1 + 0x40), T_F(a2, 0xC) = 128.0f, "
+                         "vu0_regs.vf[31].f[3] = 128.0f)); OPU_COLOR_PACK(a0);"),
     "OPU_COLOR_WORDS": ("Xpp", "OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_PACK(a0); OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_STORE_UNIT(a2);"),
     "OPU_COLOR_PACK_IN_PLACE": ("Xp", "OPU_COLOR_LOAD_RESULT(a1); a0 = 0x437F0000; OPU_COLOR_PACK_IN_PLACE(a0);"),
     "OPU_COLOR_LOAD_PARAM": ("pp", "T_SEL(OPU_COLOR_LOAD_PARAM(a0, 1), vu0_regs.vf[31] = vu0m_load(a0 + 0x40)); OPU_COLOR_STORE_UNIT(a1);"),
@@ -1347,7 +1351,7 @@ class Program:
         i, last = 0, None
         pat = re.compile(r"__asm__(?: volatile)?\s*\(|STOP_IF\((\w+)\)|return (\w+);|(\w+|\b_range\.f) = (?:\(\w+ \*\))?\(?([\w.]+)\)?;|(\w+) (?:&= |= \w+ & )(\w+);|((?!if\b)\w+)\s*\(|"
                          r"\br\.(\w+) = (\w+);|(\w+) = \(\{|(_\w+);\s*\}\)|(\w+) = (\w+)->(\w+);|VU0M_COPY|"
-                         r"\*\(u(32|64) \*\)&?\((\w+)\)(->params\[1\])?(?:(?:\.xyz)?\[(\d)\])? = (\w+);|"
+                         r"\*\(u(32|64) \*\)&?\((\w+)\)(->params\[1\]|->pos)?(?:(?:\.xyz)?\[(\d)\])? = (\w+);|"
                          r"(?<!\w)if \((integerDepth)\) \{|return (\w+ & \w+);|"
                          r"(\w+) = \*\(const u_long128 \*\)(\w+);")
         while True:
@@ -1366,7 +1370,7 @@ class Program:
                 self.asm(body[i:end], env, machine)
                 i = end
             elif m[15]:                     # *(u64 *)p = v; *(u32 *)&p[2] = w;
-                addr = env[m[16]][0] + (0x40 if m[17] else 0) + 4 * int(m[18] or 0)
+                addr = env[m[16]][0] + {None: 0, "->params[1]": 0x40, "->pos": 0x90}[m[17]] + 4 * int(m[18] or 0)
                 machine.store(addr, env[m[19]][:int(m[15]) // 32])
             elif m[1]:
                 if env[m[1]][0]:

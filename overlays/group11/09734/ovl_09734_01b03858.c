@@ -21,6 +21,15 @@ extern int Ch_GetSeqFrame(struct Chr *chr);
 extern int Ch_MotionGetFrame(struct Chr *chr);
 extern void Ch_ResetMotion(struct Chr *chr);
 
+/* The motion ends at end_frame, or at the end of its sequence if that is 0. */
+static __inline__ int motion_done(SeqCtrl *ctrl, SeqEntry *e)
+{
+    if (e->end_frame == 0) {
+        return ctrl->seq_frame == (Ch_MotionGetFrame(ctrl->chr) >> 8) + 1;
+    }
+    return e->end_frame == (Ch_MotionGetFrame(ctrl->chr) >> 8) + 1;
+}
+
 void effect_sys_motion_seq_update(SeqCtrl *s0)
 {
     SeqEntry *tbl = s0->tbl;
@@ -40,15 +49,7 @@ void effect_sys_motion_seq_update(SeqCtrl *s0)
         }
     }
 
-    {
-        /* DEBT(ORDER): &tbl[s0->idx] flips addu $17,$2,$18 to addu $17,$18,$2. */
-        SeqEntry *e = (SeqEntry *)((s0->idx << 4) + (uptr)tbl);
-        if (e->end_frame == 0) {
-            done = s0->seq_frame == (Ch_MotionGetFrame(s0->chr) >> 8) + 1;
-        } else {
-            done = e->end_frame == (Ch_MotionGetFrame(s0->chr) >> 8) + 1;
-        }
-    }
+    done = motion_done(s0, &tbl[s0->idx]);
 
     if (done) {
         s0->idx++;
