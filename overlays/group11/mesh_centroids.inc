@@ -1,6 +1,6 @@
 /* Shared polygon-centroid initializer for group 11 mesh effects. */
 #include "model_particle_mesh.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 typedef struct MeshPolyHdr {
     u8 b00;
@@ -38,12 +38,6 @@ extern MESH_SCENE *MESH_WORK;
 void sceVu0DivVectorXYZ(float *a0, float *a1, float a2);
 void sceVu0AddVector(float *a0, float *a1, float *a2);
 MeshModelEntry *MESH_MODEL_ENTRY(void *a0, int a1);
-
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_LQ_A3(src);
-    MMI_COPY_SQ_A3(dst);
-}
 
 void MESH_CENTROID_INIT(void)
 {

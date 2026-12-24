@@ -16,10 +16,8 @@
  *   OPU_VELOCITY_FROM_POINT(sub, p, k)    sub->velocity[1].xyz = (sub->pos - p) * k, k holds the bits of a float
  *   OPU_LENGTH_XYZ(th)                    result vector 1 .x = length of result vector 0 .xyz; y, z, w hold no useful value
  *   OPU_NORMALIZE_BASIS(m)                the xyz of rows 0-2 of m are divided by their length; their w is left over
- * The next ones store 12 bytes by way of w (u32) and v (u64), variables of the caller:
- *   OPU_LERP_POS(dst, a, b, t, h, k, v, w)  dst.xyz = a + (b - a) * t * k, dst.y += h. t, h, k hold the bits of floats.
- *                                         t and h have statements of their own: they end before the block, which is why retail
- *                                         has them in $3 and $4 in this order (one block: $4 and $3)
+ *   OPU_LERP_POS(dst, a, b, t, h)         dst.xyz = a + (b - a) * t / 4096, dst.y += h (floats). Stores 12 bytes
+ * The next ones store 12 bytes by way of w (u32), a variable of the caller:
  *   OPU_COPY_RESULT_TO_POS(sub, th, w)    sub->pos.xyz = result vector 0 of th
  *   OPU_ADD_PARAM_XYZ(sub, th, w)         sub->params[1].xyz += result vector 0 of th */
 #if VU0_ASM
@@ -98,24 +96,27 @@
         "nop\n\t" \
         ".set reorder" \
         : : "r"(m) : "$2", "$3", "memory")
-#define OPU_LERP_POS(dst, a, b, t, h, k, v, w) \
-    __asm__ volatile("qmtc2.ni %0, $vf20" : : "r"(t)); \
-    __asm__ volatile("qmtc2.ni %0, $vf21" : : "r"(h)); \
-    __asm__ volatile("lqc2      $vf22, 0(%1)\n\t" \
+#define OPU_LERP_POS(dst, a, b, t, h) \
+    __asm__ volatile("lui       $2, 0x3980\n\t" \
+                     "mfc1      $3, %3\n\t" \
+                     "mfc1      $4, %4\n\t" \
+                     "qmtc2.ni  $3, $vf20\n\t" \
+                     "qmtc2.ni  $4, $vf21\n\t" \
+                     "lqc2      $vf22, 0(%1)\n\t" \
                      "lqc2      $vf23, 0(%2)\n\t" \
-                     "qmtc2.ni  %3, $vf31\n\t" \
+                     "qmtc2.ni  $2, $vf31\n\t" \
                      "vsub.xyz  $vf30, $vf23, $vf22\n\t" \
                      "vmulx.xyz $vf30, $vf30, $vf20x\n\t" \
                      "vmulx.xyz $vf30, $vf30, $vf31x\n\t" \
                      "vadd.xyz  $vf30, $vf30, $vf22\n\t" \
                      "vaddx.y   $vf30, $vf30, $vf21x\n\t" \
-                     "qmfc2.ni  %0, $vf30" \
-                     : "=r"(v) \
-                     : "r"(a), "r"(b), "r"(k) \
-                     : "memory"); \
-    *(u64 *)(dst) = v; \
-    __asm__ volatile("pextuw %0, $0, %1" : "=r"(w) : "r"(v)); \
-    *(u32 *)&(dst)[2] = w
+                     "qmfc2.ni  $2, $vf30\n\t" \
+                     "sd        $2, 0(%0)\n\t" \
+                     "pextuw    $2, $0, $2\n\t" \
+                     "sw        $2, 8(%0)" \
+                     : \
+                     : "r"(dst), "r"(a), "r"(b), "f"(t), "f"(h) \
+                     : "$2", "$3", "$4", "memory")
 #define OPU_COPY_RESULT_TO_POS(sub, th, w) \
     __asm__ volatile("lqc2     $vf31, 0(%2)\n\t" \
                      "qmfc2.ni %0, $vf31\n\t" \
@@ -167,7 +168,7 @@ static inline void vu0m_normalize_basis(void *m)
     vu0m_store3((sub)->velocity[1].xyz, vu0m_scalev(vu0m_subv(vu0m_load((sub)->pos), vu0m_load(p), 3), VU0M_RAW(k), 3))
 #define OPU_LENGTH_XYZ(th) ((th)->result.vectors[1].x = vu0m_len3v(vu0m_load(&(th)->result)))
 #define OPU_NORMALIZE_BASIS(m) vu0m_normalize_basis(m)
-#define OPU_LERP_POS(dst, a, b, t, h, k, v, w) vu0m_lerp_pos(dst, a, b, VU0M_RAW(t), VU0M_RAW(h), VU0M_RAW(k))
+#define OPU_LERP_POS(dst, a, b, t, h) vu0m_lerp_pos(dst, a, b, t, h, 1.0f / 4096.0f)
 #define OPU_COPY_RESULT_TO_POS(sub, th, w) vu0m_store3((sub)->pos, vu0m_load(&(th)->result))
 #define OPU_ADD_PARAM_XYZ(sub, th, w) \
     vu0m_store3((sub)->params[1].xyz, vu0m_addv(vu0m_load(&(th)->result), vu0m_load(&(sub)->params[1]), 3))
@@ -275,6 +276,9 @@ static inline void vu0m_fill_4w(void *p, u32 v)
  *   OPU_COLOR_LOAD_RESULT(th)             $vf31 = result vector 0 of th
  *   OPU_COLOR_LOAD_WORDS(th)              $vf31 = the four result words of th as floats
  *   OPU_COLOR_PACK(rgba)                  rgba = $vf31 limited to 0..255 as four bytes
+ *   OPU_COLOR_PACK_RESULT(th, sub)        colour of sub = result vector 0 of th limited to 0..255 as four bytes. The block loads and
+ *                                         stores itself.
+ *                                         DEBT(REG): clobbers beyond the text: $3 (opp_mimic)
  *   OPU_COLOR_PACK_IN_PLACE(v)            the same in two statements, v comes in with the bits of 255.0f
  *   OPU_COLOR_STORE_UNIT(th)              result vector 0 of th = $vf31 / 128 limited to 0..1
  *   OPU_PACK_COLOR(rgba, sub)             rgba = sub->params[1] limited to 0..255 as four bytes, in single statements.
@@ -316,6 +320,24 @@ static inline void vu0m_fill_4w(void *p, u32 v)
                      "ppacb    %0, $0, %0" \
                      : "=r"(rgba) \
                      : "r"(0x437F0000))
+#define OPU_COLOR_PACK_RESULT(th, sub) \
+    { \
+        u32 _k; \
+        __asm__ volatile("lqc2     $vf31, 0(%1)\n\t" \
+                         "lui      %0, 0x437F\n\t" \
+                         "ctc2.ni  %0, $vi21\n\t" \
+                         "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+                         "vminii.xyzw $vf31, $vf31, I\n\t" \
+                         "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+                         "vftoi0.xyzw $vf31, $vf31\n\t" \
+                         "qmfc2.ni %0, $vf31\n\t" \
+                         "ppach    %0, $0, %0\n\t" \
+                         "ppacb    %0, $0, %0\n\t" \
+                         "sw       %0, 0xC8(%2)" \
+                         : "=&r"(_k) \
+                         : "r"(th), "r"(sub) \
+                         : "$3", "memory"); \
+    }
 #define OPU_COLOR_PACK_IN_PLACE(v) \
     __asm__ volatile("ctc2.ni  %0, $vi21\n" \
                      "vsub.xyzw $vf30, $vf0, $vf0\n" \
@@ -367,6 +389,7 @@ static inline void vu0m_color_shade(const void *color)
 #define OPU_COLOR_LOAD_RESULT(th) (vu0_regs.vf[31] = vu0m_load(th))
 #define OPU_COLOR_LOAD_WORDS(th) (vu0_regs.vf[31] = vu0m_itofv(vu0m_load(th), 0, 4))
 #define OPU_COLOR_PACK(rgba) ((rgba) = vu0m_pack_color(vu0_regs.vf[31]))
+#define OPU_COLOR_PACK_RESULT(th, sub) ((sub)->data.draw.color.word = vu0m_pack_color(vu0m_load(th)))
 #define OPU_COLOR_PACK_IN_PLACE(v) OPU_COLOR_PACK(v)
 #define OPU_COLOR_STORE_UNIT(th) \
     vu0m_store(th, vu0m_clampv(vu0m_scalev(vu0_regs.vf[31], 1.0f / 128.0f, 4), 0.0f, 1.0f, 4))

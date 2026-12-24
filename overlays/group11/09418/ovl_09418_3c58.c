@@ -1,22 +1,5 @@
 #include "collapse_scene.h"
 
-/* Position that follows a character. */
-typedef struct ChrFollowPos {
-    EgoVec position;
-    u8 pad30[0x14];
-    u8 b44;
-    u8 pad45[0x0B];
-} ChrFollowPos;
-
-typedef struct CollapseDebris {
-    EgoTask task;
-    u8 pad18[8];
-    EgoChr chr;                 /* 0x20 */
-    ChrFollowPos chrPos;        /* 0xC0 */
-    u32 state;                  /* 0x110 */
-    u32 frames;                 /* 0x114 */
-} CollapseDebris;
-
 extern EgoNdPart g_tidus_fall_part;
 extern EgoNdPart g_water_entry_parts[2];
 extern EgoIVec g_water_surface_rot_vec_data;
@@ -25,9 +8,9 @@ extern EgoStdMat g_water_entry_mats[2];
 
 extern void EgoChrPos2_init(void *);
 
-static __inline__ void chr_follow_pos_init(ChrFollowPos *position, EgoNode *parent, EgoChr *chr)
+static __inline__ void chr_follow_pos_init(EgoPosNode50 *position, EgoNode *parent, EgoChr *chr)
 {
-    struct { ChrFollowPos *position; EgoNode *parent; EgoChr *chr; } m;
+    struct { EgoPosNode50 *position; EgoNode *parent; EgoChr *chr; } m;
     m.position = position;
     m.parent = parent;
     m.chr = chr;
@@ -43,7 +26,7 @@ void geosgano_collapse_debris_task(EgoTaskCall *call)
     case 0:
         ego_chr_init(&debris->chr, &g_scene_root, 0, 1);
         chr_follow_pos_init(&debris->chrPos, &g_scene_root, &debris->chr);
-        debris->chrPos.b44 = 1;
+        debris->chrPos.mode = 1;
         debris->state = 10;
         debris->frames = 0;
         break;

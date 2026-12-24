@@ -3,33 +3,28 @@
 
 extern EgoClass g_ego_ring_class; /* EgoRing */
 
+/* The ring in 09194, 09431 and 09647 puts storage before capacity and has no segments. */
 typedef struct {
     EgoNode node;
-    void *p1C;
-    u16 h20;
-    u16 h22;
-    u16 h24;
-    u16 h26;
-    u16 h28;
-} Obj7960;
+    void *storage;
+    u16 capacity, stride;
+    u16 writeIndex, usedCount, readIndex;
+} EgoRingView;
 
 typedef struct {
-    Obj7960 *obj;
+    EgoRingView *obj;
     EgoNode *parent;
-    void *p08;
-    u16 h0C;
-    u16 h0E;
-} Arg7960;
+    void *storage;
+    u16 capacity, stride;
+} EgoRingViewInit;
 
-void EgoRing_init(Arg7960 *a)
+void EgoRing_init(EgoRingViewInit *arg)
 {
-    u16 h0E;
-    EgoAttachNode(&a->obj->node, a->parent, &g_ego_ring_class);
-    a->obj->h20 = a->h0C;
-    a->obj->p1C = a->p08;
-    h0E = a->h0E;
-    a->obj->h24 = 0;
-    a->obj->h28 = 0;
-    a->obj->h26 = 0;
-    a->obj->h22 = h0E;
+    EgoAttachNode(&arg->obj->node, arg->parent, &g_ego_ring_class);
+    arg->obj->capacity = arg->capacity;
+    arg->obj->storage = arg->storage;
+    arg->obj->stride = arg->stride;
+    arg->obj->readIndex = 0;
+    arg->obj->usedCount = 0;
+    arg->obj->writeIndex = 0;
 }

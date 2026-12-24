@@ -15,9 +15,9 @@ extern void effect_sound_stream_cue(void *, int, int);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-int yojimbo_summon_short_effect_init(int a0)
+int yojimbo_summon_short_effect_init(int effect_id)
 {
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();

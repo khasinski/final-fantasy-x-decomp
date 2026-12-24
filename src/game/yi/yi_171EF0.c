@@ -419,12 +419,11 @@ void yiTexReadCallback(CdReadRequest *req)
 
 int yiObjReadNB(int id, int n, int c)
 {
-    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes here, the size of a CdReadArgs; in yiTexReadNB behind req */
     int file = n * 2 + 1;
     SysVt *vt;
     int size;
     void *buf;
-    CdReadArgs req;
+    CdReadArgs req[2]; /* 0: texture (yiTexReadNB), 1: object, as is_object in CdModelArgs */
 
     vt = GetCD();
     sceGsSyncPath(0, 0);
@@ -438,12 +437,12 @@ int yiObjReadNB(int id, int n, int c)
         }
         buf = yiMalloc64(size);
         g_YiRenderWork.w67F20 |= 0xA0;
-        req.key = 1;
-        req.kind = c;
-        req.index = n;
-        req.value = (sptr)buf;
+        req[1].key = 1;
+        req[1].kind = c;
+        req[1].index = n;
+        req[1].value = (sptr)buf;
         vt->f10(id);
-        return vt->readFile(file, buf, yiObjReadCallback, &req);
+        return vt->readFile(file, buf, yiObjReadCallback, &req[1]);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
@@ -454,8 +453,7 @@ int yiTexReadNB(int id, int n)
     SysVt *vt;
     int size;
     void *buf;
-    CdReadArgs req;
-    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes here, the size of a CdReadArgs; in yiObjReadNB in front of req */
+    CdReadArgs req[2]; /* 0: texture, 1: object (yiObjReadNB), as is_object in CdModelArgs */
 
     vt = GetCD();
     sceGsSyncPath(0, 0);
@@ -469,11 +467,11 @@ int yiTexReadNB(int id, int n)
         }
         buf = yiMalloc64(size);
         g_YiRenderWork.w67F20 |= 0xC0;
-        req.index = n;
-        req.key = 0;
-        req.value = (sptr)buf;
+        req[0].index = n;
+        req[0].key = 0;
+        req[0].value = (sptr)buf;
         vt->f10(id);
-        return vt->readFile(file, buf, yiTexReadCallback, &req);
+        return vt->readFile(file, buf, yiTexReadCallback, &req[0]);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
@@ -1226,77 +1224,23 @@ void yiGetLightInfo(void)
     sceVu0LightColorMatrix((Vec4 *)&g_YiRenderWork.lightColorMatrix, col[0], col[1], col[2], col[3]);
 }
 
-typedef struct {
-    u8 b[4];
-} YiColor4;
-
-typedef struct {
-    u64 d[8];
-} YiMat64;
-
-typedef struct {
-    YiMat64 m00;
-    float f40[4];
-    float f50[4];
-    u8 pad60[0x28];
-    float f88;
-    u8 pad8C[0x34];
-} YiObjCur;
-
-typedef struct {
-    float f00;
-    u8 pad04[0xC];
-    float f10[4];
-    float f20[4];
-    YiMat64 m30;
-} YiObjSave;
-
-typedef struct {
-    u8 pad_00000[0x67F20];
-    u32 w67F20;
-    u8 pad_67F24[0x30C];
-    float f68230[4];
-    float f68240[4];
-    u8 pad_68250[0x120];
-    YiColor4 c68370;
-    float f68374;
-    float f68378;
-    float f6837C;
-    float f68380[4];
-    u8 pad_68390[0x440];
-    YiObjCur cur[128];
-    u8 pad_6E7D0[0x4E3B0];
-    u32 save_w67F20;
-    u8 pad_BCB84[0xC];
-    float save_f68230[4];
-    float save_f68240[4];
-    YiColor4 save_c68370;
-    float save_f68374;
-    float save_f68378;
-    float save_f6837C;
-    float save_f68380[4];
-    YiObjSave save[128];
-} YiSaveSys;
-
-extern YiSaveSys _yi_g_YiRenderWork __asm__("g_YiRenderWork");
-
 void yiPushRenderState(void)
 {
     int i;
 
-    _yi_g_YiRenderWork.save_w67F20 = _yi_g_YiRenderWork.w67F20;
-    _yi_g_YiRenderWork.save_c68370 = _yi_g_YiRenderWork.c68370;
-    _yi_g_YiRenderWork.save_f68374 = _yi_g_YiRenderWork.f68374;
-    _yi_g_YiRenderWork.save_f68378 = _yi_g_YiRenderWork.f68378;
-    _yi_g_YiRenderWork.save_f6837C = _yi_g_YiRenderWork.f6837C;
-    sceVu0CopyVector(_yi_g_YiRenderWork.save_f68380, _yi_g_YiRenderWork.f68380);
-    sceVu0CopyVector(_yi_g_YiRenderWork.save_f68230, _yi_g_YiRenderWork.f68230);
-    sceVu0CopyVector(_yi_g_YiRenderWork.save_f68240, _yi_g_YiRenderWork.f68240);
+    g_YiRenderWork.saved.w67F20 = g_YiRenderWork.w67F20;
+    g_YiRenderWork.saved.fogColor = g_YiRenderWork.fogColor;
+    g_YiRenderWork.saved.f68374 = g_YiRenderWork.f68374;
+    g_YiRenderWork.saved.fogNear = g_YiRenderWork.fogNear;
+    g_YiRenderWork.saved.fogFar = g_YiRenderWork.fogFar;
+    sceVu0CopyVector(g_YiRenderWork.saved.f68380, &g_YiRenderWork.f68380);
+    sceVu0CopyVector(g_YiRenderWork.saved.f68230, g_YiRenderWork.f68230);
+    sceVu0CopyVector(g_YiRenderWork.saved.f68240, g_YiRenderWork.f68240);
     for (i = 0; i < 128; i++) {
-        _yi_g_YiRenderWork.save[i].f00 = _yi_g_YiRenderWork.cur[i].f88;
-        sceVu0CopyVector(_yi_g_YiRenderWork.save[i].f10, _yi_g_YiRenderWork.cur[i].f40);
-        sceVu0CopyVector(_yi_g_YiRenderWork.save[i].f20, _yi_g_YiRenderWork.cur[i].f50);
-        __builtin_memcpy(&_yi_g_YiRenderWork.save[i].m30, &_yi_g_YiRenderWork.cur[i].m00, 0x40);
+        g_YiRenderWork.saved.ent[i].f98 = g_YiRenderWork.ent[i].f98[0];
+        sceVu0CopyVector(g_YiRenderWork.saved.ent[i].v50, g_YiRenderWork.ent[i].v50);
+        sceVu0CopyVector(g_YiRenderWork.saved.ent[i].v60, g_YiRenderWork.ent[i].v60);
+        *g_YiRenderWork.saved.ent[i].m10 = *g_YiRenderWork.ent[i].m10;
     }
 }
 
@@ -1304,18 +1248,18 @@ void yiPopRenderState(void)
 {
     int i;
 
-    _yi_g_YiRenderWork.w67F20 = _yi_g_YiRenderWork.save_w67F20;
-    _yi_g_YiRenderWork.c68370 = _yi_g_YiRenderWork.save_c68370;
-    _yi_g_YiRenderWork.f68374 = _yi_g_YiRenderWork.save_f68374;
-    _yi_g_YiRenderWork.f68378 = _yi_g_YiRenderWork.save_f68378;
-    _yi_g_YiRenderWork.f6837C = _yi_g_YiRenderWork.save_f6837C;
-    sceVu0CopyVector(_yi_g_YiRenderWork.f68380, _yi_g_YiRenderWork.save_f68380);
-    sceVu0CopyVector(_yi_g_YiRenderWork.f68230, _yi_g_YiRenderWork.save_f68230);
-    sceVu0CopyVector(_yi_g_YiRenderWork.f68240, _yi_g_YiRenderWork.save_f68240);
+    g_YiRenderWork.w67F20 = g_YiRenderWork.saved.w67F20;
+    g_YiRenderWork.fogColor = g_YiRenderWork.saved.fogColor;
+    g_YiRenderWork.f68374 = g_YiRenderWork.saved.f68374;
+    g_YiRenderWork.fogNear = g_YiRenderWork.saved.fogNear;
+    g_YiRenderWork.fogFar = g_YiRenderWork.saved.fogFar;
+    sceVu0CopyVector(&g_YiRenderWork.f68380, g_YiRenderWork.saved.f68380);
+    sceVu0CopyVector(g_YiRenderWork.f68230, g_YiRenderWork.saved.f68230);
+    sceVu0CopyVector(g_YiRenderWork.f68240, g_YiRenderWork.saved.f68240);
     for (i = 0; i < 128; i++) {
-        _yi_g_YiRenderWork.cur[i].f88 = _yi_g_YiRenderWork.save[i].f00;
-        sceVu0CopyVector(_yi_g_YiRenderWork.cur[i].f40, _yi_g_YiRenderWork.save[i].f10);
-        sceVu0CopyVector(_yi_g_YiRenderWork.cur[i].f50, _yi_g_YiRenderWork.save[i].f20);
-        __builtin_memcpy(&_yi_g_YiRenderWork.cur[i].m00, &_yi_g_YiRenderWork.save[i].m30, 0x40);
+        g_YiRenderWork.ent[i].f98[0] = g_YiRenderWork.saved.ent[i].f98;
+        sceVu0CopyVector(g_YiRenderWork.ent[i].v50, g_YiRenderWork.saved.ent[i].v50);
+        sceVu0CopyVector(g_YiRenderWork.ent[i].v60, g_YiRenderWork.saved.ent[i].v60);
+        *g_YiRenderWork.ent[i].m10 = *g_YiRenderWork.saved.ent[i].m10;
     }
 }

@@ -11,7 +11,7 @@ extern s32 g_framebuffer_captured;
 
 extern void MsEffectLimitStart(s32, s32);
 extern int MsEffectLimitSync(s32);
-extern void effect_limit_overlay_draw(void *arg0, void *arg1);
+extern void effect_limit_overlay_draw(void *, void *);
 extern s32 effect_target_get_chr_id(s32);
 
 void effect_limit_overlay_init(void) {
@@ -21,7 +21,7 @@ void effect_limit_overlay_init(void) {
     g_limit_draw_hook_id = op_func_after_ot3d_set(effect_limit_overlay_draw, 0, 0, 0);
 }
 
-void effect_limit_overlay_step(EffectScript *arg0) {
+void effect_limit_overlay_step(EffectScript *vm) {
     s32 v = effect_target_get_chr_id(-1);
 
     switch (g_limit_stage) {
@@ -42,7 +42,7 @@ void effect_limit_overlay_step(EffectScript *arg0) {
         g_limit_fade_timer++;
         if (g_limit_fade_timer >= 10) {
             g_limit_stage = 3;
-            arg0->state = EFFECT_SCRIPT_RUNNING;
+            vm->state = EFFECT_SCRIPT_RUNNING;
         }
         break;
     }

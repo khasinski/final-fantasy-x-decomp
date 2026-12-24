@@ -98,19 +98,19 @@ int billboard_event_part0_start(Slot80 *o)
 
 int billboard_event_part0_update(Slot80 *o)
 {
-    float m0[16];
-    float m1[16];
+    float camera_mtx[16];
+    float inv_camera_mtx[16];
     float m2[16];
-    float m3[16];
+    float scale_mtx[16];
     float v[4];
 
-    MsCopyCameraMatrix(m0);
-    sceVu0InversMatrix(m1, m0);
-    sceVu0CopyMatrix(g_billboard_mtx, m1);
-    sceVu0ApplyMatrix(v, m1, &o->pose.position.x);
+    MsCopyCameraMatrix(camera_mtx);
+    sceVu0InversMatrix(inv_camera_mtx, camera_mtx);
+    sceVu0CopyMatrix(g_billboard_mtx, inv_camera_mtx);
+    sceVu0ApplyMatrix(v, inv_camera_mtx, &o->pose.position.x);
     sceVu0CopyVector(&g_billboard_mtx[12], v);
-    mtx_make_scale_uniform(m3, o->pose.scale[0]);
-    sceVu0MulMatrix(g_billboard_mtx, g_billboard_mtx, m3);
+    mtx_make_scale_uniform(scale_mtx, o->pose.scale[0]);
+    sceVu0MulMatrix(g_billboard_mtx, g_billboard_mtx, scale_mtx);
     sceVu0CopyMatrix(g_pppWorldMatrix, g_billboard_mtx);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
@@ -134,11 +134,11 @@ int billboard_event_part0_end(Slot80 *o)
     return 1;
 }
 
-int billboard_event_init(int arg)
+int billboard_event_init(int effect_id)
 {
     HeapCfg *c;
 
-    g_effect_id = arg;
+    g_effect_id = effect_id;
     g_particle_heap_buf = g_work_mem;
     g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
     g_vram_backup_1 = g_ppp_packet_buf + 0x80000;

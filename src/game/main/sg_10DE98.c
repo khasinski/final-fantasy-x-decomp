@@ -8,16 +8,16 @@
 /* DEBT(FAKE): ee-gcc 2.9 schedules g_SgMfifoBase=a before g_SgMfifoBusyWaits=0 and lui v0,0x7000 before g_SgMfifoSide=0 when g_SgMfifoSide is non-volatile. */
 s32 Sg_MFIFOInitState(s32 a) {
 #if defined(_R5900) || defined(__R5900__)
-    /* DEBT(REG): retain the g_SgMfifoSide base in a2 across the g_SgMfifoBase store. */
+    /* DEBT(REG): retain the g_SgMfifoSide base in a2 across the g_SgMfifoBase store; natural form 9 */
     register s32 hi2 __asm__("$6") = 0x580000;
-    /* DEBT(REG): g_SgMfifoFullWaits clear uses a separate base in a1. */
+    /* DEBT(REG): g_SgMfifoFullWaits clear uses a separate base in a1; natural form 9 */
     register s32 hi5 __asm__("$5");
     g_SgMfifoBusyWaits = 0;
-    /* DEBT(ORDER): keep g_SgMfifoBusyWaits=0 ahead of g_SgMfifoBase=a and hi2 live in a2. */
+    /* DEBT(ORDER): keep g_SgMfifoBusyWaits=0 ahead of g_SgMfifoBase=a and hi2 live in a2; natural form 9 */
     __asm__("" : "+r"(a) : "r"(hi2) : "memory");
     g_SgMfifoBase = a;
     hi5 = 0x580000;
-    /* DEBT(FAKE): prevent folding hi5 into hi2. */
+    /* DEBT(FAKE): prevent folding hi5 into hi2; natural form 9 */
     __asm__("" : : "r"(hi5));
     *(s32 *)(uptr)(hi2 - 0x14d0) = 0; /* g_SgMfifoSide */
     *(s32 *)(uptr)(hi5 - 0x14c4) = 0; /* g_SgMfifoFullWaits */

@@ -45,19 +45,12 @@ extern void TOSetMessageWindowPositionRect(int, int, int, int, int, int);
 extern void TOSetSelectMessageWindow(int, int, int, int);
 
 int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Actor *c_a0 = a;
-    ScriptCtx *c_a1 = ctx;
-    int flags;
-    int id;
-    AtelMessageWindow *e;
-    int has40;
+    int flags = AtelPopStackInteger(a, ctx);
+    int id = AtelPopStackInteger(a, ctx);
+    AtelMessageWindow *e = AtelGetMesWinWork(id);
+    int hasInput;
     u32 w;
     int al, b, r, g;
-
-    __asm__("" : "+r"(c_a0), "+r"(c_a1)); /* DEBT(ORDER): prepare the first stack pop before reusing the original arguments. */
-    flags = AtelPopStackInteger(c_a0, c_a1);
-    id = AtelPopStackInteger(a, ctx);
-    e = AtelGetMesWinWork(id);
 
     e->status = 1;
     flags = AtelSetUpMesWin(e, flags);
@@ -68,11 +61,11 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     g = e->col.c[1];
     r = w & 0xFF;
     al = w >> 24;
-    has40 = flags & 0x40;
     TOInitMessageWindow(id);
     TOSetWindowRGBA(id, b, g, r, al);
     TOSetMessageWindowType(id, e->mode, e->messageType | e->extraTypeFlags);
-    if (has40) {
+    hasInput = flags & 0x40;
+    if (hasInput) {
         TOSetInputValueMessageWindow(id, e->initialDigit, e->cancelDigit, e->initialValue);
     }
     EE_PROTO(void (*)(int, u8 *, u8 *), TOSetMessageAuto)(id, e->message, e->alternateMessage);
@@ -83,7 +76,7 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     }
     TOSetMessageWindowPriority(id, id);
     TOSetMessageWindowFocus(id);
-    if (!has40 && (flags & 2)) {
+    if (!hasInput && (flags & 2)) {
         TOSetSelectMessageWindow(id, e->initialChoice, e->cancelChoice, e->requiredChoices);
     }
     TOOpenMessageWindow(id);

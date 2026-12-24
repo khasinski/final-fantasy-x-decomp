@@ -24,20 +24,20 @@ int effect_unused_stub_return_1(void)
     return 1;
 }
 
-void blitzoff_spawn_bubble(void *a0, void *a1, float *a2)
+void blitzoff_spawn_bubble(void *pool, void *shape_anim, float *center)
 {
     AnimatedParticle *p;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
         return;
     }
     p->remaining = 0x14;
     p->life = 0x14;
     p->flags = 2;
-    p->pos[0] = a2[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
-    p->pos[1] = a2[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
-    p->pos[2] = a2[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
+    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
+    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
+    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
     p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f * 0.100000001f;
 }

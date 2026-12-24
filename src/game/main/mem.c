@@ -302,7 +302,7 @@ void _Sg_MemCheckMCBerr(R0Blk *b)
     }
 }
 
-void Sg_MemErrMCB(R0Blk *blk, char *msg, int c) /* DEBT(TYPE): msg and c are passed by the callers but unused here */
+void Sg_MemErrMCB(R0Blk *blk, char *msg, int c) /* the callers pass a message and 0, nothing prints them */
 {
     Sg_MemDumpMCB(blk, 0);
     _Sg_MemDump(&g_SgMemHeaps[(blk->flags >> 27) & 3]);
@@ -614,7 +614,7 @@ void Sg_MemDumpFile(s32 *p, s32 a)
     }
 }
 
-void Sg_MemDumpMCB(R0Blk *h, s32 idx) /* DEBT(TYPE): second argument is passed by the callers but unused here */
+void Sg_MemDumpMCB(R0Blk *h, s32 idx) /* the callers pass an index, nothing uses it */
 {
     s32 k = h->flags & 0xF;
 

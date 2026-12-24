@@ -705,7 +705,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     YiOmdSub2 sub;
     YiOmdColTri ct;
     YiOmdTexTri tt;
-    u8 pad80[0x20]; /* unused 0x20 bytes of the original frame */
+    YiOmdSub2 unused; /* DEBT(PADDING): the frame has 0x20 unused bytes behind tt, the size of a YiOmdSub2 or YiOmdHdr; not in yiOmd_ExtractInBounds */
     YiOmdSub2 *subp2;
     YiOmdSub2 *subp1;
     u8 *vbase2;

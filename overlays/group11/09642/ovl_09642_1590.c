@@ -30,14 +30,14 @@ void shiva_summon_short_cloak_burst_start(void)
     {
         float f_d48 = w->heading;
         float f_pi4 = 0.785398185f;
-        float a1;
-        a1 = f_d48 + f_pi4;
-        if (a1 > 3.14159274f) {
-            a1 -= 6.28318548f;
-        } else if (a1 < -3.14159274f) {
-            a1 += 6.28318548f;
+        float angle;
+        angle = f_d48 + f_pi4;
+        if (angle > 3.14159274f) {
+            angle -= 6.28318548f;
+        } else if (angle < -3.14159274f) {
+            angle += 6.28318548f;
         }
-        p->rot.v.y = a1;
+        p->rot.v.y = angle;
     }
     {
         float f15 = 15.0f;
@@ -59,12 +59,12 @@ void shiva_summon_short_cloak_burst_start(void)
     {
         float y = p->trans.v.y;
         float fifteen = 15.0f;
-        float c8 = -0.785398185f;
-        float e0 = -15.0f;
+        float roll = -0.785398185f;
+        float offset_x = -15.0f;
         y -= fifteen;
-        p->rot.v.z = c8;
+        p->rot.v.z = roll;
         p->trans.v.y = y;
-        p->offset.v.x = e0;
+        p->offset.v.x = offset_x;
     }
 
     copy_vec4_a3(&w->poses[1].position.v, &w->restorePosition.v);

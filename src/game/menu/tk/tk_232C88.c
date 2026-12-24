@@ -731,7 +731,7 @@ void MenuNameEntry_DrawTypedName(Task *unused)
 
     info = MenuNameEntry_GetCharInfo();
     box = g_TkMenuNameEntryKeyUsePlate;
-    __asm__("" : "+m"(box) : "r"(off));
+    __asm__("" : "+m"(box) : "r"(off)); /* DEBT(FAKE): one more use of off, so that off and not the table address gets $20 */
     TkMn2DrawCommonWindow(&box);
     off = ((10 - info->maxLength) * g_TkMenuNameEntryKeyColWidth) / 2;
     x = off + (g_TkMenuNameEntryKeyUsePosB[0] + box.rect[0]);

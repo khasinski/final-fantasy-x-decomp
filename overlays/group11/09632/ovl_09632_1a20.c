@@ -24,7 +24,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void dark_yojimbo_summon_script_task(void *a0)
+void dark_yojimbo_summon_script_task(void *task)
 {
     YojimboScene *s = g_scene_work;
     int r;
@@ -42,7 +42,7 @@ void dark_yojimbo_summon_script_task(void *a0)
     } else {
         s->finished = 1;
         dark_yojimbo_summon_scene_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 

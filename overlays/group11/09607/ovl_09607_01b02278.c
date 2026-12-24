@@ -9,7 +9,7 @@ extern ParticleScene9607 *g_scene_work;
 float op_random(float a0);
 
 void effect_task_free(P8Task *task);
-void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
+ParticleModel *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
 void particle_mgr_free(void *a0, void *a1);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
@@ -21,10 +21,10 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void hellfire_hand_flames_start(void)
+ParticleModel *hellfire_hand_flames_start(void)
 {
     ParticleScene9607 *w = g_scene_work;
-    ParticleModel *s;
+    ParticleModel *s, *started;
 
     s = &w->pair[0];
     particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
@@ -32,8 +32,10 @@ void hellfire_hand_flames_start(void)
     s->update = particle_model_track_caster_bone;
 
     s = &w->pair[1];
-    particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
-    BindSecondBeamModel(s, particle_model_track_caster_bone);
+    started = particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
+    s->arg.value = 0x37;
+    s->update = particle_model_track_caster_bone;
+    return started;
 }
 
 void hellfire_bezier_beams_task(P8Task *task)

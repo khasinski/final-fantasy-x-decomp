@@ -17,6 +17,8 @@ headers of the working tree, so do not change a header in the same experiment.
 `--try variants.c` compiles many versions of the function inside its unit and ranks
 them by their distance from the matching code. The file holds complete
 definitions, each after a line `//// title`, with helper functions if needed.
+With `--show TITLE` it also prints the whole diff of the variants with that text in
+the title; `--context N` sets the lines around each difference.
 
 ## Setup
 

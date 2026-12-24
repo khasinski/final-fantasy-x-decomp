@@ -1,14 +1,10 @@
+#include "effect_target_table.h"
 #include "paired_scene.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 #include "p1_overlay.h"
-typedef struct {
-    u32 w00;
-    int w04;
-} Ovl9478Global;
-
-extern Ovl9478Global g_targets;
+extern EffectTargetTable g_targets;
 extern Scene9478 *g_scene;
 
 extern void effect_gs_restore_zbuf_clamp_fog(P8Task *arg0);
@@ -37,20 +33,20 @@ static inline void vu0_add_xyz(float *dst, float *src) {
     VU0_ADD_XYZ_INPLACE(dst, src);
 }
 
-void zanmato_sliced_targets_task(P8Task *arg0) {
+void zanmato_sliced_targets_task(P8Task *task) {
     float m0[4][4];
     float m1[4][4];
-    float v80[4];
+    float offset[4];
     Scene9478 *work;
     ReflectionItem *item;
     int i;
     void *tex;
 
-    effect_gs_restore_zbuf_clamp_fog(arg0);
+    effect_gs_restore_zbuf_clamp_fog(task);
     work = g_scene;
     item = work->scene.effects.items;
 
-    for (i = 1; i < g_targets.w04; i++, item++) {
+    for (i = 1; i < g_targets.count; i++, item++) {
         if (item->mode == 0) {
             if (item->delay > 0) {
                 item->delay--;
@@ -78,11 +74,11 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
                 if (item->fadeFrames > 0) {
                     item->fadeFrames--;
                     if (item->fadeFrames == 0) {
-                        for (i = 1; i < g_targets.w04; i++) {
+                        for (i = 1; i < g_targets.count; i++) {
                             effect_target_set_motion_speed(i, -1);
                         }
                         work->scene.reflectionTask = 0;
-                        effect_task_free(arg0);
+                        effect_task_free(task);
                         return;
                     }
                 }
@@ -112,19 +108,19 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
         sceVu0CopyMatrix(m0, item->m0);
         sceVu0MulMatrix(m1, m0, m1);
 
-        v80[0] = 0.0f;
-        v80[1] = item->planeY * -2.0f;
-        v80[2] = 0.0f;
-        v80[3] = 1.0f;
+        offset[0] = 0.0f;
+        offset[1] = item->planeY * -2.0f;
+        offset[2] = 0.0f;
+        offset[3] = 1.0f;
         m0[3][0] = 0.0f;
         m0[3][1] = 0.0f;
         m0[3][2] = 0.0f;
-        sceVu0ApplyMatrix(v80, m0, v80);
-        vu0_add_xyz(m1[3], v80);
+        sceVu0ApplyMatrix(offset, m0, offset);
+        vu0_add_xyz(m1[3], offset);
 
-        mesh_draw_lit(item->pA0, m1, item->pA8, item->alpha);
+        mesh_draw_lit(item->upperMesh, m1, item->vertices, item->alpha);
         sceVu0CopyMatrix(m0, item->m1);
-        mesh_draw_lit(item->pA4, m0, item->pA8, item->alpha);
+        mesh_draw_lit(item->lowerMesh, m0, item->vertices, item->alpha);
 
         Ch_TextureSetImageBase(tex, -1, -1);
         Ch_TextureSetClutBase(tex, -1, -1);

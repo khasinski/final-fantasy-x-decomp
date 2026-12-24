@@ -102,11 +102,11 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     u32 col1;
     int x;
     int y;
-    UiPrim s0;
-    UiPrim s1;
-    UiPrim s2;
-    UiPrim s3;
-    UiPrim s4;
+    UiPrim rect;
+    UiPrim line;
+    UiPrim layoutPrim;
+    UiPrim mes;
+    UiPrim func;
 
     kind = flags;
     kind &= UI_PRIM_KIND;
@@ -123,54 +123,54 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         col0 = a->col0;
         col1 = a->col1;
     } else {
-        u32 a0 = a->col0;
-        u32 b0 = b->col0;
-        u32 a1, b1;
-        int r0 = a0 & 0xFF;
-        int g0 = (a0 >> 8) & 0xFF;
-        int bl0 = (a0 >> 16) & 0xFF;
-        int al0 = a0 >> 24;
-        int br0 = b0 & 0xFF;
-        int bg0 = (b0 >> 8) & 0xFF;
-        int bbl0 = (b0 >> 16) & 0xFF;
-        int bal0 = b0 >> 24;
+        u32 aCol0 = a->col0;
+        u32 bCol0 = b->col0;
+        u32 aCol1, bCol1;
+        int red = aCol0 & 0xFF;
+        int green = (aCol0 >> 8) & 0xFF;
+        int blue = (aCol0 >> 16) & 0xFF;
+        int alpha = aCol0 >> 24;
+        int bRed = bCol0 & 0xFF;
+        int bGreen = (bCol0 >> 8) & 0xFF;
+        int bBlue = (bCol0 >> 16) & 0xFF;
+        int bAlpha = bCol0 >> 24;
 
-        if (br0 != r0) {
-            r0 = (int)(br0 * (1.0f - t) + r0 * t);
+        if (bRed != red) {
+            red = (int)(bRed * (1.0f - t) + red * t);
         }
-        if (bg0 != g0) {
-            g0 = (int)(bg0 * (1.0f - t) + g0 * t);
+        if (bGreen != green) {
+            green = (int)(bGreen * (1.0f - t) + green * t);
         }
-        if (bbl0 != bl0) {
-            bl0 = (int)(bbl0 * (1.0f - t) + bl0 * t);
+        if (bBlue != blue) {
+            blue = (int)(bBlue * (1.0f - t) + blue * t);
         }
-        if (bal0 != al0) {
-            al0 = (int)(bal0 * (1.0f - t) + al0 * t);
+        if (bAlpha != alpha) {
+            alpha = (int)(bAlpha * (1.0f - t) + alpha * t);
         }
-        col0 = r0 | (g0 << 8) | (bl0 << 16) | (al0 << 24);
-        a1 = a->col1;
-        b1 = b->col1;
-        r0 = a1 & 0xFF;
-        g0 = (a1 >> 8) & 0xFF;
-        bl0 = (a1 >> 16) & 0xFF;
-        al0 = a1 >> 24;
-        br0 = b1 & 0xFF;
-        bg0 = (b1 >> 8) & 0xFF;
-        bbl0 = (b1 >> 16) & 0xFF;
-        bal0 = b1 >> 24;
-        if (br0 != r0) {
-            r0 = (int)(br0 * (1.0f - t) + r0 * t);
+        col0 = red | (green << 8) | (blue << 16) | (alpha << 24);
+        aCol1 = a->col1;
+        bCol1 = b->col1;
+        red = aCol1 & 0xFF;
+        green = (aCol1 >> 8) & 0xFF;
+        blue = (aCol1 >> 16) & 0xFF;
+        alpha = aCol1 >> 24;
+        bRed = bCol1 & 0xFF;
+        bGreen = (bCol1 >> 8) & 0xFF;
+        bBlue = (bCol1 >> 16) & 0xFF;
+        bAlpha = bCol1 >> 24;
+        if (bRed != red) {
+            red = (int)(bRed * (1.0f - t) + red * t);
         }
-        if (bg0 != g0) {
-            g0 = (int)(bg0 * (1.0f - t) + g0 * t);
+        if (bGreen != green) {
+            green = (int)(bGreen * (1.0f - t) + green * t);
         }
-        if (bbl0 != bl0) {
-            bl0 = (int)(bbl0 * (1.0f - t) + bl0 * t);
+        if (bBlue != blue) {
+            blue = (int)(bBlue * (1.0f - t) + blue * t);
         }
-        if (bal0 != al0) {
-            al0 = (int)(bal0 * (1.0f - t) + al0 * t);
+        if (bAlpha != alpha) {
+            alpha = (int)(bAlpha * (1.0f - t) + alpha * t);
         }
-        col1 = r0 | (g0 << 8) | (bl0 << 16) | (al0 << 24);
+        col1 = red | (green << 8) | (blue << 16) | (alpha << 24);
     }
     x = UI_LERP(a->x, b->x, t);
     y = UI_LERP(a->y, b->y, t);
@@ -180,96 +180,96 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     }
     switch (kind) {
     case 4: {
-        int p10 = UI_LERP(a->x2, b->x2, t);
-        int p12 = UI_LERP(a->y2, b->y2, t);
+        int x2 = UI_LERP(a->x2, b->x2, t);
+        int y2 = UI_LERP(a->y2, b->y2, t);
 
-        s0.col0 = col0;
-        s0.col1 = col1;
-        s0.x = x;
-        s0.y = y;
-        s0.x2 = p10;
-        s0.y2 = p12;
-        TOSeqDrawRect(&s0);
+        rect.col0 = col0;
+        rect.col1 = col1;
+        rect.x = x;
+        rect.y = y;
+        rect.x2 = x2;
+        rect.y2 = y2;
+        TOSeqDrawRect(&rect);
         break;
     }
     case 5: {
-        int p10 = UI_LERP(a->x2, b->x2, t);
-        int p12 = UI_LERP(a->y2, b->y2, t);
+        int x2 = UI_LERP(a->x2, b->x2, t);
+        int y2 = UI_LERP(a->y2, b->y2, t);
 
         if (flags & UI_PRIM_SCREEN) {
-            p10 += g_TkMenuSceneOffsetX;
-            p12 += g_TkMenuSceneOffsetY;
+            x2 += g_TkMenuSceneOffsetX;
+            y2 += g_TkMenuSceneOffsetY;
         }
-        s1.col0 = col0;
-        s1.col1 = col1;
-        s1.x = x;
-        s1.y = y;
-        s1.x2 = p10;
-        s1.y2 = p12;
-        TOMkpUiPrimLine(&s1);
+        line.col0 = col0;
+        line.col1 = col1;
+        line.x = x;
+        line.y = y;
+        line.x2 = x2;
+        line.y2 = y2;
+        TOMkpUiPrimLine(&line);
         break;
     }
     case 6: {
-        int b14 = b->layout.u;
-        int a14 = a->layout.u;
-        int p14;
-        int p10;
-        int p12;
+        int bLayout = b->layout.u;
+        int aLayout = a->layout.u;
+        int layout;
+        int x2;
+        int y2;
 
-        if (b14 == a14) {
-            p14 = a14;
+        if (bLayout == aLayout) {
+            layout = aLayout;
         } else {
-            p14 = (int)(b14 * (1.0f - t) + a14 * t);
+            layout = (int)(bLayout * (1.0f - t) + aLayout * t);
         }
-        p10 = UI_LERP(a->x2, b->x2, t);
-        p12 = UI_LERP(a->y2, b->y2, t);
+        x2 = UI_LERP(a->x2, b->x2, t);
+        y2 = UI_LERP(a->y2, b->y2, t);
 
-        s2.col0 = col0;
-        s2.col1 = col1;
-        s2.x = x;
-        s2.y = y;
-        s2.x2 = p10;
-        s2.y2 = p12;
-        s2.layout.s = p14;
-        TOMakePktSeqPrimLayout(&s2);
+        layoutPrim.col0 = col0;
+        layoutPrim.col1 = col1;
+        layoutPrim.x = x;
+        layoutPrim.y = y;
+        layoutPrim.x2 = x2;
+        layoutPrim.y2 = y2;
+        layoutPrim.layout.s = layout;
+        TOMakePktSeqPrimLayout(&layoutPrim);
         break;
     }
     case 7: {
-        int p10 = UI_LERP(a->x2, b->x2, t);
-        int p12 = UI_LERP(a->y2, b->y2, t);
-        int p14 = UI_LERP(a->layout.s, b->layout.s, t);
+        int x2 = UI_LERP(a->x2, b->x2, t);
+        int y2 = UI_LERP(a->y2, b->y2, t);
+        int layout = UI_LERP(a->layout.s, b->layout.s, t);
 
-        s3.col0 = col0;
-        s3.col1 = col1;
-        s3.x = x;
-        s3.y = y;
-        s3.x2 = p10;
-        s3.y2 = p12;
-        s3.layout.s = p14;
-        TOMakePktSeqPrimMes(&s3);
+        mes.col0 = col0;
+        mes.col1 = col1;
+        mes.x = x;
+        mes.y = y;
+        mes.x2 = x2;
+        mes.y2 = y2;
+        mes.layout.s = layout;
+        TOMakePktSeqPrimMes(&mes);
         break;
     }
     case 10: {
-        int p14 = UI_LERP(a->layout.s, b->layout.s, t);
+        int layout = UI_LERP(a->layout.s, b->layout.s, t);
         int p16 = UI_LERP(a->p16, b->p16, t);
         int p18 = UI_LERP(a->p18, b->p18, t);
-        int p10 = UI_LERP(a->x2, b->x2, t);
-        int p12 = UI_LERP(a->y2, b->y2, t);
-        int p1C = UI_LERP(a->anim, b->anim, t);
+        int x2 = UI_LERP(a->x2, b->x2, t);
+        int y2 = UI_LERP(a->y2, b->y2, t);
+        int anim = UI_LERP(a->anim, b->anim, t);
         int p1E = UI_LERP(a->p1E, b->p1E, t);
 
-        s4.col0 = col0;
-        s4.col1 = col1;
-        s4.x = x;
-        s4.y = y;
-        s4.x2 = p10;
-        s4.y2 = p12;
-        s4.layout.s = p14;
-        s4.p16 = p16;
-        s4.p18 = p18;
-        s4.anim = p1C;
-        s4.p1E = p1E;
-        TOMakePktSeqPrimFunc(&s4);
+        func.col0 = col0;
+        func.col1 = col1;
+        func.x = x;
+        func.y = y;
+        func.x2 = x2;
+        func.y2 = y2;
+        func.layout.s = layout;
+        func.p16 = p16;
+        func.p18 = p18;
+        func.anim = anim;
+        func.p1E = p1E;
+        TOMakePktSeqPrimFunc(&func);
         break;
     }
     }
@@ -314,32 +314,32 @@ void MenuScene_KeyPick(u16 *code, MenuTrack *an, int t, int dur)
 {
     UiPrim *cur = (UiPrim *)&code[an->position]; /* DEBT(CAST): primitives are stored inline in the command stream */
     UiPrim *prev = (UiPrim *)&code[an->previousPosition];
-    u16 fc = cur->flags;
-    u16 fp = prev->flags;
-    float f;
+    u16 curFlags = cur->flags;
+    u16 prevFlags = prev->flags;
+    float ratio;
 
     if (an->duration < 0) {
-        MenuScene_KeyLerp(fp, prev, prev, 0.0f);
+        MenuScene_KeyLerp(prevFlags, prev, prev, 0.0f);
         return;
     }
     if (t == 0) {
-        MenuScene_KeyLerp(fc, cur, cur, 0.0f);
+        MenuScene_KeyLerp(curFlags, cur, cur, 0.0f);
         return;
     }
     if (t == dur) {
-        MenuScene_KeyLerp(fp, prev, prev, 0.0f);
+        MenuScene_KeyLerp(prevFlags, prev, prev, 0.0f);
         return;
     }
-    f = MenuScene_KeyEase(fp, t, dur);
-    if ((fc & UI_PRIM_KIND) == (fp & UI_PRIM_KIND)) {
-        MenuScene_KeyLerp(fc, prev, cur, f);
+    ratio = MenuScene_KeyEase(prevFlags, t, dur);
+    if ((curFlags & UI_PRIM_KIND) == (prevFlags & UI_PRIM_KIND)) {
+        MenuScene_KeyLerp(curFlags, prev, cur, ratio);
         return;
     }
-    if (f >= 0.5f) {
-        MenuScene_KeyLerp(fp, prev, prev, 0.0f);
+    if (ratio >= 0.5f) {
+        MenuScene_KeyLerp(prevFlags, prev, prev, 0.0f);
         return;
     }
-    MenuScene_KeyLerp(fc, cur, cur, 0.0f);
+    MenuScene_KeyLerp(curFlags, cur, cur, 0.0f);
 }
 
 u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *a, int op, int flag)
@@ -559,7 +559,7 @@ int TkMenuGetSceneOffsetY(int a, int idx)
     return MENU_SCENE(base, idx)->y;
 }
 
-void TkMenuSetSceneOffset(int a, int idx, int v0, int v1)
+void TkMenuSetSceneOffset(int a, int idx, int x, int y)
 {
     MenuSceneBank *base;
     MenuScene *e;
@@ -568,8 +568,8 @@ void TkMenuSetSceneOffset(int a, int idx, int v0, int v1)
         base = TkMenuGetSceneDataAdrs(a);
         if (base != 0) {
             e = MENU_SCENE(base, idx);
-            e->x = v0;
-            e->y = v1;
+            e->x = x;
+            e->y = y;
         }
     }
 }
