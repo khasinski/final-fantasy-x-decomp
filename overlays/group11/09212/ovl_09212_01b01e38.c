@@ -112,10 +112,8 @@ draw_step:
                         sceVu0AddVector(&interp, &p0, &interp);
                         acc += tr->spacing;
                     }
-                    i++;
-
                     {
-                        float t = (float)i / (float)tr->steps;
+                        float t = (float)(i + 1) / (float)tr->steps;
                         float scale = tr->startScale * (1.0f - t) + tr->endScale * t;
                         interp.w = 1.0f;
                         sceVu0UnitMatrix(mat0);
@@ -129,30 +127,21 @@ draw_step:
                     if (SHAPE_RGBA(*draw)[3] != 0) {
                         draw->packet = op_shape_draw((u8 *)tr->res + fr->shapeOffset, draw);
                     }
-                } else {
-                    i++;
                 }
-                {
-                    /* DEBT(REG): Hold loop condition (i < steps) in $2; unpinned swaps $2/$3 (diff=8). */
-                    register int cmp __asm__("$2");
-                    int steps = tr->steps;
-                    /* DEBT(ORDER): Preserve evaluation order of tr->steps load before cmp. */
-                    __asm__("" : : "r"(cmp));
-                    cmp = (i < steps);
-                    if (!cmp) {
-                        break;
-                    }
-                    if (!(acc >= segLen)) {
-                        goto draw_step; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                    prev = idx - 1;
-                    if (prev < 0) {
-                        prev = 127;
-                    }
-                    acc -= segLen;
-                    if (tr->valid[prev] == 0) {
-                        break;
-                    }
+                i++;
+                if (i >= tr->steps) {
+                    break;
+                }
+                if (!(acc >= segLen)) {
+                    goto draw_step; /* DEBT(GOTO): preserve ee-gcc CFG */
+                }
+                prev = idx - 1;
+                if (prev < 0) {
+                    prev = 127;
+                }
+                acc -= segLen;
+                if (tr->valid[prev] == 0) {
+                    break;
                 }
             }
         }
