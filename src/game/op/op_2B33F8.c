@@ -22,7 +22,6 @@ extern char g_OpSprRevAllocErrMsg[];
 extern char g_OpSprFreeErrMsg[];
 extern char g_OpSprRevFreeErrMsg[];
 extern double g_OpSplineDrawStep;
-double dpmul(double, double);
 
 /* A sprite of the spline drawing: a colored rectangle around a point */
 typedef struct SplineMark {
@@ -61,15 +60,13 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     }
     for (i = 0;;) {
         {
-            double step;
-            double time;
+            double step = (float)i++;
             double stepSize;
             float t;
-            step = fptodp((float)i++);
+
             /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
             MIPS_LD_CONST_SPLIT(stepSize, g_OpSplineDrawStep);
-            time = dpmul(step, stepSize);
-            t = dptofp(dpadd(time, fptodp(phase)));
+            t = step * stepSize + phase;
             {
                 /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
                 float *knots = table;

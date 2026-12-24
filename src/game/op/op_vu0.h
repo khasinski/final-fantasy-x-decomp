@@ -462,7 +462,7 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
 
 /* ---- GS words ---- */
 
-/* q = an XYZ2 vertex (x, y, 0xFFFFFFFE, 0) for x = y = 0x7000 or 0x9000, q being a u_long128 */
+/* q = a vertex (x, y, 0xFFFFFFFE, 0) for x = y = 0x7000 or 0x9000, q being a u_long128. The packets send it as XYZF2 (4). */
 #if VU0_ASM
 #define OP_XYZ2_INSNS(load) \
     "ori %0, $0, 0xFFFF\n\tdsll %0, %0, 16\n\tori %0, %0, 0xFFFE\n\tpcpyld %0, %0, $0\n\t" load "\n\tdsll32 %0, %0, 0\n\tori %0, %0, "

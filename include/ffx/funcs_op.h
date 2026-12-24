@@ -179,16 +179,16 @@ int func_002943E0(PtrHolderC *h);
 int func_00294618(void);
 void op_oef2_sound_cue_trans(int a);
 int op_3d_vol_pan_get(const float *pos, int vol, int *out_vol);
-void opus_osu_init(ScriptSub *b);
-void opus_copy_1k_save(u_long128 *a, u_long128 *b);
-void opus_copy_1k_restore(u_long128 *a, u_long128 *b);
+void opus_osu_init(ScriptSub *sub);
+void opus_copy_1k_save(u_long128 *source, u_long128 *saved);
+void opus_copy_1k_restore(u_long128 *target, u_long128 *saved);
 int opus_en_index(ScriptSub *sub);
-int opus_get_monster_index(struct Oef2Hdr *v);
-int opus_get_weapon_index(struct Oef2Hdr *v);
-int opus_get_weapon_index_by_chrid(int v);
-struct Oef2Hdr *opus_get_weapon_a_by_chrid(int flag);
+int opus_get_monster_index(struct Oef2Hdr *effect);
+int opus_get_weapon_index(struct Oef2Hdr *effect);
+int opus_get_weapon_index_by_chrid(int characterId);
+struct Oef2Hdr *opus_get_weapon_a_by_chrid(int characterId);
 int opus_fullauto_no_get(OpusPool *pool);
-int opus_chara_center_check(int a, int b);
+int opus_chara_center_check(int id, int inBattle);
 void opus_clip_off_all_in_battle(void);
 void opus_clip_on_all_in_battle(void);
 void opu_et_init(void);
@@ -303,8 +303,8 @@ void KeLnsLineOt_Draw(void *context, int index, int frame);
 void KeLnsStretchOt_Draw(void *context, int index, int frame);
 void KeLnsScaleOt_Draw(void *context, int index, int frame);
 void op_oef2_sound_cue_loop(void);
-void opus_draw_on(IdList *o, s16 id); /* id list add */
-void opus_draw_off(IdList *o, s16 id); /* id list remove */
+void opus_draw_on(IdList *slots, s16 slot); /* id list add */
+void opus_draw_off(IdList *slots, s16 slot); /* id list remove */
 /* Declared int, as its callers show, but it returns no value. */
 int opu_code_name_print(void *thread, u16 *pc);
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey);
