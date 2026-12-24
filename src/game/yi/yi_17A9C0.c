@@ -206,11 +206,13 @@ void func_0017ADB8(void *arg0, void *arg1) {
     dst->w14 = src->w14;
 }
 
+/* DEBT(TYPE): yiObjLoad and yiObjSaveChunk were compiled with a call that has a result in $v0: the first register after
+ * the second call is $v1. All other callers end in a tail call (j yiCopyVec4), which the compiler only makes for a void
+ * function, like the definition. The original calls yiCopyVec4 itself in all of them. */
+#define CALL_yiCopyVec4_INT EE_PROTO(int (*)(void *, void *), yiCopyVec4)
+
 void yiObjLoad(YiDObj *obj, YiDObjChunk *chunk) {
-    s32 remaining;
-    u16 *src;
-    u16 *dst;
-    u16 value;
+    int i;
 
     obj->h80 = chunk->h00;
     obj->h82 = chunk->h02;
@@ -219,25 +221,15 @@ void yiObjLoad(YiDObj *obj, YiDObjChunk *chunk) {
     obj->w88 = chunk->w08;
     CALL_yiCopyVec4_INT(obj->v50, chunk->v10);
     CALL_yiCopyVec4_INT(obj->v60, chunk->v20);
-    dst = obj->anims;
-    src = chunk->anims;
-    remaining = 3;
     obj->animCount = chunk->animCount;
-    do {
-        value = *src;
-        remaining -= 1;
-        src += 1;
-        *dst = value;
-        dst += 1;
-    } while (remaining >= 0);
+    for (i = 0; i < 4; i++) {
+        obj->anims[i] = chunk->anims[i];
+    }
 }
 
 void yiObjSaveChunk(YiDObjChunk *chunk, YiDObj *obj)
 {
-    s32 remaining;
-    u16 *src;
-    u16 *dst;
-    u16 value;
+    int i;
 
     chunk->h00 = obj->h80;
     chunk->h02 = obj->h82;
@@ -246,18 +238,10 @@ void yiObjSaveChunk(YiDObjChunk *chunk, YiDObj *obj)
     chunk->w08 = obj->w88;
     CALL_yiCopyVec4_INT(chunk->v10, obj->v50);
     CALL_yiCopyVec4_INT(chunk->v20, obj->v60);
-    dst = chunk->anims;
-    src = obj->anims;
-    remaining = 3;
     chunk->animCount = obj->animCount;
-    do
-    {
-        value = *src;
-        remaining -= 1;
-        src += 1;
-        *dst = value;
-        dst += 1;
-    } while (remaining >= 0);
+    for (i = 0; i < 4; i++) {
+        chunk->anims[i] = obj->anims[i];
+    }
 }
 
 void yiPacketNodeLoad(YiPacketNode *o, YiPacketNodeChunk *s)
@@ -410,32 +394,22 @@ void yiSaveMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
 }
 
 int yiMapFileRead(YiRenderWork *ctx, u8 *data);
-#if defined(_R5900) || defined(__R5900__)
-/* Two callers test the result, but the function is void: $v0 holds the result of
- * yiMapFileRead (a tail call, only made in a void function) or the 0x100 of the first test. */
-void _void_yiArc_readmem(void *a, YiArcHeader *b) __asm__("yiArc_readmem");
-void _void_yiArc_readmem(void *a, YiArcHeader *b) {
-    if (b->version != 0x100) {
-        /* DEBT(ORDER): separate the two format comparisons. */
-        __asm__ volatile("");
-        if (b->version == 0x110) {
-            yiMapFileRead(a, (u8 *)b);
-        } else {
-            BREAK();
-        }
-    }
-}
-#else
-int yiArc_readmem(void *a, YiArcHeader *b) {
-    if (b->version == 0x110) {
-        return yiMapFileRead(a, (u8 *)b);
-    }
-    if (b->version != 0x100) {
+/* Two callers test the result, but there is no return statement: they get the result of yiMapFileRead (0) or the
+ * version that is still in $v0. */
+int yiArc_readmem(void *a, YiArcHeader *b)
+{
+    switch (b->version) {
+    case 0x100:
+        break;
+    case 0x110:
+        yiMapFileRead(a, (u8 *)b);
+        break;
+    default:
         BREAK();
+        break;
     }
-    return b->version;
+    NO_RESULT;
 }
-#endif
 
 extern s32 g_YiFrameGifPacket[12]; /* DMA tag + VIF codes sent by yiSendFrameRegsPacket */
 void yiSendFrameRegsPacket(void) {
@@ -591,23 +565,27 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
         }
         case 3: {
             u32 m = chunk[9];
-            if (m == 2) goto clut_2; /* DEBT(GOTO): preserve ee-gcc CFG */
-            if (m < 2) goto clut_end;
-            if (m == 4) goto clut_4; /* DEBT(GOTO): preserve ee-gcc CFG */
-            if (m < 4) goto clut_3;
-            goto clut_end; /* DEBT(GOTO): preserve ee-gcc CFG */
-        clut_2:
-            ctx->mode = m;
-            yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
-            goto clut_end; /* DEBT(GOTO): preserve ee-gcc CFG */
-        clut_3:
-            ctx->mode = m;
-            yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
-            goto clut_end; /* DEBT(GOTO): preserve ee-gcc CFG */
-        clut_4:
-            ctx->mode = m;
-            yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
-        clut_end:
+
+            switch (m) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                ctx->mode = m;
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                break;
+            case 3:
+                ctx->mode = m;
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                break;
+            case 4:
+                ctx->mode = m;
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                break;
+            case -1: /* DEBT(FAKE): guessed value. The order of the tests needs one more label; 61 and everything above fits.
+                      * The same function in FFX.exe, at 0x90F900, could settle it. */
+                break;
+            }
             data += chunk[1];
             break;
         }
@@ -716,68 +694,41 @@ int yiSwizzleImage(int width, int height, u8 *src, u8 *dst);
 
 void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
 {
-    register int nextBlock __asm__("$4");
-    int block;
     Q3Res *tex = texture;
-    u32 (*src)[4] = pixels;
-    u32 (*dst)[4] = (void *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
-    int count;
-    const u32 format = tex->psm;
-    int minBlock = -1;
+    u32 *src = pixels;
+    u32 *dst = (u32 *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
+    /* DEBT(FAKE): not used, field and divisor are guessed. The code fits an unused signed division here, whose -1 stays in a
+     * register for the two below. Fitting: bp, tbw or psm divided by a power of two from 4 up (tried to 8192), and bp % 32.
+     * Not fitting: w, h, a division by 2, 3 or 10. */
+    int page = (s32)tex->bp / 32;
+    int i, j, n;
 
-    switch (format) {
-    case 0x14: { /* PSMT4 */
-        count = (s32)(tex->w * tex->h);
-        count = count / 32;
-        {
-            block = 0;
-            if (block < count) {
-                do {
-                    nextBlock = block + 1;
-                    {
-                        u32 *write = *dst;
-                        u32 *read = *src++;
-
-                        dst++;
-                        for (block = 3; block >= 0; --block) {
-                            *write++ = *read++;
-                        }
-                    }
-                    block = nextBlock;
-                } while (block < count);
+    switch (tex->psm) {
+    case 0x14: /* PSMT4 */
+        n = tex->w * tex->h;
+        n = n / 32;
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < 4; j++) {
+                dst[j] = src[j];
             }
+            dst += 4;
+            src += 4;
         }
         break;
-    }
-    case 0x13: { /* PSMT8 */
+    case 0x13: /* PSMT8 */
         yiSwizzleImage(tex->w, tex->h, (u8 *)src, (u8 *)dst);
         break;
-    }
-    case 0: { /* PSMCT32 */
-        register u8 *out __asm__("$7") = (u8 *)dst;
-        int width = (s32)tex->w;
-        count = width * tex->h;
-        count = count / 8;
-        {
-            block = 0;
-            if (block > minBlock && block < count) {
-                do {
-                    nextBlock = block + 1;
-                    {
-                        u32 *write = (u32 *)out;
-                        register u32 *read __asm__("$3") = *src++;
-
-                        out += 16;
-                        for (block = 3; block >= 0; --block) {
-                            *write++ = *read++;
-                        }
-                    }
-                    block = nextBlock;
-                } while (block < count);
+    case 0: /* PSMCT32 */
+        n = tex->w * tex->h;
+        n = n / 8;
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < 4; j++) {
+                dst[j] = src[j];
             }
+            dst += 4;
+            src += 4;
         }
         break;
-    }
     }
 }
 
@@ -1256,6 +1207,8 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     u32 i;
     int size;
     u8 *buf;
+    int j;
+    int k;
 
     fd = sceOpen(filename, 0x602);
     EE_PROTO(int (*)(void *), yiArc_ClearFileHeader)(hdr);
@@ -1299,32 +1252,30 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             FlushCache(0);
             break;
         case 0x2C: {
-            int j;
             buf = (u8 *)yiMalloc(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
             FlushCache(0);
-            for (j = 0; j < size; j++) {
-                u8 lo = buf[j * 8 + 3] >> 4;
-                u8 hi = buf[j * 8 + 7] & 0xF0;
+            for (k = 0; k < size; k++) {
+                u8 lo = buf[k * 8 + 3] >> 4;
+                u8 hi = buf[k * 8 + 7] & 0xF0;
                 u8 val = lo | hi;
-                buf[j] = val;
+                buf[k] = val;
             }
             FlushCache(0);
             break;
         }
         case 0x24: {
-            int j;
             buf = (u8 *)yiMalloc(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
             FlushCache(0);
-            for (j = 0; j < size; j++) {
-                buf[j] = (buf[j * 8 + 3] & 0xF) | (buf[j * 8 + 7] << 4);
+            for (k = 0; k < size; k++) {
+                buf[k] = (buf[k * 8 + 3] & 0xF) | (buf[k * 8 + 7] << 4);
             }
             FlushCache(0);
             break;
@@ -1370,9 +1321,6 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     case 2:
     case 3:
     case 4: {
-        int j;
-        /* DEBT(REG): keep the quadword countdown in a3. */
-        register int k __asm__("$7");
         u32 *dst = (u32 *)buf;
         for (j = 0; j < 0x48; j++) {
             u32 *src = ctx->source[j].colors;

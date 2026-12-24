@@ -260,9 +260,9 @@
     "functions": 1,
     "discovered_code_bytes": 308,
     "syms": {
-      "g_ptr_0618": "0x01B00618",
-      "g_sym_0a20": "0x01B00A20",
-      "g_sym_0a58": "0x01B00A58",
+      "g_effect_oef2": "0x01B00618",
+      "g_task_tag": "0x01B00A20",
+      "g_effect_root": "0x01B00A58",
       "draws_sword_chr_glow_task": "0x01B033B8",
       "EgoChrOvr_build_mdc": "0x01B04798",
       "EgoChrOvr_init": "0x01B04990",

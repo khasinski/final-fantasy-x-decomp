@@ -3,6 +3,9 @@
 
 #include "color_track.h"
 #include "mesh_pose.h"
+#include "p8_effects.h"
+#include "particle_pose.h"
+#include "ribbon.h"
 #include "screen_projection.h"
 
 typedef struct {
@@ -16,12 +19,6 @@ typedef struct {
 } ReflectionItem;
 
 typedef struct {
-    u8 pad00[0xC0];
-    float rotation[4], translation[4];
-    u8 padE0[0x50];
-} ParticlePoseView;
-
-typedef struct {
     union {
         P8PObj objects[10];
         /* The rotation and translation arrays are also passed to vector helpers. */
@@ -30,15 +27,17 @@ typedef struct {
     union { P8Vec r[4]; float m[4][4]; } transforms[2];          /* 0xBE0 */
     MeshPose poses[2];
     P8Vec origin;
-    u8 padCB0[0x20];
+    P8Vec targetPosition;           /* 0xCB0 */
+    u8 padCC0[0x10];
     /* The projection records overlap the item array. */
     union {
         ReflectionItem items[17];
         struct {
-            u8 padCD0[0x7C0];
-            ColorTrack color;
-            u8 pad1530[0x2C0];
-            u8 sub17F0[0x90];
+            u8 padCD0[0x680];
+            DelayedRibbon bladeRibbon __attribute__((aligned(16)));   /* 0x1350 */
+            ColorTrack flashes[5];      /* 0x1490 */
+            P8Fade fades[3];            /* 0x17B0 */
+            u8 pad1870[0x10];
             ScreenProjection projections[2];
         } screen;
     } effects;

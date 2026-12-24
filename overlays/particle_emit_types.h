@@ -3,6 +3,7 @@
 
 #include "vu0.h"
 #include "color_track.h"
+#include "zoom_blur.h"
 
 typedef struct {
     float offset[4], angles[4], spin[4], position[4], velocity[4], acceleration[4];
@@ -19,18 +20,6 @@ typedef struct {
     u8 pad790[0x10];
     int countdown, phase;
 } Emitter;
-
-typedef struct {
-    u8 pad00[0xF0], color[4], padF4[4];
-    float start;
-    float scale;
-    float end;
-    u8 pad104[12];
-    int timer;
-    u8 pad114[12];
-    int phase;
-    s16 mode;
-} Burst;
 
 /* Add the xyz components in place while preserving w. */
 #define EMITTER_ADD_VECTOR(a, b)                                                                           \

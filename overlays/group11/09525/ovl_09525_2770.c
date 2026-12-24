@@ -2,13 +2,8 @@
 
 #include "ovl_resident.h"
 #include "clip_vert.h"
+#include "debris.h"
 typedef unsigned long u64;
-
-typedef struct Part30_09525_2770 {
-    u8 pad00[0x28];
-    s16 h28;
-    u8 pad2A[6];
-} Part30_09525_2770;
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
@@ -16,7 +11,6 @@ extern u16 g_debug_pad_held;
 extern u16 g_debug_pad_trig;
 extern u8 g_debug_move_mode;
 extern int D_01B00574;
-extern Part30_09525_2770 g_debris_particles[128];
 extern char g_msg_vec4_entry[];
 extern char D_01B04708[];
 extern char D_01B04720[];
@@ -105,17 +99,17 @@ void salvage_sin_debris_clear(void)
     int i;
 
     for (i = 127; i >= 0; i--) {
-        g_debris_particles[i].h28 = 0;
+        g_debris_particles[i].life = 0;
     }
 }
 
-Part30_09525_2770 *salvage_sin_particle_alloc(void)
+SalvageDebris *salvage_sin_particle_alloc(void)
 {
-    Part30_09525_2770 *p = g_debris_particles;
+    SalvageDebris *p = g_debris_particles;
     int i;
 
     for (i = 127; i != -1; i--, p++) {
-        if (p->h28 == 0) {
+        if (p->life == 0) {
             return p;
         }
     }

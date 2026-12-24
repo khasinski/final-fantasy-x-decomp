@@ -842,7 +842,7 @@ static inline float opMdLimit(float v, float hi, float lo)
  * curves for each. */
 static inline void opMdTransform(const OmdH *omd, OpMdDrawReq *req, ModelRenderScratch *scratch, int packed, const Vu0Vec *fog)
 {
-    const void *points = req->geometry.tables.points;
+    const void *points = req->geometry.points;
     Vu0Vec *out = (Vu0Vec *)scratch->vertices, *fogOut = (Vu0Vec *)scratch->fog;
     const Vu0Vec *depthMatrix = req->secondMatrix;
     Vu0Vec matrix[4], second[4], value, scale;
@@ -899,7 +899,7 @@ static inline void opMdTransformWide(const OmdH *omd, OpMdDrawReq *req, ModelRen
     vu0m_load4(matrix, req->matrix);
     req->secondMatrix = req->matrix;
     for (i = 0; i < (u16)omd->vc; i++) {
-        Vu0Vec v = opMdPoint(req->geometry.tables.points, i, 0);
+        Vu0Vec v = opMdPoint(req->geometry.points, i, 0);
         Vu0Vec p = vu0m_xform(matrix, v.f[0], v.f[1], v.f[2], v.f[3]);
 
         if (!(p.f[3] > 0.0f)) {
@@ -956,7 +956,7 @@ static inline Vu0Vec opMdLight(const Vu0Vec *direction, const Vu0Vec *color, Vu0
 static inline void opMdTransformAndLight(const OpMdDrawReq *req, const OmdH *omd, int count, Vu0Vec *light, Vu0Vec *out)
 {
     const u16 *source = (const u16 *)((const u8 *)omd + omd->vna + 0x10), *list = source + omd->nc;
-    const Vu0Vec *points = (const Vu0Vec *)req->geometry.vectors.points, *normals = (const Vu0Vec *)req->geometry.vectors.normals;
+    const Vu0Vec *points = (const Vu0Vec *)req->geometry.points, *normals = (const Vu0Vec *)req->geometry.normals;
     Vu0Vec projection[4], color[4], position[4], local[4], axis[3];
     int i, k, r;
 

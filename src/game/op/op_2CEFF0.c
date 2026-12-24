@@ -34,15 +34,14 @@ void op_oef2_tex_clut_init(void)
 /* DEBT(TYPE): this unit passes full words. The SDK's s16 prototype adds
  * sign extensions to the strip coordinates in op_oef2_texture_load. */
 
-void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
+void op_gs_loadImage(const s16 *operands, u8 *src)
 {
+    const OpImageTransfer *v = (const OpImageTransfer *)operands;
     u16 dbp;
     u16 w;
     int i;
-    const OpImageTransfer *strip;
     u16 lines;
 
-    strip = v; /* DEBT(FAKE): a second pointer keeps the size check's loads out of the strip loop */
     if (v->width * v->height <= 0x3FFFF) {
         sceGsSetDefLoadImage(&g_OpGsLoadImage, v->base, v->bufferWidth, v->format, v->x, v->y, v->width, v->height);
         FlushCache(0);
@@ -52,11 +51,11 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
         return;
     }
     /* Upload large images in strips of 256 lines. */
-    dbp = strip->base;
-    w = strip->width;
+    dbp = v->base;
+    w = v->width;
     lines = 0x100;
-    for (i = 0; i < strip->height; i += 0x100) {
-        sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, strip->bufferWidth, strip->format, strip->x, 0, strip->width,
+    for (i = 0; i < v->height; i += 0x100) {
+        sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, v->bufferWidth, v->format, v->x, 0, v->width,
                       (s16)lines);
         FlushCache(0);
         sceGsSyncPath(0, 0);
@@ -427,14 +426,12 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
     int h = bh << 4;
     int x = env->xyoffset.words[0];
     int y = env->xyoffset.words[1];
-    u_long128 texel;
     u_long128 stq;
 
     test = (u16)test;
-    texel = op_tex0_texel_to_stq(tex->header.tex0, texelX, texelY);
+    stq = op_tex0_texel_to_stq(tex->header.tex0, texelX, texelY);
     p->gif.tag = 0xC02B400000000001;
     p->gif.registers = 0x42412EEEEEEE;
-    stq = texel;
     p->frame.data = (u64)(base / 32) | ((u64)(w / 64) << 16);
     p->frame.reg = 0x4C;
     p->scissor.data = ((u64)(w - 1) << 16) | ((u64)(h - 1) << 48);
@@ -457,16 +454,11 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
         p->tex0.data = tex0;
     }
     {
-        u_long128 rgba;
         /* DEBT(REG): Expand the color in v0 before packing it. */
-        register int ci __asm__("$2");
+        register int ci __asm__("$2") = color;
 
-        ci = color;
-        MMI_EXPAND_U8X4(rgba, ci);
-        p->rgba = rgba;
+        MMI_EXPAND_U8X4_SQ(p, 0xA0, ci);
     }
-    /* DEBT(ORDER): Store the color before the coordinates. */
-    __asm__("");
     p->xyz0.x = x;
     p->xyz0.y = y;
     p->xyz0.z = 0xFFFFFFFE;
@@ -487,10 +479,20 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
 
 void op_packet_add_ot_main(void *pkt, int a1, int a2, int a3);
 
+/* One image upload: the transfer registers inline, the pixels by reference. */
+typedef struct OpTim2Upload {
+    /* 0x00 */ u32 dmaTag;
+    /* 0x04 */ u32 dmaPad[3];
+    /* 0x10 */ GsLoadImage image;
+    /* 0x70 */ u32 sourceTag;
+    /* 0x74 */ u32 sourceAddress;
+    /* 0x78 */ u32 sourcePad[2];
+} OpTim2Upload;
+
 void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
 {
     OpTim2Pic *pic = &tim2->pic;
-    u8 *cur = pkt;
+    OpTim2Upload *cur = (OpTim2Upload *)pkt;
     u8 *data;
     u8 *clut;
     int x;
@@ -513,12 +515,12 @@ void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
     if (pic->clutSize != 0) {
         u32 tag;
 
-        sceGsSetDefLoadImage(cur + 0x10, cbp, 1, 0, 0, 0, 16, 16);
-        tag = (*(u32 *)(0x60 + cur) & 0x7FFF) | 0x30000000;
-        MMI_SQ_ZERO(0x70, cur);
-        *(u32 *)(cur + 0x70) = tag;
-        *(u32 *)(cur + 0x74) = (u32)(uptr)clut;
-        cur += 0x80;
+        sceGsSetDefLoadImage(&cur->image, cbp, 1, 0, 0, 0, 16, 16);
+        tag = (*(u32 *)&cur->image.giftag2 & 0x7FFF) | 0x30000000; /* NLOOP of the image tag, id ref */
+        MMI_SQ_ZERO(0x70, cur); /* sourceTag */
+        cur->sourceTag = tag;
+        cur->sourceAddress = (u32)(uptr)clut;
+        cur++;
     }
     if (tim2->bF != 0) {
         x = pic->b2A << 4;
@@ -533,20 +535,20 @@ void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
         h = (u16)pic->height;
         bw = w;
     }
-    *(u32 *)cur = 0x10000006;
-    sceGsSetDefLoadImage(cur + 0x10, tbp, bw / 64, g_OpTim2PsmTable[pic->imageType], x, y, (s16)w, (s16)h);
+    cur->dmaTag = 0x10000006;
+    sceGsSetDefLoadImage(&cur->image, tbp, bw / 64, g_OpTim2PsmTable[pic->imageType], x, y, (s16)w, (s16)h);
     {
-        u32 tag = (*(u32 *)(cur + 0x60) & 0x7FFF) | 0x30000000;
-        MMI_SQ_ZERO(0x70, cur);
-        *(u32 *)(cur + 0x74) = (u32)(uptr)data;
-        *(u32 *)(cur + 0x70) = tag;
+        u32 tag = (*(u32 *)&cur->image.giftag2 & 0x7FFF) | 0x30000000;
+        MMI_SQ_ZERO(0x70, cur); /* sourceTag */
+        cur->sourceAddress = (u32)(uptr)data;
+        cur->sourceTag = tag;
     }
     op_packet_add_ot_main(pkt, 1, a1, 0);
-    cur += 0x80;
+    cur++;
     MMI_SQ_ZERO(0, pkt);
-    *(u32 *)pkt = 0x10000006;
+    ((OpTim2Upload *)pkt)->dmaTag = 0x10000006;
     op_packet_add_ot_main(cur, 1, a1, 0);
-    return cur + 0x10;
+    return &cur->image;
 }
 
 extern u8 g_OpPsmBlockSizeTable[];

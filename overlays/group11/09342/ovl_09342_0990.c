@@ -164,7 +164,7 @@ void earthquake_crack_build_omd(void)
     float v0[4];
     float v1[4];
     P8PObj *ctx = &g_caster_particle;
-    int s;
+    int sv;
 
     sceVu0UnitMatrix(m);
     sceVu0RotMatrix(m, m, ctx->rot.f);
@@ -176,14 +176,7 @@ void earthquake_crack_build_omd(void)
     off[3] = 1.0f;
     vec3_add_rotated_offset(ctx->rot.f, pos, off);
 
-    {
-        int sv;
-        float *dst;
-        float sc = 0.1f;
-        dst = &m[12];
-        /* DEBT(ORDER): Keep dst, sc live across this instruction boundary. */
-        OVL_SCALE_XYZ_F(dst, pos, sc, sv);
-    }
+    OVL_SCALE_XYZ_F(&m[12], pos, 0.1f, sv);
 
     sceVu0InversMatrix(inv, m);
 

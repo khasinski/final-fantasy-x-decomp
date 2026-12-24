@@ -41,7 +41,7 @@ MeshModelEntry *MESH_MODEL_ENTRY(void *a0, int a1);
 
 static inline void copy_vec(void *dst, void *src)
 {
-    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_LQ_A3(src);
     MMI_COPY_SQ_A3(dst);
 }
 

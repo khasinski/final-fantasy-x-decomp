@@ -319,7 +319,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$4", "$7", "$8", "$9", "$10", "$11", "memory")
@@ -1097,7 +1097,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory")
@@ -1976,7 +1976,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory")
@@ -3104,7 +3104,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), "r"(fog_tab), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)), \
             "i"(offsetof(ModelRenderScratch, fog)) \
@@ -12286,7 +12286,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(omd), "r"(req), "r"(spr), \
             "i"(offsetof(OmdH, vc)), \
             "i"(offsetof(OpMdDrawReq, matrix)), \
-            "i"(offsetof(OpMdDrawReq, geometry.tables.points)), \
+            "i"(offsetof(OpMdDrawReq, geometry.points)), \
             "i"(offsetof(OpMdDrawReq, secondMatrix)), \
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10")

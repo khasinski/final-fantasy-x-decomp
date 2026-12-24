@@ -24,15 +24,25 @@ extern void vu0_project_points_pipelined(Vec *, Vec *, int);
 /* One corner of both passes (the second is 11 quadwords later): the STQs and, two quadwords on, the XYZF. */
 #define WRITE_VERTEX(vf, k) \
     OVL_PUT_STQ_SCROLL_POSITION_2(vf, p, normals[tri->normal[k]], vertices[tri->vertex[k]]); \
-    p += 2; \
+    p++; \
+    p++; \
     OVL_PUT_XYZF_RAISED_2(vf, p); \
+    p++
+
+/* One corner is three quadwords: STQ, colour (written by the prefill) and XYZF. */
+#define SKIP_VERTEX() \
+    p++; \
+    p++; \
     p++
 
 static inline void copy_qword(void *dst, const void *src)
 {
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps sp+192 in s8 and sp+208 in s7 (merging swaps s7/s8). */
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
+}
+
+static inline void face_normal(float *normal, float *a, float *b, float *c)
+{
+    OVL_FACE_NORMAL(normal, a, b, c);
 }
 
 void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matrix texture, Matrix texture2,
@@ -109,14 +119,7 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
     positionScale[2] = 0.0f;
     positionScale[3] = 0.0f;
     cnt = 0;
-    {
-        /* DEBT(REG): retail builds I = 255.0f in a3 right before the ctc2. */
-        register u32 unit __asm__("$7");
-
-        /* DEBT(ORDER): keeps the lui after the vector stores. */
-        OVL_LUI_255(unit);
-        OVL_SET_I(unit);
-    }
+    VU0_SET_I_255();
     OVL_ZERO_VF21();
     VU0_LQC2(25, 0, bias);
     VU0_LQC2(19, 0, scale);
@@ -152,9 +155,7 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-                    /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
-                    OVL_FACE_NORMAL_SPLIT(normal, tri->vertex[0] * 16 + (uptr)projected,
-                                tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
+                    face_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
                     if (normal[2] > 0.0f) {
                         continue;
                     }
@@ -166,11 +167,16 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
                             continue;
                         }
                     }
-                    p += 3;
+                    p += 3; /* the tags of the first pass */
                     WRITE_VERTEX(22, 0);
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
-                    p += 11;
+                    /* DEBT(ORDER): p += 11 in steps, the second pass is written already. The number of statements decides two
+                     * registers (gcse). */
+                    p += 2;
+                    SKIP_VERTEX();
+                    SKIP_VERTEX();
+                    SKIP_VERTEX();
                     if (++cnt >= 20) {
                         sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));

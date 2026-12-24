@@ -232,8 +232,8 @@ struct ChrParam {
     float invDataScale; /* 1000 / dataScale */
     u8 b40; /* not used */
     u8 b41;
-    u8 mouthAxis; /* bone axis that Ch_Mouth turns */
-    u8 mouthReverse;
+    s8 mouthAxis; /* bone axis that Ch_Mouth turns */
+    s8 mouthReverse;
     float mouthRotX;
     float mouthRotY;
     float mouthRotZ;
