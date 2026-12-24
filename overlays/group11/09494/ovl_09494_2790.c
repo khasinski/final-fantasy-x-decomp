@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "ovl_resident.h"
 #include "scene.h"
 
