@@ -3,22 +3,12 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0_overlay.h"
-typedef struct PPool_09521_main3 {
-    u8 data[0x70];
-} PPool_09521_main3;
 
 extern void *g_pppPacketPtr;
 
 extern void *g_anim_particle_packet_ptr;
-extern u8 g_shape_draw_work[];
-
-extern PPool_09521_main3 g_splash_particle_pools[2];
-
 extern char g_msg_effect_terminate_time[];
 
-int effect_debug_log(char *, ...);
-void anim_particle_pool_update(void *);
-void *anim_particle_pool_draw(void *, void *, void *, float);
 int timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 
@@ -74,7 +64,7 @@ int besaid_splash_effect_update(void)
     }
     for (i = 0; i < 2; i++) {
         anim_particle_pool_update(&g_splash_particle_pools[i]);
-        g_anim_particle_packet_ptr = anim_particle_pool_draw(&g_splash_particle_pools[i], g_shape_draw_work, g_anim_particle_packet_ptr, 0.0f);
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(&g_splash_particle_pools[i], &g_shape_draw_work.draw, g_anim_particle_packet_ptr, 0.0f);
     }
     g_effect_frame++;
     return 1;

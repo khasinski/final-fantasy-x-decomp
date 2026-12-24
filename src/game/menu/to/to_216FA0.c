@@ -300,7 +300,7 @@ void TOBtlDrawDamageGlyphs(void)
     TOMkpPlainDrawRegs();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
         BattleDamageGlyph *e = &g_TOBtlDamageGlyphs[i];
-        item.f13 = 0;
+        item.clut = 0;
         item.box.x0 = e->x;
         item.box.y0 = e->y;
         item.col.c[0] = e->color.c[0];

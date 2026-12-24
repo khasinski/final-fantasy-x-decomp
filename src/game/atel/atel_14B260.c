@@ -286,8 +286,8 @@ void AtelCallNative(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx
 
     if ((opcode >> 12) == 6) {
         flags = actor->flags34.w;
-        if (!(flags & 0x100000)) {
-            actor->flags34.w = flags | 0x200000;
+        if (!(flags & ATEL_CAMERA_ATTACHED)) {
+            actor->flags34.w = flags | ATEL_CAMERA_OP_UNATTACHED;
         }
     }
     invoke = AtelGetOperation(opcode)->invoke;

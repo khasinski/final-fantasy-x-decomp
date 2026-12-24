@@ -39,9 +39,9 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
     }
     {
         int bw_adj = (bw >= 0) ? bw : (bw + 63);
-        __asm__("");
+        __asm__(""); /* DEBT(ORDER): rounding of the width before the shift; natural form 65 */
         tbw = bw_adj >> 6;
-        __asm__("" : "+r"(tbw));
+        __asm__("" : "+r"(tbw)); /* DEBT(ORDER): width in blocks before the quadword count; natural form 65 */
         qwc = stride >> 4;
     }
     if (psm_mode == 0) {
@@ -60,17 +60,17 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
     TexAnim_SetGifTag(p, 0xE, 1, 0, 0, 0, 0, 2);
     p += 0x10;
     {
-        register u32 r6 __asm__("$6");
-        register u32 r8 __asm__("$8") = flag;
+        register u32 r6 __asm__("$6"); /* DEBT(REG): third argument, shared by both tag calls; natural form 65 */
+        register u32 r8 __asm__("$8") = flag; /* DEBT(REG): fifth argument, set first; natural form 65 */
         int *a0_p;
-        register u32 a1_t __asm__("$5");
+        register u32 a1_t __asm__("$5"); /* DEBT(REG): second argument; natural form 65 */
         u32 a3_m;
         a0_p = (int *)p;
-        __asm__ volatile("" : "+r"(a0_p));
+        __asm__ volatile("" : "+r"(a0_p)); /* DEBT(ORDER): packet address before the other arguments; natural form 65 */
         a1_t = tbp;
         r6 = tbw;
         a3_m = psm;
-        __asm__ volatile("" : "+r"(a3_m));
+        __asm__ volatile("" : "+r"(a3_m)); /* DEBT(ORDER): pixel format as the last argument; natural form 65 */
         TexAnim_setTag(a0_p, a1_t, r6, a3_m, r8);
         p += 0x10;
         y = 0;
@@ -92,24 +92,24 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
                     TexAnim_SetTrxDir((int *)(p2 + 0x20), 0);
                     TexAnim_SetGifTag(p2 + 0x30, 0, 0, 2, 0, 0, eop, qwc);
                     {
-                        register int t2_q __asm__("$10");
+                        register int t2_q __asm__("$10"); /* DEBT(REG): seventh argument; natural form 65 */
                         u64 *a0_p2;
                         u32 a1_z;
-                        register u32 a3_z __asm__("$7");
-                        register u32 t1_z __asm__("$9");
+                        register u32 a3_z __asm__("$7"); /* DEBT(REG): fourth argument; natural form 65 */
+                        register u32 t1_z __asm__("$9"); /* DEBT(REG): sixth argument; natural form 65 */
                         r6 = data;
                         t2_q = qwc;
                         a0_p2 = (u64 *)(p2 + 0x40);
-                        __asm__("" : "+r"(a0_p2) : "r"(r6), "r"(t2_q));
+                        __asm__("" : "+r"(a0_p2) : "r"(r6), "r"(t2_q)); /* DEBT(ORDER): data address and count before the tag address; natural form 65 */
                         a1_z = 0;
                         a3_z = 0;
                         r8 = 3;
                         t1_z = 0;
-                        __asm__("" : "+r"(a3_z), "+r"(r8), "+r"(t1_z) : "r"(a1_z));
+                        __asm__("" : "+r"(a3_z), "+r"(r8), "+r"(t1_z) : "r"(a1_z)); /* DEBT(ORDER): constant arguments before the data step; natural form 65 */
                         TexAnim_SetDmaTag(a0_p2, a1_z, r6, a3_z, r8, t1_z, t2_q);
                         data += stride;
                     }
-                    __asm__ volatile("" :  : "g"(pad) : "memory");
+                    __asm__ volatile("" :  : "g"(pad) : "memory"); /* DEBT(PADDING): keeps the unused local, 16 bytes of the stack frame */
                     p2 += 0x60;
                 }
                 if (step_y != 0) {
@@ -205,9 +205,9 @@ void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int 
     TexAnim_SetGifTag(p, 0xE, 1, 0, 0, 0, 0, 2);
     p += 0x10;
     {
-        register int *a4 __asm__("$4") = (int *)p;
+        register int *a4 __asm__("$4") = (int *)p; /* DEBT(REG): packet address as the first argument; natural form 11 */
         int a5 = tbp;
-        __asm__("" : "+r"(a4), "+r"(a5));
+        __asm__("" : "+r"(a4), "+r"(a5)); /* DEBT(ORDER): first two arguments before the block width; natural form 11 */
         TexAnim_setTag(a4, a5, tbw, psm, flag);
     }
     p += 0x10;
@@ -229,12 +229,12 @@ void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int 
                     int *a4 = (int *)(p2 + 0x10);
                     int z5;
                     z5 = 0;
-                    __asm__ volatile("" : "+r"(z5));
+                    __asm__ volatile("" : "+r"(z5)); /* DEBT(ORDER): column offset before the packet address; natural form 11 */
                     TexAnim_SetTrxPos(a4, z5, xx, y << 4);
                 }
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): column step after the position call; natural form 11 */
                 x++;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): column step before the direction call; natural form 11 */
                 TexAnim_SetTrxDir((int *)(p2 + 0x20), 0);
                 {
                     int qw = qwc;
@@ -243,27 +243,27 @@ void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int 
                     TexAnim_SetGifTag(p2 + 0x30, 0, 0, 2, 0, 0, e, qw);
                 }
                 {
-                    register int st __asm__("$3") = stride;
+                    register int st __asm__("$3") = stride; /* DEBT(REG): stride in v1; natural form 11 */
                     u32 d = data;
                     int a10;
                     u64 *a4;
                     int a5;
-                    register int a7 __asm__("$7");
+                    register int a7 __asm__("$7"); /* DEBT(REG): fourth argument; natural form 11 */
                     int a8;
                     int a9;
                     a10 = qwc;
-                    __asm__ volatile("" : "+r"(a10));
+                    __asm__ volatile("" : "+r"(a10)); /* DEBT(ORDER): count before the tag address; natural form 11 */
                     a4 = (u64 *)(p2 + 0x40);
                     a5 = 0;
                     a7 = 0;
-                    __asm__("" : "+r"(a5) : "r"(a4));
+                    __asm__("" : "+r"(a5) : "r"(a4)); /* DEBT(ORDER): tag address before the constant arguments; natural form 11 */
                     a8 = 3;
                     a9 = 0;
-                    __asm__ volatile("" : "+r"(a8), "+r"(a9));
+                    __asm__ volatile("" : "+r"(a8), "+r"(a9)); /* DEBT(ORDER): constant arguments before the data step; natural form 11 */
                     data += st;
                     TexAnim_SetDmaTag(a4, a5, d, a7, a8, a9, a10);
                 }
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): pointer step at the end of the loop body; natural form 11 */
             }
         }
     }

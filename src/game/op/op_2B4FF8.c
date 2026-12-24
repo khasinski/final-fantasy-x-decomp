@@ -104,7 +104,7 @@ void op_unit_m_scale2(int *m, int *s)
 
 void op_m_copy(void *dst_, void *src_)
 {
-    volatile u_long128 *dst = dst_, *src = src_; /* volatile: Square op_m_copy 128-bit quadword copy order */
+    volatile u_long128 *dst = dst_, *src = src_; /* DEBT(FAKE): volatile only keeps the loads and stores in order and out of the delay slot of the return */
     u_long128 a = src[0], b = src[1], c = src[2], d = src[3];
     dst[0] = a;
     dst[1] = b;

@@ -31,8 +31,6 @@ typedef struct {
     u8 pad5C[0xA0 - 0x5C];
 } Actor6C38;
 
-/* DEBT(TYPE): Integer zero/constant stores go through (s32 *) casts of the float vector; a union view
- * here lets the scheduler pin them against the message stores and breaks the original order. */
 typedef struct {
     u8 pad00[0x20];
     VecF_09086_effect_sequence v20;
@@ -55,7 +53,7 @@ typedef struct {
 typedef struct {
     Node30 n00;                 /* 0x000 */
     Node30 n30;                 /* 0x030 */
-    Node30 n60;                 /* 0x060 */
+    ElemI n60;                  /* 0x060 */
     ElemF a090[4];              /* 0x090 */
     ElemF a150[4];              /* 0x150 */
     ElemF a210[4];              /* 0x210 */
@@ -120,7 +118,7 @@ extern Obj6C38 g_prop_trail_local_pos[];
 extern u8 g_prop_trail_pos[][64];
 extern void *g_prop_pos_base;
 extern Obj6C38 g_prop_pos_offset;
-extern Obj6C38 g_prop_rot;
+extern ElemI g_prop_rot;
 extern u8 D_01B01FC0[];
 extern void *g_prop_parent_mat;
 extern u8 g_prop_world_pos[];
@@ -301,19 +299,19 @@ again:
             call_EgoChr_play_motion_thunk(&g_ego_chrs[1], (void *)0x300F1002);
             Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
             call_EgoAddIVec_init(&w->n60, &g_prop_rot);
-            ((s32 *)w->n60.v20.f)[0] = 0;
-            ((s32 *)w->n60.v20.f)[1] = 1024;
-            ((s32 *)w->n60.v20.f)[2] = 0;
+            w->n60.v20.w[0] = 0;
+            w->n60.v20.w[1] = 1024;
+            w->n60.v20.w[2] = 0;
             call_EgoAddVec_init(w, &g_prop_pos_offset);
-            ((s32 *)w->n00.v20.f)[0] = 0;
-            ((s32 *)w->n00.v20.f)[2] = 0;
-            ((s32 *)w->n00.v20.f)[3] = 0;
+            w->n00.v20.f[0] = 0.0f;
+            w->n00.v20.f[2] = 0.0f;
+            w->n00.v20.f[3] = 0.0f;
             w->n00.v20.f[1] = 3.0f;
             call_EgoAddVec_init(&w->n30, w);
             w->n30.v20.f[1] = 0.45000002f;
-            ((s32 *)w->n30.v20.f)[0] = 0;
-            ((s32 *)w->n30.v20.f)[2] = 0;
-            ((s32 *)w->n30.v20.f)[3] = 0;
+            w->n30.v20.f[0] = 0.0f;
+            w->n30.v20.f[2] = 0.0f;
+            w->n30.v20.f[3] = 0.0f;
             for (i = 0; i < 2; i++) {
                 call_func_01B0F5A0(&g_prop_trail_local_pos[i], D_01B00B20);
                 g_prop_trail_local_pos[i].v20.f[1] = 81250.0f;
@@ -327,7 +325,7 @@ again:
             g_prop_trail_local_pos[0].v20.f[0] = -6000.0f;
             g_prop_trail_local_pos[0].v20.f[2] = 3000.0f;
             g_prop_trail_local_pos[1].v20.f[0] = 4000.0f;
-            g_prop_trail_local_pos[1].v20.w[2] = 0;
+            g_prop_trail_local_pos[1].v20.f[2] = 0.0f;
             w->state = 20;
             w->index = 0;
             w->frames = 0;
@@ -346,13 +344,13 @@ again:
             ((float *)&w->a150[w->index])[9] = 2.0f;
             ((float *)&w->a150[w->index])[11] = 0.0f;
             call_func_01B11310(&w->a2D0[w->index], D_01B00B20);
-            ((s32 *)&w->a2D0[w->index])[8] = 0x8000;
-            ((s32 *)&w->a2D0[w->index])[9] = r & 0xFFFF;
-            ((s32 *)&w->a2D0[w->index])[10] = 0;
+            w->a2D0[w->index].v20.w[0] = 0x8000;
+            w->a2D0[w->index].v20.w[1] = r & 0xFFFF;
+            w->a2D0[w->index].v20.w[2] = 0;
             call_EgoAddIVec_init(&w->a390[w->index], &w->a2D0[w->index]);
-            ((s32 *)&w->a390[w->index])[8] = 0;
-            ((s32 *)&w->a390[w->index])[9] = (r & 0x400) + 512;
-            ((s32 *)&w->a390[w->index])[10] = 0;
+            w->a390[w->index].v20.w[0] = 0;
+            w->a390[w->index].v20.w[1] = (r & 0x400) + 512;
+            w->a390[w->index].v20.w[2] = 0;
             call_EgoAddVec_init(&w->a210[w->index], &w->a150[w->index]);
             sceVu0CopyVector(&w->a210[w->index].v20, &D_01B00860.v20);
             ((float *)&w->a210[w->index])[11] = (frnd() - 0.99f) * 0.0004f + 0.0001f;
@@ -420,9 +418,9 @@ again:
         if (g_anima_pos.v20.f[1] <= g_prop_pos_offset.v20.f[1]) {
             Msg1_09086 m56[1];
 
-            g_prop_pos_offset.v20.w[1] = 0;
-            ((s32 *)w->n30.v20.f)[1] = 0;
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            g_prop_pos_offset.v20.f[1] = 0.0f;
+            w->n30.v20.f[1] = 0.0f;
+            w->n00.v20.f[1] = 0.0f;
             sceVu0CopyVector(&w->nF30.v20, g_anima_start_pos);
             w->nF30.v20.f[1] -= 0.1f;
             w->nF60.v20.f[3] = 0.2f;
@@ -438,8 +436,8 @@ again:
         break;
 
     case 32:
-        if (((s32 *)w->n60.v20.f)[1] >= 0) {
-            ((s32 *)w->n60.v20.f)[1] -= 64;
+        if (w->n60.v20.w[1] >= 0) {
+            w->n60.v20.w[1] -= 64;
             break;
         }
         if (Ch_GetWaitMotion(g_ego_chrs[1].chr)) {
@@ -451,7 +449,7 @@ again:
             m60[0].p = &w->n60;
             EgoAddIVec_detach_thunk(m60);
             g_prop_pos_offset.v20.f[1] -= g_anima_scale.v20.f[1] * 150.0f;
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            w->n00.v20.f[1] = 0.0f;
             w->n30.v20.f[1] = -0.009f;
             call_EgoChr_play_motion_thunk(&g_ego_chrs[1], (void *)0x300F1000);
             Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
@@ -510,13 +508,12 @@ again:
             Msg1_09086 m72[1];
 
             call_EgoStdMat_init(g_anima_bone_mat, D_01B00B20, D_01B008F0, D_01B022F0, g_anima_rot, D_01B00890);
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            w->n00.v20.f[1] = 0.0f;
             {
                 float *d = (float *)&g_prop_pos_offset;
 
                 g_prop_parent_mat = (void *)g_anima_bone_mat;
-                /* DEBT(TYPE): Zeroed as an int through the float view to keep the original store order. */
-                *(s32 *)&g_prop_rot.v20.f[1] = 0;
+                g_prop_rot.v20.w[1] = 0;
                 d[8] = g_anima_scale.v20.f[0] + g_anima_scale.v20.f[0];
                 d[10] = g_anima_scale.v20.f[2] * 15.0f;
                 g_prop_pos_base = D_01B00860.pad00;

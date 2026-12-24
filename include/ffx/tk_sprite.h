@@ -32,7 +32,7 @@ void MenuWShop_InitCursor(Task *t);
 s32 TkMn2GetListCount(void);
 s32 TkMn2GetListMax(void);
 void MenuIShop_DrawSellWindow(Task *t);
-void MenuSummon_StatusWindowDraw();
+void MenuSummon_StatusWindowDraw(struct Task *unused);
 void MenuSummon_GrowWindowDraw(Task *t);
 void MenuSummon_GrowWindowCtrl(Task *t);
 void MenuItem_DrawGearList(Task *o);
@@ -105,11 +105,11 @@ typedef struct V5Proc {
     /* 0x0C */ void (*activate)(struct V5Proc *p, int arg);
     /* 0x10 */ void (*sleep)(struct V5Proc *p);
     /* 0x14 */ void (*remove)(struct V5Proc *p);
-    /* 0x18 */ s8 b18; /* 1 = active; b18 or b1A set: update is called */
-    /* 0x19 */ u8 b19; /* b19 or b1B set: draw is called */
-    /* 0x1A */ u8 b1A;
-    /* 0x1B */ u8 b1B;
-    /* 0x1C */ int w1C;
+    /* 0x18 */ s8 active; /* active or alwaysUpdate set: update is called */
+    /* 0x19 */ u8 visible; /* guess; visible or alwaysDraw set: draw is called */
+    /* 0x1A */ u8 alwaysUpdate; /* guess */
+    /* 0x1B */ u8 alwaysDraw; /* guess */
+    /* 0x1C */ int state;
 } V5Proc;
 extern V5Proc g_TkMenuWShopProcs, g_TkMenuIShopProcs;
 

@@ -2,25 +2,11 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-typedef struct SpawnParticle_09521 {
-    u8 pad00[0x10];
-    float pos[3];       /* 0x10 */
-    float f1c;          /* 0x1C */
-    float vel[3];       /* 0x20 */
-    float f2c;          /* 0x2C */
-    int w30;            /* 0x30 */
-    int w34;            /* 0x34 */
-    int w38;            /* 0x38 */
-    u8 pad3c[0x34];
-    float f70;          /* 0x70 */
-    float f74;          /* 0x74 */
-    u8 pad78[0xC];
-    float f84;          /* 0x84 */
-} SpawnParticle_09521;
+#include "externs.h"
 
-typedef struct SceneVector_09521_main0 {
+typedef struct SceneVector {
     float x, y, z, w;
-} __attribute__((aligned(8))) SceneVector_09521_main0;
+} __attribute__((aligned(8))) SceneVector;
 
 
 extern HeapCfg *g_particle_cfg;
@@ -45,7 +31,7 @@ extern char g_msg_s2_smallsplash_init[];
 extern char g_msg_s2_smallsplash_close[];
 extern char g_msg_s2_splash_init[];
 extern char g_msg_s2_splash_close[];
-extern SceneVector_09521_main0 g_smallsplash2_fixed_pos;
+extern SceneVector g_smallsplash2_fixed_pos;
 extern char g_msg_s2_smallsplash2_init[];
 extern char g_msg_s2_smallsplash2_close[];
 extern char g_msg_s3_headsplash_init[];
@@ -53,58 +39,55 @@ extern char g_msg_s3_headsplash_close[];
 extern char g_msg_s4_jumpsplash_init[];
 extern char g_msg_s4_jumpsplash_close[];
 
-SpawnParticle_09521 *anim_particle_pool_alloc(void *, void *);
-int effect_debug_log(char *, ...);
-struct Chr;
 
 int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
-void besaid_splash_spawn_droplet(void *a0, void *a1, float *a2)
+void besaid_splash_spawn_droplet(AnimatedParticlePool *pool, ShapeAnimation *animation, float *center)
 {
-    SpawnParticle_09521 *p = anim_particle_pool_alloc(a0, a1);
+    AnimatedParticle *p = anim_particle_pool_alloc(pool, animation);
 
     if (p == 0) {
         return;
     }
-    p->w34 = 0x19;
-    p->w30 = 0x19;
-    p->w38 = 2;
-    p->pos[0] = a2[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = a2[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = a2[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
-    p->vel[1] = (float)(rand() & 0x7FFF) / 32767.0f;
-    p->f74 = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->f70 = (float)((double)((float)(rand() & 0x7FFF) / 32767.0f) * 0.02);
+    p->remaining = 0x19;
+    p->life = 0x19;
+    p->flags = 2;
+    p->pos[0] = center[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
+    p->pos[1] = center[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
+    p->pos[2] = center[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
+    p->velocity[1] = (float)(rand() & 0x7FFF) / 32767.0f;
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = (float)((double)((float)(rand() & 0x7FFF) / 32767.0f) * 0.02);
 }
 
-void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
+void besaid_splash_spawn_ball_spray(AnimatedParticlePool *pool, ShapeAnimation *animation, float *center)
 {
     float v[4];
-    SpawnParticle_09521 *p = anim_particle_pool_alloc(a0, a1);
+    AnimatedParticle *p = anim_particle_pool_alloc(pool, animation);
     float r;
 
     if (p == 0) {
         return;
     }
-    p->w34 = 3;
+    p->remaining = 3;
     r = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.5f + 2.0f;
     v[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
     v[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
     v[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
     v[3] = 1.0f;
     sceVu0Normalize(v, v);
-    p->pos[0] = a2[0] + v[0] * r;
-    p->pos[1] = a2[1] + v[1] * r;
-    p->pos[2] = a2[2] + v[2] * r;
-    p->vel[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
-    p->vel[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
-    p->vel[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
-    p->f74 = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->f70 = ((float)(rand() & 0x7FFF) / 32767.0f + 0.3f) * (1.0f / 150.0f);
-    p->f84 = 1.0f / 3.0f;
+    p->pos[0] = center[0] + v[0] * r;
+    p->pos[1] = center[1] + v[1] * r;
+    p->pos[2] = center[2] + v[2] * r;
+    p->velocity[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
+    p->velocity[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
+    p->velocity[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f + 0.3f) * (1.0f / 150.0f);
+    p->anim.alpha = 1.0f / 3.0f;
 }
 
 #define SHARED_FN besaid_splash_bubble_init
@@ -115,7 +98,6 @@ void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
 #define SHARED_S5 g_particle_cfg
 #include "shared/func_01B18BE0_09521.inc.c"
 #include "ovl_globals.h"
-#include "externs.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -125,7 +107,7 @@ void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
 
 int besaid_splash_bubble_update(void)
 {
-    Ch_ElemGetPos(g_tidus_chr, 0x66, 0, (struct SceneVector_09521_main0 *)g_bubble_pos);
+    Ch_ElemGetPos(g_tidus_chr, 0x66, 0, (struct Vec4 *)g_bubble_pos);
     g_bubble_pos[1] -= 0.2f;
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -233,7 +215,7 @@ int besaid_splash_small2_init(void)
 {
     float v0[4];
     float v1[4];
-    SceneVector_09521_main0 v2 = g_smallsplash2_fixed_pos;
+    SceneVector v2 = g_smallsplash2_fixed_pos;
 
     effect_debug_log(g_msg_s2_smallsplash2_init);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;

@@ -408,7 +408,7 @@ void rcdtRsd2Fini(RsdData *d) {
 }
 
 int rcdtRsdLoad(RsdData *d, char *file) {
-    RsdKeys keys;
+    u8 *keys[7];
     char dir[0x100];
     char path[0x100];
     char name[0x100];
@@ -417,7 +417,7 @@ int rcdtRsdLoad(RsdData *d, char *file) {
     char *s;
     int n;
 
-    keys = g_RcdtRsdKeys;
+    __builtin_memcpy(keys, g_RcdtRsdKeys, sizeof(keys));
     strcpy(dir, file);
     s = strrchr(dir, '/');
     if (s != 0) {
@@ -441,7 +441,7 @@ int rcdtRsdLoad(RsdData *d, char *file) {
             rcdtParseAdvanceLine(rd);
             continue;
         }
-        switch (rcdtParseGetTokenNo(rd, keys.key)) {
+        switch (rcdtParseGetTokenNo(rd, keys)) {
         case 0:
             rcdtParseGetText(rd, (u8 *)name);
             yiStrToLower(name);

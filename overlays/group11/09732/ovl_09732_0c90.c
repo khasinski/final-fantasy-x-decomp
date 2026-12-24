@@ -1,53 +1,38 @@
 #include "animated_particle_slot.h"
 #include "p8_particle_setup.h"
+#include "effect_script.h"
+#include "particle_spawn.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
-
-typedef struct {
-    Vec4 pos;
-    float f10;
-    float f14;
-    int w18;
-    int w1C;
-} SpawnTbl9732;
-
-typedef struct {
-    u8 pad00[0x2C];
-    int idx;
-} OvlArg9732;
-
-extern P8PObj *g_scene_work;
-extern SpawnTbl9732 g_explosion_spawn_table[];
-extern u8 g_particle_mgr[];
+extern ParticleSpawnScene *g_scene_work;
+extern ParticleSpawn g_explosion_spawn_table[];
+extern P8PppMgr g_particle_mgr;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_res_data;
 extern int g_debris_bone_ids[];
 
-extern int particle_mgr_start(void *, void *, int, int, float, int, int);
+extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 
 P8PObj *overpass_expl1_start_entry(int idx)
 {
-    SpawnTbl9732 *e = &g_explosion_spawn_table[idx];
-    P8PObj *ctx = &g_scene_work[idx];
+    ParticleSpawn *e = &g_explosion_spawn_table[idx];
+    P8PObj *ctx = &g_scene_work->particles[idx];
     P8Vec *dst;
 
-    particle_mgr_start(g_particle_mgr, ctx, e->w18, 0, e->f10, 0, 0);
+    particle_mgr_start(&g_particle_mgr, ctx, e->resource, 0, e->speed, 0, 0);
     dst = &ctx->trans;
-    MMI_COPY_VEC_A3(dst, &e->pos);
-    ctx->rot.v.y = e->f14;
+    MMI_COPY_VEC_A3(dst, &e->position);
+    ctx->rot.v.y = e->yaw;
     return ctx;
 }
 
-void overpass_expl1_start_cb(OvlArg9732 *arg)
+void overpass_expl1_start_cb(EffectScript *script)
 {
-    overpass_expl1_start_entry(arg->idx);
+    overpass_expl1_start_entry(script->reg[0].number);
 }
 
 void overpass_expl1_emit_debris(void)

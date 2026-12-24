@@ -161,10 +161,10 @@ int kill(int a, int b);
 int func_002F8B38(void);
 int func_002F8B60(void);
 void iSyncDCache(u32 a, u32 b);
-void iEnableIntc(void);
-void iDisableIntc(void);
-void iEnableDmac(void);
-void iDisableDmac(void);
+int iEnableIntc(int cause);
+int iDisableIntc(int cause);
+int iEnableDmac(int channel);
+int iDisableDmac(int channel);
 int kCopy(u32 *dst, u32 *src, u32 n);
 int sceDeci2Close(int a);
 int sceDeci2ReqSend(int a, s8 b);
@@ -218,12 +218,10 @@ int sceMcRead(int fd, void *buffer, int size);
 int sceMcWrite(int fd, void *buffer, int size);
 int sceMcFlush(int a);
 void func_002F8000(int a);
-/* DEBT(TYPE): kernel calls in assembly. They take the number of the cause or channel, which iEnableIntc and the other
- * three pass on without naming it. */
-void _iEnableIntc(void);
-void _iDisableIntc(void);
-void _iEnableDmac(void);
-void _iDisableDmac(void);
+int _iEnableIntc(int cause);
+int _iDisableIntc(int cause);
+int _iEnableDmac(int channel);
+int _iDisableDmac(int channel);
 int Deci2Call(int num, void *args); /* EE kernel syscall 0x7C */
 void _sceSDC(int a, int b);
 int kputchar(int c);

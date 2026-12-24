@@ -201,7 +201,7 @@ int luca_machina_update(void)
         g_pppUpdatePaused = 0;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    EE_PROTO(int (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_mem;
     luca_machina_group_update(&g_machina_groups[0]);
     luca_machina_group_update(&g_machina_groups[1]);

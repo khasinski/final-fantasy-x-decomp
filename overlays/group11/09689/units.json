@@ -12,7 +12,7 @@
       "ego_death_sprite_batch_task": "0x01B07788",
       "EgoChr_set_transparent_thunk": "0x01B0A350",
       "EgoTask_init": "0x01B11900",
-      "func_01B11980": "0x01B11980",
+      "EgoTask_free": "0x01B11980",
       "EgoListItm_unlink": "0x01B119A8",
       "EgoTaskTag_push_back": "0x01B11D08"
     },
@@ -28,7 +28,7 @@
     "src": "ovl_09689_01b08050.c",
     "syms": {
       "EgoChr_set_transparent_thunk": "0x01B0A350",
-      "func_01B11980": "0x01B11980",
+      "EgoTask_free": "0x01B11980",
       "EgoListItm_unlink": "0x01B119A8"
     },
     "text_end": "0x01B08250",
@@ -43,7 +43,7 @@
     "src": "ovl_09689_01b086c8.c",
     "syms": {
       "ego_death_burst_start": "0x01B08560",
-      "func_01B11980": "0x01B11980",
+      "EgoTask_free": "0x01B11980",
       "EgoListItm_unlink": "0x01B119A8"
     },
     "text_end": "0x01B087E0",
@@ -61,7 +61,7 @@
       "EgoChr_check_motion_thunk": "0x01B0A388",
       "EgoChr_play_motion_thunk": "0x01B0A468",
       "EgoTask_init": "0x01B11900",
-      "func_01B11980": "0x01B11980",
+      "EgoTask_free": "0x01B11980",
       "EgoListItm_unlink": "0x01B119A8",
       "EgoTaskTag_push_back": "0x01B11D08"
     },
@@ -80,7 +80,7 @@
       "EgoVec_detach_thunk": "0x01B0D7B0",
       "EgoStdMat_free_thunk": "0x01B0E840",
       "EgoStdMat_detach_thunk": "0x01B0E8E8",
-      "func_01B11980": "0x01B11980",
+      "EgoTask_free": "0x01B11980",
       "EgoListItm_unlink": "0x01B119A8"
     },
     "text_end": "0x01B08560",

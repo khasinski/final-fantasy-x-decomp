@@ -36,6 +36,18 @@ typedef struct {
     u32 *p08;
 } Arg2960;
 
+static __inline__ void *make_mdc_delhide(void *buf, struct Chr *chr, s32 mode, void *work)
+{
+    op_mdc_all_make_delhide(buf, chr, mode, work);
+    return buf;
+}
+
+static __inline__ void *make_mdc(void *buf, struct Chr *chr, s32 mode, void *work)
+{
+    op_mdc_all_make(buf, chr, mode, work);
+    return buf;
+}
+
 void EgoChrOvr_build_mdc(Arg28B0 *s0)
 {
     OvlObj_09341_28b0 *v1 = s0->obj;
@@ -49,11 +61,9 @@ void EgoChrOvr_build_mdc(Arg28B0 *s0)
     Ch_TextureSetImageBase(s1, -1, s0->w08 >> 6);
     Ch_TextureSetClutBase(s1, -1, s0->w0C >> 6);
     if (s0->w18 != 0) {
-        op_mdc_all_make_delhide(s0->w04, s1, s0->w10, 0);
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        make_mdc_delhide(s0->w04, s1, s0->w10, 0);
     } else {
-        op_mdc_all_make(s0->w04, s1, s0->w10, 0);
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        make_mdc(s0->w04, s1, s0->w10, 0);
     }
 }
 
