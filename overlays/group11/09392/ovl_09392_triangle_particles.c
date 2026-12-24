@@ -18,21 +18,15 @@ void triangle_particles_init_from_mesh(Mesh *mesh, Particle *p)
             return;
         for (i = 0; i < group->count; i++, tri++, p++) {
             Vertex *vertex;
-            /* DEBT(REG): retain the original EE registers for the packed vertex offsets. */
             int index0 = tri->index[0];
             int index1 = tri->index[1];
             int index2 = tri->index[2];
             int offset0 = index0 * sizeof(Vertex);
             int offset1 = index1 * sizeof(Vertex);
             int offset2 = index2 * sizeof(Vertex);
-            int bits;
 
             vertex = (Vertex *)((u8 *)vertices + offset0);
-            {
-                float first = vertex->x;
-                /* DEBT(FAKE): MIPS_MFC1 explicitly selects the instruction for bits, 3.0f. */
-                xyz[0][0] = first;
-            }
+            xyz[0][0] = vertex->x;
             xyz[0][1] = vertex->y;
             xyz[0][2] = vertex->z;
             vertex = (Vertex *)((u8 *)vertices + offset1);
