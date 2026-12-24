@@ -1,17 +1,13 @@
 #include "vu0.h"
 #include "paired_scene.h"
 #include "animated_particle_slot.h"
+#include "effect_script.h"
 #include "ffx/mdc_model.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u64;
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
-
-typedef struct Emitter6B70 {
-    u8 pad00[0x2C];
-    s32 timer;                /* 0x2C */
-} Emitter6B70;
 
 extern Scene9478 *g_scene;
 extern MdcHdr *g_blade_mdc;
@@ -49,17 +45,18 @@ static inline void wrap_angle(float *dst, float delta)
     *dst = a;
 }
 
-void zanmato_blade_sparks_cb(Emitter6B70 *em)
+/* Two sparks a frame at the tip of the blade; the first register of the script is the time they have left. */
+void zanmato_blade_sparks_cb(EffectScript *script)
 {
     float base[4];
     s32 alpha;
     s32 i;
 
     zanmato_get_blade_tip_pos(base);
-    if (em->timer > 0) {
-        em->timer--;
+    if (script->reg[0].number > 0) {
+        script->reg[0].number--;
     }
-    alpha = (em->timer << 7) / 80;
+    alpha = (script->reg[0].number << 7) / 80;
 
     i = 0;
     do {
@@ -126,7 +123,7 @@ void zanmato_blade_draw_task(void)
     float envMatrix[4][4];
     float textureMatrix[4][4];
     float normalMatrix[4][4];
-    u8 lightColors[0x40];
+    float lightColors[4][4];
     float offset[4];
     Scene9478 *work = g_scene;
     void *chr_handle = effect_target_get_handle(0);

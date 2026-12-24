@@ -25,9 +25,9 @@ extern Slot80 g_map_hidden_part;
 extern Slot80 g_party_parts[3];
 extern Slot80 g_gather_shrink_part;
 extern Slot80 g_world_origin_part;
-extern Slot80 D_01B0C520;
+extern Slot80 g_projectile_part;
 extern Slot80 g_projectile_target_part;
-extern Slot80 D_01B0C620;
+extern Slot80 g_impact_part;
 extern Slot80 g_curve_endpoint_parts[3];
 extern Slot80 g_scene_center_part;
 extern Slot80 g_finale_party0_part;
@@ -45,16 +45,16 @@ extern s16 g_burst_started;
 extern s16 g_sparks_started;
 extern s16 g_finale_started;
 extern s16 g_opening_frames_left;
-extern s16 D_01B0CAF4;
-extern s16 D_01B0CAF6;
-extern s16 D_01B0CAF8;
-extern s16 D_01B0CAFA;
-extern s16 D_01B0CAFC;
-extern s16 D_01B0CAFE;
-extern s16 D_01B0CB00;
-extern s16 D_01B0CB02;
-extern s16 D_01B0CB04;
-extern s16 D_01B0CB06;
+extern s16 g_opening_wait_frames_left;
+extern s16 g_gather_frames_left;
+extern s16 g_climb_frames_left;
+extern s16 g_ascent_frames_left;
+extern s16 g_projectile_frames_left;
+extern s16 g_party_rays_frames_left;
+extern s16 g_beam_triangle_frames_left;
+extern s16 g_burst_frames_left;
+extern s16 g_sparks_frames_left;
+extern s16 g_finale_frames_left;
 extern s16 g_opening_frame;
 extern s16 g_opening_wait_frame;
 extern s16 g_climb_frame;
@@ -168,9 +168,9 @@ int delta_attack_formation_init(int eff_id)
     g_opening_started = g_opening_wait_started = g_gather_started = g_climb_started =
     g_ascent_started = g_projectile_started = g_party_rays_started = g_beam_triangle_started =
     g_burst_started = g_sparks_started = g_finale_started = g_opening_frames_left =
-    D_01B0CAF4 = D_01B0CAF6 = D_01B0CAF8 = D_01B0CAFA =
-    D_01B0CAFC = D_01B0CAFE = D_01B0CB00 = D_01B0CB02 =
-    D_01B0CB04 = D_01B0CB06 = g_opening_frame = g_opening_wait_frame =
+    g_opening_wait_frames_left = g_gather_frames_left = g_climb_frames_left = g_ascent_frames_left =
+    g_projectile_frames_left = g_party_rays_frames_left = g_beam_triangle_frames_left = g_burst_frames_left =
+    g_sparks_frames_left = g_finale_frames_left = g_opening_frame = g_opening_wait_frame =
     g_gather_frame = g_climb_frame = g_ascent_frame = g_projectile_frame =
     g_party_rays_frame = g_beam_triangle_frame = g_burst_frame = g_sparks_frame =
     g_finale_frame = 0;
@@ -184,8 +184,8 @@ int delta_attack_formation_init(int eff_id)
 
     g_opening_part.slotIndex = g_opening_ground_part.slotIndex = g_map_hidden_part.slotIndex =
     g_party_parts[0].slotIndex = g_party_parts[1].slotIndex = g_party_parts[2].slotIndex =
-    g_gather_shrink_part.slotIndex = g_world_origin_part.slotIndex = D_01B0C520.slotIndex =
-    g_projectile_target_part.slotIndex = D_01B0C620.slotIndex = g_curve_endpoint_parts[0].slotIndex =
+    g_gather_shrink_part.slotIndex = g_world_origin_part.slotIndex = g_projectile_part.slotIndex =
+    g_projectile_target_part.slotIndex = g_impact_part.slotIndex = g_curve_endpoint_parts[0].slotIndex =
     g_curve_endpoint_parts[1].slotIndex = g_curve_endpoint_parts[2].slotIndex = g_scene_center_part.slotIndex =
     g_finale_party0_part.slotIndex = g_finale_party2_part.slotIndex = g_after_ot3d_part.slotIndex = 0;
 

@@ -2,6 +2,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
+extern PairedScene *g_scene;
 extern u32 g_footstep_bones[];
 
 extern void ribbon_trail_draw(Ribbon *, RibbonVector *, RibbonVector *);
@@ -20,7 +21,7 @@ void zanmato_blade_ribbon_task(void *task)
 {
     RibbonVector right;
     RibbonVector left;
-    PairedScene *scene = g_state_db20;
+    PairedScene *scene = g_scene;
     DelayedRibbon *trail;
 
     effect_target_get_opt_pos(0, 12, &right);
@@ -39,14 +40,14 @@ void zanmato_blade_ribbon_task(void *task)
 
 void zanmato_blade_ribbon_start(void)
 {
-    zanmato_ribbon_init(&g_state_db20->effects.screen.bladeRibbon);
+    zanmato_ribbon_init(&g_scene->effects.screen.bladeRibbon);
     effect_task_enqueue(effect_task_alloc(zanmato_blade_ribbon_task));
 }
 
 void zanmato_footstep_dust_cb(void *unused, int foot)
 {
     if (foot < 2) {
-        PairedScene *scene = g_state_db20;
+        PairedScene *scene = g_scene;
         P8PObj *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
@@ -71,7 +72,7 @@ void zanmato_footstep_cb_clear(void)
 void zanmato_blade_drag_spark_cb(EffectScript *script)
 {
     if ((++script->reg[0].number & 1) == 0) {
-        PairedScene *scene = g_state_db20;
+        PairedScene *scene = g_scene;
         P8PObj *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);

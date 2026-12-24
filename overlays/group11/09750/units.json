@@ -9,14 +9,14 @@
     "functions": 18,
     "discovered_code_bytes": 2320,
     "syms": {
-      "D_01B00000": "0x01B00000",
-      "D_01B0A880": "0x01B0A880",
-      "D_01B0A780": "0x01B0A780",
+      "g_overlay_header": "0x01B00000",
+      "g_particle_slots": "0x01B0A880",
+      "g_particle_slot_keys": "0x01B0A780",
       "g_particle_cfgs": "0x01B0A580",
       "g_particle_heap_mgr": "0x01B0C880",
-      "D_01B0A538": "0x01B0A538",
-      "D_01B0A568": "0x01B0A568",
-      "D_01B0A680": "0x01B0A680",
+      "g_packet_overflow_text": "0x01B0A538",
+      "g_no_free_slot_text": "0x01B0A568",
+      "g_saved_particle_cfgs": "0x01B0A680",
       "g_part_pointers": "0x01B00650",
       "D_01B005F8": "0x01B005F8",
       "opus_ovl_boot_with_bank": "0x01B01268",
@@ -74,9 +74,9 @@
     "functions": 1,
     "discovered_code_bytes": 212,
     "syms": {
-      "D_01C2FCC0": "0x01C2FCC0",
-      "D_01B0CF30": "0x01B0CF30",
-      "D_01B3EAE0": "0x01B3EAE0",
+      "g_opus_pool_mem": "0x01C2FCC0",
+      "g_effect_oef2_data": "0x01B0CF30",
+      "g_effect_oef2_bank": "0x01B3EAE0",
       "opus_ovl_init": "0x01B00828"
     }
   }
