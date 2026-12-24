@@ -374,7 +374,7 @@ again:
             p4e78 = &g_hit_se;
             ego_se_init(p4e78, &g_scene_root, p3fa0, &g_root_pos, g_effect_oef2, 1);
             ego_se_start(p4e78, 0);
-            TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
             for (i = 0; i < 8; i++, p42f0++) {
                 ego_part_free(p42f0);

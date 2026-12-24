@@ -9,7 +9,7 @@ extern void effect_caster_weapon_show(void);
 extern void MsEffectTerminate(int);
 extern u8 *MsGetTargetListWakka(int effectId, s32 *count, s32 slot, s32 *scriptIndex);
 
-void reels_overdrive_particles_task(void)
+void reels_overdrive_particles_task(P8Task *task)
 {
     ReelsScene *scene = g_scene;
 

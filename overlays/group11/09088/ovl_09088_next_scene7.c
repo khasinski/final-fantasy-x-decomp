@@ -7,7 +7,7 @@ void SndSepPlaySimple(int);
 
 void effect_se_play_simple(void *res, int index)
 {
-    SndSepPlaySimple(op_oef2_sep_number_get(op_oef2_a_get(res, 6, index)));
+    SndSepPlaySimple(op_oef2_sep_number_get(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, index)));
 }
 
 void effect_sound_seq_init_2d(SoundSequence *p, void *resource, SoundCommand *commands)

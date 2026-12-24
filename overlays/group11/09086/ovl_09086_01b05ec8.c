@@ -270,7 +270,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_anima_reveal_se.flags |= 6;
             ego_se_start(&g_anima_reveal_se, 0);
 
-            TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, 5, 0));
+            TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
             call_fn_01b08980(&s5->blur);
 

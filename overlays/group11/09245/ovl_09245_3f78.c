@@ -51,7 +51,7 @@ int heave_init(void)
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x100000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 0x3E8, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 2), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 2), 0, 2);
     ego_effect_start_task(g_scene_task);
     return 0;
 }

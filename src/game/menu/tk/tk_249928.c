@@ -190,6 +190,7 @@ again:
                 SndSepPlaySimple(0x80000003);
             }
         } else if (trg & OP_PAD_CROSS) {
+            /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *state = 0x23;
         } else if (rep & OP_PAD_UP) {
@@ -424,7 +425,8 @@ void TkMenuDrawMain(void)
 {
     char buf[16];
     /* DEBT(TYPE): TOSeqGetPoint writes the low halfword, but the original
-     * caller loads the entire stack word, including its untouched upper half. */
+     * caller loads the entire stack word, including its untouched upper half.
+     * Plain int variables whose addresses go to a call without a prototype give the same code; s16 variables do not. */
     union { s16 low; s32 word; } x1, y1, x2, y2, x3, y3;
     int baseX;
     int plateWidth;

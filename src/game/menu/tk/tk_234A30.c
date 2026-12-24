@@ -414,6 +414,7 @@ void TkMenuCtrlConfig(Task *task)
             }
             break;
         case 10:
+            /* EE_PROTO: the original probably had no prototype here: the code keeps $v0 free for an int result. */
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *step = 11;
             break;

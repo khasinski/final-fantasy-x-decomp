@@ -4,6 +4,7 @@
 extern float g_glow_local_mtx[4][4], g_glow_light_mtx[4][4];
 #include "../../types/OvlDraw70.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern OvlDraw70 g_glow_draw_req;
 extern void *g_model_draw_work_buf;
 extern void *g_reaper_mdc;
@@ -19,7 +20,7 @@ void death_draw_glow_model(float f20)
 {
     void *s1;
 
-    s1 = op_oef2_a_get(g_effect_oef2, 2, 3);
+    s1 = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 3);
     sceVu0UnitMatrix(g_glow_local_mtx);
     sceVu0UnitMatrix(g_glow_light_mtx);
     g_glow_local_mtx[0][0] = 0.0010000001f;

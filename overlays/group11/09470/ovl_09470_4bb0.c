@@ -61,7 +61,7 @@ static __inline__ float *light_get_dir(int index, float *direction)
 void EgoChrOvr_visit(EgoShortVisit *visit)
 {
     float matrix[4][4];
-    float unused[4];            /* the original reserves it and never uses it */
+    float unused[4]; /* DEBT(PADDING): the original reserves it and never uses it */
     ChrDrawCtx ctx;
     float lightColors[4][4];
     float lightDirections[3][4];

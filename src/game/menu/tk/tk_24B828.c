@@ -1141,8 +1141,8 @@ void MenuItem_TargetWindowDraw(Task *t)
     int w0;
     int w1;
     int w2;
-    register int y __asm__("$21"); /* DEBT(REG): without the pin all saved registers move by one */
-    int top;
+    int y;
+    int top = 0x32;
     int i;
 
     TkVU1SyncPath();
@@ -1182,12 +1182,11 @@ void MenuItem_TargetWindowDraw(Task *t)
         TOSeqGetPoint(1, g_MenuItemTargetSeqPosRihp2, &pts[3].x, &pts[3].y);
         iconPt = *(TkPt24DCD0 *)g_TkMenuTargetIconPosB;
     }
+    y = top;
     if (count >= 9) {
-        top = 0x32 - (count - 9) * 0x1F;
-    } else {
-        top = 0x32;
+        y -= (count - 9) * 0x1F;
     }
-    for (i = 0, y = top; i < count; i++, y += 0x1F) {
+    for (i = 0; i < count; i++, y += 0x1F) {
         int blink = 1;
         int chr;
         void *name;

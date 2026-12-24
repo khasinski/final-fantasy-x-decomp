@@ -123,7 +123,7 @@ void energy_rain_explosion_start(void) {
     task = effect_task_alloc(energy_rain_targets_knockback_task);
     task->group = 1;
     effect_task_enqueue(task);
-    effect_screen_fade_gray_start(&work->fades[2], 30, 50, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&work->fades[2], 0.5f, 1.0f, 30, 50);
     work->fades[2].start[0] = 0.6f;
     op_et_weapon_afterimage_fade(work->afterimage);
     work->afterimage = -1;

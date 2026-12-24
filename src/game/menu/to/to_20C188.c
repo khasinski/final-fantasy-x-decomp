@@ -1,6 +1,8 @@
 /* tu_231 0x209460-0x20cc98: low; ~TOSetExeWindowArea (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_vram.h"
 #include "ffx/gs_image.h"
+#include "ffx/gs_regs.h"
 #include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"
 #include "ffx/menu_queue.h"
@@ -134,15 +136,15 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
     g_TOGsCopyPacket[0] = SCE_GIF_SET_TAG(4, 0, 0, 0, 0, 1);
     g_TOGsCopyPacket[1] = 0xE; /* A+D */
     g_TOGsCopyPacket[2] = GS_SET_BITBLTBUF(0, 0, 0, dbp, bufferWidth, psm);
-    g_TOGsCopyPacket[3] = 0x50; /* BITBLTBUF */
+    g_TOGsCopyPacket[3] = GS_REG_BITBLTBUF;
     g_TOGsCopyPacket[4] = ((u64)x << 32) | ((u64)y << 48);
-    g_TOGsCopyPacket[5] = 0x51; /* TRXPOS */
+    g_TOGsCopyPacket[5] = GS_REG_TRXPOS;
     g_TOGsCopyPacket[6] = w | ((u64)h << 32);
-    g_TOGsCopyPacket[7] = 0x52; /* TRXREG */
+    g_TOGsCopyPacket[7] = GS_REG_TRXREG;
     g_TOGsCopyPacket[8] = 0; /* from main memory to the GS */
-    g_TOGsCopyPacket[9] = 0x53; /* TRXDIR */
+    g_TOGsCopyPacket[9] = GS_REG_TRXDIR;
     g_TOGsCopyPacket[10] = SCE_GIF_SET_TAG(qwc, 1, 0, 0, 2, 0); /* IMAGE data */
-    g_TOGsCopyPacket[11] = 0x54;
+    g_TOGsCopyPacket[11] = GS_REG_HWREG;
     tag[1].ui32[0] = qwc;
     FlushCache(0);
     sceGsSyncPath(0, 0);
@@ -176,13 +178,13 @@ void TOCopyGsLocalImage(int sbp, int spsm, int ssax, int ssay, int unused4, int 
     g_TOGsCopyPacket[0] = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
     g_TOGsCopyPacket[1] = 0xE; /* A+D */
     g_TOGsCopyPacket[2] = GS_SET_BITBLTBUF(sbp, bufferWidth, spsm, dbp, bufferWidth, dpsm);
-    g_TOGsCopyPacket[3] = 0x50; /* BITBLTBUF */
+    g_TOGsCopyPacket[3] = GS_REG_BITBLTBUF;
     g_TOGsCopyPacket[4] = (u64)ssax | ((u64)ssay << 16) | ((u64)dsax << 32) | ((u64)dsay << 48);
-    g_TOGsCopyPacket[5] = 0x51; /* TRXPOS */
+    g_TOGsCopyPacket[5] = GS_REG_TRXPOS;
     g_TOGsCopyPacket[6] = (u64)rrw | ((u64)rrh << 32);
-    g_TOGsCopyPacket[7] = 0x52; /* TRXREG */
+    g_TOGsCopyPacket[7] = GS_REG_TRXREG;
     g_TOGsCopyPacket[8] = 2; /* inside the GS */
-    g_TOGsCopyPacket[9] = 0x53; /* TRXDIR */
+    g_TOGsCopyPacket[9] = GS_REG_TRXDIR;
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceDmaSend(channel, &tag);
@@ -194,7 +196,7 @@ void TOTransTexture(void)
     MenuFont *font;
 
     font = &g_TOFonts[TOGetInternationalBaseDicType()];
-    TOTransImageHL(font->pixels, 0x3C00, SCE_GS_PSMT4, 0, 0, font->width, font->height);
+    TOTransImageHL(font->pixels, TO_VRAM_FONT, SCE_GS_PSMT4, 0, 0, font->width, font->height);
     if (MsBattleGetStatus() != 0) {
         if (MsBattleGetFontAddress() != 0) {
             TOTransImageHL(g_TOFonts[2].pixels, 0x3D00, SCE_GS_PSMT4, 0, 0, g_TOFonts[2].width, g_TOFonts[2].height);
@@ -205,11 +207,11 @@ void TOTransTexture(void)
     } else if (AtelGetExpandFTCAdrs() != 0) {
         TOTransImageHL(g_TOFonts[1].pixels, 0x3D00, SCE_GS_PSMT4, 0, 0, g_TOFonts[1].width, g_TOFonts[1].height);
     }
-    TOTransImageHL(g_TOTextureImage, 0x3D80, SCE_GS_PSMT4, 0, 0, 0x80, 0x100);
-    TOTransImageHL(g_TOIconTexAdrs, 0x3DC0, SCE_GS_PSMT4, 0, 0, 0x100, 0x80);
-    TOTransImageHL(g_TOMenuTexAdrs, 0x3E00, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
-    TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
-    TOTransImageHL(g_TOClutPackAdrs, 0x2EA0, SCE_GS_PSMCT32, 0, 0, 0x40, 0x40);
+    TOTransImageHL(g_TOTextureImage, TO_VRAM_ASCII_FONT, SCE_GS_PSMT4, 0, 0, 0x80, 0x100);
+    TOTransImageHL(g_TOIconTexAdrs, TO_VRAM_ICON, SCE_GS_PSMT4, 0, 0, 0x100, 0x80);
+    TOTransImageHL(g_TOMenuTexAdrs, TO_VRAM_MENU, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
+    TOTransImageHL(TOGetBtlMenuTexAdrs(), TO_VRAM_BTL_MENU, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
+    TOTransImageHL(g_TOClutPackAdrs, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 0x40, 0x40);
 }
 
 void TOTransTextureMenu(void)
@@ -217,26 +219,26 @@ void TOTransTextureMenu(void)
     int type = TOGetInternationalBaseDicType();
 
     if (TOGetFFXLang() == 0) {
-        TOTransImageHL(g_TOFonts[0].pixels, 0x3C00, SCE_GS_PSMT4, 0, 0, g_TOFonts[0].width, g_TOFonts[0].height);
+        TOTransImageHL(g_TOFonts[0].pixels, TO_VRAM_FONT, SCE_GS_PSMT4, 0, 0, g_TOFonts[0].width, g_TOFonts[0].height);
         TOTransImageHL(g_TOFonts[4].pixels, 0x3D40, SCE_GS_PSMT4, 0, 0, g_TOFonts[4].width, g_TOFonts[4].height);
     } else {
-        TOTransImageHL(g_TOFonts[type].pixels, 0x3C00, SCE_GS_PSMT4, 0, 0, g_TOFonts[type].width, g_TOFonts[type].height);
+        TOTransImageHL(g_TOFonts[type].pixels, TO_VRAM_FONT, SCE_GS_PSMT4, 0, 0, g_TOFonts[type].width, g_TOFonts[type].height);
     }
     if (SaMenuGetFtcBuf() != 0) {
         TOTransImageHL(g_TOFonts[3].pixels, 0x3D00, SCE_GS_PSMT4, 0, 0, g_TOFonts[3].width, g_TOFonts[3].height);
     }
-    TOTransImageHL(g_TOTextureImage, 0x3D80, SCE_GS_PSMT4, 0, 0, 0x80, 0x100);
-    TOTransImageHL(g_TOIconTexAdrs, 0x3DC0, SCE_GS_PSMT4, 0, 0, 0x100, 0x80);
-    TOTransImageHL(g_TOStrTexAdrs, 0x3F00, SCE_GS_PSMT4, 0, 0, 0x200, 0x80);
+    TOTransImageHL(g_TOTextureImage, TO_VRAM_ASCII_FONT, SCE_GS_PSMT4, 0, 0, 0x80, 0x100);
+    TOTransImageHL(g_TOIconTexAdrs, TO_VRAM_ICON, SCE_GS_PSMT4, 0, 0, 0x100, 0x80);
+    TOTransImageHL(g_TOStrTexAdrs, TO_VRAM_STR, SCE_GS_PSMT4, 0, 0, 0x200, 0x80);
     if (TOGetSwapEnvExecFlag() == 0) {
-        TOTransImageHL(g_TOMenuTexAdrs, 0x3E00, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
-        TOTransImageHL(g_TOClutPackAdrs, 0x2EA0, SCE_GS_PSMCT32, 0, 0, 0x40, 0x40);
+        TOTransImageHL(g_TOMenuTexAdrs, TO_VRAM_MENU, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
+        TOTransImageHL(g_TOClutPackAdrs, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 0x40, 0x40);
     }
 }
 
 void TOTransBtlMenuTexture(void)
 {
-    TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
+    TOTransImageHL(TOGetBtlMenuTexAdrs(), TO_VRAM_BTL_MENU, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
 }
 
 void TODVDFileRead(int group, int id, void *buf)

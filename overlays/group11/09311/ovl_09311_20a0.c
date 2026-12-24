@@ -3,6 +3,7 @@
 #include "p8_math.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 
 typedef float sceVu0FMATRIX[4][4];
 
@@ -53,7 +54,7 @@ void orb_death_mesh_draw_cb(void *arg0, void *arg1)
     m3[3][0] = 0.0f;
     m3[3][1] = 0.0f;
     m3[3][2] = 0.0f;
-    res = op_oef2_a_get(&g_effect_oef2_data, 4, 0);
+    res = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
     mesh_draw_lit_dual_mode(res, m0, m3, g_orb_alpha, 1);
     mesh_draw_lit_dual_mode(res, m0, m3, g_orb_alpha / 2, 0);
     effect_gs_restore_test_zbuf();

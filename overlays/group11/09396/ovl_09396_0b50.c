@@ -38,7 +38,7 @@ int mind_blast_scene_init(void)
     g_ppp_packet_buf = buf + 0x40000;
     g_screen_capture_buf = buf + 0xE0000;
     g_scene_work = buf + 0x148000;
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, buf, 0x40000);
     mind_blast_work_init();
     mind_blast_rebind_shatter_tex0();

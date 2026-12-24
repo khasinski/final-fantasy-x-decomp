@@ -26,7 +26,7 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
 {
     s16 *base;
     s16 *f1;
-    register s16 *f0 __asm__("$7"); /* DEBT(REG): keep the first frame in a3 across the bone count check */
+    s16 *f0;
     s32 stride;
     s32 bones;
     s32 i;
@@ -37,26 +37,15 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
         return;
     }
     bones = arg1[1];
-    base = arg1 + 8;
-    {
-        s32 sh3 = arg3 >> 8;
-        u32 h0a = chr->hdr->boneCount;
-        sh3 <<= 1;
-        __asm__ volatile("" : "+r"(sh3), "+r"(base) : "r"(bones)); /* DEBT(ORDER): finish stride and base calculations before clamping the bone count */
-        {
-            s32 sh2 = arg2 >> 8;
-            stride = arg1[0];
-            sh2 <<= 1;
-            f1 = (s16 *)((u8 *)base + sh3);
-            arg1 = (s16 *)((u8 *)base + sh2);
-        }
-        __asm__("" : "+r"(arg1)); /* DEBT(ORDER): keep the clip pointer live across the frame selection */
-        f0 = arg1;
-        if ((s32)h0a < bones) {
-            bones = h0a;
-        }
+    if (chr->hdr->boneCount < bones) {
+        bones = chr->hdr->boneCount;
     }
-    __asm__(""); /* DEBT(ORDER): separate frame setup from the interpolation loop */
+    stride = arg1[0];
+    base = arg1 + 8;
+    arg1 = base + (arg2 >> 8);
+    base += arg3 >> 8;
+    f0 = arg1;
+    f1 = base;
     for (i = 0; i < bones; i++) {
         s32 si = stride * i;
         ChrSlot *bone;

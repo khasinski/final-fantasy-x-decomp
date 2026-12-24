@@ -6,7 +6,7 @@ extern void MsEffectTerminate(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern int particle_mgr_update(void *, void *);
 
-void energy_rain_uw_particle_task(void)
+void energy_rain_uw_particle_task(P8Task *task)
 {
     EnergyRainWork *w = g_scene_work;
 

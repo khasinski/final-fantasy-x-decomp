@@ -40,4 +40,38 @@
 #define SCE_GS_SET_ZBUF(zbp, psm, zmsk) \
     ((u64)(zbp) | ((u64)(psm) << 24) | ((u64)(zmsk) << 32))
 
+#define SCE_GS_SET_TEXA(ta0, aem, ta1) ((u64)(ta0) | ((u64)(aem) << 15) | ((u64)(ta1) << 32))
+
+/* The primitive, for the field prim of a GIF tag: shape, Gouraud, textured, fogged, blended, antialiased, coordinates as UV. */
+#define SCE_GS_SET_PRIM(prim, iip, tme, fge, abe, aa1, fst, ctxt, fix) \
+    ((u64)(prim) | ((u64)(iip) << 3) | ((u64)(tme) << 4) | ((u64)(fge) << 5) | ((u64)(abe) << 6) | \
+     ((u64)(aa1) << 7) | ((u64)(fst) << 8) | ((u64)(ctxt) << 9) | ((u64)(fix) << 10))
+
+#define SCE_GS_PSMCT16S 0x0A
+#define SCE_GS_PSMZ24 0x31
+
+/* The registers that a GIF tag lists, the first in the lowest four bits. AD: value and register address. */
+#define GIF_REG_RGBAQ  1ULL
+#define GIF_REG_ST     2ULL
+#define GIF_REG_UV     3ULL
+#define GIF_REG_XYZF2  4ULL
+#define GIF_REG_XYZ2   5ULL
+#define GIF_REG_TEX0_1 6ULL
+#define GIF_REG_AD     14ULL
+#define GIF_REGS2(a, b) ((a) | ((b) << 4))
+#define GIF_REGS3(a, b, c) (GIF_REGS2(a, b) | ((c) << 8))
+#define GIF_REGS4(a, b, c, d) (GIF_REGS2(a, b) | (GIF_REGS2(c, d) << 8))
+/* The same three registers for each corner of a triangle. */
+#define GIF_REGS_TRIANGLE(a, b, c) (GIF_REGS3(a, b, c) | (GIF_REGS3(a, b, c) << 12) | (GIF_REGS3(a, b, c) << 24))
+
+/* The values in g_GsEnvInitPacket, the registers of a normal picture, read as an array of u64 (GsEnvPacket of gs_env.h). */
+#define GS_ENV_FRAME 4
+#define GS_ENV_ZBUF  6
+#define GS_ENV_TEST  12
+
+/* The two halves of the scratchpad: one packet is written while the other is sent. AT: behind `skip` quadwords, which
+ * hold a packet of their own. The user brings the type Qword. */
+#define SCRATCHPAD_BANK_AT(bank, skip) ((bank) == 0 ? (Qword *)0x70000000 + (skip) : (Qword *)0x70002000 + (skip))
+#define SCRATCHPAD_BANK(bank) SCRATCHPAD_BANK_AT(bank, 0)
+
 #endif

@@ -330,7 +330,7 @@ retry:
 
     case 10:
         if (s7->timer >= 15) {
-            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
             s7->state++;
         }
         break;
@@ -520,7 +520,7 @@ retry:
         s7->state = 51;
         /* fallthrough */
     case 51:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         g_camera_task.state = 410;
         p7270->v.x = 1.0f;
         p7270->v.y = 1.0f;

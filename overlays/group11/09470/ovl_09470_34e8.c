@@ -21,7 +21,6 @@ void vitality_chr_aura_task(EgoTaskCall *call)
 {
     ChrAura *aura = call->context;
 
-retry:
     switch (aura->state) {
     case 0:
         aura->timer = 30;
@@ -29,7 +28,8 @@ retry:
     case 1:
         if (aura->timer <= 0) {
             aura->state = 10000;
-            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            vitality_chr_aura_task(call);
+            return;
         }
         break;
     case 10000:

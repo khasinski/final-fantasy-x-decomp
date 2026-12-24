@@ -59,7 +59,7 @@ int bulldoze_scene_init(void)
     g_shape_packet_buf = heap + 0x140000;
     g_particle_heap_buf = heap;
     mgr = &g_particle_mgr;
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_target_get_pos(-1, &v0, 0);
     effect_target_get_btl_pos(-1, &v1);

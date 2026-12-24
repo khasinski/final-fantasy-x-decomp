@@ -164,19 +164,20 @@ float Sg_IdFindTriangleXYZOverScale(float x, float y, float z)
     return Sg_IdFindTriangle(v) / g_SgIdScale;
 }
 
-int Sg_IdMatchChr(Chr *chr, int i)
+/* Does this kind of surface block the character? The kinds 0x30 to 0x3F stand for another one, set by the event script. */
+static inline int Sg_IdSurfaceBlocks(Chr *chr, u32 kind)
 {
-    u32 v = g_SgIdTriangles[i].surface & 0x7F;
+    int blocked;
 
-again:
-    switch (v) {
+    switch (kind) {
     case 1:
         return 1;
     case 2:
+        blocked = 1;
         if (chr == Sg_GetPlayer()) {
-            return 0;
+            blocked = 0;
         }
-        return 1;
+        return blocked;
     case 14:
         return chr == Sg_GetPlayer();
     case 13:
@@ -185,11 +186,15 @@ again:
     case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38: case 0x39: case 0x3A: case 0x3B:
     case 0x3C: case 0x3D: case 0x3E: case 0x3F:
-        v = g_ChrIdMapTable[v - 0x30];
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Sg_IdSurfaceBlocks(chr, g_ChrIdMapTable[kind - 0x30]);
     default:
         return 0;
     }
+}
+
+int Sg_IdMatchChr(Chr *chr, int i)
+{
+    return Sg_IdSurfaceBlocks(chr, g_SgIdTriangles[i].surface & 0x7F);
 }
 
 void Sg_IdSetMaxStepHeight(float v)

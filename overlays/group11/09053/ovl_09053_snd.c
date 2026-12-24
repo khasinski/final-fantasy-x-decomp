@@ -54,7 +54,7 @@ void effect_sound_cue_range(void *res, int from, int to)
 
 void effect_sound_stream_cue(void *res, int idx, int a2)
 {
-    op_oef2_stream_cue(op_oef2_a_get(res, 6, idx), a2, 1);
+    op_oef2_stream_cue(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a2, 1);
 }
 
 int effect_sound_cue_poll(void)
@@ -70,17 +70,17 @@ int effect_sound_cue_poll(void)
 
 void effect_se_play(void *res, int idx, int a, int b)
 {
-    op_oef2_se_on(op_oef2_a_get(res, 6, idx), a, b);
+    op_oef2_se_on(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a, b);
 }
 
 void effect_se_3d_play(void *res, int idx, P8SoundSequence *a, int b)
 {
-    op_oef2_se_3d_on(op_oef2_a_get(res, 6, idx), a, b);
+    op_oef2_se_3d_on(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a, b);
 }
 
 int effect_se_3d_move(void *res, int idx, P8SoundSequence *a, int b)
 {
-    return op_oef2_se_3d_move(op_oef2_a_get(res, 6, idx), a, b) == 0;
+    return op_oef2_se_3d_move(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a, b) == 0;
 }
 
 void effect_sound_seq_init(P8SoundSequence *g, void *resource, P8SeqCmd *commands)

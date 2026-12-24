@@ -63,7 +63,6 @@ static inline void passado_volley_step(EgoTaskCall *call, EffectBatch *s)
 void passado_volley_task(EgoTaskCall *call)
 {
     EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-    EffectBatch *s = call->context;
 
-    passado_volley_step(call, s);
+    passado_volley_step(call, call->context);
 }

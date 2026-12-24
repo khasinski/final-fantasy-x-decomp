@@ -12,7 +12,7 @@ extern int g_screen_fade_in_remaining;
 extern void effect_task_terminate_after_delay(P8Task *);
 
 extern void effect_target_set_visible(int, int);
-extern void effect_target_set_shade_color(int, int, float, float, float);
+extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void effect_motion_seq_end(void *, int);
 extern int particle_mgr_update(void *, void *);
 
@@ -22,7 +22,7 @@ void bomb_self_destruct_main_task(P8Task *t)
         g_detonation_timer--;
         if (g_detonation_timer == 0) {
             effect_target_set_visible(-1, 0);
-            effect_target_set_shade_color(-1, 1, 1.0f, 1.0f, 1.0f);
+            effect_target_set_shade_color(-1, 1.0f, 1.0f, 1.0f, 1);
             effect_motion_seq_end(g_caster_path, 1);
         }
     }

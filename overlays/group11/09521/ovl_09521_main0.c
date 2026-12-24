@@ -123,7 +123,7 @@ int besaid_splash_small_update(void)
     g_smallsplash_part.pose.position.x = g_smallsplash_base_pos[0];
     g_smallsplash_part.pose.position.y = g_smallsplash_base_pos[1] - 0.5f + 0.2f;
     g_smallsplash_part.pose.position.z = g_smallsplash_base_pos[2] + 1.0f;
-    if (run_splash_part(&g_smallsplash_part) != 0) {
+    if (!RunPart(&g_smallsplash_part)) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(&g_smallsplash_part);
         effect_debug_log(g_msg_s2_smallsplash_close);
@@ -149,7 +149,7 @@ int besaid_splash_medium_update(void)
     g_splash_part.pose.position.x = g_splash_base_pos[0];
     g_splash_part.pose.position.y = g_splash_base_pos[1] - 0.2f - 0.1f;
     g_splash_part.pose.position.z = g_splash_base_pos[2] + 1.0f;
-    if (run_splash_part(&g_splash_part) != 0) {
+    if (!RunPart(&g_splash_part)) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(&g_splash_part);
         effect_debug_log(g_msg_s2_splash_close);
@@ -183,7 +183,7 @@ int besaid_splash_small2_update(void)
     g_smallsplash2_part.pose.position.x = g_smallsplash2_base_pos[0];
     g_smallsplash2_part.pose.position.y = g_smallsplash2_base_pos[1] - 0.5f;
     g_smallsplash2_part.pose.position.z = g_smallsplash2_base_pos[2];
-    if (run_splash_part(&g_smallsplash2_part) != 0) {
+    if (!RunPart(&g_smallsplash2_part)) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(&g_smallsplash2_part);
         effect_debug_log(g_msg_s2_smallsplash2_close);
@@ -210,7 +210,7 @@ int besaid_splash_head_update(void)
     g_headsplash_part.pose.position.x = g_headsplash_pos[0];
     g_headsplash_part.pose.position.y = g_headsplash_pos[1];
     g_headsplash_part.pose.position.z = g_headsplash_pos[2];
-    if (run_splash_part(&g_headsplash_part) != 0) {
+    if (!RunPart(&g_headsplash_part)) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(&g_headsplash_part);
         effect_debug_log(g_msg_s3_headsplash_close);
@@ -237,7 +237,7 @@ int besaid_splash_jump_update(void)
     g_jumpsplash_part.pose.position.x = g_jumpsplash_pos[0];
     g_jumpsplash_part.pose.position.y = g_jumpsplash_pos[1];
     g_jumpsplash_part.pose.position.z = g_jumpsplash_pos[2];
-    if (run_splash_part(&g_jumpsplash_part) != 0) {
+    if (!RunPart(&g_jumpsplash_part)) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(&g_jumpsplash_part);
         effect_debug_log(g_msg_s4_jumpsplash_close);

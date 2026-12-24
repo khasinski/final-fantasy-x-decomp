@@ -16,9 +16,13 @@ extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 
 #include "ffx/oef2.h"
+
+#define PACKET_TRIANGLES 20
+#define TRIANGLE_QWC 21
 
 #define WRITE_VERTEX(vf, k) \
     VU0_LQC2(18, 0, normals[tri->normal[k]]); \
@@ -74,24 +78,24 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
         row2 = model[2];
         origin = model[3];
         next = bank + 1;
-        p = (bank & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+        p = SCRATCHPAD_BANK(bank & 1);
         p->q = 0;
-        p->w[0] = 0x700001A4;
+        p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
         p++;
-        for (k = 19; k >= 0; k--) {
+        for (k = PACKET_TRIANGLES - 1; k >= 0; k--) {
             p->q = 0;
-            p->d[0] = 0xA02DC00000008002ULL;
-            p->d[1] = 0x4124124126ULL;
+            p->d[0] = SCE_GIF_SET_TAG(2, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 0, 1, 0, 0, 0, 0), 0, 10);
+            p->d[1] = GIF_REG_TEX0_1 | (GIF_REGS_TRIANGLE(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2) << 4);
             p++;
             p->d[0] = tex0;
-            p->d[1] = 6;
+            p->d[1] = GS_REG_TEX0_1;
             p++;
             copy_qword(&p[1], color);
             copy_qword(&p[4], color);
             copy_qword(&p[7], color);
             p += 9;
             p->d[0] = tex;
-            p->d[1] = 6;
+            p->d[1] = GS_REG_TEX0_1;
             p++;
             copy_qword(&p[1], color);
             copy_qword(&p[4], color);
@@ -116,12 +120,12 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     OVL_ZERO_VF21_LOAD_2(25, v, 16, scale);
     VU0_SET_GUARD_BAND(20);
 
-    pkt = (Qword *)0x70000000;
-    p = (Qword *)0x70000010;
+    pkt = GS_PACKET;
+    p = GS_PACKET + 1;
     sub = entry->submesh;
-    grp = (Group *)((u8 *)sub + sub->group_offset);
-    vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
-    normals = (Vec *)((u8 *)sub + sub->normal_offset);
+    grp = meshGroups(sub);
+    vertices = meshVertices(sub);
+    normals = meshNormals(sub);
     MMI_COPY_VEC_A3(transform[0], model[0]);
     MMI_COPY_VEC_A3(transform[1], model[1]);
     MMI_COPY_VEC_A3(transform[2], row2);
@@ -173,30 +177,30 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
                 WRITE_VERTEX(23, 1);
                 WRITE_VERTEX(24, 2);
                 p += 10;
-                if (++cnt >= 20) {
+                if (++cnt >= PACKET_TRIANGLES) {
                     sceGsSyncPath(0, 0);
-                    sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
+                    sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     cnt = 0;
                     info ^= 1;
-                    p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+                    p = SCRATCHPAD_BANK(info);
                     pkt = p;
                     p->q = 0;
-                    p->w[0] = 0x700001A4;
+                    p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                     p++;
                 }
             }
         }
         if (cnt != 0) {
             pkt->q = 0;
-            pkt->w[0] = (cnt * 21) | 0x70000000;
+            pkt->w[0] = DMA_TAG_END(cnt * TRIANGLE_QWC);
             cnt = 0;
             sceGsSyncPath(0, 0);
-            sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
+            sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
-            p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+            p = SCRATCHPAD_BANK(info);
             pkt = p;
             p->q = 0;
-            p->w[0] = 0x700001A4;
+            p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
             p++;
         }
     }

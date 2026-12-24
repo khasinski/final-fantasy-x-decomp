@@ -57,7 +57,7 @@ void magus_summon_camera_init(void);
 s32 magus_summon_scene_init(void)
 {
     u8 *base;
-    MagusTargets *targets;
+    EffectTargetTable *targets;
     P8PppMgr *mgr;
     s32 idx;
     P8Task *t;
@@ -72,9 +72,9 @@ s32 magus_summon_scene_init(void)
     targets = &g_targets;
     idx = effect_target_get_chr_id(-1);
     targets->ids[1] = ++idx;
-    targets->handles[idx] = (sptr)MsGetChrHandle(idx);
+    targets->handles[idx] = (uptr)MsGetChrHandle(idx);
     targets->ids[2] = ++idx;
-    targets->handles[idx] = (sptr)MsGetChrHandle(idx);
+    targets->handles[idx] = (uptr)MsGetChrHandle(idx);
     targets->count = 3;
 
     mgr = &g_particle_mgr;

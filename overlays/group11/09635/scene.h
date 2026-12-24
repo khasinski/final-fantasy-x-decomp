@@ -10,6 +10,6 @@ typedef struct {
 
 extern HellbiterWork *g_scene_work;
 
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 #endif
