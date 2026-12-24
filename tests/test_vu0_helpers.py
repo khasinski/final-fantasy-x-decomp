@@ -165,6 +165,7 @@ CASES.update({
     "OVL_LQ_A3_IN2": ("pp", "OVL_LQ_A3_IN2(a0, a1); OVL_SQ_A3_IN2(a0, a1);"),
     "OVL_COPY_VEC_A3_IN3": call("OVL_COPY_VEC_A3_IN3", "ppp"),
     "OVL_COPY_VEC2_A3": call("OVL_COPY_VEC2_A3", "pppp"),
+    "OVL_COPY_VEC_VF31_M": call("OVL_COPY_VEC_VF31_M", "pp"),
     "OVL_COPY_ROW": ("pp", "OVL_COPY_ROW(a0, 0x20, a1);"),
     "OVL_COPY_ROW_2": ("pp", "OVL_COPY_ROW_2(a0, 0x20, 0x30, a1);"),
     "OVL_LENGTH_XYZ_VF31": call("OVL_LENGTH_XYZ_VF31", "Fp"),
