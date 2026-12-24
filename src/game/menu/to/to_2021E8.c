@@ -673,7 +673,9 @@ extern TextItem g_TOTextItem;
 
 int _TODrawMessageWaitNamesp(TOMsgWindow *win)
 {
-    u8 pad[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes here */
+    /* DEBT(PADDING): the original frame has 64 unused bytes here, the size of the two locals of _TODrawMessageWaitNormal */
+    TOGlyphInfo unusedGlyph;
+    TextItem unusedItem;
     u8 albhed_buf[0x10];
     int line = 0;
     s16 start_x;
@@ -785,7 +787,9 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
 {
     TOGlyphInfo glyph_buf;
     TextItem item;
-    u8 pad[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes here */
+    /* DEBT(PADDING): the original frame has 64 unused bytes here, as in _TODrawMessageWaitNamesp */
+    TOGlyphInfo unusedGlyph;
+    TextItem unusedItem;
     u8 albhed_buf[0x10];
     int line = 0;
     s16 start_x;
