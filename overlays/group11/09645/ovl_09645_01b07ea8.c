@@ -13,13 +13,6 @@ void Ch_SetOrgMatrix(struct Chr *, float *);
 void Sg_AccSetClear(s32, s32, s32, s32);
 void MsEffectEndMotion(s32, s32);
 void MsEffectSetMotionFlag(s32);
-void EgoCamMat_free(void *);
-
-static __inline__ void ego_cam_mat_free(EgoCamMat *camera)
-{
-    EgoCamMat *m = camera;
-    EgoCamMat_free(&m);
-}
 
 s32 unused_anima_summon_cleanup(void)
 {

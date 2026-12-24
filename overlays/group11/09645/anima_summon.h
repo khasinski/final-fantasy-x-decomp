@@ -2,27 +2,10 @@
 #define OVL_09645_ANIMA_SUMMON_H
 
 /* Objects of the summoning of Anima in 09645. Member names are inferred from their use. */
+#define EGO_CAM_MAT_INIT dark_anima_summon_battle_effect_init   /* accepted name of the constructor in this container */
+#include "ego_cam_mat.h"
 #include "ego_objects.h"
-
-/* Screen blur of constant strength. */
-typedef struct EgdBlur {
-    EgoNode node;
-    u8 alpha;                   /* 0x1C */
-    u8 pad1D[3];
-    float scale;                /* 0x20 */
-    int flags;                  /* 0x24 */
-} EgdBlur;
-
-/* Camera whose eye and target are points in the space of a matrix each. */
-typedef struct EgoCamMat {
-    EgoStdMat base;             /* 0x000 */
-    u8 pad150[0x10];
-    EgoStdMat *eyeFrame;        /* 0x160 */
-    EgoStdMat *targetFrame;     /* 0x164 */
-    u8 pad168[8];
-    float damp;                 /* 0x170 */
-    int id;                     /* 0x174 */
-} EgoCamMat;
+#include "ego_screen_blur.h"
 
 /* Work of unused_anima_summon_camera_task. */
 typedef struct AnimaCamera {
@@ -35,8 +18,8 @@ typedef struct AnimaCamera {
     EgoStdMat frame;            /* 0x180 */
     EgoIVec rotation;           /* 0x2D0 */
     u8 pad300[0x30];
-    EgoVec target;              /* 0x330 */
-    EgoVec eye;                 /* 0x360 */
+    EgoVec eyeOffset;           /* 0x330 */
+    EgoVec targetOffset;        /* 0x360 */
     EgdBlur blur;               /* 0x390 */
     u8 pad3B8[8];
     u8 viewport[0x10];          /* 0x3C0 */
@@ -61,7 +44,7 @@ typedef struct AnimaScene {
 
 #if defined(__R5900__)
 typedef char AnimaSummonLayout[
-    offsetof(EgoCamMat, eyeFrame) == 0x160 && offsetof(AnimaCamera, viewport) == 0x3C0 &&
+    offsetof(AnimaCamera, viewport) == 0x3C0 &&
     offsetof(AnimaScene, state) == 0x29E8 ? 1 : -1];
 #endif
 

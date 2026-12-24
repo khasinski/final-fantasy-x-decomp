@@ -26,31 +26,14 @@ extern ModelLight g_bg_light;
 extern BlurNode g_screen_blur;
 
 extern void anima_summon_viewport_start(void *, EgoStdMat *);
-extern void EgdBlur_init_zero_flag(void *);
-extern void EgdBlur_detach(void *);
 extern void EgdBlur2_free(void *);
 extern void EgdBlur2_detach(void *);
 extern void EgoChr_set_hide_thunk(void *);
-extern void dark_anima_summon_battle_effect_init(void *);
 
 extern void MsEffectSetSpeed(s32, s32);
 extern int MsSetChrVisibleAppear(s32, s32);
 extern int MsSetChrShadow(s32, s32);
 extern void MsScreenOffset(float, float);
-
-static __inline__ void simple_blur_init(EgdBlur *blur, EgoNode *parent)
-{
-    struct { EgdBlur *blur; EgoNode *parent; } m;
-    m.blur = blur;
-    m.parent = parent;
-    EgdBlur_init_zero_flag(&m);
-}
-
-static __inline__ void simple_blur_free(EgdBlur *blur)
-{
-    EgdBlur *m = blur;
-    EgdBlur_detach(&m);
-}
 
 static __inline__ void blur_detach(BlurNode *blur)
 {
@@ -70,35 +53,6 @@ static __inline__ void chr_set_hide(EgoChr *chr, int hide)
     m.chr = chr;
     m.hide = hide;
     EgoChr_set_hide_thunk(&m);
-}
-
-static __inline__ void cam_mat_init(EgoCamMat *cam, EgoNode *parent, EgoStdMat *parentMat, EgoVec *position,
-                                    EgoIVec *rotation, EgoVec *scale, EgoVec *eye, EgoStdMat *eyeFrame,
-                                    EgoVec *target, EgoStdMat *targetFrame)
-{
-    struct {
-        EgoCamMat *cam;
-        EgoNode *parent;
-        EgoStdMat *parentMat;
-        EgoVec *position;
-        EgoIVec *rotation;
-        EgoVec *scale;
-        EgoVec *eye;
-        EgoStdMat *eyeFrame;
-        EgoVec *target;
-        EgoStdMat *targetFrame;
-    } m;
-    m.cam = cam;
-    m.parent = parent;
-    m.parentMat = parentMat;
-    m.position = position;
-    m.rotation = rotation;
-    m.scale = scale;
-    m.eye = eye;
-    m.eyeFrame = eyeFrame;
-    m.target = target;
-    m.targetFrame = targetFrame;
-    dark_anima_summon_battle_effect_init(&m);
 }
 
 void unused_anima_summon_camera_task(EgoTaskCall *call)
@@ -126,13 +80,13 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         camera->rotation.v.z = 0;
         ego_std_mat_init(&camera->frame, &g_precam_scene_root, &g_scene_origin_mat, &g_root_pos, &camera->rotation, &g_ego_unit_scale);
         camera->frame.order = 1;
-        ego_vec_init(&camera->target, &g_precam_scene_root);
-        camera->target.v.w = 1.0f;
-        ego_vec_init(&camera->eye, &g_precam_scene_root);
-        camera->eye.v.w = 1.0f;
+        ego_vec_init(&camera->eyeOffset, &g_precam_scene_root);
+        camera->eyeOffset.v.w = 1.0f;
+        ego_vec_init(&camera->targetOffset, &g_precam_scene_root);
+        camera->targetOffset.v.w = 1.0f;
 
-        cam_mat_init(&g_camera_mat, &g_precam_scene_root, &g_root_mat, 0, 0, 0, &camera->eye, &g_anima_mat, &camera->target,
-                     &g_root_mat);
+        ego_cam_mat_init(&g_camera_mat, &g_precam_scene_root, &g_root_mat, 0, 0, 0, &camera->targetOffset,
+                         &g_anima_mat, &camera->eyeOffset, &g_root_mat);
         g_camera_mat.damp = 1.0f;
         MsCameraSetScrDpt(g_camera_mat.id, 900.0f);
 
@@ -143,11 +97,11 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
 
         ego_std_mat_init(&camera->casterFrame, &g_precam_scene_root, &g_scene_origin_pos_mat, &g_root_pos, &g_caster_rot, &g_ego_unit_scale);
         camera->frame.n1 = &g_caster_rot;
-        camera->eye.v.x = 0.0f;
-        camera->eye.v.y = 30.0f;
-        camera->eye.v.z = 0.0f;
-        g_camera_mat.eyeFrame = &camera->casterFrame;
-        g_camera_mat.targetFrame = &g_scene_origin_mat;
+        camera->targetOffset.v.x = 0.0f;
+        camera->targetOffset.v.y = 30.0f;
+        camera->targetOffset.v.z = 0.0f;
+        g_camera_mat.target = &camera->casterFrame;
+        g_camera_mat.eye = &g_scene_origin_mat;
         switch (MsGetBattleScene()) {
             case 0x01BE0000:
             case 0x01BE0001:
@@ -158,14 +112,14 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
             case 0x01BE0006:
             case 0x01BE0007:
             case 0x02050000:
-                camera->target.v.x = 30.0f;
-                camera->target.v.y = -90.0f;
-                camera->target.v.z = -70.0f;
+                camera->eyeOffset.v.x = 30.0f;
+                camera->eyeOffset.v.y = -90.0f;
+                camera->eyeOffset.v.z = -70.0f;
                 break;
             default:
-                camera->target.v.x = 30.0f;
-                camera->target.v.y = -70.0f;
-                camera->target.v.z = -200.0f;
+                camera->eyeOffset.v.x = 30.0f;
+                camera->eyeOffset.v.y = -70.0f;
+                camera->eyeOffset.v.z = -200.0f;
                 break;
         }
         {
@@ -180,15 +134,15 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         break;
 
     case 61:
-        simple_blur_init(&camera->blur, &g_effect_root);
+        ego_screen_blur_init(&camera->blur, &g_effect_root);
         camera->blur.alpha = 0x30;
-        camera->blur.scale = 1.0f;
+        camera->blur.zoom = 1.0f;
         ego_blur_init(&g_screen_blur, &g_effect_root, &g_caster_bone_pos, &g_root_mat);
         g_camera_state++;
         break;
 
     case 62:
-        camera->eye.v.y -= 0.5f;
+        camera->targetOffset.v.y -= 0.5f;
         g_camera_state++;
         break;
 
@@ -201,11 +155,11 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         g_screen_blur.fade.currentScalar = 1.0f;
         g_screen_blur.fade.targetScalar = 0.975f;
         ego_blur_start_fade(&g_screen_blur, 1, 0.05f, 0.05f);
-        camera->eye.v.y -= 0.5f;
+        camera->targetOffset.v.y -= 0.5f;
         g_camera_state++;
 
     case 64:
-        camera->eye.v.y -= 0.5f;
+        camera->targetOffset.v.y -= 0.5f;
         break;
 
     case 70:
@@ -213,10 +167,10 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
          * whole function; the declared type of `parent` is not known. */
         *(EgoStdMat **)&camera->casterFrame.u120.p.parent = &g_root_mat;
         camera->casterFrame.n0 = &g_caster_bone_pos;
-        camera->target.v.x = 30.0f;
-        camera->target.v.y = -20.0f;
-        camera->target.v.z = -80.0f;
-        camera->eye.v.y = 0.0f;
+        camera->eyeOffset.v.x = 30.0f;
+        camera->eyeOffset.v.y = -20.0f;
+        camera->eyeOffset.v.z = -80.0f;
+        camera->targetOffset.v.y = 0.0f;
         camera->phaseTime = 0.0f;
         g_camera_state = 71;
         break;
@@ -250,14 +204,14 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
     case 110:
         MsCameraSetScrDpt(g_camera_mat.id, 1024.0f);
         MsScreenOffset(0.0f, 0.0f);
-        camera->eye.v.x = 0.0f;
-        camera->eye.v.y = -70.0f;
-        camera->eye.v.z = 0.0f;
-        camera->target.v.x = 50.0f;
-        camera->target.v.y = -150.0f;
-        camera->target.v.z = -100.0f;
-        g_camera_mat.eyeFrame = &g_scene_origin_pos_mat;
-        g_camera_mat.targetFrame = &g_scene_origin_mat;
+        camera->targetOffset.v.x = 0.0f;
+        camera->targetOffset.v.y = -70.0f;
+        camera->targetOffset.v.z = 0.0f;
+        camera->eyeOffset.v.x = 50.0f;
+        camera->eyeOffset.v.y = -150.0f;
+        camera->eyeOffset.v.z = -100.0f;
+        g_camera_mat.target = &g_scene_origin_pos_mat;
+        g_camera_mat.eye = &g_scene_origin_mat;
         g_camera_mat.damp = 0.1f;
         g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
         g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1.0f;
@@ -291,7 +245,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
     case 10000:
         blur_detach(&g_screen_blur);
         blur_free(&g_screen_blur);
-        simple_blur_free(&camera->blur);
+        ego_screen_blur_detach(&camera->blur);
         ego_task_unlink(call->task);
         break;
     }

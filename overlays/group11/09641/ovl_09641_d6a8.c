@@ -1,5 +1,5 @@
 #include "camera_commands.h"
-#include "../09621/ego_cam_state.h"
+#include "ego_cam_type.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
