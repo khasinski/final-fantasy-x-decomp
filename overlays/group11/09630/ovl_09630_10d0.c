@@ -2,12 +2,6 @@
 
 extern void mesh_calc_bounds_center(void *, float *, float *, float *, float *);
 
-#include "../../types/ModelHdr.h"
-
-#include "../../types/SubHdr.h"
-
-#include "../../types/Vtx3.h"
-
 #include "../../types/UvOut.h"
 
 #define SHARED_FN mesh_build_planar_uvs
