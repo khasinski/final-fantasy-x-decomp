@@ -277,7 +277,7 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     }
     if (offset > 0x7FFFFFFF) {
         r = sceLseek64(fd, offset, 0) << 32;
-        __asm__("" :  : "r"(r));
+        __asm__("" :  : "r"(r)); /* DEBT(ORDER): keeps the shifts apart, the second fills the delay slot; a plain (int) conversion is 2 off */
         r >>= 32;
     } else {
         r = sceLseek(fd, offset, 0);
@@ -367,7 +367,7 @@ void hd_file_read_th_main(void)
     }
     if (offset > 0x7FFFFFFF) {
         r = sceLseek64(fd, offset, 0) << 32;
-        __asm__("" :  : "r"(r));
+        __asm__("" :  : "r"(r)); /* DEBT(ORDER): keeps the shifts apart, the second fills the delay slot; a plain (int) conversion is 2 off */
         r >>= 32;
     } else {
         r = sceLseek(fd, offset, 0);
