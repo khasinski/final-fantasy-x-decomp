@@ -404,8 +404,6 @@ CASES.update({
     "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),
     "VU0_ABM_FTOI4_XY_SRC_FIRST": call("VU0_ABM_FTOI4_XY_SRC_FIRST", "pp"),
     "VU0_ABM_SCALE_ST": call("VU0_ABM_SCALE_ST", "ppf"),
-    "VU0_ABM_SCALE_ST_DST_LAST": call("VU0_ABM_SCALE_ST_DST_LAST", "ppf"),
-    "VU0_ABM_SCALE_ST_SPLIT": call("VU0_ABM_SCALE_ST_SPLIT", "ppf"),
     "VU0_ABM_LENGTH_XYZ": call("VU0_ABM_LENGTH_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ": call("VU0_ABM_NORMALIZE_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ_SPLIT": call("VU0_ABM_NORMALIZE_XYZ_SPLIT", "Fp"),
@@ -415,7 +413,8 @@ CASES.update({
     "VU0_ABM_RANGE_XY4": ("Xpppp", "VU0_ABM_SET_LOW(0xC2200000C2300000ULL); "
                           "VU0_ABM_RANGE_XY4(a0, a1, a2, a3, a4, 0x4238000042300000ULL); a0 &= 0xC0;"),
     "VU0_ABM_ON_SCREEN": ("Xpu", "VU0_ABM_ON_SCREEN(a0, a1, T_SEL(a2, *(u64 *)(a1 + 0x40))); a0 &= 0xC0;"),
-    "MMI_ABM_SPLAT": ("pun", "T_SEL(, AbmWeight4 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_SPLAT": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_SPLAT_V": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT_V(T_SEL(a2, q), a1); T_STOREQ(T_SEL(a2, q), a0);"),
     "MMI_ABM_COLOR_SCALE_BY": ("Xu", "a0 = 0x5A; MMI_ABM_COLOR_SCALE_BY(a0, a1);"),
     # op/opu
     "OPU_POS_DELTA": ("ppp", "T_SEL(OPU_POS_DELTA(a0, a1, a2), vu0m_sub(a0, a2 + 0x90, a1 + 0x90, 4));"),
