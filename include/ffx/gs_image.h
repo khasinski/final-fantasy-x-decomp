@@ -42,6 +42,10 @@ typedef struct GsStoreImage {
     GsReadbackGif gif;
 } GsStoreImage;
 
+/* Value of the GS register BITBLTBUF (same shape as SCE_GS_SET_BITBLTBUF) */
+#define GS_SET_BITBLTBUF(sbp, sbw, spsm, dbp, dbw, dpsm) \
+    ((u64)(sbp) | ((u64)(sbw) << 16) | ((u64)(spsm) << 24) | ((u64)(dbp) << 32) | ((u64)(dbw) << 48) | ((u64)(dpsm) << 56))
+
 int sceGsSetDefStoreImage(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h);
 int sceGsExecStoreImage(GsStoreImage *sp, void *destination);
 

@@ -623,18 +623,18 @@ void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *para
             mng = ppvMng;
             c = ((colSrc->channel[0] * (s32)baseLevel) >> 7) + (s32)col.f[0] * (s32)lightLevel;
             if (c > 0x7FFF) c = 0x7FFF;
-            shapeWork.draw.color.channel[0] = (c * mng->scale[0]) >> 19;
+            SHAPE_RGBA(shapeWork.draw)[0] = (c * mng->scale[0]) >> 19;
             c = ((colSrc->channel[1] * (s32)baseLevel) >> 7) + (s32)col.f[1] * (s32)lightLevel;
             if (c > 0x7FFF) c = 0x7FFF;
-            shapeWork.draw.color.channel[1] = (c * mng->scale[1]) >> 19;
+            SHAPE_RGBA(shapeWork.draw)[1] = (c * mng->scale[1]) >> 19;
             c = ((colSrc->channel[2] * (s32)baseLevel) >> 7) + (s32)col.f[2] * (s32)lightLevel;
             if (c > 0x7FFF) c = 0x7FFF;
-            shapeWork.draw.color.channel[2] = (c * mng->scale[2]) >> 19;
+            SHAPE_RGBA(shapeWork.draw)[2] = (c * mng->scale[2]) >> 19;
             c = ((colSrc->channel[3] * (s32)baseLevel) >> 7) + (s32)col.f[3] * (s32)lightLevel;
             if (c > 0x7FFF) c = 0x7FFF;
-            shapeWork.draw.color.channel[3] = (c * mng->scale[3]) >> 19;
+            SHAPE_RGBA(shapeWork.draw)[3] = (c * mng->scale[3]) >> 19;
         } else {
-            MMI_MUL_COLOR(shapeWork.draw.color.channel, colSrc, ppvMng->scale);
+            MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), colSrc, ppvMng->scale);
         }
     }
 

@@ -1974,8 +1974,8 @@ int MsScreenProcess(int idx)
                 ms_screen_now->fD0 = ms_camera_now->wCB4;
                 ms_screen_now->fD4 = ms_camera_now->wCB8[0];
                 ms_screen_now->fD8 = ms_camera_now->wCB8[1];
-                EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(0, ms_screen_now->fD4);
-                EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(1, ms_screen_now->fD8);
+                Sg_SetFocus(0, ms_screen_now->fD4);
+                Sg_SetFocus(1, ms_screen_now->fD8);
                 Sg_EnFocus(ms_screen_now->fD0);
             }
         }

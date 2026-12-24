@@ -18,91 +18,89 @@ extern float g_SplineNearT;
 extern float g_SplineNearLength;
 float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *ox, float *oy, float *oz, int flag)
 {
-    float p0[4];
-    float p1[4];
-    float p2[4];
-    float *pp1 = p1;
-    float *pp2 = p2;
+    float p[4];
+    float a[4];
+    float b[4];
+    float dx;
+    float dy;
+    float dz;
+    float d0;
+    float d1;
+    float d2;
+    float d;
     int i;
-    /* DEBT(REG): keep the point table in s5 across all three samples. */
-    register Vec4 *pts __asm__("$21") = sp->points;
     int count = sp->count;
+    Vec4 *pts = sp->points;
     float step = 10.0f / g_SplineNearLength;
 
     for (i = 0; i < 40; i++) {
-        float dt = step / (float)(i * i + 1);
-        float d0, d1, d2;
-        float dx, dy, dz;
-
+        d = step / (float)(i * i + 1);
         if (flag == 0) {
-            TkMtCalcSpline(pp1, pts, count, g_SplineNearT - dt);
+            TkMtCalcSpline(a, pts, count, g_SplineNearT - d);
         } else {
-            TkMtCalcSpline3(pp1, pts, count, g_SplineNearT - dt);
+            TkMtCalcSpline3(a, pts, count, g_SplineNearT - d);
         }
-        dx = p1[0] - x;
-        dy = p1[1] - y;
-        dz = p1[2] - z;
-        d1 = dx * dx + dy * dy + dz * dz;
-
-        if (flag == 0) {
-            TkMtCalcSpline(pp2, pts, count, g_SplineNearT + dt);
-        } else {
-            TkMtCalcSpline3(pp2, pts, count, g_SplineNearT + dt);
-        }
-        dx = p2[0] - x;
-        dy = p2[1] - y;
-        dz = p2[2] - z;
-        d2 = dx * dx + dy * dy + dz * dz;
-
-        if (flag == 0) {
-            TkMtCalcSpline(p0, pts, count, g_SplineNearT);
-        } else {
-            TkMtCalcSpline3(p0, pts, count, g_SplineNearT);
-        }
-        dx = p0[0] - x;
-        dy = p0[1] - y;
-        dz = p0[2] - z;
+        dx = a[0] - x;
+        dy = a[1] - y;
+        dz = a[2] - z;
         d0 = dx * dx + dy * dy + dz * dz;
-
-        if (d1 == d2) {
-            *ox = p0[0];
-            *oy = p0[1];
-            *oz = p0[2];
-            break;
+        if (flag == 0) {
+            TkMtCalcSpline(b, pts, count, g_SplineNearT + d);
+        } else {
+            TkMtCalcSpline3(b, pts, count, g_SplineNearT + d);
         }
-        if (d1 < d2) {
-            if (d1 < d0) {
-                g_SplineNearT -= dt;
+        dx = b[0] - x;
+        dy = b[1] - y;
+        dz = b[2] - z;
+        d1 = dx * dx + dy * dy + dz * dz;
+        if (flag == 0) {
+            TkMtCalcSpline(p, pts, count, g_SplineNearT);
+        } else {
+            TkMtCalcSpline3(p, pts, count, g_SplineNearT);
+        }
+        dx = p[0] - x;
+        dy = p[1] - y;
+        dz = p[2] - z;
+        d2 = dx * dx + dy * dy + dz * dz;
+        if (d0 == d1) {
+            *ox = p[0];
+            *oy = p[1];
+            *oz = p[2];
+            return g_SplineNearT;
+        }
+        if (d0 < d1) {
+            if (d0 < d2) {
+                g_SplineNearT -= d;
                 if (g_SplineNearT < 0.0f) {
-                    *ox = p0[0];
-                    *oy = p0[1];
-                    *oz = p0[2];
-                    return g_SplineNearT + dt;
+                    *ox = p[0];
+                    *oy = p[1];
+                    *oz = p[2];
+                    return g_SplineNearT + d;
                 }
-                *ox = p1[0];
-                *oy = p1[1];
-                *oz = p1[2];
+                *ox = a[0];
+                *oy = a[1];
+                *oz = a[2];
             } else {
-                *ox = p0[0];
-                *oy = p0[1];
-                *oz = p0[2];
+                *ox = p[0];
+                *oy = p[1];
+                *oz = p[2];
             }
         } else {
-            if (d2 < d0) {
-                g_SplineNearT += dt;
+            if (d1 < d2) {
+                g_SplineNearT += d;
                 if (g_SplineNearT > 1.0f) {
-                    *ox = p0[0];
-                    *oy = p0[1];
-                    *oz = p0[2];
-                    return g_SplineNearT - dt;
+                    *ox = p[0];
+                    *oy = p[1];
+                    *oz = p[2];
+                    return g_SplineNearT - d;
                 }
-                *ox = p2[0];
-                *oy = p2[1];
-                *oz = p2[2];
+                *ox = b[0];
+                *oy = b[1];
+                *oz = b[2];
             } else {
-                *ox = p0[0];
-                *oy = p0[1];
-                *oz = p0[2];
+                *ox = p[0];
+                *oy = p[1];
+                *oz = p[2];
             }
         }
     }

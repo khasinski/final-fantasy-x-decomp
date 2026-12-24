@@ -286,6 +286,7 @@ void Sg_CaptureToFileZ(char *name)
     u8 *dst;
     u8 *src;
     int y;
+    int z;
     int x;
 
     sprintf(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
@@ -307,9 +308,8 @@ void Sg_CaptureToFileZ(char *name)
         {
             u8 *s1 = buf1 + (y << 11) + 1;
             for (x = 0; x < 0x200; x++) {
-                /* DEBT(FAKE): register pin aligns z temporary to $a0. */
-                register int t __asm__("$4") = s1[-1];
-                int z = (t | (s1[0] << 8) | (s1[1] << 16)) >> 10;
+                z = s1[-1] | (s1[0] << 8) | (s1[1] << 16);
+                z >>= 10;
                 s1 += 4;
                 dst[0] = z;
                 dst[1] = z;
@@ -320,9 +320,8 @@ void Sg_CaptureToFileZ(char *name)
         {
             u8 *s2 = buf2 + (y << 11) + 1;
             for (x = 0; x < 0x200; x++) {
-                /* DEBT(FAKE): register pin aligns z temporary to $a0. */
-                register int t __asm__("$4") = s2[-1];
-                int z = (t | (s2[0] << 8) | (s2[1] << 16)) >> 10;
+                z = s2[-1] | (s2[0] << 8) | (s2[1] << 16);
+                z >>= 10;
                 s2 += 4;
                 dst[0] = z;
                 dst[1] = z;
