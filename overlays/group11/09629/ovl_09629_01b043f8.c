@@ -18,8 +18,8 @@ extern void EgoCtrl_init(void *);
 extern void pppFpIDoff(int);
 extern void ego_effect_start_task_clear_frame(void *);
 
-static __inline__ void call_d3a0(void *a) { void *m[1]; m[0] = a; EgoTaskTag_init(m); }
-static __inline__ void call_51e8(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; EgoCtrl_init(m); }
+static __inline__ void task_tag_init(void *tag) { void *args[1]; args[0] = tag; EgoTaskTag_init(args); }
+static __inline__ void ctrl_init(void *node, void *parent) { void *args[2]; args[0] = node; args[1] = parent; EgoCtrl_init(args); }
 
 int draws_sword_init(void)
 {
@@ -27,10 +27,10 @@ int draws_sword_init(void)
 
     ego_targets_init_battle();
     g_packet_buf_start = g_packet_buf;
-    call_d3a0(D_01B00A20);
-    call_51e8(D_01B00A38, 0);
+    task_tag_init(D_01B00A20);
+    ctrl_init(D_01B00A38, 0);
     D_01B00A38[0x1B] = 1;
-    call_51e8(D_01B00A58, 0);
+    ctrl_init(D_01B00A58, 0);
     op_oef2_set2(D_01B00618);
     cfg = P8ParticleConfig(D_01B00618, 0);
     g_particle_cfg = cfg;

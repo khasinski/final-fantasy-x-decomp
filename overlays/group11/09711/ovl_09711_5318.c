@@ -20,34 +20,34 @@ typedef struct {
     float spacing;
 } Obj5318;
 
-void scene_curve_init(Obj5318 *o, u_long128 *pts, int count, int duration, int mode, int rev,
+void scene_curve_init(Obj5318 *curve, u_long128 *pts, int count, int duration, int mode, int rev,
                    u8 *tex, int color, float scale, float scale_step, float scale_accel, int color_step, int samples)
 {
     int i;
 
-    o->tex = tex + *(s16 *)(tex + 0x10);
-    o->mode = mode;
-    o->duration = duration;
-    o->samples = samples;
-    o->scale = scale;
-    o->scale_step = scale_step;
-    o->scale_accel = scale_accel;
-    o->spacing = 0.005f;
-    o->color = color;
-    o->color_step = color_step;
-    o->count = count;
-    o->frame = 0;
+    curve->tex = tex + *(s16 *)(tex + 0x10);
+    curve->mode = mode;
+    curve->duration = duration;
+    curve->samples = samples;
+    curve->scale = scale;
+    curve->scale_step = scale_step;
+    curve->scale_accel = scale_accel;
+    curve->spacing = 0.005f;
+    curve->color = color;
+    curve->color_step = color_step;
+    curve->count = count;
+    curve->frame = 0;
 
     count--;
     i = count;
     do {
         if (rev == 0) {
-            o->pts[i] = pts[i];
+            curve->pts[i] = pts[i];
         } else {
-            o->pts[i] = pts[count - i];
+            curve->pts[i] = pts[count - i];
         }
         i--;
     } while (i != -1);
 
-    op_spline_xyz_table(o->spline_table, (float *)o->pts, count + 1);
+    op_spline_xyz_table(curve->spline_table, (float *)curve->pts, count + 1);
 }

@@ -12,33 +12,33 @@ extern FadeScene *g_scene_work;
 extern u8 g_particle_mgr[];
 extern int g_wing_trail_bone_ids[];
 
-void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
-void model_trail_draw(void *a0, void *a1, void *a2);
-void op_et_tex_load_triger(int a0);
-int MsPauseChrEffectAll(int a0);
+void effect_target_get_bone_pos(int idx, int bone, int offset, void *out);
+void model_trail_draw(void *trail, void *basis, void *curPos);
+void op_et_tex_load_triger(int on);
+int MsPauseChrEffectAll(int on);
 void op_et_notice3_origin_off(void);
-void effect_color_flash_start(void *a0, int a1);
-void **particle_mgr_get_shape_anim(void *a0, int a1);
+void effect_color_flash_start(void *flash, int duration);
+void **particle_mgr_get_shape_anim(void *mgr, int index);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
-void bahamut_summon_back_color_lerp_start(void *a0, int a1);
+void bahamut_summon_back_color_lerp_start(void *color, int frames);
 void bahamut_summon_draw_fading_model(void);
-void particle_mgr_free(void *a0, void *a1);
-void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
+void particle_mgr_free(void *mgr, void *particle);
+void particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 
 void bahamut_summon_wing_trails_task(P8Task *task)
 {
-    float m[4][4];
+    float basis[4][4];
     float pos[4];
     FadeScene *scene = g_scene_work;
     ModelTrail *trail;
     int i;
 
-    sceVu0UnitMatrix(m);
+    sceVu0UnitMatrix(basis);
     trail = scene->set.trails;
-    m[0][0] = m[1][1] = m[2][2] = 0.3f;
+    basis[0][0] = basis[1][1] = basis[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {
         effect_target_get_bone_pos(-1, g_wing_trail_bone_ids[i], 0, pos);
         if (scene->set.enabled == 0) {
@@ -48,7 +48,7 @@ void bahamut_summon_wing_trails_task(P8Task *task)
                 trail->startColor.rgba[3] = 0;
             }
         }
-        model_trail_draw(trail, m, pos);
+        model_trail_draw(trail, basis, pos);
         trail++;
     }
 }
@@ -95,21 +95,21 @@ void bahamut_summon_short_intro_trails_start(void)
     }
     scene->set.enabled = 1;
     if (scene->set.updateTask == 0) {
-        P8Task *t = effect_task_alloc(bahamut_summon_wing_trails_task);
-        effect_task_enqueue(t);
-        scene->set.updateTask = t;
+        P8Task *task = effect_task_alloc(bahamut_summon_wing_trails_task);
+        effect_task_enqueue(task);
+        scene->set.updateTask = task;
     }
 }
 
 void bahamut_summon_set_back_color_from_script(EffectScript *script)
 {
-    int c[4];
+    int color[4];
 
-    c[0] = script->reg[0].number;
-    c[1] = script->reg[1].number;
-    c[2] = script->reg[2].number;
-    c[3] = 0x80;
-    bahamut_summon_back_color_lerp_start(c, script->reg[3].number);
+    color[0] = script->reg[0].number;
+    color[1] = script->reg[1].number;
+    color[2] = script->reg[2].number;
+    color[3] = 0x80;
+    bahamut_summon_back_color_lerp_start(color, script->reg[3].number);
 }
 
 void bahamut_summon_fade_wing_trails(void)

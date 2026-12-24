@@ -21,15 +21,15 @@ extern EffectScriptWord g_camera_script_code[];
 extern void zanmato_script_task(P8Task *);
 extern void zanmato_particle_task(P8Task *);
 
-extern void particle_mgr_init(void *a0, void *a1, void *a2, s32 a3);
+extern void particle_mgr_init(void *mgr, void *data, void *buf, s32 size);
 extern void zanmato_init_state(void);
-extern void particle_obj_pool_init(void *a0, s32 a1);
+extern void particle_obj_pool_init(void *pool, s32 count);
 extern void zanmato_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_set_map_color_mod(s32 a0);
+extern void effect_set_map_color_mod(s32 on);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *a0, s32 a1);
+extern void animated_particle_pool_init(void *buf, s32 count);
 
 s32 zanmato_short_scene_start(void)
 {
@@ -51,9 +51,9 @@ s32 zanmato_short_scene_start(void)
     targets->count++;
 
     {
-        P8PppMgr *d9d8 = &g_particle_mgr;
-        d9d8->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-        particle_mgr_init(d9d8, g_particle_prop_ops, base, 0x40000);
+        P8PppMgr *mgr = &g_particle_mgr;
+        mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+        particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
     }
     zanmato_init_state();
     particle_obj_pool_init(base + 0x228000, 100);

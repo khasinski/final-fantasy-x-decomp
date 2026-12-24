@@ -23,7 +23,7 @@ void zanmato_init_state(void)
     Scene9654 *base = g_state_ptr;
     P8Vec *matrix;
     float *position;
-    float *p_v1;
+    float *angles;
 
     effect_target_get_pos(-1, caster_pos, 0);
     copy_vec(base->scene.origin.f, caster_pos);
@@ -34,15 +34,15 @@ void zanmato_init_state(void)
         float *rotation = base->scene.poses[0].rotation.f;
         rot[2] = 0.0f;
         rot[3] = 0.0f;
-        p_v1 = rot;
-        copy_vec(rotation, p_v1);
+        angles = rot;
+        copy_vec(rotation, angles);
     }
     position = base->scene.poses[0].position.f;
     copy_vec(position, caster_pos);
 
     matrix = base->scene.transforms[0].r;
     effect_target_set_org_mtx(-1, matrix);
-    effect_target_make_scale_rot_mtx(-1, matrix, p_v1);
+    effect_target_make_scale_rot_mtx(-1, matrix, angles);
 
     copy_vec(base->scene.transforms[0].r[3].f, position);
     base->scene.heading = rot[1];

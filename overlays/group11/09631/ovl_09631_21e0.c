@@ -3,33 +3,33 @@
 
 extern int g_wing_trail_bone_ids[];
 
-void bahamut_summon_back_color_lerp_start(void *a0, int a1);
-void sceVu0UnitMatrix(void *a0);
-void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
-void model_trail_draw(void *a0, void *a1, void *a2);
+void bahamut_summon_back_color_lerp_start(void *color, int frames);
+void sceVu0UnitMatrix(void *dst);
+void effect_target_get_bone_pos(int idx, int bone, int offset, void *out);
+void model_trail_draw(void *trail, void *basis, void *curPos);
 
 void bahamut_summon_set_back_color_from_script(EffectScript *script)
 {
-    int c[4];
+    int color[4];
 
-    c[0] = script->reg[0].number;
-    c[1] = script->reg[1].number;
-    c[2] = script->reg[2].number;
-    c[3] = 0x80;
-    bahamut_summon_back_color_lerp_start(c, script->reg[3].number);
+    color[0] = script->reg[0].number;
+    color[1] = script->reg[1].number;
+    color[2] = script->reg[2].number;
+    color[3] = 0x80;
+    bahamut_summon_back_color_lerp_start(color, script->reg[3].number);
 }
 
 void bahamut_summon_wing_trails_task(void)
 {
-    float m[4][4];
+    float basis[4][4];
     float pos[4];
     DarkBahamutWork *scene = g_scene_work;
     ModelTrail *trail;
     int i;
 
-    sceVu0UnitMatrix(m);
+    sceVu0UnitMatrix(basis);
     trail = scene->set.trails;
-    m[0][0] = m[1][1] = m[2][2] = 0.3f;
+    basis[0][0] = basis[1][1] = basis[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {
         effect_target_get_bone_pos(-1, g_wing_trail_bone_ids[i], 0, pos);
         if (scene->set.enabled == 0) {
@@ -39,7 +39,7 @@ void bahamut_summon_wing_trails_task(void)
                 trail->startColor.rgba[3] = 0;
             }
         }
-        model_trail_draw(trail, m, pos);
+        model_trail_draw(trail, basis, pos);
         trail++;
     }
 }
