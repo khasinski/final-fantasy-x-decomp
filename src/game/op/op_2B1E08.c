@@ -278,6 +278,7 @@ void op_vram_clear(s32 x0, s32 n)
     } while (0)
 
 /* Head of an image upload: CNT tag, the GIF tag of the setup packet and the A+D address of BITBLTBUF. */
+/* DEBT(ORDER): a macro with one use; the notes of do { } while (0) keep the order of the stores */
 #define OP_IMAGE_HEAD(packet, setup, tag) \
     do { \
         MMI_SQ_ZERO(0, packet); \

@@ -66,11 +66,11 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             tt = dptofp(dpadd(e, fptodp(ph)));
             {
                 /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
-                float *r6 = table;
-                register float *r4 __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
-                float *r5 = spl;
-                int r7 = n;
-                op_spline_xyz(r4, tt, r5, r6, r7);
+                float *tbl = table;
+                register float *dst __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
+                float *pts = spl;
+                int count = n;
+                op_spline_xyz(dst, tt, pts, tbl, count);
             }
         }
         pv[3] = 1.0f;
@@ -248,38 +248,38 @@ void op_pad_set(int pad, int unused_arg, u16 in)
 
 void func_002EA328(int) __attribute__((noreturn));
 
-void *op_spr_alloc(s32 a) {
+void *op_spr_alloc(s32 size) {
     s32 idx = g_OpScratchStackIdx;
-    sptr v6;
-    sptr v7;
+    sptr address;
+    sptr end;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = g_OpScratchStack.address[idx];
-        v7 = v6 + a;
-        if (v7 <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
+        address = g_OpScratchStack.address[idx];
+        end = address + size;
+        if (end <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
             idx++;
             g_OpScratchStackIdx = idx;
-            g_OpScratchStack.address[idx] = v7;
-            return (void *)v6;
+            g_OpScratchStack.address[idx] = end;
+            return (void *)address;
         }
     }
-    *(s32 *)0x70003FE0 = a;
+    *(s32 *)0x70003FE0 = size;
     MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
 
-sptr op_spr_rev_alloc(s32 arg0) {
+sptr op_spr_rev_alloc(s32 size) {
     s32 idx = g_OpSprTailTop;
-    sptr v6;
-    sptr v4;
+    sptr top;
+    sptr address;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = g_OpSprTailStack.address[idx];
-        v4 = v6 - arg0;
-        if (v4 >= (sptr)g_OpScratchStack.address[idx]) {
+        top = g_OpSprTailStack.address[idx];
+        address = top - size;
+        if (address >= (sptr)g_OpScratchStack.address[idx]) {
             idx++;
             g_OpSprTailTop = idx;
-            g_OpSprTailStack.address[idx] = v6;
-            return v4;
+            g_OpSprTailStack.address[idx] = top;
+            return address;
         }
     }
     DebugPrintf(g_OpSprRevAllocErrMsg);
@@ -319,15 +319,15 @@ void op_spr_rev_free(s32 n) {
     *(s32 *)0 = 0;
 }
 
-s32 op_spr_rev_check(s32 arg0) {
-    if (arg0 + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
+s32 op_spr_rev_check(s32 size) {
+    if (size + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
         return -1;
     }
     return 0;
 }
 
-s32 op_spr_check(s32 arg0) {
-    if ((sptr)&g_OpSprTailStack - arg0 < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
+s32 op_spr_check(s32 size) {
+    if ((sptr)&g_OpSprTailStack - size < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
         return -1;
     }
     return 0;
@@ -475,9 +475,11 @@ void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter)
 {
-    register uptr r2_2_1 __asm__("$2");
-    register u32 r2_3_1 __asm__("$3");
-    register u32 r2_4_1 __asm__("$4");
+    /* Two variables with more than one use: slotOrPoint is the head, then its slot and offset, at the end the address of the point;
+     * slotOrCount is the slot, then its offset, then the new count. */
+    register uptr slotOrPoint __asm__("$2");
+    register u32 ringCapacity __asm__("$3");
+    register u32 slotOrCount __asm__("$4");
     const u_long128 *point = (const u_long128 *)position;
 
     u16 offset;
@@ -486,17 +488,17 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
     if (!prepend) {
         u_long128 data;
         u_long128 *output;
-        r2_3_1 = ((volatile OpPointFifo *)fifo)->capacity; /* DEBT(FAKE): keeps the load in place */
-        r2_4_1 = ++fifo->head;
-        r2_4_1 = r2_4_1 % r2_3_1;
+        ringCapacity = ((volatile OpPointFifo *)fifo)->capacity; /* DEBT(FAKE): keeps the load in place */
+        slotOrCount = ++fifo->head;
+        slotOrCount = slotOrCount % ringCapacity;
         data = *point;
-        r2_4_1 *= sizeof(OpFifoPoint);
-        offset = r2_4_1;
+        slotOrCount *= sizeof(OpFifoPoint);
+        offset = slotOrCount;
         output = (u_long128 *)(points + offset);
-        r2_4_1 = (u16)(fifo->count + 1);
+        slotOrCount = (u16)(fifo->count + 1);
         *output = data;
-        if (r2_4_1 <= r2_3_1)
-            fifo->count = r2_4_1;
+        if (slotOrCount <= ringCapacity)
+            fifo->count = slotOrCount;
         if (parameter)
             fifo->parameter = parameter;
     } else {
@@ -506,25 +508,25 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
         u_long128 *output;
         shortUsed = (u16)used;
         if (shortUsed < capLimit) {
-            r2_2_1 = fifo->head;
+            slotOrPoint = fifo->head;
             if (!shortUsed) {
-                r2_4_1 = 0;
-                __asm__(""); /* DEBT(ORDER): Keep head, off live here before the store to fifo->head. */
-                fifo->head = r2_2_1 + 1;
+                slotOrCount = 0;
+                __asm__(""); /* DEBT(ORDER): Keep the head and the offset live here before the store to fifo->head. */
+                fifo->head = slotOrPoint + 1;
             } else {
                 unsigned cap = ((volatile OpPointFifo *)fifo)->capacity;
-                __asm__("" : "+r"(cap) : "r"(r2_4_1)); /* DEBT(ORDER): Keep cap, off live here before the update of slot. */
-                r2_4_1 = (u16)(r2_2_1 - used);
-                r2_2_1 = r2_4_1 % cap;
-                r2_2_1 *= sizeof(OpFifoPoint);
-                __asm__("" : "+r"(r2_2_1)); /* DEBT(ORDER): Keep slot live here before the update of off. */
-                r2_4_1 = (u16)r2_2_1;
+                __asm__("" : "+r"(cap) : "r"(slotOrCount)); /* DEBT(ORDER): Keep cap and slotOrCount live here before the slot is computed. */
+                slotOrCount = (u16)(slotOrPoint - used);
+                slotOrPoint = slotOrCount % cap;
+                slotOrPoint *= sizeof(OpFifoPoint);
+                __asm__("" : "+r"(slotOrPoint)); /* DEBT(ORDER): Keep the offset live here before it is copied. */
+                slotOrCount = (u16)slotOrPoint;
             }
-            output = (u_long128 *)(points + r2_4_1);
+            output = (u_long128 *)(points + slotOrCount);
             *output = *point;
             {
-                r2_4_1 = used + 1;
-                fifo->count = r2_4_1;
+                slotOrCount = used + 1;
+                fifo->count = slotOrCount;
             }
         }
     }
@@ -543,9 +545,9 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
             remaining = 1;
             more = remaining < length;
             offset = slot * sizeof(OpFifoPoint);
-            r2_2_1 = (uptr)(points + offset);
-            __asm__("" :  : "r"(slot), "r"(r2_2_1)); /* DEBT(ORDER): Keep slot live here before the update of offset. */
-            ((OpFifoPoint *)r2_2_1)->point.distance.bits = 0;
+            slotOrPoint = (uptr)(points + offset);
+            __asm__("" :  : "r"(slot), "r"(slotOrPoint)); /* DEBT(ORDER): Keep slot live here before the update of offset. */
+            ((OpFifoPoint *)slotOrPoint)->point.distance.bits = 0;
             if (more) {
                 remaining = length - 1;
                 do {
