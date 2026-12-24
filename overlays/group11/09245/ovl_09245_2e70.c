@@ -63,22 +63,22 @@ typedef struct {
     int w18;
 } Cmd44D0;
 
-extern void *D_01B00668;
-extern Obj1000 D_01B01000;
-extern Obj1260 D_01B01260;
-extern u8 D_01B01470[];
-extern u8 D_01B01B00[];
-extern u8 D_01B01E50[];
-extern u8 D_01B01F50[];
-extern u8 D_01B020B0[];
+extern void *g_effect_oef2;
+extern Obj1000 g_launch_rots;
+extern Obj1260 g_launch_vecs;
+extern u8 g_fall_part_mat[];
+extern u8 g_landing_part_mat[];
+extern u8 g_landing_part[];
+extern u8 g_fall_part[];
+extern u8 g_landing_se[];
 
 extern void MsEffectSetSpeed(int, int);
 extern void EgoChrDraw_mark_done(void *);
 extern void EgoShake_start(void *);
-extern void func_01B091B8(void *);
-extern void func_01B0B728(void *);
-extern void func_01B0B760(void *);
-extern void func_01B0BFD0(void *);
+extern void EgoIVec_init(void *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoSe_init(void *);
+extern void EgoNdPart_init(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef union {
@@ -105,12 +105,12 @@ retry:
         {
             float t = ctx->f34 - ctx->f30;
             ctx->f34 = t;
-            D_01B01000.w84 += 0x2000;
-            D_01B01260.f54 -= ctx->f28 * t;
-            D_01B01000.w80 = -(int)((1.0f - t) * 32768.0f);
+            g_launch_rots.w84 += 0x2000;
+            g_launch_vecs.f54 -= ctx->f28 * t;
+            g_launch_rots.w80 = -(int)((1.0f - t) * 32768.0f);
             if (ctx->f34 < 0.0f) {
                 ctx->f28 = 0.0f;
-                D_01B01000.w80 = -0x8000;
+                g_launch_rots.w80 = -0x8000;
                 ctx->timer = 0;
                 {
                     u32 st0 = ctx->state;
@@ -123,64 +123,64 @@ retry:
     case 1:
         if (ctx->timer >= 10) {
             u8 *a48;
-            sc.c2.p00 = &D_01B01260;
-            a48 = D_01B00A48;
+            sc.c2.p00 = &g_launch_vecs;
+            a48 = g_scene_root;
             sc.c2.p04 = a48;
             func_01B08CE8(&sc.c2);
 
-            D_01B01260.v20[0] = 1.0f;
-            D_01B01260.v20[1] = 1.0f;
-            D_01B01260.v20[2] = 1.0f;
-            D_01B01260.v20[3] = 1.0f;
+            g_launch_vecs.v20[0] = 1.0f;
+            g_launch_vecs.v20[1] = 1.0f;
+            g_launch_vecs.v20[2] = 1.0f;
+            g_launch_vecs.v20[3] = 1.0f;
 
-            sc.c2.p00 = &D_01B01000;
+            sc.c2.p00 = &g_launch_rots;
             sc.c2.p04 = a48;
-            func_01B091B8(&sc.c2);
+            EgoIVec_init(&sc.c2);
 
             {
                 Cmd6_09245_2e70 *c = &sc.s.c6_10;
-                D_01B01000.v20[0] = 0;
-                D_01B01000.v20[1] = 0;
-                D_01B01000.v20[2] = 0;
-                c->p00 = D_01B01470;
+                g_launch_rots.v20[0] = 0;
+                g_launch_rots.v20[1] = 0;
+                g_launch_rots.v20[2] = 0;
+                c->p00 = g_fall_part_mat;
                 c->p04 = a48;
-                c->p08 = D_01B00820;
-                c->p0C = D_01B01260.sub30;
-                c->p10 = &D_01B01000;
-                c->p14 = &D_01B01260;
+                c->p08 = g_root_mat;
+                c->p0C = g_launch_vecs.sub30;
+                c->p10 = &g_launch_rots;
+                c->p14 = &g_launch_vecs;
                 func_01B09E70(c);
             }
 
-            sc.c6.p00 = D_01B01F50;
-            sc.c6.p04 = D_01B00A68;
-            sc.c6.p08 = D_01B01470;
-            sc.c6.p0C = D_01B0E3BC;
-            sc.c6.p10 = D_01B0E390;
+            sc.c6.p00 = g_fall_part;
+            sc.c6.p04 = g_effect_root;
+            sc.c6.p08 = g_fall_part_mat;
+            sc.c6.p0C = g_particle_cfg;
+            sc.c6.p10 = g_particle_heap_mgr;
             sc.c6.p14 = (void *)3;
-            func_01B0BFD0(&sc.c6);
+            EgoNdPart_init(&sc.c6);
 
             ctx->state++;
         }
         /* fallthrough */
     case 2:
-        D_01B01260.f54 -= ctx->f28;
-        D_01B01000.w84 += 0x2000;
+        g_launch_vecs.f54 -= ctx->f28;
+        g_launch_rots.w84 += 0x2000;
         ctx->f28 -= 0.4f;
-        if (D_01B01260.f54 >= ctx->f2C) {
+        if (g_launch_vecs.f54 >= ctx->f2C) {
             {
-                void *b1b00 = D_01B01B00;
-                sc.c6.p00 = D_01B01E50;
-                sc.c6.p04 = D_01B00A68;
+                void *b1b00 = g_landing_part_mat;
+                sc.c6.p00 = g_landing_part;
+                sc.c6.p04 = g_effect_root;
                 sc.c6.p08 = b1b00;
-                sc.c6.p0C = D_01B0E3BC;
-                sc.c6.p10 = D_01B0E390;
+                sc.c6.p0C = g_particle_cfg;
+                sc.c6.p10 = g_particle_heap_mgr;
                 sc.c6.p14 = 0;
-                func_01B0BFD0(&sc.c6);
+                EgoNdPart_init(&sc.c6);
             }
 
             MsEffectSetSpeed(ctx->p1C->id, 0);
 
-            sc.c44d0.p00 = D_01B00FC0;
+            sc.c44d0.p00 = g_screen_shake;
             sc.c44d0.w04 = 0;
             sc.c44d0.f08 = 1.0f;
             sc.c44d0.f0C = 0.3f;
@@ -189,29 +189,29 @@ retry:
             sc.c44d0.w18 = 1;
             EgoShake_start(&sc.c44d0);
 
-            sc.c6.p00 = D_01B020B0;
-            sc.c6.p04 = D_01B00A48;
-            sc.c6.p08 = D_01B01B00;
-            sc.c6.p0C = D_01B00790;
-            sc.c6.p10 = D_01B00668;
+            sc.c6.p00 = g_landing_se;
+            sc.c6.p04 = g_scene_root;
+            sc.c6.p08 = g_landing_part_mat;
+            sc.c6.p0C = g_root_pos;
+            sc.c6.p10 = g_effect_oef2;
             sc.c6.p14 = (void *)1;
-            func_01B0B760(&sc.c6);
+            EgoSe_init(&sc.c6);
 
-            sc.c2.p00 = D_01B020B0;
+            sc.c2.p00 = g_landing_se;
             sc.c2.p04 = 0;
-            func_01B0B728(&sc.c2);
+            EgoSe_start_thunk(&sc.c2);
 
             sc.c6.p00 = ctx->sub4C;
-            sc.c6.p04 = D_01B00A48;
-            sc.c6.p08 = D_01B01B00;
-            sc.c6.p0C = D_01B00790;
-            sc.c6.p10 = D_01B00668;
+            sc.c6.p04 = g_scene_root;
+            sc.c6.p08 = g_landing_part_mat;
+            sc.c6.p0C = g_root_pos;
+            sc.c6.p10 = g_effect_oef2;
             sc.c6.p14 = (void *)2;
-            func_01B0B760(&sc.c6);
+            EgoSe_init(&sc.c6);
 
             sc.c2.p00 = ctx->sub4C;
             sc.c2.p04 = 0;
-            func_01B0B728(&sc.c2);
+            EgoSe_start_thunk(&sc.c2);
 
             ctx->timer = 0;
             ctx->state = 10000;
@@ -221,13 +221,13 @@ retry:
 
     case 10000:
         if (ctx->timer >= 40) {
-            D_01B01000.w80 = 0;
-            D_01B01000.w84 = 0;
-            D_01B01000.w88 = 0;
-            D_01B01260.f54 = ctx->f38;
+            g_launch_rots.w80 = 0;
+            g_launch_rots.w84 = 0;
+            g_launch_rots.w88 = 0;
+            g_launch_vecs.f54 = ctx->f38;
             MsEffectSetSpeed(ctx->p1C->id, 0x100);
             MsEffectSetMotion(ctx->p1C->id, 0x38);
-            MsSetDamage(D_01B00670, ctx->p1C->id, 2);
+            MsSetDamage(g_caster_id, ctx->p1C->id, 2);
             {
                 u32 st = ctx->state;
                 ctx->timer = 0;
@@ -238,7 +238,7 @@ retry:
 
     case 10001:
         if (ctx->timer >= 24) {
-            p30 = D_01B02050;
+            p30 = g_chr_draw;
             EgoChrDraw_mark_done(&p30);
             p34 = arg->p00;
             EgoListItm_unlink(&p34);

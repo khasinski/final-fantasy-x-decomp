@@ -20,7 +20,7 @@ void threaten_target_apply_tex_and_mdc(void)
     void *s0 = effect_target_get_handle(0);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    op_mdc_all_make_delhide(D_01B05540, s0, 1, 0);
+    op_mdc_all_make_delhide(g_target_mdc, s0, 1, 0);
 }
 
 void threaten_target_restore_tex(void)
@@ -47,14 +47,14 @@ void threaten_target_draw_blue_aura(void)
     col[1] = 80.0f;
     col[2] = 220.0f;
     col[3] = 128.0f;
-    if (D_01B05544 >= 51) {
-        float t = (float)(D_01B05544 - 50) / 50.0f;
+    if (g_threaten_frame >= 51) {
+        float t = (float)(g_threaten_frame - 50) / 50.0f;
         f0 = 1.0f;
         f1 = (1.0f - t) + t * 0.0f;
     } else {
-        f0 = (float)D_01B05544 / 50.0f;
+        f0 = (float)g_threaten_frame / 50.0f;
     }
-    mesh_draw_height_band(effect_target_get_handle(0), D_01B05540, a, b, c, col, f0, f1);
+    mesh_draw_height_band(effect_target_get_handle(0), g_target_mdc, a, b, c, col, f0, f1);
 }
 
 void threaten_target_shake_step(void)
@@ -62,12 +62,12 @@ void threaten_target_shake_step(void)
     float v00[4];
     float v10[4];
     float v20[4];
-    int s0 = D_01B05544 - 15;
+    int s0 = g_threaten_frame - 15;
     float f;
     float z;
 
     if (s0 >= 51) {
-        effect_target_set_pos(0, D_01B054D0);
+        effect_target_set_pos(0, g_target_base_pos);
         return;
     }
     effect_target_get_pos(0, v00, 0);
@@ -80,7 +80,7 @@ void threaten_target_shake_step(void)
     v10[1] = z;
     v10[2] = z;
     v10[3] = 1.0f;
-    if (D_01B05544 & 1) {
+    if (g_threaten_frame & 1) {
         v10[0] = -f;
     }
     vec3_add_rotated_offset(v20, v00, v10);

@@ -33,26 +33,26 @@ typedef struct {
     s32 w74C;
 } Work09640_09640_0db0;
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B005B8[];
-extern EffectScriptWord D_01B00738[];
-extern void *D_01B00AA4;
-extern int D_01B087F0;
-extern P8PppMgr D_01B087F8;
-extern s32 D_01B08838;
-extern u8 *D_01B0883C;
-extern EffectScript D_01B08840;
-extern EffectScript D_01B088A0;
-extern P8Motion D_01B08900;
-extern s32 D_01B08914;
-extern P8Motion D_01B08920;
-extern s32 D_01B08934;
-extern Work09640_09640_0db0 *D_01B08940;
-extern u8 *D_01B08944;
-extern Oef2Hdr D_01B0E0A0;
-extern u8 D_01B89D80[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScriptWord g_camera_script_code[];
+extern void *g_shape_packet_ptr;
+extern int g_effect_id;
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern P8Motion g_target_motion_seq;
+extern s32 g_target_motion_seq_done;
+extern P8Motion g_caster_motion_seq;
+extern s32 g_caster_motion_seq_done;
+extern Work09640_09640_0db0 *g_scene_work;
+extern u8 *g_shape_packet_buf;
+extern Oef2Hdr g_effect_oef2_data;
+extern u8 g_work_mem[];
 
-extern void func_01B011F0(void);
+extern void effect_camera_free_thunk(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, Vec4 *, int);
 extern void effect_target_set_visible(int, int);
@@ -82,20 +82,20 @@ void rock_swirl_camera_init(void);
 
 int rock_swirl_scene_init(void)
 {
-    u8 *heap = D_01B89D80;
-    P8PppMgr *mgr = &D_01B087F8;
+    u8 *heap = g_work_mem;
+    P8PppMgr *mgr = &g_particle_mgr;
     P8Task *t;
 
-    D_01B0883C = heap + 0x80000;
-    D_01B08838 = 0;
-    D_01B08944 = heap + 0x160000;
-    D_01B08940 = (Work09640_09640_0db0 *)(heap + 0x1C0000);
-    mgr->cfg = op_oef2_a_get(&D_01B0E0A0, 8, 0);
-    particle_mgr_init(mgr, D_01B00040, heap + 0x60000, 0x20000);
+    g_ppp_packet_buf = heap + 0x80000;
+    g_particle_heap_buf = 0;
+    g_shape_packet_buf = heap + 0x160000;
+    g_scene_work = (Work09640_09640_0db0 *)(heap + 0x1C0000);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, heap + 0x60000, 0x20000);
     rock_swirl_setup_anchors();
     rock_swirl_camera_init();
-    effect_script_start(&D_01B08840, D_01B005B8);
-    effect_script_start(&D_01B088A0, D_01B00738);
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(rock_swirl_script_task);
     t->group = 1;
@@ -109,38 +109,38 @@ int rock_swirl_scene_init(void)
 
 void rock_swirl_script_task(P8Task *a0)
 {
-    Work09640_09640_0db0 *s1 = D_01B08940;
+    Work09640_09640_0db0 *s1 = g_scene_work;
     int s0;
 
     shape_draw_work_reset();
-    D_01B00AA4 = D_01B08944;
-    s0 = effect_script_run(&D_01B08840);
-    effect_script_run(&D_01B088A0);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    s0 = effect_script_run(&g_scene_script);
+    effect_script_run(&g_camera_script);
     if (s0 == 0) {
         copy_vec(&s1->v400, &s1->v440);
-        effect_motion_seq_update(&D_01B08900);
-        effect_motion_seq_update(&D_01B08920);
+        effect_motion_seq_update(&g_target_motion_seq);
+        effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();
     } else {
         s1->w74C = 1;
-        func_01B011F0();
+        effect_camera_free_thunk();
         effect_task_free(a0);
     }
 }
 
 void rock_swirl_particles_task(P8Task *task)
 {
-    Work09640_09640_0db0 *s0 = D_01B08940;
+    Work09640_09640_0db0 *s0 = g_scene_work;
 
-    if (particle_mgr_update(&D_01B087F8, D_01B0883C) == 1 && s0->w74C == 1) {
-        MsEffectTerminate(D_01B087F0);
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->w74C == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }
 
 void rock_swirl_setup_anchors(void)
 {
     Vec4 position, rotation, offset;
-    Work09640_09640_0db0 *work = D_01B08940;
+    Work09640_09640_0db0 *work = g_scene_work;
 
     effect_target_get_pos(0, &position, 0);
     copy_vec(&work->v450, &position);
@@ -167,13 +167,13 @@ void rock_swirl_setup_anchors(void)
     offset.z = -5.0f;
     vec3_add_rotated_offset(&rotation, &work->v460, &offset);
     work->w74C = 0;
-    D_01B08914 = 1;
-    D_01B08934 = 1;
+    g_target_motion_seq_done = 1;
+    g_caster_motion_seq_done = 1;
 }
 
 void rock_swirl_camera_init(void)
 {
-    Work09640_09640_0db0 *s1 = D_01B08940;
+    Work09640_09640_0db0 *s1 = g_scene_work;
     EffectCamera *s0;
 
     effect_camera_init(0);

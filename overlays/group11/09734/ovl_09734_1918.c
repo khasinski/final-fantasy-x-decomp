@@ -1,13 +1,13 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern float D_01B00A80;
-extern s32 D_01B00AA8;
+extern float g_screen_color_scale;
+extern s32 g_tt_scene;
 
 int reaper_render_enable_init(void)
 {
     yiRenderEnable(4);
-    D_01B00A80 = 1.0f;
+    g_screen_color_scale = 1.0f;
     return 1;
 }
 
@@ -17,17 +17,17 @@ int doom_screen_darken_update(void)
     int c[4];
     float a;
 
-    if (D_01B00AA8 >= 176) {
-        D_01B00A80 += 0.035000002f;
-        D_01B00A80 = (D_01B00A80 < 0.30000001192092896f) ? 0.30000001192092896f : ((D_01B00A80 > 1.0f) ? 1.0f : D_01B00A80);
-        if (D_01B00A80 == 1.0f) {
+    if (g_tt_scene >= 176) {
+        g_screen_color_scale += 0.035000002f;
+        g_screen_color_scale = (g_screen_color_scale < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
+        if (g_screen_color_scale == 1.0f) {
             return 0;
         }
     } else {
-        D_01B00A80 -= 0.046666666865348816f;
-        D_01B00A80 = (D_01B00A80 < 0.30000001192092896f) ? 0.30000001192092896f : ((D_01B00A80 > 1.0f) ? 1.0f : D_01B00A80);
+        g_screen_color_scale -= 0.046666666865348816f;
+        g_screen_color_scale = (g_screen_color_scale < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
     }
-    a = D_01B00A80;
+    a = g_screen_color_scale;
     v[0] = a;
     v[1] = a;
     v[2] = a;

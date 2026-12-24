@@ -3,18 +3,18 @@
 #include "model_particle_scene.h"
 #include "ovl_resident.h"
 
-extern u8 D_01BE9C10[];
-extern u8 D_01CA3EC0[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B009A0[];
-extern P8PppMgr D_01B0D6B8;
-extern s32 D_01B0E7A0;
-extern u8 *D_01B0E7A4;
-extern EffectScript D_01B0E7A8;
-extern ParticleScene9351 *D_01B0E828;
-extern struct YiMesh1854D8 *D_01B0E82C;
-extern u8 *D_01B0E834;
-extern u8 D_01B13FE0[];
+extern u8 g_se_oef2_data[];
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern ParticleScene9351 *g_scene_work;
+extern struct YiMesh1854D8 *g_ground_slab_mesh;
+extern u8 *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
 
 extern void hellfire_script_task(P8Task *);
 extern void hellfire_particle_task(P8Task *);
@@ -33,20 +33,20 @@ s32 hellfire_scene_start(void)
     P8PppMgr *s0;
     P8Task *p;
 
-    op_oef2_set2(D_01BE9C10);
-    s1 = D_01CA3EC0;
-    D_01B0E7A0 = 0;
-    D_01B0E7A4 = s1 + 0x40000;
-    D_01B0E834 = s1 + 0x140000;
-    D_01B0E82C = (struct YiMesh1854D8 *)(s1 + 0x170000);
-    D_01B0E828 = (ParticleScene9351 *)(s1 + 0x200000);
-    s0 = &D_01B0D6B8;
-    s0->cfg = P8ParticleConfig(D_01B13FE0, 0);
-    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
+    op_oef2_set2(g_se_oef2_data);
+    s1 = g_work_mem;
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = s1 + 0x40000;
+    g_shape_packet_buf = s1 + 0x140000;
+    g_ground_slab_mesh = (struct YiMesh1854D8 *)(s1 + 0x170000);
+    g_scene_work = (ParticleScene9351 *)(s1 + 0x200000);
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
     hellfire_init_arena_layout();
     hellfire_camera_init();
     effect_set_map_color_mod(1);
-    effect_script_start(&D_01B0E7A8, D_01B009A0);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     p = effect_task_alloc(hellfire_script_task);
     p->group = 1;
     effect_task_enqueue(p);

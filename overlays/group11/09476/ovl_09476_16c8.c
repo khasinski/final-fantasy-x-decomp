@@ -12,7 +12,7 @@ typedef struct {
     float fDC;
 } Ovl09476Obj;
 
-extern u8 D_01B087A0[];
+extern u8 g_particle_mgr[];
 
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 extern Ovl09476Obj *particle_obj_pool_alloc(void);
@@ -23,7 +23,7 @@ void wakizashi_wave_trail_cb(Ovl09476Obj *s1)
 
     if (s0 != 0) {
         float r = (op_random_p(1.0f) + 0.5f) * 0.02f;
-        particle_mgr_start(D_01B087A0, s0, 4, 0, r, 0, 0);
+        particle_mgr_start(g_particle_mgr, s0, 4, 0, r, 0, 0);
         {
             u_long128 *dst = (u_long128 *)&s0->fD0;
             u_long128 *src;

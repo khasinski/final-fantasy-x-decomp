@@ -50,7 +50,7 @@ void hdd_DrawBarSprite(void)
     GsPkt_TexturedSprite(packet, g_HddMenuTexVramBase + 4, g_HddMenuTexVramBase, 0x170, 0xF6, 0x80, 0x80);
     FlushCache(0);
     sceDmaSend(channel, packet);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void hdd_DrawWallSprite(void)
@@ -63,14 +63,14 @@ void hdd_DrawWallSprite(void)
     GsPkt_TexturedSprite(packet, g_HddMenuTexVramBase + 0x48, g_HddMenuTexVramBase + 0x44, 0, 0, 0x200, 0x200);
     FlushCache(0);
     sceDmaSend(channel, packet);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void hdd_SetMode(int a) {
     if (a == 0) {
-        D_005661F4 = 0;
+        g_HddMode = 0;
     } else {
-        D_005661F4 = 1;
+        g_HddMode = 1;
         hdd_mount_dev();
     }
     TkRefreshHDDMode();

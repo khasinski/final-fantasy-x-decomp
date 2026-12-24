@@ -42,16 +42,16 @@ typedef struct {
     HitEffect hit;              /* 0xA80 */
 } EffectScene;
 
-extern struct Oef2Hdr *g_ovl_758;
-extern s32 g_ovl_760;           /* id of the effect */
-extern EgoVec g_ovl_880;
-extern EgoStdMat g_ovl_910;
-extern EgoTaskTag g_ovl_b20;
-extern EgoNode g_ovl_b38;
-extern EgoNode g_ovl_b58;
-extern ModelLight g_ovl_b80;
-extern struct HeapMgr g_ovl_d1d0;
-extern EgoPartRes *g_ovl_d1fc;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_caster_id;           /* id of the effect */
+extern EgoVec g_root_pos;
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern ModelLight g_bg_light;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern float MsGetChrWidth(int);
 extern float MsGetChrBtlPosHeight(int);

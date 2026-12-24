@@ -10,13 +10,13 @@ typedef struct {
     void *fC4;
 } Obj9B0;
 
-extern Obj9B0 D_01B009B0;
+extern Obj9B0 g_targets;
 
 extern void *effect_chr_alloc_with_mgrp(int);
 
 int shiva_summon_short_alloc_cloak(void)
 {
-    Obj9B0 *o = &D_01B009B0;
+    Obj9B0 *o = &g_targets;
     void *h;
     int r;
 

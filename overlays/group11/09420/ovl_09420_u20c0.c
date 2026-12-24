@@ -1,21 +1,21 @@
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00878;
-extern HeapMgr D_01B00880;
-extern Slot80 D_01B009B0[];
-extern int D_01B01258;
-extern char D_01B04528[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_lake_parts[];
+extern int g_effect_frame;
+extern char g_msg_s0_lake_init[];
 
-int func_01B03858(char *, ...);
+int effect_debug_log(char *, ...);
 
 int geosgano_lake_init(Slot80 *p)
 {
-    int idx = p - D_01B009B0;
+    int idx = p - g_lake_parts;
 
-    func_01B03858(D_01B04528, D_01B01258);
+    effect_debug_log(g_msg_s0_lake_init, g_effect_frame);
     if (idx == 0) {
-        g_PppCurrentHeapMgr = &D_01B00880;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 6), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 6), 1);
         p->pose.position.x = -29.72026062f;
         p->pose.position.y = -164.0f;
         p->pose.position.z = 20.19155121f;
@@ -27,8 +27,8 @@ int geosgano_lake_init(Slot80 *p)
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.1564950049f;
         p->pose.scale[3] = 1.0f;
     } else if (idx == 1) {
-        g_PppCurrentHeapMgr = &D_01B00880;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 10), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 10), 1);
         p->pose.position.x = -1.720260978f;
         p->pose.position.y = -122.0f;
         p->pose.position.z = 44.19155121f;

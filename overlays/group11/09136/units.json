@@ -15,10 +15,10 @@
       "vu0_env_tri_set_pkt_buf": "0x01B04630",
       "vu0_env_tri_add_rot": "0x01B04668",
       "effect_task_terminate_after_delay": "0x01B009F0",
-      "g_ovl_51dc": "0x01B051DC",
-      "g_ovl_51f0": "0x01B051F0",
-      "g_ovl_51f8": "0x01B051F8",
-      "g_ovl_55d4": "0x01B055D4"
+      "g_screen_fade_in_remaining": "0x01B051DC",
+      "g_env_tri_packet_buf": "0x01B051F0",
+      "g_particle_mgr": "0x01B051F8",
+      "g_ppp_packet_buf": "0x01B055D4"
     },
     "cflags": [
       "-O2"
@@ -33,10 +33,10 @@
           "vu0_env_tri_set_pkt_buf": "0x01B04630",
           "vu0_env_tri_add_rot": "0x01B04668",
           "effect_task_terminate_after_delay": "0x01B009F0",
-          "g_ovl_51dc": "0x01B051DC",
-          "g_ovl_51f0": "0x01B051F0",
-          "g_ovl_51f8": "0x01B051F8",
-          "g_ovl_55d4": "0x01B055D4"
+          "g_screen_fade_in_remaining": "0x01B051DC",
+          "g_env_tri_packet_buf": "0x01B051F0",
+          "g_particle_mgr": "0x01B051F8",
+          "g_ppp_packet_buf": "0x01B055D4"
         }
       },
       {
@@ -48,10 +48,10 @@
           "vu0_env_tri_set_pkt_buf": "0x01B04438",
           "vu0_env_tri_add_rot": "0x01B04470",
           "effect_task_terminate_after_delay": "0x01B00990",
-          "g_ovl_51dc": "0x01B04FDC",
-          "g_ovl_51f0": "0x01B04FF0",
-          "g_ovl_51f8": "0x01B04FF8",
-          "g_ovl_55d4": "0x01B05174"
+          "g_screen_fade_in_remaining": "0x01B04FDC",
+          "g_env_tri_packet_buf": "0x01B04FF0",
+          "g_particle_mgr": "0x01B04FF8",
+          "g_ppp_packet_buf": "0x01B05174"
         }
       },
       {
@@ -63,10 +63,10 @@
           "vu0_env_tri_set_pkt_buf": "0x01B044D0",
           "vu0_env_tri_add_rot": "0x01B04508",
           "effect_task_terminate_after_delay": "0x01B00970",
-          "g_ovl_51dc": "0x01B0507C",
-          "g_ovl_51f0": "0x01B05090",
-          "g_ovl_51f8": "0x01B05098",
-          "g_ovl_55d4": "0x01B063E4"
+          "g_screen_fade_in_remaining": "0x01B0507C",
+          "g_env_tri_packet_buf": "0x01B05090",
+          "g_particle_mgr": "0x01B05098",
+          "g_ppp_packet_buf": "0x01B063E4"
         }
       }
     ]
@@ -114,18 +114,18 @@
       "effect_apply_damage_all": "0x01B040E8",
       "vu0_env_tri_set_rot": "0x01B04648",
       "effect_screen_fade_gray_start": "0x01B04F18",
-      "g_fade_5170": "0x01B05170",
-      "g_hdr_40": "0x01B00040",
+      "g_screen_fades": "0x01B05170",
+      "g_particle_prop_ops": "0x01B00040",
       "g_heap_base": "0x01BAFF80",
-      "g_obj_5240": "0x01B05240",
-      "g_ptr_51f0": "0x01B051F0",
-      "g_ptr_55d0": "0x01B055D0",
-      "g_ptr_55d4": "0x01B055D4",
+      "g_hit_particles": "0x01B05240",
+      "g_env_tri_packet_buf": "0x01B051F0",
+      "g_particle_heap_buf": "0x01B055D0",
+      "g_ppp_packet_buf": "0x01B055D4",
       "g_res_data": "0x01B0BC30",
-      "g_tbl_450": "0x01B00450",
-      "g_tbl_4d8": "0x01B004D8",
-      "g_tbl_5a0": "0x01B005A0",
-      "g_work_51f8": "0x01B051F8"
+      "g_ground_ice_slot_callbacks": "0x01B00450",
+      "g_flying_hit_slot_callbacks": "0x01B004D8",
+      "g_hit_sound_cmds": "0x01B005A0",
+      "g_particle_mgr": "0x01B051F8"
     },
     "cflags": [
       "-O2"

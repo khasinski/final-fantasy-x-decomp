@@ -101,27 +101,27 @@ typedef struct DrawCtx_09752 {
     u8 pad4E[0x22];
 } DrawCtx_09752;
 
-extern T6_PrOps D_01B00040[];
+extern T6_PrOps g_particle_prop_ops[];
 extern s32 g_SgPacketPtr;
-extern int D_01B00680;
-extern int D_01B00684;
-extern int D_01B00688;
-extern int D_01B01B00;
-extern void *D_01B01B04;
-extern void *D_01B01B08;
-extern HeapMgr D_01B01B10;
-extern u8 D_01B01B40[];
-extern u8 D_01D01B40[];
-extern P52Part D_01E01B40[16];
-extern P52Part D_01E02340;
-extern int D_01E023C0;
-extern int D_01E023C4;
-extern int D_01E023C8;
-extern int D_01E023CC;
-extern int D_01E023D0;
-extern P52Ent D_01E023E0;
-extern HeapCfg D_01E024A0;
-extern struct Oef2Hdr D_01E13880;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
+extern int g_effect_id;
+extern void *g_sound_cue_0;
+extern void *g_sound_cue_1;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_particle_heap_mem[];
+extern u8 g_ppp_packet_mem[];
+extern P52Part g_surface_parts[16];
+extern P52Part g_final_burst_part;
+extern int g_effect_frame;
+extern int g_caster_id;
+extern int g_strobe_frames_left;
+extern int g_strobe_start_frame;
+extern int g_strobe_fade_frames;
+extern P52Ent g_caster_actor;
+extern HeapCfg g_particle_cfg_data;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
@@ -221,8 +221,8 @@ void vec3_from_yaw_len(float *out, int angle, float len)
 
 void penance_death_cue_resources(void *res)
 {
-    void **p0 = &D_01B01B04;
-    void **p1 = &D_01B01B08;
+    void **p0 = &g_sound_cue_0;
+    void **p1 = &g_sound_cue_1;
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
@@ -283,7 +283,7 @@ void penance_death_hsv_fade_step(void *hnd, void *buf, int cur, int start, int d
     if (t > 0 && t <= dur) {
         val = (v1 - v0) * t / dur + v0;
         op_chara_hsv_v(hnd, buf, 0, -val, val, 0);
-        D_01E023E0.bAC = -0x80 - (t << 7) / dur;
+        g_caster_actor.bAC = -0x80 - (t << 7) / dur;
     }
 }
 
@@ -360,8 +360,8 @@ void particle_slot_start_transform(P52Part *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    g_PppCurrentHeapMgr = &D_01B01B10;
-    _pppStartPart((struct PppMngFull *)o, 0x1000, PARTICLE_PART(D_01E024A0.parts, id), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart((struct PppMngFull *)o, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
     o->rotation[0] = (int)rx;
     o->rotation[1] = (int)ry;
     o->position_09752.f[0] = x;
@@ -383,7 +383,7 @@ void particle_slot_update_active(P52Part *o)
         pppSetMatrix((Slot80 *)o);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-        g_PppCurrentHeapMgr = &D_01B01B10;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         if (_pppRunPart((Slot80 *)o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->enabled = 0;
         }
@@ -392,22 +392,22 @@ void particle_slot_update_active(P52Part *o)
 
 int penance_death_init(int eff_id)
 {
-    D_01B01B00 = eff_id;
-    D_01E023C4 = MsGetEff2Chr(eff_id);
-    penance_death_actor_init(&D_01E023E0, D_01E023C4);
-    D_01E023C0 = D_01E023C8 = 0;
-    penance_death_cue_resources(&D_01E13880);
-    _pppInitData(&D_01E024A0, D_01B00040);
-    pppInitEnv(&D_01B01B10, &D_01E024A0, D_01B01B40, 0x200000);
+    g_effect_id = eff_id;
+    g_caster_id = MsGetEff2Chr(eff_id);
+    penance_death_actor_init(&g_caster_actor, g_caster_id);
+    g_effect_frame = g_strobe_frames_left = 0;
+    penance_death_cue_resources(&g_effect_oef2_data);
+    _pppInitData(&g_particle_cfg_data, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, g_particle_heap_mem, 0x200000);
     return 0;
 }
 
-int func_01B010B8(void)
+int effect_release_stub(void)
 {
     return 0;
 }
 
-int func_01B010C0(void)
+int effect_callback08_stub(void)
 {
     return 0;
 }
@@ -427,21 +427,21 @@ int penance_death_update(void)
     float u;
     int sz;
 
-    if (D_01B00680 == 0) {
-        if (func_0029B830_i(D_01B01B00) != 0) {
+    if (g_cue_done == 0) {
+        if (func_0029B830_i(g_effect_id) != 0) {
             return 0;
         }
-        D_01B00680++;
+        g_cue_done++;
     }
-    if (D_01B00684 == 0) {
-        D_01B00684 = 1;
-        MsEffectReady(D_01B01B00, 0);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 0);
     }
-    if (D_01B00688 == 0) {
-        if (MsEffectMotionLevel(D_01B01B00) <= 0) {
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) <= 0) {
             return 0;
         }
-        D_01B00688++;
+        g_motion_ready++;
     }
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
@@ -453,56 +453,56 @@ int penance_death_update(void)
         EE_ONLY(return;)
         HOST_ONLY(return g_pppUpdatePaused;)
     }
-    if (D_01E023C0 == 0) {
-        func_001B57F0_v(D_01E023C4 + 1, 0);
-        func_001B57F0_v(D_01E023C4 + 2, 0);
-        Ch_TextureSetImageBase(D_01E023E0.hnd, -1, 0x3C00);
-        Ch_TextureSetClutBase(D_01E023E0.hnd, -1, 0x2EE0);
-        sz = func_002A7120_v(D_01E023E0.hnd, 1, 1);
-        D_01E023E0.p80 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, sz + 0x400);
-        op_mdc_all_make_delhide(D_01E023E0.p80, D_01E023E0.hnd, 1, 0);
-        D_01E023E0.cntA4 = mdc_count_total_vertices(D_01E023E0.p80);
-        D_01E023E0.p84 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, (D_01E023E0.cntA4 << 4) + 0x400);
-        penance_actor_set_visible(&D_01E023E0, 0);
-        Ch_ClutCreate(D_01E023E0.hnd);
-        D_01E023E0.pA8 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, op_chara_hsv_size_get(D_01E023E0.hnd) + 0x400);
-        Ch_SetOrgMatrix(D_01E023E0.hnd, D_01E023E0.m20);
-        op_oef2_se_on(D_01B01B04, 64, 256);
+    if (g_effect_frame == 0) {
+        func_001B57F0_v(g_caster_id + 1, 0);
+        func_001B57F0_v(g_caster_id + 2, 0);
+        Ch_TextureSetImageBase(g_caster_actor.hnd, -1, 0x3C00);
+        Ch_TextureSetClutBase(g_caster_actor.hnd, -1, 0x2EE0);
+        sz = func_002A7120_v(g_caster_actor.hnd, 1, 1);
+        g_caster_actor.p80 = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, sz + 0x400);
+        op_mdc_all_make_delhide(g_caster_actor.p80, g_caster_actor.hnd, 1, 0);
+        g_caster_actor.cntA4 = mdc_count_total_vertices(g_caster_actor.p80);
+        g_caster_actor.p84 = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, (g_caster_actor.cntA4 << 4) + 0x400);
+        penance_actor_set_visible(&g_caster_actor, 0);
+        Ch_ClutCreate(g_caster_actor.hnd);
+        g_caster_actor.pA8 = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, op_chara_hsv_size_get(g_caster_actor.hnd) + 0x400);
+        Ch_SetOrgMatrix(g_caster_actor.hnd, g_caster_actor.m20);
+        op_oef2_se_on(g_sound_cue_0, 64, 256);
     }
-    func_002A3BD8_v(D_01E023E0.hnd, D_01E023E0.pA8);
-    penance_death_hsv_fade_step(D_01E023E0.hnd, D_01E023E0.pA8, D_01E023C0, 120, 150, 0, 255);
-    if (D_01E023C0 == 0) {
-        penance_actor_set_motion(&D_01E023E0, 0x48);
+    func_002A3BD8_v(g_caster_actor.hnd, g_caster_actor.pA8);
+    penance_death_hsv_fade_step(g_caster_actor.hnd, g_caster_actor.pA8, g_effect_frame, 120, 150, 0, 255);
+    if (g_effect_frame == 0) {
+        penance_actor_set_motion(&g_caster_actor, 0x48);
     }
-    n = D_01E023C0;
+    n = g_effect_frame;
     if (n < 370) {
         t = (float)n / (t = 370.0f);
-        vec3_from_yaw_len(v, D_01E023E0.a16 + 0x8000, t * 200.0f);
+        vec3_from_yaw_len(v, g_caster_actor.a16 + 0x8000, t * 200.0f);
         t = t * 100.0f;
-        D_01E023E0.v60.f[0] = D_01E023E0.v90[0] = D_01E023E0.pos[0] + v[0];
-        D_01E023E0.v60.f[2] = D_01E023E0.v90[2] = D_01E023E0.pos[2] + v[2];
-        D_01E023E0.v60.f[1] = D_01E023E0.v90[1] = D_01E023E0.pos[1] - t;
+        g_caster_actor.v60.f[0] = g_caster_actor.v90[0] = g_caster_actor.pos[0] + v[0];
+        g_caster_actor.v60.f[2] = g_caster_actor.v90[2] = g_caster_actor.pos[2] + v[2];
+        g_caster_actor.v60.f[1] = g_caster_actor.v90[1] = g_caster_actor.pos[1] - t;
     }
-    penance_death_apply_org_pos(&D_01E023E0);
-    if (D_01E023E0.state == 0x48 && D_01E023E0.cnt == D_01E023E0.dur) {
-        penance_actor_set_motion(&D_01E023E0, 0x49);
+    penance_death_apply_org_pos(&g_caster_actor);
+    if (g_caster_actor.state == 0x48 && g_caster_actor.cnt == g_caster_actor.dur) {
+        penance_actor_set_motion(&g_caster_actor, 0x49);
     }
-    if (D_01E023C0 < 0xDC) {
-        penance_death_morph_vertices(D_01E023E0.p80, D_01E023E0.m20, D_01E023E0.v90, D_01E023E0.p84, 0.0f, 0.0f);
-    } else if ((u32)(D_01E023C0 - 0xDC) < 0xB4) {
-        u = (float)(u32)(D_01E023C0 - 0xDC) / 180.0f;
+    if (g_effect_frame < 0xDC) {
+        penance_death_morph_vertices(g_caster_actor.p80, g_caster_actor.m20, g_caster_actor.v90, g_caster_actor.p84, 0.0f, 0.0f);
+    } else if ((u32)(g_effect_frame - 0xDC) < 0xB4) {
+        u = (float)(u32)(g_effect_frame - 0xDC) / 180.0f;
         tt = u + u;
         if (1.0f < tt) {
             tt = 1.0f;
         }
-        penance_death_morph_vertices(D_01E023E0.p80, D_01E023E0.m20, D_01E023E0.v90, D_01E023E0.p84, D_01E023E0.wid * (1.0f - u * u), tt);
+        penance_death_morph_vertices(g_caster_actor.p80, g_caster_actor.m20, g_caster_actor.v90, g_caster_actor.p84, g_caster_actor.wid * (1.0f - u * u), tt);
     }
-    n = D_01E023C0;
+    n = g_effect_frame;
     if (n < 0x163 && (n & 7) == 0) {
-        p = particle_slot_pool_alloc(D_01E01B40, 16);
+        p = particle_slot_pool_alloc(g_surface_parts, 16);
         if (p != 0) {
             a = frnd() - 1.0f;
-            *(u_long128 *)pv = ((u_long128 *)D_01E023E0.p84)[(int)(a * (float)D_01E023E0.cntA4)];
+            *(u_long128 *)pv = ((u_long128 *)g_caster_actor.p84)[(int)(a * (float)g_caster_actor.cntA4)];
             s = frnd() - 1.0f;
             s = s * 65536.0f;
             b = frnd() - 1.0f;
@@ -510,13 +510,13 @@ int penance_death_update(void)
             particle_slot_start_transform(p, 0, pv[0], pv[1], pv[2], 0.0f, s, 0.0f, b, b, b);
         }
     }
-    if (D_01E023C0 == 0x172) {
-        op_oef2_se_on(D_01B01B08, 64, 256);
-        particle_slot_start_transform(&D_01E02340, 1, D_01E023E0.v90[0], D_01E023E0.v90[1], D_01E023E0.v90[2],
+    if (g_effect_frame == 0x172) {
+        op_oef2_se_on(g_sound_cue_1, 64, 256);
+        particle_slot_start_transform(&g_final_burst_part, 1, g_caster_actor.v90[0], g_caster_actor.v90[1], g_caster_actor.v90[2],
             0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     }
     if (g_pppUpdatePaused == 0) {
-        D_01E023E0.cnt++;
+        g_caster_actor.cnt++;
     }
     return 0;
 }
@@ -538,17 +538,17 @@ int penance_death_draw(void)
     float rb;
     float kk;
 
-    if (D_01B00688 == 0 || D_01E023C0 < 0) {
+    if (g_motion_ready == 0 || g_effect_frame < 0) {
         return 0;
     }
-    g_pppPacketPtr = D_01D01B40;
-    g_PppCurrentHeapMgr = &D_01B01B10;
+    g_pppPacketPtr = g_ppp_packet_mem;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    effect_path3_flash_trapezoid(D_01E023C0, 0, 90, 460, 90, 0, 0x58, 0x44);
-    Ch_TextureLoadImage(D_01E023E0.hnd, -1);
-    func_0010D4D8_v(D_01E023E0.hnd, -1);
-    sceVu0CopyMatrix(mi, D_01E023E0.m20);
+    effect_path3_flash_trapezoid(g_effect_frame, 0, 90, 460, 90, 0, 0x58, 0x44);
+    Ch_TextureLoadImage(g_caster_actor.hnd, -1);
+    func_0010D4D8_v(g_caster_actor.hnd, -1);
+    sceVu0CopyMatrix(mi, g_caster_actor.m20);
     sceVu0MulMatrix(mv, g_pppCameraMatrix, mi);
     sceVu0MulMatrix(mv, g_pppScreenMatrix, mv);
     c.f18.w = 0x80808080;
@@ -568,23 +568,23 @@ int penance_death_draw(void)
     c.p24 = m1;
     c.p28 = m2;
     c.p2C = m3;
-    c.b4C = D_01E023E0.bAC;
+    c.b4C = g_caster_actor.bAC;
     c.f44 = 0;
     c.b4D = 0;
-    if (D_01E023C0 < 0x191) {
-        penance_death_draw_morphed_mdc(D_01E023E0.p80, &c, D_01E023E0.p84);
+    if (g_effect_frame < 0x191) {
+        penance_death_draw_morphed_mdc(g_caster_actor.p80, &c, g_caster_actor.p84);
     }
-    s2 = op_oef2_a_get(&D_01E13880, 2, 0);
-    pppGetRotMatrixX(mr, D_01E023C0 << 10);
+    s2 = op_oef2_a_get(&g_effect_oef2_data, 2, 0);
+    pppGetRotMatrixX(mr, g_effect_frame << 10);
     c.f18.w = 0x80000080;
-    if (D_01E023C0 >= 0xF) {
-        if (D_01E023C0 < 0x69) {
-            n = D_01E023C0 - 0xF;
+    if (g_effect_frame >= 0xF) {
+        if (g_effect_frame < 0x69) {
+            n = g_effect_frame - 0xF;
             c.f18.b[3] = (u32)(n << 7) / 0x5A;
-        } else if (D_01E023C0 < 0x78) {
+        } else if (g_effect_frame < 0x78) {
             c.f18.b[3] = 0x80;
         } else {
-            n = D_01E023C0 - 0x78;
+            n = g_effect_frame - 0x78;
             if ((u32)n >= 0x64) {
                 goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -594,61 +594,61 @@ int penance_death_draw(void)
         c.p20 = mv;
         c.f3C = 0;
         c.f38 = 0;
-        op1_mdc_ref_nolight(D_01E023E0.p80, &c, mi, g_pppCameraMatrix, g_pppScreenMatrix, s2, 0.0f, mr);
+        op1_mdc_ref_nolight(g_caster_actor.p80, &c, mi, g_pppCameraMatrix, g_pppScreenMatrix, s2, 0.0f, mr);
     }
 skip:
-    n = D_01E023C0 - 0xBE;
+    n = g_effect_frame - 0xBE;
     if ((u32)n < 0xB4) {
-        if (D_01E023C8 == 0) {
+        if (g_strobe_frames_left == 0) {
             if ((u32)n < 0x96) {
-                D_01E023CC = n;
+                g_strobe_start_frame = n;
                 kk = 20.0f;
                 ra = frnd();
                 rb = ra - 1.0f;
-                D_01E023D0 = (int)(rb * kk + 10.0f);
+                g_strobe_fade_frames = (int)(rb * kk + 10.0f);
                 ra = frnd();
                 rb = ra - 1.0f;
                 kk = rb * kk;
-                kk = kk + (float)D_01E023D0;
-                D_01E023C8 = (int)kk;
+                kk = kk + (float)g_strobe_fade_frames;
+                g_strobe_frames_left = (int)kk;
             }
         }
-        D_01E023C8--;
-        scene_screen_flash_draw(n, D_01E023CC, 1, D_01E023D0, 255, 255, 255, 0x44);
+        g_strobe_frames_left--;
+        scene_screen_flash_draw(n, g_strobe_start_frame, 1, g_strobe_fade_frames, 255, 255, 255, 0x44);
     }
-    p = D_01E01B40;
+    p = g_surface_parts;
     for (i = 16; i != 0; i--, p++) {
         if (p->enabled != 0) {
             particle_slot_update_active(p);
         }
     }
-    particle_slot_update_active(&D_01E02340);
-    scene_screen_flash_draw(D_01E023C0, 0x172, 1, 12, 255, 255, 255, 0x44);
-    if (D_01E023C0 >= 0x173 && D_01E02340.enabled == 0) {
-        Ch_TextureSetImageBase(D_01E023E0.hnd, -1, -1);
-        Ch_TextureSetClutBase(D_01E023E0.hnd, -1, -1);
-        Ch_ClutDispose(D_01E023E0.hnd);
-        Ch_SetOrgMatrix(D_01E023E0.hnd, 0);
-        func_001B57F0_v(D_01E023E0.chr, 0);
-        MsEffectEndMotion(D_01E023E0.chr, 0);
-        MsEffectTerminate(D_01B01B00);
+    particle_slot_update_active(&g_final_burst_part);
+    scene_screen_flash_draw(g_effect_frame, 0x172, 1, 12, 255, 255, 255, 0x44);
+    if (g_effect_frame >= 0x173 && g_final_burst_part.enabled == 0) {
+        Ch_TextureSetImageBase(g_caster_actor.hnd, -1, -1);
+        Ch_TextureSetClutBase(g_caster_actor.hnd, -1, -1);
+        Ch_ClutDispose(g_caster_actor.hnd);
+        Ch_SetOrgMatrix(g_caster_actor.hnd, 0);
+        func_001B57F0_v(g_caster_actor.chr, 0);
+        MsEffectEndMotion(g_caster_actor.chr, 0);
+        MsEffectTerminate(g_effect_id);
     }
     if (g_pppUpdatePaused != 0) {
         return 0;
     }
     {
         int c2;
-        c2 = D_01E023C0;
-        D_01E023C0 = c2 + 1;
+        c2 = g_effect_frame;
+        g_effect_frame = c2 + 1;
     }
     return 0;
 }
 
-int func_01B01AE0(void)
+int effect_callback3c_stub(void)
 {
     return 0;
 }
 
-void func_01B01AE8(void)
+void effect_optional_callbacks_stub(void)
 {
 }

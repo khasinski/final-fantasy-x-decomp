@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern u8 D_01B02DC0[], D_01B02DD0[];
+extern u8 g_saved_color_scale[], g_saved_color_offset[];
 void Ch_SetMotionSpeed(struct Chr *, int);
 void MsEffectEndMotion(int, int);
 void yiGetColorScale(void *);
@@ -21,12 +21,12 @@ void effect_motion_seq_end_battle(MotionSequence *t, int mode)
 
 void effect_save_screen_color_no_bg(void)
 {
-    yiGetColorScale(D_01B02DC0);
-    yiGetColorOffsetInt(D_01B02DD0);
+    yiGetColorScale(g_saved_color_scale);
+    yiGetColorOffsetInt(g_saved_color_offset);
 }
 
 void effect_restore_screen_color_no_bg(void)
 {
-    yiSetColorScale(D_01B02DC0);
-    yiSetColorOffset(D_01B02DD0);
+    yiSetColorScale(g_saved_color_scale);
+    yiSetColorOffset(g_saved_color_offset);
 }

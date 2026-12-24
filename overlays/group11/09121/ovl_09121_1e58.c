@@ -4,20 +4,20 @@
 #include "ovl_resident.h"
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *msg);
-extern void fn_ovl_26b0(void *msg);
+extern void EgoCtrl_init(void *msg);
 extern void fire_burst_start(void *);
 
-extern void *g_ovl_ptr_004c;
-extern u8 g_ovl_buf_end[];
-extern u8 g_ovl_dat_0750[];
-extern u8 g_ovl_dat_0768[];
-extern u8 g_ovl_dat_0788[];
-extern void *g_ovl_p370;
-extern HeapCfg *g_ovl_res;
-extern T6_PrOps g_ovl_dat_0050;
+extern void *g_packet_buf_start;
+extern u8 g_packet_buf[];
+extern u8 g_task_tag[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern void *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern T6_PrOps g_particle_prop_ops;
 extern HeapMgr g_ovl_mgr;
 extern u8 g_ovl_buf[];
-extern u8 g_ovl_eff[];
+extern u8 g_scene_task[];
 
 int fire_uw_init(void) {
     void *m0[4];
@@ -26,27 +26,27 @@ int fire_uw_init(void) {
 
     ego_targets_init_battle();
 
-    g_ovl_ptr_004c = g_ovl_buf_end;
-    m16 = g_ovl_dat_0750;
+    g_packet_buf_start = g_packet_buf;
+    m16 = g_task_tag;
     EgoTaskTag_init(&m16);
 
-    m0[0] = g_ovl_dat_0768;
+    m0[0] = g_scene_root;
     m0[1] = 0;
-    fn_ovl_26b0(m0);
-    g_ovl_dat_0768[27] = 1;
+    EgoCtrl_init(m0);
+    g_scene_root[27] = 1;
 
-    m0[0] = g_ovl_dat_0788;
+    m0[0] = g_effect_root;
     m0[1] = 0;
-    fn_ovl_26b0(m0);
+    EgoCtrl_init(m0);
 
-    op_oef2_set2(g_ovl_p370);
-    p = P8ParticleConfig(g_ovl_p370, 1);
-    g_ovl_res = p;
-    _pppInitData(p, &g_ovl_dat_0050);
-    pppInitEnv(&g_ovl_mgr, g_ovl_res, g_ovl_buf, 0x200000);
-    op_oef2_tex_clut_cue_multi(g_ovl_p370, 0, 1000, 2);
-    op_oef2_sound_cue_multi(g_ovl_p370, 0, 1000, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_ovl_p370, 6, 1), 0, 2);
-    fire_burst_start(g_ovl_eff);
+    op_oef2_set2(g_effect_oef2);
+    p = P8ParticleConfig(g_effect_oef2, 1);
+    g_particle_cfg = p;
+    _pppInitData(p, &g_particle_prop_ops);
+    pppInitEnv(&g_ovl_mgr, g_particle_cfg, g_ovl_buf, 0x200000);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 1), 0, 2);
+    fire_burst_start(g_scene_task);
     return 0;
 }

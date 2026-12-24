@@ -21,16 +21,16 @@
       "particle_mgr_start": "0x01B039A8",
       "effect_screen_fade_gray_start": "0x01B044D8",
       "g_ovl_buf": "0x01BAD2C0",
-      "g_ovl_ctx": "0x01B047F0",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0590": "0x01B00590",
+      "g_hit_particle": "0x01B047F0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_target_sound_cmds": "0x01B00590",
       "effect_apply_damage_all": "0x01B03F48",
-      "g_ovl_fade": "0x01B04730",
+      "g_screen_fades": "0x01B04730",
       "g_ovl_mgr": "0x01B047B0",
-      "g_ovl_ptr_4920": "0x01B04920",
-      "g_ovl_ptr_4924": "0x01B04924",
+      "g_particle_heap_buf": "0x01B04920",
+      "g_ppp_packet_buf": "0x01B04924",
       "g_ovl_res": "0x01B0ADF0",
-      "g_ovl_tbl": "0x01B005B8"
+      "g_optpos17_target_models": "0x01B005B8"
     },
     "cflags": [
       "-O2"
@@ -53,16 +53,16 @@
           "particle_mgr_start": "0x01B039A8",
           "effect_screen_fade_gray_start": "0x01B044D8",
           "g_ovl_buf": "0x01BAD2C0",
-          "g_ovl_ctx": "0x01B047F0",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_0590": "0x01B00590",
+          "g_hit_particle": "0x01B047F0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_target_sound_cmds": "0x01B00590",
           "effect_apply_damage_all": "0x01B03F48",
-          "g_ovl_fade": "0x01B04730",
+          "g_screen_fades": "0x01B04730",
           "g_ovl_mgr": "0x01B047B0",
-          "g_ovl_ptr_4920": "0x01B04920",
-          "g_ovl_ptr_4924": "0x01B04924",
+          "g_particle_heap_buf": "0x01B04920",
+          "g_ppp_packet_buf": "0x01B04924",
           "g_ovl_res": "0x01B0ADF0",
-          "g_ovl_tbl": "0x01B005B8"
+          "g_optpos17_target_models": "0x01B005B8"
         }
       }
     ]

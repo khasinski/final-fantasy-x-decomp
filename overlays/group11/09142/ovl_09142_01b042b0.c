@@ -10,10 +10,10 @@ typedef struct Vec4_09142_01b042b0 {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec4_09142_01b042b0;
 
-extern s32 D_01B00F1C;
-extern u_long128 D_01B00F20;
-extern char D_01B047D0[];
-extern u8 D_01B047F0[];
+extern s32 g_debug_spline_point_index;
+extern u_long128 g_debug_cursor_pos;
+extern char g_msg_curpos[];
+extern u8 g_debug_spline_packet_buf[];
 
 extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
 extern void effect_debug_draw_axis_cross(void);
@@ -24,34 +24,34 @@ void effect_debug_spline_editor(float *a0, Vec4_09142_01b042b0 *pts, int count)
     float mtx[16];
     Vec4_09142_01b042b0 *p;
 
-    p = &pts[D_01B00F1C];
-    D_01B00F20 = *(u_long128 *)p;
-    effect_debug_pad_transform_ctrl(&D_01B00F20, 0, 0);
-    if (D_01B00F10 != 0) {
-        if (D_01B00F14 & 0x100) {
+    p = &pts[g_debug_spline_point_index];
+    g_debug_cursor_pos = *(u_long128 *)p;
+    effect_debug_pad_transform_ctrl(&g_debug_cursor_pos, 0, 0);
+    if (g_debug_pad_held != 0) {
+        if (g_debug_pad_trig & 0x100) {
             effect_debug_print_vec4_array(pts, count);
-        } else if (D_01B00F16 < 2) {
-            if (D_01B00F14 & 2) {
-                D_01B00F1C++;
-                if (D_01B00F1C >= count) {
-                    D_01B00F1C = 0;
+        } else if (g_debug_move_mode < 2) {
+            if (g_debug_pad_trig & 2) {
+                g_debug_spline_point_index++;
+                if (g_debug_spline_point_index >= count) {
+                    g_debug_spline_point_index = 0;
                 }
 reload:
-                p = &pts[D_01B00F1C];
-                D_01B00F20 = *(u_long128 *)p;
-            } else if ((u16)(D_01B00F14 & 1)) {
-                D_01B00F1C--;
-                if (D_01B00F1C < 0) {
-                    D_01B00F1C = count - 1;
+                p = &pts[g_debug_spline_point_index];
+                g_debug_cursor_pos = *(u_long128 *)p;
+            } else if ((u16)(g_debug_pad_trig & 1)) {
+                g_debug_spline_point_index--;
+                if (g_debug_spline_point_index < 0) {
+                    g_debug_spline_point_index = count - 1;
                 }
                 goto reload; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
-        *(u_long128 *)p = D_01B00F20;
-        printf(D_01B047D0, (double)p->x, (double)p->y, (double)p->z);
+        *(u_long128 *)p = g_debug_cursor_pos;
+        printf(g_msg_curpos, (double)p->x, (double)p->y, (double)p->z);
         op_spline_xyz_table(a0, &pts[0].x, count);
     }
     effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
-    op_spline_draw_path3((u8 *)pts, a0, count, mtx, D_01B047F0);
+    op_spline_draw_path3((u8 *)pts, a0, count, mtx, g_debug_spline_packet_buf);
 }

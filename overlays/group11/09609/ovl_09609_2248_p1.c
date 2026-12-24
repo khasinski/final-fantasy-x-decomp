@@ -44,10 +44,10 @@ typedef struct {
     s32 state;
 } SlotMgr;
 
-extern s32 D_01B00AF0[];
-extern s32 D_01B0DEA8;
-extern SlotMgr D_01B0DF88;
-extern u8 D_01C03DD0[];
+extern s32 g_reel_stop_bounce_offsets[];
+extern s32 g_effect_id;
+extern SlotMgr g_reels_slot;
+extern u8 g_tex_se_oef2_data[];
 
 extern void MsSetReelResult(s32, u8 *, float, float);
 extern void TOBtlInitLimitTimer(void);
@@ -106,7 +106,7 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
                     s32 pad = effect_controller_get_trig_hist(0);
                     float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
-                        effect_se_play(D_01C03DD0, 0, 0x40, 0x100);
+                        effect_se_play(g_tex_se_oef2_data, 0, 0x40, 0x100);
                         trig = 1;
                         r->state = 3;
                     }
@@ -140,7 +140,7 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
                 r->pos = r->target;
                 r->state = 0;
             } else {
-                r->pos = r->target + D_01B00AF0[r->timer];
+                r->pos = r->target + g_reel_stop_bounce_offsets[r->timer];
             }
             break;
         }
@@ -207,7 +207,7 @@ s32 reels_slot_group_step(SlotMgr *mgr) {
             TOBtlStopLimitTimer();
             grp->unk78 = TOBtlGetLimitTimerNowTime();
             if (reels_slot_group_check_match(grp) == 1) {
-                effect_se_play(D_01C03DD0, 1, 0x40, 0x100);
+                effect_se_play(g_tex_se_oef2_data, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
                 grp->unk60 = 1;
             } else {
@@ -250,7 +250,7 @@ s32 reels_slot_group_step(SlotMgr *mgr) {
 }
 
 s32 reels_slot_update(void) {
-    SlotMgr *mgr = &D_01B0DF88;
+    SlotMgr *mgr = &g_reels_slot;
 
     switch (mgr->state) {
     case 0:
@@ -269,9 +269,9 @@ s32 reels_slot_update(void) {
         break;
     case 2:
         reels_slot_commit_result();
-        if (D_01B0E194 != -1) {
-            op_func_after_ot3d_free(D_01B0E194);
-            D_01B0E194 = -1;
+        if (g_reels_draw_hook_id != -1) {
+            op_func_after_ot3d_free(g_reels_draw_hook_id);
+            g_reels_draw_hook_id = -1;
         }
         return 1;
     }
@@ -280,7 +280,7 @@ s32 reels_slot_update(void) {
 
 void reels_slot_commit_result(void) {
     u8 res[12];
-    SlotMgr *mgr = &D_01B0DF88;
+    SlotMgr *mgr = &g_reels_slot;
     ReelGroup *g;
     u8 *p;
     s32 i, j;
@@ -298,14 +298,14 @@ void reels_slot_commit_result(void) {
         }
     }
 
-    MsSetReelResult(D_01B0DEA8, res, mgr->groups[0].unk78, 20.0f);
+    MsSetReelResult(g_effect_id, res, mgr->groups[0].unk78, 20.0f);
 }
 
 void effect_gs_set_test_always(void) {
     DmaChannel *ch;
     Qword *p;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -322,14 +322,14 @@ void effect_gs_set_test_always(void) {
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void effect_gs_restore_test(void) {
     DmaChannel *ch;
     Qword *p;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -346,5 +346,5 @@ void effect_gs_restore_test(void) {
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

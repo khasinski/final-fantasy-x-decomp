@@ -14,7 +14,7 @@ typedef struct {
     u8 padA4[12];
 } Curve;
 
-extern Curve D_01B0F590[32];
+extern Curve g_curve_pool[32];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern void op_spline_xyz(float *dst, float t, void *pts, void *tbl, int n);
 extern void *op_shape_draw(void *, ShapeDraw *);
@@ -43,7 +43,7 @@ void scene_curve_pool_draw(void) {
     draw.matrix = draw.matrix1C = projected;
     sceVu0UnitMatrix(model);
     for (i = 0; i < 32; i++) {
-        Curve *curve = &D_01B0F590[i];
+        Curve *curve = &g_curve_pool[i];
 
         if (curve->shape) {
             float t = (float)curve->frame / (float)curve->duration;

@@ -3,8 +3,8 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void *D_01B00048;
-extern u8 D_01B00A98[];
+extern void *g_ego_packet_ptr;
+extern u8 g_precam_scene_root[];
 
 extern int op_oef2_tex_clut_cue_check(int);
 int energy_ray_short_pre_update(void)
@@ -13,10 +13,10 @@ int energy_ray_short_pre_update(void)
     void *m[4];
 
     for (;;) {
-        switch (D_01B00044) {
+        switch (g_start_state) {
         case 0:
             if (op_et_cue_busy_check(2) == 0) {
-                D_01B00044++;
+                g_start_state++;
                 continue;
             }
             return 0;
@@ -24,32 +24,32 @@ int energy_ray_short_pre_update(void)
             if (op_oef2_tex_clut_cue_check(2) != 0) {
                 return 0;
             }
-            D_01B00044++;
+            g_start_state++;
             continue;
         case 2:
             if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
-            MsEffectReady(D_01B00678, 0);
-            D_01B00044 = 4;
+            MsEffectReady(g_effect_id, 0);
+            g_start_state = 4;
             break;
         }
         break;
     }
 
-    g_PppCurrentHeapMgr = D_01B17448;
-    D_01B00048 = D_01B0004C;
-    D_01B00A74++;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
+    g_ego_packet_ptr = g_packet_buf_start;
+    g_ego_visit_mark++;
 
-    m[0] = D_01B00A48;
+    m[0] = g_precam_task_tag;
     EgoTaskTag_run_tasks(m);
 
-    ctx.node = D_01B00A98;
-    ctx.tick = D_01B00A74;
+    ctx.node = g_precam_scene_root;
+    ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    ctx.node = D_01B00AD8;
-    ctx.tick = D_01B00A74;
+    ctx.node = g_precam_effect_root;
+    ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
     return 0;

@@ -20,7 +20,7 @@ typedef struct {
     int w1F20;
 } ObjA310_09494;
 
-extern ObjA310_09494 *D_01B0A310;
+extern ObjA310_09494 *g_scene_work;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_target_make_scale_rot_mtx(int, void *, float *);
 extern void effect_target_set_org_mtx(int, void *);
@@ -30,7 +30,7 @@ void blitz_ace_ball_toss_init(void)
     float v0[4];
     float v1[4];
     float v2[4];
-    ObjA310_09494 *s2 = D_01B0A310;
+    ObjA310_09494 *s2 = g_scene_work;
     float ang;
 
     copy_vec(v0, s2->f1C10);

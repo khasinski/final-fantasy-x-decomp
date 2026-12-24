@@ -629,7 +629,7 @@ struct ParamTbl {
     ParamTblEntry entries[0];
 };
 
-typedef struct { s8 name[8]; s32 ra; s32 arg; } ChrFunctionHistory; /* entry of Ch_FunctionHistoryPush: 7 characters of the name, return address, D_00307F2C */
+typedef struct { s8 name[8]; s32 ra; s32 arg; } ChrFunctionHistory; /* entry of Ch_FunctionHistoryPush: 7 characters of the name, return address, g_SgFrameCount */
 
 /* One of the 100 resources of cache.c (g_CacheHandles), found by kind and id. */
 typedef struct CacheEntry { /* size 0x10 */

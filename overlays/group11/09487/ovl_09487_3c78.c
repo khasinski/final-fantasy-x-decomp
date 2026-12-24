@@ -1,25 +1,25 @@
 #include "particle_runtime.h"
 #include "ovl_resident.h"
 
-extern float D_01B00748;
-extern float D_01B00758;
-extern float D_01B0075C;
-extern HeapCfg *D_01B007B0;
-extern HeapMgr D_01B007B8;
-extern float D_01B00A00[4];
+extern float g_reaper_scale;
+extern float g_aura_scale;
+extern float g_aura_offset_y;
+extern HeapCfg *particle_data;
+extern HeapMgr g_particle_heap_mgr;
+extern float g_reaper_anchor_pos[4];
 
 
 int reaper_aura_part2_init(Slot80 *p)
 {
-    DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), D_01B007B0->parts);
+    DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), particle_data->parts);
     float s;
     float y;
 
-    SelectParticleHeap(&D_01B007B8);
+    SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, arr[2]), 1);
-    sceVu0CopyVector(&p->pose.position.x, D_01B00A00);
-    y = D_01B0075C;
-    s = D_01B00748 * D_01B00758;
+    sceVu0CopyVector(&p->pose.position.x, g_reaper_anchor_pos);
+    y = g_aura_offset_y;
+    s = g_reaper_scale * g_aura_scale;
     p->pose.position.y += y;
     p->pose.angles[3] = 1;
     p->pose.scale[3] = 1.0f;

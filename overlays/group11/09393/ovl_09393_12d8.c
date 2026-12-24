@@ -8,14 +8,14 @@ typedef struct Work09393_09393_12d8 {
     float unk1A20[4];
 } Work09393_09393_12d8;
 
-extern Work09393_09393_12d8 *D_01B07C10;
+extern Work09393_09393_12d8 *g_scene_work;
 
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void effect_target_set_damage_motion(int a0, int a1);
 
 void hellbiter_snap_par_to_head_cb(u8 *a0)
 {
-    Work09393_09393_12d8 *w = D_01B07C10;
+    Work09393_09393_12d8 *w = g_scene_work;
 
     effect_target_get_bone_pos(*(int *)(a0 + 0x120), 0x10, 0, a0 + 0xD0);
     *(int *)(a0 + 0x104) = 0;

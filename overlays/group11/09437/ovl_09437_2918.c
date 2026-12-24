@@ -58,7 +58,7 @@ typedef struct {
     int w1F20;      /* 0x1F20 */
 } Ovl09494Work_09437_2918;
 
-extern Ovl09494Work_09437_2918 *D_01B0A310;
+extern Ovl09494Work_09437_2918 *g_scene_work;
 
 extern void Ch_SetDirF(int, float);
 
@@ -76,7 +76,7 @@ void blitz_ace_ball_clear_mtx(void)
 
 void blitz_ace_place_partner(void)
 {
-    Ovl09494Work_09437_2918 *w = D_01B0A310;
+    Ovl09494Work_09437_2918 *w = g_scene_work;
     float a;
     float b;
     int h;

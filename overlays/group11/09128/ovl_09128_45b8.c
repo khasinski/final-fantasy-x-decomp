@@ -11,7 +11,7 @@ typedef union {
     u_long64 d[2];
 } Qword;
 
-extern Qword *g_pkt_cur;
+extern Qword *g_env_tri_packet_ptr;
 extern float g_rot_vec[4];
 
 extern u32 fptoui(float z);
@@ -43,7 +43,7 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
     s3 = model + *(u32 *)(model + 4);
     fp = model + *(u32 *)(model + 8);
     s6 = model + *(u32 *)(model + 12);
-    s2 = g_pkt_cur;
+    s2 = g_env_tri_packet_ptr;
 
     sceVu0UnitMatrix(rot_mtx);
     sceVu0RotMatrix(rot_mtx, rot_mtx, g_rot_vec);
@@ -183,5 +183,5 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
         s3 = s0;
     }
 
-    g_pkt_cur = s2;
+    g_env_tri_packet_ptr = s2;
 }

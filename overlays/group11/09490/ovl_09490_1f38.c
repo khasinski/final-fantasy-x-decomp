@@ -10,7 +10,7 @@ void reels_elem_ball_flight_task(P8Task *arg0) {
     EffectVec mat[4];
     float pos[4];
     TrailFlight *item = arg0->arg.work;
-    TrailGroup *blk = &D_01B0B398->group;
+    TrailGroup *blk = &g_scene->group;
     SeededTrail *trail = &item->trail;
     s32 i;
 
@@ -36,7 +36,7 @@ void reels_elem_ball_flight_task(P8Task *arg0) {
         if (item->remaining == 0) {
             reels_elem_hit_start(item, item->angles, blk->mode);
             if (blk->mode != 0) {
-                particle_mgr_free(&D_01B0B2D0, &item->moving);
+                particle_mgr_free(&g_particle_mgr, &item->moving);
                 blk->completed++;
                 effect_task_free(arg0);
                 return;

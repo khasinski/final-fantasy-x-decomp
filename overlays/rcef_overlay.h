@@ -7,8 +7,8 @@
 #include "ffx/rc_bg_ext.h"
 #include "vu0_overlay.h"
 
-extern RcefMainCtx D_00313CB0;
-extern s32 D_00313E50;
+extern RcefMainCtx g_RcefMainCtx;
+extern s32 g_RcefMainFirstTarget;
 
 void rcefMainInit(struct RcefMainCtx *o, int a1, u8 *a2, sptr a3, int t0, u8 *t1, int t2, int *t3, struct HeapMgr *env);
 void rcefMainSetEnv(RcefMainCtx *ctx);

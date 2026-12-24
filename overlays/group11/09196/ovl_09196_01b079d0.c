@@ -6,8 +6,8 @@ typedef struct Work79D0 {
     float f1C;          /* 0x1C */
 } Work79D0;
 
-extern u8 D_01B00B00[];
-extern int D_01B00B2C;
+extern u8 g_precam_task_tag[];
+extern int g_camera_state;
 
 void anima_summon_camera_task(void *);
 void EgoTask_init(void *);
@@ -22,7 +22,7 @@ void anima_summon_camera_start(Work79D0 *w)
     m[2] = w;
     EgoTask_init(m);
 
-    m[0] = D_01B00B00;
+    m[0] = g_precam_task_tag;
     m[1] = w;
     EgoTaskTag_push_back(m);
 
@@ -31,5 +31,5 @@ void anima_summon_camera_start(Work79D0 *w)
         w->f1C = z;
         w->f18 = z;
     }
-    D_01B00B2C = 0;
+    g_camera_state = 0;
 }

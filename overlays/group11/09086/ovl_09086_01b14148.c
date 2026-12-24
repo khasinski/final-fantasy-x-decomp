@@ -16,7 +16,7 @@ typedef struct {
 
 extern void EgoNode_attach(Msg14148 *);
 
-void EgoOmd_init(register Msg14148 *s0)
+void EgoOmd_init_base(register Msg14148 *s0)
 {
     Node14148 *n = s0->node;
     EgoNode_attach(s0);

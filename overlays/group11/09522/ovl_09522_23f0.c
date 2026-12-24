@@ -16,15 +16,15 @@ void jecht_bomber_scene_task(EgoTaskCall *call)
 again:
     switch (w->state) {
     case 0:
-        ego_chr_init(&w->character, &g_ovl_b38, g_ovl_760, 0);
-        ego_tgts_init(&w->targets, &g_ovl_b38, g_ovl_760, 0, 0);
-        ego_vec_init(&w->origin, &g_ovl_b38);
+        ego_chr_init(&w->character, &g_scene_root, g_caster_id, 0);
+        ego_tgts_init(&w->targets, &g_scene_root, g_caster_id, 0, 0);
+        ego_vec_init(&w->origin, &g_scene_root);
         ego_chr_get_optpos17_grounded(&w->targets.chrs[0], &w->origin.v, 1);
         w->origin.v.y -= 0.5f;
         w->origin.v.w = 1.0f;
-        ego_ivec_init(&w->rotation, &g_ovl_b38);
+        ego_ivec_init(&w->rotation, &g_scene_root);
         ego_chr_get_yaw16(&w->targets.chrs[0], &w->rotation.v);
-        ego_vec_init(&w->scale, &g_ovl_b38);
+        ego_vec_init(&w->scale, &g_scene_root);
         w->scale.v.x = 1.0f;
         w->scale.v.y = 1.0f;
         w->scale.v.z = 1.0f;
@@ -32,13 +32,13 @@ again:
         if (w->scale.v.w > 1.0f) {
             w->scale.v.w = 1.0f;
         }
-        ego_std_mat_init(&w->target, &g_ovl_b38, &g_ovl_910, &w->origin, &w->rotation, &w->scale);
-        ego_part_init(&w->part, &g_ovl_b58, &w->target, g_ovl_d1fc, &g_ovl_d1d0, 0);
+        ego_std_mat_init(&w->target, &g_scene_root, &g_root_mat, &w->origin, &w->rotation, &w->scale);
+        ego_part_init(&w->part, &g_effect_root, &w->target, g_particle_cfg, &g_particle_heap_mgr, 0);
 
-        ego_bg_val_init(&g_ovl_b80, &g_ovl_b58);
-        light_set_target(&g_ovl_b80, 0.5f);
-        ego_bg_val_start_fade(&g_ovl_b80, 0, 0.03f);
-        ego_se_init(&w->sound, &g_ovl_b38, &w->target, &g_ovl_880, g_ovl_758, 0);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
+        light_set_target(&g_bg_light, 0.5f);
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
+        ego_se_init(&w->sound, &g_scene_root, &w->target, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&w->sound, 0);
         jecht_bomber_hit_start(&w->hit, &w->targets.chrs[0]);
         w->state = 20;
@@ -52,8 +52,8 @@ again:
         if (w->timer > 0) {
             break;
         }
-        light_set_target(&g_ovl_b80, 1.0f);
-        ego_bg_val_start_fade_with_threshold(&g_ovl_b80, 0, 0.03f, 1.0f);
+        light_set_target(&g_bg_light, 1.0f);
+        ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.03f, 1.0f);
         w->state = 10000;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 

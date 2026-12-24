@@ -8,7 +8,7 @@ int effect_targets_get_focus_pos(float *out)
 {
     int v = MsGetBattleScene();
     int idx = -1;
-    int *p = D_01B00568;
+    int *p = g_single_target_focus_scenes;
     int n = 0;
     int i;
 
@@ -25,13 +25,13 @@ int effect_targets_get_focus_pos(float *out)
         return 0;
     }
     if (idx == 0) {
-        for (i = 0; i < D_01B005A0.count; i++) {
+        for (i = 0; i < g_targets.count; i++) {
             if (effect_target_get_model_id(i) == 4228) {
-                func_01B017E8(i, out, 4);
+                effect_target_get_pos(i, out, 4);
                 return i;
             }
         }
     }
-    func_01B017E8(0, out, 4);
+    effect_target_get_pos(0, out, 4);
     return 0;
 }

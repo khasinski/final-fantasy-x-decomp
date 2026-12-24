@@ -31,9 +31,9 @@ typedef struct OuterObj {
     u8 b05;
 } OuterObj;
 
-void func_01B1B6A8(OuterObj *a0);
-void func_01B1B7C0(TrackVal *a0, u32 a1);
-void func_01B1B820(TrackVal *a0, u32 a1);
+void EgoMat_visit(OuterObj *a0);
+void ego_vec_visit(TrackVal *a0, u32 a1);
+void ego_ivec_visit(TrackVal *a0, u32 a1);
 void ego_mtx_rot_xyz(float (*mtx)[4], void *vec);
 float Ch_GetDataScale(void *a0);
 
@@ -45,14 +45,14 @@ void EgoBoneMat_visit(register OuterObj *a0)
     float vec90[4];
     float unused_a0[4];
 
-    func_01B1B6A8(a0);
+    EgoMat_visit(a0);
     if (!(a0->b04 & 1)) {
         return;
     }
 
-    func_01B1B7C0(p->p140, a0->b05);
-    func_01B1B820(p->p148, a0->b05);
-    func_01B1B7C0(p->p144, a0->b05);
+    ego_vec_visit(p->p140, a0->b05);
+    ego_ivec_visit(p->p148, a0->b05);
+    ego_vec_visit(p->p144, a0->b05);
     Ch_ElemGetMatrix(p->p150, p->p154, mtx10);
     ego_mtx_rot_xyz(p->mtx60, p->p148->vec20);
     sceVu0ScaleVector(vec90, p->p144->vec20, p->p144->f2C * 1000.0f);

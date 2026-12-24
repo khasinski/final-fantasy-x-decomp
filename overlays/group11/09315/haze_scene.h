@@ -24,9 +24,9 @@ typedef struct {
     int finished;
 } HazeScene;
 
-extern HazeScene *D_01B06318;
-extern P8PppMgr D_01B06320;
-extern Oef2Hdr D_01B0BCC0;
+extern HazeScene *g_scene_work;
+extern P8PppMgr g_particle_mgr;
+extern Oef2Hdr g_effect_oef2_data;
 
 P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 P8Task *effect_task_alloc(P8TaskFn);

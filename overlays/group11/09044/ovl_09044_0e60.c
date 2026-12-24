@@ -1,8 +1,8 @@
 #include "particle_slot.h"
 
-extern T6_PrOps *D_01B00210[];
-extern HeapCfg *D_01B09BB0[64];
-extern HeapMgr D_01B0BEB0;
+extern T6_PrOps *g_particle_prop_ops_tbl[];
+extern HeapCfg *g_particle_cfgs[64];
+extern HeapMgr g_particle_heap_mgr;
 extern Oef2Hdr D_01B0C520;
 extern u8 D_01B0CBC0[];
 
@@ -22,9 +22,9 @@ extern OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int
 
 void opus_ovl_part_init_slot(V6HeapOwner *o)
 {
-    INIT_PARTICLE_SLOT(o, D_01B0BEB0, opus_ovl_part_find_cfg, D_01B09BB0, D_01B00210);
+    INIT_PARTICLE_SLOT(o, g_particle_heap_mgr, opus_ovl_part_find_cfg, g_particle_cfgs, g_particle_prop_ops_tbl);
 }
 
-void func_01B00FB0(void)
+void opus_ovl_callback64_stub(void)
 {
 }

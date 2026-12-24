@@ -42,9 +42,9 @@ typedef struct {
     int w1458;
 } Obj9397_B;
 
-extern int D_01B006F8[];
-extern int D_01B00708[];
-extern Obj9397_B *D_01B09E00;
+extern int g_flash_delay_frames[];
+extern int g_flash_duration_frames[];
+extern Obj9397_B *g_scene_work;
 extern void dissolve_death_uv_shell_task(P8Task *);
 
 extern void effect_light_mgr_set_color(void *, int, float *, int);
@@ -58,7 +58,7 @@ void dissolve_death_intro_flashes_start(void)
 {
     float v3[4];
     float v2[2];
-    Obj9397_B *v1 = D_01B09E00;
+    Obj9397_B *v1 = g_scene_work;
     ColorTrack *s0 = v1->subE60;
     Sub1110_9397 *s6 = &v1->sub1110;
     u8 *s5 = v1->sub1190;
@@ -73,10 +73,10 @@ void dissolve_death_intro_flashes_start(void)
         s0->end[2] = 0;
         s0->end[1] = 0;
         s0->end[0] = 0;
-        s0->delay = D_01B006F8[i];
+        s0->delay = g_flash_delay_frames[i];
         s0->blend = 0x48;
         s0->fix = 0;
-        effect_color_flash_start(s0, D_01B00708[i]);
+        effect_color_flash_start(s0, g_flash_duration_frames[i]);
     }
 
     effect_screen_fade_gray_start(s6, 30, 0, 1.0f, 0.5f);
@@ -101,7 +101,7 @@ void dissolve_death_intro_flashes_start(void)
 
 void dissolve_death_uv_shell_start(void)
 {
-    Obj9397_B *v0 = D_01B09E00;
+    Obj9397_B *v0 = g_scene_work;
 
     v0->w144C = 120;
     v0->w1454 = 185;
@@ -113,7 +113,7 @@ void dissolve_death_uv_shell_start(void)
 
 void dissolve_death_spawn_sparks_step(TaskArg9397 *a0)
 {
-    Obj9397_B *s1 = D_01B09E00;
+    Obj9397_B *s1 = g_scene_work;
     Spawn9397 *s0;
 
     a0->w2C--;
@@ -124,7 +124,7 @@ void dissolve_death_spawn_sparks_step(TaskArg9397 *a0)
     a0->w2C = (rand() % 11) + 10;
     s0 = particle_obj_pool_alloc();
     if (s0 != 0) {
-        particle_mgr_start(D_01B09D38, s0, 1, 0, 0, 0, 0.2f);
+        particle_mgr_start(g_particle_mgr, s0, 1, 0, 0, 0, 0.2f);
         P8CopyTaskVector(&s0->qD0, &s1->qE50);
         s0->fC4 = s1->fE44;
         s0->fE0 = op_random(30.0f);

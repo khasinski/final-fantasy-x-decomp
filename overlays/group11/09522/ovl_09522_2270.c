@@ -5,17 +5,17 @@
 void jecht_bomber_hit_start(HitEffect *w, EgoChr *target)
 {
     ego_task_init(&w->task, jecht_bomber_hit_task, w);
-    ego_task_push_back(&g_ovl_b20, &w->task);
-    ego_vec_init(&w->origin, &g_ovl_b38);
+    ego_task_push_back(&g_task_tag, &w->task);
+    ego_vec_init(&w->origin, &g_scene_root);
     ego_chr_get_pos(target, &w->origin.v);
     w->groundY = w->origin.v.y;
     w->origin.v.w = 1.0f;
-    ego_ivec_init(&w->rotation, &g_ovl_b38);
+    ego_ivec_init(&w->rotation, &g_scene_root);
     ego_chr_get_yaw16(target, &w->rotation.v);
-    ego_vec_init(&w->scale, &g_ovl_b38);
+    ego_vec_init(&w->scale, &g_scene_root);
     ego_chr_get_scale(target, &w->scale.v);
     w->scaleY = w->scale.v.y;
-    ego_std_mat_init(&w->transform, &g_ovl_b38, &g_ovl_910, &w->origin, &w->rotation, &w->scale);
+    ego_std_mat_init(&w->transform, &g_scene_root, &g_root_mat, &w->origin, &w->rotation, &w->scale);
     ego_chr_set_org_mtx(target, &w->transform);
     w->height = MsGetChrBtlPosHeight(target->id);
     w->target = target;

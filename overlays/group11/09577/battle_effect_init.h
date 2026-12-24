@@ -5,9 +5,9 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-extern EgoClass D_01B05B00; /* EgoCamMat */
-extern void func_01B128B8(void *);
-extern void func_01B10B48(void *);
+extern EgoClass g_ego_cam_mat_class; /* EgoCamMat */
+extern void EgoIVec_init(void *);
+extern void EgoVec_init(void *);
 extern void EgoNode_append_child(void *);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsEffectCameraGet(int, int, int);
@@ -64,15 +64,15 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
 
     m[0] = s2;
     m[1] = 0;
-    func_01B128B8(m);
+    EgoIVec_init(m);
 
     m[0] = s3;
     m[1] = 0;
-    func_01B10B48(m);
+    EgoVec_init(m);
 
     m[0] = s4;
     m[1] = 0;
-    func_01B10B48(m);
+    EgoVec_init(m);
 
     {
         ObjB708 *a2 = a0->obj;
@@ -152,7 +152,7 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
     MsCameraResetMove(s0->w174, 0);
     MsCameraResetMove(s0->w174, 1);
 
-    a0->obj->node.klass = &D_01B05B00;
+    a0->obj->node.klass = &g_ego_cam_mat_class;
 }
 
 #endif

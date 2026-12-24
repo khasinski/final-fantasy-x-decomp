@@ -9,58 +9,58 @@ typedef struct {
     u8 pad04[0x2C];
 } PtHeader;
 
-extern T6_PrOps D_01B00040;
-extern u8 D_01B005B8;
-extern u8 D_01B00600;
-extern u8 D_01B00630;
-extern u8 D_01B00708;
-extern u8 *D_01B007C4;
-extern u8 *D_01B007C8;
-extern u8 *D_01B007CC;
-extern u8 *D_01B007D4;
-extern HeapCfg *D_01B007E0;
-extern HeapMgr D_01B007E8;
-extern PtHeader D_01B00FA0;
-extern u8 *D_01B00FD4;
-extern void *D_01B01054;
-extern u8 D_01B01060;
-extern u8 D_01B01170;
-extern u8 D_01B01280;
-extern u8 D_01B01390;
-extern char D_01B04228[];
-extern char D_01B04238[];
-extern u8 D_01B043E0;
-extern u8 D_01B5FB10;
+extern T6_PrOps g_particle_prop_ops;
+extern u8 g_s0_effect_timeline;
+extern u8 g_s1_effect_timeline;
+extern u8 g_s2_effect_timeline;
+extern u8 g_s3_effect_timeline;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_anim_particle_packet_buf;
+extern u8 *g_anim_particle_buf;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern PtHeader g_shape_draw_work;
+extern u8 *g_bubble_particles;
+extern void *g_tidus_chr;
+extern u8 g_s0_tt_scene;
+extern u8 g_s1_tt_scene;
+extern u8 g_s2_tt_scene;
+extern u8 g_s3_tt_scene;
+extern char g_msg_op_effect_init[];
+extern char g_msg_pc_tidus[];
+extern u8 g_effect_oef2_data;
+extern u8 g_work_mem;
 
-extern int func_01B03408(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
 int geosgano_escape_effect_init(int a0)
 {
-    func_01B03408(D_01B04228);
-    D_01B007C4 = &D_01B5FB10;
-    D_01B007C8 = D_01B007C4 + 0x80000;
-    D_01B007CC = D_01B007C8 + 0x80000;
-    D_01B007D4 = D_01B007CC + 0x80000;
-    D_01B00FD4 = D_01B007D4;
-    D_01B007D8 = a0;
-    D_01B007DC = &D_01B043E0;
-    op_oef2_set2(D_01B007DC);
-    op_oef2_tex_clut_cue_multi(D_01B007DC, 0, 1000, 0x2000);
-    D_01B007E0 = P8ParticleConfig(D_01B007DC, 0);
-    _pppInitData(D_01B007E0, &D_01B00040);
-    pppInitEnv(&D_01B007E8, D_01B007E0, D_01B007C4, 0x80000);
-    BindParticleResources(&D_01B007E8, D_01B007E0);
-    memset(&D_01B00FA0, 0, 0x30);
-    D_01B00FA0.s02 = 0x80;
-    timed_effect_ring_init(&D_01B01060, &D_01B005B8, 3);
-    timed_effect_ring_init(&D_01B01170, &D_01B00600, 2);
-    timed_effect_ring_init(&D_01B01280, &D_01B00630, 9);
-    timed_effect_ring_init(&D_01B01390, &D_01B00708, 2);
-    D_01B01054 = AtelGetCharHandleFromBindPC2(0);
-    if (D_01B01054 == 0) {
-        func_01B03438(D_01B04238);
+    effect_debug_log(g_msg_op_effect_init);
+    g_particle_heap_buf = &g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_anim_particle_packet_buf = g_ppp_packet_buf + 0x80000;
+    g_anim_particle_buf = g_anim_particle_packet_buf + 0x80000;
+    g_bubble_particles = g_anim_particle_buf;
+    g_effect_id = a0;
+    g_effect_oef2 = &g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    memset(&g_shape_draw_work, 0, 0x30);
+    g_shape_draw_work.s02 = 0x80;
+    timed_effect_ring_init(&g_s0_tt_scene, &g_s0_effect_timeline, 3);
+    timed_effect_ring_init(&g_s1_tt_scene, &g_s1_effect_timeline, 2);
+    timed_effect_ring_init(&g_s2_tt_scene, &g_s2_effect_timeline, 9);
+    timed_effect_ring_init(&g_s3_tt_scene, &g_s3_effect_timeline, 2);
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    if (g_tidus_chr == 0) {
+        effect_debug_error(g_msg_pc_tidus);
     }
     return 1;
 }

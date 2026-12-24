@@ -41,11 +41,11 @@ typedef struct {
     int fED8;
 } Ovl09474State;
 
-extern u8 D_01B0A2F8;
-extern Ovl09474State *D_01B0A480;
-extern int D_01B0A48C;
+extern u8 g_particle_mgr;
+extern Ovl09474State *g_scene;
+extern int g_warp_grid_hook_id;
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B0FA30;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 extern void warp_grid_draw(float, int);
 extern void yojimbo_summon_get_staff_tip_pos(void *);
@@ -67,7 +67,7 @@ void yojimbo_summon_staff_sparks_cb(Ovl09474Obj *a0) {
     if (p == 0) {
         return;
     }
-    t = op_oef2_a_get(&D_01B0FA30, 9, 0);
+    t = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
     shape_player_init(&p->animation, t);
     copy_vec(p->pos, a0->pos);
     p->velocity[0] = op_random(0.03f);
@@ -93,28 +93,28 @@ void yojimbo_summon_staff_snap_pos_cb(Ovl09474Obj *a0) {
 }
 
 void yojimbo_summon_staff_aura_start(void) {
-    Ovl09474State *s = D_01B0A480;
+    Ovl09474State *s = g_scene;
     Ovl09474Obj *obj;
 
     obj = &s->obj[4];
-    particle_mgr_start(&D_01B0A2F8, obj, 4, 0, 0, 0, 0.012f);
+    particle_mgr_start(&g_particle_mgr, obj, 4, 0, 0, 0, 0.012f);
     copy_vec(obj->pos, s->vecCD0);
     obj->rotC0[1] = s->fEC8;
     obj->pos[1] -= 0.7f;
 
     obj = &s->obj[3];
-    particle_mgr_start(&D_01B0A2F8, obj, 3, 58, 0, 0, 0.045f);
+    particle_mgr_start(&g_particle_mgr, obj, 3, 58, 0, 0, 0.045f);
     obj->f104 = yojimbo_summon_staff_sparks_cb;
     obj->rotC0[1] = s->fEC8;
 
     obj = &s->obj[2];
-    particle_mgr_start(&D_01B0A2F8, obj, 2, 58, 0, 0, 0.045f);
+    particle_mgr_start(&g_particle_mgr, obj, 2, 58, 0, 0, 0.045f);
     obj->f104 = yojimbo_summon_staff_snap_pos_cb;
     obj->rotC0[1] = s->fEC8;
 }
 
 void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1) {
-    Ovl09474State *s = D_01B0A480;
+    Ovl09474State *s = g_scene;
     float f = 0.0f;
     int a = 128;
 
@@ -141,8 +141,8 @@ void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1) {
         a = ((n - v) * 128) / n;
         f = (1.0f - t) * f + t * 1.57079637f;
         if (v == 0) {
-            op_func_after_ot3d_free(D_01B0A48C);
-            D_01B0A48C = -1;
+            op_func_after_ot3d_free(g_warp_grid_hook_id);
+            g_warp_grid_hook_id = -1;
             s->fED0++;
         }
         break;

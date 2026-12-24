@@ -80,7 +80,7 @@ void blitz_weapon_draw_mdc(float *angles, float *position, s32 alpha) {
     Ch_TextureSetClutBase(ch, -1, 0x2EE0);
     Ch_TextureLoadImage(ch, -1);
     Ch_TextureLoadClut(ch, -1);
-    op1_mdc_draw(D_01B0B39C, mdcRequest(&draw), mtx0, mtx3, mtx2);
+    op1_mdc_draw(g_weapon_mdc, mdcRequest(&draw), mtx0, mtx3, mtx2);
     Ch_TextureSetImageBase(ch, -1, -1);
     Ch_TextureSetClutBase(ch, -1, -1);
 }

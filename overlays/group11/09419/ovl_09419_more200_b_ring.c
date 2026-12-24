@@ -1,7 +1,7 @@
 #define TT_RING_STR_INIT D_01B042A8
 #define TT_RING_STR_END D_01B042B8
-#define TT_RING_FN_LOG func_01B03408
-#define TT_RING_FN_ERR func_01B03438
+#define TT_RING_FN_LOG effect_debug_log
+#define TT_RING_FN_ERR effect_debug_error
 
 #define TT_RING_FN_INIT timed_effect_ring_init
 #define TT_RING_FN_UPDATE timed_effect_ring_update

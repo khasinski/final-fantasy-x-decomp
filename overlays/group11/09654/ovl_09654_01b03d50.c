@@ -6,9 +6,9 @@ typedef struct Tbl0AA8_3D50 {
     s32 count;
 } Tbl0AA8_3D50;
 
-extern u8 g_buf_cc40[];
-extern Tbl0AA8_3D50 g_tbl_0aa8;
-extern Scene9654 *g_ptr_db20;
+extern u8 g_work_mem[];
+extern Tbl0AA8_3D50 g_targets;
+extern Scene9654 *g_scene;
 
 extern void effect_chr_load_start(s32 a0);
 extern s32 zanmato_target_can_slice(s32 a0);
@@ -23,11 +23,11 @@ void zanmato_short_load_props_check_slice(void)
 
     effect_chr_load_start(0x3018);
 
-    base = g_buf_cc40;
+    base = g_work_mem;
     m = (Scene9654 *)(base + 0x22FD00);
-    g_ptr_db20 = m;
+    g_scene = m;
 
-    for (i = 0; i < g_tbl_0aa8.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         if (zanmato_target_can_slice(i) == 0) {
             flag = 0;
             arg = 1;

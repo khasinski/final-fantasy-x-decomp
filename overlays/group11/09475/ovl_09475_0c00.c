@@ -32,5 +32,5 @@ void effect_gs_restore_test_zbuf(void) {
     p->d[1] = 0x4EULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

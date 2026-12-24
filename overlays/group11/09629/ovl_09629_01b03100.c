@@ -22,7 +22,7 @@ typedef struct Ctx3100 {
     Task3100 *task;
 } Ctx3100;
 
-extern TblEntry0620 g_tbl_0620[];
+extern TblEntry0620 g_fp_id_pairs[];
 extern void EgoListItm_unlink(void *);
 
 void draws_sword_fp_enable_task(Ctx3100 *ctx)
@@ -41,7 +41,7 @@ retry:
         }
         break;
     case 10:
-        pppFpIDon(g_tbl_0620[t->idx].h04);
+        pppFpIDon(g_fp_id_pairs[t->idx].h04);
         {
             void *msg[1];
             msg[0] = ctx->p00;

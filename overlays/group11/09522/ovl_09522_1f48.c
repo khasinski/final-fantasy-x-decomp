@@ -90,7 +90,7 @@ again:
         }
         break;
     case 10:
-        MsSetDamage(g_ovl_760, w->target->id, 0);
+        MsSetDamage(g_caster_id, w->target->id, 0);
         w->reaction++;
         break;
     }

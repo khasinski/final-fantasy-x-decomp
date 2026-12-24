@@ -2,10 +2,10 @@
 #include "vu0.h"
 
 void reels_status_aura_start(void) {
-    TrailScene *s = D_01B0B398;
+    TrailScene *s = g_scene;
     P8PObj *w = &s->objects[17];
 
-    particle_mgr_start(&D_01B0B2D0, w, 0x11, 0, 0, 0, 0.1f);
+    particle_mgr_start(&g_particle_mgr, w, 0x11, 0, 0, 0, 0.1f);
     MMI_COPY_VEC_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
 }

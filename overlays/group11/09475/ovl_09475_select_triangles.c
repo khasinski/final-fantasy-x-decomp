@@ -40,7 +40,7 @@ s32 kozuka_filter_hit_triangles(Hit *out, float *reference, float *low, float *h
     float height;
     Vec *vertices;
     int total;
-    mesh = D_01B0A070;
+    mesh = g_target_mdc;
     height = high[1] - low[1];
     if (trim_height == 1)
         height = low[1] + height * 0.9f;

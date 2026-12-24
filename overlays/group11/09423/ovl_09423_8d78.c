@@ -11,10 +11,10 @@ typedef struct {
     void *p04;
     void *p08;
 } Ovl9423Msg_09423_8d78;
-extern EgoClass g_ovl_vtbl_18a0; /* EgoMulVec */
+extern EgoClass g_ego_mul_vec_class; /* EgoMulVec */
 extern void EgoNode_attach(Ovl9423Msg_09423_8d78 *msg);
 void EgoMulVec_init(Ovl9423Msg_09423_8d78 *msg) {
-    msg->obj->klass = &g_ovl_vtbl_18a0;
+    msg->obj->klass = &g_ego_mul_vec_class;
     EgoNode_attach(msg);
     msg->obj->p40 = msg->p08;
     msg->obj->f30 = 1.0f;

@@ -2,7 +2,7 @@
 /* Shared 09053-family helper (TU rank 13, 215 containers): motion script step. */
 #include "p8_overlay.h"
 
-extern int D_01B00788; /* Packed battle character id and kind. */
+extern int g_targets_effect_id; /* Packed battle character id and kind. */
 extern int MsEffectCheckMotion(int);
 extern int Ch_GetWaitMotion(void *);
 extern void effect_motion_seq_set_speed(P8Motion *, int);
@@ -56,7 +56,7 @@ int effect_motion_seq_update(P8Motion *m)
             effect_target_cloth_reset(m->id);
             continue;
         case -5:
-            MsEffectPlayEndMotion(D_01B00788);
+            MsEffectPlayEndMotion(g_targets_effect_id);
             wait_val = 1;
             break;
         case -1:

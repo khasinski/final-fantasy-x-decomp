@@ -65,27 +65,27 @@ typedef struct {
     s32 w228C;
 } Work9633;
 
-extern u8 D_01C501C0[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B007D0[];
-extern EffectScriptWord D_01B00C20[];
-extern ObjF98 D_01B00F98;
-extern u8 *D_01B011A4;
-extern P8PppMgr D_01B0A0E8;
-extern s32 D_01B0A128;
-extern u8 *D_01B0A12C;
-extern EffectScript D_01B0A130;
-extern EffectScript D_01B0A190;
-extern P8Motion D_01B0A1F0;
-extern s32 D_01B0A204;
-extern P8Motion D_01B0A210;
-extern s32 D_01B0A224;
-extern P8Motion D_01B0A230;
-extern s32 D_01B0A244;
-extern P8Motion D_01B0A250;
-extern s32 D_01B0A264;
-extern Work9633 *D_01B0A270;
-extern u8 *D_01B0A274;
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScriptWord g_camera_script_code[];
+extern ObjF98 g_targets;
+extern u8 *g_shape_packet_ptr;
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern P8Motion g_unused_motion_seq;
+extern s32 g_unused_motion_seq_done;
+extern P8Motion g_left_sister_motion_seq;
+extern s32 g_left_sister_motion_seq_done;
+extern P8Motion g_center_sister_motion_seq;
+extern s32 g_center_sister_motion_seq_done;
+extern P8Motion g_right_sister_motion_seq;
+extern s32 g_right_sister_motion_seq_done;
+extern Work9633 *g_scene_work;
+extern u8 *g_shape_packet_buf;
 
 extern s32 effect_target_get_chr_id(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -133,14 +133,14 @@ s32 dark_magus_summon_scene_init(void)
     P8PppMgr *mgr;
     P8Task *t;
 
-    op_oef2_set2(D_01BEB920);
-    p = D_01C501C0;
-    D_01B0A128 = 0;
-    D_01B0A12C = p + 0x40000;
-    D_01B0A274 = p + 0x140000;
-    D_01B0A270 = (Work9633 *)(p + 0x1A0000);
+    op_oef2_set2(g_tex_se_oef2_data);
+    p = g_work_mem;
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = p + 0x40000;
+    g_shape_packet_buf = p + 0x140000;
+    g_scene_work = (Work9633 *)(p + 0x1A0000);
 
-    f98 = &D_01B00F98;
+    f98 = &g_targets;
     id = effect_target_get_chr_id(-1);
     f98->b15 = --id;
     f98->arr44[id] = (uptr)MsGetChrHandle(id);
@@ -148,13 +148,13 @@ s32 dark_magus_summon_scene_init(void)
     f98->arr44[id] = (uptr)MsGetChrHandle(id);
     f98->w04 = 3;
 
-    mgr = &D_01B0A0E8;
-    mgr->cfg = P8ParticleConfig(D_01B0F9E0, 0);
-    particle_mgr_init(mgr, D_01B00040, p, 0x40000);
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, p, 0x40000);
     dark_magus_summon_work_init();
     magus_summon_camera_init();
-    effect_script_start(&D_01B0A130, D_01B007D0);
-    effect_script_start(&D_01B0A190, D_01B00C20);
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
 
     t = effect_task_alloc(dark_magus_summon_script_task);
@@ -171,13 +171,13 @@ s32 dark_magus_summon_scene_init(void)
 
 void dark_magus_summon_script_task(P8Task *a0)
 {
-    Work9633 *w = D_01B0A270;
+    Work9633 *w = g_scene_work;
     s32 r;
 
     shape_draw_work_reset();
-    D_01B011A4 = D_01B0A274;
-    r = effect_script_run(&D_01B0A130);
-    effect_script_run(&D_01B0A190);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    r = effect_script_run(&g_scene_script);
+    effect_script_run(&g_camera_script);
     if (r == 0) {
         copy_vec(w->v17F0, w->v1950);
         copy_vec(w->v1830, w->v1970);
@@ -185,10 +185,10 @@ void dark_magus_summon_script_task(P8Task *a0)
         copy_vec(w->v18B0, w->v19B0);
         copy_vec(w->v18F0, w->v19D0);
         copy_vec(w->v1930, w->v19F0);
-        effect_motion_seq_update(&D_01B0A1F0);
-        effect_motion_seq_update(&D_01B0A210);
-        effect_motion_seq_update(&D_01B0A230);
-        effect_motion_seq_update(&D_01B0A250);
+        effect_motion_seq_update(&g_unused_motion_seq);
+        effect_motion_seq_update(&g_left_sister_motion_seq);
+        effect_motion_seq_update(&g_center_sister_motion_seq);
+        effect_motion_seq_update(&g_right_sister_motion_seq);
         effect_camera_update_all();
     } else {
         w->w228C = 1;
@@ -199,9 +199,9 @@ void dark_magus_summon_script_task(P8Task *a0)
 
 void magus_summon_particles_task(P8Task *task)
 {
-    Work9633 *w = D_01B0A270;
-    if (particle_mgr_update(&D_01B0A0E8, D_01B0A12C) == 1 && w->w228C == 1) {
-        MsEffectTerminate(D_01B0A0E0);
+    Work9633 *w = g_scene_work;
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->w228C == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }
 
@@ -212,7 +212,7 @@ void dark_magus_summon_work_init(void)
     Work9633 *w;
     float *p10;
 
-    w = D_01B0A270;
+    w = g_scene_work;
     effect_target_get_pos(-1, v00, 0);
     copy_vec(w->v1A00, v00);
     v10[0] = 0.0f;
@@ -250,15 +250,15 @@ void dark_magus_summon_work_init(void)
 
     w->w228C = 0;
     w->f2270 = v10[1];
-    D_01B0A204 = 1;
-    D_01B0A224 = 1;
-    D_01B0A244 = 1;
-    D_01B0A264 = 1;
+    g_unused_motion_seq_done = 1;
+    g_left_sister_motion_seq_done = 1;
+    g_center_sister_motion_seq_done = 1;
+    g_right_sister_motion_seq_done = 1;
 }
 
 void magus_summon_camera_init(void)
 {
-    Work9633 *w = D_01B0A270;
+    Work9633 *w = g_scene_work;
     EffectCamera *m;
 
     effect_camera_init(0);
@@ -290,8 +290,8 @@ void magus_summon_load_sisters(void)
 
 void magus_summon_spawn_sisters_hidden(void)
 {
-    Work9633 *w = D_01B0A270;
-    ObjF98 *f98 = &D_01B00F98;
+    Work9633 *w = g_scene_work;
+    ObjF98 *f98 = &g_targets;
     void *p;
 
     p = effect_chr_alloc_with_mgrp(0x301A);
@@ -341,7 +341,7 @@ void magus_summon_spawn_sisters_hidden(void)
 
 void dark_magus_summon_brighten_flash(void)
 {
-    Work9633 *w = D_01B0A270;
+    Work9633 *w = g_scene_work;
     ColorTrack *a;
 
     effect_screen_fade_gray_start(w->b1BB0, 1, 0, 1.0f, 1.2f);
@@ -362,7 +362,7 @@ void dark_magus_summon_brighten_flash(void)
 
 void magus_summon_flash_white_short(void)
 {
-    Work9633 *w = D_01B0A270;
+    Work9633 *w = g_scene_work;
     ColorTrack *a = &w->objA[0];
 
     a->end[2] = 0xFF;

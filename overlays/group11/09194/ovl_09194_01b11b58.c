@@ -19,17 +19,17 @@ typedef struct {
     void *p14;
 } Msg11B58;
 
-extern void func_01B12130(Msg11B58 *);
-extern void func_01B12108(void *);
+extern void EgoMat_init_base(Msg11B58 *);
+extern void ego_stub_return_arg(void *);
 
-void EgoChrMat_init(register Msg11B58 *s0)
+void EgoChrMat_init_base(register Msg11B58 *s0)
 {
     Node11B58 *n = s0->node;
 
-    func_01B12130(s0);
-    func_01B12108(s0->p0C);
-    func_01B12108(s0->p10);
-    func_01B12108(s0->p14);
+    EgoMat_init_base(s0);
+    ego_stub_return_arg(s0->p0C);
+    ego_stub_return_arg(s0->p10);
+    ego_stub_return_arg(s0->p14);
     n->p140 = s0->p0C;
     n->p148 = s0->p10;
     n->p144 = s0->p14;
