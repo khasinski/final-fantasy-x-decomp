@@ -651,8 +651,8 @@ void Sg_DrawSetEnvironmentInit(void)
 {
     s32 col[4];
 
-    g_SgVramAddrDraw = (D_00307F2C & 1) ? 0 : 0x34000;
-    g_SgVramAddrDisp = (D_00307F2C & 1) ? 0x34000 : 0;
+    g_SgVramAddrDraw = (g_SgFrameCount & 1) ? 0 : 0x34000;
+    g_SgVramAddrDisp = (g_SgFrameCount & 1) ? 0x34000 : 0;
     if (g_SgClearIgnoreZFlag != 0) {
         g_SgDrawTargetPrev = -1;
         g_SgClearIgnoreZFlag = 0;
@@ -691,14 +691,14 @@ void Sg_DrawSetEnvironmentInit(void)
     }
     Sg_GsEnd();
     Sg_GsSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 s32 Sg_DrawSetEnvironmentInitMovie(void)
 {
     s32 pad[4];
 
-    g_SgVramAddrDraw = (D_00307F2C & 1) ? 0 : (g_SgScreenWidth * g_SgScreenHeight);
+    g_SgVramAddrDraw = (g_SgFrameCount & 1) ? 0 : (g_SgScreenWidth * g_SgScreenHeight);
     Sg_GsSetPacket(g_SgDrawEnvPacket);
     Sg_GsStart();
     Sg_GsFRAME((u32)g_SgVramAddrDraw >> 0xB, 0);
@@ -711,7 +711,7 @@ s32 Sg_DrawSetEnvironmentInitMovie(void)
     Sg_GsZBUF2(1);
     Sg_GsEnd();
     Sg_GsSync();
-    return func_002DA610(0, 0);
+    return sceGsSyncPath(0, 0);
 }
 
 void Sg_DrawSetEnvironment(int screen)

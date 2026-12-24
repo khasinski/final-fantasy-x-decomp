@@ -28,8 +28,8 @@ typedef struct {
 
 /* Both overlays reserve zero-filled storage before the next resource. */
 extern u8 STRIP_HEADER[] __attribute__((aligned(16)));
-extern void *D_01B00048;
-extern Matrix D_01B00980, D_01B00A00, D_01B009C0, D_01B008D0;
+extern void *g_ego_packet_ptr;
+extern Matrix g_ego_camera_mtx, g_ego_world_screen_mtx, g_ego_screen_mtx, g_root_world_mtx;
 extern u32 g_SgPacketPtr;
 extern void QUERY_TRAIL(TrailQuery *);
 extern float frnd(void);
@@ -227,7 +227,7 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     sceVu0CopyVector(&last, (EgoFloat4 *)q.points[1] + q.count[1] - 1);
     last.w = 1.0f;
     sceVu0CopyVector(&tip, e->tip->world[3]);
-    sceVu0MulMatrix(world, D_01B00A00, trailWorldMatrix(e));
+    sceVu0MulMatrix(world, g_ego_world_screen_mtx, trailWorldMatrix(e));
     opacity = e->stripOpacity;
     colors[1].w = opacity * 0.1875f;
     strip.colors[0] = &colors[0];
@@ -245,7 +245,7 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     strip.colors[1] = &colors[1];
     colors[2].x = 0;
     strip.colors[2] = &colors[2];
-    strip.projection = &D_01B00980;
+    strip.projection = &g_ego_camera_mtx;
     width = (frnd() - 1.0f) * 0.3f + 0.1f;
     strip.width = width;
     strip.tip[0] = tip.x;
@@ -265,14 +265,14 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     draw.offset = 0;
     draw.data = (u8 *)header + header->na;
     draw.zero40 = 0;
-    draw.matrix[0] = D_01B009C0;
+    draw.matrix[0] = g_ego_screen_mtx;
     draw.context = g_SgPacketPtr;
-    draw.matrix44 = D_01B009C0;
-    draw.matrix[1] = D_01B009C0;
+    draw.matrix44 = g_ego_screen_mtx;
+    draw.matrix[1] = g_ego_screen_mtx;
     draw.rgba = 0x80808080;
-    draw.light = D_01B008D0;
-    draw.matrix[2] = D_01B009C0;
-    draw.matrix[3] = D_01B009C0;
-    draw.packet = D_01B00048;
-    D_01B00048 = op1_md_draw(header, &draw);
+    draw.light = g_root_world_mtx;
+    draw.matrix[2] = g_ego_screen_mtx;
+    draw.matrix[3] = g_ego_screen_mtx;
+    draw.packet = g_ego_packet_ptr;
+    g_ego_packet_ptr = op1_md_draw(header, &draw);
 }

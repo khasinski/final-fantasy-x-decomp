@@ -19,7 +19,7 @@ typedef union {
 #include "textured_mesh_geometry.h"
 
 extern void *Sg_PacketGetPtr(void);
-extern void func_002DA610(int, int);
+extern void sceGsSyncPath(int, int);
 struct Oef2Hdr;
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern struct Oef2Hdr TEXTURE_TABLE;
@@ -79,7 +79,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     Triangle *tri;
     Vec *vertices, *projected;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
@@ -183,7 +183,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
                     WRITE_VERTEX(24, 2);
                     p = q;
                     if (++cnt >= 20) {
-                        func_002DA610(0, 0);
+                        sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
@@ -199,7 +199,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
                 pkt->q = 0;
                 pkt->w[0] = (cnt * 23) | 0x70000000;
                 cnt = 0;
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
@@ -210,5 +210,5 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
             }
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

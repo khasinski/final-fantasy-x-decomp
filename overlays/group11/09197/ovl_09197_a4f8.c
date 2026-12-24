@@ -1,10 +1,10 @@
 #include "p6_reserve.inc"
 
-extern EgoClass D_01B08C10; /* EgoRing */
+extern EgoClass g_ego_ring_class; /* EgoRing */
 
 void EgoRing_init(EgoRingInit *a)
 {
-    EgoAttachRing(a, &D_01B08C10);
+    EgoAttachRing(a, &g_ego_ring_class);
 }
 
 void EgoRing_reserve(EgoReservation *a)

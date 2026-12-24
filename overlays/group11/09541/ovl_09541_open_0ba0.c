@@ -8,32 +8,32 @@
 #include "externs.h"
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
-extern void *D_01B003CC;
-extern int D_01B003D0;
-extern u8 D_01B003E0[];
-extern char D_01B02338[];
+extern void *g_ppp_packet_buf;
+extern int g_effect_id;
+extern u8 g_particle_heap_mgr[];
+extern char g_msg_effect_terminate_time[];
 
-extern int func_01B010B8(const char *, int);
+extern int effect_debug_log(const char *, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 int bevelle_transform_update(void)
 {
-    if (D_01B003C4 == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = D_01B003E0;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B003CC;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        timed_effect_ring_update(D_01B004B0);
+        timed_effect_ring_update(g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end(D_01B004B0);
-        func_01B010B8(D_01B02338, D_01B00490);
-        MsEffectTerminate(D_01B003D0);
+        timed_effect_ring_end(g_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B00490++;
+    g_effect_frame++;
     return 1;
 }

@@ -27,13 +27,13 @@ typedef struct {
     ModelTrailSet set;
 } Ovl09631Work_09631_2c88;
 
-extern Ovl09631Work_09631_2c88 *D_01B0A1E0;
+extern Ovl09631Work_09631_2c88 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void bahamut_summon_draw_fading_model(void);
 
 void bahamut_summon_descent_spin_step(void) {
-    Ovl09631Work_09631_2c88 *w = D_01B0A1E0;
+    Ovl09631Work_09631_2c88 *w = g_scene_work;
     s32 i;
 
     w->fA84 -= w->fA94;
@@ -53,7 +53,7 @@ void bahamut_summon_descent_spin_step(void) {
 }
 
 void bahamut_summon_fading_model_task(void) {
-    Ovl09631Work_09631_2c88 *w = D_01B0A1E0;
+    Ovl09631Work_09631_2c88 *w = g_scene_work;
 
     if (w->set.fadeFrames > 0) {
         w->set.fadeFrames--;

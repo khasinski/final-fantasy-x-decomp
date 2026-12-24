@@ -29,7 +29,7 @@ typedef struct {
     u8 buffer[0x3CE0];
 } SideEffect;
 
-extern PairPalette D_01B004F0[];
+extern PairPalette g_beam_path_cfgs[];
 void power_wave_side_beam_task(EgoTaskCall *);
 void power_wave_side_beam_start(SideEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
 void power_wave_chr_glow_start(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);

@@ -186,10 +186,10 @@ int MsGetChrOrgCenterPos(int id, float *pos) {
             pos[2] = p[14];
         } else {
             MsGetChrPosFromBtlChr(c, pos);
-            if (D_003172F0.useDeathPosition != 0 && c->condition.bytes.death == 2) {
+            if (btl.useDeathPosition != 0 && c->condition.bytes.death == 2) {
                 pos[1] = c->deathPositionY;
             }
-            if (c->flying != 0 || D_003172F0.underwater != 0) {
+            if (c->flying != 0 || btl.underwater != 0) {
                 pos[1] += MsGetChrHeight(id) * 0.5f;
             }
         }

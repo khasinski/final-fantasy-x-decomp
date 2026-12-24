@@ -9,7 +9,7 @@ extern void effect_target_set_visible_appear(s32, s32);
 
 void shooting_star_eject_flight_task(P8Task *a0)
 {
-    SceneWork_09438 *work = D_01B09058;
+    SceneWork_09438 *work = g_scene_work;
     float *vel;
     float *pos;
     float *m;

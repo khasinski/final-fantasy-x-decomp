@@ -19,7 +19,7 @@ int op_file_read(const char *path, void *buffer);
 
 void opu_test_data_read(int unusedMode)
 {
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
 
     if (g_OpDebugMode != 0) {
         if (hw->h40 & OP_TEST_ENCOUNTER) {
@@ -111,7 +111,7 @@ static inline u32 opuPadTrigger(u32 *pad, u32 mask)
 
 void opu_debug_check(void)
 {
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
     u32 *pad;
     s32 flag;
     s32 reload;
@@ -152,8 +152,8 @@ void opu_debug_check(void)
         if (hw->h40 & OP_TEST_EXTRA) {
             mode = 1;
         }
-        obj0 = D_0054D5E8[0];
-        obj1 = D_0054D5E8[1];
+        obj0 = g_OpusPools[0];
+        obj1 = g_OpusPools[1];
         if (obj0 == 0) {
             return;
         }
@@ -196,7 +196,7 @@ do_reload:
                 {
                     struct Oef2Hdr *h0 = g_OpusHandlePool.cur;
                     opu_et_init();
-                    obj0 = D_0054D5E8[0];
+                    obj0 = g_OpusPools[0];
                     obj0->callbacks = &g_OpusCallbacks;
                     op_et_battle_init(h0);
                     op_et_ffx_init(g_OpusHandlePool.encounter);
@@ -490,7 +490,7 @@ s32 MsCameraGet(s32 a, s32 b, s32 c);
 int MsCameraFree(int h);
 
 void opd_camera_change(int a) {
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
 
     if (a != 0) {
         g_OpRuntimeState.cameraHandle = MsCameraGet(3, 0, 7);
@@ -518,7 +518,7 @@ void opd_camera_change(int a) {
 }
 
 void opu_et_release_particles(void) {
-    D_0054D5E8[0]->callbacks->pool.releaseParticles(0);
+    g_OpusPools[0]->callbacks->pool.releaseParticles(0);
 }
 
 void opus_ffxfocus_free_thunk(OpusPool *unusedPool) {
@@ -532,12 +532,12 @@ void func_0029B818(void) {
 }
 
 int op_et_battle_genko_counter_get(void) {
-    return D_0054D5E8[0]->genkoCounter;
+    return g_OpusPools[0]->genkoCounter;
 }
 
 int op_et_cue_busy_check(int a) {
     int r;
-    if (D_00703FF0.b[1] != 0) {
+    if (g_OpSysFlags.b[1] != 0) {
         r = -1;
     } else if (op_oef2_sound_cue_check(a) != 0) {
         r = -1;
@@ -557,7 +557,7 @@ typedef void (*EncounterUnitCall)(struct Oef2Hdr *, int, int, int);
 
 void op_et_encount_effect_on(int a, int b)
 {
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
 
     if (g_OpDebugMode == 0) {
         if (g_OpEtEncountOef2Hdr != 0) {
@@ -714,7 +714,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         break;
     case 0xA000:
         if (g_OpDebugMode != 0) {
-            HwRegs2008250 *hw = &D_2008250;
+            HwRegs2008250 *hw = &g_OpDebugControls;
             u32 *pad = &g_OpPad1State;
             if (g_OpOvlEffect != 0 ? (hw->h40 & OP_TEST_EXTRA) : (hw->h40 & OP_TEST_BATTLE)) {
                 if ((*pad & 0xA0) == 0xA0) {
@@ -1596,15 +1596,15 @@ u16 *opu_ffx(ScriptThread *th, u16 *pc)
 
     switch ((s16)(pc[1] - 1)) {
     case 0:
-        D_00703FF0.b[1] = 1;
+        g_OpSysFlags.b[1] = 1;
         pc += 2;
         break;
     case 1:
         pc += 2;
-        D_00703FF0.b[1] = 0;
+        g_OpSysFlags.b[1] = 0;
         break;
     case 2:
-        if (D_00703FF0.b[1] != 0) {
+        if (g_OpSysFlags.b[1] != 0) {
             th->yieldTicks = 1;
         } else {
             pc += 2;
@@ -1732,13 +1732,13 @@ void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target)
         GsEnvPacket *gs = &g_GsEnvInitPacket;
         pkt->restoreTex1 = gsEnvQuad(&gs->tex1);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     {
         DmaChannel *ch = g_OpDmaGif;
         u32 mask = 0x80000000U;
         sceDmaSend(ch, (void *)((uptr)pkt - mask));
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void MsGetMapCenter(float *out);
@@ -1753,7 +1753,7 @@ void opus_camera_limit(OpusPool *pool) {
     float v4[4];
     float dpt;
 
-    if ((s16)D_00703FF0.hC != 0) {
+    if ((s16)g_OpSysFlags.hC != 0) {
         MsGetMapCenter(v2);
         MsCameraGetPosNow(1, v0);
         MsCameraGetPosNow(0, v1);
@@ -1763,10 +1763,10 @@ void opus_camera_limit(OpusPool *pool) {
             float d;
 
             v3[1] = v0[1];
-            d = op_length_get(v0, v3) * (float)((s16)D_00703FF0.hC - 0x1000) * 0.00390625f;
+            d = op_length_get(v0, v3) * (float)((s16)g_OpSysFlags.hC - 0x1000) * 0.00390625f;
             MsCameraSetRect(cam, 1, v3);
             MsCameraSetScrDpt(cam, dpt - d);
-            if (g_OpDebugMode != 0 && D_2008250.b0B != 0) {
+            if (g_OpDebugMode != 0 && g_OpDebugControls.b0B != 0) {
                 op_flash_path3_forced(0x80800000, 0x48, 0);
             }
         }

@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u16 D_01B0BAE8[], D_01B0BAF0[], D_01B0BAF8[];
+extern u16 g_pad_hist[], g_pad_rept[], g_pad_trig[];
 
-u16 func_01B023D8(int i)
+u16 scene_pad_get_buttons(int i)
 {
-    return D_01B0BAE8[i];
+    return g_pad_hist[i];
 }

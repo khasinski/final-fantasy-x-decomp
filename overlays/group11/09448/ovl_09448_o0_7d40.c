@@ -8,7 +8,7 @@ typedef struct {
     ModelLight *obj;
 } EgoFadeArg;
 
-extern void func_01B08500(void *);
+extern void ego_bg_val_detach(void *);
 extern void yiSetFogColor(int *);
 
 void EgoBgVal_restore(register EgoFadeArg *arg)
@@ -16,7 +16,7 @@ void EgoBgVal_restore(register EgoFadeArg *arg)
     float one[4] __attribute__((aligned(16)));
     int amb[4] __attribute__((aligned(16)));
 
-    func_01B08500(arg->obj);
+    ego_bg_val_detach(arg->obj);
     OVL_ONE_FTOI0_OUT_SECOND(one, arg->obj->originalAmbient, amb);
     yiSetBackColor(arg->obj->originalColor);
     yiSetColorScale(one);

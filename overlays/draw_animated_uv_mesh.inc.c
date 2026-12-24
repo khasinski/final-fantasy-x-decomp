@@ -18,7 +18,7 @@ typedef union {
 #include "textured_mesh_geometry.h"
 
 extern void *Sg_PacketGetPtr(void);
-extern void func_002DA610(int, int);
+extern void sceGsSyncPath(int, int);
 extern void GET_PROJECTION_MATRICES(Matrix, Matrix);
 extern void PROJECT_VERTICES(Vec *, Vec *, int);
 
@@ -85,7 +85,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
 #define CAMERA cam
 #endif
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     /* Upload the blend and texture registers. */
@@ -103,7 +103,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
     p->d[0] = tex0;
     p->d[1] = 6;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 #ifndef MATERIAL_POSITION_SCALE
     cam = camera;
 #endif
@@ -232,7 +232,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
                     WRITE_VERTEX(24, 2);
 #endif
                     if (++cnt >= 20) {
-                        func_002DA610(0, 0);
+                        sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
@@ -248,7 +248,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
                 pkt->q = 0;
                 pkt->w[0] = (cnt * 10) | 0x70000000;
                 cnt = 0;
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
@@ -259,5 +259,5 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
             }
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

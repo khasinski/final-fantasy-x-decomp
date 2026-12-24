@@ -28,7 +28,7 @@ typedef struct {
     EgdBlur *parent;
 } Arg4E48_09317;
 
-extern EgoClass D_01B02890; /* EgdBlur */
+extern EgoClass g_egd_blur_class; /* EgdBlur */
 
 void EgdBlur_start_fade(Arg4DC8_09317 *a0)
 {
@@ -57,7 +57,7 @@ void EgdBlur_init(Arg4E48_09317 *a0)
     EgdBlur *n = a0->node;
     EgdBlur *p = a0->parent;
 
-    n->klass = &D_01B02890;
+    n->klass = &g_egd_blur_class;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

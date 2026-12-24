@@ -64,15 +64,15 @@ typedef union {
     } b;
 } OvlArgs;
 
-extern OvlG9D0 g_9d0;
-extern OvlG910 g_910;
-extern int g_4f0;
-extern int g_4f4;
-extern u8 g_8c8[];
-extern u8 g_8e8[];
+extern OvlG9D0 g_target_group;
+extern OvlG910 g_bg_light;
+extern int g_effect_id;
+extern int g_caster_id;
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
 
 extern void EgoTgts_init(void *);
-extern void func_01B08BB0(void *);
+extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void heat_blaster_burst_start(void *, void *, float);
@@ -93,20 +93,20 @@ void fira_fury_scene_task(OvlTask_09455_4050 *task)
     float inv;
 
     st = task->p04;
-    g9d0 = &g_9d0;
-    g910 = &g_910;
+    g9d0 = &g_target_group;
+    g910 = &g_bg_light;
     switch (st->state) {
     case 0:
         args.a.p00 = g9d0;
-        args.a.p04 = g_8c8;
-        args.a.w08 = g_4f0;
+        args.a.p04 = g_scene_root;
+        args.a.w08 = g_effect_id;
         args.a.w0C = 0;
         args.a.b10 = 1;
         EgoTgts_init(&args);
 
         args.b.p00 = g910;
-        args.b.p04 = g_8e8;
-        func_01B08BB0(&args);
+        args.b.p04 = g_effect_root;
+        EgoBgVal_init(&args);
 
         g910->f6C = 0.5f;
         g910->f68 = 0.5f;
@@ -124,7 +124,7 @@ void fira_fury_scene_task(OvlTask_09455_4050 *task)
     case 10:
         st->w44 = 0;
         for (i = 0; i < g9d0->count; i++) {
-            r = MsGetDamageInfo(g_4f4, *(int *)((u8 *)g9d0 + i * sizeof(OvlItem_09455_4050) + 0x74), &tmp, &tmp, &tmp);
+            r = MsGetDamageInfo(g_caster_id, *(int *)((u8 *)g9d0 + i * sizeof(OvlItem_09455_4050) + 0x74), &tmp, &tmp, &tmp);
             st->arr48[i] = r;
             st->w44 += r;
         }
@@ -148,7 +148,7 @@ void fira_fury_scene_task(OvlTask_09455_4050 *task)
                 }
                 heat_blaster_burst_start(&st->slots[i], &g9d0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
                 if (--st->w44 == 0) {
-                    MsEffectSetMotion(g_4f4, 0x6A);
+                    MsEffectSetMotion(g_caster_id, 0x6A);
                     st->w40 = 0;
                     st->state++;
                 } else {
@@ -173,8 +173,8 @@ void fira_fury_scene_task(OvlTask_09455_4050 *task)
         }
         break;
     case 10000:
-        if (MsEffectCheckMotion(g_4f4)) {
-            MsEffectEndMotion(g_4f4, 0);
+        if (MsEffectCheckMotion(g_caster_id)) {
+            MsEffectEndMotion(g_caster_id, 0);
             x = task->w00;
             EgoListItm_unlink(&x);
         }

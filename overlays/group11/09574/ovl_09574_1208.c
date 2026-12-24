@@ -4,25 +4,25 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p6_overlay.h"
-extern u8 D_01B8BC10[];
-extern Oef2Hdr D_01B04890;
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B006A8[];
-extern u8 D_01B00720[];
-extern u8 D_01B00930[];
-extern u8 D_01B00A40[];
+extern u8 g_work_mem[];
+extern Oef2Hdr g_effect_oef2_data;
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_motion_177_effect_timeline[];
+extern u8 g_motion_185_effect_timeline[];
+extern u8 g_motion_177_tt_scene[];
+extern u8 g_motion_185_tt_scene[];
 
-extern u8 *D_01B007C0;
-extern u8 *D_01B007C4;
-extern int D_01B007C8;
-extern Oef2Hdr *D_01B007CC;
-extern HeapCfg *D_01B007D8;
-extern HeapMgr D_01B007E0;
-extern int D_01B00914;
-extern int D_01B0091C;
-extern struct Chr *D_01B00920;
-extern int D_01B00924;
-extern int D_01B00928;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_caster_id;
+extern int g_target_id;
+extern struct Chr *g_target_chr;
+extern int g_caster_motion_variant;
+extern int g_stone_inflicted;
 
 extern int MsGetMotionNum(int);
 extern void timed_effect_ring_init_quiet(void *, void *, int);
@@ -35,9 +35,9 @@ static __inline__ void load_se(void **dst, void *res, int idx)
 static __inline__ void init_resources(u8 **work, int id, int *id_slot)
 {
     /* DEBT(ORDER): preserve the resource binding before arena initialization. */
-    *(Oef2Hdr *volatile *)&D_01B007CC = &D_01B04890;
-    *work = D_01B8BC10;
-    D_01B007C4 = D_01B8BC10 + 0x80000;
+    *(Oef2Hdr *volatile *)&g_effect_oef2 = &g_effect_oef2_data;
+    *work = g_work_mem;
+    g_ppp_packet_buf = g_work_mem + 0x80000;
     *id_slot = id;
 }
 
@@ -46,16 +46,16 @@ static __inline__ void finish_setup(int input)
     int value;
     int *out;
     int mode;
-    out = &D_01B00928;
+    out = &g_stone_inflicted;
     value = input;
-    mode = D_01B00924;
+    mode = g_caster_motion_variant;
     value >>= 2;
     value &= 1;
     *out = value;
     if (mode == 0) {
-        timed_effect_ring_init_quiet(D_01B00930, D_01B006A8, 5);
+        timed_effect_ring_init_quiet(g_motion_177_tt_scene, g_motion_177_effect_timeline, 5);
     } else {
-        timed_effect_ring_init_quiet(D_01B00A40, D_01B00720, 5);
+        timed_effect_ring_init_quiet(g_motion_185_tt_scene, g_motion_185_effect_timeline, 5);
     }
 }
 
@@ -66,28 +66,28 @@ int blaster_beam_init(int a0)
     u8 *p;
     int v;
 
-    init_resources(&D_01B007C0, a0, &D_01B007C8);
-    op_oef2_set2((char *)&D_01B04890);
-    op_oef2_tex_clut_cue_multi(D_01B007CC, 0, 1000, 0x2000);
-    op_oef2_sound_cue_multi(D_01B007CC, 0, 1000, 0x2000);
-    load_se(&D_01B007D0, D_01B007CC, 0);
-    load_se(&D_01B007D4, D_01B007CC, 1);
-    D_01B007D8 = op_oef2_a_get(D_01B007CC, 8, 0);
-    _pppInitData(D_01B007D8, D_01B00040);
-    pppInitEnv(&D_01B007E0, D_01B007D8, D_01B007C0, 0x80000);
-    BindParticleResources(&D_01B007E0, D_01B007D8);
-    D_01B00914 = MsGetEff2Chr(D_01B007C8);
-    D_01B00918 = MsGetChrHandle(D_01B00914);
-    p = MsGetTargetList(D_01B007C8, &sp00);
-    D_01B0091C = *p;
-    D_01B00920 = MsGetChrHandle(D_01B0091C);
-    v = MsGetMotionNum(D_01B00914);
+    init_resources(&g_particle_heap_buf, a0, &g_effect_id);
+    op_oef2_set2((char *)&g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    load_se(&g_beam_sound_cue, g_effect_oef2, 0);
+    load_se(&g_hit_sound_cue, g_effect_oef2, 1);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    g_caster_id = MsGetEff2Chr(g_effect_id);
+    g_caster_chr = MsGetChrHandle(g_caster_id);
+    p = MsGetTargetList(g_effect_id, &sp00);
+    g_target_id = *p;
+    g_target_chr = MsGetChrHandle(g_target_id);
+    v = MsGetMotionNum(g_caster_id);
     if (v == 0xB1) {
-        D_01B00924 = 0;
+        g_caster_motion_variant = 0;
     } else if (v == 0xB9) {
-        D_01B00924 = 1;
+        g_caster_motion_variant = 1;
     }
-    MsGetDamageStatus(D_01B007C8, D_01B0091C, &sp04, 0, 0, 0, 0, 0);
+    MsGetDamageStatus(g_effect_id, g_target_id, &sp04, 0, 0, 0, 0, 0);
     finish_setup(sp04);
     return 1;
 }

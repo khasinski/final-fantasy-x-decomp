@@ -23,19 +23,19 @@ typedef struct {
     u16 count;
 } ObjD30;
 
-extern int D_01B00044;
-extern u8 D_01B0084C;
-extern int D_01B00900;
-extern u8 D_01B00AB0[];
-extern int D_01B00CD0;
-extern ObjCD8 D_01B00CD8;
-extern u8 D_01B00CF0[];
-extern ObjD30 D_01B00D30;
-extern void *D_01B1C130[];
+extern int g_start_state;
+extern u8 g_ego_visit_mark;
+extern int g_effect_id;
+extern u8 g_root_mat[];
+extern int g_precam_task_tag_flags;
+extern ObjCD8 g_task_tag;
+extern u8 g_scene_root[];
+extern ObjD30 g_effect_root;
+extern void *g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
 
 extern void ego_sync_camera_and_pause(void);
-extern void func_01B16E20(MsgDB18 *);
+extern void EgoStdMat_visit_thunk(MsgDB18 *);
 extern void EgoTaskTag_run_tasks(MsgDB18B *);
 extern void EgoCtrl_visit(MsgDB18 *);
 
@@ -44,31 +44,31 @@ int ego_effect_tick(void)
     MsgDB18 m0;
     MsgDB18B m1;
 
-    if (D_01B00044 < 4) {
+    if (g_start_state < 4) {
         return 0;
     }
 
-    g_PppCurrentHeapMgr = D_01B1C130;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     ego_sync_camera_and_pause();
 
-    m0.p0 = D_01B00AB0;
-    m0.tag = D_01B0084C;
-    func_01B16E20(&m0);
+    m0.p0 = g_root_mat;
+    m0.tag = g_ego_visit_mark;
+    EgoStdMat_visit_thunk(&m0);
 
-    m1.p0 = &D_01B00CD8;
+    m1.p0 = &g_task_tag;
     EgoTaskTag_run_tasks(&m1);
 
-    m0.p0 = D_01B00CF0;
-    m0.tag = D_01B0084C;
+    m0.p0 = g_scene_root;
+    m0.tag = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
 
-    m0.p0 = &D_01B00D30;
-    m0.tag = D_01B0084C;
+    m0.p0 = &g_effect_root;
+    m0.tag = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
 
-    if (D_01B00CD8.f10 & D_01B00CD0) {
-        if (D_01B00D30.count == 0) {
-            MsEffectTerminate(D_01B00900);
+    if (g_task_tag.f10 & g_precam_task_tag_flags) {
+        if (g_effect_root.count == 0) {
+            MsEffectTerminate(g_effect_id);
         }
     }
 

@@ -7,17 +7,17 @@ typedef struct {
     int situation;
 } EgoChrDrawInit;
 
-extern EgoClass g_vt_f810; /* EgoChrDraw */
+extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 
 void EgoChrDraw_init_simple(EgoChrDrawInit *arg)
 {
     EgoChrDraw *draw = arg->draw;
 
-    EgoAttachNode(&draw->node, arg->parent, &g_vt_f810);
+    EgoAttachNode(&draw->node, arg->parent, &g_ego_chr_draw_class);
     draw->situation = arg->situation;
 }
 
-void func_01B0F878(void)
+void EgoChrDraw_free(void)
 {
 }
 

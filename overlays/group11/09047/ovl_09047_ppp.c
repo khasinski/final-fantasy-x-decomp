@@ -5,16 +5,16 @@
  * The TU's third function (func_01B0AE50) uses VU0 macro instructions (lqc2/vitof0/vdiv/
  * vmulq/vftoi12/sqc2, inline asm in the original) and is not part of this unit. */
 
-void func_01B0B230(EgoStdMat *a);
+void EgoNdPart_init_stub(EgoStdMat *a);
 void EgoNode_attach(EgoPartArg *a);
 
-void EgoNdPart_init(register EgoPartArg *a)
+void EgoNdPart_init_base(register EgoPartArg *a)
 {
     EgoNdPart *obj = a->obj;
     EgoFloat4 *scale;
 
     EgoNode_attach(a);
-    func_01B0B230(a->transform);
+    EgoNdPart_init_stub(a->transform);
     obj->transform = a->transform;
     obj->heap = a->heap;
     obj->flags = 0;

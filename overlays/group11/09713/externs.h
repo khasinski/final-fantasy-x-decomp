@@ -3,13 +3,13 @@
 
 /* Shared extern declarations for overlay container 09713. */
 extern void *g_PppCurrentHeapMgr;
-extern unsigned char D_01B005F8[];
-extern unsigned char *D_01B0088C;
-extern void *D_01B0089C;
-extern int D_01B008B0;
-extern void *D_01B00A60;
-extern void *D_01B00A64;
-extern unsigned char D_01B00AB0[];
+extern unsigned char g_particle_heap_mgr[];
+extern unsigned char *g_anim_particle_packet_buf;
+extern void *g_effect_oef2;
+extern int g_effect_frame;
+extern void *g_tail_red_shape_anim;
+extern void *g_tail_white_shape_anim;
+extern unsigned char g_tail_particle_pool[];
 extern char D_01B02B78[];
 extern char D_STR[];
 struct PppMngFull;

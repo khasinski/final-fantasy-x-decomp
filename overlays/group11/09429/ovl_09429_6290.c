@@ -3,8 +3,8 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern AttachedParticle *g_b5fc;
-extern ShapeDrawParams g_0930;
+extern AttachedParticle *g_attached_particle_pool;
+extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void effect_target_get_bone_pos(int, int, float *, float *);
@@ -23,14 +23,14 @@ void attached_particle_pool_update(P8Task *task)
     int i;
     int count;
 
-    p = g_b5fc;
+    p = g_attached_particle_pool;
     count = 0;
     effect_copy_screen_camera_mtx(m1, m2);
-    ctx = &g_0930;
+    ctx = &g_shape_draw_work;
     ctx->matrix = m3;
     sceVu0UnitMatrix(m0);
 
-    for (i = 0; i < g_b604; i++, p++) {
+    for (i = 0; i < g_attached_particle_pool_size; i++, p++) {
         float scale;
         float *angp;
         float ang;
@@ -140,5 +140,5 @@ void attached_particle_pool_update(P8Task *task)
             }
         }
     }
-    g_b608 = count;
+    g_active_particle_count = count;
 }

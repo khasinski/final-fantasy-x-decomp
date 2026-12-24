@@ -33,7 +33,7 @@ typedef struct Arg4AE0 {
     float f10;
 } Arg4AE0;
 
-extern EgoClass D_01B02128; /* EgoGoTgt */
+extern EgoClass g_ego_go_tgt_class; /* EgoGoTgt */
 
 static inline void init_node(EgoGoTgt *n, EgoGoTgt *p, EgoClass *klass)
 {
@@ -62,7 +62,7 @@ void EgoGoTgt_init(Arg4AE0 *a0)
     EgoGoTgt *n = arg->node;
     EgoGoTgt *p = arg->parent;
 
-    n->klass = &D_01B02128;
+    n->klass = &g_ego_go_tgt_class;
     n->flag1A = 0xFF;
     n->head = n;
     n->tail = n;

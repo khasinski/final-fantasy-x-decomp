@@ -55,11 +55,11 @@ typedef struct {
     float *f08;
 } MsgF8C0;
 
-extern const Vec4F D_01B1C180;
-extern const Vec2F_09199_01b0f8c0 D_01B1C190;
-extern int D_01B00040;
-extern u8 D_01B00048[];
-extern u8 D_01B00C80[];
+extern const Vec4F g_arc_start_dir;
+extern const Vec2F_09199_01b0f8c0 g_arc_draw_scale;
+extern int g_update_paused;
+extern u8 g_ego_packet_ptr[];
+extern u8 g_ego_world_screen_mtx[];
 
 extern void EgoThCst_add_bp(void *);
 extern void KeThCp_Update(void *);
@@ -103,9 +103,9 @@ static inline void ego_th_cst_add_bp(EgoThCst *node, u8 *position, float *direct
 void EgoThCst_visit(CtxF8C0 *a0)
 {
     u8 unused[0x40];
-    Vec4F vec = D_01B1C180;
+    Vec4F vec = g_arc_start_dir;
     KeThCpArg arg;
-    Vec2F_09199_01b0f8c0 scale = D_01B1C190;
+    Vec2F_09199_01b0f8c0 scale = g_arc_draw_scale;
     (void)unused;
 
     iter_children(a0);
@@ -124,9 +124,9 @@ void EgoThCst_visit(CtxF8C0 *a0)
         arg.f10 = (float *)(s0->f44 + 0x20);
         arg.f14 = vec.v;
         arg.f00 = s0->f30;
-        if (D_01B00040 == 0) {
+        if (g_update_paused == 0) {
             KeThCp_Update(&arg);
         }
-        KeThCp_Draw(s0->f30, D_01B00C80, scale.v, s0->f40, D_01B00048, 0x48, 0x51801UL, s0->f20);
+        KeThCp_Draw(s0->f30, g_ego_world_screen_mtx, scale.v, s0->f40, g_ego_packet_ptr, 0x48, 0x51801UL, s0->f20);
     }
 }

@@ -17,14 +17,14 @@ typedef struct {
     u8 flags;           /* 0x04 */
 } Ovl9141Arg7210;
 
-extern void func_01B074F0(Ovl9141Arg7210 *arg);
+extern void EgoVec_visit(Ovl9141Arg7210 *arg);
 extern void MsGetChrCenterPos(u8 idx, float *v);
 
 void EgoChrPos_visit(register Ovl9141Arg7210 *arg)
 {
     Ovl9141Data7210 *d;
 
-    func_01B074F0(arg);
+    EgoVec_visit(arg);
     if ((u8)(arg->flags & 1) == 0) {
         return;
     }

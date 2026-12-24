@@ -13,9 +13,9 @@ typedef union {
     float values[4];
 } Vec;
 
-extern unsigned long D_006F2D10;
-extern float D_01B00840[4][4];  /* camera matrix */
-extern VecCopy D_01B701D0;
+extern unsigned long g_GsEnvZbufEntry;
+extern float g_ego_world_screen_mtx[4][4];  /* camera matrix */
+extern VecCopy g_vec4_ones;
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
@@ -86,8 +86,8 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
         return;
     }
 
-    color.copy = D_01B701D0;
-    scale.copy = D_01B701D0;
+    color.copy = g_vec4_ones;
+    scale.copy = g_vec4_ones;
 
     if (ovr->flags & CHR_OVR_LOAD_TEXTURE) {
         Ch_TextureLoadImage(ovr->source->chr, -1);
@@ -111,14 +111,14 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
     vec_transform(lightDirections[1], matrix);
     vec_transform(lightDirections[2], matrix);
 
-    sceVu0MulMatrix(matrix, D_01B00840, ovr->transform->mA0);
+    sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, ovr->transform->mA0);
 
     dataScale = Ch_GetDataScale(ovr->source->chr);
     scale.values[3] = dataScale;
 
     ctx.q08 = *(unsigned long *)ovr->tex0;
     ctx.payload = (ChrPayload *)ovr->model;
-    ctx.q58 = D_006F2D10;
+    ctx.q58 = g_GsEnvZbufEntry;
     ctx.col = &color;
     ctx.f54 = ovr->height * dataScale * 10.0f;
     ctx.scl = &scale;

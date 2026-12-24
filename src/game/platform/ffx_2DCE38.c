@@ -123,7 +123,7 @@ INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixX);
 
 INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixY);
 #else
-extern float D_00566300[4]; /* Taylor coefficients of the sine: x^9, x^7, x^5, x^3 */
+extern float g_Vu0SinCoeffs[4]; /* Taylor coefficients of the sine: x^9, x^7, x^5, x^3 */
 
 /* sine and cosine of an angle, from x = pi / 2 - |angle| and the sign of the angle */
 static inline void libvu0_ecossin(float x, int negative, float *sine, float *cosine)
@@ -135,7 +135,7 @@ static inline void libvu0_ecossin(float x, int negative, float *sine, float *cos
     int i;
 
     for (i = 3; i >= 0; i--) {
-        sum += D_00566300[i] * power;
+        sum += g_Vu0SinCoeffs[i] * power;
         power *= square;
     }
     root = vu0m_sqrt(1.0f - sum * sum);
@@ -342,7 +342,7 @@ int sceVu0ClipScreen3(void *a, void *b, void *c)
     return libvu0_clip_screen3(a, b, c);
 }
 
-int func_002DDA58(const void *lower, const void *upper, const void *matrix, const void *vertices, int count)
+int sceVu0ClipAll(const void *lower, const void *upper, const void *matrix, const void *vertices, int count)
 {
     int flags;
 
@@ -352,7 +352,7 @@ int func_002DDA58(const void *lower, const void *upper, const void *matrix, cons
 
 extern u_long128 _ffx_g_Vif0ResetPacket[2] __asm__("g_Vif0ResetPacket");
 
-void func_002DDAE8(void)
+void sceVpu0Reset(void)
 {
     *(volatile u32 *)0x10003830 = 0; /* volatile: VIF0_MARK (HW MMIO) */
     *(volatile u32 *)0x10003820 = 0; /* volatile: VIF0_ERR (HW MMIO) */

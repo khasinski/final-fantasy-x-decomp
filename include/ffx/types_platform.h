@@ -310,7 +310,7 @@ typedef union {
     GsFramePkt frame;
 } GsDmaPkt;
 
-/* Message window, one per slot of D_00668740 (state machine driven through the
+/* Message window, one per slot of g_TOMsgWindows (state machine driven through the
    handlers in fn[]: 0-4 are init, opening, scroll, close and clear of the message type, 5 is the one
    that TOControlMessage calls, 6-9 the last init, scroll, wait and close that ran). */
 struct TOMsgWindow;

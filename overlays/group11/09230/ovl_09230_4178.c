@@ -55,7 +55,7 @@ typedef struct Arg4178_09230 {
     int f1C;
 } Arg4178_09230;
 
-extern EgoClass D_01B020E0; /* EgoOvrMat */
+extern EgoClass g_ego_ovr_mat_class; /* EgoOvrMat */
 
 static inline void *scale_vec_1e6(void *v)
 {
@@ -69,7 +69,7 @@ void EgoOvrMat_init(Arg4178_09230 *a0)
     EgoOvrMat *n = arg->node;
     EgoOvrMat *p = arg->parent;
 
-    n->klass = &D_01B020E0;
+    n->klass = &g_ego_ovr_mat_class;
     n->flag1A = 0xFF;
     n->head = n;
     n->tail = n;

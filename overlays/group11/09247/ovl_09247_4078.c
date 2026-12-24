@@ -3,7 +3,7 @@
 #include "particle_node_config.h"
 #include "ovl_resident.h"
 
-extern EgoClass D_01B01FC0; /* EgoNdPartL */
+extern EgoClass g_ego_nd_part_l_class; /* EgoNdPartL */
 
 typedef struct {
     EffectNode *node;
@@ -42,14 +42,14 @@ void EgoNdPartL_start_scale_lerp(Arg4078 *arg) {
     ordered->duration = v;
 }
 
-void func_01B04120(void) {
+void EgoNdPartL_stub(void) {
 }
 
 void EgoNdPartL_init(Arg4128 *arg) {
     EffectNode *node = arg->node;
     EffectNode *parent = arg->parent;
 
-    node->klass = &D_01B01FC0;
+    node->klass = &g_ego_nd_part_l_class;
     node->tick = 0xFF;
     node->tail = node;
     node->child = node;

@@ -2,7 +2,7 @@
 void SHARED_FN(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int chr = D_00313CB0.targets[t->frame[t->sp].count];
+    int chr = g_RcefMainCtx.targets[t->frame[t->sp].count];
     rcefPlaySe(1);
     rcefObjAttachChrOpt(o, chr, 6);
     rcefObjSetMode(o, 0x10);
@@ -10,7 +10,7 @@ void SHARED_FN(W3Task *t)
     o->scale[1] = 0.18f;
     o->scale[2] = 0.18f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, SHARED_S1);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }

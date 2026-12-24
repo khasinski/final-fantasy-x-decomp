@@ -15,8 +15,8 @@ typedef struct {
     u8 pad52[0xE];
 } FlightParticle;
 
-extern P8PppMgr D_01B06078;
-extern P8PObj D_01B060C0[];
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_particles[];
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);

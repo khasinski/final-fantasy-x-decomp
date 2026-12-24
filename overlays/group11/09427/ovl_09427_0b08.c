@@ -2,13 +2,13 @@
 /* 09427 spawn helper (104 B). */
 
 extern u8 g_ovl_mgr[];
-extern P8PObj g_ovl_ctx;
+extern P8PObj g_ice_crack_particle;
 
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 
 void ice_crack_start_cb(void)
 {
-    P8PObj *ctx = &g_ovl_ctx;
+    P8PObj *ctx = &g_ice_crack_particle;
 
     particle_mgr_start(g_ovl_mgr, ctx, 0, 0, 1.0f, 0, 0);
     ctx->trans.v.w = 1.0f;

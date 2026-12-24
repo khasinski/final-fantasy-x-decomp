@@ -1,6 +1,6 @@
 #include "three_pass_mesh_state.h"
 
-extern MeshEffect09206 *D_01B0C888;
+extern MeshEffect09206 *g_scene_work;
 
 extern void shiva_summon_blend_draw_task(P8Task *);
 extern void effect_target_set_calc_norm(s32, s32);
@@ -9,7 +9,7 @@ extern void effect_task_enqueue(P8Task *);
 
 void shiva_summon_blend_draw_start(void)
 {
-    MeshEffect09206 *s0 = D_01B0C888;
+    MeshEffect09206 *s0 = g_scene_work;
     P8Task *t;
 
     s0->blend.finalWeight = 0;

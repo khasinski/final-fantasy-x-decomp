@@ -1,12 +1,12 @@
 #include "particle_bindings.h"
 #include "v6_runtime.h"
 
-extern PartPointers D_01B00260;
-extern HeapMgr D_01B0BEB0;
+extern PartPointers g_part_pointers;
+extern HeapMgr g_particle_heap_mgr;
 
 void opus_ovl_part_init_heap(OvlR6Obj *o)
 {
-    HeapMgr *m = &D_01B0BEB0;
+    HeapMgr *m = &g_particle_heap_mgr;
 
     if (m->res == 0) {
         pppInitEnv(m, 0, o->heapBuffer, o->heapSize);
@@ -18,5 +18,5 @@ void opus_ovl_part_init_heap(OvlR6Obj *o)
 
 void opus_ovl_part_bind_data(ScriptWork *work, void *context)
 {
-    bindPartData(&D_01B00260, work, context);
+    bindPartData(&g_part_pointers, work, context);
 }

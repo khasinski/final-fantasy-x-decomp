@@ -23,41 +23,41 @@ typedef struct SceneVector_09521_main0 {
 } __attribute__((aligned(8))) SceneVector_09521_main0;
 
 
-extern HeapCfg *D_01B0050C;
-extern HeapMgr D_01B00510;
-extern Slot80 D_01B00540;
-extern Slot80 D_01B005C0;
-extern Slot80 D_01B00640;
-extern Slot80 D_01B006C0;
-extern Slot80 D_01B00740;
-extern Slot80 D_01B007C0;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_bubble_part;
+extern Slot80 g_smallsplash_part;
+extern Slot80 g_splash_part;
+extern Slot80 g_headsplash_part;
+extern Slot80 g_smallsplash2_part;
+extern Slot80 g_jumpsplash_part;
 
-extern float D_01B18740[4];
-extern float D_01B18750[4];
-extern float D_01B18760[4];
-extern float D_01B18770[4];
-extern float D_01B18780[4];
-extern float D_01B18790[4];
+extern float g_bubble_pos[4];
+extern float g_smallsplash_base_pos[4];
+extern float g_splash_base_pos[4];
+extern float g_smallsplash2_base_pos[4];
+extern float g_headsplash_pos[4];
+extern float g_jumpsplash_pos[4];
 
 extern char D_01B1AF48[];
-extern char D_01B1AF58[];
-extern char D_01B1AF70[];
-extern char D_01B1AF88[];
-extern char D_01B1AFA0[];
-extern char D_01B1AFB0[];
-extern SceneVector_09521_main0 D_01B1AFC0;
-extern char D_01B1AFD0[];
-extern char D_01B1AFE8[];
-extern char D_01B1B000[];
-extern char D_01B1B018[];
-extern char D_01B1B030[];
-extern char D_01B1B048[];
+extern char g_msg_s1_bubble_close[];
+extern char g_msg_s2_smallsplash_init[];
+extern char g_msg_s2_smallsplash_close[];
+extern char g_msg_s2_splash_init[];
+extern char g_msg_s2_splash_close[];
+extern SceneVector_09521_main0 g_smallsplash2_fixed_pos;
+extern char g_msg_s2_smallsplash2_init[];
+extern char g_msg_s2_smallsplash2_close[];
+extern char g_msg_s3_headsplash_init[];
+extern char g_msg_s3_headsplash_close[];
+extern char g_msg_s4_jumpsplash_init[];
+extern char g_msg_s4_jumpsplash_close[];
 
 SpawnParticle_09521 *anim_particle_pool_alloc(void *, void *);
-int func_01B1A348(char *, ...);
+int effect_debug_log(char *, ...);
 struct Chr;
 
-int func_01B187B8(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
@@ -108,11 +108,11 @@ void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
 }
 
 #define SHARED_FN besaid_splash_bubble_init
-#define SHARED_S1 func_01B1A348
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B1AF48
-#define SHARED_S3 D_01B00510
-#define SHARED_S4 D_01B00540
-#define SHARED_S5 D_01B0050C
+#define SHARED_S3 g_particle_heap_mgr
+#define SHARED_S4 g_bubble_part
+#define SHARED_S5 g_particle_cfg
 #include "shared/func_01B18BE0_09521.inc.c"
 #include "ovl_globals.h"
 #include "externs.h"
@@ -125,65 +125,65 @@ void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
 
 int besaid_splash_bubble_update(void)
 {
-    Ch_ElemGetPos(D_01B181E0, 0x66, 0, (struct SceneVector_09521_main0 *)D_01B18740);
-    D_01B18740[1] -= 0.2f;
-    g_PppCurrentHeapMgr = &D_01B00510;
+    Ch_ElemGetPos(g_tidus_chr, 0x66, 0, (struct SceneVector_09521_main0 *)g_bubble_pos);
+    g_bubble_pos[1] -= 0.2f;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    D_01B00540.pose.position.x = D_01B18740[0];
-    D_01B00540.pose.position.y = D_01B18740[1];
-    D_01B00540.pose.position.z = D_01B18740[2];
-    pppSetMatrix(&D_01B00540);
+    g_bubble_part.pose.position.x = g_bubble_pos[0];
+    g_bubble_part.pose.position.y = g_bubble_pos[1];
+    g_bubble_part.pose.position.z = g_bubble_pos[2];
+    pppSetMatrix(&g_bubble_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppRunPart(&D_01B00540, PARTICLE_STEP_CALLBACKS);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppRunPart(&g_bubble_part, PARTICLE_STEP_CALLBACKS);
     return 1;
 }
 
 int besaid_splash_bubble_close(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppAllFreePObject(&D_01B00540);
-    func_01B1A348(D_01B1AF58, D_01B181E8);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_bubble_part);
+    effect_debug_log(g_msg_s1_bubble_close, g_effect_frame);
     return 1;
 }
 
 int besaid_splash_small_init(void)
 {
-    func_01B1A348(D_01B1AF70, D_01B181E8);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B005C0, 0x1000, PARTICLE_PART(D_01B0050C->parts, 6), 1);
-    D_01B005C0.pose.position.x = 0.0f;
-    D_01B005C0.pose.position.y = 0.0f;
-    D_01B005C0.pose.position.z = 0.0f;
-    D_01B005C0.pose.position.w = 1.0f;
-    D_01B005C0.pose.angles[0] = 0;
-    D_01B005C0.pose.angles[1] = 0;
-    D_01B005C0.pose.angles[2] = 0;
-    D_01B005C0.pose.angles[3] = 1;
-    D_01B005C0.pose.scale[2] = D_01B005C0.pose.scale[1] = D_01B005C0.pose.scale[0] = 0.03125f;
-    D_01B005C0.pose.scale[3] = 1.0f;
-    Ch_OptposGet(D_01B181E0, 6, D_01B18750);
+    effect_debug_log(g_msg_s2_smallsplash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_smallsplash_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 6), 1);
+    g_smallsplash_part.pose.position.x = 0.0f;
+    g_smallsplash_part.pose.position.y = 0.0f;
+    g_smallsplash_part.pose.position.z = 0.0f;
+    g_smallsplash_part.pose.position.w = 1.0f;
+    g_smallsplash_part.pose.angles[0] = 0;
+    g_smallsplash_part.pose.angles[1] = 0;
+    g_smallsplash_part.pose.angles[2] = 0;
+    g_smallsplash_part.pose.angles[3] = 1;
+    g_smallsplash_part.pose.scale[2] = g_smallsplash_part.pose.scale[1] = g_smallsplash_part.pose.scale[0] = 0.03125f;
+    g_smallsplash_part.pose.scale[3] = 1.0f;
+    Ch_OptposGet(g_tidus_chr, 6, g_smallsplash_base_pos);
     return 1;
 }
 
 int besaid_splash_small_update(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00510;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    D_01B005C0.pose.position.x = D_01B18750[0];
-    D_01B005C0.pose.position.y = D_01B18750[1] - 0.5f + 0.2f;
-    D_01B005C0.pose.position.z = D_01B18750[2] + 1.0f;
-    pppSetMatrix(&D_01B005C0);
+    g_smallsplash_part.pose.position.x = g_smallsplash_base_pos[0];
+    g_smallsplash_part.pose.position.y = g_smallsplash_base_pos[1] - 0.5f + 0.2f;
+    g_smallsplash_part.pose.position.z = g_smallsplash_base_pos[2] + 1.0f;
+    pppSetMatrix(&g_smallsplash_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    if (_pppRunPart(&D_01B005C0, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00510;
-        _pppAllFreePObject(&D_01B005C0);
-        func_01B1A348(D_01B1AF88);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_smallsplash_part, PARTICLE_STEP_CALLBACKS) != 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_smallsplash_part);
+        effect_debug_log(g_msg_s2_smallsplash_close);
         return 0;
     }
     return 1;
@@ -191,39 +191,39 @@ int besaid_splash_small_update(void)
 
 int besaid_splash_medium_init(void)
 {
-    func_01B1A348(D_01B1AFA0);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B00640, 0x1000, PARTICLE_PART(D_01B0050C->parts, 4), 1);
-    D_01B00640.pose.position.x = 0.0f;
-    D_01B00640.pose.position.y = 0.0f;
-    D_01B00640.pose.position.z = 0.0f;
-    D_01B00640.pose.position.w = 1.0f;
-    D_01B00640.pose.angles[0] = 0;
-    D_01B00640.pose.angles[1] = 0;
-    D_01B00640.pose.angles[2] = 0;
-    D_01B00640.pose.angles[3] = 1;
-    D_01B00640.pose.scale[2] = D_01B00640.pose.scale[1] = D_01B00640.pose.scale[0] = 0.0234375f;
-    D_01B00640.pose.scale[3] = 1.0f;
-    Ch_OptposGet(D_01B181E0, 6, D_01B18760);
+    effect_debug_log(g_msg_s2_splash_init);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_splash_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
+    g_splash_part.pose.position.x = 0.0f;
+    g_splash_part.pose.position.y = 0.0f;
+    g_splash_part.pose.position.z = 0.0f;
+    g_splash_part.pose.position.w = 1.0f;
+    g_splash_part.pose.angles[0] = 0;
+    g_splash_part.pose.angles[1] = 0;
+    g_splash_part.pose.angles[2] = 0;
+    g_splash_part.pose.angles[3] = 1;
+    g_splash_part.pose.scale[2] = g_splash_part.pose.scale[1] = g_splash_part.pose.scale[0] = 0.0234375f;
+    g_splash_part.pose.scale[3] = 1.0f;
+    Ch_OptposGet(g_tidus_chr, 6, g_splash_base_pos);
     return 1;
 }
 
 int besaid_splash_medium_update(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00510;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    D_01B00640.pose.position.x = D_01B18760[0];
-    D_01B00640.pose.position.y = D_01B18760[1] - 0.2f - 0.1f;
-    D_01B00640.pose.position.z = D_01B18760[2] + 1.0f;
-    pppSetMatrix(&D_01B00640);
+    g_splash_part.pose.position.x = g_splash_base_pos[0];
+    g_splash_part.pose.position.y = g_splash_base_pos[1] - 0.2f - 0.1f;
+    g_splash_part.pose.position.z = g_splash_base_pos[2] + 1.0f;
+    pppSetMatrix(&g_splash_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    if (_pppRunPart(&D_01B00640, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00510;
-        _pppAllFreePObject(&D_01B00640);
-        func_01B1A348(D_01B1AFB0);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_splash_part, PARTICLE_STEP_CALLBACKS) != 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_splash_part);
+        effect_debug_log(g_msg_s2_splash_close);
         return 0;
     }
     return 1;
@@ -233,45 +233,45 @@ int besaid_splash_small2_init(void)
 {
     float v0[4];
     float v1[4];
-    SceneVector_09521_main0 v2 = D_01B1AFC0;
+    SceneVector_09521_main0 v2 = g_smallsplash2_fixed_pos;
 
-    func_01B1A348(D_01B1AFD0);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B00740, 0x1000, PARTICLE_PART(D_01B0050C->parts, 7), 1);
-    D_01B00740.pose.position.x = 0.0f;
-    D_01B00740.pose.position.y = 0.0f;
-    D_01B00740.pose.position.z = 0.0f;
-    D_01B00740.pose.position.w = 1.0f;
-    D_01B00740.pose.angles[0] = 0;
-    D_01B00740.pose.angles[1] = 0;
-    D_01B00740.pose.angles[2] = 0;
-    D_01B00740.pose.angles[3] = 1;
-    D_01B00740.pose.scale[2] = D_01B00740.pose.scale[1] = D_01B00740.pose.scale[0] = 0.038000003f;
-    D_01B00740.pose.scale[3] = 1.0f;
-    Ch_OptposGet(D_01B181E0, 6, v1);
-    Ch_OptposGet(D_01B181E0, 4, v0);
-    D_01B18770[0] = v2.x;
-    D_01B18770[1] = v1[1] - 0.5f;
-    D_01B18770[2] = v2.z;
+    effect_debug_log(g_msg_s2_smallsplash2_init);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_smallsplash2_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 7), 1);
+    g_smallsplash2_part.pose.position.x = 0.0f;
+    g_smallsplash2_part.pose.position.y = 0.0f;
+    g_smallsplash2_part.pose.position.z = 0.0f;
+    g_smallsplash2_part.pose.position.w = 1.0f;
+    g_smallsplash2_part.pose.angles[0] = 0;
+    g_smallsplash2_part.pose.angles[1] = 0;
+    g_smallsplash2_part.pose.angles[2] = 0;
+    g_smallsplash2_part.pose.angles[3] = 1;
+    g_smallsplash2_part.pose.scale[2] = g_smallsplash2_part.pose.scale[1] = g_smallsplash2_part.pose.scale[0] = 0.038000003f;
+    g_smallsplash2_part.pose.scale[3] = 1.0f;
+    Ch_OptposGet(g_tidus_chr, 6, v1);
+    Ch_OptposGet(g_tidus_chr, 4, v0);
+    g_smallsplash2_base_pos[0] = v2.x;
+    g_smallsplash2_base_pos[1] = v1[1] - 0.5f;
+    g_smallsplash2_base_pos[2] = v2.z;
     return 1;
 }
 
 int besaid_splash_small2_update(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00510;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    D_01B00740.pose.position.x = D_01B18770[0];
-    D_01B00740.pose.position.y = D_01B18770[1] - 0.5f;
-    D_01B00740.pose.position.z = D_01B18770[2];
-    pppSetMatrix(&D_01B00740);
+    g_smallsplash2_part.pose.position.x = g_smallsplash2_base_pos[0];
+    g_smallsplash2_part.pose.position.y = g_smallsplash2_base_pos[1] - 0.5f;
+    g_smallsplash2_part.pose.position.z = g_smallsplash2_base_pos[2];
+    pppSetMatrix(&g_smallsplash2_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    if (_pppRunPart(&D_01B00740, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00510;
-        _pppAllFreePObject(&D_01B00740);
-        func_01B1A348(D_01B1AFE8);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_smallsplash2_part, PARTICLE_STEP_CALLBACKS) != 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_smallsplash2_part);
+        effect_debug_log(g_msg_s2_smallsplash2_close);
         return 0;
     }
     return 1;
@@ -279,40 +279,40 @@ int besaid_splash_small2_update(void)
 
 int besaid_splash_head_init(void)
 {
-    func_01B1A348(D_01B1B000);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B006C0, 0x1000, PARTICLE_PART(D_01B0050C->parts, 1), 1);
-    D_01B006C0.pose.position.x = 0.0f;
-    D_01B006C0.pose.position.y = 0.0f;
-    D_01B006C0.pose.position.z = 0.0f;
-    D_01B006C0.pose.position.w = 1.0f;
-    D_01B006C0.pose.angles[0] = 0;
-    D_01B006C0.pose.angles[1] = 0;
-    D_01B006C0.pose.angles[2] = 0;
-    D_01B006C0.pose.angles[3] = 1;
-    D_01B006C0.pose.scale[2] = D_01B006C0.pose.scale[1] = D_01B006C0.pose.scale[0] = 0.03125f;
-    D_01B006C0.pose.scale[3] = 1.0f;
-    Ch_OptposGet(D_01B181E0, 1, D_01B18780);
-    D_01B18780[1] += 1.0f;
+    effect_debug_log(g_msg_s3_headsplash_init);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_headsplash_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
+    g_headsplash_part.pose.position.x = 0.0f;
+    g_headsplash_part.pose.position.y = 0.0f;
+    g_headsplash_part.pose.position.z = 0.0f;
+    g_headsplash_part.pose.position.w = 1.0f;
+    g_headsplash_part.pose.angles[0] = 0;
+    g_headsplash_part.pose.angles[1] = 0;
+    g_headsplash_part.pose.angles[2] = 0;
+    g_headsplash_part.pose.angles[3] = 1;
+    g_headsplash_part.pose.scale[2] = g_headsplash_part.pose.scale[1] = g_headsplash_part.pose.scale[0] = 0.03125f;
+    g_headsplash_part.pose.scale[3] = 1.0f;
+    Ch_OptposGet(g_tidus_chr, 1, g_headsplash_pos);
+    g_headsplash_pos[1] += 1.0f;
     return 1;
 }
 
 int besaid_splash_head_update(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00510;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    D_01B006C0.pose.position.x = D_01B18780[0];
-    D_01B006C0.pose.position.y = D_01B18780[1];
-    D_01B006C0.pose.position.z = D_01B18780[2];
-    pppSetMatrix(&D_01B006C0);
+    g_headsplash_part.pose.position.x = g_headsplash_pos[0];
+    g_headsplash_part.pose.position.y = g_headsplash_pos[1];
+    g_headsplash_part.pose.position.z = g_headsplash_pos[2];
+    pppSetMatrix(&g_headsplash_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    if (_pppRunPart(&D_01B006C0, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00510;
-        _pppAllFreePObject(&D_01B006C0);
-        func_01B1A348(D_01B1B018);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_headsplash_part, PARTICLE_STEP_CALLBACKS) != 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_headsplash_part);
+        effect_debug_log(g_msg_s3_headsplash_close);
         return 0;
     }
     return 1;
@@ -320,40 +320,40 @@ int besaid_splash_head_update(void)
 
 int besaid_splash_jump_init(void)
 {
-    func_01B1A348(D_01B1B030);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B007C0, 0x1000, PARTICLE_PART(D_01B0050C->parts, 2), 1);
-    D_01B007C0.pose.position.x = 0.0f;
-    D_01B007C0.pose.position.y = 0.0f;
-    D_01B007C0.pose.position.z = 0.0f;
-    D_01B007C0.pose.position.w = 1.0f;
-    D_01B007C0.pose.angles[0] = 0;
-    D_01B007C0.pose.angles[1] = 0;
-    D_01B007C0.pose.angles[2] = 0;
-    D_01B007C0.pose.angles[3] = 1;
-    D_01B007C0.pose.scale[2] = D_01B007C0.pose.scale[1] = D_01B007C0.pose.scale[0] = 0.03125f;
-    D_01B007C0.pose.scale[3] = 1.0f;
-    Ch_OptposGet(D_01B181E0, 1, D_01B18790);
-    D_01B18790[1] -= 5.0f;
+    effect_debug_log(g_msg_s4_jumpsplash_init);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_jumpsplash_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
+    g_jumpsplash_part.pose.position.x = 0.0f;
+    g_jumpsplash_part.pose.position.y = 0.0f;
+    g_jumpsplash_part.pose.position.z = 0.0f;
+    g_jumpsplash_part.pose.position.w = 1.0f;
+    g_jumpsplash_part.pose.angles[0] = 0;
+    g_jumpsplash_part.pose.angles[1] = 0;
+    g_jumpsplash_part.pose.angles[2] = 0;
+    g_jumpsplash_part.pose.angles[3] = 1;
+    g_jumpsplash_part.pose.scale[2] = g_jumpsplash_part.pose.scale[1] = g_jumpsplash_part.pose.scale[0] = 0.03125f;
+    g_jumpsplash_part.pose.scale[3] = 1.0f;
+    Ch_OptposGet(g_tidus_chr, 1, g_jumpsplash_pos);
+    g_jumpsplash_pos[1] -= 5.0f;
     return 1;
 }
 
 int besaid_splash_jump_update(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00510;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    D_01B007C0.pose.position.x = D_01B18790[0];
-    D_01B007C0.pose.position.y = D_01B18790[1];
-    D_01B007C0.pose.position.z = D_01B18790[2];
-    pppSetMatrix(&D_01B007C0);
+    g_jumpsplash_part.pose.position.x = g_jumpsplash_pos[0];
+    g_jumpsplash_part.pose.position.y = g_jumpsplash_pos[1];
+    g_jumpsplash_part.pose.position.z = g_jumpsplash_pos[2];
+    pppSetMatrix(&g_jumpsplash_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00510;
-    if (_pppRunPart(&D_01B007C0, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00510;
-        _pppAllFreePObject(&D_01B007C0);
-        func_01B1A348(D_01B1B048);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_jumpsplash_part, PARTICLE_STEP_CALLBACKS) != 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_jumpsplash_part);
+        effect_debug_log(g_msg_s4_jumpsplash_close);
         return 0;
     }
     return 1;

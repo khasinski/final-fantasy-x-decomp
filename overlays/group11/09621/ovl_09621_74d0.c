@@ -5,9 +5,9 @@
 extern void Ch_ModelSetAlpha(struct Chr *chr, s32 mesh, float alpha);
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 bone, void *matrix);
 
-extern void (*D_01B052F4)(void *matrix, void *rotation);
-extern int D_01B00718[];                /* bone of each piece */
-extern int D_01B00768[];                /* mesh of each piece */
+extern void (*g_ego_std_mat_rot_zyx_fn)(void *matrix, void *rotation);
+extern int g_debris_bone_ids[];                /* bone of each piece */
+extern int g_debris_model_part_ids[];                /* mesh of each piece */
 
 /* A piece of the broken meteor flies away, turns and fades out. */
 void jecht_shot_debris_piece_task(EgoTaskCall *call)
@@ -33,7 +33,7 @@ void jecht_shot_debris_piece_task(EgoTaskCall *call)
             piece->alpha = 0.0f;
             piece->state = 10000;
         }
-        Ch_ModelSetAlpha(piece->model->chr, D_01B00768[piece->index], piece->alpha);
+        Ch_ModelSetAlpha(piece->model->chr, g_debris_model_part_ids[piece->index], piece->alpha);
         break;
     case 10000:
         ego_task_unlink(call->task);
@@ -50,9 +50,9 @@ void jecht_shot_debris_piece_task(EgoTaskCall *call)
     if (piece->speed >= 0.3f) {
         piece->speed *= 0.95f;
     }
-    D_01B052F4(matrix, &piece->rotation);
+    g_ego_std_mat_rot_zyx_fn(matrix, &piece->rotation);
     sceVu0MulMatrix(matrix, piece->matrix, matrix);
     sceVu0MulMatrix(piece->replacement, piece->toMeteor, matrix);
-    Ch_ElemSetReplaceMatrix(piece->model->chr, D_01B00718[piece->index], piece->replacement);
+    Ch_ElemSetReplaceMatrix(piece->model->chr, g_debris_bone_ids[piece->index], piece->replacement);
     piece->timer--;
 }

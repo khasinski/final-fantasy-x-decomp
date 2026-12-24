@@ -1,21 +1,21 @@
 #include "trail_scene.h"
 #include "vu0.h"
 
-extern s32 D_01B00938[];
-extern s32 D_01B00948[];
+extern s32 g_elem_throw_flash_particle_ids[];
+extern s32 g_elem_hit_particle_ids[];
 
 void reels_elem_throw_flash_start(void) {
-    TrailScene *work = D_01B0B398;
+    TrailScene *work = g_scene;
     TrailGroup *sub = &work->group;
     P8PObj *elem;
     s32 idx;
 
     if (sub->mode != 0) {
-        particle_mgr_free(&D_01B0B2D0, sub->source);
+        particle_mgr_free(&g_particle_mgr, sub->source);
     }
-    idx = D_01B00938[sub->mode];
+    idx = g_elem_throw_flash_particle_ids[sub->mode];
     elem = &work->objects[idx];
-    particle_mgr_start(&D_01B0B2D0, elem, idx, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, elem, idx, 0, 0, 0, 0.2f);
     effect_caster_weapon_get_pos(elem->trans.f);
     *(elem->rot.f + 1) = work->yaw;
     elem->offset.v.y = 3.0f;
@@ -25,7 +25,7 @@ void reels_elem_throw_flash_start(void) {
 void reels_elem_hit_start(TrailFlight *obj, float *vec, s32 idx) {
     P8PObj *elem = &obj->impact;
 
-    particle_mgr_start(&D_01B0B2D0, elem, D_01B00948[idx], 0, 0, particle_apply_damage, 0.2f);
+    particle_mgr_start(&g_particle_mgr, elem, g_elem_hit_particle_ids[idx], 0, 0, particle_apply_damage, 0.2f);
     MMI_COPY_VEC_A3(elem->trans.f, obj->end);
     /* EE GCC allocates the object and impact pointers differently for named lanes. */
     *elem->rot.f = vec[0];

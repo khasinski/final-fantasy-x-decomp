@@ -15,7 +15,7 @@ typedef struct MenuMacroArg {
     u8 pad02[2];
     sptr value; /* number, or the address of the text for type 0 */
 } MenuMacroArg;
-extern MenuMacroArg *D_0066AB00[][32];
+extern MenuMacroArg *g_TOMacroCmds[][32];
 
 /* Pad state of the menus, 0x40 bytes: TOGetPadStatus and TOMenuGetPadStatus fill it. The words at 0x12..0x1C are also
    g_TOMenuPadHold, g_TOMenuPadTrigger, g_TOMenuPadRepeat and g_TOMenuPadHold2 to g_TOMenuPadRepeat2. */
@@ -38,7 +38,7 @@ typedef struct PadBlock {
     /* 0x26 */ u16 stickRepeat;
     /* 0x28 */ u8 pad28[0x18];
 } PadBlock;
-extern PadBlock D_003238D0;
+extern PadBlock toPad;
 
 /* Queue of four entries, TOMenuQueuePushA and TOMenuQueuePushB.
    DEBT(NAME): nothing calls the push functions or reads the entries, so the meaning of h and w is unknown. */
@@ -48,10 +48,10 @@ typedef struct ReqQueue {
     /* 0x04 */ s16 h[4];
     /* 0x0C */ s32 w[4];
 } ReqQueue;
-extern ReqQueue D_00692C00;
-extern ReqQueue D_00692C20;
+extern ReqQueue g_TOMenuQueueA;
+extern ReqQueue g_TOMenuQueueB;
 
-extern TOMsgWindow *D_00668740[];
+extern TOMsgWindow *g_TOMsgWindows[];
 extern MenuSlot *g_TOWindows[];
 
 extern s8 g_BtlDoublecastActions;
@@ -114,7 +114,7 @@ extern s8 g_TODebugPrintFlag;
 
 extern s16 D_003249A8;
 
-extern s8 D_003249AA;
+extern s8 g_TOBtlStatusWinDisp;
 
 typedef struct InfoWinParam {
     s16 character;
@@ -180,7 +180,7 @@ extern float g_TOBtlLimitTimerNowTime;
 
 extern float g_TOBtlLimitTimerStartTime;
 
-extern s8 D_00690298;
+extern s8 g_TOBtlMainWinFirstOpen;
 
 extern s32 g_TkBtlEndDrawFlag;
 
@@ -355,7 +355,7 @@ int TOSeqCheckTermScene(int a, const char *name);
 
 extern s32 g_TOMenuOpenFlag;
 
-extern s32 D_00323954;
+extern s32 g_TkMenuTutoActive;
 
 
 
@@ -459,7 +459,7 @@ extern s16 g_TOBtlLimitWinTextY;
 extern s32 g_TkMenuSummonCmdCount;
 
 
-extern R4Ptrs *D_0068F0A8[];
+extern R4Ptrs *g_TOMessageWindows[];
 
 void TOOpenWindow(int i);
 

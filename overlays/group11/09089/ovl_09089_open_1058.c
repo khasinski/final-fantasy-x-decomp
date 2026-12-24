@@ -6,19 +6,19 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 
-extern HeapCfg *D_01B005F4;
-extern HeapMgr D_01B005F8;
-extern int D_01B008B0;
-extern char D_01B02B90[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s1_hamon_init[];
 
-extern void func_01B020A0(const char *, int);
+extern void effect_debug_log(const char *, int);
 extern void func_01B02430(float *, int, float *, int, float, float);
 
 int spring_hamon_init(Slot80 *o)
 {
-    func_01B020A0(D_01B02B90, D_01B008B0);
-    g_PppCurrentHeapMgr = &D_01B005F8;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B005F4->parts, 2), 1);
+    effect_debug_log(g_msg_s1_hamon_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
     o->pose.position.x = -36.6400146f;
     o->pose.position.y = 0.300000012f;
     o->pose.position.z = -9.73992825f;
@@ -40,6 +40,6 @@ int spring_hamon_update(Slot80 *o)
     pppSetMatrix(o);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B005F8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(o, PARTICLE_STEP_CALLBACKS) == 0;
 }

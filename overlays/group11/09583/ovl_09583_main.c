@@ -8,34 +8,34 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 
-extern T6_PrOps D_01B004A0[];
-extern void *D_01B00BAC;
-extern void *D_01B00BB8;
-extern HeapCfg *D_01B00BBC;
-extern HeapCfg *D_01B00BC0;
-extern HeapMgr D_01B00BC8;
-extern Slot80 D_01B00D00;
-extern int D_01B00D84;
-extern int D_01B00E98;
-extern char D_01B01B28[];
-extern char D_01B01B40[];
-extern char D_01B01B58[];
-extern char D_01B01B70[];
-extern u8 D_01B30E00[];
+extern T6_PrOps g_storm_particle_prop_ops[];
+extern void *g_particle_heap_buf;
+extern void *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapCfg *g_storm_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_storm_part;
+extern int g_effect_frame;
+extern int g_s2_tt_scene;
+extern char g_msg_s1_genko_init[];
+extern char g_msg_s1_genko_close[];
+extern char g_msg_s2_storm_init[];
+extern char g_msg_s1_storm_close[];
+extern u8 g_storm_oef2_data[];
 
-extern int func_01B017B8(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void op_oef2_tex_clut_cue_trans(int);
 
-int func_01B00FB0(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
 void evrae_pyreflies_part0_start(Slot80 *o)
 {
-    func_01B017B8(D_01B01B28, D_01B00D84);
-    g_PppCurrentHeapMgr = &D_01B00BC8;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00BBC->parts, 0), 1);
+    effect_debug_log(g_msg_s1_genko_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     o->pose.position.x = 977.0f;
     o->pose.position.y = -31.0f;
     o->pose.position.z = -1463.5f;
@@ -55,17 +55,17 @@ int evrae_pyreflies_part0_update(Slot80 *o)
     pppSetMatrix(o);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00BC8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
         return 0;
     }
-    return D_01B00E98 != 0x1F;
+    return g_s2_tt_scene != 0x1F;
 }
 
 int evrae_pyreflies_part0_end(Slot80 *o)
 {
-    func_01B017B8(D_01B01B40, D_01B00D84);
-    g_PppCurrentHeapMgr = &D_01B00BC8;
+    effect_debug_log(g_msg_s1_genko_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(o);
     return 1;
 }
@@ -74,45 +74,45 @@ void evrae_pyreflies_part1_start(void)
 {
     HeapCfg *c;
 
-    func_01B017B8(D_01B01B58, D_01B00D84);
-    D_01B00BB8 = D_01B30E00;
-    op_oef2_set2(D_01B30E00);
-    op_oef2_tex_clut_cue_multi(D_01B00BB8, 0, 0x3E8, 0x2000);
+    effect_debug_log(g_msg_s2_storm_init, g_effect_frame);
+    g_effect_oef2 = g_storm_oef2_data;
+    op_oef2_set2(g_storm_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);
     op_oef2_tex_clut_cue_trans(0x2000);
-    D_01B00BC0 = P8ParticleConfig(D_01B00BB8, 0);
-    _pppInitData(D_01B00BC0, D_01B004A0);
-    pppInitEnv(&D_01B00BC8, D_01B00BC0, D_01B00BAC, 0x80000);
-    c = D_01B00BC0;
-    BindParticleResources(&D_01B00BC8, c);
-    g_PppCurrentHeapMgr = &D_01B00BC8;
-    _pppStartPart(&D_01B00D00, 0x1000, PARTICLE_PART(c->parts, 0), 1);
-    D_01B00D00.pose.position.x = 1153.0f;
-    D_01B00D00.pose.position.y = -30.0f;
-    D_01B00D00.pose.position.z = -1444.0f;
-    D_01B00D00.pose.position.w = 1.0f;
-    D_01B00D00.pose.angles[0] = 0;
-    D_01B00D00.pose.angles[1] = 0;
-    D_01B00D00.pose.angles[2] = 0;
-    D_01B00D00.pose.angles[3] = 1;
-    D_01B00D00.pose.scale[0] = 0.1f;
-    D_01B00D00.pose.scale[1] = 0.1f;
-    D_01B00D00.pose.scale[2] = 0.1f;
-    D_01B00D00.pose.scale[3] = 1.0f;
+    g_storm_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_storm_particle_cfg, g_storm_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_storm_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_storm_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_storm_part, 0x1000, PARTICLE_PART(c->parts, 0), 1);
+    g_storm_part.pose.position.x = 1153.0f;
+    g_storm_part.pose.position.y = -30.0f;
+    g_storm_part.pose.position.z = -1444.0f;
+    g_storm_part.pose.position.w = 1.0f;
+    g_storm_part.pose.angles[0] = 0;
+    g_storm_part.pose.angles[1] = 0;
+    g_storm_part.pose.angles[2] = 0;
+    g_storm_part.pose.angles[3] = 1;
+    g_storm_part.pose.scale[0] = 0.1f;
+    g_storm_part.pose.scale[1] = 0.1f;
+    g_storm_part.pose.scale[2] = 0.1f;
+    g_storm_part.pose.scale[3] = 1.0f;
 }
 
 int evrae_pyreflies_part1_update(void)
 {
-    pppSetMatrix(&D_01B00D00);
+    pppSetMatrix(&g_storm_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00BC8;
-    return _pppRunPart(&D_01B00D00, PARTICLE_STEP_CALLBACKS) == 0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    return _pppRunPart(&g_storm_part, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int evrae_pyreflies_part1_end(void)
 {
-    func_01B017B8(D_01B01B70, D_01B00D84);
-    g_PppCurrentHeapMgr = &D_01B00BC8;
-    _pppAllFreePObject(&D_01B00D00);
+    effect_debug_log(g_msg_s1_storm_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_storm_part);
     return 1;
 }

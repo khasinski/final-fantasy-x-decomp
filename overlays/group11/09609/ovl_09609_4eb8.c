@@ -4,13 +4,13 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B00DF0[];
-extern float D_01B00E08[];
-extern const P8MotCmd D_01B00FF8[];
+extern s32 g_attack_hit_particle_ids[];
+extern float g_attack_hit_scales[];
+extern const P8MotCmd g_ball_return_motion_cmds[];
 extern void particle_apply_damage(P8PObj *);
-extern P8Motion D_01B0DF58;
-extern u8 D_01B17DF0[];
-extern u8 D_01C03DD0[];
+extern P8Motion g_caster_motion_seq;
+extern u8 g_effect_oef2_data[];
+extern u8 g_tex_se_oef2_data[];
 
 extern s32 MsGetSaveChrWeaponModel(s32);
 extern void blitz_weapon_draw_mdc(void *, void *, s32);
@@ -21,13 +21,13 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_color_flash_start(void *, s32);
 
 void reels_attack_aura_start(void) {
-    FlightScene *s = D_01B0DF78;
+    FlightScene *s = g_scene;
     P8PObj *w = &s->objects[13];
     P8Vec *dst;
     P8Vec *src;
     u8 *hi;
 
-    particle_mgr_start(&D_01B0DEB0, w, 0xD, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, w, 0xD, 0, 0, 0, 0.5f);
     dst = &w->trans;
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
@@ -43,20 +43,20 @@ void reels_attack_hit_start_with_se(BounceFlight *arg0, float *arg1) {
 
     idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
     w = &arg0->impact;
-    particle_mgr_start(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, particle_apply_damage, D_01B00E08[idx]);
+    particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], 0, 0, particle_apply_damage, g_attack_hit_scales[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];
     w->param.chr = effect_target_get_chr_id(arg0->target);
 
-    if (D_01B0DF78->bounce.mode == 0) {
+    if (g_scene->bounce.mode == 0) {
         se = 0xD;
-        effect_vibrate_stream_play(D_01B17DF0, 1, 0);
+        effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
     } else {
         se = 0xB;
-        effect_vibrate_stream_play(D_01B17DF0, 1, 1);
+        effect_vibrate_stream_play(g_effect_oef2_data, 1, 1);
     }
-    effect_se_3d_play(D_01C03DD0, se, &w->trans, 0x100);
+    effect_se_3d_play(g_tex_se_oef2_data, se, &w->trans, 0x100);
 }
 
 void reels_attack_ball_rebound_task_ungated(P8Task *arg0) {
@@ -72,7 +72,7 @@ void reels_attack_ball_rebound_task_ungated(P8Task *arg0) {
     s32 alpha;
 
     obj = arg0->arg.work;
-    s = D_01B0DF78;
+    s = g_scene;
     sub = &s->bounce;
 
     if (obj->remaining > 0) {
@@ -176,12 +176,12 @@ void reels_attack_ball_return_task(P8Task *arg0) {
     s32 i;
 
     obj = arg0->arg.work;
-    sub = &D_01B0DF78->bounce;
+    sub = &g_scene->bounce;
 
     if (obj->remaining > 0) {
         obj->remaining--;
         if (obj->remaining == 8) {
-            effect_motion_seq_init(-1, &D_01B0DF58, D_01B00FF8);
+            effect_motion_seq_init(-1, &g_caster_motion_seq, g_ball_return_motion_cmds);
             sub->delay = 0x1F;
         }
         if (obj->remaining == 0) {
@@ -231,7 +231,7 @@ void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
     s32 i;
 
     obj = arg0->arg.work;
-    s = D_01B0DF78;
+    s = g_scene;
     sub = &s->bounce;
 
     if (obj->remaining > 0) {

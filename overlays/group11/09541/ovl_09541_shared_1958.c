@@ -36,9 +36,9 @@ typedef struct DbgPkt_09541_shared_1958 {
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern u64 g_GsEnvInitPacket[];
-extern int D_01B005C8;
+extern int g_debug_line_pkt_index;
 extern float D_01B005D0[3];
-extern DbgPkt_09541_shared_1958 *D_01B03460[2];
+extern DbgPkt_09541_shared_1958 *g_debug_line_pkts[2];
 
 extern void *op_spr_alloc(int);
 extern void op_spr_free(int);
@@ -46,15 +46,15 @@ extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
 void effect_gif_dma_send_scratchpad(void *p)
 {
-    while (func_002DA610(1, 0) & 0x10) {}
+    while (sceGsSyncPath(1, 0) & 0x10) {}
     sceDmaSync(DMA_GIF_CHANNEL, 0, 0);
     sceDmaSend(DMA_GIF_CHANNEL, DMA_SCRATCHPAD_CHAIN(p));
 }
 
 void effect_debug_line_pkt_alloc(void)
 {
-    D_01B03460[0] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
-    D_01B03460[1] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
+    g_debug_line_pkts[0] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
+    g_debug_line_pkts[1] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
 }
 
 void effect_debug_line_pkt_free(void)
@@ -67,8 +67,8 @@ void effect_debug_draw_line_3d_gs(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1
 {
     DbgPkt_09541_shared_1958 *pkt;
 
-    D_01B005C8 ^= 1;
-    pkt = D_01B03460[D_01B005C8];
+    g_debug_line_pkt_index ^= 1;
+    pkt = g_debug_line_pkts[g_debug_line_pkt_index];
     pkt->dma = (u_long128)0x70000008ULL;
     pkt->q10 = 0x1000000000000002ULL;
     pkt->q18 = 0xEULL;
@@ -97,8 +97,8 @@ void effect_debug_draw_line_2d_gs(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {
     DbgPkt_09541_shared_1958 *pkt;
 
-    D_01B005C8 ^= 1;
-    pkt = D_01B03460[D_01B005C8];
+    g_debug_line_pkt_index ^= 1;
+    pkt = g_debug_line_pkts[g_debug_line_pkt_index];
     pkt->dma = (u_long128)0x70000008ULL;
     pkt->q10 = 0x1000000000000002ULL;
     pkt->q18 = 0xEULL;

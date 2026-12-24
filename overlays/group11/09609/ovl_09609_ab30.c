@@ -3,13 +3,13 @@
 
 
 u16 effect_controller_get_hist(s32 i) {
-    return D_01B12E90[i];
+    return g_pad_held[i];
 }
 
 u16 effect_controller_get_rept_hist(s32 i) {
-    return D_01B12E98[i];
+    return g_pad_rept[i];
 }
 
 u16 effect_controller_get_trig_hist(s32 i) {
-    return D_01B12EA0[i];
+    return g_pad_trig[i];
 }

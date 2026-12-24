@@ -4,22 +4,22 @@
 #include "ovl_globals.h"
 #include "externs.h"
 extern void *g_pppPacketPtr;
-extern s32 D_01B00848;
-extern void *D_01B00850;
-extern int D_01B0085C;
-extern struct PtrHolder8 *D_01B00864;
-extern u8 D_01B00878[];
-extern s32 D_01B00AB0;
-extern s32 D_01B00AB4;
-extern s32 D_01B00C48[];
-extern s32 D_01B00D58[];
+extern s32 g_motion_ready;
+extern void *g_ppp_packet_buf;
+extern int g_effect_id;
+extern struct PtrHolder8 *g_sound_cue_0;
+extern u8 g_particle_heap_mgr[];
+extern s32 g_effect_frame;
+extern s32 g_target_dies;
+extern s32 g_target_dies_tt_scene[];
+extern s32 g_target_survives_tt_scene[];
 
 extern s32 timed_effect_ring_update(void *);
 extern void timed_effect_ring_end_quiet(void *);
 s32 death_main_update(void) {
     s32 ret;
 
-    if (D_01B00848 == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
     g_pppUpdatePaused = 0;
@@ -27,35 +27,35 @@ s32 death_main_update(void) {
         g_pppUpdatePaused = 1;
     }
     {
-        void *h = D_01B00878;
+        void *h = g_particle_heap_mgr;
         *(void **)&g_PppCurrentHeapMgr = h;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00850;
-    if (D_01B00AB4 != 0) {
-        ret = timed_effect_ring_update(D_01B00C48);
+    g_pppPacketPtr = g_ppp_packet_buf;
+    if (g_target_dies != 0) {
+        ret = timed_effect_ring_update(g_target_dies_tt_scene);
     } else {
-        ret = timed_effect_ring_update(D_01B00D58);
+        ret = timed_effect_ring_update(g_target_survives_tt_scene);
     }
     if (ret == 0) {
-        if (D_01B00AB4 != 0) {
-            timed_effect_ring_end_quiet(D_01B00C48);
+        if (g_target_dies != 0) {
+            timed_effect_ring_end_quiet(g_target_dies_tt_scene);
         } else {
-            timed_effect_ring_end_quiet(D_01B00D58);
+            timed_effect_ring_end_quiet(g_target_survives_tt_scene);
         }
-        MsEffectTerminate(D_01B0085C);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    if (D_01B00AB4 != 0) {
-        if (D_01B00C48[0] == 5) {
-            op_oef2_se_3d_on(D_01B00864, D_01B00AC0, 0x100);
+    if (g_target_dies != 0) {
+        if (g_target_dies_tt_scene[0] == 5) {
+            op_oef2_se_3d_on(g_sound_cue_0, g_reaper_pos, 0x100);
         }
     } else {
-        if (D_01B00D58[0] == 5) {
-            op_oef2_se_3d_on(D_01B00864, D_01B00AC0, 0x100);
+        if (g_target_survives_tt_scene[0] == 5) {
+            op_oef2_se_3d_on(g_sound_cue_0, g_reaper_pos, 0x100);
         }
     }
-    D_01B00AB0++;
+    g_effect_frame++;
     return 1;
 }

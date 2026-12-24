@@ -6,10 +6,10 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern ParticleScene9607 *D_01B0A988;
-extern ParticleObjectConfig D_01B00B50;
-extern u8 D_01B0A860[];
-extern u8 D_01B0A968[];
+extern ParticleScene9607 *g_scene_work;
+extern ParticleObjectConfig g_targets;
+extern u8 g_particle_mgr[];
+extern u8 g_caster_motion_seq[];
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_yaw(s32);
@@ -22,10 +22,10 @@ extern void effect_set_other_allies_visible(s32);
 
 void dark_hellfire_targets_hit_start(void) {
     float v[4];
-    ParticleModel *obj = D_01B0A988->targetModels;
+    ParticleModel *obj = g_scene_work->targetModels;
     s32 i;
 
-    for (i = 0; i < D_01B00B50.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         float heading;
         s32 delay;
         s32 j;
@@ -36,7 +36,7 @@ void dark_hellfire_targets_hit_start(void) {
 
         for (j = 0; j < 3; j++) {
             float spd = (op_random(0.2f) + 1.0f) * 0.2f;
-            particle_mgr_start(D_01B0A860, obj, 9, delay, 0, 0, spd);
+            particle_mgr_start(g_particle_mgr, obj, 9, delay, 0, 0, spd);
             copy_vec(obj->position, v);
             obj->scale[0] = op_random(20.0f);
             obj->scale[1] = op_random(20.0f);
@@ -52,6 +52,6 @@ void dark_hellfire_targets_hit_start(void) {
     }
 
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(D_01B0A968, 0);
+    effect_motion_seq_end(g_caster_motion_seq, 0);
     effect_set_other_allies_visible(1);
 }

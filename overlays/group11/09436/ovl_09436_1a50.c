@@ -6,7 +6,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern u8 *D_01B09358;
+extern u8 *g_scene_work;
 
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float angle_unwrap_signed(float, float);
@@ -14,7 +14,7 @@ extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void energy_rain_charge_orb_start(void);
 
 void energy_rain_backflip_step(EffectScript *a0) {
-    u8 *s = D_01B09358;
+    u8 *s = g_scene_work;
     s32 rem;
     float t;
     float *p0;

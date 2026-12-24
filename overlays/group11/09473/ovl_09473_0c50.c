@@ -1,3 +1,3 @@
-int ovl_09473_0c50(void) {
+int effect_stub_return_1(void) {
     return 1;
 }

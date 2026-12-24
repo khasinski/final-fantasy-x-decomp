@@ -5,38 +5,38 @@
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
-int func_01B010E0(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B010E8(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B010F0(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B010F8(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

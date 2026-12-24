@@ -14,12 +14,12 @@ typedef struct {
     int w1F20;
 } ObjA310_09494_2658;
 
-extern ObjA310_09494_2658 *D_01B0A310;
+extern ObjA310_09494_2658 *g_scene_work;
 extern void effect_target_make_scale_rot_mtx(int, void *, float *);
 
 void blitz_ace_ball_toss_update(void)
 {
-    ObjA310_09494_2658 *t0 = D_01B0A310;
+    ObjA310_09494_2658 *t0 = g_scene_work;
     float f1;
     float f2;
     float tmp[4];

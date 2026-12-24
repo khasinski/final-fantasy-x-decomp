@@ -8,33 +8,33 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-extern T6_PrOps D_01B00040[];
-extern TtEnt D_01B00450[];
-extern float D_01B00468[4];
-extern u8 *D_01B00484;
-extern u8 *D_01B00488;
-extern int D_01B0048C;
-extern void *D_01B00490;
-extern HeapCfg *D_01B00494;
-extern HeapMgr D_01B00498;
-extern int D_01B005D4;
-extern TtRing D_01B005D8;
-extern char D_01B01400[];
-extern char D_01B01418[];
-extern char D_01B01420[];
-extern char D_01B01438[];
-extern u8 D_01B014C0[];
-extern u8 D_01B0E610[];
+extern T6_PrOps g_particle_prop_ops[];
+extern TtEnt g_effect_timeline[];
+extern float g_flash_color[4];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern void *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern TtRing g_tt_scene;
+extern char g_msg_s1_flash_init[];
+extern char g_msg_col[];
+extern char g_msg_s1_flash_close[];
+extern char g_msg_op_effect_init[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 
-int func_01B01078(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 void luca_harbor_flash_init(Slot80 *p)
 {
-    func_01B01078(D_01B01400, D_01B005D4);
-    g_PppCurrentHeapMgr = &D_01B00498;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00494->parts, 0), 1);
+    effect_debug_log(g_msg_s1_flash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = -1561.0f;
     p->pose.position.y = -4210.1997f;
     p->pose.position.z = -171.0f;
@@ -47,52 +47,52 @@ void luca_harbor_flash_init(Slot80 *p)
     p->pose.scale[1] = 4.949391f;
     p->pose.scale[2] = 4.949391f;
     p->pose.scale[3] = 1.0f;
-    func_01B01078(D_01B01418, p->scale[0]);
-    func_01B01078(D_01B01418, p->scale[1]);
-    func_01B01078(D_01B01418, p->scale[2]);
-    func_01B01078(D_01B01418, p->scale[3]);
+    effect_debug_log(g_msg_col, p->scale[0]);
+    effect_debug_log(g_msg_col, p->scale[1]);
+    effect_debug_log(g_msg_col, p->scale[2]);
+    effect_debug_log(g_msg_col, p->scale[3]);
 }
 
 int luca_harbor_flash_update(Slot80 *p)
 {
-    p->scale[0] = (int)D_01B00468[0];
-    p->scale[1] = (int)D_01B00468[1];
-    p->scale[2] = (int)D_01B00468[2];
-    p->scale[3] = (int)D_01B00468[3];
+    p->scale[0] = (int)g_flash_color[0];
+    p->scale[1] = (int)g_flash_color[1];
+    p->scale[2] = (int)g_flash_color[2];
+    p->scale[3] = (int)g_flash_color[3];
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00498;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00498;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B00498;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00494->parts, 0), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
     return 1;
 }
 
 int luca_harbor_flash_close(Slot80 *p)
 {
-    func_01B01078(D_01B01420, D_01B005D4);
-    g_PppCurrentHeapMgr = &D_01B00498;
+    effect_debug_log(g_msg_s1_flash_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }
 
 int luca_harbor_effect_init(int a0)
 {
-    func_01B01078(D_01B01438);
-    D_01B00484 = D_01B0E610;
-    D_01B00488 = D_01B00484 + 0x80000;
-    D_01B0048C = a0;
-    D_01B00490 = D_01B014C0;
-    op_oef2_set2(D_01B014C0);
-    op_oef2_tex_clut_cue_multi(D_01B00490, 0, 0x3E8, 0x2000);
-    D_01B00494 = op_oef2_a_get(D_01B00490, 8, 0);
-    _pppInitData(D_01B00494, D_01B00040);
-    pppInitEnv(&D_01B00498, D_01B00494, D_01B00484, 0x80000);
-    BindParticleResources(&D_01B00498, D_01B00494);
-    timed_effect_ring_init(&D_01B005D8, D_01B00450, 1);
+    effect_debug_log(g_msg_op_effect_init);
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_effect_id = a0;
+    g_effect_oef2 = g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 1);
     return 1;
 }

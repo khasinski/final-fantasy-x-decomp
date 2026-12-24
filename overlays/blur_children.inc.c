@@ -29,7 +29,7 @@ typedef struct {
     u8 pad42[0xE];
 } BlurParams3D; /* 0x50 */
 
-extern u8 *D_01B00048;
+extern u8 *g_ego_packet_ptr;
 extern float BLUR_CAMERA[4][4];
 
 extern void *Sg_GetDBuffDC(s32 *p);
@@ -100,7 +100,7 @@ void BLUR_DRAW(EgoIter *arg0) {
 
         pproj = proj;
         p.frame = *(unsigned long *)(dbuf + ((dbIdx + ((BlurNode *)arg0->cur)->bufferOffset) & 1) * 40 + 16);
-        base = D_01B00048;
+        base = g_ego_packet_ptr;
         pos3d = &s2->position->v.x;
         p.pos3d = pos3d;
         p.pkt = base + 0x10;
@@ -183,7 +183,7 @@ void BLUR_DRAW(EgoIter *arg0) {
 
         p.pkt += 0x100;
         op_packet_add_ot_after_ppp(base, (u32)(p.pkt - base) >> 4, 0, 0);
-        D_01B00048 = p.pkt;
+        g_ego_packet_ptr = p.pkt;
     }
 
     if (BLUR_INTERPOLATE(s2)) {

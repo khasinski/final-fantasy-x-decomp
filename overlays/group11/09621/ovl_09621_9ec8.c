@@ -1,12 +1,12 @@
 #include "jecht_shot.h"
 #include "ovl_resident.h"
 
-extern s32 D_01B00044;                  /* state of the loading, 4: ready */
-extern void *D_01B00048;                /* next packet */
-extern void *D_01B0004C;                /* packet buffer of this frame */
-extern int D_01B007B8;                  /* the command */
-extern EgoTaskTag D_01B00B80;
-extern EgoTaskTag D_01B00B98;
+extern s32 g_start_state;                  /* state of the loading, 4: ready */
+extern void *g_ego_packet_ptr;                /* next packet */
+extern void *g_packet_buf_start;                /* packet buffer of this frame */
+extern int g_effect_id;                  /* the command */
+extern EgoTaskTag g_task_tag;
+extern EgoTaskTag g_precam_task_tag;
 extern struct HeapMgr *g_PppCurrentHeapMgr;
 
 extern void ego_sync_camera_and_pause(void);
@@ -15,23 +15,23 @@ s32 jecht_shot_update(void)
 {
     u32 finished;
 
-    if (D_01B00044 < 4) {
+    if (g_start_state < 4) {
         return 0;
     }
 
-    D_01B00CE0++;
-    g_PppCurrentHeapMgr = &D_01B17E88;
-    D_01B00048 = D_01B0004C;
+    g_ego_visit_mark++;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    g_ego_packet_ptr = g_packet_buf_start;
     ego_sync_camera_and_pause();
-    ego_task_tag_run_tasks(&D_01B00B80);
-    ego_std_mat_visit(&D_01B00970, D_01B00CE0);
-    ego_ctrl_visit(&D_01B00BB0, D_01B00CE0);
-    ego_ctrl_visit(&D_01B00BF0, D_01B00CE0);
+    ego_task_tag_run_tasks(&g_task_tag);
+    ego_std_mat_visit(&g_root_mat, g_ego_visit_mark);
+    ego_ctrl_visit(&g_scene_root, g_ego_visit_mark);
+    ego_ctrl_visit(&g_effect_root, g_ego_visit_mark);
 
-    finished = D_01B00B80.flags & 1;
-    if (finished & D_01B00B98.flags) {
-        if (D_01B00BF0.count == 0) {
-            MsEffectTerminate(D_01B007B8);
+    finished = g_task_tag.flags & 1;
+    if (finished & g_precam_task_tag.flags) {
+        if (g_effect_root.count == 0) {
+            MsEffectTerminate(g_effect_id);
         }
     }
     return 0;

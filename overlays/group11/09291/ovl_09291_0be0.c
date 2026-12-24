@@ -2,10 +2,10 @@
 #include "p8_types.h"
 /* Shared 09291/09703 task completion check (176 B, 2 containers). */
 
-extern P8Motion g_ovl_dat_4e68;
-extern int g_ovl_flag_68d0;
+extern P8Motion g_caster_motion_seq;
+extern int g_damage_applied;
 extern char g_ovl_mgr[];
-extern void *g_ovl_ptr_691c;
+extern void *g_ppp_packet_buf;
 
 extern int particle_mgr_update(void *, void *);
 extern void effect_apply_damage(int, int);
@@ -14,14 +14,14 @@ extern void effect_task_terminate_after_delay(P8Task *);
 
 void effect_motion_particles_damage_on_end_task(P8Task *t)
 {
-    int r0 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_691c);
+    int r0 = particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
     int r1;
 
-    if (r0 == 1 && g_ovl_flag_68d0 == 0) {
+    if (r0 == 1 && g_damage_applied == 0) {
         effect_apply_damage(-5, 2);
-        g_ovl_flag_68d0 = 1;
+        g_damage_applied = 1;
     }
-    r1 = effect_motion_seq_update(&g_ovl_dat_4e68);
+    r1 = effect_motion_seq_update(&g_caster_motion_seq);
     if (r1 == 1 && r0 == 1) {
         t->arg.value = 3;
         t->top->fn = effect_task_terminate_after_delay;

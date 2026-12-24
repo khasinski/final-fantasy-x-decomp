@@ -3,8 +3,8 @@
 #define TRACK_OFFSET 0x11D0
 #define SPLINE_ARRAY 0x1250
 #define INIT_SPLINES energy_rain_start_beams
-#define WORK D_01B08E28
-#define RESOURCES D_01B08D60
+#define WORK g_scene_work
+#define RESOURCES g_particle_mgr
 #define GET_RESOURCE particle_mgr_get_shape_anim
 #define GET_ANGLES vec3_dir_to_pitch_yaw
 #define INIT_RENDER animated_trail_init

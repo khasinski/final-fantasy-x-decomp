@@ -3,9 +3,9 @@
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
-extern u8 D_01B0AA08;
-extern u8 D_01B0AA48;
-extern PartScene9348 *D_01B0AB88;
+extern u8 g_particle_mgr_cfg1;
+extern u8 g_particle_mgr_cfg2;
+extern PartScene9348 *g_scene_work;
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
@@ -17,7 +17,7 @@ void ifrit_summon_spawn_rising_sparks(void) {
     float mat1[16];
     float v80[4];
     float v90[4];
-    PartScene9348 *s = D_01B0AB88;
+    PartScene9348 *s = g_scene_work;
     int i, j;
 
     sceVu0UnitMatrix(mat0);
@@ -33,7 +33,7 @@ void ifrit_summon_spawn_rising_sparks(void) {
             if (p == 0) {
                 break;
             }
-            tex = particle_mgr_get_shape_anim(&D_01B0AA08, 2);
+            tex = particle_mgr_get_shape_anim(&g_particle_mgr_cfg1, 2);
             shape_player_init(&p->animation, *tex);
             copy_vec(p->pos, s->vec1560);
             p->pos[1] += op_random(20.0f) - 30.0f;
@@ -63,7 +63,7 @@ void ifrit_summon_spawn_rising_sparks(void) {
 }
 
 void ifrit_summon_yuna_rise_step(void) {
-    PartScene9348 *s = D_01B0AB88;
+    PartScene9348 *s = g_scene_work;
     float y = s->vec1540[1] - 1.0f;
     s->vec1540[1] = y;
     s->vec14E0[1] = y;
@@ -72,7 +72,7 @@ void ifrit_summon_yuna_rise_step(void) {
 void ifrit_summon_yuna_hover_offset(void) {
     float mat[16];
     float v[4];
-    PartScene9348 *s = D_01B0AB88;
+    PartScene9348 *s = g_scene_work;
     float y;
 
     sceVu0UnitMatrix(mat);
@@ -89,7 +89,7 @@ void ifrit_summon_yuna_hover_offset(void) {
 }
 
 void ifrit_summon_ascent_step(void) {
-    PartScene9348 *s = D_01B0AB88;
+    PartScene9348 *s = g_scene_work;
     float y;
     s->vec1560[1] -= 1.0f;
     y = s->vec1540[1] - 0.5f;
@@ -98,9 +98,9 @@ void ifrit_summon_ascent_step(void) {
 }
 
 void ifrit_summon_pillar_flame_start(void) {
-    PartScene9348 *s = D_01B0AB88;
+    PartScene9348 *s = g_scene_work;
     P8PObj *obj = &s->parts.objects[6];
-    particle_mgr_start(&D_01B0AA48, obj, 1, 0, 0, 0, 0.055f);
+    particle_mgr_start(&g_particle_mgr_cfg2, obj, 1, 0, 0, 0, 0.055f);
     copy_vec(obj->trans.f, s->vec1560);
     obj->rot.v.y = s->f1840;
     obj->trans.f[1] += 20.0f;

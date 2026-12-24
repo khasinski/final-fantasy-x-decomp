@@ -34,13 +34,13 @@ typedef struct {
     float pos[3];
 } OvlPart_09290_0d48;
 
-extern OvlCbTbl g_ovl_dat_0568;
-extern OvlArc_09290_0d48 g_ovl_5110;
-extern float g_ovl_5140;
-extern u8 g_ovl_5f90[12];
+extern OvlCbTbl g_splash_part_callbacks;
+extern OvlArc_09290_0d48 g_spray_arc;
+extern float g_splash_floor_y;
+extern u8 g_puddle_slot_used[12];
 extern u8 g_ovl_mgr[];
-extern OvlCtx_09290_0d48 g_ovl_6110;
-extern OvlCtx_09290_0d48 g_ovl_6240;
+extern OvlCtx_09290_0d48 g_projectile_particle;
+extern OvlCtx_09290_0d48 g_splash_particle;
 
 extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
@@ -53,7 +53,7 @@ extern float bezier_eval_quad(float, float, float, float);
 void toxic_spray_arc_task(void *task)
 {
     float tmp[4];
-    OvlArc_09290_0d48 *arc = &g_ovl_5110;
+    OvlArc_09290_0d48 *arc = &g_spray_arc;
     OvlCtx_09290_0d48 *ctx;
 
     if (arc->w28 != 0) {
@@ -68,25 +68,25 @@ void toxic_spray_arc_task(void *task)
         u8 *q;
         int i;
 
-        ctx = &g_ovl_6240;
+        ctx = &g_splash_particle;
         particle_mgr_start(g_ovl_mgr, ctx, 0.23f, 2, 0, 0, 0);
         sceVu0CopyVector(ctx->pos, arc->p0);
-        ctx->w10C = &g_ovl_dat_0568;
-        g_ovl_dat_0568.w24 = (void *)fn_ovl_0ee8;
+        ctx->w10C = &g_splash_part_callbacks;
+        g_splash_part_callbacks.w24 = (void *)fn_ovl_0ee8;
         effect_target_get_pos(0, tmp, 0);
-        g_ovl_5140 = tmp[1];
+        g_splash_floor_y = tmp[1];
         for (i = 0; i < 12; i++) {
-            g_ovl_5f90[i] = 0;
+            g_puddle_slot_used[i] = 0;
         }
         arc->w24 = -1;
     }
 
-    ctx = &g_ovl_6110;
+    ctx = &g_projectile_particle;
     sceVu0InterVectorXYZ(ctx->pos, arc->p0, arc->p1, arc->t);
     ctx->pos[1] -= bezier_eval_quad(0.0f, 30.0f, 0.0f, arc->t);
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {
-        g_ovl_5f9c = 1;
+        g_spray_arc_done = 1;
         effect_task_free(task);
     }
 }
@@ -96,7 +96,7 @@ void toxic_spray_droplet_hit_cb(OvlPart_09290_0d48 *part)
     float m[16];
     float v[4];
     float *pos = part->pos;
-    OvlCtx_09290_0d48 *ctx = &g_ovl_6240;
+    OvlCtx_09290_0d48 *ctx = &g_splash_particle;
 
     sceVu0UnitMatrix(m);
     m[0] = ((float *)ctx->s60)[0];
@@ -111,12 +111,12 @@ void toxic_spray_droplet_hit_cb(OvlPart_09290_0d48 *part)
     v[3] = 1.0f;
     sceVu0ApplyMatrix(v, m, v);
 
-    if (v[1] >= g_ovl_5140) {
+    if (v[1] >= g_splash_floor_y) {
         ctx = toxic_spray_puddle_alloc();
         if (ctx != 0) {
             particle_mgr_start(g_ovl_mgr, ctx, 0.3f, 3, 0, 0, 0);
             ctx->pos[0] = v[0];
-            ctx->pos[1] = g_ovl_5140 - 2.0f;
+            ctx->pos[1] = g_splash_floor_y - 2.0f;
             ctx->pos[2] = v[2];
         }
         part->w0C = (int)0xFFFF0000;

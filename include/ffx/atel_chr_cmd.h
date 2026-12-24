@@ -22,7 +22,7 @@ typedef struct MotionGroupEntry {
     s16 id;
     s32 sub;
 } MotionGroupEntry;
-extern MotionGroupEntry D_0057E2B0[50];
+extern MotionGroupEntry g_ChrMotionGroups[50];
 
 extern ChrVector g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
 
@@ -109,8 +109,8 @@ void Sg_MemSetup(void);
 void Sg_InitViewerArgs(int argc, char **argv);
 void Sg_MainInit(void);
 void Sg_MainLoop(void);
-/* the original caller passes a second argument that func_0011CB08 ignores */
-void func_0011CB08(R0Blk *block, s32 index);
+/* the original caller passes a second argument that Sg_MemDumpMCB ignores */
+void Sg_MemDumpMCB(R0Blk *block, s32 index);
 
 void AtelUpdateBindMaskUnion(void);
 void AtelRemoveTotal(void);

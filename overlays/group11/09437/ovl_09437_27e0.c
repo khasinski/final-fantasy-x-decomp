@@ -27,7 +27,7 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
 
 void blitz_ace_ball_toss_update(void)
 {
-    u8 *t0 = D_01B0A5F0;
+    u8 *t0 = g_scene_work;
     float t;
 
     if (*(s32 *)(t0 + 0x1F24) > 0) {

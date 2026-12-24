@@ -65,8 +65,8 @@ int MsParseCommand(BattleCommand *ent)
     show_title = -1;
     {
         u16 c16 = cmd_id;
-        D_003172F0.effectTitle = cmd_id;
-        D_003172F0.parsedCommandId = cmd_id;
+        btl.effectTitle = cmd_id;
+        btl.parsedCommandId = cmd_id;
         use_mp = -1;
         mot = -1;
         f106 = 0;
@@ -76,8 +76,8 @@ int MsParseCommand(BattleCommand *ent)
         mcam_a3 = 0xFFFF;
         mcam_t0 = 0xFFFF;
 
-        D_003172F0.suppressInputCue = (cmd->flags >> 29) & 1;
-        D_003172F0.musicLowered = (cmd->flags >> 30) & 1;
+        btl.suppressInputCue = (cmd->flags >> 29) & 1;
+        btl.musicLowered = (cmd->flags >> 30) & 1;
         c->hitEffectOn = flag48;
         c->hitSoundOn = flag48;
         c->currentCommandId = c16;
@@ -92,7 +92,7 @@ int MsParseCommand(BattleCommand *ent)
         c->params.doublecast = MsCheckCommand3029(ent->actions[0].commandIds);
     }
     if (c->params.doublecast != 0) {
-        D_003172F0.doublecastActions++;
+        btl.doublecastActions++;
     }
     if (c->flags & 0x10000) {
         MsSetBtlChrWeight(id, -1);
@@ -132,8 +132,8 @@ int MsParseCommand(BattleCommand *ent)
     } else {
         target_dir = c->targets;
     }
-    D_003172F0.touchIgnoredChrs = c->targets;
-    if (D_003172F0.musicLowered != 0) {
+    btl.touchIgnoredChrs = c->targets;
+    if (btl.musicLowered != 0) {
         MsMusicVolume(0x65, 0x1E);
     }
     MsSetTargetDir(id, target_dir);
@@ -456,7 +456,7 @@ int MsParseCommand(BattleCommand *ent)
             break;
         case 0x3018:
             req_mcam = 1;
-            D_003172F0.ending.bytes.checkPartyPosition = 1;
+            btl.ending.bytes.checkPartyPosition = 1;
             do_act = 0;
             c->actionKind = 5;
             mcam_a3 = 0x35;
@@ -471,7 +471,7 @@ int MsParseCommand(BattleCommand *ent)
                 t = ent->actions[idx].commandIds[1];
                 do_act = 0;
                 req_mcam = 1;
-                D_003172F0.ending.bytes.checkPartyPosition = 1;
+                btl.ending.bytes.checkPartyPosition = 1;
                 c->actionKind = 6;
                 MsExchangeChr(id, t, 0, 0);
                 mcam_a3 = 0x36;
@@ -480,7 +480,7 @@ int MsParseCommand(BattleCommand *ent)
             break;
         case 0x30FF:
             do_act = 0;
-            D_003172F0.commandEndPending = 0;
+            btl.commandEndPending = 0;
             MsExchangeSummon(id, 0xF);
             use_mp = 0;
             req_mcam = 1;
@@ -490,7 +490,7 @@ int MsParseCommand(BattleCommand *ent)
         case 0x3118:
             cmd_u16 = ent->actions[idx].commandIds[1];
             do_act = 0;
-            D_003172F0.commandEndPending = 0;
+            btl.commandEndPending = 0;
             use_mp = 0;
             MsExchangeSummon(id, cmd_u16);
             req_mcam = 1;
@@ -595,8 +595,8 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
                 ca->participation.bytes.fA8B = 1;
                 ca->f1A = 1;
                 MsSetBtlChrWeight(a, -1);
-                D_003172F0.summoner = b;
-                D_003172F0.exchangedForSummonId = a;
+                btl.summoner = b;
+                btl.exchangedForSummonId = a;
                 ca->battlePosition.formation = cb->battlePosition.formation;
                 ca->battlePosition.kind = 12;
                 ca->battlePosition.index = b;
@@ -615,14 +615,14 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
         MsEffectWeaponFree(a);
         MsSEPchrClear(ca, 1);
         for (i = 0; i < 7; i++) {
-            if (D_003172F0.activeParty[i] == a) {
-                D_003172F0.activeParty[i] = b;
+            if (btl.activeParty[i] == a) {
+                btl.activeParty[i] = b;
                 break;
             }
         }
         for (i = 0; i < 17; i++) {
-            if (D_003172F0.reserves[i] == b) {
-                D_003172F0.reserves[i] = a;
+            if (btl.reserves[i] == b) {
+                btl.reserves[i] = a;
                 break;
             }
         }
@@ -693,11 +693,11 @@ void MsExchangeSummon(int a, int b) {
         c->participation.bytes.savedActive = c->participation.bytes.active;
     }
     for (i = 0; i < 17; i++) {
-        D_003172F0.savedReserves[i] = D_003172F0.reserves[i];
+        btl.savedReserves[i] = btl.reserves[i];
     }
     for (i = 0; i < 7; i++) {
-        u8 id = D_003172F0.activeParty[i];
-        D_003172F0.savedParty[i] = id;
+        u8 id = btl.activeParty[i];
+        btl.savedParty[i] = id;
         if (id != a && id != 0xFF) {
             MsExchangeChr(id, 0xFF, 0, 0);
         }
@@ -743,16 +743,16 @@ s32 MsInsertScriptCommand(int id, int a, int h) {
     MsStructClear(&e, 0x48);
     e.actionCount = 1;
     e.actions[0].commandIds[0] = h;
-    e.actions[0].targets = D_003172F0.scriptTargets;
+    e.actions[0].targets = btl.scriptTargets;
     e.actionIndex = 0;
     e.actions[0].commandIds[1] = 0;
     MsInsertInputCue(id, 0, 0, 0, a, 1);
     MsInsertCommandCue(id, &e, 8, 0, 0, 0, a);
-    return D_003172F0.scriptTargets;
+    return btl.scriptTargets;
 }
 
 int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
-    const SummonEffects *p = &D_0031FA50.summons[id - 8];
+    const SummonEffects *p = &g_BtlEffectTables.summons[id - 8];
     int val_a;
     int val_b;
     int ret = 0;
@@ -873,11 +873,11 @@ void MsReturnSummon(s32 reset)
     s32 index;
     u8 id;
 
-    if (D_003172F0.summoner != 0)
+    if (btl.summoner != 0)
     {
         for (index = 0; index < 7; index++)
         {
-            id = D_003172F0.activeParty[index];
+            id = btl.activeParty[index];
             if (id != 0xFF)
             {
                 chr = MsGetChr((s32) id);
@@ -890,27 +890,27 @@ void MsReturnSummon(s32 reset)
             }
         }
         MsReturnParty();
-        MsExchangePlayer(D_003172F0.summoner);
+        MsExchangePlayer(btl.summoner);
         MsChangeMonsterDir();
-        D_003172F0.ending.bytes.checkPartyPosition = 1;
-        D_003172F0.summoner = 0;
-        D_003172F0.exchangedForSummonId = -1;
+        btl.ending.bytes.checkPartyPosition = 1;
+        btl.summoner = 0;
+        btl.exchangedForSummonId = -1;
     }
 }
 
 void MsReturnParty(void) {
     int i;
-    if (D_003172F0.summonExchanged != 0) {
-        D_003172F0.summonExchanged = 0;
+    if (btl.summonExchanged != 0) {
+        btl.summonExchanged = 0;
         for (i = 0; i < 7; i++) {
-            u8 id = D_003172F0.savedParty[i];
-            D_003172F0.activeParty[i] = id;
+            u8 id = btl.savedParty[i];
+            btl.activeParty[i] = id;
             if (id != 0xFF) {
                 MsGetChr(id);
             }
         }
         for (i = 0; i < 17; i++) {
-            D_003172F0.reserves[i] = D_003172F0.savedReserves[i];
+            btl.reserves[i] = btl.savedReserves[i];
         }
     }
 }
@@ -919,14 +919,14 @@ void MsExchangeParty(void) {
     int i;
 
     for (i = 0; i < 7; i++) {
-        u8 t = D_003172F0.savedParty[i];
-        D_003172F0.savedParty[i] = D_003172F0.activeParty[i];
-        D_003172F0.activeParty[i] = t;
+        u8 t = btl.savedParty[i];
+        btl.savedParty[i] = btl.activeParty[i];
+        btl.activeParty[i] = t;
     }
     for (i = 0; i < 17; i++) {
-        u8 t = D_003172F0.savedReserves[i];
-        D_003172F0.savedReserves[i] = D_003172F0.reserves[i];
-        D_003172F0.reserves[i] = t;
+        u8 t = btl.savedReserves[i];
+        btl.savedReserves[i] = btl.reserves[i];
+        btl.reserves[i] = t;
     }
     for (i = 0; i < 18; i++) {
         BtlChr *c = MsGetChr(i);
@@ -953,8 +953,8 @@ void MsFreePlayer(int id) {
     BtlChr *c = MsGetChr(id);
     c->participation.bytes.active = 0;
     MsCleanInputCue(id, 0);
-    if (D_003172F0.turnEndActor == id) {
-        D_003172F0.turnEndActor = -1;
+    if (btl.turnEndActor == id) {
+        btl.turnEndActor = -1;
     }
     if (c->chr != 0) {
         MsBtlChrFree(id, 7);
@@ -964,10 +964,10 @@ void MsFreePlayer(int id) {
 void MsExchangePlayer(int summonId) {
     int i;
     for (i = 0; i < 7; i++) {
-        u8 id = D_003172F0.activeParty[i];
+        u8 id = btl.activeParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
-            int k = id == D_003172F0.exchangedForSummonId ? -1 : 0;
+            int k = id == btl.exchangedForSummonId ? -1 : 0;
             c->battlePosition.formation = c->returnPosition.formation;
             c->battlePosition.kind = c->returnPosition.kind;
             c->battlePosition.index = c->returnPosition.index;

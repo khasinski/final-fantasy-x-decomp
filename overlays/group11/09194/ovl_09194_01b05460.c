@@ -25,14 +25,14 @@ typedef struct {
     Obj5460 *obj;
 } Arg5460;
 
-extern int g_flag_0040;
-extern int g_mode_11e0;
-extern u8 g_vec_0fe0[];
-extern u8 g_vec_0fd0[];
-extern u8 g_vec_11d0[];
+extern int g_update_paused;
+extern int g_target_model_kind;
+extern u8 g_beam_sweep_vec[];
+extern u8 g_beam_sweep_start[];
+extern u8 g_beam_aim_pos_vec[];
 
 extern void EgoNode_detach(void *);
-extern void g_fn_a1a8(void *);
+extern void EgoLzr_free(void *);
 extern void EgoListItm_unlink(void *);
 
 void energy_ray_beam_motion_task(Arg5460 *a0)
@@ -44,7 +44,7 @@ void energy_ray_beam_motion_task(Arg5460 *a0)
     Obj5460 *s1;
 
     s1 = a0->obj;
-    if (g_flag_0040 != 0) {
+    if (g_update_paused != 0) {
         return;
     }
 
@@ -61,12 +61,12 @@ void energy_ray_beam_motion_task(Arg5460 *a0)
         s1->rot[2] = v0 + t1;
     }
 
-    sceVu0ScaleVector(v, g_vec_0fe0, s1->f518);
+    sceVu0ScaleVector(v, g_beam_sweep_vec, s1->f518);
     v[3] = 0.0f;
-    if (g_mode_11e0 == 1) {
-        sceVu0AddVector(g_vec_11d0, g_vec_0fd0, v);
+    if (g_target_model_kind == 1) {
+        sceVu0AddVector(g_beam_aim_pos_vec, g_beam_sweep_start, v);
     } else {
-        sceVu0AddVector(g_vec_11d0, g_vec_0fd0, v);
+        sceVu0AddVector(g_beam_aim_pos_vec, g_beam_sweep_start, v);
     }
 
     switch (s1->state) {
@@ -89,7 +89,7 @@ void energy_ray_beam_motion_task(Arg5460 *a0)
             m1 = s0;
             EgoNode_detach(&m1);
             m2 = s0;
-            g_fn_a1a8(&m2);
+            EgoLzr_free(&m2);
             m3 = s1->x418;
             EgoListItm_unlink(&m3);
         }
