@@ -15,6 +15,21 @@
 #define MODEL_REQUEST_PREFIX __builtin_offsetof(OpMdDrawReq, left)
 #endif
 
+/* OpMdDrawReq.flags */
+enum {
+    MODEL_REQ_PATH3 = 0x4,           /* send the packets directly over PATH3, without an ordering table */
+    MODEL_REQ_MODEL_ZBUF = 0x8,      /* take ZBUF from g_OpMdGsEnvPacket, not from g_GsEnvInitPacket */
+    MODEL_REQ_CULL_BACK = 0x10,      /* drop the triangles that show their back */
+    MODEL_REQ_UNLIT = 0x20,          /* leave out the lighting of the normals */
+    MODEL_REQ_POINT_LIGHTS = 0x40,   /* light every vertex with four point lights */
+    MODEL_REQ_ORDERED = 0x80,        /* link every packet into the ordering table at its own depth */
+    MODEL_REQ_FOG_SCALE = 0x100,     /* fog: the first of two curves for the colour scale */
+    MODEL_REQ_FOG_VALUE = 0x200,     /* fog: the first of two curves for the fog value */
+    MODEL_REQ_FOG = MODEL_REQ_FOG_SCALE | MODEL_REQ_FOG_VALUE,
+    MODEL_REQ_FLOAT_VERTICES = 0x400, /* the vertices are floats, not s16; also a flag of the model */
+    MODEL_REQ_CLIP = 0x2000          /* clip the primitives at the borders of the view */
+};
+
 typedef struct {
     u64 control, registers;
 } ModelGifTag;
@@ -28,22 +43,22 @@ typedef union {
  * quadword cleared before dispatch. The following GIF tag is read with lq. */
 typedef struct ModelRenderScratch {
     u8 reserved[0x180];
-    u8 *orderingTable;
+    u8 *orderingTable; /* OpChain10 per depth */
     u8 pad184[0x60 - sizeof(u8 *)];
-    s32 triangles, quads;
+    s32 triangles, quads; /* faces drawn, for g_OpDrawStats */
     u8 pad1E8[8];
-    ModelGifTag primitiveTag;
+    ModelGifTag primitiveTag; /* of the current group; the drawers copy it in front of the vertices */
     ModelScratchMatrix clipMatrix;
     ModelScratchMatrix modelMatrix;
-    ModelGifTag clipTag;
-    ModelGifTag *activeTag;
+    ModelGifTag clipTag; /* the same for the triangle fan of a face that was cut */
+    ModelGifTag *activeTag; /* tag in the packet whose number of vertices is still open */
     u8 pad294[0x30 - sizeof(ModelGifTag *)];
-    u16 packetBytes, packetQwords;
+    u16 packetBytes, packetQwords; /* size of one face in the packet */
     u8 pad2C4[0x0C];
     /* The one8 path clears the three pointers together with sq. */
-    u8 *dmaStart;
-    u8 *primitiveStart;
-    u8 *bucket;
+    u8 *dmaStart;       /* DMA tag of the packet */
+    u8 *primitiveStart; /* GIF tag of the current group */
+    u8 *bucket;         /* entry of orderingTable for the whole model */
     u8 pad2DC[4];
     ModelGifTag adTag;
     u8 pad2F0[0x10];
@@ -62,9 +77,9 @@ typedef struct ModelRenderScratch {
     u8 pad380[0x10];
 #endif
     u8 *normals; /* the clipping path uses this slot for screen coordinates */
-    u8 *vertices;
-    u8 *clip;
-    u8 *fog;
+    u8 *vertices; /* projected; in the clipping path as they are in the model */
+    u8 *clip;     /* vertices in clip space */
+    u8 *fog;      /* colour scale and fog value per vertex */
 #if MODEL_EE_LAYOUT
     u8 pad3A0[0x30];
     /* VU0 draw loops borrow the full 128-bit EE registers in reverse slot order. */
