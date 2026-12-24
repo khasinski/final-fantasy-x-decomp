@@ -73,10 +73,10 @@ typedef struct Oef2Clut {
     s8 relocated;
 } Oef2Clut;
 
-void op_oef2_texture_load(Oef2Texture *tex, int flag);
-void op_oef2_clut_load(Oef2Clut *clut, int flag);
-int op_oef2_tex_pos_set(Oef2Texture *tex, int value);
-int op_oef2_clut_change_monster(Oef2Clut *clut, int value);
+void op_oef2_texture_load(Oef2Texture *tex, int flushTextures);
+void op_oef2_clut_load(Oef2Clut *clut, int flushTextures);
+int op_oef2_tex_pos_set(Oef2Texture *tex, int base);
+int op_oef2_clut_change_monster(Oef2Clut *clut, int address);
 void *op_oef2_a_get(Oef2Hdr *base, int kind, int index);
 
 /* Each entry in a table-1 object directory is relative to its own word. */

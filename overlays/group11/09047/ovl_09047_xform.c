@@ -1,3 +1,4 @@
+#include "ego_vector_copy.h"
 #include "p6_overlay.h"
 
 /* F2 TU rank 31: EgoStdMat transform update (node visit). Compiled with -O0. */
@@ -10,7 +11,7 @@ void ego_vec3_add(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b);
 void EgoStdMat_visit(register EgoIter *it)
 {
     EgoStdMat *obj = (EgoStdMat *)it->cur;
-    EgoStdMat *parent = obj->u120.p.parent;
+    EgoStdMat *parent = obj->parent;
     EgoFloat4 scale;
     EgoIter m0;
     EgoIter m1;
@@ -30,8 +31,8 @@ void EgoStdMat_visit(register EgoIter *it)
     m2.cur = &obj->n2->node;
     m2.mark = it->mark;
     m2.cur->klass->methods[EGO_NODE_VISIT].visit(&m2);
-    if (obj->u120.p.parent != 0) {
-        m3.cur = &obj->u120.p.parent->node;
+    if (obj->parent != 0) {
+        m3.cur = &obj->parent->node;
         m3.mark = it->mark;
         m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
@@ -43,15 +44,19 @@ void EgoStdMat_visit(register EgoIter *it)
     sceVu0CopyVector(&obj->m20[3], &obj->n0->v);
     if (parent == 0) {
         /* DEBT(CAST): 128-bit copy (lq/sq); a struct assignment gives ld/sd pairs */
-        *(u_long128 *)&obj->u120.rot = *(u_long128 *)&obj->n1->v;
+#if defined(_R5900) || defined(__R5900__)
+        *(u_long128 *)&obj->rot = *(u_long128 *)&obj->n1->v;
+#else
+        ego_root_rotation(obj);
+#endif
         sceVu0CopyVector(&obj->scale, &obj->n2->v);
         sceVu0CopyMatrix(obj->mE0, obj->m60);
         sceVu0CopyMatrix(obj->mA0, obj->m20);
         return;
     }
-    obj->u120.rot.x = parent->u120.rot.x + obj->n1->v.x;
-    obj->u120.rot.y = parent->u120.rot.y + obj->n1->v.y;
-    obj->u120.rot.z = parent->u120.rot.z + obj->n1->v.z;
+    obj->rot.x = parent->rot.x + obj->n1->v.x;
+    obj->rot.y = parent->rot.y + obj->n1->v.y;
+    obj->rot.z = parent->rot.z + obj->n1->v.z;
     sceVu0MulVector(&obj->scale, &parent->scale, &obj->n2->v);
     sceVu0MulMatrix(obj->mE0, parent->mE0, obj->m60);
     sceVu0MulMatrix(obj->mA0, parent->mA0, obj->m20);

@@ -1,13 +1,9 @@
-#include "common.h"
+#include "p8_types.h"
 
-typedef struct {
-    u8 pad00[0x130];
-} Ovl09290Ctx_1020;
-
-extern Ovl09290Ctx_1020 g_puddle_particles[];
+extern P8PObj g_puddle_particles[];
 extern s8 g_puddle_slot_used[12];
 
-Ovl09290Ctx_1020 *toxic_spray_puddle_alloc(void)
+P8PObj *toxic_spray_puddle_alloc(void)
 {
     int i;
     for (i = 0; i < 12; i++) {

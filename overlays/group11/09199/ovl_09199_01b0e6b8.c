@@ -1,62 +1,16 @@
 #include "p6_short_visit.h"
 
-struct CtxE6B8;
+#include "scene.h"
+#include "ego_children.h"
 
-typedef struct {
-    u8 pad00[0x54];
-    s32 f54;
-    u8 pad58[0x1B8];
-    u32 f210;
-    s32 f214;
-    u8 pad218[0x28];
-    float f240[4];
-    u8 pad250[0x30];
-    float f280;
-    s16 f284;
-    u16 f286;
-    s32 f288;
-    float f28C;
-} ItemE6B8;
-
-typedef struct EgoTgtsView {
-    EgoClass *klass;
-    struct EgoTgtsView *prev;
-    struct EgoTgtsView *next;
-    struct EgoTgtsView *tail;
-    struct EgoTgtsView *head;
-    struct EgoTgtsView *parent;
-    u16 child_count;
-    u8 flag_1a;
-    u8 flag_1b;
-    u8 pad1C[0x14];
-    float vecs[8][4];
-    ItemE6B8 items[8];
-    u8 pad1530[0x1E0];
-    s32 count;
-    float gravity;
-    u8 pad1718[0xC];
-    u8 flags;
-} EgoTgtsView;
-
-typedef struct CtxE6B8 {
-    EgoTgtsView *node;
-    u8 dirty;
-    u8 tick;
-} CtxE6B8;
-
-typedef struct {
-    EgoTgtsView *obj;
-    EgoTgtsView *parent;
-} ArgE968;
-
-extern void *g_caster_id;
+extern int g_caster_id;
 extern void sceVu0CopyVector(void *, void *);
 extern void EgoChr_get_ground_pos_thunk(void *);
 extern float MsGetChrHeight(s32);
 extern s32 MsGetChrFly(s32);
 extern s32 MsGetChrModelID(s32);
 extern void EgoChr_get_yaw16_thunk(void *);
-extern void MsSetDamage(void *, s32, s32);
+extern int MsSetDamage(int, int, int);
 
 static inline void call_1998(void *a, void *b) {
     void *m[2];
@@ -72,85 +26,67 @@ static inline void call_1ab0(void *a, void *b) {
     EgoChr_get_yaw16_thunk(m);
 }
 
-void EgoTgts_visit_fall(CtxE6B8 *a0) {
+void EgoTgts_visit_fall(EgoShortVisit *visit)
+{
     float pos[4];
-    EgoTgtsView *s2 = a0->node;
 
-    if (s2->flag_1a == a0->tick) {
-        a0->dirty = 0;
-    } else {
-        EgoTgtsView *s0 = s2->head;
-        while (s0 != s2) {
-            a0->node = s0;
-            s0 = s0->next;
-            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
-        }
-        a0->node = s2;
-        s2->flag_1a = a0->tick;
-        a0->dirty = 1;
-    }
-
-    if (a0->dirty & 1) {
-        EgoTgtsView *o = a0->node;
-        ItemE6B8 *it;
+    EgoVisitShortChildren(visit);
+    if (visit->done & 1) {
+        void *object = visit->cur;
+        TargetGroup *o = object;
+        Target *it;
         s32 i;
         if (o->flags & 2) {
-            it = o->items;
+            it = o->targets;
             for (i = 0; i < o->count; i++, it++) {
-                sceVu0CopyVector(it->f240, o->vecs[i]);
+                sceVu0CopyVector(&it->position.v, &o->positions[i]);
             }
         }
         if (o->flags & 4) {
-            it = o->items;
+            it = o->targets;
             for (i = 0; i < o->count; i++, it++) {
                 float vel;
                 float ground;
-                if (it->f286 & 1) {
+                if (it->age & 1) {
                     continue;
                 }
-                it->f280 += o->gravity;
-                call_1998(it, pos);
-                pos[0] = it->f240[1];
-                if (it->f284 <= 0) {
-                    pos[1] -= MsGetChrHeight(it->f54) * 0.5f;
+                it->f280 += o->f1714;
+                call_1998(&it->character, pos);
+                pos[0] = it->position.v.y;
+                if (it->h284 <= 0) {
+                    pos[1] -= MsGetChrHeight(it->character.id) * 0.5f;
                 } else {
-                    if (MsGetChrFly(it->f54) != 0 || MsGetChrModelID(it->f54) == 4217) {
-                        pos[1] += it->f28C;
+                    if (MsGetChrFly(it->character.id) != 0 || MsGetChrModelID(it->character.id) == 4217) {
+                        pos[1] += it->heightAboveGround;
                     }
                 }
                 vel = it->f280;
                 if (vel >= 0.0f && (ground = pos[1], pos[0] + vel >= ground)) {
-                    if (it->f284 > 0) {
-                        it->f240[1] = ground;
-                        it->f286 |= 1;
+                    if (it->h284 > 0) {
+                        it->position.v.y = ground;
+                        it->age |= 1;
                     } else {
-                        float t = (ground - it->f240[1]) / vel;
-                        it->f284++;
+                        float t = (ground - it->position.v.y) / vel;
+                        it->h284++;
                         it->f280 = vel * -0.22f;
-                        it->f240[1] = ground - vel * t;
-                        if (it->f284 > 0) {
-                            call_1ab0(it, &it->f210);
-                            MsSetDamage(g_caster_id, it->f54, 0);
+                        it->position.v.y = ground - vel * t;
+                        if (it->h284 > 0) {
+                            call_1ab0(&it->character, &it->rotation.v);
+                            MsSetDamage(g_caster_id, it->character.id, 0);
                         }
                     }
                 } else {
-                    if (it->f284 <= 0) {
-                        it->f214 += it->f288;
+                    if (it->h284 <= 0) {
+                        it->rotation.v.y += it->w288;
                     }
-                    it->f240[1] += vel;
+                    it->position.v.y += vel;
                 }
             }
         }
     }
 }
 
-void EgoTgts_push_front(ArgE968 *a0) {
-    EgoTgtsView *v0 = a0->obj;
-    EgoTgtsView *a1 = a0->parent;
-    a1->prev = v0;
-    v0->child_count++;
-    a1->next = v0->head;
-    v0->head->prev = a1;
-    v0->head = a1;
-    a1->parent = v0;
+void EgoTgts_push_front(EgoAppendChildArg *arg)
+{
+    EgoAppendChild(arg);
 }

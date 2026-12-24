@@ -6,6 +6,10 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 #include "ffx/globals.h"
+#include "ffx/menu_to_ext.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_psm.h"
+#include "ffx/op_pad.h"
 
 int get_hdd_inst_info_thunk(void) {
     return get_hdd_inst_info();
@@ -46,7 +50,7 @@ typedef union {
 /* One record of the help menu file, 0x138 bytes. The names are guessed from the use in this file.
    A *Slot is an index into g_SaMenuValueSlots, negative for none; a *Func is an index into g_SaMenuCondFuncs. */
 typedef struct {
-    /* 0x00 */ u8 kind;           /* 0: text, 1: shape, 2: shape at the current record, 3: number, 4: confirm key, 6: picture */
+    /* 0x00 */ u8 kind;           /* RECORD_TEXT ... */
     /* 0x01 */ u8 flags;          /* bit 0: current record at the start */
     /* 0x02 */ u8 padKind;        /* moves by 0: held keys, 1: new keys, 2: repeated keys */
     /* 0x04 */ s16 x;
@@ -71,7 +75,7 @@ typedef struct {
     /* 0x2A */ u8 step;           /* kind 6: loading step; kind 3: font of the number */
     /* 0x2B */ s8 hideMode;
     /* 0x2C */ u8 r, g, b, a;
-    /* 0x30 */ SaMenuLink links[8]; /* by direction */
+    /* 0x30 */ SaMenuLink links[8]; /* by key, LINK_UP ... */
     /* 0x90 */ u8 pad90[0x60];
     /* 0xF0 */ s16 moveSound;
     /* 0xF2 */ s16 confirmSound;
@@ -91,7 +95,7 @@ typedef struct {
     /* 0x10A */ u16 valueMax;
     /* 0x10C */ s16 valueSlot;
     /* 0x10E */ u8 pad10E[2];
-    /* 0x110 */ s8 scrollMode;    /* 0: none, 1: endless, 2: slides in */
+    /* 0x110 */ s8 scrollMode;    /* SCROLL_NONE ... */
     /* 0x111 */ u8 pad111[3];
     /* 0x114 */ u16 scrollDelay;  /* frames left */
     /* 0x116 */ u16 scrollFrames; /* frames left, keys are off until 0 */
@@ -115,13 +119,22 @@ typedef struct {
     void (**setFuncs)(int, int);
     s32 w30;
     void (**actionFuncs)(int);
-} To30E070;
+} SaMenuSetup;
+
+/* SaMenuRecord.kind */
+enum { RECORD_TEXT = 0, RECORD_SHAPE = 1, RECORD_SHAPE_AT_CURSOR = 2, RECORD_NUMBER = 3, RECORD_CONFIRM_KEY = 4, RECORD_PICTURE = 6 };
+
+/* SaMenuRecord.scrollMode */
+enum { SCROLL_NONE = 0, SCROLL_ENDLESS = 1, SCROLL_SLIDE_IN = 2 };
+
+/* Index of SaMenuRecord.links by the key that was pressed */
+enum { LINK_UP = 0, LINK_DOWN = 1, LINK_LEFT = 2, LINK_RIGHT = 3, LINK_CIRCLE = 4, LINK_SQUARE = 5, LINK_TRIANGLE = 6, LINK_CROSS = 7 };
 
 extern SaMenuRecord *g_SaMenuCurRecord;
 extern SaMenuRecord *g_SaMenuShownList;
 extern sptr g_SaMenuCurRecordOffset;
 extern SaTaskGroup *g_SaMenuTaskGroup;
-extern To30E070 _to_g_HddMenuEnterFunc __asm__("g_HddMenuEnterFunc");
+extern SaMenuSetup _to_g_HddMenuEnterFunc __asm__("g_HddMenuEnterFunc");
 extern sptr (**g_SaMenuCondFuncs)(int);
 void TOMenuHelpSetExtMode(int, int);
 void TOMenuTermHelp(void);
@@ -162,14 +175,14 @@ void MenuCursorBlocked(void)
         return;
     }
     dir = -1;
-    if (pad & 0x1000) dir = 0;
-    if (pad & 0x4000) dir = 1;
-    if (pad & 0x2000) dir = 3;
-    if (pad & 0x8000) dir = 2;
-    if (pad & 0x20) dir = 4;
-    if (pad & 0x40) dir = 7;
-    if (pad & 0x80) dir = 5;
-    if (pad & 0x10) dir = 6;
+    if (pad & OP_PAD_UP) dir = LINK_UP;
+    if (pad & OP_PAD_DOWN) dir = LINK_DOWN;
+    if (pad & OP_PAD_RIGHT) dir = LINK_RIGHT;
+    if (pad & OP_PAD_LEFT) dir = LINK_LEFT;
+    if (pad & OP_PAD_CIRCLE) dir = LINK_CIRCLE;
+    if (pad & OP_PAD_CROSS) dir = LINK_CROSS;
+    if (pad & OP_PAD_SQUARE) dir = LINK_SQUARE;
+    if (pad & OP_PAD_TRIANGLE) dir = LINK_TRIANGLE;
     if (dir < 0) {
         return;
     }
@@ -253,14 +266,14 @@ void MenuCursorStep(SaMenuValue *result)
     }
     if (pad != 0) {
         dir = -1;
-        if (pad & 0x1000) dir = 0;
-        if (pad & 0x4000) dir = 1;
-        if (pad & 0x2000) dir = 3;
-        if (pad & 0x8000) dir = 2;
-        if (pad & 0x20) dir = 4;
-        if (pad & 0x40) dir = 7;
-        if (pad & 0x80) dir = 5;
-        if (pad & 0x10) dir = 6;
+        if (pad & OP_PAD_UP) dir = LINK_UP;
+        if (pad & OP_PAD_DOWN) dir = LINK_DOWN;
+        if (pad & OP_PAD_RIGHT) dir = LINK_RIGHT;
+        if (pad & OP_PAD_LEFT) dir = LINK_LEFT;
+        if (pad & OP_PAD_CIRCLE) dir = LINK_CIRCLE;
+        if (pad & OP_PAD_CROSS) dir = LINK_CROSS;
+        if (pad & OP_PAD_SQUARE) dir = LINK_SQUARE;
+        if (pad & OP_PAD_TRIANGLE) dir = LINK_TRIANGLE;
         played = 0;
         if (dir >= 0) {
             target = (SaMenuRecord *)(g_SaMenuData + g_SaMenuCurRecord->links[dir].off);
@@ -333,7 +346,7 @@ void MenuCursorStep(SaMenuValue *result)
         case 0:
             break;
         case 1:
-            if (g_SaMenuPadTrg & 0x40) {
+            if (g_SaMenuPadTrg & OP_PAD_CROSS) {
                 int blocked = 0;
 
                 if (g_SaMenuCurRecord->requestFunc >= 0) {
@@ -368,7 +381,7 @@ void MenuCursorStep(SaMenuValue *result)
             }
             break;
         case 2:
-            if (g_SaMenuPadTrg & 0x20) {
+            if (g_SaMenuPadTrg & OP_PAD_CIRCLE) {
                 int blocked = 0;
 
                 if (g_SaMenuCurRecord->requestFunc >= 0) {
@@ -408,7 +421,7 @@ void MenuCursorStep(SaMenuValue *result)
 
 void menu_list_step(void)
 {
-    int flag0;
+    int jumped;
     SaMenuValue retry;
     SaMenuRecord *p;
     int n;
@@ -432,10 +445,10 @@ retry_top:
 
         for (i = 0; i < n; i++, p++) {
             switch (p->scrollMode) {
-            case 0:
-            case 1:
+            case SCROLL_NONE:
+            case SCROLL_ENDLESS:
                 break;
-            case 2:
+            case SCROLL_SLIDE_IN:
                 if (p->scrollFrames != 0) {
                     g_SaMenuPad = 0;
                     g_SaMenuPadTrg = 0;
@@ -479,16 +492,16 @@ retry_top:
             } else {
                 g_SaMenuCurRecordFlag = 0;
             }
-            if (p->kind != 0) {
-                if (p->kind == 6) {
+            if (p->kind != RECORD_TEXT) {
+                if (p->kind == RECORD_PICTURE) {
                     if (changed != 0) {
                         p->step = 0;
                         p->shownPicture = -1;
                     }
                 }
             } else {
-                MsgExpandCodes(g_MsgExpandBuf, (u8 *)g_SaMenuData + (&g_SaMenuTexts[p->index])[argA], argB, &flag0, 0);
-                if (flag0 != 0) {
+                MsgExpandCodes(g_MsgExpandBuf, (u8 *)g_SaMenuData + (&g_SaMenuTexts[p->index])[argA], argB, &jumped, 0);
+                if (jumped != 0) {
                     for (idx = 0; idx < g_SaMenuListCount; idx++) {
 
                         p = (SaMenuRecord *)(g_SaMenuData + g_SaMenuLists[idx].off);
@@ -548,20 +561,20 @@ retry_top:
 
                     switch (p->valueKeys) {
                     case 0:
-                        if (pad & 0x1000) val += step;
-                        if (pad & 0x4000) val -= step;
+                        if (pad & OP_PAD_UP) val += step;
+                        if (pad & OP_PAD_DOWN) val -= step;
                         break;
                     case 1:
-                        if (pad & 0x8000) val += step;
-                        if (pad & 0x2000) val -= step;
+                        if (pad & OP_PAD_LEFT) val += step;
+                        if (pad & OP_PAD_RIGHT) val -= step;
                         break;
                     case 2:
-                        if (pad & 4) val += step;
-                        if (pad & 8) val -= step;
+                        if (pad & OP_PAD_L1) val += step;
+                        if (pad & OP_PAD_R1) val -= step;
                         break;
                     case 3:
-                        if (pad & 1) val += step;
-                        if (pad & 8) val -= step;
+                        if (pad & OP_PAD_L2) val += step;
+                        if (pad & OP_PAD_R1) val -= step;
                         break;
                     }
                     minVal = p->valueMin;
@@ -591,7 +604,7 @@ typedef struct {
     u16 arg;   /* or the slot */
     u8 font;   /* g_SaMenuNumFlag, 0: digits in the text */
     u8 pad7;
-} To16A048Cmd;
+} SaMenuValueCode;
 
 extern s32 g_SaMenuNumFlag;
 extern s32 g_SaMenuNumValue;
@@ -604,7 +617,7 @@ void MenuTextCode(u8 **dstp, u8 **srcp, int textArg)
     u8 *src = *srcp;
     int val = 0;
     int i;
-    To16A048Cmd cmd;
+    SaMenuValueCode cmd;
 
     memcpy(&cmd, src, 8);
     maxDigit = 5;
@@ -675,7 +688,7 @@ typedef struct {
     u16 rightFunc;
     u16 rightArg;
     s32 rightValue;
-} To16A268Cond;
+} SaMenuIfCode;
 
 typedef struct {
     u8 target;  /* 0: function, 1: value slot */
@@ -684,7 +697,7 @@ typedef struct {
     u16 func;
     u16 pad6;
     s32 value;
-} To16A268Set;
+} SaMenuSetCode;
 
 typedef struct {
     u16 action;
@@ -693,20 +706,29 @@ typedef struct {
     u16 func;
     u16 arg;    /* or the slot */
     s32 value;
-} To16A268Call;
+} SaMenuCallCode;
 
 extern s32 g_MenuListTextCodeFlag;
 extern void (**g_MsgSetCodeHandlers)(int, int);
 extern void (**g_MsgCallCodeHandlers)(int);
 extern char g_MsgBufferOverMsg[];
 
+/* Control codes of the texts, the second byte in the upper half. The parameters follow the code: SaMenuIfCode,
+   SaMenuValueCode, SaMenuSetCode, SaMenuCallCode; JUMP has the offset of a record, FRAME 4 bytes that are skipped.
+   IF ... THEN ... ELSE ... END can be nested. */
+enum {
+    TEXT_CODE_IF = 0xF00B, TEXT_CODE_THEN = 0xF10B, TEXT_CODE_END = 0xF20B, TEXT_CODE_ELSE = 0xF30B,
+    TEXT_CODE_VALUE = 0xF40B, TEXT_CODE_SET = 0xF60B, TEXT_CODE_JUMP = 0xF70B, TEXT_CODE_CALL = 0xF80B,
+    TEXT_CODE_HIGHLIGHT = 0xF90B, TEXT_CODE_FRAME = 0xFA0B
+};
+
 /* jumped: set to 1 when the text goes to another record; 0: the codes that act are skipped.
-   framed: set to 1 when the text wants a frame (code 0xFA0B). */
+   framed: set to 1 when the text wants a frame (TEXT_CODE_FRAME). */
 u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
 {
-    To16A268Cond cond;
-    To16A268Set setCmd;
-    To16A268Call callCmd;
+    SaMenuIfCode cond;
+    SaMenuSetCode setCmd;
+    SaMenuCallCode callCmd;
     s8 stack[32];
     int depth = 0;
     int i;
@@ -730,7 +752,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
             u8 c2 = *src++;
             u32 code = (c2 << 8) + c;
 
-            if (code == 0xF90B) {
+            if (code == TEXT_CODE_HIGHLIGHT) {
                 g_MenuListTextCodeFlag = 1;
             } else if (c == 0x13 && (u32)(c2 - 0x30) < 8) {
                 *dst++ = c;
@@ -738,7 +760,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
             } else if (c == 0xB && ((u32)(c2 - 0x30) < 0x1A || c2 == 0x60)) {
                 *dst++ = c;
                 *dst++ = c2;
-            } else if (code == 0xF00B) {
+            } else if (code == TEXT_CODE_IF) {
                 s32 lhs = 0;
                 s32 rhs;
                 int res;
@@ -790,7 +812,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
                     break;
                 }
                 stack[depth++] = res;
-            } else if (code == 0xF10B) {
+            } else if (code == TEXT_CODE_THEN) {
                 if (stack[depth - 1] == 0) {
                     int nest = 0;
 
@@ -803,38 +825,38 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
                             c2 = *src++;
                             code = (c2 << 8) + c;
                             if (nest <= 0) {
-                                if (code == 0xF30B) {
+                                if (code == TEXT_CODE_ELSE) {
                                     break;
                                 }
-                                if (code == 0xF20B) {
+                                if (code == TEXT_CODE_END) {
                                     stack[depth - 1] = 0;
                                     depth--;
                                     break;
                                 }
                             }
-                            if (code == 0xF40B) {
+                            if (code == TEXT_CODE_VALUE) {
                                 src += 8;
-                            } else if (code == 0xF60B) {
+                            } else if (code == TEXT_CODE_SET) {
                                 src += 12;
-                            } else if (code == 0xF00B) {
+                            } else if (code == TEXT_CODE_IF) {
                                 nest++;
                                 src += 16;
-                            } else if (code == 0xF70B) {
+                            } else if (code == TEXT_CODE_JUMP) {
                                 src += 4;
-                            } else if (code == 0xF80B) {
+                            } else if (code == TEXT_CODE_CALL) {
                                 src += 12;
-                            } else if (code == 0xFA0B) {
+                            } else if (code == TEXT_CODE_FRAME) {
                                 src += 4;
-                            } else if (code == 0xF20B) {
+                            } else if (code == TEXT_CODE_END) {
                                 nest--;
                             }
                         }
                     }
                 }
-            } else if (code == 0xF20B) {
+            } else if (code == TEXT_CODE_END) {
                 stack[depth - 1] = 0;
                 depth--;
-            } else if (code == 0xF30B) {
+            } else if (code == TEXT_CODE_ELSE) {
                 if (stack[depth - 1] != 0) {
                     int nest = 0;
 
@@ -846,36 +868,36 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
                         if (c < 0x30 && c != 3) {
                             c2 = *src++;
                             code = (c2 << 8) + c;
-                            if (code == 0xF00B) {
+                            if (code == TEXT_CODE_IF) {
                                 nest++;
                                 src += 16;
                             } else {
-                                if (nest <= 0 && code == 0xF20B) {
+                                if (nest <= 0 && code == TEXT_CODE_END) {
                                     stack[depth - 1] = 0;
                                     depth--;
                                     break;
                                 }
-                                if (code == 0xF20B) {
+                                if (code == TEXT_CODE_END) {
                                     nest--;
                                 }
-                                if (code == 0xF40B) {
+                                if (code == TEXT_CODE_VALUE) {
                                     src += 8;
-                                } else if (code == 0xF60B) {
+                                } else if (code == TEXT_CODE_SET) {
                                     src += 12;
-                                } else if (code == 0xF70B) {
+                                } else if (code == TEXT_CODE_JUMP) {
                                     src += 4;
-                                } else if (code == 0xF80B) {
+                                } else if (code == TEXT_CODE_CALL) {
                                     src += 12;
-                                } else if (code == 0xFA0B) {
+                                } else if (code == TEXT_CODE_FRAME) {
                                     src += 4;
                                 }
                             }
                         }
                     }
                 }
-            } else if (code == 0xF40B) {
+            } else if (code == TEXT_CODE_VALUE) {
                 MenuTextCode(&dst, &src, textArg);
-            } else if (code == 0xF60B) {
+            } else if (code == TEXT_CODE_SET) {
                 if (jumped != 0) {
                     memcpy(&setCmd, src, 12);
                     switch (setCmd.target) {
@@ -888,7 +910,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
                     }
                 }
                 src += 12;
-            } else if (code == 0xF70B) {
+            } else if (code == TEXT_CODE_JUMP) {
                 if (jumped != 0) {
                     int off;
 
@@ -898,7 +920,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
                     return 0;
                 }
                 src += 4;
-            } else if (code == 0xF80B) {
+            } else if (code == TEXT_CODE_CALL) {
                 if (jumped != 0) {
                     memcpy(&callCmd, src, 12);
                     switch (callCmd.source) {
@@ -924,7 +946,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
                     }
                 }
                 src += 12;
-            } else if (code == 0xFA0B) {
+            } else if (code == TEXT_CODE_FRAME) {
                 if (framed != 0) {
                     *framed = 1;
                 }
@@ -962,12 +984,12 @@ void HddKabe_LoadImage(HddPicture *pic, s32 *outW, s32 *outH)
 
     *outW = pic->w;
     *outH = pic->h;
-    sceGsSetDefLoadImage(image, vram, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(image, vram, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
     vram += 4;
     FlushCache(0);
     sceGsExecLoadImage(image, pic->clut);
     sceGsSyncPath(0, 0);
-    sceGsSetDefLoadImage(image, vram, pic->w / 64, 0x13, 0, 0, pic->w, pic->h);
+    sceGsSetDefLoadImage(image, vram, pic->w / 64, SCE_GS_PSMT8, 0, 0, pic->w, pic->h);
     FlushCache(0);
     sceGsExecLoadImage(image, pic->pixels);
     sceGsSyncPath(0, 0);
@@ -1032,26 +1054,26 @@ typedef union {
 
 void menu_list_draw(void)
 {
-    int flag;
-    int mw, mh;
+    int framed;
+    int textW, textH;
     s32 w, h;
     int count;
     u32 qwc;
     int i;
     u8 *pkt;
     DmaChannel *ch;
-    SaMenuRecord *ent;
+    SaMenuRecord *record;
 
     pkt = Sg_PacketGetPtr();
     if (g_HddWallPicData != 0) {
         hdd_kabe_disp();
     }
     if (g_SaMenuLists != 0) {
-        ent = (SaMenuRecord *)(g_SaMenuData + g_SaMenuLists[g_SaMenuCurList].off);
+        record = (SaMenuRecord *)(g_SaMenuData + g_SaMenuLists[g_SaMenuCurList].off);
         count = g_SaMenuLists[g_SaMenuCurList].cnt;
         sceGsSyncPath(0, 0);
         ch = sceDmaGetChan(2);
-        for (i = 0; i < count; i++, ent++) {
+        for (i = 0; i < count; i++, record++) {
             int textIndex;
             int textArg;
             int slideX;
@@ -1060,94 +1082,94 @@ void menu_list_draw(void)
             u8 *end;
 
             textIndex = 0;
-            if (ent->indexSlot >= 0) {
-                textIndex = g_SaMenuValueSlots[ent->indexSlot].w;
+            if (record->indexSlot >= 0) {
+                textIndex = g_SaMenuValueSlots[record->indexSlot].w;
             }
             textArg = 0;
-            if (ent->textArgSlot >= 0) {
-                textArg = g_SaMenuValueSlots[ent->textArgSlot].w;
+            if (record->textArgSlot >= 0) {
+                textArg = g_SaMenuValueSlots[record->textArgSlot].w;
             }
             slideY = 0;
             slideX = 0;
-            if (ent->xSlot >= 0) {
-                slideX = g_SaMenuValueSlots[ent->xSlot].w;
+            if (record->xSlot >= 0) {
+                slideX = g_SaMenuValueSlots[record->xSlot].w;
             }
-            if (ent->ySlot >= 0) {
-                slideY = g_SaMenuValueSlots[ent->ySlot].w;
+            if (record->ySlot >= 0) {
+                slideY = g_SaMenuValueSlots[record->ySlot].w;
             }
-            if (ent == g_SaMenuCurRecord) {
+            if (record == g_SaMenuCurRecord) {
                 g_SaMenuCurRecordFlag = 1;
             } else {
                 g_SaMenuCurRecordFlag = 0;
             }
-            if (ent->kind == 2) {
+            if (record->kind == RECORD_SHAPE_AT_CURSOR) {
                 if (g_SaMenuCurRecord != 0) {
                     SaMenuRecord *cur = g_SaMenuCurRecord;
-                    x = ent->offsetX + slideX + cur->drawX;
-                    y = ent->offsetY + slideY + cur->drawY;
+                    x = record->offsetX + slideX + cur->drawX;
+                    y = record->offsetY + slideY + cur->drawY;
                 } else {
                     y = 0;
                     x = 0;
                 }
             } else {
-                int fx = ent->x + (int)ent->scrollX.f;
-                int ox = slideX + ent->offsetX;
-                int fy = ent->y + (int)ent->scrollY.f;
-                int oy = slideY + ent->offsetY;
+                int fx = record->x + (int)record->scrollX.f;
+                int ox = slideX + record->offsetX;
+                int fy = record->y + (int)record->scrollY.f;
+                int oy = slideY + record->offsetY;
                 x = fx + ox;
                 y = fy + oy;
             }
-            w = ent->w;
-            h = ent->h;
-            switch (ent->scrollMode) {
-            case 0:
-                ent->scrollX.f = ent->scrollY.f = 0.0f;
+            w = record->w;
+            h = record->h;
+            switch (record->scrollMode) {
+            case SCROLL_NONE:
+                record->scrollX.f = record->scrollY.f = 0.0f;
                 break;
-            case 1:
-                ent->scrollX.f += ent->speedX;
-                ent->scrollY.f += ent->speedY;
+            case SCROLL_ENDLESS:
+                record->scrollX.f += record->speedX;
+                record->scrollY.f += record->speedY;
                 if (x < -w) {
                     x += 0x200 + w;
-                    ent->scrollX.f += (float)w + 512.0f;
+                    record->scrollX.f += (float)w + 512.0f;
                 }
                 if (x > 0x200) {
                     x -= 0x200 + w;
-                    ent->scrollX.f -= (float)w + 512.0f;
+                    record->scrollX.f -= (float)w + 512.0f;
                 }
                 if (y < -h) {
                     y += 0x1A0 + h;
-                    ent->scrollY.f += (float)h + 416.0f;
+                    record->scrollY.f += (float)h + 416.0f;
                 }
                 if (y > 0x1A0) {
                     y -= 0x1A0 + h;
-                    ent->scrollY.f -= (float)h + 416.0f;
+                    record->scrollY.f -= (float)h + 416.0f;
                 }
                 break;
-            case 2:
-                if (ent->scrollFrames != 0) {
-                    x = (int)((float)x + ent->speedX * (float)ent->scrollFrames);
-                    y = (int)((float)y + ent->speedY * (float)ent->scrollFrames);
-                    if (ent->scrollDelay != 0) {
-                        ent->scrollDelay--;
+            case SCROLL_SLIDE_IN:
+                if (record->scrollFrames != 0) {
+                    x = (int)((float)x + record->speedX * (float)record->scrollFrames);
+                    y = (int)((float)y + record->speedY * (float)record->scrollFrames);
+                    if (record->scrollDelay != 0) {
+                        record->scrollDelay--;
                     } else {
-                        ent->scrollFrames--;
+                        record->scrollFrames--;
                     }
                 }
                 break;
             }
-            ent->drawX = x;
-            ent->drawY = y;
-            switch (ent->kind) {
-            case 0:
-                if (MenuRecordCondition(ent) == 0) {
-                    u8 *src = (u8 *)g_SaMenuData + (&g_SaMenuTexts[ent->index])[textIndex];
+            record->drawX = x;
+            record->drawY = y;
+            switch (record->kind) {
+            case RECORD_TEXT:
+                if (MenuRecordCondition(record) == 0) {
+                    u8 *src = (u8 *)g_SaMenuData + (&g_SaMenuTexts[record->index])[textIndex];
                     g_MenuListTextCodeFlag = 0;
                     g_SaMenuNumFlag = 0;
-                    MsgExpandCodes(g_MsgExpandBuf, src, textArg, 0, &flag);
+                    MsgExpandCodes(g_MsgExpandBuf, src, textArg, 0, &framed);
                     if (*g_MsgExpandBuf != 0) {
-                        if (flag != 0) {
-                            TOGetEasyMesWHFontL(g_MsgExpandBuf, &mw, &mh);
-                            HddKabe_FramePacket(pkt, x, y, mw, mh);
+                        if (framed != 0) {
+                            TOGetEasyMesWHFontL(g_MsgExpandBuf, &textW, &textH);
+                            HddKabe_FramePacket(pkt, x, y, textW, textH);
                             FlushCache(0);
                             sceDmaSend(ch, pkt);
                             sceGsSyncPath(0, 0);
@@ -1156,42 +1178,42 @@ void menu_list_draw(void)
                         SEND_MENU_PACKET(ch, pkt, end, qwc);
                     }
                     {
-                        int flg = g_MenuListTextCodeFlag ? 0x25 : 0;
+                        int clut = g_MenuListTextCodeFlag ? 0x25 : 0;
                         switch (g_SaMenuNumFlag) {
                         case 0:
                             break;
                         case 1:
-                            end = TOAdpValueFontMClutRight(pkt + 0x10, g_SaMenuNumValue, x + 0x3C, y, flg);
+                            end = TOAdpValueFontMClutRight(pkt + 0x10, g_SaMenuNumValue, x + 0x3C, y, clut);
                             SEND_MENU_PACKET(ch, pkt, end, qwc);
                             break;
                         case 2:
-                            end = TOAdpValueFont3d80(pkt + 0x10, g_SaMenuNumValue, x + 0x3C, y, flg);
+                            end = TOAdpValueFont3d80(pkt + 0x10, g_SaMenuNumValue, x + 0x3C, y, clut);
                             SEND_MENU_PACKET(ch, pkt, end, qwc);
                             break;
                         }
                     }
                 }
                 break;
-            case 2:
-                if (g_SaMenuCurRecord != 0 && MenuRecordCondition(ent) == 0) {
-                    menu_list_drawShape(pkt, ent, x, y);
+            case RECORD_SHAPE_AT_CURSOR:
+                if (g_SaMenuCurRecord != 0 && MenuRecordCondition(record) == 0) {
+                    menu_list_drawShape(pkt, record, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
                     sceGsSyncPath(0, 0);
                 }
                 break;
-            case 1:
-                if (MenuRecordCondition(ent) == 0) {
-                    menu_list_drawShape(pkt, ent, x, y);
+            case RECORD_SHAPE:
+                if (MenuRecordCondition(record) == 0) {
+                    menu_list_drawShape(pkt, record, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
                     sceGsSyncPath(0, 0);
                 }
                 break;
-            case 3:
-                if (MenuRecordCondition(ent) == 0) {
-                    int val = g_SaMenuCondFuncs[ent->index](textIndex);
-                    switch (ent->step) {
+            case RECORD_NUMBER:
+                if (MenuRecordCondition(record) == 0) {
+                    int val = g_SaMenuCondFuncs[record->index](textIndex);
+                    switch (record->step) {
                     case 0:
                         end = TOAdpValueFontLClutRight(pkt + 0x10, val, x, y, 0);
                         SEND_MENU_PACKET(ch, pkt, end, qwc);
@@ -1203,44 +1225,44 @@ void menu_list_draw(void)
                     }
                 }
                 break;
-            case 4:
-                if ((g_SaMenuPadTrg & 0x40) != 0 && g_SaMenuRequest == 0) {
-                    g_KernelPostRequestKind = ent->requestKind;
-                    if (ent->requestArgSlot == -1) {
+            case RECORD_CONFIRM_KEY:
+                if ((g_SaMenuPadTrg & OP_PAD_CROSS) != 0 && g_SaMenuRequest == 0) {
+                    g_KernelPostRequestKind = record->requestKind;
+                    if (record->requestArgSlot == -1) {
                         g_KernelPostRequestArg = 0;
                     } else {
-                        g_KernelPostRequestArg = g_SaMenuValueSlots[ent->requestArgSlot].w;
+                        g_KernelPostRequestArg = g_SaMenuValueSlots[record->requestArgSlot].w;
                     }
-                    if (ent->confirmSound != 0) {
-                        SndSepPlaySimple(ent->confirmSound | (-2147483647 - 1));
+                    if (record->confirmSound != 0) {
+                        SndSepPlaySimple(record->confirmSound | (-2147483647 - 1));
                     }
                     g_SaMenuRequest = 1;
                 }
                 break;
-            case 6:
-                if (ent->shownPicture != textIndex) {
-                    ent->shownPicture = textIndex;
-                    ent->step = 0;
+            case RECORD_PICTURE:
+                if (record->shownPicture != textIndex) {
+                    record->shownPicture = textIndex;
+                    record->step = 0;
                 }
-                if (MenuRecordCondition(ent) == 0) {
-                    switch (ent->step) {
+                if (MenuRecordCondition(record) == 0) {
+                    switch (record->step) {
                     case 0:
                         if (g_CdSys.f8(1) != 0) {
                             break;
                         }
-                        g_CdSys.f10(ent->pictureGroup);
-                        g_CdSys.readFile(ent->index + textIndex, g_HelpPictureBuf, 0, 0);
-                        ent->step = 1;
+                        g_CdSys.f10(record->pictureGroup);
+                        g_CdSys.readFile(record->index + textIndex, g_HelpPictureBuf, 0, 0);
+                        record->step = 1;
                     case 1:
                         if (g_CdSys.f8(1) != 0) {
                             break;
                         }
                         HddKabe_LoadImage((HddPicture *)g_HelpPictureBuf, &w, &h);
-                        ent->w = w;
-                        ent->h = h;
-                        ent->step = 2;
+                        record->w = w;
+                        record->h = h;
+                        record->step = 2;
                     case 2:
-                        GsPkt_TexturedSprite(pkt, g_HddMenuTexVramBase + 4, g_HddMenuTexVramBase, x, y, ent->w, ent->h);
+                        GsPkt_TexturedSprite(pkt, g_HddMenuTexVramBase + 4, g_HddMenuTexVramBase, x, y, record->w, record->h);
                         FlushCache(0);
                         sceDmaSend(ch, pkt);
                         sceGsSyncPath(0, 0);
@@ -1296,83 +1318,83 @@ typedef union {
         s32 imgOff;
     } s;
     s32 raw[4];
-} To16B5B0Ent;
+} SaMenuTexEntry;
 
 /* Head of the texture file; the offsets of its entries count from the head. */
 typedef struct SaMenuTexFile {
     /* 0x00 */ s32 w00;
     /* 0x04 */ s32 count;
     /* 0x08 */ s32 w08[2];
-    /* 0x10 */ To16B5B0Ent entries[1]; /* of count */
+    /* 0x10 */ SaMenuTexEntry entries[1]; /* of count */
 } SaMenuTexFile;
 
 typedef union {
     struct {
         s32 psm;
-        u16 w;
-        u16 h;
+        s16 w;
+        s16 h;
         s32 cbp;
         s32 tbp;
     } s;
     s32 raw[4];
-} To16B5B0Tex;
+} SaMenuTexture;
 
 extern s32 g_SaMenuVramBase;
-extern To16B5B0Tex g_SaMenuTextures[];
+extern SaMenuTexture g_SaMenuTextures[];
 
 int SaMenu_loadSbinTextures(sptr fileAddr)
 {
     u8 image[0x60];
     SaMenuTexFile *file = (SaMenuTexFile *)fileAddr;
-    To16B5B0Ent *ents = file->entries;
-    To16B5B0Ent *e;
+    SaMenuTexEntry *entries = file->entries;
+    SaMenuTexEntry *entry;
     int vram = g_SaMenuVramBase;
     int i;
 
     sceGsSyncPath(0, 0);
-    e = ents;
-    for (i = 0; i < file->count; i++, e++) {
-        g_SaMenuTextures[i].s.w = e->s.w;
-        g_SaMenuTextures[i].s.h = e->s.h;
+    entry = entries;
+    for (i = 0; i < file->count; i++, entry++) {
+        g_SaMenuTextures[i].s.w = entry->s.w;
+        g_SaMenuTextures[i].s.h = entry->s.h;
         g_SaMenuTextures[i].s.cbp = vram;
-        sceGsSetDefLoadImage(image, vram, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(image, vram, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
         vram += 4;
         FlushCache(0);
-        sceGsExecLoadImage(image, (u8 *)file + e->s.clutOff);
+        sceGsExecLoadImage(image, (u8 *)file + entry->s.clutOff);
         sceGsSyncPath(0, 0);
     }
-    e = ents;
-    for (i = 0; i < file->count; i++, e++) {
+    entry = entries;
+    for (i = 0; i < file->count; i++, entry++) {
         int psm;
         int w;
         u16 h;
-        switch (e->s.bpp) {
+        switch (entry->s.bpp) {
         case 4:
-            psm = 0x14;
+            psm = SCE_GS_PSMT4;
             break;
         case 8:
-            psm = 0x13;
+            psm = SCE_GS_PSMT8;
             break;
         case 16:
-            psm = 2;
+            psm = SCE_GS_PSMCT16;
             break;
         case 24:
-            psm = 1;
+            psm = SCE_GS_PSMCT24;
             break;
         case 32:
         default:
-            psm = 0;
+            psm = SCE_GS_PSMCT32;
             break;
         }
         g_SaMenuTextures[i].s.psm = psm;
         g_SaMenuTextures[i].s.tbp = vram;
-        w = e->s.w;
-        h = e->s.h;
-        sceGsSetDefLoadImage(image, vram, w / 64, psm, 0, 0, w, e->s.h);
+        w = entry->s.w;
+        h = entry->s.h;
+        sceGsSetDefLoadImage(image, vram, w / 64, psm, 0, 0, w, entry->s.h);
         FlushCache(0);
-        sceGsExecLoadImage(image, (u8 *)file + e->s.imgOff);
+        sceGsExecLoadImage(image, (u8 *)file + entry->s.imgOff);
         sceGsSyncPath(0, 0);
-        vram += (s32)(w * h * e->s.bpp) / 2048;
+        vram += (s32)(w * h * entry->s.bpp) / 2048;
     }
     return vram;
 }
@@ -1389,24 +1411,24 @@ typedef struct SaMenuHead {
 
 void SetFileTables(void)
 {
-    SaMenuHead *hdr = (SaMenuHead *)g_SaMenuData;
+    SaMenuHead *head = (SaMenuHead *)g_SaMenuData;
 
-    if (hdr != 0) {
-        g_SaMenuLists = (SaMenuList *)((u8 *)hdr + hdr->listsOffset);
-        g_SaMenuListCount = hdr->listCount;
-        g_SaMenuShapeRects = (struct ToSprRect *)((u8 *)hdr + hdr->shapeRectsOffset);
-        g_SaMenuTexts = (s32 *)((u8 *)hdr + hdr->textsOffset);
-        g_SaMenuValuePairs = (s32 (*)[2])((u8 *)hdr + hdr->valuePairsOffset);
+    if (head != 0) {
+        g_SaMenuLists = (SaMenuList *)((u8 *)head + head->listsOffset);
+        g_SaMenuListCount = head->listCount;
+        g_SaMenuShapeRects = (struct ToSprRect *)((u8 *)head + head->shapeRectsOffset);
+        g_SaMenuTexts = (s32 *)((u8 *)head + head->textsOffset);
+        g_SaMenuValuePairs = (s32 (*)[2])((u8 *)head + head->valuePairsOffset);
     }
 }
 
 void ResetRecords(void)
 {
-    int j;
+    int i;
     int n = g_SaMenuLists[g_SaMenuCurList].cnt;
     SaMenuRecord *p = (SaMenuRecord *)((u8 *)g_SaMenuData + g_SaMenuLists[g_SaMenuCurList].off);
 
-    for (j = 0; j < n; j++, p++) {
+    for (i = 0; i < n; i++, p++) {
         p->scrollDelay = p->startDelay;
         p->scrollFrames = p->startFrames;
         p->scrollX.w = 0;
@@ -1437,11 +1459,11 @@ void FindRecordFlagged(void)
                 g_SaMenuCurList = i;
                 g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->pairCount != 0) {
-                    s32 *q = g_SaMenuValuePairs[p->firstPair];
+                    s32 *pair = g_SaMenuValuePairs[p->firstPair];
                     int k;
 
-                    for (k = 0; k < p->pairCount; k++, q += 2) {
-                        g_SaMenuValueSlots[q[0]].w = q[1];
+                    for (k = 0; k < p->pairCount; k++, pair += 2) {
+                        g_SaMenuValueSlots[pair[0]].w = pair[1];
                     }
                 }
                 return;
@@ -1474,11 +1496,11 @@ void FindRecordAt(void)
                 g_SaMenuCurList = i;
                 g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->pairCount != 0) {
-                    s32 *q = g_SaMenuValuePairs[p->firstPair];
+                    s32 *pair = g_SaMenuValuePairs[p->firstPair];
                     int k;
 
-                    for (k = 0; k < p->pairCount; k++, q += 2) {
-                        g_SaMenuValueSlots[q[0]].w = q[1];
+                    for (k = 0; k < p->pairCount; k++, pair += 2) {
+                        g_SaMenuValueSlots[pair[0]].w = pair[1];
                     }
                 }
                 return;
@@ -1506,15 +1528,15 @@ sptr HelpMem_Get(int keep, int size)
     return ret;
 }
 
-void HelpMem_Free(int a) {
-    g_HelpMemUsed -= ((a + 0x3F) / 64) * 64;
+void HelpMem_Free(int size) {
+    g_HelpMemUsed -= ((size + 0x3F) / 64) * 64;
     if (g_HelpMemUsed < 0) {
         yiAssert(0, g_AssertErrPrefix, g_HelpMemFreeAssertMsg);
     }
 }
 
-void menu_task_set(void (*v)(void)) {
-    g_SaMenuTask = v;
+void menu_task_set(void (*task)(void)) {
+    g_SaMenuTask = task;
 }
 
 int SaMenu_HasTask(void) {
@@ -1629,9 +1651,9 @@ void sa_menu_start(u32 mode)
     TOFTCTransfer((struct FtcHdr *)g_SaMenuFtcBuf);
 
     {
-        SaTaskGroup *tsk = sa_task_init2(1, (SaTaskGroup *)HelpMem_Get(1, sa_task_buff_size_get(1)), 0);
-        g_SaMenuTaskGroup = tsk;
-        tsk->call.start(SaMenu_TaskLoop, 1, 0);
+        SaTaskGroup *group = sa_task_init2(1, (SaTaskGroup *)HelpMem_Get(1, sa_task_buff_size_get(1)), 0);
+        g_SaMenuTaskGroup = group;
+        group->call.start(SaMenu_TaskLoop, 1, 0);
     }
 
     g_SaMenuValueSlots = (SaMenuValue *)HelpMem_Get(1, 0x400);
@@ -1679,10 +1701,10 @@ void sa_menu_start(u32 mode)
         g_CdSys.f8(0);
     }
     {
-        sptr p = HelpMem_Get(1, g_CdSys.f14(_to_g_HddMenuEnterFunc.dataFile));
-        int id = _to_g_HddMenuEnterFunc.dataFile;
-        g_SaMenuData = p;
-        g_CdSys.readFile(id, (void *)p, 0, 0);
+        sptr data = HelpMem_Get(1, g_CdSys.f14(_to_g_HddMenuEnterFunc.dataFile));
+        int file = _to_g_HddMenuEnterFunc.dataFile;
+        g_SaMenuData = data;
+        g_CdSys.readFile(file, (void *)data, 0, 0);
     }
     g_CdSys.f8(0);
     g_HelpPictureBuf = (u8 *)HelpMem_Get(1, 0x42000);
@@ -1732,6 +1754,18 @@ typedef union ToGifQword {
         _q->w.w3 = (d); \
     }
 
+/* Texture coordinates of a vertex; q is the word of a float */
+#define SET_UVQ(p, u, v, q) \
+    { \
+        (p)->w.w0 = ((u) << 4) + 8; \
+        (p)->w.w1 = ((v) << 4) + 8; \
+        { \
+            ToGifQword *_q = (p); \
+            _q->w.w2 = (q); \
+            _q->w.w3 = 0; \
+        } \
+    }
+
 typedef struct ToSprRect {
     s16 u0;
     s16 u1;
@@ -1741,20 +1775,11 @@ typedef struct ToSprRect {
     s16 pad0A;
 } ToSprRect;
 
-typedef struct {
-    s32 psm;
-    s16 w;
-    s16 h;
-    s32 cbp;
-    s32 tbp;
-} ToSprTex;
-
-void menu_list_drawShape(u8 *pkt, SaMenuRecord *ent, int x, int y)
+void menu_list_drawShape(u8 *pkt, SaMenuRecord *record, int x, int y)
 {
     ToGifQword *p = (ToGifQword *)pkt;
-    ToSprRect *r;
-    ToSprTex *t;
-    int ofs;
+    ToSprRect *rect;
+    int slotOffset;
     int w;
     int h;
     int tw;
@@ -1762,20 +1787,17 @@ void menu_list_drawShape(u8 *pkt, SaMenuRecord *ent, int x, int y)
     int psm;
     int tbp;
     int cbp;
-    int sw;
-    int sh;
+    int drawW;
+    int drawH;
 
-    ofs = 0;
-    if (ent->indexSlot >= 0) {
-        ofs = g_SaMenuValueSlots[ent->indexSlot].w;
+    slotOffset = 0;
+    if (record->indexSlot >= 0) {
+        slotOffset = g_SaMenuValueSlots[record->indexSlot].w;
     }
-    r = g_SaMenuShapeRects;
-    r += ent->index;
-    r += ofs;
-    t = (ToSprTex *)&g_SaMenuTextures[r->tex];
-    psm = t->psm;
-    w = t->w;
-    h = t->h;
+    rect = g_SaMenuShapeRects + record->index + slotOffset;
+    psm = g_SaMenuTextures[rect->tex].s.psm;
+    w = g_SaMenuTextures[rect->tex].s.w;
+    h = g_SaMenuTextures[rect->tex].s.h;
 
     tw = 1;
     if (w > 16) tw = 5;
@@ -1792,43 +1814,31 @@ void menu_list_drawShape(u8 *pkt, SaMenuRecord *ent, int x, int y)
     if (h > 256) th = 9;
     if (h > 512) th = 10;
 
-    tbp = g_SaMenuTextures[r->tex].s.tbp;
-    cbp = g_SaMenuTextures[r->tex].s.cbp;
-    sw = ent->w;
-    sh = ent->h;
+    tbp = g_SaMenuTextures[rect->tex].s.tbp;
+    cbp = g_SaMenuTextures[rect->tex].s.cbp;
+    drawW = record->w;
+    drawH = record->h;
     p[0].q = 0;
     p[0].w.w0 = 0x1000000E;
     SET_AD(&p[1], 0x1000000000000006UL, 0xE);
-    SET_AD(&p[2], 0, 0x3F);
-    SET_AD(&p[3], ((u64)(tbp) | ((u64)(w / 64) << 14) | ((u64)(psm) << 20) | ((u64)(tw) << 26) | ((u64)(th) << 30) | ((u64)(1) << 34) | ((u64)(cbp) << 37) | ((u64)(1) << 61)), 0x6);
-    SET_AD(&p[4], 0x44, 0x42);
-    SET_AD(&p[5], 0x5001D, 0x47);
+    SET_AD(&p[2], 0, GS_REG_TEXFLUSH);
+    SET_AD(&p[3], SCE_GS_SET_TEX0(tbp, w / 64, psm, tw, th, 1, 0, cbp, 0, 0, 0, 1), GS_REG_TEX0_1);
+    SET_AD(&p[4], SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), GS_REG_ALPHA_1);
+    SET_AD(&p[5], SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 2), GS_REG_TEST_1);
     SET_AD(&p[6], 0, 0x49);
-    SET_AD(&p[7], 0, 0x14);
+    SET_AD(&p[7], 0, GS_REG_TEX1_1);
     SET_AD(&p[8], 0x60AB400000008001UL, 0x413413);
     x += 0x700;
     y += 0x730;
 
     {
-        u32 fone = 0x3F800000;
-        p[9].w.w0 = (r->u0 << 4) + 8;
-        p[9].w.w1 = (r->v0 << 4) + 8;
-        {
-            ToGifQword *_q = &p[9];
-            _q->w.w2 = fone;
-            _q->w.w3 = 0;
-        }
-        SET_W4(&p[10], ent->r, ent->g, ent->b, ent->a);
+        u32 one = 0x3F800000;
+        SET_UVQ(&p[9], rect->u0, rect->v0, one);
+        SET_W4(&p[10], record->r, record->g, record->b, record->a);
         SET_W4(&p[11], x << 4, y << 4, 0xFFFFFF, 0);
-        p[12].w.w0 = (r->u1 << 4) + 8;
-        p[12].w.w1 = (r->v1 << 4) + 8;
-        {
-            ToGifQword *_q = &p[12];
-            _q->w.w2 = fone;
-            _q->w.w3 = 0;
-        }
-        SET_W4(&p[13], ent->r, ent->g, ent->b, ent->a);
-        SET_W4(&p[14], (x + sw) << 4, (y + sh) << 4, 0xFFFFFF, 0);
+        SET_UVQ(&p[12], rect->u1, rect->v1, one);
+        SET_W4(&p[13], record->r, record->g, record->b, record->a);
+        SET_W4(&p[14], (x + drawW) << 4, (y + drawH) << 4, 0xFFFFFF, 0);
     }
 
     p[0].w.w0 = 0x1000000E;
@@ -1860,25 +1870,15 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
 
     p[0].q = 0;
     SET_AD(&p[1], 0x1000000000000006UL, 0xE);
-    SET_AD(&p[2], 0, 0x3F);
-    SET_AD(&p[3], ((u64)tbp | ((u64)tw << 26) | ((u64)0x13 << 20) |
+    SET_AD(&p[2], 0, GS_REG_TEXFLUSH);
+    SET_AD(&p[3], ((u64)tbp | ((u64)tw << 26) | ((u64)SCE_GS_PSMT8 << 20) |
             ((u64)(w / 64) << 14) | ((u64)th << 30) | (1ULL << 34) |
-            ((u64)cbp << 37) | (1ULL << 61)), 0x6);
-    {
-        u64 alpha = 0x44;
-        u64 alphaReg = 0x42;
-        u64 test = 0x5001D;
-        u64 testReg = 0x47;
-        u64 pabeReg = 0x49;
-        u64 tex1Reg = 0x14;
-        u64 spriteTag = 0x60AB400000008001UL;
-        u64 spriteRegs = 0x413413;
-        SET_AD(&p[4], alpha, alphaReg);
-        SET_AD(&p[5], test, testReg);
-        SET_AD(&p[6], 0, pabeReg);
-        SET_AD(&p[7], 0, tex1Reg);
-        SET_AD(&p[8], spriteTag, spriteRegs);
-    }
+            ((u64)cbp << 37) | (1ULL << 61)), GS_REG_TEX0_1);
+    SET_AD(&p[4], SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), GS_REG_ALPHA_1);
+    SET_AD(&p[5], SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 2), GS_REG_TEST_1);
+    SET_AD(&p[6], 0, 0x49);
+    SET_AD(&p[7], 0, GS_REG_TEX1_1);
+    SET_AD(&p[8], 0x60AB400000008001UL, 0x413413);
     p[0].w.w0 = 0x1000000E;
 
     x += 0x700;
@@ -1886,22 +1886,10 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
 
     {
         u32 z = 0xFFFFFF;
-        p[9].w.w0 = 8;
-        p[9].w.w1 = 8;
-        {
-            ToGifQword *_q = &p[9];
-            _q->w.w2 = 0x3F800000;
-            _q->w.w3 = 0;
-        }
+        SET_UVQ(&p[9], 0, 0, 0x3F800000);
         SET_W4(&p[10], 0x80, 0x80, 0x80, 0x80);
         SET_W4(&p[11], x << 4, y << 4, z, 0);
-        p[12].w.w0 = (w << 4) + 8;
-        p[12].w.w1 = (h << 4) + 8;
-        {
-            ToGifQword *_q = &p[12];
-            _q->w.w2 = 0x3F800000;
-            _q->w.w3 = 0;
-        }
+        SET_UVQ(&p[12], w, h, 0x3F800000);
         SET_W4(&p[13], 0x80, 0x80, 0x80, 0x80);
         SET_W4(&p[14], (x + w) << 4, (y + h) << 4, z, 0);
     }
@@ -1915,10 +1903,10 @@ void HddKabe_FramePacket(ToGifQword *p, int x, int y, int w, int h)
 {
     p[0].q = 0;
     SET_AD(&p[1], 0x1000000000000004UL, 0xE);
-    SET_AD(&p[2], 0x44, 0x42);
-    SET_AD(&p[3], 0x5001D, 0x47);
+    SET_AD(&p[2], SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), GS_REG_ALPHA_1);
+    SET_AD(&p[3], SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 2), GS_REG_TEST_1);
     SET_AD(&p[4], 0, 0x49);
-    SET_AD(&p[5], 0, 0x14);
+    SET_AD(&p[5], 0, GS_REG_TEX1_1);
     SET_AD(&p[6], 0x8022400000008001UL, 0x41414141);
 
     x += 0x700;
@@ -1943,9 +1931,9 @@ PartySlot *MsGetSavePlayerPtr_thunk(int id) {
 }
 
 int Ms_BattlesSinceEvent(void) {
-    int a = MsGetSaveBattleCount();
+    int count = MsGetSaveBattleCount();
 
-    return a - TkGetEncountCounterEventStart();
+    return count - TkGetEncountCounterEventStart();
 }
 
 int MsGetSaveBattleCount_thunk(void) {
@@ -1966,24 +1954,24 @@ int KernelPlayerKills(int id) {
 
 /* Slot record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and KernelSlotRecord field getters (g_KernelSlotRecords[i]). */
 
-int MsGetSaveItemNum_thunk(int a) {
-    return MsGetSaveItemNum(a);
+int MsGetSaveItemNum_thunk(int id) {
+    return MsGetSaveItemNum(id);
 }
 
-int MsImportantGet_thunk(int i) {
-    return MsImportantGet(i);
+int MsImportantGet_thunk(int id) {
+    return MsImportantGet(id);
 }
 
 int MsGetGIL_thunk(void) {
     return MsGetGIL();
 }
 
-s8 KernelEventByte(int i) {
-    return ((s8 *)MsGetSaveEventFlag())[i];
+s8 KernelEventByte(int index) {
+    return ((s8 *)MsGetSaveEventFlag())[index];
 }
 
-s32 KernelEventBit(s32 arg0) {
-    return (((s8 *)MsGetSaveEventFlag())[arg0 / 8] >> (arg0 & 7)) & 1;
+s32 KernelEventBit(s32 bit) {
+    return (((s8 *)MsGetSaveEventFlag())[bit / 8] >> (bit & 7)) & 1;
 }
 
 int AtelGetScenarioFlag_thunk(void) {
@@ -2003,14 +1991,14 @@ int Thunk_hdd_rmode_get(int i) {
 }
 
 int PadButtonBit5(void) {
-    if (g_SaMenuPadTrg & 0x20) {
+    if (g_SaMenuPadTrg & OP_PAD_CIRCLE) {
         return 1;
     }
     return 0;
 }
 
 s32 PadShoulderHeld(void) {
-    if (g_SaMenuMoveAllowed != 0 && ((g_SaMenuPadTrg | g_SaMenuPadRep) & 0xF000)) {
+    if (g_SaMenuMoveAllowed != 0 && ((g_SaMenuPadTrg | g_SaMenuPadRep) & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT))) {
         return 1;
     }
     return 0;
@@ -2021,7 +2009,7 @@ int KernelJoined(int id) {
 }
 
 int PadButtonBit6(void) {
-    if (g_SaMenuPadTrg & 0x40) {
+    if (g_SaMenuPadTrg & OP_PAD_CROSS) {
         return 1;
     }
     return 0;

@@ -5,15 +5,11 @@
 #include "ffx/model_draw.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x28];
-    P2Mesh *mesh;   /* 0x28 */
-} Ovl3E90Obj;
 
 extern void *opus_ring_wave_mesh_build(const P2Wave *, const P2Ring *, const P2Texture *, P2Mesh *, const Vec4 *, const Vec4 *, const Vec4 *);
 extern void op_m_copy(void *dst, void *src);
 
-void opus_ring_wave_draw(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Texture *texture, const s16 *lights,
+void opus_ring_wave_draw(OpusPool *pool, P2Wave *wave, const P2Ring *ring, const P2Texture *texture, const s16 *lights,
                    Vec4 *a5, Vec4 *a6, Vec4 *a7)
 {
     ScriptThread *thread;
@@ -21,16 +17,16 @@ void opus_ring_wave_draw(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const
     OpMdDrawReq *ctx;
 
     thread = op_spr_alloc(0x400);
-    mesh = a0->mesh;
+    mesh = pool->slots.workBuffer;
     opus_ring_wave_mesh_build(wave, ring, texture, mesh, a5, a6, a7);
 
     ctx = &thread->scratch.draw;
-    opps_md_init_notc(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, -1);
+    opps_md_init_notc(ctx, thread, pool, (ScriptSub *)wave, -1);
 
     ctx->flags = 0x44C;
     ctx->specular = 0;
     ctx->workBuffer = (void *)0x01F80000;
-    opps_md_point4_init(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, lights);
+    opps_md_point4_init(ctx, thread, pool, (ScriptSub *)wave, lights);
 
     {
         /* DEBT(ORDER): Read the light level between the base level and ordered scissor stores. */

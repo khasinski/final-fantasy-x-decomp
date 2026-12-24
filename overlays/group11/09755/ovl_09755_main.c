@@ -18,8 +18,8 @@ extern void *g_pppPacketPtr;
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_flag0_started;
 extern u8 g_effect_timeline[];
-extern int D_01B003D0;
-extern int D_01B003D4;
+extern int g_cue_done;
+extern int g_ready_sent;
 extern int g_motion_ready;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
@@ -34,7 +34,7 @@ extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern float g_billboard_mtx[16];
-extern int D_01B00510;          /* held buttons, not read here */
+extern int g_pad_held;          /* held buttons, not read here */
 extern int g_tt_scene;
 extern u8 g_vram_store_images[];
 extern u8 g_vram_load_images[];
@@ -167,8 +167,8 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B003D0
-#define SHARED_S2 D_01B003D4
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"
@@ -184,7 +184,7 @@ int billboard_event_update(void)
         return 0;
     }
     {
-        int *held = &D_01B00510;    /* a pointer as in title_update of 09706 */
+        int *held = &g_pad_held;    /* a pointer as in title_update of 09706 */
 
         *held = TkGetControlerHist(0, 0, 0);
     }

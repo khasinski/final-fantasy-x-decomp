@@ -268,6 +268,6 @@ void EgoStdMat_init_base(register EgoStdMatInit *a)
     obj->n0 = a->n0;
     obj->n1 = a->n1;
     obj->n2 = a->n2;
-    obj->u120.p.parent = a->parent;
+    obj->parent = a->parent;
     obj->order = 0;
 }

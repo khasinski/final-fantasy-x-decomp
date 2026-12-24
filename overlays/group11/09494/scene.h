@@ -34,9 +34,9 @@ typedef struct {
     int sparkDelay;         /* 0x1F24 */
     int returnFrames;       /* 0x1F28 */
     int finished;           /* 0x1F2C */
-} BlitzAceUwWork;
+} BlitzAceWork;
 
-extern BlitzAceUwWork *g_scene_work;
+extern BlitzAceWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 
 extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);

@@ -3,12 +3,8 @@
 #include "shape_particle.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x04];
-    int count;
-} Ovl09294Hdr;
 
-extern Ovl09294Hdr g_targets;
+extern P8Targets g_targets;
 extern P8CharacterPath g_chr_paths[];
 extern P8Motion g_caster_motion_seq;
 extern int g_ppp_packet_buf;

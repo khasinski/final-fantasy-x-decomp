@@ -185,9 +185,9 @@ static __inline__ void p6_11798_c0b(void *a0, void *a1, void *a2, void *a3, void
     EgoNdPart_init(mp);
 }
 
-void aerospark_orbit_streams_task(OrbitTask *task)
+void aerospark_orbit_streams_task(EgoTaskCall *task)
 {
-    OrbitWork *work = task->work;
+    OrbitWork *work = task->context;
 
 again:
     switch (work->state) {
@@ -385,7 +385,7 @@ again:
         }
         break;
     case 10000:
-        ego_task_unlink(task->self);
+        ego_task_unlink(task->task);
         break;
     }
     work->frames++;

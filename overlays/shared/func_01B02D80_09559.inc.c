@@ -56,9 +56,9 @@ void SHARED_FN(void)
     }
 
     if (p1 & 0x2000) {
-        wrap_add(&cam->roll, da);
+        wrap_angle(&cam->roll, da);
     } else if (p1 & 0x8000) {
-        wrap_add(&cam->roll, -da);
+        wrap_angle(&cam->roll, -da);
     }
     if (t1 & 0x40) {
         cam->roll = 0.0f;
@@ -103,14 +103,14 @@ void SHARED_FN(void)
             cam->yaw = ang[1];
         } else {
             if (p0 & 0x2000) {
-                wrap_add(&cam->yaw, da);
+                wrap_angle(&cam->yaw, da);
             } else if (p0 & 0x8000) {
-                wrap_add(&cam->yaw, -da);
+                wrap_angle(&cam->yaw, -da);
             }
             if (p0 & 0x1000) {
-                wrap_add(&cam->pitch, -da);
+                wrap_angle(&cam->pitch, -da);
             } else if (p0 & 0x4000) {
-                wrap_add(&cam->pitch, da);
+                wrap_angle(&cam->pitch, da);
             }
             vec[2] = -cam->dist;
             if (p0 & 8) {

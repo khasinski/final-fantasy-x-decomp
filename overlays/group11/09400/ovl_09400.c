@@ -13,81 +13,81 @@ extern int g_volley_frame;
 extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
-void needles_seq_windup_motion_wait(W3Task *t);
-void needles_seq_start_volley(W3Task *t);
-void needles_seq_emit_2x60(W3Task *t);
-void needles_seq_end_motion_wait(W3Task *t);
-void rcef_seq_reset_caster_motion(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
-void needles_projectile_task_1k(W3Task *t);
-void needles_spawn_hit_anime(W3Task *t);
-void needles_hit_anime_task_small(W3Task *t);
-void needles_dmg_delay_15f(W3Task *t);
-void needles_dmg_hit_motion_1(W3Task *t);
-void needles_dmg_hit_motion_2(W3Task *t);
-void rcef_seq_apply_damage_finish(W3Task *t);
+void rcef_seq_ready0_wait_motion(W3Task *task);
+void needles_seq_windup_motion_wait(W3Task *task);
+void needles_seq_start_volley(W3Task *task);
+void needles_seq_emit_2x60(W3Task *task);
+void needles_seq_end_motion_wait(W3Task *task);
+void rcef_seq_reset_caster_motion(W3Task *task);
+void rcef_seq_task_finish(W3Task *task);
+void needles_projectile_task_1k(W3Task *task);
+void needles_spawn_hit_anime(W3Task *task);
+void needles_hit_anime_task_small(W3Task *task);
+void needles_dmg_delay_15f(W3Task *task);
+void needles_dmg_hit_motion_1(W3Task *task);
+void needles_dmg_hit_motion_2(W3Task *task);
+void rcef_seq_apply_damage_finish(W3Task *task);
 
-void needles_seq_wait_cue_idle(W3Task *t)
+void needles_seq_wait_cue_idle(W3Task *task)
 {
     g_volley_frame = 0;
-    rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
-    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
+    rcefTaskSetSeq(task, rcef_seq_ready0_wait_motion);
+    rcefTaskCallSeq(task, rcefTaskWaitCueIdleSeq);
 }
 
-void rcef_seq_ready0_wait_motion(W3Task *t)
+void rcef_seq_ready0_wait_motion(W3Task *task)
 {
     rcefEffectReady(0);
-    rcefTaskSetSeq(t, needles_seq_windup_motion_wait);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
+    rcefTaskSetSeq(task, needles_seq_windup_motion_wait);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionLevelSeq);
 }
 
-void needles_seq_windup_motion_wait(W3Task *t)
+void needles_seq_windup_motion_wait(W3Task *task)
 {
     int caster = g_RcefMainCaster;
 
     rcefSetMotion(caster, 178);
-    rcefTaskSetSeq(t, needles_seq_start_volley);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
-    t->frame[t->sp].count = caster;
+    rcefTaskSetSeq(task, needles_seq_start_volley);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionSeq);
+    task->frame[task->sp].count = caster;
 }
 
-void needles_seq_start_volley(W3Task *t)
+void needles_seq_start_volley(W3Task *task)
 {
     rcefSetMotion(g_RcefMainCtx.caster, 179);
     rcefMainCreateTask(&g_RcefMainCtx, needles_dmg_delay_15f);
     rcefPlaySe(0);
-    rcefTaskSetSeqCont(t, needles_seq_emit_2x60);
+    rcefTaskSetSeqCont(task, needles_seq_emit_2x60);
 }
 
-void needles_seq_emit_2x60(W3Task *t)
+void needles_seq_emit_2x60(W3Task *task)
 {
     rcefMainCreateTask(&g_RcefMainCtx, needles_projectile_task_1k);
     rcefMainCreateTask(&g_RcefMainCtx, needles_projectile_task_1k);
     if (++g_volley_frame >= 60) {
-        rcefTaskSetSeq(t, needles_seq_end_motion_wait);
+        rcefTaskSetSeq(task, needles_seq_end_motion_wait);
     }
 }
 
-void needles_seq_end_motion_wait(W3Task *t)
+void needles_seq_end_motion_wait(W3Task *task)
 {
     int caster = g_RcefMainCaster;
 
     rcefSetMotion(caster, 180);
-    rcefTaskSetSeq(t, rcef_seq_reset_caster_motion);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
-    t->frame[t->sp].count = caster;
+    rcefTaskSetSeq(task, rcef_seq_reset_caster_motion);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionSeq);
+    task->frame[task->sp].count = caster;
 }
 
-void rcef_seq_reset_caster_motion(W3Task *t)
+void rcef_seq_reset_caster_motion(W3Task *task)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
 }
 
-void rcef_seq_task_finish(W3Task *t)
+void rcef_seq_task_finish(W3Task *task)
 {
-    t->flags |= 4;
+    task->flags |= RCEF_TASK_END;
 }
 
 #define NEEDLES_PROJECTILE_TASK needles_projectile_task_1k
@@ -96,64 +96,31 @@ void rcef_seq_task_finish(W3Task *t)
 #define NEEDLES_HIT_SIZE 0.05f
 #include "../../needles_projectile.inc.c"
 
-void needles_dmg_delay_15f(W3Task *t)
+void needles_dmg_delay_15f(W3Task *task)
 {
-    rcefTaskSetSeq(t, needles_dmg_hit_motion_1);
-    rcefTaskWait(t, 15);
+    rcefTaskSetSeq(task, needles_dmg_hit_motion_1);
+    rcefTaskWait(task, 15);
 }
 
-void needles_dmg_hit_motion_1(W3Task *t)
-{
-    MsDamageSetMotion(g_RcefMainFirstTarget, 5, 1);
-    rcefTaskSetSeq(t, needles_dmg_hit_motion_2);
-    rcefTaskWait(t, 20);
-}
-
-void needles_dmg_hit_motion_2(W3Task *t)
+void needles_dmg_hit_motion_1(W3Task *task)
 {
     MsDamageSetMotion(g_RcefMainFirstTarget, 5, 1);
-    rcefTaskSetSeq(t, rcef_seq_apply_damage_finish);
-    rcefTaskWait(t, 20);
+    rcefTaskSetSeq(task, needles_dmg_hit_motion_2);
+    rcefTaskWait(task, 20);
 }
 
-void rcef_seq_apply_damage_finish(W3Task *t)
+void needles_dmg_hit_motion_2(W3Task *task)
+{
+    MsDamageSetMotion(g_RcefMainFirstTarget, 5, 1);
+    rcefTaskSetSeq(task, rcef_seq_apply_damage_finish);
+    rcefTaskWait(task, 20);
+}
+
+void rcef_seq_apply_damage_finish(W3Task *task)
 {
     rcefSetDamage(g_RcefMainFirstTarget, 0);
-    t->flags |= 4;
+    task->flags |= RCEF_TASK_END;
 }
 
-int rcef_ovl_init(int eff_id)
-{
-    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&g_RcefMainCtx, needles_seq_wait_cue_idle);
-    return 0;
-}
-
-int rcef_ovl_fini(void)
-{
-    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_set_env(void)
-{
-    rcefMainSetEnv(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_set_env2(void)
-{
-    rcefMainSetEnv2(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_run_after(void)
-{
-    rcefMainProcRunAfter(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_callback14_stub(void) { return 0; }
-int rcef_ovl_callback18_stub(void) { return 0; }
-int rcef_ovl_callback3c_stub(void) { return 0; }
-int rcef_ovl_callback20_stub(void) { return 0; }
+#define RCEF_FIRST_SEQ needles_seq_wait_cue_idle
+#include "../../rcef_ovl_api.inc.c"

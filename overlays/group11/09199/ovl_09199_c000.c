@@ -7,23 +7,8 @@ struct Oef2Hdr;
 #include "../../blur_node.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
-#include "../../scene_controller_state.h"
+#include "scene.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    EgoTask task;
-    u32 state; /* 0x18 */
-    u8 pad1C[0x0C];
-    s32 w28;   /* 0x28 */
-    s32 w2C;   /* 0x2C */
-} ObjC000;
-
-typedef struct {
-    EgoVec node;
-    float translation[4];
-    EgoStdMat *source;
-    u8 pad44[0x0C];
-} SceneTrans;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_part_bone_1;
@@ -33,7 +18,6 @@ extern u8 g_extra_arc_path_params[];
 extern s32 g_caster_id;
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
-extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 struct Pool;
@@ -44,30 +28,23 @@ extern ParticleNode g_extra_arcs;
 extern LinkedEffectNode g_arc_targets[2];
 extern ParticleTracker g_arc_head_tracker;
 extern ParticleTracker g_camera_arc_tracker;
-extern u8 g_target_group[];
 extern EgoBoneMat g_caster_bone_mat;
 extern ModelLight g_bg_light;
-extern EgoVec g_target_center;
 extern BlurNode g_screen_blur;
 extern ColorTransition g_screen_flash;
 extern EgoChr g_summoner_ego_chr;
 extern EgoChr g_caster_ego_chr;
-extern SceneTrans g_arc_points[2];
+extern SceneTranslation g_arc_points[2];
 extern EgoVec g_scene_vecs[9];
 extern EgoIVec g_scene_rots;
 extern EgoStdMat g_scene_mats[6];
 extern EgoNdPart g_scene_parts[6];
 extern EgoSe g_scene_ses[5];
-extern SceneControllerState g_hits_task;
-extern SceneControllerState g_caster_task;
-extern SceneControllerState g_arcs_task;
-extern SceneControllerState g_camera_task;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern s32 MsGetSummonerNum(s32);
 
-extern void thors_hammer_arcs_start(void *, void *, void *, void *, void *, void *);
 extern void EgoThLine_init(void *);
 extern void EgoThLine_free(void *);
 extern void EgoThLine_detach(void *);
@@ -122,18 +99,18 @@ static __inline__ void call_bgval_start_fade_thresh(ModelLight *obj, s32 mode, f
     EgoBgVal_start_fade_with_threshold(&m);
 }
 
-static __inline__ void call_grp_pos_init(EgoVec *obj, EgoNode *parent, void *src)
+static __inline__ void call_grp_pos_init(EgoGrpPos *obj, EgoNode *parent, TargetGroup *src)
 {
-    struct { EgoVec *obj; EgoNode *parent; void *src; } m;
+    EgoGrpPosInit m;
     m.obj = obj;
     m.parent = parent;
-    m.src = src;
+    m.group = src;
     EgoGrpPos_init(&m);
 }
 
-static __inline__ void call_scene_trans_init(SceneTrans *obj, EgoNode *parent, EgoStdMat *source)
+static __inline__ void call_scene_trans_init(SceneTranslation *obj, EgoNode *parent, EgoStdMat *source)
 {
-    struct { SceneTrans *obj; EgoNode *parent; EgoStdMat *source; } m;
+    struct { SceneTranslation *obj; EgoNode *parent; EgoStdMat *source; } m;
     m.obj = obj;
     m.parent = parent;
     m.source = source;
@@ -142,7 +119,7 @@ static __inline__ void call_scene_trans_init(SceneTrans *obj, EgoNode *parent, E
 
 static __inline__ void call_thtgt_init(LinkedEffectNode *node, EgoNode *parent, void *source, LinkedEffectNode *link)
 {
-    struct { LinkedEffectNode *node; EgoNode *parent; void *source; LinkedEffectNode *link; } m;
+    LinkedEffectInit m;
     m.node = node;
     m.parent = parent;
     m.source = source;
@@ -150,14 +127,14 @@ static __inline__ void call_thtgt_init(LinkedEffectNode *node, EgoNode *parent, 
     EgoThTgt_init(&m);
 }
 
-static __inline__ void call_thcst_init(ParticleNode *node, EgoNode *parent, LinkedEffectNode *p4C, SceneTrans *p44,
+static __inline__ void call_thcst_init(ParticleNode *node, EgoNode *parent, LinkedEffectNode *p4C, SceneTranslation *p44,
                                        struct Pool *pool, void *p40, EgoBoneMat *p48)
 {
     struct {
         ParticleNode *node;
         EgoNode *parent;
         LinkedEffectNode *p4C;
-        SceneTrans *p44;
+        SceneTranslation *p44;
         struct Pool *pool;
         void *p40;
         EgoBoneMat *p48;
@@ -260,8 +237,8 @@ void ixion_thors_hammer_scene_task(EgoTaskCall *arg)
     EgoIVec *rotationBase = &g_scene_rots;
     EgoBoneMat *p6bd0 = &g_caster_bone_mat;
     EgoChr *p7090 = &g_caster_ego_chr;
-    SceneTrans *p7130 = &g_arc_points[0];
-    SceneTrans *p7180 = &g_arc_points[1];
+    SceneTranslation *p7130 = &g_arc_points[0];
+    SceneTranslation *p7180 = &g_arc_points[1];
     ParticleTracker *p5280 = &g_arc_head_tracker;
     EgoVec *p7270 = center - 4;
     EgoVec *p72a0 = &g_scene_vecs[1];
@@ -288,13 +265,13 @@ void ixion_thors_hammer_scene_task(EgoTaskCall *arg)
     EgoNdPart *p8fb0 = &g_scene_parts[3];
     EgoNdPart *p90b0 = &g_scene_parts[4];
     EgoNdPart *p91b0 = &g_scene_parts[5];
-    u8 *p5440 = g_target_group;
+    TargetGroup *p5440 = &g_target_group;
     u8 *p860 = g_main_arc_path_params;
     u8 *p8b0 = g_extra_arc_path_params;
     struct Pool *pool70 = &g_main_arc_pool;
     struct Pool *pool1fd0 = &g_extra_arc_pool;
-    EgoVec *p6df0 = &g_target_center;
-    ObjC000 *s7 = arg->context;
+    EgoGrpPos *p6df0 = &g_target_center;
+    IxionScene *s7 = arg->context;
 
 retry:
     switch (s7->state) {
@@ -343,36 +320,36 @@ retry:
 
         thors_hammer_arcs_start(&g_arcs_task, p5120, p5180, p51e0, p5230, p5280);
 
-        ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat, center, g_effect_oef2, 0);
+        ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat.transform, center, g_effect_oef2, 0);
         ego_se_start(&g_scene_ses[0], 0);
 
         g_caster_task.state = 10;
         s7->state = 10;
-        s7->w2C = 0;
+        s7->timer = 0;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
-        if (s7->w2C >= 15) {
+        if (s7->timer >= 15) {
             TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
             s7->state++;
         }
         break;
 
     case 11:
-        if (s7->w2C >= 25) {
+        if (s7->timer >= 25) {
             ego_vec_init(p7270, &g_scene_root);
             p7270->v.x = 1.0f;
             p7270->v.y = 1.0f;
             p7270->v.z = 1.0f;
             p7270->v.w = 0.08000000566244125f;
-            ego_std_mat_init(p77b0, &g_scene_root, &g_root_mat, &p7130->node, rotationBase, p7270);
+            ego_std_mat_init(p77b0, &g_scene_root, &g_root_mat.transform, &p7130->node, rotationBase, p7270);
             ego_part_init(p8cb0, &g_effect_root, p77b0, g_particle_cfg, &g_particle_heap_mgr, 5);
             s7->state++;
         }
         break;
 
     case 12:
-        if (s7->w2C >= 53) {
+        if (s7->timer >= 53) {
             ego_vec_init(p73c0, &g_scene_root);
             p73c0->v.x = 1.0f;
             p73c0->v.y = 1.0f;
@@ -381,18 +358,18 @@ retry:
             ego_vec_init(p7390, &g_scene_root);
             call_bone_pos(p7090, g_caster_part_bone_2, &p7390->v.x);
             p7390->v.w = 1.0f;
-            ego_std_mat_init(p7cf0, &g_scene_root, &g_root_mat, p7390, rotationBase, p73c0);
+            ego_std_mat_init(p7cf0, &g_scene_root, &g_root_mat.transform, p7390, rotationBase, p73c0);
             ego_part_init(p90b0, &g_effect_root, p7cf0, g_particle_cfg, &g_particle_heap_mgr, 8);
             s7->state++;
         }
         break;
 
     case 13:
-        if (s7->w2C >= 54) {
+        if (s7->timer >= 54) {
             ego_vec_init(p7360, &g_scene_root);
             call_bone_pos(p7090, g_caster_part_bone_1, &p7360->v.x);
             p7360->v.w = 1.0f;
-            ego_std_mat_init(p7ba0, &g_scene_root, &g_root_mat, p7360, rotationBase, p73c0);
+            ego_std_mat_init(p7ba0, &g_scene_root, &g_root_mat.transform, p7360, rotationBase, p73c0);
             ego_part_init(p8fb0, &g_effect_root, p7ba0, g_particle_cfg, &g_particle_heap_mgr, 8);
             s7->state = 20;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -400,38 +377,38 @@ retry:
         break;
 
     case 20:
-        s7->w2C = 0;
+        s7->timer = 0;
         s7->state = 21;
         /* fallthrough */
     case 21:
-        if (s7->w2C >= 15) {
+        if (s7->timer >= 15) {
             g_camera_task.state = 150;
             s7->state++;
         }
         break;
 
     case 22:
-        if (s7->w2C >= 20) {
+        if (s7->timer >= 20) {
             ego_vec_init(p72a0, &g_scene_root);
             p72a0->v.x = 1.0f;
             p72a0->v.y = 1.0f;
             p72a0->v.z = 1.0f;
             p72a0->v.w = 0.03f;
-            ego_std_mat_init(p7900, &g_scene_root, &g_root_mat, &p7130->node, rotationBase, p72a0);
+            ego_std_mat_init(p7900, &g_scene_root, &g_root_mat.transform, &p7130->node, rotationBase, p72a0);
             ego_part_init(p8db0, &g_effect_root, p7900, g_particle_cfg, &g_particle_heap_mgr, 7);
-            s7->w2C = 0;
+            s7->timer = 0;
             s7->state++;
         }
         break;
 
     case 23:
-        if (s7->w2C >= 30) {
+        if (s7->timer >= 30) {
             s7->state++;
         }
         break;
 
     case 24:
-        if (s7->w2C >= 73) {
+        if (s7->timer >= 73) {
             s7->state = 30;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -439,18 +416,18 @@ retry:
 
     case 30:
         s7->state = 31;
-        s7->w2C = 0;
+        s7->timer = 0;
         /* fallthrough */
     case 31:
-        if (s7->w2C >= 5) {
+        if (s7->timer >= 5) {
             g_caster_task.state = 30;
-            s7->w2C = 0;
+            s7->timer = 0;
             s7->state++;
         }
         break;
 
     case 32:
-        if (s7->w2C >= 9) {
+        if (s7->timer >= 9) {
             call_flash_init(p6f30, &g_effect_root);
             p6f30->current.b = 255.0f;
             p6f30->current.a = 128.0f;
@@ -470,7 +447,7 @@ retry:
             p7300->v.y = 1.0f;
             p7300->v.z = 1.0f;
             p7300->v.w = 0.048f;
-            ego_std_mat_init(p7a50, &g_scene_root, &g_root_mat, &p7130->node, rotationBase, p7300);
+            ego_std_mat_init(p7a50, &g_scene_root, &g_root_mat.transform, &p7130->node, rotationBase, p7300);
             ego_part_init(p8eb0, &g_effect_root, p7a50, g_particle_cfg, &g_particle_heap_mgr, 2);
 
             p73c0->v.x = 1.0f;
@@ -481,16 +458,16 @@ retry:
             ego_part_stop(p8fb0);
             ego_part_init(p8fb0, &g_effect_root, p7ba0, g_particle_cfg, &g_particle_heap_mgr, 9);
 
-            ego_se_init(&g_scene_ses[1], &g_scene_root, &g_root_mat, &p7130->node, g_effect_oef2, 1);
+            ego_se_init(&g_scene_ses[1], &g_scene_root, &g_root_mat.transform, &p7130->node, g_effect_oef2, 1);
             ego_se_start(&g_scene_ses[1], 0);
             g_arcs_task.state = 10;
-            s7->w2C = 0;
+            s7->timer = 0;
             s7->state++;
         }
         break;
 
     case 33:
-        if (s7->w2C >= 15) {
+        if (s7->timer >= 15) {
             s7->state = 40;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -502,38 +479,38 @@ retry:
         p73f0->v.y = 1.0f;
         p73f0->v.z = 1.0f;
         p73f0->v.w = 0.12f;
-        ego_std_mat_init(p7e40, &g_scene_root, &g_root_mat, p6df0, rotationBase, p73f0);
+        ego_std_mat_init(p7e40, &g_scene_root, &g_root_mat.transform, &p6df0->position, rotationBase, p73f0);
         ego_part_init(p91b0, &g_effect_root, p7e40, g_particle_cfg, &g_particle_heap_mgr, 3);
-        g_hits_task.state = 30;
-        s7->w2C = 0;
+        g_hits_task.actor.state = 30;
+        s7->timer = 0;
         s7->state++;
         break;
 
     case 41:
-        if (s7->w2C >= 30) {
+        if (s7->timer >= 30) {
             g_camera_task.state = 200;
-            g_hits_task.state = 10;
+            g_hits_task.actor.state = 10;
             s7->state++;
         }
         break;
 
     case 42:
-        if (s7->w2C >= 50) {
+        if (s7->timer >= 50) {
             g_caster_task.state = 50;
             s7->state++;
         }
         break;
 
     case 43:
-        if (s7->w2C >= 70) {
+        if (s7->timer >= 70) {
             g_camera_task.state = 180;
-            s7->w2C = 0;
+            s7->timer = 0;
             s7->state++;
         }
         break;
 
     case 44:
-        if (s7->w2C >= 120) {
+        if (s7->timer >= 120) {
             s7->state = 50;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -551,9 +528,9 @@ retry:
         p7270->v.w = 0.0385f;
         ego_part_stop(p8cb0);
         ego_part_init(p8cb0, &g_effect_root, p77b0, g_particle_cfg, &g_particle_heap_mgr, 4);
-        ego_se_init(&g_scene_ses[2], &g_scene_root, &g_root_mat, &p7130->node, g_effect_oef2, 2);
+        ego_se_init(&g_scene_ses[2], &g_scene_root, &g_root_mat.transform, &p7130->node, g_effect_oef2, 2);
         ego_se_start(&g_scene_ses[2], 0);
-        s7->w2C = 0;
+        s7->timer = 0;
         s7->state++;
         break;
 
@@ -561,7 +538,7 @@ retry:
         if (p7300->v.w > 0.03f) {
             p7300->v.w -= 0.001f;
         }
-        if (s7->w2C >= 67) {
+        if (s7->timer >= 67) {
             g_caster_task.state = 60;
             g_arcs_task.state = 30;
             g_camera_task.state = 400;
@@ -572,7 +549,7 @@ retry:
             p7cf0->n0 = (EgoVec *)p5280;
             ego_part_stop(p90b0);
             ego_part_init(p90b0, &g_effect_root, p7cf0, g_particle_cfg, &g_particle_heap_mgr, 6);
-            ego_se_init(&g_scene_ses[4], &g_scene_root, &g_root_mat, (EgoVec *)p5280, g_effect_oef2, 5);
+            ego_se_init(&g_scene_ses[4], &g_scene_root, &g_root_mat.transform, (EgoVec *)p5280, g_effect_oef2, 5);
             ego_se_start(&g_scene_ses[4], 0);
             s7->state++;
         }
@@ -603,13 +580,13 @@ retry:
         ego_part_init(p8fb0, &g_effect_root, p7ba0, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_scene_ses[3], &g_scene_root, p7ba0, &g_root_pos, g_effect_oef2, 3);
         ego_se_start(&g_scene_ses[3], 0);
-        s7->w2C = 0;
+        s7->timer = 0;
         s7->state++;
         break;
 
     case 62:
-        if (s7->w2C >= 8) {
-            call_blur_init(p6e30, &g_effect_root, p7360, &g_root_mat);
+        if (s7->timer >= 8) {
+            call_blur_init(p6e30, &g_effect_root, p7360, &g_root_mat.transform);
             p6e30->fade.currentColor[2] = 64.0f;
             p6e30->fade.currentColor[1] = 64.0f;
             p6e30->fade.currentColor[0] = 64.0f;
@@ -621,12 +598,12 @@ retry:
             p6e30->fade.currentScalar = 1.0f;
             p6e30->fade.targetScalar = 0.9f;
             call_blur_fade_start(p6e30, 0, 1.0f / 29.0f, 1.0f / 29.0f);
-            s7->w2C = 0;
+            s7->timer = 0;
             s7->state++;
         }
         /* fallthrough */
     case 63:
-        if (s7->w2C >= 30) {
+        if (s7->timer >= 30) {
             p6f30->current.b = 255.0f;
             p6f30->target.a = 128.0f;
             p6f30->current.g = 255.0f;
@@ -641,21 +618,21 @@ retry:
         break;
 
     case 64:
-        if (s7->w2C >= 58) {
+        if (s7->timer >= 58) {
             s7->state = 70;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 70:
-        g_hits_task.state = 20;
+        g_hits_task.actor.state = 20;
         g_camera_task.state = 700;
-        s7->w2C = 0;
+        s7->timer = 0;
         s7->state++;
         break;
 
     case 71:
-        if (s7->w2C > 0) {
+        if (s7->timer > 0) {
             call_103a8(p6e30);
             call_fdd8(p6e30);
             ego_part_free(p91b0);
@@ -679,7 +656,7 @@ retry:
         break;
 
     case 72:
-        if (s7->w2C >= 2) {
+        if (s7->timer >= 2) {
             p6f30->current.b = 255.0f;
             p6f30->current.a = 128.0f;
             p6f30->current.g = 255.0f;
@@ -694,7 +671,7 @@ retry:
         break;
 
     case 73:
-        if (s7->w2C >= 90) {
+        if (s7->timer >= 90) {
             s7->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -702,7 +679,7 @@ retry:
 
     case 10000:
         g_caster_task.state = 10000;
-        g_hits_task.state = 10000;
+        g_hits_task.actor.state = 10000;
         g_arcs_task.state = 10000;
         g_camera_task.state = 10000;
         p6d30->factors[3] = 1.0f;
@@ -719,6 +696,6 @@ retry:
         break;
     }
 
-    s7->w2C++;
-    s7->w28++;
+    s7->timer++;
+    s7->frames++;
 }

@@ -1,3 +1,4 @@
+/* 09474, Yojimbo is summoned: the sparks and the aura of the staff, the grid that bends around the gate. */
 #include "p8_particle_setup.h"
 #include "animated_particle_slot.h"
 #include "ffx/op_timed.h"
@@ -19,7 +20,7 @@ void yojimbo_summon_staff_sparks_cb(P8PObj *pobj) {
     ShapeAnimation *shape;
     float vz;
 
-    if (pobj->frame >= 0x79) {
+    if (pobj->frame > 120) {
         pobj->on_tick = 0;
         return;
     }
@@ -43,9 +44,9 @@ void yojimbo_summon_staff_sparks_cb(P8PObj *pobj) {
     spark->baseScale = 0.1f;
     spark->life = 24;
     spark->colorDuration = 0;
-    spark->endColor.rgba[0] = 0x60;
-    spark->endColor.rgba[1] = 0x60;
-    spark->endColor.rgba[3] = 0x50;
+    spark->endColor.rgba[0] = 96;
+    spark->endColor.rgba[1] = 96;
+    spark->endColor.rgba[3] = 80;
 }
 
 void yojimbo_summon_staff_snap_pos_cb(P8PObj *pobj) {

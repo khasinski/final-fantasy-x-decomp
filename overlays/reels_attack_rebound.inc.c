@@ -10,7 +10,6 @@ void REELS_REBOUND_TASK(P8Task *task) {
     float *pos;
     float *vel;
     float floorY;
-    float a;
     s32 alpha;
 
     obj = task->arg.work;
@@ -74,29 +73,8 @@ void REELS_REBOUND_TASK(P8Task *task) {
         obj->angularVelocity[1] *= t;
     }
 
-    {
-        float d = obj->angularVelocity[0];
-        float *p = &obj->angles[0];
-        a = *p + d;
-        if (a > 3.1415927f) {
-            a -= 6.2831855f;
-        } else if (a < -3.1415927f) {
-            a += 6.2831855f;
-        }
-        *p = a;
-    }
-
-    {
-        float d = obj->angularVelocity[2];
-        float *p = &obj->angles[1];
-        a = *p + d;
-        if (a > 3.1415927f) {
-            a -= 6.2831855f;
-        } else if (a < -3.1415927f) {
-            a += 6.2831855f;
-        }
-        *p = a;
-    }
+    wrap_angle(&obj->angles[0], obj->angularVelocity[0]);
+    wrap_angle(&obj->angles[1], obj->angularVelocity[2]);
 
     alpha = 0x80;
     if (obj->remaining < 20) {

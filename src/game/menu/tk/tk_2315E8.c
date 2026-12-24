@@ -288,7 +288,7 @@ loop:
     goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
 }
 
-int MenuKaizou_WeaponByte4(Task *window)
+int MenuKaizou_WeaponOwner(Task *window)
 {
     u8 *name;
     SaveEquipment *equipment = MsGetSaveWeapon(g_MenuKaizouWeaponList[window->selection], &name);
@@ -313,7 +313,6 @@ void MenuKaizou_DrawStatusBG(int level)
     }
 }
 
-void TkMn2DrawMenuWeapon(int id, int x, int y, int color);
 
 void MenuKaizou_DrawRow(Task *window, int x, int y, int index, int mode)
 {
@@ -353,7 +352,6 @@ void MenuKaizou_DrawRows(Task *window, int mode, int firstRow, int x, int y)
     }
 }
 
-void TkMenuDrawMenuAbility(int id, int x, int y, int color);
 
 void MenuKaizou_DrawWeaponAbilities(int index)
 {
@@ -410,7 +408,7 @@ void MenuKaizou_Draw(Task *window)
     TkMn2DrawSheetCellPlate(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 6);
     MenuKaizou_DrawStatusBG(TkMn2GetStatusBG());
     MenuKaizou_DrawWeaponAbilities(window->selection);
-    TkMn2DrawChrStatusPlate(g_TkMenuKaizouIconPos[0], g_TkMenuKaizouIconPos[1], MenuKaizou_WeaponByte4(window));
+    TkMn2DrawChrStatusPlate(g_TkMenuKaizouIconPos[0], g_TkMenuKaizouIconPos[1], MenuKaizou_WeaponOwner(window));
     TkMn2DrawKickSyncPacket();
 }
 
@@ -525,8 +523,6 @@ void MenuKaizouItem_DrawRows(Task *window, int mode, int firstRow, int x, int y)
     }
 }
 
-void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio);
-void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int count);
 
 void DrawGearCustomizationMenu(Task *window)
 {

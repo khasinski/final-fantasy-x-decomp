@@ -75,7 +75,7 @@ static __inline__ void init_battle_effect(EgoCamMatInit *init, int prepare)
             mat->base.n2 = scale;
             /* DEBT(ORDER): Keep parentMat live across this point with mat->base.n2 available. */
             __asm__("");
-            mat->base.u120.p.parent = parentMat;
+            mat->base.parent = parentMat;
             m[0] = cam;
             m[1] = camRotation;
             EgoNode_append_child(message);

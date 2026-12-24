@@ -8,20 +8,20 @@ extern float effect_target_get_width(int);
 
 void blitz_ace_afterimage_start(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     w->afterimage = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void blitz_ace_afterimage_fade(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     op_et_weapon_afterimage_fade(w->afterimage);
     w->afterimage = -1;
 }
 
 void blitz_ace_uw_dash_start(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     P8PObj *dash = &w->particles[2];
 
     particle_mgr_start(&g_particle_mgr, dash, 2, 0, 0, 0, 0.015f);
@@ -41,7 +41,7 @@ void blitz_ace_uw_dash_start(void)
 
 void blitz_ace_uw_approach_target(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     float rotation[4];
     float offset[4];
 

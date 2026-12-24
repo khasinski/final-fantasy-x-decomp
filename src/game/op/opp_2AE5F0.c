@@ -1,5 +1,12 @@
 /* tu_323 0x2ae5f0-0x2af1d0: low; ~opp (config/tu_map.tsv) */
+/* Commands of the small scripts that move the entries of an animation list: scale, color, loop, random branch, random
+ * start frame, and how the final position is found, for example from the bones of a character. opp_anmm in
+ * opp_2AC750.c runs them through a table. The last two functions draw the screen blur of an effect script: a blended
+ * sprite whose texture is the other frame buffer, either queued with the effect packets or sent to the GS at once. */
 #include "common.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_psm.h"
+#include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG, SCE_GS_SET_* */
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
 #include "op_vu0.h"
@@ -7,6 +14,7 @@
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/particle_work_ext.h"
+#include "ffx/particle_light.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/particle_vector.h"
 #include "ffx/op_sif_ext.h"
@@ -61,12 +69,12 @@ static inline s16 *oppAnimField(const ScriptThread *th, AnimWork *work)
     return (s16 *)((u8 *)work + g_OppAnimChannelOffsetTable[(th->flags & 0x7000) >> 12]);
 }
 
+/* Sets the 16-bit field that the flags select. */
 u8 *opp_anmm_scale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmd16 *scale = (OppCmd16 *)command;
-    u16 value = scale->arg;
 
-    *oppAnimField(th, work) = value;
+    *oppAnimField(th, work) = scale->arg;
     return command + sizeof(*scale);
 }
 
@@ -89,12 +97,15 @@ static inline OppCmd16 *oppAddRandomScale(ScriptThread *th, OppCmd16 *command, A
     return command + 1;
 }
 
+/* Adds a random number between -arg and arg to it. */
 u8 *opp_anmm_scale_random(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd16 *p = (OppCmd16 *)command;
-    return (u8 *)oppAddRandomScale(th, p, work);
+    OppCmd16 *scale = (OppCmd16 *)command;
+
+    return (u8 *)oppAddRandomScale(th, scale, work);
 }
 
+/* Sets the color, with flag 0x1000 its change per tick. */
 u8 *opp_anmm_rgba(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdRgba *color = (OppCmdRgba *)command;
@@ -108,6 +119,7 @@ u8 *opp_anmm_rgba(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
     return command + sizeof(*color);
 }
 
+/* Selects how opp_anmm finds the final position. Mode 2 moves around the position of this moment. */
 u8 *opp_anmm_fin(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     work->finishMode = (s16)th->flags >> 12;
@@ -119,6 +131,7 @@ u8 *opp_anmm_fin(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
     return command + sizeof(u16);
 }
 
+/* Sets the channels of the color that the flags select. */
 u8 *opp_anmm_rgba2(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdMaskedColor *masked = (OppCmdMaskedColor *)command;
@@ -138,6 +151,7 @@ u8 *opp_anmm_rgba2(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work
     return (u8 *)operand;
 }
 
+/* Start of a loop: the number of rounds. */
 u8 *opp_anmm_sloop(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmd8 *loop = (OppCmd8 *)command;
@@ -145,6 +159,7 @@ u8 *opp_anmm_sloop(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work
     return command + sizeof(*loop);
 }
 
+/* End of a loop: jumps back while rounds are left. */
 u8 *opp_anmm_jloop(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmd16 *jump = (OppCmd16 *)command;
@@ -159,6 +174,7 @@ OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *th, OpusPool *pool, OppCmd1
     return oppAddRandomScale(th, command, work);
 }
 
+/* Jumps if a random number between -256 and 256 is below the threshold. */
 u8 *opp_anmm_branch_random(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdRandomJump *branch = (OppCmdRandomJump *)command;
@@ -170,6 +186,7 @@ u8 *opp_anmm_branch_random(ScriptThread *th, OpusPool *pool, u8 *command, AnimWo
     return command + offset;
 }
 
+/* Lets one channel run to the target by step per tick; the script waits as long as that takes. */
 u8 *opp_anmm_rgba3(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdColorStep *fade = (OppCmdColorStep *)command;
@@ -195,6 +212,7 @@ u8 *opp_anmm_rgba3(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work
     return command + sizeof(*fade);
 }
 
+/* Copies a float of the script slot into the entry. */
 u8 *opp_anmm_gw_lf(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdCopy *copy = (OppCmdCopy *)command;
@@ -202,6 +220,7 @@ u8 *opp_anmm_gw_lf(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work
     return command + sizeof(*copy);
 }
 
+/* Multiplies a float of the entry by the height scale of the slot's character. */
 u8 *opp_anmm_gw_bscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdCopy *copy = (OppCmdCopy *)command;
@@ -219,6 +238,7 @@ u8 *opp_anmm_gw_bscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *
     return command + sizeof(*copy);
 }
 
+/* Starts the animation at a random frame of a range; count -1: up to the last frame. */
 u8 *opp_anmm_seq(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdFrameRange *range = (OppCmdFrameRange *)command;
@@ -240,6 +260,7 @@ u8 *opp_anmm_seq(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
     return (u8 *)(range + 1);
 }
 
+/* Final position between a random bone of a list (its length, then the bones) and the parent of that bone, a random part of the way. */
 u8 *opp_anmm_fin_en_bone5(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmd16 *table = (OppCmd16 *)command;
@@ -268,6 +289,7 @@ u8 *opp_anmm_fin_en_bone5(ScriptThread *th, OpusPool *pool, u8 *command, AnimWor
     return command + sizeof(*table);
 }
 
+/* Final position relative to a bone. */
 u8 *opp_anmm_fin_en_bone3x(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmd16 *bone = (OppCmd16 *)command;
@@ -276,9 +298,7 @@ u8 *opp_anmm_fin_en_bone3x(ScriptThread *th, OpusPool *pool, u8 *command, AnimWo
     return command + sizeof(*bone);
 }
 
-float opus_cscale_get(int id, int flag);
-float opus_cwidth_scale_get(int id, int v);
-
+/* Multiplies the selected field by a scale of the character (as such, its width or its height) and limits the result. */
 u8 *opp_anmm_scale_cscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmdScaleRange *range = (OppCmdScaleRange *)command;
@@ -299,7 +319,7 @@ u8 *opp_anmm_scale_cscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWor
         MsGetChrScale(sub->characterId, th->drawMatrix[0]);
         scaled *= th->drawMatrix[0][1];
         if (scaled < 0.0f) {
-            scaled = -scaled;
+            scaled = -scaled; /* mirrored */
         }
         break;
     }
@@ -314,6 +334,7 @@ u8 *opp_anmm_scale_cscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWor
     return command + sizeof(*range);
 }
 
+/* Raises the effect level of the character's weapon by one, or lowers it (flag 0x1000); 0 to 127. */
 u8 *opp_anmm_sword_attribute(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     int weapon = opus_get_weapon_index_by_chrid(opusSlotAt(pool, work->subIndex)->characterId);
@@ -334,6 +355,7 @@ u8 *opp_anmm_sword_attribute(ScriptThread *th, OpusPool *pool, u8 *command, Anim
     return command + sizeof(u16);
 }
 
+/* Multiplies a float of the entry by the width scale of the character. */
 u8 *opp_anmm_gw_wscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     OppCmd8 *scale = (OppCmd8 *)command;
@@ -366,134 +388,90 @@ typedef struct {
     /* 0xD0 */ struct { u_long128 ul128; } restore;
 } OppSpritePacket;
 
-void op_packet_add_ot_after_ppp(OpChain10 *, int, int, int);
+/* Everything of the packet but the DMA tag. The centre of the screen is 0x8000 in units of 1/16 pixel. */
+static inline void oppBlurFill(OppSpritePacket *packet, ScriptSub *sub, GsEnvPacket *env, u16 frameBase)
+{
+    int x, y, w, h;
+    int right, bottom;
 
+    packet->setupTag.ul64[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 5);
+    packet->setupTag.ul64[1] = 0xEEEEEEEEEEULL; /* A+D */
+    packet->clamp.data = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+    packet->clamp.reg = GS_REG_CLAMP_1;
+    packet->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1); /* alpha > 0, any depth */
+    packet->test.reg = GS_REG_TEST_1;
+    packet->texa.data = sub->data.draw.color.channel[3];
+    packet->texa.reg = GS_REG_TEXA;
+    packet->alpha.abcd = sub->data.draw.mode.alpha.low;
+    packet->alpha.fix = sub->data.draw.mode.alpha.high;
+    packet->alpha.reg = GS_REG_ALPHA_1;
+    packet->st0.s = 0.0f;
+    packet->st0.t = 0.0f;
+    packet->st0.q = 1.0f;
+    packet->st1.s = 1.0f;
+    packet->st1.t = 416.0f / 512.0f;
+    packet->st1.q = 1.0f;
+    packet->tex0.data = SCE_GS_SET_TEX0(0, 8, SCE_GS_PSMCT24, 9, 9, 0, 0, 0, 0, 0, 0, 0) | frameBase;
+    packet->tex0.reg = GS_REG_TEX0_1;
+    packet->spriteTag.ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x56, 0, 6); /* sprite with TME and ABE */
+    packet->spriteTag.ul64[1] = 0xE42412; /* ST, RGBAQ, XYZF2, ST, XYZF2, A+D */
+    x = (int)(sub->pos[0] * 16.0f) + 0x8000;
+    y = (int)(sub->pos[1] * 16.0f) + 0x8000;
+    OPP_LOAD_FTOI0(w, sub, params[0].xyz[0]);
+    w <<= 4;
+    OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
+    h *= 13; /* 16 * 416 / 512 */
+    packet->xyz0.z = 0xF;
+    packet->xyz1.z = 0xF;
+    right = x + w;
+    bottom = y + h;
+    x -= w;
+    y -= h;
+    packet->xyz0.x = x;
+    packet->xyz0.y = y;
+    packet->xyz1.x = right;
+    packet->xyz1.y = bottom;
+    packet->xyz0.f = 0;
+    packet->xyz1.f = 0;
+    op_store_rgba_words(&packet->rgbaq.ul128, sub->data.draw.color.word);
+    packet->restore.ul128 = env->test.quad;
+}
+
+/* Draws the other frame buffer over the screen as a blended sprite, which gives a blur over the frames. The slot has the centre in pos, half
+ * the size in params[0], the color and the blend mode. */
 void opp_blur(ScriptThread *th, OpusPool *pool)
 {
     OppSpritePacket *packet = (OppSpritePacket *)pool->packetCursor;
     GsEnvPacket *env = &g_GsEnvInitPacket;
     u16 frameBase = env->frame.ad.data & 0x1FF;
-    int x, y, w, h;
-    int right, bottom;
-    u32 rgba;
     ScriptSub *sub;
 
     sub = th->sub;
     if (frameBase == 0) {
-        frameBase = 0xD00;
+        frameBase = OP_FRAME_BLOCKS;
     } else {
         frameBase = 0;
     }
-    packet->setupTag.ul64[0] = 0x5000000000000001ULL;
-    packet->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
-    packet->clamp.data = 5;
-    packet->clamp.reg = 8;
-    packet->test.data = 0x3000D;
-    packet->test.reg = 0x47;
-    packet->texa.data = sub->data.draw.color.channel[3];
-    packet->texa.reg = 0x3B;
-    packet->alpha.abcd = sub->data.draw.mode.alpha.low;
-    packet->alpha.fix = sub->data.draw.mode.alpha.high;
-    packet->alpha.reg = 0x42;
-    packet->st0.s = 0.0f;
-    packet->st0.t = 0.0f;
-    packet->st0.q = 1.0f;
-    packet->st1.s = 1.0f;
-    packet->st1.t = 0.8125f;
-    packet->st1.q = 1.0f;
-    packet->tex0.data = 0x264120000ULL | frameBase;
-    packet->tex0.reg = 6;
-    packet->spriteTag.ul64[0] = 0x602B400000008001ULL;
-    packet->spriteTag.ul64[1] = 0xE42412;
-    x = (int)(sub->pos[0] * 16.0f) + 0x8000;
-    y = (int)(sub->pos[1] * 16.0f) + 0x8000;
-    OPP_LOAD_FTOI0(w, sub, params[0].xyz[0]);
-    w <<= 4;
-    OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
-    h *= 13;
-    packet->xyz0.z = 0xF;
-    packet->xyz1.z = 0xF;
-    right = x + w;
-    bottom = y + h;
-    x -= w;
-    y -= h;
-    packet->xyz0.x = x;
-    packet->xyz0.y = y;
-    packet->xyz1.x = right;
-    packet->xyz1.y = bottom;
-    packet->xyz0.f = 0;
-    packet->xyz1.f = 0;
-    rgba = sub->data.draw.color.word;
-    /* the base is derived from the field, so that the offset is also right with 64-bit pointers */
-    MMI_EXPAND_U8X4_SQ((u8 *)&packet->rgbaq - 0x90, 0x90, rgba);
-    packet->restore.ul128 = env->test.quad;
+    oppBlurFill(packet, sub, env, frameBase);
     op_packet_add_ot_after_ppp(&packet->dma.chain, sizeof(*packet) / sizeof(Qword), 0, 0);
     packet++;
     pool->packetCursor = (u8 *)packet;
 }
 
-void *op_spr_alloc(int n);
-int sceGsSyncPath(int a, int b);
-void op_spr_free(int n);
-
+/* The same at once, over PATH3. */
 void opus_blur_path3(ScriptSub *sub)
 {
     OppSpritePacket *packet = (OppSpritePacket *)op_spr_alloc(sizeof(OppSpritePacket));
     GsEnvPacket *env = &g_GsEnvInitPacket;
     u16 frameBase = env->frame.ad.data & 0x1FF;
-    int x, y, w, h;
-    int right, bottom;
-    u32 rgba;
 
     if (frameBase != 0) {
         frameBase = 0;
     } else {
-        frameBase = 0xD00;
+        frameBase = OP_FRAME_BLOCKS;
     }
-    packet->setupTag.ul64[0] = 0x5000000000000001ULL;
-    packet->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
-    packet->clamp.data = 5;
-    packet->clamp.reg = 8;
-    packet->test.data = 0x3000D;
-    packet->test.reg = 0x47;
-    packet->texa.data = sub->data.draw.color.channel[3];
-    packet->texa.reg = 0x3B;
-    packet->alpha.abcd = sub->data.draw.mode.alpha.low;
-    packet->alpha.fix = sub->data.draw.mode.alpha.high;
-    packet->alpha.reg = 0x42;
-    packet->st0.s = 0.0f;
-    packet->st0.t = 0.0f;
-    packet->st0.q = 1.0f;
-    packet->st1.s = 1.0f;
-    packet->st1.t = 0.8125f;
-    packet->st1.q = 1.0f;
-    packet->tex0.data = 0x264120000ULL | frameBase;
-    packet->tex0.reg = 6;
-    packet->spriteTag.ul64[0] = 0x602B400000008001ULL;
-    packet->spriteTag.ul64[1] = 0xE42412;
-    x = (int)(sub->pos[0] * 16.0f) + 0x8000;
-    y = (int)(sub->pos[1] * 16.0f) + 0x8000;
-    OPP_LOAD_FTOI0(w, sub, params[0].xyz[0]);
-    w <<= 4;
-    OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
-    h *= 13;
-    packet->xyz0.z = 0xF;
-    packet->xyz1.z = 0xF;
-    right = x + w;
-    bottom = y + h;
-    x -= w;
-    y -= h;
-    packet->xyz0.x = x;
-    packet->xyz0.y = y;
-    packet->xyz1.x = right;
-    packet->xyz1.y = bottom;
-    packet->xyz0.f = 0;
-    packet->xyz1.f = 0;
-    rgba = sub->data.draw.color.word;
-    /* the base is derived from the field, so that the offset is also right with 64-bit pointers */
-    MMI_EXPAND_U8X4_SQ((u8 *)&packet->rgbaq - 0x90, 0x90, rgba);
-    packet->restore.ul128 = env->test.quad;
-    packet->dma.tag = 0x7000000D;
+    oppBlurFill(packet, sub, env, frameBase);
+    packet->dma.tag = DMA_TAG_END(sizeof(*packet) / sizeof(Qword) - 1);
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
     sceGsSyncPath(0, 0);
