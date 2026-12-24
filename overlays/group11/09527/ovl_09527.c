@@ -8,11 +8,6 @@
 
 int printf(const char *format, ...); /* printf */
 
-/* DEBT(REG): keep the double constant in a1 for the following conversion.
- * DEBT(FAKE): reproduce the assembler load macro with an explicit $at pair. */
-#define DK(sym) ({ double _k; \
-    OVL_LD_CONST_A1(_k, sym); _k; })
-
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
@@ -26,8 +21,6 @@ extern Slot80 g_phase1_part;
 extern Slot80 g_phase2_midpoint_part;
 extern Slot80 g_phase2_bone12_part;
 extern Slot80 g_phase2_bone8_part;
-/* 8-byte constants */
-extern double g_phase0_fixed_part_x_offset_1, g_phase0_fixed_part_x_offset_2, g_phase0_fixed_part_x_offset_3, g_phase0_fixed_part_y_offset_1, g_phase0_fixed_part_y_offset_2;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern void *g_target_chr;
@@ -261,8 +254,8 @@ int oblitzerator_dust_update(void)
                 g_phase0_fixed_part.pose.scale[0] = 0.0779999942f;
                 g_phase0_fixed_part.pose.scale[3] = 1.0f;
                 g_phase0_fixed_part.slotIndex = 1;
-                g_phase0_fixed_part.pose.position.x = g_target_pos[0] - 17.399979f - 10.628233f + DK(g_phase0_fixed_part_x_offset_1) + DK(g_phase0_fixed_part_x_offset_2) + DK(g_phase0_fixed_part_x_offset_3);
-                g_phase0_fixed_part.pose.position.y = g_target_pos[1] - 31.336260f + 0.19133700f + 9.9999914f + DK(g_phase0_fixed_part_y_offset_1) + DK(g_phase0_fixed_part_y_offset_2);
+                g_phase0_fixed_part.pose.position.x = g_target_pos[0] - 17.399979f - 10.628233f + 40.469913 + 1.9855420589447021 + 16.288742065429688;
+                g_phase0_fixed_part.pose.position.y = g_target_pos[1] - 31.336260f + 0.19133700f + 9.9999914f + 1.599997 + 8.619505882263184;
                 g_phase0_started = 1;
                 g_phase0_fixed_part.pose.position.w = 1.0f;
                 g_phase0_fixed_part.pose.position.z = g_target_pos[2] - 20.799959f - 5.9981050f + 5.8668389f + 8.3676453f - 3.8651199f;

@@ -290,37 +290,38 @@ void magus_summon_update_glide_in(void)
 {
     float v[3][4];
     Work9555_09555_2fa8 *w = g_scene_work;
-    /* DEBT(REG): Use a0 for the source vector. */
-    register float *dp __asm__("$4") = g_glide_in_frames;
+    float *p0 = w->v19B0;
+    float *duration = g_glide_in_frames;
     float *v1 = v[1];
-    float *p19B0 = w->v19B0;
-    float *p19D0 = w->v19D0;
-    /* DEBT(REG): Keep the first work vector in t1. */
-    register float *p19F0 __asm__("$9") = w->v19F0;
+    float *p1 = w->v19D0;
     float *v2 = v[2];
-    float (*vp)[4] = v;
+    float (*out)[4] = v;
+    /* DEBT(REG): Keep the third position in t1. */
+    register float *p2 __asm__("$9") = w->v19F0;
+    Work9555_09555_2fa8 *row = w;
+    s32 *timer = w->timer;
     s32 i;
-    s32 *tp = w->timer;
 
     for (i = 0; i < 3; i++) {
         float t;
         float u;
-        if (*tp > 0) {
-            (*tp)--;
+
+        if (*timer > 0) {
+            (*timer)--;
         }
-        t = (float)*tp / *dp;
+        t = (float)*timer / *duration;
         u = 1.0f - t;
-        (*vp)[0] = w->v1AA0[0][0] * u + w->v1A70[0][0] * t;
-        (*vp)[1] = w->v1AA0[0][1];
-        (*vp)[2] = w->v1AA0[0][2] * u + w->v1A70[0][2] * t;
-        (*vp)[3] = 1.0f;
-        dp++;
-        tp++;
-        w = (Work9555_09555_2fa8 *)((u8 *)w + 0x10);
-        vp++;
+        (*out)[0] = row->v1AA0[0][0] * u + row->v1A70[0][0] * t;
+        (*out)[1] = row->v1AA0[0][1];
+        (*out)[2] = row->v1AA0[0][2] * u + row->v1A70[0][2] * t;
+        (*out)[3] = 1.0f;
+        duration++;
+        timer++;
+        row = (Work9555_09555_2fa8 *)((u8 *)row + 0x10);
+        out++;
     }
 
-    copy_vec(p19B0, v[0]);
-    copy_vec(p19D0, v1);
-    copy_vec(p19F0, v2);
+    copy_vec(p0, v[0]);
+    copy_vec(p1, v1);
+    copy_vec(p2, v2);
 }

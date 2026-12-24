@@ -1,6 +1,7 @@
 /* 09522 state machine 2 (972 B). */
 #include "ego_objects.h"
 #include "ego_tgts.h"
+#include "jecht_bomber.h"
 #include "ovl_resident.h"
 
 typedef struct {
@@ -19,7 +20,7 @@ typedef struct {
     EgoNdPart particle;         /* 0x940 */
     EgoSe sound;                /* 0xA40 */
     u8 padA78[8];
-    u8 hit[0x10];               /* 0xA80 */
+    JechtBomberHit hit;         /* 0xA80 */
 } JechtBomberScene;
 
 extern struct Oef2Hdr *g_effect_oef2;
@@ -33,7 +34,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern float MsGetChrWidth(int);
-extern void jecht_bomber_hit_start(void *, EgoChr *);
 
 void jecht_bomber_scene_task(EgoTaskCall *call)
 {
@@ -76,7 +76,7 @@ again:
         ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
         ego_se_init(&s->sound, &g_scene_root, &s->transform, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&s->sound, 0);
-        jecht_bomber_hit_start(s->hit, &s->targets.chrs[0]);
+        jecht_bomber_hit_start(&s->hit, &s->targets.chrs[0]);
         s->state = 20;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
