@@ -435,12 +435,13 @@ void TkMn2RefreshList(int a0) { TkMn2BuildItemList(a0, 0); }
 
 void TkMn2BuildItemList_thunk(int a0, sptr a1) { TkMn2BuildItemList(a0, a1); }
 
-void TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d)
+int TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d)
 {
     g_TkMn2FontShade0[0] = a;
     g_TkMn2FontShade1[0] = b;
     g_TkMn2FontShade2[0] = c;
     g_TkMn2FontShade3[0] = d;
+    NO_RESULT;
 }
 
 void TkMn2SaveFontShade(void)
@@ -991,9 +992,10 @@ void TkMn2DrawMesExtL(int a, int b, u8 *c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2) {
+int TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2) {
     TOMenuSetMacroCommandType(0, a0, a1);
     TOMenuSetMacroCommandValue(0, a0, a2);
+    NO_RESULT;
 }
 
 void TkMn2DrawMesM(int a, int b, u8 *c, int d)

@@ -100,18 +100,18 @@ void bounce_particle_pool_update(P8Task *task)
                 if (cur < 0) {
                     cur = -cur;
                 }
-                draw_ctx->color.channel[0] = ShapeChannel(&p->startColor, &p->endColor, 0, cur, p->colorDuration);
-                draw_ctx->color.channel[1] = ShapeChannel(&p->startColor, &p->endColor, 1, cur, p->colorDuration);
-                draw_ctx->color.channel[2] = ShapeChannel(&p->startColor, &p->endColor, 2, cur, p->colorDuration);
-                draw_ctx->color.channel[3] = ShapeChannel(&p->startColor, &p->endColor, 3, cur, p->colorDuration);
+                SHAPE_RGBA(*draw_ctx)[0] = ShapeChannel(&p->startColor, &p->endColor, 0, cur, p->colorDuration);
+                SHAPE_RGBA(*draw_ctx)[1] = ShapeChannel(&p->startColor, &p->endColor, 1, cur, p->colorDuration);
+                SHAPE_RGBA(*draw_ctx)[2] = ShapeChannel(&p->startColor, &p->endColor, 2, cur, p->colorDuration);
+                SHAPE_RGBA(*draw_ctx)[3] = ShapeChannel(&p->startColor, &p->endColor, 3, cur, p->colorDuration);
                 if (++p->colorFrame > p->colorDuration) {
                     p->colorDuration = 0;
                 }
             } else {
-                draw_ctx->color.channel[3] = 0x80;
-                draw_ctx->color.channel[2] = 0x80;
-                draw_ctx->color.channel[1] = 0x80;
-                draw_ctx->color.channel[0] = 0x80;
+                SHAPE_RGBA(*draw_ctx)[3] = 0x80;
+                SHAPE_RGBA(*draw_ctx)[2] = 0x80;
+                SHAPE_RGBA(*draw_ctx)[1] = 0x80;
+                SHAPE_RGBA(*draw_ctx)[0] = 0x80;
             }
 
             ent = ShapePlayerTick(&p->animation);

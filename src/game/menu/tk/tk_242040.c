@@ -381,27 +381,27 @@ void TOPlayerListInit(int a)
 
 void TkMenuExchangePlayerPos(int first, int target)
 {
-    int a1_in HOST_ONLY(= target); /* the EE code reads the second argument from $a1 */
-    int count[2];
-    int position = a1_in;
+    int outCount;
+    int inCount;
+    int position = target;
     int player = g_TkMenuPlayerList[first];
-    int second = position;
+    int second = target;
     int other;
     int i;
     u8 *party;
     if (second >= g_TkMenuInPartyCount) {
         other = g_TkMenuPlayerList[second];
         position = -1;
-        party = MsGetSaveOutParty(&count[0]);
-        for (i = 0; i < count[0]; i++) {
+        party = MsGetSaveOutParty(&outCount);
+        for (i = 0; i < outCount; i++) {
             if (other == party[i]) {
                 position = i + 3;
                 break;
             }
         }
     } else {
-        u8 *in_party = MsGetSaveInParty(&count[1]);
-        for (i = 0; i < count[1]; i++) {
+        u8 *in_party = MsGetSaveInParty(&inCount);
+        for (i = 0; i < inCount; i++) {
             if (player == in_party[i]) break;
         }
     }
@@ -768,7 +768,7 @@ void TOMenuFirstReadProc(Task *o)
         break;
     case 8:
         if (TODVDFileReadPoll() == 0) {
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(void), TOMenuAtelStart)(), state, 9);
+            MENU_CALL_AND_SET_STATE(TOMenuAtelStart(), state, 9);
         }
         break;
     case 9:
@@ -1374,7 +1374,7 @@ void TkMenuPause(int flag)
 
     prev = AtelChangeCurrentCtrl(0);
     work = (u8 *)AtelGetCurCtrlWork();
-    EE_PROTO(int (*)(s32, s32, s32, s32), TkMn2SetFontShade)(0x80, 0x80, 0x80, 0x80);
+    TkMn2SetFontShade(0x80, 0x80, 0x80, 0x80);
     if (flag != 0) {
         mask = 0xFFFF;
     }

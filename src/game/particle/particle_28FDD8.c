@@ -160,7 +160,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        keVecToBytes(&wk.shape.draw.color.channel[0], &wk.color);
+        keVecToBytes(SHAPE_RGBA(wk.shape.draw), &wk.color);
         r = 1.0f - r * ev->tail.scaleVariation;
         wk.tmp.x = t * r;
         VU0_TAIL_AXES_POS(&wk.tmp);

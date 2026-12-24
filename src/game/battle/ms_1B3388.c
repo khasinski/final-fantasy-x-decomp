@@ -86,7 +86,7 @@ int MsBtlListFieldNum(int id) {
 
 int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *out) {
     BattleFormation *p = g_MsBtlFormationTable;
-    register u8 *base __asm__("$12") = (u8 *)p; /* DEBT(REG): retain the table base in t4 across formation selection */
+    u8 *base = (u8 *)p;
     int ret = 0;
     float *vptr = 0;
     float *fptr = 0;
@@ -156,29 +156,25 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
         break;
     case 11:
         if (idx >= 0 && idx < p->scalarCount) {
-            fptr = (float *)(base + ((BattleFormationFull *)p)->scalarOffset);
+            fptr = (float *)base;
+            fptr = (float *)((u8 *)fptr + ((BattleFormationFull *)p)->scalarOffset);
             fptr += idx;
         }
         break;
     case 12:
-        if (out == 0) {
-            return 0;
+        if (out != 0) {
+            MsGetSummonerPos(chr, idx, 0, out);
         }
-        MsGetSummonerPos(chr, idx, 0, out);
-        __asm__(""); /* DEBT(ORDER): keep a separate return after the summoner lookup */
         return 0;
     case 13:
-        if (out == 0) {
-            return 0;
+        if (out != 0) {
+            MsGetSummonerPos(chr, idx, 1, out);
         }
-        MsGetSummonerPos(chr, idx, 1, out);
-        __asm__(""); /* DEBT(ORDER): keep a separate return after the summoner lookup */
         return 0;
     case 14:
-        if (out == 0) {
-            return 0;
+        if (out != 0) {
+            MsGetSummonerPos(chr, idx, 2, out);
         }
-        MsGetSummonerPos(chr, idx, 2, out);
         return 0;
     }
     if (vptr != 0) {

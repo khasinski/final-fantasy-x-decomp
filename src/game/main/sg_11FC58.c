@@ -129,13 +129,7 @@ void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr
     const char *s_cur;
     char *s_ra;
 
-    {
-        register void *rp __asm__("$2") = &ra; /* DEBT(REG): preserve addiu v0,sp,0x820 + move t7,v0 */
-        register void *t7 __asm__("$15");
-        __asm__("" :  : "r"(rp));
-        t7 = rp;
-        MIPS_STORE_RA(t7);
-    }
+    MIPS_STORE_RA_T7(&ra);
     s_pc = Sg_GetFuncName(pc);
     if (g_SgAssertCurFunc != 0) {
         s_cur = Sg_GetFuncName((uptr)g_SgAssertCurFunc);

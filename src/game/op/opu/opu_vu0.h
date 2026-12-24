@@ -185,7 +185,8 @@ static inline void vu0m_normalize_basis(void *m)
  *   OPU_COPY_TRAIL_POINT(dst, src, off)   dst = the vector at src + off ($v0)
  *   OPU_CLEAR_ANIM_HEAD(e), _TAIL(e)      the fields of an AnimWork before position = 0, and those from finishArgs on = 0
  *   MMI_ZERO_3Q(a, b, c)                  three vectors = 0
- *   MIPS_FILL_4W(p, v)                    p[0..3] = the low word of v
+ *   MIPS_FILL_4W(p, v)                    p[0..3] = the low word of v; no "memory" clobber, because
+ *                                         the original moves loads over it: do not read p[] back
  *   MIPS_COPY_REG(d, s)                   d = s in a register of its own */
 #if VU0_ASM
 #define OPU_LOAD_TEX0(value, p) \
@@ -242,8 +243,7 @@ static inline void vu0m_normalize_basis(void *m)
                      "sw       %0, 8(%1)\n" \
                      "sw       %0, 12(%1)" \
                      : \
-                     : "r"(v), "r"(p) \
-                     : "memory")
+                     : "r"(v), "r"(p))
 #define MIPS_COPY_REG(d, s) __asm__ volatile("move %0, %1" : "=&r"(d) : "r"(s))
 #else
 static inline void vu0m_fill_4w(void *p, u32 v)
