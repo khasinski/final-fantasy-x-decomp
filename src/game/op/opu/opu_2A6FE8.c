@@ -2297,8 +2297,12 @@ void opus_encount4_ref_draw(void *models, void *command)
     opps_md_point4_init(ctx, 0, pool, source, lightArgs);
 
     {
-        register u32 n __asm__("$3") = source->resourceIndex; /* DEBT(REG): reuse v1 for resource index and entry count */
-        tex = op_oef2_a_get(pool->resources[n].effect, 2, 1);
+        int n;
+
+        n = source->resourceIndex;
+        n *= sizeof(pool->resources[0]);
+        /* DEBT(CAST): entry n / sizeof of the resources, by its byte offset: the offset and the count below share a register */
+        tex = op_oef2_a_get(((OpusPool *)((u8 *)pool + n))->resources[0].effect, 2, 1);
         n = group->count;
         if (n != 0) {
             do {
@@ -2323,7 +2327,7 @@ void opus_encount4_ref_draw(void *models, void *command)
                 }
                 i++;
                 p++;
-            } while (i < (s32)n);
+            } while (i < (u16)n);
         }
     }
 }
