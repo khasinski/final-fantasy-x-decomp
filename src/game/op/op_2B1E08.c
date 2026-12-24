@@ -269,33 +269,52 @@ void op_vram_clear(s32 x0, s32 n)
     op_spr_free(0xC00);
 }
 
+/* DMA tag word of a packet: clears its quadword, then stores the word. The word goes through a variable of the caller. */
+#define OP_PACKET_TAG(packet, offset, tag, value) \
+    do { \
+        MMI_SQ_ZERO(offset, packet); \
+        (tag) = (value); \
+        *(u32 *)((packet) + (offset)) = (tag); \
+    } while (0)
+
+/* Head of an image upload: CNT tag, the GIF tag of the setup packet and the A+D address of BITBLTBUF. */
+#define OP_IMAGE_HEAD(packet, setup, tag) \
+    do { \
+        MMI_SQ_ZERO(0, packet); \
+        (tag) = 0x10000004; \
+        *(u32 *)(packet) = (tag); \
+        ((OpImageQuad *)((packet) + 0x20))->quad = ((OpImageQuad *)((setup) + 0x10))->quad; \
+        *(u64 *)((packet) + 0x10) = 0x2000000000000001ULL; \
+        *(u64 *)((packet) + 0x18) = 0xEEEE; \
+    } while (0)
+
 void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
     u8 *buf = (u8 *)op_spr_alloc(0xC00);
-    u32 *p;
+    u8 *p;
     u8 *tex;
     sptr c;
     sptr end;
     s8 r, g, b;
+    u32 tag;
     s32 i;
 
     sceGsSetDefLoadImage(buf, (s16)x, 1, (s16)y, 0, 0, 0x10, 0x10);
     {
         /* DEBT(ORDER): the two constants are built interleaved */
         u32 k1;
-        u32 k0;
         k1 = 0x80000000;
-        k0 = 0x30000000;
+        tag = 0x30000000;
         k1 |= 0x800;
-        p = (u32 *)(buf + 0x100);
+        p = buf + 0x100;
         tex = buf + k1;
-        k0 |= 5;
-        __asm__("" : "+r"(k1), "+r"(k0), "+r"(p));
-        p[0] = k0;
+        tag |= 5;
+        __asm__("" : "+r"(k1), "+r"(tag), "+r"(p));
+        *(u32 *)p = tag;
         __asm__("");
     }
-    p[1] = buf - (u8 *)0x80000000;
+    *(u32 *)(p + 4) = buf - (u8 *)0x80000000;
     __asm__(""); /* DEBT(ORDER) */
     c = DMA_SCRATCHPAD_CPU(tex);
     r = col;
@@ -315,33 +334,20 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         c += 9;
     } while (c < end);
     for (i = 0; i < n / 32; i++) {
-        u8 *q;
-        register s32 j __asm__("$3"); /* DEBT(REG) */
-        u32 k;
+        s32 j;
         sceGsSyncPath(0, 0);
-        q = buf + 0x110;
+        p = buf + 0x110;
         for (j = 7; j >= 0; j--) {
-            MMI_SQ_ZERO(0, q);
-            k = 0x10000004;
-            *(u32 *)q = k;
-            ((OpImageQuad *)(q + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
-            *(u64 *)(q + 0x10) = 0x2000000000000001ULL;
-            *(u64 *)(q + 0x18) = 0xEEEE;
-            ((OpImageQuad *)(q + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
-            __asm__(""); /* DEBT(ORDER) */
-            ((OpImageQuad *)(q + 0x20))->half[2] = x;
-            ((OpImageQuad *)(q + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
-            MMI_SQ_ZERO(0x50, q);
-            k = 0x30000030;
-            *(u32 *)(q + 0x50) = k;
-            __asm__(""); /* DEBT(ORDER) */
-            *(u32 *)(q + 0x54) = (u32)(uptr)tex;
+            OP_IMAGE_HEAD(p, buf, tag);
+            ((OpImageQuad *)(p + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
+            ((OpImageQuad *)(p + 0x20))->half[2] = x;
+            ((OpImageQuad *)(p + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
+            OP_PACKET_TAG(p, 0x50, tag, 0x30000030);
+            *(u32 *)(p + 0x54) = (u32)(uptr)tex;
             x += 4;
-            q += 0x60;
+            p += 0x60;
         }
-        MMI_SQ_ZERO(0, q);
-        k = 0x70000000;
-        *(u32 *)q = k;
+        OP_PACKET_TAG(p, 0, tag, 0x70000000);
         OP_GIF_DMA_KICK(buf);
     }
     sceGsSyncPath(0, 0);
