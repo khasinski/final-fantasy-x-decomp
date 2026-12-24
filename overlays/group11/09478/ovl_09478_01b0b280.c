@@ -1,41 +1,31 @@
-#include "common.h"
+#include "p8_types.h"
 
-typedef struct TaskB280 {
-    struct TaskB280 *prev;
-    struct TaskB280 *next;
-    struct TaskB280 *self;
-    u32 f0C;
-    void (*fn)(struct TaskB280 *);
-    u32 f14;
-    u8 prio;
-} TaskB280;
-
-extern TaskB280 *g_task_list_head;
-extern TaskB280 *g_task_free_ring;
-extern TaskB280 *g_task_run_cursor;
+extern P8Task *g_task_list_head;
+extern P8Task *g_task_free_ring;
+extern P8Task *g_task_run_cursor;
 extern u16 g_task_free_count;
 
-s32 effect_task_run_group(u8 a0) {
+s32 effect_task_run_group(u8 group) {
     s32 cnt = 0;
-    TaskB280 *s0;
+    P8Task *task;
     g_task_run_cursor = g_task_list_head;
-    s0 = g_task_run_cursor;
-    while (s0 != 0) {
-        if (s0->prio == a0) {
-            s0->self->fn(s0);
+    task = g_task_run_cursor;
+    while (task != 0) {
+        if (task->group == group) {
+            task->top->fn(task);
             cnt++;
         }
-        if (s0 == g_task_run_cursor) {
-            g_task_run_cursor = s0->next;
+        if (task == g_task_run_cursor) {
+            g_task_run_cursor = task->next;
         }
-        s0 = g_task_run_cursor;
+        task = g_task_run_cursor;
     }
     g_task_run_cursor = 0;
     return cnt;
 }
 
-TaskB280 *effect_task_alloc(void (*a0)(TaskB280 *)) {
-    TaskB280 *n;
+P8Task *effect_task_alloc(P8TaskFn fn) {
+    P8Task *n;
     if (g_task_free_count == 0) {
         return 0;
     }
@@ -47,13 +37,13 @@ TaskB280 *effect_task_alloc(void (*a0)(TaskB280 *)) {
     } else {
         g_task_free_ring = 0;
     }
-    n->prio = 0;
-    n->f14 = 0;
+    n->group = 0;
+    n->arg.value = 0;
     g_task_free_count--;
-    n->fn = a0;
-    n->f0C = 0;
+    n->fn = fn;
+    n->link = 0;
     n->next = 0;
     n->prev = 0;
-    n->self = n;
+    n->top = n;
     return n;
 }

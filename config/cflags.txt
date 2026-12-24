@@ -38,6 +38,7 @@ game/platform/ffx_2DC7D8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC1A0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC2B0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
+game/battle/ms_1ACFD8 -Btools/cc/ee-as-delay-r5900/
 game/battle/battle_1EED50 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # Assembly task helpers start at an address aligned to four bytes.
@@ -102,3 +103,5 @@ sdk/newlib/libc/stdlib/mallocr -DINTERNAL_NEWLIB -DDEFINE_MALLOC
 sdk/newlib/libc/stdlib/freer -DINTERNAL_NEWLIB
 sdk/newlib/libc/stdlib/callocr -DINTERNAL_NEWLIB
 sdk/newlib/libc/stdlib/reallocr -DINTERNAL_NEWLIB
+# Period assembler: puts the dsra32 of an s64 to int conversion into the delay slot of a branch (hd_file_read).
+game/hddcopy -Btools/cc/ee-as-delay/

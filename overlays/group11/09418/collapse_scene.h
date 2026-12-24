@@ -2,6 +2,25 @@
 #define OVL_09418_COLLAPSE_SCENE_H
 
 #include "ego_init.h"
+#include "p6_character_group.h"
+
+/* Fall of the character into the water. */
+typedef struct CollapseDebris {
+    EgoTask task;
+    u8 pad18[8];
+    EgoChr chr;                 /* 0x20 */
+    EgoPosNode50 chrPos;        /* 0xC0 follows the character */
+    u32 state;                  /* 0x110 */
+    u32 frames;                 /* 0x114 */
+} CollapseDebris;
+
+typedef struct CollapseScene {
+    EgoTask task;
+    u32 state;                  /* 0x18 */
+    float seconds[2];           /* 0x1C both count the time of the scene, nothing reads them */
+    int index;                  /* 0x24 next piece */
+    u32 frames;                 /* 0x28 */
+} CollapseScene;
 
 extern EgoVec g_root_pos;       /* default position */
 extern EgoIVec g_root_rot;      /* default rotation */

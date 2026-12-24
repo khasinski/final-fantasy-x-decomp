@@ -19,8 +19,8 @@ void reels_slot_start(void) {
     effect_target_get_chr_id(-1);
     kind = MsGetChrReelKind(g_effect_id);
     slot->count = 1;
-    slot->reelSets[0] = g_reel_set_by_kind[kind];
-    slot->current = 0;
+    slot->reel_sets[0] = g_reel_set_by_kind[kind];
+    slot->cur_idx = 0;
     slot->state = 0;
     group = slot->groups;
     for (i = 0; i < slot->count; i++, group++) {

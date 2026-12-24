@@ -9,9 +9,9 @@
     "functions": 17,
     "discovered_code_bytes": 1340,
     "syms": {
-      "D_01B019B0": "0x01B019B0",
-      "D_01B019C0": "0x01B019C0",
-      "D_01B019A0": "0x01B019A0"
+      "g_msg_tt_scene_init": "0x01B019B0",
+      "g_msg_tt_scene_close": "0x01B019C0",
+      "g_look_at_up": "0x01B019A0"
     }
   },
   {
@@ -67,7 +67,7 @@
     "syms": {
       "timed_effect_ring_end": "0x01B01820",
       "effect_debug_log": "0x01B01570",
-      "D_01B0059C": "0x01B0059C",
+      "g_ready_sent": "0x01B0059C",
       "g_cue_done": "0x01B00598",
       "g_ppp_packet_buf": "0x01B005A8",
       "g_motion_ready": "0x01B005A0",

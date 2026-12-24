@@ -218,62 +218,46 @@ static inline void oppInitDebugLine(OppLinePacket *line)
 
 void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b)
 {
-    OpusPool *volatile b_slot; /* DEBT(FAKE): stack slot the original keeps */
-    ScriptThread *arg0 = o;
-    ScriptSub *t = o->sub;
-    u8 *s0;
+    ScriptSub *sub = o->sub;
+    void *offset = o->mC0;
+    void *boneMatrix = o->m40;
+    void *start = o->m80;
+    void *tip = o->m80[1];
     OppLinePacket *line;
     Chr *chr;
     int bone;
-    float sc;
-    void *pC0 = arg0->mC0;
-    void *p40 = arg0->m40;
-    register void *p90 __asm__("$22") = arg0->m80[1]; /* DEBT(REG): keep the endpoint address in s6 across projection calls */
-    register u_long128 *p80 __asm__("$30") = (u_long128 *)(arg0->m80); /* DEBT(REG): hold the first endpoint in fp until projection */
-    register void *v1p __asm__("$3"); /* DEBT(REG): hold translation and pool pointers in v1 */
-    void *loc;
+    float scale;
+    void *local;
+    u8 *end;
 
-    b_slot = b;
-    {
-        u32 idx = t->characterId;
-        float f40;
-        f40 = t->params[1].xyz[0];
-        s0 = b->packetCursor;
-        chr = owu_chr_hd[idx];
-        __asm__("" : "+f"(f40) : "r"(chr)); /* DEBT(ORDER): load the character before converting its bone index */
-        bone = (int)f40;
-    }
-    sc = 10.0f / Ch_GetDataScale(chr);
-    op_xyz_scale(pC0, t->params[0].xyz, sc);
-    opus_chara_root_m_get(arg0, chr);
-    opus_get_bone_matrix(p40, chr, bone);
-    op_mul_m(arg0, arg0, p40);
-    v1p = arg0->translation;
-    __asm__("" : "+r"(p90), "+r"(v1p)); /* DEBT(ORDER): prepare scratch addresses before the character lookup */
-    *p80 = *(u_long128 *)v1p;
-    __asm__(""); /* DEBT(ORDER): copy translation before computing the second endpoint */
-    op_apply_m_w1(p90, arg0, pC0);
-    loc = opus_local_get(arg0, t);
-    op_mul_m(arg0, arg0->m2C0, loc);
-    line = (OppLinePacket *)s0;
+    line = (OppLinePacket *)b->packetCursor;
+    chr = owu_chr_hd[sub->characterId];
+    bone = (int)sub->params[1].xyz[0];
+    scale = 10.0f / Ch_GetDataScale(chr);
+    op_xyz_scale(offset, sub->params[0].xyz, scale);
+    opus_chara_root_m_get(o, chr);
+    opus_get_bone_matrix(boneMatrix, chr, bone);
+    op_mul_m(o, o, boneMatrix);
+    MMI_COPY_VEC_V0(start, o->translation);
+    op_apply_m_w1(tip, o, offset);
+    local = opus_local_get(o, sub);
+    op_mul_m(o, o->m2C0, local);
     oppInitDebugLine(line);
-    line->color0.packed = oppLineColor(0xF0F0F0F0);
     {
-        void *a2 = p80;
-        void *a0;
-        __asm__("" : "+r"(a2) : : "memory"); /* DEBT(ORDER): finish the colour store before projecting the first endpoint */
-        a0 = &line->position0;
-        op_rtp_w1(a0, arg0, a2);
+        u32 color = 0xF0F0F0F0;
+
+        MMI_EXPAND_U8X4_SQ(line, 0x30, color);
     }
-    line->color1.packed = oppLineColor(0xF00000F0);
-    op_rtp_w1(&line->position1, arg0, p90);
-    s0 = (u8 *)(line + 1);
+    op_rtp_w1(&line->position0, o, start);
     {
-        register OpusPool *bp __asm__("$2") = b_slot; /* DEBT(REG): reload the packet source into v0 */
-        op_packet_add_ot_model(bp->packetCursor, (s32)(s0 - bp->packetCursor) / 16, 0, 0);
-        v1p = b_slot;
-        ((OpusPool *)v1p)->packetCursor = s0;
+        u32 color = 0xF00000F0;
+
+        MMI_EXPAND_U8X4_SQ(line, 0x50, color);
     }
+    op_rtp_w1(&line->position1, o, tip);
+    end = (u8 *)(line + 1);
+    op_packet_add_ot_model(b->packetCursor, (s32)(end - b->packetCursor) / 16, 0, 0);
+    b->packetCursor = end;
 }
 
 void opp_dbg_draw_line(ScriptThread *o, OpusPool *b)
@@ -306,226 +290,117 @@ s32 op_point_get_line_circle(void *, void *, float, float, float, float, float, 
 
 void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
 {
-#define pool ((OpusPool *)poolAddress) /* DEBT(CAST): preserve the cursor store before loading the line endpoints */
-    ScriptSub *t = o->sub;
-    s16 *pA8 = t->a8.drawArgs;
-    s16 idx2 = pA8[2];
-    s16 idx3 = pA8[3];
-    union { ScriptSub *endpoint; u8 *scratch; } targets[3];
-    u8 *t390;
-    ScriptSub *t3;
-    void *loc;
-    u8 *s0;
+    OpusPool *pool = (OpusPool *)poolAddress;
+    ScriptSub *sub = o->sub;
+    s16 *args = sub->a8.drawArgs;
+    s16 secondId = args[2];
+    s16 circleId = args[3];
+    ScriptSub *first;
+    ScriptSub *second;
+    ScriptSub *circle;
+    void *local;
+    u8 *packet;
     OppLinePacket *line;
-    float ang;
-    u8 *p100;
-    u8 *pt;
-    register int i __asm__("$17"); /* DEBT(REG): reuse s1 for both marker counters */
+    float angle;
+    u8 *point;
+    int color;
+    int phase;
+    int i;
     int n;
-    register int col __asm__("$23"); /* DEBT(REG): keep the circle colour in s7 across rotation calls */
-    register sptr r4 __asm__("$4"); /* DEBT(REG): reuse a0 for rotated point address and blend mode */
 
-    targets[0].endpoint = opus_no_get(pool, t, pA8[1]);
-    {
-        ScriptSub *a1 = t;
-        int a2;
-        __asm__ volatile("" : "+r"(a1)); /* DEBT(ORDER): prepare the source slot before the second endpoint index */
-        a2 = idx2;
-        targets[1].endpoint = opus_no_get(pool, a1, a2);
-    }
-    {
-        ScriptSub *a1 = t;
-        int a2;
-        ScriptSub *r;
-        __asm__(""); /* DEBT(ORDER): prepare the source slot before the circle index */
-        a2 = idx3;
-        r = opus_no_get(pool, a1, a2);
-        a1 = t;
-        t3 = r;
-        loc = opus_local_get(o, a1);
-    }
-    op_mul_m(o, o->m2C0, loc);
-    s0 = pool->packetCursor;
-    line = (OppLinePacket *)s0;
+    first = opus_no_get(pool, sub, args[1]);
+    second = opus_no_get(pool, sub, secondId);
+    circle = opus_no_get(pool, sub, circleId);
+    local = opus_local_get(o, sub);
+    op_mul_m(o, o->m2C0, local);
+    packet = pool->packetCursor;
+    line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
     {
-        register ScriptSub *g __asm__("$2"); /* DEBT(REG): address the line endpoints through v0 */
-        line->color0.packed = oppLineColor(0xF0F0F0F0);
-        __asm__(""); /* DEBT(ORDER): finish the colour store before loading the endpoint */
-        g = targets[0].endpoint;
-        op_rtp_w1(&line->position0, o, g->pos);
-        line->color1.packed = oppLineColor(0xF00000F0);
-        __asm__(""); /* DEBT(ORDER): finish the colour store before loading the endpoint */
-        g = targets[1].endpoint;
-        op_rtp_w1(&line->position1, o, g->pos);
-    }
-    s0 = (u8 *)(line + 1);
-    op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
-    {
-        u32 dv;
-        float four;
-        float tf;
-        pool->packetCursor = s0;
-        dv = g_OpFrameCounter;
-        tf = (float)dv;
-        dv = g_OpFrameCounter;
-        four = 4.0f;
-        dv &= 0x1F;
-        ang = tf * four;
-        {
-            /* DEBT(FAKE): the original computes this blink condition and then uses the same colour either way */
-            int blink = (s32)dv < 0x10;
-            __asm__("" : : "r"(blink)); /* DEBT(ORDER): retain the unused blink comparison */
-        }
-    }
-    s0 = pool->packetCursor;
-    {
-        /* DEBT(ORDER): prepare the scratch pointers between the two GIF tag stores and interleave the first marker writes. */
-        u64 k2;
-        float sc;
-        float step;
-        r4 = (sptr)o->scratch.matrix[1];
-        targets[2].scratch = (u8 *)r4;
-        ((OppMarkerPacket *)s0)->tag = 0x4003400000008040ULL;
-        k2 = 0x441EULL;
-        sc = 0.0625f;
-        t390 = (u8 *)t3->pos;
-        pt = *(u8 * *)&targets[2].scratch;
-        p100 = (u8 *)o->scratch.matrix[0];
-        __asm__ volatile("" : "+r"(p100)); /* DEBT(ORDER): prepare the intersection buffer before the GIF registers */
-        ((OppMarkerPacket *)s0)->regs = k2;
-        col = 0x40;
-        step = 64.0f;
-        s0 = (u8 *)((OppMarkerPacket *)s0)->markers;
-        i = 0x3F;
-        do {
-            OppMarker *marker = (OppMarker *)s0;
-            MMI_SQ_ZERO(0x100, o);
-            o->scratch.matrix[0][0] = t3->pos[0];
-            o->scratch.matrix[0][1] = 0.0f;
-            o->scratch.matrix[0][2] = t3->pos[2] + t3->params[0].w * sc;
-            func_002B37A0();
-            {
-                u8 *x0 = pt;
-                u8 *x1 = t390;
-                u8 *x2 = p100;
-                op_point_mirror_rot_y(x0, x1, x2, ang);
-            }
-            __asm__(""); /* DEBT(ORDER): finish rotation before decrementing the counter */
-            i--;
-            func_002B37A8();
-            marker->high.bytes[4] = 0;
-            marker->alpha.signedByte[0] = -0x78;
-            marker->color.bytes[4] = col;
-            marker->alphaReg.q = 0x42;
-            marker->color.bytes[8] = col;
-            marker->color.signedByte[0] = -0x80;
-            marker->color.bytes[12] = col;
-            op_rtp_w1(marker->low.bytes, o, pt);
-            marker->high.packed = marker->low.packed;
-            __asm__(""); /* DEBT(ORDER): copy the projected corner before expanding the marker */
-            {
-                s32 x;
-                s32 y;
-                s32 xm;
-                s32 ym;
-                x = marker->low.lane[0];
-                ang += step;
-                y = marker->low.lane[1];
-                __asm__("" :  : "r"(y)); /* DEBT(ORDER): load Y before adjusting the circle corners */
-                xm = x - 0x10;
-                ym = y - 0x10;
-                x += 0x10;
-                y += 0x10;
-                marker->high.lane[0] = x;
-                marker->low.lane[0] = xm;
-                marker->high.lane[1] = y;
-                marker->low.lane[1] = ym;
-            }
-            s0 = (u8 *)(marker + 1);
-        } while (i >= 0);
-    }
-    op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
-    {
-        /* DEBT(ORDER): load both Z coordinates before reloading the endpoints for X. */
-        u8 *scratch = targets[2].scratch;
-        ScriptSub *endpoint;
-        float radius;
-        float x0, z0, x1, z1;
+        u32 rgba = 0xF0F0F0F0;
 
-        pool->packetCursor = s0;
-        radius = t3->params[0].w * 0.0625f;
-        endpoint = targets[0].endpoint;
-        z0 = endpoint->pos[2];
-        endpoint = targets[1].endpoint;
-        z1 = endpoint->pos[2];
-        endpoint = targets[0].endpoint;
-        x0 = endpoint->pos[0];
-        endpoint = targets[1].endpoint;
-        x1 = endpoint->pos[0];
-        n = op_point_get_line_circle(p100, scratch, t3->pos[0], t3->pos[2], radius, x0, z0, x1, z1);
+        MMI_EXPAND_U8X4_SQ(line, 0x30, rgba);
     }
-    pt = p100;
-    s0 = pool->packetCursor;
-    ((OppMarkerPacket *)s0)->tag = (u64)(n | 0x8000) | 0x4003400000000000ULL;
-    ((OppMarkerPacket *)s0)->regs = 0x441EULL;
-    s0 = (u8 *)((OppMarkerPacket *)s0)->markers;
-    if (n > 0) {
-        /* DEBT(ORDER): clear the high corner before ALPHA and interleave the colour stores with the projection arguments. */
-        u64 alphaReg = 0x42ULL;
-        s32 m10;
-        col = -0x80;
-        m10 = -0x10;
-        i = n;
-        do {
-            OppMarker *marker = (OppMarker *)s0;
-            {
-                r4 = -0x78;
-                marker->high.bytes[4] = 0;
-                marker->alpha.signedByte[0] = r4;
-            }
-            {
-                void *x1 = o;
-                u8 *x0;
-                u8 *x2;
-                marker->alphaReg.q = alphaReg;
-                x0 = marker->low.bytes;
-                marker->color.signedByte[0] = col;
-                x2 = pt;
-                marker->color.signedByte[4] = col;
-                marker->color.signedByte[8] = m10;
-                marker->color.signedByte[12] = m10;
-                op_rtp_w1(x0, x1, x2);
-            }
-            marker->high.packed = marker->low.packed;
-            __asm__(""); /* DEBT(ORDER): copy the projected corner before expanding the intersection */
-            {
-                s32 x;
-                s32 y;
-                s32 xm;
-                s32 ym;
-                x = marker->low.lane[0];
-                pt += 0x10;
-                y = marker->low.lane[1];
-                i--;
-                xm = x - 0x40;
-                ym = y - 0x40;
-                x += 0x40;
-                y += 0x40;
-                __asm__("" :  : "r"(y)); /* DEBT(ORDER): advance the intersection pointer before adjusting Y */
-                marker->high.lane[0] = x;
-                marker->low.lane[0] = xm;
-                marker->high.lane[1] = y;
-                marker->low.lane[1] = ym;
-            }
-            s0 = (u8 *)(marker + 1);
-        } while (i != 0);
+    op_rtp_w1(&line->position0, o, first->pos);
+    {
+        u32 rgba = 0xF00000F0;
+
+        MMI_EXPAND_U8X4_SQ(line, 0x50, rgba);
+    }
+    op_rtp_w1(&line->position1, o, second->pos);
+    packet = (u8 *)(line + 1);
+    op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
+    pool->packetCursor = packet;
+    angle = (float)g_OpFrameCounter * 4.0f;
+    /* a pulsing colour that the loop below replaces by a fixed one */
+    phase = g_OpFrameCounter & 0x1F;
+    if (phase >= 0x10) {
+        color = (0x1F - phase) << 3;
+    } else {
+        color = phase << 3;
+    }
+    packet = pool->packetCursor;
+    ((OppMarkerPacket *)packet)->tag = 0x4003400000008040ULL;
+    ((OppMarkerPacket *)packet)->regs = 0x441EULL;
+    packet = (u8 *)((OppMarkerPacket *)packet)->markers;
+    for (i = 0; i < 64; i++) {
+        OppMarker *marker = (OppMarker *)packet;
+
+        MMI_SQ_ZERO(0x100, o);
+        o->scratch.matrix[0][0] = circle->pos[0];
+        o->scratch.matrix[0][1] = 0.0f;
+        o->scratch.matrix[0][2] = circle->pos[2] + circle->params[0].w * 0.0625f;
+        func_002B37A0();
+        op_point_mirror_rot_y(o->scratch.matrix[1], circle->pos, o->scratch.matrix[0], angle);
+        func_002B37A8();
+        marker->high.bytes[4] = 0;
+        marker->alpha.signedByte[0] = -0x78;
+        marker->alphaReg.q = 0x42;
+        marker->color.signedByte[0] = -0x80;
+        color = 0x40;
+        marker->color.bytes[4] = color;
+        marker->color.bytes[8] = color;
+        marker->color.bytes[12] = color;
+        op_rtp_w1(marker->low.bytes, o, o->scratch.matrix[1]);
+        MMI_COPY_VEC_V0_MEM(&marker->high, &marker->low);
+        marker->high.lane[0] = marker->low.lane[0] + 0x10;
+        marker->low.lane[0] -= 0x10;
+        marker->high.lane[1] = marker->low.lane[1] + 0x10;
+        marker->low.lane[1] -= 0x10;
+        angle += 64.0f;
+        packet = (u8 *)(marker + 1);
+    }
+    op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
+    pool->packetCursor = packet;
+    n = op_point_get_line_circle(o->scratch.matrix[0], o->scratch.matrix[1], circle->pos[0], circle->pos[2], circle->params[0].w * 0.0625f, first->pos[0], first->pos[2], second->pos[0], second->pos[2]);
+    packet = pool->packetCursor;
+    point = (u8 *)o->scratch.matrix[0];
+    ((OppMarkerPacket *)packet)->tag = (u64)(n | 0x8000) | 0x4003400000000000ULL;
+    ((OppMarkerPacket *)packet)->regs = 0x441EULL;
+    packet = (u8 *)((OppMarkerPacket *)packet)->markers;
+    for (i = 0; i < n; i++) {
+        OppMarker *marker = (OppMarker *)packet;
+
+        marker->alpha.signedByte[0] = -0x78;
+        marker->high.bytes[4] = 0;
+        marker->alphaReg.q = 0x42;
+        marker->color.signedByte[0] = -0x80;
+        marker->color.signedByte[4] = -0x80;
+        marker->color.signedByte[8] = -0x10;
+        marker->color.signedByte[12] = -0x10;
+        op_rtp_w1(marker->low.bytes, o, point);
+        MMI_COPY_VEC_V0_MEM(&marker->high, &marker->low);
+        marker->high.lane[0] = marker->low.lane[0] + 0x40;
+        marker->low.lane[0] -= 0x40;
+        marker->high.lane[1] = marker->low.lane[1] + 0x40;
+        marker->low.lane[1] -= 0x40;
+        point += 0x10;
+        packet = (u8 *)(marker + 1);
     }
     if (n != 0) {
-        op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
-        pool->packetCursor = s0;
+        op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
+        pool->packetCursor = packet;
     }
-#undef pool
 }
 
 
@@ -617,8 +492,7 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
     OpMdDrawReq *p100;
     OmdH *ret;
 
-    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
-    __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
+    MMI_COPY_VEC_V0_MEM(o->result.values[0], &t->params[0]);
     o->result.words[0] = 0;
     p100 = &o->scratch.draw;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
@@ -811,11 +685,10 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     void *pC0 = o->mC0;
     OpMdDrawReq *p100 = &o->scratch.draw;
     ScriptSub *t = o->sub;
-    register s16 *pA8 __asm__("$22") = t->a8.drawArgs; /* DEBT(REG): retain draw arguments in s6 across matrix calls. */
+    s16 *pA8 = t->a8.drawArgs;
     MdcHdr *ret;
 
-    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
-    __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
+    MMI_COPY_VEC_V0_MEM(o->result.values[0], &t->params[0]);
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
     op_mul_m(pC0, opus_local_get(arg0, t), p80);
@@ -835,8 +708,7 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     s16 *pA8 = t->a8.drawArgs;
     MdcHdr *ret;
 
-    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
-    __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
+    MMI_COPY_VEC_V0_MEM(o->result.values[0], &t->params[0]);
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
     op_mul_m(pC0, opus_local_get(arg0, t), p80);

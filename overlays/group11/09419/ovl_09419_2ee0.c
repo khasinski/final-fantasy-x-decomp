@@ -3,12 +3,6 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    s16 s00;
-    s16 s02;
-    u8 pad04[0x2C];
-} PtHeader;
-
 extern T6_PrOps g_particle_prop_ops;
 extern u8 g_s0_effect_timeline;
 extern u8 g_s1_effect_timeline;
@@ -20,7 +14,7 @@ extern u8 *g_anim_particle_packet_buf;
 extern u8 *g_anim_particle_buf;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
-extern PtHeader g_shape_draw_work;
+extern ShapeDrawWork g_shape_draw_work;
 extern u8 *g_bubble_particles;
 extern void *g_tidus_chr;
 extern u8 g_s0_tt_scene;
@@ -36,7 +30,7 @@ extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int geosgano_escape_effect_init(int a0)
+int geosgano_escape_effect_init(int effect_id)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;
@@ -44,7 +38,7 @@ int geosgano_escape_effect_init(int a0)
     g_anim_particle_packet_buf = g_ppp_packet_buf + 0x80000;
     g_anim_particle_buf = g_anim_particle_packet_buf + 0x80000;
     g_bubble_particles = g_anim_particle_buf;
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_effect_oef2 = &g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
@@ -53,7 +47,7 @@ int geosgano_escape_effect_init(int a0)
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
     memset(&g_shape_draw_work, 0, 0x30);
-    g_shape_draw_work.s02 = 0x80;
+    g_shape_draw_work.draw.flags = 0x80;
     timed_effect_ring_init(&g_s0_tt_scene, &g_s0_effect_timeline, 3);
     timed_effect_ring_init(&g_s1_tt_scene, &g_s1_effect_timeline, 2);
     timed_effect_ring_init(&g_s2_tt_scene, &g_s2_effect_timeline, 9);

@@ -5,29 +5,29 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 void mtx_look_dir(float (*dst)[4], float *dir)
 {
-    float v0[4];
-    float v1[4];
-    float v2[4];
+    float x_axis[4];
+    float y_axis[4];
+    float z_axis[4];
 
-    sceVu0Normalize(v2, dir);
-    v0[0] = v2[2];
-    v0[1] = 0.0f;
-    v0[2] = -v2[0];
-    sceVu0Normalize(v0, v0);
-    sceVu0OuterProduct(v1, v2, v0);
-    sceVu0Normalize(v1, v1);
+    sceVu0Normalize(z_axis, dir);
+    x_axis[0] = z_axis[2];
+    x_axis[1] = 0.0f;
+    x_axis[2] = -z_axis[0];
+    sceVu0Normalize(x_axis, x_axis);
+    sceVu0OuterProduct(y_axis, z_axis, x_axis);
+    sceVu0Normalize(y_axis, y_axis);
 
-    dst[0][0] = v0[0];
-    dst[0][1] = v0[1];
-    dst[0][2] = v0[2];
+    dst[0][0] = x_axis[0];
+    dst[0][1] = x_axis[1];
+    dst[0][2] = x_axis[2];
     dst[0][3] = 0.0f;
-    dst[1][0] = v1[0];
-    dst[1][1] = v1[1];
-    dst[1][2] = v1[2];
+    dst[1][0] = y_axis[0];
+    dst[1][1] = y_axis[1];
+    dst[1][2] = y_axis[2];
     dst[1][3] = 0.0f;
-    dst[2][0] = v2[0];
-    dst[2][1] = v2[1];
-    dst[2][2] = v2[2];
+    dst[2][0] = z_axis[0];
+    dst[2][1] = z_axis[1];
+    dst[2][2] = z_axis[2];
     dst[2][3] = 0.0f;
     *(u128 *)dst[3] = 0;
     dst[3][3] = 1.0f;

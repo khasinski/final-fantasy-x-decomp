@@ -43,7 +43,7 @@ int spines_scene_init(void)
     float vec60[4];
     u8 *base;
     P8PppMgr *mgr = &g_particle_mgr;
-    float *vec = g_caster_particle_pos;
+    float *vec;
     int i;
     s32 *tbl;
     ParticleProjectile *proj;
@@ -51,11 +51,7 @@ int spines_scene_init(void)
     P8Task *p;
 
     base = g_work_mem;
-    {
-        /* DEBT(REG): Use a1 for the packet buffer during heap setup. */
-        register u8 *_a1 __asm__("$5") = base + 0x40000;
-        g_ppp_packet_buf = _a1;
-    }
+    g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
     g_particle_heap_buf = base;
 
@@ -63,6 +59,7 @@ int spines_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     particle_mgr_start(mgr, &g_caster_particle, 1, 0x12, 0, 0, 0.12f);
 
+    vec = g_caster_particle_pos;
     effect_target_get_pos(-1, vec, 0);
     g_caster_particle.rot.v.y = effect_target_get_yaw(-1);
     g_caster_particle.trans.f[1] -= 10.0f;

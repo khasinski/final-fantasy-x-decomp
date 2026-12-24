@@ -1,14 +1,5 @@
 #include "collapse_scene.h"
 
-typedef struct CollapseScene {
-    EgoTask task;
-    u32 state;                  /* 0x18 */
-    float f1C;
-    float f20;
-    int index;                  /* 0x24 next piece */
-    u32 frames;                 /* 0x28 */
-} CollapseScene;
-
 extern int g_water_surface_part_indices[];            /* particle of each piece */
 extern u32 g_water_surface_start_frames[];            /* frame of each piece */
 extern u_long128 g_water_surface_pos_table[];      /* position of each piece */
@@ -21,8 +12,8 @@ void geosgano_collapse_scene_task(EgoTaskCall *call)
 {
     CollapseScene *scene = call->context;
 
-    scene->f1C += 1.0f / 30.0f;
-    scene->f20 += 1.0f / 30.0f;
+    scene->seconds[0] += 1.0f / 30.0f;
+    scene->seconds[1] += 1.0f / 30.0f;
     switch (scene->state) {
     case 0:
         scene->state = 10;

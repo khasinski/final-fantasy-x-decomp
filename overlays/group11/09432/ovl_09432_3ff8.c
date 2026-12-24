@@ -10,7 +10,7 @@ top:
         drift->state = 20;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 20:
-        drift->timer = 0x3C;
+        drift->timer = 60;
         drift->speed = 7.0f;
         drift->state = 21;
     case 21:
@@ -22,37 +22,37 @@ top:
         drift->state = 10;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10:
-        drift->spin = 0;
+        drift->spinSpeed = 0;
         drift->state = 11;
         drift->speed = 0.0f;
         drift->riseSpeed = 0.0f;
     case 11:
         drift->speed += 0.006f;
         drift->riseSpeed += 0.003f;
-        drift->spin += 2;
+        drift->spinSpeed += 2;
         drift->transform->n0->v.x -= drift->speed;
-        drift->transform->n1->v.y += drift->spin;
+        drift->transform->n1->v.y += drift->spinSpeed;
         drift->transform->n0->v.y -= drift->riseSpeed;
         drift->transform->n0->v.z += drift->speed;
-        if (drift->spin >= 0x80) {
-            drift->timer = 0x50;
+        if (drift->spinSpeed >= 0x80) {
+            drift->timer = 80;
             drift->state++;
         }
         break;
     case 12:
         drift->transform->n0->v.x -= drift->speed;
-        drift->transform->n1->v.y += drift->spin;
+        drift->transform->n1->v.y += drift->spinSpeed;
         drift->transform->n0->v.y -= drift->riseSpeed;
         drift->transform->n0->v.z += drift->speed;
         if (drift->timer <= 0) {
-            drift->timer = 0xF0;
+            drift->timer = 240;
             drift->state++;
         }
         break;
     case 13:
-        drift->spin -= 4;
-        drift->transform->n1->v.y += drift->spin;
-        if (drift->spin <= 0) {
+        drift->spinSpeed -= 4;
+        drift->transform->n1->v.y += drift->spinSpeed;
+        if (drift->spinSpeed <= 0) {
             drift->state++;
         }
     case 14:

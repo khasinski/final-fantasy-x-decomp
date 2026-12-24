@@ -4,10 +4,10 @@ extern s32 g_elem_charge_particle_ids[];
 extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);
 extern void effect_caster_weapon_sync_pobj_pos(P8PObj *);
 
-void reels_elem_charge_start(EffectScript *arg0) {
+void reels_elem_charge_start(EffectScript *script) {
     FlightScene *work = g_scene;
     TrailGroup *blk = &work->group;
-    s32 kind = arg0->reg[0].number;
+    s32 kind = script->reg[0].number;
     s32 id;
     P8PObj *sub;
 

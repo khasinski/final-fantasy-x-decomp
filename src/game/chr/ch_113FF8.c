@@ -183,12 +183,11 @@ typedef struct ChrClothView {
 
 void Ch_ClothResetRelation(Chr *);
 
-/* DEBT(PADDING): stack local padding to match original -0x40 frame */
 void Ch_ClothReset2(void *a)
 {
     Chr *chr = a;
     ChrClothView *cv = a;
-    s32 pad;
+    ClothVert unused; /* DEBT(PADDING): unused 16-byte vector in the original frame */
     s32 i;
 
     if (!((s32)(((s64)chr->flags.raw << 11) >> 32) & 1)) {
@@ -226,7 +225,6 @@ void Ch_ClothReset2(void *a)
 
     chr->flags.raw |= 0x800000;
     Ch_ClothResetRelation(chr);
-    __asm__("" : : "m"(pad)); /* DEBT(ORDER): prevent sibling tail-call and keep stack padding */
 }
 
 void Ch_ClothReset(void *a)
