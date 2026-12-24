@@ -104,7 +104,7 @@ CASES.update({
     "OVL_VEC3_SCALE_BY_X_SPLIT": call("OVL_VEC3_SCALE_BY_X_SPLIT", "ppp"),
     "OVL_VEC3_SCALE_SPLIT": call("OVL_VEC3_SCALE_SPLIT", "ppf"),
     "OVL_VEC3_SCALE_SPLIT_PAIR": call("OVL_VEC3_SCALE_SPLIT_PAIR", "ppf"),
-    "OVL_SCALE_FTOI0_VF31X_SPLIT": ("ppf", "VU0_QMTC2(31, a2); OVL_SCALE_FTOI0_VF31X_SPLIT(a0, a1);"),
+    "OVL_SCALE_FTOI0_REVERSED3": ("pppppppf", "u32 k; T_RAW(k, a7); OVL_SCALE_FTOI0_REVERSED3(a0, a1, a2, T_POINTERS3(a3, a4, a5, a6), 8, k);"),
     "OVL_LENGTH_XYZ_V0": call("OVL_LENGTH_XYZ_V0", "Fp"),
     "OVL_LENGTH_XZ": call("OVL_LENGTH_XZ", "Fp"),
     "OVL_SQRT_Y": call("OVL_SQRT_Y", "Fp"),
@@ -180,6 +180,8 @@ CASES.update({
     "OVL_FACE_NORMAL": ("pppp", "OVL_FACE_NORMAL(a0, a1, a2, a3);"),
     "OVL_FACE_NORMAL_DST2": ("pppp", "OVL_FACE_NORMAL_DST2(a0, a1, a2, a3);"),
     "OVL_FACE_NORMAL_SPLIT": ("pppp", "OVL_FACE_NORMAL_SPLIT(a0, a1, a2, a3);"),
+    "ovl_triangle_normal": call("ovl_triangle_normal", "pppp"),
+    "ovl_load_triangle": ("pppp", "ovl_load_triangle(a1, a2, a3); OVL_FACE_NORMAL_LOADED(a0);"),
     "OVL_FACE_NORMAL_LOADED": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED(a0);"),
     "OVL_FACE_NORMAL_LOADED_SPLIT": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED_SPLIT(a0);"),
     "OVL_OFF_SCREEN": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN(a0);"),
@@ -661,6 +663,9 @@ def fixup(name, mem, rng):
             put(mem[0], 0x414, "f", rng.uniform(-20, 20)), put(mem[0], 0x420, "f", rng.uniform(-.1, .1))
             put(mem[1], 0x2C, "I", BASE * 3), put(mem[1], 0x38, "I", BASE * 5)
             put(mem[5], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name == "OVL_SCALE_FTOI0_REVERSED3":     # the pointers T_POINTERS3 gives the C version
+        put(mem[3], 8, "3I", BASE * 5, BASE * 6, BASE * 7)
         return
     if name == "p1 transform":
         req, spr, matrix, local, points, omd, out, weights = mem
@@ -1470,6 +1475,8 @@ class Vu0Helpers(unittest.TestCase):
                '#include "op_md_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
+               # a struct with an array of three pointers at offset 8: 32-bit words from fixup() here, host pointers below
+               "#define T_POINTERS3(p, a, b, c) p",
                "#define T_MD_BEGIN(p)", "#define T_MD_END(p)",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
                '#define T_STORE3(n, p) __asm__ volatile("qmfc2.ni $2, $vf" #n "\\n\\tsd $2, 0(%0)\\n\\tpexew $2, $2\\n\\tsw $2, 8(%0)" : : "r"(p))',
@@ -1482,6 +1489,7 @@ class Vu0Helpers(unittest.TestCase):
                "__builtin_memcpy(&_s.params[0], (p) + 0x30, 16); &_s; })",
                "#define LOAD_WORD(d, off, p) ((d) = *(int *)((p) + (off)))",
                "Vu0Regs vu0_regs = VU0_REGS_INIT;", "Vu0Vec vu0_data_mem[256];",
+               "#define T_POINTERS3(p, a, b, c) ({ static void *_v[4]; _v[1] = a; _v[2] = b; _v[3] = c; _v; })",
                "#define T_SEL(a, c) c", "#define T_RAW(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define T_F(p, o) (*(float *)((p) + (o)))",
                "#define T_U(p, o) (*(u32 *)((p) + (o)))", "#define T_H(p, o) (*(s16 *)((p) + (o)))",
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",

@@ -690,7 +690,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x4000:
-        op_gs_loadImage((const OpImageTransfer *)&p[2], (u8 *)((uptr)p[1] << 16));
+        op_gs_loadImage(&p[2], (u8 *)((uptr)p[1] << 16));
         p += 9;
         break;
     case 0x5000:

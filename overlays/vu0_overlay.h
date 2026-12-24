@@ -202,7 +202,9 @@
  *   OVL_VEC3_SCALE_BY_X_SPLIT(dst, src, s)  dst.xyz = src.xyz * s->x
  *   OVL_VEC3_SCALE_SPLIT(dst, src, s)       dst.xyz = src.xyz * s, w kept
  *   OVL_VEC3_SCALE_SPLIT_PAIR(dst, src, s)  the same in two statements
- *   OVL_SCALE_FTOI0_VF31X_SPLIT(dst, src)   dst = (int)(src * $vf31.x); set the factor with VU0_QMTC2(31, s) */
+ *   OVL_SCALE_FTOI0_REVERSED3(d0, d1, d2, base, offset, bits)
+ *                                          d0, d1, d2 = (int)(*v[2], *v[1], *v[0] * factor); v = array of three pointers at `offset` in *base,
+ *                                          bits = bit pattern of the factor */
 #if VU0_ASM
 #define OVL_ADD_XYZ_SPLIT(dst, a, b) \
     __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(a) : "memory"); \
@@ -263,11 +265,20 @@
     __asm__ volatile( \
         "qmtc2 %0, $vf30\n\tvmulx.xyz $vf29, $vf31, $vf30x\n\tsqc2 $vf29, 0(%1)" \
         : : "r"(s), "r"(dst) : "memory", "$5")
-#define OVL_SCALE_FTOI0_VF31X_SPLIT(dst, src) \
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(src) : "memory"); \
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x"); \
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30"); \
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(dst) : "memory")
+#define OVL_SCALE_FTOI0_REVERSED3(d0, d1, d2, base, offset, bits) \
+    { \
+        u32 _reg = (bits); \
+        __asm__ volatile("qmtc2 %0, $vf31\n\t" \
+                         "lw %0,%8+8(%2)\n\tlqc2 $vf30, 0(%0)\n\tvmulx.xyzw $vf30, $vf30, $vf31x\n\t" \
+                         "vftoi0.xyzw $vf30, $vf30\n\tsqc2 $vf30, 0(%3)\n\t" \
+                         "lw %0,%8+4(%4)\n\tlqc2 $vf30, 0(%0)\n\tvmulx.xyzw $vf30, $vf30, $vf31x\n\t" \
+                         "vftoi0.xyzw $vf30, $vf30\n\tsqc2 $vf30, 0(%5)\n\t" \
+                         "lw %0,%8(%6)\n\tlqc2 $vf30, 0(%0)\n\tvmulx.xyzw $vf30, $vf30, $vf31x\n\t" \
+                         "vftoi0.xyzw $vf30, $vf30\n\tsqc2 $vf30, 0(%7)" \
+                         : "=&r"(_reg) \
+                         : "0"(_reg), "r"(base), "r"(d0), "r"(base), "r"(d1), "r"(base), "r"(d2), "i"(offset) \
+                         : "memory"); \
+    }
 #else
 #define OVL_ADD_XYZ_SPLIT(dst, a, b) vu0m_add(dst, a, b, 3)
 #define OVL_SUB_XYZ_SPLIT(dst, a, b) vu0m_sub(dst, a, b, 3)
@@ -280,7 +291,14 @@
 #define OVL_VEC3_SCALE_BY_X_SPLIT(dst, src, s) vu0m_scale(dst, src, vu0m_load(s).f[0], 3)
 #define OVL_VEC3_SCALE_SPLIT(dst, src, s) vu0m_store3(dst, vu0m_scalev(vu0m_load(src), VU0M_RAW(s), 3))
 #define OVL_VEC3_SCALE_SPLIT_PAIR(dst, src, s) vu0m_store3(dst, vu0m_scalev(vu0m_load(src), VU0M_RAW(s), 3))
-#define OVL_SCALE_FTOI0_VF31X_SPLIT(dst, src) vu0m_store(dst, vu0m_ftoiv(vu0m_scalev(vu0m_load(src), vu0_regs.vf[31].f[0], 4), 0, 4))
+#define OVL_SCALE_FTOI0_REVERSED3(d0, d1, d2, base, offset, bits) \
+    { \
+        void **_src = (void **)((u8 *)(base) + (offset)); \
+        VU0_QMTC2(31, (u32)(bits)); \
+        vu0m_store(d0, vu0m_ftoiv(vu0m_scalev(vu0m_load(_src[2]), vu0_regs.vf[31].f[0], 4), 0, 4)); \
+        vu0m_store(d1, vu0m_ftoiv(vu0m_scalev(vu0m_load(_src[1]), vu0_regs.vf[31].f[0], 4), 0, 4)); \
+        vu0m_store(d2, vu0m_ftoiv(vu0m_scalev(vu0m_load(_src[0]), vu0_regs.vf[31].f[0], 4), 0, 4)); \
+    }
 #endif
 
 /* ---- lengths, quotients and random numbers ----
