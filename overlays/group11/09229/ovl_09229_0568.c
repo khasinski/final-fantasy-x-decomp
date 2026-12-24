@@ -1,32 +1,8 @@
 #include "common.h"
-
+#include "frame_blend_packet.h"
 #include "ovl_resident.h"
-typedef struct {
-    unsigned long q[2];
-    unsigned long gif0;
-    unsigned long gif1;
-    unsigned long w20;
-    unsigned long w28;
-    unsigned long w30;
-    unsigned long w38;
-    unsigned long w40;
-    unsigned long w48;
-    unsigned long w50;
-    unsigned long w58;
-    unsigned long w60;
-    unsigned long w68;
-    u32 rgba[4];
-    float stq0[4];
-    u32 xyz0[4];
-    float stq1[4];
-    u32 xyz1[4];
-    float stq2[4];
-    u32 xyz2[4];
-    float stq3[4];
-    u32 xyz3[4];
-} Pkt1930;
 
-extern Pkt1930 g_screen_blur_packet;
+extern FrameBlendPacket g_screen_blur_packet;
 extern void earthquake_restore_gs_env(void);
 
 void earthquake_draw_screen_blur(u32 alpha)
@@ -36,22 +12,22 @@ void earthquake_draw_screen_blur(u32 alpha)
     u8 *buf;
     unsigned long tex;
 
-    g_screen_blur_packet.gif0 = 0xE02A400000008001ULL;
-    g_screen_blur_packet.gif1 = 0x005252525216EEEEULL;
-    g_screen_blur_packet.w20 = 0x0000008000000080ULL;
-    g_screen_blur_packet.w28 = 0x3B;
-    g_screen_blur_packet.w30 = 0x44;
-    g_screen_blur_packet.w38 = 0x42;
+    g_screen_blur_packet.gifTag = 0xE02A400000008001ULL;
+    g_screen_blur_packet.gifRegs = 0x005252525216EEEEULL;
+    g_screen_blur_packet.texa = 0x0000008000000080ULL;
+    g_screen_blur_packet.texaReg = 0x3B;
+    g_screen_blur_packet.alpha = 0x44;
+    g_screen_blur_packet.alphaReg = 0x42;
 
     buf = ((idx & 1) == 0) ? (p + 0x1D0) : (p + 0x60);
-    g_screen_blur_packet.w40 = *(unsigned long *)(buf + 0x20);
-    g_screen_blur_packet.w48 = 0x18;
-    g_screen_blur_packet.w50 = 0x067C007FC00AULL;
-    g_screen_blur_packet.w58 = 8;
+    g_screen_blur_packet.xyOffset = *(unsigned long *)(buf + 0x20);
+    g_screen_blur_packet.xyOffsetReg = 0x18;
+    g_screen_blur_packet.clamp = 0x067C007FC00AULL;
+    g_screen_blur_packet.clampReg = 8;
 
     tex = *(unsigned long *)buf;
-    g_screen_blur_packet.w60 = (unsigned long)(((s32)(tex & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;
-    g_screen_blur_packet.w68 = 0;
+    g_screen_blur_packet.tex0 = (unsigned long)(((s32)(tex & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;
+    g_screen_blur_packet.tex0High = 0;
 
     g_screen_blur_packet.rgba[2] = 0x80;
     g_screen_blur_packet.rgba[1] = 0x80;

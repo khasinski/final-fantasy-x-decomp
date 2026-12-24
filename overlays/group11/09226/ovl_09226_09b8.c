@@ -2,8 +2,6 @@
 #include "p8_particle_setup.h"
 /* 09226 effect initializer (424 B). */
 
-typedef struct { u8 pad00[0x68]; float f68; } Ovl09226Obj;
-
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
@@ -17,7 +15,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_center_particle[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern Ovl09226Obj *particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern P8PObj *particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_targets_get_center_pos(void *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -33,7 +31,7 @@ int sonic_boom_scene_init(void)
     u8 *res = g_ovl_res;
     P8PppMgr *mgr = &g_ovl_mgr;
     P8PObj *ctx;
-    Ovl09226Obj *obj;
+    P8PObj *obj;
     float rot[4];
     float pos[4];
 
@@ -53,7 +51,7 @@ int sonic_boom_scene_init(void)
     ctx->rot.v.y = rot[1];
     ctx->offset.v.z = 45.0f;
     ctx->trans.v.y = pos[1] - 6.0f;
-    obj->f68 *= 0.7f;
+    obj->scale.v.z *= 0.7f;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
