@@ -121,7 +121,7 @@ void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
 
     dst->clutIndex = src->clutIndex;
     dst->imageIndex = src->imageIndex;
-    *(volatile u16 *)&dst->imageWidth = src->width; /* DEBT(FAKE): the original reads the width back for TBW; distance 30 without it */
+    dst->imageWidth = src->width;
     dst->imageHeight = src->height;
     dst->alphaMode = src->offsets & 0xFF;
     dst->alphaFix = src->offsets >> 8;
@@ -135,7 +135,7 @@ void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
         dst->width <<= 1;
         tw++;
     }
-    dst->tex0.bits.TBW = (u64)dst->imageWidth >> 6;
+    dst->tex0.bits.TBW = dst->imageWidth / 64;
     dst->tex0.bits.TW = tw;
     dst->tex0.bits.TH = th;
     dst->tex0.bits.PSM = src->format;
