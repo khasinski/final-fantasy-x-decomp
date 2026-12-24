@@ -3,7 +3,6 @@
  * Sphere Grid and the movie player; random numbers from VU0; and the ring buffers of points from which opp_2AC750.c
  * draws trails. Most of the rest is for debugging: pad state, reading test files, memory dumps, text output and
  * drawing a spline on the screen. */
-/* DEBT(NAME): module and names guessed: EE kernel thread/semaphore wrappers (SDK) (see w10.h). */
 #include "common.h"
 #include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG */
 #include "ffx/assert_funcs.h"

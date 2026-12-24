@@ -3,7 +3,6 @@
  * and compute the light at each normal, from the four lights of the draw request, taken as directions or as points.
  * The two steps for character models add the current scene lights, one of them with fog. The last function computes
  * the texture coordinates of a reflection map. */
-/* DEBT(NAME): module and names guessed: misc globals (see w10.h). */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/platform_cd.h"

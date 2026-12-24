@@ -3,7 +3,6 @@
  * call its interpreter opu_main_host for one of its three lists; the second one also advances the texture and sound
  * cue queues first, copies the current camera matrices and draws. The particle functions start, step and free the ppp
  * particle systems of scripts in 256 slots that share one heap. */
-/* DEBT(NAME): module and names guessed: wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"

@@ -3,7 +3,6 @@
  * and pitch to a point, matrices, quaternions, quadratic and cubic B-splines with their tangents, and crossing or
  * nearest point of line segments. Main users are the actor movement in atel_13CA80.c, the script natives in
  * tk_126108.c and tk_126768.c, and the spline paths of decode.c and ms_1A56F8.c. */
-/* DEBT(NAME): module and names guessed: pad/vector helpers (see w10.h). */
 #include "common.h"
 
 float fabsf(float);

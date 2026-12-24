@@ -3,7 +3,6 @@
  * IOP and refreshes the busy flags of the voice, shout and data transfers, which other code polls before it goes on.
  * It also remembers the current music and the sound mode and type settings, and has a queue that clears music or
  * stops a sound effect after a number of frames. */
-/* DEBT(NAME): module and names guessed: event flag pairs (cur,pend) (see w10.h). */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

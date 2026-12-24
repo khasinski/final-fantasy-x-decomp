@@ -3,7 +3,6 @@
  * registered function when VsyncHandler (tk_2D3D68.c) signals them. A background thread serves libmscd.c or
  * hddcopy.c, whichever registered last. The power-off thread waits for the power-off callback of the CD library, then
  * switches off the hard disk and the console. Also installs the vertical blank interrupt handler. */
-/* DEBT(NAME): module and names guessed: timed callback queue (see w10.h). */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

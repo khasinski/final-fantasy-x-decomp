@@ -3,7 +3,6 @@
  * direct to the GS, into the ordering table by depth of each face, or by one depth for the whole model, each with or
  * without fog; the seventh clips. Others draw all meshes of a character model, a reflection map or a shape. The first
  * part changes texture addresses in models. Used by the effect scripts, particles, Sphere Grid and overlays. */
-/* DEBT(NAME): module and names guessed: misc wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_prim.h"
