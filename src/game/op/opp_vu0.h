@@ -140,7 +140,8 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
 
 /* ---- colours ---- */
 
-/* OPP_PACK_COLOR(rgba, sub): rgba = the four floats of sub->params[1], limited to 0..255, as bytes */
+/* OPP_PACK_COLOR(rgba, sub): rgba = the four floats of sub->params[1], limited to 0..255, as bytes.
+ * DEBT(REG): rgba is "+r" although the block only writes it: opp_flash keeps it in $6 as if it were live from the start. */
 #if VU0_ASM
 #define OPP_PACK_COLOR(rgba, sub) \
     __asm__ volatile("lqc2        $vf31, 0x40(%1)\n\t" \
@@ -153,7 +154,7 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
                      "qmfc2.ni    %0, $vf31\n\t" \
                      "ppach       %0, $0, %0\n\t" \
                      "ppacb       %0, $0, %0" \
-                     : "=r"(rgba) \
+                     : "+r"(rgba) \
                      : "r"(sub) \
                      : "$2", "memory")
 #else

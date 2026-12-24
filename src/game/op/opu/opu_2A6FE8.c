@@ -1580,7 +1580,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             ctx->x40 = w40;
             ctx->matrix = mC0;
             __asm__("" : "+r"(w40), "+r"(p4)); /* DEBT(ORDER): load parameters before writing the matrix */
-            ctx->workBuffer = p4;
+            *(void **)&ctx->workBuffer = p4; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
         }
         op_unit_m_scale(m40, sc);
     }
@@ -1682,7 +1682,7 @@ void op_ota_encount1_draw(void *arg0, void *slot)
         __asm__("" :  : "r"(pool), "r"(pool), "r"(pool), "r"(projected), "r"(projected)); /* DEBT(ORDER): keep pool, request and transform pointers live across setup */
         mem->scratch.draw.flags = c44c;
         *(volatile u32 *)&request->specular = 0;
-        *(void *volatile *)&request->workBuffer = (void *)(uptr)c1f8;
+        *(u8 *volatile *)&request->workBuffer = (u8 *)(uptr)c1f8;
         __asm__("" : "+r"(mem) : "r"(w), "r"(w), "r"(w), "m"(request->workBuffer)); /* DEBT(ORDER): finish request stores before reusing the thread pointer */
         __asm__("" : "+r"(source) : "r"(mem)); /* DEBT(ORDER): prepare the script slot after the thread */
         opps_md_point4_init(request, mem, pool, source, command->lights);
