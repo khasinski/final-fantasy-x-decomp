@@ -204,6 +204,21 @@ static __inline__ void fade_color(ColorTransition *transition, float step, int r
     EgoFlash_start_fade_and_detach(m);
 }
 
+static __inline__ void vec3_sub(float *dst, float *a, float *b)
+{
+    OVL_VEC3_SUB(dst, a, b);
+}
+
+static __inline__ void vec3_add(float *dst, float *a, float *b)
+{
+    OVL_VEC3_ADD(dst, a, b);
+}
+
+static __inline__ void vec3_scale(float *dst, float *src, float k)
+{
+    VU0_KE_SCALE_XYZ(dst, src, k);
+}
+
 static __inline__ void calc_center(float *dst)
 {
     float pos[4];
@@ -211,13 +226,9 @@ static __inline__ void calc_center(float *dst)
     float origin[4];
     s32 i;
     s32 n;
-    /* DEBT(REG): retail keeps the hit position address in s0 for the whole scan; without the pin the
-       inlined array address and this pointer get separate registers joined by a copy. */
-    register float *p __asm__("$16");
 
     n = 0;
     sceVu0CopyVector(origin, g_root_pos_vec);
-    p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
@@ -225,16 +236,13 @@ static __inline__ void calc_center(float *dst)
     for (i = 0; i < g_target_count; i++) {
         if (MsEffectGetTargetFlag(g_target_ids[i])) {
             MsGetChrBtlPos(g_target_ids[i], pos);
-            OVL_VEC3_SUB(p, p, origin);
-            OVL_VEC3_ADD(sum, sum, p);
+            vec3_sub(pos, pos, origin);
+            vec3_add(sum, sum, pos);
             n++;
         }
     }
-    {
-        float inv = 1.0f / n;
-        VU0_KE_SCALE_XYZ(p, sum, inv);
-    }
-    OVL_VEC3_ADD(dst, origin, p);
+    vec3_scale(pos, sum, 1.0f / n);
+    vec3_add(dst, origin, pos);
     dst[3] = 1.0f;
 }
 
@@ -270,9 +278,9 @@ void meteor_scene_task(EgoTaskCall *update)
             s->selected[s->count] = &group->chrs[i];
             s->count++;
         }
+        calc_center(s->center);
         rotation = &s->rotation;
         angle = &s->rotation.v;
-        calc_center(s->center);
         center = s->center;
         s->center[3] = 1;
         s->center[1] = g_caster_ground_y;
