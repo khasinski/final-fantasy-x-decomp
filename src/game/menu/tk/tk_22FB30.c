@@ -8,6 +8,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/particle_entry.h"
+#include "ffx/op_pad.h"
 
 char *AtelGetSummonNameforFinalBattleSelector(int id);
 
@@ -101,7 +102,7 @@ loop:
         int row = t->selection >> 1;
         int maxrow = ((u16)t->itemCount + 1) >> 1;
 
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (t->control.check != 0) {
                 int r = t->control.check(t, t->selection, t->selectionStep);
                 if (r < 0) {
@@ -118,12 +119,12 @@ loop:
             *statep = 12;
             break;
         }
-        if (trg & 0x40) {
+        if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *statep = 14;
             break;
         }
-        if (trg & 0x8000) {
+        if (trg & OP_PAD_LEFT) {
             if (!(t->selection & 1)) {
                 break;
             }
@@ -132,7 +133,7 @@ loop:
             TkMn2DrawSelItemsHelp(window);
             break;
         }
-        if (trg & 0x2000) {
+        if (trg & OP_PAD_RIGHT) {
             if (t->selection & 1) {
                 break;
             }
@@ -148,7 +149,7 @@ loop:
             TkMn2DrawSelItemsHelp(window);
             break;
         }
-        if ((rep & 1) && pad == 1 && row > 0) {
+        if ((rep & OP_PAD_L2) && pad == OP_PAD_L2 && row > 0) {
             int dst = t->firstRow - t->extent;
             if (dst < 0) {
                 dst = 0;
@@ -160,7 +161,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             TkMenuSetPlayerSwitchEnabled(0);
             state = 6;
-        } else if ((rep & 2) && pad == 2 && row < maxrow - 1) {
+        } else if ((rep & OP_PAD_R2) && pad == OP_PAD_R2 && row < maxrow - 1) {
             int lim = maxrow - t->extent;
             int dst = t->firstRow + t->extent;
             if (dst >= lim) {
@@ -176,7 +177,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             TkMenuSetPlayerSwitchEnabled(0);
             state = 10;
-        } else if ((rep & 0x1000) && row > 0) {
+        } else if ((rep & OP_PAD_UP) && row > 0) {
             row--;
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             t->selection -= 2;
@@ -186,7 +187,7 @@ loop:
             }
             TkMenuSetPlayerSwitchEnabled(0);
             state = 4;
-        } else if ((rep & 0x4000) && row < maxrow - 1) {
+        } else if ((rep & OP_PAD_DOWN) && row < maxrow - 1) {
             SndSepPlaySimple(0x80000001);
             if (t->selection < (u16)t->itemCount - 2) {
                 t->selection += 2;
@@ -213,7 +214,7 @@ loop:
         trg = 0;
     case 5:
         t->transition -= 0x333;
-        if (t->transition <= 0 || (trg & 0x1000)) {
+        if (t->transition <= 0 || (trg & OP_PAD_UP)) {
             trg = 0;
             t->transition = 0;
             t->selection -= (t->firstRow - t->targetRow) * 2;
@@ -249,7 +250,7 @@ loop:
         trg = 0;
     case 9:
         t->transition += 0x333;
-        if (t->transition >= 0 || (trg & 0x4000)) {
+        if (t->transition >= 0 || (trg & OP_PAD_DOWN)) {
             t->transition = 0;
             t->selection += (t->targetRow - t->firstRow) * 2;
             t->firstRow = t->targetRow;
@@ -637,7 +638,7 @@ loop:
         if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
-        if ((rep & 4) && pad == 4) {
+        if ((rep & OP_PAD_L1) && pad == OP_PAD_L1) {
             player = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitScrolls[player] = g_TkMenuLimitModeWindow->firstRow;
@@ -654,7 +655,7 @@ loop:
             }
             break;
         }
-        if ((rep & 8) && pad == 8) {
+        if ((rep & OP_PAD_R1) && pad == OP_PAD_R1) {
             player = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitScrolls[player] = g_TkMenuLimitModeWindow->firstRow;
@@ -693,7 +694,7 @@ loop:
         if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
-        if ((rep & 4) && pad == 4) {
+        if ((rep & OP_PAD_L1) && pad == OP_PAD_L1) {
             player = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitListScrolls[player] = g_TkMenuLimitWindow->firstRow;
@@ -710,7 +711,7 @@ loop:
             }
             break;
         }
-        if ((rep & 8) && pad == 8) {
+        if ((rep & OP_PAD_R1) && pad == OP_PAD_R1) {
             player = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitListScrolls[player] = g_TkMenuLimitWindow->firstRow;

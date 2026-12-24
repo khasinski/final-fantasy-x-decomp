@@ -10,6 +10,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
+#include "ffx/op_pad.h"
 
 
 void TkMn2GetIShopPos(void)
@@ -152,15 +153,15 @@ void MenuShop_BuyWindowCtrl(Task *window)
             *state = 3;
             /* fallthrough */
         case 3:
-            if (trig & 0x20) {
+            if (trig & OP_PAD_CIRCLE) {
                 st = 4;
                 continue;
             }
-            if (trig & 0x40) {
+            if (trig & OP_PAD_CROSS) {
                 st = 6;
                 continue;
             }
-            if (held & 0x4000) {
+            if (held & OP_PAD_DOWN) {
                 if (window->selection < 2) {
                     return;
                 }
@@ -172,7 +173,7 @@ void MenuShop_BuyWindowCtrl(Task *window)
                 window->selection = 1;
                 return;
             }
-            if (held & 0x1000) {
+            if (held & OP_PAD_UP) {
                 if (window->selection >= maxCount) {
                     return;
                 }
@@ -183,7 +184,7 @@ void MenuShop_BuyWindowCtrl(Task *window)
                 }
                 return;
             }
-            if (held & 0x8000) {
+            if (held & OP_PAD_LEFT) {
                 if (window->selection < 2) {
                     return;
                 }
@@ -191,7 +192,7 @@ void MenuShop_BuyWindowCtrl(Task *window)
                 window->selection -= 1;
                 return;
             }
-            if (held & 0x2000) {
+            if (held & OP_PAD_RIGHT) {
                 if (window->selection >= maxCount) {
                     return;
                 }
@@ -289,15 +290,15 @@ void MenuShop_SellWindowCtrl(Task *window)
             *state = 3;
             /* fallthrough */
         case 3:
-            if (trig & 0x20) {
+            if (trig & OP_PAD_CIRCLE) {
                 st = 4;
                 continue;
             }
-            if (trig & 0x40) {
+            if (trig & OP_PAD_CROSS) {
                 st = 6;
                 continue;
             }
-            if (held & 0x4000) {
+            if (held & OP_PAD_DOWN) {
                 if (window->selection < 2) {
                     return;
                 }
@@ -309,7 +310,7 @@ void MenuShop_SellWindowCtrl(Task *window)
                 window->selection = 1;
                 return;
             }
-            if (held & 0x1000) {
+            if (held & OP_PAD_UP) {
                 if (window->selection >= maxCount) {
                     return;
                 }
@@ -320,7 +321,7 @@ void MenuShop_SellWindowCtrl(Task *window)
                 }
                 return;
             }
-            if (held & 0x8000) {
+            if (held & OP_PAD_LEFT) {
                 if (window->selection < 2) {
                     return;
                 }
@@ -328,7 +329,7 @@ void MenuShop_SellWindowCtrl(Task *window)
                 window->selection -= 1;
                 return;
             }
-            if (held & 0x2000) {
+            if (held & OP_PAD_RIGHT) {
                 if (window->selection >= maxCount) {
                     return;
                 }
