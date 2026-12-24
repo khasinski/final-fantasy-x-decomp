@@ -1,14 +1,11 @@
 /* 09415: the sahagins dive. Bubbles around them and the splashes on the water. */
-#include "particle_runtime.h"
+#include "looping_particle.h"
 #include "random_unit.h"
 #include "animated_particle.h"
 
-#include "ovl_resident.h"
 #include "externs.h"
 #include "ffx/oef2.h"
 extern float g_bubble_alpha_curve[];     /* by age, BUBBLE_LIFE frames */
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_splash_parts[];
 extern void *g_bubble_shape_anim;        /* a ShapeAnimation; with that type the stores change their order */
 extern ShapeDrawWork g_bubble_draw_work;
@@ -92,30 +89,15 @@ int sahagin_dive_splash_init(Slot80 *p)
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     if (idx == 0) {
-        p->pose.position.x = -3.637575f;
-        p->pose.position.y = -120.72407f;
-        p->pose.position.z = -26.220215f;
-        p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.075f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -3.637575f, -120.72407f, -26.220215f);
+        SetPartScale(p, 0.075f);
     } else if (idx == 1) {
-        p->pose.position.x = -59.213173f;
-        p->pose.position.y = -120.62401f;
-        p->pose.position.z = -33.756535f;
-        p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.075f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -59.213173f, -120.62401f, -33.756535f);
+        SetPartScale(p, 0.075f);
     } else if (idx == 2) {
-        p->pose.position.x = -34.6952f;
-        p->pose.position.y = -121.43228f;
-        p->pose.position.z = -33.901085f;
-        p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.049f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -34.6952f, -121.43228f, -33.901085f);
+        SetPartScale(p, 0.049f);
     }
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
+    SetPartAngles(p, 0, 0, 0);
     return 1;
 }

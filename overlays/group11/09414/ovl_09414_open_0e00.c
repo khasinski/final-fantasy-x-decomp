@@ -1,17 +1,12 @@
 /* 09414: a sahagin is eaten. Clouds of blood from the first monster and the smoke. */
-#include "particle_step.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 #include "random_unit.h"
 #include "animated_particle.h"
 
-#include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 #include "ffx/oef2.h"
 extern struct Chr *g_monster1_chr;
 extern struct Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_smoke_part;
 extern ShapeAnimation *g_blood_shape_anims[2];   /* 0: dark red, 1: green */
 extern ShapeDrawWork g_blood_draw_works[2];
@@ -128,8 +123,7 @@ int sahagin_eaten_smoke_init(void)
     g_smoke_part.pose.angles[1] = 0x8000;
     g_smoke_part.pose.angles[2] = 0;
     g_smoke_part.pose.angles[3] = 0;
-    g_smoke_part.pose.scale[2] = g_smoke_part.pose.scale[1] = g_smoke_part.pose.scale[0] = 0.3125f;
-    g_smoke_part.pose.scale[3] = 1.0f;
+    SetPartScale(&g_smoke_part, 0.3125f);
     return 1;
 }
 

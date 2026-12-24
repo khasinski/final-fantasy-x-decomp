@@ -1,4 +1,3 @@
-#include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09542
  * Load base: 0x01B00000, .text: 0x01B008D0..0x01B016B4
  *
@@ -7,29 +6,20 @@
  */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
+#include "particle_scene_setup.h"
 #include "ovl_vec_helpers.h"
-#include "ovl_resident.h"
 extern char g_msg_s1_hamon_init[];
 extern char g_msg_s1_hamon_close[];
 
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
-extern u8 *g_particle_heap_buf;
-extern u8 *g_ppp_packet_buf;
-extern int g_effect_id;
-extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_nokezori_init[];
 extern float g_look_at_up[4];
 extern int g_effect_frame;
 extern TtRing g_tt_scene;
 extern TtEnt g_effect_timeline[];
-extern T6_PrOps g_particle_prop_ops[];
-extern u8 g_effect_oef2_data[];
-extern u8 g_work_mem[];
 extern char g_msg_s1_nokezori_close[];
 extern char g_msg_op_effect_init[];
 extern char g_msg_s0_time[];
@@ -37,11 +27,6 @@ extern char g_msg_effect_terminate_time[];
 extern char g_msg_tt_scene_init[];
 extern char g_msg_tt_scene_close[];
 
-extern u8 g_pppWorldMatrix[];
-extern u8 g_pppCameraMatrix[];
-extern u8 g_pppWorldViewMatrix[];
-extern u8 g_pppScreenMatrix[];
-extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
 int effect_debug_log(char *fmt, ...);
@@ -56,35 +41,20 @@ int bevelle_fayth_recoil_init(Slot80 *p)
     effect_debug_log(g_msg_s1_nokezori_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
-    p->pose.position.x = 0.0f;
-    p->pose.position.y = -7.999999f;
-    p->pose.position.z = -26.20008f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.011298f;
-    p->pose.scale[1] = 0.011298f;
-    p->pose.scale[2] = 0.011298f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, 0.0f, -7.999999f, -26.20008f);
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.011298f);
 }
 
 int bevelle_fayth_recoil_update(Slot80 *p)
 {
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(p);
 }
 
 int bevelle_fayth_recoil_close(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_nokezori_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int bevelle_fayth_ripple_init(Slot80 *p)
@@ -92,55 +62,26 @@ int bevelle_fayth_ripple_init(Slot80 *p)
     effect_debug_log(g_msg_s1_hamon_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = 1.799998f;
-    p->pose.position.y = -7.79998f;
-    p->pose.position.z = -24.099463f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.091498f;
-    p->pose.scale[1] = 0.091498f;
-    p->pose.scale[2] = 0.091498f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, 1.799998f, -7.79998f, -24.099463f);
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.091498f);
 }
 
 int bevelle_fayth_ripple_update(Slot80 *p)
 {
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(p);
 }
 
 int bevelle_fayth_ripple_close(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_hamon_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int bevelle_fayth_effect_init(int effect_id)
 {
-    u8 *base;
-    HeapCfg *cfg;
-
     effect_debug_log(g_msg_op_effect_init);
-    base = g_work_mem;
-    g_particle_heap_buf = base;
-    g_ppp_packet_buf = base + 0x80000;
-    g_effect_id = effect_id;
-    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
-    op_oef2_set2(g_effect_oef2);
-    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
-    _pppInitData(g_particle_cfg, g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    cfg = g_particle_cfg;
-    BindParticleResources(&g_particle_heap_mgr, cfg);
+    SetupSceneParticles(effect_id);
     timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 2);
     return 1;
 }

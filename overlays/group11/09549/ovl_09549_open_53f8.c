@@ -1,22 +1,12 @@
 /* 09549: start of a blitzball match. The bubbles and the ball that spins in the middle. */
-#include "particle_step.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 #include "random_unit.h"
 #include "animated_particle.h"
 
-#include "ovl_resident.h"
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_spinball_part;
 extern int g_effect_frame;
 extern float g_spinball_pos[4];
 extern char g_msg_scene_spnball_init[];
-
-extern u8 g_pppWorldMatrix;
-extern u8 g_pppCameraMatrix;
-extern u8 g_pppWorldViewMatrix;
-extern u8 g_pppScreenMatrix;
-extern u8 g_pppWorldScreenMatrix;
 
 extern int effect_debug_log(char *, ...);
 extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *, ShapeAnimation *);
@@ -53,14 +43,8 @@ void blitzoff_spinball_init(void)
     g_spinball_part.pose.position.y = 0.0f;
     g_spinball_part.pose.position.z = 0.0f;
     g_spinball_part.pose.position.w = 1.0f;
-    g_spinball_part.pose.angles[0] = 0;
-    g_spinball_part.pose.angles[1] = 0;
-    g_spinball_part.pose.angles[2] = 0;
-    g_spinball_part.pose.angles[3] = 1;
-    g_spinball_part.pose.scale[0] = 0.01875f;
-    g_spinball_part.pose.scale[1] = 0.01875f;
-    g_spinball_part.pose.scale[2] = 0.01875f;
-    g_spinball_part.pose.scale[3] = 1.0f;
+    SetPartAngles(&g_spinball_part, 0, 0, 0);
+    SetPartScale(&g_spinball_part, 0.01875f);
     g_spinball_pos[0] = 0.0f;
     g_spinball_pos[1] = -503.5f;
     g_spinball_pos[2] = 0.0f;

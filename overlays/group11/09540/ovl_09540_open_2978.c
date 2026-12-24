@@ -1,9 +1,7 @@
 /* Battle-effect overlay 09540: 0x01B02978..0x01B02AA8 */
-#include "particle_runtime.h"
+#include "looping_particle.h"
 #include "random_unit.h"
 
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_smoke_vib_parts[];
 extern float g_smoke_vib_pos_table[][4];
 extern int g_effect_frame;
@@ -25,12 +23,8 @@ int kilika_port_smoke_vib_init(Slot80 *p)
     p->pose.position.y = g_smoke_vib_pos_table[idx][1];
     p->pose.position.z = g_smoke_vib_pos_table[idx][2];
     p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
+    SetPartAngles(p, 0, 0, 0);
     s = RANDOM_SIGNED() * 0.0625f + 0.1875f;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
-    p->pose.scale[3] = 1.0f;
+    SetPartScale(p, s);
     return 1;
 }
