@@ -430,8 +430,8 @@ CASES.update({
     "OPU_NORMALIZE_BASIS": call("OPU_NORMALIZE_BASIS", "p"),
     "OPU_LERP_POS": ("pppfffuu", "T_SEL(OPU_LERP_POS(a0, a1, a2, a3, a4, a5, a6, a7), vu0m_lerp_pos(a0, a1, a2, a3, a4, a5));"),
     "OPU_COPY_RESULT_TO_POS": ("ppu", "T_SEL(OPU_COPY_RESULT_TO_POS(a0, a1, a2), vu0m_store3(a0 + 0x90, vu0m_load(a1)));"),
-    "OPU_ADD_PARAM_XYZ": ("ppu", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2), "
-                          "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a1), vu0m_load(a0 + 0x40), 3)));"),
+    "OPU_ADD_PARAM_XYZ": ("ppp", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2), "
+                          "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a2), vu0m_load(a1 + 0x40), 3)));"),
     "OPU_LOAD_TEX0": ("ph", "T_SEL(, u_long128 q = 0; u64 v;) OPU_LOAD_TEX0(T_SEL(a1, v), a1); T_SEL(, q = v;) T_STOREQ(T_SEL(a1, q), a0);"),
     "OPU_STORE_TRAIL_PAIR": call("OPU_STORE_TRAIL_PAIR", "ppp"),
     "MMI_ZERO_3Q": call("MMI_ZERO_3Q", "ppp"),

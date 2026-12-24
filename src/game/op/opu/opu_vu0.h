@@ -21,7 +21,7 @@
  *                                         t and h have statements of their own: they end before the block, which is why retail
  *                                         has them in $3 and $4 in this order (one block: $4 and $3)
  *   OPU_COPY_RESULT_TO_POS(sub, th, w)    sub->pos.xyz = result vector 0 of th
- *   OPU_ADD_PARAM_XYZ(sub, th, w)         sub->params[1].xyz += result vector 0 of th */
+ *   OPU_ADD_PARAM_XYZ(dst, sub, th)       dst->params[1].xyz = sub->params[1].xyz + result vector 0 of th; stores 12 bytes itself */
 #if VU0_ASM
 #define OPU_POS_DELTA(dst, a, b) \
     __asm__ volatile("lqc2     $vf31, 0x90(%0)\n" \
@@ -125,17 +125,17 @@
                      : "r"(sub), "r"(th) \
                      : "memory"); \
     *(u32 *)&(sub)->pos[2] = w
-#define OPU_ADD_PARAM_XYZ(sub, th, w) \
+#define OPU_ADD_PARAM_XYZ(dst, sub, th) \
     __asm__ volatile("lqc2     $vf31, 0x40(%1)\n\t" \
                      "lqc2     $vf30, 0(%2)\n\t" \
                      "vadd.xyz $vf31, $vf30, $vf31\n\t" \
-                     "qmfc2.ni %0, $vf31\n\t" \
-                     "sd       %0, 0x40(%1)\n\t" \
-                     "pexew    %0, %0" \
-                     : "=&r"(w) \
-                     : "r"(sub), "r"(th) \
-                     : "memory"); \
-    *(u32 *)&(sub)->params[1].xyz[2] = w
+                     "qmfc2.ni $2, $vf31\n\t" \
+                     "sd       $2, 0x40(%0)\n\t" \
+                     "pexew    $2, $2\n\t" \
+                     "sw       $2, 0x48(%0)" \
+                     : \
+                     : "r"(dst), "r"(sub), "r"(th) \
+                     : "$2", "memory")
 #else
 static inline void vu0m_lerp_scaled(void *dst, const void *a, const void *b, float t, float k)
 {
@@ -169,8 +169,8 @@ static inline void vu0m_normalize_basis(void *m)
 #define OPU_NORMALIZE_BASIS(m) vu0m_normalize_basis(m)
 #define OPU_LERP_POS(dst, a, b, t, h, k, v, w) vu0m_lerp_pos(dst, a, b, VU0M_RAW(t), VU0M_RAW(h), VU0M_RAW(k))
 #define OPU_COPY_RESULT_TO_POS(sub, th, w) vu0m_store3((sub)->pos, vu0m_load(&(th)->result))
-#define OPU_ADD_PARAM_XYZ(sub, th, w) \
-    vu0m_store3((sub)->params[1].xyz, vu0m_addv(vu0m_load(&(th)->result), vu0m_load(&(sub)->params[1]), 3))
+#define OPU_ADD_PARAM_XYZ(dst, sub, th) \
+    vu0m_store3((dst)->params[1].xyz, vu0m_addv(vu0m_load(&(th)->result), vu0m_load(&(sub)->params[1]), 3))
 #endif
 
 /* ---- plain copies ---- */

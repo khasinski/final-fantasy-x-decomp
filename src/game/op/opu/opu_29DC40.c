@@ -1194,14 +1194,12 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
         float r0 = (float)(s16)pc[4] * 0.00390625f;
         float r1 = (float)(s16)pc[5] * 0.00390625f;
         float r2 = (float)(s16)pc[6] * 0.00390625f;
-        u32 z;
 
         th->result.vectors[0].x = op_random_min_ratio((float)(s16)pc[1], r0);
         th->result.vectors[0].y = op_random_min_ratio((float)(s16)pc[2], r1);
         th->result.vectors[0].z = op_random_min_ratio((float)(s16)pc[3], r2);
         op_rot_m_y_apply(th->result.values[0], th->result.values[0], *OPUS_FLOAT_AT(sub, pc[7]));
-        OPU_ADD_PARAM_XYZ(sub, th, z);
-        __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
+        OPU_ADD_PARAM_XYZ(sub, sub, th);
         op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         pc += 8;
         break;
