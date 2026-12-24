@@ -18,6 +18,8 @@
 
 VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
 VU0_CHECK_OFFSET(MdcBreakWork, center, 0x10);
+VU0_CHECK_OFFSET(ScriptSub, data.draw.color, 0xC8);
+VU0_CHECK_OFFSET(ScriptThread, result, 0);
 VU0_CHECK_OFFSET(ScriptThread, m80, 0x80);
 VU0_CHECK_OFFSET(MdcBreakPiece, uv0, 0x30);
 VU0_CHECK_OFFSET(MdcBreakPiece, centroid, 0x60);
@@ -2763,7 +2765,6 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     mC0 = (Vec4 *)thread->mC0;
     req = &thread->scratch.draw;
     w = sub->work.mimic;
-    __asm__("" : "+r"(w) : "r"(sub), "r"(pool), "r"(m80)); /* DEBT(ORDER): save the three pointers first; makes a0 a reload register */
     chr = w->srcEntry->chr;
     chr2 = w->dstEntry->chr;
     if (Ch_GetMotionSpeed(chr) != 0) {
@@ -2803,15 +2804,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     Ch_DrawCalcShade(chr, &thread->result.vectors[0].x, &thread->result.vectors[0].y, &thread->result.vectors[0].z);
     thread->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, -1);
     op_xyzw_scale(&thread->result.vectors[0], &thread->result.vectors[0], 128.0f);
-    __asm__("" : : "r"(sub)); /* DEBT(ORDER): load the slot before the colour block */
-    {
-        u32 rgba;
-
-        OPU_COLOR_LOAD_RESULT(thread);
-        OPU_COLOR_PACK(rgba);
-        sub->data.draw.color.word = rgba;
-    }
-    __asm__(""); /* DEBT(ORDER): store the colour before reading the model data */
+    OPU_COLOR_PACK_RESULT(thread, sub);
     mdc = w->mdcBuf;
     rootMatrix = root;
     for (k = 0; k < 16; k++) {

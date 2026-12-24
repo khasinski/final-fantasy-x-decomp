@@ -275,6 +275,9 @@ static inline void vu0m_fill_4w(void *p, u32 v)
  *   OPU_COLOR_LOAD_RESULT(th)             $vf31 = result vector 0 of th
  *   OPU_COLOR_LOAD_WORDS(th)              $vf31 = the four result words of th as floats
  *   OPU_COLOR_PACK(rgba)                  rgba = $vf31 limited to 0..255 as four bytes
+ *   OPU_COLOR_PACK_RESULT(th, sub)        colour of sub = result vector 0 of th limited to 0..255 as four bytes. The block loads and
+ *                                         stores itself.
+ *                                         DEBT(REG): clobbers beyond the text: $3 (opp_mimic)
  *   OPU_COLOR_PACK_IN_PLACE(v)            the same in two statements, v comes in with the bits of 255.0f
  *   OPU_COLOR_STORE_UNIT(th)              result vector 0 of th = $vf31 / 128 limited to 0..1
  *   OPU_PACK_COLOR(rgba, sub)             rgba = sub->params[1] limited to 0..255 as four bytes, in single statements.
@@ -316,6 +319,24 @@ static inline void vu0m_fill_4w(void *p, u32 v)
                      "ppacb    %0, $0, %0" \
                      : "=r"(rgba) \
                      : "r"(0x437F0000))
+#define OPU_COLOR_PACK_RESULT(th, sub) \
+    { \
+        u32 _k; \
+        __asm__ volatile("lqc2     $vf31, 0(%1)\n\t" \
+                         "lui      %0, 0x437F\n\t" \
+                         "ctc2.ni  %0, $vi21\n\t" \
+                         "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+                         "vminii.xyzw $vf31, $vf31, I\n\t" \
+                         "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+                         "vftoi0.xyzw $vf31, $vf31\n\t" \
+                         "qmfc2.ni %0, $vf31\n\t" \
+                         "ppach    %0, $0, %0\n\t" \
+                         "ppacb    %0, $0, %0\n\t" \
+                         "sw       %0, 0xC8(%2)" \
+                         : "=&r"(_k) \
+                         : "r"(th), "r"(sub) \
+                         : "$3", "memory"); \
+    }
 #define OPU_COLOR_PACK_IN_PLACE(v) \
     __asm__ volatile("ctc2.ni  %0, $vi21\n" \
                      "vsub.xyzw $vf30, $vf0, $vf0\n" \
@@ -367,6 +388,7 @@ static inline void vu0m_color_shade(const void *color)
 #define OPU_COLOR_LOAD_RESULT(th) (vu0_regs.vf[31] = vu0m_load(th))
 #define OPU_COLOR_LOAD_WORDS(th) (vu0_regs.vf[31] = vu0m_itofv(vu0m_load(th), 0, 4))
 #define OPU_COLOR_PACK(rgba) ((rgba) = vu0m_pack_color(vu0_regs.vf[31]))
+#define OPU_COLOR_PACK_RESULT(th, sub) ((sub)->data.draw.color.word = vu0m_pack_color(vu0m_load(th)))
 #define OPU_COLOR_PACK_IN_PLACE(v) OPU_COLOR_PACK(v)
 #define OPU_COLOR_STORE_UNIT(th) \
     vu0m_store(th, vu0m_clampv(vu0m_scalev(vu0_regs.vf[31], 1.0f / 128.0f, 4), 0.0f, 1.0f, 4))
