@@ -4,7 +4,7 @@
 #include "ego_objects.h"
 #include "ego_look_ang.h"
 #include "ego_screen_blur.h"
-#include "trail_effect.h"
+#include "energy_ray_beam.h"
 
 /* The battle camera of the effect: it stands at `eye` and looks at `target`, or both follow `frame`. */
 typedef struct EgoCamera {
@@ -39,26 +39,8 @@ typedef struct {
     EgoStdMat glowTransform;    /* 0x3C0 */
     u8 pad510[0x100];
     EgoFloat4 casterVelocity;   /* 0x610 set, but only 09194 moves the caster with it */
-    u8 beam[1];                 /* 0x620 */
+    EnergyRayShortBeam beam;    /* 0x620 */
 } EnergyRayScene;
-
-/* The beam with its two tasks (the object of scene_54a0.inc.c). */
-typedef struct {
-    u8 pad0000[0x400];
-    EgoTask damageTask;         /* 0x0400 */
-    EgoTask motionTask;         /* 0x0418 */
-    TrailAttachment emitter;    /* 0x0430 end points of the beam in the last frames */
-    TrailEffect laser;          /* 0x0540 */
-    u8 pad0EA0[0x1AE0];
-    EgoVec scale;               /* 0x2980 */
-    EgoIVec rotation;           /* 0x29B0 */
-    EgoStdMat transform;        /* 0x29E0 */
-    int spin[3];                /* 0x2B30 added to `rotation` every frame */
-    u8 pad2B3C[4];
-    int state;                  /* 0x2B40 */
-    u8 pad2B44[0x0C];
-    float time;                 /* 0x2B50 since the beam has faded out */
-} EnergyRayBeam;
 
 extern void EgoLookAng_init(EgoLookAngInit *);
 extern void EgdBlur_init(EgdBlurInit *);

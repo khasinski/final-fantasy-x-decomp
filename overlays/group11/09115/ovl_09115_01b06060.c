@@ -1,10 +1,15 @@
-/* PAL 0x01B06060 (1880 B): effect script state machine (task->work->state). */
+/* PAL 0x01B06060 (1880 B): effect script state machine. */
 #include "ffx/oef2.h"
+#include "color_transition.h"
+#include "ego_init.h"
+#include "model_light_fade.h"
+#include "scene_translation.h"
 #include "script.h"
 #include "sprite_emitter.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
+
 typedef struct {
     EgoTask task;
     u32 state;
@@ -13,67 +18,16 @@ typedef struct {
     s32 ticks;
 } SceneWork_09115;
 
-typedef struct {
-    EgoTask *self;
-    SceneWork_09115 *work;
-} SceneTask_09115;
-
-typedef struct {
-    u8 pad00[0x58];
-    s32 w58;
-    u8 pad5C[0x44];
-} ObjA0;
-
-typedef struct {
-    u8 pad00[0x20];
-    float v20[4];
-    s32 w30;
-    s32 w34;
-    s32 w38;
-    float f3C;
-    u8 pad40[0x10];
-} Obj50;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    s32 w3C;
-} Obj60;
-
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} Fade_09115;
-
-typedef struct {
-    u8 pad00[0x150];
-    s32 w150;
-    s32 w154;
-} Obj158;
-
 extern u8 g_target_ids;
 extern EgoNode g_effect_root;
-extern Fade_09115 g_bg_light;
+extern ModelLight g_bg_light;
 extern EgoAncBld g_sprite_burst;
-extern ObjA0 g_ego_chrs[2];
-extern Obj50 g_orbit_start_pos;
-extern Obj60 g_screen_flash;
+extern EgoChr g_ego_chrs[2];
+extern SceneTranslation g_orbit_start_pos;
+extern ColorTransition g_screen_flash;
 extern EgoVec g_caster_bone_vecs[3];
 extern EgoVec g_orbit_start_part_vecs[2];
-extern Obj158 g_caster_bone_mat;
+extern EgoBoneMat g_caster_bone_mat;
 extern EgoStdMat g_caster_part_mats[2];
 extern u8 g_caster_bone_part[];
 extern u8 g_orbit_start_part[];
@@ -83,16 +37,11 @@ extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoRtPos2_init(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoChr_get_bone_pos_thunk(void *);
-extern void EgoChr_init(void *);
-extern void EgoBoneMat_init(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
-extern void EgoChr_restore_thunk(void *);
-extern void EgoChr_detach_thunk(void *);
 extern void EgoFlash_init(void *);
 extern s32 MsEffectCheckMotion(s32);
 
-void aerospark_scene_task(SceneTask_09115 *task)
+void aerospark_scene_task(EgoTaskCall *task)
 {
     /* The position query writes the first four words as the starting point. */
     union {
@@ -112,7 +61,7 @@ void aerospark_scene_task(SceneTask_09115 *task)
     EgoVec *o2;
     Word *p;
 
-    work = task->work;
+    work = task->context;
 
 again:
     switch (work->state) {
@@ -138,21 +87,21 @@ again:
         /* fall through */
     case 10:
     {
-        Obj158 *p30c0 = &g_caster_bone_mat;
-        ObjA0 *p2c00 = &g_ego_chrs[0];
-        Obj50 *p2d40;
+        EgoBoneMat *bone = &g_caster_bone_mat;
+        EgoChr *caster = &g_ego_chrs[0];
+        SceneTranslation *orbitStart;
         EgoStdMat *p3280;
         void *p40f0;
         /* DEBT(REG): Keep p830 in $22 across argument setup for pair creation. */
         register u8 *p830 __asm__("$22");
 
-        g_bg_light.f6C = 0.5f;
-        g_bg_light.f68 = 0.5f;
-        g_bg_light.f64 = 0.5f;
-        g_bg_light.f60 = 0.5f;
-        g_bg_light.f38 = 0.5f;
-        g_bg_light.f34 = 0.5f;
-        g_bg_light.f30 = 0.5f;
+        g_bg_light.factors[3] = 0.5f;
+        g_bg_light.factors[2] = 0.5f;
+        g_bg_light.factors[1] = 0.5f;
+        g_bg_light.factors[0] = 0.5f;
+        g_bg_light.color[2] = 0.5f;
+        g_bg_light.color[1] = 0.5f;
+        g_bg_light.color[0] = 0.5f;
         scratch.words[0].p = &g_bg_light;
         scratch.words[2].f = 0.03f;
         scratch.words[1].i = 0;
@@ -190,7 +139,7 @@ again:
             o1->v.y = 1.0f;
             o1->v.z = 1.0f;
             scratch.words[8].p = o1;
-            scratch.words[4].p = p30c0;
+            scratch.words[4].p = bone;
             q[1].p = g_scene_root;
             scratch.words[6].p = o0;
             q[3].p = p830;
@@ -198,31 +147,31 @@ again:
         }
         {
             void *d690;
-            p30c0->w150 = p2c00->w58;
-            p30c0->w154 = 0x72;
+            bone->chr = caster->chr;
+            bone->bone = 0x72;
             d690 = g_effect_oef2;
             scratch.words[0].p = g_caster_bone_se;
             scratch.words[3].p = g_root_pos;
             scratch.words[4].p = d690;
             scratch.words[1].p = g_scene_root;
-            scratch.words[2].p = p30c0;
+            scratch.words[2].p = bone;
             scratch.words[5].i = 0;
             EgoSe_init(scratch.words);
         }
         scratch.words[0].p = g_caster_bone_se;
         scratch.words[1].i = 0;
         EgoSe_start_thunk(scratch.words);
-        p2d40 = &g_orbit_start_pos;
+        orbitStart = &g_orbit_start_pos;
         p3280 = &g_caster_part_mats[0];
         p40f0 = g_caster_bone_part;
-        scratch.words[2].p = p30c0;
-        scratch.words[0].p = p2d40;
+        scratch.words[2].p = bone;
+        scratch.words[0].p = orbitStart;
         scratch.words[1].p = g_scene_root;
         EgoRtPos2_init(scratch.words);
-        p2d40->w30 = 0;
-        p2d40->w34 = 0;
-        p2d40->w38 = 0;
-        p2d40->f3C = 1.0f;
+        orbitStart->translation[0] = 0.0f;
+        orbitStart->translation[1] = 0.0f;
+        orbitStart->translation[2] = 0.0f;
+        orbitStart->translation[3] = 1.0f;
         scratch.words[0].p = o2;
         scratch.words[1].p = g_scene_root;
         EgoVec_init(scratch.words);
@@ -232,7 +181,7 @@ again:
         o2->v.w = 0.9f;
         scratch.words[1].p = g_scene_root;
         scratch.words[2].p = g_root_mat;
-        scratch.words[3].p = p2d40;
+        scratch.words[3].p = orbitStart;
         scratch.words[4].p = p830;
         scratch.words[5].p = o2;
         scratch.words[0].p = p3280;
@@ -259,7 +208,7 @@ again:
         break;
     case 20:
         if (work->ticks >= 20) {
-            Obj50 *d;
+            SceneTranslation *d;
             float f01;
             {
                 Word *q;
@@ -273,22 +222,22 @@ again:
                 EgoChr_get_optpos17_thunk(q);
             }
             {
-                float *v20 = d->v20;
+                float *end = &d->node.v.x;
                 f01 = 0.1f;
-                aerospark_orbit_streams_start(&g_orbit_streams_work, v20, scratch.start);
+                aerospark_orbit_streams_start(&g_orbit_streams_work, end, scratch.start);
             }
             {
                 s32 one = 1;
                 p = &scratch.words[4];
-                g_screen_flash.f2C = 64.0f;
+                g_screen_flash.current.a = 64.0f;
                 scratch.words[4].p = &g_screen_flash;
-                g_screen_flash.f24 = 96.0f;
-                g_screen_flash.f20 = 96.0f;
-                g_screen_flash.f28 = 200.0f;
-                g_screen_flash.f34 = 96.0f;
-                g_screen_flash.w3C = 0;
-                g_screen_flash.f38 = 200.0f;
-                g_screen_flash.f30 = 96.0f;
+                g_screen_flash.current.g = 96.0f;
+                g_screen_flash.current.r = 96.0f;
+                g_screen_flash.current.b = 200.0f;
+                g_screen_flash.target.g = 96.0f;
+                g_screen_flash.target.a = 0.0f;
+                g_screen_flash.target.b = 200.0f;
+                g_screen_flash.target.r = 96.0f;
                 p[1].f = f01;
                 p[2].i = one;
                 EgoFlash_start_fade_and_detach(p);
@@ -300,7 +249,7 @@ again:
                     scratch.words[4].p = e0;
                     p[1].p = g_scene_root;
                     EgoVec_init(p);
-                    sceVu0CopyVector(&e0->v.x, d->v20);
+                    sceVu0CopyVector(&e0->v.x, &d->node.v.x);
                     e0->v.w = 1.0f;
                     scratch.words[4].p = e1;
                     p[1].p = g_scene_root;
@@ -326,13 +275,13 @@ again:
                     EgoNdPart_init(p);
                 }
             }
-            g_bg_light.f6C = 1.0f;
-            g_bg_light.f68 = 1.0f;
-            g_bg_light.f64 = 1.0f;
-            g_bg_light.f60 = 1.0f;
-            g_bg_light.f38 = 1.0f;
-            g_bg_light.f34 = 1.0f;
-            g_bg_light.f30 = 1.0f;
+            g_bg_light.factors[3] = 1.0f;
+            g_bg_light.factors[2] = 1.0f;
+            g_bg_light.factors[1] = 1.0f;
+            g_bg_light.factors[0] = 1.0f;
+            g_bg_light.color[2] = 1.0f;
+            g_bg_light.color[1] = 1.0f;
+            g_bg_light.color[0] = 1.0f;
             scratch.words[4].p = &g_bg_light;
             p[2].f = 0.02f;
             p[3].f = 1.0f;
@@ -394,7 +343,7 @@ again:
             EgoChr_detach_thunk(&t0);
             t1 = &g_ego_chrs[0];
             EgoChr_restore_thunk(&t1);
-            t2 = task->self;
+            t2 = task->task;
             EgoListItm_unlink(&t2);
         }
         break;

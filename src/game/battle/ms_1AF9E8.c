@@ -58,7 +58,7 @@ void MsBtlReadScene(int arg);
 int MsMessageCueRegist(int, int, int, int, int);
 int MsSEPtransCheck(void);
 int MsCheckHitTerminateAll(void);
-void func_0010AE48(void);
+int func_0010AE48(void);
 s32 MsAtelRequestSystemCheckExe(int, int, Actor *, int *);
 
 extern int g_MsMonIconCount14;
@@ -233,7 +233,7 @@ void MsBtlReadManage(void)
         if (MsCheckHitTerminateAll() != 0) {
             break;
         }
-        EE_PROTO(int (*)(void), func_0010AE48)();
+        func_0010AE48();
         btl.battlePhase = 1;
         btl.mainPhaseStarted = 1;
         MsAtelRequestSystemCheckExe(5, 1, 0, 0);

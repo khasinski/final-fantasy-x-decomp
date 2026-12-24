@@ -1,3 +1,4 @@
+#include "p8_math.h"
 #include "ffx/types.h"
 #include "../../animated_particle_slot.h"
 #include "vu0.h"
@@ -12,17 +13,6 @@ extern ShapeDrawParams g_shape_draw_work;
 
 void effect_copy_screen_camera_mtx(Mtx44 m1, Mtx44 m2);
 void *op_shape_draw(void *p, ShapeDrawParams *ctx);
-
-static inline void add_rot(float *r, float d)
-{
-    float v = *r + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *r = v;
-}
 
 void animated_particle_pool_update(void)
 {
@@ -88,7 +78,7 @@ void animated_particle_pool_update(void)
         mtx0[1][1] = sc;
         mtx0[0][0] = sc;
 
-        add_rot(&p->angle, p->angularVelocity);
+        wrap_angle(&p->angle, p->angularVelocity);
 
         sceVu0RotMatrixZ(mtx3, mtx0, p->angle);
         sceVu0ApplyMatrix(mtx3[3], mtx2, p->pos);

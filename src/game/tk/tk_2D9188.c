@@ -249,7 +249,7 @@ void TkSg_IOPInit(void)
         }
 
     hdd_IopInitHookStub();
-    EE_PROTO(s32 (*)(int), CdSetHddAvailable)(hdd_flag);
+    CdSetHddAvailable(hdd_flag);
     if (ffx_debugmode != 0) {
         func_2031988();
     }

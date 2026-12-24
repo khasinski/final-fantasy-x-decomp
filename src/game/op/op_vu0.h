@@ -494,7 +494,7 @@ static inline int vu0m_direction_not_vertical(const void *direction)
 
 /* ---- GS words ---- */
 
-/* q = an XYZ2 vertex (x, y, 0xFFFFFFFE, 0) for x = y = 0x7000 or 0x9000, q being a u_long128 */
+/* q = a vertex (x, y, 0xFFFFFFFE, 0) for x = y = 0x7000 or 0x9000, q being a u_long128. The packets send it as XYZF2 (4). */
 #if VU0_ASM
 #define OP_XYZ2_INSNS(load) \
     "ori %0, $0, 0xFFFF\n\tdsll %0, %0, 16\n\tori %0, %0, 0xFFFE\n\tpcpyld %0, %0, $0\n\t" load "\n\tdsll32 %0, %0, 0\n\tori %0, %0, "
@@ -504,6 +504,19 @@ static inline int vu0m_direction_not_vertical(const void *direction)
 #define OP_XYZ2_FAR_7000(q) ((q) = U128(00000000FFFFFFFE, 0000700000007000))
 #define OP_XYZ2_FAR_9000(q) ((q) = U128(00000000FFFFFFFE, 0000900000009000))
 #endif
+
+/* *dst = the four bytes of color as four words, for RGBAQ. The block of the original computes in a scratch register and stores the result
+ * itself: with a separate store gcc gives other registers to the constants of op_frame_draw_acc_path3. */
+static inline void op_store_rgba_words(u_long128 *dst, u32 color)
+{
+#if VU0_ASM
+    u_long128 words;
+
+    __asm__ volatile("pextlb %0, $0, %2\n\tpextlh %0, $0, %0\n\tsq %0, %1" : "=r"(words), "=m"(*dst) : "r"(color));
+#else
+    *dst = vu0m_expand_u8x4(color);
+#endif
+}
 
 /* texture and palette base address of a TEX0 value */
 #if VU0_ASM
@@ -595,14 +608,17 @@ static inline void vu0m_grow_box(const void *m, const void *v)
 
 /* ---- Added with op_2B6B50.c: the light set of a character for the model drawers ---- */
 
-/* dir[k] = (-dir[k].xyz, 1) for the three light directions ($vf28-$vf30) */
+/* dir[k] = (-dir[k].xyz, 1) for the three light directions ($vf28-$vf30). The original sets w twice: with vmove.w, and
+ * with the three sw behind the vectors. */
 static inline void op_light_flip_directions(void *dir)
 {
 #if VU0_ASM
-    __asm__ volatile("lqc2 $vf28, 0(%0)\n\tlqc2 $vf29, 0x10(%0)\n\tlqc2 $vf30, 0x20(%0)\n\t"
+    __asm__ volatile("lui $2, 0x3f80\n\t"
+                     "lqc2 $vf28, 0(%0)\n\tlqc2 $vf29, 0x10(%0)\n\tlqc2 $vf30, 0x20(%0)\n\t"
                      "vsub.xyzw $vf28, $vf0, $vf28\n\tvsub.xyzw $vf29, $vf0, $vf29\n\tvsub.xyzw $vf30, $vf0, $vf30\n\t"
                      "vmove.w $vf28, $vf0\n\tvmove.w $vf29, $vf0\n\tvmove.w $vf30, $vf0\n\t"
-                     "sqc2 $vf28, 0(%0)\n\tsqc2 $vf29, 0x10(%0)\n\tsqc2 $vf30, 0x20(%0)" : : "r"(dir) : "memory");
+                     "sqc2 $vf28, 0(%0)\n\tsqc2 $vf29, 0x10(%0)\n\tsqc2 $vf30, 0x20(%0)\n\t"
+                     "sw $2, 0xC(%0)\n\tsw $2, 0x1C(%0)\n\tsw $2, 0x2C(%0)" : : "r"(dir) : "$2", "memory");
 #else
     Vu0Vec *row = dir;
     int i;

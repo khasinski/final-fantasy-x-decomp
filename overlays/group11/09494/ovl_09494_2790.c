@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "ovl_resident.h"
 #include "scene.h"
 
@@ -16,29 +16,7 @@ void blitz_ace_ball_clear_mtx(void)
     effect_target_set_org_mtx(1, 0);
 }
 
-void blitz_ace_place_partner(void)
-{
-    BlitzAceUwWork *w = g_scene_work;
-    float a;
-    float b;
-    struct Chr *h;
-
-    effect_target_set_pos(2, &w->origin);
-    a = w->yaw + 2.3561945f;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    h = effect_target_get_handle(2);
-    b = 4.712389f - a;
-    if (b > 3.1415927f) {
-        b -= 6.2831855f;
-    } else if (b < -3.1415927f) {
-        b += 6.2831855f;
-    }
-    Ch_SetDirF(h, b);
-}
+#include "shared/blitz_ace_place_partner.inc.c"
 
 void blitz_ace_speedlines_update(P8PObj *o)
 {
@@ -75,7 +53,7 @@ void blitz_ace_speedlines_update(P8PObj *o)
 
 void blitz_ace_uw_kick_pose_start(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     P8PObj *s;
     struct Chr *h;
 
@@ -105,7 +83,7 @@ void blitz_ace_track_ball_opt6_once(P8PObj *o)
 
 void blitz_ace_kick_flash_start(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     P8PObj *s = &w->particles[5];
 
     particle_mgr_start(&g_particle_mgr, s, 5, 12, 0, 0, 0.007f);

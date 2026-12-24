@@ -53,22 +53,9 @@ void debug_print_vec4_array(float (*m)[4], int n)
     }
 }
 
-void debug_spline_init_linear(float *table, float (*pts)[4], int n,
-                   float x0, float y0, float z0,
-                   float x1, float y1, float z1)
-{
-    int i;
-    float (*p)[4] = pts;
-
-    for (i = 0; i < n; i++, p++) {
-        float t = (float)i / (float)(n - 1);
-        (*p)[0] = x0 + (x1 - x0) * t;
-        (*p)[1] = y0 + (y1 - y0) * t;
-        (*p)[2] = z0 + (z1 - z0) * t;
-        (*p)[3] = 1.0f;
-    }
-    op_spline_xyz_table(table, pts[0], n);
-}
+#define SPLINE_INIT_LINE debug_spline_init_linear
+#include "spline_line.inc.c"
+#undef SPLINE_INIT_LINE
 
 #define SHARED_FN debug_spline_editor_update
 #define SHARED_S1 g_debug_spline_point

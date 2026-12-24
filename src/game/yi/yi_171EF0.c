@@ -345,7 +345,7 @@ void yiObjReadCallback(CdReadRequest *req)
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    EE_PROTO(int (*)(int), TkRestartSyncH)(5);
+    EE_PROTO(int (*)(int), TkRestartSyncH)(5); /* an int result is reserved here; overlays declare it void */
     if (!(e < 8)) {
         BREAK();
     }
@@ -384,7 +384,7 @@ void yiObjReadCallback(CdReadRequest *req)
     } else {
         g_YiRenderWork.w67F24 = 0xFFFFFFF7;
     }
-    EE_PROTO(int (*)(void *), yiAnimAttachDefault)(&g_YiRenderWork);
+    EE_PROTO(int (*)(void *), yiAnimAttachDefault)(&g_YiRenderWork); /* an int result is reserved here, the definition can only be void */
     g_YiRenderWork.w67F48 = req->user.model.index;
     g_YiRenderWork.w67F20 &= 0xFFFFFFDF;
     g_YiRenderWork.w67F20 &= 0xFFFFFF7F;
@@ -1079,9 +1079,9 @@ int yiAttachAnimDObj(int a, int b, int c) {
 
 void yiDisposeAnimDObj(int a, int b) {
     if (b < 0) {
-        EE_PROTO(int (*)(void *, int, int), yiAnimDetachAll)(&g_YiRenderWork, a, b);
+        EE_PROTO(int (*)(void *, int, int), yiAnimDetachAll)(&g_YiRenderWork, a, b); /* a plain call at the end becomes a jump */
     } else {
-        EE_PROTO(int (*)(void *, int, int), yiAnimDetach)(&g_YiRenderWork, a, b);
+        EE_PROTO(int (*)(void *, int, int), yiAnimDetach)(&g_YiRenderWork, a, b); /* a plain call at the end becomes a jump */
     }
 }
 

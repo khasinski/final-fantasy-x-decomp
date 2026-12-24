@@ -1,7 +1,7 @@
 #include "particle_runtime.h"
 #include "ovl_resident.h"
 
-extern const float g_flash_part_scale;
+extern float g_flash_part_scale;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_soul_gather_pos[];

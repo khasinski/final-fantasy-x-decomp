@@ -1,11 +1,6 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
-
+#include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 extern float g_swim_float_move_y;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_floatmove_parts[];
 extern int g_effect_frame;
 extern int g_yuna_chr;
@@ -24,24 +19,13 @@ int macalania_spring3_floatmove_init(Slot80 *p)
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 10), 1);
     if (p - g_floatmove_parts == 0) {
-        p->pose.position.x = 0.0f;
-        p->pose.position.y = 0.0f;
-        p->pose.position.z = 2.0f;
-        p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.01253399998f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, 0.0f, 0.0f, 2.0f);
+        SetPartScale(p, 0.01253399998f);
     } else {
-        p->pose.position.x = 0.0f;
-        p->pose.position.y = 0.0f;
-        p->pose.position.z = -3.000025988f;
-        p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.003748999909f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, 0.0f, 0.0f, -3.000025988f);
+        SetPartScale(p, 0.003748999909f);
     }
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
+    SetPartAngles(p, 0, 0, 0);
     return 1;
 }
 
@@ -74,12 +58,5 @@ int macalania_spring3_floatmove_update(Slot80 *p)
     sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 10), 1);
-    }
-    return 1;
+    return RunLoopingPart(p, 10);
 }

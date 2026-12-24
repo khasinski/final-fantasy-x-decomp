@@ -29,7 +29,7 @@ CASES = {n: call(n, k) for k, names in {
     "pppp": "VU0_LERP3_256",
     "ppf": """VU0_SCALE_XYZ RC_VEC3_SCALE VU0_KE_SCALE_XYZ VU0_KE_SCALE_XYZW VU0_SCALE_XYZ_VF1 VU0_SCALE_XYZ_VF31
               vu0_scale_xyz_vf4""",
-    "pf": "VU0_ABM_PERSP_DIV VU0_SCALE_XYZW_VF1_INPLACE VU0_DIV_XYZ_INPLACE VU0_SCALE_XYZ_BITS_INPLACE vu0_scale_xyz_vf31",
+    "pf": "VU0_SCALE_XYZW_VF1_INPLACE VU0_DIV_XYZ_INPLACE VU0_SCALE_XYZ_BITS_INPLACE vu0_scale_xyz_vf31",
     "pppff": "VU0_WEIGHTED_BLEND_XYZ", "phh": "MMI_MUL_COLOR mmi_add_s16x4 VU0_ABM_PACK_XY_OFS", "pii": "mmi_add_s32x4",
     "ph": "VU0_ABM_PACK_XYZ1 VU0_ABM_PACK_XY_FIX12", "Fp": "VU0_LENGTH_XYZ_A3", "Fpp": "VU0_ABM_DIST2 VU0_DISTANCE_XYZ_VF9",
     "Ff": "VU0_SQRT VU0_ABM_SQRT", "If": "VU0_FTOI0 VU0_ABM_FTOI0", "F": "VU0_RAND_UNIT",
@@ -165,6 +165,7 @@ CASES.update({
     "OVL_LQ_A3_IN2": ("pp", "OVL_LQ_A3_IN2(a0, a1); OVL_SQ_A3_IN2(a0, a1);"),
     "OVL_COPY_VEC_A3_IN3": call("OVL_COPY_VEC_A3_IN3", "ppp"),
     "OVL_COPY_VEC2_A3": call("OVL_COPY_VEC2_A3", "pppp"),
+    "OVL_COPY_VEC_VF31_M": call("OVL_COPY_VEC_VF31_M", "pp"),
     "OVL_COPY_ROW": ("pp", "OVL_COPY_ROW(a0, 0x20, a1);"),
     "OVL_COPY_ROW_2": ("pp", "OVL_COPY_ROW_2(a0, 0x20, 0x30, a1);"),
     "OVL_LENGTH_XYZ_VF31": call("OVL_LENGTH_XYZ_VF31", "Fp"),
@@ -373,7 +374,7 @@ CASES.update({
     "OPP_COPY_MATRIX": call("OPP_COPY_MATRIX", "pp"),
     "OPP_ZERO_TWO_MATRICES": call("OPP_ZERO_TWO_MATRICES", "pp"),
     "OPP_PACK_COLOR": ("Xp", "T_SEL(OPP_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
-    "OPP_CLAMP_ALPHA": ("ppu", "T_SEL(OPP_CLAMP_ALPHA(a0, 0, a1, a2), a1[7] = vu0m_clamp_byte(T_F(a0, 0x3C)));"),
+    "OPP_CLAMP_ALPHA": ("ppu", "OPP_CLAMP_ALPHA(SLOT(a0), 0, (ShapeDrawParams *)a1, a2);"),
     "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pb"),
     "OPP_LOAD_FTOI0": ("Xp", "T_SEL(OPP_LOAD_FTOI0(a0, a1, pos[0]), a0 = vu0m_ftoi(T_F(a1, 0x90)));"),
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
@@ -403,6 +404,7 @@ CASES.update({
                          "T_SEL(OPP_ANM_ADD_LERP(a0), vu0m_anm_add_lerp(a0 + 0xC0, a0 + 0xD0)); T_STORE3(16, a2);"),
     "OPP_ANM_MATRIX": ("pppt", "T_LOAD(16, a2); T_SEL(OPP_ANM_MATRIX(a0, a1, a3), "
                        "vu0m_anm_matrix(a1 + 0x80, a1 + 0x40, a1 + 0x2C0, (float *)a3, T_H(a0, 0x3C), T_H(a0, 0xC)));"),
+    "op_store_rgba_words": ("pb", "int v; LOAD_WORD(v, 4, a1); op_store_rgba_words((u_long128 *)(a0 + 32), v);"),
     "MMI_EXPAND_U8X4": ("p", "T_SEL(u_long128 q; MMI_EXPAND_U8X4(q, 0x12F48056), u_long128 q; MMI_EXPAND_U8X4(q, 0x12F48056)); T_STOREQ(q, a0);"),
     "MIPS_CVT_W_S": ("Xf", "T_SEL(MIPS_CVT_W_S(a0, a1), a0 = vu0m_ftoi(a1));"),
     "VU0_UNIT_MATRIX_VF4": call("VU0_UNIT_MATRIX_VF4", "p"),
@@ -410,15 +412,12 @@ CASES.update({
     "VU0_ABM_LOAD_PRODUCT": ("pphp", "VU0_ABM_LOAD_PRODUCT(a0, a1); VU0_ABM_XFORM_XY4(a3, a2);"),
     "VU0_ABM_MUL_MATRIX_SPLIT": call("VU0_ABM_MUL_MATRIX_SPLIT", "ppp"),
     "VU0_ABM_PERSP_DIV_TO": call("VU0_ABM_PERSP_DIV_TO", "ppf"),
-    "VU0_ABM_PERSP_DIV_V1": call("VU0_ABM_PERSP_DIV_V1", "pf"),
-    "VU0_ABM_PERSP_DIV_TMP": call("VU0_ABM_PERSP_DIV_TMP", "pfu"),
     "VU0_ABM_PERSP_DIV_Q": ("pfF", "VU0_ABM_PERSP_DIV_Q(a0, a1, a2);"),
     "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),
     "VU0_ABM_FTOI4_XY_SRC_FIRST": call("VU0_ABM_FTOI4_XY_SRC_FIRST", "pp"),
     "VU0_ABM_SCALE_ST": call("VU0_ABM_SCALE_ST", "ppf"),
     "VU0_ABM_LENGTH_XYZ": call("VU0_ABM_LENGTH_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ": call("VU0_ABM_NORMALIZE_XYZ", "Fp"),
-    "VU0_ABM_NORMALIZE_XYZ_SPLIT": call("VU0_ABM_NORMALIZE_XYZ_SPLIT", "Fp"),
     "VU0_ABM_SQRT_SPLIT": call("VU0_ABM_SQRT_SPLIT", "Ff"),
     "VU0_ABM_CLIP_XY": ("Xp", "VU0_ABM_CLEAR_LOW(); VU0_ABM_CLIP_XY(a0, a1, 0x4220000041A00000ULL); a0 &= 0xC0;"),
     "VU0_ABM_RANGE_XY": ("Xp", "VU0_ABM_SET_LOW(0xC2200000C1A00000ULL); VU0_ABM_RANGE_XY(a0, a1, 0x4220000041A00000ULL); a0 &= 0xC0;"),
@@ -1467,7 +1466,7 @@ class Program:
                     ops.append(env[e])
                     outs.append(e)
                     continue
-                memory = re.fullmatch(r"\*\s*\(float \*\)\s*(\w+)", e) if m[1] == "m" else None
+                memory = re.fullmatch(r"\*\s*(?:\(float \*\)\s*)?(\w+)", e) if "m" in m[1] else None
                 if memory:
                     ops.append(list(env[memory[1]]))
                     continue

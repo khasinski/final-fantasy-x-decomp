@@ -42,6 +42,9 @@ enum {
     OMD_REGION_CLAMP = 0x10          /* clamp to the area in the request */
 };
 
+/* OmdPrimH.ptype: the types OMD_G3 to OMD_GT4L, or the mark behind the last group */
+enum { OMD_PRIM_TEXTURED = 0x2 /* bit of the types with TEX0 */, OMD_PRIM_TYPE_MASK = 0x7, OMD_PRIM_END = -1 };
+
 /* Types of the groups with a header of three quadwords (OmdExtendedGroup), besides MDC_TRIANGLE_GROUP */
 enum { OMD_EXTENDED_G3 = 0x20, OMD_EXTENDED_GT3 = 0x22 };
 
@@ -78,6 +81,7 @@ enum {
 #define MODEL_REGS_VERTEX 0x41ULL
 #define MODEL_REGS_TRI 0x414141ULL
 #define MODEL_REGS_QUAD 0x41414141ULL
+#define MODEL_REGS_SPRITE 0x441ULL /* one colour, two corners */
 #define MODEL_REGS_TEX_VERTEX 0x412ULL
 #define MODEL_REGS_TEX_TRI 0x412412412ULL
 #define MODEL_REGS_TEX_QUAD 0x412412412412ULL
@@ -86,8 +90,10 @@ enum {
 /* TEX0 in two words: the texture base at bit 0 of the first, the palette base at bit 5 of the second */
 #define TEX0_BASE_MASK 0x3FFF
 #define TEX0_CBP_SHIFT 5
+#define TEX0_CBP_SHIFT64 (32 + TEX0_CBP_SHIFT) /* in the whole register */
 #define TEX0_CBP_MASK (TEX0_BASE_MASK << TEX0_CBP_SHIFT)
 
+#define GS_ZBUF_ZMSK (1ULL << 32) /* do not write the depth */
 #define GS_CLAMP_REPEAT 0ULL
 #define GS_CLAMP_EDGE SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0) /* clamp s and t */
 #define GS_TEST_ALPHA_ONLY SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1) /* pass every alpha above 0 at any depth */
@@ -120,7 +126,7 @@ s32 op_md_size_get(void *model)
 
     while (1) {
         s32 size;
-        s32 type;
+        s32 type; /* then the size of one record of the type */
         s32 count;
         s32 bytes;
 
@@ -128,14 +134,14 @@ s32 op_md_size_get(void *model)
         case MDC_TRIANGLE_GROUP:
         case OMD_EXTENDED_G3:
             return 0;
-        case 0xF0:
+        case OMD_PRIM_END & 0xF0:
             group++;
             size = (u8 *)group - (u8 *)hdr;
             size += hdr->vc * 6;
             size += hdr->nc * 6;
             return (size + 0xF) & 0x7FFFFFF0;
         }
-        type = (u8)group->ptype & 7;
+        type = (u8)group->ptype & OMD_PRIM_TYPE_MASK;
         count = group->pc;
         type = g_OpMdPrimSizeTable[type];
         bytes = type * count;
@@ -191,14 +197,15 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
     s32 records;
 
     OP_TEX0_BASES(tbp, cbp, tex0);
+    /* the lowest bases, as distances from the ones in tex0 */
     group = model->prim;
     firstGroup = group;
     minCbp = TEX0_BASE_MASK;
     minTbp = TEX0_BASE_MASK;
     while (1) {
         type = (u8)group->ptype;
-        if (group->ptype != -1) {
-            if (type & 2) {
+        if (group->ptype != OMD_PRIM_END) {
+            if (type & OMD_PRIM_TEXTURED) {
                 base = group->tex0.halves[0] & TEX0_BASE_MASK;
                 base -= tbp;
                 if (base < minTbp) {
@@ -210,7 +217,7 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
                     minCbp = base;
                 }
             }
-            recordSize = g_OpMdPrimSizeTable[type & 7];
+            recordSize = g_OpMdPrimSizeTable[type & OMD_PRIM_TYPE_MASK];
             records = group->pc;
             group = (OmdPrimH *)(recordSize * records + (u8 *)group);
             group++;
@@ -219,13 +226,14 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
         }
     }
 
+    /* take the distances off the textures between firstTbp and lastTbp */
     group = firstGroup;
     while (1) {
         moveType = (u8)group->ptype;
-        if (group->ptype == -1) {
+        if (group->ptype == OMD_PRIM_END) {
             return;
         }
-        if (moveType & 2) {
+        if (moveType & OMD_PRIM_TEXTURED) {
             base = group->tex0.halves[0] & TEX0_BASE_MASK;
             if (base >= firstTbp && base <= lastTbp) {
                 base = base - minTbp;
@@ -241,7 +249,7 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
                 group->tex0.words[1] = (group->tex0.words[1] & ~TEX0_CBP_MASK) | (base << TEX0_CBP_SHIFT);
             }
         }
-        recordSize = g_OpMdPrimSizeTable[moveType & 7];
+        recordSize = g_OpMdPrimSizeTable[moveType & OMD_PRIM_TYPE_MASK];
         records = group->pc;
         group = (OmdPrimH *)(recordSize * records + (u8 *)group);
         group++;
@@ -253,7 +261,8 @@ void op_md_tex0_change(OmdH *model, u64 tex0) {
     op_md_tex0_change_limit(model, tex0, 0, TEX0_BASE_MASK + 1);
 }
 
-/* DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
+/* op_md_tex0_change with the two bases as numbers instead of a TEX0.
+ * DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
 void op_md_tex0_change_tbp_cbp(OmdH *model, u16 tbp, u16 cbp) {
     register u64 tbpBits __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
     register u64 cbpBits __asm__("$3"); /* DEBT(REG): shift CBP in v1 without clobbering a2 */
@@ -262,12 +271,13 @@ void op_md_tex0_change_tbp_cbp(OmdH *model, u16 tbp, u16 cbp) {
     tbpBits = tbp & TEX0_BASE_MASK;
     __asm__(""); /* DEBT(ORDER): mask the texture base before the palette base */
     cbpBits = cbp & TEX0_BASE_MASK;
-    tex0 = tbpBits | (cbpBits << 37);
+    tex0 = tbpBits | (cbpBits << TEX0_CBP_SHIFT64);
     __asm__("" : : "r"(tbp), "r"(cbp)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
     op_md_tex0_change(model, tex0);
 }
 
-/* DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
+/* The same for the textures between firstTbp and lastTbp.
+ * DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
 void op_md_tex0_change_limit_tbp_cbp(OmdH *model, u16 tbpArg, u16 cbpArg, u16 firstTbp, u16 lastTbp) {
     u64 tbp = tbpArg;
     u64 cbp = cbpArg;
@@ -279,7 +289,7 @@ void op_md_tex0_change_limit_tbp_cbp(OmdH *model, u16 tbpArg, u16 cbpArg, u16 fi
     tbpBits = tbp & TEX0_BASE_MASK;
     __asm__(""); /* DEBT(ORDER): mask the texture base before the palette base */
     cbpBits = cbp & TEX0_BASE_MASK;
-    tex0 = tbpBits | (cbpBits << 37);
+    tex0 = tbpBits | (cbpBits << TEX0_CBP_SHIFT64);
     __asm__("" : : "r"(tbp), "r"(cbp)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
     op_md_tex0_change_limit(model, tex0, firstTbp, lastTbp);
 }
@@ -292,13 +302,13 @@ void op_md_tex0_reset(void *model, u64 tex0)
     while (1) {
         register u8 type __asm__("$4"); /* DEBT(REG): keep the type in a0 across the TEX0 stores */
         u32 highWord;
-        if (group->ptype == -1) {
+        if (group->ptype == OMD_PRIM_END) {
             return;
         }
         type = (u8)group->ptype;
         /* DEBT(FAKE): reproduce the in-loop split and stores. EE GCC hoists both halves in C. */
         OP_STORE_TEX0(group, tex0, highWord);
-        group = (OmdPrimH *)(g_OpMdPrimSizeTable[type & 7] * group->pc + (u8 *)group) + 1;
+        group = (OmdPrimH *)(g_OpMdPrimSizeTable[type & OMD_PRIM_TYPE_MASK] * group->pc + (u8 *)group) + 1;
     }
 }
 
@@ -314,11 +324,11 @@ void op_md_tex0_remap(void *model, u16 oldTbp, u16 oldCbp, u16 newTbp, u16 newCb
 
     group = ((OmdH *)model)->prim;
     while (1) {
-        if (group->ptype == -1) {
+        if (group->ptype == OMD_PRIM_END) {
             return;
         }
-        type = (u8)group->ptype & 7;
-        if (type & 2) {
+        type = (u8)group->ptype & OMD_PRIM_TYPE_MASK;
+        if (type & OMD_PRIM_TEXTURED) {
             word = group->tex0.words[0];
             base = word & TEX0_BASE_MASK;
             if (base == oldTbp) {
@@ -334,6 +344,7 @@ void op_md_tex0_remap(void *model, u16 oldTbp, u16 oldCbp, u16 newTbp, u16 newCb
     }
 }
 
+/* Not 0 would make the drawers leave the model out. Always 0 in this version. */
 s32 op_md_packet_size_check(OmdH *model, u8 *packet, int count) {
     return 0;
 }
@@ -411,19 +422,13 @@ next##corner:
 void op_ffxlight_to_omdlight(u8 *colors, u8 *directions, u32 *ambient)
 {
     float color[4] __attribute__((aligned(16)));
-    u32 oneBits;
     u32 packed;
 
     Sg_LightGetDir(0, directions);
     Sg_LightGetDir(1, directions + 0x10);
     Sg_LightGetDir(2, directions + 0x20);
     MMI_SQ_ZERO(0x30, directions);
-    oneBits = 0x3F800000;
     op_light_flip_directions(directions);
-    *(u32 *)(directions + 0x0C) = oneBits;
-    *(u32 *)(directions + 0x1C) = oneBits;
-    __asm__(""); /* DEBT(ORDER): without it the third w is stored first */
-    *(u32 *)(directions + 0x2C) = oneBits;
     Sg_LightGetColor(0, colors);
     Sg_LightGetColor(1, colors + 0x10);
     Sg_LightGetColor(2, colors + 0x20);
@@ -517,8 +522,7 @@ OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr)
     draw->head.blend.reg = GS_REG_ALPHA_1;
     draw->zbuf = copy->flags & MODEL_REQ_MODEL_ZBUF ? g_OpMdGsEnvPacket.zbuf.quad : g_GsEnvInitPacket.zbuf.quad;
     if (omd->flag & OMD_REGION_CLAMP) { /* clamp to the region of the request */
-        draw->clamp.data = 0xA | (u64)(u16)req->left << 4 | (u64)(u16)req->right << 14 | (u64)(u16)req->top << 24
-                           | (u64)(u16)req->bottom << 34;
+        draw->clamp.data = SCE_GS_SET_CLAMP(2, 2, (u16)req->left, (u16)req->right, (u16)req->top, (u16)req->bottom);
     } else {
         draw->clamp.data = omd->flag & OMD_TEXTURE_REPEAT ? GS_CLAMP_REPEAT : GS_CLAMP_EDGE;
     }
@@ -540,6 +544,7 @@ extern u8 g_OpMdEtcPacket[];
 extern u_long128 g_OpMdEtcLightMarkerColors[];
 extern u8 g_OpMdEtcLightColors[];
 
+#define ETC_PACKETS ((u8 *)0x6C00000) /* fixed address, 108 MB: only the 128 MB of a development unit reach that far */
 #define ETC_LIGHT_RADIANS(a) ((a) * 3.1415920257568359375f * 0.00048828125f)
 
 /* a square on the screen where a light stands */
@@ -608,7 +613,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     buffer = (float *)g_OpMdEtcPacket;
     chain = (EtcMarkerPacket *)buffer;
     chain->gif[0] = SCE_GIF_SET_TAG(4, 1, 1, GS_PRIM_SPRITE, 0, 3);
-    chain->gif[1] = 0x441; /* RGBAQ and two corners (XYZF2) */
+    chain->gif[1] = MODEL_REGS_SPRITE;
     marker = chain->markers;
     sceVu0RotTransPers(chain->markers[0].corner[0], transform, light0, 0);
     sceVu0RotTransPers(chain->markers[1].corner[0], transform, light1, 0);
@@ -638,7 +643,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     block.request.lightColors = (Vec4 *)g_OpMdEtcLightColors;
     block.request.lightPositions = (Vec4 *)g_OpMdEtcLightPositions;
     block.request.localMatrix = local;
-    block.request.packet = (u8 *)0x6C00000;
+    block.request.packet = ETC_PACKETS;
     __builtin_memset(&block.request.geometry, 0, sizeof(ModelGeometry));
     block.request.x40 = 0;
     op_md_chara_path3(model, &block.request);
@@ -668,12 +673,12 @@ extern s32 g_Op1MdDrawSavedRa;
 extern u8 g_OpCameraMatrix[];
 extern u8 g_OpScreenMatrix[];
 void op_mul_m(void *a, void *b, void *c);
-u8 *op_md_path3_clip(OmdH *a, OpMdDrawReq *req);
-u8 *op_md_path3_fog(OmdH *a, OpMdDrawReq *req);
-u8 *op_md_prim_ot_fog(OmdH *a, OpMdDrawReq *req);
-u8 *op_md_prim_ot(OmdH *a, OpMdDrawReq *req);
-u8 *op_md_one8_fog(OmdH *a, OpMdDrawReq *req);
-u8 *op_md_one8(OmdH *a, OpMdDrawReq *req);
+u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *req);
+u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req);
+u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *req);
+u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *req);
+u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req);
+u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req);
 
 /* Draws one model with the renderer that the flags of the request ask for. Returns the next free address for packets. */
 u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
@@ -842,6 +847,12 @@ static inline u16 opTextureBase(const u16 *base) { return *base; }
 static inline u32 opUvOffset(const s32 *offset) { return *offset; }
 static inline u32 opTex0Word(const u32 *words, int index) { return words[index]; }
 
+/* The two words of TEX0 for a group: its own TEX0, with the texture and palette base moved by the offsets of the request */
+#define MODEL_TEX0_LOW(prim, request) \
+    (opTex0Word((prim)->tex0.words, 0) + opTextureBase(&(request)->textureOffsets.base.texture))
+#define MODEL_TEX0_HIGH(prim, request) \
+    (opTex0Word((prim)->tex0.words, 1) + (opTextureBase(&(request)->textureOffsets.base.palette) << TEX0_CBP_SHIFT))
+
 #include "op_md_vu0.h"
 
 /* DEBT(CAST): The quad paths save a raw packet word on the stack.
@@ -854,8 +865,8 @@ static inline u32 modelPacketWord(const u8 *scratch)
 /* Shared setup helpers for the duplicated OMD model renderer paths. */
 #define OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2) \
     { \
-        register u32 col __asm__("$6") = (reqBuf)->color.packed; /* DEBT(REG): feed the VU0 color unpack from the original register. */ \
-        OP_MD_UNPACK_COLOR_SPECULAR(reqBuf, col, spr2); \
+        OP_MD_UNPACK_COLOR_STORE((reqBuf)->color.packed, spr2); \
+        OP_MD_UNPACK_SPECULAR(&(reqBuf)->specular, spr2); \
     }
 
 #define OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf) \
@@ -863,6 +874,14 @@ static inline u32 modelPacketWord(const u8 *scratch)
         u32 scrollU = opUvOffset(&(reqBuf)->uv.offset.u); \
         u32 scrollV = opUvOffset(&(reqBuf)->uv.offset.v); \
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr2, texTab, scrollU, scrollV); \
+    }
+
+#define OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, texTab, reqBuf) \
+    { \
+        u32 *sizeTable = (texTab); \
+        u32 scrollU = opUvOffset(&(reqBuf)->uv.offset.u); \
+        u32 scrollV = opUvOffset(&(reqBuf)->uv.offset.v); \
+        OP_MD_OT_UV_SCROLL(spr2, sizeTable, scrollU, scrollV); \
     }
 
 #define OP_MD_ADD_STAT_S8(field, cnt) \
@@ -900,7 +919,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x150 stack frame */
     u8 mtxBuf[0x80]; /* the lights relative to the model */
     u32 savedPacket; /* address of the packets, for OP_MD_DRAW_OT_QUAD_TEX* */
-    u8 *reqPtr = (u8 *)reqArg;
+    u8 *reqPtr = (u8 *)reqArg; /* the request as given, then its copy in the scratchpad */
     u8 *spr2;
     u8 *vtxBuf;
     register u8 *spr __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -930,6 +949,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = nextSpr;
     }
 
+    /* the request, copied to the scratchpad and completed */
     opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     MODEL_CLEAR_COUNTERS(spr2);
@@ -938,6 +958,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
+    /* transformed vertices and lit normals in the work buffer, 16 bytes each */
     {
         s32 vertexCount = omd->vc;
         u8 *vertices = reqBuf->workBuffer;
@@ -946,7 +967,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         u8 *normalRows;
         u8 *vertexRows;
         s32 primOffset;
-        register u32 blendOverride __asm__("$5");
+        register u32 blendOverride __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
         MODEL_RENDER(spr)->vertices = vertices;
         MODEL_ROWS(spr)->normals = normals;
         flags = reqBuf->flags;
@@ -991,7 +1012,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             blendOverride = reqBuf->drawId;
         }
 
-    gs_setup:
+    gs_setup: /* the settings of the model, the same in every packet */
         {
             GsEnvPacket *initEnv;
             GsEnvPacket *packetEnv;
@@ -1031,44 +1052,40 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         }
     }
 
+    /* one case per type of group, up to the end mark */
     {
-        u32 ptByte = (u8)prim->ptype;
+        u32 ptByte = (u8)prim->ptype; /* type of the group, read before the wait for its predecessor */
         OP_MD_WAIT_SPR_DMA(ptByte);
     next_prim:
         switch ((s8)ptByte) {
-            case OMD_G3:
-            case OMD_G3L:
-                MODEL_DRAW(spr)->dma[0] = DMA_TAG_NEXT(9);
-                MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 8);
-                MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_AFTER_AD(2, MODEL_REGS_TRI);
-                count = prim->pc;
-                g_OpDrawStats.submittedTriangles += count;
-                {
-                    s32 type = prim->ptype;
-                    prim++;
-                    if (type == OMD_G3L) {
-                        goto lit_tri_untex; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
+        case OMD_G3:
+        case OMD_G3L:
+            MODEL_DRAW(spr)->dma[0] = DMA_TAG_NEXT(9);
+            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 8);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_AFTER_AD(2, MODEL_REGS_TRI);
+            count = prim->pc;
+            g_OpDrawStats.submittedTriangles += count;
+            {
+                s32 type = prim->ptype;
+                prim++;
+                if (type == OMD_G3L) {
+                    goto lit_tri_untex; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr2, vtxBuf);
-                __asm__("" : : "m"(g_OpScratchStackIdx)); /* DEBT(ORDER): Weight the scratch index over the draw counters so its address stays in fp. */
-                ptByte = (u8)prim->ptype;
-                goto tail_0; /* DEBT(GOTO): preserve ee-gcc CFG */
+            }
+            OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr2, vtxBuf);
+            __asm__("" : : "m"(g_OpScratchStackIdx)); /* DEBT(ORDER): Weight the scratch index over the draw counters so its address stays in fp. */
+            ptByte = (u8)prim->ptype;
+            goto tail_0; /* DEBT(GOTO): preserve ee-gcc CFG */
 
         case OMD_GT3:
         case OMD_GT3L:
             MODEL_DRAW(spr)->dma[0] = DMA_TAG_NEXT(13);
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 12);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_AFTER_AD(3, MODEL_REGS_TEX_TRI);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
-            {
-                u32 *texTab = g_OpTexSizeTable;
-                u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-                u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-                OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
-            }
+            OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
             count = prim->pc;
             g_OpDrawStats.submittedTriangles += count;
             {
@@ -1105,15 +1122,10 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = DMA_TAG_NEXT(16);
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 15);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_AFTER_AD(3, MODEL_REGS_TEX_QUAD);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
-            {
-                u32 *texTab = g_OpTexSizeTable;
-                u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-                u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-                OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
-            }
+            OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
             count = prim->pc;
             {
                 register s32 submitted __asm__("$3") = g_OpDrawStats.submittedQuads; /* DEBT(REG): keep the submitted count in $3 across the adjacent packet operations. */
@@ -1216,7 +1228,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
     volatile u32 savedPacket; /* DEBT(FAKE): volatile only keeps the store, the packet word is never read back */
-    u8 *reqPtr = (u8 *)reqArg;
+    u8 *reqPtr = (u8 *)reqArg; /* the request as given, then its copy in the scratchpad */
     register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *spr;
     register u8 *vtxBuf __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1244,6 +1256,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = nextSpr;
     }
 
+    /* the request, copied to the scratchpad and completed */
     opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     MODEL_CLEAR_COUNTERS(spr2);
@@ -1252,6 +1265,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
+    /* transformed vertices and one fog value for each in the work buffer, 16 bytes each */
     {
         register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
         register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1264,6 +1278,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
         fogBuf = fog;
     }
 
+    /* the settings of the model, the same in every packet */
     {
         GsEnvPacket *initEnv;
         GsEnvPacket *packetEnv;
@@ -1293,8 +1308,10 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
         OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
         MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
     }
+
+    /* one case per type of group, up to the end mark */
     {
-        u32 ptByte = (u8)prim->ptype;
+        u32 ptByte = (u8)prim->ptype; /* type of the group, read before the wait for its predecessor */
         OP_MD_WAIT_SPR_DMA(ptByte);
     next_prim:
         switch ((s8)ptByte) {
@@ -1313,15 +1330,10 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = DMA_TAG_NEXT(13);
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED | GS_PRIM_FOG, 12);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_AFTER_AD(3, MODEL_REGS_TEX_TRI);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
-            {
-                u32 *texTab = g_OpTexSizeTable;
-                u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-                u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-                OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
-            }
+            OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
             count = prim->pc;
             g_OpDrawStats.submittedTriangles += count;
             prim++;
@@ -1344,15 +1356,10 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = DMA_TAG_NEXT(16);
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED | GS_PRIM_FOG, 15);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_AFTER_AD(3, MODEL_REGS_TEX_QUAD);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
-            {
-                u32 *texTab = g_OpTexSizeTable;
-                u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-                u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-                OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
-            }
+            OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
             count = prim->pc;
             {
                 register s32 submitted __asm__("$3") = g_OpDrawStats.submittedQuads; /* DEBT(REG): the packet word below takes $2 */
@@ -1448,6 +1455,7 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
+    /* transformed vertices and lit normals in the work buffer, 16 bytes each */
     {
         u8 *vertices = reqBuf->workBuffer;
         u8 *normals;
@@ -1494,6 +1502,7 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
                 }
             }
         } else {
+            /* four point lights: the light depends on the position, so vertices and normals go together */
             u32 modelFlags = omd->flag;
             u8 *vertexDst = vertices;
             normalDst = normals;
@@ -1550,9 +1559,9 @@ next_prim:
     case OMD_GT3L:
         {
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
         {
@@ -1589,9 +1598,9 @@ next_prim:
     case OMD_GT4L:
         {
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
         count = prim->pc;
@@ -1632,16 +1641,11 @@ next_prim:
         }
         {
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         }
-        {
-            u32 *sizeTable = g_OpTexSizeTable;
-            u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-            u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-            OP_MD_OT_UV_SCROLL(spr2, sizeTable, scrollU, scrollV);
-        }
+        OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         {
             u64 secondTex0;
             MODEL_DRAW(spr)->dma[0] = DMA_TAG_END(6);
@@ -1726,6 +1730,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
         stack[idx] = spr + MODEL_SCRATCH_SIZE;
     }
     reqBuf = &MODEL_RENDER(spr)->state.request;
+    /* the request, copied to the scratchpad and completed */
     opMdCopyRequest(reqBuf, (u8 *)req);
     req = reqBuf;
     MODEL_CLEAR_COUNTERS(spr2);
@@ -1749,6 +1754,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
     }
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
+    /* transformed vertices and one fog value for each in the work buffer, 16 bytes each */
     {
         register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
         register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1761,6 +1767,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
         fogBuf = fog;
     }
 
+    /* the settings of the model */
     initEnv = &g_GsEnvInitPacket;
     packetEnv = &g_OpMdGsEnvPacket;
     prim = (OmdPrimH *)((u8 *)omd + omd->pa);
@@ -1807,8 +1814,8 @@ next_prim:
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED | GS_PRIM_FOG, 9);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
@@ -1829,8 +1836,8 @@ next_prim:
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED | GS_PRIM_FOG, 12);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -2062,11 +2069,11 @@ next_prim:
     case OMD_GT3L:
         {
             u64 registerList = MODEL_REGS_TEX_VERTEX;
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_VERTEX_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 3);
             MODEL_RENDER(spr)->primitiveTag.registers = registerList;
             MODEL_RENDER(spr)->clipTag.control = MODEL_VERTEX_TAG(MODEL_CLIPPED | GS_PRIM_TEXTURED, 3);
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             MODEL_RENDER(spr)->clipTag.registers = registerList;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
@@ -2093,11 +2100,11 @@ next_prim:
     case OMD_GT4L:
         {
             u64 registerList = MODEL_REGS_TEX_VERTEX;
-            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_VERTEX_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 3);
             MODEL_RENDER(spr)->primitiveTag.registers = registerList;
             MODEL_RENDER(spr)->clipTag.control = MODEL_VERTEX_TAG(MODEL_CLIPPED | GS_PRIM_TEXTURED, 3);
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
             MODEL_RENDER(spr)->clipTag.registers = registerList;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
@@ -2262,9 +2269,9 @@ next_prim:
     case OMD_GT3:
     case OMD_GT3L:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
@@ -2291,9 +2298,9 @@ next_prim:
     case OMD_GT4:
     case OMD_GT4L:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -2353,6 +2360,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
         stack[idx] = spr + MODEL_SCRATCH_SIZE_OT;
     }
     reqBuf = &MODEL_RENDER(spr)->state.request;
+    /* the request, copied to the scratchpad and completed */
     opMdCopyRequest(reqBuf, (u8 *)req);
     req = reqBuf;
     MODEL_CLEAR_COUNTERS(spr2);
@@ -2363,6 +2371,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
     }
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
+    /* transformed vertices and one fog value for each in the work buffer, 16 bytes each */
     {
         register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
         register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -2375,6 +2384,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
         fogBuf = fog;
     }
 
+    /* the settings of the model */
     initEnv = &g_GsEnvInitPacket;
     packetEnv = &g_OpMdGsEnvPacket;
     {
@@ -2428,8 +2438,8 @@ next_prim:
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED | GS_PRIM_FOG, 9);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
@@ -2449,8 +2459,8 @@ next_prim:
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED | GS_PRIM_FOG, 12);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -2520,16 +2530,15 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
     OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.points);
 
     {
-        register u32 color __asm__("$7") = reqBuf->color.packed; /* DEBT(REG): feed the VU0 color unpack from the original register. */
-        OP_MD_UNPACK_COLOR(color);
-    }
-    OP_MD_STORE_COLOR(spr2);
-    {
-        u32 fog = op_ffxambient_to_omdambient();
-        u32 *specular = &reqBuf->specular;
-        u32 level = reqBuf->baseLevel;
+        u32 color = reqBuf->color.packed; /* then the light of the scene */
+        u32 *specular;
+        u32 level;
 
-        OP_MD_INIT_FOG_SPECULAR(specular, level, fog, spr2);
+        OP_MD_UNPACK_COLOR_STORE(color, spr2);
+        color = op_ffxambient_to_omdambient();
+        specular = &reqBuf->specular;
+        level = reqBuf->baseLevel;
+        OP_MD_INIT_FOG_SPECULAR(specular, level, color, spr2);
     }
 
     /* two rows per vertex in the work buffer, the normals behind them */
@@ -2605,13 +2614,9 @@ next_prim:
 
     case MDC_TRIANGLE_GROUP:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED | GS_PRIM_FOG, 9);
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        {
-            register u32 palette __asm__("$3") = opTextureBase(&reqBuf->textureOffsets.base.palette); /* DEBT(REG): the texture offset gets $4 */
-
-            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (palette << 5);
-        }
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_UNPACK_PRIM_COLOR(prim, spr2);
         OP_MD_UV_SCROLL_AND_KICK_STATE(reqBuf, spr2);
         g_OpDrawStats.submittedTriangles += prim->pc;
@@ -2774,6 +2779,7 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
     MODEL_CLEAR_COUNTERS(spr2);
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
+    /* transformed vertices in the work buffer, 16 bytes each; the place of the normals stays empty */
     {
         u8 *vertices = reqBuf->workBuffer;
 
@@ -2800,6 +2806,7 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
         }
     }
 
+    /* the packets around the model: setup changes TEST, FRAME and ZBUF, restore has the usual values */
     MODEL_GS(spr)->setup.dma[0] = DMA_TAG_END(4);
     MODEL_GS(spr)->setup.dma[1] = 0ULL;
     MODEL_GS(spr)->setup.gif[0] = MODEL_AD_TAG(3);
@@ -2822,7 +2829,7 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
     MODEL_GS(spr)->restore.zbuf = gsEnvQuad(&env->zbuf);
 
     op_gif_dma_wait();
-    sceDmaSend(g_OpDmaGif, (void *)((uptr)spr + (0x80000000U + offsetof(ModelGsScratch, setup))));
+    sceDmaSend(g_OpDmaGif, (void *)((uptr)&MODEL_GS(spr)->setup + DMA_SCRATCHPAD_ADDR(0)));
 
     prim = omdPrimitives(omd);
     vtxBuf = MODEL_RENDER(spr)->vertices;
@@ -2843,9 +2850,9 @@ next_prim:
 
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
@@ -2865,9 +2872,9 @@ next_prim:
 
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
-        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         prim++;
@@ -2891,7 +2898,7 @@ next_prim:
     g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
     op_gif_dma_wait();
-    sceDmaSend(g_OpDmaGif, (void *)((uptr)spr + (0x80000000U + offsetof(ModelGsScratch, restore))));
+    sceDmaSend(g_OpDmaGif, (void *)((uptr)&MODEL_GS(spr)->restore + DMA_SCRATCHPAD_ADDR(0)));
     op_gif_dma_wait();
     value = g_OpScratchStackIdx;
     value--;
@@ -3059,7 +3066,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
                 }
                 hdr->body.override.zbuf.reg = GS_REG_ZBUF_1;
                 if (flags & SHAPE_DRAW_Z_WRITE) {
-                    hdr->body.override.zbuf.data = env->zbuf.ad.data & 0xFFFFFFFEFFFFFFFFULL;
+                    hdr->body.override.zbuf.data = env->zbuf.ad.data & ~GS_ZBUF_ZMSK;
                 } else {
                     hdr->body.override.zbuf.data = env->zbuf.ad.data;
                 }
@@ -3093,7 +3100,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
 
             qwc = (s32)(cursor - (u8 *)hdr) / 16;
             if (flags & SHAPE_DRAW_PATH3) {
-                hdr->dma = qwc + 0x6FFFFFFF; /* DMA_TAG_END(qwc - 1): the tag itself does not count */
+                hdr->dma = (s32)DMA_TAG_END(0) + (qwc - 1); /* the tag itself does not count */
                 op_gif_dma_wait();
                 sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(hdr));
                 op_gif_dma_wait();

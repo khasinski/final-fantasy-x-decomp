@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void AtelClearCameraMatrixFlag(void);
+int AtelClearCameraMatrixFlag(void);
 void Snd3dFootRequest(Snd3dWork *work, int b, int c);
 int AtelGetInWater(void);
 AtelSoundTable *AtelGetBinHdrSoundTable(ScrBlobQ *p);

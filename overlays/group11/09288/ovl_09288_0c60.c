@@ -1,16 +1,10 @@
 #include "ffx/oef2.h"
 #include "p8_types.h"
 
-typedef struct {
-    u8 pad00[0x2C];
-    void *w2C;
-    u8 pad30[0x10];
-} Mgr9288;
-
 extern u8 g_particle_prop_ops_cfg0[];
 extern u8 g_particle_prop_ops_cfg1[];
 extern void boss_appear_main_task(P8Task *);
-extern Mgr9288 g_particle_mgrs[];
+extern P8PppMgr g_particle_mgrs[];
 extern P8PObj g_appear_particles[];
 extern u8 *g_particle_heap_bufs[2];
 extern void *g_ppp_packet_bufs[2];
@@ -27,7 +21,7 @@ extern void effect_task_enqueue(P8Task *);
 
 s32 boss_appear_scene_init(void)
 {
-    Mgr9288 *mgr = g_particle_mgrs;
+    P8PppMgr *mgr = g_particle_mgrs;
     P8PObj *sub;
 
     g_particle_heap_bufs[0] = g_particle_heap_mem_cfg0;
@@ -35,7 +29,7 @@ s32 boss_appear_scene_init(void)
     g_particle_heap_bufs[1] = g_particle_heap_mem_cfg1;
     g_ppp_packet_bufs[1] = g_ppp_packet_mem_cfg1;
 
-    mgr->w2C = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 8, 0);
     particle_mgr_init(mgr, g_particle_prop_ops_cfg0, g_particle_heap_bufs[0], 0x80000);
     sub = g_appear_particles;
     particle_mgr_start(mgr, sub, 0, 0, 0, 0, 0.01f);
@@ -44,7 +38,7 @@ s32 boss_appear_scene_init(void)
     sub->trans.f[2] = 566.0f;
 
     mgr++;
-    mgr->w2C = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 8, 1);
+    mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 8, 1);
     sub++;
     particle_mgr_init(mgr, g_particle_prop_ops_cfg1, g_particle_heap_bufs[1], 0x80000);
     particle_mgr_start(mgr, sub, 0, 0x8C, 0, 0, 0.09f);

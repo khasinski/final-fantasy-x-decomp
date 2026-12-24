@@ -39,7 +39,7 @@ extern void MsGetMapCenter(void *);
 
 void dark_ixion_summon_camera_task(EgoTaskCall *call)
 {
-    EgoFloat4 matrix[4];        /* not used */
+    EgoFloat4 matrix[4];        /* DEBT(PADDING): nothing uses it, but the frame has its 64 bytes */
     EgoFloat4 position;
     EgoFloat4 rate;
     EgoInt4 turn;

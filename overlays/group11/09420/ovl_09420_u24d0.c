@@ -3,6 +3,8 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "random_unit.h"
+#include "ffx/oef2.h"
 
 #define SMOKE_LIFE 32
 
@@ -31,7 +33,7 @@ void anim_particle_pool_init(void *, void *, int);
 void anim_particle_pool_update(void *);
 AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 void *anim_particle_pool_draw(void *, void *, void *, float);
-void anim_particle_pool_set_forces(void *, int, float, float);
+void anim_particle_pool_set_forces(void *pool, float gravity, float drag, float *matrix);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
@@ -44,13 +46,13 @@ AnimatedParticle *geosgano_spawn_smoke_particle(AnimatedParticlePool *pool, Shap
         return 0;
     }
     p->remaining = SMOKE_LIFE;
-    p->pos[0] = center[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->pos[1] = center[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->pos[2] = center[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->velocity[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
-    p->velocity[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
-    p->velocity[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
-    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.5f + 1.0f;
+    p->pos[0] = center[0] + RANDOM_SIGNED() * 5.0f;
+    p->pos[1] = center[1] + RANDOM_SIGNED() * 5.0f;
+    p->pos[2] = center[2] + RANDOM_SIGNED() * 5.0f;
+    p->velocity[0] = RANDOM_SIGNED() * 0.3f;
+    p->velocity[1] = RANDOM_SIGNED() * 0.3f;
+    p->velocity[2] = RANDOM_SIGNED() * 0.3f;
+    p->anim.scale = RANDOM_UNIT() * 0.5f + 1.0f;
     p->anim.r = 0x12;
     p->anim.g = 0x13;
     p->anim.b = 0x10;
@@ -60,9 +62,9 @@ AnimatedParticle *geosgano_spawn_smoke_particle(AnimatedParticlePool *pool, Shap
 int geosgano_s3_smoke_init(void)
 {
     effect_debug_log(g_msg_s3_smoke_init);
-    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     anim_particle_pool_init(&g_s3_smoke_pool, g_smoke_particle_bufs[1], 100);
-    anim_particle_pool_set_forces(&g_s3_smoke_pool, 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&g_s3_smoke_pool, 0.0f, 0.0f, 0);
     return 1;
 }
 
@@ -79,9 +81,9 @@ int geosgano_s3_smoke_update(AnimatedParticlePool *pool)
             effect_debug_error(g_msg_smoke_spawn);
         }
         p->anim.scale *= 0.5f;
-        p->pos[0] = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
-        p->pos[1] = pos[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
-        p->pos[2] = pos[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
+        p->pos[0] = pos[0] + RANDOM_SIGNED() * 2.0f;
+        p->pos[1] = pos[1] + RANDOM_SIGNED() * 2.0f;
+        p->pos[2] = pos[2] + RANDOM_SIGNED() * 2.0f;
         p->anim.r = 0x46;
         p->anim.g = 0x50;
         p->anim.b = 0x5A;
@@ -103,9 +105,9 @@ int geosgano_s3_smoke_update(AnimatedParticlePool *pool)
 int geosgano_s0_smoke_init(void)
 {
     effect_debug_log(g_msg_s0_smoke_init);
-    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     anim_particle_pool_init(&g_s0_smoke_pool, g_smoke_particle_bufs[0], 100);
-    anim_particle_pool_set_forces(&g_s0_smoke_pool, 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&g_s0_smoke_pool, 0.0f, 0.0f, 0);
     return 1;
 }
 

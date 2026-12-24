@@ -7,7 +7,7 @@ extern void aqua_breath_sustain_m193_90f_seq(W3Task *);
 extern void aqua_breath_ring_sweep_seq(W3Task *);
 extern void aqua_breath_target_hit_wait_seq(W3Task *);
 
-void aqua_breath_spawn_waves_vibrate_seq(W3Task *t)
+void aqua_breath_spawn_waves_vibrate_seq(W3Task *task)
 {
     int caster;
     int i;
@@ -20,7 +20,7 @@ void aqua_breath_spawn_waves_vibrate_seq(W3Task *t)
     rcefPlaySe(0);
     rcefSetVibrate(0, 0);
     rcefMainCreateTask(&g_RcefMainCtx, aqua_breath_ring_sweep_seq);
-    rcefTaskSetSeq(t, aqua_breath_sustain_m193_90f_seq);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
-    t->frame[t->sp].count = caster;
+    rcefTaskSetSeq(task, aqua_breath_sustain_m193_90f_seq);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionSeq);
+    task->frame[task->sp].count = caster;
 }

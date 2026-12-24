@@ -2,6 +2,7 @@
 #include "effect.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 
 extern void ronso_seed_cannon_shot_task(EgoTaskCall *);
 extern float Ch_GetJimen(void *);
@@ -48,7 +49,7 @@ void ronso_seed_cannon_shot_start(Work09464 *work)
     work->scale.v.w = 0.6f;
     ego_std_mat_init(&work->transform, &g_scene_root, &g_root_mat, &work->position, &g_caster_ang.base, &work->scale);
     ego_part_init(&work->trail, &g_effect_root, &work->transform, g_particle_cfg, &g_particle_heap_mgr, 1);
-    TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+    TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
     ego_vec_init(&work->meshPosition, &g_scene_root);
     *(u_long128 *)&work->meshPosition.v = *(u_long128 *)&work->position.v;
@@ -71,7 +72,7 @@ void ronso_seed_cannon_shot_start(Work09464 *work)
                         3.0f, &work->speed);
     work->motion.bounce = 0.5f;
     work->motion.friction = 0.5f;
-    ego_omd_init(&work->mesh, &g_effect_root, &work->meshTransform, op_oef2_a_get(g_effect_oef2, 4, 0));
+    ego_omd_init(&work->mesh, &g_effect_root, &work->meshTransform, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0));
 
     ego_task_init(&work->task, ronso_seed_cannon_shot_task, work);
     ego_task_push_back(&g_task_tag, &work->task);

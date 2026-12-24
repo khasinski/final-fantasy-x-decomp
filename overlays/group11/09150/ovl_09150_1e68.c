@@ -1,51 +1,27 @@
 /* Sequence the target effects, hide excluded battle actors, and restore them before release. */
 #include "color_transition.h"
-#include "effect_resource_nodes.h"
+#include "ego_ofs_vec.h"
+#include "ego_tgts.h"
+#include "model_light_fade.h"
 #include "vector_ops.h"
 #include "p7_overlay.h"
 
 void sceVu0CopyVector(void *dst, void *src);
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     u8 pad1c[0x10];
     s32 frame;
     u16 hidden[32], hiddenCount;
-} Controller_09150_1e68;
-typedef struct {
-    void *node;
-    Controller_09150_1e68 *controller;
-} Update_09150_1e68;
-typedef struct {
-    u8 pad00[0x74];
-    int actor;
-    u8 pad78[0x28];
-} Target_09150_1e68;
-typedef struct {
-    Target_09150_1e68 targets[8];
-    u8 pad500[0x20];
-    int count;
-} TargetGroup_09150_1e68;
-typedef struct {
-    u8 pad[0x20];
-    float value[4];
-} VectorNode_09150_1e68;
-typedef struct {
-    u8 pad[0x30];
-    float offset[3];
-} PositionNode_09150_1e68;
-typedef struct {
-    u8 pad[0x20];
-    float currentColor[4], targetColor[4];
-    u8 gap[0x20];
-    float targetAmbient[4];
-} Fade_09150_1e68;
-typedef struct {
-    u8 pad[0x2c];
-    u32 flags;
-    u8 pad30[8];
-} Emitter_09150_1e68;
+} UltimaController;
+
+#if defined(__R5900__)
+typedef char UltimaControllerLayout[
+    sizeof(UltimaController) == 0x74 &&
+    offsetof(UltimaController, frame) == 0x2C &&
+    offsetof(UltimaController, hidden) == 0x30 ? 1 : -1];
+#endif
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern int g_effect_id;
@@ -53,14 +29,14 @@ extern int g_caster_id, g_target_count;
 extern void *g_particle_cfg;
 extern u8 g_target_ids[], g_root_pos[], g_root_rot[], g_scene_root[], g_effect_root[], g_particle_heap_mgr[];
 extern float g_root_pos_vec[4];
-extern Emitter_09150_1e68 g_scene_ses[4];
-extern TargetGroup_09150_1e68 g_target_group;
+extern EgoSe g_scene_ses[4];
+extern EgoTgts g_target_group;
 extern ColorTransition g_screen_flash;
-extern Fade_09150_1e68 g_bg_light;
-extern PositionNode_09150_1e68 g_target_center_raised_pos;
-extern VectorNode_09150_1e68 g_scene_vecs[2];
-extern ComponentTransformNode g_root_mat, g_center_part_mat;
-extern AnimationNode g_scene_parts[3];
+extern ModelLight g_bg_light;
+extern EgoOfsVec g_target_center_raised_pos;
+extern EgoVec g_scene_vecs[2];
+extern EgoStdMat g_root_mat, g_center_part_mat;
+extern EgoNdPart g_scene_parts[3];
 extern void EgoTgts_init(void *), EgoVec_init(void *), EgoSe_init(void *), EgoSe_start_thunk(void *),
     EgoBgVal_init(void *), EgoFlash_init(void *), EgoNdPart_init(void *), EgoBgVal_start_fade(void *),
     EgoOfsVec_init(void *), EgoStdMat_init(void *), EgoFlash_start_fade_and_detach(void *), EgoBgVal_start_fade_with_threshold(void *),
@@ -142,7 +118,7 @@ static __inline__ void start_transform(void *node, void *parent, void *data, voi
     EgoStdMat_init(m);
 }
 
-static __inline__ void fade_light(Fade_09150_1e68 *fade, int mode, float rate)
+static __inline__ void fade_light(ModelLight *fade, int mode, float rate)
 {
     Word m[4];
     m[0].p = fade;
@@ -151,7 +127,7 @@ static __inline__ void fade_light(Fade_09150_1e68 *fade, int mode, float rate)
     EgoBgVal_start_fade(m);
 }
 
-static __inline__ void restore_light(Fade_09150_1e68 *fade, int mode, float rate, float threshold)
+static __inline__ void restore_light(ModelLight *fade, int mode, float rate, float threshold)
 {
     Word m[4];
     m[0].p = fade;
@@ -170,7 +146,7 @@ static __inline__ void start_color(ColorTransition *transition, float step, int 
     EgoFlash_start_fade_and_detach(m);
 }
 
-static __inline__ void calc_center(float *dst)
+static __inline__ void calc_center(EgoFloat4 *dst)
 {
     float pos[4];
     float sum[4];
@@ -197,16 +173,15 @@ static __inline__ void calc_center(float *dst)
         VU0_KE_SCALE_XYZ(pos, sum, inv);
     }
     OVL_VEC3_ADD(dst, origin, pos);
-    dst[3] = 1.0f;
+    dst->w = 1.0f;
 }
 
-static inline void hide_bystander(Controller_09150_1e68 *s, TargetGroup_09150_1e68 *group, u8 *list)
+static inline void hide_bystander(UltimaController *s, EgoTgts *group, u8 *list)
 {
     int j;
-    Target_09150_1e68 *targets = group->targets;
 
     for (j = 0; j < group->count; j++) {
-        if (targets[j].actor == *list) {
+        if (group->chrs[j].id == *list) {
             return;
         }
     }
@@ -215,21 +190,21 @@ static inline void hide_bystander(Controller_09150_1e68 *s, TargetGroup_09150_1e
     s->hiddenCount++;
 }
 
-void ultima_scene_task(Update_09150_1e68 *u)
+void ultima_scene_task(EgoTaskCall *u)
 {
-    Controller_09150_1e68 *s = u->controller;
+    UltimaController *s = u->context;
     int i;
 again:
     switch (s->state) {
     case 0:
         start_group(&g_target_group, g_scene_root, g_effect_id, 0, 1);
         call_EgoVec_init(&g_scene_vecs[0], g_scene_root);
-        calc_center(g_scene_vecs[0].value);
+        calc_center(&g_scene_vecs[0].v);
         start_sound(&g_scene_ses[0], g_scene_root, &g_root_mat, &g_scene_vecs[0], g_effect_oef2, 0);
         g_scene_ses[0].flags |= 6;
         play_sound(&g_scene_ses[0], 0);
         call_EgoBgVal_init(&g_bg_light, g_effect_root);
-        g_bg_light.currentColor[0] = g_bg_light.currentColor[1] = g_bg_light.currentColor[2] = g_bg_light.currentColor[3] = g_bg_light.targetColor[0] = g_bg_light.targetColor[1] = g_bg_light.targetColor[2] = g_bg_light.targetColor[3] = 1;
+        g_bg_light.currentColor[0] = g_bg_light.currentColor[1] = g_bg_light.currentColor[2] = g_bg_light.currentColor[3] = g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = g_bg_light.color[3] = 1;
         call_EgoFlash_init(&g_screen_flash, g_effect_root);
         s->state = 10;
         /* fall through */
@@ -244,10 +219,10 @@ again:
     case 41:
         if (s->frame < 10)
             break;
-        g_bg_light.targetColor[0] = g_bg_light.targetColor[1] = g_bg_light.targetColor[2] = g_bg_light.targetAmbient[0] = g_bg_light.targetAmbient[1] = g_bg_light.targetAmbient[2] = g_bg_light.targetAmbient[3] = 0;
+        g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 0;
         fade_light(&g_bg_light, 0, 0.05f);
         {
-            TargetGroup_09150_1e68 *group = &g_target_group;
+            EgoTgts *group = &g_target_group;
             int listCount;
             u8 *list;
             int k;
@@ -271,18 +246,18 @@ again:
         s->state = 20;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 20: {
-        VectorNode_09150_1e68 *scale = &g_scene_vecs[1];
-        PositionNode_09150_1e68 *position = &g_target_center_raised_pos;
-        ComponentTransformNode *transform = &g_center_part_mat;
-        AnimationNode *particles = &g_scene_parts[1];
-        call_EgoOfsVec_init(&g_target_center_raised_pos, g_scene_root, &g_scene_vecs[0]);
-        g_target_center_raised_pos.offset[0] = 0;
-        g_target_center_raised_pos.offset[1] = -10;
-        g_target_center_raised_pos.offset[2] = 0;
+        EgoVec *scale = &g_scene_vecs[1];
+        EgoOfsVec *position = &g_target_center_raised_pos;
+        EgoStdMat *transform = &g_center_part_mat;
+        EgoNdPart *particles = &g_scene_parts[1];
+        call_EgoOfsVec_init(position, g_scene_root, &g_scene_vecs[0]);
+        position->offset[0] = 0;
+        position->offset[1] = -10;
+        position->offset[2] = 0;
         call_EgoVec_init(scale, g_scene_root);
-        scale->value[2] = scale->value[1] = scale->value[0] = 1;
-        scale->value[3] = 0.56f;
-        start_transform(transform, g_scene_root, &g_root_mat, &g_target_center_raised_pos, g_root_rot, scale);
+        scale->v.z = scale->v.y = scale->v.x = 1;
+        scale->v.w = 0.56f;
+        start_transform(transform, g_scene_root, &g_root_mat, position, g_root_rot, scale);
         start_particles(particles, g_effect_root, &g_center_part_mat, g_particle_cfg, g_particle_heap_mgr, 1);
         start_sound(&g_scene_ses[1], g_scene_root, &g_center_part_mat, g_root_pos, g_effect_oef2, 2);
         play_sound(&g_scene_ses[1], 0);
@@ -334,14 +309,14 @@ again:
     case 52:
         if (s->frame < 15)
             break;
-        g_bg_light.targetColor[0] = g_bg_light.targetColor[1] = g_bg_light.targetColor[2] =
-            g_bg_light.targetAmbient[0] = g_bg_light.targetAmbient[1] = g_bg_light.targetAmbient[2] =
-                g_bg_light.targetAmbient[3] = 1;
+        g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] =
+            g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] =
+                g_bg_light.factors[3] = 1;
         restore_light(&g_bg_light, 0, 0.05f, 1);
         s->state = 10000;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
-        call_EgoListItm_unlink(u->node);
+        call_EgoListItm_unlink(u->task);
         break;
     }
     s->frame = (s32)((u32)s->frame + 1U);

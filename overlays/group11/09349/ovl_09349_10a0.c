@@ -2,11 +2,6 @@
 #include "p8_types.h"
 /* 09349 main update + tail-call helper (232 B + 20 B). */
 
-typedef struct {
-    u8 pad00[0xD0];
-    u8 sD0[0x10];
-} Ovl09349Obj_10a0;
-
 extern u8 g_ovl_res[];
 extern P8Motion g_caster_motion_seq;
 extern unsigned short g_meteor_projectile_flags;
@@ -44,7 +39,7 @@ void meteor_strike_main_task(P8Task *task)
     }
 }
 
-void meteor_strike_attach_bone92_cb(Ovl09349Obj_10a0 *obj)
+void meteor_strike_attach_bone92_cb(P8PObj *obj)
 {
-    effect_target_get_bone_pos(-1, 92, 0, obj->sD0);
+    effect_target_get_bone_pos(-1, 92, 0, obj->trans.f);
 }

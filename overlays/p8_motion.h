@@ -12,12 +12,7 @@ typedef struct {
 typedef struct {
     const P8MotCmd *cmds;
     int id, slot;
-    /* DEBT(ORDER): The EE compiler schedules the handle store after done
-     * when the handle is declared as a bare pointer. */
-    union {
-        void *chr;
-        u32 address;
-    } handle;
+    sptr handle;                /* of the character, a number as in P8Targets.handles */
     int pc, done;
     s16 wait;
     u16 timer;

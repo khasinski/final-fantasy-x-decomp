@@ -10,14 +10,14 @@ extern float float_table_sample_smooth(void *, s32, s32, float);
 extern float angle_table_sample_smooth(void *, s32, s32, float);
 
 void blitz_ace_uw_landing_start(void) {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     copy_vec(&w->casterPosition, &w->origin);
     effect_screen_fade_gray_start(&w->fades[1], 30, 60, 0.5f, 1.0f);
 }
 
 void blitz_ace_uw_return_start(void) {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     copy_vec(&w->pathStart, &w->casterPosition);
     w->pathStart.f[1] = w->origin.f[1] - 80.0f;
@@ -26,7 +26,7 @@ void blitz_ace_uw_return_start(void) {
 }
 
 void blitz_ace_uw_return_update(void) {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     if (w->returnFrames > 0) {
         float t;

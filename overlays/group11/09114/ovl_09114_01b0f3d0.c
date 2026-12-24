@@ -1,28 +1,21 @@
+#include "ego_targets_init.h"
 #include "ixion_scene.h"
 #include "p8_particle_setup.h"
+#include "debris_particle.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    u8 pad00[0x22];
-    u8 b22;
-    u8 pad23[0x0D];
-} EntryEB80;
 
 extern u8 g_refract_cache_and_packet_mem[];
-extern void *g_refract_cache_start;
-extern void *g_packet_buf_start;
-extern u8 g_task_tag[];
-extern u8 g_scene_root[];
-extern u8 g_sym_0fb0[];
+extern EgoNode g_sym_0fb0;
 extern struct Oef2Hdr *g_effect_oef2;
 extern P8PppCfg *g_particle_cfg;
 extern u8 g_particle_prop_ops[];
 extern struct HeapMgr g_sym_1b2eb50;
 extern u8 g_work_mem[];
-extern EntryEB80 g_debris_particles[87];
+extern DebrisParticle g_debris_particles[87];
 extern void *g_debris_particle_callbacks[];
 extern u8 g_debris_particle_ids[];
 extern u8 ego_random_debris_particle_step[];
@@ -32,23 +25,22 @@ extern IxionCamera g_sym_1b1aca8;
 extern void ixion_summon_update(void *arg0, void *arg1);
 extern int g_before_wot_hook_id;
 
-extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
 
-int ixion_summon_init(void)
+int ixion_summon_init(int id)
 {
     u8 pad00[0x10];
     void *m1[4];
-    void *m2_0;
-    void *m2_1;
+    EgoTaskTag *m2_0;
+    EgoTaskTag *m2_1;
     int i;
     (void)pad00;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     {
         u8 *p = g_refract_cache_and_packet_mem;
         g_refract_cache_start = p;
@@ -56,26 +48,26 @@ int ixion_summon_init(void)
     }
     op_wot_triger(1);
 
-    m2_0 = g_precam_task_tag;
+    m2_0 = &g_precam_task_tag;
     EgoTaskTag_init(&m2_0);
-    m2_1 = g_task_tag;
+    m2_1 = &g_task_tag;
     EgoTaskTag_init(&m2_1);
 
-    m1[0] = g_scene_root;
+    m1[0] = &g_scene_root;
     m1[1] = 0;
     EgoCtrl_init(m1);
-    g_scene_root[0x1B] = 1;
+    g_scene_root.b1B = 1;
 
-    m1[0] = g_sym_0f90;
+    m1[0] = &g_sym_0f90;
     m1[1] = 0;
     EgoCtrl_init(m1);
-    g_sym_0f90[0x1B] = 1;
+    g_sym_0f90.b1B = 1;
 
-    m1[0] = g_sym_0fb0;
+    m1[0] = &g_sym_0fb0;
     m1[1] = 0;
     EgoCtrl_init(m1);
 
-    m1[0] = g_precam_effect_root;
+    m1[0] = &g_precam_effect_root;
     m1[1] = 0;
     EgoCtrl_init(m1);
 
@@ -85,7 +77,7 @@ int ixion_summon_init(void)
     pppInitEnv(&g_sym_1b2eb50, g_particle_cfg, g_work_mem, 0x100000);
 
     for (i = 86; i >= 0; i--) {
-        g_debris_particles[i].b22 = 0;
+        g_debris_particles[i].state = 0;
         g_debris_particle_callbacks[g_debris_particle_ids[i]] = ego_random_debris_particle_step;
     }
 
