@@ -85,7 +85,6 @@ Total: 191 in 23 functions.
 | `group11/09432/ovl_09432_4f20.c` | `ego_spark_death_scene_task` | 4 | label at 0x01B04F54 (mod 8 = 4) |
 | `group11/09433/ovl_09433_3458.c` | `spherimorph_spawn_scene_task` | 2 | label at 0x01B0348C (mod 8 = 4) |
 | `group11/09470/ovl_09470_34e8.c` | `vitality_chr_aura_task` | 1 | label at 0x01B0350C (mod 8 = 4) |
-| `group11/09526/ovl_09526_2068.c` | `jecht_beam_motion_task` | 1 | forms A=70 B=70 C=70 lines off; first difference: larger frame (64 -> 96) for the constants that the loop moves out |
 | `group11/09526/ovl_09526_21d8.c` | `jecht_beam_scene_task` | 2 | forms A=614 B=618 C=622 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b040d0.c` | `razzia_lance_aura_task` | 1 | forms A=258 B=241 C=241 lines off; first difference: larger frame (208 -> 224) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b04470.c` | `razzia_lance_trail_task` | 1 | forms A=565 B=560 C=660 lines off; first difference: larger frame (768 -> 896) for the constants that the loop moves out |

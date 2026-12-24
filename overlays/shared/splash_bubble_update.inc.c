@@ -9,6 +9,6 @@ int SPLASH_BUBBLE_UPDATE(void)
     g_bubble_part.pose.position.x = g_bubble_pos[0];
     g_bubble_part.pose.position.y = g_bubble_pos[1];
     g_bubble_part.pose.position.z = g_bubble_pos[2];
-    run_splash_part(&g_bubble_part);
+    run_part(&g_bubble_part);
     return 1;
 }

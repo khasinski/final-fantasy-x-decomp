@@ -1,6 +1,6 @@
 #include "particle_runtime.h"
-#include "ffx/particle_step.h"
 #include "oef_overlay.h"
+#include "run_part.h"
 #include "debris.h"
 #include "vu0.h"
 #include "externs.h"
@@ -28,7 +28,6 @@ extern Slot80 g_flag7_part10;
 extern Slot80 g_flag7_part11;
 extern Slot80 g_flag10_part;
 extern Slot80 g_flag11_part;
-extern HeapMgr g_particle_heap_mgr;
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_particle_heap_mem[];
 extern u8 g_ppp_packet_mem[];
@@ -49,14 +48,42 @@ static inline void scale_row(float *row, float s)
     OVL_SCALE_ROW(row, s);
 }
 
+static inline void free_trail_parts(void)
+{
+    int i;
+
+    for (i = 0; i < 8; i++) {
+        FREE_PART(&g_flag2_trail_parts[i]);
+    }
+}
+
+/* The particle that flies along a path (flags 1 and 3). */
+static inline void start_path_part(Slot80 *part)
+{
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 14), 1);
+    part->slotIndex = 1;
+}
+
+#define WORLD_MATRIX ((float (*)[4])g_pppWorldMatrix)
+
+/* Turns the world matrix to `direction` with the scale of the particle; the caller sets the position. */
+static inline void aim_world(float *direction, Slot80 *part)
+{
+    mtx_look_dir(WORLD_MATRIX, direction);
+    scale_row(WORLD_MATRIX[0], part->pose.scale[0]);
+    scale_row(WORLD_MATRIX[1], part->pose.scale[1]);
+    scale_row(WORLD_MATRIX[2], part->pose.scale[2]);
+}
+
 int salvage_sin_update(void)
 {
     float position[4];
     float previous[4];
     float direction[4];
-    float b0[4];
-    float b1[4];
-    float b2[4];
+    float pos[4];
+    float lastPos[4];
+    float dir[4];
     int i;
 
     if (g_motion_ready == 0) {
@@ -78,9 +105,8 @@ int salvage_sin_update(void)
     if (AtelGetEffectFlag(10) != 0) {
         if (g_flag10_started == 0) {
             yiRenderDisable(0x400);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag11_part);
-            particle_slot_start_transform(&g_flag10_part, 5, -163.646606f, 248.576172f, -70.3990021f, 0.0f, -16384.0f, 0.0f,
+            FREE_PART(&g_flag11_part);
+            particle_slot_start_transform(&g_flag10_part, 5, -163.646606f, 248.576172f, -70.399f, 0.0f, -16384.0f, 0.0f,
                           0.5f, 0.5f, 0.5f);
             g_flag10_started = 1;
         }
@@ -92,12 +118,10 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(11) != 0) {
         if (g_flag11_started == 0) {
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag7_part10);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag7_part11);
-            particle_slot_start_transform(&g_flag11_part, 12, -52.1817017f, 1.5f, -10.3865128f, 0.0f, -15872.0f, 0.0f,
-                          0.0240000002f, 0.0240000002f, 0.0240000002f);
+            FREE_PART(&g_flag7_part10);
+            FREE_PART(&g_flag7_part11);
+            particle_slot_start_transform(&g_flag11_part, 12, -52.1817f, 1.5f, -10.386513f, 0.0f, -15872.0f, 0.0f,
+                          0.024f, 0.024f, 0.024f);
             g_flag11_started = 1;
         }
         particle_slot_update_active(&g_flag11_part);
@@ -107,18 +131,14 @@ int salvage_sin_update(void)
     } else if (AtelGetEffectFlag(8) != 0) {
     } else if (AtelGetEffectFlag(7) != 0) {
         if (g_flag7_started == 0) {
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag6_fade_part);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag6_tidus_part);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag6_view_part8);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag6_view_part9);
-            particle_slot_start_transform(&g_flag7_part10, 10, -13.9147501f, -4.41632414f, -72.7475128f, 0.0f, -19456.0f, 0.0f,
+            FREE_PART(&g_flag6_fade_part);
+            FREE_PART(&g_flag6_tidus_part);
+            FREE_PART(&g_flag6_view_part8);
+            FREE_PART(&g_flag6_view_part9);
+            particle_slot_start_transform(&g_flag7_part10, 10, -13.91475f, -4.416324f, -72.74751f, 0.0f, -19456.0f, 0.0f,
                           0.159998f, 0.159998f, 0.159998f);
             particle_slot_start_transform(&g_flag7_part11, 11, -50.0f, -1.5f, -42.0f, 0.0f, -16384.0f, 0.0f,
-                          0.0299999993f, 0.0299999993f, 0.0299999993f);
+                          0.03f, 0.03f, 0.03f);
             g_flag7_started = 1;
         }
         particle_slot_update_active(&g_flag7_part10);
@@ -132,12 +152,11 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(6) != 0) {
         if (g_flag6_started == 0) {
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag5_part);
+            FREE_PART(&g_flag5_part);
             particle_slot_start_transform(&g_flag6_fade_part, 7, -37.0f, -0.5f, -70.0f, 0.0f, -16384.0f, 0.0f,
-                          0.0399999991f, 0.0399999991f, 0.0399999991f);
+                          0.04f, 0.04f, 0.04f);
             particle_slot_start_transform(&g_flag6_view_part8, 8, 2.0f, 8.0f, 15.0f, 0.0f, -36352.0f, 0.0f, 0.1f, 0.1f, 0.1f);
-            particle_slot_start_transform(&g_flag6_view_part9, 9, 2.40012407f, -2.5038631f, 24.7822456f, 0.0f, -1536.0f, 0.0f,
+            particle_slot_start_transform(&g_flag6_view_part9, 9, 2.400124f, -2.503863f, 24.782246f, 0.0f, -1536.0f, 0.0f,
                           0.1f, 0.1f, 0.1f);
             g_flag6_started = 1;
         }
@@ -166,8 +185,7 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(5) != 0) {
         if (g_flag5_started == 0) {
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag4_part);
+            FREE_PART(&g_flag4_part);
             particle_slot_start_transform(&g_flag5_part, 2, 0.0f, 0.0f, 0.0f, 0.0f, -16384.0f, 0.0f, 0.5f, 0.5f, 0.5f);
             g_flag5_started = 1;
         }
@@ -178,15 +196,8 @@ int salvage_sin_update(void)
     } else if (AtelGetEffectFlag(9) != 0) {
     } else if (AtelGetEffectFlag(4) != 0 && g_flag3_frame >= 48) {
         if (g_flag4_started == 0) {
-            {
-                int k;
-
-                for (k = 0; k < 8; k++) {
-                    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-                    _pppAllFreePObject(&g_flag2_trail_parts[k]);
-                }
-            }
-            particle_slot_start_transform(&g_flag4_part, 6, -30.4050217f, 18.0727482f, -247.125885f, 0.0f, 0.0f, 0.0f,
+            free_trail_parts();
+            particle_slot_start_transform(&g_flag4_part, 6, -30.405022f, 18.072748f, -247.125885f, 0.0f, 0.0f, 0.0f,
                           1.5f, 1.5f, 1.5f);
             g_flag4_started = 1;
         }
@@ -200,41 +211,26 @@ int salvage_sin_update(void)
         Slot80 *part;
 
         if (g_flag3_started == 0) {
-            {
-                int k;
-
-                for (k = 0; k < 8; k++) {
-                    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-                    _pppAllFreePObject(&g_flag2_trail_parts[k]);
-                }
-            }
+            free_trail_parts();
             op_spline_xyz_table(g_flag3_path_table, g_flag3_path_points, 4);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppStartPart(&g_flag3_path_part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 14), 1);
-            g_flag3_path_part.slotIndex = 1;
+            start_path_part(&g_flag3_path_part);
             g_flag3_started = 1;
-            g_flag3_path_part.pose.scale[2] = 0.360000014f;
-            g_flag3_path_part.pose.scale[1] = 0.360000014f;
-            g_flag3_path_part.pose.scale[0] = 0.360000014f;
+            g_flag3_path_part.pose.scale[2] = 0.36f;
+            g_flag3_path_part.pose.scale[1] = 0.36f;
+            g_flag3_path_part.pose.scale[0] = 0.36f;
         }
         part = &g_flag3_path_part;
         if (part->slotIndex != 0) {
             float t = g_flag3_frame / 48.0f;
 
             op_spline_xyz(position, t, g_flag3_path_points, g_flag3_path_table, 4);
-            op_spline_xyz(previous, t - 0.0199999996f, g_flag3_path_points, g_flag3_path_table, 4);
+            op_spline_xyz(previous, t - 0.02f, g_flag3_path_points, g_flag3_path_table, 4);
             sceVu0SubVector(direction, previous, position);
-            mtx_look_dir((float (*)[4])g_pppWorldMatrix, direction);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->pose.scale[0]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->pose.scale[1]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->pose.scale[2]);
-            ((float (*)[4])g_pppWorldMatrix)[3][0] = position[0];
-            ((float (*)[4])g_pppWorldMatrix)[3][1] = position[1];
-            ((float (*)[4])g_pppWorldMatrix)[3][2] = position[2];
-            sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-            sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
+            aim_world(direction, part);
+            WORLD_MATRIX[3][0] = position[0];
+            WORLD_MATRIX[3][1] = position[1];
+            WORLD_MATRIX[3][2] = position[2];
+            if (run_part_at_world(part) != 0) {
                 part->slotIndex = 0;
             }
         }
@@ -247,8 +243,7 @@ int salvage_sin_update(void)
         if (g_flag2_started == 0) {
             g_flag2_started = 1;
             op_spline_xyz_table(g_flag2_path_table, g_flag2_path_points, 4);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag1_path_part);
+            FREE_PART(&g_flag1_path_part);
             {
                 int k;
 
@@ -264,11 +259,10 @@ int salvage_sin_update(void)
                 Slot80 *p = &g_flag2_trail_parts[g_flag2_next_part_index];
 
                 if (p->slotIndex != 0) {
-                    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-                    _pppAllFreePObject(p);
+                    FREE_PART(p);
                 }
-                op_spline_xyz(b0, t, g_flag2_path_points, g_flag2_path_table, 4);
-                particle_slot_start_transform(p, 0, b0[0], b0[1], b0[2], 0.0f, 0.0f, 0.0f, 0.4f, 0.4f, 0.4f);
+                op_spline_xyz(pos, t, g_flag2_path_points, g_flag2_path_table, 4);
+                particle_slot_start_transform(p, 0, pos[0], pos[1], pos[2], 0.0f, 0.0f, 0.0f, 0.4f, 0.4f, 0.4f);
                 if (++g_flag2_next_part_index >= 8) {
                     g_flag2_next_part_index = 0;
                 }
@@ -287,35 +281,26 @@ int salvage_sin_update(void)
 
         if (g_flag1_started == 0) {
             yiRenderEnable(0x400);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppAllFreePObject(&g_flag0_part);
+            FREE_PART(&g_flag0_part);
             g_flag1_started = 1;
             op_spline_xyz_table(g_flag1_path_table, g_flag1_path_points, 4);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppStartPart(&g_flag1_path_part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 14), 1);
-            g_flag1_path_part.slotIndex = 1;
-            g_flag1_path_part.pose.scale[2] = 0.540000021f;
-            g_flag1_path_part.pose.scale[1] = 0.540000021f;
-            g_flag1_path_part.pose.scale[0] = 0.540000021f;
+            start_path_part(&g_flag1_path_part);
+            g_flag1_path_part.pose.scale[2] = 0.54f;
+            g_flag1_path_part.pose.scale[1] = 0.54f;
+            g_flag1_path_part.pose.scale[0] = 0.54f;
         }
         part = &g_flag1_path_part;
         if (part->slotIndex != 0) {
             float t = g_flag1_frame * 0.0078125f;
 
-            op_spline_xyz(b0, t, g_flag1_path_points, g_flag1_path_table, 4);
-            op_spline_xyz(b1, t - 0.0076923077f, g_flag1_path_points, g_flag1_path_table, 4);
-            sceVu0SubVector(b2, b1, b0);
-            mtx_look_dir((float (*)[4])g_pppWorldMatrix, b2);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->pose.scale[0]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->pose.scale[1]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->pose.scale[2]);
-            ((float (*)[4])g_pppWorldMatrix)[3][0] = b0[0];
-            ((float (*)[4])g_pppWorldMatrix)[3][1] = b0[1];
-            ((float (*)[4])g_pppWorldMatrix)[3][2] = b0[2];
-            sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-            sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
+            op_spline_xyz(pos, t, g_flag1_path_points, g_flag1_path_table, 4);
+            op_spline_xyz(lastPos, t - 0.0076923077f, g_flag1_path_points, g_flag1_path_table, 4);
+            sceVu0SubVector(dir, lastPos, pos);
+            aim_world(dir, part);
+            WORLD_MATRIX[3][0] = pos[0];
+            WORLD_MATRIX[3][1] = pos[1];
+            WORLD_MATRIX[3][2] = pos[2];
+            if (run_part_at_world(part) != 0) {
                 part->slotIndex = 0;
             }
         }
@@ -327,8 +312,8 @@ int salvage_sin_update(void)
         }
     } else if (AtelGetEffectFlag(0) != 0) {
         if (g_flag0_started == 0) {
-            particle_slot_start_transform(&g_flag0_part, 1, -1811.23193f, 44.9242096f, -207.543579f, 0.0f, 0.0f, 0.0f,
-                          0.899999976f, 0.899999976f, 0.899999976f);
+            particle_slot_start_transform(&g_flag0_part, 1, -1811.23193f, 44.92421f, -207.543579f, 0.0f, 0.0f, 0.0f,
+                          0.9f, 0.9f, 0.9f);
             g_flag0_started = 1;
         }
         if (g_flag0_frame >= 170) {
