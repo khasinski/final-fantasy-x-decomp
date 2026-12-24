@@ -98,6 +98,7 @@ void energy_ray_camera_task(EgoTaskCall *call)
     EgoCamera *m40[1];
     void *m44[1];
     void *m48[1];
+    ModelLight *light;
 
     g_time += 1.0f / 30.0f;
 
@@ -159,22 +160,22 @@ retry:
         float invScale;
         {
             LightFadeSetup *p = &u10.light.fade;
-            float half = 0.5f;
-            register ModelLight *fog __asm__("$2") = &g_bg_light; /* DEBT(REG): Keep the light base and the divisor live during the fade setup. */
-            register float denom __asm__("$f1") = g_caster_data_scale; /* DEBT(REG): Load the divisor into f1 before the fade rate. */
-            float angle = 0.02f;
-            fog->color[0] = half;
-            invScale = 1.0f / denom;
-            u10.light.fade.object = fog;
-            p->rate = angle;
-            fog->factors[2] = half;
-            fog->factors[1] = half;
-            fog->factors[0] = half;
-            fog->color[2] = half;
-            fog->color[1] = half;
-            fog->factors[3] = half;
-            u10.light.fade.mode = 0;
-            EgoBgVal_start_fade(p);
+            light = &g_bg_light;
+            {
+                register float denom __asm__("$f1") = g_caster_data_scale; /* DEBT(REG): Load the divisor into f1 before the fade rate (life 10 vs 7 in local-alloc). */
+                light->color[0] = 0.5f;
+                invScale = 1.0f / denom;
+                u10.light.fade.object = light;
+                p->rate = 0.02f;
+                light->factors[2] = 0.5f;
+                light->factors[1] = 0.5f;
+                light->factors[0] = 0.5f;
+                light->color[2] = 0.5f;
+                light->color[1] = 0.5f;
+                light->factors[3] = 0.5f;
+                u10.light.fade.mode = 0;
+                EgoBgVal_start_fade(p);
+            }
         }
         {
             EgoCamera *cam = &g_camera;
@@ -278,16 +279,17 @@ retry:
         if (g_time >= 6.3f) {
             if (g_bg_light_restore_pending != 0) {
                 LightFadeWithThreshold *p = &u10.light;
-                u10.light.fade.object = &g_bg_light;
+                light = &g_bg_light;
+                u10.light.fade.object = light;
                 p->fade.rate = 0.02f;
                 p->endThreshold = 1.0f;
-                g_bg_light.factors[2] = 1.0f;
-                g_bg_light.factors[1] = 1.0f;
-                g_bg_light.factors[0] = 1.0f;
-                g_bg_light.color[2] = 1.0f;
-                g_bg_light.color[1] = 1.0f;
-                g_bg_light.color[0] = 1.0f;
-                g_bg_light.factors[3] = 1.0f;
+                light->factors[2] = 1.0f;
+                light->factors[1] = 1.0f;
+                light->factors[0] = 1.0f;
+                light->color[2] = 1.0f;
+                light->color[1] = 1.0f;
+                light->color[0] = 1.0f;
+                light->factors[3] = 1.0f;
                 u10.light.fade.mode = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 g_bg_light_restore_pending = 0;
