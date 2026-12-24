@@ -1041,9 +1041,9 @@ Chr *Ch_Allocate(s32 id)
     chr->param = blk;
     chr->active = 1;
     Ch_CbMapping(chr, blk);
-    *(volatile s32 *)&chr->bindTargetId = -1;
-    *(volatile s32 *)&chr->w7F0 = -1;
-    *(volatile s32 *)&chr->eventCharId = -1;
+    chr->w7F0 = -1;
+    chr->eventCharId = -1;
+    chr->bindTargetId = -1;
     Ch_SetPos3(chr, 0.0f, 0.0f, 0.0f);
     Ch_SetGravMode(chr, 1);
     Ch_SetShade(chr, 1.0f, 0);

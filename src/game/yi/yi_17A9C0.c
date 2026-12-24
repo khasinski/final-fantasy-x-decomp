@@ -45,7 +45,7 @@ void yiPacketNodeInit(YiPacketNode *o) {
     o->qwc = 0;
     o->packet = 0;
     o->link = 0;
-    o->w58 = 0;
+    o->prevDrawn = 0;
     o->next = 0;
     o->prev = 0;
 }

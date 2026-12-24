@@ -121,8 +121,8 @@ void op_md_ref_uv_make(OmdH *p0, OpMdDrawReq *p1, u8 *p2, Vec4 *p3, int p4, u32 
     p3[7].y = 1048576.0f;
     /* DEBT(FAKE): original binary loads dead 0x70003f00 into $s0 and preserves unused p2 in $s6 */
     m4 = (Vec4 *)0x70003F00;
-    __asm__ volatile("" : : "r"(m4));
+    __asm__ volatile("" : : "r"(m4)); /* DEBT(FAKE): a use of the dead address */
     OP_MD_REFLECT_UV(p0, p1, p3, p5, p6);
-    __asm__ volatile("" : : "r"(p2));
+    __asm__ volatile("" : : "r"(p2)); /* DEBT(FAKE): a use of p2, which nothing else reads */
 }
 

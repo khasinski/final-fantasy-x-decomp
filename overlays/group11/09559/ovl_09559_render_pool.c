@@ -1,9 +1,8 @@
 #include "vu0.h"
-#include "shape_draw.h"
+#include "sprite_animation.h"
 #include "scene.h"
 
 #include "ovl_resident.h"
-extern void *op_shape_draw(void *, ShapeDraw *);
 
 /* The step function gets the frame that was drawn. */
 typedef void (*SpriteStep)(SceneSlot80 *, ShapeFrame *);
@@ -16,23 +15,23 @@ extern void mtx_scale_3x3(void *, void *, float);
 
 void scene_sprite_pool_draw(void)
 {
-    ShapeDraw draw;
+    SpriteDraw draw;
     float model[4][4], transformed[4][4];
     SceneSlot80 *sprite = g_sprite_pool;
     int i;
     draw.flags = 0x80;
-    draw.flags08 = 0;
-    draw.flags18 = 0;
-    draw.matrix = draw.matrix1C = transformed;
+    draw.packedParams = 0;
+    draw.field18 = 0;
+    draw.matrix = draw.secondMatrix = transformed;
     sceVu0UnitMatrix(model);
     for (i = 256; i != 0; i--, sprite++) {
         if (sprite->animation) {
             ShapeFrame *frame;
-            if (sprite->flag2C) {
+            if (sprite->inViewSpace) {
                 model[0][0] = model[1][1] = model[2][2] = sprite->scale;
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->pos;
             } else {
-                pppGetRotMatrixZ(model, sprite->unk40);
+                pppGetRotMatrixZ(model, sprite->rotation);
                 mtx_scale_3x3(model, model, sprite->scale);
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->pos;
                 VU0_ABM_MUL_MATRIX(model, g_pppCameraMatrix, model);
@@ -44,7 +43,7 @@ void scene_sprite_pool_draw(void)
                 ShapeAnimation *animation;
                 void *packet;
                 int offset;
-                ShapeDraw *out = &draw;
+                SpriteDraw *out = &draw;
                 index = sprite->frame;
                 color = sprite->color;
                 draw.color = color;

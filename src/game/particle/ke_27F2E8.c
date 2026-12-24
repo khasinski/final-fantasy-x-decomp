@@ -210,7 +210,7 @@ void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
     pl.shape.draw.flags = flags;
     pl.shape.draw.matrix = screen;
     pl.shape.draw.secondMatrix = 0;
-    *(u32 *)&pl.shape.draw.params = 0; /* DEBT(CAST): clear p0 and p1 with one word store, as in KeLnsShpPlay_Draw. */
+    *(u32 *)&pl.shape.draw.params = 0; /* DEBT(CAST): clear p0 and p1 with one word store, as in KeLnsShpPlay_Draw (p0 = p1 = 0: 2 off). */
     pl.shape.draw.params.otIndex = 0;
     pl.shape.draw.params.depthBias = 0;
     if (lens->directional != 0) {

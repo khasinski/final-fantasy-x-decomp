@@ -42,7 +42,7 @@ void particle_mgr_free(void *a0, void *a1);
 
 void effect_clear_pause(void);
 
-void banishing_blade_script_task(void *a0)
+void banishing_blade_script_task(void *task)
 {
     EffectWork *w = g_scene_work;
     int r;
@@ -51,11 +51,11 @@ void banishing_blade_script_task(void *a0)
     g_shape_packet_ptr = g_shape_packet_buf;
     r = effect_script_run(&g_scene_script);
     if (Sg_GetPause() == 0) {
-        int r2 = effect_motion_seq_update(&g_caster_motion_seq);
-        if (r != 0 && r2 != 0) {
+        int motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+        if (r != 0 && motionDone != 0) {
             w->ready = 1;
             effect_clear_pause();
-            effect_task_free(a0);
+            effect_task_free(task);
         }
     }
 }
@@ -109,28 +109,28 @@ void banishing_blade_afterimage_fade(void)
 
 void banishing_blade_play_sake_se(void)
 {
-    int a1;
+    int seId;
 
     if (g_limit_mode != 0) {
         effect_vibrate_stream_play(g_effect_oef2_data, 0, 1);
-        a1 = 3;
+        seId = 3;
     } else {
         effect_vibrate_stream_play(g_effect_oef2_data, 0, 2);
-        a1 = 1;
+        seId = 1;
     }
-    effect_se_play(g_effect_oef2_data, a1, 0x40, 0x100);
+    effect_se_play(g_effect_oef2_data, seId, 0x40, 0x100);
 }
 
 void banishing_blade_play_slash_se(void)
 {
-    int a1;
+    int seId;
 
     if (g_limit_mode != 0) {
-        a1 = 4;
+        seId = 4;
     } else {
-        a1 = 2;
+        seId = 2;
     }
-    effect_se_play(g_effect_oef2_data, a1, 0x40, 0x100);
+    effect_se_play(g_effect_oef2_data, seId, 0x40, 0x100);
 }
 
 void banishing_blade_sake_spray_start(void)
@@ -138,50 +138,50 @@ void banishing_blade_sake_spray_start(void)
     EffectWork *w = g_scene_work;
 
     if (g_limit_mode != 0) {
-        P8PObj *s1 = &w->objects[6];
+        P8PObj *object = &w->objects[6];
         float ang;
-        u8 *s0;
+        u8 *soundSeq;
 
-        particle_mgr_start(&g_particle_mgr, s1, 6, 0, 0, 0, 0.2f);
+        particle_mgr_start(&g_particle_mgr, object, 6, 0, 0, 0, 0.2f);
         {
-            float *dst = s1->trans.f;
+            float *dst = object->trans.f;
             float *src = w->origin;
             MMI_COPY_VEC_A3(dst, src);
         }
-        s1->trans.f[1] -= 14.8f;
-        s1->offset.f[0] = 0.5f;
-        s1->offset.f[2] = -4.8f;
-        s1->rot.f[0] = -0.47123894f;
+        object->trans.f[1] -= 14.8f;
+        object->offset.f[0] = 0.5f;
+        object->offset.f[2] = -4.8f;
+        object->rot.f[0] = -0.47123894f;
         ang = w->angle + 0.3455752f;
         if (ang > 3.1415927f) {
             ang -= 6.2831855f;
         } else if (ang < -3.1415927f) {
             ang += 6.2831855f;
         }
-        s1->rot.f[1] = ang;
-        s0 = w->attachment;
-        effect_sound_seq_init(s0, g_effect_oef2_data, g_sake_spray_sound_cmds);
-        s1->attachment = s0;
+        object->rot.f[1] = ang;
+        soundSeq = w->attachment;
+        effect_sound_seq_init(soundSeq, g_effect_oef2_data, g_sake_spray_sound_cmds);
+        object->attachment = soundSeq;
     }
 }
 
 void banishing_blade_track_sword_bone1(P8PObj *obj)
 {
-    float m0[4][4];
-    float m1[4][4];
-    void *s1;
+    float boneMtx[4][4];
+    float rotMtx[4][4];
+    void *weapon;
     float sc;
 
-    s1 = effect_target_get_weapon_handle(-1, 0);
-    Ch_ElemGetMatrix(s1, 1, m0);
-    sc = 1000.0f / Ch_GetDataScale(s1);
-    sceVu0ScaleVectorXYZ(m0[0], m0[0], sc);
-    sceVu0ScaleVectorXYZ(m0[1], m0[1], sc);
-    sceVu0ScaleVectorXYZ(m0[2], m0[2], sc);
-    sceVu0UnitMatrix(m1);
-    sceVu0RotMatrixZ(m1, m1, 1.5707964f);
-    sceVu0MulMatrix(obj->basis.matrix, m0, m1);
-    Ch_OptposGet(s1, 0xE, obj->trans.f);
+    weapon = effect_target_get_weapon_handle(-1, 0);
+    Ch_ElemGetMatrix(weapon, 1, boneMtx);
+    sc = 1000.0f / Ch_GetDataScale(weapon);
+    sceVu0ScaleVectorXYZ(boneMtx[0], boneMtx[0], sc);
+    sceVu0ScaleVectorXYZ(boneMtx[1], boneMtx[1], sc);
+    sceVu0ScaleVectorXYZ(boneMtx[2], boneMtx[2], sc);
+    sceVu0UnitMatrix(rotMtx);
+    sceVu0RotMatrixZ(rotMtx, rotMtx, 1.5707964f);
+    sceVu0MulMatrix(obj->basis.matrix, boneMtx, rotMtx);
+    Ch_OptposGet(weapon, 0xE, obj->trans.f);
 }
 
 void banishing_blade_sword_fade_tick(P8PObj *obj)
@@ -210,7 +210,7 @@ void banishing_blade_sword_glow_start(void)
 {
     EffectWork *w = g_scene_work;
     int idx;
-    P8PObj *s0;
+    P8PObj *object;
 
     if (g_limit_mode != 0) {
         idx = 8;
@@ -218,48 +218,48 @@ void banishing_blade_sword_glow_start(void)
     } else {
         idx = 7;
     }
-    s0 = &w->objects[idx];
-    particle_mgr_start(&g_particle_mgr, s0, idx, 0, 0x9B, banishing_blade_sword_fade_start, 0.02f);
-    s0->rot.f[1] = w->angle;
-    s0->on_tick = banishing_blade_track_sword_bone1;
-    s0->mode = 2;
+    object = &w->objects[idx];
+    particle_mgr_start(&g_particle_mgr, object, idx, 0, 0x9B, banishing_blade_sword_fade_start, 0.02f);
+    object->rot.f[1] = w->angle;
+    object->on_tick = banishing_blade_track_sword_bone1;
+    object->mode = 2;
 }
 
 void banishing_blade_slash_wave_start(void)
 {
     EffectWork *w = g_scene_work;
-    P8PObj *s0 = &w->objects[9];
+    P8PObj *object = &w->objects[9];
     float ang;
-    u8 *v0;
+    ColorTrack *flash;
 
-    particle_mgr_start(&g_particle_mgr, s0, 9, 0, 0, 0, 0.08f);
+    particle_mgr_start(&g_particle_mgr, object, 9, 0, 0, 0, 0.08f);
     {
-        float *dst = s0->trans.f;
+        float *dst = object->trans.f;
         float *src = w->origin;
         MMI_COPY_VEC_A3(dst, src);
     }
-    s0->trans.f[1] -= 0.5f;
-    s0->offset.f[2] = -20.0f;
+    object->trans.f[1] -= 0.5f;
+    object->offset.f[2] = -20.0f;
     ang = w->angle - 0.31415927f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    s0->rot.f[1] = ang;
-    v0 = w->effect;
-    v0[0x80] = 0x80;
-    v0[0x81] = 0x40;
-    v0[0x82] = 0x40;
-    v0[0x83] = 0x80;
-    v0[0x84] = 0x80;
-    v0[0x85] = 0x40;
-    v0[0x86] = 0x40;
-    v0[0x87] = 0;
-    *(int *)(v0 + 0x88) = 0;
-    v0[0x98] = 0x48;
-    v0[0x99] = 0;
-    effect_color_flash_start(v0, 0x14);
+    object->rot.f[1] = ang;
+    flash = &w->flash;
+    flash->start[0] = 0x80;
+    flash->start[1] = 0x40;
+    flash->start[2] = 0x40;
+    flash->start[3] = 0x80;
+    flash->end[0] = 0x80;
+    flash->end[1] = 0x40;
+    flash->end[2] = 0x40;
+    flash->end[3] = 0;
+    flash->delay = 0;
+    flash->blend = 0x48;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 0x14);
     if (g_limit_mode != 0) {
         P8EffectTrack *track = &w->tracks[1];
         effect_screen_fade_gray_start(track, 0.7f, 0.6f, 0x28, 0);
@@ -267,11 +267,11 @@ void banishing_blade_slash_wave_start(void)
     }
 }
 
-void banishing_blade_path_task(PathTask *arg)
+void banishing_blade_path_task(PathTask *task)
 {
     float m[4][4];
     float pos[4];
-    CurvedPath *path = arg->work;
+    CurvedPath *path = task->work;
 
     if (path->spline.delay > 0) {
         path->spline.delay--;
@@ -293,7 +293,7 @@ void banishing_blade_path_task(PathTask *arg)
         MMI_COPY_VEC_A3(path->moving.trans.f, pos);
     } else {
         if (path->intensity < 2) {
-            effect_task_free(arg);
+            effect_task_free(task);
             return;
         }
         path->intensity -= 2;
@@ -330,7 +330,7 @@ void banishing_blade_path_task(PathTask *arg)
             MMI_COPY_VEC_A3(dst, pos);
         }
         if (path->spline.mode != 2) {
-            effect_task_free(arg);
+            effect_task_free(task);
         } else {
             path->spline.frames = -1;
         }

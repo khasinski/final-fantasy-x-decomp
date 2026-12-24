@@ -6,39 +6,15 @@
 
 #include "ovl_resident.h"
 #include "clip_vert.h"
+#include "debug_gif_packet.h"
 #include "vu0_overlay.h"
-typedef unsigned long u64;
-
-typedef struct DbgPkt_09541_shared_1958 {
-    u_long128 dma;
-    u64 q10;
-    u64 q18;
-    u64 q20;
-    u64 q28;
-    u64 q30;
-    u64 q38;
-    u64 q40;
-    u64 q48;
-    u32 w50;
-    u32 w54;
-    u32 w58;
-    u32 w5c;
-    u32 w60;
-    u32 w64;
-    u32 w68;
-    u32 w6c;
-    u64 q70;
-    u64 q78;
-    u64 q80;
-    u64 q88;
-} DbgPkt_09541_shared_1958;
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern u64 g_GsEnvInitPacket[];
 extern int g_debug_line_pkt_index;
 extern float D_01B005D0[3];
-extern DbgPkt_09541_shared_1958 *g_debug_line_pkts[2];
+extern DbgPkt *g_debug_line_pkts[2];
 
 extern void *op_spr_alloc(int);
 extern void op_spr_free(int);
@@ -53,8 +29,8 @@ void effect_gif_dma_send_scratchpad(void *p)
 
 void effect_debug_line_pkt_alloc(void)
 {
-    g_debug_line_pkts[0] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
-    g_debug_line_pkts[1] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
+    g_debug_line_pkts[0] = (DbgPkt *)op_spr_alloc(0x90);
+    g_debug_line_pkts[1] = (DbgPkt *)op_spr_alloc(0x90);
 }
 
 void effect_debug_line_pkt_free(void)
@@ -63,65 +39,25 @@ void effect_debug_line_pkt_free(void)
     op_spr_free(0x90);
 }
 
-void effect_debug_draw_line_3d_gs(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
-{
-    DbgPkt_09541_shared_1958 *pkt;
+#define SHARED_FN effect_debug_draw_line_3d_gs
+#define SHARED_S1 g_debug_line_pkt_index
+#define SHARED_S2 g_debug_line_pkts
+#define SHARED_S3 effect_gif_dma_send_scratchpad
+#include "shared/func_01B01A18_09541.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
+#undef SHARED_S2
+#undef SHARED_S3
 
-    g_debug_line_pkt_index ^= 1;
-    pkt = g_debug_line_pkts[g_debug_line_pkt_index];
-    pkt->dma = (u_long128)0x70000008ULL;
-    pkt->q10 = 0x1000000000000002ULL;
-    pkt->q18 = 0xEULL;
-    pkt->q20 = rgba;
-    pkt->q28 = 0x1ULL;
-    pkt->q30 = 0x31000108ULL;
-    pkt->q38 = 0x4EULL;
-    pkt->q40 = 0x2000C00000000001ULL;
-    pkt->q48 = 0x55ULL;
-    pkt->w50 = x0;
-    pkt->w54 = y0;
-    pkt->w58 = z0;
-    pkt->w5c = 0;
-    pkt->w60 = x1;
-    pkt->w64 = y1;
-    pkt->w68 = z1;
-    pkt->w6c = 0;
-    pkt->q70 = 0x1000000000008001ULL;
-    pkt->q78 = 0xEULL;
-    pkt->q80 = g_GsEnvInitPacket[6];
-    pkt->q88 = g_GsEnvInitPacket[7];
-    effect_gif_dma_send_scratchpad(pkt);
-}
-
-void effect_debug_draw_line_2d_gs(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
-{
-    DbgPkt_09541_shared_1958 *pkt;
-
-    g_debug_line_pkt_index ^= 1;
-    pkt = g_debug_line_pkts[g_debug_line_pkt_index];
-    pkt->dma = (u_long128)0x70000008ULL;
-    pkt->q10 = 0x1000000000000002ULL;
-    pkt->q18 = 0xEULL;
-    pkt->q20 = rgba;
-    pkt->q28 = 0x1ULL;
-    pkt->q30 = 0x31000108ULL;
-    pkt->q38 = 0x4EULL;
-    pkt->q40 = 0x2000C00000000001ULL;
-    pkt->q48 = 0x55ULL;
-    pkt->w50 = x0;
-    pkt->w54 = y0;
-    pkt->w58 = 0xFFFF00;
-    pkt->w5c = 0;
-    pkt->w60 = x1;
-    pkt->w64 = y1;
-    pkt->w68 = 0xFFFF00;
-    pkt->w6c = 0;
-    pkt->q70 = 0x1000000000008001ULL;
-    pkt->q78 = 0xEULL;
-    pkt->q80 = g_GsEnvInitPacket[6];
-    pkt->q88 = g_GsEnvInitPacket[7];
-    effect_gif_dma_send_scratchpad(pkt);
-}
+#define SHARED_FN effect_debug_draw_line_2d_gs
+#define SHARED_S1 g_debug_line_pkt_index
+#define SHARED_S2 g_debug_line_pkts
+#define SHARED_S3 effect_gif_dma_send_scratchpad
+#include "shared/func_01B01B28_09541.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
+#undef SHARED_S2
+#undef SHARED_S3
 
 void effect_debug_draw_line_2d(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {

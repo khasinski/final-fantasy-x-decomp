@@ -220,12 +220,12 @@ void munch_target_swallow_init_seq(W3Task *t)
 
 void munch_target_hold_and_spit_seq(W3Task *t)
 {
-    float m0[16];
-    float m1[16];
-    float m2[16];
+    float bone_mtx[16];
+    float rot_base_mtx[16];
+    float scale_mtx[16];
     float rot[4];
-    float c0[4];
-    float c1[4];
+    float clut_add[4];
+    float clut_mul[4];
     int caster = g_RcefMainCtx.caster;
     Chr *chr = rcefGetChrHandle(caster);
     int target = g_RcefMainCtx.targets[0];
@@ -236,12 +236,12 @@ void munch_target_hold_and_spit_seq(W3Task *t)
         if (g_target_seq_counter >= 5) {
             VEC3_ADD(&g_target_velocity, &g_target_velocity, g_target_accel);
             VEC3_ADD(g_target_pos, g_target_pos, &g_target_velocity);
-            rcMat4fSetScale001(m2);
+            rcMat4fSetScale001(scale_mtx);
             rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
             rot[1] = rcefGetChrDir(target);
             rot[0] = (float)g_target_seq_counter * 0.05f;
             rcefVecToField(rot);
-            op_rt_m_yxz(g_target_base_mtx, m2, rot, g_target_pos);
+            op_rt_m_yxz(g_target_base_mtx, scale_mtx, rot, g_target_pos);
             ki = 0x3DCCCCCD;
             VEC3_SCALE(g_target_base_mtx[0], g_target_base_mtx[0], ki);
             VEC3_SCALE(g_target_base_mtx[1], g_target_base_mtx[1], ki);
@@ -253,27 +253,27 @@ void munch_target_hold_and_spit_seq(W3Task *t)
             rcefSetMotion(target, 73);
             rcefWeaponSetHide(target, 0);
         }
-        Ch_ElemGetMatrix(chr, 281, m0);
-        rcefScaleMatrix100(m0);
+        Ch_ElemGetMatrix(chr, 281, bone_mtx);
+        rcefScaleMatrix100(bone_mtx);
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
         rot[1] = rcefAngleWrap(rcefGetChrDir(target) + 1.57079637f);
-        rcefCalcChrElemRotBaseMatrix(target, idx, m1, rot);
-        sceVu0MulMatrix(g_target_base_mtx, m0, m1);
+        rcefCalcChrElemRotBaseMatrix(target, idx, rot_base_mtx, rot);
+        sceVu0MulMatrix(g_target_base_mtx, bone_mtx, rot_base_mtx);
         rcefSetChrBaseMatrix(target, g_target_base_mtx, g_target_base_mtx_scaled);
     }
     g_target_seq_counter++;
     if (t->frame[t->sp].count > 0) {
-        c0[0] = 24.0f;
-        c0[1] = 16.0f;
-        c0[2] = 0.0f;
-        c0[3] = 0.0f;
-        c1[0] = 1.4f;
-        c1[1] = 1.2f;
-        c1[2] = 0.1f;
-        c1[3] = 1.0f;
+        clut_add[0] = 24.0f;
+        clut_add[1] = 16.0f;
+        clut_add[2] = 0.0f;
+        clut_add[3] = 0.0f;
+        clut_mul[0] = 1.4f;
+        clut_mul[1] = 1.2f;
+        clut_mul[2] = 0.1f;
+        clut_mul[3] = 1.0f;
         if (g_target_color_status == 0) {
             rcefCreateChrClut(target);
-            rcefCalcChrClutAddMul(target, c0, c1);
+            rcefCalcChrClutAddMul(target, clut_add, clut_mul);
         }
         MsSetChrVisible_thunk(target, 1);
         rcefWeaponSetHide(target, 1);
@@ -346,33 +346,33 @@ void munch_target_recover_seq(W3Task *t)
 
 void munch_target_clut_fade_seq(W3Task *t)
 {
-    float c0[4];
-    float c1[4];
-    float c2[4];
-    float c3[4];
+    float clut_add[4];
+    float neutral_mul[4];
+    float tint_mul[4];
+    float clut_mul[4];
     int target = g_RcefMainFirstTarget;
 
     if (g_target_color_status == 0) {
         float f;
         int ki;
-        c0[0] = 24.0f;
-        c0[1] = 16.0f;
-        c0[2] = 0.0f;
-        c0[3] = 0.0f;
-        c1[0] = 1.0f;
-        c1[1] = 1.0f;
-        c1[2] = 1.0f;
-        c1[3] = 1.0f;
-        c2[0] = 1.4f;
-        c2[1] = 1.2f;
-        c2[2] = 0.1f;
-        c2[3] = 1.0f;
+        clut_add[0] = 24.0f;
+        clut_add[1] = 16.0f;
+        clut_add[2] = 0.0f;
+        clut_add[3] = 0.0f;
+        neutral_mul[0] = 1.0f;
+        neutral_mul[1] = 1.0f;
+        neutral_mul[2] = 1.0f;
+        neutral_mul[3] = 1.0f;
+        tint_mul[0] = 1.4f;
+        tint_mul[1] = 1.2f;
+        tint_mul[2] = 0.1f;
+        tint_mul[3] = 1.0f;
         f = (float)(10 - g_target_seq_counter) / 10.0f;
-        VEC4_SCALE(c0, c0, f);
-        VEC4_SUB(c3, c2, c1);
-        VEC4_SCALE(c3, c3, f);
-        VEC4_ADD(c3, c3, c1);
-        rcefCalcChrClutAddMul(target, c0, c3);
+        VEC4_SCALE(clut_add, clut_add, f);
+        VEC4_SUB(clut_mul, tint_mul, neutral_mul);
+        VEC4_SCALE(clut_mul, clut_mul, f);
+        VEC4_ADD(clut_mul, clut_mul, neutral_mul);
+        rcefCalcChrClutAddMul(target, clut_add, clut_mul);
     }
     g_target_seq_counter++;
     if (g_target_seq_counter >= 11) {

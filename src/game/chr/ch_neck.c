@@ -110,6 +110,8 @@ void Ch_NeckInit(Chr *chr)
         sceVu0CopyMatrix(neck->m60, neck->m20);
         Sg_MatrixToQuaternion(neck->m60, neck->qA0);
         neck->f10 = 3.141592f / 2.0f;
+        /* DEBT(ORDER): the end is aligned to 8 as after a loop. An if, an early return or a switch does not do that,
+           a while with a break does (distance 0); which loop the original had is unknown. */
         __asm__ volatile (".balign 8" ::: "memory");
     }
 }

@@ -1,28 +1,18 @@
 /* Shared 09427-cluster float track step (124 B, 1 func). */
 
-#include "common.h"
-
-typedef struct {
-    float *keys;
-    float t;
-    float dt;
-    int pad0C;
-    int remain;
-    int count;
-    int active;
-} FloatTrack;
+#include "effect_camera.h"
 
 extern float float_table_sample_smooth(float *keys, int count, int stride, float t);
 
-void effect_camera_depth_step_table(FloatTrack *tr, float *out)
+void effect_camera_depth_step_table(EffectRamp *ramp, float *out)
 {
-    float *keys = tr->keys;
-    if (--tr->remain != 0) {
-        tr->t += tr->dt;
-        *out = float_table_sample_smooth(keys, tr->count, 1, tr->t);
+    float *keys = ramp->table;
+    if (--ramp->left != 0) {
+        ramp->a += ramp->b;
+        *out = float_table_sample_smooth(keys, ramp->len, 1, ramp->a);
     } else {
-        tr->active = 0;
-        keys += tr->count - 1;
+        ramp->type = 0;
+        keys += ramp->len - 1;
         *out = *keys;
     }
 }

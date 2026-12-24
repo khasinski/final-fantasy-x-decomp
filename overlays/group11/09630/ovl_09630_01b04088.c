@@ -8,19 +8,19 @@ extern void dark_shiva_summon_blend_draw_task(P8Task *);
 
 void shiva_summon_blend_draw_start(void)
 {
-    MeshEffect09630 *s0 = g_scene_work;
+    MeshEffect09630 *work = g_scene_work;
     P8Task *h;
 
-    s0->blend.finalWeight = 0;
-    s0->blend.overlayWeight = 0;
-    s0->blend.stage = 0;
-    s0->blend.remaining = 0xA0;
+    work->blend.finalWeight = 0;
+    work->blend.overlayWeight = 0;
+    work->blend.stage = 0;
+    work->blend.remaining = 0xA0;
     effect_target_set_calc_norm(-1, 1);
     effect_target_set_calc_norm(1, 1);
-    s0->mesh.rotation.vectors.overlay[1] = 0;
-    s0->mesh.rotation.vectors.overlay[0] = -0.9424779f;
-    s0->mesh.rotation.vectors.overlay[2] = 1.5707964f;
+    work->mesh.rotation.vectors.overlay[1] = 0;
+    work->mesh.rotation.vectors.overlay[0] = -0.9424779f;
+    work->mesh.rotation.vectors.overlay[2] = 1.5707964f;
     h = effect_task_alloc(dark_shiva_summon_blend_draw_task);
     effect_task_enqueue(h);
-    s0->drawTask = h;
+    work->drawTask = h;
 }

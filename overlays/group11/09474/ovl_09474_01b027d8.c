@@ -1,21 +1,18 @@
 #include "common.h"
+#include "ffx/types.h"
 #include "ffx/op_timed.h"
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
 #include "yojimbo_scene.h"
 #include "paired_scene.h"
-typedef struct {
-    u8 pad0[0x0E];
-    u8 b0E;
-} OvlSub08;
 
+/* Work area of the petal particles behind the script header. The names are guessed. */
 typedef struct {
-    u8 pad0[0x08];
-    OvlSub08 *p08;
-    u8 pad0C[0x158];
-    float *p164;
-} Ovl09474Arg;
+    ScriptWork script;
+    u8 padA0[0xC4];
+    float *lightPosition;       /* 0x164 */
+} PetalWork;
 
 extern int g_warp_grid_hook_id;
 
@@ -65,21 +62,23 @@ void yojimbo_summon_portal_open_start(void) {
     yiSetBackColor(color);
 }
 
-void yojimbo_summon_emit_point_light(Ovl09474Arg *a0, P8PObj *a1) {
+void yojimbo_summon_emit_point_light(struct ScriptWork *script_work, void *context) {
+    PetalWork *petal = (PetalWork *)script_work;
+    P8PObj *pobj = context;
     float mat[16];
     float v[4];
     YojimboWork *s = g_scene;
-    int idx = a0->p08->b0E;
-    float *src = a0->p164;
+    int idx = script_work->cls->callbackIndex;
+    float *src = petal->lightPosition;
     float *dst1 = s->lightPositions[idx];
     float *dst2 = s->lightColors[idx];
 
     sceVu0UnitMatrix(mat);
-    mat[0] = a1->scale.f[0];
-    mat[5] = a1->scale.f[1];
-    mat[10] = a1->scale.f[2];
-    sceVu0RotMatrix(mat, mat, a1->rot.f);
-    sceVu0CopyVectorXYZ(&mat[12], a1->trans.f);
+    mat[0] = pobj->scale.f[0];
+    mat[5] = pobj->scale.f[1];
+    mat[10] = pobj->scale.f[2];
+    sceVu0RotMatrix(mat, mat, pobj->rot.f);
+    sceVu0CopyVectorXYZ(&mat[12], pobj->trans.f);
     v[0] = src[0];
     v[1] = src[1];
     v[2] = src[2];

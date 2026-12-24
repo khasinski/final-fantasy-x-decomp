@@ -11,13 +11,13 @@ extern Vec3_6158 g_camera_target_keys[];
 
 extern void *effect_camera_get_slot(int);
 
-void zanmato_get_cam_local_target_pos(void *a0)
+void zanmato_get_cam_local_target_pos(void *out_pos)
 {
     u8 mat[0x40];
     PairedScene *scene = g_scene;
 
     sceVu0InversMatrix(mat, effect_camera_get_slot(0));
-    sceVu0ApplyMatrix(a0, mat, &scene->targetPosition);
+    sceVu0ApplyMatrix(out_pos, mat, &scene->targetPosition);
 }
 
 void zanmato_update_cam_target_pair(void)

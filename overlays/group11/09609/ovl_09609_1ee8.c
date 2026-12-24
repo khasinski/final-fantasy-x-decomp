@@ -30,7 +30,7 @@ void reels_limit_window_init(void) {
     Sg_SetFocus(1, 0);
 }
 
-void reels_limit_window_step(EffectScript *arg0) {
+void reels_limit_window_step(EffectScript *script) {
     effect_target_get_chr_id(-1);
     switch (g_limit_window_state) {
     case 0:
@@ -60,7 +60,7 @@ void reels_limit_window_step(EffectScript *arg0) {
         g_limit_fade_timer++;
         if (g_limit_fade_timer >= 10) {
             g_limit_window_state = 4;
-            arg0->state = EFFECT_SCRIPT_RUNNING;
+            script->state = EFFECT_SCRIPT_RUNNING;
         }
         break;
     case 4:

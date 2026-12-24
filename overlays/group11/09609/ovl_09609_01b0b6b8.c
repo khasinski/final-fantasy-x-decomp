@@ -13,20 +13,20 @@ void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
     EffectVec mat0[4];
     EffectVec mat1[4];
     EffectVec mat2[4];
-    EffectVec p0;
+    EffectVec segStart;
     EffectVec diff;
     EffectVec interp;
     ShapeDrawParams *draw;
     int remain;
-    EffectVec *m1 = mat1;
-    EffectVec *m2 = mat2;
+    EffectVec *screenMtx = mat1;
+    EffectVec *cameraMtx = mat2;
     int i;
     int idx;
     float acc;
     float segLen;
     ShapeFrame *fr;
 
-    effect_copy_screen_camera_mtx(m1, m2);
+    effect_copy_screen_camera_mtx(screenMtx, cameraMtx);
     fr = ShapePlayerTick(&tr->animation);
     {
         int h = tr->head + 1;
@@ -54,8 +54,8 @@ void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
                 prev = 31;
             }
             acc -= segLen;
-            MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
-            sceVu0SubVector(&diff, &tr->position[prev], &p0);
+            MMI_COPY_VEC_A3(&segStart, ShapeTrailSample(tr, idx));
+            sceVu0SubVector(&diff, &tr->position[prev], &segStart);
             VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
             if (idx < 0) {
@@ -75,10 +75,10 @@ void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
         SHAPE_RGBA(*draw)[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
         if (acc >= segLen) {
-            MMI_COPY_VEC_A3(&interp, &p0);
+            MMI_COPY_VEC_A3(&interp, &segStart);
         } else {
             sceVu0ScaleVectorXYZ(&interp, &diff, acc / segLen);
-            sceVu0AddVector(&interp, &p0, &interp);
+            sceVu0AddVector(&interp, &segStart, &interp);
             acc += tr->spacing;
         }
 
@@ -90,8 +90,8 @@ void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
             sceVu0ScaleVectorXYZ(&mat0[0], &basis[0], scale);
             sceVu0ScaleVectorXYZ(&mat0[1], &basis[1], scale);
             sceVu0ScaleVectorXYZ(&mat0[2], &basis[2], scale);
-            sceVu0ApplyMatrix(&mat0[3], m2, &interp);
-            sceVu0MulMatrix(mat0, m1, mat0);
+            sceVu0ApplyMatrix(&mat0[3], cameraMtx, &interp);
+            sceVu0MulMatrix(mat0, screenMtx, mat0);
         }
 
         if (SHAPE_RGBA(*draw)[3] != 0) {

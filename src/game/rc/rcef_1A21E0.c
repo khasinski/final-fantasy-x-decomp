@@ -120,8 +120,8 @@ void rcefChrInit(void *arg0)
     sub->color.channel[1] = 0x80;
     sub->color.channel[0] = 0x80;
     sub->matrix = obj->m80;
-    sub->lightColors = (Vec4 *)Sg_GetLightColorMatrix();
-    sub->lightPositions = (Vec4 *)Sg_GetLightDirMatrix();
+    sub->lightColors = Sg_GetLightColorMatrix();
+    sub->lightPositions = Sg_GetLightDirMatrix();
     sub->localMatrix = obj->mC0;
     sub->lightLevel = 0x80;
     sub->baseLevel = 0x80;

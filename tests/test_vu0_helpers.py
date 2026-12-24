@@ -18,7 +18,8 @@ def call(name, kinds):
 
 CASES = {n: call(n, k) for k, names in {
     "p": "VU0_STORE_UNIT_W VU0_STORE_UNIT_W_NOP MMI_ZERO_MAT4 MMI_SD_ZERO_NOP",
-    "pp": """MMI_COPY_VEC_A3 MMI_COPY_VEC_A3_SRC_FIRST MMI_COPY_VEC_T0 VU0_KE_COPY_XYZW VU0_COPY_VEC_VF31 RC_VEC4_COPY RC_VEC4_FTOI4
+    "pp": """MMI_COPY_VEC_A3 MMI_COPY_VEC_A3_SRC_FIRST MMI_COPY_VEC_T0 MMI_COPY_VEC_V0 MMI_COPY_VEC_V0_MEM
+             VU0_KE_COPY_XYZW VU0_COPY_VEC_VF31 RC_VEC4_COPY RC_VEC4_FTOI4
              VU0_FTOI4_VF31 vu0_ftoi0_vf31 VU0_ABM_FTOI4XY VU0_ADD_XYZ_INPLACE VU0_ADD_XYZ_VF31_INPLACE VU0_SUB_XYZ_VF31_INPLACE
              VU0_ADD_XYZW_VF10_INPLACE VU0_KE_FTOI0_SB4 vu0_length_xyz_to VU0_LENGTH_XYZ_TO_V0 VU0_SCALE_BASIS_VF9_INPLACE""",
     "ppp": """VU0_MUL_MATRIX VU0_ABM_MUL_MATRIX VU0_ABM_MUL_MATRIX_SRC_FIRST VU0_ABM_APPLY_POINT VU0_ABM_APPLY_POINT_SRC_FIRST
@@ -370,6 +371,7 @@ CASES.update({
     "OPP_PACK_COLOR": ("Xp", "T_SEL(OPP_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
     "OPP_CLAMP_ALPHA": ("ppu", "T_SEL(OPP_CLAMP_ALPHA(a0, 0, a1, a2), a1[7] = vu0m_clamp_byte(T_F(a0, 0x3C)));"),
     "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pbu"),
+    "OPP_LOAD_FTOI0": ("Xp", "T_SEL(OPP_LOAD_FTOI0(a0, a1, pos[0]), a0 = vu0m_ftoi(T_F(a1, 0x90)));"),
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
                            "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
@@ -429,7 +431,7 @@ CASES.update({
                                 "vu0m_store3(a0 + 0x60, vu0m_scalev(vu0m_subv(vu0m_load(a0 + 0x90), vu0m_load(a1), 3), a2, 3)));"),
     "OPU_LENGTH_XYZ": ("p", "T_SEL(OPU_LENGTH_XYZ(a0), T_F(a0, 0x10) = vu0m_len3v(vu0m_load(a0)));"),
     "OPU_NORMALIZE_BASIS": call("OPU_NORMALIZE_BASIS", "p"),
-    "OPU_LERP_POS": ("pppfffuu", "T_SEL(OPU_LERP_POS(a0, a1, a2, a3, a4, a5, a6, a7), vu0m_lerp_pos(a0, a1, a2, a3, a4, a5));"),
+    "OPU_LERP_POS": call("OPU_LERP_POS", "pppff"),
     "OPU_COPY_RESULT_TO_POS": ("ppu", "T_SEL(OPU_COPY_RESULT_TO_POS(a0, a1, a2), vu0m_store3(a0 + 0x90, vu0m_load(a1)));"),
     "OPU_ADD_PARAM_XYZ": ("ppu", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2), "
                           "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a1), vu0m_load(a0 + 0x40), 3)));"),
@@ -440,10 +442,12 @@ CASES.update({
     "OPU_COLOR_SHADED": ("Xpp", "T_SEL(OPU_COLOR_LOAD_SHADED(a1, a2), (vu0m_color_shade(a1 + 0x40), T_F(a2, 0xC) = 128.0f, "
                          "vu0_regs.vf[31].f[3] = 128.0f)); OPU_COLOR_PACK(a0);"),
     "OPU_COLOR_WORDS": ("Xpp", "OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_PACK(a0); OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_STORE_UNIT(a2);"),
+    "OPU_COLOR_PACK_RESULT": ("pp", "T_SEL(OPU_COLOR_PACK_RESULT(a0, a1), u32 c = vu0m_pack_color(vu0m_load(a0)); "
+                              "__builtin_memcpy((char *)a1 + 0xC8, &c, 4));"),
     "OPU_COLOR_PACK_IN_PLACE": ("Xp", "OPU_COLOR_LOAD_RESULT(a1); a0 = 0x437F0000; OPU_COLOR_PACK_IN_PLACE(a0);"),
     "OPU_COLOR_LOAD_PARAM": ("pp", "T_SEL(OPU_COLOR_LOAD_PARAM(a0, 1), vu0_regs.vf[31] = vu0m_load(a0 + 0x40)); OPU_COLOR_STORE_UNIT(a1);"),
     "OPU_PACK_COLOR": ("Xp", "T_SEL(OPU_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
-    "OPU_BREAK_UNPACK_UV": ("puuu", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), a1, a2, a3);"),
+    "OPU_BREAK_UNPACK_UV": ("ph", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), T_SEL(a1, (MdcTriangle *)a1));"),
     "OPU_BREAK_PLACE_PIECE": ("ppp", "OPU_BREAK_SET_CENTER(a1); OPU_BREAK_SET_MATRIX(a2); OPU_BREAK_PLACE_PIECE(T_SEL(a0, (MdcBreakPiece *)a0));"),
     "OPU_BREAK_SPIN": ("p", "OPU_BREAK_SPIN(T_SEL(a0, (MdcBreakPiece *)a0));"),
     "OPU_BREAK_MOVE": ("pp", "T_SEL(OPU_BREAK_MOVE(a0, a1), vu0m_break_move((MdcBreakPiece *)a0, a1 + 0x10));"),
@@ -1330,6 +1334,8 @@ class Program:
         m = re.search(r"\(\(KeBmpWork \*\)0\)->(\w+)\[(\d)\]", e)
         if m:
             return [{"pos": 0xB0, "col": 0xE0, "nrm": 0x160}[m[1]] + 16 * int(m[2]), 0, None, None]
+        if re.search(r"\(\(ScriptSub \*\)0\)->pos\[0\]\)*$", e):  # OPP_LOAD_FTOI0
+            return [0x90, 0, None, None]
         m = re.fullmatch(r"\(?(\w+)\)?->params\[0\]\.xyz", e)   # OPF_POS_FROM_PARAM: offsets count from there
         if m:
             return env[m[1]]
@@ -1435,7 +1441,7 @@ class Program:
                 if not m:
                     continue
                 e = bare(o[m.end() - 1:].strip())
-                cell = re.fullmatch(r"\*\(u_long128 \*\)\((\w+)\)|\(\(u32 \*\)\((\w+)\)\)\[(\d+)\]", e)
+                cell = re.fullmatch(r"\*\((?:const )?u_long128 \*\)\((\w+)\)|\(\(u32 \*\)\((\w+)\)\)\[(\d+)\]", e)
                 if "m" in m[1] and cell:    # a quadword or word in memory: the pointer with its offset
                     template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (4 * int(cell[3] or 0), len(ops)), template)
                     ops.append(list(self.value(cell[1] or cell[2], env)))
