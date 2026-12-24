@@ -3,6 +3,7 @@
 
 #include "effect_character.h"
 #include "ego_init.h"
+#include "ego_mov_mat.h"
 
 /* Triumphant Grasp: the objects of its scene. */
 
@@ -21,17 +22,6 @@ typedef struct {
     EgoIVec rotation;           /* 0x1E0 */
 } GraspCasterMotion;
 
-/* Transform that can move over to another parent, see EgoMovMat_visit. */
-typedef struct {
-    EgoStdMat base;             /* 0x000 */
-    EgoStdMat *newParent;       /* 0x150 */
-    u8 pad154[0x0C];
-    EgoFloat4 m160[4];          /* 0x160 */
-    EgoFloat4 position;         /* 0x1A0 */
-    u8 pad1B0[0x0C];
-    EgoChr *character;          /* 0x1BC */
-} GraspMovingMatrix;
-
 /* Holds the target in the hand of the caster, then throws it down. */
 typedef struct {
     EgoTask task;
@@ -39,7 +29,7 @@ typedef struct {
     int frame;                  /* 0x01C */
     int timer;                  /* 0x020 */
     u8 pad24[4];
-    int w28;                    /* 0x028 */
+    int w28;                    /* 0x028 only cleared */
     float progress;             /* 0x02C */
     EgoChr *target;             /* 0x030 */
     EgoChr *caster;             /* 0x034 */
@@ -50,7 +40,7 @@ typedef struct {
     EgoVec hitPosition;         /* 0x090 */
     EgoVec hitScale;            /* 0x0C0 */
     EgoIVec rotation;           /* 0x0F0 */
-    GraspMovingMatrix matrix;   /* 0x120 */
+    EgoMovMat matrix;   /* 0x120 */
     EgoStdMat hitTransform;     /* 0x2E0 */
     EgoNdPart hit;              /* 0x430 */
     EgoSe sound;                /* 0x530 */
@@ -60,7 +50,7 @@ typedef struct {
 typedef struct {
     EgoTask task;
     u32 state;                  /* 0x018 */
-    int w1C;
+    int w1C;                    /* 0x01C only cleared */
     float minSize;              /* 0x020 */
     float size;                 /* 0x024 */
     u8 pad28[8];
@@ -116,7 +106,7 @@ typedef struct {
 
 #if defined(__R5900__)
 typedef char GraspLayout[
-    sizeof(GraspCasterMotion) == 0x210 && sizeof(GraspMovingMatrix) == 0x1C0 && sizeof(GraspGrab) == 0x570 &&
+    sizeof(GraspCasterMotion) == 0x210 && sizeof(EgoMovMat) == 0x1C0 && sizeof(GraspGrab) == 0x570 &&
     offsetof(GraspScene, caster) == 0x30 && offsetof(GraspScene, palmPosition) == 0x170 &&
     offsetof(GraspScene, eyes) == 0x5E0 && offsetof(GraspScene, targetDraw) == 0xF20 &&
     offsetof(GraspScene, motion) == 0xFD0 && offsetof(GraspScene, grow) == 0x1750 ? 1 : -1];

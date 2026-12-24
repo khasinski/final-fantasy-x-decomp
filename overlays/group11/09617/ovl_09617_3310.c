@@ -2,26 +2,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void EgoMovMat_set_target_scale(void *);
-extern void EgoMovMat_visit(void *);
-
 extern u8 g_ego_visit_mark;                   /* visit mark of this frame */
-
-/* Moves the matrix over to another parent; at `blend` 1 at once. */
-static __inline__ void ego_mov_mat_set_parent(GraspMovingMatrix *mat, EgoStdMat *parent, float blend) {
-    struct { GraspMovingMatrix *mat; EgoStdMat *parent; float blend; } m;
-    m.mat = mat;
-    m.parent = parent;
-    m.blend = blend;
-    EgoMovMat_set_target_scale(&m);
-}
-
-static __inline__ void ego_mov_mat_visit(GraspMovingMatrix *mat, u8 mark) {
-    EgoIter m;
-    m.cur = &mat->base.node;
-    m.mark = mark;
-    EgoMovMat_visit(&m);
-}
 
 void triumphant_grasp_grab_task(EgoTaskCall *call) {
     EgoFloat4 position;

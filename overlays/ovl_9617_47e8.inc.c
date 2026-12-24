@@ -1,159 +1,95 @@
-#include "p6_node.h"
+#include "ego_mov_mat.h"
+#include "p6_visit.h"
 #include "vu0_overlay.h"
 
-typedef struct EgoMovMat EgoMovMat;
-typedef struct Msg Msg;
+extern void (*OVL_9617_ROT_TBL[])(void *, void *);
 
-struct Msg {
-    EgoMovMat *node;
-    u8 dirty;
-    u8 tick;
-    u8 pad06[10];
-};
-
-typedef struct {
-    EgoClass *klass;
-    u8 pad04[0x1C];
-    float v20[4];
-} VecNode;
-
-struct EgoMovMat {
-    EgoClass *klass;     /* 0x000 */
-    u8 pad04[0x04];
-    EgoMovMat *next;         /* 0x008 */
-    u8 pad0C[0x04];
-    EgoMovMat *child;        /* 0x010 */
-    u8 pad14[0x06];
-    u8 tick;            /* 0x01A */
-    u8 pad1B[0x05];
-    float m20[4][4];    /* 0x020 */
-    float m60[4][4];    /* 0x060 */
-    float mA0[4][4];    /* 0x0A0 */
-    float mE0[4][4];    /* 0x0E0 */
-    u8 pad120[0x0C];
-    EgoMovMat *parent;       /* 0x12C */
-    float v130[4];      /* 0x130 */
-    u8 pad140[0x04];
-    VecNode *scaleNode; /* 0x144 */
-    VecNode *rotNode;   /* 0x148 */
-    u8 mode;            /* 0x14C */
-    u8 reattach;        /* 0x14D */
-    u8 pad14E[0x02];
-    EgoMovMat *newParent;    /* 0x150 */
-    u8 pad154[0x0C];
-    float m160[4][4];   /* 0x160 */
-    float v1A0[4];      /* 0x1A0 */
-    u8 pad1B0[0x04];
-    float f1B4;         /* 0x1B4 */
-    float f1B8;         /* 0x1B8 */
-    void *p1BC;         /* 0x1BC */
-};
-
-extern void (*OVL_9617_ROT_TBL[])(float *, float *);
-
-extern void sceVu0ApplyMatrix(float *, float *, float *);
-extern void sceVu0MulMatrix(float *, float *, float *);
-extern void sceVu0Normalize(float *, float *);
-extern void sceVu0InversMatrix(float *, float *);
-extern void sceVu0MulVector(float *, float *, float *);
-extern void sceVu0ScaleVector(float *, float *, float);
-extern void sceVu0CopyVector(float *, float *);
+extern void sceVu0Normalize(void *, void *);
+extern void sceVu0InversMatrix(void *, void *);
+extern void sceVu0MulVector(void *, void *, void *);
 #ifdef OVL_9617_TAIL_FN
 extern void OVL_9617_TAIL_FN(void **);
 #endif
 
 /* dst = a * b; returns dst. */
-static inline float *mul_matrix(float *dst, float *a, float *b)
+static inline EgoFloat4 *mul_matrix(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b)
 {
     sceVu0MulMatrix(dst, a, b);
     return dst;
 }
 
-void OVL_9617_FUNC(Msg *msg)
+void OVL_9617_FUNC(EgoIter *visit)
 {
-    float mat0[4][4];
-    float mat1[4][4];
-    float scale[4];
-    Msg m1;
-    Msg m2;
-    Msg m3;
+    EgoFloat4 mat0[4];
+    EgoFloat4 mat1[4];
+    EgoFloat4 scale;
+    EgoIter m1;
+    EgoIter m2;
+    EgoIter m3;
     void *tailArg;
-    EgoMovMat *node = msg->node;
-    EgoMovMat *parent = node->parent;
+    EgoMovMat *mat = (EgoMovMat *)visit->cur;
+    EgoStdMat *parent = mat->base.u120.p.parent;
 
-    if (node->tick == msg->tick) {
-        msg->dirty = 0;
-    } else {
-        EgoMovMat *c = node->child;
-        while (c != node) {
-            msg->node = c;
-            c = c->next;
-            msg->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)msg);
-        }
-        msg->node = node;
-        node->tick = msg->tick;
-        msg->dirty = 1;
-    }
-
-    if (!(msg->dirty & 1)) {
+    EgoVisitChildren(visit);
+    if (!(visit->done & 1)) {
         return;
     }
 
     {
-        EgoMovMat *n = (EgoMovMat *)node->scaleNode;
-        m1.tick = msg->tick;
-        m1.node = n;
-        n->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m1);
+        EgoNode *n = &mat->base.n2->node;
+        m1.mark = visit->mark;
+        m1.cur = n;
+        n->klass->methods[EGO_NODE_VISIT].visit(&m1);
     }
 
     {
-        EgoMovMat *n = (EgoMovMat *)node->rotNode;
-        m2.tick = msg->tick;
-        m2.node = n;
-        n->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m2);
+        EgoNode *n = &mat->base.n1->node;
+        m2.mark = visit->mark;
+        m2.cur = n;
+        n->klass->methods[EGO_NODE_VISIT].visit(&m2);
     }
 
     if (parent != 0) {
-        m3.node = parent;
-        m3.tick = msg->tick;
-        parent->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
+        m3.cur = &parent->node;
+        m3.mark = visit->mark;
+        parent->node.klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
 
-    OVL_9617_ROT_TBL[node->mode](&mat0[0][0], node->rotNode->v20);
-    sceVu0MulMatrix(&node->m60[0][0], &node->m160[0][0], &mat0[0][0]);
-    sceVu0ScaleVector(scale, node->scaleNode->v20, node->scaleNode->v20[3] * node->f1B4);
-    sceVu0ScaleVector(node->m20[0], node->m60[0], scale[0]);
-    sceVu0ScaleVector(node->m20[1], node->m60[1], scale[1]);
-    sceVu0ScaleVector(node->m20[2], node->m60[2], scale[2]);
-    sceVu0CopyVector(node->m20[3], node->v1A0);
-    sceVu0MulVector(node->v130, parent->v130, node->scaleNode->v20);
-    sceVu0MulMatrix(&node->mE0[0][0], &parent->mE0[0][0], &node->m60[0][0]);
-    sceVu0MulMatrix(&node->mA0[0][0], &parent->mA0[0][0], &node->m20[0][0]);
-    sceVu0ApplyMatrix(node->mA0[3], &parent->mE0[0][0], node->m20[3]);
+    OVL_9617_ROT_TBL[mat->base.order](mat0, &mat->base.n1->v);
+    sceVu0MulMatrix(mat->base.m60, mat->turn, mat0);
+    sceVu0ScaleVector(&scale, &mat->base.n2->v, mat->base.n2->v.w * mat->scaleFactor);
+    sceVu0ScaleVector(&mat->base.m20[0], &mat->base.m60[0], scale.x);
+    sceVu0ScaleVector(&mat->base.m20[1], &mat->base.m60[1], scale.y);
+    sceVu0ScaleVector(&mat->base.m20[2], &mat->base.m60[2], scale.z);
+    sceVu0CopyVector(&mat->base.m20[3], &mat->position);
+    sceVu0MulVector(&mat->base.scale, &parent->scale, &mat->base.n2->v);
+    sceVu0MulMatrix(mat->base.mE0, parent->mE0, mat->base.m60);
+    sceVu0MulMatrix(mat->base.mA0, parent->mA0, mat->base.m20);
+    sceVu0ApplyMatrix(&mat->base.mA0[3], parent->mE0, &mat->base.m20[3]);
 
-    OVL_VEC3_ADD(node->mA0[3], node->mA0[3], parent->mA0[3]);
+    OVL_VEC3_ADD(&mat->base.mA0[3], &mat->base.mA0[3], &parent->mA0[3]);
 
-    if (node->reattach != 0) {
-        node->f1B4 = node->f1B8;
-        m3.node = node->newParent;
-        m3.tick = msg->tick;
-        m3.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
+    if (EGO_MOV_MAT_MOVING(mat) != 0) {
+        mat->scaleFactor = mat->newScaleFactor;
+        m3.cur = &mat->newParent->node;
+        m3.mark = visit->mark;
+        m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
 
-        sceVu0InversMatrix(&mat0[0][0], &node->newParent->mA0[0][0]);
-        mul_matrix(&mat1[0][0], &parent->mE0[0][0], &node->m160[0][0]);
-        mul_matrix(&mat1[0][0], &mat1[0][0], &mat0[0][0]);
-        sceVu0Normalize(node->m160[0], mat1[0]);
-        sceVu0Normalize(node->m160[1], mat1[1]);
-        sceVu0Normalize(node->m160[2], mat1[2]);
-        sceVu0ApplyMatrix(node->v1A0, &mat0[0][0], node->mA0[3]);
-        sceVu0ScaleVector(node->v1A0, node->v1A0, node->f1B4);
-        node->v1A0[3] = 1.0f;
-        node->parent = node->newParent;
-        node->reattach = 0;
+        sceVu0InversMatrix(mat0, mat->newParent->mA0);
+        mul_matrix(mat1, parent->mE0, mat->turn);
+        mul_matrix(mat1, mat1, mat0);
+        sceVu0Normalize(&mat->turn[0], &mat1[0]);
+        sceVu0Normalize(&mat->turn[1], &mat1[1]);
+        sceVu0Normalize(&mat->turn[2], &mat1[2]);
+        sceVu0ApplyMatrix(&mat->position, mat0, &mat->base.mA0[3]);
+        sceVu0ScaleVector(&mat->position, &mat->position, mat->scaleFactor);
+        mat->position.w = 1.0f;
+        mat->base.u120.p.parent = mat->newParent;
+        EGO_MOV_MAT_MOVING(mat) = 0;
     }
 
 #ifdef OVL_9617_TAIL_FN
-    tailArg = node->p1BC;
+    tailArg = mat->character;
     OVL_9617_TAIL_FN(&tailArg);
 #endif
 }

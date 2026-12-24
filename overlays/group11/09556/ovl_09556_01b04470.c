@@ -6,14 +6,15 @@
 #include "vu0_overlay.h"
 
 typedef float Vector[4];
+/* ShapeDrawParams, but the original clears its texture offset as one word. */
 typedef struct {
-    u16 pad00, intensity;
+    u16 pad00, drawFlags;
     u8 color[4];
-    u32 field08;
-    u16 field0c, field0e;
+    u32 textureOffset;
+    u16 orderIndex, field0e;
     void *matrix, *packet;
     u8 field18, pad19[3];
-    u32 field1c;
+    void *secondMatrix;
     u8 pad20[16];
 } TrailDraw;
 
@@ -98,11 +99,11 @@ retry:
             sceVu0DivVector(work.colorStep, work.previous, 63);
             scale = 0.3f;
             work.draw.field18 = 0;
-            work.draw.intensity = 128;
+            work.draw.drawFlags = 0x80;
             work.draw.matrix = work.matrix;
-            work.draw.field08 = 0;
-            work.draw.field0e = work.draw.field0c = 0;
-            work.draw.field1c = 0;
+            work.draw.textureOffset = 0;
+            work.draw.field0e = work.draw.orderIndex = 0;
+            work.draw.secondMatrix = 0;
             shape = trail->animation;
             sceVu0CopyMatrix(work.basis, g_root_world_mtx);
             work.basis[0][0] *= 0.2f;
@@ -140,12 +141,12 @@ retry:
                 work.draw.packet = g_ego_packet_ptr;
                 g_ego_packet_ptr = op_shape_draw(image, &work.draw);
                 if (--copies == 0)
-                    goto endTrail; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto endTrail; /* DEBT(GOTO): a `return` in total_annihilation_orb_trail_task (09431) */
                 VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);
                 spacing -= fade;
                 scale -= fade;
                 if (spacing <= 0)
-                    goto endTrail; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto endTrail; /* DEBT(GOTO): a `return` in total_annihilation_orb_trail_task (09431) */
                 for (;;) {
                     if (spacing <= distance) {
                         VU0_KE_SCALE_XYZW(work.current, work.difference, remaining / length);
@@ -161,7 +162,7 @@ retry:
                             index = 0;
                     }
                     if (index == stop)
-                        goto endTrail; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        goto endTrail; /* DEBT(GOTO): a `return` in total_annihilation_orb_trail_task (09431) */
                     VU0_KE_COPY_XYZW(work.previous, work.next);
                     VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(EgoFloat4) + (uptr)history));
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
