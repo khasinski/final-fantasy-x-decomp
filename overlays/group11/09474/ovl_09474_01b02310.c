@@ -15,8 +15,8 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void yojimbo_summon_staff_sparks_cb(P8PObj *pobj) {
-    AnimatedParticleSlot *p;
-    ShapeAnimation *t;
+    AnimatedParticleSlot *spark;
+    ShapeAnimation *shape;
     float vz;
 
     if (pobj->frame >= 0x79) {
@@ -24,28 +24,28 @@ void yojimbo_summon_staff_sparks_cb(P8PObj *pobj) {
         return;
     }
     yojimbo_summon_get_staff_tip_pos(pobj->trans.f);
-    p = animated_particle_pool_alloc();
-    if (p == 0) {
+    spark = animated_particle_pool_alloc();
+    if (spark == 0) {
         return;
     }
-    t = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
-    shape_player_init(&p->animation, t);
-    copy_vec(p->pos, pobj->trans.f);
-    p->velocity[0] = op_random(0.03f);
-    p->velocity[1] = op_random(0.04f) + 0.1f;
+    shape = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
+    shape_player_init(&spark->animation, shape);
+    copy_vec(spark->pos, pobj->trans.f);
+    spark->velocity[0] = op_random(0.03f);
+    spark->velocity[1] = op_random(0.04f) + 0.1f;
     vz = op_random(0.03f);
-    p->velocity[2] = vz;
-    p->angle = 0.0f;
-    p->acceleration[0] = p->velocity[0] * -0.01f;
-    p->acceleration[1] = 0.003f;
-    p->acceleration[2] = vz * -0.01f;
-    p->accelerationScale = 1.0f;
-    p->baseScale = 0.1f;
-    p->life = 24;
-    p->colorDuration = 0;
-    p->endColor.rgba[0] = 0x60;
-    p->endColor.rgba[1] = 0x60;
-    p->endColor.rgba[3] = 0x50;
+    spark->velocity[2] = vz;
+    spark->angle = 0.0f;
+    spark->acceleration[0] = spark->velocity[0] * -0.01f;
+    spark->acceleration[1] = 0.003f;
+    spark->acceleration[2] = vz * -0.01f;
+    spark->accelerationScale = 1.0f;
+    spark->baseScale = 0.1f;
+    spark->life = 24;
+    spark->colorDuration = 0;
+    spark->endColor.rgba[0] = 0x60;
+    spark->endColor.rgba[1] = 0x60;
+    spark->endColor.rgba[3] = 0x50;
 }
 
 void yojimbo_summon_staff_snap_pos_cb(P8PObj *pobj) {
@@ -76,32 +76,32 @@ void yojimbo_summon_staff_aura_start(void) {
 
 void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1) {
     YojimboWork *s = g_scene;
-    float f = 0.0f;
-    int a = 128;
+    float phase = 0.0f;
+    int intensity = 128;
 
     if (s->warpFrames > 0) {
         s->warpFrames--;
     }
     switch (s->warpPhase) {
     case 0: {
-        int v = s->warpFrames;
-        int n = 50;
-        float t = (float)v / 50.0f;
-        a = (v * 128) / n;
-        f = (1.0f - t) * 1.57079637f + t * f;
-        if (v == 0) {
-            s->warpFrames = n;
+        int left = s->warpFrames;
+        int duration = 50;
+        float t = (float)left / 50.0f;
+        intensity = (left * 128) / duration;
+        phase = (1.0f - t) * 1.5707964f + t * phase;
+        if (left == 0) {
+            s->warpFrames = duration;
             s->warpPhase = 1;
         }
         break;
     }
     case 1: {
-        int v = s->warpFrames;
-        int n = 50;
-        float t = (float)v / 50.0f;
-        a = ((n - v) * 128) / n;
-        f = (1.0f - t) * f + t * 1.57079637f;
-        if (v == 0) {
+        int left = s->warpFrames;
+        int duration = 50;
+        float t = (float)left / 50.0f;
+        intensity = ((duration - left) * 128) / duration;
+        phase = (1.0f - t) * phase + t * 1.5707964f;
+        if (left == 0) {
             op_func_after_ot3d_free(g_warp_grid_hook_id);
             g_warp_grid_hook_id = -1;
             s->warpPhase++;
@@ -109,5 +109,5 @@ void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1) {
         break;
     }
     }
-    warp_grid_draw(f, a);
+    warp_grid_draw(phase, intensity);
 }

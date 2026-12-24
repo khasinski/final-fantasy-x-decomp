@@ -61,7 +61,7 @@ int sahagin_dive_bubble_draw_init(void)
     effect_debug_log(g_msg_bubble_draw_init, g_effect_frame);
     g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 1000);
-    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.0250000004f, 0.0f);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.025f, 0.0f);
     return 1;
 }
 
@@ -90,25 +90,25 @@ int sahagin_dive_splash_init(Slot80 *p)
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     if (idx == 0) {
-        p->pose.position.x = -3.63757491f;
-        p->pose.position.y = -120.724068f;
-        p->pose.position.z = -26.2202148f;
+        p->pose.position.x = -3.637575f;
+        p->pose.position.y = -120.72407f;
+        p->pose.position.z = -26.220215f;
         p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.075000003f;
+        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.075f;
         p->pose.scale[3] = 1.0f;
     } else if (idx == 1) {
-        p->pose.position.x = -59.2131729f;
-        p->pose.position.y = -120.624008f;
-        p->pose.position.z = -33.7565346f;
+        p->pose.position.x = -59.213173f;
+        p->pose.position.y = -120.62401f;
+        p->pose.position.z = -33.756535f;
         p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.075000003f;
+        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.075f;
         p->pose.scale[3] = 1.0f;
     } else if (idx == 2) {
-        p->pose.position.x = -34.6952019f;
-        p->pose.position.y = -121.432281f;
-        p->pose.position.z = -33.9010849f;
+        p->pose.position.x = -34.6952f;
+        p->pose.position.y = -121.43228f;
+        p->pose.position.z = -33.901085f;
         p->pose.position.w = 1.0f;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.0489999987f;
+        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.049f;
         p->pose.scale[3] = 1.0f;
     }
     p->pose.angles[0] = 0;

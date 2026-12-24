@@ -1621,7 +1621,7 @@ typedef struct EncSurface {
     Vec4 normals[ENC_POINT_COUNT];
 } EncSurface;
 
-void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
+void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2TextureHeader *src, EncSurface *surface, EncWork *work);
 void op_zbuf_fill(s32);
 
 /* The last lane of a parameter vector is a float here and a packed word elsewhere (opp_2AF1D0.c reads it as u32). */
@@ -1666,7 +1666,11 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     op_spr_free(0x400);
 }
 
-/* op_ota_encount1_surface_make (tier-1 VU0: one vsqrt sequence).
+/* Builds the wavy disc of encounter effect 1: ENC_SECTORS sectors with ENC_RING_POINTS points each, from the centre
+ * outwards. shape->params[0] holds the first step of the radius and its growth. The wave is a sine over the distance
+ * from the centre: wave->params[0] holds its angle, wave->params[1] its height, each with a step and the growth of
+ * the step. The normals follow the slope of the wave. The texture coordinates are the places of the points on the
+ * screen before the wave moves them, and the opacity falls from the centre to the edge.
  * The empty `__asm__` statements at the quad colour emit no instruction: they give the registers and the order of
  * the original there. */
 extern float eff_sin_t[];
@@ -1674,80 +1678,80 @@ extern float eff_sin_t[];
 #define ENC_VERTICES(omd) ((Vec4 *)((u8 *)(omd) + (omd)->va))
 #define ENC_NORMALS(omd) ((Vec4 *)((u8 *)(omd) + (omd)->na))
 
-void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th)
+void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2TextureHeader *src, EncSurface *surface, EncWork *work)
 {
-    OmdH *out = &surface->model;
-    OmdPrimH *sub = out->prim;
+    OmdH *model = &surface->model;
+    OmdPrimH *group = model->prim;
     void *scale, *local, *projection;
     OmdGT4L *quads = surface->quads;
-    OmdGT4L *p;
+    OmdGT4L *quad;
     float mtx[16];
-    s32 scr[4];
+    s32 screen[4];
     float vec[4];
-    Vec4 *q; /* a vertex */
-    Vec4 *r; /* a normal */
+    Vec4 *vertex;
+    Vec4 *normal;
     int n;     /* a table index, then the first point of a row of quads */
     int i, j;
     int index; /* a table index, then a point, then the opacity */
-    int angle, phase;
+    int angle, cosAngle;
     int prev; /* direction of the segment before */
     float turn; /* the wave, then the direction of a segment */
     float turnStep;
     float size, sizeStep; /* the distance from the centre, or the height of the wave */
     float height;
     float radius;
-    float cx, cy;     /* centre of the texture */
-    float sx, sy;     /* texture units for one unit of length */
-    float x2, y2;
+    float xCentre, yCentre; /* centre of the texture */
+    float xScale, yScale;   /* texture units for one unit of length */
+    float xOther, yOther;   /* the scales to the other side */
     float y;
     u32 bits;
 
-    out->flag = 0x10;
-    out->pa = offsetof(OmdH, prim);
-    out->va = offsetof(EncSurface, vertices);
-    out->na = offsetof(EncSurface, normals);
-    out->pc = ENC_QUAD_COUNT;
-    out->vc = ENC_POINT_COUNT;
-    out->nc = ENC_POINT_COUNT;
-    local = th->local;
-    scale = th->scale;
-    projection = th->projection;
-    sub->ptype = OMD_GT4L;
-    sub->pc = out->pc;
-    *(u64 *)&sub->tex0 = src->tex0; /* DEBT(CAST): aligned TEX0 store */
+    model->flag = 0x10;
+    model->pa = offsetof(OmdH, prim);
+    model->va = offsetof(EncSurface, vertices);
+    model->na = offsetof(EncSurface, normals);
+    model->pc = ENC_QUAD_COUNT;
+    model->vc = ENC_POINT_COUNT;
+    model->nc = ENC_POINT_COUNT;
+    local = work->local;
+    scale = work->scale;
+    projection = work->projection;
+    group->ptype = OMD_GT4L;
+    group->pc = model->pc;
+    *(u64 *)&group->tex0 = src->tex0; /* DEBT(CAST): aligned TEX0 store */
 
-    q = ENC_VERTICES(out);
-    r = ENC_NORMALS(out);
+    vertex = ENC_VERTICES(model);
+    normal = ENC_NORMALS(model);
     for (i = 0; i <= ENC_SECTORS; i++) {
         angle = i << 8;
-        phase = (angle + 0x400) & 0xFFF;
+        cosAngle = (angle + 0x400) & 0xFFF;
         size = 0.0f;
-        sizeStep = A->params[0].xyz[0];
+        sizeStep = shape->params[0].xyz[0];
         for (j = 0; j < ENC_RING_POINTS; j++) {
             float x;
 
-            r->x = eff_sin_t[phase];
-            r->y = eff_sin_t[angle];
-            r++;
-            x = eff_sin_t[phase] * size;
+            normal->x = eff_sin_t[cosAngle];
+            normal->y = eff_sin_t[angle];
+            normal++;
+            x = eff_sin_t[cosAngle] * size;
             y = eff_sin_t[angle] * size;
-            q->x = x;
-            q->y = y;
-            q++;
-            sizeStep += A->params[0].xyz[1];
+            vertex->x = x;
+            vertex->y = y;
+            vertex++;
+            sizeStep += shape->params[0].xyz[1];
             size += sizeStep;
         }
     }
 
-    size = B->params[1].xyz[0];
-    sizeStep = B->params[1].xyz[1];
-    turn = B->params[0].xyz[0];
-    turnStep = B->params[0].xyz[1];
+    size = wave->params[1].xyz[0];
+    sizeStep = wave->params[1].xyz[1];
+    turn = wave->params[0].xyz[0];
+    turnStep = wave->params[0].xyz[1];
     for (i = 0; i < ENC_RING_POINTS; i++) {
         index = (s32)turn;
         index &= 0xFFF;
         height = eff_sin_t[index] * size;
-        q = ENC_VERTICES(out) + i;
+        vertex = ENC_VERTICES(model) + i;
         if (index < 0x800) {
             n = index / 2;
             n += 0x200;
@@ -1760,18 +1764,18 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
         OPU_UNUSED_SQRT(y * y, bits);
         for (j = 0; j <= ENC_SECTORS; j++) {
-            q->z = height;
-            q->w = 1.0f;
-            q += ENC_RING_POINTS;
+            vertex->z = height;
+            vertex->w = 1.0f;
+            vertex += ENC_RING_POINTS;
         }
-        sizeStep += B->params[1].xyz[2];
+        sizeStep += wave->params[1].xyz[2];
         size += sizeStep;
-        turnStep += B->params[0].xyz[2];
+        turnStep += wave->params[0].xyz[2];
         turn += turnStep;
     }
 
-    q = ENC_VERTICES(out);
-    turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
+    vertex = ENC_VERTICES(model);
+    turn = op_deg_get(0, vertex->x, vertex->z, vertex[1].x, vertex[1].z);
     prev = (s32)turn;
     prev = (prev - 0x400) & 0xFFF;
     for (i = 0; i < ENC_RING_POINTS; i++) {
@@ -1780,10 +1784,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         } else {
             if (i == ENC_SEGMENTS) {
                 /* there is no next point: the direction of the last segment stays */
-                q = ENC_VERTICES(out) + i; /* DEBT(FAKE): not read afterwards; the original has it */
+                vertex = ENC_VERTICES(model) + i; /* DEBT(FAKE): not read afterwards; the original has it */
             } else {
-                q = ENC_VERTICES(out) + i;
-                turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
+                vertex = ENC_VERTICES(model) + i;
+                turn = op_deg_get(0, vertex->x, vertex->z, vertex[1].x, vertex[1].z);
             }
             index = (s32)turn;
             index = (index - 0x400) & 0xFFF;
@@ -1795,67 +1799,67 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             prev -= 0x1000;
         }
         prev = ((index + prev) / 2) & 0xFFF;
-        r = ENC_NORMALS(out) + i;
-        x2 = eff_sin_t[prev];
+        normal = ENC_NORMALS(model) + i;
+        xOther = eff_sin_t[prev];
         y = eff_sin_t[(prev + 0x400) & 0xFFF];
         for (j = 0; j <= ENC_SECTORS; j++) {
-            r->x *= x2;
-            r->y *= x2;
-            r->z = y;
-            r += ENC_RING_POINTS;
+            normal->x *= xOther;
+            normal->y *= xOther;
+            normal->z = y;
+            normal += ENC_RING_POINTS;
         }
     }
 
     radius = 0.0f;
-    sizeStep = A->params[0].xyz[0];
+    sizeStep = shape->params[0].xyz[0];
     for (i = 0; i < ENC_RING_POINTS; i++) {
-        sizeStep += A->params[0].xyz[1];
+        sizeStep += shape->params[0].xyz[1];
         radius += sizeStep;
     }
     op_mul_m(mtx, local, scale);
     op_mul_m(mtx, projection, mtx);
     MMI_SQ_ZERO(0, vec);
-    op_rtp_w1(scr, mtx, vec);
-    cx = (float)(scr[0] - 0x7000) / 8192.0f;
-    cy = (float)(scr[1] - 0x7300) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    xCentre = (float)(screen[0] - 0x7000) / 8192.0f;
+    yCentre = (float)(screen[1] - 0x7300) / 8192.0f;
     vec[0] = radius;
-    op_rtp_w1(scr, mtx, vec);
-    sx = (float)(scr[0] - 0x7000) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    xScale = (float)(screen[0] - 0x7000) / 8192.0f;
     vec[0] = -radius;
-    op_rtp_w1(scr, mtx, vec);
-    x2 = (float)(scr[0] - 0x7000) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    xOther = (float)(screen[0] - 0x7000) / 8192.0f;
     MMI_SQ_ZERO(0, vec);
     vec[1] = radius;
-    op_rtp_w1(scr, mtx, vec);
-    sy = (float)(scr[1] - 0x7300) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    yScale = (float)(screen[1] - 0x7300) / 8192.0f;
     vec[1] = -radius;
-    op_rtp_w1(scr, mtx, vec);
-    y2 = (float)(scr[1] - 0x7300) / 8192.0f;
-    sx -= cx;
-    if (sx < 0.0f) {
-        sx = 0.0f - sx;
+    op_rtp_w1(screen, mtx, vec);
+    yOther = (float)(screen[1] - 0x7300) / 8192.0f;
+    xScale -= xCentre;
+    if (xScale < 0.0f) {
+        xScale = 0.0f - xScale;
     }
-    x2 -= cx;
-    if (x2 < 0.0f) {
-        x2 = 0.0f - x2;
+    xOther -= xCentre;
+    if (xOther < 0.0f) {
+        xOther = 0.0f - xOther;
     }
-    sy -= cy;
-    if (sy < 0.0f) {
-        sy = 0.0f - sy;
+    yScale -= yCentre;
+    if (yScale < 0.0f) {
+        yScale = 0.0f - yScale;
     }
-    y2 -= cy;
-    if (y2 < 0.0f) {
-        y2 = 0.0f - y2;
+    yOther -= yCentre;
+    if (yOther < 0.0f) {
+        yOther = 0.0f - yOther;
     }
-    sx = (sx + x2) / (radius + radius);
-    sy = (sy + y2) / (radius + radius);
+    xScale = (xScale + xOther) / (radius + radius);
+    yScale = (yScale + yOther) / (radius + radius);
 
-    p = quads;
+    quad = quads;
     for (i = 0; i < ENC_SECTORS; i++) {
         angle = i << 8;
-        phase = (angle + 0x400) & 0xFFF;
+        cosAngle = (angle + 0x400) & 0xFFF;
         n = i * ENC_RING_POINTS;
-        sizeStep = A->params[0].xyz[0];
+        sizeStep = shape->params[0].xyz[0];
         size = 0.0f;
         for (j = 0; j < ENC_SEGMENTS; j++) {
             u64 color;
@@ -1864,14 +1868,14 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             float x;
 
             index = n + j;
-            p->normal[0] = index;
-            p->vertex[0] = index;
-            p->normal[1] = index + 1;
-            p->normal[2] = index + ENC_RING_POINTS;
-            p->normal[3] = index + ENC_RING_POINTS + 1;
-            p->vertex[1] = index + 1;
-            p->vertex[2] = index + ENC_RING_POINTS;
-            p->vertex[3] = index + ENC_RING_POINTS + 1;
+            quad->normal[0] = index;
+            quad->vertex[0] = index;
+            quad->normal[1] = index + 1;
+            quad->normal[2] = index + ENC_RING_POINTS;
+            quad->normal[3] = index + ENC_RING_POINTS + 1;
+            quad->vertex[1] = index + 1;
+            quad->vertex[2] = index + ENC_RING_POINTS;
+            quad->vertex[3] = index + ENC_RING_POINTS + 1;
             index = 0x80 - (j << 7) / ENC_SEGMENTS;
             __asm__ volatile("" : "=r"(alpha) : "0"(index)); /* DEBT(REG): alpha = index, without a register preference */
             alpha = (alpha & 0xFF) << 24;
@@ -1879,38 +1883,38 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             color = 0x808080;
             __asm__ volatile("" : "+r"(color)); /* DEBT(ORDER): load the constant here, for every quad */
             color |= alpha;
-            MIPS_FILL_4W(p, color);
-            x = eff_sin_t[phase] * size;
+            MIPS_FILL_4W(quad, color);
+            x = eff_sin_t[cosAngle] * size;
             y = eff_sin_t[angle] * size;
-            x00 = x * sx;
-            y00 = y * sy;
-            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            x00 = x * xScale;
+            y00 = y * yScale;
+            x = eff_sin_t[(cosAngle + 0x100) & 0xFFF] * size;
             y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
-            x10 = x * sx;
-            y10 = y * sy;
-            sizeStep += A->params[0].xyz[1];
+            x10 = x * xScale;
+            y10 = y * yScale;
+            sizeStep += shape->params[0].xyz[1];
             size += sizeStep;
-            x = eff_sin_t[phase] * size;
+            x = eff_sin_t[cosAngle] * size;
             y = eff_sin_t[angle] * size;
-            x01 = x * sx;
-            y01 = y * sy;
-            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            x01 = x * xScale;
+            y01 = y * yScale;
+            x = eff_sin_t[(cosAngle + 0x100) & 0xFFF] * size;
             y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
-            x11 = x * sx;
-            y11 = y * sy;
-            p->uv[0].u = (s32)((x00 + cx) * 4096.0f);
-            p->uv[0].v = (s32)((y00 + cy) * 4096.0f);
-            p->uv[2].u = (s32)((x10 + cx) * 4096.0f);
-            p->uv[2].v = (s32)((y10 + cy) * 4096.0f);
-            p->uv[1].u = (s32)((x01 + cx) * 4096.0f);
-            p->uv[1].v = (s32)((y01 + cy) * 4096.0f);
-            p->uv[3].u = (s32)((x11 + cx) * 4096.0f);
-            p->uv[3].v = (s32)((y11 + cy) * 4096.0f);
-            p++;
+            x11 = x * xScale;
+            y11 = y * yScale;
+            quad->uv[0].u = (s32)((x00 + xCentre) * 4096.0f);
+            quad->uv[0].v = (s32)((y00 + yCentre) * 4096.0f);
+            quad->uv[2].u = (s32)((x10 + xCentre) * 4096.0f);
+            quad->uv[2].v = (s32)((y10 + yCentre) * 4096.0f);
+            quad->uv[1].u = (s32)((x01 + xCentre) * 4096.0f);
+            quad->uv[1].v = (s32)((y01 + yCentre) * 4096.0f);
+            quad->uv[3].u = (s32)((x11 + xCentre) * 4096.0f);
+            quad->uv[3].v = (s32)((y11 + yCentre) * 4096.0f);
+            quad++;
         }
     }
-    ((OmdPrimH *)p)->ptype = -1;
-    return ENC_NORMALS(out) + out->nc;
+    ((OmdPrimH *)quad)->ptype = -1;
+    return ENC_NORMALS(model) + model->nc;
 }
 
 

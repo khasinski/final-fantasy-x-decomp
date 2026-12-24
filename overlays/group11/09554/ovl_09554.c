@@ -26,20 +26,20 @@ extern s32 g_RcefMainCaster;
 #define VEC3_SCALEF(d, a, kf, tmp) \
     OVL_VEC3_SCALE_F(d, a, kf, tmp)
 
-int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5);
-void MsEffectSetCameraBuf(int a0, int a1);
+int MsGetDamageStatus(int eff_id, int chr_id, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5);
+void MsEffectSetCameraBuf(int index, int value);
 void rcefPlaySe(int se_id);
-void rcefSetVibrate(int a0, int a1);
-void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
+void rcefSetVibrate(int id, int stream);
+void rcefSetMove(int chr_id, int mode, int to, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);
 void rcefSetMotion(int chr_id, int motion_id);
 float rcefGetChrDir(int chr_id);
-float rcefLerp(int a0, float f12, float f13, float f14);
-void rcefBlurStart(int a0, int a1, int a2);
+float rcefLerp(int mode, float start, float end, float t);
+void rcefBlurStart(int mode, int intensity, int duration);
 void rcefSetChrBaseMatrix(s32 id, float *src, float *dst);
 void rcefResetChrBaseMatrix(int chr_id);
-void rcefCalcChrElemRotMatrix(int chr_id, int a1, void *out, float *in);
-void rcefColorFade(unsigned char a0, unsigned char a1, unsigned char a2, unsigned char a3, unsigned char t0, unsigned char t1, unsigned char t2, unsigned char t3, int s0);
-void MsDamageSetMotion(int chr_id, int a1, int a2);
+void rcefCalcChrElemRotMatrix(int chr_id, int elem, void *out, float *in);
+void rcefColorFade(unsigned char r0, unsigned char g0, unsigned char b0, unsigned char alpha0, unsigned char r1, unsigned char g1, unsigned char b1, unsigned char alpha1, int frames);
+void MsDamageSetMotion(int chr_id, int kind, int arg);
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void thrust_kick_kimahri_seq_approach_kick(W3Task *t);
@@ -61,20 +61,20 @@ void thrust_kick_stagger_step_task(W3Task *t);
 
 void thrust_kick_kimahri_seq_init_wait_cue(W3Task *t)
 {
-    int v;
-    int f;
-    int c;
+    int status;
+    int ejected;
+    int target;
 
     g_target_motion_frame = 0;
     g_target_offset[0] = g_target_offset[1] = g_target_offset[2] = g_target_offset[3] = 0;
     g_target_velocity[0] = g_target_velocity[1] = g_target_velocity[2] = g_target_velocity[3] = 0;
     g_target_accel[0] = g_target_accel[1] = g_target_accel[2] = g_target_accel[3] = 0;
-    c = g_RcefMainCtx.targets[0];
-    MsGetDamageStatus(g_RcefMainCtx.eff_id, c, 0, 0, &v, 0, 0, 0);
-    f = (v >> 8) & 1;
-    g_target_ejected = f;
-    MsEffectSetCameraBuf(0, f);
-    g_target_chr = rcefGetChrHandle(c);
+    target = g_RcefMainCtx.targets[0];
+    MsGetDamageStatus(g_RcefMainCtx.eff_id, target, 0, 0, &status, 0, 0, 0);
+    ejected = (status >> BTL_ST2_EJECT) & 1;
+    g_target_ejected = ejected;
+    MsEffectSetCameraBuf(0, ejected);
+    g_target_chr = rcefGetChrHandle(target);
     Ch_GetScale(g_target_chr, &g_target_scale[0], &g_target_scale[1], &g_target_scale[2]);
     rcefPlayStream(1, 0);
     g_skip_caster_move = MsGetBattleScene() == 0x02050000;
@@ -257,26 +257,26 @@ void thrust_kick_eject_setup_delay18(W3Task *t)
 
 void thrust_kick_eject_spin_phase2(W3Task *t)
 {
-    int tgt = g_RcefMainCtx.targets[0];
-    int hnd;
-    float p[4];
+    int target = g_RcefMainCtx.targets[0];
+    int elem;
+    float rotation[4];
 
-    hnd = rcefGetChrElemNo(tgt, 6);
-    p[0] = 0;
-    p[1] = rcefGetChrDir(tgt);
-    p[2] = (float)g_target_motion_frame * 1.5707964f / 30.0f + 3.1415927f;
-    rcefCalcChrElemRotMatrix(tgt, hnd, g_target_base_mtx, p);
+    elem = rcefGetChrElemNo(target, 6);
+    rotation[0] = 0;
+    rotation[1] = rcefGetChrDir(target);
+    rotation[2] = (float)g_target_motion_frame * 1.5707964f / 30.0f + 3.1415927f;
+    rcefCalcChrElemRotMatrix(target, elem, g_target_base_mtx, rotation);
     VEC3_ADD(g_target_base_mtx + 48, g_target_base_mtx + 48, g_target_offset);
     VEC3_ADD(g_target_offset, g_target_offset, g_target_velocity);
     VEC3_ADD(g_target_velocity, g_target_velocity, g_target_accel);
-    rcefSetChrBaseMatrix(tgt, (float *)g_target_base_mtx, 0);
+    rcefSetChrBaseMatrix(target, (float *)g_target_base_mtx, 0);
     if (g_target_motion_frame == 5) {
         rcefColorFade(255, 255, 255, 64, 0, 0, 0, 0, 16);
     }
     g_target_motion_frame++;
     if (g_target_motion_frame >= 31) {
-        rcefSetDamage(tgt, 0);
-        rcefResetChrBaseMatrix(tgt);
+        rcefSetDamage(target, 0);
+        rcefResetChrBaseMatrix(target);
         rcefTaskSetSeq(t, rcef_seq_task_finish);
     }
 }
@@ -291,28 +291,28 @@ void thrust_kick_stagger_setup_delay18(W3Task *t)
 
 void thrust_kick_stagger_step_task(W3Task *t)
 {
-    int tgt = g_RcefMainCtx.targets[0];
-    int hnd;
-    float p[4];
+    int target = g_RcefMainCtx.targets[0];
+    int elem;
+    float rotation[4];
     float z;
 
-    hnd = rcefGetChrElemNo(tgt, 6);
+    elem = rcefGetChrElemNo(target, 6);
     if (g_target_motion_frame == 0) {
-        MsDamageSetMotion(tgt, 5, 1);
+        MsDamageSetMotion(target, 5, 1);
     }
     z = 0;
-    p[0] = z;
-    p[1] = rcefGetChrDir(tgt);
-    p[2] = z;
-    rcefCalcChrElemRotMatrix(tgt, hnd, g_target_base_mtx, p);
+    rotation[0] = z;
+    rotation[1] = rcefGetChrDir(target);
+    rotation[2] = z;
+    rcefCalcChrElemRotMatrix(target, elem, g_target_base_mtx, rotation);
     VEC3_ADD(g_target_base_mtx + 48, g_target_base_mtx + 48, g_target_offset);
     VEC3_ADD(g_target_offset, g_target_offset, g_target_velocity);
     VEC3_ADD(g_target_velocity, g_target_velocity, g_target_accel);
-    rcefSetChrBaseMatrix(tgt, (float *)g_target_base_mtx, 0);
+    rcefSetChrBaseMatrix(target, (float *)g_target_base_mtx, 0);
     g_target_motion_frame++;
     if (g_target_motion_frame >= 21) {
-        rcefSetDamage(tgt, 0);
-        rcefResetChrBaseMatrix(tgt);
+        rcefSetDamage(target, 0);
+        rcefResetChrBaseMatrix(target);
         t->flags |= 4;
     }
 }
