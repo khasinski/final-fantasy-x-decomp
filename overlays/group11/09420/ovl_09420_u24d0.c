@@ -1,15 +1,12 @@
-#include "particle_runtime.h"
+#include "looping_particle.h"
 #include "animated_particle.h"
 
-#include "ovl_resident.h"
 #include "externs.h"
 #include "random_unit.h"
 
 #define SMOKE_LIFE 32
 
 extern float g_smoke_alpha_curve[];
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern ShapeDrawWork g_smoke_draw_work;
 extern ShapeAnimation *g_smoke_shape_anim;
 extern void *g_smoke_particle_bufs[2];
@@ -145,14 +142,10 @@ void geosgano_splash_init(Slot80 *p)
     effect_debug_log(g_msg_s2_splash_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 5), 1);
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.03114929982f;
-    p->pose.scale[3] = 1.0f;
+    SetPartScale(p, 0.03114929982f);
     p->pose.position.x = -29.0f;
     p->pose.position.y = -121.0f;
     p->pose.position.z = -6.0f;
     p->pose.position.w = 0.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
+    SetPartAngles(p, 0, 0, 0);
 }

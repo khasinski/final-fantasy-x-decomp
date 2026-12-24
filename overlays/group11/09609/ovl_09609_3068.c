@@ -1,145 +1,51 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-#include "ffx/gs_image.h"
-#include "ovl_resident.h"
+#include "gs_primitive.h"
+#include "reels_slot.h"
 
 extern void reels_slot_draw_frame_border(s32, s32, s32, s32, s32, s32, s32);
 
+/* The reel turns behind a window: its upper and lower edge fade to black, and the border comes on top. */
 void reels_slot_draw_reel_shade(s32 x, s32 y) {
     DmaChannel *ch;
     Qword *p;
-    s32 x0, x1;
-    s32 y0, y1;
+    s32 left, right, top, bottom;
 
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
-    p->ul128 = 0;
-    p->ui32[0] = 0x70000013;
+    p = GS_PACKET;
+    p->q = 0;
+    p->w[0] = 0x70000000 | 19;
     p++;
+    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1), 0xE); /* address and data */
+    GS_PACKET_ADD(p, SCE_GS_SET_ALPHA(0, 1, 0, 1, 128), GS_REG_ALPHA_1);
 
-    p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008001ULL;
-    p->ul64[1] = 0xEULL;
-    p++;
+    top = GS_SUBPIXEL(GS_PLANE_Y(y));
+    /* two strips of four times colour, point */
+    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(2, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_SMOOTH | GS_PRIM_BLEND, 0, 8), 0x51515151);
 
-    p->ul64[0] = 0x0000008000000044ULL;
-    p->ul64[1] = 0x42ULL;
-    p++;
+    left = GS_SCREEN_X(x);
+    right = GS_SCREEN_X(x + REEL_WIDTH);
+    bottom = GS_SCREEN_Y(y + 60);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0x70);
+    GS_PRIMITIVE_POINT(p, left, top);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0x70);
+    GS_PRIMITIVE_POINT(p, right, top);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0);
+    GS_PRIMITIVE_POINT(p, left, bottom);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0);
+    GS_PRIMITIVE_POINT(p, right, bottom);
 
-    y0 = ((y + 0x730) << 4) - 8;
+    top = GS_SCREEN_Y(y + 46);
+    bottom = GS_SCREEN_Y(y + 106);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0);
+    GS_PRIMITIVE_POINT(p, left, top);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0);
+    GS_PRIMITIVE_POINT(p, right, top);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0x70);
+    GS_PRIMITIVE_POINT(p, left, bottom);
+    GS_PRIMITIVE_COLOR(p, 0, 0, 0, 0x70);
+    GS_PRIMITIVE_POINT(p, right, bottom);
+    GS_PACKET_SEND(ch);
 
-    p->ul128 = 0;
-    p->ul64[0] = 0x8026400000008002ULL;
-    p->ul64[1] = 0x51515151ULL;
-    p++;
-
-    x0 = (x << 4) + 0x6FF8;
-    x1 = ((x + 0x37) << 4) + 0x6FF8;
-    y1 = ((y + 0x3C) << 4) + 0x72F8;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0x70;
-    p++;
-
-    p->ui32[1] = y0;
-    p->ui32[0] = x0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0x70;
-    p++;
-
-    p->ui32[1] = y0;
-    p->ui32[0] = x1;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[1] = y1;
-    p->ui32[0] = x0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[1] = y1;
-    p->ui32[0] = x1;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    y0 = (y << 4) + 0x75D8;
-    y1 = ((y + 0x6A) << 4) + 0x72F8;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = x0;
-    p->ui32[1] = y0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = x1;
-    p->ui32[1] = y0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0x70;
-    p++;
-
-    p->ui32[0] = x0;
-    p->ui32[1] = y1;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    p->ui32[0] = 0;
-    p->ui32[1] = 0;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0x70;
-    p++;
-
-    p->ui32[0] = x1;
-    p->ui32[1] = y1;
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
-    reels_slot_draw_frame_border(x, y, 0x37, 0x69, 0xC0, 0x50, 0x80);
+    reels_slot_draw_frame_border(x, y, REEL_WIDTH, REEL_HEIGHT, 0xC0, 0x50, 0x80);
 }

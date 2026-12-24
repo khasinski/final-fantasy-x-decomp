@@ -110,5 +110,5 @@ int timed_effect_ring_update(TtRing *r)
 #undef SHARED_S2
 #undef SHARED_S3
 
-void effect_debug_pad_transform_ctrl(void) {}
+void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale) {}
 void func_01B01440(void) {}

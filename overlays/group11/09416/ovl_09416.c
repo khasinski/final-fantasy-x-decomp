@@ -1,4 +1,3 @@
-#include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09416
  * Load base: 0x01B00000, .text: 0x01B00700..0x01B0114C
  *
@@ -7,10 +6,9 @@
  */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
 #include "ovl_vec_helpers.h"
-#include "ovl_resident.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -18,8 +16,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern void *g_wakka_chr;
 extern void *g_tidus_chr;
 extern char g_msg_hamon_close[];
@@ -66,66 +62,39 @@ int besaid_wakka_ripple_init(Slot80 *p)
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     Ch_OptposGetBase(g_tidus_chr, &p->pose.position.x);
     p->pose.position.y -= 0.1f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.075f;
-    p->pose.scale[1] = 0.075f;
-    p->pose.scale[2] = 0.075f;
-    p->pose.scale[3] = 1.0f;
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.075f);
 }
 
 int besaid_wakka_ripple_update(Slot80 *p)
 {
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(p);
 }
 
 int besaid_wakka_ripple_close(Slot80 *p)
 {
     effect_debug_log(g_msg_hamon_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int besaid_wakka_splash_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = -398.3934631347656f;
-    p->pose.position.y = 54.521873474121094f;
-    p->pose.position.z = -412.9638671875f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.075f;
-    p->pose.scale[1] = 0.075f;
-    p->pose.scale[2] = 0.075f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, -398.3934631347656f, 54.521873474121094f, -412.9638671875f);
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.075f);
 }
 
 int besaid_wakka_splash_update(Slot80 *p)
 {
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(p);
 }
 
 int besaid_wakka_splash_close(Slot80 *p)
 {
     effect_debug_log(g_msg_splash_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int besaid_wakka_effect_init(int a)

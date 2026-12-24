@@ -76,7 +76,7 @@ typedef struct {
 
 int rainbow_scene_init(void)
 {
-    float v00[4];
+    float target_pos[4];
     u8 *heap = g_heap_base;
     int i;
     int j;
@@ -118,7 +118,7 @@ int rainbow_scene_init(void)
 
     for (i = 0; i < g_targets.count; i++) {
         obj = RAINBOW_WORK->targetParts[i];
-        effect_target_get_pos(i, v00, 0);
+        effect_target_get_pos(i, target_pos, 0);
         t = 140;
         for (j = 0; j < 3; j++) {
             P8PObjFn cb;
@@ -128,7 +128,7 @@ int rainbow_scene_init(void)
             obj->rot.v.x = op_random(0.17453293f);
             obj->rot.v.y = op_random(6.2831855f);
             obj->rot.v.z = op_random(0.17453293f);
-            copy_vec(obj->trans.f, v00);
+            copy_vec(obj->trans.f, target_pos);
             obj->param.chr = effect_target_get_chr_id(i);
             obj++;
         }
