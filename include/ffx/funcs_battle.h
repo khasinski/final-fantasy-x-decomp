@@ -670,8 +670,8 @@ int MsLimitTypeExpGet(int a, int b, int c);
 int MsLimitUp(int a, BtlChr *c, int b);
 int Clamp0To6(int a);
 int MsWaitMotionPick(Chr *w, BtlChr *c, int v);
-int TOIsMessageStatus3Pressed(int a);
-int TOGetWindowStatus(int a);
+int TOIsMessageStatus3Pressed(int id);
+int TOGetWindowStatus(int id);
 int TOBtlOpenSignWindow(u16 id);
 
 #endif /* FFX_FUNCS_BATTLE_H */

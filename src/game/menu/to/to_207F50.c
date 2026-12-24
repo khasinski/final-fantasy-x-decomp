@@ -1,11 +1,15 @@
 /* tu_229 0x207f50-0x208448: low; ~TOGetButtonIconWidth (config/tu_map.tsv) */
+/* Draws a message string directly at a screen position, without a message window. A second version also puts a plain
+ * colored box in the place of each button icon and fills in macros, which may contain further macros. Beside that the
+ * file returns the names of items, equipment, commands and auto-abilities, used for the macros in to_204080.c, and
+ * the width of a button icon in a text. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
-extern u8 g_TOGlyphInfo[];
+extern TOGlyphInfo g_TOGlyphInfo;
 
 
 void TODrawPlainTextDefault(u8 *name, int x, int y)
@@ -13,31 +17,31 @@ void TODrawPlainTextDefault(u8 *name, int x, int y)
     TODrawPlainText(name, x, y, 0, 0x80);
 }
 
-void TODrawPlainTextStyle(u8 *text, int b, int c, u8 d)
+void TODrawPlainTextStyle(u8 *text, int x, int y, u8 clut)
 {
-    TODrawPlainText(text, b, c, d, 0x80);
+    TODrawPlainText(text, x, y, clut, 0x80);
 }
 
 extern TextItem g_TOTextItem;
 
-void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4)
+void TODrawPlainText(u8 *text, int x, int y, u8 clut, u8 alpha)
 {
-    TextItem *p = &g_TOTextItem;
-    u8 *q = g_TOGlyphInfo;
+    TextItem *it = &g_TOTextItem;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
-    memset(q, 0, 0x20);
-    memset(p, 0, 0x14);
-    p->box.x0 = x;
-    p->box.y0 = y;
-    p->col.c[0] = 0x80;
-    p->col.c[1] = 0x80;
-    p->col.c[2] = 0x80;
-    p->col.c[3] = a4;
-    p->fontMode = 0;
-    p->clut = a3;
-    while (*str != 0) {
-        str = TOGetFontInfo(str, q);
-        TOMakePktFont1612(p, q);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
+    it->box.x0 = x;
+    it->box.y0 = y;
+    it->col.c[0] = 0x80;
+    it->col.c[1] = 0x80;
+    it->col.c[2] = 0x80;
+    it->col.c[3] = alpha;
+    it->fontMode = 0;
+    it->clut = clut;
+    while (*text != 0) {
+        text = TOGetFontInfo(text, glyph);
+        TOMakePktFont1612(it, glyph);
     }
 }
 
@@ -67,95 +71,95 @@ u8 *TOGetComName(int id)
     return base + e->name.parts[0].offset;
 }
 
-u8 *TOGetAbilityName(int a)
+u8 *TOGetAbilityName(int id)
 {
-    u8 *pos;
-    BattleAutoAbility *t = MsGetRomAbility(a, &pos);
+    u8 *base;
+    BattleAutoAbility *e = MsGetRomAbility(id, &base);
 
-    return pos + t->name.parts[0].offset;
+    return base + e->name.parts[0].offset;
 }
 
-void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2);
+void TODrawMacroExpansion(s32 id, u8 *code, TextItem *it);
 
-void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
+void TODrawMacroMessageText(s32 id, u8 *text, int x, int y, int clut)
 {
-    TextItem *p = &g_TOTextItem;
-    u8 *q = g_TOGlyphInfo;
+    TextItem *it = &g_TOTextItem;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
-    memset(q, 0, 0x20);
-    memset(p, 0, 0x14);
-    p->box.x0 = x;
-    p->box.y0 = y;
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
+    it->box.x0 = x;
+    it->box.y0 = y;
     g_TOTextItem.col.c[0] = 0x80;
-    p->col.c[1] = 0x80;
-    p->col.c[2] = 0x80;
-    p->col.c[3] = 0x80;
-    p->clut = b13;
-    p->fontMode = 0;
-    while (*s != 0) {
-        switch (TOGetGroup(*s)) {
+    it->col.c[1] = 0x80;
+    it->col.c[2] = 0x80;
+    it->col.c[3] = 0x80;
+    it->clut = clut;
+    it->fontMode = 0;
+    while (*text != 0) {
+        switch (TOGetGroup(*text)) {
         case 4:
-            TOGetFontInfo(s, q);
-            TOMakePktFont1612(p, q);
+            TOGetFontInfo(text, glyph);
+            TOMakePktFont1612(it, glyph);
             break;
         case 2:
-            if (*s == 0x10 && (u32)(s[1] - 0x50) < 8) {
-                TODrawMacroExpansion(a0, s, p);
-            } else if (*s == 0x0B) {
-                TOMakePktButtonIconBox(s[1], p->box.x0, p->box.y0);
-                p->box.x0 += TOGetButtonIconWidth(s[1]);
+            if (*text == 0x10 && (u32)(text[1] - 0x50) < 8) {
+                TODrawMacroExpansion(id, text, it);
+            } else if (*text == 0x0B) {
+                TOMakePktButtonIconBox(text[1], it->box.x0, it->box.y0);
+                it->box.x0 += TOGetButtonIconWidth(text[1]);
             }
             break;
         case 3:
-            TODrawMacroExpansion(a0, s, p);
+            TODrawMacroExpansion(id, text, it);
             break;
         }
-        s = (u8 *)TOSkipCode(s);
+        text = (u8 *)TOSkipCode(text);
     }
 }
 
-void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2) {
-    u8 *p;
+void TODrawMacroExpansion(s32 id, u8 *code, TextItem *it) {
+    u8 *text;
 
-    memset(g_TOGlyphInfo, 0, 0x20);
-    p = TOGetChangeMacroAddress(arg0, arg1);
-    if (p != 0) {
-        while (*p != 0) {
-            if (*p == 7) {
-                if ((u32)((p[1] + 0x20) & 0xFF) < 0x10U) {
-                    arg2->box.x0 += p[1] + 0xFF20;
+    memset(&g_TOGlyphInfo, 0, 0x20);
+    text = TOGetChangeMacroAddress(id, code);
+    if (text != 0) {
+        while (*text != 0) {
+            if (*text == 7) {
+                if ((u32)((text[1] + 0x20) & 0xFF) < 0x10U) {
+                    it->box.x0 += text[1] + 0xFF20;
                 }
-            } else if (TOGetGroup(*p) == 3) {
-                TODrawMacroExpansion(arg0, p, arg2);
-                p = TOSkipCode(p);
+            } else if (TOGetGroup(*text) == 3) {
+                TODrawMacroExpansion(id, text, it);
+                text = TOSkipCode(text);
                 continue;
             } else {
-                TOGetFontInfo(p, g_TOGlyphInfo);
-                TOMakePktFont1612(arg2, g_TOGlyphInfo);
+                TOGetFontInfo(text, &g_TOGlyphInfo);
+                TOMakePktFont1612(it, &g_TOGlyphInfo);
             }
-            p = TOSkipCode(p);
+            text = TOSkipCode(text);
         }
     }
 }
 
 int TOGetButtonIconWidth(u32 id)
 {
-    int r = 0;
+    int width = 0;
 
     if (id - 0x40 <= 15) {
-        r = 0x11;
+        width = 0x11;
     }
     if (id - 0x30 <= 3) {
-        r = 0x12;
+        width = 0x12;
     }
     if (id - 0x34 <= 3) {
-        r = 0x14;
+        width = 0x14;
     }
     if (id - 0x38 <= 1) {
-        r = 0x2A;
+        width = 0x2A;
     }
     if (id == 0x60) {
-        r = 0x37;
+        width = 0x37;
     }
-    return r + 2;
+    return width + 2;
 }

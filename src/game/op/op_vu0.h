@@ -444,6 +444,35 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
 }
 #endif
 
+/* slanted = 1 if x or z of the vector direction has a bit set, else 0: the direction is not vertical.
+ * INLINE_ASM: integer instructions only, but the block is the original's own asm. Evidence: a written `nop` stands behind
+ * the beqz although the assembler had already filled its delay slot with the move, and another stands at the target; gcc
+ * would fold the 0 + 1 to a constant.
+ * DEBT(REG): clobbers beyond the text: $4, $5, $6 (op_vector_m) */
+#if VU0_ASM
+#define OP_DIRECTION_NOT_VERTICAL(slanted, direction) \
+    __asm__ volatile( \
+        "lw    $2, %1\n\t" \
+        "lw    $3, %2\n\t" \
+        "or    $2, $2, $3\n\t" \
+        "move  %0, $0\n\t" \
+        "beqz  $2, 1f\n\t" \
+        "nop\n\t" \
+        "addiu %0, %0, 1\n" \
+        "1:\n\t" \
+        "nop" \
+        : "=r"(slanted) : "m"(((u32 *)(direction))[0]), "m"(((u32 *)(direction))[2]) : "$2", "$3", "$4", "$5", "$6")
+#else
+static inline int vu0m_direction_not_vertical(const void *direction)
+{
+    u32 w[3];
+
+    __builtin_memcpy(w, direction, sizeof(w));
+    return (w[0] | w[2]) != 0;
+}
+#define OP_DIRECTION_NOT_VERTICAL(slanted, direction) ((slanted) = vu0m_direction_not_vertical(direction))
+#endif
+
 /* *(pkt + 0xC0) = q + (1, 1, 0, 0). q holds the texture coordinates (s, t, 1, 0) of a GS packet as a u_long128. */
 #if VU0_ASM
 #define OP_STORE_ST_PLUS_ONE(pkt, q) \

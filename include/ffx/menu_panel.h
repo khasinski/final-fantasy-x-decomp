@@ -83,12 +83,12 @@ extern TidusLimitWindow g_TOBtlTidusLimitWin;
 extern LuluLimitWindow g_TOBtlLuluLimitWin;
 
 void TOMkpShapeThreePartBar(int x, int y, int w);
-void TOMkpBaseMesFont(void *id, int x, int y, int z);
-void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba);
-void TODrawBoxXYWHC2FW(int a, int b, int c, int d, int e, int f, int g);
+void TOMkpBaseMesFont(void *text, int x, int y, int clut);
+void TOMkpBtlLimitLuluMidareCounter(int value, int x, int y, u32 rgba);
+void TODrawBoxXYWHC2FW(int x, int y, int w, int h, int leftColor, int fullColor, int maxw);
 
 u16 *MsGetSaveWindow(int id, int mode, s32 *count);
-void TOMkpPadButtonData(int a, int b, int c);
+void TOMkpPadButtonData(int buttons, int x, int y);
 
 extern s16 g_TOBtlLibraWinRectX;
 extern s16 g_TOBtlLibraWinRectY;
@@ -96,8 +96,8 @@ extern char g_TOBtlLibraSeqBlib[]; /* string in rodata */
 
 void TOPlaceMessageWindow(int id, int x, int y, int w, int h);
 void TODVDFileStartRead(int group, int id, void *buffer);
-void _TOBtlDrawLibraLeft(int a, int b);
-void _TOBtlDrawLibraRight(int a, int b);
+void _TOBtlDrawLibraLeft(int x, int y);
+void _TOBtlDrawLibraRight(int x, int y);
 
 extern u8 g_TOFont0PixelBuf[];
 extern u8 g_TOFontPixelBuf[];
