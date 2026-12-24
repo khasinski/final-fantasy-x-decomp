@@ -1,3 +1,4 @@
+#include "p8_math.h"
 #include "scene.h"
 #include "ovl_resident.h"
 
@@ -6,17 +7,6 @@ extern void particle_mgr_free(void *, void *);
 static inline double my_fabs(double x)
 {
     return (x < 0.0) ? -x : x;
-}
-
-static inline void wrap_add(float *p, float d)
-{
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
 }
 
 void spare_change_bounce_coins_task(void)
@@ -45,9 +35,9 @@ void spare_change_bounce_coins_task(void)
         }
         o->object.channels[3] = alpha;
 
-        wrap_add(&o->object.rot.f[0], c->spin[0]);
-        wrap_add(&o->object.rot.f[1], c->spin[1]);
-        wrap_add(&o->object.rot.f[2], c->spin[2]);
+        wrap_angle(&o->object.rot.f[0], c->spin[0]);
+        wrap_angle(&o->object.rot.f[1], c->spin[1]);
+        wrap_angle(&o->object.rot.f[2], c->spin[2]);
 
         c->accY += c->gravity;
         vy = c->velocity[1] + c->accY;

@@ -1,3 +1,4 @@
+#include "ego_targets_init.h"
 #include "common.h"
 #include "ffx/oef2.h"
 
@@ -16,19 +17,18 @@ extern u8 g_particle_heap_mgr[];
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(EgoAttachArg *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern void ego_effect_start_task(void *);
 
-int ultima_init(void)
+int ultima_init(int id)
 {
     EgoAttachArg arg;
     void *p;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
     p = g_task_tag;
     EgoTaskTag_init(&p);
