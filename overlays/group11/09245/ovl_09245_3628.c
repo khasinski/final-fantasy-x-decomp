@@ -1,22 +1,5 @@
 struct Oef2Hdr;
-#include "ego_init.h"
-
-typedef struct HeaveChrs {
-    u8 pad00[0x20];
-    EgoChr entries[8];
-    s32 count;
-} HeaveChrs;
-
-typedef struct HeaveScene {
-    EgoTask task;
-    u32 state; /* 0x18 */
-    EgoChr *target; /* 0x1C */
-    u8 pad20[0x10];
-    s32 timer; /* 0x30 */
-    u8 pad34[0x0C];
-    EgoIVec rot; /* 0x40 */
-    u8 sub70[0x10]; /* 0x70 */
-} HeaveScene;
+#include "scene.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
@@ -24,8 +7,8 @@ extern u8 g_target_ids;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
-extern HeaveChrs g_battle_chrs;
-extern u8 g_screen_shake[];
+extern EgoTgts g_battle_chrs;
+extern EgoShake g_screen_shake;
 extern EgoIVec g_launch_part_rot;
 extern EgoIVec g_hit_part_rot;
 extern EgoChr g_caster_ego_chr;
@@ -39,7 +22,7 @@ extern EgoStdMat g_landing_part_mat;
 extern EgoNdPart g_launch_part;
 extern EgoNdPart g_hit_part;
 extern EgoSe g_hit_se;
-extern u8 g_launch_task[];
+extern HeaveLaunchWork g_launch_task;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
@@ -48,8 +31,7 @@ int MsCheckChrDisableJump(s32);
 int MsSetDamage(int a, int v, int z);
 
 void heave_build_ground_omd(void *, EgoVec *, EgoIVec *);
-void heave_launch_start(void *, EgoChr *, HeaveChrs *, EgoChr *);
-void EgoShake_start(void *);
+void heave_launch_start(HeaveLaunchWork *, EgoChr *, EgoTgts *, EgoChr *);
 void EgoShake_init(void *);
 void effect_clear_screen_offset(void *);
 void EgoNode_detach(void *);
@@ -90,9 +72,9 @@ static __inline__ void call_5fe8(EgoChr *p)
     func_01B05FE8(&m);
 }
 
-static __inline__ void call_chrs_init(HeaveChrs *chrs, EgoNode *parent, s32 id, s32 flags)
+static __inline__ void call_chrs_init(EgoTgts *chrs, EgoNode *parent, s32 id, s32 flags)
 {
-    struct { HeaveChrs *chrs; EgoNode *parent; s32 id; s32 flags; } m;
+    struct { EgoTgts *chrs; EgoNode *parent; s32 id; s32 flags; } m;
     m.parent = parent;
     m.id = id;
     m.flags = flags;
@@ -100,25 +82,12 @@ static __inline__ void call_chrs_init(HeaveChrs *chrs, EgoNode *parent, s32 id, 
     EgoChrs_init(&m);
 }
 
-static __inline__ void call_shake_init(void *shake, EgoNode *parent)
+static __inline__ void call_shake_init(EgoShake *shake, EgoNode *parent)
 {
-    struct { void *shake; EgoNode *parent; } m;
+    struct { EgoShake *shake; EgoNode *parent; } m;
     m.shake = shake;
     m.parent = parent;
     EgoShake_init(&m);
-}
-
-static __inline__ void call_shake_start(void *shake, float a, float b, float c, float d, float e, s32 f)
-{
-    struct { void *shake; float a; float b; float c; float d; float e; s32 f; } m;
-    m.shake = shake;
-    m.a = a;
-    m.b = b;
-    m.c = c;
-    m.d = d;
-    m.e = e;
-    m.f = f;
-    EgoShake_start(&m);
 }
 
 static __inline__ void call_5ae8(EgoChr *chr, s32 motion)
@@ -193,7 +162,7 @@ static __inline__ void call_5ed8(EgoChr *chr, EgoInt4 *out)
 void heave_scene_task(EgoTaskCall *arg)
 {
     HeaveScene *ctx = arg->context;
-    HeaveChrs *pA90 = &g_battle_chrs;
+    EgoTgts *pA90 = &g_battle_chrs;
     s32 i;
 
 retry:
@@ -204,8 +173,8 @@ retry:
         call_chrs_init(pA90, &g_scene_root, g_caster_id, 0x10);
         count = pA90->count;
         for (i = 0; i < count; i++) {
-            if (pA90->entries[i].id == g_target_ids) {
-                ctx->target = &pA90->entries[i];
+            if (pA90->chrs[i].id == g_target_ids) {
+                ctx->target = &pA90->chrs[i];
                 break;
             }
         }
@@ -236,7 +205,7 @@ retry:
             p1B00->order = 1;
             heave_build_ground_omd(ctx->sub70, p1410a, &ctx->rot);
 
-            call_shake_init(g_screen_shake, &g_effect_root);
+            call_shake_init(&g_screen_shake, &g_effect_root);
             ctx->state = 10;
         }
         break;
@@ -347,13 +316,13 @@ retry:
                 ego_std_mat_init(p1860, &g_scene_root, &g_root_mat, p1320, p1090, p1350);
                 p1860->order = 1;
                 ego_part_init(p1C50, &g_effect_root, p1860, g_particle_cfg, &g_particle_heap_mgr, 2);
-                call_shake_start(g_screen_shake, 0.0f, 1.0f, 0.3f, 10.0f, 10.0f, 0);
-                heave_launch_start(g_launch_task, ctx->target, pA90, p1120);
+                ego_shake_start(&g_screen_shake, 0.0f, 1.0f, 0.3f, 10.0f, 10.0f, 0);
+                heave_launch_start(&g_launch_task, ctx->target, pA90, p1120);
                 MsSetChrShadow(g_target_ids, 0);
             } else {
                 MsSetDamage(g_caster_id, -5, 0);
-                call_node_detach(g_screen_shake);
-                call_clear_screen_offset(g_screen_shake);
+                call_node_detach(&g_screen_shake);
+                call_clear_screen_offset(&g_screen_shake);
             }
             ctx->state++;
         }
