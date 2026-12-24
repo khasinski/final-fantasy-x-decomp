@@ -19,8 +19,8 @@ extern void animated_particle_pool_init(void *, s32);
 
 s32 kozuka_scene_start(void) {
     u8 *base = g_work_mem;
-    P8PppMgr *t;
-    P8Task *p;
+    P8PppMgr *mgr;
+    P8Task *task;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
@@ -30,23 +30,23 @@ s32 kozuka_scene_start(void) {
     g_embedded_knife_mdc = (MdcHdr *)(base + 0x1E0000);
     g_scene = (TriangleScene *)(base + 0x210000);
 
-    t = (P8PppMgr *)g_particle_mgr;
-    t->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
-    particle_mgr_init(t, g_particle_prop_ops, base, 0x40000);
+    mgr = (P8PppMgr *)g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
 
     kozuka_init_state();
     effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
 
-    p = effect_task_alloc(kozuka_script_task);
-    p->group = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(kozuka_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
 
     animated_particle_pool_init(base + 0x1F0000, 0x400);
 
-    p = effect_task_alloc(kozuka_particle_task);
-    p->group = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(kozuka_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
 
     return 0;
 }

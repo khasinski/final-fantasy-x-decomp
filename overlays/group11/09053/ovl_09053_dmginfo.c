@@ -1,10 +1,9 @@
-#include "p8_overlay.h"
+#include "p7_overlay.h"
 
-int effect_chr_get_handle(int slot); /* DEBT(TYPE): returns a character handle */
 int MsGetDamageInfo(int eff, int chr, int *a, int *b, int *c);
 int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5);
 
-void effect_targets_fill_damage_info(int eff, P8Targets *t, u8 *list)
+void effect_targets_fill_damage_info(int eff, P7Targets *t, u8 *list)
 {
     int i;
     int total;

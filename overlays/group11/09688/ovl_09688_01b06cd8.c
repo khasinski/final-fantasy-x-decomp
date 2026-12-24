@@ -11,11 +11,11 @@ extern MdcHdr *g_weapon_mdc;
 
 extern void *Sg_PacketGetPtr(void);
 extern void *effect_caster_weapon_get_handle(void);
-extern float Ch_GetDataScale(void *a0);
-extern float Ch_GetScaleX(void *a0);
-extern float Ch_GetScaleY(void *a0);
-extern float Ch_GetScaleZ(void *a0);
-extern void mtx_rot_zxy(float (*m)[4], void *a1);
+extern float Ch_GetDataScale(void *chr);
+extern float Ch_GetScaleX(void *chr);
+extern float Ch_GetScaleY(void *chr);
+extern float Ch_GetScaleZ(void *chr);
+extern void mtx_rot_zxy(float (*m)[4], void *rot);
 extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void effect_get_light_color_mtx(float (*m)[4]);
 extern void effect_get_light_dir_mtx(float (*m)[4]);

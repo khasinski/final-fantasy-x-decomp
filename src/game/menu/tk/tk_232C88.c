@@ -72,43 +72,43 @@ void MenuNameEntry_LoadLayout(void)
 
 void MenuNameEntry_Commit(void)
 {
-    u8 buf[4];
-    u8 *p;
+    u8 converted[4];
+    u8 *out;
     u8 c;
     int i;
 
     if (g_TkMenuNameEntryChrId >= 0) {
-        p = (u8 *)MsGetSaveChrName(g_TkMenuNameEntryChrId);
+        out = (u8 *)MsGetSaveChrName(g_TkMenuNameEntryChrId);
     } else {
-        p = (u8 *)TkGetSaveEventAddress() + 0xEC;
+        out = (u8 *)TkGetSaveEventAddress() + 0xEC;
     }
     i = 0;
     for (c = g_TkMenuNameEntryChars[0].on; c != 0; c = g_TkMenuNameEntryChars[i].on) {
         if (g_TkMenuNameEntryChrId >= 0 && TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-            *(s32 *)buf = 0;
-            Atel_NameToLang1((u8 *)&g_TkMenuNameEntryChars[i], buf);
+            *(s32 *)converted = 0;
+            Atel_NameToLang1((u8 *)&g_TkMenuNameEntryChars[i], converted);
             i++;
-            *p++ = buf[0];
+            *out++ = converted[0];
         } else {
-            *p++ = c;
+            *out++ = c;
             if (c >= 6 && c <= 47) {
-                *p++ = g_TkMenuNameEntryChars[i].b1;
+                *out++ = g_TkMenuNameEntryChars[i].b1;
             }
             i++;
         }
     }
-    *p = 0;
+    *out = 0;
 }
 
-void MenuNameEntry_ParseName(u8 *s)
+void MenuNameEntry_ParseName(u8 *text)
 {
     int i = 0;
     int c;
 
-    for (c = *s++; c != 0; c = *s++, i++) {
+    for (c = *text++; c != 0; c = *text++, i++) {
         if (c >= 6 && c <= 46) {
             g_TkMenuNameEntryChars[i].on = c;
-            g_TkMenuNameEntryChars[i].b1 = *s++;
+            g_TkMenuNameEntryChars[i].b1 = *text++;
             g_TkMenuNameEntryChars[i].b2 = 0;
         } else {
             g_TkMenuNameEntryChars[i].on = c;
@@ -120,13 +120,13 @@ void MenuNameEntry_ParseName(u8 *s)
     }
 }
 
-void MenuNameEntry_LoadDefaultName(int i)
+void MenuNameEntry_LoadDefaultName(int chr)
 {
-    if (i >= 0) {
+    if (chr >= 0) {
         if (TOGetFFXLang() == 0) {
-            MenuNameEntry_ParseName(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[i].id));
+            MenuNameEntry_ParseName(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[chr].id));
         } else {
-            MenuNameEntry_ParseName(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[i].id));
+            MenuNameEntry_ParseName(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[chr].id));
         }
     }
 }
@@ -158,22 +158,22 @@ void MenuNameEntry_DrawTargetFace(Task *window)
 
 int MenuNameEntry_CharWindowCanClose(Task *window) { return 1; }
 
-Task *MenuNameEntry_OpenCharWindow(int a)
+Task *MenuNameEntry_OpenCharWindow(int chr)
 {
-    Task *t = TkMenuMainAllocWindow();
+    Task *window = TkMenuMainAllocWindow();
 
-    t->onRegister = MenuNameEntry_CharWindowInitNop;
-    t->update = MenuNameEntry_CharWindowCtrlNop;
-    t->draw = MenuNameEntry_DrawTargetFace;
-    t->canClose = MenuNameEntry_CharWindowCanClose;
-    t->layer = 3;
-    MENU_RAW(t)->words[0] = a;
-    TkMenuMainRegistWindow(t);
-    g_TkMenuFaceSlideFromPos = a;
-    g_TkMenuFaceSlideToPos = a;
-    g_TkMenuFacePlayerPos = a;
+    window->onRegister = MenuNameEntry_CharWindowInitNop;
+    window->update = MenuNameEntry_CharWindowCtrlNop;
+    window->draw = MenuNameEntry_DrawTargetFace;
+    window->canClose = MenuNameEntry_CharWindowCanClose;
+    window->layer = 3;
+    MENU_RAW(window)->words[0] = chr;
+    TkMenuMainRegistWindow(window);
+    g_TkMenuFaceSlideFromPos = chr;
+    g_TkMenuFaceSlideToPos = chr;
+    g_TkMenuFacePlayerPos = chr;
     g_TkMenuFaceSlideRatio = 0;
-    return t;
+    return window;
 }
 
 void MenuNameEntry_SideWindowInitNop(Task *window) {
@@ -182,7 +182,7 @@ void MenuNameEntry_SideWindowInitNop(Task *window) {
 void MenuNameEntry_SideWindowCtrlNop(Task *window) {
 }
 
-void MenuNameEntry_DrawSideCursor(Task *a, int x, int y) {
+void MenuNameEntry_DrawSideCursor(Task *unused, int x, int y) {
     if (g_TkMenuNameEntryInSide == 1) {
         x += g_TkMenuNameEntrySidePlate.rect[0];
         y += g_TkMenuNameEntrySidePlate.rect[1];
@@ -195,14 +195,14 @@ extern s32 g_TkMenuNameEntryLastSide;
 extern s32 g_TkMenuNameEntrySideFlag;
 extern u8 *g_TkMenuNameEntryHelp;
 
-void TkMn2DrawCommonPlateL(void *);
+void TkMn2DrawCommonPlateL(FlagRec *plate);
 
-void MenuNameEntry_DrawSideNames(Task *a)
+void MenuNameEntry_DrawSideNames(Task *window)
 {
-    FlagRec box;
+    FlagRec plate;
     int x;
     int y;
-    Pt16 *p;
+    Pt16 *entry;
 
     TkMenuDrawKick();
     TkMenuDrawKick();
@@ -210,44 +210,39 @@ void MenuNameEntry_DrawSideNames(Task *a)
     TkMn2DrawInitPacket();
     x = g_TkMenuNameEntrySidePlate.rect[0];
     y = g_TkMenuNameEntrySidePlate.rect[1];
-    box = g_TkMenuNameEntrySidePlate;
-    p = MenuNameEntry_CursorTable();
-    while ((u16)p->x != 0) {
-        int tx;
-        int ty;
-        int ox;
-        int oy;
-        u8 *msg;
-        int w;
+    plate = g_TkMenuNameEntrySidePlate;
+    entry = MenuNameEntry_CursorTable();
+    while ((u16)entry->x != 0) {
+        int textX;
+        int textY;
+        u8 *text;
+        int width;
 
-        box.rect[0] = x;
-        box.rect[1] = y;
-        TkMn2DrawCommonPlateL(&box);
-        {
-            Pt16s *off = &g_TkMenuNameEntrySideNamePos;
-            tx = x + g_TkMenuNameEntrySideNamePos.x;
-            ty = y + (s16)off->y;
-            msg = TOMenuGetNameMes((u16)p->x);
-        }
-        w = TkMn2StringWidth(msg);
-        TkMn2DrawMesL(tx, ty, msg, 0);
-        if ((u16)p->y == g_TkMenuNameEntryLastSide) {
-            TkMn2DrawEntryBar(0, tx, ty, w);
+        plate.rect[0] = x;
+        plate.rect[1] = y;
+        TkMn2DrawCommonPlateL(&plate);
+        textX = x + g_TkMenuNameEntrySideNamePos.x;
+        textY = y + g_TkMenuNameEntrySideNamePos.y;
+        text = TOMenuGetNameMes((u16)entry->x);
+        width = TkMn2StringWidth(text);
+        TkMn2DrawMesL(textX, textY, text, 0);
+        if ((u16)entry->y == g_TkMenuNameEntryLastSide) {
+            TkMn2DrawEntryBar(0, textX, textY, width);
         }
         y += g_TkMenuNameEntrySideNameStepY;
-        p++;
+        entry++;
     }
-    MenuNameEntry_DrawSideCursor(a, 0, 0);
+    MenuNameEntry_DrawSideCursor(window, 0, 0);
     TkMn2DrawKickSyncPacket();
 }
 
 int MenuNameEntry_SideWindowCanClose(Task *window) { return 1; }
 
-int MenuNameEntry_SideSelectionCheck(Task *window, int a1, int action)
+int MenuNameEntry_SideSelectionCheck(Task *window, int index, int action)
 {
-    if (a1 == 4) {
+    if (index == 4) {
         return g_TkMenuNameEntryChars[0].on != 0;
-    } else if (a1 == 3) {
+    } else if (index == 3) {
         if (g_TkMenuNameEntryChrId < 0) {
             return 1;
         }
@@ -257,16 +252,16 @@ int MenuNameEntry_SideSelectionCheck(Task *window, int a1, int action)
 }
 
 Task *MenuNameEntry_RegistWindow(void) {
-    Task *t = TkMenuMainAllocWindow();
+    Task *window = TkMenuMainAllocWindow();
 
-    t->onRegister = MenuNameEntry_SideWindowInitNop;
-    t->update = MenuNameEntry_SideWindowCtrlNop;
-    t->draw = MenuNameEntry_DrawSideNames;
-    t->canClose = MenuNameEntry_SideWindowCanClose;
-    t->control.check = MenuNameEntry_SideSelectionCheck;
-    t->layer = 3;
-    TkMenuMainRegistWindow(t);
-    return t;
+    window->onRegister = MenuNameEntry_SideWindowInitNop;
+    window->update = MenuNameEntry_SideWindowCtrlNop;
+    window->draw = MenuNameEntry_DrawSideNames;
+    window->canClose = MenuNameEntry_SideWindowCanClose;
+    window->control.check = MenuNameEntry_SideSelectionCheck;
+    window->layer = 3;
+    TkMenuMainRegistWindow(window);
+    return window;
 }
 
 void MenuNameEntry_WindowInitNop(Task *window) {
@@ -278,92 +273,92 @@ extern u16 *g_TkMenuNameEntryKeyPageTable[];
 
 s32 MenuNameEntry_KeyRowCount(void)
 {
-    u16 *p;
-    s32 n;
+    u16 *keys;
+    s32 count;
 
     if (TOGetFFXLang() == 0) {
         if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
-                p = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
+                keys = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
             } else {
-                p = g_TkMenuNameEntryKeyPage2;
+                keys = g_TkMenuNameEntryKeyPage2;
             }
         } else {
-            p = g_TkMenuNameEntryKeysJpEnglish;
+            keys = g_TkMenuNameEntryKeysJpEnglish;
         }
     } else {
-        p = g_TkMenuNameEntryKeysIntl;
+        keys = g_TkMenuNameEntryKeysIntl;
     }
-    for (n = 0; *p != 0; p++) {
-        n++;
+    for (count = 0; *keys != 0; keys++) {
+        count++;
     }
-    return n / 3;
+    return count / 3;
 }
 
 int MenuNameEntry_CursorCount(void) {
-    Pt16 *p = MenuNameEntry_CursorTable();
-    int n;
+    Pt16 *entry = MenuNameEntry_CursorTable();
+    int count;
 
-    for (n = 0; p->x != 0; p++) {
-        n++;
+    for (count = 0; entry->x != 0; entry++) {
+        count++;
     }
-    return n;
+    return count;
 }
 
-void MenuNameEntry_SetCell(int a, int b) {
-    g_TkMenuNameEntryKeyCell = a + b * 15;
+void MenuNameEntry_SetCell(int col, int row) {
+    g_TkMenuNameEntryKeyCell = col + row * 15;
 }
 
 void MenuNameEntry_TypeKey(void)
 {
     U4Id4 *info = MenuNameEntry_GetCharInfo();
-    u16 *tbl;
-    u8 *s;
+    u16 *keys;
+    u8 *text;
     int col;
-    int len;
+    int length;
     int c;
 
     if (TOGetFFXLang() == 0) {
         if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
-                tbl = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
+                keys = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
             } else {
-                tbl = g_TkMenuNameEntryKeyPage2;
+                keys = g_TkMenuNameEntryKeyPage2;
             }
         } else {
-            tbl = g_TkMenuNameEntryKeysJpEnglish;
+            keys = g_TkMenuNameEntryKeysJpEnglish;
         }
     } else {
-        tbl = g_TkMenuNameEntryKeysIntl;
+        keys = g_TkMenuNameEntryKeysIntl;
     }
     col = g_TkMenuNameEntryKeyCell % 5;
-    s = TOMenuGetNameMes(tbl[g_TkMenuNameEntryKeyCell / 5]);
+    text = TOMenuGetNameMes(keys[g_TkMenuNameEntryKeyCell / 5]);
     while (col > 0) {
-        c = *s++;
+        c = *text++;
         if ((u8)(c - 6) < 0x2A) {
-            s++;
+            text++;
         }
         col--;
     }
-    len = 0;
+    length = 0;
     do {
-        if (g_TkMenuNameEntryChars[len].on == 0) {
+        if (g_TkMenuNameEntryChars[length].on == 0) {
             break;
         }
-        len++;
+        length++;
     } while (1);
-    if (len >= info->maxLength) {
-        len = info->maxLength - 1;
+    if (length >= info->maxLength) {
+        length = info->maxLength - 1;
     }
-    c = *s++;
-    g_TkMenuNameEntryChars[len].on = c;
+    c = *text++;
+    g_TkMenuNameEntryChars[length].on = c;
     if (c >= 6 && c <= 0x2F) {
-        g_TkMenuNameEntryChars[len].b1 = *s;
-        g_TkMenuNameEntryChars[len].b2 = 0;
+        g_TkMenuNameEntryChars[length].b1 = *text;
+        g_TkMenuNameEntryChars[length].b2 = 0;
     } else {
-        g_TkMenuNameEntryChars[len].b1 = 0;
+        g_TkMenuNameEntryChars[length].b1 = 0;
     }
-    g_TkMenuNameEntryChars[len + 1].on = 0;
+    g_TkMenuNameEntryChars[length + 1].on = 0;
 }
 
 void MenuNameEntry_DeleteKey(void)
@@ -389,7 +384,7 @@ static __inline__ int MenuPadHit(int pad, int mask)
 
 /* Pad input while the cursor is in the side column (pages, default name, delete, confirm). Returns 1 if the name was
    confirmed or the cursor moved; the caller does not use the result, but the merged tails show that there is one. */
-static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int menuCnt)
+static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int entryCount)
 {
     if (trg & 0x20) {
         u16 id = MenuNameEntry_CursorTable()[g_TkMenuNameEntrySideCursor].y;
@@ -438,13 +433,13 @@ static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int
     if (rep & 0x1000) {
         g_TkMenuNameEntrySideCursor--;
         if (g_TkMenuNameEntrySideCursor < 0) {
-            g_TkMenuNameEntrySideCursor = menuCnt - 1;
+            g_TkMenuNameEntrySideCursor = entryCount - 1;
         }
         SndSepPlaySimple(0x80000001);
         return 1;
     } else if (rep & 0x4000) {
         g_TkMenuNameEntrySideCursor++;
-        if (g_TkMenuNameEntrySideCursor >= menuCnt) {
+        if (g_TkMenuNameEntrySideCursor >= entryCount) {
             g_TkMenuNameEntrySideCursor = 0;
         }
         SndSepPlaySimple(0x80000001);
@@ -471,12 +466,12 @@ static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int
     return 0;
 }
 
-void MenuNameEntry_WindowCtrl(Task *t)
+void MenuNameEntry_WindowCtrl(Task *window)
 {
     u32 rep;
     u32 trg;
     int rows;
-    int menuCnt;
+    int entryCount;
     s32 *state;
 
     TOMenuGetControlPad();
@@ -484,11 +479,11 @@ void MenuNameEntry_WindowCtrl(Task *t)
     trg = TOMenuGetControlPadTrg();
     TkMn2CalcStatusBGRatio();
     rows = MenuNameEntry_KeyRowCount();
-    menuCnt = MenuNameEntry_CursorCount();
+    entryCount = MenuNameEntry_CursorCount();
     while (g_TkMenuNameEntryKeyCell >= rows * 15) {
         g_TkMenuNameEntryKeyCell -= 15;
     }
-    state = &t->state;
+    state = &window->state;
     switch (*state) {
     case 0:
         TkMenuSetHelpMessage(g_TkMenuNameEntryHelp);
@@ -570,7 +565,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
             break;
         }
         if (g_TkMenuNameEntryInSide != 0) {
-            MenuNameEntry_CtrlSideColumn(state, rep, trg, menuCnt);
+            MenuNameEntry_CtrlSideColumn(state, rep, trg, entryCount);
         } else {
             int col = g_TkMenuNameEntryKeyCell % 15;
             int row = g_TkMenuNameEntryKeyCell / 15;
@@ -586,21 +581,21 @@ void MenuNameEntry_WindowCtrl(Task *t)
                     PLAY_SE(0x80000003);
                 }
             } else if (rep & 0x1000) {
-                int r = row - 1;
+                int target = row - 1;
 
-                if (r < 0) {
-                    r = rows - 1;
+                if (target < 0) {
+                    target = rows - 1;
                 }
                 PLAY_SE(0x80000001);
-                MenuNameEntry_SetCell(col, r);
+                MenuNameEntry_SetCell(col, target);
             } else if (rep & 0x4000) {
-                int r = row + 1;
+                int target = row + 1;
 
-                if (r >= rows) {
-                    r = 0;
+                if (target >= rows) {
+                    target = 0;
                 }
                 PLAY_SE(0x80000001);
-                MenuNameEntry_SetCell(col, r);
+                MenuNameEntry_SetCell(col, target);
             } else if (rep & 0x8000) {
                 if (col == 0) {
                     g_TkMenuNameEntrySideFlag = 0;
@@ -623,27 +618,27 @@ void MenuNameEntry_WindowCtrl(Task *t)
         }
         break;
     case 7: {
-        u8 *m0 = TOMenuGetNameMes(0x2008);
-        u8 *m1 = TOMenuGetNameMes(0x2009);
-        u8 *m2 = TOMenuGetNameMes(0x200A);
+        u8 *message = TOMenuGetNameMes(0x2008);
+        u8 *yes = TOMenuGetNameMes(0x2009);
+        u8 *no = TOMenuGetNameMes(0x200A);
 
-        TkMenuOpenSubCmdWindow(m0, m1, m2);
+        TkMenuOpenSubCmdWindow(message, yes, no);
         TOMenuGetYesNoWindow()->layer = 5;
         *state = 8;
         break;
     }
     case 8: {
-        Task *yn = TOMenuGetYesNoWindow();
+        Task *yesNo = TOMenuGetYesNoWindow();
 
-        if (yn != 0) {
-            if (yn->selectionStep < 0) {
+        if (yesNo != 0) {
+            if (yesNo->selectionStep < 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *state = 3;
-            } else if (yn->selectionStep != 0) {
-                int sel = yn->selection;
+            } else if (yesNo->selectionStep != 0) {
+                int selection = yesNo->selection;
 
                 TOMenuCloseYesNoWindow();
-                switch (sel) {
+                switch (selection) {
                 case 0:
                     *state = 5;
                     break;
@@ -669,11 +664,11 @@ void MenuNameEntry_WindowCtrl(Task *t)
         *state = 10;
     case 10:
         if ((TkMenuMainGetMenuActiveMask() & 8) != 0 || TkMn2GetMainFrameRatio() >= 0x80) {
-            if (t->data.status.background != 0) {
-                t->data.status.background->closeRequested = 1;
+            if (window->data.status.background != 0) {
+                window->data.status.background->closeRequested = 1;
             }
-            t->data.status.panel->closeRequested = 1;
-            t->itemCount = 1;
+            window->data.status.panel->closeRequested = 1;
+            window->itemCount = 1;
             *state = 11;
         }
         break;
@@ -691,13 +686,13 @@ extern s16 g_TkMenuNameEntryKeyBlockPos0[];
 extern s16 g_TkMenuNameEntryKeyBlockPos1[];
 extern s16 g_TkMenuNameEntryKeyBlockPos2[];
 
-void MenuNameEntry_DrawKeyCursor(Task *unused, int a1, int a2)
+void MenuNameEntry_DrawKeyCursor(Task *unused, int offsetX, int offsetY)
 {
-    int idx = g_TkMenuNameEntryKeyCell;
-    int col = idx % 15;
-    int x = a1 + (col % 5) * g_TkMenuNameEntryKeyColWidth;
-    int y = a2 + (idx / 15) * g_TkMenuNameEntryKeyRowHeight;
-    int flag;
+    int cell = g_TkMenuNameEntryKeyCell;
+    int col = cell % 15;
+    int x = offsetX + (col % 5) * g_TkMenuNameEntryKeyColWidth;
+    int y = offsetY + (cell / 15) * g_TkMenuNameEntryKeyRowHeight;
+    int inSide;
 
     switch (col / 5) {
     case 0:
@@ -713,44 +708,44 @@ void MenuNameEntry_DrawKeyCursor(Task *unused, int a1, int a2)
         y += g_TkMenuNameEntryKeyBlockPos2[1];
         break;
     }
-    flag = (g_TkMenuNameEntryInSide != 0);
-    if (flag == 0) {
-        TkMn2DrawHandCursor(x, y, flag);
+    inSide = (g_TkMenuNameEntryInSide != 0);
+    if (inSide == 0) {
+        TkMn2DrawHandCursor(x, y, inSide);
     }
 }
 
 void MenuNameEntry_DrawTypedName(Task *unused)
 {
-    FlagRec box;
+    FlagRec plate;
     U4Id4 *info;
-    int off;
+    int offset;
     int x;
     int y;
-    int y2;
+    int barY;
     int i;
 
     info = MenuNameEntry_GetCharInfo();
-    box = g_TkMenuNameEntryKeyUsePlate;
-    __asm__("" : "+m"(box) : "r"(off)); /* DEBT(FAKE): one more use of off, so that off and not the table address gets $20 */
-    TkMn2DrawCommonWindow(&box);
-    off = ((10 - info->maxLength) * g_TkMenuNameEntryKeyColWidth) / 2;
-    x = off + (g_TkMenuNameEntryKeyUsePosB[0] + box.rect[0]);
-    y = box.rect[1] + g_TkMenuNameEntryKeyUsePosB[1];
+    plate = g_TkMenuNameEntryKeyUsePlate;
+    __asm__("" : "+m"(plate) : "r"(offset)); /* DEBT(FAKE): one more use of offset, so that offset and not the table address gets $20 */
+    TkMn2DrawCommonWindow(&plate);
+    offset = ((10 - info->maxLength) * g_TkMenuNameEntryKeyColWidth) / 2;
+    x = offset + (g_TkMenuNameEntryKeyUsePosB[0] + plate.rect[0]);
+    y = plate.rect[1] + g_TkMenuNameEntryKeyUsePosB[1];
     for (i = 0; i < info->maxLength; i++) {
-        char *s = (char *)&g_TkMenuNameEntryChars[i];
-        if (*s == 0) {
+        char *text = (char *)&g_TkMenuNameEntryChars[i];
+        if (*text == 0) {
             break;
         }
-        TkMn2DrawMesL(x, y, s, 0);
+        TkMn2DrawMesL(x, y, text, 0);
         x += g_TkMenuNameEntryKeyColWidth;
     }
-    x = off + (g_TkMenuNameEntryKeyUsePosA[0] + box.rect[0]);
-    y = box.rect[1] + g_TkMenuNameEntryKeyUsePosA[1];
-    y2 = box.rect[1] + g_TkMenuNameEntryKeyUsePosB[1];
+    x = offset + (g_TkMenuNameEntryKeyUsePosA[0] + plate.rect[0]);
+    y = plate.rect[1] + g_TkMenuNameEntryKeyUsePosA[1];
+    barY = plate.rect[1] + g_TkMenuNameEntryKeyUsePosB[1];
     for (i = 0; i < info->maxLength; i++) {
         TkMn2DrawRect(x, y, g_TkMenuNameEntryKeyUseCellRect[2], g_TkMenuNameEntryKeyUseCellRect[3], g_TkMenuNameEntryKeyUseColor, g_TkMenuNameEntryKeyUseColor);
         if (g_TkMenuNameEntryChars[i].on != 0 && g_TkMenuNameEntryChars[i + 1].on == 0) {
-            TkMn2DrawWindowEntryBar(1, x, y2, g_TkMenuNameEntryKeyUseCellRect[2]);
+            TkMn2DrawWindowEntryBar(1, x, barY, g_TkMenuNameEntryKeyUseCellRect[2]);
         }
         x += g_TkMenuNameEntryKeyColWidth;
     }
@@ -759,32 +754,32 @@ void MenuNameEntry_DrawTypedName(Task *unused)
 void MenuNameEntry_DrawKeys(Task *unused)
 {
     u8 ch[4];
-    u16 *tbl;
+    u16 *keys;
     int x = 0;
     int y = 0;
-    int idx;
+    int block;
 
     if (TOGetFFXLang() == 0) {
         if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
-                tbl = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
+                keys = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
             } else {
-                tbl = g_TkMenuNameEntryKeyPage2;
+                keys = g_TkMenuNameEntryKeyPage2;
             }
         } else {
-            tbl = g_TkMenuNameEntryKeysJpEnglish;
+            keys = g_TkMenuNameEntryKeysJpEnglish;
         }
     } else {
-        tbl = g_TkMenuNameEntryKeysIntl;
+        keys = g_TkMenuNameEntryKeysIntl;
     }
-    idx = 0;
+    block = 0;
     while (1) {
         u16 id;
-        u8 *s;
-        int sx;
+        u8 *text;
+        int charX;
         u8 c;
 
-        switch (idx % 3) {
+        switch (block % 3) {
         case 0:
             x = g_TkMenuNameEntryKeyBlockPos0[0];
             y = g_TkMenuNameEntryKeyBlockPos0[1];
@@ -798,42 +793,42 @@ void MenuNameEntry_DrawKeys(Task *unused)
             y = g_TkMenuNameEntryKeyBlockPos2[1];
             break;
         }
-        y += g_TkMenuNameEntryKeyRowHeight * (idx / 3);
-        id = *tbl++;
+        y += g_TkMenuNameEntryKeyRowHeight * (block / 3);
+        id = *keys++;
         if (id == 0) {
             break;
         }
-        s = TOMenuGetNameMes(id);
-        sx = x;
-        while ((c = *s++) != 0) {
+        text = TOMenuGetNameMes(id);
+        charX = x;
+        while ((c = *text++) != 0) {
             if (c >= 6 && c <= 0x2F) {
                 ch[0] = c;
-                ch[1] = *s++;
+                ch[1] = *text++;
                 ch[2] = 0;
             } else {
                 ch[0] = c;
                 ch[1] = 0;
             }
-            TkMn2DrawMesL(sx, y, ch, 0);
-            sx += g_TkMenuNameEntryKeyColWidth;
+            TkMn2DrawMesL(charX, y, ch, 0);
+            charX += g_TkMenuNameEntryKeyColWidth;
         }
-        idx++;
+        block++;
     }
 }
 
-void MenuNameEntry_Draw(Task *a)
+void MenuNameEntry_Draw(Task *window)
 {
-    FlagRec box;
+    FlagRec plate;
 
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    box = g_TkMenuNameEntryFramePlate;
-    TkMn2DrawCommonWindow(&box);
-    MenuNameEntry_DrawTypedName(a);
-    MenuNameEntry_DrawKeys(a);
-    MenuNameEntry_DrawKeyCursor(a, 0, 0);
+    plate = g_TkMenuNameEntryFramePlate;
+    TkMn2DrawCommonWindow(&plate);
+    MenuNameEntry_DrawTypedName(window);
+    MenuNameEntry_DrawKeys(window);
+    MenuNameEntry_DrawKeyCursor(window, 0, 0);
     TkMn2DrawKickSyncPacket();
 }
 
@@ -842,34 +837,34 @@ int MenuNameEntry_WindowCanClose(Task *window) { return 1; }
 extern char g_TkMenuNameEntryEmptyName[];
 int TkMn2GetMenuMode(void);
 
-Task *TkMenuOpenNameEntryWindow(int a0, int a1)
+Task *TkMenuOpenNameEntryWindow(int mode, int chr)
 {
-    Task *t;
+    Task *window;
 
-    if ((u32)a1 >= 0x12) {
-        a1 = -1;
-        a0 = 1;
+    if ((u32)chr >= 0x12) {
+        chr = -1;
+        mode = 1;
     }
     g_TkMenuNameEntryHelp = 0;
-    if (a1 < 0) {
+    if (chr < 0) {
         g_TkMenuNameEntryHelp = TOMenuGetNameMes(0x200C);
-    } else if ((TkMn2GetMenuMode() & 0x80000) != 0 && a1 >= 8) {
+    } else if ((TkMn2GetMenuMode() & 0x80000) != 0 && chr >= 8) {
         g_TkMenuNameEntryHelp = TOMenuGetNameMes(0x204E);
     } else {
         g_TkMenuNameEntryHelp = TOMenuGetNameMes(0x200B);
     }
     TkMn2InitStatusBG();
     TMn2SetStatusBGDiff(0x155);
-    t = TkMenuMainAllocWindow();
-    t->data.status.mode = a0;
-    t->data.status.color = a1;
-    t->onRegister = MenuNameEntry_WindowInitNop;
-    t->update = MenuNameEntry_WindowCtrl;
-    t->draw = MenuNameEntry_Draw;
-    t->canClose = MenuNameEntry_WindowCanClose;
-    t->layer = 4;
-    TkMenuMainRegistWindow(t);
-    g_TkMenuNameEntryChrId = a1;
+    window = TkMenuMainAllocWindow();
+    window->data.status.mode = mode;
+    window->data.status.color = chr;
+    window->onRegister = MenuNameEntry_WindowInitNop;
+    window->update = MenuNameEntry_WindowCtrl;
+    window->draw = MenuNameEntry_Draw;
+    window->canClose = MenuNameEntry_WindowCanClose;
+    window->layer = 4;
+    TkMenuMainRegistWindow(window);
+    g_TkMenuNameEntryChrId = chr;
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && g_TkMenuNameEntryChrId >= 0) {
         g_TkMenuNameEntryPage = 2;
     } else {
@@ -877,8 +872,8 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
     }
     g_TkMenuNameEntryLastSide = g_TkMenuNameEntryPage;
     g_TkMenuNameEntryKeyCell = 0;
-    if (a0 == 0) {
-        t->data.status.background = MenuNameEntry_OpenCharWindow(a1);
+    if (mode == 0) {
+        window->data.status.background = MenuNameEntry_OpenCharWindow(chr);
         g_TkMenuNameEntryInSide = 1;
         if (TOGetFFXLang() == 0) {
             if (MsGetSaveConfigEnglish() == 0) {
@@ -894,21 +889,21 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
             g_TkMenuNameEntrySideCursor = 1;
         }
     } else {
-        t->data.status.background = 0;
+        window->data.status.background = 0;
         g_TkMenuNameEntryInSide = 0;
         g_TkMenuNameEntrySideCursor = 0;
     }
     MenuNameEntry_LoadLayout();
     TkMn2GetStatusPos();
-    t->data.status.panel = MenuNameEntry_RegistWindow();
-    if (a1 >= 0) {
-        MenuNameEntry_ParseName(TOGetSaveChrName(a1));
+    window->data.status.panel = MenuNameEntry_RegistWindow();
+    if (chr >= 0) {
+        MenuNameEntry_ParseName(TOGetSaveChrName(chr));
     } else {
         TkGetSaveEventAddress();
         MenuNameEntry_ParseName((u8 *)g_TkMenuNameEntryEmptyName);
     }
-    g_TkMenuNameEntryWindow = t;
-    return t;
+    g_TkMenuNameEntryWindow = window;
+    return window;
 }
 
 void MenuNameEntry_SleepWhenDone(void)

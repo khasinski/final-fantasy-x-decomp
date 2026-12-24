@@ -7,7 +7,7 @@
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern u8 g_targets[];
+extern P8Targets g_targets;
 extern s32 g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
@@ -33,26 +33,26 @@ extern void yojimbo_summon_script_task(P8Task *);
 
 s32 yojimbo_summon_scene_start(void) {
     u8 *base = g_work_mem;
-    P8PppMgr *t;
+    P8PppMgr *mgr;
     P8Task *task;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
     {
-        u8 *p18 = base + 0x180000;
+        u8 *mdcBuffer = base + 0x180000;
         YojimboWork *work = (YojimboWork *)(base + 0x1D1400);
-        g_yuna_mdc = p18;
+        g_yuna_mdc = mdcBuffer;
         g_scene = work;
     }
 
-    g_targets[0x15] = 0x1E;
-    *(void **)(g_targets + 0xBC) = MsGetChrHandle(0x1E);
-    *(s32 *)(g_targets + 0x4) = 2;
+    g_targets.ids[1] = 0x1E;
+    g_targets.handles[0x1E] = (uptr)MsGetChrHandle(0x1E);
+    g_targets.count = 2;
 
-    t = &g_particle_mgr;
-    t->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(t, g_particle_prop_ops, base, 0x40000);
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
 
     yojimbo_summon_capture_yuna_mdc();
     yojimbo_summon_init_state();

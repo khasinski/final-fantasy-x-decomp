@@ -113,14 +113,10 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     void KeThBP_MkGifPkStripStart(void)
     {
         KeQw *tags = g_KeThGifTagTable;
-        register KeStrip *s __asm__("$11") = st; /* DEBT(REG): hold strip state in t3 matching original strip asm */
+        KeStrip *s = st;
 
         KE_STRIP_START(s, tags);
-        {
-            register s32 n __asm__("$10") = s->left; /* DEBT(REG): decrement strip count in t2 */
-            n--;
-            s->left = n;
-        }
+        s->left--;
     }
     /* strip body: one segment (two vertices) per pass */
     void KeThBP_MkGifPkStripBody(void)
@@ -133,8 +129,8 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     /* strip end */
     void KeThBP_MkGifPkStripEnd(void)
     {
-        register KeQw *tags __asm__("$11") = g_KeThGifTagTable; /* DEBT(REG): hold tag table in t3 matching original strip asm */
-        register KeStrip *s __asm__("$10"); /* DEBT(REG): hold strip state in t2 matching original strip asm */
+        KeQw *tags = g_KeThGifTagTable;
+        KeStrip *s;
 
         st->tagAt = st->pkt;
         s = st;
@@ -1258,12 +1254,10 @@ int KeHaze_MkGifPk(KeHazeArg *arg)
 {
     s32 pos[4];
     u8 *out = arg->out;
-    register s32 clip __asm__("$5"); /* DEBT(REG): return VU0 clip status in a1 */
-    register s32 rejected __asm__("$4"); /* DEBT(REG): compare clipped flag against 0x80 in a0 */
+    s32 clip;
 
     KE_HAZE_DRAW(clip, arg, out, pos);
-    MIPS_ADDIU0(rejected, 0x80);
-    if (clip != rejected) {
+    if (clip != 0x80) {
         arg->out = out + 0x260;
         arg->depth = pos[2];
         return 1;
@@ -1320,9 +1314,6 @@ typedef struct KeThWorkReset {
     float f6C;
     u64 h70[4];
 } KeThWorkReset;
-
-extern double g_pppKeThAnglePi;
-extern double g_pppKeThAngleDegToRad;
 
 void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
 {
@@ -1391,15 +1382,7 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
         sub->jitter = ev->f44;
         sub->lerp += ev->f48;
         sub->w0 += ev->f50;
-        {
-            double x = (double)(s32)ev->h54;
-            double d;
-            /* DEBT(FAKE): the original loads the literals 3.141592654 and pi / 180 from its constant pool through $at */
-            MIPS_LD_CONST_SPLIT(d, g_pppKeThAnglePi);
-            x = dpmul(x, d);
-            MIPS_LD_CONST_SPLIT(d, g_pppKeThAngleDegToRad);
-            sub->angle = dptofp(dpmul(x, d));
-        }
+        sub->angle = ev->h54 * 3.141592654 * (3.141592654 / 180.0);
         sub->depthMax = ev->b56;
         sub->mask = ev->b57;
         sub->f1C = -(sub->f0C - sub->f0C * ev->f38) / (float)sub->limit;
@@ -2214,11 +2197,6 @@ int KeBornPtAtan2(const Vec4 *v, float *out)
     return particleDirectionAngle(v, out);
 }
 
-extern double g_KeBornPtOriTimedPiRotZ;
-extern double g_KeBornPtOriTimedPiRotX;
-double dpdiv(double a, double b);
-int dptoli(double a);
-
 void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     const ParticleOrientationKey *ev = &event->orientation;
@@ -2253,19 +2231,12 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     v.y = vx;
     v.x = -vy;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = fptodp(ang * 32768.0f);
-        double d;
-        /* DEBT(FAKE): the original loads the literal 3.141592654 from its constant pool through $at, here and below */
-        MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotZ);
-        rot[2] = dptoli(dpdiv(x, d));
+        rot[2] = ang * 32768.0f / 3.141592654;
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
     v.y = -v.z;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = fptodp(ang * 32768.0f);
-        double d;
-        MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotX);
-        rot[0] = dptoli(dpdiv(x, d));
+        rot[0] = ang * 32768.0f / 3.141592654;
     }
     rot[1] = 0;
 }

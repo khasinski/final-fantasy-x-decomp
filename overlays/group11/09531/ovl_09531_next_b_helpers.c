@@ -2,11 +2,10 @@
 #include "timed_effect.h"
 
 void *memset(void *, int, int);
-double fptodp(float);
 double sqrt(double);
 float dptofp(double);
-extern char D_01B015C0[];
-extern char D_01B015D0[];
+extern char g_msg_tt_scene_init[];
+extern char g_msg_tt_scene_end[];
 #define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"
 #undef SHARED_FN
@@ -39,7 +38,7 @@ void effect_debug_screen_locate(int a, int b)
 
 #define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B015C0
+#define SHARED_S2 g_msg_tt_scene_init
 #define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
@@ -54,7 +53,7 @@ int timed_effect_ring_update(TtRing *r)
 
 #define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 effect_debug_error
-#define SHARED_S2 D_01B015D0
+#define SHARED_S2 g_msg_tt_scene_end
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

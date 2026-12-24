@@ -25,15 +25,15 @@ void MenuHdd_Close(void)
     }
 }
 
-void TkMenuCtrlHdd(Task *t)
+void TkMenuCtrlHdd(Task *task)
 {
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    switch (t->control.step) {
+    switch (task->control.step) {
     case 0:
         MenuHdd_Close();
-        t->control.step = 1;
+        task->control.step = 1;
         break;
     case 1:
         if (*(volatile s32 *)&g_TkMenuHddCopyTaskActive != 0) { /* DEBT(FAKE): set by another menu task, not by an interrupt; the plain read gives other code */
@@ -75,34 +75,34 @@ void MenuHdd_RemoveNop(void) {
 
 /* Save checksum: CRC-16/CCITT (poly 0x1021, init 0xFFFF, inverted result) over SaveData with its checksum
  * field cleared. The table loop stops at 254, so tab[255] stays zero; real memory card saves verify with it. */
-int TkCalcCrc16(int n, u8 *p)
+int TkCalcCrc16(int size, u8 *data)
 {
-    u16 tab[256];
+    u16 table[256];
     int i;
     u32 j;
-    u32 k;
-    u32 c;
+    u32 bit;
+    u32 value;
     u32 crc;
-    u16 *t;
+    u16 *entries;
 
     for (i = 255; i >= 0; i--) {
-        tab[i] = 0;
+        table[i] = 0;
     }
     crc = 0xFFFF;
-    t = tab;
+    entries = table;
     for (j = 0; j < 255; j++) {
-        c = j << 8;
-        for (k = 0; k < 8; k++) {
-            if (c & 0x8000) {
-                c = (c << 1) ^ 0x1021;
+        value = j << 8;
+        for (bit = 0; bit < 8; bit++) {
+            if (value & 0x8000) {
+                value = (value << 1) ^ 0x1021;
             } else {
-                c <<= 1;
+                value <<= 1;
             }
-            t[j] = c;
+            entries[j] = value;
         }
     }
-    for (; n > 0; n--) {
-        crc = (tab[*p++ ^ (crc >> 8)] ^ (crc << 8)) & 0xFFFF;
+    for (; size > 0; size--) {
+        crc = (table[*data++ ^ (crc >> 8)] ^ (crc << 8)) & 0xFFFF;
     }
     return (u16)~crc;
 }

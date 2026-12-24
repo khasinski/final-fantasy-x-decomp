@@ -1,8 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B00498;
-extern int D_01B0049C;
+extern int g_cue_done;
+extern int g_ready_sent;
 extern int g_motion_ready;
 extern void *g_ppp_packet_buf;
 extern void *g_anim_particle_packet_buf;
@@ -24,8 +24,8 @@ extern int timed_effect_ring_end(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B00498
-#define SHARED_S2 D_01B0049C
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"

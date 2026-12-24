@@ -29,7 +29,7 @@ int MenuAbility_RefreshList(int player);
 int MenuAbility_GetRows(void);
 void MenuItem_RefreshHelp(Task *t);
 int MenuAbility_CommandTargetMask(int id);
-void TkMenuMainFreeWindowGroup(int a0);
+void TkMenuMainFreeWindowGroup(int group);
 void MenuItem_OpenTargetWindow(int kind, int mode, int side);
 void MenuAbility_ApplyHeal(int chr, int user);
 void TkMenuItemCloseWindow2(void);
@@ -93,7 +93,7 @@ void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 /* ---- opu_et_etc (script opcode: conditional jumps) ---- */
 extern u8 g_OpuEtCondFlags;
 extern u16 g_OpEtBindDefaultFlags;
-void op_et_bindeff_send_signal(Chr *key, u16 v);
+void op_et_bindeff_send_signal(Chr *chr, u16 signal);
 
 /* ---- addMenuPrim ---- */
 extern char g_AbmapMenuPrimOverErrMsg[];
@@ -483,13 +483,13 @@ typedef float T6_Row[4]; /* one matrix row / vector */
 extern s8 g_OpEtTexLoadTrigger;
 
 /* ---- op_oef2_sep_wave_load ---- */
-int op_oef2_sep_is_loaded(Oef2SoundCue *o);
+int op_oef2_sep_is_loaded(Oef2SoundCue *cue);
 
 /* ---- op_oef2_sep_wave_load_all ---- */
-int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
+int op_oef2_sep_wave_load(Oef2SoundCue *cue, int flags);
 
 /* ---- op_oef2_sound_cue_multi ---- */
-int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
+int op_oef2_sound_cue_push(Oef2SoundCue *cue, int flags);
 
 /* ---- op_oef2_sound_cue_check ---- */
 

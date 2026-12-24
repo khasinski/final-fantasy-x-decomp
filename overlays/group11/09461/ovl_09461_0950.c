@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p8_effects.h"
+#include "p8_hit_effect.h"
 #include "impact_particle.h"
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"
@@ -72,8 +72,8 @@ int stone_breath_scene_init(void)
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->offset.v.z = -0.5f;
     ctx->on_tick = stone_breath_attach_bone11_cb;
-    effect_sound_seq_init(heap + 0x1F0000, g_effect_oef2_data, g_caster_sound_cmds);
-    ctx->attachment = heap + 0x1F0000;
+    effect_sound_seq_init(&((P8HitSound *)(heap + 0x1F0000))[0].sound, g_effect_oef2_data, g_caster_sound_cmds);
+    ctx->attachment = &((P8HitSound *)(heap + 0x1F0000))[0].sound;
 
     effect_target_get_pos(-1, casterPos, 0);
     maxDist = 0.0f;
@@ -102,8 +102,8 @@ int stone_breath_scene_init(void)
             ctx->param.chr = effect_target_get_chr_id(i);
             vec3_dir_to_pitch_yaw(angles, ctx->trans.f, casterPos);
             ctx->rot.v.y = angles[1];
-            effect_sound_seq_init(heap + 0x1F0040 + (i << 6), g_effect_oef2_data, g_target_sound_cmds);
-            ctx->attachment = heap + 0x1F0040 + (i << 6);
+            effect_sound_seq_init(&((P8HitSound *)(heap + 0x1F0040))[i].sound, g_effect_oef2_data, g_target_sound_cmds);
+            ctx->attachment = &((P8HitSound *)(heap + 0x1F0040))[i].sound;
         }
     }
 

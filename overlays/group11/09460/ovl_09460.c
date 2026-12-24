@@ -30,10 +30,10 @@ extern float eff_sin_t[];
 
 float rcVec3fLength(Vec4 *v);
 void rcefGetChrPosOpt(int chr, int idx, float *out);
-void rcefPlayStream(int a0, int a1);
-void rcefSetVibrate(int a0, int a1);
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
-void MsEffectEndMotion(int chr, int a1);
+void rcefPlayStream(int id, int cue);
+void rcefSetVibrate(int id, int pattern);
+void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int table, int index);
+void MsEffectEndMotion(int chr, int motion);
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void bad_breath_seq_start_inhale_delay25(W3Task *t);
@@ -83,41 +83,41 @@ void bad_breath_seq_set_exhale_motion(W3Task *t)
 
 void bad_breath_seq_setup_cloud_path(W3Task *t)
 {
-    float tmp[4];
+    float offset[4];
     int caster;
-    int cnt;
+    int count;
     int i;
-    int m;
-    float len;
-    float f;
+    int pathFrames;
+    float distance;
+    float waveFrames;
 
     caster = g_RcefMainCtx.caster;
     rcefGetChrPos(caster, 0xB, g_breath_start_pos);
     rcefGetChrMatrixOpt(caster, 0, g_caster_mtx);
-    VEC3_SCALE(tmp, g_caster_mtx + 8, -50.0f);
-    VEC3_ADD(g_breath_start_pos, g_breath_start_pos, tmp);
+    VEC3_SCALE(offset, g_caster_mtx + 8, -50.0f);
+    VEC3_ADD(g_breath_start_pos, g_breath_start_pos, offset);
     g_breath_end_pos[0] = g_breath_end_pos[1] = g_breath_end_pos[2] = g_breath_end_pos[3] = 0;
-    cnt = g_RcefMainCtx.target_count;
-    for (i = 0; i < cnt; i++) {
-        rcefGetChrPosOpt(g_RcefMainCtx.targets[i], 0, tmp);
-        VEC3_ADD(g_breath_end_pos, g_breath_end_pos, tmp);
+    count = g_RcefMainCtx.target_count;
+    for (i = 0; i < count; i++) {
+        rcefGetChrPosOpt(g_RcefMainCtx.targets[i], 0, offset);
+        VEC3_ADD(g_breath_end_pos, g_breath_end_pos, offset);
     }
-    VEC3_SCALE(g_breath_end_pos, g_breath_end_pos, 1.0f / (float)cnt);
-    VEC3_SCALE(tmp, g_caster_mtx_z_axis, -300.0f);
-    VEC3_ADD(g_breath_end_pos, g_breath_end_pos, tmp);
-    VEC3_SUB(tmp, g_breath_end_pos, g_breath_start_pos);
-    len = rcVec3fLength((Vec4 *)tmp);
-    m = (((int)(len / 1.6f) + 5) / 6) * 6;
-    g_cloud_path_frames = m;
-    g_cloud_decel_start_frame = m >> 1;
-    g_cloud_life_frames = (m >> 1) * 3;
-    f = (float)m / 6.0f;
-    g_cloud_small_wave_frames = f;
-    if (f < 1.0f) {
+    VEC3_SCALE(g_breath_end_pos, g_breath_end_pos, 1.0f / (float)count);
+    VEC3_SCALE(offset, g_caster_mtx_z_axis, -300.0f);
+    VEC3_ADD(g_breath_end_pos, g_breath_end_pos, offset);
+    VEC3_SUB(offset, g_breath_end_pos, g_breath_start_pos);
+    distance = rcVec3fLength((Vec4 *)offset);
+    pathFrames = (((int)(distance / 1.6f) + 5) / 6) * 6;
+    g_cloud_path_frames = pathFrames;
+    g_cloud_decel_start_frame = pathFrames >> 1;
+    g_cloud_life_frames = (pathFrames >> 1) * 3;
+    waveFrames = (float)pathFrames / 6.0f;
+    g_cloud_small_wave_frames = waveFrames;
+    if (waveFrames < 1.0f) {
         g_cloud_small_wave_frames = 1.0f;
     }
     g_cloud_big_wave_start_frame = g_cloud_small_wave_frames + g_cloud_small_wave_frames;
-    VEC3_SCALE(g_cloud_velocity, tmp, 1.0f / (float)m);
+    VEC3_SCALE(g_cloud_velocity, offset, 1.0f / (float)pathFrames);
     VEC3_SCALE(g_cloud_brake_accel, g_cloud_velocity, 1.0f / (float)(g_cloud_decel_start_frame - g_cloud_life_frames));
     g_cloud_side_accel_range = 400.0f / (float)((g_cloud_life_frames * g_cloud_life_frames + g_cloud_life_frames) / 2);
     g_cloud_side_accel_min = g_cloud_side_accel_range * -0.5f;
@@ -210,7 +210,7 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float p[4];
-    float tmp[4];
+    float sideAccel[4];
     float x;
     float y;
     float d;
@@ -221,17 +221,17 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
 
     i = t->frame[t->sp].count;
     value = g_cloud_side_accel_min + g_cloud_side_accel_range * (float)t->frame[t->sp].arg1 / 255.0f;
-    VEC3_SCALE(tmp, g_caster_mtx, value);
+    VEC3_SCALE(sideAccel, g_caster_mtx, value);
     if (i == 0) {
-        o->acc[0] = tmp[0];
-        o->acc[1] = tmp[1];
-        o->acc[2] = tmp[2];
+        o->acc[0] = sideAccel[0];
+        o->acc[1] = sideAccel[1];
+        o->acc[2] = sideAccel[2];
         o->acc[3] = 0;
     }
     if (i == g_cloud_decel_start_frame) {
-        o->acc[0] = g_cloud_brake_accel[0] + tmp[0];
-        o->acc[1] = g_cloud_brake_accel[1] + tmp[1];
-        o->acc[2] = g_cloud_brake_accel[2] + tmp[2];
+        o->acc[0] = g_cloud_brake_accel[0] + sideAccel[0];
+        o->acc[1] = g_cloud_brake_accel[1] + sideAccel[1];
+        o->acc[2] = g_cloud_brake_accel[2] + sideAccel[2];
         o->acc[3] = 0;
     }
     if (i == g_cloud_life_frames - 10) {

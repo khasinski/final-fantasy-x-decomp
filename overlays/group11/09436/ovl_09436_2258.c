@@ -1,21 +1,11 @@
 #include "common.h"
-#include "vector_ops.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "scene.h"
 
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_apply_damage(s32, s32);
-
-static inline float lerp_ang(float a, float b, float t) {
-    float r = a * (1.0f - t) + b * t;
-    if (r > 3.1415927f) {
-        r -= 6.2831855f;
-    } else if (r < -3.1415927f) {
-        r += 6.2831855f;
-    }
-    return r;
-}
 
 void energy_rain_targets_knockback_task(void) {
     float mat[16];

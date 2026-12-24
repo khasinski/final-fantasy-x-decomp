@@ -1,10 +1,9 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 
-#include "ovl_qword.h"
+#include "ffx/gs_image.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef unsigned long u64;
 
 extern Qword g_GsEnvTestEntry;
 
@@ -12,7 +11,7 @@ extern void effect_framebuffer_capture(void);
 extern void effect_framebuffer_restore(void);
 extern void TOBtlDrawWakkaLimitWindow(void);
 
-void reels_limit_window_draw(void *arg0, void *arg1) {
+void reels_limit_window_draw(void *unused1, void *unused2) {
     s32 y2;
     DmaChannel *ch;
     Qword *p;
@@ -30,21 +29,21 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000003;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000003;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x1000000000008002ULL;
-    p->d[1] = 0xEULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008002ULL;
+    p->ul64[1] = 0xEULL;
     p++;
 
-    p->d[0] = 0x3000DULL;
-    p->d[1] = 0x47ULL;
+    p->ul64[0] = 0x3000DULL;
+    p->ul64[1] = 0x47ULL;
     p++;
 
-    p->d[0] = 0x0000008000000044ULL;
-    p->d[1] = 0x42ULL;
+    p->ul64[0] = 0x0000008000000044ULL;
+    p->ul64[1] = 0x42ULL;
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
@@ -55,37 +54,37 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
         a = ((d - g_limit_fade_timer) * 64) / d;
     }
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000004;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000004;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x3023400000008001ULL;
-    p->d[1] = 0x551ULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x3023400000008001ULL;
+    p->ul64[1] = 0x551ULL;
     p++;
 
-    p->w[0] = 0;
-    p->w[1] = 0;
-    p->w[2] = 0;
-    p->w[3] = a;
+    p->ui32[0] = 0;
+    p->ui32[1] = 0;
+    p->ui32[2] = 0;
+    p->ui32[3] = a;
     p++;
 
     x0 = 0x6FF8;
     y0 = 0x72F8;
     x1 = 0x8FF8;
 
-    p->w[0] = x0;
-    p->w[1] = y0;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x0;
+    p->ui32[1] = y0;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
     {
         y2 = 0x8CF8;
-        p->w[0] = x1;
-        p->w[1] = y2;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x1;
+        p->ui32[1] = y2;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
     }
 
@@ -97,114 +96,114 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
         a = ((d - g_limit_fade_timer) * 128) / d;
     }
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000011;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000011;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x8026400000008002ULL;
-    p->d[1] = 0x51515151ULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x8026400000008002ULL;
+    p->ul64[1] = 0x51515151ULL;
     p++;
 
-    p->w[0] = 0;
-    p->w[1] = 0;
-    p->w[2] = 0;
-    p->w[3] = a;
+    p->ui32[0] = 0;
+    p->ui32[1] = 0;
+    p->ui32[2] = 0;
+    p->ui32[3] = a;
     p++;
 
-    p->w[0] = x0;
-    p->w[1] = y0;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x0;
+    p->ui32[1] = y0;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->w[0] = 0;
-    p->w[1] = 0;
-    p->w[2] = 0;
-    p->w[3] = a;
+    p->ui32[0] = 0;
+    p->ui32[1] = 0;
+    p->ui32[2] = 0;
+    p->ui32[3] = a;
     p++;
 
-    p->w[0] = x1;
-    p->w[1] = y0;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x1;
+    p->ui32[1] = y0;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->w[0] = 0;
-    p->w[1] = 0;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = 0;
+    p->ui32[1] = 0;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
     {
         y2 = 0x77F8;
-        p->w[0] = x0;
-        p->w[1] = y2;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x0;
+        p->ui32[1] = y2;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
-        p->w[0] = 0;
-        p->w[1] = 0;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = 0;
+        p->ui32[1] = 0;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
-        p->w[0] = x1;
-        p->w[1] = y2;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x1;
+        p->ui32[1] = y2;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
         y2 = 0x8CF8;
 
-        p->w[0] = 0;
-        p->w[1] = 0;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = 0;
+        p->ui32[1] = 0;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
         y0 = 0x87F8;
-        p->w[0] = x0;
-        p->w[1] = y0;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x0;
+        p->ui32[1] = y0;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
-        p->w[0] = 0;
-        p->w[1] = 0;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = 0;
+        p->ui32[1] = 0;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
-        p->w[0] = x1;
-        p->w[1] = y0;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x1;
+        p->ui32[1] = y0;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
-        p->w[0] = 0;
-        p->w[1] = 0;
-        p->w[2] = 0;
-        p->w[3] = a;
+        p->ui32[0] = 0;
+        p->ui32[1] = 0;
+        p->ui32[2] = 0;
+        p->ui32[3] = a;
         p++;
 
-        p->w[0] = x0;
-        p->w[1] = y2;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x0;
+        p->ui32[1] = y2;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
 
-        p->w[0] = 0;
-        p->w[1] = 0;
-        p->w[2] = 0;
-        p->w[3] = a;
+        p->ui32[0] = 0;
+        p->ui32[1] = 0;
+        p->ui32[2] = 0;
+        p->ui32[3] = a;
         p++;
 
-        p->w[0] = x1;
-        p->w[1] = y2;
-        p->w[2] = 0;
-        p->w[3] = 0;
+        p->ui32[0] = x1;
+        p->ui32[1] = y2;
+        p->ui32[2] = 0;
+        p->ui32[3] = 0;
         p++;
     }
 
@@ -212,17 +211,17 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     sceGsSyncPath(0, 0);
 
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000002;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0xEULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008001ULL;
+    p->ul64[1] = 0xEULL;
     p++;
 
-    p->d[0] = g_GsEnvTestEntry.d[0];
-    p->d[1] = 0x47ULL;
+    p->ul64[0] = g_GsEnvTestEntry.ul64[0];
+    p->ul64[1] = 0x47ULL;
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);

@@ -16,22 +16,22 @@ extern void effect_camera_update_all(void);
 extern void effect_camera_free_thunk(void);
 extern void effect_task_free(P8Task *);
 
-void dark_hellfire_script_task(P8Task *a0)
+void dark_hellfire_script_task(P8Task *task)
 {
-    ParticleScene9607 *s1 = g_scene_work;
-    int s0;
+    ParticleScene9607 *scene = g_scene_work;
+    int scriptEnded;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    s0 = effect_script_run(&g_scene_script);
+    scriptEnded = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
-    if (s0 == 0) {
-        RestoreParticleSource(s1);
+    if (scriptEnded == 0) {
+        RestoreParticleSource(scene);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();
     } else {
-        s1->finished = 1;
+        scene->finished = 1;
         effect_camera_free_thunk();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

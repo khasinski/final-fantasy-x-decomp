@@ -1,4 +1,4 @@
-/* tu_286 0x266a48-0x266eb8: low; unk_266A48; the callback list is one module with _266EB8 and _266EE8; the split at 0x266eb8 was made for scheduler flags that the code does not need (config/tu_map.tsv) */
+/* tu_286 0x266a48-0x266f10: low; unk_266A48 (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"
@@ -420,4 +420,25 @@ void pppCallbackListInit(ObjTable *tbl)
     tbl->prev = (ListNode *)tbl;
     tbl->count = 0;
     tbl->frame = 0;
+}
+
+void pppCallbackListAdd(ObjTable *tbl, ListNode *node, ListCallback cb, void *context)
+{
+    ListNode *next = tbl->next;
+
+    node->callback = cb;
+    node->context = context;
+    node->prev = (ListNode *)tbl;
+    next->prev = node;
+    node->next = next;
+    tbl->next = node;
+    tbl->count++;
+}
+
+/* unlink n from the list headed by tbl */
+void pppCallbackListRemove(ObjTable *tbl, ListNode *n)
+{
+    n->next->prev = n->prev;
+    n->prev->next = n->next;
+    tbl->count--;
 }
