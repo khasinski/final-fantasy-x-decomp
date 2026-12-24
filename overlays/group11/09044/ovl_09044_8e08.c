@@ -34,6 +34,11 @@ wait:
     }
 }
 
+typedef union {
+    u8 *p;
+    u32 u;
+} OpusDrawCursor;
+
 void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
 {
     ScriptSub *sub = sub_arg;
@@ -104,10 +109,10 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
         u32 nvert_r;
         u8 *p10 = (u8 *)&buf->pkt.setup.gif_lo;
 
-        *(u8 **)&buf->pkt_start.p = p10;
+        *(u8 **)&buf->pkt_start = p10;
         ir = 0;
         tr = tris->ents;
-        *(u8 **)&buf->pkt_cur.p = p10;
+        *(u8 **)&buf->pkt_cur = p10;
         nvert_r = 0;
         if (tris->count != 0) {
             do {
@@ -166,7 +171,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                 OVL_PUT_FADED_TRIANGLE(r9, tr, buf);
                 r9.p += sizeof(F4bTriPkt);
                 nvert_r++;
-                buf->pkt_cur.p = r9.p;
+                buf->pkt_cur = r9.u;
             }
 
             __asm__(""); /* DEBT(ORDER): publish pkt_cur before batch limit branch */
@@ -175,10 +180,10 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                 u32 idx;
                 u8 *next;
 
-                r8 = buf->last_giftag.p;
+                r8 = (u8 *)buf->last_giftag;
                 *(u32 *)r8 |= 0x8000;
-                r8 = buf->pkt_start.p;
-                r2 = buf->pkt_cur.p;
+                r8 = (u8 *)buf->pkt_start;
+                r2 = (u8 *)buf->pkt_cur;
                 r6 = r2 - r8;
                 __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
                 r8 -= 0x10;
@@ -196,8 +201,8 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                 buf->buf_idx = idx;
                 next = buf->pkt.bank[idx];
                 nvert_r = 0;
-                buf->pkt_cur.p = next;
-                buf->pkt_start.p = next;
+                buf->pkt_cur = (uptr)next;
+                buf->pkt_start = (uptr)next;
             } else {
                 next_tr = tr + 1;
                 r9.u = ir + 1;
@@ -213,10 +218,10 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
         }
 
         if (nvert_r != 0) {
-            r8 = buf->last_giftag.p;
+            r8 = (u8 *)buf->last_giftag;
             *(u32 *)r8 |= 0x8000;
-            r8 = buf->pkt_start.p;
-            r2 = buf->pkt_cur.p;
+            r8 = (u8 *)buf->pkt_start;
+            r2 = (u8 *)buf->pkt_cur;
             r6 = r2 - r8;
             __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
             r8 -= 0x10;

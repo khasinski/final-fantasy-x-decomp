@@ -2097,6 +2097,8 @@ static inline void ovl_set_128(void *a, void *b, void *i)
         : "=&r"(pkt) \
         : "r"(tri), "r"(buf) \
         : "$2", "$3", "$4", "memory")
+/* DEBT(REG): clobbers beyond the text: $4-$8. With them the cursor of the packet and the counters of opus_orbit_particles_draw
+ * get their registers without pins. */
 #define OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine) \
     __asm__ volatile( \
         "lw       %0, 0x1044(%2)\n\t" \
@@ -2143,7 +2145,7 @@ static inline void ovl_set_128(void *a, void *b, void *i)
         "sb       $2, 0xc(%0)" \
         : "=&r"(pkt) \
         : "r"(pt), "r"(buf), "r"(sine) \
-        : "$2", "$3", "$10", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$10", "memory")
 #define OVL_TRANSFORM_MESH(m, mesh, src, dst) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -2963,10 +2965,10 @@ static inline u8 *ovl_put_arc_point(u8 *p, const void *vector, const float *sine
 #define OVL_LOAD_2_OFF(r0, off0, r1, off1, p) (VU0_LQC2(r0, off0, p), VU0_LQC2(r1, off1, p))
 #define OVL_CORNER_DISTANCES_YZ(tri, buf) ovl_corner_distances_yz(&(tri)->v0, (buf)->d0)
 #define OVL_PUT_FADED_TRIANGLE(pkt, tri, buf) \
-    ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((buf)->pkt_cur.p, &(buf)->tags.tag0), (pkt).p = (buf)->pkt_cur.p + 16, \
+    ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((void *)(buf)->pkt_cur, &(buf)->tags.tag0), (pkt).p = (u8 *)(buf)->pkt_cur + 16, \
      ovl_put_faded_triangle((pkt).p, (const u8 *)(tri), &(buf)->tags.tag2))
 #define OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine) \
-    ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((buf)->pkt_cur.p, &(buf)->tag0), (pkt) = (buf)->pkt_cur.p + 16, \
+    ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((void *)(buf)->pkt_cur, &(buf)->tags.tag0), (pkt) = (u8 *)(buf)->pkt_cur + 16, \
      ovl_put_orbit_point(pkt, &(pt)->v20, (pt)->f10, (pt)->f08, (pt)->h1C, (pt)->b02, sine))
 #define OVL_TRANSFORM_MESH(m, mesh, src, dst) ovl_transform_mesh(m, src, dst, (mesh)->vtx_cnt)
 #define OVL_FADE_BY_HEIGHT(mesh, part, state) \

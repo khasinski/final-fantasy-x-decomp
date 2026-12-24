@@ -43,11 +43,6 @@ typedef struct OpusDrawTags {
     u_long128 tag2;
 } OpusDrawTags;
 
-typedef union {
-    u8 *p;
-    u32 u;
-} OpusDrawCursor;
-
 /* Both producers allocate 0x1300 bytes of scratchpad. The two 0x800-byte
  * banks alternate between packet construction and GIF DMA. Only the
  * subdivided mesh path uses the vectors following the tag templates. */
@@ -66,9 +61,9 @@ typedef struct OpusDrawScratch {
     u32 u1034;
     u32 u1038;
     u32 u103C;
-    OpusDrawCursor pkt_start;
-    OpusDrawCursor pkt_cur;
-    OpusDrawCursor last_giftag;
+    uptr pkt_start;             /* addresses in the bank, handed to the DMA controller */
+    uptr pkt_cur;
+    uptr last_giftag;
     u8 pad104C[0xB4];
     OpusDrawTags tags;
     u8 pad1130[0xD0];

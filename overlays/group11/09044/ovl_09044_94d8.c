@@ -29,18 +29,28 @@ wait:
     }
 }
 
+/* Closes the packet between buf->pkt_start and buf->pkt_cur and starts its DMA transfer. */
+#define FLUSH_ORBIT_PACKET(kick) { \
+    p = (u8 *)buf->last_giftag; \
+    *(u32 *)p |= 0x8000; \
+    p = (u8 *)buf->pkt_start; \
+    diff = (s32)((u8 *)buf->pkt_cur - p); \
+    p -= 16; \
+    MMI_SQ_ZERO(0, p); \
+    diff = (diff / 16) + 0x70000000; \
+    *(u32 *)p = diff; \
+    d2_wait(); \
+    kick; \
+}
+
 void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, ScriptSub *sub, ScriptSub *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
 {
-    /* DEBT(TYPE): The cursor union preserves the order of packet stores and the pool count load. */
     OpusDrawScratch *buf;
-    /* DEBT(REG): Keep the packet byte length and DMA tag word in a2 across both flushes. */
-    register s32 diff __asm__("$6");
-    /* DEBT(REG): Load pkt_cur into v0 before subtracting start. */
-    register u8 *cur __asm__("$2");
     OpusOrbitParticle *pt;
-    s32 i;
+    u32 i;
+    u8 *p;
+    s32 diff;
     u32 nvert;
-    u8 *start;
 
     buf = (OpusDrawScratch *)op_spr_alloc(0x1300);
     {
@@ -72,7 +82,7 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
         OpusSubdivTriangle *e = emit->ents;
         s32 acc = 0;
 
-        for (i = 0; i < emit->count; e++, i++) {
+        for (i = 0; (s32)i < emit->count; e++, i++) {
             if (e->b09 != 0) {
                 acc += (s32)sub->params[0].w;
                 while (acc > 0) {
@@ -89,9 +99,7 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
                     pt->radiusStep = (sub->params[1].xyz[2] + op_random(sub->params[1].xyz[2] * (1.0f / 64.0f))) * (1.0f / 256.0f);
                     pt->h1C = (s16)(s32)r;
                     pt->angleStep = (s16)((float)(s16)(s32)(sub->params[0].xyz[0] + op_random(sub->params[0].xyz[1])) * (1.0f / 256.0f));
-                    pt->v20 = ((OrbitPoint *)node_arg->pos)->q;
-                    /* DEBT(ORDER): Finish copying v20 before loading sub->params[1].w and decrementing acc. */
-                    __asm__("" : : : "memory");
+                    MMI_COPY_VEC_V0_MEM(&pt->v20, node_arg->pos);
                     acc -= 256;
                     pool->head++;
                     pt->frames = (u16)(s32)sub->params[1].w;
@@ -102,88 +110,51 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
 
     OVL_ZERO_2(buf, 0x1020, 0x1030);
 
-    i = 0;
-    buf->pkt_start.p = (u8 *)&buf->pkt.orbit.base.gif_lo;
-    pt = pool->particles;
-    buf->pkt_cur.p = (u8 *)&buf->pkt.orbit.base.gif_lo;
+    buf->pkt_cur = buf->pkt_start = (uptr)&buf->pkt.orbit.base.gif_lo;
     nvert = 0;
+    pt = pool->particles;
+    for (i = 0; i < pool->count; i++, pt++) {
+        if (pt->frames != 0) {
+            u8 *pkt;
+            int more;
 
-    if (pool->count != 0) {
-        do {
-            if (pt->frames != 0) {
-                /* DEBT(REG): Keep the packet cursor in t1 across OVL_PUT_ORBIT_POINT. */
-                register u8 *pkt __asm__("$9");
-
-                if (flag == 0) {
-                    pt->velocityX += pt->accelerationX;
-                    pt->frames--;
-                    pt->f08 += pt->radiusStep;
-                    pt->f10 += pt->velocityX;
-                    pt->h1C += pt->angleStep;
-                    if (pt->frames >= 32) {
-                        pt->b02 = 128;
-                    } else {
-                        pt->b02 = (pt->frames * 128) / 32;
-                    }
-                }
-
-                OVL_PUT_ORBIT_POINT(pkt, pt, buf, eff_sin_t);
-                pkt += sizeof(OpusDrawPoint);
-                nvert++;
-                buf->pkt_cur.p = pkt;
-                /* DEBT(ORDER): Publish pkt_cur before the batch limit branch. */
-                __asm__("");
-                {
-                    /* DEBT(REG): Hold the batch-limit comparison in a0. */
-                    register u32 lt __asm__("$4") = ((s32)nvert < 32);
-                    if (!lt) {
-                        u32 idx;
-                        u8 *next;
-
-                        start = buf->last_giftag.p;
-                        *(u32 *)start |= 0x8000;
-                        start = buf->pkt_start.p;
-                        cur = buf->pkt_cur.p;
-                        diff = cur - start;
-                        start -= 0x10;
-                        MMI_SQ_ZERO(0, start);
-                        diff = (diff / 16) + 0x70000000;
-                        *(u32 *)start = diff;
-                        d2_wait();
-                        OVL_GIF_DMA_KICK_AT(start, 0x80000000U);
-                        idx = (buf->buf_idx + 1) & 1;
-                        buf->total_verts += nvert;
-                        buf->buf_idx = idx;
-                        next = buf->pkt.bank[idx];
-                        nvert = 0;
-                        buf->pkt_cur.p = next;
-                        buf->pkt_start.p = next;
-                    }
+            if (flag == 0) {
+                pt->velocityX += pt->accelerationX;
+                pt->frames--;
+                pt->f08 += pt->radiusStep;
+                pt->f10 += pt->velocityX;
+                pt->h1C += pt->angleStep;
+                if (pt->frames >= 32) {
+                    pt->b02 = 128;
+                } else {
+                    pt->b02 = (pt->frames * 128) / 32;
                 }
             }
-            {
-                /* DEBT(REG): Advance the particle pointer in t0 so i stays in t3. */
-                register OpusOrbitParticle *next_p __asm__("$8") = pt + 1;
-                /* DEBT(ORDER): Prevent CSE from folding next_p back into pt. */
-                __asm__("" : "+r"(next_p));
-                i++;
-                pt = next_p;
+
+            OVL_PUT_ORBIT_POINT(pkt, pt, buf, eff_sin_t);
+            pkt += sizeof(OpusDrawPoint);
+            nvert++;
+            buf->pkt_cur = (uptr)pkt;
+            more = (s32)nvert < 32;
+            /* DEBT(ORDER): something that uses v0 and v1 stood between the comparison and its branch; it left no code */
+            __asm__ volatile("" : : : "$2", "$3");
+            if (!more) {
+                uptr next;
+
+                FLUSH_ORBIT_PACKET(OVL_GIF_DMA_KICK_AT(p, 0x80000000U));
+                diff = buf->buf_idx;
+                buf->total_verts += nvert;
+                diff = (diff + 1) & 1;
+                buf->buf_idx = diff;
+                nvert = 0;
+                next = (uptr)(buf->pkt.data + (diff << 11));
+                buf->pkt_cur = next;
+                buf->pkt_start = next;
             }
-        } while ((u32)i < pool->count);
+        }
     }
-
     if (nvert != 0) {
-        start = buf->last_giftag.p;
-        *(u32 *)start |= 0x8000;
-        start = buf->pkt_start.p;
-        cur = buf->pkt_cur.p;
-        diff = cur - start;
-        start -= 0x10;
-        MMI_SQ_ZERO(0, start);
-        diff = (diff / 16) + 0x70000000;
-        *(u32 *)start = diff;
-        d2_wait();
-        OVL_GIF_DMA_KICK(start);
+        FLUSH_ORBIT_PACKET(OVL_GIF_DMA_KICK(p));
         buf->total_verts += nvert;
     }
     {
