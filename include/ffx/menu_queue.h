@@ -240,13 +240,13 @@ void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d);
 
 void *TOAddPktBaseMesFontL(void *list, int a, void *b, int c, int d);
 
-void *TOAdpShapeDaDb(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDb(void *list, int x, int y, int w, int color0, int color1);
 
-void *TOAdpShapeDaDbIconD7(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDbIconD7(void *list, int x, int y, int w, int color0, int color1);
 
-void *TOAdpShapeDaDbIcon10b(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDbIcon10b(void *list, int x, int y, int w, int color0, int color1);
 
-void *TOAdpShapeDaDbIcon10a(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDbIcon10a(void *list, int x, int y, int w, int color0, int color1);
 
 void *TOAdpMenuIconWeaponName(void *list, int a, int b, int c, int d);
 
@@ -278,7 +278,7 @@ void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int 
 
 void *TOAdpFacePlySmnSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 
-void *TOAdpMovieImage(void *list, int a, int b, int c, int d, int e);
+void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h);
 
 void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 

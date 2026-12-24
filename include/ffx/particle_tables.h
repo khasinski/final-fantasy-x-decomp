@@ -173,7 +173,7 @@ typedef struct U4WrapPos {
 
 void MenuNameEntry_DrawTargetFace(Task *window);
 extern u16 g_TkMenuItemGearCounts[7][2]; /* sizes of the two halves of 7 blocks */
-void MenuItem_SortGear(MenuListRow *tbl, int ofs, int size);
+void MenuItem_SortGear(MenuListRow *tbl, int ofs, int count);
 
 /* script work area that follows a vector source (pppCopyVecFromRef) */
 typedef struct U4VecSrc {
@@ -190,7 +190,7 @@ extern MenuConfigItem *g_TkMenuConfigRowListJpNoHdd[];
 void MenuConfig_LoadLayout(void);
 
 extern struct Pt16s g_TkMenuKaizouRowsPos; /* list origin x, y (Pt16s, q6.h) */
-void MenuKaizou_DrawRow(struct Task *t, int x, int y, int i, int b);
+void MenuKaizou_DrawRow(struct Task *window, int x, int y, int index, int mode);
 void MenuKaizouItem_DrawRow(Task *window, int x, int y, int index, int mode);
 void MenuWShop_StockWindowCtrl(Task *t);
 

@@ -10,7 +10,6 @@
 #include "ffx/menu_aeon.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
-int TkMenuGetCurrentPlayer(void);
 
 typedef struct {
     s8 c[2];
@@ -107,16 +106,12 @@ int TkMenuMainOpenOption(int option)
 }
 
 int TkMenuMainGetOptionEnabled(int option);
-int MenuMain_OptionY(int option);
+int MenuMain_OptionPlayerSelect(int option);
 int TkMenuMainGetMaxOptions(void);
-int TkMenuGetPlayerListMax(void);
 void TkMenuSetCurrentPlayerPos(int pos);
 void TkMenuSetPrevPlayer2(void);
 void TkMenuSetNextPlayer2(void);
-int MsGetSavePlyJoin(int chr);
-void TkMsSetSaveParamAll(void);
 void TkMenuExchangePlayerPos(int first, int target);
-void TkMenuMainFreeWindowGroup(int group);
 int TkMenuGetDrawShadeRatio(void);
 
 /* Opens the menu of the selected main menu entry, stores the matching state and returns it. */
@@ -175,10 +170,10 @@ again:
                 SndSepPlaySimple(0x80000001);
                 if (TkMenuMainGetOptionMenu(g_TkMenuMainOptionCursor) == 6) {
                     st = 0xA;
-                } else if (MenuMain_OptionY(g_TkMenuMainOptionCursor) == 0) {
+                } else if (MenuMain_OptionPlayerSelect(g_TkMenuMainOptionCursor) == 0) {
                     st = TkMenuMainOpenSelected(state);
                 } else {
-                    if (MenuMain_OptionY(g_TkMenuMainOptionCursor) == 2) {
+                    if (MenuMain_OptionPlayerSelect(g_TkMenuMainOptionCursor) == 2) {
                         TkMenuMainSetIgnoreJoinFlag(1);
                     } else {
                         TkMenuMainSetIgnoreJoinFlag(0);
@@ -420,17 +415,9 @@ extern char g_TkMenuMainSeqPosGilStr[];
 extern char g_TkMenuMainSeqPosTimeStr[];
 extern char g_TkMenuMainSeqPosGilShape[];
 extern char g_TkMenuMainSeqPosGilShape2[];
-int Math_ExpEaseLookupReverse(int a);
 int TkMenuGetInPartyCount(void);
 int MenuPlayer_DamageClass2(int id);
-int TkMenuGetHP(int idx);
-int TkMenuGetMaxHP(int idx);
-int TkMenuGetMP(int idx);
-int TkMenuGetMaxMP(int idx);
-int TkMenuGetSP(int id);
 int TkMenuGetFrameCount(void);
-int TkMenuGetGil(void);
-int MsGetSaveConfigEnglish(void);
 
 void TkMenuDrawMain(void)
 {
@@ -607,7 +594,7 @@ int TkMenuMainGetMaxOptions(void) {
     return g_TkMenuMainMaxOptions;
 }
 
-int MenuMain_OptionY(int option) {
+int MenuMain_OptionPlayerSelect(int option) {
     return g_TkMenuMainOptionTable[option].playerSelect;
 }
 
@@ -644,8 +631,6 @@ extern u8 g_TkMenuMainCmdRowOrder[];
 extern s32 g_TkMenuMainCmdWidth;
 int AtelGetEffectFlags(void);
 int TkMenuSummonEnableMask(void);
-Task *TkMenuMainAllocWindow(void);
-void TkMenuMainRegistWindow(Task *window);
 
 extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;

@@ -84,7 +84,7 @@ extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
 int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void TOMkpShapeXY(int a, int b, int c);
-int BtlEnd_GetApLeft(int a);
+int BtlEnd_GetApLeft(int id);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
 int TOMkpValueFontMClutRight(int a, int b, int c, int d); /* no return value */
 int BtlEnd_GetSP(int id);
