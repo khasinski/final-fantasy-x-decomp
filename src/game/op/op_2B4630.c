@@ -265,17 +265,13 @@ s32 op_oef2_a_set(Oef2Hdr *hdr, s32 kind, s32 index, void *value)
 }
 
 /* Replaces one texture address and one palette address in all models and shapes of a file, also in those of its particles. */
-void op_oef2_tex0_remap(Oef2Hdr *base, int oldTexture, int oldClut, int newTexture, int newClut)
+void op_oef2_tex0_remap(Oef2Hdr *base, u16 oldTexture, u16 oldClut, u16 newTexture, u16 newClut)
 {
     int i;
     int j;
     HeapCfg *particle;
     void *object;
 
-    oldTexture = (u16)oldTexture;
-    oldClut = (u16)oldClut;
-    newTexture = (u16)newTexture;
-    newClut = (u16)newClut;
     if (base == 0) {
         return;
     }
@@ -285,13 +281,13 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int oldTexture, int oldClut, int newTextu
             for (j = 0; j < particle->resourceCount; j++) {
                 object = op_oef2_entry_link(particle, j);
                 if (object != 0) {
-                    EE_PROTO(int (*)(), op_md_tex0_remap)(object, oldTexture, oldClut, newTexture, newClut);
+                    op_md_tex0_remap(object, oldTexture, oldClut, newTexture, newClut);
                 }
             }
             for (j = 0; j < particle->animationCount; j++) {
                 object = op_shape_entry_link(particle, j);
                 if (object != 0) {
-                    EE_PROTO(int (*)(), op_shape_tex0_remap)(object, oldTexture, oldClut, newTexture, newClut);
+                    op_shape_tex0_remap(object, oldTexture, oldClut, newTexture, newClut);
                 }
             }
         }
@@ -300,9 +296,9 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int oldTexture, int oldClut, int newTextu
         u8 *model = op_oef2_a_get(base, OEF2_TABLE_MODELS, i);
         if (model != 0) {
             if (*(s8 *)model == 0x46) { /* first byte of a ShapeAnimation, else an OmdH */
-                EE_PROTO(int (*)(), op_shape_tex0_remap)(model, oldTexture, oldClut, newTexture, newClut);
+                op_shape_tex0_remap(model, oldTexture, oldClut, newTexture, newClut);
             } else {
-                EE_PROTO(int (*)(), op_md_tex0_remap)(model, oldTexture, oldClut, newTexture, newClut);
+                op_md_tex0_remap(model, oldTexture, oldClut, newTexture, newClut);
             }
         }
     }

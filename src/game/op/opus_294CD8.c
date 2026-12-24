@@ -617,9 +617,10 @@ void opus_osu_init_group(u16 kind, u16 count) {
 }
 
 /* Clears a slot. DEBT(ORDER): direct sq stores avoid materializing a zero quadword in v0. */
-void opus_osu_init(ScriptSub *sub) {
+int opus_osu_init(ScriptSub *sub) {
     OPUS_SLOT_CLEAR(sub);
     sub->data.draw.color.word = 0x80808080;
+    NO_RESULT;
 }
 
 /* What a new unit takes from the unit that starts it.
