@@ -46,18 +46,19 @@ typedef char EnergyRayCameraLayout[
     offsetof(EgoCamera, flags) == 0x264 ? 1 : -1];
 #endif
 
-/* The constructor uses opaque buffer and matrix pointers. The update and
- * draw callbacks view this same layout through TrailAttachment. */
+/* The constructor treats the ring buffer base as a byte-addressed uptr
+ * (used with stride arithmetic by TrailRing) and takes typed transform pointers.
+ * The update and draw callbacks view this same layout through TrailAttachment. */
 typedef struct {
     EgoNode node;
-    void *buf;
+    uptr buf;
     s16 max;
     u16 stride, head, count, tail;
     u8 pad2A[6];
     float samples[10][4];
     float direction[4];
-    void *root;
-    void *tip;
+    EgoStdMat *root;
+    EgoStdMat *tip;
     float elapsedSquared;
     float elapsed;
     u16 sampleCount, recording;

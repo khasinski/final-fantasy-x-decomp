@@ -1,4 +1,5 @@
 #include "energy_ray.h"
+#include "p6_attach.h"
 #include "ffx/model_work.h"
 
 extern EgoClass g_ego_lzr_mv_class; /* EgoLzrMv */
@@ -6,11 +7,11 @@ extern EgoClass g_ego_lzr_mv_class; /* EgoLzrMv */
 typedef struct {
     EgoLzrMv *object;
     EgoNode *parent;
-    void *points;
+    uptr points;
     u16 capacity;
     u16 stride;
-    void *root;
-    void *tip;
+    EgoStdMat *root;
+    EgoStdMat *tip;
     EgoChr *character;
     MdcHdr *collision;
 } EnergyRayEmitterInit;
@@ -18,62 +19,27 @@ typedef struct {
 void EgoLzrMv_init_with_mdc(EnergyRayEmitterInit *message)
 {
     EgoLzrMv *trail = message->object;
-    EgoNode *n = &trail->node;
-    EgoNode *p = message->parent;
     u32 id;
 
-    n->mark = 0xFF;
-    n->last = n;
-    n->first = n;
-    n->parent = p;
-    n->b1B = 0;
-    if (p != 0) {
-        n->next = p;
-        n->prev = p->last;
-        if (p->last == p) {
-            p->first = n;
-        } else {
-            p->last->next = n;
-        }
-        p->last = n;
-        p->count++;
-    }
+    EgoLinkChild(&trail->node, message->parent);
 
-    {
-        u16 capacity = message->capacity;
-        u16 one = 1;
-        EgoLzrMv *owner = message->object;
-        register void *transform __asm__("$3") = message->root; /* DEBT(REG): Keep both transform addresses in v1 during ring setup. */
-        owner->max = capacity;
-        {
-            void *points = message->points;
-            u16 stride;
-            EgoChr *character;
-            stride = message->stride;
-            trail->root = transform;
-            character = message->character;
-            __asm__("" :  : "r"(stride), "r"(transform), "r"(points), "r"(character)); /* DEBT(ORDER): Load the buffer, stride and character before storing the ring fields. */
-            owner->buf = points;
-            owner->stride = stride;
-            owner->tail = 0;
-            owner->count = 0;
-            owner->head = 0;
-            {
-                int characterId;
-                transform = message->tip;
-                characterId = character->id;
-                trail->elapsedSquared = 0.0f;
-                trail->tail = 0;
-                trail->count = 0;
-                trail->sampleCount = 0;
-                trail->elapsed = 0.0f;
-                trail->tip = transform;
-                trail->recording = one;
-                trail->character = character;
-                id = MsGetChrModelID(characterId);
-            }
-        }
-    }
+    message->object->max = message->capacity;
+    message->object->buf = message->points;
+    message->object->stride = message->stride;
+    message->object->tail = 0;
+    message->object->count = 0;
+    message->object->head = 0;
+
+    trail->root = message->root;
+    trail->tip = message->tip;
+    trail->elapsedSquared = 0.0f;
+    trail->tail = 0;
+    trail->count = 0;
+    trail->sampleCount = 0;
+    trail->elapsed = 0.0f;
+    trail->recording = 1;
+    trail->character = message->character;
+    id = MsGetChrModelID(trail->character->id);
     trail->mode = id;
     trail->collision = message->collision;
 
