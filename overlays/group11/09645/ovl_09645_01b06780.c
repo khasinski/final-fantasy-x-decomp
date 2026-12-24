@@ -163,7 +163,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         break;
 
     case 70:
-        camera->casterFrame.u120.p.parent = &g_root_mat;
+        camera->casterFrame.parent = &g_root_mat;
         camera->casterFrame.n0 = &g_caster_bone_pos;
         camera->eyeOffset.v.x = 30.0f;
         camera->eyeOffset.v.y = -20.0f;
