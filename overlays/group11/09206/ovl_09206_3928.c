@@ -10,10 +10,10 @@ static __inline__ void copy_vec(void *dst, const void *src)
 }
 
 extern MeshEffect09206 *g_scene_work;
-extern P8Motion g_yuna_motion_seq[];
-extern P8Motion g_shiva_motion_seq[];
-extern P8Motion g_prop_motion_seq[];
-extern P8Motion g_cloak_motion_seq[];
+extern P8Motion g_yuna_motion_seq;
+extern P8Motion g_shiva_motion_seq;
+extern P8Motion g_prop_motion_seq;
+extern P8Motion g_cloak_motion_seq;
 
 extern void shiva_summon_build_crystal_uvs(void);
 
@@ -55,31 +55,23 @@ void shiva_summon_init_state(void)
     v2.z = 24.0f;
     vec3_add_rotated_offset(&v1, &s->restorePosition, &v2);
     shiva_summon_build_crystal_uvs();
-    {
-        P8Motion *motion0 = g_yuna_motion_seq;
-        P8Motion *motion1 = g_shiva_motion_seq;
-        /* DEBT(REG): Keep the third motion address in a2 while clearing rotations. */
-        register P8Motion *motion2 __asm__("$6") = g_prop_motion_seq;
-        /* DEBT(REG): Reuse v1 for the completion flags. */
-        register int enabled __asm__("$3") = 1;
-        s->finished = 0;
-        s->mesh.rotation.values[0] = 0.0f;
-        s->mesh.rotation.values[1] = 0.0f;
-        s->mesh.rotation.values[2] = 0.0f;
-        s->mesh.rotation.values[3] = 0.0f;
-        s->mesh.rotation.values[4] = 0.0f;
-        s->mesh.rotation.values[5] = 0.0f;
-        s->mesh.rotation.values[6] = 0.0f;
-        s->mesh.rotation.values[7] = 0.0f;
-        s->mesh.rotation.values[8] = 0.0f;
-        s->mesh.rotation.values[9] = 0.0f;
-        s->mesh.rotation.values[10] = 0.0f;
-        s->mesh.rotation.values[11] = 0.0f;
-        s->drawTask = 0;
-        motion0->done = enabled;
-        s->meshTask = 0;
-        motion1->done = enabled;
-        motion2->done = enabled;
-        g_cloak_motion_seq->done = enabled;
-    }
+    s->mesh.rotation.vectors.axis[0] = 0.0f;
+    s->mesh.rotation.vectors.axis[1] = 0.0f;
+    s->mesh.rotation.vectors.axis[2] = 0.0f;
+    s->mesh.rotation.vectors.axis[3] = 0.0f;
+    s->mesh.rotation.vectors.reflection[0] = 0.0f;
+    s->mesh.rotation.vectors.reflection[1] = 0.0f;
+    s->mesh.rotation.vectors.reflection[2] = 0.0f;
+    s->mesh.rotation.vectors.reflection[3] = 0.0f;
+    s->mesh.rotation.vectors.overlay[0] = 0.0f;
+    s->mesh.rotation.vectors.overlay[1] = 0.0f;
+    s->mesh.rotation.vectors.overlay[2] = 0.0f;
+    s->mesh.rotation.vectors.overlay[3] = 0.0f;
+    s->meshTask = 0;
+    s->drawTask = 0;
+    s->finished = 0;
+    g_yuna_motion_seq.done = 1;
+    g_shiva_motion_seq.done = 1;
+    g_prop_motion_seq.done = 1;
+    g_cloak_motion_seq.done = 1;
 }
