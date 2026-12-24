@@ -40,13 +40,12 @@ typedef struct PadBlock {
 } PadBlock;
 extern PadBlock toPad;
 
-/* Queue of four entries, TOMenuQueuePushA and TOMenuQueuePushB.
-   DEBT(NAME): nothing calls the push functions or reads the entries, so the meaning of h and w is unknown. */
+/* TOMenuQueuePushA/B store both arguments in parallel arrays. Only the count is read. */
 typedef struct ReqQueue {
     /* 0x00 */ s16 count;
     /* 0x02 */ u8 pad02[2];
-    /* 0x04 */ s16 h[4];
-    /* 0x0C */ s32 w[4];
+    /* 0x04 */ s16 secondArg[4];
+    /* 0x0C */ s32 firstArg[4];
 } ReqQueue;
 extern ReqQueue g_TOMenuQueueA;
 extern ReqQueue g_TOMenuQueueB;
