@@ -10,7 +10,7 @@ extern int printf(char *fmt, ...);
 
 void opus_ovl_run_post_unchecked(void)
 {
-    OvlR6Obj *o = D_0054D5E8[1];
+    OvlR6Obj *o = g_OpusPools[1];
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
     if (o->w58 == 0) {

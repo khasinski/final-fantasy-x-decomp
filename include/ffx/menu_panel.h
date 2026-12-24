@@ -2,7 +2,7 @@
 #define FFX_S4_H
 
 
-/* single-byte flags in the system block next to D_003172F0 (set/read by script opcodes in c_1EE1C8) */
+/* single-byte flags in the system block next to btl (set/read by script opcodes in c_1EE1C8) */
 extern s8 g_BtlDebugNoDamageMonster;
 extern s8 g_BtlDebugNoDamageParty;
 extern s8 g_BtlAutoOff;

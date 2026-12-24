@@ -88,7 +88,7 @@ void TODrawMovieMessage(void)
             TOClosePktbuff();
             TODrawKick();
         }
-        D_003238D0.scanRequest = 1;
+        toPad.scanRequest = 1;
     }
 }
 

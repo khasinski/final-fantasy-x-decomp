@@ -30,7 +30,7 @@ extern float g_OpScreenMatrix[];
 void opp_main(u16 id)
 {
     ScriptThread *th = op_spr_alloc(0x400);
-    OpusPool *r = D_0054D5E8[id];
+    OpusPool *r = g_OpusPools[id];
     ScriptSub *base = r->slots.subs;
     s16 *seq;
     s32 i;

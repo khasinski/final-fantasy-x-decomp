@@ -240,12 +240,12 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
             item_id = a2->drops[0].itemIds;
             item_cnt = a2->drops[0].quantities;
         }
-        if (D_003172F0.multiplyAP100 != 0) {
+        if (btl.multiplyAP100 != 0) {
             ap *= 100;
         }
         gil = a2->gil;
         r = 1;
-        if (D_003172F0.multiplyGil100 != 0) {
+        if (btl.multiplyGil100 != 0) {
             gil *= 100;
         }
         for (i = 0; i < 18; i++) {
@@ -260,12 +260,12 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
             BattleRewards *bg = &btlgetdata;
             bg->gil = MsCheckRange(bg->gil + gil * r, 0, 999999999);
             for (i = 0; i < 2; i++) {
-                if (brnd(10) % 255 < a2->dropRates[i] || (D_003172F0.forceHit != 0 && a2->dropRates[i] != 0)) {
+                if (brnd(10) % 255 < a2->dropRates[i] || (btl.forceHit != 0 && a2->dropRates[i] != 0)) {
                     int rare;
                     int idx;
                     u16 id;
                     int cnt;
-                    if ((brnd(11) & 0xFF) < 0x20 || D_003172F0.forceRareDrop != 0) {
+                    if ((brnd(11) & 0xFF) < 0x20 || btl.forceRareDrop != 0) {
                         rare = 1;
                     } else {
                         rare = 0;
@@ -287,7 +287,7 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                 }
             }
         }
-        if (brnd(10) % 255 < a2->equipmentRate || (D_003172F0.forceHit != 0 && a2->equipmentRate != 0)) {
+        if (brnd(10) % 255 < a2->equipmentRate || (btl.forceHit != 0 && a2->equipmentRate != 0)) {
             BattleRewards_AddGear(a0, a2, &btlgetdata);
         }
     }

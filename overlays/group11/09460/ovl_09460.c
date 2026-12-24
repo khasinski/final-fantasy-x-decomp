@@ -70,7 +70,7 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 
 void bad_breath_seq_start_inhale_delay25(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, bad_breath_caster_motion_b8_wait);
+    rcefMainCreateTask(&g_RcefMainCtx, bad_breath_caster_motion_b8_wait);
     rcefTaskSetSeq(t, bad_breath_seq_setup_cloud_path);
     rcefTaskWait(t, 0x19);
 }
@@ -91,15 +91,15 @@ void bad_breath_seq_setup_cloud_path(W3Task *t)
     float len;
     float f;
 
-    caster = D_00313CB0.caster;
+    caster = g_RcefMainCtx.caster;
     rcefGetChrPos(caster, 0xB, g_breath_start_pos);
     rcefGetChrMatrixOpt(caster, 0, g_caster_mtx);
     VEC3_SCALE(tmp, g_caster_mtx + 8, -50.0f);
     VEC3_ADD(g_breath_start_pos, g_breath_start_pos, tmp);
     g_breath_end_pos[0] = g_breath_end_pos[1] = g_breath_end_pos[2] = g_breath_end_pos[3] = 0;
-    cnt = D_00313CB0.target_count;
+    cnt = g_RcefMainCtx.target_count;
     for (i = 0; i < cnt; i++) {
-        rcefGetChrPosOpt(D_00313CB0.targets[i], 0, tmp);
+        rcefGetChrPosOpt(g_RcefMainCtx.targets[i], 0, tmp);
         VEC3_ADD(g_breath_end_pos, g_breath_end_pos, tmp);
     }
     VEC3_SCALE(g_breath_end_pos, g_breath_end_pos, 1.0f / (float)cnt);
@@ -122,7 +122,7 @@ void bad_breath_seq_setup_cloud_path(W3Task *t)
     g_cloud_side_accel_range = 400.0f / (float)((g_cloud_life_frames * g_cloud_life_frames + g_cloud_life_frames) / 2);
     g_cloud_side_accel_min = g_cloud_side_accel_range * -0.5f;
     rcefPlaySeIfCueIdle(2);
-    rcefMainCreateTask(&D_00313CB0, bad_breath_mouth_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, bad_breath_mouth_par_task);
     rcefTaskSetSeq(t, bad_breath_seq_start_breath_se);
     rcefTaskWait(t, 5);
 }
@@ -137,13 +137,13 @@ void bad_breath_seq_start_breath_se(W3Task *t)
 void bad_breath_seq_emit_clouds_loop(W3Task *t)
 {
     if (g_emit_frame >= 0x14) {
-        rcefMainCreateTask(&D_00313CB0, bad_breath_caster_motion_ba_wait);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_caster_motion_ba_wait);
         rcefTaskSetSeq(t, bad_breath_seq_apply_all_damage_wait);
         rcefTaskWait(t, g_cloud_life_frames - 0x23);
     } else {
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
         g_emit_frame++;
     }
 }
@@ -154,9 +154,9 @@ void bad_breath_seq_apply_all_damage_wait(W3Task *t)
     W3Task *r;
 
     rcefPlaySe(1);
-    for (i = 0; i < D_00313CB0.target_count; i++) {
-        rcefSetDamage(D_00313CB0.targets[i], 0);
-        r = RcefStartTask(&D_00313CB0, bad_breath_target_hit_par_task);
+    for (i = 0; i < g_RcefMainCtx.target_count; i++) {
+        rcefSetDamage(g_RcefMainCtx.targets[i], 0);
+        r = RcefStartTask(&g_RcefMainCtx, bad_breath_target_hit_par_task);
         r->frame[r->sp].count = i;
     }
     rcefTaskSetSeq(t, rcef_seq_reset_caster_wait_sound);
@@ -179,7 +179,7 @@ void bad_breath_mouth_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 0xB);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 0xB);
     rcefObjSetMode(o, 0x10);
     o->pos[0] = 0;
     o->pos[1] = 0;
@@ -189,7 +189,7 @@ void bad_breath_mouth_par_task(W3Task *t)
     o->scale[0] = 0.5f;
     o->scale[1] = 0.5f;
     o->scale[2] = 0.5f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -331,32 +331,32 @@ void rcef_seq_end_caster_motion0_finish(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, bad_breath_seq_init_stream2_wait_cue);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, bad_breath_seq_init_stream2_wait_cue);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 

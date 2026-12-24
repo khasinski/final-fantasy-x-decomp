@@ -75,7 +75,7 @@ int seymour_pyrefly_dark_init(Slot80 *p)
 
 int seymour_pyrefly_dark_update(Slot80 *p)
 {
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_zbuf_fill(0);
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

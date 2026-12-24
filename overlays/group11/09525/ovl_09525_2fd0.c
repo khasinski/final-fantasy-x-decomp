@@ -101,7 +101,7 @@ void salvage_sin_debris_update_draw(void)
 int salvage_sin_init(int eff_id)
 {
     g_effect_id = eff_id;
-    func_00266F40();
+    pppEffectInitStub();
     g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
     oef2_cue_tex_and_sound_100(g_effect_oef2_data);
     salvage_sin_debris_clear();

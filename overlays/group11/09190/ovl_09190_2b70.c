@@ -53,6 +53,6 @@ int holy_init(void)
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
     holy_scene_start(&g_scene_task);
-    func_0029A878();
+    op_et_notice3_origin_off();
     return 0;
 }

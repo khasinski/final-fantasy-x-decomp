@@ -54,7 +54,7 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b)
     }
     spl = tgt->work.spline;
     if (spl == 0) {
-        if (D_2008250.b2 != 0) {
+        if (g_OpDebugControls.b2 != 0) {
             op_num(g_OppDbgDrawSplErrStr);
         }
         return;
@@ -151,9 +151,9 @@ void opp_dbg_draw_texture_direct(u16 *src)
     MMI_SQ_ZERO(0x0, pkt);
     pkt->header.dma.tag = 0x7000000A;
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 

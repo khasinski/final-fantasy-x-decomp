@@ -32,14 +32,14 @@ void aqua_breath_init_bone4a_seq(W3Task *t)
 
     rcefSetTargets(0x4A, 0, 6, 1);
     max_ang = 0.0f;
-    g_target_count = D_00313CB0.target_count;
+    g_target_count = g_RcefMainCtx.target_count;
     g_breath_distance = max_ang;
     base_ang = rcefTargetGetOriginAngle();
     v0[0] = -4.0f;
     v0[1] = max_ang;
     v0[2] = max_ang;
     v0[3] = max_ang;
-    rcefGetChrElemPos(D_00313CB0.caster, 0x4A, v0, v1);
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x4A, v0, v1);
     for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;
@@ -52,7 +52,7 @@ void aqua_breath_init_bone4a_seq(W3Task *t)
         if (max_ang < dist) {
             max_ang = dist;
         }
-        rcefGetChrPosOptY0(D_00313CB0.targets[i], 0, g_target_ground_pos[i]);
+        rcefGetChrPosOptY0(g_RcefMainCtx.targets[i], 0, g_target_ground_pos[i]);
     }
     if (max_ang < 0.436332315f) {
         max_ang = 0.436332315f;

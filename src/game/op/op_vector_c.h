@@ -9,7 +9,7 @@
 #define OP_VECTOR_SELECTED(flags, axis) ((flags) & 0x1000 << (axis))
 
 /* Fixed-point factors of the commands, one quadword of equal words per command. 0x1000 is 1.0. */
-extern s32 D_003735C0[6][4];
+extern s32 g_OpVectorOperandScaleTable[6][4];
 
 /* operand[i] * scale / 4096. The asm multiplies the low halfwords (pmulth). */
 static inline float opVectorOperand(const s16 *operand, int i, s32 scale)

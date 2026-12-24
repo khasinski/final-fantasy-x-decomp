@@ -13,7 +13,7 @@ extern u8 *g_screen_capture_buf;
 extern u64 g_GsEnvInitPacket[];
 
 void mind_blast_calc_camera_front_pose(void *a0, float *a1);
-int func_002DA610(int a0, int a1);
+int sceGsSyncPath(int a0, int a1);
 int sceGsSetDefLoadImage(void *a0, short a1, short a2, short a3, short a4, short a5, short a6, short a7);
 void FlushCache(int a0);
 int sceGsExecLoadImage(void *a0, void *a1);
@@ -26,11 +26,11 @@ void mind_blast_upload_capture_cb(u8 *a0)
     SprQword *p;
 
     mind_blast_calc_camera_front_pose(a0 + 0x80, (float *)(a0 + 0xD0));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefLoadImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecLoadImage(buf, g_screen_capture_buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (SprQword *)0x70000000;
@@ -44,7 +44,7 @@ void mind_blast_upload_capture_cb(u8 *a0)
     p->d[0] = 0;
     p->d[1] = 0x3FULL;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void mind_blast_white_fade_task(void *a0)
@@ -113,5 +113,5 @@ void mind_blast_white_fade_task(void *a0)
     p->d[0] = g_GsEnvInitPacket[6];
     p->d[1] = 0x4EULL;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

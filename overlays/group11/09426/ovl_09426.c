@@ -89,7 +89,7 @@ void megiddo_flame_charge_motion_seq(W3Task *t)
 void megiddo_flame_charge_start_seq(W3Task *t)
 {
     rcefPlaySe(0);
-    rcefMainCreateTask(&D_00313CB0, megiddo_flame_charge_aura_seq);
+    rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_charge_aura_seq);
     rcefTaskSetSeq(t, megiddo_flame_orb_start_seq);
     rcefTaskWait(t, 35);
 }
@@ -109,7 +109,7 @@ void megiddo_flame_orb_delay_seq(W3Task *t)
 
 void megiddo_flame_orb_spawn_seq(W3Task *t)
 {
-    RcefObj *r = rcefMainCreateTask(&D_00313CB0, megiddo_flame_orb_charge_seq);
+    RcefObj *r = rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_orb_charge_seq);
 
     g_orb_obj = r;
     rcefTaskSetSeq(t, megiddo_flame_recover_motion_seq);
@@ -142,14 +142,14 @@ void megiddo_flame_caster_spark_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 41);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 41);
     rcefObjSetMode(o, 0x100);
     o->pos[2] = 0;
     o->pos[3] = 0;
     o->scale[3] = 0;
     o->pos[1] = o->pos[0] = 2.5f;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.02f;
-    rcefMainKickPar_k(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -163,16 +163,16 @@ void megiddo_flame_orb_charge_seq(W3Task *t)
     float *v = g_orb_bone_offset;
     int c;
 
-    c = D_00313CB0.caster;
+    c = g_RcefMainCtx.caster;
     g_orb_bone_offset[0] = 2.5f;
     v[1] = 2.5f;
-    tgt = D_00313CB0.targets[0];
+    tgt = g_RcefMainCtx.targets[0];
     v[2] = 0;
     v[3] = 0;
     rcefGetChrElemPos(c, 41, v, g_orb_start_pos);
     fs = 0.03f;
     if (g_orb_charge_frame == 0) {
-        rcefMainKickPar_k(&D_00313CB0, o, 0, 2);
+        rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 2);
     }
     n = ++g_orb_charge_frame;
     if (n < 50) {
@@ -190,7 +190,7 @@ void megiddo_flame_orb_charge_seq(W3Task *t)
         g_orb_flight_frames = len;
         g_ember_frames_left = len;
         VEC3_SCALE(g_orb_velocity, g_orb_velocity, 1.0f / (float)len);
-        r = rcefMainCreateTask(&D_00313CB0, megiddo_flame_shadow_init_seq);
+        r = rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_shadow_init_seq);
         g_shadow_obj = r;
         rcefTaskSetSeqCont(t, megiddo_flame_orb_launch_seq);
     }
@@ -242,7 +242,7 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     o->acc[1] = c1;
     o->acc[2] = c2;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.03f;
-    rcefMainCreateTask(&D_00313CB0, megiddo_flame_ember_emitter_seq);
+    rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_ember_emitter_seq);
     g_shadow_obj->pos[0] = g_orb_start_pos[0];
     g_shadow_obj->pos[1] = -0.1f;
     g_shadow_obj->pos[2] = g_orb_start_pos[2];
@@ -253,7 +253,7 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
 
 void megiddo_flame_orb_impact_seq(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, megiddo_flame_impact_hit_seq);
+    rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_impact_hit_seq);
     t->flags |= 4;
 }
 
@@ -283,7 +283,7 @@ void megiddo_flame_ember_emitter_seq(W3Task *t)
         int i;
 
         for (i = 0; i < 6; i++) {
-            rcefMainCreateTask(&D_00313CB0, megiddo_flame_orb_ember_seq);
+            rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_orb_ember_seq);
         }
     } else {
         rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
@@ -293,14 +293,14 @@ void megiddo_flame_ember_emitter_seq(W3Task *t)
 void megiddo_flame_impact_hit_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int tgt = D_00313CB0.targets[0];
+    int tgt = g_RcefMainCtx.targets[0];
 
     rcefPlaySe(1);
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 6);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 6);
     rcefObjSetMode(o, 0x40);
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.075f;
-    rcefMainKickPar_k(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 1);
     rcefSetDamage(tgt, 0);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -331,7 +331,7 @@ void megiddo_flame_orb_flare_seq(W3Task *t)
     o->pos[2] = q[2];
     o->scale[2] = o->scale[1] = o->scale[0] = sc;
     o->rgba_vel[3] = -0.09f;
-    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
@@ -377,7 +377,7 @@ void megiddo_flame_orb_ember_seq(W3Task *t)
     o->rgba[2] = 0.2f;
     o->rgba[3] = 1.0f;
     o->rgba_vel[3] = -0.09f;
-    rcefObjAnimeStart(&D_00313CB0, o, 1);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 1);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
@@ -386,14 +386,14 @@ void megiddo_flame_charge_aura_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 41);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 41);
     rcefObjSetMode(o, 0x100);
     o->pos[2] = 0;
     o->pos[3] = 0;
     o->scale[3] = 0;
     o->pos[1] = o->pos[0] = 2.5f;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.04f;
-    rcefMainKickPar_k(&D_00313CB0, o, 0, 3);
+    rcefMainKickPar_k(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -411,7 +411,7 @@ void megiddo_flame_shadow_init_seq(W3Task *t)
     o->rgba[1] = o->rgba[0] = 1.0f;
     o->rgba[2] = 1.0f;
     o->rgba[3] = 0.4f;
-    rcefObjSetupDraw(&D_00313CB0, o, 2);
+    rcefObjSetupDraw(&g_RcefMainCtx, o, 2);
     ((u8 *)o)[0x3D8] = 0x48;
     rcefTaskSetSeq(t, megiddo_flame_shadow_track_seq);
 }
@@ -438,32 +438,32 @@ void megiddo_flame_shadow_track_seq(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, megiddo_flame_init_seq);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_init_seq);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 

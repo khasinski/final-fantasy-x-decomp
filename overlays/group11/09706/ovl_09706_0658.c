@@ -33,12 +33,12 @@ void title_vram_swap_draw_cb(void *arg0, void *arg1) {
     timed_effect_ring_update(g_tt_scene);
     sceGsSetDefLoadImage(g_vram_load_images, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(g_vram_load_images, g_vram_backup_1);
     sceGsSetDefLoadImage(g_vram_load_images + 0x60, 0x3200, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(g_vram_load_images + 0x60, g_vram_backup_2);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     g_title_draw_frame++;
 }

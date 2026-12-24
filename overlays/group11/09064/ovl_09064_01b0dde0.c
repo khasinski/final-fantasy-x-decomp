@@ -112,5 +112,5 @@ void scan_dma_draw_tint_rect(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0,
     ch->chcr.word |= 0x40;
     FlushCache(0);
     sceDmaSend(ch, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

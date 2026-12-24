@@ -13,7 +13,7 @@ void effect_target_set_visible(int a0, int a1);
 void effect_set_opponents_visible(int a0);
 void effect_camera_free(void);
 void particle_mgr_free_all(void *a0);
-void func_0029A890(void);
+void op_et_notice3_origin_on(void);
 
 void yojimbo_summon_scene_cleanup(void)
 {
@@ -31,5 +31,5 @@ void yojimbo_summon_scene_cleanup(void)
     Sg_SetFocus(1, 0);
     effect_camera_free();
     particle_mgr_free_all(g_particle_mgr);
-    func_0029A890();
+    op_et_notice3_origin_on();
 }

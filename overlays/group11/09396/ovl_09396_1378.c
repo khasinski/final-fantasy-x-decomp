@@ -62,7 +62,7 @@ extern void *g_screen_capture_buf;
 extern void mind_blast_upload_capture_cb(void);
 extern void mind_blast_white_fade_task(P8Task *);
 
-int func_002DA610(int, int);
+int sceGsSyncPath(int, int);
 struct SgDBuffDc;
 struct SgDBuffDc *Sg_GetDBuffDC(int *);
 int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
@@ -92,7 +92,7 @@ void mind_blast_shatter_screen_start(void)
     ColorTrack *s9;
     SubAC0 *sa;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -165,13 +165,13 @@ void mind_blast_shatter_screen_start(void)
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     sceGsSetDefStoreImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecStoreImage(buf, g_screen_capture_buf);
     {
-        int keep_v0 = func_002DA610(0, 0);
+        int keep_v0 = sceGsSyncPath(0, 0);
         w = g_scene_work;
         mgr = g_particle_mgr;
         particle_mgr_free(mgr, &w->ctx5);

@@ -591,7 +591,7 @@ void Atel_SyncWorkerPos(Actor *a, ActorBind *op)
         Ch_GetPos(a->character, &st->x, &st->y, &st->z);
         a->config.bytes.savedFieldMode = Ch_GetFieldMode(a->character);
     }
-    g = D_0058E3D8;
+    g = g_AtelCurCtrlWork;
     if (a->id == g->controlledActorId) {
         g->motion.previous[0] = g->motion.current[0];
         g->motion.previous[1] = g->motion.current[1];
@@ -1212,12 +1212,12 @@ void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *en
     float halfHeight;
 
     if (id == 0xFFFF) {
-        v2[0] = D_0058E3D8->motion.previous[0];
-        v2[1] = D_0058E3D8->motion.previous[1];
-        v2[2] = D_0058E3D8->motion.previous[2];
-        v3[0] = D_0058E3D8->motion.current[0];
-        v3[1] = D_0058E3D8->motion.current[1];
-        v3[2] = D_0058E3D8->motion.current[2];
+        v2[0] = g_AtelCurCtrlWork->motion.previous[0];
+        v2[1] = g_AtelCurCtrlWork->motion.previous[1];
+        v2[2] = g_AtelCurCtrlWork->motion.previous[2];
+        v3[0] = g_AtelCurCtrlWork->motion.current[0];
+        v3[1] = g_AtelCurCtrlWork->motion.current[1];
+        v3[2] = g_AtelCurCtrlWork->motion.current[2];
     } else {
         ActorState *st2 = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
         v2[0] = st2->px;
@@ -1301,12 +1301,12 @@ void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
     v1[0] = st->pose.lineEnd.x;
     v1[1] = st->pose.lineEnd.y;
     v1[2] = st->pose.lineEnd.z;
-    v2[0] = D_0058E3D8->motion.previous[0];
-    v2[1] = D_0058E3D8->motion.previous[1];
-    v2[2] = D_0058E3D8->motion.previous[2];
-    v3[0] = D_0058E3D8->motion.current[0];
-    v3[1] = D_0058E3D8->motion.current[1];
-    v3[2] = D_0058E3D8->motion.current[2];
+    v2[0] = g_AtelCurCtrlWork->motion.previous[0];
+    v2[1] = g_AtelCurCtrlWork->motion.previous[1];
+    v2[2] = g_AtelCurCtrlWork->motion.previous[2];
+    v3[0] = g_AtelCurCtrlWork->motion.current[0];
+    v3[1] = g_AtelCurCtrlWork->motion.current[1];
+    v3[2] = g_AtelCurCtrlWork->motion.current[2];
     halfHeight = st->halfHeight;
     if (v2[0] != v3[0] || v2[2] != v3[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
         a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
@@ -1353,15 +1353,15 @@ void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
                 AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 6);
             }
         }
-        if ((a->systemEventMask & 1) && D_0058E3D8->interactionActive == 1) {
-            float r = st->interaction.radius + D_0058E3D8->interactionRadiusBonus;
+        if ((a->systemEventMask & 1) && g_AtelCurCtrlWork->interactionActive == 1) {
+            float r = st->interaction.radius + g_AtelCurCtrlWork->interactionRadiusBonus;
             t = r * r;
 
             if (dist2 <= t && (halfHeight <= 0.0f || (p3y <= cy + halfHeight && cy - halfHeight <= p3y))) {
-                if (D_0058E3D8->interactionActorId == 0xFFFF || t < D_0058E3D8->interactionScore) {
+                if (g_AtelCurCtrlWork->interactionActorId == 0xFFFF || t < g_AtelCurCtrlWork->interactionScore) {
                     if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, p3x, p3z, cx, cz)) {
-                        D_0058E3D8->interactionScore = t;
-                        D_0058E3D8->interactionActorId = a->id;
+                        g_AtelCurCtrlWork->interactionScore = t;
+                        g_AtelCurCtrlWork->interactionActorId = a->id;
                     }
                 }
             }
@@ -1393,7 +1393,7 @@ void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
     sx = st->x;
     sz = st->z;
     if (st->targetActor == 0xFFFF) {
-        EvGameState *g = D_0058E3D8;
+        EvGameState *g = g_AtelCurCtrlWork;
         prev_x = g->motion.previous[0];
         prev_y = g->motion.previous[1];
         prev_z = g->motion.previous[2];
@@ -1525,18 +1525,18 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
     st2 = AtelGetPosWorkAdrs(target);
     angle = -st->pose.box.yaw;
     t = st->x;
-    prev_x = D_0058E3D8->motion.previous[0];
-    prev_y = D_0058E3D8->motion.previous[1];
+    prev_x = g_AtelCurCtrlWork->motion.previous[0];
+    prev_y = g_AtelCurCtrlWork->motion.previous[1];
     prev_x -= t;
-    cur_y = D_0058E3D8->motion.current[1];
+    cur_y = g_AtelCurCtrlWork->motion.current[1];
     p1 = st->z;
     prev_y -= st->y;
-    prev_z = D_0058E3D8->motion.previous[2];
+    prev_z = g_AtelCurCtrlWork->motion.previous[2];
     cur_y -= st->y;
-    cur_z = D_0058E3D8->motion.current[2];
+    cur_z = g_AtelCurCtrlWork->motion.current[2];
     hx = st->pose.box.halfWidth;
     prev_z -= p1;
-    cur_x = D_0058E3D8->motion.current[0];
+    cur_x = g_AtelCurCtrlWork->motion.current[0];
     cur_z -= p1;
     hz = st->pose.box.halfDepth;
     halfHeight = st->halfHeight;
@@ -1634,8 +1634,8 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
     }
     if (a->systemEventMask & 1) {
         int hit = 0;
-        if (D_0058E3D8->interactionActive == 1) {
-            float r = st->interaction.radius + D_0058E3D8->interactionRadiusBonus;
+        if (g_AtelCurCtrlWork->interactionActive == 1) {
+            float r = st->interaction.radius + g_AtelCurCtrlWork->interactionRadiusBonus;
             float r2 = r * r;
 
             if (code2 == 0) {
@@ -1645,10 +1645,10 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
                 hit = 1;
             }
             if (hit) {
-                if (D_0058E3D8->interactionActorId == 0xFFFF || r2 < D_0058E3D8->interactionScore) {
-                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, D_0058E3D8->motion.current[0], D_0058E3D8->motion.current[2], st->x, st->z)) {
-                        D_0058E3D8->interactionScore = r2;
-                        D_0058E3D8->interactionActorId = a->id;
+                if (g_AtelCurCtrlWork->interactionActorId == 0xFFFF || r2 < g_AtelCurCtrlWork->interactionScore) {
+                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, g_AtelCurCtrlWork->motion.current[0], g_AtelCurCtrlWork->motion.current[2], st->x, st->z)) {
+                        g_AtelCurCtrlWork->interactionScore = r2;
+                        g_AtelCurCtrlWork->interactionActorId = a->id;
                     }
                 }
             }
@@ -1680,9 +1680,9 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
         px = st->x;
         py = st->y;
         pz = st->z;
-        cx = D_0058E3D8->motion.current[0];
-        cy = D_0058E3D8->motion.current[1];
-        cz = D_0058E3D8->motion.current[2];
+        cx = g_AtelCurCtrlWork->motion.current[0];
+        cy = g_AtelCurCtrlWork->motion.current[1];
+        cz = g_AtelCurCtrlWork->motion.current[2];
         if (stAA != one) {
             return 0;
         }
@@ -1701,21 +1701,21 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
     a->flags34.w = (a->flags34.w & ~0x40) | (hit << 6);
     if (a->systemEventMask & 1) {
         hit = 0;
-        if (D_0058E3D8->interactionActive == 1) {
+        if (g_AtelCurCtrlWork->interactionActive == 1) {
             float r;
             float r2;
             px = st->x;
             py = st->y;
             pz = st->z;
-            cx = D_0058E3D8->motion.current[0];
-            cy = D_0058E3D8->motion.current[1];
-            cz = D_0058E3D8->motion.current[2];
+            cx = g_AtelCurCtrlWork->motion.current[0];
+            cy = g_AtelCurCtrlWork->motion.current[1];
+            cz = g_AtelCurCtrlWork->motion.current[2];
             if (st->interactionHalfHeight < 0.0f) {
                 dist = TkMtSquareAdd(cx - px, cy - py, cz - pz);
             } else {
                 dist = TkMtSquareAdd(cx - px, 0.0f, cz - pz);
             }
-            r = st->interaction.radius + D_0058E3D8->interactionRadiusBonus;
+            r = st->interaction.radius + g_AtelCurCtrlWork->interactionRadiusBonus;
             r2 = r * r;
             if (st->interactionHalfHeight < 0.0f) {
                 if (dist < r2) {
@@ -1729,10 +1729,10 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
                 }
             }
             if (hit != 0) {
-                if (D_0058E3D8->interactionActorId == 0xFFFF || dist < D_0058E3D8->interactionScore) {
+                if (g_AtelCurCtrlWork->interactionActorId == 0xFFFF || dist < g_AtelCurCtrlWork->interactionScore) {
                     if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, cx, cz, px, pz)) {
-                        D_0058E3D8->interactionScore = dist;
-                        D_0058E3D8->interactionActorId = a->id;
+                        g_AtelCurCtrlWork->interactionScore = dist;
+                        g_AtelCurCtrlWork->interactionActorId = a->id;
                     }
                 }
             }
@@ -1801,7 +1801,7 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
     }
     Atel_SyncWorkerPos(a, op);
     if (a->flags38.raw & 4) {
-        if (D_0058E3D8->flags.w & 0x3000000) {
+        if (g_AtelCurCtrlWork->flags.w & 0x3000000) {
             st = AtelGetPosWorkAdrs(a);
             Atel_SyncChrDir(a);
             st->pose.rotation.yaw = st->moveYaw;
@@ -1816,7 +1816,7 @@ void Atel_WorkerFrame(Actor *a, ActorBind *op)
     if (!(a->flags34.w & ATEL_TRIGGER_ENABLED)) {
         return;
     }
-    id = D_0058E3D8->controlledActorId;
+    id = g_AtelCurCtrlWork->controlledActorId;
     switch (a->hdr->type) {
     case 2:
         if (id != 0xFFFF) {
@@ -1867,7 +1867,7 @@ int Script_OpReqSw(u8 op, Actor *a, ActorBind *bind, ScriptCtx *ctx, int unusedR
     case 0x4C:
     case 0x4D:
     case 0x4E:
-        ok = D_0058E3D8->allowSignal();
+        ok = g_AtelCurCtrlWork->allowSignal();
         break;
     }
     x = AtelPopStackInteger(a, ctx);
@@ -1913,7 +1913,7 @@ int Script_OpReqEw(u8 op, Actor *a, ActorBind *bind, ScriptCtx *ctx, int unusedR
     case 0x51:
     case 0x52:
     case 0x53:
-        ok = D_0058E3D8->allowSignal();
+        ok = g_AtelCurCtrlWork->allowSignal();
         break;
     }
     x = AtelPopStackInteger(a, ctx);
@@ -1959,7 +1959,7 @@ void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
     case 0x47:
     case 0x48:
     case 0x49:
-        ok = D_0058E3D8->allowSignal();
+        ok = g_AtelCurCtrlWork->allowSignal();
         break;
     }
     x = AtelPopStackInteger(a, ctx);
@@ -2018,7 +2018,7 @@ int Script_Run(Actor *a, int mode, int cbFlag)
         }
     }
     {
-        u8 st = ((u8 *)D_0058E3D8)[3] & 3;
+        u8 st = ((u8 *)g_AtelCurCtrlWork)[3] & 3;
         if (st == 1 || (st == 2 && (s32)a->flags34.w >= 0)) {
             return 0;
         }
@@ -2044,7 +2044,7 @@ int Script_Run(Actor *a, int mode, int cbFlag)
     flag10 = 1;
     savedOp = -1;
     if (cbFlag) {
-        D_0058E3D8->beforeExec(a, bind);
+        g_AtelCurCtrlWork->beforeExec(a, bind);
     }
 
 check_wait:
@@ -2099,7 +2099,7 @@ check_wait:
     dispatch:
     switch (op) {
     case 0x40: {
-        AtelBreakpoint *e = D_0058E3D8->breakpoints;
+        AtelBreakpoint *e = g_AtelCurCtrlWork->breakpoints;
         int i;
         a->flags34.w &= ~0x1C00;
         advance = 0;
@@ -2744,8 +2744,8 @@ check_wait:
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0xC00;
         advance = 0;
         running = 0;
-        if (D_0058E3D8->onOpcode != 0) {
-            D_0058E3D8->onOpcode(a->id, op);
+        if (g_AtelCurCtrlWork->onOpcode != 0) {
+            g_AtelCurCtrlWork->onOpcode(a->id, op);
         } else {
             AtelExecReturn(a->id, -1, 0);
         }
@@ -2763,8 +2763,8 @@ check_wait:
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0xC00;
         advance = 0;
         running = 0;
-        if (D_0058E3D8->onOpcode != 0) {
-            D_0058E3D8->onOpcode(a->id, op);
+        if (g_AtelCurCtrlWork->onOpcode != 0) {
+            g_AtelCurCtrlWork->onOpcode(a->id, op);
         } else {
             AtelExecReturn(a->id, -1, 1);
         }
@@ -2805,7 +2805,7 @@ check_wait:
 done:
     bind = AtelGetSlotBind(a, a->slotIdx);
     if (cbFlag) {
-        D_0058E3D8->afterExec(a, bind);
+        g_AtelCurCtrlWork->afterExec(a, bind);
     }
     a->flags34.w = (a->flags34.w & ~8) | ((flag10 & 1) << 3);
     return ret;

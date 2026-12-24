@@ -492,9 +492,9 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
                 cb->captureOnDeath = MsMonsterCapture(b, cap);
             }
             cb->captureResult = cb->captureOnDeath;
-            D_003172F0.defeatedMonsters++;
+            btl.defeatedMonsters++;
             MsSaveAddInfoData(a, 1);
-            if (cb->overkillRemaining <= 0 && D_003172F0.noOverkill == 0) {
+            if (cb->overkillRemaining <= 0 && btl.noOverkill == 0) {
                 cb->overkillAchieved = 1;
                 MsNumberRegist(b, 5, -1, -1, 0, 0, 0x81);
             }
@@ -654,7 +654,7 @@ void MsRelife(int id, BtlChr *c, int full) {
     c->params.deathStatus = 0;
     c->params.deathCause = 0;
     c->params.statusFlags &= ~1;
-    D_003172F0.stoneStartedMask &= ~(1 << id);
+    btl.stoneStartedMask &= ~(1 << id);
     msSetChrWeight(&c->chr, c->weight);
     MsSetEscapeFlag(id, c, 0);
     c->f109 = 0;
@@ -866,12 +866,12 @@ void MsSetPartyRelifeTime(void) {
 }
 
 void MsOrderInit(void) {
-    D_006625E8 = 0;
+    g_BtlOrderCount = 0;
 }
 
 void MsOrderRegist(int v) {
-    if (D_006625E8 < 31) {
-        g_BtlOrders[D_006625E8++] = v;
+    if (g_BtlOrderCount < 31) {
+        g_BtlOrders[g_BtlOrderCount++] = v;
     }
 }
 
@@ -891,12 +891,12 @@ u8 *MsOrderCalc(int *out) {
     u8 t;
 
     if (out != 0) {
-        *out = D_006625E8;
+        *out = g_BtlOrderCount;
     }
-    for (i = 0; i < D_006625E8 - 1; i++) {
+    for (i = 0; i < g_BtlOrderCount - 1; i++) {
         best = i;
         m = MsOrderKey(g_BtlOrders[i]);
-        for (j = i + 1; j < D_006625E8; j++) {
+        for (j = i + 1; j < g_BtlOrderCount; j++) {
             v = MsOrderKey(g_BtlOrders[j]);
             if (v < m) {
                 m = v;
@@ -1144,9 +1144,9 @@ int MsCalcMotionSpeed(BtlChr *c) {
 }
 
 int MsCalcEscape(int id, BtlChr *unusedChr) {
-    s8 k = D_003172F0.escapeRule;
+    s8 k = btl.escapeRule;
     int v = (u8)brnd(MsGetRndChr(id, 0));
-    if (k != 1 && D_003172F0.f4F == 0 && (v < 0xBF || k == 2)) return 1;
+    if (k != 1 && btl.f4F == 0 && (v < 0xBF || k == 2)) return 1;
     return 0;
 }
 
