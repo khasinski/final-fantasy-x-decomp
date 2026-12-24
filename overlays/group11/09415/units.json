@@ -31,8 +31,8 @@
       "D_01B3A2F0": "0x01B3A2F0",
       "effect_debug_log": "0x01B01CA8",
       "effect_debug_error": "0x01B01CD8",
-      "func_01B01D00": "0x01B01D00",
-      "func_01B01D40": "0x01B01D40",
+      "effect_debug_screen_print": "0x01B01D00",
+      "effect_debug_screen_locate": "0x01B01D40",
       "timed_effect_ring_init": "0x01B025C8",
       "timed_effect_ring_update": "0x01B02678",
       "timed_effect_ring_end_quiet": "0x01B027D0"
@@ -288,8 +288,8 @@
       "D_01B029C8": "0x01B029C8",
       "D_01B029D8": "0x01B029D8",
       "effect_debug_log": "0x01B01CA8",
-      "func_01B01D00": "0x01B01D00",
-      "func_01B01D40": "0x01B01D40",
+      "effect_debug_screen_print": "0x01B01D00",
+      "effect_debug_screen_locate": "0x01B01D40",
       "timed_effect_ring_update": "0x01B02678",
       "timed_effect_ring_end_quiet": "0x01B027D0"
     }

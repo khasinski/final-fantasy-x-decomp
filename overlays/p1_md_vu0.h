@@ -2870,7 +2870,7 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
     *last = 0;
     req->secondMatrix = req->matrix;
     for (i = 0; i < (u16)omd->vtx_cnt; i++, out += fog != 0 ? 0x20 : 0x10) {
-        Vu0Vec v = opMdPoint(req->geometry.tables.points, i, 0);
+        Vu0Vec v = opMdPoint(req->geometry.points, i, 0);
         Vu0Vec p = vu0m_xform(local, v.f[0], v.f[1], v.f[2], v.f[3]);
         float y = p1MdWeight(p.f[1], maxY, slopeY), z = p1MdWeight(p.f[2], maxZ, slopeZ);
 

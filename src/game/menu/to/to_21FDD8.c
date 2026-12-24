@@ -1,5 +1,6 @@
 /* tu_246 0x21fdd8-0x2207e8: low; ~TOMenuInit (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_work_addr.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -278,7 +279,7 @@ void TODrawMenuResetOnZero(int a)
 
 int TOMenuAtelStart(void)
 {
-    AtelCommonSetUp(6, (u8 *)0x1D34B00, (ScrBlobQ *)0x1D36B00, (AtelTextEntry *)0x1D3EB00, 0, 0);
+    AtelCommonSetUp(6, MENU_ATEL_WORK, MENU_ATEL_SCRIPT, MENU_ATEL_TEXT, 0, 0);
     g_TOMenuAtelActiveFlag = 1;
     NO_RESULT;
 }
@@ -314,8 +315,8 @@ int TOMenuQueuePushA(int a, int b)
     if (g_TOMenuQueueA.count >= 4) {
         return 0;
     }
-    g_TOMenuQueueA.h[g_TOMenuQueueA.count] = b;
-    g_TOMenuQueueA.w[g_TOMenuQueueA.count] = a;
+    g_TOMenuQueueA.secondArg[g_TOMenuQueueA.count] = b;
+    g_TOMenuQueueA.firstArg[g_TOMenuQueueA.count] = a;
     g_TOMenuQueueA.count++;
     return 1;
 }
@@ -325,8 +326,8 @@ int TOMenuQueuePushB(int a, int b)
     if (g_TOMenuQueueB.count >= 4) {
         return 0;
     }
-    g_TOMenuQueueB.h[g_TOMenuQueueB.count] = b;
-    g_TOMenuQueueB.w[g_TOMenuQueueB.count] = a;
+    g_TOMenuQueueB.secondArg[g_TOMenuQueueB.count] = b;
+    g_TOMenuQueueB.firstArg[g_TOMenuQueueB.count] = a;
     g_TOMenuQueueB.count++;
     return 1;
 }

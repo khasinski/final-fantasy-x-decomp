@@ -143,50 +143,53 @@ void pppPObjectCon(ScriptWork *o)
     }
 }
 
+/* Keeps the objects of a class together; a new class goes before the first object whose priority is not lower. */
+static inline void linkObject(T6_ColMgr *m, T6_PrCls *cls, T6_PrDef *def, ScriptWork *o)
+{
+    ScriptWork **pp;
+    ScriptWork *cur = m->list;
+
+    if (cur == 0) {
+        cls->first = o;
+        m->list = o;
+        o->next = 0;
+        return;
+    }
+    if (cls->first != 0) {
+        o->next = cls->first->next;
+        cls->first->next = o;
+        return;
+    }
+    pp = &m->list;
+    while (cur != 0) {
+        if (cur->cls->def->prio >= def->prio) {
+            cls->first = o;
+            *pp = o;
+            o->next = cur;
+            return;
+        }
+        pp = &cur->next;
+        cur = cur->next;
+    }
+    cls->first = o;
+    *pp = o;
+    o->next = 0;
+}
+
 ScriptWork *pppCreatePObject(T6_ColMgr *m, T6_PrCls *cls)
 {
     T6_PrDef *def = cls->def;
     ScriptWork *o;
-    ScriptWork *cur;
-    ScriptWork **prev;
-    int prio;
 
     o = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, def->eventTableOffset + def->n * sizeof(PropertyEvent *));
     if (o == 0) {
         return 0;
     }
-    cur = m->list;
     o->frameTime = 0;
     o->pts = 0;
     o->normals = 0;
     o->cls = cls;
-    if (cur == 0) {
-        cls->first = o;
-        m->list = o;
-        o->next = 0;
-    } else if (cls->first != 0) {
-        ScriptWork **next = &o->next;
-        *next = cls->first->next;
-        cls->first->next = o;
-    } else {
-        prio = def->prio;
-        prev = &m->list;
-        cur = m->list;
-        do {
-            if (cur->cls->def->prio >= prio) {
-                cls->first = o;
-                *prev = o;
-                o->next = cur;
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            prev = &cur->next;
-            cur = cur->next;
-        } while (cur != 0);
-        cls->first = o;
-        *prev = o;
-        o->next = 0;
-    }
-done:
+    linkObject(m, cls, def, o);
     cls->count++;
     pppPObjectCon(o);
     return o;

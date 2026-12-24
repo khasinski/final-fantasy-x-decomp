@@ -1,10 +1,7 @@
-#include "blur_track.h"
-#include "particle_shake.h"
-#include "common.h"
 #include "vu0.h"
 #include "externs.h"
 #include "ovl_resident.h"
-
+#include "scene.h"
 
 void particle_mgr_free(void *a0, void *a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
@@ -20,31 +17,29 @@ static inline void copy_vec(void *dst, void *src)
 
 void dark_bahamut_summon_landing_impact_start(void)
 {
-    CompactFadeScene *scene;
-    FadeActor *impact;
-    float *origin;
+    DarkBahamutWork *scene;
+    FadeActor *dust;
     BlurTrack *blur;
     ParticleShake *shake;
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
     scene = g_scene_work;
-    impact = &scene->actors[2];
-    origin = scene->origin;
+    dust = &scene->actors[2];
     particle_mgr_free(g_particle_mgr, &scene->actors[6]);
     particle_mgr_free(g_particle_mgr, &scene->actors[7]);
     scene->angles[1] = scene->set.yaw;
     scene->position[1] = scene->origin[1];
     effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
-    particle_mgr_start(g_particle_mgr, impact, 2, 0x15, 0, 0, 0.15f);
-    copy_vec(scene->actors[2].position, origin);
-    impact->rotation[1] = scene->set.yaw;
-    impact->position[1] = scene->position[1] - 120.0f;
+    particle_mgr_start(g_particle_mgr, dust, 2, 0x15, 0, 0, 0.15f);
+    copy_vec(dust->position, scene->origin);
+    dust->rotation[1] = scene->set.yaw;
+    dust->position[1] = scene->position[1] - 120.0f;
     particle_mgr_start(g_particle_mgr, &scene->actors[0], 0, 0x3A, 0, 0, 0.22500001f);
-    copy_vec(scene->actors[0].position, origin);
+    copy_vec(scene->actors[0].position, scene->origin);
     scene->actors[0].rotation[1] = scene->set.yaw;
     scene->actors[0].position[1] -= 1.0f;
-    blur = &scene->landingBlur;
+    blur = &scene->blurs[1];
     blur->onFinish = 0;
     blur->start = 0x28;
     blur->delay = 0x28;

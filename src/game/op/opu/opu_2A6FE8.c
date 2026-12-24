@@ -1525,42 +1525,42 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
     float rx = sub->velocity[0].xyz[0];
     float ry = sub->velocity[0].xyz[1];
     float rz;
+    float f; /* the scale of the slot, then the wrapped coordinates */
     s32 span;
     s32 halfSpan;
     s32 x, r; /* wrapped coordinate, and its signed remainder */
     s32 i;
 
     {
-        register float k_sc __asm__("$f12") = 1.0f / 2097152.0f; /* DEBT(REG): scale constant starts in the float argument register */
-        register u16 h8 __asm__("$3"); /* DEBT(REG): copy draw ID through v1 */
-        float sc;
-        void *p4;
+        float unit;
+        uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
         ctx->color.packed = 0x80808080;
         mC0 = th->mC0;
         m40 = th->m40;
-        h8 = sub->data.draw.mode.drawId;
-        ctx->drawId = h8;
+        value = sub->data.draw.mode.drawId;
+        ctx->drawId = value;
         *(u64 *)&ctx->uv.packed = 0;
-        sc = sub->params[0].w * k_sc;
+        f = sub->params[0].w;
+        unit = f * (1.0f / 2097152.0f);
         rz = sub->velocity[0].xyz[2];
         th->scratch.draw.flags = sub->data.draw.flags;
         {
             u32 offsets;
-            p4 = *(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
+            value = (uptr)*(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
             offsets = sub->data.draw.textureOffsets.packed;
             *(volatile u32 *)&ctx->specular = 0;
             ctx->textureOffsets.packed = offsets;
         }
-        ctx->geometry.packed = 0;
+        __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
         *(volatile u32 *)&ctx->secondMatrix = 0;
         {
             u32 w40 = sub->data.draw.params.word;
             ctx->x40 = w40;
             ctx->matrix = mC0;
-            __asm__("" : "+r"(w40), "+r"(p4)); /* DEBT(ORDER): load parameters before writing the matrix */
-            *(void **)&ctx->workBuffer = p4; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
+            __asm__("" : "+r"(w40), "+r"(value)); /* DEBT(ORDER): load parameters before writing the matrix */
+            *(void **)&ctx->workBuffer = (void *)value; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
         }
-        op_unit_m_scale(m40, sc);
+        op_unit_m_scale(m40, unit);
     }
     th->m40[1][1] *= sub->params[1].w * (1.0f / 256.0f);
     __asm__("" : "+r"(grid) : "m"(th->m40[1][1])); /* DEBT(ORDER): finish scaling before loading grid dimensions */
@@ -1580,17 +1580,20 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         r = x % span;
         x = r >= 0 ? r : r + span;
         x -= halfSpan;
-        th->result.vectors[0].x = (float)x;
+        f = (float)x;
+        th->result.vectors[0].x = f;
         x = (s32)p->position[1];
         r = x % span;
         x = r >= 0 ? r : r + span;
         x -= halfSpan;
-        th->result.vectors[0].y = (float)x;
+        f = (float)x;
+        th->result.vectors[0].y = f;
         x = (s32)p->position[2];
         r = x % span;
         x = r >= 0 ? r : r + span;
         x -= halfSpan;
-        th->result.vectors[0].z = (float)x;
+        f = (float)x;
+        th->result.vectors[0].z = f;
         th->result.vectors[0].w = 1.0f;
 
         op_rt_m(th->m80, m40, p->rotation, th);
@@ -2203,8 +2206,8 @@ void opus_encount4_draw(void *models, void *command)
                 op_rt_m(localMatrix, localMatrix, vec_rot, vec_pos);
                 op_mul_m(projectedMatrix, camera, group->local);
                 op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
-                ctx->geometry.vectors.points = p->vertices;
-                ctx->geometry.vectors.normals = p->normals;
+                ctx->geometry.points = p->vertices;
+                ctx->geometry.normals = p->normals;
                 op1_md_draw(p->model, ctx);
                 n = group->count;
             }
@@ -2284,8 +2287,8 @@ void opus_encount4_ref_draw(void *models, void *command)
                     op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                     {
                         float f = no->params[1].w * 16.0f;
-                        ctx->geometry.vectors.points = p->vertices;
-                        ctx->geometry.vectors.normals = p->normals;
+                        ctx->geometry.points = p->vertices;
+                        ctx->geometry.normals = p->normals;
                         op_md_ref_nolight(p->model, ctx, tex, f);
                     }
                     n = group->count;
@@ -2731,7 +2734,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     int k;
     u32 color;
     int nb;
-    register MdcHdr *header __asm__("$7"); /* DEBT(REG): keeps the address of the entries behind the loop over the lights */
+    MdcHdr *header;
 
     sub = thread->sub;
     pool = &thread->pool;
@@ -2793,7 +2796,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     for (k = 0; k < 16; k++) {
         lights[k] = 0;
     }
-    header = mdc;
+    header = w->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
     entry = header->entries;
     nb = Ch_GetNbModel(chr2);
     for (k = 0; k < nb; k++, entry++) {

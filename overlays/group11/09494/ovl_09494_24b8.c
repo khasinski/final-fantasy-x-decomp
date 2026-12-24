@@ -1,68 +1,46 @@
 #include "common.h"
 
 #include "vector_ops.h"
-#include "vu0.h"
-#include "vu0_overlay.h"
-
-typedef struct {
-    u8 pad00[0x1BB0];
-    u8 f1BB0[0x30];
-    float f1BE0[4];
-    float f1BF0[4];
-    float f1C00[4];
-    float f1C10[4];
-    u8 pad1C20[0x10];
-    float f1C30[4];
-    float f1C40[4];
-    u8 pad1C50[0x2C0];
-    float f1F10;
-    u8 pad1F14[0xC];
-    int w1F20;
-} ObjA310_09494;
-
-extern ObjA310_09494 *g_scene_work;
-extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void effect_target_make_scale_rot_mtx(int, void *, float *);
-extern void effect_target_set_org_mtx(int, void *);
+#include "scene.h"
 
 void blitz_ace_ball_toss_init(void)
 {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    ObjA310_09494 *s2 = g_scene_work;
-    float ang;
+    float position[4];
+    float rotation[4];
+    float offset[4];
+    BlitzAceUwWork *w = g_scene_work;
+    float a;
 
-    copy_vec(v0, s2->f1C10);
-    v1[0] = 0.0f;
-    ang = s2->f1F10 + 2.356194496154785f;
-    if (ang > 3.1415927410125732f) {
-        ang -= 6.2831854820251465f;
-    } else if (ang < -3.1415927410125732f) {
-        ang += 6.2831854820251465f;
+    copy_vec(position, &w->origin);
+    rotation[0] = 0.0f;
+    a = w->yaw + 2.3561945f;
+    if (a > 3.1415927f) {
+        a -= 6.2831855f;
+    } else if (a < -3.1415927f) {
+        a += 6.2831855f;
     }
-    v1[1] = ang;
-    v1[2] = 0.0f;
-    v1[3] = 0.0f;
-    v2[0] = 0.0f;
-    v2[1] = 20.0f;
-    v2[2] = 100.0f;
-    v2[3] = 1.0f;
-    vec3_add_rotated_offset(v1, v0, v2);
-    copy_vec(s2->f1C30, v0);
-    copy_vec(s2->f1C40, s2->f1C10);
-    v2[0] = 0.0f;
-    v2[1] = -20.0f;
-    v2[2] = -10.0f;
-    v2[3] = 1.0f;
-    vec3_add_rotated_offset(v1, s2->f1C40, v2);
-    s2->w1F20 = 45;
-    s2->f1BF0[0] = 0.0f;
-    s2->f1BF0[1] = v1[1];
-    s2->f1BF0[2] = 0.0f;
-    s2->f1BF0[3] = 0.0f;
-    effect_target_make_scale_rot_mtx(1, s2->f1BB0, s2->f1BF0);
-    copy_vec(s2->f1BE0, v0);
-    copy_vec(s2->f1C00, v0);
-    effect_target_set_org_mtx(1, s2->f1BB0);
+    rotation[1] = a;
+    rotation[2] = 0.0f;
+    rotation[3] = 0.0f;
+    offset[0] = 0.0f;
+    offset[1] = 20.0f;
+    offset[2] = 100.0f;
+    offset[3] = 1.0f;
+    vec3_add_rotated_offset(rotation, position, offset);
+    copy_vec(&w->pathStart, position);
+    copy_vec(&w->pathEnd, &w->origin);
+    offset[0] = 0.0f;
+    offset[1] = -20.0f;
+    offset[2] = -10.0f;
+    offset[3] = 1.0f;
+    vec3_add_rotated_offset(rotation, &w->pathEnd, offset);
+    w->pathFrames = 45;
+    w->ballRotation.f[0] = 0.0f;
+    w->ballRotation.f[1] = rotation[1];
+    w->ballRotation.f[2] = 0.0f;
+    w->ballRotation.f[3] = 0.0f;
+    effect_target_make_scale_rot_mtx(1, &w->ballMatrix, &w->ballRotation);
+    copy_vec(&w->ballMatrix.r[3], position);
+    copy_vec(&w->ballPosition, position);
+    effect_target_set_org_mtx(1, &w->ballMatrix);
 }

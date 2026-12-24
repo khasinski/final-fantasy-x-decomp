@@ -158,8 +158,8 @@ typedef struct RsdData {
     int count;     /* 0x18: entries of names */
     char **names;  /* 0x1C */
 } RsdData;
-typedef struct RsdKeys { u8 *key[7]; } RsdKeys; /* NULL-terminated keyword table */
-extern RsdKeys g_RcdtRsdKeys; /* DEBT(CAST): the original is probably an initialised local array; kept as extern data */
+/* Six RSD keywords and the null pointer that ends the token search. */
+extern u8 *const g_RcdtRsdKeys[7];
 extern char g_RcdtErrorFmt[]; /* "Error in %s, line %d: " */
 extern char g_RcdtRsdNotFoundMsg[];
 extern char g_RcdtRsdSeparators[]; /* "[]=" */

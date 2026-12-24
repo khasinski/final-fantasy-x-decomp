@@ -3,8 +3,9 @@
 
 #include "blur_track.h"
 #include "color_track.h"
-#include "p8_effects.h"
+#include "common.h"
 #include "particle_shake.h"
+#include "p8_types.h"
 
 typedef struct {
     float x, y, z, w;
@@ -43,10 +44,10 @@ typedef struct {
     void *updateTask;
     void *drawTask;
     float yaw;
-    s32 state;                  /* the lit descent of 09631 counts the frames until the next pass of its light here */
+    s32 state;
     s32 fadeFrames;
     s32 enabled;
-    s32 finished;               /* the script has ended */
+    s32 finished;
 } ModelTrailSet;
 
 typedef struct {
@@ -54,43 +55,55 @@ typedef struct {
     s32 duration, remaining;
 } ModelColorFade;
 
+/* A P8PObj whose vectors are plain floats: the order of the stores in the summoning scenes shows
+ * that the compiler could tell them from the integers next to them, which P8Vec prevents. */
 typedef struct {
     u8 pad00[0x60];
-    float scale[3];
-    u8 pad6C[4];
-    u16 channels[4];            /* 0x70; color, 4.12 */
+    float scale[4];         /* 0x60 */
+    s16 channels[4];        /* 0x70 */
     u8 pad78[0x48];
-    float rotation[4], position[4];
-    u8 padE0[0x50];
-} FadeActor;
+    float rotation[4];      /* 0xC0 */
+    float position[4];      /* 0xD0 */
+    float offset[4];        /* 0xE0 */
+    float color[4];         /* 0xF0 */
+    P8PObjFn on_frame;      /* 0x100 */
+    P8PObjFn on_tick;       /* 0x104 */
+    ScriptSlotCallback *slotCallbacks; /* 0x108 */
+    PartCallback *partCallbacks;       /* 0x10C */
+    void *attachment;       /* 0x110 */
+    int delay, frame, trigger;         /* 0x114 */
+    int target;             /* 0x120 */
+    u16 flags;              /* 0x124 */
+    u8 mode;                /* 0x126 */
+} __attribute__((aligned(16))) FadeActor;
 
-/* 09212 and 09643 share the larger scene. 09631 packs both regions earlier. */
+/* The particle functions get it as a P8PObj, so both must agree on every host. */
+typedef char FadeActorLayout[
+    offsetof(FadeActor, position) == offsetof(P8PObj, trans) && offsetof(FadeActor, on_frame) == offsetof(P8PObj, on_frame) &&
+    offsetof(FadeActor, mode) == offsetof(P8PObj, mode) && sizeof(FadeActor) == sizeof(P8PObj) ? 1 : -1];
+
+/* Work area of the Bahamut summoning, shared by 09212 and 09643. 09631 packs some of the regions
+ * earlier, see its scene.h. The field names are guessed from their use. */
 typedef struct {
-    FadeActor actors[8];
-    u8 pad980[0x40];
-    float model[4][4], lightColors[4][4], lightPositions[4][4];
-    u8 padA80[0x20];
-    float angles[4], position[4], origin[4], padAD0[4], velocity[4], target[4];
-    u8 padB00[0x400];
-    ModelTrailSet set;
+    FadeActor actors[8];               /* 0x0000 */
+    u8 pad0980[0x40];
+    float model[4][4];              /* 0x09C0: of Bahamut, the last row is the position */
+    float lightColors[4][4];        /* 0x0A00 */
+    float lightPositions[4][4];     /* 0x0A40 */
+    u8 pad0A80[0x10];
+    float landing[4];               /* 0x0A90 */
+    float angles[4];                /* 0x0AA0 */
+    float position[4];              /* 0x0AB0 */
+    float origin[4];                /* 0x0AC0 */
+    u8 pad0AD0[0x10];
+    float velocity[4];              /* 0x0AE0: [1] is the speed of the spin or of the climb */
+    float target[4];                /* 0x0AF0: [1] is the change of velocity[1] */
+    ColorTrack flashes[2];          /* 0x0B00 */
+    BlurTrack blurs[2];             /* 0x0C40 */
+    ParticleShake shake;            /* 0x0C78 */
+    u8 pad0CA8[0x258];
+    ModelTrailSet set;              /* 0x0F00 */
 } FadeScene;
-
-typedef struct {
-    FadeActor actors[8];
-    float model[4][4], lightColors[4][4], lightPositions[4][4];
-    float angles[4], position[4], origin[4], padA70[4], velocity[4], target[4];
-    ColorTrack introFlash;      /* 0xAA0 */
-    u8 padB40[0xA0];
-    BlurTrack ascentBlur;       /* 0xBE0 */
-    BlurTrack landingBlur;      /* 0xBFC */
-    ParticleShake shake;        /* 0xC18 */
-    u8 padC48[0x38];
-    P8Fade fade;                /* 0xC80 */
-    u8 padCC0[0x180];
-    ModelColorFade backColor;   /* 0xE40 */
-    u8 padE78[8];
-    ModelTrailSet set;
-} CompactFadeScene;
 
 /* Keep the stores relative to the containing scene in both layouts. */
 #define INIT_TRAIL_LIGHTING(scene) { \

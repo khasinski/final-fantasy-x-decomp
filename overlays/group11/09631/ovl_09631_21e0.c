@@ -1,7 +1,6 @@
 #include "effect_script.h"
-#include "model_trail.h"
+#include "scene.h"
 
-extern CompactFadeScene *g_scene_work;
 extern int g_wing_trail_bone_ids[];
 
 void bahamut_summon_back_color_lerp_start(void *a0, int a1);
@@ -24,7 +23,7 @@ void bahamut_summon_wing_trails_task(void)
 {
     float m[4][4];
     float pos[4];
-    CompactFadeScene *scene = g_scene_work;
+    DarkBahamutWork *scene = g_scene_work;
     ModelTrail *trail;
     int i;
 

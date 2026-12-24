@@ -1,7 +1,6 @@
 #include "vu0.h"
-#include "p8_types.h"
-#include "model_trail.h"
 #include "externs.h"
+#include "scene.h"
 
 
 void **particle_mgr_get_shape_anim(void *a0, int a1);
@@ -15,7 +14,7 @@ void bahamut_summon_fading_model_task(P8Task *);
 
 void bahamut_summon_start_lit_descent(void)
 {
-    CompactFadeScene *scene = g_scene_work;
+    DarkBahamutWork *scene = g_scene_work;
     void *s4;
     ModelTrail *trail;
     FadeActor *first;
@@ -37,21 +36,13 @@ void bahamut_summon_start_lit_descent(void)
     particle_mgr_free(g_particle_mgr, &scene->actors[1]);
     first = &scene->actors[6];
     particle_mgr_start(g_particle_mgr, first, 6, 0, 0, 0, 0.3f);
-    {
-        u8 *dst = (u8 *)scene->actors[6].position;
-        u8 *src = (u8 *)scene->origin;
-        MMI_COPY_VEC_A3(dst, src);
-    }
+    MMI_COPY_VEC_A3(first->position, scene->origin);
     first->position[1] += -850.0f;
     first->rotation[1] = scene->set.yaw;
     first->scale[1] *= 1.5f;
     second = &scene->actors[7];
     particle_mgr_start(g_particle_mgr, second, 7, 0, 0, 0, 0.075f);
-    {
-        u8 *dst = (u8 *)scene->actors[7].position;
-        u8 *src = (u8 *)scene->origin;
-        MMI_COPY_VEC_A3(dst, src);
-    }
+    MMI_COPY_VEC_A3(second->position, scene->origin);
     second->position[1] += -1070.0f;
     second->rotation[1] = scene->set.yaw;
     scene->position[1] = scene->origin[1] - 1100.0f;

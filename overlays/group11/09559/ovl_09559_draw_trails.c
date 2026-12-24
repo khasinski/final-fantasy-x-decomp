@@ -1,19 +1,11 @@
 #include "vu0.h"
 #include "shape_draw.h"
 #include "transform_point.h"
+#include "scene.h"
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-typedef struct {
-    float end[4], start[4];
-    void *shape;
-    int count, frame, duration;
-    u32 color;
-    float scale;
-    u8 pad38[8];
-} Trail_09559;
 
-extern Trail_09559 g_line_trail_pool[512];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern int dpcmp(double, double);
 extern void *op_shape_draw(void *, ShapeDraw *);
@@ -26,7 +18,7 @@ void scene_line_trail_pool_draw(void)
 {
     ShapeDraw draw;
     float model[4][4], projected[4][4], depth[4][4], point[4];
-    Trail_09559 *trail = g_line_trail_pool;
+    LineTrail *trail = g_line_trail_pool;
     int i = 512;
     draw.flags = 4;
     draw.matrix = projected;
@@ -50,7 +42,7 @@ void scene_line_trail_pool_draw(void)
             step = 1.0f / count;
             t = at / duration;
             while (n--) {
-                LERP_POINT(point, trail->start, trail->end, t);
+                LERP_POINT(point, trail->start.pos, trail->end.pos, t);
                 point[3] = 1.0f;
                 model[0][0] = model[1][1] = model[2][2] = trail->scale;
                 TRANSFORM_POINT(model[3], g_pppCameraMatrix, point);

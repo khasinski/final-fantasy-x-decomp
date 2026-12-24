@@ -1,18 +1,16 @@
-#include "model_trail.h"
 #include "ovl_resident.h"
+#include "scene.h"
 
-extern CompactFadeScene *g_scene_work;
-
-void effect_color_flash_start(ColorTrack *a0, int a1);
+void effect_color_flash_start(void *a0, int a1);
 
 void dark_bahamut_summon_intro_flash_start(void)
 {
-    CompactFadeScene *scene = g_scene_work;
+    DarkBahamutWork *work = g_scene_work;
     ColorTrack *flash;
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    flash = &scene->introFlash;
+    flash = &work->flashes[0];
     flash->start[0] = 0xFF;
     flash->start[1] = 0xFF;
     flash->start[2] = 0xFF;

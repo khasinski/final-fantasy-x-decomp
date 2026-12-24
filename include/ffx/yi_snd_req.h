@@ -185,10 +185,6 @@ void MsFieldItemFree(void);
 void MsWeaponNameFree(void);
 void MsMemCheckFree(void);
 
-/* DEBT(TYPE): yiObjLoad and yiObjSaveChunk were compiled with a call that has a result. The other callers end in a tail
- * call, which needs the void of the definition. */
-#define CALL_yiCopyVec4_INT EE_PROTO(int (*)(void *, void *), yiCopyVec4)
-
 /* The saved form of a YiDObj: chunk type 0 of a map file, see yiObjLoad and yiObjSaveChunk. */
 typedef struct YiDObjChunk {
     u16 h00, h02;

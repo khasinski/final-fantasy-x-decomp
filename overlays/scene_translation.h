@@ -23,4 +23,23 @@ typedef struct {
     ComponentTransformNode *source;
 } SceneTranslationInit;
 
+/* Position of another point under a matrix (EgoRtPos). */
+typedef struct EgoRtPos {
+    EgoVec node;                /* node.v is the output world position at +0x20. */
+    EgoVec *local;              /* 0x30 */
+    EgoStdMat *source;          /* 0x34 */
+    u8 pad38[8];
+} EgoRtPos;
+
+typedef struct EgoRtPosInit {
+    EgoRtPos *object;
+    EgoNode *parent;
+    EgoVec *local;
+    EgoStdMat *source;
+} EgoRtPosInit;
+
+#if defined(__R5900__)
+typedef char EgoRtPosLayout[offsetof(EgoRtPos, local) == 0x30 && offsetof(EgoRtPos, source) == 0x34 ? 1 : -1];
+#endif
+
 #endif

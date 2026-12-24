@@ -733,7 +733,7 @@ void abmap_enter_cursor_mode(void)
     lpamng->cursorWindowShown = 0;
     lpamng->active.update = abmap_state_cursor_mode;
     lpamng->active.draw = AbmapSetHelpMessage;
-    lpamng->f11573 = 0;
+    lpamng->nodeHighlightShown = 0;
 }
 
 void abmap_state_choosing_item_target(void);
@@ -756,7 +756,7 @@ void AbmapShowItemTargets(int a, int b, int c)
             AbmapTransitionToHoming(idx, 0.5f);
         }
     }
-    lpamng->f11573 = 1;
+    lpamng->nodeHighlightShown = 1;
 }
 
 void abmap_state_choosing_move_target(void);
@@ -773,7 +773,7 @@ void AbmapInitChoosingMoveTarget(void)
     abmap_select_nodes_by_cost((u16)MsGetSaveSP(lpamng->currentPlayer), 3);
     lpamng->moveCost = lpamng->pulseFrame = lpamng->fadeFrame = 0;
     AbmapTransitionToHoming(h0, 0.25f);
-    lpamng->f11573 = 1;
+    lpamng->nodeHighlightShown = 1;
 }
 
 void AbmapRectTweenIn(AbmMenuWindow *w)
@@ -1120,7 +1120,7 @@ void abmap_enter_activate_state(void)
 
     w->active.update = abmap_open_activate_menu;
     w->active.draw = 0;
-    w->f11573 = 0;
+    w->nodeHighlightShown = 0;
 }
 
 int abmCalcChrMoveCurMoveCheck(AbmNode *p)
@@ -1151,7 +1151,7 @@ void abmap_state_choosing_move_target(void)
     } else if (f & 0x40) {
         abmap_mask_link_flags(0xF0);
         PLAY_SE(0x80000004);
-        lpamng->f11573 = 0;
+        lpamng->nodeHighlightShown = 0;
         lpamng->moveCost = 0;
         AbmapEnterCommandMenu();
         abmap_start_window_shrink(7);

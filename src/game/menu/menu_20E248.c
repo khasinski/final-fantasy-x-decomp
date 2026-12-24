@@ -66,7 +66,7 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
     it.col.c[1] = 0x80;
     it.col.c[2] = 0x80;
     it.col.c[3] = 0x80;
-    it.f13 = a;
+    it.clut = a;
     TOMkpPlainDrawRegs();
     while (*s) {
         TOFontGlyphSprite(s, &ci);
@@ -126,10 +126,10 @@ void TONumberQueuePush(int a, int b, int c)
     int n = g_TONumberQueueCount;
 
     g_TONumberQueueCount = n + 1;
-    g_TONumberQueue[n].h0 = 1;
-    g_TONumberQueue[n].h4 = a;
-    g_TONumberQueue[n].h6 = b;
-    g_TONumberQueue[n].w8 = c;
+    g_TONumberQueue[n].active = 1;
+    g_TONumberQueue[n].x = a;
+    g_TONumberQueue[n].y = b;
+    g_TONumberQueue[n].value = c;
 }
 
 void TODrawNumberQueue(void)
@@ -140,9 +140,9 @@ void TODrawNumberQueue(void)
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < g_TONumberQueueCount; i++) {
-        sprintf(buf, g_TONumberQueueFmt, g_TONumberQueue[i].w8);
+        sprintf(buf, g_TONumberQueueFmt, g_TONumberQueue[i].value);
         TONumberFontString(buf, work);
-        TOMkpFont3d80String(work, g_TONumberQueue[i].h4, g_TONumberQueue[i].h6);
+        TOMkpFont3d80String(work, g_TONumberQueue[i].x, g_TONumberQueue[i].y);
     }
     TONumberQueueClear();
 }

@@ -689,15 +689,16 @@ void Native_70d6_btlGetAssumeDamage(Actor *a, void *unused, ScriptCtx *ctx) {
 static inline int battleCheckSource(Actor *a, int checkStatus)
 {
     int r = 0;
-    int none = 0xFF; /* DEBT(FAKE): the compares against 0xFF go through one register */
+    int source;
     u8 id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c;
     BtlChr *t;
 
-    if (id != none) {
+    if (id != 0xFF) {
         c = MsGetChr(id);
-        if (c->actionSourceId != none) {
-            t = MsGetChr(c->actionSourceId);
+        source = c->actionSourceId;
+        if (source != 0xFF) {
+            t = MsGetChr(source);
             if (!checkStatus || MsAutoCommandStatusCheck(c, 0, 0, 1) != 0) {
                 r = t->activeCommandSub == 0;
             }
