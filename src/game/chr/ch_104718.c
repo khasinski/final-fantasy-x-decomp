@@ -370,53 +370,58 @@ extern s8 g_ChrSysMotionTblIndex[];
 
 void Ch_SetSysMotion(Chr *chr, int grp, int idx)
 {
-    ChrParam *m;
+    ChrParam *param = chr->param;
+    MotionTblOld1 *p108;
+    SysMotOldPair *pair;
+    u32 *tbl;
+    u32 seq;
+    u32 count;
+    u32 i;
+    ParamTblEntry *e;
 
-    m = chr->param;
-
-    if (m->identity.flagsWord & 1) {
-        s32 seq;
-    retry:
-        {
-            ParamTblEntry *entry = &chr->param->tbl6C->entries[g_ChrSysMotionTblIndex[grp]];
-            s32 *seqs = DISC_PTR(s32, entry->address);
-            if (seqs == 0) {
-                return;
-            }
-            if (((int)((u64)chr->flags.raw >> 41) & 1) && grp == 1 && idx == 0x10) {
+    if (param->identity.flagsWord & 1) {
+    again:
+        param = chr->param;
+        e = &param->tbl6C->entries[g_ChrSysMotionTblIndex[grp]];
+        tbl = DISC_PTR(u32, e->address);
+        if (tbl == 0) {
+            return;
+        }
+        if ((s32)((u64)chr->flags.raw >> 41) & 1) {
+            if (grp == 1 && idx == 16) {
                 Ch_TextureSetAnim(chr, 4, 1);
             }
-            seq = seqs[idx];
-            if (seq != 0) {
-                Ch_SetSequence(chr, seq);
+        }
+        seq = tbl[idx];
+        if (seq != 0) {
+            Ch_SetSequence(chr, seq);
+            return;
+        }
+        if (grp == 0) {
+            return;
+        }
+        grp = 0;
+        idx = 0;
+        goto again; /* DEBT(GOTO): distance 55 as a loop */
+    } else {
+        p108 = param->p108;
+        if (p108 == 0) {
+            return;
+        }
+    old:
+        pair = DISC_PTR(SysMotOldPair, p108->entries[grp].ptr);
+        count = p108->entries[grp].count;
+        for (i = 0; i < count; i++) {
+            if (idx == pair[i].id) {
+                Ch_SetSequence(chr, pair[i].seq | ((u32)param->id << 16));
                 return;
             }
-            if (grp != 0) {
-                grp = 0;
-                idx = 0;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
         }
-    } else {
-        MotionTblOld1 *old = m->p108;
-        if (old != 0) {
-        retry_old:
-            {
-                SysMotOldPair *p = DISC_PTR(SysMotOldPair, old->entries[grp].ptr);
-                u32 count = old->entries[grp].count;
-                u32 i;
-                for (i = 0; i < count; i++) {
-                    if (idx == p[i].id) {
-                        Ch_SetSequence(chr, p[i].seq | ((u32)m->id << 16));
-                        return;
-                    }
-                }
-                if (grp != 0) {
-                    grp = 0;
-                    goto retry_old; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
+        if (grp == 0) {
+            return;
         }
+        grp = 0;
+        goto old; /* DEBT(GOTO): distance 55 as a loop */
     }
 }
 

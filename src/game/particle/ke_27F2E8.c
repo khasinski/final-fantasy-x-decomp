@@ -40,16 +40,14 @@ void KeLnsShpPlay_Step(ParticleShapePlayer *p)
 
 void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
 {
-    DISC_WORD(ShapeAnimation) *anim = p->anim;
-    ParticleFrameCursor *pos = p->pos;
-    ShapeFrame *key = &DISC_PTR(ShapeAnimation, *anim)->frames[pos->frame.index];
+    ShapeFrame *key = &DISC_PTR(ShapeAnimation, *p->anim)->frames[p->pos->frame.index];
 
     p->shape.draw.field18 = 0;
     *(u32 *)&p->shape.draw.params = 0; /* DEBT(CAST): clear the first two parameters with one word store. */
-    p->shape.draw.params.otIndex = 0x11;
     p->shape.draw.packet = g_pppPacketPtr;
+    p->shape.draw.params.otIndex = 17;
     p->shape.draw.flags |= 0xB0;
-    g_pppPacketPtr = op_shape_draw(shapePacketAt(DISC_PTR(ShapeAnimation, *anim), key->offset), &p->shape.draw);
+    g_pppPacketPtr = op_shape_draw(shapePacketAt(DISC_PTR(ShapeAnimation, *p->anim), key->offset), &p->shape.draw);
 }
 
 /* Direct symbol for the view translation Z at g_pppWorldViewMatrix + 0x38. */

@@ -591,12 +591,6 @@ void Sg_VectorToMatrix(float (*m)[4], float *v, int axes)
     m[r][2] = c[2];
 }
 
-typedef union QwVec4 {
-    float f[4];
-    u64 d[2];
-    u_long128 q;
-} QwVec4;
-
 extern QwVec4 g_ChrSpecLightMatrix[4];
 extern QwVec4 g_ChrSpecLightCamPos;
 extern QwVec4 g_ChrSpecLightDir;
@@ -661,20 +655,11 @@ void func_0010F9E0(u8 v)
 }
 
 typedef struct { s8 a, b, c; } Vu1Mode;
-extern u_long128 cv_303720[4] __asm__("g_ChrPacketLocalScreenMatrix");
-extern u_long128 cv_303820[4] __asm__("g_ChrPacketShadowScreenMatrix");
-extern u_long128 cv_3037E0[4] __asm__("g_ChrPacketShadowClipMatrix");
-extern u_long128 cv_3037A0[4] __asm__("g_ChrPacketLocalClipMatrix");
-extern u_long128 cv_303650[4] __asm__("g_SgLightColorMatrix");
-extern u_long128 cv_3036B0[4] __asm__("g_ChrPacketLocalLightMatrix");
-typedef union { u64 d[2]; struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; u64 regs; } bf; } Vu1Tag;
-typedef struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; } Vu1Lo;
-extern Vu1Tag cv_57EB60 __asm__("g_ChrVu1GifTag");
-extern const Vu1Mode cv_569640[] __asm__("g_ChrVu1DrawModeTable");
+extern const Vu1Mode g_ChrVu1DrawModeTable[];
+extern QwPkt g_ChrVu1GifTag;
+extern QwVec4 lightColorMatrix[4] __asm__("g_SgLightColorMatrix"); /* DEBT(TYPE): globals.h has it as s32; distance 0 with this type there */
 
-/* Builds the VU1 draw packet for one model: VIF/GIF setup, then one giftag + vertex run per part.
-   The tag's low word is edited through a copy (Vu1Lo) the way the original did;
-   g_ChrVu1DrawModeTable has to be const so its reads do not order against the packet stores. */
+/* Builds the VU1 draw packet for one model: VIF/GIF setup, then one giftag + vertex run per part. */
 QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
 {
     u8 cur[3];
@@ -691,7 +676,10 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     s32 i;
     s32 j;
     u8 *spad;
-    Vu1Tag *tag;
+    QwPkt *tag;
+    GifTagLow low;
+    GifTagLow low2; /* DEBT(FAKE): second copy of the tag word, distance 12 with low alone */
+    s32 prim;
     s32 m;
 
     sg_setvtex_and_normal(arg->positions, arg->normals);
@@ -711,36 +699,36 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     pkt->w[3] = 0x6C230000;
     pkt->w[0] = 0;
     pkt++;
-    pkt[0].q = cv_303720[0];
-    pkt[1].q = cv_303720[1];
-    pkt[2].q = cv_303720[2];
-    pkt[3].q = cv_303720[3];
-    pkt[4].q = cv_303820[0];
-    pkt[5].q = cv_303820[1];
-    pkt[6].q = cv_303820[2];
-    pkt[7].q = cv_303820[3];
-    pkt[8].q = cv_3037E0[0];
-    pkt[9].q = cv_3037E0[1];
-    pkt[10].q = cv_3037E0[2];
-    pkt[11].q = cv_3037E0[3];
-    pkt[12].q = cv_3037A0[0];
-    pkt[13].q = cv_3037A0[1];
-    pkt[14].q = cv_3037A0[2];
-    pkt[15].q = cv_3037A0[3];
-    pkt[16].q = cv_303650[0];
-    pkt[17].q = cv_303650[1];
-    pkt[18].q = cv_303650[2];
-    pkt[19].q = cv_303650[3];
-    pkt[20].q = cv_3036B0[0];
-    pkt[21].q = cv_3036B0[1];
-    pkt[22].q = cv_3036B0[2];
+    pkt[0].q = g_ChrPacketLocalScreenMatrix[0].q;
+    pkt[1].q = g_ChrPacketLocalScreenMatrix[1].q;
+    pkt[2].q = g_ChrPacketLocalScreenMatrix[2].q;
+    pkt[3].q = g_ChrPacketLocalScreenMatrix[3].q;
+    pkt[4].q = g_ChrPacketShadowScreenMatrix[0].q;
+    pkt[5].q = g_ChrPacketShadowScreenMatrix[1].q;
+    pkt[6].q = g_ChrPacketShadowScreenMatrix[2].q;
+    pkt[7].q = g_ChrPacketShadowScreenMatrix[3].q;
+    pkt[8].q = g_ChrPacketShadowClipMatrix[0].q;
+    pkt[9].q = g_ChrPacketShadowClipMatrix[1].q;
+    pkt[10].q = g_ChrPacketShadowClipMatrix[2].q;
+    pkt[11].q = g_ChrPacketShadowClipMatrix[3].q;
+    pkt[12].q = g_ChrPacketLocalClipMatrix[0].q;
+    pkt[13].q = g_ChrPacketLocalClipMatrix[1].q;
+    pkt[14].q = g_ChrPacketLocalClipMatrix[2].q;
+    pkt[15].q = g_ChrPacketLocalClipMatrix[3].q;
+    pkt[16].q = lightColorMatrix[0].q;
+    pkt[17].q = lightColorMatrix[1].q;
+    pkt[18].q = lightColorMatrix[2].q;
+    pkt[19].q = lightColorMatrix[3].q;
+    pkt[20].q = g_ChrPacketLocalLightMatrix[0].q;
+    pkt[21].q = g_ChrPacketLocalLightMatrix[1].q;
+    pkt[22].q = g_ChrPacketLocalLightMatrix[2].q;
     if (g_ChrPacketShadow != 0) {
         Ch_PacketBuildShadowTags((u8 *)pkt);
     }
     if (g_ChrPacketSpecular != 0) {
         Ch_PacketBuildSpecLight((Dst10F818 *)pkt);
     }
-    tag = &cv_57EB60;
+    tag = &g_ChrVu1GifTag;
     pkt += 0x23;
     pkt->w[1] = 0;
     pkt->w[0] = 0x14000002;
@@ -772,24 +760,19 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
         if (cur[0] != part->flags) {
             cur[0] = part->flags;
             tag->d[0] = 0x3000400000008000UL;
-            {
-                Vu1Lo t;
-                Vu1Lo u;
-                s32 prim;
-                t = *(Vu1Lo *)tag;
-                t.PRIM = (part->flags & 1) ? 0xC : 0xB;
-                *(Vu1Lo *)tag = t;
-                prim = t.PRIM;
-                if ((part->flags & 2) && g_ChrPacketTexture != 0) {
-                    prim |= 0x110;
-                }
-                u = t;
-                u.PRIM = prim;
-                u.PRIM |= 0x240;
-                *(Vu1Lo *)tag = u;
+            low = tag->gifLow;
+            low.PRIM = (part->flags & 1) ? 0xC : 0xB;
+            tag->gifLow = low;
+            prim = low.PRIM;
+            if ((part->flags & 2) && g_ChrPacketTexture != 0) {
+                prim |= 0x110;
             }
+            low2 = low;
+            low2.PRIM = prim;
+            low2.PRIM |= 0x240;
+            tag->gifLow = low2;
             if (((yiGetRenderStatus() >> 3) ^ 1) & 1) {
-                tag->bf.PRIM |= 0x20;
+                tag->gif.PRIM |= 0x20;
             }
             tag->d[1] = 0x413;
             mode = 0;
@@ -809,8 +792,8 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             pkt->d[1] = 0;
             pkt++;
             last = mode;
-            next = cv_569640[mode].b;
-            j = cv_569640[mode].c;
+            next = g_ChrVu1DrawModeTable[mode].b;
+            j = g_ChrVu1DrawModeTable[mode].c;
             if (j != g_ChrPacketTexMode || cur[2] == 0xFF) {
                 j = Ch_PacketSetTexMode(pkt, j);
                 head->d[0] = (j + 1) | 0x10000000;
@@ -818,7 +801,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             }
             pkt->w[1] = 0x03000027;
             pkt->w[2] = 0x020001EC;
-            pkt->w[3] = cv_569640[mode].a | 0x14000000;
+            pkt->w[3] = g_ChrVu1DrawModeTable[mode].a | 0x14000000;
             pkt->w[0] = 0x11000000;
             pkt++;
         }
@@ -835,8 +818,8 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
                 pkt->d[0] = 0x10000000 | (m + 2);
                 pkt->w[3] = (((m + 1) & 0xFF) << 16) | 0x6C008002;
                 pkt++;
-                *(Vu1Tag *)pkt = cv_57EB60;
-                ((Vu1Tag *)pkt)->bf.NLOOP = sub->vertexCount;
+                *pkt = g_ChrVu1GifTag;
+                pkt->gif.NLOOP = sub->vertexCount;
                 pkt++;
                 sub = (ChrStripBlock *)((u8 *)sub + (sub->quadwords << 4));
                 while (*(volatile s32 *)0x1000D400 & 0x100) { /* volatile: DMA D9_CHCR (toSPR) (HW MMIO) */
@@ -854,8 +837,8 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             pkt->w[1] = 0;
             pkt++;
             first = next;
-            *(Vu1Tag *)pkt = cv_57EB60;
-            ((Vu1Tag *)pkt)->bf.NLOOP = part->count;
+            *pkt = g_ChrVu1GifTag;
+            pkt->gif.NLOOP = part->count;
             pkt = Sg_ExpandVtexNormTriples(pkt + 1, p, part->count);
             pkt->d[1] = 0;
             pkt->d[0] = 0x17000000;

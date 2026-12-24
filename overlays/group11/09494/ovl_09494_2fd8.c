@@ -1,98 +1,59 @@
-#include "color_track.h"
 #include "common.h"
-#include "vu0.h"
-#include "vu0_overlay.h"
 
-static inline void copy_vec_from_sp(void *dst, void *src) {
-    OVL_LQ_A3_M(dst, src);
-    MMI_COPY_SQ_A3(dst);
-}
-
-typedef struct {
-    u8 pad00[0xC4];
-    float fC4;
-    u8 padC8[0x8];
-    float fD0[4];
-} Sub390;
-
-typedef struct {
-    u8 pad00[0x130];
-    u8 f130[0x260];
-    Sub390 f390;
-    u8 pad470[0x1790];
-    float f1C00[4];
-    u8 pad1C10[0x20];
-    float f1C30[4];
-    float f1C40[4];
-    u8 pad1C50[0x10];
-    ColorTrack f1C60;
-    u8 pad1D00[0x210];
-    float f1F10;
-    u8 pad1F14[0xC];
-    int w1F20;
-} ObjA310_09494_2fd8;
-
-extern u8 effect_apply_damage_all[];
-extern u8 g_particle_mgr[];
-extern ObjA310_09494_2fd8 *g_scene_work;
+#include "vector_ops.h"
+#include "scene.h"
 
 extern void blitz_ace_ball_shot_sparks_emit(void);
-extern void particle_mgr_free(void *, void *);
-extern s32 particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_target_set_visible(int, int);
 
+static inline void lerp_vec(void *dst, float *a, float *b, float t) {
+    float v[4];
+    float u = 1.0f - t;
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        v[i] = b[i] * u + a[i] * t;
+    }
+    v[3] = 1.0f;
+    copy_vec(dst, v);
+}
+
 void blitz_ace_ball_shot_update(void)
 {
-    float tmp[4];
-    ObjA310_09494_2fd8 *s2 = g_scene_work;
-    float f1;
-    float f2;
-    float *s3;
-    int i;
+    BlitzAceUwWork *w = g_scene_work;
+    float t;
 
-    if (s2->w1F20 > 0) {
+    if (w->pathFrames > 0) {
         blitz_ace_ball_shot_sparks_emit();
-        s2->w1F20--;
-        f1 = (float)s2->w1F20 / 12.0f;
+        w->pathFrames--;
+        t = (float)w->pathFrames / 12.0f;
     } else {
-        f1 = 1.0f;
+        t = 1.0f;
     }
-    f2 = 1.0f - f1;
-    s3 = s2->f1C40;
-    {
-        float *dst = s2->f1C00;
-        float *p0 = s3;
-        for (i = 0; i < 3; i++) {
-            tmp[i] = p0[i] * f2 + s2->f1C30[i] * f1;
-        }
-        tmp[3] = 1.0f;
-        copy_vec_from_sp(dst, tmp);
-    }
+    lerp_vec(&w->ballPosition, w->pathStart.f, w->pathEnd.f, t);
 
-    if (s2->w1F20 == 0) {
-        Sub390 *f390 = &s2->f390;
-        u8 *a228 = g_particle_mgr;
-        particle_mgr_free(a228, s2->f130);
-        particle_mgr_start(a228, f390, 0.02f, 3, 0, 0, effect_apply_damage_all);
-        MMI_COPY_VEC_A3(f390->fD0, s3);
-        f390->fC4 = s2->f1F10;
-        {
-            ColorTrack *p = &s2->f1C60;
-            p->start[3] = 0x80;
-            p->start[2] = 0xFF;
-            p->start[1] = 0xFF;
-            p->start[0] = 0xFF;
-            p->end[0] = 0xFF;
-            p->end[1] = 0xFF;
-            p->end[2] = 0xFF;
-            p->end[3] = 0;
-            p->delay = 0;
-            p->blend = 0x48;
-            p->fix = 0;
-            effect_color_flash_start(p, 0x14);
-        }
+    if (w->pathFrames == 0) {
+        P8PObj *hit = &w->particles[3];
+        ColorTrack *flash;
+
+        particle_mgr_free(&g_particle_mgr, &w->particles[1]);
+        particle_mgr_start(&g_particle_mgr, hit, 3, 0, 0, effect_apply_damage_all, 0.02f);
+        copy_vec(&hit->trans, &w->pathEnd);
+        hit->rot.f[1] = w->yaw;
+        flash = &w->flash;
+        flash->start[2] = 0xFF;
+        flash->start[1] = 0xFF;
+        flash->start[0] = 0xFF;
+        flash->start[3] = 0x80;
+        flash->end[0] = 0xFF;
+        flash->end[1] = 0xFF;
+        flash->end[2] = 0xFF;
+        flash->end[3] = 0;
+        flash->delay = 0;
+        flash->blend = 0x48;
+        flash->fix = 0;
+        effect_color_flash_start(flash, 20);
         effect_target_set_visible(1, 0);
-        s2->w1F20--;
+        w->pathFrames--;
     }
 }

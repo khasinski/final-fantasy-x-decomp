@@ -139,7 +139,7 @@ static inline float wrap_angle(float angle)
     return angle;
 }
 
-/* The same helper as in sg_106440.c and sg_1201B0.c. */
+/* The same calculation as sg_106440_deg2rad and sg_1201B0_deg2rad. */
 static inline float deg2rad(float deg)
 {
     float pi = NECK_PI;

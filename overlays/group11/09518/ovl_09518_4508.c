@@ -1,20 +1,18 @@
 /* Shared 09518-family task spawner (64 B). */
+#include "trail_flight.h"
 
-typedef struct { char pad[0x8C]; int w8C; int w90; int w94; } Ovl09518Obj;
-#include "../../types/Ovl09145Task.h"
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
+extern void effect_color_flash_task(P8Task *);
 
-extern Ovl09145Task *effect_task_alloc(void *);
-extern void effect_task_enqueue(Ovl09145Task *);
-extern void effect_color_flash_task(void);
-
-void effect_color_flash_start(Ovl09518Obj *obj, int val)
+void effect_color_flash_start(TrailFlash *flash, int duration)
 {
-    Ovl09145Task *t;
+    P8Task *task;
 
-    obj->w94 = 0;
-    obj->w90 = val;
-    obj->w8C = val;
-    t = effect_task_alloc((void *)effect_color_flash_task);
-    t->arg = obj;
-    effect_task_enqueue(t);
+    flash->hold = 0;
+    flash->duration = duration;
+    flash->remaining = duration;
+    task = effect_task_alloc(effect_color_flash_task);
+    task->arg.work = flash;
+    effect_task_enqueue(task);
 }

@@ -3,17 +3,10 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "scene.h"
 #include "vu0.h"
 
-typedef struct {
-    u8 pad00[0xBE0];
-    float vecBE0[4];
-    u8 padBF0[0x218];
-    float fE08;
-} Ovl09632State_1c50;
-
 extern u8 g_caster_motion_seq[];
-extern Ovl09632State_1c50 *g_scene_work;
 
 extern int MsSetChrVisibleAppear(int, int);
 
@@ -30,15 +23,15 @@ extern EffectCamera *effect_camera_get_slot(int);
 
 void yojimbo_summon_camera_init(void)
 {
-    Ovl09632State_1c50 *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
     EffectCamera *m;
 
     effect_camera_init(0);
     m = effect_camera_get_slot(0);
     m->useTransform = 1;
     sceVu0UnitMatrix(m);
-    sceVu0RotMatrixY(m, m, s->fE08);
-    MMI_COPY_VEC_A3(m->transform.m[3], s->vecBE0);
+    sceVu0RotMatrixY(m, m, s->yaw);
+    MMI_COPY_VEC_A3(m->transform.m[3], s->casterPosition);
 }
 
 void dark_yojimbo_summon_scene_cleanup(void)

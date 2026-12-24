@@ -236,18 +236,18 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     float value; /* distance of a point, depth offset, phase step */
     float distance;
     float step;
-    float total;
+    float total; /* length of the trail in segments, then the phase step as an integer */
+    float scaleStep; /* change of the scale over the whole trail, then for one segment */
     u32 index;
     u32 previous;
     u32 color;
     u32 stored;
     u32 oldest;
     int count;
-    int first;
+    int first; /* first segment that is drawn; in the draw loop the capacity of the ring */
     int more;
-    register u32 capacity __asm__("$5"); /* DEBT(REG): Keep the capacity of the ring in a1. */
     register uptr work __asm__("$3");    /* DEBT(REG): Keep the address of a point and the packed end colour in v1. */
-    register uptr a0 __asm__("$4");      /* DEBT(REG): Keep the remainder, then the ring, in a0. */
+    register uptr a0 __asm__("$4");      /* DEBT(REG): Keep the remainder in a0. */
     register uptr r2 __asm__("$2");      /* DEBT(REG): Keep a byte offset and the parameter word in v0. */
 
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
@@ -276,8 +276,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     a0 = oldest % fifo->capacity;
     __asm__("" : "+r"(a0)); /* DEBT(ORDER): Keep the remainder separate from the byte offset. */
     r2 = a0 * sizeof(OpFifoPoint);
-    a0 = (uptr)points;
-    work = a0 + r2;
+    work = (uptr)points + r2;
     __asm__("" : "+r"(work)); /* DEBT(ORDER): Compute the point address before loading its distance. */
     value = ((OpFifoPoint *)work)->point.distance.value;
     distance = step * total;
@@ -289,7 +288,8 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
         step = 0.0f;
     }
     state->phase = sub->data.draw.playback.yodare.phase;
-    state->scaleStep = (other->params[0].w - sub->params[0].w) / total;
+    scaleStep = other->params[0].w - sub->params[0].w;
+    state->scaleStep = scaleStep / total;
     state->scale = other->params[0].w - state->scaleStep * first;
     INIT_TRAIL_COLOR(state, other, sub, count, first, work);
 
@@ -313,14 +313,14 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     packet = pool->packetCursor;
     left = count - first;
     if (left > 0) {
-        for (capacity = fifo->capacity;; capacity = fifo->capacity) {
+        for (first = fifo->capacity;; first = fifo->capacity) {
         search:
             previous = (u16)(index - 1);
-            next = &points[previous % capacity];
+            next = &points[previous % first];
             value = next->point.distance.value;
             if (distance <= value) {
                 long z;
-                r2 = index % capacity;
+                r2 = index % first;
                 work = (uptr)points;
                 r2 *= sizeof(OpFifoPoint);
                 __asm__("" : : "r"(scratchpad)); /* DEBT(FAKE): preserve the dead scratchpad address load in a0 */
@@ -349,17 +349,15 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
                 distance += step;
                 i++;
                 {
-                    register float scaleStep __asm__("$f1"); /* DEBT(REG): Keep the step in $f1, so that scale stays in $f0. */
-                    register float f3t __asm__("$f3"); /* DEBT(REG): Transfer the converted phase step through f3. */
                     float scale;
                     int phaseStep;
                     u32 phase;
 
                     value = sub->params[0].xyz[2];
                     scale = state->scale;
-                    MIPS_CVT_W_S(f3t, value); /* DEBT(REG) */
+                    MIPS_CVT_W_S(total, value); /* DEBT(REG) */
                     /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of the scaleStep load (C cast reorders lwc1). */
-                    MIPS_MFC1(phaseStep, f3t);
+                    MIPS_MFC1(phaseStep, total);
                     scaleStep = state->scaleStep;
                     phase = state->phase;
                     scale -= scaleStep;
@@ -419,6 +417,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     float value; /* height limit, length of the trail, distance of a point, depth offset */
     float distance;
     float step;
+    float phaseStep; /* also the first segment as a float */
     float total; /* length of the trail in segments, then the phase step as an integer */
     u32 index;
     u32 previous;
@@ -520,7 +519,8 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     }
     state->phase = sub->data.draw.playback.yodare.phase;
     state->scaleStep = (sub->params[0].w - other->params[0].w) / total;
-    state->scale = sub->params[0].w - state->scaleStep * first;
+    phaseStep = first;
+    state->scale = sub->params[0].w - state->scaleStep * phaseStep;
     INIT_TRAIL_COLOR(state, sub, other, count, first, work);
 
     draw = &th->result.shape;
@@ -577,15 +577,11 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
                 OPP_TRAIL_COLOR_NEXT(state, draw, draw, color);
                 packet = op_shape_draw(model, draw);
                 i++;
-                {
-                    register float f2 __asm__("$f2"); /* DEBT(REG): Keep the phase step in f2 before conversion. */
-
-                    distance += step;
-                    f2 = other->params[0].xyz[2];
-                    MIPS_CVT_W_S(total, f2); /* DEBT(REG) */
-                    /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of surrounding loads (C cast changes codegen). */
-                    MIPS_MFC1(count, total);
-                }
+                distance += step;
+                phaseStep = other->params[0].xyz[2];
+                MIPS_CVT_W_S(total, phaseStep); /* DEBT(REG) */
+                /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of surrounding loads (C cast changes codegen). */
+                MIPS_MFC1(count, total);
                 r2 = left;
                 __asm__("" : "+r"(r2)); /* DEBT(REG): Reload the segment count into v0. */
                 more = i < (int)r2;
@@ -740,46 +736,30 @@ extern float eff_sin_t[];
 void opus_chara_root_m_get(void *dst, Chr *chr);
 void opus_get_bone_matrix(void *dst, Chr *chr, int id);
 
-
 /* Convert radius, height and angle into vf16. Leave 1/16 in vf31.x for
  * the caller to apply after adding the optional finish position. */
 static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
 {
-    u32 a;
-    u32 k;
-    float *tb;
-    register uptr ix __asm__("$2"); /* DEBT(REG): Keep the sine and cosine addresses in v0 across the two loads. */
-    register float f0 __asm__("$f0"); /* DEBT(REG): Use f0 for both radius products stored in the scratch vector. */
-    float f1;
-    union { float angle; u32 bits; } input;
+    union { float value; u32 bits; } input;
+    u32 angle; /* 4096 steps for one turn */
+    float *table;
+    float ratio;
 
-    input.angle = e->position.parts.xyz[2];
-    a = input.bits;
-    VU0_FTOI0_INPLACE(a);
-    tb = eff_sin_t;
+    input.value = e->position.parts.xyz[2];
+    angle = input.bits;
+    VU0_FTOI0_INPLACE(angle);
+    table = eff_sin_t;
     /* DEBT(FAKE): hides the table address so that only its `lui` half is shared with the reload below */
-    __asm__("" : "+r"(tb));
-    a &= 0xFFF;
-    ix = a * sizeof(*tb);
-    f0 = e->position.parts.xyz[0];
-    ix += (uptr)tb;
-    a += 0x400;
-    f1 = *(float *)ix;
-    a &= 0xFFF;
-    ix = a * sizeof(*tb);
-    f0 = f1 * f0;
-    ix += (uptr)tb;
-    th->mC0[0][0] = f0;
-    f1 = *(float *)ix;
-    TRAIL_SEQ(); /* DEBT(ORDER): Read cosine before reloading the radius. */
-    f0 = e->position.parts.xyz[0];
-    f0 = f1 * f0;
-    th->mC0[0][2] = f0;
-    f1 = e->position.parts.xyz[1];
-    th->mC0[0][1] = f1;
+    __asm__("" : "+r"(table));
+    angle &= 0xFFF;
+    ratio = table[angle];
+    th->mC0[0][0] = ratio * e->position.parts.xyz[0];
+    angle = (angle + 0x400) & 0xFFF;
+    ratio = table[angle];
+    th->mC0[0][2] = ratio * e->position.parts.xyz[0];
+    th->mC0[0][1] = e->position.parts.xyz[1];
     TRAIL_SEQ(); /* DEBT(ORDER): Store height before loading the conversion constant. */
-    k = 0x3D800000;
-    OPP_ANM_LOAD_POLAR(k, th);
+    OPP_ANM_LOAD_POLAR(0x3D800000, th);
 }
 
 void opp_anmm(ScriptThread *th_, OpusPool *pool)

@@ -161,8 +161,8 @@ typedef struct {
     float motionScale;
     u8 b24;
     u8 b25;
-    u8 mouthAxis;
-    u8 mouthReverse;
+    s8 mouthAxis;
+    s8 mouthReverse;
     float mouthRotX;
     float mouthRotY;
     float mouthRotZ;
@@ -1467,8 +1467,6 @@ void Sg_EventjumpDispose(void)
     Sg_PLightDispose();
 }
 
-/* DEBT(TYPE): The original call passes 1000000 in a0. The callee reads f12. */
-
 void Sg_EventjumpInit(s32 n)
 {
     if (n < 10) {
@@ -1488,7 +1486,7 @@ void Sg_EventjumpInit(s32 n)
     Sg_SetMovieGomiAvoid(0);
     EE_PROTO(int (*)(), Sg_PlayerSetDirFix)(0, 0);
     Ch_SysDrawSetSituation(0);
-    EE_PROTO(void (*)(s32), Sg_SetSuimen)(1000000);
+    EE_PROTO(void (*)(s32), Sg_SetSuimen)(1000000); /* DEBT(TYPE): the original passes an int in a0, the callee reads f12 */
     Sg_SetWaterLimit(1000000.0f);
     Light_Set(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
     Light_Set(1, 0x37, 0x37, 0x37, 0x136, 0xE);

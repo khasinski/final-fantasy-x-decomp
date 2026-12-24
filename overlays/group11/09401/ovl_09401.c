@@ -14,9 +14,6 @@ extern int g_damage_hit_count;
 extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
-float func_001A30E0_f(int chr_id) __asm__("rcefGetChrEyeHeight");
-float func_001A3140_f(int chr_id) __asm__("rcefGetChrWidth");
-
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void needles_10k_seq_windup_delay(W3Task *t);
 void needles_10k_seq_windup_aura_wait(W3Task *t);
@@ -124,10 +121,10 @@ void needles_projectile_task_10k(W3Task *t)
     b = (float)rand() * 4.656612873077393e-10f;
     rcefGetChrMatrixOpt(caster, 0, m1);
     rcefGetChrMatrixOpt(tgt, 0, m2);
-    lc = func_001A30E0_f(caster);
-    lt = func_001A30E0_f(tgt);
-    hc = func_001A3140_f(caster);
-    ht = func_001A3140_f(tgt);
+    lc = rcefGetChrEyeHeight(caster);
+    lt = rcefGetChrEyeHeight(tgt);
+    hc = rcefGetChrWidth(caster);
+    ht = rcefGetChrWidth(tgt);
     va[3] = 1.0f;
     vb[3] = 1.0f;
     vb[2] = -ht;
@@ -181,8 +178,8 @@ void needles_hit_anime_task_large(W3Task *t)
     float l, h, x, y, ang, z;
 
     rcefGetChrMatrixOpt(tgt, 0, m);
-    l = func_001A30E0_f(tgt);
-    h = func_001A3140_f(tgt);
+    l = rcefGetChrEyeHeight(tgt);
+    h = rcefGetChrWidth(tgt);
     x = (float)rand() * 4.656612873077393e-10f;
     x = x * h;
     x = x + x;

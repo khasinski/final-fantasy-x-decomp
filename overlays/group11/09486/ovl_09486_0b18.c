@@ -4,10 +4,6 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x0C];
-    s32 w0C;
-} Cfg824;
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;
@@ -19,7 +15,7 @@ extern u8 g_particle_prop_ops[];
 extern s32 g_optpos17_target_models[];
 extern u8 g_hit_sound_cmds[];
 extern P8MotCmd g_caster_motion_cmds[];
-extern Cfg824 g_target_damage;
+extern P8Dmg g_target_damage;
 extern u8 effect_apply_damage_all[];
 extern P8Motion g_motion_seq;
 extern P8Fade g_screen_fades[];
@@ -80,7 +76,7 @@ s32 demi_fury_scene_init(void)
     ctx = g_hit_particles;
     delay = 0;
     MMI_COPY_VEC_A3(&v1, &v0);
-    n = g_target_damage.w0C;
+    n = g_target_damage.amount;
     for (i = 0; i < n; i++) {
         float s;
         u8 *q;

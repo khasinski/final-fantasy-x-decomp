@@ -167,7 +167,7 @@ void MenuSummon_StatusWindowCtrl(Task *o)
     }
 }
 
-void MenuSummon_StatusWindowDraw(void)
+void MenuSummon_StatusWindowDraw(Task *unused)
 {
     int k = TkMenuGetCurrentSummon();
 
@@ -181,7 +181,7 @@ void MenuSummon_StatusWindowDraw(void)
     TkMn2DrawKickSyncPacket();
 }
 
-int MenuSummon_StatusWindowCanClose(void) { return 1; }
+int MenuSummon_StatusWindowCanClose(Task *unused) { return 1; }
 
 void TkMenuFlushSummonCommand(int);
 
@@ -190,11 +190,11 @@ void MenuSummon_OpenStatusWindow(void)
     Task *t = (Task *)TkMenuMainAllocWindow();
 
     g_TkMenuSummonStatusWindow = t;
-    *(void **)((u8 *)t + 0x0C) = MenuSummon_StatusWindowCtrl;
-    *(void **)((u8 *)t + 0x10) = MenuSummon_StatusWindowDraw;
-    *(void **)((u8 *)t + 0x14) = MenuSummon_StatusWindowCanClose;
-    ((u8 *)t)[0x36] = 3;
-    ((u8 *)t)[0x45] = 0;
+    t->update = MenuSummon_StatusWindowCtrl;
+    t->draw = MenuSummon_StatusWindowDraw;
+    t->canClose = MenuSummon_StatusWindowCanClose;
+    t->group = 3;
+    t->selectionStep = 0;
     g_TkMenuFaceSlideRatio = 0;
     g_TkMenuFaceSlideFromPos = TkMenuGetCurrentSummonPos();
     g_TkMenuFaceSlideToPos = TkMenuGetCurrentSummonPos();
@@ -209,7 +209,7 @@ void MenuSummon_OpenStatusWindow(void)
 void MenuSummon_CloseStatusWindow(void)
 {
     if (g_TkMenuSummonStatusWindow) {
-        EE_PROTO(int (*)(void), TkMn2InitStatusBG)();
+        TkMn2InitStatusBG();
         g_TkMenuSummonStatusWindow->closeRequested = 1;
         g_TkMenuSummonStatusWindow = 0;
         TkMn2SeqStopScene(g_TkMenuSummonSeqScene11);
@@ -312,8 +312,8 @@ void MenuSummon_GrowWindowDraw(Task *t)
     box.rect[1] = g_TkMn2StatusCommonPlate.rect[1];
     box.rect[3] = g_TkMn2StatusCommonPlate.rect[3];
     box.rect[2] = 0x200 - x;
-    box.x08 = g_TkMn2StatusCommonPlate.x08;
-    box.x0C = g_TkMn2StatusCommonPlate.x0C;
+    box.color0 = g_TkMn2StatusCommonPlate.color0;
+    box.color1 = g_TkMn2StatusCommonPlate.color1;
     box.rect[0] = x;
     TkMn2DrawCommonWindow(&box);
     TkMn2DrawShapeXY(box.rect[0] + g_TkMn2StatusIconOfs[0], box.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);
@@ -340,7 +340,7 @@ void MenuSummon_GrowWindowCtrl(Task *t)
 
     TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
-    EE_PROTO(int (*)(void), TkMn2CalcStatusBGRatio)();
+    TkMn2CalcStatusBGRatio();
     st = &g_TkMenuSummonGrowState;
     s = g_TkMenuSummonGrowState;
 again:
@@ -1204,7 +1204,7 @@ void TkMn2DrawCrossSummonBattleCountPlate(int x, int y, int id)
     TkMn2DrawMesL(dx, dy, TkMenuStatusMes(0x18), 0x53);
     dx = g_TkMn2SummonCountPosB[0] + box.rect[0];
     dy = g_TkMn2SummonCountPosB[1] + box.rect[1];
-    TkMn2SetMacroParam(4, 1, (int)((u8 *)p)[0x3D]);
+    TkMn2SetMacroParam(4, 1, p->recoveryBattles);
     TkMn2DrawMesExtL(dx, dy, TkMenuStatusMes(0x19), 0);
 }
 

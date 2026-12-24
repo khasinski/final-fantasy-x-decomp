@@ -24,7 +24,7 @@ void ifrit_summon_spawn_burst_embers(void) {
     float vec0[4];
     float vec1[4];
     float pos[4];
-    float *src_pos = g_scene_work->vec1500;
+    float *src_pos = g_scene_work->position;
     s32 i;
     s32 j;
     float *vec1_p;

@@ -325,15 +325,12 @@ typedef struct BtlItemSlot {
     u8 pad114[4];
 } BtlItemSlot;
 
-typedef struct MonsterTextEntry {
-    u16 offset;
-    u16 metadata;
-} MonsterTextEntry;
-
 typedef struct MonsterData {
-    MonsterTextEntry name;
-    MonsterTextEntry info[2];
-    MonsterTextEntry detail[2];
+    /* One text entry like those below, only its low half (the offset) is used. Read as a word: in MsSetRamChr retail loads
+       it after the store of the s32 motionGroupId (u16 members: 9 off); a bit field or a mask would give the same bytes. */
+    u32 name;
+    BattleTextPair info;
+    BattleTextPair detail;
     s32 hp;
     s32 mp;
     s32 overkill;
@@ -644,7 +641,7 @@ typedef struct BtlChr {
     s8 motionPlaying;
     s8 hitTerminateFlag; /* stat_hit_terminate_flag */
     s8 fF4;
-    u8 fF5;
+    s8 fF5;
     s8 dying;
     u8 neckTargetFlag; /* stat_neck_target_flag */
     u8 headTargetId;

@@ -45,23 +45,15 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
 #define FACE_NORMAL OVL_FACE_NORMAL_DST2
 #define PUT_STQ(vf, k) OVL_PUT_STQ_S16(vf, p, tri->uv[k])
 #define PUT_COLOR(normal) OVL_PUT_LIT_RGBA_COLOR2(p, normal, color)
-#define PUT_XYZF(vf, f) OVL_PUT_XYZF_FOG(vf, p, f)
 #else
-/* DEBT(ORDER): the float-UV build stores each corner in its own asm statement; the extra statements
- * resize GCSE's hash table so the stack addresses spill in retail's slot order. */
 #define FACE_NORMAL OVL_FACE_NORMAL
 #define PUT_STQ(vf, k) \
     st[0] = tri->uv[k][0] * scale; \
     st[1] = tri->uv[k][1] * scale; \
-    OVL_LOAD_STQ_VF31(vf, st); \
-    VU0_SQC2(31, 0, p)
-#define PUT_COLOR(normal) \
-    OVL_LIT_RGBA_VF31(p, normal, color); \
-    VU0_SQC2(31, 0, p)
-#define PUT_XYZF(vf, f) \
-    OVL_SET_CORNER_FOG(vf, f); \
-    OVL_PUT_XYZF(vf, p)
+    OVL_PUT_STQ(vf, p, st)
+#define PUT_COLOR(normal) OVL_PUT_LIT_RGBA(p, normal, color)
 #endif
+#define PUT_XYZF(vf, f) OVL_PUT_XYZF_FOG(vf, p, f)
 
 /* One corner: STQ, the base color with its influence alpha lit by the normal, XYZF with the fog of the vertex. */
 #define WRITE_VERTEX(vf, k) \
@@ -72,6 +64,11 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
     p++; \
     PUT_XYZF(vf, fog[tri->vertex[k]]); \
     p++
+
+static inline void face_normal(float *normal, const float *a, const float *b, const float *c)
+{
+    FACE_NORMAL(normal, a, b, c);
+}
 
 /* One influence centre into object space; the inlined call keeps its own copy of the source. */
 static inline void apply_influence(float *dst, float *src, float *m)
@@ -171,14 +168,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     color[1] = 128.0f;
     color[2] = 128.0f;
     color[3] = 128.0f;
-    {
-        /* DEBT(REG): retail builds I = 255.0f in a3. */
-        register u32 unit __asm__("$7");
-
-        /* DEBT(ORDER): keeps the lui after the vector stores. */
-        OVL_LUI_255(unit);
-        OVL_SET_I(unit);
-    }
+    VU0_SET_I_255();
     VU0_LQC2(25, 0, depth);
     VU0_SET_GUARD_BAND(20);
     OVL_ZERO_VF21();
@@ -227,9 +217,8 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
             sceDmaSend(ch, (void *)0xF0000000U);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-                    /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
-                                tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
+                    face_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]],
+                                  projected[tri->vertex[2]]);
                     if (normal[2] >= 0.0f) {
                         continue;
                     }

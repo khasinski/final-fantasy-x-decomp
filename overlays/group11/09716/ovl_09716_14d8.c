@@ -1,17 +1,14 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
-#include "p8_types.h"
+#include "externs.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern int g_targets[];
-extern int g_effect_id;
-extern P8PppMgr g_particle_mgr;
 extern int g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern u8 *g_scene_work;
 extern u8 *g_caster_mdc;
 extern u8 *g_caster_hsv_palette;
 extern u8 g_effect_oef2_data[];
@@ -40,7 +37,7 @@ int boss_hsv_death_scene_init(void)
     g_ppp_packet_buf = s1 + 0x40000;
     g_caster_mdc = s1 + 0x180000;
     g_caster_hsv_palette = s1 + 0x1C0000;
-    g_scene_work = s1 + 0x1C6800;
+    g_scene_work = (BossHsvDeathWork *)(s1 + 0x1C6800);
     p[0] = 0x14;
     p[1] = 0;
     effect_targets_init_field(g_effect_id);

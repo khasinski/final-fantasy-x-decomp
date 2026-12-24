@@ -37,6 +37,11 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *t);
 
 extern char g_SgMemUsageSrcPath[]; /* "src/main/mem.c" */
 
+typedef union FxSlotValue {
+    s16 duration; /* initial frame count for fades and flashes */
+    s16 alpha;    /* current blend level for accumulation, blur and filters */
+} FxSlotValue;
+
 /* 16-byte screen effect slot of g_SgFxSlots[5]: 0 accumulation, 1 blur, 2 flash, 3 filter, 4 fade. Sg_DrawFilter draws them. */
 typedef struct FxSlot {
     u8 kind; /* 0 accumulation, 1 blur, 2-5 fades, 6 flash, 7 and 8 filter */
@@ -44,7 +49,7 @@ typedef struct FxSlot {
     u8 g;
     u8 b;
     u16 counter; /* frames left, 0 is off */
-    s16 h6; /* DEBT(NAME): length of a fade or flash, but the present alpha of the other kinds */
+    FxSlotValue value;
     s16 target; /* kind 0: alpha to reach, and the change per frame */
     s16 step;
     u8 pad0C[4];
