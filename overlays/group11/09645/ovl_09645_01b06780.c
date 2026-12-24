@@ -163,9 +163,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         break;
 
     case 70:
-        /* DEBT(CAST): an ordinary pointer store. Through the union of EgoStdMat it moves the address registers of the
-         * whole function; the declared type of `parent` is not known. */
-        *(EgoStdMat **)&camera->casterFrame.u120.p.parent = &g_root_mat;
+        camera->casterFrame.u120.p.parent = &g_root_mat;
         camera->casterFrame.n0 = &g_caster_bone_pos;
         camera->eyeOffset.v.x = 30.0f;
         camera->eyeOffset.v.y = -20.0f;

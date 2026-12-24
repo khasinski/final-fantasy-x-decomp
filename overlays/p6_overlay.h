@@ -55,11 +55,12 @@ typedef struct EgoStdMat {
     EgoFloat4 m60[4];           /* 0x060 local rotation matrix */
     EgoFloat4 mA0[4];           /* 0x0A0 world matrix */
     EgoFloat4 mE0[4];           /* 0x0E0 world rotation matrix */
-    union {
-        EgoInt4 rot;         /* 0x120 world rotation angles */
+    struct {
         struct {
-            int pad[3];
-            struct EgoStdMat *parent; /* 0x12C (aliases rot.w) */
+            int x, y, z;
+        } rot;                  /* 0x120 world rotation angles */
+        struct {
+            struct EgoStdMat *parent; /* 0x12C */
         } p;
     } u120;
     EgoFloat4 scale;            /* 0x130 world scale */
@@ -81,6 +82,7 @@ typedef struct EgoStdMatInit {
 #if defined(__R5900__)
 typedef char EgoTransformLayout[
     sizeof(EgoVec) == 0x30 && sizeof(EgoIVec) == 0x30 &&
+    offsetof(EgoStdMat, u120.p.parent) == 0x12C &&
     offsetof(EgoStdMat, n0) == 0x140 &&
     offsetof(EgoStdMat, order) == 0x14C &&
     sizeof(EgoStdMat) == 0x150 ? 1 : -1];
