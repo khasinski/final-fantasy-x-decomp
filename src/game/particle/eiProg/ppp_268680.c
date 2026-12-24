@@ -428,7 +428,7 @@ void pppFpLoop(void)
         return;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    EE_PROTO(s32 (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix);
+    EE_PROTO(s32 (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix); /* an int result is reserved here; overlays declare it void */
     if (g_pppFpPdtActiveFlag != 0) {
         pppFpSetWoodMatrix();
     }
@@ -1081,7 +1081,7 @@ void pppFpPointLightProc(void)
                 buf[i].rad = Sg_PLightGetRadius(i);
                 Sg_PLightGetColor(i, &buf[i].r, &buf[i].g, &buf[i].b);
                 buf[i].light = Sg_PLightGetLight(i);
-                buf[i].atten = (float)EE_PROTO(s32 (*)(s32), Sg_PLightGetAttenuation)(i);
+                buf[i].atten = (float)EE_PROTO(s32 (*)(s32), Sg_PLightGetAttenuation)(i); /* called without a prototype: the float result is read as an int */
             }
             Sg_PLightDispose();
         }
@@ -1090,7 +1090,7 @@ void pppFpPointLightProc(void)
         for (i = 0; i < cur; i++) {
             Sg_PLightDefine(
                 i, buf[i].x, buf[i].y, buf[i].z, buf[i].rad, buf[i].r, buf[i].g, buf[i].b, buf[i].light);
-            EE_PROTO(void (*)(s32, double), Sg_PLightSetAttenuation)(i, (double)buf[i].atten);
+            EE_PROTO(void (*)(s32, double), Sg_PLightSetAttenuation)(i, (double)buf[i].atten); /* called without a prototype: the float goes as a double */
         }
         for (; i < g_pppFpPointLightNext; i++) {
             Sg_PLightSetEnable(i, 0);

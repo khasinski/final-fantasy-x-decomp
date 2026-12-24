@@ -2,19 +2,6 @@
 #include "p8_motion.h"
 #include "p8_effects.h"
 
-typedef struct {
-    u8 pad00[0xD0];
-    u8 subD0[0x34];
-    void *p104;
-    u8 pad108[0x18];
-    s32 w120;
-    u8 pad124[0xC];
-} Entry130;
-
-typedef struct {
-    u8 d[0x10];
-} Vec10;
-
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;
 extern s32 *g_ppp_packet_buf;
@@ -23,10 +10,10 @@ extern s32 g_dust_emit_frames_left;
 extern P8PppMgr g_particle_mgr;
 extern u8 g_effect_oef2_data[];
 extern u8 g_particle_prop_ops[];
-extern Entry130 g_charge_particle;
-extern Entry130 g_hit_particles[];
-extern s32 g_targets[];
-extern Vec10 g_charge_path_points[];
+extern P8PObj g_charge_particle;
+extern P8PObj g_hit_particles[];
+extern P8Targets g_targets;
+extern P8Vec g_charge_path_points[];
 extern P8SoundFollower g_caster_sound_follower;
 extern u8 g_caster_sound_cmds[];
 extern P8Motion g_caster_motion_seq;
@@ -48,7 +35,7 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void bash_charge_main_task(P8Task *);
 extern void bash_charge_emit_dust_task(P8Task *);
 extern void bash_charge_orient_targets_cb(void);
-extern void bash_charge_attach_bone6_cb(void);
+extern void bash_charge_attach_bone6_cb(P8PObj *);
 extern void particle_apply_damage(void);
 
 s32 bash_charge_scene_init(void)
@@ -57,7 +44,7 @@ s32 bash_charge_scene_init(void)
     P8PppMgr *mgr;
     s32 i;
     s32 s2;
-    Entry130 *e;
+    P8PObj *e;
     P8Task *t;
 
     g_ppp_packet_buf = (s32 *)(p + 0x100000);
@@ -68,14 +55,14 @@ s32 bash_charge_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x100000);
     e = &g_charge_particle;
     particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)bash_charge_orient_targets_cb, 0.4f);
-    effect_target_get_pos(0, e->subD0, 0);
-    e->p104 = (void *)bash_charge_attach_bone6_cb;
+    effect_target_get_pos(0, e->trans.f, 0);
+    e->on_tick = bash_charge_attach_bone6_cb;
 
     e = g_hit_particles;
-    for (i = 0; i < g_targets[1]; i++, e++) {
+    for (i = 0; i < g_targets.count; i++, e++) {
         particle_mgr_start(mgr, e, 1, 0x3A, 0, (void *)particle_apply_damage, 0.4f);
-        effect_target_get_pos(i, e->subD0, 1);
-        e->w120 = effect_target_get_chr_id(i);
+        effect_target_get_pos(i, e->trans.f, 1);
+        e->param.chr = effect_target_get_chr_id(i);
     }
 
     s2 = effect_target_get_chr_id(-1);

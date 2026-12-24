@@ -18,7 +18,7 @@ extern int OVL_9487_D4;
 
 extern void OVL_9487_FN0(void *);
 extern int MsSetDamage(int a, int v, int z);
-extern void OVL_9487_FN1(void *);
+extern int OVL_9487_FN1(void *);
 
 int OVL_9487_FUNC(Elem3AF0 *a0)
 {

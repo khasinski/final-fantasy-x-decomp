@@ -1,26 +1,12 @@
-typedef unsigned short u16;
-typedef struct Ovl9386Node Ovl9386Node;
-struct Ovl9386Node {
-    void *p00;
-    Ovl9386Node *prev;
-    Ovl9386Node *next;
-    void *p0c;
-    Ovl9386Node *head;
-    Ovl9386Node *parent;
-    u16 count;
-};
-typedef struct {
-    Ovl9386Node *list;
-    Ovl9386Node *node;
-} Ovl9386Msg;
+#include "p6_node.h"
 
-void EgoNode_prepend_child(Ovl9386Msg *msg) {
-    Ovl9386Node *list = msg->list;
-    Ovl9386Node *node = msg->node;
-    node->prev = list;
-    node->next = list->head;
-    list->head->prev = node;
-    list->head = node;
+void EgoNode_prepend_child(EgoAttachArg *msg) {
+    EgoNode *list = msg->node;
+    EgoNode *node = msg->parent;
+    node->next = list;
+    node->prev = list->last;
+    list->last->next = node;
+    list->last = node;
     node->parent = list;
     list->count++;
 }

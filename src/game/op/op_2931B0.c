@@ -398,7 +398,7 @@ void *op_malloc(void *a, int size)
                 prev_idx = (heap - (u8 *)seg) / (int)sizeof(OpHeapSeg);
                 start = cur_end;
                 end = start + size;
-                goto alloc; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto alloc; /* DEBT(GOTO): a break makes gcc move the test to the end of the loop */
             }
             seg = next_seg;
         } else {
@@ -722,7 +722,7 @@ void op_oef2_sep_wave_load_all(Oef2Hdr *res, int flags)
     Oef2SoundCue *cue;
 
     for (i = 0; i < count; i++) {
-        cue = op_oef2_a_get(res, 6, i);
+        cue = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, i);
         if (cue != 0) {
             op_oef2_sep_wave_load(cue, flags);
         }
@@ -795,7 +795,7 @@ fail:
         return -1;
     }
     if (cue->data.address == 0) {
-        goto fail; /* DEBT(GOTO): shares early return block across second check */
+        goto fail; /* DEBT(GOTO): with a second return gcc keeps that one, the original keeps the first */
     }
     queue->count = count + 1;
     slot = (queue->head + count) & (OEF2_CUE_CAPACITY - 1);
@@ -829,7 +829,7 @@ int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int flags)
         end = res->cnt[6];
     }
     for (i = from; i < end; i++) {
-        cue = op_oef2_a_get(res, 6, i);
+        cue = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, i);
         if (cue != 0 && cue->type == OEF2_CUE_SEP) {
             op_oef2_sound_cue_push(cue, flags);
         }
@@ -900,11 +900,9 @@ void op_oef2_sound_cue_loop(void)
             queue->phase = CUE_IDLE;
             queue->head++;
             if (--queue->count != 0) {
-                goto do_next; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto do_next; /* DEBT(GOTO): the next cue starts as it does from the idle state */
             }
-            goto check_slots; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (state != CUE_START_TRANSFER) {
+        } else if (state != CUE_START_TRANSFER) {
         do_next:
             queue->phase = CUE_WAIT_SEP;
             slot = queue->head & (OEF2_CUE_CAPACITY - 1);
@@ -916,11 +914,11 @@ void op_oef2_sound_cue_loop(void)
                 queue->phase = CUE_WAIT_WAVE;
             }
             return;
+        } else {
+            queue->phase = CUE_WAIT_SEP;
+            return;
         }
-        queue->phase = CUE_WAIT_SEP;
-        return;
     }
-check_slots:
     if (queue->streams[0] != 0) {
         if (queue->streams[0] != CUE_STREAM_PENDING) {
             op_oef2_stream_load(queue->streams[0], 0, 0);
@@ -937,25 +935,22 @@ check_slots:
 }
 
 extern float g_OpCameraMatrix[];
-struct Vec4;
-void op_apply_m_w1(struct Vec4 *dst, const struct Vec4 *matrix, const struct Vec4 *src);
-float op_length_get(float *, float *);
+void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
 
 int op_3d_vol_pan_get(const float *pos, int volumeScale, int *volume)
 {
-    float viewPos[4];
-    float origin[4];
-    float pad[8]; /* DEBT(PADDING): 32 unused bytes in the original frame */
+    /* The position in view space, then the origin: the original stores the second through the pointer to the first.
+     * DEBT(PADDING): rows 2 and 3 are unused, only the size of the frame shows them. */
+    Vec4 work[4];
     Op3dSoundParam *param = &g_Op3dSoundParam;
-    float *vp = viewPos;
-    float d;
+    Vec4 *rows = work;
     float value;
     int scaled;
     float angle;
 
-    op_apply_m_w1((struct Vec4 *)viewPos, (const struct Vec4 *)g_OpCameraMatrix, (const struct Vec4 *)pos);
-    MMI_SQ_ZERO(0x10, vp); /* origin */
-    value = op_length_get(viewPos, origin) * param->volumeSlope + param->volumeIntercept;
+    op_apply_m_w1(&work[0], (const Vec4 *)g_OpCameraMatrix, (const Vec4 *)pos);
+    MMI_SQ_ZERO(0x10, rows); /* rows[1] */
+    value = op_length_get(&work[0].x, &work[1].x) * param->volumeSlope + param->volumeIntercept;
     if (value > param->maxVolume) {
         value = param->maxVolume;
     }
@@ -968,7 +963,7 @@ int op_3d_vol_pan_get(const float *pos, int volumeScale, int *volume)
         scaled = 0x7F;
     }
     *volume = scaled;
-    angle = op_deg_get(0, 0.0f, 0.0f, viewPos[0], viewPos[2]);
+    angle = op_deg_get(0, 0.0f, 0.0f, work[0].x, work[0].z);
     if (angle > 1024.0f && angle < 3072.0f) {
         if (angle < 2048.0f) {
             value = (2048.0f - angle) * param->panScale;

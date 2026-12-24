@@ -1,7 +1,6 @@
 #include "bounce_particle.h"
-
+#include "p8_math.h"
 #include "ffx/types.h"
-
 #include "ovl_resident.h"
 extern BounceParticle *g_bounce_particle_pool;
 extern s32 g_bounce_particle_pool_size;
@@ -16,17 +15,6 @@ static inline double my_fabs(double x)
         x = -x;
     }
     return x;
-}
-
-static inline void wrap_angle(float *ang, float delta)
-{
-    float a = *ang + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *ang = a;
 }
 
 void bounce_particle_pool_update(P8Task *task)

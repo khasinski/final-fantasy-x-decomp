@@ -1,11 +1,6 @@
 #include "common.h"
 #include "externs.h"
-
-typedef struct {
-    u8 pad[320];
-} Entry0630_09064_01b0c090;
-
-extern Entry0630_09064_01b0c090 g_blur_packets[];
+#include "scan_packet.h"
 
 void scan_draw_blur_8tap(float f12)
 {

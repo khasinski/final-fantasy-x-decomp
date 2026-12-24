@@ -1,5 +1,7 @@
 /* Group 11 effect 09114. Camera controller at 0x01B0B778. */
 #include "ixion_scene.h"
+#include "ixion_visit.h"
+#include "ego_cam_type.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
 #include "../../camera_commands.h"
@@ -19,13 +21,8 @@ typedef struct {
 
 typedef struct {
     EgoChr *character;
-    const float *position;
-} CharacterPositionInput;
-
-typedef struct {
-    EgoChr *character;
     float *vector;
-} CharacterVectorOutput;
+} CharacterVector;
 
 typedef struct {
     EgoChr *character;
@@ -40,8 +37,7 @@ typedef struct {
 /* DEBT(ORDER): Taking the address of a command member keeps the EE compiler
  * from rescheduling its stores across the other scene setup writes. */
 typedef union {
-    CharacterPositionInput positionInput;
-    CharacterVectorOutput vectorOutput;
+    CharacterVector characterVector;
     CharacterAnglesOutput anglesOutput;
     CharacterScalar scalar;
     CameraTarget target;
@@ -70,16 +66,8 @@ typedef union {
         void *p14;
     } p;
     CharacterNodeInit characterInit;
-    struct {
-        void *p0;
-        u8 b4;
-        u8 b5;
-    } b;
-    struct {
-        void *p0;
-        u8 b4;
-        u8 b5;
-    } flags;
+    IxionVisit visit;
+    EgoIter cameraVisit;
     struct {
         void *p0;
         float f4;
@@ -112,7 +100,7 @@ extern SceneRotationNode g_target_org_rot;
 extern ComponentTransformNode g_target_org_mat;
 extern Obj4280_09114_b778 g_opening_blur;
 extern BlurNode g_camera_blur;
-extern CameraTargetState g_ego_cam;
+extern EgoCam g_ego_cam;
 extern ColorTransition g_camera_flash;
 extern SceneVectorNode D_01B04EB0[10];
 extern SceneRotationNode g_scene_rots[5];
@@ -140,22 +128,20 @@ extern void EgoCam_start_depth_ramp(CameraRange *);
 extern void EgoCam_set_flag(CameraFlag *);
 extern void EgoCam_init(CameraInit *);
 extern void EgoCam_free(void *);
-extern void EgoCam_visit(void *);
+extern void EgoCam_visit(EgoIter *);
 extern void EgoCam_detach(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
-extern void EgoChr_get_scale_thunk(CharacterVectorOutput *);
-extern void EgoChr_set_pos_thunk(CharacterPositionInput *);
-extern void EgoChr_get_ground_pos_thunk(CharacterVectorOutput *);
+extern void EgoChr_get_scale_thunk(CharacterVector *);
+extern void EgoChr_set_pos_thunk(CharacterVector *);
+extern void EgoChr_get_ground_pos_thunk(CharacterVector *);
 extern void EgoChr_set_rot_thunk(CharacterScalar *);
 extern void EgoChr_get_yaw16_thunk(CharacterAnglesOutput *);
 extern void EgoChr_init(CharacterNodeInit *);
 extern void EgoChr_visit_thunk(void *);
 extern void EgoRtPos2_init(SceneTranslationInit *);
 extern void EgoStdMat_init(ComponentTransformInit *);
-
-typedef struct { void *obj; } PtrMsg_09114_b778;
 
 void ixion_summon_camera_task(EgoTaskCall *update)
 {
@@ -173,7 +159,7 @@ void ixion_summon_camera_task(EgoTaskCall *update)
     } work __attribute__((aligned(16)));
     void *mA0;
     s32 cntA4;
-    CameraTargetState *p43b0 = &g_ego_cam;
+    EgoCam *p43b0 = &g_ego_cam;
     SceneRotationNode *p51e0 = &g_scene_rots[4];
     SceneTranslation *p4d70 = &g_offset_positions[3];
     ComponentTransformNode *p5b40 = &g_scene_mats[7];
@@ -227,21 +213,21 @@ void ixion_summon_camera_task(EgoTaskCall *update)
             vec40[0] -= 40.0f;
             break;
         }
-        first->positionInput.position = characterPosition;
-        work.first.positionInput.character = p4af0;
-        EgoChr_set_pos_thunk(&work.first.positionInput);
+        first->characterVector.vector = characterPosition;
+        work.first.characterVector.character = p4af0;
+        EgoChr_set_pos_thunk(&work.first.characterVector);
         work.first.scalar.character = p4af0;
         work.first.scalar.value = 0.0f;
         EgoChr_set_rot_thunk(&work.first.scalar);
-        work.first.b.b5 = D_01B00964;
-        work.first.b.p0 = p4af0;
+        work.first.visit.mark = D_01B00964;
+        work.first.visit.node = p4af0;
         EgoChr_visit_thunk(&work.first);
         work.first.p.p0 = translation;
         first->p.p4 = &D_01B00F90;
         EgoVec_init(&work.first);
-        work.first.vectorOutput.vector = translation->vector;
-        work.first.vectorOutput.character = p4af0;
-        EgoChr_get_ground_pos_thunk(&work.first.vectorOutput);
+        work.first.characterVector.vector = translation->vector;
+        work.first.characterVector.character = p4af0;
+        EgoChr_get_ground_pos_thunk(&work.first.characterVector);
         translation->vector[3] = 1.0f;
         work.first.p.p0 = rotationNode;
         first->p.p4 = &D_01B00F90;
@@ -260,8 +246,8 @@ void ixion_summon_camera_task(EgoTaskCall *update)
         (&work.withVector.command.transform)->rotation = rotationNode;
         (&transformMessage->transform)->scale = &g_ego_unit_scale;
         EgoStdMat_init(&transformMessage->commandData);
-        work.first.b.b5 = D_01B00964;
-        work.first.b.p0 = p5600;
+        work.first.visit.mark = D_01B00964;
+        work.first.visit.node = p5600;
         EgoStdMat_visit_thunk(&work.first);
         first->p.p4 = &D_01B00F90;
         work.first.p.p0 = &g_target_org_pos;
@@ -274,7 +260,7 @@ void ixion_summon_camera_task(EgoTaskCall *update)
         (&first->vectorInit)->parent = &D_01B00F90;
         EgoVec_init(&work.first);
         {
-            CharacterVectorOutput *message = &work.first.vectorOutput;
+            CharacterVector *message = &work.first.characterVector;
             message->character = p4af0;
             message->vector = g_target_org_scale.vector;
             EgoChr_get_scale_thunk(message);
@@ -295,8 +281,8 @@ void ixion_summon_camera_task(EgoTaskCall *update)
             (&work.first.transform)->componentData = p5600;
             EgoStdMat_init(&first->commandData);
         }
-        work.first.b.b5 = D_01B00964;
-        work.first.b.p0 = &g_target_org_mat;
+        work.first.visit.mark = D_01B00964;
+        work.first.visit.node = &g_target_org_mat;
         EgoStdMat_visit_thunk(&work.first);
         first->p.p4 = &g_target_org_mat;
         work.first.p.p0 = p4af0;
@@ -391,10 +377,10 @@ void ixion_summon_camera_task(EgoTaskCall *update)
             p4280->w24 = 0;
             p4280->f20 = 1.0f;
             p4280->b1C = 0;
-            work.withVector.command.flags.p0 = &g_ego_cam;
-            work.withVector.command.flags.b5 = flag;
+            work.withVector.command.cameraVisit.cur = &g_ego_cam.node;
+            work.withVector.command.cameraVisit.mark = flag;
         }
-        EgoCam_visit(&work.withVector.command);
+        EgoCam_visit(&work.withVector.command.cameraVisit);
         controller->stateFrames = 0;
         controller->state++;
         break;
@@ -1111,16 +1097,20 @@ void ixion_summon_camera_task(EgoTaskCall *update)
 
     case 10000: {
         /* Each cleanup callback gets its own one-pointer message. */
-        PtrMsg_09114_b778 m0, m1, m2, m3, m4;
-        m0.obj = p4330;
+        BlurNode *m0;
+        Obj4280_09114_b778 *m1;
+        EgoCam *m2, *m3;
+        EgoTask *m4;
+
+        m0 = p4330;
         EgdBlur2_detach(&m0);
-        m1.obj = &g_opening_blur;
+        m1 = &g_opening_blur;
         EgdBlur_detach(&m1);
-        m2.obj = p43b0;
+        m2 = p43b0;
         EgoCam_detach(&m2);
-        m3.obj = p43b0;
+        m3 = p43b0;
         EgoCam_free(&m3);
-        m4.obj = update->task;
+        m4 = update->task;
         EgoListItm_unlink(&m4);
         break;
     }

@@ -1,11 +1,12 @@
 #include "common.h"
 #include "externs.h"
 
+extern PairedScene *g_scene;
 extern void zanmato_screen_overlay_sync_cam(P8PObj *);
 
 void zanmato_screen_overlay_start(void)
 {
-    P8PObj *overlay = &g_state_db20->particles.objects[2];
+    P8PObj *overlay = &g_scene->particles.objects[2];
     float scale = effect_camera_get_depth_scale() * 0.0005f;
 
     particle_mgr_start(g_particle_mgr, overlay, 2, 0, 0, 0, scale);
@@ -15,7 +16,7 @@ void zanmato_screen_overlay_start(void)
 
 void zanmato_screen_fade_out_start(void)
 {
-    PairedScene *scene = g_state_db20;
+    PairedScene *scene = g_scene;
     ColorTrack *flash = &scene->effects.screen.flashes[2];
 
     flash->start[3] = 0x80;
@@ -35,7 +36,7 @@ void zanmato_screen_fade_out_start(void)
 
 void zanmato_finisher_flash_start(void)
 {
-    PairedScene *scene = g_state_db20;
+    PairedScene *scene = g_scene;
     ColorTrack *flash = &scene->effects.screen.flashes[2];
 
     flash->end[2] = 0xFF;

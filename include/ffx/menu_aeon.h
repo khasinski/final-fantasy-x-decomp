@@ -127,7 +127,7 @@ extern u16 *g_BtlEndSaveWeaponList;
 void MenuSummon_CmdWindowCtrl(Task *window);
 void MenuSummon_WindowDraw(Task *window);
 extern int MenuSummon_CmdSelectionCheck(Task *window, int index, int action);
-void TOMenuDrawWorldMapWindow(Task *t);
+void TOMenuDrawWorldMapWindow(Task *window);
 void MenuStatus_DrawMainWindow(Task *window);
 void UpdateGearCustomizationMenuState(Task *window);
 void MenuKaizou_Draw(Task *window);
@@ -176,6 +176,6 @@ extern float g_TOBtlActiveChrCursorScreenMtx[4][4], g_TOBtlScreenMtx[4][4], g_TO
 extern int g_TOBtlActiveChrCursorScrTop[4], g_TOBtlActiveChrCursorScrLeft[4], g_TOBtlActiveChrCursorScrRight[4];
 extern void MsGetChrHeadPos(int character, float *position);
 extern float MsRotTransPers(void *screen, void *matrix, void *vertex, int mode);
-extern void TOMkpActiveChrCursor(int x0, int y0, int x1, int y1, int x2, int y2, u32 color0, u32 color1);
+extern void TOMkpActiveChrCursor(int x0, int y0, int x1, int y1, int x2, int y2, u32 baseColor, u32 tipColor);
 
 #endif

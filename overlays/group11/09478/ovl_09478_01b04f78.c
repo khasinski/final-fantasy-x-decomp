@@ -1,43 +1,15 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-#include "ovl_qword.h"
-#include "ovl_resident.h"
-typedef unsigned int u128 __attribute__((mode(TI)));
-
+#include "gs_packet.h"
 
 void effect_gs_set_test_gequal_zbuf_clamp(void)
 {
     DmaChannel *ch;
-    Qword *spad;
+    Qword *p;
 
     ch = sceDmaGetChan(2);
-
-    spad = (Qword *)0x70000000;
-    spad->q = 0;
-    spad->w[0] = 0x70000005;
-
-    spad = (Qword *)0x70000010;
-    spad->q = 0;
-    spad->d[0] = 0x1000000000008004UL;
-    spad->d[1] = 14;
-
-    spad = (Qword *)0x70000020;
-    spad->d[0] = 0x0007000DUL;
-    spad->d[1] = 71;
-
-    spad = (Qword *)0x70000030;
-    spad->d[0] = 33;
-    spad->d[1] = 20;
-
-    spad = (Qword *)0x70000040;
-    spad->d[0] = 0x31000108UL;
-    spad->d[1] = 78;
-
-    spad = (Qword *)0x70000050;
-    spad->d[0] = 5;
-    spad->d[1] = 8;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 4);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 3), GS_REG_TEST_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0), GS_REG_TEX1_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_ZBUF(0x108, 0x31, 0), GS_REG_ZBUF_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0), GS_REG_CLAMP_1);
+    GS_PACKET_SEND(ch);
 }

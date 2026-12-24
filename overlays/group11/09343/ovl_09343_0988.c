@@ -6,20 +6,6 @@
 
 #include "vu0.h"
 
-typedef struct {
-    int pad00;
-    int count;
-} OvlCount_09343_0988;
-
-typedef struct {
-    float f00;
-    float f04;
-    u8 pad08[0x08];
-    float f10;
-    float f14;
-    u8 pad18[0x28];
-} OvlLight;
-
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
@@ -27,12 +13,12 @@ extern u8 g_caster_sound_cmds[];
 extern u8 g_caster_particle_sound_cmds[];
 extern u8 g_target_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern OvlCount_09343_0988 g_targets;
+extern P8Targets g_targets;
 extern u8 particle_apply_damage[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_hit_particles[];
 extern BlurTrack g_screen_blurs[];
-extern OvlLight g_screen_fades[];
+extern P8Fade g_screen_fades[];
 extern P8SoundFollower g_caster_sound_follower;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle;
@@ -64,7 +50,7 @@ int ochu_dance_scene_init(void)
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
     P8PObj *ctx;
-    OvlLight *l;
+    P8Fade *l;
     BlurTrack *f;
     int i;
 
@@ -100,12 +86,12 @@ int ochu_dance_scene_init(void)
 
     l = g_screen_fades;
     effect_screen_fade_gray_start(l, 1.0f, 0.5f, 30, 0);
-    l->f10 = 0.65f;
-    l->f14 = 0.65f;
+    l->end[0] = 0.65f;
+    l->end[1] = 0.65f;
     l++;
     effect_screen_fade_gray_start(l, 0.5f, 1.0f, 16, 110);
-    l->f00 = 0.65f;
-    l->f04 = 0.65f;
+    l->start[0] = 0.65f;
+    l->start[1] = 0.65f;
 
     effect_set_map_color_mod(1);
 

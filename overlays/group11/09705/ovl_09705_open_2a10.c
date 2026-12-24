@@ -1,15 +1,12 @@
+#include "looping_particle.h"
 /* Battle-effect overlay 09705: 0x01B02A10..0x01B02B7C */
-#include "particle_runtime.h"
 #include "externs.h"
 
 extern float g_first_sparkle_positions[][4];
 extern float g_second_sparkle_positions[][4];
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_sparkle_parts[];
 extern char g_msg_s1_kirakira_init[];
 
-void sceVu0CopyVector(float *, float *);
 int celestial_mirror_find_active_slot(void);
 int effect_debug_log(char *, ...);
 void effect_debug_error(char *);
@@ -33,22 +30,12 @@ int celestial_mirror_sparkle_init(Slot80 *p)
         sceVu0CopyVector(&p->pose.position.x, g_second_sparkle_positions[slot]);
     }
     if ((u32)(slot - 2) < 4) {
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = -0x4000;
-        p->pose.angles[3] = 1;
+        SetPartAngles(p, 0, 0, -0x4000);
     } else if ((u32)(slot - 12) < 2) {
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0x4718;
-        p->pose.angles[2] = 0x4718;
-        p->pose.angles[3] = 1;
+        SetPartAngles(p, 0, 0x4718, 0x4718);
     } else {
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
+        SetPartAngles(p, 0, 0, 0);
     }
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.127597004f;
-    p->pose.scale[3] = 1.0f;
+    SetPartScale(p, 0.127597004f);
     return 1;
 }

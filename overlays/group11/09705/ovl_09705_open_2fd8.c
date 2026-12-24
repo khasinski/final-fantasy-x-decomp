@@ -1,51 +1,28 @@
-#include "p8_particle_setup.h"
 /* Battle-effect overlay 09705: 0x01B02FD8..0x01B032A0 */
-#include "particle_runtime.h"
+#include "particle_scene_setup.h"
 #include "timed_effect.h"
 
-#include "ovl_resident.h"
 extern void *g_pppPacketPtr;
 
-extern T6_PrOps g_particle_prop_ops[];
 extern int g_effect_timeline_counts[14];
 extern void *g_effect_timelines[14];
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
-extern void *g_particle_heap_buf;
-extern void *g_ppp_packet_buf;
-extern int g_effect_id;
-extern void *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern TtRing g_tt_scenes[14];
 extern char g_msg_op_effect_init[];
 extern char g_msg_effect_terminate_time[];
-extern u8 g_effect_oef2_data[];
-extern u8 g_work_mem[];
 
 void celestial_mirror_update_weapon_rings(void);
 int effect_debug_log(char *, ...);
 void timed_effect_ring_init(TtRing *, void *, int);
-int celestial_mirror_effect_init(int a0)
+int celestial_mirror_effect_init(int effectId)
 {
-    int arg0 = a0;
-    u8 *mem;
     int i;
 
     effect_debug_log(g_msg_op_effect_init);
-    mem = g_work_mem;
-    g_particle_heap_buf = mem;
-    g_ppp_packet_buf = mem + 0x80000;
-    g_effect_oef2 = g_effect_oef2_data;
-    g_effect_id = arg0;
-    op_oef2_set2(g_effect_oef2_data);
-    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
-    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
-    _pppInitData(g_particle_cfg, g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    SetupSceneParticles(effectId);
     for (i = 0; i < 14; i++) {
         timed_effect_ring_init(&g_tt_scenes[i], g_effect_timelines[i], g_effect_timeline_counts[i]);
     }

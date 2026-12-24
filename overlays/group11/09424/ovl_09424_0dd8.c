@@ -4,6 +4,7 @@
 #include "ovl_vec.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_math.h"
 extern void desperado_blur_shake_reset(P8PObj *);
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
@@ -23,7 +24,6 @@ void desperado_shot_task(P8Task *task)
     P8Vec *start;
     Vec4 *end;
     s32 travel_frames;
-    float ang;
 
     if (shot->delay > 0) {
         shot->delay--;
@@ -67,21 +67,9 @@ void desperado_shot_task(P8Task *task)
     }
     MMI_COPY_VEC_A3(&obj->trans, shot->bullet.target);
 
-    ang = shot->bullet.object.rot.v.x + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    obj->rot.v.x = ang;
+    obj->rot.v.x = wrapped_angle(shot->bullet.object.rot.v.x + 3.1415927f);
 
-    ang = shot->bullet.object.rot.v.y + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    obj->rot.v.y = ang;
+    obj->rot.v.y = wrapped_angle(shot->bullet.object.rot.v.y + 3.1415927f);
 
     effect_task_free(task);
 }

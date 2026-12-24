@@ -8,27 +8,13 @@
 
 #include "ovl_vec.h"
 #include "externs.h"
-typedef struct Ovl09244Ctx {
-    u8 pad00[0xC0];
-    float fC0;
-    float fC4;
-    float fC8;
-    u8 padCC[0x04];
-    Vec4 pos;
-    float fE0;
-    float fE4;
-    float fE8;
-    u8 padEC[0x34];
-    int w120;
-    u8 pad124[0x0C];
-} Ovl09244Ctx;
 
 extern u8 g_particle_prop_ops[];
 extern int g_hit_particle_delay_frames[4];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
-extern Ovl09244Ctx g_hit_particles[4];
+extern P8PObj g_hit_particles[4];
 extern P8CharacterPath g_caster_paths[2];
 extern P8SoundFollower g_caster_sound_follower;
 extern P8PppMgr g_particle_mgr;
@@ -60,7 +46,7 @@ int blades_scene_init(void)
     Vec4 v2;
     u8 *buf = g_work_mem;
     P8PppMgr *mgr;
-    Ovl09244Ctx *ctx;
+    P8PObj *ctx;
     int i;
     u8 *t;
 
@@ -76,16 +62,16 @@ int blades_scene_init(void)
         particle_mgr_start(mgr, ctx, 0, g_hit_particle_delay_frames[i], 0.15f, 0,
                       (i == 3) ? particle_apply_damage : particle_apply_hit_motion_only);
         {
-            Vec4 *vp = &ctx->pos;
+            float *vp = ctx->trans.f;
             MMI_COPY_VEC_A3(vp, &v0);
         }
-        ctx->fC0 = op_random(6.2831855f);
-        ctx->fC4 = op_random(6.2831855f);
-        ctx->fC8 = op_random(6.2831855f);
-        ctx->fE0 += op_random(4.0f);
-        ctx->fE4 += op_random(3.0f);
-        ctx->fE8 += op_random(4.0f);
-        ctx->w120 = effect_target_get_chr_id(0);
+        ctx->rot.v.x = op_random(6.2831855f);
+        ctx->rot.v.y = op_random(6.2831855f);
+        ctx->rot.v.z = op_random(6.2831855f);
+        ctx->offset.v.x += op_random(4.0f);
+        ctx->offset.v.y += op_random(3.0f);
+        ctx->offset.v.z += op_random(4.0f);
+        ctx->param.chr = effect_target_get_chr_id(0);
         ctx++;
     }
 

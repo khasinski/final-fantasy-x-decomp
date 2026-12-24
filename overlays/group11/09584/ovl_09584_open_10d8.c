@@ -1,14 +1,10 @@
-#include "particle_step.h"
+#include "looping_particle.h"
 /* Battle-effect overlay 09584: 0x01B010D8..0x01B01554 */
-#include "particle_runtime.h"
 #include "ffx/chr_shade.h"
 
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_seymour_parts[];
 extern char g_msg_s1_chrfadeout_init[];
 extern char g_msg_s1_dark_init[];
@@ -57,16 +53,9 @@ int seymour_pyrefly_dark_init(Slot80 *p)
     effect_debug_log(g_msg_s1_dark_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 6), 1);
-    p->pose.position.x = 0.200000003f;
-    p->pose.position.y = -30.3999977f;
-    p->pose.position.z = 139.0f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.175595999f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, 0.200000003f, -30.3999977f, 139.0f);
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.175595999f);
     for (i = 0; i < 9; i++) {
         Ch_DrawSetSituation(g_scene_chrs[i], 1);
     }
@@ -97,9 +86,7 @@ int seymour_pyrefly_dark_close(Slot80 *p)
     for (i = 0; i < 9; i++) {
         Ch_DrawSetSituation(g_scene_chrs[i], 0);
     }
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int seymour_pyrefly_seymour_init(Slot80 *p)
@@ -108,29 +95,15 @@ int seymour_pyrefly_seymour_init(Slot80 *p)
     if (p - g_seymour_parts == 0) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 3), 1);
-        p->pose.position.x = -0.799998999f;
-        p->pose.position.y = -1.99999702f;
-        p->pose.position.z = 135.0f;
-        p->pose.position.w = 1.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.0985959992f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -0.799998999f, -1.99999702f, 135.0f);
+        SetPartAngles(p, 0, 0, 0);
+        SetPartScale(p, 0.0985959992f);
     } else {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
-        p->pose.position.x = -0.799998999f;
-        p->pose.position.y = -35.3996506f;
-        p->pose.position.z = 135.0f;
-        p->pose.position.w = 1.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.0795959979f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -0.799998999f, -35.3996506f, 135.0f);
+        SetPartAngles(p, 0, 0, 0);
+        SetPartScale(p, 0.0795959979f);
     }
     return 1;
 }

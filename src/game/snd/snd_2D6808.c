@@ -255,7 +255,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
     AtelSoundRecord *wk;
 
     if (kind == 0xFF) {
-        EE_PROTO(int (*)(void), AtelClearCameraMatrixFlag)();
+        AtelClearCameraMatrixFlag();
         mask = g_SndEventMask.cur;
         sep = SndKickFootEvent(var);
     } else {
@@ -265,7 +265,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         if (ch < 0) {
             return;
         }
-        EE_PROTO(int (*)(void), AtelClearCameraMatrixFlag)();
+        AtelClearCameraMatrixFlag();
         switch (kind) {
         case 4:
             mask = g_SndKinuMask.cur;

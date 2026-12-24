@@ -11,18 +11,18 @@
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/globals.h"
 
-void TOSortMessageWindowPriority(s16 *out);
+void TOSortMessageWindowPriority(s16 *order);
 
-void TOClearWindowSlot(s32 i)
+void TOClearWindowSlot(s32 id)
 {
-    memset(g_TOWindows[i], 0, sizeof(MenuSlot));
+    memset(g_TOWindows[id], 0, sizeof(MenuSlot));
 }
 
-void TOSetExeWindowArea(int a)
+void TOSetExeWindowArea(int area)
 {
     int i;
 
-    if (a == 0) {
+    if (area == 0) {
         for (i = 7; i >= 0; i--) {
             g_TOWindows[i] = &g_TOWindowBufA[i];
         }
@@ -33,120 +33,120 @@ void TOSetExeWindowArea(int a)
     }
 }
 
-void TOSnapWindowRect(MenuSlot *w)
+void TOSnapWindowRect(MenuSlot *window)
 {
-    w->progress = 0x1000;
-    w->cur[0] = w->target[0];
-    w->cur[1] = w->target[1];
-    w->cur[2] = w->target[2];
-    w->cur[3] = w->target[3];
+    window->progress = 0x1000;
+    window->cur[0] = window->target[0];
+    window->cur[1] = window->target[1];
+    window->cur[2] = window->target[2];
+    window->cur[3] = window->target[3];
 }
 
-MenuSlot *TOGetWindowStructAdrs(s32 idx)
+MenuSlot *TOGetWindowStructAdrs(s32 id)
 {
-    return g_TOWindows[idx];
+    return g_TOWindows[id];
 }
 
-void TOOpenWindow(int i)
+void TOOpenWindow(int id)
 {
-    MenuSlot *s = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    s->active = 1;
-    s->state = 0;
-    s->init(s);
-    s = g_TOWindows[i];
-    s->state = 1;
-    s->update = s->opening;
+    window->active = 1;
+    window->state = 0;
+    window->init(window);
+    window = g_TOWindows[id];
+    window->state = 1;
+    window->update = window->opening;
 }
 
-int TOControlWindow(int i)
+int TOControlWindow(int id)
 {
-    MenuSlot *m = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    if (m->active == 0) {
+    if (window->active == 0) {
         return 0;
     }
-    return m->update(m);
+    return window->update(window);
 }
 
-void TOCloseWindow(int i)
+void TOCloseWindow(int id)
 {
-    MenuSlot *s = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    if (s->active != 0) {
-        s->state = 3;
-        s->update = s->closing;
+    if (window->active != 0) {
+        window->state = 3;
+        window->update = window->closing;
     }
 }
 
-s16 TOGetWindowType(s32 i)
+s16 TOGetWindowType(s32 id)
 {
-    return g_TOWindows[i]->style;
+    return g_TOWindows[id]->style;
 }
 
-void TODrawWindow(int i)
+void TODrawWindow(int id)
 {
-    MenuSlot *s = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    if (s->active != 0) {
-        s->draw(s);
+    if (window->active != 0) {
+        window->draw(window);
     }
 }
 
-s32 TOSetWindowStatus(s32 i, s16 v)
+s32 TOSetWindowStatus(s32 id, s16 status)
 {
-    g_TOWindows[i]->state = v;
+    g_TOWindows[id]->state = status;
     return 0;
 }
 
-int TOGetWindowStatus(int i)
+int TOGetWindowStatus(int id)
 {
-    return g_TOWindows[i]->state;
+    return g_TOWindows[id]->state;
 }
 
-void TOSetWindowKind(int i, int v)
+void TOSetWindowKind(int id, int kind)
 {
-    MenuSlot *s = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    s->style = v;
-    TOInitWindowCallBack(s);
+    window->style = kind;
+    TOInitWindowCallBack(window);
 }
 
-void TOSetWindowRect(int i, int x, int y, int w, int h)
+void TOSetWindowRect(int id, int x, int y, int w, int h)
 {
-    MenuSlot *m = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    m->width = w;
-    m->height = h;
-    m->target[0] = x;
-    m->target[1] = y;
-    m->target[2] = x + w;
-    m->target[3] = y + h;
+    window->width = w;
+    window->height = h;
+    window->target[0] = x;
+    window->target[1] = y;
+    window->target[2] = x + w;
+    window->target[3] = y + h;
 }
 
-void _TOGetWindowRect(s32 i, s32 *x, s32 *y, s32 *w, s32 *h)
+void _TOGetWindowRect(s32 id, s32 *x, s32 *y, s32 *w, s32 *h)
 {
-    MenuSlot *s = g_TOWindows[i];
+    MenuSlot *window = g_TOWindows[id];
 
-    *x = s->target[0];
-    *y = s->target[1];
-    *w = s->width;
-    *h = s->height;
+    *x = window->target[0];
+    *y = window->target[1];
+    *w = window->width;
+    *h = window->height;
 }
 
-void TOSetWindowRGBA(s32 i, u8 a, u8 b, u8 c, u8 d)
+void TOSetWindowRGBA(s32 id, u8 r, u8 g, u8 b, u8 a)
 {
-    g_TOWindows[i]->color.c[0] = a;
-    g_TOWindows[i]->color.c[1] = b;
-    g_TOWindows[i]->color.c[2] = c;
-    g_TOWindows[i]->color.c[3] = d;
+    g_TOWindows[id]->color.c[0] = r;
+    g_TOWindows[id]->color.c[1] = g;
+    g_TOWindows[id]->color.c[2] = b;
+    g_TOWindows[id]->color.c[3] = a;
 }
 
 void TOInitLanguage(void);
 
 void TOInit(void)
 {
-    void *p;
+    void *file;
     int lang;
     int i;
 
@@ -156,13 +156,13 @@ void TOInit(void)
     TOInitScreen();
     g_TOExeMessageWindowArea = 0;
     g_TOMessageWindowMode = 0;
-    p = TODVDFileReadAuto(0x12, 0);
-    TOFTCTransfer(p);
-    user_free(p, 2);
+    file = TODVDFileReadAuto(0x12, 0);
+    TOFTCTransfer(file);
+    user_free(file, 2);
     if (TOGetFFXLangSwapFlag() == 1) {
-        p = TODVDFileReadAuto(4, 0);
-        TOFTCTransfer(p);
-        user_free(p, 2);
+        file = TODVDFileReadAuto(4, 0);
+        TOFTCTransfer(file);
+        user_free(file, 2);
     }
     if (TOGetFFXLang() == 0x11 || TOGetFFXLang() == 0x12) {
         lang = 4;
@@ -408,7 +408,7 @@ extern s16 g_TOHelpTextOfsY;
 
 void TOSeqInitParam(void)
 {
-    s16 dummy;
+    s16 unusedH;
 
     TOSeqGetColor(1, g_TOSeqKeyColMssgWind0, &g_TOSeqWindowColor0);
     TOSeqGetColor(1, g_TOSeqKeyColMssgWind1, &g_TOSeqWindowColor1);
@@ -426,7 +426,7 @@ void TOSeqInitParam(void)
     TOSeqGetColorRGBA(1, g_TOSeqKeyColMenuBg, &g_TOSeqColor0R, &g_TOSeqColor0G, &g_TOSeqColor0B, &g_TOSeqColor0A);
     TOSeqGetColorRGBA(1, g_TOSeqKeyColMenuBg0, &g_TkMenuColor0R, &g_TkMenuColor0G, &g_TkMenuColor0B, &g_TkMenuColor0A);
     TOSeqGetColorRGBA(1, g_TOSeqKeyColMenuBg1, &g_TkMenuColor1R, &g_TkMenuColor1G, &g_TkMenuColor1B, &g_TkMenuColor1A);
-    TOSeqGetRect(1, g_TOSeqKeyRectNamePlt, &g_TkMenuMainBaseX, &g_TkMenuMainBaseY, &g_TOChrPlateWidth, &dummy);
+    TOSeqGetRect(1, g_TOSeqKeyRectNamePlt, &g_TkMenuMainBaseX, &g_TkMenuMainBaseY, &g_TOChrPlateWidth, &unusedH);
     TOSeqGetNum(1, g_TOSeqKeyNumNamePltSpc, &g_TkMenuMainRowStep);
     TOSeqGetColor(1, g_TOSeqKeyColNamePlt0, &g_TOChrPlateColor0);
     TOSeqGetColor(1, g_TOSeqKeyColNamePlt1, &g_TOChrPlateColor1);
@@ -442,17 +442,17 @@ void TOSeqInitParam(void)
     TOSeqGetColor(1, g_TOSeqKeyColComPlt1, &g_TOMesBoxColor1);
     TOSeqGetNum(1, g_TOSeqKeyNumComPltSpc, &g_MenuMainOptionRowStep);
     TOSeqGetPoint(1, g_TOSeqKeyPosComStr, &g_TOSeqComStrX, &g_TOSeqComStrY);
-    TOSeqGetRect(1, g_TOSeqKeyRectHelpSubPlt, &g_TOHelpWinX, &g_TOHelpWinY, &g_TOHelpWinW, &dummy);
+    TOSeqGetRect(1, g_TOSeqKeyRectHelpSubPlt, &g_TOHelpWinX, &g_TOHelpWinY, &g_TOHelpWinW, &unusedH);
     TOSeqGetColor(1, g_TOSeqKeyColHelpSubPlt0, &g_TOHelpWinColor0);
     TOSeqGetColor(1, g_TOSeqKeyColHelpSubPlt1, &g_TOHelpWinColor1);
-    TOSeqGetRect(1, g_TOSeqKeyRectHelpPlt, &g_TOHelpPlateX, &g_TOHelpPlateY, &g_TOHelpPlateW, &dummy);
+    TOSeqGetRect(1, g_TOSeqKeyRectHelpPlt, &g_TOHelpPlateX, &g_TOHelpPlateY, &g_TOHelpPlateW, &unusedH);
     TOSeqGetColor(1, g_TOSeqKeyColHelpPlt0, &g_TOHelpPlateColor0);
     TOSeqGetColor(1, g_TOSeqKeyColHelpPlt1, &g_TOHelpPlateColor1);
     TOSeqGetPoint(1, g_TOSeqKeyPosHelpStr, &g_TOHelpTextOfsX, &g_TOHelpTextOfsY);
-    TOSeqGetRect(1, g_TOSeqKeyRectPlaceSubPlt, &g_TkMenuMainPlateAX, &g_TkMenuMainPlateAY, &g_TkMenuMainPlateAW, &dummy);
+    TOSeqGetRect(1, g_TOSeqKeyRectPlaceSubPlt, &g_TkMenuMainPlateAX, &g_TkMenuMainPlateAY, &g_TkMenuMainPlateAW, &unusedH);
     TOSeqGetColor(1, g_TOSeqKeyColPlaceSubPlt0, &g_TkMenuMainPlateAColor0);
     TOSeqGetColor(1, g_TOSeqKeyColPlaceSubPlt1, &g_TkMenuMainPlateAColor1);
-    TOSeqGetRect(1, g_TOSeqKeyRectPlacePlt, &g_TkMenuMainPlateBX, &g_TkMenuMainPlateBY, &g_TkMenuMainPlateBW, &dummy);
+    TOSeqGetRect(1, g_TOSeqKeyRectPlacePlt, &g_TkMenuMainPlateBX, &g_TkMenuMainPlateBY, &g_TkMenuMainPlateBW, &unusedH);
     TOSeqGetColor(1, g_TOSeqKeyColPlacePlt0, &g_TkMenuMainPlateBColor0);
     TOSeqGetColor(1, g_TOSeqKeyColPlacePlt1, &g_TkMenuMainPlateBColor1);
     TOSeqGetPoint(1, g_TOSeqKeyPosPlaceShape, &g_TkMenuMainPlateBIconOfsX, &g_TkMenuMainPlateBIconOfsY);
@@ -504,11 +504,11 @@ void TOSeqInitParam(void)
     TOSeqGetNum(2, g_TOSeqKeyDum60, &g_TOSeqNumDum60);
 }
 
-void TOSetExeMessageWindowArea(int a)
+void TOSetExeMessageWindowArea(int area)
 {
     int i;
 
-    if (a == 0) {
+    if (area == 0) {
         for (i = 7; i >= 0; i--) {
             g_TOMessageWindows[i] = &g_TOMessageWindowBufA[i];
         }
@@ -517,12 +517,13 @@ void TOSetExeMessageWindowArea(int a)
             g_TOMessageWindows[i] = &g_TOMessageWindowBufB[i];
         }
     }
-    TOStoreExeMessageWindowArea(a);
-    TOSetExeWindowArea(a);
-    TOSetExeMessageArea(a);
+    TOStoreExeMessageWindowArea(area);
+    TOSetExeWindowArea(area);
+    TOSetExeMessageArea(area);
 }
 
-void func_0020A758(void) {
+void func_0020A758(void)
+{
 }
 
 s32 TOGetInternationalBaseDicType(void)
@@ -546,9 +547,9 @@ s32 TOGetExeMessageWindowArea(void)
     return g_TOExeMessageWindowArea;
 }
 
-void TOStoreExeMessageWindowArea(s32 v)
+void TOStoreExeMessageWindowArea(s32 area)
 {
-    g_TOExeMessageWindowArea = v;
+    g_TOExeMessageWindowArea = area;
 }
 
 void TOInitSceneMessageWindow(void)
@@ -565,57 +566,58 @@ void TOInitSceneMessageWindow(void)
     }
 }
 
-void TOTermNop(void) {
+void TOTermNop(void)
+{
 }
 
-void TOInitMessageWindow(int i)
+void TOInitMessageWindow(int id)
 {
-    memset(g_TOMessageWindows[i], 0, 0x1C);
-    R4PT(i)->window = TOGetWindowStructAdrs(i);
-    R4PT(i)->message = _TOGetMessageStructAdrs(i);
-    R4PT(i)->input = _TOGetSelectStructAdrs(i);
-    memset(R4PT(i)->window, 0, 0x5C);
-    TOInitMessage(i);
-    R4PT(i)->window->id = i;
-    R4PT(i)->message->id = i;
-    g_TOMessageWindows[i]->priority = -1;
-    R4PT(i)->message->handlePad = TOFuncPadMessageNewPage;
+    memset(g_TOMessageWindows[id], 0, sizeof(R4Ptrs));
+    R4PT(id)->window = TOGetWindowStructAdrs(id);
+    R4PT(id)->message = _TOGetMessageStructAdrs(id);
+    R4PT(id)->input = _TOGetSelectStructAdrs(id);
+    memset(R4PT(id)->window, 0, sizeof(MenuSlot));
+    TOInitMessage(id);
+    R4PT(id)->window->id = id;
+    R4PT(id)->message->id = id;
+    g_TOMessageWindows[id]->priority = -1;
+    R4PT(id)->message->handlePad = TOFuncPadMessageNewPage;
 }
 
-void TOOpenMessageWindow(int w)
+void TOOpenMessageWindow(int id)
 {
-    g_TOMessageWindows[w]->active = 1;
-    TOOpenWindow(w);
-    TOOpenMessage(w);
+    g_TOMessageWindows[id]->active = 1;
+    TOOpenWindow(id);
+    TOOpenMessage(id);
 }
 
-void TOCloseMessageWindow(int i)
+void TOCloseMessageWindow(int id)
 {
-    TOCloseWindow(i);
-    TOCloseMessage(i);
+    TOCloseWindow(id);
+    TOCloseMessage(id);
 }
 
-void TOClearMessageSlot(int i)
+void TOClearMessageSlot(int id)
 {
-    R4PT(i)->window->active = 0;
-    R4PT(i)->message->open = 0;
-    R4PT(i)->input->b0 = 0;
-    R4PT(i)->window->state = 0;
-    R4PT(i)->message->state = 0;
-    R4PT(i)->input->state = 0;
+    R4PT(id)->window->active = 0;
+    R4PT(id)->message->open = 0;
+    R4PT(id)->input->b0 = 0;
+    R4PT(id)->window->state = 0;
+    R4PT(id)->message->state = 0;
+    R4PT(id)->input->state = 0;
 }
 
 void TOControlMessageWindow(void)
 {
     int i;
-    int r;
+    int changed;
 
     TOGetPadStatus();
     for (i = 0; i < 8; i++) {
         if (g_TOMessageWindows[i]->active != 0) {
-            r = TOControlWindow(i);
+            changed = TOControlWindow(i);
             TOControlMessage(i);
-            if (r != 0) {
+            if (changed != 0) {
                 TOSetMessageFunc(i, R4PT(i)->window->state);
             }
             if (g_TOMessageWindows[i]->hasFocus == 1) {
@@ -627,14 +629,14 @@ void TOControlMessageWindow(void)
 
 void TODrawMessageWindow(void)
 {
-    s16 area[8];
+    s16 order[8];
     int i;
 
     TOSetAddPkt();
     TOTransTexture();
     TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
     TOOpenPktbuff();
-    TOSortMessageWindowPriority(area);
+    TOSortMessageWindowPriority(order);
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
@@ -663,13 +665,13 @@ void TODrawMessageWindow(void)
 void TOControlMessageWindowForMenu(void)
 {
     int i;
-    int r;
+    int changed;
 
     for (i = 0; i < 8; i++) {
         if (g_TOMessageWindows[i]->active != 0) {
-            r = TOControlWindow(i);
+            changed = TOControlWindow(i);
             TOControlMessage(i);
-            if (r != 0) {
+            if (changed != 0) {
                 TOSetMessageFunc(i, R4PT(i)->window->state);
             }
             if (g_TOMessageWindows[i]->hasFocus == 1) {
@@ -681,12 +683,12 @@ void TOControlMessageWindowForMenu(void)
 
 void TODrawMessageWindowForMenu(void)
 {
-    s16 area[8];
+    s16 order[8];
     int i;
 
     TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
     TOOpenPktbuff();
-    TOSortMessageWindowPriority(area);
+    TOSortMessageWindowPriority(order);
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
@@ -727,35 +729,34 @@ void TOAllClearMessageWindow(void)
     }
 }
 
-void TOSetMessageWindowType(int i, int mode, int v)
+void TOSetMessageWindowType(int id, int kind, int flags)
 {
-    TOSetWindowKind(i, mode);
-    TOSetMessageType(i, v);
+    TOSetWindowKind(id, kind);
+    TOSetMessageType(id, flags);
 }
 
-void TOSetMessageWindowPosition(int i, int align, int x, int y)
+void TOSetMessageWindowPosition(int id, int align, int x, int y)
 {
-    int k;
+    int style;
     s16 w;
     s16 h;
-    int maxy;
-    int tw;
-    int th;
+    int textW;
+    int textH;
 
-    R4PT(i)->align = align;
-    R4PT(i)->x = x;
-    R4PT(i)->y = y;
-    R4PT(i)->message->align = align;
-    R4PT(i)->message->posX = x;
-    R4PT(i)->message->posY = y;
+    R4PT(id)->align = align;
+    R4PT(id)->x = x;
+    R4PT(id)->y = y;
+    R4PT(id)->message->align = align;
+    R4PT(id)->message->posX = x;
+    R4PT(id)->message->posY = y;
 
-    k = R4PT(i)->window->style;
-    tw = R4PT(i)->message->w;
-    th = R4PT(i)->message->h;
-    w = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
-    h = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
-    w += tw;
-    h += th;
+    style = R4PT(id)->window->style;
+    textW = R4PT(id)->message->w;
+    textH = R4PT(id)->message->h;
+    w = g_TOMessageWindowFrameTable[style].x + g_TOMessageWindowFrameTable[style].w;
+    h = g_TOMessageWindowFrameTable[style].y + g_TOMessageWindowFrameTable[style].h;
+    w += textW;
+    h += textH;
 
     switch (align) {
     case 0:
@@ -784,10 +785,10 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
         h = MENU_CLAMP(h, 4, 0x19F);
         y = MENU_CLAMP(y, 4, 0x19B - h);
     }
-    TOPlaceMessageWindow(i, x, y, w, h);
+    TOPlaceMessageWindow(id, x, y, w, h);
 }
 
-void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h)
+void TOSetMessageWindowPositionRect(int id, int align, int x, int y, int w, int h)
 {
     switch (align) {
     case 0:
@@ -810,20 +811,20 @@ void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h
     h = MENU_CLAMP(h, 4, 0x19B);
     x = MENU_CLAMP(x, 0, 0x1FF - w);
     y = MENU_CLAMP(y, 4, 0x19B - h);
-    TOPlaceMessageWindow(i, x, y, w, h);
+    TOPlaceMessageWindow(id, x, y, w, h);
 }
 
-int TOGetMessageWindowWH(int font, u8 *text)
+int TOGetMessageWindowWH(int id, u8 *text)
 {
     s16 size[2];
-    int k = R4PT(font)->window->style;
-    s16 x = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
-    s16 y = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
+    int style = R4PT(id)->window->style;
+    s16 w = g_TOMessageWindowFrameTable[style].x + g_TOMessageWindowFrameTable[style].w;
+    s16 h = g_TOMessageWindowFrameTable[style].y + g_TOMessageWindowFrameTable[style].h;
 
-    _TOGetMessageWH(font, text, &size[0], &size[1], R4PT(font)->message->fontMode, 0);
-    x += R4PT(font)->message->textW;
-    y += R4PT(font)->message->textH;
-    return (y << 16) | x;
+    _TOGetMessageWH(id, text, &size[0], &size[1], R4PT(id)->message->fontMode, 0);
+    w += R4PT(id)->message->textW;
+    h += R4PT(id)->message->textH;
+    return (h << 16) | w;
 }
 
 void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
@@ -832,57 +833,42 @@ void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
     if (TOGetMessageWindowMode() == 1) {
         TOSetMessageArea(id, x, y, w, h);
     } else {
-        int k = R4PT(id)->window->style;
-        int dx = (s16)g_TOMessageWindowFrameTable[k].x;
-        int dy = (s16)g_TOMessageWindowFrameTable[k].y;
+        int style = R4PT(id)->window->style;
+        int dx = (s16)g_TOMessageWindowFrameTable[style].x;
+        int dy = (s16)g_TOMessageWindowFrameTable[style].y;
 
-        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)g_TOMessageWindowFrameTable[k].w), h - (dy + (s16)g_TOMessageWindowFrameTable[k].h));
+        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)g_TOMessageWindowFrameTable[style].w), h - (dy + (s16)g_TOMessageWindowFrameTable[style].h));
     }
 }
 
-void TOSetSelectMessageWindow(int i, int a, int b, int c)
+void TOSetSelectMessageWindow(int id, int cursor, int cancelCursor, int requiredChoices)
 {
-    R4PT(i)->message->inputMode = MESSAGE_INPUT_CHOICE;
-    R4PT(i)->input->state = 0;
-    R4PT(i)->input->cursor = a;
-    R4PT(i)->input->cancelCursor = b;
-    R4PT(i)->input->choiceCount = 0;
-    R4PT(i)->input->requiredChoices = c;
-    R4PT(i)->message->handlePad = TOFuncPadMessageSelect;
+    R4PT(id)->message->inputMode = MESSAGE_INPUT_CHOICE;
+    R4PT(id)->input->state = 0;
+    R4PT(id)->input->cursor = cursor;
+    R4PT(id)->input->cancelCursor = cancelCursor;
+    R4PT(id)->input->choiceCount = 0;
+    R4PT(id)->input->requiredChoices = requiredChoices;
+    R4PT(id)->message->handlePad = TOFuncPadMessageSelect;
 }
 
-void TOSetInputValueMessageWindow(int i, int x, int y, int v)
+void TOSetInputValueMessageWindow(int id, int cursor, int cancelCursor, int value)
 {
-    int n;
-
-    if (x < 8) {
-        n = x;
-        if (n < 0) {
-            n = 0;
-        }
-    } else {
-        n = 7;
-    }
-    if (y < 8) {
-        if (y < 0) {
-            y = 0;
-        }
-    } else {
-        y = 7;
-    }
-    R4PT(i)->input->cursor = n;
-    R4PT(i)->input->cancelCursor = y;
-    R4PT(i)->input->initialValue = v;
-    R4PT(i)->message->handlePad = TOFuncPadMessageInputValue;
-    R4PT(i)->input->value = v;
+    cursor = MENU_CLAMP(cursor, 0, 7);
+    cancelCursor = MENU_CLAMP(cancelCursor, 0, 7);
+    R4PT(id)->input->cursor = cursor;
+    R4PT(id)->input->cancelCursor = cancelCursor;
+    R4PT(id)->input->initialValue = value;
+    R4PT(id)->message->handlePad = TOFuncPadMessageInputValue;
+    R4PT(id)->input->value = value;
 }
 
-void TOSetMessageWindowPriority(int i, int v)
+void TOSetMessageWindowPriority(int id, int priority)
 {
-    g_TOMessageWindows[i]->priority = v;
+    g_TOMessageWindows[id]->priority = priority;
 }
 
-void TOSortMessageWindowPriority(s16 *out)
+void TOSortMessageWindowPriority(s16 *order)
 {
     struct {
         s16 id;
@@ -895,11 +881,11 @@ void TOSortMessageWindowPriority(s16 *out)
         arr[i].pri = 0x7FFF;
     }
     for (i = 0; i < 8; i++) {
-        R4Ptrs *p = g_TOMessageWindows[i];
+        R4Ptrs *window = g_TOMessageWindows[i];
 
-        if (p->active == 1) {
+        if (window->active == 1) {
             arr[i].id = i;
-            arr[i].pri = p->priority;
+            arr[i].pri = window->priority;
         }
     }
     for (i = 0; i < 8; i++) {
@@ -914,25 +900,25 @@ void TOSortMessageWindowPriority(s16 *out)
             }
         }
     }
-    memset(out, -1, 0x10);
+    memset(order, -1, 0x10);
     for (i = 0; i < 8 && arr[i].id != 0x7FFF; i++) {
-        *out++ = arr[i].id;
+        *order++ = arr[i].id;
     }
 }
 
-void TOSetMessageWindowFocus(int i)
+void TOSetMessageWindowFocus(int id)
 {
     int j;
 
     for (j = 0; j < 8; j++) {
         g_TOMessageWindows[j]->hasFocus = 0;
     }
-    g_TOMessageWindows[i]->hasFocus = 1;
+    g_TOMessageWindows[id]->hasFocus = 1;
 }
 
-void TOSetMessageWindowMode(s32 v)
+void TOSetMessageWindowMode(s32 mode)
 {
-    g_TOMessageWindowMode = v;
+    g_TOMessageWindowMode = mode;
 }
 
 s32 TOGetMessageWindowMode(void)
@@ -1010,14 +996,14 @@ s32 TOGetFFXVideoMode(void)
     return g_TOVideoMode;
 }
 
-u8 *TOGetFontImageAdrs(int i)
+u8 *TOGetFontImageAdrs(int font)
 {
-    return g_TOFonts[i].pixels;
+    return g_TOFonts[font].pixels;
 }
 
-u8 *TOGetFontWidthTblAdrs(int i)
+u8 *TOGetFontWidthTblAdrs(int font)
 {
-    return g_TOFonts[i].widths;
+    return g_TOFonts[font].widths;
 }
 
 void *TOGetMenuTexAdrs(void)
@@ -1060,11 +1046,11 @@ void *TOGetSeqBattleAdrs(void)
     return &g_TOSeqBattleData;
 }
 
-void TOSwapInternationalEnvInit(int a)
+void TOSwapInternationalEnvInit(int english)
 {
-    MsSetSaveConfigEnglish(a);
+    MsSetSaveConfigEnglish(english);
     g_TOSwapEnvNBState = 0;
-    switch (a) {
+    switch (english) {
     case 1:
         g_TOSwapEnvLanguage = 4;
         break;
@@ -1100,131 +1086,131 @@ s32 TOSwapInternationalEnvExec(void)
 
 s32 TOSwapInternationalEnvExecNonBlock(void)
 {
-    s32 *st = &g_TOSwapEnvNBState;
+    s32 *state = &g_TOSwapEnvNBState;
 
-    switch (*st) {
+    switch (*state) {
     case 0:
         g_TOSwapEnvExecFlag = 1;
-        *st = 1;
+        *state = 1;
         break;
     case 1:
-        *st = 2;
+        *state = 2;
         break;
     case 2:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 0xB, TOGetMenuTexAdrs());
-        *st = 3;
+        *state = 3;
         break;
     case 3:
         if (TODVDFileReadPoll() == 0) {
-            *st = 4;
+            *state = 4;
         }
         break;
     case 4:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 0xA, TOGetBtlMenuTexAdrs());
-        *st = 5;
+        *state = 5;
         break;
     case 5:
         if (TODVDFileReadPoll() == 0) {
-            *st = 6;
+            *state = 6;
         }
         break;
     case 6:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 0xF, TOGetStrTexAdrs());
-        *st = 7;
+        *state = 7;
         break;
     case 7:
         if (TODVDFileReadPoll() == 0) {
-            *st = 8;
+            *state = 8;
         }
         break;
     case 8:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 0xE, TOGetIconTexAdrs());
-        *st = 9;
+        *state = 9;
         break;
     case 9:
         if (TODVDFileReadPoll() == 0) {
-            *st = 10;
+            *state = 10;
         }
         break;
     case 10:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 8, TOGetClutPackAdrs());
-        *st = 11;
+        *state = 11;
         break;
     case 11:
         if (TODVDFileReadPoll() == 0) {
-            *st = 12;
+            *state = 12;
         }
         break;
     case 12:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 6, g_TOChangeMacroBuf);
-        *st = 13;
+        *state = 13;
         break;
     case 13:
         if (TODVDFileReadPoll() == 0) {
-            *st = 14;
+            *state = 14;
         }
         break;
     case 14:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 5, TOGetFFXToAlbhedTblAdrs());
-        *st = 15;
+        *state = 15;
         break;
     case 15:
         if (TODVDFileReadPoll() == 0) {
-            *st = 16;
+            *state = 16;
         }
         break;
     case 16:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 7, g_TOSjisConvTable);
-        *st = 17;
+        *state = 17;
         break;
     case 17:
         if (TODVDFileReadPoll() == 0) {
-            *st = 18;
+            *state = 18;
         }
         break;
     case 18:
         TOSeqInitAllScene(2);
-        *st = 19;
+        *state = 19;
         /* fallthrough */
     case 19:
         TODVDFileStartRead(g_TOSwapEnvLanguage, 0x16, g_TOSeqBattleData);
-        *st = 20;
+        *state = 20;
         break;
     case 20:
         if (TODVDFileReadPoll() == 0) {
-            *st = 21;
+            *state = 21;
         }
         break;
     case 21:
         TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
         TOSeqInitParam();
-        *st = 22;
+        *state = 22;
         break;
     case 22:
-        *st = 23;
+        *state = 23;
         g_TOSwapEnvBattleReadIdx = 0;
         break;
     case 23:
         if (MsBattleReadDataNB(g_TOSwapEnvBattleReadIdx) != 0) {
-            *st = 24;
+            *state = 24;
         } else {
-            *st = 26;
+            *state = 26;
         }
         break;
     case 24:
         if (GetCD()->f8(1) == 0) {
-            *st = 25;
+            *state = 25;
         }
         break;
     case 25:
-        *st = 23;
+        *state = 23;
         g_TOSwapEnvBattleReadIdx++;
         break;
     case 26:
-        *st = 27;
+        *state = 27;
         break;
     case 27:
-        *st = 28;
+        *state = 28;
         break;
     case 28:
         g_TOSwapEnvDone = 1;
@@ -1246,19 +1232,19 @@ s32 TOGetSwapEnvExecFlag(void)
 
 int TOGetMenuLangFileGroup(void)
 {
-    int r = TOGetFFXLangSwapFlag();
+    int swapFlag = TOGetFFXLangSwapFlag();
 
-    if (r == 1 && MsGetSaveConfigEnglish() == r) {
+    if (swapFlag == 1 && MsGetSaveConfigEnglish() == swapFlag) {
         return 4;
     }
     return 0x12;
 }
 
-void TOSwapInternationalEnvInitMenu(int a)
+void TOSwapInternationalEnvInitMenu(int english)
 {
-    MsSetSaveConfigEnglish(a);
+    MsSetSaveConfigEnglish(english);
     g_TOSwapEnvMenuState = 0;
-    switch (a) {
+    switch (english) {
     case 1:
         g_TOSwapEnvMenuLanguage = 4;
         break;
@@ -1271,22 +1257,22 @@ void TOSwapInternationalEnvInitMenu(int a)
 
 int TOSwapInternationalEnvExecMenu(void)
 {
-    s32 *st = &g_TOSwapEnvMenuState;
+    s32 *state = &g_TOSwapEnvMenuState;
 
-    switch (*st) {
+    switch (*state) {
     case 0:
-        *st = 1;
+        *state = 1;
         break;
     case 1:
-        *st = 2;
+        *state = 2;
         break;
     case 2:
         TODVDFileStartRead(g_TOSwapEnvMenuLanguage, 0xD, MENU_ATEL_TEXT);
-        *st = 3;
+        *state = 3;
         break;
     case 3:
         if (TODVDFileReadPoll() == 0) {
-            *st = 6;
+            *state = 6;
         }
         break;
     case 6:

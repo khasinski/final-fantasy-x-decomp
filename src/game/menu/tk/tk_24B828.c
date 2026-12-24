@@ -10,12 +10,8 @@
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_vector.h"
 #include "ffx/status_history.h"
-Task *TkMenuOpenNameEntryWindow(int a, int b);
-int TkMenuGetArmor(int idx);
 extern u16 g_TkMenuUseItemId;
-int TkMenuGetWeapon(int idx);
-void Menu_DrawWeaponAbilities(int x, int y, void *weapon);
-void TkMn2DrawScissorWipeY(int a, int b, int c, int d);
+void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *weapon);
 
 void MenuItem_LoadTargetIconPos(void)
 {
@@ -345,7 +341,6 @@ void MenuItem_GearWindowCtrl(Task *window) {
     }
 }
 
-void TkMn2DrawCommonPlateL(FlagRec *);
 
 void MenuItem_DrawGearInfo(Task *t) {
     u8 *buf;
@@ -1130,16 +1125,7 @@ extern u32 g_MenuItemTargetBackColor0;
 extern u32 g_MenuItemTargetBackColor1;
 extern u32 g_MenuItemTargetFrameColor0;
 extern u32 g_MenuItemTargetFrameColor1;
-void TkVU1SyncPath(void);
-void TOMenuOpenPktBuffTmp(void);
-void TOMenuDrawKickTmp(void);
-int MenuMn2_Ease(int a, int b);
-void TOSeqGetPoint(int a, const char *name, s16 *out0, s16 *out1);
-void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1);
-void TOMkpShapeXY(int id, int x, int y);
-void TOMkpValueFont3d80(int val, int x, int y, int a3);
 int TkMenuGetFrameCount(void);
-int MenuPlayer_DamageClass(int chr);
 
 void MenuItem_TargetWindowDraw(Task *t)
 {

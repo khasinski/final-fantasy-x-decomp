@@ -4,13 +4,8 @@
 #include "ovl_resident.h"
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
-typedef struct S33B8Count {
-    s32 s00;
-    s32 count;
-} S33B8Count;
-
 extern ParticleScene9351 *g_scene_work;
-extern S33B8Count g_targets;
+extern P8Targets g_targets;
 extern void hellfire_targets_lift_task(P8Task *);
 
 extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);

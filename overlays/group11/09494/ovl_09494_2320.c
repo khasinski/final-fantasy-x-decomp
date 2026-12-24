@@ -6,7 +6,7 @@
 void blitz_ace_uw_ascend_start(void)
 {
     float offset[4];
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     copy_vec(&w->pathStart, &w->casterPosition);
     copy_vec(&w->pathEnd, &w->casterPosition);

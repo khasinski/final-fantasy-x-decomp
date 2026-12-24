@@ -1,13 +1,9 @@
 #include "animated_particle_slot.h"
+#include "p8_types.h"
 /* 09349 particle spawner callback (400 B). */
 
 #include "vu0.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    u8 pad00[0xD0];
-    u8 pos[0x10];
-} Ovl09349Obj_11a0;
 
 extern u8 g_ovl_mgr[];
 
@@ -15,9 +11,9 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void meteor_strike_emit_sparks_cb(Ovl09349Obj_11a0 *obj)
+void meteor_strike_emit_sparks_cb(P8PObj *obj)
 {
-    u8 *pos = obj->pos;
+    float *pos = obj->trans.f;
     int i;
 
     for (i = 0; i < 4; i++) {

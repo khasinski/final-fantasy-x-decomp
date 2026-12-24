@@ -53,7 +53,7 @@ extern s32 g_SgCameraFrameCount;
 extern float g_SgCameraDistance;
 extern float g_SgCameraDistanceTarget;
 
-s32 TOGetMessageInputValue(s32 v);
+s32 TOGetMessageInputValue(s32 id);
 s32 Math_AngleTo15Bits(float v);
 s32 Math_AngleTo12Bits(float v);
 float Math_AngleFrom15Bits(int a);
@@ -112,7 +112,7 @@ void TOInitSceneMessageWindow(void);
 void AtelEventRemove(void);
 void Sg_MemCheck(s32 a, void *b, s32 c);
 extern u8 g_TkMemCheckFileName[];
-void TOSetAlbhedFlg(int v);
+void TOSetAlbhedFlg(int primer);
 extern s8 g_SgExecSpecialEnable;
 void Sg_PlayerSetSpeed(s32 a, float v);
 void AtelSetMoveArrivalRadius(Actor *a, s32 slot, float v);

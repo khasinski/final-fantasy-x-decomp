@@ -14,7 +14,7 @@ void draws_sword_chr_glow_start(EgoFadeModel *work, EgoChr *caster, EgoStdMat *t
 {
     ego_task_init((EgoTask *)work, draws_sword_chr_glow_task, work);
     ego_task_push_back(&g_task_tag, (EgoTask *)work);
-    ego_chr_ovr_init(&work->draw, &g_effect_root, caster, transform, op_oef2_a_get(g_effect_oef2, 2, 10));
+    ego_chr_ovr_init(&work->draw, &g_effect_root, caster, transform, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 10));
     ego_chr_ovr_build_mdc(&work->draw, buffer, size, 0xF0000, 0xBB800, 2, g_SgPacketPtr, 1);
 
     work->target = caster;

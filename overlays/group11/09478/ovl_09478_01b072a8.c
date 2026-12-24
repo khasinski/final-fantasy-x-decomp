@@ -1,7 +1,7 @@
 #include "paired_scene.h"
 #include "vu0.h"
 
-extern Scene9478 *g_state_ptr;
+extern Scene9478 *g_scene;
 extern void zanmato_blade_draw_task(P8Task *);
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -10,7 +10,7 @@ extern void effect_task_enqueue(P8Task *);
 
 void zanmato_blade_draw_start(void)
 {
-    Scene9478 *base = g_state_ptr;
+    Scene9478 *base = g_scene;
     float *rotation;
     P8Task *p;
 

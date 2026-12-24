@@ -7966,7 +7966,7 @@ MenuKaizou_AddAbility 0x231740 0x3c
 MenuKaizou_BuildItemList 0x231780 0x3c
 MenuEquip_IsSelectable 0x2317c0 0x80
 UpdateGearCustomizationMenuState 0x231840 0x588
-MenuKaizou_WeaponByte4 0x231dc8 0x48
+MenuKaizou_WeaponOwner 0x231dc8 0x48
 MenuKaizou_DrawStatusBG 0x231e10 0x58
 MenuKaizou_DrawRow 0x231e68 0x11c
 MenuKaizou_DrawRows 0x231f88 0xa0
@@ -8567,7 +8567,7 @@ TOMenuDrawTimer 0x24ad20 0x114
 TkMenuMainGetOptionMenu 0x24ae38 0x18
 TkMenuMainGetOptionEnabled 0x24ae50 0x18
 TkMenuMainGetMaxOptions 0x24ae68 0xc
-MenuMain_OptionY 0x24ae78 0x18
+MenuMain_OptionPlayerSelect 0x24ae78 0x18
 MenuMain_UpdateCmdWindow 0x24ae90 0xd8
 MenuMain_DrawOptionRow 0x24af68 0x1d8
 MenuMain_DrawCmdWindow 0x24b140 0xdc

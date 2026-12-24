@@ -76,11 +76,12 @@ s32 TkGetThreadId(s32 mode) {
     return g_TkThreadIds[mode];
 }
 
-void TkSetThreadFunc(s32 mode, void (*v)(void)) {
+int TkSetThreadFunc(s32 mode, void (*v)(void)) {
     if (mode < 3) {
         mode = W10_CLAMP_IDX(mode);
         g_TkThreadFuncs[mode] = v;
     }
+    NO_RESULT;
 }
 
 void (*TkGetThreadFunc(s32 mode))(void) {

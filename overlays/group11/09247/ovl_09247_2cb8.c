@@ -1,40 +1,19 @@
-#include "common.h"
-#include "ego_init.h"
+#include "scene.h"
 #include "ovl_resident.h"
 #include "externs.h"
-
-typedef struct {
-    EgoTask task;        /* 0x000 */
-    u8 pad018[8];
-    EgoVec s020;         /* 0x020 (v at 0x040..0x04C) */
-    EgoVec s050;         /* 0x050 (v at 0x070..0x07C) */
-    EgoVec s080;         /* 0x080 (v at 0x0A0..0x0AC) */
-    EgoIVec s0B0;        /* 0x0B0 (v at 0x0D0..0x0DC) */
-    EgoStdMat s0E0;      /* 0x0E0 */
-    EgoStdMat s230;      /* 0x230 */
-    EgoNdPart s380;      /* 0x380 */
-    int w480;            /* 0x480 */
-    float f484;          /* 0x484 */
-    float f488;          /* 0x488 */
-    u8 pad48C[8];
-    float f494;          /* 0x494 */
-    u8 pad498[0x10];
-    int w4A8;            /* 0x4A8 */
-    int w4AC;            /* 0x4AC */
-} Obj9247;
 
 extern EgoVec g_ego_unit_scale;
 extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern void meteor_rock_task(EgoTaskCall *);
 
-void meteor_rock_start(Obj9247 *obj, void *a1, int a2, int a3, int a4)
+void meteor_rock_start(MeteorRock *obj, void *a1, int a2, EgoChr **a3, int a4)
 {
     ego_task_init(&obj->task, meteor_rock_task, obj);
     ego_task_push_back((EgoTaskTag *)g_task_tag, &obj->task);
 
-    obj->w480 = a3;
-    obj->w4A8 = a4;
+    obj->targets = a3;
+    obj->targetCount = a4;
 
     ego_vec_init(&obj->s050, (EgoNode *)g_scene_root);
     sceVu0CopyVector(&obj->s050.v.x, a1);
@@ -80,5 +59,5 @@ void meteor_rock_start(Obj9247 *obj, void *a1, int a2, int a3, int a4)
         (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 2
     );
 
-    obj->w4AC = 0;
+    obj->state = 0;
 }
