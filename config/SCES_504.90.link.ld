@@ -1349,7 +1349,7 @@ SECTIONS
         . = 0x5743d0 - 0x568f00;
         build/src/game/particle/eiProg/pppYanagi.c.o(.rodata.cjt1)
         . = 0x5743e8 - 0x568f00;
-        build/build/cut/piece_005743E8_005743E8.s.o(.rodata)
+        build/src/game/particle/ke_2803C0.c.o(.rodata)
         . = 0x574408 - 0x568f00;
         build/src/game/particle/eiProg/ppp_2856F0.c.o(.rodata)
         . = 0x574418 - 0x568f00;
@@ -1659,3 +1659,7 @@ D_0056F8D8 = 0x56f8d8;
 g_KeDirAnglePiRotZ = 0x574408;
 g_KeDirAnglePiRotX = 0x574410;
 g_pppKeHitChkPxBMinTime = 0x5744a8;
+g_pppKeThAnglePi = 0x5743e8;
+g_pppKeThAngleDegToRad = 0x5743f0;
+g_KeBornPtOriTimedPiRotZ = 0x5743f8;
+g_KeBornPtOriTimedPiRotX = 0x574400;

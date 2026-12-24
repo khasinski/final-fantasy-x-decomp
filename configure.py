@@ -44,10 +44,18 @@ C_RODATA = json.load(open("config/c_rodata.json")) if os.path.exists("config/c_r
 C_PIECES = {}
 C_SKIP_PIECES = set()
 _layout_pieces = {l.split()[1] for l in open("config/rodata_layout.txt")}
+
+
+def longer(piece, end):
+    """Does the splat piece have data (more than zero words of padding) at end or behind it?"""
+    path = f"asm/data/rodata/{piece}.s"
+    return os.path.exists(path) and any(int(a, 16) >= end for a in re.findall(r"/\* [0-9A-F]+ ([0-9A-F]{8})(?! 0{8} )", open(path).read()))
+
+
 for _unit, _v in C_RODATA.items():
     _plist = _v["piece"] if isinstance(_v["piece"], list) else [_v["piece"]]
-    if _plist[0] not in _layout_pieces:
-        # inside a longer piece of an older split: cut out of it like a newlib section
+    if _plist[0] not in _layout_pieces or longer(_plist[-1], _v["address"] + _v["size"]):
+        # inside or at the start of a longer piece of an older split: cut out of it like a newlib section
         NEWLIB.append((_unit, ".rodata", _v["address"], _v["size"]))
         continue
     C_PIECES[_plist[0]] = (_unit, _v)

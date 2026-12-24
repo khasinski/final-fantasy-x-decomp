@@ -1315,9 +1315,6 @@ typedef struct KeThWorkReset {
     u64 h70[4];
 } KeThWorkReset;
 
-extern double g_pppKeThAnglePi;
-extern double g_pppKeThAngleDegToRad;
-
 void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
 {
     u8 mat[0x40];
@@ -1385,15 +1382,7 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
         sub->jitter = ev->f44;
         sub->lerp += ev->f48;
         sub->w0 += ev->f50;
-        {
-            double x = (double)(s32)ev->h54;
-            double d;
-            /* DEBT(FAKE): the original loads the literals 3.141592654 and pi / 180 from its constant pool through $at */
-            MIPS_LD_CONST_SPLIT(d, g_pppKeThAnglePi);
-            x = dpmul(x, d);
-            MIPS_LD_CONST_SPLIT(d, g_pppKeThAngleDegToRad);
-            sub->angle = dptofp(dpmul(x, d));
-        }
+        sub->angle = ev->h54 * 3.141592654 * (3.141592654 / 180.0);
         sub->depthMax = ev->b56;
         sub->mask = ev->b57;
         sub->f1C = -(sub->f0C - sub->f0C * ev->f38) / (float)sub->limit;
@@ -2208,11 +2197,6 @@ int KeBornPtAtan2(const Vec4 *v, float *out)
     return particleDirectionAngle(v, out);
 }
 
-extern double g_KeBornPtOriTimedPiRotZ;
-extern double g_KeBornPtOriTimedPiRotX;
-double dpdiv(double a, double b);
-int dptoli(double a);
-
 void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     const ParticleOrientationKey *ev = &event->orientation;
@@ -2247,19 +2231,12 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     v.y = vx;
     v.x = -vy;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = fptodp(ang * 32768.0f);
-        double d;
-        /* DEBT(FAKE): the original loads the literal 3.141592654 from its constant pool through $at, here and below */
-        MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotZ);
-        rot[2] = dptoli(dpdiv(x, d));
+        rot[2] = ang * 32768.0f / 3.141592654;
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
     v.y = -v.z;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = fptodp(ang * 32768.0f);
-        double d;
-        MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotX);
-        rot[0] = dptoli(dpdiv(x, d));
+        rot[0] = ang * 32768.0f / 3.141592654;
     }
     rot[1] = 0;
 }
