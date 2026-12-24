@@ -2780,19 +2780,6 @@ typedef struct {
 /* DEBT(CAST): a separate local pointer changes scheduling of the DMA setup. */
 #define MODEL_GS(spr) ((ModelGsScratch *)(spr))
 
-/* Like gsEnvQuad: single words of an A+D pair through a pointer of their own type. */
-static inline u64 gsEnvRegister(const GsEnvEntry *entry)
-{
-    const u64 *reg = &entry->ad.reg;
-    return *reg;
-}
-
-static inline u32 gsEnvLowWord(const GsEnvEntry *entry)
-{
-    const u32 *word = (const u32 *)entry->words;
-    return *word;
-}
-
 /* Draws a model over PATH3 with every vertex at the depth zValue, whatever the depth buffer holds: a packet in front
  * sets TEST, FRAME (with frameMask as write mask) and ZBUF, one behind it restores them. Only the types without light. */
 u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameMaskArg)

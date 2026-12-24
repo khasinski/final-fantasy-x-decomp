@@ -55,13 +55,19 @@ typedef struct {
     s16 count;
 } OppCmdFrameRange;
 
-u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+/* The 16-bit field that the channel in bits 12 to 14 of the flags selects */
+static inline s16 *oppAnimField(const ScriptThread *th, AnimWork *work)
 {
-    OppCmd16 *p = (OppCmd16 *)pc;
-    u16 v = p->arg;
+    return (s16 *)((u8 *)work + g_OppAnimChannelOffsetTable[(th->flags & 0x7000) >> 12]);
+}
 
-    *(u16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]) = v;
-    return pc + sizeof(*p);
+u8 *opp_anmm_scale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
+{
+    OppCmd16 *scale = (OppCmd16 *)command;
+    u16 value = scale->arg;
+
+    *oppAnimField(th, work) = value;
+    return command + sizeof(*scale);
 }
 
 static inline s32 oppRandomScaled(s32 scale)
@@ -73,152 +79,152 @@ static inline s32 oppRandomScaled(s32 scale)
 }
 
 /* Adds a random number between -arg and arg to the 16-bit field that the channel in the flags selects. */
-static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
+static inline OppCmd16 *oppAddRandomScale(ScriptThread *th, OppCmd16 *command, AnimWork *work)
 {
-    s16 *dst = (s16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]);
-    s16 value = oppRandomScaled(p->arg);
+    s16 *dst = oppAnimField(th, work);
+    s16 value = oppRandomScaled(command->arg);
 
     value += *dst;
     *dst = value;
-    return p + 1;
+    return command + 1;
 }
 
-u8 *opp_anmm_scale_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_scale_random(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd16 *p = (OppCmd16 *)pc;
-    return (u8 *)oppAddRandomScale(o, p, w);
+    OppCmd16 *p = (OppCmd16 *)command;
+    return (u8 *)oppAddRandomScale(th, p, work);
 }
 
-u8 *opp_anmm_rgba(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_rgba(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdRgba *p = (OppCmdRgba *)pc;
-    if (o->flags & 0x1000) {
-        w->velocity.parts.colorStep.half[0] = p->rg;
-        w->velocity.parts.colorStep.half[1] = p->ba;
+    OppCmdRgba *color = (OppCmdRgba *)command;
+    if (th->flags & 0x1000) {
+        work->velocity.parts.colorStep.half[0] = color->rg;
+        work->velocity.parts.colorStep.half[1] = color->ba;
     } else {
-        w->position.parts.color.half[0] = p->rg;
-        w->position.parts.color.half[1] = p->ba;
+        work->position.parts.color.half[0] = color->rg;
+        work->position.parts.color.half[1] = color->ba;
     }
-    return pc + sizeof(*p);
+    return command + sizeof(*color);
 }
 
-u8 *opp_anmm_fin(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_fin(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    w->finishMode = (s16)o->flags >> 12;
-    if (w->finishMode == 2) {
-        w->finishArgs[0] = w->position.parts.xyz[0];
-        w->finishArgs[1] = w->position.parts.xyz[1];
-        w->finishArgs[2] = w->position.parts.xyz[2];
+    work->finishMode = (s16)th->flags >> 12;
+    if (work->finishMode == 2) {
+        work->finishArgs[0] = work->position.parts.xyz[0];
+        work->finishArgs[1] = work->position.parts.xyz[1];
+        work->finishArgs[2] = work->position.parts.xyz[2];
     }
-    return pc + sizeof(u16);
+    return command + sizeof(u16);
 }
 
-u8 *opp_anmm_rgba2(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_rgba2(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdMaskedColor *cmd = (OppCmdMaskedColor *)pc;
-    OppChannelOperand *p;
-    u8 *q = w->position.parts.color.channel;
+    OppCmdMaskedColor *masked = (OppCmdMaskedColor *)command;
+    OppChannelOperand *operand;
+    u8 *channels = work->position.parts.color.channel;
     u16 mask = 0x1000;
     int i;
 
-    p = cmd->channels;
+    operand = masked->channels;
     for (i = 0; i < 4; i++) {
-        if ((s16)o->flags & mask) {
-            q[i] = p->value;
-            p++;
+        if ((s16)th->flags & mask) {
+            channels[i] = operand->value;
+            operand++;
         }
         mask <<= 1;
     }
-    return (u8 *)p;
+    return (u8 *)operand;
 }
 
-u8 *opp_anmm_sloop(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_sloop(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd8 *p = (OppCmd8 *)pc;
-    w->loopCount = p->arg;
-    return pc + sizeof(*p);
+    OppCmd8 *loop = (OppCmd8 *)command;
+    work->loopCount = loop->arg;
+    return command + sizeof(*loop);
 }
 
-u8 *opp_anmm_jloop(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_jloop(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd16 *p = (OppCmd16 *)pc;
-    if (--w->loopCount != 0) {
-        return pc + p->arg;
+    OppCmd16 *jump = (OppCmd16 *)command;
+    if (--work->loopCount != 0) {
+        return command + jump->arg;
     }
-    return pc + sizeof(*p);
+    return command + sizeof(*jump);
 }
 
-OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *o, OpusPool *b, OppCmd16 *p, AnimWork *w)
+OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *th, OpusPool *pool, OppCmd16 *command, AnimWork *work)
 {
-    return oppAddRandomScale(o, p, w);
+    return oppAddRandomScale(th, command, work);
 }
 
-u8 *opp_anmm_branch_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_branch_random(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdRandomJump *p = (OppCmdRandomJump *)pc;
-    int offset = sizeof(*p);
+    OppCmdRandomJump *branch = (OppCmdRandomJump *)command;
+    int offset = sizeof(*branch);
 
-    if ((s16)oppRandomScaled(0x100) < p->threshold) {
-        offset = p->jump;
+    if ((s16)oppRandomScaled(0x100) < branch->threshold) {
+        offset = branch->jump;
     }
-    return pc + offset;
+    return command + offset;
 }
 
-u8 *opp_anmm_rgba3(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_rgba3(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdColorStep *p = (OppCmdColorStep *)pc;
-    s16 off = p->channel;
-    u8 target = p->target;
-    s8 step = p->step;
-    u8 *curp;
-    int diff;
+    OppCmdColorStep *fade = (OppCmdColorStep *)command;
+    s16 index = fade->channel;
+    u8 target = fade->target;
+    s8 step = fade->step;
+    u8 *channel;
+    int distance;
 
-    *(off + w->velocity.parts.colorStep.delta) = step;
+    *(index + work->velocity.parts.colorStep.delta) = step;
     if (step == 0) {
         step = 1;
     }
-    curp = &w->position.parts.color.channel[off];
+    channel = &work->position.parts.color.channel[index];
     if (step < 0) {
         step = -step;
     }
-    diff = target - *curp;
-    if (diff < 0) {
-        diff = -diff;
+    distance = target - *channel;
+    if (distance < 0) {
+        distance = -distance;
     }
-    o->yieldTicks = diff / (u8)step;
-    return pc + sizeof(*p);
+    th->yieldTicks = distance / (u8)step;
+    return command + sizeof(*fade);
 }
 
-u8 *opp_anmm_gw_lf(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_gw_lf(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdCopy *p = (OppCmdCopy *)pc;
-    *(float *)((u8 *)w + p->dst) = *(float *)((u8 *)opusSlotAt(r, w->subIndex) + p->src);
-    return pc + sizeof(*p);
+    OppCmdCopy *copy = (OppCmdCopy *)command;
+    *(float *)((u8 *)work + copy->dst) = *(float *)((u8 *)opusSlotAt(pool, work->subIndex) + copy->src);
+    return command + sizeof(*copy);
 }
 
-u8 *opp_anmm_gw_bscale(ScriptThread *o, OpusPool *arg1, u8 *pc, AnimWork *w)
+u8 *opp_anmm_gw_bscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdCopy *p = (OppCmdCopy *)pc;
+    OppCmdCopy *copy = (OppCmdCopy *)command;
     float *dst;
     float scale;
-    u8 off = p->dst;
+    u8 offset = copy->dst;
 
-    MsGetChrScale(o->sub->characterId, o->mC0[0]);
-    scale = o->mC0[0][1];
+    MsGetChrScale(th->sub->characterId, th->mC0[0]);
+    scale = th->mC0[0][1];
     if (scale < 0.0f) {
         scale = -scale;
     }
-    dst = (float *)((u8 *)w + off);
+    dst = (float *)((u8 *)work + offset);
     *dst *= scale;
-    return pc + sizeof(*p);
+    return command + sizeof(*copy);
 }
 
-u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_seq(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdFrameRange *p = (OppCmdFrameRange *)pc;
-    int count = p->count;
-    int first = p->first;
-    ShapeAnimation *animation = w->animation;
+    OppCmdFrameRange *range = (OppCmdFrameRange *)command;
+    int count = range->count;
+    int first = range->first;
+    ShapeAnimation *animation = work->animation;
 
     if (count == -1) {
         count = (s16)(animation->frameCount - first);
@@ -229,117 +235,112 @@ u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
         OP_RAND_INT_POSITIVE(random, count);
         count = (s16)random;
     }
-    w->control.state.frame = first + count;
-    w->control.state.frameDelay = 1;
-    return (u8 *)(p + 1);
+    work->control.state.frame = first + count;
+    work->control.state.frameDelay = 1;
+    return (u8 *)(range + 1);
 }
 
-u8 *opp_anmm_fin_en_bone5(ScriptThread *arg0, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_fin_en_bone5(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd16 *p = (OppCmd16 *)pc;
-    float parent_f;
-    s16 *tbl;
-    s16 count;
+    OppCmd16 *table = (OppCmd16 *)command;
+    float parentBone;
+    s16 *bones;
+    s16 bone;
     s32 parent;
-    s16 idx;
+    s16 choice;
     ScriptSub *sub;
 
-    tbl = (s16 *)(pc + p->arg);
-    count = *tbl;
-    sub = &r->slots.subs[w->subIndex];
-    idx = op_irandom_p(count);
-    if (idx >= count) {
-        idx = count - 1;
+    bones = (s16 *)(command + table->arg);
+    bone = *bones;
+    sub = &pool->slots.subs[work->subIndex];
+    choice = op_irandom_p(bone);
+    if (choice >= bone) {
+        choice = bone - 1;
     }
-    count = tbl[idx + 1];
-    parent = (s16)Ch_ElemGetParent(owu_chr_hd[sub->characterId], count);
-    parent_f = (float)((parent <= -1) ? 0 : parent);
-    w->finishArgs[0] = (float)count;
-    w->finishArgs[1] = parent_f;
+    bone = bones[choice + 1];
+    parent = (s16)Ch_ElemGetParent(owu_chr_hd[sub->characterId], bone);
+    parentBone = (float)((parent <= -1) ? 0 : parent);
+    work->finishArgs[0] = (float)bone;
+    work->finishArgs[1] = parentBone;
     op_random_seed();
-    w->finishArgs[2] = op_random_p(1.0f);
-    w->finishMode = 4;
-    return pc + sizeof(*p);
+    work->finishArgs[2] = op_random_p(1.0f);
+    work->finishMode = 4;
+    return command + sizeof(*table);
 }
 
-u8 *opp_anmm_fin_en_bone3x(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_fin_en_bone3x(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd16 *p = (OppCmd16 *)pc;
-    w->finishArgs[0] = p->arg;
-    w->finishMode = 5;
-    return pc + sizeof(*p);
+    OppCmd16 *bone = (OppCmd16 *)command;
+    work->finishArgs[0] = bone->arg;
+    work->finishMode = 5;
+    return command + sizeof(*bone);
 }
 
 float opus_cscale_get(int id, int flag);
 float opus_cwidth_scale_get(int id, int v);
 
-float opus_cscale_get(int id, int flag);
-float opus_cwidth_scale_get(int id, int v);
-
-u8 *opp_anmm_scale_cscale(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_scale_cscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmdScaleRange *p = (OppCmdScaleRange *)pc;
-    ScriptSub *sub = &r->slots.subs[w->subIndex];
-    int mode = o->flags & 0xE00;
-    s16 *dst = (s16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]);
-    s16 v = *dst;
-    float f = v;
+    OppCmdScaleRange *range = (OppCmdScaleRange *)command;
+    ScriptSub *sub = &pool->slots.subs[work->subIndex];
+    int mode = th->flags & 0xE00;
+    s16 *dst = oppAnimField(th, work);
+    s16 value = *dst;
+    float scaled = value;
 
     switch (mode) {
     case 0:
-        f *= opus_cscale_get(sub->characterId, o->inBattle);
+        scaled *= opus_cscale_get(sub->characterId, th->inBattle);
         break;
     case 0x400:
-        f *= opus_cwidth_scale_get(sub->characterId, o->inBattle);
+        scaled *= opus_cwidth_scale_get(sub->characterId, th->inBattle);
         break;
     case 0x800:
-        MsGetChrScale(sub->characterId, o->mC0[0]);
-        f *= o->mC0[0][1];
-        if (f < 0.0f) {
-            f = -f;
+        MsGetChrScale(sub->characterId, th->mC0[0]);
+        scaled *= th->mC0[0][1];
+        if (scaled < 0.0f) {
+            scaled = -scaled;
         }
         break;
     }
-    v = f;
-    if (v < p->minimum) {
-        v = p->minimum;
+    value = scaled;
+    if (value < range->minimum) {
+        value = range->minimum;
     }
-    if (p->maximum < v) {
-        v = p->maximum;
+    if (range->maximum < value) {
+        value = range->maximum;
     }
-    *dst = v;
-    return pc + sizeof(*p);
+    *dst = value;
+    return command + sizeof(*range);
 }
 
-u8 *opp_anmm_sword_attribute(ScriptThread *o, OpusPool *r, u8 *p, AnimWork *w)
+u8 *opp_anmm_sword_attribute(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    int i = opus_get_weapon_index_by_chrid(opusSlotAt(r, w->subIndex)->characterId);
-    int v;
+    int weapon = opus_get_weapon_index_by_chrid(opusSlotAt(pool, work->subIndex)->characterId);
+    int level;
 
-    if (!(o->flags & 0x1000)) {
-        v = g_OpusHandlePool.weaponLevel[i] + 1;
-        if (v >= 0x7F) {
-            v = 0x7F;
+    if (!(th->flags & 0x1000)) {
+        level = g_OpusHandlePool.weaponLevel[weapon] + 1;
+        if (level >= 0x7F) {
+            level = 0x7F;
         }
     } else {
-        v = g_OpusHandlePool.weaponLevel[i] - 1;
-        if (v <= 0) {
-            v = 0;
+        level = g_OpusHandlePool.weaponLevel[weapon] - 1;
+        if (level <= 0) {
+            level = 0;
         }
     }
-    g_OpusHandlePool.weaponLevel[i] = v;
-    return p + 2;
+    g_OpusHandlePool.weaponLevel[weapon] = level;
+    return command + sizeof(u16);
 }
 
-float opus_cwidth_scale_get(int id, int v);
-
-u8 *opp_anmm_gw_wscale(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_gw_wscale(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    OppCmd8 *p = (OppCmd8 *)pc;
-    u8 ofs = p->arg;
+    OppCmd8 *scale = (OppCmd8 *)command;
+    u8 offset = scale->arg;
 
-    *(float *)((u8 *)w + ofs) *= opus_cwidth_scale_get(opusSlotAt(r, w->subIndex)->characterId, o->inBattle);
-    return pc + sizeof(*p);
+    *(float *)((u8 *)work + offset) *= opus_cwidth_scale_get(opusSlotAt(pool, work->subIndex)->characterId, th->inBattle);
+    return command + sizeof(*scale);
 }
 
 /* The sprite writers share the payload. Only the standalone path supplies the DMA tag. */
@@ -367,134 +368,134 @@ typedef struct {
 
 void op_packet_add_ot_after_ppp(OpChain10 *, int, int, int);
 
-void opp_blur(ScriptThread *o, OpusPool *b)
+void opp_blur(ScriptThread *th, OpusPool *pool)
 {
-    OppSpritePacket *p = (OppSpritePacket *)b->packetCursor;
-    GsEnvPacket *g = &g_GsEnvInitPacket;
-    u16 fba = g->frame.ad.data & 0x1FF;
+    OppSpritePacket *packet = (OppSpritePacket *)pool->packetCursor;
+    GsEnvPacket *env = &g_GsEnvInitPacket;
+    u16 frameBase = env->frame.ad.data & 0x1FF;
     int x, y, w, h;
-    int xr, yb;
+    int right, bottom;
     u32 rgba;
-    ScriptSub *t;
+    ScriptSub *sub;
 
-    t = o->sub;
-    if (fba == 0) {
-        fba = 0xD00;
+    sub = th->sub;
+    if (frameBase == 0) {
+        frameBase = 0xD00;
     } else {
-        fba = 0;
+        frameBase = 0;
     }
-    p->setupTag.ul64[0] = 0x5000000000000001ULL;
-    p->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
-    p->clamp.data = 5;
-    p->clamp.reg = 8;
-    p->test.data = 0x3000D;
-    p->test.reg = 0x47;
-    p->texa.data = t->data.draw.color.channel[3];
-    p->texa.reg = 0x3B;
-    p->alpha.abcd = t->data.draw.mode.alpha.low;
-    p->alpha.fix = t->data.draw.mode.alpha.high;
-    p->alpha.reg = 0x42;
-    p->st0.s = 0.0f;
-    p->st0.t = 0.0f;
-    p->st0.q = 1.0f;
-    p->st1.s = 1.0f;
-    p->st1.t = 0.8125f;
-    p->st1.q = 1.0f;
-    p->tex0.data = 0x264120000ULL | fba;
-    p->tex0.reg = 6;
-    p->spriteTag.ul64[0] = 0x602B400000008001ULL;
-    p->spriteTag.ul64[1] = 0xE42412;
-    x = (int)(t->pos[0] * 16.0f) + 0x8000;
-    y = (int)(t->pos[1] * 16.0f) + 0x8000;
-    OPP_LOAD_FTOI0(w, t, params[0].xyz[0]);
+    packet->setupTag.ul64[0] = 0x5000000000000001ULL;
+    packet->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
+    packet->clamp.data = 5;
+    packet->clamp.reg = 8;
+    packet->test.data = 0x3000D;
+    packet->test.reg = 0x47;
+    packet->texa.data = sub->data.draw.color.channel[3];
+    packet->texa.reg = 0x3B;
+    packet->alpha.abcd = sub->data.draw.mode.alpha.low;
+    packet->alpha.fix = sub->data.draw.mode.alpha.high;
+    packet->alpha.reg = 0x42;
+    packet->st0.s = 0.0f;
+    packet->st0.t = 0.0f;
+    packet->st0.q = 1.0f;
+    packet->st1.s = 1.0f;
+    packet->st1.t = 0.8125f;
+    packet->st1.q = 1.0f;
+    packet->tex0.data = 0x264120000ULL | frameBase;
+    packet->tex0.reg = 6;
+    packet->spriteTag.ul64[0] = 0x602B400000008001ULL;
+    packet->spriteTag.ul64[1] = 0xE42412;
+    x = (int)(sub->pos[0] * 16.0f) + 0x8000;
+    y = (int)(sub->pos[1] * 16.0f) + 0x8000;
+    OPP_LOAD_FTOI0(w, sub, params[0].xyz[0]);
     w <<= 4;
-    OPP_LOAD_FTOI0(h, t, params[0].xyz[1]);
+    OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
     h *= 13;
-    p->xyz0.z = 0xF;
-    p->xyz1.z = 0xF;
-    xr = x + w;
-    yb = y + h;
+    packet->xyz0.z = 0xF;
+    packet->xyz1.z = 0xF;
+    right = x + w;
+    bottom = y + h;
     x -= w;
     y -= h;
-    p->xyz0.x = x;
-    p->xyz0.y = y;
-    p->xyz1.x = xr;
-    p->xyz1.y = yb;
-    p->xyz0.f = 0;
-    p->xyz1.f = 0;
-    rgba = t->data.draw.color.word;
+    packet->xyz0.x = x;
+    packet->xyz0.y = y;
+    packet->xyz1.x = right;
+    packet->xyz1.y = bottom;
+    packet->xyz0.f = 0;
+    packet->xyz1.f = 0;
+    rgba = sub->data.draw.color.word;
     /* the base is derived from the field, so that the offset is also right with 64-bit pointers */
-    MMI_EXPAND_U8X4_SQ((u8 *)&p->rgbaq - 0x90, 0x90, rgba);
-    p->restore.ul128 = g->test.quad;
-    op_packet_add_ot_after_ppp(&p->dma.chain, sizeof(*p) / sizeof(Qword), 0, 0);
-    p++;
-    b->packetCursor = (u8 *)p;
+    MMI_EXPAND_U8X4_SQ((u8 *)&packet->rgbaq - 0x90, 0x90, rgba);
+    packet->restore.ul128 = env->test.quad;
+    op_packet_add_ot_after_ppp(&packet->dma.chain, sizeof(*packet) / sizeof(Qword), 0, 0);
+    packet++;
+    pool->packetCursor = (u8 *)packet;
 }
 
 void *op_spr_alloc(int n);
 int sceGsSyncPath(int a, int b);
 void op_spr_free(int n);
 
-void opus_blur_path3(ScriptSub *t)
+void opus_blur_path3(ScriptSub *sub)
 {
-    OppSpritePacket *p = (OppSpritePacket *)op_spr_alloc(sizeof(OppSpritePacket));
-    GsEnvPacket *g = &g_GsEnvInitPacket;
-    u16 fba = g->frame.ad.data & 0x1FF;
+    OppSpritePacket *packet = (OppSpritePacket *)op_spr_alloc(sizeof(OppSpritePacket));
+    GsEnvPacket *env = &g_GsEnvInitPacket;
+    u16 frameBase = env->frame.ad.data & 0x1FF;
     int x, y, w, h;
-    int xr, yb;
+    int right, bottom;
     u32 rgba;
 
-    if (fba != 0) {
-        fba = 0;
+    if (frameBase != 0) {
+        frameBase = 0;
     } else {
-        fba = 0xD00;
+        frameBase = 0xD00;
     }
-    p->setupTag.ul64[0] = 0x5000000000000001ULL;
-    p->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
-    p->clamp.data = 5;
-    p->clamp.reg = 8;
-    p->test.data = 0x3000D;
-    p->test.reg = 0x47;
-    p->texa.data = t->data.draw.color.channel[3];
-    p->texa.reg = 0x3B;
-    p->alpha.abcd = t->data.draw.mode.alpha.low;
-    p->alpha.fix = t->data.draw.mode.alpha.high;
-    p->alpha.reg = 0x42;
-    p->st0.s = 0.0f;
-    p->st0.t = 0.0f;
-    p->st0.q = 1.0f;
-    p->st1.s = 1.0f;
-    p->st1.t = 0.8125f;
-    p->st1.q = 1.0f;
-    p->tex0.data = 0x264120000ULL | fba;
-    p->tex0.reg = 6;
-    p->spriteTag.ul64[0] = 0x602B400000008001ULL;
-    p->spriteTag.ul64[1] = 0xE42412;
-    x = (int)(t->pos[0] * 16.0f) + 0x8000;
-    y = (int)(t->pos[1] * 16.0f) + 0x8000;
-    OPP_LOAD_FTOI0(w, t, params[0].xyz[0]);
+    packet->setupTag.ul64[0] = 0x5000000000000001ULL;
+    packet->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
+    packet->clamp.data = 5;
+    packet->clamp.reg = 8;
+    packet->test.data = 0x3000D;
+    packet->test.reg = 0x47;
+    packet->texa.data = sub->data.draw.color.channel[3];
+    packet->texa.reg = 0x3B;
+    packet->alpha.abcd = sub->data.draw.mode.alpha.low;
+    packet->alpha.fix = sub->data.draw.mode.alpha.high;
+    packet->alpha.reg = 0x42;
+    packet->st0.s = 0.0f;
+    packet->st0.t = 0.0f;
+    packet->st0.q = 1.0f;
+    packet->st1.s = 1.0f;
+    packet->st1.t = 0.8125f;
+    packet->st1.q = 1.0f;
+    packet->tex0.data = 0x264120000ULL | frameBase;
+    packet->tex0.reg = 6;
+    packet->spriteTag.ul64[0] = 0x602B400000008001ULL;
+    packet->spriteTag.ul64[1] = 0xE42412;
+    x = (int)(sub->pos[0] * 16.0f) + 0x8000;
+    y = (int)(sub->pos[1] * 16.0f) + 0x8000;
+    OPP_LOAD_FTOI0(w, sub, params[0].xyz[0]);
     w <<= 4;
-    OPP_LOAD_FTOI0(h, t, params[0].xyz[1]);
+    OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
     h *= 13;
-    p->xyz0.z = 0xF;
-    p->xyz1.z = 0xF;
-    xr = x + w;
-    yb = y + h;
+    packet->xyz0.z = 0xF;
+    packet->xyz1.z = 0xF;
+    right = x + w;
+    bottom = y + h;
     x -= w;
     y -= h;
-    p->xyz0.x = x;
-    p->xyz0.y = y;
-    p->xyz1.x = xr;
-    p->xyz1.y = yb;
-    p->xyz0.f = 0;
-    p->xyz1.f = 0;
-    rgba = t->data.draw.color.word;
+    packet->xyz0.x = x;
+    packet->xyz0.y = y;
+    packet->xyz1.x = right;
+    packet->xyz1.y = bottom;
+    packet->xyz0.f = 0;
+    packet->xyz1.f = 0;
+    rgba = sub->data.draw.color.word;
     /* the base is derived from the field, so that the offset is also right with 64-bit pointers */
-    MMI_EXPAND_U8X4_SQ((u8 *)&p->rgbaq - 0x90, 0x90, rgba);
-    p->restore.ul128 = g->test.quad;
-    p->dma.tag = 0x7000000D;
+    MMI_EXPAND_U8X4_SQ((u8 *)&packet->rgbaq - 0x90, 0x90, rgba);
+    packet->restore.ul128 = env->test.quad;
+    packet->dma.tag = 0x7000000D;
     sceGsSyncPath(0, 0);
-    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
     sceGsSyncPath(0, 0);
-    op_spr_free(sizeof(*p));
+    op_spr_free(sizeof(*packet));
 }
