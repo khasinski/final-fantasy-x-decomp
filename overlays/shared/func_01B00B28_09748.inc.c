@@ -1,4 +1,4 @@
-/* One function shared by containers 09748, 09749: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+/* One function shared by containers 09748, 09749, 09751, 09752: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
 void SHARED_FN(OefParticleSlot *o)
 {
     if (o->effect.enabled != 0) {

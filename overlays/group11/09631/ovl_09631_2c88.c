@@ -14,30 +14,30 @@ extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void bahamut_summon_draw_fading_model(void);
 
 void bahamut_summon_descent_spin_step(void) {
-    DarkBahamutWork *w = g_scene_work;
+    DarkBahamutWork *scene = g_scene_work;
     s32 i;
 
-    w->velocity[1] -= w->target[1];
-    wrap_angle(&w->angles[1], w->velocity[1]);
+    scene->velocity[1] -= scene->target[1];
+    wrap_angle(&scene->angles[1], scene->velocity[1]);
 
-    effect_target_make_scale_rot_mtx(-1, w->model, w->angles);
-    w->position[1] += 15.0f;
+    effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
+    scene->position[1] += 15.0f;
 
     {
-        ModelTrail *p = w->set.trails;
-        for (i = 3; i >= 0; i--, p++) {
-            if (p->startColor.rgba[3] < 24) {
-                p->startColor.rgba[3]++;
+        ModelTrail *trail = scene->set.trails;
+        for (i = 3; i >= 0; i--, trail++) {
+            if (trail->startColor.rgba[3] < 24) {
+                trail->startColor.rgba[3]++;
             }
         }
     }
 }
 
-void bahamut_summon_fading_model_task(void) {
-    DarkBahamutWork *w = g_scene_work;
+void bahamut_summon_fading_model_task(P8Task *task) {
+    DarkBahamutWork *scene = g_scene_work;
 
-    if (w->set.fadeFrames > 0) {
-        w->set.fadeFrames--;
+    if (scene->set.fadeFrames > 0) {
+        scene->set.fadeFrames--;
     }
     bahamut_summon_draw_fading_model();
 }

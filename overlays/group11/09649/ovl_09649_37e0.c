@@ -17,17 +17,17 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void hellfire_rising_embers_update(void) {
     float mat[4][4];
-    float v0[4];
-    float v1[4];
-    float v2[4];
+    float center[4];
+    float spread[4];
+    float radius[4];
     ParticleScene9649 *scene = g_scene_work;
     s32 i;
 
-    v2[0] = 0.0f;
-    v2[1] = 0.0f;
-    v2[3] = 1.0f;
-    effect_targets_get_center_pos(v0);
-    v0[1] = 0.0f;
+    radius[0] = 0.0f;
+    radius[1] = 0.0f;
+    radius[3] = 1.0f;
+    effect_targets_get_center_pos(center);
+    center[1] = 0.0f;
 
     for (i = 0; i < 3; i++) {
         AnimatedParticleSlot *p = animated_particle_pool_alloc();
@@ -40,15 +40,15 @@ void hellfire_rising_embers_update(void) {
         }
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
-        v2[2] = op_random(100.0f) + op_random(50.0f);
-        sceVu0ApplyMatrix(v1, mat, v2);
-        copy_vec(p->pos, v0);
+        radius[2] = op_random(100.0f) + op_random(50.0f);
+        sceVu0ApplyMatrix(spread, mat, radius);
+        copy_vec(p->pos, center);
         p->pos[0] += op_random(50.0f);
         p->pos[1] = scene->origin[1] - op_random_p(10.0f) + 30.0f - 50.0f;
         p->pos[2] += op_random(50.0f);
-        p->velocity[0] = v1[0] * 0.005f + op_random(0.1f);
+        p->velocity[0] = spread[0] * 0.005f + op_random(0.1f);
         p->velocity[1] = op_random_p(1.0f);
-        p->velocity[2] = v1[2] * 0.005f + op_random(0.1f);
+        p->velocity[2] = spread[2] * 0.005f + op_random(0.1f);
         p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = 0.01f;
@@ -72,15 +72,15 @@ void hellfire_rising_embers_update(void) {
         }
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
-        v2[2] = op_random(100.0f) + op_random(50.0f);
-        sceVu0ApplyMatrix(v1, mat, v2);
-        copy_vec(p->pos, v0);
+        radius[2] = op_random(100.0f) + op_random(50.0f);
+        sceVu0ApplyMatrix(spread, mat, radius);
+        copy_vec(p->pos, center);
         p->pos[0] += op_random(50.0f);
         p->pos[1] = scene->origin[1] - op_random_p(10.0f) + 30.0f - 50.0f;
         p->pos[2] += op_random(50.0f);
-        p->velocity[0] = v1[0] * 0.01f + op_random(0.3f);
+        p->velocity[0] = spread[0] * 0.01f + op_random(0.3f);
         p->velocity[1] = op_random(0.15f);
-        p->velocity[2] = v1[2] * 0.01f + op_random(0.3f);
+        p->velocity[2] = spread[2] * 0.01f + op_random(0.3f);
         p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = 0.035f;

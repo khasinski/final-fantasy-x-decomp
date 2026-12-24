@@ -14,7 +14,7 @@ typedef struct TrailFlight {
     float angles[4];          /* 0x280 */
     float angularVelocity[4]; /* 0x290; [0] turns angles[0], [2] turns angles[1] */
     float velocity[4];        /* 0x2A0 */
-    float direction[4];       /* 0x2B0; written when the ball bounces off, never read */
+    float direction[4];       /* 0x2B0; set at the hit; the rebound of 09490 and 09609 tests its signs */
     SeededTrail trail;        /* 0x2C0 */
     int remaining, duration;  /* 0x510 */
     int target, index;        /* 0x518 */
@@ -36,20 +36,8 @@ typedef struct {
 } TrailVolley;
 
 typedef struct {
-    P8PObj moving, impact;
-    EffectVec position;
-    union {
-        EffectVec destination;
-        EffectVec rebound;
-    } motion;
-    EffectVec angles, angularVelocity, velocity, direction;
-    u8 pad2C0[0x250];
-    int remaining, duration, target, index;
-} BounceFlight;
-
-typedef struct {
-    BounceFlight items[16];
-    int delay, next, mode, count, completed, finished, unk5218;
+    TrailFlight items[16];
+    int delay, next, mode, count, completed, finished;
 } BounceGroup;
 
 typedef struct {

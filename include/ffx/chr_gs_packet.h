@@ -97,7 +97,7 @@ typedef struct ChrTextureUpload {
     /* 0x6C */ int clutBlocks; /* set by Ch_TextureSetClut only */
 } ChrTextureUpload;
 
-void Sg_GsloadSetBase(ChrTextureUpload *t);
+s32 Sg_GsloadSetBase(ChrTextureUpload *t);
 void Sg_GsloadInitPacket(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh);
 void Ch_TextureSetImage(ChrTextureImage *h, ChrTextureUpload *t);
 void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t);

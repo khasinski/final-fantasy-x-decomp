@@ -22,7 +22,7 @@ void thors_hammer_short_scene_task(EgoTaskCall *call)
     EgoVec *leftPos = &g_scene_vecs[5];
     EgoNdPart *impactPart = &g_scene_parts[5];
     EgoVec *handScale = &g_scene_vecs[7];
-    ThorsHammerScene *w = call->context;
+    ThorsHammerScene *work = call->context;
     EgoVec *burstScale = &g_scene_vecs[3];
     EgoVec *rightPos = &g_scene_vecs[6];
     EgoIVec *casterRot = &g_scene_rots[0];
@@ -57,14 +57,14 @@ void thors_hammer_short_scene_task(EgoTaskCall *call)
     ParticlePathTiming *thinTiming = &g_extra_arc_path_params;
 
 retry:
-    switch (w->state) {
+    switch (work->state) {
     case 0:
         if (MsGetSummonerNum(g_caster_id) == 0xFF) {
             ego_chr_init(summoner, &g_scene_root, 1, 0);
         } else {
             ego_chr_init(summoner, &g_scene_root, MsGetSummonerNum(g_caster_id), 0);
         }
-        w->state = 10;
+        work->state = 10;
         /* fallthrough */
     case 10:
         ego_bone_mat_init(bone, &g_precam_scene_root, &g_root_pos, casterRot, &g_ego_unit_scale);
@@ -83,8 +83,8 @@ retry:
         ego_th_line_init(head, &g_effect_root, arc);
         ego_th_line_init(cameraHead, &g_effect_root, arc);
         thors_hammer_short_arcs_start(&g_arcs_task, arc, thinArcs, firstTarget, lastTarget, head);
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 11:
         ego_vec_init(chargeScale, &g_scene_root);
@@ -93,7 +93,7 @@ retry:
         chargeScale->v.z = 1.0f;
         chargeScale->v.w = 0.080000006f;
         ego_std_mat_init(chargeMat, &g_scene_root, &g_root_mat, &arcOriginPos->node, casterRot, chargeScale);
-        w->state++;
+        work->state++;
         /* fallthrough */
     case 12:
         ego_vec_init(handScale, &g_scene_root);
@@ -105,22 +105,22 @@ retry:
         ego_chr_get_bone_pos(caster, g_caster_part_bones[1], &rightPos->v);
         rightPos->v.w = 1.0f;
         ego_std_mat_init(rightMat, &g_scene_root, &g_root_mat, rightPos, casterRot, handScale);
-        w->state++;
+        work->state++;
         /* fallthrough */
     case 13:
         ego_vec_init(leftPos, &g_scene_root);
         ego_chr_get_bone_pos(caster, g_caster_part_bones[0], &leftPos->v);
         leftPos->v.w = 1.0f;
         ego_std_mat_init(leftMat, &g_scene_root, &g_root_mat, leftPos, casterRot, handScale);
-        w->state = 20;
+        work->state = 20;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
-        w->stateFrames = 0;
-        w->state = 21;
+        work->stateFrames = 0;
+        work->state = 21;
         /* fallthrough */
     case 21:
-        w->state++;
+        work->state++;
         /* fallthrough */
     case 22:
         ego_vec_init(glowScale, &g_scene_root);
@@ -129,23 +129,23 @@ retry:
         glowScale->v.z = 1.0f;
         glowScale->v.w = 0.03f;
         ego_std_mat_init(glowMat, &g_scene_root, &g_root_mat, &arcOriginPos->node, casterRot, glowScale);
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 23:
-        w->state++;
+        work->state++;
         /* fallthrough */
     case 24:
-        w->state = 30;
+        work->state = 30;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
-        w->stateFrames = 0;
-        w->state = 31;
+        work->stateFrames = 0;
+        work->state = 31;
         /* fallthrough */
     case 31:
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 32:
         ego_flash_init(flash, &g_effect_root);
@@ -168,11 +168,11 @@ retry:
         handScale->v.z = 1.0f;
         handScale->v.w = 0.4f;
         leftMat->n0 = &arcOriginPos->node;
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 33:
-        w->state = 40;
+        work->state = 40;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 40:
@@ -186,26 +186,26 @@ retry:
         ego_part_init(impactPart, &g_effect_root, impactMat, g_particle_cfg, &g_particle_heap_mgr, 3);
         g_hits_task.state = 30;
         g_caster_task.state = 50;
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 41:
-        w->state++;
+        work->state++;
         /* fallthrough */
     case 42:
-        w->state++;
+        work->state++;
         /* fallthrough */
     case 43:
         g_hits_task.state = 10;
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 44:
-        w->state = 50;
+        work->state = 50;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 50:
-        w->state = 51;
+        work->state = 51;
         /* fallthrough */
     case 51:
         TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
@@ -216,14 +216,14 @@ retry:
         ego_part_init(chargePart, &g_effect_root, chargeMat, g_particle_cfg, &g_particle_heap_mgr, 4);
         ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat, &arcOriginPos->node, g_effect_oef2, 2);
         ego_se_start(&g_scene_ses[0], 0);
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         break;
     case 52:
         if (burstScale->v.w > 0.03f) {
             burstScale->v.w -= 0.001f;
         }
-        if (w->stateFrames >= 67) {
+        if (work->stateFrames >= 67) {
             g_caster_task.state = 60;
             g_arcs_task.state = 30;
             g_camera_task.state = 400;
@@ -236,7 +236,7 @@ retry:
             ego_part_init(rightPart, &g_effect_root, rightMat, g_particle_cfg, &g_particle_heap_mgr, 6);
             ego_se_init(&g_scene_ses[2], &g_scene_root, &g_root_mat, (EgoVec *)head, g_effect_oef2, 5);
             ego_se_start(&g_scene_ses[2], 0);
-            w->state++;
+            work->state++;
         }
         break;
     case 53:
@@ -245,13 +245,13 @@ retry:
             ego_part_stop(rightPart);
             ego_std_mat_detach(rightMat);
             ego_std_mat_free(rightMat);
-            w->state = 60;
+            work->state = 60;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 60:
-        w->state = 61;
+        work->state = 61;
         /* fallthrough */
     case 61:
         handScale->v.x = 1.0f;
@@ -264,33 +264,33 @@ retry:
         ego_part_init(leftPart, &g_effect_root, leftMat, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_scene_ses[1], &g_scene_root, leftMat, &g_root_pos, g_effect_oef2, 3);
         ego_se_start(&g_scene_ses[1], 0);
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         break;
     case 62:
-        if (w->stateFrames >= 8) {
+        if (work->stateFrames >= 8) {
             ego_blur_init(blur, &g_effect_root, leftPos, &g_root_mat);
             initBlurFade(blur);
             ego_blur_start_fade(blur, 0, 1.0f / 29.0f, 1.0f / 29.0f);
-            w->stateFrames = 0;
-            w->state++;
+            work->stateFrames = 0;
+            work->state++;
         }
         /* fallthrough */
     case 63:
-        if (w->stateFrames >= 30) {
+        if (work->stateFrames >= 30) {
             flash->current.r = flash->current.g = flash->current.b = 255.0f;
             flash->current.a = 0.0f;
             flash->target.r = flash->target.g = flash->target.b = 255.0f;
             flash->target.a = 128.0f;
             ego_flash_start_fade_and_detach(flash, 1.0f / 30.0f, 1);
-            w->state++;
+            work->state++;
         }
         break;
     case 64:
-        if (w->stateFrames >= 58) {
+        if (work->stateFrames >= 58) {
             ego_part_free(burstPart);
             ego_part_stop(burstPart);
-            w->state = 70;
+            work->state = 70;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -298,11 +298,11 @@ retry:
     case 70:
         g_hits_task.state = 20;
         g_camera_task.state = 700;
-        w->stateFrames = 0;
-        w->state++;
+        work->stateFrames = 0;
+        work->state++;
         break;
     case 71:
-        if (w->stateFrames > 0) {
+        if (work->stateFrames > 0) {
             ego_node_detach(&blur->node);
             ego_node_free(&blur->node);
             ego_part_free(impactPart);
@@ -321,30 +321,30 @@ retry:
             ego_th_tgt_free(firstTarget);
             ego_th_tgt_detach(lastTarget);
             ego_th_tgt_free(lastTarget);
-            w->state++;
+            work->state++;
         }
         break;
     case 72:
-        if (w->stateFrames >= 2) {
+        if (work->stateFrames >= 2) {
             flash->current.r = flash->current.g = flash->current.b = 255.0f;
             flash->current.a = 128.0f;
             flash->target.r = flash->target.g = flash->target.b = 255.0f;
             flash->target.a = 0.0f;
             ego_flash_start_fade_and_detach(flash, 0.1f, 1);
-            w->state++;
+            work->state++;
         }
         break;
     case 73:
-        if (w->stateFrames >= 75) {
+        if (work->stateFrames >= 75) {
             light->factors[0] = light->factors[1] = light->factors[2] = light->factors[3] = 1.0f;
             light->color[0] = light->color[1] = light->color[2] = 1.0f;
             ego_bg_val_start_fade_with_threshold(light, 0, 0.1f, 1.0f);
-            w->state++;
+            work->state++;
         }
         break;
     case 74:
-        if (w->stateFrames >= 90) {
-            w->state = 10000;
+        if (work->stateFrames >= 90) {
+            work->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -360,6 +360,6 @@ retry:
         break;
     }
 
-    w->stateFrames++;
-    w->totalFrames++;
+    work->stateFrames++;
+    work->totalFrames++;
 }

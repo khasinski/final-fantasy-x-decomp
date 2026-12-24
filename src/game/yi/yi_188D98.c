@@ -82,20 +82,16 @@ float yiScreff_CalcFadeLine(YiRenderWork *s) {
     return (out.y / ((208.0f / s->f68390) * 64.0f)) * 208.0f - 208.0f;
 }
 
+/* One A+D quadword. It is written through a word pointer, not through the union: the union would alias the float
+ * members of YiRenderWork, and the constants of the second packet in yiScreff_draw would be loaded too late. */
 static inline void yi_gs_ad(R2Qw *p, u64 val, int reg)
 {
-    p->w[0] = (u32)(val & 0xFFFFFFFFULL);
-    p->w[1] = (u32)(val >> 32);
-    p->w[2] = reg;
-    p->w[3] = 0;
-}
+    u32 *w = p->w;
 
-static inline void yi_gs_ad4(R2Qw *p, u32 lo, u32 hi, u32 reg)
-{
-    p->w[0] = lo;
-    p->w[1] = hi;
-    p->w[2] = reg;
-    p->w[3] = 0;
+    w[0] = (u32)(val & 0xFFFFFFFFULL);
+    w[1] = (u32)(val >> 32);
+    w[2] = reg;
+    w[3] = 0;
 }
 
 static inline u32 yi_f2u(float f)
@@ -140,13 +136,7 @@ void yiScreff_draw(YiRenderWork *s)
     int fbp;
     s32 zbp;
     R2Qw *pkt;
-    register int c680 __asm__("$4"); /* DEBT(FAKE): pinned a0 so the clamp w1 (0x680) is loaded late like the target */
-    register int eight __asm__("$11"); /* DEBT(FAKE): pinned t3 so the clamp w2 (8) is loaded early, after the lw t3 reuse */
     R2Qw *p;
-    uptr sv; /* DEBT(FAKE): copy of s, only there to build z */
-    u32 z; /* DEBT(FAKE): zero for packet 2's tag w0; see the assignment below */
-    register u32 k1 __asm__("$5"); /* DEBT(REG): k1 and k2, the constants of packet 2's tag; 5 without the two pins */
-    register u32 k2 __asm__("$6"); /* DEBT(REG): see k1 */
     int n;
     int i;
     int j;
@@ -166,7 +156,6 @@ void yiScreff_draw(YiRenderWork *s)
     float tt;
     float ss;
 
-    sv = (uptr)s;
     spr = (YiGridColumn *)0x70000000;
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
@@ -174,7 +163,7 @@ void yiScreff_draw(YiRenderWork *s)
     if (s->wC0DE0 & 1) {
         off = yiScreff_CalcFadeLine(s);
     } else {
-        fbp = 0x30000; /* DEBT(FAKE): redundant else keeps cse from skipping the block */
+        fbp = 0x30000; /* DEBT(FAKE): some second arm is needed: without one cse reuses the base of wC0DE0 for wC0E10 */
     }
     Sg_GetDBuffDC(&dbuf);
     zbp = 0x60000;
@@ -198,13 +187,6 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_ad(p++, 0x6800080000ALL, 8);
     yi_gs_ad(p++, 0x8000000080LL, 0x3B);
     yi_gs_ad(p++, 0x200, 0x14);
-    /* DEBT(FAKE): z is always 0 (s ^ s), but only cse2 can see that: sv is copied in an earlier block,
-       gcse copy-propagates it to `s ^ s`, cse2 folds it to `z = 0` with a REG_EQUAL note, after gcse's
-       constant propagation has run. The packet 2 tag w0 store therefore keeps a dying pseudo through
-       sched1 (it ties with the FRAME store and goes first); local-alloc then replaces the single use
-       with const 0 and deletes this set, so the tag store is `sw zero`. A plain `z = 0` is
-       propagated by gcse and loses the order. */
-    z = (uptr)s ^ sv;
     if (s->wC0E10 > 0) {
         yi_gs_ad(p++, YI_TEX0_HI | 0x24A21A00, 6);
         yi_gs_ad(p++, 0x116, 0);
@@ -234,20 +216,15 @@ void yiScreff_draw(YiRenderWork *s)
     yiScreff_SendPacket(pkt, n);
 
     pkt = p;
-    k1 = 0x10000000;
-    k2 = 0xE;
-    yi_gs_tag(p++, z, k1, k2);
+    yi_gs_tag(p++, 0, 0x10000000, 0xE);
     yi_gs_ad(p++, 0x01080000 | (fbp / 2048), 0x4C);
     yi_gs_ad(p++, 0, 0x3F);
     yi_gs_ad(p++, YI_TEX0(tbp / 64), 6);
     yi_gs_ad(p++, 0x261, 0x14);
     step = s->fC0DFC * 64.0f;
-    eight = 8;
-    s->fC0DFC = s->fC0DFC; /* DEBT(FAKE): redundant self-store, shifts gcse/regalloc */
     yi_gs_ad(p++, (u64)s->bC0E0C | ((u64)s->bC0E0D << 8) | ((u64)s->bC0E0E << 16)
                       | 0x80000000 | 0x3F80000000000000LL, 1);
-    c680 = 0x680;
-    yi_gs_ad4(p++, 0x0080000A, c680, eight);
+    yi_gs_ad(p++, 0x6800080000ALL, 8);
     n = p - pkt;
     pkt->w[0] |= n - 1;
 

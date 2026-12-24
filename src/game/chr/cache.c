@@ -339,7 +339,7 @@ retry:
         }
     }
     if (Cache_OverFlow() == 0) {
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* DEBT(GOTO): distance 23 as a loop, 28 as a recursion */
     }
 }
 

@@ -3,11 +3,11 @@
 #define V6_RT0_PART_PTRS g_part_pointers
 #define V6_RT0_ERR_MEM D_01B0A648
 #define V6_RT0_ERR_SLOT D_01B0A678
-#define V6_RT0_CFGS D_01B0A690
+#define V6_RT0_CFGS g_particle_cfgs
 #define V6_RT0_SAVED_CFGS D_01B0A790
-#define V6_RT0_KEYS D_01B0A890
-#define V6_RT0_SLOTS D_01B0A990
-#define V6_RT0_HEAP D_01B0C990
+#define V6_RT0_KEYS g_particle_slot_keys
+#define V6_RT0_SLOTS g_particle_slots
+#define V6_RT0_HEAP g_particle_heap_mgr
 #define V6_RT0_OEF2_HDR D_01B0D040
 #define V6_RT0_OEF2_END D_01C09430
 

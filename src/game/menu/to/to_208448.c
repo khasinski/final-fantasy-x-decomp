@@ -39,14 +39,14 @@ void TOMesToSjis(u8 *src, u8 *dst)
 
 /* Menu/window slide animation callbacks (MenuSlot). Module guess: meswin.c-like (string "meswin.c" exists in the ELF). */
 
-void TOInitWindowCallBack(MenuSlot *s)
+void TOInitWindowCallBack(MenuSlot *window)
 {
-    s->init = g_TOWindowCallbacks[s->style].init;
-    s->opening = g_TOWindowCallbacks[s->style].opening;
-    s->onOpen = g_TOWindowCallbacks[s->style].onOpen;
-    s->closing = g_TOWindowCallbacks[s->style].closing;
-    s->onClose = g_TOWindowCallbacks[s->style].onClose;
-    s->draw = g_TOWindowCallbacks[s->style].draw;
+    window->init = g_TOWindowCallbacks[window->style].init;
+    window->opening = g_TOWindowCallbacks[window->style].opening;
+    window->onOpen = g_TOWindowCallbacks[window->style].onOpen;
+    window->closing = g_TOWindowCallbacks[window->style].closing;
+    window->onClose = g_TOWindowCallbacks[window->style].onClose;
+    window->draw = g_TOWindowCallbacks[window->style].draw;
 }
 
 int TOWinNoUpdate(MenuSlot *window)
@@ -54,26 +54,26 @@ int TOWinNoUpdate(MenuSlot *window)
     return 0;
 }
 
-int TOWinGrowRightInit(MenuSlot *w)
+int TOWinGrowRightInit(MenuSlot *window)
 {
-    w->progress = 0;
-    w->cur[0] = w->target[0];
-    w->cur[1] = w->target[1];
-    w->cur[2] = w->target[0];
-    w->cur[3] = w->target[3];
+    window->progress = 0;
+    window->cur[0] = window->target[0];
+    window->cur[1] = window->target[1];
+    window->cur[2] = window->target[0];
+    window->cur[3] = window->target[3];
     return 0;
 }
 
-int TOWinGrowRightOpen(MenuSlot *w)
+int TOWinGrowRightOpen(MenuSlot *window)
 {
-    w->progress += 0x2AA;
-    if (w->progress >= 0x1000) {
-        w->progress = 0x1000;
+    window->progress += 0x2AA;
+    if (window->progress >= 0x1000) {
+        window->progress = 0x1000;
     }
-    w->cur[2] = w->target[0] + w->progress * w->width / 4096;
-    if (w->cur[2] >= w->target[2]) {
-        w->state = 2;
-        w->update = TOWinGrowRightIdle;
+    window->cur[2] = window->target[0] + window->progress * window->width / 4096;
+    if (window->cur[2] >= window->target[2]) {
+        window->state = 2;
+        window->update = TOWinGrowRightIdle;
         return 1;
     }
     return 0;
@@ -84,52 +84,52 @@ int TOWinGrowRightIdle(MenuSlot *window)
     return 0;
 }
 
-int TOWinGrowRightClose(MenuSlot *w)
+int TOWinGrowRightClose(MenuSlot *window)
 {
-    w->progress -= 0x2AA;
-    if (w->progress <= 0) {
-        w->progress = 0;
+    window->progress -= 0x2AA;
+    if (window->progress <= 0) {
+        window->progress = 0;
     }
-    w->cur[2] = w->target[0] + w->progress * w->width / 4096;
-    if (w->cur[2] <= w->target[0]) {
-        w->state = 4;
-        w->update = TOWinGrowRightEnd;
+    window->cur[2] = window->target[0] + window->progress * window->width / 4096;
+    if (window->cur[2] <= window->target[0]) {
+        window->state = 4;
+        window->update = TOWinGrowRightEnd;
         return 1;
     }
     return 0;
 }
 
-s32 TOWinGrowRightEnd(MenuSlot *s)
+s32 TOWinGrowRightEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->state = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->state = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int TOWinGrowRightDraw(MenuSlot *w)
+int TOWinGrowRightDraw(MenuSlot *window)
 {
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    TOMkpWindowPlain(w->cur[0], w->cur[1], w->cur[2] - w->cur[0], w->cur[3] - w->cur[1]);
-    TODrawScissorXY2(w->cur[0] + 12, w->cur[1] + 4, w->cur[2] - 12, w->cur[3] - 4);
+    TOMkpWindowPlain(window->cur[0], window->cur[1], window->cur[2] - window->cur[0], window->cur[3] - window->cur[1]);
+    TODrawScissorXY2(window->cur[0] + 12, window->cur[1] + 4, window->cur[2] - 12, window->cur[3] - 4);
     return 0;
 }
 
-int TOWinInstantInit(MenuSlot *w)
+int TOWinInstantInit(MenuSlot *window)
 {
-    w->cur[0] = w->target[0];
-    w->cur[1] = w->target[1];
-    w->cur[2] = w->target[2];
-    w->cur[3] = w->target[3];
-    w->timer = 0;
-    w->duration = 0;
+    window->cur[0] = window->target[0];
+    window->cur[1] = window->target[1];
+    window->cur[2] = window->target[2];
+    window->cur[3] = window->target[3];
+    window->timer = 0;
+    window->duration = 0;
     return 0;
 }
 
-int TOWinInstantOpen(MenuSlot *w)
+int TOWinInstantOpen(MenuSlot *window)
 {
-    w->state = 2;
-    w->update = w->onOpen;
+    window->state = 2;
+    window->update = window->onOpen;
     return 1;
 }
 
@@ -138,76 +138,76 @@ int TOWinInstantIdle(MenuSlot *window)
     return 0;
 }
 
-int TOWinInstantClose(MenuSlot *w)
+int TOWinInstantClose(MenuSlot *window)
 {
-    if (--w->timer <= 0) {
-        w->state = 4;
-        w->update = w->onClose;
+    if (--window->timer <= 0) {
+        window->state = 4;
+        window->update = window->onClose;
         return 1;
     }
     return 0;
 }
 
-s32 TOWinInstantEnd(MenuSlot *s)
+s32 TOWinInstantEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int TOWinInstantDraw(MenuSlot *w)
+int TOWinInstantDraw(MenuSlot *window)
 {
     TextItem frame;
 
 
-    frame.box.x0 = w->cur[0];
-    frame.box.y0 = w->cur[1];
-    frame.box.x1 = w->cur[2];
-    frame.box.y1 = w->cur[3];
+    frame.box.x0 = window->cur[0];
+    frame.box.y0 = window->cur[1];
+    frame.box.x1 = window->cur[2];
+    frame.box.y1 = window->cur[3];
     TOMakePktScissor(frame.box.x0, frame.box.y0, frame.box.x1, frame.box.y1);
     return 0;
 }
 
-int TOWinSlideFromTopInit(MenuSlot *w)
+int TOWinSlideFromTopInit(MenuSlot *window)
 {
-    w->target[3] += w->target[1];
-    w->start[3] = 0;
-    w->start[1] = 0;
-    w->start[0] = w->target[0];
-    w->start[2] = w->target[2];
-    w->cur[0] = w->target[0];
-    w->cur[1] = 0;
-    w->cur[2] = w->target[2];
-    w->cur[3] = 0;
-    w->duration = w->timer = 6;
-    w->stepY = (w->target[3] - w->target[1]) / w->duration;
+    window->target[3] += window->target[1];
+    window->start[3] = 0;
+    window->start[1] = 0;
+    window->start[0] = window->target[0];
+    window->start[2] = window->target[2];
+    window->cur[0] = window->target[0];
+    window->cur[1] = 0;
+    window->cur[2] = window->target[2];
+    window->cur[3] = 0;
+    window->duration = window->timer = 6;
+    window->stepY = (window->target[3] - window->target[1]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromTopFullInit(MenuSlot *w)
+int TOWinSlideFromTopFullInit(MenuSlot *window)
 {
-    w->target[1] = 0;
-    w->target[3] = 0x19F;
-    w->start[3] = 0;
-    w->start[1] = 0;
-    w->start[0] = w->target[0];
-    w->start[2] = w->target[2];
-    w->cur[0] = w->target[0];
-    w->cur[1] = 0;
-    w->cur[2] = w->target[2];
-    w->cur[3] = 0;
-    w->duration = w->timer = 6;
-    w->stepY = (w->target[3] - w->target[1]) / w->duration;
+    window->target[1] = 0;
+    window->target[3] = 0x19F;
+    window->start[3] = 0;
+    window->start[1] = 0;
+    window->start[0] = window->target[0];
+    window->start[2] = window->target[2];
+    window->cur[0] = window->target[0];
+    window->cur[1] = 0;
+    window->cur[2] = window->target[2];
+    window->cur[3] = 0;
+    window->duration = window->timer = 6;
+    window->stepY = (window->target[3] - window->target[1]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromTopOpen(MenuSlot *w)
+int TOWinSlideFromTopOpen(MenuSlot *window)
 {
-    w->cur[3] += w->stepY;
-    if (--w->timer <= 0) {
-        w->timer = w->duration;
-        w->state = 2;
-        w->update = w->onOpen;
+    window->cur[3] += window->stepY;
+    if (--window->timer <= 0) {
+        window->timer = window->duration;
+        window->state = 2;
+        window->update = window->onOpen;
         return 1;
     }
     return 0;
@@ -218,79 +218,79 @@ int TOWinSlideFromTopIdle(MenuSlot *window)
     return 0;
 }
 
-int TOWinSlideFromTopClose(MenuSlot *w)
+int TOWinSlideFromTopClose(MenuSlot *window)
 {
-    w->cur[3] -= w->stepY;
-    if (--w->timer <= 0) {
-        w->state = 4;
-        w->update = w->onClose;
+    window->cur[3] -= window->stepY;
+    if (--window->timer <= 0) {
+        window->state = 4;
+        window->update = window->onClose;
         return 1;
     }
     return 0;
 }
 
-s32 TOWinSlideFromTopEnd(MenuSlot *s)
+s32 TOWinSlideFromTopEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int TOWinSlideFromTopDraw(MenuSlot *w)
+int TOWinSlideFromTopDraw(MenuSlot *window)
 {
-    TextItem f;
+    TextItem frame;
 
-    f.box.x0 = w->cur[0];
-    f.box.y0 = w->cur[1];
-    f.box.x1 = w->cur[2];
-    f.box.y1 = w->cur[3];
-    f.col = w->color;
+    frame.box.x0 = window->cur[0];
+    frame.box.y0 = window->cur[1];
+    frame.box.x1 = window->cur[2];
+    frame.box.y1 = window->cur[3];
+    frame.col = window->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TOMkpWindowPlain(frame.box.x0, frame.box.y0, frame.box.x1 - frame.box.x0, frame.box.y1 - frame.box.y0);
+    TODrawScissorXY2(frame.box.x0 + 12, frame.box.y0 + 4, frame.box.x1 - 12, frame.box.y1 - 4);
     return 0;
 }
 
-int TOWinSlideFromBottomInit(MenuSlot *w)
+int TOWinSlideFromBottomInit(MenuSlot *window)
 {
-    w->target[1] += w->target[3] - 0x19F;
-    w->start[3] = 0x19F;
-    w->start[1] = 0x19F;
-    w->start[0] = w->target[0];
-    w->start[2] = w->target[2];
-    w->cur[0] = w->target[0];
-    w->cur[1] = 0x19F;
-    w->cur[2] = w->target[2];
-    w->cur[3] = 0x19F;
-    w->duration = w->timer = 6;
-    w->stepY = (w->target[3] - w->target[1]) / w->duration;
+    window->target[1] += window->target[3] - 0x19F;
+    window->start[3] = 0x19F;
+    window->start[1] = 0x19F;
+    window->start[0] = window->target[0];
+    window->start[2] = window->target[2];
+    window->cur[0] = window->target[0];
+    window->cur[1] = 0x19F;
+    window->cur[2] = window->target[2];
+    window->cur[3] = 0x19F;
+    window->duration = window->timer = 6;
+    window->stepY = (window->target[3] - window->target[1]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromBottomFullInit(MenuSlot *w)
+int TOWinSlideFromBottomFullInit(MenuSlot *window)
 {
-    w->target[3] = 0x19F;
-    w->target[1] = 0;
-    w->start[3] = 0x19F;
-    w->start[1] = 0x19F;
-    w->start[0] = w->target[0];
-    w->start[2] = w->target[2];
-    w->cur[0] = w->target[0];
-    w->cur[1] = 0x19F;
-    w->cur[2] = w->target[2];
-    w->cur[3] = 0x19F;
-    w->duration = w->timer = 6;
-    w->stepY = (w->target[3] - w->target[1]) / w->duration;
+    window->target[3] = 0x19F;
+    window->target[1] = 0;
+    window->start[3] = 0x19F;
+    window->start[1] = 0x19F;
+    window->start[0] = window->target[0];
+    window->start[2] = window->target[2];
+    window->cur[0] = window->target[0];
+    window->cur[1] = 0x19F;
+    window->cur[2] = window->target[2];
+    window->cur[3] = 0x19F;
+    window->duration = window->timer = 6;
+    window->stepY = (window->target[3] - window->target[1]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromBottomOpen(MenuSlot *w)
+int TOWinSlideFromBottomOpen(MenuSlot *window)
 {
-    w->cur[1] -= w->stepY;
-    if (--w->timer <= 0) {
-        w->timer = w->duration;
-        w->state = 2;
-        w->update = w->onOpen;
+    window->cur[1] -= window->stepY;
+    if (--window->timer <= 0) {
+        window->timer = window->duration;
+        window->state = 2;
+        window->update = window->onOpen;
         return 1;
     }
     return 0;
@@ -301,79 +301,79 @@ int TOWinSlideFromBottomIdle(MenuSlot *window)
     return 0;
 }
 
-int TOWinSlideFromBottomClose(MenuSlot *w)
+int TOWinSlideFromBottomClose(MenuSlot *window)
 {
-    w->cur[1] += w->stepY;
-    if (--w->timer <= 0) {
-        w->state = 4;
-        w->update = w->onClose;
+    window->cur[1] += window->stepY;
+    if (--window->timer <= 0) {
+        window->state = 4;
+        window->update = window->onClose;
         return 1;
     }
     return 0;
 }
 
-s32 TOWinSlideFromBottomEnd(MenuSlot *s)
+s32 TOWinSlideFromBottomEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int TOWinSlideFromBottomDraw(MenuSlot *w)
+int TOWinSlideFromBottomDraw(MenuSlot *window)
 {
-    TextItem f;
+    TextItem frame;
 
-    f.box.x0 = w->cur[0];
-    f.box.y0 = w->cur[1];
-    f.box.x1 = w->cur[2];
-    f.box.y1 = w->cur[3];
-    f.col = w->color;
+    frame.box.x0 = window->cur[0];
+    frame.box.y0 = window->cur[1];
+    frame.box.x1 = window->cur[2];
+    frame.box.y1 = window->cur[3];
+    frame.col = window->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TOMkpWindowPlain(frame.box.x0, frame.box.y0, frame.box.x1 - frame.box.x0, frame.box.y1 - frame.box.y0);
+    TODrawScissorXY2(frame.box.x0 + 12, frame.box.y0 + 4, frame.box.x1 - 12, frame.box.y1 - 4);
     return 0;
 }
 
-int TOWinSlideFromLeftInit(MenuSlot *w)
+int TOWinSlideFromLeftInit(MenuSlot *window)
 {
-    w->target[2] += w->target[0];
-    w->start[2] = 0;
-    w->start[0] = 0;
-    w->start[1] = w->target[1];
-    w->start[3] = w->target[3];
-    w->cur[0] = 0;
-    w->cur[1] = w->target[1];
-    w->cur[2] = 0;
-    w->cur[3] = w->target[3];
-    w->duration = w->timer = 6;
-    w->stepX = (w->target[2] - w->target[0]) / w->duration;
+    window->target[2] += window->target[0];
+    window->start[2] = 0;
+    window->start[0] = 0;
+    window->start[1] = window->target[1];
+    window->start[3] = window->target[3];
+    window->cur[0] = 0;
+    window->cur[1] = window->target[1];
+    window->cur[2] = 0;
+    window->cur[3] = window->target[3];
+    window->duration = window->timer = 6;
+    window->stepX = (window->target[2] - window->target[0]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromLeftFullInit(MenuSlot *w)
+int TOWinSlideFromLeftFullInit(MenuSlot *window)
 {
-    w->target[0] = 0;
-    w->target[2] = 0x1FF;
-    w->start[2] = 0;
-    w->start[0] = 0;
-    w->start[1] = w->target[1];
-    w->start[3] = w->target[3];
-    w->cur[0] = 0;
-    w->cur[1] = w->target[1];
-    w->cur[2] = 0;
-    w->cur[3] = w->target[3];
-    w->duration = w->timer = 6;
-    w->stepX = (w->target[2] - w->target[0]) / w->duration;
+    window->target[0] = 0;
+    window->target[2] = 0x1FF;
+    window->start[2] = 0;
+    window->start[0] = 0;
+    window->start[1] = window->target[1];
+    window->start[3] = window->target[3];
+    window->cur[0] = 0;
+    window->cur[1] = window->target[1];
+    window->cur[2] = 0;
+    window->cur[3] = window->target[3];
+    window->duration = window->timer = 6;
+    window->stepX = (window->target[2] - window->target[0]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromLeftOpen(MenuSlot *w)
+int TOWinSlideFromLeftOpen(MenuSlot *window)
 {
-    w->cur[2] += w->stepX;
-    if (--w->timer <= 0) {
-        w->timer = w->duration;
-        w->state = 2;
-        w->update = w->onOpen;
+    window->cur[2] += window->stepX;
+    if (--window->timer <= 0) {
+        window->timer = window->duration;
+        window->state = 2;
+        window->update = window->onOpen;
         return 1;
     }
     return 0;
@@ -384,79 +384,79 @@ int TOWinSlideFromLeftIdle(MenuSlot *window)
     return 0;
 }
 
-int TOWinSlideFromLeftClose(MenuSlot *w)
+int TOWinSlideFromLeftClose(MenuSlot *window)
 {
-    w->cur[2] -= w->stepX;
-    if (--w->timer <= 0) {
-        w->state = 4;
-        w->update = w->onClose;
+    window->cur[2] -= window->stepX;
+    if (--window->timer <= 0) {
+        window->state = 4;
+        window->update = window->onClose;
         return 1;
     }
     return 0;
 }
 
-s32 TOWinSlideFromLeftEnd(MenuSlot *s)
+s32 TOWinSlideFromLeftEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int TOWinSlideFromLeftDraw(MenuSlot *w)
+int TOWinSlideFromLeftDraw(MenuSlot *window)
 {
-    TextItem f;
+    TextItem frame;
 
-    f.box.x0 = w->cur[0];
-    f.box.y0 = w->cur[1];
-    f.box.x1 = w->cur[2];
-    f.box.y1 = w->cur[3];
-    f.col = w->color;
+    frame.box.x0 = window->cur[0];
+    frame.box.y0 = window->cur[1];
+    frame.box.x1 = window->cur[2];
+    frame.box.y1 = window->cur[3];
+    frame.col = window->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TOMkpWindowPlain(frame.box.x0, frame.box.y0, frame.box.x1 - frame.box.x0, frame.box.y1 - frame.box.y0);
+    TODrawScissorXY2(frame.box.x0 + 12, frame.box.y0 + 4, frame.box.x1 - 12, frame.box.y1 - 4);
     return 0;
 }
 
-int TOWinSlideFromRightInit(MenuSlot *w)
+int TOWinSlideFromRightInit(MenuSlot *window)
 {
-    w->target[0] += w->target[2] - 0x1FF;
-    w->start[2] = 0x1FF;
-    w->start[0] = 0x1FF;
-    w->start[1] = w->target[1];
-    w->start[3] = w->target[3];
-    w->cur[0] = 0x1FF;
-    w->cur[1] = w->target[1];
-    w->cur[2] = 0x1FF;
-    w->cur[3] = w->target[3];
-    w->duration = w->timer = 6;
-    w->stepX = (w->target[2] - w->target[0]) / w->duration;
+    window->target[0] += window->target[2] - 0x1FF;
+    window->start[2] = 0x1FF;
+    window->start[0] = 0x1FF;
+    window->start[1] = window->target[1];
+    window->start[3] = window->target[3];
+    window->cur[0] = 0x1FF;
+    window->cur[1] = window->target[1];
+    window->cur[2] = 0x1FF;
+    window->cur[3] = window->target[3];
+    window->duration = window->timer = 6;
+    window->stepX = (window->target[2] - window->target[0]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromRightFullInit(MenuSlot *w)
+int TOWinSlideFromRightFullInit(MenuSlot *window)
 {
-    w->target[2] = 0x1FF;
-    w->target[0] = 0;
-    w->start[2] = 0x1FF;
-    w->start[0] = 0x1FF;
-    w->start[1] = w->target[1];
-    w->start[3] = w->target[3];
-    w->cur[0] = 0x1FF;
-    w->cur[1] = w->target[1];
-    w->cur[2] = 0x1FF;
-    w->cur[3] = w->target[3];
-    w->duration = w->timer = 6;
-    w->stepX = (w->target[2] - w->target[0]) / w->duration;
+    window->target[2] = 0x1FF;
+    window->target[0] = 0;
+    window->start[2] = 0x1FF;
+    window->start[0] = 0x1FF;
+    window->start[1] = window->target[1];
+    window->start[3] = window->target[3];
+    window->cur[0] = 0x1FF;
+    window->cur[1] = window->target[1];
+    window->cur[2] = 0x1FF;
+    window->cur[3] = window->target[3];
+    window->duration = window->timer = 6;
+    window->stepX = (window->target[2] - window->target[0]) / window->duration;
     return 0;
 }
 
-int TOWinSlideFromRightOpen(MenuSlot *w)
+int TOWinSlideFromRightOpen(MenuSlot *window)
 {
-    w->cur[0] -= w->stepX;
-    if (--w->timer <= 0) {
-        w->timer = w->duration;
-        w->state = 2;
-        w->update = w->onOpen;
+    window->cur[0] -= window->stepX;
+    if (--window->timer <= 0) {
+        window->timer = window->duration;
+        window->state = 2;
+        window->update = window->onOpen;
         return 1;
     }
     return 0;
@@ -467,56 +467,56 @@ int TOWinSlideFromRightIdle(MenuSlot *window)
     return 0;
 }
 
-int TOWinSlideFromRightClose(MenuSlot *w)
+int TOWinSlideFromRightClose(MenuSlot *window)
 {
-    w->cur[0] += w->stepX;
-    if (--w->timer <= 0) {
-        w->state = 4;
-        w->update = w->onClose;
+    window->cur[0] += window->stepX;
+    if (--window->timer <= 0) {
+        window->state = 4;
+        window->update = window->onClose;
         return 1;
     }
     return 0;
 }
 
-s32 TOWinSlideFromRightEnd(MenuSlot *s)
+s32 TOWinSlideFromRightEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int TOWinSlideFromRightDraw(MenuSlot *w)
+int TOWinSlideFromRightDraw(MenuSlot *window)
 {
-    TextItem f;
+    TextItem frame;
 
-    f.box.x0 = w->cur[0];
-    f.box.y0 = w->cur[1];
-    f.box.x1 = w->cur[2];
-    f.box.y1 = w->cur[3];
-    f.col = w->color;
+    frame.box.x0 = window->cur[0];
+    frame.box.y0 = window->cur[1];
+    frame.box.x1 = window->cur[2];
+    frame.box.y1 = window->cur[3];
+    frame.col = window->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TOMkpWindowPlain(frame.box.x0, frame.box.y0, frame.box.x1 - frame.box.x0, frame.box.y1 - frame.box.y0);
+    TODrawScissorXY2(frame.box.x0 + 12, frame.box.y0 + 4, frame.box.x1 - 12, frame.box.y1 - 4);
     return 0;
 }
 
-int TOWinStripInit(MenuSlot *w)
+int TOWinStripInit(MenuSlot *window)
 {
-    w->cur[1] = 8;
-    w->cur[2] = 0x1FF;
-    w->cur[3] = 0x1C;
-    w->cur[0] = 0;
-    w->color.c[0] = 0x80;
-    w->color.c[1] = 0x80;
-    w->color.c[2] = 0x80;
-    w->color.c[3] = 0x80;
+    window->cur[1] = 8;
+    window->cur[2] = 0x1FF;
+    window->cur[3] = 0x1C;
+    window->cur[0] = 0;
+    window->color.c[0] = 0x80;
+    window->color.c[1] = 0x80;
+    window->color.c[2] = 0x80;
+    window->color.c[3] = 0x80;
     return 0;
 }
 
-s32 TOWinStripOpen(MenuSlot *s)
+s32 TOWinStripOpen(MenuSlot *window)
 {
-    s->state = 2;
-    s->update = TOWinGrowRightIdle;
+    window->state = 2;
+    window->update = TOWinGrowRightIdle;
     return 1;
 }
 
@@ -525,30 +525,30 @@ int TOWinStripIdle(MenuSlot *window)
     return 0;
 }
 
-s32 TOWinStripClose(MenuSlot *s)
+s32 TOWinStripClose(MenuSlot *window)
 {
-    s->state = 4;
-    s->update = TOWinGrowRightEnd;
+    window->state = 4;
+    window->update = TOWinGrowRightEnd;
     return 1;
 }
 
-s32 TOWinStripEnd(MenuSlot *s)
+s32 TOWinStripEnd(MenuSlot *window)
 {
-    s->active = 0;
-    s->state = 0;
-    s->update = TOWinNoUpdate;
+    window->active = 0;
+    window->state = 0;
+    window->update = TOWinNoUpdate;
     return 1;
 }
 
-int _TODrawWindowHelp(MenuSlot *w)
+int _TODrawWindowHelp(MenuSlot *window)
 {
-    TextItem f;
+    TextItem frame;
 
-    f.box.x0 = w->cur[0];
-    f.box.y0 = w->cur[1];
-    f.box.x1 = w->cur[2];
-    f.box.y1 = w->cur[3];
-    f.col = w->color;
+    frame.box.x0 = window->cur[0];
+    frame.box.y0 = window->cur[1];
+    frame.box.x1 = window->cur[2];
+    frame.box.y1 = window->cur[3];
+    frame.col = window->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TODrawMenuPlateXYWC2_Rfix(0x10D, 0x10E, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
     TODrawMenuPlateXYWC2_Rfix(0xCE, 0xCF, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);

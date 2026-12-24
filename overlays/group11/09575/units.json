@@ -12,8 +12,8 @@
     "functions": 9,
     "src": "ovl_09575_more_math.c",
     "syms": {
-      "D_01B02D60": "0x01B02D60",
-      "D_01B02D70": "0x01B02D70",
+      "g_look_dir_up": "0x01B02D60",
+      "g_look_at_up": "0x01B02D70",
       "mtx_normalize_3x3": "0x01B015E8",
       "chr_get_elem_mtx_normalized": "0x01B01628",
       "mtx_copy_z_axis": "0x01B01650",
@@ -195,7 +195,7 @@
     "functions": 2,
     "src": "ovl_09575_2738.c",
     "syms": {
-      "D_01B00B00": "0x01B00B00",
+      "g_debug_cursor_pos": "0x01B00B00",
       "effect_debug_line_pkt_alloc": "0x01B023F8",
       "effect_debug_line_pkt_free": "0x01B02438",
       "effect_debug_emit_line_xyz": "0x01B02458",
@@ -209,7 +209,7 @@
         "text_start": "0x01B02738",
         "text_end": "0x01B02A18",
         "syms": {
-          "D_01B00B00": "0x01B00B00",
+          "g_debug_cursor_pos": "0x01B00B00",
           "effect_debug_line_pkt_alloc": "0x01B023F8",
           "effect_debug_line_pkt_free": "0x01B02438",
           "effect_debug_emit_line_xyz": "0x01B02458",
@@ -221,7 +221,7 @@
         "text_start": "0x01B02798",
         "text_end": "0x01B02A78",
         "syms": {
-          "D_01B00B00": "0x01B00B60",
+          "g_debug_cursor_pos": "0x01B00B60",
           "effect_debug_line_pkt_alloc": "0x01B02458",
           "effect_debug_line_pkt_free": "0x01B02498",
           "effect_debug_emit_line_xyz": "0x01B024B8",

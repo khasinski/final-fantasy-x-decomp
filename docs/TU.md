@@ -28,4 +28,4 @@ range (docs/LAYOUT.md).
 `config/units.txt` lists the resident build objects in link order. Outside newlib they follow the TUs of `config/tu_map.tsv`, with byte-neutral object splits recorded in `config/unit_splits.tsv`, such as:
 
 - **Library boundary splits (2)**: `0x002D98A8` (`game/platform/ffx_2D9730` vs `sdk/libgraph/libgraph`) and `0x002E2830` (`sdk/libipu/libipu_2E2220` vs newlib `e_acos.c`).
-- **Compiler flag splits**: Units where a subset of functions requires distinct compiler flags in `config/cflags.txt` (`particle_266A48`, `opu_29DC40`).
+- **Compiler flag splits**: Units where a subset of functions requires distinct compiler flags in `config/cflags.txt` (`opu_29DC40`).

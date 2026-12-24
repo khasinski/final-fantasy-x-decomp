@@ -16,21 +16,21 @@ extern void MsEffectTerminate(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 
-void boss_hsv_death_script_task(void *a0)
+void boss_hsv_death_script_task(void *task)
 {
-    BossHsvDeathWork *s1 = g_scene_work;
-    int s0 = effect_script_run(&g_scene_script);
+    BossHsvDeathWork *work = g_scene_work;
+    int finished = effect_script_run(&g_scene_script);
     effect_motion_seq_update(&g_caster_motion_seq);
-    if (s0 == 1) {
-        s1->finished = 1;
-        effect_task_free(a0);
+    if (finished == 1) {
+        work->finished = 1;
+        effect_task_free(task);
     }
 }
 
-void boss_hsv_death_particles_task(void)
+void boss_hsv_death_particles_task(P8Task *task)
 {
-    BossHsvDeathWork *s0 = g_scene_work;
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->finished == 1) {
+    BossHsvDeathWork *work = g_scene_work;
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && work->finished == 1) {
         boss_hsv_death_cleanup();
         MsEffectTerminate(g_effect_id);
     }
@@ -38,13 +38,13 @@ void boss_hsv_death_particles_task(void)
 
 void boss_hsv_death_work_init(void)
 {
-    BossHsvDeathWork *s0 = g_scene_work;
-    s0->w260 = 0;
-    s0->yaw = effect_target_get_yaw(-1);
-    s0->w268 = 0;
-    s0->w26C = 0;
-    effect_target_get_pos(-1, &s0->position, 3);
-    s0->w5B0 = 0;
-    s0->finished = 0;
+    BossHsvDeathWork *work = g_scene_work;
+    work->rotation.v.x = 0.0f;
+    work->rotation.v.y = effect_target_get_yaw(-1);
+    work->rotation.v.z = 0.0f;
+    work->rotation.v.w = 0.0f;
+    effect_target_get_pos(-1, &work->position, 3);
+    work->w5B0 = 0;
+    work->finished = 0;
     g_caster_motion_seq_done = 1;
 }

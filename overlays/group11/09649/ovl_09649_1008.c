@@ -16,9 +16,9 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern s32 effect_script_run(EffectScript *);
 
-void hellfire_script_task(P8Task *a0)
+void hellfire_script_task(P8Task *task)
 {
-    ParticleScene9649 *s0 = g_scene_work;
+    ParticleScene9649 *scene = g_scene_work;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
@@ -26,9 +26,9 @@ void hellfire_script_task(P8Task *a0)
     if (effect_script_run(&g_scene_script) == 0) {
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();
-    } else if (s0->finished == 1) {
-        s0->acknowledged = 1;
+    } else if (scene->finished == 1) {
+        scene->acknowledged = 1;
         effect_camera_free_thunk();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

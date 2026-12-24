@@ -10,9 +10,9 @@ extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 
-int tanker_explosion_init(int a0)
+int tanker_explosion_init(int effectId)
 {
-    g_effect_id = a0;
+    g_effect_id = effectId;
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

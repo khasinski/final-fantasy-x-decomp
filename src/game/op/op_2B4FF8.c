@@ -17,7 +17,7 @@ INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_y);
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_z);
 
-void op_rot_m(void *a, void *b, void *c);
+void op_rot_m(void *dst, void *src, void *angles);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m);
 #else
 #include "op_rot_c.h"
@@ -29,44 +29,44 @@ void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 }
 
 #if VU0_ASM /* otherwise in op_rot_c.h */
-void op_rt_m(void *a, void *b, void *c, void *d);
+void op_rt_m(void *dst, void *src, void *angles, void *translation);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m);
 
-void op_rt_m_xyz(void *a, void *b, void *c, void *d);
+void op_rt_m_xyz(void *dst, void *src, void *angles, void *translation);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xyz);
 
-void op_rt_m_xzy(void *a, void *b, void *c, void *d);
+void op_rt_m_xzy(void *dst, void *src, void *angles, void *translation);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xzy);
 
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yxz);
 
-void op_rt_m_yzx(void *a, void *b, void *c, void *d);
+void op_rt_m_yzx(void *dst, void *src, void *angles, void *translation);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yzx);
 
-void op_rt_m_zxy(void *a, void *b, void *c, void *d);
+void op_rt_m_zxy(void *dst, void *src, void *angles, void *translation);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_zxy);
 #endif
 
-void op_rt_m_6(void *a, void *b, void *c, void *d, int sel)
+void op_rt_m_6(void *dst, void *src, void *angles, void *translation, int order)
 {
-    switch (sel) {
+    switch (order) {
     case 0:
-        op_rt_m(a, b, c, d);
+        op_rt_m(dst, src, angles, translation);
         break;
     case 1:
-        op_rt_m_xyz(a, b, c, d);
+        op_rt_m_xyz(dst, src, angles, translation);
         break;
     case 2:
-        op_rt_m_xzy(a, b, c, d);
+        op_rt_m_xzy(dst, src, angles, translation);
         break;
     case 3:
-        op_rt_m_yxz(a, b, c, d);
+        op_rt_m_yxz(dst, src, angles, translation);
         break;
     case 4:
-        op_rt_m_yzx(a, b, c, d);
+        op_rt_m_yzx(dst, src, angles, translation);
         break;
     case 5:
-        op_rt_m_zxy(a, b, c, d);
+        op_rt_m_zxy(dst, src, angles, translation);
         break;
     }
 }
@@ -92,14 +92,14 @@ void op_unit_m(float *m)
     ((int *)m)[0] = one;
 }
 
-void op_unit_m_scale(float *m, float a)
+void op_unit_m_scale(float *m, float scale)
 {
-    MMI_SCALE_MATRIX(m, a);
+    MMI_SCALE_MATRIX(m, scale);
 }
 
-void op_unit_m_scale2(int *m, int *s)
+void op_unit_m_scale2(int *m, int *scale)
 {
-    MMI_SCALE_MATRIX_XYZ(m, s);
+    MMI_SCALE_MATRIX_XYZ(m, scale);
 }
 
 void op_m_copy(void *dst_, void *src_)
@@ -145,8 +145,8 @@ void op_xyzw_scale(Vec4 *dst, const Vec4 *src, float scale)
 void op_spline_table(float *m, float *x, float *y, int n)
 {
     int stride = (n + 3) & 0xFC;
-    int sz = stride * 8;
-    float *h = op_spr_alloc(sz);
+    int size = stride * 8;
+    float *h = op_spr_alloc(size);
     float *d = h + stride;
     int i;
 
@@ -175,14 +175,14 @@ void op_spline_table(float *m, float *x, float *y, int n)
             m[i] = (m[i] - h[i] * m[i + 1]) / d[i];
         }
     }
-    op_spr_free(sz);
+    op_spr_free(size);
 }
 
 double sqrt(double);
 
 void op_spline_xyz_table(float *tbl, float *pts, int n)
 {
-    int sz;
+    int size;
     float *buf;
     float *mx;
     float *my;
@@ -191,11 +191,11 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
     float *q;
     int i;
 
-    sz = ((n + 3) & 0xFC) * 4;
+    size = ((n + 3) & 0xFC) * 4;
     mx = tbl + n;
     my = mx + n;
     mz = my + n;
-    buf = op_spr_alloc(sz);
+    buf = op_spr_alloc(size);
     tbl[0] = 0.0f;
     p = pts;
     for (i = 1; i < n; i++) {
@@ -241,7 +241,7 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
         p += 4;
     }
     op_spline_table(mz, tbl, buf, n);
-    op_spr_free(sz);
+    op_spr_free(size);
 }
 
 float op_spline(float t, float *y, float *x, float *m, int n)
@@ -290,14 +290,14 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
     int i;
     s32 top;
     float *q;
-    s32 nxt;
+    s32 next;
     float *p;
 
     idx = g_OpScratchStackIdx;
-    nxt = idx + 1;
+    next = idx + 1;
     buf = g_OpScratchStack.samples[idx];
-    g_OpScratchStack.samples[nxt] = buf + ((n + 3) & 0xFC);
-    g_OpScratchStackIdx = nxt;
+    g_OpScratchStack.samples[next] = buf + ((n + 3) & 0xFC);
+    g_OpScratchStackIdx = next;
     mx = tbl + n;
     my = mx + n;
     mz = my + n;
@@ -349,65 +349,67 @@ extern float g_OpAxisYVec[4];
 extern float g_OpAxisZVec[4];
 void sceVu0OuterProduct(void *a, void *b, void *c);
 
-/* Builds a frame whose third row is c and multiplies it into b. */
-void op_vector_m(float *a, void *b, float *c)
+/* The matrix whose z axis points along direction, translated to position. The other axes come from the cross product with
+ * the y axis, or with the z axis if direction is vertical. */
+void op_vector_m(float *dst, void *position, float *direction)
 {
-    float m[4][4];
-    float t[4];
+    float axes[4][4];
+    float side[4];
     /* DEBT(REG): Count the nonzero test in a3. */
-    register int nz __asm__("$7");
-    int x0, x2;
+    register int slanted __asm__("$7");
+    int xBits, zBits;
 
-    x0 = ((int *)c)[0];
-    x2 = ((int *)c)[2];
+    xBits = ((int *)direction)[0];
+    zBits = ((int *)direction)[2];
     /* DEBT(ORDER): Clear the counter only after both loads. */
     __asm__("");
-    nz = 0;
-    if (x0 | x2) {
+    slanted = 0;
+    if (xBits | zBits) {
         /* DEBT(FAKE): The two nops and the opaque counter keep the original's explicit flag test. */
         MIPS_NOP();
-        __asm__("" : "+r"(nz));
-        nz++;
+        __asm__("" : "+r"(slanted));
+        slanted++;
     }
     MIPS_NOP();
-    if (nz) {
-        sceVu0OuterProduct(t, g_OpAxisYVec, c);
+    if (slanted) {
+        sceVu0OuterProduct(side, g_OpAxisYVec, direction);
     } else {
-        sceVu0OuterProduct(t, g_OpAxisZVec, c);
+        sceVu0OuterProduct(side, g_OpAxisZVec, direction);
     }
-    sceVu0UnitMatrix(m);
-    sceVu0Normalize(m[0], t);
-    sceVu0Normalize(m[2], c);
-    sceVu0OuterProduct(m[1], m[2], m[0]);
-    sceVu0TransMatrix(a, m, b);
+    sceVu0UnitMatrix(axes);
+    sceVu0Normalize(axes[0], side);
+    sceVu0Normalize(axes[2], direction);
+    sceVu0OuterProduct(axes[1], axes[2], axes[0]);
+    sceVu0TransMatrix(dst, axes, position);
 }
 
-void op_vector_m_to(float *a, void *b, void *c)
+void op_vector_m_to(float *dst, void *position, void *target)
 {
-    int tmp[4];
+    int direction[4];
 
-    vu0_direction(tmp, b, c);
-    op_vector_m(a, b, (float *)tmp);
+    vu0_direction(direction, position, target);
+    op_vector_m(dst, position, (float *)direction);
 }
 
+/* Is the angle v between lo and hi? All three are taken modulo 4096, one turn, so the range may pass 0. */
 int op_deg_in_check(float v, float lo, float hi) {
-    int temp_3;
-    int temp_5;
-    int temp_4;
+    int low;
+    int high;
+    int angle;
 
-    temp_3 = (int)lo;
-    temp_5 = (int)hi;
-    temp_4 = (int)v;
-    temp_3 &= 0xFFF;
-    temp_5 &= 0xFFF;
-    temp_4 &= 0xFFF;
-    if (temp_5 < temp_3) {
-        if ((temp_4 >= temp_3) || (temp_5 >= temp_4)) {
+    low = (int)lo;
+    high = (int)hi;
+    angle = (int)v;
+    low &= 0xFFF;
+    high &= 0xFFF;
+    angle &= 0xFFF;
+    if (high < low) {
+        if ((angle >= low) || (high >= angle)) {
             return 1;
         }
         return 0;
     }
-    if ((temp_4 >= temp_3) && (temp_5 >= temp_4)) {
+    if ((angle >= low) && (high >= angle)) {
         return 1;
     }
     return 0;
@@ -421,25 +423,25 @@ float op_length_get(const Vec4 *a, const Vec4 *b)
 
 void op_rot_m_y(void *dst, void *src, float angle);
 
-void op_rot_m_y_apply(void *a, void *b, float angle)
+void op_rot_m_y_apply(void *dst, void *src, float angle)
 {
     int m[4][4];
 
     MMI_UNIT_MATRIX(m);
     op_rot_m_y(m, m, angle);
-    op_apply_m_w1((Vec4 *)a, (Vec4 *)m, (Vec4 *)b);
+    op_apply_m_w1((Vec4 *)dst, (Vec4 *)m, (Vec4 *)src);
 }
 
-void op_point_mirror_rot_y(void *a, void *origin, void *target, float angle)
+void op_point_mirror_rot_y(void *dst, void *origin, void *target, float angle)
 {
-    int tmp[4];
+    int offset[4];
     int save[8];
     void *b = origin;
     register void *c __asm__("$17") = target; /* DEBT(REG): c in $17 holds the endpoint address retained while the direction is computed from origin and target. */
 
-    OP_MIRROR_BEGIN(tmp, b, c, save);
-    op_rot_m_y_apply(tmp, tmp, angle);
-    OP_MIRROR_END(a, b, tmp, save);
+    OP_MIRROR_BEGIN(offset, b, c, save);
+    op_rot_m_y_apply(offset, offset, angle);
+    OP_MIRROR_END(dst, b, offset, save);
 }
 
 int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1);
@@ -531,61 +533,62 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
 extern double g_RcAngle2DHalfPi;
 extern double g_RcAngle2DQuadrantAngle;
 double atan(double);
-double dpmul(double, double);
+double fabs(double);
 
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
+/* The angle of the line from (x0, y0) to (x1, y1), in radians from 0 to 2 pi.
+ * DEBT(FAKE): MIPS_LD_CONST stands for a double literal in the expression (pi / 2, in the ROM with a zero low word). With a
+ * literal the code is the same, but the unit would have to own its .rodata. */
 float rcAngle2D(float x0, float y0, float x1, float y1)
 {
     float dx = x1 - x0;
     float dy = y1 - y0;
-    int quad;
-    float a;
-    double da;
-    double dq;
-    double d;
+    int quadrant;
+    float angle;
+    double halfPi;
 
-    if (dpcmp(fptodp(dx), 0.0) >= 0) {
-        quad = 0;
-        if (dpcmp(fptodp(dy), 0.0) < 0) {
+    if (dx >= 0.0) {
+        quadrant = 0;
+        if (dy < 0.0) {
             float tmp = dx;
-            quad = 3;
+            quadrant = 3;
             dx = -dy;
             dy = tmp;
         }
-    } else if (dpcmp(fptodp(dy), 0.0) >= 0) {
+    } else if (dy >= 0.0) {
         float tmp = dx;
-        quad = 1;
+        quadrant = 1;
         dx = dy;
         dy = -tmp;
     } else {
         dx = -dx;
-        quad = 2;
+        quadrant = 2;
         dy = -dy;
     }
-    MIPS_SET_ISA4();
     if (dx < dy) {
-        double r;
-        MIPS_SET_ISA3();
-        r = atan(fptodp(dx / dy));
-        MIPS_LD_CONST(d, g_RcAngle2DHalfPi);
-        a = dptofp(dpsub(d, r));
+        double rest = atan(dx / dy);
+
+        MIPS_LD_CONST(halfPi, g_RcAngle2DHalfPi);
+        angle = halfPi - rest;
     } else {
-        a = dptofp(atan(fptodp(dy / dx)));
+        angle = atan(dy / dx);
     }
-    da = fptodp(a);
-    dq = litodp(quad);
-    MIPS_LD_CONST(d, g_RcAngle2DQuadrantAngle);
-    return dptofp(dpadd(da, dpmul(dq, d)));
+    {
+        double base = angle;
+        double turns = quadrant;
+
+        MIPS_LD_CONST(halfPi, g_RcAngle2DQuadrantAngle);
+        return base + turns * halfPi;
+    }
 }
 
 
 void op_rot_point(float x0, float y0, float angle, float x1, float y1, float *px, float *py)
 {
     float a = -angle;
-    float c = dptofp(cos(fptodp(a)));
+    float c = cos(a);
     float dx = x1 - x0;
     float dy = y1 - y0;
-    float s = dptofp(sin(fptodp(a)));
+    float s = sin(a);
 
     *px = dx * c + dy * s + x0;
     *py = -dx * s + dy * c + y0;
@@ -597,16 +600,11 @@ int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0,
 {
     float lx, ly;
     float angle;
-    double dly;
     float dx;
 
     angle = rcAngle2D(x0, y0, x1, y1);
     op_rot_point(0.0f, 0.0f, -angle, cx - x0, cy - y0, &lx, &ly);
-    dly = fptodp(ly);
-    if (dpcmp(dly, 0.0) < 0) {
-        dly = dpsub(0.0, dly);
-    }
-    if (dpcmp(dly, fptodp(r)) > 0) {
+    if (fabs(ly) > r) {
         return 0;
     }
     dx = sqrt(r * r - ly * ly);

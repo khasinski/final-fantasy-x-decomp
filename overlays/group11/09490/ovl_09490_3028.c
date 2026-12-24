@@ -1,18 +1,18 @@
 #include "trail_scene.h"
 
 void reels_attack_volley_init(void) {
-    TrailScene *work = g_scene;
-    BounceGroup *blk = &work->bounce;
+    TrailScene *scene = g_scene;
+    BounceGroup *group = &scene->bounce;
     s32 cnt = 12;
 
-    if (blk->mode != 0) {
+    if (group->mode != 0) {
         cnt = 1;
         effect_caster_weapon_hide();
     }
-    blk->count = cnt;
-    blk->delay = 0;
-    blk->next = 0;
-    blk->completed = 0;
+    group->count = cnt;
+    group->delay = 0;
+    group->next = 0;
+    group->completed = 0;
 }
 
 void particle_fade_out_60f_tick(P8PObj *elem) {

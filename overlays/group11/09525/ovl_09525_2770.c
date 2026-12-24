@@ -10,11 +10,11 @@ extern u8 g_pppScreenMatrix[];
 extern u16 g_debug_pad_held;
 extern u16 g_debug_pad_trig;
 extern u8 g_debug_move_mode;
-extern int D_01B00574;
+extern int g_debug_spline_point;
 extern char g_msg_vec4_entry[];
-extern char D_01B04708[];
-extern char D_01B04720[];
-extern u_long128 D_01B06340;
+extern char g_msg_debug_spline_point[];
+extern char g_debug_spline_color[];
+extern u_long128 g_debug_cursor_pos;
 
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 extern int printf(const char *, ...);
@@ -37,7 +37,7 @@ extern void vu0_ftoi4_xy(s32 *, float *);
 #undef SHARED_S4
 
 #define SHARED_FN debug_draw_axis_cross
-#define SHARED_S1 D_01B06340
+#define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 debug_draw_subdivided_line
 #include "shared/func_01B03830_09418.inc.c"
 #undef SHARED_FN
@@ -71,16 +71,16 @@ void debug_spline_init_linear(float *table, float (*pts)[4], int n,
 }
 
 #define SHARED_FN debug_spline_editor_update
-#define SHARED_S1 D_01B00574
-#define SHARED_S2 D_01B06340
+#define SHARED_S1 g_debug_spline_point
+#define SHARED_S2 g_debug_cursor_pos
 #define SHARED_S3 effect_debug_pad_transform_ctrl
 #define SHARED_S4 g_debug_pad_held
 #define SHARED_S5 g_debug_pad_trig
 #define SHARED_S6 debug_print_vec4_array
 #define SHARED_S7 g_debug_move_mode
-#define SHARED_S8 D_01B04708
+#define SHARED_S8 g_msg_debug_spline_point
 #define SHARED_S9 debug_draw_axis_cross
-#define SHARED_S10 D_01B04720
+#define SHARED_S10 g_debug_spline_color
 #include "shared/func_01B03AA0_09418.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

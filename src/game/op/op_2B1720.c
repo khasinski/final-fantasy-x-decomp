@@ -1,24 +1,34 @@
 /* tu_326 0x2b1720-0x2b1e08: low; ~op (config/tu_map.tsv) */
+/* Runs the resident effect scripts and their particles. The run functions lend the packet buffer to script pool 0 and
+ * call its interpreter opu_main_host for one of its three lists; the second one also advances the texture and sound
+ * cue queues first, copies the current camera matrices and draws. The particle functions start, step and free the ppp
+ * particle systems of scripts in 256 slots that share one heap. */
 /* DEBT(NAME): module and names guessed: wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
+#include "ffx/particle_slot.h"
+#include "ffx/particle_step.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 
+#define OP_PARTICLE_HEAP_SIZE 0x80000
+#define OP_EFFECT_PACKET_SIZE 0xF0000 /* the shared packet buffer at g_OpEffectPacketBufPtr */
+
+/* Clears the slots of the particle systems and the heap they share. */
 void op_effect_init(int unused)
 {
-    Slot80 *s = g_OpPartSlots;
+    Slot80 *slot = g_OpPartSlots;
     int i;
 
     g_OpusResidentStorage.header.pool.callbacks = &g_OpusCallbacks;
     for (i = 0; i < OP_PARTICLE_SLOTS; i++) {
-        memset(s, 0, sizeof(Slot80));
-        s->slotIndex = i;
-        s++;
+        memset(slot, 0, sizeof(Slot80));
+        slot->slotIndex = i;
+        slot++;
         g_OpPartSlotKeys[i] = 0;
     }
-    pppInitEnv(&g_OpPartHeapMgr, 0, g_OpPartHeapBuf, 0x80000);
+    pppInitEnv(&g_OpPartHeapMgr, 0, g_OpPartHeapBuf, OP_PARTICLE_HEAP_SIZE);
 }
 
 void op_debug_reset(void)
@@ -31,34 +41,29 @@ void op_effect_callback08_stub(void) {
 
 extern s16 g_OpEffectRunBeforeTime;
 
-#define EE_T0_COUNT (*(volatile u32 *)0x10000000) /* volatile: EE T0_COUNT (HW MMIO) */
-
 void op_effect_run_before(void)
 {
-    u16 t0 = EE_T0_COUNT;
-    HwRegs2008250 *v = &g_OpDebugControls;
-    OpusPool *o;
+    u16 startTime = EE_T0_COUNT;
+    HwRegs2008250 *debug = &g_OpDebugControls;
+    OpusPool *pool;
 
-    if (g_OpDebugMode != 0 && v->b2 != 0) {
-        func_002B4280(v->h42 << 8);
+    if (g_OpDebugMode != 0 && debug->b2 != 0) {
+        func_002B4280(debug->h42 << 8);
     }
-    o = g_OpusPools[0];
-    if (o->packetBase != 0) {
-        o->packetCursor = o->packetBase;
+    pool = g_OpusPools[0];
+    if (pool->packetBase != 0) {
+        pool->packetCursor = pool->packetBase;
         g_OpEffectPacketEnd = 0;
     } else {
-        o->packetCursor = g_OpEffectPacketCursor;
-        g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + 0xF0000;
+        pool->packetCursor = g_OpEffectPacketCursor;
+        g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + OP_EFFECT_PACKET_SIZE;
     }
     opu_main_host(0, 0);
-    if (o->packetBase == 0) {
-        g_OpEffectPacketCursor = o->packetCursor;
+    if (pool->packetBase == 0) {
+        g_OpEffectPacketCursor = pool->packetCursor;
     }
-    {
-        volatile u32 *t0p = &EE_T0_COUNT; /* volatile: EE T0_COUNT (HW MMIO) */
-        g_OpEffectPacketEnd = 0;
-        g_OpEffectRunBeforeTime = *t0p - t0;
-    }
+    g_OpEffectPacketEnd = 0;
+    g_OpEffectRunBeforeTime = EE_T0_COUNT - startTime;
 }
 
 extern u8 g_OpCameraMatrix[];
@@ -67,35 +72,32 @@ extern s16 g_OpEffectRunAfterTime;
 
 void op_effect_run_after(void)
 {
-    u16 t0 = EE_T0_COUNT;
-    HwRegs2008250 *v;
-    OpusPool *o;
+    u16 startTime = EE_T0_COUNT;
+    HwRegs2008250 *debug;
+    OpusPool *pool;
 
     op_oef2_tex_clut_cue_loop();
     op_oef2_tex_clut_ovl_trans(0xFFFFFFFF);
     op_oef2_sound_cue_loop();
-    v = &g_OpDebugControls;
-    if (g_OpDebugMode != 0 && v->b2 != 0) {
-        func_002B4280(v->h42 << 8);
+    debug = &g_OpDebugControls;
+    if (g_OpDebugMode != 0 && debug->b2 != 0) {
+        func_002B4280(debug->h42 << 8);
     }
-    o = g_OpusPools[0];
-    if (o->packetBase == 0) {
-        o->packetCursor = g_OpEffectPacketCursor;
-        g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + 0xF0000;
+    pool = g_OpusPools[0];
+    if (pool->packetBase == 0) {
+        pool->packetCursor = g_OpEffectPacketCursor;
+        g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + OP_EFFECT_PACKET_SIZE;
     }
     MsCopyCameraMatrix(g_OpCameraMatrix);
     MsCopyScreenMatrix(g_OpScreenMatrix);
     opu_main_host(0, 1);
     opp_main(0);
-    o = g_OpusPools[0];
-    if (o->packetBase == 0) {
-        g_OpEffectPacketCursor = o->packetCursor;
+    pool = g_OpusPools[0];
+    if (pool->packetBase == 0) {
+        g_OpEffectPacketCursor = pool->packetCursor;
     }
-    {
-        volatile u32 *t0p = (volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-        g_OpEffectPacketEnd = 0;
-        g_OpEffectRunAfterTime = *t0p - t0;
-    }
+    g_OpEffectPacketEnd = 0;
+    g_OpEffectRunAfterTime = EE_T0_COUNT - startTime;
 }
 
 void op_effect_callback3c_stub(void) {
@@ -103,46 +105,51 @@ void op_effect_callback3c_stub(void) {
 
 void opu_run_battle_host(void)
 {
-    OpusPool *o = g_OpusPools[0];
+    OpusPool *pool = g_OpusPools[0];
 
-    if (o->packetBase == 0) {
-        o->packetCursor = g_OpEffectPacketCursor;
-        g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + 0xF0000;
+    if (pool->packetBase == 0) {
+        pool->packetCursor = g_OpEffectPacketCursor;
+        g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + OP_EFFECT_PACKET_SIZE;
     }
     opu_main_host(0, 2);
-    if (o->packetBase == 0) {
-        g_OpEffectPacketCursor = o->packetCursor;
+    if (pool->packetBase == 0) {
+        g_OpEffectPacketCursor = pool->packetCursor;
     }
     g_OpEffectPacketEnd = 0;
 }
 
-void op_part_fp_init(ScriptSub *o)
+/* The models, shapes and groups that the particle programs of this file refer to by number. */
+static inline void set_particle_resources(HeapMgr *manager, const HeapCfg *config)
 {
-    HeapCfg *c = o->data.particle.config;
-    HeapMgr *m = &g_OpPartHeapMgr;
+    manager->res = DISC_PTR(struct T6_LtRes, config->res);
+    manager->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), config->tbl);
+    manager->grp = DISC_PTR(struct T6_LtGrp, config->grp);
+}
 
-    m->res = DISC_PTR(struct T6_LtRes, c->res);
-    m->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), c->tbl);
-    m->grp = DISC_PTR(struct T6_LtGrp, c->grp);
-    g_PppCurrentHeapMgr = m;
-    if (op_part_init_check(c) == 0) {
-        _pppInitData(c, g_pppPropOps);
+void op_part_fp_init(ScriptSub *sub)
+{
+    HeapCfg *config = sub->data.particle.config;
+    HeapMgr *manager = &g_OpPartHeapMgr;
+
+    set_particle_resources(manager, config);
+    g_PppCurrentHeapMgr = manager;
+    if (op_part_init_check(config) == 0) {
+        _pppInitData(config, g_pppPropOps);
     }
 }
 
 extern char g_OpPartAllUsedMsg[];
-void op_part_init(ScriptSub *o)
+/* Starts the particle system of a slot of a script. A system that the same slot has started before is freed first. */
+void op_part_init(ScriptSub *sub)
 {
-    HeapCfg *c = o->data.particle.config;
-    HeapMgr *m = &g_OpPartHeapMgr;
+    HeapCfg *config = sub->data.particle.config;
+    HeapMgr *manager = &g_OpPartHeapMgr;
     s16 i;
     int key;
 
-    m->res = DISC_PTR(struct T6_LtRes, c->res);
-    m->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), c->tbl);
-    m->grp = DISC_PTR(struct T6_LtGrp, c->grp);
-    g_PppCurrentHeapMgr = m;
-    key = (o->resourceIndex << 16) + o->serial;
+    set_particle_resources(manager, config);
+    g_PppCurrentHeapMgr = manager;
+    key = (sub->resourceIndex << 16) + sub->serial;
     for (i = 0; i < OP_PARTICLE_SLOTS; i++) {
         if (g_OpPartSlotKeys[i] == key) {
             g_PppCurrentHeapMgr = &g_OpPartHeapMgr;
@@ -161,30 +168,29 @@ found:
     g_PppCurrentHeapMgr = &g_OpPartHeapMgr;
     g_OpPartSlotKeys[i] = key;
     {
-        Slot80 **particle = &o->work.particle;
+        Slot80 **particle = &sub->work.particle;
         *particle = &g_OpPartSlots[i];
     }
-    _pppStartPart(&g_OpPartSlots[i], 0x1000, DISC_PTR(PppPdt, DISC_PTR(DISC_WORD(PppPdt), o->data.particle.config->parts)[o->data.particle.partIndex]), 1);
+    _pppStartPart(&g_OpPartSlots[i], 0x1000, PARTICLE_PART(sub->data.particle.config->parts, sub->data.particle.partIndex), 1);
 }
 
-int op_part_run(ScriptSub *o)
+/* One step of the particle system. Frees it and returns nonzero when it has ended. */
+int op_part_run(ScriptSub *sub)
 {
-    Slot80 *s = o->work.particle;
-    HeapCfg *c = o->data.particle.config;
-    HeapMgr *m = &g_OpPartHeapMgr;
-    int r;
+    Slot80 *slot = sub->work.particle;
+    HeapCfg *config = sub->data.particle.config;
+    HeapMgr *manager = &g_OpPartHeapMgr;
+    int finished;
 
-    g_PppCurrentHeapMgr = m;
-    m->res = DISC_PTR(struct T6_LtRes, c->res);
-    m->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), c->tbl);
-    m->grp = DISC_PTR(struct T6_LtGrp, c->grp);
-    r = _pppRunPart(s, 0x30);
-    if (r != 0) {
-        g_PppCurrentHeapMgr = m;
-        g_OpPartSlotKeys[s->slotIndex] = 0;
-        _pppAllFreePObject(s);
+    g_PppCurrentHeapMgr = manager;
+    set_particle_resources(manager, config);
+    finished = _pppRunPart(slot, PARTICLE_STEP_CALLBACKS);
+    if (finished != 0) {
+        g_PppCurrentHeapMgr = manager;
+        g_OpPartSlotKeys[slot->slotIndex] = 0;
+        _pppAllFreePObject(slot);
     }
-    return r;
+    return finished;
 }
 
 void op_part_callback4c_stub(void) {

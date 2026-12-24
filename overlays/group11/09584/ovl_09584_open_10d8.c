@@ -17,7 +17,7 @@ extern char g_msg_s1_dark_close[];
 extern char g_msg_s1_seymour_init[];
 
 int effect_debug_log(char *, ...);
-void timed_effect_ring_update(void *);
+int timed_effect_ring_update(void *);
 
 void seymour_pyrefly_chr_fadeout_init(struct Chr **p)
 {
