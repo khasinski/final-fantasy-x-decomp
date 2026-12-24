@@ -21,16 +21,16 @@ extern void diamond_dust_short_init_state(void);
 extern void diamond_dust_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
-extern u8 *effect_task_alloc(void (*)(void));
-extern void effect_task_enqueue(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void animated_particle_pool_init(void *, s32);
-extern void diamond_dust_script_task(void);
-extern void diamond_dust_particle_task(void);
+extern void diamond_dust_script_task(P8Task *);
+extern void diamond_dust_particle_task(P8Task *);
 
 s32 diamond_dust_short_scene_start(void) {
     u8 *s1 = g_work_mem;
     P8PppMgr *s0 = &g_particle_mgr;
-    u8 *p;
+    P8Task *task;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = s1 + 0x40000;
@@ -44,12 +44,12 @@ s32 diamond_dust_short_scene_start(void) {
     effect_script_start(&g_scene_script, g_scene_script_code);
     effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
-    p = effect_task_alloc(diamond_dust_script_task);
-    p[0x18] = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(diamond_dust_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
     animated_particle_pool_init(s1 + 0x220000, 0x200);
-    p = effect_task_alloc(diamond_dust_particle_task);
-    p[0x18] = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(diamond_dust_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

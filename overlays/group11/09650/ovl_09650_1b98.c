@@ -21,13 +21,13 @@ extern void *g_shape_packet_buf;
 extern void MsEffectTerminate(int);
 extern void diamond_dust_scene_cleanup(void);
 extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(void *);
+extern void effect_task_free(P8Task *);
 extern int particle_mgr_update(void *, void *);
 extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void diamond_dust_script_task(void *a0)
+void diamond_dust_script_task(P8Task *task)
 {
     DiamondDustWork *work = g_scene_work;
     int r;
@@ -43,11 +43,11 @@ void diamond_dust_script_task(void *a0)
     } else {
         work->finished = 1;
         diamond_dust_scene_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
-void diamond_dust_particle_task(void)
+void diamond_dust_particle_task(P8Task *task)
 {
     DiamondDustWork *work = g_scene_work;
 

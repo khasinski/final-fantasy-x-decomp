@@ -33,17 +33,17 @@ void effect_script_start(EffectScript *, EffectScriptWord *);
 void effect_set_map_color_mod(int a0);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
-u8 *effect_task_alloc(void *fn);
-void effect_task_enqueue(void *a0);
-void dark_bahamut_summon_script_task(void *a0);
-void bahamut_summon_particles_task(void);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
+void dark_bahamut_summon_script_task(P8Task *);
+void bahamut_summon_particles_task(P8Task *);
 void shape_draw_work_reset(void);
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void bahamut_summon_back_color_lerp_step(void *a0);
 void effect_camera_update_all(void);
 void dark_bahamut_summon_scene_cleanup(void);
-void effect_task_free(void *a0);
+void effect_task_free(P8Task *);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
 void effect_target_get_pos(int a0, void *a1, int a2);
@@ -68,7 +68,7 @@ int dark_bahamut_summon_scene_init(void)
 {
     u8 *s0;
     P8PppMgr *s1;
-    u8 *p;
+    P8Task *task;
 
     op_oef2_set2(g_stream_oef2_data);
     s0 = g_work_mem;
@@ -88,16 +88,16 @@ int dark_bahamut_summon_scene_init(void)
     effect_set_map_color_mod(1);
     op_et_tex_load_triger(0);
     MsPauseChrEffectAll(0);
-    p = effect_task_alloc(dark_bahamut_summon_script_task);
-    p[0x18] = 1;
-    effect_task_enqueue(p);
-    p = effect_task_alloc(bahamut_summon_particles_task);
-    p[0x18] = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(dark_bahamut_summon_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
+    task = effect_task_alloc(bahamut_summon_particles_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }
 
-void dark_bahamut_summon_script_task(void *a0)
+void dark_bahamut_summon_script_task(P8Task *task)
 {
     DarkBahamutWork *work = g_scene_work;
     int s0;
@@ -114,11 +114,11 @@ void dark_bahamut_summon_script_task(void *a0)
     } else {
         work->set.finished = 1;
         dark_bahamut_summon_scene_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
-void bahamut_summon_particles_task(void)
+void bahamut_summon_particles_task(P8Task *task)
 {
     DarkBahamutWork *work = g_scene_work;
 

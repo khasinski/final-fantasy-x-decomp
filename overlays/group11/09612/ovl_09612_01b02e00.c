@@ -7,17 +7,17 @@ extern PartScene9612 *g_scene_work;
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern void effect_zoom_blur_start(void *, int);
+extern void effect_screen_fade_gray_start(P8Fade *, int, float, float, int);
+extern void effect_zoom_blur_start(Burst *, int);
 
 void dark_ifrit_summon_drop_prepare(void) {
     PartScene9612 *s = g_scene_work;
-    s->vec1500[1] = s->vec1510[1] - 120.0f;
+    s->position[1] = s->origin[1] - 120.0f;
 }
 
 void dark_ifrit_summon_drop_step(void) {
     PartScene9612 *s = g_scene_work;
-    s->vec1500[1] += 1.5f;
+    s->position[1] += 1.5f;
 }
 
 void dark_ifrit_summon_landing_impact_start(void) {
@@ -25,11 +25,11 @@ void dark_ifrit_summon_landing_impact_start(void) {
     P8PObj *obj = &s->parts.objects[7];
     BlurTrack *blur;
     ParticleShake *wave;
-    u8 *p;
+    Burst *impact;
 
     particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 21, 0, 0, 0.3f);
-    copy_vec(obj->trans.f, s->vec1510);
-    *(obj->rot.f + 1) = s->f1800;
+    copy_vec(obj->trans.f, s->origin);
+    *(obj->rot.f + 1) = s->yaw;
     *(obj->trans.f + 1) -= 2.0f;
 
     blur = &s->blurs[1];
@@ -37,7 +37,7 @@ void dark_ifrit_summon_landing_impact_start(void) {
     blur->start = 40;
     blur->end = 0;
     blur->delay = 50;
-    s->vec1500[1] = s->vec1510[1];
+    s->position[1] = s->origin[1];
     effect_screen_blur_start(blur, 1);
 
     wave = &s->shakes[1];
@@ -51,19 +51,19 @@ void dark_ifrit_summon_landing_impact_start(void) {
     wave->curve[1][1] = 4.0f;
     wave->curve[0][2] = 0.0f;
 
-    p = s->buf1680;
-    p[0xF0] = 0x80;
-    p[0xF1] = 0x80;
-    p[0xF2] = 0x80;
-    p[0xF3] = 0x40;
-    *(u16 *)(p + 0x124) = 2;
-    *(int *)(p + 0x11C) = -1;
-    *(int *)(p + 0x120) = 0x5C;
-    *(int *)(p + 0x110) = 0x76;
-    *(float *)(p + 0xF8) = 0.0f;
-    *(float *)(p + 0xFC) = 0.05f;
-    *(float *)(p + 0x100) = 0.0f;
-    effect_zoom_blur_start(p, 48);
+    impact = &s->impact;
+    impact->color[0] = 0x80;
+    impact->color[1] = 0x80;
+    impact->color[2] = 0x80;
+    impact->color[3] = 0x40;
+    impact->mode = 2;
+    impact->target = -1;
+    impact->phase = 0x5C;
+    impact->timer = 0x76;
+    impact->start = 0.0f;
+    impact->scale = 0.05f;
+    impact->end = 0.0f;
+    effect_zoom_blur_start(impact, 48);
 
-    effect_screen_fade_gray_start(s->buf15D0, 16, 180, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&s->fade, 16, 0.5f, 1.0f, 180);
 }

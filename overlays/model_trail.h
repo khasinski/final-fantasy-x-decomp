@@ -5,6 +5,7 @@
 #include "color_track.h"
 #include "common.h"
 #include "particle_shake.h"
+#include "p8_types.h"
 
 typedef struct {
     float x, y, z, w;
@@ -63,8 +64,23 @@ typedef struct {
     u8 pad78[0x48];
     float rotation[4];      /* 0xC0 */
     float position[4];      /* 0xD0 */
-    u8 padE0[0x50];
-} FadeActor;
+    float offset[4];        /* 0xE0 */
+    float color[4];         /* 0xF0 */
+    P8PObjFn on_frame;      /* 0x100 */
+    P8PObjFn on_tick;       /* 0x104 */
+    ScriptSlotCallback *slotCallbacks; /* 0x108 */
+    PartCallback *partCallbacks;       /* 0x10C */
+    void *attachment;       /* 0x110 */
+    int delay, frame, trigger;         /* 0x114 */
+    int target;             /* 0x120 */
+    u16 flags;              /* 0x124 */
+    u8 mode;                /* 0x126 */
+} __attribute__((aligned(16))) FadeActor;
+
+/* The particle functions get it as a P8PObj, so both must agree on every host. */
+typedef char FadeActorLayout[
+    offsetof(FadeActor, position) == offsetof(P8PObj, trans) && offsetof(FadeActor, on_frame) == offsetof(P8PObj, on_frame) &&
+    offsetof(FadeActor, mode) == offsetof(P8PObj, mode) && sizeof(FadeActor) == sizeof(P8PObj) ? 1 : -1];
 
 /* Work area of the Bahamut summoning, shared by 09212 and 09643. 09631 packs some of the regions
  * earlier, see its scene.h. The field names are guessed from their use. */

@@ -1,7 +1,11 @@
 /* Director of an overdrive with several hits. The including file defines
  *   DIRECTOR_TASK, STRIKE_TYPE, START_STRIKE   the function, the type of a slot, the start of one hit
  *   LIGHT_LEVEL, HIT_INTERVAL, END_FRAMES      light of the map, frames between two hits and after the last one
- * and, when they have other names there, SCENE_ROOT and EFFECT_ROOT. */
+ * and, if needed:
+ *   LAST_HIT_MOTION                            starts the motion of the caster after the last hit
+ *   WAIT_FOR_MOTION                            the director ends together with this motion
+ *   SCENE_ROOT, EFFECT_ROOT                    when they have other names there
+ * Without LIGHT_LEVEL the light stays as it is; then there is no frame counter and no END_FRAMES either. */
 #include "multi_hit.h"
 #include "ovl_resident.h"
 
@@ -15,9 +19,11 @@ typedef struct {
     u32 state;                  /* 0x18 */
     float share[8];             /* 0x1C of the remaining hits, for each target */
     int timer;                  /* 0x3C frames until the next hit */
-    int frame;                  /* 0x40 */
-    int total;                  /* 0x44 hits that are left */
-    int hits[10];               /* 0x48 the same for each target */
+#ifdef LIGHT_LEVEL
+    int frame;
+#endif
+    int total;                  /* hits that are left */
+    int hits[10];               /* the same for each target */
     STRIKE_TYPE slots[6];       /* 0x70 */
 } DirectorWork;
 
@@ -34,16 +40,20 @@ void DIRECTOR_TASK(EgoTaskCall *call)
 {
     DirectorWork *work = call->context;
     EgoTgts *targets = &g_target_group;
+#ifdef LIGHT_LEVEL
     ModelLight *light = &g_bg_light;
+#endif
     int i;
     int dummy;                  /* also the number of the chosen target */
 
     switch (work->state) {
     case 0:
         ego_tgts_init(targets, &SCENE_ROOT, g_effect_id, 0, 1);
+#ifdef LIGHT_LEVEL
         ego_bg_val_init(light, &EFFECT_ROOT);
         SET_LIGHT_LEVEL(light, LIGHT_LEVEL);
         ego_bg_val_start_fade(light, 0, 0.1f);
+#endif
         work->state = 10;
         /* fallthrough */
     case 10:
@@ -84,8 +94,15 @@ void DIRECTOR_TASK(EgoTaskCall *call)
             START_STRIKE(&work->slots[i], &targets->chrs[dummy], (frnd() - 0.99f) * 0.4f + 0.8f);
             work->total--;
             if (work->total == 0) {
+#ifdef LAST_HIT_MOTION
+                LAST_HIT_MOTION;
+#endif
+#ifdef LIGHT_LEVEL
                 work->frame = 0;
                 work->state++;
+#else
+                work->state = 10000;
+#endif
                 break;
             }
             work->hits[dummy]--;
@@ -95,6 +112,7 @@ void DIRECTOR_TASK(EgoTaskCall *call)
             }
         }
         break;
+#ifdef LIGHT_LEVEL
     case 12:
         if (work->frame < END_FRAMES) {
             break;
@@ -103,9 +121,19 @@ void DIRECTOR_TASK(EgoTaskCall *call)
         ego_bg_val_start_fade_with_threshold(light, 0, 0.05f, 1.0f);
         work->state = 10000;
         break;
+#endif
     case 10000:
+#ifdef WAIT_FOR_MOTION
+        if (MsEffectCheckMotion(g_caster_id) != 0) {
+            MsEffectEndMotion(g_caster_id, 0);
+            ego_task_unlink(call->task);
+        }
+#else
         ego_task_unlink(call->task);
+#endif
         break;
     }
+#ifdef LIGHT_LEVEL
     work->frame++;
+#endif
 }
