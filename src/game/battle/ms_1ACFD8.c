@@ -796,7 +796,7 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                     sum += q->weights >> 4;
                     if (r < sum) {
                         if (btl.encountFade != 0) {
-                            EE_PROTO(s32 (*)(int), Sg_FadeInW)(3);
+                            EE_PROTO(s32 (*)(int), Sg_FadeInW)(3); /* an int result is reserved here; overlays declare it void */
                             g_SaveData.menu.battleCount++;
                         } else {
                             btl.encountRequest = 1;

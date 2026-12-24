@@ -408,7 +408,7 @@ void op_md_white_vectors(struct OmdH *omd, sptr unused, struct ModelRenderScratc
 void TkBusyWait(s32 n);
 s32 TkGetBusyWaitCounter(void);
 s32 TkGetThreadId(s32 mode);
-void TkSetThreadFunc(s32 mode, void (*v)(void));
+int TkSetThreadFunc(s32 mode, void (*v)(void));
 void (*TkGetThreadFunc(s32 mode))(void);
 void TkSignalThreadSema(s32 i);
 void TkSignalSemaBGThread(void);

@@ -46,9 +46,9 @@ void pppMemFree(HHead *heap, HHead *sub, void *p)
 
     if (p != 0) {
         if (blk <= heap->last) {
-            EE_PROTO(int (*)(HHead *, void *), pppFree)(heap, p);
+            EE_PROTO(int (*)(HHead *, void *), pppFree)(heap, p); /* a plain call at the end becomes a jump */
         } else {
-            EE_PROTO(int (*)(HHead *, void *), pppFree)(sub, p);
+            EE_PROTO(int (*)(HHead *, void *), pppFree)(sub, p); /* a plain call at the end becomes a jump */
         }
     }
 }

@@ -217,7 +217,7 @@ int Native_0104_MusicPlay(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_0166_MusicStart(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_0167_MusicSetReplayPoint(void);
 void Native_0105_MusicWaitLoaded(void);
-void AtelClearCameraMatrixFlag(void);
+int AtelClearCameraMatrixFlag(void);
 void Ch_SetDirF(void *p, float f);
 void Sg_SetTkAntiXYB(int a, int b, int c);
 void Sg_GetTkAntiXYB(int *a, int *b, int *c);

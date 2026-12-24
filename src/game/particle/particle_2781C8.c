@@ -43,7 +43,7 @@ void pppFpPointLight(ScriptWork *base, PointLightKey *k, T6_PrEnt *ctx)
         if (size == 0.0f) {
             size = 2.0f;
         }
-        EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
+        EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size)); /* called without a prototype: the float goes as a double, here and below */
     }
     g_pppFpPointLightMask |= 1 << k->light;
     g_pppFpPointLightNext++;
