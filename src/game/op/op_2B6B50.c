@@ -889,7 +889,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     if (op_md_packet_size_check(omd, reqArg->packet, 1) != 0) {
         return reqArg->packet;
     }
-    __asm__("");
+    __asm__(""); /* DEBT(ORDER): keep lui %hi(g_OpScratchStackIdx) out of beqz delay slot */
 
     spIdx = g_OpScratchStackIdx;
     {
@@ -1830,7 +1830,7 @@ next_prim:
 u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
 {
     register void *specularOrRows __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation. Then the rows of vertices as read. */
-    register u8 *mvp __asm__("$8"); /* DEBT(REG): pin to match ee-gcc register allocation. */
+    register u_long128 *mvp __asm__("$8"); /* DEBT(REG): pin to match ee-gcc register allocation. */
     float *clipMtx;
     register u8 *vertSrc __asm__("$18"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register s32 count __asm__("$19"); /* DEBT(REG): pass the primitive count to the VU loop in $19. */
@@ -1905,37 +1905,32 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         register sptr vertexCount __asm__("$14"); /* DEBT(REG): pin to match ee-gcc register allocation */
         register u8 *clipBuf __asm__("$9"); /* DEBT(REG): pin to match ee-gcc register allocation */
         register sptr value __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        mvp = reqBuf->matrix;
+        mvp = (u_long128 *)reqBuf->matrix;
         colorOrBias = 0;
 
         MODEL_RENDER(spr)->normals = scrBuf;
         {
-            u_long128 row0;
-            u_long128 row1;
             register s32 clipOffset __asm__("$4"); /* DEBT(REG): pin to match ee-gcc register allocation */
-            row0 = *(u_long128 *)(mvp + 0x00);
             vertexCount = omd->vc;
-            /* DEBT(CAST): Direct member writes move the third row ahead of the model header load. */
-            *(u_long128 *)(spr + offsetof(ModelRenderScratch, modelMatrix.row[0])) = row0;
+            MODEL_RENDER(spr)->modelMatrix.row[0] = mvp[0];
             value = vertexCount << 4;
             clipOffset = vertexCount << 5;
-            row1 = *(u_long128 *)(mvp + 0x10);
             specularOrRows = scrBuf + value;
             clipBuf = scrBuf + clipOffset;
             MODEL_RENDER(spr)->vertices = specularOrRows;
-            *(u_long128 *)(spr + offsetof(ModelRenderScratch, modelMatrix.row[1])) = row1;
+            MODEL_RENDER(spr)->modelMatrix.row[1] = mvp[1];
             MODEL_RENDER(spr)->clip = clipBuf;
         }
-        __asm__(""); /* DEBT(ORDER): finish buffer ptrs */
-        *(u_long128 *)(spr + offsetof(ModelRenderScratch, modelMatrix.row[2])) = *(u_long128 *)(mvp + 0x20);
         {
             u32 requestFlags = reqBuf->flags;
-            u32 modelFlags = omd->flag;
+            u32 modelFlags;
             register u8 *src __asm__("$13"); /* DEBT(REG): pin to match ee-gcc register allocation */
             register u8 *dstScr __asm__("$12"); /* DEBT(REG): pin to match ee-gcc register allocation */
             register u8 *dstClip __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
             register u8 *dstRaw __asm__("$10"); /* DEBT(REG): pin to match ee-gcc register allocation */
-            *(u_long128 *)(spr + offsetof(ModelRenderScratch, modelMatrix.row[3])) = *(u_long128 *)(mvp + 0x30);
+            MODEL_RENDER(spr)->modelMatrix.row[2] = mvp[2];
+            modelFlags = omd->flag;
+            MODEL_RENDER(spr)->modelMatrix.row[3] = mvp[3];
             if ((requestFlags | modelFlags) & MODEL_REQ_FLOAT_VERTICES) {
                 s32 remaining;
                 value = (sptr)clipMtx;
