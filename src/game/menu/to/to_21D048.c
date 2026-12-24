@@ -11,73 +11,67 @@
 #include "ffx/globals.h"
 
 
-int MsMenuBitStatus(int id);
-u8 *MsMenuCountStatus(int id);
-int MsMenuBitStatus2(int id);
 int MsGetStatusThreat(int id);
-int MsGetChrLimitGauge(int id);
-int MsGetChrLimitGaugeMax(int id);
 void MsGetChrGroundPos(int id, int *x, int *y);
-int MsGetChrDist(int id);
-int MsGetChrCursorFlag(int id);
 void TOMkpSetEnvSubFont(void);
-void TOMakePktBtlDamageNumRGBA(int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
-void TOMakePktBtlIconA(int a, int b, int c, u8 d);
+void TOMakePktBtlDamageNumRGBA(int digit, int x, int y, u8 r, u8 g, u8 b, u8 a);
+void TOMakePktBtlIconA(int icon, int x, int y, u8 a);
 
-int TOBtlMakeStatusBuff(int id, s16 *out)
+/* Text ids of the statuses of a character, for the status window; returns their number. */
+int TOBtlMakeStatusBuff(int chr, s16 *textIds)
 {
     int count = 0;
     int i;
-    int bits = MsMenuBitStatus(id);
-    u8 *cnts;
+    int bits = MsMenuBitStatus(chr);
+    u8 *turns;
 
     for (i = 0; i < 12; i++) {
-        if (i == 11) {
-            if (MsGetStatusThreat(id) == 1) {
-                out[count] = 0x1011;
+        if (i == BTL_ST_THREATEN) {
+            if (MsGetStatusThreat(chr) == 1) {
+                textIds[count] = 0x1011;
                 count++;
             }
         } else if ((bits >> i) & 1) {
-            out[count] = i + 0x1006;
+            textIds[count] = i + 0x1006;
             count++;
         }
     }
-    cnts = MsMenuCountStatus(id);
-    for (i = 0; i < 13; i++) {
-        if (cnts[i] != 0) {
-            out[count] = i + 0x1012;
+    turns = MsMenuCountStatus(chr);
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
+        if (turns[i] != 0) {
+            textIds[count] = i + 0x1012;
             count++;
         }
     }
-    bits = MsMenuBitStatus2(id);
+    bits = MsMenuBitStatus2(chr);
     for (i = 0; i < 15; i++) {
         if ((bits >> i) & 1) {
-            out[count] = i + 0x1020;
+            textIds[count] = i + 0x1020;
             count++;
         }
     }
     return count;
 }
 
-void TOBtlDrawStatusLimitGauge(int val, int x, int y)
+void TOBtlDrawStatusLimitGauge(int fillW, int x, int y)
 {
-    V4Rect4 r1;
-    V4Rect4 r2;
+    V4Rect4 frameRect;
+    V4Rect4 fillRect;
 
-    r1.v[0] = x;
-    r1.v[1] = y;
-    r1.v[2] = g_TOBtlGaugeFrameW;
-    r1.v[3] = g_TOBtlGaugeFrameH;
-    r2.v[0] = x + g_TOBtlGaugeFillOfsX - 1;
-    r2.v[1] = y + g_TOBtlGaugeFillOfsY;
-    r2.v[2] = g_TOBtlGaugeFillW;
-    r2.v[3] = g_TOBtlGaugeFillH;
-    TOMakePktBoxXYWHRGBA(r1.v[0], r1.v[1], r1.v[2], r1.v[3], 0, 0, 0, 0x80);
-    if (g_TOBtlGaugeFillW != 0 && val != 0) {
-        if (val >= g_TOBtlGaugeFillW) {
-            TOMakePktBoxXYWHRGBA(r2.v[0], r2.v[1], r2.v[2], r2.v[3], 0xF7, 0x79, 0x2E, 0x80);
+    frameRect.v[0] = x;
+    frameRect.v[1] = y;
+    frameRect.v[2] = g_TOBtlGaugeFrameW;
+    frameRect.v[3] = g_TOBtlGaugeFrameH;
+    fillRect.v[0] = x + g_TOBtlGaugeFillOfsX - 1;
+    fillRect.v[1] = y + g_TOBtlGaugeFillOfsY;
+    fillRect.v[2] = g_TOBtlGaugeFillW;
+    fillRect.v[3] = g_TOBtlGaugeFillH;
+    TOMakePktBoxXYWHRGBA(frameRect.v[0], frameRect.v[1], frameRect.v[2], frameRect.v[3], 0, 0, 0, 0x80);
+    if (g_TOBtlGaugeFillW != 0 && fillW != 0) {
+        if (fillW >= g_TOBtlGaugeFillW) {
+            TOMakePktBoxXYWHRGBA(fillRect.v[0], fillRect.v[1], fillRect.v[2], fillRect.v[3], 0xF7, 0x79, 0x2E, 0x80);
         } else {
-            TODrawBoxXYWHC2FW(r2.v[0], r2.v[1], val, r2.v[3], 0x808AF8FF, 0x801777E3, r2.v[2]);
+            TODrawBoxXYWHC2FW(fillRect.v[0], fillRect.v[1], fillW, fillRect.v[3], 0x808AF8FF, 0x801777E3, fillRect.v[2]);
         }
     }
 }
@@ -91,10 +85,10 @@ void TOBtlInitEnemyLimit(void)
         if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
             int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
             int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
-            int val = (cur * g_TOBtlGaugeFillW) / max;
+            int barWidth = (cur * g_TOBtlGaugeFillW) / max;
 
-            g_TOBtlEnemyLimitBars[i].targetWidth = val;
-            g_TOBtlEnemyLimitBars[i].width = val;
+            g_TOBtlEnemyLimitBars[i].targetWidth = barWidth;
+            g_TOBtlEnemyLimitBars[i].width = barWidth;
         }
     }
 }
@@ -168,16 +162,16 @@ void TOBtlLoadTargetLists(void)
     }
 }
 
-void TOBtlInitTargetWork(int a, int b)
+void TOBtlInitTargetWork(int owner, int commandId)
 {
-    BattleMenuWindow *r;
+    BattleMenuWindow *window;
 
     memset(&toTarget, 0, sizeof(toTarget));
-    toTarget.owner = a;
-    toTarget.commandId = b;
-    r = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
-    r->cursor = 0;
-    r->targetMask = 0;
+    toTarget.owner = owner;
+    toTarget.commandId = commandId;
+    window = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
+    window->cursor = 0;
+    window->targetMask = 0;
 }
 
 int TOBtlMakeTargetListBit(void)
@@ -196,20 +190,20 @@ int TOBtlMakeTargetListBit(void)
 
 void TOBtlMakeTargetGroupBit(void)
 {
-    u8 *buf;
-    BattleActionData *com = MsGetComData(toTarget.commandId, &buf);
-    s32 *grp_arr = toTarget.groups;
-    int grp;
+    u8 *textBase;
+    BattleActionData *command = MsGetComData(toTarget.commandId, &textBase);
+    s32 *groups = toTarget.groups;
+    int mode;
     int i;
 
-    memset(grp_arr, 0, sizeof(toTarget.groups));
-    grp = (com->targeting >> 2) & 3;
-    toTarget.groupMode = grp;
-    switch (grp) {
+    memset(groups, 0, sizeof(toTarget.groups));
+    mode = (command->targeting >> 2) & 3;
+    toTarget.groupMode = mode;
+    switch (mode) {
     case 0:
         for (i = 0; i < 0x1C; i++) {
             if ((toTarget.participantMask >> i) & 1) {
-                grp_arr[i] = 1 << i;
+                groups[i] = 1 << i;
             }
         }
         break;
@@ -220,19 +214,19 @@ void TOBtlMakeTargetGroupBit(void)
     case 1:
         for (i = 0; i < 0x14; i++) {
             if ((toTarget.allyMask >> i) & 1) {
-                grp_arr[MsGetChrGroup(i)] |= 1 << i;
+                groups[MsGetChrGroup(i)] |= 1 << i;
             }
         }
         for (i = 0x14; i < 0x1C; i++) {
             if ((toTarget.enemyMask >> i) & 1) {
-                int g = MsGetChrGroup(i) + 0x14;
+                int group = MsGetChrGroup(i) + 0x14;
 
-                toTarget.groups[g] |= 1 << i;
+                toTarget.groups[group] |= 1 << i;
             }
         }
         break;
     case 3:
-        grp_arr[(u16)toTarget.owner] = 1 << (u16)toTarget.owner;
+        groups[(u16)toTarget.owner] = 1 << (u16)toTarget.owner;
         break;
     }
 }
@@ -273,26 +267,25 @@ void TOBtlMakeTargetChrStatusBit(void)
 
 void TOBtlMakeTargetCommandBit(void)
 {
-    u8 *buf;
-    BattleActionData *com = MsGetComData(toTarget.commandId, &buf);
-    u64 f = com->targeting;
+    u8 *textBase;
+    BattleActionData *command = MsGetComData(toTarget.commandId, &textBase);
 
-    if (((u16)f >> 6) & 1) {
+    if ((command->targeting >> 6) & 1) {
         toTarget.aliveMask = 0xFFFFFFFF;
     }
     toTarget.rangeMask = 0xFFFFFFFF;
-    if (((u16)f >> 11) & 1) {
+    if ((command->targeting >> 11) & 1) {
         toTarget.eventMask |= toTarget.event1Mask;
     }
-    if (((u16)f >> 10) & 1) {
+    if ((command->targeting >> 10) & 1) {
         toTarget.eventMask |= toTarget.event0Mask;
     }
-    if (((u16)f >> 1) & 1) {
+    if ((command->targeting >> 1) & 1) {
         toTarget.preferredSideMask = 0xFFF00000;
     } else {
         toTarget.preferredSideMask = 0xFFFFF;
     }
-    if (((f >> 5) & 1) == 1) {
+    if (((command->targeting >> 5) & 1) == 1) {
         toTarget.switchSideMask = 0xFFFFFFFF;
     } else {
         toTarget.switchSideMask = 0;
@@ -306,35 +299,35 @@ typedef struct {
 extern PadDirTbl g_TOBtlTargetPadMasks;
 
 int TOBtlSearchRevNearTarget(void);
-void MsSetBtlTarget(int, s32);
-void MsResetBtlTarget(int);
+void MsSetBtlTarget(int chr, int mask);
+void MsResetBtlTarget(int chr);
 
 int TOBtlMakeTargetTargetBit(void)
 {
-    u8 *buf;
-    BattleActionData *com;
+    u8 *textBase;
+    BattleActionData *command;
     int i;
-    int bit;
-    BattleMenuWindow *r;
+    int mask;
+    BattleMenuWindow *windows;
 
     memset(toTarget.allyGroups, 0, sizeof(toTarget.allyGroups));
     memset(toTarget.enemyGroups, 0, sizeof(toTarget.enemyGroups));
-    com = MsGetComData(toTarget.commandId, &buf);
+    command = MsGetComData(toTarget.commandId, &textBase);
     toTarget.eligibleMask = toTarget.cursorMask & toTarget.eventMask & toTarget.aliveMask & toTarget.rangeMask;
     toTarget.allyCount = 0;
     toTarget.enemyCount = 0;
     switch (toTarget.groupMode) {
     case 0:
         for (i = 0; i < g_TOBtlAllyCount; i++) {
-            bit = toTarget.eligibleMask & toTarget.groups[g_TOBtlAllyIds[i]];
-            if (bit != 0) {
-                toTarget.allyGroups[toTarget.allyCount++] = bit;
+            mask = toTarget.eligibleMask & toTarget.groups[g_TOBtlAllyIds[i]];
+            if (mask != 0) {
+                toTarget.allyGroups[toTarget.allyCount++] = mask;
             }
         }
         for (i = 0; i < g_TOBtlEnemyCount; i++) {
-            bit = toTarget.eligibleMask & toTarget.groups[g_TOBtlEnemyIds[i]];
-            if (bit != 0) {
-                toTarget.enemyGroups[toTarget.enemyCount++] = bit;
+            mask = toTarget.eligibleMask & toTarget.groups[g_TOBtlEnemyIds[i]];
+            if (mask != 0) {
+                toTarget.enemyGroups[toTarget.enemyCount++] = mask;
             }
         }
         break;
@@ -373,7 +366,7 @@ int TOBtlMakeTargetTargetBit(void)
     }
 
     toTarget.cursor = 0;
-    if ((com->targeting >> 1) & 1) {
+    if ((command->targeting >> 1) & 1) {
         toTarget.side = 1;
         toTarget.activeGroups = toTarget.enemyGroups;
         toTarget.groupCount = toTarget.enemyCount;
@@ -391,7 +384,7 @@ int TOBtlMakeTargetTargetBit(void)
         }
     }
 
-    if ((com->targeting >> 5) & 1) {
+    if ((command->targeting >> 5) & 1) {
         toTarget.canSwitchSide = 1;
     } else {
         toTarget.canSwitchSide = 0;
@@ -408,30 +401,30 @@ int TOBtlMakeTargetTargetBit(void)
         toTarget.selectedId = 0xFF;
     }
 
-    r = g_TOBtlMenuWindowStack;
-    r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
-    r[g_BtlActionDepth].targetSide = toTarget.side;
-    r[g_BtlActionDepth].targetMode = toTarget.groupMode;
-    r[g_BtlActionDepth].cursor = toTarget.cursor;
+    windows = g_TOBtlMenuWindowStack;
+    windows[g_BtlActionDepth].targetMask = toTarget.selectedMask;
+    windows[g_BtlActionDepth].targetSide = toTarget.side;
+    windows[g_BtlActionDepth].targetMode = toTarget.groupMode;
+    windows[g_BtlActionDepth].cursor = toTarget.cursor;
     NO_RESULT;
 }
 
-void _TOBtlGetTargetPad(BattleMenuWindow *arg)
+void _TOBtlGetTargetPad(BattleMenuWindow *window)
 {
-    PadDirTbl tbl = g_TOBtlTargetPadMasks;
-    int type;
-    s16 prev_idx;
-    s16 prev_side;
+    PadDirTbl padMasks = g_TOBtlTargetPadMasks;
+    int cursorType;
+    s16 previousCursor;
+    s16 previousSide;
     int i;
-    BattleMenuWindow *r;
+    BattleMenuWindow *windows;
 
-    type = MsBattleCursorType() & 0xFF;
-    prev_idx = toTarget.cursor;
-    prev_side = toTarget.side;
-    if (toPad.repeat & tbl.v[type][0]) {
+    cursorType = MsBattleCursorType() & 0xFF;
+    previousCursor = toTarget.cursor;
+    previousSide = toTarget.side;
+    if (toPad.repeat & padMasks.v[cursorType][0]) {
         toTarget.cursor--;
     }
-    if (toPad.repeat & tbl.v[type][1]) {
+    if (toPad.repeat & padMasks.v[cursorType][1]) {
         toTarget.cursor++;
     }
     if (toTarget.cursor < 0) {
@@ -440,7 +433,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     if (toTarget.cursor >= toTarget.groupCount) {
         toTarget.cursor = 0;
     }
-    if ((toPad.trigger & tbl.v[type][2]) || (toPad.trigger & tbl.v[type][3])) {
+    if ((toPad.trigger & padMasks.v[cursorType][2]) || (toPad.trigger & padMasks.v[cursorType][3])) {
         if (toTarget.canSwitchSide == 1) {
             if (toTarget.side == 0) {
                 if (toTarget.enemyCount > 0) {
@@ -463,7 +456,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
             }
         }
     }
-    if (toTarget.cursor != prev_idx || toTarget.side != prev_side) {
+    if (toTarget.cursor != previousCursor || toTarget.side != previousSide) {
         SndPlayClick(1);
     }
     toTarget.selectedMask = toTarget.activeGroups[toTarget.cursor];
@@ -476,17 +469,17 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     } else {
         toTarget.selectedId = 0xFF;
     }
-    r = g_TOBtlMenuWindowStack;
-    r[g_BtlActionDepth].cursor = toTarget.cursor;
-    r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
-    r[g_BtlActionDepth].targetSide = toTarget.side;
+    windows = g_TOBtlMenuWindowStack;
+    windows[g_BtlActionDepth].cursor = toTarget.cursor;
+    windows[g_BtlActionDepth].targetMask = toTarget.selectedMask;
+    windows[g_BtlActionDepth].targetSide = toTarget.side;
     MsSetBtlTarget((u16)toTarget.owner, toTarget.selectedMask);
     if (toPad.trigger & 0x40) {
-        MsResetBtlTarget(arg->owner);
+        MsResetBtlTarget(window->owner);
         TOBtlSetPrevAction();
         SndPlayClick(4);
     } else if (toPad.trigger & 0x20) {
-        if (TOBtlSetNextAction(arg->owner, 0x3115) >= 0) {
+        if (TOBtlSetNextAction(window->owner, 0x3115) >= 0) {
             SndPlayClick(1);
         } else {
             SndPlayClick(3);
@@ -497,168 +490,170 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
 extern double sqrt(double);
 extern double acos(double);
 
+/* When the cursor changes sides: the group with the smallest product of its angle to the line between the centers of the
+ * two sides, seen from the selected fighter, and its distance (1 for the nearest). */
 int TOBtlSearchRevNearTarget(void)
 {
-    s32 bits[20];
-    float cur_pos[3];
-    float tmp_pos[3];
-    float ally_center[3];
-    float enemy_center[3];
-    float dir[3];
-    s32 start_id;
-    s32 best_idx;
-    s32 end_id;
-    s32 cnt;
-    s32 near_cnt;
+    s32 groups[20];
+    float origin[3];
+    float offset[3];
+    float allyCenter[3];
+    float enemyCenter[3];
+    float direction[3];
+    s32 firstChr;
+    s32 best;
+    s32 endChr;
+    s32 groupCount;
+    s32 nearCount;
     s32 i, j;
-    float min_dist;
-    float best_score;
+    float minDistance;
+    float bestScore;
 
-    memset(ally_center, 0, sizeof(ally_center));
+    memset(allyCenter, 0, sizeof(allyCenter));
     for (i = 0; i < toTarget.allyCount; i++) {
         for (j = 0; j < 0x14; j++) {
             if ((toTarget.allyGroups[i] >> j) & 1) {
-                MsGetChrBtlPos(j, cur_pos);
-                ally_center[0] += cur_pos[0];
-                ally_center[1] = 0.0f;
-                ally_center[2] += cur_pos[2];
+                MsGetChrBtlPos(j, origin);
+                allyCenter[0] += origin[0];
+                allyCenter[1] = 0.0f;
+                allyCenter[2] += origin[2];
             }
         }
     }
-    ally_center[0] /= (float)toTarget.allyCount;
-    ally_center[1] /= (float)toTarget.allyCount;
-    ally_center[2] /= (float)toTarget.allyCount;
+    allyCenter[0] /= (float)toTarget.allyCount;
+    allyCenter[1] /= (float)toTarget.allyCount;
+    allyCenter[2] /= (float)toTarget.allyCount;
 
-    near_cnt = 0;
+    nearCount = 0;
     for (i = 0; i < toTarget.enemyCount; i++) {
         for (j = 0x14; j < 0x1C; j++) {
             if ((toTarget.enemyGroups[i] >> j) & 1) {
                 if (MsGetChrDist(j) == 0) {
-                    near_cnt++;
+                    nearCount++;
                 }
             }
         }
     }
 
-    memset(enemy_center, 0, sizeof(enemy_center));
+    memset(enemyCenter, 0, sizeof(enemyCenter));
     for (i = 0; i < toTarget.enemyCount; i++) {
         for (j = 0x14; j < 0x1C; j++) {
             if ((toTarget.enemyGroups[i] >> j) & 1) {
-                if (near_cnt > 0 && MsGetChrDist(j) != 0) {
+                if (nearCount > 0 && MsGetChrDist(j) != 0) {
                     continue;
                 }
-                MsGetChrBtlPos(j, cur_pos);
-                enemy_center[0] += cur_pos[0];
-                enemy_center[1] = 0.0f;
-                enemy_center[2] += cur_pos[2];
+                MsGetChrBtlPos(j, origin);
+                enemyCenter[0] += origin[0];
+                enemyCenter[1] = 0.0f;
+                enemyCenter[2] += origin[2];
             }
         }
     }
-    if (near_cnt == 0) {
-        near_cnt = toTarget.enemyCount;
+    if (nearCount == 0) {
+        nearCount = toTarget.enemyCount;
     }
-    enemy_center[0] /= (float)near_cnt;
-    enemy_center[1] /= (float)near_cnt;
-    enemy_center[2] /= (float)near_cnt;
+    enemyCenter[0] /= (float)nearCount;
+    enemyCenter[1] /= (float)nearCount;
+    enemyCenter[2] /= (float)nearCount;
 
-    MsGetChrBtlPos((u16)toTarget.selectedId, cur_pos);
+    MsGetChrBtlPos((u16)toTarget.selectedId, origin);
     if ((u16)toTarget.selectedId < 0x14) {
-        dir[0] = enemy_center[0] - ally_center[0];
-        dir[1] = enemy_center[1] - ally_center[1];
-        dir[2] = enemy_center[2] - ally_center[2];
-        start_id = 0x14;
-        end_id = 0x1C;
-        cnt = toTarget.enemyCount;
-        __builtin_memcpy(bits, toTarget.enemyGroups, 32);
+        direction[0] = enemyCenter[0] - allyCenter[0];
+        direction[1] = enemyCenter[1] - allyCenter[1];
+        direction[2] = enemyCenter[2] - allyCenter[2];
+        firstChr = 0x14;
+        endChr = 0x1C;
+        groupCount = toTarget.enemyCount;
+        __builtin_memcpy(groups, toTarget.enemyGroups, 32);
         for (i = 0; i < toTarget.enemyCount; i++) {
             for (j = 0x14; j < 0x1C; j++) {
                 if ((toTarget.enemyGroups[i] >> j) & 1) {
-                    float d;
-                    MsGetChrBtlPos(j, tmp_pos);
-                    tmp_pos[0] -= cur_pos[0];
-                    tmp_pos[1] -= cur_pos[1];
-                    tmp_pos[2] -= cur_pos[2];
-                    d = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                    float distance;
+                    MsGetChrBtlPos(j, offset);
+                    offset[0] -= origin[0];
+                    offset[1] -= origin[1];
+                    offset[2] -= origin[2];
+                    distance = (float)sqrt((double)(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]));
                     if (i == 0) {
-                        min_dist = d;
-                    } else if (d < min_dist) {
-                        min_dist = d;
+                        minDistance = distance;
+                    } else if (distance < minDistance) {
+                        minDistance = distance;
                     }
                 }
             }
         }
     } else {
-        dir[0] = ally_center[0] - enemy_center[0];
-        dir[1] = ally_center[1] - enemy_center[1];
-        dir[2] = ally_center[2] - enemy_center[2];
-        start_id = 0;
-        end_id = 0x14;
-        cnt = toTarget.allyCount;
+        direction[0] = allyCenter[0] - enemyCenter[0];
+        direction[1] = allyCenter[1] - enemyCenter[1];
+        direction[2] = allyCenter[2] - enemyCenter[2];
+        firstChr = 0;
+        endChr = 0x14;
+        groupCount = toTarget.allyCount;
         {
             typedef struct { u64 d[10]; } Copy80;
-            *(Copy80 *)bits = *(Copy80 *)toTarget.allyGroups;
+            *(Copy80 *)groups = *(Copy80 *)toTarget.allyGroups;
         }
         for (i = 0; i < toTarget.allyCount; i++) {
             for (j = 0; j < 0x14; j++) {
                 if ((toTarget.allyGroups[i] >> j) & 1) {
-                    float d;
-                    MsGetChrBtlPos(j, tmp_pos);
-                    tmp_pos[0] -= cur_pos[0];
-                    tmp_pos[1] -= cur_pos[1];
-                    tmp_pos[2] -= cur_pos[2];
-                    d = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                    float distance;
+                    MsGetChrBtlPos(j, offset);
+                    offset[0] -= origin[0];
+                    offset[1] -= origin[1];
+                    offset[2] -= origin[2];
+                    distance = (float)sqrt((double)(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]));
                     if (i == 0) {
-                        min_dist = d;
-                    } else if (d < min_dist) {
-                        min_dist = d;
+                        minDistance = distance;
+                    } else if (distance < minDistance) {
+                        minDistance = distance;
                     }
                 }
             }
         }
     }
 
-    if ((double)min_dist < 1.0) {
-        min_dist = 1.0f;
+    if ((double)minDistance < 1.0) {
+        minDistance = 1.0f;
     }
 
-    for (i = 0; i < cnt; i++) {
-        for (j = start_id; j < end_id; j++) {
-            if ((bits[i] >> j) & 1) {
-                float dot, len_dir, len_v, cos_v, score;
-                MsGetChrBtlPos(j, tmp_pos);
-                tmp_pos[0] -= cur_pos[0];
-                tmp_pos[1] -= cur_pos[1];
-                tmp_pos[2] -= cur_pos[2];
-                dot = dir[0] * tmp_pos[0] + dir[1] * tmp_pos[1] + dir[2] * tmp_pos[2];
-                len_dir = (float)sqrt((double)(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]));
-                len_v = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
-                if (len_dir == 0.0 || len_v == 0.0 || dot == 0.0) {
-                    cos_v = 1.0f;
+    for (i = 0; i < groupCount; i++) {
+        for (j = firstChr; j < endChr; j++) {
+            if ((groups[i] >> j) & 1) {
+                float dot, directionLength, offsetLength, cosine, score;
+                MsGetChrBtlPos(j, offset);
+                offset[0] -= origin[0];
+                offset[1] -= origin[1];
+                offset[2] -= origin[2];
+                dot = direction[0] * offset[0] + direction[1] * offset[1] + direction[2] * offset[2];
+                directionLength = (float)sqrt((double)(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]));
+                offsetLength = (float)sqrt((double)(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]));
+                if (directionLength == 0.0 || offsetLength == 0.0 || dot == 0.0) {
+                    cosine = 1.0f;
                 } else {
-                    cos_v = dot / (len_dir * len_v);
+                    cosine = dot / (directionLength * offsetLength);
                 }
-                len_v /= min_dist;
-                score = (float)(acos((double)cos_v) * 180.0 / (double)3.1415927f) * len_v;
+                offsetLength /= minDistance;
+                score = (float)(acos((double)cosine) * 180.0 / (double)3.1415927f) * offsetLength;
                 if (i == 0) {
-                    best_score = score;
-                    best_idx = 0;
-                } else if (score < best_score) {
-                    best_score = score;
-                    best_idx = (s16)i;
+                    bestScore = score;
+                    best = 0;
+                } else if (score < bestScore) {
+                    bestScore = score;
+                    best = (s16)i;
                 }
             }
         }
     }
-    return best_idx;
+    return best;
 }
 
 
 void TOBtlMemoryCursorPos(void)
 {
-    u16 cmd = g_TOBtlMenuWindowStack[1].commandId;
+    u16 commandId = g_TOBtlMenuWindowStack[1].commandId;
     int i, j;
 
-    if (cmd == 0xFFFE || cmd == 0xFFFF || cmd == 0x3002) {
+    if (commandId == 0xFFFE || commandId == 0xFFFF || commandId == 0x3002) {
         return;
     }
     for (i = 0; i <= g_BtlActionDepth; i++) {
@@ -669,13 +664,13 @@ void TOBtlMemoryCursorPos(void)
             g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].selectedItems[j] = g_TOBtlMenuWindowStack[i].selectedItems[j];
         }
         {
-            BattleMenuWindow *src = &g_TOBtlMenuWindowStack[i];
-            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].commandId = src->commandId;
-            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetMask = src->targetMask;
-            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetSide = src->targetSide;
-            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetMode = src->targetMode;
-            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].cursor = src->cursor;
-            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].top = src->top;
+            BattleMenuWindow *window = &g_TOBtlMenuWindowStack[i];
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].commandId = window->commandId;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetMask = window->targetMask;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetSide = window->targetSide;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetMode = window->targetMode;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].cursor = window->cursor;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].top = window->top;
         }
     }
     g_TOBtlCursorMemorySetFlags[g_TOBtlActiveChrIdx] = 1;
@@ -774,10 +769,10 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
                     toTarget.cursor = 0;
                     toTarget.side = 0;
                 } else {
-                    s32 b = toTarget.enemyGroups[0];
+                    s32 enemies = toTarget.enemyGroups[0];
                     toTarget.side = 1;
                     toTarget.groupCount = toTarget.enemyCount;
-                    toTarget.selectedMask = b;
+                    toTarget.selectedMask = enemies;
                     toTarget.selectedId = 0xFF;
                     toTarget.activeGroups = toTarget.enemyGroups;
                     toTarget.cursor = 0;
@@ -849,103 +844,104 @@ void TOBtlDrawDamageValue2(void)
     memset(&sp, 0, 4);
     TOMkpSetEnvSubFont();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
-        BattleDamageGlyph *base = g_TOBtlDamageGlyphs;
-        BattleDamageGlyph *e = &base[i];
+        BattleDamageGlyph *glyphs = g_TOBtlDamageGlyphs;
+        BattleDamageGlyph *glyph = &glyphs[i];
 
-        if ((u32)e->code < 10) {
-            TOMakePktBtlDamageNumRGBA(e->code, e->x, e->y, e->color.c[0], e->color.c[1], e->color.c[2], e->color.c[3]);
-        } else if (e->code == 0x3D) {
-            TOMakePktBtlIconA(0, e->x, e->y, e->color.c[3]);
-        } else if (e->code == 0x3C) {
-            TOMakePktBtlIconA(1, e->x, e->y, e->color.c[3]);
-        } else if (e->code == 0x3B) {
-            TOMakePktBtlIconA(2, e->x, e->y, e->color.c[3]);
-        } else if (e->code == 0x3A) {
-            TOMakePktBtlIconA(3, e->x, e->y, e->color.c[3]);
+        if ((u32)glyph->code < 10) {
+            TOMakePktBtlDamageNumRGBA(glyph->code, glyph->x, glyph->y, glyph->color.c[0], glyph->color.c[1], glyph->color.c[2], glyph->color.c[3]);
+        } else if (glyph->code == 0x3D) {
+            TOMakePktBtlIconA(0, glyph->x, glyph->y, glyph->color.c[3]);
+        } else if (glyph->code == 0x3C) {
+            TOMakePktBtlIconA(1, glyph->x, glyph->y, glyph->color.c[3]);
+        } else if (glyph->code == 0x3B) {
+            TOMakePktBtlIconA(2, glyph->x, glyph->y, glyph->color.c[3]);
+        } else if (glyph->code == 0x3A) {
+            TOMakePktBtlIconA(3, glyph->x, glyph->y, glyph->color.c[3]);
         }
     }
     g_TOBtlDamageGlyphCount = 0;
 }
 
-void TOBtlDrawChangeSeqAnm0(int p, int x, int y)
+void TOBtlDrawChangeSeqAnm0(int chr, int x, int y)
 {
     TOMakePktSampleBlueWindowXY2(x, y, x + 0xA2, y + 0x2C);
-    TOMkpShapeXY(p + 0x1B8, x + 2, y + 2);
-    TOMkpEasyMesFontLCenter(TOBtlGetChrName(p), x + 0x61, y + 2);
-    TOBtlDrawParamPlate(p, x + 2, y + 0x17);
+    TOMkpShapeXY(chr + 0x1B8, x + 2, y + 2);
+    TOMkpEasyMesFontLCenter(TOBtlGetChrName(chr), x + 0x61, y + 2);
+    TOBtlDrawParamPlate(chr, x + 2, y + 0x17);
 }
 
 
-void TOBtlDrawParamPlate(int id, int x, int y)
+void TOBtlDrawParamPlate(int chr, int x, int y)
 {
-    s16 r0[4];
-    u8 col[4];
-    s16 p20[2];
-    s16 p30[2];
-    s16 p40[2];
-    s16 p50[2];
-    s16 p60[4];
-    s16 p70[4];
+    s16 plateRect[4];
+    u8 color[4];
+    s16 hpIconPos[2];
+    s16 hpValuePos[2];
+    s16 mpIconPos[2];
+    s16 mpValuePos[2];
+    s16 gaugeFrameRect[4];
+    s16 gaugeFillRect[4];
 
-    r0[0] = x;
-    r0[1] = y;
-    r0[2] = g_TOBtlParamPlateW;
-    r0[3] = g_TOBtlParamPlateH;
-    col[0] = g_TOBtlParamPlateColorR;
-    col[1] = g_TOBtlParamPlateColorG;
-    col[2] = g_TOBtlParamPlateColorB;
-    col[3] = g_TOBtlParamPlateColorA;
-    p20[0] = g_TOBtlParamPlateHpIconOfsX + x;
-    p20[1] = g_TOBtlParamPlateHpIconOfsY + y;
-    p30[0] = g_TOBtlParamPlateHpValueOfsX + x;
-    p30[1] = g_TOBtlParamPlateHpValueOfsY + y;
-    p40[0] = g_TOBtlParamPlateMpIconOfsX + x;
-    p40[1] = g_TOBtlParamPlateMpIconOfsY + y;
-    p50[0] = g_TOBtlParamPlateMpValueOfsX + x;
-    p50[1] = g_TOBtlParamPlateMpValueOfsY + y;
-    p60[0] = g_TOBtlGaugeFrameX + x;
-    p60[1] = g_TOBtlGaugeFrameY + y;
-    p60[2] = g_TOBtlGaugeFrameW;
-    p60[3] = g_TOBtlGaugeFrameH;
-    p70[0] = g_TOBtlGaugeFillOfsX + p60[0];
-    p70[1] = g_TOBtlGaugeFillOfsY + p60[1];
-    p70[2] = g_TOBtlGaugeFillW;
-    p70[3] = g_TOBtlGaugeFillH;
+    plateRect[0] = x;
+    plateRect[1] = y;
+    plateRect[2] = g_TOBtlParamPlateW;
+    plateRect[3] = g_TOBtlParamPlateH;
+    color[0] = g_TOBtlParamPlateColorR;
+    color[1] = g_TOBtlParamPlateColorG;
+    color[2] = g_TOBtlParamPlateColorB;
+    color[3] = g_TOBtlParamPlateColorA;
+    hpIconPos[0] = g_TOBtlParamPlateHpIconOfsX + x;
+    hpIconPos[1] = g_TOBtlParamPlateHpIconOfsY + y;
+    hpValuePos[0] = g_TOBtlParamPlateHpValueOfsX + x;
+    hpValuePos[1] = g_TOBtlParamPlateHpValueOfsY + y;
+    mpIconPos[0] = g_TOBtlParamPlateMpIconOfsX + x;
+    mpIconPos[1] = g_TOBtlParamPlateMpIconOfsY + y;
+    mpValuePos[0] = g_TOBtlParamPlateMpValueOfsX + x;
+    mpValuePos[1] = g_TOBtlParamPlateMpValueOfsY + y;
+    gaugeFrameRect[0] = g_TOBtlGaugeFrameX + x;
+    gaugeFrameRect[1] = g_TOBtlGaugeFrameY + y;
+    gaugeFrameRect[2] = g_TOBtlGaugeFrameW;
+    gaugeFrameRect[3] = g_TOBtlGaugeFrameH;
+    gaugeFillRect[0] = g_TOBtlGaugeFillOfsX + gaugeFrameRect[0];
+    gaugeFillRect[1] = g_TOBtlGaugeFillOfsY + gaugeFrameRect[1];
+    gaugeFillRect[2] = g_TOBtlGaugeFillW;
+    gaugeFillRect[3] = g_TOBtlGaugeFillH;
 
-    TOMakePktBoxXYWHRGBA(r0[0], r0[1], r0[2], r0[3], col[0], col[1], col[2], col[3]);
-    TOMkpShapeXY(0xE9, p20[0], p20[1]);
-    TOMkpValueFontMClutRight(TOBtlGetChrHP(id), p30[0], p30[1], TOBtlGetChrParamFontColor(TOBtlGetChrHP(id), TOBtlGetChrHPmax(id)));
-    TOMkpShapeXY(0xEA, p40[0], p40[1]);
-    TOMkpValueFontMClutRight(TOBtlGetChrMP(id), p50[0], p50[1], 0);
-    TOBtlDrawLimitGauge(id, p60[0], p60[1]);
+    TOMakePktBoxXYWHRGBA(plateRect[0], plateRect[1], plateRect[2], plateRect[3], color[0], color[1], color[2], color[3]);
+    TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
+    TOMkpValueFontMClutRight(TOBtlGetChrHP(chr), hpValuePos[0], hpValuePos[1], TOBtlGetChrParamFontColor(TOBtlGetChrHP(chr), TOBtlGetChrHPmax(chr)));
+    TOMkpShapeXY(0xEA, mpIconPos[0], mpIconPos[1]);
+    TOMkpValueFontMClutRight(TOBtlGetChrMP(chr), mpValuePos[0], mpValuePos[1], 0);
+    TOBtlDrawLimitGauge(chr, gaugeFrameRect[0], gaugeFrameRect[1]);
 }
 
-s32 TOBtlGetChrHP(int id)
+s32 TOBtlGetChrHP(int chr)
 {
-    return MsGetRamChrHP(id);
+    return MsGetRamChrHP(chr);
 }
 
-s32 TOBtlGetChrMP(int id)
+s32 TOBtlGetChrMP(int chr)
 {
-    return MsGetRamChrMP(id);
+    return MsGetRamChrMP(chr);
 }
 
-s32 TOBtlGetChrHPmax(int id)
+s32 TOBtlGetChrHPmax(int chr)
 {
-    return MsGetRamChrHPmax(id);
+    return MsGetRamChrHPmax(chr);
 }
 
-s32 TOBtlGetChrMPmax(int id)
+s32 TOBtlGetChrMPmax(int chr)
 {
-    return MsGetRamChrMPmax(id);
+    return MsGetRamChrMPmax(chr);
 }
 
-u8 *TOBtlGetChrName(int a)
+u8 *TOBtlGetChrName(int chr)
 {
-    return TOGetSaveChrName(a);
+    return TOGetSaveChrName(chr);
 }
 
-s32 TOBtlGetChrParamFontColor(int hp, int maxHp) {
+s32 TOBtlGetChrParamFontColor(int hp, int maxHp)
+{
     switch (MsCalcWeakLevel(hp, maxHp)) {
     case 0:
         return 0;

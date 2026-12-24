@@ -54,8 +54,8 @@ extern GsAdPacket *g_TkMn2DrawBase;
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);
-void TOBtlDrawParamPlate(int a, int b, int c);
-u8 *TOBtlGetChrName(int a);
+void TOBtlDrawParamPlate(int chr, int x, int y);
+u8 *TOBtlGetChrName(int chr);
 int MsGetCommandTarget(int id, int v, int flag, int d);
 
 

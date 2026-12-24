@@ -505,7 +505,7 @@ extern s32 g_TkBtlEndSpoilWeaponCursor[];
 extern u16 *g_BtlEndSaveWeaponList;
 
 
-void _TOBtlGetMainPad(BattleMenuWindow *wk);
+void _TOBtlGetMainPad(BattleMenuWindow *window);
 
 extern u32 g_TkBtlEndGilStep;
 

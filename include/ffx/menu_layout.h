@@ -132,7 +132,7 @@ void TOFuncPadMessageInputValue(int id);
 extern V4Rgba4 g_TOFontNumberSymbolChars; /* replacement characters for '-', '.', '/' (TONumberFontString) */
 
 /* c_21D038 initialisers */
-void TOBtlInitTargetWork(int a, int b);
+void TOBtlInitTargetWork(int owner, int commandId);
 int TOBtlMakeTargetListBit(void);
 void TOBtlMakeTargetGroupBit(void);
 void TOBtlMakeTargetChrStatusBit(void);

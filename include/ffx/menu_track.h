@@ -40,7 +40,7 @@ extern char g_TOBtlTidusLimitSeqDum203[];
 extern s16 g_TOBtlWindowLayoutPosX; /* default list position */
 extern s16 g_TOBtlWindowLayoutPosY;
 extern s16 g_TOBtlWindowMinWidth; /* minimum frame right edge */
-void TOBtlScanCommandWH(BattleMenuWindow *list);
+void TOBtlScanCommandWH(BattleMenuWindow *window);
 
 extern int g_TOBtlWinFrameColor0;
 extern int g_TOBtlWinFrameColor1;
@@ -128,7 +128,7 @@ s32 TOGetMessageWindowMode(void);
 
 /* task handlers installed by TOBtlSetCallback */
 int MsCheckLeftWindow(int id);
-void TOInitGilInput(int t);
+void TOInitGilInput(int limit);
 int TOOpenBtlWinMain(BattleMenuWindow *window);
 int TODrawWaitBtlWinMain(BattleMenuWindow *window);
 int TOOpenBtlWinRight(BattleMenuWindow *window);
@@ -167,7 +167,7 @@ int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 
 
 void TODrawPlainTextStyle(u8 *text, int x, int y, u8 dim);
-void TOBtlAddCursorQueue(int a, s16 x, s16 y);
+void TOBtlAddCursorQueue(int kind, s16 x, s16 y);
 
 void TOMkpButtonIcon(int c, int x, int y);
 
