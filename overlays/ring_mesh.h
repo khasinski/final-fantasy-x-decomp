@@ -39,11 +39,21 @@ typedef struct P2Mesh {
     Vec4 normals[33 * 33];
 } P2Mesh;
 
+/* The last lane of a parameter vector is a float here and a packed word elsewhere
+ * (opp_2AF1D0.c reads it as u32). */
+typedef struct P2WaveParam {
+    float xyz[3];
+    union {
+        float w;
+        u32 word;
+    } lane3;
+} __attribute__((aligned(16))) P2WaveParam;
+
 typedef struct P2Wave {
     u8 pad00[0x30];
     /* The ring uses X/Y for radius and radial step. Model lighting uses
      * W of each parameter vector, as in ScriptSub. */
-    OpusParameterVector params[2];
+    P2WaveParam params[2];
 } P2Wave;
 
 typedef struct P2Ring {
