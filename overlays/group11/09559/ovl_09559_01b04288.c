@@ -34,48 +34,48 @@ void effect_camera_depth_step_checked(CameraDepth *depth, float *out) {
 }
 
 void effect_camera_depth_step_table(CameraDepth *depth, float *out) {
-    float *p = depth->values;
+    float *values = depth->values;
     if (--depth->remaining != 0) {
         depth->phase += depth->step;
-        *out = float_table_sample_smooth(depth->phase, p, depth->count, 1);
+        *out = float_table_sample_smooth(depth->phase, values, depth->count, 1);
     } else {
         depth->mode = 0;
-        p += depth->count - 1;
-        *out = *p;
+        values += depth->count - 1;
+        *out = *values;
     }
 }
 
 void effect_camera_depth_step_table_eased(CameraDepth *depth, float *out) {
-    float *p = depth->values;
+    float *values = depth->values;
     if (--depth->remaining != 0) {
-        float *q;
-        float t;
+        float *curve;
+        float position;
         depth->phase += depth->step;
-        q = depth->curve;
-        t = curve_blend_5pt(q[0], q[1], q[2], q[3], q[4], depth->phase);
-        if (t >= (float)depth->count) {
-            t = (float)depth->count - 1e-6;
+        curve = depth->curve;
+        position = curve_blend_5pt(curve[0], curve[1], curve[2], curve[3], curve[4], depth->phase);
+        if (position >= (float)depth->count) {
+            position = (float)depth->count - 1e-6;
         }
-        *out = float_table_sample_smooth(t, p, depth->count, 1);
+        *out = float_table_sample_smooth(position, values, depth->count, 1);
     } else {
         depth->mode = 0;
-        p += depth->count - 1;
-        *out = *p;
+        values += depth->count - 1;
+        *out = *values;
     }
 }
 
 void effect_camera_shake_apply(SceneCamera *camera) {
-    CameraShake *r = &camera->shake;
+    CameraShake *shake = &camera->shake;
     int i;
     int j;
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < r->eyeSamples; j++) {
-            camera->eye[i] += op_random(r->eyeAmplitude);
+        for (j = 0; j < shake->eyeSamples; j++) {
+            camera->eye[i] += op_random(shake->eyeAmplitude);
         }
     }
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < r->refSamples; j++) {
-            camera->ref[i] += op_random(r->refAmplitude);
+        for (j = 0; j < shake->refSamples; j++) {
+            camera->ref[i] += op_random(shake->refAmplitude);
         }
     }
 }

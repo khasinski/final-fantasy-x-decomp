@@ -25,9 +25,9 @@ extern Slot80 g_map_hidden_part;
 extern Slot80 g_party_parts[3];
 extern Slot80 g_gather_shrink_part;
 extern Slot80 g_world_origin_part;
-extern Slot80 g_ascent_flash_part;
+extern Slot80 g_projectile_part;
 extern Slot80 g_projectile_target_part;
-extern Slot80 g_burst_part;
+extern Slot80 g_impact_part;
 extern Slot80 g_curve_endpoint_parts[3];
 extern Slot80 g_scene_center_part;
 extern Slot80 g_finale_party0_part;
@@ -184,8 +184,8 @@ int delta_attack_formation_init(int eff_id)
 
     g_opening_part.slotIndex = g_opening_ground_part.slotIndex = g_map_hidden_part.slotIndex =
     g_party_parts[0].slotIndex = g_party_parts[1].slotIndex = g_party_parts[2].slotIndex =
-    g_gather_shrink_part.slotIndex = g_world_origin_part.slotIndex = g_ascent_flash_part.slotIndex =
-    g_projectile_target_part.slotIndex = g_burst_part.slotIndex = g_curve_endpoint_parts[0].slotIndex =
+    g_gather_shrink_part.slotIndex = g_world_origin_part.slotIndex = g_projectile_part.slotIndex =
+    g_projectile_target_part.slotIndex = g_impact_part.slotIndex = g_curve_endpoint_parts[0].slotIndex =
     g_curve_endpoint_parts[1].slotIndex = g_curve_endpoint_parts[2].slotIndex = g_scene_center_part.slotIndex =
     g_finale_party0_part.slotIndex = g_finale_party2_part.slotIndex = g_after_ot3d_part.slotIndex = 0;
 

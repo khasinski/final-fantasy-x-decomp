@@ -2,7 +2,7 @@
 
 extern u8 g_effect_oef2_data[];
 
-void effect_apply_damage(int, int);
+int effect_apply_damage(int, int);
 void effect_vibrate_stream_play(void *resource, int entry, int vibration);
 
 void tornado_target_track_pos(P8PObj *pobj)

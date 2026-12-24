@@ -1,10 +1,7 @@
 #include "scene.h"
 
-void passado_chr_glow_task(EgoTaskCall *call)
+static inline void passado_chr_glow_step(EgoTaskCall *call, CharacterEffect *s)
 {
-    CharacterEffect *s = call->context;
-
-top:
     switch (s->state) {
     case 0:
         s->draw.baseLevel -= 2;
@@ -18,7 +15,8 @@ top:
             break;
         }
         s->state = 30;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        passado_chr_glow_step(call, s);
+        return;
     case 30:
         s->timer = 40;
         s->state++;
@@ -30,7 +28,8 @@ top:
         s->pulses = 16;
         s->timer = 0;
         s->state++;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        passado_chr_glow_step(call, s);
+        return;
     case 32:
         if (s->draw.lightLevel != 0) {
             s->draw.lightLevel -= 0x20;
@@ -51,7 +50,8 @@ top:
             break;
         }
         s->state = 10;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        passado_chr_glow_step(call, s);
+        return;
     case 10:
         s->timer = 20;
         s->state++;
@@ -79,4 +79,9 @@ top:
         break;
     }
     s->timer--;
+}
+
+void passado_chr_glow_task(EgoTaskCall *call)
+{
+    passado_chr_glow_step(call, call->context);
 }

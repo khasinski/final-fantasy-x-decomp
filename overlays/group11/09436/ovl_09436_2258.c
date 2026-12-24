@@ -5,7 +5,7 @@
 #include "scene.h"
 
 extern void effect_target_set_org_mtx(s32, s32);
-extern void effect_apply_damage(s32, s32);
+extern s32 effect_apply_damage(s32, s32);
 
 void energy_rain_targets_knockback_task(void) {
     float mat[16];
