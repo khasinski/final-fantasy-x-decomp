@@ -648,30 +648,31 @@ static inline void yiSplit_rect(float (*r)[4], float *min, float *max)
 
 typedef struct { float x, y, z, w; } YiSplitVec;
 
-static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *mtx, YiVuQ *v, int colour)
+/* the triangle under test: the last three of the eight points */
+static inline YiSplitVec *yiSplit_tri(float (*pts)[4])
 {
+    return (YiSplitVec *)&pts[5];
+}
+
+static inline int yiSplit_clip(float *min, float *max, float *mtx, YiVuQ *v)
+{
+    float pts[8][4];
     int i;
-    YiSplitVec *tri = (YiSplitVec *)&pts[5];
 
     yiSplit_rect(pts, min, max);
     if (mtx != 0) {
         for (i = 0; i < 3; i++) {
             v[i].w[3] = 0x3F800000;
-            sceVu0ApplyMatrix(&tri[i], mtx, &v[i]);
+            sceVu0ApplyMatrix(&yiSplit_tri(pts)[i], mtx, &v[i]);
         }
     } else {
-        YiSplitVec *d = tri;
-
-        if (colour) {
-            /* DEBT(FAKE): in the untextured path the original keeps a block-local copy of the destination pointer
-             * (lw v0; move a0,v0) that copy propagation removes here; the empty asm keeps the copy alive. */
-            __asm__("" : "=r"(d) : "0"(tri)); /* d is tri already */
-        }
         for (i = 0; i < 3; i++) {
-            d[i].x = v[i].w[0];
-            d[i].y = v[i].w[1];
-            d[i].z = v[i].w[2];
-            d[i].w = v[i].w[3];
+            YiVuQ *q = &v[i];
+
+            yiSplit_tri(pts)[i].x = q->w[0];
+            yiSplit_tri(pts)[i].y = q->w[1];
+            yiSplit_tri(pts)[i].z = q->w[2];
+            yiSplit_tri(pts)[i].w = q->w[3];
         }
     }
     for (i = 0; i < 3; i++) {
@@ -705,7 +706,6 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     YiOmdColTri ct;
     YiOmdTexTri tt;
     u8 pad80[0x20]; /* unused 0x20 bytes of the original frame */
-    float pts[8][4];
     YiOmdSub2 *subp2;
     YiOmdSub2 *subp1;
     u8 *vbase2;
@@ -896,7 +896,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                     tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
-                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 0)) {
+                    if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
                         tt.idx[0] = dst1->h12++;
                         tt.idx[1] = dst1->h12++;
                         tt.idx[2] = dst1->h12++;
@@ -974,7 +974,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                     }
                     yi_vu_colors(ct.rgba, &vu[col_idx]);
                     col_idx += 3;
-                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 1)) {
+                    if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
                         ct.idx[0] = dst1->h12++;
                         ct.idx[1] = dst1->h12++;
                         ct.idx[2] = dst1->h12++;
@@ -1092,7 +1092,6 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     YiOmdSub2 sub;
     YiOmdColTri ct;
     YiOmdTexTri tt;
-    float pts[8][4];
     u8 *p;
     YiOmdSub2 *subp;
     u8 *vbase;
@@ -1250,7 +1249,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                     tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
-                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 0)) {
+                    if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
                         tt.idx[0] = dst->h12++;
                         tt.idx[1] = dst->h12++;
                         tt.idx[2] = dst->h12++;
@@ -1301,7 +1300,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                     }
                     yi_vu_colors(ct.rgba, &vu[col_idx]);
                     col_idx += 3;
-                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 1)) {
+                    if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
                         u8 *e;
 
                         ct.idx[0] = dst->h12++;
