@@ -117,24 +117,17 @@ static inline void yi_gs_tag(R2Qw *p, u32 w0, u32 w1, u32 w2)
     p->w[3] = 0;
 }
 
-typedef struct YiStq { /* DEBT(TYPE): ST/Q triple of the scratchpad grid (float bits) */
-    u32 s, t, q;
-    u32 pad;
-} YiStq;
-
-typedef struct YiGridV { /* DEBT(TYPE): view of scratchpad vertex j: rgba[9], stq[9], xyz[9] qword arrays */
-    u32 rgba[4];
-    u8 pad10[0x80];
-    YiStq st;
-    u8 padA0[0x80];
-    u32 xyz[4];
-} YiGridV;
+/* The vertices of the last grid column, kept in the scratchpad: one GIF quadword each for RGBAQ, ST and XYZ2. The
+ * next strip starts from them. */
+typedef struct YiGridColumn {
+    R2Qw rgba[9];
+    R2Qw st[9];
+    R2Qw xyz[9];
+} YiGridColumn;
 
 
 void Sg_MFIFOSync(void);
 float fmodf(float x, float y); /* fmodf */
-#define YI_GRID(j) ((YiGridV *)(spr + (j) * 16))
-#define YI_GRID2(j) ((YiGridV *)(spr + ((j) << 4)))
 
 #define YI_TEX0_HI 0x6000000640000000LL
 #define YI_TEX0(tbp) ((s64)(int)((tbp) | 0x24120000) | YI_TEX0_HI)
@@ -161,7 +154,7 @@ void yiScreff_draw(YiRenderWork *s)
     u32 xy;
     int xi;
     int yj;
-    u8 * spr;
+    YiGridColumn *spr;
     float fj;
     float a;
     float b;
@@ -174,7 +167,7 @@ void yiScreff_draw(YiRenderWork *s)
     float ss;
 
     sv = (uptr)s;
-    spr = (u8 *)0x70000000;
+    spr = (YiGridColumn *)0x70000000;
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
     fbp = 0x30000;
@@ -299,24 +292,24 @@ void yiScreff_draw(YiRenderWork *s)
                 if (tt > 0.8125f) {
                     tt = 0.8125f;
                 }
-                YI_GRID(j)->st.s = yi_f2u(ss);
-                YI_GRID(j)->st.t = yi_f2u(tt);
-                YI_GRID(j)->st.q = 0x3F800000;
+                spr->st[j].w[0] = yi_f2u(ss);
+                spr->st[j].w[1] = yi_f2u(tt);
+                spr->st[j].w[2] = 0x3F800000;
                 if ((s->wC0DE0 & 1) && alpha < 1.0f) {
-                    YI_GRID(j)->rgba[0] = ((float)s->bC0E0C - 128.0f) * alpha + 128.0f;
-                    YI_GRID(j)->rgba[1] = ((float)s->bC0E0D - 128.0f) * alpha + 128.0f;
-                    YI_GRID(j)->rgba[2] = ((float)s->bC0E0E - 128.0f) * alpha + 128.0f;
-                    YI_GRID(j)->rgba[3] = alpha * 128.0f;
+                    spr->rgba[j].w[0] = ((float)s->bC0E0C - 128.0f) * alpha + 128.0f;
+                    spr->rgba[j].w[1] = ((float)s->bC0E0D - 128.0f) * alpha + 128.0f;
+                    spr->rgba[j].w[2] = ((float)s->bC0E0E - 128.0f) * alpha + 128.0f;
+                    spr->rgba[j].w[3] = alpha * 128.0f;
                 } else {
-                    YI_GRID(j)->rgba[0] = s->bC0E0C;
-                    YI_GRID(j)->rgba[1] = s->bC0E0D;
-                    YI_GRID(j)->rgba[2] = s->bC0E0E;
-                    YI_GRID(j)->rgba[3] = 0x80;
+                    spr->rgba[j].w[0] = s->bC0E0C;
+                    spr->rgba[j].w[1] = s->bC0E0D;
+                    spr->rgba[j].w[2] = s->bC0E0E;
+                    spr->rgba[j].w[3] = 0x80;
                 }
-                YI_GRID(j)->xyz[0] = xi * 16;
-                YI_GRID(j)->xyz[1] = yj * 16;
-                YI_GRID(j)->xyz[3] = 0;
-                YI_GRID(j)->xyz[2] = 0;
+                spr->xyz[j].w[0] = xi * 16;
+                spr->xyz[j].w[1] = yj * 16;
+                spr->xyz[j].w[3] = 0;
+                spr->xyz[j].w[2] = 0;
             }
         }
         u0 = (float)((i + 1) * 64) * s->fC0DFC + s->fC0DE8;
@@ -347,17 +340,17 @@ void yiScreff_draw(YiRenderWork *s)
             yj = yj + 0x730;
             xi = (i + 1) * 64;
             xi = xi + 0x700;
-            ((YiStq *)p)->s = YI_GRID2(j)->st.s;
-            ((YiStq *)p)->t = YI_GRID2(j)->st.t;
-            ((YiStq *)p)->q = YI_GRID2(j)->st.q;
+            p->w[0] = spr->st[j].w[0];
+            p->w[1] = spr->st[j].w[1];
+            p->w[2] = spr->st[j].w[2];
             p++;
-            p->w[0] = YI_GRID2(j)->rgba[0];
-            p->w[1] = YI_GRID2(j)->rgba[1];
-            p->w[2] = YI_GRID2(j)->rgba[2];
-            p->w[3] = YI_GRID2(j)->rgba[3];
+            p->w[0] = spr->rgba[j].w[0];
+            p->w[1] = spr->rgba[j].w[1];
+            p->w[2] = spr->rgba[j].w[2];
+            p->w[3] = spr->rgba[j].w[3];
             p++;
-            p->w[0] = YI_GRID2(j)->xyz[0];
-            p->w[1] = YI_GRID2(j)->xyz[1];
+            p->w[0] = spr->xyz[j].w[0];
+            p->w[1] = spr->xyz[j].w[1];
             p->w[2] = 0;
             p->w[3] = 0;
             p++;
@@ -387,12 +380,12 @@ void yiScreff_draw(YiRenderWork *s)
             if (tt > 0.8125f) {
                 tt = 0.8125f;
             }
-            ((YiStq *)p)->s = yi_f2u(ss);
-            ((YiStq *)p)->t = yi_f2u(tt);
-            ((YiStq *)p)->q = 0x3F800000;
-            YI_GRID2(j)->st.s = ((YiStq *)p)->s;
-            YI_GRID2(j)->st.t = ((YiStq *)p)->t;
-            YI_GRID2(j)->st.q = ((YiStq *)p)->q;
+            p->w[0] = yi_f2u(ss);
+            p->w[1] = yi_f2u(tt);
+            p->w[2] = 0x3F800000;
+            spr->st[j].w[0] = p->w[0];
+            spr->st[j].w[1] = p->w[1];
+            spr->st[j].w[2] = p->w[2];
             p++;
             if ((s->wC0DE0 & 1) && alpha < 1.0f) {
                 p->w[0] = ((float)s->bC0E0C - 128.0f) * alpha + 128.0f;
@@ -405,19 +398,19 @@ void yiScreff_draw(YiRenderWork *s)
                 p->w[2] = s->bC0E0E;
                 p->w[3] = 0x80;
             }
-            YI_GRID2(j)->rgba[0] = p->w[0];
-            YI_GRID2(j)->rgba[1] = p->w[1];
-            YI_GRID2(j)->rgba[2] = p->w[2];
-            YI_GRID2(j)->rgba[3] = p->w[3];
+            spr->rgba[j].w[0] = p->w[0];
+            spr->rgba[j].w[1] = p->w[1];
+            spr->rgba[j].w[2] = p->w[2];
+            spr->rgba[j].w[3] = p->w[3];
             p++;
             p->w[0] = xi * 16;
             p->w[1] = yj * 16;
             p->w[2] = 0;
             p->w[3] = 0;
-            YI_GRID2(j)->xyz[0] = p->w[0];
-            YI_GRID2(j)->xyz[1] = p->w[1];
-            YI_GRID2(j)->xyz[2] = p->w[2];
-            YI_GRID2(j)->xyz[3] = p->w[3];
+            spr->xyz[j].w[0] = p->w[0];
+            spr->xyz[j].w[1] = p->w[1];
+            spr->xyz[j].w[2] = p->w[2];
+            spr->xyz[j].w[3] = p->w[3];
             p++;
         }
         i++;

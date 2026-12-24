@@ -206,11 +206,13 @@ void func_0017ADB8(void *arg0, void *arg1) {
     dst->w14 = src->w14;
 }
 
+/* DEBT(TYPE): yiObjLoad and yiObjSaveChunk were compiled with a call that has a result in $v0: the first register after
+ * the second call is $v1. All other callers end in a tail call (j yiCopyVec4), which the compiler only makes for a void
+ * function, like the definition. The original calls yiCopyVec4 itself in all of them. */
+#define CALL_yiCopyVec4_INT EE_PROTO(int (*)(void *, void *), yiCopyVec4)
+
 void yiObjLoad(YiDObj *obj, YiDObjChunk *chunk) {
-    s32 remaining;
-    u16 *src;
-    u16 *dst;
-    u16 value;
+    int i;
 
     obj->h80 = chunk->h00;
     obj->h82 = chunk->h02;
@@ -219,25 +221,15 @@ void yiObjLoad(YiDObj *obj, YiDObjChunk *chunk) {
     obj->w88 = chunk->w08;
     CALL_yiCopyVec4_INT(obj->v50, chunk->v10);
     CALL_yiCopyVec4_INT(obj->v60, chunk->v20);
-    dst = obj->anims;
-    src = chunk->anims;
-    remaining = 3;
     obj->animCount = chunk->animCount;
-    do {
-        value = *src;
-        remaining -= 1;
-        src += 1;
-        *dst = value;
-        dst += 1;
-    } while (remaining >= 0);
+    for (i = 0; i < 4; i++) {
+        obj->anims[i] = chunk->anims[i];
+    }
 }
 
 void yiObjSaveChunk(YiDObjChunk *chunk, YiDObj *obj)
 {
-    s32 remaining;
-    u16 *src;
-    u16 *dst;
-    u16 value;
+    int i;
 
     chunk->h00 = obj->h80;
     chunk->h02 = obj->h82;
@@ -246,18 +238,10 @@ void yiObjSaveChunk(YiDObjChunk *chunk, YiDObj *obj)
     chunk->w08 = obj->w88;
     CALL_yiCopyVec4_INT(chunk->v10, obj->v50);
     CALL_yiCopyVec4_INT(chunk->v20, obj->v60);
-    dst = chunk->anims;
-    src = obj->anims;
-    remaining = 3;
     chunk->animCount = obj->animCount;
-    do
-    {
-        value = *src;
-        remaining -= 1;
-        src += 1;
-        *dst = value;
-        dst += 1;
-    } while (remaining >= 0);
+    for (i = 0; i < 4; i++) {
+        chunk->anims[i] = obj->anims[i];
+    }
 }
 
 void yiPacketNodeLoad(YiPacketNode *o, YiPacketNodeChunk *s)
