@@ -78,7 +78,7 @@ void MsSetRamChrParam(int chr_id)
             for (j = 0; j < 4; j++) {
                 u16 ab = wpn[i]->abilities[j];
                 if (ab != 0 && ab != 0xFF) {
-                    BattleAutoAbility *a = MsGetExcelData(ab & 0xFFF, D_003172F0.autoAbilityTable, 0);
+                    BattleAutoAbility *a = MsGetExcelData(ab & 0xFFF, btl.autoAbilityTable, 0);
                     sub->attackElements |= a->attackElements;
                     sub->elementAbsorb |= a->elements[0];
                     sub->elementNull |= a->elements[1];
@@ -119,8 +119,8 @@ void MsSetRamChrParam(int chr_id)
 }
 
 void MsSetCTBlistEntry(int slot, int id, const s32 *ctb) {
-    D_003172F0.turnOrder[slot].id = id;
-    D_003172F0.turnOrder[slot].value = (u16)ctb[id];
+    btl.turnOrder[slot].id = id;
+    btl.turnOrder[slot].value = (u16)ctb[id];
 }
 
 void MsAdvanceCTBlistChr(int id, int a1, s32 *a2, u8 *a3, u8 *a4) {
@@ -135,8 +135,8 @@ void MsAdvanceCTBlistChr(int id, int a1, s32 *a2, u8 *a3, u8 *a4) {
 }
 
 extern u8 *MsOrderCalc(s32 *);
-extern BattleCommand g_MsBtlPreviewCommand; /* D_003172F0.previewCommand */
-extern CtbListEntry g_BtlCtbList[32]; /* D_003172F0.turnOrder */
+extern BattleCommand g_MsBtlPreviewCommand; /* btl.previewCommand */
+extern CtbListEntry g_BtlCtbList[32]; /* btl.turnOrder */
 
 CtbListEntry *MsGetCTBlist(s32 *out_cnt)
 {
@@ -149,7 +149,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     int cost = 3;
     u8 *ord_list;
     int i, slot;
-    GameState *gs = &D_003172F0;
+    GameState *gs = &btl;
 
     if (gs->hasPreviewCommand != 0) {
         act_id = gs->previewCommand.id;
@@ -208,8 +208,8 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     }
 
     for (; slot < 0x20; slot++) {
-        D_003172F0.turnOrder[slot].id = -1;
-        D_003172F0.turnOrder[slot].value = 0;
+        btl.turnOrder[slot].id = -1;
+        btl.turnOrder[slot].value = 0;
     }
     if (out_cnt != 0) {
         *out_cnt = 0x20;

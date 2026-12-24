@@ -1,9 +1,9 @@
 #include "motion.h"
 #include "ovl_resident.h"
 
-extern int D_01B004A0[];
-extern int D_01B004D8[];
-extern int D_01B004E8[];
+extern int g_dash_waypoint_scenes[];
+extern int g_small_arena_scenes[];
+extern int g_dash_waypoint_target_models[];
 
 extern int effect_target_get_model_id(int);
 extern void slice_dice_set_target_weights(int);
@@ -11,7 +11,7 @@ extern void slice_dice_set_target_weights(int);
 void slice_dice_init_state(void)
 {
     float center[4];
-    TargetScene *scene = D_01B09248;
+    TargetScene *scene = g_scene_work;
     TargetMotion_09435 *motion = &scene->motion;
     int id;
     int index;
@@ -22,7 +22,7 @@ void slice_dice_init_state(void)
     id = MsGetBattleScene();
     index = -1;
     {
-        int *entry = D_01B004A0;
+        int *entry = g_dash_waypoint_scenes;
         int i = 0;
 
         for (; *entry != -1; entry++, i++) {
@@ -38,7 +38,7 @@ void slice_dice_init_state(void)
         int *list;
         int model;
 
-        for (list = D_01B004D8; *list != -1; list++) {
+        for (list = g_small_arena_scenes; *list != -1; list++) {
             if (*list == id) {
                 radius = 50.0f;
                 break;
@@ -48,7 +48,7 @@ void slice_dice_init_state(void)
         index = -1;
         {
             int i = 0;
-            int *entry = D_01B004E8;
+            int *entry = g_dash_waypoint_target_models;
 
             for (; *entry != -1; entry++, i++) {
                 if (*entry == model) {
@@ -75,5 +75,5 @@ void slice_dice_init_state(void)
     slice_dice_set_target_weights(-1);
     scene->afterimage = -1;
     scene->done = 0;
-    D_01B09228.done = 1;
+    g_caster_motion_seq.done = 1;
 }

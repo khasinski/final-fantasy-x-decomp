@@ -6,9 +6,9 @@ typedef struct Tbl0EE8_5A38 {
     s32 count;
 } Tbl0EE8_5A38;
 
-extern u8 g_buf_06c0[];
-extern Tbl0EE8_5A38 g_tbl_0ee8;
-extern Scene9478 *g_ptr_102f0;
+extern u8 g_work_mem[];
+extern Tbl0EE8_5A38 g_targets;
+extern Scene9478 *g_scene;
 
 extern s32 effect_target_get_model_id(s32 a0);
 extern void effect_chr_load_start(s32 a0);
@@ -28,11 +28,11 @@ void zanmato_load_props_check_slice(void)
     }
     effect_chr_load_start(id);
 
-    base = g_buf_06c0;
+    base = g_work_mem;
     m = (Scene9478 *)(base + 0x22FD00);
-    g_ptr_102f0 = m;
+    g_scene = m;
 
-    for (i = 0; i < g_tbl_0ee8.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         if (zanmato_target_can_slice(i) == 0) {
             flag = 0;
             arg = 1;

@@ -9,20 +9,20 @@ typedef struct {
     s32 w0C;
 } Cfg824;
 
-extern u8 D_01B96640[];
-extern void *D_01B07040;
-extern void *D_01B07044;
-extern P8PppMgr D_01B04A00;
-extern P8PObj D_01B04A40[];
-extern u8 D_01B0DCB0[];
-extern u8 D_01B00040[];
-extern s32 D_01B006C0[];
-extern u8 D_01B006A8[];
-extern P8MotCmd D_01B006D0[];
-extern Cfg824 D_01B00824;
+extern u8 g_work_mem[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_hit_particles[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_particle_prop_ops[];
+extern s32 g_optpos17_target_models[];
+extern u8 g_hit_sound_cmds[];
+extern P8MotCmd g_caster_motion_cmds[];
+extern Cfg824 g_target_damage;
 extern u8 effect_apply_damage_all[];
-extern P8Motion D_01B04958;
-extern P8Fade D_01B04980[];
+extern P8Motion g_motion_seq;
+extern P8Fade g_screen_fades[];
 extern void effect_motion_particles_wait_done_task(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -43,8 +43,8 @@ s32 demi_fury_scene_init(void)
 {
     P8Vec v0;
     P8Vec v1;
-    u8 *p = D_01B96640;
-    P8PppMgr *mgr = &D_01B04A00;
+    u8 *p = g_work_mem;
+    P8PppMgr *mgr = &g_particle_mgr;
     P8PObj *ctx;
     P8Fade *fade;
     s32 id;
@@ -55,14 +55,14 @@ s32 demi_fury_scene_init(void)
     s32 delay;
     s32 d;
 
-    D_01B07044 = p + 0x40000;
-    D_01B07040 = p;
-    mgr->cfg = P8ParticleConfig(D_01B0DCB0, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B07040, 0x40000);
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     effect_targets_get_center_pos(&v0);
     id = effect_target_get_model_id(0);
-    tbl = D_01B006C0;
+    tbl = g_optpos17_target_models;
     found = 0;
     for (; *tbl != -1; tbl++) {
         if (*tbl == id) {
@@ -77,10 +77,10 @@ s32 demi_fury_scene_init(void)
     }
 
     ang = effect_target_get_yaw(-1);
-    ctx = D_01B04A40;
+    ctx = g_hit_particles;
     delay = 0;
     MMI_COPY_VEC_A3(&v1, &v0);
-    n = D_01B00824.w0C;
+    n = g_target_damage.w0C;
     for (i = 0; i < n; i++) {
         float s;
         u8 *q;
@@ -92,7 +92,7 @@ s32 demi_fury_scene_init(void)
         ctx->rot.v.y = ang;
         off = (i << 6) + 0x140000;
         q = p + off;
-        effect_sound_seq_init(q, D_01B0DCB0, D_01B006A8);
+        effect_sound_seq_init(q, g_effect_oef2_data, g_hit_sound_cmds);
         ctx->attachment = q;
         ctx++;
 
@@ -108,10 +108,10 @@ s32 demi_fury_scene_init(void)
     }
 
     d = delay - 75;
-    D_01B006D0[0].arg = d;
-    effect_motion_seq_init(-1, &D_01B04958, (d > 0) ? &D_01B006D0[0] : &D_01B006D0[1]);
+    g_caster_motion_cmds[0].arg = d;
+    effect_motion_seq_init(-1, &g_motion_seq, (d > 0) ? &g_caster_motion_cmds[0] : &g_caster_motion_cmds[1]);
 
-    fade = D_01B04980;
+    fade = g_screen_fades;
     effect_screen_fade_gray_start(&fade[0], 1.0f, 1.5f, 8, 0);
     effect_screen_fade_gray_start(&fade[1], 1.5f, 1.0f, 16, delay + 5);
     effect_set_map_color_mod(1);

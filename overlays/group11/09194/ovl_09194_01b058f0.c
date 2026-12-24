@@ -68,33 +68,33 @@ typedef struct {
     float f20;
 } FadeObj58F0;
 
-extern float D_01B00670[];
+extern float g_camera_dist_scale_ramp[];
 extern s32 D_01B00680;
-extern u8 D_01B00690;
-extern u8 D_01B00A98[];
-extern u8 D_01B00B00[];
-extern float D_01B00B80[16];
-extern u8 D_01B00C00[];
-extern u8 D_01B00CD0[];
-extern PosObj58F0 D_01B00CE0;
-extern CamObj58F0 D_01B00D10;
-extern u8 D_01B00FC0[];
-extern u8 D_01B00FD0[];
-extern u8 D_01B00FE0[];
-extern void *D_01B00FF0;
-extern float D_01B0121C;
-extern FogObj58F0 D_01B01220;
-extern FadeObj58F0 D_01B01550;
-extern s32 D_01B01574;
-extern s32 D_01B01578;
-extern s32 D_01B0157C;
-extern float D_01B01580;
-extern float D_01B01590;
-extern float D_01B01594;
-extern float D_01B01598;
-extern float D_01B0159C;
-extern float D_01B015A0;
-extern float D_01B015B0[4];
+extern u8 g_target_ids;
+extern u8 g_precam_scene_root[];
+extern u8 g_caster_pos[];
+extern float g_caster_local_mtx[16];
+extern u8 g_caster_world_mtx[];
+extern u8 g_target_center_vec[];
+extern PosObj58F0 g_camera_look_at;
+extern CamObj58F0 g_camera;
+extern u8 g_caster_to_target[];
+extern u8 g_beam_sweep_start[];
+extern u8 g_beam_sweep_vec[];
+extern void *g_caster_chr;
+extern float g_caster_data_scale;
+extern FogObj58F0 g_bg_light;
+extern FadeObj58F0 g_screen_blur;
+extern s32 g_step;
+extern s32 g_camera_step_frames;
+extern s32 g_bg_light_restore_pending;
+extern float g_time;
+extern float g_camera_roll_remaining;
+extern float g_camera_look_at_rise_speed;
+extern float g_screen_shake_amplitude;
+extern float g_blur_impact_strength;
+extern float g_blur_hold_strength;
+extern float g_camera_look_at_velocity[4];
 
 struct Chr;
 extern void Ch_SetOrgMatrix(struct Chr *, float *);
@@ -105,10 +105,10 @@ extern int MsGetChrMotionLevel(int);
 
 extern void EgoNode_detach(void *);
 extern void EgoCamera_init(void *);
-extern void func_01B08538(void *);
-extern void func_01B0BF88(void *);
-extern void func_01B0C420(void *);
-extern void func_01B0C6C0(void *);
+extern void EgoCamera_free(void *);
+extern void EgoChr_cloth_reset_thunk(void *);
+extern void EgoChr_set_pos_thunk(void *);
+extern void EgoChr_get_btl_pos_thunk(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 
@@ -136,31 +136,31 @@ void energy_ray_camera_task(void **arg0)
     void *m44[1];
     void *m48[1];
 
-    D_01B01580 += 1.0f / 30.0f;
+    g_time += 1.0f / 30.0f;
 
 retry:
-    switch (D_01B01574) {
+    switch (g_step) {
     case 0:
-        u00.m[0] = &D_01B00D10;
-        u00.m[1] = D_01B00A98;
+        u00.m[0] = &g_camera;
+        u00.m[1] = g_precam_scene_root;
         EgoCamera_init(u00.m);
-        MsCameraSetScrDpt(D_01B00D10.id260, 600.0f);
-        Ch_SetOrgMatrix(D_01B00FF0, D_01B00B80);
+        MsCameraSetScrDpt(g_camera.id260, 600.0f);
+        Ch_SetOrgMatrix(g_caster_chr, g_caster_local_mtx);
         MsEffectSetMotion(D_01B00680, 0xB9);
-        D_01B01574++;
+        g_step++;
         /* fallthrough */
     case 1: {
-        float invScale = 1.0f / D_01B0121C;
-        D_01B00D10.p240 = D_01B00B00;
-        D_01B00D10.b264 |= 1;
+        float invScale = 1.0f / g_caster_data_scale;
+        g_camera.p240 = g_caster_pos;
+        g_camera.b264 |= 1;
         u00.v[0] = invScale * 40000.0f;
         u00.v[1] = 0.0f;
         u00.v[2] = invScale * -50000.0f;
         u00.v[3] = 1.0f;
-        sceVu0ApplyMatrix(D_01B00D10.pos, D_01B00C00, u00.v);
-        D_01B00D10.pos[1] = MsGetChrGround(D_01B00680) - 8.0f;
+        sceVu0ApplyMatrix(g_camera.pos, g_caster_world_mtx, u00.v);
+        g_camera.pos[1] = MsGetChrGround(D_01B00680) - 8.0f;
         if (MsGetBattleScene() == 0x00D40000) {
-            D_01B00D10.pos[1] -= 20.0f;
+            g_camera.pos[1] -= 20.0f;
         }
         {
             u8 *p12e0 = D_01B012E0;
@@ -168,7 +168,7 @@ retry:
             u10.v[1] = 0.0f;
             u10.v[2] = invScale * -25000.0f;
             u10.v[3] = 1.0f;
-            sceVu0ApplyMatrix(u10.v, D_01B00C00, u10.v);
+            sceVu0ApplyMatrix(u10.v, g_caster_world_mtx, u10.v);
             if (MsGetSummonerNum(D_01B00680) == 0xFF) {
                 u10.v[1] = MsGetChrGround(1);
             } else {
@@ -178,18 +178,18 @@ retry:
                 Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
                 m20.p0 = (Obj12E0 *)p12e0;
                 p->p4 = u10.v;
-                func_01B0C420(p);
+                EgoChr_set_pos_thunk(p);
             }
             m30[0] = p12e0;
-            func_01B0BF88(m30);
+            EgoChr_cloth_reset_thunk(m30);
         }
-        D_01B01574++;
+        g_step++;
         break;
     }
     case 2:
-        D_01B00D10.pos[0] += 0.1f;
-        if (D_01B01580 >= 1.3f) {
-            D_01B01574 = 3;
+        g_camera.pos[0] += 0.1f;
+        if (g_time >= 1.3f) {
+            g_step = 3;
         }
         break;
     case 3: {
@@ -197,8 +197,8 @@ retry:
         {
             Msg58F0 *p = &u10.m;
             float half = 0.5f;
-            register FogObj58F0 *fog __asm__("$2") = &D_01B01220; /* DEBT(REG): pin to match ee-gcc register allocation */
-            register float denom __asm__("$f1") = D_01B0121C; /* DEBT(REG): pin to match ee-gcc register allocation */
+            register FogObj58F0 *fog __asm__("$2") = &g_bg_light; /* DEBT(REG): pin to match ee-gcc register allocation */
+            register float denom __asm__("$f1") = g_caster_data_scale; /* DEBT(REG): pin to match ee-gcc register allocation */
             float angle = 0.02f;
             fog->f30 = half;
             invScale = 1.0f / denom;
@@ -214,137 +214,137 @@ retry:
             EgoBgVal_start_fade(p);
         }
         {
-            CamObj58F0 *cam = &D_01B00D10;
+            CamObj58F0 *cam = &g_camera;
             Msg2_58F0 *p = (Msg2_58F0 *)&m20;
             int w200 = 0x1c78;
             cam->b264 &= 0xfc;
-            cam->f1DC = D_01B00670[0];
-            cam->p15C = D_01B00B00 + 0x60;
+            cam->f1DC = g_camera_dist_scale_ramp[0];
+            cam->p15C = g_caster_pos + 0x60;
             cam->f1A4 = -12.0f;
             cam->w204 = 0x400;
             cam->f238 = invScale * -90000.0f;
             cam->w200 = w200;
-            D_01B01578 = 0;
-            D_01B01574++;
+            g_camera_step_frames = 0;
+            g_step++;
             m20.p0 = (Obj12E0 *)D_01B012E0;
             p->p4 = &u10.m;
-            func_01B0C6C0(p);
+            EgoChr_get_btl_pos_thunk(p);
             m20.p0 = (Obj12E0 *)D_01B012E0;
             p->p4 = &u10.m;
-            func_01B0C420(p);
+            EgoChr_set_pos_thunk(p);
         }
         /* fallthrough */
     }
     case 4:
-        D_01B00D10.f1DC -= 0.0015f;
-        D_01B00D10.f1A0 -= 0.09f;
-        D_01B00D10.w200 -= 0x82;
-        D_01B00D10.w204 -= 0x64;
-        if (D_01B01580 >= 4.5f) {
-            D_01B01574++;
-            D_01B01550.b1C = 0x40;
-            D_01B01550.f20 = 0.9f;
+        g_camera.f1DC -= 0.0015f;
+        g_camera.f1A0 -= 0.09f;
+        g_camera.w200 -= 0x82;
+        g_camera.w204 -= 0x64;
+        if (g_time >= 4.5f) {
+            g_step++;
+            g_screen_blur.b1C = 0x40;
+            g_screen_blur.f20 = 0.9f;
         }
         break;
     case 5: {
-        s32 cnt = D_01B01578;
-        D_01B01578 = cnt + 1;
-        D_01B00D10.f1DC = D_01B00670[0] + D_01B00670[1] * (float)cnt;
-        D_01B00D10.w200 -= 0x64;
-        D_01B00D10.w204 -= 0x64;
+        s32 cnt = g_camera_step_frames;
+        g_camera_step_frames = cnt + 1;
+        g_camera.f1DC = g_camera_dist_scale_ramp[0] + g_camera_dist_scale_ramp[1] * (float)cnt;
+        g_camera.w200 -= 0x64;
+        g_camera.w204 -= 0x64;
         if (cnt < 12) {
             break;
         }
-        if (D_01B011E0 == 1) {
-            D_01B01574 = 100;
+        if (g_target_model_kind == 1) {
+            g_step = 100;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        sceVu0Normalize(u10.v, D_01B00FC0);
+        sceVu0Normalize(u10.v, g_caster_to_target);
         {
             Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
-            m20.p0 = (Obj12E0 *)&D_01B00CE0;
-            p->p4 = D_01B00A98;
+            m20.p0 = (Obj12E0 *)&g_camera_look_at;
+            p->p4 = g_precam_scene_root;
             func_01B10348(p);
         }
-        sceVu0CopyVector(D_01B00CE0.pos, D_01B00FD0);
-        D_01B00CE0.pos[1] = D_01B00688;
-        MsCameraSetScrDpt(D_01B00D10.id260, 600.0f);
-        D_01B00D10.b264 |= 1;
-        D_01B00D10.p15C = D_01B00830;
-        D_01B00D10.f1DC = 1.0f;
-        D_01B00D10.p240 = &D_01B00CE0;
-        sceVu0CopyVector(D_01B00D10.pos, D_01B00FD0);
-        D_01B00D10.pos[0] -= u10.v[0] * 90.0f;
-        D_01B00D10.pos[2] -= u10.v[2] * 90.0f;
-        D_01B00D10.pos[1] = D_01B00688 - 15.0f;
+        sceVu0CopyVector(g_camera_look_at.pos, g_beam_sweep_start);
+        g_camera_look_at.pos[1] = g_caster_ground_y;
+        MsCameraSetScrDpt(g_camera.id260, 600.0f);
+        g_camera.b264 |= 1;
+        g_camera.p15C = D_01B00830;
+        g_camera.f1DC = 1.0f;
+        g_camera.p240 = &g_camera_look_at;
+        sceVu0CopyVector(g_camera.pos, g_beam_sweep_start);
+        g_camera.pos[0] -= u10.v[0] * 90.0f;
+        g_camera.pos[2] -= u10.v[2] * 90.0f;
+        g_camera.pos[1] = g_caster_ground_y - 15.0f;
         {
             s32 area = MsGetBattleScene();
             if (area != 0x02470000) {
                 if (area == 0x024A0000) {
-                    D_01B00D10.pos[0] -= u10.v[0] * 30.0f;
-                    D_01B00D10.pos[2] -= u10.v[2] * 30.0f;
-                    D_01B00D10.pos[1] -= 100.0f;
+                    g_camera.pos[0] -= u10.v[0] * 30.0f;
+                    g_camera.pos[2] -= u10.v[2] * 30.0f;
+                    g_camera.pos[1] -= 100.0f;
                 }
             } else {
-                D_01B00D10.pos[0] -= u10.v[0] * 60.0f;
-                D_01B00D10.pos[2] -= u10.v[2] * 60.0f;
-                D_01B00D10.pos[1] -= 200.0f;
+                g_camera.pos[0] -= u10.v[0] * 60.0f;
+                g_camera.pos[2] -= u10.v[2] * 60.0f;
+                g_camera.pos[1] -= 200.0f;
             }
         }
-        if (D_01B011E0 == 2) {
-            D_01B00D10.pos[1] -= 20.0f;
+        if (g_target_model_kind == 2) {
+            g_camera.pos[1] -= 20.0f;
         }
-        sceVu0Normalize(D_01B015B0, D_01B00FE0);
-        sceVu0ScaleVector(D_01B015B0, D_01B015B0, 20.0f);
-        D_01B01590 = 0.31415927f;
-        D_01B01594 = 1.0f;
-        D_01B01598 = 30.0f;
-        D_01B0159C = 0.5f;
-        D_01B015A0 = 0.5f;
-        D_01B01574++;
+        sceVu0Normalize(g_camera_look_at_velocity, g_beam_sweep_vec);
+        sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, 20.0f);
+        g_camera_roll_remaining = 0.31415927f;
+        g_camera_look_at_rise_speed = 1.0f;
+        g_screen_shake_amplitude = 30.0f;
+        g_blur_impact_strength = 0.5f;
+        g_blur_hold_strength = 0.5f;
+        g_step++;
         break;
     }
     case 6:
-        D_01B00CE0.pos[0] += D_01B015B0[0];
-        D_01B00CE0.pos[2] += D_01B015B0[2];
-        D_01B01550.b1C = 0;
-        D_01B01550.f20 = 1.0f;
-        sceVu0ScaleVector(D_01B015B0, D_01B015B0, 0.75f);
-        MsCameraSetRoll(D_01B00D10.id260, 0.31415927f - D_01B01590);
-        D_01B01590 *= 0.9f;
-        if (D_01B01580 >= 6.3f) {
-            if (D_01B0157C != 0) {
+        g_camera_look_at.pos[0] += g_camera_look_at_velocity[0];
+        g_camera_look_at.pos[2] += g_camera_look_at_velocity[2];
+        g_screen_blur.b1C = 0;
+        g_screen_blur.f20 = 1.0f;
+        sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, 0.75f);
+        MsCameraSetRoll(g_camera.id260, 0.31415927f - g_camera_roll_remaining);
+        g_camera_roll_remaining *= 0.9f;
+        if (g_time >= 6.3f) {
+            if (g_bg_light_restore_pending != 0) {
                 Msg58F0 *p = &u10.m;
-                u10.m.p0 = &D_01B01220;
+                u10.m.p0 = &g_bg_light;
                 p->f8 = 0.02f;
                 p->fC = 1.0f;
-                D_01B01220.f68 = 1.0f;
-                D_01B01220.f64 = 1.0f;
-                D_01B01220.f60 = 1.0f;
-                D_01B01220.f38 = 1.0f;
-                D_01B01220.f34 = 1.0f;
-                D_01B01220.f30 = 1.0f;
-                D_01B01220.f6C = 1.0f;
+                g_bg_light.f68 = 1.0f;
+                g_bg_light.f64 = 1.0f;
+                g_bg_light.f60 = 1.0f;
+                g_bg_light.f38 = 1.0f;
+                g_bg_light.f34 = 1.0f;
+                g_bg_light.f30 = 1.0f;
+                g_bg_light.f6C = 1.0f;
                 u10.m.p4 = 0;
                 EgoBgVal_start_fade_with_threshold(p);
-                D_01B0157C = 0;
+                g_bg_light_restore_pending = 0;
             }
-            D_01B01550.b1C = (u8)(s32)((D_01B015A0 + D_01B0159C) * 120.0f);
-            MsScreenOffset(0.0f, (frnd() - 1.49f) * D_01B01598);
-            D_01B01598 *= 0.9f;
-            D_01B0159C *= 0.9f;
+            g_screen_blur.b1C = (u8)(s32)((g_blur_hold_strength + g_blur_impact_strength) * 120.0f);
+            MsScreenOffset(0.0f, (frnd() - 1.49f) * g_screen_shake_amplitude);
+            g_screen_shake_amplitude *= 0.9f;
+            g_blur_impact_strength *= 0.9f;
         }
-        if (D_01B01580 >= 6.7f) {
-            D_01B00CE0.pos[1] -= D_01B01594;
-            D_01B01594 *= 0.9f;
+        if (g_time >= 6.7f) {
+            g_camera_look_at.pos[1] -= g_camera_look_at_rise_speed;
+            g_camera_look_at_rise_speed *= 0.9f;
         }
-        if (D_01B01580 >= 7.5f) {
-            D_01B015A0 *= 0.78f;
+        if (g_time >= 7.5f) {
+            g_blur_hold_strength *= 0.78f;
         }
-        if (D_01B01580 >= 8.0f) {
-            m34[0] = &D_01B00D10;
-            func_01B08538(m34);
-            m38[0] = &D_01B01550;
+        if (g_time >= 8.0f) {
+            m34[0] = &g_camera;
+            EgoCamera_free(m34);
+            m38[0] = &g_screen_blur;
             EgoNode_detach(m38);
             m3C[0] = arg0[0];
             EgoListItm_unlink(m3C);
@@ -356,20 +356,20 @@ retry:
         float sideDist;
         float height;
         float speed;
-        sceVu0Normalize(u10.v, D_01B00FC0);
+        sceVu0Normalize(u10.v, g_caster_to_target);
         {
             Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
-            p->p4 = D_01B00A98;
-            m20.p0 = (Obj12E0 *)&D_01B00CE0;
+            p->p4 = g_precam_scene_root;
+            m20.p0 = (Obj12E0 *)&g_camera_look_at;
             func_01B10348(p);
         }
-        sceVu0CopyVector(D_01B00CE0.pos, D_01B00CD0);
-        MsCameraSetScrDpt(D_01B00D10.id260, 800.0f);
-        D_01B00D10.b264 |= 1;
-        D_01B00D10.p15C = D_01B00830;
-        D_01B00D10.f1DC = 1.0f;
-        D_01B00D10.p240 = &D_01B00CE0;
-        switch (D_01B011E4) {
+        sceVu0CopyVector(g_camera_look_at.pos, g_target_center_vec);
+        MsCameraSetScrDpt(g_camera.id260, 800.0f);
+        g_camera.b264 |= 1;
+        g_camera.p15C = D_01B00830;
+        g_camera.f1DC = 1.0f;
+        g_camera.p240 = &g_camera_look_at;
+        switch (g_target_model_id) {
         case 0x1089:
             speed = -5.0f;
             dist = -150.0f;
@@ -392,7 +392,7 @@ retry:
             sideDist = -100.0f;
             break;
         default:
-            switch (MsGetChrMotionLevel(D_01B00690)) {
+            switch (MsGetChrMotionLevel(g_target_ids)) {
             case 0:
                 speed = 4.0f;
                 dist = -600.0f;
@@ -418,11 +418,11 @@ retry:
             break;
         }
 
-        sceVu0CopyVector(D_01B00D10.pos, D_01B00CD0);
-        D_01B00D10.pos[0] += u10.v[0] * dist;
-        D_01B00D10.pos[2] += u10.v[2] * dist;
-        D_01B00D10.pos[1] -= height;
-        sceVu0Normalize(u10.v, D_01B00FC0);
+        sceVu0CopyVector(g_camera.pos, g_target_center_vec);
+        g_camera.pos[0] += u10.v[0] * dist;
+        g_camera.pos[2] += u10.v[2] * dist;
+        g_camera.pos[1] -= height;
+        sceVu0Normalize(u10.v, g_caster_to_target);
         {
             float vx = u10.v[0];
             float vz = u10.v[2];
@@ -432,58 +432,58 @@ retry:
             u10.v[3] = 0.0f;
         }
         sceVu0ScaleVector(u10.v, u10.v, sideDist);
-        sceVu0AddVector(D_01B00D10.pos, D_01B00D10.pos, u10.v);
-        sceVu0Normalize(D_01B015B0, D_01B00FE0);
-        D_01B00CE0.pos[0] += D_01B015B0[0] * pushDist;
-        D_01B00CE0.pos[2] += D_01B015B0[2] * pushDist;
-        sceVu0ScaleVector(D_01B015B0, D_01B015B0, speed);
-        MsCameraSetRoll(D_01B00D10.id260, 0.23561947f);
-        D_01B01594 = 1.0f;
-        D_01B01598 = 60.0f;
-        D_01B0159C = 0.5f;
-        D_01B015A0 = 0.5f;
-        D_01B01574++;
+        sceVu0AddVector(g_camera.pos, g_camera.pos, u10.v);
+        sceVu0Normalize(g_camera_look_at_velocity, g_beam_sweep_vec);
+        g_camera_look_at.pos[0] += g_camera_look_at_velocity[0] * pushDist;
+        g_camera_look_at.pos[2] += g_camera_look_at_velocity[2] * pushDist;
+        sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, speed);
+        MsCameraSetRoll(g_camera.id260, 0.23561947f);
+        g_camera_look_at_rise_speed = 1.0f;
+        g_screen_shake_amplitude = 60.0f;
+        g_blur_impact_strength = 0.5f;
+        g_blur_hold_strength = 0.5f;
+        g_step++;
         /* fallthrough */
     }
     case 101:
-        D_01B00CE0.pos[0] -= D_01B015B0[0];
-        D_01B00CE0.pos[2] -= D_01B015B0[2];
-        D_01B01550.b1C = 0;
-        D_01B01550.f20 = 1.0f;
-        sceVu0ScaleVector(D_01B015B0, D_01B015B0, 0.95f);
-        if (D_01B01580 >= 6.3f) {
-            if (D_01B0157C != 0) {
+        g_camera_look_at.pos[0] -= g_camera_look_at_velocity[0];
+        g_camera_look_at.pos[2] -= g_camera_look_at_velocity[2];
+        g_screen_blur.b1C = 0;
+        g_screen_blur.f20 = 1.0f;
+        sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, 0.95f);
+        if (g_time >= 6.3f) {
+            if (g_bg_light_restore_pending != 0) {
                 Msg58F0 *p = (Msg58F0 *)&m20;
-                D_01B01220.f6C = 1.0f;
-                D_01B01220.f68 = 1.0f;
-                D_01B01220.f64 = 1.0f;
-                D_01B01220.f60 = 1.0f;
-                D_01B01220.f38 = 1.0f;
-                D_01B01220.f34 = 1.0f;
-                D_01B01220.f30 = 1.0f;
-                m20.p0 = (Obj12E0 *)&D_01B01220;
+                g_bg_light.f6C = 1.0f;
+                g_bg_light.f68 = 1.0f;
+                g_bg_light.f64 = 1.0f;
+                g_bg_light.f60 = 1.0f;
+                g_bg_light.f38 = 1.0f;
+                g_bg_light.f34 = 1.0f;
+                g_bg_light.f30 = 1.0f;
+                m20.p0 = (Obj12E0 *)&g_bg_light;
                 p->f8 = 0.02f;
                 p->fC = 1.0f;
                 m20.p4 = (Msg58F0 *)0;
                 EgoBgVal_start_fade_with_threshold(p);
-                D_01B0157C = 0;
+                g_bg_light_restore_pending = 0;
             }
-            D_01B01550.b1C = (u8)(s32)((D_01B015A0 + D_01B0159C) * 120.0f);
-            MsScreenOffset(0.0f, (frnd() - 1.49f) * D_01B01598);
-            D_01B01598 *= 0.9f;
-            D_01B0159C *= 0.9f;
+            g_screen_blur.b1C = (u8)(s32)((g_blur_hold_strength + g_blur_impact_strength) * 120.0f);
+            MsScreenOffset(0.0f, (frnd() - 1.49f) * g_screen_shake_amplitude);
+            g_screen_shake_amplitude *= 0.9f;
+            g_blur_impact_strength *= 0.9f;
         }
-        if (D_01B01580 >= 6.7f) {
-            D_01B00CE0.pos[1] -= D_01B01594;
-            D_01B01594 *= 0.9f;
+        if (g_time >= 6.7f) {
+            g_camera_look_at.pos[1] -= g_camera_look_at_rise_speed;
+            g_camera_look_at_rise_speed *= 0.9f;
         }
-        if (D_01B01580 >= 7.0f) {
-            D_01B015A0 *= 0.78f;
+        if (g_time >= 7.0f) {
+            g_blur_hold_strength *= 0.78f;
         }
-        if (D_01B01580 >= 7.5f) {
-            m40[0] = &D_01B00D10;
-            func_01B08538(m40);
-            m44[0] = &D_01B01550;
+        if (g_time >= 7.5f) {
+            m40[0] = &g_camera;
+            EgoCamera_free(m40);
+            m44[0] = &g_screen_blur;
             EgoNode_detach(m44);
             m48[0] = arg0[0];
             EgoListItm_unlink(m48);

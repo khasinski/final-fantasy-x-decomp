@@ -9,10 +9,10 @@
     "discovered_code_bytes": 3212,
     "functions": 26,
     "syms": {
-      "D_01B00450": "0x01B00450",
-      "D_01B00458": "0x01B00458",
-      "D_01B01158": "0x01B01158",
-      "D_01B01160": "0x01B01160"
+      "g_particle_prop_ops_tbl": "0x01B00450",
+      "g_particle_heap_mgr": "0x01B00458",
+      "g_target_index": "0x01B01158",
+      "g_effect_oef2_packet": "0x01B01160"
     }
   }
 ]

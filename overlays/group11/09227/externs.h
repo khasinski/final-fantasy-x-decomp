@@ -2,20 +2,20 @@
 #define OVL_09227_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09227. */
-extern int D_01B00638;
-extern int D_01B012C0;
-extern void *D_01B012C4;
-extern void *D_01B012C8;
-extern int D_01D01400;
-extern int D_01D01404;
-extern int D_01D01408;
+extern int g_motion_ready;
+extern int g_effect_id;
+extern void *g_sound_cue_0;
+extern void *g_sound_cue_1;
+extern int g_effect_frame;
+extern int g_caster_id;
+extern int g_target_id;
 struct Chr;
-extern struct Chr *D_01D0140C;
-extern int D_01D0141C;
-extern float D_01D01440[4];
-extern float D_01D01510;
-extern float D_01D01514;
-extern float D_01D01520[4];
-extern float D_01D01530[4];
+extern struct Chr *g_caster_chr;
+extern int g_target_saved_shadow_mode;
+extern float g_target_start_pos[4];
+extern float g_target_half_height;
+extern float g_pull_distance;
+extern float g_mouth_dir[4];
+extern float g_swallow_pos[4];
 
 #endif /* OVL_09227_EXTERNS_H */

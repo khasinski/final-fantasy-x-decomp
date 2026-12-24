@@ -41,7 +41,7 @@ tu_037	Sg_SetDispTkAnti	DebugPrintfEuc	0x11FC58	0x1201B0	~Sg	names:7/12 Sg_TkFul
 tu_038	Sg_CreateVectorFromHV	Sg_QuaternionSlerp	0x1201B0	0x120CF8	~Sg	names:4/5 Sg_VectorToMatrix2..Sg_QuaternionSlerp; start[low: stab4/4 x2.8 slack1201b0-1204a8]; pools rodata:569fb8-569fc8,lit4:57c988-57c9d4	low
 tu_039	Sg_IdGetZoom	Sg_ChrMovePushApart	0x120CF8	0x1229D0	~Ch	names:11/36 Sg_IdGetPtr..Ch_Check_Intersect; start[low: stab2/4 x3.6]; pools data:308900-308908,bss:580b28-580c48	low
 tu_040	Sg_IdGetShade	Sg_IdDrawMain	0x1229D0	0x123844	~Sg	names:5/22 Sg_IdExistShade..Sg_IdDrawMain; start[low: stab2/4 x8.1]; pools rodata:569fd0-56a070,data:30890c-308914,bss:580c50-580de8	low
-tu_041	func_00123844	Sg_EnvelopeVtexWeight16	0x123844	0x124058	~sg	names:3/16 sg_setvtex_and_normal..sg_getnorm; start[high: sep:asm-align stab4/4 x0.0]; pools bss:580df0-580e14,lit4:57c9d8-57c9dc; asm-object	high
+tu_041	Sg_Vu0LoadMatrices	Sg_EnvelopeVtexWeight16	0x123844	0x124058	~sg	names:3/16 sg_setvtex_and_normal..sg_getnorm; start[high: sep:asm-align stab4/4 x0.0]; pools bss:580df0-580e14,lit4:57c9d8-57c9dc; asm-object	high
 tu_042	Sg_EnvelopeNormWeight8	sg_normalize	0x124058	0x12443C	unk_124058	start[high: sep:asm-align stab4/4 x1.4]; pools lit4:57c9e0-57c9e0	medium
 tu_043	TkStoreLang	TkInit	0x124440	0x126104	tklib	file:tklib.c; start[medium: stab4/4 x0.0 slack1243e8-124440]; pools rodata:56a080-56a3b8,data:308918-567eb2,bss:580e40-58cec0	medium
 tu_044	TkGetBuildDateStringA	Native_1014_AngleStep	0x126108	0x126764	unk_126108	start[medium: stab4/4 x0.0 slack126108-126118]; pools rodata:56a3c8-56a3c8	medium
@@ -54,7 +54,7 @@ tu_050	Native_0204_SetInteractionHalfHeight	Native_0183_StopTurnSetRotRoll	0x12A
 tu_051	Native_0097_MsgGetState	Native_00a3_GetWorkerPos	0x12B4F0	0x12BC3C	unk_12B4F0	start[low: stab2/4 x20.9 slack12b440-12b8b8]	low
 tu_052	Native_00a6_Random	Native_00b0_GetBattleSceneGroup	0x12BC40	0x12BEBC	unk_12BC40	start[low: stab2/4 x20.2 slack12bc40-12bd60]	low
 tu_053	Native_00b2_SgEnableTkAnti	Native_00c2_GetEntranceAtYaw	0x12BEC0	0x12C2D0	unk_12BEC0	start[low: stab2/4 x20.2]	low
-tu_054	Native_00c3_TurnIsActive	func_0012C748	0x12C2D0	0x12C788	unk_12C2D0	start[low: stab2/4 x20.2]	low
+tu_054	Native_00c3_TurnIsActive	Native_00c9_GetEntranceAtCameraEntry	0x12C2D0	0x12C788	unk_12C2D0	start[low: stab2/4 x20.2]	low
 tu_055	Native_00ca_PartyAdd	Native_00d9_SoundWait	0x12C788	0x12CE80	unk_12C788	start[low: stab2/4 x20.2]	low
 tu_056	Native_00db_EventEffectRead	Native_00e0_SndSepStop	0x12CE80	0x12D494	unk_12CE80	start[low: stab2/4 x16.2 slack12ce80-12e140]; pools rodata:56a480-56a480	low
 tu_057	Native_00e5_MsgSetSelectLocksControl	Native_0167_MusicSetReplayPoint	0x12D498	0x12DD60	unk_12D498	start[low: stab2/4 x15.5 slack12d498-12d8f8]	low
@@ -121,7 +121,7 @@ tu_117	Kernel_GetItemName	KernelSlotAbilityName_156	0x16F108	0x170398	unk_16F108
 tu_118	KernelSlotAbilityName_158	Thunk_MsPayGIL	0x170398	0x1709E0	unk_170398	start[low: stab4/4 x6.6 slack170368-1709e0]	low
 tu_119	KernelPostRequest1	hdd_SetMode	0x1709E0	0x170BC4	unk_1709E0	start[low: stab2/4 x6.6 slack170368-1709e0]	low
 tu_120	SaMovAddMotionPrediction	task_wait	0x170BC4	0x171530	unk_170BC4	start[high: sep:asm-align stab4/4 x1.2]; asm-object	high
-tu_121	func_00171530	sa_task_init	0x171530	0x171CE4	sa_task	file:sa_task.c; start[high: sep:asm-align stab4/4 x13.1]; pools rodata:56c178-56c190,data:30e8c8-30e908,bss:597e38-597e38	low
+tu_121	SaCallOnStack	sa_task_init	0x171530	0x171CE4	sa_task	file:sa_task.c; start[high: sep:asm-align stab4/4 x13.1]; pools rodata:56c178-56c190,data:30e8c8-30e908,bss:597e38-597e38	low
 tu_122	dvd_cd_sizetbl_file_lang3	sa_build_stamp_get	0x171CE8	0x171EEC	unk_171CE8	start[low: stab4/4 x0.0 slack171ce8-171ef0]; pools rodata:56c1a0-56c1a0	low
 tu_123	yiInit	yiPopRenderState	0x171EF0	0x174FF8	~yi	names:64/101 yiInit..yiPopRenderState; start[low: stab4/4 x0.0 slack171ce8-171ef0]; pools rodata:56c1b8-56c2c8,bss:5ffe50-658d2c	low
 tu_124	yiGetMatrixChunkVec	yiTexSwap_copyClut	0x174FF8	0x178644	~yiRender	names:9/34 yiGetVCount..yiRender_setupparamGS; start[low: stab1/4 x8.8 slack174ff8-175270]; pools rodata:56c300-56c334,data:30e930-30e9d0,bss:65ad30-65b544	low
@@ -180,7 +180,7 @@ tu_176	rcfxGravityCalc	rcfxDampCalc	0x1A55A8	0x1A56F8	rcfxDamp	file:rcfxDamp.c; 
 tu_177	MsScreenInit	MsScreenResetShake	0x1A56F8	0x1AC0B4	~Ms	names:59/109 MsScreenInit..MsScreenResetShake; start[medium: stab4/4 x1.4 slack1a5698-1a56f8]; pools rodata:56de80-56df78,data:314250-31712c,bss:65fdc0-65fe20	low
 tu_178	MsCameraCheckShake	MsGetVectorBuildDateString	0x1AC0B8	0x1ACFD4	~Ms	names:6/33 Yn_SeaSetMatrix..brnd; start[low: stab2/4 x2.0 slack1ac0b8-1ac2d0]; pools rodata:56df80-56dfb0,data:317130-317248,bss:65fe30-65fe30	low
 tu_179	MsBattleMemInit	MsBtlScriptRecordShift	0x1ACFD8	0x1AF9E4	~Ms	names:34/51 MsBattleMemInit..MsBattleReadDataNB; start[medium: stab4/4 x0.0 slack1acfc8-1acfd8]; pools rodata:56dfc8-56e1c0,data:3172d0-319460,bss:65ff40-65ff6c	low
-tu_180	func_001AF9E8	MsBtlReadCueDone	0x1AF9E8	0x1B15C8	~Ms	names:14/30 MsBtlReadManage..MsWeaponRead; start[low: stab2/4 x23.0 slack1af9e8-1afa80]; pools rodata:56e1e0-56e270,data:318a41-319468,bss:65ff70-65ff80	low
+tu_180	MsSetNoEffectLoad	MsBtlReadCueDone	0x1AF9E8	0x1B15C8	~Ms	names:14/30 MsBtlReadManage..MsWeaponRead; start[low: stab2/4 x23.0 slack1af9e8-1afa80]; pools rodata:56e1e0-56e270,data:318a41-319468,bss:65ff70-65ff80	low
 tu_181	MsAtelRegistInit	MsAtelCamFree	0x1B15C8	0x1B3388	~Ms	names:23/32 MsAtelRegistInit..MsAtelCamFree; start[medium: stab3/4 x28.0]; pools rodata:56e2a0-56e2d0,data:317305-3193fb,bss:65ff88-661918	medium
 tu_182	MsBtlListInit	MsSetChrPosAfterSummon	0x1B3388	0x1B4100	~Ms	names:12/17 MsBtlListInit..MsSetChrPosAfterSummon; start[medium: stab3/4 x25.0]; pools rodata:56e300-56e340,data:3173d0-3173ec	medium
 tu_183	MsBtlChrInitMem	MsGetChrFormation	0x1B4100	0x1B5294	~Ms	names:22/28 MsBtlChrGetMem..MsHideArm; start[medium: stab3/4 x10.4]; pools rodata:56e370-56e378,data:3193fa-3193fa,bss:661920-662578	low
@@ -270,7 +270,7 @@ tu_266	MenuSave_PathData	TOMenuMakeSaveFileName	0x23CBD0	0x2414EC	~Tk	names:3/54
 tu_267	TkMenuSetDummyControlerFlag	TkMenuInitDummyControler	0x2414F0	0x2416BC	~Tk	names:8/12 TkMenuSetDummyControlerFlag..TkMenuInitDummyControler; start[medium: stab4/4 x22.8]; pools bss:69a7d8-69a7ec	low
 tu_268	Math_SemicircleTable	TkMenuFullDaiji	0x2416C0	0x242040	~Tk	names:9/13 TkMenuSetScreenX2Flag..TkMenuFullDaiji; start[low: stab2/4 x25.6 slack2416c0-2417d8]; pools rodata:572fd0-572fd0,bss:69a7f0-69a7f0	low
 tu_269	TkMenuGetFrameCount	TOMenuGetFirstReadEndFlag	0x242040	0x2454BC	~Tk	names:47/114 TkMenuSummonEnableMask..TOMenuGetFirstReadEndFlag; start[low: stab0/4 x35.9 slack241240-242040]; pools rodata:572ff0-573070,data:3257b8-326fd8,bss:69a7f8-69bcd4	low
-tu_270	func_002454C0	TkMenuDrawKick	0x2454C0	0x249328	~Tk	names:5/109 TkMenuDrawInitString..TkMenuDrawKick; start[medium: stab3/4 x20.8 slack2454c0-245500]; pools rodata:573078-573078,data:3264a0-3264a0,bss:69bcd8-69bcd8	low
+tu_270	TkMenuGetSaveFileBuffer	TkMenuDrawKick	0x2454C0	0x249328	~Tk	names:5/109 TkMenuDrawInitString..TkMenuDrawKick; start[medium: stab3/4 x20.8 slack2454c0-245500]; pools rodata:573078-573078,data:3264a0-3264a0,bss:69bcd8-69bcd8	low
 tu_271	TkMenuMainMes	TkMenuGetCommandName	0x249328	0x249928	~Tk	names:18/25 TkMenuMainMes..TOMenuGetGetImportantHelp; start[low: stab1/4 x18.3 slack249328-249928]	low
 tu_272	TkMenuGetCommandHelp	TOMenuTermAbilityMap2	0x249928	0x24B828	~Tk	names:9/34 TkMenuGetCommandHelp..TOMenuTermAbilityMap2; start[low: stab3/4 x17.8 slack249700-249928]; pools rodata:573090-5732a0,data:326d78-326da8,bss:69bce0-69be3c	low
 tu_273	MenuItem_LoadTargetIconPos	MenuAbility_RemoveNop	0x24B828	0x250D00	~Tk	names:14/83 TkMenuItemRefresh..TkMenuCtrlAbility; start[low: stab2/4 x18.2 slack24b7f0-24b828]; pools rodata:573300-573670,data:36f0f0-36f0f0,bss:69be40-69bee8	low
@@ -280,14 +280,14 @@ tu_276	Sqs_CallRpc	SqsInitIop	0x251178	0x254024	~Sqs	names:40/127 SqsIopCommandS
 tu_277	Native_d000_DebugAbilityMap	sa_get_decode_size	0x254028	0x254A34	decode	file:decode.c; start[medium: stab3/4 x1.7]; pools rodata:573818-573820,data:31430c-327070	medium
 tu_278	read_chgname_init	PcReadFunc_set	0x254A38	0x255A08	read_debug	file:read_debug.c; start[medium: sep:file decode.c|read_debug.c stab4/4 x1.7 slack254730-254a38]; pools rodata:573830-573868,data:327080-3271bc,bss:6a3190-78e4bc	low
 tu_279	sa_meth01dec	sa_meth01dec_split	0x255A08	0x255EA4	unk_255A08	start[low: stab2/4 x2.1 slack255a08-255ea4]	low
-tu_280	func_00255EA4	func_00256074	0x255EA4	0x256098	unk_255EA4	start[high: sep:asm-align stab4/4 x2.4]; asm-object	high
-tu_281	func_00256098	AbmapItemApplyAt	0x256098	0x25813C	~abmap	names:9/65 dumpMatrix..abmap_snd_chg_panel1; start[high: sep:asm-align stab4/4 x1.4]; pools rodata:573880-573900,data:327980-33b7c0	low
+tu_280	sa_meth01dec_split_check_end	sa_meth02dec_split_check_end	0x255EA4	0x256098	unk_255EA4	start[high: sep:asm-align stab4/4 x2.4]; asm-object	high
+tu_281	abmap_spline_get_near_point	AbmapItemApplyAt	0x256098	0x25813C	~abmap	names:9/65 dumpMatrix..abmap_snd_chg_panel1; start[high: sep:asm-align stab4/4 x1.4]; pools rodata:573880-573900,data:327980-33b7c0	low
 tu_282	abmap_find_link	eiAbmTerm	0x258140	0x25AEB0	~ei	names:4/44 eiAbmParaGet..eiAbmTerm; start[low: stab2/4 x12.5]; pools rodata:573988-5739a8,data:3271c0-33b910,bss:6a3910-6a3918	low
 tu_283	abmap_menu_init	eiAbmDrawImmediate	0x25AEB0	0x260A6C	unk_25AEB0	str:" error!!!  menu->"; start[low: stab2/4 x13.9]; pools rodata:5739d0-573a24,data:3276c0-355630,bss:6a3510-6f2d30	low
 tu_284	AbmapRunPart	NkzGetTidusLimitTime	0x260A70	0x265F78	~ei	names:6/90 abmap_cheng_panel..eiAbmLoad; start[low: stab2/4 x15.0]; pools rodata:573a28-573a90,data:327790-36e858,bss:6a3610-6a36c0	low
 tu_285	NkzGetTidusLimitCursorSpeed	NkzAeonGainMp	0x265F78	0x266A48	~Nkz	names:4/10 NkzGetLuluLimitMidareCount..abmap_para_get_special; start[medium: stab4/4 x0.0 slack265f78-266008]; pools rodata:573aa8-573d90	medium
 tu_286	NkzAeonGainStr	pppCallbackListRemove	0x266A48	0x266F10	unk_266A48	str:"NKZ:Illigal PC Number %d"; start[medium: stab3/4 x0.0 slack266990-266a48]; pools rodata:573df0-573f60	low
-tu_287	func_00266F10	pppCallObjectCallbacks	0x266F10	0x26867C	~ppp	names:13/25 pppMemAlloc.._pppRunPartFp; start[low: stab4/4 x0.0 slack266dc8-266f10]; pools rodata:573f88-573fd0,data:36f204-36f20c	low
+tu_287	pppCopyPropOpsAndMatrixPtrs	pppCallObjectCallbacks	0x266F10	0x26867C	~ppp	names:13/25 pppMemAlloc.._pppRunPartFp; start[low: stab4/4 x0.0 slack266dc8-266f10]; pools rodata:573f88-573fd0,data:36f204-36f20c	low
 tu_288	pppViewOutCode	pppFpRestartAll	0x268680	0x26A9A4	~ppp	names:31/52 pppSetFpTex..Sg_PLightDispose; start[medium: stab4/4 x3.9 slack268610-268680]; pools rodata:573ff0-5741b8,data:3708b8-370900,bss:6a3a30-6ea400	medium
 tu_289	pppSetUpdatePaused	pppCallSlotCallback	0x26A9A8	0x26AC38	~ppp	names:4/15 pppDumpHeap..pppFree; start[medium: stab3/4 x14.1 slack26a9a8-26a9b8]; pools rodata:5741d0-5741d0	low
 tu_290	pppFloat4KeyAdd	pppShort4KeyClearRateB	0x26AC38	0x26B214	unk_26AC38	start[low: stab2/4 x11.2]	low
@@ -313,10 +313,10 @@ tu_309	KeShpRibbon_Step	KeHaze_Con	0x289808	0x28B47C	~ppp	names:1/14 pppKeShpTai
 tu_310	pppKeLnsLpDraw	pppKeTkFadeDraw	0x28B480	0x28D740	~ppp	names:4/56 pppKeLnsLpDraw..pppKeHitChkPxB; start[low: stab2/4 x4.6]; pools rodata:5744a8-5744a8,data:36f1fe-3730e4	low
 tu_311	pppKeTkFadeCon	pppKeShpTailXCon	0x28D740	0x28FDD8	unk_28D740	start[low: stab1/4 x0.7 slack28d740-28deb8]	low
 tu_312	pppKeShpTail2X	pppKeShpTail3XCon2	0x28FDD8	0x291120	unk_28FDD8	start[low: stab2/4 x0.7]	low
-tu_313	pppKeOfsPt	func_002931A0	0x291120	0x2931AC	~ppp	names:3/30 pppKeOfsPt..pppDbgAlloc; start[medium: stab3/4 x0.0]; pools data:370918-370918	medium
+tu_313	pppKeOfsPt	pppGetPropOpsFull	0x291120	0x2931AC	~ppp	names:3/30 pppKeOfsPt..pppDbgAlloc; start[medium: stab3/4 x0.0]; pools data:370918-370918	medium
 tu_314	op_init_ffx	op_battle_stream_on_get	0x2931B0	0x294CD4	~op	names:26/41 op_init_ffx..op_oef2_se_fade_out; start[medium: stab4/4 x0.0 slack293190-2931b0]; pools rodata:5744b0-5745f0,data:3730f0-551bd4,bss:6ea550-764ad8	medium
 tu_315	opu_main_host	opus_clip_on_all_in_battle	0x294CD8	0x2967E4	~opus	names:28/37 opu_end..opus_clip_on_all_in_battle; start[medium: stab4/4 x14.5]; pools rodata:574610-574688,data:373118-373118,bss:703e2c-703e2c	medium
-tu_316	opu_code_name_print	func_0029A890	0x2967E8	0x29A8A8	~op	names:47/124 opu_init..op_et_notice3_origin_on; start[medium: stab3/4 x22.8]; pools rodata:5746e0-575378,data:373550-551f00,bss:703ff5-764f30	medium
+tu_316	opu_code_name_print	op_et_notice3_origin_on	0x2967E8	0x29A8A8	~op	names:47/124 opu_init..op_et_notice3_origin_on; start[medium: stab3/4 x22.8]; pools rodata:5746e0-575378,data:373550-551f00,bss:703ff5-764f30	medium
 tu_317	opu_test_data_read	opus_camera_limit	0x29A8A8	0x29DC3C	~opu	names:33/44 opu_test_data_read..opus_camera_limit; start[medium: stab4/4 x18.4]; pools rodata:5753b0-575530,data:54b780-551cbc,bss:703ff1-7649a8	low
 tu_318	opu_f	opus_set_chr_dirf	0x29DC40	0x2A081C	~opu	names:29/35 opu_f..opus_set_chr_dirf; start[low: stab2/4 x17.4]; pools rodata:575550-5755b0,data:3735b0-373620	low
 tu_319	opus_osu_set	opus_map_back_color_set	0x2A0820	0x2A2220	~opu	names:19/24 opu_unit..yiSetBackColor; start[medium: stab4/4 x11.2 slack2a0820-2a08d8]; pools rodata:5755d0-5755d0	medium
@@ -351,9 +351,9 @@ tu_347	TkIsDebug	sceDmaGetEnv	0x2D9730	0x2DBA00	libgraph	tag:libgraph; start[low
 tu_348	sceDmaPutStallAddr	sceDmaWatch	0x2DBA00	0x2DC110	libdma	tag:libdma; start[medium: stab4/4 x1.0 slack2dba00-2dba28]; pools rodata:5769b0-5769b0	medium
 tu_349	sceDmaPause	sceDevVu0PutCnd	0x2DC110	0x2DC57C	unk_2DC110	start[medium: stab4/4 x1.0 slack2dc110-2dc170]; pools rodata:5769d0-5769d0	medium
 tu_350	sceVuCheckBusy	sceVu0ApplyMatrix	0x2DC580	0x2DCE34	~FFXVu0ApplyMatrix	names:1/24 FFXVu0ApplyMatrix..FFXVu0ApplyMatrix; start[medium: stab3/4 x1.0]; pools rodata:5769f0-5769f0	medium
-tu_351	sceVu0MulMatrix	func_002DDAE8	0x2DCE38	0x2DDB44	~FFXVu0InnerProduct	names:16/41 FFXVu0InnerProduct..FFXVu0InterVectorXYZ; start[medium: stab3/4 x1.0 slack2dcda8-2dce80]; pools data:566300-566310	low
+tu_351	sceVu0MulMatrix	sceVpu0Reset	0x2DCE38	0x2DDB44	~FFXVu0InnerProduct	names:16/41 FFXVu0InnerProduct..FFXVu0InterVectorXYZ; start[medium: stab3/4 x1.0 slack2dcda8-2dce80]; pools data:566300-566310	low
 tu_352	_send_to_iop	scePadSetWarningLevel	0x2DDB48	0x2DEEF0	libpad	tag:libpad; start[low: stab4/4 x1.0 slack2dd718-2ddb48]; pools rodata:576a08-576b28,data:566340-566368,bss:78bc40-78bf80	low
-tu_353	sceMcInit	func_002E06A8	0x2DEEF0	0x2E06CC	libmc	tag:libmc; start[medium: stab4/4 x1.6]; pools rodata:576b60-576ba0,data:566388-56638c,bss:78c000-78d5c0	medium
+tu_353	sceMcInit	cdDelayThreadAlarm	0x2DEEF0	0x2E06CC	libmc	tag:libmc; start[medium: stab4/4 x1.6]; pools rodata:576b60-576ba0,data:566388-56638c,bss:78c000-78d5c0	medium
 tu_354	sceCdDelayThread	sceCdReadClock	0x2E06D0	0x2E2220	libcdvd	tag:libcdvd; start[medium: stab3/4 x1.5 slack2e06a8-2e06d0]; pools rodata:576bc8-576dd0,data:5663d0-567e08,bss:78d600-78d890	medium
 tu_355	setD3_CHCR	__ieee754_pow	0x2E2220	0x2E4250	unk_2E2220	str:"ÈYå*"; start[medium: stab4/4 x0.0]; pools rodata:576e60-577210,data:567e40-567e90	medium
 tu_356	__ieee754_rem_pio2	fabs	0x2E4250	0x2E7C64	unk_2E4250	str:"ÈÉm0_ä?"; start[medium: sep:dupstr '\x9cu' stab4/4 x6.0 slack2e2128-2e4250]; pools rodata:577218-577b68	medium
@@ -374,4 +374,4 @@ tu_370	func_002FAC84	func_002FAC84	0x2FAC84	0x2FAC88	unk_2FAC84	start[high: sep:
 tu_371	sceSifInitRpc	sceSifRpcLoop	0x2FAC88	0x2FBBE8	unk_2FAC88	start[high: sep:asm-align stab4/4 x11.1]; pools data:568df0-568df0,bss:792540-793d40	medium
 tu_372	_sceFsIobSemaMK	sceReadlink	0x2FBBE8	0x2FF270	~sce	names:2/40 sceOpen..umount; start[medium: stab4/4 x1.8]; pools rodata:578cf0-578cf0,data:568df8-568e88,bss:793d80-795100	medium
 tu_373	_lf_bind	sceSifSetIopAddr	0x2FF270	0x2FFFCC	unk_2FF270	str:"ÿÿÿÿ`W"; start[medium: stab4/4 x2.5]; pools rodata:578d68-578d68,data:568e8c-568e90,bss:795140-795368	medium
-tu_374	sceSifResetIop	func_003003B0	0x2FFFD0	0x30049C	libkernl/iopreset	tag:libkernl/iopreset; start[medium: stab3/4 x1.0]; pools rodata:578d70-578d80,data:568e94-568e98,bss:795380-795380	medium
+tu_374	sceSifResetIop	__fixunsdfdi	0x2FFFD0	0x30049C	libkernl/iopreset	tag:libkernl/iopreset; start[medium: stab3/4 x1.0]; pools rodata:578d70-578d80,data:568e94-568e98,bss:795380-795380	medium

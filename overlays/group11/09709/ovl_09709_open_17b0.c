@@ -5,21 +5,21 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern float D_01B00630;
-extern HeapCfg *D_01B00654;
-extern HeapMgr D_01B00658;
-extern char D_01B02620[];
+extern float g_swimmove_surface_y;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern char g_msg_s1_swimmove_init[];
 
-int func_01B02170(char *, ...);
+int effect_debug_log(char *, ...);
 void chr_get_elem_mtx_normalized(void *, int, float (*)[4]);
 void mtx_look_dir(float (*)[4], float *);
 void mtx_make_scale_uniform(float (*)[4], float);
 
 int macalania_spring2_swimmove_init(Slot80 *p)
 {
-    func_01B02170(D_01B02620, D_01B00A90);
-    g_PppCurrentHeapMgr = &D_01B00658;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00654->parts, 4), 1);
+    effect_debug_log(g_msg_s1_swimmove_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -40,18 +40,18 @@ int macalania_spring2_swimmove_update(Slot80 *p)
     float m2[4][4];
     float v[4];
 
-    chr_get_elem_mtx_normalized(D_01B00A94, 7, m1);
+    chr_get_elem_mtx_normalized(g_tidus_chr, 7, m1);
     sceVu0CopyVector(v, m1[0]);
     v[1] = 0.0f;
     sceVu0ScaleVectorXYZ(v, v, -1.0f);
     mtx_look_dir(m0, v);
     sceVu0CopyVector(m0[3], m1[3]);
-    m0[3][1] = D_01B00630;
+    m0[3][1] = g_swimmove_surface_y;
     mtx_make_scale_uniform(m2, p->pose.scale[0]);
     sceVu0MulMatrix(m0, m0, m2);
     sceVu0CopyMatrix(g_pppWorldMatrix, m0);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00658;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }

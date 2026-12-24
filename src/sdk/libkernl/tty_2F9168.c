@@ -20,7 +20,7 @@ void func_002F9168(void *arg)
         }
     }
 }
-int func_002F9240(void)
+int InitThread(void)
 {
     ThreadParam thread;
     SemaParam sema;

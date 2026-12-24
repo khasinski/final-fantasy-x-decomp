@@ -28,13 +28,13 @@ typedef struct {
     u8 pad06[2];
 } Unk8620SubArg;
 
-extern void func_01B188E8(Unk8620Arg *);
+extern void EgoVec_visit(Unk8620Arg *);
 
 void EgoRtPos2_visit(register Unk8620Arg *arg0) {
     Unk8620Obj *obj;
     Unk8620SubArg sub;
 
-    func_01B188E8(arg0);
+    EgoVec_visit(arg0);
     if (!((u8)(arg0->unk04 & 1))) {
         return;
     }

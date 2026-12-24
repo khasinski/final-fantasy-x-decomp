@@ -43,10 +43,10 @@ typedef struct {
     void *p10;
 } OvlInitArgs;
 
-extern u8 g_data_0830[];
-extern u8 g_data_0840[];
-extern u8 g_data_0870[];
-extern EgoClass g_vtbl_19b0; /* EgoMovMat */
+extern u8 g_ego_unit_scale_vec[];
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern EgoClass g_ego_mov_mat_class; /* EgoMovMat */
 
 void EgoMovMat_init(OvlInitArgs *args)
 {
@@ -85,15 +85,15 @@ void EgoMovMat_init(OvlInitArgs *args)
         n->f124 = 0.0f;
         n->f120 = 0.0f;
         n->p140 = p08;
-        n->p148 = g_data_0840;
+        n->p148 = g_root_rot;
         n->p144 = p0C;
-        n->p12C = g_data_0870;
+        n->p12C = g_root_mat;
         n->f150 = 1.0f;
         n->fB4 = 1.0f;
     }
     sceVu0UnitMatrix(n->m60);
     sceVu0CopyMatrix(n->mE0, n->m60);
     sceVu0CopyMatrix(n->m20, n->m60);
-    sceVu0CopyVector(n->v130, g_data_0830);
-    args->node->klass = &g_vtbl_19b0;
+    sceVu0CopyVector(n->v130, g_ego_unit_scale_vec);
+    args->node->klass = &g_ego_mov_mat_class;
 }

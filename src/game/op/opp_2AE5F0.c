@@ -559,7 +559,7 @@ void opp_blur(ScriptThread *o, OpusPool *b)
 
 
 void *op_spr_alloc(int n);
-int func_002DA610(int a, int b);
+int sceGsSyncPath(int a, int b);
 void op_spr_free(int n);
 
 void opus_blur_path3(ScriptSub *t)
@@ -620,8 +620,8 @@ void opus_blur_path3(ScriptSub *t)
     MMI_EXPAND_U8X4_SQ((u8 *)&p->rgbaq - 0x90, 0x90, rgba);
     p->restore.ul128 = g->test.quad;
     p->dma.tag = 0x7000000D;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(sizeof(*p));
 }

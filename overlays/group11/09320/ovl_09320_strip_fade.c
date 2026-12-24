@@ -33,7 +33,7 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     StripQword *packet;
     int i;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (StripQword *)0x70000000;
@@ -129,7 +129,7 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     p->d[0] = 1;
     p->d[1] = 0x45;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     for (i = 0; i < 2; i++) {
         p = (i & 1) == 0 ? (StripQword *)0x70000000 : (StripQword *)0x70002000;
@@ -234,10 +234,10 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
         p->w[1] = v2;
         p += 2;
         setWords(p, right, bottom, 0, 0);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(packet));
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (StripQword *)0x70000000;
     p->q = 0;
@@ -269,5 +269,5 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     p->d[0] = 0;
     p->d[1] = 0x45;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

@@ -5,20 +5,20 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern P8PppMgr D_01B0C700;
-extern MeshEffect09206 *D_01B0C888;
+extern P8PppMgr g_particle_mgr;
+extern MeshEffect09206 *g_scene_work;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 
 void shiva_summon_ice_pillar_start(void) {
-    MeshEffect09206 *s = D_01B0C888;
+    MeshEffect09206 *s = g_scene_work;
     P8PObj *obj = &s->objects[3];
     BlurTrack *p1;
     ParticleShake *p2;
 
-    particle_mgr_start(&D_01B0C700, obj, 3, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, obj, 3, 0, 0, 0, 0.12f);
     copy_vec(obj->trans.f, s->emissionPosition.f);
     *(obj->rot.f + 1) = s->heading;
     obj->trans.v.y -= 1.0f;

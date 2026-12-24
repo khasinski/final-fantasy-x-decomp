@@ -1,11 +1,11 @@
 #include "anchor_emitter.h"
 
-extern EgoClass D_01B08C30; /* EgoAncBld */
+extern EgoClass g_ego_anc_bld_class; /* EgoAncBld */
 
 void EgoAncBld_init_anchor(EgoAncBldAnchorInit *a)
 {
     EgoAncBldAnchorInit *ap = a;
-    EgoClass *klass = &D_01B08C30;
+    EgoClass *klass = &g_ego_anc_bld_class;
     EgoAncBldAnchor *o = ap->object;
     u16 maxParticles = sizeof(o->particles) / sizeof(o->particles[0]);
     EgoNode *p = ap->parent;

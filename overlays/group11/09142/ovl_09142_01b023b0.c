@@ -1,20 +1,20 @@
 #include "particle_runtime.h"
 #include "ovl_resident.h"
 
-extern HeapCfg *D_01B00874;
-extern HeapMgr D_01B00878;
-extern u8 D_01B00AC0[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_reaper_pos[];
 
 
 int death_portal_part0_init(Slot80 *s0)
 {
-    HeapCfg *cfg = D_01B00874;
+    HeapCfg *cfg = g_particle_cfg;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float y;
 
-    SelectParticleHeap(&D_01B00878);
+    SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(s0, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
-    sceVu0CopyVector(&s0->pose.position.x, D_01B00AC0);
+    sceVu0CopyVector(&s0->pose.position.x, g_reaper_pos);
     y = s0->pose.position.y + 1.0f;
     s0->pose.angles[3] = 1;
     s0->pose.angles[0] = 0;

@@ -2,9 +2,9 @@
 #include "effect_vector_copy.h"
 #include "p7_overlay.h"
 
-extern u_long128 D_01B05F00;
+extern u_long128 g_saved_back_color;
 
 void effect_get_saved_back_color(u_long128 *out)
 {
-    copyEffectVector(out, &D_01B05F00);
+    copyEffectVector(out, &g_saved_back_color);
 }

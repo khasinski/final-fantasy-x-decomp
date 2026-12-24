@@ -1,12 +1,12 @@
 # Functions that ee-gcc 2.9 cannot produce from C (see docs/ASM_POLICY.md).
 # <function> <categories> [note].  Regenerate with `tools/classify_asm.py --write`;
 # the note column is kept.  These stay INCLUDE_ASM and are reported separately by status.py.
-func_00123844 cop2
-func_00123878 convention handwritten (stores through $at assembler macros, gcc -G0 never uses $at)
+Sg_Vu0LoadMatrices cop2
+sg_setvtex_and_normal convention handwritten (stores through $at assembler macros, gcc -G0 never uses $at)
 Sg_ExpandVtexNormStrips mmi,sdk
 Sg_ExpandVtexNormTriples mmi,sdk
-func_00123C00 cop2,mmi
-func_00123C40 cop2 VIF/VU busy-wait on cfc2.ni $vi29 then ctc2.ni $vi28
+Sg_Vu0TransformU16Vec cop2,mmi
+Sg_Vu0SetFbrst cop2 VIF/VU busy-wait on cfc2.ni $vi29 then ctc2.ni $vi28
 Sg_EnvelopeVtexWeight8 cop2,mmi,sdk
 Sg_EnvelopeVtexWeight16 cop2,mmi,sdk
 Sg_EnvelopeNormWeight8 cop2,sdk
@@ -14,22 +14,22 @@ Sg_EnvelopeNormWeight16 cop2,mmi,sdk
 SaMovAddMotionPrediction mmi,sdk
 SaMovPackDecodedToU8 mmi
 SaMovFillBlackMacroblock convention handwritten clear loops (t-regs only, nop padding inside loop bodies)
-func_00170E14 mmi sq clear loop with nop padding
+SaMovClearMacroblock mmi sq clear loop with nop padding
 task_init_asm mmi sq clear loop with nop padding, t-regs only
 task_create_asm mmi
-func_00171090 mmi
+task_entry_asm mmi
 task_run_asm mmi,sdk
 task_wait mmi,sdk
-func_00171530 convention handwritten stack-switching call (sets $sp with lw/addu, uses $s0 without saving it, $at as live var)
+SaCallOnStack convention handwritten stack-switching call (sets $sp with lw/addu, uses $s0 without saving it, $at as live var)
 printf_hook_set convention handwritten (uses $at as live var)
-func_001715C0 convention handwritten (4 leading nops + tail jump)
+printf_unhooked convention handwritten (4 leading nops + tail jump)
 SaPackRgba32ToRgb24 convention handwritten 64-bit unpack loop (t5/t7 without t6, ld/dsrl32 in t-regs)
 sa_meth01dec convention handwritten MIPS LZSS decompressor (uses $at as live var, custom $t4)
 sa_meth02dec convention handwritten MIPS LZSS decompressor (uses $at as live var, custom $t4)
 sa_meth01dec_split convention handwritten MIPS LZSS decompressor (uses $at as live var, custom $t4)
-func_00255EA4 convention returns state in a0/t0; no v0 result or memory effect; nonstandard live-out registers
+sa_meth01dec_split_check_end convention returns state in a0/t0; no v0 result or memory effect; nonstandard live-out registers
 sa_meth02dec_split convention handwritten MIPS LZSS decompressor (uses $at as live var, custom $t4)
-func_00256074 convention returns state in a0/t0; no v0 result or memory effect; nonstandard live-out registers
+sa_meth02dec_split_check_end convention returns state in a0/t0; no v0 result or memory effect; nonstandard live-out registers
 opu_v cop2,mmi
 opu_vr cop2,mmi
 opu_vran cop2,mmi,sdk

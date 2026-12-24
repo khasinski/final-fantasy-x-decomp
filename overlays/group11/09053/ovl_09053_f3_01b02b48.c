@@ -4,5 +4,5 @@
 
 int effect_apply_damage(int a0, int a1)
 {
-    return MsSetDamage(D_01B005A0.chr, a0, a1);
+    return MsSetDamage(g_targets.chr, a0, a1);
 }

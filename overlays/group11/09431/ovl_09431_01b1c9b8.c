@@ -35,7 +35,7 @@ retry:
                 probability -= w->probs[target];
                 target++;
             }
-            MsSetDamage(D_01B00730, w->targets->chrs[target].id, 6);
+            MsSetDamage(g_caster_id, w->targets->chrs[target].id, 6);
             if (--w->pending <= 0) {
                 w->state = 10000;
                 goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

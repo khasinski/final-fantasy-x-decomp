@@ -16,7 +16,7 @@
 /* No caller found. The original passes no arguments, so both functions use what is in the registers.
  * The second one is a tail call: ee-gcc makes it only from a direct call. */
 EE_ONLY(void _tail_spline_get_near_point(void) __asm__("spline_get_near_point");)
-void func_00256098(void)
+void abmap_spline_get_near_point(void)
 {
     EE_ONLY(EE_PROTO(float (*)(void), spline_get_near_point_init)();)
     EE_ONLY(_tail_spline_get_near_point();)
@@ -25,7 +25,7 @@ void func_00256098(void)
 void func_002560B8(void) {
 }
 
-void func_002560C0(void) {
+void abmap_copy_to_save_ram_hook_stub(void) {
 }
 
 void func_002560C8(void) {
@@ -718,7 +718,7 @@ void AbmapForNodeAndLinked(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req)
     }
 }
 
-void func_00257DC0(void)
+void abmap_read_current_node_param(void)
 {
     u8 *out;
     abmap_get_node_param(lpamng->nodes[lpamng->points[lpamng->currentPlayer].nodeIndex].parameterId, &out);

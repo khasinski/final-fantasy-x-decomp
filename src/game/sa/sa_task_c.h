@@ -53,7 +53,7 @@ void saTaskBody(SaTask *task)
 }
 
 /* The name that the original has for it. The scheduler finds the running task through g_SaTaskScheduler. */
-void func_00171090(void)
+void task_entry_asm(void)
 {
     saTaskBody(SA_SCHEDULER->active.task);
 }

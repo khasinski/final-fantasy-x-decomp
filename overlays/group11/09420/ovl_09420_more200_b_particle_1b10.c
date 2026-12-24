@@ -1,16 +1,16 @@
 /* Battle-effect overlay 09420: byte-exact C helpers and callbacks. */
 #include "particle_runtime.h"
 
-extern HeapMgr D_01B00880;
-extern int D_01B01258;
-extern char D_01B04490[];
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s3_swimsplash_close[];
 
-int func_01B03858(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
 
 int geosgano_swimsplash_close(Slot80 *p)
 {
-    func_01B03858(D_01B04490, D_01B01258);
-    g_PppCurrentHeapMgr = &D_01B00880;
+    effect_debug_log(g_msg_s3_swimsplash_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

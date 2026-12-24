@@ -3,15 +3,15 @@
 
 /* Shared extern declarations for overlay container 09609. */
 extern unsigned long g_GsEnvInitPacket[];
-extern void *D_01B0DEF4;
-extern void *D_01B0DF84;
-extern int D_01B0E194;
-extern int D_01B0E19C;
-extern int D_01B0E1A4;
-extern int D_01B0E1A8;
-extern unsigned short D_01B12E90[];
-extern unsigned short D_01B12E98[];
-extern unsigned short D_01B12EA0[];
+extern void *g_ppp_packet_buf;
+extern void *g_shape_packet_buf;
+extern int g_reels_draw_hook_id;
+extern int g_limit_fade_timer;
+extern int g_framebuffer_captured;
+extern int g_limit_window_visible;
+extern unsigned short g_pad_held[];
+extern unsigned short g_pad_rept[];
+extern unsigned short g_pad_trig[];
 extern void reels_slot_draw_symbol(int, int, int, int, int, int, int);
 extern void reels_slot_draw_frame_border(int, int, int, int, int, int, int);
 extern void effect_caster_weapon_hide(void);

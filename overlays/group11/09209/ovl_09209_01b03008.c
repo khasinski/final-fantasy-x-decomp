@@ -23,8 +23,8 @@ typedef struct Global3008 {
     s32 w62A0;                /* 0x62A0 */
 } Global3008;
 
-extern Global3008 *D_01B0BD58;
-extern u8 D_01B0BC30[];
+extern Global3008 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 extern void effect_task_free(void);
 extern void diamond_dust_get_hand_pos(float *);
@@ -40,7 +40,7 @@ void diamond_dust_hand_trail_task(P8Task *task)
 {
     float mtx[4][4];          /* sp+0x00 */
     float pos[4];             /* sp+0x40 */
-    Global3008 *g = D_01B0BD58;
+    Global3008 *g = g_scene_work;
 
     if (g->w629C > 0) {
         g->w629C--;
@@ -66,7 +66,7 @@ void diamond_dust_hand_trail_task(P8Task *task)
         g->w62A0--;
         p = animated_particle_pool_alloc();
         if (p != 0) {
-            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BC30, 1));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 1));
             COPY_VEC(p->pos, pos);
             p->pos[0] += op_random(1.0f);
             p->pos[1] += op_random(1.0f);
@@ -89,11 +89,11 @@ void diamond_dust_hand_trail_task(P8Task *task)
 void diamond_dust_hand_trail_start(void)
 {
     float pos[4];             /* sp+0x00 */
-    Global3008 *g = D_01B0BD58;
+    Global3008 *g = g_scene_work;
     Sub6040 *s0 = &g->sub6040;
     ShapeAnimation *tex;
 
-    tex = *particle_mgr_get_shape_anim(D_01B0BC30, 2);
+    tex = *particle_mgr_get_shape_anim(g_particle_mgr, 2);
     diamond_dust_get_hand_pos(pos);
     animated_trail_init(s0, tex, pos);
     s0->b213 = 64;

@@ -3,8 +3,8 @@
 #include "vu0.h"
 
 extern void particle_model_track_caster_bone(ParticleModel *);
-extern u8 D_01B0BB70[];
-extern ParticleScene9607 *D_01B0BC98;
+extern u8 g_particle_mgr[];
+extern ParticleScene9607 *g_scene_work;
 
 float op_random(float a0);
 
@@ -23,23 +23,23 @@ static inline void copy_vec(void *dst, void *src)
 
 void hellfire_hand_flames_start(void)
 {
-    ParticleScene9607 *w = D_01B0BC98;
+    ParticleScene9607 *w = g_scene_work;
     ParticleModel *s;
 
     s = &w->pair[0];
-    particle_mgr_start(D_01B0BB70, s, 1, 0, 0, 0, 0.05f);
+    particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
     s->arg.value = 0x11;
     s->update = particle_model_track_caster_bone;
 
     s = &w->pair[1];
-    particle_mgr_start(D_01B0BB70, s, 1, 0, 0, 0, 0.05f);
+    particle_mgr_start(g_particle_mgr, s, 1, 0, 0, 0, 0.05f);
     BindSecondBeamModel(s, particle_model_track_caster_bone);
 }
 
 void hellfire_bezier_beams_task(P8Task *task)
 {
     float v[4];
-    ParticleScene9607 *w = D_01B0BC98;
+    ParticleScene9607 *w = g_scene_work;
     BeamPath *it;
     int i;
     int done = 0;
@@ -58,7 +58,7 @@ void hellfire_bezier_beams_task(P8Task *task)
         copy_vec(it->model.position, v);
 
         if (it->remaining == 0) {
-            particle_mgr_free(D_01B0BB70, it);
+            particle_mgr_free(g_particle_mgr, it);
             done = 1;
         } else {
             it->remaining--;
@@ -69,7 +69,7 @@ void hellfire_bezier_beams_task(P8Task *task)
             if (p == 0) {
                 break;
             }
-            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 5));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 5));
             copy_vec(p->pos, v);
             p->pos[0] += op_random(8.0f);
             p->pos[1] += op_random(8.0f);

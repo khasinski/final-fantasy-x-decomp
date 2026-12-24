@@ -25,7 +25,7 @@ struct Sprite {
     u8 pad4C[4];
 };
 
-extern Sprite D_01B18BA0[256];
+extern Sprite g_sprite_pool[256];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern int g_pppUpdatePaused;
 extern void *g_pppPacketPtr;
@@ -36,7 +36,7 @@ void scene_sprite_pool_draw(void)
 {
     ShapeDraw draw;
     float model[4][4], transformed[4][4];
-    Sprite *sprite = D_01B18BA0;
+    Sprite *sprite = g_sprite_pool;
     int i;
     draw.flags = 0x80;
     draw.flags08 = 0;

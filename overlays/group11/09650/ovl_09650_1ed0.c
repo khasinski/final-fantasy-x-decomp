@@ -16,7 +16,7 @@ void diamond_dust_ice_shards_init(void)
     float vec80[4];
     float vec90[4];
     float vecA0[4];
-    u8 *work = D_01B0A478;
+    u8 *work = g_scene_work;
     u8 *s2;
     V3_1ed0 *verts;
     V3_1ed0 *v;
@@ -30,7 +30,7 @@ void diamond_dust_ice_shards_init(void)
     float ang;
     u8 *s0;
 
-    s2 = (u8 *)op_oef2_a_get(&D_01B0FB90, 4, 0);
+    s2 = (u8 *)op_oef2_a_get(&g_effect_oef2_data, 4, 0);
     min_z = 50000.0f;
     max_z = -50000.0f;
     s1 = s2 + *(s32 *)(s2 + 4);

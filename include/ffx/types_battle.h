@@ -7,7 +7,7 @@
 
 /* Worker 4 header: 0x1A8850-0x1D0D48. This range looks like the battle character / party / system
    config code: 31 BtlChr records (stride 0xC50, array pointer g_MsBtlMonTable, id validated by
-   MsBtlChrNumCheck), 18 party slots (stride 0x94) and a big system block at D_003172F0.
+   MsBtlChrNumCheck), 18 party slots (stride 0x94) and a big system block at btl.
    No source file name string for this range was found in the ELF (neighbours: "BtlResident",
    "INIT BATTLE"). The names describe the use; the comment of a member gives its original property name.
    DEBT(NAME): the meaning of the members named by letter and offset is unknown. */

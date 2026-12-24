@@ -2,9 +2,9 @@
 
 /* F2 TU rank 31: EgoStdMat transform update (node visit). Compiled with -O0. */
 
-extern void (*D_01B026F0[])(EgoFloat4 *m, EgoInt4 *ang);   /* euler-to-matrix, by EgoStdMat.order */
+extern void (*g_ego_rot_mtx_funcs[])(EgoFloat4 *m, EgoInt4 *ang);   /* euler-to-matrix, by EgoStdMat.order */
 
-void func_01B09B18(EgoIter *it);
+void EgoMat_visit(EgoIter *it);
 void ego_vec3_add(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b);
 
 void EgoStdMat_visit(register EgoIter *it)
@@ -17,7 +17,7 @@ void EgoStdMat_visit(register EgoIter *it)
     EgoIter m2;
     EgoIter m3;
 
-    func_01B09B18(it);
+    EgoMat_visit(it);
     if (!(it->done & 1)) {
         return;
     }
@@ -35,7 +35,7 @@ void EgoStdMat_visit(register EgoIter *it)
         m3.mark = it->mark;
         m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
-    D_01B026F0[obj->order](obj->m60, &obj->n1->v);
+    g_ego_rot_mtx_funcs[obj->order](obj->m60, &obj->n1->v);
     sceVu0ScaleVector(&scale, &obj->n2->v, obj->n2->v.w);
     sceVu0ScaleVector(&obj->m20[0], &obj->m60[0], scale.x);
     sceVu0ScaleVector(&obj->m20[1], &obj->m60[1], scale.y);

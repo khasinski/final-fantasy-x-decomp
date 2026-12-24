@@ -1,6 +1,6 @@
 #include "p6_overlay.h"
 
-extern EgoClass D_01B05A40; /* EgdBlur */
+extern EgoClass g_egd_blur_class; /* EgdBlur */
 
 typedef struct {
     EgoNode node;
@@ -17,7 +17,7 @@ void EgdBlur_init_zero_flag(Arg9AC0 *a)
 {
     EgoNode *n = &a->obj->node;
     EgoNode *p = a->parent;
-    n->klass = &D_01B05A40;
+    n->klass = &g_egd_blur_class;
     n->mark = 0xFF;
     n->last = n;
     n->first = n;

@@ -20,16 +20,16 @@ typedef struct {
     int idx;
 } OvlArg_09682_0be0;
 
-extern P8PObj *g_ovl_work;
-extern SpawnTbl_09682_0be0 g_ovl_tbl[];
+extern P8PObj *g_scene_work;
+extern SpawnTbl_09682_0be0 g_particle_spawn_table[];
 extern u8 g_ovl_mgr[];
 
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 
 P8PObj *znkd_shatter_start_entry(int idx)
 {
-    SpawnTbl_09682_0be0 *e = &g_ovl_tbl[idx];
-    P8PObj *ctx = &g_ovl_work[idx];
+    SpawnTbl_09682_0be0 *e = &g_particle_spawn_table[idx];
+    P8PObj *ctx = &g_scene_work[idx];
     P8Vec *dst;
 
     particle_mgr_start(g_ovl_mgr, ctx, e->w18, 0, e->f10, 0, 0);

@@ -8,14 +8,14 @@ typedef struct {
     void *task6270;
 } OvlState_09650_33f0;
 
-extern OvlState_09650_33f0 *D_01B0A478;
+extern OvlState_09650_33f0 *g_scene_work;
 
 extern void effect_task_free(void *);
 extern void *effect_camera_get_slot(int);
 
 void diamond_dust_shatter_stop(void)
 {
-    OvlState_09650_33f0 *s = D_01B0A478;
+    OvlState_09650_33f0 *s = g_scene_work;
 
     if (s->task6270 != 0) {
         effect_task_free(s->task6270);
@@ -26,7 +26,7 @@ void diamond_dust_shatter_stop(void)
 void diamond_dust_focus_to_cam_local(float *out)
 {
     float mtx[16];
-    OvlState_09650_33f0 *s = D_01B0A478;
+    OvlState_09650_33f0 *s = g_scene_work;
 
     sceVu0InversMatrix(mtx, effect_camera_get_slot(0));
     sceVu0ApplyMatrix(out, mtx, s->vec9F0);

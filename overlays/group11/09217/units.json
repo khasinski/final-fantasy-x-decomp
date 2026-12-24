@@ -45,7 +45,7 @@
         "text_start": "0x01B0A318",
         "text_end": "0x01B0A39C",
         "syms": {
-          "g_vtable_a318": "0x01B09150"
+          "g_ego_th_tgt_class": "0x01B09150"
         }
       },
       {
@@ -53,7 +53,7 @@
         "text_start": "0x01B03518",
         "text_end": "0x01B0359C",
         "syms": {
-          "g_vtable_a318": "0x01B01878"
+          "g_ego_th_tgt_class": "0x01B01878"
         }
       }
     ]
@@ -99,9 +99,9 @@
     "functions": 1,
     "discovered_code_bytes": 520,
     "syms": {
-      "g_fn_a660": "0x01B09330",
-      "g_data_a80": "0x01B00A80",
-      "g_data_48": "0x01B00048",
+      "g_ego_rot_mtx_funcs": "0x01B09330",
+      "g_ego_world_screen_mtx": "0x01B00A80",
+      "g_ego_packet_ptr": "0x01B00048",
       "EgoThCst_add_bp": "0x01B0A568"
     }
   },
@@ -115,36 +115,36 @@
     "functions": 1,
     "discovered_code_bytes": 1912,
     "syms": {
-      "D_01B00690": "0x01B00690",
-      "D_01B006F4": "0x01B006F4",
-      "D_01B006F8": "0x01B006F8",
-      "D_01B00880": "0x01B00880",
-      "D_01B008B0": "0x01B008B0",
-      "D_01B00AD8": "0x01B00AD8",
-      "D_01B00AF8": "0x01B00AF8",
-      "D_01B07910": "0x01B07910",
-      "D_01B07B20": "0x01B07B20",
-      "D_01B08060": "0x01B08060",
-      "D_01B080A0": "0x01B080A0",
-      "D_01B08190": "0x01B08190",
-      "D_01B081E0": "0x01B081E0",
-      "D_01B08240": "0x01B08240",
-      "D_01B082D0": "0x01B082D0",
-      "D_01B086C0": "0x01B086C0",
-      "D_01B08AB0": "0x01B08AB0",
-      "D_01B090B0": "0x01B090B0",
-      "D_01B15B78": "0x01B15B78",
-      "D_01B15BA4": "0x01B15BA4",
+      "g_effect_oef2": "0x01B00690",
+      "g_effect_id": "0x01B006F4",
+      "g_caster_id": "0x01B006F8",
+      "g_root_rot": "0x01B00880",
+      "g_root_mat": "0x01B008B0",
+      "g_scene_root": "0x01B00AD8",
+      "g_effect_root": "0x01B00AF8",
+      "g_breath_paths": "0x01B07910",
+      "g_target_group": "0x01B07B20",
+      "g_caster_ang": "0x01B08060",
+      "g_target_positions": "0x01B080A0",
+      "g_breath_origin_pos": "0x01B08190",
+      "g_origin_part_scale": "0x01B081E0",
+      "g_hit_part_scales": "0x01B08240",
+      "g_origin_part_mat": "0x01B082D0",
+      "g_hit_part_mats": "0x01B086C0",
+      "g_origin_part": "0x01B08AB0",
+      "g_breath_ses": "0x01B090B0",
+      "g_particle_heap_mgr": "0x01B15B78",
+      "g_particle_cfg": "0x01B15BA4",
       "EgoThTgt_init_with_aux": "0x01B0A318",
       "EgoThCst_get_flag_800": "0x01B0A550",
       "EgoThCst_init": "0x01B0A598",
       "EgoTgts_init": "0x01B0A908",
       "EgoVec_init": "0x01B0EC58",
-      "func_01B0F128": "0x01B0F128",
+      "EgoChrPos2_init": "0x01B0F128",
       "EgoBonePos_init": "0x01B0FB98",
       "EgoChrAng_init": "0x01B10700",
       "EgoStdMat_init": "0x01B11668",
-      "EgoSe_start": "0x01B12F20",
+      "EgoSe_start_thunk": "0x01B12F20",
       "EgoSe_init": "0x01B12F58",
       "EgoNdPart_init": "0x01B137C8",
       "EgoListItm_unlink": "0x01B14820"

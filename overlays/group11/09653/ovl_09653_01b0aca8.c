@@ -13,7 +13,7 @@ void thors_hammer_short_hits_start(u8 *a0, u8 *a1)
     msg[2] = a0;
     EgoTask_init(msg);
 
-    msg[0] = g_sym_0ce8;
+    msg[0] = g_task_tag;
     msg[1] = a0;
     EgoTaskTag_push_back(msg);
 

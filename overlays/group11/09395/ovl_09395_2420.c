@@ -2,21 +2,21 @@
 #include "ffx/particle_slot.h"
 #include "externs.h"
 
-extern u8 D_01B009D8[];
-extern Slot80 D_01B00C90[];
+extern u8 g_particle_heap_mgr[];
+extern Slot80 g_soul_parts[];
 
 extern void _pppAllFreePObject(Slot80 *);
 
 s32 mega_death_soul_spline_close(Slot80 *a0) {
-    s32 idx = a0 - D_01B00C90;
+    s32 idx = a0 - g_soul_parts;
 
-    if (idx > D_01B00F58 - 1) {
+    if (idx > g_target_count - 1) {
         return 1;
     }
-    if (D_01B00F60[idx] == 0) {
+    if (g_target_death_flags[idx] == 0) {
         return 1;
     }
-    g_PppCurrentHeapMgr = D_01B009D8;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     _pppAllFreePObject(a0);
     return 1;
 }

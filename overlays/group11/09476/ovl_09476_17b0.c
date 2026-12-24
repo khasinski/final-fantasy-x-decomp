@@ -36,9 +36,9 @@ typedef struct {
     s32 count;
 } Work638;
 
-extern u8 D_01B00568[];
-extern Work638 D_01B00638;
-extern Work8868 *D_01B08868;
+extern u8 g_hit_sound_cmds[];
+extern Work638 g_targets;
+extern Work8868 *g_scene;
 
 extern void effect_target_get_pos(int, QVec *, int);
 extern void wakizashi_wave_trail_cb(void);
@@ -60,12 +60,12 @@ void wakizashi_waves_launch(void)
 {
     QVec v0;
     QVec v1;
-    Work8868 *w = D_01B08868;
+    Work8868 *w = g_scene;
     Elem3A0 *e1 = w->arr10B0;
     int i;
 
     effect_target_get_pos(-1, &v0, 3);
-    for (i = 0; i < D_01B00638.count; i++, e1++) {
+    for (i = 0; i < g_targets.count; i++, e1++) {
         float minY;
         float dist;
         int mode;
@@ -104,7 +104,7 @@ void wakizashi_waves_launch(void)
         }
 
         rate = (op_random(0.3f) + 1.0f) * 0.036f;
-        particle_mgr_start(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)particle_apply_damage, rate);
+        particle_mgr_start(g_particle_mgr, e2, mode, (int)(dist / 20.0f), 0, (void *)particle_apply_damage, rate);
         e2->on_tick = wakizashi_hit_vibrate_cb;
         e2->param.chr = effect_target_get_chr_id(i);
         copy_q(&e2->trans, &v1);
@@ -118,7 +118,7 @@ void wakizashi_waves_launch(void)
         e2->rot.v.y = ang;
 
         mem = (u8 *)w + 0x3180 + (i << 6);
-        effect_sound_seq_init(mem, D_01B0EB10, D_01B00568);
+        effect_sound_seq_init(mem, g_effect_oef2_data, g_hit_sound_cmds);
         e2->attachment = mem;
     }
 }

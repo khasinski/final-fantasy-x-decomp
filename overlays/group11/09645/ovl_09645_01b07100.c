@@ -18,34 +18,34 @@ typedef struct AnimaScene {
     s32 frames;                 /* 0x29F8 */
 } AnimaScene;
 
-extern struct Oef2Hdr *D_01B00730;
-extern struct Oef2Hdr *D_01B00734;
-extern int D_01B00740;
-extern EgoVec D_01B00860;       /* default position */
-extern EgoVec D_01B00890;        /* default scale */
-extern EgoIVec D_01B008C0;      /* default rotation */
-extern EgoStdMat D_01B008F0;    /* world */
-extern int D_01B00B2C;
-extern EgoNode D_01B00B30;      /* parent of the transforms */
-extern EgoNode D_01B00B70;      /* parent of the drawn objects */
-extern struct Chr *D_01B00BAC;
-extern EgoFloat4 D_01B00BB0;    /* position of the summoner */
-extern EgoStdMat D_01B01220;
-extern EgoVec *D_01B01F74;
-extern EgoVec D_01B01F80;
-extern s32 D_01B02004;
-extern float D_01B020B0[16];
-extern EgoStdMat *D_01B0213C;
-extern struct Chr *D_01B02400;
-extern EgoVec D_01B02410;
-extern EgoIVec D_01B02470;
-extern float D_01B024C0[16];
-extern EgoVec D_01B025F0;
-extern EgoVec D_01B02680;
-extern u8 D_01B02830[];
-extern EgoSe D_01B02AF0[];
-extern struct HeapMgr D_01B150A0;
-extern EgoPartRes *D_01B150CC;
+extern struct Oef2Hdr *g_effect_oef2;
+extern struct Oef2Hdr *g_sound_oef2;
+extern int g_caster_id;
+extern EgoVec g_root_pos;       /* default position */
+extern EgoVec g_ego_unit_scale;        /* default scale */
+extern EgoIVec g_root_rot;      /* default rotation */
+extern EgoStdMat g_root_mat;    /* world */
+extern int g_camera_state;
+extern EgoNode g_scene_root;      /* parent of the transforms */
+extern EgoNode g_effect_root;      /* parent of the drawn objects */
+extern struct Chr *g_anima_chr;
+extern EgoFloat4 g_caster_btl_pos;    /* position of the summoner */
+extern EgoStdMat g_caster_bone_mat;
+extern EgoVec *g_anima_pos_base;
+extern EgoVec g_anima_pos_offset;
+extern s32 g_anima_yaw;
+extern float g_anima_world_mtx[16];
+extern EgoStdMat *g_anima_parent_mat;
+extern struct Chr *g_caster_chr;
+extern EgoVec g_caster_scale;
+extern EgoIVec g_caster_rot;
+extern float g_caster_local_mtx[16];
+extern EgoVec g_caster_bone_pos;
+extern EgoVec g_target_pos;
+extern u8 g_target_ego_chr[];
+extern EgoSe g_scene_ses[];
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
 extern void Ch_ResetMotion(void *);
@@ -54,7 +54,7 @@ extern void Ch_SetSysMotion(void *, s32, s32);
 extern void Ch_MotionSetHokan(void *, s32);
 extern void op_et_bindeff(void *);
 
-extern void func_01B0EC30(void *);
+extern void EgoAddVec_init(void *);
 extern void func_01B0A900(void *);
 extern void func_01B0A7F8(void *);
 
@@ -63,7 +63,7 @@ static __inline__ void vec_add_init(EgoVec *add, EgoVec *vec)
     struct { EgoVec *add; EgoVec *vec; } m;
     m.add = add;
     m.vec = vec;
-    func_01B0EC30(&m);
+    EgoAddVec_init(&m);
 }
 
 static __inline__ void node_a900(void *node)
@@ -80,7 +80,7 @@ static __inline__ void node_a7f8(void *node)
 
 static __inline__ void scene_se_start(EgoSe *se, EgoStdMat *frame, int index)
 {
-    ego_se_init(se, &D_01B00B30, frame, &D_01B00860, D_01B00734, index);
+    ego_se_init(se, &g_scene_root, frame, &g_root_pos, g_sound_oef2, index);
     se->flags |= 6;
     ego_se_start(se, 0);
 }
@@ -88,7 +88,7 @@ static __inline__ void scene_se_start(EgoSe *se, EgoStdMat *frame, int index)
 void unused_anima_summon_scene_task(EgoTaskCall *call)
 {
     AnimaScene *scene = call->context;
-    u8 *light = D_01B02830;
+    u8 *light = g_target_ego_chr;
 
     scene->time += 1.0f / 30.0f;
     scene->phaseTime += 1.0f / 30.0f;
@@ -102,58 +102,58 @@ again:
 
     case 0x36:
         ChN_ReadSystemMGRP(0x300F, 1);
-        D_01B00BAC = Ch_Allocate(0x300F);
-        Ch_SetShadowMode(D_01B00BAC, 0);
-        Ch_ResetMotion(D_01B00BAC);
-        Ch_EnClip(D_01B00BAC, 0);
-        Ch_SetHideEffect(D_01B00BAC, 1);
-        Ch_SetOrgMatrix(D_01B00BAC, D_01B020B0);
-        D_01B02680.v.x = 100.0f;
-        D_01B02680.v.y = 0.0f;
-        D_01B02680.v.z = -50.0f;
-        Ch_SetHideEffect(D_01B00BAC, 0);
-        Ch_SetSysMotion(D_01B00BAC, 1, 0xB2);
-        Ch_MotionSetHokan(D_01B00BAC, 0);
-        vec_add_init(&scene->offset, &D_01B01F80);
+        g_anima_chr = Ch_Allocate(0x300F);
+        Ch_SetShadowMode(g_anima_chr, 0);
+        Ch_ResetMotion(g_anima_chr);
+        Ch_EnClip(g_anima_chr, 0);
+        Ch_SetHideEffect(g_anima_chr, 1);
+        Ch_SetOrgMatrix(g_anima_chr, g_anima_world_mtx);
+        g_target_pos.v.x = 100.0f;
+        g_target_pos.v.y = 0.0f;
+        g_target_pos.v.z = -50.0f;
+        Ch_SetHideEffect(g_anima_chr, 0);
+        Ch_SetSysMotion(g_anima_chr, 1, 0xB2);
+        Ch_MotionSetHokan(g_anima_chr, 0);
+        vec_add_init(&scene->offset, &g_anima_pos_offset);
         scene->offset.v.x = 0.0f;
         scene->offset.v.y = 3.0f;
         scene->offset.v.z = 0.0f;
         scene->offset.v.w = 0.0f;
-        MsSetChrVisible(D_01B00740, 1);
-        Ch_SetSysMotion(D_01B02400, 1, 0xC9);
-        Ch_MotionSetHokan(D_01B02400, 0);
-        Ch_SetOrgMatrix(D_01B02400, D_01B024C0);
-        D_01B02410.v.w *= 4.0f;
+        MsSetChrVisible(g_caster_id, 1);
+        Ch_SetSysMotion(g_caster_chr, 1, 0xC9);
+        Ch_MotionSetHokan(g_caster_chr, 0);
+        Ch_SetOrgMatrix(g_caster_chr, g_caster_local_mtx);
+        g_caster_scale.v.w *= 4.0f;
         scene->frames = 0;
         scene->state++;
         scene->phaseTime = 0.0f;
 
     case 0x37:
-        ego_vec_init(&scene->position, &D_01B00B30);
-        sceVu0CopyVector(&scene->position.v, &D_01B00BB0);
+        ego_vec_init(&scene->position, &g_scene_root);
+        sceVu0CopyVector(&scene->position.v, &g_caster_btl_pos);
         scene->position.v.y -= 3.5f;
-        ego_vec_init(&scene->scale, &D_01B00B30);
+        ego_vec_init(&scene->scale, &g_scene_root);
         scene->scale.v.z = scene->scale.v.y = scene->scale.v.x = 1.0f;
         scene->scale.v.w = 0.35f;
-        ego_std_mat_init(&scene->transform, &D_01B00B30, &D_01B008F0, &scene->position, &D_01B008C0, &scene->scale);
-        ego_part_init(&scene->part, &D_01B00B70, &scene->transform, D_01B150CC, &D_01B150A0, 2);
+        ego_std_mat_init(&scene->transform, &g_scene_root, &g_root_mat, &scene->position, &g_root_rot, &scene->scale);
+        ego_part_init(&scene->part, &g_effect_root, &scene->transform, g_particle_cfg, &g_particle_heap_mgr, 2);
         scene->state++;
 
     case 0x38:
-        ego_std_mat_init(&D_01B01220, &D_01B00B30, &D_01B008F0, &D_01B025F0, &D_01B02470, &D_01B00890);
+        ego_std_mat_init(&g_caster_bone_mat, &g_scene_root, &g_root_mat, &g_caster_bone_pos, &g_caster_rot, &g_ego_unit_scale);
         scene->offset.v.y = 0.0f;
-        D_01B0213C = &D_01B01220;
-        D_01B02004 = 0;
-        D_01B01F74 = &D_01B00860;
-        D_01B01F80.v.x = D_01B02410.v.x * 2.0f;
-        D_01B01F80.v.z = D_01B02410.v.z * 15.0f;
-        D_01B01F80.v.y = D_01B02410.v.y * -317.0f;
-        Ch_SetSysMotion(D_01B00BAC, 1, 0xB1);
-        Ch_MotionSetHokan(D_01B00BAC, 0);
+        g_anima_parent_mat = &g_caster_bone_mat;
+        g_anima_yaw = 0;
+        g_anima_pos_base = &g_root_pos;
+        g_anima_pos_offset.v.x = g_caster_scale.v.x * 2.0f;
+        g_anima_pos_offset.v.z = g_caster_scale.v.z * 15.0f;
+        g_anima_pos_offset.v.y = g_caster_scale.v.y * -317.0f;
+        Ch_SetSysMotion(g_anima_chr, 1, 0xB1);
+        Ch_MotionSetHokan(g_anima_chr, 0);
         scene->frames = 0;
-        scene_se_start(&D_01B02AF0[0], &scene->transform, 0);
-        scene_se_start(&D_01B02AF0[5], &scene->transform, 1);
-        op_oef2_tex_clut_cue_multi(D_01B00730, 0xC, 0xC, 2);
+        scene_se_start(&g_scene_ses[0], &scene->transform, 0);
+        scene_se_start(&g_scene_ses[5], &scene->transform, 1);
+        op_oef2_tex_clut_cue_multi(g_effect_oef2, 0xC, 0xC, 2);
         scene->state++;
         scene->phaseTime = 0.0f;
 
@@ -161,7 +161,7 @@ again:
         if (scene->phaseTime < 1.2f) {
             break;
         }
-        D_01B00B2C = 0x46;
+        g_camera_state = 0x46;
         scene->state++;
     case 0x3A:
         if (scene->phaseTime < 4.45f) {
@@ -173,8 +173,8 @@ again:
         break;
 
     case 0x46:
-        op_et_bindeff(D_01B02400);
-        D_01B00B2C = 0x50;
+        op_et_bindeff(g_caster_chr);
+        g_camera_state = 0x50;
         scene->state++;
         scene->phaseTime = 0.0f;
         break;
@@ -183,10 +183,10 @@ again:
         if (scene->frames < 0xB2) {
             break;
         }
-        D_01B00B2C = 0x6E;
-        Ch_SetSysMotion(D_01B02400, 1, 0xC8);
-        Ch_MotionSetHokan(D_01B02400, 0);
-        scene_se_start(&D_01B02AF0[1], &scene->transform, 2);
+        g_camera_state = 0x6E;
+        Ch_SetSysMotion(g_caster_chr, 1, 0xC8);
+        Ch_MotionSetHokan(g_caster_chr, 0);
+        scene_se_start(&g_scene_ses[1], &scene->transform, 2);
         scene->state = 0x50;
         scene->frames = 0;
         break;
@@ -197,10 +197,10 @@ again:
         }
         scene->state = 0x2710;
     case 0x2710:
-        D_01B00B2C = 0x2710;
+        g_camera_state = 0x2710;
         scene->state++;
     case 0x2711:
-        Ch_ResetMotion(D_01B02400);
+        Ch_ResetMotion(g_caster_chr);
         node_a900(light);
         node_a7f8(light);
         ego_task_unlink(call->task);

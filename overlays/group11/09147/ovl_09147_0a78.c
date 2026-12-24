@@ -1,16 +1,16 @@
 /* Shared 09147-family draw/camera callback (76 B). */
 
-extern float g_ovl_f1;
-extern float g_ovl_f2;
+extern float g_screen_offset_x;
+extern float g_screen_offset_y;
 
 extern void effect_task_run_group(int);
 extern void MsScreenOffset(float, float);
 
 int effect_run_camera_tasks(void)
 {
-    g_ovl_f2 = 0.0f;
-    g_ovl_f1 = 0.0f;
+    g_screen_offset_y = 0.0f;
+    g_screen_offset_x = 0.0f;
     effect_task_run_group(1);
-    MsScreenOffset(g_ovl_f1, g_ovl_f2);
+    MsScreenOffset(g_screen_offset_x, g_screen_offset_y);
     return 0;
 }

@@ -1,10 +1,10 @@
 #include "particle_runtime.h"
 #include "ovl_resident.h"
 
-extern float D_01B00748;
-extern HeapCfg *D_01B007B0;
-extern HeapMgr D_01B007B8;
-extern u8 D_01B00A00[];
+extern float g_reaper_scale;
+extern HeapCfg *particle_data;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_reaper_anchor_pos[];
 
 
 #define SHARED_FN reaper_portal_part0_init

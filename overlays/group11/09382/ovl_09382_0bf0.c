@@ -26,9 +26,9 @@ typedef struct {
     OvlVec3_09382_0bf0 v100;
 } OvlPart_09382_0bf0;
 
-extern float g_ovl_floor_y;
+extern float g_target_ground_y;
 extern unsigned char g_ovl_mgr[];
-extern OvlObj_09382_0bf0 g_ovl_objs[];
+extern OvlObj_09382_0bf0 g_particles[];
 
 extern void sceVu0CopyVectorXYZ(float *, OvlVec3_09382_0bf0 *);
 extern OvlObj_09382_0bf0 *particle_obj_pool_alloc(void);
@@ -37,7 +37,7 @@ extern void particle_mgr_start(void *, OvlObj_09382_0bf0 *, int, int, int, void 
 void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part) {
     float mat[16];
     float pos[4];
-    OvlObj_09382_0bf0 *base = &g_ovl_objs[0];
+    OvlObj_09382_0bf0 *base = &g_particles[0];
     OvlVec3_09382_0bf0 *v2 = &part->v100;
     OvlVec3_09382_0bf0 *v1 = &part->vD0;
 
@@ -54,13 +54,13 @@ void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part) {
     pos[3] = 1.0f;
     sceVu0ApplyMatrix(pos, mat, pos);
 
-    if (pos[1] >= g_ovl_floor_y) {
+    if (pos[1] >= g_target_ground_y) {
         OvlObj_09382_0bf0 *it = particle_obj_pool_alloc();
         if (it != 0) {
             particle_mgr_start(g_ovl_mgr, it, 2, 1, 0, 0, 0.01f);
             it->rot.y = op_random(6.2831854820251465f);
             it->pos.x = pos[0];
-            it->pos.y = g_ovl_floor_y - 0.5f;
+            it->pos.y = g_target_ground_y - 0.5f;
             it->pos.z = pos[2];
         }
         part->w0C = 0xFFFF0000;

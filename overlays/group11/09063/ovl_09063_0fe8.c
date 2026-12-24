@@ -12,12 +12,12 @@ typedef struct {
     u8 pad34[0x0C];
 } Ovl09063Slot40;
 
-extern CoinEffect *g_ptr_6008;
-extern Ovl09063Slot40 *g_ptr_600c;
-extern P8PppMgr g_mgr_6420[];
-extern u8 g_ovl_63e0[];
-extern u8 g_res_c2b0[];
-extern u8 g_data_03a0[];
+extern CoinEffect *g_coins;
+extern Ovl09063Slot40 *g_drifting_coins;
+extern P8PppMgr g_particle_mgr[];
+extern u8 g_coin_hit_sound_seq[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_coin_hit_sound_cmds[];
 extern void effect_apply_damage_all(P8PObj *);
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -33,7 +33,7 @@ void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
     Ovl09063Slot40 *s;
     float ang;
 
-    base = &g_ptr_6008[obj->index];
+    base = &g_coins[obj->index];
     sub = &base->impact;
     {
         P8PObjFn cb;
@@ -42,7 +42,7 @@ void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
         } else {
             cb = 0;
         }
-        particle_mgr_start(g_mgr_6420, sub, 7, 0, 0, cb, base->impactScale);
+        particle_mgr_start(g_particle_mgr, sub, 7, 0, 0, cb, base->impactScale);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
     ang = obj->object.rot.v.y + 3.1415927f;
@@ -53,11 +53,11 @@ void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
     }
     *(sub->rot.f + 1) = ang;
     if (obj->index == 0) {
-        effect_sound_seq_init(g_ovl_63e0, g_res_c2b0, g_data_03a0);
-        sub->attachment = g_ovl_63e0;
+        effect_sound_seq_init(g_coin_hit_sound_seq, g_effect_oef2_data, g_coin_hit_sound_cmds);
+        sub->attachment = g_coin_hit_sound_seq;
     }
 
-    s = &g_ptr_600c[obj->index];
+    s = &g_drifting_coins[obj->index];
     s->rot[0] = op_random(0.4f);
     s->rot[1] = op_random(0.4f);
     s->rot[2] = op_random(0.4f);
@@ -97,7 +97,7 @@ void spare_change_uw_drift_coins_task(void)
     float a;
     double d;
 
-    s = g_ptr_600c;
+    s = g_drifting_coins;
     for (i = 0; i < 24; i++, s++) {
         u16 h;
         if (s->w2C == 0) {
@@ -106,7 +106,7 @@ void spare_change_uw_drift_coins_task(void)
         obj = s->obj;
         if (s->w30 == 0) {
             if (--s->w2C == 0) {
-                particle_mgr_free(g_mgr_6420, obj);
+                particle_mgr_free(g_particle_mgr, obj);
                 continue;
             }
             h = (u16)((s->w2C << 12) / 20);

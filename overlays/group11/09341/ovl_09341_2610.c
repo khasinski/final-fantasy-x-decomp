@@ -43,11 +43,11 @@ typedef struct {
 
 typedef void (*RotFn)(float (*)[4], float *);
 
-extern void func_1B04FB0(Call2_09341_2610 *);
-extern void func_1B04C68(Call2_09341_2610 *);
+extern void EgoChr_get_yaw16_thunk(Call2_09341_2610 *);
+extern void EgoChr_get_pos_thunk(Call2_09341_2610 *);
 
-extern RotFn D_01B01688[];
-extern u8 D_01B00750;
+extern RotFn g_ego_rot_mtx_funcs[];
+extern u8 g_ego_unit_scale_vec;
 
 void EgoChrMat2_visit(TravArg *s1)
 {
@@ -94,11 +94,11 @@ void EgoChrMat2_visit(TravArg *s1)
             cp->p00 = v0;
         }
         cp->p04 = vec10.v;
-        func_1B04FB0(cp);
+        EgoChr_get_yaw16_thunk(cp);
 
         vec10.v[2] = 0.0f;
         vec10.v[0] = 0.0f;
-        D_01B01688[s4->b14C](m60, vec10.v);
+        g_ego_rot_mtx_funcs[s4->b14C](m60, vec10.v);
 
         sceVu0ScaleVector(s4->mat20[0], m60[0], 0.001f);
         sceVu0ScaleVector(s4->mat20[1], s4->mat60[1], 0.001f);
@@ -109,11 +109,11 @@ void EgoChrMat2_visit(TravArg *s1)
             c.p04 = s4->vec50;
             c.p00 = v1;
         }
-        func_1B04C68(cp);
+        EgoChr_get_pos_thunk(cp);
 
         s4->vec120.q = vec10.q;
         s4->vec50[3] = 1.0f;
-        sceVu0CopyVector(s4->vec130, &D_01B00750);
+        sceVu0CopyVector(s4->vec130, &g_ego_unit_scale_vec);
         s4->vec130[3] *= 1000.0f;
         sceVu0CopyMatrix(s4->matE0, m60);
         sceVu0CopyMatrix(s4->matA0, (float (*)[4])s4->mat20);

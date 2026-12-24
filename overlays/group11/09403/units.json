@@ -9,11 +9,11 @@
     "discovered_code_bytes": 2544,
     "functions": 24,
     "syms": {
-      "D_01B004F0": "0x01B004F0",
-      "D_01B004F8": "0x01B004F8",
-      "D_01B00F30": "0x01B00F30",
-      "D_01B00F34": "0x01B00F34",
-      "D_01B00F40": "0x01B00F40"
+      "g_particle_prop_ops_tbl": "0x01B004F0",
+      "g_particle_heap_mgr": "0x01B004F8",
+      "g_emit_steps_left": "0x01B00F30",
+      "g_emit_steps_total": "0x01B00F34",
+      "g_effect_oef2_packet": "0x01B00F40"
     }
   }
 ]

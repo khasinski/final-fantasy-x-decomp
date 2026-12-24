@@ -7,10 +7,10 @@
 
 void rcefSetVibrate(int, int);
 
-extern int D_01B00450[];
-extern u8 D_01B00458[0x38];
-extern int D_01B011B0;
-extern u8 D_01B011C0[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern int g_target_index;
+extern u8 g_effect_oef2_packet[];
 
 #define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
@@ -44,7 +44,7 @@ void fire_breath_target_impact_par_se1(W3Task *t);
 
 void fire_breath_seq_init_wait_cue(W3Task *t)
 {
-    D_01B011B0 = 0;
+    g_target_index = 0;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
     rcefReverseList();
@@ -59,7 +59,7 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 
 void fire_breath_seq_face_target(W3Task *t)
 {
-    rcefSetChrDirTarget2(D_00313CB0.caster, D_00313CB0.targets[D_01B011B0], 1, 2);
+    rcefSetChrDirTarget2(g_RcefMainCtx.caster, g_RcefMainCtx.targets[g_target_index], 1, 2);
     rcefTaskSetSeq(t, fire_breath_seq_inhale_motion_wait);
     rcefTaskWait(t, 3);
 }
@@ -84,19 +84,19 @@ void fire_breath_seq_launch_flame(W3Task *t)
 {
     W3Task *r;
 
-    rcefMainCreateTask(&D_00313CB0, fire_breath_mouth_flare_par_task);
-    r = RcefStartTask(&D_00313CB0, fire_breath_stream_par_task);
-    r->frame[r->sp].count = D_01B011B0;
+    rcefMainCreateTask(&g_RcefMainCtx, fire_breath_mouth_flare_par_task);
+    r = RcefStartTask(&g_RcefMainCtx, fire_breath_stream_par_task);
+    r->frame[r->sp].count = g_target_index;
     rcefTaskSetSeqCont(t, fire_breath_seq_next_target_spread);
 }
 
 void fire_breath_seq_next_target_spread(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
-    D_01B011B0++;
-    if (D_01B011B0 < D_00313CB0.target_count) {
-        int delay = 40 / (D_00313CB0.target_count - 1);
+    g_target_index++;
+    if (g_target_index < g_RcefMainCtx.target_count) {
+        int delay = 40 / (g_RcefMainCtx.target_count - 1);
         rcefTaskSetSeq(t, fire_breath_seq_launch_flame);
         rcefTaskWait(t, delay);
     } else {
@@ -123,7 +123,7 @@ void fire_breath_mouth_flare_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 0xB);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 0xB);
     rcefObjSetMode(o, 0x10);
     o->pos[0] = 0;
     o->pos[3] = 0;
@@ -137,7 +137,7 @@ void fire_breath_mouth_flare_par_task(W3Task *t)
     o->scale[0] = 0.55f;
     o->scale[1] = 0.55f;
     o->scale[2] = 0.55f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -155,8 +155,8 @@ void fire_breath_stream_par_task(W3Task *t)
     float len;
 
     cn = t->frame[t->sp].count;
-    tgt = D_00313CB0.targets[cn];
-    rcefGetChrPos(D_00313CB0.caster, 0xB, a);
+    tgt = g_RcefMainCtx.targets[cn];
+    rcefGetChrPos(g_RcefMainCtx.caster, 0xB, a);
     if (MsGetBattleScene() == 0x2380000) {
         rcefGetChrPosOpt(tgt, 0, b);
         VEC3_SUB(c, b, a);
@@ -184,7 +184,7 @@ void fire_breath_stream_par_task(W3Task *t)
     t->frame[t->sp].arg1 = n;
     rcefPlaySe(0);
     rcefSetVibrate(0, 0);
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, fire_breath_stream_trail_tick);
 }
 
@@ -194,14 +194,14 @@ void fire_breath_stream_trail_tick(W3Task *t)
 
     t->frame[t->sp].arg1--;
     if (t->frame[t->sp].arg1 > 0) {
-        r = RcefStartTask(&D_00313CB0, fire_breath_smoke_puff_anime_task);
+        r = RcefStartTask(&g_RcefMainCtx, fire_breath_smoke_puff_anime_task);
         r->frame[r->sp].count = (sptr)t;
-        r = RcefStartTask(&D_00313CB0, fire_breath_ember_puff_anime_task);
+        r = RcefStartTask(&g_RcefMainCtx, fire_breath_ember_puff_anime_task);
         r->frame[r->sp].count = (sptr)t;
-        r = RcefStartTask(&D_00313CB0, fire_breath_ember_puff_anime_task);
+        r = RcefStartTask(&g_RcefMainCtx, fire_breath_ember_puff_anime_task);
         r->frame[r->sp].count = (sptr)t;
     } else {
-        r = RcefStartTask(&D_00313CB0, fire_breath_target_impact_par_se1);
+        r = RcefStartTask(&g_RcefMainCtx, fire_breath_target_impact_par_se1);
         r->frame[r->sp].count = t->frame[t->sp].count;
         t->flags |= 4;
     }
@@ -247,7 +247,7 @@ void fire_breath_smoke_puff_anime_task(W3Task *t)
     o->scale_vel[0] = 0.008f;
     o->scale_vel[1] = 0.008f;
     o->scale_vel[2] = 0.008f;
-    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
     rcefTaskSetSeq(t, fire_breath_fade_out_12f);
     rcefTaskWait(t, 20);
 }
@@ -301,7 +301,7 @@ void fire_breath_ember_puff_anime_task(W3Task *t)
     o->rgba[1] = 1.11f;
     o->rgba[2] = 0.8f;
     o->rgba[3] = 1.0f;
-    rcefObjAnimeStart(&D_00313CB0, o, 1);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 1);
     rcefTaskSetSeq(t, fire_breath_fade_out_6f);
     rcefTaskWait(t, 10);
 }
@@ -324,7 +324,7 @@ void fire_breath_target_impact_par_se1(W3Task *t)
     int tgt;
 
     rcefPlaySe(1);
-    tgt = D_00313CB0.targets[t->frame[t->sp].count];
+    tgt = g_RcefMainCtx.targets[t->frame[t->sp].count];
     rcefSetDamage(tgt, 0);
     rcefObjAttachChrOpt(o, tgt, 6);
     rcefObjSetMode(o, 0x10);
@@ -336,43 +336,43 @@ void fire_breath_target_impact_par_se1(W3Task *t)
     o->scale[0] = 0.3f;
     o->scale[1] = 0.3f;
     o->scale[2] = 0.3f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B011C0, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00450, (struct HeapMgr *)D_01B00458);
-    rcefMainCreateTask(&D_00313CB0, fire_breath_seq_init_wait_cue);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, fire_breath_seq_init_wait_cue);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
-int func_01B01188(void) { return 0; }
-int func_01B01190(void) { return 0; }
-int func_01B01198(void) { return 0; }
-int func_01B011A0(void) { return 0; }
+int rcef_ovl_callback14_stub(void) { return 0; }
+int rcef_ovl_callback18_stub(void) { return 0; }
+int rcef_ovl_callback3c_stub(void) { return 0; }
+int rcef_ovl_callback20_stub(void) { return 0; }

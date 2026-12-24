@@ -14,7 +14,7 @@ void energy_rain_plan_approach(void) {
     float v0[4];
     float v1[4];
     float v2[4];
-    u8 *s = D_01B09358;
+    u8 *s = g_scene_work;
     float d;
     s32 n;
 

@@ -48,7 +48,7 @@ void meteor_caster_motion_start(Obj28F8 *o, Sub28F8 *sub)
     args[2] = o;
     EgoTask_init(args);
 
-    args[0] = D_01B00C20;
+    args[0] = g_task_tag;
     args[1] = o;
     EgoTaskTag_push_back(args);
 

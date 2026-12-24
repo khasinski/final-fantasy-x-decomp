@@ -12,8 +12,8 @@ typedef struct {
     int w28;
 } Ovl09286State_0c78;
 
-extern Ovl09286State_0c78 g_ovl_state;
-extern P8PObj g_ovl_ctx;
+extern Ovl09286State_0c78 g_thrown_item_arc;
+extern P8PObj g_particles;
 extern u8 g_ovl_mgr[];
 
 extern void effect_get_caster_bone_pos_indexed(int, void *);
@@ -27,7 +27,7 @@ extern void shape_player_init(void *, int);
 
 void thrown_item_arc_spark_task(void *arg0)
 {
-    Ovl09286State_0c78 *st = &g_ovl_state;
+    Ovl09286State_0c78 *st = &g_thrown_item_arc;
     P8PObj *ctx;
     int i;
 
@@ -38,7 +38,7 @@ void thrown_item_arc_spark_task(void *arg0)
         effect_get_caster_bone_pos_indexed(st->w28, &st->v10);
     }
 
-    ctx = &g_ovl_ctx;
+    ctx = &g_particles;
     sceVu0InterVectorXYZ(&ctx->trans.v.x, &st->v00, &st->v10, st->f20);
     ctx->trans.v.y -= bezier_eval_quad(0.0f, 30.0f, 0.0f, st->f20);
     st->f20 += 0.05f;

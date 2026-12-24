@@ -33,13 +33,13 @@ typedef struct {
     void *p18;
 } OvlArgs28;
 
-extern u8 D_01B00600[];
-extern u8 D_01B00650[];
-extern int D_01B006A0;
-extern int D_01B006A8[4];
-extern u8 D_01B00AB8[];
+extern u8 g_bolt_path_params[];
+extern u8 g_bolt_hit_path_params[];
+extern int g_bolt_hit_count;
+extern int g_damage_motion_kinds[4];
+extern u8 g_effect_root[];
 
-extern void func_01B090B0(void *);
+extern void EgoIVec_init(void *);
 extern void EgoThTgt_init_with_aux(void *);
 extern void EgoThCst_init(void *);
 extern void EgoThCst_get_flag_2000(void *);
@@ -58,21 +58,21 @@ void holy_bolt_task(OvlTask_09190_1ee8 *task)
     case 0:
         {
             u8 *s310 = st->s310;
-            u8 *p600 = D_01B00600;
-            u8 *p1020 = D_01B01020;
+            u8 *p600 = g_bolt_path_params;
+            u8 *p1020 = g_bolt_origin_pos;
 
             KeThResHd_Init(s310, 1, 64);
 
             {
                 u8 *s030 = st->s030;
-                u8 *pa98 = D_01B00A98;
+                u8 *pa98 = g_scene_root;
                 u8 *sF70 = st->sF70;
                 u8 *sFC0 = st->sFC0;
                 OvlArgs28 *a;
 
                 sp00[0] = s030;
                 sp00[1] = pa98;
-                func_01B090B0(sp00);
+                EgoIVec_init(sp00);
 
                 *(int *)(s030 + 0x20) = (u16)MsRnd();
                 *(int *)(s030 + 0x24) = (u16)MsRnd();
@@ -80,7 +80,7 @@ void holy_bolt_task(OvlTask_09190_1ee8 *task)
 
                 sp00[0] = sF70;
                 sp00[1] = pa98;
-                sp00[2] = D_01B01180;
+                sp00[2] = g_target_pos;
                 sp00[3] = 0;
                 EgoThTgt_init_with_aux(sp00);
 
@@ -114,14 +114,14 @@ void holy_bolt_task(OvlTask_09190_1ee8 *task)
             if (sp00[1] != 0) {
                 u8 *p = *(u8 **)((u8 *)sp00[0] + 0x30);
                 u8 *s060 = st->s060;
-                u8 *pa98 = D_01B00A98;
+                u8 *pa98 = g_scene_root;
                 OvlArgs28 *a = &args;
 
-                *(void **)(sFC0 + 0x40) = D_01B00650;
+                *(void **)(sFC0 + 0x40) = g_bolt_hit_path_params;
 
                 args.p00 = s060;
                 *(volatile void **)&a->p04 = pa98;
-                func_01B08510(a);
+                EgoVec_init(a);
 
                 {
                     u8 *s090 = st->s090;
@@ -136,7 +136,7 @@ void holy_bolt_task(OvlTask_09190_1ee8 *task)
                         args.p00 = s090;
                         *(volatile void **)&a->p04 = pa98;
                         *(float *)(s060 + 0x28) += 25.0f - (r - 0.99f) * 50.0f;
-                        func_01B08510(a);
+                        EgoVec_init(a);
                     }
 
                     *(float *)(s090 + 0x20) = 1.0f;
@@ -146,29 +146,29 @@ void holy_bolt_task(OvlTask_09190_1ee8 *task)
                         float r = frnd();
                         args.p00 = s1C0;
                         a->p04 = pa98;
-                        a->p08 = D_01B00870;
+                        a->p08 = g_root_mat;
                         args.p0C = s060;
-                        a->p10 = D_01B00840;
+                        a->p10 = g_root_rot;
                         args.p14 = s090;
                         *(float *)(s090 + 0x2C) = (r - 0.99f) * 0.2f + 1.0f;
-                        func_01B09D68(a);
+                        EgoStdMat_init(a);
                     }
 
                     s1C0[0x14C] = 1;
 
                     args.p00 = s0C0;
-                    *(volatile void **)&a->p04 = D_01B00AB8;
+                    *(volatile void **)&a->p04 = g_effect_root;
                     args.p08 = s1C0;
-                    args.p0C = D_01B0E2AC;
-                    *(volatile void **)&a->p10 = D_01B0E280;
+                    args.p0C = g_particle_cfg;
+                    *(volatile void **)&a->p10 = g_particle_heap_mgr;
                     *(volatile void **)&a->p14 = (void *)2;
-                    func_01B0BEC8(a);
+                    EgoNdPart_init(a);
 
-                    if (++D_01B006A0 >= 8) {
-                        MsEffectEndMotion(D_01B006C8, 0);
-                        MsSetDamage(D_01B006B8, D_01B006C8, 0);
+                    if (++g_bolt_hit_count >= 8) {
+                        MsEffectEndMotion(g_target_ids, 0);
+                        MsSetDamage(g_effect_id, g_target_ids, 0);
                     } else {
-                        MsDamageSetMotion(D_01B006C8, D_01B006A8[MsRnd() & 3], 1);
+                        MsDamageSetMotion(g_target_ids, g_damage_motion_kinds[MsRnd() & 3], 1);
                     }
                     st->state = 10000;
                 }

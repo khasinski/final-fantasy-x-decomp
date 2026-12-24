@@ -12,7 +12,7 @@ typedef struct {
     void *pC8;
 } StateB48_09206_3cb0;
 
-extern StateB48_09206_3cb0 D_01B00B48;
+extern StateB48_09206_3cb0 g_targets;
 extern void shiva_summon_capture_prop_mdc(void);
 extern void effect_chr_load_start(int);
 extern void *effect_chr_alloc_with_mgrp(int);
@@ -25,7 +25,7 @@ void shiva_summon_load_props(void)
 
 void shiva_summon_alloc_props(void)
 {
-    StateB48_09206_3cb0 *s = &D_01B00B48;
+    StateB48_09206_3cb0 *s = &g_targets;
     void *h;
 
     h = effect_chr_alloc_with_mgrp(0x3011);

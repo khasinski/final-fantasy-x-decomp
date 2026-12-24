@@ -44,14 +44,14 @@ void EgoOmd_visit(EgoIter *visit)
         pkt.color = draw->color;
         pkt.uv = 0;
         pkt.x40 = 0;
-        sceVu0MulMatrix(mat, D_01B00B40, draw->transform->mA0);
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, draw->transform->mA0);
 
         pkt.matrix = mat;
-        pkt.packet = D_01B00048;
+        pkt.packet = g_ego_packet_ptr;
         pkt.secondMatrix = 0;
         pkt.lightColors = mat;
         pkt.lightPositions = mat;
         pkt.localMatrix = mat;
-        D_01B00048 = op1_md_draw((struct OmdH *)mesh, (OpMdDrawReq *)&pkt);
+        g_ego_packet_ptr = op1_md_draw((struct OmdH *)mesh, (OpMdDrawReq *)&pkt);
     }
 }

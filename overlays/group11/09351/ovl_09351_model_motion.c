@@ -2,13 +2,13 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern ParticleScene9351 *D_01B0E828;
+extern ParticleScene9351 *g_scene_work;
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void hellfire_get_mouth_fireball_pos(float *);
 
 void hellfire_fireball_launch_update(ParticleModel *model)
 {
-    ParticleScene9351 *effect = D_01B0E828;
+    ParticleScene9351 *effect = g_scene_work;
     ParticleModelMotion *motion = &effect->motion;
     float scale;
     float *velocity;

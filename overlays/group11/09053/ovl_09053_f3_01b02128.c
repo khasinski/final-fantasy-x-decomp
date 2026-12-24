@@ -7,7 +7,7 @@ int effect_target_is_flying(int idx)
     int v = effect_target_get_model_id(idx);
     int *p;
 
-    for (p = D_01B00578; *p != -1; p++) {
+    for (p = g_flying_model_ids; *p != -1; p++) {
         if (*p == v) {
             return 1;
         }
@@ -34,7 +34,7 @@ void effect_target_set_motion_speed(int idx, int speed)
 {
     int chr;
 
-    if (D_01B005A0.mode == 0) {
+    if (g_targets.mode == 0) {
         chr = effect_target_get_chr_id(idx);
         if (chr < 32) {
             MsEffectSetSpeed(chr, speed);

@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern P8PppMgr D_01B08FE0;
-extern Scene9642 *D_01B09148;
+extern P8PppMgr g_particle_mgr;
+extern Scene9642 *g_scene_work;
 
 extern void effect_target_set_org_mtx(int, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -14,18 +14,18 @@ extern void effect_zoom_blur_start(Burst *, int);
 
 void shiva_summon_short_cloak_burst_start(void)
 {
-    Scene9642 *w = D_01B09148;
+    Scene9642 *w = g_scene_work;
     P8PObj *p;
     float a;
 
     p = &w->objects[4];
-    particle_mgr_start(&D_01B08FE0, p, 0, 0, 0, 0, 0.00069999998f);
+    particle_mgr_start(&g_particle_mgr, p, 0, 0, 0, 0, 0.00069999998f);
     copy_vec4_a3(&p->trans.v, &w->emissionPosition.v);
     p->rot.v.y = w->heading;
     p->trans.v.y -= 15.0f;
 
     p = &w->objects[5];
-    particle_mgr_start(&D_01B08FE0, p, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&g_particle_mgr, p, 0, 0, 0, 0, 0.000525f);
     copy_vec4_a3(&p->trans.v, &w->emissionPosition.v);
     {
         float f_d48 = w->heading;
@@ -47,7 +47,7 @@ void shiva_summon_short_cloak_burst_start(void)
     }
 
     p++;
-    particle_mgr_start(&D_01B08FE0, p, 0, 0, 0, 0, 0.00034999999f);
+    particle_mgr_start(&g_particle_mgr, p, 0, 0, 0, 0, 0.00034999999f);
     copy_vec4_a3(&p->trans.v, &w->emissionPosition.v);
     a = w->heading + -0.785398185f;
     if (a > 3.14159274f) {

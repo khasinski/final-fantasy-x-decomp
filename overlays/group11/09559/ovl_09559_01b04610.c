@@ -2,15 +2,15 @@
 #include "ffx/particle_step.h"
 #include "oef_overlay.h"
 
-extern HeapMgr D_01B0D100;
-extern HeapCfg D_01B1DBC0;
+extern HeapMgr g_particle_heap_mgr;
+extern HeapCfg g_particle_cfg_data;
 
 void scene_ppp_start_part(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    g_PppCurrentHeapMgr = &D_01B0D100;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B1DBC0.parts, id), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
     o->pose.position.x = x;
@@ -32,7 +32,7 @@ void scene_ppp_step_part(Slot80 *o)
         pppSetMatrix(o);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-        g_PppCurrentHeapMgr = &D_01B0D100;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->slotIndex = 0;
         }

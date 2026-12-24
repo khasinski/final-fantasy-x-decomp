@@ -18,7 +18,7 @@ D_0069bcd4 = 0x0069BCD4;
 D_0069bcd0 = 0x0069BCD0;
 D_0069Bbf8 = 0x0069BBF8;
 D_0069a804 = 0x0069A804;
-D_00326438 = 0x00326438;
+g_TkMenuAbmActive = 0x00326438;
 g_TkMenuDrawSkipMask = 0x0069A870;
 D_0069a7fc = 0x0069A7FC;
 D_0069a800 = 0x0069A800;
@@ -26,9 +26,9 @@ D_0069a86c = 0x0069A86C;
 D_0069bbf8 = 0x0069BBF8;
 /* Projection work backing view starts inside an existing BSS allocation. */
 D_00600110 = 0x00600110;
-D_0069247A = 0x0069247a;
-D_0057CB88 = 0x0057cb88;
-D_0057CB8C = 0x0057cb8c;
+g_TOBtlHelpMesHeight = 0x0069247a;
+g_HddWallNextProgress = 0x0057cb88;
+g_HddWallFrameIndex = 0x0057cb8c;
 errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the end */
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;

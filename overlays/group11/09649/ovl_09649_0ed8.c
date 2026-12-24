@@ -3,18 +3,18 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern u8 D_01B88370[];
-extern u8 D_01BA4000[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B006B8[];
-extern P8PppMgr D_01B0B130;
-extern s32 D_01B0B170;
-extern u8 *D_01B0B174;
-extern EffectScript D_01B0B178;
-extern u8 *D_01B0B1F8;
-extern u8 *D_01B0B1FC;
-extern u8 *D_01B0B204;
-extern u8 D_01B10960[];
+extern u8 g_sound_oef2_data[];
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern u8 *g_scene_work;
+extern u8 *g_ground_slab_mesh;
+extern u8 *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
 
 extern void hellfire_script_task(void);
 extern void hellfire_particle_task(void);
@@ -33,20 +33,20 @@ s32 hellfire_scene_start(void)
     P8PppMgr *s0;
     u8 *p;
 
-    op_oef2_set2(D_01B88370);
-    s1 = D_01BA4000;
-    D_01B0B170 = 0;
-    D_01B0B174 = s1 + 0x40000;
-    D_01B0B204 = s1 + 0x160000;
-    D_01B0B1FC = s1 + 0x190000;
-    D_01B0B1F8 = s1 + 0x220000;
-    s0 = &D_01B0B130;
-    s0->cfg = P8ParticleConfig(D_01B10960, 0);
-    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
+    op_oef2_set2(g_sound_oef2_data);
+    s1 = g_work_mem;
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = s1 + 0x40000;
+    g_shape_packet_buf = s1 + 0x160000;
+    g_ground_slab_mesh = s1 + 0x190000;
+    g_scene_work = s1 + 0x220000;
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
     hellfire_init_arena_layout();
     hellfire_camera_init();
     effect_set_map_color_mod(1);
-    effect_script_start(&D_01B0B178, D_01B006B8);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     p = effect_task_alloc(hellfire_script_task);
     p[0x18] = 1;
     effect_task_enqueue(p);

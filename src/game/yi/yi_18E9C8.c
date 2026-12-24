@@ -35,9 +35,9 @@ int Native_805b_FpSetStickPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_805c_VideoAtEndSet(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if (AtelPopStackInteger(a, ctx) != 0) {
-        func_0019D258();
+        Yn_SeaWaveOn();
     } else {
-        func_0019D288();
+        Yn_SeaWaveOff();
     }
     return 1;
 }

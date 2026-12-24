@@ -4,12 +4,12 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-extern s32 D_01B06D14;
-extern s32 D_01B06D18;
-extern s32 D_01B06D1C;
-extern s32 D_01B06D20;
-extern u8 D_01B06D38[];
-extern Oef2Hdr D_01B0C730;
+extern s32 g_breath_travel_frames;
+extern s32 g_breath_start_delay;
+extern s32 g_breath_emit_frames;
+extern s32 g_breath_fade_delay_frames;
+extern u8 g_particle_mgr[];
+extern Oef2Hdr g_effect_oef2_data;
 
 extern ImpactParticle *impact_particle_pool_alloc(void);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, float *);
@@ -35,17 +35,17 @@ void cone_breath_emit_cloud_step(void) {
     ImpactParticle *elem;
     ShapeAnimation *tex;
 
-    if (D_01B06D18 > 0) {
-        D_01B06D18--;
+    if (g_breath_start_delay > 0) {
+        g_breath_start_delay--;
         return;
     }
-    if (D_01B06D1C == 0) {
-        if (D_01B06D20 > 0) {
-            D_01B06D20--;
+    if (g_breath_emit_frames == 0) {
+        if (g_breath_fade_delay_frames > 0) {
+            g_breath_fade_delay_frames--;
         }
         return;
     }
-    D_01B06D1C--;
+    g_breath_emit_frames--;
 
     {
         float rx;
@@ -90,13 +90,13 @@ void cone_breath_emit_cloud_step(void) {
     MMI_COPY_VEC_A3(pos, &mat1[12]);
     OVL_ADD_XYZ_SPLIT(pos, pos, off);
 
-    frame = D_01B06D14;
+    frame = g_breath_travel_frames;
     for (i = 0; i < 2; i++) {
         elem = impact_particle_pool_alloc();
         if (elem == 0) {
             return;
         }
-        tex = op_oef2_a_get(&D_01B0C730, 9, 0);
+        tex = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
         MMI_COPY_VEC_A3(elem->motion.position, pos);
         elem->motion.velocity[0] = 0.0f;
         elem->motion.velocity[1] = 0.0f;
@@ -123,7 +123,7 @@ void cone_breath_emit_cloud_step(void) {
         if (elem == 0) {
             return;
         }
-        tex = *particle_mgr_get_shape_anim(D_01B06D38, 1);
+        tex = *particle_mgr_get_shape_anim(g_particle_mgr, 1);
         MMI_COPY_VEC_A3(elem->motion.position, pos);
         elem->motion.velocity[0] = 0.0f;
         elem->motion.velocity[1] = 0.0f;
@@ -149,7 +149,7 @@ void cone_breath_emit_cloud_step(void) {
     if (elem == 0) {
         return;
     }
-    tex = *particle_mgr_get_shape_anim(D_01B06D38, 2);
+    tex = *particle_mgr_get_shape_anim(g_particle_mgr, 2);
     MMI_COPY_VEC_A3(elem->motion.position, pos);
     elem->motion.velocity[0] = 0.0f;
     elem->motion.velocity[1] = 0.0f;

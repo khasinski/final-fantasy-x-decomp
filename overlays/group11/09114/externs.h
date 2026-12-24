@@ -4,18 +4,18 @@
 /* Shared extern declarations for overlay container 09114. */
 extern void *g_PppCurrentHeapMgr;
 extern unsigned char D_01B00964;
-extern unsigned char D_01B00B90;
+extern unsigned char g_target_ids;
 extern unsigned char D_01B1EB50[];
-extern void func_01B12828(void *);
+extern void EgdBlur2_detach(void *);
 extern void EgoFlash_init(void *);
-extern void func_01B13648(void *);
-extern void func_01B138B0(void *);
-extern void func_01B17A08(void *);
-extern void func_01B18B00(void *);
-extern void func_01B19840(void *);
+extern void EgoChr_cloth_reset_thunk(void *);
+extern void EgoChr_set_org_mtx_thunk(void *);
+extern void EgoVec_init(void *);
+extern void EgoIVec_init(void *);
+extern void EgoStdMat_visit_thunk(void *);
 extern void EgoListItm_unlink(void *);
-extern unsigned char g_sym_0f40[];
+extern unsigned char g_precam_task_tag[];
 extern unsigned char g_sym_0f90[];
-extern unsigned char g_sym_0fd0[];
+extern unsigned char g_precam_effect_root[];
 
 #endif /* OVL_09114_EXTERNS_H */
