@@ -1,10 +1,9 @@
 #ifndef OVL_09647_ENERGY_RAY_SHORT_H
 #define OVL_09647_ENERGY_RAY_SHORT_H
 
-#include "ego_init.h"
+#include "ego_objects.h"
 #include "ego_look_ang.h"
 #include "ego_screen_blur.h"
-#include "model_light_fade.h"
 #include "trail_effect.h"
 
 /* The battle camera of the effect: it stands at `eye` and looks at `target`, or both follow `frame`. */
@@ -63,9 +62,6 @@ typedef struct {
 
 extern void EgoLookAng_init(EgoLookAngInit *);
 extern void EgdBlur_init(EgdBlurInit *);
-extern void EgoBgVal_init(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoCamera_init(void *);
 extern void EgoCamera_free(void *);
 extern void EgoLzr_free(void *);
@@ -92,39 +88,12 @@ static __inline__ void ego_camera_free(EgoCamera *camera)
     EgoCamera_free(&m);
 }
 
-static __inline__ void ego_blur_init(EgdBlur *blur, EgoNode *parent)
+static __inline__ void ego_egd_blur_init(EgdBlur *blur, EgoNode *parent)
 {
     EgdBlurInit m;
     m.blur = blur;
     m.parent = parent;
     EgdBlur_init(&m);
-}
-
-static __inline__ void ego_bg_val_init(ModelLight *light, EgoNode *parent)
-{
-    ModelLightInit m;
-    m.object = light;
-    m.parent = parent;
-    EgoBgVal_init(&m);
-}
-
-static __inline__ void ego_bg_val_start_fade(ModelLight *light, s32 mode, float rate)
-{
-    LightFadeSetup m;
-    m.object = light;
-    m.mode = mode;
-    m.rate = rate;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void ego_bg_val_start_fade_with_threshold(ModelLight *light, s32 mode, float rate, float endThreshold)
-{
-    LightFadeWithThreshold m;
-    m.fade.object = light;
-    m.fade.mode = mode;
-    m.fade.rate = rate;
-    m.endThreshold = endThreshold;
-    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 #endif

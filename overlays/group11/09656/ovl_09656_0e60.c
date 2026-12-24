@@ -6,17 +6,17 @@ extern int g_ready_sent;
 extern u8 g_effect_oef2_data[];
 extern u8 g_sound_oef2_data[];
 
-extern void effect_targets_init_battle(void);
+extern void effect_targets_init_battle(int id);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *a0, int a1, int a2);
 extern void effect_sound_cue_range(void *a0, int a1, int a2);
 
-int dark_hellfire_effect_init(int a0)
+int dark_hellfire_effect_init(int id)
 {
-    g_effect_id = a0;
-    effect_targets_init_battle();
+    g_effect_id = id;
+    effect_targets_init_battle(id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

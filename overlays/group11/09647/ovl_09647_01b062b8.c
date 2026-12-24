@@ -16,7 +16,7 @@ void energy_ray_short_camera_start(void)
     ego_task_init(&g_camera_task, energy_ray_short_camera_task, 0);
     ego_task_push_back(&g_precam_task_tag, &g_camera_task);
     g_step = 0;
-    ego_blur_init(&g_screen_blur, &g_effect_root);
+    ego_egd_blur_init(&g_screen_blur, &g_effect_root);
     g_screen_blur.alpha = 1;
     g_bg_light_restore_pending = 1;
     ego_bg_val_init(&g_bg_light, &g_precam_effect_root);
