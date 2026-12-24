@@ -154,8 +154,8 @@
 /* ---- lengths ---- */
 
 /*   VU0_ABM_LENGTH_XYZ(len, v)             len = |v.xyz|, a float ($vf10)
- *   VU0_ABM_NORMALIZE_XYZ(len, v), _SPLIT  len = |v.xyz| as raw bits, v.xyz /= len; v.w is left over ($vf8-$vf10). _SPLIT is the same
- *                                          in single statements
+ *   VU0_ABM_NORMALIZE_XYZ(len, v), _SPLIT  len = |v.xyz|, a float (or its bits in a u32), v.xyz /= len; v.w is left over
+ *                                          ($vf8-$vf10). _SPLIT is the same in single statements
  *   VU0_ABM_SQRT_SPLIT(out, in)            out = square root of in, both floats, in two statements ($vf2) */
 #if VU0_ASM
 #define VU0_ABM_LENGTH_XYZ(len, v) \

@@ -339,14 +339,6 @@ float AbmapGetNodePosRadius(u16 id, float *out)
 
 extern float eff_sin_t[];
 
-static inline float abmapLengthFromBits(u32 bits)
-{
-    float length;
-
-    __builtin_memcpy(&length, &bits, sizeof(length));
-    return length;
-}
-
 void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, float t)
 {
     float v0[4];
@@ -354,9 +346,8 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
     float a0;
     float a1;
     float da;
-    register float l0 __asm__("$f5"); /* DEBT(REG): match the length temporary across normalization */
+    float l0;
     float l1;
-    float rad;
     s16 idx;
 
     v0[0] = p0[0] - center[0];
@@ -371,18 +362,8 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
     v1[3] = 1.0f;
     a1 = atan2f(v1[1], v1[0]);
 
-    {
-        u32 lengthBits;
-
-        VU0_ABM_NORMALIZE_XYZ(lengthBits, v0);
-        l0 = abmapLengthFromBits(lengthBits);
-    }
-    {
-        u32 lengthBits;
-
-        VU0_ABM_NORMALIZE_XYZ(lengthBits, v1);
-        l1 = abmapLengthFromBits(lengthBits);
-    }
+    VU0_ABM_NORMALIZE_XYZ(l0, v0);
+    VU0_ABM_NORMALIZE_XYZ(l1, v1);
 
     da = a1 - a0;
     if (a1 >= a0) {
@@ -395,10 +376,10 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
         }
     }
     a0 += da * t;
-    rad = l0 + (l1 - l0) * t;
+    l0 += (l1 - l0) * t;
     idx = (s16)(s32)(a0 * 32768.0f / 3.1415927f);
-    out[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * rad + center[0];
-    out[1] = eff_sin_t[((u16)idx) >> 4] * rad + center[1];
+    out[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * l0 + center[0];
+    out[1] = eff_sin_t[((u16)idx) >> 4] * l0 + center[1];
     out[2] = center[2];
     out[3] = 1.0f;
 }
@@ -450,7 +431,7 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     float t1[4];
     float a0;
     float a1;
-    register float da __asm__("$f1"); /* DEBT(REG): keep the angle delta in the original FPU register */
+    float da;
     float a;
     float l0;
     float l1;
@@ -479,19 +460,8 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     v1[3] = 1.0f;
     a1 = atan2f(v1[1], v1[0]);
 
-    {
-        float *p = v0;
-        register u32 r3 __asm__("$3"); /* DEBT(REG): preserve the VU0 normalization result register */
-        VU0_ABM_NORMALIZE_XYZ_SPLIT(r3, p);
-        l0 = abmapLengthFromBits(r3);
-    }
-    {
-        float *p = v1;
-        u32 lengthBits;
-
-        VU0_ABM_NORMALIZE_XYZ_SPLIT(lengthBits, p);
-        l1 = abmapLengthFromBits(lengthBits);
-    }
+    VU0_ABM_NORMALIZE_XYZ(l0, v0);
+    VU0_ABM_NORMALIZE_XYZ(l1, v1);
 
     da = a1 - a0;
     if (a1 >= a0) {
@@ -504,17 +474,11 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
         }
     }
     if (da > 0.0f) {
-        float d0 = r0 / l0;
-        float d1 = r1 / l1;
-        da -= d0;
-        a = a0 + d0;
-        dd = da - d1;
+        a = a0 + r0 / l0;
+        dd = da - r0 / l0 - r1 / l1;
     } else {
-        float d0 = r0 / l0;
-        float d1 = r1 / l1;
-        da += d0;
-        a = a0 - d0;
-        dd = da + d1;
+        a = a0 - r0 / l0;
+        dd = da + r0 / l0 + r1 / l1;
     }
     len = dd * (l0 + l1);
     if (len < 0.0f) {
