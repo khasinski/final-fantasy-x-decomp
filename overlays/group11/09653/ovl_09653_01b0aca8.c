@@ -2,12 +2,12 @@
 
 extern void thors_hammer_short_hits_task(EgoTaskCall *);
 
-void thors_hammer_short_hits_start(ShortHits *w, TargetGroup *targets)
+void thors_hammer_short_hits_start(ShortHits *work, TargetGroup *targets)
 {
-    ego_task_init(&w->task, thors_hammer_short_hits_task, w);
-    ego_task_push_back(&g_task_tag, &w->task);
+    ego_task_init(&work->task, thors_hammer_short_hits_task, work);
+    ego_task_push_back(&g_task_tag, &work->task);
     targets->flags |= 2;
-    w->targets = targets;
-    w->stateFrames = 0;
-    w->state = 0;
+    work->targets = targets;
+    work->stateFrames = 0;
+    work->state = 0;
 }

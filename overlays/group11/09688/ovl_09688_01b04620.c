@@ -17,15 +17,15 @@ extern void effect_caster_weapon_hide(void);
 void reels_elem_throw_selected_targets(void *unused)
 {
     float start_pos[4];
-    Scene9688 *scene = g_scene;
-    TrailGroup *group = &scene->elem;
+    ReelsScene *scene = g_scene;
+    TrailGroup *group = &scene->group;
     TrailFlight *item = group->items;
-    s32 count = scene->cur_slot->count;
+    s32 count = scene->current->count;
     s32 i;
 
     effect_caster_weapon_get_pos(start_pos);
     for (i = 0; i < count; i++, item++) {
-        s32 target = scene->cur_slot->targets[i];
+        s32 target = scene->current->targets[i];
         s32 frames;
         P8Task *task;
 
@@ -58,7 +58,7 @@ void reels_elem_throw_selected_targets(void *unused)
 
 void reels_elem_wait_done(EffectScript *script)
 {
-    TrailGroup *group = &g_scene->elem;
+    TrailGroup *group = &g_scene->group;
     if (group->count == group->completed) {
         group->finished = 1;
         script->state = EFFECT_SCRIPT_RUNNING;
@@ -67,9 +67,9 @@ void reels_elem_wait_done(EffectScript *script)
 
 void reels_status_aura_start(void)
 {
-    Scene9688 *scene = g_scene;
-    P8PObj *object = &scene->items[16];
+    ReelsScene *scene = g_scene;
+    P8PObj *object = &scene->objects[16];
     particle_mgr_start(&g_particle_mgr, object, 16, 0, 0, 0, 0.1f);
-    copy_vec(scene->items[16].trans.f, scene->origin);
-    object->rot.v.y = scene->heading;
+    copy_vec(scene->objects[16].trans.f, scene->origin);
+    object->rot.v.y = scene->yaw;
 }

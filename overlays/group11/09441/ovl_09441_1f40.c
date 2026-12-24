@@ -2,16 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-
-static inline void add_angle(float *dst, float delta) {
-    float a = *dst + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *dst = a;
-}
+#include "p8_math.h"
 
 void tornado_targets_lift_task(P8Task *task) {
     float mat[4][4];
@@ -51,13 +42,13 @@ void tornado_targets_lift_task(P8Task *task) {
                 if (p->angularVelocity < -0.12566371f) {
                     p->angularVelocity = -0.12566371f;
                 }
-                add_angle(&p->angle, p->angularVelocity);
+                wrap_angle(&p->angle, p->angularVelocity);
             } else {
                 r = p->endRadius;
             }
 
-            add_angle(&p->rotation[0], op_random_p(0.015707964f) + 0.015707964f);
-            add_angle(&p->rotation[1], -(op_random(0.015707964f) + 0.09424778f));
+            wrap_angle(&p->rotation[0], op_random_p(0.015707964f) + 0.015707964f);
+            wrap_angle(&p->rotation[1], -(op_random(0.015707964f) + 0.09424778f));
 
             offset[2] = -r;
             sceVu0UnitMatrix(mat);

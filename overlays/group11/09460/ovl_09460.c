@@ -32,7 +32,7 @@ float rcVec3fLength(Vec4 *v);
 void rcefGetChrPosOpt(int chr, int idx, float *out);
 void rcefPlayStream(int id, int cue);
 void rcefSetVibrate(int id, int pattern);
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
+void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int table, int index);
 void MsEffectEndMotion(int chr, int motion);
 
 void rcef_seq_ready0_wait_motion(W3Task *t);

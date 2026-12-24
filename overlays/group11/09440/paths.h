@@ -4,7 +4,9 @@
 #include "vu0.h"
 #include "p8_types.h"
 #include "p8_effects.h"
+#include "animated_trail.h"
 #include "color_track.h"
+#include "p8_hit_effect.h"
 #include "vu0_overlay.h"
 
 typedef float Vec[4];
@@ -50,12 +52,7 @@ typedef struct {
 
 typedef struct {
     P8PObj moving, impact;
-    u8 sprite[0x210];
-    u8 color[4];
-    u8 pad474[12];
-    float scale;
-    u8 pad484[4];
-    int intensity, pad48c;
+    AnimatedTrail trail;        /* 0x260 */
     Vec startCopy;
     PathSpline spline;
 } CurvedPath;
@@ -68,27 +65,22 @@ typedef struct {
     u8 padCA0[0x180];
     P8Fade tracks[3];
     u8 padEE0[0x60];
-    u8 attachment[0x40];
+    P8HitSound sakeSound;
     CurvedPath paths[4];
     float angle;
     int characterKey;
     int ready;
 } EffectWork;
 
-typedef struct {
-    u8 pad00[0x14];
-    CurvedPath *work;
-} PathTask;
-
 extern EffectWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
-void banishing_blade_path_task(PathTask *);
+void banishing_blade_path_task(P8Task *);
 extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *), effect_target_get_pos(int, void *, int);
 extern void animated_trail_init(void *, void *, void *);
-extern PathTask *effect_task_alloc(void (*)(PathTask *));
-extern void effect_task_enqueue(PathTask *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 #endif

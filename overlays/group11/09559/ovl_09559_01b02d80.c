@@ -4,27 +4,27 @@
 #include "ovl_resident.h"
 extern int g_camera_marker_enabled;
 extern char g_msg_field_len[];
-extern char D_01B0B520[];
-extern char D_01B0B548[];
-extern char D_01B0B558[];
-extern char D_01B0B568[];
-extern char D_01B0B578[];
-extern char D_01B0B588[];
-extern char D_01B0B5A0[];
-extern char D_01B0B5B8[];
-extern char D_01B0B5D0[];
-extern char D_01B0B5E8[];
-extern char D_01B0B5F8[];
-extern char D_01B0B608[];
-extern char D_01B0B618[];
-extern char D_01B0B630[];
-extern char D_01B0B640[];
-extern char D_01B0B650[];
+extern char g_msg_camera_edit_head[];
+extern char g_msg_camera_active[];
+extern char g_msg_camera_move_eye[];
+extern char g_msg_camera_move_ref[];
+extern char g_msg_camera_log_frame[];
+extern char g_msg_camera_log_angles[];
+extern char g_msg_camera_log_eye[];
+extern char g_msg_camera_log_ref[];
+extern char g_msg_camera_log_dist[];
+extern char g_msg_camera_angles[];
+extern char g_msg_camera_eye[];
+extern char g_msg_camera_ref[];
+extern char g_msg_camera_dist[];
+extern char g_msg_camera_key_eye[];
+extern char g_msg_camera_key_ref[];
+extern char g_msg_camera_edit_tail[];
 extern int g_effect_camera_id;
-extern Vec3 D_01B0BFC0[];
-extern Vec3 D_01B0C2C0[];
-extern float D_01B0C5C0[];
-extern float D_01B0C6C0[];
+extern Vec3 g_camera_edit_eyes[];
+extern Vec3 g_camera_edit_refs[];
+extern float g_camera_edit_rolls[];
+extern float g_camera_edit_depths[];
 extern int g_camera_edit_last_key;
 
 int scene_pad_get_held(int);
@@ -40,7 +40,6 @@ void effect_get_map_center(float *);
 float vec3_distance(float *, float *);
 
 void op_num(const char *, ...);
-double fptodp(float);
 void Cam_GetPos(int, int, float *, float *, float *);
 
 static inline void wrap_add(float *p, float d)
@@ -57,39 +56,39 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_FN scene_camera_debug_edit_update
 #define SHARED_S1 scene_pad_get_held
 #define SHARED_S2 scene_pad_get_trigger
-#define SHARED_S3 D_01B0B520
-#define SHARED_S4 D_01B0B548
+#define SHARED_S3 g_msg_camera_edit_head
+#define SHARED_S4 g_msg_camera_active
 #define SHARED_S5 effect_camera_get_active_index
 #define SHARED_S6 effect_camera_set_active
 #define SHARED_S7 g_camera_marker_enabled
 #define SHARED_S8 scene_camera_get_slot
-#define SHARED_S9 D_01B0B558
-#define SHARED_S10 D_01B0B568
+#define SHARED_S9 g_msg_camera_move_eye
+#define SHARED_S10 g_msg_camera_move_ref
 #define SHARED_S11 vec3_dir_to_pitch_yaw
-#define SHARED_S12 D_01B0B578
-#define SHARED_S13 D_01B0B588
-#define SHARED_S14 D_01B0B5A0
-#define SHARED_S15 D_01B0B5B8
-#define SHARED_S16 D_01B0B5D0
+#define SHARED_S12 g_msg_camera_log_frame
+#define SHARED_S13 g_msg_camera_log_angles
+#define SHARED_S14 g_msg_camera_log_eye
+#define SHARED_S15 g_msg_camera_log_ref
+#define SHARED_S16 g_msg_camera_log_dist
 #define SHARED_S17 g_camera_edit_last_key
 #define SHARED_S18 effect_camera_track_set_table
-#define SHARED_S19 D_01B0BFC0
-#define SHARED_S20 D_01B0C2C0
+#define SHARED_S19 g_camera_edit_eyes
+#define SHARED_S20 g_camera_edit_refs
 #define SHARED_S21 effect_camera_roll_set_table
-#define SHARED_S22 D_01B0C5C0
+#define SHARED_S22 g_camera_edit_rolls
 #define SHARED_S23 effect_camera_depth_set_table
-#define SHARED_S24 D_01B0C6C0
-#define SHARED_S25 D_01B0B5E8
-#define SHARED_S26 D_01B0B5F8
-#define SHARED_S27 D_01B0B608
-#define SHARED_S28 D_01B0B618
+#define SHARED_S24 g_camera_edit_depths
+#define SHARED_S25 g_msg_camera_angles
+#define SHARED_S26 g_msg_camera_eye
+#define SHARED_S27 g_msg_camera_ref
+#define SHARED_S28 g_msg_camera_dist
 #define SHARED_S29 effect_get_map_center
 #define SHARED_S30 g_effect_camera_id
 #define SHARED_S31 g_msg_field_len
 #define SHARED_S32 vec3_distance
-#define SHARED_S33 D_01B0B630
-#define SHARED_S34 D_01B0B640
-#define SHARED_S35 D_01B0B650
+#define SHARED_S33 g_msg_camera_key_eye
+#define SHARED_S34 g_msg_camera_key_ref
+#define SHARED_S35 g_msg_camera_edit_tail
 #include "shared/func_01B02D80_09559.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

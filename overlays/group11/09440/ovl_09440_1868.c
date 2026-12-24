@@ -140,7 +140,7 @@ void banishing_blade_sake_spray_start(void)
     if (g_limit_mode != 0) {
         P8PObj *object = &w->objects[6];
         float ang;
-        u8 *soundSeq;
+        P8SoundSequence *soundSeq;
 
         particle_mgr_start(&g_particle_mgr, object, 6, 0, 0, 0, 0.2f);
         {
@@ -159,7 +159,7 @@ void banishing_blade_sake_spray_start(void)
             ang += 6.2831855f;
         }
         object->rot.f[1] = ang;
-        soundSeq = w->attachment;
+        soundSeq = &w->sakeSound.sound;
         effect_sound_seq_init(soundSeq, g_effect_oef2_data, g_sake_spray_sound_cmds);
         object->attachment = soundSeq;
     }
@@ -267,11 +267,11 @@ void banishing_blade_slash_wave_start(void)
     }
 }
 
-void banishing_blade_path_task(PathTask *task)
+void banishing_blade_path_task(P8Task *task)
 {
     float m[4][4];
     float pos[4];
-    CurvedPath *path = task->work;
+    CurvedPath *path = task->arg.work;
 
     if (path->spline.delay > 0) {
         path->spline.delay--;
@@ -292,17 +292,17 @@ void banishing_blade_path_task(PathTask *task)
         }
         MMI_COPY_VEC_A3(path->moving.trans.f, pos);
     } else {
-        if (path->intensity < 2) {
+        if (path->trail.steps < 2) {
             effect_task_free(task);
             return;
         }
-        path->intensity -= 2;
+        path->trail.steps -= 2;
         MMI_COPY_VEC_A3(pos, path->moving.trans.f);
     }
     if (path->spline.mode == 2) {
         sceVu0UnitMatrix(m);
         m[0][0] = m[1][1] = m[2][2] = 0.1f;
-        animated_trail_draw(path->sprite, m, pos);
+        animated_trail_draw(&path->trail, m, pos);
     }
     if (path->spline.frames == 0) {
         int effectId;

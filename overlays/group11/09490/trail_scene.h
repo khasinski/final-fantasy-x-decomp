@@ -6,7 +6,9 @@
 #include "animated_particle_slot.h"
 #include "vu0_overlay.h"
 
-extern TrailScene *g_scene;
+typedef TrailScene ReelsScene;
+
+extern ReelsScene *g_scene;
 extern P8PppMgr g_particle_mgr;
 
 P8Task *effect_task_alloc(P8TaskFn);

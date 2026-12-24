@@ -13,8 +13,8 @@ extern float g_pppWorldScreenMatrix[4][4];
 
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-extern void particle_slot_update_active(void *);
-extern void particle_slot_update_view_space(void *);
+extern void particle_slot_update_active(Slot80 *);
+extern void particle_slot_update_view_space(Slot80 *);
 
 void event_particle_group_update(EventParticleGroup *group) {
     Vec4 pos;
@@ -23,60 +23,60 @@ void event_particle_group_update(EventParticleGroup *group) {
     int i;
 
     for (i = 0; i < 12; i++) {
-        EventParticle *e = &group->objs[i];
-        Slot80 *sub = &e->slot;
+        EventParticle *particle = &group->objs[i];
+        Slot80 *slot = &particle->slot;
 
-        if (sub->slotIndex == 0) {
+        if (slot->slotIndex == 0) {
             continue;
         }
 
-        switch (e->mode) {
+        switch (particle->mode) {
             case 0:
-                if (e->bone != -1) {
-                    Ch_ElemGetPos(group->character, e->bone, 0, &sub->pose.position);
-                    if (e->secondBone != -1) {
-                        Ch_ElemGetPos(group->character, e->secondBone, 0, &pos);
-                        sub->pose.position.x = (sub->pose.position.x + pos.x) * 0.5f;
-                        sub->pose.position.y = (sub->pose.position.y + pos.y) * 0.5f;
-                        sub->pose.position.z = (sub->pose.position.z + pos.z) * 0.5f;
+                if (particle->bone != -1) {
+                    Ch_ElemGetPos(group->character, particle->bone, 0, &slot->pose.position);
+                    if (particle->secondBone != -1) {
+                        Ch_ElemGetPos(group->character, particle->secondBone, 0, &pos);
+                        slot->pose.position.x = (slot->pose.position.x + pos.x) * 0.5f;
+                        slot->pose.position.y = (slot->pose.position.y + pos.y) * 0.5f;
+                        slot->pose.position.z = (slot->pose.position.z + pos.z) * 0.5f;
                     }
-                    sub->pose.position.x += e->offset[0];
-                    sub->pose.position.y += e->offset[1];
-                    sub->pose.position.z += e->offset[2];
+                    slot->pose.position.x += particle->offset[0];
+                    slot->pose.position.y += particle->offset[1];
+                    slot->pose.position.z += particle->offset[2];
                 } else {
-                    sub->pose.position.x = e->offset[0];
-                    sub->pose.position.y = e->offset[1];
-                    sub->pose.position.z = e->offset[2];
+                    slot->pose.position.x = particle->offset[0];
+                    slot->pose.position.y = particle->offset[1];
+                    slot->pose.position.z = particle->offset[2];
                 }
-                sub->pose.position.w = 1.0f;
-                particle_slot_update_active(sub);
+                slot->pose.position.w = 1.0f;
+                particle_slot_update_active(slot);
                 break;
 
             case 1:
-                Ch_ElemGetMatrix(group->character, e->bone, mat);
+                Ch_ElemGetMatrix(group->character, particle->bone, mat);
                 {
-                    float scale = sub->pose.scale[0] * 1000.0f;
+                    float scale = slot->pose.scale[0] * 1000.0f;
                     sceVu0ScaleVector(g_pppWorldMatrix[0], mat[0], scale);
                     sceVu0ScaleVector(g_pppWorldMatrix[1], mat[1], scale);
                     sceVu0ScaleVector(g_pppWorldMatrix[2], mat[2], scale);
                 }
                 *(u_long128 *)g_pppWorldMatrix[3] = *(u_long128 *)mat[3];
-                sceVu0ApplyMatrix(g_pppWorldMatrix[3], g_pppWorldMatrix, e->offset);
+                sceVu0ApplyMatrix(g_pppWorldMatrix[3], g_pppWorldMatrix, particle->offset);
                 g_pppWorldMatrix[3][3] = 1.0f;
                 sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
                 sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
                 SelectParticleHeap(&g_particle_heap_mgr);
-                if (_pppRunPart(sub, PARTICLE_STEP_CALLBACKS) != 0) {
-                    sub->slotIndex = 0;
+                if (_pppRunPart(slot, PARTICLE_STEP_CALLBACKS) != 0) {
+                    slot->slotIndex = 0;
                 }
                 break;
 
             case 2:
-                sub->pose.position.x = e->offset[0];
-                sub->pose.position.y = e->offset[1];
-                sub->pose.position.z = e->offset[2];
-                sub->pose.position.w = 1.0f;
-                particle_slot_update_view_space(sub);
+                slot->pose.position.x = particle->offset[0];
+                slot->pose.position.y = particle->offset[1];
+                slot->pose.position.z = particle->offset[2];
+                slot->pose.position.w = 1.0f;
+                particle_slot_update_view_space(slot);
                 break;
         }
     }

@@ -32,6 +32,11 @@ extern void vu0_project_points(Vec *, Vec *, int);
     OVL_PUT_XYZ(vf, p); \
     p++
 
+static inline int modulate(int value, int alpha, int full)
+{
+    return value * alpha / full;
+}
+
 void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, Matrix light, int alpha)
 {
     Matrix screen, camera, transform, lighting;
@@ -40,7 +45,6 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
     DmaChannel *ch;
     Qword *p;
     Qword *pkt;
-    int full;
     float scale;
     int opacity;
     int bank = 0;
@@ -85,9 +89,7 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
     cnt = 0;
     effect_copy_screen_camera_mtx(screen, camera);
     effect_get_light_dir_mtx(lighting);
-    full = 128;
-    /* DEBT(TYPE): the narrowing cast gives the divide-by-zero trap its own copy of 128, as in retail. */
-    opacity = (int)(alpha << 7) / (int)(short)full;
+    opacity = modulate(128, alpha, 128);
     st[2] = 1.0f;
     st[3] = 0.0f;
     VU0_SET_I_255();

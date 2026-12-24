@@ -1,33 +1,8 @@
 #include "trail_scene.h"
 #include "vu0.h"
 
-void reels_attack_aura_free(void) {
-    particle_mgr_free(&g_particle_mgr, &g_scene->objects[16]);
-}
-
-void reels_aurochs_charge_start(void) {
-    P8PppMgr *d;
-    TrailScene *s = g_scene;
-    P8PObj *w = &s->objects[6];
-
-    d = &g_particle_mgr;
-    particle_mgr_start(d, w, 6, 0, 0, 0, 0.4f);
-    MMI_COPY_VEC_A3(&w->trans, &s->origin);
-    w->rot.v.y = s->yaw;
-    w->offset.v.z = -5.0f;
-
-    w = &s->objects[34];
-    particle_mgr_start(d, w, 0x22, 0, 0, 0, 0.08f);
-    w->rot.v.y = s->yaw;
-    w->on_tick = effect_caster_weapon_sync_pobj_pos;
-}
-
-void reels_aurochs_ground_aura_start(void) {
-    TrailScene *s = g_scene;
-    P8PObj *w = &s->objects[17];
-
-    particle_mgr_start(&g_particle_mgr, w, 0x11, 0, 0, 0, 0.2f);
-    MMI_COPY_VEC_A3(&w->trans, &s->origin);
-    w->rot.v.y = s->yaw;
-    w->offset.v.z = -17.0f;
-}
+#define REELS_ATTACK_AURA 16
+#define REELS_AUROCHS_AURA 6
+#define REELS_AUROCHS_BALL 34
+#define REELS_AUROCHS_GROUND 17
+#include "../../reels_aurochs_charge.inc.c"

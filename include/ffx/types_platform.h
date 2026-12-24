@@ -237,7 +237,8 @@ typedef struct Rec0E {
     u16 slide;      /* 0..0x1000 */
     s16 state;
     s16 chr;
-    u8 pad8[2];
+    s8 damageColor; /* of the name */
+    u8 inParty;
     s8 flashFrames; /* left */
     u8 pad0B[3];
 } Rec0E;

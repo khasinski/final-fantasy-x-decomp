@@ -14,7 +14,7 @@ void reels_status_ball_flight_task_underwater(P8Task *task)
 {
     float pos[4];
     TrailFlight *item = task->arg.work;
-    TrailVolley *group = &g_scene->status;
+    TrailVolley *group = &g_scene->volley;
     float t;
     float passed;
     s32 i;

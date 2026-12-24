@@ -8,14 +8,14 @@ extern void particle_mgr_free(void *, void *);
 
 void shiva_summon_short_cloak_drop_start(void)
 {
-    Scene9642 *w = g_scene_work;
+    Scene9642 *work = g_scene_work;
     int i;
 
-    w->poses[2].position.v.y -= 30.0f;
+    work->poses[2].position.v.y -= 30.0f;
     for (i = 0; i < 3; i++) {
-        particle_mgr_free(&g_particle_mgr, &w->objects[4 + i]);
+        particle_mgr_free(&g_particle_mgr, &work->objects[4 + i]);
     }
-    w->emissionFrames = 0x14;
+    work->emissionFrames = 0x14;
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x8000);
 }

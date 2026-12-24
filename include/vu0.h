@@ -1885,19 +1885,4 @@ static inline float vu0_distance_xyz_gpr(const void *a, const void *b)
 #define MMI_ASM_SQ_IN2(r, off, n, a, b) MMI_ASM_SQ(r, off, (n) ? (u8 *)(b) : (u8 *)(a))
 #endif
 
-/* Constants that the original loads through the assembler's $at. sym says where the EE has the value, which other compilers
- * take from the last argument.
- *   MIPS_LD_CONST_VALUE(d, sym, value)          a double. Unlike MIPS_LD_CONST it is not volatile and declares $at
- *   MIPS_LD_CONST_AFTER(d, sym, x, value)       the same in two instructions, not before x is known */
-#if VU0_ASM
-#define MIPS_LD_CONST_VALUE(d, sym, value) \
-    __asm__(".set noat\n\tlui $1, %%hi(" #sym ")\n\tld %0, %%lo(" #sym ")($1)\n\t.set at" : "=r"(d) : : "$1")
-#define MIPS_LD_CONST_AFTER(d, sym, x, value) \
-    __asm__(".set noat\nlui $1, %%hi(" #sym ")\n.set at" : "+r"(x)); \
-    __asm__(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d), "+r"(x))
-#else
-#define MIPS_LD_CONST_VALUE(d, sym, value) ((d) = (value))
-#define MIPS_LD_CONST_AFTER(d, sym, x, value) ((d) = (value))
-#endif
-
 #endif /* VU0_H */

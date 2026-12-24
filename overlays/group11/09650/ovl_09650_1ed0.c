@@ -21,7 +21,7 @@ void diamond_dust_ice_shards_init(void)
     DiamondDustWork *work = g_scene_work;
     OmdH *model;
     ShardVertex *verts;
-    ShardVertex *v;
+    ShardVertex *vertex;
     OmdPrimH *group;
     OmdG3L *tri;
     s32 i;
@@ -44,8 +44,8 @@ void diamond_dust_ice_shards_init(void)
         if (group->ptype == OMD_G3L) {
             for (i = 0; i < group->pc; i++, tri++) {
                 float z;
-                v = &verts[tri->face.v[0]];
-                z = (float)v->z;
+                vertex = &verts[tri->face.v[0]];
+                z = (float)vertex->z;
                 if (z < min_z) {
                     min_z = z;
                 }
@@ -89,11 +89,11 @@ void diamond_dust_ice_shards_init(void)
             for (i = 0; i < group->pc; i++, tri++, shard++) {
                 float f;
                 s32 r;
-                v = &verts[tri->face.v[0]];
+                vertex = &verts[tri->face.v[0]];
 
-                shard->pos[0] = (float)v->x;
+                shard->pos[0] = (float)vertex->x;
                 shard->pos[1] = 0.0f;
-                shard->pos[2] = (float)v->z;
+                shard->pos[2] = (float)vertex->z;
                 shard->pos[3] = 1.0f;
                 shard->delay = (s32)(((shard->pos[2] - min_z) / span_z) * 10.0f) + (rand() % 3);
                 sceVu0ApplyMatrix(shard->pos, rotation, shard->pos);

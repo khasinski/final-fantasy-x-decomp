@@ -7,7 +7,7 @@
 #include "externs.h"
 extern int g_ready_sent;
 
-void effect_targets_init_battle(void);
+void effect_targets_init_battle(int effectKey);
 void effect_save_screen_color(void);
 void effect_task_pool_init(void);
 void effect_list_pool_init(void);
@@ -18,7 +18,7 @@ void effect_sound_stream_cue(void *resource, int sound, int stream);
 int banishing_blade_effect_init(int effectKey)
 {
     g_effect_id = effectKey;
-    effect_targets_init_battle();
+    effect_targets_init_battle(effectKey);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

@@ -78,8 +78,8 @@ void Atel_NameToLang1(u8 *src, u8 *dst);
 void yiScreff_setFadeLine(int id, float a, float b);
 void AtelSetHalfTurnAngle(float f);
 float AtelGetHalfTurnAngle(void);
-void TkMenuSetDummyControlerFlag(int v);
-void TkMenuSetDummyControlerPending(int v);
+void TkMenuSetDummyControlerFlag(int flag);
+void TkMenuSetDummyControlerPending(int pad);
 void AtelRegistBattleEndMovieFadeout(int a, int b, int c);
 int TOMenuHelpGetExtMode(void);
 int TOMenuHelpGetExtArg(void);
@@ -92,14 +92,14 @@ int Atel_GetBattleMapId(int v);
 void AtelSetHelpEventFlag(int a, int b);
 int AtelGetHelpEventFlag(int v);
 
-int TkSetLegendAbility(int a, int b);
+int TkSetLegendAbility(int chr, int set);
 int AtelCheckCaptMonster(int a, int b, int c, int d);
 
 extern int D_0036E998[];
 extern int D_0036F0E0[];
 void AtelSetLoveParamDisable(int a, int b);
 void AtelSetShopRatio(int v);
-void TOMenuSetDummyAnalogControler(int a, u8 b);
+void TOMenuSetDummyAnalogControler(int axis, u8 value);
 void AtelSetMCFPInWater(int a, int b, int c, int d);
 void AtelFlushAlbhedDic(void);
 int AtelGetAlbhedDicBits(void);

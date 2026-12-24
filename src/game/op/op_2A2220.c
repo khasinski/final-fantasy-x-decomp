@@ -351,20 +351,25 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
             if (g_OpusHandlePool.textureMask.used[idx] == 0) {
                 s8 usedSlots = 0;
                 s8 bit;
+                int taken;
                 int i;
 
                 for (i = 0; i < 8; i++) {
                     usedSlots |= g_OpusHandlePool.textureMask.used[i];
                 }
                 bit = g_OpuTcLoadSlotMaskTable[arg];
-                for (i = 0; i < 2; i++) {
-                    if ((usedSlots & bit) == 0) {
-                        goto found_slot; /* DEBT(GOTO): preserve ee-gcc CFG */
+                i = 0;
+                do {
+                    taken = usedSlots & bit;
+                    if (taken == 0) {
+                        break;
                     }
                     bit <<= 1;
+                    i++;
+                } while (i < 2);
+                if (taken != 0) {
+                    goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
-            found_slot:
                 g_OpusHandlePool.textureMask.used[idx] = bit;
                 /* the two slots of idx, addressed as entries of one flat array */
                 g_OpusHandlePool.tex[0][idx * 2] = 0;

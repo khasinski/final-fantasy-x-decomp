@@ -217,7 +217,6 @@ void op_clut_dma_upload(u8 *palettes, int paletteCount, int tbp_, int flushTextu
             chcr = &GIF_CHCR;
             busy = *chcr;
             busy &= 0x100;
-            MIPS_NOP();
             if (busy != 0) {
                 goto wait; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -419,8 +418,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
 {
     OpTexDrawPacket *p = (OpTexDrawPacket *)pkt;
     GsEnvPacket *env = &g_GsEnvInitPacket;
-    /* DEBT(REG): preserve the width across GS packet setup. */
-    register u32 bw __asm__("$21") = tex->bufferWidth;
+    u32 bw = tex->bufferWidth;
     /* DEBT(REG): Preserve the height across GS packet setup. */
     register u32 bh __asm__("$22") = tex->b0B;
     int w = bw << 4;

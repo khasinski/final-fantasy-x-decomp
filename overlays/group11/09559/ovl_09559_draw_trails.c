@@ -7,7 +7,6 @@
 #include "vu0_overlay.h"
 
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
-extern int dpcmp(double, double);
 
 /* Interpolate the xyz coordinates of two trail endpoints. */
 #define LERP_POINT(dst, start, end, t) \
@@ -50,7 +49,7 @@ void scene_line_trail_pool_draw(void)
                 depth[3][3] = projected[3][3];
                 op_shape_draw(trail->shape, &draw);
                 t += step;
-                if (dpcmp(t, 1.0) > 0) t -= 1.0;
+                if (t > 1.0) t -= 1.0;
             }
         }
     }

@@ -25,13 +25,13 @@ int TkMenuGetPlayerListMax(void);
 int TkMenuGetPlayerSwitchEnabled(void);
 void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
-int MenuAbility_RefreshList(int idx);
+int MenuAbility_RefreshList(int player);
 int MenuAbility_GetRows(void);
 void MenuItem_RefreshHelp(Task *t);
 int MenuAbility_CommandTargetMask(int id);
-void TkMenuMainFreeWindowGroup(int a0);
-void MenuItem_OpenTargetWindow(int a, int b, int c);
-void MenuAbility_ApplyHeal(int a, int idx);
+void TkMenuMainFreeWindowGroup(int group);
+void MenuItem_OpenTargetWindow(int kind, int mode, int side);
+void MenuAbility_ApplyHeal(int chr, int user);
 void TkMenuItemCloseWindow2(void);
 void TkMenuItemCloseWindow(void);
 
