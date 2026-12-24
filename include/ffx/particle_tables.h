@@ -73,7 +73,7 @@ extern Pt16 g_TkMenuNameEntryCursorTableJp[];
 extern Pt16 g_TkMenuNameEntryCursorTableNoCharJp[];
 extern Pt16 g_TkMenuNameEntryCursorTableNoCharIntl[];
 
-void op_et_eff_send_andsignal(int key, int b);
+void op_et_eff_send_andsignal(int key, int mask);
 
 extern int g_pppMemAllocFailed;
 extern char g_pppMemAllocErrFmt[];

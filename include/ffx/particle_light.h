@@ -93,7 +93,7 @@ void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 /* ---- opu_et_etc (script opcode: conditional jumps) ---- */
 extern u8 g_OpuEtCondFlags;
 extern u16 g_OpEtBindDefaultFlags;
-void op_et_bindeff_send_signal(Chr *key, u16 v);
+void op_et_bindeff_send_signal(Chr *chr, u16 signal);
 
 /* ---- addMenuPrim ---- */
 extern char g_AbmapMenuPrimOverErrMsg[];

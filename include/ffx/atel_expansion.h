@@ -237,7 +237,7 @@ extern int g_TkMenuWShopLinkDummy;
 extern int g_TkMenuIShopLinkDummy;
 extern int g_TkMenuTutoLinkDummy;
 
-void op_et_bindeff2_off(Chr *key);
+void op_et_bindeff2_off(Chr *chr);
 
 extern u32 g_AtelPlayTimeFrames;
 

@@ -197,9 +197,9 @@ void ChangeThreadPriority(s32 tid, s32 prio);      /* ChangeThreadPriority, also
 
 /* ---- event resource slots (c_298D80) ---- */
 void DebugPrintf(char *fmt, ...); /* debug print, also in t6.h */
-void opu_et_unit_free_by_id(int id);
+void opu_et_unit_free_by_id(int key);
 int yiGetLoadedMapIndex(void);
-void op_et_eff_send_common_signal(int id, int v);
+void op_et_eff_send_common_signal(int key, int signal);
 extern int g_OpMapIndexCheckList[0x12];
 extern char g_OpEtBindOffFmt[];
 extern char g_OpEtBindOffSignalFmt[];
