@@ -927,7 +927,7 @@ void AtelSetAlternatePortrait(int v)
     r->alternatePortrait = v;
 }
 
-u16 AtelGetScenarioFlag(void)
+int AtelGetScenarioFlag(void)
 {
     return TkGetSaveEventAddress()->eventVars.fields.storyProgress;
 }

@@ -393,7 +393,7 @@ void TODrawBtlCtbParts(int id, int ctb, int x, int y)
         ctb = 0x14;
     }
     if (id < 8) {
-        if (id == 6 && EE_PROTO(int (*)(void), AtelGetScenarioFlag)() < 0x434) {
+        if (id == 6 && AtelGetScenarioFlag() < 0x434) {
             TOMkpShapeXY(MENU_SHAPE_FACE_6_EARLY, x + ctb, y);
         } else {
             TOMkpShapeXY(MENU_SHAPE_FACE_0 + id, x + ctb, y);
@@ -520,7 +520,7 @@ void TOBtlDrawChangePrim(int id, int x, int y)
     TOMkpBtlWindowFrame(x, y, g_TOBtlSummonPrimW, g_TOBtlSummonPrimH);
     if (id >= 8) {
         TOMkpShapeXY(MENU_SHAPE_FACE_SUMMON, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
-    } else if (id == 6 && EE_PROTO(int (*)(void), AtelGetScenarioFlag)() < 0x434) {
+    } else if (id == 6 && AtelGetScenarioFlag() < 0x434) {
         TOMkpShapeXY(MENU_SHAPE_FACE_6_EARLY, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
     } else {
         TOMkpShapeXY(MENU_SHAPE_FACE_0 + id, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
