@@ -668,20 +668,6 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(g_impact_sound, 64, 256);
                 scene_ppp_start_part(&g_impact_part, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
             } else if (g_projectile_frame == 151) {
-                /* DEBT(REG): Reserve a1 while the flight object and style bases are formed. */
-                register int guard __asm__("$5");
-                int unused;
-                /* DEBT(FAKE): This dead reference makes GCC consider sprites before colors
-                 * for common address calculations across the flight and storm cases. */
-                __asm__("" : "=r"(unused) : "m"(*(u32 *)g_curve_pool));
-                /* DEBT(FAKE): The dummy output keeps v0 free for the path address. */
-                __asm__("" : "=r"(guard) : : "$2");
-                /* DEBT(ORDER): Consume the dummy guard to form the color and object bases before the style table. */
-                __asm__("" : "+m"(*(u8 *)&g_curve_endpoint_parts[0]) : "m"(g_party_curve_colors[0]), "r"(guard) : "$3");
-                /* DEBT(FAKE): The style output only constrains address allocation to t3.
-                 * The empty block emits no store and the table retains its contents. */
-                __asm__("" : "+m"(*(u32 *)g_curve_pool), "=m"(g_party_curve_styles[0])
-                        : : "$3", "$5", "$6", "$7", "$8", "$9", "$10");
                 for (i = 0; i < 3; i++) {
                     float zero = 0;
                     Slot80 *obj = &g_curve_endpoint_parts[i];
@@ -715,9 +701,6 @@ int UPDATE_FORMATION_SCENE(void)
             _pppAllFreePObject(&g_projectile_target_part);
             g_projectile_target_part.slotIndex = 0;
             scene_camera_start_script(g_party_rays_camera_script);
-            /* DEBT(FAKE): Model a style-table write to reuse t3 for its high half.
-             * No store is emitted here or in the corresponding storm setup. */
-            __asm__("" : "=m"(g_party_curve_styles[0]) : : "$4", "$5", "$6", "$7", "$8", "$9", "$10");
             {
                 SceneActor *party = g_caster_actors;
                 for (i = 0; i < 3; i++) {
@@ -736,12 +719,8 @@ int UPDATE_FORMATION_SCENE(void)
     /* Charge the party with beams and sprites. */
     case 16: {
         int k, life, color;
-        LineTrail *beam;
         if (!g_beam_triangle_started) {
             int i;
-            float *n;
-            Position (*paths)[3];
-            Vec4 *to;
             g_beam_triangle_started = 1;
             scene_curve_pool_init();
             formationCenter[1] = -1000;
@@ -750,28 +729,21 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(&g_world_origin_part);
             resetParticle(&g_projectile_target_part);
             scene_camera_start_script(g_beam_triangle_camera_script);
-            /* DEBT(FAKE): Keep the style and direction addresses in t3 and a0.
-             * Only the subsequent loop actually writes the directions. */
-            __asm__("" : "=m"(g_party_curve_styles[0]), "+m"(g_beam_triangle_sides[0][0])
-                    : : "$5", "$6", "$7", "$8", "$9", "$10");
-            for (i = 0, paths = g_beam_triangle_paths, to = &g_party_parts[0].pose.position, n = g_beam_triangle_sides[0]; i < 3;
-                 to += sizeof(Slot80) / sizeof(*to), n += 4, i++) {
-                Position *path;
+            for (i = 0; i < 3; i++) {
                 SceneActor *a = &g_caster_actors[i];
+                float *n;
+                Position *path;
                 float x, y, z;
+                g_beam_triangle_sides[i][0] = a->position.pos[0];
+                n = g_beam_triangle_sides[i];
                 n[1] = n[3] = 0;
-                n[0] = a->position.pos[0];
                 n[2] = a->position.pos[2];
                 sceVu0Normalize(n, n);
-                path = paths[i];
                 x = a->position.pos[0];
                 y = a->position.pos[1];
                 z = a->position.pos[2];
-                {
-                    u_long128 *src = &a->position.quad;
-                    *(u_long128 *)to = *src;
-                }
-                path[0][0] = x * 8;
+                g_beam_triangle_paths[i][0][0] = x * 8;
+                path = g_beam_triangle_paths[i];
                 path[0][1] = y;
                 path[0][2] = z * 8;
                 path[1][0] = x * 4;
@@ -780,8 +752,12 @@ int UPDATE_FORMATION_SCENE(void)
                 path[2][0] = x + n[0] * 10;
                 path[2][1] = y;
                 path[2][2] = z + n[2] * 10;
+                {
+                    u_long128 *src = &a->position.quad;
+                    partPosition(&g_party_parts[i]) = *src;
+                }
                 scene_curve_init(&g_curve_pool[i], path, 3, 20, 0, 0, g_curve_texture, 2, -0.2f, 0.04f,
-                            g_party_curve_styles[i], g_party_curve_colors[i], 8);
+                                 g_party_curve_styles[i], g_party_curve_colors[i], 8);
             }
             for (i = 0; i < 3; i++)
                 freeParticle(&g_curve_endpoint_parts[i]);
@@ -790,35 +766,29 @@ int UPDATE_FORMATION_SCENE(void)
             if (!g_beam_triangle_frame)
                 op_oef2_se_on(g_beam_triangle_sound, 64, 256);
             if (g_beam_triangle_frame == 20) {
-                /* DEBT(FAKE): The fictitious output schedules the object base before
-                 * the direction base. The effect call initializes the object. */
-                __asm__("" : "=m"(*(u8 *)&g_curve_endpoint_parts[0]) : : "$3");
-                {
-                    SceneActor *a = g_caster_actors;
-                    float *n = g_beam_triangle_sides[0];
-                    int i;
-                    for (i = 0; i < 3; n += 4, i++, a++) {
-                        Position pos, delta;
-                        int angle;
-                        pos[0] = a->position.pos[0] + n[0] * 10;
-                        pos[1] = a->position.pos[1];
-                        pos[2] = a->position.pos[2] + n[2] * 10;
-                        angle = atan2_to_u16_angle(n[0], n[2]);
-                        scene_ppp_start_part(&g_curve_endpoint_parts[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
-                                           0.5f);
-                        {
-                            SceneActor *b;
-                            if (i >= 2)
-                                b = g_caster_actors;
-                            else
-                                b = &g_caster_actors[i + 1];
-                            sceVu0SubVector(delta, b->position.pos, a->position.pos);
-                            mtx_look_dir(g_beam_triangle_matrices[i], delta);
-                            scene_line_trail_pool_add(a->position.pos, b->position.pos, 10, g_beam_texture, 0, 1, 5);
-                        }
+                SceneActor *a = g_caster_actors;
+                int i;
+                for (i = 0; i < 3; i++, a++) {
+                    Position pos, delta;
+                    int angle;
+                    pos[0] = a->position.pos[0] + g_beam_triangle_sides[i][0] * 10;
+                    pos[1] = a->position.pos[1];
+                    pos[2] = a->position.pos[2] + g_beam_triangle_sides[i][2] * 10;
+                    angle = atan2_to_u16_angle(g_beam_triangle_sides[i][0], g_beam_triangle_sides[i][2]);
+                    scene_ppp_start_part(&g_curve_endpoint_parts[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
+                                       0.5f);
+                    {
+                        SceneActor *b;
+                        if (i >= 2)
+                            b = g_caster_actors;
+                        else
+                            b = &g_caster_actors[i + 1];
+                        sceVu0SubVector(delta, b->position.pos, a->position.pos);
+                        mtx_look_dir(g_beam_triangle_matrices[i], delta);
+                        scene_line_trail_pool_add(a->position.pos, b->position.pos, 10, g_beam_texture, 0, 1, 5);
                     }
-                    g_line_trail_wrap_index = 3;
                 }
+                g_line_trail_wrap_index = 3;
             }
             t = g_beam_triangle_frame - 20;
             if (t >= 0) {
@@ -956,21 +926,17 @@ int UPDATE_FORMATION_SCENE(void)
                 if (t >= 0 && t <= 70) {
                     int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
                     int i;
-                    SceneActor *a = g_caster_actors;
-                    scene_actors_place_in_circle(a, 3, formationCenter, 0, 0x8000, sampleAngle(yaw) * 112.32000000000001);
-                    beam = g_line_trail_pool;
-                    /* DEBT(ORDER): Keep the beam address high part ahead of the part's. The first
-                     * assignment below overwrites this whole field before it can be read. */
-                    __asm__("" : "=m"(*(u32 *)&g_line_trail_pool[0].end));
-                    for (i = 0; i < 3; i++, a++, beam++) {
-                        beam->end.quad = a->position.quad;
+                    SceneActor *a;
+                    scene_actors_place_in_circle(g_caster_actors, 3, formationCenter, 0, 0x8000, sampleAngle(yaw) * 112.32000000000001);
+                    for (i = 0, a = g_caster_actors; i < 3; i++, a++) {
+                        g_line_trail_pool[i].end.quad = a->position.quad;
                         {
                             SceneActor *b;
                             if (i >= 2)
                                 b = g_caster_actors;
                             else
                                 b = &g_caster_actors[i + 1];
-                            beam->start.quad = b->position.quad;
+                            g_line_trail_pool[i].start.quad = b->position.quad;
                         }
                         partPosition(&g_party_parts[i]) = a->position.quad;
                     }
