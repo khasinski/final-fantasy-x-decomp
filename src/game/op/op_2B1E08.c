@@ -3,7 +3,6 @@
  * keeps the ordering tables, lists of GS packets sorted by priority. op_ot_draw, called each frame by the main loop
  * (sg_11A538.c) and the Sphere Grid, sends these lists to the GS and runs the ppp callback list between them. Other
  * modules can register callbacks for four points of this pass; a counter can limit how many frames they run. */
-/* DEBT(NAME): module and names guessed: wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_psm.h"

@@ -3,7 +3,6 @@
  * and particle data. It turns the offsets of a loaded file into addresses, finds an entry by table and number, and
  * replaces one (not a texture, palette or sound). It also changes the texture addresses in all models and shapes of a
  * file, for monsters with their own GS memory. Used by the effect scripts, the Sphere Grid and many overlays. */
-/* DEBT(NAME): module and names guessed: sound/debug dual-output dispatch wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/platform_cd.h"

@@ -3,7 +3,6 @@
  * position on the disc, prepares and starts the stream, and does the same for the shout and battle streams from
  * memory. The second part plays and stops sound effects and changes their volume and pan by a handle, whose highest
  * bit is clear for separately loaded effects. */
-/* DEBT(NAME): module and names guessed: pad/event glue (see w10.h). */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

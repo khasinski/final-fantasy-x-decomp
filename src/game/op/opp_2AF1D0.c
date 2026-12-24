@@ -3,7 +3,6 @@
  * unit. They draw effect models and copies of character models, plain or with up to four parallel or point lights, a
  * line between two units, and the trail of a weapon. A first group draws debug pictures: a spline, a texture, bone
  * lines and a circle test. Effect overlays use the model and light setup too. */
-/* DEBT(NAME): module and names guessed: animation data readers (see w10.h). */
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"

@@ -3,7 +3,6 @@
  * order, translation, scale, product and applying them to points; the angles are in steps of 1/4096 turn. Splines: a
  * smooth curve through given points, used for paths. Geometry on the ground plane: direction and distance between
  * points, and where a line crosses a circle. */
-/* DEBT(NAME): module and names guessed: resource loader wrappers (see w10.h). */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/platform_cd.h"

@@ -3,7 +3,6 @@
  * kind of step, each of 16 characters and up to four ground types; the event loader fills it from the event script.
  * Ch_Sound and script commands play from it. Three bit masks switch the step, cloth and event sounds of each
  * character on and off, a fourth selects 3D sound; a battle saves and restores all four. */
-/* DEBT(NAME): module and names guessed: pad/event glue (see w10.h). */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

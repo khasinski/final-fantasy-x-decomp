@@ -3,7 +3,6 @@
  * all frames of an animation, give the packet size that one frame needs, and find an animation in a resource.
  * atel_14C3A8.c uses them for the sprites of the event scripts, op_2B4630.c when it changes the texture addresses of
  * a whole OEF2 file. The three functions at the top draw a shape at a given point, but nothing calls them. */
-/* DEBT(NAME): module and names guessed: bitfield/size helpers and wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/op_trail.h"
