@@ -17,25 +17,25 @@ void camisade_scene_task(EgoTaskCall *call)
 loop:
     switch (w->state) {
     case 0:
-        ego_chr_init(&w->caster, &D_01B00A28, D_01B00648, 0);
-        ego_tgts_init(&w->targets, &D_01B00A28, D_01B00648, 0, 0);
-        ego_vec_init(&w->position, &D_01B00A28);
+        ego_chr_init(&w->caster, &g_scene_root, g_caster_id, 0);
+        ego_tgts_init(&w->targets, &g_scene_root, g_caster_id, 0, 0);
+        ego_vec_init(&w->position, &g_scene_root);
         ego_chr_get_pos(&w->caster, &w->position.v);
         w->position.v.w = 1.0f;
         sceVu0CopyVector(&w->start, &w->position.v);
-        ego_vec_init(&w->scale, &D_01B00A28);
+        ego_vec_init(&w->scale, &g_scene_root);
         ego_chr_get_scale(&w->caster, &w->scale.v);
-        ego_ivec_init(&w->rotation, &D_01B00A28);
+        ego_ivec_init(&w->rotation, &g_scene_root);
         ego_chr_get_yaw16(&w->caster, &w->rotation.v);
-        ego_std_mat_init(&w->mat, &D_01B00A28, &D_01B00800, &w->position, &w->rotation, &w->scale);
+        ego_std_mat_init(&w->mat, &g_scene_root, &g_root_mat, &w->position, &w->rotation, &w->scale);
         ego_chr_set_org_mtx(&w->caster, &w->mat);
 
-        ego_vec_init(&w->targetPos, &D_01B00A28);
+        ego_vec_init(&w->targetPos, &g_scene_root);
         ego_chr_get_optpos17_grounded(&w->targets.chrs[0], &w->targetPos.v, 1);
         w->targetPos.v.w = 1.0f;
-        ego_vec_init(&w->targetScale, &D_01B00A28);
+        ego_vec_init(&w->targetScale, &g_scene_root);
         ego_chr_get_scale(&w->targets.chrs[0], &w->targetScale.v);
-        ego_std_mat_init(&w->targetMat, &D_01B00A28, &D_01B00800, &w->targetPos, &w->rotation, &w->targetScale);
+        ego_std_mat_init(&w->targetMat, &g_scene_root, &g_root_mat, &w->targetPos, &w->rotation, &w->targetScale);
 
         ego_vec_gd_hit_init(&w->velocity, &w->position);
         w->velocity.bounce = 0.0f;
@@ -56,10 +56,10 @@ loop:
         sceVu0ScaleVector(&vector, &vector, MsGetChrWidth(w->caster.id) * 3.0f);
         sceVu0SubVector(&w->way, &w->way, &vector);
 
-        ego_bg_val_init(&D_01B00AB0, &D_01B00A48);
+        ego_bg_val_init(&D_01B00AB0, &g_effect_root);
         light_set_target(&D_01B00AB0, 0.5f);
         ego_bg_val_start_fade(&D_01B00AB0, 0, 0.03f);
-        ego_se_init(&w->casterSe, &D_01B00A28, &w->mat, &D_01B00770, D_01B00640, 0);
+        ego_se_init(&w->casterSe, &g_scene_root, &w->mat, &D_01B00770, g_effect_oef2, 0);
         ego_se_start(&w->casterSe, 0);
         camisade_cindy_anim_start(&w->motion, &w->caster, &w->position, &w->start);
         w->state = 10;
@@ -98,9 +98,9 @@ loop:
         w->motion.state = 30;
         w->acceleration.v.y = 0.5f;
         sceVu0CopyVector(&w->jumpStart, &w->position.v);
-        ego_chr_pos2_init(&w->bonePos, &D_01B00A28, &w->caster);
+        ego_chr_pos2_init(&w->bonePos, &g_scene_root, &w->caster);
         w->bonePos.mode = 3;
-        ego_se_init(&w->fallSe, &D_01B00A28, &D_01B00800, &w->bonePos.base, D_01B00640, 1);
+        ego_se_init(&w->fallSe, &g_scene_root, &g_root_mat, &w->bonePos.base, g_effect_oef2, 1);
         ego_se_start(&w->fallSe, 0);
         w->progress = 0.0f;
         w->speed = 0.0f;
@@ -123,11 +123,11 @@ loop:
         w->position.v.y = w->targetPos.v.y;
         w->velocity.base.v.y = 0.0f;
         w->acceleration.v.y = 0.0f;
-        screen_shake_start(&D_01B00A68, 0.0f, 0.0f, 5.0f, 12.0f, 1.0f, 0.0f, 20.0f, 0);
+        screen_shake_start(&g_screen_shake, 0.0f, 0.0f, 5.0f, 12.0f, 1.0f, 0.0f, 20.0f, 0);
         camisade_landing_burst_start(&w->landingBurst, &w->position, &w->rotation);
         ego_chr_get_optpos17(&w->targets.chrs[0], &vector);
         camisade_impact_hit_start(&w->impactHit, &w->targets.chrs[0], &w->caster);
-        ego_se_init(&w->landingSe, &D_01B00A28, &D_01B00800, &w->position, D_01B00640, 2);
+        ego_se_init(&w->landingSe, &g_scene_root, &g_root_mat, &w->position, g_effect_oef2, 2);
         ego_se_start(&w->landingSe, 0);
         w->state = 60;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

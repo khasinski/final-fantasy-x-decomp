@@ -2,10 +2,10 @@
 
 #include "../../types/Ctx21B0.h"
 
-extern u8 *D_01B0A310;
-extern u8 D_01B0A228[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
 extern u8 effect_apply_damage_all[];
-extern int D_01B00748[];
+extern int g_combo_slash_frames[];
 
 extern float op_random(float);
 extern void effect_target_get_pos(int, void *, int);

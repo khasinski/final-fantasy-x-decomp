@@ -15,19 +15,19 @@ typedef struct {
     float f6278;
 } OvlState_09209_01b03af8;
 
-extern u8 D_01B0BC30[];
-extern OvlState_09209_01b03af8 *D_01B0BD58;
+extern u8 g_particle_mgr[];
+extern OvlState_09209_01b03af8 *g_scene_work;
 
 extern void diamond_dust_get_hand_pos(void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void diamond_dust_snap_spark_start(void)
 {
-    OvlState_09209_01b03af8 *s = D_01B0BD58;
+    OvlState_09209_01b03af8 *s = g_scene_work;
     Sub720_09209_01b03af8 *m = &s->sub720;
     float ang;
 
-    particle_mgr_start(D_01B0BC30, m, 6, 0, 0, 0, 0.015f);
+    particle_mgr_start(g_particle_mgr, m, 6, 0, 0, 0, 0.015f);
     diamond_dust_get_hand_pos(m->vecD0);
     m->fC0 = 0.7853982f;
     ang = s->f6278 + 0.7853982f;

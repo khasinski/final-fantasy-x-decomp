@@ -18,39 +18,39 @@ typedef struct {
     u8 flags;
 } ElectrocuteCharacter;
 
-extern struct Oef2Hdr *D_01B00578;
-extern s32 D_01B0057C;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_effect_id;
 extern s32 D_01B00580;
 extern s32 D_01B00580_b;
-extern EgoStdMat D_01B00730;
-extern EgoNode D_01B00958;
-extern EgoNode D_01B00978;
-extern ModelLight D_01B009A0;
-extern EgoSe D_01B00A60[2];
-extern EgoTgts D_01B00AD0;
-extern EgoIVec D_01B01010;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern ModelLight g_bg_light;
+extern EgoSe g_scene_ses[2];
+extern EgoTgts g_target_group;
+extern EgoIVec g_caster_bone_rot;
 extern EgoIVec D_01B01040;
-extern EgoIVec D_01B01070;
-extern EgoChrAng D_01B010A0;
-extern EgoChrPos2 D_01B010E0;
-extern EgoChr D_01B01130;
-extern EgoVec D_01B011D0;
-extern EgoVec D_01B01200[3];
+extern EgoIVec g_caster_bone_offset_rot_1;
+extern EgoChrAng g_caster_ang;
+extern EgoChrPos2 g_target_pos;
+extern EgoChr g_caster_ego_chr;
+extern EgoVec g_hit_part_scale;
+extern EgoVec g_caster_bone_vecs[3];
 extern EgoVec D_01B01290[3];
-extern EgoStdMat D_01B01320;
+extern EgoStdMat g_hit_part_mat;
 extern EgoStdMat D_01B01470;
 extern EgoStdMat D_01B015C0;
 extern EgoStdMat D_01B015C0_b;
-extern EgoStdMat D_01B01710;
-extern EgoStdMat D_01B01860;
-extern EgoBoneMat D_01B019B0[2];
+extern EgoStdMat g_caster_bone_fixed_mat_0;
+extern EgoStdMat g_caster_bone_fixed_mat_1;
+extern EgoBoneMat g_caster_bone_mats[2];
 extern EgoBoneMat D_01B01B10;
 extern EgoBoneMat D_01B01B10_d;
-extern EgoNdPart D_01B01C70;
-extern EgoNdPart D_01B01D70[4];
-extern EgoNdPart D_01B02170[2];
-extern struct HeapMgr D_01B10630;
-extern EgoPartRes *D_01B1065C;
+extern EgoNdPart g_hit_part;
+extern EgoNdPart g_caster_bone_parts[4];
+extern EgoNdPart g_caster_bone_offset_parts[2];
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern struct Chr *MsGetChrHandle(int arg);
 extern s32 MsEffectCheckMotion(s32 a0);
@@ -103,19 +103,19 @@ void electrocute_scene_task(EgoTaskCall *call)
 retry:
     switch (task->state) {
     case 0: {
-        EgoTgts *targets = &D_01B00AD0;
-        EgoNode *parent = &D_01B00958;
-        EgoChrPos2 *position = &D_01B010E0;
+        EgoTgts *targets = &g_target_group;
+        EgoNode *parent = &g_scene_root;
+        EgoChrPos2 *position = &g_target_pos;
         s32 one = 1;
 
         msg.targets.obj = targets;
         msg.targets.parent = parent;
-        msg.targets.context = D_01B0057C;
+        msg.targets.context = g_effect_id;
         msg.targets.data = 0;
         msg.targets.flags = one;
         EgoTgts_init(&msg);
 
-        msg.character.node = &D_01B01130;
+        msg.character.node = &g_caster_ego_chr;
         msg.character.parent = parent;
         msg.character.actor = D_01B00580;
         msg.character.flags = 0;
@@ -126,21 +126,21 @@ retry:
         msg.position.chr = &targets->chrs[0];
         EgoChrPos2_init(&msg);
 
-        msg.light.object = &D_01B009A0;
+        msg.light.object = &g_bg_light;
         position->mode = 3;
-        msg.light.parent = &D_01B00978;
+        msg.light.parent = &g_effect_root;
         position->offY = 0;
         EgoBgVal_init(&msg);
 
         {
-            EgoSe *sounds = D_01B00A60;
-            EgoStdMat *frame = &D_01B00730;
+            EgoSe *sounds = g_scene_ses;
+            EgoStdMat *frame = &g_root_mat;
 
             msg.sound.obj = &sounds[0];
             msg.sound.parent = parent;
             msg.sound.frame = frame;
             msg.sound.pos = &position->base;
-            msg.sound.res = D_01B00578;
+            msg.sound.res = g_effect_oef2;
             msg.sound.index = 0;
             EgoSe_init(&msg);
 
@@ -148,20 +148,20 @@ retry:
             msg.sound.parent = parent;
             msg.sound.frame = frame;
             msg.sound.pos = &position->base;
-            msg.sound.res = D_01B00578;
+            msg.sound.res = g_effect_oef2;
             msg.sound.index = one;
             EgoSe_init(&msg);
 
             msg.start.obj = &sounds[1];
             msg.start.delay = 0;
-            EgoSe_start(&msg);
+            EgoSe_start_thunk(&msg);
         }
 
         task->state = 10;
     } break;
 
     case 10: {
-        EgoTgts *targets = &D_01B00AD0;
+        EgoTgts *targets = &g_target_group;
         s32 frames = MsEffectSetMotion(D_01B00580, 0xB2);
         MsSetMove(D_01B00580, 2, targets->chrs[0].id, 0.0f, frames, 0, 0, 10.0f, 1.0f, 0.0f, 0.0f);
         task->state++;
@@ -176,7 +176,7 @@ retry:
 
     case 20: {
         u8 *hs2 = (u8 *)0x01B00000;
-        EgoSe *sound = &D_01B00A60[0];
+        EgoSe *sound = &g_scene_ses[0];
         EgoVec *scale;
         EgoIVec *rotation;
         EgoBoneMat *firstJoint;
@@ -185,18 +185,18 @@ retry:
         float oneF;
         float offsetX;
         __asm__ volatile("" : "+r"(hs2)); /* DEBT(ORDER): keep lui s2,0x1b0 at case 20 entry ahead of s0/s3 bases */
-        scale = &D_01B01200[0];
-        rotation = &D_01B01010;
+        scale = &g_caster_bone_vecs[0];
+        rotation = &g_caster_bone_rot;
         firstJoint = (EgoBoneMat *)(hs2 + 0x19B0);
         __asm__("" :  : "r"(firstJoint), "r"(scale), "r"(rotation)); /* DEBT(ORDER): preserve s2/s4/s5 callee-saved coloring and addiu order before D9F0 */
         firstOffset = &scale[1];
 
         msg.start.obj = sound;
         msg.start.delay = 0;
-        EgoSe_start(&msg);
+        EgoSe_start_thunk(&msg);
 
         oneF = 1.0f;
-        hs1 = (u8 *)&D_01B00958;
+        hs1 = (u8 *)&g_scene_root;
         msg.rotation.obj = rotation;
         msg.rotation.parent = (EgoNode *)hs1;
         secondOffset = &scale[2];
@@ -315,17 +315,17 @@ retry:
                 void *a0p;
                 r_5_1.p = (u8 *)0x01B10000;
                 __asm__(""); /* DEBT(ORDER): keep lui a1,0x1b1 ahead of lui s0,0x1b0 at case 21 entry */
-                part = D_01B01D70;
-                __asm__ volatile("" : "+r"(part)); /* DEBT(ORDER): keep D_01B01D70 in s0 before loading D_01B1065C */
+                part = g_caster_bone_parts;
+                __asm__ volatile("" : "+r"(part)); /* DEBT(ORDER): keep g_caster_bone_parts in s0 before loading g_particle_cfg */
                 resource = *(void **)(r_5_1.p + 0x065C);
                 __asm__(""); /* DEBT(ORDER): keep lw v0,1628(a1) ahead of s1/s4/s5 materializations */
-                hs1 = (u8 *)&D_01B019B0[0];
-                drawParent = &D_01B00978;
-                heap = &D_01B10630;
+                hs1 = (u8 *)&g_caster_bone_mats[0];
+                drawParent = &g_effect_root;
+                heap = &g_particle_heap_mgr;
                 __asm__ volatile("" : "+r"(hs1)); /* DEBT(ORDER): preserve s1/s4/s5 addiu order ahead of s6/s2 setup */
                 firstCopyPart = &part[2];
                 msg.part.obj = part;
-                firstCopy = &D_01B01710;
+                firstCopy = &g_caster_bone_fixed_mat_0;
                 part = &part[3];
                 __asm__("" : "+r"(part)); /* DEBT(ORDER): keep addiu s2,s2,5904 ahead of sw v0,12(sp) */
                 msg.part.res = resource;
@@ -339,7 +339,7 @@ retry:
                 EgoNdPart_init(a0p);
             }
 
-            parent = &D_01B00958;
+            parent = &g_scene_root;
 
             msg.copy.target = firstCopy;
             msg.copy.parent = parent;
@@ -347,7 +347,7 @@ retry:
             EgoFixMat_init(&msg.copy);
 
             {
-                void *res = D_01B1065C;
+                void *res = g_particle_cfg;
                 void *a0p = &msg;
                 r_5_1.i = 3;
                 msg.part.obj = firstCopyPart;
@@ -364,8 +364,8 @@ retry:
                 EgoNdPart *a1;
                 void *a0p;
                 r_5_1.p = (u8 *)0x01B00000;
-                v0 = D_01B1065C;
-                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep lui a1,0x1b0 paired with D_01B1065C load before addiu 0x1E70 */
+                v0 = g_particle_cfg;
+                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep lui a1,0x1b0 paired with g_particle_cfg load before addiu 0x1E70 */
                 a1 = (EgoNdPart *)(r_5_1.p + 0x1E70);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and sw a1,0(sp) ahead of sw v0,12(sp) */
@@ -379,7 +379,7 @@ retry:
             }
 
             {
-                EgoStdMat *secondCopy = &D_01B01860;
+                EgoStdMat *secondCopy = &g_caster_bone_fixed_mat_1;
                 TransformCopy *a0p = &msg.copy;
                 msg.copy.parent = parent;
                 __asm__("" : "+r"(a0p) : "m"(msg.copy.parent)); /* DEBT(ORDER): keep sw v0,0(sp) in jal EgoFixMat_init delay slot */
@@ -391,9 +391,9 @@ retry:
             {
                 EgoStdMat *secondCopy;
                 void *a0p;
-                r_2_1.p = D_01B1065C;
+                r_2_1.p = g_particle_cfg;
                 r_5_1.p = (u8 *)0x01B00000;
-                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across EgoFixMat_init */
+                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): prevent CSE from hoisting g_caster_bone_fixed_mat_1 across EgoFixMat_init */
                 secondCopy = (EgoStdMat *)(r_5_1.p + 0x1860);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of msg.part.obj store */
@@ -426,9 +426,9 @@ retry:
             float oneF;
 
             {
-                ModelLight *light = &D_01B009A0;
+                ModelLight *light = &g_bg_light;
                 float f0 = 0.5f;
-                register u8 *hs4 __asm__("$20"); /* DEBT(REG): pin $s4 for D_01B019B0 base so lui s4 precedes s1/s0/s5 while addiu s4 follows s5 */
+                register u8 *hs4 __asm__("$20"); /* DEBT(REG): pin $s4 for g_caster_bone_mats base so lui s4 precedes s1/s0/s5 while addiu s4 follows s5 */
                 register u8 *hs5 __asm__("$21"); /* DEBT(REG): pin $s5 for D_01B01470 base so lui s5 follows s0 while addiu s5 precedes s4 */
                 void *a0p;
                 rate = 0.3f;
@@ -461,7 +461,7 @@ retry:
 
             scale = &position[2];
             oneF = 1.0f;
-            parent = &D_01B00958;
+            parent = &g_scene_root;
             msg.vector.obj = scale;
             msg.vector.parent = parent;
             EgoVec_init(&msg);
@@ -511,11 +511,11 @@ retry:
                     void *a0p;
                     r_5_1.p = (u8 *)0x01B10000;
                     hs0 = (u8 *)0x01B00000;
-                    __asm__ volatile("" : "+r"(hs0)); /* DEBT(ORDER): keep s0/s1 base setup ahead of D_01B1065C load and prevent GCSE hoisting of constant 1 */
+                    __asm__ volatile("" : "+r"(hs0)); /* DEBT(ORDER): keep s0/s1 base setup ahead of g_particle_cfg load and prevent GCSE hoisting of constant 1 */
                     v0 = *(void **)(r_5_1.p + 0x065C);
                     drawParent = (EgoNode *)(hs0 + 0x0978);
-                    heap = &D_01B10630;
-                    hv1_1 = (u8 *)D_01B02170;
+                    heap = &g_particle_heap_mgr;
+                    hv1_1 = (u8 *)g_caster_bone_offset_parts;
                     r_5_1.i = 1;
                     __asm__(""); /* DEBT(ORDER): keep li a1,1 ahead of msg.part.obj store */
                     msg.part.obj = (EgoNdPart *)hv1_1;
@@ -533,7 +533,7 @@ retry:
                     u8 *hv0 = (u8 *)0x01B00000;
                     void *a0p = &msg;
                     EgoIVec *secondRotation;
-                    __asm__ volatile("" : "+r"(hv0), "+r"(a0p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01070 into s0 across EgoIVec_init */
+                    __asm__ volatile("" : "+r"(hv0), "+r"(a0p)); /* DEBT(ORDER): prevent CSE from hoisting g_caster_bone_offset_rot_1 into s0 across EgoIVec_init */
                     secondRotation = (EgoIVec *)(hv0 + 0x1070);
                     msg.rotation.parent = parent;
                     msg.rotation.obj = secondRotation;
@@ -543,10 +543,10 @@ retry:
                 {
                     s32 v0_m3000;
                     void *a0p;
-                    hv1_1 = (u8 *)&D_01B01070;
+                    hv1_1 = (u8 *)&g_caster_bone_offset_rot_1;
                     v0_m3000 = -0xBB8;
                     r_5_1.p = (u8 *)0x01B00000;
-                    __asm__("" : "+r"(r_5_1.p) : "r"(hv1_1), "r"(v0_m3000)); /* DEBT(ORDER): keep lui a1,0x1b0 and li v0,-3000 ahead of D_01B01070 stores */
+                    __asm__("" : "+r"(r_5_1.p) : "r"(hv1_1), "r"(v0_m3000)); /* DEBT(ORDER): keep lui a1,0x1b0 and li v0,-3000 ahead of g_caster_bone_offset_rot_1 stores */
                     ((EgoIVec *)hv1_1)->v.x = 0;
                     r_5_1.p += 0x12C0;
                     __asm__(""); /* DEBT(ORDER): keep addiu a1,a1,4800 between v.x and v.z stores */
@@ -599,7 +599,7 @@ retry:
                     s32 one;
                     void *a0p;
                     r_5_1.p = (u8 *)0x01B00000;
-                    __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep lui a1,0x1b0 for D_01B02270 paired with D_01B1065C load */
+                    __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep lui a1,0x1b0 for D_01B02270 paired with g_particle_cfg load */
                     r_2_1.p = *(void **)(hv1 + 0x065C);
                     a1 = (EgoNdPart *)(r_5_1.p + 0x2270);
                     msg.part.obj = a1;
@@ -625,12 +625,12 @@ retry:
 
     case 23:
         if (task->timer >= 4) {
-            EgoChrAng *facing = &D_01B010A0;
-            EgoNode *parent = &D_01B00958;
-            EgoStdMat *transform = &D_01B01320;
-            EgoChrPos2 *position = &D_01B010E0;
-            EgoVec *scale = &D_01B011D0;
-            EgoNdPart *part = &D_01B01C70;
+            EgoChrAng *facing = &g_caster_ang;
+            EgoNode *parent = &g_scene_root;
+            EgoStdMat *transform = &g_hit_part_mat;
+            EgoChrPos2 *position = &g_target_pos;
+            EgoVec *scale = &g_hit_part_scale;
+            EgoNdPart *part = &g_hit_part;
 
             msg.facing.obj = facing;
             msg.facing.parent = parent;
@@ -647,7 +647,7 @@ retry:
             {
                 float f0 = 1.0f;
                 float f1 = 0.6f;
-                EgoStdMat *frame = &D_01B00730;
+                EgoStdMat *frame = &g_root_mat;
                 scale->v.x = f0;
                 scale->v.y = f0;
                 scale->v.z = f0;
@@ -662,9 +662,9 @@ retry:
             }
 
             {
-                void *resource = D_01B1065C;
-                EgoNode *drawParent = &D_01B00978;
-                struct HeapMgr *heap = &D_01B10630;
+                void *resource = g_particle_cfg;
+                EgoNode *drawParent = &g_effect_root;
+                struct HeapMgr *heap = &g_particle_heap_mgr;
                 transform->order = 1;
                 msg.part.obj = part;
                 msg.part.parent = drawParent;
@@ -686,15 +686,15 @@ retry:
 
     case 24:
         if (task->timer >= 16) {
-            D_01B009A0.factors[3] = 1.0f;
-            D_01B009A0.factors[2] = 1.0f;
-            D_01B009A0.factors[1] = 1.0f;
-            D_01B009A0.factors[0] = 1.0f;
-            D_01B009A0.color[2] = 1.0f;
-            D_01B009A0.color[1] = 1.0f;
-            D_01B009A0.color[0] = 1.0f;
+            g_bg_light.factors[3] = 1.0f;
+            g_bg_light.factors[2] = 1.0f;
+            g_bg_light.factors[1] = 1.0f;
+            g_bg_light.factors[0] = 1.0f;
+            g_bg_light.color[2] = 1.0f;
+            g_bg_light.color[1] = 1.0f;
+            g_bg_light.color[0] = 1.0f;
 
-            msg.restore.fade.object = &D_01B009A0;
+            msg.restore.fade.object = &g_bg_light;
             msg.restore.fade.mode = 0;
             msg.restore.fade.rate = 0.05f;
             msg.restore.endThreshold = 1.0f;
@@ -713,7 +713,7 @@ retry:
         break;
 
     case 30: {
-        EgoTgts *targets = &D_01B00AD0;
+        EgoTgts *targets = &g_target_group;
         s32 frames = MsEffectSetMotion(D_01B00580, 0xB6);
         MsSetMove(D_01B00580, 1, targets->chrs[0].id, 0.0f, frames, 0, 0, 0.0f, 1.0f, 0.0f, 0.0f);
         task->state++;

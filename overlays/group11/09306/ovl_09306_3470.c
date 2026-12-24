@@ -11,7 +11,7 @@ typedef struct {
     Obj3470 *obj;
 } Arg3470;
 
-extern void func_01B04A50(void **);
+extern void EgoChr_detach_thunk(void **);
 
 void EgoTgts_detach_all(Arg3470 *a)
 {
@@ -23,7 +23,7 @@ void EgoTgts_detach_all(Arg3470 *a)
 
     for (i = 0; i < o->count; i++) {
         ptr = o->items[i];
-        func_01B04A50(&ptr);
+        EgoChr_detach_thunk(&ptr);
     }
     n = &a->obj->node;
     p = n->parent;

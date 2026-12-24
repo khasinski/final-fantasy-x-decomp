@@ -1,9 +1,9 @@
 /* Overlay 09559: rank 134 actor batch helpers (0x01B04B18..0x01B04E08). */
 #include "scene_objects.h"
 
-extern int D_01B0D260;
-extern SceneActor D_01B0D2A0[3];
-extern SceneActor D_01B0D510[];
+extern int g_target_count;
+extern SceneActor g_caster_actors[3];
+extern SceneActor g_target_actors[];
 
 int op_et_bindeff_draw_off(struct Chr *key);
 int op_et_bindeff_draw_on(struct Chr *key);
@@ -29,30 +29,30 @@ void scene_actors_bindeff_draw_on(SceneActor *a0, int a1) {
 
 void scene_targets_set_visible(int a0) {
     int i;
-    for (i = 0; i < D_01B0D260; i++) {
-        if (D_01B0D510[i].id != 0xFF) {
-            MsSetChrVisible(D_01B0D510[i].id, a0);
+    for (i = 0; i < g_target_count; i++) {
+        if (g_target_actors[i].id != 0xFF) {
+            MsSetChrVisible(g_target_actors[i].id, a0);
         }
     }
 }
 
 void scene_actors_hide_shadows(void) {
     int i;
-    for (i = 0; i < D_01B0D260; i++) {
-        MsSetChrShadow(D_01B0D510[i].id, 0);
+    for (i = 0; i < g_target_count; i++) {
+        MsSetChrShadow(g_target_actors[i].id, 0);
     }
     for (i = 0; i < 3; i++) {
-        MsSetChrShadow(D_01B0D2A0[i].id, 0);
+        MsSetChrShadow(g_caster_actors[i].id, 0);
     }
 }
 
 void scene_actors_restore_shadows(void) {
     int i;
-    for (i = 0; i < D_01B0D260; i++) {
-        MsSetChrShadow(D_01B0D510[i].id, -1);
+    for (i = 0; i < g_target_count; i++) {
+        MsSetChrShadow(g_target_actors[i].id, -1);
     }
     for (i = 0; i < 3; i++) {
-        MsSetChrShadow(D_01B0D2A0[i].id, -1);
+        MsSetChrShadow(g_caster_actors[i].id, -1);
     }
 }
 

@@ -6,21 +6,21 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 g_data_0040[];
-extern u8 g_data_0540[];
-extern s32 g_tbl_0558[];
-extern const P8MotCmd g_data_0588[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern s32 g_spine_extra_delay_frames[];
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern P8Motion g_data_59d8;
-extern ParticleProjectile g_proj_5a00[];
-extern u8 *g_ptr_7250;
-extern P8PppMgr g_mgr_7258;
-extern P8PObj g_slot_73d0;
-extern float g_vec_74a0[4];
-extern u8 *g_ptr_7630;
-extern u8 *g_ptr_7634;
-extern u8 g_buf_01B58C00[];
+extern P8Motion g_caster_motion_seq;
+extern ParticleProjectile g_spines[];
+extern u8 *g_shape_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_caster_particle;
+extern float g_caster_particle_pos[4];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 g_work_mem[];
 
 extern void spines_impact_cb(ParticleProjectile *);
 extern float effect_target_get_yaw(int);
@@ -42,34 +42,34 @@ int spines_scene_init(void)
     float vec50[4];
     float vec60[4];
     u8 *base;
-    P8PppMgr *mgr = &g_mgr_7258;
-    float *vec = g_vec_74a0;
+    P8PppMgr *mgr = &g_particle_mgr;
+    float *vec = g_caster_particle_pos;
     int i;
     s32 *tbl;
     ParticleProjectile *proj;
     float *v50;
     P8Task *p;
 
-    base = g_buf_01B58C00;
+    base = g_work_mem;
     {
         /* DEBT(REG): Use a1 for the packet buffer during heap setup. */
         register u8 *_a1 __asm__("$5") = base + 0x40000;
-        g_ptr_7634 = _a1;
+        g_ppp_packet_buf = _a1;
     }
-    g_ptr_7250 = base + 0x140000;
-    g_ptr_7630 = base;
+    g_shape_packet_buf = base + 0x140000;
+    g_particle_heap_buf = base;
 
-    mgr->cfg = P8ParticleConfig(g_buf_c960, 0);
-    particle_mgr_init(mgr, g_data_0040, g_ptr_7630, 0x40000);
-    particle_mgr_start(mgr, &g_slot_73d0, 1, 0x12, 0, 0, 0.12f);
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particle_mgr_start(mgr, &g_caster_particle, 1, 0x12, 0, 0, 0.12f);
 
     effect_target_get_pos(-1, vec, 0);
-    g_slot_73d0.rot.v.y = effect_target_get_yaw(-1);
-    g_slot_73d0.trans.f[1] -= 10.0f;
+    g_caster_particle.rot.v.y = effect_target_get_yaw(-1);
+    g_caster_particle.trans.f[1] -= 10.0f;
 
     base += 0x160000;
-    effect_sound_seq_init(base, g_buf_c960, g_data_0540);
-    g_slot_73d0.attachment = base;
+    effect_sound_seq_init(base, g_effect_oef2_data, g_caster_sound_cmds);
+    g_caster_particle.attachment = base;
 
     v50 = vec50;
     effect_target_get_pos(0, v50, 1);
@@ -79,13 +79,13 @@ int spines_scene_init(void)
     vec60[1] = 0.0f;
     vec60[2] = -12.0f;
     vec3_add_rotated_offset(vec40, vec, vec60);
-    proj = g_proj_5a00;
+    proj = g_spines;
     vec3_dir_to_pitch_yaw(vec40, v50, vec);
 
     sceVu0UnitMatrix(mtx);
     sceVu0RotMatrixY(mtx, mtx, vec40[1]);
 
-    tbl = g_tbl_0558;
+    tbl = g_spine_extra_delay_frames;
     for (i = 0; i < 5; i++, proj++, tbl++) {
         s32 val = *tbl + 0x14;
 
@@ -104,7 +104,7 @@ int spines_scene_init(void)
         sceVu0AddVector(proj->target, proj->target, vec60);
 
         proj->index = i;
-        proj->manager = &g_mgr_7258;
+        proj->manager = &g_particle_mgr;
         proj->onHit = spines_impact_cb;
         proj->delay = val;
         proj->trailScale = 0.03f;
@@ -122,7 +122,7 @@ int spines_scene_init(void)
         particle_projectile_start(proj, 1, 8.0f);
     }
 
-    effect_motion_seq_init(-1, &g_data_59d8, g_data_0588);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
     p = effect_task_alloc(shape_draw_work_reset_packet);
     p->group = 1;

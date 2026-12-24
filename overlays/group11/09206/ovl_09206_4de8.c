@@ -14,8 +14,8 @@ typedef struct {
     int fD64;
 } Work1970;
 
-extern u8 D_01B0C708[];
-extern Work1970 *D_01B0C870;
+extern u8 g_particle_mgr[];
+extern Work1970 *g_scene_work;
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
@@ -28,7 +28,7 @@ void shiva_summon_cloak_sparkle_step(void)
     VecF_09206 v0;
     VecF_09206 v1;
     VecF_09206 v2;
-    Work1970 *w = D_01B0C870;
+    Work1970 *w = g_scene_work;
 
     v0.x = 0.0f;
     v0.y = w->fD48;
@@ -46,7 +46,7 @@ void shiva_summon_cloak_sparkle_step(void)
         int i;
 
         w->fD64--;
-        ptr = particle_mgr_get_shape_anim(D_01B0C708, 3);
+        ptr = particle_mgr_get_shape_anim(g_particle_mgr, 3);
         tex = *ptr;
         for (i = 0; i < 2; i++) {
             AnimatedParticleSlot *p = animated_particle_pool_alloc();

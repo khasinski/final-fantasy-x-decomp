@@ -22,6 +22,6 @@ typedef struct {
     int unkA30, unkA34, timer;
 } Beam;
 
-extern Beam *D_01B05B58;
+extern Beam *g_beam;
 
 #endif

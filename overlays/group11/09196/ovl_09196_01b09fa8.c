@@ -8,15 +8,15 @@ typedef struct {
     u8 pad[10];
 } Ctx9FA8;
 
-extern s32 g_state_0044;
-extern void *g_sym_0048;
-extern void *g_sym_004c;
-extern u8 g_tick_0738;
-extern s32 g_sym_073c;
-extern u8 g_sym_0b00[];
-extern u8 g_sym_0b50[];
-extern u8 g_sym_0b90[];
-extern u8 g_sym_96f0[];
+extern s32 g_start_state;
+extern void *g_ego_packet_ptr;
+extern void *g_packet_buf_start;
+extern u8 g_ego_visit_mark;
+extern s32 g_effect_id;
+extern u8 g_precam_task_tag[];
+extern u8 g_precam_scene_root[];
+extern u8 g_precam_effect_root[];
+extern u8 g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
 
 extern s32 op_oef2_tex_clut_cue_check(s32);
@@ -28,10 +28,10 @@ s32 ego_effect_wait_ready_and_step(void) {
     void *m1[1];
 
     while (1) {
-        switch (g_state_0044) {
+        switch (g_start_state) {
         case 0:
             if (op_et_cue_busy_check(2) == 0) {
-                g_state_0044++;
+                g_start_state++;
                 continue;
             }
             return 0;
@@ -39,33 +39,33 @@ s32 ego_effect_wait_ready_and_step(void) {
             if (op_oef2_tex_clut_cue_check(2) != 0) {
                 return 0;
             }
-            g_state_0044++;
+            g_start_state++;
             continue;
         case 2:
             if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
-            MsEffectReady(g_sym_073c, 0);
-            g_state_0044 = 4;
+            MsEffectReady(g_effect_id, 0);
+            g_start_state = 4;
             break;
         }
         break;
     }
 
     func_002B37A0();
-    g_PppCurrentHeapMgr = g_sym_96f0;
-    g_sym_0048 = g_sym_004c;
-    g_tick_0738++;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
+    g_ego_packet_ptr = g_packet_buf_start;
+    g_ego_visit_mark++;
 
-    m1[0] = g_sym_0b00;
+    m1[0] = g_precam_task_tag;
     EgoTaskTag_run_tasks(m1);
 
-    ctx.node = g_sym_0b50;
-    ctx.tick = g_tick_0738;
+    ctx.node = g_precam_scene_root;
+    ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    ctx.node = g_sym_0b90;
-    ctx.tick = g_tick_0738;
+    ctx.node = g_precam_effect_root;
+    ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
     return 0;

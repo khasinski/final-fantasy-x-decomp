@@ -135,7 +135,7 @@ int AtelRegistSignalMain(AtelSignalRequest *r, int x)
         return 0;
     }
     AtelUnlinkSignal((AtelSignalLink *)n);
-    if (D_0058E3D8->scripts != 0) {
+    if (g_AtelCurCtrlWork->scripts != 0) {
         AtelScriptSignal *script = (AtelScriptSignal *)r;
 
         controller = script->controller;
@@ -192,7 +192,7 @@ int AtelRegistSignalMain(AtelSignalRequest *r, int x)
             }
         }
     }
-    if (D_0058E3D8->controllerId == 0 && sender != 0xFFFF) {
+    if (g_AtelCurCtrlWork->controllerId == 0 && sender != 0xFFFF) {
         Actor *src = AtelGetBasicWork(sender);
 
         if (src->flags34.w & ATEL_PROPAGATE_CYCLE) {
@@ -414,7 +414,7 @@ void AtelSkipReqLevel2(int id, int v) {
 }
 
 int AtelGetActorType(int id) {
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         return 7;
     }
     return AtelGetBasicWork(id)->hdr->type;
@@ -557,7 +557,7 @@ void Atel_GetEventActorPos(int id, float *px, float *py, float *pz) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
@@ -577,7 +577,7 @@ void Atel_GetEventActorRot(int id, float *a, float *b, float *c) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
@@ -596,13 +596,13 @@ void Atel_GetEventActorRot(int id, float *a, float *b, float *c) {
 void AtelSetBattleStatus(int v) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
-    D_0058E3D8->f210.b.b0 = (v != 0);
+    g_AtelCurCtrlWork->f210.b.b0 = (v != 0);
     AtelSetCurrentCtrl(old);
 }
 
 int AtelGetBattleStatus(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    int r = D_0058E3D8->f210.b.b0;
+    int r = g_AtelCurCtrlWork->f210.b.b0;
 
     AtelSetCurrentCtrl(old);
     return r;
@@ -645,9 +645,9 @@ void AtelUpdateWaterStatus(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
     if (AtelGetMapWaterFlag() == 0) {
-        if (D_0058E3D8->flags.w & 0x10000) {
+        if (g_AtelCurCtrlWork->flags.w & 0x10000) {
             MsCameraGetPosNow(1, pos);
-            if (((EvGameState *)D_0058E3D8)->f208 <= pos[1]) {
+            if (((EvGameState *)g_AtelCurCtrlWork)->f208 <= pos[1]) {
                 AtelSetInWater(1);
             } else {
                 AtelSetInWater(0);
@@ -674,15 +674,15 @@ void AtelUpdateBattleStatus(void)
     if (AtelGetCtrlWorkStatus(0) != 0) {
         SaveData *rec = TkGetSaveEventAddress();
         float dist;
-        if (((u32)D_0058E3D8->f210.w >> 1) & 1) {
+        if (((u32)g_AtelCurCtrlWork->f210.w >> 1) & 1) {
             MsBattleExeClear();
         }
         dist = TkMtSquareRoot(TkMtSquareAdd(
-            D_0058E3D8->motion.previous[0] - D_0058E3D8->motion.current[0],
-            D_0058E3D8->motion.previous[1] - D_0058E3D8->motion.current[1],
-            D_0058E3D8->motion.previous[2] - D_0058E3D8->motion.current[2]));
-        if (D_0058E3D8->controlledActorId != 0xFFFF && (D_0058E3D8->flags.w & 0x8400051AU) == 0xA && D_0058E3D8->activeFrames >= 7) {
-            u32 w = D_0058E3D8->f210.w;
+            g_AtelCurCtrlWork->motion.previous[0] - g_AtelCurCtrlWork->motion.current[0],
+            g_AtelCurCtrlWork->motion.previous[1] - g_AtelCurCtrlWork->motion.current[1],
+            g_AtelCurCtrlWork->motion.previous[2] - g_AtelCurCtrlWork->motion.current[2]));
+        if (g_AtelCurCtrlWork->controlledActorId != 0xFFFF && (g_AtelCurCtrlWork->flags.w & 0x8400051AU) == 0xA && g_AtelCurCtrlWork->activeFrames >= 7) {
+            u32 w = g_AtelCurCtrlWork->f210.w;
             if ((w & 1) && (rec->control10.flags & 0x6000000)) {
                 if (!((w >> 2) & 1)) {
                     enc_dist = dist;
@@ -691,24 +691,24 @@ void AtelUpdateBattleStatus(void)
             }
             walk = 1;
         }
-        if (walk != 0 && MsBattleCheck_thunk() == 0 && !(D_0058E3D8->flags.w & 0x3000000)) {
+        if (walk != 0 && MsBattleCheck_thunk() == 0 && !(g_AtelCurCtrlWork->flags.w & 0x3000000)) {
             MsWalkAbilityProcess(dist);
         }
-        if (MsBattleCheck_thunk() == 0 && !(D_0058E3D8->flags.w & 0x3000000) && SndIsReadStatus_thunk() == 0 && cd->f8(1) == 0 && enc != 0) {
+        if (MsBattleCheck_thunk() == 0 && !(g_AtelCurCtrlWork->flags.w & 0x3000000) && SndIsReadStatus_thunk() == 0 && cd->f8(1) == 0 && enc != 0) {
             int a = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
             int b = AtelGetBattleSceneGroup();
             MsBattleEncountExe(a, b, enc_dist);
         }
     }
-    D_0058E3D8->flags.w &= ~0x100;
-    D_0058E3D8->flags.w &= ~0x200;
+    g_AtelCurCtrlWork->flags.w &= ~0x100;
+    g_AtelCurCtrlWork->flags.w &= ~0x200;
 }
 
 void AtelSetEventActorPos(int id, float x, float y, float z) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
@@ -722,7 +722,7 @@ void AtelSetEventActorRot(int id, float x, float y, float z) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
@@ -736,7 +736,7 @@ void AtelGetEventActorPosRot(int id, int mode, float *a, float *b, float *c) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
@@ -768,7 +768,7 @@ void AtelSetEventActorPosRot(int id, int mode, float x, float y, float z) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
-    if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
+    if (id < 0 || id >= AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork)) {
         id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));

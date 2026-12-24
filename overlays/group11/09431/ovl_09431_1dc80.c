@@ -5,19 +5,19 @@ void total_annihilation_dual_laser_start(DualLaser *w, EgoChr *caster, EgoFloat4
                                          EgoTgts *targets)
 {
     ego_task_init(&w->task, total_annihilation_dual_laser_task, w);
-    ego_task_push_back(&D_01B00AF0, &w->task);
+    ego_task_push_back(&g_task_tag, &w->task);
 
-    ego_vec_init(&w->position, &D_01B00B08);
+    ego_vec_init(&w->position, &g_scene_root);
     sceVu0CopyVector(&w->position.v, position);
-    ego_ivec_init(&w->rotation, &D_01B00B08);
+    ego_ivec_init(&w->rotation, &g_scene_root);
     ego_chr_get_yaw16(caster, &w->rotation.v);
-    ego_std_mat_init(&w->mat, &D_01B00B08, &D_01B008E0, &w->position, &w->rotation, &D_01B00880);
+    ego_std_mat_init(&w->mat, &g_scene_root, &g_root_mat, &w->position, &w->rotation, &g_ego_unit_scale);
 
-    ego_ivec_init(&w->turn, &D_01B00B08);
+    ego_ivec_init(&w->turn, &g_scene_root);
     w->turn.v.x = 0;
     w->turn.v.y = 0x4000;
     w->turn.v.z = 0;
-    ego_bone_mat_init(&w->bone, &D_01B00B08, &D_01B00850, &w->turn, &D_01B00880);
+    ego_bone_mat_init(&w->bone, &g_scene_root, &g_root_pos, &w->turn, &g_ego_unit_scale);
     w->bone.bone = 111;
     /* DEBT(TYPE): a plain assignment lets the compiler load the pointer before the store of the bone. It gives the
      * original code when both members have the same type, as in ego_bone_pos_init. */

@@ -25,10 +25,10 @@ typedef struct Work09393 {
     int unk1C60;         /* 0x1C60 */
 } Work09393;
 
-extern EffectScript D_01B07B30;
-extern P8Motion D_01B07B90;
-extern P8Motion D_01B07BB0[3];
-extern Work09393 *D_01B07C10;
+extern EffectScript g_scene_script;
+extern P8Motion g_caster_motion_seq;
+extern P8Motion g_head_motion_seqs[3];
+extern Work09393 *g_scene_work;
 
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -39,13 +39,13 @@ void hellbiter_script_task(void *a0)
 {
     int r2;
     int r1;
-    Work09393 *w = D_01B07C10;
+    Work09393 *w = g_scene_work;
     int i;
 
-    r1 = effect_script_run(&D_01B07B30);
-    r2 = effect_motion_seq_update(&D_01B07B90);
+    r1 = effect_script_run(&g_scene_script);
+    r2 = effect_motion_seq_update(&g_caster_motion_seq);
     {
-        P8Motion *p = D_01B07BB0;
+        P8Motion *p = g_head_motion_seqs;
         /* DEBT(ORDER): Form the table base before entering the motion loop. */
         __asm__("" : "+r"(p));
         for (i = 0; i < 3; i++) {

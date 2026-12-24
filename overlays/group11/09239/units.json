@@ -9,16 +9,16 @@
     "discovered_code_bytes": 2344,
     "functions": 23,
     "syms": {
-      "D_01B00450": "0x01B00450",
-      "D_01B00458": "0x01B00458",
-      "D_01B00478": "0x01B00478",
-      "D_01B00498": "0x01B00498",
-      "D_01B01060": "0x01B01060",
-      "D_01B01064": "0x01B01064",
-      "D_01B01070": "0x01B01070",
-      "D_01B010E0": "0x01B010E0",
-      "D_01B01100": "0x01B01100",
-      "D_01B01120": "0x01B01120"
+      "g_particle_prop_ops_tbl": "0x01B00450",
+      "g_shot_muzzle_bones": "0x01B00458",
+      "g_shot_delay_frames": "0x01B00478",
+      "g_particle_heap_mgr": "0x01B00498",
+      "g_shot_index": "0x01B01060",
+      "g_salvo_index": "0x01B01064",
+      "g_shot_impact_positions": "0x01B01070",
+      "g_shot_impact_kinds": "0x01B010E0",
+      "g_shot_target_ids": "0x01B01100",
+      "g_effect_oef2_packet": "0x01B01120"
     }
   }
 ]

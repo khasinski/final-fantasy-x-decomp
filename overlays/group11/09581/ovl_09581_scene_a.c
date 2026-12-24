@@ -6,35 +6,35 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-extern int D_01B004C8[];
-extern float D_01B00500[][4];
-extern HeapCfg *D_01B0053C;
-extern HeapMgr D_01B00540;
-extern Slot80 D_01B00570[];
-extern int D_01B00694;
-extern char D_01B01300[];
-extern char D_01B01310[];
+extern int g_pyreflies_slot_args[];
+extern float g_pyreflies_part_positions[][4];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_pyreflies_parts[];
+extern int g_effect_frame;
+extern char g_msg_s1_shitai_init[];
+extern char g_msg_s1_shitai_close[];
 
 
-int func_01B00F88(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
 
-int func_01B007B0(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
 void home_pyreflies_lerp_origin(void)
 {
-    D_01B00500[0][0] = (float)((double)D_01B00500[0][0] + (double)(D_01B00500[1][0] - D_01B00500[0][0]) * 0.2);
-    D_01B00500[0][1] = (float)((double)D_01B00500[0][1] + (double)(D_01B00500[1][1] - D_01B00500[0][1]) * 0.2);
-    D_01B00500[0][2] = (float)((double)D_01B00500[0][2] + (double)(D_01B00500[1][2] - D_01B00500[0][2]) * 0.2);
+    g_pyreflies_part_positions[0][0] = (float)((double)g_pyreflies_part_positions[0][0] + (double)(g_pyreflies_part_positions[1][0] - g_pyreflies_part_positions[0][0]) * 0.2);
+    g_pyreflies_part_positions[0][1] = (float)((double)g_pyreflies_part_positions[0][1] + (double)(g_pyreflies_part_positions[1][1] - g_pyreflies_part_positions[0][1]) * 0.2);
+    g_pyreflies_part_positions[0][2] = (float)((double)g_pyreflies_part_positions[0][2] + (double)(g_pyreflies_part_positions[1][2] - g_pyreflies_part_positions[0][2]) * 0.2);
 }
 
 void home_pyreflies_part_start(Slot80 *p)
 {
     float s;
-    g_PppCurrentHeapMgr = &D_01B00540;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0053C->parts, 0), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -56,13 +56,13 @@ int home_pyreflies_slot_start(int *arg)
     float pad[16];
     int idx;
     (void)pad;
-    func_01B00F88(D_01B01300);
-    idx = arg - D_01B004C8;
-    home_pyreflies_part_start(&D_01B00570[idx]);
-    D_01B00500[idx][0] *= 10.0f;
-    D_01B00500[idx][1] *= -10.0f;
-    D_01B00500[idx][2] *= -10.0f;
-    sceVu0CopyVector(&D_01B00570[idx].pose.position.x, D_01B00500[idx]);
+    effect_debug_log(g_msg_s1_shitai_init);
+    idx = arg - g_pyreflies_slot_args;
+    home_pyreflies_part_start(&g_pyreflies_parts[idx]);
+    g_pyreflies_part_positions[idx][0] *= 10.0f;
+    g_pyreflies_part_positions[idx][1] *= -10.0f;
+    g_pyreflies_part_positions[idx][2] *= -10.0f;
+    sceVu0CopyVector(&g_pyreflies_parts[idx].pose.position.x, g_pyreflies_part_positions[idx]);
     return 1;
 }
 
@@ -71,29 +71,29 @@ int home_pyreflies_part_update(Slot80 *p)
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00540;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00540;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B00540;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0053C->parts, 0), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
     return 1;
 }
 
 int home_pyreflies_slot_update(int *arg)
 {
-    int idx = arg - D_01B004C8;
-    home_pyreflies_part_update(&D_01B00570[idx]);
+    int idx = arg - g_pyreflies_slot_args;
+    home_pyreflies_part_update(&g_pyreflies_parts[idx]);
     return 1;
 }
 
 int home_pyreflies_slot_end(int *arg)
 {
     int idx;
-    func_01B00F88(D_01B01310, D_01B00694);
-    idx = arg - D_01B004C8;
-    g_PppCurrentHeapMgr = &D_01B00540;
-    _pppAllFreePObject(&D_01B00570[idx]);
+    effect_debug_log(g_msg_s1_shitai_close, g_effect_frame);
+    idx = arg - g_pyreflies_slot_args;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_pyreflies_parts[idx]);
     return 1;
 }

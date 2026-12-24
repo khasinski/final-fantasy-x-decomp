@@ -40,11 +40,11 @@ typedef char IxionSceneLayout[
     offsetof(IxionAction, totalFrames) == 0x2C ? 1 : -1];
 #endif
 
-extern ComponentTransformNode D_01B00D30;
+extern ComponentTransformNode g_root_mat;
 extern EgoNode D_01B00FB0;
-extern EgoChr D_01B04AF0;
-extern SceneTranslation D_01B04C80[4];
-extern ComponentTransformNode D_01B05210[12];
+extern EgoChr g_target_ego_chr;
+extern SceneTranslation g_offset_positions[4];
+extern ComponentTransformNode g_scene_mats[12];
 extern IxionScene D_01B0ACA8;
 void ixion_summon_camera_task(EgoTaskCall *);
 void ixion_summon_scene_task(EgoTaskCall *);

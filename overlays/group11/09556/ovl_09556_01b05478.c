@@ -2,8 +2,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern int D_01B00508;
-extern u8 D_01B00518;
+extern int g_caster_id;
+extern u8 g_target_ids;
 
 void razzia_target_hit_task(EgoTaskCall *call)
 {
@@ -18,12 +18,12 @@ retry:
         break;
     case 1:
         if (o->timer <= 0) {
-            ego_se_init(&o->sound, &D_01B008E8, &D_01B006C0, &o->position, D_01B00500, 1);
+            ego_se_init(&o->sound, &g_scene_root, &g_root_mat, &o->position, g_effect_oef2, 1);
             ego_se_start(&o->sound, 0);
 
             if (o->targetFlying != 0) {
-                ego_part_init(&o->hit, &D_01B00908, &o->transform, D_01B11CDC, &D_01B11CB0, 2);
-                ego_part_init(&o->groundHit, &D_01B00908, &o->groundTransform, D_01B11CDC, &D_01B11CB0, 7);
+                ego_part_init(&o->hit, &g_effect_root, &o->transform, g_particle_cfg, &g_particle_heap_mgr, 2);
+                ego_part_init(&o->groundHit, &g_effect_root, &o->groundTransform, g_particle_cfg, &g_particle_heap_mgr, 7);
 
                 color.w = 1.0f - (o->position.v.y - o->groundPosition.v.y) / -65.0f;
                 if (color.w < 0.0f) {
@@ -31,9 +31,9 @@ retry:
                 }
                 o->groundHit.particle.scale[3] = color.w * 4096.0f;
             } else {
-                ego_part_init(&o->hit, &D_01B00908, &o->transform, D_01B11CDC, &D_01B11CB0, 1);
+                ego_part_init(&o->hit, &g_effect_root, &o->transform, g_particle_cfg, &g_particle_heap_mgr, 1);
             }
-            MsSetDamage(D_01B00508, D_01B00518, 0);
+            MsSetDamage(g_caster_id, g_target_ids, 0);
             o->state++;
         }
         break;

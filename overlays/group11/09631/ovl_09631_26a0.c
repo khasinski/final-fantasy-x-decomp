@@ -1,14 +1,14 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u8 *D_01B0A1E0;
+extern u8 *g_scene_work;
 
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 void bahamut_summon_approach_spin_step(void)
 {
     float m[4][4];
-    u8 *s0 = D_01B0A1E0;
+    u8 *s0 = g_scene_work;
     u8 *s1 = s0 + 0x980;
     u8 *v0;
     float *p;

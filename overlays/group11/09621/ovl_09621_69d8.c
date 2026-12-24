@@ -26,19 +26,19 @@ again:
         }
         break;
     case 10:
-        op_oef2_tex_clut_cue_multi(D_01B0070C, 11, 20, 2);
+        op_oef2_tex_clut_cue_multi(g_tex_se_oef2, 11, 20, 2);
         w->state++;
         /* fallthrough */
     case 11:
         if (op_oef2_tex_clut_cue_check(2) == 0) {
-            ego_vec_init(&w->burstScale, &D_01B00BB0);
+            ego_vec_init(&w->burstScale, &g_scene_root);
             w->burstScale.v.x = 1.0f;
             w->burstScale.v.y = 1.0f;
             w->burstScale.v.z = 1.0f;
             w->burstScale.v.w = 15.75f;
-            ego_std_mat_init(&w->burstFrame, &D_01B00BB0, w->frame.u120.p.parent, w->frame.n0, &D_01B00940,
+            ego_std_mat_init(&w->burstFrame, &g_scene_root, w->frame.u120.p.parent, w->frame.n0, &D_01B00940,
                              &w->burstScale);
-            ego_part_init(&w->burst, &D_01B00BF0, &w->burstFrame, D_01B17EB4, &D_01B17E88, 4);
+            ego_part_init(&w->burst, &g_effect_root, &w->burstFrame, g_particle_cfg, &g_particle_heap_mgr, 4);
             w->state++;
         }
         break;

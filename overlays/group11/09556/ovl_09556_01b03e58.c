@@ -30,10 +30,10 @@ void razzia_sandy_anim_task(EgoTaskCall *call)
         break;
     case 10001:
         if (o->timer <= 0) {
-            ego_vec_init(&o->position, &D_01B008E8);
+            ego_vec_init(&o->position, &g_scene_root);
             ego_chr_get_pos(o->character, &o->position.v);
             o->position.v.w = 1.0f;
-            ego_se_init(&o->sound, &D_01B008E8, &D_01B006C0, &o->position, D_01B00500, 2);
+            ego_se_init(&o->sound, &g_scene_root, &g_root_mat, &o->position, g_effect_oef2, 2);
             ego_se_start(&o->sound, 0);
             o->state++;
         }

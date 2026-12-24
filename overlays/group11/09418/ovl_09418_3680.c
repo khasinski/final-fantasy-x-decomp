@@ -6,14 +6,14 @@ typedef unsigned long u64;
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
-extern u16 D_01B00050;
-extern u16 D_01B00054;
-extern u8 D_01B00056;
+extern u16 g_debug_pad_held;
+extern u16 g_debug_pad_trig;
+extern u8 g_debug_move_mode;
 extern int D_01B0005C;
-extern char D_01B0E468[];
+extern char g_msg_vec4_entry[];
 extern char D_01B0E490[];
 extern char D_01B0E4B0[];
-extern u_long128 D_01B0F4C0;
+extern u_long128 g_debug_cursor_pos;
 
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 extern int printf(const char *, ...);
@@ -36,7 +36,7 @@ extern void vu0_ftoi4_xy(s32 *, float *);
 #undef SHARED_S4
 
 #define SHARED_FN debug_draw_axis_cross
-#define SHARED_S1 D_01B0F4C0
+#define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 debug_draw_subdivided_line
 #include "shared/func_01B03830_09418.inc.c"
 #undef SHARED_FN
@@ -48,7 +48,7 @@ void debug_print_vec4_array(float (*m)[4], int n)
     int i;
 
     for (i = 0; i < n; i++, m++) {
-        printf(D_01B0E468, (*m)[0], (*m)[1], (*m)[2], (*m)[3], i);
+        printf(g_msg_vec4_entry, (*m)[0], (*m)[1], (*m)[2], (*m)[3], i);
     }
 }
 
@@ -71,12 +71,12 @@ void debug_spline_init_linear(float *a0, float (*pts)[4], int n,
 
 #define SHARED_FN debug_spline_editor_update
 #define SHARED_S1 D_01B0005C
-#define SHARED_S2 D_01B0F4C0
+#define SHARED_S2 g_debug_cursor_pos
 #define SHARED_S3 effect_debug_pad_transform_ctrl
-#define SHARED_S4 D_01B00050
-#define SHARED_S5 D_01B00054
+#define SHARED_S4 g_debug_pad_held
+#define SHARED_S5 g_debug_pad_trig
 #define SHARED_S6 debug_print_vec4_array
-#define SHARED_S7 D_01B00056
+#define SHARED_S7 g_debug_move_mode
 #define SHARED_S8 D_01B0E490
 #define SHARED_S9 debug_draw_axis_cross
 #define SHARED_S10 D_01B0E4B0

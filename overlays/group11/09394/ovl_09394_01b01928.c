@@ -14,8 +14,8 @@ typedef struct {
     s32 iEB0;
 } Work1928;
 
-extern Work1928 *D_01B097A8;
-extern Oef2Hdr D_01B0F2B0;
+extern Work1928 *g_scene_work;
+extern Oef2Hdr g_effect_oef2_data;
 extern void effect_gs_set_overlay_blend_state(void);
 extern s32 effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, float *);
@@ -26,7 +26,7 @@ void metamorphosis2_uv_shell_task(void *a0)
 {
     float m0[16];
     float m1[16];
-    Work1928 *w = D_01B097A8;
+    Work1928 *w = g_scene_work;
     s32 alpha;
     s32 id;
     u64 tex;
@@ -53,9 +53,9 @@ void metamorphosis2_uv_shell_task(void *a0)
 
     effect_gs_set_overlay_blend_state();
     id = effect_target_get_handle(-1);
-    tex = oef2Texture(&D_01B0F2B0, 6)->header.tex0;
+    tex = oef2Texture(&g_effect_oef2_data, 6)->header.tex0;
     sceVu0UnitMatrix(m1);
     effect_target_get_root_mtx(-1, m0);
-    mesh_draw_animated_uv(id, D_01B097AC, m0, m1, tex, 0.0f, alpha, w->fEA0);
+    mesh_draw_animated_uv(id, g_caster_mdc, m0, m1, tex, 0.0f, alpha, w->fEA0);
     effect_gs_restore_test_zbuf();
 }

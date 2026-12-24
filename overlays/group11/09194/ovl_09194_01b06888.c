@@ -5,15 +5,15 @@
 
 #include "energy_ray.h"
 
-extern struct Oef2Hdr *D_01B00668;
+extern struct Oef2Hdr *g_effect_oef2;
 extern s32 D_01B00680;
-extern u8 D_01B00B20[];
+extern u8 g_caster_pos_vec[];
 extern u8 D_01B00CB0[];
-extern EgoVec D_01B00F80;
-extern EgoVec D_01B01000;
-extern EgoSe D_01B01420;
-extern EgoSe D_01B01458;
-extern EgoSe D_01B01490;
+extern EgoVec g_caster_ground_pos;
+extern EgoVec g_beam_origin;
+extern EgoSe g_takeoff_se;
+extern EgoSe g_beam_charge_se;
+extern EgoSe g_beam_se;
 extern struct HeapMgr D_01B17B58;
 
 extern void MsEffectEndMotion(s32, s32);
@@ -33,14 +33,14 @@ void energy_ray_scene_task(EgoTaskCall *s2)
     s5->time += 1.0f / 30.0f;
     switch (s5->state) {
     case 0:
-        if (D_01B011E0 == 1) {
-            if (D_01B011E4 == 0x1071) {
-                TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00668, 5, 1));
+        if (g_target_model_kind == 1) {
+            if (g_target_model_id == 0x1071) {
+                TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 1));
             } else {
-                TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00668, 5, 2));
+                TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 2));
             }
         } else {
-            TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00668, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
         }
         s5->time = 0.0f;
         s5->state = 1;
@@ -58,16 +58,16 @@ void energy_ray_scene_task(EgoTaskCall *s2)
             s5->scl390.v.y = 1.0f;
             s5->scl390.v.z = 1.0f;
             s5->scl390.v.w = 0.6f;
-            ego_std_mat_init(&s5->mat3C0, (EgoNode *)D_01B00A78, (EgoStdMat *)D_01B00830, &D_01B00F80, (EgoIVec *)D_01B00800, &s5->scl390);
-            ego_part_init(&s5->part510, (EgoNode *)D_01B00AB8, &s5->mat3C0, (EgoPartRes *)D_01B17B84, &D_01B17B58, 3);
+            ego_std_mat_init(&s5->mat3C0, (EgoNode *)D_01B00A78, (EgoStdMat *)D_01B00830, &g_caster_ground_pos, (EgoIVec *)g_root_rot, &s5->scl390);
+            ego_part_init(&s5->part510, (EgoNode *)D_01B00AB8, &s5->mat3C0, (EgoPartRes *)g_particle_cfg, &D_01B17B58, 3);
             s5->state = 3;
 
-            ego_se_init(&D_01B01420, (EgoNode *)D_01B00A78, &s5->mat3C0, (EgoVec *)D_01B007A0, D_01B00668, 0);
-            ego_se_start(&D_01B01420, 0);
+            ego_se_init(&g_takeoff_se, (EgoNode *)D_01B00A78, &s5->mat3C0, (EgoVec *)g_root_pos, g_effect_oef2, 0);
+            ego_se_start(&g_takeoff_se, 0);
         }
         /* fall through */
     case 3:
-        sceVu0AddVector(D_01B00B20, D_01B00B20, &s5->velocity);
+        sceVu0AddVector(g_caster_pos_vec, g_caster_pos_vec, &s5->velocity);
         s5->velocity.y += 0.120000005f;
         if (s5->velocity.y < 0.0f) {
             break;
@@ -86,17 +86,17 @@ void energy_ray_scene_task(EgoTaskCall *s2)
         s5->sclE0.v.z = 1.0f;
         s5->sclE0.v.w = 0.13f;
 
-        ego_std_mat_init(&s5->mat140, (EgoNode *)D_01B00A78, (EgoStdMat *)D_01B00830, &D_01B01000, &s5->rot110, &s5->sclE0);
+        ego_std_mat_init(&s5->mat140, (EgoNode *)D_01B00A78, (EgoStdMat *)D_01B00830, &g_beam_origin, &s5->rot110, &s5->sclE0);
         s5->mat140.order = 1;
-        ego_part_init(&s5->part290, (EgoNode *)D_01B00AB8, &s5->mat140, (EgoPartRes *)D_01B17B84, &D_01B17B58, 0);
+        ego_part_init(&s5->part290, (EgoNode *)D_01B00AB8, &s5->mat140, (EgoPartRes *)g_particle_cfg, &D_01B17B58, 0);
 
-        init_lookang(&s5->look80, &s5->rot110, D_01B00CB0, &D_01B01000);
+        init_lookang(&s5->look80, &s5->rot110, D_01B00CB0, &g_beam_origin);
         s5->look80.f44 = 1.0f;
         s5->look80.f48 = 1.0f;
         s5->look80.f4C = 1.0f;
 
-        ego_se_init(&D_01B01458, (EgoNode *)D_01B00A78, &s5->mat140, (EgoVec *)D_01B007A0, D_01B00668, 1);
-        ego_se_start(&D_01B01458, 0);
+        ego_se_init(&g_beam_charge_se, (EgoNode *)D_01B00A78, &s5->mat140, (EgoVec *)g_root_pos, g_effect_oef2, 1);
+        ego_se_start(&g_beam_charge_se, 0);
         s5->state = 5;
         break;
     case 5:
@@ -104,8 +104,8 @@ void energy_ray_scene_task(EgoTaskCall *s2)
             break;
         }
         energy_ray_beam_start(&s5->beam, &s5->mat140);
-        ego_se_init(&D_01B01490, (EgoNode *)D_01B00A78, &s5->mat140, (EgoVec *)D_01B007A0, D_01B00668, 2);
-        ego_se_start(&D_01B01490, 0);
+        ego_se_init(&g_beam_se, (EgoNode *)D_01B00A78, &s5->mat140, (EgoVec *)g_root_pos, g_effect_oef2, 2);
+        ego_se_start(&g_beam_se, 0);
         s5->state += 1;
         break;
     case 6: {

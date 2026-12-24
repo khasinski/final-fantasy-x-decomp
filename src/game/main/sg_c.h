@@ -27,8 +27,8 @@ typedef struct {
 
 static inline void sgExpandVertex(SgExpandedVertex *out, const SgPackedVertex *in)
 {
-    const Vu0Vec *position = (const Vu0Vec *)D_00580E00 + in->position;
-    const Vu0Vec *normal = (const Vu0Vec *)D_00580E04 + in->normal;
+    const Vu0Vec *position = (const Vu0Vec *)g_SgVtexTable + in->position;
+    const Vu0Vec *normal = (const Vu0Vec *)g_SgNormTable + in->normal;
     Vu0Vec p, n;
 
     if (in->position & SG_VERTEX_REPEAT) {

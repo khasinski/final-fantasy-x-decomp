@@ -25,7 +25,7 @@ typedef struct {
     u8 pad48[0x28];
 } ChrOvrDraw;
 
-extern u8 *D_01B00048;                  /* next packet */
+extern u8 *g_ego_packet_ptr;                  /* next packet */
 
 extern sptr op1_mdc_ref_nolight(void *model, OpMdDrawReq *req, void *matrix, void *camera, void *screen,
                                 const Oef2Texture *texture, float scale, void *localMatrix);
@@ -60,15 +60,15 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
                 request.color = overlay->color;
                 request.normals = 0;
                 request.unk40 = 0;
-                sceVu0MulMatrix(matrix, D_01B00920, overlay->transform->mA0);
+                sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, overlay->transform->mA0);
 
-                request.packet = D_01B00048;
+                request.packet = g_ego_packet_ptr;
                 request.matrix = matrix;
                 request.secondMatrix = 0;
                 request.lightColors = matrix;
                 request.lightPositions = matrix;
                 request.localMatrix = matrix;
-                D_01B00048 = (u8 *)op1_mdc_ref_nolight(overlay->model, (OpMdDrawReq *)&request, overlay->transform->mA0, 0, 0,
+                g_ego_packet_ptr = (u8 *)op1_mdc_ref_nolight(overlay->model, (OpMdDrawReq *)&request, overlay->transform->mA0, 0, 0,
                                                        overlay->texture, 0.0f, overlay->matrix);
             }
             if (overlay->flags & 0x10) {

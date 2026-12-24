@@ -24,9 +24,9 @@ void razzia_slash_arc_start(RazziaSlashArc *o, EgoStdMat *from, EgoVec *end, int
     EgoFloat4 offset;
 
     ego_task_init(&o->task, razzia_slash_arc_task, o);
-    ego_task_push_back(&D_01B008D0, &o->task);
+    ego_task_push_back(&g_task_tag, &o->task);
 
-    ego_vec_init(&o->groundStart, &D_01B008E8);
+    ego_vec_init(&o->groundStart, &g_scene_root);
     offset.x = (1 - side * 2) * 1500.0f;
     offset.y = 0.0f;
     offset.z = -1500.0f;
@@ -35,18 +35,18 @@ void razzia_slash_arc_start(RazziaSlashArc *o, EgoStdMat *from, EgoVec *end, int
     /* The original changes `start` here, which is not set before the copy below. */
     o->start.v.y -= 0.2f;
 
-    ego_vec_init(&o->start, &D_01B008E8);
+    ego_vec_init(&o->start, &g_scene_root);
     sceVu0CopyVector(&o->start.v, &o->groundStart.v);
     o->start.v.y -= targetFlying * 10.0f;
 
-    ego_vec_init(&o->width, &D_01B008E8);
+    ego_vec_init(&o->width, &g_scene_root);
     o->width.v.x = (1.0f - side * 2.0f) * 0.82f;
     o->width.v.y = 0.4f;
     o->width.v.z = -0.5f;
     o->width.v.w = 1.0f;
 
-    call_EgoMovMat_init(&o->span, &D_01B008E8, &o->start, &o->width, end, 0);
-    call_EgoMovMat_init(&o->groundSpan, &D_01B008E8, &o->groundStart, &o->width, end, 1);
+    call_EgoMovMat_init(&o->span, &g_scene_root, &o->start, &o->width, end, 0);
+    call_EgoMovMat_init(&o->groundSpan, &g_scene_root, &o->groundStart, &o->width, end, 1);
 
     o->state = 0;
     o->targetFlying = targetFlying;

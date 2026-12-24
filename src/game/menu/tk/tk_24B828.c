@@ -1470,7 +1470,7 @@ loop:
             o->selection--;
             MenuItem_RefreshHelp(o);
             if (o->selection < o->firstRow) {
-                func_002429E0(0);
+                TkMenuSetPlayerSwitchEnabled(0);
                 st = 9;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -1482,7 +1482,7 @@ loop:
             }
             MenuItem_RefreshHelp(o);
             if (o->selection >= o->firstRow + o->extent) {
-                func_002429E0(0);
+                TkMenuSetPlayerSwitchEnabled(0);
                 st = 13;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -1494,7 +1494,7 @@ loop:
             }
             if (ny != o->firstRow) {
                 o->targetRow = ny;
-                func_002429E0(0);
+                TkMenuSetPlayerSwitchEnabled(0);
                 st = 10;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -1510,7 +1510,7 @@ loop:
             }
             if (ny != o->firstRow) {
                 o->targetRow = ny;
-                func_002429E0(0);
+                TkMenuSetPlayerSwitchEnabled(0);
                 st = 14;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -1540,7 +1540,7 @@ loop:
             o->selection -= o->firstRow - o->targetRow;
             o->firstRow = o->targetRow;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1554,7 +1554,7 @@ loop:
             o->selection -= o->firstRow - o->targetRow;
             o->firstRow = o->targetRow;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1586,7 +1586,7 @@ loop:
             }
             trg = 0;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1603,7 +1603,7 @@ loop:
             }
             trg = 0;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1646,7 +1646,7 @@ loop:
     }
 }
 
-void func_0024EBF8(Task *obj)
+void MenuItem_HoldImportantWindow(Task *obj)
 {
     obj->state = 0;
     if (g_TkMenuItemImportantWindow != 0) {
@@ -1655,7 +1655,7 @@ void func_0024EBF8(Task *obj)
     }
 }
 
-void func_0024EC20(Task *obj)
+void MenuItem_HoldGearWindow(Task *obj)
 {
     obj->state = 0;
     if (g_TkMenuItemGearWindow != 0) {
@@ -1664,7 +1664,7 @@ void func_0024EC20(Task *obj)
     }
 }
 
-void func_0024EC48(Task *obj)
+void MenuItem_HoldListWindow(Task *obj)
 {
     obj->state = 0;
     if (g_TkMenuItemListWindow != 0) {
@@ -1673,9 +1673,9 @@ void func_0024EC48(Task *obj)
     }
 }
 
-void func_0024EC70(Task *obj)
+void MenuItem_HoldListWindow_thunk(Task *obj)
 {
-    func_0024EC48(obj);
+    MenuItem_HoldListWindow(obj);
 }
 
 int MenuAbility_EntryUsable(Task *window, int idx, int action)

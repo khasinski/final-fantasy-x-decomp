@@ -2,8 +2,8 @@
 #define OVL_09646_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09646. */
-extern int D_01B09710;
-extern unsigned char D_01B0EFE0[];
-extern unsigned char D_01BC3630[];
+extern int g_effect_id;
+extern unsigned char g_effect_oef2_data[];
+extern unsigned char g_sound_oef2_data[];
 
 #endif /* OVL_09646_EXTERNS_H */

@@ -39,5 +39,5 @@ void effect_gs_set_test_gequal_zbuf_clamp(void)
     spad->d[1] = 8;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

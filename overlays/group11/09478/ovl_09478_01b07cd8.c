@@ -8,12 +8,12 @@ typedef struct {
     int w04;
 } Ovl9478Global;
 
-extern Ovl9478Global D_01B00EE8;
-extern Scene9478 *D_01B102F0;
+extern Ovl9478Global g_targets;
+extern Scene9478 *g_scene;
 
 extern void effect_gs_restore_zbuf_clamp_fog(P8Task *arg0);
 extern void effect_gs_restore_zbuf(void);
-extern void func_01B03AF0(void *p, float m[4][4], void *a2, int a3);
+extern void mesh_draw_lit(void *p, float m[4][4], void *a2, int a3);
 extern void zanmato_spawn_slice_sparks(int idx, int a1, float f);
 extern void *effect_target_get_chr_id(int idx);
 extern void *effect_target_get_handle(int idx);
@@ -47,10 +47,10 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
     void *tex;
 
     effect_gs_restore_zbuf_clamp_fog(arg0);
-    work = D_01B102F0;
+    work = g_scene;
     item = work->scene.effects.items;
 
-    for (i = 1; i < D_01B00EE8.w04; i++, item++) {
+    for (i = 1; i < g_targets.w04; i++, item++) {
         if (item->mode == 0) {
             if (item->delay > 0) {
                 item->delay--;
@@ -78,7 +78,7 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
                 if (item->fadeFrames > 0) {
                     item->fadeFrames--;
                     if (item->fadeFrames == 0) {
-                        for (i = 1; i < D_01B00EE8.w04; i++) {
+                        for (i = 1; i < g_targets.w04; i++) {
                             effect_target_set_motion_speed(i, -1);
                         }
                         work->scene.reflectionTask = 0;
@@ -122,9 +122,9 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
         sceVu0ApplyMatrix(v80, m0, v80);
         vu0_add_xyz(m1[3], v80);
 
-        func_01B03AF0(item->pA0, m1, item->pA8, item->alpha);
+        mesh_draw_lit(item->pA0, m1, item->pA8, item->alpha);
         sceVu0CopyMatrix(m0, item->m1);
-        func_01B03AF0(item->pA4, m0, item->pA8, item->alpha);
+        mesh_draw_lit(item->pA4, m0, item->pA8, item->alpha);
 
         Ch_TextureSetImageBase(tex, -1, -1);
         Ch_TextureSetClutBase(tex, -1, -1);

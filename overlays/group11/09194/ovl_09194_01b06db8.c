@@ -10,17 +10,17 @@ typedef struct {
     u8 f0C;
 } MsgC8F0;
 
-extern u8 g_sym_0690;
-extern EgoTaskTag g_sym_0a60;
-extern u8 g_sym_0b00[];
-extern u8 g_sym_0b30[];
+extern u8 g_target_ids;
+extern EgoTaskTag g_task_tag;
+extern u8 g_caster_pos[];
+extern u8 g_caster_rot[];
 extern u8 g_sym_12e0[];
-extern u8 g_sym_1380[];
+extern u8 g_target_ego_chr[];
 
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoLookAng_init(void *);
-extern void fn_01b0c8f0(void *);
+extern void EgoChr_init(void *);
 
 void energy_ray_scene_start(EnergyRayScene *scene) {
     union {
@@ -35,15 +35,15 @@ void energy_ray_scene_start(EnergyRayScene *scene) {
     msg.init.context = scene;
     EgoTask_init(&msg.init);
 
-    msg.queue.task = &g_sym_0a60;
+    msg.queue.task = &g_task_tag;
     msg.queue.link = &scene->task.link;
     EgoTaskTag_push_back(&msg.queue);
 
     scene->state = 0;
     msg.p[0] = &scene->look;
-    msg.p[1] = g_sym_0b30;
+    msg.p[1] = g_caster_rot;
     msg.p[2] = g_sym_0cb0;
-    msg.p[3] = g_sym_0b00;
+    msg.p[3] = g_caster_pos;
     EgoLookAng_init(&msg);
 
     {
@@ -68,20 +68,20 @@ void energy_ray_scene_start(EnergyRayScene *scene) {
             msg.c.f04 = g_sym_0a78;
             msg.c.f08 = 1;
             msg.c.f0C = 0;
-            fn_01b0c8f0(&msg);
+            EgoChr_init(&msg);
         } else {
             s32 v = MsGetSummonerNum(g_sym_0680);
             msg.c.f00 = p12e0;
             msg.c.f04 = g_sym_0a78;
             msg.c.f08 = v;
             msg.c.f0C = 0;
-            fn_01b0c8f0(&msg);
+            EgoChr_init(&msg);
         }
 
-        msg.c.f00 = g_sym_1380;
+        msg.c.f00 = g_target_ego_chr;
         msg.c.f04 = g_sym_0a78;
-        msg.c.f08 = g_sym_0690;
+        msg.c.f08 = g_target_ids;
         msg.c.f0C = 0;
-        fn_01b0c8f0(&msg);
+        EgoChr_init(&msg);
     }
 }

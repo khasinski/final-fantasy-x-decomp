@@ -7,21 +7,21 @@ typedef EnergyRayBeam Obj5008;
 
 #include "../../types/TaskCtx5008.h"
 
-extern s32 g_sym_0040;
-extern void *g_sym_0668;
-extern int g_sym_0680;
-extern u8 g_sym_0800[];
-extern u8 g_sym_0830[];
-extern u8 g_sym_0a78[];
-extern u8 g_sym_0ab8[];
-extern u8 g_sym_0cb0[];
-extern s32 g_sym_11e0;
-extern u8 g_sym_14c8[];
-extern u8 g_sym_7b58[];
-extern void *g_sym_7b84;
+extern s32 g_update_paused;
+extern void *g_effect_oef2;
+extern int g_caster_id;
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern u8 g_target_center[];
+extern s32 g_target_model_kind;
+extern u8 g_hit_ses[];
+extern u8 g_particle_heap_mgr[];
+extern void *g_particle_cfg;
 
-extern void fn_01b12740(void *);
-extern void fn_01b14e70(void *);
+extern void EgoStdMat_init(void *);
+extern void EgoSe_start_thunk(void *);
 
 #define BASE30(s, i)  ((Obj5008 *)((i) * sizeof(VecNode5008) + (u8 *)(s)))
 #define BASE150(s, i) ((Obj5008 *)((i) * sizeof(EgoStdMat) + (u8 *)(s)))

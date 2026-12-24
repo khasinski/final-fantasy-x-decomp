@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 D_01B02440[];
-extern void func_01B0B330(void *);
-extern void func_01B0BBE8(void *);
+extern u8 g_ego_chrs[];
+extern void EgoChr_set_clip_thunk(void *);
+extern void EgoChr_restore_thunk(void *);
 
 int anima_summon_event_cleanup(void)
 {
@@ -13,12 +13,12 @@ int anima_summon_event_cleanup(void)
     void *m1;
     void *m2;
 
-    m0.p = D_01B02440;
+    m0.p = g_ego_chrs;
     m0.n = 1;
-    func_01B0B330(&m0);
-    m1 = D_01B02440;
-    func_01B0BBE8(&m1);
-    m2 = D_01B02440 + 0xA0;
-    func_01B0BBE8(&m2);
+    EgoChr_set_clip_thunk(&m0);
+    m1 = g_ego_chrs;
+    EgoChr_restore_thunk(&m1);
+    m2 = g_ego_chrs + 0xA0;
+    EgoChr_restore_thunk(&m2);
     return 0;
 }

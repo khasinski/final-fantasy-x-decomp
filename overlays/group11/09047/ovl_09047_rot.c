@@ -258,13 +258,13 @@ void ego_mtx_rot_xzy(register float (*out)[4], register int *ang)
     m0[2][3] = 0.0f;
     ego_mtx_mul(out, m0, m1);
 }
-void func_01B09AB0(EgoStdMatInit *a);
+void EgoMat_init_base(EgoStdMatInit *a);
 
-void EgoStdMat_init(register EgoStdMatInit *a)
+void EgoStdMat_init_base(register EgoStdMatInit *a)
 {
     EgoStdMat *obj = a->obj;
 
-    func_01B09AB0(a);
+    EgoMat_init_base(a);
     obj->n0 = a->n0;
     obj->n1 = a->n1;
     obj->n2 = a->n2;

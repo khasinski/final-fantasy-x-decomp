@@ -34,7 +34,7 @@ typedef struct P3EdgePkt {
     P3EdgeQuad quad[0x740];     /* 0x80 */
 } P3EdgePkt;
 
-int func_002DA610(int a, int b);
+int sceGsSyncPath(int a, int b);
 void FlushCache(int a);
 
 void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
@@ -141,8 +141,8 @@ void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *
             pkt->d70 = tag | 0x602CC00000000000LL;
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

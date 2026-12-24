@@ -1,7 +1,7 @@
 #include "energy_ray.h"
 #include "ffx/model_work.h"
 
-extern EgoClass g_vtbl_ad28; /* EgoLzrMv */
+extern EgoClass g_ego_lzr_mv_class; /* EgoLzrMv */
 
 typedef struct {
     EgoLzrMv *object;
@@ -89,5 +89,5 @@ void EgoLzrMv_init_with_mdc(EnergyRayEmitterInit *message)
         break;
     }
 
-    message->object->node.klass = &g_vtbl_ad28;
+    message->object->node.klass = &g_ego_lzr_mv_class;
 }

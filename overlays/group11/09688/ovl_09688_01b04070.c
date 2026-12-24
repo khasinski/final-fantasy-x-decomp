@@ -4,7 +4,7 @@
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
-extern s32 D_01B00B20[];
+extern s32 g_elem_throw_flash_particle_ids[];
 
 extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
@@ -14,7 +14,7 @@ void reels_elem_charge_trail_task(P8Task *a0)
 {
     float m00[4][4];
     float v40[4];
-    Scene9688 *g = D_01B0DCA8;
+    Scene9688 *g = g_scene;
     TrailGroup *sub = &g->subA;
     SeededTrail *trail;
 
@@ -47,7 +47,7 @@ void reels_elem_charge_trail_task(P8Task *a0)
 
 void reels_elem_fire_trail_init(SeededTrail *a0)
 {
-    ShapeAnimation *tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 11);
+    ShapeAnimation *tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 11);
     seeded_trail_init(a0, tex);
     a0->steps = 0x10;
     a0->spacing = 1.0f;
@@ -57,7 +57,7 @@ void reels_elem_fire_trail_init(SeededTrail *a0)
 
 void reels_elem_charge_trail_start(void)
 {
-    Scene9688 *g = D_01B0DCA8;
+    Scene9688 *g = g_scene;
     TrailGroup *sub = &g->subA;
 
     if (sub->mode == 0) {
@@ -71,16 +71,16 @@ void reels_elem_charge_trail_start(void)
 
 void reels_elem_throw_flash_start_free_all(void)
 {
-    Scene9688 *g = D_01B0DCA8;
+    Scene9688 *g = g_scene;
     TrailGroup *sub = &g->subA;
     s32 idx;
     P8PObj *it;
     float f;
 
-    particle_mgr_free(&D_01B0DBE0, sub->source);
-    idx = D_01B00B20[sub->mode];
+    particle_mgr_free(&g_particle_mgr, sub->source);
+    idx = g_elem_throw_flash_particle_ids[sub->mode];
     it = &g->items[idx];
-    particle_mgr_start(&D_01B0DBE0, it, idx, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, it, idx, 0, 0, 0, 0.2f);
     effect_caster_weapon_get_pos(it->trans.f);
     it->rot.v.y = g->heading;
     it->offset.v.y = 3.0f;

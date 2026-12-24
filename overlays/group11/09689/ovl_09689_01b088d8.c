@@ -10,8 +10,8 @@ typedef struct {
     void *p20;
 } OvlSmall;
 
-extern void func_01B0A388(void *);
-extern void func_01B0A468(void *);
+extern void EgoChr_check_motion_thunk(void *);
+extern void EgoChr_play_motion_thunk(void *);
 
 void ego_death_boss_motion_task(Ovl09432Ctx *a0) {
     struct {
@@ -33,12 +33,12 @@ void ego_death_boss_motion_task(Ovl09432Ctx *a0) {
     switch (s->state18) {
     case 0:
         arg0.p00 = s->p20;
-        func_01B0A388(&arg0);
+        EgoChr_check_motion_thunk(&arg0);
         if (arg0.res != 0) {
             void **q = (void **)&arg10;
             q[0] = s->p20;
             q[1] = (void *)0x4B;
-            func_01B0A468(q);
+            EgoChr_play_motion_thunk(q);
             s->state18++;
         }
         break;
@@ -67,13 +67,13 @@ void ego_death_boss_motion_start(OvlSmall *a0, void *a1) {
     arg.p08 = a0;
     EgoTask_init(&arg);
 
-    arg.p00 = &D_01B009E0;
+    arg.p00 = &g_task_tag;
     arg.p04 = a0;
     EgoTaskTag_push_back(&arg);
 
     arg.p00 = a1;
     arg.p04 = (void *)0x4A;
-    func_01B0A468(&arg);
+    EgoChr_play_motion_thunk(&arg);
 
     a0->p20 = a1;
     a0->state18 = 0;

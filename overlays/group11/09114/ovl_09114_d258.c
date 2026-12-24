@@ -124,21 +124,21 @@ typedef union {
     Msg_m70b m70b;
 } Msg60;
 
-extern s32 D_01B00044;
-extern struct Oef2Hdr *D_01B00960;
-extern u8 D_01B00970[];
-extern u8 D_01B009C0[];
-extern s32 D_01B00B78[];
-extern s32 D_01B00B84;
-extern u8 D_01B00CA0[];
-extern u8 D_01B00CC0[];
-extern u8 D_01B00CD0[];
-extern u8 D_01B00D00[];
-extern EgoNode D_01B00F70;
-extern EgoVec D_01B00FF0;
-extern u8 D_01B011D0[];
-extern BlurNode D_01B042B0;
-extern u8 D_01B044F0[];
+extern s32 g_start_state;
+extern struct Oef2Hdr *g_effect_oef2;
+extern u8 g_arc_path_params[];
+extern u8 g_debris_particle_callbacks[];
+extern s32 g_caster_part_bones[];
+extern s32 g_caster_id;
+extern u8 g_root_pos[];
+extern u8 g_root_pos_vec[];
+extern u8 g_ego_unit_scale[];
+extern u8 g_root_rot[];
+extern EgoNode g_scene_root;
+extern EgoVec g_target_org_pos;
+extern u8 g_arc_path_pool[];
+extern BlurNode g_target_blur;
+extern u8 g_caster_chr_draw[];
 typedef struct {
     u8 pad00[0x30];
     float values[4];
@@ -156,9 +156,9 @@ typedef struct {
     u8 pad55[0x0B];
 } PositionLinkOwner;
 
-extern PositionLinkOwner D_01B04510;
-extern PositionLink D_01B04570[2];
-extern u8 D_01B04610[];
+extern PositionLinkOwner g_weapon_arc;
+extern PositionLink g_arc_targets[2];
+extern u8 g_weapon_optpos[];
 typedef struct {
     u8 pad00[0x30];
     float position[4];
@@ -167,27 +167,27 @@ typedef struct {
     float step;
 } PositionTransition;
 
-extern PositionTransition D_01B04650;
-extern JointAttachment D_01B046B0[2];
-extern ModelLight D_01B04970;
-extern ColorTransition D_01B04A30;
-extern EgoChr D_01B04B90;
-extern SceneTranslation D_01B04C30;
-extern EgoVec D_01B04DC0[18];
-extern EgoIVec D_01B05120[];
-extern EgoIVec D_01B05150;
-extern EgoIVec D_01B05180;
-extern EgoIVec D_01B051B0;
-extern AnimationNode D_01B065D0;
-extern AnimationNode D_01B069D0;
-extern ComponentTransformNode D_01B058A0;
-extern ComponentTransformNode D_01B059F0;
-extern AnimationNode D_01B061D0[9];
-extern EgoAncBldDirectional D_01B06AD0;
-extern ResourceNode D_01B0AB50[6];
+extern PositionTransition g_moving_part_pos;
+extern JointAttachment g_bone_mats[2];
+extern ModelLight g_bg_light;
+extern ColorTransition g_scene_flash;
+extern EgoChr g_caster_ego_chr;
+extern SceneTranslation g_arc_waypoint_pos;
+extern EgoVec g_scene_vecs[18];
+extern EgoIVec g_scene_rots[];
+extern EgoIVec g_debris_part_rot;
+extern EgoIVec g_target_reverse_rot;
+extern EgoIVec g_caster_rot;
+extern AnimationNode g_weapon_part;
+extern AnimationNode g_target_offset_part;
+extern ComponentTransformNode g_debris_part_mat;
+extern ComponentTransformNode g_weapon_part_mat;
+extern AnimationNode g_scene_parts[9];
+extern EgoAncBldDirectional g_sprite_burst;
+extern ResourceNode g_scene_ses[6];
 
-extern AnimationPrograms *D_01B1EB7C;
-extern AnimationPrograms *D_01B1EB7C_c62b __asm__("D_01B1EB7C");
+extern AnimationPrograms *g_particle_cfg;
+extern AnimationPrograms *D_01B1EB7C_c62b __asm__("g_particle_cfg");
 
 extern void Ch_MotionSetHokan(struct Chr *, int);
 extern struct Chr *MsGetWeaponHandle(int, int);
@@ -196,62 +196,62 @@ extern void op_et_bindeff(struct Chr *);
 extern int op_oef2_tex_clut_cue_check(s32);
 
 extern void EgoChrDraw_init_simple(void *);
-extern void func_01B0F878(void *);
+extern void EgoChrDraw_free(void *);
 extern void EgoChrDraw_detach(void *);
 extern void EgoAncBld_init_directional(EgoAncBldDirectionalInit *);
 extern void EgoThCst_init(void *);
-extern void func_01B11A98(void *);
-extern void func_01B11C78(void *);
+extern void EgoThCst_free(void *);
+extern void EgoThCst_detach(void *);
 extern void EgoThTgt_init(void *);
 extern void EgoMoveVec_init(void *);
 extern void EgoThTgt_clear_active(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
-extern void func_01B12258(void *);
+extern void EgdBlur2_free(void *);
 extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
-extern void func_01B136B8(void *);
-extern void func_01B13728(void *);
-extern void func_01B137D0(void *);
-extern void func_01B13808(void *);
-extern void func_01B13AA8(void *);
-extern void func_01B13AE0(P5Args *);
-extern void func_01B13B50(void *);
-extern void func_01B13BF8(void *);
-extern void func_01B13CA0(void *);
-extern void func_01B13D80(P5Args *);
-extern void func_01B13E28(void *);
-extern void func_01B13FB0(CharacterNodeInit *);
-extern void func_01B14050(void *);
-extern void func_01B14158(void *);
-extern void func_01B16D50(ModelLightInit *);
+extern void EgoChr_get_scale_thunk(void *);
+extern void EgoChr_set_draw_en_effect_thunk(void *);
+extern void EgoChr_set_draw_situation_thunk(void *);
+extern void EgoChr_set_hide_thunk(void *);
+extern void EgoChr_get_bone_pos_thunk(void *);
+extern void EgoChr_set_pos_thunk(P5Args *);
+extern void EgoChr_play_motion_thunk(void *);
+extern void EgoChr_get_pos_thunk(void *);
+extern void EgoChr_get_center_pos_thunk(void *);
+extern void EgoChr_get_btl_pos_thunk(P5Args *);
+extern void EgoChr_get_ground_pos_thunk(void *);
+extern void EgoChr_init(CharacterNodeInit *);
+extern void EgoChr_restore_thunk(void *);
+extern void EgoChr_detach_thunk(void *);
+extern void EgoBgVal_init(ModelLightInit *);
 extern void EgoBgVal_start_fade(LightFadeSetup *);
 extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 extern void EgoOptpos_init(void *);
-extern void func_01B18468(SceneTranslationInit *);
-extern void func_01B197B8(ComponentTransformInit *);
-extern void func_01B1B070(TransformNodeInit *);
-extern void func_01B1BEE8(ResourceCountdown *);
-extern void func_01B1BF20(ResourceNodeInit *);
-extern void func_01B1C6B0(void *);
-extern void func_01B1C6E8(void *);
-extern void func_01B1C790(AnimationNodeInit *);
-extern void func_01B1C7E0(void *);
+extern void EgoRtPos2_init(SceneTranslationInit *);
+extern void EgoStdMat_init(ComponentTransformInit *);
+extern void EgoBoneMat_init(TransformNodeInit *);
+extern void EgoSe_start_thunk(ResourceCountdown *);
+extern void EgoSe_init(ResourceNodeInit *);
+extern void EgoNdPart_set_delay_thunk(void *);
+extern void EgoNdPart_set_active_thunk(void *);
+extern void EgoNdPart_init(AnimationNodeInit *);
+extern void EgoNdPart_stop_thunk(void *);
 extern void EgoNdPart_free(void *);
 
-/* DEBT(ORDER): Alias D_01B05210 for state 62 transform 11 so GCC does not fold it from p5600 + 8. */
-extern ComponentTransformNode D_01B05210_c62[] __asm__("D_01B05210");
-extern ComponentTransformNode D_01B05210_g05[] __asm__("D_01B05210");
-/* DEBT(FAKE): Separate aliases for D_01B05120 in case 52 so ee-gcc rematerializes all three loads. */
-extern EgoIVec D_01B05120_c52y __asm__("D_01B05120");
-extern EgoIVec D_01B05120_c52z __asm__("D_01B05120");
+/* DEBT(ORDER): Alias g_scene_mats for state 62 transform 11 so GCC does not fold it from p5600 + 8. */
+extern ComponentTransformNode D_01B05210_c62[] __asm__("g_scene_mats");
+extern ComponentTransformNode D_01B05210_g05[] __asm__("g_scene_mats");
+/* DEBT(FAKE): Separate aliases for g_scene_rots in case 52 so ee-gcc rematerializes all three loads. */
+extern EgoIVec D_01B05120_c52y __asm__("g_scene_rots");
+extern EgoIVec D_01B05120_c52z __asm__("g_scene_rots");
 
-extern EgoIVec D_01B05150_c52 __asm__("D_01B05150");
-extern EgoVec D_01B04DC0_c52[] __asm__("D_01B04DC0");
-extern EgoIVec D_01B05150_c52b __asm__("D_01B05150");
-extern u8 D_01B00CA0_c93[] __asm__("D_01B00CA0");
+extern EgoIVec D_01B05150_c52 __asm__("g_debris_part_rot");
+extern EgoVec D_01B04DC0_c52[] __asm__("g_scene_vecs");
+extern EgoIVec D_01B05150_c52b __asm__("g_debris_part_rot");
+extern u8 D_01B00CA0_c93[] __asm__("g_root_pos");
 
-#define p5210 (&D_01B05210[0])
+#define p5210 (&g_scene_mats[0])
 void ixion_summon_scene_task(EgoTaskCall *update)
 {
     register ResourceNode *r_17_1 __asm__("$17");
@@ -320,29 +320,29 @@ void ixion_summon_scene_task(EgoTaskCall *update)
     ComponentTransformNode *p5360;
     u8 *p0ca0_93;
 
-    if (D_01B00044 < 4) {
+    if (g_start_state < 4) {
         return;
     }
 
-    p4f70 = &D_01B04DC0[9];
-    p5600 = &D_01B05210[3];
+    p4f70 = &g_scene_vecs[9];
+    p5600 = &g_scene_mats[3];
     action = update->context;
     p5090 = p4f70 + 6;
-    p62d0 = &D_01B061D0[1];
+    p62d0 = &g_scene_parts[1];
     p50c0 = p4f70 + 7;
     p50f0 = p4f70 + 8;
     p5f30 = p5600 + 7;
-    p4a30 = &D_01B04A30;
-    p44f0 = D_01B044F0;
-    slot7 = &D_01B061D0[7];
-    slot3 = &D_01B061D0[3];
-    p4af0 = &D_01B04AF0;
-    p4b90 = &D_01B04B90;
-    p4cd0 = &D_01B04C80[1];
+    p4a30 = &g_scene_flash;
+    p44f0 = g_caster_chr_draw;
+    slot7 = &g_scene_parts[7];
+    slot3 = &g_scene_parts[3];
+    p4af0 = &g_target_ego_chr;
+    p4b90 = &g_caster_ego_chr;
+    p4cd0 = &g_offset_positions[1];
     p0ca0_93 = D_01B00CA0_c93;
-    p5120 = &D_01B05120[0];
-    p51b0 = &D_01B051B0;
-    p5360 = &D_01B05210[1];
+    p5120 = &g_scene_rots[0];
+    p51b0 = &g_caster_rot;
+    p5360 = &g_scene_mats[1];
 
 retry:
     switch (action->state) {
@@ -350,12 +350,12 @@ retry:
         Msg60 *m;
         SceneTranslation *t;
         ResourceNode *e;
-        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
         m = &m60;
-        m->translation.parent = &D_01B00F70;
+        m->translation.parent = &g_scene_root;
         m60.translation.source = p5600;
-        m60.translation.object = t = &D_01B04C80[0];
-        func_01B18468(&m->translation);
+        m60.translation.object = t = &g_offset_positions[0];
+        EgoRtPos2_init(&m->translation);
         {
             float y = -50.0f;
             t->translation[2] = 70.0f;
@@ -363,34 +363,34 @@ retry:
         }
         {
             ResourceNodeInit *r = &m60.resource70.message;
-            (&m60.resource70)->message.object = e = &D_01B0AB50[0];
-            r->parent = &D_01B00F70;
-            r->source = &D_01B00D30;
-            r->target = D_01B00CA0;
-            (&m60.resource70)->message.resource = D_01B00960;
+            (&m60.resource70)->message.object = e = &g_scene_ses[0];
+            r->parent = &g_scene_root;
+            r->source = &g_root_mat;
+            r->target = g_root_pos;
+            (&m60.resource70)->message.resource = g_effect_oef2;
             t->translation[0] = 0.0f;
             (&m60.resource70)->message.index = 0;
-            func_01B1BF20(r);
+            EgoSe_init(r);
         }
         m60.countdown.object = e;
         m60.countdown.frames = 0;
         e->flags |= 6;
-        func_01B1BEE8(&m->countdown);
-        (&m60.lightInit)->object = &D_01B04970;
+        EgoSe_start_thunk(&m->countdown);
+        (&m60.lightInit)->object = &g_bg_light;
         (&m->lightInit)->parent = &D_01B00FB0;
-        func_01B16D50(&m->lightInit);
+        EgoBgVal_init(&m->lightInit);
         action->state = 10;
     }
     case 10: {
         Msg60 *m = &m60;
-        D_01B04970.factors[3] = 0.5f;
-        D_01B04970.factors[2] = 0.5f;
-        D_01B04970.factors[1] = 0.5f;
-        D_01B04970.factors[0] = 0.5f;
-        D_01B04970.color[2] = 0.5f;
-        D_01B04970.color[1] = 0.5f;
-        D_01B04970.color[0] = 0.5f;
-        (&m60.light)->object = &D_01B04970;
+        g_bg_light.factors[3] = 0.5f;
+        g_bg_light.factors[2] = 0.5f;
+        g_bg_light.factors[1] = 0.5f;
+        g_bg_light.factors[0] = 0.5f;
+        g_bg_light.color[2] = 0.5f;
+        g_bg_light.color[1] = 0.5f;
+        g_bg_light.color[0] = 0.5f;
+        (&m60.light)->object = &g_bg_light;
         (&m->light)->rate = 0.02f;
         (&m60.light)->mode = 0;
         EgoBgVal_start_fade(&m->light);
@@ -403,8 +403,8 @@ retry:
         break;
 
     case 12:
-        if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            EgoVec *pos = &D_01B04DC0[9];
+        if (MsEffectCheckMotion(g_target_ids) != 0) {
+            EgoVec *pos = &g_scene_vecs[9];
             Msg60 *m;
             Msg60 *m2;
             EgoNode *f70;
@@ -416,20 +416,20 @@ retry:
             EgoVec *t17;
             AnimationNode *particle;
             ComponentTransformNode *xf;
-            MsEffectSetMotion(D_01B00B90, 0xD9);
-            f70 = &D_01B00F70;
+            MsEffectSetMotion(g_target_ids, 0xD9);
+            f70 = &g_scene_root;
             m = (Msg60 *)(vec50 + 8);
             m60.m70.p0 = pos;
-            xf4 = &D_01B05210[4];
-            c80 = &D_01B04C80[0];
+            xf4 = &g_scene_mats[4];
+            c80 = &g_offset_positions[0];
             m->p.p4 = f70;
-            func_01B17A08(m);
+            EgoVec_init(m);
             {
                 float cz;
                 float f45;
                 float cy;
                 float cx;
-                rot = &D_01B051B0;
+                rot = &g_caster_rot;
                 *(float *)&pos->v.w = 1.0f;
                 cz = c80->translation[2]; f45 = 45.0f; cz += f45;
                 cy = c80->translation[1] + 5.0f;
@@ -443,13 +443,13 @@ retry:
             }
             *(EgoIVec**)&m60.m70.p0 = rot;
             (&m->p)->p4 = f70;
-            func_01B18B00(m);
+            EgoIVec_init(m);
             rot->v.y = 0;
             *(volatile s32 *)&rot->v.x = -0x1800;
             *(volatile s32 *)&rot->v.z = 0;
             ((volatile Msg_m70 *)&m60.m70)->p0 = t23; /* DEBT(FAKE): volatile cast steers store order */
             m->p.p4 = f70;
-            func_01B17A08(m);
+            EgoVec_init(m);
             {
                 EgoVec *scale = t23;
 
@@ -460,35 +460,35 @@ retry:
                 m60.component70.message.position = pos;
                 m60.component70.message.componentData = p5600;
             }
-            func_01B197B8(&m->component);
+            EgoStdMat_init(&m->component);
             m->characterInit.parent = f70;
             m60.m70c.characterInit.object = p4b90;
-            m60.m70c.characterInit.characterId = D_01B00B84;
+            m60.m70c.characterInit.characterId = g_caster_id;
             m60.m70c.characterInit.flags = 0;
-            func_01B13FB0(&m->characterInit);
+            EgoChr_init(&m->characterInit);
             m60.m70.p0 = p4b90;
             m60.m70.p4 = xf4;
-            func_01B138B0(m);
+            EgoChr_set_org_mtx_thunk(m);
             m60.m70b.p0 = p4b90;
             m60.m70b.b4 = 0xFF;
-            func_01B137D0(m);
+            EgoChr_set_draw_situation_thunk(m);
             m60.m70.p0 = p4b90;
             m60.m70.p4 = 0;
-            func_01B13728(m);
+            EgoChr_set_draw_en_effect_thunk(m);
             m60.m70w1.p0 = p4b90;
             m->w.w4 = 0xB0;
-            func_01B13B50(m);
+            EgoChr_play_motion_thunk(m);
             m60.m70.p0 = p4b90;
             m60.m70.p4 = &pos[1].v;
-            func_01B136B8(m);
+            EgoChr_get_scale_thunk(m);
             m2 = &m60;
             m60.p.p0 = t20;
-            particle = &D_01B061D0[0];
+            particle = &g_scene_parts[0];
             (&m2->p)->p4 = f70;
-            func_01B17A08(m2);
+            EgoVec_init(m2);
             m60.p.p4 = &t20->v;
             m60.p.p0 = p4af0;
-            func_01B13CA0(m2);
+            EgoChr_get_center_pos_thunk(m2);
             t20->v.w = 1.0f;
             vec40[0] = -0.5f;
             vec40[1] = 0.0f;
@@ -496,33 +496,33 @@ retry:
             vec40[2] = 0.0f;
             vec40[3] = 1.0f;
             sceVu0CopyMatrix(mat00, p5600->matrix);
-            sceVu0CopyVector(&mat00[12], D_01B00CC0);
+            sceVu0CopyVector(&mat00[12], g_root_pos_vec);
             sceVu0ApplyMatrix(vec40, mat00, vec40);
             m60.p.p0 = t17;
             (&m2->p)->p4 = f70;
             t20->v.x += vec40[0];
             t20->v.z += vec40[2];
-            func_01B17A08(m2);
-            xf = &D_01B05210[0];
+            EgoVec_init(m2);
+            xf = &g_scene_mats[0];
             ((EgoTransformCommand *)&m60.transform)->object = xf;
             ((EgoTransformCommand *)&m60.transform)->scale = t17;
             t17->v.x = 1.0f;
             t17->v.w = 0.175f;
             (&m2->transform)->parent = f70;
-            (&m2->transform)->componentData = &D_01B00D30;
+            (&m2->transform)->componentData = &g_root_mat;
             (&m60.transform)->position = t20;
             (&m60.transform)->rotation = p5120;
             t17->v.y = 1.0f;
             t17->v.z = 1.0f;
-            func_01B197B8(&m2->component);
+            EgoStdMat_init(&m2->component);
             (&m60.particle)->object = particle;
             xf->state = 1;
             (&m2->particle)->parent = &D_01B00FB0;
             (&m60.particle)->transform = xf;
-            (&m60.particle)->resource = D_01B1EB7C;
+            (&m60.particle)->resource = g_particle_cfg;
             (&m2->particle)->data = D_01B1EB50;
             (&m60.particle)->index = 0;
-            func_01B1C790(&m2->particle);
+            EgoNdPart_init(&m2->particle);
             action->stateFrames = 0;
             action->state = 30;
         }
@@ -531,26 +531,26 @@ retry:
     case 30:
         if (action->stateFrames >= 80) {
             Msg60 *m = &m60;
-            EgoVec *pos = &D_01B04DC0[2];
-            ComponentTransformNode *xf = &D_01B05210[1];
-            AnimationNode *particle = &D_01B061D0[1];
+            EgoVec *pos = &g_scene_vecs[2];
+            ComponentTransformNode *xf = &g_scene_mats[1];
+            AnimationNode *particle = &g_scene_parts[1];
             EgoVec *scale;
             ResourceNode *effect;
             m60.p.p0 = pos;
             D_01B0ACA8.camera.state = 160;
-            (&m->p)->p4 = &D_01B00F70;
-            func_01B17A08(m);
+            (&m->p)->p4 = &g_scene_root;
+            EgoVec_init(m);
             m60.p.p4 = &pos->v;
             m60.p.p0 = p4af0;
-            func_01B13BF8(m);
+            EgoChr_get_pos_thunk(m);
             scale = pos + 1;
             *(volatile float *)&pos->v.w = 1.0f;
             m60.p.p0 = scale;
-            ((volatile Msg_p_09114_d258 *)&m->p)->p4 = &D_01B00F70; /* DEBT(FAKE): volatile cast steers store order */
+            ((volatile Msg_p_09114_d258 *)&m->p)->p4 = &g_scene_root; /* DEBT(FAKE): volatile cast steers store order */
             pos->v.y -= 3.0f;
-            func_01B17A08(m);
+            EgoVec_init(m);
             {
-                ComponentTransformNode *data = &D_01B00D30;
+                ComponentTransformNode *data = &g_root_mat;
                 EgoIVec *angles = p5120;
                 ((EgoTransformCommand *)&m60.transform)->object = xf;
                 ((EgoTransformCommand *)&m60.transform)->scale = scale;
@@ -561,33 +561,33 @@ retry:
                 (&m60.transform)->rotation = angles;
                 scale->v.y = 1.0f;
                 scale->v.x = 1.0f;
-                (&m->transform)->parent = &D_01B00F70;
+                (&m->transform)->parent = &g_scene_root;
             }
-            func_01B197B8(&m->component);
+            EgoStdMat_init(&m->component);
             m60.particle.object = particle;
             xf->state = 1;
             (&m->particle)->parent = &D_01B00FB0;
-            (&m60.particle)->resource = D_01B1EB7C;
+            (&m60.particle)->resource = g_particle_cfg;
             (&m->particle)->data = D_01B1EB50;
             (&m60.particle)->transform = xf;
             (&m->particle)->index = 1;
-            func_01B1C790(&m->particle);
+            EgoNdPart_init(&m->particle);
             {
-                struct Oef2Hdr *res30 = *(struct Oef2Hdr *volatile *)&D_01B00960; /* DEBT(FAKE): volatile read steers load order */
-                ((volatile ResourceNodeInit *)&m->resource)->parent = &D_01B00F70; /* DEBT(FAKE): volatile cast steers store order */
+                struct Oef2Hdr *res30 = *(struct Oef2Hdr *volatile *)&g_effect_oef2; /* DEBT(FAKE): volatile read steers load order */
+                ((volatile ResourceNodeInit *)&m->resource)->parent = &g_scene_root; /* DEBT(FAKE): volatile cast steers store order */
                 m60.resource.source = xf;
-                effect = &D_01B0AB50[1];
-                m->resource.target = D_01B00CA0;
+                effect = &g_scene_ses[1];
+                m->resource.target = g_root_pos;
                 /* DEBT(ORDER): Finish setting the resource target before the remaining message fields. */
                 __asm__("" : "+m"(m->resource.target));
                 m60.resource.resource = res30;
                 m->resource.index = 1;
                 m60.resource.object = effect;
             }
-            func_01B1BF20(&m->resource);
+            EgoSe_init(&m->resource);
             m60.countdown.object = effect;
             m60.countdown.frames = 0;
-            func_01B1BEE8(&m->countdown);
+            EgoSe_start_thunk(&m->countdown);
             action->stateFrames = 0;
             action->state++;
         }
@@ -595,7 +595,7 @@ retry:
 
     case 31:
         if (action->stateFrames >= 80) {
-            MsEffectSetMotion(D_01B00B90, 0xDA);
+            MsEffectSetMotion(g_target_ids, 0xDA);
             action->state++;
         }
         break;
@@ -604,15 +604,15 @@ retry:
         if (action->stateFrames >= 90) {
             Msg60 *command = &m60;
             r_2.p = &D_01B00FB0;
-            r_5.p = &D_01B00D30;
-            m60.blur.position = D_01B04DC0;
+            r_5.p = &g_root_mat;
+            m60.blur.position = g_scene_vecs;
             command->blur.parent = r_2.p;
             command->blur.transform = r_5.p;
             /* DEBT(ORDER): Keep the fade pointer live while the object store fills the call delay slot. */
             __asm__("" : "+r"(command));
-            m60.blur.object = &D_01B042B0;
+            m60.blur.object = &g_target_blur;
             EgdBlur2_init(&m60.blur);
-            START_BLUR_FADE(m60, command, colorFade, &D_01B042B0, ego_color_scalar_fade_start, 0.05f);
+            START_BLUR_FADE(m60, command, colorFade, &g_target_blur, ego_color_scalar_fade_start, 0.05f);
             action->state = 60;
         }
         break;
@@ -650,8 +650,8 @@ retry:
             action->state++;
         }
     case 61:
-        if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            MsEffectSetMotion(D_01B00B90, 0xDB);
+        if (MsEffectCheckMotion(g_target_ids) != 0) {
+            MsEffectSetMotion(g_target_ids, 0xDB);
             action->state++;
         }
         break;
@@ -682,19 +682,19 @@ retry:
             m->color.repetitions = 1;
             EgoFlash_start_fade(&m->color);
             r_f20 = 1.0f;
-            m90 = &D_01B042B0;
+            m90 = &g_target_blur;
             EgoThTgt_clear_active(&m90);
-            r_21_p = &D_01B00F70;
+            r_21_p = &g_scene_root;
             m60.p.p0 = p50c0;
             m->p.p4 = r_21_p;
-            func_01B17A08(m);
+            EgoVec_init(m);
             *(volatile float *)&p50c0->v.z = -5.0f;
             *(volatile float *)&p50c0->v.x = black;
             *(volatile float *)&p50c0->v.w = r_f20;
             p50c0->v.y = black;
             *(void *volatile *)&m60.p.p0 = p50f0;
             m->p.p4 = r_21_p;
-            func_01B17A08(m);
+            EgoVec_init(m);
             {
                 r_6 = &D_01B05210_g05[3];
                 *(volatile float *)&p50f0->v.z = r_f20;
@@ -703,7 +703,7 @@ retry:
                 ((volatile ComponentTransformInit *)&m60.component)->componentData = r_6; /* DEBT(FAKE): volatile cast steers store order */
             }
             {
-                u8 *rot = D_01B00D00;
+                u8 *rot = g_root_rot;
                 m->component.rotation = rot;
             }
             {
@@ -721,14 +721,14 @@ retry:
                     m60.component.object = obj;
                 }
                 m->component.parent = r_21_p;
-                func_01B197B8(&arg62->component);
+                EgoStdMat_init(&arg62->component);
             }
             {
                 /* DEBT(ORDER): Reserve v0 without emitting a load during particle setup. */
                 __asm__ volatile("" : "=r"(r_2));
-                r_3.p = D_01B1EB7C;
-                r_5.p = &D_01B05210[11];
-                r_6 = &D_01B069D0;
+                r_3.p = g_particle_cfg;
+                r_5.p = &g_scene_mats[11];
+                r_6 = &g_target_offset_part;
                 ((ComponentTransformNode *)r_5.p)->state = 1;
                 m60.particle.object = r_6;
                 m60.particle.transform = r_5.p;
@@ -741,14 +741,14 @@ retry:
                 __asm__("" : "+r"(r_4));
                 m->particle.parent = &D_01B00FB0;
                 m->particle.data = D_01B1EB50;
-                func_01B1C790(&((Msg60 *)r_4)->particle);
+                EgoNdPart_init(&((Msg60 *)r_4)->particle);
             }
             {
-                AnimationNode *particle = &D_01B061D0[0];
+                AnimationNode *particle = &g_scene_parts[0];
                 ComponentTransformNode *transform = p5210;
-                EgoVec *target = (EgoVec *)D_01B04610;
-                EgoVec *scale = &D_01B04DC0[1];
-                m60.pwp.p8 = MsGetWeaponHandle(D_01B00B90, 0);
+                EgoVec *target = (EgoVec *)g_weapon_optpos;
+                EgoVec *scale = &g_scene_vecs[1];
+                m60.pwp.p8 = MsGetWeaponHandle(g_target_ids, 0);
                 m->pwp.p4 = r_21_p;
                 m->pwp.wC = 14;
                 m60.pwp.p0 = target;
@@ -756,7 +756,7 @@ retry:
                 m94 = particle;
                 EgoNdPart_free(&m94);
                 m98 = particle;
-                func_01B1C7E0(&m98);
+                EgoNdPart_stop_thunk(&m98);
                 {
                     float f025;
                     r_2.p = D_01B1EB7C_c62b;
@@ -773,7 +773,7 @@ retry:
                     m->particle.data = D_01B1EB50;
                     m->particle.index = r_3.i;
                 }
-                func_01B1C790(&m->particle);
+                EgoNdPart_init(&m->particle);
             }
             action->stateFrames = 0;
             action->state = 50;
@@ -789,8 +789,8 @@ retry:
 
     case 51:
         if (action->stateFrames >= 30) {
-            op_oef2_tex_clut_cue_multi(D_01B00960, 10, 11, 2);
-            MsEffectSetMotion(D_01B00B90, 0xDC);
+            op_oef2_tex_clut_cue_multi(g_effect_oef2, 10, 11, 2);
+            MsEffectSetMotion(g_target_ids, 0xDC);
             action->stateFrames = 0;
             action->state++;
         }
@@ -799,7 +799,7 @@ retry:
     case 52:
         if (action->stateFrames >= 33) {
             Msg60 *m;
-            u8 *pos4610 = D_01B04610;
+            u8 *pos4610 = g_weapon_optpos;
             EgoIVec *rot;
             AnimationNode *particle;
             EgoNode *f70;
@@ -816,19 +816,19 @@ retry:
             ComponentTransformNode *transform;
             float f1;
             float f06;
-            r_18_p = &D_01B04DC0[0];
-            r_20_p = &D_01B05210[2];
-            rot = &D_01B05180;
-            particle = &D_01B061D0[2];
+            r_18_p = &g_scene_vecs[0];
+            r_20_p = &g_scene_mats[2];
+            rot = &g_target_reverse_rot;
+            particle = &g_scene_parts[2];
             baseNode = p5210;
-            position = &D_01B04DC0[6];
-            rot2 = &D_01B05150;
-            scale3 = &D_01B04DC0[7];
-            transform = &D_01B058A0;
+            position = &g_scene_vecs[6];
+            rot2 = &g_debris_part_rot;
+            scale3 = &g_scene_vecs[7];
+            transform = &g_debris_part_mat;
             sceVu0CopyVector(&((EgoVec *)r_18_p)->v, pos4610 + 0x20);
             r_19_p = (EgoVec *)r_18_p + 4;
             f1 = 1.0f;
-            f70 = &D_01B00F70;
+            f70 = &g_scene_root;
             m = &m60;
             /* DEBT(ORDER): Prepare unit scale and the parent before the vector command. */
             __asm__("" : "+f"(f1), "+r"(f70));
@@ -842,7 +842,7 @@ retry:
                 __asm__("" : "+r"(arg7a) : "f"(f06));
                 m->p.p4 = f70;
                 scale2 = (EgoVec *)r_18_p + 11;
-                func_01B17A08(arg7a);
+                EgoVec_init(arg7a);
             }
             *(float *)&((EgoVec *)r_19_p)->v.x = f1;
             /* DEBT(ORDER): Form the second scale address after storing the first X component. */
@@ -852,7 +852,7 @@ retry:
             *(float *)&((EgoVec *)r_19_p)->v.w = f06;
             (&m60.p)->p0 = rot;
             m->p.p4 = f70;
-            func_01B18B00(m);
+            EgoIVec_init(m);
             {
                 s32 y;
                 s32 z;
@@ -871,7 +871,7 @@ retry:
                 *(volatile s32 *)&rot->v.y = (s32)((u32)y + halfTurn);
                 *(volatile s32 *)&rot->v.z = z;
             }
-            d30 = &D_01B00D30;
+            d30 = &g_root_mat;
             /* DEBT(ORDER): Publish the scale pointer before setting componentData. */
             ((volatile ComponentTransformInit *)&m60.component)->scale = r_19_p;
             m->component.componentData = d30;
@@ -879,10 +879,10 @@ retry:
             m->component.parent = f70;
             m60.component.position = r_18_p;
             m60.component.rotation = rot;
-            xf6 = &D_01B059F0;
-            func_01B197B8(&m->component);
+            xf6 = &g_weapon_part_mat;
+            EgoStdMat_init(&m->component);
             {
-                AnimationPrograms *programs = D_01B1EB7C;
+                AnimationPrograms *programs = g_particle_cfg;
                 r_2.i = 6;
                 eb50 = D_01B1EB50;
                 m60.particle.resource = programs;
@@ -893,10 +893,10 @@ retry:
                 m60.particle.transform = r_20_p;
                 m->particle.data = eb50;
             }
-            func_01B1C790(&m->particle);
+            EgoNdPart_init(&m->particle);
             m60.p.p0 = scale2;
             m->p.p4 = f70;
-            func_01B17A08(m);
+            EgoVec_init(m);
             /* DEBT(ORDER): Set the object and uniform scale before the three axis stores. */
             m60.component.object = xf6;
             *(volatile float *)&scale2->v.w = f06;
@@ -907,11 +907,11 @@ retry:
             scale2->v.x = f1;
             m->component.parent = f70;
             m60.component.position = pos4610;
-            m->component.rotation = D_01B00D00;
-            func_01B197B8(&m->component);
+            m->component.rotation = g_root_rot;
+            EgoStdMat_init(&m->component);
             {
-                AnimationPrograms *programs = D_01B1EB7C;
-                r_4 = &D_01B065D0;
+                AnimationPrograms *programs = g_particle_cfg;
+                r_4 = &g_weapon_part;
                 r_5.p = xf6;
                 /* DEBT(ORDER): Prepare the transform address before finishing the slot address. */
                 __asm__("" : "+r"(programs) : "r"(r_5.p));
@@ -924,9 +924,9 @@ retry:
                 m->particle.data = eb50;
                 m->particle.parent = &D_01B00FB0;
             }
-            func_01B1C790(&m->particle);
-            m60.p.p8 = &D_01B04C80[0];
-            r_21_p = &D_01B04650;
+            EgoNdPart_init(&m->particle);
+            m60.p.p8 = &g_offset_positions[0];
+            r_21_p = &g_moving_part_pos;
             m60.p.p0 = r_21_p;
             m->p.p4 = f70;
             EgoMoveVec_init(m);
@@ -947,7 +947,7 @@ retry:
                 m60.p.p0 = trailPosition;
             }
             m->p.p4 = f70;
-            func_01B17A08(m);
+            EgoVec_init(m);
             {
                 float five = 5.0f;
                 EgoIVec *angle;
@@ -963,7 +963,7 @@ retry:
                 *(volatile float *)&((EgoVec *)r_3.p)->v.w = f1;
                 *(void**)&m60.p.p0 = angle;
                 m->p.p4 = f70;
-                func_01B18B00(arg981);
+                EgoIVec_init(arg981);
             }
             {
                 r_6 = &D_01B05150_c52b;
@@ -978,7 +978,7 @@ retry:
                 r_2.p = &D_01B04DC0_c52[7];
                 *(EgoVec *volatile *)&m60.p.p0 = r_2.p;
                 m->p.p4 = f70;
-                func_01B17A08(r_4);
+                EgoVec_init(r_4);
             }
             {
                 ComponentTransformNode *source;
@@ -997,35 +997,35 @@ retry:
                 *(volatile float *)&trailScale->v.x = f1;
                 (&m->component)->parent = f70;
             }
-            func_01B197B8(&m->component);
+            EgoStdMat_init(&m->component);
             {
                 /* DEBT(ORDER): Keep the trail activation, resource, transform, data,
                  * index, object, and parent stores in exact retail order. */
                 AnimationNodeInit *msg = &m60.particle;
                 int idx7 = 7;
                 *(volatile u8 *)&transform->state = 1;
-                ((volatile AnimationNodeInit *)&m60.particle)->resource = D_01B1EB7C; /* DEBT(FAKE): volatile cast steers store order */
+                ((volatile AnimationNodeInit *)&m60.particle)->resource = g_particle_cfg; /* DEBT(FAKE): volatile cast steers store order */
                 m60.particle.transform = transform;
                 msg->data = eb50;
                 m->particle.index = idx7;
                 m60.particle.object = trail;
                 m->particle.parent = &D_01B00FB0;
             }
-            func_01B1C790(&m->particle);
-            trail->pE0 = D_01B009C0;
+            EgoNdPart_init(&m->particle);
+            trail->pE0 = g_debris_particle_callbacks;
             (&m60.w)->p0 = trail;
             (&m->w)->w4 = 0x21;
-            func_01B1C6B0(m);
+            EgoNdPart_set_delay_thunk(m);
             __asm__("" : "+m"(m60.w.p0) : "X"(p0ca0_93) : "$17", "$18");
             {
-                JointAttachment *joint = &D_01B046B0[0];
-                PositionLink *link = D_01B04570;
-                PositionLinkOwner *owner = &D_01B04510;
-                u8 *pool = D_01B011D0;
-                u8 *p970 = D_01B00970;
-                u8 *pos52 = D_01B00CA0;
-                u8 *scl52 = D_01B00CD0;
-                u8 *rot52 = D_01B00D00;
+                JointAttachment *joint = &g_bone_mats[0];
+                PositionLink *link = g_arc_targets;
+                PositionLinkOwner *owner = &g_weapon_arc;
+                u8 *pool = g_arc_path_pool;
+                u8 *p970 = g_arc_path_params;
+                u8 *pos52 = g_root_pos;
+                u8 *scl52 = g_ego_unit_scale;
+                u8 *rot52 = g_root_rot;
                 /* DEBT(ORDER): Prepare all three component addresses before writing the joint command. */
                 __asm__("" : "+r"(pos52), "+r"(scl52), "+r"(rot52) : : "$4");
                 m->joint.position = pos52;
@@ -1033,9 +1033,9 @@ retry:
                 (&m->joint)->scale = scl52;
                 *(ComponentTransformNode**)&m60.joint.object = (ComponentTransformNode *)&joint->transform.node;
                 (&m->joint)->parent = f70;
-                func_01B1B070(&m->joint);
+                EgoBoneMat_init(&m->joint);
                 /* DEBT(ORDER): Store the weapon handle before clearing its joint index. */
-                ((volatile JointAttachment *)joint)->transform.character = MsGetWeaponHandle(D_01B00B90, 0);
+                ((volatile JointAttachment *)joint)->transform.character = MsGetWeaponHandle(g_target_ids, 0);
                 (&m->p)->p4 = f70;
                 m60.p.p8 = r_21_p;
                 ((volatile JointAttachment *)joint)->transform.joint = 0;
@@ -1069,13 +1069,13 @@ retry:
         break;
 
     case 40:
-        if (op_oef2_tex_clut_cue_check(2) == 0 && D_01B04650.progress >= 1.0f) {
+        if (op_oef2_tex_clut_cue_check(2) == 0 && g_moving_part_pos.progress >= 1.0f) {
             Msg60 *command;
             ComponentTransformNode *xf = p5360;
-            AnimationNode *particle = &D_01B061D0[0];
+            AnimationNode *particle = &g_scene_parts[0];
             EgoNode *f70;
             SceneTranslation *c30;
-            PositionLinkOwner *owner = &D_01B04510;
+            PositionLinkOwner *owner = &g_weapon_arc;
 
             m9C = particle;
             /* DEBT(ORDER): Materialize xf in s7 before the first release call and keep &m9C in its delay slot. */
@@ -1084,32 +1084,32 @@ retry:
             /* DEBT(ORDER): Load 0.5f into f20 after the first release call without hoisting attachment or f70. */
             __asm__ volatile("" : "=f"(r_f20) : "0"(0.5f));
             mA0 = particle;
-            func_01B1C7E0(&mA0);
+            EgoNdPart_stop_thunk(&mA0);
             particle++;
-            r_18_p = &D_01B046B0[1];
-            f70 = &D_01B00F70;
+            r_18_p = &g_bone_mats[1];
+            f70 = &g_scene_root;
             command = &m60;
             m60.joint.object = &((JointAttachment *)r_18_p)->transform.node;
-            (&command->joint)->position = D_01B00CA0;
-            (&command->joint)->rotation = D_01B00D00;
-            (&command->joint)->scale = D_01B00CD0;
+            (&command->joint)->position = g_root_pos;
+            (&command->joint)->rotation = g_root_rot;
+            (&command->joint)->scale = g_ego_unit_scale;
             (&command->joint)->parent = f70;
-            func_01B1B070(&command->joint);
+            EgoBoneMat_init(&command->joint);
             ((JointAttachment *)r_18_p)->transform.joint = 0x72;
             ((JointAttachment *)r_18_p)->transform.character = p4b90->chr;
             m60.translation.object = p4cd0;
             (&command->translation)->parent = f70;
             m60.translation.source = &((JointAttachment *)r_18_p)->transform.node;
-            func_01B18468(&command->translation);
+            EgoRtPos2_init(&command->translation);
             *(float *)&p4cd0->translation[1] = 5.0f;
             /* DEBT(ORDER): Keep the joint pointer in s2 until the first translation call. */
             __asm__("" : "+r"(r_18_p));
             r_18_p = (JointAttachment *)r_18_p - 1;
             ((SceneTranslationInit *)&m60.translation)->source = &((JointAttachment *)r_18_p)->transform.node;
             *(float *)&p4cd0->translation[0] = r_f20;
-            c30 = &D_01B04C30;
+            c30 = &g_arc_waypoint_pos;
             *(float *)&p4cd0->translation[2] = 0.0f;
-            r_20_p = D_01B04570;
+            r_20_p = g_arc_targets;
             (&m60.translation)->object = c30;
             {
                 /* DEBT(REG): Stage the parent in a0 to leave the link calculation in the
@@ -1117,8 +1117,8 @@ retry:
                 EgoNode *parent = f70;
                 (&command->translation)->parent = parent;
             }
-            r_19_p = &D_01B04570[1];
-            func_01B18468(&command->translation);
+            r_19_p = &g_arc_targets[1];
+            EgoRtPos2_init(&command->translation);
             c30->translation[1] = 0.0f;
             *(float *)&c30->translation[0] = 50.0f;
             *(s32 *)&c30->translation[2] = 0;
@@ -1143,22 +1143,22 @@ retry:
                 ((PositionLink *)r_20_p)->source = p4cd0;
                 m60.b.b5 = flag;
                 m60.b.p0 = xf;
-                func_01B19840(command);
+                EgoStdMat_visit_thunk(command);
             }
             m60.particle.object = particle;
             (&command->particle)->parent = &D_01B00FB0;
             (&m60.particle)->transform = xf;
-            (&m60.particle)->resource = D_01B1EB7C;
+            (&m60.particle)->resource = g_particle_cfg;
             (&command->particle)->data = D_01B1EB50;
             (&command->particle)->index = 4;
-            func_01B1C790(&command->particle);
+            EgoNdPart_init(&command->particle);
             action->state++;
         }
         break;
 
     case 41:
-        if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            MsEffectSetMotion(D_01B00B90, 0xDD);
+        if (MsEffectCheckMotion(g_target_ids) != 0) {
+            MsEffectSetMotion(g_target_ids, 0xDD);
             action->stateFrames = 0;
             action->state = 70;
         }
@@ -1169,24 +1169,24 @@ retry:
             struct Oef2Hdr *header;
             D_01B0ACA8.camera.state = 700;
             op_et_bindeff(p4b90->chr);
-            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
-            header = D_01B00960;
+            TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+            header = g_effect_oef2;
             {
                 ResourceNodeInit *message = &m60.resource;
                 int index = 2;
-                r_5.p = &D_01B04C80[0];
-                r_17_1 = &D_01B0AB50[2];
-                message->parent = &D_01B00F70;
-                message->source = &D_01B00D30;
+                r_5.p = &g_offset_positions[0];
+                r_17_1 = &g_scene_ses[2];
+                message->parent = &g_scene_root;
+                message->source = &g_root_mat;
                 (&m60.resource)->target = r_5.p;
                 (&m60.resource)->resource = header;
                 message->index = index;
                 message->object = r_17_1;
-                func_01B1BF20(message);
+                EgoSe_init(message);
             }
             m60.countdown.object = r_17_1;
             m60.countdown.frames = 0;
-            func_01B1BEE8(&m60.countdown);
+            EgoSe_start_thunk(&m60.countdown);
             action->state++;
         }
         break;
@@ -1196,19 +1196,19 @@ retry:
             Msg60 *initial = &m60;
             m60.p.p4 = 0;
             m60.p.p0 = p4b90;
-            func_01B13808(initial);
+            EgoChr_set_hide_thunk(initial);
             __asm__("" : "+r"(initial));
             {
                 Msg60 *m = &m60;
                 m60.w.p0 = p4b90;
                 m->w.w4 = 1;
-                func_01B13728(m);
+                EgoChr_set_draw_en_effect_thunk(m);
                 m60.p.p0 = p5090;
-                m->p.p4 = &D_01B00F70;
-                func_01B17A08(m);
-                (&m->component)->parent = &D_01B00F70;
+                m->p.p4 = &g_scene_root;
+                EgoVec_init(m);
+                (&m->component)->parent = &g_scene_root;
                 p5090->v.w = 0.060000002f;
-                (&m->component)->componentData = &D_01B00D30;
+                (&m->component)->componentData = &g_root_mat;
                 m60.component.position = p4cd0;
                 m60.component.rotation = p5120;
                 p5090->v.x = 1.0f;
@@ -1216,14 +1216,14 @@ retry:
                 p5090->v.z = 1.0f;
                 m60.component.scale = p5090;
                 m60.component.object = p5f30;
-                func_01B197B8(&m->component);
+                EgoStdMat_init(&m->component);
                 {
                     int index;
                     AnimationPrograms *programs;
                     AnimationNode *node = slot7;
                     /* DEBT(FAKE): Keep slot7 rematerialized in a0. */
                     __asm__("" : : "r"(p5f30));
-                    programs = D_01B1EB7C;
+                    programs = g_particle_cfg;
                     p5f30->state = 1;
                     m60.particle.object = node;
                     m->particle.parent = &D_01B00FB0;
@@ -1233,7 +1233,7 @@ retry:
                     m->particle.data = D_01B1EB50;
                     m->particle.index = index;
                 }
-                func_01B1C790(&m->particle);
+                EgoNdPart_init(&m->particle);
             }
             action->zStep = 1.0f;
             action->yStep = 0.01f;
@@ -1248,7 +1248,7 @@ retry:
     case 73:
         action->zStep *= 0.95f;
         {
-            EgoVec *p73 = &D_01B04DC0[9];
+            EgoVec *p73 = &g_scene_vecs[9];
             p73->v.z -= action->zStep;
         }
         if (action->stateFrames >= 116) {
@@ -1262,7 +1262,7 @@ retry:
         Msg60 *m = &m60;
         m60.w.p0 = p4af0;
         m->w.w4 = 0xDE;
-        func_01B13B50(m);
+        EgoChr_play_motion_thunk(m);
     }
         D_01B0ACA8.camera.state = 170;
         action->stateFrames = 0;
@@ -1276,11 +1276,11 @@ retry:
             m60.p.p4 = 0;
             /* DEBT(ORDER): Keep &m60 in a0 after the p0 store instead of hoisting s0. */
             __asm__("" : "+r"(c1) : "m"(m60.p.p0));
-            func_01B1C6E8(c1);
+            EgoNdPart_set_active_thunk(c1);
             {
                 m60.p.p4 = 0;
                 m60.p.p0 = slot3;
-                func_01B1C6E8(&m60);
+                EgoNdPart_set_active_thunk(&m60);
             }
             action->state++;
         }
@@ -1300,27 +1300,27 @@ retry:
 
     case 101:
         if (action->stateFrames > 0) {
-            D_01B00FF0.v.x = 0.0f;
-            D_01B00FF0.v.y = -50.0f;
-            D_01B00FF0.v.z = -50.0f;
-            MsEffectSetMotion(D_01B00B90, 0xDF);
+            g_target_org_pos.v.x = 0.0f;
+            g_target_org_pos.v.y = -50.0f;
+            g_target_org_pos.v.z = -50.0f;
+            MsEffectSetMotion(g_target_ids, 0xDF);
             {
                 Msg60 *command = &m60;
                 m60.w.p0 = p62d0;
                 (&command->w)->w4 = 1;
-                func_01B1C6E8(command);
+                EgoNdPart_set_active_thunk(command);
                 m60.w.p0 = slot3;
                 (&command->w)->w4 = 1;
-                func_01B1C6E8(command);
+                EgoNdPart_set_active_thunk(command);
             }
-            MsEffectSetMotion(D_01B00B84, 0xB1);
+            MsEffectSetMotion(g_caster_id, 0xB1);
             action->state++;
         }
         break;
 
     case 102:
         if (action->stateFrames >= 12) {
-            SceneTranslation *c80 = &D_01B04C80[0];
+            SceneTranslation *c80 = &g_offset_positions[0];
             Msg60 *command = &m60;
             EgoAncBldDirectional *emitter;
             ResourceNode *effect;
@@ -1328,7 +1328,7 @@ retry:
             command->emitter.parent = owner;
             r_5.p = p5600->matrix[2];
             r_3.p = &c80->node.v;
-            emitter = &D_01B06AD0;
+            emitter = &g_sprite_burst;
             m60.emitter.object = emitter;
             m60.emitter.origin = r_3.p;
             m60.emitter.velocity = r_5.p;
@@ -1336,8 +1336,8 @@ retry:
             m60.emitter.capacity = 0;
             m60.emitter.stride = 0;
             EgoAncBld_init_directional(&command->emitter);
-            emitter->anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
-            *(ShapeAnimation *volatile *)&emitter->anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
+            emitter->anims[0] = op_oef2_a_get(g_effect_oef2, 9, 0);
+            *(ShapeAnimation *volatile *)&emitter->anims[1] = op_oef2_a_get(g_effect_oef2, 9, 0);
             {
                 float black;
                 s32 one;
@@ -1364,18 +1364,18 @@ retry:
             EgoFlash_start_fade_and_detach(&command->color);
             {
                 r_5.i = 3;
-                command->resource.parent = &D_01B00F70;
-                command->resource.source = &D_01B00D30;
+                command->resource.parent = &g_scene_root;
+                command->resource.source = &g_root_mat;
                 m60.resource.target = c80;
-                m60.resource.resource = D_01B00960;
+                m60.resource.resource = g_effect_oef2;
                 command->resource.index = r_5.i;
-                effect = &D_01B0AB50[3];
+                effect = &g_scene_ses[3];
                 m60.resource.object = effect;
             }
-            func_01B1BF20(&command->resource);
+            EgoSe_init(&command->resource);
             m60.countdown.object = effect;
             m60.countdown.frames = 0;
-            func_01B1BEE8(&command->countdown);
+            EgoSe_start_thunk(&command->countdown);
             action->state++;
         }
         break;
@@ -1391,7 +1391,7 @@ retry:
 
     case 104: {
         int beforeTransition;
-        EgoVec *position = &D_01B04DC0[9];
+        EgoVec *position = &g_scene_vecs[9];
         float step = action->yStep;
         int frames = action->stateFrames;
         float z = position->v.z;
@@ -1410,7 +1410,7 @@ retry:
     case 80: {
         m60.p.p4 = &p4f70->v;
         m60.p.p0 = p4af0;
-        func_01B13E28(&m60);
+        EgoChr_get_ground_pos_thunk(&m60);
         D_01B0ACA8.camera.state = 800;
         p51b0->v.x = 0;
         action->stateFrames = 0;
@@ -1422,14 +1422,14 @@ retry:
 
     case 81:
         p4f70->v.z -= 6.0f;
-        if (MsEffectCheckMotion(D_01B00B90) != 0) {
+        if (MsEffectCheckMotion(g_target_ids) != 0) {
             action->state = 90;
         }
         break;
 
     case 90:
         D_01B0ACA8.camera.state = 900;
-        TkSetVibrateStream(7, 2, op_oef2_a_get(D_01B00960, 5, 0));
+        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
         action->state++;
         break;
 
@@ -1439,35 +1439,35 @@ retry:
         mA8 = p62d0;
         /* DEBT(ORDER): Keep the particle pointer live across release argument setup. */
         __asm__("" : : "r"(p62d0));
-        func_01B1C7E0(&mA8);
+        EgoNdPart_stop_thunk(&mA8);
         mAC = slot7;
         EgoNdPart_free(&mAC);
         mB0 = slot7;
-        func_01B1C7E0(&mB0);
-        mB4 = &D_01B061D0[4];
+        EgoNdPart_stop_thunk(&mB0);
+        mB4 = &g_scene_parts[4];
         EgoNdPart_free(&mB4);
-        mB8 = &D_01B061D0[4];
-        func_01B1C7E0(&mB8);
-        mBC = &D_01B04510;
-        func_01B11C78(&mBC);
-        mC0 = &D_01B04510;
-        func_01B11A98(&mC0);
-        D_01B00FF0.v.x = 0.0f;
-        D_01B00FF0.v.y = 0.0f;
-        D_01B00FF0.v.z = 30.0f;
-        MsEffectSetMotion(D_01B00B90, 0xDF);
+        mB8 = &g_scene_parts[4];
+        EgoNdPart_stop_thunk(&mB8);
+        mBC = &g_weapon_arc;
+        EgoThCst_detach(&mBC);
+        mC0 = &g_weapon_arc;
+        EgoThCst_free(&mC0);
+        g_target_org_pos.v.x = 0.0f;
+        g_target_org_pos.v.y = 0.0f;
+        g_target_org_pos.v.z = 30.0f;
+        MsEffectSetMotion(g_target_ids, 0xDF);
         Ch_MotionSetHokan(p4af0->chr, 0);
         mC4 = p4af0;
-        func_01B13648(&mC4);
+        EgoChr_cloth_reset_thunk(&mC4);
         {
-            EgoVec *position = &D_01B04DC0[9];
+            EgoVec *position = &g_scene_vecs[9];
             position->v.x = -10.0f;
             position->v.z = -60.0f;
             p51b0->v.x = 0;
             position->v.y = 0.0f;
             position->v.w = 1.0f;
         }
-        MsEffectSetMotion(D_01B00B84, 0xB3);
+        MsEffectSetMotion(g_caster_id, 0xB3);
         Ch_MotionSetHokan(p4b90->chr, 0);
         action->stateFrames = 0;
         action->state++;
@@ -1479,37 +1479,37 @@ retry:
             ComponentTransformNode *componentData;
             s32 i;
             s32 *jointIds;
-            EgoVec *scale = &D_01B04DC0[8];
+            EgoVec *scale = &g_scene_vecs[8];
             Msg60 *initial = &m60;
             m60.p.p0 = scale;
-            initial->p.p4 = &D_01B00F70;
-            func_01B17A08(initial);
-            componentData = &D_01B00D30;
-            jointIds = D_01B00B78;
-            rotation = D_01B00D00;
+            initial->p.p4 = &g_scene_root;
+            EgoVec_init(initial);
+            componentData = &g_root_mat;
+            jointIds = g_caster_part_bones;
+            rotation = g_root_rot;
             scale->v.z = 1.0f;
             scale->v.w = 0.05f;
             scale->v.y = 1.0f;
             scale->v.x = 1.0f;
             for (i = 0; i < 2; i++) {
                 Msg60 *command = &m60;
-                EgoVec *position = &D_01B04DC0[12 + i];
-                ComponentTransformNode *transform = &D_01B05210[8 + i];
+                EgoVec *position = &g_scene_vecs[12 + i];
+                ComponentTransformNode *transform = &g_scene_mats[8 + i];
                 m60.p.p0 = position;
-                command->p.p4 = &D_01B00F70;
-                func_01B17A08(command);
+                command->p.p4 = &g_scene_root;
+                EgoVec_init(command);
                 m60.wp.p8 = &position->v;
                 m60.wp.w4 = *jointIds;
                 m60.wp.p0 = p4b90;
-                func_01B13AA8(command);
+                EgoChr_get_bone_pos_thunk(command);
                 position->v.w = 1.0f;
                 m60.component.object = transform;
                 m60.component.position = position;
-                command->component.parent = &D_01B00F70;
+                command->component.parent = &g_scene_root;
                 command->component.componentData = componentData;
                 command->component.rotation = rotation;
                 m60.component.scale = scale;
-                func_01B197B8(&command->component);
+                EgoStdMat_init(&command->component);
                 {
                     void *owner = &D_01B00FB0;
                     u8 *data = D_01B1EB50;
@@ -1517,14 +1517,14 @@ retry:
                         r_2.i = 1;
                         *(u8 *)&transform->state = r_2.i;
                     }
-                    *(AnimationNode**)&m60.particle.object = &D_01B061D0[5 + i];
+                    *(AnimationNode**)&m60.particle.object = &g_scene_parts[5 + i];
                     *(ComponentTransformNode**)&m60.particle.transform = transform;
-                    *(AnimationPrograms**)&m60.particle.resource = D_01B1EB7C;
+                    *(AnimationPrograms**)&m60.particle.resource = g_particle_cfg;
                     command->particle.parent = owner;
                     command->particle.data = data;
                     (&command->particle)->index = 5;
                 }
-                func_01B1C790(&command->particle);
+                EgoNdPart_init(&command->particle);
                 jointIds++;
             }
             action->stateFrames = 0;
@@ -1539,9 +1539,9 @@ retry:
                 ResourceNodeInit *message = &command->resource;
                 void *parent;
                 r_5.p = p5210;
-                parent = &D_01B00F70;
+                parent = &g_scene_root;
                 r_6 = (void *)5;
-                r_7.p = D_01B00960;
+                r_7.p = g_effect_oef2;
 
                 /* DEBT(ORDER): Prepare the message base before consuming the table pointer. */
                 __asm__("" : "+r"(r_7.p) : "r"(message));
@@ -1551,14 +1551,14 @@ retry:
                 m60.resource.source = r_5.p;
                 message->target = p0ca0_93;
                 m60.resource.resource = r_7.p;
-                r_17_1 = &D_01B0AB50[5];
+                r_17_1 = &g_scene_ses[5];
                 message->object = r_17_1;
                 message->index = (sptr)r_6;
-                func_01B1BF20(message);
+                EgoSe_init(message);
             }
             (&command->countdown)->object = r_17_1;
             m60.countdown.frames = 0;
-            func_01B1BEE8(&command->countdown);
+            EgoSe_start_thunk(&command->countdown);
             action->state++;
         }
         break;
@@ -1568,12 +1568,12 @@ retry:
             float height = 2.5f;
             AnimationNodeInit *message = &m60.particle;
             /* DEBT(REG): Hold the animation table in t0 through the object and parent stores. */
-            register AnimationPrograms *programs __asm__("$8") = D_01B1EB7C;
+            register AnimationPrograms *programs __asm__("$8") = g_particle_cfg;
             r_7.i = 8;
             r_18_p = p5210;
             r_5.p = D_01B1EB50;
-            r_6 = &D_01B061D0[0];
-            r_2.p = &D_01B04DC0[1];
+            r_6 = &g_scene_parts[0];
+            r_2.p = &g_scene_vecs[1];
             r_f1_1 = 0.122499995f;
 
             p4cd0->translation[1] = height;
@@ -1591,42 +1591,42 @@ retry:
             ((EgoVec *)r_2.p)->v.y = 1.0f;
             *(volatile float *)&((EgoVec *)r_2.p)->v.x = 1.0f;
             m60.particle.transform = r_18_p;
-            func_01B1C790(message);
+            EgoNdPart_init(message);
             {
                 ResourceNodeInit *message = &m60.resource;
-                r_6 = *(struct Oef2Hdr *volatile *)&D_01B00960; /* DEBT(FAKE): volatile read steers load order */
+                r_6 = *(struct Oef2Hdr *volatile *)&g_effect_oef2; /* DEBT(FAKE): volatile read steers load order */
                 r_5.i = 4;
-                r_17_1 = &D_01B0AB50[4];
-                *(void *volatile *)&message->parent = &D_01B00F70;
+                r_17_1 = &g_scene_ses[4];
+                *(void *volatile *)&message->parent = &g_scene_root;
                 m60.resource.source = r_18_p;
-                message->target = D_01B00CA0;
+                message->target = g_root_pos;
                 m60.resource.resource = r_6;
                 /* DEBT(ORDER): Finish the header store before preparing the resource call. */
                 __asm__("" : "+m"(m60.resource.resource));
                 message->index = r_5.i;
                 m60.resource.object = r_17_1;
-                func_01B1BF20(message);
+                EgoSe_init(message);
             }
             m60.countdown.object = r_17_1;
             m60.countdown.frames = 0;
-            func_01B1BEE8(&m60.countdown);
+            EgoSe_start_thunk(&m60.countdown);
             action->state++;
         }
         break;
 
     case 95:
         if (action->stateFrames >= 100) {
-            D_01B04970.factors[3] = 1.0f;
-            D_01B04970.factors[2] = 1.0f;
-            D_01B04970.factors[1] = 1.0f;
-            D_01B04970.factors[0] = 1.0f;
-            D_01B04970.color[2] = 1.0f;
-            D_01B04970.color[1] = 1.0f;
-            D_01B04970.color[0] = 1.0f;
+            g_bg_light.factors[3] = 1.0f;
+            g_bg_light.factors[2] = 1.0f;
+            g_bg_light.factors[1] = 1.0f;
+            g_bg_light.factors[0] = 1.0f;
+            g_bg_light.color[2] = 1.0f;
+            g_bg_light.color[1] = 1.0f;
+            g_bg_light.color[0] = 1.0f;
             {
                 LightFadeWithThreshold *fade = &m60.lightThreshold;
                 (&m60.light)->mode = 0;
-                fade->fade.object = &D_01B04970;
+                fade->fade.object = &g_bg_light;
                 fade->fade.rate = 0.05f;
                 fade->endThreshold = 1.0f;
                 EgoBgVal_start_fade_with_threshold(fade);
@@ -1653,49 +1653,49 @@ retry:
     case 10002: {
         /* The two character commands read the battle position and then restore it. */
         float *position;
-        mC8 = &D_01B061D0[0];
+        mC8 = &g_scene_parts[0];
         EgoNdPart_free(&mC8);
-        mCC = &D_01B061D0[0];
-        func_01B1C7E0(&mCC);
+        mCC = &g_scene_parts[0];
+        EgoNdPart_stop_thunk(&mCC);
         mD0 = p44f0;
         EgoChrDraw_detach(&mD0);
         mD4 = p44f0;
-        func_01B0F878(&mD4);
-        mD8 = &D_01B042B0;
-        func_01B12828(&mD8);
-        mDC = &D_01B042B0;
-        func_01B12258(&mDC);
+        EgoChrDraw_free(&mD4);
+        mD8 = &g_target_blur;
+        EgdBlur2_detach(&mD8);
+        mDC = &g_target_blur;
+        EgdBlur2_free(&mDC);
         position = vec40;
         {
             P5Args *message = &m60.character;
             message->c = p4af0;
             message->a[0].fp = position;
-            func_01B13D80(message);
+            EgoChr_get_btl_pos_thunk(message);
         }
         {
             P5Args *message = &m60.character;
             message->c = p4af0;
             message->a[0].fp = position;
-            func_01B13AE0(message);
+            EgoChr_set_pos_thunk(message);
         }
         mE0 = p4af0;
-        func_01B14158(&mE0);
+        EgoChr_detach_thunk(&mE0);
         mE4 = p4af0;
-        func_01B14050(&mE4);
+        EgoChr_restore_thunk(&mE4);
         {
             P5Args *message = &m60.character;
             m60.character.c = p4b90;
             message->a[0].fp = position;
-            func_01B13D80(&m60.character);
+            EgoChr_get_btl_pos_thunk(&m60.character);
             message->a[0].fp = position;
             m60.character.c = p4b90;
-            func_01B13AE0(&m60.character);
+            EgoChr_set_pos_thunk(&m60.character);
         }
         p4b90->i6C = 0;
         mE8 = p4b90;
-        func_01B14158(&mE8);
+        EgoChr_detach_thunk(&mE8);
         mEC = p4b90;
-        func_01B14050(&mEC);
+        EgoChr_restore_thunk(&mEC);
         mF0 = update->task;
         EgoListItm_unlink(&mF0);
         action->state = 20000;

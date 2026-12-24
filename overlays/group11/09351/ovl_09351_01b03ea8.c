@@ -8,12 +8,12 @@ typedef struct {
     s32 count;
 } Cfg11F0;
 
-extern Cfg11F0 D_01B011F0;
+extern Cfg11F0 g_targets;
 extern void hellfire_explosion_sparks_update(ParticleModel *);
 extern void hellfire_blast_wave_grow_update(ParticleModel *);
-extern u8 D_01B0D6B8[];
-extern ParticleModel D_01B0E540[];
-extern ParticleScene9351 *D_01B0E828;
+extern u8 g_particle_mgr[];
+extern ParticleModel g_ground_burst_floor_model[];
+extern ParticleScene9351 *g_scene_work;
 
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
@@ -23,7 +23,7 @@ extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
 {
-    ParticleScene9351 *s3 = D_01B0E828;
+    ParticleScene9351 *s3 = g_scene_work;
     ColorTrack *v0 = &s3->colors[1];
     ParticleShake *s0;
     BlurTrack *blur;
@@ -62,8 +62,8 @@ void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
     s0->flags |= 3;
 
     {
-        void *s2 = D_01B0D6B8;
-        ParticleModel *s1 = D_01B0E540;
+        void *s2 = g_particle_mgr;
+        ParticleModel *s1 = g_ground_burst_floor_model;
         particle_mgr_free(s2, s1);
 
         s5 = s1 - 7;
@@ -80,7 +80,7 @@ void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
     }
 
     e = s3->targets;
-    for (i = 0; i < D_01B011F0.count; i++, e++) {
+    for (i = 0; i < g_targets.count; i++, e++) {
         e->slowRotation = 1;
     }
 }

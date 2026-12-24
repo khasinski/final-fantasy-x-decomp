@@ -2,7 +2,7 @@
 
 /* F2 TU rank 57: task ring maintenance. Compiled with -O0. */
 
-extern int D_01B00040;
+extern int g_update_paused;
 
 void EgoTaskTag_push_back(EgoTaskArg *a)
 {
@@ -23,7 +23,7 @@ void EgoTaskTag_run_tasks(EgoTaskTag **a)
     EgoListItm *n = ring->prev;
     EgoTaskMsg m;
 
-    if (D_01B00040 == 0) {
+    if (g_update_paused == 0) {
         while (n != ring) {
             m.obj = (EgoTask *)n;
             n = n->prev;

@@ -25,11 +25,11 @@ u8 *TOGetSaveChrName(int i)
 
 void TOInitPadData(void)
 {
-    memset(&D_003238D0, 0, 0x40);
-    D_003238D0.leftX = 0x80;
-    D_003238D0.leftY = 0x80;
-    D_003238D0.b20 = 0x80;
-    D_003238D0.b21 = 0x80;
+    memset(&toPad, 0, 0x40);
+    toPad.leftX = 0x80;
+    toPad.leftY = 0x80;
+    toPad.b20 = 0x80;
+    toPad.b21 = 0x80;
 }
 
 typedef struct FtcHdr {
@@ -143,9 +143,9 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
     g_TOGsCopyPacket[11] = 0x54;
     tag[1].ui32[0] = qwc;
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(ch, tag);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f)
@@ -154,9 +154,9 @@ void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f)
 
     sceGsSetDefStoreImage(&ctx, a, e / 64, b, c, d, e, f);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&ctx, dst);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void TOCopyGsLocalImage(int sbp, int spsm, int ssax, int ssay, int unused4, int unused5, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
@@ -182,9 +182,9 @@ void TOCopyGsLocalImage(int sbp, int spsm, int ssax, int ssay, int unused4, int 
     g_TOGsCopyPacket[8] = 2;
     g_TOGsCopyPacket[9] = 0x53;
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(dma, &dmatag);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void TOTransTexture(void)

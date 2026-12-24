@@ -30,9 +30,9 @@ typedef struct {
 
 extern u8 jecht_bomber_hit_task[];
 
-extern void fn_ovl_3d38(void *);
-extern void fn_ovl_37f8(void *);
-extern void fn_ovl_39f0(void *);
+extern void EgoChr_get_pos_thunk(void *);
+extern void EgoChr_get_scale_thunk(void *);
+extern void EgoChr_set_org_mtx_thunk(void *);
 extern float MsGetChrBtlPosHeight(int);
 
 void jecht_bomber_hit_start(OvlObj2270 *s0, u8 *s2)
@@ -50,53 +50,53 @@ void jecht_bomber_hit_start(OvlObj2270 *s0, u8 *s2)
     a[2] = s0;
     EgoTask_init(a);
 
-    a[0] = g_ovl_b20;
+    a[0] = g_task_tag;
     a[1] = s0;
     EgoTaskTag_push_back(a);
 
-    s1 = g_ovl_b38;
+    s1 = g_scene_root;
     a[0] = s6;
     a[1] = s1;
-    fn_ovl_7b48(a);
+    EgoVec_init(a);
 
     a[0] = s2;
     a[1] = s0->subA0;
-    fn_ovl_3d38(a);
+    EgoChr_get_pos_thunk(a);
 
     s0->f34 = s0->fA4;
     s0->fAC = 1.0f;
 
     a[0] = s5;
     a[1] = s1;
-    fn_ovl_8018(a);
+    EgoIVec_init(a);
 
     a[0] = s2;
     a[1] = s0->subD0;
-    fn_ovl_4080(a);
+    EgoChr_get_yaw16_thunk(a);
 
     a[0] = s4;
     a[1] = s1;
-    fn_ovl_7b48(a);
+    EgoVec_init(a);
 
     a[0] = s2;
     a[1] = s0->sub70;
-    fn_ovl_37f8(a);
+    EgoChr_get_scale_thunk(a);
 
     {
         u8 **p = (u8 **)b;
         s0->f38 = s0->f74;
         *(u8 **)&b[0] = s3;
         p[1] = s1;
-        p[2] = g_ovl_910;
+        p[2] = g_root_mat;
         b[3] = s6;
         b[4] = s5;
         b[5] = s4;
-        fn_ovl_8cd0(p);
+        EgoStdMat_init(p);
     }
 
     a[0] = s2;
     a[1] = s3;
-    fn_ovl_39f0(a);
+    EgoChr_set_org_mtx_thunk(a);
 
     s0->f2C = MsGetChrBtlPosHeight(*(int *)(s2 + 0x54));
     s0->p40 = s2;

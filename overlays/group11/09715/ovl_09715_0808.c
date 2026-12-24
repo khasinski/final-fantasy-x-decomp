@@ -4,14 +4,14 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern EffectScriptWord g_ovl_dat_0310[];
-extern EffectScript g_ovl_script;
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScript g_scene_script;
 extern int g_ovl_arg0;
-extern int g_ovl_w6a14;
-extern int g_ovl_w6a18;
-extern void *g_ovl_ptr_6b90;
-extern void *g_ovl_ptr_6b94;
+extern int g_white_flash_draw_hook_id;
+extern int g_end_requested;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -28,13 +28,13 @@ int screen_overlay_effect_init(void)
     P8PppMgr *mgr = &g_ovl_mgr;
     P8Task *task;
 
-    g_ovl_ptr_6b94 = p + 0x40000;
-    g_ovl_ptr_6b90 = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6b90, 0x40000);
-    g_ovl_w6a14 = -1;
-    g_ovl_w6a18 = 0;
-    effect_script_start(&g_ovl_script, g_ovl_dat_0310);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    g_white_flash_draw_hook_id = -1;
+    g_end_requested = 0;
+    effect_script_start(&g_scene_script, g_scene_script_code);
     task = effect_task_alloc(screen_overlay_script_task);
     task->group = 2;
     effect_task_enqueue(task);
@@ -43,13 +43,13 @@ int screen_overlay_effect_init(void)
 
 void screen_overlay_script_task(P8Task *task)
 {
-    if (effect_script_run(&g_ovl_script) == 1) {
+    if (effect_script_run(&g_scene_script) == 1) {
         MsEffectTerminate(g_ovl_arg0);
     }
 }
 
 int screen_overlay_request_end(void)
 {
-    g_ovl_w6a18 = 1;
+    g_end_requested = 1;
     return 0;
 }

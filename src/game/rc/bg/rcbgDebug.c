@@ -157,7 +157,7 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1);
 void rcbgGuideMarker(R2Pkt *pkt, void *item);
 void rcbgGuideSkeleton(R2Pkt *pkt, void *item);
 void rcbgDrawGuidePoints(R2Pkt *pkt, void *item);
-void func_00191BF0(void *unused0, void *unused1);
+void rcbgDebugDrawCallbackStub(void *unused0, void *unused1);
 void rcbgDebugDrawLayerTex(int a);
 void RcuiDrawScreenRect(void *unused0, void *unused1);
 void rcbgDebugDrawBeginStub(void);
@@ -202,7 +202,7 @@ void rcbgDebugDraw(void)
         op_func_before_ot_set(rcbgDrawGuidePackets, 0, 0, 1);
     }
     if (R2_DBGWORK_FULL->w34 != 0) {
-        op_func_before_ot_set(func_00191BF0, 0, 0, 1);
+        op_func_before_ot_set(rcbgDebugDrawCallbackStub, 0, 0, 1);
     }
     if (R2_DBGWORK_FULL->w48 != 0) {
         rcbgDebugDrawLayerTex(R2_DBGWORK_FULL->wAEC);
@@ -427,7 +427,7 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
     rcPacketCircle(a0, v1, v0[0], v0[1], fmod);
 }
 
-void func_00191BF0(void *unused0, void *unused1)
+void rcbgDebugDrawCallbackStub(void *unused0, void *unused1)
 {
 }
 
@@ -765,7 +765,7 @@ int rcbgGetZ(float z)
 }
 
 void rcCalcPersMatrix(void *a, void *b) {
-    sceVu0MulMatrix(a, D_003142A0, b);
+    sceVu0MulMatrix(a, ms_camera_matrix, b);
     sceVu0MulMatrix(a, g_ScreenMatrix, a);
 }
 

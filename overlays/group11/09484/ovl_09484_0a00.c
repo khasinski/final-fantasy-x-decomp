@@ -9,18 +9,18 @@
 #include "externs.h"
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern ScriptSlotCallback g_ovl_dat_0450[];
-extern ScriptSlotCallback g_ovl_dat_04d8[];
-extern P8SeqCmd g_ovl_dat_05a0[];
-extern P8MotCmd g_ovl_dat_05b8[];
-extern P8Targets g_ovl_dat_0608;
+extern u8 g_particle_prop_ops[];
+extern ScriptSlotCallback g_ground_ice_slot_callbacks[];
+extern ScriptSlotCallback g_flying_hit_slot_callbacks[];
+extern P8SeqCmd g_hit_sound_cmds[];
+extern P8MotCmd g_caster_motion_cmds[];
+extern P8Targets g_targets;
 extern void particle_apply_damage(P8PObj *);
-extern P8Motion g_ovl_52e8;
-extern P8Fade g_ovl_5310[];
+extern P8Motion g_caster_motion_seq;
+extern P8Fade g_screen_fades[];
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_53e0[];
-extern void *g_ovl_ptr_79e0;
+extern P8PObj g_hit_particles[];
+extern void *g_particle_heap_buf;
 
 extern void blizzaga_fury_main_task(P8Task *);
 extern void effect_env_tri_draw_shape1_rot094(struct ScriptWork *, int);
@@ -56,21 +56,21 @@ int blizzaga_fury_scene_init(void)
     int delay;
     int i;
 
-    g_ovl_ptr_79e0 = p;
-    g_ovl_ptr_79e4 = p + 0x40000;
-    g_ovl_ptr_5390 = p + 0x120000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_env_tri_packet_buf = p + 0x120000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_79e0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_pick_weighted_hits(ids);
-    ctx = g_ovl_53e0;
+    ctx = g_hit_particles;
     effect_target_get_yaw(-1);
 
-    g_ovl_dat_0450[30] = effect_env_tri_draw_shape1_rot094;
-    g_ovl_dat_04d8[30] = effect_env_tri_draw_shape8_rot0;
+    g_ground_ice_slot_callbacks[30] = effect_env_tri_draw_shape1_rot094;
+    g_flying_hit_slot_callbacks[30] = effect_env_tri_draw_shape8_rot0;
 
     delay = 0;
-    for (i = 0; i < g_ovl_dat_0608.total; i++, delay += 45) {
+    for (i = 0; i < g_targets.total; i++, delay += 45) {
         int id = ids[i];
         float ang = op_random(3.1415927410125732f);
         float scale = op_random_p(0.2f) + 1.0f;
@@ -84,7 +84,7 @@ int blizzaga_fury_scene_init(void)
             ctx->rot.v.y = ang;
             ctx->param.chr = effect_target_get_chr_id(id);
             hit = (P8HitSound *)(p + 0x200000) + i;
-            effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_05a0);
+            effect_sound_seq_init(&hit->sound, g_ovl_res, g_hit_sound_cmds);
             ctx->attachment = &hit->sound;
 
             ctx++;
@@ -92,7 +92,7 @@ int blizzaga_fury_scene_init(void)
             copy_vec(ctx->trans.f, pos);
             ctx->trans.f[1] = effect_target_get_ground_y(id) - 0.5f;
             ctx->rot.v.y = ang;
-            ctx->slotCallbacks = g_ovl_dat_0450;
+            ctx->slotCallbacks = g_ground_ice_slot_callbacks;
             ctx++;
         } else {
             P8HitSound *hit;
@@ -102,18 +102,18 @@ int blizzaga_fury_scene_init(void)
             ctx->rot.v.y = ang;
             ctx->param.chr = effect_target_get_chr_id(id);
             hit = (P8HitSound *)(p + 0x200000) + i;
-            effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_05a0);
+            effect_sound_seq_init(&hit->sound, g_ovl_res, g_hit_sound_cmds);
             ctx->attachment = &hit->sound;
-            ctx->slotCallbacks = g_ovl_dat_04d8;
+            ctx->slotCallbacks = g_flying_hit_slot_callbacks;
             ctx++;
         }
     }
 
-    g_ovl_dat_05b8[0].arg = delay - 45;
-    effect_motion_seq_init(-1, &g_ovl_52e8, (delay - 45 > 0) ? &g_ovl_dat_05b8[0] : &g_ovl_dat_05b8[1]);
+    g_caster_motion_cmds[0].arg = delay - 45;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, (delay - 45 > 0) ? &g_caster_motion_cmds[0] : &g_caster_motion_cmds[1]);
 
-    g_ovl_ang = 0.0f;
-    fade = g_ovl_5310;
+    g_env_tri_rot_y = 0.0f;
+    fade = g_screen_fades;
     effect_screen_fade_gray_start(fade, 1.0f, 0.33f, 8, 0);
     fade->end[2] = 0.45f;
     fade++;

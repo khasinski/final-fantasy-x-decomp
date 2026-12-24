@@ -4,71 +4,71 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern T6_PrOps D_01B00040;
-extern u8 D_01B00400;
-extern void *D_01B0057C;
-extern struct Chr *D_01B00580;
-extern void *D_01B0059C;
-extern void *D_01B005AC;
-extern HeapCfg *D_01B005B0;
-extern HeapMgr D_01B005B8;
-extern u8 D_01B00AF0;
-extern ShapeDrawWork D_01B00C10;
-extern char D_01B02958[];
-extern char D_01B02970[];
-extern char D_01B02980[];
-extern char D_01B02990[];
-extern char D_01B029A0[];
-extern char D_01B029B0[];
-extern u8 D_01B02B30;
-extern u8 D_01B631B0;
+extern T6_PrOps g_particle_prop_ops;
+extern u8 g_effect_timeline;
+extern void *g_effect_id;
+extern struct Chr *g_tidus_chr;
+extern void *g_particle_heap_buf;
+extern void *g_bubble_particle_mem;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_tt_scene;
+extern ShapeDrawWork g_bubble_draw_work;
+extern char g_msg_effect_init[];
+extern char g_msg_tidus[];
+extern char g_msg_monster1[];
+extern char g_msg_monster2[];
+extern char g_msg_monster3[];
+extern char g_msg_effect_close[];
+extern u8 g_effect_oef2_data;
+extern u8 g_work_mem;
 
-extern int func_01B01CA8(char *, ...);
-extern void func_01B01CD8(char *, ...);
+extern int effect_debug_log(char *, ...);
+extern void effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
 int sahagin_dive_effect_init(void *a0)
 {
-    func_01B01CA8(D_01B02958, D_01B00594);
-    D_01B0057C = a0;
-    D_01B0059C = &D_01B631B0;
-    D_01B005A0 = (u8 *)D_01B0059C + 0x80000;
-    D_01B005A4 = (u8 *)D_01B005A0 + 0x80000;
-    D_01B005AC = (u8 *)D_01B005A4 + 0x80000;
-    D_01B00C40 = D_01B005AC;
-    D_01B00598 = &D_01B02B30;
-    op_oef2_set2(D_01B00598);
-    op_oef2_tex_clut_cue_multi(D_01B00598, 0, 1000, 0x2000);
-    D_01B005B0 = P8ParticleConfig(D_01B00598, 0);
-    _pppInitData(D_01B005B0, &D_01B00040);
-    pppInitEnv(&D_01B005B8, D_01B005B0, D_01B0059C, 0x80000);
-    BindParticleResources(&D_01B005B8, D_01B005B0);
-    timed_effect_ring_init(&D_01B00AF0, &D_01B00400, 10);
-    D_01B00580 = AtelGetCharHandleFromBindPC2(0);
-    if (D_01B00580 == 0) {
-        func_01B01CA8(D_01B02970);
+    effect_debug_log(g_msg_effect_init, g_effect_frame);
+    g_effect_id = a0;
+    g_particle_heap_buf = &g_work_mem;
+    g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
+    g_shape_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;
+    g_bubble_particle_mem = (u8 *)g_shape_packet_buf + 0x80000;
+    g_bubble_particles = g_bubble_particle_mem;
+    g_effect_oef2 = &g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init(&g_tt_scene, &g_effect_timeline, 10);
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    if (g_tidus_chr == 0) {
+        effect_debug_log(g_msg_tidus);
     }
-    D_01B00588[0] = AtelGetCharHandleFromBindPC2(0x14);
-    if (D_01B00588[0] == 0) {
-        func_01B01CD8(D_01B02980);
+    g_monster_chrs[0] = AtelGetCharHandleFromBindPC2(0x14);
+    if (g_monster_chrs[0] == 0) {
+        effect_debug_error(g_msg_monster1);
     }
-    D_01B00588[1] = AtelGetCharHandleFromBindPC2(0x15);
-    if (D_01B00588[1] == 0) {
-        func_01B01CD8(D_01B02990);
+    g_monster_chrs[1] = AtelGetCharHandleFromBindPC2(0x15);
+    if (g_monster_chrs[1] == 0) {
+        effect_debug_error(g_msg_monster2);
     }
-    D_01B00588[2] = AtelGetCharHandleFromBindPC2(0x16);
-    if (D_01B00588[2] == 0) {
-        func_01B01CD8(D_01B029A0);
+    g_monster_chrs[2] = AtelGetCharHandleFromBindPC2(0x16);
+    if (g_monster_chrs[2] == 0) {
+        effect_debug_error(g_msg_monster3);
     }
-    memset(&D_01B00C10, 0, 0x30);
-    D_01B00C10.draw.flags = 0x80;
+    memset(&g_bubble_draw_work, 0, 0x30);
+    g_bubble_draw_work.draw.flags = 0x80;
     return 1;
 }
 
 int sahagin_dive_effect_close(void)
 {
-    func_01B01CA8(D_01B029B0, D_01B00594);
+    effect_debug_log(g_msg_effect_close, g_effect_frame);
     return 1;
 }

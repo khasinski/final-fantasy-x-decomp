@@ -33,12 +33,12 @@ typedef struct {
     int w1F20;      /* 0x1F20 */
 } Ovl09494Work_09494_23c0;
 
-extern Ovl09494Work_09494_23c0 *D_01B0A310;
+extern Ovl09494Work_09494_23c0 *g_scene_work;
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 
 void blitz_ace_uw_ascend_update(void)
 {
-    Ovl09494Work_09494_23c0 *w = D_01B0A310;
+    Ovl09494Work_09494_23c0 *w = g_scene_work;
     float t;
 
     if (w->w1F20 > 0) {
@@ -52,7 +52,7 @@ void blitz_ace_uw_ascend_update(void)
 
 void blitz_ace_uw_reset_pose(void)
 {
-    Ovl09494Work_09494_23c0 *w = D_01B0A310;
+    Ovl09494Work_09494_23c0 *w = g_scene_work;
 
     w->v1B90.x = 0.0f;
     effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);

@@ -14,7 +14,7 @@ void karma_trail_update_task(P8Task *task)
     SeededTrail *sub;
     float t;
 
-    base = D_01B06318;
+    base = g_scene_work;
     elem = &base->particles[task->arg.value];
     if (elem->remaining > 0) {
         elem->remaining--;
@@ -39,7 +39,7 @@ void karma_trail_update_task(P8Task *task)
     if (elem->remaining <= 0) {
         if (elem->remaining == 0) {
             P8PObj *s0 = &elem->impact;
-            particle_mgr_start(&D_01B06320, s0, 2, 0, 0, 0, 0.15f);
+            particle_mgr_start(&g_particle_mgr, s0, 2, 0, 0, 0, 0.15f);
             {
                 /* DEBT(REG): Keep the impact translation address in a0 for the quadword store. */
                 register u_long128 *dst __asm__("$4") = &s0->trans.q;

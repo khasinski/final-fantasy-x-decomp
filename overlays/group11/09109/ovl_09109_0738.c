@@ -3,8 +3,8 @@
 #include "externs.h"
 /* 09109 wait/finish task (176 B, 09109 @ 0x01B00738). */
 
-extern P8Motion g_52d8;
-extern int g_539c;
+extern P8Motion g_caster_motion_seq;
+extern int g_provoke_succeeded;
 
 extern int effect_motion_seq_update(P8Motion *);
 extern int animated_particle_pool_get_active_count(void);
@@ -14,12 +14,12 @@ void provoke_uw_main_task(P8Task *t)
 {
     int done;
 
-    if (effect_motion_seq_update(&g_52d8) != 1) {
+    if (effect_motion_seq_update(&g_caster_motion_seq) != 1) {
         return;
     }
     done = 0;
-    if (g_539c == 1) {
-        if (g_5328 & 0x8000) {
+    if (g_provoke_succeeded == 1) {
+        if (g_target_shade_pulse_flags & 0x8000) {
             if (animated_particle_pool_get_active_count() == 0) {
                 done = 1;
             }

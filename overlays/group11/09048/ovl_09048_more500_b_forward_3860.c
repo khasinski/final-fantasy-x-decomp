@@ -3,7 +3,7 @@
 /* Scene-node forwarding methods, compiled with -O0. */
 void EgoNode_detach(void *);
 
-void func_01B03860(void *arg)
+void EgoNode_detach_thunk(void *arg)
 {
     EgoNode_detach(arg);
 }

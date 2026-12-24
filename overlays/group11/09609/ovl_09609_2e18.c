@@ -11,7 +11,7 @@ void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s3
     s32 bx, by;
     s32 x0, y0, x1, y1;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -111,5 +111,5 @@ void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s3
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

@@ -335,7 +335,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
     case -4:
         for (i = 0; i < 31; i++) {
             c = MsGetChr(i);
-            if (((u32)D_003172F0.requestedTargets >> i) & 1) {
+            if (((u32)btl.requestedTargets >> i) & 1) {
                 if ((c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0) || all) {
                     mask |= 1 << i;
                 }
@@ -413,7 +413,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
     case -8:
     case -7:
     case -6:
-        i = D_003172F0.activeParty[-6 - kind];
+        i = btl.activeParty[-6 - kind];
         if (MsBtlChrNumCheck(i)) {
             mask = 1 << i;
         }
@@ -428,8 +428,8 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
         mask = 1 << MsGetChr(id)->actionSourceId;
         break;
     case -18:
-        if (MsBtlChrNumCheck(D_003172F0.latestActor)) {
-            mask = 1 << D_003172F0.latestActor;
+        if (MsBtlChrNumCheck(btl.latestActor)) {
+            mask = 1 << btl.latestActor;
         }
         break;
     case -13:
@@ -656,7 +656,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
                 MsSetChrSpecular(id, chr->specular, 0x1E);
                 msSetChrVisibleReq(id, 2, 1);
             }
-            if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.fA8F == 0) && (D_003172F0.summonExchanged == 0) && (MsCheckBtlPos(id, chr, chr->gravityMode) != 0))
+            if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.fA8F == 0) && (btl.summonExchanged == 0) && (MsCheckBtlPos(id, chr, chr->gravityMode) != 0))
             {
                 MsStoneMove(id, chr);
             }

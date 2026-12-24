@@ -2,16 +2,16 @@
 #define OVL_09222_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09222. */
-extern int D_01B00418;
+extern int g_caster_id;
 extern unsigned char D_01B00428;
-extern unsigned char D_01B00540[];
-extern unsigned char D_01B005D0[];
+extern unsigned char g_root_pos[];
+extern unsigned char g_root_mat[];
 extern unsigned char D_01B007E0[];
-extern unsigned char D_01B007F8[];
-extern unsigned char D_01B00818[];
-extern unsigned char D_01B00B20[];
-extern unsigned char D_01B0F6D0[];
-extern void *D_01B0F6FC;
+extern unsigned char g_scene_root[];
+extern unsigned char g_effect_root[];
+extern unsigned char g_target_mat[];
+extern unsigned char g_particle_heap_mgr[];
+extern void *g_particle_cfg;
 extern void func_01B06D88(void *);
 extern void func_01B08DF0(void *);
 extern void func_01B0AAA8(void *);

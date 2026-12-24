@@ -1,13 +1,13 @@
 #include "blur_node.h"
 
-extern EgoClass g_vtable_21d0; /* EgdBlur2 */
+extern EgoClass g_egd_blur2_class; /* EgdBlur2 */
 
 void EgdBlur2_init(BlurNodeInit *message)
 {
     EgoNode *node = &message->object->node;
     EgoNode *parent = message->parent;
 
-    node->klass = &g_vtable_21d0;
+    node->klass = &g_egd_blur2_class;
     node->mark = 0xff;
     node->last = node;
     node->first = node;

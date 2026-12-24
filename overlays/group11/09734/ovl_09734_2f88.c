@@ -2,19 +2,19 @@
 #include "ffx/dma_channel.h"
 
 #include "ovl_resident.h"
-extern void *D_01B04A00[2];
+extern void *g_debug_line_pkts[2];
 
 void effect_gif_dma_send_scratchpad(void *p)
 {
-    while (func_002DA610(1, 0) & 0x10) {}
+    while (sceGsSyncPath(1, 0) & 0x10) {}
     sceDmaSync(DMA_GIF_CHANNEL, 0, 0);
     sceDmaSend(DMA_GIF_CHANNEL, DMA_SCRATCHPAD_CHAIN(p));
 }
 
 void effect_debug_line_pkt_alloc(void)
 {
-    D_01B04A00[0] = op_spr_alloc(0x90);
-    D_01B04A00[1] = op_spr_alloc(0x90);
+    g_debug_line_pkts[0] = op_spr_alloc(0x90);
+    g_debug_line_pkts[1] = op_spr_alloc(0x90);
 }
 
 void effect_debug_line_pkt_free(void)

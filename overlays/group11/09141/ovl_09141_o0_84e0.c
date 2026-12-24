@@ -16,11 +16,11 @@ typedef struct {
     Ovl9141Data84E0 *p; /* 0x00 */
 } Ovl9141Arg84E0;
 
-extern void func_01B08668(Ovl9141Arg84E0 *arg);
+extern void EgoIVec_init_base(Ovl9141Arg84E0 *arg);
 
-void EgoIVec_init(register Ovl9141Arg84E0 *arg)
+void EgoChrAng_init_base(register Ovl9141Arg84E0 *arg)
 {
-    func_01B08668(arg);
+    EgoIVec_init_base(arg);
     arg->p->w30 = 0;
     arg->p->w20 = arg->p->w24 = arg->p->w28 = 0;
 }

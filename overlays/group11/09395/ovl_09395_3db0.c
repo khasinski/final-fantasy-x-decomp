@@ -1,10 +1,10 @@
 #include "animated_particle.h"
 
 #include "ovl_resident.h"
-extern float D_01B05A90[16];
-extern float D_01B05AD0[16];
-extern float D_01B05B10[16];
-extern float D_01B05B50[16];
+extern float g_shape_draw_mtx[16];
+extern float g_shape_draw_zbias_mtx[16];
+extern float g_shape_post_rot_mtx[16];
+extern float g_shape_pre_rot_mtx[16];
 
 extern void op_unit_m_scale(void *, float);
 
@@ -14,21 +14,21 @@ void *particle_anim_draw_zbias(ParticleAnimation *s4, ShapeDrawParams *s5, void 
 
     MsCopyScreenMatrix(m1);
     MsCopyCameraMatrix(m0);
-    sceVu0UnitMatrix(D_01B05A90);
-    sceVu0UnitMatrix(D_01B05B10);
-    sceVu0UnitMatrix(D_01B05B50);
-    op_unit_m_scale(D_01B05A90, s4->scale);
-    sceVu0MulMatrix(D_01B05A90, D_01B05B50, D_01B05A90);
-    sceVu0RotMatrixZ(D_01B05A90, D_01B05A90, s4->rotation);
-    sceVu0MulMatrix(D_01B05A90, D_01B05B10, D_01B05A90);
-    sceVu0ApplyMatrix(&D_01B05A90[12], m0, s4->pos);
-    sceVu0CopyMatrix(D_01B05AD0, D_01B05A90);
-    D_01B05AD0[14] -= f20;
-    sceVu0MulMatrix(D_01B05AD0, m1, D_01B05AD0);
-    sceVu0MulMatrix(D_01B05A90, m1, D_01B05A90);
+    sceVu0UnitMatrix(g_shape_draw_mtx);
+    sceVu0UnitMatrix(g_shape_post_rot_mtx);
+    sceVu0UnitMatrix(g_shape_pre_rot_mtx);
+    op_unit_m_scale(g_shape_draw_mtx, s4->scale);
+    sceVu0MulMatrix(g_shape_draw_mtx, g_shape_pre_rot_mtx, g_shape_draw_mtx);
+    sceVu0RotMatrixZ(g_shape_draw_mtx, g_shape_draw_mtx, s4->rotation);
+    sceVu0MulMatrix(g_shape_draw_mtx, g_shape_post_rot_mtx, g_shape_draw_mtx);
+    sceVu0ApplyMatrix(&g_shape_draw_mtx[12], m0, s4->pos);
+    sceVu0CopyMatrix(g_shape_draw_zbias_mtx, g_shape_draw_mtx);
+    g_shape_draw_zbias_mtx[14] -= f20;
+    sceVu0MulMatrix(g_shape_draw_zbias_mtx, m1, g_shape_draw_zbias_mtx);
+    sceVu0MulMatrix(g_shape_draw_mtx, m1, g_shape_draw_mtx);
 
-    s5->matrix = D_01B05A90;
-    s5->secondMatrix = D_01B05AD0;
+    s5->matrix = g_shape_draw_mtx;
+    s5->secondMatrix = g_shape_draw_zbias_mtx;
     s4->timer -= 0x200;
     if (s4->timer == 0) {
         ShapeAnimation *anim = s4->data;

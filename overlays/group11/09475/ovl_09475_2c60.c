@@ -27,7 +27,7 @@ void kozuka_embedded_knives_task(SceneTask *task) {
     float vd[4];
     float ve[4];
     float vf[4];
-    TriangleScene *scene = D_01B0A068;
+    TriangleScene *scene = g_scene;
     void *p;
     s32 i;
 

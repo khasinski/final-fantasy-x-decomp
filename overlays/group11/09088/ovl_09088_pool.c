@@ -1,8 +1,8 @@
 #include "scene.h"
 
-extern P8Node D_01B049F8[1023];
-extern u16 D_01B079EC;
-extern u16 D_01B079EE;
+extern P8Node g_list_node_pool[1023];
+extern u16 g_list_node_free_count;
+extern u16 g_list_node_next_index;
 
 P8Node *effect_list_node_alloc_fixed_start(void);
 void effect_list_node_free(P8Node *node);
@@ -11,18 +11,18 @@ P8Node *effect_list_find(P8List *list, void *val);
 void effect_list_pool_init(void)
 {
     int i;
-    P8Node *p = D_01B049F8;
+    P8Node *p = g_list_node_pool;
 
     for (i = 0; i < 1023; i++, p++) {
         p->val = 0;
     }
-    D_01B079EE = 0;
-    D_01B079EC = 1023;
+    g_list_node_next_index = 0;
+    g_list_node_free_count = 1023;
 }
 
 int effect_list_pool_free_count(void)
 {
-    return D_01B079EC;
+    return g_list_node_free_count;
 }
 
 void effect_list_init(P8List *list)
@@ -203,21 +203,21 @@ P8Node *effect_list_node_alloc_fixed_start(void)
     int idx;
     P8Node *node;
 
-    if (D_01B079EC == 0) {
+    if (g_list_node_free_count == 0) {
         return 0;
     }
-    idx = D_01B079EE;
-    while ((node = &D_01B049F8[idx])->val != 0) {
+    idx = g_list_node_next_index;
+    while ((node = &g_list_node_pool[idx])->val != 0) {
         idx = (idx + 2) % 1023;
     }
-    D_01B079EC--;
+    g_list_node_free_count--;
     return node;
 }
 
 void effect_list_node_free(P8Node *node)
 {
     node->val = 0;
-    D_01B079EC++;
+    g_list_node_free_count++;
 }
 
 P8Node *effect_list_find(P8List *list, void *val)

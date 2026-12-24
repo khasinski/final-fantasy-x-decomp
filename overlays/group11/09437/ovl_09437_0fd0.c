@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_01B0A5FC;
+extern s32 g_limit_draw_hook_id;
 
 void effect_overdrive_slot_reset(void) {
-    D_01B0A5FC = -1;
+    g_limit_draw_hook_id = -1;
 }

@@ -1,8 +1,8 @@
 #include "paired_scene.h"
 
-extern Scene9478 *D_01B102F0;
+extern Scene9478 *g_scene;
 
 int zanmato_is_unslicable_mode(void)
 {
-    return D_01B102F0->mode == 0;
+    return g_scene->mode == 0;
 }

@@ -27,9 +27,9 @@ typedef union {
     u_long128 q;
 } QVec;
 
-extern Work8A90 *D_01B08A90;
-extern s32 D_01B08A64;
-extern s32 D_01B08A84;
+extern Work8A90 *g_scene;
+extern s32 g_caster_motion_seq_done;
+extern s32 g_gate_motion_seq_done;
 
 extern void effect_target_get_pos(int, QVec *, int);
 extern float effect_target_get_yaw(int);
@@ -45,7 +45,7 @@ static __inline__ void copy_q(void *dst, void *src)
 
 void yojimbo_summon_short_init_state(void)
 {
-    Work8A90 *w = D_01B08A90;
+    Work8A90 *w = g_scene;
     QVec v0;
     QVec v1;
 
@@ -77,7 +77,7 @@ void yojimbo_summon_short_init_state(void)
         *(volatile float *)&w->fEC8 = fy;
         *(volatile s32 *)&w->wEC0 = 0;
         *(volatile s32 *)&w->wEC4 = 0;
-        D_01B08A64 = 1;
-        D_01B08A84 = 1;
+        g_caster_motion_seq_done = 1;
+        g_gate_motion_seq_done = 1;
     }
 }

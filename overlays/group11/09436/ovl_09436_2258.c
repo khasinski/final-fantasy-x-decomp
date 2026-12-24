@@ -12,7 +12,7 @@ typedef struct {
     s32 count;
 } Cnt2258_09436_2258;
 
-extern Cnt2258_09436_2258 D_01B008F8;
+extern Cnt2258_09436_2258 g_targets;
 
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_apply_damage(s32, s32);
@@ -60,10 +60,10 @@ static inline float lerp_ang(float a, float b, float t) {
 
 void energy_rain_targets_knockback_task(void) {
     float mat[16];
-    Item2258_09436_2258 *it = (Item2258_09436_2258 *)(D_01B09358 + 0x4D20);
+    Item2258_09436_2258 *it = (Item2258_09436_2258 *)(g_scene_work + 0x4D20);
     s32 i;
 
-    for (i = 0; i < D_01B008F8.count; i++, it++) {
+    for (i = 0; i < g_targets.count; i++, it++) {
         if (it->unkD0 > 0) {
             it->unkD0--;
             if (it->unkDC == 1) {

@@ -9,13 +9,13 @@ typedef struct {
     LinkedEffectNode *link;
 } ThTgtInit;
 
-extern EgoClass g_vtable_d3f8; /* EgoThTgt */
+extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
 void EgoThTgt_init(ThTgtInit *arg)
 {
     LinkedEffectNode *target = arg->target;
 
-    EgoAttachNode(&target->node.node, arg->parent, &g_vtable_d3f8);
+    EgoAttachNode(&target->node.node, arg->parent, &g_ego_th_tgt_class);
     target->source = arg->position;
     target->link = arg->link;
 }

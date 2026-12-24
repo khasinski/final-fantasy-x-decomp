@@ -2,10 +2,10 @@
 #include "vu0.h"
 #include "externs.h"
 
-extern s32 D_01B0C064;
-extern s32 D_01B0C084;
-extern s32 D_01B0C0A4;
-extern MeshEffect09630 *D_01B0C0B0;
+extern s32 g_caster_motion_seq_done;
+extern s32 g_prop_motion_seq_done;
+extern s32 g_cloak_motion_seq_done;
+extern MeshEffect09630 *g_scene_work;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
@@ -19,7 +19,7 @@ void dark_shiva_summon_init_state(void) {
     float sp0[4];
     float sp10[4];
     float sp20[4];
-    MeshEffect09630 *s0 = D_01B0C0B0;
+    MeshEffect09630 *s0 = g_scene_work;
 
     effect_target_get_pos(-1, sp0, 0);
     MMI_COPY_VEC_A3(s0->origin.f, sp0);
@@ -64,8 +64,8 @@ void dark_shiva_summon_init_state(void) {
     s0->mesh.rotation.values[10] = 0.0f;
     s0->mesh.rotation.values[11] = 0.0f;
     s0->drawTask = 0;
-    D_01B0C064 = 1;
+    g_caster_motion_seq_done = 1;
     s0->meshTask = 0;
-    D_01B0C084 = 1;
-    D_01B0C0A4 = 1;
+    g_prop_motion_seq_done = 1;
+    g_cloak_motion_seq_done = 1;
 }

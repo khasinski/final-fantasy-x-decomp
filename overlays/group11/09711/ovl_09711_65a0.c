@@ -5,9 +5,9 @@ typedef struct StepEnt {
     int target;        /* 0x24 */
 } StepEnt;             /* 0x28 */
 
-extern StepEnt *D_01B1D4A0;
-extern int D_01B1D4A4;
-extern int D_01B1D4A8;
+extern StepEnt *g_camera_keyframe;
+extern int g_camera_keyframe_frames;
+extern int g_camera_keyframe_index;
 
 int scene_camera_frame_inc(void);
 int scene_camera_apply_keyframe(StepEnt *);
@@ -17,13 +17,13 @@ int scene_camera_seq_step(void)
     int v;
 
     v = scene_camera_frame_inc();
-    if (D_01B1D4A0 != 0) {
-        D_01B1D4A4++;
-        if (v == D_01B1D4A0->target) {
-            D_01B1D4A0++;
-            D_01B1D4A4 = 0;
-            D_01B1D4A8++;
-            return scene_camera_apply_keyframe(D_01B1D4A0);
+    if (g_camera_keyframe != 0) {
+        g_camera_keyframe_frames++;
+        if (v == g_camera_keyframe->target) {
+            g_camera_keyframe++;
+            g_camera_keyframe_frames = 0;
+            g_camera_keyframe_index++;
+            return scene_camera_apply_keyframe(g_camera_keyframe);
         }
     }
 }

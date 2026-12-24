@@ -93,7 +93,7 @@ typedef struct AeonStat {
     int (*materialCost)(int aeonId, int currentValue);
 } AeonStat;
 
-extern AeonStat D_00325900[10];
+extern AeonStat g_TkMenuSummonGrowStats[10];
 extern u8 g_TkBtlEndListCount;
 extern s32 g_TkBtlEndState;
 extern s32 g_TkBtlEndDrawState;

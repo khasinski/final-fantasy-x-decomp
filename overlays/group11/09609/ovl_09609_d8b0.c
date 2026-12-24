@@ -18,7 +18,7 @@ typedef struct {
 } PoolSlot_09609_d8b0;
 
 extern PoolSlot_09609_d8b0 *g_pool;
-extern int g_pool_idx;
+extern int g_animated_particle_next_index;
 extern int g_pool_max;
 extern int g_pool_cnt;
 
@@ -35,7 +35,7 @@ void *animated_particle_pool_init(PoolSlot_09609_d8b0 *buf, int count)
     for (i = 0; i < count; i++, buf++) {
         buf->active = 0;
     }
-    g_pool_idx = 0;
+    g_animated_particle_next_index = 0;
     g_pool_max = count;
     g_pool_cnt = 0;
     task = effect_task_alloc(animated_particle_pool_update);

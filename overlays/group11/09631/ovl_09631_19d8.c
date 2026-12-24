@@ -1,5 +1,5 @@
-#define SCENE D_01B0A1E0
-#define MODEL D_01B0A1E4
+#define SCENE g_scene_work
+#define MODEL g_bahamut_mdc
 #define GET_CHARACTER effect_target_get_handle
 #define SET_RANGE effect_target_set_texture_base
 #define GET_MATRICES effect_copy_screen_camera_mtx

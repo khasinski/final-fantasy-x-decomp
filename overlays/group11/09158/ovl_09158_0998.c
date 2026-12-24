@@ -6,14 +6,14 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern u8 particle_apply_damage[];
-extern u8 g_ovl_dat_04f0[];
-extern OvlHdr g_ovl_dat_0540;
-extern void *g_ovl_ptr_56c0;
-extern void *g_ovl_ptr_56c4;
+extern u8 g_target_sound_cmds[];
+extern OvlHdr g_targets;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
+extern P8PObj g_target_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_target_get_pos(int, void *, int);
@@ -32,12 +32,12 @@ int life_scene_init(void)
     int i;
     int delay = 0;
 
-    g_ovl_ptr_56c4 = p + 0x40000;
-    g_ovl_ptr_56c0 = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_56c0, 0x40000);
-    ctx = g_ovl_ctx;
-    for (i = 0; i < g_ovl_dat_0540.count; i++) {
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    ctx = g_target_particles;
+    for (i = 0; i < g_targets.count; i++) {
         float pos[4];
         Ovl09158Obj *obj;
         u8 *q;
@@ -47,7 +47,7 @@ int life_scene_init(void)
         ctx->trans.v.y = pos[1] - 90.0f;
         obj->f64 += obj->f64;
         q = p + ((i << 6) + 0x140000);
-        effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_04f0);
+        effect_sound_seq_init(q, g_ovl_res, g_target_sound_cmds);
         ctx->attachment = q;
         ctx++;
         particle_mgr_start(mgr, ctx, 0, delay + 22, 0.025f, 0, particle_apply_damage);

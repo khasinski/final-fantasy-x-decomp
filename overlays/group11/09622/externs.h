@@ -5,17 +5,17 @@
 
 /* Shared extern declarations for overlay container 09622. */
 extern void *g_SgPacketPtr;
-extern struct Oef2Hdr *D_01B004D8;
-extern EgoVec D_01B006C0;
-extern EgoVec D_01B006F0;
-extern EgoIVec D_01B00720;
-extern EgoStdMat D_01B00750;
-extern unsigned char D_01B00920[];
-extern EgoTaskTag D_01B00960;
-extern EgoNode D_01B00978;
-extern EgoNode D_01B00998;
-extern struct HeapMgr D_01B18A40;
-extern EgoPartRes *D_01B18A6C;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern unsigned char g_ego_world_screen_mtx[];
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 extern void MsEffectEndMotion(int, int);
 extern void EgoTask_init(void *);
 extern void EgoListItm_unlink(void *);

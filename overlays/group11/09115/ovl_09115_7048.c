@@ -1,11 +1,11 @@
 #include "sprite_emitter.h"
 #include "ovl_resident.h"
 
-extern EgoClass D_01B04FA8; /* EgoAncBld */
+extern EgoClass g_ego_anc_bld_class; /* EgoAncBld */
 
 void EgoAncBld_init(EgoAncBldInit *a0)
 {
-    EgoClass *klass = &D_01B04FA8;
+    EgoClass *klass = &g_ego_anc_bld_class;
     EgoAncBld *n = a0->node;
     EgoNode *p = a0->parent;
 
