@@ -1118,135 +1118,100 @@ void Ch_MouthInit(Chr *chr) {
 
 extern u8 g_ChrMouthTalkTable[];
 
+/* Chooses how long the next opening lasts and how fast the mouth gets there. */
+static inline void mouth_next(MouthWork *w)
+{
+    w->b0D = ((rand() >> 5) & 3) + 1;
+    w->b0F = rand() >> 5;
+    w->b0F = w->b0F % 20 + 1;
+}
+
 void Ch_Mouth(Chr *chr)
 {
-    register float prod __asm__("$f0"); /* DEBT(REG): the lower half without its pins has distance 51 */
-    float a;
-    MouthWork *m = (MouthWork *)&chr->mouthAutoTalk;
-    s32 elem_idx;
+    MouthWork *w = (MouthWork *)&chr->mouthAutoTalk;
+    int elem;
 
     switch (g_ChrGuiTalkA) {
+    default:
+        if (w->b00 == 0) { /* DEBT(FAKE): the same steps as case 2; one copy matches only with a goto */
+            if (w->h08 == w->h0A && w->h08 == 0) {
+                return;
+            }
+            w->h0A = 0;
+            mouth_next(w);
+            break;
+        }
+        /* fall through */
     case 1:
     case 3:
+        if (w->b0D == 0) {
+            w->h0A = rand() >> 5;
+            if (w->h0A < 0) {
+                w->h0A = -w->h0A;
+            }
+            w->h0A = w->h0A % 100 - 30;
+            if (w->h0A < 0) {
+                w->h0A = 0;
+            }
+            mouth_next(w);
+        }
         break;
     case 2:
-        goto close_mouth; /* DEBT(GOTO): preserve ee-gcc CFG */
-    default:
-        if (m->b00 == 0) {
-            goto close_mouth; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        break;
-    }
-
-    if (m->b0D == 0) {
-        m->h0A = rand() >> 5;
-        if (m->h0A < 0) {
-            m->h0A = -m->h0A;
-        }
-        m->h0A = (m->h0A % 100) - 30;
-        if (m->h0A < 0) {
-            m->h0A = 0;
-        }
-        goto pick_rand; /* DEBT(GOTO): preserve ee-gcc CFG */
-    close_mouth:
-        if (m->h08 == m->h0A && m->h08 == 0) {
+        if (w->h08 == w->h0A && w->h08 == 0) {
             return;
         }
-        m->h0A = 0;
-    pick_rand:
-        m->b0D = ((rand() >> 5) & 3) + 1;
-        {
-            register u32 r __asm__("$4") = (u8)(rand() >> 5); /* DEBT(REG): random number in a0, distance 5 without it */
-            m->b0F = (r % 20) + 1;
-        }
+        w->h0A = 0;
+        mouth_next(w);
+        break;
     }
-
     if (g_ChrGuiTalkA == 1) {
-        m->h0A = g_ChrMouthTalkTable[g_ChrGuiTalkB];
+        w->h0A = g_ChrMouthTalkTable[g_ChrGuiTalkB];
     }
-    m->b0D--;
-
-    if (m->h08 != m->h0A) {
-        if (m->h08 > m->h0A) {
-            m->h08 -= m->b0F;
-            if (m->h08 < m->h0A) {
-                m->h08 = m->h0A;
+    w->b0D--;
+    if (w->h08 != w->h0A) {
+        if (w->h08 > w->h0A) {
+            w->h08 -= w->b0F;
+            if (w->h08 < w->h0A) {
+                w->h08 = w->h0A;
             }
         } else {
-            m->h08 += m->b0F;
-            if (m->h08 > m->h0A) {
-                m->h08 = m->h0A;
+            w->h08 += w->b0F;
+            if (w->h08 > w->h0A) {
+                w->h08 = w->h0A;
             }
         }
     }
+    elem = Ch_OptposGetElement(chr, 13, 0);
+    if (elem != 0) {
+        ChrSlot *slot = &chr->slots[elem];
+        float angle = w->h08;
 
-    elem_idx = Ch_OptposGetElement(chr, 0xD, 0);
-    if (elem_idx != 0) {
-        ChrSlot *elem = &chr->slots[elem_idx];
-        ChrParam *info = chr->param;
-        register float f44 __asm__("$f4"); /* DEBT(REG): the lower half without its pins has distance 51 */
-        float f48;
-        float angle;
-        float deg;
-        float tmp;
-
-        deg = m->h08;
-        deg /= 10.0f;
-        if ((s8)info->mouthReverse != 0) {
-            deg = -deg;
+        angle /= 10.0f;
+        if (chr->param->mouthReverse != 0) {
+            angle = -angle;
         }
-        prod = deg * 3.141592f;
-        a = prod / 180.0f;
-        while (a > 3.141592f) {
-            a -= 6.283184f;
-        }
-        while (a < -3.141592f) {
-            a += 6.283184f;
-        }
-        f44 = info->mouthRotX;
-        angle = a;
-        elem->rotation[0] = f44;
-        f48 = info->mouthRotY;
-        elem->rotation[1] = f48;
-        a = info->mouthRotZ;
-        elem->rotation[2] = a;
-        switch ((s8)info->mouthAxis) {
+        angle = wrap_angle(angle * 3.141592f / 180.0f);
+        slot->rotation[0] = chr->param->mouthRotX;
+        slot->rotation[1] = chr->param->mouthRotY;
+        slot->rotation[2] = chr->param->mouthRotZ;
+        /* The original wraps the angle again after adding it, although nothing reads the result. */
+        switch (chr->param->mouthAxis) {
         case 0:
-            prod = f44 + angle;
-            tmp = angle;
-            elem->rotation[0] = prod;
-            while (tmp > 3.141592f) {
-                tmp -= 6.283184f;
-            }
-            while (tmp < -3.141592f) {
-                tmp += 6.283184f;
-            }
+            slot->rotation[0] += angle;
+            angle = wrap_angle(angle);
             break;
         case 1:
-            elem->rotation[1] = f48 + angle;
-            tmp = angle;
-            while (tmp > 3.141592f) {
-                tmp -= 6.283184f;
-            }
-            while (tmp < -3.141592f) {
-                tmp += 6.283184f;
-            }
+            slot->rotation[1] += angle;
+            angle = wrap_angle(angle);
             break;
         case 2:
-            elem->rotation[2] = a + angle;
-            a = angle;
-            while (a > 3.141592f) {
-                a -= 6.283184f;
-            }
-            while (a < -3.141592f) {
-                a += 6.283184f;
-            }
+            slot->rotation[2] += angle;
+            angle = wrap_angle(angle);
             break;
         }
     }
-
     if (chr->textureAnim != 0) {
-        if (m->h08 > g_ChrMouthTh) {
+        if (w->h08 > g_ChrMouthTh) {
             tex_anim_pos_set(chr->textureAnimSlot, 1, 0);
         } else {
             tex_anim_pos_set(chr->textureAnimSlot, 1, 1);

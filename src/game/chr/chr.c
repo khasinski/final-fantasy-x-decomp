@@ -161,8 +161,8 @@ typedef struct {
     float motionScale;
     u8 b24;
     u8 b25;
-    u8 mouthAxis;
-    u8 mouthReverse;
+    s8 mouthAxis;
+    s8 mouthReverse;
     float mouthRotX;
     float mouthRotY;
     float mouthRotZ;
