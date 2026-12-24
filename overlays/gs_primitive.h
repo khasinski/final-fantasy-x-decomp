@@ -2,6 +2,7 @@
 #define FFX_GS_PRIMITIVE_H
 
 /* Primitives in screen coordinates, built in the scratchpad and sent to the GIF. */
+#include "ffx/gs_prim.h"
 #include "gs_packet.h"
 
 /* A picture of 512 x 416 around the centre of the GS plane (2048, 2048). GS_SUBPIXEL gives sixteenths of a coordinate in the plane,
@@ -11,15 +12,6 @@
 #define GS_SUBPIXEL(plane) (((plane) << 4) - 8)
 #define GS_SCREEN_X(x) (((x) << 4) + (((2048 - 256) << 4) - 8))
 #define GS_SCREEN_Y(y) (((y) << 4) + (((2048 - 208) << 4) - 8))
-
-/* The PRIM register: the kind and its bits */
-#define GS_PRIM_LINE 1
-#define GS_PRIM_LINE_STRIP 2
-#define GS_PRIM_TRIANGLE_STRIP 4
-#define GS_PRIM_SPRITE 6
-#define GS_PRIM_SMOOTH 0x08                     /* a colour for each vertex */
-#define GS_PRIM_TEXTURE 0x10
-#define GS_PRIM_BLEND 0x40
 
 /* Plain blocks as in gs_packet.h. The DMA tag for `size` quadwords after it, the GIF tag and its register list. */
 #define GS_PRIMITIVE_BEGIN(p, size, tag, registers) \

@@ -38,7 +38,7 @@ void reels_slot_draw_symbol(s32 symbol, s32 x, s32 y16, s32 w, s32 h, s32 gray, 
     GS_PACKET_ADD(p, SCE_GS_SET_ALPHA(0, 1, 0, 1, 128), GS_REG_ALPHA_1);
 
     /* the texture, then four times texture coordinate, colour, point */
-    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_SMOOTH | GS_PRIM_TEXTURE | GS_PRIM_BLEND, 0, 13), 0x5125125125126);
+    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 13), 0x5125125125126);
     tex0 = (u64 *)op_oef2_a_get(&g_tex_se_oef2_data, OEF2_TABLE_TEXTURES, picture->texture);
     p->d[0] = *tex0;
     p++;

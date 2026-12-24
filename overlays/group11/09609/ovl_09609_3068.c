@@ -21,7 +21,7 @@ void reels_slot_draw_reel_shade(s32 x, s32 y) {
 
     top = GS_SUBPIXEL(GS_PLANE_Y(y));
     /* two strips of four times colour, point */
-    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(2, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_SMOOTH | GS_PRIM_BLEND, 0, 8), 0x51515151);
+    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(2, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND, 0, 8), 0x51515151);
 
     left = GS_SCREEN_X(x);
     right = GS_SCREEN_X(x + REEL_WIDTH);
