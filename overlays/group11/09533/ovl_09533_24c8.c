@@ -48,27 +48,27 @@ extern int effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(TtRing *, TtEnt *, s32);
 extern struct Chr *AtelGetCharHandleFromBindPC2(s32);
 
-int ss_liki_effect_init(s32 a0)
+int ss_liki_effect_init(s32 effect_id)
 {
-    u8 *p0;
-    u8 *p1;
-    u8 *p2;
-    u8 *p3;
+    u8 *ppp_heap;
+    u8 *ppp_packets;
+    u8 *pool_packets;
+    u8 *pool_mem;
 
     effect_debug_log(g_msg_op_effect_init);
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_effect_oef2 = g_effect_oef2_data;
 
-    p0 = g_work_mem;
-    p1 = p0 + 0x80000;
-    p2 = p1 + 0x80000;
-    p3 = p2 + 0x80000;
-    g_anim_particle_bufs[0] = (AnimatedParticle *)p3;
-    g_anim_particle_bufs[1] = (AnimatedParticle *)(p3 + 0x4B00);
-    g_ppp_packet_buf = p1;
-    g_anim_particle_packet_buf = p2;
-    g_anim_particle_buf = p3;
-    g_particle_heap_buf = p0;
+    ppp_heap = g_work_mem;
+    ppp_packets = ppp_heap + 0x80000;
+    pool_packets = ppp_packets + 0x80000;
+    pool_mem = pool_packets + 0x80000;
+    g_anim_particle_bufs[0] = (AnimatedParticle *)pool_mem;
+    g_anim_particle_bufs[1] = (AnimatedParticle *)(pool_mem + 0x4B00);
+    g_ppp_packet_buf = ppp_packets;
+    g_anim_particle_packet_buf = pool_packets;
+    g_anim_particle_buf = pool_mem;
+    g_particle_heap_buf = ppp_heap;
 
     op_oef2_set2(g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

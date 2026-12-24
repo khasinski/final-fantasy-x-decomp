@@ -6,7 +6,7 @@
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
 #include "../../types/TtVec.h"
-extern float D_01B01510[4];
+extern float g_look_at_up[4];
 
 void mtx_copy_z_axis(float *dst, float *src)
 {
@@ -36,13 +36,13 @@ void vec4_swap(float *a, float *b)
 }
 
 #define SHARED_FN mtx_look_dir
-#define SHARED_S1 D_01B01510
+#define SHARED_S1 g_look_at_up
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
 #define SHARED_FN mtx_look_at
-#define SHARED_S1 D_01B01510
+#define SHARED_S1 g_look_at_up
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

@@ -204,7 +204,10 @@
  *   OVL_VEC3_SCALE_SPLIT_PAIR(dst, src, s)  the same in two statements
  *   OVL_SCALE_FTOI0_REVERSED3(d0, d1, d2, base, offset, bits)
  *                                          d0, d1, d2 = (int)(*v[2], *v[1], *v[0] * factor); v = array of three pointers at `offset` in *base,
- *                                          bits = bit pattern of the factor */
+ *                                          bits = bit pattern of the factor
+ *   OVL_SET_FACTOR_VF31X(bits)             $vf31.x = the factor of OVL_SCALE_FTOI0_PTR, bits = its bit pattern
+ *   OVL_SCALE_FTOI0_PTR(dst, ptr, base, offset)
+ *                                          ptr = the pointer at `offset` in *base, dst = (int)(*ptr * factor) */
 #if VU0_ASM
 #define OVL_ADD_XYZ_SPLIT(dst, a, b) \
     __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(a) : "memory"); \
@@ -279,6 +282,10 @@
                          : "0"(_reg), "r"(base), "r"(d0), "r"(base), "r"(d1), "r"(base), "r"(d2), "i"(offset) \
                          : "memory"); \
     }
+#define OVL_SCALE_FTOI0_PTR(dst, ptr, base, offset) \
+    __asm__ volatile("lw %0, %3(%1)\n\tlqc2 $vf30, 0(%0)\n\tvmulx.xyzw $vf30, $vf30, $vf31x\n\t" \
+                     "vftoi0.xyzw $vf30, $vf30\n\tsqc2 $vf30, 0(%2)" \
+                     : "=&r"(ptr) : "r"(base), "r"(dst), "i"(offset) : "memory")
 #else
 #define OVL_ADD_XYZ_SPLIT(dst, a, b) vu0m_add(dst, a, b, 3)
 #define OVL_SUB_XYZ_SPLIT(dst, a, b) vu0m_sub(dst, a, b, 3)
@@ -299,7 +306,16 @@
         vu0m_store(d1, vu0m_ftoiv(vu0m_scalev(vu0m_load(_src[1]), vu0_regs.vf[31].f[0], 4), 0, 4)); \
         vu0m_store(d2, vu0m_ftoiv(vu0m_scalev(vu0m_load(_src[0]), vu0_regs.vf[31].f[0], 4), 0, 4)); \
     }
+#define OVL_SCALE_FTOI0_PTR(dst, ptr, base, offset) \
+    ((ptr) = *(void **)((u8 *)(base) + (offset)), \
+     vu0m_store(dst, vu0m_ftoiv(vu0m_scalev(vu0m_load(ptr), vu0_regs.vf[31].f[0], 4), 0, 4)))
 #endif
+/* DEBT(ORDER): a macro with one use; the notes of do { } while (0) keep the constant behind the stores (draw_graded_strip.inc.c) */
+#define OVL_SET_FACTOR_VF31X(bits) \
+    do { \
+        u32 _factor = (bits); \
+        VU0_QMTC2(31, _factor); \
+    } while (0)
 
 /* ---- lengths, quotients and random numbers ----
  *   OVL_LENGTH_XYZ_V0(out, v)              out = |v.xyz|, through $v0

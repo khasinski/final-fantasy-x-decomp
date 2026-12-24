@@ -213,9 +213,9 @@ int besaid_splash_medium_update(void)
 
 int besaid_splash_small2_init(void)
 {
-    float v0[4];
-    float v1[4];
-    SceneVector v2 = g_smallsplash2_fixed_pos;
+    float optpos4[4];
+    float optpos6[4];
+    SceneVector fixed_pos = g_smallsplash2_fixed_pos;
 
     effect_debug_log(g_msg_s2_smallsplash2_init);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
@@ -230,11 +230,11 @@ int besaid_splash_small2_init(void)
     g_smallsplash2_part.pose.angles[3] = 1;
     g_smallsplash2_part.pose.scale[2] = g_smallsplash2_part.pose.scale[1] = g_smallsplash2_part.pose.scale[0] = 0.038000003f;
     g_smallsplash2_part.pose.scale[3] = 1.0f;
-    Ch_OptposGet(g_tidus_chr, 6, v1);
-    Ch_OptposGet(g_tidus_chr, 4, v0);
-    g_smallsplash2_base_pos[0] = v2.x;
-    g_smallsplash2_base_pos[1] = v1[1] - 0.5f;
-    g_smallsplash2_base_pos[2] = v2.z;
+    Ch_OptposGet(g_tidus_chr, 6, optpos6);
+    Ch_OptposGet(g_tidus_chr, 4, optpos4);
+    g_smallsplash2_base_pos[0] = fixed_pos.x;
+    g_smallsplash2_base_pos[1] = optpos6[1] - 0.5f;
+    g_smallsplash2_base_pos[2] = fixed_pos.z;
     return 1;
 }
 

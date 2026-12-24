@@ -1,5 +1,5 @@
-#define TT_RING_STR_INIT D_01B04B80
-#define TT_RING_STR_END D_01B04B90
+#define TT_RING_STR_INIT g_msg_tt_scene_init
+#define TT_RING_STR_END g_msg_tt_scene_close
 #define TT_RING_FN_LOG effect_debug_log
 #define TT_RING_FN_ERR effect_debug_error
 #define TT_RING_LOG_END 1

@@ -12,7 +12,7 @@ typedef struct {
     int outDuration;            /* 0x20 */
     int outDelay;               /* 0x24 */
     int target;                 /* 0x28 */
-    int unk2C;
+    int endWait;                /* 0x2C */
     u16 flags;                  /* 0x30 0x8000: finished */
 } TargetShadePulse;
 

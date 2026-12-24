@@ -1,25 +1,13 @@
 #include "triangle_scene.h"
 #include "externs.h"
+#include "ovl_resident.h"
 
 typedef unsigned long u64;
 
-typedef struct {
-    u8 pad00[0x4];
-    s32 unk04;
-    u8 pad08[0xD];
-    u8 slots[4];
-    u8 pad19[0xAB];
-    s32 ids[4];
-} SceneResources;
+extern P8Targets g_targets;
 
-extern SceneResources g_targets;
-
-extern int Ch_EnClip(s32, s32);
 struct Oef2Hdr;
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
-extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
-extern void sceVu0UnitMatrix(float (*)[4]);
-extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
 extern void effect_gs_set_test_tex1_zbuf_clamp_nowait(void);
 extern void effect_gs_restore_test_zbuf(void);
 extern void kozuka_draw_env_mesh(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
@@ -29,7 +17,7 @@ extern void *effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, void *);
 extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_set_org_mtx(s32, void *);
-extern s32 effect_chr_alloc_with_mgrp(s32);
+extern void *effect_chr_alloc_with_mgrp(s32);
 
 static inline void add_angle(float *p, float d) {
     float ang = *p + d;
@@ -41,7 +29,7 @@ static inline void add_angle(float *p, float d) {
     *p = ang;
 }
 
-void kozuka_draw_glint_task(SceneTask *task) {
+void kozuka_draw_glint_task(P8Task *task) {
     float mat[4][4];
     TriangleScene *work = g_scene;
     struct Chr *p;
@@ -66,34 +54,31 @@ void kozuka_draw_glint_task(SceneTask *task) {
 }
 
 void kozuka_alloc_props_start(void) {
-    SceneResources *tbl = &g_targets;
+    P8Targets *targets = &g_targets;
     TriangleScene *work;
-    s32 id;
+    void *chr;
 
-    id = effect_chr_alloc_with_mgrp(0x3019);
-    tbl->ids[0] = id;
-    tbl->slots[0] = 0x20;
-    Ch_EnClip(id, 0);
+    chr = effect_chr_alloc_with_mgrp(0x3019);
+    targets->handles[0x20] = (uptr)chr;
+    targets->ids[1] = 0x20;
+    Ch_EnClip(chr, 0);
 
-    id = effect_chr_alloc_with_mgrp(0x301F);
-    tbl->ids[1] = id;
-    tbl->slots[1] = 0x21;
-    Ch_EnClip(id, 0);
+    chr = effect_chr_alloc_with_mgrp(0x301F);
+    targets->handles[0x21] = (uptr)chr;
+    targets->ids[2] = 0x21;
+    Ch_EnClip(chr, 0);
 
-    id = effect_chr_alloc_with_mgrp(0x301F);
-    tbl->ids[2] = id;
-    tbl->slots[2] = 0x22;
-    Ch_EnClip(id, 0);
+    chr = effect_chr_alloc_with_mgrp(0x301F);
+    targets->handles[0x22] = (uptr)chr;
+    targets->ids[3] = 0x22;
+    Ch_EnClip(chr, 0);
 
-    id = effect_chr_alloc_with_mgrp(0x301F);
-    tbl->ids[3] = id;
-    tbl->slots[3] = 0x23;
-    Ch_EnClip(id, 0);
+    chr = effect_chr_alloc_with_mgrp(0x301F);
+    targets->handles[0x23] = (uptr)chr;
+    targets->ids[4] = 0x23;
+    Ch_EnClip(chr, 0);
 
-    {
-        s32 five = 5;
-        tbl->unk04 = five;
-    }
+    targets->count = 5;
     work = g_scene;
     effect_target_set_org_mtx(1, work->model);
     effect_target_get_root_mtx(-1, work->model);

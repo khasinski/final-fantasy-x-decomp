@@ -24,19 +24,19 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void sahagin_dive_spawn_bubble(void *a0, void *a1, float *a2)
+void sahagin_dive_spawn_bubble(void *pool, void *shape_anim, float *center)
 {
     AnimatedParticle *p;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
         effect_debug_log(g_msg_particle_overflow);
         return;
     }
     p->remaining = 0x20;
-    p->pos[0] = a2[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = a2[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = a2[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
     p->velocity[0] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
     p->velocity[1] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
     p->velocity[2] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
@@ -69,7 +69,7 @@ int sahagin_dive_bubble_draw_update(void)
 {
     int i;
     AnimatedParticle *item = g_bubble_pool.items;
-    void *tmp;
+    void *packet;
 
     for (i = 0; i < g_bubble_pool.count; i++, item++) {
         if (item->active != 0) {
@@ -77,8 +77,8 @@ int sahagin_dive_bubble_draw_update(void)
         }
     }
     anim_particle_pool_update(&g_bubble_pool);
-    tmp = g_shape_packet_ptr;
-    g_shape_packet_ptr = anim_particle_pool_draw(&g_bubble_pool, &g_bubble_draw_work, tmp, 0.0f);
+    packet = g_shape_packet_ptr;
+    g_shape_packet_ptr = anim_particle_pool_draw(&g_bubble_pool, &g_bubble_draw_work, packet, 0.0f);
     return 1;
 }
 

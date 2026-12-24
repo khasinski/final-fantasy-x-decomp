@@ -6,9 +6,9 @@ extern SceneActor g_target_actors[];
 
 void scene_actor_set_draw_situation(struct Chr *, int);
 
-void scene_targets_set_draw_situation(int a0) {
+void scene_targets_set_draw_situation(int situation) {
     int i;
     for (i = 0; i < g_target_count; i++) {
-        scene_actor_set_draw_situation((&g_target_actors[i])->handle, a0);
+        scene_actor_set_draw_situation((&g_target_actors[i])->handle, situation);
     }
 }

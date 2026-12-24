@@ -20,9 +20,9 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *ang, float *scl) {
     s32 d10[4];
     float d20[4];
     float mat[16];
-    float spd;
+    float speed;
 
-    spd = 1.0f;
+    speed = 1.0f;
     g_debug_pad_held = TkGetControlerHist(1, 0, 0);
     g_debug_pad_prev_up &= g_debug_pad_held;
     g_debug_pad_trig = g_debug_pad_prev_up;
@@ -53,7 +53,7 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *ang, float *scl) {
     }
 
     if (g_debug_pad_held & 8) {
-        spd *= 10.0f;
+        speed *= 10.0f;
     }
 
     if (g_debug_move_mode < 2) {
@@ -71,9 +71,9 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *ang, float *scl) {
         if (ang != 0 && (g_debug_pad_held & 0x80)) {
             *(u128 *)d10 = 0;
             if (g_debug_pad_held & 0x8000) {
-                d10[1] = (s32)((float)d10[1] - (spd * 32768.0f) * 0.015625f);
+                d10[1] = (s32)((float)d10[1] - (speed * 32768.0f) * 0.015625f);
             } else if (g_debug_pad_held & 0x2000) {
-                d10[1] = (s32)((float)d10[1] + (spd * 32768.0f) * 0.015625f);
+                d10[1] = (s32)((float)d10[1] + (speed * 32768.0f) * 0.015625f);
             }
             if (ang != 0) {
                 ang[0] += d10[1];
@@ -81,9 +81,9 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *ang, float *scl) {
 
             *(u128 *)d20 = 0;
             if (g_debug_pad_held & 0x1000) {
-                d20[1] -= spd * 0.001f;
+                d20[1] -= speed * 0.001f;
             } else if (g_debug_pad_held & 0x4000) {
-                d20[1] += spd * 0.001f;
+                d20[1] += speed * 0.001f;
             }
             if (scl != 0) {
                 scl[0] += d20[1];
@@ -93,21 +93,21 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *ang, float *scl) {
         } else {
             *(u128 *)d00 = 0;
             if (g_debug_pad_held & 0x8000) {
-                d00[0] -= spd * 10.0f;
+                d00[0] -= speed * 10.0f;
             } else if (g_debug_pad_held & 0x2000) {
-                d00[0] += spd * 10.0f;
+                d00[0] += speed * 10.0f;
             }
             if (g_debug_pad_held & 0x20) {
                 if (g_debug_pad_held & 0x1000) {
-                    d00[1] -= spd * 10.0f;
+                    d00[1] -= speed * 10.0f;
                 } else if (g_debug_pad_held & 0x4000) {
-                    d00[1] += spd * 10.0f;
+                    d00[1] += speed * 10.0f;
                 }
             } else {
                 if (g_debug_pad_held & 0x1000) {
-                    d00[2] += spd * 10.0f;
+                    d00[2] += speed * 10.0f;
                 } else if (g_debug_pad_held & 0x4000) {
-                    d00[2] -= spd * 10.0f;
+                    d00[2] -= speed * 10.0f;
                 }
             }
             if (d00[0] != 0.0f || d00[1] != 0.0f || d00[2] != 0.0f) {

@@ -152,6 +152,12 @@ static inline s32 intersect_edge(float *p1, float *p2, float *q1, float *q2, flo
     return 0;
 }
 
+/* (a * weight + b * (whole - weight)) / whole */
+static inline s32 blend(s32 a, s32 b, s32 weight, s32 whole)
+{
+    return (a * weight + b * (whole - weight)) / whole;
+}
+
 void *zanmato_slice_target_mesh(
     void *a0,
     void *a1,
@@ -306,8 +312,7 @@ void *zanmato_slice_target_mesh(
                     switch (state) {
                     case 0:
                     {
-                        s32 iwA, w0, w1, w2;
-                        register s32 iwB __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
+                        s32 w0, w1, w2;
                         TriDst *t0, *t1, *t2;
                         hit[0] = intersect_edge(v0, v1, triB, triC, iv0, &t0_val);
                         hit[1] = intersect_edge(v1, v2, triB, triC, iv1, &t1_val);
@@ -318,20 +323,18 @@ void *zanmato_slice_target_mesh(
                             cnt_up++;
                         } else if (hit[0] == 0) {
                             w1 = (s32)(t1_val * 1024.0f);
-                            iwA = denom - w1;
                             w2 = (s32)(t2_val * 1024.0f);
-                            iwB = denom - w2;
 
-                            uv1[0] = (tri_src->uv[2][0] * w1 + tri_src->uv[1][0] * iwA) / denom;
-                            uv1[1] = (tri_src->uv[2][1] * w1 + tri_src->uv[1][1] * iwA) / denom;
-                            uv2[0] = (tri_src->uv[0][0] * w2 + tri_src->uv[2][0] * iwB) / denom;
-                            uv2[1] = (tri_src->uv[0][1] * w2 + tri_src->uv[2][1] * iwB) / denom;
-                            col1[0] = (col_src[8] * w1 + col_src[4] * iwA) / denom;
-                            col1[1] = (col_src[9] * w1 + col_src[5] * iwA) / denom;
-                            col1[2] = (col_src[10] * w1 + col_src[6] * iwA) / denom;
-                            col2[0] = (col_src[0] * w2 + col_src[8] * iwB) / denom;
-                            col2[1] = (col_src[1] * w2 + col_src[9] * iwB) / denom;
-                            col2[2] = (col_src[2] * w2 + col_src[10] * iwB) / denom;
+                            uv1[0] = blend(tri_src->uv[2][0], tri_src->uv[1][0], w1, denom);
+                            uv1[1] = blend(tri_src->uv[2][1], tri_src->uv[1][1], w1, denom);
+                            uv2[0] = blend(tri_src->uv[0][0], tri_src->uv[2][0], w2, denom);
+                            uv2[1] = blend(tri_src->uv[0][1], tri_src->uv[2][1], w2, denom);
+                            col1[0] = blend(col_src[8], col_src[4], w1, denom);
+                            col1[1] = blend(col_src[9], col_src[5], w1, denom);
+                            col1[2] = blend(col_src[10], col_src[6], w1, denom);
+                            col2[0] = blend(col_src[0], col_src[8], w2, denom);
+                            col2[1] = blend(col_src[1], col_src[9], w2, denom);
+                            col2[2] = blend(col_src[2], col_src[10], w2, denom);
 
                             copy_vec(vtx_cur, iv1);
                             copy_vec(vtx_cur + 4, iv2);
@@ -386,20 +389,18 @@ void *zanmato_slice_target_mesh(
                             num_vtx += 2;
                         } else if (hit[1] == 0) {
                             w0 = (s32)(t0_val * 1024.0f);
-                            iwA = denom - w0;
                             w2 = (s32)(t2_val * 1024.0f);
-                            iwB = denom - w2;
 
-                            uv0[0] = (tri_src->uv[1][0] * w0 + tri_src->uv[0][0] * iwA) / denom;
-                            uv0[1] = (tri_src->uv[1][1] * w0 + tri_src->uv[0][1] * iwA) / denom;
-                            uv2[0] = (tri_src->uv[0][0] * w2 + tri_src->uv[2][0] * iwB) / denom;
-                            uv2[1] = (tri_src->uv[0][1] * w2 + tri_src->uv[2][1] * iwB) / denom;
-                            col0[0] = (col_src[4] * w0 + col_src[0] * iwA) / denom;
-                            col0[1] = (col_src[5] * w0 + col_src[1] * iwA) / denom;
-                            col0[2] = (col_src[6] * w0 + col_src[2] * iwA) / denom;
-                            col2[0] = (col_src[0] * w2 + col_src[8] * iwB) / denom;
-                            col2[1] = (col_src[1] * w2 + col_src[9] * iwB) / denom;
-                            col2[2] = (col_src[2] * w2 + col_src[10] * iwB) / denom;
+                            uv0[0] = blend(tri_src->uv[1][0], tri_src->uv[0][0], w0, denom);
+                            uv0[1] = blend(tri_src->uv[1][1], tri_src->uv[0][1], w0, denom);
+                            uv2[0] = blend(tri_src->uv[0][0], tri_src->uv[2][0], w2, denom);
+                            uv2[1] = blend(tri_src->uv[0][1], tri_src->uv[2][1], w2, denom);
+                            col0[0] = blend(col_src[4], col_src[0], w0, denom);
+                            col0[1] = blend(col_src[5], col_src[1], w0, denom);
+                            col0[2] = blend(col_src[6], col_src[2], w0, denom);
+                            col2[0] = blend(col_src[0], col_src[8], w2, denom);
+                            col2[1] = blend(col_src[1], col_src[9], w2, denom);
+                            col2[2] = blend(col_src[2], col_src[10], w2, denom);
 
                             copy_vec(vtx_cur, iv2);
                             copy_vec(vtx_cur + 4, iv0);
@@ -454,20 +455,18 @@ void *zanmato_slice_target_mesh(
                             num_vtx += 2;
                         } else {
                             w0 = (s32)(t0_val * 1024.0f);
-                            iwA = denom - w0;
                             w1 = (s32)(t1_val * 1024.0f);
-                            iwB = denom - w1;
 
-                            uv0[0] = (tri_src->uv[1][0] * w0 + tri_src->uv[0][0] * iwA) / denom;
-                            uv0[1] = (tri_src->uv[1][1] * w0 + tri_src->uv[0][1] * iwA) / denom;
-                            uv1[0] = (tri_src->uv[2][0] * w1 + tri_src->uv[1][0] * iwB) / denom;
-                            uv1[1] = (tri_src->uv[2][1] * w1 + tri_src->uv[1][1] * iwB) / denom;
-                            col0[0] = (col_src[4] * w0 + col_src[0] * iwA) / denom;
-                            col0[1] = (col_src[5] * w0 + col_src[1] * iwA) / denom;
-                            col0[2] = (col_src[6] * w0 + col_src[2] * iwA) / denom;
-                            col1[0] = (col_src[8] * w1 + col_src[4] * iwB) / denom;
-                            col1[1] = (col_src[9] * w1 + col_src[5] * iwB) / denom;
-                            col1[2] = (col_src[10] * w1 + col_src[6] * iwB) / denom;
+                            uv0[0] = blend(tri_src->uv[1][0], tri_src->uv[0][0], w0, denom);
+                            uv0[1] = blend(tri_src->uv[1][1], tri_src->uv[0][1], w0, denom);
+                            uv1[0] = blend(tri_src->uv[2][0], tri_src->uv[1][0], w1, denom);
+                            uv1[1] = blend(tri_src->uv[2][1], tri_src->uv[1][1], w1, denom);
+                            col0[0] = blend(col_src[4], col_src[0], w0, denom);
+                            col0[1] = blend(col_src[5], col_src[1], w0, denom);
+                            col0[2] = blend(col_src[6], col_src[2], w0, denom);
+                            col1[0] = blend(col_src[8], col_src[4], w1, denom);
+                            col1[1] = blend(col_src[9], col_src[5], w1, denom);
+                            col1[2] = blend(col_src[10], col_src[6], w1, denom);
 
                             copy_vec(vtx_cur, iv0);
                             copy_vec(vtx_cur + 4, iv1);

@@ -14,11 +14,11 @@ extern void effect_task_terminate_after_delay(P8Task *);
 
 void dual_fade_death_main_task(P8Task *t)
 {
-    int r0 = effect_motion_seq_update(&g_caster_motion_seq);
-    int r1 = effect_motion_seq_update(&g_target_motion_seq);
-    int r2 = particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
+    int motion0_done = effect_motion_seq_update(&g_caster_motion_seq);
+    int motion1_done = effect_motion_seq_update(&g_target_motion_seq);
+    int particles_done = particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
 
-    if (r2 == 1 && r0 == 1 && r1 == 1) {
+    if (particles_done == 1 && motion0_done == 1 && motion1_done == 1) {
         t->arg.value = 3;
         t->top->fn = effect_task_terminate_after_delay;
     }

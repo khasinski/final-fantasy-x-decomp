@@ -3,38 +3,6 @@
 
 /* ======== types from the 0x14xxxx-0x17xxxx (w2) ======== */
 
-/* Slot record with a monster name, item and ability ids and a gil cost; 0x1D8 bytes, g_KernelSlotRecords points at the array.
- * The *Ids members are passed to Kernel_GetItemName and Kernel_GetAbilityName.
- * DEBT(NAME): the members named by offset; their accessors (KernelGetSlotByte32 and so on) only read them. */
-typedef struct KernelSlotRecord {
-    u8  pad_00[0x14];
-    s32 w14;
-    u8  pad_18[8];
-    u8  b20[0x28];      /* 0x20..0x47 */
-    u8  pad_48[6];
-    u16 h4E;
-    u8  pad_50[0x30];
-    u16 h80[3];         /* 0x80..0x85 */
-    u8  pad_86[2];
-    u8  b88[4];         /* 0x88..0x8B */
-    u16 itemIds8C[4];   /* 0x8C..0x93 */
-    u8  pad_94[4];
-    u16 itemIds98[4];   /* 0x98..0x9F */
-    u8  pad_A0[4];
-    u16 itemIdsA4[2];   /* 0xA4..0xA7 */
-    u8  bA8[2];         /* 0xA8..0xA9 */
-    u16 abilityIdAA;
-    u8  pad_AC;
-    u8  bAD;
-    u8  pad_AE[3];
-    u8  bB1;
-    u16 abilityIds[0x70]; /* 0xB2..0x191 */
-    u8  pad_192[2];
-    s32 gilCost;        /* 0x194 */
-    u8  name[0x40];     /* 0x198 */
-} KernelSlotRecord;
-
-
 /* ======== types from the 0x19Bxxx-0x1A2xxx voice/pool/task code (w3) ======== */
 
 /* Voice/pool/task code, owner reached through g_pMainWork (area 0x19Bxxx-0x19Dxxx).
@@ -333,10 +301,11 @@ typedef struct RcbgMainWork {
     int battleNum; /* MsBattleGetNum of the first battle, Yn_BattleCaptureNum */
     RcdtChunk *chunkFp; /* file of rcbgFpLoadSub */
     RcdtChunk *chunkGuide; /* file of rcReloadMapObjects. The assert there has the name m_chunkGuide. */
-    RcdtChunk *buf18; /* DEBT(NAME): a third chunk that only rcbgFini releases */
+    RcdtChunk *extraChunk; /* Zeroed at startup. Only rcbgFini tests, deletes and clears it. */
 } RcbgMainWork; /* 0x1C bytes, allocated by rcbgInit */
 
-/* Cooperative task (script-thread like) with a small stack of handler functions. DEBT(NAME): guess. */
+/* rcefTaskCallSeq pushes a handler, rcefTaskRetSeqCont pops it and
+ * rcefTaskProc runs fn[sp] again while the handler requests continuation. */
 struct W3Task;
 
 typedef void (*W3TaskFn)();
@@ -363,7 +332,7 @@ typedef struct W3Task {
 typedef struct RcefTaskCtrl {
     W3Task head;
     W3Task tail;             /* sentinel, prio 0xFFFF */
-    int i178;
+    int i178; /* Cleared by rcefTaskCtrlInit, never read. */
 } RcefTaskCtrl;
 
 #endif /* FFX_TYPES_TASK_H */
