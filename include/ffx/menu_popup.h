@@ -135,7 +135,7 @@ void TkMn2DrawEndTag(void);
 extern char g_TkMn2PacketOverMsg[];
 
 int TkMenuGetFrameCount(void);
-void *TOAdpShapeCursorId45Id9(void *list, int a, int b, int c);
+void *TOAdpShapeCursorId45Id9(void *pkt, int mode, int x, int y);
 extern char g_TkMenuLimitSeqPos4nameplt[];
 extern char g_TkMenuLimitSeqRect2lgplt[];
 extern char g_TkMenuLimitSeqRectLwplt[];

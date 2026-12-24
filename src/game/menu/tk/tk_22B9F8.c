@@ -224,16 +224,13 @@ again:
             if (ok) {
                 *stp = 2;
                 st = 2;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else {
                 st = 9;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         } else {
             st = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        break;
+        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 2:
         st = 3;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -290,11 +287,7 @@ again:
                     *stp = 7;
                     break;
                 }
-                st = 9;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            st = 9;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         st = 9;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */

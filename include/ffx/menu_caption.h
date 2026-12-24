@@ -8,6 +8,7 @@
 #include "ffx/types.h"
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
+#include "ffx/gs_image.h"
 #include "ffx/menu_queue.h"
 
 typedef struct MenuFont {
@@ -168,8 +169,6 @@ extern int g_TODrawFbp;
 
 /* GS register values (same shape as the SCE_GS_SET_xxx macros) */
 #define GS_SET_SCISSOR(x0, x1, y0, y1) ((u64)(x0) | ((u64)(x1) << 16) | ((u64)(y0) << 32) | ((u64)(y1) << 48))
-#define GS_SET_BITBLTBUF(sbp, sbw, spsm, dbp, dbw, dpsm) \
-    ((u64)(sbp) | ((u64)(sbw) << 16) | ((u64)(spsm) << 24) | ((u64)(dbp) << 32) | ((u64)(dbw) << 48) | ((u64)(dpsm) << 56))
 #define GS_SET_FRAME(fbp, fbw, psm, fbmsk) ((u64)(fbp) | ((u64)(fbw) << 16) | ((u64)(psm) << 24) | ((u64)(fbmsk) << 32))
 
 u8 *TOSkipCode(u8 *s);

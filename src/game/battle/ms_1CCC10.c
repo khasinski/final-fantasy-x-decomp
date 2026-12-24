@@ -332,7 +332,7 @@ void MsEffectProcess(int mode) {
     int i;
     BtlChr *c;
     BattleEffectOverlay *obj;
-    int drawPhase;
+    int called; /* DEBT(FAKE): set and never read; the original keeps a 1 in a saved register here */
 
     switch (mode) {
     case EFFECT_BEFORE_CAMERA:
@@ -346,36 +346,32 @@ void MsEffectProcess(int mode) {
         for (i = 0; i < 0x1F; i++) {
             c = MsGetChr(i);
             if ((u8)c->effectState == 4 || (u8)c->effectState == 5) {
-                drawPhase = EFFECT_DRAW_PASS;
+                called = 1;
                 obj = c->effectOverlay;
                 FlushCache(0);
-                if (mode != EFFECT_BEFORE_CAMERA) {
-                    if (mode == drawPhase) {
-                        goto loop_c1; /* DEBT(GOTO): structured if/loop likely original */
-                    }
-                    continue;
+                switch (mode) {
+                case EFFECT_BEFORE_CAMERA:
+                    obj->beforeCamera(0);
+                    break;
+                case EFFECT_DRAW_PASS:
+                    obj->drawPass(0);
+                    break;
                 }
-                obj->beforeCamera(0);
-                continue;
-            loop_c1:
-                obj->drawPass(0);
             }
         }
     }
     if ((u8)g_MsEventEffectState == 4 || (u8)g_MsEventEffectState == 5) {
-        drawPhase = EFFECT_DRAW_PASS;
+        called = 1;
         obj = g_MsEventEffectOverlay;
         FlushCache(0);
-        if (mode != EFFECT_BEFORE_CAMERA) {
-            if (mode == drawPhase) {
-                goto end_c1; /* DEBT(GOTO): structured if/loop likely original */
-            }
-            return;
+        switch (mode) {
+        case EFFECT_BEFORE_CAMERA:
+            obj->beforeCamera(0);
+            break;
+        case EFFECT_DRAW_PASS:
+            obj->drawPass(0);
+            break;
         }
-        obj->beforeCamera(0);
-        return;
-    end_c1:
-        obj->drawPass(0);
     }
 }
 

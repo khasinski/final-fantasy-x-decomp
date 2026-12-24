@@ -18,19 +18,20 @@ void KeLnsShpPlay_Step(ParticleShapePlayer *p)
 {
     ParticleFrameCursor *pos = p->pos;
     ShapeFrame *key;
-    union { u8 b; } prev; /* DEBT(TYPE): preserve the previous byte without an extra zero extension. */
+    u8 prev;
 
     pos->elapsed += 0x200;
-    key = &DISC_PTR(ShapeAnimation, *p->anim)->frames[pos->frame.index];
+    key = &DISC_PTR(ShapeAnimation, *p->anim)->frames[pos->frame.word & 0xFF];
     if ((s16)pos->elapsed >= key->duration) {
         pos->elapsed -= key->duration;
-        prev.b = pos->frame.index++;
+        prev = pos->frame.index;
+        pos->frame.index = prev + 1;
         if (pos->frame.index >= DISC_PTR(ShapeAnimation, *p->anim)->packetCount) {
             if (key->flags & 0x80) {
                 pos->frame.index = 0;
                 pos->elapsed = 0;
             } else {
-                pos->frame.index = prev.b;
+                pos->frame.index = prev;
                 pos->elapsed = 0;
             }
         }
@@ -43,12 +44,12 @@ void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
     ParticleFrameCursor *pos = p->pos;
     ShapeFrame *key = &DISC_PTR(ShapeAnimation, *anim)->frames[pos->frame.index];
 
-    p->draw.field18 = 0;
-    *(u32 *)&p->draw.params = 0; /* DEBT(CAST): clear the first two parameters with one word store. */
-    p->draw.params.otIndex = 0x11;
-    p->draw.packet = g_pppPacketPtr;
-    p->draw.flags |= 0xB0;
-    g_pppPacketPtr = op_shape_draw(shapePacketAt(DISC_PTR(ShapeAnimation, *anim), key->offset), &p->draw);
+    p->shape.draw.field18 = 0;
+    *(u32 *)&p->shape.draw.params = 0; /* DEBT(CAST): clear the first two parameters with one word store. */
+    p->shape.draw.params.otIndex = 0x11;
+    p->shape.draw.packet = g_pppPacketPtr;
+    p->shape.draw.flags |= 0xB0;
+    g_pppPacketPtr = op_shape_draw(shapePacketAt(DISC_PTR(ShapeAnimation, *anim), key->offset), &p->shape.draw);
 }
 
 /* Direct symbol for the view translation Z at g_pppWorldViewMatrix + 0x38. */
@@ -101,20 +102,19 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
     sceVu0UnitMatrix(w->transform);
     sceVu0ApplyMatrix(&w->transform[3], mat1, arg->position);
     if (delta.x == 0.0f && delta.y == 0.0f) {
-        sceVu0CopyVector(&w->basis.rows[3], &w->transform[3]);
+        sceVu0CopyVector(&w->x, &w->transform[3]);
     } else {
-        Vec4 *basis = w->basis.rows;
-        vu0_ribbon_basis(&delta, basis, &w->transform[3]);
+        vu0_ribbon_basis(&delta, w->axes, &w->transform[3]);
     }
 
     if (w->directional != 0) {
-        w->basis.offset.z = w->transform[3].z * 0.001953125f;
+        w->z = w->transform[3].z * 0.001953125f;
     } else {
-        w->basis.offset.z = (g_pppWorldViewTranslationZ + w->position[2]) * 0.001953125f;
+        w->z = (g_pppWorldViewTranslationZ + w->position[2]) * 0.001953125f;
     }
     sceVu0Normalize(&delta, &delta);
-    w->basis.offset.x = delta.x * w->basis.offset.z;
-    w->basis.offset.y = delta.y * w->basis.offset.z;
+    w->x = delta.x * w->z;
+    w->y = delta.y * w->z;
     sceVu0SubVector(&v1.vec, &v1.vec, &v0.vec);
     len = KeVu0VecLen(&v1.vec);
     w->distanceXY = KeVu0VecLenXY(&v1.vec);
@@ -131,7 +131,7 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
         } else {
             val = 1.0f - v1.vec.x;
         }
-        w->basis.offset.intensity = val;
+        w->intensity = val;
         if (w->direction.angularLimit >= 0.0f) {
             sceVu0CopyMatrix(mat0, mat1);
             mat0[3].x = 0.0f;
@@ -146,7 +146,7 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
                 val = 1.0f - v1.vec.x;
             }
             v1.vec.x = val;
-            w->basis.offset.intensity *= val;
+            w->intensity *= val;
         }
         v0.vec.x = w->range - (float)w->rangeBias;
         if (v0.vec.x > 0.0f) {
@@ -156,129 +156,108 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
             } else {
                 len = 1.0f - v0.vec.x;
             }
-            w->basis.offset.intensity *= len;
+            w->intensity *= len;
         } else {
-            w->basis.offset.intensity = 0.0f;
+            w->intensity = 0.0f;
         }
     } else {
         if (w->range > 0.0f) {
             float r = w->distanceXY / w->range;
             float val;
-            w->basis.offset.intensity = r;
+            w->intensity = r;
             if (r > 1.0f) {
                 val = 0.0f;
             } else {
                 val = 1.0f - r;
             }
-            w->basis.offset.intensity = val;
+            w->intensity = val;
         } else {
-            w->basis.offset.intensity = 0.0f;
+            w->intensity = 0.0f;
         }
     }
 }
 
 void KeLnsLens_InitBasis(ParticleLensWork *w)
 {
-    sceVu0UnitMatrix(w->basis.rows);
+    sceVu0UnitMatrix(w->axes);
     w->attenuation = 1.0f;
 }
 
 
 void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
 {
-    float m0[4][4];
-    float m1[4][4];
+    Vec4 m[4];
+    Vec4 screen[4];
     ParticleShapePlayer pl;
-    u8 pad[0x10];
-    KeLnsSlot *s = arg->slot;
-    ParticleLensWork *lens = s->lens;
-    float py;
-    float px;
-    float sx;
-    float sy;
-    float t;
-    s32 cnt;
-    KeLnsItem *it;
+    KeLnsSlot *w = arg->slot;
+    ParticleLensWork *lens = w->lens;
+    float x, y, dx, dy, t;
+    KeLnsItem *item;
+    int i;
 
-    if (lens == (void *)&g_KeLensDummy) {
+    if (lens == (void *)&g_KeLensDummy || w->anim == 0) {
         return;
     }
-    if (s->anim == 0) {
-        return;
-    }
-    if (lens->basis.offset.intensity == 0.0f) {
+    if (lens->intensity == 0.0f) {
         return;
     }
     if (lens->directional != 0) {
-        sceVu0CopyMatrix(m0, lens->transform);
+        sceVu0CopyMatrix(m, lens->transform);
     } else {
-        sceVu0UnitMatrix(m0);
-        m0[3][2] = g_pppWorldViewTranslationZ + lens->position[2];
+        sceVu0UnitMatrix(m);
+        m[3].z = g_pppWorldViewTranslationZ + lens->position[2];
     }
-    {
-        DISC_WORD(ShapeAnimation) *anim = s->anim;
-        __asm__("" : "+r"(anim)); /* DEBT(ORDER): Form matrix address before saving animation pointer. */
-        pl.anim = anim;
-    }
-    pl.draw.color.word = arg->color.word;
-    pl.draw.flags = flags;
-    pl.draw.matrix = m1;
-    pl.draw.secondMatrix = 0;
-    __builtin_memset(&pl.draw.params, 0, sizeof(u32));
-    pl.draw.params.otIndex = 0;
-    pl.draw.params.depthBias = 0;
+    pl.shape.draw.color = arg->color.word;
+    pl.anim = w->anim;
+    pl.shape.draw.flags = flags;
+    pl.shape.draw.matrix = screen;
+    pl.shape.draw.secondMatrix = 0;
+    *(u32 *)&pl.shape.draw.params = 0; /* DEBT(CAST): clear p0 and p1 with one word store, as in KeLnsShpPlay_Draw. */
+    pl.shape.draw.params.otIndex = 0;
+    pl.shape.draw.params.depthBias = 0;
     if (lens->directional != 0) {
-        py = 0.0f;
-        px = 0.0f;
+        x = y = 0.0f;
     } else {
-        Vec4 *b = g_pppWorldViewMatrix;
-        px = b[3].x;
-        py = b[3].y;
+        x = g_pppWorldViewMatrix[3].x;
+        y = g_pppWorldViewMatrix[3].y;
     }
-    {
-        float start = (float)s->start;
-        float spacing = (float)s->spacing;
-
-        t = lens->basis.offset.x;
-        px += t * start;
-        sx = t * spacing;
-        t = lens->basis.offset.y;
-        py += t * start;
-        sy = t * spacing;
-    }
+    t = lens->x;
+    x += t * w->start;
+    dx = t * w->spacing;
+    t = lens->y;
+    y += t * w->start;
+    dy = t * w->spacing;
     t = lens->distanceXY;
-    t -= (float)lens->rangeBias;
+    t -= lens->rangeBias;
     if (t <= 0.0f) {
         t = 0.0f;
     } else {
-        t = t / (arg->length * lens->basis.offset.z);
+        t /= arg->length * lens->z;
         if (t > 1.0f) {
             t = 1.0f;
         }
     }
-    if (s->invertAlpha != 0) {
+    if (w->invertAlpha != 0) {
         t = 1.0f - t;
     }
-    t = t * ((float)pl.draw.color.channel[3] * lens->basis.offset.intensity);
-    it = s->items;
-    cnt = s->count;
-    while (cnt > 0) {
-        float f = it->fraction;
+    t *= SHAPE_RGBA(pl.shape.draw)[3] * lens->intensity;
+    item = w->items;
+    for (i = w->count; i > 0; i--) {
+        float f = item->fraction;
 
-        pl.pos = &it->cursor;
+        pl.pos = &item->cursor;
         KeLnsShpPlay_Step(&pl);
-        cnt--;
-        it++;
-        px += sx * f;
-        py += sy * f;
-        m0[3][0] = px;
-        m0[3][1] = py;
-        pl.draw.color.channel[3] = (u8)(u32)((double)t * ((double)f * 0.75 + 0.25));
+        x += dx * f;
+        y += dy * f;
+        m[3].x = x;
+        m[3].y = y;
+        SHAPE_RGBA(pl.shape.draw)[3] = t * (f * 0.75 + 0.25);
         f *= arg->scale;
-        m0[0][0] = lens->transform[0].x * f * arg->axisScale[0];
-        m0[1][1] = lens->transform[1].y * f * arg->axisScale[1];
-        sceVu0MulMatrix(m1, arg->matrix, m0);
+        m[0].x = lens->transform[0].x * f * arg->axisScale[0];
+        m[1].y = lens->transform[1].y * f * arg->axisScale[1];
+        sceVu0MulMatrix(screen, arg->matrix, m);
         KeLnsShpPlay_Draw(&pl);
+        item++;
     }
 }
 
@@ -312,47 +291,42 @@ void KeLnsLine_Init(KeLnsSlot *o) {
 
 void KeLnsAttach_Draw(ParticleAttachDraw *arg, int flags)
 {
-    float m[4][4];
+    Vec4 m[4];
     ParticleShapePlayer pl;
-    u8 pad[0x10];
     AttachWork *w = arg->work;
     ParticleLensWork *lens = w->lens;
-    float s;
 
-    if (lens != (void *)&g_KeLensDummy && w->anim != 0 && lens->basis.offset.intensity != 0.0f) {
-        if (lens->directional != 0) {
-            sceVu0CopyMatrix(m, lens->transform);
-        } else {
-            sceVu0UnitMatrix(m);
-            m[3][0] = g_pppWorldViewMatrix[3].x + lens->position[0];
-            m[3][1] = g_pppWorldViewMatrix[3].y + lens->position[1];
-            m[3][2] = g_pppWorldViewMatrix[3].z + lens->position[2];
-        }
-        s = arg->scale;
-        m[0][0] *= s;
-        m[1][1] *= s;
-        sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
-        sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
-        sceVu0ScaleVector(m[2], m[2], arg->axisScale[2]);
-        sceVu0MulMatrix(m, arg->matrix, m);
-        {
-            u32 col = arg->color.word;
-            ParticleFrameCursor *pos = &w->cursor;
-            float alpha = lens->basis.offset.intensity;
-            __asm__(""); /* DEBT(ORDER): Keep lens work live through the intensity load. */
-            pl.draw.color.word = col;
-            pl.pos = pos;
-            pl.draw.color.channel[3] = (u8)((float)pl.draw.color.channel[3] * alpha);
-        }
-        pl.anim = w->anim;
-        KeLnsShpPlay_Step(&pl);
-        pl.draw.flags = flags;
-        pl.draw.matrix = m;
-        pl.draw.secondMatrix = 0;
-        __builtin_memset(&pl.draw.params, 0, sizeof(u32));
-        __builtin_memset((u8 *)&pl.draw.params + offsetof(ShapeParams, otIndex), 0, sizeof(u32));
-        KeLnsShpPlay_Draw(&pl);
+    if (lens == (void *)&g_KeLensDummy || w->anim == 0) {
+        return;
     }
+    if (lens->intensity == 0.0f) {
+        return;
+    }
+    if (lens->directional != 0) {
+        sceVu0CopyMatrix(m, lens->transform);
+    } else {
+        sceVu0UnitMatrix(m);
+        m[3].x = g_pppWorldViewMatrix[3].x + lens->position[0];
+        m[3].y = g_pppWorldViewMatrix[3].y + lens->position[1];
+        m[3].z = g_pppWorldViewMatrix[3].z + lens->position[2];
+    }
+    m[0].x *= arg->scale;
+    m[1].y *= arg->scale;
+    sceVu0ScaleVector(&m[0], &m[0], arg->axisScale[0]);
+    sceVu0ScaleVector(&m[1], &m[1], arg->axisScale[1]);
+    sceVu0ScaleVector(&m[2], &m[2], arg->axisScale[2]);
+    sceVu0MulMatrix(m, arg->matrix, m);
+    pl.shape.draw.color = arg->color.word;
+    SHAPE_RGBA(pl.shape.draw)[3] = SHAPE_RGBA(pl.shape.draw)[3] * lens->intensity;
+    pl.anim = w->anim;
+    pl.pos = &w->cursor;
+    KeLnsShpPlay_Step(&pl);
+    pl.shape.draw.flags = flags;
+    pl.shape.draw.matrix = m;
+    pl.shape.draw.secondMatrix = 0;
+    __builtin_memset(&pl.shape.draw.params, 0, sizeof(u32));
+    __builtin_memset(&pl.shape.draw.params.otIndex, 0, sizeof(u32));
+    KeLnsShpPlay_Draw(&pl);
 }
 
 void KeLnsAttach_Init(AttachWork *o) {
@@ -362,58 +336,52 @@ void KeLnsAttach_Init(AttachWork *o) {
 
 void KeLnsStretch_Draw(ParticleTimedDraw *arg, int flags)
 {
-    float m[4][4];
+    Vec4 m[4];
     ParticleShapePlayer pl;
-    u8 pad[0x10];
     AttachWork *w = arg->work;
     ParticleLensWork *lens = w->lens;
-    float s;
-    float a;
+    float t;
+    float fade;
 
-    if (lens == (void *)&g_KeLensDummy) {
+    if (lens == (void *)&g_KeLensDummy || w->anim == 0) {
         return;
     }
-    if (w->anim == 0) {
+    if (lens->intensity == 0.0f) {
         return;
     }
-    if (lens->basis.offset.intensity == 0.0f) {
-        return;
-    }
-    sceVu0CopyVector(m[0], &lens->basis.rows[0]);
-    sceVu0CopyVector(m[1], &lens->basis.rows[1]);
-    sceVu0CopyVector(m[2], &lens->basis.rows[2]);
-    sceVu0CopyVector(m[3], &lens->transform[3]);
-    s = (arg->scale * lens->distanceXY) / (float)arg->duration;
-    sceVu0ScaleVector(m[0], m[0], -s);
-    sceVu0ScaleVector(m[1], m[1], s);
+    sceVu0CopyVector(&m[0], &lens->axes[0]);
+    sceVu0CopyVector(&m[1], &lens->axes[1]);
+    sceVu0CopyVector(&m[2], &lens->axes[2]);
+    sceVu0CopyVector(&m[3], &lens->transform[3]);
+    t = arg->scale * lens->distanceXY / (float)arg->duration;
+    sceVu0ScaleVector(&m[0], &m[0], -t);
+    sceVu0ScaleVector(&m[1], &m[1], t);
     if (lens->directional == 0) {
-        m[3][0] = g_pppWorldViewMatrix[3].x + lens->position[0];
-        m[3][1] = g_pppWorldViewMatrix[3].y + lens->position[1];
-        m[3][2] = g_pppWorldViewMatrix[3].z + lens->position[2];
+        m[3].x = g_pppWorldViewMatrix[3].x + lens->position[0];
+        m[3].y = g_pppWorldViewMatrix[3].y + lens->position[1];
+        m[3].z = g_pppWorldViewMatrix[3].z + lens->position[2];
     }
-    sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
-    sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
-    sceVu0ScaleVector(m[2], m[2], arg->axisScale[2]);
+    sceVu0ScaleVector(&m[0], &m[0], arg->axisScale[0]);
+    sceVu0ScaleVector(&m[1], &m[1], arg->axisScale[1]);
+    sceVu0ScaleVector(&m[2], &m[2], arg->axisScale[2]);
     sceVu0MulMatrix(m, arg->matrix, m);
-    s = lens->distanceXY / (float)arg->mode;
-    pl.draw.color.word = arg->color.word;
-    a = (s > 1.0f) ? 1.0f : s;
-    {
-        u8 b = pl.draw.color.channel[3];
-        ParticleFrameCursor *pos = &w->cursor;
-        float alpha = lens->basis.offset.intensity;
-        __asm__("" : : "r"(lens)); /* DEBT(ORDER): Keep lens work live through the intensity load. */
-        pl.pos = pos;
-        pl.draw.color.channel[3] = (u8)((float)b * alpha * a);
+    pl.shape.draw.color = arg->color.word;
+    t = lens->distanceXY / (float)arg->mode;
+    if (t > 1.0f) {
+        fade = 1.0f;
+    } else {
+        fade = t;
     }
+    SHAPE_RGBA(pl.shape.draw)[3] = SHAPE_RGBA(pl.shape.draw)[3] * lens->intensity * fade;
     pl.anim = w->anim;
+    pl.pos = &w->cursor;
     KeLnsShpPlay_Step(&pl);
-    pl.draw.flags = flags;
-    pl.draw.matrix = m;
-    pl.draw.secondMatrix = 0;
-    __builtin_memset(&pl.draw.params, 0, sizeof(u32));
-    pl.draw.params.otIndex = 0;
-    pl.draw.params.depthBias = 0;
+    pl.shape.draw.flags = flags;
+    pl.shape.draw.matrix = m;
+    pl.shape.draw.secondMatrix = 0;
+    __builtin_memset(&pl.shape.draw.params, 0, sizeof(u32));
+    pl.shape.draw.params.otIndex = 0;
+    pl.shape.draw.params.depthBias = 0;
     KeLnsShpPlay_Draw(&pl);
 }
 
@@ -429,76 +397,66 @@ void KeLnsStretch_Init(AttachWork *o) {
 
 void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
 {
-    float m[4][4];
+    Vec4 m[4];
     ParticleShapePlayer pl;
-    u8 pad[0x10];
     AttachWork *w = arg->work;
     ParticleLensWork *lens = w->lens;
-    float r;
-    float inv;
-    float s;
+    float ratio;
+    float fade;
 
-    if (lens == (void *)&g_KeLensDummy) {
+    if (lens == (void *)&g_KeLensDummy || w->anim == 0) {
         return;
     }
-    if (w->anim == 0) {
+    if (lens->intensity == 0.0f) {
         return;
     }
-    if (lens->basis.offset.intensity == 0.0f) {
-        return;
-    }
-    inv = 0.0f;
-    r = lens->distanceXY / (float)arg->duration;
-    if (r > 1.0f) {
+    ratio = lens->distanceXY / (float)arg->duration;
+    if (ratio > 1.0f) {
+        fade = 0.0f;
     } else {
-        inv = 1.0f - r;
+        fade = 1.0f - ratio;
     }
     if (lens->directional != 0) {
         sceVu0CopyMatrix(m, lens->transform);
     } else {
         sceVu0UnitMatrix(m);
-        m[3][0] = g_pppWorldViewMatrix[3].x + lens->position[0];
-        m[3][1] = g_pppWorldViewMatrix[3].y + lens->position[1];
-        m[3][2] = g_pppWorldViewMatrix[3].z + lens->position[2];
+        m[3].x = g_pppWorldViewMatrix[3].x + lens->position[0];
+        m[3].y = g_pppWorldViewMatrix[3].y + lens->position[1];
+        m[3].z = g_pppWorldViewMatrix[3].z + lens->position[2];
     }
-    m[0][0] = arg->scale;
+    /* The two bytes of the mode select how x and y change with the distance: 1 shrinks, 2 grows. */
+    m[0].x = arg->scale;
     switch (((u8 *)&arg->mode)[0]) {
     case 1:
-        m[0][0] = arg->scale * inv;
+        m[0].x = m[0].x * fade;
         break;
     case 2:
-        m[0][0] = r * arg->scale + arg->scale;
+        m[0].x = ratio * m[0].x + m[0].x;
         break;
     }
-    m[1][1] = arg->scale;
+    m[1].y = arg->scale;
     switch (((u8 *)&arg->mode)[1]) {
     case 1:
-        m[1][1] = arg->scale * inv;
+        m[1].y = m[1].y * fade;
         break;
     case 2:
-        m[1][1] = r * arg->scale + arg->scale;
+        m[1].y = ratio * m[1].y + m[1].y;
         break;
     }
-    sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
-    sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
+    sceVu0ScaleVector(&m[0], &m[0], arg->axisScale[0]);
+    sceVu0ScaleVector(&m[1], &m[1], arg->axisScale[1]);
     sceVu0MulMatrix(m, arg->matrix, m);
-    {
-        u32 col = arg->color.word;
-        ParticleFrameCursor *pos = &w->cursor;
-        float alpha = lens->basis.offset.intensity;
-        __asm__(""); /* DEBT(ORDER): Keep lens work live through the intensity load. */
-        pl.draw.color.word = col;
-        pl.pos = pos;
-        pl.draw.color.channel[3] = (u8)((float)pl.draw.color.channel[3] * alpha * inv);
-    }
+    pl.shape.draw.color = arg->color.word;
+    SHAPE_RGBA(pl.shape.draw)[3] = SHAPE_RGBA(pl.shape.draw)[3] * lens->intensity * fade;
     pl.anim = w->anim;
+    pl.pos = &w->cursor;
     KeLnsShpPlay_Step(&pl);
-    pl.draw.flags = flags;
-    pl.draw.matrix = m;
-    pl.draw.secondMatrix = 0;
-    __builtin_memset(&pl.draw.params, 0, sizeof(u32));
-    pl.draw.params.otIndex = 0;
-    pl.draw.params.depthBias = 0;
+    pl.shape.draw.flags = flags;
+    pl.shape.draw.matrix = m;
+    pl.shape.draw.secondMatrix = 0;
+    __builtin_memset(&pl.shape.draw.params, 0, sizeof(u32));
+    pl.shape.draw.params.otIndex = 0;
+    pl.shape.draw.params.depthBias = 0;
     KeLnsShpPlay_Draw(&pl);
 }
 

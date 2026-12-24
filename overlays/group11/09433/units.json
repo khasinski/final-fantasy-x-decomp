@@ -82,14 +82,14 @@
       "EgoBgVal_init": "0x01B08D60",
       "EgoChr_init": "0x01B05FC0",
       "EgoBgVal_start_fade": "0x01B08E90",
-      "EgoChr_play_motion_thunk": "0x01B05B60",
+      "EgoChr_play_motion": "0x01B05B60",
       "EgoVec_init": "0x01B09A18",
       "EgoChr_get_ground_pos_thunk": "0x01B05E38",
       "EgoStdMat_init": "0x01B0ABA0",
       "EgoNdPart_init": "0x01B0C538",
       "EgoAncBld_init_source": "0x01B04110",
       "EgoBgVal_start_fade_with_threshold": "0x01B08F70",
-      "EgoChr_check_motion_thunk": "0x01B05A80",
+      "EgoChr_check_motion": "0x01B05A80",
       "EgoChr_restore_thunk": "0x01B06060",
       "EgoListItm_unlink": "0x01B0D590"
     }

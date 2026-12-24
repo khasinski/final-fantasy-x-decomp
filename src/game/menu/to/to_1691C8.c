@@ -987,16 +987,8 @@ int MenuRecordCondition(SaMenuRecord *p)
     return 0;
 }
 
-typedef struct {
-    void (*fn0)(int, void *, int, int);
-    s32 pad04;
-    int (*fn8)(int);
-    s32 pad0C;
-    void (*fn10)(int);
-} To78E498;
-
-extern To78E498 _to_D_0078E498 __asm__("g_CdSys");
-extern sptr g_HddProgressPicData, g_HddWallPicData;
+extern u8 *g_HddProgressPicData, *g_HddWallPicData;
+extern void *g_HddResourceData;
 extern s32 g_KernelPostRequestArg, g_KernelPostRequestKind;
 extern void hdd_DrawProgress(void);
 extern void hdd_kabe_disp(void);
@@ -1222,14 +1214,14 @@ void menu_list_draw(void)
                 if (MenuRecordCondition(ent) == 0) {
                     switch (ent->step) {
                     case 0:
-                        if (_to_D_0078E498.fn8(1) != 0) {
+                        if (g_CdSys.f8(1) != 0) {
                             break;
                         }
-                        _to_D_0078E498.fn10(ent->pictureGroup);
-                        _to_D_0078E498.fn0(ent->index + textIndex, g_HelpPictureBuf, 0, 0);
+                        g_CdSys.f10(ent->pictureGroup);
+                        g_CdSys.readFile(ent->index + textIndex, g_HelpPictureBuf, 0, 0);
                         ent->step = 1;
                     case 1:
-                        if (_to_D_0078E498.fn8(1) != 0) {
+                        if (g_CdSys.f8(1) != 0) {
                             break;
                         }
                         HddKabe_LoadImage((s32 *)g_HelpPictureBuf, &w, &h);
@@ -1258,7 +1250,6 @@ void menu_list_draw(void)
 void SaMenu_End(void)
 {
     extern s32 g_HddSystemCnfSize;
-    extern sptr g_HddResourceData;
     extern u8 *dvd_hdd_copy_system_cnf_buff;
 
     g_SaMenuData = 0;
@@ -1316,7 +1307,7 @@ typedef union {
 } To16B5B0Tex;
 
 extern s32 g_SaMenuVramBase;
-extern To16B5B0Tex _to_g_SaMenuTextures[] __asm__("g_SaMenuTextures");
+extern To16B5B0Tex g_SaMenuTextures[];
 
 int SaMenu_loadSbinTextures(sptr arg0)
 {
@@ -1330,9 +1321,9 @@ int SaMenu_loadSbinTextures(sptr arg0)
     sceGsSyncPath(0, 0);
     e = ents;
     for (i = 0; i < file->count; i++, e++) {
-        _to_g_SaMenuTextures[i].s.w = e->s.w;
-        _to_g_SaMenuTextures[i].s.h = e->s.h;
-        _to_g_SaMenuTextures[i].s.cbp = vram;
+        g_SaMenuTextures[i].s.w = e->s.w;
+        g_SaMenuTextures[i].s.h = e->s.h;
+        g_SaMenuTextures[i].s.cbp = vram;
         sceGsSetDefLoadImage(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
         vram += 4;
         FlushCache(0);
@@ -1362,8 +1353,8 @@ int SaMenu_loadSbinTextures(sptr arg0)
             psm = 0;
             break;
         }
-        _to_g_SaMenuTextures[i].s.psm = psm;
-        _to_g_SaMenuTextures[i].s.tbp = vram;
+        g_SaMenuTextures[i].s.psm = psm;
+        g_SaMenuTextures[i].s.tbp = vram;
         w = e->s.w;
         h = e->s.h;
         sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
@@ -1534,9 +1525,6 @@ extern sptr (*g_SaMenuCondFuncTable[])(int);
 extern void (*g_SaMenuSetFuncTable[])(int, int);
 extern void (*g_SaMenuActionFuncTable[])(int);
 extern s32 g_SaMenuTextureHandle;
-extern void *_bce0_D0 __asm__("g_HddProgressPicData");
-extern void *_bce0_D4 __asm__("g_HddWallPicData");
-extern void *_bce0_D8 __asm__("g_HddResourceData");
 extern u8 *dvd_hdd_copy_system_cnf_buff;
 extern s32 g_HddWallNextProgress;
 extern s32 g_HddWallFrameIndex;
@@ -1641,9 +1629,9 @@ void sa_menu_start(u32 arg0)
     memset(g_MsgExpandBuf, 0, 0x4000);
 
     g_KernelSlotRecords = (KernelSlotRecord *)0;
-    _bce0_D0 = 0;
-    _bce0_D8 = 0;
-    _bce0_D4 = 0;
+    g_HddProgressPicData = 0;
+    g_HddResourceData = 0;
+    g_HddWallPicData = 0;
     g_HddResourceSize = 0;
     dvd_hdd_copy_system_cnf_buff = 0;
     g_HddSystemCnfSize = 0;
@@ -1653,16 +1641,16 @@ void sa_menu_start(u32 arg0)
         g_HddWallFrameIndex = 0;
         size = ((int (*)(int))((sptr *)&g_CdSys)[5])(0xF);
         g_HddResourceSize = size;
-        _bce0_D8 = (void *)HelpMem_Get(1, size);
-        g_CdSys.readFile(0xF, _bce0_D8, 0, 0);
+        g_HddResourceData = (void *)HelpMem_Get(1, size);
+        g_CdSys.readFile(0xF, g_HddResourceData, 0, 0);
         g_CdSys.f8(0);
 
-        _bce0_D0 = (void *)HelpMem_Get(1, g_CdSys.f14(0x10));
-        g_CdSys.readFile(0x10, _bce0_D0, 0, 0);
+        g_HddProgressPicData = (u8 *)HelpMem_Get(1, g_CdSys.f14(0x10));
+        g_CdSys.readFile(0x10, g_HddProgressPicData, 0, 0);
         g_CdSys.f8(0);
 
-        _bce0_D4 = (void *)HelpMem_Get(1, g_CdSys.f14(0x11));
-        g_CdSys.readFile(0x11, _bce0_D4, 0, 0);
+        g_HddWallPicData = (u8 *)HelpMem_Get(1, g_CdSys.f14(0x11));
+        g_CdSys.readFile(0x11, g_HddWallPicData, 0, 0);
         g_CdSys.f8(0);
 
         g_CdSys.f10(1);
@@ -1773,7 +1761,7 @@ void menu_list_drawShape(u8 *pkt, SaMenuRecord *ent, int x, int y)
     r = g_SaMenuShapeRects;
     r += ent->index;
     r += ofs;
-    t = (ToSprTex *)&_to_g_SaMenuTextures[r->tex];
+    t = (ToSprTex *)&g_SaMenuTextures[r->tex];
     psm = t->psm;
     w = t->w;
     h = t->h;
@@ -1793,8 +1781,8 @@ void menu_list_drawShape(u8 *pkt, SaMenuRecord *ent, int x, int y)
     if (h > 256) th = 9;
     if (h > 512) th = 10;
 
-    tbp = _to_g_SaMenuTextures[r->tex].s.tbp;
-    cbp = _to_g_SaMenuTextures[r->tex].s.cbp;
+    tbp = g_SaMenuTextures[r->tex].s.tbp;
+    cbp = g_SaMenuTextures[r->tex].s.cbp;
     sw = ent->w;
     sh = ent->h;
     p[0].q = 0;

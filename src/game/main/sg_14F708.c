@@ -78,13 +78,12 @@ int Native_4014_EnFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Sg_EnFocus(AtelPopStackInteger(a, ctx));
 }
 
-void Native_4015_SetFocus(Actor *a, void *op, ScriptCtx *ctx)
+int Native_4015_SetFocus(Actor *a, void *op, ScriptCtx *ctx)
 {
     int v1;
 
     v1 = AtelPopStackInteger(a, ctx);
-    Sg_SetFocus(AtelPopStackInteger(a, ctx), v1);
-    __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
+    return Sg_SetFocus(AtelPopStackInteger(a, ctx), v1);
 }
 
 int Native_4016_PlayerSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)

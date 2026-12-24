@@ -7,10 +7,6 @@
 #include "ffx/platform_cd.h"
 #include "ffx/sif_rpc.h"
 
-typedef struct {
-    u8 b[4];
-} B4;
-
 
 int _lf_bind(void)
 {
@@ -26,8 +22,7 @@ int _lf_bind(void)
                 if (sceSifCallRpc(&D_795340, 0xFF, 0, 0, 0, &g_LoadFileBuf, 4, 0, 0) < 0) {
                     return -0x10001;
                 }
-                /* DEBT(CAST): D_795368 is declared int (v7.h) but is copied as 4 unaligned bytes */
-                *(B4 *)&D_795368 = *(B4 *)&g_LoadFileBuf;
+                __builtin_memcpy(D_795368, &g_LoadFileBuf, 4);
                 return 0;
             }
             i = 0x100000;
@@ -44,8 +39,8 @@ int _lf_version(void)
     u8 *p = g_SifRpcVersionString;
     int ret = 0;
 
-    if (memcmp(&D_795368, p, 4) != 0) {
-        if (memcmp(&D_795368, g_SceLoadFileVersionString, 4) != 0) {
+    if (memcmp(D_795368, p, 4) != 0) {
+        if (memcmp(D_795368, g_SceLoadFileVersionString, 4) != 0) {
             ret = memcmp(p, g_SceLoadFileVersionString, 4) != 0;
         }
     }
@@ -55,7 +50,7 @@ int _lf_version(void)
 int sceSifLoadFileReset(void)
 {
     g_SceLoadFileBindState = -1;
-    memset(&D_795368, 0, 4);
+    memset(D_795368, 0, 4);
     return 0;
 }
 
@@ -225,10 +220,8 @@ int sceSifLoadStartModule(const char *a, int b, const char *c, int *d)
     return _sceSifLoadModule(a, b, c, d, 0);
 }
 
-int _sceSifLoadElfPart(const char *path, const char *arg, int result, int rpc)
+int _sceSifLoadElfPart(const char *path, const char *arg, int *result, int rpc)
 {
-    int *res = (int *)result; /* DEBT(TYPE): shared prototype passes the result pointer as int */
-
     if (_lf_bind() < 0) {
         return -0x10000;
     }
@@ -245,17 +238,17 @@ int _sceSifLoadElfPart(const char *path, const char *arg, int result, int rpc)
     if (g_LoadFileBuf.r.i == 0) {
         return -0x10003;
     }
-    res[0] = g_LoadFileBuf.r.i;
-    res[1] = g_LoadFileBuf.w4;
+    result[0] = g_LoadFileBuf.r.i;
+    result[1] = g_LoadFileBuf.w4;
     return 0;
 }
 
-int sceSifLoadElfPart(const char *a, const char *b, int c)
+int sceSifLoadElfPart(const char *a, const char *b, int *c)
 {
     return _sceSifLoadElfPart(a, b, c, 1);
 }
 
-int sceSifLoadElf(const char *a, int c)
+int sceSifLoadElf(const char *a, int *c)
 {
     return _sceSifLoadElfPart(a, g_SifLoadElfAllSectionName, c, 1);
 }

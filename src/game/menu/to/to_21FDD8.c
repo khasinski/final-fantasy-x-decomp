@@ -228,7 +228,7 @@ int TOMenuGetControlPadAnalogHist(int a, int b, int c, int d)
 
 void TODrawMenuEnvOnly(void)
 {
-    char buf[0x230]; /* DEBT(PADDING): unused local keeps the original frame size */
+    SgDBuff db; /* not used; the original keeps 0x230 bytes on the stack, the size of this type */
 
     TOMkpSetEnvScreenScissor();
 }
@@ -277,10 +277,11 @@ void TODrawMenuResetOnZero(int a)
     }
 }
 
-void TOMenuAtelStart(void)
+int TOMenuAtelStart(void)
 {
     AtelCommonSetUp(6, MENU_ATEL_WORK, MENU_ATEL_SCRIPT, MENU_ATEL_TEXT, 0, 0);
     g_TOMenuAtelActiveFlag = 1;
+    NO_RESULT;
 }
 
 void TOMenuAtelFree(void)

@@ -169,6 +169,21 @@ static __inline__ void start_color(ColorTransition *transition, float step, int 
 #undef SHARED_S2
 #undef SHARED_S3
 
+static __inline__ void hide_bystander(TargetGroup_09489_3370 *targets, Controller_09489_3370 *scene, u8 *list)
+{
+    Target_09489_3370 *entries = targets->targets;
+    int j;
+
+    for (j = 0; j < targets->count; j++) {
+        if (entries[j].actor == *list) {
+            return;
+        }
+    }
+    MsSetChrTransparent(*list, 0.0f, 15);
+    scene->hidden[scene->hiddenCount] = *list;
+    scene->hiddenCount++;
+}
+
 void ultima_fury_scene_task(Update_09489_3370 *u)
 {
     Controller_09489_3370 *s = u->controller;
@@ -202,19 +217,11 @@ again:
         {
             int listCount;
             u8 *list;
-            Target_09489_3370 *entries;
             int k;
             s->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
-            entries = targets->targets;
             for (k = 0; k < listCount; k++, list++) {
-                for (j = 0; j < targets->count; j++)
-                    if (entries[j].actor == *list)
-                        goto nextActor; /* DEBT(GOTO): preserve ee-gcc CFG */
-                MsSetChrTransparent(*list, 0.0f, 15);
-                s->hidden[s->hiddenCount] = *list;
-                s->hiddenCount++;
-            nextActor:;
+                hide_bystander(targets, s, list);
             }
         }
         s->frame = 0;
@@ -229,7 +236,7 @@ again:
                 MsSetChrVisible(s->hidden[k], 0);
         }
         s->state = 80;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 80: {
         VectorNode_09489_3370 *scale = &g_center_vecs[1];
         ComponentTransformNode *transform = &g_center_part_mat;
@@ -248,7 +255,7 @@ again:
     case 81:
         if (s->frame >= 122) {
             s->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10: {
@@ -318,7 +325,7 @@ again:
         call_EgoNode_detach(&g_screen_flash);
         call_EgoFlash_free(&g_screen_flash);
         s->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
         call_EgoListItm_unlink(u->node);
         break;

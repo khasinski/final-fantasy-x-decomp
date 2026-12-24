@@ -462,21 +462,24 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     EvGameState *ctrl;
     int actorId;
     char *localVars = localWork;
-    int total_actors = 0;
-    int total_lines = 0;
+    int total_actors;
+    int total_lines;
     int total_bgs;
     int total_elines;
-    int total_ns = 0;
+    int total_ns;
     int i;
     int j;
     ScrBlobQ *bin;
     s32 sub;
 
     ctrl = AtelRequireCtrlWork(ctrl_id, 0, actorWork, -1);
-    ((volatile EvGameState *)ctrl)->messages = 0; /* DEBT(FAKE): keeps both stores in place */
-    ((volatile EvGameState *)ctrl)->resolveLocal = AtelGetActorLocalVarAdrs; /* DEBT(FAKE): keeps both stores in place */
+    ctrl->messages = 0;
+    ctrl->resolveLocal = AtelGetActorLocalVarAdrs;
+    total_actors = 0;
+    total_lines = 0;
     total_elines = 0;
     total_bgs = 0;
+    total_ns = 0;
     for (i = 0; i < count; i++) {
         bin = bins[i];
 

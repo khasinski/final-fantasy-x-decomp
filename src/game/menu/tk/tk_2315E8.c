@@ -111,7 +111,7 @@ static inline int MenuKaizou_SelectItem(void)
     u8 *mes;
 
     slot += g_MenuKaizouItemWindow->selection;
-    EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->id);
+    TkMn2SetMacroParam(1, 0x35, slot->id);
     switch (slot->b2) {
     case 0xB:
         PLAY_SE(0x80000001);
@@ -151,24 +151,24 @@ loop:
     case 0:
         *state = 2;
         st = 2;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
     case 1:
         TkMenuSetHelpMessage(TkMenuMainHelp(7));
         TkMenuRestartSelFileWindow(t);
         TMn2SetStatusBGDiff(-0x155);
         *state = 2;
         st = 2;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
     case 2:
         EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(t);
         if (t->selectionStep > 0) {
             st = MenuKaizou_SelectWeapon(t);
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         }
-        break;
+        return;
     case 3:
         *state = 4;
-        break;
+        return;
     case 4: {
         Task *yn = TOMenuGetYesNoWindow();
 
@@ -176,37 +176,37 @@ loop:
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *state = 1;
         }
-        break;
+        return;
     }
     case 5:
         TMn2SetStatusBGDiff(0x155);
         MenuKaizou_OpenListWindow(t->selection);
         *state = 7;
-        break;
+        return;
     case 6:
         MenuKaizou_RestartItemList();
         MenuKaizou_BuildItemList(t->selection);
         *state = 7;
-        break;
+        return;
     case 7:
         if (g_MenuKaizouItemWindow->selectionStep < 0) {
             *state = 8;
-            break;
+            return;
         }
         if (g_MenuKaizouItemWindow->selectionStep != 0) {
             st = MenuKaizou_SelectItem();
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         }
-        break;
+        return;
     case 8:
         TkMn2SeqStopScene(g_TkMenuKaizouSeqScene23);
         TkMenuKaizouCloseWindow2();
         TkMn2InitStatusBG();
         *state = 1;
-        break;
+        return;
     case 9:
         *state = 0xA;
-        break;
+        return;
     case 0xA: {
         Task *yn = TOMenuGetYesNoWindow();
 
@@ -214,7 +214,7 @@ loop:
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *state = 6;
         }
-        break;
+        return;
     }
     case 0xB: {
         u8 *m0 = TOMenuGetSummonMes(0x21);
@@ -227,7 +227,7 @@ loop:
         yn->layer = 4;
         yn->playSound = 0;
         *state = 0xC;
-        break;
+        return;
     }
     case 0xC: {
         Task *yn = TOMenuGetYesNoWindow();
@@ -245,13 +245,13 @@ loop:
             TOMenuCloseYesNoWindow();
             if (sel == 0) {
                 st = 0xD;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                break;
             }
             PLAY_SE(0x80000001);
             printf(g_TkMenuKaizouOkCancelMsg);
             *state = 6;
         }
-        break;
+        return;
     }
     case 0xD: {
         MenuListRow *slot = SYS_TBL;
@@ -280,9 +280,12 @@ loop:
         TkMenuOpenSubCmdWindow(mes, 0, 0);
         TOMenuGetYesNoWindow()->layer = 4;
         *state = 0xA;
-        break;
+        return;
     }
+    default:
+        return;
     }
+    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
 }
 
 int MenuKaizou_WeaponByte4(Task *t)
@@ -551,7 +554,7 @@ void DrawGearCustomizationMenu(Task *t)
         cost = 100;
     }
     if (item >= 0) {
-        EE_PROTO(int (*)(int, int, int, int, int), TkMn2ItemRequireWindow)(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
+        TkMn2ItemRequireWindow(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
         TkMn2DrawSheetCellPlate(g_TkMenuKaizouMojiPlate3Rect[0], g_TkMenuKaizouMojiPlate3Rect[1], 0x10);
     }
     TkMenuGetCurrentPlayer();

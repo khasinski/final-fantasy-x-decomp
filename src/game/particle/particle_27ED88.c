@@ -127,7 +127,8 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
         int y = p->y >> 4;
         int w = k->drawWidth;
         int h = k->drawHeight;
-        int sx = 0x6FF8; /* DEBT(ORDER): a named local; the constant is materialised here, before the tag below */
+        int sx = 0x6FF8;
+        int sy = 0x72F8;
 
     q->d[0] = 0x40AB400000000001ULL;
     q->d[1] = 0x5353;
@@ -136,7 +137,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     q->w[1] = y;
     q++;
     q->w[0] = sx;
-    q->w[1] = 0x72F8;
+    q->w[1] = sy;
     q->d[1] = 0;
     q++;
     q->w[0] = x + (w << 4);
