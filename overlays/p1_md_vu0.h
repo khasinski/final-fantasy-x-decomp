@@ -136,6 +136,15 @@ typedef struct {
     union { u8 *p; u32 u; } u430; /* 0x430 */
 } P1MdSprExt;
 
+/* The registers that a drawing block saves */
+typedef struct {
+    u8 pad000[0x3D0];         /* 0x000 */
+    u_long128 s2;             /* 0x3D0 */
+    u_long128 s1;             /* 0x3E0 */
+    u_long128 s0;             /* 0x3F0 */
+} P1MdSavedRegs;
+#define P1_MD_SAVED(spr) ((P1MdSavedRegs *)(spr))
+
 typedef struct {
     u8 pad00[0x3C];
     float scale;
@@ -186,13 +195,20 @@ typedef struct {
  *   P1_MD_TRANSFORM_VERTS_5E50   projects the vertices, their weights go down with the height and the distance
  *   P1_MD_TRANSFORM_VERTS_5F98   and with fog */
 #if VU0_ASM
-/* Tier 1 (docs/ASM_POLICY.md section 4): one sqc2 instruction. */
-#define P1_MD_SQC2_VF31(off, base) \
-    __asm__ volatile("sqc2 $vf31, " #off "(%0)" : : "r"(base))
 
-/* INLINE_ASM: Unpack an RGBA8 colour into a VU0 float vector ($vf31). Evidence: COP2 macro-mode instructions,
- * which ee-gcc never emits; MMI/128-bit instructions. */
-#define P1_MD_UNPACK_COLOR(color) \
+/* Waits for the end of the last GIF DMA transfer (D2_CHCR, bit 8 = STR). */
+static inline void p1MdWaitGif(void)
+{
+wait:
+    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+        goto wait; /* DEBT(GOTO): the original builds the address again in every round; gcc moves it out of a while or do loop */
+    }
+}
+
+/* INLINE_ASM: Unpack an RGBA8 colour into a float vector ($vf31) and store it at spr+0x350. Evidence: COP2 macro-mode
+ * instructions, which ee-gcc never emits; MMI/128-bit instructions.
+ * DEBT(REG): clobbers beyond the text: $4 $5 (all renderers of the p1_md files) */
+#define P1_MD_STORE_COLOR(color, spr) \
     __asm__ volatile( \
         "daddu $2, %0, $0\n\t" \
         "pextlb $2, $0, $2\n\t" \
@@ -204,8 +220,9 @@ typedef struct {
         "qmtc2.ni $3, $vf30\n\t" \
         "vitof0.xyzw $vf31, $vf31\n\t" \
         "vmul.xyzw $vf31, $vf31, $vf30\n\t" \
-        : : "r"(color) \
-        : "$2", "$3")
+        "sqc2 $vf31, 0x350(%1)\n\t" \
+        : : "r"(color), "r"(spr) \
+        : "$2", "$3", "$4", "$5", "memory")
 
 /* INLINE_ASM: Blend ambient/specular fog colour into VU0 scratchpad slot 0x370. Evidence: COP2 macro-mode
  * instructions, which ee-gcc never emits; MMI/128-bit instructions. */
@@ -249,7 +266,8 @@ typedef struct {
         : : "r"(clip_tab))
 
 /* INLINE_ASM: Unpack the primitive colour into a VU0 float vector at spr+0x2E0. Evidence: COP2 macro-mode
- * instructions, which ee-gcc never emits; MMI/128-bit instructions. */
+ * instructions, which ee-gcc never emits; MMI/128-bit instructions.
+ * DEBT(REG): clobbers beyond the text: $3 (p1_md_4818, p1_md_4fd0, p1_md_7938) */
 #define P1_MD_UNPACK_PRIM_COLOR(prim, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -261,38 +279,37 @@ typedef struct {
         "sqc2 $vf31, 0x2E0(%1)\n\t" \
         ".set reorder\n\t" \
         : : "r"(prim), "r"(spr) \
-        : "$2", "memory")
+        : "$2", "$3", "memory")
 
-/* INLINE_ASM: Scroll the texture UVs and kick the GS state packet over GIF DMA. Evidence: MMI/128-bit
- * instructions (sq); .set noreorder with hand-filled delay slots; trapping add/addi arithmetic; explicit nop
- * padding for GIF DMA polling. */
-#define P1_MD_UV_SCROLL_AND_KICK_STATE(spr, uv_tab, uv_u, uv_v) \
+/* INLINE_ASM: Scroll of the texture, in parts of its size, to spr+0x360. Evidence: MMI/128-bit instruction (sq); .set noreorder
+ * with hand-filled delay slots; trapping add. The text writes to its operands uv_u and uv_v, as the original does. */
+#define P1_MD_UV_SCROLL(spr, uv_tab, uv_u, uv_v) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
         ".set noat\n\t" \
-        "sq $0, 0x360(%2)\n\t" \
-        "ld $2, 0x120(%2)\n\t" \
+        "sq $0, 0x360(%0)\n\t" \
+        "ld $2, 0x120(%0)\n\t" \
         "dsra $2, $2, 24\n\t" \
         "andi $3, $2, 0x3C\n\t" \
         "dsra $2, $2, 4\n\t" \
         "andi $4, $2, 0x3C\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $3, $3, %1\n\t" \
+        "add $4, $4, %1\n\t" \
         "lw $3, 0x0($3)\n\t" \
         "lw $4, 0x0($4)\n\t" \
         "dsll $5, $3, 16\n\t" \
         "bnez $5, 1f\n\t" \
-        "div $0, %0, $5\n\t" \
+        "div $0, %2, $5\n\t" \
         "break 0, 7\n\t" \
         "1:\n\t" \
         "addiu $1, $0, -0x1\n\t" \
         "bne $5, $1, 2f\n\t" \
         "lui $1, 0x8000\n\t" \
-        "bne %0, $1, 2f\n\t" \
+        "bne %2, $1, 2f\n\t" \
         "nop\n\t" \
         "break 0, 6\n\t" \
         "2:\n\t" \
-        "mflo %0\n\t" \
+        "mflo %2\n\t" \
         "mfhi $5\n\t" \
         "dsra $5, $5, 4\n\t" \
         "bnez $3, 3f\n\t" \
@@ -308,20 +325,20 @@ typedef struct {
         "4:\n\t" \
         "mflo $5\n\t" \
         "mflo $5\n\t" \
-        "sw $5, 0x360(%2)\n\t" \
+        "sw $5, 0x360(%0)\n\t" \
         "dsll $5, $4, 16\n\t" \
         "bnez $5, 5f\n\t" \
-        "div $0, %1, $5\n\t" \
+        "div $0, %3, $5\n\t" \
         "break 0, 7\n\t" \
         "5:\n\t" \
         "addiu $1, $0, -0x1\n\t" \
         "bne $5, $1, 6f\n\t" \
         "lui $1, 0x8000\n\t" \
-        "bne %1, $1, 6f\n\t" \
+        "bne %3, $1, 6f\n\t" \
         "nop\n\t" \
         "break 0, 6\n\t" \
         "6:\n\t" \
-        "mflo %1\n\t" \
+        "mflo %3\n\t" \
         "mfhi $5\n\t" \
         "dsra $5, $5, 4\n\t" \
         "bnez $4, 7f\n\t" \
@@ -337,76 +354,87 @@ typedef struct {
         "8:\n\t" \
         "mflo $5\n\t" \
         "mflo $5\n\t" \
-        "sw $5, 0x364(%2)\n\t" \
+        "sw $5, 0x364(%0)\n\t" \
+        ".set at\n\t" \
+        ".set reorder\n\t" \
+        : : "r"(spr), "r"(uv_tab), "r"(uv_u), "r"(uv_v) \
+        : "$1", "$2", "$3", "$4", "$5", "memory")
+
+/* INLINE_ASM: Send the GS state packet at spr+0x100 over GIF DMA. Evidence: .set noreorder with hand-filled delay slots;
+ * trapping addi; explicit nop padding for GIF DMA polling.
+ * DEBT(REG): clobbers beyond the text: $7 $10-$18 (all renderers of the p1_md files; p1_md_5f98 only $7) */
+#define P1_MD_KICK_STATE(spr) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
         "lui $2, 0x1000\n\t" \
         "ori $2, $2, 0xa000\n\t" \
-        "9:\n\t" \
+        "1:\n\t" \
         "lw $3, 0x0($2)\n\t" \
         "nop\n\t" \
         "nop\n\t" \
         "nop\n\t" \
         "nop\n\t" \
         "andi $3, $3, 0x100\n\t" \
-        "bne $0, $3, 9b\n\t" \
-        "addi $4, %2, 0x100\n\t" \
+        "bne $0, $3, 1b\n\t" \
+        "addi $4, %0, 0x100\n\t" \
         "lui $5, 0x8000\n\t" \
         "or $4, $5, $4\n\t" \
         "addiu $5, $0, -0x1\n\t" \
         "lw $6, 0x30($2)\n\t" \
-        "bnel $6, $5, 10f\n\t" \
+        "bnel $6, $5, 2f\n\t" \
         "sw $4, 0x30($2)\n\t" \
-        "10:\n\t" \
+        "2:\n\t" \
         "lui $4, 0xffff\n\t" \
         "ori $4, $4, 0xfff3\n\t" \
         "sw $0, 0x20($2)\n\t" \
         "and $4, $4, $3\n\t" \
         "ori $4, $4, 0x105\n\t" \
         "sw $4, 0x0($2)\n\t" \
-        ".set at\n\t" \
         ".set reorder\n\t" \
-        : "+r"(uv_u), "+r"(uv_v) \
-        : "r"(spr), "r"(uv_tab) \
-        : "$2", "$3", "$4", "$5", "$6", "memory")
+        : : "r"(spr) \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory")
 
-/* INLINE_ASM: Wait for the final GIF DMA transfer to complete. Evidence: explicit nop padding inside the
- * polling loop; .set noreorder with hand-filled delay slots. */
-#define P1_MD_WAIT_DMA_END() \
+#define P1_MD_UV_SCROLL_AND_KICK_STATE(spr, uv_tab, uv_u, uv_v) \
+    { \
+        P1_MD_UV_SCROLL(spr, uv_tab, uv_u, uv_v); \
+        P1_MD_KICK_STATE(spr); \
+    }
+
+/* INLINE_ASM: Head of the drawing blocks: they keep the vertices in $17 and the request flags in $18 and restore $16-$18 at
+ * their end. Evidence: MMI/128-bit instructions (sq). */
+#define P1_MD_SAVE_REGS(vtx_buf, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "1:\n\t" \
-        "lui $2, 0x1000\n\t" \
-        "ori $2, $2, 0xa000\n\t" \
-        "lw $3, 0x0($2)\n\t" \
-        "andi $3, $3, 0x100\n\t" \
-        "nop\n\t" \
-        "bnez $3, 1b\n\t" \
-        "nop\n\t" \
+        "sq $16, %0\n\t" \
+        "sq $17, %1\n\t" \
+        "sq $18, %2\n\t" \
+        "lw $18, 0x300(%4)\n\t" \
+        "daddu $17, %3, $0\n\t" \
         ".set reorder\n\t" \
-        : : : "$2", "$3", "memory")
+        : "=m"(P1_MD_SAVED(spr)->s0), "=m"(P1_MD_SAVED(spr)->s1), "=m"(P1_MD_SAVED(spr)->s2) \
+        : "r"(vtx_buf), "r"(spr) \
+        : "$17", "$18", "memory")
 
 /* INLINE_ASM: Render a batch of lit textured triangles (ptype 0x10) with UV-table lookup, VU0 clip/cull,
  * and double-buffered GIF DMA kick. Evidence: COP2 macro-mode instructions; MMI/128-bit instructions;
  * vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi. */
 #define P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+    { \
+    P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "sq $16, 0x3f0(%4)\n\t" \
-        "sq $17, 0x3e0(%4)\n\t" \
-        "sq $18, 0x3d0(%4)\n\t" \
-        "lw $18, 0x300(%4)\n\t" \
-        "daddu $17, %2, $0\n\t" \
         "addiu $12, $0, 0x1000\n\t" \
         "lui $10, 0xffff\n\t" \
         "dsrl32 $10, $10, 0\n\t" \
         "dsll32 $11, $10, 0\n\t" \
         "or $11, $11, $10\n\t" \
         "pcpyld $11, $10, $11\n\t" \
-        "lbu $2, 0x1f7(%4)\n\t" \
+        "lbu $2, 0x1f7(%3)\n\t" \
         "srl $2, $2, 4\n\t" \
         "addiu $2, $2, 2\n\t" \
-        "sh $2, 0x2c2(%4)\n\t" \
+        "sh $2, 0x2c2(%3)\n\t" \
         "sll $2, $2, 4\n\t" \
-        "sh $2, 0x2c0(%4)\n\t" \
+        "sh $2, 0x2c0(%3)\n\t" \
         "daddu $13, $0, $0\n\t" \
         "lui $2, 0x100\n\t" \
         "lui $3, 0xffff\n\t" \
@@ -423,9 +451,9 @@ typedef struct {
         "beqz %1, 9f\n\t" \
         "addi $13, $13, 1\n\t" \
         "andi $13, $13, 1\n\t" \
-        "lq $2, 0x1f0(%4)\n\t" \
+        "lq $2, 0x1f0(%3)\n\t" \
         "sll $3, $13, 11\n\t" \
-        "add $15, %4, $3\n\t" \
+        "add $15, %3, $3\n\t" \
         "addi $15, $15, 0x820\n\t" \
         "sq $2, -0x10($15)\n\t" \
         "daddu $14, $0, $0\n\t" \
@@ -497,9 +525,9 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
@@ -519,8 +547,8 @@ typedef struct {
         "vitof0.xyzw $vf1, $vf1\n\t" \
         "vitof0.xyzw $vf2, $vf2\n\t" \
         "vitof0.xyzw $vf3, $vf3\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -542,8 +570,8 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
-        "lq $5, 0x400(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
+        "lq $5, 0x400(%3)\n\t" \
         "lhu $2, 0x14(%0)\n\t" \
         "lhu $3, 0x16(%0)\n\t" \
         "lhu $4, 0x18(%0)\n\t" \
@@ -603,12 +631,12 @@ typedef struct {
         "bgtz %1, 2b\n\t" \
         "nop\n\t" \
         "6:\n\t" \
-        "lw $2, 0x1e0(%4)\n\t" \
+        "lw $2, 0x1e0(%3)\n\t" \
         "add $2, $2, $14\n\t" \
-        "sw $2, 0x1e0(%4)\n\t" \
+        "sw $2, 0x1e0(%3)\n\t" \
         "beqz $14, 1b\n\t" \
         "sll $4, $13, 11\n\t" \
-        "add $4, %4, $4\n\t" \
+        "add $4, %3, $4\n\t" \
         "addi $4, $4, 0x800\n\t" \
         "lui $2, 0x1000\n\t" \
         "ori $2, $2, 0xa000\n\t" \
@@ -646,17 +674,19 @@ typedef struct {
         "b 1b\n\t" \
         "nop\n\t" \
         "9:\n\t" \
-        "lq $18, 0x3d0(%4)\n\t" \
-        "lq $17, 0x3e0(%4)\n\t" \
-        "lq $16, 0x3f0(%4)\n\t" \
+        "lq $18, 0x3d0(%3)\n\t" \
+        "lq $17, 0x3e0(%3)\n\t" \
+        "lq $16, 0x3f0(%3)\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
-        : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
+        : "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
-          "$16", "$17", "$18", "memory")
+          "$16", "$17", "$18", "memory"); \
+    }
 
 /* INLINE_ASM: Unpack an RGBA8 ambient colour into VU0 scratchpad slot 0x370. Evidence: COP2 macro-mode
- * instructions, which ee-gcc never emits; MMI/128-bit instructions. */
+ * instructions, which ee-gcc never emits; MMI/128-bit instructions.
+ * DEBT(REG): clobbers beyond the text: $3 (p1_md_4fd0) */
 #define P1_MD_UNPACK_AMBIENT_COLOR(amb_ptr, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -668,7 +698,7 @@ typedef struct {
         "sqc2 $vf31, 0x370(%1)\n\t" \
         ".set reorder\n\t" \
         : : "r"(amb_ptr), "r"(spr) \
-        : "$2", "memory")
+        : "$2", "$3", "memory")
 
 /* INLINE_ASM: Transform model vertices through the VU0 projection matrix (optional dual-Z matrix at req+0x44)
  * without fog. Evidence: COP2 macro-mode instructions; vnop padding for VU0 pipeline hazards; .set noreorder
@@ -766,15 +796,13 @@ typedef struct {
 
 /* INLINE_ASM: Render a batch of unlit textured triangles (ptype 0x10) with UV-table lookup, VU0 clip/cull,
  * and double-buffered GIF DMA kick. Evidence: COP2 macro-mode instructions; MMI/128-bit instructions;
- * vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi. */
-#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, spr, vtx_shift) \
+ * vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi.
+ * DEBT(REG): nrm_buf is not read here; P1_MD_DRAW_TRIS_4818, the lit form of the same block, reads it. */
+#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+    { \
+    P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "sq $16, 0x3f0(%3)\n\t" \
-        "sq $17, 0x3e0(%3)\n\t" \
-        "sq $18, 0x3d0(%3)\n\t" \
-        "lw $18, 0x300(%3)\n\t" \
-        "daddu $17, %2, $0\n\t" \
         "addiu $12, $0, 0x1000\n\t" \
         "lui $10, 0xffff\n\t" \
         "dsrl32 $10, $10, 0\n\t" \
@@ -1016,9 +1044,10 @@ typedef struct {
         "lq $16, 0x3f0(%3)\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
-        : "r"(vtx_buf), "r"(spr) \
+        : "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
-          "$16", "$17", "$18", "memory")
+          "$16", "$17", "$18", "memory"); \
+    }
 
 /* INLINE_ASM: Copy one quadword through $v0. Evidence: both addresses are materialised as zero-offset base
  * registers, as asm operands require; a plain C quadword copy folds offsets into lq/sq. */
@@ -1038,25 +1067,22 @@ typedef struct {
  * Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0 pipeline hazards;
  * .set noreorder with hand-filled delay slots; trapping add/addi. */
 #define P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr) \
+    { \
+    P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "sq $16, 0x3f0(%4)\n\t" \
-        "sq $17, 0x3e0(%4)\n\t" \
-        "sq $18, 0x3d0(%4)\n\t" \
-        "lw $18, 0x300(%4)\n\t" \
-        "daddu $17, %2, $0\n\t" \
         "addiu $12, $0, 0x1000\n\t" \
         "lui $10, 0xffff\n\t" \
         "dsrl32 $10, $10, 0\n\t" \
         "dsll32 $11, $10, 0\n\t" \
         "or $11, $11, $10\n\t" \
         "pcpyld $11, $10, $11\n\t" \
-        "lbu $2, 0x1f7(%4)\n\t" \
+        "lbu $2, 0x1f7(%3)\n\t" \
         "srl $2, $2, 4\n\t" \
         "addiu $2, $2, 2\n\t" \
-        "sh $2, 0x2c2(%4)\n\t" \
+        "sh $2, 0x2c2(%3)\n\t" \
         "sll $2, $2, 4\n\t" \
-        "sh $2, 0x2c0(%4)\n\t" \
+        "sh $2, 0x2c0(%3)\n\t" \
         "daddu $13, $0, $0\n\t" \
         "daddu $2, $0, $0\n\t" \
         "lui $3, 0xffff\n\t" \
@@ -1073,9 +1099,9 @@ typedef struct {
         "beqz %1, 9f\n\t" \
         "addi $13, $13, 1\n\t" \
         "andi $13, $13, 1\n\t" \
-        "lq $2, 0x1f0(%4)\n\t" \
+        "lq $2, 0x1f0(%3)\n\t" \
         "sll $3, $13, 11\n\t" \
-        "add $15, %4, $3\n\t" \
+        "add $15, %3, $3\n\t" \
         "addi $15, $15, 0x820\n\t" \
         "sq $2, -0x10($15)\n\t" \
         "daddu $14, $0, $0\n\t" \
@@ -1141,7 +1167,7 @@ typedef struct {
         "and $4, $4, $3\n\t" \
         "bnez $4, 5f\n\t" \
         "nop\n\t" \
-        "lw $5, 0x400(%4)\n\t" \
+        "lw $5, 0x400(%3)\n\t" \
         "lhu $2, 0x0(%0)\n\t" \
         "lhu $3, 0x2(%0)\n\t" \
         "lhu $4, 0x4(%0)\n\t" \
@@ -1160,17 +1186,17 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
-        "lqc2 $vf1, 0x2e0(%4)\n\t" \
-        "lqc2 $vf2, 0x2e0(%4)\n\t" \
-        "lqc2 $vf3, 0x2e0(%4)\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
+        "lqc2 $vf1, 0x2e0(%3)\n\t" \
+        "lqc2 $vf2, 0x2e0(%3)\n\t" \
+        "lqc2 $vf3, 0x2e0(%3)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -1195,7 +1221,7 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
         "lw $2, 0x8(%0)\n\t" \
         "lw $3, 0xc(%0)\n\t" \
         "lw $4, 0x10(%0)\n\t" \
@@ -1263,7 +1289,7 @@ typedef struct {
         "6:\n\t" \
         "beqz $14, 1b\n\t" \
         "sll $4, $13, 11\n\t" \
-        "add $4, %4, $4\n\t" \
+        "add $4, %3, $4\n\t" \
         "addi $4, $4, 0x800\n\t" \
         "lui $2, 0x1000\n\t" \
         "ori $2, $2, 0xa000\n\t" \
@@ -1301,39 +1327,37 @@ typedef struct {
         "b 1b\n\t" \
         "nop\n\t" \
         "9:\n\t" \
-        "lq $18, 0x3d0(%4)\n\t" \
-        "lq $17, 0x3e0(%4)\n\t" \
-        "lq $16, 0x3f0(%4)\n\t" \
+        "lq $18, 0x3d0(%3)\n\t" \
+        "lq $17, 0x3e0(%3)\n\t" \
+        "lq $16, 0x3f0(%3)\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
-        : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
+        : "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
-          "$16", "$17", "$18", "memory")
+          "$16", "$17", "$18", "memory"); \
+    }
 
 /* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_3078 (16-byte vertex stride, constant 0x80808080 base
  * colour, and masked XYZ output without fog-in-Z copy). Evidence: COP2 macro-mode instructions; MMI/128-bit
  * instructions; vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping
  * add/addi. */
 #define P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr) \
+    { \
+    P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "sq $16, 0x3f0(%4)\n\t" \
-        "sq $17, 0x3e0(%4)\n\t" \
-        "sq $18, 0x3d0(%4)\n\t" \
-        "lw $18, 0x300(%4)\n\t" \
-        "daddu $17, %2, $0\n\t" \
         "addiu $12, $0, 0x1000\n\t" \
         "lui $10, 0xffff\n\t" \
         "dsrl32 $10, $10, 0\n\t" \
         "dsll32 $11, $10, 0\n\t" \
         "or $11, $11, $10\n\t" \
         "pcpyld $11, $10, $11\n\t" \
-        "lbu $2, 0x1f7(%4)\n\t" \
+        "lbu $2, 0x1f7(%3)\n\t" \
         "srl $2, $2, 4\n\t" \
         "addiu $2, $2, 2\n\t" \
-        "sh $2, 0x2c2(%4)\n\t" \
+        "sh $2, 0x2c2(%3)\n\t" \
         "sll $2, $2, 4\n\t" \
-        "sh $2, 0x2c0(%4)\n\t" \
+        "sh $2, 0x2c0(%3)\n\t" \
         "daddu $13, $0, $0\n\t" \
         "daddu $2, $0, $0\n\t" \
         "lui $3, 0xffff\n\t" \
@@ -1350,9 +1374,9 @@ typedef struct {
         "beqz %1, 9f\n\t" \
         "addi $13, $13, 1\n\t" \
         "andi $13, $13, 1\n\t" \
-        "lq $2, 0x1f0(%4)\n\t" \
+        "lq $2, 0x1f0(%3)\n\t" \
         "sll $3, $13, 11\n\t" \
-        "add $15, %4, $3\n\t" \
+        "add $15, %3, $3\n\t" \
         "addi $15, $15, 0x820\n\t" \
         "sq $2, -0x10($15)\n\t" \
         "daddu $14, $0, $0\n\t" \
@@ -1418,7 +1442,7 @@ typedef struct {
         "and $4, $4, $3\n\t" \
         "bnez $4, 5f\n\t" \
         "nop\n\t" \
-        "lw $5, 0x400(%4)\n\t" \
+        "lw $5, 0x400(%3)\n\t" \
         "lhu $2, 0x0(%0)\n\t" \
         "lhu $3, 0x2(%0)\n\t" \
         "lhu $4, 0x4(%0)\n\t" \
@@ -1437,9 +1461,9 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
@@ -1459,8 +1483,8 @@ typedef struct {
         "vitof0.xyzw $vf1, $vf1\n\t" \
         "vitof0.xyzw $vf2, $vf2\n\t" \
         "vitof0.xyzw $vf3, $vf3\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -1485,7 +1509,7 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
         "lw $2, 0x8(%0)\n\t" \
         "lw $3, 0xc(%0)\n\t" \
         "lw $4, 0x10(%0)\n\t" \
@@ -1544,7 +1568,7 @@ typedef struct {
         "6:\n\t" \
         "beqz $14, 1b\n\t" \
         "sll $4, $13, 11\n\t" \
-        "add $4, %4, $4\n\t" \
+        "add $4, %3, $4\n\t" \
         "addi $4, $4, 0x800\n\t" \
         "lui $2, 0x1000\n\t" \
         "ori $2, $2, 0xa000\n\t" \
@@ -1582,49 +1606,15 @@ typedef struct {
         "b 1b\n\t" \
         "nop\n\t" \
         "9:\n\t" \
-        "lq $18, 0x3d0(%4)\n\t" \
-        "lq $17, 0x3e0(%4)\n\t" \
-        "lq $16, 0x3f0(%4)\n\t" \
+        "lq $18, 0x3d0(%3)\n\t" \
+        "lq $17, 0x3e0(%3)\n\t" \
+        "lq $16, 0x3f0(%3)\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
-        : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
+        : "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
-          "$16", "$17", "$18", "memory")
-
-/* INLINE_ASM: Zero the UV scroll quadword at spr+0x360 and kick the GS state packet over GIF DMA. Evidence:
- * MMI/128-bit instruction (sq); .set noreorder with hand-filled delay slots; trapping addi; explicit nop
- * padding for GIF DMA polling. */
-#define P1_MD_KICK_STATE_ZERO_UV(spr) \
-    __asm__ volatile( \
-        ".set noreorder\n\t" \
-        "sq $0, 0x360(%0)\n\t" \
-        "lui $2, 0x1000\n\t" \
-        "ori $2, $2, 0xa000\n\t" \
-        "1:\n\t" \
-        "lw $3, 0x0($2)\n\t" \
-        "nop\n\t" \
-        "nop\n\t" \
-        "nop\n\t" \
-        "nop\n\t" \
-        "andi $3, $3, 0x100\n\t" \
-        "bne $0, $3, 1b\n\t" \
-        "addi $4, %0, 0x100\n\t" \
-        "lui $5, 0x8000\n\t" \
-        "or $4, $5, $4\n\t" \
-        "addiu $5, $0, -1\n\t" \
-        "lw $6, 0x30($2)\n\t" \
-        "bnel $6, $5, 2f\n\t" \
-        "sw $4, 0x30($2)\n\t" \
-        "2:\n\t" \
-        "lui $4, 0xffff\n\t" \
-        "ori $4, $4, 0xfff3\n\t" \
-        "sw $0, 0x20($2)\n\t" \
-        "and $4, $4, $3\n\t" \
-        "ori $4, $4, 0x105\n\t" \
-        "sw $4, 0x0($2)\n\t" \
-        ".set reorder\n\t" \
-        : : "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "memory")
+          "$16", "$17", "$18", "memory"); \
+    }
 
 /* INLINE_ASM: Transform model vertices with dual-plane fade weights (spr+0x400) and fog-in-Z (32-byte
  * stride) using VU0 + COP1 FPU. Evidence: COP2 macro-mode instructions; MMI/128-bit pexew; vnop padding for
@@ -1890,25 +1880,22 @@ typedef struct {
  * Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0 pipeline hazards;
  * .set noreorder with hand-filled delay slots; trapping add/addi. */
 #define P1_MD_DRAW_TRIS_7938(prim, count, vtx_buf, nrm_buf, spr, tail_branch) \
+    { \
+    P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "sq $16, 0x3f0(%4)\n\t" \
-        "sq $17, 0x3e0(%4)\n\t" \
-        "sq $18, 0x3d0(%4)\n\t" \
-        "lw $18, 0x300(%4)\n\t" \
-        "daddu $17, %2, $0\n\t" \
         "addiu $12, $0, 0x1000\n\t" \
         "lui $10, 0xffff\n\t" \
         "dsrl32 $10, $10, 0\n\t" \
         "dsll32 $11, $10, 0\n\t" \
         "or $11, $11, $10\n\t" \
         "pcpyld $11, $10, $11\n\t" \
-        "lbu $2, 0x1f7(%4)\n\t" \
+        "lbu $2, 0x1f7(%3)\n\t" \
         "srl $2, $2, 4\n\t" \
         "addiu $2, $2, 2\n\t" \
-        "sh $2, 0x2c2(%4)\n\t" \
+        "sh $2, 0x2c2(%3)\n\t" \
         "sll $2, $2, 4\n\t" \
-        "sh $2, 0x2c0(%4)\n\t" \
+        "sh $2, 0x2c0(%3)\n\t" \
         "daddu $13, $0, $0\n\t" \
         "lui $2, 0x100\n\t" \
         "lui $3, 0xffff\n\t" \
@@ -1925,21 +1912,21 @@ typedef struct {
         "beqz %1, 11f\n\t" \
         "addi $13, $13, 1\n\t" \
         "andi $13, $13, 1\n\t" \
-        "lq $2, 0x1f0(%4)\n\t" \
+        "lq $2, 0x1f0(%3)\n\t" \
         "sll $3, $13, 11\n\t" \
-        "add $15, %4, $3\n\t" \
+        "add $15, %3, $3\n\t" \
         "addi $15, $15, 0x820\n\t" \
         "sq $2, -0x10($15)\n\t" \
         "daddu $14, $0, $0\n\t" \
         "2:\n\t" \
-        "lw $2, 0x420(%4)\n\t" \
-        "lw $3, 0x424(%4)\n\t" \
+        "lw $2, 0x420(%3)\n\t" \
+        "lw $3, 0x424(%3)\n\t" \
         "dsll $4, $3, 1\n\t" \
         "add $2, $2, $4\n\t" \
         "lh $4, 0x0($2)\n\t" \
         "addiu $3, $3, 1\n\t" \
         "bgez $4, 10f\n\t" \
-        "sh $3, 0x424(%4)\n\t" \
+        "sh $3, 0x424(%3)\n\t" \
         "addiu $2, $0, -2\n\t" \
         "beq $4, $2, 5f\n\t" \
         "nop\n\t" \
@@ -2010,17 +1997,17 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
-        "lqc2 $vf1, 0x2e0(%4)\n\t" \
-        "lqc2 $vf2, 0x2e0(%4)\n\t" \
-        "lqc2 $vf3, 0x2e0(%4)\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
+        "lqc2 $vf1, 0x2e0(%3)\n\t" \
+        "lqc2 $vf2, 0x2e0(%3)\n\t" \
+        "lqc2 $vf3, 0x2e0(%3)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -2042,7 +2029,7 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
         "lw $2, 0x8(%0)\n\t" \
         "lw $3, 0xc(%0)\n\t" \
         "lw $4, 0x10(%0)\n\t" \
@@ -2110,7 +2097,7 @@ typedef struct {
         "6:\n\t" \
         "beqz $14, 1b\n\t" \
         "sll $4, $13, 11\n\t" \
-        "add $4, %4, $4\n\t" \
+        "add $4, %3, $4\n\t" \
         "addi $4, $4, 0x800\n\t" \
         "lui $2, 0x1000\n\t" \
         "ori $2, $2, 0xa000\n\t" \
@@ -2150,9 +2137,9 @@ typedef struct {
         "10:\n\t" \
         "addiu $2, $0, 0x60\n\t" \
         "mult $3, $4, $2\n\t" \
-        "lw $2, 0x430(%4)\n\t" \
+        "lw $2, 0x430(%3)\n\t" \
         "add $3, $3, $2\n\t" \
-        "sw $3, 0x434(%4)\n\t" \
+        "sw $3, 0x434(%3)\n\t" \
         "lhu $2, 0x0(%0)\n\t" \
         "lhu $3, 0x2(%0)\n\t" \
         "lhu $4, 0x4(%0)\n\t" \
@@ -2204,23 +2191,23 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
-        "lqc2 $vf1, 0x2e0(%4)\n\t" \
-        "lqc2 $vf2, 0x2e0(%4)\n\t" \
-        "lqc2 $vf3, 0x2e0(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
-        "lw $2, 0x434(%4)\n\t" \
+        "lqc2 $vf1, 0x2e0(%3)\n\t" \
+        "lqc2 $vf2, 0x2e0(%3)\n\t" \
+        "lqc2 $vf3, 0x2e0(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
+        "lw $2, 0x434(%3)\n\t" \
         "lhu $3, 0x5e($2)\n\t" \
         "qmtc2.ni $3, $vf9\n\t" \
         "vitof12.xyzw $vf9, $vf9\n\t" \
         "vmr32.xyzw $vf9, $vf9\n\t" \
         "vmove.w $vf10, $vf9\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -2242,7 +2229,7 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
         "lw $2, 0x8(%0)\n\t" \
         "lw $3, 0xc(%0)\n\t" \
         "lw $4, 0x10(%0)\n\t" \
@@ -2301,38 +2288,36 @@ typedef struct {
         tail_branch \
         "nop\n\t" \
         "11:\n\t" \
-        "lq $18, 0x3d0(%4)\n\t" \
-        "lq $17, 0x3e0(%4)\n\t" \
-        "lq $16, 0x3f0(%4)\n\t" \
+        "lq $18, 0x3d0(%3)\n\t" \
+        "lq $17, 0x3e0(%3)\n\t" \
+        "lq $16, 0x3f0(%3)\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
-        : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
+        : "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
-          "$16", "$17", "$18", "memory")
+          "$16", "$17", "$18", "memory"); \
+    }
 
 /* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_7938 (16-byte vertex stride, masked XYZ output without
  * fog-in-Z copy). Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0
  * pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi. */
 #define P1_MD_DRAW_TRIS_73A8(prim, count, vtx_buf, nrm_buf, spr) \
+    { \
+    P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "sq $16, 0x3f0(%4)\n\t" \
-        "sq $17, 0x3e0(%4)\n\t" \
-        "sq $18, 0x3d0(%4)\n\t" \
-        "lw $18, 0x300(%4)\n\t" \
-        "daddu $17, %2, $0\n\t" \
         "addiu $12, $0, 0x1000\n\t" \
         "lui $10, 0xffff\n\t" \
         "dsrl32 $10, $10, 0\n\t" \
         "dsll32 $11, $10, 0\n\t" \
         "or $11, $11, $10\n\t" \
         "pcpyld $11, $10, $11\n\t" \
-        "lbu $2, 0x1f7(%4)\n\t" \
+        "lbu $2, 0x1f7(%3)\n\t" \
         "srl $2, $2, 4\n\t" \
         "addiu $2, $2, 2\n\t" \
-        "sh $2, 0x2c2(%4)\n\t" \
+        "sh $2, 0x2c2(%3)\n\t" \
         "sll $2, $2, 4\n\t" \
-        "sh $2, 0x2c0(%4)\n\t" \
+        "sh $2, 0x2c0(%3)\n\t" \
         "daddu $13, $0, $0\n\t" \
         "lui $2, 0x100\n\t" \
         "lui $3, 0xffff\n\t" \
@@ -2349,21 +2334,21 @@ typedef struct {
         "beqz %1, 11f\n\t" \
         "addi $13, $13, 1\n\t" \
         "andi $13, $13, 1\n\t" \
-        "lq $2, 0x1f0(%4)\n\t" \
+        "lq $2, 0x1f0(%3)\n\t" \
         "sll $3, $13, 11\n\t" \
-        "add $15, %4, $3\n\t" \
+        "add $15, %3, $3\n\t" \
         "addi $15, $15, 0x820\n\t" \
         "sq $2, -0x10($15)\n\t" \
         "daddu $14, $0, $0\n\t" \
         "2:\n\t" \
-        "lw $2, 0x420(%4)\n\t" \
-        "lw $3, 0x424(%4)\n\t" \
+        "lw $2, 0x420(%3)\n\t" \
+        "lw $3, 0x424(%3)\n\t" \
         "dsll $4, $3, 1\n\t" \
         "add $2, $2, $4\n\t" \
         "lh $4, 0x0($2)\n\t" \
         "addiu $3, $3, 1\n\t" \
         "bgez $4, 10f\n\t" \
-        "sh $3, 0x424(%4)\n\t" \
+        "sh $3, 0x424(%3)\n\t" \
         "addiu $2, $0, -2\n\t" \
         "beq $4, $2, 5f\n\t" \
         "nop\n\t" \
@@ -2434,17 +2419,17 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
-        "lqc2 $vf1, 0x2e0(%4)\n\t" \
-        "lqc2 $vf2, 0x2e0(%4)\n\t" \
-        "lqc2 $vf3, 0x2e0(%4)\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
+        "lqc2 $vf1, 0x2e0(%3)\n\t" \
+        "lqc2 $vf2, 0x2e0(%3)\n\t" \
+        "lqc2 $vf3, 0x2e0(%3)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -2466,7 +2451,7 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
         "lw $2, 0x8(%0)\n\t" \
         "lw $3, 0xc(%0)\n\t" \
         "lw $4, 0x10(%0)\n\t" \
@@ -2525,7 +2510,7 @@ typedef struct {
         "6:\n\t" \
         "beqz $14, 1b\n\t" \
         "sll $4, $13, 11\n\t" \
-        "add $4, %4, $4\n\t" \
+        "add $4, %3, $4\n\t" \
         "addi $4, $4, 0x800\n\t" \
         "lui $2, 0x1000\n\t" \
         "ori $2, $2, 0xa000\n\t" \
@@ -2565,9 +2550,9 @@ typedef struct {
         "10:\n\t" \
         "addiu $2, $0, 0x60\n\t" \
         "mult $3, $4, $2\n\t" \
-        "lw $2, 0x430(%4)\n\t" \
+        "lw $2, 0x430(%3)\n\t" \
         "add $3, $3, $2\n\t" \
-        "sw $3, 0x434(%4)\n\t" \
+        "sw $3, 0x434(%3)\n\t" \
         "lhu $2, 0x0(%0)\n\t" \
         "lhu $3, 0x2(%0)\n\t" \
         "lhu $4, 0x4(%0)\n\t" \
@@ -2619,23 +2604,23 @@ typedef struct {
         "dsll $2, $2, 4\n\t" \
         "dsll $3, $3, 4\n\t" \
         "dsll $4, $4, 4\n\t" \
-        "add $2, $2, %3\n\t" \
-        "add $3, $3, %3\n\t" \
-        "add $4, $4, %3\n\t" \
+        "add $2, $2, %2\n\t" \
+        "add $3, $3, %2\n\t" \
+        "add $4, $4, %2\n\t" \
         "lqc2 $vf22, 0x0($2)\n\t" \
         "lqc2 $vf23, 0x0($3)\n\t" \
         "lqc2 $vf24, 0x0($4)\n\t" \
-        "lqc2 $vf1, 0x2e0(%4)\n\t" \
-        "lqc2 $vf2, 0x2e0(%4)\n\t" \
-        "lqc2 $vf3, 0x2e0(%4)\n\t" \
-        "lqc2 $vf10, 0x350(%4)\n\t" \
-        "lw $2, 0x434(%4)\n\t" \
+        "lqc2 $vf1, 0x2e0(%3)\n\t" \
+        "lqc2 $vf2, 0x2e0(%3)\n\t" \
+        "lqc2 $vf3, 0x2e0(%3)\n\t" \
+        "lqc2 $vf10, 0x350(%3)\n\t" \
+        "lw $2, 0x434(%3)\n\t" \
         "lhu $3, 0x5e($2)\n\t" \
         "qmtc2.ni $3, $vf9\n\t" \
         "vitof12.xyzw $vf9, $vf9\n\t" \
         "vmr32.xyzw $vf9, $vf9\n\t" \
         "vmove.w $vf10, $vf9\n\t" \
-        "lqc2 $vf9, 0x370(%4)\n\t" \
+        "lqc2 $vf9, 0x370(%3)\n\t" \
         "vmul.xyz $vf1, $vf1, $vf22\n\t" \
         "vmul.xyz $vf2, $vf2, $vf23\n\t" \
         "vmul.xyz $vf3, $vf3, $vf24\n\t" \
@@ -2657,7 +2642,7 @@ typedef struct {
         "sqc2 $vf1, 0x10($15)\n\t" \
         "sqc2 $vf2, 0x40($15)\n\t" \
         "sqc2 $vf3, 0x70($15)\n\t" \
-        "lq $6, 0x360(%4)\n\t" \
+        "lq $6, 0x360(%3)\n\t" \
         "lw $2, 0x8(%0)\n\t" \
         "lw $3, 0xc(%0)\n\t" \
         "lw $4, 0x10(%0)\n\t" \
@@ -2709,14 +2694,15 @@ typedef struct {
         "nop\n\t" \
         "nop\n\t" \
         "11:\n\t" \
-        "lq $18, 0x3d0(%4)\n\t" \
-        "lq $17, 0x3e0(%4)\n\t" \
-        "lq $16, 0x3f0(%4)\n\t" \
+        "lq $18, 0x3d0(%3)\n\t" \
+        "lq $17, 0x3e0(%3)\n\t" \
+        "lq $16, 0x3f0(%3)\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
-        : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
+        : "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
-          "$16", "$17", "$18", "memory")
+          "$16", "$17", "$18", "memory"); \
+    }
 #else
 #include "vu0_overlay.h"
 #include "../src/game/op/op_md_c.h"
@@ -2892,28 +2878,26 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
     }
 }
 
-#define P1_MD_SQC2_VF31(off, base) OP_MD_STORE_COLOR(base)
-#define P1_MD_UNPACK_COLOR(color) OP_MD_UNPACK_COLOR(color)
+#define P1_MD_STORE_COLOR(color, spr) (OP_MD_UNPACK_COLOR(color), OP_MD_STORE_COLOR(spr))
+#define p1MdWaitGif() OP_MD_WAIT_GIF_DMA()
 #define P1_MD_INIT_FOG_SPECULAR(spec_ptr, alpha, fog_val, spr) OP_MD_INIT_FOG_SPECULAR(spec_ptr, alpha, fog_val, spr)
 #define P1_MD_LOAD_CLIP_BOUNDS(clip_tab) OP_MD_LOAD_CLIP_BOUNDS(clip_tab)
 #define P1_MD_UNPACK_PRIM_COLOR(prim, spr) OP_MD_UNPACK_PRIM_COLOR(prim, spr)
 #define P1_MD_UV_SCROLL_AND_KICK_STATE(spr, uv_tab, uv_u, uv_v) \
     OP_MD_ENV_UV_SCROLL_AND_KICK(spr, (const u32 *)(uv_tab), uv_u, uv_v)
-#define P1_MD_WAIT_DMA_END() OP_MD_WAIT_GIF_DMA()
 #define P1_MD_UNPACK_AMBIENT_COLOR(amb_ptr, spr) OP_MD_UNPACK_SPECULAR(amb_ptr, spr)
 #define P1_MD_TRANSFORM_VERTS_NOFOG(omd, req, spr) OP_MD_TRANSFORM_VERTS_DUAL((const OmdH *)(omd), req, spr)
 #define P1_MD_COPY_QW(dst, src) vu0m_copy(dst, src)
 #define P1_MD_ZERO_QW(off, base) MMI_SQ_ZERO(off, base)
-#define P1_MD_KICK_STATE_ZERO_UV(spr) \
-    (vu0m_zero(((ModelRenderScratch *)(spr))->state.shading.uvScroll, 16), OP_MD_KICK_STATE(spr))
+#define P1_MD_KICK_STATE(spr) OP_MD_KICK_STATE(spr)
 
 #define P1_MD_RUN(prim, count, vtx, shift, nrm, spr, pieces, form) \
     ((prim) = (void *)(uptr)p1MdDrawTriangles(prim, count, vtx, shift, nrm, spr, (const Vu0Vec *)(spr)->uv_buf, pieces, form), \
      (count) = 0)
 #define P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
     P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', nrm_buf, spr, 0, P1_MD_LIT | P1_MD_ENV)
-#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, spr, vtx_shift) \
-    P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', 0, spr, 0, P1_MD_ENV)
+#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+    ((void)(nrm_buf), P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', 0, spr, 0, P1_MD_ENV))
 #define P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr) \
     P1_MD_RUN(prim, count, vtx_buf, 4, nrm_buf, spr, 0, P1_MD_LIT | P1_MD_FADE)
 #define P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr) \

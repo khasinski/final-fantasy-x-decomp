@@ -4154,29 +4154,29 @@ typedef char OmdDrawRecordCheck[
     __asm__ volatile( \
         ".set noreorder\n\t" \
         ".set noat\n\t" \
-        "sq $0, %4(%0)\n\t" \
+        "sq $0, %5(%0)\n\t" \
         "ld $2, " OP_MD_SPR(tex0) "(%0)\n\t" \
         "dsra $2, $2, 24\n\t" \
         "andi $3, $2, 0x3C\n\t" \
         "dsra $2, $2, 4\n\t" \
         "andi $4, $2, 0x3C\n\t" \
         "add $3, $3, %1\n\t" \
-        "add $4, $4, %1\n\t" \
+        "add $4, $4, %2\n\t" \
         "lw $3, 0x0($3)\n\t" \
         "lw $4, 0x0($4)\n\t" \
         "dsll $5, $3, 16\n\t" \
         "bnez $5, 1f\n\t" \
-        "div $0, %2, $5\n\t" \
+        "div $0, %3, $5\n\t" \
         "break 0, 7\n\t" \
         "1:\n\t" \
         "addiu $1, $0, -0x1\n\t" \
         "bne $5, $1, 2f\n\t" \
         "lui $1, 0x8000\n\t" \
-        "bne %2, $1, 2f\n\t" \
+        "bne %3, $1, 2f\n\t" \
         "nop\n\t" \
         "break 0, 6\n\t" \
         "2:\n\t" \
-        "mflo %2\n\t" \
+        "mflo %3\n\t" \
         "mfhi $5\n\t" \
         "dsra $5, $5, 4\n\t" \
         "bnez $3, 3f\n\t" \
@@ -4192,20 +4192,20 @@ typedef char OmdDrawRecordCheck[
         "4:\n\t" \
         "mflo $5\n\t" \
         "mflo $5\n\t" \
-        "sw $5, %4(%0)\n\t" \
+        "sw $5, %5(%0)\n\t" \
         "dsll $5, $4, 16\n\t" \
         "bnez $5, 5f\n\t" \
-        "div $0, %3, $5\n\t" \
+        "div $0, %4, $5\n\t" \
         "break 0, 7\n\t" \
         "5:\n\t" \
         "addiu $1, $0, -0x1\n\t" \
         "bne $5, $1, 6f\n\t" \
         "lui $1, 0x8000\n\t" \
-        "bne %3, $1, 6f\n\t" \
+        "bne %4, $1, 6f\n\t" \
         "nop\n\t" \
         "break 0, 6\n\t" \
         "6:\n\t" \
-        "mflo %3\n\t" \
+        "mflo %4\n\t" \
         "mfhi $5\n\t" \
         "dsra $5, $5, 4\n\t" \
         "bnez $4, 7f\n\t" \
@@ -4221,10 +4221,10 @@ typedef char OmdDrawRecordCheck[
         "8:\n\t" \
         "mflo $5\n\t" \
         "mflo $5\n\t" \
-        "sw $5, %5(%0)\n\t" \
+        "sw $5, %6(%0)\n\t" \
         ".set at\n\t" \
         ".set reorder\n\t" \
-        : : "r"(spr), "r"(tex_tab), "r"(scroll_u), "r"(scroll_v), \
+        : : "r"(spr), "r"(tex_tab), "r"(tex_tab), "r"(scroll_u), "r"(scroll_v), \
             "i"(offsetof(ModelRenderScratch, state.shading.uvScroll[0])), \
             "i"(offsetof(ModelRenderScratch, state.shading.uvScroll[1])) \
         : "$1", "$2", "$3", "$4", "$5", "memory")
