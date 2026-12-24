@@ -20,10 +20,10 @@ int op1_mdc_ref_nolight(void *mdc, void *req, void *matrix, void *camera, void *
 
 static __inline__ void set_draw(OvlDraw70 *d, void **tex, int *frame, int intensity, int blend)
 {
-    d->p04 = *tex;
-    d->b4C = intensity;
-    d->b08 = blend;
-    d->w14 = *frame;
+    d->workBuffer = *tex;
+    d->baseLevel = intensity;
+    d->blendAlpha = blend;
+    d->vOffset = *frame;
 }
 
 static __inline__ void scroll(int *offset, int step1, int step2)
@@ -46,23 +46,23 @@ void death_fury_draw_glow_model(float alpha) {
     ref_mtx[1][1] = 0.0010000001f;
     ref_mtx[2][2] = 0.0010000001f;
     memset(&d, 0, sizeof(d));
-    d.w00 = 28;
-    d.b18 = 200;
-    d.b19 = 30;
-    d.b1A = 50;
-    d.b1B = (u8)(alpha * 128.0f);
+    d.flags = 28;
+    d.red = 200;
+    d.green = 30;
+    d.blue = 50;
+    d.alpha = (u8)(alpha * 128.0f);
     set_draw(&d, &g_model_draw_work_buf, &g_glow_uv_offset_v, -128, 68);
-    d.b1F = 0;
-    d.b1E = 0;
-    d.b1D = 0;
-    d.b1C = 0;
-    d.b4D = 0;
-    d.b09 = 0;
-    d.w10 = g_glow_uv_offset_u;
+    d.specularAlpha = 0;
+    d.specularBlue = 0;
+    d.specularGreen = 0;
+    d.specularRed = 0;
+    d.lightLevel = 0;
+    d.blendFix = 0;
+    d.uOffset = g_glow_uv_offset_u;
     scroll(&g_glow_uv_offset_u, g_glow_uv_step_1, g_glow_uv_step_2);
 
-    d.p28 = ident_mtx;
-    d.p24 = ident_mtx;
+    d.lightPositions = ident_mtx;
+    d.lightColors = ident_mtx;
     mtx_make_scale_uniform(scale_mtx, g_reaper_scale * 0.0010000001f);
     sceVu0MulMatrix(model_mtx, g_reaper_anchor_mtx, scale_mtx);
     op1_mdc_ref_nolight(g_reaper_mdc, &d, model_mtx, 0, 0, res, 0.0f, ref_mtx);
