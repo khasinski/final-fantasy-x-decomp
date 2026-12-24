@@ -63,12 +63,14 @@ typedef struct TexAnimWorkNew {
 
 /* ---- c_161DA0 (Cd_AllocHddInstallTable, Cd_ProcessBGRequest) ---- */
 extern int g_CdHddInstallCount;
-extern volatile u8 g_CdBGRequest; /* volatile: CD/decode busy-wait completion flag */
+/* Job of the background thread, which clears it: 1 decode, 3 HDD read.
+   volatile: Cd_ProcessBGRequest reads it with lbu, sll, sra; gcc loads a signed byte with lb unless it is volatile. */
+extern volatile s8 g_CdBGRequest;
 void hd_file_read_th_main(void);
 
 /* ---- c_162DE0 (cd_channel_clear, cd_file_size_bytes, cd_size_from_table, cd_CheckDisk) ---- */
 extern s32 g_CdReadFuncsMode;
-extern u8 g_CdChannelNames[][0x80];
+extern char g_CdChannelNames[][0x80];
 extern u8 g_CdRetryReadMode[];
 int MovieCdGetReadStatus(void);
 int sceCdDiskReady(int a);

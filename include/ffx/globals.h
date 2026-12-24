@@ -293,8 +293,8 @@ extern s32 g_SgVramAddrDraw;
 extern s32 g_SgVramAddrDisp;
 extern s16 g_SgAccAlpha;
 extern s16 g_SgBlurAmount;
-extern u16 g_SgFlashCounter; /* g_SgFlashCmd.h4 (u16 counter written by Sg_Flash), declared separately */
-extern u16 g_SgFilterCounter; /* counter of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
+extern s16 g_SgFlashCounter; /* g_SgFlashCmd.counter, declared separately */
+extern s16 g_SgFilterCounter; /* counter of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
 extern s16 g_SgFadeCounter;
 extern s32 g_SgFocusEnable;
 extern s8 g_SgAccDrawMapEnable;
