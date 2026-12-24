@@ -5,11 +5,11 @@
 extern int g_effect_frame;
 extern int g_tidus_chr;
 extern int g_yuna_chr;
-extern float D_01B0063C;
-extern float D_01B00640;
+extern float g_ripple_light_tidus_surface_y;
+extern float g_ripple_light_yuna_surface_y;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
-extern Slot80 D_01B00930[];
+extern Slot80 g_ripple_light_parts[];
 extern char g_msg_s1_hamonlight_init[];
 
 extern u8 g_pppWorldMatrix;
@@ -36,12 +36,12 @@ extern int effect_debug_log(char *, ...);
 #undef SHARED_S5
 
 #define SHARED_FN lake_ripple_light_update
-#define SHARED_S1 D_01B00930
+#define SHARED_S1 g_ripple_light_parts
 #define SHARED_S2 lake_build_surface_mtx_bone3
 #define SHARED_S3 g_tidus_chr
-#define SHARED_S4 D_01B0063C
+#define SHARED_S4 g_ripple_light_tidus_surface_y
 #define SHARED_S5 g_yuna_chr
-#define SHARED_S6 D_01B00640
+#define SHARED_S6 g_ripple_light_yuna_surface_y
 #define SHARED_S7 g_particle_heap_mgr
 #define SHARED_S8 g_particle_cfg
 #include "shared/func_01B01428_09708.inc.c"

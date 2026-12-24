@@ -9,7 +9,7 @@ void MsBattleSpecialCameraPause(int);
 int MsCameraResetMove(int, int);
 void effect_camera_reset_tracks(SceneCamera *);
 
-void effect_camera_init_prio8(void) {
+void effect_camera_init_prio8(int unused) {
     int i;
     SceneCamera *c;
 

@@ -2,7 +2,7 @@ typedef unsigned char u8;
 #include "../../types/Msg1_09386.h"
 #include "../../types/Msg2_09386.h"
 #include "externs.h"
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int id);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(void *);
 extern void ego_effect_start_task(void *);
@@ -23,9 +23,9 @@ extern u8 g_work_mem[];
 static __inline__ void call_dcb8(void *a) { void *pad[4]; Msg1_09386 m; m.a = a; EgoTaskTag_init(&m); }
 static __inline__ void call_2ed8(void *a, void *b) { Msg2_09386 m; m.a = a; m.b = b; EgoCtrl_init(&m); }
 
-int banish_init(void) {
+int banish_init(int id) {
     void *p;
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
     call_dcb8(g_task_tag);
     call_2ed8(g_scene_root, 0);

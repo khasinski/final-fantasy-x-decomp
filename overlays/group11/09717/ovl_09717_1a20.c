@@ -28,7 +28,7 @@ typedef struct {
     float scale;
     float heading;
     int index;                  /* 0x18 of the particle in the configuration */
-    int unk1C;
+    int pad1C;                  /* 0 in all 46 rows */
 } ParticleParams;
 
 typedef struct {
@@ -77,7 +77,7 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_zoom_blur_start(ScreenProjection *, int);
 extern void effect_screen_blur_start(BlurTrack *, int);
 
-void tanker_explosion_script_update_task(P8Task *a0);
+void tanker_explosion_script_update_task(P8Task *task);
 void tanker_explosion_particle_update_task(P8Task *);
 void tanker_explosion_reset_done_flag(void);
 void tanker_explosion_free_all_particles(void);
@@ -112,7 +112,7 @@ int tanker_explosion_start(void)
     return 0;
 }
 
-void tanker_explosion_script_update_task(P8Task *a0)
+void tanker_explosion_script_update_task(P8Task *task)
 {
     TankerExplosionWork *w;
 
@@ -123,7 +123,7 @@ void tanker_explosion_script_update_task(P8Task *a0)
     if (effect_script_run(&g_scene_script)) {
         w->finished = 1;
         tanker_explosion_free_all_particles();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 

@@ -2,7 +2,7 @@
 
 /* F3 TU rank 129: handle of a chr id. */
 
-void *effect_chr_get_handle(int chr)
+struct Chr *effect_chr_get_handle(int chr)
 {
     if (g_targets.mode == 0) {
         return MsGetChrHandle(chr);

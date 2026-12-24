@@ -20,7 +20,7 @@ VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
 VU0_CHECK_OFFSET(MdcBreakWork, center, 0x10);
 VU0_CHECK_OFFSET(ScriptSub, data.draw.color, 0xC8);
 VU0_CHECK_OFFSET(ScriptThread, result, 0);
-VU0_CHECK_OFFSET(ScriptThread, m80, 0x80);
+VU0_CHECK_OFFSET(ScriptThread, modelMatrix, 0x80);
 VU0_CHECK_OFFSET(MdcBreakPiece, uv0, 0x30);
 VU0_CHECK_OFFSET(MdcBreakPiece, centroid, 0x60);
 VU0_CHECK_OFFSET(MdcBreakPiece, direction, 0x70);
@@ -31,53 +31,55 @@ VU0_CHECK_OFFSET(MdcBreakPiece, xB0, 0xB0);
 
 s8 Ch_ModelGetHide(Chr *chr, int i);
 int Ch_ModelCalcSizeEffectPacket(Chr *chr, int i);
-OpCharacterStatus *opus_mimic_check(Chr *key);
+OpCharacterStatus *opus_mimic_check(Chr *chr);
 int opus_mdc_size_get_mimic(int mode, int flag);
 
-int op_mdc_size_get_main(Chr *chr, int mode, int flag, int check_mimic)
+/* Bytes that op_mdc_all_make_main needs. Mode 2 adds room for the normal index of op_md_vn_index. */
+int op_mdc_size_get_main(Chr *chr, int mode, int skipHidden, int check_mimic)
 {
     int total;
-    int nb;
+    int modelCount;
     int i;
-    int ret;
+    int bytes;
 
     if (check_mimic == 0 || opus_mimic_check(chr) == 0) {
         total = 0;
-        nb = Ch_GetNbModel(chr);
-        if (nb == 0) {
+        modelCount = Ch_GetNbModel(chr);
+        if (modelCount == 0) {
             return 0;
         }
-        for (i = 0; i < nb; i++) {
-            u32 sz;
+        for (i = 0; i < modelCount; i++) {
+            u32 size;
             u32 extra;
 
-            if (Ch_ModelGetHide(chr, i) == 0 || flag == 0) {
-                sz = (Ch_ModelCalcSizeEffectPacket(chr, i) + 0xF) & 0xFFFFFF0;
+            if (Ch_ModelGetHide(chr, i) == 0 || skipHidden == 0) {
+                size = (Ch_ModelCalcSizeEffectPacket(chr, i) + 0xF) & 0xFFFFFF0;
                 extra = 0;
                 if (mode == 2) {
-                    extra = (sz / 0x1C * 3) << 2;
+                    extra = (size / 0x1C * 3) << 2;
                     extra = (extra + 0xF) & 0xFFFFFF0;
                 }
-                total = total + sz + extra;
+                total = total + size + extra;
             }
         }
-        ret = total + 0x10;
-        return ret + nb * 16;
+        bytes = total + 0x10;
+        return bytes + modelCount * 16;
     } else {
-        return opus_mdc_size_get_mimic(mode, flag);
+        return opus_mdc_size_get_mimic(mode, skipHidden);
     }
 }
 
-int op_mdc_size_get(Chr *chr, int b, int c)
+int op_mdc_size_get(Chr *chr, int mode, int skipHidden)
 {
-    return op_mdc_size_get_main(chr, b, c, 1);
+    return op_mdc_size_get_main(chr, mode, skipHidden, 1);
 }
 
 void *Ch_ModelGetBaseMatrix(Chr *chr, s32 i, void *dst);
 void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model);
 void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work);
 
-void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_mimic, void *work)
+/* Builds the draw packets of all models of a character one behind the other, with or without the hidden ones */
+void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 skipHidden, s32 check_mimic, void *work)
 {
     MdcHdr *hdr = buffer;
     MdcModelEntry *entry;
@@ -99,7 +101,7 @@ void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_
             u8 *next;
 
             if (Ch_ModelGetHide(chr, i) != 0) {
-                if (flag != 0) {
+                if (skipHidden != 0) {
                     continue;
                 }
             } else {
@@ -138,35 +140,36 @@ u8 *opus_hd_ptr_get(const MdcHdr *model, s32 index) {
 }
 
 
-void opus_mdc_free(Oef2Hdr *res, Chr *chr, void *heap)
+/* Frees the model copy of a character and gives its textures their own place again. There is one copy for each of two heaps. */
+void opus_mdc_free(Oef2Hdr *resource, Chr *chr, void *heap)
 {
-    int idx;
-    OpCharacterStatus *e;
+    int index;
+    OpCharacterStatus *status;
     u8 slot;
 
     if (chr == 0) {
         return;
     }
-    idx = opus_get_chr_status_index(chr, 0, 0);
-    if (idx < 0) {
+    index = opus_get_chr_status_index(chr, 0, 0);
+    if (index < 0) {
         return;
     }
-    e = &owu_chr_status[idx];
+    status = &owu_chr_status[index];
     if ((sptr)heap <= 0x1AFFFFF) {
-        slot = e->mdcSlot[0];
-        e->mdcSlot[0] = 0xFF;
+        slot = status->mdcSlot[0];
+        status->mdcSlot[0] = 0xFF;
     } else {
-        slot = e->mdcSlot[1];
-        e->mdcSlot[1] = 0xFF;
+        slot = status->mdcSlot[1];
+        status->mdcSlot[1] = 0xFF;
     }
     Ch_TextureSetImageBase(chr, -1, -1);
     Ch_TextureSetClutBase(chr, -1, -1);
     if (slot != 0xFF) {
-        void *p = op_oef2_a_get(res, 4, slot);
+        void *model = op_oef2_a_get(resource, 4, slot);
 
-        if (p != 0) {
-            op_free(heap, p);
-            op_oef2_a_set(res, 4, slot, 0);
+        if (model != 0) {
+            op_free(heap, model);
+            op_oef2_a_set(resource, 4, slot, 0);
         }
     }
 }
@@ -193,18 +196,20 @@ static inline MdcTransferCue *opFindTransferCue(Chr *chr)
     return cue;
 }
 
+/* Notes the copy, so that op_mdc_mem_transfer keeps its pointers up to date; not for copies in the upper memory */
 void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
 {
-    MdcTransferCue *s;
+    MdcTransferCue *cue;
 
     if ((sptr)model > 0x1EFFFFF) {
         return;
     }
-    s = opFindTransferCue(chr);
-    s->chr = chr;
-    s->model = model;
+    cue = opFindTransferCue(chr);
+    cue->chr = chr;
+    cue->model = model;
 }
 
+/* Sets the vertex, normal and matrix pointers of all noted copies to those that the characters have now */
 void op_mdc_mem_transfer(void)
 {
     MdcTransferCue *cue;
@@ -232,12 +237,12 @@ void op_mdc_mem_transfer(void)
 
 void op_mdc_mem_transfer_cue_free_all(void)
 {
-    MdcTransferCue *s = g_OpMdcTransferCues;
+    MdcTransferCue *cue = g_OpMdcTransferCues;
     int i;
 
     for (i = MDC_TRANSFER_COUNT - 1; i >= 0; i--) {
-        s->chr = 0;
-        s++;
+        cue->chr = 0;
+        cue++;
     }
 }
 
@@ -258,148 +263,150 @@ extern char g_OpusMotionSetExMotionFmt[];
 extern char g_OpusMotionSetEventFmt[];
 extern char g_OpusMotionSetNoHandleMsg[];
 
-int opus_motion_set(int id, int seq, int flag)
+/* Battle: motion number. Field: event sequence. The result is undefined if isSequence does not fit the state of the game. */
+int opus_motion_set(int character, int motion, int isSequence)
 {
-    int ret HOST_ONLY(= 0);
-    Chr *chr = owu_chr_hd[id];
+    int frames HOST_ONLY(= 0);
+    Chr *chr = owu_chr_hd[character];
 
     if (MsBattleChrStart() != 0) {
-        if (flag != 0) {
+        if (isSequence != 0) {
             NO_RESULT;
         }
-        if (id < 0x20) {
-            DebugPrintf(g_OpusMotionSetBattleFmt, id, seq);
-            ret = MsEffectSetMotion(id, seq);
+        if (character < OP_BATTLE_HANDLES) {
+            DebugPrintf(g_OpusMotionSetBattleFmt, character, motion);
+            frames = MsEffectSetMotion(character, motion);
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else if (chr != 0) {
-            DebugPrintf(g_OpusMotionSetExMotionFmt, chr, seq);
+            DebugPrintf(g_OpusMotionSetExMotionFmt, chr, motion);
             Ch_ResetMotion(chr);
-            Ch_SetSysMotion(chr, 1, seq);
+            Ch_SetSysMotion(chr, 1, motion);
         }
     } else {
-        if (flag == 0) {
+        if (isSequence == 0) {
             NO_RESULT;
         }
         if (chr != 0) {
-            DebugPrintf(g_OpusMotionSetEventFmt, chr, seq);
+            DebugPrintf(g_OpusMotionSetEventFmt, chr, motion);
             Ch_ResetMotion(chr);
-            Ch_SetSequence(chr, seq);
-            ret = Ch_GetSeqFrame(chr);
+            Ch_SetSequence(chr, motion);
+            frames = Ch_GetSeqFrame(chr);
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
     if (chr != 0) {
-        ret = Ch_GetSeqFrame(chr);
+        frames = Ch_GetSeqFrame(chr);
     } else {
         DebugPrintf(g_OpusMotionSetNoHandleMsg);
     }
 out:
-    return ret;
+    return frames;
 }
 
-/* NOTE: needs `-Btools/cc/ee-as-delay-r5900/` for this unit in config/cflags.txt (the period assembler moves the
+/* Makes a piece of each triangle, at most 0xFFF: corners relative to its centre, speeds from the parameters plus a random part.
+ * NOTE: needs `-Btools/cc/ee-as-delay-r5900/` for this unit in config/cflags.txt (the period assembler moves the
  * `cvt.s.w` of the int->float conversions into the unfilled `jal` delay slots); the rest of the unit is unchanged by it. */
-void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams *prm, void *m, u_long128 *center, float f)
+void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParams *params, void *placement, u_long128 *center, float ground)
 {
-    u8 mtx[0x40];
-    MdcBreakPiece *e;
-    MdcModelEntry *ent;
+    u8 matrix[0x40];
+    MdcBreakPiece *piece;
+    MdcModelEntry *entry;
     int i;
 
-    out->ground = f;
-    out->count = 0;
-    out->params = prm;
-    out->center = *center;
-    out->model = mdc;
+    work->ground = ground;
+    work->count = 0;
+    work->params = params;
+    work->center = *center;
+    work->model = mdc;
     OPU_BREAK_SET_CENTER(center);
-    e = out->pieces;
-    ent = mdc->entries;
-    for (i = 0; i < mdc->count; i++, ent++) {
-        OmdH *obj;
-        s32 w8;
-        u8 *vtx;
-        MdcTriangleGroup *h;
-        MdcTriangle *t;
+    piece = work->pieces;
+    entry = mdc->entries;
+    for (i = 0; i < mdc->count; i++, entry++) {
+        OmdH *model;
+        s32 offset;
+        u8 *vertices;
+        MdcTriangleGroup *group;
+        MdcTriangle *triangle;
 
-        op_mul_m(mtx, m, ent->mat);
-        OPU_BREAK_SET_MATRIX(mtx);
-        obj = mdcModel(ent);
-        w8 = obj->va;
-        vtx = (u8 *)(sptr)w8 + (sptr)obj;
-        for (h = mdcTriangleGroups(obj); h->type != -1; h = (MdcTriangleGroup *)t) {
-            int n;
-            int tot;
+        op_mul_m(matrix, placement, entry->mat);
+        OPU_BREAK_SET_MATRIX(matrix);
+        model = mdcModel(entry);
+        offset = model->va;
+        vertices = (u8 *)(sptr)offset + (sptr)model;
+        for (group = mdcTriangleGroups(model); group->type != -1; group = (MdcTriangleGroup *)triangle) {
+            int added;
+            int total;
             int j;
 
-            if (h->type != MDC_TRIANGLE_GROUP) {
+            if (group->type != MDC_TRIANGLE_GROUP) {
                 func_002EA328(1);
             }
-            n = h->count;
-            tot = out->count + n;
-            t = h->triangles;
-            if (tot >= 0x1000) {
-                t += n;
+            added = group->count;
+            total = work->count + added;
+            triangle = group->triangles;
+            if (total >= 0x1000) {
+                triangle += added;
             } else {
-                out->count = tot;
-                for (j = 0; j < h->count; e++) {
-                    float a;
+                work->count = total;
+                for (j = 0; j < group->count; piece++) {
+                    float base;
 
-                    OPU_BREAK_UNPACK_UV(e, t);
+                    OPU_BREAK_UNPACK_UV(piece, triangle);
                     {
                         float x0, y0, z0;
                         float x1, y1, z1;
                         float x2, y2, z2;
                         float cx, cy, cz;
-                        float *p;
-                        int i0 = t->vertex[0];
-                        int i1 = t->vertex[1];
-                        int i2 = t->vertex[2];
-                        p = (float *)(vtx + i0 * 16);
-                        x0 = p[0];
-                        y0 = p[1];
-                        z0 = p[2];
-                        p = (float *)(vtx + i1 * 16);
-                        x1 = p[0];
-                        y1 = p[1];
-                        z1 = p[2];
-                        p = (float *)(vtx + i2 * 16);
-                        x2 = p[0];
-                        y2 = p[1];
-                        z2 = p[2];
+                        float *vertex;
+                        int i0 = triangle->vertex[0];
+                        int i1 = triangle->vertex[1];
+                        int i2 = triangle->vertex[2];
+                        vertex = (float *)(vertices + i0 * 16);
+                        x0 = vertex[0];
+                        y0 = vertex[1];
+                        z0 = vertex[2];
+                        vertex = (float *)(vertices + i1 * 16);
+                        x1 = vertex[0];
+                        y1 = vertex[1];
+                        z1 = vertex[2];
+                        vertex = (float *)(vertices + i2 * 16);
+                        x2 = vertex[0];
+                        y2 = vertex[1];
+                        z2 = vertex[2];
                         cx = (x0 + x1 + x2) / 3.0f;
                         cy = (y0 + y1 + y2) / 3.0f;
                         cz = (z0 + z1 + z2) / 3.0f;
-                        e->centroid[0] = cx;
-                        e->centroid[1] = cy;
-                        e->centroid[2] = cz;
-                        e->vertices[0][0] = x0 - cx;
-                        e->vertices[0][1] = y0 - cy;
-                        e->vertices[0][2] = z0 - cz;
-                        e->vertices[1][0] = x1 - cx;
-                        e->vertices[1][1] = y1 - cy;
-                        e->vertices[1][2] = z1 - cz;
-                        e->vertices[2][0] = x2 - cx;
-                        e->vertices[2][1] = y2 - cy;
-                        e->vertices[2][2] = z2 - cz;
+                        piece->centroid[0] = cx;
+                        piece->centroid[1] = cy;
+                        piece->centroid[2] = cz;
+                        piece->vertices[0][0] = x0 - cx;
+                        piece->vertices[0][1] = y0 - cy;
+                        piece->vertices[0][2] = z0 - cz;
+                        piece->vertices[1][0] = x1 - cx;
+                        piece->vertices[1][1] = y1 - cy;
+                        piece->vertices[1][2] = z1 - cz;
+                        piece->vertices[2][0] = x2 - cx;
+                        piece->vertices[2][1] = y2 - cy;
+                        piece->vertices[2][2] = z2 - cz;
                     }
-                    OPU_BREAK_PLACE_PIECE(e);
+                    OPU_BREAK_PLACE_PIECE(piece);
                     j++;
-                    t++;
-                    a = prm->radialSpeed;
-                    e->radialSpeed = (a + op_random(prm->radialSpeedRange)) * (1.0f / 256.0f);
-                    a = prm->radialAccel;
-                    e->radialAccel = (a + op_random(prm->radialAccelRange)) * (1.0f / 256.0f);
-                    a = prm->verticalSpeed;
-                    e->verticalSpeed = (a + op_random(prm->verticalSpeedRange)) * (1.0f / 256.0f);
-                    a = prm->verticalAccel;
-                    e->verticalAccel = (a + op_random(prm->verticalAccelRange)) * (1.0f / 256.0f);
-                    e->spin[0] = op_random(prm->spinRange[0]);
-                    e->spin[1] = op_random(prm->spinRange[1]);
-                    e->spin[2] = op_random(prm->spinRange[2]);
-                    e->framesLeft = prm->lifetime + op_irandom_p(prm->lifetimeRange) + 0x10;
-                    e->tex0[0] = h->tex0[0];
-                    e->tex0[1] = h->tex0[1];
-                    e->color = h->color;
+                    triangle++;
+                    base = params->radialSpeed;
+                    piece->radialSpeed = (base + op_random(params->radialSpeedRange)) * (1.0f / 256.0f);
+                    base = params->radialAccel;
+                    piece->radialAccel = (base + op_random(params->radialAccelRange)) * (1.0f / 256.0f);
+                    base = params->verticalSpeed;
+                    piece->verticalSpeed = (base + op_random(params->verticalSpeedRange)) * (1.0f / 256.0f);
+                    base = params->verticalAccel;
+                    piece->verticalAccel = (base + op_random(params->verticalAccelRange)) * (1.0f / 256.0f);
+                    piece->spin[0] = op_random(params->spinRange[0]);
+                    piece->spin[1] = op_random(params->spinRange[1]);
+                    piece->spin[2] = op_random(params->spinRange[2]);
+                    piece->framesLeft = params->lifetime + op_irandom_p(params->lifetimeRange) + 0x10;
+                    piece->tex0[0] = group->tex0[0];
+                    piece->tex0[1] = group->tex0[1];
+                    piece->color = group->color;
                 }
             }
         }
@@ -413,6 +420,7 @@ void *op_spr_alloc(int size);
 void op_spr_free(int size);
 void op_rt_m(void *dst, void *src, void *rot, void *pos);
 
+/* Moves and draws the pieces. They fade in their last 16 ticks and turn back at the ground. At the end it sets the flags of the unit. */
 void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera, int paused)
 {
     MdcBreakScratch *spr;
@@ -501,10 +509,10 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
     op_spr_free(sizeof(*spr));
 }
 
-void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segments);
+void opus_mdc_rec_init(OpWeaponTrail *trail, int history, int subdivisions, int segments);
 int MsDetachWeapon(int a, int b);
 
-/* The second bone matrix spans the regular m80 and mC0 scratch slots. */
+/* The second bone matrix spans the regular modelMatrix and drawMatrix scratch slots. */
 typedef struct {
     float root[4][4];
     float first[4][4];
@@ -512,6 +520,8 @@ typedef struct {
     float second[4][4];
 } OpTrailTransforms;
 
+/* 0: start a trail between two bones, 1: add the points of now, of the weapon if the character id is below 0x14.
+ * 2: op_et_weapon_afterimage, 3: fade it. 4 / 5: MsDetachWeapon 0 / 1, characters below 8 only. 6 / 7: MsSetChrShadow 2 / 0. */
 u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -603,15 +613,15 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segments)
+void opus_mdc_rec_init(OpWeaponTrail *trail, int history, int subdivisions, int segments)
 {
-    l->sampleCount = 0;
-    l->historyCapacity = history;
-    l->subdivisions = subdivisions;
-    l->segmentCapacity = segments;
-    l->visiblePairs = 0;
-    l->history = (OpTrailPair *)(l + 1);
-    l->pairs = l->history + history;
+    trail->sampleCount = 0;
+    trail->historyCapacity = history;
+    trail->subdivisions = subdivisions;
+    trail->segmentCapacity = segments;
+    trail->visiblePairs = 0;
+    trail->history = (OpTrailPair *)(trail + 1);
+    trail->pairs = trail->history + history;
 }
 
 void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
@@ -628,7 +638,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
     if (count != 0) {
         int size = capacity * sizeof(OpTrailPair);
         u_long128 *points = (u_long128 *)op_spr_alloc(size);
-        u_long128 *dst;
+        u_long128 *point;
         float *knots;
         float *out;
         float t, dt;
@@ -650,9 +660,9 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         if (idx < 0) {
             idx = 0;
         }
-        for (i = 0, dst = points; i < trail->historyCapacity; i++, dst++) {
+        for (i = 0, point = points; i < trail->historyCapacity; i++, point++) {
             idx %= trail->historyCapacity;
-            OPU_COPY_TRAIL_POINT(dst, &trail->history[idx], 0);
+            OPU_COPY_TRAIL_POINT(point, &trail->history[idx], 0);
             idx++;
         }
         op_spline_xyz_table(knots, (float *)points, n);
@@ -677,9 +687,9 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         if (idx < 0) {
             idx = 0;
         }
-        for (i = 0, dst = points; i < trail->historyCapacity; i++, dst++) {
+        for (i = 0, point = points; i < trail->historyCapacity; i++, point++) {
             idx %= trail->historyCapacity;
-            OPU_COPY_TRAIL_POINT(dst, &trail->history[idx], 0x10);
+            OPU_COPY_TRAIL_POINT(point, &trail->history[idx], 0x10);
             idx++;
         }
         op_spline_xyz_table(knots, (float *)points, n);
@@ -740,7 +750,7 @@ typedef struct {
     u32 xyz1[4];
 } Shadow2PPair;
 
-u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 prog, u8 *pkt_arg, u32 col0, u32 col1, s16 alpha_mode)
+u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastColor, u32 firstColor, s16 alpha_mode)
 {
     float mat[4][4];
     u8 *pkt = pkt_arg;
@@ -761,23 +771,23 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 prog, u8 *pkt_arg, u32 col0, u32 
         return pkt;
     }
     total = (s16)trail->subdivisions * (s16)trail->segmentCapacity;
-    r = (col1 & 0xFF) << 16;
-    g = (col1 & 0xFF00) << 8;
-    b = col1 & 0xFF0000;
-    a = (col1 & 0xFF000000) >> 8;
+    r = (firstColor & 0xFF) << 16;
+    g = (firstColor & 0xFF00) << 8;
+    b = firstColor & 0xFF0000;
+    a = (firstColor & 0xFF000000) >> 8;
 
     {
-        s32 nr = r - (s32)((col0 & 0xFF) << 16);
-        s32 ng = g - (s32)((col0 & 0xFF00) << 8);
-        s32 nb = b - (s32)(col0 & 0xFF0000);
-        s32 na = a - (s32)((col0 & 0xFF000000) >> 8);
+        s32 nr = r - (s32)((lastColor & 0xFF) << 16);
+        s32 ng = g - (s32)((lastColor & 0xFF00) << 8);
+        s32 nb = b - (s32)(lastColor & 0xFF0000);
+        s32 na = a - (s32)((lastColor & 0xFF000000) >> 8);
         dr = nr / total;
         dg = ng / total;
         db = nb / total;
         da = na / total;
     }
 
-    offset = (total * prog) / 256;
+    offset = (total * progress) / 256;
     if (offset <= -total || offset >= total) {
         return pkt;
     }
@@ -893,13 +903,17 @@ typedef struct {
     s16 effect;
 } OpuVibrationCommand;
 
+/* Sound. 0: play. 0x1000: op_oef2_sound_cue_multi, 0x2000: free, 0x3000: wait for op_oef2_sound_cue_check
+ * (0x800: mask 8 instead of the bit of the effect file). 0x4000: play at the unit, 0x5000: move there. 0x6000: stream.
+ * 0x7000 / 0x8000: steps of the character on / off, 0x9000 / 0xA000: of all battle characters.
+ * 0xB000: fade out. 0xC000: volume of the music. */
 u16 *opu_se(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u8 resourceIndex = sub->resourceIndex;
     OpuSoundCommand *cmd = (OpuSoundCommand *)pc;
     u16 cue = cmd->first.cue;
-    Oef2Hdr *res = th->pool.resources[resourceIndex].effect;
+    Oef2Hdr *resource = th->pool.resources[resourceIndex].effect;
     int mask = 8;
     int i;
 
@@ -917,10 +931,10 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
     switch (th->flags & 0xF000) {
         case 0x0000:
             pc += 2;
-            op_oef2_se_on(op_oef2_a_get(res, 6, cue), 0x40, 0x100);
+            op_oef2_se_on(op_oef2_a_get(resource, 6, cue), 0x40, 0x100);
             break;
         case 0x1000:
-            op_oef2_sound_cue_multi(res, 0, 0x3E8, mask);
+            op_oef2_sound_cue_multi(resource, 0, 0x3E8, mask);
             pc += 1;
             break;
         case 0x2000:
@@ -936,14 +950,14 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
             break;
         case 0x4000:
             pc = (u16 *)(cmd + 1);
-            op_oef2_se_3d_on(op_oef2_a_get(res, 6, cue), sub->pos, 0x100);
+            op_oef2_se_3d_on(op_oef2_a_get(resource, 6, cue), sub->pos, 0x100);
             break;
         case 0x5000:
             pc = (u16 *)(cmd + 1);
-            op_oef2_se_3d_move(op_oef2_a_get(res, 6, cue), sub->pos, 0x100);
+            op_oef2_se_3d_move(op_oef2_a_get(resource, 6, cue), sub->pos, 0x100);
             break;
         case 0x6000:
-            op_oef2_stream_cue(op_oef2_a_get(res, 6, cue), cmd->second.streamChannel, mask);
+            op_oef2_stream_cue(op_oef2_a_get(resource, 6, cue), cmd->second.streamChannel, mask);
             pc = (u16 *)(cmd + 1);
             break;
         case 0x7000:
@@ -955,7 +969,7 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
             pc += 1;
             break;
         case 0x9000:
-            for (i = 0; i < 0x20; i++) {
+            for (i = 0; i < OP_BATTLE_HANDLES; i++) {
                 if (owu_chr_hd[i] != 0) {
                     MsChrSEfoot(i, 1);
                 }
@@ -963,7 +977,7 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
             pc += 1;
             break;
         case 0xA000:
-            for (i = 0; i < 0x20; i++) {
+            for (i = 0; i < OP_BATTLE_HANDLES; i++) {
                 if (owu_chr_hd[i] != 0) {
                     MsChrSEfoot(i, 0);
                 }
@@ -971,7 +985,7 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
             pc += 1;
             break;
         case 0xB000:
-            op_oef2_se_fade_out(op_oef2_a_get(res, 6, cue), cmd->second.fadeDuration);
+            op_oef2_se_fade_out(op_oef2_a_get(resource, 6, cue), cmd->second.fadeDuration);
             pc = (u16 *)(cmd + 1);
             break;
         case 0xC000:
@@ -1003,15 +1017,15 @@ u16 *opu_vibration(ScriptThread *th, u16 *pc)
 u16 *opu_et_ovl(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    u16 *dst = opusJumpAt(pc, 2);
-    s16 v = pc[1];
+    u16 *target = opusJumpAt(pc, 2);
+    s16 operand = pc[1];
 
     switch ((s16)th->flags & 0xF000) {
     case 0:
         break;
     case 0x1000:
-        sub->a8.h = v;
-        sub->pAC = dst;
+        sub->a8.h = operand;
+        sub->pAC = target;
         sub->drawSelector = 11;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
@@ -1019,12 +1033,16 @@ u16 *opu_et_ovl(ScriptThread *th, u16 *pc)
     return pc + 3;
 }
 
+/* 1 / 2: genko counter up (to 250) / down, 3: jump from 10 on. 4: weapon effect at the unit. 5 to 9: bound effect of the character:
+ * signal, drawing on, off, end, start. 10 / 11: save / restore the draw flags. 12: hidden by draw-off bits 0 to 6.
+ * 13: jump if the weapon has level 0x21 or more. 14 to 18: jump if the character is hidden, unknown or has one of the flags.
+ * 19 / 20: jump by bit 1 / 2 of g_OpuEtCondFlags. */
 u16 *opu_et_etc(ScriptThread *th, u16 *pc)
 {
     OpusPool *pool = &th->pool;
     ScriptSub *sub = th->sub;
-    u8 chrid = sub->characterId;
-    Chr *chr = owu_chr_hd[chrid];
+    u8 character = sub->characterId;
+    Chr *chr = owu_chr_hd[character];
     int index; /* of the weapon or of the character status */
     int mask;
 
@@ -1088,15 +1106,15 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 12: {
-        HandlePool *hp;
-        index = opus_get_weapon_index_by_chrid(chrid);
-        hp = &g_OpusHandlePool;
+        HandlePool *handles;
+        index = opus_get_weapon_index_by_chrid(character);
+        handles = &g_OpusHandlePool;
         /* reused: here the effect file of the weapon, only compared with 0 */
-        chr = (Chr *)hp->weapon[index];
+        chr = (Chr *)handles->weapon[index];
         if (chr == 0) {
             pc += 3;
         } else {
-            if (hp->weaponLevel[index] >= 0x21) {
+            if (handles->weaponLevel[index] >= 0x21) {
                 pc = opusJumpAt(pc, 2);
             } else {
                 pc += 3;
@@ -1154,41 +1172,44 @@ check_status:
     return pc;
 }
 
+/* Jumps through a table with an entry for each kind of ground under the character */
 u16 *opu_bind2(ScriptThread *th, u16 *pc)
 {
     Chr *chr = owu_chr_hd[th->sub->characterId];
-    int n;
+    int ground;
     u16 *entry;
 
     if (((s16)th->flags & 0xF000) == 0) {
-        n = Ch_IdGetEffectTable(chr);
-        if (n >= 10) {
-            DebugPrintf(g_OpuBind2NoGroundIdFmt, n);
+        ground = Ch_IdGetEffectTable(chr);
+        if (ground >= 10) {
+            DebugPrintf(g_OpuBind2NoGroundIdFmt, ground);
             func_002EA328(1);
         }
-        entry = opusJumpAt(pc, 1) + n;
+        entry = opusJumpAt(pc, 1) + ground;
         pc = (u16 *)((s16)*entry + (sptr)entry); /* DEBT(CAST): The signed byte offset precedes the table entry address in addu. */
     }
     return pc;
 }
 
+/* Marks the character as stone, or not (0x1000) */
 u16 *opu_astatus(ScriptThread *th, u16 *pc)
 {
-    OpCharacterStatus *e = &owu_chr_status[opus_get_chr_status_index(owu_chr_hd[th->sub->characterId], 0, 0)];
+    OpCharacterStatus *status = &owu_chr_status[opus_get_chr_status_index(owu_chr_hd[th->sub->characterId], 0, 0)];
 
     switch ((s16)th->flags & 0xF000) {
     case 0:
-        e->statusFlags |= OP_STATUS_STONE;
+        status->statusFlags |= OP_STATUS_STONE;
         pc += 2;
         break;
     case 0x1000:
-        e->statusFlags &= ~OP_STATUS_STONE;
+        status->statusFlags &= ~OP_STATUS_STONE;
         pc += 2;
         break;
     }
     return pc;
 }
 
+/* 0: yiDObjToOMD to a fixed address. 0x1000: draw the model that is there with the matrix of the unit. */
 u16 *opu_mdmap(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -1200,11 +1221,11 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         pc += 1;
-        op_unit_m_scale(th->m80, sub->params[0].w * (1.0f / 1024));
-        op_rt_m(th->m80, th->m80, sub->params[0].xyz, sub->pos);
-        op_mul_m(th->m80, opus_local_get(th, sub), th->m80);
-        op_mul_m(th->mC0, th->m2C0, th->m80);
-        op_md_draw_map_test((OmdH *)0x6800000, th->mC0, (void *)0x1F00000);
+        op_unit_m_scale(th->modelMatrix, sub->params[0].w * (1.0f / 1024));
+        op_rt_m(th->modelMatrix, th->modelMatrix, sub->params[0].xyz, sub->pos);
+        op_mul_m(th->modelMatrix, opus_local_get(th, sub), th->modelMatrix);
+        op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
+        op_md_draw_map_test((OmdH *)0x6800000, th->drawMatrix, (void *)0x1F00000);
         break;
     case 0x2000:
         break;
@@ -1278,8 +1299,8 @@ typedef struct EncModels {
     EncModel entries[0];
 } EncModels;
 
-int opus_encount4_size_get(Oef2Hdr *res, int start, int n);
-void opus_encount4_init(EncModels *p, Oef2Hdr *res, OpusPool *p324, ScriptSub *sub, EncModelInitCommand *pc);
+int opus_encount4_size_get(Oef2Hdr *resource, int index, int count);
+void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, ScriptSub *sub, EncModelInitCommand *command);
 int opus_encount4_calc(EncModels *p, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no, s16 *pc);
 void opus_encount4_draw(void *models, void *command);
 void opus_encount4_ref_draw(void *models, void *command);
@@ -1348,12 +1369,15 @@ typedef struct EncWork {
     float projection[4][4];
 } EncWork;
 
+/* Effects at the start of a battle. 0 / 1: make / draw a grid of 12 x 12 x 12 models. 2: the lit surface. 4: wait for
+ * MsBattleStartReady. 8, 9, 10: make, move and draw models that fly off, 11: draw them as opus_encount4_ref_draw. 12 / 13: make /
+ * draw rays from the centre of the screen to its edge. */
 u16 *opu_encount(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
     s16 mode = pc[1];
-    Oef2Hdr *res = th->pool.resources[sub->resourceIndex].effect;
+    Oef2Hdr *resource = th->pool.resources[sub->resourceIndex].effect;
     u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 more bytes, no instruction touches them */
     EncGrid *grid;
 
@@ -1367,7 +1391,7 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         grid->width = ENC_GRID_SIDE;
         grid->height = ENC_GRID_SIDE;
         grid->depth = ENC_GRID_SIDE;
-        grid->model = op_oef2_a_get(res, 4, pc[2]);
+        grid->model = op_oef2_a_get(resource, 4, pc[2]);
         pc += 3;
         opus_encount0_init(grid);
         break;
@@ -1379,21 +1403,21 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         break;
     case 2: {
         EncWork *p = sub->work.surface;
-        void *m;
+        void *local;
         if (p == 0) {
-            EncWork *p0 = op_malloc(th->pool.heap, sizeof(EncWork));
-            sub->work.surface = p0;
-            p = p0;
+            EncWork *surface = op_malloc(th->pool.heap, sizeof(EncWork));
+            sub->work.surface = surface;
+            p = surface;
         }
         p->pool = th->pool.slots.owner;
         p->sub = sub;
         p->target = opus_no_get(&th->pool, sub, pc[2]);
-        p->resource = res;
+        p->resource = resource;
         p->command = (EncSurfaceCommand *)pc;
         pc += sizeof(EncSurfaceCommand) / sizeof(*pc);
         op_unit_m_scale(p->scale, 1.0f / 16.0f);
-        m = opus_local_get(th, sub);
-        op_m_copy(p->local, m);
+        local = opus_local_get(th, sub);
+        op_m_copy(p->local, local);
         sceVu0ViewScreenMatrix(p->projection, 512.0f, 0.8f, 0.87285f,
                       sub->params[1].xyz[0] + 2048.0f,
                       sub->params[1].xyz[1] + 2048.0f,
@@ -1409,19 +1433,19 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         }
         break;
     case 8: {
-        EncModels *models = op_malloc(th->pool.heap, opus_encount4_size_get(res, pc[2], pc[3]));
+        EncModels *models = op_malloc(th->pool.heap, opus_encount4_size_get(resource, pc[2], pc[3]));
         EncModelInitCommand *command = (EncModelInitCommand *)pc;
         EncModels **slot = &sub->work.models;
 
         *slot = models;
         pc += 5;
-        opus_encount4_init(models, res, th->pool.slots.owner, sub, command);
+        opus_encount4_init(models, resource, th->pool.slots.owner, sub, command);
         break;
     }
     case 9: {
         OpusPool *pool = &th->pool;
-        ScriptSub *no = opus_no_get(pool, sub, pc[2]);
-        if (opus_encount4_calc(sub->work.models, th, pool, sub, no, pc) == 0) {
+        ScriptSub *target = opus_no_get(pool, sub, pc[2]);
+        if (opus_encount4_calc(sub->work.models, th, pool, sub, target, pc) == 0) {
             sub->flags.events |= 0x8000;
         }
         pc += 3;
@@ -1430,8 +1454,8 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
     case 10:
     case 11: {
         EncModels *p = sub->work.models;
-        void *m = opus_local_get(th, sub);
-        op_m_copy(p->local, m);
+        void *local = opus_local_get(th, sub);
+        op_m_copy(p->local, local);
         if (mode == 10) {
             op_func_final_set(opus_encount4_draw, p, pc, 1);
         } else {
@@ -1509,7 +1533,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
 {
     ScriptThread *th = th_arg;
     ScriptSub *sub = sub_arg;
-    register EncGrid *grid __asm__("$22") = p_arg; /* DEBT(REG): retain grid work in s6 across matrix calls */
+    EncGrid *grid = p_arg;
     OpusPool *pool = &th_arg->pool;
     void *mC0;
     void *m40;
@@ -1531,8 +1555,8 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         float unit;
         uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
         ctx->color.packed = 0x80808080;
-        mC0 = th->mC0;
-        m40 = th->m40;
+        mC0 = th->drawMatrix;
+        m40 = th->workMatrix.values;
         value = sub->data.draw.mode.drawId;
         ctx->drawId = value;
         *(u64 *)&ctx->uv.packed = 0;
@@ -1558,8 +1582,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         }
         op_unit_m_scale(m40, unit);
     }
-    th->m40[1][1] *= sub->params[1].w * (1.0f / 256.0f);
-    __asm__("" : "+r"(grid) : "m"(th->m40[1][1])); /* DEBT(ORDER): finish scaling before loading grid dimensions */
+    th->workMatrix.values[1][1] *= sub->params[1].w * (1.0f / 256.0f);
 
     span = grid->width << 6;
     halfSpan = (u32)span >> 1;
@@ -1592,10 +1615,10 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         th->result.vectors[0].z = f;
         th->result.vectors[0].w = 1.0f;
 
-        op_rt_m(th->m80, m40, p->rotation, th);
-        op_mul_m(th->m80, opus_local_get(th_arg, sub_arg), th->m80);
-        op_mul_m(mC0, th->m2C0, th->m80);
-        ctx->viewMatrix = th->m80;
+        op_rt_m(th->modelMatrix, m40, p->rotation, th);
+        op_mul_m(th->modelMatrix, opus_local_get(th_arg, sub_arg), th->modelMatrix);
+        op_mul_m(mC0, th->screenMatrix, th->modelMatrix);
+        ctx->viewMatrix = th->modelMatrix;
         ctx->packet = pool->packetCursor;
         pool->packetCursor = op1_md_draw(grid->model, ctx);
     }
@@ -1658,9 +1681,9 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     request->top = 1;
     request->bottom = 0x19F;
     request->lightLevel = (s32)(light * 0.5f);
-    op_m_copy(mem->m80, w->scale);
-    op_mul_m(mem->mC0, w->local, mem->m80);
-    op_mul_m(mem->mC0, w->projection, mem->mC0);
+    op_m_copy(mem->modelMatrix, w->scale);
+    op_mul_m(mem->drawMatrix, w->local, mem->modelMatrix);
+    op_mul_m(mem->drawMatrix, w->projection, mem->drawMatrix);
     op_zbuf_fill(0);
     op1_md_draw(&surface->model, request);
     op_spr_free(0x400);
@@ -1919,28 +1942,28 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
 
 
 
-int opus_encount4_size_get(Oef2Hdr *res, int start, int n)
+int opus_encount4_size_get(Oef2Hdr *resource, int index, int count)
 {
     int total = 0;
     int i;
 
-    for (i = 0; i < n; i++) {
-        total += ((OmdH *)op_oef2_a_get(res, 4, start++))->vc;
+    for (i = 0; i < count; i++) {
+        total += ((OmdH *)op_oef2_a_get(resource, 4, index++))->vc;
     }
     /* The original allocation counts only vertices, even though the
      * initializer also advances the buffer for normals. */
-    return total * sizeof(Vec4) + (sizeof(EncModels) + n * sizeof(EncModel));
+    return total * sizeof(Vec4) + (sizeof(EncModels) + count * sizeof(EncModel));
 }
 
 float op_random_min_ratio(float, float);
 
-void opus_encount4_init(EncModels *models, Oef2Hdr *res, OpusPool *pool, ScriptSub *sub, EncModelInitCommand *command)
+void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, ScriptSub *sub, EncModelInitCommand *command)
 {
     EncModel *model = models->entries;
     Vec4 *output;
     int i, j;
-    int idx;
-    int v; /* coordinate of a vertex or a normal */
+    int index;
+    int coordinate; /* coordinate of a vertex or a normal */
     float x, y, z;
 
     models->mode = command->mode;
@@ -1953,7 +1976,7 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *res, OpusPool *pool, ScriptS
     models->maxRadius = 0.0f;
 
     output = (Vec4 *)(model + models->count);
-    idx = models->first;
+    index = models->first;
     for (i = 0; i < models->count; i++) {
         OmdH *omd;
         T6_LtPt *vertex, *normal;
@@ -1963,17 +1986,17 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *res, OpusPool *pool, ScriptS
         model->active = 1;
         model->flags = 0;
         model->age = 0;
-        omd = op_oef2_a_get(res, 4, idx);
+        omd = op_oef2_a_get(resource, 4, index);
         model->model = omd;
         x = y = z = 0.0f;
         vertex = (T6_LtPt *)((u8 *)omd + omd->va);
         for (j = 0; j < omd->vc; j++, vertex++) {
-            v = vertex->x;
-            x += (float)v;
-            v = vertex->y;
-            y += (float)v;
-            v = vertex->z;
-            z += (float)v;
+            coordinate = vertex->x;
+            x += (float)coordinate;
+            coordinate = vertex->y;
+            y += (float)coordinate;
+            coordinate = vertex->z;
+            z += (float)coordinate;
         }
         cx = x / omd->vc;
         cy = y / omd->vc;
@@ -2010,12 +2033,12 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *res, OpusPool *pool, ScriptS
         model->vertices = output;
         vertex = (T6_LtPt *)((u8 *)omd + omd->va);
         for (j = 0; j < omd->vc; j++, vertex++, output++) {
-            v = vertex->x;
-            x = (float)v;
-            v = vertex->y;
-            y = (float)v;
-            v = vertex->z;
-            z = (float)v;
+            coordinate = vertex->x;
+            x = (float)coordinate;
+            coordinate = vertex->y;
+            y = (float)coordinate;
+            coordinate = vertex->z;
+            z = (float)coordinate;
             output->x = x - cx;
             output->y = y - cy;
             output->z = z - cz;
@@ -2026,12 +2049,12 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *res, OpusPool *pool, ScriptS
         model->normals = dst;
         normal = (T6_LtPt *)((u8 *)omd + omd->na);
         for (j = 0; j < omd->nc; j++, normal++, dst++) {
-            v = normal->x;
-            x = (float)v;
-            v = normal->y;
-            y = (float)v;
-            v = normal->z;
-            z = (float)v;
+            coordinate = normal->x;
+            x = (float)coordinate;
+            coordinate = normal->y;
+            y = (float)coordinate;
+            coordinate = normal->z;
+            z = (float)coordinate;
             dst->x = x * (1.0f / 4096.0f);
             dst->y = y * (1.0f / 4096.0f);
             dst->z = z * (1.0f / 4096.0f);
@@ -2044,11 +2067,12 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *res, OpusPool *pool, ScriptS
         model->spin[1] = op_random_min_ratio(16.0f, 0.5f);
         model->spin[2] = op_random_min_ratio(16.0f, 0.5f);
         model++;
-        idx++;
+        index++;
     }
 }
 
 
+/* Models start to fly when the edge that params[1].x of the target moves reaches them. Result 0: all have gone. */
 int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *slot_arg, s16 *pc)
 {
     u8 unused_mat[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes, the size of a matrix */
@@ -2058,7 +2082,7 @@ int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, 
     int i;
     int anyActive;
     int count;
-    float dist; /* width of the group, then the distance of a model from the axis */
+    float distance; /* width of the group, then the distance of a model from the axis */
 
     (void)unused_mat;
     if ((sub->flags.events & 1) != 0 && th->updatesPaused == 0) {
@@ -2066,12 +2090,12 @@ int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, 
         float right = models->upper.x * 1.2f;
         u32 mode = models->mode;
 
-        dist = right - left;
+        distance = right - left;
         if (mode < 2) {
-            right = left + dist * slot->params[1].xyz[0] * (1.0f / 256.0f);
+            right = left + distance * slot->params[1].xyz[0] * (1.0f / 256.0f);
         }
         if (mode - 2 < 2) {
-            left = right - dist * slot->params[1].xyz[0] * (1.0f / 256.0f);
+            left = right - distance * slot->params[1].xyz[0] * (1.0f / 256.0f);
         }
         model = models->entries;
         for (i = 0; i < models->count; i++, model++) {
@@ -2118,10 +2142,10 @@ int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, 
         int angle = (int)model->angle & 0x3FFF;
         float radius = model->radius;
 
-        dist = eff_sin_t[angle] * radius;
-        model->position[0] = dist * slot->params[0].w * (1.0f / 4096.0f);
-        dist = eff_sin_t[(angle + 0x400) & 0xFFF] * radius;
-        model->position[2] = dist * slot->params[0].w * (1.0f / 4096.0f);
+        distance = eff_sin_t[angle] * radius;
+        model->position[0] = distance * slot->params[0].w * (1.0f / 4096.0f);
+        distance = eff_sin_t[(angle + 0x400) & 0xFFF] * radius;
+        model->position[2] = distance * slot->params[0].w * (1.0f / 4096.0f);
         model->position[1] = model->initialY + model->displacement.y;
         model->position[0] += model->displacement.x;
         model->position[2] += model->displacement.z;
@@ -2231,7 +2255,7 @@ void opus_encount4_ref_draw(void *models, void *command)
     OpusPool *pool = group->pool;
     ScriptSub *source = group->sub;
     ScriptSub *slot;
-    const Oef2Texture *tex;
+    const Oef2Texture *texture;
     int i = 0;
     float modelScale = 1.0f / 512.0f;
     OpMdDrawReq *request;
@@ -2272,7 +2296,7 @@ void opus_encount4_ref_draw(void *models, void *command)
         n = source->resourceIndex;
         n *= sizeof(pool->resources[0]);
         /* DEBT(CAST): entry n / sizeof of the resources, by its byte offset: the offset and the count below share a register */
-        tex = op_oef2_a_get(((OpusPool *)((u8 *)pool + n))->resources[0].effect, 2, 1);
+        texture = op_oef2_a_get(((OpusPool *)((u8 *)pool + n))->resources[0].effect, 2, 1);
         n = group->count;
         if (n != 0) {
             do {
@@ -2291,7 +2315,7 @@ void opus_encount4_ref_draw(void *models, void *command)
                         float f = slot->params[1].w * 16.0f;
                         request->geometry.points = model->vertices;
                         request->geometry.normals = model->normals;
-                        op_md_ref_nolight(model->model, request, tex, f);
+                        op_md_ref_nolight(model->model, request, texture, f);
                     }
                     n = group->count;
                 }
@@ -2367,11 +2391,11 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     ScriptThread *th = th_arg;
     EncRay *ray = work->rays;
     EncRayPair *out = pkt->rays;
-    ScriptSub *s_sub = sub;
-    s8 *col = (s8 *)s_sub->data.draw.color.channel;
+    ScriptSub *source = sub;
+    s8 *color = (s8 *)source->data.draw.color.channel;
     float *pos = pos_arg;
-    float px = pos[0];
-    float py = pos[1];
+    float offsetX = pos[0];
+    float offsetY = pos[1];
     s32 centerAlpha;
     s32 edgeAlpha;
     s32 i; /* ray, then the number of quadwords and of rays in the packet */
@@ -2379,20 +2403,20 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
 
     pkt->setupTag = 0x5000000000000001ULL;
     pkt->setupRegs = 0xEEEEEULL;
-    pkt->texa = s_sub->data.draw.color.channel[3];
+    pkt->texa = source->data.draw.color.channel[3];
     pkt->texaReg = 0x3BULL;
     pkt->clamp = 0x5ULL;
     pkt->clampReg = 0x8ULL;
     pkt->test = 0x7000DULL;
     pkt->testReg = 0x47ULL;
-    pkt->alphaLow = s_sub->data.draw.mode.alpha.low;
-    pkt->alphaHigh = s_sub->data.draw.mode.alpha.high;
+    pkt->alphaLow = source->data.draw.mode.alpha.low;
+    pkt->alphaHigh = source->data.draw.mode.alpha.high;
     pkt->alphaReg = 0x42;
     pkt->tex0 = 0x264A21A00ULL;
     pkt->tex0Reg = 0x6ULL;
 
-    centerAlpha = (s32)s_sub->params[1].xyz[2];
-    edgeAlpha = (s32)s_sub->params[1].w;
+    centerAlpha = (s32)source->params[1].xyz[2];
+    edgeAlpha = (s32)source->params[1].w;
 
     for (i = 0; i < ENC_RAYS; i++, ray++, out++) {
         if (th->updatesPaused == 0) {
@@ -2422,13 +2446,13 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         out->center.stq[0] = (ray->edgeUV[0] - ray->centerUV[0]) * ray->centerPhase + ray->centerUV[0];
         out->center.stq[1] = (ray->edgeUV[1] - ray->centerUV[1]) * ray->centerPhase + ray->centerUV[1];
         out->center.stq[2] = 1.0f;
-        out->center.x = (s32)(ray->center[0] + px) << 4;
-        out->center.y = (s32)(ray->center[1] + py) << 4;
+        out->center.x = (s32)(ray->center[0] + offsetX) << 4;
+        out->center.y = (s32)(ray->center[1] + offsetY) << 4;
         out->center.z = 0xFFFFFF;
         out->center.adc = 0;
-        out->center.rgba[0] = (s8)s_sub->data.draw.color.channel[0];
-        out->center.rgba[1] = col[1];
-        out->center.rgba[2] = col[2];
+        out->center.rgba[0] = (s8)source->data.draw.color.channel[0];
+        out->center.rgba[1] = color[1];
+        out->center.rgba[2] = color[2];
         out->center.rgba[3] = (centerAlpha * (s32)ray->alpha) / 128;
 
         out->edge.stq[0] = ray->edgeUV[0] - (ray->edgeUV[0] - ray->centerUV[0]) * ray->edgePhase;
@@ -2440,9 +2464,9 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         out->edge.y = v;
         out->edge.z = 0xFFFFFF;
         out->edge.adc = 0;
-        out->edge.rgba[0] = (s8)s_sub->data.draw.color.channel[0];
-        out->edge.rgba[1] = col[1];
-        out->edge.rgba[2] = col[2];
+        out->edge.rgba[0] = (s8)source->data.draw.color.channel[0];
+        out->edge.rgba[1] = color[1];
+        out->edge.rgba[2] = color[2];
         out->edge.rgba[3] = (edgeAlpha * (s32)ray->alpha) / 128;
     }
 
@@ -2468,6 +2492,8 @@ typedef struct {
     s16 group;
 } OpuDiscCommand;
 
+/* Character data from the disc. 0 / 1: read / wait. 2 / 3: the same for a motion group. 4: Ch_Allocate. 5: free character, data and
+ * motion group. */
 u16 *opu_dvd(ScriptThread *th, u16 *pc)
 {
     const OpuDiscCommand *cmd = (const OpuDiscCommand *)pc;
@@ -2540,9 +2566,10 @@ typedef struct {
     s16 clutCount;
 } OpuFileCommand;
 
-u16 *opu_file(ScriptThread *th, u16 *p)
+/* Writes the textures and palettes of a character to files on the development host */
+u16 *opu_file(ScriptThread *th, u16 *pc)
 {
-    const OpuFileCommand *cmd = (const OpuFileCommand *)p;
+    const OpuFileCommand *cmd = (const OpuFileCommand *)pc;
     char path[0x200];
     int width;
     int height;
@@ -2600,9 +2627,9 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                 }
             }
         }
-        p += 5;
+        pc += 5;
     }
-    return p;
+    return pc;
 }
 
 typedef struct MimicPart {
@@ -2633,6 +2660,8 @@ ScriptSub *opus_get_osu_by_draw(OpusPool *pool, ScriptSub *sub, u8 type, int any
 extern char g_OpuMdcMakeMallocErrMsg[];
 extern char g_OpuMdcMakeMallocFallbackMsg[];
 
+/* Models of one character on the bones of another. 0: start, with the numbers of both characters. 0x1000: params[1] of this unit
+ * is a part: position, model (x) and bone (w). 0x2000: make the model copy. */
 u16 *opu_mimic(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
@@ -2657,17 +2686,17 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
     }
     case 0x1000: {
         MimicPart *parts;
-        s32 idx;
-        u_long128 q;
+        s32 index;
+        u_long128 quad;
 
         mimic = opus_no_get(&th->pool, sub, pc[1])->work.mimic;
         parts = mimic->parts;
-        idx = mimic->numParts;
-        parts[idx].modelIdx = (s32)sub->params[1].xyz[0];
-        parts[idx].boneIdx = (s32)sub->params[1].w;
-        parts[idx].sub = sub;
-        OPU_COPY_PARAM_TO_PART(&parts[idx], sub, q);
-        parts[idx].pos[3] = 0.0f;
+        index = mimic->numParts;
+        parts[index].modelIdx = (s32)sub->params[1].xyz[0];
+        parts[index].boneIdx = (s32)sub->params[1].w;
+        parts[index].sub = sub;
+        OPU_COPY_PARAM_TO_PART(&parts[index], sub, quad);
+        parts[index].pos[3] = 0.0f;
         mimic->numParts++;
         pc += 2;
         break;
@@ -2740,8 +2769,8 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
 
     sub = thread->sub;
     pool = &thread->pool;
-    m80 = (Vec4 *)thread->m80;
-    mC0 = (Vec4 *)thread->mC0;
+    m80 = (Vec4 *)thread->modelMatrix;
+    mC0 = (Vec4 *)thread->drawMatrix;
     req = &thread->scratch.draw;
     work = sub->work.mimic;
     chr = work->srcEntry->chr;
@@ -2760,14 +2789,14 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
             part->pos[3] = partSub->params[0].xyz[1];
         }
         opus_get_bone_matrix(m80, work->srcEntry->chr, part->boneIdx);
-        OPU_COPY_QUAD(thread->m40[3], thread->m80[3]);
+        OPU_COPY_QUAD(thread->workMatrix.values[3], thread->modelMatrix[3]);
         op_unit_m((float *)m80);
-        translation = *(const u_long128 *)thread->m40[3];
-        MMI_SQV(translation, 0xB0, thread); /* m80[3] */
-        op_xyz_scale(thread->m40[0], part->pos, part->pos[3]);
+        translation = *(const u_long128 *)thread->workMatrix.values[3];
+        MMI_SQV(translation, 0xB0, thread); /* modelMatrix[3] */
+        op_xyz_scale(thread->workMatrix.values[0], part->pos, part->pos[3]);
         MMI_SQ_ZERO(0x50, thread);
         op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
-        op_rt_m(mC0, thread, thread->m40[0], thread->m40[1]);
+        op_rt_m(mC0, thread, thread->workMatrix.values[0], thread->workMatrix.values[1]);
         op_mul_m(part->mat, m80, mC0);
     }
     if (Ch_GetHide(work->srcEntry->chr) != 0) {
@@ -2815,65 +2844,66 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         req->localMatrix = m80;
         op_mul_m(mC0, rootMatrix, part->mat);
         op_mul_m(mC0, thread->localMatrix, mC0);
-        op_mul_m(mC0, thread->m2C0, mC0);
+        op_mul_m(mC0, thread->screenMatrix, mC0);
         op_md_chara_path3(mdcModel(entry), req);
     }
 }
 
 #undef OPU_COPY_QUAD
 
-OpCharacterStatus *opus_mimic_check(Chr *key)
+/* Status of the character if it is one of the four that mimic is used for */
+OpCharacterStatus *opus_mimic_check(Chr *chr)
 {
-    OpCharacterStatus *e = &owu_chr_status[opus_get_chr_status_index(key, 0, 0)];
+    OpCharacterStatus *status = &owu_chr_status[opus_get_chr_status_index(chr, 0, 0)];
 
-    if (e->key == 0x10FB) {
-        return e;
+    if (status->key == 0x10FB) {
+        return status;
     }
-    if (e->key == 0x10FC) {
-        return e;
+    if (status->key == 0x10FC) {
+        return status;
     }
-    if (e->key == 0x10FD) {
-        return e;
+    if (status->key == 0x10FD) {
+        return status;
     }
-    if (e->key == 0x1100) {
-        return e;
+    if (status->key == 0x1100) {
+        return status;
     }
     return 0;
 }
 
 int opus_mdc_size_get_mimic(int mode, int flag)
 {
-    ScriptSub *osu = opus_get_osu_by_draw(0, 0, 0x12, 1);
-    OpuMimicWork *w;
+    ScriptSub *unit = opus_get_osu_by_draw(0, 0, 0x12, 1);
+    OpuMimicWork *mimic;
     int i;
     int total;
     Chr *chr;
-    MimicPart *e;
+    MimicPart *part;
 
-    if (osu == 0) {
+    if (unit == 0) {
         return 0;
     }
-    w = osu->work.mimic;
-    chr = w->dstEntry->chr;
-    e = &w->parts[0];
+    mimic = unit->work.mimic;
+    chr = mimic->dstEntry->chr;
+    part = &mimic->parts[0];
     total = 0;
-    for (i = 0; i < w->numParts; i++, e++) {
-        u32 sz = (Ch_ModelCalcSizeEffectPacket(chr, e->modelIdx) + 0xF) & 0xFFFFFF0;
+    for (i = 0; i < mimic->numParts; i++, part++) {
+        u32 size = (Ch_ModelCalcSizeEffectPacket(chr, part->modelIdx) + 0xF) & 0xFFFFFF0;
         u32 extra = 0;
 
         if (mode == 2) {
-            extra = sz / 0x1C * 3;
+            extra = size / 0x1C * 3;
             extra <<= 2;
             extra = (extra + 0xF) & 0xFFFFFF0;
         }
-        total = total + sz + extra;
+        total = total + size + extra;
     }
     return total;
 }
 
 void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work)
 {
-    ScriptSub *osu = opus_get_osu_by_draw(0, 0, 0x12, 1);
+    ScriptSub *unit = opus_get_osu_by_draw(0, 0, 0x12, 1);
     MdcModelEntry *entry;
     OpuMimicWork *mimic;
     MimicPart *part;
@@ -2882,11 +2912,11 @@ void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work)
     int count;
     int i;
 
-    if (osu == 0) {
+    if (unit == 0) {
         return;
     }
     entry = hdr->entries;
-    mimic = osu->work.mimic;
+    mimic = unit->work.mimic;
     count = 0;
     part = &mimic->parts[0];
     {
@@ -2897,16 +2927,16 @@ void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work)
     }
     packet = (u8 *)&entry[mimic->numParts];
     for (i = 0; i < mimic->numParts; i++, part++, entry++, count++) {
-        u32 sz;
+        u32 size;
         u8 *next;
         if (Ch_ModelGetHide(chr, part->modelIdx) != 0) {
             entry->flags |= 1;
         }
         entry->pkt = packet;
         entry->mat = part->mat;
-        sz = Ch_ModelCalcSizeEffectPacket(chr, part->modelIdx);
+        size = Ch_ModelCalcSizeEffectPacket(chr, part->modelIdx);
         Ch_ModelCreateEffectPacket(chr, part->modelIdx, (sptr)packet);
-        next = packet + ((sz + 0xF) & 0xFFFFFF0);
+        next = packet + ((size + 0xF) & 0xFFFFFF0);
         if (mode == 2) {
             next = (void *)op_md_vn_index((OmdH *)packet, (MdcNormalIndex *)next, work);
         }

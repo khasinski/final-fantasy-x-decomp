@@ -48,8 +48,6 @@ extern u8 g_ppp_packet_mem[];
 
 struct Chr;
 struct Vec4;
-/* DEBT(TYPE): original caller requires this return convention for register allocation. */
-int Ch_ElemGetPos_ret_int(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out) __asm__("Ch_ElemGetPos");
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
 void pppGetRotMatrixY(float *mtx, int angle);
 #define ROW_SCALE(row, f, ki) \
@@ -170,7 +168,7 @@ int gagazet_seymour_update(void)
         g_pppUpdatePaused = 0;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    EE_PROTO(int (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_mem;
     if (AtelGetEffectFlag(4)) {
         float a[4];
@@ -179,8 +177,8 @@ int gagazet_seymour_update(void)
             particle_slot_start_transform(&g_flag4_part, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.121998f, 0.121998f, 0.121998f);
             g_flag4_started = 1;
         }
-        Ch_ElemGetPos_ret_int(g_monster1_chr, 19, 0, (struct Vec4 *)a);
-        Ch_ElemGetPos_ret_int(g_monster1_chr, 35, 0, (struct Vec4 *)b);
+        Ch_ElemGetPos(g_monster1_chr, 19, 0, (struct Vec4 *)a);
+        Ch_ElemGetPos(g_monster1_chr, 35, 0, (struct Vec4 *)b);
         g_flag4_part.pose.position.x = (a[0] + b[0]) * 0.5f + g_flag4_part_offset.x;
         g_flag4_part.pose.position.y = (a[1] + b[1]) * 0.5f + g_flag4_part_offset.y;
         g_flag4_part.pose.position.z = (a[2] + b[2]) * 0.5f + g_flag4_part_offset.z;
@@ -195,11 +193,11 @@ int gagazet_seymour_update(void)
             g_part_callbacks[2] = gagazet_seymour_midpoint_cb;
             g_flag3_started = 1;
         }
-        Ch_ElemGetPos_ret_int(g_seymour_chr, 35, 0, &g_seymour_lower_part.pose.position);
+        EE_PROTO(int (*)(struct Chr *, int, struct Vec4 *, struct Vec4 *), Ch_ElemGetPos)(g_seymour_chr, 35, 0, &g_seymour_lower_part.pose.position);
         g_seymour_lower_part.pose.position.x += g_seymour_lower_part_offset.x;
         g_seymour_lower_part.pose.position.y += g_seymour_lower_part_offset.y;
         g_seymour_lower_part.pose.position.z += g_seymour_lower_part_offset.z;
-        Ch_ElemGetPos_ret_int(g_seymour_chr, 35, 0, &g_flag3_part.pose.position);
+        EE_PROTO(int (*)(struct Chr *, int, struct Vec4 *, struct Vec4 *), Ch_ElemGetPos)(g_seymour_chr, 35, 0, &g_flag3_part.pose.position);
         g_flag3_part.pose.position.x += g_flag3_part_offset.x;
         g_flag3_part.pose.position.y += g_flag3_part_offset.y;
         g_flag3_part.pose.position.z += g_flag3_part_offset.z;
@@ -236,14 +234,14 @@ int gagazet_seymour_update(void)
             particle_slot_update_active(&g_seymour_root_part);
         }
         if (g_flag2_frame >= 70) {
-            Ch_ElemGetPos_ret_int(g_seymour_chr, 35, 0, &g_seymour_upper_part.pose.position);
+            EE_PROTO(int (*)(struct Chr *, int, struct Vec4 *, struct Vec4 *), Ch_ElemGetPos)(g_seymour_chr, 35, 0, &g_seymour_upper_part.pose.position);
             g_seymour_upper_part.pose.position.x += g_seymour_upper_part_offset.x;
             g_seymour_upper_part.pose.position.y += g_seymour_upper_part_offset.y;
             g_seymour_upper_part.pose.position.z += g_seymour_upper_part_offset.z;
             particle_slot_update_active(&g_seymour_upper_part);
         }
         if (g_flag2_frame >= 80) {
-            Ch_ElemGetPos_ret_int(g_seymour_chr, 35, 0, &g_seymour_lower_part.pose.position);
+            EE_PROTO(int (*)(struct Chr *, int, struct Vec4 *, struct Vec4 *), Ch_ElemGetPos)(g_seymour_chr, 35, 0, &g_seymour_lower_part.pose.position);
             g_seymour_lower_part.pose.position.x += g_seymour_lower_part_offset.x;
             g_seymour_lower_part.pose.position.y += g_seymour_lower_part_offset.y;
             g_seymour_lower_part.pose.position.z += g_seymour_lower_part_offset.z;

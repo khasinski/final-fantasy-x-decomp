@@ -5,32 +5,25 @@
 #include "target_group.h"
 #include "scene_translation.h"
 #include "model_light_fade.h"
+#include "ego_init.h"
 
+/* Task of the camera. */
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     u8 pad1C[0x18];
-    int totalFrames;
-    int stateFrames;
+    int totalFrames;            /* 0x34 */
+    int stateFrames;            /* 0x38 */
 } SceneController;
 
+/* Task of the caster. */
 typedef struct {
-    void *task;
-    SceneController *obj;
-} ControllerTask;
-
-typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     EgoChr *actor;
     u8 pad20[0x0C];
-    int stateFrames;
+    int stateFrames;            /* 0x2C */
 } ActorController;
-
-typedef struct {
-    void *task;
-    ActorController *obj;
-} ActorTask;
 
 extern ActorController g_caster_task;
 void thors_hammer_uw_caster_start(ActorController *, EgoChr *);

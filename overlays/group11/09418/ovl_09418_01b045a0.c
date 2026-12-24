@@ -10,7 +10,7 @@ extern CollapseScene g_scene_task;
 extern u8 g_work_mem;
 extern u8 g_packet_buf;
 
-extern void ego_targets_init_simple(void);
+extern void ego_targets_init_simple(int id);
 extern void geosgano_collapse_debris_start(CollapseDebris *);
 extern void geosgano_collapse_scene_task(EgoTaskCall *);
 
@@ -23,9 +23,9 @@ void geosgano_collapse_scene_start(CollapseScene *scene)
     scene->frames = 0;
 }
 
-int geosgano_collapse_init(void)
+int geosgano_collapse_init(int id)
 {
-    ego_targets_init_simple();
+    ego_targets_init_simple(id);
     g_packet_buf_start = &g_packet_buf;
     ego_task_tag_init(&g_task_tag);
     ego_ctrl_init(&g_scene_root, 0);

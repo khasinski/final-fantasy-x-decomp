@@ -12,28 +12,30 @@
 VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
 VU0_CHECK_OFFSET(AnimWork, finishArgs, 0x40);
 
-ScriptSub *opus_osu_set(OpusPool *p, ScriptSub *arg, u16 *pc, int key)
+/* A free unit of the pool as a copy of parent, with pc as its first task, in one of the execution lists. NULL if no unit is free. */
+ScriptSub *opus_osu_set(OpusPool *pool, ScriptSub *parent, u16 *pc, int list)
 {
-    int i = opus_prog_on(p, key);
-    ScriptSub *b;
+    int slot = opus_prog_on(pool, list);
+    ScriptSub *unit;
 
-    if (i < 0) {
+    if (slot < 0) {
         return 0;
     }
-    b = &p->slots.subs[i];
-    opus_osu_init(b);
-    opus_osu_copy(p, b, arg);
-    b->serial = p->slots.serial;
-    if ((u16)++p->slots.serial > 0xFFEF) {
-        p->slots.serial = -0x8000;
+    unit = &pool->slots.subs[slot];
+    opus_osu_init(unit);
+    opus_osu_copy(pool, unit, parent);
+    unit->serial = pool->slots.serial;
+    if ((u16)++pool->slots.serial > 0xFFEF) {
+        pool->slots.serial = -0x8000;
     }
-    b->tasks[0] = pc;
-    return b;
+    unit->tasks[0] = pc;
+    return unit;
 }
 
 void func_002A08D0(void) {
 }
 
+/* Starts a unit at the jump target. In a paused tick the result is the thread itself, which later commands may write to. */
 u16 *opu_unit(ScriptThread *th, u16 *pc)
 {
     OpusPool *pool;
@@ -61,35 +63,37 @@ u16 *opu_unit(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
+/* 0: one unit for each target of the effect, with serials that follow each other from a multiple of 16.
+ * 0x4000: one unit with a serial relative to that of this unit. */
 u16 *opu_unit_en(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    OpEffectStatus *e = &owu_eff_status[sub->effectIndex];
-    u16 base;
+    OpEffectStatus *effect = &owu_eff_status[sub->effectIndex];
+    u16 firstSerial;
     int i;
-    u8 id;
-    ScriptSub *b;
+    u8 target;
+    ScriptSub *unit;
 
     switch ((s16)th->flags & 0xC000) {
     case 0:
-        base = (th->pool.slots.serial + 0x10) & 0xFFF0;
-        if (base > 0xFF7F) {
-            base = 0x8000;
+        firstSerial = (th->pool.slots.serial + 0x10) & 0xFFF0;
+        if (firstSerial > 0xFF7F) {
+            firstSerial = 0x8000;
         }
-        for (i = 0; i < e->targetCount; i++) {
+        for (i = 0; i < effect->targetCount; i++) {
             opu_unit(th, pc);
-            b = th->result.unit;
-            id = e->targets[i];
-            b->serial = base + i;
-            b->characterId = id;
+            unit = th->result.unit;
+            target = effect->targets[i];
+            unit->serial = firstSerial + i;
+            unit->characterId = target;
         }
-        th->pool.slots.serial = base + 0x10;
+        th->pool.slots.serial = firstSerial + 0x10;
         pc += 2;
         break;
     case 0x4000:
         opu_unit(th, pc);
-        b = th->result.unit;
-        b->serial = sub->serial + pc[2];
+        unit = th->result.unit;
+        unit->serial = sub->serial + pc[2];
         pc += 3;
         break;
     }
@@ -131,58 +135,61 @@ typedef struct {
     OpusMotionOperands operands;
 } OpuMotionCommand;
 
+/* opu_unit, then both parameter vectors from the packed table at the second jump target */
 u16 *opu_unit_ex(ScriptThread *th, u16 *pc)
 {
-    OpuPackedParameter *tbl;
-    ScriptSub *b;
+    OpuPackedParameter *packed;
+    ScriptSub *unit;
 
     if ((th->flags & 0xF00) == 0) {
         opu_unit(th, pc);
-        tbl = (OpuPackedParameter *)opusJumpAt(pc, 2);
-        b = th->result.unit;
+        packed = (OpuPackedParameter *)opusJumpAt(pc, 2);
+        unit = th->result.unit;
         pc += 3;
-        b->params[0].xyz[0] = tbl[0].xyz[0];
-        b->params[0].xyz[1] = tbl[0].xyz[1];
-        b->params[0].xyz[2] = tbl[0].xyz[2];
-        b->params[0].w = tbl[0].w;
-        b->params[1].xyz[0] = tbl[1].xyz[0];
-        b->params[1].xyz[1] = tbl[1].xyz[1];
-        b->params[1].xyz[2] = tbl[1].xyz[2];
-        b->params[1].w = tbl[1].w;
+        unit->params[0].xyz[0] = packed[0].xyz[0];
+        unit->params[0].xyz[1] = packed[0].xyz[1];
+        unit->params[0].xyz[2] = packed[0].xyz[2];
+        unit->params[0].w = packed[0].w;
+        unit->params[1].xyz[0] = packed[1].xyz[0];
+        unit->params[1].xyz[1] = packed[1].xyz[1];
+        unit->params[1].xyz[2] = packed[1].xyz[2];
+        unit->params[1].w = packed[1].w;
     }
     return pc;
 }
 
+/* Starts a task of this unit at the jump target, in the task slot of the flags. 0 takes the first free slot from 1 on. */
 u16 *opu_task(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    u32 flag = (u32)((s16)th->flags & 0x8000) << 16;
-    u8 i = (th->flags & 0x3000) >> 12;
+    u32 secondPass = (u32)((s16)th->flags & 0x8000) << 16;
+    u8 task = (th->flags & 0x3000) >> 12;
 
-    if (i == 0) {
-        for (i = 1; i < OPUS_TASK_COUNT; i++) {
-            if (sub->tasks[i] == 0) {
+    if (task == 0) {
+        for (task = 1; task < OPUS_TASK_COUNT; task++) {
+            if (sub->tasks[task] == 0) {
                 goto found; /* DEBT(GOTO): free slot shares the store with the explicit-slot path */
             }
         }
     } else {
 found:
-        sub->tasks[i] = (u16 *)((sptr)opusJumpAt(pc, 1) | flag);
-        sub->waitTicks[i] = 0;
+        sub->tasks[task] = (u16 *)((sptr)opusJumpAt(pc, 1) | secondPass);
+        sub->waitTicks[task] = 0;
     }
     return pc + 2;
 }
 
+/* Stops one task, or with 0 all tasks but the first */
 u16 *opu_task_off(ScriptThread *th, u16 *pc) {
-    u16 idx = th->flags >> 12;
+    u16 task = th->flags >> 12;
     ScriptSub *sub = th->sub;
 
-    if (idx == 0) {
+    if (task == 0) {
         sub->tasks[3] = 0;
         sub->tasks[2] = 0;
         sub->tasks[1] = 0;
     } else {
-        sub->tasks[idx] = 0;
+        sub->tasks[task] = 0;
     }
     return pc + 1;
 }
@@ -209,36 +216,39 @@ u16 *opu_et_eff(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-
+/* 0: jump if another unit has the serial. opus_no_get gives slot 0 if there is none, so serial 0 is compared once more.
+ * 0x1000: move this unit from the first execution list to the second. 0x2000: store the own slot number in a field of
+ * another unit. 0x3000: let a task of the unit whose slot number stands in a field go on elsewhere. 0x4000: hand the timed
+ * callback of the pool to op_func_before_ot (0), _after_ot3d (1), _before_wot (2) or _final (3). 0x5000: op_wot_triger. */
 u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
 {
     OpusPool *pool = &th->pool;
     ScriptSub *sub = th->sub;
     s16 flags = th->flags;
-    ScriptSub *p;
-    int s;
+    ScriptSub *other;
+    int operand; /* one variable for the operands of all cases */
 
     switch (flags & 0xF000) {
     case 0: {
         OpuSlotCommand *cmd = (OpuSlotCommand *)pc;
         int id = cmd->serial;
 
-        s = cmd->operand.jump;
-        p = opus_no_get(pool, sub, id);
-        if (p == pool->slots.subs) {
+        operand = cmd->operand.jump;
+        other = opus_no_get(pool, sub, id);
+        if (other == pool->slots.subs) {
             if (id != 0) {
                 pc += 3;
-            } else if (sub == p) {
+            } else if (sub == other) {
                 pc += 3;
-            } else if (p->serial == 0) {
-                pc = (u16 *)((u8 *)pc + s);
+            } else if (other->serial == 0) {
+                pc = OPUS_HALFWORDS_AT(pc, operand);
                 break;
             } else {
                 pc += 3;
             }
         } else {
-            if (sub != p) {
-                pc = (u16 *)((u8 *)pc + s);
+            if (sub != other) {
+                pc = OPUS_HALFWORDS_AT(pc, operand);
             } else {
                 pc += 3;
             }
@@ -247,25 +257,25 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
     }
     case 0x1000: {
         ScriptSub *first = pool->slots.subs;
-        s16 *tbl = pool->slots.lists[0];
-        int idx = (s16)(sub - first);
-        int v = *tbl;
+        s16 *list = pool->slots.lists[0];
+        int self = (s16)(sub - first);
+        int slot = *list;
 
-        if (v >= 0) {
+        if (slot >= 0) {
             pc += 1;
             do {
-                if (v == idx) {
+                if (slot == self) {
                     goto case1_found; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                v = *++tbl;
-            } while (v >= 0);
+                slot = *++list;
+            } while (slot >= 0);
             return pc;
         }
         pc += 1;
         break;
     case1_found:
-        opus_prog_off(pool, v);
-        opus_prog_on_id(pool, v, 1);
+        opus_prog_off(pool, slot);
+        opus_prog_on_id(pool, slot, 1);
         th->yieldTicks = 1;
         th->taskIndex = 0;
         th->listCursor--;
@@ -274,54 +284,54 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
     case 0x2000: {
         OpuSlotCommand *cmd = (OpuSlotCommand *)pc;
 
-        p = opus_no_get(pool, sub, cmd->serial);
-        s = cmd->operand.fieldOffset;
-        *OPUS_HALFWORDS_AT(p, s) = (u16)th->slotIndex;
+        other = opus_no_get(pool, sub, cmd->serial);
+        operand = cmd->operand.fieldOffset;
+        *OPUS_HALFWORDS_AT(other, operand) = (u16)th->slotIndex;
         pc += 3;
         break;
     }
     case 0x3000: {
         OpuTaskRedirect *redirect = (OpuTaskRedirect *)pc;
 
-        s = redirect->slotOffset;
-        s = (s16)*OPUS_HALFWORDS_AT(sub, s);
-        if (s != 0) {
+        operand = redirect->slotOffset;
+        operand = (s16)*OPUS_HALFWORDS_AT(sub, operand); /* slot number, then the task */
+        if (operand != 0) {
             uptr next;
 
-            p = pool->slots.subs + s;
-            s = redirect->task & (OPUS_TASK_COUNT - 1);
-            next = (sptr)p->tasks[s] & OPUS_PC_SECOND_PASS;
+            other = pool->slots.subs + operand;
+            operand = redirect->task & (OPUS_TASK_COUNT - 1);
+            next = (sptr)other->tasks[operand] & OPUS_PC_SECOND_PASS;
             next = (uptr)pc + next + redirect->jump;
-            p->tasks[s] = (u16 *)next;
-            p->waitTicks[s] = 1;
+            other->tasks[operand] = (u16 *)next;
+            other->waitTicks[operand] = 1;
         }
         pc += 4;
         break;
     }
     case 0x4000: {
-        OpTimedHandler fn = pool->callbacks->timed;
-        s = (s16)pc[1];
+        OpTimedHandler callback = pool->callbacks->timed;
+        operand = (s16)pc[1];
 
-        if (s == 0) {
-            op_func_before_ot_set(fn, 0, 0, 1);
+        if (operand == 0) {
+            op_func_before_ot_set(callback, 0, 0, 1);
         }
-        if (s == 1) {
-            op_func_after_ot3d_set(fn, 0, 0, 1);
+        if (operand == 1) {
+            op_func_after_ot3d_set(callback, 0, 0, 1);
         }
-        if (s == 2) {
-            op_func_before_wot_set(fn, 0, 0, 1);
+        if (operand == 2) {
+            op_func_before_wot_set(callback, 0, 0, 1);
         }
-        if (s == 3) {
-            op_func_final_set(fn, 0, 0, 1);
+        if (operand == 3) {
+            op_func_final_set(callback, 0, 0, 1);
         }
         pc += 2;
         break;
     }
     case 0x5000:
         {
-            u32 trig = th->flags & 0x800;
-            trig <<= 16;
-            op_wot_triger(trig >> 16);
+            u32 trigger = th->flags & 0x800;
+            trigger <<= 16;
+            op_wot_triger(trigger >> 16);
         }
         pc += 1;
         break;
@@ -329,6 +339,7 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Selects how the unit moves (updateSelector) and the two operands of that motion. Some motions start at the position of now. */
 u16 *ope_fin(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -355,7 +366,7 @@ u16 *ope_fin(ScriptThread *th, u16 *pc)
     return pc + 4;
 }
 
-extern void op_vector_m_to(void *, void *, void *);
+void op_vector_m_to(float *a, void *b, void *c);
 
 typedef struct {
     u16 opcode;
@@ -370,103 +381,105 @@ typedef struct {
     s16 scale;
 } OpuSplineSample;
 
+/* 0: build a spline through the units of a list (mode 0: their parameters, 16 to a unit of length; else their positions).
+ * 0x1000: go to the point params[1].w / 256 of it. 0x2000: the same, and turn along the curve. 0x3000: do it on every tick. */
 u16 *opu_spl(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    OpuSplBuf *buf;
+    OpuSplBuf *spline;
     s16 i;
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000: {
         const OpuSplineBuild *cmd = (const OpuSplineBuild *)pc;
-        OpuSplBuf *b;
-        s16 n;
+        OpuSplBuf *created;
+        s16 count;
         s16 mode;
-        s16 *tbl;
-        OpuSplinePoint *dst;
+        s16 *serials;
+        OpuSplinePoint *point;
 
-        n = cmd->count;
+        count = cmd->count;
         op_free(th->pool.heap, sub->work.ptr);
-        b = op_malloc(th->pool.heap, sizeof(OpuSplBuf) + n * (sizeof(OpuSplinePoint) + 4 * sizeof(float)));
-        sub->work.spline = b;
-        buf = b;
-        buf->count = n;
-        buf->path.points = (OpuSplinePoint *)(buf + 1);
-        buf->table = (float *)(buf->path.points + n);
-        dst = buf->path.points;
-        tbl = (s16 *)((u8 *)pc + cmd->serialsOffset);
+        created = op_malloc(th->pool.heap, sizeof(OpuSplBuf) + count * (sizeof(OpuSplinePoint) + 4 * sizeof(float)));
+        sub->work.spline = created;
+        spline = created;
+        spline->count = count;
+        spline->path.points = (OpuSplinePoint *)(spline + 1);
+        spline->table = (float *)(spline->path.points + count);
+        point = spline->path.points;
+        serials = (s16 *)((u8 *)pc + cmd->serialsOffset);
         mode = cmd->mode;
-        for (i = 0; i < n; i++, tbl++) {
-            ScriptSub *t = opus_no_get(&th->pool, sub, *tbl);
+        for (i = 0; i < count; i++, serials++) {
+            ScriptSub *source = opus_no_get(&th->pool, sub, *serials);
             if (mode == 0) {
-                dst->x = t->params[1].xyz[0];
-                dst->y = t->params[1].xyz[1];
-                dst->z = t->params[1].xyz[2];
+                point->x = source->params[1].xyz[0];
+                point->y = source->params[1].xyz[1];
+                point->z = source->params[1].xyz[2];
             } else {
-                dst->x = t->pos[0];
-                dst->y = t->pos[1];
-                dst->z = t->pos[2];
+                point->x = source->pos[0];
+                point->y = source->pos[1];
+                point->z = source->pos[2];
             }
-            dst++;
+            point++;
         }
         pc += 4;
-        op_spline_xyz_table(b->table, b->path.values, n);
+        op_spline_xyz_table(created->table, created->path.values, count);
         if (mode == 0) {
-            b->local = 1;
+            created->local = 1;
         } else {
-            b->local = 0;
+            created->local = 0;
         }
         break;
     }
     case 0x1000: {
         const OpuSplineSample *cmd = (const OpuSplineSample *)pc;
-        ScriptSub *t;
+        ScriptSub *source;
         i = cmd->source;
         if (i != 0) {
-            t = opus_no_get(&th->pool, sub, i);
+            source = opus_no_get(&th->pool, sub, i);
         } else {
-            t = sub;
+            source = sub;
         }
-        buf = t->work.spline;
-        op_spline_xyz(th->result.values[0], sub->params[1].w * (1.0f / 256.0f), buf->path.values, buf->table, buf->count);
+        spline = source->work.spline;
+        op_spline_xyz(th->result.values[0], sub->params[1].w * (1.0f / 256.0f), spline->path.values, spline->table, spline->count);
         if (cmd->scale == 0) {
             op_xyz_scale(sub->params[1].xyz, th->result.values[0], 1.0f);
         } else {
             op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
-        op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
+        op_xyz_scale(sub->pos, sub->params[1].xyz, 1.0f / 16.0f);
         pc += 3;
         break;
     }
     case 0x2000: {
         const OpuSplineSample *cmd = (const OpuSplineSample *)pc;
-        ScriptSub *t;
-        float f;
+        ScriptSub *source;
+        float position;
         i = cmd->source;
         if (i != 0) {
-            t = opus_no_get(&th->pool, sub, i);
+            source = opus_no_get(&th->pool, sub, i);
         } else {
-            t = sub;
+            source = sub;
         }
-        buf = t->work.spline;
-        f = sub->params[1].w;
-        op_spline_xyz(th->result.values[0], f * (1.0f / 256.0f), buf->path.values, buf->table, buf->count);
+        spline = source->work.spline;
+        position = sub->params[1].w;
+        op_spline_xyz(th->result.values[0], position * (1.0f / 256.0f), spline->path.values, spline->table, spline->count);
         if (sub->velocity[1].w == 0.0f) {
-            f += 0.000001f;
+            position += 0.000001f;
         } else {
-            f += sub->velocity[1].w;
+            position += sub->velocity[1].w;
         }
-        op_spline_xyz(th->result.values[1], f * (1.0f / 256.0f), buf->path.values, buf->table, buf->count);
+        op_spline_xyz(th->result.values[1], position * (1.0f / 256.0f), spline->path.values, spline->table, spline->count);
         if (cmd->scale == 0) {
             op_xyz_scale(sub->params[1].xyz, th->result.values[0], 1.0f);
         } else {
             op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
             op_xyz_scale(th->result.values[1], th->result.values[1], 16.0f);
         }
-        op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
-        op_xyz_scale(th->result.values[1], th->result.values[1], 0.0625f);
-        op_vector_m_to(th->m40, sub->pos, th->result.values[1]);
-        op_mul_m(sub->data.localMatrix, th->localMatrix, th->m40);
+        op_xyz_scale(sub->pos, sub->params[1].xyz, 1.0f / 16.0f);
+        op_xyz_scale(th->result.values[1], th->result.values[1], 1.0f / 16.0f);
+        op_vector_m_to(th->workMatrix.values[0], sub->pos, th->result.values[1]);
+        op_mul_m(sub->data.localMatrix, th->localMatrix, th->workMatrix.values);
         pc += 3;
         break;
     }
@@ -480,41 +493,44 @@ u16 *opu_spl(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Draws the unit as a shape animation, see opp_anm */
 u16 *ope_anm(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ShapeAnimation *a = (ShapeAnimation *)op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 4, pc[1]);
+    ShapeAnimation *animation = (ShapeAnimation *)op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 4, pc[1]);
 
     sub->drawSelector = 1;
     sub->data.draw.flags = 0x80;
     sub->data.draw.mode.drawId = 0x48;
-    sub->data.draw.playback.anim.animation = a;
+    sub->data.draw.playback.anim.animation = animation;
     sub->data.draw.playback.anim.scale = 0x100;
     sub->data.draw.playback.anim.rotation = 0;
     sub->data.draw.params.word = 0;
     {
-        u8 *p = sub->a8.ub;
-        p[0] = ((s16)th->flags & 0xE000) >> 13;
-        p[1] = (th->flags & 0xE00) >> 9;
-        p[2] = *(u8 *)&th->flags - 0x24;
+        u8 *modes = sub->a8.ub;
+        modes[0] = ((s16)th->flags & 0xE000) >> 13;
+        modes[1] = (th->flags & 0xE00) >> 9;
+        modes[2] = *(u8 *)&th->flags - 0x24; /* the opcode: one command without and one with rotation by params[0] */
     }
     opus_draw_on(&th->pool.slots, th->slotIndex);
-    sub->data.draw.playback.anim.current = a->frames;
-    sub->data.draw.playback.anim.packet = (OpShapePacket *)(a->frames[0].offset + (sptr)a);
+    sub->data.draw.playback.anim.current = animation->frames;
+    sub->data.draw.playback.anim.packet = (OpShapePacket *)(animation->frames[0].offset + (sptr)animation);
     sub->data.draw.playback.anim.index = 0xFFFF;
     sub->data.draw.playback.anim.delay = 0x200;
     sub->data.draw.playback.anim.tick = 0x200;
     return pc + 2;
 }
 
+/* Shape animation, 0: repeat it. 0x1000: scale and rotation from fields of the unit. 0x2000: depth bias.
+ * 0x3000: index in the ordering table. */
 u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u16 flags = th->flags;
-    int a;
-    int b;
-    s16 v;
-    float f;
+    int scaleOffset;
+    int rotationOffset;
+    s16 depthBias;
+    float value;
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
@@ -522,26 +538,26 @@ u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x1000:
-        a = ((u8 *)pc)[2];
-        b = ((u8 *)pc)[3];
-        if (a != 0) {
-            f = *OPUS_FLOAT_AT(sub, a);
-            sub->data.draw.playback.anim.scale = f;
+        scaleOffset = ((u8 *)pc)[2];
+        rotationOffset = ((u8 *)pc)[3];
+        if (scaleOffset != 0) {
+            value = *OPUS_FLOAT_AT(sub, scaleOffset);
+            sub->data.draw.playback.anim.scale = value;
         }
-        if (b != 0) {
-            float rotation = *OPUS_FLOAT_AT(sub, b);
+        if (rotationOffset != 0) {
+            float rotation = *OPUS_FLOAT_AT(sub, rotationOffset);
 
             sub->data.draw.playback.anim.rotation = rotation;
         }
         pc += 3;
         break;
     case 0x2000:
-        v = pc[1];
+        depthBias = pc[1];
         if (flags & 0x200) {
-            f = v;
-            v = f * opus_cwidth_scale_get(sub->characterId, th->inBattle);
+            value = depthBias;
+            depthBias = value * opus_cwidth_scale_get(sub->characterId, th->inBattle);
         }
-        sub->data.draw.params.half[1] = v;
+        sub->data.draw.params.half[1] = depthBias;
         pc += 2;
         break;
     case 0x3000:
@@ -554,12 +570,12 @@ u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
 
 u16 *opu_otz(ScriptThread *th, u16 *pc) {
     ScriptSub *sub = th->sub;
-    s16 val = pc[1];
+    s16 value = pc[1];
 
     if (th->flags & 0x1000) {
-        sub->data.draw.params.half[0] = val;
+        sub->data.draw.params.half[0] = value;
     } else {
-        sub->data.draw.params.half[1] = val;
+        sub->data.draw.params.half[1] = value;
     }
     return pc + 2;
 }
@@ -571,6 +587,7 @@ u16 *opu_alpha(ScriptThread *th, u16 *pc) {
 
 void ope_flash_final(void *slot, void *command);
 
+/* Full-screen flash in the colour of the unit, 0: on every tick. 0x1000: once, now. 0x2000: once, through op_func_final_set. */
 u16 *ope_flash(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -583,12 +600,12 @@ u16 *ope_flash(ScriptThread *th, u16 *pc)
         break;
     case 0x1000: {
         u32 rgba;
-        u32 arg;
+        u32 blend;
         u32 color;
         OPU_PACK_COLOR(rgba, sub);
-        arg = ((u8 *)pc)[2];
+        blend = ((u8 *)pc)[2];
         MIPS_COPY_REG(color, rgba);
-        op_flash_path3(color, arg, ((u8 *)pc)[3]);
+        op_flash_path3(color, blend, ((u8 *)pc)[3]);
         break;
     }
     case 0x2000:
@@ -603,24 +620,25 @@ void ope_flash_final(void *slot, void *command)
     ScriptSub *sub = slot;
     u8 *params = command;
     u32 rgba;
-    u32 arg;
+    u32 fix;
     u32 color;
     OPU_PACK_COLOR(rgba, sub);
-    arg = params[3];
+    fix = params[3];
     MIPS_COPY_REG(color, rgba);
-    op_flash_path3(color, params[2], arg);
+    op_flash_path3(color, params[2], fix);
 }
 
-
+/* Draws a shape animation as a trail along the last positions (0: opp_anm_sippo, 0x1000: opp_anm_yodare with a second set
+ * of points). Behind the points stands a table with the packet of the animation for each tick. */
 u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ShapeAnimation *a = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 4, pc[1]);
+    ShapeAnimation *animation = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 4, pc[1]);
     int i;
-    int cnt;
-    int extra;
-    int base_sz;
-    u8 *cur;
+    int count;
+    int copySize;
+    int fifoSize;
+    u8 *cursor;
 
     opus_draw_on(&th->pool.slots, th->slotIndex);
     sub->data.draw.flags = 0x80;
@@ -629,40 +647,40 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     sub->data.draw.playback.yodare.count = 0;
 
     {
-        ShapeFrame *p = a->frames;
-        ShapeFrame *p0 = p;
-        int sum = 0;
-        int sz;
+        ShapeFrame *frame = animation->frames;
+        ShapeFrame *frames = frame;
+        int ticks = 0;
+        int tableSize;
 
-        for (i = 0; i < a->packetCount; i++) {
-            sum += p->duration;
-            p++;
+        for (i = 0; i < animation->packetCount; i++) {
+            ticks += frame->duration;
+            frame++;
         }
-        sum /= 256;
-        sub->data.draw.playback.yodare.count = sum;
-        sz = (sum * (int)sizeof(OpShapePacket *) + 0xF) & 0x7FFFFFF0;
-        cnt = (s16)pc[2];
-        extra = cnt * (int)sizeof(OpFifoPoint);
-        base_sz = extra + sizeof(OpPointFifo);
+        ticks /= 256;
+        sub->data.draw.playback.yodare.count = ticks;
+        tableSize = (ticks * (int)sizeof(OpShapePacket *) + 0xF) & 0x7FFFFFF0;
+        count = (s16)pc[2];
+        copySize = count * (int)sizeof(OpFifoPoint);
+        fifoSize = copySize + sizeof(OpPointFifo);
         if ((th->flags & 0x1000) == 0) {
-            extra = 0;
+            copySize = 0;
         }
-        sub->work.fifo = op_malloc(th->pool.heap, base_sz + sz + extra);
-        op_mfifo_init(sub->work.fifo, 0, 0x8001, cnt);
+        sub->work.fifo = op_malloc(th->pool.heap, fifoSize + tableSize + copySize);
+        op_mfifo_init(sub->work.fifo, 0, 0x8001, count);
         {
             u8 *base = sub->work.bytes;
-            p = p0;
+            frame = frames;
             i = 0;
-            cur = (base + base_sz) + extra;
-            sub->data.draw.playback.yodare.packets = (OpShapePacket **)cur;
-            for (; i < a->packetCount; i++) {
-                OpShapePacket *ent = shapePacketAt(a, p->offset);
-                int j;
-                for (j = 0; j < p->duration; j += 0x100) {
-                    *(OpShapePacket **)cur = ent;
-                    cur += sizeof(OpShapePacket *);
+            cursor = (base + fifoSize) + copySize;
+            sub->data.draw.playback.yodare.packets = (OpShapePacket **)cursor;
+            for (; i < animation->packetCount; i++) {
+                OpShapePacket *packet = shapePacketAt(animation, frame->offset);
+                int tick;
+                for (tick = 0; tick < frame->duration; tick += 0x100) {
+                    *(OpShapePacket **)cursor = packet;
+                    cursor += sizeof(OpShapePacket *);
                 }
-                p++;
+                frame++;
             }
         }
     }
@@ -677,10 +695,10 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
         sub->drawSelector = 17;
         op_mfifo_reset_data(sub->work.fifo, sub->pos, 0);
         base = sub->work.bytes;
-        cur = base + base_sz;
-        for (i = 0; i < cnt; i++) {
-            *(u_long128 *)cur = *(u_long128 *)sub->pos;
-            cur += sizeof(u_long128);
+        cursor = base + fifoSize;
+        for (i = 0; i < count; i++) {
+            *(u_long128 *)cursor = *(u_long128 *)sub->pos;
+            cursor += sizeof(u_long128);
         }
         sub->a8.operands[0] = pc[3];
         sub->a8.operands[1] = pc[4];
@@ -694,35 +712,36 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* 0: make a list of small animations for this unit. 0x1000 and 0x2000: start one in the list of this or another unit. */
 u16 *ope_anmm(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ScriptSub *orig_sub = sub;
+    ScriptSub *origin = sub;
     OppAnimList *list;
     AnimWork *entry HOST_ONLY(= 0);
     s32 step;
 
     switch (th->flags & 0x7000) {
     case 0x0000: {
-        u16 cnt;
+        u16 count;
 
         sub->drawSelector = OPUS_ANIM_LIST_DRAW;
-        cnt = pc[1];
+        count = pc[1];
         {
-            OppAnimList *p = op_malloc(th->pool.heap, cnt * sizeof(AnimWork) + sizeof(OppAnimList) + sizeof(AnimWork));
-            sub->work.animations = p;
-            list = p;
+            OppAnimList *created = op_malloc(th->pool.heap, count * sizeof(AnimWork) + sizeof(OppAnimList) + sizeof(AnimWork));
+            sub->work.animations = created;
+            list = created;
         }
-        list->count = cnt;
+        list->count = count;
         entry = list->entries;
         list->writeCursor = 0;
         list->drawParams.half[0] = sub->data.draw.params.half[0];
         list->drawParams.half[1] = sub->data.draw.params.half[1];
         list->color.word = sub->data.draw.color.word;
         sub->a8.animations = list;
-        while (cnt != 0) {
+        while (count != 0) {
             entry->pc = 0;
-            cnt--;
+            count--;
             entry++;
         }
         opus_draw_on(&th->pool.slots, th->slotIndex);
@@ -734,44 +753,44 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
     common:
         if (th->updatesPaused == 0) {
             if (sub->drawSelector == OPUS_ANIM_LIST_DRAW) {
-                u16 cur;
-                u16 max;
-                u32 next_cur;
-                u32 idx;
-                uptr v;
-                u_long128 q;
+                u16 cursor;
+                u16 capacity;
+                u32 nextCursor;
+                u32 index;
+                uptr value;
+                u_long128 lanes;
 
                 list = sub->a8.animations;
-                cur = list->writeCursor;
-                max = list->count;
-                next_cur = cur + 1;
-                idx = cur % max;
+                cursor = list->writeCursor;
+                capacity = list->count;
+                nextCursor = cursor + 1;
+                index = cursor % capacity;
 
-                list->writeCursor = next_cur;
-                entry = &list->entries[idx];
+                list->writeCursor = nextCursor;
+                entry = &list->entries[index];
                 OPU_CLEAR_ANIM_HEAD(entry);
-                v = (s16)pc[1];
+                value = (s16)pc[1];
                 entry->control.state.commandDelay = 1;
                 entry->animation = 0;
-                entry->pc = (u8 *)pc + v;
+                entry->pc = (u8 *)pc + value;
                 OPU_CLEAR_ANIM_TAIL(entry);
                 /* slot number of the source unit: a ScriptSub has 0x100 bytes on the EE, and retail shifts */
-                v = (uptr)th->pool.slots.subs;
-                v = (uptr)orig_sub - v;
-                EE_ONLY(v >>= 8;)
-                HOST_ONLY(v /= sizeof(ScriptSub);)
-                entry->subIndex = v;
+                value = (uptr)th->pool.slots.subs;
+                value = (uptr)origin - value;
+                EE_ONLY(value >>= 8;)
+                HOST_ONLY(value /= sizeof(ScriptSub);)
+                entry->subIndex = value;
                 /* the unions keep these copies behind the store of subIndex */
-                q = ((OppAnimVelocity *)&orig_sub->velocity[1])->quad;
-                entry->velocity.quad = q;
-                q = ((OppAnimAcceleration *)&orig_sub->acceleration[1])->quad;
-                entry->acceleration.quad = q;
-                v = (s16)th->flags;
-                v &= 0x8000;
-                if (v) {
-                    op_xyz_scale(entry->position.parts.xyz, orig_sub->pos, 16.0f);
+                lanes = ((OppAnimVelocity *)&origin->velocity[1])->quad;
+                entry->velocity.quad = lanes;
+                lanes = ((OppAnimAcceleration *)&origin->acceleration[1])->quad;
+                entry->acceleration.quad = lanes;
+                value = (s16)th->flags;
+                value &= 0x8000;
+                if (value) {
+                    op_xyz_scale(entry->position.parts.xyz, origin->pos, 16.0f);
                 } else {
-                    entry->position.quad = OPUS_PARAM_QUAD(orig_sub->params[1]);
+                    entry->position.quad = OPUS_PARAM_QUAD(origin->params[1]);
                 }
             }
             /* Bug of the original: the store is unconditional, so entry may be unset here
@@ -789,22 +808,24 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Colour of the unit, 0 and 4: params[1] or params[0] of another unit. 1: params[1] of another unit, times its w / 128, alpha 128.
+ * 2: four operands. 3: params[0]. 5: only a new alpha. */
 u16 *opu_rgba(ScriptThread *th, u16 *pc)
 {
     OpusPool *pool = &th->pool;
     ScriptSub *sub = th->sub;
-    register ScriptSub *p __asm__("$3"); /* DEBT(REG): Use v1 for the VU load base after slot lookup. */
+    register ScriptSub *source __asm__("$3"); /* DEBT(REG): Use v1 for the VU load base after slot lookup. */
     u32 rgba;
 
     switch (th->flags >> 12) {
     case 0:
-        p = opus_no_get(pool, sub, (s16)pc[1]);
-        OPU_COLOR_LOAD_PARAM(p, 1);
+        source = opus_no_get(pool, sub, (s16)pc[1]);
+        OPU_COLOR_LOAD_PARAM(source, 1);
         pc += 2;
         break;
     case 1:
-        p = opus_no_get(pool, sub, (s16)pc[1]);
-        OPU_COLOR_LOAD_SHADED(p, th);
+        source = opus_no_get(pool, sub, (s16)pc[1]);
+        OPU_COLOR_LOAD_SHADED(source, th);
         pc += 2;
         break;
     case 2:
@@ -820,8 +841,8 @@ u16 *opu_rgba(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 4:
-        p = opus_no_get(pool, sub, (s16)pc[1]);
-        OPU_COLOR_LOAD_PARAM(p, 0);
+        source = opus_no_get(pool, sub, (s16)pc[1]);
+        OPU_COLOR_LOAD_PARAM(source, 0);
         pc += 2;
         break;
     case 5:
@@ -839,9 +860,9 @@ u16 *opu_rgba(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void yiSetRenderParam(s32);
-void yiSetPaletteHsv(float, float, float, float);
-void yiSetPaletteMulAdd(float, float, float, float, float, float);
+void yiSetRenderParam(int v);
+void yiSetPaletteHsv(float a, float b, float c, float d);
+void yiSetPaletteMulAdd(float a, float b, float c, float d, float e, float f);
 void YiRenderStatus_clearBit8(void);
 void yiApplyPaletteMulAdd(const float *mul, const float *add);
 void opus_map_rgba_free(void);
@@ -906,17 +927,17 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
             sub->params[0].xyz[2] * (1.0f / 16.0f));
         return pc + 1;
     case 0xB000: {
-        float c[4];
-        float p[4];
-        c[0] = sub->params[1].xyz[0] * (1.0f / 256.0f);
-        c[1] = sub->params[1].xyz[1] * (1.0f / 256.0f);
-        c[2] = sub->params[1].xyz[2] * (1.0f / 256.0f);
-        c[3] = 1.0f;
-        p[0] = sub->params[0].xyz[0] * (1.0f / 16.0f);
-        p[1] = sub->params[0].xyz[1] * (1.0f / 16.0f);
-        p[2] = sub->params[0].xyz[2] * (1.0f / 16.0f);
-        p[3] = 1.0f;
-        yiApplyPaletteMulAdd(c, p);
+        float mul[4];
+        float add[4];
+        mul[0] = sub->params[1].xyz[0] * (1.0f / 256.0f);
+        mul[1] = sub->params[1].xyz[1] * (1.0f / 256.0f);
+        mul[2] = sub->params[1].xyz[2] * (1.0f / 256.0f);
+        mul[3] = 1.0f;
+        add[0] = sub->params[0].xyz[0] * (1.0f / 16.0f);
+        add[1] = sub->params[0].xyz[1] * (1.0f / 16.0f);
+        add[2] = sub->params[0].xyz[2] * (1.0f / 16.0f);
+        add[3] = 1.0f;
+        yiApplyPaletteMulAdd(mul, add);
         YiRenderStatus_clearBit8();
         return pc + 1;
     }
@@ -929,11 +950,11 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
 
 void opus_map_rgba_free(void)
 {
-    float v[8]; /* DEBT(PADDING): only the first 4 floats are used, 32 bytes needed for the frame */
+    float white[8]; /* DEBT(PADDING): only the first 4 floats are used, 32 bytes needed for the frame */
 
-    v[0] = v[1] = v[2] = v[3] = 1.0f;
+    white[0] = white[1] = white[2] = white[3] = 1.0f;
     yiRenderDisable(4);
-    yiSetColorScale(v);
+    yiSetColorScale(white);
     opus_map_back_color_restore();
 }
 
@@ -945,14 +966,14 @@ void opus_map_back_color_restore(void) {
 }
 
 void opus_map_back_color_set(const float *rgba) {
-    s32 sp[4];
+    s32 color[4];
     if (g_OpSysFlags.hasSavedBackColor == 0) {
         g_OpSysFlags.hasSavedBackColor = 1;
         yiGetBackColor(g_OpSysFlags.savedBackColor);
     }
-    sp[0] = (s32)rgba[0];
-    sp[1] = (s32)rgba[1];
-    sp[2] = (s32)rgba[2];
-    sp[3] = (s32)rgba[3];
-    yiSetBackColor(sp);
+    color[0] = (s32)rgba[0];
+    color[1] = (s32)rgba[1];
+    color[2] = (s32)rgba[2];
+    color[3] = (s32)rgba[3];
+    yiSetBackColor(color);
 }

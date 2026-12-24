@@ -15,7 +15,7 @@ extern float vec3_distance(float *, float *);
 
 void reels_elem_throw_selected_targets(void) {
     float pos[4];
-    FlightScene *work = g_scene;
+    ReelsScene *work = g_scene;
     TrailGroup *blk = &work->group;
     TrailFlight *item = blk->items;
     s32 n = work->current->count;

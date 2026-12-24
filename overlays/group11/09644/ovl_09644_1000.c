@@ -31,8 +31,8 @@ extern void yojimbo_summon_particle_task(P8Task *);
 int yojimbo_summon_short_scene_start(void)
 {
     u8 *base = g_work_mem;
-    P8Task *t;
-    P8PppMgr *w;
+    P8Task *task;
+    P8PppMgr *mgr;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
@@ -41,13 +41,13 @@ int yojimbo_summon_short_scene_start(void)
 
     g_targets.ids[1] = 0x1E;
     {
-        void *h = MsGetChrHandle(0x1E);
-        w = &g_particle_mgr;
+        void *chr = MsGetChrHandle(0x1E);
+        mgr = &g_particle_mgr;
         g_targets.count = 2;
-        g_targets.handles[0x1E] = (uptr)h;
+        g_targets.handles[0x1E] = (uptr)chr;
     }
-    w->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
-    particle_mgr_init(w, g_particle_prop_ops, base, 0x40000);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
     yojimbo_summon_short_init_state();
     yojimbo_summon_camera_init();
     effect_script_start(&g_scene_script, g_scene_script_code);
@@ -55,14 +55,14 @@ int yojimbo_summon_short_scene_start(void)
     effect_set_map_color_mod(1);
     particle_obj_pool_init(base + 0x1D0000, 0x10);
 
-    t = effect_task_alloc(yojimbo_summon_short_script_task);
-    t->group = 1;
-    effect_task_enqueue(t);
+    task = effect_task_alloc(yojimbo_summon_short_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
 
     animated_particle_pool_init(base + 0x1B0000, 0x400);
 
-    t = effect_task_alloc(yojimbo_summon_particle_task);
-    t->group = 2;
-    effect_task_enqueue(t);
+    task = effect_task_alloc(yojimbo_summon_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

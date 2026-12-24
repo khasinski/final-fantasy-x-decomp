@@ -7,7 +7,7 @@ extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 
 void reels_overdrive_state_reset(void) {
-    FlightScene *work = g_scene;
+    ReelsScene *work = g_scene;
     float f;
 
     effect_target_get_pos(-1, work->origin.f, 0);

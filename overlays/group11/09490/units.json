@@ -3108,7 +3108,7 @@
       "g_particle_mgr": "0x01B0B2D0",
       "particle_mgr_start": "0x01B07360",
       "g_scene": "0x01B0B398",
-      "D_01B046A8": "0x01B046A8"
+      "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
     },
     "container_layouts": [
       {
@@ -3121,7 +3121,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3134,7 +3134,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3147,7 +3147,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3160,7 +3160,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3173,7 +3173,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3186,7 +3186,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3199,7 +3199,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3212,7 +3212,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3225,7 +3225,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -3238,7 +3238,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "particle_mgr_start": "0x01B07360",
           "g_scene": "0x01B0B398",
-          "D_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       }
     ]
@@ -4499,7 +4499,7 @@
       "g_scene": "0x01B0B398",
       "particle_mgr_start": "0x01B07360",
       "particle_mgr_free": "0x01B07828",
-      "func_01B046A8": "0x01B046A8"
+      "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
     },
     "container_layouts": [
       {
@@ -4511,7 +4511,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4523,7 +4523,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4535,7 +4535,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4547,7 +4547,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4559,7 +4559,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4571,7 +4571,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4583,7 +4583,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4595,7 +4595,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4607,7 +4607,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4619,7 +4619,7 @@
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
           "particle_mgr_free": "0x01B07828",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       }
     ]
@@ -4800,7 +4800,7 @@
       "g_particle_mgr": "0x01B0B2D0",
       "g_scene": "0x01B0B398",
       "particle_mgr_start": "0x01B07360",
-      "func_01B046A8": "0x01B046A8"
+      "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
     },
     "container_layouts": [
       {
@@ -4812,7 +4812,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4824,7 +4824,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4836,7 +4836,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4848,7 +4848,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4860,7 +4860,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4872,7 +4872,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4884,7 +4884,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4896,7 +4896,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4908,7 +4908,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4920,7 +4920,7 @@
           "g_particle_mgr": "0x01B0B2D0",
           "g_scene": "0x01B0B398",
           "particle_mgr_start": "0x01B07360",
-          "func_01B046A8": "0x01B046A8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B046A8"
         }
       },
       {
@@ -4932,7 +4932,7 @@
           "g_particle_mgr": "0x01B0DEB0",
           "g_scene": "0x01B0DF78",
           "particle_mgr_start": "0x01B09F18",
-          "func_01B046A8": "0x01B071D8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B071D8"
         }
       },
       {
@@ -4944,7 +4944,7 @@
           "g_particle_mgr": "0x01B0DEB0",
           "g_scene": "0x01B0DF78",
           "particle_mgr_start": "0x01B09F18",
-          "func_01B046A8": "0x01B071D8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B071D8"
         }
       },
       {
@@ -4956,7 +4956,7 @@
           "g_particle_mgr": "0x01B0DEB0",
           "g_scene": "0x01B0DF78",
           "particle_mgr_start": "0x01B09F18",
-          "func_01B046A8": "0x01B071D8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B071D8"
         }
       },
       {
@@ -4968,7 +4968,7 @@
           "g_particle_mgr": "0x01B0DEB0",
           "g_scene": "0x01B0DF78",
           "particle_mgr_start": "0x01B09F18",
-          "func_01B046A8": "0x01B071D8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B071D8"
         }
       },
       {
@@ -4980,7 +4980,7 @@
           "g_particle_mgr": "0x01B0DEB0",
           "g_scene": "0x01B0DF78",
           "particle_mgr_start": "0x01B09F18",
-          "func_01B046A8": "0x01B071D8"
+          "effect_caster_weapon_sync_pobj_pos": "0x01B071D8"
         }
       }
     ]

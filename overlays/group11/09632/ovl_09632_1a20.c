@@ -24,33 +24,33 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void dark_yojimbo_summon_script_task(void *task)
+void dark_yojimbo_summon_script_task(P8Task *task)
 {
-    YojimboScene *s = g_scene_work;
-    int r;
+    YojimboScene *scene = g_scene_work;
+    int finished;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    r = effect_script_run(&g_scene_script);
+    finished = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
-    if (r == 0) {
-        copy_vec(s->casterMatrix[3], s->casterPosition);
-        copy_vec(s->gateMatrix[3], s->gatePosition);
+    if (finished == 0) {
+        copy_vec(scene->casterMatrix[3], scene->casterPosition);
+        copy_vec(scene->gateMatrix[3], scene->gatePosition);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_motion_seq_update(&g_gate_motion_seq);
         effect_camera_update_all();
     } else {
-        s->finished = 1;
+        scene->finished = 1;
         dark_yojimbo_summon_scene_cleanup();
         effect_task_free(task);
     }
 }
 
-void yojimbo_summon_particle_task(void)
+void yojimbo_summon_particle_task(P8Task *task)
 {
-    YojimboScene *s = g_scene_work;
+    YojimboScene *scene = g_scene_work;
 
-    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && s->finished == 1) {
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && scene->finished == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }

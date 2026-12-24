@@ -11,7 +11,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern u8 g_target_ids[];
 extern EgoIVec g_root_rot;
 extern EgoNode g_scene_root, g_effect_root;
-extern float D_01B00860[4];
 extern EgoVec g_root_pos;
 extern EgoSe g_intro_ses[2];
 extern EgoTgts g_target_group;
@@ -30,7 +29,7 @@ static __inline__ void ego_flash_free(ColorTransition *flash)
 }
 
 #define SHARED_FN calc_center
-#define SHARED_S1 D_01B00860
+#define SHARED_S1 &g_root_pos.v
 #define SHARED_S2 g_target_count
 #define SHARED_S3 g_target_ids
 #include "shared/calc_center_09150.inc.c"

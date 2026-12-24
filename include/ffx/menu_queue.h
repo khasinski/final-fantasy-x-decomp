@@ -302,7 +302,7 @@ extern Task *g_TkMenuLimitModeWindow;
 
 void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4);
 
-void TkMenuDrawThreePartBarH14(int a, int b, int c);
+void TkMenuDrawThreePartBarH14(int x, int y, int w);
 
 extern s8 g_TOBtlInfoWinOpen;
 
@@ -515,7 +515,7 @@ extern s32 g_TkMenuEquipFade;
 
 extern s32 g_TkMenuEquipListOpen;
 
-void TkMn2GetStatusWeaponMesPos(s16 *out, int a);
+void TkMn2GetStatusWeaponMesPos(s16 *dst, int shifted);
 
 
 

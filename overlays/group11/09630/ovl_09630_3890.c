@@ -31,15 +31,15 @@ extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void shiva_summon_camera_init(void)
 {
-    MeshEffect09630 *w = g_scene_work;
-    EffectCamera *o;
+    MeshEffect09630 *work = g_scene_work;
+    EffectCamera *camera;
 
     effect_camera_init(0);
-    o = effect_camera_get_slot(0);
-    o->useTransform = 1;
-    sceVu0UnitMatrix(o);
-    sceVu0RotMatrixY(o, o, w->heading);
-    copy_vec(&o->transform.m[3], &w->poses[0].position);
+    camera = effect_camera_get_slot(0);
+    camera->useTransform = 1;
+    sceVu0UnitMatrix(camera);
+    sceVu0RotMatrixY(camera, camera, work->heading);
+    copy_vec(&camera->transform.m[3], &work->poses[0].position);
 }
 
 void dark_shiva_summon_scene_cleanup(void)
@@ -72,17 +72,17 @@ void shiva_summon_load_props(void)
 void shiva_summon_alloc_props(void)
 {
     EffectTargetTable *targets = &g_targets;
-    void *h;
+    void *chr;
 
-    h = effect_chr_alloc_with_mgrp(0x3011);
-    targets->handles[0x20] = (uptr)h;
+    chr = effect_chr_alloc_with_mgrp(0x3011);
+    targets->handles[0x20] = (uptr)chr;
     targets->ids[1] = 0x20;
-    Ch_EnClip(h, 0);
+    Ch_EnClip(chr, 0);
 
-    h = effect_chr_alloc_with_mgrp(0x3013);
-    targets->handles[0x21] = (uptr)h;
+    chr = effect_chr_alloc_with_mgrp(0x3013);
+    targets->handles[0x21] = (uptr)chr;
     targets->ids[2] = 0x21;
-    Ch_EnClip(h, 0);
+    Ch_EnClip(chr, 0);
 
     targets->count = 3;
     shiva_summon_capture_prop_mdc();
@@ -90,16 +90,16 @@ void shiva_summon_alloc_props(void)
 
 void shiva_summon_fade_blur_in(void)
 {
-    MeshEffect09630 *w = g_scene_work;
-    BlurTrack *p;
+    MeshEffect09630 *work = g_scene_work;
+    BlurTrack *blur;
 
-    effect_screen_fade_gray_start(&w->fades[0], 0x1E, 0, 1.0f, 0.5f);
-    p = &w->blur;
-    p->start = 0x64;
-    p->onFinish = 0;
-    p->end = 0;
-    p->delay = 0;
-    effect_screen_blur_start(p, 0x96);
+    effect_screen_fade_gray_start(&work->fades[0], 0x1E, 0, 1.0f, 0.5f);
+    blur = &work->blur;
+    blur->start = 0x64;
+    blur->onFinish = 0;
+    blur->end = 0;
+    blur->delay = 0;
+    effect_screen_blur_start(blur, 0x96);
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x8000);
 }

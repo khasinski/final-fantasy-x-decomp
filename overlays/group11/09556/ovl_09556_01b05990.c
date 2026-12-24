@@ -1,6 +1,6 @@
 #include "razzia.h"
+#include "ego_objects.h"
 #include "p8_particle_setup.h"
-#include "model_light_fade.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -8,15 +8,12 @@ extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
 extern EgoIVec g_root_rot;
 extern int g_caster_id;                  /* battle id of Sandy */
-extern ModelLight g_bg_light;           /* light of the background */
+extern ModelLight g_bg_light;           /* brightness of the background */
 
 struct AtelRumbleBank;
 extern void EgoTgts_init(void *m);
 extern s32 ego_chr_is_flying(s32 a0);
 extern float MsGetChrWidth(s32 a0);
-extern void EgoBgVal_init(void *m);
-extern void EgoBgVal_start_fade(void *m);
-extern void EgoBgVal_start_fade_with_threshold(void *m);
 
 static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, int sourceId, void *context, u8 flags)
 {
@@ -27,33 +24,6 @@ static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, int source
     m.context = context;
     m.flags = flags;
     EgoTgts_init(&m);
-}
-
-static __inline__ void ego_bg_val_init(ModelLight *light, EgoNode *parent)
-{
-    struct { ModelLight *light; EgoNode *parent; } m;
-    m.light = light;
-    m.parent = parent;
-    EgoBgVal_init(&m);
-}
-
-static __inline__ void ego_bg_val_start_fade(ModelLight *light, int mode, float step)
-{
-    struct { ModelLight *light; int mode; float step; } m;
-    m.light = light;
-    m.mode = mode;
-    m.step = step;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void ego_bg_val_start_fade_with_threshold(ModelLight *light, int mode, float step, float value)
-{
-    struct { ModelLight *light; int mode; float step, value; } m;
-    m.light = light;
-    m.mode = mode;
-    m.step = step;
-    m.value = value;
-    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 void razzia_scene_task(EgoTaskCall *call)

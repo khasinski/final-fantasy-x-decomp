@@ -59,16 +59,16 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
     ModelLight *light = &g_bg_light;
     SceneTranslation *eye = &g_offset_positions[2];
     TargetGroup *group = &g_target_group;
-    ShortCamera *obj = call->context;
+    ShortCamera *work = call->context;
     ParticleTracker *head = &g_arc_trackers[1];
     SceneTranslation *bonePoint = &g_offset_positions[0];
     int count;
     u8 *list;
     int i;
 
-    switch (obj->state) {
+    switch (work->state) {
     case 0:
-        obj->state = 1;
+        work->state = 1;
         break;
     case 1:
         break;
@@ -142,16 +142,16 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
             }
             hide_bystander(group, list);
         }
-        obj->state++;
+        work->state++;
         /* fallthrough */
     case 411:
-        obj->stateFrames = 0;
-        obj->state++;
+        work->stateFrames = 0;
+        work->state++;
         /* fallthrough */
     case 412:
         target->translation[2] -= 1.0f;
-        if (obj->stateFrames >= 40) {
-            obj->state++;
+        if (work->stateFrames >= 40) {
+            work->state++;
         }
         break;
     case 413:
@@ -174,11 +174,11 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
         ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         ego_cam_set_roll(camera, 0);
         ego_cam_set_eye_src(camera, (EgoVec *)head);
-        obj->state++;
+        work->state++;
         break;
     case 401:
         ego_cam_set_eye_damp(camera, 0.9f);
-        obj->state++;
+        work->state++;
         /* fallthrough */
     case 402:
         head->sampleTime += 7.0f;
@@ -186,7 +186,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
             eye->source = (ComponentTransformNode *)&g_root_mat;
             sceVu0CopyVector(eye->translation, head->position);
             ego_cam_set_eye_src(camera, &eye->node);
-            obj->state++;
+            work->state++;
         }
         break;
     case 403:
@@ -205,7 +205,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = 150.0f;
-        obj->state++;
+        work->state++;
         break;
     case 701:
         break;
@@ -217,6 +217,6 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
         break;
     }
 
-    obj->stateFrames++;
-    obj->totalFrames++;
+    work->stateFrames++;
+    work->totalFrames++;
 }

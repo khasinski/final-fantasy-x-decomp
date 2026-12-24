@@ -336,6 +336,7 @@ void cross_cleave_scene_task(void **arg)
     EgoVec *p11e0 = g_target_hit_scales;
     EgoStdMat *o17b0 = g_target_hit_mats;
     u8 (*p1da0)[0x100] = g_target_hit_parts;
+    EgoIVec *spinRot = &g_caster_rot - 1;
     float *mA0 = (float *)&g_scene_mats[0].mA0[0];
     float v0[4];
     float v1[4];
@@ -490,13 +491,7 @@ top:
             call_7d80(&g_bg_light, 0, 0.02f, 1.0f);
             ctx->state++;
         }
-        {
-            u8 *h = (u8 *)0x01B00000;
-            EgoIVec *p;
-            __asm__("" : "+r"(h)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p = (EgoIVec *)(h + 0x0E40);
-            p->v.y -= 0x1000;
-        }
+        spinRot->v.y -= 0x1000;
         break;
     }
 

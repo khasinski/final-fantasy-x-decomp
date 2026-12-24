@@ -35,7 +35,7 @@ void TOTextScrollTick(struct TOMsgWindow *m);
 int AtelGetHyoukaMenuEnable(void);
 void TOTransTextureMenu(void);
 void TOSeqBuffFlashScene(int i);
-void TkMenuStart(int a);
+void TkMenuStart(int request);
 void TOSwapInternationalMessageWindow(void);
 extern s32 g_TOMenuOpenEnglish;
 

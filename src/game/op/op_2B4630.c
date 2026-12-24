@@ -11,7 +11,7 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/oef2.h"
 
-void *op_shape_entry_link(u8 *resource, int index);
+void *op_shape_entry_link(HeapCfg *resource, int index);
 
 extern char g_OpOef2SetAlignErrMsg[];
 void DebugPrintf(char *fmt, ...);
@@ -289,7 +289,7 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int oldTexture, int oldClut, int newTextu
                 }
             }
             for (j = 0; j < particle->animationCount; j++) {
-                object = op_shape_entry_link((u8 *)particle, j);
+                object = op_shape_entry_link(particle, j);
                 if (object != 0) {
                     EE_PROTO(int (*)(), op_shape_tex0_remap)(object, oldTexture, oldClut, newTexture, newClut);
                 }

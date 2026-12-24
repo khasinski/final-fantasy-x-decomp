@@ -13,7 +13,7 @@
 /*   OPU_POS_DELTA(dst, a, b)              dst.xyz = b->pos - a->pos, dst.w = 1
  *                                         DEBT(REG): clobbers beyond the text: $3 (opu_local_etc)
  *   OPU_SET_TRANSLATION(m, sub)           fourth row of m = (sub->pos.xyz, 1)
- *   OPU_LERP_BONES(sub, th, t, tmp)       sub->params[1].xyz = (th->mC0[0] + (th->mC0[1] - th->mC0[0]) * t) * 16
+ *   OPU_LERP_BONES(sub, th, t, tmp)       sub->params[1].xyz = (th->drawMatrix[0] + (th->drawMatrix[1] - th->drawMatrix[0]) * t) * 16
  *   OPU_VELOCITY_FROM_POINT(sub, p)       sub->velocity[1].xyz = (sub->pos - p) * 16
  *   OPU_LENGTH_XYZ(th)                    result vector 1 .x = length of result vector 0 .xyz; y, z, w hold no useful value
  *   OPU_NORMALIZE_BASIS(m)                the xyz of rows 0-2 of m are divided by their length; their w is left over
@@ -171,7 +171,7 @@ static inline void vu0m_normalize_basis(void *m)
 }
 #define OPU_POS_DELTA(dst, a, b) (vu0m_sub(dst, (b)->pos, (a)->pos, 3), ((float *)(dst))[3] = 1.0f)
 #define OPU_SET_TRANSLATION(m, sub) (vu0m_copy((u8 *)(m) + 0x30, (sub)->pos), ((float *)(m))[15] = 1.0f)
-#define OPU_LERP_BONES(sub, th, t, tmp) vu0m_lerp_scaled((sub)->params[1].xyz, (th)->mC0[0], (th)->mC0[1], t, 16.0f)
+#define OPU_LERP_BONES(sub, th, t, tmp) vu0m_lerp_scaled((sub)->params[1].xyz, (th)->drawMatrix[0], (th)->drawMatrix[1], t, 16.0f)
 #define OPU_VELOCITY_FROM_POINT(sub, p) \
     vu0m_store3((sub)->velocity[1].xyz, vu0m_scalev(vu0m_subv(vu0m_load((sub)->pos), vu0m_load(p), 3), 16.0f, 3))
 #define OPU_LENGTH_XYZ(th) ((th)->result.vectors[1].x = vu0m_len3v(vu0m_load(&(th)->result)))

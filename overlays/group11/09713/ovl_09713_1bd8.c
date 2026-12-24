@@ -4,12 +4,13 @@
  */
 #include "common.h"
 #include "externs.h"
+extern char g_msg_s1_spirit_close[];
 
 
 
 int yu_yevon_s1_spirit_close(void *o)
 {
-    func_01B020A0(D_01B02B78, g_effect_frame);
+    effect_debug_log(g_msg_s1_spirit_close, g_effect_frame);
     g_PppCurrentHeapMgr = g_particle_heap_mgr;
     _pppAllFreePObject(o);
     return 1;

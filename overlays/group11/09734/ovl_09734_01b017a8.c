@@ -4,6 +4,7 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
+extern u8 g_particle_heap_mgr[];
 extern float g_reaper_pos[4];
 extern float g_target_root_pos[4];
 
@@ -30,6 +31,6 @@ int doom_finger_beam_part0_update(struct PppMngFull *slot)
     sceVu0MulMatrix(g_pppWorldMatrix, look_mtx, scale_mtx);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = D_01B00800;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     return _pppRunPart(slot, PARTICLE_STEP_CALLBACKS) == 0;
 }

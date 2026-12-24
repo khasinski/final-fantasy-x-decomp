@@ -1,6 +1,7 @@
 #include "vu0.h"
 #include "paired_scene.h"
 #include "animated_particle_slot.h"
+#include "ffx/mdc_model.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u64;
@@ -12,15 +13,8 @@ typedef struct Emitter6B70 {
     s32 timer;                /* 0x2C */
 } Emitter6B70;
 
-typedef struct Res300 {
-    u8 pad00[0x10];
-    u8 sub10[0x10];
-    u8 sub20[0x10];
-    u8 sub30[0x10];
-} Res300;
-
 extern Scene9478 *g_scene;
-extern Res300 *g_blade_mdc;
+extern MdcHdr *g_blade_mdc;
 extern u8 g_particle_mgr[];
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
@@ -28,12 +22,12 @@ extern struct Oef2Hdr g_effect_oef2_data;
 extern void zanmato_get_blade_tip_pos(float *out);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
-extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, void *a3);
-extern void effect_color_flash_start(void *a0, s32 a1);
-extern void effect_screen_fade_gray_start(void *a0, s32 a1, s32 a2, float f12, float f13);
+extern void particle_mgr_start(void *mgr, void *particle, s32 index, s32 delay, s32 trigger, s32 onFrame, float scale);
+extern void effect_target_get_bone_pos(s32 idx, s32 bone, s32 offset, void *out);
+extern void effect_color_flash_start(void *flash, s32 duration);
+extern void effect_screen_fade_gray_start(void *fade, s32 frames, s32 delay, float from, float to);
 
-extern void *effect_target_get_handle(s32 a0);
+extern void *effect_target_get_handle(s32 idx);
 extern void effect_gs_set_test_gequal_zbuf_clamp(void);
 extern void mtx_rot_zxy(float (*)[4], float *);
 extern void effect_get_light_color_mtx(void *);
@@ -95,21 +89,21 @@ void zanmato_blade_sparks_cb(Emitter6B70 *em)
 
 void zanmato_slash_flash_start(void)
 {
-    Scene9478 *g = g_scene;
-    ParticlePoseView *particle = &g->scene.particles.poses[5];
+    Scene9478 *work = g_scene;
+    ParticlePoseView *particle = &work->scene.particles.poses[5];
     ColorTrack *color_flash;
 
     particle_mgr_start(g_particle_mgr, particle, 5, 0, 0, 0, 0.006f);
-    particle->rotation[1] = g->scene.heading;
+    particle->rotation[1] = work->scene.heading;
     effect_target_get_bone_pos(-1, 76, 0, particle->translation);
 
-    particle = &g->scene.particles.poses[9];
+    particle = &work->scene.particles.poses[9];
     particle_mgr_start(g_particle_mgr, particle, 9, 60, 0, 0, 0.03f);
-    COPY_VEC(particle->translation, g->scene.origin.f);
+    COPY_VEC(particle->translation, work->scene.origin.f);
     particle->translation[1] -= 0.5f;
-    particle->rotation[1] = g->scene.heading;
+    particle->rotation[1] = work->scene.heading;
 
-    color_flash = &g->scene.effects.screen.flashes[0];
+    color_flash = &work->scene.effects.screen.flashes[0];
     color_flash->start[3] = 128;
     color_flash->start[2] = 128;
     color_flash->start[1] = 128;
@@ -122,21 +116,21 @@ void zanmato_slash_flash_start(void)
     color_flash->blend = 72;
     color_flash->fix = 0;
     effect_color_flash_start(color_flash, 20);
-    effect_screen_fade_gray_start(&g->scene.effects.screen.fades[1], 30, 0, 0.7f, 0.5f);
+    effect_screen_fade_gray_start(&work->scene.effects.screen.fades[1], 30, 0, 0.7f, 0.5f);
 }
 
 void zanmato_blade_draw_task(void)
 {
-    float m00[4][4];          /* sp+0x00 */
-    float m40[4][4];          /* sp+0x40 */
-    float m80[4][4];          /* sp+0x80 */
-    float mC0[4][4];          /* sp+0xC0 */
-    float m100[4][4];         /* sp+0x100 */
-    u8 st140[0x40];           /* sp+0x140 */
-    float v180[4];            /* sp+0x180 */
-    Scene9478 *g = g_scene;
+    float bladeMatrix[4][4];
+    float reflectionMatrix[4][4];
+    float envMatrix[4][4];
+    float textureMatrix[4][4];
+    float normalMatrix[4][4];
+    u8 lightColors[0x40];
+    float offset[4];
+    Scene9478 *work = g_scene;
     void *chr_handle = effect_target_get_handle(0);
-    Res300 *res;
+    MdcHdr *blade;
     u64 *tex;
 
     Ch_TextureSetImageBase(chr_handle, -1, 15360);
@@ -146,68 +140,68 @@ void zanmato_blade_draw_task(void)
     sceGsSyncPath(0, 0);
     effect_gs_set_test_gequal_zbuf_clamp();
 
-    g->scene.offsetY -= 0.08f;
-    g->scene.offsetZ -= 0.004f;
-    if (g->scene.spinDelay > 0) {
-        g->scene.spinDelay--;
-    } else if (g->scene.spinFrames > 0) {
-        g->scene.spinFrames--;
-        wrap_angle(&g->scene.angle, 0.031415928f);
+    work->scene.offsetY -= 0.08f;
+    work->scene.offsetZ -= 0.004f;
+    if (work->scene.spinDelay > 0) {
+        work->scene.spinDelay--;
+    } else if (work->scene.spinFrames > 0) {
+        work->scene.spinFrames--;
+        wrap_angle(&work->scene.angle, 0.031415928f);
     }
 
-    v180[0] = 0.0f;
-    v180[1] = -g->scene.offsetY;
-    v180[2] = -g->scene.offsetZ;
-    v180[3] = 1.0f;
-    sceVu0UnitMatrix(m00);
-    mtx_rot_zxy(m00, g->scene.poses[1].rotation.f);
-    sceVu0ApplyMatrix(v180, m00, v180);
+    offset[0] = 0.0f;
+    offset[1] = -work->scene.offsetY;
+    offset[2] = -work->scene.offsetZ;
+    offset[3] = 1.0f;
+    sceVu0UnitMatrix(bladeMatrix);
+    mtx_rot_zxy(bladeMatrix, work->scene.poses[1].rotation.f);
+    sceVu0ApplyMatrix(offset, bladeMatrix, offset);
     {
         float half = 0.5f;
-        VU0_SCALE_XYZW_VF1_INPLACE(v180, half);
+        VU0_SCALE_XYZW_VF1_INPLACE(offset, half);
     }
-    VU0_ADD_XYZ_INPLACE(g->scene.transforms[1].m[3], v180);
+    VU0_ADD_XYZ_INPLACE(work->scene.transforms[1].m[3], offset);
 
-    v180[0] = 0.0f;
-    v180[1] = g->scene.offsetY;
-    v180[2] = g->scene.offsetZ;
-    v180[3] = 1.0f;
-    sceVu0UnitMatrix(m00);
-    mtx_rot_zxy(m00, g->scene.poses[1].rotation.f);
-    sceVu0ApplyMatrix(v180, m00, v180);
-    sceVu0CopyMatrix(m00, g->scene.transforms[1].m);
-    VU0_ADD_XYZ_INPLACE(m00[3], v180);
+    offset[0] = 0.0f;
+    offset[1] = work->scene.offsetY;
+    offset[2] = work->scene.offsetZ;
+    offset[3] = 1.0f;
+    sceVu0UnitMatrix(bladeMatrix);
+    mtx_rot_zxy(bladeMatrix, work->scene.poses[1].rotation.f);
+    sceVu0ApplyMatrix(offset, bladeMatrix, offset);
+    sceVu0CopyMatrix(bladeMatrix, work->scene.transforms[1].m);
+    VU0_ADD_XYZ_INPLACE(bladeMatrix[3], offset);
 
-    res = g_blade_mdc;
-    effect_get_light_color_mtx(st140);
+    blade = g_blade_mdc;
+    effect_get_light_color_mtx(lightColors);
     {
-        void *sub10 = res->sub10;
-        sceVu0UnitMatrix(m100);
-        mtx_rot_zxy(m100, g->scene.poses[0].rotation.f);
+        void *first = &blade->entries[0];
+        sceVu0UnitMatrix(normalMatrix);
+        mtx_rot_zxy(normalMatrix, work->scene.poses[0].rotation.f);
 
-        mesh_draw_lit_entry(chr_handle, sub10, g->scene.transforms[1].m, m100, st140, 128);
-        mesh_draw_lit_entry(chr_handle, res->sub20, m00, m100, st140, 128);
-        mesh_draw_lit_entry(chr_handle, res->sub30, m00, m100, st140, 128);
+        mesh_draw_lit_entry(chr_handle, first, work->scene.transforms[1].m, normalMatrix, lightColors, 128);
+        mesh_draw_lit_entry(chr_handle, &blade->entries[1], bladeMatrix, normalMatrix, lightColors, 128);
+        mesh_draw_lit_entry(chr_handle, &blade->entries[2], bladeMatrix, normalMatrix, lightColors, 128);
     }
     effect_gs_restore_test_zbuf_nowait();
     effect_gs_set_overlay_blend_state();
 
-    sceVu0UnitMatrix(m40);
-    sceVu0RotMatrixX(m40, m40, -1.5707964f);
-    sceVu0RotMatrixY(m40, m40, 1.5707964f);
-    m40[3][0] = 1400.0f;
-    m40[3][1] = -900.0f - g->scene.offsetY * 80.0f;
-    m40[3][2] = -420.0f;
+    sceVu0UnitMatrix(reflectionMatrix);
+    sceVu0RotMatrixX(reflectionMatrix, reflectionMatrix, -1.5707964f);
+    sceVu0RotMatrixY(reflectionMatrix, reflectionMatrix, 1.5707964f);
+    reflectionMatrix[3][0] = 1400.0f;
+    reflectionMatrix[3][1] = -900.0f - work->scene.offsetY * 80.0f;
+    reflectionMatrix[3][2] = -420.0f;
 
-    sceVu0UnitMatrix(m80);
-    mtx_rot_zxy(m80, g->scene.poses[1].rotation.f);
-    sceVu0UnitMatrix(mC0);
-    sceVu0RotMatrixY(mC0, mC0, g->scene.angle);
+    sceVu0UnitMatrix(envMatrix);
+    mtx_rot_zxy(envMatrix, work->scene.poses[1].rotation.f);
+    sceVu0UnitMatrix(textureMatrix);
+    sceVu0RotMatrixY(textureMatrix, textureMatrix, work->scene.angle);
 
     {
-        Res300 *res2 = g_blade_mdc;
+        MdcHdr *blade2 = g_blade_mdc;
         tex = (u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 11);
-        zanmato_draw_blade_reflection(chr_handle, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
+        zanmato_draw_blade_reflection(chr_handle, &blade2->entries[2], bladeMatrix, reflectionMatrix, envMatrix, textureMatrix, *tex, 96, 80.0f);
     }
     effect_gs_restore_test_zbuf();
 

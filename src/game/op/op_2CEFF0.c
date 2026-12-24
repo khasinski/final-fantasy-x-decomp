@@ -92,16 +92,17 @@ typedef struct OpTim2Pic {
     u16 gsTex0Mid;
     u32 gsTex0Hi;
     u64 gsTex1;
-    u8 b28;
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
+    /* The four bytes of GsRegs hold a place in GS memory instead, in units of 16 pixels as in Oef2Texture. */
+    u8 bufferWidth;
+    u8 pad29;
+    u8 x;
+    u8 y;
     u32 gsTexClut;
 } OpTim2Pic;
 
 typedef struct OpTim2 {
     u8 fileHdr[0xF];
-    u8 bF;
+    u8 hasPlacement; /* last reserved byte of the file header: use bufferWidth, x and y of the picture */
     OpTim2Pic pic;
     u8 data[1];
 } OpTim2;
@@ -110,8 +111,8 @@ extern u8 g_OpTim2PsmTable[];
 
 void op_tim2_upload(OpTim2 *tim2)
 {
-    GsLoadImage li1 __attribute__((aligned(16)));
-    GsLoadImage li2 __attribute__((aligned(16)));
+    GsLoadImage imageLoad __attribute__((aligned(16)));
+    GsLoadImage clutLoad __attribute__((aligned(16)));
     OpTim2Pic *pic = &tim2->pic;
     u8 *data;
     int bw;
@@ -120,21 +121,21 @@ void op_tim2_upload(OpTim2 *tim2)
         int psm = g_OpTim2PsmTable[pic->imageType];
         int tbp = pic->gsTex0Lo & 0x3FFF;
 
-        tim2->bF = 0x6F;
-        bw = pic->b28;
-        sceGsSetDefLoadImage(&li1, tbp, bw / 4, psm,
-                      pic->b2A << 4, pic->b2B << 4, pic->width, pic->height);
+        tim2->hasPlacement = 0x6F;
+        bw = pic->bufferWidth;
+        sceGsSetDefLoadImage(&imageLoad, tbp, bw / 4, psm,
+                      pic->x << 4, pic->y << 4, pic->width, pic->height);
         data = tim2->data;
         sceGsSyncPath(0, 0);
         FlushCache(0);
-        sceGsExecLoadImage(&li1, data);
+        sceGsExecLoadImage(&imageLoad, data);
     }
     if (pic->clutSize != 0) {
-        sceGsSetDefLoadImage(&li2, (pic->gsTex0Hi >> 5) & 0x3FFF, 1, g_OpTim2PsmTable[pic->clutType],
+        sceGsSetDefLoadImage(&clutLoad, (pic->gsTex0Hi >> 5) & 0x3FFF, 1, g_OpTim2PsmTable[pic->clutType],
                       0, 0, 0x10, (s16)(pic->clutSize / 64));
         sceGsSyncPath(0, 0);
         FlushCache(0);
-        sceGsExecLoadImage(&li2, data + pic->imageSize);
+        sceGsExecLoadImage(&clutLoad, data + pic->imageSize);
     }
 }
 
@@ -160,14 +161,14 @@ typedef struct OpClutTransfer {
     OpChain10 reference;
 } OpClutTransfer;
 
-void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
+void op_clut_dma_upload(u8 *palettes, int paletteCount, int tbp_, int flushTextures)
 {
-    int n = n_;
+    int n = paletteCount;
     u16 tbp = tbp_;
     u_long128 unused[12];
     Qword *buf;
     OpClutTransfer *p;
-    u32 k;
+    u32 word;
     int i;
 
     if (n < 0x11) {
@@ -176,11 +177,11 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
         p = (OpClutTransfer *)&buf[16];
         /* DEBT(ORDER): Keep p live here to preserve the original instruction order. */
         __asm__("" : "+r"(p));
-        k = 0x30000005;
-        p->count.tag = k;
-        k = 0x80000000;
-        k = (u32)(uptr)buf - k;
-        p->count.next = (void *)(uptr)k;
+        word = 0x30000005;
+        p->count.tag = word;
+        word = 0x80000000;
+        word = (u32)(uptr)buf - word;
+        p->count.next = (void *)(uptr)word;
         p = (OpClutTransfer *)&buf[17];
         /* DEBT(ORDER): Keep p live here to preserve the original instruction order. */
         __asm__("");
@@ -189,8 +190,8 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
             u_long128 q;
 
             MMI_SQ_ZERO(0, p);
-            k = 0x10000003;
-            p->count.tag = k;
+            word = 0x10000003;
+            p->count.tag = word;
             q = buf[1].ul128;
             p->gif.tag = 0x1000000000008001ULL;
             p->buffer.quad = q;
@@ -198,31 +199,30 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
             p->buffer.bitblt.destination = tbp;
             p->image.ul128 = buf[5].ul128;
             MMI_SQ_ZERO(0x40, p);
-            k = 0x30000040;
-            p->reference.tag = k;
+            word = 0x30000040;
+            p->reference.tag = word;
             ORD(p);
-            p->reference.next = addr;
+            p->reference.next = palettes;
             ORD(p);
             tbp += 4;
-            addr += 0x400;
+            palettes += 0x400;
             p++;
         }
         MMI_SQ_ZERO(0, p);
         p->count.tag = 0x70000000;
         {
-            volatile u32 *r; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-            u32 v;
+            volatile u32 *chcr; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+            u32 busy;
         wait:
-            r = (volatile u32 *)0x1000A000; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-            v = *r;
-            v &= 0x100;
-            MIPS_NOP();
-            if (v != 0) {
+            chcr = &GIF_CHCR;
+            busy = *chcr;
+            busy &= 0x100;
+            if (busy != 0) {
                 goto wait; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
         OP_GIF_DMA_KICK(buf);
-        if (flag != 0) {
+        if (flushTextures != 0) {
             sceGsSyncPath(0, 0);
             op_texflush();
         }
@@ -241,9 +241,9 @@ extern char g_OpAllRegDumpLabel[];
 void op_texflush(void);
 void func_002EA328(int) __attribute__((noreturn));
 
-void op_oef2_texture_load(Oef2Texture *t, int flag)
+void op_oef2_texture_load(Oef2Texture *tex, int flushTextures)
 {
-    u_long128 li[6];
+    u_long128 load[6];
     /* the declaration order of these locals (and of src/dbp below) decides register and spill-slot numbering */
     int x;
     int y;
@@ -252,7 +252,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
     int bw;
     int w;
 
-    if (t->data == 0) {
+    if (tex->data == 0) {
         /* debug register dump to the scratchpad (one instruction per macro) */
         u32 *dump = (u32 *)0x70003F00;
         MIPS_DUMP_GPRS(dump);
@@ -264,28 +264,28 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
         op_dump_words_128(dump, g_OpAllRegDumpLabel);
         func_002EA328(1);
     }
-    w = t->width;
-    h = t->height;
-    tbp = t->header.halfwords[0] & 0x3FFF;
-    bw = t->bufferWidth << 4;
-    x = t->x;
-    y = t->y;
+    w = tex->width;
+    h = tex->height;
+    tbp = tex->header.halfwords[0] & 0x3FFF;
+    bw = tex->bufferWidth << 4;
+    x = tex->x;
+    y = tex->y;
     if (w * h <= 0x3FFFF) {
-        EE_PROTO(int (*)(void *, int, int, int, int, int, int, int), sceGsSetDefLoadImage)(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
+        EE_PROTO(int (*)(void *, int, int, int, int, int, int, int), sceGsSetDefLoadImage)(load, tbp, bw / 64, tex->format, x << 4, y << 4, (s16)w, (s16)h);
         FlushCache(0);
         sceGsSyncPath(0, 0);
-        sceGsExecLoadImage(li, DISC_PTR(u8, t->data));
+        sceGsExecLoadImage(load, DISC_PTR(u8, tex->data));
     } else {
         u8 *src;
         u16 dbp;
-        u16 ww;
+        u16 rowWidth;
         int i;
         int next;
         int lines;
 
         dbp = tbp;
-        src = DISC_PTR(u8, t->data);
-        ww = w;
+        src = DISC_PTR(u8, tex->data);
+        rowWidth = w;
 
         for (i = 0; i < h; i = next) {
             next = i + 0x100;
@@ -293,16 +293,16 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
             if (h >= next) {
                 lines = 0x100;
             }
-            sceGsSetDefLoadImage(li, (s16)dbp, bw / 64, t->format, (u32)(x << 20) >> 16, 0, (s16)w, (s16)lines);
+            sceGsSetDefLoadImage(load, (s16)dbp, bw / 64, tex->format, (u32)(x << 20) >> 16, 0, (s16)w, (s16)lines);
             FlushCache(0);
             sceGsSyncPath(0, 0);
-            sceGsExecLoadImage(li, src);
-            src += ww << 8;
+            sceGsExecLoadImage(load, src);
+            src += rowWidth << 8;
             sceGsSyncPath(0, 0);
-            dbp += ww;
+            dbp += rowWidth;
         }
     }
-    if (flag != 0) {
+    if (flushTextures != 0) {
         sceGsSyncPath(0, 0);
         op_texflush();
     }
@@ -310,13 +310,13 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
 
 
 extern char g_OpOef2ClutLoadErrMsg[];
-void op_oef2_clut_load(Oef2Clut *p, int a)
+void op_oef2_clut_load(Oef2Clut *clut, int flushTextures)
 {
-    if (p->data == 0) {
+    if (clut->data == 0) {
         DebugPrintf(g_OpOef2ClutLoadErrMsg);
         func_002EA328(1);
     }
-    op_clut_dma_upload(DISC_PTR(u8, p->data), p->paletteCount, p->address, a);
+    op_clut_dma_upload(DISC_PTR(u8, clut->data), clut->paletteCount, clut->address, flushTextures);
 }
 
 int op_oef2_tex_pos_replace(Oef2Texture *tex, int value)
@@ -339,21 +339,21 @@ int op_oef2_tex_pos_set(Oef2Texture *tex, int value)
     return v;
 }
 
-u16 op_oef2_clut_change(Oef2Clut *clut, s32 value)
+u16 op_oef2_clut_change(Oef2Clut *clut, s32 address)
 {
     u16 previous = clut->address;
-    clut->address = value & 0x3FFF;
+    clut->address = address & 0x3FFF;
     clut->relocated = 1;
     return previous;
 }
 
-s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 arg1)
+s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 address)
 {
-    u16 address = (arg1 & 0x3FFF) + (clut->address & 0x3C);
+    u16 newAddress = (address & 0x3FFF) + (clut->address & 0x3C);
 
-    clut->address = address;
+    clut->address = newAddress;
     clut->relocated = 1;
-    return address;
+    return newAddress;
 }
 
 /* Texel (a, b) of the texture as the texture coordinates (s, t, 1, 0). TW and TH in tex0 are the logarithms of the size. */
@@ -476,7 +476,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
 }
 
 
-void op_packet_add_ot_main(void *pkt, int a1, int a2, int a3);
+void op_packet_add_ot_main(void *pkt, int qwc, int prio, int unused);
 
 /* One image upload: the transfer registers inline, the pixels by reference. */
 typedef struct OpTim2Upload {
@@ -488,7 +488,7 @@ typedef struct OpTim2Upload {
     /* 0x78 */ u32 sourcePad[2];
 } OpTim2Upload;
 
-void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
+void *op_tim2_upload_packet(u8 *pkt, int prio, OpTim2 *tim2, s16 tbp, s16 cbp)
 {
     OpTim2Pic *pic = &tim2->pic;
     OpTim2Upload *cur = (OpTim2Upload *)pkt;
@@ -521,10 +521,10 @@ void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
         cur->sourceAddress = (u32)(uptr)clut;
         cur++;
     }
-    if (tim2->bF != 0) {
-        x = pic->b2A << 4;
-        y = pic->b2B << 4;
-        bw = pic->b28 << 4;
+    if (tim2->hasPlacement != 0) {
+        x = pic->x << 4;
+        y = pic->y << 4;
+        bw = pic->bufferWidth << 4;
         w = (u16)pic->width;
         h = (u16)pic->height;
     } else {
@@ -542,17 +542,17 @@ void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
         cur->sourceAddress = (u32)(uptr)data;
         cur->sourceTag = tag;
     }
-    op_packet_add_ot_main(pkt, 1, a1, 0);
+    op_packet_add_ot_main(pkt, 1, prio, 0);
     cur++;
     MMI_SQ_ZERO(0, pkt);
     ((OpTim2Upload *)pkt)->dmaTag = 0x10000006;
-    op_packet_add_ot_main(cur, 1, a1, 0);
+    op_packet_add_ot_main(cur, 1, prio, 0);
     return &cur->image;
 }
 
 extern u8 g_OpPsmBlockSizeTable[];
 
-int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
+int op_oef2_tex_clut_ovl_add(void *resource, int mask, int kind)
 {
     Oef2ResidentSet *slots = &g_OpOef2TexClutOvlSet;
     int tbp0, x0, y0, bw0, w0, h0, psm0;
@@ -562,20 +562,20 @@ int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
     int found;
 
     if (kind == OEF2_TEXTURE) {
-        Oef2Texture *p = arg0;
-        x0 = p->x << 4;
-        y0 = p->y << 4;
-        bw0 = p->bufferWidth << 4;
-        w0 = p->width - 1;
-        h0 = p->height - 1;
-        psm0 = p->format;
-        tbp0 = p->header.word & 0x3FFF;
+        Oef2Texture *added = resource;
+        x0 = added->x << 4;
+        y0 = added->y << 4;
+        bw0 = added->bufferWidth << 4;
+        w0 = added->width - 1;
+        h0 = added->height - 1;
+        psm0 = added->format;
+        tbp0 = added->header.word & 0x3FFF;
     } else {
-        Oef2Clut *p = arg0;
-        psm0 = p->format;
+        Oef2Clut *added = resource;
+        psm0 = added->format;
         x0 = 0;
         y0 = 0;
-        tbp0 = p->address;
+        tbp0 = added->address;
         bw0 = 16;
         w0 = 15;
         h0 = 15;
@@ -591,23 +591,23 @@ int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
             int tbp1_end;
 
             if (slots->kinds[i] == OEF2_TEXTURE) {
-                Oef2Texture *q = slots->resources[i];
-                tbp1 = q->header.word & 0x3FFF;
-                x1 = q->x << 4;
-                y1 = q->y << 4;
-                bw1 = q->bufferWidth << 4;
-                w1 = q->width - 1;
-                h1 = q->height - 1;
-                psm1 = q->format;
+                Oef2Texture *present = slots->resources[i];
+                tbp1 = present->header.word & 0x3FFF;
+                x1 = present->x << 4;
+                y1 = present->y << 4;
+                bw1 = present->bufferWidth << 4;
+                w1 = present->width - 1;
+                h1 = present->height - 1;
+                psm1 = present->format;
             } else {
-                Oef2Clut *q = slots->resources[i];
+                Oef2Clut *present = slots->resources[i];
                 x1 = 0;
                 y1 = 0;
                 bw1 = 16;
                 w1 = 15;
-                psm1 = q->format;
+                psm1 = present->format;
                 h1 = 15;
-                tbp1 = q->address;
+                tbp1 = present->address;
             }
 
             tbp1_end = tbp1 + ((bw1 * h1 * g_OpPsmBlockSizeTable[psm1]) / 4096) - 1;
@@ -633,7 +633,7 @@ int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
             slots->kinds[dst] = slots->kinds[i];
             slots->resources[dst] = slots->resources[i];
             dst++;
-            if (slots->resources[i] == arg0) {
+            if (slots->resources[i] == resource) {
                 found++;
             }
         }
@@ -654,127 +654,127 @@ int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
 
     slots->masks[dst] = mask;
     slots->kinds[dst] = kind;
-    slots->resources[dst] = arg0;
+    slots->resources[dst] = resource;
     slots->limit = dst + 1;
     return dst;
 }
 
-int op_oef2_tex_cue(Oef2Texture *p, int mask)
+int op_oef2_tex_cue(Oef2Texture *tex, int mask)
 {
-    Oef2UploadQueue *q;
-    u16 cnt;
-    int idx;
+    Oef2UploadQueue *queue;
+    u16 count;
+    int slot;
     u32 tbp;
 
-    if (p == 0) {
+    if (tex == 0) {
         return -1;
     }
-    if (p->data == 0) {
+    if (tex->data == 0) {
         return -1;
     }
-    tbp = p->header.word & 0x3FFF;
+    tbp = tex->header.word & 0x3FFF;
     if ((tbp < 0x3800 || tbp >= 0x3C00) && g_OpTexVdispLoadTrigger != 0) {
-        if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_TEXTURE) < 0) {
+        if (op_oef2_tex_clut_ovl_add(tex, mask, OEF2_TEXTURE) < 0) {
             return -1;
         }
     } else {
-        q = &g_OpOef2CueRing;
-        cnt = q->count;
-        if (cnt >= OEF2_QUEUE_CAPACITY) {
+        queue = &g_OpOef2CueRing;
+        count = queue->count;
+        if (count >= OEF2_QUEUE_CAPACITY) {
             return -1;
         }
-        q->count = cnt + 1;
-        idx = (q->head + cnt) & (OEF2_QUEUE_CAPACITY - 1);
-        q->textures[idx] = p;
-        q->palettes[idx] = 0;
-        q->masks[idx] = mask;
+        queue->count = count + 1;
+        slot = (queue->head + count) & (OEF2_QUEUE_CAPACITY - 1);
+        queue->textures[slot] = tex;
+        queue->palettes[slot] = 0;
+        queue->masks[slot] = mask;
     }
     return 0;
 }
 
-int op_oef2_clut_cue(Oef2Clut *p, int mask)
+int op_oef2_clut_cue(Oef2Clut *clut, int mask)
 {
-    Oef2UploadQueue *q;
-    u16 cnt;
-    int idx;
+    Oef2UploadQueue *queue;
+    u16 count;
+    int slot;
 
-    if (p == 0) {
+    if (clut == 0) {
         return -1;
     }
-    if (p->data == 0) {
+    if (clut->data == 0) {
         return -1;
     }
-    if ((u16)(p->address - 0x3800) >= 0x400 && g_OpTexVdispLoadTrigger != 0) {
-        if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_CLUT) < 0) {
+    if ((u16)(clut->address - 0x3800) >= 0x400 && g_OpTexVdispLoadTrigger != 0) {
+        if (op_oef2_tex_clut_ovl_add(clut, mask, OEF2_CLUT) < 0) {
             return -1;
         }
     } else {
-        q = &g_OpOef2CueRing;
-        cnt = q->count;
-        if (cnt >= OEF2_QUEUE_CAPACITY) {
+        queue = &g_OpOef2CueRing;
+        count = queue->count;
+        if (count >= OEF2_QUEUE_CAPACITY) {
             return -1;
         }
-        q->count = cnt + 1;
-        idx = (q->head + cnt) & (OEF2_QUEUE_CAPACITY - 1);
-        q->textures[idx] = 0;
-        q->palettes[idx] = p;
-        q->masks[idx] = mask;
+        queue->count = count + 1;
+        slot = (queue->head + count) & (OEF2_QUEUE_CAPACITY - 1);
+        queue->textures[slot] = 0;
+        queue->palettes[slot] = clut;
+        queue->masks[slot] = mask;
     }
     return 0;
 }
 
-int op_oef2_tex_clut_cue_multi(Oef2Hdr *p, u16 start, u16 end, int mask)
+int op_oef2_tex_clut_cue_multi(Oef2Hdr *resource, u16 start, u16 end, int mask)
 {
-    u16 end1;
-    u16 end2;
+    u16 textureEnd;
+    u16 clutEnd;
     int i;
 
-    if (p->cnt[2] == 0 && p->cnt[3] == 0) {
+    if (resource->cnt[2] == 0 && resource->cnt[3] == 0) {
         return 0;
     }
-    end1 = end + 1;
-    end2 = end + 1;
-    if (end1 >= p->cnt[2]) {
-        end1 = p->cnt[2];
+    textureEnd = end + 1;
+    clutEnd = end + 1;
+    if (textureEnd >= resource->cnt[2]) {
+        textureEnd = resource->cnt[2];
     }
-    if (end2 >= p->cnt[3]) {
-        end2 = p->cnt[3];
+    if (clutEnd >= resource->cnt[3]) {
+        clutEnd = resource->cnt[3];
     }
-    for (i = start; i < end1; i++) {
-        op_oef2_tex_cue(op_oef2_a_get(p, 2, i), mask);
+    for (i = start; i < textureEnd; i++) {
+        op_oef2_tex_cue(op_oef2_a_get(resource, 2, i), mask);
     }
-    for (i = start; i < end2; i++) {
-        op_oef2_clut_cue(op_oef2_a_get(p, 3, i), mask);
+    for (i = start; i < clutEnd; i++) {
+        op_oef2_clut_cue(op_oef2_a_get(resource, 3, i), mask);
     }
     NO_RESULT;
 }
 
 void op_oef2_tex_clut_cue_loop(void)
 {
-    Oef2UploadQueue *q = &g_OpOef2CueRing;
-    u16 base;
+    Oef2UploadQueue *queue = &g_OpOef2CueRing;
+    u16 head;
     u16 i;
     int total;
 
-    if (q->count != 0) {
+    if (queue->count != 0) {
         total = 0;
-        base = q->head;
-        for (i = 0; i < q->count;) {
-            u16 idx = (base + i) % OEF2_QUEUE_CAPACITY;
-            Oef2Texture *tex = q->textures[idx];
+        head = queue->head;
+        for (i = 0; i < queue->count;) {
+            u16 slot = (head + i) % OEF2_QUEUE_CAPACITY;
+            Oef2Texture *tex = queue->textures[slot];
             Oef2Clut *clut;
 
             if (tex != 0) {
                 op_oef2_texture_load(tex, 1);
-                q->textures[idx] = 0;
-                q->masks[idx] = 0;
+                queue->textures[slot] = 0;
+                queue->masks[slot] = 0;
                 total += tex->size;
             }
-            clut = q->palettes[idx];
+            clut = queue->palettes[slot];
             if (clut != 0) {
                 op_oef2_clut_load(clut, 1);
-                q->palettes[idx] = 0;
-                q->masks[idx] = 0;
+                queue->palettes[slot] = 0;
+                queue->masks[slot] = 0;
                 total += clut->size16 * 16;
             }
             i++;
@@ -782,65 +782,65 @@ void op_oef2_tex_clut_cue_loop(void)
                 break;
             }
         }
-        q->count -= i;
-        q->head = (base + i) % OEF2_QUEUE_CAPACITY;
+        queue->count -= i;
+        queue->head = (head + i) % OEF2_QUEUE_CAPACITY;
     }
 }
 
 int op_oef2_tex_clut_cue_check(int mask)
 {
-    Oef2UploadQueue *q = &g_OpOef2CueRing;
-    u16 cnt = q->count;
-    u16 base = q->head;
+    Oef2UploadQueue *queue = &g_OpOef2CueRing;
+    u16 count = queue->count;
+    u16 head = queue->head;
     u16 i;
 
-    for (i = 0; i < cnt; i++) {
-        if (q->masks[(u16)((base + i) % OEF2_QUEUE_CAPACITY)] & mask) {
+    for (i = 0; i < count; i++) {
+        if (queue->masks[(u16)((head + i) % OEF2_QUEUE_CAPACITY)] & mask) {
             return -1;
         }
     }
     return 0;
 }
 
-void op_oef2_tex_clut_cue_trans(int a)
+void op_oef2_tex_clut_cue_trans(int unusedMask)
 {
-    Oef2UploadQueue *q = &g_OpOef2CueRing;
+    Oef2UploadQueue *queue = &g_OpOef2CueRing;
     int i;
-    Oef2Clut **pb = q->palettes;
-    Oef2Texture **pa = q->textures;
-    u32 *pc = q->masks;
+    Oef2Clut **clutSlot = queue->palettes;
+    Oef2Texture **texSlot = queue->textures;
+    u32 *maskSlot = queue->masks;
 
-    for (i = 0; i < OEF2_QUEUE_CAPACITY; i++, pa++, pb++, pc++) {
-        Oef2Texture *va = *pa;
-        Oef2Clut *vb = *pb;
+    for (i = 0; i < OEF2_QUEUE_CAPACITY; i++, texSlot++, clutSlot++, maskSlot++) {
+        Oef2Texture *tex = *texSlot;
+        Oef2Clut *clut = *clutSlot;
 
-        if (va != 0) {
-            op_oef2_texture_load(va, 1);
+        if (tex != 0) {
+            op_oef2_texture_load(tex, 1);
         }
-        if (vb != 0) {
-            op_oef2_clut_load(vb, 1);
+        if (clut != 0) {
+            op_oef2_clut_load(clut, 1);
         }
-        *pa = 0;
-        *pb = 0;
-        *pc = 0;
+        *texSlot = 0;
+        *clutSlot = 0;
+        *maskSlot = 0;
     }
-    q->head = 0;
-    q->count = 0;
+    queue->head = 0;
+    queue->count = 0;
 }
 
 void op_oef2_tex_clut_ovl_trans(u32 mask)
 {
     if (g_OpTexVdispLoadTrigger != 0) {
-        Oef2ResidentSet *d = &g_OpOef2TexClutOvlSet;
+        Oef2ResidentSet *slots = &g_OpOef2TexClutOvlSet;
         int i;
 
-        if (d->limit != 0) {
-            for (i = 0; i < d->limit; i++) {
-                if (d->masks[i] & mask) {
-                    if (d->kinds[i] == OEF2_TEXTURE) {
-                        op_oef2_texture_load(d->resources[i], 1);
+        if (slots->limit != 0) {
+            for (i = 0; i < slots->limit; i++) {
+                if (slots->masks[i] & mask) {
+                    if (slots->kinds[i] == OEF2_TEXTURE) {
+                        op_oef2_texture_load(slots->resources[i], 1);
                     } else {
-                        op_oef2_clut_load(d->resources[i], 1);
+                        op_oef2_clut_load(slots->resources[i], 1);
                     }
                 }
             }
@@ -850,20 +850,20 @@ void op_oef2_tex_clut_ovl_trans(u32 mask)
 
 void op_oef2_tex_clut_ovl_clear(u32 mask)
 {
-    Oef2ResidentSet *d = &g_OpOef2TexClutOvlSet;
+    Oef2ResidentSet *slots = &g_OpOef2TexClutOvlSet;
     int last = -1;
     int i;
 
     for (i = 0; i < OEF2_QUEUE_CAPACITY; i++) {
-        if (d->masks[i] != 0) {
-            if (d->masks[i] & mask) {
-                d->masks[i] = 0;
+        if (slots->masks[i] != 0) {
+            if (slots->masks[i] & mask) {
+                slots->masks[i] = 0;
             } else {
                 last = i;
             }
         }
     }
-    d->limit = last + 1;
+    slots->limit = last + 1;
 }
 
 extern u8 g_OpFrameTexFullSize;
@@ -873,12 +873,12 @@ extern u8 g_OpFrameTexFullSize;
 
 void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
 {
-    int v;
+    int tbp;
 
     if (id >= 0) {
-        u_long128 *p = op_oef2_a_get(resource, 2, id);
-        out->quadwords[0] = p[0];
-        out->quadwords[1] = p[1];
+        u_long128 *texture = op_oef2_a_get(resource, 2, id);
+        out->quadwords[0] = texture[0];
+        out->quadwords[1] = texture[1];
         return;
     }
     if (g_OpFrameTexFullSize != 0) {
@@ -886,15 +886,15 @@ void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
             out->packed.tex0 = 0x264A21A00;
             out->texture.format = 10;
         } else {
-            v = g_GsEnvFrameEntry & 0x1FF;
+            tbp = g_GsEnvFrameEntry & 0x1FF;
             if (!(id & 1)) {
-                v <<= 5;
-            } else if (v != 0) {
-                v = 0;
+                tbp <<= 5;
+            } else if (tbp != 0) {
+                tbp = 0;
             } else {
-                v = 0xD00;
+                tbp = 0xD00;
             }
-            out->packed.tex0 = (0x24120000 | v) | 0x240000000;
+            out->packed.tex0 = (0x24120000 | tbp) | 0x240000000;
             out->texture.format = 1;
         }
         out->packed.origin = 0x20200000;
@@ -904,18 +904,18 @@ void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
         out->texture.pad19[0] = 0;
     } else {
         if (id == -0x8000) {
-            v = 0x1A00;
+            tbp = 0x1A00;
         } else {
-            v = g_GsEnvFrameEntry & 0x1FF;
+            tbp = g_GsEnvFrameEntry & 0x1FF;
             if (!(id & 1)) {
-                v <<= 5;
-            } else if (v != 0) {
-                v = 0;
+                tbp <<= 5;
+            } else if (tbp != 0) {
+                tbp = 0;
             } else {
-                v = 0xD00;
+                tbp = 0xD00;
             }
         }
-        out->packed.tex0 = (0x24020000 | v) | 0x1C0000000;
+        out->packed.tex0 = (0x24020000 | tbp) | 0x1C0000000;
         out->packed.origin = 0x8200000;
         out->packed.dimensions = 0x800200;
         out->texture.size = 0;
@@ -926,15 +926,15 @@ void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
 }
 
 
-void op_texinfo_copy(u_long128 *d, u_long128 *s)
+void op_texinfo_copy(u_long128 *dst, u_long128 *src)
 {
-    d[0] = s[0];
-    d[1] = s[1];
+    dst[0] = src[0];
+    dst[1] = src[1];
 }
 
-void op_clutinfo_copy(u_long128 *d, u_long128 *s)
+void op_clutinfo_copy(u_long128 *dst, u_long128 *src)
 {
-    d[0] = s[0];
+    dst[0] = src[0];
 }
 
 void op_et_battle_tex_load(void *buf) {
@@ -943,21 +943,21 @@ void op_et_battle_tex_load(void *buf) {
 extern u8 g_OpEtTexOef2[];
 
 void op_et_tex_load(void) {
-    u8 *base;
+    Oef2Hdr *base;
     int i;
 
     if (g_OpSysFlags.b[3] != 0) {
-        base = g_OpEtTexOef2;
+        base = (Oef2Hdr *)g_OpEtTexOef2;
         op_oef2_set2(base);
         for (i = 0; i < 6; i++) {
-            op_oef2_texture_load(op_oef2_a_get((struct Oef2Hdr *)base, 2, i), 1);
-            op_oef2_clut_load(op_oef2_a_get((struct Oef2Hdr *)base, 3, i), 1);
+            op_oef2_texture_load(op_oef2_a_get(base, 2, i), 1);
+            op_oef2_clut_load(op_oef2_a_get(base, 3, i), 1);
         }
     }
 }
 
-void op_tex_vdisp_load_triger(u8 a) {
-    g_OpTexVdispLoadTrigger = a;
+void op_tex_vdisp_load_triger(u8 on) {
+    g_OpTexVdispLoadTrigger = on;
 }
 
 extern u8 g_OpEtTexLoadTrigger;

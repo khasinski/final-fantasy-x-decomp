@@ -1,6 +1,11 @@
 #include "ffx/types.h"
 #include "ovl_resident.h"
 
+typedef struct {
+    float stq[4];
+    u32 xyz[4];
+} FadeQuadVertex;
+
 /* A full-screen quad with the last frame as its texture. */
 typedef struct {
     u64 pad00[2];
@@ -8,14 +13,24 @@ typedef struct {
     GsAdPacket texa, alpha, xyoffset, clamp;
     u64 tex0[2];
     u32 rgba[4];
-    struct {
-        float stq[4];
-        u32 xyz[4];
-    } vertices[4];
+    FadeQuadVertex vertices[4];
 } FadeQuadPacket;
 
 extern FadeQuadPacket g_fb_fade_packet;
 extern void earthquake_restore_gs_env(void);
+
+static inline void set_fade_quad_vertex(int index, float s, float t, u32 x, u32 y)
+{
+    g_fb_fade_packet.vertices[index].stq[0] = s;
+    g_fb_fade_packet.vertices[index].stq[1] = t;
+    g_fb_fade_packet.vertices[index].stq[2] = 1.0f;
+    g_fb_fade_packet.vertices[index].stq[3] = 0.0f;
+
+    g_fb_fade_packet.vertices[index].xyz[0] = x;
+    g_fb_fade_packet.vertices[index].xyz[1] = y;
+    g_fb_fade_packet.vertices[index].xyz[2] = 0x00FFFFFF;
+    g_fb_fade_packet.vertices[index].xyz[3] = 0;
+}
 
 void event_scene_draw_fb_fade_quad(u32 alpha)
 {
@@ -46,45 +61,10 @@ void event_scene_draw_fb_fade_quad(u32 alpha)
     g_fb_fade_packet.rgba[0] = 0x80;
     g_fb_fade_packet.rgba[3] = alpha;
 
-    g_fb_fade_packet.vertices[0].stq[0] = 0.0f;
-    g_fb_fade_packet.vertices[0].stq[1] = 0.0f;
-    g_fb_fade_packet.vertices[0].stq[2] = 1.0f;
-    g_fb_fade_packet.vertices[0].stq[3] = 0.0f;
-
-    g_fb_fade_packet.vertices[0].xyz[0] = 0x6FE0;
-    g_fb_fade_packet.vertices[0].xyz[1] = 0x72E0;
-    g_fb_fade_packet.vertices[0].xyz[2] = 0x00FFFFFF;
-    g_fb_fade_packet.vertices[0].xyz[3] = 0;
-
-    g_fb_fade_packet.vertices[1].stq[0] = 1.0f;
-    g_fb_fade_packet.vertices[1].stq[1] = 0.0f;
-    g_fb_fade_packet.vertices[1].stq[2] = 1.0f;
-    g_fb_fade_packet.vertices[1].stq[3] = 0.0f;
-
-    g_fb_fade_packet.vertices[1].xyz[0] = 0x9010;
-    g_fb_fade_packet.vertices[1].xyz[1] = 0x72E0;
-    g_fb_fade_packet.vertices[1].xyz[2] = 0x00FFFFFF;
-    g_fb_fade_packet.vertices[1].xyz[3] = 0;
-
-    g_fb_fade_packet.vertices[2].stq[0] = 0.0f;
-    g_fb_fade_packet.vertices[2].stq[1] = 0.8125f;
-    g_fb_fade_packet.vertices[2].stq[2] = 1.0f;
-    g_fb_fade_packet.vertices[2].stq[3] = 0.0f;
-
-    g_fb_fade_packet.vertices[2].xyz[0] = 0x6FE0;
-    g_fb_fade_packet.vertices[2].xyz[1] = 0x8D10;
-    g_fb_fade_packet.vertices[2].xyz[2] = 0x00FFFFFF;
-    g_fb_fade_packet.vertices[2].xyz[3] = 0;
-
-    g_fb_fade_packet.vertices[3].stq[0] = 1.0f;
-    g_fb_fade_packet.vertices[3].stq[1] = 0.8125f;
-    g_fb_fade_packet.vertices[3].stq[2] = 1.0f;
-    g_fb_fade_packet.vertices[3].stq[3] = 0.0f;
-
-    g_fb_fade_packet.vertices[3].xyz[0] = 0x9010;
-    g_fb_fade_packet.vertices[3].xyz[1] = 0x8D10;
-    g_fb_fade_packet.vertices[3].xyz[2] = 0x00FFFFFF;
-    g_fb_fade_packet.vertices[3].xyz[3] = 0;
+    set_fade_quad_vertex(0, 0.0f, 0.0f, 0x6FE0, 0x72E0);
+    set_fade_quad_vertex(1, 1.0f, 0.0f, 0x9010, 0x72E0);
+    set_fade_quad_vertex(2, 0.0f, 0.8125f, 0x6FE0, 0x8D10);
+    set_fade_quad_vertex(3, 1.0f, 0.8125f, 0x9010, 0x8D10);
 
     op_packet_add_ot_after_ppp(&g_fb_fade_packet, 16, 1, 0);
     earthquake_restore_gs_env();

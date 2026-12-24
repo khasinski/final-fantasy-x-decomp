@@ -46,7 +46,7 @@ void opu_main_host(int id_, int chr_)
     g_OpActiveThread = th;
     res = g_OpusPools[id];
     O4_M_COPY(th->localMatrix, g_OpCameraMatrix);
-    O4_M_COPY(th->m2C0, g_OpScreenMatrix);
+    O4_M_COPY(th->screenMatrix, g_OpScreenMatrix);
     pool = &th->pool;
     OPUS_POOL_COPY(pool, res);
     MMI_SQ_ZERO(0, &th->yieldTicks);

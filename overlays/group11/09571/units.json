@@ -9,8 +9,8 @@
     "functions": 10,
     "discovered_code_bytes": 976,
     "syms": {
-      "D_01B011F0": "0x01B011F0",
-      "D_01B01200": "0x01B01200"
+      "g_msg_tt_scene_init": "0x01B011F0",
+      "g_msg_tt_scene_close": "0x01B01200"
     }
   },
   {
@@ -50,8 +50,8 @@
       "D_006A3BCC": "0x006A3BCC",
       "g_particle_prop_ops": "0x01B00040",
       "g_effect_timeline": "0x01B005B8",
-      "D_01B005E8": "0x01B005E8",
-      "D_01B005EC": "0x01B005EC",
+      "g_cue_done": "0x01B005E8",
+      "g_ready_sent": "0x01B005EC",
       "g_motion_ready": "0x01B005F0",
       "g_effect_id": "0x01B005F4",
       "g_effect_frame": "0x01B005F8",
