@@ -331,9 +331,9 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         p = buf + 0x100;
         tex = buf + k1;
         tag |= 5;
-        __asm__("" : "+r"(k1), "+r"(tag), "+r"(p));
+        __asm__("" : "+r"(k1), "+r"(tag), "+r"(p)); /* DEBT(ORDER): both constants and p are complete before the first store */
         *(u32 *)p = tag;
-        __asm__("");
+        __asm__(""); /* DEBT(ORDER): the tag is stored before the address is computed */
     }
     *(u32 *)(p + 4) = buf - (u8 *)0x80000000;
     __asm__(""); /* DEBT(ORDER) */

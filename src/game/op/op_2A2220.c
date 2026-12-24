@@ -683,7 +683,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 /* DEBT(ORDER)/DEBT(REG): the original builds this GS packet with every value in a fixed register and the stores
  * interleaved by hand-scheduled constants; B() pins a value and keeps the statement order (it emits nothing). */
 #define A38_B(x) __asm__ volatile("" : "+r"(x))
-#define A38_S() __asm__("")
+#define A38_S() __asm__("") /* DEBT(ORDER): keeps the statement order, see above */
 #define A38_FTOI(r, off) \
     r = *(u32 *)(t + off); \
     VU0_FTOI0_INPLACE(r)

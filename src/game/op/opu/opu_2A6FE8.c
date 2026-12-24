@@ -1572,11 +1572,11 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             u32 offsets;
             value = (uptr)*(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
             offsets = sub->data.draw.textureOffsets.packed;
-            *(volatile u32 *)&ctx->specular = 0;
+            *(volatile u32 *)&ctx->specular = 0; /* DEBT(FAKE): the plain store gives other code */
             ctx->textureOffsets.packed = offsets;
         }
         __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
-        *(volatile u32 *)&ctx->secondMatrix = 0;
+        *(volatile u32 *)&ctx->secondMatrix = 0; /* DEBT(FAKE): the plain store gives other code */
         {
             u32 w40 = sub->data.draw.params.word;
             ctx->x40 = w40;
@@ -1682,10 +1682,10 @@ void op_ota_encount1_draw(void *arg0, void *slot)
         request->baseLevel = (s32)(source->params[0].w * 0.5f);
         light = *(volatile float *)&source->params[1].w; /* DEBT(FAKE): volatile keeps this load before the four stores and the stores in this order */
         __asm__("" : "+f"(light) : "r"(mem)); /* DEBT(ORDER): the thread lives past the call, so that its argument copy stays behind the stores */
-        *(volatile s16 *)&request->right = right;
-        *(volatile s16 *)&request->top = low;
-        *(volatile s16 *)&request->bottom = 0x19F;
-        *(volatile s16 *)&request->left = low;
+        *(volatile s16 *)&request->right = right; /* DEBT(FAKE): one of the four stores in fixed order, see light */
+        *(volatile s16 *)&request->top = low; /* DEBT(FAKE): see light */
+        *(volatile s16 *)&request->bottom = 0x19F; /* DEBT(FAKE): see light */
+        *(volatile s16 *)&request->left = low; /* DEBT(FAKE): see light */
         request->lightLevel = (s32)(light * 0.5f);
     }
     op_m_copy(scaleMatrix, w->scale);
@@ -2077,7 +2077,7 @@ void opus_encount4_init(EncModels *w, Oef2Hdr *res, OpusPool *p324, ScriptSub *s
 
 int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no_arg, s16 *pc)
 {
-    u8 unused_mat[0x40];
+    u8 unused_mat[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes, the size of a matrix */
     EncModels *a0 = p_arg;
     ScriptSub *no = no_arg;
     EncModel *p;
