@@ -7,22 +7,22 @@ extern void stone_breath_particles_draw_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-P8Task *scaled_impact_particle_pool_init(ScaledImpactParticle *a0, s32 a1)
+P8Task *scaled_impact_particle_pool_init(ScaledImpactParticle *particle, s32 count)
 {
     s32 i;
-    P8Task *s0;
+    P8Task *task;
 
-    g_scaled_impact_particle_pool = a0;
-    for (i = 0; i < a1; i++) {
-        a0->active = 0;
-        a0++;
+    g_scaled_impact_particle_pool = particle;
+    for (i = 0; i < count; i++) {
+        particle->active = 0;
+        particle++;
     }
     g_scaled_impact_particle_next_index = 0;
-    g_scaled_impact_particle_pool_size = a1;
+    g_scaled_impact_particle_pool_size = count;
     g_scaled_impact_particle_active_count = 0;
-    s0 = effect_task_alloc(&stone_breath_particles_draw_task);
-    effect_task_enqueue(s0);
-    return s0;
+    task = effect_task_alloc(&stone_breath_particles_draw_task);
+    effect_task_enqueue(task);
+    return task;
 }
 
 ScaledImpactParticle *scaled_impact_particle_pool_alloc(void)

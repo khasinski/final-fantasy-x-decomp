@@ -3,9 +3,9 @@
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
-extern float D_01B019A0[4];
-extern char D_01B019B0[];
-extern char D_01B019C0[];
+extern float g_look_at_up[4];
+extern char g_msg_tt_scene_init[];
+extern char g_msg_tt_scene_close[];
 #include "../../types/TtVec.h"
 
 void mtx_copy_z_axis(float *dst, float *src)
@@ -36,13 +36,13 @@ void vec4_swap(float *a, float *b)
 }
 
 #define SHARED_FN mtx_look_dir
-#define SHARED_S1 D_01B019A0
+#define SHARED_S1 g_look_at_up
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
 #define SHARED_FN mtx_look_at
-#define SHARED_S1 D_01B019A0
+#define SHARED_S1 g_look_at_up
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -84,7 +84,7 @@ void func_01B01610(void)
 
 #define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B019B0
+#define SHARED_S2 g_msg_tt_scene_init
 #define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
@@ -99,7 +99,7 @@ int timed_effect_ring_update(TtRing *r)
 
 #define SHARED_FN timed_effect_ring_end
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B019C0
+#define SHARED_S2 g_msg_tt_scene_close
 #define SHARED_S3 effect_debug_error
 #include "shared/func_01B02360_09089.inc.c"
 #undef SHARED_FN

@@ -1,15 +1,7 @@
 /* Group 11 effect 09641 (Aerospark under water): the camera, the anchors of the caster and the light. */
 #include "../../ego_scene_calls.h"
+#include "aerospark_uw_work.h"
 #include "ovl_resident.h"
-
-typedef struct CameraWork {
-    EgoTask task;
-    u32 state;                  /* 0x18 */
-    float speed;                /* 0x1C */
-    u8 pad20[0x14];
-    s32 totalFrames;            /* 0x34 */
-    s32 stateFrames;            /* 0x38 */
-} CameraWork;
 
 extern int g_caster_id;          /* target */
 extern u8 g_target_ids;           /* caster */

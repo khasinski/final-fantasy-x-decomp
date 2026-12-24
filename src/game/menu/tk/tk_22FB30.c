@@ -82,9 +82,9 @@ void TkMn2CtrlSelItemsWindow(Task *o)
 {
     Task *t = o;
     s32 *statep = &t->state;
-    u16 s5 = TOMenuGetControlPad();
-    u16 s4 = TOMenuGetControlPadRep();
-    u16 s2 = TOMenuGetControlPadTrg();
+    u16 pad = TOMenuGetControlPad();
+    u16 rep = TOMenuGetControlPadRep();
+    u16 trg = TOMenuGetControlPadTrg();
     int state = t->state;
 
 loop:
@@ -96,7 +96,7 @@ loop:
         break;
     case 2:
         TkMenuSetPlayerSwitchEnabled(1);
-        if (((s2 & s4) & 0xFFFF) == 0) {
+        if (((trg & rep) & 0xFFFF) == 0) {
             break;
         }
         *statep = 3;
@@ -104,7 +104,7 @@ loop:
         int row = t->selection >> 1;
         int maxrow = ((u16)t->itemCount + 1) >> 1;
 
-        if (s2 & 0x20) {
+        if (trg & 0x20) {
             if (t->control.check != 0) {
                 int r = t->control.check(t, t->selection, t->selectionStep);
                 if (r < 0) {
@@ -121,12 +121,12 @@ loop:
             *statep = 12;
             break;
         }
-        if (s2 & 0x40) {
+        if (trg & 0x40) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *statep = 14;
             break;
         }
-        if (s2 & 0x8000) {
+        if (trg & 0x8000) {
             if (!(t->selection & 1)) {
                 break;
             }
@@ -135,7 +135,7 @@ loop:
             TkMn2DrawSelItemsHelp(o);
             break;
         }
-        if (s2 & 0x2000) {
+        if (trg & 0x2000) {
             if (t->selection & 1) {
                 break;
             }
@@ -151,7 +151,7 @@ loop:
             TkMn2DrawSelItemsHelp(o);
             break;
         }
-        if ((s4 & 1) && s5 == 1 && row > 0) {
+        if ((rep & 1) && pad == 1 && row > 0) {
             int dst = t->firstRow - t->extent;
             if (dst < 0) {
                 dst = 0;
@@ -163,7 +163,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             TkMenuSetPlayerSwitchEnabled(0);
             state = 6;
-        } else if ((s4 & 2) && s5 == 2 && row < maxrow - 1) {
+        } else if ((rep & 2) && pad == 2 && row < maxrow - 1) {
             int lim = maxrow - t->extent;
             int dst = t->firstRow + t->extent;
             if (dst >= lim) {
@@ -179,7 +179,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             TkMenuSetPlayerSwitchEnabled(0);
             state = 10;
-        } else if ((s4 & 0x1000) && row > 0) {
+        } else if ((rep & 0x1000) && row > 0) {
             row--;
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             t->selection -= 2;
@@ -189,7 +189,7 @@ loop:
             }
             TkMenuSetPlayerSwitchEnabled(0);
             state = 4;
-        } else if ((s4 & 0x4000) && row < maxrow - 1) {
+        } else if ((rep & 0x4000) && row < maxrow - 1) {
             SndSepPlaySimple(0x80000001);
             if (t->selection < (u16)t->itemCount - 2) {
                 t->selection += 2;
@@ -213,11 +213,11 @@ loop:
         t->transition = 0x1000;
         *statep = 5;
         t->targetRow = t->firstRow = t->firstRow - 1;
-        s2 = 0;
+        trg = 0;
     case 5:
         t->transition -= 0x333;
-        if (t->transition <= 0 || (s2 & 0x1000)) {
-            s2 = 0;
+        if (t->transition <= 0 || (trg & 0x1000)) {
+            trg = 0;
             t->transition = 0;
             t->selection -= (t->firstRow - t->targetRow) * 2;
             t->firstRow = t->targetRow;
@@ -234,7 +234,7 @@ loop:
     case 7:
         t->transition -= 0x111;
         if (t->transition <= 0) {
-            s2 = 0;
+            trg = 0;
             t->transition = 0;
             t->selection -= (t->firstRow - t->targetRow) * 2;
             t->firstRow = t->targetRow;
@@ -249,10 +249,10 @@ loop:
         t->transition = -0x1000;
         *statep = 9;
         t->targetRow = t->firstRow = t->firstRow + 1;
-        s2 = 0;
+        trg = 0;
     case 9:
         t->transition += 0x333;
-        if (t->transition >= 0 || (s2 & 0x4000)) {
+        if (t->transition >= 0 || (trg & 0x4000)) {
             t->transition = 0;
             t->selection += (t->targetRow - t->firstRow) * 2;
             t->firstRow = t->targetRow;
@@ -260,7 +260,7 @@ loop:
             if (t->selection >= (u16)t->itemCount) {
                 t->selection = (u16)t->itemCount - 1;
             }
-            s2 = 0;
+            trg = 0;
             TkMenuSetPlayerSwitchEnabled(1);
             *statep = 3;
             state = 3;
@@ -279,7 +279,7 @@ loop:
             if (t->selection >= (u16)t->itemCount) {
                 t->selection = (u16)t->itemCount - 1;
             }
-            s2 = 0;
+            trg = 0;
             TkMn2DrawSelItemsHelp(o);
             TkMenuSetPlayerSwitchEnabled(1);
             *statep = 3;
@@ -366,15 +366,15 @@ void MenuSelList_DrawRows(Task *a, int b, int page, int x, int y)
     }
 }
 
-void MenuSelList_DrawCursor(Task *t, int a1, int a2)
+void MenuSelList_DrawCursor(Task *t, int dx, int dy)
 {
     int x;
-    int y = g_TkMenuSelListRightColPos[1] + a2 + (((t->selection >> 1) - t->firstRow) << 5);
+    int y = g_TkMenuSelListRightColPos[1] + dy + (((t->selection >> 1) - t->firstRow) << 5);
 
     if (t->selection & 1) {
-        x = a1 + g_TkMenuSelListRightColPos[0];
+        x = dx + g_TkMenuSelListRightColPos[0];
     } else {
-        x = a1 + g_TkMenuSelListRowPos[0];
+        x = dx + g_TkMenuSelListRowPos[0];
     }
     TkMn2DrawHandCursor(x, y, 0);
 }
@@ -537,11 +537,11 @@ void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 void TkMenuMainSleepMenu(int);
 
-void TkMenuCtrlLimit(s32 *a0)
+void TkMenuCtrlLimit(Task *t)
 {
-    s32 *statep = &a0[7];
-    u16 s6 = TOMenuGetControlPad();
-    u16 s5 = TOMenuGetControlPadRep();
+    s32 *statep = &t->control.step;
+    u16 pad = TOMenuGetControlPad();
+    u16 rep = TOMenuGetControlPadRep();
     int state;
     int p;
 
@@ -562,10 +562,10 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3: {
         Task *m = g_TkMenuSubCmdWindow0;
-        s16 s2 = m->selection;
-        s8 s7 = m->selectionStep;
+        s16 selection = m->selection;
+        s8 step = m->selectionStep;
 
-        switch (s2) {
+        switch (selection) {
         case 0: {
             int p = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitWindow == 0) {
@@ -597,8 +597,8 @@ loop:
             break;
         }
         }
-        if (s7 > 0) {
-            switch (s2) {
+        if (step > 0) {
+            switch (selection) {
             case 0:
                 state = 8;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -607,7 +607,7 @@ loop:
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
-        if (s7 < 0) {
+        if (step < 0) {
             state = 10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -649,7 +649,7 @@ loop:
         if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
-        if ((s5 & 4) && s6 == 4) {
+        if ((rep & 4) && pad == 4) {
             p = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitScrolls[p] = g_TkMenuLimitModeWindow->firstRow;
@@ -666,7 +666,7 @@ loop:
             }
             break;
         }
-        if ((s5 & 8) && s6 == 8) {
+        if ((rep & 8) && pad == 8) {
             p = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitScrolls[p] = g_TkMenuLimitModeWindow->firstRow;
@@ -705,7 +705,7 @@ loop:
         if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
-        if ((s5 & 4) && s6 == 4) {
+        if ((rep & 4) && pad == 4) {
             p = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitListScrolls[p] = g_TkMenuLimitWindow->firstRow;
@@ -722,7 +722,7 @@ loop:
             }
             break;
         }
-        if ((s5 & 8) && s6 == 8) {
+        if ((rep & 8) && pad == 8) {
             p = TkMenuGetCurrentPlayer();
             SndSepPlaySimple(0x80000004);
             g_TkMenuLimitListScrolls[p] = g_TkMenuLimitWindow->firstRow;
@@ -774,7 +774,7 @@ int TkMenuGetPlayerFromIndex2(int);
 u8 *TOMenuGetStatusMes(int);
 u8 *TOMenuGetStatusHelp(int);
 
-void MenuLimit_Open(s32 *a0, s32 a1)
+void MenuLimit_Open(Task *t, int startArg)
 {
     u8 *arr0[2];
     u8 *arr1[2];
@@ -782,8 +782,8 @@ void MenuLimit_Open(s32 *a0, s32 a1)
     int cur;
     int max;
 
-    a0[8] = a1;
-    a0[7] = 0;
+    t->startArg = startArg;
+    t->control.step = 0;
     for (i = 0; i < 16; i++) {
         g_TkMenuLimitListScrolls[i] = 0;
         g_TkMenuLimitListCursors[i] = 0;

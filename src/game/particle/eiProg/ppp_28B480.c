@@ -238,7 +238,7 @@ void pppKeLnsLpTDraw(ScriptWork *base, ParticleLensSampleMessage *msg, T6_PrEnt 
     v[3] = 1.0f;
     sceVu0ApplyMatrix(v, base->m50, v);
     sceVu0ScaleVector(w->projected.vector, v, 1.0f / v[3]);
-    w->projected.stamped.frame = g_pppOtList.u.head.frame;
+    w->projected.stamped.frame = g_pppOtList.frame;
 }
 
 
@@ -271,7 +271,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     int b8c;
     int div;
 
-    if (w->projected.stamped.frame != g_pppOtList.u.head.frame) {
+    if (w->projected.stamped.frame != g_pppOtList.frame) {
         w->work.intensity = 0.0f;
         return;
     }
@@ -370,7 +370,7 @@ void pppKeLnsLpTCon(ScriptWork *base, T6_PrEnt *ctx) {
     w->sampleHeight = 0;
     w->work.intervalMinusOne = 2;
     pppCallbackListAdd(&g_pppOtList, &w->node, pppKeLnsLpTOtDraw, w);
-    w->projected.stamped.frame = ~g_pppOtList.u.head.frame;
+    w->projected.stamped.frame = ~g_pppOtList.frame;
     g_KeLnsLpTPhaseCounter++;
 }
 
@@ -761,8 +761,6 @@ void pppKeHitBornCon(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u8, base, ctx, 2) = 0;
 }
 
-extern float g_pppKeHitChkPxBMinTime;
-
 void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
 {
     BallLine ball;
@@ -794,7 +792,7 @@ void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
                 sceVu0SubVector(&ball.origin, position, sphere->center);
                 sceVu0CopyVector(&ball.displacement, velocity);
                 if (KeVu0ItrsBallLine(&ball) != 0) {
-                    if (!(ball.t < g_pppKeHitChkPxBMinTime) && !(ball.t > 1.0f)) {
+                    if (!(ball.t < -0.0f) && !(ball.t > 1.0f)) {
                         hit->flags |= PARTICLE_HIT_FOUND;
                         sceVu0ScaleVector(&offset, &ball.displacement, ball.t);
                         sceVu0AddVector(&offset, &offset, &ball.origin);

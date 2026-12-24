@@ -8,14 +8,14 @@ extern float effect_camera_get_depth_scale(void);
 
 void blitz_ace_speedlines_update(P8PObj *o)
 {
-    float m0[4][4];
-    float m1[4][4];
+    float screen_mtx[4][4];
+    float camera_mtx[4][4];
     float v[4];
     float sc;
     s32 f;
 
-    effect_copy_screen_camera_mtx(m0, m1);
-    sceVu0InversMatrix(o->basis.matrix, m1);
+    effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
+    sceVu0InversMatrix(o->basis.matrix, camera_mtx);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 5.0f;

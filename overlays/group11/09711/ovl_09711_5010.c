@@ -39,8 +39,8 @@ void scene_actor_init_from_chr(ChrInfo_09711 *c)
     c->hnd = MsGetChrHandle(c->id);
     MsGetChrPos(c->id, &c->pos0);
     {
-        u_long128 tmp = c->pos0;
-        c->pos1 = tmp;
+        u_long128 pos = c->pos0;
+        c->pos1 = pos;
     }
     Ch_GetRootGlobalMatrix(c->hnd, c->mtx0);
     sceVu0CopyMatrix(c->mtx1, c->mtx0);

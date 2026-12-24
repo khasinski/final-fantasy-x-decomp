@@ -4,11 +4,11 @@
 extern u32 g_effect_id;
 extern u32 g_caster_motion_seq_done;
 
-int particle_mgr_update(void *a0, void *a1);
+int particle_mgr_update(void *mgr, void *packet);
 extern void MsEffectTerminate(int);
-int effect_target_get_chr_id(int a0);
-int MsGetDamageLimit(u32 a0, int a1);
-void effect_caster_face_target(int a0, int a1, int a2);
+int effect_target_get_chr_id(int idx);
+int MsGetDamageLimit(u32, int);
+void effect_caster_face_target(int, int, int);
 
 void energy_rain_particle_task(void)
 {

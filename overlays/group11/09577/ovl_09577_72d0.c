@@ -1,28 +1,20 @@
-#include "common.h"
+#include "ego_init.h"
 
+/* Task of the camera; see dark_anima_summon_camera_task. */
 typedef struct {
-    u8 pad00[0x18];
-    float f18;
-    float f1C;
-} Work72D0;
+    EgoTask task;
+    float elapsed;              /* 0x18 seconds */
+    float phaseTime;            /* 0x1C seconds since the last change of g_camera_state */
+} SummonCamera;
 
-extern u8 g_precam_task_tag[];
+extern EgoTaskTag g_precam_task_tag;
 extern int g_camera_state;
-extern void dark_anima_summon_camera_task(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
+extern void dark_anima_summon_camera_task(EgoTaskCall *);
 
-void dark_anima_summon_camera_start(Work72D0 *w)
+void dark_anima_summon_camera_start(SummonCamera *camera)
 {
-    void *m[3];
-
-    m[0] = w;
-    m[1] = (void *)dark_anima_summon_camera_task;
-    m[2] = w;
-    EgoTask_init(m);
-    m[0] = g_precam_task_tag;
-    m[1] = w;
-    EgoTaskTag_push_back(m);
-    w->f18 = w->f1C = 0.0f;
+    ego_task_init(&camera->task, dark_anima_summon_camera_task, camera);
+    ego_task_push_back(&g_precam_task_tag, &camera->task);
+    camera->elapsed = camera->phaseTime = 0.0f;
     g_camera_state = 0;
 }

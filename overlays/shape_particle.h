@@ -10,7 +10,7 @@ typedef struct {
     float position[4];
     float velocity[3], angle;
     float scale;
-    float f34;
+    float zOffset;              /* 0x34 added to the depth in view space, see FlightParticle in 09224 */
     int life, colorDuration, colorFrame;
     ShapeColor startColor, endColor;
 } ShapeParticle;

@@ -1232,7 +1232,7 @@ static inline void vu0m_ribbon_end(KeStrip *s, const void *tag)
     VU0_LQC2(3, 0, dst); \
     VU0_OP(op " $vf3, $vf1, $vf2"); \
     VU0_SQC2(3, 0, dst); \
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */ \
+    MIPS_NOP(); /* of the original: retail has sqc2, jr, nop (0x282800); without it sqc2 moves into the slot of jr */ \
 } while (0)
 #define KE_ADD_XY(dst, a, b) KE_VEC_OP3("vadd.xy", dst, a, b)
 #define KE_ADD_XYZ(dst, a, b) KE_VEC_OP3("vadd.xyz", dst, a, b)

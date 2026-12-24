@@ -68,7 +68,7 @@ void MsPopBtlPosAll(void);
 void MsPopBtlPos(BtlChr *chr);
 void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out);
 void MsBtlChrInitMem(void);
-u8 *MsGetChrTop(void);
+BtlChr *MsGetChrTop(void);
 void MsBtlChrFreeMem(void);
 int MsBtlChrNumCheck(int id);
 BtlChr *MsGetMon(int id);

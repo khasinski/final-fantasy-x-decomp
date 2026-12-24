@@ -2,9 +2,10 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
+#include "effect_target_table.h"
 #include "paired_scene.h"
 extern Scene9478 *g_scene;
-extern struct { int unused; int count; } g_targets;
+extern EffectTargetTable g_targets;
 
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_width(int);

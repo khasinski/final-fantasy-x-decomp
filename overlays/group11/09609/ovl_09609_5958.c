@@ -10,10 +10,10 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 
-void reels_attack_throw_step_selected(EffectScript *arg0) {
-    EffectVec v0;
-    EffectVec v1;
-    EffectVec v2;
+void reels_attack_throw_step_selected(EffectScript *script) {
+    EffectVec startPos;
+    EffectVec rot;
+    EffectVec offset;
     FlightScene *s;
     BounceGroup *sub;
     BounceFlight *obj;
@@ -31,29 +31,29 @@ void reels_attack_throw_step_selected(EffectScript *arg0) {
     }
 
     if (sub->mode == 0) {
-        MMI_COPY_VEC_A3(&v0, &s->origin);
+        MMI_COPY_VEC_A3(&startPos, &s->origin);
     } else {
-        effect_caster_weapon_get_pos(&v0);
+        effect_caster_weapon_get_pos(&startPos);
     }
 
-    v1.x = 0.0f;
+    rot.x = 0.0f;
     obj = &sub->items[sub->next];
-    v1.y = s->yaw;
-    v1.z = 0.0f;
-    v1.w = 0.0f;
-    v2.x = 0.0f;
-    v2.y = 0.0f;
-    v2.z = 0.0f;
-    v2.w = 1.0f;
+    rot.y = s->yaw;
+    rot.z = 0.0f;
+    rot.w = 0.0f;
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
+    offset.w = 1.0f;
 
     if (sub->mode == 0) {
-        v2.x = op_random(5.0f);
-        v2.y = op_random(2.0f) + -16.0f;
-        vec3_add_rotated_offset(&v1, &v0, &v2);
+        offset.x = op_random(5.0f);
+        offset.y = op_random(2.0f) + -16.0f;
+        vec3_add_rotated_offset(&rot, &startPos, &offset);
     }
 
     p260 = &obj->position;
-    MMI_COPY_VEC_A3(p260, &v0);
+    MMI_COPY_VEC_A3(p260, &startPos);
 
     p270 = &obj->motion.destination;
     idx = s->current->targets[sub->next];
@@ -82,6 +82,6 @@ void reels_attack_throw_step_selected(EffectScript *arg0) {
         P8PObj *w = &s->objects[13];
         w->on_tick = particle_fade_out_60f_tick;
         w->param.countdown = 0x3C;
-        arg0->state = EFFECT_SCRIPT_RUNNING;
+        script->state = EFFECT_SCRIPT_RUNNING;
     }
 }

@@ -12,19 +12,19 @@ extern int g_limit_mode;
 extern void shooting_star_eject_flight_task(P8Task *);
 
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void effect_sound_seq_init(void *a0, void *a1, void *a2);
-void effect_apply_damage(int a0, int a1);
-void effect_target_set_visible_appear(int a0, int a1);
-void effect_target_set_org_mtx(int a0, void *a1);
-float effect_target_get_yaw(int a0);
-void effect_target_get_pos(int a0, void *a1, int a2);
-void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-void effect_target_set_shadow(int a0, int a1);
-void effect_color_flash_start(ColorTrack *a0, int a1);
-void effect_target_get_btl_pos(int a0, void *a1);
-void effect_vibrate_stream_play(void *a0, int a1, int a2);
-float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
-void effect_target_set_pos(int a0, void *a1);
+void effect_sound_seq_init(void *g, void *resource, void *commands);
+void effect_apply_damage(int, int);
+void effect_target_set_visible_appear(int, int);
+void effect_target_set_org_mtx(int idx, void *m);
+float effect_target_get_yaw(int idx);
+void effect_target_get_pos(int actor_idx, void *pos, int mode);
+void vec3_add_rotated_offset(void *rot, void *pos, void *ofs);
+void effect_target_set_shadow(int target, int on);
+void effect_color_flash_start(ColorTrack *flash, int duration);
+void effect_target_get_btl_pos(int idx, void *pos);
+void effect_vibrate_stream_play(void *resource, int entry, int vibration);
+float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
+void effect_target_set_pos(int idx, void *pos);
 
 void shooting_star_impact_start(void)
 {
@@ -117,8 +117,8 @@ void shooting_star_return_step(EffectScript *command)
 {
     float pos[4];
     SceneWork_09438 *w = g_scene_work;
-    float *p1;
-    float *p0;
+    float *endPos;
+    float *startPos;
     float t;
     int i;
 
@@ -126,11 +126,11 @@ void shooting_star_return_step(EffectScript *command)
         w->moveFrames--;
     }
     t = (float)w->moveFrames / 14.0f;
-    p1 = w->returnPoint;
-    p0 = w->target;
+    endPos = w->returnPoint;
+    startPos = w->target;
     for (i = 0; i < 3; i++) {
-        float d = p1[i] - p0[i];
-        pos[i] = p0[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
+        float d = endPos[i] - startPos[i];
+        pos[i] = startPos[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
     }
     effect_target_set_pos(-1, pos);
     if (w->moveFrames <= 0) {
