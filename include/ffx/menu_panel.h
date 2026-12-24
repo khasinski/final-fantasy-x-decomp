@@ -82,7 +82,7 @@ extern AuronLimitWindow g_TOBtlAuronLimitWin;
 extern TidusLimitWindow g_TOBtlTidusLimitWin;
 extern LuluLimitWindow g_TOBtlLuluLimitWin;
 
-void TOMkpShapeThreePartBar(int a, int b, int c);
+void TOMkpShapeThreePartBar(int x, int y, int w);
 void TOMkpBaseMesFont(void *text, int x, int y, int clut);
 void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba);
 void TODrawBoxXYWHC2FW(int x, int y, int w, int h, int leftColor, int fullColor, int maxw);
