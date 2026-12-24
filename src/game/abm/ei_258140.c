@@ -754,10 +754,7 @@ void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
         out->left = 100000000000.0f;
         return;
     }
-    {
-        u32 w;
-        VU0_ABM_PERSP_DIV_TMP(v, v[3], w);
-    }
+    VU0_ABM_PERSP_DIV_TO(v, v, v[3]);
     x = v[0] + (float)(obj->labelOffsetX16 >> 4);
     y = v[1] + (float)(obj->labelOffsetY16 >> 4);
     v[0] = x;

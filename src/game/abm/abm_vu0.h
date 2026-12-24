@@ -14,8 +14,6 @@
 /*   VU0_ABM_LOAD_PRODUCT(m, a)             $vf28-$vf31 = m * a, the matrix of VU0_ABM_XFORM_XY4
  *   VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a)    dst = m * a, VU0_ABM_MUL_MATRIX in seven blocks: both loads, four rows, the store
  *   VU0_ABM_PERSP_DIV_TO(dst, src, w)      dst = (src.xyz / w, src.w), w a float or its raw bits
- *   VU0_ABM_PERSP_DIV_V1(p, w)             p.xyz /= w, w a float that passes through $v1
- *   VU0_ABM_PERSP_DIV_TMP(p, w, tmp)       the same through the u32 variable tmp
  *   VU0_ABM_PERSP_DIV_Q(p, w, q)           p.xyzw /= w and q = 1 / w, each a float or its raw bits
  *   VU0_ABM_FTOI4_XY(dst, src), _SRC_FIRST dst.xy = 28.4 fixed point of src.xy; dst.zw is left over and nobody reads it
  *   VU0_ABM_SCALE_ST(dst, src, k)          dst.xyz = src.xyz * k, dst.w = src.w, k a float or its raw bits */
@@ -86,28 +84,6 @@
         "vmulq.xyz $vf4, $vf4, Q\n" \
         "sqc2 $vf4, 0x0(%0)" \
         : : "r"(dst), "r"(src), "r"(w) : "memory")
-#define VU0_ABM_PERSP_DIV_V1(p, w) \
-    __asm__ volatile("mfc1     $3, %1\n" \
-                     "lqc2     $vf4, 0(%0)\n" \
-                     "qmtc2.ni $3, $vf5\n" \
-                     "vdiv     Q, $vf0w, $vf5x\n" \
-                     "vwaitq\n" \
-                     "vmulq.xyz $vf4, $vf4, Q\n" \
-                     "sqc2     $vf4, 0(%0)" \
-                     : \
-                     : "r"(p), "f"(w) \
-                     : "$3", "memory")
-#define VU0_ABM_PERSP_DIV_TMP(p, w, tmp) \
-    __asm__ volatile("mfc1     %0, %1\n" \
-                     "lqc2     $vf4, 0(%2)\n" \
-                     "qmtc2.ni %0, $vf5\n" \
-                     "vdiv     Q, $vf0w, $vf5x\n" \
-                     "vwaitq\n" \
-                     "vmulq.xyz $vf4, $vf4, Q\n" \
-                     "sqc2     $vf4, 0(%2)" \
-                     : "=&r"(tmp) \
-                     : "f"(w), "r"(p) \
-                     : "memory")
 #define VU0_ABM_PERSP_DIV_Q(p, w, q) \
     __asm__ volatile("lqc2     $vf4, 0x0(%1)\n" \
                      "qmtc2.ni %2, $vf5\n" \
@@ -143,8 +119,6 @@
 #define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define VU0_ABM_LOAD_PRODUCT(m, a) vu0m_mul_matrix(&vu0_regs.vf[28], m, a)
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) vu0m_scale(dst, src, vu0m_div(1.0f, VU0M_RAW(w)), 3)
-#define VU0_ABM_PERSP_DIV_V1(p, w) VU0_ABM_PERSP_DIV_TO(p, p, w)
-#define VU0_ABM_PERSP_DIV_TMP(p, w, tmp) VU0_ABM_PERSP_DIV_TO(p, p, w)
 #define VU0_ABM_PERSP_DIV_Q(p, w, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(w))), vu0m_scale(p, p, VU0M_RAW(q), 4))
 #define VU0_ABM_FTOI4_XY(dst, src) vu0m_store(dst, vu0m_ftoiv(vu0m_load(src), 4, 2))
 #define VU0_ABM_FTOI4_XY_SRC_FIRST(dst, src) VU0_ABM_FTOI4_XY(dst, src)
