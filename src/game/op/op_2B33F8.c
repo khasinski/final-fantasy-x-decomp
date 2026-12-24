@@ -400,13 +400,9 @@ int op_irandom(int range)
 
 int op_irandom_p(int range)
 {
-    register s32 input __asm__("$6") = range; /* DEBT(REG): input in $6 holds the integer range transferred to the VU before scaling. */
-    register s64 result __asm__("$7"); /* DEBT(REG): result in $7 holds the vector-unit result before narrowing it to a scalar integer. */
-    s32 value;
+    int value;
 
-    OP_RAND_INT_POSITIVE(result, input);
-    HOST_ONLY(value = result;)
-    __asm__("" : "=r"(value) : "0"(result)); /* DEBT(FAKE): Narrow s64 result to s32 without re-sign-extending. */
+    OP_RAND_INT_POSITIVE(value, range);
     return value;
 }
 
