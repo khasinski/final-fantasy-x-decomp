@@ -270,8 +270,7 @@ typedef struct AbmCallbacks {
     void (*draw)(void);
 } AbmCallbacks;
 
-/* Work area of the sphere grid screen (lpamng).
-   DEBT(NAME): f1159C and f115A0 are written and never read. */
+/* Work area of the sphere grid screen (lpamng). */
 typedef struct AbmWork {
     s16 markerCount;          /* entries starting at offset 8, drawn by AbmapDrawMap */
     s16 nodeCount;
@@ -335,8 +334,7 @@ typedef struct AbmWork {
     AbmViewTransition zoom;
     float cursorSpeed;
     float fadeInLevel;
-    float f1159C;
-    float f115A0;
+    float fadeInCopies[2]; /* eiAbmCalc copies fadeInLevel to both slots. Neither is read. */
     float labelLevel;
     AbmLink *animatingLink;
     float gridMinX;
