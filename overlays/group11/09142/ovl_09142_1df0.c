@@ -32,28 +32,19 @@ s32 death_scythe_slash_init(Slot80 *a0)
     SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
     a0->pose.position.x = 0.0f;
-    /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-    *(volatile float *)&a0->pose.scale[3] = 1.0f;
     a0->pose.position.w = 1.0f;
+    a0->pose.scale[3] = 1.0f;
+    a0->pose.angles[3] = 1;
     {
-        s32 p;
-        float sc = 0.04f;
-        a0->pose.angles[3] = 1;
-        p = g_target_id;
-        /* DEBT(ORDER): Keep a0, p live across this instruction boundary. */
+        s32 p = g_target_id;
+        /* DEBT(ORDER): keep g_target_id load before angles[3]/scale[2] stores without swapping $2/$3 with angles[3] = 1. */
         __asm__("" : "+r"(a0) : "r"(p));
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile float *)&a0->pose.scale[2] = sc;
-        a0->pose.scale[0] = sc;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile float *)&a0->pose.scale[1] = sc;
         a0->pose.position.y = 0.0f;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile float *)&a0->pose.position.z = 0.0f;
+        a0->pose.position.z = 0.0f;
         a0->pose.angles[0] = 0;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile s32 *)&a0->pose.angles[1] = 0;
-        *(volatile s32 *)&a0->pose.angles[2] = 0;
+        a0->pose.angles[1] = 0;
+        a0->pose.angles[2] = 0;
+        a0->pose.scale[2] = a0->pose.scale[1] = a0->pose.scale[0] = 0.04f;
         MsDamageSetMotion(p, 5, 1);
     }
     v90[0] = g_slash_offset_x;
