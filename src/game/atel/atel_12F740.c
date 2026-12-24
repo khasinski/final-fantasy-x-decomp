@@ -384,18 +384,18 @@ int Native_0202_FootSoundOffChr(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
 {
-    struct { ExcelTextBase name; int equipmentFull; } reward;
+    u8 *name;
+    int full;
     u16 wpn;
     s32 box_id;
     s32 win;
     u8 *text;
-
     EvGameState *ctrl;
 
+    full = 0;
     wpn = 0;
     SndSepPlaySimple(0x80000026);
     ctrl = AtelGetCurCtrlWork();
-    reward.equipmentFull = 0;
     ctrl->flags.w |= 0x04000000;
     box_id = AtelPopStackInteger(a, ctx);
     win = AtelPopStackInteger(a, ctx);
@@ -404,7 +404,7 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     TOSetMacroCommandBaseType(win, 1, 1);
     text = TkBtlEndGetText(0x401D);
     if (btlgetdata.itemCount != 0) {
-        TkMsGetRomItem(btlgetdata.itemIds[0], &reward.name.bytes);
+        TkMsGetRomItem(btlgetdata.itemIds[0], &name);
         TOSetMacroCommandNumber(win, 1, (int)btlgetdata.quantities[0]);
         if (btlgetdata.quantities[0] == 1) {
             text = TkBtlEndGetText(0x4018);
@@ -414,17 +414,19 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
         MsSaveItemUse(btlgetdata.itemIds[0], btlgetdata.quantities[0]);
     }
     if (btlgetdata.hasKeyItem != 0) {
-        reward.name.bytes = MsImportantName(btlgetdata.keyItemId);
+        name = MsImportantName(btlgetdata.keyItemId);
         text = TkBtlEndGetText(0x4017);
         TkMsImportantSet(btlgetdata.keyItemId);
     }
     if (btlgetdata.equipmentCount != 0) {
         wpn = btlgetdata.equipmentIds[0];
         text = TkBtlEndGetText(0x4016);
-        if (MsAddEquipment(MsGetSaveWeapon(wpn, &reward.name.bytes)) != 0) {
-            reward.equipmentFull = 0;
+        /* DEBT(FAKE): the result reuses the flag; a separate test gives sltiu instead of the branch (31 off) */
+        full = MsAddEquipment(MsGetSaveWeapon(wpn, &name));
+        if (full != 0) {
+            full = 0;
         } else {
-            reward.equipmentFull = 1;
+            full = 1;
         }
     }
     if (btlgetdata.gil != 0) {
@@ -432,7 +434,7 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
         text = TkBtlEndGetText(0x401A);
         MsPayGIL(-btlgetdata.gil);
     }
-    TOSetMacroCommandNumber(win, 0, (sptr)reward.name.bytes);
+    TOSetMacroCommandNumber(win, 0, (sptr)name);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0x100);
     AtelPushStackInteger(a, ctx, 0xD0);
@@ -451,19 +453,13 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0);
     Native_006a_MsgOpen(a, st, ctx);
-    st->reward.equipment = wpn;
-    st->reward.wait = 1;
     st->reward.window = win;
-    {
-        /* DEBT(FAKE): barrier keeps reward.equipmentFull load after st->reward.window store. */
-        s32 f;
-        __asm__("");
-        f = reward.equipmentFull;
-        st->reward.phase = 0;
-        st->reward.inventoryFull = f;
-        if (f == 0) {
-            MsBtlGetInit();
-        }
+    st->reward.equipment = wpn;
+    st->reward.inventoryFull = full;
+    st->reward.phase = 0;
+    st->reward.wait = 1;
+    if (full == 0) {
+        MsBtlGetInit();
     }
     Atel_UcResume();
     AtelGetMesWinWork(win)->flags |= 0x10;
@@ -1097,7 +1093,7 @@ void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     }
     if (btlgetdata.equipmentCount != 0) {
         wpn = btlgetdata.equipmentIds[0];
-        /* DEBT(FAKE): reusing f for the result keeps the branchy 0/1 assignment */
+        /* DEBT(FAKE): the result reuses the flag; a separate test gives sltiu instead of the branch (35 off) */
         f = MsAddEquipment(MsGetSaveWeapon(wpn, &buf[0]));
         if (f != 0) {
             f = 0;
@@ -1347,7 +1343,7 @@ again:
         if (MenuSave_McSync(1, 0, 0) != 0) {
             op->card.phase = 3;
             state = 3;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         break;
     case 2:
@@ -1377,7 +1373,7 @@ again:
                     op->card.result = 0;
                 }
                 state = 0x12;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             op->card.phase = 2;
         }
@@ -1392,7 +1388,7 @@ again:
                 op->card.result = 0;
             }
             state = 0x12;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         case -1:
             if (op->card.firstAttempt == 0) {
                 op->card.result = 5;
@@ -1400,7 +1396,7 @@ again:
                     op->card.result = 0;
                 }
                 state = 0x12;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             /* fallthrough */
         case 0:
@@ -1420,22 +1416,22 @@ again:
                     }
                 }
                 state = 0x12;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             if (g_AtelCardType != 2) {
                 op->card.result = 0;
                 state = 0x12;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             if (op->card.mode == 1 && g_AtelCardFreeKB >= TkCdSizeKBCached()) {
                 op->card.result = 4;
                 state = 0x12;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             op->card.slot = 0;
             op->card.phase = 5;
             state = 5;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         default:
             if (op->card.slot != 0) {
                 op->card.result = 5;
@@ -1443,7 +1439,7 @@ again:
                 op->card.result = 0;
             }
             state = 0x12;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
     }
     case 5: {
@@ -1455,7 +1451,7 @@ again:
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 6;
             state = 6;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         op->card.phase = 2;
         break;
@@ -1464,7 +1460,7 @@ again:
         if (TkMcGetDir(g_AtelCardPathBuf, 1, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 6;
             state = 6;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         op->card.phase = 2;
         break;
@@ -1482,7 +1478,7 @@ again:
             g_AtelCardSlotUsedMask[idx / 32] |= 1 << idx;
             op->card.phase = 7;
             state = 7;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         if (res6 != 0) {
             op->card.phase = 2;
@@ -1490,26 +1486,26 @@ again:
         }
         op->card.phase = 8;
         state = 8;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     }
     case 8: {
         int idx;
         if (op->card.slot >= 0x63) {
             op->card.result = 6;
             state = 0x12;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         idx = op->card.slot;
         if (!((g_AtelCardSlotUsedMask[idx / 32] >> idx) & 1)) {
             op->card.slot = idx + 1;
             state = 8;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         TkMcMakeFilePath(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 9;
             state = 9;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): 34 off as a loop */
         }
         op->card.phase = 2;
         break;
@@ -1532,16 +1528,16 @@ again:
                 if (op->card.mode == 1) {
                     op->card.result = 4;
                     state = 0x12;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* DEBT(GOTO): 34 off as a loop */
                 }
                 op->card.phase = 0xA;
                 state = 0xA;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             if (op->card.mode == 1 && g_AtelCardFreeKB + (int)((u32)(g_AtelCardDirEntry.size + 0x3FF) >> 10) >= 0x1A) {
                 op->card.result = 4;
                 state = 0x12;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): 34 off as a loop */
             }
             op->card.phase = 8;
             op->card.slot++;
@@ -1562,7 +1558,7 @@ again:
         }
         op->card.phase = 0xB;
         state = 0xB;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     case 0xB: {
         int st = MenuSave_McSync(1, 0, &g_AtelCardFileHandle);
         if (st == 0) {
@@ -1577,7 +1573,7 @@ again:
         }
         op->card.phase = 0xC;
         state = 0xC;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     }
     case 0xC:
         if (TkMcSeek(g_AtelCardFileHandle, 0x3D50, 0) != 0) {
@@ -1586,7 +1582,7 @@ again:
         }
         op->card.phase = 0xD;
         state = 0xD;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     case 0xD: {
         int st = MenuSave_McSync(1, 0, &res13);
         if (st == 0) {
@@ -1601,7 +1597,7 @@ again:
         }
         op->card.phase = 0xE;
         state = 0xE;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     }
     case 0xE:
         if (TkMcRead(g_AtelCardFileHandle, &g_AtelCardDictionaryBuf, sizeof(g_AtelCardDictionaryBuf)) != 0) {
@@ -1610,7 +1606,7 @@ again:
         }
         op->card.phase = 0xF;
         state = 0xF;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     case 0xF: {
         int st = MenuSave_McSync(1, 0, &res15);
         if (st == 0) {
@@ -1626,7 +1622,7 @@ again:
         }
         op->card.phase = 0x10;
         state = 0x10;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     }
     case 0x10:
         if (TkMcClose(g_AtelCardFileHandle) != 0) {
@@ -1635,7 +1631,7 @@ again:
         }
         op->card.phase = 0x11;
         state = 0x11;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* DEBT(GOTO): 34 off as a loop */
     case 0x11: {
         int st = MenuSave_McSync(1, 0, &res17);
         if (st == 0) {

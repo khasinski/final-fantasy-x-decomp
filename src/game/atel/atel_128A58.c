@@ -283,7 +283,7 @@ int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float x, y, ry, rz;
-    register float z __asm__("$f22"); /* DEBT(REG): keep the start Z in f22 across the final two pops. */
+    register float z __asm__("$f22"); /* DEBT(REG): 4 off without it, the start Z and the end X change registers */
     float rx;
 
     rz = AtelPopStackFloat(a, ctx);
@@ -293,9 +293,9 @@ int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     y = AtelPopStackFloat(a, ctx);
     x = AtelPopStackFloat(a, ctx);
     {
-        register ActorHdr *hdr __asm__("$2") = a->hdr; /* DEBT(REG): load the header through v0 before reusing it for the line type. */
+        register ActorHdr *hdr __asm__("$2") = a->hdr; /* DEBT(REG): 3 off without it */
         int kind = hdr->type;
-        register int lineType __asm__("$2") = 2; /* DEBT(REG): reuse v0 for the comparison after loading the actor type. */
+        register int lineType __asm__("$2") = 2; /* DEBT(REG): 4 off without it, the constant is loaded before the type */
 
         if (kind == lineType || kind == 5) {
             st->x = x;
@@ -314,7 +314,7 @@ int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_009b_TriggerSetLineVec(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    float *p2 = (float *)AtelPopStackInteger(a, ctx); /* DEBT(CAST): reuse the second operand for its resolved address */
+    float *p2 = (float *)AtelPopStackInteger(a, ctx); /* DEBT(CAST): the operand variable also holds its resolved address, 14 off with two variables */
     int i1 = AtelPopStackInteger(a, ctx);
     float *p1;
 
