@@ -267,7 +267,7 @@ double atan2(double y, double x);
 
 void Sg_ControlPlayer(void)
 {
-    float unused[16];
+    float unused[16]; /* DEBT(PADDING): retail reserves 64 bytes on the stack that nothing uses */
     float fx;
     float fy;
     float len;

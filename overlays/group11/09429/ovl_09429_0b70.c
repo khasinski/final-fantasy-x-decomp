@@ -40,9 +40,9 @@ extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_motion_seq;
 extern BlurTrack *g_screen_blur;
 extern ParticleShake *g_screen_shake;
-extern u8 shape_draw_work_reset_packet[];
-extern u8 rainbow_main_task[];
-extern u8 rainbow_emit_rays_task[];
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void rainbow_main_task(P8Task *);
+extern void rainbow_emit_rays_task(P8Task *);
 extern void rainbow_attach_bone_cb(P8PObj *);
 extern void particle_apply_damage(P8PObj *);
 extern void particle_apply_hit_motion_only(P8PObj *);
@@ -62,8 +62,8 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_target_shade_pulse_start(void *);
 extern void effect_sound_follower_start(void *, void *, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern u8 *effect_task_alloc(void *);
-extern void effect_task_enqueue(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int rainbow_scene_init(void)
 {
@@ -77,7 +77,7 @@ int rainbow_scene_init(void)
     ParticleShake *s1;
     OvlA1 *a1;
     u8 *p;
-    u8 *q;
+    P8Task *task;
 
     g_particle_heap_buf = heap;
     g_ppp_packet_buf = heap + 0x40000;
@@ -194,12 +194,12 @@ int rainbow_scene_init(void)
     effect_sound_follower_start(p + 0x60, &g_res_data, g_targets_sound_cmds, 2);
 
     effect_motion_seq_init(-1, &g_motion_seq, g_caster_motion_cmds);
-    q = effect_task_alloc(shape_draw_work_reset_packet);
-    q[0x18] = 1;
-    effect_task_enqueue(q);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
+    task->group = 1;
+    effect_task_enqueue(task);
     effect_task_enqueue(effect_task_alloc(rainbow_emit_rays_task));
-    q = effect_task_alloc(rainbow_main_task);
-    q[0x18] = 2;
-    effect_task_enqueue(q);
+    task = effect_task_alloc(rainbow_main_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

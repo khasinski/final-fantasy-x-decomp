@@ -24,8 +24,8 @@ extern EffectScript g_sym_da20;
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScript g_camera_script;
 extern EffectScriptWord g_camera_script_code[];
-extern u8 zanmato_script_task[];
-extern u8 zanmato_particle_task[];
+extern void zanmato_script_task(P8Task *);
+extern void zanmato_particle_task(P8Task *);
 
 extern void particle_mgr_init(void *a0, void *a1, void *a2, s32 a3);
 extern void zanmato_init_state(void);
@@ -33,14 +33,14 @@ extern void particle_obj_pool_init(void *a0, s32 a1);
 extern void zanmato_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32 a0);
-extern u8 *effect_task_alloc(void *a0);
-extern void effect_task_enqueue(u8 *a0);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void animated_particle_pool_init(void *a0, s32 a1);
 
 s32 zanmato_short_scene_start(void)
 {
     s32 i;
-    u8 *p;
+    P8Task *task;
     u8 *base = g_buf_base;
     Sym0aa8 *sym = &g_targets;
 
@@ -68,15 +68,15 @@ s32 zanmato_short_scene_start(void)
     effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
 
-    p = effect_task_alloc(zanmato_script_task);
-    p[24] = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(zanmato_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
 
     animated_particle_pool_init(base + 0x218000, 512);
 
-    p = effect_task_alloc(zanmato_particle_task);
-    p[24] = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(zanmato_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
 
     return 0;
 }

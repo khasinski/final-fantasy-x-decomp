@@ -143,7 +143,7 @@ void MenuNameEntry_DrawTargetFace(Task *window)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    EE_PROTO(int (*)(int, int), TkMn2DrawStatusBG)(TkMn2GetStatusBG(), 4);
+    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 4);
     if (g_TkMenuNameEntryChrId >= 0) {
         if (g_TkMenuNameEntryChrId < 8) {
             TkMn2TransFaceTex(0);
@@ -352,8 +352,8 @@ void MenuNameEntry_TypeKey(void)
         }
         len++;
     } while (1);
-    if (len >= *(u16 *)((u8 *)info + 2)) {
-        len = *(u16 *)((u8 *)info + 2) - 1;
+    if (len >= info->maxLength) {
+        len = info->maxLength - 1;
     }
     c = *s++;
     g_TkMenuNameEntryChars[len].on = c;
@@ -500,7 +500,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
         }
         break;
     case 2:
-        EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-0x10);
+        TkMn2SetMainFrameRatioDiff(-0x10);
         *state = 4;
     case 3:
         *state = 4;
@@ -722,21 +722,21 @@ void MenuNameEntry_DrawKeyCursor(Task *unused, int a1, int a2)
 void MenuNameEntry_DrawTypedName(Task *unused)
 {
     FlagRec box;
-    u16 *info;
+    U4Id4 *info;
     int off;
     int x;
     int y;
     int y2;
     int i;
 
-    info = (u16 *)MenuNameEntry_GetCharInfo();
+    info = MenuNameEntry_GetCharInfo();
     box = g_TkMenuNameEntryKeyUsePlate;
     __asm__("" : "+m"(box) : "r"(off));
     TkMn2DrawCommonWindow(&box);
-    off = ((10 - info[1]) * g_TkMenuNameEntryKeyColWidth) / 2;
+    off = ((10 - info->maxLength) * g_TkMenuNameEntryKeyColWidth) / 2;
     x = off + (g_TkMenuNameEntryKeyUsePosB[0] + box.rect[0]);
     y = box.rect[1] + g_TkMenuNameEntryKeyUsePosB[1];
-    for (i = 0; i < info[1]; i++) {
+    for (i = 0; i < info->maxLength; i++) {
         char *s = (char *)&g_TkMenuNameEntryChars[i];
         if (*s == 0) {
             break;
@@ -747,7 +747,7 @@ void MenuNameEntry_DrawTypedName(Task *unused)
     x = off + (g_TkMenuNameEntryKeyUsePosA[0] + box.rect[0]);
     y = box.rect[1] + g_TkMenuNameEntryKeyUsePosA[1];
     y2 = box.rect[1] + g_TkMenuNameEntryKeyUsePosB[1];
-    for (i = 0; i < info[1]; i++) {
+    for (i = 0; i < info->maxLength; i++) {
         TkMn2DrawRect(x, y, g_TkMenuNameEntryKeyUseCellRect[2], g_TkMenuNameEntryKeyUseCellRect[3], g_TkMenuNameEntryKeyUseColor, g_TkMenuNameEntryKeyUseColor);
         if (g_TkMenuNameEntryChars[i].on != 0 && g_TkMenuNameEntryChars[i + 1].on == 0) {
             TkMn2DrawWindowEntryBar(1, x, y2, g_TkMenuNameEntryKeyUseCellRect[2]);

@@ -60,7 +60,7 @@ void geosgano_collapse_scene_task(EgoTaskCall *call)
     case 1001:
         if ((int)scene->frames >= 35) {
             ego_part_free(&g_scene_start_part);
-            ego_part_release(&g_scene_start_part);
+            ego_part_stop(&g_scene_start_part);
             scene->state = 10000;
         }
         break;

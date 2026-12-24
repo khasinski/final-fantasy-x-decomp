@@ -110,22 +110,12 @@ void karma_spawn_trails_task(P8Task *arg0) {
         particle_mgr_start(&g_particle_mgr, s0, 1, 0x23, 0, effect_apply_damage_all, 0.18f);
         b1f00 = w->attachment;
         v = w->fades[1].start;
-        {
-            s32 z = 0;
-            /* DEBT(ORDER): Materialize the fade address before the position lookup. */
-            effect_target_get_pos(z, s0->trans.f, 0);
-        }
+        effect_target_get_pos(0, s0->trans.f, 0);
         s0->trans.f[1] -= 3.0f;
         s0->rot.v.y = w->yaw;
         effect_sound_seq_init(b1f00, &g_effect_oef2_data, g_hit_sound_cmds);
-        {
-            float f05 = 0.5f;
-            float f10;
-            f10 = 1.0f;
-            /* DEBT(ORDER): Load the fade endpoint before attaching the script. */
-            s0->attachment = b1f00;
-            effect_screen_fade_gray_start(&w->fades[1], 16, 60, f05, f10);
-        }
+        s0->attachment = b1f00;
+        effect_screen_fade_gray_start(&w->fades[1], 16, 60, 0.5f, 1.0f);
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;
         v[2] = 0.7f;

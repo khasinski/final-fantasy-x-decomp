@@ -212,8 +212,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         break;
     }
     o->top = 0;
-    o->h3C = 0;
-    o->h44 = o->count;
+    o->scrollY = 0;
+    o->itemCount = o->count;
     TOBtlScanCommandWH(o);
     w = o->colWidth * o->cols + (o->cols - 1) * 16;
     h = o->rows * 20;
@@ -486,14 +486,14 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
             o->selectedRows[o->selectionIndex] = 0xFF;
             o->selectionIndex--;
             o->cursor = o->selectedRows[o->selectionIndex];
-            o->h1E = o->selectedItems[o->selectionIndex];
+            o->selectedItem = o->selectedItems[o->selectionIndex];
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
         }
         if (g_BtlActionDepth > 0) {
             TOBtlSetPrevAction();
-            ((u8 *)o)[1]++;
+            o->state++;
             SndPlayClick(1);
         }
         return;
@@ -508,11 +508,11 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
     if (o->cursor < 0) {
         o->cursor += o->cols;
     }
-    if (o->cursor >= o->h44) {
-        if (o->cursor / o->cols > (o->h44 - 1) / o->cols) {
+    if (o->cursor >= o->itemCount) {
+        if (o->cursor / o->cols > (o->itemCount - 1) / o->cols) {
             o->cursor -= o->cols;
         } else {
-            o->cursor = o->h44 - 1;
+            o->cursor = o->itemCount - 1;
         }
     }
     o->selectedItems[o->selectionIndex] = o->items[o->cursor];
@@ -523,14 +523,14 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
     if (o->cursor >= o->top + o->rows * o->cols) {
         o->top += o->cols;
     }
-    if (o->h44 > o->rows * o->cols) {
-        int maxTop = ((o->h44 + o->cols - 1) / o->cols - o->rows) * o->cols;
+    if (o->itemCount > o->rows * o->cols) {
+        int maxTop = ((o->itemCount + o->cols - 1) / o->cols - o->rows) * o->cols;
         o->top = (o->top > maxTop) ? maxTop : ((o->top < 0) ? 0 : o->top);
     } else {
         o->top = 0;
     }
     if (o->cursor != prev) {
-        o->h1E = o->items[o->cursor];
+        o->selectedItem = o->items[o->cursor];
         o->selectedRows[o->selectionIndex] = o->cursor;
         o->selectedItems[o->selectionIndex] = o->items[o->cursor];
         SndPlayClick(1);
@@ -656,14 +656,14 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
             o->selectedRows[o->selectionIndex] = 0xFF;
             o->selectionIndex--;
             o->cursor = o->selectedRows[o->selectionIndex];
-            o->h1E = o->selectedItems[o->selectionIndex];
+            o->selectedItem = o->selectedItems[o->selectionIndex];
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
         }
         if (g_BtlActionDepth > 0) {
             TOBtlSetPrevAction();
-            ((u8 *)o)[1]++;
+            o->state++;
             SndPlayClick(1);
         }
         return;
@@ -678,11 +678,11 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
     if (o->cursor < 0) {
         o->cursor += o->cols;
     }
-    if (o->cursor >= o->h44) {
-        if (o->cursor / o->cols > (o->h44 - 1) / o->cols) {
+    if (o->cursor >= o->itemCount) {
+        if (o->cursor / o->cols > (o->itemCount - 1) / o->cols) {
             o->cursor -= o->cols;
         } else {
-            o->cursor = o->h44 - 1;
+            o->cursor = o->itemCount - 1;
         }
     }
     o->selectedItems[o->selectionIndex] = o->items[o->cursor];
@@ -693,14 +693,14 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
     if (o->cursor >= o->top + o->rows * o->cols) {
         o->top += o->cols;
     }
-    if (o->h44 > o->rows * o->cols) {
-        int maxTop = ((o->h44 + o->cols - 1) / o->cols - o->rows) * o->cols;
+    if (o->itemCount > o->rows * o->cols) {
+        int maxTop = ((o->itemCount + o->cols - 1) / o->cols - o->rows) * o->cols;
         o->top = (o->top > maxTop) ? maxTop : ((o->top < 0) ? 0 : o->top);
     } else {
         o->top = 0;
     }
     if (o->cursor != prev) {
-        o->h1E = o->items[o->cursor];
+        o->selectedItem = o->items[o->cursor];
         o->selectedRows[o->selectionIndex] = o->cursor;
         o->selectedItems[o->selectionIndex] = o->items[o->cursor];
         SndPlayClick(1);
@@ -1146,7 +1146,7 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *work)
         if (g_BtlActionDepth > 0) {
             g_TOBtlGilInputAmount = 0;
             TOBtlSetPrevAction();
-            ((u8 *)o)[1]++;
+            o->state++;
             SndPlayClick(4);
         }
         NO_RESULT;
@@ -1195,8 +1195,8 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
         totalH = o->rows * 20;
     }
     o->top = 0;
-    o->h3C = 0;
-    o->h44 = o->count;
+    o->scrollY = 0;
+    o->itemCount = o->count;
     o->frame[0] = 0;
     o->frame[1] = o->posY;
     o->frame[2] = o->posX + totalW + 32;

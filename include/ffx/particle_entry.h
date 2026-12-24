@@ -6,7 +6,7 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-#define SYS_TBL ((MenuListRow *)0x1D57300)
+#include "ffx/menu_work_addr.h"
 
 extern int g_MenuKaizouState;
 extern Task *g_TkMenuAskYesNoWindow;
@@ -161,11 +161,11 @@ void MenuSave_DrawMesBox(Task *o);
 extern u8 g_TkMenuPlayerList[];
 extern int g_TkMenuPartyBits;
 
-extern u8 *g_TkMenuPacketPtr;
+extern GsAdPacket *g_TkMenuPacketPtr;
 void *TOAdpCursorFlip(void *list, int a, int b, int c);
 void *TOAdpBlackBarXYWDefault(void *list, int a, int b, int c);
 struct TkBoxParam;
-u8 *MenuDraw_CurvedBox(u8 *p_in, int flags, struct TkBoxParam *s);
+GsAdPacket *MenuDraw_CurvedBox(GsAdPacket *p_in, int flags, struct TkBoxParam *s);
 
 extern u8 g_MenuItemSeqScene9[];
 extern u8 g_MenuItemSeqScene19[];

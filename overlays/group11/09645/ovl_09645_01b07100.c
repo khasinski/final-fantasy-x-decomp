@@ -1,22 +1,6 @@
-#include "ego_init.h"
+#include "anima_summon.h"
 
 #include "ovl_resident.h"
-
-/* Scene of the summoning; the first object is the vector that the light follows. */
-typedef struct AnimaScene {
-    EgoVec offset;
-    u8 pad030[0xB20];
-    EgoNdPart part;             /* 0x0B50 */
-    EgoStdMat transform;        /* 0x0C50 */
-    EgoVec position;            /* 0x0DA0 */
-    EgoVec scale;               /* 0x0DD0 */
-    u8 padE00[0x1BE8];
-    u32 state;                  /* 0x29E8 */
-    float time;                 /* 0x29EC seconds */
-    float phaseTime;            /* 0x29F0 seconds */
-    u32 pad29F4;
-    s32 frames;                 /* 0x29F8 */
-} AnimaScene;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern struct Oef2Hdr *g_sound_oef2;

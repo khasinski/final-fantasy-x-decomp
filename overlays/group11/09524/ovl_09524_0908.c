@@ -1,38 +1,27 @@
 #include "effect_script.h"
 #include "p8_particle_setup.h"
+#include "light_mgr.h"
 
+/* The members of P8PObj that this effect sets, with plain vectors: with the unions of P8PObj
+ * (P8Vec) the compiler keeps the order of the stores, unlike retail. */
+typedef struct SparkParticle {
+    u8 pad00[0xC0];
+    float rotation[4];          /* 0xC0 */
+    float position[4];          /* 0xD0 */
+    float offset[4];            /* 0xE0 */
+    u8 padF0[0x40];
+} SparkParticle;
+
+/* EffectScript up to its first register, as a plain number: with the union EffectScriptWord the
+ * compiler keeps the order of the stores in baaj_spark_flash_cb, unlike retail. */
 typedef struct {
     u8 pad00[0x2C];
-    int w2c;
-} SeqArg9524;
+    int sparkIndex;             /* 0x2C */
+} SparkScript;
 
-typedef struct {
-    u8 pad00[0xC4];
-    float fc4;
-    u8 padc8[0x8];
-    float posd0[4];
-    u8 pade0[0x8];
-    float fe8;
-    u8 padec[0x44];
-} SubObj9524;
-
-typedef struct {
-    float cur[4];
-    float start[4];
-    float end[4];
-    int timer;
-    int duration;
-    u8 pad38[0x8];
-} LightSlot9524_09524_0908;
-
-typedef struct {
-    LightSlot9524_09524_0908 dir[3];
-    LightSlot9524_09524_0908 col[4];
-} Light9524_09524_0908;
-
-static __inline__ void set_light_col(Light9524_09524_0908 *l, int idx, float r, float g, float b)
+static __inline__ void set_light_col(LightMgr *l, int idx, float r, float g, float b)
 {
-    LightSlot9524_09524_0908 *s = &l->col[idx];
+    LightFade *s = &l->color[idx];
     s->cur[0] = r;
     s->cur[1] = g;
     s->cur[2] = b;
@@ -48,24 +37,20 @@ extern u8 g_res_data[];
 extern u8 g_particle_prop_ops[];
 extern EffectScript g_scene_script;
 extern EffectScriptWord g_scene_script_code[];
-extern Light9524_09524_0908 g_light_mgr;
-extern SubObj9524 g_spark_particles[];
+extern LightMgr g_light_mgr;
+extern SparkParticle g_spark_particles[];
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_light_mgr_init(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int effect_script_run(EffectScript *);
 extern int particle_mgr_update(void *, void *);
-extern void effect_light_mgr_restore(void *);
 extern void effect_task_terminate_after_delay(P8Task *);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void effect_target_get_pos(int, void *, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_yaw(int);
-extern void effect_light_mgr_set_dir(void *, int, void *, int);
-extern void effect_light_mgr_set_color(void *, int, void *, int);
 
 void baaj_spark_main_task(P8Task *task);
 
@@ -102,19 +87,19 @@ void baaj_spark_main_task(P8Task *task)
     }
 }
 
-void baaj_spark_flash_cb(SeqArg9524 *arg)
+void baaj_spark_flash_cb(SparkScript *script)
 {
     float v0[4];
     float v1[4];
-    SubObj9524 *obj = &g_spark_particles[arg->w2c];
+    SparkParticle *obj = &g_spark_particles[script->sparkIndex];
     float zero = 0.0f;
 
-    particle_mgr_start(&g_particle_mgr, obj, 0, 0, 0, 0, 0.025f);
-    effect_target_get_pos(-1, obj->posd0, 0);
-    obj->posd0[1] -= 6.0f;
-    obj->fe8 = -4.0f;
-    obj->fc4 = effect_target_get_yaw(-1);
-    arg->w2c++;
+    particle_mgr_start(&g_particle_mgr, (P8PObj *)obj, 0, 0, 0, 0, 0.025f);
+    effect_target_get_pos(-1, obj->position, 0);
+    obj->position[1] -= 6.0f;
+    obj->offset[2] = -4.0f;
+    obj->rotation[1] = effect_target_get_yaw(-1);
+    script->sparkIndex++;
 
     v0[0] = 1.3962631f;
     v0[1] = zero;

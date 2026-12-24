@@ -1,10 +1,6 @@
 #include "effect_script.h"
 #include "p8_particle_setup.h"
-
-typedef struct {
-    u8 pad00[0x130];
-    int done;
-} OvlWork9732;
+#include "particle_spawn.h"
 
 extern int g_targets[2];
 extern int g_effect_id;
@@ -12,7 +8,7 @@ extern P8PppMgr g_particle_mgr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern OvlWork9732 *g_scene_work;
+extern ParticleSpawnScene *g_scene_work;
 extern void *g_shape_packet_buf;
 extern void *g_shape_packet_ptr;
 extern u8 g_heap_buf[];
@@ -45,7 +41,7 @@ int overpass_expl1_scene_init(void)
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
     g_shape_packet_buf = p + 0x140000;
-    g_scene_work = (OvlWork9732 *)(p + 0x170000);
+    g_scene_work = (ParticleSpawnScene *)(p + 0x170000);
     g_targets[0] = 20;
     g_targets[1] = 0;
     effect_targets_init_field(g_effect_id);
@@ -69,7 +65,7 @@ int overpass_expl1_scene_init(void)
 
 void overpass_expl1_script_task(P8Task *task)
 {
-    OvlWork9732 *w = g_scene_work;
+    ParticleSpawnScene *w = g_scene_work;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
@@ -82,7 +78,7 @@ void overpass_expl1_script_task(P8Task *task)
 
 void overpass_expl1_particles_task(P8Task *task)
 {
-    OvlWork9732 *w = g_scene_work;
+    ParticleSpawnScene *w = g_scene_work;
 
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->done == 1) {
         MsEffectTerminate(g_effect_id);
