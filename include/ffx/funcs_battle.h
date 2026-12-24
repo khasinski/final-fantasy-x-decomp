@@ -325,7 +325,7 @@ int MsCheckMegas(int x);
 int MsCommandKindMode(int a, BattleActionData *p);
 int MsCheckTargetsNear(int id, BtlChr *c, int mask);
 int MsGetMagicEffNum(int id, int cmd, BattleActionData *p);
-void Ch_ModelCreatePacket(void *); /* DEBT(TYPE): only assembly, the parameter comes from the callers */
+void Ch_ModelCreatePacket(Chr *chr);
 void Sg_Blur(int);
 void Sg_MemSetAlign(int alignment);
 void user_free(void *payload, int heap);
