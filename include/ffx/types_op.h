@@ -631,7 +631,6 @@ typedef struct HwRegs2008250 {
     } paths;
 } HwRegs2008250;
 
-typedef ListNode ObjTable;
 
 /* g_OpSysFlags. DEBT(NAME): the members named by letter and offset. */
 typedef struct SysFlags {

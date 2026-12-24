@@ -20,12 +20,12 @@ void zanmato_slice_targets_start(void)
     void *p140;
     Scene9478 *st;
     ReflectionItem *it;
-    void *s6;
+    void *mesh_buf;
     int i;
 
     p140 = g_slice_vertex_buf;
     st = g_state_2f0;
-    s6 = g_slice_tri_buf;
+    mesh_buf = g_slice_tri_buf;
     it = st->scene.effects.items;
     sceVu0UnitMatrix(m10);
     effect_target_get_pos(-1, v110, 0);
@@ -54,8 +54,8 @@ void zanmato_slice_targets_start(void)
             }
             sceVu0RotMatrixY(p_m90, m10, ang);
             sceVu0MulMatrix(p_m50, p_m90, p_m50);
-            it->pA8 = p140;
-            s6 = zanmato_slice_target_mesh(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
+            it->vertices = p140;
+            mesh_buf = zanmato_slice_target_mesh(effect_target_get_handle(i), p_m50, mD0, mesh_buf, &p140, &it->upperMesh, &it->lowerMesh, &it->planeY, &it->height);
             effect_target_get_root_mtx(i, it);
             effect_target_get_root_mtx(i, it->m1);
             v120[0] = 0.0f;

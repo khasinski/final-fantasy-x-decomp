@@ -66,11 +66,11 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             tt = dptofp(dpadd(e, fptodp(ph)));
             {
                 /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
-                float *r6 = table;
-                register float *r4 __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
-                float *r5 = spl;
-                int r7 = n;
-                op_spline_xyz(r4, tt, r5, r6, r7);
+                float *tbl = table;
+                register float *dst __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
+                float *pts = spl;
+                int count = n;
+                op_spline_xyz(dst, tt, pts, tbl, count);
             }
         }
         pv[3] = 1.0f;
@@ -85,10 +85,10 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             s32 y0;
             s32 x1;
             s32 y1;
-            __asm__("");
+            __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
             x0 = p->a.w[0];
             c80 = 0x80;
-            __asm__ volatile("" : "+r"(c80));
+            __asm__ volatile("" : "+r"(c80)); /* DEBT(ORDER): the constant stands between the loads of x0 and y0 */
             y0 = p->a.w[1];
             cc = c80 - c;
             x1 = p->b.w[0];
@@ -96,19 +96,19 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             y1 = p->b.w[1];
             y0 -= 8;
             x1 += 8;
-            __asm__("" :  : "r"(x1));
+            __asm__("" :  : "r"(x1)); /* DEBT(ORDER): x1 is complete before x0 is stored */
             p->a.w[0] = x0;
             y1 += 8;
             p->b.w[0] = x1;
             p->a.w[1] = y0;
-            __asm__("" :  : "r"(y1));
+            __asm__("" :  : "r"(y1)); /* DEBT(ORDER): y1 is complete before it is stored */
             p->b.w[1] = y1;
             more = i < 0x32;
             p->rgba[2] = cc;
-            __asm__("" : "+r"(cc) :  : "memory");
+            __asm__("" : "+r"(cc) :  : "memory"); /* DEBT(ORDER): store blue before alpha */
             p->rgba[3] = c80;
             p->rgba[0] = cc;
-            __asm__("");
+            __asm__(""); /* DEBT(ORDER): store red before green */
             p->rgba[1] = cc;
             p++;
             if (!more) {
@@ -137,7 +137,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
                 s32 y0;
                 s32 x1;
                 s32 y1;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
                 x0 = p->a.w[0];
                 pv += 4;
                 y0 = p->a.w[1];
@@ -162,7 +162,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     }
     i = (u8 *)p - pkt;
     {
-        register int q __asm__("$3") = i / 16;
+        register int q __asm__("$3") = i / 16; /* DEBT(REG): the quotient stays in $3 */
         i = q - 1;
     }
     MMI_SQ_ZERO(0x0, head);
@@ -223,7 +223,7 @@ extern OpPadState g_OpPadState[];
 
 void op_pad_set(int pad, int unused_arg, u16 in)
 {
-    u8 unused_stack[0x20];
+    u8 unused_stack[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes here */
     HwRegs2008250 *hw = &g_OpDebugControls;
     OpPadState *p;
 
@@ -249,38 +249,38 @@ void op_pad_set(int pad, int unused_arg, u16 in)
 
 void func_002EA328(int) __attribute__((noreturn));
 
-void *op_spr_alloc(s32 a) {
+void *op_spr_alloc(s32 size) {
     s32 idx = g_OpScratchStackIdx;
-    sptr v6;
-    sptr v7;
+    sptr address;
+    sptr end;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = g_OpScratchStack.address[idx];
-        v7 = v6 + a;
-        if (v7 <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
+        address = g_OpScratchStack.address[idx];
+        end = address + size;
+        if (end <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
             idx++;
             g_OpScratchStackIdx = idx;
-            g_OpScratchStack.address[idx] = v7;
-            return (void *)v6;
+            g_OpScratchStack.address[idx] = end;
+            return (void *)address;
         }
     }
-    *(s32 *)0x70003FE0 = a;
+    *(s32 *)0x70003FE0 = size;
     MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
 
-sptr op_spr_rev_alloc(s32 arg0) {
+sptr op_spr_rev_alloc(s32 size) {
     s32 idx = g_OpSprTailTop;
-    sptr v6;
-    sptr v4;
+    sptr top;
+    sptr address;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = g_OpSprTailStack.address[idx];
-        v4 = v6 - arg0;
-        if (v4 >= (sptr)g_OpScratchStack.address[idx]) {
+        top = g_OpSprTailStack.address[idx];
+        address = top - size;
+        if (address >= (sptr)g_OpScratchStack.address[idx]) {
             idx++;
             g_OpSprTailTop = idx;
-            g_OpSprTailStack.address[idx] = v6;
-            return v4;
+            g_OpSprTailStack.address[idx] = top;
+            return address;
         }
     }
     DebugPrintf(g_OpSprRevAllocErrMsg);
@@ -320,15 +320,15 @@ void op_spr_rev_free(s32 n) {
     *(s32 *)0 = 0;
 }
 
-s32 op_spr_rev_check(s32 arg0) {
-    if (arg0 + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
+s32 op_spr_rev_check(s32 size) {
+    if (size + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
         return -1;
     }
     return 0;
 }
 
-s32 op_spr_check(s32 arg0) {
-    if ((sptr)&g_OpSprTailStack - arg0 < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
+s32 op_spr_check(s32 size) {
+    if ((sptr)&g_OpSprTailStack - size < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
         return -1;
     }
     return 0;
@@ -373,7 +373,7 @@ int op_file_read(const char *path, void *buffer)
 }
 int op_debug_file_size_get(const char *a)
 {
-    u8 unused[0x400];
+    u8 unused[0x400]; /* DEBT(PADDING): the original frame has 1024 unused bytes, perhaps a path buffer */
     int fd;
     int size;
 

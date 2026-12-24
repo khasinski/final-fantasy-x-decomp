@@ -1,23 +1,9 @@
-#include "common.h"
+#include "animated_particle.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    int active;
-    u8 pad04[0x30];
-    int w34;
-    u8 pad38[0x4C];
-    float f84;
-    u8 pad88[0x38];
-} PtObj_09419_1c68;
-
-typedef struct {
-    int count;
-    PtObj_09419_1c68 *objs;
-} PtPool_09419_1c68;
-
 extern float g_bubble_alpha_curve[];
-extern u8 g_shape_draw_work;
+extern ShapeDrawWork g_shape_draw_work;
 extern void *g_bubble_shape_anim;
 struct Chr;
 extern struct Chr *g_tidus_chr;
@@ -32,11 +18,11 @@ extern int anim_particle_pool_draw(void *, void *, int, float);
 struct Chr;
 struct Vec4;
 
-int geosgano_escape_tidus_bubble_update(PtPool_09419_1c68 *pool)
+int geosgano_escape_tidus_bubble_update(AnimatedParticlePool *pool)
 {
     float pos[4];
     int i;
-    PtObj_09419_1c68 *obj;
+    AnimatedParticle *obj;
 
     Ch_ElemGetPos(g_tidus_chr, 1, 0, (struct Vec4 *)pos);
     if (g_s0_tt_scene < 0x50) {
@@ -49,11 +35,11 @@ int geosgano_escape_tidus_bubble_update(PtPool_09419_1c68 *pool)
             geosgano_escape_spawn_tidus_burst_bubble(pool, g_bubble_shape_anim, pos);
         }
     }
-    obj = pool->objs;
+    obj = pool->items;
     for (i = 0; i < pool->count; i++, obj++) {
         if (obj->active != 0) {
-            int idx = 32 - obj->w34;
-            obj->f84 = g_bubble_alpha_curve[idx];
+            int idx = 32 - obj->remaining;
+            obj->anim.alpha = g_bubble_alpha_curve[idx];
             if (idx >= 32) {
                 effect_debug_error(g_msg_empty);
             } else if (idx < 0) {

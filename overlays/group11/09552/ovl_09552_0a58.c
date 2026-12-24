@@ -67,9 +67,9 @@ int jump_scene_init(void)
     u8 *res;
     P8PppMgr *mgr;
     P8PObj *ctx;
-    P8Point v00;
-    P8Point v10;
-    P8Point v20;
+    P8Point dest_pos;
+    P8Point caster_rot;
+    P8Point local_offset;
     P8Task *t;
     int delay;
 
@@ -83,24 +83,24 @@ int jump_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    v10.x = 0.0f;
-    v10.y = effect_target_get_yaw(-1);
-    v10.z = 0.0f;
+    caster_rot.x = 0.0f;
+    caster_rot.y = effect_target_get_yaw(-1);
+    caster_rot.z = 0.0f;
 
     ctx = &g_particles[3];
     particle_mgr_start(mgr, ctx, 0.01f, 3, 53, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v, 0);
-    ctx->rot.v.y = v10.y;
+    ctx->rot.v.y = caster_rot.y;
     ctx->trans.v.y -= 0.5f;
     ctx->offset.v.z = -4.0f;
 
-    effect_target_get_pos(0, &v00, 3);
-    v20.x = 0.0f;
-    v20.y = 0.0f;
-    v20.z = effect_target_get_width(0) + 32.0f;
-    vec3_add_rotated_offset(&v10, &v00, &v20);
+    effect_target_get_pos(0, &dest_pos, 3);
+    local_offset.x = 0.0f;
+    local_offset.y = 0.0f;
+    local_offset.z = effect_target_get_width(0) + 32.0f;
+    vec3_add_rotated_offset(&caster_rot, &dest_pos, &local_offset);
 
-    effect_chr_path_start(&g_caster_paths[0], -1, &v00, 27, 0.2f, 1.0f, 1.0f);
+    effect_chr_path_start(&g_caster_paths[0], -1, &dest_pos, 27, 0.2f, 1.0f, 1.0f);
     g_return_delay_frames_left = 120;
     g_caster_paths[0].motion.done = 1;
     g_caster_paths[0].delay = 56;
@@ -111,8 +111,8 @@ int jump_scene_init(void)
         ctx = &g_particles[1];
         particle_mgr_start(mgr, ctx, 0.015f, 1, 83, 0, effect_apply_damage_all);
         effect_target_get_pos(0, &ctx->trans.v, 3);
-        copy_vec(&ctx->trans.v, &v00);
-        ctx->rot.v.y = v10.y;
+        copy_vec(&ctx->trans.v, &dest_pos);
+        ctx->rot.v.y = caster_rot.y;
         ctx->trans.v.y -= 0.5f;
         ctx->offset.v.z = -35.0f;
         buf = p + 0x140000;
@@ -125,10 +125,10 @@ int jump_scene_init(void)
         particle_mgr_start(mgr, ctx, 0.015f, 0, 80, 0, effect_apply_damage_all);
         effect_target_get_pos(0, &ctx->trans.v, 4);
         delay = 80;
-        ctx->rot.v.y = v10.y;
+        ctx->rot.v.y = caster_rot.y;
         ctx->on_tick = jump_snap_target_y_cb;
-        ctx->trans.v.x = v00.x;
-        ctx->trans.v.z = v00.z;
+        ctx->trans.v.x = dest_pos.x;
+        ctx->trans.v.z = dest_pos.z;
         ctx->offset.v.z = -35.0f;
         buf = p + 0x140000;
         effect_sound_seq_init(buf, res, g_hit_sound_cmds);
@@ -137,8 +137,8 @@ int jump_scene_init(void)
         ctx = &g_particles[2];
         particle_mgr_start(mgr, ctx, 0.015f, 2, 83, 0, 0);
         effect_target_get_pos(-1, &ctx->trans.v, 3);
-        ctx->rot.v.y = v10.y;
-        copy_vec(&ctx->trans.v, &v00);
+        ctx->rot.v.y = caster_rot.y;
+        copy_vec(&ctx->trans.v, &dest_pos);
         ctx->trans.v.y -= 0.5f;
         ctx->offset.v.z = -32.0f;
     }
@@ -183,15 +183,15 @@ int jump_scene_init(void)
     return 0;
 }
 
-void jump_main_task(P8Task *a0)
+void jump_main_task(P8Task *task)
 {
-    P8Point v00;
+    P8Point btl_pos;
     int r;
 
     if (g_return_delay_frames_left > 0) {
         if (--g_return_delay_frames_left == 0) {
-            effect_target_get_btl_pos(-1, &v00);
-            effect_chr_path_start(&g_caster_paths[1], -1, &v00, 19, 0.1f, 1.2f, 1.0f);
+            effect_target_get_btl_pos(-1, &btl_pos);
+            effect_chr_path_start(&g_caster_paths[1], -1, &btl_pos, 19, 0.1f, 1.2f, 1.0f);
             g_caster_paths[1].motion.done = 1;
         }
     }
@@ -203,15 +203,15 @@ void jump_main_task(P8Task *a0)
     r = effect_motion_seq_update(&g_caster_motion_seq);
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1 && g_afterimage_frames_left == 0 && (g_caster_paths[1].flags & P8_PATH_COMPLETE)) {
         effect_motion_seq_end(&g_caster_motion_seq, 0);
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 
-void jump_snap_target_y_cb(P8PObj *a0)
+void jump_snap_target_y_cb(P8PObj *obj)
 {
-    P8Point v00;
-    effect_target_get_pos(0, &v00, 4);
-    a0->trans.v.y = v00.y;
-    a0->on_tick = 0;
+    P8Point target_pos;
+    effect_target_get_pos(0, &target_pos, 4);
+    obj->trans.v.y = target_pos.y;
+    obj->on_tick = 0;
 }

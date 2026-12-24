@@ -12,11 +12,11 @@ extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void attached_particle_pool_update(P8Task *task)
 {
-    float m0[16];
-    float m1[16];
-    float m2[16];
-    float m3[16];
-    float m4[16];
+    float scale_mtx[16];
+    float screen_mtx[16];
+    float camera_mtx[16];
+    float draw_mtx[16];
+    float offset_mtx[16];
     float v140[4];
     AttachedParticle *p;
     ShapeDrawParams *ctx;
@@ -25,10 +25,10 @@ void attached_particle_pool_update(P8Task *task)
 
     p = g_attached_particle_pool;
     count = 0;
-    effect_copy_screen_camera_mtx(m1, m2);
+    effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
     ctx = &g_shape_draw_work;
-    ctx->matrix = m3;
-    sceVu0UnitMatrix(m0);
+    ctx->matrix = draw_mtx;
+    sceVu0UnitMatrix(scale_mtx);
 
     for (i = 0; i < g_attached_particle_pool_size; i++, p++) {
         float scale;
@@ -64,9 +64,9 @@ void attached_particle_pool_update(P8Task *task)
                 p->scaleFrame = 0;
             }
         } else if (p->shrinkFrames > 0) {
-            float f20 = p->scaleFactor;
+            float end_scale = p->scaleFactor;
             float t = (float)p->scaleFrame / (float)p->shrinkFrames;
-            float s = (1.0f - t) + f20 * t;
+            float s = (1.0f - t) + end_scale * t;
             p->scaleFrame++;
             scale *= s;
             if (p->scaleFrame > p->shrinkFrames) {
@@ -76,9 +76,9 @@ void attached_particle_pool_update(P8Task *task)
             scale *= p->scaleFactor;
         }
 
-        m0[10] = scale;
-        m0[5] = scale;
-        m0[0] = scale;
+        scale_mtx[10] = scale;
+        scale_mtx[5] = scale;
+        scale_mtx[0] = scale;
 
         {
             float d = p->angularVelocity;
@@ -92,18 +92,18 @@ void attached_particle_pool_update(P8Task *task)
             *angp = ang;
         }
 
-        sceVu0RotMatrixZ(m3, m0, p->angle);
+        sceVu0RotMatrixZ(draw_mtx, scale_mtx, p->angle);
         effect_target_get_bone_pos(p->target, p->joint, (p->flags & 2) ? p->offset : 0, v140);
-        sceVu0ApplyMatrix(&m3[12], m2, v140);
+        sceVu0ApplyMatrix(&draw_mtx[12], camera_mtx, v140);
 
         ctx->secondMatrix = 0;
         if (p->flags & 1) {
-            sceVu0CopyMatrix(m4, m3);
-            m4[14] += p->zOffset;
-            sceVu0MulMatrix(m4, m1, m4);
-            ctx->secondMatrix = m4;
+            sceVu0CopyMatrix(offset_mtx, draw_mtx);
+            offset_mtx[14] += p->zOffset;
+            sceVu0MulMatrix(offset_mtx, screen_mtx, offset_mtx);
+            ctx->secondMatrix = offset_mtx;
         }
-        sceVu0MulMatrix(m3, m1, m3);
+        sceVu0MulMatrix(draw_mtx, screen_mtx, draw_mtx);
 
         if (p->colorDuration > 0) {
             int t = p->colorFrame;

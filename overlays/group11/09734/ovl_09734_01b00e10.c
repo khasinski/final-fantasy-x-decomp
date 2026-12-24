@@ -3,10 +3,10 @@
 
 struct Chr;
 
-float doom_get_target_thickness(int a0)
+float doom_get_target_thickness(int chr_id)
 {
-    int id = MsGetChrModelID(a0);
-    struct Chr *h = MsGetChrHandle(a0);
+    int id = MsGetChrModelID(chr_id);
+    struct Chr *h = MsGetChrHandle(chr_id);
 
     switch (id) {
     case 0x1015:

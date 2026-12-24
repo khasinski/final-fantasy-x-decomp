@@ -22,36 +22,36 @@ extern void particle_apply_damage(P8PObj *);
 
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-void effect_task_free(P8Task *a0);
-int particle_mgr_update(void *a0, void *a1);
-void effect_target_get_pos(int a0, void *a1, int a2);
-float effect_target_get_yaw(int a0);
+void effect_task_free(P8Task *task);
+int particle_mgr_update(void *mgr, void *packet);
+void effect_target_get_pos(int actor_idx, void *pos, int mode);
+float effect_target_get_yaw(int idx);
 void effect_overdrive_slot_reset(void);
-void *effect_target_get_handle(int a0);
+void *effect_target_get_handle(int idx);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void effect_sound_seq_init(void *a0, void *a1, void *a2);
-void effect_color_flash_start(ColorTrack *a0, int a1);
+void effect_sound_seq_init(void *g, void *resource, void *commands);
+void effect_color_flash_start(ColorTrack *flash, int duration);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_screen_fade_gray_start(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
-void effect_vibrate_stream_play(void *a0, int a1, int a2);
+void effect_screen_fade_gray_start(P8Fade *f, int frames, int delay, float from, float to);
+void effect_vibrate_stream_play(void *resource, int entry, int vibration);
 void effect_targets_pick_weighted_hits(u8 *buf);
-int effect_target_is_flying(int a0);
-int effect_target_get_chr_id(int a0);
-void effect_screen_shake_start(TargetTrack *a0, int a1);
+int effect_target_is_flying(int idx);
+int effect_target_get_chr_id(int idx);
+void effect_screen_shake_start(TargetTrack *, int);
 
 void effect_clear_pause(void);
 
-void dragon_fang_script_task(P8Task *a0)
+void dragon_fang_script_task(P8Task *task)
 {
     SceneWork_09439 *w = g_scene_work;
     int r = effect_script_run(&g_scene_script);
 
     if (Sg_GetPause() == 0) {
-        int r2 = effect_motion_seq_update(&g_caster_motion_seq);
-        if (r != 0 && r2 != 0) {
+        int motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+        if (r != 0 && motionDone != 0) {
             w->ready = 1;
             effect_clear_pause();
-            effect_task_free(a0);
+            effect_task_free(task);
         }
     }
 }
@@ -131,11 +131,11 @@ void dragon_fang_slam_start(void)
     if (g_limit_mode == 0) {
         effect_motion_seq_init(-1, &g_caster_motion_seq, g_slam_miss_motion_cmds);
     } else {
-        P8EffectTrack *q;
+        P8Fade *q;
         effect_motion_seq_init(-1, &g_caster_motion_seq, g_slam_success_motion_cmds);
         q = &w->tracks[0];
         effect_screen_fade_gray_start(q, 0x14, 8, 1.0f, 0.5f);
-        q->value10 = 0.6f;
+        q->end[0] = 0.6f;
     }
 }
 
@@ -164,16 +164,16 @@ void dragon_fang_target_bursts_start(void)
         u8 id = buf[i];
         u8 *attachment;
         if (effect_target_is_flying(id) == 0) {
-            int a2;
-            float f0;
+            int effectId;
+            float scale;
             if (g_limit_mode != 0) {
-                a2 = 2;
-                f0 = 0.14f;
+                effectId = 2;
+                scale = 0.14f;
             } else {
-                a2 = 3;
-                f0 = 0.09f;
+                effectId = 3;
+                scale = 0.09f;
             }
-            particle_mgr_start(&g_particle_mgr, object, a2, delay, 0, particle_apply_damage, f0);
+            particle_mgr_start(&g_particle_mgr, object, effectId, delay, 0, particle_apply_damage, scale);
             effect_target_get_pos(id, object->trans.f, 6);
             object->trans.v.y -= 0.5f;
         } else {
@@ -208,7 +208,7 @@ void dragon_fang_target_bursts_start(void)
     }
     if (g_limit_mode != 0) {
         effect_screen_fade_gray_start(&w->tracks[1], 0x1E, 0x3C, 0.5f, 1.0f);
-        w->tracks[1].value = 0.6f;
+        w->tracks[1].start[0] = 0.6f;
     }
 }
 

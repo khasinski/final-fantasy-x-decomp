@@ -40,9 +40,12 @@ extern void *op1_md_draw(TrailHeader *, Draw *);
 /* Colours 0 to 1 become bytes 0 to 255; the strip lists them from the middle to the edge. */
 static inline void convert_colors(u32 *c0, u32 *c1, u32 *c2, Strip *s)
 {
-    /* DEBT(ORDER): Finish the outer vector before loading the colour scale. */
-    __asm__("");
-    OVL_SCALE_FTOI0_REVERSED3(c0, c1, c2, s, offsetof(Strip, colors), 0x437f0000); /* 255.0f */
+    EgoFloat4 *color;
+
+    OVL_SET_FACTOR_VF31X(0x437f0000); /* 255.0f */
+    OVL_SCALE_FTOI0_PTR(c0, color, s, offsetof(Strip, colors[2]));
+    OVL_SCALE_FTOI0_PTR(c1, color, s, offsetof(Strip, colors[1]));
+    OVL_SCALE_FTOI0_PTR(c2, color, s, offsetof(Strip, colors[0]));
 }
 
 static inline void build_strip(Strip *s) {

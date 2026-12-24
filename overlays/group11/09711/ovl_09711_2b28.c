@@ -57,8 +57,8 @@ void scene_camera_debug_print_edit(void)
     float mtx[16];
     float delta[4];
     float ang[4];
-    float v0[4];
-    float v1[4];
+    float cam_pos[4];
+    float map_center[4];
     int pad0_h;
     int pad0_t;
     int pad1_h;
@@ -207,15 +207,15 @@ void scene_camera_debug_print_edit(void)
     op_num(g_msg_pos, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
     op_num(g_msg_lok, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
     op_num(g_msg_len_projection, (double)c->dist, (double)c->screenDepth);
-    v1[0] = 0.0f;
-    v1[1] = 0.0f;
-    v1[2] = 0.0f;
-    v1[3] = 1.0f;
-    effect_get_map_center(v1);
-    Cam_GetPos(g_effect_camera_id, 1, &v0[0], &v0[1], &v0[2]);
-    v0[3] = 1.0f;
-    v0[1] = 0.0f;
-    op_num(g_msg_field_len, (double)vec3_distance(v1, v0));
+    map_center[0] = 0.0f;
+    map_center[1] = 0.0f;
+    map_center[2] = 0.0f;
+    map_center[3] = 1.0f;
+    effect_get_map_center(map_center);
+    Cam_GetPos(g_effect_camera_id, 1, &cam_pos[0], &cam_pos[1], &cam_pos[2]);
+    cam_pos[3] = 1.0f;
+    cam_pos[1] = 0.0f;
+    op_num(g_msg_field_len, (double)vec3_distance(map_center, cam_pos));
     for (i = 0; i <= g_camera_edit_last_key; i++) {
         Vec3 *p = &g_camera_edit_eye_keys[i];
         op_num(g_msg_key_cam, (double)p->x, (double)p->y, (double)p->z, (double)g_camera_edit_roll_keys[i]);

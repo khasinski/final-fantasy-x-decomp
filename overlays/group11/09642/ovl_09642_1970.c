@@ -15,39 +15,39 @@ extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void shiva_summon_short_cloak_sparkle_step(void)
 {
-    VecF v0;
-    VecF v1;
-    VecF v2;
+    VecF rot;
+    VecF offset;
+    VecF bone_pos;
     Scene9642 *w = g_scene_work;
 
-    v0.x = 0.0f;
-    v0.y = w->heading;
-    v0.z = 0.0f;
-    v0.w = 0.0f;
-    v1.x = 1.0f;
-    v1.y = 0.0f;
-    v1.z = 0.0f;
-    v1.w = 1.0f;
-    vec3_add_rotated_offset(&v0, &w->poses[2].position.v, &v1);
+    rot.x = 0.0f;
+    rot.y = w->heading;
+    rot.z = 0.0f;
+    rot.w = 0.0f;
+    offset.x = 1.0f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
+    offset.w = 1.0f;
+    vec3_add_rotated_offset(&rot, &w->poses[2].position.v, &offset);
 
     if (w->emissionFrames > 0) {
-        ShapeAnimation **ptr;
+        ShapeAnimation **shape_anim;
         ShapeAnimation *tex;
         int i;
 
         w->emissionFrames--;
-        ptr = particle_mgr_get_shape_anim(&g_particle_mgr, 3);
-        tex = *ptr;
+        shape_anim = particle_mgr_get_shape_anim(&g_particle_mgr, 3);
+        tex = *shape_anim;
         for (i = 0; i < 2; i++) {
             AnimatedParticleSlot *p = animated_particle_pool_alloc();
             if (p == 0) {
                 break;
             }
             shape_player_init(&p->animation, tex);
-            effect_target_get_bone_pos(1, rand() % 0x65 + 3, 0, &v2);
-            p->pos[0] = v2.x + op_random(5.0f);
-            p->pos[1] = v2.y + op_random(5.0f);
-            p->pos[2] = v2.z + op_random(5.0f);
+            effect_target_get_bone_pos(1, rand() % 0x65 + 3, 0, &bone_pos);
+            p->pos[0] = bone_pos.x + op_random(5.0f);
+            p->pos[1] = bone_pos.y + op_random(5.0f);
+            p->pos[2] = bone_pos.z + op_random(5.0f);
             p->pos[3] = 1.0f;
             p->velocity[0] = op_random(0.25f);
             p->velocity[1] = op_random(0.25f);

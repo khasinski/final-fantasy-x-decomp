@@ -9,8 +9,8 @@ extern void *g_pppPacketPtr;
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_effect_timeline_counts[14];
 extern void *g_effect_timelines[14];
-extern int D_01B01048;
-extern int D_01B0104C;
+extern int g_cue_done;
+extern int g_ready_sent;
 extern int g_motion_ready;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
@@ -63,8 +63,8 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B01048
-#define SHARED_S2 D_01B0104C
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"

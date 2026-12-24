@@ -182,7 +182,7 @@ int oasis_splash_part2_end(void)
     return 0;
 }
 
-int oasis_splash_init(int a0)
+int oasis_splash_init(int effect_id)
 {
     u8 *mem = g_work_mem;
 
@@ -190,7 +190,7 @@ int oasis_splash_init(int a0)
     g_ppp_packet_buf = mem + 0x80000;
     g_anim_particle_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;
     effect_debug_log(g_msg_op_effect_init);
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_effect_oef2 = g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

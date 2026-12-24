@@ -24,18 +24,13 @@ void SHARED_FN(W3Task *t)
     SHARED_S1++;
     if (SHARED_S1 >= 21) {
         int caster = g_RcefMainCtx.caster;
-        int ki;
-        float k;
 
         rcefSetDamage(tgt, 28);
         SHARED_S3[1] -= SHARED_S6[1] * 4.0f;
         SHARED_S1 = 0;
         rcefBlurStart(2, 64, 30);
         rcefGetChrMatrixOpt(caster, 0, m);
-        k = -100.0f;
-        __asm__("" : : "f"(k)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        __asm__("" : : "f"(k)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        VEC3_SCALEF(SHARED_S4, m + 8, k, ki);
+        VEC3_SCALE(SHARED_S4, m + 8, -100.0f);
         SHARED_S5[0] = SHARED_S5[1] = SHARED_S5[2] = SHARED_S5[3] = 0;
         rcefPlaySeIfCueIdle(1);
         rcefTaskSetSeq(t, SHARED_S7);

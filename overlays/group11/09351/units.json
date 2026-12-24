@@ -989,8 +989,7 @@
       "g_scene_work": "0x01B0E828"
     },
     "cflags": [
-      "-O2",
-      "-malign-loops=2"
+      "-O2"
     ]
   },
   {

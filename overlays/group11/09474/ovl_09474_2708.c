@@ -6,8 +6,8 @@ void yojimbo_summon_get_staff_tip_pos(void *a0);
 
 void yojimbo_summon_staff_burst_start(void)
 {
-    float v0[4];
-    float v1[4];
+    float rot[4];
+    float offset[4];
     YojimboWork *w = g_scene;
     P8PObj *burst = &w->particles[6];
     P8Vec *tip;
@@ -16,14 +16,14 @@ void yojimbo_summon_staff_burst_start(void)
     tip = &w->particles[6].trans;
     copy_vec(tip, &w->origin);
     burst->rot.f[1] = w->yaw;
-    v0[0] = 0.0f;
-    v0[1] = w->yaw;
-    v0[2] = 0.0f;
-    v0[3] = 1.0f;
-    v1[0] = -6.0f;
-    v1[1] = -24.0f;
-    v1[2] = 0.0f;
-    v1[3] = 1.0f;
-    vec3_add_rotated_offset(v0, tip, v1);
+    rot[0] = 0.0f;
+    rot[1] = w->yaw;
+    rot[2] = 0.0f;
+    rot[3] = 1.0f;
+    offset[0] = -6.0f;
+    offset[1] = -24.0f;
+    offset[2] = 0.0f;
+    offset[3] = 1.0f;
+    vec3_add_rotated_offset(rot, tip, offset);
     yojimbo_summon_get_staff_tip_pos(tip);
 }

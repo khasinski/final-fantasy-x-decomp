@@ -13,9 +13,9 @@ extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);
 
-int dark_shiva_summon_effect_init(int a0)
+int dark_shiva_summon_effect_init(int effect_id)
 {
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();

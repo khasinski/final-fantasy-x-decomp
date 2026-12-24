@@ -11,9 +11,9 @@ static __inline__ int free_particles(HeapMgr *heap, Slot80 *slot)
     return 0;
 }
 
-void EgoWotPart_cleanup(MsgSet *m) {
-    Ovl9468Node *o = m->obj;
+void EgoWotPart_cleanup(EgoWotPartRef *m) {
+    EgoWotPart *o = m->part;
     if (!(o->flags & 4)) {
-        free_particles(o->mgr, &o->particle);
+        free_particles(o->heap, &o->particle);
     }
 }

@@ -84,7 +84,6 @@ void ChangeThreadPriority(s32 tid, s32 prio);
 extern ChrParam chrblk[];
 ChrParam *Ch_BlkGetHandleFast(s32 id);
 extern s32 g_TkSceneActive;
-extern u8 g_SgFxSlots[];
 extern s32 g_SgFilterActiveMask;
 extern s8 g_SgDrawTarget;
 extern s32 g_SgDrawTargetAddr;

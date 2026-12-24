@@ -1,21 +1,13 @@
 #include "effect_script.h"
+#include "effect_target_table.h"
 #include "ffx/oef2.h"
 #include "yojimbo_scene.h"
-
-typedef struct {
-    u8 pad00[0x4];
-    s32 w04;
-    u8 pad08[0xD];
-    u8 b15;
-    u8 pad16[0xA6];
-    void *pBC;
-} WorkA90;
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern WorkA90 g_targets;
+extern EffectTargetTable g_targets;
 extern s32 g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
@@ -47,12 +39,12 @@ int yojimbo_summon_short_scene_start(void)
     g_shape_packet_buf = base + 0x140000;
     g_scene = (YojimboWork *)(base + 0x1D1400);
 
-    g_targets.b15 = 0x1E;
+    g_targets.ids[1] = 0x1E;
     {
         void *h = MsGetChrHandle(0x1E);
         w = &g_particle_mgr;
-        g_targets.w04 = 2;
-        g_targets.pBC = h;
+        g_targets.count = 2;
+        g_targets.handles[0x1E] = (uptr)h;
     }
     w->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
     particle_mgr_init(w, g_particle_prop_ops, base, 0x40000);

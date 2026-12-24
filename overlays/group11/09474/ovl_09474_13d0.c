@@ -7,10 +7,10 @@ static inline float lerp(float a, float b, float t)
     return (1.0f - t) * a + t * b;
 }
 
-void warp_grid_build_uvs(float *out, float arg)
+void warp_grid_build_uvs(float *out, float phase)
 {
     float y = 0.0f;
-    float s_arg = sinf(arg);
+    float s_arg = sinf(phase);
     int i;
 
     for (i = 0; i < 33; i++) {

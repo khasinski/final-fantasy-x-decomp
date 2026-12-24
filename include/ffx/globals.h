@@ -14,7 +14,7 @@ extern s8 g_ChrDumpMotEv;
 extern s8 g_ChrGuiTalkA;
 extern s8 g_ChrGuiTalkB;
 extern s16 g_ChrMouthTh;
-extern s32 g_SgLightColorMatrix;
+extern V2Vec4 g_SgLightColorMatrix[4];
 extern s8 D_00303690;
 extern s32 D_003036A0;
 extern s8 EnableClothSystem;
@@ -214,7 +214,7 @@ extern struct ChrTimHeader *g_ChrTimHeader;
 extern u8 g_SgRegBytes[];
 extern Blk64 g_ChrCameraMatrix;
 extern Blk64 g_ChrScreenMatrix;
-extern s32 g_SgLightDirMatrix;
+extern V2Vec4 g_SgLightDirMatrix[4];
 extern s32 g_ChrFuka[];
 extern float g_SgWaterSurfaceY;
 extern float g_SgWaterLimitY;
@@ -293,8 +293,8 @@ extern s32 g_SgVramAddrDraw;
 extern s32 g_SgVramAddrDisp;
 extern s16 g_SgAccAlpha;
 extern s16 g_SgBlurAmount;
-extern u16 g_SgFlashCounter; /* g_SgFlashCmd.h4 (u16 counter written by Sg_Flash), declared separately */
-extern u16 g_SgFilterCounter; /* counter of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
+extern s16 g_SgFlashCounter; /* g_SgFlashCmd.counter, declared separately */
+extern s16 g_SgFilterCounter; /* counter of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
 extern s16 g_SgFadeCounter;
 extern s32 g_SgFocusEnable;
 extern s8 g_SgAccDrawMapEnable;
@@ -367,9 +367,10 @@ extern s32 g_MsAtelRequestCount;
 extern s8 g_MsAtelCamActive;
 extern void *g_MsAtelCamScript;
 extern MsAtelRequestTable *g_MsAtelCamRequestTable;
-extern u8 *g_MsBtlChrMemBase; /* 31 BtlChr records (0xC50 each), allocated by MsBtlChrGetMem */
+extern BtlChr *g_MsBtlChrMemBase; /* BTL_CHR_MAX records, allocated by MsBtlChrGetMem */
 extern BtlChr *g_MsBtlMonTable;
-extern u8 *g_MsBtlChrWeaponMem; /* 0x50-byte weapon records (MsGetWeapon) */
+extern BtlWeapon *g_MsBtlChrWeaponMem; /* BTL_WEAPON_MAX records (MsGetWeapon) */
+extern BtlChr g_MsBtlDummyChr; /* returned by MsGetChr for ids without a record */
 extern BtlItemSlot *g_BtlItemMem;
 extern s32 g_BtlOrderCount;
 extern u8 g_BtlOrders[];

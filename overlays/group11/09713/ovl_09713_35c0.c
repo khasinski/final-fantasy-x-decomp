@@ -1,14 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+/* The literal "%s %f %f %f %f" of this file. As a literal in the last branch too, it is loaded differently. */
 extern char g_msg_named_vec4[];
-extern char g_msg_b[];
-extern char g_msg_ok[];
-extern char g_msg_out0[];
-extern char g_msg_out1[];
-extern char g_msg_in[];
-extern char g_msg_a[];
-extern char g_msg_clip_ratio[];
 extern u8 g_debug_line_screen_mtx[];
 
 extern void sceVu0DivVectorXYZ(float *, float *, float);
@@ -52,7 +46,7 @@ s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
     pc1 = frame.c1;
     sceVu0ApplyMatrix(pc1, g_debug_line_screen_mtx, frame.p1);
 
-    print_vec("%s %f %f %f %f", g_msg_b, pc0);
+    print_vec("%s %f %f %f %f", "b", pc0);
 
     pn0 = n0;
     sceVu0DivVectorXYZ(pn0, pc0, frame.c0[3]);
@@ -71,20 +65,20 @@ s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
         flag1 = 1;
     }
 
-    print_vec("%s %f %f %f %f", g_msg_b, pn0);
+    print_vec("%s %f %f %f %f", "b", pn0);
 
     if (flag0 == 0 && flag1 == 0) {
-        effect_debug_screen_print(g_msg_ok);
+        effect_debug_screen_print("ok");
     } else if (flag0 != 0 && flag1 != 0) {
-        effect_debug_screen_print(g_msg_out0);
-        effect_debug_screen_print(g_msg_out1);
+        effect_debug_screen_print("out0");
+        effect_debug_screen_print("out1");
         return 0;
     } else if (flag1 != 0) {
         float tmp;
         double d;
         float d0[4];
 
-        effect_debug_screen_print(g_msg_out1);
+        effect_debug_screen_print("out1");
         {
             float t1 = pc1[2] - pc1[3];
             tmp = pc0[2] - pc0[3];
@@ -105,11 +99,11 @@ s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
         register const char *fmt __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
         const char *out;
 
-        out = g_msg_out0;
+        out = "out0";
         fmt = g_msg_named_vec4;
         effect_debug_screen_print(out);
-        print_vec(fmt, g_msg_in, pc1);
-        print_vec(fmt, g_msg_b, pc0);
+        print_vec(fmt, "in", pc1);
+        print_vec(fmt, "b", pc0);
         {
             float t0 = pc0[2] - pc0[3];
             a = pc1[2] - pc1[3];
@@ -128,8 +122,8 @@ s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
         }
         sceVu0ScaleVector(d1, d1, t);
         sceVu0AddVector(pc0, d1, pc1);
-        print_vec("%s %f %f %f %f", g_msg_a, pc0);
-        effect_debug_screen_print(g_msg_clip_ratio, b, a, t);
+        print_vec("%s %f %f %f %f", "a", pc0);
+        effect_debug_screen_print("%f %f %f", b, a, t);
     }
 
     sceVu0DivVectorXYZ(pn0, pc0, frame.c0[3]);

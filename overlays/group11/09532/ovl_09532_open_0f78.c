@@ -22,12 +22,12 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int luca_water_effect_init(int a0)
+int luca_water_effect_init(int effect_id)
 {
     int i;
 
     effect_debug_log(g_msg_op_effect_init);
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_particle_heap_buf = &g_work_mem;
     g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
     g_anim_particle_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;

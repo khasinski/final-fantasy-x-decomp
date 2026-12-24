@@ -60,14 +60,14 @@ void blitzoff_bubble_update(void)
     g_anim_particle_packet_ptr = anim_particle_pool_draw(&g_bubble_pool, &g_shape_draw_work, g_anim_particle_packet_ptr, 0.0f);
 }
 
-int blitzoff_effect_init(void *a0)
+int blitzoff_effect_init(void *eff_id)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;
     g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
     g_anim_particle_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;
     g_effect_oef2 = &g_effect_oef2_data;
-    g_effect_id = a0;
+    g_effect_id = eff_id;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);

@@ -9,21 +9,21 @@ extern float effect_target_get_width(s32);
 void blitz_ace_approach_target(void)
 {
     BlitzAceWork *w = g_scene_work;
-    float v0[4];
-    float v1[4];
+    float rot[4];
+    float offset[4];
     P8Vec *approach = &w->approach;
     P8PObj *dust;
     float r;
 
-    v0[0] = 0.0f;
-    v0[1] = w->yaw;
-    v0[2] = 0.0f;
-    v1[0] = 0.0f;
-    v1[1] = 0.0f;
-    v1[2] = effect_target_get_width(0) + 35.0f;
+    rot[0] = 0.0f;
+    rot[1] = w->yaw;
+    rot[2] = 0.0f;
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[2] = effect_target_get_width(0) + 35.0f;
     effect_target_get_pos(0, approach, 3);
     w->approach.f[1] = w->origin.f[1];
-    vec3_add_rotated_offset(v0, approach, v1);
+    vec3_add_rotated_offset(rot, approach, offset);
     copy_vec(&w->casterPosition, approach);
 
     dust = &w->particles[12];
