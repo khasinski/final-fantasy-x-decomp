@@ -165,7 +165,9 @@ void op_clut_dma_upload(u8 *palettes, int paletteCount, int tbp_, int flushTextu
 {
     int n = paletteCount;
     u16 tbp = tbp_;
-    u_long128 unused[12];
+    /* DEBT(PADDING): the original frame has 0xC0 unused bytes, the size of the two requests of op_tim2_upload */
+    GsLoadImage unusedImageLoad __attribute__((aligned(16)));
+    GsLoadImage unusedClutLoad __attribute__((aligned(16)));
     Qword *buf;
     OpClutTransfer *p;
     u32 word;
@@ -210,16 +212,9 @@ void op_clut_dma_upload(u8 *palettes, int paletteCount, int tbp_, int flushTextu
         }
         MMI_SQ_ZERO(0, p);
         p->count.tag = 0x70000000;
-        {
-            volatile u32 *chcr; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-            u32 busy;
-        wait:
-            chcr = &GIF_CHCR;
-            busy = *chcr;
-            busy &= 0x100;
-            if (busy != 0) {
-                goto wait; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+    wait: /* the original reads the address again in every round; gcc moves it out of a real loop */
+        if (GIF_CHCR & 0x100) {
+            goto wait; /* DEBT(GOTO): any while or do loop is 8 instructions off */
         }
         OP_GIF_DMA_KICK(buf);
         if (flushTextures != 0) {

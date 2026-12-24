@@ -28,7 +28,7 @@ void op_func_ot_free(u32 id, s32 bank)
         active = &g_OpTimedActiveIds[bank];
         for (i = 0; i < OP_TIMED_BANK_SIZE; i++) {
             if (active[i] == (s32)id) {
-                goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto found; /* DEBT(GOTO): a break makes gcc move the test to the end of the loop */
             }
         }
         return;
