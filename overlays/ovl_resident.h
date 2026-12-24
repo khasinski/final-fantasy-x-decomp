@@ -25,8 +25,6 @@ extern void sceVu0ScaleVectorXYZ(void *, void *, float);
 extern float op_random(float);
 extern float op_random_p(float);
 extern double sqrt(double);
-extern float dptofp(double);
-extern double fptodp(float);
 extern void *memset(void *, int, int);
 extern int rand(void);
 

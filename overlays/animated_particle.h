@@ -51,9 +51,7 @@ void *op_shape_draw(void *, ShapeDrawParams *);
 void sceVu0CopyMatrix(void *, void *);
 void sceVu0CopyVector(void *, void *);
 void sceVu0ApplyMatrix(void *, void *, void *);
-double fptodp(float);
 double sqrt(double);
-float dptofp(double);
 
 /* DEBT(CAST): The signed displacement must be the first addend on EE. */
 static inline void *ParticleFrameImage(ShapeAnimation *data, int offset)
@@ -100,10 +98,11 @@ static inline void ApplyParticleForces(AnimatedParticlePool *pool, AnimatedParti
         p->velocity[1] += pool->gravity;
     }
     if (pool->drag_on) {
-        len = dptofp(sqrt(fptodp(
-            p->velocity[0] * p->velocity[0] +
-            p->velocity[1] * p->velocity[1] +
-            p->velocity[2] * p->velocity[2])));
+        double squared = p->velocity[0] * p->velocity[0] +
+                         p->velocity[1] * p->velocity[1] +
+                         p->velocity[2] * p->velocity[2];
+
+        len = sqrt(squared);
         if (len != 0.0f) {
             speed = len - pool->drag;
             if (speed < 0.0f) {
