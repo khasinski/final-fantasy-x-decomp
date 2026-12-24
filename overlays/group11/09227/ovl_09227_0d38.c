@@ -40,10 +40,6 @@ int swallow_update(void)
     float tb2;
     float z;
     float one;
-    /* DEBT(REG): hold the zero quadword in v1 for the work buffer store. */
-    register u_long128 zz __asm__("$3");
-    /* DEBT(REG): transfer the VU result through a0. */
-    register int tmp __asm__("$4");
     HeapMgr *hm;
     int ia;
     int ib;
@@ -69,7 +65,7 @@ int swallow_update(void)
         sceVu0ScaleVector(&w[0], &w[0], 100.0f);
         sceVu0ScaleVector(&w[4], &w[4], 100.0f);
         sceVu0ScaleVector(&w[8], &w[8], 100.0f);
-        OVL_ZERO_128(zz); *(u_long128 *)&w[12] = zz;
+        *(u_long128 *)&w[12] = 0;
         w[15] = 1.0f;
         pppGetRotMatrixZ(r, 0x4000);
         sceVu0MulMatrix(m, w, r);
@@ -93,7 +89,7 @@ int swallow_update(void)
             dz = ta2 - tb2;
             q = dx * dx + dz * dz;
             g_pull_distance = q;
-            OVL_SQRT_MEM(q, q, tmp, g_pull_distance);
+            OVL_SQRT_ORDERED(q, q);
             g_pull_distance = q;
         }
         hm = &g_particle_heap_mgr;
