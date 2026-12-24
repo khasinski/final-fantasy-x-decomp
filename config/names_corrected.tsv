@@ -92,7 +92,6 @@ overlays/group11/09199/units.json	EgoNdPart_stop	EgoNdPart_stop_thunk
 overlays/group11/09199/units.json	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09208/units.json	EgoNdPart_stop	EgoNdPart_stop_thunk
 overlays/group11/09208/units.json	EgoSe_start	EgoSe_start_thunk
-overlays/group11/09217/ovl_09217_9828.c	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09217/units.json	EgoSe_start	EgoSe_start_thunk
 overlays/group11/09222/ovl_09222_01b08458.c	EgoTrwGdHit_init	EgoTrwGdHit_init_base
 overlays/group11/09222/units.json	EgoSe_start	EgoSe_start_thunk
