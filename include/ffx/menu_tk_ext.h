@@ -23,7 +23,7 @@ u16 TOMenuGetControlPadTrg(void);
 extern s32 g_TkMenuMainSwapRows[2];
 extern s32 g_TkMenuSkipUpperLayersFlag;
 extern char g_TkMenuOptionSeqScene25[], g_TkMenuOptionSeqScene26[], g_TkMenuOptionSeqScene27[], g_TkMenuOptionSeqScene28[], g_TkMenuOptionSeqScene29[], g_TkMenuOptionSeqScene1[];
-void TOSeqInitScene(int a);
+void TOSeqInitScene(int bank);
 
 void MenuStatus_WindowDraw(Task *window);
 

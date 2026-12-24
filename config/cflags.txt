@@ -19,7 +19,7 @@ game/menu/tk/tk_228B08 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tk_242040 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tk_232C88 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/main/sg_11A538 -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/op/opus_294CD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/op/opus_294CD8 -Btools/cc/ee-as-delay-r5900/
 game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/chr/tex_anim_old -fno-strict-aliasing -Btools/cc/ee-as-delay-r5900/
 game/chr/chr_10EA50 -Btools/cc/ee-as-delay/ -Wa,-mips4

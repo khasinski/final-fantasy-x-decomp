@@ -672,6 +672,6 @@ int Clamp0To6(int a);
 int MsWaitMotionPick(Chr *w, BtlChr *c, int v);
 int TOIsMessageStatus3Pressed(int a);
 int TOGetWindowStatus(int a);
-int TOBtlOpenSignWindow(u16 a);
+int TOBtlOpenSignWindow(u16 id);
 
 #endif /* FFX_FUNCS_BATTLE_H */

@@ -17,11 +17,11 @@ void TOMenuInit(void)
     TOMenuClearControlPadBuff();
 }
 
-int TOMenuOpen(int a)
+int TOMenuOpen(int openParam)
 {
     u8 pad[0x90]; /* DEBT(PADDING): unused local area */
 
-    if (AtelGetHyoukaMenuEnable() != 1 && a == 0) {
+    if (AtelGetHyoukaMenuEnable() != 1 && openParam == 0) {
         return 1;
     }
     if (MsBattleGetStatus() != 0) {
@@ -31,10 +31,10 @@ int TOMenuOpen(int a)
     g_TOMenuOpenFlag = 1;
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
-    g_TOMenuOpenParam = a;
+    g_TOMenuOpenParam = openParam;
     TOTransTextureMenu();
     TOSeqBuffFlashScene(1);
-    TkMenuStart(a);
+    TkMenuStart(openParam);
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(0);
     if (g_TOMenuOpenEnglish != MsGetSaveConfigEnglish()) {
@@ -75,8 +75,8 @@ void TOSwapMenuDrawBuff(void)
 
 void TOMenuGetPadStatus(void)
 {
-    u16 prev = toPad.stickHold;
-    int i;
+    u16 previousHold = toPad.stickHold;
+    int button;
 
     toPad.hold = 0;
     toPad.trigger = 0;
@@ -121,26 +121,26 @@ void TOMenuGetPadStatus(void)
         if (toPad.leftX >= 0xE9) {
             toPad.stickHold |= 0x2000;
         }
-        toPad.stickTrigger = toPad.stickHold & (prev ^ toPad.stickHold);
-        for (i = 0; i < 16; i++) {
-            u16 bit = 1 << i;
+        toPad.stickTrigger = toPad.stickHold & (previousHold ^ toPad.stickHold);
+        for (button = 0; button < 16; button++) {
+            u16 bit = 1 << button;
 
             if (bit == 0x800 || bit == 0x100) {
                 continue;
             }
             if (toPad.stickTrigger & bit) {
-                if (toPad.repeatTimer[i] == 0) {
+                if (toPad.repeatTimer[button] == 0) {
                     toPad.stickRepeat |= bit;
                 }
             } else {
-                toPad.repeatTimer[i]++;
+                toPad.repeatTimer[button]++;
             }
             if ((toPad.stickHold & bit) == 0) {
-                toPad.repeatTimer[i] = 0;
+                toPad.repeatTimer[button] = 0;
             }
-            if (toPad.repeatTimer[i] == 14) {
+            if (toPad.repeatTimer[button] == 14) {
                 toPad.stickRepeat |= bit;
-                toPad.repeatTimer[i] = 9;
+                toPad.repeatTimer[button] = 9;
             }
         }
     }
@@ -218,12 +218,12 @@ u16 TOMenuGetControlPadRep2(void)
     return g_TOMenuPadRepeat2;
 }
 
-int TOMenuGetControlPadAnalogHist(int a, int b, int c, int d)
+int TOMenuGetControlPadAnalogHist(int port, int slot, int axis, int history)
 {
     if (TkMenuGetDummyControlerFlag() == 1) {
-        return TOMenuGetDummyAnalogControler(c) & 0xFF;
+        return TOMenuGetDummyAnalogControler(axis) & 0xFF;
     }
-    return TkGetControlerAnalogHist(a, b, c, d);
+    return TkGetControlerAnalogHist(port, slot, axis, history);
 }
 
 void TODrawMenuEnvOnly(void)
@@ -292,12 +292,12 @@ void TOMenuAtelFree(void)
     }
 }
 
-void TOMenuAtelReq(int a, int b, int c)
+void TOMenuAtelReq(int level, int receiver, int entry)
 {
-    EvGameState *h = AtelChangeCurrentCtrl(6);
+    EvGameState *previous = AtelChangeCurrentCtrl(6);
 
-    AtelRegistSignalWithoutSameTag(0xFFFF, b, 0, a, c);
-    AtelSetCurrentCtrl(h);
+    AtelRegistSignalWithoutSameTag(0xFFFF, receiver, 0, level, entry);
+    AtelSetCurrentCtrl(previous);
 }
 
 s32 TOMenuGetOpenParam(void)
@@ -305,29 +305,29 @@ s32 TOMenuGetOpenParam(void)
     return g_TOMenuOpenParam;
 }
 
-void TOMenuToggleOpenParamHigh(s32 v)
+void TOMenuToggleOpenParamHigh(s32 bits)
 {
-    g_TOMenuOpenParam = (v ^ g_TOMenuOpenParam) & 0xFFFF0000;
+    g_TOMenuOpenParam = (bits ^ g_TOMenuOpenParam) & 0xFFFF0000;
 }
 
-int TOMenuQueuePushA(int a, int b)
+int TOMenuQueuePushA(int firstArg, int secondArg)
 {
     if (g_TOMenuQueueA.count >= 4) {
         return 0;
     }
-    g_TOMenuQueueA.secondArg[g_TOMenuQueueA.count] = b;
-    g_TOMenuQueueA.firstArg[g_TOMenuQueueA.count] = a;
+    g_TOMenuQueueA.secondArg[g_TOMenuQueueA.count] = secondArg;
+    g_TOMenuQueueA.firstArg[g_TOMenuQueueA.count] = firstArg;
     g_TOMenuQueueA.count++;
     return 1;
 }
 
-int TOMenuQueuePushB(int a, int b)
+int TOMenuQueuePushB(int firstArg, int secondArg)
 {
     if (g_TOMenuQueueB.count >= 4) {
         return 0;
     }
-    g_TOMenuQueueB.secondArg[g_TOMenuQueueB.count] = b;
-    g_TOMenuQueueB.firstArg[g_TOMenuQueueB.count] = a;
+    g_TOMenuQueueB.secondArg[g_TOMenuQueueB.count] = secondArg;
+    g_TOMenuQueueB.firstArg[g_TOMenuQueueB.count] = firstArg;
     g_TOMenuQueueB.count++;
     return 1;
 }
