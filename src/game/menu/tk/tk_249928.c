@@ -424,7 +424,8 @@ void TkMenuDrawMain(void)
 {
     char buf[16];
     /* DEBT(TYPE): TOSeqGetPoint writes the low halfword, but the original
-     * caller loads the entire stack word, including its untouched upper half. */
+     * caller loads the entire stack word, including its untouched upper half.
+     * Plain int variables whose addresses go to a call without a prototype give the same code; s16 variables do not. */
     union { s16 low; s32 word; } x1, y1, x2, y2, x3, y3;
     int baseX;
     int plateWidth;

@@ -23,20 +23,16 @@ u16 TOMenuGetControlPadTrg(void);
 extern s32 g_TkMenuMainSwapRows[2];
 extern s32 g_TkMenuSkipUpperLayersFlag;
 extern char g_TkMenuOptionSeqScene25[], g_TkMenuOptionSeqScene26[], g_TkMenuOptionSeqScene27[], g_TkMenuOptionSeqScene28[], g_TkMenuOptionSeqScene29[], g_TkMenuOptionSeqScene1[];
-void TOSeqInitScene(int bank);
 
 void MenuStatus_WindowDraw(Task *window);
 
 Task *TOMenuGetYesNoWindow(void);
 int TkMenuGetYesNoWindowHeight(Task *window);
-void TOMenuCloseYesNoWindow(void);
 extern char g_TkMenuWShopSellNameBuf[];
 extern s16 g_TkMn2WShopPanelPosY;
 
 extern s16 g_TkMenuListFirstUsable;
 extern s32 g_TkMenuWShopBoughtSlot;
-int TODVDFileReadPoll(void);
-void TODVDFileStartRead(int group, int id, void *buffer);
 Task *TOMenuOpenWorldMapWindow(void);
 int TkMenuWorldMapWindowWord64(void);
 void TkMenuWorldMapWindowSetWord68(int step);
@@ -49,9 +45,7 @@ SaveEquipment *TkFindLegendWeapon(int chr);
 
 int TkCdReadSync(int v);
 void TkCdReadNB(int group, int file, void *dest);
-int TOMenuAtelStart(void); /* no return value */
 int TkMenuRefreshSubCmdHelp(void); /* no return value */
-int TOMenuGetFirstReadEndFlag(void);
 int TkMenuGetSummonListMax(void);
 void TkMenuSetPrevSummon(void);
 void TkMenuSetNextSummon(void);
@@ -82,13 +76,8 @@ extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
-int TODrawMenuPlateXYWC2_Rfix(int leftId, int rightId, int x, int y, int w, u32 leftColor, u32 rightColor);
-void TOMkpShapeXY(int id, int x, int y);
 int BtlEnd_GetApLeft(int id);
-void TOMkpShapeXYWHC2(int id, int x, int y, int w, int h, int leftColor, int rightColor);
-int TOMkpValueFontMClutRight(int value, int x, int y, int clut); /* no return value */
 int BtlEnd_GetSP(int id);
-void TOMkpFont3d80StringColour(char *text, int x, int y, int clut);
 
 #include "ffx/menu_sound.h"
 
