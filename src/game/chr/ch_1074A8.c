@@ -123,7 +123,7 @@ void Sg_SetWaterLimit(float v)
 void Ch_AutoMotion(Chr *chr)
 {
     float speed = chr->speed;
-    register float held __asm__("$f2");
+    register float held __asm__("$f2"); /* DEBT(REG): second copy of the speed in f2, distance 3 without it */
 
     held = speed;
     if ((s32)((s64)((u64)chr->flags.raw << 22) >> 32) & 1) {
@@ -375,9 +375,24 @@ typedef union {
 
 #define SPAD_MAT ((float (*)[4])0x70000000)
 
+/* Reports an angle beyond ten turns, then brings it into -pi..pi. */
+static inline float check_angle(float angle)
+{
+    if (!(angle < 62.83184f && angle > -62.83184f)) {
+        sprintf(g_SgStringWorkBuf, g_ChrRadianErrorFmt, angle);
+    }
+    while (angle > 3.141592f) {
+        angle -= 2.0f * 3.141592f;
+    }
+    while (angle < -3.141592f) {
+        angle += 2.0f * 3.141592f;
+    }
+    return angle;
+}
+
 void Ch_CalcElement(Chr *chr)
 {
-    register float one __asm__("$f2");
+    float scale;
     float m0[4][4];
     float m40[4][4];
     Vec4CE v80;
@@ -394,10 +409,8 @@ void Ch_CalcElement(Chr *chr)
 
         sceVu0UnitMatrix(SPAD_MAT);
         parent = chr->bindTarget;
-        {
-            one = 1.0f;
-            sc = chr->bindScale * (one / parent->param->dataScale);
-        }
+        scale = 1.0f / parent->param->dataScale;
+        sc = chr->bindScale * scale;
         SPAD_MAT[2][2] = sc;
         SPAD_MAT[1][1] = sc;
         SPAD_MAT[0][0] = sc;
@@ -415,43 +428,18 @@ void Ch_CalcElement(Chr *chr)
     } else if (chr->orgMatrix != 0) {
         sceVu0CopyMatrix(slot->matrix10, chr->orgMatrix);
     } else {
-        register float ry __asm__("$f20");
-        float ry2;
-        float pi;
-        register float f0 __asm__("$f0");
+        float ry;
 
         sceVu0UnitMatrix(SPAD_MAT);
-        {
-            float f30 = chr->param->dataScale;
-            one = chr->param->motionScale;
-            one = f30 / one * 0.01f;
-        }
-        SPAD_MAT[0][0] = chr->scaleX * one;
-        SPAD_MAT[1][1] = chr->scaleY * one;
-        SPAD_MAT[2][2] = chr->scaleZ * one;
+        scale = chr->param->dataScale / chr->param->motionScale * 0.01f;
+        SPAD_MAT[0][0] = chr->scaleX * scale;
+        SPAD_MAT[1][1] = chr->scaleY * scale;
+        SPAD_MAT[2][2] = chr->scaleZ * scale;
         if (chr->rotXTarget != 0.0f) {
             chr->rotX = Sg_AngleApproach(chr->rotX, chr->rotXTarget, chr->rotXStep);
             sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, chr->rotX);
         }
-        {
-            register float c7ec4 __asm__("$f1") = 1.570796f;
-            f0 = chr->rot;
-            ry = -f0 - c7ec4;
-        }
-        ry2 = ry;
-        if (!(ry < 62.83184f && ry > -62.83184f)) {
-            sprintf(g_SgStringWorkBuf, g_ChrRadianErrorFmt, ry);
-        }
-        pi = 3.141592f;
-        if (ry2 > pi) {
-            do {
-                ry -= 6.283184f;
-            } while (ry > pi);
-        }
-        f0 = -3.141592f;
-        while (ry < f0) {
-            ry += 6.283184f;
-        }
+        ry = check_angle(-chr->rot - 3.141592f / 2.0f);
         sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, ry);
         SPAD_MAT[3][0] = chr->position.x + chr->offsetX;
         SPAD_MAT[3][1] = chr->position.y + chr->offsetY;
@@ -1132,7 +1120,7 @@ extern u8 g_ChrMouthTalkTable[];
 
 void Ch_Mouth(Chr *chr)
 {
-    register float prod __asm__("$f0");
+    register float prod __asm__("$f0"); /* DEBT(REG): the lower half without its pins has distance 51 */
     float a;
     MouthWork *m = (MouthWork *)&chr->mouthAutoTalk;
     s32 elem_idx;
@@ -1168,7 +1156,7 @@ void Ch_Mouth(Chr *chr)
     pick_rand:
         m->b0D = ((rand() >> 5) & 3) + 1;
         {
-            register u32 r __asm__("$4") = (u8)(rand() >> 5);
+            register u32 r __asm__("$4") = (u8)(rand() >> 5); /* DEBT(REG): random number in a0, distance 5 without it */
             m->b0F = (r % 20) + 1;
         }
     }
@@ -1196,7 +1184,7 @@ void Ch_Mouth(Chr *chr)
     if (elem_idx != 0) {
         ChrSlot *elem = &chr->slots[elem_idx];
         ChrParam *info = chr->param;
-        register float f44 __asm__("$f4");
+        register float f44 __asm__("$f4"); /* DEBT(REG): the lower half without its pins has distance 51 */
         float f48;
         float angle;
         float deg;

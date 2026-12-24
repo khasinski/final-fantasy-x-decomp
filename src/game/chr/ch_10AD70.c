@@ -7,8 +7,6 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 #include "chr_packet.h"
-/* DEBT(TYPE): this caller reserves v0 for an unused result after setting the GS base. */
-
 
 extern char g_ChrCheckLineFmt[];
 
@@ -528,7 +526,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
                 }
                 t->tbp = g_ChrClutVramCursor;
                 g_ChrClutVramCursor += t->blocks;
-                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t); /* DEBT(TYPE): called as if it returned an int */
                 pkt = Ch_TextureUploadPktWrite(pkt, t);
                 {
                     TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
@@ -567,7 +565,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
                 }
                 t->tbp = g_ChrTexDynCursor;
                 g_ChrTexDynCursor += t->blocks;
-                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t); /* DEBT(TYPE): called as if it returned an int */
                 if (t->data != 0) {
                     pkt = Ch_TextureUploadPktWrite(pkt, t);
                     {
@@ -613,7 +611,7 @@ QwPkt *Ch_TextureUploadFixed(Chr *chr, QwPkt *pkt)
         for (i = 0; i < chr->imageCount; i++, t++) {
             if ((s16)t->fixedBase != -1) {
                 t->tbp = t->fixedBase;
-                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t); /* DEBT(TYPE): called as if it returned an int */
                 if (t->data != 0) {
                     TexDataHdr *h;
 
