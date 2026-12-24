@@ -12,15 +12,15 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int effect_script_run(EffectScript *);
 
-void wakizashi_script_task(void *a0)
+void wakizashi_script_task(void *task)
 {
     WakizashiScene *scene = g_scene;
-    int s0 = effect_script_run(&g_scene_script);
-    int v0 = effect_motion_seq_update(&g_caster_motion_seq);
+    int script_done = effect_script_run(&g_scene_script);
+    int motion_done = effect_motion_seq_update(&g_caster_motion_seq);
 
-    if (s0 != 0 && v0 != 0) {
+    if (script_done != 0 && motion_done != 0) {
         scene->scriptDone = 1;
         wakizashi_cleanup_stub();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

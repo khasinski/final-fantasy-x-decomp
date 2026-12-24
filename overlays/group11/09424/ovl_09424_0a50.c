@@ -49,7 +49,7 @@ s32 desperado_scene_init(void)
     P8PObj *muzzle;
     DesperadoShot *shot;
     s32 *delays;
-    DesperadoTarget *target;
+    DesperadoTarget *hit_state;
     P8Task *t;
 
     g_ppp_packet_buf = p + 0x40000;
@@ -65,10 +65,10 @@ s32 desperado_scene_init(void)
     shot = g_shots;
     delays = g_shot_delay_frames;
     for (i = 0; i < 5; i++, shot++) {
-        s32 delay = *delays;
-        particle_mgr_start(mgr, muzzle, 2, delay, 0, desperado_muzzle_attach_cb, 0.08f);
+        s32 shot_delay = *delays;
+        particle_mgr_start(mgr, muzzle, 2, shot_delay, 0, desperado_muzzle_attach_cb, 0.08f);
         muzzle++;
-        shot->delay = delay;
+        shot->delay = shot_delay;
         t = effect_task_alloc(desperado_shot_task);
         delays++;
         t->arg.work = shot;
@@ -76,11 +76,11 @@ s32 desperado_scene_init(void)
     }
 
     n = g_targets.count;
-    target = g_target_hit_states;
-    for (i = 0; i < n; i++, target++) {
-        target->scanDelay = 0x45;
-        target->damageDelay = 0xC;
-        target->hit = 0;
+    hit_state = g_target_hit_states;
+    for (i = 0; i < n; i++, hit_state++) {
+        hit_state->scanDelay = 0x45;
+        hit_state->damageDelay = 0xC;
+        hit_state->hit = 0;
     }
 
     effect_sound_follower_start(g_sound_follower, g_effect_oef2_data, g_sound_cmds, 0);

@@ -38,9 +38,9 @@ extern void EgoListItm_unlink(void *);
 void energy_ray_short_beam_motion_task(EnergyRayBeamCall *call)
 {
     float v[4];
-    void *m1;
+    void *detach_msg;
     void *m2;
-    void *m3;
+    void *unlink_msg;
     EnergyRayBeam *beam;
 
     beam = call->beam;
@@ -77,12 +77,12 @@ void energy_ray_short_beam_motion_task(EnergyRayBeamCall *call)
         beam->time += 0.033333335f;
         if (beam->time >= 2.0f) {
             TrailEffect *laser = &beam->laser;
-            m1 = laser;
-            EgoNode_detach(&m1);
+            detach_msg = laser;
+            EgoNode_detach(&detach_msg);
             m2 = laser;
             EgoLzr_free(&m2);
-            m3 = &beam->motionTask;
-            EgoListItm_unlink(&m3);
+            unlink_msg = &beam->motionTask;
+            EgoListItm_unlink(&unlink_msg);
         }
         break;
     }

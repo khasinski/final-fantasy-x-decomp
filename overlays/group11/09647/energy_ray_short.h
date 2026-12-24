@@ -2,25 +2,7 @@
 #define OVL_09647_ENERGY_RAY_SHORT_H
 
 #include "ego_init.h"
-
-/* Rotation that makes an object look from one point to another. */
-typedef struct EgoLookAng {
-    EgoNode node;
-    u8 pad1C[0x14];
-    EgoVec *to;                 /* 0x30 */
-    EgoVec *from;               /* 0x34 */
-    int offset[3];              /* 0x38 */
-    float weight[3];            /* 0x44 */
-    u8 flags[3];                /* 0x50 */
-    u8 pad53[0x0D];
-} EgoLookAng;
-
-typedef struct {
-    EgoLookAng *look;
-    EgoIVec *rotation;          /* parent node, the rotation that is set */
-    EgoVec *to;
-    EgoVec *from;
-} EgoLookAngInit;
+#include "ego_look_ang.h"
 
 /* The battle camera of the effect: it stands at `eye` and looks at `target`, or both follow `frame`. */
 typedef struct EgoCamera {
@@ -63,10 +45,10 @@ extern void EgoLookAng_init(EgoLookAngInit *);
 static __inline__ void ego_look_ang_init(EgoLookAng *look, EgoIVec *rotation, EgoVec *to, EgoVec *from)
 {
     EgoLookAngInit m;
-    m.look = look;
-    m.rotation = rotation;
-    m.to = to;
-    m.from = from;
+    m.obj = look;
+    m.parent = &rotation->node;
+    m.target = to;
+    m.origin = from;
     EgoLookAng_init(&m);
 }
 

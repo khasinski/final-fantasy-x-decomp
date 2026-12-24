@@ -9,9 +9,9 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 
 void wakizashi_init_state(void)
 {
-    float caster[4];
-    float target[4];
-    float direction[4];
+    float caster_pos[4];
+    float target_pos[4];
+    float angles[4];
     int multipleTargets;
     WakizashiScene *scene;
 
@@ -22,9 +22,9 @@ void wakizashi_init_state(void)
     }
     scene = g_scene;
 
-    effect_target_get_pos(-1, caster, 0);
-    effect_target_get_pos(0, target, 0);
-    vec3_dir_to_pitch_yaw(direction, caster, target);
+    effect_target_get_pos(-1, caster_pos, 0);
+    effect_target_get_pos(0, target_pos, 0);
+    vec3_dir_to_pitch_yaw(angles, caster_pos, target_pos);
     effect_target_get_pos(-1, scene->casterPosition.f, 0);
     scene->casterYaw = effect_target_get_yaw(-1);
     scene->multipleTargets = multipleTargets;

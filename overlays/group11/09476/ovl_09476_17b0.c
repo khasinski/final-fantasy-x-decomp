@@ -24,13 +24,13 @@ static __inline__ void copy_q(void *dst, void *src)
 
 void wakizashi_waves_launch(void)
 {
-    P8Vec from;
-    P8Vec to;
+    P8Vec caster_pos;
+    P8Vec target_pos;
     WakizashiScene *scene = g_scene;
     ParticleProjectile *wave = scene->waves;
     int i;
 
-    effect_target_get_pos(-1, &from, 3);
+    effect_target_get_pos(-1, &caster_pos, 3);
     for (i = 0; i < g_targets.count; i++, wave++) {
         float minY;
         float dist;
@@ -40,11 +40,11 @@ void wakizashi_waves_launch(void)
         P8PObj *hit;
         P8SoundSequence *sound;
 
-        effect_target_get_pos(i, &to, 3);
-        minY = from.v.y - 1.0f;
-        to.v.y = from.v.y;
-        copy_q(&wave->object.trans, &from);
-        copy_q(wave->target, &to);
+        effect_target_get_pos(i, &target_pos, 3);
+        minY = caster_pos.v.y - 1.0f;
+        target_pos.v.y = caster_pos.v.y;
+        copy_q(&wave->object.trans, &caster_pos);
+        copy_q(wave->target, &target_pos);
 
         wave->onMove = wakizashi_wave_trail_cb;
         wave->onHit = 0;
@@ -57,15 +57,15 @@ void wakizashi_waves_launch(void)
         wave->target[2] += wave->velocity[2] * 4.0f;
 
         hit = &scene->hits[i];
-        dist = vec3_distance(&from, &to) + 10.0f;
+        dist = vec3_distance(&caster_pos, &target_pos) + 10.0f;
         if (effect_target_is_flying(i) == 0) {
             mode = 2;
-            to.v.y -= 1.0f;
+            target_pos.v.y -= 1.0f;
         } else {
-            effect_target_get_pos(i, &to, 1);
+            effect_target_get_pos(i, &target_pos, 1);
             mode = 1;
-            if (minY < to.v.y) {
-                to.v.y = minY;
+            if (minY < target_pos.v.y) {
+                target_pos.v.y = minY;
             }
         }
 
@@ -73,7 +73,7 @@ void wakizashi_waves_launch(void)
         particle_mgr_start(g_particle_mgr, hit, mode, (int)(dist / 20.0f), 0, particle_apply_damage, rate);
         hit->on_tick = wakizashi_hit_vibrate_cb;
         hit->param.chr = effect_target_get_chr_id(i);
-        copy_q(&hit->trans, &to);
+        copy_q(&hit->trans, &target_pos);
 
         ang = wave->object.rot.v.y + 3.1415927f;
         if (ang > 3.1415927f) {

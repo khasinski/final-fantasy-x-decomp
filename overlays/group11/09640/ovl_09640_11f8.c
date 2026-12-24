@@ -27,7 +27,7 @@ void rock_swirl_burst_and_zoom_blur(void)
     P8PObj *burst = &work->burst;
     BlurTrack *blur;
     ParticleShake *shake;
-    ScreenProjection *zoom;
+    ScreenProjection *zoom_blur;
     float ground;
     float y;
 
@@ -58,19 +58,19 @@ void rock_swirl_burst_and_zoom_blur(void)
     shake->curve[1][1] = 4.0f;
     shake->curve[0][2] = 0.0f;
 
-    zoom = &work->zoomBlur;
-    zoom->rgba[0] = 128;
-    zoom->rgba[1] = 128;
-    zoom->rgba[2] = 128;
-    zoom->rgba[3] = 64;
-    zoom->mode = 2;
-    zoom->actor = -1;
-    zoom->target = 92;
-    zoom->w110 = 118;
-    zoom->params[1] = 0.05f;
-    zoom->params[0] = 0;
-    zoom->params[2] = 0;
-    effect_zoom_blur_start(zoom, 48);
+    zoom_blur = &work->zoomBlur;
+    zoom_blur->rgba[0] = 128;
+    zoom_blur->rgba[1] = 128;
+    zoom_blur->rgba[2] = 128;
+    zoom_blur->rgba[3] = 64;
+    zoom_blur->mode = 2;
+    zoom_blur->actor = -1;
+    zoom_blur->target = 92;
+    zoom_blur->w110 = 118;
+    zoom_blur->params[1] = 0.05f;
+    zoom_blur->params[0] = 0;
+    zoom_blur->params[2] = 0;
+    effect_zoom_blur_start(zoom_blur, 48);
     effect_screen_fade_gray_start(&work->brighten, 16, 180, 0.5f, 1.0f);
 }
 

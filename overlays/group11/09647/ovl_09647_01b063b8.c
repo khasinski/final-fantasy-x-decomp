@@ -42,7 +42,7 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
         /* fallthrough */
     case 3:
         g_caster_pos.v.y -= 76.0f;
-        scene->casterLook.weight[0] = 0.1f;
+        scene->casterLook.rate[0] = 0.1f;
         scene->state = 4;
         /* fallthrough */
     case 4:
@@ -56,9 +56,9 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
                          &scene->beamScale);
         scene->beamTransform.order = 1;
         ego_look_ang_init(&scene->look, &scene->beamRotation, &g_target_center, &g_beam_origin.node);
-        scene->look.weight[0] = 1.0f;
-        scene->look.weight[1] = 1.0f;
-        scene->look.weight[2] = 1.0f;
+        scene->look.rate[0] = 1.0f;
+        scene->look.rate[1] = 1.0f;
+        scene->look.rate[2] = 1.0f;
         scene->state = 5;
         break;
     case 5:

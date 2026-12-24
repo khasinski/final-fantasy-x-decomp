@@ -32,7 +32,7 @@ extern void EgoSe_init(EgoGroupMotion *);
 extern void EgoNdPart_init(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void ego_group_staggered_burst_task(EgoGroupCallback *arg)
+void ego_group_staggered_burst_task(EgoGroupCallback *callback)
 {
     union {
         void *p[6];
@@ -42,7 +42,7 @@ void ego_group_staggered_burst_task(EgoGroupCallback *arg)
         EgoPartArg part;
         EgoGroupMotion mot;
     } msg;
-    EgoGroupEffect *eff = arg->effect;
+    EgoGroupEffect *eff = callback->effect;
     ModelLight *light = &g_bg_light;
 
     eff->elapsed += 1.0f / 30.0f;
@@ -162,7 +162,7 @@ void ego_group_staggered_burst_task(EgoGroupCallback *arg)
     case 10000:
         {
             void *end_msg[1];
-            end_msg[0] = arg->task;
+            end_msg[0] = callback->task;
             EgoListItm_unlink(end_msg);
         }
         break;

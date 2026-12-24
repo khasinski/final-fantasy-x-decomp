@@ -36,12 +36,12 @@ struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
+void jecht_shot_trail_spawn_particle(void *pool, void *shape_anim, float *pos)
 {
     AnimatedParticle *p;
     float f;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return;
