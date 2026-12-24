@@ -441,6 +441,8 @@ CASES.update({
     "OPU_COLOR_SHADED": ("Xpp", "T_SEL(OPU_COLOR_LOAD_SHADED(a1, a2), (vu0m_color_shade(a1 + 0x40), T_F(a2, 0xC) = 128.0f, "
                          "vu0_regs.vf[31].f[3] = 128.0f)); OPU_COLOR_PACK(a0);"),
     "OPU_COLOR_WORDS": ("Xpp", "OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_PACK(a0); OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_STORE_UNIT(a2);"),
+    "OPU_COLOR_PACK_RESULT": ("pp", "T_SEL(OPU_COLOR_PACK_RESULT(a0, a1), u32 c = vu0m_pack_color(vu0m_load(a0)); "
+                              "__builtin_memcpy((char *)a1 + 0xC8, &c, 4));"),
     "OPU_COLOR_PACK_IN_PLACE": ("Xp", "OPU_COLOR_LOAD_RESULT(a1); a0 = 0x437F0000; OPU_COLOR_PACK_IN_PLACE(a0);"),
     "OPU_COLOR_LOAD_PARAM": ("pp", "T_SEL(OPU_COLOR_LOAD_PARAM(a0, 1), vu0_regs.vf[31] = vu0m_load(a0 + 0x40)); OPU_COLOR_STORE_UNIT(a1);"),
     "OPU_PACK_COLOR": ("Xp", "T_SEL(OPU_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
