@@ -83,7 +83,7 @@ struct KeThBP {
     u16 activeHead;             /* 0x3C */
     u16 flags;                  /* 0x3E */
     KeThVtx v[1];               /* 0x40 */
-};
+} __attribute__((aligned(16)));
 
 /* One GS packet qword as two doublewords (data, register) or four words */
 typedef union KeQw {

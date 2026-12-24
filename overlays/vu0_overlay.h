@@ -3114,4 +3114,14 @@ static inline void ovl_trace_triangle(const void *v0, const void *v1, const void
     ovl_trace_triangle(v0, v1, v2, &(trace)->selected_parameter, &(trace)->hit, (trace)->select_minimum, out)
 #endif
 
+/* The corner macros with plain parameters: `points[index]` as an argument gives the address order of the original code. */
+static inline void ovl_triangle_normal(float *normal, const float *a, const float *b, const float *c)
+{
+    OVL_FACE_NORMAL(normal, a, b, c);
+}
+static inline void ovl_load_triangle(const float *a, const float *b, const float *c)
+{
+    OVL_LOAD_CORNERS(a, b, c);
+}
+
 #endif /* FFX_VU0_OVERLAY_H */

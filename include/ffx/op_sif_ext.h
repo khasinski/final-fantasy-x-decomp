@@ -18,7 +18,7 @@ typedef struct ParticleShapePlayer {
     DISC_WORD(ShapeAnimation) *anim;
     ParticleFrameCursor *pos;
     u8 pad8[8];
-    ShapeDrawParams draw;
+    ShapeDrawWork shape;
 } ParticleShapePlayer;
 
 void KeLnsShpPlay_Step(ParticleShapePlayer *p);

@@ -170,9 +170,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
         tri = (Triangle *)(grp + 1);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
-                /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
-                OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
-                            tri->vertex[2] * 16 + (uptr)projected);
+                ovl_triangle_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
                 if (normal[2] > 0.0f) {
                     continue;
                 }
