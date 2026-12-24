@@ -1,29 +1,24 @@
 #include "common.h"
-
+#include "p8_types.h"
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-typedef unsigned int u_long128 __attribute__((mode(TI)));
-
-typedef struct Vec4_09232_3858 {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec4_09232_3858;
 
 extern s32 g_debug_spline_point_index;
-extern u_long128 g_debug_cursor_pos;
+extern P8Vec g_debug_cursor_pos;
 extern u8 g_debug_spline_packet_buf[];
 
 extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
 extern void effect_debug_draw_axis_cross(void);
 extern void effect_debug_print_vec4_array(void *, int);
 
-void effect_debug_spline_editor(float *a0, Vec4_09232_3858 *pts, int count)
+void effect_debug_spline_editor(float *a0, P8Vec *pts, int count)
 {
     float mtx[16];
-    Vec4_09232_3858 *p;
+    P8Vec *p;
 
     p = &pts[g_debug_spline_point_index];
-    g_debug_cursor_pos = *(u_long128 *)p;
+    g_debug_cursor_pos.q = p->q;
     effect_debug_pad_transform_ctrl(&g_debug_cursor_pos, 0, 0);
     if (g_debug_pad_held != 0) {
         if (g_debug_pad_trig & 0x100) {
@@ -36,7 +31,7 @@ void effect_debug_spline_editor(float *a0, Vec4_09232_3858 *pts, int count)
                 }
 reload:
                 p = &pts[g_debug_spline_point_index];
-                g_debug_cursor_pos = *(u_long128 *)p;
+                g_debug_cursor_pos.q = p->q;
             } else if ((u16)(g_debug_pad_trig & 1)) {
                 g_debug_spline_point_index--;
                 if (g_debug_spline_point_index < 0) {
@@ -45,8 +40,8 @@ reload:
                 goto reload; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
-        *(u_long128 *)p = g_debug_cursor_pos;
-        op_spline_xyz_table(a0, &pts[0].x, count);
+        p->q = g_debug_cursor_pos.q;
+        op_spline_xyz_table(a0, pts[0].f, count);
     }
     effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);

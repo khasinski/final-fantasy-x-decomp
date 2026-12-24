@@ -1,4 +1,5 @@
-#include "ego_init.h"
+#include "ego_objects.h"
+#include "ego_tgts.h"
 
 #include "ovl_resident.h"
 extern int op_oef2_tex_clut_cue_check(int);
@@ -10,59 +11,16 @@ typedef struct {
     int timer;          /* 0x2C */
 } State20B8;
 
-typedef struct {
-    EgoTask *node;      /* 0x00 */
-    State20B8 *state;   /* 0x04 */
-} Arg20B8;
-
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} ObjA90;
-
-typedef struct {
-    void *a0;
-    void *a1;
-    void *a2;
-    void *a3;
-    u8 a4;
-} Call5B;
-
-typedef struct {
-    void *a0;
-    void *a1;
-    float a2;
-    float a3;
-} Call4F_09387_20b8;
-
-typedef struct {
-    void *a0;
-    void *a1;
-    void *a2;
-} Call3P_09387_20b8;
-
-typedef struct {
-    void *a0;
-    void *a1;
-} Call2_09387_20b8;
-
 extern struct Oef2Hdr *g_effect_oef2;
-extern void *g_effect_id;
+extern int g_effect_id;
 extern int g_caster_id;
 extern EgoVec g_root_pos;
 extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
-extern ObjA90 g_bg_light;
-extern u8 g_target_group[];
+extern ModelLight g_bg_light;
+extern EgoTgts g_target_group;
 extern EgoChr g_caster_ego_chr;
 extern EgoVec g_caster_bone_part_vecs_1[2];
 extern EgoVec g_caster_bone_part_vecs_2[2];
@@ -79,54 +37,42 @@ extern EgoSe g_caster_ground_part_se;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern void EgoTgts_init(void *);
-extern void EgoBgVal_init(void *);
 extern void EgoChr_play_motion_loop_thunk(void *);
-extern void EgoBgVal_start_fade(void *);
 extern void func_1B03DB0(void *);
 extern void EgoChr_start_lerp_offset_thunk(void *);
 extern void func_1B04130(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
 
-static inline void call_2d08(void *a0, void *a1, void *a2, void *a3, u8 a4) {
-    Call5B c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; EgoTgts_init(&c);
+static inline void call_3e90(EgoChr *a0, int a1) {
+    struct { EgoChr *a0; int a1; } c;
+    c.a0 = a0; c.a1 = a1; EgoChr_play_motion_loop_thunk(&c);
 }
-static inline void call_7058(void *a0, void *a1) {
-    Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; EgoBgVal_init(&c);
+static inline void call_3db0(EgoChr *a0, int a1, EgoFloat4 *a2) {
+    struct { EgoChr *a0; int a1; EgoFloat4 *a2; } c;
+    c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B03DB0(&c);
 }
-static inline void call_3e90(void *a0, void *a1) {
-    Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; EgoChr_play_motion_loop_thunk(&c);
+static inline void call_3c60(EgoChr *a0, float *a1, float a2) {
+    struct { EgoChr *a0; float *a1; float a2; } c;
+    c.a0 = a0; c.a1 = a1; c.a2 = a2; EgoChr_start_lerp_offset_thunk(&c);
 }
-static inline void call_7188(void *a0, void *a1, float a2) {
-    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; EgoBgVal_start_fade(&c);
-}
-static inline void call_3db0(void *a0, void *a1, void *a2) {
-    Call3P_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B03DB0(&c);
-}
-static inline void call_3c60(void *a0, void *a1, float a2) {
-    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; EgoChr_start_lerp_offset_thunk(&c);
-}
-static inline void call_4130(void *a0, void *a1) {
-    Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B04130(&c);
-}
-static inline void call_7268(void *a0, void *a1, float a2, float a3) {
-    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; EgoBgVal_start_fade_with_threshold(&c);
+static inline void call_4130(EgoChr *a0, EgoFloat4 *a1) {
+    struct { EgoChr *a0; EgoFloat4 *a1; } c;
+    c.a0 = a0; c.a1 = a1; func_1B04130(&c);
 }
 
-void ego_vanish_death_scene_task(Arg20B8 *arg)
+void ego_vanish_death_scene_task(EgoTaskCall *arg)
 {
-    State20B8 *s = arg->state;
+    State20B8 *s = arg->context;
 
     switch (s->phase) {
     case 0: {
-        void *pb50 = g_target_group;
+        EgoTgts *pb50 = &g_target_group;
         EgoNode *pa48 = &g_scene_root;
         EgoChr *p1090;
-        call_2d08(pb50, pa48, g_effect_id, 0, 1);
+        ego_tgts_init(pb50, pa48, g_effect_id, 0, 1);
         p1090 = &g_caster_ego_chr;
         ego_chr_init(p1090, pa48, g_caster_id, 0);
-        call_7058(&g_bg_light, &g_effect_root);
-        call_3e90(p1090, (void *)0x49);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
+        call_3e90(p1090, 0x49);
         s->phase = 10;
         break;
     }
@@ -139,14 +85,14 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         EgoNdPart *p1640;
         EgoSe *p1940;
 
-        g_bg_light.f6C = 0.5f;
-        g_bg_light.f68 = 0.5f;
-        g_bg_light.f64 = 0.5f;
-        g_bg_light.f60 = 0.5f;
-        g_bg_light.f38 = 0.5f;
-        g_bg_light.f34 = 0.5f;
-        g_bg_light.f30 = 0.5f;
-        call_7188(&g_bg_light, 0, 0.02f);
+        g_bg_light.factors[3] = 0.5f;
+        g_bg_light.factors[2] = 0.5f;
+        g_bg_light.factors[1] = 0.5f;
+        g_bg_light.factors[0] = 0.5f;
+        g_bg_light.color[2] = 0.5f;
+        g_bg_light.color[1] = 0.5f;
+        g_bg_light.color[0] = 0.5f;
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.02f);
 
         pa = &g_caster_bone_part_vecs_1[0];
         pb = &g_caster_bone_part_vecs_1[1];
@@ -155,7 +101,7 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         p1640 = &g_caster_bone_part_1;
 
         ego_vec_init(pa, pa48);
-        call_3db0(&g_caster_ego_chr, (void *)1, &pa->v);
+        call_3db0(&g_caster_ego_chr, 1, &pa->v);
         pa->v.w = 1.0f;
 
         ego_vec_init(pb, pa48);
@@ -210,7 +156,7 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         p1740 = &g_caster_bone_part_2;
 
         ego_vec_init(pa, pa48);
-        call_3db0(&g_caster_ego_chr, (void *)1, &pa->v);
+        call_3db0(&g_caster_ego_chr, 1, &pa->v);
         pa->v.w = 1.0f;
 
         ego_vec_init(pb, pa48);
@@ -290,14 +236,14 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         if (s->timer < 90) {
             break;
         }
-        g_bg_light.f6C = 1.0f;
-        g_bg_light.f68 = 1.0f;
-        g_bg_light.f64 = 1.0f;
-        g_bg_light.f60 = 1.0f;
-        g_bg_light.f38 = 1.0f;
-        g_bg_light.f34 = 1.0f;
-        g_bg_light.f30 = 1.0f;
-        call_7268(&g_bg_light, 0, 0.01f, 1.0f);
+        g_bg_light.factors[3] = 1.0f;
+        g_bg_light.factors[2] = 1.0f;
+        g_bg_light.factors[1] = 1.0f;
+        g_bg_light.factors[0] = 1.0f;
+        g_bg_light.color[2] = 1.0f;
+        g_bg_light.color[1] = 1.0f;
+        g_bg_light.color[0] = 1.0f;
+        ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.01f, 1.0f);
 
         s->phase++;
         break;
@@ -318,7 +264,7 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         }
         ego_chr_detach(&g_caster_ego_chr);
         ego_chr_restore(&g_caster_ego_chr);
-        ego_task_unlink(arg->node);
+        ego_task_unlink(arg->task);
         break;
     }
 

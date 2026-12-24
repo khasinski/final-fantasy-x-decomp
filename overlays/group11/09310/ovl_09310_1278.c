@@ -1,33 +1,18 @@
 #include "p8_motion.h"
 #include "blur_track.h"
 #include "p8_particle_setup.h"
+#include "scene.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    int w00;
-    int count;
-} Info510_09310_1278;
 
-typedef struct {
-    u8 pad00[0x30];
-    float pos[4];
-    float rot[4];
-    float base[4];
-    float ang[4];
-    float off[4];
-    float speed;
-    int timer;
-    u8 pad88[0x08];
-} Elem90_09310_1278;
-
-extern Info510_09310_1278 g_targets;
+extern P8Targets g_targets;
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
-extern Elem90_09310_1278 g_target_spins[];
+extern BlenderTargetSpin g_target_spins[];
 extern BlurTrack g_screen_blur;
 extern u8 *g_shape_packet_buf;
 extern u8 *g_caster_mdc;
@@ -69,7 +54,7 @@ int blender_scene_init(void)
     float m0[16];
     float v40[4];
     float v50[4];
-    Elem90_09310_1278 *e;
+    BlenderTargetSpin *e;
     P8PppMgr *w7170;
     P8PObj *w;
     P8Task *t;

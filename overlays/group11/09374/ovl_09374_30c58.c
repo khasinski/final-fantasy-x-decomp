@@ -1,4 +1,4 @@
-#include "ego_init.h"
+#include "scene.h"
 #include "externs.h"
 
 extern int fn_sys_1c5e90(void *a0, void *a1, int a2);
@@ -9,21 +9,8 @@ extern float g_burst_times_sec[];
 extern void *g_caster_id;
 extern EgoIVec g_root_rot;
 
-typedef struct {
-    EgoTask task;       /* 0x000 */
-    u8 pad18[8];
-    EgoNdPart parts[4]; /* 0x020 (32..1056) */
-    EgoVec pos[4];      /* 0x420 (1056..1248) */
-    EgoVec scl[4];      /* 0x4E0 (1248..1440) */
-    EgoVec basePos;     /* 0x5A0 (1440..1488) */
-    EgoStdMat mats[4];  /* 0x5D0 (1488..2832) */
-    float time;         /* 0xB10 (2832) */
-    int step;           /* 0xB14 (2836) */
-    int idx;            /* 0xB18 (2840) */
-} BossFireBurstCtx;
-
-void boss_fire_burst_task(void **arg) {
-    BossFireBurstCtx *ctx = (BossFireBurstCtx *)arg[1];
+void boss_fire_burst_task(EgoTaskCall *arg) {
+    BossFireBurstCtx *ctx = (BossFireBurstCtx *)arg->context;
     float t;
 
     t = ctx->time + (1.0f / 30.0f);
@@ -53,7 +40,7 @@ void boss_fire_burst_task(void **arg) {
 
         ctx->step += 1;
         if (ctx->step >= 4) {
-            ego_task_unlink((EgoTask *)arg[0]);
+            ego_task_unlink(arg->task);
         }
     }
 }

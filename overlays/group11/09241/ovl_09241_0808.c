@@ -1,12 +1,7 @@
 #include "p8_particle_setup.h"
 
-typedef struct Cfg3C0 {
-    s32 w00;
-    s32 w04;
-} Cfg3C0;
-
 extern u8 g_particle_prop_ops[];
-extern Cfg3C0 g_targets;
+extern P8Targets g_targets;
 extern void effect_poll_particles_and_terminate(P8Task *);
 extern u8 reappear_show_caster_cb[];
 extern s32 g_effect_id;
@@ -34,8 +29,8 @@ s32 reappear_scene_init(void)
 
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
-    g_targets.w00 = 0x14;
-    g_targets.w04 = 0;
+    g_targets.chr = 0x14;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
     mgr = &g_particle_mgr;

@@ -11,16 +11,15 @@
 
 void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
 
-typedef struct V3 { float x, y, z; } V3;
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
 extern PartCallback g_part_callbacks[];
-extern V3 g_seymour_lower_part_offset;
-extern V3 g_flag3_part_offset;
-extern V3 g_flag4_part_offset;
-extern V3 g_seymour_upper_part_offset;
+extern Vec4 g_seymour_lower_part_offset;
+extern Vec4 g_flag3_part_offset;
+extern Vec4 g_flag4_part_offset;
+extern Vec4 g_seymour_upper_part_offset;
 extern int g_effect_id;
 extern Slot80 g_flag1_part;
 extern Slot80 g_seymour_root_part;
@@ -117,7 +116,7 @@ int effect_callback08_stub(void)
 
 int gagazet_seymour_ready_poll(void)
 {
-    u8 pad[0x50];
+    u8 pad[0x50]; /* DEBT(PADDING): needed to preserve 0x60 stack frame (6-insn diff without it) */
 
     if (g_cue_done == 0) {
         if (op_et_cue_busy_check(g_effect_id) != 0) {
