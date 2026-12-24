@@ -21,6 +21,7 @@
 | `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSaveLoad` | 57 | label at 0x0023F2DC (mod 8 = 4). A step function that calls itself differs by 1613 lines (measured by the text of the compiler, not by bytes): its cases declare `char buf[0x80]` seven times, and with an array on its stack the self call stays a real call |
 | `menu/tk/tk_249928.c` | `TkMenuCtrlAbilityMap2` | 1 | label at 0x0024B688 (aligned); forms A=37 B=45 C=37 instructions off; first difference: larger frame (48 -> 64), the constant 1 moved out of the loop; self call 8 off, the tail call eiAbmCalc becomes `jal` |
 | `menu/tk/tk_249928.c` | `TkMenuCtrlMain` | 2 | label at 0x00249BD8 (aligned); forms A=204 B=204 C=204 instructions off: the seven tail calls (SndSepPlaySimple, TkMenuSetHelpMessage and others) are `jal` in the loop, `j` in the original; self call 203 off, the same seven are `jal` |
+| `menu/tk/tk_24B828.c` | `TkMenuCtrlItem` | 12 | forms A=133 B=360 C=133 instructions off: in a loop the branches to the exit count as unlikely and three `bne` lose `ld $31` from their slots; self call 414 off, `labels` and `help` are arrays on its stack |
 | `menu/to/to_2362B8.c` | `MenuSubCmd_FlipWindowCtrl` | 1 | label at 0x00236A98 (aligned); forms A=111 B=111 C=111 instructions off: the seven tail calls (TkMenuSetPrevPlayer and others) are `jal` in the loop, `j` in the original; self call 514 off, a step with tail calls is not inlined |
 | `op/op_2B6B50.c` | `op_md_prim_ot` | 8 | All eight branches target the type switch at 0x2b8614 (4 mod 8). A/B/C add .align 3 and differ by 148/111/111 lines. |
 | `op/op_2B6B50.c` | `op_md_prim_ot_fog` | 4 | Target 0x2bb3f8. A/B/C differ by 132/161/19 lines. A hoists DMA address 0x1000d000 into $fp. B hoists the high half of g_OpScratchStackIdx (loop dump insn 1025), merging the earlier address loads into $6. C first adds .align 3. |
@@ -32,7 +33,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 161 in 22 functions.
+Total: 173 in 23 functions.
 
 ## Overlays
 
@@ -65,16 +66,17 @@ Total: 161 in 22 functions.
 | `random_particle_update.inc.c` | `UPDATE_PARTICLE` | 1 | label at 0x01b0b564 (09114), 0x01b0b4e4 (09614), 0x01b0b614 (09641), all mod 8 == 4 |
 | `update_ribbon_battle_scene.inc.c` | `UPDATE_SCENE` | 2 | forms A/B/C all differ: frame 320->336 (+f21) and hoisted &D_01B02A20 and 48 before loop (.text 0x1ddc -> 0x1ec0/0x1eb8/0x1e9c) |
 | `group11/09423/ovl_09423_1e38.c` | `banish_scene_task` | 2 | label at 0x01B01E6C (mod 8 = 4) |
-| `group11/09431/ovl_09431_01b1a340.c` | `total_annihilation_bolt_task` | 1 | label at 0x01B1A36C (mod 8 = 4) |
+| `group11/09431/ovl_09431_01b1a340.c` | `total_annihilation_bolt_task` | 1 | label at 0x01B1A36C (mod 8 = 4); self call 121 off and stays a call: inlined helpers keep 128 bytes of data on the stack of the step |
 | `group11/09431/ovl_09431_01b1a910.c` | `total_annihilation_bolt_volley_task` | 2 | forms A=762 B=771 C=771 lines off; first difference: constants moved in front of the loop (li $fp,336; li $23,10; li $22,1) |
 | `group11/09431/ovl_09431_01b1ba30.c` | `total_annihilation_missile_task` | 4 | label at 0x01B1BA5C (mod 8 = 4) |
-| `group11/09431/ovl_09431_01b1cd50.c` | `total_annihilation_arc_task` | 4 | forms A=337 B=262 C=272 lines off; first difference: larger frame (224 -> 288) for the constants that the loop moves out |
-| `group11/09431/ovl_09431_01b1d1f0.c` | `total_annihilation_laser_task` | 3 | forms A=473 B=443 C=443 lines off; first difference: larger frame (208 -> 384) for the constants that the loop moves out |
+| `group11/09431/ovl_09431_01b1cd50.c` | `total_annihilation_arc_task` | 4 | forms A=337 B=262 C=272 lines off; first difference: larger frame (224 -> 288) for the constants that the loop moves out; self call 50 off and stays a call: inlined helpers keep 80 bytes of data on the stack of the step |
+| `group11/09431/ovl_09431_01b1d1f0.c` | `total_annihilation_laser_task` | 3 | forms A=473 B=443 C=443 lines off; first difference: larger frame (208 -> 384) for the constants that the loop moves out; self call 69 off and stays a call: inlined helpers keep 80 bytes of data on the stack of the step |
 | `group11/09431/ovl_09431_01b1dee0.c` | `total_annihilation_scene_task` | 4 | label at 0x01B1DF14 (mod 8 = 4) |
 | `group11/09431/ovl_09431_1c2b0.c` | `total_annihilation_barrage_task` | 2 | label at 0x01B1C2E4 (mod 8 = 4) |
 | `group11/09431/ovl_09431_1d718.c` | `total_annihilation_dual_laser_task` | 1 | forms A=489 B=426 C=507 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09432/ovl_09432_4f20.c` | `ego_spark_death_scene_task` | 4 | label at 0x01B04F54 (mod 8 = 4) |
 | `group11/09433/ovl_09433_3458.c` | `spherimorph_spawn_scene_task` | 2 | label at 0x01B0348C (mod 8 = 4) |
+| `group11/09489/ovl_09489_3370.c` | `ultima_fury_scene_task` | 3 | loop forms 418 off (for with break and do while); first difference: larger frame (288 -> 304) for the addresses that the loop moves out; self call 129 off and stays a call: inlined helpers keep 112 bytes of data on the stack of the step |
 | `group11/09526/ovl_09526_21d8.c` | `jecht_beam_scene_task` | 2 | forms A=614 B=618 C=622 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b040d0.c` | `razzia_lance_aura_task` | 1 | forms A=258 B=241 C=241 lines off; first difference: larger frame (208 -> 224) for the constants that the loop moves out |
 | `group11/09556/ovl_09556_01b04470.c` | `razzia_lance_trail_task` | 1 | forms A=565 B=560 C=660 lines off; first difference: larger frame (768 -> 896) for the constants that the loop moves out |
@@ -94,13 +96,15 @@ Total: 161 in 22 functions.
 | `group11/09621/ovl_09621_6fb8.c` | `jecht_shot_caster_motion_task` | 3 | forms A=286 B=284 C=284 lines off; first difference: larger frame (96 -> 160) for the constants that the loop moves out |
 | `group11/09621/ovl_09621_89b8.c` | `jecht_shot_scene_task` | 6 | label at 0x01B089F4 (mod 8 = 4) |
 | `group11/09621/ovl_09621_scene.c` | `jecht_shot_meteor_task` | 6 | forms A=1415 B=1389 C=1480 lines off; first difference: larger frame (352 -> 416) for the constants that the loop moves out |
+| `group11/09622/ovl_09622_01b0ae48.c` | `power_wave_caster_motion_task` | 2 | loop forms 23 off (for with break and do while); first difference: other float registers for the constants of case 1; self call 85 off and stays a call, an inlined helper has its arguments on the stack |
+| `group11/09622/ovl_09622_01b0bda8.c` | `power_wave_chr_glow_task` | 1 | loop forms 12 off (for with break and do while); first difference: `bgtzl` with the load of the target in its slot becomes `bgtz`; self call 48 off and stays a call, an inlined helper has its arguments on the stack |
 | `group11/09622/ovl_09622_01b0c0b8.c` | `power_wave_scene_task` | 2 | forms A=613 B=605 C=827 lines off; first difference: larger frame (416 -> 432) for the constants that the loop moves out |
 | `group11/09629/ovl_09629_01b036e0.c` | `draws_sword_light_pulse_task` | 3 | forms A=210 B=210 C=210 lines off; first difference: constant moved in front of the loop: mtc1 $0,$f4 |
 | `group11/09629/ovl_09629_3bf8.c` | `draws_sword_scene_task` | 3 | forms A=984 B=1015 C=1095 lines off; first difference: larger frame (304 -> 320) for the constants that the loop moves out |
 | `group11/09629/ovl_09629_joint_trail.c` | `draws_sword_blade_trail_task` | 1 | label at 0x01B02B1C (mod 8 = 4) |
 | `group11/09641/ovl_09641_c300.c` | `aerospark_uw_scene_task` | 1 | label at 0x01B0C354 (mod 8 = 4) |
 | `group11/09645/ovl_09645_01b07100.c` | `unused_anima_summon_scene_task` | 1 | label at 0x01B0716C (mod 8 = 4) |
-| `group11/09647/ovl_09647_01b057a0.c` | `energy_ray_short_camera_task` | 1 | label at 0x01B05804 (mod 8 = 4) |
+| `group11/09647/ovl_09647_01b057a0.c` | `energy_ray_short_camera_task` | 1 | label at 0x01B05804 (mod 8 = 4); self call 143 off and stays a call: inlined helpers keep 48 bytes of data on the stack of the step |
 | `group11/09653/ovl_09653_01b0a638.c` | `thors_hammer_short_caster_task` | 2 | forms A=239 B=231 C=231 lines off; first difference: larger frame (128 -> 208) for the constants that the loop moves out |
 | `group11/09653/ovl_09653_01b0b938.c` | `thors_hammer_short_scene_task` | 7 | label at 0x01B0B98C (mod 8 = 4) |
 | `group11/09657/ovl_09657_01b0b4a0.c` | `thors_hammer_uw_scene_task` | 7 | label at 0x01B0B4EC (mod 8 = 4) |
@@ -108,6 +112,7 @@ Total: 161 in 22 functions.
 | `group11/09689/ovl_09689_01b08050.c` | `ego_death_cluster_task` | 2 | label at 0x01B080CC (mod 8 = 4) |
 | `group11/09689/ovl_09689_7788.c` | `ego_death_sprite_batch_task` | 2 | forms A=113 B=108 C=108 lines off; first difference: constant moved in front of the loop: addu $3,$sp,288 |
 | `group11/09689/ovl_09689_8a20.c` | `ego_death_scene_task` | 3 | forms A=582 B=580 C=558 lines off; first difference: larger frame (336 -> 368) for the constants that the loop moves out |
+| `group11/09693/ovl_09693_bd88.c` | `power_wave_chr_glow_task` | 1 | loop forms 12 off (for with break and do while); first difference: `bgtzl` with the load of the target in its slot becomes `bgtz`; self call 48 off and stays a call, an inlined helper has its arguments on the stack |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 200 in 71 functions.
+Total: 207 in 75 functions.
