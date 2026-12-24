@@ -1,10 +1,10 @@
 #include "p6_overlay.h"
 #include "ego_children.h"
 
-void EgoNode_append_child(EgoAppendChildArg *arg)
+void EgoNode_append_child(EgoAppendChildArg *args)
 {
-    EgoNode *p = arg->parent;
-    EgoNode *c = arg->child;
+    EgoNode *p = args->parent;
+    EgoNode *c = args->child;
 
     c->next = p;
     c->prev = p->last;

@@ -37,16 +37,16 @@ static inline void vu0_add_xyz(float *dst, float *src) {
     VU0_ADD_XYZ_INPLACE(dst, src);
 }
 
-void zanmato_sliced_targets_task(P8Task *arg0) {
+void zanmato_sliced_targets_task(P8Task *task) {
     float m0[4][4];
     float m1[4][4];
-    float v80[4];
+    float offset[4];
     Scene9478 *work;
     ReflectionItem *item;
     int i;
     void *tex;
 
-    effect_gs_restore_zbuf_clamp_fog(arg0);
+    effect_gs_restore_zbuf_clamp_fog(task);
     work = g_scene;
     item = work->scene.effects.items;
 
@@ -82,7 +82,7 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
                             effect_target_set_motion_speed(i, -1);
                         }
                         work->scene.reflectionTask = 0;
-                        effect_task_free(arg0);
+                        effect_task_free(task);
                         return;
                     }
                 }
@@ -112,15 +112,15 @@ void zanmato_sliced_targets_task(P8Task *arg0) {
         sceVu0CopyMatrix(m0, item->m0);
         sceVu0MulMatrix(m1, m0, m1);
 
-        v80[0] = 0.0f;
-        v80[1] = item->planeY * -2.0f;
-        v80[2] = 0.0f;
-        v80[3] = 1.0f;
+        offset[0] = 0.0f;
+        offset[1] = item->planeY * -2.0f;
+        offset[2] = 0.0f;
+        offset[3] = 1.0f;
         m0[3][0] = 0.0f;
         m0[3][1] = 0.0f;
         m0[3][2] = 0.0f;
-        sceVu0ApplyMatrix(v80, m0, v80);
-        vu0_add_xyz(m1[3], v80);
+        sceVu0ApplyMatrix(offset, m0, offset);
+        vu0_add_xyz(m1[3], offset);
 
         mesh_draw_lit(item->upperMesh, m1, item->vertices, item->alpha);
         sceVu0CopyMatrix(m0, item->m1);

@@ -15,20 +15,20 @@ extern TaskB280 *g_task_free_ring;
 extern TaskB280 *g_task_run_cursor;
 extern u16 g_task_free_count;
 
-s32 effect_task_run_group(u8 a0) {
+s32 effect_task_run_group(u8 group) {
     s32 cnt = 0;
-    TaskB280 *s0;
+    TaskB280 *task;
     g_task_run_cursor = g_task_list_head;
-    s0 = g_task_run_cursor;
-    while (s0 != 0) {
-        if (s0->prio == a0) {
-            s0->self->fn(s0);
+    task = g_task_run_cursor;
+    while (task != 0) {
+        if (task->prio == group) {
+            task->self->fn(task);
             cnt++;
         }
-        if (s0 == g_task_run_cursor) {
-            g_task_run_cursor = s0->next;
+        if (task == g_task_run_cursor) {
+            g_task_run_cursor = task->next;
         }
-        s0 = g_task_run_cursor;
+        task = g_task_run_cursor;
     }
     g_task_run_cursor = 0;
     return cnt;

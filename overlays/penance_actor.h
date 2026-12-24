@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* A character of the scenes of Penance (09748, 09751) */
+/* A character of the scenes of Penance (09748, 09751; first part of the caster of 09752) */
 typedef struct PenanceActor {
     int id;             /* 0x00 */
     struct Chr *handle; /* 0x04 */

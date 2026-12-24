@@ -21,24 +21,24 @@ typedef struct {
 
 extern void EgoFlash_start_fade(ArgFCA8 *);
 
-void EgoFlash_start_fade_and_detach(ArgFCA8 *a0) {
-    EgoFlash_start_fade(a0);
-    a0->obj->f5C |= 1;
+void EgoFlash_start_fade_and_detach(ArgFCA8 *args) {
+    EgoFlash_start_fade(args);
+    args->obj->f5C |= 1;
 }
 
-void EgoNode_push_front(ArgFCA8 *a0) {
-    NodeFCA8 *v0 = a0->obj;
-    NodeFCA8 *a1 = a0->child;
-    a1->prev = v0;
-    v0->child_count++;
-    a1->next = v0->head;
-    v0->head->prev = a1;
-    v0->head = a1;
-    a1->parent = v0;
+void EgoNode_push_front(ArgFCA8 *args) {
+    NodeFCA8 *owner = args->obj;
+    NodeFCA8 *node = args->child;
+    node->prev = owner;
+    owner->child_count++;
+    node->next = owner->head;
+    owner->head->prev = node;
+    owner->head = node;
+    node->parent = owner;
 }
 
-void EgoNode_detach(ArgFCA8 *a0) {
-    NodeFCA8 *n = a0->obj;
+void EgoNode_detach(ArgFCA8 *args) {
+    NodeFCA8 *n = args->obj;
     NodeFCA8 *p = n->parent;
     if (p != 0) {
         p->child_count--;

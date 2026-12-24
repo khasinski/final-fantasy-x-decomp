@@ -5,13 +5,13 @@
 
 void zanmato_screen_slash_diag_sync_cam(P8PObj *particle)
 {
-    u8 m0[0x40];
+    u8 screen_mtx[0x40];
     u8 m1[0x40];
     float v[4];
     P8Vec *basis = particle->basis.mtx;
     float s;
 
-    effect_copy_screen_camera_mtx(m0, m1);
+    effect_copy_screen_camera_mtx(screen_mtx, m1);
     sceVu0InversMatrix(basis, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;

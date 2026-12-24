@@ -25,7 +25,7 @@ extern void EgoCtrl_visit(void *msg);
 extern void MsEffectTerminate(int);
 s32 aerospark_uw_update(void)
 {
-    MsgD198 m0;
+    MsgD198 msg;
     void *p10;
 
     if (g_start_state < 4) {
@@ -38,20 +38,20 @@ s32 aerospark_uw_update(void)
     g_debris_particle_index = 0;
     g_refract_cache_ptr = g_refract_cache_start;
 
-    m0.p0 = g_sym_0d30;
-    m0.b5 = g_ego_visit_mark;
-    EgoStdMat_visit_thunk(&m0);
+    msg.p0 = g_sym_0d30;
+    msg.b5 = g_ego_visit_mark;
+    EgoStdMat_visit_thunk(&msg);
 
     p10 = &g_task_tag;
     EgoTaskTag_run_tasks(&p10);
 
-    m0.p0 = g_sym_0f70;
-    m0.b5 = g_ego_visit_mark;
-    EgoCtrl_visit(&m0);
+    msg.p0 = g_sym_0f70;
+    msg.b5 = g_ego_visit_mark;
+    EgoCtrl_visit(&msg);
 
-    m0.p0 = &g_sym_0fb0;
-    m0.b5 = g_ego_visit_mark;
-    EgoCtrl_visit(&m0);
+    msg.p0 = &g_sym_0fb0;
+    msg.b5 = g_ego_visit_mark;
+    EgoCtrl_visit(&msg);
 
     {
         s32 v = g_task_tag.flags & 1;

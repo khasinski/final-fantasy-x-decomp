@@ -18,7 +18,7 @@ void zanmato_load_props_check_slice(void)
 {
     s32 id = 0x110D;
     s32 flag = 1;
-    s32 arg = 0;
+    s32 cannot_slice = 0;
     s32 i;
     u8 *base;
     Scene9478 *m;
@@ -35,11 +35,11 @@ void zanmato_load_props_check_slice(void)
     for (i = 0; i < g_targets.count; i++) {
         if (zanmato_target_can_slice(i) == 0) {
             flag = 0;
-            arg = 1;
+            cannot_slice = 1;
             break;
         }
     }
     m->mode = flag;
-    MsEffectSetCameraBuf(0, arg);
+    MsEffectSetCameraBuf(0, cannot_slice);
     m->resourceId = id;
 }

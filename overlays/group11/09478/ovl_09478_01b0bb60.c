@@ -34,31 +34,31 @@ extern ObjBB60 *effect_list_iter_get(ListBB60 *);
 extern void effect_list_iter_next(ListBB60 *);
 extern void effect_apply_damage(s32, s32);
 
-s32 particle_mgr_free_all(ObjBB60 *a0) {
+s32 particle_mgr_free_all(ObjBB60 *mgr) {
     s32 cnt = 0;
-    ListBB60 *s1 = &a0->list;
-    ObjBB60 *s0;
+    ListBB60 *particles = &mgr->list;
+    ObjBB60 *particle;
 
-    s1->f08 = s1->f00;
-    while ((s0 = effect_list_iter_get(s1)) != 0) {
-        g_PppCurrentHeapMgr = a0;
-        _pppAllFreePObject(s0);
+    particles->f08 = particles->f00;
+    while ((particle = effect_list_iter_get(particles)) != 0) {
+        g_PppCurrentHeapMgr = mgr;
+        _pppAllFreePObject(particle);
         cnt++;
-        s0->f124 &= 0x7FFF;
-        effect_list_remove(s1, s0);
-        if (s0 == effect_list_iter_get(s1)) {
-            effect_list_iter_next(s1);
+        particle->f124 &= 0x7FFF;
+        effect_list_remove(particles, particle);
+        if (particle == effect_list_iter_get(particles)) {
+            effect_list_iter_next(particles);
         }
     }
     return cnt;
 }
 
-u8 *particle_mgr_get_resource(ObjBB60 *a0, s32 a1) {
-    return a0->f20 + a1 * 32;
+u8 *particle_mgr_get_resource(ObjBB60 *mgr, s32 index) {
+    return mgr->f20 + index * 32;
 }
 
-s32 *particle_mgr_get_shape_anim(ObjBB60 *a0, s32 a1) {
-    return a0->f24 + a1;
+s32 *particle_mgr_get_shape_anim(ObjBB60 *mgr, s32 index) {
+    return mgr->f24 + index;
 }
 
 void effect_apply_damage_all(void) {
@@ -69,16 +69,16 @@ void effect_apply_damage_all_no_motion(void) {
     effect_apply_damage(-5, 2);
 }
 
-void particle_apply_damage(ObjBB60 *a0) {
-    effect_apply_damage(a0->f120, 0);
+void particle_apply_damage(ObjBB60 *particle) {
+    effect_apply_damage(particle->f120, 0);
 }
 
-void particle_apply_hit_motion_only(ObjBB60 *a0) {
-    effect_apply_damage(a0->f120, 8);
+void particle_apply_hit_motion_only(ObjBB60 *particle) {
+    effect_apply_damage(particle->f120, 8);
 }
 
-void particle_apply_damage_no_motion(ObjBB60 *a0) {
-    effect_apply_damage(a0->f120, 2);
+void particle_apply_damage_no_motion(ObjBB60 *particle) {
+    effect_apply_damage(particle->f120, 2);
 }
 
 void effect_list_pool_init(void) {
@@ -96,9 +96,9 @@ u16 effect_list_pool_free_count(void) {
     return g_bc80_free;
 }
 
-void effect_list_init(u32 *a0) {
-    a0[2] = 0;
-    a0[1] = 0;
-    a0[0] = 0;
-    a0[3] = 0;
+void effect_list_init(u32 *list) {
+    list[2] = 0;
+    list[1] = 0;
+    list[0] = 0;
+    list[3] = 0;
 }
