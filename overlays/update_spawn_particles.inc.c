@@ -16,16 +16,25 @@ extern void sceVu0ApplyMatrix(void *dst, void *m, void *v);
 extern void sceVu0MulMatrix(void *dst, void *a, void *b);
 extern void sceVu0CopyVector(void *dst, void *src);
 
+static inline void project_and_grow(SpriteParticle *p, float out[4][4], float m[4][4])
+{
+    sceVu0MulMatrix(out, g_ego_screen_mtx, m);
+    if (p->growth < 4.0f) {
+        p->growth += 0.2f;
+        if (p->growth > 4.0f) {
+            p->growth = 4.0f;
+        }
+    }
+}
+
 void UPDATE_PARTICLES(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
     EgoReservation spawn;
     SpriteDraw spr;
-    u8 **spawned;
-    u16 *counts;
     float sc[4];
-    u8 padE0[32];
+    u8 padE0[32]; /* DEBT(PADDING): use unknown */
     EgoAncBldDirectional *kill_arg;
     EgoAncBldDirectional *st;
     s32 k;
@@ -43,11 +52,8 @@ void UPDATE_PARTICLES(EgoIter *arg)
         spawn.ring = &st->ring;
         SPAWN_BATCH(&spawn);
 
-        spawned = spawn.segments;
         for (k = 0; k < 2; k++) {
-            u32 offset = k * sizeof(*spawned);
-            u8 **base = spawned;
-            SpriteParticle *p = SpriteSegment(*(u8 **)((u8 *)base + offset));
+            SpriteParticle *p = SpriteSegment(spawn.segments[k]);
             for (i = 0; i < (s32)spawn.lengths[k]; i++, p++) {
                 float r;
                 u32 rnd;
@@ -83,11 +89,8 @@ void UPDATE_PARTICLES(EgoIter *arg)
         return;
     }
 
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile SpriteDraw *)&spr)->flags. */
-    ((volatile SpriteDraw *)&spr)->flags = 0x80;
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile SpriteDraw *)&spr)->field18. */
-    ((volatile SpriteDraw *)&spr)->field18 = 0;
-    spr.matrix = mtx;
+    spr.flags = 0x80;
+    spr.field18 = 0;
     mat[0][1] = 0.0f;
     mat[0][2] = 0.0f;
     mat[0][3] = 0.0f;
@@ -97,18 +100,15 @@ void UPDATE_PARTICLES(EgoIter *arg)
     mat[2][0] = 0.0f;
     mat[2][1] = 0.0f;
     mat[2][3] = 0.0f;
-    counts = st->ring.lengths;
     spr.secondMatrix = mtx;
+    spr.matrix = mtx;
     spr.packedParams = 0;
-    {
-        void *tmp = g_ego_packet_ptr;
-        st->live = 0;
-        spr.packet = tmp;
-    }
+    spr.packet = g_ego_packet_ptr;
+    st->live = 0;
 
     for (k = 0; k < 2; k++) {
         SpriteParticle *p = SpriteSegment(st->ring.segments[k]);
-        for (i = 0; i < (s32)*(u16 *)((u8 *)counts + (k << 1)); i++, p++) {
+        for (i = 0; i < (s32)st->ring.lengths[k]; i++, p++) {
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
@@ -121,20 +121,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
                 sc[0] = eff_sin_t[(rot >> 4) & 0xFFF];
                 sc[1] = eff_sin_t[((rot + 0x4000) >> 4) & 0xFFF];
                 OVL_ROTATE_XY(mat, sc);
-                {
-                    /* DEBT(FAKE): retail keeps the matrix address live in a callee-saved
-                     * register across the loop but rebuilds it from sp for this call. */
-                    void *dst;
-                    OVL_STACK_ADDRESS(dst, 64, mtx);
-                    sceVu0MulMatrix(dst, g_ego_screen_mtx, mat);
-                }
-                __asm__("" :: "r"(mtx));
-                if (p->growth < 4.0f) {
-                    p->growth += 0.2f;
-                    if (p->growth > 4.0f) {
-                        p->growth = 4.0f;
-                    }
-                }
+                project_and_grow(p, mtx, mat);
                 spr.color = p->c.color;
                 p->active = step_sprite_animation(&p->anim, st->anims[p->animationIndex], &spr, 0);
                 p->c.rgba.a -= 4;

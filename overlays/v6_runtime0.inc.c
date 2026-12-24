@@ -1,11 +1,7 @@
 #define V6_SHARED_POOL
 #include "ffx/particle_step.h"
 #include "particle_bindings.h"
-#ifdef V6_RT0_FN_INIT_SLOT
-#include "particle_slot.h"
-#else
 #include "v6_runtime.h"
-#endif
 
 #ifdef V6_RT0_FN_INIT
 extern OpusCallbacks V6_RT0_VT50;
@@ -151,16 +147,16 @@ void V6_RT0_FN_POST(void)
     }
 }
 
-void V6_RT0_FN_START(V6HeapOwner *o)
+void V6_RT0_FN_START(ScriptSub *o)
 {
     HeapCfg *c;
     s16 i;
     int key;
 
-    c = o->u.cfg;
+    c = o->data.particle.config;
     BindParticleResources(&V6_RT0_HEAP, c);
     g_PppCurrentHeapMgr = &V6_RT0_HEAP;
-    key = (o->keyHigh << 16) + o->keyLow;
+    key = (o->resourceIndex << 16) + o->serial;
     for (i = 0; i < 64; i++) {
         if (V6_RT0_KEYS[i] == key) {
             goto found; /* goto: search hit: skip free-slot scan and error path */
@@ -179,14 +175,17 @@ found:
 alloc:
     g_PppCurrentHeapMgr = &V6_RT0_HEAP;
     V6_RT0_KEYS[i] = key;
-    o->slot = &V6_RT0_SLOTS[i];
-    _pppStartPart(&V6_RT0_SLOTS[i], 0x1000, PARTICLE_PART(o->u.cfg->parts, o->partIndex), 1);
+    {
+        Slot80 **particle = &o->work.particle;
+        *particle = &V6_RT0_SLOTS[i];
+    }
+    _pppStartPart(&V6_RT0_SLOTS[i], 0x1000, PARTICLE_PART(o->data.particle.config->parts, o->data.particle.partIndex), 1);
 }
 
-int V6_RT0_FN_RUN(V6HeapOwner *o)
+int V6_RT0_FN_RUN(ScriptSub *o)
 {
-    Slot80 *s = o->slot;
-    HeapCfg *c = o->u.cfg;
+    Slot80 *s = o->work.particle;
+    HeapCfg *c = o->data.particle.config;
     HeapMgr *m = &V6_RT0_HEAP;
     int r;
 
@@ -238,22 +237,22 @@ void V6_RT0_FN_RESET(int a)
     }
 }
 
-int V6_RT0_FN_STOP(V6HeapOwner *o)
+int V6_RT0_FN_STOP(ScriptSub *o)
 {
-    Slot80 *s;
-
-    if (o->state == 3) {
-        s = o->slot;
+    if (o->drawSelector == OPUS_PARTICLE_DRAW) {
+        Slot80 **particle = &o->work.particle;
+        Slot80 *s = *particle;
         if (s != 0) {
             HeapMgr *m = &V6_RT0_HEAP;
 
             g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
             V6_RT0_KEYS[s->slotIndex] = 0;
-            o->slot = 0;
-            o->state = 0;
+            *particle = 0;
+            o->drawSelector = 0;
         }
     }
+    NO_RESULT;
 }
 
 void V6_RT0_FN_UNLOAD(Oef2Hdr *res)
@@ -335,8 +334,22 @@ void V6_RT0_FN_BOOT(int effectKey)
 #endif
 
 #ifdef V6_RT0_FN_INIT_SLOT
-void V6_RT0_FN_INIT_SLOT(V6HeapOwner *o)
+/* Counterpart of op_part_fp_init for the particles of an overlay. Called through the pool callbacks, which return int;
+ * the value is left open after the first test (compare OpusPoolCallbacks in ffx/types_op.h). */
+int V6_RT0_FN_INIT_SLOT(ScriptSub *o)
 {
-    INIT_PARTICLE_SLOT(o, V6_RT0_HEAP, V6_RT0_FN_FIND_CFG, V6_RT0_CFGS, V6_RT0_PR_OPS);
+    HeapCfg *c = o->data.particle.config;
+    int slot;
+
+    BindParticleResources(&V6_RT0_HEAP, c);
+    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
+    slot = V6_RT0_FN_FIND_CFG(o->data.particle.config);
+    if (slot < 0) {
+        return slot;
+    }
+    if (V6_RT0_CFGS[slot] == 0) {
+        V6_RT0_CFGS[slot] = o->data.particle.config;
+        _pppInitData(o->data.particle.config, V6_RT0_PR_OPS[slot]);
+    }
 }
 #endif
