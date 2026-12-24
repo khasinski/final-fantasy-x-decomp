@@ -166,17 +166,9 @@ again:
         if (work->ticks >= 20) {
             EgoFloat4 start;
             SceneTranslation *d = &g_orbit_start_pos;
+            EgoChr *target = &g_ego_chrs[1];
 
-            ({
-                EgoChrQuery m;
-                EgoChrQuery *q;
-                m.chr = &g_ego_chrs[1];
-                q = &m;
-                /* DEBT(ORDER): keep q live during orbit creation so sp+16 is not CSE-merged across aerospark_orbit_streams_start. */
-                __asm__ volatile("" : "+r"(q));
-                m.out = &start;
-                EgoChr_get_optpos17_thunk(q);
-            });
+            ego_chr_get_optpos17(target, &start);
             aerospark_orbit_streams_start(&g_orbit_streams_work, &d->node.v.x, &start.x);
 
             g_screen_flash.current.a = 64.0f;
