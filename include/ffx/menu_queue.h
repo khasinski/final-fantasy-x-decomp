@@ -5,6 +5,7 @@
 #include "ffx/types.h"
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
+#include "ffx/menu_draw.h"
 
 extern MessageInput *g_TOMsgSelects[];
 
@@ -216,8 +217,6 @@ void *TOAdpSetEnvScreenScissor(void *list);
 
 void *TOAdpSetEnvSubFont(void *list);
 
-void *TOAdpIconSpriteTriple(void *list, int x, int y);
-
 void *TOAddPktMenuIcon(void *list, int x, int y, u8 icon);
 
 void *TOAdpBtlIcon(void *list, int icon, int x, int y);
@@ -228,11 +227,7 @@ void *TOAddPktBaseMesFontPlain(void *list, void *text, int x, int y);
 
 void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1);
 
-void *TOAdpValueFontSRight(void *list, int value, int x, int y, int clut);
-
 void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1);
-
-void *TOAddPktMenuWeaponNameIcon(void *list, int id, int x, int y, int clut);
 
 void *TOAddPktMesValue(void *list, int value, int x, int y, int clut);
 
