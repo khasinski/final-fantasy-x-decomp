@@ -21,7 +21,6 @@ extern char g_OpSprAllocErrMsg[];
 extern char g_OpSprRevAllocErrMsg[];
 extern char g_OpSprFreeErrMsg[];
 extern char g_OpSprRevFreeErrMsg[];
-extern double g_OpSplineDrawStep;
 
 /* A sprite of the spline drawing: a colored rectangle around a point */
 typedef struct SplineMark {
@@ -32,7 +31,6 @@ typedef struct SplineMark {
 
 #define SPLINE_STEPS 50
 
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 /* Draws a spline for debugging: SPLINE_STEPS small marks that move along it with the frame counter, and a large mark at
  * each of its points, all pulsing in gray. The packet goes to the GS over PATH3. */
 void op_spline_draw_path3(float *points, float *table, int pointCount, void *matrix, u8 *packet)
@@ -60,12 +58,8 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     }
     for (i = 0; i < steps; i++) {
         double step = (float)i;
-        double stepSize;
-        float t;
+        float t = step * 0.02 + phase; /* 1.0 / SPLINE_STEPS */
 
-        /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
-        MIPS_LD_CONST_SPLIT(stepSize, g_OpSplineDrawStep);
-        t = step * stepSize + phase;
         op_spline_xyz(point, t, points, table, pointCount);
         point[3] = 1.0f;
         sceVu0RotTransPers(&mark->corner0, matrix, point, 0);
