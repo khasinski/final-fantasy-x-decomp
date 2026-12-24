@@ -1,36 +1,5 @@
-#include "common.h"
+#include "scene.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    u8 pad00[0x76];
-    u16 h76;
-    u8 pad78[0x48];
-    float rot[3];
-    u8 padCC[0x4];
-    float pos[3];
-} Obj20;
-
-typedef struct {
-    float drot[3];
-    u8 pad0C[0x4];
-    float vx;
-    float vy;
-    float vz;
-    u8 pad1C[0x4];
-    Obj20 *p20;
-    float accY;
-    float grav;
-    float floorY;
-    float drag;
-    float bounce;
-    float jitter;
-    s32 timer;
-    s32 state;
-    u8 pad44[0xC];
-} Coin50;
-
-extern Coin50 *g_bouncing_coins;
-extern u8 g_particle_mgr[];
 
 extern void particle_mgr_free(void *, void *);
 
@@ -52,63 +21,63 @@ static inline void wrap_add(float *p, float d)
 
 void spare_change_bounce_coins_task(void)
 {
-    Coin50 *c = g_bouncing_coins;
+    BouncingCoin *c = g_bouncing_coins;
     s32 i;
     s32 div20 = 20;
 
     for (i = 0; i < 24; i++, c++) {
-        Obj20 *o;
+        ParticleProjectile *o;
         u16 alpha;
         float vy;
 
-        if (c->timer == 0) {
+        if (c->fadeFrames == 0) {
             continue;
         }
-        o = c->p20;
+        o = c->flight;
         if (c->state == 1) {
-            if (--c->timer == 0) {
-                particle_mgr_free(g_particle_mgr, o);
+            if (--c->fadeFrames == 0) {
+                particle_mgr_free(&g_particle_mgr, o);
                 continue;
             }
-            alpha = (u16)((c->timer << 12) / div20);
+            alpha = (u16)((c->fadeFrames << 12) / div20);
         } else {
             alpha = 0x1000;
         }
-        o->h76 = alpha;
+        o->object.channels[3] = alpha;
 
-        wrap_add(&o->rot[0], c->drot[0]);
-        wrap_add(&o->rot[1], c->drot[1]);
-        wrap_add(&o->rot[2], c->drot[2]);
+        wrap_add(&o->object.rot.f[0], c->spin[0]);
+        wrap_add(&o->object.rot.f[1], c->spin[1]);
+        wrap_add(&o->object.rot.f[2], c->spin[2]);
 
-        c->accY += c->grav;
-        vy = c->vy + c->accY;
-        o->pos[0] += c->vx;
-        o->pos[1] += vy;
-        o->pos[2] += c->vz;
-        c->vx *= c->drag;
-        c->vz *= c->drag;
+        c->accY += c->gravity;
+        vy = c->velocity[1] + c->accY;
+        o->object.trans.f[0] += c->velocity[0];
+        o->object.trans.f[1] += vy;
+        o->object.trans.f[2] += c->velocity[2];
+        c->velocity[0] *= c->drag;
+        c->velocity[2] *= c->drag;
 
-        if (o->pos[1] >= c->floorY) {
-            if (c->vy != 0.0f && vy != 0.0f) {
-                float t = (float)(1.0 - my_fabs((double)(o->pos[1] - c->floorY)) / my_fabs((double)vy));
-                o->pos[0] -= c->vx * t;
-                o->pos[2] -= c->vz * t;
+        if (o->object.trans.f[1] >= c->floorY) {
+            if (c->velocity[1] != 0.0f && vy != 0.0f) {
+                float t = (float)(1.0 - my_fabs((double)(o->object.trans.f[1] - c->floorY)) / my_fabs((double)vy));
+                o->object.trans.f[0] -= c->velocity[0] * t;
+                o->object.trans.f[2] -= c->velocity[2] * t;
             }
-            o->pos[1] = c->floorY;
+            o->object.trans.f[1] = c->floorY;
             if (my_fabs((double)c->jitter) > 0.01) {
-                c->vx += op_random(c->jitter);
-                c->vz += op_random(c->jitter);
+                c->velocity[0] += op_random(c->jitter);
+                c->velocity[2] += op_random(c->jitter);
                 c->jitter *= 0.5f;
             }
-            c->drot[0] = op_random(0.47123894f);
-            c->drot[1] = op_random(0.47123894f);
-            c->drot[2] = op_random(0.47123894f);
-            c->vy = -vy * c->bounce;
-            if (my_fabs((double)c->vy) < (double)c->grav) {
-                c->vx *= 0.5f;
-                c->vz *= 0.5f;
-                c->vy = 0.0f;
-                c->grav = 0.0f;
+            c->spin[0] = op_random(0.47123894f);
+            c->spin[1] = op_random(0.47123894f);
+            c->spin[2] = op_random(0.47123894f);
+            c->velocity[1] = -vy * c->bounce;
+            if (my_fabs((double)c->velocity[1]) < (double)c->gravity) {
+                c->velocity[0] *= 0.5f;
+                c->velocity[2] *= 0.5f;
+                c->velocity[1] = 0.0f;
+                c->gravity = 0.0f;
             }
             c->accY = 0.0f;
             c->state = 1;
