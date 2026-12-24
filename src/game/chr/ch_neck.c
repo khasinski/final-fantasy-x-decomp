@@ -128,6 +128,33 @@ void Sg_VectorToMatrix2(float (*m)[4], float *v);
 void Sg_QuaternionSlerp(float *dst, float *q0, float *q1, float t);
 void Sg_QuaternionToMatrix(float *q, float (*m)[4]);
 
+static inline float wrap_angle(float angle)
+{
+    while (angle > NECK_PI) {
+        angle -= NECK_PI * 2.0f;
+    }
+    while (angle < -NECK_PI) {
+        angle += NECK_PI * 2.0f;
+    }
+    return angle;
+}
+
+/* The same helper as in sg_106440.c and sg_1201B0.c. */
+static inline float deg2rad(float deg)
+{
+    float pi = NECK_PI;
+    float rad = deg;
+
+    rad = rad * pi / 180.0f;
+    while (rad > NECK_PI) {
+        rad -= NECK_PI * 2.0f;
+    }
+    while (rad < -NECK_PI) {
+        rad += NECK_PI * 2.0f;
+    }
+    return rad;
+}
+
 void Ch_Neck(Chr *chr)
 {
     float dir[4];
@@ -196,25 +223,7 @@ void Ch_Neck(Chr *chr)
             p13[0] -= p14[0];
             p13[1] -= p14[1];
             p13[2] -= p14[2];
-            {
-                double a0 = atan2(p13[2], p13[0]);
-                double hd;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                __asm__("" : : "r"(neck->m60)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                {
-                    float half = NECK_PI / 2.0f;
-                    __asm__("" : : "r"(vec)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    hd = (double)half;
-                }
-                __asm__("" : : "r"(neck->m20)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                ang = (float)(a0 + hd - chr->rot);
-            }
-            while (ang > NECK_PI) {
-                ang -= NECK_PI * 2.0f;
-            }
-            while (ang < -NECK_PI) {
-                ang += NECK_PI * 2.0f;
-            }
+            ang = wrap_angle(atan2(p13[2], p13[0]) + deg2rad(90.0f) - chr->rot);
             base_deg = (ang * 180.0f) / NECK_PI;
         }
 
@@ -224,25 +233,8 @@ void Ch_Neck(Chr *chr)
         dir[2] -= target[2];
         sceVu0Normalize(dir, dir);
         {
-            double a = atan2(dir[2], dir[0]);
-            float dx, dz, f10;
-            double hd;
-            float ang;
-            dx = dir[0];
-            __asm__("" :  : "f"(base_deg), "f"(dx)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            {
-                float half = NECK_PI / 2.0f;
-                dz = dir[2];
-                hd = (double)half;
-            }
-            ang = (float)((a - hd) - (f10 = neck->f10, chr->rot));
-            while (ang > NECK_PI) {
-                ang -= NECK_PI * 2.0f;
-            }
-            __asm__("" :  : "f"(dz), "f"(f10)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            while (ang < -NECK_PI) {
-                ang += NECK_PI * 2.0f;
-            }
+            float ang = wrap_angle(atan2(dir[2], dir[0]) - deg2rad(90.0f) - chr->rot);
+
             deg = (ang * 180.0f) / NECK_PI;
 
             if (deg > base_deg + -90.0f && deg < neck->f18 + base_deg) {
@@ -261,18 +253,7 @@ void Ch_Neck(Chr *chr)
                 neck->f10 = (float)(neck->f10 + (deg - neck->f10) / 1.5);
             }
 
-            {
-                float pi = NECK_PI;
-                rad = neck->f10;
-                rad = (rad * pi) / 180.0f;
-            }
-            while (rad > NECK_PI) {
-                rad -= NECK_PI * 2.0f;
-            }
-            while (rad < -NECK_PI) {
-                rad += NECK_PI * 2.0f;
-            }
-
+            rad = deg2rad(neck->f10);
             horiz = sqrtf(dir[0] * dir[0] + dir[2] * dir[2]);
         }
         vec[0] = sinf(rad);
