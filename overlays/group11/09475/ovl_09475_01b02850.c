@@ -19,37 +19,37 @@ extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void *effect_chr_alloc_with_mgrp(s32);
 
-static inline void add_angle(float *p, float d) {
-    float ang = *p + d;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
+static inline void add_angle(float *angle, float delta) {
+    float a = *angle + delta;
+    if (a > 3.1415927f) {
+        a -= 6.2831855f;
+    } else if (a < -3.1415927f) {
+        a += 6.2831855f;
     }
-    *p = ang;
+    *angle = a;
 }
 
 void kozuka_draw_glint_task(P8Task *task) {
     float mat[4][4];
     TriangleScene *work = g_scene;
-    struct Chr *p;
-    u64 val;
-    float ang;
+    struct Chr *chr;
+    u64 tex0;
+    float angle;
 
     effect_gs_set_test_tex1_zbuf_clamp_nowait();
-    p = effect_target_get_handle(1);
-    val = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
-    add_angle(&work->angle, 0.062831856f);
+    chr = effect_target_get_handle(1);
+    tex0 = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
+    add_angle(&work->angle, 0.06283186f);
 
     sceVu0UnitMatrix(mat);
-    ang = effect_target_get_yaw(-1) + 3.1415927f + work->angle;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
+    angle = effect_target_get_yaw(-1) + 3.1415927f + work->angle;
+    if (angle > 3.1415927f) {
+        angle -= 6.2831855f;
+    } else if (angle < -3.1415927f) {
+        angle += 6.2831855f;
     }
-    sceVu0RotMatrixY(mat, mat, ang);
-    kozuka_draw_env_mesh(p, g_caster_prop_mdc, work->model, mat, val, 0x80);
+    sceVu0RotMatrixY(mat, mat, angle);
+    kozuka_draw_env_mesh(chr, g_caster_prop_mdc, work->model, mat, tex0, 0x80);
     effect_gs_restore_test_zbuf();
 }
 

@@ -11,13 +11,13 @@ void kozuka_load_props(void)
 
 int kozuka_poll_props(void)
 {
-    int r = effect_chr_load_poll(0x3019);
+    int loaded = effect_chr_load_poll(0x3019);
 
-    if (r != 1) {
+    if (loaded != 1) {
         return 0;
     }
     if (effect_chr_load_poll(0x301F) != 1) {
-        r = 0;
+        loaded = 0;
     }
-    return r;
+    return loaded;
 }

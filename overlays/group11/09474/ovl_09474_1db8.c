@@ -21,13 +21,13 @@ extern void yojimbo_summon_scene_cleanup(void);
 
 void yojimbo_summon_script_task(P8Task *task) {
     YojimboWork *w = g_scene;
-    s32 r;
+    s32 scriptDone;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    r = effect_script_run(&g_scene_script);
+    scriptDone = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
-    if (r == 0) {
+    if (scriptDone == 0) {
         copy_vec(&w->yunaMatrix.r[3], &w->yunaPosition);
         copy_vec(&w->casterMatrix.r[3], &w->casterPosition);
         copy_vec(&w->daigoroMatrix.r[3], &w->daigoroPosition);

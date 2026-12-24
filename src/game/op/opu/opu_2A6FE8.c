@@ -303,9 +303,9 @@ out:
     return frames;
 }
 
-/* NOTE: needs `-Btools/cc/ee-as-delay-r5900/` for this unit in config/cflags.txt (the period assembler moves the
+/* Makes a piece of each triangle, at most 0xFFF: corners relative to its centre, speeds from the parameters plus a random part.
+ * NOTE: needs `-Btools/cc/ee-as-delay-r5900/` for this unit in config/cflags.txt (the period assembler moves the
  * `cvt.s.w` of the int->float conversions into the unfilled `jal` delay slots); the rest of the unit is unchanged by it. */
-/* Makes a piece of each triangle, at most 0xFFF: corners relative to its centre, speeds from the parameters plus a random part */
 void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParams *params, void *placement, u_long128 *center, float ground)
 {
     u8 matrix[0x40];
@@ -423,7 +423,7 @@ void op_rt_m(void *dst, void *src, void *rot, void *pos);
 /* Moves and draws the pieces. They fade in their last 16 ticks and turn back at the ground. At the end it sets the flags of the unit. */
 void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera, int paused)
 {
-    register MdcBreakScratch *spr __asm__("$19"); /* DEBT(REG): keep spr in $s3 and ctx in $s4 */
+    MdcBreakScratch *spr;
     MdcBreakContext *ctx;
     void *packet; /* GS setup, then the first free quadword of buffer 0 */
     int alive HOST_ONLY(= 1); /* not set in the original while the effect is paused */
@@ -434,34 +434,27 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
     ctx = &spr->context;
     if (paused == 0) {
         alive = 0;
-        e = work->pieces;
-        i = 0;
-        if (work->count > 0) {
-            register s32 z0 __asm__("$4") = 0; /* DEBT(REG): preserve dead hoisted 0 in $a0 so 0x80 uses $a1 */
-            do {
-                s32 frames;
+        for (i = 0, e = work->pieces; i < work->count; i++, e++) {
+            s32 frames;
 
-                e->radialSpeed += e->radialAccel;
-                e->verticalSpeed += e->verticalAccel;
-                e->distance += e->radialSpeed;
-                e->verticalOffset += e->verticalSpeed;
-                OPU_BREAK_SPIN(e);
-                frames = e->framesLeft - 1;
-                if (frames <= 0) {
-                    frames = 0;
-                } else {
-                    alive++;
-                }
-                e->framesLeft = frames;
-                i++;
-                __asm__("" :  : "r"(z0), "r"(i)); /* DEBT(ORDER): keep the hoisted zero live across the loop increment */
-                frames <<= 3;
-                if (frames >= 0x80) {
-                    frames = 0x80;
-                }
-                ((u8 *)&e->color)[3] = frames;
-                e++;
-            } while (i < work->count);
+            e->radialSpeed += e->radialAccel;
+            e->verticalSpeed += e->verticalAccel;
+            e->distance += e->radialSpeed;
+            e->verticalOffset += e->verticalSpeed;
+            OPU_BREAK_SPIN(e);
+            __asm__("" : : "r"(0), "r"(0)); /* DEBT(ORDER): the original loads 0 into $a0 in front of the loop and never reads it; two uses in the loop give that */
+            frames = e->framesLeft - 1;
+            if (frames <= 0) {
+                frames = 0;
+            } else {
+                alive++;
+            }
+            e->framesLeft = frames;
+            frames <<= 3;
+            if (frames >= 0x80) {
+                frames = 0x80;
+            }
+            ((u8 *)&e->color)[3] = frames;
         }
     }
 
@@ -535,13 +528,13 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
 
     switch (((s16)th->flags & 0xF000) >> 12) {
     case 0: {
-        u16 segments = (int)sub->params[1].xyz[0];
+        u16 count = (int)sub->params[1].xyz[0];
         int size;
         OpWeaponTrail *trail;
 
         sub->drawSelector = pc[1];
-        sub->data.shadow.count = segments;
-        size = (segments * 16 * sizeof(OpTrailPair)) | (sizeof(OpWeaponTrail) + 8 * sizeof(OpTrailPair));
+        sub->data.shadow.count = count;
+        size = (count * 16 * sizeof(OpTrailPair)) | (sizeof(OpWeaponTrail) + 8 * sizeof(OpTrailPair));
         sub->data.shadow.firstBone = pc[2];
         sub->data.shadow.secondBone = pc[3];
         pc += 4;
@@ -606,14 +599,14 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 6: {
-        int shadow = 2;
+        int flag = 2;
         goto set_shadow; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 7:
-        shadow = 0;
+        flag = 0;
     set_shadow:
         opu_code_name_print(th, pc);
         pc += 1;
-        MsSetChrShadow(sub->characterId, shadow);
+        MsSetChrShadow(sub->characterId, flag);
         break;
     }
     }
@@ -631,7 +624,6 @@ void opus_mdc_rec_init(OpWeaponTrail *trail, int history, int subdivisions, int 
     trail->pairs = trail->history + history;
 }
 
-/* Adds two points to a trail. The new part of both edges follows a spline through the last points. */
 void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
 {
     OpTrailPair *newest = (OpTrailPair *)(trail + 1);
@@ -647,7 +639,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         int size = capacity * sizeof(OpTrailPair);
         u_long128 *points = (u_long128 *)op_spr_alloc(size);
         u_long128 *point;
-        float *table;
+        float *knots;
         float *out;
         float t, dt;
         int n; /* samples in the ring, the new one included */
@@ -655,7 +647,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         s16 idx; /* a sample of the history ring, then the segment that is written */
         int i;
 
-        table = (float *)(points + trail->historyCapacity);
+        knots = (float *)(points + trail->historyCapacity);
         n = trail->sampleCount < trail->historyCapacity ? trail->sampleCount + 1 : trail->historyCapacity;
         if (trail->sampleCount >= trail->segmentCapacity) {
             k = trail->sampleCount % trail->segmentCapacity + 1;
@@ -663,7 +655,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
             k = 1;
         }
         trail->firstPair = k * trail->subdivisions;
-        /* the first edge: ring to buf from the oldest sample on, then a spline through it */
+        /* the first edge: ring to points from the oldest sample on, then a spline through it */
         idx = trail->sampleCount - trail->historyCapacity + 1;
         if (idx < 0) {
             idx = 0;
@@ -673,9 +665,9 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
             OPU_COPY_TRAIL_POINT(point, &trail->history[idx], 0);
             idx++;
         }
-        op_spline_xyz_table(table, (float *)points, n);
+        op_spline_xyz_table(knots, (float *)points, n);
         idx = trail->sampleCount % trail->segmentCapacity;
-        t = table[n - 2];
+        t = knots[n - 2];
         dt = 1.0f - t;
         out = (float *)&trail->pairs[idx * trail->subdivisions];
         if (dt == 0.0f) {
@@ -684,7 +676,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         dt /= trail->subdivisions;
         t += dt;
         for (i = 1; i <= trail->subdivisions; i++) {
-            op_spline_xyz(out, t, (float *)points, table, n);
+            op_spline_xyz(out, t, (float *)points, knots, n);
             t += dt;
             out[3] = 1.0f;
             out += sizeof(OpTrailPair) / sizeof(float);
@@ -700,9 +692,9 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
             OPU_COPY_TRAIL_POINT(point, &trail->history[idx], 0x10);
             idx++;
         }
-        op_spline_xyz_table(table, (float *)points, n);
+        op_spline_xyz_table(knots, (float *)points, n);
         idx = trail->sampleCount % trail->segmentCapacity;
-        t = table[n - 2];
+        t = knots[n - 2];
         dt = 1.0f - t;
         out = (float *)&trail->pairs[idx * trail->subdivisions];
         out += sizeof(trail->pairs->first) / sizeof(float);
@@ -712,7 +704,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         dt /= trail->subdivisions;
         t += dt;
         for (i = 1; i <= trail->subdivisions; i++) {
-            op_spline_xyz(out, t, (float *)points, table, n);
+            op_spline_xyz(out, t, (float *)points, knots, n);
             t += dt;
             out[3] = 1.0f;
             out += sizeof(OpTrailPair) / sizeof(float);
@@ -758,8 +750,6 @@ typedef struct {
     u32 xyz1[4];
 } Shadow2PPair;
 
-/* Draws the trail as a strip, one edge black and clear, the other from firstColor (oldest) to
- * lastColor. Returns the end of the packet. */
 u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastColor, u32 firstColor, s16 alpha_mode)
 {
     float mat[4][4];
@@ -769,7 +759,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
     s32 dr, dg, db, da;
     s32 b;
     s32 total;
-    s32 skipped;
+    s32 offset;
     s32 count;
     s32 idx;
     s32 capacity;
@@ -797,18 +787,18 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
         da = na / total;
     }
 
-    skipped = (total * progress) / 256;
-    if (skipped <= -total || skipped >= total) {
+    offset = (total * progress) / 256;
+    if (offset <= -total || offset >= total) {
         return pkt;
     }
-    if (skipped < 0) {
-        count = trail->visiblePairs + skipped;
+    if (offset < 0) {
+        count = trail->visiblePairs + offset;
         if (count < 2) {
             return pkt;
         }
-        idx = trail->firstPair - skipped;
+        idx = trail->firstPair - offset;
     } else {
-        count = trail->visiblePairs - skipped;
+        count = trail->visiblePairs - offset;
         if (count < 2) {
             return pkt;
         }
@@ -839,7 +829,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
     capacity = (s16)trail->subdivisions * (s16)trail->segmentCapacity;
     for (i = 0; i < count; i++, cur += 0x40, idx++) {
         Shadow2PPair *pair = (Shadow2PPair *)cur;
-        u8 *points = (u8 *)&trail->pairs[idx % capacity];
+        u8 *vertex = (u8 *)&trail->pairs[idx % capacity];
         u32 *xyz;
 
         pair->rgba0[0] = 0;
@@ -857,7 +847,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
         b -= db;
         a -= da;
 
-        op_rtp_w1(pair->xyz0, mat, points);
+        op_rtp_w1(pair->xyz0, mat, vertex);
         xyz = pair->xyz0;
         if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1], x - 0x5000 <= 0x6000 && y - 0x5000 <= 0x6000)) {
             if (prev_ok != 0) {
@@ -871,7 +861,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
             xyz[3] = 0x8000;
         }
 
-        op_rtp_w1(pair->xyz1, mat, points + 0x10);
+        op_rtp_w1(pair->xyz1, mat, vertex + 0x10);
         xyz = pair->xyz1;
         if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1], x - 0x5000 <= 0x6000 && y - 0x5000 <= 0x6000)) {
             if (prev_ok != 0) {
@@ -915,7 +905,8 @@ typedef struct {
 
 /* Sound. 0: play. 0x1000: op_oef2_sound_cue_multi, 0x2000: free, 0x3000: wait for op_oef2_sound_cue_check
  * (0x800: mask 8 instead of the bit of the effect file). 0x4000: play at the unit, 0x5000: move there. 0x6000: stream.
- * 0x7000 / 0x8000: steps of the character on / off, 0x9000 / 0xA000: of all battle characters. 0xB000: fade out. 0xC000: volume of the music. */
+ * 0x7000 / 0x8000: steps of the character on / off, 0x9000 / 0xA000: of all battle characters.
+ * 0xB000: fade out. 0xC000: volume of the music. */
 u16 *opu_se(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -1310,7 +1301,7 @@ typedef struct EncModels {
 
 int opus_encount4_size_get(Oef2Hdr *resource, int index, int count);
 void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, ScriptSub *sub, EncModelInitCommand *command);
-int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *no_arg, s16 *pc);
+int opus_encount4_calc(EncModels *p, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no, s16 *pc);
 void opus_encount4_draw(void *models, void *command);
 void opus_encount4_ref_draw(void *models, void *command);
 /* One ray per pixel along the 512 by 416 viewport perimeter.
@@ -1357,7 +1348,7 @@ typedef struct EncRayPacket {
     EncRayPair rays[ENC_RAYS];
 } EncRayPacket;
 
-void opus_encount5_make(EncRayWork *work, float *center);
+void opus_encount5_make(EncRayWork *a0, float *a1);
 void opus_encount5_draw(ScriptThread *th, ScriptSub *sub, EncRayWork *work, float *pos, EncRayPacket *pkt);
 
 typedef struct EncSurfaceCommand {
@@ -1497,44 +1488,44 @@ void opus_encount0_init(EncGrid *grid)
     int j;
     int k;
     EncGridCell *cell;
-    float angleX;
-    float z;
-    float y;
-    float x;
-    float angleY;
-    float angleZ;
+    float rotationX;
+    float positionZ;
+    float positionY;
+    float positionX;
+    float rotationY;
+    float rotationZ;
     float step;
 
     cell = grid->cells;
     grid->v20[2] = 0.0f;
-    angleX = grid->v20[2];
-    angleY = angleX;
+    rotationX = grid->v20[2];
+    rotationY = rotationX;
     grid->v20[0] = 16.0f;
-    angleZ = angleY;
-    z = angleY;
+    rotationZ = rotationY;
+    positionZ = rotationY;
     grid->v20[1] = 32.0f;
     step = 64.0f;
-    angleX = 2112.0f;
+    rotationX = 2112.0f;
     for (k = 0; k < grid->depth; k++) {
-        y = 0.0f;
+        positionY = 0.0f;
         for (j = 0; j < grid->height; j++) {
-            x = 0.0f;
+            positionX = 0.0f;
             for (i = 0; i < grid->width; i++) {
-                cell->position[0] = x;
-                cell->position[1] = y;
-                cell->position[2] = z;
+                cell->position[0] = positionX;
+                cell->position[1] = positionY;
+                cell->position[2] = positionZ;
                 cell->position[3] = 1.0f;
-                cell->rotation[0] = angleX;
-                cell->rotation[1] = angleY;
-                cell->rotation[2] = angleZ;
+                cell->rotation[0] = rotationX;
+                cell->rotation[1] = rotationY;
+                cell->rotation[2] = rotationZ;
                 cell->rotation[3] = 1.0f;
-                x -= step;
-                angleX += 64.0f;
+                positionX -= step;
+                rotationX += 64.0f;
                 cell++;
             }
-            y -= step;
+            positionY -= step;
         }
-        z -= step;
+        positionZ -= step;
     }
 }
 
@@ -1654,7 +1645,7 @@ typedef struct EncSurface {
     Vec4 normals[ENC_POINT_COUNT];
 } EncSurface;
 
-void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
+void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2TextureHeader *src, EncSurface *surface, EncWork *work);
 void op_zbuf_fill(s32);
 
 /* The last lane of a parameter vector is a float here and a packed word elsewhere (opp_2AF1D0.c reads it as u32). */
@@ -1672,9 +1663,7 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
-    void *scaleMatrix = mem->m80;
     OpusPool *pool = w->pool;
-    void *projected = mem->mC0;
     ScriptSub *target = w->target;
     float light;
 
@@ -1693,16 +1682,19 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     request->top = 1;
     request->bottom = 0x19F;
     request->lightLevel = (s32)(light * 0.5f);
-    op_m_copy(scaleMatrix, w->scale);
-    __asm__("" : "=m"(mem->yieldTicks)); /* DEBT(ORDER): the original still uses the temporary thread here; it orders the arguments and gives mem $s3 */
-    op_mul_m(projected, w->local, scaleMatrix);
-    op_mul_m(projected, w->projection, projected);
+    op_m_copy(mem->m80, w->scale);
+    op_mul_m(mem->mC0, w->local, mem->m80);
+    op_mul_m(mem->mC0, w->projection, mem->mC0);
     op_zbuf_fill(0);
     op1_md_draw(&surface->model, request);
     op_spr_free(0x400);
 }
 
-/* op_ota_encount1_surface_make (tier-1 VU0: one vsqrt sequence).
+/* Builds the wavy disc of encounter effect 1: ENC_SECTORS sectors with ENC_RING_POINTS points each, from the centre
+ * outwards. shape->params[0] holds the first step of the radius and its growth. The wave is a sine over the distance
+ * from the centre: wave->params[0] holds its angle, wave->params[1] its height, each with a step and the growth of
+ * the step. The normals follow the slope of the wave. The texture coordinates are the places of the points on the
+ * screen before the wave moves them, and the opacity falls from the centre to the edge.
  * The empty `__asm__` statements at the quad colour emit no instruction: they give the registers and the order of
  * the original there. */
 extern float eff_sin_t[];
@@ -1710,80 +1702,80 @@ extern float eff_sin_t[];
 #define ENC_VERTICES(omd) ((Vec4 *)((u8 *)(omd) + (omd)->va))
 #define ENC_NORMALS(omd) ((Vec4 *)((u8 *)(omd) + (omd)->na))
 
-void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th)
+void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2TextureHeader *src, EncSurface *surface, EncWork *work)
 {
-    OmdH *out = &surface->model;
-    OmdPrimH *sub = out->prim;
+    OmdH *model = &surface->model;
+    OmdPrimH *group = model->prim;
     void *scale, *local, *projection;
     OmdGT4L *quads = surface->quads;
-    OmdGT4L *p;
+    OmdGT4L *quad;
     float mtx[16];
-    s32 scr[4];
+    s32 screen[4];
     float vec[4];
-    Vec4 *q; /* a vertex */
-    Vec4 *r; /* a normal */
+    Vec4 *vertex;
+    Vec4 *normal;
     int n;     /* a table index, then the first point of a row of quads */
     int i, j;
     int index; /* a table index, then a point, then the opacity */
-    int angle, phase;
+    int angle, cosAngle;
     int prev; /* direction of the segment before */
     float turn; /* the wave, then the direction of a segment */
     float turnStep;
     float size, sizeStep; /* the distance from the centre, or the height of the wave */
     float height;
     float radius;
-    float cx, cy;     /* centre of the texture */
-    float sx, sy;     /* texture units for one unit of length */
-    float x2, y2;
+    float xCentre, yCentre; /* centre of the texture */
+    float xScale, yScale;   /* texture units for one unit of length */
+    float xOther, yOther;   /* the scales to the other side */
     float y;
     u32 bits;
 
-    out->flag = 0x10;
-    out->pa = offsetof(OmdH, prim);
-    out->va = offsetof(EncSurface, vertices);
-    out->na = offsetof(EncSurface, normals);
-    out->pc = ENC_QUAD_COUNT;
-    out->vc = ENC_POINT_COUNT;
-    out->nc = ENC_POINT_COUNT;
-    local = th->local;
-    scale = th->scale;
-    projection = th->projection;
-    sub->ptype = OMD_GT4L;
-    sub->pc = out->pc;
-    *(u64 *)&sub->tex0 = src->tex0; /* DEBT(CAST): aligned TEX0 store */
+    model->flag = 0x10;
+    model->pa = offsetof(OmdH, prim);
+    model->va = offsetof(EncSurface, vertices);
+    model->na = offsetof(EncSurface, normals);
+    model->pc = ENC_QUAD_COUNT;
+    model->vc = ENC_POINT_COUNT;
+    model->nc = ENC_POINT_COUNT;
+    local = work->local;
+    scale = work->scale;
+    projection = work->projection;
+    group->ptype = OMD_GT4L;
+    group->pc = model->pc;
+    *(u64 *)&group->tex0 = src->tex0; /* DEBT(CAST): aligned TEX0 store */
 
-    q = ENC_VERTICES(out);
-    r = ENC_NORMALS(out);
+    vertex = ENC_VERTICES(model);
+    normal = ENC_NORMALS(model);
     for (i = 0; i <= ENC_SECTORS; i++) {
         angle = i << 8;
-        phase = (angle + 0x400) & 0xFFF;
+        cosAngle = (angle + 0x400) & 0xFFF;
         size = 0.0f;
-        sizeStep = A->params[0].xyz[0];
+        sizeStep = shape->params[0].xyz[0];
         for (j = 0; j < ENC_RING_POINTS; j++) {
             float x;
 
-            r->x = eff_sin_t[phase];
-            r->y = eff_sin_t[angle];
-            r++;
-            x = eff_sin_t[phase] * size;
+            normal->x = eff_sin_t[cosAngle];
+            normal->y = eff_sin_t[angle];
+            normal++;
+            x = eff_sin_t[cosAngle] * size;
             y = eff_sin_t[angle] * size;
-            q->x = x;
-            q->y = y;
-            q++;
-            sizeStep += A->params[0].xyz[1];
+            vertex->x = x;
+            vertex->y = y;
+            vertex++;
+            sizeStep += shape->params[0].xyz[1];
             size += sizeStep;
         }
     }
 
-    size = B->params[1].xyz[0];
-    sizeStep = B->params[1].xyz[1];
-    turn = B->params[0].xyz[0];
-    turnStep = B->params[0].xyz[1];
+    size = wave->params[1].xyz[0];
+    sizeStep = wave->params[1].xyz[1];
+    turn = wave->params[0].xyz[0];
+    turnStep = wave->params[0].xyz[1];
     for (i = 0; i < ENC_RING_POINTS; i++) {
         index = (s32)turn;
         index &= 0xFFF;
         height = eff_sin_t[index] * size;
-        q = ENC_VERTICES(out) + i;
+        vertex = ENC_VERTICES(model) + i;
         if (index < 0x800) {
             n = index / 2;
             n += 0x200;
@@ -1796,18 +1788,18 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
         OPU_UNUSED_SQRT(y * y, bits);
         for (j = 0; j <= ENC_SECTORS; j++) {
-            q->z = height;
-            q->w = 1.0f;
-            q += ENC_RING_POINTS;
+            vertex->z = height;
+            vertex->w = 1.0f;
+            vertex += ENC_RING_POINTS;
         }
-        sizeStep += B->params[1].xyz[2];
+        sizeStep += wave->params[1].xyz[2];
         size += sizeStep;
-        turnStep += B->params[0].xyz[2];
+        turnStep += wave->params[0].xyz[2];
         turn += turnStep;
     }
 
-    q = ENC_VERTICES(out);
-    turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
+    vertex = ENC_VERTICES(model);
+    turn = op_deg_get(0, vertex->x, vertex->z, vertex[1].x, vertex[1].z);
     prev = (s32)turn;
     prev = (prev - 0x400) & 0xFFF;
     for (i = 0; i < ENC_RING_POINTS; i++) {
@@ -1816,10 +1808,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         } else {
             if (i == ENC_SEGMENTS) {
                 /* there is no next point: the direction of the last segment stays */
-                q = ENC_VERTICES(out) + i; /* DEBT(FAKE): not read afterwards; the original has it */
+                vertex = ENC_VERTICES(model) + i; /* DEBT(FAKE): not read afterwards; the original has it */
             } else {
-                q = ENC_VERTICES(out) + i;
-                turn = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
+                vertex = ENC_VERTICES(model) + i;
+                turn = op_deg_get(0, vertex->x, vertex->z, vertex[1].x, vertex[1].z);
             }
             index = (s32)turn;
             index = (index - 0x400) & 0xFFF;
@@ -1831,67 +1823,67 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             prev -= 0x1000;
         }
         prev = ((index + prev) / 2) & 0xFFF;
-        r = ENC_NORMALS(out) + i;
-        x2 = eff_sin_t[prev];
+        normal = ENC_NORMALS(model) + i;
+        xOther = eff_sin_t[prev];
         y = eff_sin_t[(prev + 0x400) & 0xFFF];
         for (j = 0; j <= ENC_SECTORS; j++) {
-            r->x *= x2;
-            r->y *= x2;
-            r->z = y;
-            r += ENC_RING_POINTS;
+            normal->x *= xOther;
+            normal->y *= xOther;
+            normal->z = y;
+            normal += ENC_RING_POINTS;
         }
     }
 
     radius = 0.0f;
-    sizeStep = A->params[0].xyz[0];
+    sizeStep = shape->params[0].xyz[0];
     for (i = 0; i < ENC_RING_POINTS; i++) {
-        sizeStep += A->params[0].xyz[1];
+        sizeStep += shape->params[0].xyz[1];
         radius += sizeStep;
     }
     op_mul_m(mtx, local, scale);
     op_mul_m(mtx, projection, mtx);
     MMI_SQ_ZERO(0, vec);
-    op_rtp_w1(scr, mtx, vec);
-    cx = (float)(scr[0] - 0x7000) / 8192.0f;
-    cy = (float)(scr[1] - 0x7300) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    xCentre = (float)(screen[0] - 0x7000) / 8192.0f;
+    yCentre = (float)(screen[1] - 0x7300) / 8192.0f;
     vec[0] = radius;
-    op_rtp_w1(scr, mtx, vec);
-    sx = (float)(scr[0] - 0x7000) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    xScale = (float)(screen[0] - 0x7000) / 8192.0f;
     vec[0] = -radius;
-    op_rtp_w1(scr, mtx, vec);
-    x2 = (float)(scr[0] - 0x7000) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    xOther = (float)(screen[0] - 0x7000) / 8192.0f;
     MMI_SQ_ZERO(0, vec);
     vec[1] = radius;
-    op_rtp_w1(scr, mtx, vec);
-    sy = (float)(scr[1] - 0x7300) / 8192.0f;
+    op_rtp_w1(screen, mtx, vec);
+    yScale = (float)(screen[1] - 0x7300) / 8192.0f;
     vec[1] = -radius;
-    op_rtp_w1(scr, mtx, vec);
-    y2 = (float)(scr[1] - 0x7300) / 8192.0f;
-    sx -= cx;
-    if (sx < 0.0f) {
-        sx = 0.0f - sx;
+    op_rtp_w1(screen, mtx, vec);
+    yOther = (float)(screen[1] - 0x7300) / 8192.0f;
+    xScale -= xCentre;
+    if (xScale < 0.0f) {
+        xScale = 0.0f - xScale;
     }
-    x2 -= cx;
-    if (x2 < 0.0f) {
-        x2 = 0.0f - x2;
+    xOther -= xCentre;
+    if (xOther < 0.0f) {
+        xOther = 0.0f - xOther;
     }
-    sy -= cy;
-    if (sy < 0.0f) {
-        sy = 0.0f - sy;
+    yScale -= yCentre;
+    if (yScale < 0.0f) {
+        yScale = 0.0f - yScale;
     }
-    y2 -= cy;
-    if (y2 < 0.0f) {
-        y2 = 0.0f - y2;
+    yOther -= yCentre;
+    if (yOther < 0.0f) {
+        yOther = 0.0f - yOther;
     }
-    sx = (sx + x2) / (radius + radius);
-    sy = (sy + y2) / (radius + radius);
+    xScale = (xScale + xOther) / (radius + radius);
+    yScale = (yScale + yOther) / (radius + radius);
 
-    p = quads;
+    quad = quads;
     for (i = 0; i < ENC_SECTORS; i++) {
         angle = i << 8;
-        phase = (angle + 0x400) & 0xFFF;
+        cosAngle = (angle + 0x400) & 0xFFF;
         n = i * ENC_RING_POINTS;
-        sizeStep = A->params[0].xyz[0];
+        sizeStep = shape->params[0].xyz[0];
         size = 0.0f;
         for (j = 0; j < ENC_SEGMENTS; j++) {
             u64 color;
@@ -1900,14 +1892,14 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             float x;
 
             index = n + j;
-            p->normal[0] = index;
-            p->vertex[0] = index;
-            p->normal[1] = index + 1;
-            p->normal[2] = index + ENC_RING_POINTS;
-            p->normal[3] = index + ENC_RING_POINTS + 1;
-            p->vertex[1] = index + 1;
-            p->vertex[2] = index + ENC_RING_POINTS;
-            p->vertex[3] = index + ENC_RING_POINTS + 1;
+            quad->normal[0] = index;
+            quad->vertex[0] = index;
+            quad->normal[1] = index + 1;
+            quad->normal[2] = index + ENC_RING_POINTS;
+            quad->normal[3] = index + ENC_RING_POINTS + 1;
+            quad->vertex[1] = index + 1;
+            quad->vertex[2] = index + ENC_RING_POINTS;
+            quad->vertex[3] = index + ENC_RING_POINTS + 1;
             index = 0x80 - (j << 7) / ENC_SEGMENTS;
             __asm__ volatile("" : "=r"(alpha) : "0"(index)); /* DEBT(REG): alpha = index, without a register preference */
             alpha = (alpha & 0xFF) << 24;
@@ -1915,38 +1907,38 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             color = 0x808080;
             __asm__ volatile("" : "+r"(color)); /* DEBT(ORDER): load the constant here, for every quad */
             color |= alpha;
-            MIPS_FILL_4W(p, color);
-            x = eff_sin_t[phase] * size;
+            MIPS_FILL_4W(quad, color);
+            x = eff_sin_t[cosAngle] * size;
             y = eff_sin_t[angle] * size;
-            x00 = x * sx;
-            y00 = y * sy;
-            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            x00 = x * xScale;
+            y00 = y * yScale;
+            x = eff_sin_t[(cosAngle + 0x100) & 0xFFF] * size;
             y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
-            x10 = x * sx;
-            y10 = y * sy;
-            sizeStep += A->params[0].xyz[1];
+            x10 = x * xScale;
+            y10 = y * yScale;
+            sizeStep += shape->params[0].xyz[1];
             size += sizeStep;
-            x = eff_sin_t[phase] * size;
+            x = eff_sin_t[cosAngle] * size;
             y = eff_sin_t[angle] * size;
-            x01 = x * sx;
-            y01 = y * sy;
-            x = eff_sin_t[(phase + 0x100) & 0xFFF] * size;
+            x01 = x * xScale;
+            y01 = y * yScale;
+            x = eff_sin_t[(cosAngle + 0x100) & 0xFFF] * size;
             y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
-            x11 = x * sx;
-            y11 = y * sy;
-            p->uv[0].u = (s32)((x00 + cx) * 4096.0f);
-            p->uv[0].v = (s32)((y00 + cy) * 4096.0f);
-            p->uv[2].u = (s32)((x10 + cx) * 4096.0f);
-            p->uv[2].v = (s32)((y10 + cy) * 4096.0f);
-            p->uv[1].u = (s32)((x01 + cx) * 4096.0f);
-            p->uv[1].v = (s32)((y01 + cy) * 4096.0f);
-            p->uv[3].u = (s32)((x11 + cx) * 4096.0f);
-            p->uv[3].v = (s32)((y11 + cy) * 4096.0f);
-            p++;
+            x11 = x * xScale;
+            y11 = y * yScale;
+            quad->uv[0].u = (s32)((x00 + xCentre) * 4096.0f);
+            quad->uv[0].v = (s32)((y00 + yCentre) * 4096.0f);
+            quad->uv[2].u = (s32)((x10 + xCentre) * 4096.0f);
+            quad->uv[2].v = (s32)((y10 + yCentre) * 4096.0f);
+            quad->uv[1].u = (s32)((x01 + xCentre) * 4096.0f);
+            quad->uv[1].v = (s32)((y01 + yCentre) * 4096.0f);
+            quad->uv[3].u = (s32)((x11 + xCentre) * 4096.0f);
+            quad->uv[3].v = (s32)((y11 + yCentre) * 4096.0f);
+            quad++;
         }
     }
-    ((OmdPrimH *)p)->ptype = -1;
-    return ENC_NORMALS(out) + out->nc;
+    ((OmdPrimH *)quad)->ptype = -1;
+    return ENC_NORMALS(model) + model->nc;
 }
 
 
@@ -1969,7 +1961,7 @@ float op_random_min_ratio(float, float);
 void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, ScriptSub *sub, EncModelInitCommand *command)
 {
     EncModel *model = models->entries;
-    Vec4 *points;
+    Vec4 *output;
     int i, j;
     int index;
     int coordinate; /* coordinate of a vertex or a normal */
@@ -1984,10 +1976,10 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
     models->sub = sub;
     models->maxRadius = 0.0f;
 
-    points = (Vec4 *)(model + models->count);
+    output = (Vec4 *)(model + models->count);
     index = models->first;
     for (i = 0; i < models->count; i++) {
-        OmdH *source;
+        OmdH *omd;
         T6_LtPt *vertex, *normal;
         Vec4 *dst;
         float cx, cy, cz;
@@ -1995,11 +1987,11 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
         model->active = 1;
         model->flags = 0;
         model->age = 0;
-        source = op_oef2_a_get(resource, 4, index);
-        model->model = source;
+        omd = op_oef2_a_get(resource, 4, index);
+        model->model = omd;
         x = y = z = 0.0f;
-        vertex = (T6_LtPt *)((u8 *)source + source->va);
-        for (j = 0; j < source->vc; j++, vertex++) {
+        vertex = (T6_LtPt *)((u8 *)omd + omd->va);
+        for (j = 0; j < omd->vc; j++, vertex++) {
             coordinate = vertex->x;
             x += (float)coordinate;
             coordinate = vertex->y;
@@ -2007,9 +1999,9 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
             coordinate = vertex->z;
             z += (float)coordinate;
         }
-        cx = x / source->vc;
-        cy = y / source->vc;
-        cz = z / source->vc;
+        cx = x / omd->vc;
+        cy = y / omd->vc;
+        cz = z / omd->vc;
         model->position[0] = cx;
         model->position[1] = model->initialY = cy;
         model->position[2] = cz;
@@ -2039,25 +2031,25 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
             models->maxRadius = model->radius;
         }
 
-        model->vertices = points;
-        vertex = (T6_LtPt *)((u8 *)source + source->va);
-        for (j = 0; j < source->vc; j++, vertex++, points++) {
+        model->vertices = output;
+        vertex = (T6_LtPt *)((u8 *)omd + omd->va);
+        for (j = 0; j < omd->vc; j++, vertex++, output++) {
             coordinate = vertex->x;
             x = (float)coordinate;
             coordinate = vertex->y;
             y = (float)coordinate;
             coordinate = vertex->z;
             z = (float)coordinate;
-            points->x = x - cx;
-            points->y = y - cy;
-            points->z = z - cz;
-            points->w = 1.0f;
+            output->x = x - cx;
+            output->y = y - cy;
+            output->z = z - cz;
+            output->w = 1.0f;
         }
 
-        dst = points;
+        dst = output;
         model->normals = dst;
-        normal = (T6_LtPt *)((u8 *)source + source->na);
-        for (j = 0; j < source->nc; j++, normal++, dst++) {
+        normal = (T6_LtPt *)((u8 *)omd + omd->na);
+        for (j = 0; j < omd->nc; j++, normal++, dst++) {
             coordinate = normal->x;
             x = (float)coordinate;
             coordinate = normal->y;
@@ -2069,7 +2061,7 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
             dst->z = z * (1.0f / 4096.0f);
             dst->w = 1.0f;
         }
-        points = dst;
+        output = dst;
 
         MMI_ZERO_3Q(&model->displacement, &model->velocity, &model->acceleration);
         model->spin[0] = op_random_min_ratio(16.0f, 0.5f);
@@ -2082,11 +2074,11 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
 
 
 /* Models start to fly when the edge that params[1].x of the target moves reaches them. Result 0: all have gone. */
-int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *no_arg, s16 *pc)
+int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *slot_arg, s16 *pc)
 {
     u8 unused_mat[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes, the size of a matrix */
-    EncModels *models = p_arg;
-    ScriptSub *target = no_arg;
+    EncModels *models = models_arg;
+    ScriptSub *slot = slot_arg;
     EncModel *model;
     int i;
     int anyActive;
@@ -2101,10 +2093,10 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *pool, Scrip
 
         distance = right - left;
         if (mode < 2) {
-            right = left + distance * target->params[1].xyz[0] * (1.0f / 256.0f);
+            right = left + distance * slot->params[1].xyz[0] * (1.0f / 256.0f);
         }
         if (mode - 2 < 2) {
-            left = right - distance * target->params[1].xyz[0] * (1.0f / 256.0f);
+            left = right - distance * slot->params[1].xyz[0] * (1.0f / 256.0f);
         }
         model = models->entries;
         for (i = 0; i < models->count; i++, model++) {
@@ -2152,9 +2144,9 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *pool, Scrip
         float radius = model->radius;
 
         distance = eff_sin_t[angle] * radius;
-        model->position[0] = distance * target->params[0].w * (1.0f / 4096.0f);
+        model->position[0] = distance * slot->params[0].w * (1.0f / 4096.0f);
         distance = eff_sin_t[(angle + 0x400) & 0xFFF] * radius;
-        model->position[2] = distance * target->params[0].w * (1.0f / 4096.0f);
+        model->position[2] = distance * slot->params[0].w * (1.0f / 4096.0f);
         model->position[1] = model->initialY + model->displacement.y;
         model->position[0] += model->displacement.x;
         model->position[2] += model->displacement.z;
@@ -2176,7 +2168,7 @@ void op_unit_m_scale2(void *, void *);
 
 void opus_encount4_draw(void *models, void *command)
 {
-    EncModelDrawCommand *args = command;
+    EncModelDrawCommand *drawCommand = command;
     float scale[4];
     Vec4 camera[4];
     Vec4 lightColors[4];
@@ -2190,9 +2182,9 @@ void opus_encount4_draw(void *models, void *command)
     EncModel *model = group->entries;
     OpusPool *pool = group->pool;
     ScriptSub *source = group->sub;
-    ScriptSub *target;
+    ScriptSub *slot;
     int i;
-    float unit = 1.0f / 512.0f;
+    float modelScale = 1.0f / 512.0f;
     OpMdDrawReq *request;
     Vec4 *projectedMatrix;
     Vec4 *localMatrix;
@@ -2200,11 +2192,11 @@ void opus_encount4_draw(void *models, void *command)
     u16 *drawId;
     s16 *lightArgs;
 
-    target = opus_no_get(pool, source, args->slot);
+    slot = opus_no_get(pool, source, drawCommand->slot);
     opus_view_screen_matrix(camera);
 
     workBuffer = pool->slots.workBuffer;
-    drawId = &target->data.draw.mode.drawId;
+    drawId = &slot->data.draw.mode.drawId;
     block.request.flags = 0x45C;
     request = &block.request;
     request->workBuffer = workBuffer;
@@ -2212,7 +2204,7 @@ void opus_encount4_draw(void *models, void *command)
     request->textureOffsets.packed = 0;
     request->uv.packed = 0;
     request->color.packed = 0x80808080;
-    request->specular = target->data.draw.color.word;
+    request->specular = slot->data.draw.color.word;
     localMatrix = local;
     projectedMatrix = projected;
     request->lightColors = lightColors;
@@ -2220,7 +2212,7 @@ void opus_encount4_draw(void *models, void *command)
     request->matrix = projectedMatrix;
     request->localMatrix = localMatrix;
     request->secondMatrix = 0;
-    lightArgs = (s16 *)((u8 *)args + args->lightOffset) - 1;
+    lightArgs = (s16 *)((u8 *)drawCommand + drawCommand->lightOffset) - 1;
     opps_md_point4_init(request, 0, pool, source, lightArgs);
 
     {
@@ -2229,10 +2221,10 @@ void opus_encount4_draw(void *models, void *command)
             if (model->active != 0) {
                 op_xyz_scale(position, model->position, 1.0f / 512.0f);
                 op_xyz_scale(rotation, model->spin,
-                              (target->params[0].w - 4096.0f) * (1.0f / 64.0f) + (float)model->age * 4.0f);
-                scale[0] = unit;
-                scale[1] = unit * 0.5f;
-                scale[2] = unit;
+                              (slot->params[0].w - 4096.0f) * (1.0f / 64.0f) + (float)model->age * 4.0f);
+                scale[0] = modelScale;
+                scale[1] = modelScale * 0.5f;
+                scale[2] = modelScale;
                 op_unit_m_scale2(localMatrix, scale);
                 op_rt_m(localMatrix, localMatrix, rotation, position);
                 op_mul_m(projectedMatrix, camera, group->local);
@@ -2249,7 +2241,7 @@ void opus_encount4_draw(void *models, void *command)
 
 void opus_encount4_ref_draw(void *models, void *command)
 {
-    EncModelDrawCommand *args = command;
+    EncModelDrawCommand *drawCommand = command;
     float scale[4];
     Vec4 camera[4];
     Vec4 lightColors[4];
@@ -2263,30 +2255,30 @@ void opus_encount4_ref_draw(void *models, void *command)
     EncModel *model = group->entries;
     OpusPool *pool = group->pool;
     ScriptSub *source = group->sub;
-    ScriptSub *target;
+    ScriptSub *slot;
     const Oef2Texture *texture;
     int i = 0;
-    float unit = 1.0f / 512.0f;
+    float modelScale = 1.0f / 512.0f;
     OpMdDrawReq *request;
     Vec4 *projectedMatrix;
     Vec4 *localMatrix;
     u16 *drawId;
     s16 *lightArgs;
 
-    target = opus_no_get(pool, source, args->slot);
+    slot = opus_no_get(pool, source, drawCommand->slot);
     opus_view_screen_matrix(camera);
 
     {
-        drawId = &target->data.draw.mode.drawId;
+        drawId = &slot->data.draw.mode.drawId;
         block.request.flags = 0x45C;
         request = &block.request;
         request->workBuffer = pool->slots.workBuffer;
         request->drawId = *drawId;
         /* DEBT(CAST): word stores keep the UV loads after the scale constant. */
         *(u32 *)&request->textureOffsets = 0;
-        ((s32 *)&request->uv)[0] = (s32)(target->params[0].xyz[0] * 65536.0f);
-        ((s32 *)&request->uv)[1] = (s32)(target->params[0].xyz[1] * 65536.0f);
-        *(u32 *)&request->color = target->data.draw.color.word;
+        ((s32 *)&request->uv)[0] = (s32)(slot->params[0].xyz[0] * 65536.0f);
+        ((s32 *)&request->uv)[1] = (s32)(slot->params[0].xyz[1] * 65536.0f);
+        *(u32 *)&request->color = slot->data.draw.color.word;
         request->specular = 0;
         localMatrix = local;
         projectedMatrix = projected;
@@ -2296,7 +2288,7 @@ void opus_encount4_ref_draw(void *models, void *command)
         request->localMatrix = localMatrix;
         request->secondMatrix = 0;
     }
-    lightArgs = (s16 *)((u8 *)args + args->lightOffset) - 1;
+    lightArgs = (s16 *)((u8 *)drawCommand + drawCommand->lightOffset) - 1;
     opps_md_point4_init(request, 0, pool, source, lightArgs);
 
     {
@@ -2312,16 +2304,16 @@ void opus_encount4_ref_draw(void *models, void *command)
                 if (model->active != 0) {
                     op_xyz_scale(position, model->position, 1.0f / 512.0f);
                     op_xyz_scale(rotation, model->spin,
-                                  (target->params[0].w - 4096.0f) * (1.0f / 64.0f) + (float)model->age * 4.0f);
-                    scale[0] = unit;
-                    scale[1] = unit * 0.5f;
-                    scale[2] = unit;
+                                  (slot->params[0].w - 4096.0f) * (1.0f / 64.0f) + (float)model->age * 4.0f);
+                    scale[0] = modelScale;
+                    scale[1] = modelScale * 0.5f;
+                    scale[2] = modelScale;
                     op_unit_m_scale2(localMatrix, scale);
                     op_rt_m(localMatrix, localMatrix, rotation, position);
                     op_mul_m(projectedMatrix, camera, group->local);
                     op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                     {
-                        float f = target->params[1].w * 16.0f;
+                        float f = slot->params[1].w * 16.0f;
                         request->geometry.points = model->vertices;
                         request->geometry.normals = model->normals;
                         op_md_ref_nolight(model->model, request, texture, f);
@@ -2399,7 +2391,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
 {
     ScriptThread *th = th_arg;
     EncRay *ray = work->rays;
-    EncRayPair *vertices = pkt->rays;
+    EncRayPair *out = pkt->rays;
     ScriptSub *source = sub;
     s8 *color = (s8 *)source->data.draw.color.channel;
     float *pos = pos_arg;
@@ -2427,7 +2419,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     centerAlpha = (s32)source->params[1].xyz[2];
     edgeAlpha = (s32)source->params[1].w;
 
-    for (i = 0; i < ENC_RAYS; i++, ray++, vertices++) {
+    for (i = 0; i < ENC_RAYS; i++, ray++, out++) {
         if (th->updatesPaused == 0) {
             ray->centerPhase += ray->centerStep;
             if (ray->centerPhase >= 1.0f) {
@@ -2452,34 +2444,34 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
             }
         }
 
-        vertices->center.stq[0] = (ray->edgeUV[0] - ray->centerUV[0]) * ray->centerPhase + ray->centerUV[0];
-        vertices->center.stq[1] = (ray->edgeUV[1] - ray->centerUV[1]) * ray->centerPhase + ray->centerUV[1];
-        vertices->center.stq[2] = 1.0f;
-        vertices->center.x = (s32)(ray->center[0] + offsetX) << 4;
-        vertices->center.y = (s32)(ray->center[1] + offsetY) << 4;
-        vertices->center.z = 0xFFFFFF;
-        vertices->center.adc = 0;
-        vertices->center.rgba[0] = (s8)source->data.draw.color.channel[0];
-        vertices->center.rgba[1] = color[1];
-        vertices->center.rgba[2] = color[2];
-        vertices->center.rgba[3] = (centerAlpha * (s32)ray->alpha) / 128;
+        out->center.stq[0] = (ray->edgeUV[0] - ray->centerUV[0]) * ray->centerPhase + ray->centerUV[0];
+        out->center.stq[1] = (ray->edgeUV[1] - ray->centerUV[1]) * ray->centerPhase + ray->centerUV[1];
+        out->center.stq[2] = 1.0f;
+        out->center.x = (s32)(ray->center[0] + offsetX) << 4;
+        out->center.y = (s32)(ray->center[1] + offsetY) << 4;
+        out->center.z = 0xFFFFFF;
+        out->center.adc = 0;
+        out->center.rgba[0] = (s8)source->data.draw.color.channel[0];
+        out->center.rgba[1] = color[1];
+        out->center.rgba[2] = color[2];
+        out->center.rgba[3] = (centerAlpha * (s32)ray->alpha) / 128;
 
-        vertices->edge.stq[0] = ray->edgeUV[0] - (ray->edgeUV[0] - ray->centerUV[0]) * ray->edgePhase;
-        vertices->edge.stq[1] = ray->edgeUV[1] - (ray->edgeUV[1] - ray->centerUV[1]) * ray->edgePhase;
-        vertices->edge.stq[2] = 1.0f;
-        vertices->edge.x = (s32)ray->edge[0] << 4;
+        out->edge.stq[0] = ray->edgeUV[0] - (ray->edgeUV[0] - ray->centerUV[0]) * ray->edgePhase;
+        out->edge.stq[1] = ray->edgeUV[1] - (ray->edgeUV[1] - ray->centerUV[1]) * ray->edgePhase;
+        out->edge.stq[2] = 1.0f;
+        out->edge.x = (s32)ray->edge[0] << 4;
         v = (s32)ray->edge[1];
         v <<= 4;
-        vertices->edge.y = v;
-        vertices->edge.z = 0xFFFFFF;
-        vertices->edge.adc = 0;
-        vertices->edge.rgba[0] = (s8)source->data.draw.color.channel[0];
-        vertices->edge.rgba[1] = color[1];
-        vertices->edge.rgba[2] = color[2];
-        vertices->edge.rgba[3] = (edgeAlpha * (s32)ray->alpha) / 128;
+        out->edge.y = v;
+        out->edge.z = 0xFFFFFF;
+        out->edge.adc = 0;
+        out->edge.rgba[0] = (s8)source->data.draw.color.channel[0];
+        out->edge.rgba[1] = color[1];
+        out->edge.rgba[2] = color[2];
+        out->edge.rgba[3] = (edgeAlpha * (s32)ray->alpha) / 128;
     }
 
-    i = (u8 *)vertices - (u8 *)pkt;
+    i = (u8 *)out - (u8 *)pkt;
     i >>= 4;
     i += 0x6FFFFFFF;
     pkt->dmaTag = i;
@@ -2582,54 +2574,55 @@ u16 *opu_file(ScriptThread *th, u16 *pc)
     char path[0x200];
     int width;
     int height;
-    int colorCount;
-    int number;
+    int clutColors;
+    int characterNumber;
+    int idx;
     Chr *chr;
-    int imageCount;
-    int clutCount;
+    int expectedImages;
+    int expectedCluts;
     int count;
     int i;
-    void *data;
+    void *pixels;
     int fd;
 
     if (cmd->operation == 0) {
-        number = cmd->characterNumber;
-        i = opus_get_chr_status_index_by_chrno(number);
+        characterNumber = cmd->characterNumber;
+        i = opus_get_chr_status_index_by_chrno(characterNumber);
         if (i >= 0) {
             chr = owu_chr_status[i].chr;
             if (chr != 0) {
-                imageCount = cmd->imageCount;
-                clutCount = cmd->clutCount;
-                DebugPrintf(g_OpuFileTcWriteFmt, number);
+                expectedImages = cmd->imageCount;
+                expectedCluts = cmd->clutCount;
+                DebugPrintf(g_OpuFileTcWriteFmt, characterNumber);
                 count = Ch_TextureGetNbImage(chr);
-                if (count != imageCount) {
+                if (count != expectedImages) {
                     DebugPrintf(g_OpuFileTexCountChangeFmt, count);
                 } else {
                     DebugPrintf(g_OpuFileTexCountFmt, count);
                 }
                 for (i = 0; i < count; i++) {
-                    data = Ch_TextureGetImagePtr(chr, i, &width, &height);
+                    pixels = Ch_TextureGetImagePtr(chr, i, &width, &height);
                     DebugPrintf(g_OpuFileTexWriteFmt, i, width * height);
-                    sprintf(path, g_OpuFileTexPathFmt, number, i);
+                    sprintf(path, g_OpuFileTexPathFmt, characterNumber, i);
                     fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
-                        sceWrite(fd, data, width * height);
+                        sceWrite(fd, pixels, width * height);
                         sceClose(fd);
                     }
                 }
                 count = Ch_TextureGetNbClut(chr);
-                if (count != clutCount) {
+                if (count != expectedCluts) {
                     DebugPrintf(g_OpuFileClutCountChangeFmt, count);
                 } else {
                     DebugPrintf(g_OpuFileClutCountFmt, count);
                 }
                 for (i = 0; i < count; i++) {
-                    data = Ch_TextureGetClutPtr(chr, i, &colorCount);
-                    DebugPrintf(g_OpuFileClutWriteFmt, i, colorCount);
-                    sprintf(path, g_OpuFileClutPathFmt, number, i);
+                    pixels = Ch_TextureGetClutPtr(chr, i, &clutColors);
+                    DebugPrintf(g_OpuFileClutWriteFmt, i, clutColors);
+                    sprintf(path, g_OpuFileClutPathFmt, characterNumber, i);
                     fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
-                        sceWrite(fd, data, colorCount * 4);
+                        sceWrite(fd, pixels, clutColors * 4);
                         sceClose(fd);
                     }
                 }
@@ -2761,13 +2754,13 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     Vec4 *m80;
     Vec4 *mC0;
     OpMdDrawReq *req;
-    OpuMimicWork *w;
+    OpuMimicWork *work;
     Chr *chr;
     Chr *chr2;
     Vec4 *rootMatrix;
     MdcHdr *mdc;
     MdcModelEntry *entry;
-    MimicPart *p;
+    MimicPart *part;
     ScriptSub *partSub;
     int i; /* the slot, in between the number of models */
     int k;
@@ -2780,53 +2773,53 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     m80 = (Vec4 *)thread->m80;
     mC0 = (Vec4 *)thread->mC0;
     req = &thread->scratch.draw;
-    w = sub->work.mimic;
-    chr = w->srcEntry->chr;
-    chr2 = w->dstEntry->chr;
+    work = sub->work.mimic;
+    chr = work->srcEntry->chr;
+    chr2 = work->dstEntry->chr;
     if (Ch_GetMotionSpeed(chr) != 0) {
-        w->paused = 0;
+        work->paused = 0;
     } else {
-        w->paused = 1;
+        work->paused = 1;
     }
-    p = w->parts;
-    for (i = 0; i < w->numParts; i++, p++) {
-        partSub = p->sub;
-        if (w->paused != 0) {
-            partSub->params[0].xyz[1] = p->pos[3];
+    part = work->parts;
+    for (i = 0; i < work->numParts; i++, part++) {
+        partSub = part->sub;
+        if (work->paused != 0) {
+            partSub->params[0].xyz[1] = part->pos[3];
         } else {
-            p->pos[3] = partSub->params[0].xyz[1];
+            part->pos[3] = partSub->params[0].xyz[1];
         }
-        opus_get_bone_matrix(m80, w->srcEntry->chr, p->boneIdx);
+        opus_get_bone_matrix(m80, work->srcEntry->chr, part->boneIdx);
         OPU_COPY_QUAD(thread->m40[3], thread->m80[3]);
         op_unit_m((float *)m80);
         translation = *(const u_long128 *)thread->m40[3];
         MMI_SQV(translation, 0xB0, thread); /* m80[3] */
-        op_xyz_scale(thread->m40[0], p->pos, p->pos[3]);
+        op_xyz_scale(thread->m40[0], part->pos, part->pos[3]);
         MMI_SQ_ZERO(0x50, thread);
         op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
         op_rt_m(mC0, thread, thread->m40[0], thread->m40[1]);
-        op_mul_m(p->mat, m80, mC0);
+        op_mul_m(part->mat, m80, mC0);
     }
-    if (Ch_GetHide(w->srcEntry->chr) != 0) {
+    if (Ch_GetHide(work->srcEntry->chr) != 0) {
         return;
     }
     if (Ch_DrawGetModelAlpha(chr, -1) <= 0.0f) {
         return;
     }
-    Ch_TextureSetImageBase(w->srcEntry->chr, -1, 0x3C00);
-    Ch_TextureSetClutBase(w->srcEntry->chr, -1, 0x2EE0);
-    Ch_TextureLoadImage(w->srcEntry->chr, -1);
-    Ch_TextureLoadClut(w->srcEntry->chr, -1);
+    Ch_TextureSetImageBase(work->srcEntry->chr, -1, 0x3C00);
+    Ch_TextureSetClutBase(work->srcEntry->chr, -1, 0x2EE0);
+    Ch_TextureLoadImage(work->srcEntry->chr, -1);
+    Ch_TextureLoadClut(work->srcEntry->chr, -1);
     Ch_DrawCalcShade(chr, &thread->result.vectors[0].x, &thread->result.vectors[0].y, &thread->result.vectors[0].z);
     thread->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, -1);
     op_xyzw_scale(&thread->result.vectors[0], &thread->result.vectors[0], 128.0f);
     OPU_COLOR_PACK_RESULT(thread, sub);
-    mdc = w->mdcBuf;
+    mdc = work->mdcBuf;
     rootMatrix = root;
     for (k = 0; k < 16; k++) {
         lights[k] = 0;
     }
-    header = w->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
+    header = work->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
     entry = header->entries;
     i = Ch_GetNbModel(chr2);
     for (k = 0; k < i; k++, entry++) {
@@ -2836,9 +2829,9 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         model->na = Ch_ModelGetNromPtr(chr2, k) - (sptr)model;
     }
     opus_chara_root_m_get(rootMatrix, chr);
-    p = w->parts;
-    for (i = 0; i < w->numParts; i++, p++) {
-        partSub = p->sub;
+    part = work->parts;
+    for (i = 0; i < work->numParts; i++, part++) {
+        partSub = part->sub;
         opps_mdc_init_notc(req, thread, pool, partSub, -1);
         opps_mdc_point4_init(req, thread, pool, partSub, lights);
         req->flags = 0x21C;
@@ -2847,10 +2840,10 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         req->lightLevel = 0;
         req->specular = 0;
         req->matrix = mC0;
-        entry = &mdc->entries[p->modelIdx];
+        entry = &mdc->entries[part->modelIdx];
         req->color.packed = color;
         req->localMatrix = m80;
-        op_mul_m(mC0, rootMatrix, p->mat);
+        op_mul_m(mC0, rootMatrix, part->mat);
         op_mul_m(mC0, thread->localMatrix, mC0);
         op_mul_m(mC0, thread->m2C0, mC0);
         op_md_chara_path3(mdcModel(entry), req);
