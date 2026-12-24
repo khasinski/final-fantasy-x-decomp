@@ -252,7 +252,7 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     acc = KeVu0VecLen(&delta);
     seg = acc;
     while (1) {
-        keVecToBytes(&shapeWork.draw.color.channel[0], &color);
+        keVecToBytes(SHAPE_RGBA(shapeWork.draw), &color);
         VU0_KE_SCALE_XYZ(&projected[0], &basis[0], t);
         VU0_KE_SCALE_XYZ(&projected[1], &basis[1], t);
         keVecApplyMatrix(&projected[3], g_pppWorldViewMatrix, &current);
@@ -399,7 +399,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
         goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     while (1) {
-        keVecToBytes(&shapeWork.draw.color.channel[0], &color);
+        keVecToBytes(SHAPE_RGBA(shapeWork.draw), &color);
         VU0_KE_SCALE_XYZ(&projected[0], &basis[0], t);
         VU0_KE_SCALE_XYZ(&projected[1], &basis[1], t);
         keVecApplyMatrix(&projected[3], g_pppWorldViewMatrix, &current);

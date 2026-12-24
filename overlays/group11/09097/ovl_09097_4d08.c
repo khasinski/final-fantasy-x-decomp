@@ -107,15 +107,15 @@ void animated_particle_pool_update(void)
             if (cur < 0) {
                 cur = -cur;
             }
-            ctx->color.channel[0] = ShapeChannel(&p->startColor, &p->endColor, 0, cur, p->colorDuration);
-            ctx->color.channel[1] = ShapeChannel(&p->startColor, &p->endColor, 1, cur, p->colorDuration);
-            ctx->color.channel[2] = ShapeChannel(&p->startColor, &p->endColor, 2, cur, p->colorDuration);
-            ctx->color.channel[3] = ShapeChannel(&p->startColor, &p->endColor, 3, cur, p->colorDuration);
+            SHAPE_RGBA(*ctx)[0] = ShapeChannel(&p->startColor, &p->endColor, 0, cur, p->colorDuration);
+            SHAPE_RGBA(*ctx)[1] = ShapeChannel(&p->startColor, &p->endColor, 1, cur, p->colorDuration);
+            SHAPE_RGBA(*ctx)[2] = ShapeChannel(&p->startColor, &p->endColor, 2, cur, p->colorDuration);
+            SHAPE_RGBA(*ctx)[3] = ShapeChannel(&p->startColor, &p->endColor, 3, cur, p->colorDuration);
             if (++p->colorFrame > p->colorDuration) {
                 p->colorDuration = 0;
             }
         } else {
-            ctx->color.word = p->endColor.packed;
+            ctx->color = p->endColor.packed;
         }
 
         anim = &p->animation;

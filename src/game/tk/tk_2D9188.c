@@ -26,17 +26,16 @@ void TkMcMakeFilePath(char *arg0, char *arg1, int arg2)
     strcat(arg0, sp);
 }
 
-/* DEBT(CAST) */
 void TkMcMakePath(char *arg0, char *arg1) {
     char sp[0x400];
-    char *temp_2;
+    int n;
 
     sprintf(sp, arg1, 0);
     *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
     strcat(arg0, sp);
-    temp_2 = (char *)(strlen(arg0) + (sptr)arg0);
-    *(temp_2 - 1) = '?';
-    *(temp_2 - 2) = '?';
+    n = strlen(arg0);
+    arg0[n - 1] = '?';
+    arg0[n - 2] = '?';
 }
 
 /* two trailing ASCII digits of the string -> number */
@@ -121,7 +120,6 @@ extern char g_TkIopImageFileName[];
 extern char g_TkIopIrxHostPathFmt[];
 extern char g_TkIopIrxHostProjPathFmt[];
 extern char g_TkIopIrxCdPathFmt[];
-extern const s8 _const_g_FFXPcFlag __asm__("g_FFXPcFlag"); /* DEBT(TYPE): const for loop hoisting */
 extern s8 g_TkIopRebootFlag;
 extern s8 g_TkIopModHostRootFlag;
 extern s8 g_TkIopModFromHostFlag;
@@ -165,7 +163,7 @@ void TkSg_IOPInit(void)
     sceCdInit(0);
     sprintf(buf, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
 
-    if (_const_g_FFXPcFlag == 0) {
+    if (g_FFXPcFlag == 0) {
         if (g_TkIopRebootFlag != 0) {
             while (sceSifRebootIop(buf) == 0) {
             }
@@ -204,7 +202,7 @@ void TkSg_IOPInit(void)
         if (m->b4 > 0 && hdd_ok == 0) {
             continue;
         }
-        if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || _const_g_FFXPcFlag != 0) {
+        if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || g_FFXPcFlag != 0) {
                 if (m->b2 != 0 && g_TkIopModHostRootFlag != 0) {
                     sprintf(buf, g_TkIopIrxHostPathFmt, m->name);
                 } else {

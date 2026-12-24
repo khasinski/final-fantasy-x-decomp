@@ -45,10 +45,10 @@ void *particle_anim_draw_zbias(ParticleAnimation *s4, ShapeDrawParams *s5, void 
         s4->timer += ((ShapeFrame *)frame)->duration;
         s4->image = ParticleFrameImage(anim, offset);
     }
-    s5->color.channel[0] = s4->r;
+    SHAPE_RGBA(*s5)[0] = s4->r;
     s5->packet = s6;
-    s5->color.channel[1] = s4->g;
-    s5->color.channel[2] = s4->b;
-    s5->color.channel[3] = (s32)(s4->alpha * 127.0f);
+    SHAPE_RGBA(*s5)[1] = s4->g;
+    SHAPE_RGBA(*s5)[2] = s4->b;
+    SHAPE_RGBA(*s5)[3] = (s32)(s4->alpha * 127.0f);
     return op_shape_draw(s4->image, s5);
 }

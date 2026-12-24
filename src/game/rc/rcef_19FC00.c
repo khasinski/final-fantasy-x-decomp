@@ -1006,24 +1006,24 @@ void rcefAnimeDraw(RcefAnimation *o) {
     blue = (int)(color[2] * 128.0f);
     alpha = (int)(color[3] * 128.0f);
     if (red >= 0) {
-        draw->color.channel[0] = red < 256 ? red : 255;
+        SHAPE_RGBA(*draw)[0] = red < 256 ? red : 255;
     } else {
-        draw->color.channel[0] = 0;
+        SHAPE_RGBA(*draw)[0] = 0;
     }
     if (green >= 0) {
-        draw->color.channel[1] = green < 256 ? green : 255;
+        SHAPE_RGBA(*draw)[1] = green < 256 ? green : 255;
     } else {
-        draw->color.channel[1] = 0;
+        SHAPE_RGBA(*draw)[1] = 0;
     }
     if (blue >= 0) {
-        draw->color.channel[2] = blue < 256 ? blue : 255;
+        SHAPE_RGBA(*draw)[2] = blue < 256 ? blue : 255;
     } else {
-        draw->color.channel[2] = 0;
+        SHAPE_RGBA(*draw)[2] = 0;
     }
     if (alpha >= 0) {
-        draw->color.channel[3] = alpha < 256 ? alpha : 255;
+        SHAPE_RGBA(*draw)[3] = alpha < 256 ? alpha : 255;
     } else {
-        draw->color.channel[3] = 0;
+        SHAPE_RGBA(*draw)[3] = 0;
     }
     draw->packet = g_pppPacketPtr;
     g_pppPacketPtr = op_shape_draw(shapePacketAt(anim, frame->offset), draw);

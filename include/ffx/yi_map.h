@@ -385,8 +385,6 @@ extern u8 g_SaReadBuf[0x4000]; /* stack for the completion callback, see sa_read
 
 extern int g_MovieDebugUpdateMode;
 
-extern u8 *g_MovieStrWork;
-
 extern int g_HddInstallBusy;
 
 typedef union ChrMovieBuf {
@@ -463,7 +461,7 @@ extern s8 g_SaMenuMoveAllowed;
 
 extern u16 g_SaMenuPadRep;
 
-extern u8 g_HddMode;
+extern s8 g_HddMode;
 
 void yiRender_destroy(YiRenderWork *s);
 
@@ -474,23 +472,27 @@ void yiRender_resetobj(YiRenderWork *s);
 extern u8 g_YiImageEmptyName;
 
 
-/* The work of the movie player in movie_str.c: g_MovieWork, g_MovieStrWork. Not all members are known. (MovieWork belongs
- * to the movies played from memory.) */
+/* One half of the AC3 stream buffer: five frames of 0x700 bytes. */
+typedef struct MovieAc3Block {
+    u8 b[0x2300];
+} MovieAc3Block;
+
+/* The work of the movie player in movie_str.c: g_MovieWork, g_MovieStrWork. (MovieWork belongs to the movies played from memory.) */
 typedef struct MovieStrWork {
-    u8 pad_00000[0x10100];
-    s32 w10100[1];
-    u8 pad_10104[0x2DDC0 - 0x10104];
+    u8 quantMatrix[2][0x40];     /* intra and non-intra, in the scan order of the IPU */
+    u8 taskStack[0x10000];       /* for MovieViewer_PlayLoop */
+    u8 quantFile[2][0x40];       /* start of the size file: the two matrices, then the frame sizes up to a 0 */
+    s32 frameBytes[0x7730];
     u8 buf2DDC0[0xF000]; /* handed to AudioDecodeBlocks by MovieViewer_Audio */
-    u8 pad_3CDC0[0x503C0 - 0x3CDC0];
-    sptr w503C0; /* the six addresses divide the buffer at w506F4, see MovieViewer_AllocBuffers */
-    sptr w503C4;
+    u8 buf3CDC0[2][0x7800]; /* PCM that waits for the stream, see audioDma */
+    MovieAc3Block buf4BDC0[2]; /* the AC3 data that belongs to it */
+    sptr w503C0[2]; /* the six addresses divide the buffer at p506F4, see MovieViewer_AllocBuffers */
     sptr w503C8;
     sptr w503CC;
     sptr w503D0;
     sptr w503D4; /* a check word at the end */
-    u8 pad_503D8[8];
     /* Camera data prepared by set_movie_camera_data. */
-    float m0[16];
+    float m0[16] __attribute__((aligned(16)));
     float m1[16];
     float m2[16];
     float m3[16];
@@ -498,72 +500,89 @@ typedef struct MovieStrWork {
     float v1[4];
     float v2[4];
     float f50510;
-    s32 w50514;
+    s32 w50514; /* size of the picture in macroblocks */
     s32 w50518;
-    s32 w5051C;
-    u8 pad_50520[8];
+    s32 w5051C; /* and in pixels */
+    s32 w50520;
+    s32 w50524;
     s32 w50528;
     s32 w5052C;
     s32 w50530;
     s32 w50534;
-    u8 pad_50538[0xC];
+    s32 w50538;
+    s32 w5053C;
+    s32 w50540;
     s32 w50544;
     s32 w50548;
-    s32 w5054C[1];
-    u8 pad_50550[0x4C];
+    s32 w5054C[5];
+    u8 *p50560[5];
+    s32 w50574[5];
+    s32 w50588[5];
     u8 *p5059C;
-    u8 pad_505A0[0x20];
+    s32 w505A0;
+    s8 b505A4;
+    s32 w505A8;
+    s8 b505AC;
+    s32 w505B0[2][2]; /* two ADPCM decoder state words per channel, taken from the block header */
     u32 w505C0;
     char b505C4[0x80]; /* the two arguments of MovieStr_InitFileSource */
-    char b50644[0x84];
+    char b50644[0x80];
+    s32 w506C4;
     s32 w506C8;
     s32 w506CC;
     s32 w506D0;
     s32 w506D4;
-    u8 pad_506D8[4];
+    s32 w506D8;
     s32 w506DC;
-    u8 pad_506E0[4];
+    s32 w506E0;
     s32 w506E4;
     s32 w506E8;
     s32 w506EC;
     s32 w506F0;
-    sptr w506F4;
+    u8 *p506F4;
     s32 w506F8;
-    u8 pad_506FC[0xC];
+    s32 w506FC;
+    u8 pad_50700[8];
     s32 w50708;
-    u8 pad_5070C[8];
+    s32 w5070C;
+    s32 w50710;
     s32 w50714;
-    u8 pad_50718[8];
+    u8 pad_50718[4];
+    s32 w5071C;
     s32 w50720;
-    s32 w50724;
-    s32 w50728;
+    s32 w50724[2];
     s32 w5072C;
-    u8 pad_50730[0x20];
+    union {
+        SqsStreamStatus status;
+        s32 words[8];
+    } stream;
     s32 w50750;
-    u8 pad_50754[4];
+    s32 w50754;
     s32 w50758;
     s8 b5075C;
     s8 b5075D;
-    u8 pad_5075E[1];
+    s8 b5075E;
     s8 b5075F;
     s8 b50760;
     s8 b50761;
-    u8 pad_50762[2];
+    s8 b50762;
+    s8 b50763;
     s8 b50764;
     s8 b50765;
     s8 b50766;
     s8 b50767; /* != 0: mix the stereo halves (AudioMixHalves) */
-    s8 b50768;
-    s8 b50769;
-    s8 b5076A;
-    s8 b5076B;
+    s8 b50768[2];
+    s8 b5076A[2];
     s8 b5076C;
     s8 b5076D;
     s8 b5076E;
     u8 b5076F;
-    u8 pad_50770[2];
+    u8 b50770;
+    u8 b50771;
     u8 b50772;
     s8 b50773;
+    u8 pad_50774[0xC];
+    u8 buf50780[1]; /* the read buffers p50560 start here */
 } MovieStrWork;
 
 void set_movie_matrix_sub(MovieStrWork *work);
@@ -572,6 +591,7 @@ void set_movie_camera_data(float *data, int width, int height, MovieStrWork *wor
 extern int g_MovieReady;
 
 extern MovieStrWork *g_MovieWork;
+extern MovieStrWork *g_MovieStrWork; /* the same, set by MovieViewer_Init */
 
 extern char g_MovieSyncWaitMsg[]; /* "SYNC WAIT !!!" */
 

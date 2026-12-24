@@ -50,23 +50,23 @@ void impact_particle_pool_update(P8Task *task) {
 
         if (e->motion.colorHold > 0.0f) {
             float f = e->motion.colorHold - 1.0f;
-            draw->color.word = e->motion.startColor.packed;
+            draw->color = e->motion.startColor.packed;
             e->motion.colorHold = f;
         } else if (e->colorDuration > 0) {
             s32 t = e->colorFrame;
             if (t < 0) {
                 t = -t;
             }
-            draw->color.channel[0] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 0, t, e->colorDuration);
-            draw->color.channel[1] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 1, t, e->colorDuration);
-            draw->color.channel[2] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 2, t, e->colorDuration);
-            draw->color.channel[3] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 3, t, e->colorDuration);
+            SHAPE_RGBA(*draw)[0] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 0, t, e->colorDuration);
+            SHAPE_RGBA(*draw)[1] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 1, t, e->colorDuration);
+            SHAPE_RGBA(*draw)[2] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 2, t, e->colorDuration);
+            SHAPE_RGBA(*draw)[3] = ShapeChannel(&e->motion.startColor, &e->motion.endColor, 3, t, e->colorDuration);
             e->colorFrame++;
             if (e->colorFrame > e->colorDuration) {
                 e->colorDuration = 0;
             }
         } else {
-            draw->color.word = e->motion.endColor.packed;
+            draw->color = e->motion.endColor.packed;
             e->active = 0;
         }
 

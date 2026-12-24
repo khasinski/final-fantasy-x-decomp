@@ -402,9 +402,8 @@ s32 Cache_SweepBG(s32 flag)
         if (h->notYet != 0) {
             continue;
         }
-        if (flag != 0 && (h->state.w & 0xF8) != 0) {
-            /* DEBT(TYPE): 5-bit counter at bits 3..7 of u8.w accessed as 32-bit word */
-            h->state.w = (h->state.w & ~0xF8) | ((((((u32)h->state.w >> 3) & 0x1F) - 1) & 0x1F) << 3);
+        if (flag != 0 && h->state.b.wait != 0) {
+            h->state.b.wait--;
         } else {
             g_CacheSweepList[count++] = h;
         }

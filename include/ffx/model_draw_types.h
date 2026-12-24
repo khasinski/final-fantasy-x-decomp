@@ -13,7 +13,7 @@ typedef union ModelTextureOffsets {
 /* Model draw parameters shared by particle callbacks and the OP renderer. */
 typedef struct OpMdDrawReq {
     s32 flags;
-    void *workBuffer;
+    u8 *workBuffer;
     u16 drawId;
     u8 x0A;
     u8 pad0B;

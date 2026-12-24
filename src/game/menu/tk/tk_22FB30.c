@@ -163,9 +163,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             TkMenuSetPlayerSwitchEnabled(0);
             state = 6;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if ((s4 & 2) && s5 == 2 && row < maxrow - 1) {
+        } else if ((s4 & 2) && s5 == 2 && row < maxrow - 1) {
             int lim = maxrow - t->extent;
             int dst = t->firstRow + t->extent;
             if (dst >= lim) {
@@ -181,9 +179,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             TkMenuSetPlayerSwitchEnabled(0);
             state = 10;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if ((s4 & 0x1000) && row > 0) {
+        } else if ((s4 & 0x1000) && row > 0) {
             row--;
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             t->selection -= 2;
@@ -193,9 +189,7 @@ loop:
             }
             TkMenuSetPlayerSwitchEnabled(0);
             state = 4;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if ((s4 & 0x4000) && row < maxrow - 1) {
+        } else if ((s4 & 0x4000) && row < maxrow - 1) {
             SndSepPlaySimple(0x80000001);
             if (t->selection < (u16)t->itemCount - 2) {
                 t->selection += 2;
@@ -210,9 +204,10 @@ loop:
             }
             TkMenuSetPlayerSwitchEnabled(0);
             state = 8;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        } else {
+            break;
         }
-        break;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 4:
         t->transition = 0x1000;

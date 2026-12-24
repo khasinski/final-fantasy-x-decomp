@@ -34,6 +34,7 @@ extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern float g_billboard_mtx[16];
+extern int D_01B00510;          /* held buttons, not read here */
 extern int g_tt_scene;
 extern u8 g_vram_store_images[];
 extern u8 g_vram_load_images[];
@@ -183,8 +184,9 @@ int billboard_event_update(void)
         return 0;
     }
     {
-        u8 *base = (u8 *)0x01B00000;
-        *(volatile int *)(base + 0x510) = TkGetControlerHist(0, 0, 0);
+        int *held = &D_01B00510;    /* a pointer as in title_update of 09706 */
+
+        *held = TkGetControlerHist(0, 0, 0);
     }
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);

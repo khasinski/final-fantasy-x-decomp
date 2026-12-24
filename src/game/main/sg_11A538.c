@@ -69,10 +69,8 @@ void Sg_SetDBuffDc(int side)
   int dy = 0xE;
   int w;
   int h;
-  int fbp;
-  int fbp0;
-  unsigned int t;
-  int c;
+  u32 fbp;
+  u32 fbp0;
   unsigned short zbp;
   if (FFXGetVideoMode() == 1)
   {
@@ -85,10 +83,8 @@ void Sg_SetDBuffDc(int side)
   }
   w = g_SgScreenWidth;
   h = g_SgScreenHeight;
-  /* DEBT(FAKE): fbp0 is always 0 and both arms compute the same fbp; the
-     arms are cross-jumped into one. A plain `fbp0 = 0` constant-folds into
-     the disp[0] store; the original keeps it in a ($s8). The
-     constant arm must come first: it halves fbp0's allocation priority. */
+  /* DEBT(FAKE): both arms are equal and fbp0 is always 0. Retail keeps this 0 in a register; a plain `fbp0 = 0` becomes a
+     constant, equal arms are merged only after fbp0 has its register. */
   if (ztest)
   {
     fbp0 = 0;
@@ -96,9 +92,7 @@ void Sg_SetDBuffDc(int side)
   }
   else
   {
-    t = dy & 1;
-    c = t > 1;
-    fbp0 = -c;
+    fbp0 = 0;
     fbp = (w * h) / 2048;
   }
   odd = side & 1;
@@ -236,7 +230,7 @@ s8 Sg_EnableGetDrawMenu(void)
     return g_SgEnableDrawMenu;
 }
 
-void func_0011AA80(void) {
+void func_0011AA80(int v) {
 }
 
 s8 Sg_GetMainScreenIndex(void)
@@ -488,7 +482,7 @@ void Sg_MainInit(void) {
     Sg_SetMouseCameraEnable(1);
     Sg_EffectRoutineEnable(1);
     Sg_EnableTkAnti(1);
-    EE_PROTO(void (*)(int), func_0011AA80)(EE_ONLY(0)); /* DEBT(TYPE): the empty setter is called with a value */
+    func_0011AA80(0);
     Sg_SetResource9(1);
     Sg_SetEnableChDrawMain(1);
     Sg_GuiSetTextureAnim(1);

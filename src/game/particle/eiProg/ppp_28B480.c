@@ -271,20 +271,18 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     int b8c;
     int div;
 
-    /* DEBT(ORDER): separate the slot base from the incoming pointer for rectangle load scheduling. */
-    __asm__("" : "+r"(w));
     if (w->projected.stamped.frame != g_pppOtList.u.head.frame) {
-        w->work.basis.offset.intensity = 0.0f;
+        w->work.intensity = 0.0f;
         return;
     }
-    if (w->work.basis.offset.intensity == 0.0f) {
+    if (w->work.intensity == 0.0f) {
         return;
     }
     div = w->work.intervalMinusOne + 1;
     b8c = w->work.phase;
     i = div;
     if ((b8c % div) != (frame % div)) {
-        w->work.basis.offset.intensity *= w->work.attenuation;
+        w->work.intensity *= w->work.attenuation;
         return;
     }
     db = Sg_GetDBuffDC(&i);
@@ -303,8 +301,8 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     d0 = w->sampleWidth;
     d1 = w->sampleHeight;
     rect1[0] = v10[0] - (d0 << 3);
-    rect1[2] = v10[0] + (d0 << 3);
     rect1[1] = v10[1] - (d1 << 3);
+    rect1[2] = v10[0] + (d0 << 3);
     rect1[3] = v10[1] + (d1 << 3);
     if (rect1[0] < rect2[0]) {
         rect1[0] = rect2[0];
@@ -329,7 +327,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     s2 = (rect1[2] - rect1[0] + 0xF) >> 4;
     s5 = (rect1[3] - rect1[1] + 0xF) >> 4;
     if (s2 <= 0 || s5 <= 0) {
-        w->work.basis.offset.intensity = 0.0f;
+        w->work.intensity = 0.0f;
         w->work.attenuation = 0.0f;
         return;
     }
@@ -358,7 +356,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     op_spr_free(0x3060);
     f20 /= (float)(d0 * d1);
     w->work.attenuation = f20;
-    w->work.basis.offset.intensity *= f20;
+    w->work.intensity *= f20;
 }
 
 void pppKeLnsLpTCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -593,13 +591,7 @@ void KeLnsLens_DeltaCon(ScriptWork *base, T6_PrEnt *ctx) {
 #define PARTICLE_NO_TARGET ((void *)&g_KeLensDummy)
 
 #define PARTICLE_BIND_TARGET(dst, ref) \
-    { \
-        if ((ref)->classIndex != SCRIPT_CLASS_NONE) { \
-            (dst) = scriptWorkRef(ref); \
-        } else { \
-            (dst) = PARTICLE_NO_TARGET; \
-        } \
-    }
+    ((dst) = ((ref)->classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(ref) : PARTICLE_NO_TARGET)
 
 typedef struct {
     float blend;
@@ -675,12 +667,10 @@ typedef struct {
     ParticlePullField *field;
 } ParticlePullWork;
 
-void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
+void pppKeGrvEff(ScriptWork *base, const ParticlePullKey *msg, T6_PrEnt *ctx)
 {
     Vec4 delta;
-    register ScriptWork *base __asm__("$7") = object; /* DEBT(REG): keep the script base in a3 across the frame check. */
-    register s32 *slots __asm__("$8") = PROPERTY_SLOTS(ctx); /* DEBT(REG): retain slot offsets in t0 across target lookup. */
-    ParticlePullWork *wk = (ParticlePullWork *)(base->data + slots[2]);
+    ParticlePullWork *wk = SLOT_WORK(ParticlePullWork, base, ctx, 2);
     s32 frame = base->frameTime;
 
     if (frame == msg->frameTime) {
@@ -692,8 +682,8 @@ void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
     if (g_pppUpdatePaused == 0) {
         ParticlePullField *tgt = wk->field;
         if (tgt != PARTICLE_NO_TARGET) {
-            Vec4 *position = (Vec4 *)(base->data + slots[0]);
-            Vec4 *velocity = (Vec4 *)(base->data + slots[1]);
+            Vec4 *position = SLOT_WORK(Vec4, base, ctx, 0);
+            Vec4 *velocity = SLOT_WORK(Vec4, base, ctx, 1);
             float len;
 
             sceVu0SubVector(&delta, tgt->center, position);
