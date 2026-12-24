@@ -1,56 +1,60 @@
 /* One function shared by containers 09206, 09630: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(u8 *base, UvOut *out) {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float v3[4];
-    float dx, dy, scale;
-    SubHdr *p;
-    Vtx3 *verts;
+#include "ffx/types.h"
+
+/* Texture coordinates for the textured and lit triangles of a model: its front view (x, y), fitted into a square. */
+void SHARED_FN(OmdH *model, UvOut *out)
+{
+    float min[4];
+    float max[4];
+    float center[4];
+    float unused[4];
+    float width, height, scale;
+    OmdPrimH *prim;
+    T6_LtPt *vertices;
     s32 count;
 
-    SHARED_S1(base, v0, v1, v2, v3);
-    dx = v1[0] - v0[0];
-    dy = v1[1] - v0[1];
-    if (dy < dx) {
-        v0[1] -= (dx - dy) * 0.5f;
-        scale = dx * 1.2337349653244019f;
+    SHARED_S1(model, min, max, center, unused);
+    width = max[0] - min[0];
+    height = max[1] - min[1];
+    if (height < width) {
+        min[1] -= (width - height) * 0.5f;
+        scale = width * (512.0f / 415.0f);
     } else {
-        v0[0] -= (dy - dx) * 0.5f;
-        scale = dy * 1.2337349653244019f;
+        min[0] -= (height - width) * 0.5f;
+        scale = height * (512.0f / 415.0f);
     }
 
-    p = (SubHdr *)(base + ((ModelHdr *)base)->sub_off);
-    verts = (Vtx3 *)(base + ((ModelHdr *)base)->vtx_off);
-    count = ((ModelHdr *)base)->count;
+    prim = omdPrimitives(model);
+    vertices = omdVertices(model);
+    count = model->pc;
     while (count > 0) {
-        u8 *t = (u8 *)p + 0x10;
-        if (p->type == 3) {
+        OmdGT3L *face = (OmdGT3L *)(prim + 1);
+        if (prim->ptype == OMD_GT3L) {
             s32 i;
-            for (i = 0; i < (s16)p->n; i++) {
-                Vtx3 *va = &verts[*(u16 *)(t + 0xC)];
-                Vtx3 *vb = &verts[*(u16 *)(t + 0xE)];
-                Vtx3 *vc = &verts[*(u16 *)(t + 0x10)];
+            for (i = 0; i < prim->pc; i++) {
+                T6_LtPt *a = &vertices[face->vi[0]];
+                T6_LtPt *b = &vertices[face->vi[1]];
+                T6_LtPt *c = &vertices[face->vi[2]];
                 s16 x, y;
-                t += 0x28;
-                x = va->x;
-                y = va->y;
-                out->u = ((float)x - v0[0]) / scale;
-                out->v = ((float)y - v0[1]) / scale;
+                face++;
+                x = a->x;
+                y = a->y;
+                out->u = ((float)x - min[0]) / scale;
+                out->v = ((float)y - min[1]) / scale;
                 out++;
-                x = vb->x;
-                y = vb->y;
-                out->u = ((float)x - v0[0]) / scale;
-                out->v = ((float)y - v0[1]) / scale;
+                x = b->x;
+                y = b->y;
+                out->u = ((float)x - min[0]) / scale;
+                out->v = ((float)y - min[1]) / scale;
                 out++;
-                x = vc->x;
-                y = vc->y;
-                out->u = ((float)x - v0[0]) / scale;
-                out->v = ((float)y - v0[1]) / scale;
+                x = c->x;
+                y = c->y;
+                out->u = ((float)x - min[0]) / scale;
+                out->v = ((float)y - min[1]) / scale;
                 out++;
             }
         }
-        count -= (s16)p->n;
-        p = (SubHdr *)t;
+        count -= prim->pc;
+        prim = (OmdPrimH *)face;
     }
 }
