@@ -1821,7 +1821,7 @@ static inline void ovl_put_env_corner(int corner, void *p, const void *dir)
  *   OVL_STACK_ADDRESS(d, off, object)      d = object, computed again from $sp, where the object is at the offset off
  *   OVL_OR(v, x)                           v |= x as an instruction of its own
  *   OVL_MTC1(f, v)                         MIPS_MTC1 that the PS2 compiler may move
- *   OVL_LD_CONST_A1(d, sym)                MIPS_LD_CONST through $a1
+ *   OVL_LD_CONST_A1(d, sym)                d = the double at sym, loaded through $a1
  *   OVL_HI_IN2(hi, sym, x, f)              MIPS_HI after the values x and f are ready
  *   OVL_NO_DELAY_SLOT()                    the PS2 assembler leaves the next branch delay slot empty */
 #if VU0_ASM
