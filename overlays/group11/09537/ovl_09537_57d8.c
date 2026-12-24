@@ -1,28 +1,8 @@
-#include "ego_init.h"
+#include "fire_fury.h"
 #include "ovl_resident.h"
 
-/* Fire Fury: four explosions around the target, one after the other. */
-typedef struct FireFuryBurst {
-    EgoTask task;
-    u8 pad018[8];
-    EgoNdPart parts[4];         /* 0x020 */
-    EgoVec positions[4];        /* 0x420 */
-    EgoVec scales[4];           /* 0x4E0 */
-    EgoVec center;              /* 0x5A0 */
-    EgoStdMat transforms[4];    /* 0x5D0 */
-    float time;                 /* 0xB10 seconds */
-    float size;                 /* 0xB14 */
-    int index;                  /* 0xB18 next explosion */
-    int state;                  /* 0xB1C 255: free */
-    EgoChr *target;             /* 0xB20 */
-    EgoSe se;                   /* 0xB24 */
-} FireFuryBurst;
-
 extern float g_burst_times_sec[];           /* time of each explosion */
-extern int g_caster_id;
 extern EgoIVec g_root_rot;           /* default rotation */
-extern EgoStdMat g_root_mat;         /* world */
-extern EgoNode g_scene_root;           /* parent of the transforms */
 extern EgoNode g_effect_root;           /* parent of the drawn objects */
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;

@@ -281,7 +281,7 @@ void TkMenuCtrlStatus(Task *t)
         break;
     case 19:
         TkMenuMainSleepMenu(6);
-        ((u8 *)g_TkMenuStatusMainWindow)[0x41] = 1;
+        g_TkMenuStatusMainWindow->closeRequested = 1;
         if (t->startArg == 0) {
             TkMenuMainActiveMenu(1, 0);
         }
@@ -479,7 +479,7 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
     } else {
         off = 0xF;
         MenuStatus_OffsetRect(dx, dy, &box, &g_TkMn2LimitPageGaugePlate, 1);
-        box.x08 = g_TkMn2LimitPageSummonGaugePlate.x0C;
+        box.color0 = g_TkMn2LimitPageSummonGaugePlate.color1;
         TkMn2DrawCommonPlateL(&box);
         {
             int tx = dx + 0x10;

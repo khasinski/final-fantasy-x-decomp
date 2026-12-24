@@ -37,27 +37,27 @@ extern void sceVu0AddVector(void *, void *, void *), sceVu0SubVector(void *, voi
     sceVu0Normalize(void *, void *);
 extern void *op1_md_draw(TrailHeader *, Draw *);
 
+/* Colours 0 to 1 become bytes 0 to 255; the strip lists them from the middle to the edge. */
+static inline void convert_colors(u32 *c0, u32 *c1, u32 *c2, Strip *s)
+{
+    /* DEBT(ORDER): Finish the outer vector before loading the colour scale. */
+    __asm__("");
+    OVL_SCALE_FTOI0_REVERSED3(c0, c1, c2, s, offsetof(Strip, colors), 0x437f0000); /* 255.0f */
+}
+
 static inline void build_strip(Strip *s) {
     EgoFloat4 start, delta, inner, outer, center, source, spare2;
     Matrix view;
     u32 channels[3][4];
     EgoFloat4 previous[5], next[5];
     u32 rowA[5], rowB[5];
-    Strip *sv = s;
     u8 *p;
-    /* DEBT(REG): Keep the first colour destination in a1 through the scale calculation. */
-    register u32 *c0p __asm__("$5");
-    u32 *c1p;
-    /* DEBT(REG): Hold the final colour destination in v1 across the VU conversions. */
-    register u32 *c2p __asm__("$3");
     TrailHeader *header;
     EgoFloat4 *vertices;
     TrailPrim *primitive;
     TrailQuad *quad;
     float t, step = 1.0f;
     int row, index;
-    /* DEBT(REG): Load the 255.0f bit pattern in v0 for the transfer to vf31. */
-    register u32 scale __asm__("$2");
     u32 c0, c1, c2;
 
     p = s->backing;
@@ -66,14 +66,11 @@ static inline void build_strip(Strip *s) {
     vertices = (EgoFloat4 *)p;
     p += 10 * sizeof(EgoFloat4);
     primitive = (TrailPrim *)p;
-    quad = (TrailQuad *)(primitive + 1);
-    /* DEBT(ORDER): Keep the strip pointer and quad cursor live before writing blend alpha. */
-    __asm__("" : "+r"(sv) : "r"(quad));
+    p += sizeof(TrailPrim);
+    quad = (TrailQuad *)p;
     header->blend.b.alpha = 72;
     header->flag = 0;
-    header->pa = p - (u8 *)header;
-    /* DEBT(ORDER): Keep the packet pointer live through the primitive offset store. */
-    __asm__("" : "+r"(p));
+    header->pa = (u8 *)primitive - (u8 *)header;
     header->na = 0;
     header->blend.b.alphafix = 0;
     header->va = (u8 *)vertices - (u8 *)header;
@@ -96,21 +93,12 @@ static inline void build_strip(Strip *s) {
     sceVu0Normalize(&inner, &delta);
     t = inner.x;
     inner.x = inner.y * s->width;
-    c0p = channels[0];
-    c2p = channels[2];
     inner.z = inner.w = 0;
     outer.x = inner.x * (s->width * 5.0f);
     inner.y = -t * s->width;
     outer.y = inner.y * (s->width * 5.0f);
     outer.z = outer.w = 0;
-    c1p = channels[1];
-    /* DEBT(ORDER): Finish the outer vector before using v0 for the colour scale. */
-    __asm__("" : "+r"(c0p) : "m"(outer) : "$2");
-    scale = 0x437f0000;
-    VU0_QMTC2(31, scale);
-    OVL_SCALE_FTOI0_VF31X_SPLIT(c0p, sv->colors[2]);
-    OVL_SCALE_FTOI0_VF31X_SPLIT(c1p, sv->colors[1]);
-    OVL_SCALE_FTOI0_VF31X_SPLIT(c2p, sv->colors[0]);
+    convert_colors(channels[0], channels[1], channels[2], s);
     t = 0.0f;
     sceVu0ScaleVector(&center, &delta, t);
     sceVu0AddVector(&center, &center, &start);

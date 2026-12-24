@@ -2,108 +2,84 @@
 #include "../../dual_texture_mesh.h"
 
 #include "ovl_resident.h"
+#include "scene.h"
+
 typedef float Vec4[4] __attribute__((aligned(16)));
 typedef Vec4 Mat4[4] __attribute__((aligned(16)));
 
-typedef struct {
-    s32 w00;
-    s32 w04;
-    s32 w08;
-    s32 w0C;
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-} Ovl09517Col;
-
-typedef struct {
-    u8 pad00[0x600];
-    Ovl09517Col c600;
-    Ovl09517Col c628;
-    float f650;
-    float f654;
-    s32 w658;
-    s32 w65C;
-    s32 w660;
-} Ovl09517Work;
-
-extern Ovl09517Work *g_scene_work;
-extern MdcHdr *g_caster_mdc;
 extern Oef2Hdr g_effect_oef2_data;
 
-void effect_task_free(void);
+void effect_task_free(P8Task *);
 void *effect_target_get_handle(s32);
 void effect_target_get_root_mtx(s32, Mat4);
 void effect_gs_set_test_tex1_zbuf_texa(void);
 void effect_gs_restore_test_zbuf(void);
 
-void giga_graviton_uv_shell_task(void) {
-    Mat4 m10;
-    Mat4 m50;
-    Mat4 m90;
+void giga_graviton_uv_shell_task(P8Task *task) {
+    Mat4 model;
+    Mat4 texture;
+    Mat4 texture2;
     MeshColor col1;
     MeshColor col2;
-    Ovl09517Work *work = g_scene_work;
-    Ovl09517Col *c;
+    GigaGravitonWork *work = g_scene_work;
+    ShellGlow *glow;
     s32 dt, r, g, b, a;
     unsigned long t1, t2;
     void *s3;
 
-    if (work->w658 > 0) {
-        work->w658--;
-    } else if (work->w660 <= 0) {
-        effect_task_free();
+    if (work->shellFrames > 0) {
+        work->shellFrames--;
+    } else if (work->fadeFrames <= 0) {
+        effect_task_free(task);
         return;
     } else {
-        work->w660--;
+        work->fadeFrames--;
     }
 
-    work->f650 -= 0.0035f;
-    if (work->f650 < 0.0f) {
-        work->f650 += 1.0f;
+    work->scroll[0] -= 0.0035f;
+    if (work->scroll[0] < 0.0f) {
+        work->scroll[0] += 1.0f;
     }
-    work->f654 -= 0.0075f;
-    if (work->f654 < 0.0f) {
-        work->f654 += 1.0f;
+    work->scroll[1] -= 0.0075f;
+    if (work->scroll[1] < 0.0f) {
+        work->scroll[1] += 1.0f;
     }
 
-    c = &work->c600;
-    if (--work->c600.w00 < 0) {
+    glow = &work->glows[0];
+    if (--work->glows[0].remaining < 0) {
         s32 v = (rand() % 21) + 20;
-        c->w04 = v;
-        work->c600.w00 = v;
+        glow->duration = v;
+        work->glows[0].remaining = v;
         v = rand() % 33;
-        c->w18 = v;
-        c->w08 = v * 2;
-        c->w1C = 32;
-        c->w0C = 64;
-        c->w20 = 0;
-        c->w10 = 0;
+        glow->peak[0] = v;
+        glow->twicePeak[0] = v * 2;
+        glow->peak[1] = 32;
+        glow->twicePeak[1] = 64;
+        glow->peak[2] = 0;
+        glow->twicePeak[2] = 0;
         v = (rand() % 101) + 28;
-        c->w24 = v;
-        c->w14 = v * 2;
+        glow->peak[3] = v;
+        glow->twicePeak[3] = v * 2;
     }
 
     {
-        s32 dt1 = c->w04 - work->c600.w00;
-        a = (c->w14 * dt1) / c->w04;
-        if (a > c->w24) {
-            a = c->w24 - (a - c->w24);
+        s32 dt1 = glow->duration - work->glows[0].remaining;
+        a = (glow->twicePeak[3] * dt1) / glow->duration;
+        if (a > glow->peak[3]) {
+            a = glow->peak[3] - (a - glow->peak[3]);
         }
-        a = (a * work->w660) / work->w65C;
-        r = (c->w08 * dt1) / c->w04;
-        if (r > c->w18) {
-            r = c->w18 - (r - c->w18);
+        a = (a * work->fadeFrames) / work->fadeDuration;
+        r = (glow->twicePeak[0] * dt1) / glow->duration;
+        if (r > glow->peak[0]) {
+            r = glow->peak[0] - (r - glow->peak[0]);
         }
-        g = (c->w0C * dt1) / c->w04;
-        if (g > c->w1C) {
-            g = c->w1C - (g - c->w1C);
+        g = (glow->twicePeak[1] * dt1) / glow->duration;
+        if (g > glow->peak[1]) {
+            g = glow->peak[1] - (g - glow->peak[1]);
         }
-        b = (c->w10 * dt1) / c->w04;
-        if (b > c->w20) {
-            b = c->w20 - (b - c->w20);
+        b = (glow->twicePeak[2] * dt1) / glow->duration;
+        if (b > glow->peak[2]) {
+            b = glow->peak[2] - (b - glow->peak[2]);
         }
         col1.rgba[0] = r + 32;
         col1.rgba[1] = g + 32;
@@ -111,40 +87,40 @@ void giga_graviton_uv_shell_task(void) {
         col1.rgba[3] = a;
     }
 
-    c = &work->c628;
-    if (--work->c628.w00 < 0) {
+    glow = &work->glows[1];
+    if (--work->glows[1].remaining < 0) {
         s32 v = (rand() % 21) + 20;
-        c->w04 = v;
-        work->c628.w00 = v;
-        c->w18 = 0;
-        c->w08 = 0;
-        c->w1C = 0;
-        c->w0C = 0;
+        glow->duration = v;
+        work->glows[1].remaining = v;
+        glow->peak[0] = 0;
+        glow->twicePeak[0] = 0;
+        glow->peak[1] = 0;
+        glow->twicePeak[1] = 0;
         v = rand() % 49;
-        c->w20 = v;
-        c->w10 = v * 2;
+        glow->peak[2] = v;
+        glow->twicePeak[2] = v * 2;
         v = (rand() % 101) + 28;
-        c->w24 = v;
-        c->w14 = v * 2;
+        glow->peak[3] = v;
+        glow->twicePeak[3] = v * 2;
     }
 
-    dt = c->w04 - work->c628.w00;
-    a = (c->w14 * dt) / c->w04;
-    if (a > c->w24) {
-        a = c->w24 - (a - c->w24);
+    dt = glow->duration - work->glows[1].remaining;
+    a = (glow->twicePeak[3] * dt) / glow->duration;
+    if (a > glow->peak[3]) {
+        a = glow->peak[3] - (a - glow->peak[3]);
     }
-    a = (a * work->w660) / work->w65C;
-    r = (c->w08 * dt) / c->w04;
-    if (r > c->w18) {
-        r = c->w18 - (r - c->w18);
+    a = (a * work->fadeFrames) / work->fadeDuration;
+    r = (glow->twicePeak[0] * dt) / glow->duration;
+    if (r > glow->peak[0]) {
+        r = glow->peak[0] - (r - glow->peak[0]);
     }
-    g = (c->w0C * dt) / c->w04;
-    if (g > c->w1C) {
-        g = c->w1C - (g - c->w1C);
+    g = (glow->twicePeak[1] * dt) / glow->duration;
+    if (g > glow->peak[1]) {
+        g = glow->peak[1] - (g - glow->peak[1]);
     }
-    b = (c->w10 * dt) / c->w04;
-    if (b > c->w20) {
-        b = c->w20 - (b - c->w20);
+    b = (glow->twicePeak[2] * dt) / glow->duration;
+    if (b > glow->peak[2]) {
+        b = glow->peak[2] - (b - glow->peak[2]);
     }
     col2.rgba[0] = r + 80;
     col2.rgba[1] = g + 80;
@@ -154,13 +130,13 @@ void giga_graviton_uv_shell_task(void) {
     t1 = oef2Texture(&g_effect_oef2_data, 2)->header.tex0;
     t2 = oef2Texture(&g_effect_oef2_data, 10)->header.tex0;
     s3 = effect_target_get_handle(-1);
-    effect_target_get_root_mtx(-1, m10);
-    sceVu0UnitMatrix(m50);
-    sceVu0RotMatrixZ(m50, m50, 3.14159274f);
-    sceVu0RotMatrixY(m50, m50, -1.57079637f);
-    sceVu0UnitMatrix(m90);
-    sceVu0RotMatrixY(m90, m90, -1.57079637f);
+    effect_target_get_root_mtx(-1, model);
+    sceVu0UnitMatrix(texture);
+    sceVu0RotMatrixZ(texture, texture, 3.1415927f);
+    sceVu0RotMatrixY(texture, texture, -1.5707964f);
+    sceVu0UnitMatrix(texture2);
+    sceVu0RotMatrixY(texture2, texture2, -1.5707964f);
     effect_gs_set_test_tex1_zbuf_texa();
-    mesh_draw_dual_scrolling_uv(s3, g_caster_mdc, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
+    mesh_draw_dual_scrolling_uv(s3, g_caster_mdc, model, texture, texture2, t1, t2, &col1, &col2, work->scroll[0], 0.0f, work->scroll[1], 0.0f);
     effect_gs_restore_test_zbuf();
 }

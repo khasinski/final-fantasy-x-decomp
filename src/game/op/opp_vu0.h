@@ -363,6 +363,80 @@ static inline void vu0m_point_light_color(u32 rgba, float level, void *dst)
     vu0m_point_light_color((light)->data.draw.color.word, (light)->params[0].w, dst)
 #endif
 
+/* Point light, one block like OPP_PARALLEL_LIGHT: pos.xyz = light->pos, pos.w = light->params[1].w / 16.
+ *   OPP_POINT_LIGHT(light, pos, color)       color = light colour / 64
+ *   OPP_POINT_LIGHT_MDC(light, pos, color)   color.xyz = light colour * light->params[0].w / 32768, color.w = alpha / 256 */
+#if VU0_ASM
+#define OPP_POINT_LIGHT(light, pos, color) \
+    __asm__ volatile("lqc2     $vf30, 0x90(%0)\n\t" \
+                     "sqc2     $vf30, 0x0(%1)\n\t" \
+                     "lw       $2, 0x4c(%0)\n\t" \
+                     "qmtc2.ni $2, $vf28\n\t" \
+                     "lui      $2, 0x3d80\n\t" \
+                     "qmtc2.ni $2, $vf26\n\t" \
+                     "vmulx.x  $vf28, $vf28, $vf26x\n\t" \
+                     "qmfc2.ni $2, $vf28\n\t" \
+                     "sw       $2, 0xc(%1)\n\t" \
+                     "lw       $2, 0xc8(%0)\n\t" \
+                     "pextlb   $2, $0, $2\n\t" \
+                     "pextlh   $2, $0, $2\n\t" \
+                     "qmtc2.ni $2, $vf31\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "lui      $2, 0x3c80\n\t" \
+                     "qmtc2.ni $2, $vf30\n\t" \
+                     "vmulx.xyzw $vf31, $vf31, $vf30x\n\t" \
+                     "sqc2     $vf31, 0x0(%2)" \
+                     : \
+                     : "r"(light), "r"(pos), "r"(color) \
+                     : "$2", "memory")
+#define OPP_POINT_LIGHT_MDC(light, pos, color) \
+    __asm__ volatile("lqc2     $vf30, 0x90(%0)\n\t" \
+                     "sqc2     $vf30, 0x0(%1)\n\t" \
+                     "lw       $2, 0x4c(%0)\n\t" \
+                     "qmtc2.ni $2, $vf28\n\t" \
+                     "lui      $2, 0x3d80\n\t" \
+                     "qmtc2.ni $2, $vf26\n\t" \
+                     "vmulx.x  $vf28, $vf28, $vf26x\n\t" \
+                     "qmfc2.ni $2, $vf28\n\t" \
+                     "sw       $2, 0xc(%1)\n\t" \
+                     "lw       $2, 0xc8(%0)\n\t" \
+                     "pextlb   $2, $0, $2\n\t" \
+                     "pextlh   $2, $0, $2\n\t" \
+                     "qmtc2.ni $2, $vf31\n\t" \
+                     "lw       $3, 0x3c(%0)\n\t" \
+                     "qmtc2.ni $3, $vf29\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "lui      $2, 0x3b80\n\t" \
+                     "qmtc2.ni $2, $vf30\n\t" \
+                     "lui      $3, 0x3800\n\t" \
+                     "qmtc2.ni $3, $vf28\n\t" \
+                     "vmulx.w  $vf31, $vf31, $vf30x\n\t" \
+                     "vmulx.xyz $vf31, $vf31, $vf29x\n\t" \
+                     "vmulx.xyz $vf31, $vf31, $vf28x\n\t" \
+                     "sqc2     $vf31, 0x0(%2)" \
+                     : \
+                     : "r"(light), "r"(pos), "r"(color) \
+                     : "$2", "$3", "memory")
+#else
+static inline void vu0m_point_light(const void *light, float falloff, u32 rgba, void *pos, void *color)
+{
+    Vu0Vec p = vu0m_load(light);
+
+    p.f[3] = falloff * (1.0f / 16.0f);
+    vu0m_store(pos, p);
+    vu0m_store(color, vu0m_scalev(vu0m_itofv(vu0m_unpack_u8x4(rgba), 0, 4), 1.0f / 64.0f, 4));
+}
+#define OPP_POINT_LIGHT(light, position, color_) \
+    vu0m_point_light((light)->pos, (light)->params[1].w, (light)->data.draw.color.word, position, color_)
+static inline void vu0m_point_light_mdc(const void *light, float level, float falloff, u32 rgba, void *pos, void *color)
+{
+    vu0m_point_light(light, falloff, rgba, pos, color);
+    vu0m_point_light_color(rgba, level, color);
+}
+#define OPP_POINT_LIGHT_MDC(light, position, color_) \
+    vu0m_point_light_mdc((light)->pos, (light)->params[0].w, (light)->params[1].w, (light)->data.draw.color.word, position, color_)
+#endif
+
 /* ---- trails: rings of OpFifoPoint, (x, y, z, distance from the newest point) ---- */
 
 /* Point at distance t between two neighbours: th->mC0[3].xyz = a + (b - a) * (t - a.distance) / |b - a|, just a if both are at the

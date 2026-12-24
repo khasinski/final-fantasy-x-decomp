@@ -13,17 +13,11 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 void reels_attack_aura_start(void) {
     TrailScene *s = g_scene;
     P8PObj *w = &s->objects[16];
-    P8Vec *dst;
-    P8Vec *src;
-    u8 *hi;
 
     particle_mgr_start(&g_particle_mgr, w, 0x10, 0, 0, 0, 0.5f);
-    dst = &w->trans;
-    src = &s->origin;
-    MMI_COPY_VEC_A3(dst, src);
-    hi = (u8 *)s + 0x8000;
-    *(w->rot.f + 1) = *(float *)(hi + (((u8 *)&s->yaw - (u8 *)s) - 0x8000));
-    *(s32 *)(hi + (((u8 *)&s->bounce.mode - (u8 *)s) - 0x8000)) = 0;
+    MMI_COPY_VEC_A3(&w->trans, &s->origin);
+    s->bounce.mode = 0;
+    w->rot.f[1] = s->yaw;
 }
 
 void reels_attack_hit_start(BounceFlight *arg0, float *arg1) {

@@ -42,8 +42,8 @@ void t_md_init(OmdH *omd, const u8 *r, u8 *out, u32 eeOmd, const u8 *zbuf)
     req.workBuffer = (void *)(uptr)GET(4);
     req.drawId = GET(8);
     req.color.packed = GET(0x18);
-    req.geometry.tables.points = (void *)(uptr)GET(0x38);
-    req.geometry.tables.normals = (void *)(uptr)GET(0x3C);
+    req.geometry.points = (void *)(uptr)GET(0x38);
+    req.geometry.normals = (void *)(uptr)GET(0x3C);
     __builtin_memcpy(&req.left, r + 0x50, 8);
     __builtin_memcpy(&g_GsEnvInitPacket.zbuf, zbuf, 16);
     __builtin_memcpy(&g_OpMdGsEnvPacket.zbuf, zbuf + 16, 16);
@@ -52,7 +52,7 @@ void t_md_init(OmdH *omd, const u8 *r, u8 *out, u32 eeOmd, const u8 *zbuf)
     __builtin_memcpy(out + 0x100, spr + 0x100, 0x60);
     __builtin_memcpy(out + 0x1E0, &s->triangles, 16);
     PUT(0x300, copy->flags) PUT(0x304, P(copy->workBuffer)) PUT(0x318, copy->color.packed)
-    PUT(0x338, P(copy->geometry.tables.points)) PUT(0x33C, P(copy->geometry.tables.normals))
+    PUT(0x338, P(copy->geometry.points)) PUT(0x33C, P(copy->geometry.normals))
     PUT(0x390, P(s->normals)) PUT(0x394, P(s->vertices)) PUT(0x39C, P(s->fog))
 }
 GsEnvPacket g_GsEnvInitPacket, g_OpMdGsEnvPacket;

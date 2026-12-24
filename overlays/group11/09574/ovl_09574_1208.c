@@ -32,13 +32,12 @@ static __inline__ void load_se(void **dst, void *res, int idx)
     *dst = op_oef2_a_get(res, 6, idx);
 }
 
-static __inline__ void init_resources(u8 **work, int id, int *id_slot)
+static __inline__ void init_resources(Oef2Hdr **oef2, u8 **work, u8 *mem, u8 **packet, int *slot, int id)
 {
-    /* DEBT(ORDER): preserve the resource binding before arena initialization. */
-    *(Oef2Hdr *volatile *)&g_effect_oef2 = &g_effect_oef2_data;
-    *work = g_work_mem;
-    g_ppp_packet_buf = g_work_mem + 0x80000;
-    *id_slot = id;
+    *oef2 = &g_effect_oef2_data;
+    *work = mem;
+    *packet = mem + 0x80000;
+    *slot = id;
 }
 
 static __inline__ void finish_setup(int input)
@@ -66,8 +65,8 @@ int blaster_beam_init(int a0)
     u8 *p;
     int v;
 
-    init_resources(&g_particle_heap_buf, a0, &g_effect_id);
-    op_oef2_set2((char *)&g_effect_oef2_data);
+    init_resources(&g_effect_oef2, &g_particle_heap_buf, g_work_mem, &g_ppp_packet_buf, &g_effect_id, a0);
+    op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     load_se(&g_beam_sound_cue, g_effect_oef2, 0);

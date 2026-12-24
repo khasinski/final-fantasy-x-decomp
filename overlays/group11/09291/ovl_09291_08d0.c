@@ -45,18 +45,14 @@ s32 hundred_thorns_scene_init(void)
 {
     float v0[4];
     float v1[4];
-    /* DEBT(REG): Keep p in $2 to avoid an extra move. */
-    register u8 *p __asm__("$2") = g_work_mem;
+    u8 *p = g_work_mem;
+    u8 *res = g_effect_oef2_data;
     P8PppMgr *mgr = &g_particle_mgr;
     s32 i, j;
 
     g_particle_heap_buf = p;
-    {
-        /* DEBT(REG): Keep end in $3 to avoid an extra move. */
-        register u8 *end __asm__("$3") = p + 0x40000;
-        g_ppp_packet_buf = end;
-    }
-    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    g_ppp_packet_buf = p + 0x40000;
+    mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     effect_target_get_pos(-1, v0, 0);

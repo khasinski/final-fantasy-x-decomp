@@ -1,6 +1,7 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "common.h"
+#include "paired_scene.h"
 
 typedef struct {
     u8 pad00[4];
@@ -17,7 +18,7 @@ extern u8 *g_shape_packet_buf;
 extern u8 *g_slice_vertex_buf;
 extern u8 *g_slice_tri_buf;
 extern u8 *g_blade_mdc;
-extern u8 *g_scene;
+extern Scene9478 *g_scene;
 extern P8PppMgr g_particle_mgr;
 extern u8 g_effect_oef2_data[];
 extern u8 g_particle_prop_ops[];
@@ -51,7 +52,7 @@ s32 zanmato_scene_start(void)
     g_slice_vertex_buf = base + 0x150000;
     g_slice_tri_buf = base + 0x190000;
     g_blade_mdc = base + 0x210000;
-    g_scene = base + 0x22FD00;
+    g_scene = (Scene9478 *)(base + 0x22FD00);
 
     for (i = sym->count - 1; i >= 0; i--) {
         sym->arr[i + 1] = sym->arr[i];

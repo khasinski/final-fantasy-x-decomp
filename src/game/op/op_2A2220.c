@@ -14,34 +14,12 @@
 #include "ffx/particle_work_ext.h"
 #include "op_vu0.h"
 #include "opp_vu0.h"
+#include "opu/opu_vu0.h"
 
 void opus_chara_rgba_set(Chr *a0, int a1, s32 a2);
 void opus_chara_weapon_rgba_set(Chr *a0, int a1, s32 a2);
 void opus_chara_status_rgb_set(Chr *, s32);
 void Ch_ModelSetAlpha(Chr *, s32, float);
-
-/* out = the four floats at base + off, limited to 0..255, as an RGBA word. tmp is an integer scratch variable, it may be out as well. */
-#if VU0_ASM
-/* DEBT(REG): out is only a result, but "+r" keeps its register busy from the function start, as in the original. */
-#define OPU_CLAMP_RGBA(out, base, off, tmp) \
-    { \
-        VU0_LQC2(31, off, base); \
-        tmp = 0x437F0000U; \
-        __asm__ volatile( \
-            "ctc2.ni %1, $vi21\n\t" \
-            "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
-            "vminii.xyzw $vf31, $vf31, I\n\t" \
-            "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
-            "vftoi0.xyzw $vf31, $vf31\n\t" \
-            "qmfc2.ni %0, $vf31\n\t" \
-            "ppach %0, $0, %0\n\t" \
-            "ppacb %0, $0, %0" \
-            : "+r"(out) \
-            : "r"(tmp)); \
-    }
-#else
-#define OPU_CLAMP_RGBA(out, base, off, tmp) ((out) = vu0m_pack_rgba((const u8 *)(base) + (off)))
-#endif
 
 u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
 {
@@ -391,8 +369,8 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 /* the two slots of idx, addressed as entries of one flat array */
                 g_OpusHandlePool.tex[0][idx * 2] = 0;
                 g_OpusHandlePool.clut[0][idx * 2] = 0;
-                g_OpusHandlePool.tex[0][idx * 2 | 1] = 0;
-                g_OpusHandlePool.clut[0][idx * 2 | 1] = 0;
+                g_OpusHandlePool.tex[0][idx * 2 + 1] = 0;
+                g_OpusHandlePool.clut[0][idx * 2 + 1] = 0;
             }
         }
         p += 2;
@@ -691,7 +669,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x4000:
-        op_gs_loadImage((const OpImageTransfer *)&p[2], (u8 *)((uptr)p[1] << 16));
+        op_gs_loadImage(&p[2], (u8 *)((uptr)p[1] << 16));
         p += 9;
         break;
     case 0x5000:
@@ -1077,8 +1055,9 @@ void opus_all_clut_dispose(void) {
 u16 *opu_local_link(ScriptThread *o, u16 *p)
 {
     ScriptSub *t = o->sub;
+    s16 flags = o->flags;
 
-    switch ((s16)o->flags & 0xF000) { /* DEBT(TYPE): preserve the signed halfword load for this opcode. */
+    switch (flags & 0xF000) {
     case 0:
         t->control.local.id = p[1];
         t->matrixFlags &= ~OPUS_ALT_MATRIX;

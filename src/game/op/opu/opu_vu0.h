@@ -526,4 +526,30 @@ static inline void vu0m_break_move(MdcBreakPiece *e, const void *center)
 #define OPU_UNUSED_SQRT(f, tmp) ((void)0)
 #endif
 
+/* ---- colours ---- */
+
+/* out = the four floats at base + off, limited to 0..255, as an RGBA word. tmp is an integer scratch variable, it may be out as well.
+ * The C version needs vu0m_pack_rgba of op_vu0.h. */
+#if VU0_ASM
+/* DEBT(REG): out is only a result, but "+r" keeps its register busy from the function start, as in the original. */
+#define OPU_CLAMP_RGBA(out, base, off, tmp) \
+    { \
+        VU0_LQC2(31, off, base); \
+        tmp = 0x437F0000U; \
+        __asm__ volatile( \
+            "ctc2.ni %1, $vi21\n\t" \
+            "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+            "vminii.xyzw $vf31, $vf31, I\n\t" \
+            "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+            "vftoi0.xyzw $vf31, $vf31\n\t" \
+            "qmfc2.ni %0, $vf31\n\t" \
+            "ppach %0, $0, %0\n\t" \
+            "ppacb %0, $0, %0" \
+            : "+r"(out) \
+            : "r"(tmp)); \
+    }
+#else
+#define OPU_CLAMP_RGBA(out, base, off, tmp) ((out) = vu0m_pack_rgba((const u8 *)(base) + (off)))
+#endif
+
 #endif /* FFX_OPU_VU0_H */

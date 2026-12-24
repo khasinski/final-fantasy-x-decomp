@@ -183,6 +183,12 @@ typedef struct OppMarker {
     OppLineVector color, low, high;
 } OppMarker;
 
+typedef struct OppMarkerPacket {
+    u_long128 dma;
+    u64 tag, regs;
+    OppMarker markers[1]; /* as many as the tag counts */
+} OppMarkerPacket;
+
 void op_xyz_scale(void *, void *, float);
 void opus_chara_root_m_get(void *, void *);
 void opus_get_bone_matrix(void *, void *, int);
@@ -190,6 +196,9 @@ void op_apply_m_w1(void *, void *, void *);
 void op_rtp_w1(void *, void *, void *);
 void op_packet_add_ot_model(void *, s32, s32, s32);
 void op_mul_m(void *a, void *b, void *c);
+
+/* dst and src: quadword-aligned vectors, copied in one piece */
+#define OP_COPY_QUAD(dst, src) do { *(u_long128 *)(dst) = *(const u_long128 *)(src); } while (0)
 
 static inline u_long128 oppLineColor(u32 rgba)
 {
@@ -377,17 +386,17 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
         float step;
         r4 = (sptr)o->scratch.matrix[1];
         targets[2].scratch = (u8 *)r4;
-        *(u64 *)(s0 + 0x10) = 0x4003400000008040ULL;
+        ((OppMarkerPacket *)s0)->tag = 0x4003400000008040ULL;
         k2 = 0x441EULL;
         sc = 0.0625f;
         t390 = (u8 *)t3->pos;
         pt = *(u8 * *)&targets[2].scratch;
         p100 = (u8 *)o->scratch.matrix[0];
         __asm__ volatile("" : "+r"(p100)); /* DEBT(ORDER): prepare the intersection buffer before the GIF registers */
-        *(u64 *)(s0 + 0x18) = k2;
+        ((OppMarkerPacket *)s0)->regs = k2;
         col = 0x40;
         step = 64.0f;
-        s0 += 0x20;
+        s0 = (u8 *)((OppMarkerPacket *)s0)->markers;
         i = 0x3F;
         do {
             OppMarker *marker = (OppMarker *)s0;
@@ -458,9 +467,9 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     pt = p100;
     s0 = pool->packetCursor;
-    *(u64 *)(s0 + 0x10) = (u64)(n | 0x8000) | 0x4003400000000000ULL;
-    *(u64 *)(s0 + 0x18) = 0x441EULL;
-    s0 += 0x20;
+    ((OppMarkerPacket *)s0)->tag = (u64)(n | 0x8000) | 0x4003400000000000ULL;
+    ((OppMarkerPacket *)s0)->regs = 0x441EULL;
+    s0 = (u8 *)((OppMarkerPacket *)s0)->markers;
     if (n > 0) {
         /* DEBT(ORDER): clear the high corner before ALPHA and interleave the colour stores with the projection arguments. */
         u64 alphaReg = 0x42ULL;
@@ -584,7 +593,7 @@ void opp_md(ScriptThread *o, OpusPool *b)
     req->matrix = pC0;
     req->viewMatrix = p80;
     req->packet = b->packetCursor;
-    req->geometry.packed = 0;
+    __builtin_memset(&req->geometry, 0, sizeof(ModelGeometry));
     req->secondMatrix = 0;
     b->packetCursor = op1_md_draw((OmdH *)sub->data.draw.playback.resource, req);
 }
@@ -608,9 +617,8 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
     OpMdDrawReq *p100;
     OmdH *ret;
 
-    __asm__(""); /* DEBT(ORDER): load the scale before the vector copy. */
-    *(u_long128 *)o->result.values[0] = OPUS_PARAM_QUAD(t->params[0]);
-    __asm__(""); /* DEBT(ORDER): finish the quadword copy before zeroing the first component. */
+    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
+    __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     p100 = &o->scratch.draw;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
@@ -630,7 +638,7 @@ static inline void opMdClearPair(unsigned long *pair)
 }
 
 /* The model draws from its own vertex and normal tables. */
-#define OP_MD_OWN_TABLES(req) do { opMdClearPair(&(req)->geometry.packed); } while (0)
+#define OP_MD_OWN_TABLES(req) do { __builtin_memset(&(req)->geometry, 0, sizeof(ModelGeometry)); } while (0)
 
 void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
@@ -714,7 +722,7 @@ void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *po
 void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     Vec4 *colors = req->lightColors;
-    register Vec4 *positions __asm__("$17") = req->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    Vec4 *positions = req->lightPositions;
     const s16 *ids = args + 1;
     u32 scratch;
     u32 zero;
@@ -733,16 +741,8 @@ void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
         if (*ids != 0) {
             register ScriptSub *light __asm__("$4") = opus_no_get(pool, sub, *ids); /* DEBT(REG): keep the light in a0 for the VU loads */
-            u32 level;
-            u32 rgba;
-            u_long128 words;
 
-            OPP_COPY_SUB_POS(positions, light);
-            level = *(u32 *)&light->params[1].w;
-            OPP_SCALE_BITS(level, 0x3D800000);
-            *(u32 *)&positions->w = level;
-            rgba = light->data.draw.color.word;
-            OPP_COLOR_SCALED(colors, words, rgba, 0x3C800000);
+            OPP_POINT_LIGHT(light, positions, colors);
             __asm__ volatile("" : : "r"(scratch), "r"(zero)); /* DEBT(ORDER): the match keeps the scratchpad address and a zero in registers through the loop, no instruction reads them */
         }
     }
@@ -814,8 +814,7 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     register s16 *pA8 __asm__("$22") = t->a8.drawArgs; /* DEBT(REG): retain draw arguments in s6 across matrix calls. */
     MdcHdr *ret;
 
-    __asm__(""); /* DEBT(ORDER): retain command, matrix and request pointers across the vector copy */
-    *(u_long128 *)o->result.values[0] = OPUS_PARAM_QUAD(t->params[0]);
+    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
     __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
@@ -833,11 +832,10 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     void *pC0 = o->mC0;
     OpMdDrawReq *p100 = &o->scratch.draw;
     ScriptSub *t = o->sub;
-    register s16 *pA8 __asm__("$22") = t->a8.drawArgs; /* DEBT(REG): retain draw arguments in s6 across matrix calls. */
+    s16 *pA8 = t->a8.drawArgs;
     MdcHdr *ret;
 
-    __asm__("" :  : "r"(pC0), "r"(p100)); /* DEBT(ORDER): retain command, matrix and request pointers across the vector copy */
-    *(u_long128 *)o->result.values[0] = OPUS_PARAM_QUAD(t->params[0]);
+    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
     __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
@@ -874,8 +872,8 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
     req->localMatrix = p80;
     req->matrix = pC0;
     req->secondMatrix = 0;
-    opMdClearPair(&req->geometry.packed);
-    __asm__("" : "+r"(req)); /* DEBT(ORDER): clear point data before light colours */
+    __asm__("" : "+r"(req)); /* DEBT(ORDER): clear point data after the stores above and before light colours */
+    __builtin_memset(&req->geometry, 0, sizeof(ModelGeometry));
     req->lightColors = thread->result.vectors;
     chr = owu_chr_hd[sub->characterId];
     Ch_TextureLoadImage(chr, -1);
@@ -928,7 +926,7 @@ void opps_mdc_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *p
 int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     Vec4 *colors = req->lightColors;
-    register Vec4 *positions __asm__("$17") = req->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    Vec4 *positions = req->lightPositions;
     const s16 *ids = args + 1;
     u32 scratch;
     u32 zero;
@@ -947,13 +945,8 @@ int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
         if (*ids != 0) {
             ScriptSub *light = opus_no_get(pool, sub, *ids);
-            u32 level;
 
-            OPP_COPY_SUB_POS(positions, light);
-            level = *(u32 *)&light->params[1].w;
-            OPP_SCALE_BITS(level, 0x3D800000);
-            *(u32 *)&positions->w = level;
-            OPP_POINT_LIGHT_COLOR(light, level, colors);
+            OPP_POINT_LIGHT_MDC(light, positions, colors);
             __asm__ volatile("" : : "r"(scratch), "r"(zero)); /* DEBT(ORDER): the match keeps the scratchpad address and a zero in registers through the loop, no instruction reads them */
         }
     }

@@ -836,7 +836,7 @@ void op_event_effect_init(void) {
 void op_event_effect_free(void)
 {
     DebugPrintf((char *)g_OpEventEffectFreeMsg);
-    EE_PROTO(int (*)(void), op_et_bind_default_water)();
+    op_et_bind_default_water();
     g_OpEventEffect = 0;
 }
 
@@ -1794,8 +1794,9 @@ void op_et_bindeff2_water_on(Chr *key) {
     }
 }
 
-void op_et_bind_default_water(void) {
+int op_et_bind_default_water(void) {
     g_OpSysFlags.h20 = (g_OpSysFlags.h20 & 0xC3FF) | 0x800;
+    NO_RESULT;
 }
 
 void EtBindDefault_setOnlyBit11(void) {
@@ -2190,15 +2191,7 @@ found:
     if (key >= 0x1B00000 && key <= 0x1F00000) {
         int h = e->key;
         opus_free_eff_status(h);
-        {
-            /* DEBT(ORDER)/DEBT(FAKE): the original loads the arguments as `lui a0; move a2; move a1; jal; addiu a0,%lo`
-             * (the %lo add in the delay slot).  The empty asm statement emits no instruction: it ties the third
-             * argument to a 64-bit copy of `e` and names the format string as a memory operand, which only changes
-             * the scheduler's ranking of the argument moves against the %lo add. */
-            long e2 = (sptr)e;
-            __asm__("" : "+r"(e2) : "m"(_oeas_g_OpuEndAllOvlTerminateFmt[0]));
-            DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e2);
-        }
+        DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e);
         MsEffectTerminate(h);
     }
 }
@@ -2212,7 +2205,7 @@ void op_et_astatus_effect_change(Chr *key, int v)
     int i = opus_get_chr_status_index(key, 0, 0);
     int id;
     int e;
-    register ScriptSub *sub __asm__("$16");
+    ScriptSub *sub;
     u16 bits;
     s16 *p;
 

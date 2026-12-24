@@ -38,7 +38,7 @@ static __inline__ void load_se(void **slot, void *res, int i)
 }
 
 static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
-                                     int *id_slot, u8 **third, u8 **fourth, u8 **fifth, u8 **last)
+                                     int *id_slot, u8 **third, u8 **fourth, u8 **fifth, u8 **last, void **oef2)
 {
     *work = arena;
     *id_slot = id;
@@ -47,7 +47,7 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
     *fourth = arena + 0x180000;
     *fifth = arena + 0x200000;
     *last = arena + 0x280000;
-    *(void *volatile *)&g_effect_oef2 = g_effect_oef2_data;
+    *oef2 = g_effect_oef2_data;
 }
 
 static __inline__ void apply_resources(int first, void **slot, void **second, void *arena, char *third)
@@ -64,7 +64,7 @@ int mega_death_effect_setup(int effect)
     u32 hit;
 
     init_resources(&g_particle_heap_buf, effect, &g_ppp_packet_buf, g_work_mem,
-                   &g_effect_id, &g_model_draw_work_buf, &g_anim_particle_packet_buf, &g_anim_particle_buf, &g_reaper_mdc_buf);
+                   &g_effect_id, &g_model_draw_work_buf, &g_anim_particle_packet_buf, &g_anim_particle_buf, &g_reaper_mdc_buf, &g_effect_oef2);
     op_oef2_set2((char *)g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

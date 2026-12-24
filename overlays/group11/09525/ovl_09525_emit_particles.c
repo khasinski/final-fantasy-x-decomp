@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "debris.h"
 
 static inline float random_unit(void)
 {
@@ -9,17 +10,6 @@ static inline float random_unit(void)
     return value;
 }
 
-typedef struct {
-    float pos[4];
-    float vel[4];
-    float rate;
-    u16 frame;
-    u16 age;
-    u16 lifetime;
-    u8 pad2A[6];
-} Particle_09525;
-
-extern Particle_09525 *salvage_sin_particle_alloc(void);
 extern unsigned short Ch_GetNbElem(void *);
 struct Chr;
 struct Vec4;
@@ -31,19 +21,19 @@ void salvage_sin_debris_emit(void *model, int count, float bias, float scale)
     int points = Ch_GetNbElem(model);
 
     while (--count != -1) {
-        Particle_09525 *p = salvage_sin_particle_alloc();
+        SalvageDebris *p = salvage_sin_particle_alloc();
 
         if (!p) {
             break;
         }
-        p->lifetime = 8;
-        p->age = 0;
+        p->life = 8;
+        p->shapeFrame = 0;
         p->frame = 0;
         VU0_RAND_UNIT(r);
         Ch_ElemGetPos(model, (int)(points * r), 0, (struct Vec4 *)p->pos);
         p->pos[3] = 1.0f;
         VU0_RAND_UNIT(r);
-        p->rate = (r + 1.0f) * 0.001f;
+        p->scale = (r + 1.0f) * 0.001f;
         VU0_RAND_UNIT(r);
         p->vel[0] = (r + bias) * scale;
         p->vel[2] = (random_unit() - 0.5) * 2.0;

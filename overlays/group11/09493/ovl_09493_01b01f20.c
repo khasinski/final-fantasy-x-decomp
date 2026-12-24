@@ -1,198 +1,130 @@
-#include "p8_types.h"
 #include "common.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "scene.h"
 #include "vu0_overlay.h"
-typedef struct Ovl09493Cfg {
-    s32 unk00;
-    s32 count;
-} Ovl09493Cfg;
-
-typedef struct Ovl09493Fade {
-    u8 pad00[0x80];
-    u8 r0, g0, b0, a0;
-    u8 r1, g1, b1, a1;
-    s32 dur;
-    u8 pad8C[0xC];
-    u8 unk98;
-    u8 unk99;
-    u8 pad9A[6];
-} Ovl09493Fade;
-
-typedef struct Ovl09493Sub1130 {
-    s32 unk00;
-    s32 unk04;
-    float unk08;
-    s32 unk0C;
-    float unk10;
-    float unk14;
-    s32 unk18;
-    u8 pad1C[0x10];
-    u16 unk2C;
-    u16 pad2E;
-} Ovl09493Sub1130;
-
-typedef struct Ovl09493Item {
-    float mat00[16];
-    float mat40[12];
-    float v70[4];
-    s32 v80[4];
-    float v90[4];
-    float vA0[4];
-    float vB0[4];
-    float vC0[4];
-    s32 unkD0;
-    s32 unkD4;
-    s32 unkD8;
-    s32 unkDC;
-} Ovl09493Item;
-
-typedef struct Ovl09493Work {
-    P8PObj objs[10];
-    u8 padBE0[0x3D4];
-    float unkFB4;
-    u8 padFB8[8];
-    float vecFC0[4];
-    u8 padFD0[0xC0];
-    Ovl09493Fade fade;
-    Ovl09493Sub1130 sub1130;
-    u8 pad1160[0xB0];
-    float unk1210;
-    u8 pad1214[0x3D3C];
-    Ovl09493Item items[8];
-    u8 pad5650[0x80];
-    u8 unk56D0[0x58];
-    s32 unk5728;
-    s32 unk572C;
-} Ovl09493Work;
-
 extern u8 g_explosion_success_sound_cmds[];
 extern u8 g_explosion_miss_sound_cmds[];
-extern Ovl09493Cfg g_targets;
+extern P8Targets g_targets;
 extern void energy_rain_targets_knockback_task(P8Task *);
-extern Ovl09493Work *g_scene_work;
-
-struct Chr;
 
 extern float effect_target_get_height(s32);
 extern float effect_target_get_width(s32);
-extern void effect_target_get_root_mtx(s32, float *);
+extern void effect_target_get_root_mtx(s32, void *);
 extern s32 effect_target_can_move(s32);
-extern void effect_target_set_org_mtx(s32, float *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern void effect_color_flash_start(Ovl09493Fade *, s32);
-extern void effect_screen_shake_start(Ovl09493Sub1130 *, s32);
-extern void effect_screen_fade_gray_start(float *, s32, s32, float, float);
+extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
+extern void effect_color_flash_start(ColorTrack *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 
 void energy_rain_explosion_start(void) {
-    float mat0[16];
-    float mat40[16];
-    float vec80[4];
-    float ang90[4];
-    Ovl09493Work *work = g_scene_work;
-    u8 *tbl;
+    float identity[16];
+    float rotation[16];
+    float direction[4];
+    float angles[4];
+    EnergyRainWork *work = g_scene_work;
+    u8 *soundCmds;
     s32 idx;
     P8PObj *obj;
-    Ovl09493Fade *fade;
-    Ovl09493Sub1130 *sub1130;
-    Ovl09493Item *item;
+    ColorTrack *flash;
+    ParticleShake *shake;
+    EnergyRainTarget *target;
     s32 i;
     P8Task *task;
 
-    if (work->unk572C != 0) {
+    if (work->success != 0) {
         idx = 0;
-        tbl = g_explosion_success_sound_cmds;
+        soundCmds = g_explosion_success_sound_cmds;
     } else {
         idx = 9;
-        tbl = g_explosion_miss_sound_cmds;
+        soundCmds = g_explosion_miss_sound_cmds;
     }
 
-    obj = &work->objs[idx];
-    particle_mgr_start(g_particle_mgr, obj, idx, 0, 0, 0, 0.3f);
-    obj->rot.v.y = work->unkFB4;
-    MMI_COPY_VEC_A3(obj->trans.f, work->vecFC0);
+    obj = &work->particles[idx];
+    particle_mgr_start(&g_particle_mgr, obj, idx, 0, 0, 0, 0.3f);
+    obj->rot.f[1] = work->swimRotation.f[1];
+    copy_vec(&obj->trans, &work->targetCenter);
     obj->trans.f[1] -= 0.5f;
 
-    effect_sound_seq_init(work->unk56D0, g_effect_oef2_data, tbl);
-    obj->attachment = work->unk56D0;
+    effect_sound_seq_init(&work->sounds[2], g_effect_oef2_data, soundCmds);
+    obj->attachment = &work->sounds[2];
 
-    fade = &work->fade;
-    fade->a0 = 0x80;
-    fade->b0 = 0x80;
-    fade->g0 = 0x80;
-    fade->r0 = 0x80;
-    fade->r1 = 0x80;
-    fade->g1 = 0x80;
-    fade->b1 = 0x80;
-    fade->a1 = 0;
-    fade->dur = 0;
-    fade->unk98 = 0x48;
-    fade->unk99 = 0;
-    effect_color_flash_start(fade, 20);
+    flash = &work->flashes[1];
+    flash->start[3] = 0x80;
+    flash->start[2] = 0x80;
+    flash->start[1] = 0x80;
+    flash->start[0] = 0x80;
+    flash->end[0] = 0x80;
+    flash->end[1] = 0x80;
+    flash->end[2] = 0x80;
+    flash->end[3] = 0;
+    flash->delay = 0;
+    flash->blend = 0x48;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 20);
 
-    sub1130 = &work->sub1130;
-    effect_screen_shake_start(sub1130, 50);
-    sub1130->unk08 = 0.2f;
-    sub1130->unk10 = 3.0f;
-    sub1130->unk14 = 1.5f;
-    sub1130->unk04 = 0;
-    sub1130->unk0C = 0;
-    sub1130->unk18 = 0;
-    sub1130->unk2C |= 3;
+    shake = &work->shake;
+    effect_screen_shake_start(shake, 50);
+    shake->curve[0][1] = 0.2f;
+    shake->curve[1][0] = 3.0f;
+    shake->curve[1][1] = 1.5f;
+    shake->curve[0][0] = 0.0f;
+    shake->curve[0][2] = 0.0f;
+    shake->curve[1][2] = 0.0f;
+    shake->flags |= 3;
 
-    vec80[3] = 1.0f;
-    *(s32 *)&vec80[0] = 0;
-    *(s32 *)&vec80[1] = 0;
-    sceVu0UnitMatrix(mat0);
+    direction[3] = 1.0f;
+    direction[0] = 0.0f;
+    direction[1] = 0.0f;
+    sceVu0UnitMatrix(identity);
 
-    item = work->items;
-    for (i = 0; i < g_targets.count; i++, item++) {
-        effect_target_get_root_mtx(i, item->mat40);
-        MMI_COPY_VEC_A3(item->vA0, item->v70);
-        effect_target_set_org_mtx(i, item->mat40);
-        item->unkD0 = item->unkD4 = rand() % 6 + 45;
-        item->unkDC = effect_target_can_move(i);
-        if (item->unkDC == 1) {
-            float a, b;
-            vec3_dir_to_pitch_yaw(ang90, item->vA0, work->vecFC0);
-            vec80[2] = 1.2f;
-            sceVu0RotMatrixX(mat40, mat0, ang90[0]);
-            sceVu0RotMatrixY(mat40, mat40, ang90[1]);
-            sceVu0ApplyMatrix(item->vB0, mat40, vec80);
-            OVL_DIV_XYZ(item->vC0, item->vB0, -(float)item->unkD0);
-            sceVu0CopyMatrix(item->mat00, item->mat40);
-            item->v80[0] = 0;
-            item->v80[1] = 0;
-            item->v80[2] = 0;
+    target = work->targets;
+    for (i = 0; i < g_targets.count; i++, target++) {
+        effect_target_get_root_mtx(i, &target->matrix);
+        copy_vec(&target->origin, &target->matrix.r[3]);
+        effect_target_set_org_mtx(i, &target->matrix);
+        target->remaining = target->duration = rand() % 6 + 45;
+        target->moves = effect_target_can_move(i);
+        if (target->moves == 1) {
+            float width, height;
+            vec3_dir_to_pitch_yaw(angles, &target->origin, &work->targetCenter);
+            direction[2] = 1.2f;
+            sceVu0RotMatrixX(rotation, identity, angles[0]);
+            sceVu0RotMatrixY(rotation, rotation, angles[1]);
+            sceVu0ApplyMatrix(target->velocity.f, rotation, direction);
+            OVL_DIV_XYZ(target->acceleration.f, target->velocity.f, -(float)target->remaining);
+            sceVu0CopyMatrix(&target->start, &target->matrix);
+            target->angles.f[0] = 0.0f;
+            target->angles.f[1] = 0.0f;
+            target->angles.f[2] = 0.0f;
             if ((rand() & 1) == 0) {
-                item->v90[0] = 6.2831854820251465f;
+                target->endAngles.f[0] = 6.2831855f;
             } else {
-                item->v90[0] = -6.2831854820251465f;
+                target->endAngles.f[0] = -6.2831855f;
             }
-            item->v90[1] = op_random(0.3141592741012573f);
-            item->v90[2] = op_random(1.5707963705062866f);
-            a = effect_target_get_width(i);
-            b = effect_target_get_height(i);
-            if (a <= 13.0f && b <= 26.0f) {
-                item->unkD8 = 1;
+            target->endAngles.f[1] = op_random(0.31415927f);
+            target->endAngles.f[2] = op_random(1.5707964f);
+            width = effect_target_get_width(i);
+            height = effect_target_get_height(i);
+            if (width <= 13.0f && height <= 26.0f) {
+                target->rotates = 1;
             } else {
-                item->unkD8 = 0;
+                target->rotates = 0;
             }
         } else {
-            item->unkD0 = 4;
+            target->remaining = 4;
         }
     }
 
     task = effect_task_alloc(energy_rain_targets_knockback_task);
     task->group = 1;
     effect_task_enqueue(task);
-    effect_screen_fade_gray_start(&work->unk1210, 30, 50, 0.5f, 1.0f);
-    work->unk1210 = 0.6f;
-    op_et_weapon_afterimage_fade(work->unk5728);
-    work->unk5728 = -1;
+    effect_screen_fade_gray_start(&work->fades[2], 30, 50, 0.5f, 1.0f);
+    work->fades[2].start[0] = 0.6f;
+    op_et_weapon_afterimage_fade(work->afterimage);
+    work->afterimage = -1;
 }

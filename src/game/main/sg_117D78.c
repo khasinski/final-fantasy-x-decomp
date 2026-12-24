@@ -20,7 +20,7 @@ typedef struct {
     u8 g;
     u8 b;
     s16 counter;
-    s16 h6;
+    FxSlotValue value;
     s16 target;
     s16 step;
     s32 wC;
@@ -67,7 +67,7 @@ void Sg_Flash(int a, int b, int c, int d)
     g_SgFlashCmd.kind = 6;
     g_SgFilterActiveMask |= 4;
     g_SgFlashCmd.counter = a;
-    g_SgFlashCmd.h6 = a;
+    g_SgFlashCmd.value.duration = a;
     g_SgFlashCmd.r = b;
     g_SgFlashCmd.g = c;
     g_SgFlashCmd.b = d;
@@ -87,7 +87,7 @@ void Sg_Fade_Common(int a, int b, int c)
         s->kind = c ? 5 : 3;
     }
     s->counter = a;
-    s->h6 = a;
+    s->value.duration = a;
     s->b = 0xFF;
     s->g = 0xFF;
     s->r = 0xFF;
@@ -123,11 +123,11 @@ void Sg_Blur(int a)
     g_SgBlurCmd.kind = 1;
     g_SgFilterActiveMask |= 2;
     if (a) {
-        g_SgBlurCmd.h6 = a;
+        g_SgBlurCmd.value.alpha = a;
         g_SgBlurCmd.counter = 1;
     } else {
         g_SgBlurCmd.counter = 0;
-        g_SgBlurCmd.h6 = 0;
+        g_SgBlurCmd.value.alpha = 0;
     }
 }
 
@@ -145,14 +145,14 @@ void Sg_AccSetAlpha(int a, int b)
     s->counter = b;
     if (b != 0) {
         s->target = a;
-        s->step = (s->h6 - s->target >= 0 ? s->h6 - s->target : s->target - s->h6) / b;
+        s->step = (s->value.alpha - s->target >= 0 ? s->value.alpha - s->target : s->target - s->value.alpha) / b;
         if (s->step == 0) {
             s->step = 1;
         }
     } else {
-        s->h6 = a;
+        s->value.alpha = a;
     }
-    if (s->h6 != 0) {
+    if (s->value.alpha != 0) {
         if (s->counter == 0) {
             s->counter = 1;
         }
@@ -169,7 +169,7 @@ void Sg_FilterAdd(int a, int b, int c, int d)
         s->counter = 1;
         s->g = b;
         s->b = c;
-        s->h6 = d;
+        s->value.alpha = d;
         s->r = a;
     } else {
         s->counter = 0;
@@ -341,13 +341,13 @@ void Sg_DrawFilter(void)
         }
         switch (s->kind) {
         case 6:
-            v = (s->counter * 127) / s->h6;
+            v = (s->counter * 127) / s->value.duration;
             Sg_GsALPHA(0, 1, 2, 1, v);
             Sg_DrawFilterFill((FxSlot *)s, v);
             s->counter--;
             break;
         case 4:
-            v = (s->counter * 255) / s->h6;
+            v = (s->counter * 255) / s->value.duration;
             Sg_GsALPHA(0, 1, 2, 1, v);
             Sg_DrawFilterFill((FxSlot *)s, v);
             s->counter--;
@@ -358,14 +358,14 @@ void Sg_DrawFilter(void)
                 s->counter = 1;
                 v = 0xFF;
             } else {
-                v = 0xFF - (s->counter * 255) / s->h6;
+                v = 0xFF - (s->counter * 255) / s->value.duration;
             }
             Sg_GsALPHA(0, 1, 2, 1, v);
             Sg_DrawFilterFill((FxSlot *)s, v);
             break;
         case 2:
             s->counter--;
-            v = 0x7F - (s->counter * 127) / s->h6;
+            v = 0x7F - (s->counter * 127) / s->value.duration;
             Sg_GsALPHA(1, 2, 2, 2, v);
             Sg_DrawFilterFill((FxSlot *)s, v);
             break;
@@ -375,44 +375,44 @@ void Sg_DrawFilter(void)
                 s->counter = 1;
                 v = 0;
             } else {
-                v = (s->counter * 127) / s->h6;
+                v = (s->counter * 127) / s->value.duration;
             }
             Sg_GsALPHA(1, 2, 2, 2, v);
             Sg_DrawFilterFill((FxSlot *)s, v);
             break;
         case 1:
             if (g_SgScreenWidth == 0x200) {
-                Sg_DrawFilterDispQuad(s->h6);
+                Sg_DrawFilterDispQuad(s->value.alpha);
             }
             break;
         case 0:
             s->counter--;
-            if (s->target != s->h6) {
-                if (s->h6 < s->target) {
-                    s->h6 += s->step;
-                    if (s->target < s->h6) {
-                        s->h6 = s->target;
+            if (s->target != s->value.alpha) {
+                if (s->value.alpha < s->target) {
+                    s->value.alpha += s->step;
+                    if (s->target < s->value.alpha) {
+                        s->value.alpha = s->target;
                     }
                 } else {
-                    s->h6 -= s->step;
-                    if (s->h6 < s->target) {
-                        s->h6 = s->target;
+                    s->value.alpha -= s->step;
+                    if (s->value.alpha < s->target) {
+                        s->value.alpha = s->target;
                     }
                 }
             }
-            if (s->h6 != 0 && s->counter == 0) {
+            if (s->value.alpha != 0 && s->counter == 0) {
                 s->counter = 1;
             }
             if (g_SgAccCurrentRequest == 0 && g_SgScreenWidth == 0x200) {
-                Sg_AccDrawAlphaQuad(s->h6);
+                Sg_AccDrawAlphaQuad(s->value.alpha);
             }
             break;
         case 7:
-            Sg_GsALPHA(0, 1, 2, 1, s->h6);
+            Sg_GsALPHA(0, 1, 2, 1, s->value.alpha);
             Sg_DrawFilterFill((FxSlot *)s, 0);
             break;
         case 8:
-            Sg_GsALPHA(1, 0, 2, 2, s->h6);
+            Sg_GsALPHA(1, 0, 2, 2, s->value.alpha);
             Sg_DrawFilterFill((FxSlot *)s, 0);
             break;
         }

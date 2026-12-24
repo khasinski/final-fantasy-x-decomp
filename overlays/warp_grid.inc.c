@@ -39,12 +39,13 @@ void DRAW_WARP_GRID(float phase, int intensity)
     WarpQword *packet;
     WarpUV *uv;
     int x;
-    register int y __asm__("$16"); /* DEBT(REG): pin to match ee-gcc allocation */
+    int y;
     int bottom;
     int right;
     int top;
     int left;
     int next_x;
+    int next_y;
 
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
@@ -167,23 +168,18 @@ void DRAW_WARP_GRID(float phase, int intensity)
         int next_col_offset;
         WarpUV *column;
 
-        register int right_pixel __asm__("$4"); /* DEBT(REG): pin to match ee-gcc allocation */
-        register int left_pixel __asm__("$3") = left; /* DEBT(REG): pin to match ee-gcc allocation */
         int col_offset;
         y = 0;
         next_x = x + 1;
+        left_x = (left << 4) - 8;
+        right = left + 16;
         bottom = 0x73c8;
-        right_pixel = left_pixel + 16;
-        right = right_pixel;
         col_offset = x * sizeof(WarpUV);
-        left_x = (left_pixel << 4) - 8;
-        top = 0x72f8;
         column = (WarpUV *)((u8 *)uv + col_offset);
-        right_pixel <<= 4;
-        right_x = right_pixel - 8;
+        top = 0x72f8;
+        right_x = (right << 4) - 8;
         next_col_offset = col_offset + sizeof(WarpUV);
-        __asm__("" : "+r"(column), "+r"(left_x), "+r"(right_x) : "r"(next_col_offset)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        for (; y < 32;) {
+        for (; y < 32; y = next_y) {
             int row_offset;
             int next_row_offset;
             int stride = 33 * sizeof(WarpUV);
@@ -194,12 +190,12 @@ void DRAW_WARP_GRID(float phase, int intensity)
             p = (y & 1) == 0 ? (WarpQword *)0x70000000 : (WarpQword *)0x70002000;
             packet = p;
             row_offset = y * stride;
-            y++;
+            next_y = y + 1;
             corner = (WarpUV *)((u8 *)column + row_offset);
             p += 2;
             u = (*corner)[0];
             row = (WarpUV *)((u8 *)uv + row_offset);
-            next_row_offset = y * stride;
+            next_row_offset = next_y * stride;
             p->f[0] = u;
             v = (*corner)[1];
             p->f[2] = 1.0f;

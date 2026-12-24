@@ -123,7 +123,7 @@ void Sg_MapSetPtr(struct GuideSrc *map);
 void yiGetLightInfo(void);
 
 struct YiOmdHdr;
-u32 yiPacketConvToOMD(u8 *arg0, struct YiOmdHdr *dst, u32 idx);
+u32 yiPacketConvToOMD(u8 *arg0, void *buf, u32 idx);
 
 void rcbgModelFini(void *p);
 

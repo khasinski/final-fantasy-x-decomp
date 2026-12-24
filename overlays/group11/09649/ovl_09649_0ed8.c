@@ -1,6 +1,6 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
-#include "common.h"
+#include "model_particle_scene.h"
 #include "ovl_resident.h"
 
 extern u8 g_sound_oef2_data[];
@@ -11,7 +11,7 @@ extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern u8 *g_scene_work;
+extern ParticleScene9649 *g_scene_work;
 extern u8 *g_ground_slab_mesh;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
@@ -39,7 +39,7 @@ s32 hellfire_scene_start(void)
     g_ppp_packet_buf = s1 + 0x40000;
     g_shape_packet_buf = s1 + 0x160000;
     g_ground_slab_mesh = s1 + 0x190000;
-    g_scene_work = s1 + 0x220000;
+    g_scene_work = (ParticleScene9649 *)(s1 + 0x220000);
     s0 = &g_particle_mgr;
     s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);

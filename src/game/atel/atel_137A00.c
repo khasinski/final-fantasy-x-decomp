@@ -31,32 +31,32 @@ int Native_c046_DropArg(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 float Native_c047_SaveEventGetFloat(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int off = AtelPopStackInteger(a, ctx);
 
-    return *(float *)(REC124828_BASE() + off);
+    return *(float *)atelSaveEventField(off);
 }
 
 int Native_c049_SaveEventGetU32(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int off = AtelPopStackInteger(a, ctx);
 
-    return *(int *)(REC124828_BASE() + off);
+    return *(int *)atelSaveEventField(off);
 }
 
 int Native_c04b_SaveEventGetI16(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int off = AtelPopStackInteger(a, ctx);
 
-    return *(s16 *)(REC124828_BASE() + off);
+    return *(s16 *)atelSaveEventField(off);
 }
 
 int Native_c04d_SaveEventGetI8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int off = AtelPopStackInteger(a, ctx);
 
-    return *(s8 *)(REC124828_BASE() + off);
+    return *(s8 *)atelSaveEventField(off);
 }
 
 float Native_c048_SaveEventSetFloat(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int off = AtelPopStackInteger(a, ctx);
 
-    *(float *)(REC124828_BASE() + off) = f;
+    *(float *)atelSaveEventField(off) = f;
     return f;
 }
 
@@ -64,7 +64,7 @@ int Native_c04a_SaveEventSetU32(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = (int)AtelPopStackFloat(a, ctx);
     int off = AtelPopStackInteger(a, ctx);
 
-    *(int *)(REC124828_BASE() + off) = v;
+    *(int *)atelSaveEventField(off) = v;
     return v;
 }
 
@@ -72,7 +72,7 @@ int Native_c04c_SaveEventSetU16(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = (int)AtelPopStackFloat(a, ctx);
     int off = AtelPopStackInteger(a, ctx);
 
-    *(s16 *)(REC124828_BASE() + off) = v;
+    *(s16 *)atelSaveEventField(off) = v;
     return v;
 }
 
@@ -80,7 +80,7 @@ int Native_c04e_SaveEventSetU8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = (int)AtelPopStackFloat(a, ctx);
     int off = AtelPopStackInteger(a, ctx);
 
-    *(s8 *)(REC124828_BASE() + off) = v;
+    *(s8 *)atelSaveEventField(off) = v;
     return v;
 }
 
