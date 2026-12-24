@@ -6,7 +6,7 @@
    MP 12/84/33) and their battle use (MsSetRamChr, MsSetRamChrParam). */
 typedef struct PartySlot {
     u16 nameOffset;
-    u16 nameMetadata; /* DEBT(NAME): no code reads it */
+    u16 nameMetadata; /* Copied with the Excel row. Only nameOffset is used to fetch the name. */
     s32 baseHp;
     s32 baseMp;
     u8 baseStats[8]; /* same order as stats[] */
@@ -188,8 +188,7 @@ typedef struct MonsterCaptureEntry {
 typedef struct SaveBattleHistory {
     u16 itemsGained[16]; /* g_SaveItemCheck */
     u16 itemsSpent[16]; /* g_SaveItemUse */
-    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (AddMonsterCapture); a late save fills 139 entries.
-                                DEBT(TYPE): ATEL can pass unchecked 12-bit indices. */
+    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (AddMonsterCapture) */
     u16 monstersMet[32]; /* g_SaveMonsterMeet */
     u16 monstersDefeated[32]; /* g_SaveMonsterDefeat */
     u16 keyItems[8];
@@ -268,6 +267,13 @@ typedef struct SaveData {
     SaveCharacterName names[18];
     u32 checksum;
 } SaveData;
+
+/* ATEL supplies a 12-bit index. Indices above 511 access later bytes of
+ * the same save image, beyond the capture counters in SaveBattleHistory. */
+static inline u8 *saveCaptureCounts(SaveData *save)
+{
+    return (u8 *)save + offsetof(SaveData, history.monsterCaptures);
+}
 
 typedef struct SaveSummary {
     u32 sequence;
