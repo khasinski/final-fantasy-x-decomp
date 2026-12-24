@@ -5,8 +5,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "reels_slot.h"
-typedef unsigned long u64;
 
+typedef unsigned long u64;
 
 extern void reels_slot_draw_reel_shade(s32, s32);
 

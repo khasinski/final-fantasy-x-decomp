@@ -361,7 +361,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->flags34.b.triggerDirty = 0;
     a->flags34.b.crossingSide = 3;
     a->flags34.b.cameraAttached = 0;
-    a->flags34.b.b21 = 0;
+    a->flags34.b.cameraOpUnattached = 0;
     a->flags38.bits.b0 = 0;
     a->flags38.bits.b1 = 0;
     a->flags38.bits.b2 = 0;

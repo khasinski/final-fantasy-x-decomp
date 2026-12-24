@@ -3,7 +3,7 @@
 #include "externs.h"
 #include "reels_slot.h"
 
-extern SlotMgr g_reels_slot;
+extern ReelsSlot g_reels_slot;
 extern Oef2Hdr g_tex_se_oef2_data;
 
 extern s32 reels_slot_get_symbol(Reel *);
@@ -18,13 +18,13 @@ void reels_slot_draw_result_strip(ReelGroup *grp, s32 x, s32 y) {
     s32 sx = x;
     s32 sy = y << 4;
 
-    if (grp->resultFrames > 0) {
-        grp->resultFrames--;
+    if (grp->resultFade > 0) {
+        grp->resultFade--;
     }
 
     {
         s32 d = 8;
-        alpha = ((d - grp->resultFrames) * 0x80) / d;
+        alpha = ((d - grp->resultFade) * 0x80) / d;
     }
     r = grp->reels;
     for (i = 0; i < 3; i++, r++) {
@@ -37,7 +37,7 @@ void reels_slot_draw_result_strip(ReelGroup *grp, s32 x, s32 y) {
 }
 
 void reels_slot_draw(void *arg0, void *arg1) {
-    SlotMgr *mgr = &g_reels_slot;
+    ReelsSlot *slot = &g_reels_slot;
     ReelGroup *g;
     s32 i, j;
 
@@ -48,8 +48,8 @@ void reels_slot_draw(void *arg0, void *arg1) {
 
     effect_gs_set_test_always();
 
-    g = mgr->groups;
-    for (i = 0; i < mgr->count; i++, g++) {
+    g = slot->groups;
+    for (i = 0; i < slot->count; i++, g++) {
         if (g->visible == 1) {
             Reel *r = g->reels;
             for (j = 0; j < 3; j++) {
@@ -58,9 +58,9 @@ void reels_slot_draw(void *arg0, void *arg1) {
         }
     }
 
-    g = mgr->groups;
-    for (i = 0; i < mgr->count - 1; i++) {
-        if (i < mgr->cur_idx) {
+    g = slot->groups;
+    for (i = 0; i < slot->count - 1; i++) {
+        if (i < slot->current) {
             reels_slot_draw_result_strip(g, 0x41 + i * 0x82, 0x4E);
         }
         g++;

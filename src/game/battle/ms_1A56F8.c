@@ -137,6 +137,11 @@ void MsCameraProcess(void)
                         case 7:
                             rec->b4 = 0;
                             rec->b5 = 0;
+                            rec->f6C = 0.0f;
+                            rec->v60[0] = area->v40[0];
+                            rec->v60[1] = area->v40[1];
+                            rec->v60[2] = area->v40[2];
+                            break;
                         case 2:
                             rec->f6C = 0.0f;
                             rec->v60[0] = area->v40[0];
@@ -193,7 +198,7 @@ void MsCameraProcess(void)
                 }
                 for (j = 0; j < 2; j++) {
                     rec = &cam->rec[j];
-                    other = &cam->rec[1 - j];
+                    other = &cam->rec[1 - j]; /* DEBT(FAKE): not read in this loop; 29 without it, other spill slots */
                     area = &rec->area[k];
                     if (g_MsCameraMatrixOverride != 0) {
                         MMI_COPY_VEC_T0(rec->v50, &g_MsCameraOverridePoints[j]);
@@ -259,17 +264,14 @@ void MsCameraProcess(void)
                     MsSpCameraProcess(cam->rec[0].v10, cam->rec[1].v10, &cam->up);
                 }
                 p = &cam->slotParams[k];
-                cam->bC93 = 1;
-                /* DEBT(FAKE): dead store, j is 2 here. The original has some code here that vanished in compilation; its real form
-                 * is unknown. Without this line gcse numbers the spill slots differently (distance 36). */
-                other = &cam->rec[1 - j];
+                cam->bC93 = 1; /* fC9C is an angle: passed as is_ang below, like b4 and b5 of the tracks */
                 cam->fC9C = p->f0;
                 cam->fCA8 = p->screenDepth;
                 cam->wCB4 = p->w10;
                 cam->wCB8[0] = p->w14[0];
                 cam->wCB8[1] = p->w14[1];
-                n = MsCameraMoveCalc(1, &cam->fC9C, &cam->fadeD80[0], cam->fCA0);
-                n += MsCameraMoveCalc(0, &cam->fCA8, &cam->fadeD80[1], cam->fCAC);
+                MsCameraMoveCalc(cam->bC93, &cam->fC9C, &cam->fadeD80[0], cam->fCA0);
+                MsCameraMoveCalc(0, &cam->fCA8, &cam->fadeD80[1], cam->fCAC);
                 if (cam->bC94 == k && area->v70.f[3] != 0.0) {
                     old = cam->fC98;
 

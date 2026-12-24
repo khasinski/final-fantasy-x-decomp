@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "scene.h"
 #include "vu0.h"
 
 extern u8 g_caster_motion_seq[];
@@ -22,7 +23,7 @@ extern EffectCamera *effect_camera_get_slot(int);
 
 void yojimbo_summon_camera_init(void)
 {
-    DarkYojimboWork *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
     EffectCamera *m;
 
     effect_camera_init(0);
@@ -30,7 +31,7 @@ void yojimbo_summon_camera_init(void)
     m->useTransform = 1;
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixY(m, m, s->yaw);
-    MMI_COPY_VEC_A3(m->transform.m[3], s->casterPosition.f);
+    MMI_COPY_VEC_A3(m->transform.m[3], s->casterPosition);
 }
 
 void dark_yojimbo_summon_scene_cleanup(void)
@@ -46,5 +47,5 @@ void dark_yojimbo_summon_scene_cleanup(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     effect_camera_free();
-    particle_mgr_free_all(&g_particle_mgr);
+    particle_mgr_free_all(g_particle_mgr);
 }

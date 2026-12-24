@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "externs.h"
+#include "scene.h"
 
 extern int g_warp_grid_hook_id;
 
@@ -9,17 +9,17 @@ extern void warp_grid_draw(float, int);
 
 void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1)
 {
-    DarkYojimboWork *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
     float f = 0.0f;
     int val = 128;
 
-    if (s->warpFrames > 0) {
-        s->warpFrames--;
+    if (s->gridTimer > 0) {
+        s->gridTimer--;
     }
 
-    switch (s->warpPhase) {
+    switch (s->gridState) {
     case 0: {
-        int c = s->warpFrames;
+        int c = s->gridTimer;
         int n = 50;
         float t;
 
@@ -27,13 +27,13 @@ void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1)
         t = (float)c / 50.0f;
         f = (1.0f - t) * 1.5707963705062866f + t * f;
         if (c == 0) {
-            s->warpFrames = n;
-            s->warpPhase = 1;
+            s->gridTimer = n;
+            s->gridState = 1;
         }
         break;
     }
     case 1: {
-        int c = s->warpFrames;
+        int c = s->gridTimer;
         int n = 50;
         float t;
 
@@ -43,7 +43,7 @@ void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1)
         if (c == 0) {
             op_func_after_ot3d_free(g_warp_grid_hook_id);
             g_warp_grid_hook_id = -1;
-            s->warpPhase++;
+            s->gridState++;
         }
         break;
     }

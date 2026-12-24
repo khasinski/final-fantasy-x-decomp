@@ -6,11 +6,10 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "reels_slot.h"
-typedef unsigned long u64;
 
 extern s32 g_reel_stop_bounce_offsets[];
 extern s32 g_effect_id;
-extern SlotMgr g_reels_slot;
+extern ReelsSlot g_reels_slot;
 extern u8 g_tex_se_oef2_data[];
 
 extern void MsSetReelResult(s32, u8 *, float, float);
@@ -24,7 +23,7 @@ extern void TOBtlClearLimitTimer(void);
 extern float TOBtlGetLimitTimerNowTime(void);
 extern void TOBtlStartWakkaSuccessAnm(void);
 extern s32 TOBtlGetWakkaSuccessAnmStatus(void);
-extern void reels_slot_group_init(SlotMgr *);
+extern void reels_slot_group_init(ReelsSlot *);
 extern void effect_se_play(void *, s32, s32, s32);
 extern s32 effect_controller_get_trig_hist(s32);
 extern float curve_blend_5pt(float, float, float, float, float, float);
@@ -55,18 +54,18 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
         case 1:
             r->timer--;
             if (r->timer <= 0) {
-                r->speed = grp->speed;
+                r->speed = grp->spinSpeed;
                 r->state = 2;
             } else {
                 s32 d = 20;
-                r->speed = (grp->speed * (d - r->timer)) / d;
+                r->speed = (grp->spinSpeed * (d - r->timer)) / d;
             }
             r->pos -= r->speed;
             break;
         case 2:
             {
                 s32 trig = 0;
-                if (grp->stopped == i) {
+                if (grp->nextStop == i) {
                     s32 pad = effect_controller_get_trig_hist(0);
                     float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
@@ -114,7 +113,7 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
     }
 
     if (stopped == 1) {
-        grp->stopped++;
+        grp->nextStop++;
     }
     return done >= 3;
 }
@@ -145,8 +144,8 @@ s32 reels_slot_group_check_match(ReelGroup *grp) {
     return match;
 }
 
-s32 reels_slot_group_step(SlotMgr *mgr) {
-    ReelGroup *grp = &mgr->groups[mgr->cur_idx];
+s32 reels_slot_group_step(ReelsSlot *slot) {
+    ReelGroup *grp = &slot->groups[slot->current];
     s32 ret = 0;
 
     switch (grp->state) {
@@ -197,7 +196,7 @@ s32 reels_slot_group_step(SlotMgr *mgr) {
         grp->timer--;
         if (grp->timer <= 0) {
             grp->visible = 0;
-            grp->resultFrames = 8;
+            grp->resultFade = 8;
             grp->x = 0xB5;
             grp->state = 4;
         } else {
@@ -214,20 +213,20 @@ s32 reels_slot_group_step(SlotMgr *mgr) {
 }
 
 s32 reels_slot_update(void) {
-    SlotMgr *mgr = &g_reels_slot;
+    ReelsSlot *slot = &g_reels_slot;
 
-    switch (mgr->state) {
+    switch (slot->state) {
     case 0:
-        reels_slot_group_init(mgr);
-        mgr->state = 1;
+        reels_slot_group_init(slot);
+        slot->state = 1;
         break;
     case 1:
-        if (reels_slot_group_step(mgr) == 1) {
-            mgr->cur_idx++;
-            if (mgr->cur_idx < mgr->count) {
-                mgr->state = 0;
+        if (reels_slot_group_step(slot) == 1) {
+            slot->current++;
+            if (slot->current < slot->count) {
+                slot->state = 0;
             } else {
-                mgr->state = 2;
+                slot->state = 2;
             }
         }
         break;
@@ -244,7 +243,7 @@ s32 reels_slot_update(void) {
 
 void reels_slot_commit_result(void) {
     u8 res[12];
-    SlotMgr *mgr = &g_reels_slot;
+    ReelsSlot *slot = &g_reels_slot;
     ReelGroup *g;
     u8 *p;
     s32 i, j;
@@ -253,16 +252,16 @@ void reels_slot_commit_result(void) {
         res[i] = 0xFF;
     }
 
-    g = mgr->groups;
-    for (i = 0; i < mgr->count; i++, g++) {
+    g = slot->groups;
+    for (i = 0; i < slot->count; i++, g++) {
         Reel *r = g->reels;
-        s32 idx = mgr->reelSet[i] * 3;
+        s32 idx = slot->reelSets[i] * 3;
         for (j = 0; j < 3; j++, r++, idx++) {
             res[idx] = reels_slot_get_symbol(r);
         }
     }
 
-    MsSetReelResult(g_effect_id, res, mgr->groups[0].timeLeft, 20.0f);
+    MsSetReelResult(g_effect_id, res, slot->groups[0].timeLeft, 20.0f);
 }
 
 void effect_gs_set_test_always(void) {

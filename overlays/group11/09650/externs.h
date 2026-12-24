@@ -3,7 +3,6 @@
 
 /* Shared extern declarations for overlay container 09650. */
 extern int g_effect_id;
-extern unsigned char *g_scene_work;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 

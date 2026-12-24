@@ -95,7 +95,7 @@ static inline u64 *draw_strip_l(u64 *p, int x, int y, int h, u16 *arr, u32 col, 
     return q;
 }
 
-u8 *MenuDraw_CurvedBox(u8 *p_in, int flags, TkBoxParam *s)
+GsAdPacket *MenuDraw_CurvedBox(GsAdPacket *p_in, int flags, TkBoxParam *s)
 {
     u64 *p = (u64 *)p_in;
     u32 c0 = s->c0;
@@ -167,7 +167,7 @@ u8 *MenuDraw_CurvedBox(u8 *p_in, int flags, TkBoxParam *s)
     last = p;
     p = draw_hline(p, x0, y1, (x1 - x0) + 16, c1, c0);
     *last |= 0x8000;
-    return (u8 *)p;
+    return (GsAdPacket *)p;
 }
 
 u64 *MenuDraw_Line(u64 *p, int x, int y, int w, u32 c0, u32 c1)

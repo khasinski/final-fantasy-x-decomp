@@ -964,34 +964,29 @@ typedef float R778Mat[16] __attribute__((aligned(16)));
 /* frustum test of one node; returns the distance, or -1 when it is outside */
 static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float *r, float *rad)
 {
-    register float nx __asm__("$f1");
+    float dist, nx, ny;
+
     YIR_CULL_XFORM(pos, rad, sc, c, r);
     if (c[2] + r[3] < 0.0f) {
         return -1.0f;
     }
-    {
-        nx = -c[0];
-
-        if (r[3] < _r778_g_YiFrustumNegCosX * (_r778_g_YiFrustumRatioX * c[2] + nx)) {
-            return -1.0f;
-        }
+    nx = -c[0];
+    dist = _r778_g_YiFrustumNegCosX * (_r778_g_YiFrustumRatioX * c[2] + nx);
+    if (r[3] < dist) {
+        return -1.0f;
     }
-    {
-        nx = -c[1];
-
-        if (r[3] < _r778_g_YiFrustumNegCosY * (_r778_g_YiFrustumRatioY * c[2] + nx)) {
-            return -1.0f;
-        }
+    ny = -c[1];
+    dist = _r778_g_YiFrustumNegCosY * (_r778_g_YiFrustumRatioY * c[2] + ny);
+    if (r[3] < dist) {
+        return -1.0f;
     }
     YIR_VF5_LENGTH(dv);
     return dv[0];
 }
 
-/* DEBT(FAKE): ent[idx].w9C / .w98 read through plain pointer arithmetic; the member access adds the
- * constant in two parts ((s + idx * 0xC0 + 0x68000) + 0x85C), the target adds 0x6885C as one constant.
- * The reads are so that the two loads keep their order in the scheduler (the fields are plain u32). */
-#define R778_W9C(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x6885C)) /* DEBT(FAKE): plain work-area word; keeps the access in place */
-#define R778_W98(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x68858)) /* DEBT(FAKE): plain work-area word; keeps the access in place */
+/* DEBT(FAKE): the fields are plain u32. The cast keeps the read of w98 behind the read of w9C. The nearest form without
+ * it, an inline getter, reads w98 first in one of the two places; 30 instructions differ in both together. */
+#define R778_IN_ORDER(field) (*(volatile u32 *)&(field))
 
 void yiRender_draw(void *p, int v)
 {
@@ -1002,9 +997,9 @@ void yiRender_draw(void *p, int v)
     R778Vec c;
     R778Mat m50;
     R778Mat m90;
-    R778Mat mD0; /* DEBT(FAKE): mD0 and v150 are never used; they only reserve the frame slots the original has */
+    R778Mat mD0; /* DEBT(PADDING): never used; the frame has 0x40 unused bytes between m90 and m110 */
     R778Mat m110;
-    R778Vec v150;
+    R778Vec v150; /* DEBT(PADDING): never used; the frame has 0x10 unused bytes in front of dv */
     R778Vec dv;
     R778Sys *s = (R778Sys *)p;
     R778Node *head;
@@ -1108,8 +1103,8 @@ void yiRender_draw(void *p, int v)
                     } else {
                         r778_ref(s, s->pkt67C80, 5);
                     }
-                    prm[2] = R778_W9C(s, node->h34);
-                    prm[3] = R778_W98(s, node->h34);
+                    prm[2] = R778_IN_ORDER(s->ent[node->h34].w9C);
+                    prm[3] = R778_IN_ORDER(s->ent[node->h34].w98);
                     yiRender_addUnpackBlock(s, 5, prm, 1);
                     last = node->h34;
                     r778_ref(s, &s->ent[last], 5);
@@ -1239,8 +1234,8 @@ void yiRender_draw(void *p, int v)
             } else {
                 prm[0] = 0;
             }
-            prm[2] = R778_W9C(s, node->h34);
-            prm[3] = R778_W98(s, node->h34);
+            prm[2] = R778_IN_ORDER(s->ent[node->h34].w9C);
+            prm[3] = R778_IN_ORDER(s->ent[node->h34].w98);
             yiRender_addUnpackBlock(s, 5, prm, 1);
             if (last != node->h34) {
                 last = node->h34;
@@ -1273,7 +1268,7 @@ void yiRender_draw(void *p, int v)
             } else {
                 prm[0] = 0;
             }
-            prm[3] = R778_W98(s, node->h34);
+            prm[3] = R778_IN_ORDER(s->ent[node->h34].w98);
             yiRender_addUnpackBlock(s, 5, prm, 1);
             if (last != node->h34) {
                 last = node->h34;

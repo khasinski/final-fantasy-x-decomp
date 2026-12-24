@@ -108,7 +108,6 @@ void seeded_trail_draw_haze(SeededTrail *tr, EffectVec *basis, EffectVec *curPos
             }
             MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
             sceVu0SubVector(&diff, &tr->position[prev], &p0);
-            /* DEBT(FAKE): Handwritten template uses mtc1 to control the emitted instructions. */
             VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
             if (idx < 0) {

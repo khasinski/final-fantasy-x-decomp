@@ -262,7 +262,7 @@ void TOMakePktMovieFont1612(TextItem *it, TOGlyphInfo *ci)
     TextItem tmp = *it;
 
     tmp.box.y0++;
-    switch (it->f12) {
+    switch (it->fontMode) {
     case 1:
         TOMakePktMovieFont1612Edge(it, ci);
         TOMakePktMovieFont1612Edge(&tmp, ci);
@@ -293,7 +293,7 @@ void TOMakePktMovieFont1612Font(TextItem *it, TOGlyphInfo *ci)
     int row;
 
     GIF_AD(0x90AB400000008001UL, 0x00043431EEEEUL);
-    row = it->f13 & 0xF;
+    row = it->clut & 0xF;
     if (row >= 8) {
         col = 0x2EBC;
         row -= 8;
@@ -326,7 +326,7 @@ void TOMakePktMovieFont1612Edge(TextItem *it, TOGlyphInfo *ci)
 
     GIF_AD(0x5000400000008001UL, 0x1EEEEUL);
     GIF_AD(0x2005D7869D308000UL | ci->tbp, 6);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->clut, 0), 6);
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->clut >> 4) << 1) + ci->clut, 0), 6);
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsWords4(0x80, 0x80, 0x80, 0x28);
@@ -342,7 +342,7 @@ void TOMakePktMovieFont1612Edge(TextItem *it, TOGlyphInfo *ci)
 
 void TOMakePktFont1612(TextItem *it, TOGlyphInfo *ci)
 {
-    switch (it->f12) {
+    switch (it->fontMode) {
     case 1:
         TOMakePktFont1612Edge(it, ci);
         TOMakePktFont1612Font(it, ci);
@@ -370,7 +370,7 @@ void TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *ci)
     GIF_CUR()->ul64[0] = 0x70AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EE;
     GIF_NEXT();
-    pal = it->f13 & 0xF;
+    pal = it->clut & 0xF;
     if (pal >= 8) {
         cbp = 0x2EBC;
         pal -= 8;
@@ -393,7 +393,7 @@ void _TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *ci)
     GIF_CUR()->ul64[0] = 0x70AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EE;
     GIF_NEXT();
-    pal = it->f13 & 0xF;
+    pal = it->clut & 0xF;
     if (pal >= 8) {
         cbp = 0x2EBC;
         pal -= 8;
@@ -412,7 +412,7 @@ void TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
 {
     GIF_AD(0x70AB400000008001UL, 0x043431EEUL);
     GIF_AD(0x4005D7869D308000UL | ci->tbp, 6);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EBC, 0, 0, ((it->f13 >> 4) << 1) + ci->clut, 0), 6);
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EBC, 0, 0, ((it->clut >> 4) << 1) + ci->clut, 0), 6);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_CUR()->ui32[0] = (ci->u0 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->v0 << 4) + 8;
@@ -429,7 +429,7 @@ void _TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
 {
     GIF_AD(0xA0AF400000008001UL, 0x43431EEEEEUL);
     GIF_AD(0x4005D7869D308000UL | ci->tbp, 6);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EBC, 0, 0, ((it->f13 >> 4) << 1) + ci->clut, 0), 6);
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EBC, 0, 0, ((it->clut >> 4) << 1) + ci->clut, 0), 6);
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 1);
     TOGsTEX1(0, 0, 1, 0, 0, 0, 0);
@@ -451,7 +451,7 @@ void TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *ci)
 
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
     GIF_AD(0x2005D7869D308000UL | ci->tbp, 6);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->clut, 0), 6);
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->clut >> 4) << 1) + ci->clut, 0), 6);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
@@ -470,7 +470,7 @@ void _TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *ci)
 
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
     GIF_AD(0x2005D7869D308000UL | ci->tbp, 6);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->clut, 0), 6);
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->clut >> 4) << 1) + ci->clut, 0), 6);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
@@ -487,7 +487,7 @@ void TOMakePktFontLItalicFont(TextItem *it, TOGlyphInfo *ci)
     int row;
 
     GIF_AD(0xB0AA400000008001UL, 0x0434343431EEUL);
-    row = it->f13 & 0xF;
+    row = it->clut & 0xF;
     if (row >= 8) {
         col = 0x2EBC;
         row -= 8;
@@ -513,7 +513,7 @@ void TOMakePktFontLItalicEdge(TextItem *it, TOGlyphInfo *ci)
 
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
     GIF_AD(0x2005D7869D308000UL | ci->tbp, 6);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->clut, 0), 6);
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->clut >> 4) << 1) + ci->clut, 0), 6);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x80AE40000000800AUL, 0x43434343UL);
     for (i = 0; i < 10; i++) {

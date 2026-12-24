@@ -4,7 +4,7 @@
 #include "externs.h"
 
 extern void ego_death_subpart_task(EgoTaskCall *);
-extern void ego_death_sprite_batch_start(void *, void *);
+extern void ego_death_sprite_batch_start(DeathSprites *, EgoChr *);
 
 void ego_death_subpart_start(DeathSubpart *part, EgoChr *character, EgoStdMat *parent) {
     EgoFloat4 inverse[4];
@@ -24,7 +24,7 @@ void ego_death_subpart_start(DeathSubpart *part, EgoChr *character, EgoStdMat *p
     ego_std_mat_init(&part->transform, &g_scene_root, parent, &part->position, &g_root_rot, &part->scale);
     ego_chr_set_org_mtx(character, &part->transform);
 
-    ego_death_sprite_batch_start(part->sprites, character);
+    ego_death_sprite_batch_start(&part->sprites, character);
 
     part->source = character;
     part->originX = part->position.v.x;

@@ -1,4 +1,4 @@
-#include "ego.h"
+#include "p6_node.h"
 
 typedef struct EgoChrMat2 EgoChrMat2;
 struct EgoChrMat2 {
@@ -35,6 +35,7 @@ void EgoChrMat2_init(Arg2580 *a)
 {
     EgoChrMat2 *a2 = a->obj;
     EgoChrMat2 *v1 = a->parent;
+    void *p08;
 
     a2->b1A = 0xFF;
     a2->head = a2;
@@ -52,18 +53,12 @@ void EgoChrMat2_init(Arg2580 *a)
         v1->head = a2;
         v1->h18++;
     }
-    {
-        void *p08 = a->p08;
-        u32 *r790 = &g_root_mat;
-        EgoClass *r1490 = &g_ego_chr_mat2_class;
-        a2->b14C = 0;
-        __asm__("" : "+r"(r1490)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        a2->p12C = r790;
-        /* DEBT(ORDER): A direct assignment lets EE GCC reorder the p12C and p150 stores. */
-        __builtin_memcpy(&a->obj->klass, &r1490, sizeof(r1490));
-        a2->w140 = 0;
-        a2->w148 = 0;
-        a2->w144 = 0.0f;
-        a2->p150 = p08;
-    }
+    p08 = a->p08;
+    a2->b14C = 0;
+    a2->p12C = &g_root_mat;
+    ((EgoNode *)a->obj)->klass = &g_ego_chr_mat2_class;
+    a2->p150 = p08;
+    a2->w148 = 0;
+    a2->w144 = 0.0f;
+    a2->w140 = 0;
 }

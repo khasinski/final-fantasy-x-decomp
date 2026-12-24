@@ -2,6 +2,7 @@
 #include "effect_script.h"
 #include "common.h"
 #include "externs.h"
+#include "scene.h"
 #include "vu0.h"
 
 static inline void copy_vec(void *dst, void *src)
@@ -25,7 +26,7 @@ extern int effect_script_run(EffectScript *);
 
 void dark_yojimbo_summon_script_task(void *a0)
 {
-    DarkYojimboWork *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
     int r;
 
     shape_draw_work_reset();
@@ -33,8 +34,8 @@ void dark_yojimbo_summon_script_task(void *a0)
     r = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
     if (r == 0) {
-        copy_vec(&s->casterMatrix.r[3], &s->casterPosition);
-        copy_vec(&s->gateMatrix.r[3], &s->gatePosition);
+        copy_vec(s->casterMatrix[3], s->casterPosition);
+        copy_vec(s->gateMatrix[3], s->gatePosition);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_motion_seq_update(&g_gate_motion_seq);
         effect_camera_update_all();
@@ -47,9 +48,9 @@ void dark_yojimbo_summon_script_task(void *a0)
 
 void yojimbo_summon_particle_task(void)
 {
-    DarkYojimboWork *s = g_scene_work;
+    YojimboScene *s = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s->finished == 1) {
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && s->finished == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }

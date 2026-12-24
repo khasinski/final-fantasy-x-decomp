@@ -4,7 +4,7 @@
 
 enum { BEAM_HITS = 10 };
 
-/* The energy ray with its two tasks (the object of scene_54a0.inc.c). */
+/* The energy ray with its two tasks: EnergyRayBeam of scene_54a0.inc.c and of 09194/energy_ray.h, up to the hit times. */
 typedef struct {
     u8 pad0000[0x400];
     EgoTask damageTask;             /* 0x0400 */
@@ -27,23 +27,23 @@ typedef struct {
     int hits;                       /* 0x2C94 */
     float damageTime;               /* 0x2C98 */
     float nextHitTime;              /* 0x2C9C */
-} EnergyRayBeam;
+} EnergyRayDamageBeam;
 
 #if defined(__R5900__)
-typedef char EnergyRayBeamLayout[
-    offsetof(EnergyRayBeam, emitter.samples) == 0x460 && offsetof(EnergyRayBeam, laser.gapOpacity) == 0xE78 &&
-    offsetof(EnergyRayBeam, hitScale) == 0xEA0 && offsetof(EnergyRayBeam, hitPos) == 0x27A0 &&
+typedef char EnergyRayDamageBeamLayout[
+    offsetof(EnergyRayDamageBeam, emitter.samples) == 0x460 && offsetof(EnergyRayDamageBeam, laser.gapOpacity) == 0xE78 &&
+    offsetof(EnergyRayDamageBeam, hitScale) == 0xEA0 && offsetof(EnergyRayDamageBeam, hitPos) == 0x27A0 &&
 #ifdef ENERGY_RAY_SHORT
-    offsetof(EnergyRayBeam, hits) == 0x2B44 ? 1 : -1];
+    offsetof(EnergyRayDamageBeam, hits) == 0x2B44 ? 1 : -1];
 #else
-    offsetof(EnergyRayBeam, hits) == 0x2C94 ? 1 : -1];
+    offsetof(EnergyRayDamageBeam, hits) == 0x2C94 ? 1 : -1];
 #endif
 #endif
 
 /* Every 0.1 s one hit: particles where the ray touched something, and the damage number after the fifth. */
 void SHARED_FN(EgoTaskCall *call)
 {
-    EnergyRayBeam *beam = call->context;
+    EnergyRayDamageBeam *beam = call->context;
 
     if (g_update_paused != 0) {
         return;

@@ -36,7 +36,6 @@ typedef char SparkDeathSceneLayout[
 
 extern s32 Ch_EffectGetEffectLevel(struct Chr *chr);
 extern void Ch_EffectSetEffectLevel(struct Chr *, int);
-extern void ego_rise_and_drift_start(EgoRiseAndDrift *, EgoStdMat *);
 extern void ego_spark_shower_start(EgoSparkShower *, EgoChr *);
 extern void ego_actor_motion_start(EgoActorMotion *, EgoChr *);
 

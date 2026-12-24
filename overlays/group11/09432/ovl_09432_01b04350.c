@@ -1,5 +1,7 @@
 #include "ego_spark.h"
 
+enum { PARTICLE_DONE = 4 };     /* the name is guessed */
+
 /* Frees a spark when its particle is over. */
 void ego_spark_cleanup_task(EgoTaskCall *call)
 {
@@ -8,7 +10,7 @@ void ego_spark_cleanup_task(EgoTaskCall *call)
     if (spark->state != 0) {
         return;
     }
-    if (spark->part.flags & 4) {
+    if (spark->part.flags & PARTICLE_DONE) {
         ego_vec_detach(&spark->position);
         ego_vec_free(&spark->position);
         ego_vec_detach(&spark->scale);

@@ -368,8 +368,8 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 /* the two slots of idx, addressed as entries of one flat array */
                 g_OpusHandlePool.tex[0][idx * 2] = 0;
                 g_OpusHandlePool.clut[0][idx * 2] = 0;
-                g_OpusHandlePool.tex[0][idx * 2 | 1] = 0;
-                g_OpusHandlePool.clut[0][idx * 2 | 1] = 0;
+                g_OpusHandlePool.tex[0][idx * 2 + 1] = 0;
+                g_OpusHandlePool.clut[0][idx * 2 + 1] = 0;
             }
         }
         p += 2;
@@ -668,7 +668,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x4000:
-        op_gs_loadImage((const OpImageTransfer *)&p[2], (u8 *)((uptr)p[1] << 16));
+        op_gs_loadImage(&p[2], (u8 *)((uptr)p[1] << 16));
         p += 9;
         break;
     case 0x5000:

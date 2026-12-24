@@ -2,7 +2,11 @@
 
 extern void MsScreenOffset(float, float);
 
+static __inline__ int set_screen_offset_ret(float x, float y) {
+    MsScreenOffset(x, y);
+    return 0;
+}
+
 void effect_clear_screen_offset(void) {
-    MsScreenOffset(0.0f, 0.0f);
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    set_screen_offset_ret(0.0f, 0.0f);
 }
