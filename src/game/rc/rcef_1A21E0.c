@@ -332,9 +332,8 @@ float rcefTargetGetHeight(s32 arg0) {
 
 void rcefGetTargetCenter(float *dst)
 {
-    /* DEBT(ORDER): delay slot of jr $ra */
-    VU0_COPY_VEC_VF31(dst, g_RcefTargetCenter);
-    MIPS_NOP();
+    VU0_LQC2(31, 0, g_RcefTargetCenter);
+    VU0_SQC2_NR(31, 0, dst);
 }
 
 int rcefIsBattle(void)
@@ -440,22 +439,20 @@ void rcefBindEffDrawOff(Chr *arg0) {
 
 void rcefScaleMatrix100(float *matrix)
 {
-    u32 scale = 0x42C80000; /* 100.0f */
+    float scale = 100.0f;
 
     RC_VEC3_SCALE_INPLACE(matrix, scale);
     RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
     RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
 void rcefScaleMatrix001(float *matrix)
 {
     float scale = 0.01f;
 
-    RC_VEC3_SCALE(matrix, matrix, scale);
-    RC_VEC3_SCALE(matrix + 4, matrix + 4, scale);
-    RC_VEC3_SCALE(matrix + 8, matrix + 8, scale);
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+    RC_VEC3_SCALE_INPLACE(matrix, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
 }
 
 void rcMat4fSetScale001(float *p) {

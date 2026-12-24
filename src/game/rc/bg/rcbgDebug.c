@@ -771,12 +771,11 @@ void rcCalcPersMatrix(void *a, void *b) {
 
 void rcbgScaleMatrix100(float *matrix)
 {
-    u32 scale = 0x42C80000; /* 100.0f */
+    float scale = 100.0f;
 
     RC_VEC3_SCALE_INPLACE(matrix, scale);
     RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
     RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw) {

@@ -3,7 +3,9 @@
 
 /* More vector operations of the rc library (rcbg, rcef, rcfx), next to RC_VEC3_* in vu0.h: one asm block each on $vf31/$vf30.
  * They are macros and name their sources before the destination, both for the register allocation of the PS2 build.
- * A scale factor is a float or an integer that holds the bits of one. */
+ * A scale factor is a float or an integer that holds the bits of one.
+ * RC_VEC3_SCALE_INPLACE is under .set noreorder: at the end of a function the retail code has a nop in the delay slot of jr $ra,
+ * where the assembler would else move the store. */
 
 #include "vu0.h"
 
@@ -35,7 +37,8 @@
     __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tvsub.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%2)" \
                      : : "r"(a), "r"(b), "r"(dst) : "memory")
 #define RC_VEC3_SCALE_INPLACE(v, s) \
-    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)" \
+    __asm__ volatile(".set noreorder\n\tlqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\t" \
+                     "sqc2 $vf31, 0(%0)\n\t.set reorder" \
                      : : "r"(v), "r"(s) : "memory")
 #define RC_VEC3_SCALE_F(dst, src, f, i) \
     __asm__ volatile("mfc1 %0, %1\n\tlqc2 $vf31, 0(%2)\n\tqmtc2.ni %0, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\t" \
