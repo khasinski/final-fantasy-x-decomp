@@ -105,7 +105,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     float width, height;
     int remaining;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -200,7 +200,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     p->d[0] = 1;
     p->d[1] = 0x45;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     alpha = (u64)fix << 32;
     color[0] = 0x80;
@@ -374,7 +374,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
                 CORNER(2, 24);
                 p += 3;
                 if (++cnt >= 1) {
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                     sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
                     cnt = 0;
                     info = (info + 1) & 1;
@@ -390,7 +390,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
             pkt->q = 0;
             pkt->w[0] = (cnt * 12) | 0x70000000;
             cnt = 0;
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
             info = (info + 1) & 1;
             p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
@@ -401,7 +401,7 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
         }
     }
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000002;
@@ -413,5 +413,5 @@ void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fi
     p->d[0] = 0;
     p->d[1] = 0x45;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

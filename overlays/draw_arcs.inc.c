@@ -53,7 +53,7 @@ extern u32 g_OpDrawStats[];
 extern float eff_sin_t[]; /* eff_sin_t */
 extern void *op_spr_alloc(s32 size);
 extern void op_spr_free(s32 size);
-extern u32 func_002DA610(s32, s32);
+extern u32 sceGsSyncPath(s32, s32);
 
 /* Finalize the GIF packet and submit its DMA chain. Full buffers alternate between scratch pages. */
 #define FLUSH_ARCS(swap_buffers) { \
@@ -94,9 +94,9 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     *(u32 *)(buf->data + 32) = effect[0xC2];
     *(u32 *)(buf->data + 36) = effect[0xC3];
     *(u_long64 *)(buf->data + 40) = 0x42;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(buf));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     p = (u8 *)&buf->point_tag;
     ((u_long64 *)p)[0] = 0x2024400000000001UL;
     ((u_long64 *)p)[1] = 0x41;

@@ -58,7 +58,7 @@ void munch_suction_par_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
     o->pos[0] = 5.0f;
     o->pos[1] = 0.0f;
@@ -72,7 +72,7 @@ void munch_suction_par_seq(W3Task *t)
     o->scale[1] = 0.08f;
     o->scale[2] = 0.08f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, munch_suction_par_wait_seq);
     rcefTaskWait(t, 6);
 }
@@ -88,7 +88,7 @@ void munch_chew_splash_center_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
     o->pos[0] = 2.0f;
     o->pos[1] = 0.0f;
@@ -102,7 +102,7 @@ void munch_chew_splash_center_seq(W3Task *t)
     o->scale[1] = 0.25f;
     o->scale[2] = 0.25f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -111,7 +111,7 @@ void munch_chew_splash_right_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
     o->pos[0] = 2.0f;
     o->pos[1] = 0.0f;
@@ -125,7 +125,7 @@ void munch_chew_splash_right_seq(W3Task *t)
     o->scale[1] = 0.25f;
     o->scale[2] = 0.25f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -134,7 +134,7 @@ void munch_chew_splash_left_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
     o->pos[0] = 2.0f;
     o->pos[1] = 0.0f;
@@ -148,7 +148,7 @@ void munch_chew_splash_left_seq(W3Task *t)
     o->scale[1] = 0.25f;
     o->scale[2] = 0.25f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -157,7 +157,7 @@ void munch_spit_par_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     o->pos[0] = 5.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = 0.0f;
@@ -170,7 +170,7 @@ void munch_spit_par_seq(W3Task *t)
     o->scale[1] = 0.15f;
     o->scale[2] = 0.15f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -179,7 +179,7 @@ void munch_bounce_splash_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 0);
     rcefObjSetMode(o, 32);
     o->pos[0] = 0.0f;
     o->pos[1] = -1.5f;
@@ -189,7 +189,7 @@ void munch_bounce_splash_seq(W3Task *t)
     o->scale[1] = 0.15f;
     o->scale[2] = 0.15f;
     o->scale[3] = 0.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 3);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -197,8 +197,8 @@ void munch_bounce_splash_seq(W3Task *t)
 void munch_target_swallow_init_seq(W3Task *t)
 {
     float dir[4];
-    int caster = D_00313CB0.caster;
-    int target = D_00313CB0.targets[0];
+    int caster = g_RcefMainCtx.caster;
+    int target = g_RcefMainCtx.targets[0];
     int ki;
     float s;
 
@@ -226,9 +226,9 @@ void munch_target_hold_and_spit_seq(W3Task *t)
     float rot[4];
     float c0[4];
     float c1[4];
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
     Chr *chr = rcefGetChrHandle(caster);
-    int target = D_00313CB0.targets[0];
+    int target = g_RcefMainCtx.targets[0];
     int idx = rcefGetChrElemNo(target, 6);
     int ki;
 
@@ -300,7 +300,7 @@ void munch_target_bounce_seq(W3Task *t)
 {
     float m[16];
     float rot[4];
-    int target = D_00313CB0.targets[0];
+    int target = g_RcefMainCtx.targets[0];
     int ki;
 
     VEC3_ADD(&g_target_velocity, &g_target_velocity, g_target_accel);
@@ -313,7 +313,7 @@ void munch_target_bounce_seq(W3Task *t)
         if (g_target_seq_counter == 0) {
             rcefSetDamage(target, 2);
         }
-        rcefMainCreateTask(&D_00313CB0, munch_bounce_splash_seq);
+        rcefMainCreateTask(&g_RcefMainCtx, munch_bounce_splash_seq);
         g_target_seq_counter++;
         if (g_target_seq_counter >= 3) {
             g_target_seq_counter = 0;
@@ -336,7 +336,7 @@ void munch_target_bounce_seq(W3Task *t)
 
 void munch_target_recover_seq(W3Task *t)
 {
-    int target = D_00313E50;
+    int target = g_RcefMainFirstTarget;
 
     MsSetChrPos_thunk(target, g_target_base_mtx_pos);
     rcefResetChrBaseMatrix(target);
@@ -350,7 +350,7 @@ void munch_target_clut_fade_seq(W3Task *t)
     float c1[4];
     float c2[4];
     float c3[4];
-    int target = D_00313E50;
+    int target = g_RcefMainFirstTarget;
 
     if (g_target_color_status == 0) {
         float f;

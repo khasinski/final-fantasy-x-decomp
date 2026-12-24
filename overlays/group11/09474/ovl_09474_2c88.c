@@ -76,6 +76,6 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     draw.localMatrix = mat_ptr;
 
     op1_mdc_draw(g_yuna_mdc, mdcRequest(&draw), mat_ptr, m2, m1);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     effect_target_set_texture_base(0, -1, -1);
 }

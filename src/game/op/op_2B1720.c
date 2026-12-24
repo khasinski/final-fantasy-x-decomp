@@ -26,7 +26,7 @@ void op_debug_reset(void)
     D_007649A1 = 0;
 }
 
-void func_002B17C8(void) {
+void op_effect_callback08_stub(void) {
 }
 
 extern s16 g_OpEffectRunBeforeTime;
@@ -36,13 +36,13 @@ extern s16 g_OpEffectRunBeforeTime;
 void op_effect_run_before(void)
 {
     u16 t0 = EE_T0_COUNT;
-    HwRegs2008250 *v = &D_2008250;
+    HwRegs2008250 *v = &g_OpDebugControls;
     OpusPool *o;
 
     if (g_OpDebugMode != 0 && v->b2 != 0) {
         func_002B4280(v->h42 << 8);
     }
-    o = D_0054D5E8[0];
+    o = g_OpusPools[0];
     if (o->packetBase != 0) {
         o->packetCursor = o->packetBase;
         g_OpEffectPacketEnd = 0;
@@ -74,11 +74,11 @@ void op_effect_run_after(void)
     op_oef2_tex_clut_cue_loop();
     op_oef2_tex_clut_ovl_trans(0xFFFFFFFF);
     op_oef2_sound_cue_loop();
-    v = &D_2008250;
+    v = &g_OpDebugControls;
     if (g_OpDebugMode != 0 && v->b2 != 0) {
         func_002B4280(v->h42 << 8);
     }
-    o = D_0054D5E8[0];
+    o = g_OpusPools[0];
     if (o->packetBase == 0) {
         o->packetCursor = g_OpEffectPacketCursor;
         g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + 0xF0000;
@@ -87,7 +87,7 @@ void op_effect_run_after(void)
     MsCopyScreenMatrix(g_OpScreenMatrix);
     opu_main_host(0, 1);
     opp_main(0);
-    o = D_0054D5E8[0];
+    o = g_OpusPools[0];
     if (o->packetBase == 0) {
         g_OpEffectPacketCursor = o->packetCursor;
     }
@@ -98,12 +98,12 @@ void op_effect_run_after(void)
     }
 }
 
-void func_002B19C0(void) {
+void op_effect_callback3c_stub(void) {
 }
 
 void opu_run_battle_host(void)
 {
-    OpusPool *o = D_0054D5E8[0];
+    OpusPool *o = g_OpusPools[0];
 
     if (o->packetBase == 0) {
         o->packetCursor = g_OpEffectPacketCursor;
@@ -126,7 +126,7 @@ void op_part_fp_init(ScriptSub *o)
     m->grp = DISC_PTR(struct T6_LtGrp, c->grp);
     g_PppCurrentHeapMgr = m;
     if (op_part_init_check(c) == 0) {
-        _pppInitData(c, D_0036F210);
+        _pppInitData(c, g_pppPropOps);
     }
 }
 
@@ -187,7 +187,7 @@ int op_part_run(ScriptSub *o)
     return r;
 }
 
-void func_002B1CF0(void) {
+void op_part_callback4c_stub(void) {
 }
 
 void opu_free_all_pobjects(int unused)

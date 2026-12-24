@@ -27,7 +27,7 @@ void mortar_shell_arc_par_task(W3Task *t)
     int n = 60;
     int i;
     int clear;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefGetChrPosOpt(caster, 6, p);
     rcefGetChrMatrixOpt(caster, 6, m);
@@ -42,11 +42,11 @@ void mortar_shell_arc_par_task(W3Task *t)
     c[2] = z;
     c[1] = z;
     c[0] = z;
-    for (i = 0; i < D_00313CB0.target_count; i++) {
-        rcefGetChrPosOpt(D_00313CB0.targets[i], 0, tmp);
+    for (i = 0; i < g_RcefMainCtx.target_count; i++) {
+        rcefGetChrPosOpt(g_RcefMainCtx.targets[i], 0, tmp);
         VEC3_ADD(c, c, tmp);
     }
-    VEC3_SCALE(c, c, 1.0f / (float)D_00313CB0.target_count);
+    VEC3_SCALE(c, c, 1.0f / (float)g_RcefMainCtx.target_count);
     VEC3_SUB(a, c, p);
     /* The original keeps this zero in s7 across the effect setup calls. */
     /* DEBT(FAKE): Handwritten template uses move to control the emitted instructions. */
@@ -61,7 +61,7 @@ void mortar_shell_arc_par_task(W3Task *t)
     a[1] -= thirty * h;
     g[2] = 0;
     g[3] = 0;
-    rcefMainCreateTask(&D_00313CB0, mortar_smoke_trail_emitter_task);
+    rcefMainCreateTask(&g_RcefMainCtx, mortar_smoke_trail_emitter_task);
     o->pos[0] = p[0];
     o->pos[1] = p[1];
     o->pos[2] = p[2];
@@ -78,7 +78,7 @@ void mortar_shell_arc_par_task(W3Task *t)
     o->scale[0] = 0.26f;
     o->scale[1] = 0.26f;
     o->scale[2] = 0.26f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     {
         /* DEBT(REG): Keep held in $23 for the value clear. */

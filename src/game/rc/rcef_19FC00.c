@@ -87,7 +87,7 @@ void rcefMainSetEnv2(RcefMainCtx *o)
 
 extern float g_pppCameraMatrix[16];
 extern float g_pppScreenMatrix[16];
-extern float D_00313EF0[16];
+extern float g_RcefInvCameraRotMatrix[16];
 void MsEffectTerminate(int key);
 
 void rcefScreenShake(RcefMainCtx *o);
@@ -100,9 +100,9 @@ void rcefMainProcRunAfter(RcefMainCtx *o)
     g_PppCurrentHeapMgr = o->heap;
     MsCopyCameraMatrix(g_pppCameraMatrix);
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    sceVu0CopyMatrix(D_00313EF0, g_pppCameraMatrix);
-    D_00313EF0[12] = D_00313EF0[13] = D_00313EF0[14] = 0.0f;
-    sceVu0InversMatrix(D_00313EF0, D_00313EF0);
+    sceVu0CopyMatrix(g_RcefInvCameraRotMatrix, g_pppCameraMatrix);
+    g_RcefInvCameraRotMatrix[12] = g_RcefInvCameraRotMatrix[13] = g_RcefInvCameraRotMatrix[14] = 0.0f;
+    sceVu0InversMatrix(g_RcefInvCameraRotMatrix, g_RcefInvCameraRotMatrix);
     g_pppPacketPtr = o->drawBuffer;
     rcefTaskCtrlProc(&sched->head);
     if (rcefTaskCtrlIsEnd(sched) != 0) {
@@ -245,14 +245,14 @@ int rcbgChrHandleIndex(Chr *chr)
 
 
 void rcefMainColorUpdate(void) {
-    rcefColorUpdate(&D_00313CB0);
+    rcefColorUpdate(&g_RcefMainCtx);
 }
 
 void rcefColorSetManual(int a)
 {
-    D_00313CB0.color.manual = a;
+    g_RcefMainCtx.color.manual = a;
     if (a != 0) {
-        D_00313CB0.color.mode = 3;
+        g_RcefMainCtx.color.mode = 3;
     }
 }
 
@@ -668,7 +668,7 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
         v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
         op_rt_m_yxz((float *)m3, (float *)m3, pRot, v2);
         sceVu0MulMatrix(m0, m3, m0);
-        sceVu0MulMatrix(m0, D_00313EF0, m0);
+        sceVu0MulMatrix(m0, g_RcefInvCameraRotMatrix, m0);
         rot[2] = 0.0f;
     }
     op_rt_m_yxz(o->localMatrix, (float *)m0, pRot, pos);
@@ -1078,11 +1078,11 @@ void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col)
 }
 
 void rcefObjDrawModel(RcefDrawObj *effect);
-void func_001A1BE8(RcefDrawObj *unused);
+void rcefObjDrawStub(RcefDrawObj *unused);
 void rcefObjDraw(RcefDrawObj *arg0) {
     if (arg0->flags & 1) {
         rcefObjDrawModel(arg0);
-        func_001A1BE8(arg0);
+        rcefObjDrawStub(arg0);
     }
 }
 
@@ -1120,7 +1120,7 @@ void rcefObjDrawModel(RcefDrawObj *effect) {
     g_pppPacketPtr = op1_md_draw((OmdH *)effect->model, request);
 }
 
-void func_001A1BE8(RcefDrawObj *unused)
+void rcefObjDrawStub(RcefDrawObj *unused)
 {
 }
 
@@ -1276,14 +1276,14 @@ int rcefTaskCtrlIsEnd(RcefTaskCtrl *s)
 
 void rcefTaskWaitCueIdleSeq(W3Task *t)
 {
-    if (op_et_cue_busy_check(D_00313CB0.eff_id) == 0) {
+    if (op_et_cue_busy_check(g_RcefMainCtx.eff_id) == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
 void rcefTaskWaitMotionLevelSeq(W3Task *t)
 {
-    if (MsEffectMotionLevel(D_00313CB0.eff_id) != 0) {
+    if (MsEffectMotionLevel(g_RcefMainCtx.eff_id) != 0) {
         rcefTaskRetSeqCont(t);
     }
 }

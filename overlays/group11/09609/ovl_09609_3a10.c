@@ -2,7 +2,7 @@
 #include "animated_particle_slot.h"
 
 #include "ovl_resident.h"
-extern u32 D_00307F2C;
+extern u32 g_SgFrameCount;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
@@ -37,7 +37,7 @@ void reels_elem_spawn_fire_particles(float *pos) {
     p->life = 32;
     p->colorDuration = 32;
 
-    if ((D_00307F2C & 3) == 0) {
+    if ((g_SgFrameCount & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p == 0) {
             return;

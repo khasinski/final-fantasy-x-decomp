@@ -69,8 +69,8 @@ void boss_death_seq_start_dissolve(W3Task *t)
     rcefPlaySe(0);
     op_et_bindeff_off_signal(g_caster_chr);
     Ch_EffectSetEffectLevel(g_caster_chr, 0);
-    rcefMainCreateTask(&D_00313CB0, boss_death_motion_74_wait);
-    rcefMainCreateTask(&D_00313CB0, boss_death_chr_dissolve_init);
+    rcefMainCreateTask(&g_RcefMainCtx, boss_death_motion_74_wait);
+    rcefMainCreateTask(&g_RcefMainCtx, boss_death_chr_dissolve_init);
     rcefTaskSetSeq(t, rcef_seq_wait_only_task);
 }
 
@@ -105,14 +105,14 @@ void boss_death_ground_burst_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.caster, 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 0);
     o->pos[0] = 0;
     o->pos[1] = -0.1f;
     o->pos[2] = 0;
     o->pos[3] = 0;
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -126,7 +126,7 @@ void boss_death_outward_spark_par_task(W3Task *t)
     float one = 1.0f;
     float s;
     float h;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     d[0] = (float)rand() * k * 2.0f - one;
     d[1] = -((float)rand() * k) * 0.5f - 0.5;
@@ -156,7 +156,7 @@ void boss_death_outward_spark_par_task(W3Task *t)
     o->vel[1] = q[1];
     o->vel[2] = q[2];
     o->rot[0] = 90.0f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -165,14 +165,14 @@ void boss_death_aura_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.caster, 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 0);
     o->pos[0] = 0;
     o->pos[1] = -10.0f;
     o->pos[2] = 0;
     o->pos[3] = 0;
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.3f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -212,13 +212,13 @@ void boss_death_chr_dissolve_sparks(W3Task *t)
     if (n < 150) {
         if (n < 75) {
             if (n % 12 == 0) {
-                rcefMainCreateTask(&D_00313CB0, boss_death_outward_spark_par_task);
+                rcefMainCreateTask(&g_RcefMainCtx, boss_death_outward_spark_par_task);
             }
         } else if ((n & 7) == 0) {
-            rcefMainCreateTask(&D_00313CB0, boss_death_outward_spark_par_task);
+            rcefMainCreateTask(&g_RcefMainCtx, boss_death_outward_spark_par_task);
         }
     } else {
-        rcefMainCreateTask(&D_00313CB0, boss_death_ground_burst_par_task);
+        rcefMainCreateTask(&g_RcefMainCtx, boss_death_ground_burst_par_task);
         g_dissolve_frame = 0;
         rcefTaskSetSeq(t, boss_death_chr_dissolve_pause);
     }
@@ -242,7 +242,7 @@ void boss_death_chr_dissolve_fade_out(W3Task *t)
 {
     if (g_dissolve_frame < 50) {
         if ((g_dissolve_frame & 7) == 0) {
-            rcefMainCreateTask(&D_00313CB0, boss_death_outward_spark_par_task);
+            rcefMainCreateTask(&g_RcefMainCtx, boss_death_outward_spark_par_task);
         }
     }
     ((u8 *)g_caster_rcef_chr)[0x2B] = (130 - g_dissolve_frame) * 128 / 130;
@@ -263,32 +263,32 @@ void boss_death_chr_dissolve_fade_out(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, boss_death_seq_init_wait_cue);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, boss_death_seq_init_wait_cue);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini(&D_00313CB0);
+    rcefMainFini(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 

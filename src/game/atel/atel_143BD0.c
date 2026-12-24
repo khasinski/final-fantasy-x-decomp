@@ -9,7 +9,7 @@ void AtelClearCtrlBreakPointers(int id) {
     int i;
 
     for (i = 3; i >= 0; i--) {
-        D_0058E3D8->breakpoints[i].key = -1;
+        g_AtelCurCtrlWork->breakpoints[i].key = -1;
     }
     AtelSetCurrentCtrl(old);
 }
@@ -60,7 +60,7 @@ void AtelInitInternalActorWork(int id) {
 
 int AtelGetEventMapCameraId(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    int r = D_0058E3D8->script->h18;
+    int r = g_AtelCurCtrlWork->script->h18;
 
     AtelSetCurrentCtrl(old);
     return r;
@@ -383,7 +383,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->freeSignals.next = 0;
     a->activeSignal = 0;
     a->guideMapFlagsOverride = 0;
-    if (D_0058E3D8->controllerId < 2) {
+    if (g_AtelCurCtrlWork->controllerId < 2) {
         a->flags34.b.runInBattle = 0;
     } else {
         a->flags34.b.runInBattle = 1;
@@ -542,10 +542,10 @@ void Event_SetPlayer(int id)
     EvGameState *s;
     float x, y, z;
 
-    D_0058E3D8->controlledActorId = id;
+    g_AtelCurCtrlWork->controlledActorId = id;
     if (id != 0xFFFF) {
         st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
-        s = D_0058E3D8;
+        s = g_AtelCurCtrlWork;
         x = st->x;
         y = st->y;
         z = st->z;
@@ -623,31 +623,31 @@ void AtelUpdateWindowStatus(void)
             }
         }
     }
-    if (D_0058E3D8->controllerId == 0) {
-        if (D_0058E3D8->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !AtelGetMenuExecStatus() && !MsBattleCheck_thunk()) {
-            int c = D_0058E3D8->b1EA;
+    if (g_AtelCurCtrlWork->controllerId == 0) {
+        if (g_AtelCurCtrlWork->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !AtelGetMenuExecStatus() && !MsBattleCheck_thunk()) {
+            int c = g_AtelCurCtrlWork->b1EA;
             c--;
             if (c == 0) {
-                D_0058E3D8->flags.init.b31 = 0;
+                g_AtelCurCtrlWork->flags.init.b31 = 0;
                 refresh = 1;
             }
             if (c < 0) {
                 c = 0;
             }
-            D_0058E3D8->b1EA = c;
+            g_AtelCurCtrlWork->b1EA = c;
         }
-        if (D_0058E3D8->flags.init.b10 != hasSelection) {
-            if (!(D_0058E3D8->flags.u & 0x800)) {
-                D_0058E3D8->flags.init.b10 = 0;
+        if (g_AtelCurCtrlWork->flags.init.b10 != hasSelection) {
+            if (!(g_AtelCurCtrlWork->flags.u & 0x800)) {
+                g_AtelCurCtrlWork->flags.init.b10 = 0;
             } else {
-                D_0058E3D8->flags.init.b10 = hasSelection;
+                g_AtelCurCtrlWork->flags.init.b10 = hasSelection;
             }
             refresh = 1;
         }
         if (refresh) {
             Atel_UcRestore();
         }
-        D_0058E3D8->flags.init.b28 = ((D_0058E3D8->flags.u & 0x402) != 2);
+        g_AtelCurCtrlWork->flags.init.b28 = ((g_AtelCurCtrlWork->flags.u & 0x402) != 2);
     }
     TOSetMessageWindowFocus(activeWindow);
 }
@@ -676,7 +676,7 @@ int Atel_WindowsBusy(void)
 }
 
 void AtelSetVibrateStreamExt(AtelRumbleBank *v) {
-    D_0058E3D8->rumbleBank = v;
+    g_AtelCurCtrlWork->rumbleBank = v;
 }
 
 EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorWorkSize)
@@ -835,7 +835,7 @@ int AtelGetCtrlWorkStatus(int id)
 void AtelUcOff(void)
 {
     int i = 0;
-    int total = AtelGetCtrlworkActorTotal(D_0058E3D8);
+    int total = AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork);
 
     for (; i < total; i++) {
         int type = AtelGetActorType(i);
@@ -854,28 +854,28 @@ void AtelUcOff(void)
         }
     }
     Sg_SetPlayer(0);
-    D_0058E3D8->flags.init.b1 = 0;
+    g_AtelCurCtrlWork->flags.init.b1 = 0;
 }
 
 void AtelUcOn(void)
 {
     int set = 0;
     int i;
-    int total = AtelGetCtrlworkActorTotal(D_0058E3D8);
+    int total = AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork);
 
-    if (!(D_0058E3D8->flags.u & 0x84000400)) {
+    if (!(g_AtelCurCtrlWork->flags.u & 0x84000400)) {
         for (i = 0; i < total; i++) {
             if (AtelGetActorType(i) == 1) {
                 Actor *a = AtelGetBasicWork(i);
                 int ok;
-                if (D_0058E3D8->flags.u & 0x20) {
+                if (g_AtelCurCtrlWork->flags.u & 0x20) {
                     ok = (a->flags34.u >> 19) & 1;
                 } else {
                     ok = (a->flags34.u >> 9) & 1;
                 }
                 if (a->bindingType == ATEL_BIND_CHARACTER && a->boundPcId != ATEL_PC_NONE && ok) {
                     a->flags34.b.userControlled = 1;
-                    if (a->id == D_0058E3D8->controlledActorId && a->character) {
+                    if (a->id == g_AtelCurCtrlWork->controlledActorId && a->character) {
                         Sg_SetPlayer(a->character);
                         set = 1;
                     }
@@ -886,25 +886,25 @@ void AtelUcOn(void)
     if (!set) {
         Sg_SetPlayer(0);
     }
-    D_0058E3D8->flags.init.b1 = 1;
+    g_AtelCurCtrlWork->flags.init.b1 = 1;
 }
 
 void Atel_UcResume(void)
 {
-    int f = (D_0058E3D8->flags.u & 0x22) != 0;
+    int f = (g_AtelCurCtrlWork->flags.u & 0x22) != 0;
 
     AtelUcOff();
-    if (!(D_0058E3D8->flags.u & 0x84000400) && f) {
+    if (!(g_AtelCurCtrlWork->flags.u & 0x84000400) && f) {
         AtelUcOn();
     }
 }
 
 void Atel_UcRestore(void)
 {
-    int f = (D_0058E3D8->flags.u >> 1) & 1;
+    int f = (g_AtelCurCtrlWork->flags.u >> 1) & 1;
 
     Atel_UcResume();
-    D_0058E3D8->flags.init.b1 = f;
+    g_AtelCurCtrlWork->flags.init.b1 = f;
 }
 
 int AtelSetActorUcEnable(Actor *a, int on)
@@ -929,7 +929,7 @@ int AtelSetActorUcEnableCtrlChar(Actor *a, int on)
 
 int AtelGetNowCtrlTopId(void)
 {
-    int h = D_0058E3D8->controlledActorId;
+    int h = g_AtelCurCtrlWork->controlledActorId;
 
     if (h == 0xFFFF) {
         h = -1;
@@ -948,13 +948,13 @@ int AtelEventGetNowCtrlTopId(void)
 
 int AtelGetTotalActorNumber(void)
 {
-    AtelGetCtrlworkActorTotal(D_0058E3D8);
-    return D_0058E3D8->actorCount;
+    AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork);
+    return g_AtelCurCtrlWork->actorCount;
 }
 
 int AtelGetTotalActorNumber2(void)
 {
-    EvGameState *s = D_0058E3D8;
+    EvGameState *s = g_AtelCurCtrlWork;
     int a = s->lineCount;
     int c = s->backgroundCount;
     int b = s->eventLineCount;
@@ -977,54 +977,54 @@ int AtelGetActorBin(Actor *a) {
 void AtelSetCtrlChar(int v)
 {
     if (v >= 0) {
-        if (!(D_0058E3D8->flags.u & 0x40)) {
-            D_0058E3D8->flags.u |= 0x40;
-            D_0058E3D8->savedActorId = D_0058E3D8->controlledActorId;
+        if (!(g_AtelCurCtrlWork->flags.u & 0x40)) {
+            g_AtelCurCtrlWork->flags.u |= 0x40;
+            g_AtelCurCtrlWork->savedActorId = g_AtelCurCtrlWork->controlledActorId;
         }
     } else {
-        if (D_0058E3D8->flags.u & 0x40) {
-            v = D_0058E3D8->savedActorId;
-            D_0058E3D8->flags.w &= ~0x40;
+        if (g_AtelCurCtrlWork->flags.u & 0x40) {
+            v = g_AtelCurCtrlWork->savedActorId;
+            g_AtelCurCtrlWork->flags.w &= ~0x40;
         } else {
             v = -1;
         }
     }
-    if (D_0058E3D8->controlledActorId != 0xFFFF) {
-        AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(D_0058E3D8->controlledActorId), 0);
+    if (g_AtelCurCtrlWork->controlledActorId != 0xFFFF) {
+        AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(g_AtelCurCtrlWork->controlledActorId), 0);
         Atel_UcRestore();
     }
     if (v >= 0 && v != 0xFFFF) {
         Event_SetPlayer(v);
         AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(v), 1);
-        D_0058E3D8->flags.u |= 0x20;
+        g_AtelCurCtrlWork->flags.u |= 0x20;
     } else {
-        D_0058E3D8->flags.w &= ~0x20;
+        g_AtelCurCtrlWork->flags.w &= ~0x20;
     }
     Atel_UcRestore();
 }
 
 void Atel_ExecCtrlWorks(int from, int to)
 {
-    EvGameState *saved = D_0058E3D8;
+    EvGameState *saved = g_AtelCurCtrlWork;
     int i;
 
     AtelUpdatePadState();
     for (i = from; i < to; i++) {
         AtelChangeCurrentCtrl(i);
         g_AtelCtrlWorkIndex = i;
-        if (D_0058E3D8->b08 < 3) {
-            if (D_0058E3D8->flags.u & 1) {
-                D_0058E3D8->onEvent(D_0058E3D8);
-                if (D_0058E3D8->flags.u & 8) {
-                    D_0058E3D8->activeFrames++;
+        if (g_AtelCurCtrlWork->b08 < 3) {
+            if (g_AtelCurCtrlWork->flags.u & 1) {
+                g_AtelCurCtrlWork->onEvent(g_AtelCurCtrlWork);
+                if (g_AtelCurCtrlWork->flags.u & 8) {
+                    g_AtelCurCtrlWork->activeFrames++;
                 }
             }
-            if (D_0058E3D8->b08 == 1 || D_0058E3D8->b08 == 2) {
-                D_0058E3D8->b08 = 3;
+            if (g_AtelCurCtrlWork->b08 == 1 || g_AtelCurCtrlWork->b08 == 2) {
+                g_AtelCurCtrlWork->b08 = 3;
             }
         }
     }
-    D_0058E3D8 = saved;
+    g_AtelCurCtrlWork = saved;
     AtelUpdateWindowStatus();
 }
 
@@ -1040,8 +1040,8 @@ void AtelMenuExec(void)
 
 void AtelInitActor(void)
 {
-    if (D_0058E3D8->onInit) {
-        D_0058E3D8->onInit(D_0058E3D8);
+    if (g_AtelCurCtrlWork->onInit) {
+        g_AtelCurCtrlWork->onInit(g_AtelCurCtrlWork);
     }
 }
 

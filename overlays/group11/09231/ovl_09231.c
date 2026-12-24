@@ -33,17 +33,17 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 
 void rifle_seq_aim_motion_delay(W3Task *t)
 {
-    rcefSetMotion(D_00313CB0.caster, 186);
+    rcefSetMotion(g_RcefMainCtx.caster, 186);
     rcefTaskSetSeq(t, rifle_seq_fire_and_wait_motion);
     rcefTaskWait(t, 20);
 }
 
 void rifle_seq_fire_and_wait_motion(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
-    rcefMainCreateTask(&D_00313CB0, rifle_muzzle_flash_par_task);
-    rcefMainCreateTask(&D_00313CB0, rifle_target_hit_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, rifle_muzzle_flash_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, rifle_target_hit_par_task);
     rcefTaskSetSeq(t, rifle_seq_recoil_motion_wait);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -51,7 +51,7 @@ void rifle_seq_fire_and_wait_motion(W3Task *t)
 
 void rifle_seq_recoil_motion_wait(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefSetMotion(caster, 188);
     rcefTaskSetSeq(t, rcef_seq_reset_caster_wait_only);
@@ -83,7 +83,7 @@ void rifle_muzzle_flash_par_task(W3Task *t)
 
     rcefPlaySe(0);
     rcefPlaySeIfCueIdle(2);
-    rcefObjAttachChr(o, D_00313CB0.caster, 18);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 18);
     o->pos[0] = 0.0f;
     o->pos[1] = 2.5f;
     o->pos[2] = -6.0f;
@@ -94,7 +94,7 @@ void rifle_muzzle_flash_par_task(W3Task *t)
     o->rot[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.15f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -102,14 +102,14 @@ void rifle_muzzle_flash_par_task(W3Task *t)
 void rifle_target_hit_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int target = D_00313CB0.targets[0];
+    int target = g_RcefMainCtx.targets[0];
 
     rcefPlaySe(1);
     rcefObjAttachChrOpt(o, target, 6);
     rcefObjSetMode(o, 0x10);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefSetDamage(target, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -117,32 +117,32 @@ void rifle_target_hit_par_task(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, rcef_seq_stream2_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_seq_stream2_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 

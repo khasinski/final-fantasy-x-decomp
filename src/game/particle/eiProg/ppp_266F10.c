@@ -10,12 +10,12 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 
-void func_00266F10(void)
+void pppCopyPropOpsAndMatrixPtrs(void)
 {
-    PtrTab3 tab = D_00573F88; /* unused local copy of the table */
+    PtrTab3 tab = g_pppPropOpsAndMatrixPtrs; /* unused local copy of the table */
 }
 
-void func_00266F40(void) {
+void pppEffectInitStub(void) {
 }
 
 void dump_pobj(R6Link *n) {
@@ -29,11 +29,11 @@ void *pppMemAlloc(HHead *heap, HHead *sub, int size)
 {
     void *p = pppAlloc(heap, size);
 
-    D_0036F204 = 0;
+    g_pppMemAllocFailed = 0;
     if (p == 0) {
         if (sub->first == 0 || (p = pppAlloc(sub, size)) == 0) {
             printf(g_pppMemAllocErrFmt, size);
-            D_0036F204 = 1;
+            g_pppMemAllocFailed = 1;
             return 0;
         }
     }
@@ -274,7 +274,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
     u8 idx;
 
     ppvMng = mng;
-    func_00266F10();
+    pppCopyPropOpsAndMatrixPtrs();
     mng->specular = 0;
     mng->scale[0] = 0x1000;
     mng->scale[1] = 0x1000;
@@ -430,7 +430,7 @@ void pppInitEnv(HeapMgr *m, HeapCfg *cfg, void *buf, int size)
     m->sub.first = 0;
 }
 
-void func_00267AC0(void) {
+void pppSMatrix(void) {
 }
 
 extern s32 g_pppAdvancePropertyCount;
@@ -486,7 +486,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
                                 ScriptWork *next;
                                 next = cur->next;
                                 onFrame(cur, p, pr);
-                                if (fp && D_0036F204 != 0) {
+                                if (fp && g_pppMemAllocFailed != 0) {
                                     return;
                                 }
                                 cur = next;
@@ -498,13 +498,13 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
                                 ScriptWork *next;
                                 next = cur->next;
                                 onFrame(cur, p, pr);
-                                if (fp && D_0036F204 != 0) {
+                                if (fp && g_pppMemAllocFailed != 0) {
                                     return;
                                 }
                                 if (!def->skipAfterFrame) {
                                     afterFrame(cur, p, pr);
                                 }
-                                if (fp && D_0036F204 != 0) {
+                                if (fp && g_pppMemAllocFailed != 0) {
                                     return;
                                 }
                                 cur = next;
@@ -516,7 +516,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
                             do {
                                 PropertyEvent *p = currentEvent(cur, def, pr, j);
                                 afterFrame(cur, p, pr);
-                                if (fp && D_0036F204 != 0) {
+                                if (fp && g_pppMemAllocFailed != 0) {
                                     return;
                                 }
                                 cur = cur->next;
@@ -646,16 +646,16 @@ int _pppRunPartFp(void *a, int flags)
     if (flags & PARTICLE_BEFORE_STEP) {
         pppPartCall14(m);
     }
-    D_0036F204 = 0;
+    g_pppMemAllocFailed = 0;
     pppBornPObjects(m);
-    if (D_0036F204 != 0) {
+    if (g_pppMemAllocFailed != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
             pppPartCall18(m);
         }
         return 1;
     }
     pppRunPartFpObjects(m);
-    if (D_0036F204 != 0) {
+    if (g_pppMemAllocFailed != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
             pppPartCall18(m);
         }

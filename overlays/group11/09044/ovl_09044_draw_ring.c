@@ -220,7 +220,7 @@ void opus_dissolve_sparks_draw(Ring *ring, float matrix[4][4])
     setup[2].w[0] = 0x48;
     setup[2].w[1] = 0;
     setup[2].d[1] = 0x42;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)setup | 0x80000000));
 
     work[0].d[0] = 0x70000000;
@@ -231,6 +231,6 @@ void opus_dissolve_sparks_draw(Ring *ring, float matrix[4][4])
     particle = ring->particles;
     DRAW_RING_LOOP(particle, ring, work, matrix);
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(0x1100);
 }

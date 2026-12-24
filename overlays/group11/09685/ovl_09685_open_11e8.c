@@ -117,7 +117,7 @@ int jecht_shot_trail_update(void)
     if (g_anim_particle_packet_ptr >= g_anim_particle_packet_buf + 0x80000) {
         effect_debug_error(g_msg_packet_oanm_overflow);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     return 1;
 }
 

@@ -95,7 +95,7 @@ loop:
         *statep = 2;
         break;
     case 2:
-        EE_PROTO(int (*)(int), func_002429E0)(1);
+        EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
         if (((s2 & s4) & 0xFFFF) == 0) {
             break;
         }
@@ -161,7 +161,7 @@ loop:
             }
             t->targetRow = dst;
             SndSepPlaySimple(0x80000001);
-            func_002429E0(0);
+            TkMenuSetPlayerSwitchEnabled(0);
             state = 6;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -179,7 +179,7 @@ loop:
             }
             t->targetRow = dst;
             SndSepPlaySimple(0x80000001);
-            func_002429E0(0);
+            TkMenuSetPlayerSwitchEnabled(0);
             state = 10;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -191,7 +191,7 @@ loop:
             if (row >= t->firstRow) {
                 break;
             }
-            func_002429E0(0);
+            TkMenuSetPlayerSwitchEnabled(0);
             state = 4;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -208,7 +208,7 @@ loop:
             if (row < t->firstRow + t->extent) {
                 break;
             }
-            func_002429E0(0);
+            TkMenuSetPlayerSwitchEnabled(0);
             state = 8;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -227,7 +227,7 @@ loop:
             t->selection -= (t->firstRow - t->targetRow) * 2;
             t->firstRow = t->targetRow;
             TkMn2DrawSelItemsHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *statep = 3;
             state = 3;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -244,7 +244,7 @@ loop:
             t->selection -= (t->firstRow - t->targetRow) * 2;
             t->firstRow = t->targetRow;
             TkMn2DrawSelItemsHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *statep = 3;
             state = 3;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -266,7 +266,7 @@ loop:
                 t->selection = (u16)t->itemCount - 1;
             }
             s2 = 0;
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *statep = 3;
             state = 3;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -286,7 +286,7 @@ loop:
             }
             s2 = 0;
             TkMn2DrawSelItemsHelp(o);
-            EE_PROTO(int (*)(int), func_002429E0)(1);
+            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
             *statep = 3;
             state = 3;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

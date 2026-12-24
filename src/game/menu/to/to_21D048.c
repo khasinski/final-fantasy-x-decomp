@@ -428,10 +428,10 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     type = MsBattleCursorType() & 0xFF;
     prev_idx = toTarget.cursor;
     prev_side = toTarget.side;
-    if (D_003238D0.repeat & tbl.v[type][0]) {
+    if (toPad.repeat & tbl.v[type][0]) {
         toTarget.cursor--;
     }
-    if (D_003238D0.repeat & tbl.v[type][1]) {
+    if (toPad.repeat & tbl.v[type][1]) {
         toTarget.cursor++;
     }
     if (toTarget.cursor < 0) {
@@ -440,7 +440,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     if (toTarget.cursor >= toTarget.groupCount) {
         toTarget.cursor = 0;
     }
-    if ((D_003238D0.trigger & tbl.v[type][2]) || (D_003238D0.trigger & tbl.v[type][3])) {
+    if ((toPad.trigger & tbl.v[type][2]) || (toPad.trigger & tbl.v[type][3])) {
         if (toTarget.canSwitchSide == 1) {
             if (toTarget.side == 0) {
                 if (toTarget.enemyCount > 0) {
@@ -481,11 +481,11 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
     r[g_BtlActionDepth].targetSide = toTarget.side;
     MsSetBtlTarget((u16)toTarget.owner, toTarget.selectedMask);
-    if (D_003238D0.trigger & 0x40) {
+    if (toPad.trigger & 0x40) {
         MsResetBtlTarget(arg->owner);
         TOBtlSetPrevAction();
         SndPlayClick(4);
-    } else if (D_003238D0.trigger & 0x20) {
+    } else if (toPad.trigger & 0x20) {
         if (TOBtlSetNextAction(arg->owner, 0x3115) >= 0) {
             SndPlayClick(1);
         } else {

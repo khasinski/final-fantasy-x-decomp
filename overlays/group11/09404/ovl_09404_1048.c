@@ -17,7 +17,7 @@ void mortar_smoke_puff_anime_task(W3Task *t);
 void mortar_smoke_trail_emitter_task(W3Task *t)
 {
     if (--g_smoke_trail_frames_left >= 0) {
-        rcefMainCreateTask(&D_00313CB0, mortar_smoke_puff_anime_task);
+        rcefMainCreateTask(&g_RcefMainCtx, mortar_smoke_puff_anime_task);
     } else {
         rcefTaskSetSeq(t, rcef_seq_task_finish);
     }
@@ -46,7 +46,7 @@ void mortar_smoke_puff_anime_task(W3Task *t)
     o->rgba[2] = o->rgba[1] = o->rgba[0] = 1.0f;
     o->rgba[3] = 0.3f;
     o->flagsBC |= 0x4000;
-    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
@@ -61,14 +61,14 @@ void mortar_ground_blast_par_task(W3Task *t)
     o->pos[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.5f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, mortar_seq_init_wait_cue);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, mortar_seq_init_wait_cue);
     return 0;
 }

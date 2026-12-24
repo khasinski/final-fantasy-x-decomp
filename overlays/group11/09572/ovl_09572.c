@@ -22,7 +22,7 @@ void broken_shell_caster_motion_194_wait(W3Task *t);
 void rcef_seq_reset_caster_and_finish(W3Task *t);
 void broken_shell_seq_init_wait_cue(W3Task *t)
 {
-    Chr *chr = rcefGetChrHandle(D_00313CB0.caster);
+    Chr *chr = rcefGetChrHandle(g_RcefMainCtx.caster);
 
     Ch_ModelSetAlpha(chr, 1, 1.0f);
     Ch_ModelSetHide(chr, 1, 0);
@@ -41,29 +41,29 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 void broken_shell_seq_start_motion(W3Task *t)
 {
     rcefPlaySe(0);
-    rcefMainCreateTask(&D_00313CB0, broken_shell_caster_motion_194_wait);
+    rcefMainCreateTask(&g_RcefMainCtx, broken_shell_caster_motion_194_wait);
     rcefTaskSetSeqCont(t, broken_shell_seq_crack_and_fade);
 }
 
 void broken_shell_seq_crack_and_fade(W3Task *t)
 {
-    Chr *chr = rcefGetChrHandle(D_00313CB0.caster);
+    Chr *chr = rcefGetChrHandle(g_RcefMainCtx.caster);
     RcefObj *o = (RcefObj *)t;
 
     if (g_shell_break_frame < 20) {
         if ((g_shell_break_frame & 7) == 0) {
-            rcefMainCreateTask(&D_00313CB0, broken_shell_spark_par_task);
+            rcefMainCreateTask(&g_RcefMainCtx, broken_shell_spark_par_task);
         }
     } else if (g_shell_break_frame < 70) {
         if (g_shell_break_frame % 5 == 0) {
-            rcefMainCreateTask(&D_00313CB0, broken_shell_spark_par_task);
+            rcefMainCreateTask(&g_RcefMainCtx, broken_shell_spark_par_task);
         }
     } else if (g_shell_break_frame % 3 == 0) {
-        rcefMainCreateTask(&D_00313CB0, broken_shell_spark_par_task);
+        rcefMainCreateTask(&g_RcefMainCtx, broken_shell_spark_par_task);
     }
     if (g_shell_break_frame >= 100) {
         if (g_shell_break_frame == 100) {
-            rcefMainCreateTask(&D_00313CB0, broken_shell_shatter_par_task);
+            rcefMainCreateTask(&g_RcefMainCtx, broken_shell_shatter_par_task);
         }
         if (g_shell_break_frame < 120) {
             float v = (float)(g_shell_break_frame - 100) / 20.0f;
@@ -97,7 +97,7 @@ void broken_shell_spark_par_task(W3Task *t)
     float k = 4.656612873077393e-10f;
     float one = 1.0f;
     float h;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     dir[0] = (float)rand() * k * 2.0f - one;
     dir[1] = (float)rand() * k * 2.0f - one;
@@ -124,7 +124,7 @@ void broken_shell_spark_par_task(W3Task *t)
     o->scale[1] = 0.75f;
     o->scale[2] = 0.75f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -133,7 +133,7 @@ void broken_shell_spark_par_task(W3Task *t)
 void broken_shell_shatter_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     o->flagsBC |= 0x10;
     rcefObjAttachChr(o, caster, 235);
@@ -149,7 +149,7 @@ void broken_shell_shatter_par_task(W3Task *t)
     o->scale[1] = 0.65f;
     o->scale[2] = 0.65f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(&o->task, rcef_seq_task_finish);
     rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
 }
@@ -157,7 +157,7 @@ void broken_shell_shatter_par_task(W3Task *t)
 /* second flash on the same target (bigger, tinted red) */
 void broken_shell_caster_motion_194_wait(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefSetMotion(caster, 194);
     rcefTaskSetSeq(t, rcef_seq_reset_caster_and_finish);
@@ -175,32 +175,32 @@ void rcef_seq_reset_caster_and_finish(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, broken_shell_seq_init_wait_cue);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, broken_shell_seq_init_wait_cue);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
