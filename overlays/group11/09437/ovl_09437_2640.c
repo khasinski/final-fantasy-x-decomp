@@ -39,7 +39,7 @@ void blitz_ace_ball_toss_init(void)
     offset[3] = 1.0f;
     vec3_add_rotated_offset(rot, &w->pathEnd, offset);
     matrix = &w->ballMatrix;
-    w->ballFrames = 45;
+    w->pathFrames = 45;
     w->ballRotation.f[0] = 0.0f;
     w->ballRotation.f[1] = rot[1];
     w->ballRotation.f[2] = 0.0f;

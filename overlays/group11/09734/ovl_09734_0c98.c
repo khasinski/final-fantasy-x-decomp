@@ -1,6 +1,7 @@
 #include "mdc_draw.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 
 extern void *g_effect_oef2;
 extern void *g_model_draw_work_buf;
@@ -13,7 +14,7 @@ void doom_draw_glow_model(float opacity) {
     OverlayDraw draw;
     void *env_tex;
 
-    env_tex = op_oef2_a_get(g_effect_oef2, 2, 3);
+    env_tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 3);
     sceVu0UnitMatrix(scale);
     sceVu0UnitMatrix(lights);
     scale[0][0] = 0.00100000005f;

@@ -3,13 +3,16 @@
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09543
  * Load base: 0x01B00000, .text: 0x01B00450..0x01B00C58 (2056 bytes, 12 functions)
+ *
+ * Two machines in Luca. Each has five particles: three follow the matrices of its bones, two only the positions. Frames are
+ * counted from effect flag 0: the first three start in frame 1, the others in frame 30, the end is frame 100.
  */
 #include "oef_overlay.h"
 
 typedef struct OefChrPartGroup {
     void *chr;             /* 0x000 */
     int pad04[3];          /* 0x004 */
-    Slot80 parts[5];   /* 0x010..0x290 */
+    Slot80 parts[5];       /* 0x010, slotIndex is 0 while a part does not run */
 } OefChrPartGroup;
 
 extern T6_PrOps g_particle_prop_ops[];

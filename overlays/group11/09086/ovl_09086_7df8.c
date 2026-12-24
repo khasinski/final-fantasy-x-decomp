@@ -1,29 +1,11 @@
-#include "common.h"
+#include "scene.h"
 
-typedef struct {
-    u8 pad00[0x2B60];
-    u8 sub[0x18];
-    int w2B78;
-    float f2B7C;
-    float f2B80;
-} Work7DF8;
+extern EgoTaskTag g_task_tag;
 
-extern u8 g_task_tag[];
-extern void anima_summon_event_scene_task(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
-
-void anima_summon_event_scene_start(Work7DF8 *w)
+void anima_summon_event_scene_start(AnimaScene *w)
 {
-    void *m[3];
-
-    m[0] = w->sub;
-    m[1] = (void *)anima_summon_event_scene_task;
-    m[2] = w;
-    EgoTask_init(m);
-    m[0] = g_task_tag;
-    m[1] = w->sub;
-    EgoTaskTag_push_back(m);
-    w->w2B78 = 0;
-    w->f2B7C = w->f2B80 = 0.0f;
+    ego_task_init(&w->task, anima_summon_event_scene_task, w);
+    ego_task_push_back(&g_task_tag, &w->task);
+    w->state = 0;
+    w->time = w->timer = 0.0f;
 }

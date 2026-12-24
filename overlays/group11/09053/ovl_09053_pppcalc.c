@@ -1,3 +1,4 @@
+#include "p8_math.h"
 #include "vu0.h"
 #include "particle_step.h"
 /* Shared 09053-family ppp object update loop (TU rank 17, 912 B, 211 containers). */
@@ -7,11 +8,6 @@
 extern void effect_copy_screen_camera_mtx(P8Mtx *, P8Mtx *);
 extern void effect_sound_seq_update(void *);
 extern void effect_vec_copy(void *, P8Vec *);
-
-static __inline__ void copy_vec(P8Vec *dst, const P8Vec *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 int particle_mgr_update(P8PppMgr *manager, void *arg1)
 {

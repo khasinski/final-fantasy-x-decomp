@@ -11,10 +11,7 @@
 
 char *AtelGetSummonNameforFinalBattleSelector(int id);
 
-u16 TkMn2StringWidth(u8 *text);
 void MenuLimit_WindowDraw(Task *t);
-int MenuLimit_WindowCanClose(Task *window);
-void MenuLimit_WindowInit(Task *o);
 extern s32 g_TkMenuLimitScrolls[16]; /* of the overdrive window, for a player */
 extern s32 g_TkMenuLimitCursors[16];
 
@@ -469,10 +466,8 @@ void TkMenuLimitCloseWindow2(void)
     }
 }
 
-int TkMn2GetListMax(void);
-void TkMn2RefreshList(int);
-void MenuLimit_OpenWindow(int);
-void MenuLimit_OpenModeWindow(int);
+void MenuLimit_OpenWindow(int player);
+void MenuLimit_OpenModeWindow(int player);
 
 static __inline__ void MenuLimit_InitWindow(Task *t, int player, int owner)
 {
@@ -529,13 +524,6 @@ extern s32 g_TkMenuLimitListScrolls[16];
 extern s32 g_TkMenuLimitListCursors[16];
 extern char g_TkMenuLimitSndOverdriveMsg[];
 extern char g_TkMenuLimitSrcDstFmt[];
-int TkMn2GetOverDriveType(int);
-void TkMn2SetOverDriveId(int, int);
-int TkMenuGetPlayerListMax(void);
-int TkMenuGetPlayerSwitchEnabled(void);
-void TkMenuSetPrevPlayer(void);
-void TkMenuSetNextPlayer(void);
-void TkMenuMainSleepMenu(int);
 
 void TkMenuCtrlLimit(Task *t)
 {
@@ -768,11 +756,7 @@ void MenuLimit_Draw(void)
 
 void MenuLimit_InitScene(void) { MenuLimit_LoadLayout(); }
 
-int TkMenuGetCurrentPlayerPos(void);
-void TkMenuSetCurrentPlayerPos(int);
-int TkMenuGetPlayerFromIndex2(int);
-u8 *TOMenuGetStatusMes(int);
-u8 *TOMenuGetStatusHelp(int);
+void TkMenuSetCurrentPlayerPos(int pos);
 
 void MenuLimit_Open(Task *t, int startArg)
 {

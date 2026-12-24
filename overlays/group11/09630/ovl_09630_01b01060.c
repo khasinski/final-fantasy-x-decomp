@@ -11,7 +11,7 @@ void shiva_summon_build_crystal_uvs(void)
     int i;
 
     for (i = 0; i < 20; i++) {
-        mesh_build_planar_uvs(op_oef2_a_get(&g_effect_oef2_data, 4, i), s0);
+        mesh_build_planar_uvs(op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, i), s0);
         s0++;
     }
 }

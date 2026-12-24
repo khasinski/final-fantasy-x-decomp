@@ -50,8 +50,8 @@ void AtelStopSoundAll(void)
             TkSndUpdate();
         }
     }
-    EE_PROTO(void (*)(int), SndMusicStop)(-1);
-    EE_PROTO(void (*)(int), SndMusicClear)(-1);
+    SndMusicStop(-1);
+    SndMusicClear(-1);
     TkSyncV(0);
     TkSndUpdate();
     for (i = 0; i < 0x100; i++) {
@@ -64,8 +64,8 @@ void AtelStopSoundAll(void)
     }
     TkSyncV(0);
     TkSndUpdate();
-    EE_PROTO(void (*)(int), SndMusicStop)(-1);
-    EE_PROTO(void (*)(int), SndMusicClear)(-1);
+    SndMusicStop(-1);
+    SndMusicClear(-1);
     TkSyncV(0);
     TkSndUpdate();
     SndSqsAllVoiceTerminate();

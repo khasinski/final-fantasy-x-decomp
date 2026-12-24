@@ -1014,7 +1014,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
         w->f210.b.b4 = 1;
     } else {
         sprintf(buf, g_AtelCtrlEventInitFmt, w->w20C);
-        EE_PROTO(int (*)(const char *), AtelPs2DebugString)(buf);
+        EE_PROTO(int (*)(const char *), AtelPs2DebugString)(buf); /* an int result is reserved here, AtelEventSetUp calls it as void */
         w->w20C++;
     }
 }

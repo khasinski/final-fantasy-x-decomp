@@ -1,71 +1,39 @@
-#include "ego.h"
-
-typedef struct EgoChrOvrSub EgoChrOvrSub;
-typedef struct EgoChrOvr EgoChrOvr;
-struct EgoChrOvr {
-    EgoClass *klass;
-    EgoChrOvr *prev;
-    EgoChrOvr *next;
-    EgoChrOvr *tail;
-    EgoChrOvr *head;
-    EgoChrOvr *parent;
-    u16 h18;
-    u8 b1A;
-    u8 b1B;
-    u8 pad1C[0x6C];
-    EgoChrOvrSub *p88;
-    u32 p8C;
-    void *w90;
-    float f94;
-    void *w98;
-    u8 pad9C[0x18];
-    u16 hB4;
-    u16 hB6;
-    u16 hB8;
-    u16 hBA;
-};
-
-typedef struct {
-    EgoChrOvr *obj;
-    EgoChrOvr *parent;
-    EgoChrOvrSub *p08;
-    u32 p0C;
-} Arg2A40;
+#include "ego_chr_ovr.h"
 
 extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 
-void EgoChrOvr_init(Arg2A40 *a)
+void EgoChrOvr_init(EgoChrOvrInit *a)
 {
-    EgoChrOvr *a2 = a->obj;
-    EgoChrOvr *a1 = a->parent;
+    EgoChrOvr *a2 = a->overlay;
+    EgoNode *a1 = a->parent;
 
-    a2->klass = &g_ego_chr_ovr_class;
-    a2->b1A = 0xFF;
-    a2->head = a2;
-    a2->tail = a2;
-    a2->parent = a1;
-    a2->b1B = 0;
+    a2->node.klass = &g_ego_chr_ovr_class;
+    a2->node.mark = 0xFF;
+    a2->node.last = &a2->node;
+    a2->node.first = &a2->node;
+    a2->node.parent = a1;
+    a2->node.b1B = 0;
     if (a1 != 0) {
-        a2->prev = a1;
-        a2->next = a1->head;
-        if (a1->head == a1) {
-            a1->tail = a2;
+        a2->node.next = a1;
+        a2->node.prev = a1->last;
+        if (a1->last == a1) {
+            a1->first = &a2->node;
         } else {
-            a1->head->prev = a2;
+            a1->last->next = &a2->node;
         }
-        a1->head = a2;
-        a1->h18++;
+        a1->last = &a2->node;
+        a1->count++;
     }
     {
-        EgoChrOvrSub *p08 = a->p08;
-        u32 p0C = a->p0C;
-        a2->hB4 = 2;
-        a2->p88 = p08;
-        a2->p8C = p0C;
-        a2->hBA = 1800;
-        a2->f94 = 20000.0f;
-        a2->w90 = 0;
-        a2->w98 = 0;
-        a2->hB6 = 0;
+        EgoChr *p08 = a->chr;
+        EgoStdMat *p0C = a->transform;
+        a2->flags = EGO_CHR_OVR_LOAD_TEXTURE;
+        a2->chr = p08;
+        a2->transform = p0C;
+        a2->countdown = 1800;
+        a2->fogEdgeY = 20000.0f;
+        a2->mdc = 0;
+        a2->fogBlendHeight = 0.0f;
+        a2->texMode = 0;
     }
 }

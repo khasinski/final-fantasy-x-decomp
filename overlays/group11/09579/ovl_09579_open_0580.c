@@ -1,25 +1,9 @@
-#include "rcef_overlay.h"
-#include "externs.h"
+#include "aqua_breath.h"
 
-extern float rcefTargetGetAngle(int);
-extern float rcAngleDiff(float, float);
-extern float g_breath_distance;
-extern float g_breath_height_delta;
-extern float g_target_ground_pos[16][4];
-extern int g_target_hit_flags[16];
-
-extern void aqua_breath_ready_seq(W3Task *);
-
-extern float rcefTargetGetDist(int);
-extern float rcefTargetGetOriginAngle(void);
-extern float rcefTargetGetHeight(int);
-extern void rcefGetChrElemPos(int, int, float *, float *);
-extern void rcefGetChrPosOptY0(int, int, float *);
-
-void aqua_breath_init_bone48_seq(W3Task *t)
+void aqua_breath_init_bone48_seq(W3Task *task)
 {
-    float v0[4];
-    float v1[4];
+    float offset[4];
+    float mouth_pos[4];
     float max_ang;
     float base_ang;
     int i;
@@ -29,11 +13,11 @@ void aqua_breath_init_bone48_seq(W3Task *t)
     g_target_count = g_RcefMainCtx.target_count;
     g_breath_distance = max_ang;
     base_ang = rcefTargetGetOriginAngle();
-    v0[0] = max_ang;
-    v0[1] = max_ang;
-    v0[2] = max_ang;
-    v0[3] = max_ang;
-    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x48, v0, v1);
+    offset[0] = max_ang;
+    offset[1] = max_ang;
+    offset[2] = max_ang;
+    offset[3] = max_ang;
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x48, offset, mouth_pos);
     for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;
@@ -58,6 +42,6 @@ void aqua_breath_init_bone48_seq(W3Task *t)
     g_breath_frame = 0;
     g_cast_done = 0;
     memset(g_target_hit_flags, 0, 0x40);
-    rcefTaskSetSeq(t, aqua_breath_ready_seq);
-    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
+    rcefTaskSetSeq(task, aqua_breath_ready_seq);
+    rcefTaskCallSeq(task, rcefTaskWaitCueIdleSeq);
 }

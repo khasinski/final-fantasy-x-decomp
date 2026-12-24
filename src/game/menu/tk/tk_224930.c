@@ -56,8 +56,7 @@ u16 *MsSaveItemTypeBuffer(s32 *count);
 u8 *MsSaveItemNumBuffer(s32 *count);
 int TkMenuSummonEnableMask(void);
 int TkMenuGetCurrentSummon(void);
-int MsGetSaveCommandMenuPanel(int id);
-int MsImportantGet(int id);
+int MsGetSaveCommandMenuPanel(int cmd);
 
 void TkMn2BuildItemList(int mode, sptr arg)
 {

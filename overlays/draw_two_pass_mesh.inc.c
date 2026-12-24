@@ -7,6 +7,7 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "color_modulate.h"
+#include "ffx/oef2.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -81,7 +82,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(secondAlpha << 7) / (int)color[2];
-    tex = *(u64 *)op_oef2_a_get(&TEXTURE_TABLE, 2, 14);
+    tex = *(u64 *)op_oef2_a_get(&TEXTURE_TABLE, OEF2_TABLE_TEXTURES, 14);
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
     for (j = 0; j < 2; j++) {

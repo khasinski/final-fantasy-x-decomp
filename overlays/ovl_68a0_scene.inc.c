@@ -1,4 +1,6 @@
 #include "ego_objects.h"
+#include "anima_scene.h"
+#include "ffx/oef2.h"
 
 /* Camera that looks from one matrix to another; both points have an offset. */
 typedef struct EgoCamMat {
@@ -23,9 +25,7 @@ typedef struct EgdBlur {
 
 /* Camera task of the summon scene. The scene moves the step g_camera_state to 10, 20 and so on. */
 typedef struct {
-    EgoTask task;
-    float time;                 /* 0x18 seconds */
-    float stateTime;            /* 0x1C */
+    AnimaCameraTask clock;
     u32 frames;                 /* 0x20 */
     float shake;                /* 0x24 */
     float factor;               /* 0x28 */
@@ -38,8 +38,17 @@ typedef struct {
     EgoVec targetOffset;        /* 0x360 */
     EgdBlur blur;               /* 0x390 */
     u8 pad3B8[8];
-    u8 viewport[0x10];          /* 0x3C0 starts here */
+#ifndef OVL_68A0_VARIANT_9577
+    AnimaViewport viewport;     /* 0x3C0 */
+#endif
 } SummonCameraWork;
+
+#if defined(__R5900__) && !defined(OVL_68A0_VARIANT_9577)
+/* In 09196 the camera occupies 0x01B02C50 up to g_scene_work at 0x01B032C0. */
+typedef char SummonCameraLayout[
+    sizeof(SummonCameraWork) == 0x670 &&
+    offsetof(SummonCameraWork, viewport) == 0x3C0 ? 1 : -1];
+#endif
 
 extern struct Oef2Hdr *g_model_se_oef2;
 extern int g_caster_id;
@@ -72,7 +81,7 @@ extern void EgdBlur_init_zero_flag(void *);
 extern void EgdBlur_detach(void *);
 extern void EgoChr_cloth_reset_thunk(void *);
 extern void EgoChr_set_hide_thunk(void *);
-extern void anima_summon_viewport_start(void *, EgoStdMat *);
+extern void anima_summon_viewport_start(AnimaViewport *, EgoStdMat *);
 
 extern void MsEffectSetSpeed(int, int);
 extern void MsCameraSetScrDpt(int, float);
@@ -154,12 +163,12 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
 {
     SummonCameraWork *work = call->context;
     EgoChr *aeon = &g_target_ego_chr;
-    float time = work->time + (1.0f / 30.0f);
-    float stateTime = work->stateTime + (1.0f / 30.0f);
+    float time = work->clock.time + (1.0f / 30.0f);
+    float stateTime = work->clock.stateTime + (1.0f / 30.0f);
     u32 frames = work->frames + 1;
 
-    work->time = time;
-    work->stateTime = stateTime;
+    work->clock.time = time;
+    work->clock.stateTime = stateTime;
     work->frames = frames;
 
     switch (g_camera_state) {
@@ -261,7 +270,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             g_bg_light.color[0] = 0.5f;
             ego_bg_val_start_fade(&g_bg_light, 1, 0.02f);
             g_camera_mat.damp = 0.2f;
-            work->stateTime = 0.0f;
+            work->clock.stateTime = 0.0f;
             MsCameraSetRoll(g_camera_mat.id, 0.47123894f);
             work->blur.zoom = 0.95f;
             g_camera_state++;
@@ -296,7 +305,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             MsCameraSetRoll(g_camera_mat.id, 0.0f);
             work->blur.level = 0x55;
             work->shake = 30.0f;
-            work->stateTime = 0.0f;
+            work->clock.stateTime = 0.0f;
             work->factor = 1.0f;
             work->blur.zoom = 1.0f;
             g_camera_state++;
@@ -436,7 +445,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             break;
 
         case 60:
-            TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, 5, 0));
+            TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
             g_camera_state++;
         case 61:
             ego_std_mat_init(&work->viewFrame, &g_precam_scene_root, &g_scene_origin_pos_mat, &g_root_pos, &g_caster_rot, &g_ego_unit_scale);
@@ -511,7 +520,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             work->eyeOffset.v.y = -20.0f;
             work->eyeOffset.v.z = -80.0f;
             work->targetOffset.v.y = 0.0f;
-            work->stateTime = 0.0f;
+            work->clock.stateTime = 0.0f;
             break;
 
         case 71:
@@ -521,7 +530,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
 #else
                 ego_chr_set_hide_by_thunk(aeon, 0);
                 MsEffectSetMotion(g_target_ids, 0xB8);
-                anima_summon_viewport_start(work->viewport, &g_target_mat);
+                anima_summon_viewport_start(&work->viewport, &g_target_mat);
                 g_camera_state++;
 #endif
             }

@@ -194,7 +194,7 @@ static inline u8 vu0m_clamp_byte(float f)
     f = f < 255.0f ? f : 255.0f;
     return (u8)vu0m_ftoi(f > 0.0f ? f : 0.0f);
 }
-#define OPP_CLAMP_ALPHA(sub, index, draw, scratch) { (draw)->color.channel[3] = vu0m_clamp_byte((sub)->params[index].w); }
+#define OPP_CLAMP_ALPHA(sub, index, draw, scratch) { ((u8 *)&(draw)->color)[3] = vu0m_clamp_byte((sub)->params[index].w); }
 #endif
 
 /* OPP_UNPACK_COLOR(dst, src): dst = the four bytes at src as floats

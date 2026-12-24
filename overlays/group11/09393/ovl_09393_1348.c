@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p8_types.h"
+#include "scene.h"
 #include "ovl_resident.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B01348..0x01B0167C, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B01348..0x01B0167C (1 function)
@@ -13,24 +13,11 @@ typedef struct Task09393 {
     s8 b17;
 } Task09393;
 
-typedef struct Work09393_09393_1348 {
-    u8 pad0000[0xAB0];
-    P8PObj ctxA[6];          /* 0xAB0 */
-    P8PObj ctxB[6];          /* 0x11D0 */
-    u8 unk18F0[3][0x40];     /* 0x18F0 */
-    float unk19B0[3][4];     /* 0x19B0 */
-    float unk19E0[3][4];     /* 0x19E0 */
-    u8 pad1A10[0x04];
-    float unk1A14;           /* 0x1A14 */
-    u8 pad1A18[0xC8];
-    u8 unk1AE0[6][0x40];     /* 0x1AE0 */
-} Work09393_09393_1348;
-
 extern u8 g_bite_sound_cmds[];
 extern const P8MotCmd g_head_bite_motion_cmds[];
 extern u8 g_particle_mgr[];
 extern P8Motion g_head_motion_seqs[3];
-extern Work09393_09393_1348 *g_scene_work;
+extern HellbiterWork *g_scene_work;
 extern u8 g_effect_oef2_data[];
 
 extern void hellbiter_snap_par_to_head_cb(P8PObj *);
@@ -49,7 +36,7 @@ void effect_task_free(void *);
 
 void hellbiter_bite_strike_task(Task09393 *t)
 {
-    Work09393_09393_1348 *w = g_scene_work;
+    HellbiterWork *w = g_scene_work;
     int flip;
     float vec[4];
     float tmp;
@@ -63,20 +50,18 @@ void hellbiter_bite_strike_task(Task09393 *t)
     } else {
         int slot;
         int chr;
-        int slot4;
         int idx;
         void *cb;
         idx = t->b17;
-        ctx = &w->ctxA[idx];
+        ctx = &w->biteA[idx];
         slot = t->b16;
         chr = t->b15;
-        slot4 = slot << 4;
 
         particle_mgr_start(g_particle_mgr, ctx, 2, 2, 0.1f, 0, 0);
-        ctx->rot.v.y = w->unk1A14;
+        ctx->rot.v.y = w->casterYaw;
         ctx->on_tick = hellbiter_snap_par_to_head_cb;
         ctx->param.chr = chr;
-        effect_target_get_pos(slot + 3, (u8 *)w->unk19E0 + slot4, 3);
+        effect_target_get_pos(slot + 3, w->headPos[slot].f, 3);
 
         vec[1] = 0.0f;
         flip = rand() & 1;
@@ -98,9 +83,9 @@ void hellbiter_bite_strike_task(Task09393 *t)
             } else if (b < -3.1415927f) {
                 b += 6.2831855f;
             }
-            *(float *)((u8 *)w->unk19B0 + slot4 + 4) = b;
+            w->headRot[slot].v.y = b;
         }
-        effect_target_make_scale_rot_mtx(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
+        effect_target_make_scale_rot_mtx(chr, &w->headMtx[slot], w->headRot[slot].f);
         effect_target_set_hide_effect(chr, 0);
 
         owner = effect_target_get_chr_id(slot + 3);
@@ -116,13 +101,13 @@ void hellbiter_bite_strike_task(Task09393 *t)
         }
 
         sc = (op_random(0.2f) + 1.0f) * 0.13f;
-        ctx = &w->ctxB[idx];
+        ctx = &w->biteB[idx];
         particle_mgr_start(g_particle_mgr, ctx, 0, 6, sc, 0, cb);
-        ctx->rot.v.y = w->unk1A14;
+        ctx->rot.v.y = w->casterYaw;
         effect_target_get_pos(slot + 3, ctx->trans.f, 3);
         ctx->trans.f[1] -= 10.0f;
         ctx->param.chr = owner;
-        buf = w->unk1AE0[idx];
+        buf = w->biteSoundSeq[idx];
         effect_sound_seq_init(buf, g_effect_oef2_data, g_bite_sound_cmds);
         ctx->attachment = buf;
         effect_task_free(t);

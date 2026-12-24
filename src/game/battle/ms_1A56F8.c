@@ -738,6 +738,7 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
     }
     c = *(s8 *)&area->b1C;
     if ((c & 3) == 3) {
+        /* the four spline functions are called without a prototype: the float goes as a double */
         EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3)(pos, area->obj->points, area->obj->count, area->f68);
         if (c & 4) {
             EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3Tangent)(dir, area->obj->points, area->obj->count, area->f68);
@@ -794,6 +795,7 @@ void MsCameraSplinePos(int id, int which, MsCameraTrack *rec, MsCameraArea *area
     int c = *(s8 *)&area->b1C;
 
     if ((c & 3) == 3) {
+        /* called without a prototype: the float goes as a double */
         EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3)(pos, area->obj->points, area->obj->count, area2->f24);
     } else {
         EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline)(pos, area->obj->points, area->obj->count, area2->f24);

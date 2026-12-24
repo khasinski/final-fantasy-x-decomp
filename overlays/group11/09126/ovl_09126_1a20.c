@@ -1,139 +1,95 @@
-#include "common.h"
-
-#include "ovl_vec.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} ObjC30_09126_1a20;
 
-typedef struct {
-    u8 pad00[0x20];
-    u8 sub20[0x100];
-    u8 sub120[0x100];
-    u8 sub220[0x20];
-    Vec4 pos240;
-    u8 sub250[0x20];
-    Vec4 pos270;
-    u8 sub280[0x20];
-    Vec4 scale2A0;
-    u8 sub2B0[0x20];
-    Vec4 scale2D0;
-    u8 sub2E0[0x150];
-    u8 sub430[0x150];
-    float f580;
-    u16 state;
-} Work9126_09126_1a20;
-
-typedef struct {
-    void *w00;
-    Work9126_09126_1a20 *work;
-} Task9126_09126_1a20;
-
-typedef struct {
-    void *p00;
-    void *p04;
-    void *p08;
-    void *p0C;
-} Args16;
-
-extern ObjC30_09126_1a20 g_bg_light;
-
-
-void fira_multi_task(Task9126_09126_1a20 *a0)
+void fira_multi_task(EgoTaskCall *task)
 {
     union {
-        Args16 args;
-        void *m0[10];
-    } u;
-    void *end_p;
-    ObjC30_09126_1a20 *o = &g_bg_light;
-    Work9126_09126_1a20 *w = a0->work;
+        struct { EgoVec *object; EgoNode *parent; } vector;
+        struct { EgoChr *character; EgoFloat4 *out; int ground; } query;
+        struct { u8 pad00[0x10]; EgoStdMatInit init; } transform;
+        EgoPartArg particle;
+        LightFadeWithThreshold light;
+    } message;
+    EgoTask *end;
+    ModelLight *light = &g_bg_light;
+    FiraScene *scene = task->context;
     float t;
 
-    t = w->f580 + (1.0f / 30.0f);
-    w->f580 = t;
-    switch (w->state) {
+    t = scene->elapsed + (1.0f / 30.0f);
+    scene->elapsed = t;
+    switch (scene->state) {
     case 0:
         if (t >= 0.25f) {
-            u.args.p00 = w->sub250;
-            u.args.p04 = g_scene_root;
-            EgoVec_init(&u.args);
+            message.vector.object = &scene->positions[1];
+            message.vector.parent = &g_scene_root;
+            EgoVec_init(&message.vector);
 
-            u.args.p00 = g_target_ego_chr;
-            u.args.p04 = &w->pos270;
-            u.args.p08 = (void *)1;
-            EgoChr_get_optpos17_grounded_thunk(&u.args);
+            message.query.character = &g_target_ego_chr;
+            message.query.out = &scene->positions[1].v;
+            message.query.ground = 1;
+            EgoChr_get_optpos17_grounded_thunk(&message.query);
 
             {
-                float y = w->pos270.y - 0.2f;
-                u.args.p00 = w->sub2B0;
-                u.args.p04 = g_scene_root;
-                w->pos270.y = y;
-                EgoVec_init(&u.args);
+                float y = scene->positions[1].v.y - 0.2f;
+                message.vector.object = &scene->scales[1];
+                message.vector.parent = &g_scene_root;
+                scene->positions[1].v.y = y;
+                EgoVec_init(&message.vector);
             }
 
             {
                 float one = 1.0f;
-                void *c690 = g_root_mat;
-                register void *c940 __asm__("$5") = g_target_ang; /* DEBT(REG): pin to match ee-gcc register allocation */
-                u.m0[4] = w->sub430;
+                EgoStdMat *parent = &g_root_mat;
+                register EgoIVec *rotation __asm__("$5") = &g_target_ang; /* DEBT(REG): pin to match ee-gcc register allocation */
+                message.transform.init.obj = &scene->transforms[1];
                 {
-                    void **v0 = u.m0 + 4;
-                    w->scale2D0.w = one;
-                    v0[1] = g_scene_root;
-                    v0[2] = c690;
-                    u.m0[7] = w->sub250;
-                    v0[4] = c940;
-                    u.m0[9] = w->sub2B0;
-                    w->scale2D0.y = one;
-                    w->scale2D0.z = one;
-                    w->scale2D0.x = one;
-                    EgoStdMat_init(v0);
+                    EgoStdMatInit *init = &message.transform.init;
+                    scene->scales[1].v.w = one;
+                    init->ringParent = &g_scene_root;
+                    init->parent = parent;
+                    message.transform.init.n0 = &scene->positions[1];
+                    init->n1 = rotation;
+                    message.transform.init.n2 = &scene->scales[1];
+                    scene->scales[1].v.y = one;
+                    scene->scales[1].v.z = one;
+                    scene->scales[1].v.x = one;
+                    EgoStdMat_init(init);
                 }
             }
 
             {
-                struct { void *a, *b, *c; s32 d; void *e; int f; } *b = (void *)&u.args;
-                b->a = w->sub120;
-                b->b = g_effect_root;
-                b->c = w->sub430;
-                b->d = g_particle_cfg;
-                b->e = g_particle_heap_mgr;
-                b->f = 0;
-                EgoNdPart_init(b);
+                EgoPartArg *particle = &message.particle;
+                particle->obj = &scene->particles[1];
+                particle->parent = &g_effect_root;
+                particle->transform = &scene->transforms[1];
+                particle->res = g_particle_cfg;
+                particle->heap = &g_particle_heap_mgr;
+                particle->idx = 0;
+                EgoNdPart_init(particle);
             }
 
             MsSetDamage(g_caster_id, -5, 0);
-            w->state++;
+            scene->state++;
         }
         break;
     case 1:
         if (t >= 1.0f) {
-            o->f6C = 1.0f;
-            o->f68 = 1.0f;
-            o->f64 = 1.0f;
-            o->f60 = 1.0f;
-            o->f38 = 1.0f;
-            o->f34 = 1.0f;
-            o->f30 = 1.0f;
+            light->factors[3] = 1.0f;
+            light->factors[2] = 1.0f;
+            light->factors[1] = 1.0f;
+            light->factors[0] = 1.0f;
+            light->color[2] = 1.0f;
+            light->color[1] = 1.0f;
+            light->color[0] = 1.0f;
 
-            u.args.p00 = o;
-            u.args.p04 = 0;
-            *(float *)&u.args.p08 = 0.05f;
-            *(float *)&u.args.p0C = 1.0f;
-            EgoBgVal_start_fade_with_threshold(&u.args);
+            message.light.fade.object = light;
+            message.light.fade.mode = 0;
+            message.light.fade.rate = 0.05f;
+            message.light.endThreshold = 1.0f;
+            EgoBgVal_start_fade_with_threshold(&message.light);
 
-            end_p = a0->w00;
-            EgoListItm_unlink(&end_p);
+            end = task->task;
+            EgoListItm_unlink(&end);
         }
         break;
     }

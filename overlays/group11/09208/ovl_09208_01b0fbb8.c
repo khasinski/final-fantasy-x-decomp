@@ -1,22 +1,14 @@
-#include "common.h"
-
+#include "p6_node.h"
 #include "ovl_msg_types.h"
-typedef struct {
-    u8 pad00[0x10];
-    u32 f10 : 1;
-    u32 pad10 : 31;
-    u32 pad14;
-    u16 f18;
-} NodeTick_09208_01b0fbb8;
 
 extern int g_start_state;
 extern u8 g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
 extern u8 g_ego_visit_mark;
 extern u8 g_root_mat[];
-extern NodeTick_09208_01b0fbb8 g_task_tag;
+extern EgoTaskTag g_task_tag;
 extern u8 g_scene_root[];
-extern NodeTick_09208_01b0fbb8 g_effect_root;
+extern EgoNode g_effect_root;
 extern u32 g_precam_task_tag_flags;
 extern int g_effect_id;
 
@@ -25,6 +17,7 @@ extern void EgoStdMat_visit_thunk(void *);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(void *);
 extern void MsEffectTerminate(int);
+
 int thors_hammer_update(void)
 {
     CtxTick ctx;
@@ -55,9 +48,12 @@ int thors_hammer_update(void)
     ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    if (g_task_tag.f10 & g_precam_task_tag_flags) {
-        if (g_effect_root.f18 == 0) {
-            MsEffectTerminate(g_effect_id);
+    {
+        u32 empty = g_task_tag.flags & 1;
+        if (empty & g_precam_task_tag_flags) {
+            if (g_effect_root.count == 0) {
+                MsEffectTerminate(g_effect_id);
+            }
         }
     }
     return 0;

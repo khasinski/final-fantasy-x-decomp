@@ -1,21 +1,10 @@
 #include "three_pass_mesh_state.h"
-
-#include "vector_ops.h"
+#include "p8_math.h"
 extern MeshEffect09206 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
-
-static inline void wrap_angle(float *p, float d) {
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
-}
 
 void shiva_summon_yuna_reposition_fade_out(void)
 {

@@ -1,23 +1,10 @@
-#include "common.h"
+#include "scene_translation.h"
 
-typedef struct {
-    u8 pad00[0x30];
-    void *p30;
-    void *p34;
-} Node12A48;
+extern void EgoNode_attach(EgoRtPosInit *);
 
-typedef struct {
-    Node12A48 *node;
-    void *parent;
-    void *p08;
-    void *p0C;
-} Msg12A48;
-
-extern void EgoNode_attach(Msg12A48 *);
-
-void EgoRtPos_init_base(register Msg12A48 *s0)
+void EgoRtPos_init_base(register EgoRtPosInit *s0)
 {
     EgoNode_attach(s0);
-    s0->node->p30 = s0->p08;
-    s0->node->p34 = s0->p0C;
+    s0->object->local = s0->local;
+    s0->object->source = s0->source;
 }

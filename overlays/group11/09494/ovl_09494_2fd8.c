@@ -9,7 +9,7 @@ extern void effect_target_set_visible(int, int);
 
 void blitz_ace_ball_shot_update(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     float t;
 
     if (w->pathFrames > 0) {
