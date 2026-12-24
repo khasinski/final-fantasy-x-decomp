@@ -10,6 +10,7 @@
 #include "ffx/op_pad.h"
 #include "ffx/gs_psm.h"
 #include "ffx/globals.h"
+#include "ffx/menu_screens.h"
 
 void TkMenuCtrlWorldMap(Task *window)
 {
@@ -141,7 +142,7 @@ void TOMenuDrawWorldMapWindow(Task *window)
     int rgba;
 
     TOMenuOpenPktBuffTmp();
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     rgba = (window->data.map.alpha << 24) | 0x808080;
     TOMkpUIPicture(0, 0, rgba, rgba);
     if (window->data.map.alpha == 0x80) {
@@ -166,8 +167,8 @@ void TOMenuDrawWorldMapWindow(Task *window)
         rightA = g_TkMenuMainPlateAX + g_TkMenuMainPlateAW;
         rightB = g_TkMenuMainPlateBX + g_TkMenuMainPlateBW;
         minX = (0x200 - (((rightA < rightB) ? rightA : rightB) - minX)) / 2 - minX;
-        TOMkpShapePair(0xD2, 0xD3, g_TkMenuMainPlateAX + minX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
-        TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX + minX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
+        TOMkpShapePair(MENU_SHAPE_PLACE_SUB_PLATE_A2, MENU_SHAPE_PLACE_SUB_PLATE_BAR_A2, g_TkMenuMainPlateAX + minX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
+        TOMkpShapePair(MENU_SHAPE_PLACE_PLATE_A2, MENU_SHAPE_PLACE_PLATE_BAR_A2, g_TkMenuMainPlateBX + minX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
         TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
         place = AtelGetPlaceId();
         TODrawPlainTextDefault(AtelGetSaveDicName(place, MsGetSaveConfigEnglish()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);

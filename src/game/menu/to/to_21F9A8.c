@@ -5,6 +5,7 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
+#include "ffx/menu_screens.h"
 
 void TOBtlInitActiveChrCursor(void)
 {
@@ -64,16 +65,16 @@ void TOBtlDrawActiveChrCursor(int character)
     if (MsRotTransPers(g_TOBtlActiveChrCursorScrRight, g_TOBtlActiveChrCursorScreenMtx, g_TOBtlActiveChrCursorVtxRight, 1) <= 0.0f) return;
     if (MsGetActiveCursorFlag(g_TOBtlActiveChrIdx) == 1) return;
 
-    x[0] = (g_TOBtlActiveChrCursorScrTop[0] >> 4) - 0x700;
-    x[1] = (g_TOBtlActiveChrCursorScrLeft[0] >> 4) - 0x700;
-    x[2] = (g_TOBtlActiveChrCursorScrRight[0] >> 4) - 0x700;
-    y[0] = (g_TOBtlActiveChrCursorScrTop[1] >> 4) - 0x730;
-    y[1] = (g_TOBtlActiveChrCursorScrLeft[1] >> 4) - 0x730;
-    y[2] = (g_TOBtlActiveChrCursorScrRight[1] >> 4) - 0x730;
+    x[0] = (g_TOBtlActiveChrCursorScrTop[0] >> 4) - MENU_ORIGIN_X;
+    x[1] = (g_TOBtlActiveChrCursorScrLeft[0] >> 4) - MENU_ORIGIN_X;
+    x[2] = (g_TOBtlActiveChrCursorScrRight[0] >> 4) - MENU_ORIGIN_X;
+    y[0] = (g_TOBtlActiveChrCursorScrTop[1] >> 4) - MENU_ORIGIN_Y;
+    y[1] = (g_TOBtlActiveChrCursorScrLeft[1] >> 4) - MENU_ORIGIN_Y;
+    y[2] = (g_TOBtlActiveChrCursorScrRight[1] >> 4) - MENU_ORIGIN_Y;
     for (i = 0; i < 3; i++) {
         if ((unsigned)(x[i] - 1) >= 0x1FE) return;
         if ((unsigned)(y[i] - 1) >= 0x19F) return;
     }
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOMkpActiveChrCursor(x[0], y[0], x[1], y[1], x[2], y[2], g_TOBtlActiveChrCursorColorA, g_TOBtlActiveChrCursorColorB);
 }

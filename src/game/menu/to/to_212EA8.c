@@ -11,6 +11,7 @@
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
 #include "ffx/btl_menu_window.h"
+#include "ffx/menu_screens.h"
 
 int func_00212EA8(void)
 {
@@ -319,13 +320,13 @@ void TOBtlDrawCtbWindow(int x, int y)
     s16 rowX;
     s16 rowY;
 
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOMkpBtlWindowFrame(x, y, 0x3A, 0xAE);
     if ((s8)g_TOBtlCtbTopIndex > 0) {
-        TOMkpShapeXY(0x1B6, x + 0x3A, y);
+        TOMkpShapeXY(MENU_SHAPE_CTB_MORE_ABOVE, x + 0x3A, y);
     }
     if ((s8)g_TOBtlCtbTopIndex < 8) {
-        TOMkpShapeXY(0x1B7, x + 0x3A, y + 0xAE);
+        TOMkpShapeXY(MENU_SHAPE_CTB_MORE_BELOW, x + 0x3A, y + 0xAE);
     }
     TOMkpScrollBar(x + 2, y, 4, 0xAE, 0x10, 8, (s8)g_TOBtlCtbTopIndex);
     TOMakePktScissor(x, y, x + 0x3A, y + 0xAE);
@@ -336,7 +337,7 @@ void TOBtlDrawCtbWindow(int x, int y)
             rowY = y + entry->y + g_TOBtlCtbScrollPos;
             if (entry->step != TOBtlCtbSlideIn) {
                 if (i == 0) {
-                    TOMkpShapeXY(0x1D8, rowX, rowY);
+                    TOMkpShapeXY(MENU_SHAPE_CTB_FIRST, rowX, rowY);
                 }
                 TODrawBtlCtbParts(g_TOBtlCtbWindowPtrs[i]->id, g_TOBtlCtbWindowPtrs[i]->displayedCtb, rowX, rowY);
             }
@@ -350,15 +351,15 @@ void TOBtlDrawCtbWindow(int x, int y)
             if ((g_TOBtlCtbWindowVisibleMask >> g_TOBtlCtbWindowPtrs[i]->id) & 1) {
                 TOMkpShapeXY(0x1D6, x + rowX + 8, y);
                 if (g_TOBtlCtbWindowPtrs[i]->id >= 0x14) {
-                    TOMkpShapeXYC2(0x1AD, rowX, rowY, g_TOCursorColorMode5, g_TOCursorColorMode5);
+                    TOMkpShapeXYC2(MENU_SHAPE_CTB_CURSOR, rowX, rowY, g_TOCursorColorMode5, g_TOCursorColorMode5);
                 } else {
-                    TOMkpShapeXYC2(0x1AD, rowX, rowY, g_TOCursorColorMode4, g_TOCursorColorMode4);
+                    TOMkpShapeXYC2(MENU_SHAPE_CTB_CURSOR, rowX, rowY, g_TOCursorColorMode4, g_TOCursorColorMode4);
                 }
-                TOMkpShapeXY(0x1AE, rowX, rowY);
+                TOMkpShapeXY(MENU_SHAPE_CTB_CURSOR_TOP, rowX, rowY);
             }
         }
     }
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
 }
 
 /* One row: the remaining time as a bar in up to three colors, one for each 20 counts, and the icon of the fighter. */
@@ -393,13 +394,13 @@ void TODrawBtlCtbParts(int id, int ctb, int x, int y)
     }
     if (id < 8) {
         if (id == 6 && EE_PROTO(int (*)(void), AtelGetScenarioFlag)() < 0x434) {
-            TOMkpShapeXY(0x1D4, x + ctb, y);
+            TOMkpShapeXY(MENU_SHAPE_FACE_6_EARLY, x + ctb, y);
         } else {
-            TOMkpShapeXY(id + 0x1B8, x + ctb, y);
+            TOMkpShapeXY(MENU_SHAPE_FACE_0 + id, x + ctb, y);
         }
     }
     if (id >= 8 && id < 0x12) {
-        TOMkpShapeXY(0x1C0, x + ctb, y);
+        TOMkpShapeXY(MENU_SHAPE_FACE_SUMMON, x + ctb, y);
     }
     if (id >= 0x14) {
         int iconType = MsGetRamChrIconType(id);
@@ -420,7 +421,7 @@ void TODrawBtlCtbParts(int id, int ctb, int x, int y)
             TOMkpShapeXY(0x1D3, x + ctb, y);
             return;
         }
-        TOMkpShapeXY(0x1C1, x + ctb, y);
+        TOMkpShapeXY(MENU_SHAPE_FACE_ENEMY, x + ctb, y);
     }
 }
 
@@ -518,11 +519,11 @@ void TOBtlDrawChangePrim(int id, int x, int y)
 {
     TOMkpBtlWindowFrame(x, y, g_TOBtlSummonPrimW, g_TOBtlSummonPrimH);
     if (id >= 8) {
-        TOMkpShapeXY(0x1C0, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
+        TOMkpShapeXY(MENU_SHAPE_FACE_SUMMON, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
     } else if (id == 6 && EE_PROTO(int (*)(void), AtelGetScenarioFlag)() < 0x434) {
-        TOMkpShapeXY(0x1D4, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
+        TOMkpShapeXY(MENU_SHAPE_FACE_6_EARLY, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
     } else {
-        TOMkpShapeXY(id + 0x1B8, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
+        TOMkpShapeXY(MENU_SHAPE_FACE_0 + id, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
     }
     TOMkpEasyMesFontLCenter(TOBtlGetChrName(id), x + g_TOBtlChangePrimNameOfsX, y + g_TOBtlSummonPrimNameOfsY);
     TOBtlDrawParamPlate(id, x + g_TOBtlSummonPrimPlateOfsX, y + g_TOBtlSummonPrimPlateOfsY);

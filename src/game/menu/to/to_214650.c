@@ -12,6 +12,7 @@
 #include "ffx/battle_tables.h"
 #include "ffx/op_pad.h"
 #include "ffx/btl_menu_window.h"
+#include "ffx/menu_screens.h"
 
 extern char g_TOBtlWindowSeqDumm79[];
 
@@ -149,7 +150,7 @@ void TODrawBtlWindow(void)
     }
     MsBattleCursorCalc();
     TOMkpSetEnvBtlWindow();
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOSeqDraw(2, 0);
     TOBtlDrawDamageValue2();
     TOBtlDrawSimpleHelpMes(0);
@@ -181,7 +182,7 @@ void TODrawBtlWindow(void)
         TOBtlDrawInfoWin(toTarget.selectedId, 0x14, 0x46);
         TOBtlDrawInfoWinMes(toTarget.selectedId);
     }
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOSeqDraw(2, 1);
     TOBtlDrawCursorQueue();
 }
@@ -447,10 +448,10 @@ void TOMakeClampedRect(U3Rect *rect, int x, int y, int w, int h)
     rect->x0 = x;
     rect->y0 = y;
     rect->y1 = y + h;
-    rect->x0 = (rect->x0 > 0x1FF) ? 0x1FF : (rect->x0 >= 0) ? rect->x0 : 0;
-    rect->y0 = (rect->y0 > 0x19F) ? 0x19F : (rect->y0 >= 0) ? rect->y0 : 0;
-    rect->x1 = (rect->x1 > 0x1FF) ? 0x1FF : (rect->x1 >= 0) ? rect->x1 : 0;
-    rect->y1 = (rect->y1 > 0x19F) ? 0x19F : (rect->y1 >= 0) ? rect->y1 : 0;
+    rect->x0 = (rect->x0 > MENU_SCREEN_W - 1) ? MENU_SCREEN_W - 1 : (rect->x0 >= 0) ? rect->x0 : 0;
+    rect->y0 = (rect->y0 > MENU_SCREEN_H - 1) ? MENU_SCREEN_H - 1 : (rect->y0 >= 0) ? rect->y0 : 0;
+    rect->x1 = (rect->x1 > MENU_SCREEN_W - 1) ? MENU_SCREEN_W - 1 : (rect->x1 >= 0) ? rect->x1 : 0;
+    rect->y1 = (rect->y1 > MENU_SCREEN_H - 1) ? MENU_SCREEN_H - 1 : (rect->y1 >= 0) ? rect->y1 : 0;
 }
 
 void func_002156B0(s16 v)

@@ -150,9 +150,33 @@ enum {
     MENU_SHAPE_BTL_WINDOW_TOP = 0x193, MENU_SHAPE_BTL_WINDOW_BODY = 0x194, MENU_SHAPE_BTL_WINDOW_BOTTOM = 0x195,
     MENU_SHAPE_BTL_WINDOW_TOP_RIGHT = 0x196, MENU_SHAPE_BTL_WINDOW_RIGHT = 0x197, MENU_SHAPE_BTL_WINDOW_BOTTOM_RIGHT = 0x198,
 
+    /* Plates for TODrawMenuPlateXYWC2_Rfix and TOMkpShapePair: the left end, and the part that is stretched. */
+    MENU_SHAPE_CHR_PLATE = 4, MENU_SHAPE_CHR_PLATE_BAR = 5,       /* name, HP and MP of a character */
+    MENU_SHAPE_HELP_PLATE = 6, MENU_SHAPE_HELP_PLATE_BAR = 7,     /* g_TOHelpPlateX, behind the help text */
+    MENU_SHAPE_HELP_WINDOW = 0x45, MENU_SHAPE_HELP_WINDOW_BAR = 0x46, /* g_TOHelpWinX */
+    MENU_SHAPE_PLACE_SUB_PLATE_A2 = 0xD2, MENU_SHAPE_PLACE_SUB_PLATE_BAR_A2 = 0xD3, /* g_TkMenuMainPlateAX, named after g_TOSeqKeyRectPlaceSubPlt */
+    MENU_SHAPE_PLACE_PLATE_A2 = 0xD8, MENU_SHAPE_PLACE_PLATE_BAR_A2 = 0xD9,         /* g_TkMenuMainPlateBX, after g_TOSeqKeyRectPlacePlt */
+
+    /* Labels: each stands beside the numbers it names */
+    MENU_SHAPE_HP = 0x21, MENU_SHAPE_MP = 0x22, MENU_SHAPE_SPHERE_LEVEL = 0x3F,
+    MENU_SHAPE_HELP_LABEL = 0x3E,                                 /* on the help window */
+    MENU_SHAPE_CHR_PLATE_LINE = 0x1F,                             /* over the whole width at the plate of a character */
+
+    /* battle */
+    MENU_SHAPE_STATUS_MARK = 0x199, MENU_SHAPE_STATUS_MARK_BAR = 0x19A, /* row of the status window on turn or aimed at */
+    MENU_SHAPE_CTB_CURSOR = 0x1AD, MENU_SHAPE_CTB_CURSOR_TOP = 0x1AE,   /* target in the turn list; the first in the cursor color */
+    MENU_SHAPE_CTB_MORE_ABOVE = 0x1B6, MENU_SHAPE_CTB_MORE_BELOW = 0x1B7,
+    MENU_SHAPE_FACE_0 = 0x1B8,                                    /* and the character number, up to 7 */
+    MENU_SHAPE_FACE_SUMMON = 0x1C0, MENU_SHAPE_FACE_ENEMY = 0x1C1, /* one picture for all aeons, one for the other enemies */
+    MENU_SHAPE_FACE_6_EARLY = 0x1D4,                              /* character 6 before scenario 0x434 */
+    MENU_SHAPE_CTB_FIRST = 0x1D8,                                 /* behind the first row of the turn list */
+    MENU_SHAPE_LIBRA_STRENGTH = 0x1F8, MENU_SHAPE_LIBRA_MAGIC = 0x1F9,
+
     /* digits, ten in a row: TOMkpBtlRatioNumber and TOMkpBtlLimitLuluMidareCounter */
     MENU_SHAPE_RATIO_POINT = 0x1DF, MENU_SHAPE_RATIO_0 = 0x1E0, MENU_SHAPE_COUNTER_0 = 0x1EA
 };
+/* The same shape by its other number: n and n + 0xC8 have the same parts and the same texture (TOAdpEasyShapeXYWHC2). */
+#define MENU_SHAPE_A2(shape) (MENU_SHAPE_SHEET_A2 + (shape))
 
 /* Shapes of the pad buttons for the TOMkpShape... functions. A direction is always drawn, ..._ON when it is pressed. */
 enum {

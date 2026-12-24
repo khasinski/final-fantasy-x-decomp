@@ -9,6 +9,8 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_panel.h"
 #include "ffx/menu_track.h"
+#include "ffx/message_text.h"
+#include "ffx/menu_screens.h"
 
 void TODrawScissorXYWH(int x, int y, int w, int h);
 void TOMkpBtlWindowFrame(int x, int y, int w, int h);
@@ -41,7 +43,7 @@ void TOBtlDrawWeaponAbilityWindow(int id, int x, int y)
     }
     y -= 3;
     y -= weapon->slots * 10;
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOMkpBtlWindowFrame(x, y, maxW + 0x2A, weapon->slots * 20 + 6);
     for (i = 0; i < weapon->slots; i++) {
         if (weapon->abilities[i] == 0xFF) {
@@ -317,29 +319,18 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int id, void *text, int x, in
     memset(glyph, 0, 0x20);
     memset(it, 0, 0x14);
     g_TOPktCursor = list;
-    it->box.x0 = x;
-    it->box.y0 = y;
-    it->col.c[0] = r;
-    it->col.c[1] = g;
-    it->col.c[2] = b;
-    it->col.c[3] = a;
-    it->fontMode = fontMode;
-    it->clut = clut;
+    messageItemInit(it, x, y, r, g, b, a, fontMode, clut);
     while (*str != 0) {
         switch (TOGetGroup(*str)) {
-        case 4:
+        case MESSAGE_GROUP_CHARACTER:
             TOGetFontInfo(str, glyph);
             if (it->fontMode == 1) {
-                _TOMakePktFont1612Edge(it, glyph);
-                _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->width + 4;
+                messageAddEdgedChar(it, glyph);
             } else {
-                _TOMakePktFont1612Shadow(it, glyph);
-                _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->width + 2;
+                messageAddChar(it, glyph);
             }
             break;
-        case 1:
+        case MESSAGE_GROUP_BREAK:
             it->box.x0 = x;
             if (it->fontMode == 0) {
                 it->box.y0 += 0x14;
@@ -347,27 +338,22 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int id, void *text, int x, in
                 it->box.y0 += 0x16;
             }
             break;
-        case 2:
-            if (*str == 7) {
+        case MESSAGE_GROUP_CONTROL:
+            if (*str == MESSAGE_POSITION) {
                 if ((u8)(str[1] + 0x1F) < 0xF) {
                     it->box.x0 += str[1] + 0xFF20;
                 }
             } else {
-                if (*str == 0xA) {
-                    if ((str[1] & 0xF) != 0) {
-                        it->clut = (it->clut & 0xF0) | ((str[1] & 0xF) - 1);
-                    }
-                    if ((str[1] & 0xF0) >= 0x40) {
-                        it->clut = (it->clut & 0xF) | ((str[1] & 0xF0) - 0x40);
-                    }
+                if (*str == MESSAGE_COLOR) {
+                    messageSetColor(it, str);
                 }
-                if (*str == 0xB) {
+                if (*str == MESSAGE_BUTTON) {
                     g_TOPktCursor = TOAdpButtonIconRGBA(g_TOPktCursor, str[1], it->box.x0, it->box.y0, (u8)r, (u8)g, (u8)b, (u8)a);
                     it->box.x0 += TOGetButtonIconWidth(str[1]);
                 }
             }
             break;
-        case 3:
+        case MESSAGE_GROUP_MACRO:
             if (id != -1) {
                 TOAddPktChangeMacro(id, str, it);
             }
@@ -393,19 +379,10 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
     memset(glyph, 0, 0x20);
     memset(it, 0, 0x14);
     g_TOPktCursor = list;
-    it->box.x0 = x;
-    it->box.y0 = y;
-    it->col.c[0] = r;
-    it->col.c[1] = g;
-    it->col.c[2] = b;
-    it->col.c[3] = a;
-    it->fontMode = 0;
-    it->clut = clut;
+    messageItemInit(it, x, y, r, g, b, a, 0, clut);
     while (*str != 0) {
         TOGetFontInfoInterMode(str, glyph, inter);
-        _TOMakePktFont1612Shadow(it, glyph);
-        _TOMakePktFont1612Font(it, glyph);
-        it->box.x0 += glyph->width + 2;
+        messageAddChar(it, glyph);
         str = TOSkipCode(str);
     }
     return g_TOPktCursor;
