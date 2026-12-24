@@ -136,7 +136,7 @@ u16 *opf_cirz_gw(ScriptThread *th, u16 *pc)
 u16 *opf_sph(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    float *point = th->m40[0];
+    float *point = th->workMatrix.values[0];
     ScriptSub *origin = opus_no_get(&th->pool, sub, sub->motion.id[0]);
     u_long128 q;
     u32 z;

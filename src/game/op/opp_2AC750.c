@@ -15,10 +15,10 @@ VU0_CHECK_OFFSET(ScriptSub, params[0].w, 0x3C);
 VU0_CHECK_OFFSET(ScriptSub, params[1], 0x40);
 VU0_CHECK_OFFSET(ScriptSub, pos, 0x90);
 VU0_CHECK_OFFSET(ScriptThread, result.shape.color, 4);
-VU0_CHECK_OFFSET(ScriptThread, m40, 0x40);
-VU0_CHECK_OFFSET(ScriptThread, m80, 0x80);
-VU0_CHECK_OFFSET(ScriptThread, mC0, 0xC0);
-VU0_CHECK_OFFSET(ScriptThread, m2C0, 0x2C0);
+VU0_CHECK_OFFSET(ScriptThread, workMatrix, 0x40);
+VU0_CHECK_OFFSET(ScriptThread, modelMatrix, 0x80);
+VU0_CHECK_OFFSET(ScriptThread, drawMatrix, 0xC0);
+VU0_CHECK_OFFSET(ScriptThread, screenMatrix, 0x2C0);
 VU0_CHECK_OFFSET(AnimWork, scale, 0xC);
 VU0_CHECK_OFFSET(AnimWork, position, 0x10);
 VU0_CHECK_OFFSET(AnimWork, velocity, 0x20);
@@ -48,14 +48,14 @@ void opp_main(u16 id)
         th->inBattle = 1;
     }
     OPP_COPY_MATRIX(th->localMatrix, g_OpCameraMatrix);
-    OPP_COPY_MATRIX(th->m2C0, g_OpScreenMatrix);
+    OPP_COPY_MATRIX(th->screenMatrix, g_OpScreenMatrix);
     drawList = pool->slots.draw_list;
     for (i = drawList[th->listCursor]; i >= 0; i = drawList[(s16)cursor]) {
         th->slotIndex = i;
         sub = &slots[i];
         th->sub = sub;
         if (sub->matrixFlags & OPUS_ALT_MATRIX) {
-            OPP_COPY_MATRIX(th->m2C0, g_OpViewScreenMatrix);
+            OPP_COPY_MATRIX(th->screenMatrix, g_OpViewScreenMatrix);
         }
         selector = sub->drawSelector;
         if (selector & OPUS_POOL_DRAW) {
@@ -66,7 +66,7 @@ void opp_main(u16 id)
         cursor = (u16)th->listCursor + 1;
         th->listCursor = cursor;
         if (sub->matrixFlags & OPUS_ALT_MATRIX) {
-            OPP_COPY_MATRIX(th->m2C0, g_OpScreenMatrix);
+            OPP_COPY_MATRIX(th->screenMatrix, g_OpScreenMatrix);
         }
     }
     op_spr_free(0x400);
@@ -117,30 +117,30 @@ void opp_anm(ScriptThread *th, OpusPool *pool)
         draw->flags = flags;
         th->result.words[2] = offsets;
     }
-    op_unit_m_scale(th->m80, scale * 0.000244140625f);
+    op_unit_m_scale(th->modelMatrix, scale * 0.000244140625f);
     if (modes[2] != 0) {
-        op_rot_m(th->m80, th->m80, sub->params[0].xyz);
+        op_rot_m(th->modelMatrix, th->modelMatrix, sub->params[0].xyz);
     } else if (rot != 0.0f) {
-        op_rot_m_z((Vec4 *)th->m80, (Vec4 *)th->m80, rot);
+        op_rot_m_z((Vec4 *)th->modelMatrix, (Vec4 *)th->modelMatrix, rot);
     }
     OPP_COPY_SUB_POS_TO_M40(th, sub);
     {
         void *local = opus_local_get(th, sub);
-        op_apply_m_w1((Vec4 *)th->m80[3], local, (Vec4 *)th->m40);
+        op_apply_m_w1((Vec4 *)th->modelMatrix[3], local, th->workMatrix.vectors);
     }
     if (sub->data.draw.flags & 0x100) {
-        th->m80[3][0] += sub->params[0].xyz[0] * 0.0625f;
-        th->m80[3][1] += sub->params[0].xyz[1] * 0.0625f;
-        th->m80[3][2] += sub->params[0].xyz[2] * 0.0625f;
+        th->modelMatrix[3][0] += sub->params[0].xyz[0] * 0.0625f;
+        th->modelMatrix[3][1] += sub->params[0].xyz[1] * 0.0625f;
+        th->modelMatrix[3][2] += sub->params[0].xyz[2] * 0.0625f;
     }
-    op_mul_m(th->mC0, th->m2C0, th->m80);
-    draw->matrix = th->mC0;
+    op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
+    draw->matrix = th->drawMatrix;
     draw->packet = pool->packetCursor;
     if (sub->data.draw.params.half[1] != 0) {
         draw->secondMatrix = th->scratch.matrix;
-        op_m_copy(th->scratch.matrix, th->m80);
+        op_m_copy(th->scratch.matrix, th->modelMatrix);
         th->scratch.matrix[3][2] += (float)sub->data.draw.params.half[1] * 0.0625f;
-        op_mul_m(th->scratch.matrix, th->m2C0, th->scratch.matrix);
+        op_mul_m(th->scratch.matrix, th->screenMatrix, th->scratch.matrix);
     } else {
         draw->secondMatrix = 0;
     }
@@ -293,10 +293,10 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     local = opus_local_get(th, sub);
     i = 0;
     passed = 0;
-    op_m_copy(th->m40, local);
+    op_m_copy(th->workMatrix.values, local);
     *(s32 *)&draw->params.p0 = 0;
     draw->flags = 0x80;
-    draw->matrix = th->m80;
+    draw->matrix = th->modelMatrix;
     *(u32 *)&draw->params.otIndex = *(u32 *)&sub->data.draw.params; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
     draw->field18 = 0;
     index = fifo->head;
@@ -317,13 +317,13 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
                 from = TRAIL_POINT_AT(from, offset);
                 OPP_TRAIL_LERP(th, from, next, distance, z);
                 op_unit_m_scale(th->scratch.matrix, state->scale * 0.000244140625f);
-                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->mC0[3]);
-                op_mul_m(th->m80, th->m2C0, th->scratch.matrix);
+                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->drawMatrix[3]);
+                op_mul_m(th->modelMatrix, th->screenMatrix, th->scratch.matrix);
                 if (sub->data.draw.params.half[1] != 0) {
                     draw->secondMatrix = th->scratch.matrix;
                     value = sub->data.draw.params.half[1];
                     th->scratch.matrix[3][2] += value * 0.0625f;
-                    op_mul_m(th->scratch.matrix, th->m2C0, th->scratch.matrix);
+                    op_mul_m(th->scratch.matrix, th->screenMatrix, th->scratch.matrix);
                 } else {
                     draw->secondMatrix = 0;
                 }
@@ -368,7 +368,7 @@ typedef union {
     u32 count;
 } TrailCell;
 
-#define TRAIL_HITS(th) (((TrailCell *)(th)->m40[1])->count)
+#define TRAIL_HITS(th) (((TrailCell *)(th)->workMatrix.values[1])->count)
 void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
 {
     ScriptSub *sub = th->sub;
@@ -424,7 +424,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     point = &points[2 * fifo->capacity - 1];
     index = fifo->head;
     distance = 0.0f;
-    matrix = th->m40[0];
+    matrix = th->workMatrix.values[0];
     op_xyz_scale(matrix, (Vec4 *)other->params[1].xyz, 0.00390625f);
     TRAIL_HITS(th) = 0;
     capacity = fifo->capacity;
@@ -502,7 +502,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     op_m_copy(matrix, local);
     draw->flags = 0x80;
     draw->field18 = 0;
-    draw->matrix = th->m80;
+    draw->matrix = th->modelMatrix;
     *(s32 *)&draw->params.p0 = 0;
     *(s32 *)&draw->params.otIndex = 0;
     index = (u16)(fifo->capacity - 1);
@@ -526,10 +526,10 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
                 OPP_TRAIL_LOAD_B(next);
                 OPP_TRAIL_LOAD_T(distance);
                 OPP_TRAIL_LERP_LOADED(th);
-                segments = (sptr)th->m2C0;
+                segments = (sptr)th->screenMatrix;
                 op_unit_m_scale(th->scratch.matrix, state->scale * 0.000244140625f);
-                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->mC0[3]);
-                op_mul_m(th->m80, (void *)segments, th->scratch.matrix);
+                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->drawMatrix[3]);
+                op_mul_m(th->modelMatrix, (void *)segments, th->scratch.matrix);
                 if (sub->data.draw.params.half[1] != 0) {
                     draw->secondMatrix = th->scratch.matrix;
                     value = sub->data.draw.params.half[1];
@@ -613,23 +613,23 @@ void opp_dtt(ScriptThread *th, OpusPool *pool)
         haze->pos[3] = 1.0f;
         OPP_UNPACK_COLOR(dst, src);
     }
-    op_unit_m_scale(th->m80, 0.0625f);
+    op_unit_m_scale(th->modelMatrix, 0.0625f);
     OPP_COPY_SUB_POS_TO_M40(th, sub);
     {
         void *local = opus_local_get(th, sub);
-        op_apply_m_w1((Vec4 *)th->m80[3], local, (Vec4 *)th->m40);
+        op_apply_m_w1((Vec4 *)th->modelMatrix[3], local, th->workMatrix.vectors);
     }
-    *(u_long128 *)haze->pos = *(u_long128 *)th->m80[3];
+    *(u_long128 *)haze->pos = *(u_long128 *)th->modelMatrix[3];
     haze->pos[3] = 1.0f;
     op_unit_m(th->result.values[0]);
     op_rot_m(th, th, sub->params[0].xyz);
     MMI_SQ_ZERO(0x40, th);
-    th->m40[0][2] = sub->params[1].w * 0.0625f;
-    op_apply_m_w1((Vec4 *)th->m40, &th->result.vectors[0], (Vec4 *)th->m40);
+    th->workMatrix.values[0][2] = sub->params[1].w * 0.0625f;
+    op_apply_m_w1(th->workMatrix.vectors, &th->result.vectors[0], th->workMatrix.vectors);
     MMI_SQ_ZERO(0xB0, th);
-    op_apply_m_w1(&th->result.vectors[0], (Vec4 *)th->m80, (Vec4 *)th->m40);
-    haze->tbl = th->m2C0;
-    haze->mtx = th->m2C0;
+    op_apply_m_w1(&th->result.vectors[0], (Vec4 *)th->modelMatrix, th->workMatrix.vectors);
+    haze->tbl = th->screenMatrix;
+    haze->mtx = th->screenMatrix;
     haze->offset[0] = th->result.vectors[0].x;
     haze->offset[1] = th->result.vectors[0].y;
     haze->offset[2] = th->result.vectors[0].z;
@@ -686,11 +686,11 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *work)
     __asm__("" : "+r"(table));
     angle &= 0xFFF;
     ratio = table[angle];
-    th->mC0[0][0] = ratio * work->position.parts.xyz[0];
+    th->drawMatrix[0][0] = ratio * work->position.parts.xyz[0];
     angle = (angle + 0x400) & 0xFFF;
     ratio = table[angle];
-    th->mC0[0][2] = ratio * work->position.parts.xyz[0];
-    th->mC0[0][1] = work->position.parts.xyz[1];
+    th->drawMatrix[0][2] = ratio * work->position.parts.xyz[0];
+    th->drawMatrix[0][1] = work->position.parts.xyz[1];
     OPP_ANM_LOAD_POLAR(th);
 }
 
@@ -716,13 +716,13 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
     th->yieldTicks = 0;
     work = list->entries;
     local = opus_local_get(th, sub);
-    op_m_copy(th->m40, local);
+    op_m_copy(th->workMatrix.values, local);
     draw = &th->result.shape;
     th->result.words[2] = 0;
     th->result.words[3] = *(u32 *)&list->drawParams; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
     draw->flags = 0x80;
     draw->field18 = 0;
-    draw->secondMatrix = *(void **)&draw->matrix = th->m80;
+    draw->secondMatrix = *(void **)&draw->matrix = th->modelMatrix;
     packet = pool->packetCursor;
     for (i = 0; i < list->count; i++, work++) {
         pc = work->pc;
@@ -769,8 +769,8 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
             break;
         case 4:
             chr = owu_chr_hd[slot->characterId];
-            Ch_ElemGetPos(chr, (s32)work->finishArgs[0], 0, (Vec4 *)th->mC0[0]);
-            Ch_ElemGetPos(chr, (s32)work->finishArgs[1], 0, (Vec4 *)th->mC0[1]);
+            Ch_ElemGetPos(chr, (s32)work->finishArgs[0], 0, (Vec4 *)th->drawMatrix[0]);
+            Ch_ElemGetPos(chr, (s32)work->finishArgs[1], 0, (Vec4 *)th->drawMatrix[1]);
             id = 0x70000000;
             __asm__("" : : "r"(id)); /* DEBT(FAKE): keep the unused constant */
             OPP_ANM_SCALE_VF27(0x3D800000);
@@ -787,7 +787,7 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
             id = slot->characterId;
             root = th->scratch.matrix;
             bone = th->scratch.bytes + 0x40;
-            pos = th->mC0[0];
+            pos = th->drawMatrix[0];
             chr = owu_chr_hd[id];
             len = Ch_GetDataScale(chr);
             opus_chara_root_m_get(root, chr);

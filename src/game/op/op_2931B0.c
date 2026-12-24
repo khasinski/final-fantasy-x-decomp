@@ -108,12 +108,12 @@ void op_init_ffx(void)
         if (b10_2 != 0) {
             EE_PROTO(s32 (*)(int), opu_test_data_read)(0);
             if (g_OpRuntimeState.userNameMatch != 0) {
-                if (d2->h40 & OP_TEST_BATTLE) {
+                if (d2->resourceMask & OP_TEST_BATTLE) {
                     struct Oef2Hdr *v = d2->battle.header;
                     g_OpusHandlePool.cur = v;
                     op_et_battle_init(v);
                 }
-                if (d2->h40 & OP_TEST_ENCOUNTER) {
+                if (d2->resourceMask & OP_TEST_ENCOUNTER) {
                     g_OpusHandlePool.encounter = d2->encounter.header;
                 }
             }

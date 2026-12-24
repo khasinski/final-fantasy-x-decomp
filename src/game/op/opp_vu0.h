@@ -97,7 +97,7 @@
 /* ---- copies ---- */
 
 /* OPP_COPY_MATRIX: 4x4 matrix copy through $v0, $v1, $a0, $a1. OPP_ZERO_TWO_MATRICES: a = b = 0 (64 bytes each).
- * OPP_COPY_SUB_POS(dst, sub): dst = sub->pos ($vf30), OPP_COPY_SUB_POS_TO_M40(th, sub): th->m40[0] = sub->pos ($v0) */
+ * OPP_COPY_SUB_POS(dst, sub): dst = sub->pos ($vf30), OPP_COPY_SUB_POS_TO_M40(th, sub): th->workMatrix.values[0] = sub->pos ($v0) */
 #if VU0_ASM
 #define OPP_COPY_MATRIX(dst, src) \
     __asm__ volatile("lq       $2, 0x00(%1)\n\t" \
@@ -145,7 +145,7 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
 }
 #define OPP_ZERO_TWO_MATRICES(a, b) (vu0m_zero(a, 64), vu0m_zero(b, 64))
 #define OPP_COPY_SUB_POS(dst, sub) vu0m_copy(dst, (sub)->pos)
-#define OPP_COPY_SUB_POS_TO_M40(th, sub) vu0m_copy((th)->m40[0], (sub)->pos)
+#define OPP_COPY_SUB_POS_TO_M40(th, sub) vu0m_copy((th)->workMatrix.values[0], (sub)->pos)
 #endif
 
 /* ---- colours ---- */
@@ -450,12 +450,12 @@ static inline void vu0m_point_light_mdc(const void *light, float level, float fa
 
 /* ---- trails: rings of OpFifoPoint, (x, y, z, distance from the newest point) ---- */
 
-/* Point at distance t between two neighbours: th->mC0[3].xyz = a + (b - a) * (t - a.distance) / |b - a|, just a if both are at the
+/* Point at distance t between two neighbours: th->drawMatrix[3].xyz = a + (b - a) * (t - a.distance) / |b - a|, just a if both are at the
  * same place. w is 1 there and left over from earlier code otherwise; the C version always sets 1.
  *   OPP_TRAIL_LERP(th, a, b, t, scratch)                 one block
  *   OPP_TRAIL_LOAD_A(a), _LOAD_B(b), _LOAD_T(t), _LERP_LOADED(th)   the same in four */
 #if VU0_ASM
-/* INLINE_ASM: Interpolate between adjacent trail FIFO points in VU0 and store result to th->mC0[3].
+/* INLINE_ASM: Interpolate between adjacent trail FIFO points in VU0 and store result to th->drawMatrix[3].
  * Evidence (docs/ASM_POLICY.md §6 rule 2): `.set noreorder` branch `b 2f` shares `vdiv` in its
  * delay slot with the `bnez` target `1:`, plus explicit trailing `nop`. */
 #define OPP_TRAIL_LERP_INSNS(scratch, th) \
@@ -509,15 +509,15 @@ static inline void vu0m_trail_lerp(void *out, Vu0Vec a, Vu0Vec b, float t)
     vu0m_store(out, d);
 }
 #define OPP_TRAIL_LERP(th, a, b, t, scratch) \
-    vu0m_trail_lerp((th)->mC0[3], vu0m_load((const void *)(uptr)(a)), vu0m_load((const void *)(uptr)(b)), t)
+    vu0m_trail_lerp((th)->drawMatrix[3], vu0m_load((const void *)(uptr)(a)), vu0m_load((const void *)(uptr)(b)), t)
 #define OPP_TRAIL_LOAD_A(a) (vu0_regs.vf[31] = vu0m_load(a))
 #define OPP_TRAIL_LOAD_B(b) (vu0_regs.vf[30] = vu0m_load(b))
 #define OPP_TRAIL_LOAD_T(t) (vu0_regs.vf[28].f[0] = (t))
 #define OPP_TRAIL_LERP_LOADED(th) \
-    vu0m_trail_lerp((th)->mC0[3], vu0_regs.vf[31], vu0_regs.vf[30], vu0_regs.vf[28].f[0])
+    vu0m_trail_lerp((th)->drawMatrix[3], vu0_regs.vf[31], vu0_regs.vf[30], vu0_regs.vf[28].f[0])
 #endif
 
-/* One step of a rope hanging from its newest point: p follows p[1] at a distance of len after moving by th->m40[0], gets its
+/* One step of a rope hanging from its newest point: p follows p[1] at a distance of len after moving by th->workMatrix.values[0], gets its
  * trail distance t, and stops at the height ground (y grows downwards). hits counts the points that did. */
 #if VU0_ASM
 /* INLINE_ASM: Evidence: `.set noreorder`, a branch with an explicit nop in its delay slot inside the block. */
@@ -571,7 +571,7 @@ static inline void vu0m_trail_follow(void *p, const void *move, float len, float
     vu0m_store(point, d);
 }
 #define OPP_TRAIL_FOLLOW(p, th, len, t, ground, hits) \
-    vu0m_trail_follow(p, (th)->m40[0], len, t, ground, (s32 *)&(hits))
+    vu0m_trail_follow(p, (th)->workMatrix.values[0], len, t, ground, (s32 *)&(hits))
 #endif
 
 /* Loop bookkeeping that the original wrote as asm next to that block: i++, p-- (a point is 16 bytes), v = hits */
@@ -706,11 +706,11 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
 /* Steps from script units to the position of the sprite, on $vf16. k holds the bits of a factor (1/16).
  *   OPP_ANM_SCALE(k)              $vf16 *= k, k stays in $vf31x
  *   OPP_ANM_SCALE_VF27(k)         the same with $vf27x
- *   OPP_ANM_LOAD_POLAR(th)        $vf16 = th->mC0[0], $vf31x = 1/16
+ *   OPP_ANM_LOAD_POLAR(th)        $vf16 = th->drawMatrix[0], $vf31x = 1/16
  *   OPP_ANM_SCALE_KEPT()          $vf16 *= $vf31x
  *   OPP_ANM_ADD_VF30_SCALE()      $vf16.xyz += $vf30, then $vf16 *= $vf31x
- *   OPP_ANM_ADD_LERP(th)          $vf16.xyz += th->mC0[0] + (th->mC0[1] - th->mC0[0]) * $vf29z
- *   OPP_ANM_SAVE(th), _RELOAD(th) $vf16 to and from th->mC0[0], around calls */
+ *   OPP_ANM_ADD_LERP(th)          $vf16.xyz += th->drawMatrix[0] + (th->drawMatrix[1] - th->drawMatrix[0]) * $vf29z
+ *   OPP_ANM_SAVE(th), _RELOAD(th) $vf16 to and from th->drawMatrix[0], around calls */
 #if VU0_ASM
 #define OPP_ANM_SCALE(k) __asm__ volatile("qmtc2.ni %0, $vf31\nvmulx.xyzw $vf16, $vf16, $vf31x" : : "r"(k))
 #define OPP_ANM_SCALE_VF27(k) __asm__ volatile("qmtc2.ni %0, $vf27\nvmulx.xyzw $vf16, $vf16, $vf27x" : : "r"(k))
@@ -734,7 +734,7 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
 #define OPP_ANM_SCALE_KEPT() (vu0_regs.vf[16] = vu0m_scalev(vu0_regs.vf[16], vu0_regs.vf[31].f[0], 3))
 #define OPP_ANM_SCALE(k) (vu0_regs.vf[31].u[0] = (k), OPP_ANM_SCALE_KEPT())
 #define OPP_ANM_SCALE_VF27(k) (vu0_regs.vf[16] = vu0m_scalev(vu0_regs.vf[16], vu0m_float((s32)(k)), 3))
-#define OPP_ANM_LOAD_POLAR(th) (vu0_regs.vf[31].u[0] = 0x3D800000, vu0_regs.vf[16] = vu0m_load((th)->mC0[0]))
+#define OPP_ANM_LOAD_POLAR(th) (vu0_regs.vf[31].u[0] = 0x3D800000, vu0_regs.vf[16] = vu0m_load((th)->drawMatrix[0]))
 #define OPP_ANM_ADD_VF30_SCALE() (vu0_regs.vf[16] = vu0m_addv(vu0_regs.vf[16], vu0_regs.vf[30], 3), OPP_ANM_SCALE_KEPT())
 static inline void vu0m_anm_add_lerp(const void *a, const void *b)
 {
@@ -742,13 +742,13 @@ static inline void vu0m_anm_add_lerp(const void *a, const void *b)
 
     vu0_regs.vf[16] = vu0m_addv(vu0_regs.vf[16], vu0m_addv(d, from, 3), 3);
 }
-#define OPP_ANM_ADD_LERP(th) vu0m_anm_add_lerp((th)->mC0[0], (th)->mC0[1])
-#define OPP_ANM_SAVE(th) vu0m_store((th)->mC0[0], vu0_regs.vf[16])
-#define OPP_ANM_RELOAD(th) (vu0_regs.vf[16] = vu0m_load((th)->mC0[0]))
+#define OPP_ANM_ADD_LERP(th) vu0m_anm_add_lerp((th)->drawMatrix[0], (th)->drawMatrix[1])
+#define OPP_ANM_SAVE(th) vu0m_store((th)->drawMatrix[0], vu0_regs.vf[16])
+#define OPP_ANM_RELOAD(th) (vu0_regs.vf[16] = vu0m_load((th)->drawMatrix[0]))
 #endif
 
-/* Matrix of the sprite: th->m80 = th->m2C0 * (rotation about z by e's angle * e's scale / 4096, translation
- * th->m40 * ($vf16.xyz, 1)). sines is the table of 4096 steps for a full turn. */
+/* Matrix of the sprite: th->modelMatrix = th->screenMatrix * (rotation about z by e's angle * e's scale / 4096, translation
+ * th->workMatrix.values * ($vf16.xyz, 1)). sines is the table of 4096 steps for a full turn. */
 #if VU0_ASM
 #define OPP_ANM_MATRIX(e, th, sines) \
     __asm__ volatile("paddw    $2, $0, $0\n\t" \
@@ -839,7 +839,7 @@ static inline void vu0m_anm_matrix(void *out, const void *local, const void *pro
     vu0m_mul_matrix(out, projection, row);
 }
 #define OPP_ANM_MATRIX(e, th, sines) \
-    vu0m_anm_matrix((th)->m80, (th)->m40, (th)->m2C0, sines, (e)->acceleration.parts.angle.parts.value, (e)->scale.parts.value)
+    vu0m_anm_matrix((th)->modelMatrix, (th)->workMatrix.values, (th)->screenMatrix, sines, (e)->acceleration.parts.angle.parts.value, (e)->scale.parts.value)
 #endif
 
 #endif /* FFX_OPP_VU0_H */

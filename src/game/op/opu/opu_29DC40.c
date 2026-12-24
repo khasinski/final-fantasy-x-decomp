@@ -903,7 +903,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             th->result.vectors[0].y = *rotationY;
             th->result.vectors[0].z = *rotationZ;
             MMI_SQ_ZERO(0x10, th);
-            m40 = th->m40;
+            m40 = th->workMatrix.values;
             op_unit_m(m40[0]);
             op_rt_m_6(m40, m40, th->result.values[0], th->result.values[1], cmd->order);
             deltaX = cmd->delta[0];
@@ -1183,16 +1183,16 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
         int index;
         float *operands;
         op_unit_m(th->result.values[0]);
-        th->m80[0][0] = op_random(4096.0f);
-        th->m80[0][1] = op_random(4096.0f);
-        th->m80[0][2] = op_random(4096.0f);
-        op_rt_m(th->result.values[0], th->result.values[0], th->m80, sub->params[1].xyz);
+        th->modelMatrix[0][0] = op_random(4096.0f);
+        th->modelMatrix[0][1] = op_random(4096.0f);
+        th->modelMatrix[0][2] = op_random(4096.0f);
+        op_rt_m(th->result.values[0], th->result.values[0], th->modelMatrix, sub->params[1].xyz);
         index = pc[1] & 0xF;
         operands = OPUS_FLOAT_AT(sub, offsetof(ScriptSub, params));
         MMI_SQ_ZERO(0x90, th);
-        th->m80[1][2] = operands[index];
+        th->modelMatrix[1][2] = operands[index];
         pc += 2;
-        op_apply_m_w1((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->m80[1]);
+        op_apply_m_w1((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->modelMatrix[1]);
         op_xyz_scale(sub->pos, sub->params[1].xyz, 1.0f / 16.0f);
         break;
     }
@@ -1250,13 +1250,13 @@ u16 *opu_v_2d(ScriptThread *th, u16 *pc)
 
     if (((s16)th->flags & 0xF000) == 0) {
         tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
-        op_unit_m(th->m80[0]);
-        op_trans_m((Vec4 *)th->m80, (const Vec4 *)th->m80, (const Vec4 *)tgt->pos);
-        op_mul_m(th->m80, opus_local_get(th, tgt), th->m80);
-        op_mul_m(th->mC0, th->m2C0, th->m80);
+        op_unit_m(th->modelMatrix[0]);
+        op_trans_m((Vec4 *)th->modelMatrix, (const Vec4 *)th->modelMatrix, (const Vec4 *)tgt->pos);
+        op_mul_m(th->modelMatrix, opus_local_get(th, tgt), th->modelMatrix);
+        op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
         MMI_SQ_ZERO(0x0, th);
         pc += 2;
-        op_rtp_w1((u_long128 *)th->result.words, (const Vec4 *)th->mC0, &th->result.vectors[0]);
+        op_rtp_w1((u_long128 *)th->result.words, (const Vec4 *)th->drawMatrix, &th->result.vectors[0]);
         sub->pos[0] = (float)((projected[0] - 0x8000) >> 4) * sub->params[1].xyz[0] * (1.0f / 256.0f);
         sub->pos[1] = (float)((projected[1] - 0x8000) >> 4) * sub->params[1].xyz[0] * (1.0f / 256.0f);
     }

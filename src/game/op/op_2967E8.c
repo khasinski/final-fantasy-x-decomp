@@ -500,7 +500,7 @@ void op_et_ffx_init(struct Oef2Hdr *a) {
     HwRegs2008250 *hw = &g_OpDebugControls;
     struct Oef2Hdr *v = a;
 
-    if (g_OpDebugMode != 0 && (hw->h40 & OP_TEST_ENCOUNTER)) {
+    if (g_OpDebugMode != 0 && (hw->resourceMask & OP_TEST_ENCOUNTER)) {
         v = hw->encounter.header;
     }
     g_OpusHandlePool.encounter = v;
@@ -521,7 +521,7 @@ void op_et_battle_init(struct Oef2Hdr *h)
     HwRegs2008250 *pad = &g_OpDebugControls;
 
     op_et_battle_free();
-    if (g_OpDebugMode != 0 && (pad->h40 & OP_TEST_BATTLE)) {
+    if (g_OpDebugMode != 0 && (pad->resourceMask & OP_TEST_BATTLE)) {
         h = pad->battle.header;
     }
     g_OpusHandlePool.cur = h;
@@ -868,13 +868,13 @@ int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
         if (opus_weapon_index(selected) >= 0) {
             goto weapon; /* DEBT(GOTO): shared resource-type tail */
         }
-        if (hw->h40 & OP_TEST_BATTLE) {
+        if (hw->resourceMask & OP_TEST_BATTLE) {
             goto battle; /* DEBT(GOTO): shared resource-type tail */
         }
-        if (hw->h40 & OP_TEST_MONSTER) {
+        if (hw->resourceMask & OP_TEST_MONSTER) {
             goto monster; /* DEBT(GOTO): shared resource-type tail */
         }
-        if (hw->h40 & OP_TEST_WEAPON) {
+        if (hw->resourceMask & OP_TEST_WEAPON) {
             goto weapon; /* DEBT(GOTO): shared resource-type tail */
         }
         DebugPrintf(g_OpEtEffNoEffectModeMsg);
@@ -886,7 +886,7 @@ int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     return 1;
 
 battle:
-    if (hw->h40 & OP_TEST_BATTLE) {
+    if (hw->resourceMask & OP_TEST_BATTLE) {
         selected = hw->battle.header;
         if (selected == 0) {
             return -1;
@@ -903,7 +903,7 @@ battle:
     return 1;
 
 monster:
-    if (hw->h40 & OP_TEST_MONSTER) {
+    if (hw->resourceMask & OP_TEST_MONSTER) {
         selected = hw->monster.header;
         if (selected == 0) {
             return -1;
@@ -929,7 +929,7 @@ monster:
     return 1;
 
 weapon:
-    if (hw->h40 & OP_TEST_WEAPON) {
+    if (hw->resourceMask & OP_TEST_WEAPON) {
         selected = hw->weapon.header;
         if (selected == 0) {
             return -1;
@@ -1186,7 +1186,7 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
     if (add != 0) {
         if (g_OpDebugMode != 0) {
             hw = &g_OpDebugControls;
-            if (hw->h40 & OP_TEST_MONSTER) {
+            if (hw->resourceMask & OP_TEST_MONSTER) {
                 res = hw->monster.header;
             } else {
                 res = Ch_EffectGetResidentPtr(chr);
@@ -1482,8 +1482,8 @@ void op_et_bindeff(Chr *key)
         }
     }
     if (g_OpRuntimeState.mirror != 0) {
-        h40 = hw->h40;
-        saved_h40 = hw->h40;
+        h40 = hw->resourceMask;
+        saved_h40 = hw->resourceMask;
         if (key == 0) {
             key = (Chr *)opd_target_handle_by_index(0);
             i = opus_get_chr_status_index(key, 0, 0);
@@ -1492,7 +1492,7 @@ void op_et_bindeff(Chr *key)
                 DebugPrintf(g_OpEtBindDebugModeFalseMsg);
                 return;
             }
-            h40 = hw->h40;
+            h40 = hw->resourceMask;
         }
         if ((h40 & OP_TEST_MONSTER) && (uptr)h <= 0x1FFFFFF) {
             h = hw->monster.header;
@@ -1502,13 +1502,13 @@ void op_et_bindeff(Chr *key)
             if (h == 0) {
                 return;
             }
-            hw->h40 = 0;
+            hw->resourceMask = 0;
         }
     }
     if (opus_get_monster_index(h) < 0) {
         DebugPrintf(g_OpEtBindCantBindFmt, e->key, key, h);
         if (g_OpRuntimeState.mirror != 0) {
-            hw->h40 = saved_h40;
+            hw->resourceMask = saved_h40;
         }
         return;
     }
@@ -1521,7 +1521,7 @@ ok:
     op_et_eff(h, 0, 7, id + 0x700);
     e->flags = (e->flags | 1) & 0xFFFD;
     if (g_OpRuntimeState.mirror != 0) {
-        hw->h40 = saved_h40;
+        hw->resourceMask = saved_h40;
     }
 }
 

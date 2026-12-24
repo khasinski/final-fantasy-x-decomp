@@ -65,9 +65,9 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *pool)
     if (spline->local != 0) {
         op_unit_m_scale(o, 1.0f / 16.0f);
         sceVu0MulMatrix(o, loc, o);
-        sceVu0MulMatrix(o, o->m2C0, o);
+        sceVu0MulMatrix(o, o->screenMatrix, o);
     } else {
-        sceVu0MulMatrix(o, o->m2C0, loc);
+        sceVu0MulMatrix(o, o->screenMatrix, loc);
     }
     op_spline_draw_path3(spline->path.values, spline->table, spline->count, o, pool->slots.workBuffer);
 }
@@ -220,10 +220,10 @@ static inline void oppInitDebugLine(OppLinePacket *line)
 void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *pool)
 {
     ScriptSub *sub = o->sub;
-    void *offset = o->mC0;
-    void *boneMatrix = o->m40;
-    void *start = o->m80;
-    void *tip = o->m80[1];
+    void *offset = o->drawMatrix;
+    void *boneMatrix = o->workMatrix.values;
+    void *start = o->modelMatrix;
+    void *tip = o->modelMatrix[1];
     OppLinePacket *line;
     Chr *chr;
     int bone;
@@ -242,7 +242,7 @@ void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *pool)
     MMI_COPY_VEC_V0(start, o->translation);
     op_apply_m_w1(tip, o, offset);
     local = opus_local_get(o, sub);
-    op_mul_m(o, o->m2C0, local);
+    op_mul_m(o, o->screenMatrix, local);
     oppInitDebugLine(line);
     {
         u32 color = 0xF0F0F0F0;
@@ -274,7 +274,7 @@ void opp_dbg_draw_line(ScriptThread *o, OpusPool *pool)
     ScriptSub *second = opus_no_get(pool, sub, secondId);
     void *loc = opus_local_get(o, sub);
 
-    op_mul_m(o, o->m2C0, loc);
+    op_mul_m(o, o->screenMatrix, loc);
     line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
     line->color0.packed = oppLineColor(0xF0F0F0F0);
@@ -316,7 +316,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     second = opus_no_get(pool, sub, secondId);
     circle = opus_no_get(pool, sub, circleId);
     local = opus_local_get(o, sub);
-    op_mul_m(o, o->m2C0, local);
+    op_mul_m(o, o->screenMatrix, local);
     packet = pool->packetCursor;
     line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
@@ -458,15 +458,15 @@ void opp_md(ScriptThread *o, OpusPool *pool)
         VU0_FTOI0_SHL16_SW(d, offsetof(OpMdDrawReq, uv.offset.v), sub, offsetof(ScriptSub, params[1].w));
         break;
     }
-    p80 = o->m80;
+    p80 = o->modelMatrix;
     req->drawId = sub->data.draw.mode.drawId;
-    pC0 = o->mC0;
+    pC0 = o->drawMatrix;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = sub->data.draw.textureOffsets.packed;
     op_unit_m_scale(p80, scale * (1.0f / 2097152.0f));
     op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
     op_mul_m(p80, opus_local_get(o, sub), p80);
-    op_mul_m(pC0, o->m2C0, p80);
+    op_mul_m(pC0, o->screenMatrix, p80);
     req->workBuffer = pool->slots.workBuffer;
     req->specular = 0;
     req->x40 = sub->data.draw.params.word;
@@ -483,8 +483,8 @@ void opp_md(ScriptThread *o, OpusPool *pool)
 void opp_md_point4(ScriptThread *arg0, OpusPool *pool)
 {
     ScriptThread *o = arg0;
-    void *p80 = o->m80;
-    void *pC0 = o->mC0;
+    void *p80 = o->modelMatrix;
+    void *pC0 = o->drawMatrix;
     ScriptSub *sub = o->sub;
     s16 *args = sub->a8.drawArgs;
     s16 *lights = args + 1;
@@ -498,7 +498,7 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *pool)
     op_unit_m_scale(p80, scale * (1.0f / 2097152.0f));
     op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
     op_mul_m(pC0, opus_local_get(arg0, sub), p80);
-    op_mul_m(pC0, o->m2C0, pC0);
+    op_mul_m(pC0, o->screenMatrix, pC0);
     model = opps_md_init_notc(req, arg0, pool, sub, args[1]);
     o->scratch.draw.flags |= 0x40;
     opps_md_point4_init(req, arg0, pool, sub, lights);
@@ -517,9 +517,9 @@ static inline void opMdClearPair(unsigned long *pair)
 /* Fills a draw request from the unit; returns the model with that index, or NULL for a negative one */
 void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    void *pC0 = thread->mC0;
-    void *p40 = thread->m40;
-    void *p80 = thread->m80;
+    void *pC0 = thread->drawMatrix;
+    void *p40 = thread->workMatrix.values;
+    void *p80 = thread->modelMatrix;
     const u16 *drawId = &sub->data.draw.mode.drawId;
 
     req->color.packed = sub->data.draw.color.word;
@@ -634,7 +634,7 @@ void opp_gline(ScriptThread *arg0, OpusPool *pool)
     OppLinePacket *line;
     void *loc = opus_local_get(arg0, sub);
 
-    op_mul_m(arg0, arg0->m2C0, loc);
+    op_mul_m(arg0, arg0->screenMatrix, loc);
     line = (OppLinePacket *)packet;
     line->tag = 0x5024C00000008001ULL;
     line->regs = 0x4141EULL;
@@ -665,10 +665,10 @@ void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
     void *actorMatrix;
     void *cameraMatrix;
 
-    actorMatrix = thread->m80;
+    actorMatrix = thread->modelMatrix;
     sub = thread->sub;
-    transform = thread->mC0;
-    cameraMatrix = thread->m2C0;
+    transform = thread->drawMatrix;
+    cameraMatrix = thread->screenMatrix;
     draw = &thread->scratch.draw;
     opus_rt_m_chara(actorMatrix, sub->characterId, sub->params[0].w, sub->params[0].xyz, sub->pos, thread->inBattle);
     pool = &thread->pool;
@@ -685,8 +685,8 @@ void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
 void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
 {
     ScriptThread *o = arg0;
-    void *p80 = o->m80;
-    void *pC0 = o->mC0;
+    void *p80 = o->modelMatrix;
+    void *pC0 = o->drawMatrix;
     OpMdDrawReq *p100 = &o->scratch.draw;
     ScriptSub *sub = o->sub;
     s16 *args = sub->a8.drawArgs;
@@ -696,18 +696,18 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, sub->characterId, sub->params[0].w, arg0, sub->pos, o->inBattle);
     op_mul_m(pC0, opus_local_get(arg0, sub), p80);
-    op_mul_m(pC0, o->m2C0, pC0);
+    op_mul_m(pC0, o->screenMatrix, pC0);
     ret = opps_mdc_init(p100, o, arg1, sub, *args);
     opps_mdc_parallel4_init(p100, arg0, arg1, sub, args);
-    arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
+    arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->screenMatrix);
 }
 
 /* Draw function 15, the same with point lights */
 void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
 {
     ScriptThread *o = arg0;
-    void *p80 = o->m80;
-    void *pC0 = o->mC0;
+    void *p80 = o->modelMatrix;
+    void *pC0 = o->drawMatrix;
     OpMdDrawReq *p100 = &o->scratch.draw;
     ScriptSub *sub = o->sub;
     s16 *args = sub->a8.drawArgs;
@@ -717,19 +717,19 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, sub->characterId, sub->params[0].w, arg0, sub->pos, o->inBattle);
     op_mul_m(pC0, opus_local_get(arg0, sub), p80);
-    op_mul_m(pC0, o->m2C0, pC0);
+    op_mul_m(pC0, o->screenMatrix, pC0);
     ret = opps_mdc_init(p100, o, arg1, sub, *args);
     o->scratch.draw.flags |= 0x40;
     opps_mdc_point4_init(p100, arg0, arg1, sub, args);
-    arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
+    arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->screenMatrix);
 }
 
 /* Like opps_md_init_notc for a model copy (-1: none), and loads the textures of the character */
 void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    void *pC0 = thread->mC0;
-    void *p40 = thread->m40;
-    void *p80 = thread->m80;
+    void *pC0 = thread->drawMatrix;
+    void *p40 = thread->workMatrix.values;
+    void *p80 = thread->modelMatrix;
     const u16 *drawId = &sub->data.draw.mode.drawId;
     Chr *chr;
 
@@ -765,9 +765,9 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
 /* The same without loading the textures */
 void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    void *pC0 = thread->mC0;
-    void *p40 = thread->m40;
-    void *p80 = thread->m80;
+    void *pC0 = thread->drawMatrix;
+    void *p40 = thread->workMatrix.values;
+    void *p80 = thread->modelMatrix;
     const u16 *drawId = &sub->data.draw.mode.drawId;
     s32 none = -1;
 
