@@ -226,5 +226,14 @@
     "symbols": {
       "D_00575B48": 0
     }
+  },
+  "game/op/op_2B4FF8": {
+    "piece": "piece_00575CB8",
+    "address": 5725368,
+    "size": 16,
+    "symbols": {
+      "D_00575CB8": 0,
+      "D_00575CC0": 8
+    }
   }
 }
