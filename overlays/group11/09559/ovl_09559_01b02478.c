@@ -4,7 +4,7 @@
 
 extern SceneCamera g_scene_cameras[3];
 
-int MsEffectCameraGet(int, int, int);
+int MsEffectCameraGet(int, u32, int);
 void MsBattleSpecialCameraPause(int);
 int MsCameraResetMove(int, int);
 void effect_camera_reset_tracks(SceneCamera *);

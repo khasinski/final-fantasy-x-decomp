@@ -5,7 +5,7 @@
 extern int g_s1_tt_scene_ended;
 extern int g_s2_tt_scene_ended;
 extern int g_motion_ready;
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern int g_effect_id;
 extern u8 g_particle_heap_mgr;
 extern int g_effect_frame;
@@ -15,7 +15,7 @@ extern u8 g_s3_tt_scene;
 extern char g_msg_effect_terminate[];
 
 extern void *g_PppCurrentHeapMgr;
-extern int g_pppPacketPtr;
+extern void *g_pppPacketPtr;
 
 extern int effect_debug_log(char *, ...);
 extern int timed_effect_ring_update(void *);

@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 SceneCamera *scene_camera_get_slot(int);
-void pppGetRotMatrixY(void *, int);
+void pppGetRotMatrixY(void *, u32);
 void sceVu0InversMatrix(void *, void *);
 
 void scene_camera_set_yaw_pos(u_long128 *pos, int yaw) {

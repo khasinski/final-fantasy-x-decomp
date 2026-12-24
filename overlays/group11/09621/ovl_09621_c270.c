@@ -11,7 +11,7 @@ typedef struct {
 } EgoCamInit;
 
 extern EgoClass g_ego_cam_class; /* EgoCam */
-extern int MsEffectCameraGet(int, int, int);
+extern int MsEffectCameraGet(int, u32, int);
 extern int MsCameraResetMove(int, int);
 
 int EgoCam_init_no_pause(EgoCamInit *arg)

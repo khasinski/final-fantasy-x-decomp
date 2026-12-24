@@ -56,9 +56,9 @@ extern PenanceDeathActor g_caster_actor;
 extern HeapCfg g_particle_cfg_data;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-void pppGetRotMatrixY(void *mtx, int angle);
+void pppGetRotMatrixY(void *mtx, u32 angle);
 void sceVu0ApplyMatrix(void *out, void *matrix, void *in);
-void op_flash_path3(u32 rgba, int blend, int fix);
+void op_flash_path3(s32 rgba, int blend, int fix);
 void op_packet_add_ot_after_ppp(void *pkt, int qwc, int prio, int unused);
 float MsGetChrBtlDir(int id);
 float MsGetChrHeight(int id);

@@ -17,7 +17,7 @@ void MsCameraSetRect(int, int, void *);
 void MsCameraSetRoll(int, float);
 void MsCameraSetScrDpt(int, float);
 void effect_get_map_center(void *);
-void Cam_GetPos(int, int, float *, float *, float *);
+void Cam_GetPos(u32, int, float *, float *, float *);
 float vec3_distance(void *, void *);
 void op_num(const char *, ...);
 

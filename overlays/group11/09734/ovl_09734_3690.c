@@ -7,7 +7,7 @@ extern s32 g_debug_spline_point_index;
 extern float g_debug_cursor_pos[4];
 extern u8 g_debug_spline_packet_buf[];
 
-void effect_debug_pad_transform_ctrl(void *, s32, s32);
+void effect_debug_pad_transform_ctrl(void *, s32 *, float *);
 void effect_debug_print_vec4_array(void *, s32);
 void effect_debug_draw_axis_cross(void);
 
