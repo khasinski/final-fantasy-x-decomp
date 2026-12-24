@@ -143,7 +143,7 @@ int yiGetFCount(void) {
     return g_SgFrameCount << 1;
 }
 
-void func_00175358(V1Record1753 *record)
+void func_00175358(YiRenderDefaults *record)
 {
     s32 remaining;
     s16 *value;
