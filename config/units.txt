@@ -296,9 +296,7 @@ game/abm/ei_258140	0x258140	0x25aeb0	tu	tu_282	low; ~ei
 game/abm/abm_25AEB0	0x25aeb0	0x260a70	tu	tu_283	low; unk_25AEB0
 game/abm/ei_260A70	0x260a70	0x265f78	tu	tu_284	low; ~ei
 game/abm/abm_265F78	0x265f78	0x266a48	tu	tu_285	medium; ~Nkz
-game/particle/particle_266A48	0x266a48	0x266eb8	tu	tu_286	low; unk_266A48; split at 0x266eb8: flag split: func_00266EB8 needs -fno-schedule-insns -fno-schedule-insns2 (config/cflags.txt), the functions before it do not
-game/particle/particle_266A48_266EB8	0x266eb8	0x266ee8	tu	tu_286	low; unk_266A48; split at 0x266eb8: flag split: func_00266EB8 needs -fno-schedule-insns -fno-schedule-insns2 (config/cflags.txt), the functions before it do not; split at 0x266ee8: flag split: func_00266EE8 does not build with the flags of func_00266EB8
-game/particle/particle_266A48_266EE8	0x266ee8	0x266f10	tu	tu_286	low; unk_266A48; split at 0x266ee8: flag split: func_00266EE8 does not build with the flags of func_00266EB8
+game/particle/particle_266A48	0x266a48	0x266f10	tu	tu_286	low; unk_266A48
 game/particle/eiProg/ppp_266F10	0x266f10	0x268680	tu	tu_287	low; ~ppp
 game/particle/eiProg/ppp_268680	0x268680	0x26a9a8	tu	tu_288	medium; ~ppp
 game/particle/eiProg/ppp_26A9A8	0x26a9a8	0x26ac38	tu	tu_289	low; ~ppp

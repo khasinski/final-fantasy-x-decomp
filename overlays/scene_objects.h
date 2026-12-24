@@ -1,6 +1,7 @@
 #ifndef FFX_SCENE_OBJECTS_H
 #define FFX_SCENE_OBJECTS_H
 
+#include "common.h"
 #include "ffx/types.h"
 
 /* Battle character of a scene, filled by scene_actor_init_from_chr. */
@@ -55,5 +56,38 @@ typedef struct {
     s16 timer, frame;
     u8 pad4C[4];
 } SceneSlot80;
+
+/* A shape that moves along a spline and leaves copies of itself behind. `shape` is null in a free slot. */
+typedef struct SceneCurve {
+    float points[4][4];
+    float tangents[4][4];       /* 0x40 */
+    void *shape;                /* 0x80 */
+    u8 segments, samples, mode, pad87;
+    s16 frame, duration;        /* 0x88 */
+    u32 color, colorStep;       /* 0x8C */
+    float scale, scaleStep, scaleAccel, spacing; /* 0x94 */
+    u8 padA4[12];
+} SceneCurve;
+
+typedef union LineTrailPoint {
+    float pos[4];
+    u_long128 quad;
+} LineTrailPoint;
+
+/* Shapes on a line between two points; they run from `start` to `end` in `duration` frames.
+ * `shape` is null in a free slot. */
+typedef struct LineTrail {
+    LineTrailPoint end, start;
+    void *shape;                /* 0x20 */
+    int count, frame, duration; /* 0x24 */
+    u32 color;                  /* 0x30 */
+    float scale;                /* 0x34 */
+    u8 pad38[8];
+} LineTrail;
+
+#if defined(__R5900__)
+typedef char SceneObjectsLayout[
+    sizeof(SceneCurve) == 0xB0 && offsetof(SceneCurve, frame) == 0x88 && sizeof(LineTrail) == 0x40 ? 1 : -1];
+#endif
 
 #endif

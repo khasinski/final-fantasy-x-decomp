@@ -94,52 +94,52 @@ int MenuShop_Price(int id)
     return r;
 }
 
-int MenuShop_SellPrice(int a0)
+int MenuShop_SellPrice(int id)
 {
-    long r;
-    ShopPrice *price = TkMn2GetExcelData(a0 & 0xFFF, g_TkMenuIShopPriceTable);
+    long sellPrice;
+    ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, g_TkMenuIShopPriceTable);
 
-    r = NkzGetItemSellPrice(g_TkMenuIShopShopId, price->gil);
-    return r;
+    sellPrice = NkzGetItemSellPrice(g_TkMenuIShopShopId, price->gil);
+    return sellPrice;
 }
 
 void MenuIShop_CountSlots(void)
 {
     ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
-    int n = 0;
+    int count = 0;
     int i;
 
     for (i = 0; i < 16; i++) {
         if (p->ids[i] != 0xFF && p->ids[i] != 0) {
-            n++;
+            count++;
         } else {
             break;
         }
     }
-    g_TkMenuIShopCount.value = n;
+    g_TkMenuIShopCount.value = count;
 }
 
-void MenuShop_BuyWindowCtrl(Task *o)
+void MenuShop_BuyWindowCtrl(Task *window)
 {
     s32 *state;
     u16 held;
     u16 trig;
-    int n;
-    int q;
+    int maxCount;
+    int affordable;
     int st;
-    int d;
+    int price;
 
-    d = MENU_SHOP(o)->price;
+    price = MENU_SHOP(window)->price;
     TOMenuGetControlPad();
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
-    q = MsGetGIL() / d;
-    n = q;
-    if (n + MENU_SHOP(o)->owned >= 100) {
-        n = 99 - MENU_SHOP(o)->owned;
+    affordable = MsGetGIL() / price;
+    maxCount = affordable;
+    if (maxCount + MENU_SHOP(window)->owned >= 100) {
+        maxCount = 99 - MENU_SHOP(window)->owned;
     }
-    st = o->state;
-    state = &o->state;
+    st = window->state;
+    state = &window->state;
     for (;;) {
         switch (st) {
         case 0:
@@ -161,53 +161,53 @@ void MenuShop_BuyWindowCtrl(Task *o)
                 continue;
             }
             if (held & 0x4000) {
-                if (o->selection < 2) {
+                if (window->selection < 2) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection -= 10;
-                if (o->selection > 0) {
+                window->selection -= 10;
+                if (window->selection > 0) {
                     return;
                 }
-                o->selection = 1;
+                window->selection = 1;
                 return;
             }
             if (held & 0x1000) {
-                if (o->selection >= n) {
+                if (window->selection >= maxCount) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection += 10;
-                if (n < o->selection) {
-                    o->selection = n;
+                window->selection += 10;
+                if (maxCount < window->selection) {
+                    window->selection = maxCount;
                 }
                 return;
             }
             if (held & 0x8000) {
-                if (o->selection < 2) {
+                if (window->selection < 2) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection -= 1;
+                window->selection -= 1;
                 return;
             }
             if (held & 0x2000) {
-                if (o->selection >= n) {
+                if (window->selection >= maxCount) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection += 1;
+                window->selection += 1;
             }
             return;
         case 4:
-            o->selectionStep = 1;
+            window->selectionStep = 1;
             PLAY_SE(0x8000000E);
-            MsSaveItemUse(MENU_SHOP(o)->item, o->selection);
-            MsPayGIL(o->selection * MENU_SHOP(o)->price);
+            MsSaveItemUse(MENU_SHOP(window)->item, window->selection);
+            MsPayGIL(window->selection * MENU_SHOP(window)->price);
             st = 5;
             break;
         case 6:
-            o->selectionStep = -1;
+            window->selectionStep = -1;
             PLAY_SE(0x80000004);
             st = 7;
             break;
@@ -264,19 +264,19 @@ void TkMenuIShopCloseWindow(void) {
     }
 }
 
-void MenuShop_SellWindowCtrl(Task *o)
+void MenuShop_SellWindowCtrl(Task *window)
 {
-    s32 *state = &o->state;
+    s32 *state = &window->state;
     u16 held;
     u16 trig;
-    int n;
+    int maxCount;
     int st;
 
     TOMenuGetControlPad();
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
-    n = MENU_SHOP(o)->owned;
-    st = o->state;
+    maxCount = MENU_SHOP(window)->owned;
+    st = window->state;
     for (;;) {
         switch (st) {
         case 0:
@@ -298,53 +298,53 @@ void MenuShop_SellWindowCtrl(Task *o)
                 continue;
             }
             if (held & 0x4000) {
-                if (o->selection < 2) {
+                if (window->selection < 2) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection -= 10;
-                if (o->selection > 0) {
+                window->selection -= 10;
+                if (window->selection > 0) {
                     return;
                 }
-                o->selection = 1;
+                window->selection = 1;
                 return;
             }
             if (held & 0x1000) {
-                if (o->selection >= n) {
+                if (window->selection >= maxCount) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection += 10;
-                if (n < o->selection) {
-                    o->selection = n;
+                window->selection += 10;
+                if (maxCount < window->selection) {
+                    window->selection = maxCount;
                 }
                 return;
             }
             if (held & 0x8000) {
-                if (o->selection < 2) {
+                if (window->selection < 2) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection -= 1;
+                window->selection -= 1;
                 return;
             }
             if (held & 0x2000) {
-                if (o->selection >= n) {
+                if (window->selection >= maxCount) {
                     return;
                 }
                 PLAY_SE(0x80000001);
-                o->selection += 1;
+                window->selection += 1;
             }
             return;
         case 4:
-            o->selectionStep = 1;
+            window->selectionStep = 1;
             PLAY_SE(0x8000000E);
-            MsSaveItemUse(MENU_SHOP(o)->item, -o->selection);
-            MsPayGIL(o->selection * -MENU_SHOP(o)->price);
+            MsSaveItemUse(MENU_SHOP(window)->item, -window->selection);
+            MsPayGIL(window->selection * -MENU_SHOP(window)->price);
             st = 5;
             break;
         case 6:
-            o->selectionStep = -1;
+            window->selectionStep = -1;
             PLAY_SE(0x80000004);
             st = 7;
             break;
@@ -431,19 +431,19 @@ int MenuShop_CanBuy(int id)
 
 void TkMn2DrawCommonPlateL(FlagRec *r);
 
-void MenuShop_DrawRow(Task *t, int x, int y, int i, int b, ShopStock *tbl)
+void MenuShop_DrawRow(Task *t, int x, int y, int index, int mode, ShopStock *stock)
 {
     u16 id;
     int price;
     FlagRec rec;
 
-    if (b == 0) {
+    if (mode == 0) {
         y -= t->transition / 0x80;
     }
-    if (i < 0 || i >= (u16)t->itemCount) {
+    if (index < 0 || index >= (u16)t->itemCount) {
         return;
     }
-    id = tbl->ids[i];
+    id = stock->ids[index];
     price = MenuShop_Price(id);
     rec = g_TkMn2IShopRowPlate;
     rec.rect[0] = x;
@@ -522,27 +522,27 @@ void MenuIShop_BuyListDraw(Task *t)
 int MenuIShop_SelWindowCanClose(Task *window) { return 1; }
 
 Task *MenuIShop_OpenSelWindow(void) {
-    Task *temp_2;
+    Task *window;
     u16 count;
 
-    temp_2 = TkMenuMainAllocWindow();
-    temp_2->group = temp_2->layer = 3;
-    temp_2->requiredSelections = 1;
+    window = TkMenuMainAllocWindow();
+    window->group = window->layer = 3;
+    window->requiredSelections = 1;
     count = g_TkMenuIShopCount.low;
-    temp_2->selection = 0;
-    temp_2->firstRow = 0;
-    temp_2->targetRow = 0;
-    temp_2->update = MenuIShop_BuyWindowCtrl;
-    temp_2->draw = MenuIShop_BuyListDraw;
-    temp_2->canClose = MenuIShop_SelWindowCanClose;
-    temp_2->itemCount = (s16)count;
-    temp_2->selectionStep = -1;
-    temp_2->playSound = 0;
-    temp_2->extent = 0xA;
-    g_TkMenuIShopSelWindow = temp_2;
-    TkMenuMainRegistWindow(temp_2);
+    window->selection = 0;
+    window->firstRow = 0;
+    window->targetRow = 0;
+    window->update = MenuIShop_BuyWindowCtrl;
+    window->draw = MenuIShop_BuyListDraw;
+    window->canClose = MenuIShop_SelWindowCanClose;
+    window->itemCount = (s16)count;
+    window->selectionStep = -1;
+    window->playSound = 0;
+    window->extent = 0xA;
+    g_TkMenuIShopSelWindow = window;
+    TkMenuMainRegistWindow(window);
     TkMn2SeqStartScene((s8 *) g_TkMn2IShopSeqScene18);
-    return temp_2;
+    return window;
 }
 
 void MenuIShop_CloseSelWindow(void)
@@ -565,23 +565,23 @@ void MenuIShop_RestartSelWindow(void) {
     }
 }
 
-void MenuIShop_SellWindowCtrl(Task *a)
+void MenuIShop_SellWindowCtrl(Task *window)
 {
     if (g_TkMenuSubCmdWindow0->selectionStep > 0) {
-        TkMn2CtrlSelItemsWindow(a);
+        TkMn2CtrlSelItemsWindow(window);
     }
 }
 
-void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
+void MenuItem_DrawRow(Task *t, int x, int y, int index, int mode)
 {
     FlagRec rec; /* DEBT(PADDING): not used; MenuItem_DrawGearRow fills the same plate and does not draw it either */
     MenuListRow *e = SYS_TBL;
 
-    if (b == 0) {
+    if (mode == 0) {
         y -= t->transition / 128;
     }
-    if (n >= 0 && n < (u16)t->itemCount) {
-        e += n;
+    if (index >= 0 && index < (u16)t->itemCount) {
+        e += index;
         TkMn2DrawShapeByKind(x, y, 10);
         TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->b3 != 0) {
@@ -592,20 +592,20 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
     }
 }
 
-void MenuItem_DrawRowPairs(Task *t, int b, int page, int x, int y)
+void MenuItem_DrawRowPairs(Task *t, int mode, int page, int x, int y)
 {
     int i;
-    int r = page * 2 - 1;
-    int l = page * 2 - 2;
+    int right = page * 2 - 1;
+    int left = page * 2 - 2;
 
     y += g_TkMenuIShopRowPairPos[1];
     for (i = 0; i < 12; i++) {
-        MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairPos[0], y, l, b);
-        l += 2;
-        MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairRightX, y, r, b);
+        MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairPos[0], y, left, mode);
+        left += 2;
+        MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairRightX, y, right, mode);
         TkMn2DrawKickSyncPacket2();
         y += 0x20;
-        r += 2;
+        right += 2;
     }
 }
 
@@ -710,13 +710,13 @@ void MenuIShop_Window3CtrlNop(Task *window) {
 
 void MenuIShop_DrawGil(Task *window)
 {
-    int n = MsGetGIL();
+    int gil = MsGetGIL();
 
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    TkMn2DrawGillPlate(g_TkMn2IShopGilPlatePos[0], g_TkMn2IShopGilPlatePos[1], n);
+    TkMn2DrawGillPlate(g_TkMn2IShopGilPlatePos[0], g_TkMn2IShopGilPlatePos[1], gil);
     TkMn2DrawKickSyncPacket();
 }
 
@@ -763,15 +763,15 @@ static inline int MenuIShop_BuySelected(void)
     return 0xD;
 }
 
-void TkMenuCtrlIShop(Task *o)
+void TkMenuCtrlIShop(Task *task)
 {
-    s32 *state = &o->control.step;
+    s32 *state = &task->control.step;
     int st;
 
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    st = o->control.step;
+    st = task->control.step;
 
 again:
     switch (st) {
@@ -989,8 +989,8 @@ void TkMenuIShopDrawDebug(void) {
 
 void TkMenuIShopLoadLayout(void) { TkMn2GetIShopPos(); TkMn2GetWShopPos(); TkMn2GetStatusPos(); }
 
-void TkMenuIShopActivate(int a, int b) {
-    g_TkMenuIShopShopId = b;
+void TkMenuIShopActivate(int unused, int shopId) {
+    g_TkMenuIShopShopId = shopId;
     TkMn2SeqStartScene(g_TkMn2IShopSeqScene0);
 }
 

@@ -3,39 +3,37 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern int D_53C;
-extern void *D_544;
-extern void *D_548;
-extern void *D_54C;
-extern int D_554;
-extern u8 D_560;
-extern int D_850;
-extern u8 D_878;
+extern int g_motion_ready;
+extern void *g_ppp_packet_buf;
+extern void *g_anim_particle_packet_ptr;
+extern int g_effect_id;
+extern u8 g_tt_scene;
 
 extern void *g_pppPacketPtr;
 
-extern int func_DBG(char *, ...);
-extern void timed_effect_ring_update(void *);
+extern char g_msg_effect_terminate_time[];
+
+extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 int yu_yevon_effect_update(void)
 {
-    if (D_53C == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = &D_560;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    g_pppPacketPtr = D_544;
-    D_54C = D_548;
+    g_pppPacketPtr = g_ppp_packet_buf;
+    g_anim_particle_packet_ptr = g_anim_particle_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        timed_effect_ring_update(&D_878);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end(&D_878);
-        func_DBG(D_STR, D_850);
-        MsEffectTerminate(D_554);
+        timed_effect_ring_end(&g_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_850++;
+    g_effect_frame++;
     return 1;
 }

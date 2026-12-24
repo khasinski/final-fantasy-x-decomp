@@ -1,17 +1,11 @@
 #include "p8_motion.h"
 #include "p8_types.h"
 
-
-typedef struct {
-    u8 pad00[0x2C];
-    void *w2C;
-} Ovl09608Mgr;
-
 extern s32 g_withdraw_target_ids[];
 extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion g_motion_seqs[];
 extern s32 g_hide_countdowns[];
-extern Ovl09608Mgr g_particle_mgr;
+extern P8PppMgr g_particle_mgr;
 extern u8 *g_ppp_packet_buf;
 
 extern void effect_target_set_visible(int, int);

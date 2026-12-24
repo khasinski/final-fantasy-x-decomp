@@ -7,7 +7,7 @@ extern void effect_task_enqueue(P8Task *);
 
 void yojimbo_summon_yuna_mdc_start(void) {
     YojimboWork *s = g_scene;
-    P8Task *h;
+    P8Task *task;
     s->lightPositions[3][0] = 0.0f;
     s->lightPositions[3][1] = 0.0f;
     s->lightPositions[3][2] = 0.0f;
@@ -17,9 +17,9 @@ void yojimbo_summon_yuna_mdc_start(void) {
     s->lightColors[3][2] = 0.0f;
     s->lightColors[3][3] = 1.0f;
     s->yunaFadeFrames = 100;
-    h = effect_task_alloc(yojimbo_summon_draw_yuna_mdc_task);
-    effect_task_enqueue(h);
-    s->yunaMdcTask = h;
+    task = effect_task_alloc(yojimbo_summon_draw_yuna_mdc_task);
+    effect_task_enqueue(task);
+    s->yunaMdcTask = task;
 }
 
 void yojimbo_summon_yuna_mdc_stop(void) {

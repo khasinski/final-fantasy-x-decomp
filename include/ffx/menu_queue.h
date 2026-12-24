@@ -171,7 +171,7 @@ extern s16 g_TkMn2StatusBGValue;
 
 
 
-void TOSeqDraw(int i, int b);
+void TOSeqDraw(int bank, int layer);
 
 void TODapsInit(void);
 
@@ -302,7 +302,7 @@ extern Task *g_TkMenuLimitModeWindow;
 
 void TODrawPlainText(u8 *text, int x, int y, u8 clut, u8 alpha);
 
-void TkMenuDrawThreePartBarH14(int a, int b, int c);
+void TkMenuDrawThreePartBarH14(int x, int y, int w);
 
 extern s8 g_TOBtlInfoWinOpen;
 
@@ -324,9 +324,9 @@ extern s16 g_TOBtlCursorQueueCount;
 
 extern TOBtlCursor g_TOBtlCursorQueue[];
 
-void TOInitWindowCallBack(MenuSlot *s);
+void TOInitWindowCallBack(MenuSlot *window);
 
-s32 TOWinGrowRightEnd(MenuSlot *s);
+s32 TOWinGrowRightEnd(MenuSlot *window);
 
 void *TOAdpCursorFlipRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
@@ -350,7 +350,7 @@ extern char g_TOBtlWinSeqBclose[];
 
 extern char g_TOBtlAuronLimitSeqBgood[];
 
-int TOSeqCheckTermScene(int a, const char *name);
+int TOSeqCheckTermScene(int bank, const char *name);
 
 extern s32 g_TOMenuOpenFlag;
 
@@ -416,7 +416,7 @@ extern s32 D_00690698;
 
 extern u8 D_00690678[];
 
-int TOSeqStartSceneDrawContinue(int a, const char *name);
+int TOSeqStartSceneDrawContinue(int bank, const char *name);
 
 extern u8 g_TOMenuAtelActiveFlag;
 
@@ -474,7 +474,7 @@ extern s16 g_TODapsPosX;
 
 extern char g_TOBtlHelpWinSeqBhline[];
 
-int TOSeqStartSceneNoErase(int a, const char *name);
+int TOSeqStartSceneNoErase(int bank, const char *name);
 
 extern s32 g_BtlMessageLast;
 
@@ -515,7 +515,7 @@ extern s32 g_TkMenuEquipFade;
 
 extern s32 g_TkMenuEquipListOpen;
 
-void TkMn2GetStatusWeaponMesPos(s16 *out, int a);
+void TkMn2GetStatusWeaponMesPos(s16 *dst, int shifted);
 
 
 

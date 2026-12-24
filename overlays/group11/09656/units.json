@@ -217,8 +217,8 @@
     "functions": 1,
     "syms": {
       "g_scene_work": "0x01B0A988",
-      "D_01B0A98C": "0x01B0A98C",
-      "func_01B01F40": "0x01B01F40",
+      "g_ground_slab_mesh": "0x01B0A98C",
+      "hellfire_slab_pieces_emit_task": "0x01B01F40",
       "hellfire_slab_emitter_task": "0x01B02C28",
       "effect_task_alloc": "0x01B05D88",
       "effect_task_enqueue": "0x01B05F50"
@@ -316,7 +316,7 @@
     "functions": 1,
     "syms": {
       "g_scene_work": "0x01B0A988",
-      "D_01B0A98C": "0x01B0A98C",
+      "g_ground_slab_mesh": "0x01B0A98C",
       "vec3_add_rotated_offset": "0x01B06F20"
     }
   },

@@ -70,7 +70,7 @@ int effect_callback08_stub(void)
 
 int oblitzerator_dust_ready_poll(void)
 {
-    float unused[20]; /* DEBT(PADDING): 80 bytes of the stack, nothing uses them */
+    float unused[20]; /* DEBT(PADDING): 80 bytes of the stack, nothing uses them; the same in 09385 and 09543 */
 
     if (g_cue_done == 0) {
         if (op_et_cue_busy_check(g_effect_id) != 0) {

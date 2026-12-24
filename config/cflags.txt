@@ -19,7 +19,7 @@ game/menu/tk/tk_228B08 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tk_242040 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tk_232C88 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/main/sg_11A538 -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/op/opus_294CD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/op/opus_294CD8 -Btools/cc/ee-as-delay-r5900/
 game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/chr/tex_anim_old -fno-strict-aliasing -Btools/cc/ee-as-delay-r5900/
 game/chr/chr_10EA50 -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -94,8 +94,6 @@ game/op/op_2CEFF0 -Btools/cc/ee-as-delay/
 game/op/opp_2AF1D0 -Btools/cc/ee-as-delay-r5900/
 # The original assembler schedules the status return value in the jr delay slot.
 sdk/libkernl/iopreset -Btools/cc/ee-as-delay/
-# Packed normal runs align their inner loops to one instruction.
-game/chr/chr_124058 -malign-functions=2 -malign-loops=2
 game/op/opp_2AE320 -malign-loops=2
 # newlib, as its configure.host and makefiles set them for the R5900. fabs, memcpy and the like are real calls.
 sdk/newlib/ -fno-builtin -DMALLOC_ALIGNMENT=16 -DMISSING_SYSCALL_NAMES -Isrc/sdk/newlib/compiler -Isrc/sdk/newlib/libc/include -Isrc/sdk/newlib/libm/common

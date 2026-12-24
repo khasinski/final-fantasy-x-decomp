@@ -1,7 +1,7 @@
 #include "wakizashi.h"
 #include "ovl_resident.h"
 #include "externs.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 extern u8 g_hit_sound_cmds[];
 extern P8Targets g_targets;
@@ -17,34 +17,29 @@ extern void wakizashi_hit_vibrate_cb(P8PObj *);
 extern s32 effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 
-static __inline__ void copy_q(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
 void wakizashi_waves_launch(void)
 {
-    P8Vec caster_pos;
-    P8Vec target_pos;
+    P8Vec casterPos;
+    P8Vec targetPos;
     WakizashiScene *scene = g_scene;
     ParticleProjectile *wave = scene->waves;
     int i;
 
-    effect_target_get_pos(-1, &caster_pos, 3);
+    effect_target_get_pos(-1, &casterPos, 3);
     for (i = 0; i < g_targets.count; i++, wave++) {
         float minY;
-        float dist;
+        float distance;
         int mode;
-        float rate;
-        float ang;
+        float scale;
+        float yaw;
         P8PObj *hit;
         P8SoundSequence *sound;
 
-        effect_target_get_pos(i, &target_pos, 3);
-        minY = caster_pos.v.y - 1.0f;
-        target_pos.v.y = caster_pos.v.y;
-        copy_q(&wave->object.trans, &caster_pos);
-        copy_q(wave->target, &target_pos);
+        effect_target_get_pos(i, &targetPos, 3);
+        minY = casterPos.v.y - 1.0f;
+        targetPos.v.y = casterPos.v.y;
+        copy_vec(&wave->object.trans, &casterPos);
+        copy_vec(wave->target, &targetPos);
 
         wave->onMove = wakizashi_wave_trail_cb;
         wave->onHit = 0;
@@ -57,33 +52,33 @@ void wakizashi_waves_launch(void)
         wave->target[2] += wave->velocity[2] * 4.0f;
 
         hit = &scene->hits[i];
-        dist = vec3_distance(&caster_pos, &target_pos) + 10.0f;
+        distance = vec3_distance(&casterPos, &targetPos) + 10.0f;
         if (effect_target_is_flying(i) == 0) {
             mode = 2;
-            target_pos.v.y -= 1.0f;
+            targetPos.v.y -= 1.0f;
         } else {
-            effect_target_get_pos(i, &target_pos, 1);
+            effect_target_get_pos(i, &targetPos, 1);
             mode = 1;
-            if (minY < target_pos.v.y) {
-                target_pos.v.y = minY;
+            if (minY < targetPos.v.y) {
+                targetPos.v.y = minY;
             }
         }
 
-        rate = (op_random(0.3f) + 1.0f) * 0.036f;
-        particle_mgr_start(g_particle_mgr, hit, mode, (int)(dist / 20.0f), 0, particle_apply_damage, rate);
+        scale = (op_random(0.3f) + 1.0f) * 0.036f;
+        particle_mgr_start(g_particle_mgr, hit, mode, (int)(distance / 20.0f), 0, particle_apply_damage, scale);
         hit->on_tick = wakizashi_hit_vibrate_cb;
         hit->param.chr = effect_target_get_chr_id(i);
-        copy_q(&hit->trans, &target_pos);
+        copy_vec(&hit->trans, &targetPos);
 
-        ang = wave->object.rot.v.y + 3.1415927f;
-        if (ang > 3.1415927f) {
-            ang -= 6.2831855f;
-        } else if (ang < -3.1415927f) {
-            ang += 6.2831855f;
+        yaw = wave->object.rot.v.y + 3.1415927f;
+        if (yaw > 3.1415927f) {
+            yaw -= 6.2831855f;
+        } else if (yaw < -3.1415927f) {
+            yaw += 6.2831855f;
         }
-        hit->rot.v.y = ang;
+        hit->rot.v.y = yaw;
 
-        sound = &scene->hitSounds[i].sequence;
+        sound = &scene->hitSounds[i].sound;
         effect_sound_seq_init(sound, g_effect_oef2_data, g_hit_sound_cmds);
         hit->attachment = sound;
     }

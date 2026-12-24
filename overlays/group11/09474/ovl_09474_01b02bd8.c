@@ -7,7 +7,7 @@ extern void particle_mgr_free(void *, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void yojimbo_summon_portal_close_fade(void) {
-    int c[4];
+    int backColor[4];
     YojimboWork *s = g_scene;
     P8Fade *fade = &s->fade;
 
@@ -18,6 +18,6 @@ void yojimbo_summon_portal_close_fade(void) {
     s->particles[1].trans.f[1] = s->origin.f[1];
     s->particles[0].trans.f[1] = s->origin.f[1];
     s->particles[7].trans.f[1] += 3000.0f;
-    effect_get_saved_back_color(c);
-    yiSetBackColor(c);
+    effect_get_saved_back_color(backColor);
+    yiSetBackColor(backColor);
 }

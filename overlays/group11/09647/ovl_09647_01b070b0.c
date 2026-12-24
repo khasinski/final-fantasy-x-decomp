@@ -1,17 +1,22 @@
-#include "common.h"
-
-#include "ovl_msg_types.h"
+#include "ego_init.h"
+#include "ego_visit.h"
 #include "ovl_resident.h"
-#include "externs.h"
+
+extern void *g_PppCurrentHeapMgr;
+extern u8 g_particle_heap_mgr[];
 extern void *g_ego_packet_ptr;
-extern u8 g_precam_scene_root[];
+extern void *g_packet_buf_start;
+extern u8 g_ego_visit_mark;
+extern int g_start_state;
+extern int g_effect_id;
+extern EgoTaskTag g_precam_task_tag;
+extern EgoNode g_precam_scene_root;
+extern EgoNode g_precam_effect_root;
 
 extern int op_oef2_tex_clut_cue_check(int);
+
 int energy_ray_short_pre_update(void)
 {
-    CtxTick ctx;
-    void *m[4];
-
     for (;;) {
         switch (g_start_state) {
         case 0:
@@ -41,16 +46,8 @@ int energy_ray_short_pre_update(void)
     g_ego_packet_ptr = g_packet_buf_start;
     g_ego_visit_mark++;
 
-    m[0] = g_precam_task_tag;
-    EgoTaskTag_run_tasks(m);
-
-    ctx.node = g_precam_scene_root;
-    ctx.tick = g_ego_visit_mark;
-    EgoCtrl_visit(&ctx);
-
-    ctx.node = g_precam_effect_root;
-    ctx.tick = g_ego_visit_mark;
-    EgoCtrl_visit(&ctx);
-
+    ego_task_tag_run_tasks(&g_precam_task_tag);
+    ego_ctrl_visit(&g_precam_scene_root, g_ego_visit_mark);
+    ego_ctrl_visit(&g_precam_effect_root, g_ego_visit_mark);
     return 0;
 }

@@ -60,7 +60,7 @@ extern u8 g_TOSjisConvTable[];
 extern char g_TOSwapEnvReadStateFmt[];
 extern char g_TOSwapEnvCountFmt[];
 void *TOGetFFXToAlbhedTblAdrs(void);
-void TOSeqInitAllScene(int i);
+void TOSeqInitAllScene(int bank);
 void TODapsSetPos(int x, int y);
 
 void TODapsPrintf(char *fmt, ...);
@@ -109,9 +109,9 @@ typedef struct MenuTrackGroup {
     MenuTrack tracks[0];
 } MenuTrackGroup;
 
-void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t);
+void MenuScene_KeyLerp(u16 flags, UiPrim *from, UiPrim *to, float ratio);
 float cosf(float x);
-float MenuScene_KeyEase(u16 flags, int t, int dur);
+float MenuScene_KeyEase(u16 mode, int remaining, int duration);
 
 /* window frame metrics, indexed by R4Hdr.h4 */
 typedef struct R4Frame {
@@ -196,9 +196,9 @@ void TOMakePktShapeCursor(int kind, int x, int y);
 
 void TOMkpSetEnvSubFont(void);
 
-int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs);
-int TkMenuExecScene(int a, int idx);
-int TkMenuGetSceneHandle(int a, const char *name);
+int MenuScene_TrackStep(u8 *root, MenuTrackGroup *group, MenuTrack *track, s32 *commands);
+int TkMenuExecScene(int bank, int handle);
+int TkMenuGetSceneHandle(int bank, const char *name);
 int strcmp(const void *a, const void *b);
 
 void TOMkpWindowPlain(int x, int y, int w, int h);

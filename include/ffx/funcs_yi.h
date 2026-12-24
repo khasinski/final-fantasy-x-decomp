@@ -561,7 +561,7 @@ void MsBattleCameraFree(void);
 int hdd_rmode_get(int i);
 s64 hdd_head_sectors(s32 arg0);
 int get_hdd_inst_info(void);
-void *Kernel_GetItemName(int text_id);
+void *Kernel_GetItemName(int item);
 char *Kernel_GetAbilityName(int id); /* TkMn2GetAbilityMes, but id 0 gives the empty text */
 SaTask *task_create_asm(SaTaskEntry entry, int arg, int priority);
 SaTask *task_create_asm_thunk(SaTaskEntry entry, int arg, int priority);

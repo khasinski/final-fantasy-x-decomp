@@ -6,9 +6,9 @@ extern int g_particle_slot_keys[64];
 extern Slot80 g_particle_slots[64];
 extern HeapMgr g_particle_heap_mgr;
 
-void opus_ovl_init_no_vram_clear(OvlR6Obj *o)
+void opus_ovl_init_no_vram_clear(OvlR6Obj *owner)
 {
-    Slot80 *s;
+    Slot80 *slot;
     int i;
 
     if (g_OpDebugMode != 0) {
@@ -22,17 +22,17 @@ void opus_ovl_init_no_vram_clear(OvlR6Obj *o)
             hw->h40 = saved;
         }
     }
-    o->vt50 = g_overlay_header;
-    s = g_particle_slots;
+    owner->vt50 = g_overlay_header;
+    slot = g_particle_slots;
     for (i = 0; i < 64; i++) {
-        memset(s, 0, sizeof(Slot80));
-        s->slotIndex = i;
-        s++;
+        memset(slot, 0, sizeof(Slot80));
+        slot->slotIndex = i;
+        slot++;
         g_particle_slot_keys[i] = 0;
     }
     for (i = 63; i >= 0; i--) {
         g_particle_cfgs[i] = 0;
     }
     memset(&g_particle_heap_mgr, 0, sizeof(HeapMgr));
-    o->p0C = (char *)o + 0x21200;
+    owner->p0C = (char *)owner + 0x21200;
 }

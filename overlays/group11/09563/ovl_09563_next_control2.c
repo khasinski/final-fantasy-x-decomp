@@ -8,14 +8,14 @@ void effect_camera_reset_tracks(SceneCamera *p)
     p->depthTrack.mode = 0;
 }
 
-void effect_camera_shake_start(SceneCamera *p, int a, int b, float x, float y)
+void effect_camera_shake_start(SceneCamera *camera, int eyeSamples, int refSamples, float eyeAmplitude, float refAmplitude)
 {
-    CameraShake *r = &p->shake;
-    r->eyeAmplitude = x;
-    r->refAmplitude = y;
-    r->eyeSamples = a;
-    r->refSamples = b;
-    p->mode = 1;
+    CameraShake *shake = &camera->shake;
+    shake->eyeAmplitude = eyeAmplitude;
+    shake->refAmplitude = refAmplitude;
+    shake->eyeSamples = eyeSamples;
+    shake->refSamples = refSamples;
+    camera->mode = 1;
 }
 
 void effect_camera_shake_stop(SceneCamera *p)

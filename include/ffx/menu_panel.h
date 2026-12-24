@@ -115,7 +115,7 @@ extern char g_TOBtlTidusLimitSeqBtidu[];
 int MsMenuLimitSetRequest(int a, int b, float x, float y);
 void SndPlayClick(u32 a);
 
-void TOSeqCtrl(int a);
+void TOSeqCtrl(int bank);
 void TOBtlLoadTargetLists(void);
 void TOBtlCtrlStatusWin(void);
 void TOBtlCtrlEnemyLimit(void);

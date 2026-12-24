@@ -13,7 +13,7 @@ void TkMenuItemClearWindow(void);
 void func_0024ECE0(void);
 int MenuItem_ListWindowCanClose(Task *window);
 void MenuItem_StepStatusPlateTick(void);
-int MenuItem_IsUsable(Task *window, int b, int action);
+int MenuItem_IsUsable(Task *window, int index, int action);
 void MenuItem_ClearScreenX2Flag(void);
 void MenuAbility_RemoveNop(void);
 void HddMenuEnter(void);

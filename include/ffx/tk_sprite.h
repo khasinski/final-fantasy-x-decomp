@@ -33,42 +33,42 @@ s32 TkMn2GetListCount(void);
 s32 TkMn2GetListMax(void);
 void MenuIShop_DrawSellWindow(Task *t);
 void MenuSummon_StatusWindowDraw(struct Task *unused);
-void MenuSummon_GrowWindowDraw(Task *t);
-void MenuSummon_GrowWindowCtrl(Task *t);
+void MenuSummon_GrowWindowDraw(Task *window);
+void MenuSummon_GrowWindowCtrl(Task *window);
 void MenuItem_DrawGearList(Task *o);
-SaveEquipment *MenuWShop_GetRecord(int a);
-void MenuKaizou_BuildItemList(int a0);
-void DrawGearCustomizationMenu(Task *t);
-void TkMn2DrawSheetCellPlate(int x, int y, int k);
-void TkMn2DrawValueMR(int a, int b, int c, int d);
-int MenuShop_SellPrice(int a);
+SaveEquipment *MenuWShop_GetRecord(int id);
+void MenuKaizou_BuildItemList(int index);
+void DrawGearCustomizationMenu(Task *window);
+void TkMn2DrawSheetCellPlate(int x, int y, int cell);
+void TkMn2DrawValueMR(int x, int y, int value, int color);
+int MenuShop_SellPrice(int id);
 extern char g_TkBtlEndSeqPosGilshape2[];
 int BtlEnd_GetGil(void);
-void MenuWeapon_BuildKindList(int a, int b);
+void MenuWeapon_BuildKindList(int player, int isArmor);
 Task *TkMenuMainAllocWindow(void);
-void TkMenuMainRegistWindow(Task *o);
-int MenuShop_WeaponSellPrice(SaveEquipment *w);
+void TkMenuMainRegistWindow(Task *window);
+int MenuShop_WeaponSellPrice(SaveEquipment *weapon);
 void MenuStatus_DrawSummonPlate(int x, int y, int chr, int mode, s32 *slideRatio, s32 *slideFrom, s32 *slideTo, s32 *playerPos);
 void TkMenuDrawRect(int x, int y, int w, int h, u32 c0, u32 c1);
 extern int g_TkMenuListIsItemFlag, g_TkMenuItemCursorMode;
 extern char g_MenuItemSeqScene0[];
-Task *MenuItem_OpenListWindow(int a);
+Task *MenuItem_OpenListWindow(int listMode);
 void TkMenuItemImportantRefresh(void);
 extern FlagRec g_TkMn2KaizouItemPlate;
 extern TkSpriteTable g_TkMenuSpriteTable;
-void TkMenuDrawSp3StretchR(TkSpr *a, int b, int c, int d);
-void TkMenuDrawSp3StretchD(TkSpr *a, int b, int c, int d);
-void TkMenuDrawSp3StretchRD(TkSpr *a, int b, int c, int d, int e);
-TkSpr *TkMenuGetTableEntry(u32 i, TkSpriteTable *tbl);
-void TkMenuDrawSp3(int a, int b, int c);
+void TkMenuDrawSp3StretchR(TkSpr *spr, int x, int y, int w);
+void TkMenuDrawSp3StretchD(TkSpr *spr, int x, int y, int h);
+void TkMenuDrawSp3StretchRD(TkSpr *spr, int x, int y, int w, int h);
+TkSpr *TkMenuGetTableEntry(u32 id, TkSpriteTable *table);
+void TkMenuDrawSp3(int x, int y, int id);
 extern MenuPos g_TkMn2MainPlatePos;
 extern int g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1;
 extern s16 g_TkMn2MainPlateHeight;
 void TOMenuDrawYesNoWindow(Task *t);
 void MenuSelList_DrawRow(Task *a, int x, int y, int n, int b);
-void MenuItem_DrawRow(Task *t, int x, int y, int n, int b);
+void MenuItem_DrawRow(Task *t, int x, int y, int index, int mode);
 void MenuSubCmd_DrawItems(Task *o);
-void TOMenuCtrlYesNoWindow(Task *o);
+void TOMenuCtrlYesNoWindow(Task *window);
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
 extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* separate variables: TOSeqGetRect and TOSeqGetPoint fill them one by one */
 extern int g_TOHelpWinColor0, g_TOHelpWinColor1, g_TOHelpPlateColor0, g_TOHelpPlateColor1;
@@ -91,17 +91,17 @@ extern s16 g_TkMn2KaizouReqFrameOfs[2], g_TkMn2KaizouReqItemOfs[2], g_TkMn2Kaizo
 extern s32 g_TkMn2FontShade0[], g_TkMn2FontShade1[], g_TkMn2FontShade2[], g_TkMn2FontShade3[];
 extern u8 g_TkMenuItemGearMode;
 extern char g_MenuItemSeqScene32[], g_MenuItemSeqScene31[];
-void TkMenuDrawValueFontSRight(int value, int x, int y, int flag);
+void TkMenuDrawValueFontSRight(int value, int right, int y, int style);
 extern char g_TkMn2DumpPlateXFmt[], g_TkMn2DumpPlateYFmt[], g_TkMn2DumpPlateWFmt[], g_TkMn2DumpPlateHFmt[], g_TkMn2DumpPlateC0Fmt[], g_TkMn2DumpPlateC1Fmt[]; /* "x = %d\n" .. "c1 = 0x%x\n" */
-void TkMn2DrawChrStatusPlate(int x, int y, int k);
-void DrawLimitPageOverDrive(int x, int y, int k);
+void TkMn2DrawChrStatusPlate(int x, int y, int chr);
+void DrawLimitPageOverDrive(int x, int y, int chr);
 
 /* entries of the g_TkMenuMainMenus process table (TkMenuMainRegistMenu registers, TkMenuMainActiveMenu / TkMenuMainSleepMenu /
  * TkMenuMainRemoveMenu switch state, TkMenuUpdateAll / TkMenuDrawAll run the update / draw passes) */
 typedef struct V5Proc {
     /* 0x00 */ int (*update)();
     /* 0x04 */ int (*draw)();
-    /* 0x08 */ void (*fn8)(struct V5Proc *p, int arg);
+    /* 0x08 */ void (*onRegister)(struct V5Proc *p, int mode);
     /* 0x0C */ void (*activate)(struct V5Proc *p, int arg);
     /* 0x10 */ void (*sleep)(struct V5Proc *p);
     /* 0x14 */ void (*remove)(struct V5Proc *p);
@@ -138,6 +138,6 @@ extern s16 g_TkMenuConfigRowRect[4], g_TkMenuConfigCbLineRect[4], g_TkMenuConfig
 extern int g_TkMenuConfigRowStepY, g_TkMenuConfigCbLineColor0, g_TkMenuConfigCbLineColor1, g_TkMenuConfigPlateColorA, g_TkMenuConfigPlateColorB;
 extern FlagRec g_TkMn2LimitPageGaugePlate, g_TkMn2LimitPageTypePlate, g_TkMn2LimitPageOverDriveNamePlate, g_TkMn2StatusEquipPlate, g_TkMn2StatusEquipPlate2, g_TkMn2StatusCommonPlate;
 
-void TOMenuCloseMainWindows(int);
+void TOMenuCloseMainWindows(int owner);
 
 #endif

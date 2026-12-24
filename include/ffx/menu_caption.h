@@ -40,15 +40,19 @@ typedef struct MenuTrack {
     u8 pad12[2];
 } MenuTrack;
 
-typedef struct R4Pmode {
-    u64 en1 : 1;
-    u64 en2 : 1;
-    u64 crtmd : 3;
-    u64 mmod : 1;
-    u64 amod : 1;
-    u64 slbg : 1;
-    u64 alp : 8;
-    u64 pad : 48;
+/* GS register PMODE as a whole and by fields */
+typedef union R4Pmode {
+    u64 word;
+    struct {
+        u8 en1 : 1;
+        u8 en2 : 1;
+        u8 crtmd : 3;
+        u8 mmod : 1;
+        u8 amod : 1;
+        u8 slbg : 1;
+        u8 alp;
+        u8 pad[6];
+    } bits;
 } R4Pmode;
 
 #define GS_PMODE (*(volatile u64 *)0x12000000) /* volatile: GS PMODE (HW MMIO) */
@@ -95,7 +99,7 @@ u8 *TOGetFontImageAdrs(int i);
 u8 *TOGetFontWidthTblAdrs(int i);
 void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a);
 void TODrawFontString(u8 *s, s16 x, s16 y);
-void TOBtlHideSimpleHelpMes(int i);
+void TOBtlHideSimpleHelpMes(int index);
 void TOBtlCloseSimpleHelpMes(void);
 void TOBtlCloseSignWindow(void);
 void TOFuncPadMessageNewPage(int id);
@@ -133,10 +137,10 @@ float TOEaseOutSquare(int a, int b);
 void TOSetMessageArea(int i, int x, int y, int w, int h);
 void TOSetWindowRect(int i, int x, int y, int w, int h);
 int TOGetInternationalBaseDicType(void);
-u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag);
+u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *track, u8 *root, int position, s32 *commands, int savePrevious);
 void TOBtlSetTargetCallback(BattleMenuWindow *o);
-int TOWaitBtlWinStart(BattleMenuWindow *o);
-void TOBtlInitSimpleHelpMes(int i);
+int TOWaitBtlWinStart(BattleMenuWindow *window);
+void TOBtlInitSimpleHelpMes(int index);
 void TOMkpButtonIconCode(u8 *s, int x, int y);
 int TOIsMessageStatus3Pressed(int a);
 
@@ -174,9 +178,9 @@ extern int g_TODrawFbp;
 u8 *TOSkipCode(u8 *s);
 int TOGetGroup(u8 c);
 void TONumberQueuePush(int a, int b, int c);
-MenuScene *TkMenuIsStartScene(int a, int idx);
-MenuScene *TkMenuIsTermScene(int a, int idx);
-u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *a, int op, int flag);
+MenuScene *TkMenuIsStartScene(int bank, int handle);
+MenuScene *TkMenuIsTermScene(int bank, int handle);
+u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *track, int op, int savePrevious);
 int Native_710e_btlGetWakkaLimitSkill(void);
 void *TOAddPktBaseMesFontPlain(void *list, void *text, int x, int y);
 void TOMkpMenuIconCommandName(int id, int x, int y, int clut);
@@ -230,14 +234,14 @@ void TOSeqInitParam(void);
 int TOControlMessage(int i);
 
 u16 *TOGetSaveWindow(int a, int b, s32 *out);
-void TOSeqInitScene(int a);
+void TOSeqInitScene(int bank);
 
 #include "ffx/varargs.h"
 #define R4_VA_START(ap, last) VA_START_SLOTS(ap, last, 7)
 int vsprintf(char *buf, char *fmt, va_list ap);
 
-int TOSeqGetSceneStatus(int i, const char *name);
-int TOSeqHasScene(int i, const char *name);
+int TOSeqGetSceneStatus(int bank, const char *name);
+int TOSeqHasScene(int bank, const char *name);
 
 /* Same packet writers on an explicit list pointer (builders that take and return the cursor). */
 #define GIFP_AD(p, data, reg) \

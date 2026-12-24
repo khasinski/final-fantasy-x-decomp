@@ -17,7 +17,7 @@ void TOMkpWindowPlain(int x, int y, int w, int h);
 
 void TkMenuCloseSubCmdWindow(void);
 void TkMenuSummonCloseWindow(void);
-void TOMenuExecLayerHandle(int a, int b, int c);
+void TOMenuExecLayerHandle(int bank, int layer, int handle);
 
 /* ASCII 0x20..0x7A -> 2-byte game charset table at 0x003248C0 ({prefix, code}; prefix 0 = one byte).
  * splat split the data at 0x003248C1, so the table is reached through that label. DEBT(CAST) */
@@ -62,10 +62,10 @@ int MsGetCommandTarget(int id, int v, int flag, int d);
 extern u16 g_TkMenuSummonCommandCountA;
 extern u16 g_TkMenuSummonCommandCountB;
 extern s32 g_TkMn2StatusPlateYStep;
-void MenuSummon_DrawCommandRow(int a, int y, int i);
+void MenuSummon_DrawCommandRow(int x, int y, int index);
 extern s16 g_TkMenuSummonGrowRowsPos[];
 struct Task;
-void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
+void MenuWeapon_DrawRow(struct Task *t, int x, int y, int index, int mode);
 void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
@@ -122,9 +122,9 @@ extern BtlGilInputBox g_TOBtlGilInputBox;
 extern char g_TOBtlGilInputFmt[];
 
 int MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
-void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
+void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int openRatio);
 s16 TkMn2GetStatusBG(void);
-int TkMn2DrawStatusBG(int a, int b);
+int TkMn2DrawStatusBG(int ratio, int mode);
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int a, int b, int c, int d);
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
 extern s16 g_TOMesBoxW;
@@ -157,8 +157,8 @@ void TOInitMessage(int i);
 
 void BtlEnd_AddAP(int id, int pos, int c);
 extern char g_TkMn2GillSeqPosGilshape2[];
-void TkMn2DrawShapeXY(int p, int x, int id);
-void TkMn2DrawValueSR(int p, int x, int y, int id);
+void TkMn2DrawShapeXY(int x, int y, int shape);
+void TkMn2DrawValueSR(int x, int y, int value, int color);
 extern s16 g_TkMn2GillPlateValueOfs[2];
 extern s16 g_TkMn2GillPlateBaseOfs[2];
 
@@ -168,8 +168,8 @@ void *TOAddPktSheetCellPlateRGBA(void *list, int a, int x, int y, u32 c0, u32 c1
 
 extern char g_TOFmtDecimal2[];
 extern s16 g_TkMn2FaceSlideOfs[2];
-void MenuSummon_DrawFaceSlide(int x, int y, int a, int b, int c);
-void MenuSummon_DrawList(int v, int a, int b);
+void MenuSummon_DrawFaceSlide(int x, int y, int ratio, int from, int to);
+void MenuSummon_DrawList(int slide, int unused, int selectionStep);
 
 extern char g_TOMacroCmdValueFmt[];
 extern char g_TONumberFmtBuf[];
@@ -179,7 +179,7 @@ void TOBtlInit(void);
 void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);
 void TOBtlDrawCursorQueue(void);
-void TkMn2DrawMenuItem(int id, int x, int y, int dim);
+void TkMn2DrawMenuItem(int id, int x, int y, int color);
 void TOClearBtlActiveChr(int unused);
 
 #endif /* FFX_U3_H */

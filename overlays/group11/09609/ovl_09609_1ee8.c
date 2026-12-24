@@ -15,7 +15,7 @@ extern void TOBtlOpenWakkaLimitWindow(void);
 extern void TOBtlCloseWakkaLimitWindow(void);
 extern s32 TOBtlGetWakkaLimitWindowStatus(void);
 extern void effect_overdrive_slot_reset(void);
-extern void reels_limit_window_draw(void *arg0, void *arg1);
+extern void reels_limit_window_draw(void *unused1, void *unused2);
 extern void reels_slot_start(void);
 extern s32 reels_slot_update(void);
 extern void effect_target_get_chr_id(s32);

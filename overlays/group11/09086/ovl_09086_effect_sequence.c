@@ -165,10 +165,17 @@ extern void EgoNdPart_init(void *);
 extern void EgoNdPart_free(void *);
 extern void EgoListItm_unlink(void *);
 
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
+DEF_CALL1(EgoVec_detach_thunk)
+DEF_CALL1(EgoSumVec_detach_thunk)
+DEF_CALL1(EgoRtPos_detach_thunk)
+DEF_CALL1(EgoVecStk_detach)
+DEF_CALL1(EgoDttTail_detach)
+DEF_CALL1(EgoOmd_detach_thunk)
 DEF_CALL2(EgoChr_set_clip_thunk)
 DEF_CALL2(EgoChr_set_org_mtx_thunk)
 DEF_CALL2(EgoChr_play_motion_thunk)
@@ -364,13 +371,6 @@ again:
             break;
         }
         {
-            void *m32[1];
-            void *m36[1];
-            void *m40[1];
-            void *m44[1];
-            void *m48[1];
-            void *m52[1];
-
             D_01B00B18 = 10;
             {
                 float *dst = g_prop_pos_offset.v20.f;
@@ -384,25 +384,14 @@ again:
             call_EgoChr_play_motion_thunk(&g_ego_chrs[1], (void *)0x300F1003);
             Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
             for (i = 0; i < 4; i++) {
-                /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
-                __asm__("" : : "r"(i));
-                m32[0] = &w->a990[i];
-                EgoOmd_detach_thunk(m32);
+                call_EgoOmd_detach_thunk(&w->a990[i]);
             }
             for (i = 0; i < 2; i++) {
-                /* DEBT(FAKE): Extra uses of i keep the loop counting up and let the g_prop_trails base hoist out of it. */
-                __asm__("");
-                __asm__("" : : "r"(i));
-                m36[0] = &g_prop_trail_local_pos[i];
-                EgoVec_detach_thunk(m36);
-                m40[0] = g_prop_trail_sum_pos[i];
-                EgoSumVec_detach_thunk(m40);
-                m44[0] = g_prop_trail_pos[i];
-                EgoRtPos_detach_thunk(m44);
-                m48[0] = g_prop_trail_histories[i];
-                EgoVecStk_detach(m48);
-                m52[0] = g_prop_trails[i];
-                EgoDttTail_detach(m52);
+                call_EgoVec_detach_thunk(&g_prop_trail_local_pos[i]);
+                call_EgoSumVec_detach_thunk(g_prop_trail_sum_pos[i]);
+                call_EgoRtPos_detach_thunk(g_prop_trail_pos[i]);
+                call_EgoVecStk_detach(g_prop_trail_histories[i]);
+                call_EgoDttTail_detach(g_prop_trails[i]);
             }
             w->timer = 0.0f;
             w->frames = 0;

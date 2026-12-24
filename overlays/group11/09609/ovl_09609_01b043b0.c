@@ -5,7 +5,7 @@ extern s32 g_elem_throw_flash_particle_ids[];
 extern void effect_caster_weapon_get_pos(float *);
 
 void reels_elem_throw_flash_start_free_all(void) {
-    FlightScene *work = g_scene;
+    ReelsScene *work = g_scene;
     TrailGroup *blk = &work->group;
     s32 id;
     P8PObj *item;

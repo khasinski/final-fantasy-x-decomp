@@ -84,35 +84,14 @@ void op_shape_tex0_set_all(ShapeAnimation *animation, s32 tex0) {
 
 void op_shape_tex0_set_uv_range(ShapeAnimation *table, s32 x, s32 y, s32 first, s32 last)
 {
+    OpShapePacket *packet = shapePacketAt(table, table->frames[0].offset);
+    u64 value = packet->tex0.value;
+    u32 u = (u16)x;
+    u32 v = (u16)y;
     u32 start = (u16)first;
-    register int offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the texture-table entry's packet address. */
-    u32 stop;
-    u64 v;
-    u64 u;
-    OpShapePacket *packet;
-    u64 value;
-    register u64 low __asm__("$2"); /* DEBT(REG): low in $2 holds the all-ones mask and later the combined coordinate field. */
-    register u64 mask __asm__("$3"); /* DEBT(REG): mask in $3 holds the clearing mask and later the shifted high coordinate. */
+    u32 stop = (u16)last;
 
-    offset = table->frames[0].offset;
-    stop = (u16)last;
-    v = (u16)y;
-    u = (u16)x;
-    packet = (OpShapePacket *)((u8 *)table + offset);
-    value = packet->tex0.value;
-    MIPS_ADDI0(low, -1);
-    mask = 0x3fff;
-    __asm__("" : "+r"(mask)); /* DEBT(ORDER): Keep mask live here before the update of mask. */
-    mask <<= 37;
-    MIPS_ASM_ORI(mask, 0x3fff);
-    mask ^= low;
-    value &= mask;
-    low = u & 0x3fff;
-    mask = v & 0x3fff;
-    mask <<= 37;
-    low |= mask;
-    __asm__(""); /* DEBT(ORDER): Keep low live here before the update of value. */
-    value |= low;
+    OP_TEX0_SET_BASES(value, u, v);
     op_shape_tex0_set_range(table, value, start, stop);
 }
 

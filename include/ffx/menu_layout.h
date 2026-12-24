@@ -35,7 +35,7 @@ void TOTextScrollTick(struct TOMsgWindow *m);
 int AtelGetHyoukaMenuEnable(void);
 void TOTransTextureMenu(void);
 void TOSeqBuffFlashScene(int i);
-void TkMenuStart(int a);
+void TkMenuStart(int request);
 void TOSwapInternationalMessageWindow(void);
 extern s32 g_TOMenuOpenEnglish;
 
@@ -104,7 +104,7 @@ extern s32 g_TOSeqWindowColor1;
 
 sptr MovieGetMsgWorkBase(void);
 int MovieGetMsgWorkSize(void);
-void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
+void TOTransImageLH(void *dst, int sbp, int psm, int x, int y, int w, int h);
 /* GS frame-buffer setup (c_20C700) */
 extern sptr g_TOMovieMsgWorkBase;
 extern s32 g_TOMovieMsgWorkSize;
