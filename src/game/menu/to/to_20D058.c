@@ -8,6 +8,7 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_popup.h"
+#include "ffx/menu_screens.h"
 
 void TOSetEnvMovieMessage(void)
 {
@@ -59,10 +60,10 @@ void TODrawMovieMessage(void)
         TOSetPktBuffAdrs(g_TOMovieMsgPktBuf, g_TOMovieMsgPktBufSize, (g_TOMovieMsgPktBufSize / 4) * 3);
         TOOpenPktbuff();
         if (Sg_GetDispMode() == 6) {
-            TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+            TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
         } else {
             TOMakePktFrame(0x108, 8, SCE_GS_PSMCT32, 0);
-            TOMakePktXYOffset(0x7000, 0x7300);
+            TOMakePktXYOffset(MENU_ORIGIN_X * 16, MENU_ORIGIN_Y * 16);
             TOMakePktScissor(0, 0, 0x1FF, 0x7F);
             TOMakePktDirectBoxXYWH(0, 0, 0x200, 0x80, 0, 0, 0, 0);
         }
@@ -78,7 +79,7 @@ void TODrawMovieMessage(void)
             } else {
                 TOMakePktFrame(buffers->page[1].draw[0].bits.frame.FBP, buffers->page[1].draw[0].bits.frame.FBW, buffers->page[1].draw[0].bits.frame.PSM, (s32)buffers->page[1].draw[0].bits.frame.FBMSK);
             }
-            TOMakePktXYOffset(0x7000, 0x7300);
+            TOMakePktXYOffset(MENU_ORIGIN_X * 16, MENU_ORIGIN_Y * 16);
             TOMakePktScissor(0, 0, 0x27F, 0x19F);
             TOMkpMovieMessageImage(0x2100, 0, 0x120, 0x280, 0x80);
             if ((frameCount & 1) == 0) {

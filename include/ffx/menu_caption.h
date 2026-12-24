@@ -205,8 +205,6 @@ void TOMkpBaseMesFontLClutRGBA(int id, void *text, int x, int y, int clut, int r
 extern u8 *g_TOTextureImage;
 u8 *MsBattleGetFontAddress(void);
 
-#endif
-
 int MsSetChrEffect8(int a, int b, int c, int d);
 int MsComBufAdd(int a, int b, int c);
 int MsMagicEffectStart(int id, int v);
@@ -368,3 +366,5 @@ int MsSetCommonEffect8(int id, int b, int c);
 float MsGetChrTargetDir(int id, float a);
 float MsNearRag(float a, float b);
 int MsGetChrDir(int id, float *out);
+
+#endif

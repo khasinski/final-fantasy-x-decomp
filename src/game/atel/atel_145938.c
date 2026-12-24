@@ -1211,9 +1211,10 @@ int AtelGetKeepPlayStatusNoStopFanfare(void)
     return 0;
 }
 
-void AtelSetBattleEndKeepRecoverType(s32 v)
+int AtelSetBattleEndKeepRecoverType(s32 v)
 {
     g_AtelBattleEndKeepStatus = v & ~ATEL_END_MODE_MASK;
+    NO_RESULT;
 }
 
 int AtelGetKeepPlayStatusRecover(void)

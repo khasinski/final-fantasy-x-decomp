@@ -378,7 +378,7 @@ int AtelSetActorUcEnable(Actor *a, int v);
 int AtelGetNowCtrlTopId(void);
 void AtelMenuExec(void);
 int AtelGetKeepPlayStatusNoStopFanfare(void);
-void AtelSetBattleEndKeepRecoverType(s32 v);
+int AtelSetBattleEndKeepRecoverType(s32 v);
 int AtelGetKeepPlayStatusRecover(void);
 int AtelGetKeepPlayStatusOtakara(void);
 int AtelGetKeepPlayStatusWhiteInOut(void);

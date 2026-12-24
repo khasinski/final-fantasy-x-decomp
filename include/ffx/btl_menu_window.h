@@ -20,6 +20,7 @@ enum {
     BTL_WINDOW_CHANGE = 10,
     BTL_WINDOW_LEFT = 12, BTL_WINDOW_RIGHT = 13,
     BTL_WINDOW_PREPARE = 20,
+    BTL_WINDOW_ALLIES = 9, BTL_WINDOW_ENEMIES = 11, BTL_WINDOW_STATUS = 18, /* only lists: the targets and the rows of the status window */
     BTL_WINDOW_GIL = 21, BTL_WINDOW_GIL_2 = 22
 };
 

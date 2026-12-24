@@ -11,6 +11,7 @@
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
 #include "ffx/btl_menu_window.h"
+#include "ffx/menu_screens.h"
 
 
 int MsGetStatusThreat(int id);
@@ -125,7 +126,7 @@ void TOBtlDrawEnemyLimit(void)
     int y;
     int i;
 
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
             MsGetChrGroundPos(g_TOBtlEnemyIds[i], &x, &y);
@@ -139,11 +140,11 @@ void TOBtlInitChrNum(void)
     u16 *ids;
     int i;
 
-    ids = TOGetSaveWindow(0, 9, &g_TOBtlAllyCount);
+    ids = TOGetSaveWindow(0, BTL_WINDOW_ALLIES, &g_TOBtlAllyCount);
     for (i = 0; i < g_TOBtlAllyCount; i++) {
         g_TOBtlAllyIds[i] = ids[i];
     }
-    ids = TOGetSaveWindow(0, 0xB, &g_TOBtlEnemyCount);
+    ids = TOGetSaveWindow(0, BTL_WINDOW_ENEMIES, &g_TOBtlEnemyCount);
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         g_TOBtlEnemyIds[i] = ids[i];
     }
@@ -154,11 +155,11 @@ void TOBtlLoadTargetLists(void)
     u16 *ids;
     int i;
 
-    ids = TOGetSaveWindow(0, 9, &g_TOBtlAllyCount);
+    ids = TOGetSaveWindow(0, BTL_WINDOW_ALLIES, &g_TOBtlAllyCount);
     for (i = 0; i < g_TOBtlAllyCount; i++) {
         g_TOBtlAllyIds[i] = ids[i];
     }
-    ids = TOGetSaveWindow(0, 0xB, &g_TOBtlEnemyCount);
+    ids = TOGetSaveWindow(0, BTL_WINDOW_ENEMIES, &g_TOBtlEnemyCount);
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         g_TOBtlEnemyIds[i] = ids[i];
     }
@@ -878,7 +879,7 @@ void TOBtlDrawDamageValue2(void)
 void TOBtlDrawChangeSeqAnm0(int chr, int x, int y)
 {
     TOMakePktSampleBlueWindowXY2(x, y, x + 0xA2, y + 0x2C);
-    TOMkpShapeXY(chr + 0x1B8, x + 2, y + 2);
+    TOMkpShapeXY(MENU_SHAPE_FACE_0 + chr, x + 2, y + 2);
     TOMkpEasyMesFontLCenter(TOBtlGetChrName(chr), x + 0x61, y + 2);
     TOBtlDrawParamPlate(chr, x + 2, y + 0x17);
 }
@@ -921,9 +922,9 @@ void TOBtlDrawParamPlate(int chr, int x, int y)
     gaugeFillRect[3] = g_TOBtlGaugeFillH;
 
     TOMakePktBoxXYWHRGBA(plateRect[0], plateRect[1], plateRect[2], plateRect[3], color[0], color[1], color[2], color[3]);
-    TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
+    TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), hpIconPos[0], hpIconPos[1]);
     TOMkpValueFontMClutRight(TOBtlGetChrHP(chr), hpValuePos[0], hpValuePos[1], TOBtlGetChrParamFontColor(TOBtlGetChrHP(chr), TOBtlGetChrHPmax(chr)));
-    TOMkpShapeXY(0xEA, mpIconPos[0], mpIconPos[1]);
+    TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_MP), mpIconPos[0], mpIconPos[1]);
     TOMkpValueFontMClutRight(TOBtlGetChrMP(chr), mpValuePos[0], mpValuePos[1], 0);
     TOBtlDrawLimitGauge(chr, gaugeFrameRect[0], gaugeFrameRect[1]);
 }

@@ -262,7 +262,7 @@ void op_loop_end_ffx(void)
         TkFlushSyncH(3);
         sync = TkGetSyncH(3);
         g_OpLoopEndSyncH = sync;
-        EE_PROTO(int (*)(int), TkRestartSyncH)(3);
+        TkRestartSyncH(3);
         opd_heap_display_set_par(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
         heap = &g_OpPartHeapMgr.main;
         cue = (sptr)heap->last - (sptr)heap->first;
