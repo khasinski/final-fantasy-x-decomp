@@ -57,7 +57,6 @@ extern s16 g_TkMn2StatusBGDiff;
 extern s16 g_TkMn2StatusBGValue;
 extern s16 g_TkMenuMainFade;
 int MenuShop_WeaponPrice(SaveEquipment *weapon);
-void TODapsPrintf(char *fmt, ...);
 s32 Get_g_AtelShopRatio(void);
 
 extern float g_TOBtlActiveChrCursorAng[4]; /* rotation for sceVu0RotMatrix; only the y angle is used, kept in [-pi, pi] */

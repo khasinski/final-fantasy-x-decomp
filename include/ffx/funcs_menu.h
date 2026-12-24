@@ -19,6 +19,9 @@ int TOMkpBaseMesFontPlain(void *text, int x, int y); /* no return value */
 void TOMkpBaseMesFont(void *text, int x, int y, int clut);
 void TOMkpBaseMesFontLClutTypeRGBA(int id, void *text, int x, int y, int clut, int fontMode, int r, int g, int b, int a);
 int TOMkpShapeByKind(int x, int y, int kind); /* no return value */
+void TOMkpShapeXY(int id, int x, int y);
+void TOMkpShapeXYWHC2(int id, int x, int y, int w, int h, int leftColor, int rightColor);
+void TOMkpFont3d80StringColour(char *text, int x, int y, int clut);
 int TOMkpMenuIconItemName(int id, int x, int y, int clut); /* no return value */
 int TOMkpValueFontMClutRight(int value, int x, int y, int clut); /* no return value */
 void TOMkpWindowFrame(int x, int y, int w, int h, int leftColor, int rightColor);
@@ -181,6 +184,7 @@ void TOInitMovieMessage(int movieWidth, int movieHeight);
 void TODrawMovieMessage(void);
 int TODebugGetPadPrintFlag(void);
 void TOSeqCtrl(int bank);
+void TOSeqInitScene(int bank);
 void TOSeqDrawLayer(int bank, int layer);
 void TOSeqGetColorRGBA(int bank, const char *name, u8 *outR, u8 *outG, u8 *outB, u8 *outA);
 void TOSeqGetColor(int bank, const char *name, int *out);
@@ -193,6 +197,9 @@ int TOTextWidth12(u8 *text);
 int TOStrWidth12(const char *text);
 int TOStrWidth10(const char *text);
 void TODapsSetPos(int x, int y);
+void TODapsPrintf(char *fmt, ...);
+void TODVDFileStartRead(int group, int id, void *buffer);
+int TODVDFileReadPoll(void);
 MenuScene *TkMenuGetSceneRecord(int bank, int handle);
 void TkMenuStartScene(int bank, int handle);
 void TkMenuStopScene(int bank, int handle);

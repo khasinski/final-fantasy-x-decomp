@@ -8,6 +8,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/menu_aeon.h"
+#include "ffx/op_pad.h"
 
 extern GsStoreImage g_TkMenuStoreImage;
 extern GsLoadImage g_TkMenuLoadImage;
@@ -1435,7 +1436,7 @@ void TkMenuPause(int flag)
                 step = 4;
                 done = 1;
             }
-            if (!(pad & 0x800)) {
+            if (!(pad & OP_PAD_START)) {
                 waitRelease = 0;
             }
             if (done != 0 && gray == 0x80) {

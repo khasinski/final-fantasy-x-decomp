@@ -83,7 +83,6 @@ extern TidusLimitWindow g_TOBtlTidusLimitWin;
 extern LuluLimitWindow g_TOBtlLuluLimitWin;
 
 void TOMkpShapeThreePartBar(int x, int y, int w);
-void TOMkpBaseMesFont(void *text, int x, int y, int clut);
 void TOMkpBtlLimitLuluMidareCounter(int value, int x, int y, u32 rgba);
 void TODrawBoxXYWHC2FW(int x, int y, int w, int h, int leftColor, int fullColor, int maxw);
 
@@ -95,7 +94,6 @@ extern s16 g_TOBtlLibraWinRectY;
 extern char g_TOBtlLibraSeqBlib[]; /* string in rodata */
 
 void TOPlaceMessageWindow(int id, int x, int y, int w, int h);
-void TODVDFileStartRead(int group, int id, void *buffer);
 void _TOBtlDrawLibraLeft(int x, int y);
 void _TOBtlDrawLibraRight(int x, int y);
 
@@ -115,7 +113,6 @@ extern char g_TOBtlTidusLimitSeqBtidu[];
 int MsMenuLimitSetRequest(int a, int b, float x, float y);
 void SndPlayClick(u32 a);
 
-void TOSeqCtrl(int bank);
 void TOBtlLoadTargetLists(void);
 void TOBtlCtrlStatusWin(void);
 void TOBtlCtrlEnemyLimit(void);
