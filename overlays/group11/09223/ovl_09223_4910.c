@@ -4,12 +4,12 @@
 #include "externs.h"
 extern void seed_burst_volley_task(EgoTaskCall *);
 
-extern EgoSe D_01B00E18;
-extern EgoVec D_01B00610;
-extern float D_01B00A80[4][4];
-extern u8 D_01B00B50[];
-extern struct Oef2Hdr *D_01B004D8;
-extern float D_01B00BD4;
+extern EgoSe g_scene_se;
+extern EgoVec g_root_pos;
+extern float g_caster_world_mtx[4][4];
+extern u8 g_target_pos_vec[];
+extern struct Oef2Hdr *g_effect_oef2;
+extern float g_target_scale_y;
 
 typedef struct {
     EgoTask task;
@@ -27,29 +27,29 @@ void seed_burst_volley_start(Sub4910 *a0) {
     float vec[4];
 
     ego_task_init(&a0->task, seed_burst_volley_task, a0);
-    ego_task_push_back((EgoTaskTag *)D_01B008B0, &a0->task);
+    ego_task_push_back((EgoTaskTag *)g_task_tag, &a0->task);
 
     a0->unk20 = 0;
     a0->unk18 = 0.0f;
     a0->unk1C = 0.0f;
 
-    ego_vec_init(&a0->pos, (EgoNode *)D_01B008C8);
+    ego_vec_init(&a0->pos, (EgoNode *)g_scene_root);
     vec[0] = 0.0f;
     vec[1] = -7.5f;
     vec[2] = -10.0f;
     vec[3] = 1.0f;
-    sceVu0ApplyMatrix(&a0->pos.v, D_01B00A80, vec);
+    sceVu0ApplyMatrix(&a0->pos.v, g_caster_world_mtx, vec);
 
-    ego_vec_init(&a0->scl, (EgoNode *)D_01B008C8);
+    ego_vec_init(&a0->scl, (EgoNode *)g_scene_root);
     a0->scl.v.x = 1.0f;
     a0->scl.v.y = 1.0f;
     a0->scl.v.z = 1.0f;
     a0->scl.v.w = 0.35999998f;
-    ego_std_mat_init(&a0->mat, (EgoNode *)D_01B008C8, (EgoStdMat *)D_01B006A0, &a0->pos, (EgoIVec *)D_01B00950, &a0->scl);
+    ego_std_mat_init(&a0->mat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &a0->pos, (EgoIVec *)g_caster_ang, &a0->scl);
 
-    ego_se_init(&D_01B00E18, (EgoNode *)D_01B008C8, (EgoStdMat *)D_01B00C00, &D_01B00610, D_01B004D8, 0);
-    ego_se_start(&D_01B00E18, 0);
+    ego_se_init(&g_scene_se, (EgoNode *)g_scene_root, (EgoStdMat *)g_target_mat, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_scene_se, 0);
 
-    sceVu0CopyVector(&a0->unk9E0, D_01B00B50);
-    a0->unk9E0.y -= D_01B00BD4 * 10.0f;
+    sceVu0CopyVector(&a0->unk9E0, g_target_pos_vec);
+    a0->unk9E0.y -= g_target_scale_y * 10.0f;
 }

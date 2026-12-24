@@ -20,7 +20,7 @@ void effect_target_set_org_mtx(int a0, void *a1)
 
     if (a1 != 0) {
         Ch_GetRootGlobalMatrix(s2, a1);
-    } else if (D_01B0062C == 0) {
+    } else if (g_targets_mode == 0) {
         int s0 = effect_target_get_chr_id(a0);
         MsGetChrPos(s0, buf);
         MsSetChrPos(s0, buf);
@@ -31,5 +31,5 @@ void effect_target_set_org_mtx(int a0, void *a1)
 void effect_target_face_target(int a0, int a1, int a2)
 {
     int p = effect_target_get_chr_id(a0);
-    MsSetChrDirTarget(D_01B00620.caster, 2, p, a1, a2);
+    MsSetChrDirTarget(g_targets.caster, 2, p, a1, a2);
 }

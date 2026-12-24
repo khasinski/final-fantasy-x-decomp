@@ -40,7 +40,7 @@ extern float vu0_vec3_length_xz(float *);
 extern float ego_vec_angle_xz(float *);
 extern int ballistic_solve_time(void *, float, float, float, float *);
 
-void EgoTrwGdHit_init(register Msg8458 *s0)
+void EgoTrwGdHit_init_base(register Msg8458 *s0)
 {
     Node8458 *n = s0->node;
     u8 *p = s0->parent;

@@ -4,8 +4,8 @@
 #include "ovl_qword.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-extern int D_01B000E0;
-extern float D_01B000F0[3][4], D_01B00120;
+extern int g_camera_marker_enabled;
+extern float g_camera_marker_triangle[3][4], g_camera_marker_yaw;
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern u8 *scene_camera_get_slot(int);
 extern int sceVu0ClipScreen3(void *, void *, void *);
@@ -25,9 +25,9 @@ void effect_camera_draw_debug_marker(void) {
     u8 *actor;
     float angle;
     int i;
-    if (!D_01B000E0)
+    if (!g_camera_marker_enabled)
         return;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     channel = sceDmaGetChan(2);
     effect_copy_screen_camera_mtx(projection, view);
     actor = scene_camera_get_slot(-1);
@@ -45,14 +45,14 @@ void effect_camera_draw_debug_marker(void) {
     p->d[0] = 0x31000108;
     p->d[1] = 0x4e;
     p++;
-    angle = D_01B00120 + 0.1f;
+    angle = g_camera_marker_yaw + 0.1f;
     if (angle > 3.1415927f)
         angle -= 6.2831855f;
     else if (angle < -3.1415927f)
         angle += 6.2831855f;
-    D_01B00120 = angle;
+    g_camera_marker_yaw = angle;
     sceVu0UnitMatrix(local);
-    sceVu0RotMatrixY(local, local, D_01B00120);
+    sceVu0RotMatrixY(local, local, g_camera_marker_yaw);
     MMI_COPY_VEC_A3(local[3], actor + 0xA0);
     if (*(s8 *)(actor + 0x18A) == 1)
         sceVu0ApplyMatrix(local[3], actor, local[3]);
@@ -69,7 +69,7 @@ void effect_camera_draw_debug_marker(void) {
         p1 = screen[1];
         p2 = screen[2];
         p0 = screen[0];
-        src = D_01B000F0;
+        src = g_camera_marker_triangle;
         w = 192;
         a = 128;
         m = local;
@@ -87,7 +87,7 @@ void effect_camera_draw_debug_marker(void) {
         }
         if (!sceVu0ClipScreen3(p0, p1, p2)) {
             sceDmaSend(channel, (void *)0xF0000000U);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
         }
     }
 }

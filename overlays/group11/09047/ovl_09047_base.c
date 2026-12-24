@@ -11,13 +11,13 @@ typedef struct EgoCounterArg {
     EgoCounter *obj;
 } EgoCounterArg;
 
-extern EgoClass D_01B025F0; /* EgoBs2 */
-extern EgoClass D_01B02610; /* EgoNode */
+extern EgoClass g_ego_bs2_class; /* EgoBs2 */
+extern EgoClass g_ego_node_class; /* EgoNode */
 
 void EgoBs2_reset_count(EgoCounterArg *a);
 void EgoNode_attach(EgoAttachArg *arg);
 
-void func_01B03508(EgoCounterArg *a)
+void EgoBs2_reset_count_thunk(EgoCounterArg *a)
 {
     EgoBs2_reset_count(a);
     return;
@@ -25,10 +25,10 @@ void func_01B03508(EgoCounterArg *a)
 
 void EgoBs2_init(EgoAttachArg *a)
 {
-    a->node->klass = &D_01B025F0;
+    a->node->klass = &g_ego_bs2_class;
 }
 
-void func_01B03580(void *a)
+void EgoBs2_free(void *a)
 {
 }
 
@@ -43,6 +43,6 @@ void EgoBs2_reset_count(register EgoCounterArg *a)
 
 void EgoNode_init(EgoAttachArg *a)
 {
-    a->node->klass = &D_01B02610;
+    a->node->klass = &g_ego_node_class;
     EgoNode_attach(a);
 }

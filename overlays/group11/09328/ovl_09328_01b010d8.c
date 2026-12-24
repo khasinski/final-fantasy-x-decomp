@@ -4,7 +4,7 @@
 
 #include "ovl_resident.h"
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B0B8E0;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
@@ -18,13 +18,13 @@ void shape_projectile_launch_trail(Flight *s)
     ShapeAnimation *res;
     AnimatedTrail *trail = &s->trail;
 
-    res = op_oef2_a_get(&D_01B0B8E0, 9, 0);
+    res = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
     shape_player_init(&s->animation, res);
     s->color.packed = 0x80808080;
     s->flags = 1;
     s->scale = 0.07f;
     s->trailScale = 0.07f;
-    res = op_oef2_a_get(&D_01B0B8E0, 9, 0);
+    res = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
     animated_trail_init(trail, res, &s->pos);
     s->trail.startColor.packed = 0x40808080;
     s->trail.endColor.packed = 0x00808080;
@@ -40,7 +40,7 @@ void shape_projectile_spawn_bounce_debris(Flight *s)
 
     p = bounce_particle_pool_alloc();
     if (p != 0) {
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0B8E0, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
         MMI_COPY_VEC_A3(&p->pos, &s->target);
         if (p->pos.y >= -0.5f) {
             p->pos.y = -0.5f;

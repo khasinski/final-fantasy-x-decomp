@@ -14,7 +14,7 @@ void effect_screen_blur_start(BlurTrack *a0, int a1);
 
 void bahamut_summon_start_ascent_burst(void)
 {
-    u8 *s3 = D_01B0A1E0;
+    u8 *s3 = g_scene_work;
     CompactFadeScene *scene = (CompactFadeScene *)s3;
     u8 *s1 = s3 + 0x390;
     u8 *s2 = s3 + 0xA60;
@@ -23,8 +23,8 @@ void bahamut_summon_start_ascent_burst(void)
     BlurTrack *s4;
     int i;
 
-    particle_mgr_free(D_01B0A0B8, s3 + 0x5F0);
-    particle_mgr_start(D_01B0A0B8, s1, 3, 0, 0, 0, 0.8f);
+    particle_mgr_free(g_particle_mgr, s3 + 0x5F0);
+    particle_mgr_start(g_particle_mgr, s1, 3, 0, 0, 0, 0.8f);
     {
         u8 *dst = s3 + 0x460;
         MMI_COPY_VEC_A3(dst, s2);
@@ -41,7 +41,7 @@ void bahamut_summon_start_ascent_burst(void)
         MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s3 + 0xA54) += 100.0f;
-    tex = *particle_mgr_get_shape_anim(D_01B0A0B8, 8);
+    tex = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
         model_trail_init(trail, tex);

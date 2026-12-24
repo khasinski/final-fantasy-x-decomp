@@ -4,12 +4,12 @@
 void EgoNdPart_stop(void *);
 void EgoNdPart_visit(void *);
 
-void func_01B0AAF8(void *arg)
+void EgoNdPart_stop_thunk(void *arg)
 {
     EgoNdPart_stop(arg);
 }
 
-void func_01B0AB30(void *arg)
+void EgoNdPart_visit_thunk(void *arg)
 {
     EgoNdPart_visit(arg);
 }

@@ -164,7 +164,7 @@ float Native_00c2_GetEntranceAtYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_00c3_TurnIsActive(Actor *a);
 int Native_00c4_MoveIsActive(Actor *a);
 int Native_00c7_GetTurnMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-float func_0012C748(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+float Native_00c9_GetEntranceAtCameraEntry(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_00ca_PartyAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_00cb_PartyRemove(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_00cc_PartyIsJoined(Actor *a, AtelOpState *op, ScriptCtx *ctx);

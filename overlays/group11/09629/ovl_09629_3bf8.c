@@ -28,15 +28,15 @@ typedef struct SceneWork {
     u8 aura[0x40];              /* 0x1880 draws_sword_aura_fp_task */
 } SceneWork;
 
-extern struct Oef2Hdr *D_01B00618;  /* resources of the effect */
-extern int D_01B00664;          /* caster */
-extern EgoVec D_01B00780;       /* position 0 */
-extern EgoStdMat D_01B00810;    /* world */
-extern EgoNode D_01B00A38;      /* parent of the positions, matrices and sounds */
-extern EgoNode D_01B00A58;      /* parent of the particles */
-extern struct HeapMgr D_01B0E470;
-extern EgoPartRes *D_01B0E49C;
-extern u8 D_01B0E4A0[];
+extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */
+extern int g_caster_id;          /* caster */
+extern EgoVec g_root_pos;       /* position 0 */
+extern EgoStdMat g_root_mat;    /* world */
+extern EgoNode g_scene_root;      /* parent of the positions, matrices and sounds */
+extern EgoNode g_effect_root;      /* parent of the particles */
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
+extern u8 g_chr_glow_mdc_buf[];
 
 extern int MsEffectCheckMotion(int);
 extern int Ch_SetCalcNorm(struct Chr *chr, int on);
@@ -58,34 +58,34 @@ void draws_sword_scene_task(EgoTaskCall *call)
 retry:
     switch (work->state) {
     case 0:
-        ego_chr_init(&work->caster, &D_01B00A38, D_01B00664, 0);
-        ego_vec_init(&work->position, &D_01B00A38);
+        ego_chr_init(&work->caster, &g_scene_root, g_caster_id, 0);
+        ego_vec_init(&work->position, &g_scene_root);
         ego_chr_get_pos(&work->caster, &work->position.v);
         work->position.v.w = 1.0f;
-        ego_ivec_init(&work->angles, &D_01B00A38);
+        ego_ivec_init(&work->angles, &g_scene_root);
         ego_chr_get_yaw16(&work->caster, &work->angles.v);
-        ego_vec_init(&work->scale, &D_01B00A38);
+        ego_vec_init(&work->scale, &g_scene_root);
         ego_chr_get_scale(&work->caster, &work->scale.v);
-        ego_std_mat_init(&work->casterMat, &D_01B00A38, &D_01B00810, &work->position, &work->angles, &work->scale);
+        ego_std_mat_init(&work->casterMat, &g_scene_root, &g_root_mat, &work->position, &work->angles, &work->scale);
 
-        ego_vec_init(&work->partOffset, &D_01B00A38);
+        ego_vec_init(&work->partOffset, &g_scene_root);
         work->partOffset.v.x = 0.0f;
         work->partOffset.v.y = -30.0f;
         work->partOffset.v.z = 5.0f;
         work->partOffset.v.w = 1.0f;
-        ego_ivec_init(&work->partAngles, &D_01B00A38);
+        ego_ivec_init(&work->partAngles, &g_scene_root);
         work->partAngles.v.x = 0;
         work->partAngles.v.y = 0;
         work->partAngles.v.z = 0;
-        ego_vec_init(&work->partScale, &D_01B00A38);
+        ego_vec_init(&work->partScale, &g_scene_root);
         work->partScale.v.x = 1.0f;
         work->partScale.v.y = 1.0f;
         work->partScale.v.z = 1.0f;
         work->partScale.v.w = 8.0f;
-        ego_se_init(&work->se[0], &D_01B00A38, &D_01B00810, &D_01B00780, D_01B00618, 0);
+        ego_se_init(&work->se[0], &g_scene_root, &g_root_mat, &g_root_pos, g_effect_oef2, 0);
         work->se[0].flags |= 6;
         ego_se_start(&work->se[0], 0);
-        ego_std_mat_init(&work->partMat, &D_01B00A38, &work->casterMat, &work->partOffset, &work->partAngles,
+        ego_std_mat_init(&work->partMat, &g_scene_root, &work->casterMat, &work->partOffset, &work->partAngles,
                          &work->partScale);
         {
             int count;
@@ -167,21 +167,21 @@ retry:
             u8 *id;
             int i;
 
-            draws_sword_chr_glow_start(work->glow, &work->caster, &work->casterMat, D_01B0E4A0, 0x60000);
+            draws_sword_chr_glow_start(work->glow, &work->caster, &work->casterMat, g_chr_glow_mdc_buf, 0x60000);
             draws_sword_light_pulse_start(work->light, &work->caster, &work->casterMat);
             id = MsGetBattleList(9, &count);
             for (i = 0; i < count; i++)
                 MsSetChrVisible(*id++, 0);
-            MsEffectSetMotion(D_01B00664, 218);
+            MsEffectSetMotion(g_caster_id, 218);
             work->frames = 100;
             work->state++;
         }
         /* fallthrough */
     case 11:
         if (work->frames <= 0) {
-            ego_se_init(&work->se[1], &D_01B00A38, &work->partMat, &D_01B00780, D_01B00618, 2);
+            ego_se_init(&work->se[1], &g_scene_root, &work->partMat, &g_root_pos, g_effect_oef2, 2);
             ego_se_start(&work->se[1], 0);
-            ego_part_init(&work->part, &D_01B00A58, &work->partMat, D_01B0E49C, &D_01B0E470, 0);
+            ego_part_init(&work->part, &g_effect_root, &work->partMat, g_particle_cfg, &g_particle_heap_mgr, 0);
             draws_sword_blade_trail_start(work->trail, &work->caster);
             work->frames = 120;
             work->state++;
@@ -195,7 +195,7 @@ retry:
         break;
 
     case 10000:
-        if (MsEffectCheckMotion(D_01B00664) != 0) {
+        if (MsEffectCheckMotion(g_caster_id) != 0) {
             work->trailState = 10000;
             {
                 int count;

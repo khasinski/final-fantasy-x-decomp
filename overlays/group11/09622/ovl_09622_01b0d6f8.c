@@ -12,7 +12,7 @@ typedef struct {
     EgoBoneMat *transform;
 } ParticlePathInit;
 
-extern EgoClass g_vtable_d6f8; /* EgoThCst */
+extern EgoClass g_ego_th_cst_class; /* EgoThCst */
 extern void KeThCp_Init(void *);
 
 static __inline__ void particle_set_sources(ParticleNode *particle, LinkedEffectNode *target, EgoVec *origin,
@@ -36,7 +36,7 @@ void EgoThCst_init(void *message)
     ParticlePathInit *args = message;
     ParticleNode *particle = args->particle;
 
-    EgoAttachNode((EgoNode *)particle, args->parent, &g_vtable_d6f8);
+    EgoAttachNode((EgoNode *)particle, args->parent, &g_ego_th_cst_class);
     particle_set_sources(particle, args->target, args->origin, args->transform, args->pool, args->timing);
     particle->flag54 = 0;
     particle->f20 = particle->f24 = particle->f28 = particle->f2C = 1.0f;

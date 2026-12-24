@@ -1,6 +1,6 @@
 #include "rcef_overlay.h"
 extern int g_RcefMainCaster;
-extern int D_01B01B20;
+extern int g_cast_done;
 void aqua_breath_init_bone4a_seq(W3Task *t);
 void aqua_breath_ready_seq(W3Task *t);
 void aqua_breath_windup_m178_30f_seq(W3Task *t);
@@ -28,7 +28,7 @@ void aqua_breath_recover_m180_seq(W3Task *t)
 
 void aqua_breath_finish_seq(W3Task *t)
 {
-    D_01B01B20 = 1;
+    g_cast_done = 1;
     rcefResetCasterMotion();
     rcefTaskSetSeq(t, aqua_breath_task_end_seq);
 }

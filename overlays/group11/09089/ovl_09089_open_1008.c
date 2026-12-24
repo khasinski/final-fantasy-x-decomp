@@ -5,15 +5,15 @@
 #include "common.h"
 #include "externs.h"
 
-extern char D_01B02B78[];
+extern char g_msg_part_close[];
 
-extern int func_01B020A0(const char *, int);
+extern int effect_debug_log(const char *, int);
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
 int spring_part_close(void *o)
 {
-    func_01B020A0(D_01B02B78, D_01B008B0);
-    g_PppCurrentHeapMgr = D_01B005F8;
+    effect_debug_log(g_msg_part_close, g_effect_frame);
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     _pppAllFreePObject(o);
     return 1;
 }

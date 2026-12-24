@@ -24,11 +24,11 @@ typedef struct {
 } PoolNodeBC80;
 
 extern void *g_PppCurrentHeapMgr;
-extern PoolNodeBC80 g_pool_bc80[1023];
+extern PoolNodeBC80 g_list_node_pool[1023];
 extern u16 g_bc80_free;
 extern u16 g_bc80_used;
 
-extern void fn_00267530(ObjBB60 *);
+extern void _pppAllFreePObject(ObjBB60 *);
 extern void effect_list_remove(ListBB60 *, ObjBB60 *);
 extern ObjBB60 *effect_list_iter_get(ListBB60 *);
 extern void effect_list_iter_next(ListBB60 *);
@@ -42,7 +42,7 @@ s32 particle_mgr_free_all(ObjBB60 *a0) {
     s1->f08 = s1->f00;
     while ((s0 = effect_list_iter_get(s1)) != 0) {
         g_PppCurrentHeapMgr = a0;
-        fn_00267530(s0);
+        _pppAllFreePObject(s0);
         cnt++;
         s0->f124 &= 0x7FFF;
         effect_list_remove(s1, s0);
@@ -82,7 +82,7 @@ void particle_apply_damage_no_motion(ObjBB60 *a0) {
 }
 
 void effect_list_pool_init(void) {
-    PoolNodeBC80 *p = g_pool_bc80;
+    PoolNodeBC80 *p = g_list_node_pool;
     s32 i;
     for (i = 0; i < 1023; i++) {
         p->f08 = 0;

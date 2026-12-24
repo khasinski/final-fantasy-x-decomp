@@ -25,17 +25,17 @@ typedef struct {
     u8 d;
 } MsgC1E0;
 
-extern u8 g_sym_0688;
-extern u8 g_sym_0a60[];
-extern u8 g_sym_0b00[];
-extern u8 g_sym_0b30[];
-extern u8 g_sym_12e0[];
+extern u8 g_target_ids;
+extern u8 g_task_tag[];
+extern u8 g_caster_pos[];
+extern u8 g_caster_rot[];
+extern u8 g_summoner_ego_chr[];
 
 extern void energy_ray_short_scene_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoLookAng_init(void *);
-extern void fn_01b0c1e0(void *);
+extern void EgoChr_init(void *);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
@@ -45,13 +45,13 @@ DEF_CALL3(EgoTask_init)
 DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL4(EgoLookAng_init)
 
-static __inline__ void call_fn_01b0c1e0(void *a, void *b, s32 c, u8 d) {
+static __inline__ void call_EgoChr_init(void *a, void *b, s32 c, u8 d) {
     MsgC1E0 m;
     m.a = a;
     m.b = b;
     m.c = c;
     m.d = d;
-    fn_01b0c1e0(&m);
+    EgoChr_init(&m);
 }
 
 void energy_ray_short_scene_start(Obj66E0 *s0) {
@@ -67,18 +67,18 @@ void energy_ray_short_scene_start(Obj66E0 *s0) {
     msg.p[2] = s0;
     EgoTask_init(&msg);
 
-    msg.p[0] = g_sym_0a60;
+    msg.p[0] = g_task_tag;
     msg.p[1] = s0;
     EgoTaskTag_push_back(&msg);
 
     s0->f1C = 0;
     msg.p[0] = s0->f20;
-    msg.p[1] = g_sym_0b30;
+    msg.p[1] = g_caster_rot;
     msg.p[2] = g_sym_0cb0;
-    msg.p[3] = g_sym_0b00;
+    msg.p[3] = g_caster_pos;
     EgoLookAng_init(&msg);
 
-    p12e0 = g_sym_12e0;
+    p12e0 = g_summoner_ego_chr;
     p0a78 = g_sym_0a78;
     {
         float f01 = 0.1f;
@@ -95,10 +95,10 @@ void energy_ray_short_scene_start(Obj66E0 *s0) {
     msg.c.b = p0a78;
     msg.c.c = 1;
     msg.c.d = 0;
-    fn_01b0c1e0(&msg.c);
+    EgoChr_init(&msg.c);
     msg.c.a = p12e0 + 0xA0;
     msg.c.b = p0a78;
-    msg.c.c = g_sym_0688;
+    msg.c.c = g_target_ids;
     msg.c.d = 0;
-    fn_01b0c1e0(&msg.c);
+    EgoChr_init(&msg.c);
 }

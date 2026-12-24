@@ -19,7 +19,7 @@ void reels_attack_throw_step(EffectScript *arg0) {
     EffectVec *positionPtr;
     P8Task *task;
 
-    s = D_01B0B398;
+    s = g_scene;
     sub = &s->bounce;
 
     if (sub->delay > 0) {

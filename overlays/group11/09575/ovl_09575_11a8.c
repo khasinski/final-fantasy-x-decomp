@@ -3,28 +3,28 @@
 
 #include "ovl_resident.h"
 #include "p6_overlay.h"
-extern u8 D_01B93DE0[];
-extern Oef2Hdr D_01B047B0;
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B00630[];
-extern u8 D_01B006A8[];
-extern u8 D_01B008D0[];
-extern u8 D_01B009E0[];
+extern u8 g_work_mem[];
+extern Oef2Hdr g_effect_oef2_data;
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_motion_177_effect_timeline[];
+extern u8 g_motion_185_effect_timeline[];
+extern u8 g_motion_177_tt_scene[];
+extern u8 g_motion_185_tt_scene[];
 
-extern u8 *D_01B00748;
-extern u8 *D_01B0074C;
-extern int D_01B00750;
-extern Oef2Hdr *D_01B00754;
-extern void *D_01B00758;
-extern void *D_01B0075C;
-extern HeapCfg *D_01B00760;
-extern HeapMgr D_01B00768;
-extern int D_01B008A4;
-extern struct Chr *D_01B008A8;
-extern int D_01B008AC;
-extern struct Chr *D_01B008B0;
-extern int D_01B008B4;
-extern int D_01B008BC;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern void *g_beam_sound_cue;
+extern void *g_hit_sound_cue;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_caster_id;
+extern struct Chr *g_caster_chr;
+extern int g_target_id;
+extern struct Chr *g_target_chr;
+extern int g_caster_motion_variant;
+extern int g_death_inflicted;
 
 extern int MsGetMotionNum(int);
 extern void timed_effect_ring_init_quiet(void *, void *, int);
@@ -36,9 +36,9 @@ static __inline__ void load_se(void **dst, void *res, int idx)
 
 static __inline__ void init_resources(int id, Oef2Hdr **resource_slot, u8 **work1_slot, int *id_slot)
 {
-    *resource_slot = &D_01B047B0;
-    *work1_slot = D_01B93DE0;
-    D_01B0074C = D_01B93DE0 + 0x80000;
+    *resource_slot = &g_effect_oef2_data;
+    *work1_slot = g_work_mem;
+    g_ppp_packet_buf = g_work_mem + 0x80000;
     *id_slot = id;
 }
 
@@ -49,33 +49,33 @@ int blaster_init(int a0)
     u8 *p;
     int v;
 
-    init_resources(a0, &D_01B00754, &D_01B00748, &D_01B00750);
-    op_oef2_set2((char *)D_01B00754);
-    op_oef2_tex_clut_cue_multi(D_01B00754, 0, 1000, 0x2000);
-    op_oef2_sound_cue_multi(D_01B00754, 0, 1000, 0x2000);
-    load_se(&D_01B00758, D_01B00754, 0);
-    load_se(&D_01B0075C, D_01B00754, 1);
-    D_01B00760 = op_oef2_a_get(D_01B00754, 8, 0);
-    _pppInitData(D_01B00760, D_01B00040);
-    pppInitEnv(&D_01B00768, D_01B00760, D_01B00748, 0x80000);
-    BindParticleResources(&D_01B00768, D_01B00760);
-    D_01B008A4 = MsGetEff2Chr(D_01B00750);
-    D_01B008A8 = MsGetChrHandle(D_01B008A4);
-    p = MsGetTargetList(D_01B00750, &sp00);
-    D_01B008AC = *p;
-    D_01B008B0 = MsGetChrHandle(D_01B008AC);
-    v = MsGetMotionNum(D_01B008A4);
+    init_resources(a0, &g_effect_oef2, &g_particle_heap_buf, &g_effect_id);
+    op_oef2_set2((char *)g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    load_se(&g_beam_sound_cue, g_effect_oef2, 0);
+    load_se(&g_hit_sound_cue, g_effect_oef2, 1);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    g_caster_id = MsGetEff2Chr(g_effect_id);
+    g_caster_chr = MsGetChrHandle(g_caster_id);
+    p = MsGetTargetList(g_effect_id, &sp00);
+    g_target_id = *p;
+    g_target_chr = MsGetChrHandle(g_target_id);
+    v = MsGetMotionNum(g_caster_id);
     if (v == 0xB1) {
-        D_01B008B4 = 0;
+        g_caster_motion_variant = 0;
     } else if (v == 0xB9) {
-        D_01B008B4 = 1;
+        g_caster_motion_variant = 1;
     }
-    if (D_01B008B4 == 0) {
-        timed_effect_ring_init_quiet(D_01B008D0, D_01B00630, 5);
+    if (g_caster_motion_variant == 0) {
+        timed_effect_ring_init_quiet(g_motion_177_tt_scene, g_motion_177_effect_timeline, 5);
     } else {
-        timed_effect_ring_init_quiet(D_01B009E0, D_01B006A8, 5);
+        timed_effect_ring_init_quiet(g_motion_185_tt_scene, g_motion_185_effect_timeline, 5);
     }
-    MsGetDamageStatus(D_01B00750, D_01B008AC, &sp04, 0, 0, 0, 0, 0);
-    D_01B008BC = sp04 & 1;
+    MsGetDamageStatus(g_effect_id, g_target_id, &sp04, 0, 0, 0, 0, 0);
+    g_death_inflicted = sp04 & 1;
     return 1;
 }

@@ -21,8 +21,8 @@ typedef struct TrailWork {
     EgoChr *caster;             /* 0xE78 */
 } TrailWork;
 
-extern void *D_01B00048;        /* GS packet */
-extern float D_01B00960[4][4], D_01B009A0[4][4];    /* view, projection */
+extern void *g_ego_packet_ptr;        /* GS packet */
+extern float g_ego_camera_mtx[4][4], g_ego_screen_mtx[4][4];    /* view, projection */
 extern float eff_sin_t[4096];
 extern void EgoChr_get_bone_mtx(void *);
 
@@ -102,22 +102,22 @@ again:
         mat[2][3] = 0.0f;
         draw.matrix = draw.secondMatrix = screen;
         draw.packedParams = 0;
-        draw.packet = D_01B00048;
+        draw.packet = g_ego_packet_ptr;
         draw.color = 0x80808000;
         for (i = 0; i < work->count; i++) {
-            sceVu0ApplyMatrix(mat[3], D_01B00960, &work->position[i]);
+            sceVu0ApplyMatrix(mat[3], g_ego_camera_mtx, &work->position[i]);
             mat[0][0] = mat[1][1] = mat[2][2] = work->velocity[i].w;
             turn.x = eff_sin_t[work->angle[i] >> 4];
             turn.y = eff_sin_t[((work->angle[i] + 0x4000) >> 4) & 0xFFF];
             OVL_ROTATE_XY(mat, &turn);
-            sceVu0MulMatrix(screen, D_01B009A0, mat);
+            sceVu0MulMatrix(screen, g_ego_screen_mtx, mat);
             step_sprite_animation(&work->frames[i], work->animation, &draw, 0);
             work->position[i].x += work->velocity[i].x;
             work->position[i].y += work->velocity[i].y;
             work->position[i].z += work->velocity[i].z;
             work->velocity[i].y += 0.03f;
         }
-        D_01B00048 = draw.packet;
+        g_ego_packet_ptr = draw.packet;
         break;
     case 10000:
         ego_task_unlink(call->task);

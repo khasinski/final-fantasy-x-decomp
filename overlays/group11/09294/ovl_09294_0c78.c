@@ -8,11 +8,11 @@ typedef struct {
     int count;
 } Ovl09294Hdr;
 
-extern Ovl09294Hdr g_04d8;
-extern P8CharacterPath g_6a40[];
-extern P8Motion g_6a18;
-extern int g_7f84;
-extern P8PppMgr g_7ba8;
+extern Ovl09294Hdr g_targets;
+extern P8CharacterPath g_chr_paths[];
+extern P8Motion g_caster_motion_seq;
+extern int g_ppp_packet_buf;
+extern P8PppMgr g_particle_mgr;
 extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
@@ -29,14 +29,14 @@ void thwack_main_task(P8Task *task)
     int r1;
 
     ok = 1;
-    for (i = 0; i < g_04d8.count + 1; i++) {
-        if (!(g_6a40[i].flags & P8_PATH_COMPLETE)) {
+    for (i = 0; i < g_targets.count + 1; i++) {
+        if (!(g_chr_paths[i].flags & P8_PATH_COMPLETE)) {
             ok = 0;
             break;
         }
     }
-    r0 = effect_motion_seq_update(&g_6a18);
-    r1 = particle_mgr_update(&g_7ba8, g_7f84);
+    r0 = effect_motion_seq_update(&g_caster_motion_seq);
+    r1 = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     if (r1 == 1 && ok == 1 && r0 == 1) {
         SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
@@ -55,7 +55,7 @@ void thwack_path_dust_cb(P8CharacterPath *arg)
         return;
     }
     MsGetChrPos(arg->characterId, pos);
-    shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&g_7ba8, 3));
+    shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 3));
     p->position[0] = pos[0];
     p->position[1] = pos[1] - 4.0f;
     p->position[2] = pos[2];

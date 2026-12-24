@@ -21,7 +21,7 @@ void geosgano_collapse_debris_start(OvlA_09418_01b040c8 *a0) {
     arg.p08 = a0;
     EgoTask_init(&arg);
 
-    arg.p00 = &D_01B00B40;
+    arg.p00 = &g_task_tag;
     arg.p04 = a0;
     EgoTaskTag_push_back(&arg);
 

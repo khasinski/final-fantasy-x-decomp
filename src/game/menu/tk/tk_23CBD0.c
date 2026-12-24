@@ -1019,7 +1019,7 @@ void MenuSaveLoad_Reset(int v) {
 extern s32 g_AtelCardSlotUsedMask[];
 extern u8 g_TkMenuSaveSlotUsedKB[];
 extern McTblGetDir g_TkMenuMcDirInfo;
-extern s32 D_0032648C;
+extern s32 g_TkMenuSaveIconSize;
 extern s32 g_TkMenuMcFileHandle;
 extern s32 g_TkMenuMcFreeKB;
 extern s32 g_TkMenuMcFormatState;
@@ -1070,7 +1070,7 @@ loop:
         if (res2 > 0) {
             g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] += ((u32)g_TkMenuMcDirInfo.size + 0x3FF) / 1024;
             g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] += 1;
-            g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] += (D_0032648C + 0x3FF) / 1024;
+            g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] += (g_TkMenuSaveIconSize + 0x3FF) / 1024;
             g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] += 4;
             if (g_TkMenuMcDirInfo.size == sizeof(SaveFile)) {
                 g_TkMenuSaveScanState = 3;
@@ -2018,7 +2018,7 @@ loop:
 
         if (r == 1) {
             if (res > 0) {
-                if ((g_TkMenuMcDirInfo.size + 0x3FF) / 1024 == (D_0032648C + 0x3FF) / 1024) {
+                if ((g_TkMenuMcDirInfo.size + 0x3FF) / 1024 == (g_TkMenuSaveIconSize + 0x3FF) / 1024) {
                     *state = 0x4D;
                     st = 0x4D;
                     goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -2074,7 +2074,7 @@ loop:
         break;
     }
     case 0x49: {
-        int sz = D_0032648C;
+        int sz = g_TkMenuSaveIconSize;
         int r = MenuSave_McWrite(g_TkMenuMcFileHandle, (void *)0x01D60000, sz);
 
         if (r == 0) {

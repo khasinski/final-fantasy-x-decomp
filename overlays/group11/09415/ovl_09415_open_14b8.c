@@ -1,20 +1,20 @@
 #include "particle_runtime.h"
 
-extern int D_01B00594;
-extern HeapCfg *D_01B005B0;
-extern HeapMgr D_01B005B8;
-extern Slot80 D_01B008F0[];
-extern char D_01B02928[];
+extern int g_effect_frame;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_landsplash_parts[];
+extern char g_msg_landsplash_init[];
 
-extern int func_01B01CA8(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int sahagin_dive_landsplash_init(Slot80 *p)
 {
-    int idx = p - D_01B008F0;
+    int idx = p - g_landsplash_parts;
 
-    func_01B01CA8(D_01B02928, D_01B00594);
-    g_PppCurrentHeapMgr = &D_01B005B8;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005B0->parts, 0), 1);
+    effect_debug_log(g_msg_landsplash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     if (idx == 0) {
         p->pose.position.x = -102.213264f;
         p->pose.position.y = -120.44088f;

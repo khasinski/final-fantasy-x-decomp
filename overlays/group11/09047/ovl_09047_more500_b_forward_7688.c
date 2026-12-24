@@ -1,9 +1,9 @@
 #include "common.h"
 
 /* Scene-node forwarding methods, compiled with -O0. */
-void func_01B078C8(void *);
+void EgoVec_visit(void *);
 
-void func_01B07688(void *arg)
+void EgoVec_visit_thunk(void *arg)
 {
-    func_01B078C8(arg);
+    EgoVec_visit(arg);
 }

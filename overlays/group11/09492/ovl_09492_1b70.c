@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern const P8MotCmd D_01B00590[];
+extern const P8MotCmd g_dash_motion_cmds[];
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float vec3_distance(float *, float *);
@@ -17,7 +17,7 @@ void slice_dice_dash_setup(TargetMotion_09492 *motion)
         copy_vec4_a3(motion->turnRotation, motion->targetRotation);
         motion->turnFrames = 6;
         motion->alternateSide = 1;
-        effect_motion_seq_init(-1, &D_01B09078, D_01B00590);
+        effect_motion_seq_init(-1, &g_motion_seq, g_dash_motion_cmds);
     }
     effect_target_get_pos(-1, position, 0);
     frames = (int)(vec3_distance(position, motion->destination) / 3.5f);

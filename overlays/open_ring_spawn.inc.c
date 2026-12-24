@@ -60,9 +60,9 @@ void OPEN_RING_SPAWN_FN(RcefObj *o, float ang, int idx, int count)
     v0[3] = 0.0f;
 #ifdef OPEN_RING_USE_POS_P
     pos_p = pos;
-    rcefGetChrElemPos(D_00313CB0.caster, OPEN_RING_BONE, v0, pos_p);
+    rcefGetChrElemPos(g_RcefMainCtx.caster, OPEN_RING_BONE, v0, pos_p);
 #else
-    rcefGetChrElemPos(D_00313CB0.caster, OPEN_RING_BONE, v0, pos);
+    rcefGetChrElemPos(g_RcefMainCtx.caster, OPEN_RING_BONE, v0, pos);
 #endif
     rng_k = 4.6566128730773926e-10f;
     {
@@ -110,7 +110,7 @@ void OPEN_RING_SPAWN_FN(RcefObj *o, float ang, int idx, int count)
     o->rgba[2] = one_f;
     o->rgba[3] = 0.4f;
     o->task.frame[o->task.sp].arg1 = idx;
-    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
 }
 
 #ifndef OPEN_RING_CUSTOM_STEP
@@ -124,14 +124,14 @@ void OPEN_RING_STEP_FN(W3Task *t)
 
     ang = rcefLerp(1, OPEN_RING_ANG_TBL[2], OPEN_RING_ANG_TBL[1], (float)OPEN_RING_FRAME / 38.0f);
     if (OPEN_RING_FRAME == 0) {
-        rcefMainCreateTask(&D_00313CB0, OPEN_RING_START_FN);
+        rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_START_FN);
     }
-    o = rcefMainCreateTask(&D_00313CB0, OPEN_RING_PARTICLE_FN);
+    o = rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_PARTICLE_FN);
     OPEN_RING_SPAWN_FN(o, ang, 0, 2);
     if ((OPEN_RING_FRAME & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);
         VEC3_COPY(vel, o->vel);
-        o = rcefMainCreateTask(&D_00313CB0, OPEN_RING_TRAIL_FN);
+        o = rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_TRAIL_FN);
         o->pos[0] = pos[0];
         o->pos[1] = pos[1];
         o->pos[2] = pos[2];
@@ -143,7 +143,7 @@ void OPEN_RING_STEP_FN(W3Task *t)
         o->vel[3] = 0.0f;
     }
     for (i = 1; i < 2; i++) {
-        RcefObj *o3 = rcefMainCreateTask(&D_00313CB0, OPEN_RING_PARTICLE_FN);
+        RcefObj *o3 = rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_PARTICLE_FN);
         OPEN_RING_SPAWN_FN(o3, ang, i, 2);
     }
     OPEN_RING_FRAME++;

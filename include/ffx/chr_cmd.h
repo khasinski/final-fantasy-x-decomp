@@ -43,7 +43,7 @@ void Ch_InitCircleTable(void);
 void Sg_PcWrite(s32 *p, s32 a1, s32 a2);
 extern s32 (*g_CdReadSyncFunc)(void);
 extern SgDBuffDc g_SgDBuffDc;
-extern s32 D_00307F2C;
+extern s32 g_SgFrameCount;
 extern s32 g_SgMemRtAddr;
 extern u8 g_SgAccClearMode;
 extern u8 g_SgAccClearR;
@@ -69,7 +69,7 @@ extern u8 g_SgFilterCmd;
 extern struct R0Blk *g_SgMemMoveCur;
 extern s32 g_SgMemGetTmpRtAddr;
 extern struct R0Blk *g_SgMemMoveHeapStart;
-extern void *D_0030893C;
+extern void *g_TkMapInfo;
 extern u8 g_SgMemSrcPath[];
 extern s32 g_SgCaptureGuiHide;
 extern u8 g_SgIdEffectTables[];
@@ -98,7 +98,7 @@ extern struct FxSlot g_SgFlashCmd; /* g_SgFxSlots[2] */
 typedef struct { u8 text[0x40]; } SgMapName; /* path parts entered in the map selection (Sg_MapGetName) */
 extern SgMapName g_SgMapNames[];
 extern SgMapName g_SgMapDirNames[];
-extern s32 D_00580E70;
+extern s32 g_TkCycleStepCount;
 u8 AtelGetVoicePan(void);
 u8 AtelGetVagStreamVolume(void);
 void SndStartStream2(s32 a, s32 b);
@@ -138,13 +138,13 @@ void SndMusicMuteSet(s32 a, s32 b);
 void Ch_BlkDispose(ChrParam *r);
 void AtelDrawNoTrans(void);
 void TkInitPadAndEventJump(void);
-extern sptr D_00580E00;
+extern sptr g_SgVtexTable;
 extern s32 g_SgMemAlignMask;
 extern s32 g_ChrShadowDirAngle;
 extern s32 g_ChrShadowDirElev;
 extern DmaChannel *dmaGif;
-extern sptr D_00580E00;
-extern sptr D_00580E04;
+extern sptr g_SgVtexTable;
+extern sptr g_SgNormTable;
 extern u_long128 D_00580DF0;
 extern s32 g_SgMenuPendingId;
 extern s32 g_SgIdColorBySurface;
@@ -206,7 +206,7 @@ extern s32 g_SgMainPrevCount;
 
 /* DEBT(TYPE): callers assume an integer result for register allocation.
  * The assembly routine stores both addresses and leaves v0 unspecified. */
-int func_00123878(Vec4 *positions, Vec4 *normals);
+int sg_setvtex_and_normal(Vec4 *positions, Vec4 *normals);
 void Ch_EffectPacketStorePoly(EffectVtx *a, EffectVtx *b, EffectVtx *c, int count);
 
 void SG_StepChannels(Chr *chr, int mode);

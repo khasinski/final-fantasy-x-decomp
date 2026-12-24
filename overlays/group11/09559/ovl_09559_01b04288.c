@@ -2,8 +2,8 @@
 #include "scene_camera.h"
 
 #include "ovl_resident.h"
-extern char D_01B0B4D0[];
-extern char D_01B0B6F0[];
+extern char g_kacam_file_name[];
+extern char g_msg_illegal_proj_camera_sts[];
 
 void effect_debug_error_screen(int, const char *, int);
 float curve_blend_5pt(float, float, float, float, float, float);
@@ -27,8 +27,8 @@ void effect_camera_depth_step_checked(CameraDepth *a0, float *a1) {
             effect_camera_depth_step_table_eased(a0, a1);
             break;
         default:
-            printf(D_01B0B6F0, a0->mode);
-            effect_debug_error_screen(14, D_01B0B4D0, 0x723);
+            printf(g_msg_illegal_proj_camera_sts, a0->mode);
+            effect_debug_error_screen(14, g_kacam_file_name, 0x723);
             break;
     }
 }

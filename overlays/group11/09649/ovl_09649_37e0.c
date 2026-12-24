@@ -7,9 +7,9 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern ParticleScene9649 *D_01B0B1F8;
+extern ParticleScene9649 *g_scene_work;
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B10960;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 extern void effect_targets_get_center_pos(float *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
@@ -20,7 +20,7 @@ void hellfire_rising_embers_update(void) {
     float v0[4];
     float v1[4];
     float v2[4];
-    ParticleScene9649 *scene = D_01B0B1F8;
+    ParticleScene9649 *scene = g_scene_work;
     s32 i;
 
     v2[0] = 0.0f;
@@ -35,7 +35,7 @@ void hellfire_rising_embers_update(void) {
             break;
         }
         {
-            ShapeAnimation *animation = op_oef2_a_get(&D_01B10960, 9, 1);
+            ShapeAnimation *animation = op_oef2_a_get(&g_effect_oef2_data, 9, 1);
             shape_player_init(&p->animation, animation);
         }
         sceVu0UnitMatrix(mat);
@@ -67,7 +67,7 @@ void hellfire_rising_embers_update(void) {
             break;
         }
         {
-            ShapeAnimation *animation = op_oef2_a_get(&D_01B10960, 9, 0);
+            ShapeAnimation *animation = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
             shape_player_init(&p->animation, animation);
         }
         sceVu0UnitMatrix(mat);

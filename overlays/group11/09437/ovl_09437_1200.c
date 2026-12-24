@@ -10,7 +10,7 @@ typedef struct {
     u8 pad0[0x60];
 } GsLoadImage_09437;
 
-extern void *D_01B0A5F4;
+extern void *g_framebuffer_save_buf;
 
 extern int sceGsSetDefLoadImage(GsLoadImage_09437 *, short, short, short, short, short, short, short);
 extern int sceGsExecLoadImage(GsLoadImage_09437 *, void *);
@@ -20,11 +20,11 @@ void effect_framebuffer_restore(void) {
     DmaChannel *ch;
     Qword *p;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefLoadImage(&img, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
-    sceGsExecLoadImage(&img, D_01B0A5F4);
-    func_002DA610(0, 0);
+    sceGsExecLoadImage(&img, g_framebuffer_save_buf);
+    sceGsSyncPath(0, 0);
 
     ch = sceDmaGetChan(2);
 
@@ -42,7 +42,7 @@ void effect_framebuffer_restore(void) {
     p->d[1] = 0x3FULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -70,7 +70,7 @@ void effect_framebuffer_restore(void) {
     p->d[1] = 0x3BULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -112,5 +112,5 @@ void effect_framebuffer_restore(void) {
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

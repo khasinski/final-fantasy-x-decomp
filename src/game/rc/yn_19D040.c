@@ -121,7 +121,7 @@ float *Yn_SeaGetUvSpd(void)
     return 0;
 }
 
-void func_0019D258(void)
+void Yn_SeaWaveOn(void)
 {
     YnSeaWork *obj;
 
@@ -131,7 +131,7 @@ void func_0019D258(void)
     }
 }
 
-void func_0019D288(void)
+void Yn_SeaWaveOff(void)
 {
     YnSeaWork *obj;
 

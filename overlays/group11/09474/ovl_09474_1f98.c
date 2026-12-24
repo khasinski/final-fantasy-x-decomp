@@ -6,11 +6,11 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern u8 *D_01B0A480;
-extern s32 D_01B0A414;
-extern s32 D_01B0A434;
-extern s32 D_01B0A454;
-extern s32 D_01B0A474;
+extern u8 *g_scene;
+extern s32 g_yuna_motion_seq_done;
+extern s32 g_caster_motion_seq_done;
+extern s32 g_daigoro_motion_seq_done;
+extern s32 g_gate_motion_seq_done;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_yaw(s32);
@@ -26,7 +26,7 @@ void yojimbo_summon_init_state(void) {
     u8 *s;
     float *v1_p;
 
-    s = D_01B0A480;
+    s = g_scene;
     effect_target_get_pos(0, v0, 0);
     copy_vec(s + 0xCD0, v0);
     v1[0] = 0.0f;
@@ -52,17 +52,17 @@ void yojimbo_summon_init_state(void) {
 
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
-    func_0029A878();
+    op_et_notice3_origin_off();
 
     *(s32 *)(s + 0xEDC) = 0;
     *(float *)(s + 0xEC8) = v1[1];
     *(float *)(s + 0xEC4) = 0.0f;
     {
         s32 one = 1;
-        D_01B0A414 = one;
-        D_01B0A434 = one;
-        D_01B0A454 = one;
+        g_yuna_motion_seq_done = one;
+        g_caster_motion_seq_done = one;
+        g_daigoro_motion_seq_done = one;
         *(float *)(s + 0xEC0) = 0.0f;
-        D_01B0A474 = one;
+        g_gate_motion_seq_done = one;
     }
 }

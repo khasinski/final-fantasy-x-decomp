@@ -18,14 +18,14 @@ typedef struct FireFuryBurst {
     EgoSe se;                   /* 0xB24 */
 } FireFuryBurst;
 
-extern float g_378[];           /* time of each explosion */
-extern int g_38c;
-extern EgoIVec g_510;           /* default rotation */
-extern EgoStdMat g_540;         /* world */
-extern EgoNode g_768;           /* parent of the transforms */
-extern EgoNode g_788;           /* parent of the drawn objects */
-extern struct HeapMgr g_fe70;
-extern EgoPartRes *g_fe9c;
+extern float g_burst_times_sec[];           /* time of each explosion */
+extern int g_caster_id;
+extern EgoIVec g_root_rot;           /* default rotation */
+extern EgoStdMat g_root_mat;         /* world */
+extern EgoNode g_scene_root;           /* parent of the transforms */
+extern EgoNode g_effect_root;           /* parent of the drawn objects */
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern void EgoSe_detach(void *);
 extern void EgoSe_free(void *);
@@ -51,11 +51,11 @@ void fire_fury_burst_task(EgoTaskCall *call)
     burst->time += 1.0f / 30.0f;
     switch (burst->state) {
     case 0:
-        if (burst->time >= g_378[burst->index]) {
+        if (burst->time >= g_burst_times_sec[burst->index]) {
             if (burst->index == 2) {
-                MsSetDamage(g_38c, burst->target->id, 32);
+                MsSetDamage(g_caster_id, burst->target->id, 32);
             }
-            ego_vec_init(&burst->positions[burst->index], &g_768);
+            ego_vec_init(&burst->positions[burst->index], &g_scene_root);
             burst->positions[burst->index].v.x = (frnd() - 1.0f) * 8.0f - 4.0f;
             burst->positions[burst->index].v.y = 2.5f - (frnd() - 1.0f) * 7.0f;
             burst->positions[burst->index].v.z = (frnd() - 1.0f) * 8.0f - 4.0f;
@@ -63,15 +63,15 @@ void fire_fury_burst_task(EgoTaskCall *call)
             sceVu0AddVector(&burst->positions[burst->index].v, &burst->positions[burst->index].v, &burst->center.v);
             burst->positions[burst->index].v.w = 1.0f;
 
-            ego_vec_init(&burst->scales[burst->index], &g_768);
+            ego_vec_init(&burst->scales[burst->index], &g_scene_root);
             burst->scales[burst->index].v.x = 1.0f;
             burst->scales[burst->index].v.y = 1.0f;
             burst->scales[burst->index].v.z = 1.0f;
             sceVu0ScaleVector(&burst->scales[burst->index].v, &burst->scales[burst->index].v, burst->size);
             burst->scales[burst->index].v.w = (frnd() - 1.0f) * 0.6f + 0.9f;
-            ego_std_mat_init(&burst->transforms[burst->index], &g_768, &g_540, &burst->positions[burst->index], &g_510,
+            ego_std_mat_init(&burst->transforms[burst->index], &g_scene_root, &g_root_mat, &burst->positions[burst->index], &g_root_rot,
                              &burst->scales[burst->index]);
-            ego_part_init(&burst->parts[burst->index], &g_788, &burst->transforms[burst->index], g_fe9c, &g_fe70, 0);
+            ego_part_init(&burst->parts[burst->index], &g_effect_root, &burst->transforms[burst->index], g_particle_cfg, &g_particle_heap_mgr, 0);
 
             if (++burst->index >= 4) {
                 burst->state++;

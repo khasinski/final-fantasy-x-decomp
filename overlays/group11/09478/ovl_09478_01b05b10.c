@@ -1,9 +1,9 @@
 #include "paired_scene.h"
 
-extern Scene9478 *D_01B102F0;
+extern Scene9478 *g_scene;
 extern int effect_chr_load_poll(int);
 
 int zanmato_poll_prop(void)
 {
-    return effect_chr_load_poll(D_01B102F0->resourceId) == 1;
+    return effect_chr_load_poll(g_scene->resourceId) == 1;
 }

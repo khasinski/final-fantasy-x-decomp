@@ -2,7 +2,7 @@
 
 /* F3 TU rank 448. */
 
-int func_01B02D78(void)
+int effect_stub_return_1(void)
 {
     return 1;
 }

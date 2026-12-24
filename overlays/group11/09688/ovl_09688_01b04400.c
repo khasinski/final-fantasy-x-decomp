@@ -17,7 +17,7 @@ void reels_elem_ball_flight_task_underwater(P8Task *a0)
     float m00[4][4];
     float v40[4];
     SceneMotion *ent = a0->arg.work;
-    TrailGroup *sub = &D_01B0DCA8->subA;
+    TrailGroup *sub = &g_scene->subA;
     SeededTrail *trail = &ent->trail;
 
     if (ent->remaining > 0) {
@@ -38,7 +38,7 @@ void reels_elem_ball_flight_task_underwater(P8Task *a0)
         if (ent->remaining == 0) {
             s32 mode;
             reels_elem_hit_start_with_se(ent, ent->rotation, sub->mode);
-            particle_mgr_free(&D_01B0DBE0, &ent->object);
+            particle_mgr_free(&g_particle_mgr, &ent->object);
             mode = sub->mode;
             if (mode == 0) {
                 ent->remaining--;

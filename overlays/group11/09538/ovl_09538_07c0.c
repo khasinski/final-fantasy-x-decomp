@@ -6,16 +6,16 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern void particle_apply_damage(P8PObj *);
-extern P8SeqCmd g_ovl_dat_0360[];
-extern P8MotCmd g_ovl_dat_0378[];
+extern P8SeqCmd g_hit_sound_cmds[];
+extern P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_ovl_info;
-extern P8Motion g_ovl_dat_41f8;
-extern void *g_ovl_ptr_5560;
-extern void *g_ovl_ptr_5564;
+extern P8Motion g_caster_motion_seq;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
+extern P8PObj g_hit_particles[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(signed char *);
@@ -39,12 +39,12 @@ int blizzard_fury_scene_init(void)
     P8PObj *ctx;
     int d;
 
-    g_ovl_ptr_5564 = p + 0x40000;
-    g_ovl_ptr_5560 = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5560, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_pick_weighted_hits(order);
-    ctx = g_ovl_ctx;
+    ctx = g_hit_particles;
     effect_target_get_yaw(-1);
     for (i = 0; i < g_ovl_info.total; i++) {
         int idx = order[i];
@@ -55,13 +55,13 @@ int blizzard_fury_scene_init(void)
         effect_target_get_pos(idx, &ctx->trans.v.x, 5);
         ctx->param.chr = effect_target_get_chr_id(idx);
         hit = (P8HitSound *)(p + 0x140000) + i;
-        effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_0360);
+        effect_sound_seq_init(&hit->sound, g_ovl_res, g_hit_sound_cmds);
         ctx->attachment = &hit->sound;
         ctx++;
     }
     d = delay - 15;
-    g_ovl_dat_0378[0].arg = d;
-    effect_motion_seq_init(-1, &g_ovl_dat_41f8, d > 0 ? &g_ovl_dat_0378[0] : &g_ovl_dat_0378[1]);
+    g_caster_motion_cmds[0].arg = d;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, d > 0 ? &g_caster_motion_cmds[0] : &g_caster_motion_cmds[1]);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

@@ -12,9 +12,9 @@
 extern char g_ReadDebugSrcFileName[];
 extern char g_ReadDebugAssertFdValid[];
 
-/* initializer of a local 3-pointer table, D_00573F88 = { D_00370918, g_pppScreenMatrix, g_pppCameraMatrix } */
+/* initializer of a local 3-pointer table, g_pppPropOpsAndMatrixPtrs = { g_pppPropOpsFull, g_pppScreenMatrix, g_pppCameraMatrix } */
 typedef struct PtrTab3 { void *p[3]; } PtrTab3;
-extern PtrTab3 D_00573F88;
+extern PtrTab3 g_pppPropOpsAndMatrixPtrs;
 
 typedef struct WkfCw1C {
     u8 pad0[0xC];
@@ -75,7 +75,7 @@ extern Pt16 g_TkMenuNameEntryCursorTableNoCharIntl[];
 
 void op_et_eff_send_andsignal(int key, int b);
 
-extern int D_0036F204;
+extern int g_pppMemAllocFailed;
 extern char g_pppMemAllocErrFmt[];
 extern char g_OpEtWeaponFreeMsg[];
 typedef struct U4Id4 { u16 id; u8 pad2[2]; } U4Id4;

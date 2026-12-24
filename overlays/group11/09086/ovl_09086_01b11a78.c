@@ -13,11 +13,11 @@ typedef struct {
     u8 flags;
 } Msg11A78;
 
-extern void func_01B11C40(Msg11A78 *);
+extern void EgoIVec_visit(Msg11A78 *);
 
 void EgoAddIVec_visit(register Msg11A78 *s0)
 {
-    func_01B11C40(s0);
+    EgoIVec_visit(s0);
     if (!(s0->flags & 1)) {
         return;
     }

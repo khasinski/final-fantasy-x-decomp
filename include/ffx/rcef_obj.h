@@ -105,7 +105,7 @@ typedef struct RcefMainCtx {
     FpPdtTbl **par_tbl;         /* 0x018 */
     RcefTaskCtrl sched;          /* 0x01C (g_RcefTaskSched, 0x17C bytes) */
     s32 caster;             /* 0x198 (g_RcefMainCaster): MsGetEff2Chr(eff_id) */
-    s32 target_count;       /* 0x19C (D_00313E4C) */
+    s32 target_count;       /* 0x19C (g_RcefMainTargetCount) */
     s32 targets[8];         /* 0x1A0 */
     RcefColorTransition color; /* 0x1C0 */
     RcefShake shake;        /* 0x204 */
@@ -114,7 +114,7 @@ typedef struct RcefMainCtx {
     s32 unk23C;
 } RcefMainCtx;
 
-extern RcefMainCtx D_00313CB0;
+extern RcefMainCtx g_RcefMainCtx;
 
 void rcefWorkSetFromVf00(RcefMainCtx *ctx, const Vec4 *target, s32 duration);
 void rcefWorkSet(RcefMainCtx *ctx, const Vec4 *from, const Vec4 *to, s32 duration);

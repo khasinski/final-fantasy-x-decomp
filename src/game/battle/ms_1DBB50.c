@@ -341,7 +341,7 @@ int MsCheckLeftWindow(int id)
             BattleActionData *com = MsGetComData(cmd, 0);
             if (MsGetCommandUse(id, cmd) == 0) {
                 if (com->overdriveCost != 0) {
-                    if (c->params.overdrive >= c->params.maxOverdrive || D_003172F0.debugNoCost != 0) {
+                    if (c->params.overdrive >= c->params.maxOverdrive || btl.debugNoCost != 0) {
                         ret |= 2;
                     }
                 } else {
@@ -417,9 +417,9 @@ int MsMenuGetChrSkipCommand(int id)
 {
     int r = 0;
 
-    if (D_003172F0.menuSkipAll != 0) {
+    if (btl.menuSkipAll != 0) {
         r = 0xFF;
-    } else if (D_003172F0.menuSkipOn != 0) {
+    } else if (btl.menuSkipOn != 0) {
         r = MsGetChr(id)->params.skipCommand;
     }
     return r;
@@ -428,18 +428,18 @@ int MsMenuGetChrSkipCommand(int id)
 void MsMenuOpenTitleWindow(int a, int v)
 {
     if (TOBtlOpenSignWindow(a)) {
-        D_003172F0.titleWindowFrames = v;
-        D_003172F0.titleWindowDuration = v;
+        btl.titleWindowFrames = v;
+        btl.titleWindowDuration = v;
     }
 }
 
 void MsMenuCloseTitleWindow(int keep) {
-    if (keep != 0 && D_003172F0.titleWindowFrames > D_003172F0.titleWindowDuration - 45) {
-        D_003172F0.titleWindowFrames = 45 - (D_003172F0.titleWindowDuration - D_003172F0.titleWindowFrames);
+    if (keep != 0 && btl.titleWindowFrames > btl.titleWindowDuration - 45) {
+        btl.titleWindowFrames = 45 - (btl.titleWindowDuration - btl.titleWindowFrames);
         return;
     }
-    D_003172F0.titleWindowFrames = 0;
-    D_003172F0.titleWindowDuration = 0;
+    btl.titleWindowFrames = 0;
+    btl.titleWindowDuration = 0;
     TOBtlCloseSignWindow();
 }
 

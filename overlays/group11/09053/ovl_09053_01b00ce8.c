@@ -3,13 +3,13 @@
 #include "p7_overlay.h"
 
 void effect_task_terminate_after_delay(P8Task *);
-extern u8 D_01B05BA8[];
-extern int D_01B05E54;
-int func_01B041E8(void *a, int b);
+extern u8 g_particle_mgr[];
+extern int g_ppp_packet_buf;
+int particle_mgr_update(void *a, int b);
 
 void effect_poll_particles_and_terminate(P8Task *t)
 {
-    if (func_01B041E8(D_01B05BA8, D_01B05E54) == 1) {
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1) {
         t->arg.value = 3;
         t->top->fn = effect_task_terminate_after_delay;
     }

@@ -15,11 +15,11 @@
       "particle_mgr_init": "0x01B03888",
       "effect_script_start": "0x01B06840",
       "g_ovl_buf": "0x01B862C0",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0540": "0x01B00540",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_scene_script_code": "0x01B00540",
       "g_ovl_mgr": "0x01B06EA0",
-      "g_ovl_ptr_6ee0": "0x01B06EE0",
-      "g_ovl_ptr_6ee4": "0x01B06EE4",
+      "g_particle_heap_buf": "0x01B06EE0",
+      "g_ppp_packet_buf": "0x01B06EE4",
       "g_ovl_res": "0x01B0C680",
       "g_ovl_script": "0x01B06E40"
     },
@@ -39,7 +39,7 @@
     "syms": {
       "particle_mgr_start": "0x01B03960",
       "particle_mgr_free": "0x01B03DD0",
-      "g_ovl_ctx": "0x01B06980",
+      "g_explosion_particles": "0x01B06980",
       "g_ovl_mgr": "0x01B06EA0"
     },
     "cflags": [

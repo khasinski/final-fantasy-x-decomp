@@ -18,7 +18,7 @@ typedef struct {
     Vec *points[3];
 } Selected;
 
-extern MdcHdr *D_01B0A070;
+extern MdcHdr *g_target_mdc;
 s32 kozuka_project_target_bounds(MdcHdr *model, Matrix transform, Vec *projected, float *low, float *high);
 s32 kozuka_filter_hit_triangles(Hit *out, float *reference, float *low, float *high, Vec *projected, float radius,
                   int trim_height, int filter_angles, int cull);

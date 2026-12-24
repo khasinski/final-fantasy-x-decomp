@@ -27,28 +27,28 @@ typedef struct PPool_09420 {
     u8 pad08[0x68];
 } PPool_09420;
 
-extern float D_01B007D0[];
-extern HeapCfg *D_01B00878;
-extern HeapMgr D_01B00880;
-extern u8 D_01B01130[];
-extern u8 *D_01B01164;
-extern void *D_01B01168;
-extern void *D_01B0116C;
-extern PPool_09420 D_01B01170;
-extern PPool_09420 D_01B011E0;
-extern struct Chr *D_01B01250;
-extern int D_01B01260;
-extern int D_01B01590;
+extern float g_smoke_alpha_curve[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_smoke_draw_work[];
+extern u8 *g_smoke_shape_anim;
+extern void *g_smoke_particle_bufs;
+extern void *g_s3_smoke_particle_buf;
+extern PPool_09420 g_s0_smoke_pool;
+extern PPool_09420 g_s3_smoke_pool;
+extern struct Chr *g_tidus_chr;
+extern int g_s0_tt_scene;
+extern int g_s3_tt_scene;
 
-extern char D_01B04580[];
-extern char D_01B04590[];
-extern char D_01B045A0[];
-extern char D_01B045B0[];
-extern char D_01B045C0[];
-extern char D_01B045C8[];
+extern char g_msg_per_overflow[];
+extern char g_msg_s3_smoke_init[];
+extern char g_msg_smoke_spawn[];
+extern char g_msg_s0_smoke_init[];
+extern char g_msg_empty[];
+extern char g_msg_s2_splash_init[];
 
-int func_01B03858(char *, ...);
-void func_01B03888(char *, ...);
+int effect_debug_log(char *, ...);
+void effect_debug_error(char *, ...);
 void anim_particle_pool_init(void *, void *, int);
 void anim_particle_pool_update(void *);
 SpawnParticle_09420_u24d0 *anim_particle_pool_alloc(void *, void *);
@@ -62,7 +62,7 @@ SpawnParticle_09420_u24d0 *geosgano_spawn_smoke_particle(void *a0, void *a1, flo
     SpawnParticle_09420_u24d0 *p = anim_particle_pool_alloc(a0, a1);
 
     if (p == 0) {
-        func_01B03858(D_01B04580);
+        effect_debug_log(g_msg_per_overflow);
         return 0;
     }
     p->w34 = 0x20;
@@ -81,10 +81,10 @@ SpawnParticle_09420_u24d0 *geosgano_spawn_smoke_particle(void *a0, void *a1, flo
 
 int geosgano_s3_smoke_init(void)
 {
-    func_01B03858(D_01B04590);
-    D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
-    anim_particle_pool_init(&D_01B011E0, D_01B0116C, 100);
-    anim_particle_pool_set_forces(&D_01B011E0, 0, 0.0f, 0.0f);
+    effect_debug_log(g_msg_s3_smoke_init);
+    g_smoke_shape_anim = (u8 *)op_oef2_a_get(g_effect_oef2, 4, 0);
+    anim_particle_pool_init(&g_s3_smoke_pool, g_s3_smoke_particle_buf, 100);
+    anim_particle_pool_set_forces(&g_s3_smoke_pool, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -94,11 +94,11 @@ int geosgano_s3_smoke_update(PPool_09420 *pool)
     int i;
     SpawnParticle_09420_u24d0 *p;
 
-    Ch_ElemGetPos(D_01B01250, 0x85, 0, (struct Vec4 *)pos);
-    if (D_01B01590 < 100) {
-        p = geosgano_spawn_smoke_particle(pool, D_01B01164, pos);
+    Ch_ElemGetPos(g_tidus_chr, 0x85, 0, (struct Vec4 *)pos);
+    if (g_s3_tt_scene < 100) {
+        p = geosgano_spawn_smoke_particle(pool, g_smoke_shape_anim, pos);
         if (p == 0) {
-            func_01B03888(D_01B045A0);
+            effect_debug_error(g_msg_smoke_spawn);
         }
         p->f70 *= 0.5f;
         p->pos[0] = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
@@ -111,23 +111,23 @@ int geosgano_s3_smoke_update(PPool_09420 *pool)
     p = pool->items;
     for (i = 0; i < pool->count; i++, p++) {
         if (p->active != 0) {
-            p->f84 = (float)((double)D_01B007D0[0x20 - p->w34] * 0.0390625);
+            p->f84 = (float)((double)g_smoke_alpha_curve[0x20 - p->w34] * 0.0390625);
         }
     }
     anim_particle_pool_update(pool);
     {
-        void *tmp = D_01B00868;
-        D_01B00868 = anim_particle_pool_draw(pool, D_01B01130, tmp, 0.0f);
+        void *tmp = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, g_smoke_draw_work, tmp, 0.0f);
     }
     return 1;
 }
 
 int geosgano_s0_smoke_init(void)
 {
-    func_01B03858(D_01B045B0);
-    D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
-    anim_particle_pool_init(&D_01B01170, D_01B01168, 100);
-    anim_particle_pool_set_forces(&D_01B01170, 0, 0.0f, 0.0f);
+    effect_debug_log(g_msg_s0_smoke_init);
+    g_smoke_shape_anim = (u8 *)op_oef2_a_get(g_effect_oef2, 4, 0);
+    anim_particle_pool_init(&g_s0_smoke_pool, g_smoke_particle_bufs, 100);
+    anim_particle_pool_set_forces(&g_s0_smoke_pool, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -137,35 +137,35 @@ int geosgano_s0_smoke_update(PPool_09420 *pool)
     int i;
     SpawnParticle_09420_u24d0 *p;
 
-    Ch_ElemGetPos(D_01B01254, 0xA, 0, (struct Vec4 *)pos);
-    if (D_01B01260 < 0x235 && D_01B01260 % 5 == 0) {
-        geosgano_spawn_smoke_particle(pool, D_01B01164, pos);
+    Ch_ElemGetPos(g_monster_chr, 0xA, 0, (struct Vec4 *)pos);
+    if (g_s0_tt_scene < 0x235 && g_s0_tt_scene % 5 == 0) {
+        geosgano_spawn_smoke_particle(pool, g_smoke_shape_anim, pos);
     }
     p = pool->items;
     for (i = 0; i < pool->count; i++, p++) {
         if (p->active != 0) {
             int idx = 0x20 - p->w34;
-            p->f84 = D_01B007D0[idx];
+            p->f84 = g_smoke_alpha_curve[idx];
             if (idx >= 0x20) {
-                func_01B03888(D_01B045C0);
+                effect_debug_error(g_msg_empty);
             } else if (idx < 0) {
-                func_01B03888(D_01B045C0);
+                effect_debug_error(g_msg_empty);
             }
         }
     }
     anim_particle_pool_update(pool);
     {
-        void *tmp = D_01B00868;
-        D_01B00868 = anim_particle_pool_draw(pool, D_01B01130, tmp, 100.0f);
+        void *tmp = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, g_smoke_draw_work, tmp, 100.0f);
     }
     return 1;
 }
 
 void geosgano_splash_init(Slot80 *p)
 {
-    func_01B03858(D_01B045C8, D_01B01258);
-    g_PppCurrentHeapMgr = &D_01B00880;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 5), 1);
+    effect_debug_log(g_msg_s2_splash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 5), 1);
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.03114929982f;
     p->pose.scale[3] = 1.0f;
     p->pose.position.x = -29.0f;

@@ -21,38 +21,38 @@ typedef struct Blk176 {
     unsigned long long q[22];
 } Blk176;
 
-extern T6_PrOps D_01B00040[];
-extern int D_01B00540;
-extern int D_01B00544;
-extern int D_01B00548;
-extern float D_01B00550[][4];
-extern Blk176 D_01B01A00;
-extern u8 D_01B01AB0[];
-extern int D_01B01BB0;
-extern void *D_01B01BB4;
-extern void *D_01B01BB8;
-extern int D_01B01BBC;
-extern int D_01B01BC0;
-extern int D_01B01BC4;
-extern OefParticleSlot D_01B01BD0;
-extern OefParticleSlot D_01B01C50;
-extern OefParticleSlot D_01B01CD0[16];
-extern OefParticleSlot D_01B024D0[12];
-extern void *D_01B019B0[5];
-extern HeapMgr D_01B02AD0;
-extern u8 D_01B02B00[];
-extern u8 D_01C02B00[];
-extern int D_01D02B00;
-extern int D_01D02B04;
-extern int D_01D02B08;
-extern struct Chr *D_01D02B0C;
-extern struct Chr *D_01D02B10;
-extern float D_01D02B20[4];
-extern P49Ent D_01D02B30;
-extern P49Ent D_01D02B60[];
-extern int D_01D02BF0;
-extern HeapCfg D_01D02C10;
-extern u8 D_01D13500[];
+extern T6_PrOps g_particle_prop_ops[];
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
+extern float g_attached_part_offsets[][4];
+extern Blk176 g_gs_env_restore_packet;
+extern u8 g_fb_fade_packet[];
+extern int g_effect_id;
+extern void *g_sound_cue_0;
+extern void *g_sound_cue_1;
+extern int g_attached_part_count;
+extern int g_impact_part_count;
+extern int g_muzzle_second_part_frame;
+extern OefParticleSlot g_muzzle_first_part;
+extern OefParticleSlot g_muzzle_second_part;
+extern OefParticleSlot g_impact_parts[16];
+extern OefParticleSlot g_attached_parts[12];
+extern void *g_penance_motion_jump_table[5];
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_particle_heap_mem[];
+extern u8 g_ppp_packet_mem[];
+extern int g_effect_frame;
+extern int g_caster_id;
+extern int g_target_id;
+extern struct Chr *g_caster_chr;
+extern struct Chr *g_target_chr;
+extern float g_target_center[4];
+extern P49Ent g_caster_actor;
+extern P49Ent g_target_actors[];
+extern int g_target_count;
+extern HeapCfg g_particle_cfg_data;
+extern u8 g_effect_oef2_data[];
 extern Blk176 g_GsEnvInitPacket;
 
 void pppGetRotMatrixY(void *mtx, int angle);
@@ -104,8 +104,8 @@ void vec3_rotate_neg_yaw(float *out, int angle, float *in)
 
 void obliteration_cue_resources(void *res)
 {
-    void **p0 = &D_01B01BB4;
-    void **p1 = &D_01B01BB8;
+    void **p0 = &g_sound_cue_0;
+    void **p1 = &g_sound_cue_1;
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
@@ -174,8 +174,8 @@ void obliteration_color_scale_step(int cur, int start, int fin, int hold, int fo
 
 void effect_ot_restore_gs_env(void)
 {
-    D_01B01A00 = g_GsEnvInitPacket;
-    op_packet_add_ot_after_ppp(&D_01B01A00, 0xb, 1, 0);
+    g_gs_env_restore_packet = g_GsEnvInitPacket;
+    op_packet_add_ot_after_ppp(&g_gs_env_restore_packet, 0xb, 1, 0);
 }
 
 void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int fout, int alpha)
@@ -192,9 +192,9 @@ void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int f
     if (k != 0.0f) {
         alpha = (int)((float)alpha * k);
         base = (u8 *)Sg_GetDBuffDC(&idx);
-        q = (unsigned long long *)D_01B01AB0;
-        w = (int *)D_01B01AB0;
-        f = (float *)D_01B01AB0;
+        q = (unsigned long long *)g_fb_fade_packet;
+        w = (int *)g_fb_fade_packet;
+        f = (float *)g_fb_fade_packet;
         rec = (unsigned long long *)(((idx & 1) == 0) ? base + 0x1D0 : base + 0x60);
         q[2] = 0xE02A400000008001ULL;
         q[3] = 0x005252525216EEEEULL;
@@ -244,7 +244,7 @@ void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int f
         w[63] = 0;
         w[61] = 0x8D10;
         w[62] = 0xFFFFFF;
-        op_packet_add_ot_after_ppp(D_01B01AB0, 0x10, 1, 0);
+        op_packet_add_ot_after_ppp(g_fb_fade_packet, 0x10, 1, 0);
         effect_ot_restore_gs_env();
     }
 }
@@ -253,8 +253,8 @@ void particle_slot_start_transform(OefParticleSlot *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    g_PppCurrentHeapMgr = &D_01B02AD0;
-    _pppStartPart(&o->runtime, 0x1000, PARTICLE_PART(D_01D02C10.parts, id), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&o->runtime, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
     o->effect.rotation[0] = (int)rx;
     o->effect.rotation[1] = (int)ry;
     o->effect.position[0] = x;
@@ -271,7 +271,7 @@ void particle_slot_start_transform(OefParticleSlot *o, int id,
 }
 
 #define SHARED_FN particle_slot_update_active
-#define SHARED_S1 D_01B02AD0
+#define SHARED_S1 g_particle_heap_mgr
 #include "shared/func_01B00B28_09748.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -284,43 +284,43 @@ int obliteration_init(int eff_id)
     P49Ent *e;
     float n;
 
-    D_01B01BB0 = eff_id;
-    D_01D02B04 = MsGetEff2Chr(eff_id);
-    D_01D02B08 = *MsGetTargetList(D_01B01BB0, &targetCount);
-    D_01D02B0C = MsGetChrHandle(D_01D02B04);
-    D_01D02B10 = MsGetChrHandle(D_01D02B08);
-    obliteration_actor_init(&D_01D02B30, D_01D02B04);
-    D_01D02B20[0] = D_01D02B20[1] = D_01D02B20[2] = 0.0f;
-    list = MsGetTargetList(D_01B01BB0, &D_01D02BF0);
-    for (i = 0; i < D_01D02BF0; i++) {
-        e = &D_01D02B60[i];
+    g_effect_id = eff_id;
+    g_caster_id = MsGetEff2Chr(eff_id);
+    g_target_id = *MsGetTargetList(g_effect_id, &targetCount);
+    g_caster_chr = MsGetChrHandle(g_caster_id);
+    g_target_chr = MsGetChrHandle(g_target_id);
+    obliteration_actor_init(&g_caster_actor, g_caster_id);
+    g_target_center[0] = g_target_center[1] = g_target_center[2] = 0.0f;
+    list = MsGetTargetList(g_effect_id, &g_target_count);
+    for (i = 0; i < g_target_count; i++) {
+        e = &g_target_actors[i];
         obliteration_actor_init(e, list[i]);
-        D_01D02B20[0] += e->pos[0];
-        D_01D02B20[1] += MsGetChrGround(e->chr);
-        D_01D02B20[2] += e->pos[2];
+        g_target_center[0] += e->pos[0];
+        g_target_center[1] += MsGetChrGround(e->chr);
+        g_target_center[2] += e->pos[2];
     }
-    n = (float)D_01D02BF0;
-    D_01D02B20[0] /= n;
-    D_01D02B20[1] /= n;
-    D_01D02B20[2] /= n;
-    D_01D02B20[3] = 1.0f;
-    D_01B01BC4 = -1;
-    D_01D02B00 = 0;
-    D_01B01BC0 = 0;
-    D_01B01BBC = 0;
-    obliteration_cue_resources(D_01D13500);
-    _pppInitData(&D_01D02C10, D_01B00040);
-    pppInitEnv(&D_01B02AD0, &D_01D02C10, D_01B02B00, 0x100000);
+    n = (float)g_target_count;
+    g_target_center[0] /= n;
+    g_target_center[1] /= n;
+    g_target_center[2] /= n;
+    g_target_center[3] = 1.0f;
+    g_muzzle_second_part_frame = -1;
+    g_effect_frame = 0;
+    g_impact_part_count = 0;
+    g_attached_part_count = 0;
+    obliteration_cue_resources(g_effect_oef2_data);
+    _pppInitData(&g_particle_cfg_data, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, g_particle_heap_mem, 0x100000);
     yiRenderEnable(4);
     return 0;
 }
 
-int func_01B010A8(void)
+int effect_release_stub(void)
 {
     return 0;
 }
 
-int func_01B010B0(void)
+int effect_callback08_stub(void)
 {
     return 0;
 }
@@ -330,9 +330,9 @@ void obliteration_get_muzzle_pos(float *out, float len)
     float a[4];
     float b[4];
 
-    Ch_ElemGetPos(D_01D02B30.hnd, 0x11, 0, (struct Vec4 *)a);
-    Ch_ElemGetPos(D_01D02B30.hnd, 0x14, 0, (struct Vec4 *)b);
-    vec3_from_yaw_len(out, len, D_01D02B30.a14);
+    Ch_ElemGetPos(g_caster_actor.hnd, 0x11, 0, (struct Vec4 *)a);
+    Ch_ElemGetPos(g_caster_actor.hnd, 0x14, 0, (struct Vec4 *)b);
+    vec3_from_yaw_len(out, len, g_caster_actor.a14);
     out[0] += (a[0] + b[0]) * 0.5f;
     out[1] = (a[1] + b[1]) * 0.5f + 5.0f;
     out[2] += (a[2] + b[2]) * 0.5f;
@@ -351,19 +351,19 @@ int obliteration_update(void)
     P49Ent *e2;
     static void *keep[5] = { &&L_c0, &&L_c1, &&L_c2, &&L_c3, &&L_c4 };
 
-    if (D_01B00540 == 0) {
-        if (func_0029B830_i(D_01B01BB0) != 0) {
+    if (g_cue_done == 0) {
+        if (func_0029B830_i(g_effect_id) != 0) {
             return 0;
         }
-        D_01B00540++;
+        g_cue_done++;
     }
-    if (D_01B00544 == 0) {
-        D_01B00544 = 1;
-        MsEffectReady(D_01B01BB0, 0);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 0);
     }
-    if (D_01B00548 == 0) {
-        if (MsEffectMotionLevel(D_01B01BB0) > 0) {
-            D_01B00548 += 1;
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) > 0) {
+            g_motion_ready += 1;
         } else {
             return 0;
         }
@@ -376,17 +376,17 @@ int obliteration_update(void)
     if (g_pppUpdatePaused != 0) {
         return 0;
     }
-    if (D_01D02B00 == 0) {
-        op_oef2_se_on(D_01B01BB4, 64, 256);
-        penance_actor_set_motion(&D_01D02B30, 0xC0);
+    if (g_effect_frame == 0) {
+        op_oef2_se_on(g_sound_cue_0, 64, 256);
+        penance_actor_set_motion(&g_caster_actor, 0xC0);
     }
-    e = &D_01D02B30;
+    e = &g_caster_actor;
     for (n = 0; n < 1; n++, e++) {
         sw = e->state - 0xC0;
         if (sw >= 5) {
             continue;
         }
-        goto *D_01B019B0[sw]; /* DEBT(GOTO): computed goto jump table; switch likely original */
+        goto *g_penance_motion_jump_table[sw]; /* DEBT(GOTO): computed goto jump table; switch likely original */
     L_c0:
         if (e->cnt == e->dur) {
             penance_actor_set_motion(e, 0xC1);
@@ -394,7 +394,7 @@ int obliteration_update(void)
         continue;
     L_c1:
         if (e->cnt == 0x58) {
-            particle_slot_start_transform(&D_01B01BD0, 2, 0.0f, 0.0f, 0.0f, 0.0f,
+            particle_slot_start_transform(&g_muzzle_first_part, 2, 0.0f, 0.0f, 0.0f, 0.0f,
                 (float)(-e->a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
             penance_actor_set_motion(e, 0xC2);
         }
@@ -414,54 +414,54 @@ int obliteration_update(void)
             MsEffectEndMotion(e->chr, 0);
         }
     }
-    n = D_01D02B00 - 15;
+    n = g_effect_frame - 15;
     if ((unsigned)n < 0x58 && (unsigned)n % 7 == 0) {
-        if (D_01B01BBC < 12) {
-            t = D_01B00550[D_01B01BBC];
-            particle_slot_start_transform(&D_01B024D0[D_01B01BBC], 3,
+        if (g_attached_part_count < 12) {
+            t = g_attached_part_offsets[g_attached_part_count];
+            particle_slot_start_transform(&g_attached_parts[g_attached_part_count], 3,
                 t[0], t[1], t[2],
-                0.0f, (float)(-D_01D02B30.a14 - 0x4000), 0.0f, 0.4f, 0.4f, 0.4f);
-            D_01B01BBC++;
+                0.0f, (float)(-g_caster_actor.a14 - 0x4000), 0.0f, 0.4f, 0.4f, 0.4f);
+            g_attached_part_count++;
         }
     }
-    if (D_01B01BD0.effect.enabled != 0) {
-        obliteration_get_muzzle_pos(D_01B01BD0.effect.position, 20.0f);
-        if (D_01B01BD0.runtime.currentTime == 0x3C000) {
-            particle_slot_start_transform(&D_01B01C50, 1, 0.0f, 0.0f, 0.0f, -3640.0f,
-                (float)(-D_01D02B30.a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
-            D_01B01BC4 = 0;
+    if (g_muzzle_first_part.effect.enabled != 0) {
+        obliteration_get_muzzle_pos(g_muzzle_first_part.effect.position, 20.0f);
+        if (g_muzzle_first_part.runtime.currentTime == 0x3C000) {
+            particle_slot_start_transform(&g_muzzle_second_part, 1, 0.0f, 0.0f, 0.0f, -3640.0f,
+                (float)(-g_caster_actor.a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
+            g_muzzle_second_part_frame = 0;
         }
     }
-    if (D_01B01C50.effect.enabled != 0) {
-        obliteration_get_muzzle_pos(D_01B01C50.effect.position, 15.0f);
+    if (g_muzzle_second_part.effect.enabled != 0) {
+        obliteration_get_muzzle_pos(g_muzzle_second_part.effect.position, 15.0f);
     }
-    if (D_01B01BC4 >= 0 && D_01B01BC0 < 16) {
-        n = D_01B01BC4 - 0x50;
+    if (g_muzzle_second_part_frame >= 0 && g_impact_part_count < 16) {
+        n = g_muzzle_second_part_frame - 0x50;
         if (n == 0) {
-            op_oef2_se_on(D_01B01BB8, 64, 256);
+            op_oef2_se_on(g_sound_cue_1, 64, 256);
         }
         if ((unsigned)n < 0x20 && (n & 1) == 0) {
             v[0] = (float)(((double)(frnd() - 1.0f) - 0.5) * 50.0);
             v[2] = (float)(((double)(frnd() - 1.0f) - 0.5) * 100.0);
             v[1] = 0.0f;
             v[3] = 1.0f;
-            vec3_rotate_neg_yaw(v, D_01D02B30.a14, v);
-            sceVu0AddVector(v, v, D_01D02B20);
+            vec3_rotate_neg_yaw(v, g_caster_actor.a14, v);
+            sceVu0AddVector(v, v, g_target_center);
             ry = (frnd() - 1.0f) * 65536.0f;
             sz = frnd() - 1.0f;
             sz = sz * 0.1f + 0.25f;
-            particle_slot_start_transform(&D_01B01CD0[D_01B01BC0], 0, v[0], v[1] - 1.0f, v[2], 0.0f,
+            particle_slot_start_transform(&g_impact_parts[g_impact_part_count], 0, v[0], v[1] - 1.0f, v[2], 0.0f,
                 ry, 0.0f, sz, sz, sz);
-            D_01B01BC0++;
+            g_impact_part_count++;
         }
         if (n == 0x1E) {
-            MsSetDamage(D_01B01BB0, -5, 0);
+            MsSetDamage(g_effect_id, -5, 0);
         }
-        D_01B01BC4++;
+        g_muzzle_second_part_frame++;
     }
     if (g_pppUpdatePaused == 0) {
         int j = 0;
-        e2 = &D_01D02B30;
+        e2 = &g_caster_actor;
         do {
             e2->cnt++;
             e2++;
@@ -480,29 +480,29 @@ int obliteration_draw(void)
     int k;
     int alive;
 
-    if (D_01B00548 == 0 || D_01D02B00 < 0) {
+    if (g_motion_ready == 0 || g_effect_frame < 0) {
         __asm__(""); /* DEBT(ORDER): prevent early-return block merge */
         return 0;
     }
-    g_pppPacketPtr = D_01C02B00;
-    g_PppCurrentHeapMgr = &D_01B02AD0;
+    g_pppPacketPtr = g_ppp_packet_mem;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     alive = 1;
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    obliteration_color_scale_step(D_01D02B00, 0, 60, 270, 60, 0x44, 0.66f, 0.66f, 0.66f, 0.66f);
-    scene_screen_flash_draw(D_01B01BC4, 0x50, 1, 0x1E, 0xFF, 0xFF, 0xFF, 0x44);
-    particle_slot_update_active(&D_01B01BD0);
-    particle_slot_update_active(&D_01B01C50);
-    p = D_01B01CD0;
+    obliteration_color_scale_step(g_effect_frame, 0, 60, 270, 60, 0x44, 0.66f, 0.66f, 0.66f, 0.66f);
+    scene_screen_flash_draw(g_muzzle_second_part_frame, 0x50, 1, 0x1E, 0xFF, 0xFF, 0xFF, 0x44);
+    particle_slot_update_active(&g_muzzle_first_part);
+    particle_slot_update_active(&g_muzzle_second_part);
+    p = g_impact_parts;
     for (i = 0; i < 16; i++, p++) {
         particle_slot_update_active(p);
         if (p->effect.enabled != 0) {
             alive = 0;
         }
     }
-    p = D_01B024D0;
+    p = g_attached_parts;
     i = 12;
-    Ch_ElemGetMatrix(D_01D02B30.hnd, 6, m);
+    Ch_ElemGetMatrix(g_caster_actor.hnd, 6, m);
     for (; i != 0; i--, p++) {
         if (p->effect.enabled != 0) {
             t.q = p->savedPose.position;
@@ -511,27 +511,27 @@ int obliteration_draw(void)
             p->savedPose.position = t.q;
         }
     }
-    if (D_01B01BC0 != 0 && alive != 0) {
-        e = &D_01D02B30;
+    if (g_impact_part_count != 0 && alive != 0) {
+        e = &g_caster_actor;
         for (k = 0; k >= 0; k--, e++) {
             MsEffectEndMotion(e->chr, 0);
         }
         yiRenderDisable(4);
-        MsEffectTerminate(D_01B01BB0);
+        MsEffectTerminate(g_effect_id);
     }
-    obliteration_fb_fade_quad_step(D_01B01BC4, 0, 1, 100, 20, 96);
+    obliteration_fb_fade_quad_step(g_muzzle_second_part_frame, 0, 1, 100, 20, 96);
     if (g_pppUpdatePaused == 0) {
-        D_01D02B00++;
+        g_effect_frame++;
         return 0;
     }
     return 0;
 }
 
-int func_01B01998(void)
+int effect_callback3c_stub(void)
 {
     return 0;
 }
 
-void func_01B019A0(void)
+void effect_optional_callbacks_stub(void)
 {
 }

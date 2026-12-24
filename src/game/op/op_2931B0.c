@@ -56,7 +56,7 @@ void op_et_tex_load_triger(s32);
 
 void op_init_ffx(void)
 {
-    HwRegs2008250 *d2 = &D_2008250;
+    HwRegs2008250 *d2 = &g_OpDebugControls;
 
     if (g_OpInitFfxDone != 0) {
         return;
@@ -165,10 +165,10 @@ void ops_init_work(void)
     op_et_eff_init_all();
     opus_chr_handles_clear();
     op_et_chr_reset_all();
-    memset(&D_00703FF0, 0, 0x40);
-    D_00703FF0.b[3] = 1;
-    D_00703FF0.b[6] = 1;
-    D_00703FF0.b[4] = 1;
+    memset(&g_OpSysFlags, 0, 0x40);
+    g_OpSysFlags.b[3] = 1;
+    g_OpSysFlags.b[6] = 1;
+    g_OpSysFlags.b[4] = 1;
     op_et_bind_default_water();
     op_view_screen_set();
     op_oef2_tex_clut_init();
@@ -189,7 +189,7 @@ void ops_init_work(void)
 
 void op_loop_ffx_before(void)
 {
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
 
     if (g_OpRuntimeState.mirror != 0 && hw->b2 != 0) {
         func_002B4340();
@@ -252,7 +252,7 @@ void func_2058398(void);
 void op_loop_end_ffx(void)
 {
     char buf[0x400];
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
     int cue;
 
     if (g_OpRuntimeState.mirror != 0) {
@@ -263,11 +263,11 @@ void op_loop_end_ffx(void)
         sync = TkGetSyncH(3);
         g_OpLoopEndSyncH = sync;
         EE_PROTO(int (*)(int), TkRestartSyncH)(3);
-        func_206C3F8(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
+        opd_heap_display_set_par(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
         heap = &g_OpPartHeapMgr.main;
         cue = (sptr)heap->last - (sptr)heap->first;
-        func_206C3F8(heap->used, cue / 2, 0x801);
-        func_206C3F8(g_OpEffectPacketCursor - g_OpEffectPacketBufPtr, 0xC0000, 0x802);
+        opd_heap_display_set_par(heap->used, cue / 2, 0x801);
+        opd_heap_display_set_par(g_OpEffectPacketCursor - g_OpEffectPacketBufPtr, 0xC0000, 0x802);
         if (hw->b1 != 0) {
             if (g_OpRuntimeState.b0C == 0) {
                 if (hw->b3 != 0) {
@@ -296,15 +296,15 @@ void op_loop_end_ffx(void)
             func_20694D0();
         }
     }
-    if (D_00703FF0.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
+    if (g_OpSysFlags.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
         char *p;
 
         p = buf + sprintf(buf, g_OpLoopEndOverlayMsg);
         cue = op_oef2_sound_cue_check(0xFFFF);
         if (cue != 0) {
             p += sprintf(p, g_OpLoopEndSoundWaitMsg);
-            p += sprintf(p, g_OpLoopEndSepCountFmt, D_006EA790.count);
-            p += sprintf(p, g_OpLoopEndSepTransFmt, D_006EA790.phase);
+            p += sprintf(p, g_OpLoopEndSepCountFmt, g_OpOef2SoundQueue.count);
+            p += sprintf(p, g_OpLoopEndSepTransFmt, g_OpOef2SoundQueue.phase);
             if (cue & 0x1000) {
                 if (cue & 1) {
                     p += sprintf(p, g_OpLoopEndStreamCue1Msg);
@@ -322,7 +322,7 @@ void op_loop_end_ffx(void)
         if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
             p += sprintf(p, g_OpLoopEndTextureWaitMsg);
         }
-        if (D_00703FF0.b[1] != 0) {
+        if (g_OpSysFlags.b[1] != 0) {
             sprintf(p, g_OpLoopEndPrayEffectWaitMsg);
         }
         TODapsSetPos(0x10, 0x28);
@@ -503,20 +503,20 @@ int opd_heap_seg_size_sum(u8 *p)
 
 void op_heap_display_set_heap(sptr a, int b) {
     if (g_OpDebugMode != 0) {
-        func_206C3B8(b);
+        opd_heap_display_set(b);
         func_206C440(a, b);
     }
 }
 
 void op_heap_display_set_par(s32 used, s32 capacity, s32 label) {
     if (g_OpDebugMode != 0) {
-        func_206C3F8(used, capacity, label);
+        opd_heap_display_set_par(used, capacity, label);
     }
 }
 
 void op_heap_display_set(int a) {
     if (g_OpDebugMode != 0) {
-        func_206C3B8(a);
+        opd_heap_display_set(a);
     }
 }
 
@@ -634,7 +634,7 @@ extern Oef2SoundRef g_OpOef2SoundRefTableAlt[OEF2_CUE_CAPACITY];
 
 void op_oef2_sound_init(void)
 {
-    Oef2SoundQueue *q = &D_006EA790;
+    Oef2SoundQueue *q = &g_OpOef2SoundQueue;
     Op3dSoundParam *s;
     Oef2SoundRef *e0 = g_OpOef2SepRefTable;
     Oef2SoundRef *e1 = g_OpOef2SoundRefTableAlt;
@@ -791,7 +791,7 @@ int func_002943E0(PtrHolderC *h) {
 
 int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg)
 {
-    Oef2SoundQueue *q = &D_006EA790;
+    Oef2SoundQueue *q = &g_OpOef2SoundQueue;
     u16 count = q->count;
     int idx;
 
@@ -813,10 +813,10 @@ int op_oef2_stream_cue(Oef2SoundCue *o, int i, int unusedMask) {
     if (o->type != OEF2_CUE_STREAM) {
         return -1;
     }
-    if (D_006EA790.streams[i & 1] != 0) {
+    if (g_OpOef2SoundQueue.streams[i & 1] != 0) {
         return -1;
     }
-    D_006EA790.streams[i & 1] = o;
+    g_OpOef2SoundQueue.streams[i & 1] = o;
     return 0;
 }
 
@@ -844,7 +844,7 @@ int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int arg)
 
 int op_oef2_sound_cue_check(int unused)
 {
-    Oef2SoundQueue *q = &D_006EA790;
+    Oef2SoundQueue *q = &g_OpOef2SoundQueue;
     u16 n = 0;
 
     if (q->streams[0] != 0) {
@@ -883,7 +883,7 @@ void op_oef2_sound_cue_trans(int a) {
 
 void op_oef2_sound_cue_loop(void)
 {
-    Oef2SoundQueue *q = &D_006EA790;
+    Oef2SoundQueue *q = &g_OpOef2SoundQueue;
     s8 state;
     int idx;
     Oef2SoundCue *obj;

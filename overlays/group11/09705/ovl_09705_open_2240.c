@@ -12,23 +12,23 @@ typedef struct TtTask_09705_open_2240 {
     u8 pad[0x110];
 } TtTask_09705_open_2240;
 
-extern int D_01B006A8;
-extern float D_01B008B0[][4];
-extern float D_01B00990[][4];
-extern HeapCfg *D_01B01064;
-extern HeapMgr D_01B01068;
-extern Slot80 D_01B011A0[];
-extern int D_01B012A8[28];
-extern int D_01B01318[14];
-extern int D_01B01350;
-extern TtTask_09705_open_2240 D_01B01358[14];
-extern char D_01B03AE0[];
-extern char D_01B03AF8[];
-extern char D_01B03B10[];
+extern int g_active_tt_scene_index;
+extern float g_first_sparkle_positions[][4];
+extern float g_second_sparkle_positions[][4];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_sparkle_parts[];
+extern int g_effect_flags[28];
+extern int g_tt_scene_ended[14];
+extern int g_fill_flash_countdown;
+extern TtTask_09705_open_2240 g_tt_scenes[14];
+extern char g_msg_s1_fill_flash_init[];
+extern char g_msg_s1_fill_flash_close[];
+extern char g_msg_s1_kirakira2_init[];
 
 void Sg_Flash(int, int, int, int);
-int func_01B03748(char *, ...);
-void func_01B03778(char *);
+int effect_debug_log(char *, ...);
+void effect_debug_error(char *);
 void timed_effect_ring_update(void *);
 int timed_effect_ring_end(void *);
 
@@ -36,7 +36,7 @@ int celestial_mirror_find_active_slot(void)
 {
     int i;
     for (i = 0; i < 14; i++) {
-        if (D_01B012A8[i * 2] == 1 && D_01B012A8[i * 2 + 1] == 0) {
+        if (g_effect_flags[i * 2] == 1 && g_effect_flags[i * 2 + 1] == 0) {
             return i;
         }
     }
@@ -48,40 +48,40 @@ void celestial_mirror_update_weapon_rings(void)
     int i, k;
 
     for (i = 0; i < 28; i++) {
-        D_01B012A8[i] = AtelGetEffectFlag(i);
+        g_effect_flags[i] = AtelGetEffectFlag(i);
     }
     for (i = 0, k = 0; i < 14; i++, k += 2) {
-        if (D_01B012A8[k] != 0 && D_01B01318[i] == 0) {
-            timed_effect_ring_update(&D_01B01358[i]);
+        if (g_effect_flags[k] != 0 && g_tt_scene_ended[i] == 0) {
+            timed_effect_ring_update(&g_tt_scenes[i]);
         }
     }
     for (i = 0, k = 0; i < 14; i++, k += 2) {
-        if (D_01B012A8[k + 1] != 0 && D_01B01318[i] == 0) {
-            timed_effect_ring_end(&D_01B01358[i]);
-            D_01B01318[i]++;
+        if (g_effect_flags[k + 1] != 0 && g_tt_scene_ended[i] == 0) {
+            timed_effect_ring_end(&g_tt_scenes[i]);
+            g_tt_scene_ended[i]++;
         }
     }
-    D_01B006A8 = celestial_mirror_find_active_slot();
+    g_active_tt_scene_index = celestial_mirror_find_active_slot();
 }
 
 int celestial_mirror_fill_flash_init(void)
 {
-    func_01B03748(D_01B03AE0, D_01B012A0);
-    D_01B01350 = 0x80;
+    effect_debug_log(g_msg_s1_fill_flash_init, g_effect_frame);
+    g_fill_flash_countdown = 0x80;
     Sg_Flash(0x2C, 0xDC, 0xF2, 0xFF);
     return 1;
 }
 
 int celestial_mirror_fill_flash_update(void)
 {
-    D_01B01350 -= 2;
-    D_01B01350 = (D_01B01350 < 0) ? 0 : (D_01B01350 > 0x80) ? 0x80 : D_01B01350;
-    return D_01B01350 != 0;
+    g_fill_flash_countdown -= 2;
+    g_fill_flash_countdown = (g_fill_flash_countdown < 0) ? 0 : (g_fill_flash_countdown > 0x80) ? 0x80 : g_fill_flash_countdown;
+    return g_fill_flash_countdown != 0;
 }
 
 int celestial_mirror_fill_flash_close(void)
 {
-    func_01B03748(D_01B03AF8, D_01B012A0);
+    effect_debug_log(g_msg_s1_fill_flash_close, g_effect_frame);
     return 1;
 }
 
@@ -90,18 +90,18 @@ int celestial_mirror_sparkle2_init(Slot80 *p)
     int idx;
     int slot;
 
-    func_01B03748(D_01B03B10, D_01B012A0);
-    idx = p - D_01B011A0;
+    effect_debug_log(g_msg_s1_kirakira2_init, g_effect_frame);
+    idx = p - g_sparkle_parts;
     slot = celestial_mirror_find_active_slot();
     if (slot == -1) {
-        func_01B03778(D_01B03B28);
+        effect_debug_error(g_msg_weapon_num);
     }
-    g_PppCurrentHeapMgr = &D_01B01068;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B01064->parts, 5), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 5), 1);
     if (idx == 0) {
-        sceVu0CopyVector(&p->pose.position.x, D_01B008B0[slot]);
+        sceVu0CopyVector(&p->pose.position.x, g_first_sparkle_positions[slot]);
     } else {
-        sceVu0CopyVector(&p->pose.position.x, D_01B00990[slot]);
+        sceVu0CopyVector(&p->pose.position.x, g_second_sparkle_positions[slot]);
     }
     if ((u32)(slot - 2) < 4) {
         p->pose.angles[0] = 0;

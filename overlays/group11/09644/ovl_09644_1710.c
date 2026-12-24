@@ -8,14 +8,14 @@ typedef struct {
 } Ovl09644Work_1710;
 
 extern void yojimbo_summon_petals_loop_task(P8Task *);
-extern Ovl09644Work_1710 *D_01B08A90;
+extern Ovl09644Work_1710 *g_scene;
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
 void yojimbo_summon_petals_loop_start(void)
 {
-    Ovl09644Work_1710 *s2 = D_01B08A90;
+    Ovl09644Work_1710 *s2 = g_scene;
     P8Task *s0;
 
     s2->wED4 = 1;

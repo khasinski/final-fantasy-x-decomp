@@ -1,32 +1,32 @@
 /* One function shared by containers 09745, 09746, 09747: the includer defines SHARED_FN and declares the types and externs. */
 int SHARED_FN(void)
 {
-    if (D_01B004F0 == 0) {
-        if (op_et_cue_busy_check(D_01B00B40) != 0) {
+    if (g_cue_done == 0) {
+        if (op_et_cue_busy_check(g_effect_id) != 0) {
             return 0;
         }
-        D_01B004F0++;
+        g_cue_done++;
     }
-    if (D_01B004F4 == 0) {
-        D_01B004F4 = 1;
-        MsEffectReady(D_01B00B40, 1);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 1);
     }
-    if (D_01B004F8 == 0) {
-        if (MsEffectMotionLevel(D_01B00B40) <= 0) {
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) <= 0) {
             return 0;
         }
-        D_01B004F8++;
+        g_motion_ready++;
     }
-    if (D_01D00C00 < 0) {
-        if ((MsGetChrMotionSignal(D_01B00B40) & 1) == 0) {
+    if (g_effect_frame < 0) {
+        if ((MsGetChrMotionSignal(g_effect_id) & 1) == 0) {
             return 0;
         }
-        MsSetDamage(D_01B00B40, -5, 0);
-        D_01D00C00 = 0;
-        op_oef2_se_on(D_01B00B44, 64, 256);
+        MsSetDamage(g_effect_id, -5, 0);
+        g_effect_frame = 0;
+        op_oef2_se_on(g_extract_sound_cue, 64, 256);
     }
-    op_chara_hsv_make(D_01D00C10, D_01D00C30);
-    chr_hsv_fade_step(D_01D00C10, D_01D00C30, D_01D00C00, 0, 15, 0, 64);
-    chr_hsv_fade_step(D_01D00C10, D_01D00C30, D_01D00C00, 15, 30, 64, 0);
+    op_chara_hsv_make(g_target_chr, g_target_hsv_palette);
+    chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 0, 15, 0, 64);
+    chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 15, 30, 64, 0);
     return 0;
 }

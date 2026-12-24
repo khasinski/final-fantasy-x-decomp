@@ -3,11 +3,11 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern EgoVec D_01B00630;
-extern EgoVec D_01B00660;
-extern EgoIVec D_01B00690;
-extern int D_01B00508;                  /* battle id of Sandy */
-extern EgoFadeObj D_01B00930;           /* brightness of the background */
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoIVec g_root_rot;
+extern int g_caster_id;                  /* battle id of Sandy */
+extern EgoFadeObj g_bg_light;           /* brightness of the background */
 
 struct AtelRumbleBank;
 extern void EgoTgts_init(void *m);
@@ -64,47 +64,47 @@ void razzia_scene_task(EgoTaskCall *call)
 retry:
     switch (o->state) {
     case 0:
-        TkSetVibrateStream(7, 0, (struct AtelRumbleBank *)op_oef2_a_get(D_01B00500, 5, 0));
+        TkSetVibrateStream(7, 0, (struct AtelRumbleBank *)op_oef2_a_get(g_effect_oef2, 5, 0));
 
-        ego_chr_init(&o->sandy, &D_01B008E8, D_01B00508, 0);
-        ego_tgts_init(&o->targets, &D_01B008E8, D_01B00508, 0, 0);
+        ego_chr_init(&o->sandy, &g_scene_root, g_caster_id, 0);
+        ego_tgts_init(&o->targets, &g_scene_root, g_caster_id, 0, 0);
 
-        ego_vec_init(&o->sandyPosition, &D_01B008E8);
+        ego_vec_init(&o->sandyPosition, &g_scene_root);
         ego_chr_get_pos(&o->sandy, &o->sandyPosition.v);
         o->sandyPosition.v.w = 1.0f;
         sceVu0CopyVector(&o->startPosition, &o->sandyPosition.v);
-        ego_vec_init(&o->sandyScale, &D_01B008E8);
+        ego_vec_init(&o->sandyScale, &g_scene_root);
         ego_chr_get_scale(&o->sandy, &o->sandyScale.v);
-        ego_ivec_init(&o->rotation, &D_01B008E8);
+        ego_ivec_init(&o->rotation, &g_scene_root);
         ego_chr_get_yaw16(&o->sandy, &o->rotation.v);
-        ego_std_mat_init(&o->sandyTransform, &D_01B008E8, &D_01B006C0, &o->sandyPosition, &o->rotation, &o->sandyScale);
+        ego_std_mat_init(&o->sandyTransform, &g_scene_root, &g_root_mat, &o->sandyPosition, &o->rotation, &o->sandyScale);
 
-        ego_bone_mat_init(&o->lanceEnds[0], &D_01B008E8, &D_01B00630, &D_01B00690, &D_01B00660);
+        ego_bone_mat_init(&o->lanceEnds[0], &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
         o->lanceEnds[0].chr = o->sandy.chr;
         o->lanceEnds[0].bone = 0x58;
-        ego_bone_mat_init(&o->lanceEnds[1], &D_01B008E8, &D_01B00630, &D_01B00690, &D_01B00660);
+        ego_bone_mat_init(&o->lanceEnds[1], &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
         o->lanceEnds[1].chr = o->sandy.chr;
         o->lanceEnds[1].bone = 0x8C;
 
-        ego_vec_init(&o->targetPosition, &D_01B008E8);
+        ego_vec_init(&o->targetPosition, &g_scene_root);
         ego_chr_get_optpos17_grounded(&o->targets.slots[0].character, &o->targetPosition.v,
                            ego_chr_is_flying(o->targets.slots[0].character.id) == 0);
         o->targetPosition.v.w = 1.0f;
-        ego_vec_init(&o->targetScale, &D_01B008E8);
+        ego_vec_init(&o->targetScale, &g_scene_root);
         ego_chr_get_scale(&o->targets.slots[0].character, &o->targetScale.v);
-        ego_std_mat_init(&o->targetTransform, &D_01B008E8, &D_01B006C0, &o->targetPosition, &o->rotation, &o->targetScale);
+        ego_std_mat_init(&o->targetTransform, &g_scene_root, &g_root_mat, &o->targetPosition, &o->rotation, &o->targetScale);
 
         sceVu0SubVector(&o->toTarget, &o->targetPosition.v, &o->sandyPosition.v);
         sceVu0Normalize(&direction, &o->toTarget);
         sceVu0ScaleVector(&direction, &direction, MsGetChrWidth(o->sandy.id) * 3.0f);
         sceVu0SubVector(&o->toTarget, &o->toTarget, &direction);
 
-        ego_bg_val_init(&D_01B00930, &D_01B00908);
-        D_01B00930.f60 = D_01B00930.f64 = D_01B00930.f68 = D_01B00930.f6C = 0.5f;
-        D_01B00930.f30 = D_01B00930.f34 = D_01B00930.f38 = 0.5f;
-        ego_bg_val_start_fade(&D_01B00930, 0, 0.03f);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
+        g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 0.5f;
+        g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 = 0.5f;
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
 
-        ego_se_init(&o->sound, &D_01B008E8, &D_01B006C0, &o->sandyPosition, D_01B00500, 0);
+        ego_se_init(&o->sound, &g_scene_root, &g_root_mat, &o->sandyPosition, g_effect_oef2, 0);
         ego_se_start(&o->sound, 0);
         razzia_sandy_anim_start(&o->motion, &o->sandy);
         o->state = 10;
@@ -150,9 +150,9 @@ retry:
         /* fallthrough */
     case 61:
         if (o->timer <= 0) {
-            D_01B00930.f60 = D_01B00930.f64 = D_01B00930.f68 = D_01B00930.f6C = 1.0f;
-            D_01B00930.f30 = D_01B00930.f34 = D_01B00930.f38 = 1.0f;
-            ego_bg_val_start_fade_with_threshold(&D_01B00930, 0, 0.02f, 1.0f);
+            g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 1.0f;
+            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 = 1.0f;
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.02f, 1.0f);
             o->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }

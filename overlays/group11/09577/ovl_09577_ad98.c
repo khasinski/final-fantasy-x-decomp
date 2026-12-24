@@ -9,7 +9,7 @@ void EgoVecStk_consume(EgoConsume *arg)
     ConsumeRingSegments(arg);
 }
 
-void func_01B0AE18(void)
+void EgoVecStk_free(void)
 {
 }
 

@@ -14,7 +14,7 @@ typedef Vec Matrix[4];
 extern void *sceDmaGetChan(int);
 extern void sceDmaSend(void *, void *);
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B167A0;
+extern struct Oef2Hdr g_effect_oef2_data;
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
@@ -56,7 +56,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     Group *grp;
     Triangle *tri;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     /* Setup packet: ALPHA and the first texture. */
@@ -74,13 +74,13 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     p->d[0] = tex0;
     p->d[1] = 6;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(alpha << 7) / (int)color[2];
-    tex = *(u64 *)op_oef2_a_get(&D_01B167A0, 2, 5);
+    tex = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */
     for (; bank < 2; bank = next) {
@@ -190,7 +190,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
                 WRITE_VERTEX(24, 2);
                 p += 10;
                 if (++cnt >= 20) {
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                     sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
                     cnt = 0;
                     info ^= 1;
@@ -206,7 +206,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
             pkt->q = 0;
             pkt->w[0] = (cnt * 21) | 0x70000000;
             cnt = 0;
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
             info ^= 1;
             p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
@@ -216,5 +216,5 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
             p++;
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

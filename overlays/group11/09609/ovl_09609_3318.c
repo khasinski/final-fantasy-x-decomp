@@ -32,7 +32,7 @@ void reels_slot_draw_reel(Reel3318 *r, s32 x, s32 y) {
     ReelTbl3318 *tbl;
     u8 *data;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -69,7 +69,7 @@ void reels_slot_draw_reel(Reel3318 *r, s32 x, s32 y) {
     p->d[1] = 0x40ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     idx = r->pos >> 16;
     draw_y = (y << 4) - (((r->pos & 0xFFFF) * 0x23) >> 12);
@@ -100,7 +100,7 @@ void reels_slot_draw_reel(Reel3318 *r, s32 x, s32 y) {
         draw_y += 0x230;
     }
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -117,7 +117,7 @@ void reels_slot_draw_reel(Reel3318 *r, s32 x, s32 y) {
     p->d[1] = 0x40ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     reels_slot_draw_reel_shade(x, y);
 }

@@ -2,11 +2,11 @@
 #define OVL_09710_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09710. */
-extern float D_01B007B8;
-extern float D_01B007BC;
-extern int D_01B012C0;
-extern void *D_01B012C4;
-extern void *D_01B012C8;
-extern void func_01B03970(void *, int);
+extern float g_yuna_ripple_y;
+extern float g_tidus_ripple_y;
+extern int g_effect_frame;
+extern void *g_tidus_chr;
+extern void *g_yuna_chr;
+extern void effect_debug_log(void *, int);
 
 #endif /* OVL_09710_EXTERNS_H */

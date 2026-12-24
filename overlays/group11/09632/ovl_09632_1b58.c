@@ -24,9 +24,9 @@ typedef struct {
     int wE1C;
 } Ovl09632State_1b58;
 
-extern Ovl09632State_1b58 *D_01B096A0;
-extern int D_01B09694;
-extern int D_01B09674;
+extern Ovl09632State_1b58 *g_scene_work;
+extern int g_gate_motion_seq_done;
+extern int g_caster_motion_seq_done;
 
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_yaw(int);
@@ -39,7 +39,7 @@ void dark_yojimbo_summon_init_state(void)
 {
     float v0[4];
     float v1[4];
-    Ovl09632State_1b58 *s = D_01B096A0;
+    Ovl09632State_1b58 *s = g_scene_work;
 
     effect_target_get_pos(-1, v0, 0);
     copy_vec(v0, s->vecC10);
@@ -66,6 +66,6 @@ void dark_yojimbo_summon_init_state(void)
     s->fE08 = v1[1];
     s->fE04 = 0.0f;
     s->fE00 = 0.0f;
-    D_01B09674 = 1;
-    D_01B09694 = 1;
+    g_caster_motion_seq_done = 1;
+    g_gate_motion_seq_done = 1;
 }

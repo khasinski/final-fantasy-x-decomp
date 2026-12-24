@@ -42,17 +42,17 @@
     "functions": 1,
     "discovered_code_bytes": 256,
     "syms": {
-      "D_01B00040": "0x01B00040",
-      "D_01B00580": "0x01B00580",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_scene_script_code": "0x01B00580",
       "wakizashi_script_task": "0x01B00C18",
       "wakizashi_particle_task": "0x01B00CA0",
-      "D_01B087A0": "0x01B087A0",
-      "D_01B087E0": "0x01B087E0",
-      "D_01B087E4": "0x01B087E4",
-      "D_01B087E8": "0x01B087E8",
-      "D_01B08868": "0x01B08868",
-      "D_01B0EB10": "0x01B0EB10",
-      "D_01BB2580": "0x01BB2580",
+      "g_particle_mgr": "0x01B087A0",
+      "g_particle_heap_buf": "0x01B087E0",
+      "g_ppp_packet_buf": "0x01B087E4",
+      "g_scene_script": "0x01B087E8",
+      "g_scene": "0x01B08868",
+      "g_effect_oef2_data": "0x01B0EB10",
+      "g_work_mem": "0x01BB2580",
       "wakizashi_init_state": "0x01B00D08",
       "effect_set_map_color_mod": "0x01B03CA0",
       "effect_task_alloc": "0x01B04430",
@@ -72,10 +72,10 @@
     "functions": 1,
     "discovered_code_bytes": 136,
     "syms": {
-      "D_01B087E8": "0x01B087E8",
-      "D_01B08848": "0x01B08848",
-      "D_01B08868": "0x01B08868",
-      "func_01B00DC0": "0x01B00DC0",
+      "g_scene_script": "0x01B087E8",
+      "g_caster_motion_seq": "0x01B08848",
+      "g_scene": "0x01B08868",
+      "wakizashi_cleanup_stub": "0x01B00DC0",
       "effect_motion_seq_update": "0x01B03910",
       "effect_task_free": "0x01B044B0",
       "effect_script_run": "0x01B082A0"
@@ -91,10 +91,10 @@
     "functions": 1,
     "discovered_code_bytes": 100,
     "syms": {
-      "D_01B08798": "0x01B08798",
-      "D_01B087A0": "0x01B087A0",
-      "D_01B087E4": "0x01B087E4",
-      "D_01B08868": "0x01B08868",
+      "g_effect_id": "0x01B08798",
+      "g_particle_mgr": "0x01B087A0",
+      "g_ppp_packet_buf": "0x01B087E4",
+      "g_scene": "0x01B08868",
       "particle_mgr_update": "0x01B04870"
     }
   },
@@ -108,9 +108,9 @@
     "functions": 1,
     "discovered_code_bytes": 180,
     "syms": {
-      "D_01B0063C": "0x01B0063C",
-      "D_01B0885C": "0x01B0885C",
-      "D_01B08868": "0x01B08868",
+      "g_target_count": "0x01B0063C",
+      "g_caster_motion_seq_done": "0x01B0885C",
+      "g_scene": "0x01B08868",
       "effect_target_get_yaw": "0x01B01D48",
       "effect_target_get_pos": "0x01B01E70",
       "vec3_dir_to_pitch_yaw": "0x01B054C0"
@@ -162,8 +162,8 @@
     "discovered_code_bytes": 100,
     "syms": {
       "wakizashi_track_sword_bone": "0x01B01448",
-      "D_01B087A0": "0x01B087A0",
-      "D_01B08868": "0x01B08868",
+      "g_particle_mgr": "0x01B087A0",
+      "g_scene": "0x01B08868",
       "particle_mgr_start": "0x01B04790"
     }
   },
@@ -177,7 +177,7 @@
     "functions": 1,
     "discovered_code_bytes": 148,
     "syms": {
-      "D_01B08868": "0x01B08868",
+      "g_scene": "0x01B08868",
       "ribbon_trail_draw": "0x01B00DF0",
       "effect_target_get_opt_pos": "0x01B02370",
       "effect_task_free": "0x01B044B0"
@@ -194,8 +194,8 @@
     "discovered_code_bytes": 312,
     "syms": {
       "wakizashi_blade_ribbon_task": "0x01B014F8",
-      "D_01B087A0": "0x01B087A0",
-      "D_01B08868": "0x01B08868",
+      "g_particle_mgr": "0x01B087A0",
+      "g_scene": "0x01B08868",
       "wakizashi_ribbon_init": "0x01B00DC8",
       "effect_task_alloc": "0x01B04430",
       "effect_task_enqueue": "0x01B045F8",
@@ -212,7 +212,7 @@
     "functions": 1,
     "discovered_code_bytes": 176,
     "syms": {
-      "D_01B087A0": "0x01B087A0",
+      "g_particle_mgr": "0x01B087A0",
       "particle_mgr_start": "0x01B04790",
       "particle_obj_pool_alloc": "0x01B08708"
     }
@@ -227,7 +227,7 @@
     "functions": 1,
     "discovered_code_bytes": 56,
     "syms": {
-      "D_01B0EB10": "0x01B0EB10",
+      "g_effect_oef2_data": "0x01B0EB10",
       "effect_vibrate_stream_play": "0x01B04120"
     }
   },
@@ -241,11 +241,11 @@
     "functions": 1,
     "discovered_code_bytes": 768,
     "syms": {
-      "D_01B00568": "0x01B00568",
-      "D_01B00638": "0x01B00638",
-      "D_01B087A0": "0x01B087A0",
-      "D_01B08868": "0x01B08868",
-      "D_01B0EB10": "0x01B0EB10",
+      "g_hit_sound_cmds": "0x01B00568",
+      "g_targets": "0x01B00638",
+      "g_particle_mgr": "0x01B087A0",
+      "g_scene": "0x01B08868",
+      "g_effect_oef2_data": "0x01B0EB10",
       "effect_target_get_pos": "0x01B01E70",
       "wakizashi_wave_trail_cb": "0x01B016C8",
       "particle_projectile_start": "0x01B083A0",

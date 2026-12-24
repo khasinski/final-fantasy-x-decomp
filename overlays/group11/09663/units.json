@@ -24,18 +24,18 @@
       "particle_apply_damage": "0x01B03EC8",
       "vu0_env_tri_set_rot": "0x01B04408",
       "effect_screen_fade_gray_start": "0x01B04CD8",
-      "g_fade_4f30": "0x01B04F30",
-      "g_hdr_40": "0x01B00040",
+      "g_screen_fades": "0x01B04F30",
+      "g_particle_prop_ops": "0x01B00040",
       "g_heap_base": "0x01B76D80",
-      "g_obj_5000": "0x01B05000",
-      "g_ptr_4fb0": "0x01B04FB0",
-      "g_ptr_6300": "0x01B06300",
-      "g_ptr_6304": "0x01B06304",
+      "g_hit_particles": "0x01B05000",
+      "g_env_tri_packet_buf": "0x01B04FB0",
+      "g_particle_heap_buf": "0x01B06300",
+      "g_ppp_packet_buf": "0x01B06304",
       "g_res_data": "0x01B0CF70",
-      "g_tbl_428": "0x01B00428",
-      "g_tbl_480": "0x01B00480",
-      "g_tbl_4d0": "0x01B004D0",
-      "g_work_4fb8": "0x01B04FB8"
+      "g_hit_slot_callbacks": "0x01B00428",
+      "g_hit_sound_cmds": "0x01B00480",
+      "g_targets": "0x01B004D0",
+      "g_particle_mgr": "0x01B04FB8"
     },
     "cflags": [
       "-O2"
