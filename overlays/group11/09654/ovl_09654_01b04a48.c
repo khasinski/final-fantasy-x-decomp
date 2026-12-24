@@ -35,5 +35,5 @@ void zanmato_short_fade_in(void)
 
     Sg_SetFocus(0, 0x8000);
     Sg_SetFocus(1, 0x10000);
-    effect_screen_fade_gray_start(&scene->effects.screen.fades[0], 0x14, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&scene->effects.screen.fades[0], 1.0f, 0.5f, 0x14, 0);
 }

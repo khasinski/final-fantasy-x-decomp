@@ -23,7 +23,7 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void particle_mgr_start(void *mgr, void *particle, s32 index, s32 delay, s32 trigger, s32 onFrame, float scale);
 extern void effect_target_get_bone_pos(s32 idx, s32 bone, s32 offset, void *out);
 extern void effect_color_flash_start(void *flash, s32 duration);
-extern void effect_screen_fade_gray_start(void *fade, s32 frames, s32 delay, float from, float to);
+extern void effect_screen_fade_gray_start(void *fade, float from, float to, s32 frames, s32 delay);
 
 extern void *effect_target_get_handle(s32 idx);
 extern void effect_gs_set_test_gequal_zbuf_clamp(void);
@@ -104,7 +104,7 @@ void zanmato_slash_flash_start(void)
     color_flash->blend = 72;
     color_flash->fix = 0;
     effect_color_flash_start(color_flash, 20);
-    effect_screen_fade_gray_start(&work->scene.effects.screen.fades[1], 30, 0, 0.7f, 0.5f);
+    effect_screen_fade_gray_start(&work->scene.effects.screen.fades[1], 0.7f, 0.5f, 30, 0);
 }
 
 void zanmato_blade_draw_task(void)

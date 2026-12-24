@@ -32,7 +32,7 @@ void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *g, void *resource, void *commands);
 void effect_color_flash_start(ColorTrack *flash, int duration);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_screen_fade_gray_start(P8Fade *f, int frames, int delay, float from, float to);
+void effect_screen_fade_gray_start(P8Fade *f, float from, float to, int frames, int delay);
 void effect_vibrate_stream_play(void *resource, int entry, int vibration);
 void effect_targets_pick_weighted_hits(u8 *buf);
 int effect_target_is_flying(int idx);
@@ -134,7 +134,7 @@ void dragon_fang_slam_start(void)
         P8Fade *q;
         effect_motion_seq_init(-1, &g_caster_motion_seq, g_slam_success_motion_cmds);
         q = &w->tracks[0];
-        effect_screen_fade_gray_start(q, 0x14, 8, 1.0f, 0.5f);
+        effect_screen_fade_gray_start(q, 1.0f, 0.5f, 0x14, 8);
         q->end[0] = 0.6f;
     }
 }
@@ -207,7 +207,7 @@ void dragon_fang_target_bursts_start(void)
         track++;
     }
     if (g_limit_mode != 0) {
-        effect_screen_fade_gray_start(&w->tracks[1], 0x1E, 0x3C, 0.5f, 1.0f);
+        effect_screen_fade_gray_start(&w->tracks[1], 0.5f, 1.0f, 0x1E, 0x3C);
         w->tracks[1].start[0] = 0.6f;
     }
 }

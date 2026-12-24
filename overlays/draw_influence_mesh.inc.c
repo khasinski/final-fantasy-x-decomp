@@ -1,4 +1,8 @@
 #include "ffx/dma_channel.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
+#include "ovl_qword.h"
 /* Lit, fogged textured mesh renderer whose vertex alpha follows a set of influence spheres: back-face and
  * guard-band culls each triangle on VU0 and streams GIF packets from two alternating scratchpad banks.
  * The including file defines DRAW_INFLUENCE_MESH, DEPTH_PARAMS, PROJECT_MATRICES, LIGHT_MATRIX, PROJECT_POINTS and
@@ -9,11 +13,6 @@
 typedef unsigned long u64;
 typedef float Vec[4];
 typedef Vec Matrix[4];
-typedef union {
-    u_long128 q;
-    u64 d[2];
-    u32 w[4];
-} Qword;
 
 #include "p1_overlay.h"
 #include "textured_mesh_geometry.h"
@@ -35,10 +34,24 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
 #include "textured_mesh_matrix.h"
 
 #ifdef PACKED_SIGNED_UV
-#define TRIANGLES_PER_BANK 20
+#define PACKET_TRIANGLES 20
 #else
-#define TRIANGLES_PER_BANK 40
+#define PACKET_TRIANGLES 40
 #endif
+
+#define TRIANGLE_QWC 10
+/* The scratchpad starts with the packet for the texture and the blending; the triangles are in the two banks behind it. */
+#define SETUP_PACKET SCRATCHPAD_BANK(0)
+#define SETUP_QWC 16
+#define TRIANGLE_BANK(bank) SCRATCHPAD_BANK_AT(bank, SETUP_QWC)
+
+/* The four regions of the packet arena that the helpers for projection and influence fill. */
+typedef struct {
+    Vec projected[0x6000];
+    Vec worldPoints[0x6000];
+    float fog[0xC000];
+    float alpha[1]; /* open end */
+} InfluenceArena;
 
 #ifdef PACKED_SIGNED_UV
 /* DEBT(REG): the helpers with a repeated operand raise the face normal and color addresses to retail's s4/s3. */
@@ -110,50 +123,50 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     ch = sceDmaGetChan(2);
 
     /* Fog and test registers. */
-    p = (Qword *)0x70000000;
+    p = SETUP_PACKET;
     p->q = 0;
-    p->w[0] = 0x70000006;
+    p->w[0] = DMA_TAG_END(6);
     p++;
     p->q = 0;
-    p->d[0] = 0x1000000000008005ULL;
-    p->d[1] = 14;
+    p->d[0] = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
+    p->d[1] = GIF_REG_AD;
     p++;
-    p->d[0] = 0x7000D;
-    p->d[1] = 71;
+    p->d[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 3);
+    p->d[1] = GS_REG_TEST_1;
     p++;
-    p->d[0] = 33;
-    p->d[1] = 20;
+    p->d[0] = SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0);
+    p->d[1] = GS_REG_TEX1_1;
     p++;
-    p->d[0] = 0x31000108;
-    p->d[1] = 78;
+    p->d[0] = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0);
+    p->d[1] = GS_REG_ZBUF_1;
     p++;
-    p->d[0] = 5;
-    p->d[1] = 8;
+    p->d[0] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+    p->d[1] = GS_REG_CLAMP_1;
     p++;
-    p->d[0] = (long)fogColor[0] | ((long)fogColor[1] << 8) | ((long)fogColor[2] << 16);
-    p->d[1] = 61;
-    sceDmaSend(ch, (void *)0xF0000000U);
+    p->d[0] = SCE_GS_SET_FOGCOL(fogColor[0], fogColor[1], fogColor[2]);
+    p->d[1] = GS_REG_FOGCOL;
+    sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(SETUP_PACKET));
     sceGsSyncPath(0, 0);
 
     /* Setup packet: the TEX0 and ALPHA registers follow per group. */
-    p = (Qword *)0x70000000;
+    p = SETUP_PACKET;
     p->q = 0;
-    p->w[0] = 0x70000003;
+    p->w[0] = DMA_TAG_END(3);
     p++;
     p->q = 0;
-    p->d[0] = 0x1000000000008002ULL;
-    p->d[1] = 14;
+    p->d[0] = SCE_GIF_SET_TAG(2, 1, 0, 0, 0, 1);
+    p->d[1] = GIF_REG_AD;
 
     /* Prefill both scratchpad banks with the triangle GIF tags. */
     for (j = 0; j < 2; j = next) {
         next = j + 1;
-        p = (j & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
+        p = TRIANGLE_BANK(j & 1);
         p++;
-        for (k = TRIANGLES_PER_BANK - 1; k >= 0; k--) {
+        for (k = PACKET_TRIANGLES - 1; k >= 0; k--) {
             p->q = 0;
-            p->d[0] = 0x303DC00000008003ULL;
-            p->d[1] = 0x412;
-            p += 10;
+            p->d[0] = SCE_GIF_SET_TAG(3, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 1, 1, 0, 0, 0, 0), 0, 3);
+            p->d[1] = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2);
+            p += TRIANGLE_QWC;
         }
     }
 
@@ -174,18 +187,17 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     OVL_ZERO_VF21();
     OVL_LOAD_ROWS4(13, 14, 15, 16, light);
 
-    p = (Qword *)0x70000100;
+    p = TRIANGLE_BANK(0);
     p->q = 0;
-    p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
-    /* The projection and influence helpers share four regions of the packet arena. */
+    p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
     projected = Sg_PacketGetPtr();
-    pkt = (Qword *)0x70000100;
-    p = (Qword *)0x70000110;
-    worldPoints = (Vec *)((u8 *)Sg_PacketGetPtr() + 0x60000);
+    pkt = TRIANGLE_BANK(0);
+    p = TRIANGLE_BANK(0) + 1;
+    worldPoints = ((InfluenceArena *)Sg_PacketGetPtr())->worldPoints;
     info = 0;
     cnt = 0;
-    fog = (float *)((u8 *)Sg_PacketGetPtr() + 0xC0000);
-    alpha = (float *)((u8 *)Sg_PacketGetPtr() + 0xF0000);
+    fog = ((InfluenceArena *)Sg_PacketGetPtr())->fog;
+    alpha = ((InfluenceArena *)Sg_PacketGetPtr())->alpha;
     for (n = 0, entry = mesh->entries; n < mesh->count; entry++, n++) {
         sub = meshPart(entry);
         grp = meshGroups(sub);
@@ -205,16 +217,16 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
             {
-                Qword *q = (Qword *)0x70000020;
+                Qword *q = SETUP_PACKET + 2;
                 q->d[0] = ((u64)grp->tex0[1] << 32) | grp->tex0[0];
-                q->d[1] = 6;
-                q = (Qword *)0x70000030;
+                q->d[1] = GS_REG_TEX0_1;
+                q = SETUP_PACKET + 3;
                 q->d[0] = ((u64)grp->alpha[1] << 32) | grp->alpha[0];
-                q->d[1] = 0x42;
+                q->d[1] = GS_REG_ALPHA_1;
             }
             tri = (Triangle *)(grp + 1);
             sceGsSyncPath(0, 0);
-            sceDmaSend(ch, (void *)0xF0000000U);
+            sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(SETUP_PACKET));
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
                     face_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]],
@@ -234,30 +246,30 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                     WRITE_VERTEX(22, 0);
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
-                    if (++cnt >= TRIANGLES_PER_BANK) {
+                    if (++cnt >= PACKET_TRIANGLES) {
                         sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
-                        p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
+                        p = TRIANGLE_BANK(info);
                         pkt = p;
                         p->q = 0;
-                        p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
+                        p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                         p++;
                     }
                 }
             }
             if (cnt != 0) {
                 pkt->q = 0;
-                pkt->w[0] = (cnt * 10) | 0x70000000;
+                pkt->w[0] = DMA_TAG_END(cnt * TRIANGLE_QWC);
                 cnt = 0;
                 sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
-                p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
+                p = TRIANGLE_BANK(info);
                 pkt = p;
                 p->q = 0;
-                p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
+                p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                 p++;
             }
         }

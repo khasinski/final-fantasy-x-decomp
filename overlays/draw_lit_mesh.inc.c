@@ -1,10 +1,13 @@
-#include "ffx/dma_channel.h"
+/* Lit, fogged textured mesh renderer with a dark back: guard-band culls each triangle on VU0 and streams 20-triangle GIF packets
+ * from two alternating scratchpad banks. The colours of the corners are in the mesh.
+ * The including file defines DRAW_LIT_MESH, PROJECTION_MATRICES and DEPTH_PARAMS. */
+#include "ffx/gs_prim.h"
+#include "gs_packet.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
-typedef union { u_long128 q; unsigned long d[2]; u32 w[4]; } Word;
 typedef struct { u32 unused, packets; u8 pad08[8]; s16 triangles; } Mesh;
 typedef struct {
     u8 unused; s8 type; s16 count;
@@ -12,12 +15,14 @@ typedef struct {
 } Packet;
 typedef struct { u8 colors[3][4]; u16 vertex[3], unused, uv[3][2]; } Triangle;
 
-extern int sceGsSyncPath(int, int);
-extern void sceVu0MulMatrix(void *, void *, void *);
 extern void PROJECTION_MATRICES(Matrix *, Matrix *);
 extern void DEPTH_PARAMS(float *, void *);
 
-#define SETUP ((Word *)0x70000000)
+#define PACKET_TRIANGLES 20
+#define TRIANGLE_QWC 10
+/* The scratchpad starts with the packet for the texture and the blending; the triangles are in the two banks behind it. */
+#define SETUP_QWC 16
+#define TRIANGLE_BANK(bank) SCRATCHPAD_BANK_AT(bank, SETUP_QWC)
 
 /* Project one vertex, writing its perspective-correct STQ and packed XYZF. */
 #define PROJECT_VERTEX(reg, index) { \
@@ -36,35 +41,35 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     Matrix projection, view, transform;
     Vec stq __attribute__((aligned(16))), fog_params;
     int fog_color[4];
-    Word back_color;
-    Word *bank, *out;
+    Qword back_color;
+    Qword *bank, *out;
     Vec normal __attribute__((aligned(16)));
     DmaChannel *channel;
     int remaining;
     float *normal_ptr;
     u32 full_tag;
-    Word *base_bank;
+    Qword *base_bank;
     Packet *packet;
     float uv_scale;
     int side, i, count;
-    Word *setup;
+    Qword *setup;
 
-    setup = SETUP;
+    setup = GS_PACKET;
     sceGsSyncPath(0, 0);
     setup->q = 0;
-    setup->w[0] = 0x70000003;
+    setup->w[0] = DMA_TAG_END(3);
     setup++;
     setup->q = 0;
-    setup->d[0] = 0x1000000000008002ULL;
-    setup->d[1] = 0xE;
+    setup->d[0] = SCE_GIF_SET_TAG(2, 1, 0, 0, 0, 1);
+    setup->d[1] = GIF_REG_AD;
     for (i = 0; i < 2; i++) {
         int slots;
-        setup = ((i & 1) == 0) ? (Word *)0x70000100 : (Word *)0x70002100;
+        setup = TRIANGLE_BANK(i & 1);
         setup++;
-        for (slots = 0; slots < 20; slots++) {
+        for (slots = 0; slots < PACKET_TRIANGLES; slots++) {
             setup->q = 0;
-            setup->d[0] = 0x903DC00000008001ULL;
-            setup->d[1] = 0x412412412ULL;
+            setup->d[0] = SCE_GIF_SET_TAG(1, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 1, 1, 0, 0, 0, 0), 0, 9);
+            setup->d[1] = GIF_REGS_TRIANGLE(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2);
             setup += 2;
             setup->w[3] = alpha;
             setup += 3;
@@ -89,41 +94,41 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     stq[3] = 0.0f;
     OVL_LIT_MESH_SETUP(fog_params, &transform);
 
-    out = (Word *)0x70000100;
+    out = TRIANGLE_BANK(0);
     out->q = 0;
-    out->w[0] = 0x700000c8;
-    bank = (Word *)0x70000100;
-    out = (Word *)0x70000110;
+    out->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
+    bank = TRIANGLE_BANK(0);
+    out = TRIANGLE_BANK(0) + 1;
     side = 0;
     count = 0;
     remaining = mesh->triangles;
     if (remaining > 0) {
-        base_bank = (Word *)0x70000100;
-        full_tag = 0x700000c8;
+        base_bank = TRIANGLE_BANK(0);
+        full_tag = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
         normal_ptr = normal;
         do {
             Triangle *tri = (Triangle *)(packet + 1);
-            Word *addr;
+            Qword *addr;
             {
                 unsigned long hi, lo, gs;
-                addr = SETUP + 2;
+                addr = GS_PACKET + 2;
                 hi = packet->texture[1];
                 lo = packet->texture[0];
-                gs = 6;
+                gs = GS_REG_TEX0_1;
                 addr->d[1] = gs;
                 addr->d[0] = (hi << 32) | lo;
             }
             {
                 unsigned long hi, lo, gs;
-                addr = SETUP + 3;
+                addr = GS_PACKET + 3;
                 hi = packet->alpha[1];
                 lo = packet->alpha[0];
-                gs = 66;
+                gs = GS_REG_ALPHA_1;
                 addr->d[1] = gs;
                 addr->d[0] = (hi << 32) | lo;
             }
             sceGsSyncPath(0, 0);
-            sceDmaSend(channel, (void *)((uptr)SETUP | 0x80000000U));
+            sceDmaSend(channel, GS_PACKET_DMA);
             if (packet->type == 16) {
                 int limit = packet->count;
                 i = 0;
@@ -136,11 +141,11 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                         PROJECT_VERTEX(24, 2);
                         OVL_OFF_SCREEN_BLOCK(clipped);
                         if (clipped) {
-                            out -= 10;
+                            out -= TRIANGLE_QWC;
                         } else {
                             OVL_FACE_NORMAL_LOADED(normal_ptr);
                             if (normal[2] > 0.0f) {
-                                Word *p;
+                                Qword *p;
                                 p = out - 8;
                                 MMI_COPY_VEC_A3(p, &back_color);
                                 p = out - 7;
@@ -154,11 +159,11 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                                 p = out - 1;
                                 p->w[2] -= 4096;
                             }
-                            if (++count >= 20) {
+                            if (++count >= PACKET_TRIANGLES) {
                                 sceGsSyncPath(0, 0);
                                 side ^= 1;
-                                sceDmaSend(channel, (void *)((uptr)bank | 0x80000000U));
-                                out = !side ? base_bank : (Word *)0x70002100;
+                                sceDmaSend(channel, DMA_SCRATCHPAD_CHAIN(bank));
+                                out = !side ? base_bank : TRIANGLE_BANK(1);
                                 out->q = 0;
                                 bank = out;
                                 out->w[0] = full_tag;
@@ -174,11 +179,11 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
             }
             if (count) {
                 bank->q = 0;
-                bank->w[0] = 0x70000000 | (count * 10);
+                bank->w[0] = DMA_TAG_END(count * TRIANGLE_QWC);
                 side ^= 1;
-                out = !side ? base_bank : (Word *)0x70002100;
+                out = !side ? base_bank : TRIANGLE_BANK(1);
                 sceGsSyncPath(0, 0);
-                sceDmaSend(channel, (void *)((uptr)bank | 0x80000000U));
+                sceDmaSend(channel, DMA_SCRATCHPAD_CHAIN(bank));
                 out->q = 0;
                 bank = out;
                 out->w[0] = full_tag;
