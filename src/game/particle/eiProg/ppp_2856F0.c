@@ -781,7 +781,7 @@ void pppKeMdlBmpCon2(void) {
  * without the inner one 2 (the first argument of the call is set two places too early), without both 19; `continue` and
  * a while loop with n-- at its end give the same 19.  Assumption, not proven: the original clip branches were part of
  * the asm text, where the compiler does not see them; our trial of that form did not match retail either. */
-#define KE_BMP_BARRIER() __asm__("")
+#define KE_BMP_BARRIER() __asm__("") /* DEBT(ORDER): see above */
 
 extern s32 g_KeMdlBmpLastDbg;
 extern char g_KeMdlBmpDbgRuleMsg[], g_KeMdlBmpDbgPosAFmt[], g_KeMdlBmpDbgPosBFmt[], g_KeMdlBmpDbgPosCFmt[], g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[];
