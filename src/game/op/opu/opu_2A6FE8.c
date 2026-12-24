@@ -825,13 +825,15 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
 
     {
         Shadow2PHdr *hdr;
+        s16 *half; /* the packet as halfwords */
         u64 tag = (s64)((count * 2) | 0x8000) | 0x2026400000000000ULL;
         cur = pkt;
         hdr = (Shadow2PHdr *)cur;
+        half = (s16 *)cur;
         hdr->q10 = 0x1000000000000001ULL;
         hdr->q18 = 0xE;
-        hdr->h20 = alpha_mode;
-        *(s16 *)((u8 *)hdr + 0x34) = alpha_mode >> 8; /* DEBT(CAST): overlaps q30; union access changes ee-gcc codegen/DSE */
+        half[0x10] = alpha_mode;
+        half[0x1A] = alpha_mode >> 8; /* game bug: FIX of ALPHA_1 is halfword 0x12; the tag below overwrites this one */
         hdr->q28 = 0x42;
         hdr->q30 = tag;
         hdr->q38 = 0x41;
@@ -1718,28 +1720,27 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
     float c;
     s32 n;
     float x1;
+    float deg; /* wave angle, then the angle between two points of the ring */
     u64 tex0;
     register uptr t __asm__("$2"); /* DEBT(REG): reuse v0 for table indices, cosine pointer, and vertex base. */
     register u32 a4 __asm__("$4"); /* DEBT(REG): reuse a0 for wrapped cosine index. */
     register s32 idx __asm__("$6"); /* DEBT(REG): reuse a2 for wave angle mask and quad vertex index. */
 
-    register s32 pointCount __asm__("$11") = ENC_POINT_COUNT; /* DEBT(REG): reuse t3 for both point counts. */
-    register s32 primitiveType __asm__("$10") = OMD_GT4L; /* DEBT(REG): set the group type from t2. */
 
     pkt = surface->quads;
     sub = out->prim;
-    out->pc = ENC_QUAD_COUNT;
+    out->flag = 0x10;
+    out->pa = offsetof(OmdH, prim);
     out->va = offsetof(EncSurface, vertices);
     out->na = offsetof(EncSurface, normals);
-    out->vc = pointCount;
-    out->flag = 0x10;
-    out->nc = pointCount;
-    out->pa = offsetof(OmdH, prim);
+    out->pc = ENC_QUAD_COUNT;
+    out->vc = ENC_POINT_COUNT;
+    out->nc = ENC_POINT_COUNT;
+    sub->ptype = OMD_GT4L;
+    sub->pc = out->pc;
     local = th->local;
     scale = th->scale;
     projection = th->projection;
-    sub->ptype = primitiveType;
-    sub->pc = out->pc;
     /* DEBT(FAKE): the second definition in the quad loop keeps this copy in a1. */
     tex0 = src->tex0;
     *(u64 *)&sub->tex0 = tex0; /* DEBT(CAST): aligned TEX0 store before publishing the group count. */
@@ -1787,7 +1788,6 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
     }
     {
         float g4;
-        register float g3 __asm__("$f3"); /* DEBT(REG): retain the evolving wave angle in f3. */
         /* DEBT(REG): loop invariants and temporaries in the registers of the original */
         float *sinb;
         u8 *base;
@@ -1799,7 +1799,7 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         __asm__("");
         MIPS_LO(sinb, t, eff_sin_t);
         __asm__("" : "+r"(vertexOffset) : "r"(sinb)); /* DEBT(FAKE): keeps out + vertexOffset from being shared across the sections */
-        g3 = B->params[0].xyz[0];
+        deg = B->params[0].xyz[0];
         i = 0;
         g4 = B->params[0].xyz[1];
         base = (u8 *)out + vertexOffset;
@@ -1808,7 +1808,8 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             float y;
             float c2, one;
             u32 bits;
-            idx = (s32)g3 & 0xFFF;
+            idx = (s32)deg;
+            idx &= 0xFFF;
             y = sinb[idx] * f9;
             q = (Vec4 *)base + i;
             if (idx < 0x800) {
@@ -1832,11 +1833,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             f8 += B->params[1].xyz[2];
             g4 += B->params[0].xyz[2];
             f9 += f8;
-            g3 += g4;
+            deg += g4;
         }
     }
     {
-        float deg;
         s32 prev;
         s32 cur;
         register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
@@ -1985,9 +1985,6 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                 f9 = 0.0f;
                 for (; j < ENC_SEGMENTS; j++) {
                     s32 fade;
-                    s32 nextCorner;
-                    s32 nextPoint;
-                    s32 nextRow;
                     u64 col;
                     u64 al;
                     float ax, ay, bx, by, dy;
@@ -1997,17 +1994,14 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                     float x;
                     float y;
                     idx = n + j;
-                    nextCorner = idx + ENC_RING_POINTS + 1;
-                    nextPoint = idx + 1;
-                    nextRow = idx + ENC_RING_POINTS;
-                    p->vertex[0] = idx;
                     p->normal[0] = idx;
-                    p->normal[1] = nextPoint;
-                    p->normal[2] = nextRow;
-                    p->normal[3] = nextCorner;
-                    p->vertex[1] = nextPoint;
-                    p->vertex[2] = nextRow;
-                    p->vertex[3] = nextCorner;
+                    p->vertex[0] = idx;
+                    p->normal[1] = idx + 1;
+                    p->vertex[1] = idx + 1;
+                    p->normal[2] = idx + ENC_RING_POINTS;
+                    p->vertex[2] = idx + ENC_RING_POINTS;
+                    p->normal[3] = idx + ENC_RING_POINTS + 1;
+                    p->vertex[3] = idx + ENC_RING_POINTS + 1;
                     fade = (j << 7) / ENC_SEGMENTS;
                     idx = 0x80 - fade;
                     /* DEBT(FAKE): tex0 is named as an output of this empty statement (no instruction writes
