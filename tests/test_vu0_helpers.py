@@ -105,6 +105,7 @@ CASES.update({
     "OVL_VEC3_SCALE_SPLIT": call("OVL_VEC3_SCALE_SPLIT", "ppf"),
     "OVL_VEC3_SCALE_SPLIT_PAIR": call("OVL_VEC3_SCALE_SPLIT_PAIR", "ppf"),
     "OVL_SCALE_FTOI0_REVERSED3": ("pppppppf", "u32 k; T_RAW(k, a7); OVL_SCALE_FTOI0_REVERSED3(a0, a1, a2, T_POINTERS3(a3, a4, a5, a6), 8, k);"),
+    "OVL_SCALE_FTOI0_PTR": ("pppppf", "u32 k; void *v; T_RAW(k, a5); OVL_SET_FACTOR_VF31X(k); OVL_SCALE_FTOI0_PTR(a0, v, T_POINTERS3(a1, a2, a3, a4), 8);"),
     "OVL_LENGTH_XYZ_V0": call("OVL_LENGTH_XYZ_V0", "Fp"),
     "OVL_LENGTH_XZ": call("OVL_LENGTH_XZ", "Fp"),
     "OVL_SQRT_Y": call("OVL_SQRT_Y", "Fp"),
@@ -667,6 +668,9 @@ def fixup(name, mem, rng):
         return
     if name == "OVL_SCALE_FTOI0_REVERSED3":     # the pointers T_POINTERS3 gives the C version
         put(mem[3], 8, "3I", BASE * 5, BASE * 6, BASE * 7)
+        return
+    if name == "OVL_SCALE_FTOI0_PTR":
+        put(mem[1], 8, "3I", BASE * 3, BASE * 4, BASE * 5)
         return
     if name == "p1 transform":
         req, spr, matrix, local, points, omd, out, weights = mem
