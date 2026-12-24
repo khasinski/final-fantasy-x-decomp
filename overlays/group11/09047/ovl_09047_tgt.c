@@ -1,3 +1,4 @@
+#include "ego_targets_init.h"
 #include "p6_overlay.h"
 #include "externs.h"
 
