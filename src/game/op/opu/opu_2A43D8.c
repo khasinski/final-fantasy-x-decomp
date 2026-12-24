@@ -78,15 +78,16 @@ u16 *opu_local_etc(ScriptThread *th, u16 *pc)
     register ScriptSub *to __asm__("$4") = opus_no_get(&th->pool, sub, (s16)pc[2]); /* DEBT(REG): a0 holds the vector address for the VU load. */
     float (*m)[4];
     u32 one;
-    register u32 flag __asm__("$3"); /* DEBT(REG): flag in $3 holds the branch selector for choosing the vector initialization. */
+    u32 flags;
 
     one = 0x3F800000;
     __asm__("" : "+r"(one) : "r"(to)); /* DEBT(ORDER): materialize 1.0f after opus_no_get return */
     OPU_POS_DELTA(th, from, to);
     th->result.bits[3] = one;
-    __asm__(""); /* DEBT(ORDER): Keep memory accesses on their original side of the update of flag. */
-    flag = th->flags & 0x400;
-    if (flag) {
+    __asm__(""); /* DEBT(ORDER): Keep memory accesses on their original side of the read of the flags. */
+    flags = th->flags;
+    flags &= 0x400;
+    if (flags) {
         MMI_SQ_ZERO(0x10, th);
         m = th->m40;
         op_vector_m(m[0], th->result.values[1], th->result.values[0]);
@@ -97,9 +98,10 @@ u16 *opu_local_etc(ScriptThread *th, u16 *pc)
         OPU_SET_TRANSLATION(m, sub);
         *(u32 *)&m[3][3] = one;
     }
-    if ((s16)th->flags & 0x8000) {
+    flags = th->flags;
+    if ((s16)flags & 0x8000) {
         op_mul_m(sub->data.localMatrix, th->localMatrix, m);
-    } else if (th->flags & 0x200) {
+    } else if (flags & 0x200) {
         sceVu0CameraMatrix(sub->data.localMatrix, sub->pos, th, (s32 *)g_OpuLocalEtcUpVec);
     } else {
         op_m_copy(sub->data.localMatrix, m);
@@ -978,7 +980,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         op_mul_m(mC0, th->m2C0[0], mC0);
         mdc = opps_mdc_init(m100, th, pool, sub, (s16)pc[1]);
         m100->flags |= 0x40;
-        EE_PROTO(int (*)(OpMdDrawReq *, ScriptThread *, OpusPool *, ScriptSub *, const s16 *), opps_mdc_point4_init)(m100, th, pool, sub, (s16 *)pc + 1);
+        opps_mdc_point4_init(m100, th, pool, sub, (s16 *)pc + 1);
         pc += 6;
         pool->packetCursor = op1_mdc_draw(mdc, m100, slot, th->localMatrix[0], th->m2C0[0]);
         break;
@@ -1032,7 +1034,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
                 __asm__("" : "+r"(_a1) : "r"(_t0)); /* DEBT(ORDER): prepare operands before thread argument */
                 __asm__("" : "+r"(_a2) : "r"(_a1)); /* DEBT(ORDER): prepare thread before pool */
                 __asm__("" : "+r"(_a0) : "r"(_a2)); /* DEBT(ORDER): prepare pool before draw request */
-                EE_PROTO(int (*)(OpMdDrawReq *, ScriptThread *, OpusPool *, ScriptSub *, const s16 *), opps_mdc_point4_init)(_a0, _a1, _a2, sub, _t0);
+                opps_mdc_point4_init(_a0, _a1, _a2, sub, _t0);
             }
             {
                 float *fp_v1 = OPUS_FLOAT_AT(sub, (s16)pc[6]);

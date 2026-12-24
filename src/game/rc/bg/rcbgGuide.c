@@ -456,7 +456,7 @@ int yiSegIntersect2(float *p0, float *p1, float *q0, float *q1, float *out)
     float dy1 = p1[1] - p0[1];
     float dx2 = q1[0] - q0[0];
     float dy2 = q1[1] - q0[1];
-    register float det __asm__("$f2") = dx2 * dy1 - dy2 * dx1; /* DEBT(REG): keep the determinant in f2 for the sign test */
+    float det = dx2 * dy1 - dy2 * dx1;
     float t;
     float s;
 
@@ -465,7 +465,8 @@ int yiSegIntersect2(float *p0, float *p1, float *q0, float *q1, float *out)
         if (t >= 0.0f && t <= 1.0f) {
             float dx3 = p0[0] - q0[0];
             float dy3 = p0[1] - q0[1];
-            s = (dx2 * dy3 - dy2 * dx3) / (dy2 * dx1 - dx2 * dy1);
+            det = dy2 * dx1 - dx2 * dy1;
+            s = (dx2 * dy3 - dy2 * dx3) / det;
             if (s >= 0.0f && s <= 1.0f) {
                 float u = 1.0f - s;
                 ret = 1;

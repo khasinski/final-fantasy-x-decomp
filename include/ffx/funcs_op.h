@@ -398,7 +398,7 @@ void op_shape_draw_dual(void *data, void *draw);
 void op_oef2_tex_clut_cue_loop(void);
 void op_oef2_tex_clut_cue_trans(int a);
 void op_oef2_tex_clut_ovl_trans(u32 mask);
-void op_et_battle_tex_load(void);
+void op_et_battle_tex_load(void *buf);
 void op_et_tex_load(void);
 void op_tex_vdisp_load_triger(u8 a);
 void op_tex_pool_load(void);

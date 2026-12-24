@@ -117,6 +117,11 @@ void Sg_SetMouseCameraEnable(s32 v)
     g_SgMouseCameraEnable = v;
 }
 
+/* mouse state at fixed addresses, like the clock at 0x2004A1C */
+extern s32 g_SgMouseButtons __asm__("0x2004ABC");
+extern float g_SgMouseMoveX __asm__("0x2004AC0");
+extern float g_SgMouseMoveY __asm__("0x2004AC4");
+
 void Sg_ControlMouseCamera(void)
 {
     float v0[4];
@@ -127,33 +132,17 @@ void Sg_ControlMouseCamera(void)
     if (g_SgMouseCameraEnable == 0) {
         return;
     }
-    {
-        register u8 *b0 __asm__("$6") = (u8 *)0x2000000; /* DEBT(REG): pin to match ee-gcc allocation */
-        u8 *b1;
-        u8 *b2;
-        s32 btn;
-        btn = *(volatile s32 *)(b0 + 0x4ABC); /* DEBT(FAKE): keeps the load in place */
-        b1 = (u8 *)0x2000000;
-        b2 = (u8 *)0x2000000;
-        __asm__ volatile("" : "+r"(b2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        fx = *(float *)(b1 + 0x4AC0);
-        fy = *(float *)(b2 + 0x4AC4);
-        if (btn & 1) {
-            g_SgMouseCameraYawStep = (s32)((fx < 0.0f) ? (fx * -fx) : (fx * fx));
-            {
-                float t = *(volatile float *)(b2 + 0x4AC4); /* DEBT(FAKE): keeps the load in place */
-                g_SgMouseCameraPitchStep = (s32)((t < 0.0f) ? (t * -t) : (t * t));
-            }
-        }
-        {
-            s32 b = *(s32 *)(b0 + 0x4ABC);
-            if (b & 0x100) {
-                g_SgCameraDistanceTarget = g_SgCameraDistance = g_SgCameraDistance - (fy * g_SgCameraDistance) / 250.0f;
-                fy = 0.0f;
-            } else if (!(b & 0x10000)) {
-                return;
-            }
-        }
+    fx = g_SgMouseMoveX;
+    fy = g_SgMouseMoveY;
+    if (g_SgMouseButtons & 1) {
+        g_SgMouseCameraYawStep = ((g_SgMouseMoveX < 0.0f) ? (g_SgMouseMoveX * -g_SgMouseMoveX) : (g_SgMouseMoveX * g_SgMouseMoveX));
+        g_SgMouseCameraPitchStep = ((g_SgMouseMoveY < 0.0f) ? (g_SgMouseMoveY * -g_SgMouseMoveY) : (g_SgMouseMoveY * g_SgMouseMoveY));
+    }
+    if (g_SgMouseButtons & 0x100) {
+        g_SgCameraDistanceTarget = g_SgCameraDistance = g_SgCameraDistance - (fy * g_SgCameraDistance) / 250.0f;
+        fy = 0.0f;
+    } else if (!(g_SgMouseButtons & 0x10000)) {
+        return;
     }
     v0[0] = -(fx * g_SgCameraDistance) / 1000.0f;
     v0[1] = -(fy * g_SgCameraDistance) / 1000.0f;

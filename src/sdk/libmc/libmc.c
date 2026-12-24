@@ -251,7 +251,6 @@ int sceMcRead(int fd, void *buf, int size)
 int sceMcWrite(int fd, void *buf, int size)
 {
     u8 *src = buf;
-    u8 *base;
     int ret;
     u32 i;
 
@@ -268,8 +267,7 @@ int sceMcWrite(int fd, void *buf, int size)
         g_McDescParam.size = 0;
         g_McDescParam.buffer = 0;
     } else {
-        base = src - 16; /* DEBT(FAKE): keeps (src - 16) from being folded */
-        g_McDescParam.origin = ((u32)(src - 1) & 0xFFFFFFF0) - (u32)base;
+        g_McDescParam.origin = (((u32)(src - 1) & 0xFFFFFFF0) + 16) - (u32)src;
         g_McDescParam.size = size - g_McDescParam.origin;
         g_McDescParam.buffer = src + g_McDescParam.origin;
     }
@@ -426,8 +424,7 @@ void mceStorePwd(volatile void *arg) /* volatile: SIF RPC async completion callb
     u32 n;
 
     if (dst != 0) {
-        /* DEBT(TYPE): strlen is declared int in funcs.h, the code compares it unsigned (size_t) */
-        n = (u32)strlen(UNCACHED(g_McPwdBuf)) < 0x400 ? strlen(UNCACHED(g_McPwdBuf)) : 0x3FF;
+        n = strlen(UNCACHED(g_McPwdBuf)) < sizeof(g_McPwdBuf) ? strlen(UNCACHED(g_McPwdBuf)) : 0x3FF;
         memcpy(dst, UNCACHED(g_McPwdBuf), n);
         dst[n] = 0;
     }

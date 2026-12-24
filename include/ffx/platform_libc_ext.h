@@ -22,11 +22,9 @@ V7VuQword sceVu0MemReadQ(u16 addr);
 
 /* ---- libdma (c_2DB640) ---- */
 
-/* DMAC control registers (hardware, volatile). The final D_STAT mask store of sceDmaReset
-   is a plain store (it sits in a jal delay slot, which gcc never fills with a volatile access) */
+/* DMAC control registers (hardware, volatile). */
 #define V7_D_CTRL (*(volatile u32 *)0x1000E000) /* volatile: DMA D_CTRL (HW MMIO) */
 #define V7_D_STAT (*(volatile u32 *)0x1000E010) /* volatile: DMA D_STAT (HW MMIO) */
-#define V7_D_STAT_W (*(u32 *)0x1000E010) /* DEBT(FAKE): non-volatile alias of D_STAT */
 
 extern DmaChannel *g_SceDmaChannelTable[10]; /* channel register blocks */
 extern int g_SceDmaChannelEnableTable[10]; /* nonzero: channel present */
@@ -60,7 +58,7 @@ int _printf(const char *fmt, va_list ap);
 extern void (*g_SceTtyPutcharFunc)(int c);
 void deci2Putchar(int c);
 extern int g_SceLoadFileBindState;
-extern int D_795368;
+extern char D_795368[4]; /* version of the module loader on the IOP, compared with memcmp */
 int _sceSifSendCmd(u32 command, int flags, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
 int strncmp(const char *a, const char *b, unsigned n);

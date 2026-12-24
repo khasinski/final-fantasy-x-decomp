@@ -177,21 +177,21 @@ again:
                 SndSepPlaySimple(0x80000001);
                 if (TkMenuMainGetOptionMenu(g_TkMenuMainOptionCursor) == 6) {
                     st = 0xA;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (MenuMain_OptionY(g_TkMenuMainOptionCursor) == 0) {
+                } else if (MenuMain_OptionY(g_TkMenuMainOptionCursor) == 0) {
                     st = TkMenuMainOpenSelected(state);
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (MenuMain_OptionY(g_TkMenuMainOptionCursor) == 2) {
-                    TkMenuMainSetIgnoreJoinFlag(1);
                 } else {
-                    TkMenuMainSetIgnoreJoinFlag(0);
-                    if (TkMenuGetCurrentPlayerPos() >= TkMenuGetPlayerListMax()) {
-                        TkMenuSetCurrentPlayerPos(TkMenuGetPlayerListMax() - 1);
+                    if (MenuMain_OptionY(g_TkMenuMainOptionCursor) == 2) {
+                        TkMenuMainSetIgnoreJoinFlag(1);
+                    } else {
+                        TkMenuMainSetIgnoreJoinFlag(0);
+                        if (TkMenuGetCurrentPlayerPos() >= TkMenuGetPlayerListMax()) {
+                            TkMenuSetCurrentPlayerPos(TkMenuGetPlayerListMax() - 1);
+                        }
                     }
+                    *state = 6;
+                    break;
                 }
-                *state = 6;
+                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else {
                 SndSepPlaySimple(0x80000003);
             }

@@ -658,9 +658,9 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
     u8 albhed_buf[0x10];
     int line = 0;
     s16 start_x;
+    u8 *text; /* macro to draw */
     TextItem *p = &g_TOTextItem;
     u8 *buf = g_TOGlyphInfo;
-    u8 *macro;
 
     win->cursor = win->pageStart;
     g_TOTextItem = win->pageItem;
@@ -705,8 +705,8 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
         case 1:
             if (line == 0) {
                 if (win->creditName == 1 && win->prefixWords > 0) {
-                    macro = g_TONameSeparatorMacro;
-                    TODrawChangeMacro2(win, macro, p);
+                    text = g_TONameSeparatorMacro;
+                    TODrawChangeMacro2(win, text, p);
                 }
                 start_x = p->box.x0;
             } else {
@@ -745,8 +745,8 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
                 if (win->albhed == 0x4000 && line > 0) {
                     p->f13 = 0x56;
                 }
-                macro = win->cursor;
-                TODrawChangeMacro2(win, macro, p);
+                text = win->cursor;
+                TODrawChangeMacro2(win, text, p);
             }
             break;
         }

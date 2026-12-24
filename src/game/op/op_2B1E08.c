@@ -492,29 +492,32 @@ typedef struct OpBucket10 {
     u32 pad;
 } OpBucket10;
 
+/* Makes a packet the newest one of its bucket. */
+#define OP_BUCKET_APPEND(bucket, packet) \
+    do { \
+        (packet)->next = (bucket) + 1; \
+        (bucket)->last = (packet); \
+    } while (0)
+
 static inline void link_ordered_packet(OpChain10 *pkt_, int priority, OpChain10 *table, int limit)
 {
     /* DEBT(REG): Scale the bucket index in v1. */
     register int p __asm__("$3") = priority;
     /* DEBT(REG): Form the bucket address in v0. */
     register OpBucket10 *head __asm__("$2");
-    /* DEBT(REG): Reuse a1 for the tail once the packet length is stored. */
-    register OpBucket10 *last __asm__("$5");
+    OpBucket10 *last;
     OpBucket10 *pkt = (OpBucket10 *)pkt_;
 
-    head = (OpBucket10 *)table;
     if (p >= limit) {
         p = limit - 1;
     }
-    p <<= 4;
-    head = (OpBucket10 *)(p + (sptr)head);
+    head = (OpBucket10 *)table;
+    p *= sizeof(OpBucket10);
+    head = (OpBucket10 *)((u8 *)head + p);
 
     last = head->last;
     last->next = pkt;
-    /* DEBT(ORDER): Link the previous tail before setting the new packet link. */
-    __asm__("");
-    pkt->next = head + 1;
-    head->last = pkt;
+    OP_BUCKET_APPEND(head, pkt);
 }
 
 void op_packet_add_wot(OpChain10 *pkt, int qwc, int prio, int unused)

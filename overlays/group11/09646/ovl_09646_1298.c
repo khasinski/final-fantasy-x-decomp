@@ -14,6 +14,10 @@ static inline void copy_vec(void *dst, void *src)
 }
 
 typedef struct {
+    float x, y, z, w;
+} __attribute__((aligned(16))) Vec4;
+
+typedef struct {
     u8 pad00[0x4];
     s32 w04;
     u8 pad08[0xD];
@@ -23,8 +27,7 @@ typedef struct {
     u8 b18;
     u8 b19;
     u8 pad1A[0x2A];
-    /* DEBT(TYPE): alias-set-0 union keeps arr44[id] store ordered before w04 = 3. */
-    union { void *p; s32 i; } arr44[0x20];
+    uptr arr44[0x20];       /* struct Chr *, kept as numbers: the store of w04 stays behind them */
     void *pC4;
     void *pC8;
     void *pCC;
@@ -72,8 +75,8 @@ typedef struct {
     float v1A40[4];
     float v1A50[4];
     float v1A60[4];
-    float v1A70[3][4];
-    float v1AA0[3][4];
+    Vec4 v1A70[3];
+    Vec4 v1AA0[3];
     ColorTrack objA[2];         /* 0x1AD0, 0x1B70 */
     u8 b1C10[0x40];
     u8 b1C50[0xB0];
@@ -194,9 +197,9 @@ s32 magus_summon_scene_init(void)
     d78 = &g_targets;
     id = effect_target_get_chr_id(-1);
     d78->b15 = ++id;
-    d78->arr44[id].p = MsGetChrHandle(id);
+    d78->arr44[id] = (uptr)MsGetChrHandle(id);
     d78->b16 = ++id;
-    d78->arr44[id].p = MsGetChrHandle(id);
+    d78->arr44[id] = (uptr)MsGetChrHandle(id);
     d78->w04 = 3;
 
     mgr = &g_particle_mgr;
@@ -626,23 +629,23 @@ void magus_summon_start_glide_in(void)
     v10[1] = 0.0f;
     v10[3] = 1.0f;
 
-    copy_vec(w->v1A70[0], w->v19B0);
-    copy_vec(w->v1AA0[0], w->v1A60);
+    copy_vec(&w->v1A70[0], w->v19B0);
+    copy_vec(&w->v1AA0[0], w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -20.0f;
-    vec3_add_rotated_offset(v00, w->v1AA0[0], v10);
+    vec3_add_rotated_offset(v00, &w->v1AA0[0].x, v10);
 
-    copy_vec(w->v1A70[1], w->v19D0);
-    copy_vec(w->v1AA0[1], w->v1A60);
+    copy_vec(&w->v1A70[1], w->v19D0);
+    copy_vec(&w->v1AA0[1], w->v1A60);
     v10[0] = 0.0f;
     v10[2] = -25.0f;
-    vec3_add_rotated_offset(v00, w->v1AA0[1], v10);
+    vec3_add_rotated_offset(v00, &w->v1AA0[1].x, v10);
 
-    copy_vec(w->v1A70[2], w->v19F0);
-    copy_vec(w->v1AA0[2], w->v1A60);
+    copy_vec(&w->v1A70[2], w->v19F0);
+    copy_vec(&w->v1AA0[2], w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -20.0f;
-    vec3_add_rotated_offset(v00, w->v1AA0[2], v10);
+    vec3_add_rotated_offset(v00, &w->v1AA0[2].x, v10);
 
     w->timer[0] = 0x43;
     w->timer[1] = 0x1C;
@@ -650,52 +653,38 @@ void magus_summon_start_glide_in(void)
 
     s = &w->sub2[0];
     particle_mgr_start(&g_particle_mgr, s, 0xD, 0x13, 0, 0, 0.015f);
-    copy_vec(s->pos, w->v1AA0[0]);
+    copy_vec(s->pos, &w->v1AA0[0].x);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[1];
     particle_mgr_start(&g_particle_mgr, s, 0xD, 0x1B, 0, 0, 0.015f);
-    copy_vec(s->pos, w->v1AA0[1]);
+    copy_vec(s->pos, &w->v1AA0[1].x);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 }
 
 void magus_summon_update_glide_in(void)
 {
-    float v[3][4];
+    Vec4 v[3];
     Work9646 *w = g_scene_work;
-    /* DEBT(REG): Keep dp in $4 to avoid an extra move. */
-    register float *dp __asm__("$4") = g_sister_glide_frames;
-    float *v1 = v[1];
-    float *p19B0 = w->v19B0;
-    float *p19D0 = w->v19D0;
-    /* DEBT(REG): Keep p19F0 in $9 to avoid an extra move. */
-    register float *p19F0 __asm__("$9") = w->v19F0;
-    float *v2 = v[2];
-    float (*vp)[4] = v;
-    s32 i;
-    s32 *tp = w->timer;
+    int i;
 
     for (i = 0; i < 3; i++) {
-        float t;
-        float u;
-        if (*tp > 0) {
-            (*tp)--;
+        float t, u;
+
+        if (w->timer[i] > 0) {
+            w->timer[i]--;
         }
-        t = (float)*tp / *dp;
+        t = (float)w->timer[i] / g_sister_glide_frames[i];
         u = 1.0f - t;
-        (*vp)[0] = w->v1AA0[0][0] * u + w->v1A70[0][0] * t;
-        (*vp)[1] = w->v1AA0[0][1];
-        (*vp)[2] = w->v1AA0[0][2] * u + w->v1A70[0][2] * t;
-        (*vp)[3] = 1.0f;
-        dp++;
-        tp++;
-        w = (Work9646 *)((u8 *)w + 0x10);
-        vp++;
+        v[i].x = w->v1AA0[i].x * u + w->v1A70[i].x * t;
+        v[i].y = w->v1AA0[i].y;
+        v[i].z = w->v1AA0[i].z * u + w->v1A70[i].z * t;
+        v[i].w = 1.0f;
     }
 
-    copy_vec(p19B0, v[0]);
-    copy_vec(p19D0, v1);
-    copy_vec(p19F0, v2);
+    copy_vec(w->v19B0, &v[0]);
+    copy_vec(w->v19D0, &v[1]);
+    copy_vec(w->v19F0, &v[2]);
 }

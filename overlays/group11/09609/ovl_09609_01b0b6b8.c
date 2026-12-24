@@ -69,10 +69,10 @@ void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
             }
         }
 
-        draw->color.channel[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
         if (acc >= segLen) {
             MMI_COPY_VEC_A3(&interp, &p0);
@@ -94,7 +94,7 @@ void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
             sceVu0MulMatrix(mat0, m1, mat0);
         }
 
-        if (draw->color.channel[3] != 0) {
+        if (SHAPE_RGBA(*draw)[3] != 0) {
             draw->packet = op_shape_draw((u8 *)tr->animation.data + fr->offset, draw);
         }
     }
