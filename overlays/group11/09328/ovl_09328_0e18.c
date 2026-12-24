@@ -57,13 +57,8 @@ void blitzball_rush_ground_hit_cb(Flight *s0)
             copyEffectVector(dst, src);
             obj = particle_obj_pool_alloc();
             if (obj != 0) {
-                u_long128 *out;
-
                 particle_mgr_start(&g_particle_mgr, obj, 0, 0, 0, 0, 0.12f);
-                out = (u_long128 *)&obj->trans;
-                /* DEBT(ORDER): Compute the translation address before reloading the impact position. */
-                __asm__("" : "+r"(out));
-                copyEffectVector(out, dst);
+                MMI_COPY_VEC_A3(&obj->trans, dst);
             }
         }
         s0->cbMove = 0;
