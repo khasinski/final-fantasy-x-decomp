@@ -314,8 +314,8 @@ int TOMenuQueuePushA(int a, int b)
     if (g_TOMenuQueueA.count >= 4) {
         return 0;
     }
-    g_TOMenuQueueA.h[g_TOMenuQueueA.count] = b;
-    g_TOMenuQueueA.w[g_TOMenuQueueA.count] = a;
+    g_TOMenuQueueA.secondArg[g_TOMenuQueueA.count] = b;
+    g_TOMenuQueueA.firstArg[g_TOMenuQueueA.count] = a;
     g_TOMenuQueueA.count++;
     return 1;
 }
@@ -325,8 +325,8 @@ int TOMenuQueuePushB(int a, int b)
     if (g_TOMenuQueueB.count >= 4) {
         return 0;
     }
-    g_TOMenuQueueB.h[g_TOMenuQueueB.count] = b;
-    g_TOMenuQueueB.w[g_TOMenuQueueB.count] = a;
+    g_TOMenuQueueB.secondArg[g_TOMenuQueueB.count] = b;
+    g_TOMenuQueueB.firstArg[g_TOMenuQueueB.count] = a;
     g_TOMenuQueueB.count++;
     return 1;
 }

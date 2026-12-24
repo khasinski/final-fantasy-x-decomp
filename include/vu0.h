@@ -363,8 +363,7 @@ static inline void VU0_LERP3_256(void *dst, const void *a, const void *b, const 
  * soff(src) and the result is stored at doff(dst).
  *   VU0_FTOI0_CLAMP255_SB   byte  = (int)max(min(f, 255.0), 0.0)
  *   VU0_FTOI0_SHL16_SW      word  = (int)f << 16
- * DEBT(REG): the scratch GPRs are $v0/$v1 as in the original blocks; dst is an in/out operand there (the caller
- * keeps its own copy of the pointer for these blocks). */
+ * DEBT(REG): the conversion uses $v0 for the value and only the clamp needs $v1 for the upper limit. */
 #if VU0_ASM
 #define VU0_FTOI0_CLAMP255_SB(dst, doff, src, soff) \
     __asm__ volatile( \
@@ -387,7 +386,7 @@ static inline void VU0_LERP3_256(void *dst, const void *a, const void *b, const 
         "qmfc2.ni $2, $vf31\n" \
         "dsll $2, $2, 16\n" \
         "sw $2, %2(%0)" \
-        : : "r"(dst), "r"(src), "i"(doff), "i"(soff) : "$2", "$3", "memory")
+        : : "r"(dst), "r"(src), "i"(doff), "i"(soff) : "$2", "memory")
 #else
 static inline void VU0_FTOI0_CLAMP255_SB(void *dst, int doff, const void *src, int soff)
 {
@@ -932,13 +931,12 @@ static inline void YIR_CULL_XFORM(const void *pos, const void *rad, const void *
 }
 #endif
 /* Named block (§4 rule 5): out.x = length of $vf5.xyz (.word = vsqrt Q, $vf5x).
- * DEBT(FAKE): no "memory" clobber although the block stores to out: with the clobber GCSE drops the c[2] value the
- * original keeps in a register across the block.  out is only read after the block, never cached before it. */
+ * sqc2 writes a full quadword. The address register and memory output describe the same aligned vector. */
 #if VU0_ASM
 #define YIR_VF5_LENGTH(out) \
     __asm__ volatile("vmul.xyz $vf5, $vf5, $vf5\n\tvaddz.y $vf5, $vf5, $vf5z\n\tvaddy.x $vf5, $vf5, $vf5y\n" \
-                     "\t.word 0x4A0503BD\n\tvwaitq\n\tvaddq.x $vf5, $vf0, Q\n\tsqc2 $vf5, 0(%0)" \
-                     : : "r"(out))
+                     "\t.word 0x4A0503BD\n\tvwaitq\n\tvaddq.x $vf5, $vf0, Q\n\tsqc2 $vf5, 0(%1)" \
+                     : "=m"(*(u_long128 *)(out)) : "r"(out))
 #else
 /* the asm stores the whole register: (length, y * y + z * z, z * z, w) */
 static inline void YIR_VF5_LENGTH(void *out)
