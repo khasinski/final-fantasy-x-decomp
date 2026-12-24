@@ -342,6 +342,7 @@ CASES.update({
     "OP_STORE_ST_PLUS_ONE": ("pp", "u_long128 q; MMI_LQV(q, 0, a1); OP_STORE_ST_PLUS_ONE(a0, q);"),
     "OP_XYZ2_FAR": ("p", "u_long128 q; OP_XYZ2_FAR_7000(q); MMI_SQV(q, 0, a0); OP_XYZ2_FAR_9000(q); MMI_SQV(q, 16, a0);"),
     "OP_TEX0": ("IIpb", "u_long128 q; u32 k; MMI_LQV(q, 0, a3); OP_TEX0_BASES(a0, a1, q); OP_STORE_TEX0((TexGroup *)a2, q, k);"),
+    "OP_TEX0_SET_BASES": ("buu", "u64 t; t = 0xFEDCBA9876543210ULL; OP_TEX0_SET_BASES(t, a1, a2); *(u64 *)(a0) = t;"),
     "OP_MD_BBOX_TRANSFORM_VERTS": ("Ippp", "Vu0Vec *v; VU0_LQC2(16, 0, a3); VU0_LQC2(17, 16, a3); v = (Vu0Vec *)a2; a0 = 9; "
                                    "OP_MD_BBOX_TRANSFORM_VERTS(a1, v, a0); a0 = 0; VU0_SQC2(16, 0, a3); VU0_SQC2(17, 16, a3);"),
 })
@@ -363,12 +364,12 @@ MD_RECORDS = {"TRI_UNTEX": (0x14, 0xC, 3, 6), "TRI_TEX": (0x20, 0xC, 3, 9), "QUA
 CASES.update({
     "OPP_RANDOM_SCALED": ("In", "OPP_RANDOM_SCALED(a0, a1); OPP_RANDOM_SCALED(a0, a1);"),
     "OPP_RANDOM_BELOW": ("Inu", "OPP_RANDOM_COUNT(a1); a2 = 0x3F800000; OPP_RANDOM_BELOW(a0, a2); OPP_RANDOM_COUNT(a1); OPP_RANDOM_BELOW(a0, a2);"),
-    "OPP_RANDOM_BELOW_SPLIT": ("Inuu", "OPP_RANDOM_BELOW_SPLIT(a0, a1, a2, a3); OPP_RANDOM_BELOW_SPLIT(a0, a1, a2, a3);"),
+    "OPP_RANDOM_BELOW_COUNT": ("In", "OPP_RANDOM_BELOW_COUNT(a0, a1); OPP_RANDOM_BELOW_COUNT(a0, a1 + 1);"),
     "OPP_COPY_MATRIX": call("OPP_COPY_MATRIX", "pp"),
     "OPP_ZERO_TWO_MATRICES": call("OPP_ZERO_TWO_MATRICES", "pp"),
     "OPP_PACK_COLOR": ("Xp", "T_SEL(OPP_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
     "OPP_CLAMP_ALPHA": ("ppu", "T_SEL(OPP_CLAMP_ALPHA(a0, 0, a1, a2), a1[7] = vu0m_clamp_byte(T_F(a0, 0x3C)));"),
-    "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pbu"),
+    "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pb"),
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
                            "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
@@ -942,6 +943,11 @@ class Machine:
                 if not delay_slot[pc - 1]:      # the assembler fills the delay slot with a nop
                     pc, jump = jump, None
 
+    @staticmethod
+    def wide(op, x, y):
+        """Whether `and` or `or` of registers with the upper halves x and y needs 64 bits: the lanes of `or` cover two known halves."""
+        return (x is None) != (y is None) or op == "and" and x is not None
+
     def step(self, line, ops):
         op, _, rest = line.partition(" ")
         args = [a.strip() for a in rest.split(",")] if rest.strip() else []
@@ -1021,6 +1027,10 @@ class Machine:
             n = int(args[2], 0)
             x = val(args[1])
             put_reg(args[0], [None] * 4 if x is None else word(x & n if op == "andi" else x + n))
+        elif op == "xor" or op in ("and", "or") and self.wide(op, reg(args[1])[1], reg(args[2])[1]):
+            # 64 bits; an unknown upper half is the sign of the lower one
+            x, y = ([v, (U32 if v >> 31 else 0) if hi is None else hi] for v, hi in (reg(r)[:2] for r in args[1:]))
+            put_reg(args[0], [m ^ n if op == "xor" else m & n if op == "and" else m | n for m, n in zip(x, y)] + [None, None])
         elif op in ("add", "and"):
             a, b = val(args[1]), val(args[2])
             put_reg(args[0], word(a & b if op == "and" else a + b))

@@ -201,18 +201,19 @@ typedef struct {
 /* DEBT(CAST): A byte pointer load keeps the pool spill after the slot lookup. */
 #define TRAIL_SLOT(th) ((ScriptSub *)*(u8 **)((u8 *)(th) + offsetof(ScriptThread, sub)))
 
-/* The two callbacks keep the draw state in different saved registers.
- * Expand the VU blocks in place to preserve those operands. */
-#define INIT_TRAIL_COLOR(w, start, end, count, first, reg3) { \
-    u32 firstColor; \
-    firstColor = (start)->data.draw.color.word; \
-    (reg3) = (end)->data.draw.color.word; \
-    (w)->color.packed = firstColor; \
-    OPP_TRAIL_COLOR_RAMP(w, firstColor, reg3, count, first); \
+/* Start colour and colour step of a trail. The colour of the end is a variable of the caller. */
+#define INIT_TRAIL_COLOR(w, start, end, count, first, endColor) { \
+    u32 startColor; \
+    u32 from; \
+    u32 to; \
+    startColor = (start)->data.draw.color.word; \
+    (endColor) = (end)->data.draw.color.word; \
+    (w)->color.packed = startColor; \
+    from = startColor; \
+    to = (endColor); \
+    OPP_TRAIL_COLOR_RAMP(w, from, to, count, first); \
 }
 
-/* DEBT(ORDER): empty asm statement, a scheduling barrier */
-#define TRAIL_SEQ() __asm__("")
 /* DEBT(ORDER): empty asm statement that keeps the memory accesses around it in order */
 #define TRAIL_MEM() __asm__("" : : : "memory")
 void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
@@ -245,9 +246,9 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     int count;
     int first; /* first segment that is drawn; in the draw loop the capacity of the ring */
     int phaseStep;
-    register uptr work __asm__("$3");    /* DEBT(REG): Keep the address of a point and the packed end colour in v1. */
-    register uptr a0 __asm__("$4");      /* DEBT(REG): Keep the remainder in a0. */
-    register uptr r2 __asm__("$2");      /* DEBT(REG): Keep a byte offset and the parameter word in v0. */
+    OpFifoPoint *from; /* the older end of a segment */
+    u32 offset;
+    u32 endColor; /* packed colour of the oldest end of the trail */
 
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
         return;
@@ -272,12 +273,9 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     state = (OppTrailDrawState *)(th->scratch.bytes + 0x40);
     step = sub->params[0].xyz[1] * 0.00390625f;
     oldest = (u16)(fifo->head - stored + 1);
-    a0 = oldest % fifo->capacity;
-    __asm__("" : "+r"(a0)); /* DEBT(ORDER): Keep the remainder separate from the byte offset. */
-    r2 = a0 * sizeof(OpFifoPoint);
-    work = (uptr)points + r2;
-    __asm__("" : "+r"(work)); /* DEBT(ORDER): Compute the point address before loading its distance. */
-    value = ((OpFifoPoint *)work)->point.distance.value;
+    offset = oldest % fifo->capacity * sizeof(OpFifoPoint);
+    from = TRAIL_POINT_AT(points, offset);
+    value = from->point.distance.value;
     distance = step * total;
     if (step > 0.0f) {
         if (value < distance) {
@@ -290,7 +288,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     scaleStep = other->params[0].w - sub->params[0].w;
     state->scaleStep = scaleStep / total;
     state->scale = other->params[0].w - state->scaleStep * first;
-    INIT_TRAIL_COLOR(state, other, sub, count, first, work);
+    INIT_TRAIL_COLOR(state, other, sub, count, first, endColor);
 
     draw = &th->result.shape;
     distance = 0.0f;
@@ -298,11 +296,6 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     i = 0;
     passed = 0;
     op_m_copy(th->m40, local);
-    /* DEBT(ORDER): the four lengthen the life of state by four instructions, so that th->m2C0 is allocated before it (s2, s3) */
-    TRAIL_SEQ();
-    TRAIL_SEQ();
-    TRAIL_SEQ();
-    TRAIL_SEQ();
     *(s32 *)&draw->params.p0 = 0;
     draw->flags = 0x80;
     draw->matrix = th->m80;
@@ -319,12 +312,12 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
             value = next->point.distance.value;
             if (distance <= value) {
                 long z;
-                r2 = index % first;
-                work = (uptr)points;
-                r2 *= sizeof(OpFifoPoint);
+                offset = index % first;
+                from = points;
+                offset *= sizeof(OpFifoPoint);
                 __asm__("" : : "r"(scratchpad)); /* DEBT(FAKE): preserve the dead scratchpad address load in a0 */
-                work += r2;
-                OPP_TRAIL_LERP(th, work, next, distance, z);
+                from = TRAIL_POINT_AT(from, offset);
+                OPP_TRAIL_LERP(th, from, next, distance, z);
                 op_unit_m_scale(th->scratch.matrix, state->scale * 0.000244140625f);
                 op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->mC0[3]);
                 op_mul_m(th->m80, th->m2C0, th->scratch.matrix);
@@ -608,7 +601,6 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     GsEnvPacket *g;
     KeHazeArg *w;
     u8 *pkt;
-    u32 c;
     s32 tbp;                    /* texture base: one of the two frame buffers */
     float sx;
     float sy;
@@ -622,10 +614,11 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     w = (KeHazeArg *)th->scratch.bytes;
     MMI_SQ_ZERO(0, w);
     {
-        register float *dst __asm__("$5") = w->color; /* DEBT(REG): Prepare the floating-point color destination in a1. */
-        register u32 *src __asm__("$4") = &sub->data.draw.color.word; /* DEBT(REG): Prepare the packed color source in a0. */
+        float *dst = w->color;
+        u32 *src = &sub->data.draw.color.word;
+
         w->pos[3] = 1.0f;
-        OPP_UNPACK_COLOR(dst, src, c);
+        OPP_UNPACK_COLOR(dst, src);
     }
     op_unit_m_scale(th->m80, 0.0625f);
     OPP_COPY_SUB_POS_TO_M40(th, sub);
@@ -733,8 +726,7 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
     ratio = table[angle];
     th->mC0[0][2] = ratio * e->position.parts.xyz[0];
     th->mC0[0][1] = e->position.parts.xyz[1];
-    TRAIL_SEQ(); /* DEBT(ORDER): Store height before loading the conversion constant. */
-    OPP_ANM_LOAD_POLAR(0x3D800000, th);
+    OPP_ANM_LOAD_POLAR(th);
 }
 
 void opp_anmm(ScriptThread *th, OpusPool *pool)
@@ -915,15 +907,11 @@ u8 *opp_anmm_jump(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 
 u8 *opp_anmm_wait_random(ScriptThread *o, OpusPool *b, u8 *p, AnimWork *w)
 {
-    register int v __asm__("$8") = o->flags >> 8; /* DEBT(REG): pass the opcode parameter to vf30 through t0. */
-    register int out __asm__("$9"); /* DEBT(REG): receive the converted result in t1. */
+    s32 random;
 
-    u32 one;
-    register u64 seedOffset __asm__("$5"); /* DEBT(REG): seedOffset in $5 holds the constants transferred to the VU random calculation. */
-
-    OPP_RANDOM_BELOW_SPLIT(out, v, one, seedOffset);
-    o->yieldTicks = out;
-    return p + 2;
+    OPP_RANDOM_BELOW_COUNT(random, o->flags >> 8);
+    o->yieldTicks = random;
+    return p + sizeof(u16);
 }
 
 u8 *opp_anmm_anm(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)

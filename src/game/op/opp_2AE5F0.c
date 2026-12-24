@@ -63,22 +63,20 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return pc + sizeof(*p);
 }
 
+static inline s32 oppRandomScaled(s32 scale)
+{
+    s32 random;
+
+    OPP_RANDOM_SCALED(random, scale);
+    return random;
+}
+
 /* Adds a random number between -arg and arg to the 16-bit field that the channel in the flags selects. */
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
-    u32 channel = o->flags & 0x7000;
-    register s16 *table __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): without it table and range have each other's register */
-    s32 range = p->arg;
-    register s32 value __asm__("$8"); /* DEBT(REG): the sum is computed in the register of the random number */
-    s64 random;
-    u16 *dst;
+    s16 *dst = (s16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]);
+    s16 value = oppRandomScaled(p->arg);
 
-    __asm__("" : "+r"(range)); /* DEBT(ORDER): Load the range before the low half of the table address. */
-    OPP_RANDOM_SCALED(random, range);
-    value = random;
-    __asm__(""); /* DEBT(ORDER): Narrow the random number before the table lookup. */
-    value = (s16)value;
-    dst = (u16 *)((u8 *)w + table[channel >> 12]);
     value += *dst;
     *dst = value;
     return p + 1;
@@ -157,16 +155,9 @@ OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *o, OpusPool *b, OppCmd16 *p
 u8 *opp_anmm_branch_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmdRandomJump *p = (OppCmdRandomJump *)pc;
-    s64 random;
-    s32 value;
-    register s32 threshold __asm__("$8"); /* DEBT(REG): the original leaves $2 free although nothing holds it here */
-    int offset;
+    int offset = sizeof(*p);
 
-    OPP_RANDOM_SCALED(random, 0x100);
-    value = random;
-    threshold = p->threshold;
-    offset = sizeof(*p);
-    if ((s16)value < threshold) {
+    if ((s16)oppRandomScaled(0x100) < p->threshold) {
         offset = p->jump;
     }
     return pc + offset;
