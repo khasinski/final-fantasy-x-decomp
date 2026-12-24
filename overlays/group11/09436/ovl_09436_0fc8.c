@@ -10,7 +10,7 @@ int effect_target_get_chr_id(int idx);
 int MsGetDamageLimit(u32, int);
 void effect_caster_face_target(int, int, int);
 
-void energy_rain_particle_task(void)
+void energy_rain_particle_task(P8Task *task)
 {
     EnergyRainWork *w = g_scene_work;
 
