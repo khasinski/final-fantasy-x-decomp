@@ -27,7 +27,7 @@ ScriptSub *opus_osu_set(OpusPool *p, ScriptSub *arg, u16 *pc, int key)
     if ((u16)++p->slots.serial > 0xFFEF) {
         p->slots.serial = -0x8000;
     }
-    b->tasks.pc[0] = pc;
+    b->tasks[0] = pc;
     return b;
 }
 
@@ -56,7 +56,7 @@ u16 *opu_unit(ScriptThread *th, u16 *pc)
     if ((u16)serial > 0xFFEF) {
         th->pool.slots.serial = -0x8000;
     }
-    unit->tasks.pc[0] = opusJumpAt(pc, 1);
+    unit->tasks[0] = opusJumpAt(pc, 1);
     th->result.unit = unit;
     return pc + 2;
 }
@@ -161,13 +161,13 @@ u16 *opu_task(ScriptThread *th, u16 *pc)
 
     if (i == 0) {
         for (i = 1; i < OPUS_TASK_COUNT; i++) {
-            if (sub->tasks.tagged[i] == 0) {
+            if (sub->tasks[i] == 0) {
                 goto found; /* DEBT(GOTO): free slot shares the store with the explicit-slot path */
             }
         }
     } else {
 found:
-        sub->tasks.tagged[i] = (sptr)opusJumpAt(pc, 1) | flag;
+        sub->tasks[i] = (u16 *)((sptr)opusJumpAt(pc, 1) | flag);
         sub->waitTicks[i] = 0;
     }
     return pc + 2;
@@ -178,11 +178,11 @@ u16 *opu_task_off(ScriptThread *th, u16 *pc) {
     ScriptSub *sub = th->sub;
 
     if (idx == 0) {
-        sub->tasks.tagged[3] = 0;
-        sub->tasks.tagged[2] = 0;
-        sub->tasks.tagged[1] = 0;
+        sub->tasks[3] = 0;
+        sub->tasks[2] = 0;
+        sub->tasks[1] = 0;
     } else {
-        sub->tasks.tagged[idx] = 0;
+        sub->tasks[idx] = 0;
     }
     return pc + 1;
 }
@@ -290,9 +290,9 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
 
             p = pool->slots.subs + s;
             s = redirect->task & (OPUS_TASK_COUNT - 1);
-            next = p->tasks.tagged[s] & OPUS_PC_SECOND_PASS;
+            next = (sptr)p->tasks[s] & OPUS_PC_SECOND_PASS;
             next = (uptr)pc + next + redirect->jump;
-            p->tasks.tagged[s] = next;
+            p->tasks[s] = (u16 *)next;
             p->waitTicks[s] = 1;
         }
         pc += 4;
