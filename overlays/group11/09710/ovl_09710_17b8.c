@@ -1,11 +1,7 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
-
+#include "looping_particle.h"
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_s1_ripple_parts[];
 
 
@@ -24,12 +20,5 @@ int macalania_spring3_s1_ripple_update(Slot80 *p)
     }
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 13), 1);
-    }
-    return 1;
+    return RunLoopingPart(p, 13);
 }

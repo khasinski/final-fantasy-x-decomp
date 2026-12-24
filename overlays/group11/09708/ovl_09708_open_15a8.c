@@ -1,12 +1,8 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
-
+#include "looping_particle.h"
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
 extern float g_legmove_surface_y;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_legmove_parts[];
 extern char g_msg_s1_legmove_init[];
 
@@ -27,17 +23,10 @@ int macalania_spring1_legmove_init(Slot80 *p)
         p->pose.position.z = 7.0f;
         p->pose.position.w = 0.0f;
     } else {
-        p->pose.position.x = 85.0f;
-        p->pose.position.y = 0.0f;
-        p->pose.position.z = 8.0f;
-        p->pose.position.w = 1.0f;
+        SetPartPosition(p, 85.0f, 0.0f, 8.0f);
     }
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.157597005f;
-    p->pose.scale[3] = 1.0f;
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.157597005f);
     return 1;
 }
 

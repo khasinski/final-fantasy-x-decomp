@@ -1,10 +1,8 @@
+#include "looping_particle.h"
 /* Battle-effect overlay 09705: 0x01B02C58..0x01B02D3C */
-#include "particle_runtime.h"
 #include "externs.h"
 
 extern float g_flash_positions[][4];
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_flash_init[];
 
 void sceVu0CopyVector(float *, float *);
@@ -24,11 +22,7 @@ int celestial_mirror_flash_init(Slot80 *p)
         effect_debug_error(g_msg_weapon_num);
     }
     sceVu0CopyVector(&p->pose.position.x, g_flash_positions[slot]);
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.127597004f;
-    p->pose.scale[3] = 1.0f;
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.127597004f);
     return 1;
 }

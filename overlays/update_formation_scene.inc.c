@@ -46,11 +46,12 @@ extern s16 SCENE_FORMATION_STARTED;
 extern u8 SCENE_PARTICLE_DATA[], SCENE_PARTICLE_FILE[], SCENE_PARTICLE_ENV[], SCENE_PARTICLE_WORKSPACE[],
     SCENE_BACK_COLOR[];
 extern Actor SCENE_PARTY[3], SCENE_TARGETS[];
+extern int SCENE_UPDATE_PARTICLES(void);
 extern int op_et_cue_busy_check(int), MsEffectMotionLevel(int), Sg_GetCurExecFrames(void), op_oef2_tex_clut_cue_check(int);
 extern void MsEffectReady(int, int), _pppInitData(void *, void *), pppInitEnv(void *, void *, void *, int);
 extern void yiRenderEnable(int), yiSetBackColor(void *), SCENE_APPLY_ACTORS(Actor *, int),
     SCENE_RESET_ACTOR(Actor *, int), SCENE_RESET_VIEW(int), MsEffectTerminate(int);
-extern void SCENE_UPDATE_SCENE(void), SCENE_UPDATE_PARTICLES(void), SCENE_DRAW_ACTORS(Actor *, int),
+extern void SCENE_UPDATE_SCENE(void), SCENE_DRAW_ACTORS(Actor *, int),
     SCENE_DRAW_SECONDARY(void);
 typedef struct {
     u_long128 position;
@@ -82,8 +83,8 @@ extern int op_oef2_tex_clut_cue_multi(int, int, int, int);
 extern int SCENE_SET_MOTION(Actor *, int);
 extern void SCENE_RESET_SPRITES(void), SCENE_CIRCLE_PARTY(Actor *, int, float *, u16, u16, float);
 extern void _pppAllFreePObject(void *), SCENE_START_SCRIPT(void *);
-/* The size, speed and acceleration come before the colour words: with the EABI's separate float and integer
- * argument registers this is register-for-register the same call, and it evaluates the floats first. */
+/* The three floats stand before the colour: behind it, as in the C of 09711's scene_curve_init, the two calls with a
+ * constant colour load it too early. In front of it their place among the integers makes no difference. */
 extern void SCENE_START_SPRITE(Sprite *sprite, void *path, int points, int life, int a, int b, void *texture,
                                float size, float speed, float accel, int color, int flags, int count);
 extern void SCENE_START_EFFECT(void *, int, float, float, float, float, float, float, float, float, float);
@@ -222,7 +223,7 @@ extern s16 SCENE_GATHER_STARTED;
 extern int SCENE_GATHER_SOUND, SCENE_GATHER_EFFECTS[3];
 extern u8 SCENE_GATHER_SCRIPT[], SCENE_GATHER_SCALE_EFFECT[];
 extern float SCENE_FRAME_RATIO(int, int);
-extern void SCENE_EFFECT_OFFSET(float *, s16, float), SCENE_UPDATE_OPENING(void);
+extern void SCENE_EFFECT_OFFSET(float *, int, float), SCENE_UPDATE_OPENING(void);
 
 typedef struct {
     float position[4], velocity[3], spin[3];
@@ -261,7 +262,7 @@ extern float SCENE_STORM_MATRICES[3][4][4], SCENE_CAMERA_KEYS[6], SCENE_CAMERA_T
 extern Beam SCENE_BEAMS[512];
 extern void sceVu0Normalize(Position, Position), sceVu0ScaleVector(Position, Position, float),
     sceVu0AddVector(Position, Position, Position), sceVu0SubVector(Position, Position, Position);
-extern int SCENE_DIRECTION_ANGLE(float, float);
+extern u16 SCENE_DIRECTION_ANGLE(float, float);
 extern void SCENE_DIRECTION_MATRIX(float (*)[4], Position), SCENE_CLEAR_BEAMS(void);
 extern int SCENE_BEAM(Position, Position, int, void *, int, int, float);
 extern Sprite *SCENE_ALLOCATE_SPRITE(void);
