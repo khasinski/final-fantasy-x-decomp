@@ -75,16 +75,11 @@ u16 *opu_local_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *from = opus_no_get(&th->pool, sub, (s16)pc[1]);
-    register ScriptSub *to __asm__("$4") = opus_no_get(&th->pool, sub, (s16)pc[2]); /* DEBT(REG): a0 holds the vector address for the VU load. */
+    ScriptSub *to = opus_no_get(&th->pool, sub, (s16)pc[2]);
     float (*m)[4];
-    u32 one;
     u32 flags;
 
-    one = 0x3F800000;
-    __asm__("" : "+r"(one) : "r"(to)); /* DEBT(ORDER): materialize 1.0f after opus_no_get return */
     OPU_POS_DELTA(th, from, to);
-    th->result.bits[3] = one;
-    __asm__(""); /* DEBT(ORDER): Keep memory accesses on their original side of the read of the flags. */
     flags = th->flags;
     flags &= 0x400;
     if (flags) {
@@ -94,9 +89,7 @@ u16 *opu_local_etc(ScriptThread *th, u16 *pc)
     } else {
         m = th->m40;
         op_vector_m(m[0], sub->pos, th->result.values[0]);
-        one = 0x3F800000;
         OPU_SET_TRANSLATION(m, sub);
-        *(u32 *)&m[3][3] = one;
     }
     flags = th->flags;
     if ((s16)flags & 0x8000) {

@@ -921,26 +921,19 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
     case 0x5000: {
         OpPointFifo *fifo = sub->work.fifo;
         OpFifoPoint *point = fifo->points;
-        register s32 idx __asm__("$4") = (fifo->head - 1) % fifo->capacity; /* DEBT(REG): keep the remainder in a0 for the point stride. */
 
-        __asm__("" : : "r"(idx)); /* DEBT(ORDER): keep the remainder in a0 before scaling the index. */
-        point += idx;
-        __asm__(""); /* DEBT(ORDER): finish the point address before loading 16.0f. */
-        OPU_VELOCITY_FROM_POINT(sub, point, 0x41800000);
+        point += (fifo->head - 1) % fifo->capacity;
+        OPU_VELOCITY_FROM_POINT(sub, point);
         pc += 2;
         break;
     }
-    case 0x6000: {
-        u32 z;
-
+    case 0x6000:
         opu_code_name_print(th, pc);
         MsGetMapCenter(th);
-        OPU_COPY_RESULT_TO_POS(sub, th, z);
-        __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
+        OPU_COPY_RESULT_TO_POS(sub, th);
         pc += 1;
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
-    }
     case 0x7000:
         pc += 1;
         y = Sg_GetSuimen();
