@@ -43,7 +43,7 @@ extern MenuCharacterName g_TOSaveChrNames[20];
 
 /* Block of the change window, TOInitBtlWinChange clears and fills it. */
 typedef struct BtlChangeWinSel {
-    s16 h0; /* DEBT(NAME): 3, never read */
+    s16 h0; /* TOInitBtlWinChange sets this to 3 after clearing the block. No reader. */
     s16 owner;
     u8 pad04[8];
     s32 count; /* rows, from TOGetSaveWindow */
