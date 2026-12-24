@@ -8,8 +8,8 @@
    complete as the code in this package needs. */
 
 typedef struct Chr P1Chr;
-struct P1Model;
-struct P1SlotList;
+struct MdcHdr;
+struct OpusOrbitPool;
 
 /* Packed 32-bit color; 4-byte struct copy (lw/sw). */
 typedef struct P1Rgba {
@@ -34,14 +34,18 @@ typedef struct P1Sub {
     float rot[4];       /* 0x90 */
     u8 padA0[0x1C];
     void *work;         /* 0xBC: per-effect buffer from op_malloc */
-    u8 padC0[8];
+    u8 padC0[2];
+    u16 drawId;          /* 0xC2: ScriptSub.data.draw.mode.drawId */
+    u32 drawParams;      /* 0xC4: ScriptSub.data.draw.params */
     P1Rgba color;       /* 0xC8 */
 } P1Sub;
 
 typedef struct P1Obj300 {
     u8 pad00[0x28];
     u8 *model;          /* 0x28: model data (opus_subdiv_mesh_size layout) */
-    u8 pad2C[0x7C];
+    u8 pad2C[0x28];
+    u8 *packetCursor;    /* 0x54: OpusPool.packetCursor */
+    u8 pad58[0x50];
 } P1Obj300;
 
 /* Script thread running the effect. */
@@ -64,6 +68,14 @@ typedef struct P1Th {
     P1Obj300 obj300;    /* 0x300 */
     void *heap;         /* 0x3A8 */
 } P1Th;
+
+#if defined(__R5900__)
+typedef char P1DomeLayout[
+    sizeof(P1Sub) == 0xCC && offsetof(P1Sub, drawId) == 0xC2 &&
+    offsetof(P1Sub, drawParams) == 0xC4 && sizeof(P1Obj300) == 0xA8 &&
+    offsetof(P1Obj300, packetCursor) == 0x54 &&
+    offsetof(P1Th, obj300) == 0x300 && offsetof(P1Th, heap) == 0x3A8 ? 1 : -1];
+#endif
 
 typedef struct P1RingEnt {
     float x;
@@ -106,10 +118,10 @@ void Sg_FadeOutW(int v);
 /* overlay-internal (other p1 units) */
 void opus_arc_emit(P1Ring *ring, P1Sub *sub);
 void opus_arcs_draw(void *work, P1Sub *sub, P1Th *th, int h212);
-int opus_subdiv_mesh_size(struct P1Model *model);
+int opus_subdiv_mesh_size(struct MdcHdr *model);
 void opus_subdiv_mesh_build(void *work, u8 *model, P1Th *th);
 void opus_subdiv_mesh_draw(void *work, P1Sub *sub, P1Sub *other, P1Th *th, void *m280, void *m2C0);
-void opus_orbit_particles_init(struct P1SlotList *list, u32 n);
-void opus_orbit_particles_draw(void *work, void *other_work, P1Sub *sub, P1Sub *other, P1Th *th, void *mC0, int h212);
+void opus_orbit_particles_init(struct OpusOrbitPool *list, u32 n);
+void opus_orbit_particles_draw(struct OpusOrbitPool *work, void *other_work, P1Sub *sub, P1Sub *other, P1Th *th, void *mC0, int h212);
 
 #endif

@@ -10,9 +10,16 @@ typedef struct ParticlePath {
     float lastSample;
     u8 pad1C[0x1A];
     u8 lastIndex;               /* 0x36 newest entry of samples */
-    u8 pad37[9];
+    u8 pad37[7];
+    u16 flags;                  /* 0x3E KeThBP flags, tested by EgoThCst_get_flag_2000 */
     float samples[0][12];
 } ParticlePath;
+
+#if defined(__R5900__)
+typedef char ParticlePathLayout[
+    sizeof(ParticlePath) == 0x40 && offsetof(ParticlePath, lastIndex) == 0x36 &&
+    offsetof(ParticlePath, flags) == 0x3E && offsetof(ParticlePath, samples) == 0x40 ? 1 : -1];
+#endif
 
 typedef struct ParticlePathTiming {
     u8 pad00[0x20];

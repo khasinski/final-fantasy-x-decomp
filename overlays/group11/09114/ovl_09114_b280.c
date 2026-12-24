@@ -1,76 +1,47 @@
-#include "common.h"
-
+#include "ego_init.h"
 #include "ovl_resident.h"
-typedef struct TrackVal {
-    u8 pad00[0x20];
-    u32 vec20[3];
-    float f2C;
-} TrackVal;
+#include "ixion_visit.h"
 
-typedef struct InnerObj {
-    u8 pad00[0x20];
-    float mtx20[4][4];  /* 0x20 */
-    float mtx60[4][4];  /* 0x60 */
-    float mtxA0[4][4];  /* 0xA0 */
-    float mtxE0[4][4];  /* 0xE0 */
-    u32 f120[3];        /* 0x120 */
-    u8 pad12C[0x4];
-    float vec130[3];    /* 0x130 */
-    float f13C;         /* 0x13C */
-    TrackVal *p140;     /* 0x140 */
-    TrackVal *p144;     /* 0x144 */
-    TrackVal *p148;     /* 0x148 */
-    u8 pad14C[0x4];
-    void *p150;         /* 0x150 */
-    s32 p154;           /* 0x154 */
-} InnerObj;
+extern void EgoMat_visit(IxionVisit *);
+extern void ego_vec_visit(EgoVec *, u32);
+extern void ego_ivec_visit(EgoIVec *, u32);
+extern void ego_mtx_rot_xyz(EgoFloat4 *, EgoInt4 *);
+extern float Ch_GetDataScale(Chr *);
 
-typedef struct OuterObj {
-    InnerObj *p00;
-    u8 b04;
-    u8 b05;
-} OuterObj;
-
-void EgoMat_visit(OuterObj *a0);
-void ego_vec_visit(TrackVal *a0, u32 a1);
-void ego_ivec_visit(TrackVal *a0, u32 a1);
-void ego_mtx_rot_xyz(float (*mtx)[4], void *vec);
-float Ch_GetDataScale(void *a0);
-
-void EgoBoneMat_visit(register OuterObj *a0)
+void EgoBoneMat_visit(register IxionVisit *visit)
 {
-    InnerObj *p = a0->p00;
-    float mtx10[4][4];
-    float mtx50[4][4];
-    float vec90[4];
+    EgoBoneMat *bone = visit->node;
+    float boneMatrix[4][4];
+    float rotation[4][4];
+    float scale[4];
     float unused_a0[4];
 
-    EgoMat_visit(a0);
-    if (!(a0->b04 & 1)) {
+    EgoMat_visit(visit);
+    if (!(visit->done & 1)) {
         return;
     }
 
-    ego_vec_visit(p->p140, a0->b05);
-    ego_ivec_visit(p->p148, a0->b05);
-    ego_vec_visit(p->p144, a0->b05);
-    Ch_ElemGetMatrix(p->p150, p->p154, mtx10);
-    ego_mtx_rot_xyz(p->mtx60, p->p148->vec20);
-    sceVu0ScaleVector(vec90, p->p144->vec20, p->p144->f2C * 1000.0f);
-    sceVu0ScaleVector(p->mtx20[0], p->mtx60[0], vec90[0]);
-    sceVu0ScaleVector(p->mtx20[1], p->mtx60[1], vec90[1]);
-    sceVu0ScaleVector(p->mtx20[2], p->mtx60[2], vec90[2]);
-    sceVu0CopyVector(p->mtx20[3], p->p140->vec20);
-    p->f120[0] = p->p148->vec20[0];
-    p->f120[1] = p->p148->vec20[1];
-    p->f120[2] = p->p148->vec20[2];
-    sceVu0CopyVector(p->vec130, p->p144->vec20);
-    p->f13C *= Ch_GetDataScale(p->p150);
-    sceVu0Normalize(mtx50[0], mtx10[0]);
-    sceVu0Normalize(mtx50[1], mtx10[1]);
-    sceVu0Normalize(mtx50[2], mtx10[2]);
-    mtx50[3][0] = mtx50[3][1] = mtx50[3][2] = 0.0f;
-    mtx50[3][3] = 1.0f;
-    sceVu0MulMatrix(p->mtxE0, mtx50, p->mtx60);
-    sceVu0MulMatrix(p->mtxA0, mtx10, p->mtx20);
-    sceVu0ApplyMatrix(p->mtxA0[3], mtx10, p->mtx20[3]);
+    ego_vec_visit(bone->base.n0, visit->mark);
+    ego_ivec_visit(bone->base.n1, visit->mark);
+    ego_vec_visit(bone->base.n2, visit->mark);
+    Ch_ElemGetMatrix(bone->chr, bone->bone, boneMatrix);
+    ego_mtx_rot_xyz(bone->base.m60, &bone->base.n1->v);
+    sceVu0ScaleVector(scale, &bone->base.n2->v, bone->base.n2->v.w * 1000.0f);
+    sceVu0ScaleVector(&bone->base.m20[0], &bone->base.m60[0], scale[0]);
+    sceVu0ScaleVector(&bone->base.m20[1], &bone->base.m60[1], scale[1]);
+    sceVu0ScaleVector(&bone->base.m20[2], &bone->base.m60[2], scale[2]);
+    sceVu0CopyVector(&bone->base.m20[3], &bone->base.n0->v);
+    bone->base.rot.x = bone->base.n1->v.x;
+    bone->base.rot.y = bone->base.n1->v.y;
+    bone->base.rot.z = bone->base.n1->v.z;
+    sceVu0CopyVector(&bone->base.scale, &bone->base.n2->v);
+    bone->base.scale.w *= Ch_GetDataScale(bone->chr);
+    sceVu0Normalize(rotation[0], boneMatrix[0]);
+    sceVu0Normalize(rotation[1], boneMatrix[1]);
+    sceVu0Normalize(rotation[2], boneMatrix[2]);
+    rotation[3][0] = rotation[3][1] = rotation[3][2] = 0.0f;
+    rotation[3][3] = 1.0f;
+    sceVu0MulMatrix(bone->base.mE0, rotation, bone->base.m60);
+    sceVu0MulMatrix(bone->base.mA0, boneMatrix, bone->base.m20);
+    sceVu0ApplyMatrix(&bone->base.mA0[3], boneMatrix, &bone->base.m20[3]);
 }

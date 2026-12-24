@@ -1,26 +1,16 @@
-typedef unsigned char u8;
-typedef struct {
-    u8 pad00[0x20];
-    u8 b20[0x10];
-    u8 b30[0x10];
-    void *p40;
-    void *p44;
-} Ovl9386Obj84c8;
-typedef struct {
-    Ovl9386Obj84c8 *obj;
-    u8 b04;
-} Ovl9386Msg84c8;
-extern void EgoVec_visit(Ovl9386Msg84c8 *msg);
-extern void fn_sys_107428(void *, void *, int, void *);
-extern void fn_sys_2dd020(void *, void *, void *);
+#include "ego_bone_pos.h"
 
-void EgoBonePos_visit(Ovl9386Msg84c8 *msg) {
-    Ovl9386Obj84c8 *obj;
+extern void EgoVec_visit(EgoBonePosVisitMsg *msg);
+extern void fn_sys_107428(struct Chr *, int, int, EgoFloat4 *);
+extern void fn_sys_2dd020(EgoFloat4 *, EgoFloat4 *, EgoFloat4 *);
+
+void EgoBonePos_visit(EgoBonePosVisitMsg *msg) {
+    EgoBonePosNode *obj;
     EgoVec_visit(msg);
-    if ((u8)(msg->b04 & 1) == 0) {
+    if ((u8)(msg->flags & 1) == 0) {
         return;
     }
     obj = msg->obj;
-    fn_sys_107428(obj->p40, obj->p44, 0, obj->b20);
-    fn_sys_2dd020(obj->b20, obj->b20, obj->b30);
+    fn_sys_107428(obj->chr, obj->bone, 0, &obj->position.v);
+    fn_sys_2dd020(&obj->position.v, &obj->position.v, &obj->offset);
 }

@@ -1,12 +1,10 @@
 #include "ffx/model_work.h"
 #include "mdc_draw.h"
+#include "scene.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x104];
-    float f104;
-} State9319_09319;
 
+/* Same layout as P8Targets; typed pC4 avoids pointer-to-sptr cast on handles[0x20]. */
 typedef struct {
     u8 pad00[0x04];
     s32 w04;
@@ -19,7 +17,7 @@ typedef struct {
 extern float g_clone_scales[];
 extern Obj758 g_targets;
 extern MdcHdr *g_clone_mdc;
-extern State9319_09319 *g_scene_work;
+extern VoodooWork *g_scene_work;
 extern u8 *g_clone_hsv_palette;
 
 extern void *Sg_PacketGetPtr(void);
@@ -71,8 +69,8 @@ void voodoo_spawn_clone(void)
 
 void voodoo_set_clone_scale(void)
 {
-    State9319_09319 *s0 = g_scene_work;
-    s0->f104 = g_clone_scales[effect_target_get_chr_id(0) - 8];
+    VoodooWork *s0 = g_scene_work;
+    s0->cloneScale = g_clone_scales[effect_target_get_chr_id(0) - 8];
 }
 
 void voodoo_draw_clone(float (*a0)[4], u8 a1)

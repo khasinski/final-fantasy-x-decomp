@@ -1,8 +1,8 @@
+#include "ego_targets_init.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *msg);
 extern void EgoCtrl_init(void *msg);
 extern void fire_burst_start(void *);
@@ -19,12 +19,12 @@ extern HeapMgr g_ovl_mgr;
 extern u8 g_ovl_buf[];
 extern u8 g_scene_task[];
 
-int fire_uw_init(void) {
+int fire_uw_init(int id) {
     void *m0[4];
     void *m16;
     HeapCfg *p;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
 
     g_packet_buf_start = g_packet_buf;
     m16 = g_task_tag;

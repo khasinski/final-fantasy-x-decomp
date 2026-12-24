@@ -1,3 +1,4 @@
+/* 09552, Jump: the caster moves to the target (frames 56 to 83), hits it, and goes back from frame 120. A flying target gets another blast. */
 #include "p8_motion.h"
 #include "particle_shake.h"
 #include "p8_character_path.h"
@@ -27,8 +28,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
-
-struct Chr;
 
 extern void *effect_target_get_handle(int);
 extern float effect_target_get_yaw(int);
@@ -82,6 +81,7 @@ int jump_scene_init(void)
     caster_rot.y = effect_target_get_yaw(-1);
     caster_rot.z = 0.0f;
 
+    /* The particles at the caster when it leaves. */
     particle = &g_particles[3];
     particle_mgr_start(mgr, particle, 0.01f, 3, 53, 0, 0);
     effect_target_get_pos(-1, &particle->trans.v, 0);
@@ -89,6 +89,7 @@ int jump_scene_init(void)
     particle->trans.v.y -= 0.5f;
     particle->offset.v.z = -4.0f;
 
+    /* The caster stops 32 units in front of the target. */
     effect_target_get_pos(0, &dest_pos, 3);
     local_offset.x = 0.0f;
     local_offset.y = 0.0f;
@@ -101,6 +102,7 @@ int jump_scene_init(void)
     g_caster_paths[0].delay = 56;
     g_caster_paths[1].flags = 0;
 
+    /* The blast at the target, with the sound of the hit. The damage falls due when it starts. */
     if (effect_target_is_flying(0, 1, 56) == 0) {
         u8 *sound_seq;
         particle = &g_particles[1];
@@ -183,6 +185,7 @@ void jump_main_task(P8Task *task)
     P8Point btl_pos;
     int motion_done;
 
+    /* The way back. */
     if (g_return_delay_frames_left > 0) {
         if (--g_return_delay_frames_left == 0) {
             effect_target_get_btl_pos(-1, &btl_pos);
@@ -203,6 +206,7 @@ void jump_main_task(P8Task *task)
     }
 }
 
+/* Puts the blast at the height of the target when it starts, once. */
 void jump_snap_target_y_cb(P8PObj *obj)
 {
     P8Point target_pos;

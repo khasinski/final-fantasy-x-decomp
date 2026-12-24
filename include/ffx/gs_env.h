@@ -50,6 +50,12 @@ static inline u32 gsEnvLowWord(const GsEnvEntry *entry)
     return *word;
 }
 
+/* GS memory in blocks of 256 bytes, the unit of TBP: each of the two frame buffers (512 x 416, 32 bits) takes OP_FRAME_BLOCKS. The
+ * effects keep a copy of a frame behind them. FBP of the register FRAME counts pages of 32 blocks. */
+#define OP_FRAME_BLOCKS 0xD00
+#define OP_FRAME_COPY_BASE (2 * OP_FRAME_BLOCKS)
+#define GS_BLOCKS_PER_PAGE 32
+
 extern GsEnvPacket g_AbmapGsEnvPacket; /* Sphere Grid copy */
 extern GsEnvPacket g_GsEnvInitPacket;
 extern GsEnvPacket g_OpMdGsEnvPacket;

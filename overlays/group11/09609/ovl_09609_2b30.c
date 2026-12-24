@@ -56,7 +56,7 @@ void reels_slot_draw_symbol(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 
     p->ul64[1] = 0x0005125125125126ULL;
     p++;
 
-    tex = (u64 *)op_oef2_a_get(&g_tex_se_oef2_data, 2, t->tex_idx);
+    tex = (u64 *)op_oef2_a_get(&g_tex_se_oef2_data, OEF2_TABLE_TEXTURES, t->tex_idx);
     p->ul64[0] = *tex;
     p++;
 

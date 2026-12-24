@@ -1,6 +1,7 @@
 #include "p8_particle_setup.h"
-/* Battle-effect overlay 09540: 0x01B02B80..0x01B02F20 */
+/* 09540: the port of Kilika. Start and one step of the effect: three scenes run while effect flag 0 is set, flag 1 ends it. */
 #include "particle_runtime.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
@@ -16,14 +17,14 @@ extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern T6_PrOps g_particle_prop_ops[];
-extern u8 g_s3_effect_timeline[];
-extern u8 g_s2_effect_timeline[];
-extern u8 g_s1_effect_timeline[];
+extern TtEnt g_s3_effect_timeline[];
+extern TtEnt g_s2_effect_timeline[];
+extern TtEnt g_s1_effect_timeline[];
 extern struct Chr *g_tidus_chr;
 extern int g_effect_frame;
-extern int g_s1_tt_scene[];
-extern int g_s2_tt_scene[];
-extern int g_s3_tt_scene[];
+extern TtRing g_s1_tt_scene;
+extern TtRing g_s2_tt_scene;
+extern TtRing g_s3_tt_scene;
 extern char g_msg_op_effect_init[];
 extern char g_msg_smk_vib_hd[];
 extern char g_msg_s1_time[];
@@ -37,11 +38,11 @@ int effect_debug_log(char *, ...);
 void effect_debug_error(char *);
 void effect_debug_screen_print(char *, int);
 void effect_debug_screen_locate(int, int);
-void timed_effect_ring_init(void *, void *, int);
-void timed_effect_ring_update(void *);
-int timed_effect_ring_end_quiet(void *);
-struct Chr;
+void timed_effect_ring_init(TtRing *, TtEnt *, int);
+int timed_effect_ring_update(TtRing *);
+int timed_effect_ring_end_quiet(TtRing *);
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
+
 int kilika_port_effect_init(int effect_id)
 {
     HeapCfg *cfg;
@@ -59,9 +60,9 @@ int kilika_port_effect_init(int effect_id)
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
-    timed_effect_ring_init(g_s1_tt_scene, g_s1_effect_timeline, 0x17);
-    timed_effect_ring_init(g_s2_tt_scene, g_s2_effect_timeline, 9);
-    timed_effect_ring_init(g_s3_tt_scene, g_s3_effect_timeline, 7);
+    timed_effect_ring_init(&g_s1_tt_scene, g_s1_effect_timeline, 23);
+    timed_effect_ring_init(&g_s2_tt_scene, g_s2_effect_timeline, 9);
+    timed_effect_ring_init(&g_s3_tt_scene, g_s3_effect_timeline, 7);
     g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
     if (g_tidus_chr == 0) {
         effect_debug_error(g_msg_smk_vib_hd);
@@ -110,20 +111,20 @@ int kilika_port_effect_update(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        effect_debug_screen_locate(0x20, 0x1A);
-        effect_debug_screen_print(g_msg_s1_time, g_s1_tt_scene[0]);
-        effect_debug_screen_locate(0x20, 0x1B);
-        effect_debug_screen_print(g_msg_s2_time, g_s2_tt_scene[0]);
-        effect_debug_screen_locate(0x20, 0x1C);
-        effect_debug_screen_print(g_msg_s3_time, g_s3_tt_scene[0]);
-        timed_effect_ring_update(g_s1_tt_scene);
-        timed_effect_ring_update(g_s2_tt_scene);
-        timed_effect_ring_update(g_s3_tt_scene);
+        effect_debug_screen_locate(32, 26);
+        effect_debug_screen_print(g_msg_s1_time, g_s1_tt_scene.frame);
+        effect_debug_screen_locate(32, 27);
+        effect_debug_screen_print(g_msg_s2_time, g_s2_tt_scene.frame);
+        effect_debug_screen_locate(32, 28);
+        effect_debug_screen_print(g_msg_s3_time, g_s3_tt_scene.frame);
+        timed_effect_ring_update(&g_s1_tt_scene);
+        timed_effect_ring_update(&g_s2_tt_scene);
+        timed_effect_ring_update(&g_s3_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end_quiet(g_s1_tt_scene);
-        timed_effect_ring_end_quiet(g_s2_tt_scene);
-        timed_effect_ring_end_quiet(g_s3_tt_scene);
+        timed_effect_ring_end_quiet(&g_s1_tt_scene);
+        timed_effect_ring_end_quiet(&g_s2_tt_scene);
+        timed_effect_ring_end_quiet(&g_s3_tt_scene);
         effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
         MsEffectTerminate(g_effect_id);
         return 1;

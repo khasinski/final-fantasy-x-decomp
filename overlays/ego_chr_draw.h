@@ -10,8 +10,16 @@ typedef struct EgoChrDraw {
     int situation;              /* 0x1C see Ch_DrawMainSituation */
 } EgoChrDraw;
 
+typedef struct {
+    EgoChrDraw *draw;
+    EgoNode *parent;
+    int situation;
+} EgoChrDrawInit;
+
 #if defined(__R5900__)
 typedef char EgoChrDrawLayout[offsetof(EgoChrDraw, situation) == 0x1C && sizeof(EgoChrDraw) == 0x20 ? 1 : -1];
+typedef char EgoChrDrawInitLayout[
+    offsetof(EgoChrDrawInit, situation) == 8 && sizeof(EgoChrDrawInit) == 0xC ? 1 : -1];
 #endif
 
 extern void EgoChrDraw_init_simple(void *);
@@ -20,7 +28,7 @@ extern void EgoChrDraw_free(void *);    /* empty in retail, name from its use on
 
 static __inline__ void ego_chr_draw_init_simple(EgoChrDraw *draw, EgoNode *parent, int situation)
 {
-    struct { EgoChrDraw *draw; EgoNode *parent; int situation; } m;
+    EgoChrDrawInit m;
     m.draw = draw;
     m.parent = parent;
     m.situation = situation;

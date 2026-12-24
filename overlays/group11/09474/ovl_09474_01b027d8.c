@@ -1,3 +1,4 @@
+/* 09474, Yojimbo is summoned: the portal opens with a flash and the petals light their surroundings. */
 #include "common.h"
 #include "ffx/types.h"
 #include "ffx/op_timed.h"
@@ -42,8 +43,8 @@ void yojimbo_summon_portal_open_start(void) {
     portal->translation[1] -= 30.0f;
 
     flash = &s->flash;
-    flash->end[3] = 0x40;
-    flash->delay = 0x82;
+    flash->end[3] = 64;
+    flash->delay = 130;
     flash->blend = 0x44;
     flash->start[3] = 0;
     flash->start[2] = 0;

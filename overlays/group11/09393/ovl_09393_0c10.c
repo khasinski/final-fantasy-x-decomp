@@ -4,36 +4,28 @@
 #include "effect_script.h"
 #include "common.h"
 #include "ffx/oef2.h"
-#include "p8_types.h"
-
-typedef struct Cfg09393_09393_0c10 {
-    int unk00;
-    int count;
-    u8 pad08[0x0C];
-    u8 ids[0xB0];
-    void *chrs[3];
-} Cfg09393_09393_0c10;
+#include "scene.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
-extern Cfg09393_09393_0c10 g_targets;
+extern P8Targets g_targets;
 extern P8PppMgr g_particle_mgr;
 extern int g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern void *g_scene_work;
+extern HellbiterWork *g_scene_work;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
 
-void hellbiter_script_task(void *a0);
-void hellbiter_particles_task(void);
+void hellbiter_script_task(P8Task *a0);
+void hellbiter_particles_task(P8Task *a0);
 void hellbiter_work_init(void);
 void effect_chr_load_start(int id);
 int effect_chr_load_poll(int id);
 void effect_set_map_color_mod(int a0);
-u8 *effect_task_alloc(void *fn);
-void effect_task_enqueue(void *p);
+P8Task *effect_task_alloc(P8TaskFn fn);
+void effect_task_enqueue(P8Task *p);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 
@@ -49,15 +41,15 @@ int hellbiter_load_head_chr_poll(void)
 
 int hellbiter_scene_init(void)
 {
-    Cfg09393_09393_0c10 *p = &g_targets;
+    P8Targets *p = &g_targets;
     u8 *buf = g_work_mem;
     P8PppMgr *mgr;
     int i;
-    u8 *t;
+    P8Task *t;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = buf + 0x40000;
-    g_scene_work = buf + 0x140000;
+    g_scene_work = (HellbiterWork *)(buf + 0x140000);
     for (i = p->count - 1; i >= 0; i--) {
         p->ids[i + 3] = p->ids[i];
     }
@@ -69,10 +61,10 @@ int hellbiter_scene_init(void)
     effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(hellbiter_script_task);
-    t[0x18] = 1;
+    t->group = 1;
     effect_task_enqueue(t);
     t = effect_task_alloc(hellbiter_particles_task);
-    t[0x18] = 2;
+    t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }

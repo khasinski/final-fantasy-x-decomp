@@ -431,6 +431,8 @@ static inline void ovl_random_velocity(void *out, const void *dir, const void *p
  *   OVL_ORBIT_AXES(end, start, k, x, y, origin)    x = (end - start) * k.x, origin = start + x, y = (0, -1, 0) x x with the length max(k.z - y.x, k.y)
  *   OVL_POINT_AT_DISTANCE(dst, target, origin, k)  dst = (origin + d / |d| * k.w, 1) with d = target - origin; |d| replaces target.x
  *   OVL_TRAIL_SIDE(side, delta, prev, next, bits)  d = next - prev, n = |d.xz|: delta = (d.x / n, n, d.z / n), side = (delta.z, 0, -delta.x) / 2
+ *                                                  delta is stored, then loaded again for side. It is an operand for each of the two, because the PS2
+ *                                                  compiler goes on with its reload registers behind the last operand; one operand shifts them all
  *   OVL_CENTER_TRIANGLE(rec, a, b, c)              rec[0] = centre of a, b, c, rec[2..4] = a, b, c - centre, rec[5] = 0
  *   OVL_FTOI4XY_NR(dst, src)                       VU0_ABM_FTOI4XY with .set noreorder
  *   OVL_FTOI4XY(dst, src)                          the same in $vf1/$vf2 */
@@ -567,10 +569,10 @@ static inline void ovl_random_velocity(void *out, const void *dir, const void *p
         "lqc2 $vf31,0(%4)\n\tlqc2 $vf30,0(%3)\n\tvsub.xyzw $vf29,$vf31,$vf30\n\tvmul.xz $vf31,$vf29,$vf29\n\t" \
         "vaddz.x $vf30,$vf31,$vf31z\n\tvsqrt Q,$vf30x\n\tvwaitq\n\tvaddq.y $vf30,$vf0,Q\n\t" \
         "vdiv Q,$vf0w,$vf30y\n\tlui %0,0x3f00\n\tqmtc2 %0,$vf31\n\tvsubw.z $vf31,$vf0,$vf0w\n\tvwaitq\n\t" \
-        "vmulq.xz $vf30,$vf29,Q\n\tsqc2 $vf30,0(%2)\n\tlqc2 $vf29,0(%2)\n\tvadd.xz $vf30,$vf30,$vf29\n\t" \
+        "vmulq.xz $vf30,$vf29,Q\n\tsqc2 $vf30,0(%2)\n\tlqc2 $vf29,0(%5)\n\tvadd.xz $vf30,$vf30,$vf29\n\t" \
         "vmulx.xz $vf30,$vf29,$vf31x\n\tvaddz.x $vf31,$vf0,$vf30z\n\tvmulx.z $vf31,$vf31,$vf30x\n\t" \
         "sqc2 $vf31,0(%1)" \
-        : "=&r"(bits) : "r"(side), "r"(delta), "r"(prev), "r"(next) : "memory")
+        : "=&r"(bits) : "r"(side), "r"(delta), "r"(prev), "r"(next), "r"(delta) : "memory")
 #define OVL_CENTER_TRIANGLE(rec, a, b, c) \
     __asm__ volatile( \
         "lui $2, 0x3eaa\n\tori $2, $2, 0xaaab\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tlqc2 $vf3, 0(%2)\n\t" \
@@ -1019,6 +1021,8 @@ static inline void ovl_camera_reset(void *v)
  *   OVL_COPY_VEC2_A3(dst, src, dst2, src2)  dst = src, dst2 = src2
  *   OVL_ZERO_128(q)                         q = 0, a 128-bit variable
  *   OVL_MOVE_ZERO(i)                        i = 0 as an instruction of its own
+ *   OVL_COPY_VEC_VF31_M(dst, src)           dst = src, VU0_COPY_VEC_VF31 of vu0.h that names the memory it reads and writes instead of all
+ *                                           memory: the PS2 compiler keeps other values in registers across it (draw_gap_trail)
  *   OVL_COPY_ROW(v, off, src)               the vector at the offset off of v = src
  *   OVL_COPY_ROW_2(v, off, off2, src)       the same for two offsets
  *   OVL_LENGTH_XYZ_VF31(out, v)             out = |v.xyz|
@@ -1043,6 +1047,9 @@ static inline void ovl_camera_reset(void *v)
     __asm__("por %0,$0,$0" : "=r"(q))
 #define OVL_MOVE_ZERO(i) \
     __asm__("move %0,$0" : "=r"(i))
+#define OVL_COPY_VEC_VF31_M(dst, src) \
+    __asm__ volatile("lqc2 $vf31, %1\n\tsqc2 $vf31, 0(%2)" \
+                     : "=m"(*(u_long128 *)(dst)) : "m"(*(const u_long128 *)(src)), "r"(dst))
 #define OVL_COPY_ROW(v, off, src) \
     __asm__ volatile("lqc2 $vf31, 0(%0)\n\tsqc2 $vf31, " #off "(%1)" : : "r"(src), "r"(v) : "memory")
 #define OVL_COPY_ROW_2(v, off, off2, src) \
@@ -1067,6 +1074,7 @@ static inline void ovl_camera_reset(void *v)
 #define OVL_COPY_VEC2_A3(dst, src, dst2, src2) (vu0m_copy(dst, src), vu0m_copy(dst2, src2))
 #define OVL_ZERO_128(q) VU0M_SET_VEC(q, vu0m_vec(0.0f, 0.0f, 0.0f, 0.0f))
 #define OVL_MOVE_ZERO(i) ((i) = 0)
+#define OVL_COPY_VEC_VF31_M(dst, src) vu0m_copy(dst, src)
 #define OVL_COPY_ROW(v, off, src) vu0m_copy((u8 *)(v) + (off), src)
 #define OVL_COPY_ROW_2(v, off, off2, src) (vu0m_copy((u8 *)(v) + (off), src), vu0m_copy((u8 *)(v) + (off2), src))
 #define OVL_LENGTH_XYZ_VF31(out, v) ((out) = vu0m_len3(v))

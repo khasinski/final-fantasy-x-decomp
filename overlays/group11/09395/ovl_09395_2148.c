@@ -1,15 +1,9 @@
+#include "p8_types.h"
 #include "particle_step.h"
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-typedef struct {
-    float v[4];
-} Vec4_2148;
-
-typedef struct {
-    float v[16];
-} Mat4_2148;
 
 extern float g_soul_part_scale;
 extern void *g_sound_cue_1;
@@ -18,9 +12,9 @@ extern u8 g_particle_heap_mgr[];
 extern Slot80 g_soul_parts[];
 extern s32 g_target_count;
 extern s32 g_target_death_flags[];
-extern Vec4_2148 g_soul_positions[];
-extern Mat4_2148 g_soul_path_spline_tables[];
-extern Mat4_2148 g_soul_path_points[];
+extern P8Vec g_soul_positions[];
+extern P8Mtx g_soul_path_spline_tables[];
+extern P8Mtx g_soul_path_points[];
 extern float g_soul_path_t[];
 extern float g_soul_path_step[];
 extern const s32 g_flash_frames;
@@ -50,7 +44,7 @@ s32 mega_death_soul_spline_update(Slot80 *s3)
         }
         op_spline_xyz(&g_soul_positions[idx], &g_soul_path_points[idx], &g_soul_path_spline_tables[i], 4, *p11d0);
     }
-    g_soul_positions[i].v[3] = 1.0f;
+    g_soul_positions[i].f[3] = 1.0f;
     sceVu0CopyVector(&s3->pose.position.x, &g_soul_positions[i]);
     f = g_soul_part_scale;
     s3->pose.scale[2] = s3->pose.scale[1] = s3->pose.scale[0] = f;

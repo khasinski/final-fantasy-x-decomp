@@ -14,8 +14,12 @@ extern void EgoVec_init(void *);
 extern void EgoIVec_init(void *);
 extern void EgoStdMat_visit_thunk(void *);
 extern void EgoListItm_unlink(void *);
-extern unsigned char g_precam_task_tag[];
-extern unsigned char g_sym_0f90[];
-extern unsigned char g_precam_effect_root[];
+extern struct EgoTaskTag g_task_tag;
+extern struct EgoTaskTag g_precam_task_tag;
+extern struct EgoNode g_scene_root;
+extern struct EgoNode g_sym_0f90;
+extern struct EgoNode g_precam_effect_root;
+extern void *g_refract_cache_start;
+extern void *g_packet_buf_start;
 
 #endif /* OVL_09114_EXTERNS_H */

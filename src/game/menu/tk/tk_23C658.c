@@ -50,15 +50,6 @@ extern char g_TkMenuTutoSummonCountFmt[];
 extern char g_TkMenuTutoTermMsg[];
 extern char g_TkMenuTutoMaskFmt[];
 
-int TkCdReadSync(int a);
-int MsGetSaveConfigEnglish(void);
-void TkMenuRefreshPartyList(void);
-void TkMenuUpdateAllPara(void);
-void TkMsSetSaveParamAll(void);
-void TOMenuAtelReq(int a, int b, int c);
-int TkMenuGetPlayerListMax(void);
-int TkMenuGetSummonListMax(void);
-void SndSepLock(int a);
 
 void TkMenuCtrlTuto(Task *task)
 {

@@ -2,6 +2,7 @@
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "p8_math.h"
 
 #include "../../triangle_particle_mesh.h"
 #include "../../textured_mesh_matrix.h"
@@ -20,16 +21,6 @@ static inline int clip_status(void) {
 static inline void copy_qword(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
-}
-/* Wraps an angle into [-pi, pi] and stores it; retail stores through the passed address. */
-static inline void add_angle(float *dst, float d) {
-    float a = *dst + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *dst = a;
 }
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 static inline void add_xyz(float *d, float *a, float *b) {
@@ -144,8 +135,8 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
                 add_xyz(part->angles, part->angles, part->spin);
-                add_angle(&part->angles[0], part->spin[0]);
-                add_angle(&part->angles[1], part->spin[1]);
+                wrap_angle(&part->angles[0], part->spin[0]);
+                wrap_angle(&part->angles[1], part->spin[1]);
                 pos = local[3];
                 sceVu0RotMatrixY(local, identity, part->angles[1]);
                 sceVu0RotMatrixX(local, local, part->angles[0]);

@@ -1,62 +1,65 @@
+#include "scene.h"
 #include "externs.h"
-typedef unsigned char u8;
 
 extern void EgoTgts64_init_random(void *msg);
-extern void boss_fire_burst_start(void *a0, int a1);
+extern void boss_fire_burst_start(BossFireBurstCtx *a0, int a1);
 
 extern void *g_effect_id;
-extern u8 g_target_burst_tasks[];
+extern BossFireBurstCtx g_target_burst_tasks[];
 extern int g_target_group_count;
 
-typedef struct {
-    void *a;
-    void *b;
-    void *c;
-    void *d;
-    u8 e;
-    u8 pad[3];
-} Msg31580;
+static __inline__ void call_tgts_init_random(void *tgts, void *root, void *eff_id, void *arg, u8 flag) {
+    struct {
+        void *a;
+        void *b;
+        void *c;
+        void *d;
+        u8 e;
+        u8 pad[3];
+    } m;
+    m.a = tgts;
+    m.b = root;
+    m.c = eff_id;
+    m.d = arg;
+    m.e = flag;
+    EgoTgts64_init_random(&m);
+}
 
+void boss_fire_scene_task(EgoTaskCall *arg) {
+    BossFireSceneState *ctx = (BossFireSceneState *)arg->context;
 
-void boss_fire_scene_task(void **arg) {
-    u8 *ctx = (u8 *)arg[1];
-    void *m0[6];
-    void *m_end;
+    ctx->elapsed += 1.0f / 30.0f;
+    ctx->phaseTime += 1.0f / 30.0f;
+    ctx->timer += 1;
 
-    *(float *)(ctx + 28) += 1.0f / 30.0f;
-    *(float *)(ctx + 32) += 1.0f / 30.0f;
-    *(int *)(ctx + 40) += 1;
-
-    switch (*(unsigned int *)(ctx + 24)) {
+    switch (ctx->state) {
     case 0:
-        ((Msg31580 *)m0)->a = g_target_group;
-        ((Msg31580 *)m0)->b = g_scene_root;
-        ((Msg31580 *)m0)->c = g_effect_id;
-        ((Msg31580 *)m0)->d = 0;
-        ((Msg31580 *)m0)->e = 1;
-        EgoTgts64_init_random(m0);
-        *(unsigned int *)(ctx + 24) = 10;
-        *(int *)(ctx + 44) = 0;
+        call_tgts_init_random(g_target_group, g_scene_root, g_effect_id, 0, 1);
+        ctx->state = 10;
+        ctx->nextIdx = 0;
     case 10:
-        *(int *)(ctx + 40) = 25;
-        *(unsigned int *)(ctx + 24) += 1;
-        *(int *)(ctx + 36) = 0;
+        ctx->timer = 25;
+        ctx->state += 1;
+        ctx->launched = 0;
     case 11:
-        if (*(int *)(ctx + 40) < 26) {
+        if (ctx->timer < 26) {
             break;
         }
-        boss_fire_burst_start(g_target_burst_tasks + *(int *)(ctx + 44) * 2848, *(int *)(ctx + 44));
-        *(int *)(ctx + 44) += 1;
-        *(int *)(ctx + 36) += 1;
-        if (*(int *)(ctx + 36) >= g_target_group_count) {
-            *(unsigned int *)(ctx + 24) = 10000;
+        boss_fire_burst_start(&g_target_burst_tasks[ctx->nextIdx], ctx->nextIdx);
+        {
+            int *nextIdx = &ctx->nextIdx;
+            int *launched = &ctx->launched;
+            *nextIdx += 1;
+            *launched += 1;
+            if (*launched >= g_target_group_count) {
+                ctx->state = 10000;
+            }
         }
-        *(int *)(ctx + 40) = 0;
+        ctx->timer = 0;
         break;
     case 10000:
-        m_end = arg[0];
-        EgoListItm_unlink(&m_end);
+        ego_task_unlink(arg->task);
         break;
     }
-    *(int *)(ctx + 40) += 1;
+    ctx->timer += 1;
 }

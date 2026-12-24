@@ -4,11 +4,6 @@
 
 #include "ovl_resident.h"
 typedef struct {
-    u8 pad00[0x04];
-    s32 w04;
-} Cfg4D8;
-
-typedef struct {
     u8 pad00[0x40];
 } Sub40_09291_08d0;
 
@@ -18,7 +13,7 @@ extern void *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern P8PppMgr g_particle_mgr;
 extern u8 g_particle_prop_ops[];
-extern Cfg4D8 g_targets;
+extern P8Targets g_targets;
 extern P8PObj g_hit_particles[][6];
 extern u8 particle_apply_hit_motion_only[];
 extern Sub40_09291_08d0 g_hit_sound_seqs[][6];
@@ -56,7 +51,7 @@ s32 hundred_thorns_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     effect_target_get_pos(-1, v0, 0);
-    for (i = 0; i < g_targets.w04; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         s32 delay = 92;
 
         effect_target_get_pos(i, v1, 0);

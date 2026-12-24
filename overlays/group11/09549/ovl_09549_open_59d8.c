@@ -1,19 +1,22 @@
+/* 09549: start of a blitzball match. Start of the effect and the bubbles around the first monster. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 #include "animated_particle.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern T6_PrOps g_particle_prop_ops;
-extern u8 g_s1_effect_timeline;
-extern u8 g_s2_effect_timeline;
+extern TtEnt g_s1_effect_timeline[];
+extern TtEnt g_s2_effect_timeline[];
 extern void *g_particle_heap_buf;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
-extern void *g_bubble_shape_anim;
+extern void *g_bubble_shape_anim;        /* a ShapeAnimation; with that type the stores change their order */
 extern ShapeDrawWork g_shape_draw_work;
-extern u8 g_bubble_particles;
-extern u8 g_bubble_pool;
+extern AnimatedParticle g_bubble_particles[];
+extern AnimatedParticlePool g_bubble_pool;
 extern struct Chr *g_monster1_chr;
 extern char g_msg_s2_bubble_init[];
 extern char g_msg_op_effect_init[];
@@ -21,46 +24,44 @@ extern char g_msg_monster1[];
 extern u8 g_effect_oef2_data;
 extern u8 g_work_mem;
 
-extern void blitzoff_spawn_bubble(void *, void *, void *);
+extern void blitzoff_spawn_bubble(AnimatedParticlePool *, ShapeAnimation *, struct Vec4 *);
 extern int effect_debug_log(char *, ...);
 extern void effect_debug_error(char *, ...);
-extern void anim_particle_pool_init(void *, void *, int);
-extern void anim_particle_pool_update(void *);
-extern void *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, int, float, float);
-extern void timed_effect_ring_init(void *, void *, int);
+extern void anim_particle_pool_init(AnimatedParticlePool *, AnimatedParticle *, int);
+extern void anim_particle_pool_update(AnimatedParticlePool *);
+extern void *anim_particle_pool_draw(AnimatedParticlePool *, ShapeDrawParams *, void *, float);
+extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float gravity, float drag, float *matrix);
+extern void timed_effect_ring_init(TtRing *, TtEnt *, int);
 struct Chr;
-struct Vec4;
-extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
 void blitzoff_bubble_init(void)
 {
     effect_debug_log(g_msg_s2_bubble_init);
-    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
-    memset(&g_shape_draw_work, 0, 0x30);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
+    memset(&g_shape_draw_work, 0, sizeof(g_shape_draw_work));
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;
-    anim_particle_pool_init(&g_bubble_pool, &g_bubble_particles, 100);
-    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.1f, 0.0f);
+    anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 100);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0.1f, 0.0f, 0);
 }
 
 void blitzoff_bubble_update(void)
 {
-    float pos[4];
+    struct Vec4 pos;
 
-    Ch_ElemGetPos(g_monster1_chr, 0, 0, (struct Vec4 *)pos);
-    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
-    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
-    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
-    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
-    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
-    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
+    Ch_ElemGetPos(g_monster1_chr, 0, 0, &pos);
+    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, &pos);
+    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, &pos);
+    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, &pos);
+    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, &pos);
+    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, &pos);
+    blitzoff_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, &pos);
     anim_particle_pool_update(&g_bubble_pool);
-    g_anim_particle_packet_ptr = anim_particle_pool_draw(&g_bubble_pool, &g_shape_draw_work, g_anim_particle_packet_ptr, 0.0f);
+    g_anim_particle_packet_ptr = anim_particle_pool_draw(&g_bubble_pool, &g_shape_draw_work.draw, g_anim_particle_packet_ptr, 0.0f);
 }
 
-int blitzoff_effect_init(void *eff_id)
+int blitzoff_effect_init(int eff_id)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;
@@ -74,17 +75,17 @@ int blitzoff_effect_init(void *eff_id)
     _pppInitData(g_particle_cfg, &g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
-    timed_effect_ring_init(&g_s1_tt_scene, &g_s1_effect_timeline, 1);
-    timed_effect_ring_init(&g_s2_tt_scene, &g_s2_effect_timeline, 2);
-    g_monster1_chr = AtelGetCharHandleFromBindPC2(0x14);
+    timed_effect_ring_init(&g_s1_tt_scene, g_s1_effect_timeline, 1);
+    timed_effect_ring_init(&g_s2_tt_scene, g_s2_effect_timeline, 2);
+    g_monster1_chr = AtelGetCharHandleFromBindPC2(20);
     if (g_monster1_chr == 0) {
         effect_debug_error(g_msg_monster1);
     }
-    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
-    memset(&g_shape_draw_work, 0, 0x30);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
+    memset(&g_shape_draw_work, 0, sizeof(g_shape_draw_work));
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;
-    anim_particle_pool_init(&g_bubble_pool, &g_bubble_particles, 100);
-    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.1f, 0.0f);
+    anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 100);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0.1f, 0.0f, 0);
     return 1;
 }

@@ -4,12 +4,6 @@
 #include "p6_character_group.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    void *w00;
-    void *w04;
-    int w08;
-} ArgPos;
-
 extern void *g_effect_oef2;
 extern int g_effect_id;
 extern u8 g_root_pos[];
@@ -40,7 +34,11 @@ void boss_water_scene_task(EgoGroupCallback *arg)
     union {
         void *p[6];
         EgoTgtsInit64 grp;
-        ArgPos pos;
+        struct {
+            void *w00;
+            void *w04;
+            int w08;
+        } pos;
         EgoStdMatInit link;
         EgoPartArg part;
         EgoGroupMotion64 mot;

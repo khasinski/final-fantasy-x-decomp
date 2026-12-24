@@ -19,7 +19,7 @@ extern void particle_slot_update_view_space(Slot80 *);
 void event_particle_group_update(EventParticleGroup *group) {
     Vec4 pos;
     float mat[4][4];
-    float pad_stack[4];
+    float unused[4]; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
     int i;
 
     for (i = 0; i < 12; i++) {

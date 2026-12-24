@@ -1,46 +1,36 @@
-#include "p6_short_visit.h"
 #include "ovl_resident.h"
+#include "ixion_visit.h"
+#include "scene_translation.h"
 
+/* In this variant of SceneTranslation the source's visit method runs before its
+ * world matrix transforms the local offset. */
 typedef struct {
-    EgoClass *klass;
-    u8 pad04[0x9C];
-    u8 unkA0[0x40];
-} Unk8620Inner;
+    EgoVec node;
+    EgoFloat4 translation;
+    EgoStdMat *source;
+} EgoRtPos2;
 
-typedef struct {
-    u8 pad0[0x20];
-    u8 unk20[0x10];
-    u8 unk30[0x10];
-    Unk8620Inner *unk40;
-} Unk8620Obj;
+#if defined(__R5900__)
+typedef char EgoRtPos2Layout[
+    offsetof(EgoRtPos2, translation) == offsetof(SceneTranslation, translation) &&
+    offsetof(EgoRtPos2, source) == offsetof(SceneTranslation, source) &&
+    sizeof(EgoRtPos2) == sizeof(SceneTranslation) ? 1 : -1];
+#endif
 
-typedef struct {
-    Unk8620Obj *unk00;
-    u8 unk04;
-    u8 unk05;
-    u8 pad06[2];
-} Unk8620Arg;
+extern void EgoVec_visit(IxionVisit *);
 
-typedef struct {
-    Unk8620Inner *unk00;
-    u8 unk04;
-    u8 unk05;
-    u8 pad06[2];
-} Unk8620SubArg;
+void EgoRtPos2_visit(register IxionVisit *visit)
+{
+    EgoRtPos2 *position;
+    EgoShortVisit source;
 
-extern void EgoVec_visit(Unk8620Arg *);
-
-void EgoRtPos2_visit(register Unk8620Arg *arg0) {
-    Unk8620Obj *obj;
-    Unk8620SubArg sub;
-
-    EgoVec_visit(arg0);
-    if (!((u8)(arg0->unk04 & 1))) {
+    EgoVec_visit(visit);
+    if (!(visit->done & 1)) {
         return;
     }
-    obj = arg0->unk00;
-    sub.unk00 = obj->unk40;
-    sub.unk05 = arg0->unk05;
-    sub.unk00->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
-    sceVu0ApplyMatrix(obj->unk20, obj->unk40->unkA0, obj->unk30);
+    position = visit->node;
+    source.cur = &position->source->node;
+    source.mark = visit->mark;
+    source.cur->klass->methods[EGO_NODE_VISIT].visitShort(&source);
+    sceVu0ApplyMatrix(&position->node.v, position->source->mA0, &position->translation);
 }

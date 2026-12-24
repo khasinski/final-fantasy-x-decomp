@@ -1,6 +1,7 @@
 #include "anima_summon.h"
 
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 /* Camera of the summoning of Anima; no code of the overlay starts this version. */
 
@@ -68,7 +69,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
     switch (g_camera_state) {
     case 60:
         MsEffectSetSpeed(g_caster_id, 0x100);
-        TkSetVibrateStream(7, 2, op_oef2_a_get(g_sound_oef2, 5, 0));
+        TkSetVibrateStream(7, 2, op_oef2_a_get(g_sound_oef2, OEF2_TABLE_VIBRATIONS, 0));
         MsSetChrVisibleAppear(g_caster_id, 1);
         MsSetChrVisible(g_caster_id, 0);
         MsSetChrShadow(g_caster_id, 0);

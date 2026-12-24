@@ -3,6 +3,7 @@
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
@@ -35,7 +36,7 @@ void razzia_scene_task(EgoTaskCall *call)
 retry:
     switch (o->state) {
     case 0:
-        TkSetVibrateStream(7, 0, (struct AtelRumbleBank *)op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 0, (struct AtelRumbleBank *)op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
         ego_chr_init(&o->sandy, &g_scene_root, g_caster_id, 0);
         ego_tgts_init(&o->targets, &g_scene_root, g_caster_id, 0, 0);

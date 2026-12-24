@@ -1,155 +1,105 @@
-#include "rcef_overlay.h"
-#include "vu0.h"
+/* A ring of water that flies from the mouth of the caster, for 09428, 09465 and 09579. The includer defines
+ *   AQUA_BREATH_MOUTH_BONE, AQUA_BREATH_MOUTH_X   the bone and the offset of the mouth on it
+ *   AQUA_BREATH_MOUTH_MIST, AQUA_BREATH_SWEEP_NEXT   where the sweep function is wanted too: the task of the mist at the
+ *                                                    mouth and the function after the sweep */
+#include "aqua_breath.h"
+#include "rcef_pose.h"
 #include "vu0_overlay.h"
 
-#define VEC3_COPY(d, a) \
-    RC_VEC4_COPY(d, a)
 #define VEC3_ADD(d, a, b) \
     OVL_ADD_XYZ_NR(d, a, b)
 
-extern float OPEN_RING_ANG_TBL[3];
-extern float OPEN_RING_DIST;
-extern float OPEN_RING_VEL_Y;
-extern int OPEN_RING_FRAME;
-extern int OPEN_RING_DUR;
-
-extern void OPEN_RING_START_FN(W3Task *);
-extern void OPEN_RING_NEXT_FN(W3Task *);
-extern void OPEN_RING_PARTICLE_FN(W3Task *);
-extern void OPEN_RING_TRAIL_FN(W3Task *);
-
-extern void rcefGetChrElemPos(int, int, float *, float *);
-extern float rcefLerp(int, float, float, float);
 extern float cosf(float);
 extern float sinf(float);
 
-#ifdef OPEN_RING_EXTRA_DECL
-OPEN_RING_EXTRA_DECL
-#endif
-
-void OPEN_RING_SPAWN_FN(RcefObj *o, float ang, int idx, int count)
+void aqua_breath_ring_particle_spawn(RcefObj *obj, float angle, int index, int count)
 {
-    float v0[4];
+    float offset[4];
     float pos[4];
     float vel[4];
-    float tmp[4];
-    float ang_r = ang;
-    float sc;
-    float rng_k;
-    float one_f;
-    float sc_v;
-    float *vel_p;
-#ifdef OPEN_RING_USE_POS_P
-    float *pos_p;
-#endif
-    float c;
+    float ahead[4];
+    float scale;
+    float growth;
 
-    if (idx != 0) {
-        ang_r += (float)rand() * 4.6566128730773926e-10f * 0.34906584f - 0.17453292f;
+    if (index != 0) {
+        angle += RCEF_RANDOM() * 0.34906584f - 0.17453292f;
     }
-    vel[0] = -sinf(ang_r) * OPEN_RING_DIST;
-    vel[1] = OPEN_RING_VEL_Y;
-    one_f = 1.0f;
-    c = cosf(ang_r);
-    vel[2] = -c * OPEN_RING_DIST;
-    vel_p = vel;
-    VEC3_SCALE(vel_p, vel_p, one_f / (float)OPEN_RING_DUR);
-    v0[0] = OPEN_RING_V0_X;
-    v0[1] = 0.0f;
-    v0[2] = 0.0f;
-    v0[3] = 0.0f;
-#ifdef OPEN_RING_USE_POS_P
-    pos_p = pos;
-    rcefGetChrElemPos(g_RcefMainCtx.caster, OPEN_RING_BONE, v0, pos_p);
-#else
-    rcefGetChrElemPos(g_RcefMainCtx.caster, OPEN_RING_BONE, v0, pos);
-#endif
-    rng_k = 4.6566128730773926e-10f;
-    {
-        float r0 = (float)rand();
-        float k360 = 360.0f;
-        r0 *= rng_k;
-        ang_r = r0 * k360;
-    }
-    sc = (float)rand() * rng_k * 0.2f + 0.14f;
-    {
-        sc_v = sc * 1.5f;
-        sc = sc * 0.5f;
-        sc_v = (sc_v - sc) / (float)OPEN_RING_DUR;
-        VEC3_SCALE(tmp, vel_p, (float)idx / (float)count);
-#ifdef OPEN_RING_USE_POS_P
-        VEC3_ADD(pos_p, pos_p, tmp);
-#else
-        VEC3_ADD(pos, pos, tmp);
-#endif
-    }
-    vel[1] -= ((float)rand() * rng_k * 15.0f) / (float)OPEN_RING_DUR;
-    o->flagsBC |= 0x4000;
-    o->pos[0] = pos[0];
-    o->pos[1] = pos[1];
-    o->pos[2] = pos[2];
-    o->pos[3] = 0;
-    o->vel[0] = vel[0];
-    o->vel[1] = vel[1];
-    o->vel[2] = vel[2];
-    o->vel[3] = 0.0f;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 0.0f;
-    o->rot[2] = ang_r;
-    o->rot[3] = 0;
-    o->scale[0] = sc;
-    o->scale[1] = sc;
-    o->scale[2] = sc;
-    o->scale[3] = 0.0f;
-    o->scale_vel[0] = sc_v;
-    o->scale_vel[1] = sc_v;
-    o->scale_vel[2] = sc_v;
-    o->scale_vel[3] = 0;
-    o->rgba[0] = 0.7f;
-    o->rgba[1] = 1.1f;
-    o->rgba[2] = one_f;
-    o->rgba[3] = 0.4f;
-    o->task.frame[o->task.sp].arg1 = idx;
-    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
+    vel[0] = -sinf(angle) * g_breath_distance;
+    vel[1] = g_breath_height_delta;
+    vel[2] = -cosf(angle) * g_breath_distance;
+    VEC3_SCALE(vel, vel, 1.0f / (float)g_breath_travel_frames);
+    offset[0] = AQUA_BREATH_MOUTH_X;
+    offset[1] = 0.0f;
+    offset[2] = 0.0f;
+    offset[3] = 0.0f;
+    rcefGetChrElemPos(g_RcefMainCtx.caster, AQUA_BREATH_MOUTH_BONE, offset, pos);
+    angle = RCEF_RANDOM() * 360.0f;     /* of the picture, in degrees */
+    scale = RCEF_RANDOM() * 0.2f + 0.14f;
+    growth = scale * 1.5f;
+    scale = scale * 0.5f;
+    growth = (growth - scale) / (float)g_breath_travel_frames;
+    VEC3_SCALE(ahead, vel, (float)index / (float)count);
+    VEC3_ADD(pos, pos, ahead);
+    vel[1] -= RCEF_RANDOM() * 15.0f / (float)g_breath_travel_frames;
+    obj->flagsBC |= RCEF_OBJ_BILLBOARD;
+    rcef_obj_set_pos(obj, pos[0], pos[1], pos[2]);
+    obj->vel[0] = vel[0];
+    obj->vel[1] = vel[1];
+    obj->vel[2] = vel[2];
+    obj->vel[3] = 0.0f;
+    rcef_obj_set_rot(obj, 0.0f, 0.0f, angle);
+    rcef_obj_set_scale(obj, scale);
+    obj->scale_vel[0] = growth;
+    obj->scale_vel[1] = growth;
+    obj->scale_vel[2] = growth;
+    obj->scale_vel[3] = 0;
+    obj->rgba[0] = 0.7f;
+    obj->rgba[1] = 1.1f;
+    obj->rgba[2] = 1.0f;
+    obj->rgba[3] = 0.4f;
+    obj->task.frame[obj->task.sp].arg1 = index;
+    rcefObjAnimeStart(&g_RcefMainCtx, obj, 0);
 }
 
-#ifndef OPEN_RING_CUSTOM_STEP
-void OPEN_RING_STEP_FN(W3Task *t)
+#ifdef AQUA_BREATH_SWEEP_NEXT
+extern void AQUA_BREATH_MOUTH_MIST(W3Task *task);
+extern void AQUA_BREATH_SWEEP_NEXT(W3Task *task);
+
+void aqua_breath_ring_sweep_seq(W3Task *task)
 {
     float pos[4];
     float vel[4];
-    float ang;
-    RcefObj *o;
+    float angle;
+    RcefObj *obj;
     int i;
 
-    ang = rcefLerp(1, OPEN_RING_ANG_TBL[2], OPEN_RING_ANG_TBL[1], (float)OPEN_RING_FRAME / 38.0f);
-    if (OPEN_RING_FRAME == 0) {
-        rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_START_FN);
+    angle = rcefLerp(1, g_sweep_angles[2], g_sweep_angles[1], (float)g_breath_frame / 38.0f);
+    if (g_breath_frame == 0) {
+        rcefMainCreateTask(&g_RcefMainCtx, AQUA_BREATH_MOUTH_MIST);
     }
-    o = rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_PARTICLE_FN);
-    OPEN_RING_SPAWN_FN(o, ang, 0, 2);
-    if ((OPEN_RING_FRAME & 0xF) == 0) {
-        VEC3_COPY(pos, o->pos);
-        VEC3_COPY(vel, o->vel);
-        o = rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_TRAIL_FN);
-        o->pos[0] = pos[0];
-        o->pos[1] = pos[1];
-        o->pos[2] = pos[2];
-
-        o->pos[3] = 0.0f;
-        o->vel[0] = vel[0];
-        o->vel[1] = vel[1];
-        o->vel[2] = vel[2];
-        o->vel[3] = 0.0f;
+    obj = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
+    aqua_breath_ring_particle_spawn(obj, angle, 0, 2);
+    if ((g_breath_frame & 0xF) == 0) {
+        RC_VEC4_COPY(pos, obj->pos);
+        RC_VEC4_COPY(vel, obj->vel);
+        obj = rcefMainCreateTask(&g_RcefMainCtx, rcef_kick_par_fade_in_task);
+        obj->pos[0] = pos[0];
+        obj->pos[1] = pos[1];
+        obj->pos[2] = pos[2];
+        obj->pos[3] = 0.0f;
+        obj->vel[0] = vel[0];
+        obj->vel[1] = vel[1];
+        obj->vel[2] = vel[2];
+        obj->vel[3] = 0.0f;
     }
     for (i = 1; i < 2; i++) {
-        RcefObj *o3 = rcefMainCreateTask(&g_RcefMainCtx, OPEN_RING_PARTICLE_FN);
-        OPEN_RING_SPAWN_FN(o3, ang, i, 2);
+        RcefObj *ring = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
+        aqua_breath_ring_particle_spawn(ring, angle, i, 2);
     }
-    OPEN_RING_FRAME++;
-    if (OPEN_RING_FRAME >= 38) {
-        OPEN_RING_FRAME = 0;
-        rcefTaskSetSeq(t, OPEN_RING_NEXT_FN);
+    g_breath_frame++;
+    if (g_breath_frame >= 38) {
+        g_breath_frame = 0;
+        rcefTaskSetSeq(task, AQUA_BREATH_SWEEP_NEXT);
     }
 }
 #endif

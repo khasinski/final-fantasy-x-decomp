@@ -6,16 +6,14 @@
 #include "ovl_resident.h"
 #include "vector_ops.h"
 #include "scene.h"
+#include "scene_scripts.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern void *g_shape_packet_ptr;
 extern s32 g_effect_id;
 extern s32 g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
-extern EffectScript g_scene_script;
-extern EffectScript g_camera_script;
 extern P8Motion g_summoner_motion_seq;
 extern s32 g_summoner_motion_seq_done;
 extern P8Motion g_left_sister_motion_seq;
@@ -24,7 +22,6 @@ extern P8Motion g_center_sister_motion_seq;
 extern s32 g_center_sister_motion_seq_done;
 extern P8Motion g_right_sister_motion_seq;
 extern s32 g_right_sister_motion_seq_done;
-extern void *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_se_oef2_data[];
 extern u8 g_work_mem[];
@@ -46,12 +43,10 @@ void effect_task_free(void *);
 void effect_task_enqueue(P8Task *);
 void particle_mgr_init(void *, void *, void *, s32);
 s32 particle_mgr_update(void *, void *);
-void shape_draw_work_reset(void);
 void effect_camera_init(s32);
 void effect_camera_update_all(void);
 EffectCamera *effect_camera_get_slot(s32);
 void effect_script_start(EffectScript *, EffectScriptWord *);
-s32 effect_script_run(EffectScript *);
 void animated_particle_pool_init(void *, s32);
 
 void magus_summon_script_task(P8Task *task);
@@ -105,10 +100,7 @@ void magus_summon_script_task(P8Task *task)
     MagusSummonWork *w = g_scene_work;
     s32 ret;
 
-    shape_draw_work_reset();
-    g_shape_packet_ptr = g_shape_packet_buf;
-    ret = effect_script_run(&g_scene_script);
-    effect_script_run(&g_camera_script);
+    ret = run_scene_scripts();
     if (ret == 0) {
         copy_vec(&w->chrMatrices[0].r[3], &w->poses[0].position);
         copy_vec(&w->chrMatrices[1].r[3], &w->poses[1].position);
