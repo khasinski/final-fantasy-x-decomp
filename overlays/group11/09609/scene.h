@@ -18,9 +18,9 @@ typedef struct {
     FlightSlot slots[4];
     FlightSlot *current;
     s32 count, next, state, done;
-} FlightScene;
+} ReelsScene;
 
-extern FlightScene *g_scene;
+extern ReelsScene *g_scene;
 extern P8PppMgr g_particle_mgr;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);

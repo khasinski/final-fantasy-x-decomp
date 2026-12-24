@@ -7,21 +7,21 @@
 #include "trail_flight.h"
 
 typedef struct {
-    P8PObj items[39];
+    P8PObj objects[39];
     float origin[4];
     ColorTrack flash;
     u8 pad2F00[0x80];
-    TrailGroup elem;     /* 0x2F80 */
-    TrailVolley status;  /* 0x5B00 */
-    BounceGroup attack;  /* 0x8420 */
-    TrailBurst aurochs;  /* 0xD640 */
-    float heading;     /* 0xEAD0 */
+    TrailGroup group;     /* 0x2F80 */
+    TrailVolley volley;  /* 0x5B00 */
+    BounceGroup bounce;  /* 0x8420 */
+    TrailBurst burst;  /* 0xD640 */
+    float yaw;     /* 0xEAD0 */
     FlightSlot slots[4];
-    FlightSlot *cur_slot;
-    s32 num_slots, slot_idx, state, done;
-} Scene9688;
+    FlightSlot *current;
+    s32 count, next, state, done;
+} ReelsScene;
 
-extern Scene9688 *g_scene;
+extern ReelsScene *g_scene;
 extern P8PppMgr g_particle_mgr;
 
 extern P8Task *effect_task_alloc(P8TaskFn);

@@ -3,7 +3,7 @@
 extern void effect_caster_weapon_hide(void);
 
 void reels_attack_volley_init_selected(void) {
-    FlightScene *scene = g_scene;
+    ReelsScene *scene = g_scene;
     BounceGroup *group = &scene->bounce;
     s32 cnt;
 

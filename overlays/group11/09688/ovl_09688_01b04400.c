@@ -17,7 +17,7 @@ void reels_elem_ball_flight_task_underwater(P8Task *task)
     float basis[4][4];
     float pos[4];
     TrailFlight *item = task->arg.work;
-    TrailGroup *group = &g_scene->elem;
+    TrailGroup *group = &g_scene->group;
     SeededTrail *trail = &item->trail;
 
     if (item->remaining > 0) {

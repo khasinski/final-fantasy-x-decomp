@@ -20,8 +20,8 @@ void reels_attack_throw_step_selected(EffectScript *script)
     float start_pos[4];
     float yaw_rot[4];
     float offset[4];
-    Scene9688 *g = g_scene;
-    BounceGroup *group = &g->attack;
+    ReelsScene *g = g_scene;
+    BounceGroup *group = &g->bounce;
     TrailFlight *ent;
     s32 target;
     s32 frames;
@@ -40,7 +40,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
 
     ent = &group->items[group->next];
     yaw_rot[0] = 0.0f;
-    yaw_rot[1] = g->heading;
+    yaw_rot[1] = g->yaw;
     yaw_rot[2] = 0.0f;
     yaw_rot[3] = 0.0f;
     offset[0] = 0.0f;
@@ -54,7 +54,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
     }
 
     COPY_VEC(ent->start, start_pos);
-    target = g->cur_slot->targets[group->next];
+    target = g->current->targets[group->next];
     effect_target_get_pos(target, ent->end, 4);
     if (group->mode == 0) {
         ent->end[0] += op_random(4.0f);
@@ -77,7 +77,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
     group->delay = (MsRnd() % 8) + 4;
     group->next++;
     if (group->next >= group->count) {
-        P8PObj *it = &g->items[15];
+        P8PObj *it = &g->objects[15];
         it->on_tick = particle_fade_out_60f_tick;
         it->param.countdown = 0x3C;
         script->state = EFFECT_SCRIPT_RUNNING;
@@ -86,7 +86,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
 
 void reels_attack_wait_done(EffectScript *script)
 {
-    BounceGroup *group = &g_scene->attack;
+    BounceGroup *group = &g_scene->bounce;
     if (group->count == group->completed) {
         group->finished = 1;
         script->state = EFFECT_SCRIPT_RUNNING;

@@ -21,7 +21,7 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_color_flash_start(void *, s32);
 
 void reels_attack_aura_start(void) {
-    FlightScene *scene = g_scene;
+    ReelsScene *scene = g_scene;
     P8PObj *w = &scene->objects[13];
     P8Vec *dst;
     P8Vec *src;
@@ -57,114 +57,9 @@ void reels_attack_hit_start_with_se(TrailFlight *ball, float *angles) {
     effect_se_3d_play(g_tex_se_oef2_data, se, &w->trans, 0x100);
 }
 
-void reels_attack_ball_rebound_task_ungated(P8Task *task) {
-    float t;
-    EffectVec prev;
-    TrailFlight *obj;
-    FlightScene *scene;
-    BounceGroup *group;
-    float *pos;
-    float *vel;
-    float floorY;
-    float a;
-    s32 alpha;
-
-    obj = task->arg.work;
-    scene = g_scene;
-    group = &scene->bounce;
-
-    if (obj->remaining > 0) {
-        obj->remaining--;
-    }
-
-    pos = obj->start;
-    MMI_COPY_VEC_A3(&prev, pos);
-
-    vel = obj->velocity;
-    obj->velocity[1] += 0.4f;
-    VU0_ADD_XYZ_INPLACE(pos, vel);
-
-    floorY = scene->origin.v.y - 2.0f;
-    if (obj->start[1] >= floorY) {
-        float len;
-
-        obj->end[1] = obj->velocity[1] * -0.75f;
-        obj->end[0] = obj->velocity[0] * 0.95f;
-        obj->end[2] = obj->velocity[2] * 0.95f;
-        if (obj->end[1] > 0.0f) {
-            obj->end[1] = 0.0f;
-        }
-        if (obj->direction[0] < 0.0f) {
-            if (obj->end[0] < 0.0f) {
-                obj->end[0] = 0.0f;
-            }
-        } else {
-            if (obj->end[0] >= 0.0f) {
-                obj->end[0] = 0.0f;
-            }
-        }
-        if (obj->direction[2] < 0.0f) {
-            if (obj->end[2] < 0.0f) {
-                obj->end[2] = 0.0f;
-            }
-        } else {
-            if (obj->end[2] >= 0.0f) {
-                obj->end[2] = 0.0f;
-            }
-        }
-
-        MMI_COPY_VEC_A3(vel, obj->end);
-
-        if (obj->end[1] > 0.0f) {
-            t = obj->start[1] - floorY;
-            t /= (obj->start[1] - prev.y);
-            obj->start[0] = prev.x + (obj->start[0] - prev.x) * t;
-            obj->start[2] = prev.z + (obj->start[2] - prev.z) * t;
-        }
-        obj->start[1] = floorY;
-
-        VU0_LENGTH_XYZ_A3(len, vel);
-
-        t = len / obj->end[3];
-        obj->angularVelocity[0] *= t;
-        obj->angularVelocity[1] *= t;
-    }
-
-    {
-        float d = obj->angularVelocity[0];
-        float *p = &obj->angles[0];
-        a = *p + d;
-        if (a > 3.1415927f) {
-            a -= 6.2831855f;
-        } else if (a < -3.1415927f) {
-            a += 6.2831855f;
-        }
-        *p = a;
-    }
-
-    {
-        float d = obj->angularVelocity[2];
-        float *p = &obj->angles[1];
-        a = *p + d;
-        if (a > 3.1415927f) {
-            a -= 6.2831855f;
-        } else if (a < -3.1415927f) {
-            a += 6.2831855f;
-        }
-        *p = a;
-    }
-
-    alpha = 0x80;
-    if (obj->remaining < 20) {
-        alpha = (obj->remaining * 0x80) / 20;
-    }
-    blitz_weapon_draw_mdc(obj->angles, pos, alpha);
-
-    if (obj->remaining <= 0) {
-        group->completed++;
-        effect_task_free(task);
-    }
-}
+#define REELS_REBOUND_TASK reels_attack_ball_rebound_task_ungated
+#define REELS_FRAME_RUNS 1
+#include "../../reels_attack_rebound.inc.c"
 
 void reels_attack_ball_return_task(P8Task *task) {
     EffectVec pos;
@@ -220,7 +115,7 @@ void reels_attack_ball_flight_task_with_return(P8Task *task) {
     EffectVec rot;
     EffectVec zero;
     TrailFlight *obj;
-    FlightScene *scene;
+    ReelsScene *scene;
     BounceGroup *group;
     float *end;
     float *start;

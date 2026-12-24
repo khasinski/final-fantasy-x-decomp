@@ -14,8 +14,8 @@ void reels_elem_charge_trail_task(P8Task *task)
 {
     float basis[4][4];
     float pos[4];
-    Scene9688 *scene = g_scene;
-    TrailGroup *group = &scene->elem;
+    ReelsScene *scene = g_scene;
+    TrailGroup *group = &scene->group;
     SeededTrail *trail;
 
     if (group->remaining > 0) {
@@ -57,8 +57,8 @@ void reels_elem_fire_trail_init(SeededTrail *trail)
 
 void reels_elem_charge_trail_start(void)
 {
-    Scene9688 *scene = g_scene;
-    TrailGroup *group = &scene->elem;
+    ReelsScene *scene = g_scene;
+    TrailGroup *group = &scene->group;
 
     if (group->mode == 0) {
         reels_elem_fire_trail_init(&group->trail);
@@ -71,17 +71,17 @@ void reels_elem_charge_trail_start(void)
 
 void reels_elem_throw_flash_start_free_all(void)
 {
-    Scene9688 *scene = g_scene;
-    TrailGroup *group = &scene->elem;
+    ReelsScene *scene = g_scene;
+    TrailGroup *group = &scene->group;
     s32 id;
     P8PObj *object;
 
     particle_mgr_free(&g_particle_mgr, group->source);
     id = g_elem_throw_flash_particle_ids[group->mode];
-    object = &scene->items[id];
+    object = &scene->objects[id];
     particle_mgr_start(&g_particle_mgr, object, id, 0, 0, 0, 0.2f);
     effect_caster_weapon_get_pos(object->trans.f);
-    object->rot.v.y = scene->heading;
+    object->rot.v.y = scene->yaw;
     object->offset.v.y = 3.0f;
     object->offset.v.z = -3.0f;
 }

@@ -20,7 +20,7 @@ extern float vec3_distance(void *, void *);
 void reels_aurochs_ball_flight_task_with_se(P8Task *task) {
     EffectVec pos;
     TrailFlight *obj;
-    FlightScene *scene;
+    ReelsScene *scene;
     TrailBurst *group;
     float *end;
     float *start;
@@ -76,7 +76,7 @@ void reels_aurochs_throw_triple_fade(void) {
     EffectVec targetPos;
     EffectVec yawRot;
     EffectVec offset;
-    FlightScene *scene;
+    ReelsScene *scene;
     TrailBurst *group;
     void *source;
     TrailFlight *obj;

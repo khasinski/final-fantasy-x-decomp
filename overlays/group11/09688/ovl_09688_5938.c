@@ -27,54 +27,54 @@ float op_random(float f);
 
 void reels_attack_aura_free(void)
 {
-    particle_mgr_free(&g_particle_mgr, &g_scene->items[15]);
+    particle_mgr_free(&g_particle_mgr, &g_scene->objects[15]);
 }
 
 void reels_aurochs_charge_start(void)
 {
-    Scene9688 *scene = g_scene;
+    ReelsScene *scene = g_scene;
     P8PppMgr *manager;
-    P8PObj *object = &scene->items[5];
+    P8PObj *object = &scene->objects[5];
 
     manager = &g_particle_mgr;
     particle_mgr_start(manager, object, 5, 0, 0, 0, 0.4f);
-    copy_vec(scene->items[5].trans.f, scene->origin);
+    copy_vec(scene->objects[5].trans.f, scene->origin);
     {
         float offsetZ = -5.0f;
         float scale;
         float heading;
         scale = 0.08f;
-        heading = scene->heading;
+        heading = scene->yaw;
         object->offset.v.z = offsetZ;
         object->rot.v.y = heading;
-        object = &scene->items[32];
+        object = &scene->objects[32];
         particle_mgr_start(manager, object, 32, 0, 0, 0, scale);
     }
-    object->rot.v.y = scene->heading;
+    object->rot.v.y = scene->yaw;
     object->on_tick = effect_caster_weapon_sync_pobj_pos;
 }
 
 void reels_aurochs_ground_aura_start_underwater(void)
 {
-    Scene9688 *scene = g_scene;
-    P8PObj *object = &scene->items[16];
+    ReelsScene *scene = g_scene;
+    P8PObj *object = &scene->objects[16];
 
     particle_mgr_start(&g_particle_mgr, object, 16, 0, 0, 0, 0.2f);
-    copy_vec(scene->items[16].trans.f, scene->origin);
-    object->rot.v.y = scene->heading;
+    copy_vec(scene->objects[16].trans.f, scene->origin);
+    object->rot.v.y = scene->yaw;
     object->offset.v.z = -18.0f;
     object->trans.v.y += 5.0f;
 }
 
 void reels_aurochs_throw_flash_start(void)
 {
-    Scene9688 *scene = g_scene;
-    P8PObj *object = &scene->items[2];
+    ReelsScene *scene = g_scene;
+    P8PObj *object = &scene->objects[2];
 
     particle_mgr_start(&g_particle_mgr, object, 2, 0, 0, 0, 0.1f);
-    effect_caster_weapon_get_pos(scene->items[2].trans.f);
+    effect_caster_weapon_get_pos(scene->objects[2].trans.f);
     object->rot.v.x = 0.031415928f;
-    object->rot.v.y = scene->heading;
+    object->rot.v.y = scene->yaw;
     object->offset.v.y = 4.0f;
 }
 
@@ -82,8 +82,8 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
 {
     float pos[4];
     TrailFlight *item = task->arg.work;
-    Scene9688 *scene = g_scene;
-    TrailBurst *group = &scene->aurochs;
+    ReelsScene *scene = g_scene;
+    TrailBurst *group = &scene->burst;
     s32 remaining;
     float t;
     float passed;
@@ -112,8 +112,8 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
     if (item->remaining <= 0) {
         P8PObj *object;
         if (item->target == 0) {
-            for (i = 0; i < scene->cur_slot->count; i++) {
-                effect_apply_damage(effect_target_get_chr_id(scene->cur_slot->targets[i]), 0);
+            for (i = 0; i < scene->current->count; i++) {
+                effect_apply_damage(effect_target_get_chr_id(scene->current->targets[i]), 0);
             }
             effect_vibrate_stream_play(g_effect_oef2_data, 1, 2);
             effect_se_3d_play(g_tex_se_oef2_data, 18, item->end, 256);
@@ -121,7 +121,7 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
         object = &item->impact;
         particle_mgr_start(&g_particle_mgr, object, 4, 0, 0, 0, 0.4f);
         MMI_COPY_VEC_A3(&object->trans.q, item->end);
-        object->rot.v.y = scene->heading;
+        object->rot.v.y = scene->yaw;
         object->trans.v.y -= 0.5f;
         particle_mgr_free(&g_particle_mgr, &item->moving);
         {
@@ -138,14 +138,14 @@ void reels_aurochs_throw_triple_underwater(void)
     float target_pos[4];
     float yaw_rot[4];
     float offset[4];
-    Scene9688 *scene = g_scene;
-    TrailBurst *group = &scene->aurochs;
+    ReelsScene *scene = g_scene;
+    TrailBurst *group = &scene->burst;
     TrailFlight *item = group->items;
     s32 i;
 
     effect_caster_weapon_get_pos(start_pos);
     yaw_rot[0] = 0.0f;
-    yaw_rot[1] = scene->heading;
+    yaw_rot[1] = scene->yaw;
     yaw_rot[2] = 0.0f;
     yaw_rot[3] = 0.0f;
     offset[3] = 1.0f;
@@ -196,14 +196,14 @@ void reels_aurochs_throw_triple_underwater(void)
 
     group->completed = 0;
     group->count = 3;
-    particle_mgr_free(&g_particle_mgr, &scene->items[32]);
+    particle_mgr_free(&g_particle_mgr, &scene->objects[32]);
     effect_caster_weapon_hide();
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
 void reels_aurochs_wait_done(EffectScript *task)
 {
-    TrailBurst *group = &g_scene->aurochs;
+    TrailBurst *group = &g_scene->burst;
 
     if (group->count == group->completed) {
         group->finished = 1;

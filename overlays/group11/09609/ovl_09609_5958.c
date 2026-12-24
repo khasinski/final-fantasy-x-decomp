@@ -14,7 +14,7 @@ void reels_attack_throw_step_selected(EffectScript *script) {
     EffectVec startPos;
     EffectVec rot;
     EffectVec offset;
-    FlightScene *scene;
+    ReelsScene *scene;
     BounceGroup *group;
     TrailFlight *obj;
     float *end;
