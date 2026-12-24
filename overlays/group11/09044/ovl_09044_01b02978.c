@@ -1,15 +1,9 @@
 #include "ffx/dma_channel.h"
 #include "p3_overlay.h"
-
-typedef struct P3EdgeVtx {
-    float s, t, q;
-    int pad0C;
-    int r, g, b, a;
-    int x, y, z, f;
-} P3EdgeVtx;
+#include "opus_draw_packet.h"
 
 typedef struct P3EdgeQuad {
-    P3EdgeVtx v[2];
+    OpusDrawVertex v[2];
 } P3EdgeQuad;
 
 typedef struct P3EdgePkt {
@@ -89,17 +83,17 @@ void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *
                     p->t1 = 1.0f;
                 }
             }
-            q->v[0].z = zval;
-            q->v[0].f = 0;
-            q->v[0].r = c80;
-            q->v[0].g = c80;
-            q->v[0].b = c80;
-            q->v[0].a = a0;
-            q->v[1].z = zval;
-            q->v[1].f = 0;
-            q->v[1].r = c80;
-            q->v[1].g = c80;
-            q->v[1].b = c80;
+            q->v[0].point.z = zval;
+            q->v[0].point.f = 0;
+            q->v[0].point.r = c80;
+            q->v[0].point.g = c80;
+            q->v[0].point.b = c80;
+            q->v[0].point.a = a0;
+            q->v[1].point.z = zval;
+            q->v[1].point.f = 0;
+            q->v[1].point.r = c80;
+            q->v[1].point.g = c80;
+            q->v[1].point.b = c80;
             q->v[0].s = (p->u - p->dx) * p->t0 + p->dx;
             q->v[0].t = (p->v - p->dy) * p->t0 + p->dy;
             q->v[0].q = 1.0f;
@@ -112,17 +106,17 @@ void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *
                 q->v[1].t = p->v;
                 q->v[1].q = 1.0f;
                 vx = (u32)vx << 4;
-                q->v[0].x = vx;
+                q->v[0].point.x = vx;
                 vy = (u32)vy << 4;
-                q->v[0].y = vy;
+                q->v[0].point.y = vy;
                 vx = (int)p->x1;
                 vy = (int)p->y1;
                 vx = (u32)vx << 4;
-                q->v[1].x = vx;
+                q->v[1].point.x = vx;
                 vy = (u32)vy << 4;
-                q->v[1].y = vy;
+                q->v[1].point.y = vy;
             }
-            q->v[1].a = a1;
+            q->v[1].point.a = a1;
             p++;
             q++;
         } while (--i >= 0);
