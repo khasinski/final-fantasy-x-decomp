@@ -1,8 +1,8 @@
 #include "p9_overlay.h"
+#include "externs.h"
 
 /* Interpolator setup (family F9, TU rank 42, file09206). */
 
-EffectTrack *effect_camera_get_track(EffectCamera *obj, int sel);
 float angle_unwrap_signed(float a, float b);
 
 void effect_camera_track_set_table(EffectCamera *obj, int sel, float *src, int count, int n)

@@ -1,5 +1,5 @@
 #include "common.h"
-
+#include "p8_api.h"
 #include "ovl_resident.h"
 typedef unsigned long u64;
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -34,37 +34,29 @@ typedef struct BlurObj {
     u16 h126;           /* 0x126 */
 } BlurObj;
 
-typedef struct TaskObj {
-    u8 pad00[0x14];
-    BlurObj *p14;
-} TaskObj;
-
 extern QWord g_GsEnvTestEntry;
 
-TaskObj *effect_task_alloc(void (*fn)(TaskObj *));
-void effect_task_enqueue(TaskObj *t);
-void effect_task_free(TaskObj *t);
 void effect_project_target_to_screen(BlurObj *obj);
-float bezier_eval_quad(float a0, float a1, float a2, float a3);
 
-void effect_zoom_blur_task(TaskObj *t);
+void effect_zoom_blur_task(P8Task *t);
 
-void effect_zoom_blur_start(BlurObj *a0, s32 a1)
+void effect_zoom_blur_start(void *arg, s32 a1)
 {
-    TaskObj *t;
+    BlurObj *a0 = arg;
+    P8Task *t;
 
     a0->h126 = 0;
     a0->w108 = a1;
     a0->w104 = a1;
     a0->w10C = 8;
     t = effect_task_alloc(effect_zoom_blur_task);
-    t->p14 = a0;
+    t->arg.work = a0;
     effect_task_enqueue(t);
 }
 
-void effect_zoom_blur_task(TaskObj *t)
+void effect_zoom_blur_task(P8Task *t)
 {
-    BlurObj *s1 = t->p14;
+    BlurObj *s1 = t->arg.work;
     u32 sp00[4];
     float f21;
     float f20;

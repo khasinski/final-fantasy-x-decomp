@@ -1,7 +1,6 @@
 #include "common.h"
 #include "externs.h"
 
-extern void effect_zoom_blur_start(void *, int);
 
 void diamond_dust_ice_layers_free_blur(void)
 {

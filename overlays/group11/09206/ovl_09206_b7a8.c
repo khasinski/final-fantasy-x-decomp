@@ -1,19 +1,17 @@
 #include "particle_shake.h"
 #include "p8_types.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern float g_screen_offset_x;
 extern float g_screen_offset_y;
 
-P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *t);
-void effect_task_free(P8Task *t);
-float bezier_eval_quad(float a0, float a1, float a2, float a3);
-float op_random(float a0);
 
 void effect_screen_shake_task(P8Task *t);
 
-void effect_screen_shake_start(ParticleShake *a0, s32 a1)
+void effect_screen_shake_start(void *arg, s32 a1)
 {
+    ParticleShake *a0 = arg;
     float step = 1.0f / (float)a1;
     P8Task *t;
 

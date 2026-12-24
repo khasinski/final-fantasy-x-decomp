@@ -1,16 +1,14 @@
 /* Battle-effect overlay 09345: 0x01B00648..0x01B00A20 */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "externs.h"
 
 extern float g_projectile_landing_positions[4][4];
 extern int g_volley_target_ids[2];
 
 void rcefGetChrElemOff(int chr, int bone, float *out);
 float rcVec3fLength(Vec4 *v);
-void rcefGetChrMatrixOpt(int chr, int idx, float *out_mat);
-int rand(void);
 
-void all_attack_ready_seq(W3Task *t);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 

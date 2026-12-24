@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -7,9 +8,6 @@ extern u8 g_particle_mgr[];
 extern ParticleModel g_ground_burst_models[];
 extern ParticleScene9351 *g_scene_work;
 
-extern void effect_color_flash_start(ColorTrack *, s32);
-extern void effect_screen_blur_start(BlurTrack *, s32);
-extern void effect_screen_shake_start(ParticleShake *, s32);
 extern int particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
 
 void hellfire_ground_burst_start(void)

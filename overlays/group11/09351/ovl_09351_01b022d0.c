@@ -2,9 +2,8 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 extern ParticleScene9351 *g_scene_work;
-extern void effect_camera_init(int);
-extern ParticleMeshTransform *effect_camera_get_slot(int);
 
 void hellfire_camera_init(void)
 {
@@ -25,7 +24,6 @@ void hellfire_draw_state_init(void)
 }
 
 extern u8 *g_ppp_packet_ptr;
-extern void effect_copy_screen_camera_mtx(void *, void *);
 
 #define SHARED_FN hellfire_draw_mesh_mtx
 #define SHARED_S1 effect_copy_screen_camera_mtx

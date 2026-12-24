@@ -10,8 +10,6 @@ extern struct {
 } g_targets;
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void particle_model_inv_cam_mtx(ParticleModel *);
-extern void effect_color_flash_start(ColorTrack *, int);
-extern void effect_zoom_blur_start(Burst *, int);
 
 void hellfire_slab_phase1_update(void) {
     float matrix[4][4], point[4];

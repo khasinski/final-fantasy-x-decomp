@@ -2,6 +2,7 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "common.h"
+#include "p8_api.h"
 
 extern u8 *g_scene_work;
 extern void *g_shape_packet_buf;
@@ -10,14 +11,9 @@ extern EffectScript g_scene_script;
 extern EffectScript g_camera_script;
 extern P8Motion g_caster_motion_seq;
 
-extern void shape_draw_work_reset(void);
-extern int effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_camera_update_all(void);
 extern void diamond_dust_scene_cleanup(void);
-extern void effect_task_free(void *);
 
-void diamond_dust_script_task(void *a0)
+void diamond_dust_script_task(P8Task *a0)
 {
     u8 *s1 = g_scene_work;
     int r;

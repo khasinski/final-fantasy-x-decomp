@@ -1,11 +1,9 @@
 #include "screen_projection.h"
 #include "common.h"
+#include "p8_api.h"
 #include "ovl_resident.h"
 
 extern u8 *g_scene_work;
-
-void effect_color_flash_start(void *a0, int a1);
-void effect_zoom_blur_start(void *a0, int a1, int a2);
 
 void bahamut_summon_intro_flash_zoom_start(void)
 {
@@ -54,6 +52,6 @@ void bahamut_summon_intro_flash_zoom_start(void)
         p->params[2] = 0.02f;
         p->actor = 0;
         p->w110 = 0;
-        effect_zoom_blur_start(p, 0x6E, 0x80);
+        effect_zoom_blur_start(p, 0x6E);
     }
 }

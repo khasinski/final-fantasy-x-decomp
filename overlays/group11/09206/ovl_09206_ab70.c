@@ -1,9 +1,7 @@
 #include "effect_script_commands.h"
+#include "p8_api.h"
 
-void effect_tex_clut_cue_range(void *resource, u32 first, u32 last);
 void effect_tex_clut_cue_poll(void);
-void particle_mgr_free(void *manager, P8PObj *particle);
-void effect_target_set_visible(int target, int visible);
 
 void *effect_script_op_tex_cue(EffectScript *vm, EffectScriptTextures *cmd)
 {

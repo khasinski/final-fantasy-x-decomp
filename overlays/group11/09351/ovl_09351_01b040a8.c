@@ -12,12 +12,6 @@ extern void hellfire_meteor_impact_cb(ParticleImpactModel *);
 
 extern void *particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern void particle_projectile_start(ParticleImpactModel *a0, s32 a1, float f0);
-extern void particle_mgr_free(void *a0, void *a1);
-extern void effect_task_free(P8Task *a0);
-extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void hellfire_meteor_launch_start(void)
 {

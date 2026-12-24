@@ -7,9 +7,6 @@ extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
 
 extern void shiva_summon_crystal_draw_task(P8Task *);
-extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 static inline float wrap_val(float a) {
     if (a > 3.1415927f) {

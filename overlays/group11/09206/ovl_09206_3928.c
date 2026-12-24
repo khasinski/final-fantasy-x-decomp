@@ -2,6 +2,7 @@
 #include "p8_motion.h"
 #include "ovl_vec.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static __inline__ void copy_vec(void *dst, const void *src)
 {
@@ -14,14 +15,6 @@ extern P8Motion g_shiva_motion_seq[];
 extern P8Motion g_prop_motion_seq[];
 extern P8Motion g_cloak_motion_seq[];
 
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_set_org_mtx(int, void *);
-extern void effect_target_make_scale_rot_mtx(int, void *, void *);
-extern void effect_target_set_visible_appear(int, int);
-extern void effect_target_set_visible(int, int);
-extern void effect_target_set_effect_level(int, int);
-extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shiva_summon_build_crystal_uvs(void);
 
 void shiva_summon_init_state(void)

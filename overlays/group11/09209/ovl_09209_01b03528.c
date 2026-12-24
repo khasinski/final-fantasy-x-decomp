@@ -3,8 +3,6 @@
 #include "externs.h"
 
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void effect_color_flash_start(void *, s32);
-extern void effect_zoom_blur_start(void *, s32);
 
 static inline void copy_vec128(void *dst, void *src)
 {

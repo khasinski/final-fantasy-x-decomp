@@ -1,10 +1,9 @@
 #include "scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern DiamondDustScene *g_scene_work;
 
-extern void effect_task_free(void *);
-extern void *effect_camera_get_slot(int);
 
 void diamond_dust_shatter_stop(void)
 {

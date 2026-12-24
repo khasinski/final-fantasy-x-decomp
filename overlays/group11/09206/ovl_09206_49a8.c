@@ -1,6 +1,7 @@
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -10,11 +11,6 @@ extern MeshEffect09206 *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void effect_target_make_scale_rot_mtx(s32, void *, void *);
-void effect_target_set_org_mtx(s32, void *);
-void effect_target_set_calc_norm(s32, s32);
-void effect_color_flash_start(ColorTrack *, s32);
-void effect_zoom_blur_start(Burst *, s32);
 
 void shiva_summon_cloak_burst_start(void) {
     MeshEffect09206 *s3 = g_scene_work;

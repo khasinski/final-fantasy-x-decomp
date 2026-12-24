@@ -1,7 +1,7 @@
 #include "effect_camera.h"
 #include "vu0.h"
+#include "externs.h"
 
-EffectTrack *effect_camera_get_track(EffectCamera *a0, s32 a1);
 
 void effect_camera_track_set_lerp(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {

@@ -1,5 +1,6 @@
 #include "effect_camera.h"
 #include "p8_types.h"
+#include "p8_api.h"
 
 extern P8Task *g_camera_update_task;
 extern int g_effect_camera_id;
@@ -11,9 +12,6 @@ int MsEffectCameraGet(s32 a, u32 b, s32 c);
 int MsCameraResetMove(int camera, s32 idx);
 void effect_pause_special_camera(void);
 void effect_camera_stop_tracks(EffectCamera *s);
-P8Task *effect_task_alloc(P8TaskFn fn);
-void effect_task_enqueue(P8Task *n);
-void effect_task_free(P8Task *n);
 void effect_camera_update(EffectCamera *s);
 void effect_camera_update_all_cb(P8Task *task);
 

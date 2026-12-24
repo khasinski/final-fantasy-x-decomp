@@ -1,6 +1,6 @@
 #include "effect_script_flow.inc.c"
+#include "p8_api.h"
 
-void effect_motion_seq_init(int target, void *sequence, void *commands);
 
 void *effect_script_op_call_native(EffectScript *vm, EffectScriptNative *cmd)
 {

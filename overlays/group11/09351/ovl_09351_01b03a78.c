@@ -3,12 +3,11 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern u8 g_particle_mgr[];
 
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 /* Tier-1 MMI quadword vector copy (matches Sony libvu0 inline copy). */
 static inline void copyVec128(float *dst, const float *src)

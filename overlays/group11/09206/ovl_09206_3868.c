@@ -2,11 +2,11 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern void *g_shiva_mdc;
 extern void *g_prop_mdc;
 
 struct Chr;
-extern struct Chr *effect_target_get_handle(int);
 
 void shiva_summon_capture_shiva_mdc(void)
 {

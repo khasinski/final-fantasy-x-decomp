@@ -2,14 +2,11 @@
 #include "three_pass_mesh_state.h"
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_particle_mgr[];
 extern MeshEffect09206 *g_scene_work;
 
-extern void effect_target_get_bone_pos(int, int, int, void *);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void shiva_summon_cloak_sparkle_step(void)

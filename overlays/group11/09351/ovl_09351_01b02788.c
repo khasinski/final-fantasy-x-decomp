@@ -1,6 +1,6 @@
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
-extern void effect_target_get_bone_pos(int, int, int, void *);
 
 void particle_model_track_caster_bone(ParticleModel *model)
 {

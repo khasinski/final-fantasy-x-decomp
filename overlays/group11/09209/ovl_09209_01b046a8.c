@@ -1,9 +1,9 @@
 #include "common.h"
 #include "ovl_vec.h"
+#include "externs.h"
 
 extern Vec3 g_mid_camera_target_keys[2];
 
-extern void diamond_dust_focus_to_cam_local(Vec3 *out);
 
 void diamond_dust_set_cam_track_mid(void)
 {

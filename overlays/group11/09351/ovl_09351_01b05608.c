@@ -1,11 +1,10 @@
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
 extern ParticleScene9351 *g_scene_work;
 extern u8 g_particle_mgr[];
 extern ParticleModel g_slab_burst_model;
 
-extern void effect_task_free(P8Task *);
-extern void particle_mgr_free(void *, void *);
 
 void hellfire_slab_emitter_stop(void)
 {

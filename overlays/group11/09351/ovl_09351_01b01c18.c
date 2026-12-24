@@ -2,9 +2,9 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 extern ParticleScene9351 *g_scene_work;
 extern struct YiMesh1854D8 *g_ground_slab_mesh;
-extern void vec3_add_rotated_offset(float *, float *, float *);
 
 void hellfire_init_ground_slab_bounds(void)
 {

@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static inline void copy_q(void *dst, const void *src)
 {
@@ -45,31 +46,9 @@ void op_et_notice3_origin_on(void);
 
 void bahamut_summon_back_color_lerp_step(void *);
 void bahamut_summon_build_mdc_model(void);
-float effect_target_get_yaw(s32);
-void effect_target_get_pos(s32, void *, s32);
-void effect_target_bindeff_on(s32);
-void effect_target_set_visible(s32, s32);
-void effect_target_set_visible_appear(s32, s32);
 void effect_target_set_shadow(s32, s32);
-void effect_target_set_draw_en_effect(s32, s32);
 void effect_target_set_transparent(s32, s32, float);
-void effect_target_set_org_mtx(s32, void *);
-void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern int effect_motion_seq_update(P8Motion *);
-void effect_set_map_color_mod(s32);
 void effect_set_map_render(s32);
-P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_free(void *);
-void effect_task_enqueue(P8Task *);
-void particle_mgr_init(void *, void *, void *, s32);
-s32 particle_mgr_update(void *, void *);
-void shape_draw_work_reset(void);
-void effect_camera_init(s32);
-void effect_camera_free(void);
-void effect_camera_update_all(void);
-EffectCamera *effect_camera_get_slot(s32);
-void effect_script_start(EffectScript *, EffectScriptWord *);
-s32 effect_script_run(EffectScript *);
 
 void bahamut_summon_script_task(P8Task *a0);
 void bahamut_summon_particles_task(P8Task *);

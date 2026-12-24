@@ -1,6 +1,8 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "model_particle_scene.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern void *g_shape_packet_ptr;
 extern int g_effect_id;
@@ -12,14 +14,7 @@ extern ParticleScene9351 *g_scene_work;
 extern void *g_ppp_packet_ptr;
 extern void *g_shape_packet_buf;
 
-extern void MsEffectTerminate(int);
 extern void hellfire_camera_free(void);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(P8Task *);
-extern int particle_mgr_update(void *, void *);
-extern void shape_draw_work_reset(void);
-extern void effect_camera_update_all(void);
-extern int effect_script_run(EffectScript *);
 
 void hellfire_script_task(P8Task *a0)
 {

@@ -1,7 +1,6 @@
 #include "effect_script_commands.h"
+#include "p8_api.h"
 
-void effect_camera_set_active(u32 id);
-EffectCamera *effect_camera_get_slot(int id);
 void effect_camera_track_set_table(EffectCamera *camera, int vector, float *keys, int count, int framesPerKey);
 
 void *effect_script_op_camera_select(EffectScript *vm, EffectScriptShort *cmd)

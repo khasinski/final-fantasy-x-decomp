@@ -1,7 +1,7 @@
 #include "common.h"
+#include "externs.h"
 
 extern float g_close_camera_target[];
-extern void diamond_dust_focus_to_cam_local(void *);
 
 void diamond_dust_set_cam_track_close(void)
 {

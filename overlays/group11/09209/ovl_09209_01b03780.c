@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "p8_api.h"
 
 typedef struct {
     u8 pad00[0x30];
@@ -8,7 +9,6 @@ typedef struct {
 extern P8Targets g_targets;
 extern DiamondDustScene *g_scene_work;
 
-extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 

@@ -1,10 +1,10 @@
 #include "three_pass_mesh_state.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
 
-extern void particle_mgr_free(void *, void *);
 
 void shiva_summon_cloak_drop_start(void)
 {

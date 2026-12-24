@@ -1,16 +1,12 @@
 #include "mdc_draw.h"
 #include "scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern DiamondDustScene *g_scene_work;
 extern MdcHdr *g_shiva_mdc;
 
 struct Chr;
-extern void effect_target_set_texture_base(s32 a0, s32 a1, s32 a2);
-extern struct Chr *effect_target_get_handle(s32 a0);
-extern void Ch_TextureLoadClut(struct Chr *chr, int v);
-extern void *Sg_PacketGetPtr(void);
-extern void effect_copy_screen_camera_mtx(float *a0, float *a1);
 extern void diamond_dust_get_hand_pos(float *out);
 
 static inline s32 lerp_i(s32 a, s32 b, s32 t, s32 max_t)

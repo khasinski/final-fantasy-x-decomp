@@ -1,9 +1,9 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern ParticleScene9351 *g_scene_work;
-extern void effect_screen_blur_start(BlurTrack *, int);
 extern void hellfire_get_mouth_fireball_pos(float *);
 
 void hellfire_fireball_launch_update(ParticleModel *model)

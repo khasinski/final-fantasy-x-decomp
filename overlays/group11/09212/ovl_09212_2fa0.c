@@ -1,17 +1,13 @@
 #include "vu0.h"
 #include "p8_types.h"
 #include "model_trail.h"
+#include "p8_api.h"
 
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void **particle_mgr_get_shape_anim(void *a0, int a1);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
-void particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
-P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *);
 void bahamut_summon_fading_model_task(P8Task *);
 
 #define SHARED_FN bahamut_summon_start_lit_descent

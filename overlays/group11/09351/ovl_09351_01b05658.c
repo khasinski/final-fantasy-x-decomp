@@ -3,9 +3,6 @@
 
 extern ParticleScene9351 *g_scene_work;
 
-extern void effect_apply_damage(void *, int);
-extern void effect_target_set_org_mtx(int, int);
-extern void effect_target_play_foot_se(int, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
 void hellfire_target_impact_cb(ParticleModel *model)

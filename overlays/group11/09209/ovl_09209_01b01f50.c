@@ -1,6 +1,7 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "common.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -16,23 +17,17 @@ extern u8 *g_shiva_mdc;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 
-extern void diamond_dust_script_task(void);
-extern void diamond_dust_particle_task(void);
+extern void diamond_dust_script_task(P8Task *);
+extern void diamond_dust_particle_task(P8Task *);
 extern void diamond_dust_init_state(void);
 extern void diamond_dust_capture_shiva_mdc(void);
 extern void diamond_dust_camera_init(void);
-extern void effect_set_map_color_mod(int);
-extern u8 *effect_task_alloc(void (*)(void));
-extern void effect_task_enqueue(void *);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void animated_particle_pool_init(void *, int);
 
 int diamond_dust_scene_start(void)
 {
     u8 *s1 = g_work_mem;
     P8PppMgr *s0;
-    u8 *p;
+    P8Task *p;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = s1 + 0x40000;
@@ -49,11 +44,11 @@ int diamond_dust_scene_start(void)
     effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
     p = effect_task_alloc(diamond_dust_script_task);
-    p[0x18] = 1;
+    p->group = 1;
     effect_task_enqueue(p);
     animated_particle_pool_init(s1 + 0x220000, 0x200);
     p = effect_task_alloc(diamond_dust_particle_task);
-    p[0x18] = 2;
+    p->group = 2;
     effect_task_enqueue(p);
     return 0;
 }

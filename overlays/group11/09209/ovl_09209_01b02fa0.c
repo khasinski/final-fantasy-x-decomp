@@ -1,9 +1,9 @@
 #include "scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern DiamondDustScene *g_scene_work;
 
-extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void diamond_dust_gray_fade_in(void)

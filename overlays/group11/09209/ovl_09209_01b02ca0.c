@@ -2,11 +2,10 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern void *g_shiva_mdc;
 
 struct Chr;
-extern struct Chr *effect_target_get_handle(int);
-extern void effect_target_set_texture_base(int, int, int);
 
 void diamond_dust_capture_shiva_mdc(void)
 {

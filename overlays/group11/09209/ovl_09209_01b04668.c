@@ -1,7 +1,7 @@
 #include "common.h"
+#include "externs.h"
 
 extern float g_low_camera_target[3];
-extern void diamond_dust_focus_to_cam_local(float *);
 
 void diamond_dust_set_cam_ref_low(void)
 {
