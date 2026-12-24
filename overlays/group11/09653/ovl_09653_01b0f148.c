@@ -12,7 +12,7 @@ void EgoThTgt_visit(EgoShortVisit *visit)
     EgoVisitShortChildren(visit);
     if (visit->done & 1) {
         LinkedEffectNode *self = (LinkedEffectNode *)visit->cur;
-        EgoNode *source = &self->source->node;
+        EgoNode *source = self->source;
         sourceVisit.mark = visit->mark;
         sourceVisit.cur = source;
         EgoVisitShortNode(source, &sourceVisit);
@@ -24,9 +24,9 @@ void EgoThTgt_visit(EgoShortVisit *visit)
         } else {
             self->linkPosition = 0;
         }
-        self->node.v.x = self->source->v.x;
-        self->node.v.y = self->source->v.y;
-        self->node.v.z = self->source->v.z;
+        self->node.v.x = ((EgoVec *)self->source)->v.x;
+        self->node.v.y = ((EgoVec *)self->source)->v.y;
+        self->node.v.z = ((EgoVec *)self->source)->v.z;
     }
 }
 

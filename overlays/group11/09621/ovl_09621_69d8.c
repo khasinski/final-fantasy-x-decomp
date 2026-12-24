@@ -36,8 +36,7 @@ again:
             w->burstScale.v.y = 1.0f;
             w->burstScale.v.z = 1.0f;
             w->burstScale.v.w = 15.75f;
-            /* DEBT(CAST): the pointer is loaded as an EgoNode *, only so the order of the loads is right. */
-            ego_std_mat_init(&w->burstFrame, &g_scene_root, (EgoStdMat *)*(EgoNode **)&w->frame.parent, w->frame.n0, &D_01B00940,
+            ego_std_mat_init(&w->burstFrame, &g_scene_root, (EgoStdMat *)w->frame.parent, w->frame.n0, &D_01B00940,
                              &w->burstScale);
             ego_part_init(&w->burst, &g_effect_root, &w->burstFrame, g_particle_cfg, &g_particle_heap_mgr, 4);
             w->state++;

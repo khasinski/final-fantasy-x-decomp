@@ -15,7 +15,7 @@ void EgoThTgt_visit(EgoIter *visit)
 
     obj = visit->cur;
     target = obj;
-    sourceVisit.cur = &target->source->node;
+    sourceVisit.cur = target->source;
     sourceVisit.mark = visit->mark;
     EgoVisitNode(&sourceVisit);
 
@@ -28,7 +28,7 @@ void EgoThTgt_visit(EgoIter *visit)
         target->linkPosition = 0;
     }
 
-    target->node.v.x = target->source->v.x;
-    target->node.v.y = target->source->v.y;
-    target->node.v.z = target->source->v.z;
+    target->node.v.x = ((EgoVec *)target->source)->v.x;
+    target->node.v.y = ((EgoVec *)target->source)->v.y;
+    target->node.v.z = ((EgoVec *)target->source)->v.z;
 }

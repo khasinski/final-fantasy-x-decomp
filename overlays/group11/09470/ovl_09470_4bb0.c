@@ -90,8 +90,8 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
     scale.copy = g_vec4_ones;
 
     if (ovr->flags & CHR_OVR_LOAD_TEXTURE) {
-        Ch_TextureLoadImage(ovr->source->chr, -1);
-        Ch_TextureLoadClut(ovr->source->chr, -1);
+        Ch_TextureLoadImage(((EgoChr *)ovr->source)->chr, -1);
+        Ch_TextureLoadClut(((EgoChr *)ovr->source)->chr, -1);
     }
 
     light_get_color(0, lightColors[0]);
@@ -113,7 +113,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
 
     sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, ovr->transform->mA0);
 
-    dataScale = Ch_GetDataScale(ovr->source->chr);
+    dataScale = Ch_GetDataScale(((EgoChr *)ovr->source)->chr);
     scale.values[3] = dataScale;
 
     ctx.q08 = *(unsigned long *)ovr->tex0;

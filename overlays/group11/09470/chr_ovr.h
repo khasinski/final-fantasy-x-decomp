@@ -9,7 +9,7 @@ typedef struct EgoChrOvr {
     EgoNode node;
     u8 pad1C[0x64];
     u32 tex0[2];                /* 0x80 GS TEX0 of the texture */
-    EgoChr *source;             /* 0x88 */
+    EgoNode *source;            /* 0x88 EgoChr */
     EgoStdMat *transform;       /* 0x8C */
     MdcHdr *model;              /* 0x90 */
     float height;               /* 0x94 where the texture starts, in units of the model */
@@ -58,13 +58,10 @@ extern void EgoChrOvr_restore_chr(EgoChrOvr **);
 extern int EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoChrMat_init(void *);
 
-/*
- * The model itself stays hidden while the effect draws it. DEBT(TYPE): the type of the first member is not known,
- * but it is not EgoChr *: the original orders the store of ovr->source freely against it.
- */
+/* The model itself stays hidden while the effect draws it. */
 static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, int enable)
 {
-    struct { void *chr; int enable; } m;
+    struct { EgoChr *chr; int enable; } m;
     m.chr = chr;
     m.enable = enable;
     EgoChr_set_draw_en_effect(&m);

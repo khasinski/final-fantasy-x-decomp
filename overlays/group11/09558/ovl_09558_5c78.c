@@ -5,7 +5,7 @@
 void EgoChrOvr_build_mdc(ModelBuild *arg)
 {
     CharacterDraw *o = arg->draw;
-    struct Chr *character = o->source->chr;
+    struct Chr *character = ((EgoChr *)o->source)->chr;
     int size = op_mdc_size_get(character, arg->mode, arg->hide);
 
     if (arg->size < size) {

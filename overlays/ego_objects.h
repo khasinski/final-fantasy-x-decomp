@@ -118,13 +118,13 @@ static __inline__ void ego_bone_pos_init(EgoBonePos *position, EgoNode *parent, 
     struct {
         EgoBonePos *position;
         EgoNode *parent;
-        void *chr;
-        void *bone;             /* number of the bone; DEBT(TYPE): the order of the stores needs one type for both */
+        sptr chr;               /* handle, a Chr * */
+        int bone;
     } m;
     m.position = position;
     m.parent = parent;
-    m.chr = chr;
-    m.bone = (void *)(sptr)bone;
+    m.chr = (sptr)chr;
+    m.bone = bone;
     EgoBonePos_init(&m);
 }
 

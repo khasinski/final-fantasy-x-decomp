@@ -60,7 +60,7 @@ static __inline__ void ego_task_free(EgoTask *task)
 /* Matrix that follows a bone of a model. */
 typedef struct EgoBoneMat {
     EgoStdMat base;             /* 0x000 */
-    Chr *chr;                   /* 0x150 */
+    sptr chr;                   /* 0x150 handle, a Chr * */
     int bone;                   /* 0x154 */
 } EgoBoneMat;
 

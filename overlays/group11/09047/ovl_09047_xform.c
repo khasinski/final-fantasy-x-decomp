@@ -32,7 +32,7 @@ void EgoStdMat_visit(register EgoIter *it)
     m2.mark = it->mark;
     m2.cur->klass->methods[EGO_NODE_VISIT].visit(&m2);
     if (obj->parent != 0) {
-        m3.cur = &obj->parent->node;
+        m3.cur = obj->parent;
         m3.mark = it->mark;
         m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
     }

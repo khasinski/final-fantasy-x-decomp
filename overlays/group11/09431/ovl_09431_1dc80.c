@@ -19,9 +19,7 @@ void total_annihilation_dual_laser_start(DualLaser *w, EgoChr *caster, EgoFloat4
     w->turn.v.z = 0;
     ego_bone_mat_init(&w->bone, &g_scene_root, &g_root_pos, &w->turn, &g_ego_unit_scale);
     w->bone.bone = 111;
-    /* DEBT(TYPE): a plain assignment lets the compiler load the pointer before the store of the bone. It gives the
-     * original code when both members have the same type, as in ego_bone_pos_init. */
-    __builtin_memcpy(&w->bone.chr, &caster->chr, sizeof(caster->chr));
+    w->bone.chr = caster->chr;
 
     total_annihilation_laser_start(&w->lasers[0], &w->mat, &w->bone);
     w->lasers[0].emitter.position.x = -60.0f;

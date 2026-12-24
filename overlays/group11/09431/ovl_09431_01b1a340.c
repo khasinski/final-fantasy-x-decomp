@@ -33,9 +33,7 @@ retry:
 
             if (bolt->hitAll) {
                 for (i = 0; i < bolt->targets->count; i++) {
-                    LaserTarget *target = LASER_TARGET(bolt->targets, i);
-
-                    MsDamageSetMotion(target->chr.id, g_damage_motion_kinds[MsRnd() & 1], 1);
+                    MsDamageSetMotion(bolt->targets->chrs[i].id, g_damage_motion_kinds[MsRnd() & 1], 1);
                     MsSetDamage(g_caster_id, bolt->targets->chrs[i].id, 6);
                 }
             } else {

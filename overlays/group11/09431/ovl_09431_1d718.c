@@ -56,9 +56,7 @@ again:
             w->state++;
         } else {
             for (i = 0; i < w->targets->count; i++) {
-                LaserTarget *target = LASER_TARGET(w->targets, i);
-
-                MsDamageSetMotion(target->chr.id, g_damage_motion_kinds[MsRnd() & 1], 1);
+                MsDamageSetMotion(w->targets->chrs[i].id, g_damage_motion_kinds[MsRnd() & 1], 1);
             }
             w->timer = g_laser_burst_delay_frames[w->index];
         }

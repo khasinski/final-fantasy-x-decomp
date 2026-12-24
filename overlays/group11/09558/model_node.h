@@ -15,7 +15,7 @@ typedef struct {
     u8 pad1C[4];
     float matrix[4][4];
     s32 pair[2];
-    EgoChr *source;
+    EgoNode *source;            /* EgoChr */
     EgoStdMat *transform;
     EgoVec *light;
     Oef2Texture *texture;
@@ -115,7 +115,7 @@ s32 Ch_SetCalcNorm(struct Chr *, s32);
 static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, s32 off)
 {
     struct {
-        void *chr;              /* DEBT(TYPE): as an EgoChr * the stores of EgoChrOvr_init get another order */
+        EgoChr *chr;
         s32 off;
     } m;
     m.chr = chr;

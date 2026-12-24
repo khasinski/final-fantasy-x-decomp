@@ -37,7 +37,7 @@ typedef struct EgoChr {
     u8 pad4C[4];
     P5Org *org;          /* 0x50 */
     int id;              /* 0x54: battle character id (Ms* API) */
-    Chr *chr;            /* 0x58 */
+    sptr chr;            /* 0x58: handle, a Chr * */
     int i5C;             /* 0x5C */
     u32 motion;          /* 0x60: motion frame count (MsEffectSetMotion) */
     int i64;             /* 0x64 */

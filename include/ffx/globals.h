@@ -182,7 +182,7 @@ extern u8 g_KeLnsLpTPhaseCounter;
 extern OpCharacterStatus owu_chr_status[OP_CHARACTER_COUNT];
 extern ScriptThread *g_OpActiveThread; /* active script thread during command execution */
 extern OpEffectStatus owu_eff_status[OP_EFFECT_STATUS_COUNT];
-extern Chr *owu_chr_hd[OP_CHARACTER_COUNT];
+extern sptr owu_chr_hd[OP_CHARACTER_COUNT];
 extern u8 owu_chr_drawoff_back[OP_CHARACTER_COUNT];
 extern u8 owu_chr_drawoff[OP_CHARACTER_COUNT];
 extern u8 g_SndDefaultCommonWaveList[];

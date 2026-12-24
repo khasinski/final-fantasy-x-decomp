@@ -4,7 +4,7 @@ void EgoChrOvr_restore_chr(CharacterDraw **arg)
 {
     CharacterDraw *n = *arg;
 
-    ego_chr_set_draw_en_effect(n->source, 1);
+    ego_chr_set_draw_en_effect((EgoChr *)n->source, 1);
     n->flags |= RESTORE_CHARACTER;
 }
 

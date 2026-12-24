@@ -53,8 +53,8 @@ void EgoChrOvr_visit(EgoIter *visit)
                 lightVisit.mark = visit->mark;
                 EgoVisitNode(&lightVisit);
 
-                Ch_TextureLoadImage(draw->source->chr, -1);
-                Ch_TextureLoadClut(draw->source->chr, -1);
+                Ch_TextureLoadImage(((EgoChr *)draw->source)->chr, -1);
+                Ch_TextureLoadClut(((EgoChr *)draw->source)->chr, -1);
 
                 /* One point light. */
                 colors[0].x = 255.0f;

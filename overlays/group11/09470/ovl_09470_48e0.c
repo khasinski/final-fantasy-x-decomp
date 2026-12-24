@@ -12,7 +12,7 @@ typedef struct {
 void EgoChrOvr_build_mdc(EgoChrOvrBuild *arg)
 {
     EgoChrOvr *ovr = arg->ovr;
-    Chr *chr = ovr->source->chr;
+    Chr *chr = ((EgoChr *)ovr->source)->chr;
     s32 size = op_mdc_size_get(chr, arg->mode, arg->deleteHidden);
 
     if (arg->size < size) {

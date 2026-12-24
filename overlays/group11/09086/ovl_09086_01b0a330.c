@@ -32,7 +32,7 @@ static inline void update_base(EgoIter *ctx)
         call_update(&sub40, &node->n1->node, ctx->mark);
         call_update(&sub50, &node->n2->node, ctx->mark);
         if (node->parent != 0) {
-            call_update(&sub60, &node->parent->node, ctx->mark);
+            call_update(&sub60, node->parent, ctx->mark);
         }
 
         g_ego_rot_mtx_funcs[node->order](node->m60, &node->n1->v);

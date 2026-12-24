@@ -97,7 +97,7 @@ loop:
 
             ego_bone_mat_init(boneMat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
             boneMat->bone = 114;
-            boneMat->chr = (Chr *)*(sptr *)&target->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
+            boneMat->chr = target->chr;
             ego_rt_pos2_init(focus, &g_scene_root, &boneMat->base);
             focus->translation[0] = 0.5f;
             focus->translation[1] = 5.0f;

@@ -10,7 +10,7 @@ typedef struct LinkedEffectNode {
     EgoVec node;
     float f30, f34, f38;
     EgoFloat4 *linkPosition;    /* 0x3C: position of `link`, null without a link */
-    EgoVec *source;             /* 0x40 */
+    EgoNode *source;            /* 0x40 EgoVec */
     struct LinkedEffectNode *link;
     u8 pad48[8];
 } LinkedEffectNode;
