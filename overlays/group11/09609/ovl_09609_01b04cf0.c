@@ -35,7 +35,7 @@ void reels_status_throw_selected_targets(void) {
         item->duration = item->remaining;
         reels_status_ball_aura_start(item, blk->mode);
         MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
-        item->unk51C = i;
+        item->index = i;
         item->target = id;
         task = effect_task_alloc(&reels_status_ball_flight_task_with_se);
         task->arg.work = item;

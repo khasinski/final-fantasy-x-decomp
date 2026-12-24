@@ -5,17 +5,16 @@
  */
 #include "oef_particle_slot.h"
 
-typedef struct P49Ent {
-    int chr;           /* 0x00 */
-    struct Chr *hnd;   /* 0x04 */
-    int state;         /* 0x08 */
-    int dur;           /* 0x0C */
-    int cnt;           /* 0x10 */
-    short a14;         /* 0x14 */
-    short a16;         /* 0x16 */
+typedef struct ObliterationActor {
+    int id;             /* 0x00 */
+    struct Chr *handle; /* 0x04 */
+    int motion;         /* 0x08 */
+    int endFrame;       /* 0x0C: last frame of the motion */
+    int frame;          /* 0x10: since the start of the motion */
+    s16 battleYaw, yaw; /* 0x14 */
     u8 pad18[8];
-    float pos[4];      /* 0x20 */
-} P49Ent;
+    float pos[4];       /* 0x20 */
+} ObliterationActor;
 
 typedef struct Blk176 {
     unsigned long long q[22];
@@ -47,8 +46,8 @@ extern int g_target_id;
 extern struct Chr *g_caster_chr;
 extern struct Chr *g_target_chr;
 extern float g_target_center[4];
-extern P49Ent g_caster_actor;
-extern P49Ent g_target_actors[];
+extern ObliterationActor g_caster_actor;
+extern ObliterationActor g_target_actors[];
 extern int g_target_count;
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
@@ -113,24 +112,24 @@ void obliteration_cue_resources(void *res)
     *p1 = op_oef2_a_get(res, 6, 1);
 }
 
-void obliteration_actor_init(P49Ent *e, int chr)
+void obliteration_actor_init(ObliterationActor *e, int chr)
 {
     int pad[4];
 
-    e->chr = chr;
+    e->id = chr;
     if (chr != 255) {
-        e->hnd = MsGetChrHandle(e->chr);
-        e->a14 = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
-        MsGetChrPos(e->chr, e->pos);
+        e->handle = MsGetChrHandle(e->id);
+        e->battleYaw = (int)(MsGetChrBtlDir(e->id) * 32768.0f / 3.1415927f);
+        MsGetChrPos(e->id, e->pos);
     }
 }
 
-void penance_actor_set_motion(P49Ent *e, int state)
+void penance_actor_set_motion(ObliterationActor *e, int motion)
 {
-    if (e->chr != 255) {
-        e->cnt = 0;
-        e->state = state;
-        e->dur = func_001CE050_i(e->chr, state);
+    if (e->id != 255) {
+        e->frame = 0;
+        e->motion = motion;
+        e->endFrame = func_001CE050_i(e->id, motion);
     }
 }
 
@@ -280,7 +279,7 @@ int obliteration_init(int eff_id)
     int targetCount;
     u8 *list;
     int i;
-    P49Ent *e;
+    ObliterationActor *e;
     float n;
 
     g_effect_id = eff_id;
@@ -295,7 +294,7 @@ int obliteration_init(int eff_id)
         e = &g_target_actors[i];
         obliteration_actor_init(e, list[i]);
         g_target_center[0] += e->pos[0];
-        g_target_center[1] += MsGetChrGround(e->chr);
+        g_target_center[1] += MsGetChrGround(e->id);
         g_target_center[2] += e->pos[2];
     }
     n = (float)g_target_count;
@@ -329,9 +328,9 @@ void obliteration_get_muzzle_pos(float *out, float len)
     float a[4];
     float b[4];
 
-    Ch_ElemGetPos(g_caster_actor.hnd, 0x11, 0, (struct Vec4 *)a);
-    Ch_ElemGetPos(g_caster_actor.hnd, 0x14, 0, (struct Vec4 *)b);
-    vec3_from_yaw_len(out, len, g_caster_actor.a14);
+    Ch_ElemGetPos(g_caster_actor.handle, 0x11, 0, (struct Vec4 *)a);
+    Ch_ElemGetPos(g_caster_actor.handle, 0x14, 0, (struct Vec4 *)b);
+    vec3_from_yaw_len(out, len, g_caster_actor.battleYaw);
     out[0] += (a[0] + b[0]) * 0.5f;
     out[1] = (a[1] + b[1]) * 0.5f + 5.0f;
     out[2] += (a[2] + b[2]) * 0.5f;
@@ -342,11 +341,11 @@ int obliteration_update(void)
 {
     int n;
     float *t;
-    P49Ent *e;
+    ObliterationActor *e;
     float v[4];
     float ry;
     float sz;
-    P49Ent *e2;
+    ObliterationActor *e2;
 
     if (g_cue_done == 0) {
         if (func_0029B830_i(g_effect_id) != 0) {
@@ -379,32 +378,32 @@ int obliteration_update(void)
     }
     e = &g_caster_actor;
     for (n = 0; n < 1; n++, e++) {
-        switch (e->state) {
+        switch (e->motion) {
         case 0xC0:
-            if (e->cnt == e->dur) {
+            if (e->frame == e->endFrame) {
                 penance_actor_set_motion(e, 0xC1);
             }
             break;
         case 0xC1:
-            if (e->cnt == 0x58) {
+            if (e->frame == 0x58) {
                 particle_slot_start_transform(&g_muzzle_first_part, 2, 0.0f, 0.0f, 0.0f, 0.0f,
-                    (float)(-e->a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
+                    (float)(-e->battleYaw - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
                 penance_actor_set_motion(e, 0xC2);
             }
             break;
         case 0xC2:
-            if (e->cnt == e->dur) {
+            if (e->frame == e->endFrame) {
                 penance_actor_set_motion(e, 0xC3);
             }
             break;
         case 0xC3:
-            if (e->cnt == 0x2C) {
+            if (e->frame == 0x2C) {
                 penance_actor_set_motion(e, 0xC4);
             }
             break;
         case 0xC4:
-            if (e->cnt == e->dur) {
-                MsEffectEndMotion(e->chr, 0);
+            if (e->frame == e->endFrame) {
+                MsEffectEndMotion(e->id, 0);
             }
         }
     }
@@ -414,7 +413,7 @@ int obliteration_update(void)
             t = g_attached_part_offsets[g_attached_part_count];
             particle_slot_start_transform(&g_attached_parts[g_attached_part_count], 3,
                 t[0], t[1], t[2],
-                0.0f, (float)(-g_caster_actor.a14 - 0x4000), 0.0f, 0.4f, 0.4f, 0.4f);
+                0.0f, (float)(-g_caster_actor.battleYaw - 0x4000), 0.0f, 0.4f, 0.4f, 0.4f);
             g_attached_part_count++;
         }
     }
@@ -422,7 +421,7 @@ int obliteration_update(void)
         obliteration_get_muzzle_pos(g_muzzle_first_part.effect.position, 20.0f);
         if (g_muzzle_first_part.runtime.currentTime == 0x3C000) {
             particle_slot_start_transform(&g_muzzle_second_part, 1, 0.0f, 0.0f, 0.0f, -3640.0f,
-                (float)(-g_caster_actor.a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
+                (float)(-g_caster_actor.battleYaw - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
             g_muzzle_second_part_frame = 0;
         }
     }
@@ -439,7 +438,7 @@ int obliteration_update(void)
             v[2] = (float)(((double)(frnd() - 1.0f) - 0.5) * 100.0);
             v[1] = 0.0f;
             v[3] = 1.0f;
-            vec3_rotate_neg_yaw(v, g_caster_actor.a14, v);
+            vec3_rotate_neg_yaw(v, g_caster_actor.battleYaw, v);
             sceVu0AddVector(v, v, g_target_center);
             ry = (frnd() - 1.0f) * 65536.0f;
             sz = frnd() - 1.0f;
@@ -457,7 +456,7 @@ int obliteration_update(void)
         int j = 0;
         e2 = &g_caster_actor;
         do {
-            e2->cnt++;
+            e2->frame++;
             e2++;
         } while (--j >= 0);
     }
@@ -469,7 +468,7 @@ int obliteration_draw(void)
     float m[16];
     union { float f[4]; u_long128 q; } t;
     OefParticleSlot *p;
-    P49Ent *e;
+    ObliterationActor *e;
     int i;
     int k;
     int alive;
@@ -498,7 +497,7 @@ int obliteration_draw(void)
     }
     p = g_attached_parts;
     i = 12;
-    Ch_ElemGetMatrix(g_caster_actor.hnd, 6, m);
+    Ch_ElemGetMatrix(g_caster_actor.handle, 6, m);
     for (; i != 0; i--, p++) {
         if (p->effect.enabled != 0) {
             t.q = p->savedPose.position;
@@ -510,7 +509,7 @@ int obliteration_draw(void)
     if (g_impact_part_count != 0 && alive != 0) {
         e = &g_caster_actor;
         for (k = 0; k >= 0; k--, e++) {
-            MsEffectEndMotion(e->chr, 0);
+            MsEffectEndMotion(e->id, 0);
         }
         yiRenderDisable(4);
         MsEffectTerminate(g_effect_id);

@@ -58,6 +58,6 @@ int Vibrate_StepLevel(struct AtelRumbleSlot *e, struct AtelRumbleChannel *r, int
 /* c_157938 */
 extern sptr g_MovieMemWorkAlloc;
 extern sptr g_MovieMemDataAlloc;
-extern MovieWork *g_MovieMemWork;
+extern sptr g_MovieMemWork;
 
 #endif

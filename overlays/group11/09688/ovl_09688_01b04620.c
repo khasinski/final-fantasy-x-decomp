@@ -11,38 +11,38 @@ static inline void copy_vec(void *dst, void *src)
 extern void reels_elem_ball_flight_task_underwater(P8Task *);
 
 extern void reels_elem_fire_trail_init(SeededTrail *a0);
-extern void reels_elem_ball_aura_start(SceneMotion *a0, s32 a1);
+extern void reels_elem_ball_aura_start(TrailFlight *a0, s32 a1);
 extern void effect_caster_weapon_hide(void);
 
 void reels_elem_throw_selected_targets(void *a0)
 {
-    float v00[4];
+    float start_pos[4];
     Scene9688 *g = g_scene;
-    TrailGroup *subA = &g->subA;
-    SceneMotion *ent = subA->entries;
+    TrailGroup *group = &g->elem;
+    TrailFlight *ent = group->items;
     s32 count = g->cur_slot->count;
     s32 i;
 
-    effect_caster_weapon_get_pos(v00);
+    effect_caster_weapon_get_pos(start_pos);
     for (i = 0; i < count; i++, ent++) {
         s32 target = g->cur_slot->targets[i];
         s32 frames;
         P8Task *t;
 
-        copy_vec(ent->start, v00);
+        copy_vec(ent->start, start_pos);
         effect_target_get_pos(target, ent->end, 4);
-        vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
+        vec3_dir_to_pitch_yaw(ent->angles, ent->start, ent->end);
         frames = (s32)(vec3_distance(ent->start, ent->end) / 6.0f);
         ent->remaining = frames;
         if (frames < 0) {
             ent->remaining = 1;
         }
         ent->duration = ent->remaining;
-        if (subA->mode == 0) {
+        if (group->mode == 0) {
             reels_elem_fire_trail_init(&ent->trail);
         }
-        reels_elem_ball_aura_start(ent, subA->mode);
-        copy_vec(ent->object.rot.f, ent->rotation);
+        reels_elem_ball_aura_start(ent, group->mode);
+        copy_vec(ent->moving.rot.f, ent->angles);
         ent->index = i;
         ent->target = target;
         t = effect_task_alloc(reels_elem_ball_flight_task_underwater);
@@ -50,18 +50,18 @@ void reels_elem_throw_selected_targets(void *a0)
         effect_task_enqueue(t);
     }
 
-    subA->count = count;
-    subA->completed = 0;
+    group->count = count;
+    group->completed = 0;
     effect_caster_weapon_hide();
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
-void reels_elem_wait_done(EffectScript *a0)
+void reels_elem_wait_done(EffectScript *script)
 {
-    TrailGroup *subA = &g_scene->subA;
-    if (subA->count == subA->completed) {
-        subA->done = 1;
-        a0->state = EFFECT_SCRIPT_RUNNING;
+    TrailGroup *group = &g_scene->elem;
+    if (group->count == group->completed) {
+        group->finished = 1;
+        script->state = EFFECT_SCRIPT_RUNNING;
     }
 }
 

@@ -67,16 +67,20 @@ static inline Qword *stq(Qword *out, Vec st, float w)
 
 static inline void copy_qword(void *dst, void *src)
 {
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc preserves the 560-byte stack frame and s1..s7 save offsets (merging shrinks frame to 544B). */
+    /* DEBT(ORDER): lq and sq are two asm statements. Together with the dead cycle below they grow GCSE's expression hash
+       table to retail's size; as the one block of MMI_COPY_VEC_A3 only the order of the spill slots differs. */
     MMI_COPY_LQ_A3(src);
     MMI_COPY_SQ_A3(dst);
 }
 
+/* value * alpha with full as 1.0 */
+static inline int modulate(int value, int alpha, int full)
+{
+    return value * alpha / full;
+}
+
 /* One corner: STQ of each pass, the face color (pass 2) shared by the other two passes with their own alpha,
- * then the shared XYZF2. A plain block (not do/while) so CSE shares the reflection alpha across corners.
- * DEBT(TYPE): the narrowing casts give each divide-by-zero trap its own copy of 128, as in retail;
- * the first corner's colour divide shares the plain register. 128 is set after the STQ asm so it is
- * loaded where retail loads it. */
+ * then the shared XYZF2. A plain block (not do/while) so CSE shares the reflection alpha across corners. */
 #define VERTEX(k)                                                                                  \
     {                                                                                              \
         position[0] = positions[face->pos[k]].x;                                                   \
@@ -103,15 +107,14 @@ static inline void copy_qword(void *dst, void *src)
         st[2] = 1;                                                                                 \
         stq(reflection, st, projected[k][3]);                                                      \
         reflection++;                                                                              \
-        if (k == 0) full = 128;                                                                    \
         p->w[0] = face->color[k][0];                                                               \
         p->w[1] = face->color[k][1];                                                               \
         p->w[2] = face->color[k][2];                                                               \
-        p->w[3] = (int)(face->color[k][3] * alpha) / (k ? (int)(short)full : full);                \
+        p->w[3] = modulate(face->color[k][3], alpha, 128);                                         \
         copy_qword(map, p);                                                                        \
-        map->w[3] = full;                                                                          \
+        map->w[3] = 128;                                                                           \
         copy_qword(reflection, p);                                                                 \
-        reflection->w[3] = (int)(reflectionAlpha << 7) / (int)(short)full;                         \
+        reflection->w[3] = modulate(128, reflectionAlpha, 128);                                    \
         map++;                                                                                     \
         p++;                                                                                       \
         reflection++;                                                                              \
@@ -140,7 +143,6 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     ShortVec *positions, *normals;
     MESH_EFFECT_TYPE *fx;
     unsigned long tex;
-    int full;
     int left, j;
     u32 flags;
     unsigned long wide;

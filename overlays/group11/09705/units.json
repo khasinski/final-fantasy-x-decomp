@@ -9,9 +9,9 @@
     "functions": 21,
     "discovered_code_bytes": 2076,
     "syms": {
-      "D_01B03C70": "0x01B03C70",
-      "D_01B03C80": "0x01B03C80",
-      "D_01B03C90": "0x01B03C90"
+      "g_look_at_up": "0x01B03C70",
+      "g_msg_tt_scene_init": "0x01B03C80",
+      "g_msg_tt_scene_close": "0x01B03C90"
     }
   },
   {
@@ -261,8 +261,8 @@
       "g_particle_prop_ops": "0x01B00040",
       "g_effect_timeline_counts": "0x01B006B0",
       "g_effect_timelines": "0x01B01010",
-      "D_01B01048": "0x01B01048",
-      "D_01B0104C": "0x01B0104C",
+      "g_cue_done": "0x01B01048",
+      "g_ready_sent": "0x01B0104C",
       "g_motion_ready": "0x01B01050",
       "g_particle_heap_buf": "0x01B01054",
       "g_ppp_packet_buf": "0x01B01058",

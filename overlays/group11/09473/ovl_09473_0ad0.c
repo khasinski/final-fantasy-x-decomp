@@ -33,12 +33,12 @@ static __inline__ void init_resources(u8 **work, int id, u8 **end, u8 *arena, in
     *id_slot = id;
 }
 
-int instant_death_init(int a0)
+int instant_death_init(int eff_id)
 {
     int target_count;
     u8 *targets;
 
-    init_resources(&g_particle_heap_buf, a0, &g_ppp_packet_buf, g_work_mem, &g_effect_id);
+    init_resources(&g_particle_heap_buf, eff_id, &g_ppp_packet_buf, g_work_mem, &g_effect_id);
     op_oef2_set2((char *)g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

@@ -27,8 +27,8 @@ typedef struct {
     P8Task *petalsTask;         /* 0xE00 */
     float unkE04;               /* only set to 0 */
     float yaw;                  /* 0xE08; of the caster */
-    int gridTimer;              /* 0xE0C; frames left of the fade of the warp grid */
-    int gridState;              /* 0xE10; 0: fades in, 1: fades out, 2: finished */
+    int warpGridFramesLeft;              /* 0xE0C; frames left of the fade of the warp grid */
+    int warpGridPhase;              /* 0xE10; 0: fades in, 1: fades out, 2: finished */
     int petalsTimer;            /* 0xE14; frames until the next petals */
     u8 padE18[4];
     int finished;               /* 0xE1C */

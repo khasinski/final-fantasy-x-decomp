@@ -112,7 +112,7 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
 {
     /* DEBT(REG): without the pins col takes $17, b1 and b2 take $18 and $19 */
     register u32 b2 __asm__("$18") = a2 & 0xFF;
-    register u32 b1 __asm__("$17") = a1 & 0xFF;
+    register u32 b1 __asm__("$17") = a1 & 0xFF; /* DEBT(REG): see b2 */
     OpFlashPath3Packet *packet;
     u_long128 v0, v1;
     GsEnvPacket *gs;

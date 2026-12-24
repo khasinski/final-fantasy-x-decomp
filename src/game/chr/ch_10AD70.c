@@ -413,7 +413,7 @@ u16 Ch_GetNbElem(Chr *chr)
     return chr->hdr->boneCount;
 }
 
-QwVec4 *Ch_PacketGetLocalLightMatrixPtr(void)
+V2Vec4 *Ch_PacketGetLocalLightMatrixPtr(void)
 {
     return g_ChrPacketLocalLightMatrix;
 }

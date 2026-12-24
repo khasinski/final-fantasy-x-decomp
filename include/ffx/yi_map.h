@@ -15,7 +15,7 @@ extern sceCdRMode g_MovieCdModeTable; /* read mode of the movie stream */
 
 extern struct MovWork *g_MovieDecodeWork;
 
-extern u8 g_CdDiskOpenCheck;
+extern s8 g_CdDiskOpenCheck;
 
 extern u8 *g_CdReadBuffer;
 
@@ -71,17 +71,17 @@ typedef struct YiPacketNode {
     float v20[4];
     u16 h30;
     u16 h32;
-    s16 dobj;       /* index of the object */
+    u16 dobj;       /* index of the object; unsigned: all eight loads of it are lhu (yiRender_draw, yiPacketNodeSave) */
     u16 h36;
     float f38;
-    float f3C;
-    u8 pad_40[4];
+    float f3C;      /* depth, set and sorted by yiRender_draw */
+    u32 w40;        /* yiRender_draw adds it up in w67F2C of the work area */
     void *packet;
     u32 qwc;        /* length of the packet in quadwords */
     struct YiPacketNode *next;
     struct YiPacketNode *prev;
-    struct YiPacketNode *link;
-    void *w58;
+    struct YiPacketNode *link;      /* next node to draw */
+    struct YiPacketNode *prevDrawn; /* the node before it in the same draw list or depth bucket */
     u8 pad_5C[4];
 } YiPacketNode;
 
@@ -217,19 +217,64 @@ typedef struct YiMatrix {
     float m[4][4];
 } __attribute__((aligned(8))) YiMatrix;
 
+/* What yiPushRenderState keeps of a YiDObj */
+typedef struct YiSavedDObj {
+    float f98;
+    u8 pad_04[0xC];
+    float v50[4];
+    float v60[4];
+    Blk64 m10[1];
+} YiSavedDObj;
+
+/* The copy that yiPushRenderState makes and yiPopRenderState puts back */
+typedef struct YiSavedState {
+    s32 w67F20;
+    u8 pad_04[0xC];
+    float f68230[4];
+    float f68240[4];
+    YiRgba fogColor;
+    float f68374;
+    float fogNear;
+    float fogFar;
+    float f68380[4];
+    YiSavedDObj ent[128];
+} YiSavedState;
+
+/* A matrix as yiRender_draw sends it to VU1: one quadword of tag and VIF codes in front (yiPkUnpackMatrixDma) */
+typedef struct YiMatrixPacket {
+    u32 head[4];
+    float m[4][4];
+    u8 pad_50[0x10];
+} YiMatrixPacket;
+
 /* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
 typedef struct YiRenderWork {
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
     s32 clutPacketQwc; /* length of the CLUT upload packet including the quadword before source */
-    u8 pad_13B14[0x1C];
+    u8 pad_13B14[0xC];
+    u32 outputHead[4]; /* sent together with output, like the quadword before source */
     YiPaletteRow output[YI_PALETTE_COUNT];
-    u8 pad_27630[0x80];
+    u8 textureHead[0x80]; /* sent together with textureData */
     u8 textureData[0x40000]; /* copy of the texture memory from block 0x3C00 on (yiStoreVramToTextureData) */
-    u8 pad_676B0[0x67F20 - 0x676B0];
+    u8 pad_676B0[0x10];
+    u32 pkt676C0[16][4];
+    u32 pkt677C0[4][16][4]; /* one for each value of the second argument of yiRender_draw */
+    YiMatrixPacket screenPacket;
+    YiMatrixPacket cameraPacket;
+    YiMatrixPacket cameraRotPacket;
+    YiMatrixPacket cameraAltPacket;
+    YiMatrixPacket pkt67D40;
+    YiMatrixPacket pkt67DA0;
+    YiMatrixPacket lightPacket;
+    YiMatrixPacket lightColorPacket;
+    YiMatrixPacket pkt67EC0; /* of m68090 */
     s32 w67F20;
-    u32 w67F24;
-    u8 pad_67F28[0x10];
+    u32 w67F24; /* bit mask of the h84 of the objects to draw (yiSetDrawMask) */
+    u8 pad_67F28[4];
+    u32 w67F2C;
+    u32 w67F30;
+    u8 pad_67F34[4];
     u32 mode;
     u8 pad_67F3C[4];
     s32 w67F40;
@@ -265,7 +310,8 @@ typedef struct YiRenderWork {
     u8 pad_68394[4];
     float f68398;
     float f6839C;
-    u8 pad_683A0[8];
+    float f683A0;
+    u8 pad_683A4[4];
     YiRgba backColor[3]; /* only the first one is used by yiSetBackColor */
     u32 objectCount;
     struct YiObj180618 *objects[256];
@@ -296,11 +342,19 @@ typedef struct YiRenderWork {
     u32 wBCB1C; /* capacity of the wBCB10 buffer in 16-byte units */
     void *wBCB20;
     void *wBCB24;
-    u8 pad_BCB28[0x1C];
+    void *wBCB28;
+    u32 wBCB2C;
+    u_long128 *chain; /* DMA tags of the frame */
+    u_long128 *chainEnd;
+    u8 pad_BCB38[4];
+    u32 chainCount;
+    u32 chainCapacity;
     float angleX; /* degrees */
     float angleY;
     YiPaletteTransform palette;
-    u8 pad_BCB74[0x426C];
+    u8 pad_BCB74[0xC];
+    YiSavedState saved;
+    u8 pad_C03D0[0xA10];
     u32 wC0DE0;
     float fC0DE4;
     float fC0DE8;
@@ -338,6 +392,23 @@ typedef struct YiVectorChunk {
 } YiVectorChunk;
 
 extern YiRenderWork g_YiRenderWork;
+
+/* prebuilt packets: a DMA tag with the length, then VIF codes */
+extern u32 g_YiVifBaseOffsetPacket[];
+extern u32 g_YiVifFlushPacket[];
+extern u32 g_YiVifFlushEndPacket[];
+extern u32 g_YiRenderVu1ProgramPacket[];
+extern u32 g_YiEmptyGifTag[4];
+
+extern YiPacketNode *g_YiRenderSortBuckets[0x200]; /* by depth */
+
+/* view frustum, set by yiRender_setfrustum */
+extern float g_YiFrustumRatioX;
+extern float g_YiFrustumRatioY;
+extern float g_YiFrustumCosX;
+extern float g_YiFrustumCosY;
+extern float g_YiFrustumNegCosX;
+extern float g_YiFrustumNegCosY;
 
 void yiCopyRecordFourVec4(YiAnimInterpKey *d, YiAnimInterpKey *s);
 
@@ -429,7 +500,7 @@ extern s8 g_HddInstallInfo;
 
 extern char g_YiMemorySrcFileName[]; /* "yiMemory.c", source file name handed to the allocator */
 
-extern u8 g_CdDefaultReadModeSpindle;
+extern sceCdRMode g_CdDefaultReadMode; /* read mode of all normal reads */
 
 extern SaTaskGroup *g_CdTaskGroup;
 

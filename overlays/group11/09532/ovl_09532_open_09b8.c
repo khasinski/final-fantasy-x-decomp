@@ -26,19 +26,19 @@ extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern void *anim_particle_pool_draw(void *, void *, void *, float);
 extern void anim_particle_pool_set_forces(void *, int, float, float);
 
-void luca_water_spawn_bubble(void *a0, void *a1, float *a2)
+void luca_water_spawn_bubble(void *pool, void *shape_anim, float *center)
 {
     AnimatedParticle *p;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return;
     }
     p->remaining = 0x10;
-    p->pos[0] = a2[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = a2[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = a2[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
     p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
 }
@@ -114,14 +114,14 @@ int luca_water_saha_wake_draw(Slot80 *p, void *m)
 
 int luca_water_saha_wake_update(Slot80 *p)
 {
-    float m0[4][4];
-    float m1[4][4];
+    float root_mtx[4][4];
+    float scale_mtx[4][4];
 
-    Ch_GetRootGlobalMatrix(g_monster_chrs[p - g_wake_parts], m0);
-    sceVu0UnitMatrix(m1);
-    m1[0][0] = m1[1][1] = m1[2][2] = 100.0f;
-    sceVu0MulMatrix(m0, m0, m1);
-    return luca_water_saha_wake_draw(p, m0);
+    Ch_GetRootGlobalMatrix(g_monster_chrs[p - g_wake_parts], root_mtx);
+    sceVu0UnitMatrix(scale_mtx);
+    scale_mtx[0][0] = scale_mtx[1][1] = scale_mtx[2][2] = 100.0f;
+    sceVu0MulMatrix(root_mtx, root_mtx, scale_mtx);
+    return luca_water_saha_wake_draw(p, root_mtx);
 }
 
 int luca_water_saha_wake_close(Slot80 *p)

@@ -2,10 +2,10 @@
 
 extern void sceVu0ScaleVectorXYZ(void *, void *, float);
 
-void mtx_scale_xyz(u8 *a0, float f12) {
-    sceVu0ScaleVectorXYZ(a0, a0, f12);
-    sceVu0ScaleVectorXYZ(a0 + 16, a0 + 16, f12);
-    sceVu0ScaleVectorXYZ(a0 + 32, a0 + 32, f12);
+void mtx_scale_xyz(u8 *mtx, float scale) {
+    sceVu0ScaleVectorXYZ(mtx, mtx, scale);
+    sceVu0ScaleVectorXYZ(mtx + 16, mtx + 16, scale);
+    sceVu0ScaleVectorXYZ(mtx + 32, mtx + 32, scale);
 }
 
 float angle_unwrap_signed(float a, float b) {

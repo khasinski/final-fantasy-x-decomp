@@ -7,16 +7,16 @@ extern u32 g_SgFrameCount;
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void reels_elem_spawn_ice_particles(float *a0)
+void reels_elem_spawn_ice_particles(float *center)
 {
     ShapeAnimation *tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 1);
     AnimatedParticleSlot *p = animated_particle_pool_alloc();
 
     if (p != 0) {
         shape_player_init(&p->animation, tex);
-        p->pos[0] = a0[0] + op_random(2.0f);
-        p->pos[1] = a0[1];
-        p->pos[2] = a0[2] + op_random(2.0f);
+        p->pos[0] = center[0] + op_random(2.0f);
+        p->pos[1] = center[1];
+        p->pos[2] = center[2] + op_random(2.0f);
         p->pos[3] = 1.0f;
         p->velocity[0] = op_random(0.1f);
         p->velocity[1] = -(op_random_p(0.1f) + 0.2f);
@@ -42,9 +42,9 @@ void reels_elem_spawn_ice_particles(float *a0)
             if (p != 0) {
                 tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 13);
                 shape_player_init(&p->animation, tex);
-                p->pos[0] = a0[0] + op_random(2.0f);
-                p->pos[1] = a0[1];
-                p->pos[2] = a0[2] + op_random(2.0f);
+                p->pos[0] = center[0] + op_random(2.0f);
+                p->pos[1] = center[1];
+                p->pos[2] = center[2] + op_random(2.0f);
                 p->pos[3] = 1.0f;
                 p->velocity[0] = op_random(0.25f);
                 p->velocity[1] = -op_random_p(0.5f);
@@ -62,7 +62,7 @@ void reels_elem_spawn_ice_particles(float *a0)
     }
 }
 
-void reels_elem_spawn_water_particles(float *a0)
+void reels_elem_spawn_water_particles(float *center)
 {
     AnimatedParticleSlot *p;
     ShapeAnimation *tex;
@@ -72,9 +72,9 @@ void reels_elem_spawn_water_particles(float *a0)
         if (p != 0) {
             tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 10);
             shape_player_init(&p->animation, tex);
-            p->pos[0] = a0[0] + op_random(2.0f);
-            p->pos[1] = a0[1];
-            p->pos[2] = a0[2] + op_random(2.0f);
+            p->pos[0] = center[0] + op_random(2.0f);
+            p->pos[1] = center[1];
+            p->pos[2] = center[2] + op_random(2.0f);
             p->pos[3] = 1.0f;
             p->velocity[0] = op_random(0.1f);
             p->velocity[1] = op_random_p(0.05f) + 0.1f;

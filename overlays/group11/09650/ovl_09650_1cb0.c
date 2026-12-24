@@ -20,23 +20,23 @@ extern void effect_set_other_allies_visible(s32);
 extern void diamond_dust_ice_shards_init(void);
 
 void diamond_dust_short_init_state(void) {
-    float v0[4];
-    float v1[4];
+    float caster_pos[4];
+    float rot[4];
     DiamondDustWork *work = g_scene_work;
     void *p;
     float y;
 
-    effect_target_get_pos(-1, v0, 0);
-    copy_vec(&work->origin, v0);
-    v1[0] = 0.0f;
-    v1[1] = effect_target_get_yaw(-1);
-    v1[2] = 0.0f;
-    v1[3] = 0.0f;
-    copy_vec(&work->casterRotation, v1);
-    copy_vec(&work->casterPosition, v0);
+    effect_target_get_pos(-1, caster_pos, 0);
+    copy_vec(&work->origin, caster_pos);
+    rot[0] = 0.0f;
+    rot[1] = effect_target_get_yaw(-1);
+    rot[2] = 0.0f;
+    rot[3] = 0.0f;
+    copy_vec(&work->casterRotation, rot);
+    copy_vec(&work->casterPosition, caster_pos);
 
     effect_target_set_org_mtx(-1, &work->casterMatrix);
-    effect_target_make_scale_rot_mtx(-1, &work->casterMatrix, v1);
+    effect_target_make_scale_rot_mtx(-1, &work->casterMatrix, rot);
     effect_target_set_effect_level(-1, 0);
 
     p = effect_targets_get_focus_pos(&work->focus);
@@ -45,7 +45,7 @@ void diamond_dust_short_init_state(void) {
     } else {
         work->focus.v.y = effect_target_get_ground_y(p);
     }
-    work->yaw = v1[1];
+    work->yaw = rot[1];
     effect_set_other_allies_visible(0);
     diamond_dust_ice_shards_init();
     work->shardTask = 0;

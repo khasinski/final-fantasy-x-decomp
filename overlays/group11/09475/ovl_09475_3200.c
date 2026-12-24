@@ -28,10 +28,10 @@ void kozuka_impact_start(void) {
     float transform[4][4];
     float center[4];
     TriangleScene *scene = g_scene;
-    TriangleActor *actor;
+    P8PObj *actor;
     Selected *selection;
     s32 i;
-    SceneTask *task;
+    P8Task *task;
     s32 delay;
 
     if (scene->modelTask != 0) {
@@ -49,12 +49,12 @@ void kozuka_impact_start(void) {
         vec_add(center, center, *selection->points[2]);
         vec_div(center, center, 0x40400000); /* 3.0f */
         particle_mgr_start(g_particle_mgr, actor, 2, delay, 0, 0, (op_random_p(0.5f) + 0.8f) * 0.01f);
-        actor->yaw = scene->yaw;
-        actor->unkE8 = 5.0f;
-        sceVu0ApplyMatrix(actor->position, transform, center);
-        actor->position[3] = 1.0f;
-        actor->selectionIndex = i;
-        actor->update = kozuka_impact_track_cb;
+        actor->rot.f[1] = scene->yaw;
+        actor->offset.f[2] = 5.0f;
+        sceVu0ApplyMatrix(actor->trans.f, transform, center);
+        actor->trans.f[3] = 1.0f;
+        actor->param.index = i;
+        actor->on_tick = kozuka_impact_track_cb;
         if (i == 0) {
             effect_sound_seq_init(scene->attachment, &g_effect_oef2_data, g_hit_sound_cmds);
             actor->attachment = scene->attachment;

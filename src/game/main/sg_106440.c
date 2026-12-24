@@ -5,24 +5,24 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-s32 *Sg_LightGetColorMatrixPtr(void)
+Vec4 *Sg_LightGetColorMatrixPtr(void)
 {
-    return &g_SgLightColorMatrix;
+    return &g_SgLightColorMatrix[0].vec;
 }
 
-s32 *Sg_LightGetNormalMatrixPtr(void)
+Vec4 *Sg_LightGetNormalMatrixPtr(void)
 {
-    return &g_SgLightDirMatrix;
+    return &g_SgLightDirMatrix[0].vec;
 }
 
-s32 *Sg_GetLightColorMatrix(void)
+Vec4 *Sg_GetLightColorMatrix(void)
 {
-    return &g_SgLightColorMatrix;
+    return &g_SgLightColorMatrix[0].vec;
 }
 
-s32 *Sg_GetLightDirMatrix(void)
+Vec4 *Sg_GetLightDirMatrix(void)
 {
-    return &g_SgLightDirMatrix;
+    return &g_SgLightDirMatrix[0].vec;
 }
 
 ChrVector *Sg_GetLightPos(s32 unused, ChrVector *dst)
@@ -35,8 +35,8 @@ ChrVector *Sg_GetLightPos(s32 unused, ChrVector *dst)
 
 void Sg_InitLight(void)
 {
-    sceVu0LightColorMatrix(&g_SgLightColorMatrix, &g_SgLightColor0, &g_SgLightColor1, &g_SgLightColor2, &g_SgLightAmbientColor);
-    sceVu0NormalLightMatrix(&g_SgLightDirMatrix, &g_SgLightDir0, &g_SgLightDir1, &g_SgLightDir2);
+    sceVu0LightColorMatrix(&g_SgLightColorMatrix[0].vec, &g_SgLightColor0, &g_SgLightColor1, &g_SgLightColor2, &g_SgLightAmbientColor);
+    sceVu0NormalLightMatrix(g_SgLightDirMatrix[0].f, &g_SgLightDir0, &g_SgLightDir1, &g_SgLightDir2);
 }
 
 void Sg_LightSetDir(int i, void *v)
@@ -54,7 +54,7 @@ void Sg_LightSetDir(int i, void *v)
         g_SgLightDir2 = *in;
         break;
     }
-    sceVu0NormalLightMatrix(&g_SgLightDirMatrix, &g_SgLightDir0, &g_SgLightDir1, &g_SgLightDir2);
+    sceVu0NormalLightMatrix(g_SgLightDirMatrix[0].f, &g_SgLightDir0, &g_SgLightDir1, &g_SgLightDir2);
 }
 
 void Sg_LightGetDir(int i, void *v)
@@ -91,7 +91,7 @@ void Sg_LightSetColor(int i, void *v)
         g_SgLightAmbientColor = *in;
         break;
     }
-    sceVu0LightColorMatrix(&g_SgLightColorMatrix, &g_SgLightColor0, &g_SgLightColor1, &g_SgLightColor2, &g_SgLightAmbientColor);
+    sceVu0LightColorMatrix(&g_SgLightColorMatrix[0].vec, &g_SgLightColor0, &g_SgLightColor1, &g_SgLightColor2, &g_SgLightAmbientColor);
 }
 
 void Sg_LightGetColor(int i, void *v)
@@ -160,13 +160,13 @@ void Sg_LightSetChr(SgLight106810 *p)
     int f = p->b194;
 
     sceVu0NormalLightMatrix(
-        &g_SgLightDirMatrix,
+        g_SgLightDirMatrix[0].f,
         (v0 = (f & 1) ? p->v3C0 : g_SgLightDir0, &v0),
         (v1 = (f & 2) ? p->v3D0 : g_SgLightDir1, &v1),
         (v2 = (f & 4) ? p->v3E0 : g_SgLightDir2, &v2)
     );
     sceVu0LightColorMatrix(
-        &g_SgLightColorMatrix,
+        &g_SgLightColorMatrix[0].vec,
         (v0 = (f & 1) ? p->v380 : g_SgLightColor0, &v0),
         (v1 = (f & 2) ? p->v390 : g_SgLightColor1, &v1),
         (v2 = (f & 4) ? p->v3A0 : g_SgLightColor2, &v2),
