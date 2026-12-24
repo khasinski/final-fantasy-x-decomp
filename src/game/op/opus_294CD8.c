@@ -48,46 +48,22 @@ extern float g_OpScreenMatrix[];
  * End: opus_prog_off takes the number out of its execution list, stops the tasks and frees the work buffer, opus_draw_off
  *   takes it out of the draw list. A slot with an empty task 0 is free. */
 
-/* Runs one slot list of a pool for one tick, on a copy of the pool in the scratchpad. The list is walked twice: first the
- * tasks with a plain PC and the motion of every slot, then the tasks whose PC has OPUS_PC_SECOND_PASS.
- * The labels loop, inner, skip and op_loop are at 4 mod 8 (0x294E74, 0x294EBC, 0x294F2C, 0x295034): no loop of the
- * compiler starts there, and real loops move the table addresses into saved registers. */
-void opu_main_host(int poolIndex_, int list_)
+/* Runs the unit under the cursor of the active list and calls itself for the next one, until the second walk is over.
+ * The labels inner, skip and op_loop are at 4 mod 8 (0x294EBC, 0x294F2C, 0x295034): no loop of the compiler starts there,
+ * and real loops move the table addresses into saved registers. A step that calls itself for the next task gives the same
+ * code, but not together with this one; for the next command it does not. */
+static inline void opus_run_list(ScriptThread *th, OpusPool *original)
 {
-    u16 poolIndex = poolIndex_;
-    u8 list = list_;
-    ScriptThread *th = op_spr_alloc(OPUS_THREAD_SIZE);
-    OpusPool *original;
-    OpusPool *pool;
     ScriptSub *sub;
     u16 *pc;
     s32 slot;
     u8 *waitTicks;
     u8 value; /* wait or yield ticks, a flag of the slot, or its update selector */
 
-    g_OpActiveThread = th;
-    original = g_OpusPools[poolIndex]; /* the original of the copy in th->pool */
-    O4_M_COPY(th->localMatrix, g_OpCameraMatrix);
-    O4_M_COPY(th->screenMatrix, g_OpScreenMatrix);
-    pool = &th->pool;
-    OPUS_POOL_COPY(pool, original);
-    MMI_SQ_ZERO(0, &th->yieldTicks);
-    th->listIndex = list;
-    th->activeList = th->pool.slots.lists[list];
-    if (MsBattleChrStart()) {
-        th->inBattle = 1;
-    }
-    if (Sg_GetCurExecFrames() == 0 || (g_OpRuntimeState.pauseMasks[0] & g_OpRuntimeState.pauseMasks[1])) {
-        th->updatesPaused = 1;
-        th->skipFirstPass = -1;
-    } else {
-        th->updatesPaused = 0;
-    }
-loop:
     slot = th->activeList[th->listCursor];
     if (slot == -1) {
         if (th->secondPass) {
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return;
         }
         th->secondPass = -1;
         th->listCursor = 0;
@@ -159,7 +135,9 @@ loop:
         }
         th->listCursor++;
     }
-    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+    opus_run_list(th, original);
+    return;
+
 run:
     waitTicks = sub->waitTicks;
     value = waitTicks[th->taskIndex];
@@ -190,7 +168,37 @@ run:
         sub->tasks[th->taskIndex] = pc;
     }
     goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
-done:
+}
+
+/* Runs one slot list of a pool for one tick, on a copy of the pool in the scratchpad. The list is walked twice: first the
+ * tasks with a plain PC and the motion of every slot, then the tasks whose PC has OPUS_PC_SECOND_PASS. */
+void opu_main_host(int poolIndex_, int list_)
+{
+    u16 poolIndex = poolIndex_;
+    u8 list = list_;
+    ScriptThread *th = op_spr_alloc(OPUS_THREAD_SIZE);
+    OpusPool *original;
+    OpusPool *pool;
+
+    g_OpActiveThread = th;
+    original = g_OpusPools[poolIndex]; /* the original of the copy in th->pool */
+    O4_M_COPY(th->localMatrix, g_OpCameraMatrix);
+    O4_M_COPY(th->screenMatrix, g_OpScreenMatrix);
+    pool = &th->pool;
+    OPUS_POOL_COPY(pool, original);
+    MMI_SQ_ZERO(0, &th->yieldTicks);
+    th->listIndex = list;
+    th->activeList = th->pool.slots.lists[list];
+    if (MsBattleChrStart()) {
+        th->inBattle = 1;
+    }
+    if (Sg_GetCurExecFrames() == 0 || (g_OpRuntimeState.pauseMasks[0] & g_OpRuntimeState.pauseMasks[1])) {
+        th->updatesPaused = 1;
+        th->skipFirstPass = -1;
+    } else {
+        th->updatesPaused = 0;
+    }
+    opus_run_list(th, original);
     OPUS_POOL_COPY(original, pool);
     g_OpActiveThread = 0;
     op_spr_free(OPUS_THREAD_SIZE);
@@ -607,12 +615,11 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
 
 /* Marks the first count slots of a pool as free. */
 void opus_osu_init_group(u16 kind, u16 count) {
-    u_long128 *tasks = (u_long128 *)g_OpusPools[kind]->slots.subs;
-    int remaining = count;
+    ScriptSub *subs = g_OpusPools[kind]->slots.subs;
+    int i;
 
-    for (; remaining != 0; remaining--) {
-        *tasks = 0;
-        tasks += sizeof(ScriptSub) / sizeof(*tasks);
+    for (i = 0; i < count; i++) {
+        opusClearTasks(&subs[i]);
     }
 }
 
@@ -1043,19 +1050,28 @@ int opus_fullauto_no_get(OpusPool *pool) {
 
 /* DEBT(TYPE): Ch_GetThickness returns float, but this TU compiled without its prototype (implicit int return converted to float) */
 
+/* The height of the model. Both callers have 16 bytes in their frame that nothing uses, the functions for the width have not,
+ * so the bytes probably belong to a helper around this call (its name is ours).
+ * DEBT(PADDING): the original frame has an unused 16-byte local */
+static inline float opus_fix_height(Chr *chr)
+{
+    u8 unused[0x10];
+
+    return T6_INTCALL(Ch_GetFixHeight, chr);
+}
+
 float opus_cscale_get(int id, int live)
 {
     Chr *chr = owu_chr_hd[id];
     float a;
     float b;
     float m;
-    u8 unused[0x10];
 
     if (live) {
         a = MsGetChrHeight(id);
         b = MsGetChrWidth(id);
     } else {
-        a = T6_INTCALL(Ch_GetFixHeight, chr);
+        a = opus_fix_height(chr);
         b = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(chr);
     }
     m = a < b ? b : a;
@@ -1065,12 +1081,10 @@ float opus_cscale_get(int id, int live)
 /* Height and width of a character: from the battle data, or from the model */
 float opus_cheight_get(int id, int live)
 {
-    u8 unused[0x10]; /* DEBT(PADDING): the original frame has an unused 16-byte local */
-
     if (live) {
         return MsGetChrHeight(id);
     }
-    return T6_INTCALL(Ch_GetFixHeight, owu_chr_hd[id]);
+    return opus_fix_height(owu_chr_hd[id]);
 }
 
 float opus_cwidth_get(int id, int in_battle)

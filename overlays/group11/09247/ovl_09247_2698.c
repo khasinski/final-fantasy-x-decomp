@@ -3,7 +3,6 @@
 void meteor_decal_wait_task(EgoTaskCall *arg) {
     MeteorDecalWork *s = arg->context;
 
-loop:
     switch (s->state) {
     case 0:
         s->timer = 90;
@@ -14,7 +13,8 @@ loop:
             break;
         }
         s->state = 10000;
-        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        meteor_decal_wait_task(arg);
+        return;
     case 10000: {
         void *p = arg->task;
         EgoListItm_unlink(&p);

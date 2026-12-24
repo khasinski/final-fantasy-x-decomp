@@ -34,7 +34,7 @@ extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Point *, int);
 extern void effect_target_get_btl_pos(int, P8Point *);
 extern float effect_target_get_width(int);
-extern int effect_target_is_flying(int, int, int);
+extern int effect_target_is_flying(int);
 extern int effect_target_is_party(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -103,7 +103,7 @@ int jump_scene_init(void)
     g_caster_paths[1].flags = 0;
 
     /* The blast at the target, with the sound of the hit. The damage falls due when it starts. */
-    if (effect_target_is_flying(0, 1, 56) == 0) {
+    if (effect_target_is_flying(0) == 0) {
         u8 *sound_seq;
         particle = &g_particles[1];
         particle_mgr_start(mgr, particle, 0.015f, 1, 83, 0, effect_apply_damage_all);

@@ -106,7 +106,7 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
                 ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 1);
                 ego_se_init(&w->sounds[i], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 4);
                 ego_se_start(&w->sounds[i], 0);
-                TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
+                TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
                 w->pending &= ~(1 << i);
             }
         }

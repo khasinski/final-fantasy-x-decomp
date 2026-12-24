@@ -6,6 +6,7 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/op_pad.h"
 
 extern U4Id4 g_TkMenuNameEntryNoCharInfoJp;
 extern U4Id4 g_TkMenuNameEntryNoCharInfoIntl;
@@ -385,7 +386,7 @@ static __inline__ int MenuPadHit(int pad, int mask)
    confirmed or the cursor moved; the caller does not use the result, but the merged tails show that there is one. */
 static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int entryCount)
 {
-    if (trg & 0x20) {
+    if (trg & OP_PAD_CIRCLE) {
         u16 id = MenuNameEntry_CursorTable()[g_TkMenuNameEntrySideCursor].y;
 
         switch (id) {
@@ -429,21 +430,21 @@ static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int
             break;
         }
     }
-    if (rep & 0x1000) {
+    if (rep & OP_PAD_UP) {
         g_TkMenuNameEntrySideCursor--;
         if (g_TkMenuNameEntrySideCursor < 0) {
             g_TkMenuNameEntrySideCursor = entryCount - 1;
         }
         SndSepPlaySimple(0x80000001);
         return 1;
-    } else if (rep & 0x4000) {
+    } else if (rep & OP_PAD_DOWN) {
         g_TkMenuNameEntrySideCursor++;
         if (g_TkMenuNameEntrySideCursor >= entryCount) {
             g_TkMenuNameEntrySideCursor = 0;
         }
         SndSepPlaySimple(0x80000001);
         return 1;
-    } else if (rep & 0x2000) {
+    } else if (rep & OP_PAD_RIGHT) {
         g_TkMenuNameEntrySideCursor = g_TkMenuNameEntryPage;
         g_TkMenuNameEntryLastSide = g_TkMenuNameEntryPage;
         if (g_TkMenuNameEntrySideFlag == 0) {
@@ -452,7 +453,7 @@ static inline int MenuNameEntry_CtrlSideColumn(s32 *state, u32 rep, u32 trg, int
         g_TkMenuNameEntryInSide = 0;
         SndSepPlaySimple(0x80000001);
         return 1;
-    } else if (rep & 0x8000) {
+    } else if (rep & OP_PAD_LEFT) {
         g_TkMenuNameEntrySideCursor = g_TkMenuNameEntryPage;
         g_TkMenuNameEntryLastSide = g_TkMenuNameEntryPage;
         if (g_TkMenuNameEntrySideFlag == 0) {
@@ -510,7 +511,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
                 g_TkMenuNameEntryLastSide = g_TkMenuNameEntryPage;
                 rows = MenuNameEntry_KeyRowCount();
                 break;
-            } else if (trg & 0xA) {
+            } else if (trg & (OP_PAD_R2 | OP_PAD_R1)) {
                 PLAY_SE(0x80000004);
                 g_TkMenuNameEntryPage++;
                 if (g_TkMenuNameEntryPage >= 3) {
@@ -522,7 +523,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
                 break;
             }
         }
-        if (trg & 0x800) {
+        if (trg & OP_PAD_START) {
             MenuNameEntry_CursorTable();
             PLAY_SE(0x80000001);
             if (g_TkMenuNameEntryInSide != 1) {
@@ -551,7 +552,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
             }
             break;
         }
-        if (trg & 0x100) {
+        if (trg & OP_PAD_SELECT) {
             MenuNameEntry_CursorTable();
             PLAY_SE(0x80000001);
             if (g_TkMenuNameEntryInSide != 1) {
@@ -569,17 +570,17 @@ void MenuNameEntry_WindowCtrl(Task *window)
             int col = g_TkMenuNameEntryKeyCell % 15;
             int row = g_TkMenuNameEntryKeyCell / 15;
 
-            if (trg & 0x20) {
+            if (trg & OP_PAD_CIRCLE) {
                 PLAY_SE(0x80000001);
                 MenuNameEntry_TypeKey();
-            } else if (trg & 0x40) {
+            } else if (trg & OP_PAD_CROSS) {
                 if (g_TkMenuNameEntryChars[0].on != 0) {
                     PLAY_SE(0x80000004);
                     MenuNameEntry_DeleteKey();
                 } else {
                     PLAY_SE(0x80000003);
                 }
-            } else if (rep & 0x1000) {
+            } else if (rep & OP_PAD_UP) {
                 int target = row - 1;
 
                 if (target < 0) {
@@ -587,7 +588,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
                 }
                 PLAY_SE(0x80000001);
                 MenuNameEntry_SetCell(col, target);
-            } else if (rep & 0x4000) {
+            } else if (rep & OP_PAD_DOWN) {
                 int target = row + 1;
 
                 if (target >= rows) {
@@ -595,7 +596,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
                 }
                 PLAY_SE(0x80000001);
                 MenuNameEntry_SetCell(col, target);
-            } else if (rep & 0x8000) {
+            } else if (rep & OP_PAD_LEFT) {
                 if (col == 0) {
                     g_TkMenuNameEntrySideFlag = 0;
                     g_TkMenuNameEntryInSide = 1;
@@ -604,7 +605,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
                 }
                 PLAY_SE(0x80000001);
                 MenuNameEntry_SetCell(col, row);
-            } else if (rep & 0x2000) {
+            } else if (rep & OP_PAD_RIGHT) {
                 if (col < 14) {
                     col++;
                 } else {
@@ -631,6 +632,7 @@ void MenuNameEntry_WindowCtrl(Task *window)
 
         if (yesNo != 0) {
             if (yesNo->selectionStep < 0) {
+                /* EE_PROTO: the original probably had no prototype here: the code keeps $v0 free for an int result. */
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *state = 3;
             } else if (yesNo->selectionStep != 0) {

@@ -11,6 +11,15 @@
 /* The summon of the Magus Sisters (09555, 09646) and of the dark ones (09633). The sisters come as three models that
  * the scene loads itself; they take the chr ids 0x20 to 0x22 and are targets 3 (left), 4 (center) and 5 (right). */
 
+/* The models of the three sisters: their place in the target list, their battle character and their model file. */
+enum {
+    MAGUS_LEFT_TARGET = 3, MAGUS_CENTER_TARGET, MAGUS_RIGHT_TARGET,
+    MAGUS_LEFT_CHR = 0x20, MAGUS_CENTER_CHR, MAGUS_RIGHT_CHR,
+    MAGUS_LEFT_MODEL = 0x301A, MAGUS_CENTER_MODEL, MAGUS_RIGHT_MODEL
+};
+
+#define MAGUS_MODELS (MAGUS_SISTERS + 3) /* pose of the model of the left sister */
+
 typedef struct MagusParticle MagusParticle;
 typedef void (*MagusParticleFn)(MagusParticle *);
 

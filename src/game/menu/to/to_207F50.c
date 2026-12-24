@@ -26,22 +26,22 @@ extern TextItem g_TOTextItem;
 
 void TODrawPlainText(u8 *text, int x, int y, u8 clut, u8 alpha)
 {
-    TextItem *it = &g_TOTextItem;
+    TextItem *item = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, 0x20);
-    memset(it, 0, 0x14);
-    it->box.x0 = x;
-    it->box.y0 = y;
-    it->col.c[0] = 0x80;
-    it->col.c[1] = 0x80;
-    it->col.c[2] = 0x80;
-    it->col.c[3] = alpha;
-    it->fontMode = 0;
-    it->clut = clut;
+    memset(item, 0, 0x14);
+    item->box.x0 = x;
+    item->box.y0 = y;
+    item->col.c[0] = 0x80;
+    item->col.c[1] = 0x80;
+    item->col.c[2] = 0x80;
+    item->col.c[3] = alpha;
+    item->fontMode = 0;
+    item->clut = clut;
     while (*text != 0) {
         text = TOGetFontInfo(text, glyph);
-        TOMakePktFont1612(it, glyph);
+        TOMakePktFont1612(item, glyph);
     }
 }
 
@@ -53,9 +53,9 @@ int TOGetLineFeedHeight(void)
 u8 *TOStdGetItemName(int id)
 {
     u8 *base;
-    BattleItemData *e = MsGetRomItem(id, &base);
+    BattleItemData *item = MsGetRomItem(id, &base);
 
-    return base + e->action.name.parts[0].offset;
+    return base + item->action.name.parts[0].offset;
 }
 
 u8 *TOStdGetWeaponName(int id)
@@ -66,59 +66,59 @@ u8 *TOStdGetWeaponName(int id)
 u8 *TOGetComName(int id)
 {
     u8 *base;
-    BattleActionData *e = MsGetComData(id, &base);
+    BattleActionData *command = MsGetComData(id, &base);
 
-    return base + e->name.parts[0].offset;
+    return base + command->name.parts[0].offset;
 }
 
 u8 *TOGetAbilityName(int id)
 {
     u8 *base;
-    BattleAutoAbility *e = MsGetRomAbility(id, &base);
+    BattleAutoAbility *ability = MsGetRomAbility(id, &base);
 
-    return base + e->name.parts[0].offset;
+    return base + ability->name.parts[0].offset;
 }
 
-void TODrawMacroExpansion(s32 id, u8 *code, TextItem *it);
+void TODrawMacroExpansion(s32 id, u8 *code, TextItem *item);
 
 void TODrawMacroMessageText(s32 id, u8 *text, int x, int y, int clut)
 {
-    TextItem *it = &g_TOTextItem;
+    TextItem *item = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, 0x20);
-    memset(it, 0, 0x14);
-    it->box.x0 = x;
-    it->box.y0 = y;
+    memset(item, 0, 0x14);
+    item->box.x0 = x;
+    item->box.y0 = y;
     g_TOTextItem.col.c[0] = 0x80;
-    it->col.c[1] = 0x80;
-    it->col.c[2] = 0x80;
-    it->col.c[3] = 0x80;
-    it->clut = clut;
-    it->fontMode = 0;
+    item->col.c[1] = 0x80;
+    item->col.c[2] = 0x80;
+    item->col.c[3] = 0x80;
+    item->clut = clut;
+    item->fontMode = 0;
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
         case 4:
             TOGetFontInfo(text, glyph);
-            TOMakePktFont1612(it, glyph);
+            TOMakePktFont1612(item, glyph);
             break;
         case 2:
             if (*text == 0x10 && (u32)(text[1] - 0x50) < 8) {
-                TODrawMacroExpansion(id, text, it);
+                TODrawMacroExpansion(id, text, item);
             } else if (*text == 0x0B) {
-                TOMakePktButtonIconBox(text[1], it->box.x0, it->box.y0);
-                it->box.x0 += TOGetButtonIconWidth(text[1]);
+                TOMakePktButtonIconBox(text[1], item->box.x0, item->box.y0);
+                item->box.x0 += TOGetButtonIconWidth(text[1]);
             }
             break;
         case 3:
-            TODrawMacroExpansion(id, text, it);
+            TODrawMacroExpansion(id, text, item);
             break;
         }
         text = (u8 *)TOSkipCode(text);
     }
 }
 
-void TODrawMacroExpansion(s32 id, u8 *code, TextItem *it) {
+void TODrawMacroExpansion(s32 id, u8 *code, TextItem *item) {
     u8 *text;
 
     memset(&g_TOGlyphInfo, 0, 0x20);
@@ -127,15 +127,15 @@ void TODrawMacroExpansion(s32 id, u8 *code, TextItem *it) {
         while (*text != 0) {
             if (*text == 7) {
                 if ((u32)((text[1] + 0x20) & 0xFF) < 0x10U) {
-                    it->box.x0 += text[1] + 0xFF20;
+                    item->box.x0 += text[1] + 0xFF20;
                 }
             } else if (TOGetGroup(*text) == 3) {
-                TODrawMacroExpansion(id, text, it);
+                TODrawMacroExpansion(id, text, item);
                 text = TOSkipCode(text);
                 continue;
             } else {
                 TOGetFontInfo(text, &g_TOGlyphInfo);
-                TOMakePktFont1612(it, &g_TOGlyphInfo);
+                TOMakePktFont1612(item, &g_TOGlyphInfo);
             }
             text = TOSkipCode(text);
         }

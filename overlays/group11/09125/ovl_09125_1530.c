@@ -55,7 +55,7 @@ int ego_effect_init_with_stream_1m(int id)
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x100000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 1), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 1), 0, 2);
     elemental_spell_ego_scene_init(g_scene_task);
     return 0;
 }

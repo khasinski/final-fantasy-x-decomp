@@ -111,5 +111,5 @@ void tornado_targets_drop_start(void) {
     t->group = 1;
     effect_task_enqueue(t);
     base->motionTask = t;
-    effect_screen_fade_gray_start(&base->effects[1], 20, 30, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&base->effects[1], 0.5f, 1.0f, 20, 30);
 }

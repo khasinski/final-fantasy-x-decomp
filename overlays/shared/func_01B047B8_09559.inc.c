@@ -1,34 +1,37 @@
 /* One function shared by containers 09559, 09711: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(int cur, int start, int fin, u8 r, u8 g, u8 b)
-{
-    int t = cur - start;
-    u8 alpha;
-    unsigned long long col;
-    unsigned long long *p;
+#include "screen_sprite_packet.h"
 
-    if (t > 0) {
-        p = (unsigned long long *)g_pppPacketPtr;
-        g_pppPacketPtr = (u8 *)p + 0x60;
-        if (t >= fin) {
+/* Covers the screen with a color that fades in from frame start on and then stays. */
+void SHARED_FN(int cur, int start, int fadeIn, u8 r, u8 g, u8 b)
+{
+    int frame = cur - start;
+    u8 alpha;
+    u64 color;
+    ScreenSpritePacket *packet;
+
+    if (frame > 0) {
+        packet = (ScreenSpritePacket *)g_pppPacketPtr;
+        g_pppPacketPtr = (u8 *)(packet + 1);
+        if (frame >= fadeIn) {
             alpha = 128;
         } else {
-            alpha = (t << 7) / fin;
+            alpha = (frame << 7) / fadeIn;
         }
-        col = (((unsigned long long)alpha << 24) | (((unsigned long long)b << 16) | ((unsigned long long)g << 8))) | (unsigned long long)r;
-        ((unsigned long long *)p)[2] = 0x4023400000008001ULL;
-        ((unsigned long long *)p)[3] = 21998;
-        ((unsigned long long *)p)[4] = 0x44;
-        ((unsigned long long *)p)[5] = 0x42;
-        ((unsigned long long *)p)[6] = col;
-        ((unsigned long long *)p)[7] = 1;
-        ((int *)p)[16] = 0x7000;
-        ((int *)p)[17] = 0x7300;
-        ((int *)p)[20] = 0x9000;
-        ((int *)p)[21] = 0x8d00;
-        ((int *)p)[18] = 0xffff00;
-        ((int *)p)[22] = 0xffff00;
-        ((int *)p)[19] = 0;
-        ((int *)p)[23] = 0;
-        op_packet_add_ot_after_ppp(p, 6, 1, 0);
+        color = (((u64)alpha << 24) | (((u64)b << 16) | ((u64)g << 8))) | (u64)r;
+        packet->giftag[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x46, 0, 4); /* blended sprite */
+        packet->giftag[1] = 0x55EE; /* A+D, A+D, XYZ2, XYZ2 */
+        packet->alpha.data = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
+        packet->alpha.reg = GS_REG_ALPHA_1;
+        packet->rgbaq.data = color;
+        packet->rgbaq.reg = GS_REG_RGBAQ;
+        packet->corners[0].x = 0x7000;
+        packet->corners[0].y = 0x7300;
+        packet->corners[1].x = 0x9000;
+        packet->corners[1].y = 0x8D00;
+        packet->corners[0].z = 0xFFFF00;
+        packet->corners[1].z = 0xFFFF00;
+        packet->corners[0].unused = 0;
+        packet->corners[1].unused = 0;
+        op_packet_add_ot_after_ppp(packet, sizeof(ScreenSpritePacket) / 16, 1, 0);
     }
 }

@@ -91,9 +91,9 @@ void *TOMesTextGetBuildDateString(void)
     return &g_TOMesTextBuildDateString;
 }
 
-int TOGetGroup(u8 c)
+int TOGetGroup(u8 code)
 {
-    switch (c) {
+    switch (code) {
     case 0:
     case 1:
     case 2:
@@ -132,9 +132,9 @@ int TOGetGroup(u8 c)
     }
 }
 
-u8 *TOSkipCode(u8 *s)
+u8 *TOSkipCode(u8 *text)
 {
-    switch (*s) {
+    switch (*text) {
     case 0:
         break;
     case 7:
@@ -175,13 +175,13 @@ u8 *TOSkipCode(u8 *s)
     case 45:
     case 46:
     case 47:
-        s += 2;
+        text += 2;
         break;
     default:
-        s += 1;
+        text += 1;
         break;
     }
-    return s;
+    return text;
 }
 
 void TOScanDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
@@ -356,14 +356,14 @@ int _TOInitMessageWaitNormal(TOMsgWindow *win)
     return 0;
 }
 
-static inline s32 clamp_0(s32 x, s32 hi) {
-    if (x > hi) {
-        return hi;
+static inline s32 clamp_0(s32 value, s32 max) {
+    if (value > max) {
+        return max;
     }
-    if (x < 0) {
+    if (value < 0) {
         return 0;
     }
-    return x;
+    return value;
 }
 
 s32 TOTextScrollStepLang(TOMsgWindow *win) {

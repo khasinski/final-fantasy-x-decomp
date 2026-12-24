@@ -10,6 +10,7 @@
 #include "ffx/opus_operand.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
+#include "op_vu0.h"
 #include "opp_vu0.h"
 
 /* Debug pictures, the first word of the list of the unit says which: 1 spline, 2 texture, 3 bone, 4 line, 5 line and circle */
@@ -200,13 +201,6 @@ void op_mul_m(void *a, void *b, void *c);
 /* dst and src: quadword-aligned vectors, copied in one piece */
 #define OP_COPY_QUAD(dst, src) do { *(u_long128 *)(dst) = *(const u_long128 *)(src); } while (0)
 
-static inline u_long128 oppLineColor(u32 rgba)
-{
-    u_long128 color;
-    MMI_EXPAND_U8X4(color, rgba);
-    return color;
-}
-
 static inline void oppInitDebugLine(OppLinePacket *line)
 {
     line->tag = 0x5024C00000008001ULL;
@@ -244,17 +238,9 @@ void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *pool)
     local = opus_local_get(o, sub);
     op_mul_m(o, o->screenMatrix, local);
     oppInitDebugLine(line);
-    {
-        u32 color = 0xF0F0F0F0;
-
-        MMI_EXPAND_U8X4_SQ(line, 0x30, color);
-    }
+    op_store_rgba_words(&line->color0.packed, 0xF0F0F0F0);
     op_rtp_w1(&line->position0, o, start);
-    {
-        u32 color = 0xF00000F0;
-
-        MMI_EXPAND_U8X4_SQ(line, 0x50, color);
-    }
+    op_store_rgba_words(&line->color1.packed, 0xF00000F0);
     op_rtp_w1(&line->position1, o, tip);
     end = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(end - pool->packetCursor) / 16, 0, 0);
@@ -277,9 +263,9 @@ void opp_dbg_draw_line(ScriptThread *o, OpusPool *pool)
     op_mul_m(o, o->screenMatrix, loc);
     line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
-    line->color0.packed = oppLineColor(0xF0F0F0F0);
+    op_store_rgba_words(&line->color0.packed, 0xF0F0F0F0);
     op_rtp_w1(&line->position0, o, first->pos);
-    line->color1.packed = oppLineColor(0xF00000F0);
+    op_store_rgba_words(&line->color1.packed, 0xF00000F0);
     op_rtp_w1(&line->position1, o, second->pos);
     packet = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
@@ -320,17 +306,9 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     packet = pool->packetCursor;
     line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
-    {
-        u32 rgba = 0xF0F0F0F0;
-
-        MMI_EXPAND_U8X4_SQ(line, 0x30, rgba);
-    }
+    op_store_rgba_words(&line->color0.packed, 0xF0F0F0F0);
     op_rtp_w1(&line->position0, o, first->pos);
-    {
-        u32 rgba = 0xF00000F0;
-
-        MMI_EXPAND_U8X4_SQ(line, 0x50, rgba);
-    }
+    op_store_rgba_words(&line->color1.packed, 0xF00000F0);
     op_rtp_w1(&line->position1, o, second->pos);
     packet = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
@@ -644,9 +622,9 @@ void opp_gline(ScriptThread *arg0, OpusPool *pool)
         line->alphaReg.q = 0x42ULL;
         line->color0.bytes[4] = fix;
     }
-    line->color0.packed = oppLineColor(sub->data.draw.color.word);
+    op_store_rgba_words(&line->color0.packed, sub->data.draw.color.word);
     op_rtp_w1(&line->position0, arg0, sub->pos);
-    line->color1.packed = oppLineColor(other->data.draw.color.word);
+    op_store_rgba_words(&line->color1.packed, other->data.draw.color.word);
     op_rtp_w1(&line->position1, arg0, other->pos);
     packet = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);

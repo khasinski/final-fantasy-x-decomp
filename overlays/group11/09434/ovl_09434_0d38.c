@@ -21,12 +21,12 @@ extern void effect_sound_follower_start(void *, void *, void *, int);
 
 void spiral_cut_script_task(void *task)
 {
-    SpiralCutScene *w = g_scene_work;
-    int a = effect_script_run(&g_scene_script);
-    int b = effect_motion_seq_update(&g_motion_seq);
+    SpiralCutScene *scene = g_scene_work;
+    int script_done = effect_script_run(&g_scene_script);
+    int motion_done = effect_motion_seq_update(&g_motion_seq);
 
-    if (a != 0 && b != 0) {
-        w->done = 1;
+    if (script_done != 0 && motion_done != 0) {
+        scene->done = 1;
         ovl_0ed0();
         effect_task_free(task);
     }
@@ -34,24 +34,24 @@ void spiral_cut_script_task(void *task)
 
 void spiral_cut_particle_task(void)
 {
-    SpiralCutScene *w = g_scene_work;
+    SpiralCutScene *scene = g_scene_work;
 
-    if (particle_mgr_update(g_mgr, g_ppp_packet_buf) == 1 && w->done == 1) {
+    if (particle_mgr_update(g_mgr, g_ppp_packet_buf) == 1 && scene->done == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }
 
 void spiral_cut_init_state(void)
 {
-    SpiralCutScene *w = g_scene_work;
-    P8SoundFollower *sound = &w->casterSound;
+    SpiralCutScene *scene = g_scene_work;
+    P8SoundFollower *sound = &scene->casterSound;
 
-    effect_target_get_pos(-1, w->origin, 0);
-    w->yaw = effect_target_get_yaw(-1);
-    w->success = MsGetDamageLimit(g_effect_id, effect_target_get_chr_id(0));
+    effect_target_get_pos(-1, scene->origin, 0);
+    scene->yaw = effect_target_get_yaw(-1);
+    scene->success = MsGetDamageLimit(g_effect_id, effect_target_get_chr_id(0));
     effect_sound_follower_start(sound, g_res_data, g_caster_sound_cmds, 1);
     sound->target = -1;
-    w->afterimageId = -1;
-    w->done = 0;
+    scene->afterimageId = -1;
+    scene->done = 0;
     g_motion_seq_done = 1;
 }

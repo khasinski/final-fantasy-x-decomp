@@ -7,6 +7,7 @@
 #define GS_REG_CLAMP_1    0x08
 #define GS_REG_FOG        0x0A
 #define GS_REG_TEX1_1     0x14
+#define GS_REG_TEX2_1     0x16
 #define GS_REG_XYOFFSET_1 0x18
 #define GS_REG_XYOFFSET_2 0x19
 #define GS_REG_TEXA       0x3B
@@ -17,9 +18,15 @@
 #define GS_REG_COLCLAMP   0x46
 #define GS_REG_TEST_1     0x47
 #define GS_REG_TEST_2     0x48
+#define GS_REG_PABE       0x49
 #define GS_REG_FBA_1      0x4A
 #define GS_REG_FRAME_1    0x4C
 #define GS_REG_ZBUF_1     0x4E
 #define GS_REG_ZBUF_2     0x4F
+#define GS_REG_BITBLTBUF  0x50
+#define GS_REG_TRXPOS     0x51
+#define GS_REG_TRXREG     0x52
+#define GS_REG_TRXDIR     0x53
+#define GS_REG_HWREG      0x54
 
 #endif /* FFX_GS_REGS_H */

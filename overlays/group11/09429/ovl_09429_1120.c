@@ -21,7 +21,7 @@ extern float effect_target_get_ground_y(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern P8PObj *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 
 void rainbow_main_task(P8Task *task)
@@ -37,7 +37,7 @@ void rainbow_main_task(P8Task *task)
     }
 }
 
-void rainbow_emit_rays_task(void)
+void rainbow_emit_rays_task(P8Task *task)
 {
     float ray_mtx[16];
     float base_mtx[16];
@@ -84,7 +84,7 @@ void rainbow_emit_rays_task(void)
         sceVu0RotMatrixY(ray_mtx, ray_mtx, op_random(3.1415927f));
         sceVu0MulMatrix(ray_mtx, base_mtx, ray_mtx);
         sceVu0ApplyMatrix(vC0, ray_mtx, vB0);
-        particle_mgr_start(&g_particle_mgr, obj, 0, 0.2f, 0, 0, 0);
+        particle_mgr_start(&g_particle_mgr, obj, 0, 0, 0, 0, 0.2f);
         obj->rot.v.x = op_random(0.17453294f);
         obj->rot.v.y = op_random(6.2831855f);
         obj->rot.v.z = op_random(0.17453294f);

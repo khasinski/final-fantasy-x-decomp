@@ -15,7 +15,6 @@ void BtlEnd_BuildList(void);
 
 void TOMkpWindowPlain(int x, int y, int w, int h);
 
-void TkMenuCloseSubCmdWindow(void);
 void TkMenuSummonCloseWindow(void);
 void TOMenuExecLayerHandle(int bank, int layer, int handle);
 
@@ -31,9 +30,6 @@ void TOBtlMemoryCursorPos(void);
 void TOBtlCloseHelpWin(void);
 extern char g_MsRandCheckDebugFmt[];
 
-void TOMakePktShapeCursor(int mode, int x, int y);
-
-void TOMoveEntry(int entry, int x, int y, int width);
 void TOMoveWindowEntry(int entry, int x, int y, int width);
 void *TOAddPktWindowEntryBar(int entry, void *list);
 typedef struct MenuCharacterName {
@@ -123,10 +119,8 @@ extern char g_TOBtlGilInputFmt[];
 
 int MenuStatus_DrawPage(int x, int y, int chr, int mode, s32 *slideRatio, s32 *slideFrom, s32 *slideTo, s32 *playerPos, int openRatio);
 void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int openRatio);
-s16 TkMn2GetStatusBG(void);
-int TkMn2DrawStatusBG(int ratio, int mode);
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
-void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
+void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int leftColor, int rightColor);
 extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;
 extern s32 g_TOMesBoxColor0;
@@ -179,7 +173,6 @@ void TOBtlInit(void);
 void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);
 void TOBtlDrawCursorQueue(void);
-void TkMn2DrawMenuItem(int id, int x, int y, int color);
 void TOClearBtlActiveChr(int unused);
 
 #endif /* FFX_U3_H */

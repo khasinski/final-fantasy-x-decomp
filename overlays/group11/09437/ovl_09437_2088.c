@@ -24,5 +24,5 @@ void blitz_ace_dash_start(void)
     copy_vec(&w->casterMatrix.r[3], origin);
     copy_vec(&w->casterPosition, origin);
     effect_target_set_org_mtx(-1, matrix);
-    effect_screen_fade_gray_start(&w->fades[0], 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fades[0], 1.0f, 0.5f, 30, 0);
 }

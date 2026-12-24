@@ -32,20 +32,21 @@ void rcbgUpdateMatrix(void) {
     sceVu0MulMatrix(g_RcbgScreenWorldMatrix, g_ScreenMatrix, g_RcbgViewWorldMatrix);
 }
 
-int rcbgClipVertex(char *m, char *v, int n) {
-    int flags;
-
-    vu0_clip_begin(m);
-    flags = 0x3F;
-loop:
+/* The clip flags that the next n vertices have in common with `flags`; 0 as soon as there are none left. */
+static inline int rcbgClipRest(char *v, int n, int flags) {
     VU0_CLIP_NEXT(v, flags);
     if (flags != 0) {
         MIPS_ADDI(n, -1);
         if (n > 0) {
-            goto loop; /* DEBT(GOTO): a do/while loop would be aligned to 8 bytes, the label of the original is not */
+            return rcbgClipRest(v, n, flags);
         }
     }
     return flags;
+}
+
+int rcbgClipVertex(char *m, char *v, int n) {
+    vu0_clip_begin(m);
+    return rcbgClipRest(v, n, 0x3F);
 }
 
 void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub)

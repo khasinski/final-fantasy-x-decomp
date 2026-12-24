@@ -67,7 +67,7 @@ extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, u16, u16, int);
 void op_oef2_set2(struct Oef2Hdr *);
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
 
-void ego_targets_init_battle(void);
+void ego_targets_init_battle(int);
 void unused_anima_summon_camera_start(void *);
 void unused_anima_summon_scene_start(void *);
 void EgoSumVec_init(void *);
@@ -82,11 +82,11 @@ static __inline__ void ego_sum_vec_init(EgoSumVec *position, EgoNode *parent, Eg
     EgoSumVec_init(&m);
 }
 
-s32 unused_anima_summon_init(void)
+s32 unused_anima_summon_init(int effect_id)
 {
     float direction;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(effect_id);
     g_packet_buf_start = g_packet_buf;
     op_oef2_set2(g_effect_oef2);
     op_oef2_set2(g_sound_oef2);

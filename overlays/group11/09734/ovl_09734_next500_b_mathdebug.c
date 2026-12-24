@@ -1,4 +1,4 @@
-/* Battle-effect overlay 09734: byte-exact C helpers and callbacks. */
+/* Overlay 09734: vector and matrix helpers and the compiled-out debug output. */
 #include "common.h"
 
 #include "ovl_vec_helpers.h"
@@ -12,11 +12,13 @@ void mtx_normalize_3x3(float *m)
     sceVu0Normalize(m + 4, m + 4);
     sceVu0Normalize(m + 8, m + 8);
 }
-void chr_get_elem_mtx_normalized(void *a, int b, float *m)
+
+void chr_get_elem_mtx_normalized(void *chr, int elem, float *m)
 {
-    Ch_ElemGetMatrix(a, b, m);
+    Ch_ElemGetMatrix(chr, elem, m);
     mtx_normalize_3x3(m);
 }
+
 void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);

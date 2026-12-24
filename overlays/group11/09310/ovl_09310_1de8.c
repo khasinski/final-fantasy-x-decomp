@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern u8 *g_caster_mdc;
 
 extern void effect_target_get_root_mtx(int, float *);
@@ -70,7 +71,7 @@ void blender_draw_uv_overlay(void)
         g_uv_overlay_scroll -= 1.0f;
     }
 
-    p = op_oef2_a_get(&g_effect_oef2_data, 2, 3);
+    p = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 3);
     mesh_draw_animated_uv(tmp, g_caster_mdc, m0, m3, *p, 0.0f, alpha, g_uv_overlay_scroll);
     effect_gs_restore_test_zbuf();
 }

@@ -1,4 +1,3 @@
-#include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09412
  * Load base: 0x01B00000, .text: 0x01B005C0..0x01B00E5C
  *
@@ -7,10 +6,9 @@
  */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
 #include "ovl_vec_helpers.h"
-#include "ovl_resident.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -18,8 +16,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_bubble_part;
 extern int g_effect_frame;
 extern TtRing g_tt_scene;
@@ -59,18 +55,9 @@ int extractor_bubbles_part0_start(void)
 
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = 13.0f;
-    p->pose.position.y = 70.0f;
-    p->pose.position.z = -57.0f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = -0x1600;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.2804970145f;
-    p->pose.scale[1] = 0.2804970145f;
-    p->pose.scale[2] = 0.2804970145f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, 13.0f, 70.0f, -57.0f);
+    SetPartAngles(p, -0x1600, 0, 0);
+    SetPartScale(p, 0.2804970145f);
 }
 
 int extractor_bubbles_part0_update(void)

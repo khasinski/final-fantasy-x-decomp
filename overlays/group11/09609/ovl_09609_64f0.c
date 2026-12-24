@@ -25,7 +25,7 @@ void reels_overdrive_build_target_slots(void);
 
 #include "../../reels_script_task.inc.c"
 
-void reels_overdrive_particles_task(void) {
+void reels_overdrive_particles_task(P8Task *task) {
     ReelsScene *work = g_scene;
 
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1) {

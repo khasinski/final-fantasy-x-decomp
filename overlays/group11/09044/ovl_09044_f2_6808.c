@@ -69,7 +69,7 @@ s16 *opus_cmd_tri_dissolve(ScriptThread *th, s16 *pc)
         break;
     case 0x4000:
         m80_p = th->modelMatrix;
-        model = op_oef2_a_get(res, 4, pc[1]);
+        model = op_oef2_a_get(res, OEF2_TABLE_MODELS, pc[1]);
         n = pc[2];
         work = sub->work.ptr = op_malloc(th->pool.heap, opus_tri_fade_pool_size(model, n));
         MMI_SQ_ZERO(0, th);
@@ -86,7 +86,7 @@ s16 *opus_cmd_tri_dissolve(ScriptThread *th, s16 *pc)
         th->result.values[0][1] = sub->params[0].xyz[1];
         opus_rt_m_chara(m80_p, sub->characterId, 256.0f, th, sub->pos, th->inBattle);
         f = work->max[1] - (work->max[1] - work->min[1]) * other->params[1].xyz[1] * (1.0f / 256);
-        model = op_oef2_a_get(res, 4, pc[2]);
+        model = op_oef2_a_get(res, OEF2_TABLE_MODELS, pc[2]);
         pc += 4;
         opus_tri_fade_pool_collect(model, work, other_work, m80_p, (void *)0x01F80000, f);
         opus_tri_fade_pool_update(work);

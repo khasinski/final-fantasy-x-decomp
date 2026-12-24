@@ -7,7 +7,7 @@ extern int g_effect_id;
 
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
-void zanmato_particle_task(void)
+void zanmato_particle_task(P8Task *task)
 {
     Scene9478 *st = g_scene;
 

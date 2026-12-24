@@ -25,12 +25,12 @@ void TODapsSetPos(int x, int y)
     }
 }
 
-void TODapsString(char *s)
+void TODapsString(char *text)
 {
-    int length = strlen(s);
+    int length = strlen(text);
 
     if (length != 0 && g_TODapsBufPos + length < 0x7C0) {
-        strcpy(g_TODapsBuf + g_TODapsBufPos, s);
+        strcpy(g_TODapsBuf + g_TODapsBufPos, text);
         g_TODapsBufPos += length;
     }
 }
@@ -59,7 +59,7 @@ void TODapsMakePkt(void)
     int x = g_TODapsPosX;
     int y = g_TODapsPosY;
     s16 column = 0;
-    char *p;
+    char *text;
 
     TOMkpSetEnvSubFont();
     if (Sg_GetDispMode() != 4) {
@@ -67,42 +67,42 @@ void TODapsMakePkt(void)
     } else {
         TOMakePktScissor(0, 0, 0x27F, 0x19F);
     }
-    p = g_TODapsBuf;
-    while (*p != 0) {
-        switch (*p) {
+    text = g_TODapsBuf;
+    while (*text != 0) {
+        switch (*text) {
         case 8:
-            p++;
-            g_TODapsPosX = *p++ * 100;
-            g_TODapsPosX += *p++;
+            text++;
+            g_TODapsPosX = *text++ * 100;
+            g_TODapsPosX += *text++;
             x = g_TODapsPosX;
             column = 0;
-            g_TODapsPosY = *p++ * 100;
-            g_TODapsPosY += *p++;
+            g_TODapsPosY = *text++ * 100;
+            g_TODapsPosY += *text++;
             y = g_TODapsPosY;
             break;
         case 9:
             column = (column + 4) / 4 * 4;
             x = g_TODapsPosX + column * 12;
-            p++;
+            text++;
             break;
         case 10:
             x = g_TODapsPosX;
             y += 14;
             column = 0;
-            p++;
+            text++;
             break;
         default:
-            if ((u8)(*p - 0x20) < 0x5F) {
-                if ((u8)(*p - 0x61) < 0x1A) {
-                    ch = *p - 0x20;
+            if ((u8)(*text - 0x20) < 0x5F) {
+                if ((u8)(*text - 0x61) < 0x1A) {
+                    ch = *text - 0x20;
                 } else {
-                    ch = *p;
+                    ch = *text;
                 }
                 TOMkpFontM_ASCII(&ch, x, y);
                 x += 12;
             }
             column++;
-            p++;
+            text++;
             break;
         }
     }

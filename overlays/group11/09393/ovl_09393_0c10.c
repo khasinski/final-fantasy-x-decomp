@@ -55,7 +55,7 @@ int hellbiter_scene_init(void)
     }
     p->count += 3;
     mgr = &g_particle_mgr;
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, buf, 0x40000);
     hellbiter_work_init();
     effect_script_start(&g_scene_script, g_scene_script_code);

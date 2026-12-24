@@ -10,7 +10,6 @@ void anima_summon_viewport_task(EgoTaskCall *call)
 {
     AnimaViewport *view = call->context;
 
-loop:
     switch (view->state) {
     case 0:
         view->state = 1;
@@ -18,7 +17,8 @@ loop:
     case 1:
         if (view->timer <= 0) {
             view->state = 10000;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            anima_summon_viewport_task(call);
+            return;
         }
         break;
     case 10000:

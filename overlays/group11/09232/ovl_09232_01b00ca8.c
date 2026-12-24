@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern void *g_effect_oef2;
 extern void *g_model_draw_work_buf;
 extern void *g_reaper_mdc;
@@ -16,7 +17,7 @@ void doom_draw_glow_model(float f20)
     void *s1;
     u8 alpha;
 
-    s1 = op_oef2_a_get(g_effect_oef2, 2, 3);
+    s1 = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 3);
     sceVu0UnitMatrix(mat0);
     sceVu0UnitMatrix(mat1);
     mat0[0][0] = 0.0010000001f;
