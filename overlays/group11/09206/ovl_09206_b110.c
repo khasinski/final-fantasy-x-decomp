@@ -1,10 +1,10 @@
 #include "effect_script_commands.h"
+#include "ovl_resident.h"
 
 EffectCamera *effect_camera_get_slot(int id);
 void effect_camera_shake_start(EffectCamera *camera, int positionSamples, int targetSamples, float positionAmplitude,
                                float targetAmplitude);
 void effect_camera_shake_stop(EffectCamera *camera);
-void Sg_SetFocus(s32 index, s32 value);
 void effect_target_bindeff_on(int target);
 
 void *effect_script_op_camera_shake(EffectScript *vm, EffectScriptCameraShake *cmd)

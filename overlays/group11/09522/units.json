@@ -417,7 +417,7 @@
       "jecht_bomber_hit_start": "0x01B02270",
       "EgoTgts_init": "0x01B02B40",
       "EgoTgts_free": "0x01B02C50",
-      "EgoNode_detach": "0x01B02D20",
+      "EgoTgts_detach": "0x01B02D20",
       "EgoChr_get_optpos17_grounded_thunk": "0x01B03E50",
       "EgoChr_get_yaw16_thunk": "0x01B04080",
       "EgoChr_init": "0x01B040F0",

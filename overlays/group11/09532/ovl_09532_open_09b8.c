@@ -48,7 +48,7 @@ int luca_water_saha_bubble_init(void)
     effect_debug_log(g_msg_s1_saha_bubble_init);
     g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     memset(&g_bubble_draw_work, 0, 0x30);
-    g_bubble_draw_work.draw.color.word = 0x80808080;
+    g_bubble_draw_work.draw.color = 0x80808080;
     g_bubble_draw_work.draw.flags = 0x80;
     anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 1000);
     anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.0f, 0.0f);
