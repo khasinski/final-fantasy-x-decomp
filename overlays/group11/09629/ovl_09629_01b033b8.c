@@ -1,11 +1,9 @@
 /* Group 11 effect 09629: the model of Auron drawn a second time over him, with a moving texture. */
 #include "p6_fade_model.h"
 
-void draws_sword_chr_glow_task(EgoTaskCall *call)
+/* A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void draws_sword_chr_glow_step(EgoTaskCall *call, EgoFadeModel *work)
 {
-    EgoFadeModel *work = call->context;
-
-retry:
     switch (work->state) {
         case 0:
             work->speed0 = 200000;
@@ -48,7 +46,8 @@ retry:
             work->draw.alpha -= 4;
             if (work->draw.alpha == 0) {
                 work->state = 10;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                draws_sword_chr_glow_step(call, work);
+                return;
             }
             break;
         case 10:
@@ -69,4 +68,10 @@ retry:
     work->speed0 += work->accel0;
     work->speed1 += work->accel1;
     work->timer--;
+}
+
+void draws_sword_chr_glow_task(EgoTaskCall *call)
+{
+    EgoFadeModel *work = call->context;
+    draws_sword_chr_glow_step(call, work);
 }

@@ -10,18 +10,18 @@
 | File in src/game | Function | goto | Evidence |
 |---|---|---|---|
 | `atel/atel_145938.c` | `Atel_BattleEndMovieStep` | 1 | label at 0x00147A48; A/B/C differ by 95/95/96 lines: constants moved out of the loop, frame 160 instead of 64 |
-| `menu/menu_235C38.c` | `TkMenuCtrlAskYesNoWindow` | 4 | label at 0x00235C74 (mod 8 = 4) |
-| `menu/menu_235C38.c` | `TOMenuCtrlYesNoWindow` | 4 | label at 0x002360CC (mod 8 = 4) |
-| `menu/tk/tk_220F30.c` | `TkBtlEndCtrl` | 21 | label at 0x00221934 (mod 8 = 4) |
-| `menu/tk/tk_22B9F8.c` | `TkMenuCtrlEquip` | 8 | label at 0x0022C4E4 (mod 8 = 4) |
-| `menu/tk/tk_22CE70.c` | `MenuSummon_GrowWindowCtrl` | 1 | label at 0x0022DB54 (mod 8 = 4) |
-| `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 8 | label at 0x0022E934 (mod 8 = 4) |
-| `menu/tk/tk_22FB30.c` | `TkMn2CtrlSelItemsWindow` | 8 | label at 0x0022FD24 (mod 8 = 4) |
-| `menu/tk/tk_237888.c` | `MenuWShop_BuyConfirmCtrl` | 3 | label at 0x00238F0C (mod 8 = 4) |
+| `menu/tk/tk_22B9F8.c` | `TkMenuCtrlEquip` | 8 | label at 0x0022C4E4 (mod 8 = 4); self call 56 off, a step cannot keep its four tail calls |
+| `menu/tk/tk_22CE70.c` | `MenuSummon_GrowWindowCtrl` | 1 | label at 0x0022DB54 (mod 8 = 4); self call 377 off, a step with a tail call is not inlined |
+| `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 8 | label at 0x0022E934 (mod 8 = 4); self call 28 off, its two tail calls become `jal` |
+| `menu/tk/tk_22FB30.c` | `TkMenuCtrlLimit` | 5 | label at 0x00230AE0 (aligned); forms A=285 B=285 C=285 instructions off: the six tail calls (TkMn2DrawSelItemsHelp in cases 6 and 9 and others) are `jal` in the loop, `j` in the original; self call 134 off, the same six are `jal` |
+| `menu/tk/tk_22FB30.c` | `TkMn2CtrlSelItemsWindow` | 8 | label at 0x0022FD24 (mod 8 = 4); self call 48 off, its three tail calls become `jal` |
+| `menu/tk/tk_23A450.c` | `TkMenuCtrlIShop` | 9 | label at 0x0023BEA0 (aligned); forms A=187 B=193 C=187 instructions off: the tail call of the last case (TkMenuMainSleepMenu) is `jal` in the loop, `j` in the original; self call 17 off (best form), the tail call is `jal`; B also moves the jump table address out of the loop |
 | `menu/tk/tk_23CBD0.c` | `MenuSaveLoad_ScanSlots` | 4 | label at 0x0023EDD4 (mod 8 = 4). A step function that calls itself differs by 32 lines with `path` handed in and by 69 with `path` in the step: in the original the address of `path` is always `$sp`, the step keeps it in a register |
 | `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSelFileWindow` | 12 | label at 0x0023DE48 (aligned). Case 2 ends in a tail call, `j SndSepPlaySimple`. Four loop forms (`for`, `while`, `do`) differ by 49 lines each: first difference, the tail call becomes `jal`. A step function that calls itself cannot hold the tail call: it is not inlined and differs by 612 lines. With a constant returned behind the call it is inlined and differs by 35: the tail call becomes `jal` and a branch to the end, and nothing else is left. With the last sound moved to the caller 54 |
 | `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSaveLoad` | 57 | label at 0x0023F2DC (mod 8 = 4). A step function that calls itself differs by 1613 lines (measured by the text of the compiler, not by bytes): its cases declare `char buf[0x80]` seven times, and with an array on its stack the self call stays a real call |
-| `menu/tk/tk_249928.c` | `TkMenuCtrlAbilityMap2` | 1 | label at 0x0024B688 (aligned); forms A=37 B=45 C=37 instructions off; first difference: larger frame (48 -> 64), the constant 1 moved out of the loop |
+| `menu/tk/tk_249928.c` | `TkMenuCtrlAbilityMap2` | 1 | label at 0x0024B688 (aligned); forms A=37 B=45 C=37 instructions off; first difference: larger frame (48 -> 64), the constant 1 moved out of the loop; self call 8 off, the tail call eiAbmCalc becomes `jal` |
+| `menu/tk/tk_249928.c` | `TkMenuCtrlMain` | 2 | label at 0x00249BD8 (aligned); forms A=204 B=204 C=204 instructions off: the seven tail calls (SndSepPlaySimple, TkMenuSetHelpMessage and others) are `jal` in the loop, `j` in the original; self call 203 off, the same seven are `jal` |
+| `menu/to/to_2362B8.c` | `MenuSubCmd_FlipWindowCtrl` | 1 | label at 0x00236A98 (aligned); forms A=111 B=111 C=111 instructions off: the seven tail calls (TkMenuSetPrevPlayer and others) are `jal` in the loop, `j` in the original; self call 514 off, a step with tail calls is not inlined |
 | `op/op_2B6B50.c` | `op_md_prim_ot` | 8 | All eight branches target the type switch at 0x2b8614 (4 mod 8). A/B/C add .align 3 and differ by 148/111/111 lines. |
 | `op/op_2B6B50.c` | `op_md_prim_ot_fog` | 4 | Target 0x2bb3f8. A/B/C differ by 132/161/19 lines. A hoists DMA address 0x1000d000 into $fp. B hoists the high half of g_OpScratchStackIdx (loop dump insn 1025), merging the earlier address loads into $6. C first adds .align 3. |
 | `op/op_2B6B50.c` | `op_md_path3` | 12 | Entry 0x2bd344 (4 mod 8). Two empty-group branches reach it directly. Ten load ptype in the delay slot and reach 0x2bd348. A/B/C first add .align 3 before the load, inserting a nop at 0x2bd344. Differences 1/11/1 lines. |
@@ -32,7 +32,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 176 in 22 functions.
+Total: 161 in 22 functions.
 
 ## Overlays
 
@@ -68,13 +68,11 @@ Total: 176 in 22 functions.
 | `group11/09431/ovl_09431_01b1a340.c` | `total_annihilation_bolt_task` | 1 | label at 0x01B1A36C (mod 8 = 4) |
 | `group11/09431/ovl_09431_01b1a910.c` | `total_annihilation_bolt_volley_task` | 2 | forms A=762 B=771 C=771 lines off; first difference: constants moved in front of the loop (li $fp,336; li $23,10; li $22,1) |
 | `group11/09431/ovl_09431_01b1ba30.c` | `total_annihilation_missile_task` | 4 | label at 0x01B1BA5C (mod 8 = 4) |
-| `group11/09431/ovl_09431_01b1c9b8.c` | `total_annihilation_damage_seq_task` | 2 | label at 0x01B1C9D4 (mod 8 = 4) |
 | `group11/09431/ovl_09431_01b1cd50.c` | `total_annihilation_arc_task` | 4 | forms A=337 B=262 C=272 lines off; first difference: larger frame (224 -> 288) for the constants that the loop moves out |
 | `group11/09431/ovl_09431_01b1d1f0.c` | `total_annihilation_laser_task` | 3 | forms A=473 B=443 C=443 lines off; first difference: larger frame (208 -> 384) for the constants that the loop moves out |
 | `group11/09431/ovl_09431_01b1dee0.c` | `total_annihilation_scene_task` | 4 | label at 0x01B1DF14 (mod 8 = 4) |
 | `group11/09431/ovl_09431_1c2b0.c` | `total_annihilation_barrage_task` | 2 | label at 0x01B1C2E4 (mod 8 = 4) |
 | `group11/09431/ovl_09431_1d718.c` | `total_annihilation_dual_laser_task` | 1 | forms A=489 B=426 C=507 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
-| `group11/09432/ovl_09432_3ff8.c` | `ego_rise_and_drift_task` | 2 | forms A=193 B=193 C=193 lines off; first difference: constant moved in front of the loop: li $8,10 |
 | `group11/09432/ovl_09432_4f20.c` | `ego_spark_death_scene_task` | 4 | label at 0x01B04F54 (mod 8 = 4) |
 | `group11/09433/ovl_09433_3458.c` | `spherimorph_spawn_scene_task` | 2 | label at 0x01B0348C (mod 8 = 4) |
 | `group11/09526/ovl_09526_21d8.c` | `jecht_beam_scene_task` | 2 | forms A=614 B=618 C=622 lines off; first difference: larger frame (272 -> 304) for the constants that the loop moves out |
@@ -97,8 +95,6 @@ Total: 176 in 22 functions.
 | `group11/09621/ovl_09621_89b8.c` | `jecht_shot_scene_task` | 6 | label at 0x01B089F4 (mod 8 = 4) |
 | `group11/09621/ovl_09621_scene.c` | `jecht_shot_meteor_task` | 6 | forms A=1415 B=1389 C=1480 lines off; first difference: larger frame (352 -> 416) for the constants that the loop moves out |
 | `group11/09622/ovl_09622_01b0c0b8.c` | `power_wave_scene_task` | 2 | forms A=613 B=605 C=827 lines off; first difference: larger frame (416 -> 432) for the constants that the loop moves out |
-| `group11/09629/ovl_09629_01b03100.c` | `draws_sword_fp_enable_task` | 1 | forms A=70 B=70 C=70 lines off; first difference: larger frame (64 -> 80) for the constants that the loop moves out |
-| `group11/09629/ovl_09629_01b03238.c` | `draws_sword_aura_fp_task` | 1 | forms A=58 B=58 C=58 lines off; first difference: larger frame (64 -> 80) for the constants that the loop moves out |
 | `group11/09629/ovl_09629_01b036e0.c` | `draws_sword_light_pulse_task` | 3 | forms A=210 B=210 C=210 lines off; first difference: constant moved in front of the loop: mtc1 $0,$f4 |
 | `group11/09629/ovl_09629_3bf8.c` | `draws_sword_scene_task` | 3 | forms A=984 B=1015 C=1095 lines off; first difference: larger frame (304 -> 320) for the constants that the loop moves out |
 | `group11/09629/ovl_09629_joint_trail.c` | `draws_sword_blade_trail_task` | 1 | label at 0x01B02B1C (mod 8 = 4) |
@@ -106,7 +102,6 @@ Total: 176 in 22 functions.
 | `group11/09645/ovl_09645_01b07100.c` | `unused_anima_summon_scene_task` | 1 | label at 0x01B0716C (mod 8 = 4) |
 | `group11/09647/ovl_09647_01b057a0.c` | `energy_ray_short_camera_task` | 1 | label at 0x01B05804 (mod 8 = 4) |
 | `group11/09653/ovl_09653_01b0a638.c` | `thors_hammer_short_caster_task` | 2 | forms A=239 B=231 C=231 lines off; first difference: larger frame (128 -> 208) for the constants that the loop moves out |
-| `group11/09653/ovl_09653_01b0ad20.c` | `thors_hammer_short_arcs_task` | 1 | label at 0x01B0AD44 (mod 8 = 4) |
 | `group11/09653/ovl_09653_01b0b938.c` | `thors_hammer_short_scene_task` | 7 | label at 0x01B0B98C (mod 8 = 4) |
 | `group11/09657/ovl_09657_01b0b4a0.c` | `thors_hammer_uw_scene_task` | 7 | label at 0x01B0B4EC (mod 8 = 4) |
 | `group11/09689/ovl_09689_01b07c60.c` | `ego_death_subpart_task` | 2 | label at 0x01B07D6C (mod 8 = 4) |
@@ -115,4 +110,4 @@ Total: 176 in 22 functions.
 | `group11/09689/ovl_09689_8a20.c` | `ego_death_scene_task` | 3 | forms A=582 B=580 C=558 lines off; first difference: larger frame (336 -> 368) for the constants that the loop moves out |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 207 in 76 functions.
+Total: 200 in 71 functions.

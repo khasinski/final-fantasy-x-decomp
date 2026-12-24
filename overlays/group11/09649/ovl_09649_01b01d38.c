@@ -2,21 +2,12 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_math.h"
 extern ParticleObjectConfig g_targets;
 extern ParticleScene9649 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
 extern s32 effect_motion_seq_update(P8Motion *);
-
-static __inline__ void wrap_ang_9649(float *p, float d) {
-    float v = *p + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *p = v;
-}
 
 void hellfire_targets_lift_task(P8Task *task) {
     float mat[16];
@@ -49,23 +40,23 @@ void hellfire_targets_lift_task(P8Task *task) {
             dist = elem->endRadius * (1.0f - t) + elem->startRadius * t;
             elem->velocity[1] += elem->acceleration[1];
             elem->position[1] += elem->velocity[1];
-            wrap_ang_9649(&elem->angle, elem->angularVelocity);
+            wrap_angle(&elem->angle, elem->angularVelocity);
         } else {
             dist = elem->endRadius;
         }
 
         if (elem->mode == 1) {
             if (elem->slowRotation == 0) {
-                wrap_ang_9649(&elem->rotation[0], op_random_p(0.015707964f) + 0.015707964f);
-                wrap_ang_9649(&elem->rotation[1], op_random(0.015707964f) + 0.09424778f);
+                wrap_angle(&elem->rotation[0], op_random_p(0.015707964f) + 0.015707964f);
+                wrap_angle(&elem->rotation[1], op_random(0.015707964f) + 0.09424778f);
             } else {
-                wrap_ang_9649(&elem->rotation[0], 0.003141593f);
-                wrap_ang_9649(&elem->rotation[1], 0.015707964f);
+                wrap_angle(&elem->rotation[0], 0.003141593f);
+                wrap_angle(&elem->rotation[1], 0.015707964f);
             }
         } else {
-            wrap_ang_9649(&elem->rotation[0], 0.31415927f);
-            wrap_ang_9649(&elem->rotation[1], 0.31415927f);
-            wrap_ang_9649(&elem->rotation[2], 0.31415927f);
+            wrap_angle(&elem->rotation[0], 0.31415927f);
+            wrap_angle(&elem->rotation[1], 0.31415927f);
+            wrap_angle(&elem->rotation[2], 0.31415927f);
         }
 
         radius[2] = -dist;

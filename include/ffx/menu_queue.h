@@ -264,7 +264,7 @@ void *TOAdpValueFontMClutRight(void *list, int value, int x, int y, int clut);
 
 void *TOAdpValueFont3d80(void *list, int value, int x, int y, int clut);
 
-void *TODrawUIPicture(void *list, int x, int y, int c0, int c1);
+void *TODrawUIPicture(void *list, int x, int y, int leftColor, int rightColor);
 
 void *TOAddPktMesValueType(void *list, int digits, int value, int x, int y, int clut);
 
@@ -290,7 +290,7 @@ void *TOAddPktBaseMesFontLClutAlpha(void *list, int id, void *text, int x, int y
 
 void *TOAdpBtlDamageNumRGBA(void *list, int digit, int x, int y, u8 r, u8 g, u8 b, u8 a);
 
-void *TOAdpShapePartIndexXYWHC2(void *list, int id, int x, int y, int w, int h, int c0, int c1);
+void *TOAdpShapePartIndexXYWHC2(void *list, int id, int x, int y, int w, int h, int leftColor, int rightColor);
 
 extern Task *g_TOMenuWorldMapTask;
 

@@ -5,7 +5,6 @@ void draws_sword_fp_enable_task(EgoTaskCall *call)
 {
     FpEnableWork *work = call->context;
 
-retry:
     switch (work->state) {
     case 0:
         work->timer = 119;
@@ -13,7 +12,8 @@ retry:
     case 1:
         if (work->timer <= 0) {
             work->state = 10;
-            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            draws_sword_fp_enable_task(call);
+            return;
         }
         break;
     case 10:

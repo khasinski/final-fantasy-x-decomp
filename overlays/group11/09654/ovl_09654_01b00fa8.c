@@ -16,6 +16,7 @@ typedef struct {
 } CutTriangle;
 
 struct Chr;
+extern double fabs(double);
 extern s32 mesh_light_project_bounds(MdcHdr *, void *, void *, float *, float *, void *, void *);
 extern void vu0_transform_points(void *, void *, s32);
 
@@ -40,14 +41,6 @@ static inline u8 *copy_triangle(u8 *dst, u8 *colors, Triangle *tri)
 {
     dst = copy_words(dst, colors, 3);
     return copy_words(dst, tri, 5);
-}
-
-static inline double my_fabs(double x)
-{
-    if (x < 0.0) {
-        x = 0.0 - x;
-    }
-    return x;
 }
 
 static inline s32 cross_pos(float *p, float *a, float *b)
@@ -127,7 +120,7 @@ static inline s32 intersect_edge(float *p1, float *p2, float *q1, float *q2, flo
 
     if (in_seg_box(out_v, p1, p2) == 1 && in_seg_box(out_v, q1, q2) == 1) {
         if (b1 != 0.0f) {
-            t = (float)(my_fabs((double)(out_v[0] - p1[0])) / my_fabs((double)b1));
+            t = fabs(out_v[0] - p1[0]) / fabs(b1);
             out_v[2] = p1[2] * (1.0f - t) + p2[2] * t;
         } else {
             out_v[2] = p1[2];

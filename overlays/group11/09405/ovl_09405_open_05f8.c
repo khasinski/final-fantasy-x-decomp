@@ -6,7 +6,7 @@
 int MsGetColorStatus(int id);
 int MsGetDamageStatus(int effect, int id, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *);
 
-extern int g_target_task;
+extern W3Task *g_target_task;
 extern int g_use_long_approach_dist;
 extern int g_target_will_die;
 extern int g_target_color_status;

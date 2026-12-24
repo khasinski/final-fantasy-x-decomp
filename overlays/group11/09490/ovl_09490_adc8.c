@@ -10,11 +10,11 @@
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void animated_particle_pool_update_gated(P8Task *task) {
-    float m0[4][4];
-    float m1[4][4];
-    float m2[4][4];
-    float m3[4][4];
-    float m4[4][4];
+    float scaleMatrix[4][4];
+    float screenMatrix[4][4];
+    float cameraMatrix[4][4];
+    float shapeMatrix[4][4];
+    float biasedMatrix[4][4];
     s32 i;
     AnimatedParticleSlot *p;
     ShapeDrawParams *draw;
@@ -25,14 +25,14 @@ void animated_particle_pool_update_gated(P8Task *task) {
     }
 
     p = g_animated_particle_pool;
-    effect_copy_screen_camera_mtx(m1, m2);
+    effect_copy_screen_camera_mtx(screenMatrix, cameraMatrix);
     active = 0;
     draw = &g_shape_draw_work;
-    draw->matrix = m3;
-    sceVu0UnitMatrix(m0);
+    draw->matrix = shapeMatrix;
+    sceVu0UnitMatrix(scaleMatrix);
 
     for (i = 0; i < g_animated_particle_pool_size; i++, p++) {
-        float sc;
+        float scale;
         ShapeFrame *frame;
         s32 show;
 
@@ -56,11 +56,11 @@ void animated_particle_pool_update_gated(P8Task *task) {
             VU0_ADD_XYZ_INPLACE(&p->pos, &p->velocity);
         }
 
-        sc = p->baseScale;
+        scale = p->baseScale;
         if (p->scaleDuration > 0) {
             float d = p->scaleFactor;
             float t = (float)p->scaleFrame / (float)p->scaleDuration;
-            sc *= (1.0f - t) + d * t;
+            scale *= (1.0f - t) + d * t;
             if (Sg_GetCurExecFrames() != 0) {
                 p->scaleFrame++;
                 if (p->scaleFrame > p->scaleDuration) {
@@ -68,25 +68,25 @@ void animated_particle_pool_update_gated(P8Task *task) {
                 }
             }
         } else {
-            sc *= p->scaleFactor;
+            scale *= p->scaleFactor;
         }
 
-        m0[2][2] = sc;
-        m0[1][1] = sc;
-        m0[0][0] = sc;
+        scaleMatrix[2][2] = scale;
+        scaleMatrix[1][1] = scale;
+        scaleMatrix[0][0] = scale;
 
         wrap_angle(&p->angle, p->angularVelocity);
-        sceVu0RotMatrixZ(m3, m0, p->angle);
-        sceVu0ApplyMatrix(m3[3], m2, &p->pos);
+        sceVu0RotMatrixZ(shapeMatrix, scaleMatrix, p->angle);
+        sceVu0ApplyMatrix(shapeMatrix[3], cameraMatrix, &p->pos);
 
         draw->secondMatrix = 0;
         if ((p->flags & 1) != 0) {
-            sceVu0CopyMatrix(m4, m3);
-            m4[3][2] += p->zOffset;
-            sceVu0MulMatrix(m4, m1, m4);
-            draw->secondMatrix = m4;
+            sceVu0CopyMatrix(biasedMatrix, shapeMatrix);
+            biasedMatrix[3][2] += p->zOffset;
+            sceVu0MulMatrix(biasedMatrix, screenMatrix, biasedMatrix);
+            draw->secondMatrix = biasedMatrix;
         }
-        sceVu0MulMatrix(m3, m1, m3);
+        sceVu0MulMatrix(shapeMatrix, screenMatrix, shapeMatrix);
 
         if (p->colorDuration > 0) {
             s32 t = p->colorFrame;

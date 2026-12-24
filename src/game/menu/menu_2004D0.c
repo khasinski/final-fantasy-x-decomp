@@ -1,5 +1,6 @@
 /* tu_224 0x2004d0-0x200c58: low; unk_2004D0 (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/gs_prim.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
@@ -17,7 +18,7 @@ void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)
     GsAdPacket *packet = list;
     void *cur;
 
-    packet[0].data = SCE_GIF_SET_TAG(1, 1, 1, 0x11C, 0, 15);
+    packet[0].data = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_UV, 0, 15);
     packet[0].reg = 0x0431431431431EEEUL;
     packet[1].data = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
     packet[1].reg = GS_REG_ALPHA_1;

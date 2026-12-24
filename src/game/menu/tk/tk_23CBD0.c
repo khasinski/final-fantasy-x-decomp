@@ -7,6 +7,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
+#include "ffx/op_pad.h"
 
 /* The EE code of this file was made with an int result. */
 #define TOMenuCloseYesNoWindow EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)
@@ -484,7 +485,7 @@ loop:
         *state = 2;
         break;
     case 2:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (t->control.check != 0) {
                 if (t->control.check(t, t->selection, t->selectionStep) != 0) {
                     if (t->selectionStep == t->requiredSelections - 1) {
@@ -510,11 +511,11 @@ loop:
                 *state = 0xF;
             }
             break;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             *state = 0x11;
             break;
-        } else if ((rep & 0x1000) && t->selection > 0) {
+        } else if ((rep & OP_PAD_UP) && t->selection > 0) {
             PLAY_SE(0x80000001);
             t->selection--;
             if (t->selection < t->firstRow) {
@@ -522,7 +523,7 @@ loop:
             } else {
                 break;
             }
-        } else if ((rep & 0x4000) && t->selection < (u16)t->itemCount - 1) {
+        } else if ((rep & OP_PAD_DOWN) && t->selection < (u16)t->itemCount - 1) {
             PLAY_SE(0x80000001);
             t->selection++;
             if (t->selection >= t->firstRow + t->extent) {
@@ -533,7 +534,7 @@ loop:
         } else {
             int next;
 
-            if ((rep & 1) && pad == 1 && t->selection > 0) {
+            if ((rep & OP_PAD_L2) && pad == OP_PAD_L2 && t->selection > 0) {
                 next = t->firstRow - t->extent;
 
                 if (next < 0) {
@@ -545,7 +546,7 @@ loop:
                     goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
-            if ((rep & 2) && pad == 2 && t->selection < (u16)t->itemCount - 1) {
+            if ((rep & OP_PAD_R2) && pad == OP_PAD_R2 && t->selection < (u16)t->itemCount - 1) {
                 int maxTop = (u16)t->itemCount - t->extent;
 
                 next = t->firstRow + t->extent;
@@ -591,7 +592,7 @@ loop:
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 9:
         t->transition -= 0x199;
-        if (t->transition <= 0 || (trg & 0x1000)) {
+        if (t->transition <= 0 || (trg & OP_PAD_UP)) {
             trg = 0;
             t->selection -= t->firstRow - t->targetRow;
             t->firstRow = t->targetRow;
@@ -630,7 +631,7 @@ loop:
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0xD:
         t->transition += 0x199;
-        if (t->transition >= 0 || (trg & 0x4000)) {
+        if (t->transition >= 0 || (trg & OP_PAD_DOWN)) {
             trg = 0;
             t->selection += t->targetRow - t->firstRow;
             t->firstRow = t->targetRow;
@@ -1270,7 +1271,7 @@ loop:
         break;
     case 10:
         MenuSaveLoad_SyncToggle();
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (g_TkMenuSaveChoiceEnabled[g_TkMenuSaveChoiceRow] != 0) {
                 PLAY_SE(0x80000001);
                 EE_PROTO(int (*)(int), TkMcSetExecPort)(g_TkMenuSaveChoiceRow);
@@ -1278,7 +1279,7 @@ loop:
             } else {
                 PLAY_SE(0x80000003);
             }
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             TkMenuSaveLoad_CloseChoice();
             if (g_TkMenuLoadMode != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
@@ -1287,7 +1288,7 @@ loop:
                 st = 0x6D;
             }
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        } else if (rep & 0x5000) {
+        } else if (rep & (OP_PAD_UP | OP_PAD_DOWN)) {
             PLAY_SE(0x80000001);
             g_TkMenuSaveChoiceRow = (g_TkMenuSaveChoiceRow == 0);
         }
