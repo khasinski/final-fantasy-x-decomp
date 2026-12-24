@@ -161,7 +161,7 @@
       "EgoChrPos2_init": "0x01B08F88",
       "EgoStdMat_init": "0x01B0A6B0",
       "EgoNdPart_init": "0x01B0C048",
-      "func_01B0C098": "0x01B0C098",
+      "EgoNdPart_stop_thunk": "0x01B0C098",
       "EgoNdPart_free": "0x01B0C1A0",
       "EgoListItm_unlink": "0x01B0D0A0"
     }
@@ -200,7 +200,7 @@
       "EgoIVec_init": "0x01B099F8",
       "EgoStdMat_init": "0x01B0A6B0",
       "EgoNdPart_init": "0x01B0C048",
-      "func_01B0C098": "0x01B0C098",
+      "EgoNdPart_stop_thunk": "0x01B0C098",
       "EgoNdPart_free": "0x01B0C1A0",
       "EgoListItm_unlink": "0x01B0D0A0"
     }

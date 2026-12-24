@@ -3,17 +3,8 @@
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad0[0x60];
-    float f60;
-    float f64;
-    float f68;
-    u8 pad6C[0x54];
-    float rotC0[4];
-    float pos[4];
-    u8 padE0[0x50];
-} Ovl09474Obj_01b027d8;
-
+#include "yojimbo_scene.h"
+#include "paired_scene.h"
 typedef struct {
     u8 pad0[0x0E];
     u8 b0E;
@@ -26,84 +17,69 @@ typedef struct {
     float *p164;
 } Ovl09474Arg;
 
-typedef struct {
-    Ovl09474Obj_01b027d8 obj[9];
-    u8 padAB0[0x120];
-    float vecBD0[4][4];
-    float vecC10[4][4];
-    u8 padC50[0x80];
-    float vecCD0[4];
-    u8 bufCE0[0x1E8];
-    float fEC8;
-    int fECC;
-    int fED0;
-} Ovl09474State_01b027d8;
-
-extern u8 g_particle_mgr;
-extern Ovl09474State_01b027d8 *g_scene;
 extern int g_warp_grid_hook_id;
 
 extern void sceVu0CopyVectorXYZ(void *, void *);
 extern void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_color_flash_start(void *, int);
 
 void yojimbo_summon_warp_grid_start(void) {
-    Ovl09474State_01b027d8 *s = g_scene;
+    YojimboWork *s = g_scene;
     g_warp_grid_hook_id = op_func_after_ot3d_set(yojimbo_summon_warp_grid_cb, 0, 0, 0);
-    s->fECC = 50;
-    s->fED0 = 0;
+    s->warpFrames = 50;
+    s->warpPhase = 0;
 }
 
 void yojimbo_summon_portal_open_start(void) {
-    int c[4];
-    Ovl09474State_01b027d8 *s = g_scene;
-    Ovl09474Obj_01b027d8 *obj;
-    u8 *p;
+    int color[4];
+    YojimboWork *s = g_scene;
+    ParticlePoseView *portal;
+    ColorTrack *flash;
 
-    obj = &s->obj[8];
-    particle_mgr_start(&g_particle_mgr, obj, 8, 0, 0, 0, 0.01f);
-    copy_vec(obj->pos, s->vecCD0);
-    obj->rotC0[0] = -1.57079637f;
-    obj->rotC0[1] = s->fEC8;
-    obj->pos[1] -= 30.0f;
+    /* Plain float arrays: the members of the P8Vec union would change the order of the stores. */
+    portal = (ParticlePoseView *)&s->particles[8];
+    particle_mgr_start(&g_particle_mgr, portal, 8, 0, 0, 0, 0.01f);
+    copy_vec(portal->translation, s->origin.f);
+    portal->rotation[0] = -1.57079637f;
+    portal->rotation[1] = s->yaw;
+    portal->translation[1] -= 30.0f;
 
-    p = s->bufCE0;
-    p[0x87] = 0x40;
-    *(int *)(p + 0x88) = 0x82;
-    p[0x98] = 0x44;
-    p[0x83] = 0;
-    p[0x82] = 0;
-    p[0x81] = 0;
-    p[0x80] = 0;
-    p[0x84] = 0;
-    p[0x85] = 0;
-    p[0x86] = 0;
-    p[0x99] = 0;
-    effect_color_flash_start(p, 20);
+    flash = &s->flash;
+    flash->end[3] = 0x40;
+    flash->delay = 0x82;
+    flash->blend = 0x44;
+    flash->start[3] = 0;
+    flash->start[2] = 0;
+    flash->start[1] = 0;
+    flash->start[0] = 0;
+    flash->end[0] = 0;
+    flash->end[1] = 0;
+    flash->end[2] = 0;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 20);
 
-    c[0] = 0;
-    c[1] = 0;
-    c[2] = 0;
-    c[3] = 128;
-    yiSetBackColor(c);
+    color[0] = 0;
+    color[1] = 0;
+    color[2] = 0;
+    color[3] = 128;
+    yiSetBackColor(color);
 }
 
-void yojimbo_summon_emit_point_light(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {
+void yojimbo_summon_emit_point_light(Ovl09474Arg *a0, P8PObj *a1) {
     float mat[16];
     float v[4];
-    Ovl09474State_01b027d8 *s = g_scene;
+    YojimboWork *s = g_scene;
     int idx = a0->p08->b0E;
     float *src = a0->p164;
-    float *dst1 = s->vecBD0[idx];
-    float *dst2 = s->vecC10[idx];
+    float *dst1 = s->lightPositions[idx];
+    float *dst2 = s->lightColors[idx];
 
     sceVu0UnitMatrix(mat);
-    mat[0] = a1->f60;
-    mat[5] = a1->f64;
-    mat[10] = a1->f68;
-    sceVu0RotMatrix(mat, mat, a1->rotC0);
-    sceVu0CopyVectorXYZ(&mat[12], a1->pos);
+    mat[0] = a1->scale.f[0];
+    mat[5] = a1->scale.f[1];
+    mat[10] = a1->scale.f[2];
+    sceVu0RotMatrix(mat, mat, a1->rot.f);
+    sceVu0CopyVectorXYZ(&mat[12], a1->trans.f);
     v[0] = src[0];
     v[1] = src[1];
     v[2] = src[2];
