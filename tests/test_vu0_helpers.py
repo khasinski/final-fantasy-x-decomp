@@ -319,7 +319,6 @@ CASES.update({
     "MMI_EXPAND_U8X4_SQ": ("pb", "u_long128 q; int v; LOAD_WORD(v, 4, a1); MMI_EXPAND_U8X4(q, v); MMI_SQV(q, 32, a0); "
                         "MMI_EXPAND_U8X4_SQ(a0, 64, v);"),
     "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4(q, a0, a1, a2, a3); OP_FILL4(q, a0, a1, a2, a3);"),
-    "OP_CLAMP_RGBA": ("Ip", "u32 k; OP_CLAMP_RGBA(a0, a1, 0, k);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
     # whole structs: the C versions take the size from the type, here types of the size on the EE
@@ -437,7 +436,7 @@ CASES.update({
     "OPU_COLOR_PACK_IN_PLACE": ("Xp", "OPU_COLOR_LOAD_RESULT(a1); a0 = 0x437F0000; OPU_COLOR_PACK_IN_PLACE(a0);"),
     "OPU_COLOR_LOAD_PARAM": ("pp", "T_SEL(OPU_COLOR_LOAD_PARAM(a0, 1), vu0_regs.vf[31] = vu0m_load(a0 + 0x40)); OPU_COLOR_STORE_UNIT(a1);"),
     "OPU_PACK_COLOR": ("Xp", "T_SEL(OPU_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
-    "OPU_BREAK_UNPACK_UV": ("puuu", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), a1, a2, a3);"),
+    "OPU_BREAK_UNPACK_UV": ("ph", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), T_SEL(a1, (MdcTriangle *)a1));"),
     "OPU_BREAK_PLACE_PIECE": ("ppp", "OPU_BREAK_SET_CENTER(a1); OPU_BREAK_SET_MATRIX(a2); OPU_BREAK_PLACE_PIECE(T_SEL(a0, (MdcBreakPiece *)a0));"),
     "OPU_BREAK_SPIN": ("p", "OPU_BREAK_SPIN(T_SEL(a0, (MdcBreakPiece *)a0));"),
     "OPU_BREAK_MOVE": ("pp", "T_SEL(OPU_BREAK_MOVE(a0, a1), vu0m_break_move((MdcBreakPiece *)a0, a1 + 0x10));"),
