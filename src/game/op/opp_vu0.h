@@ -6,53 +6,18 @@
  * macros of the C version pass pointers to the same fields. VU0_CHECK_OFFSET next to the callers ties the two together. */
 
 #include "vu0.h"
+#include "op_vu0.h"
 
 /* ---- random numbers ---- */
 
-/* OPP_RANDOM_SCALED: out = (int)((2 * r - 3) * scale) with r the next random number in [1, 2), so -scale..scale.
- * The generator is reseeded from r.
- * The result is an s32, which the block itself extends to 64 bits at its end.
- * The block is not volatile although it reseeds R, because only then do the bytes match: the compiler may join two equal calls in
- * one basic block, so use it once per value.
- * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (opp_anmm_branch_random, oppAddRandomScale) */
-#if VU0_ASM
-/* INLINE_ASM: Scale VU0 RNG into signed integer in $vf30.x and reseed R from $vf25.w.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (vrnext/vitof0/qmtc2/vmul/vsub/vftoi0/qmfc2/vrinit).
- * Consumes: scale (int); produces: out (s32); clobbers: $3, $4, $5 (explicitly written by lui/ori). */
-#define OPP_RANDOM_SCALED(out, scale) \
-    __asm__( \
-        "qmtc2.ni %1, $vf30\n\t" \
-        "lui      $3, 0x4000\n\t" \
-        "lui      $4, 0x4040\n\t" \
-        "lui      $5, 0x3ff1\n\t" \
-        "ori      $5, $5, 0x9120\n\t" \
-        "vrnext.xyzw $vf31, R\n\t" \
-        "vitof0.xyzw $vf30, $vf30\n\t" \
-        "qmtc2.ni $3, $vf29\n\t" \
-        "qmtc2.ni $4, $vf28\n\t" \
-        "qmtc2.ni $5, $vf27\n\t" \
-        "vmul.x   $vf31, $vf31, $vf29\n\t" \
-        "vsubx.w  $vf25, $vf31, $vf27x\n\t" \
-        "vsub.x   $vf31, $vf31, $vf28\n\t" \
-        "vmul.x   $vf30, $vf31, $vf30\n\t" \
-        "vftoi0.x $vf30, $vf30\n\t" \
-        "qmfc2.ni %0, $vf30\n\t" \
-        "vrinit   R, $vf25w\n\t" \
-        "dsll32   %0, %0, 0\n\t" \
-        "dsra32   %0, %0, 0" \
-        : "=&r"(out) \
-        : "r"(scale) \
-        : "$2", "$3", "$4", "$5")
-#else
-#define OPP_RANDOM_SCALED(out, scale) ((out) = vu0m_ftoi((vu0m_rand_reseed() * 2.0f - 3.0f) * (float)(s32)(scale)))
-#endif
+/* out = (int)((2 * r - 3) * scale) with r the next random number in [1, 2), so -scale..scale. The generator is reseeded from r.
+ * The result is an s32, which the block itself extends to 64 bits at its end. */
+#define OPP_RANDOM_SCALED(out, scale) OP_RAND_INT(out, scale)
 
 /* A random integer from 0 to count - 1, as (int)((r - 1) * count) with r as above:
  *   OPP_RANDOM_COUNT(count)       keeps the count in $vf30
  *   OPP_RANDOM_BELOW(out, one)    out = the number; one holds the bits of 1.0f
- *   OPP_RANDOM_BELOW_COUNT(out, count)   both in one block. The block is not volatile although it reseeds R, because only then
- *                                 do the bytes match: the compiler may join two equal calls in one basic block, so use it once per value.
- * DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_wait_random) */
+ *   OPP_RANDOM_BELOW_COUNT(out, count)   both in one block (OP_RAND_INT_POSITIVE) */
 #if VU0_ASM
 #define OPP_RANDOM_COUNT(count) __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(count))
 #define OPP_RANDOM_BELOW(out, one) \
@@ -72,27 +37,11 @@
         : "=r"(out) \
         : "r"(one) \
         : "$5")
-#define OPP_RANDOM_BELOW_COUNT(out, count) \
-    __asm__("qmtc2.ni    %1, $vf30\n\t" \
-            "lui         $3, 0x3f80\n\t" \
-            "lui         $5, 0x3ff1\n\t" \
-            "ori         $5, $5, 0x9120\n\t" \
-            "vrnext.xyzw $vf31, R\n\t" \
-            "vitof0.x    $vf30, $vf30\n\t" \
-            "qmtc2.ni    $3, $vf29\n\t" \
-            "qmtc2.ni    $5, $vf27\n\t" \
-            "vsub.x      $vf31, $vf31, $vf29\n\t" \
-            "vsubx.w     $vf25, $vf31, $vf27x\n\t" \
-            "vmul.x      $vf30, $vf31, $vf30\n\t" \
-            "vftoi0.x    $vf30, $vf30\n\t" \
-            "qmfc2.ni    %0, $vf30\n\t" \
-            "vrinit      R, $vf25w" \
-            : "=&r"(out) : "r"(count) : "$2", "$3", "$4", "$5")
 #else
 #define OPP_RANDOM_COUNT(count) (vu0_regs.vf[30].i[0] = (count))
 #define OPP_RANDOM_BELOW(out, one) ((out) = vu0m_ftoi((vu0m_rand_reseed() - 1.0f) * (float)vu0_regs.vf[30].i[0]))
-#define OPP_RANDOM_BELOW_COUNT(out, count) ((out) = vu0m_ftoi((vu0m_rand_reseed() - 1.0f) * (float)(s32)(count)))
 #endif
+#define OPP_RANDOM_BELOW_COUNT(out, count) OP_RAND_INT_POSITIVE(out, count)
 
 /* ---- copies ---- */
 

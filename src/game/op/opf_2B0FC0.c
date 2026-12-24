@@ -164,7 +164,7 @@ u16 *opf_rel(ScriptThread *th, u16 *pc)
     ScriptSub *first = opus_no_get(&th->pool, sub, sub->motion.id[0]);
     ScriptSub *second = opus_no_get(&th->pool, sub, sub->motion.id[1]);
 
-    OPF_LERP_POS(sub->pos, sub->params[1].xyz, first->pos, second->pos);
+    VU0_LERP3_256(sub->pos, first->pos, second->pos, sub->params[1].xyz);
     return pc;
 }
 
@@ -177,7 +177,7 @@ u16 *opf_rel2(ScriptThread *th, u16 *pc)
     th->result.vectors[0].x = sub->interpolationStartX;
     th->result.vectors[0].y = sub->params[1].xyz[1];
     th->result.vectors[0].z = sub->params[1].xyz[2];
-    OPF_LERP_POS(sub->pos, sub->params[1].xyz, th->result.values[0], target->pos);
+    VU0_LERP3_256(sub->pos, th->result.values[0], target->pos, sub->params[1].xyz);
     return pc;
 }
 
