@@ -138,7 +138,7 @@ int MsSystemMessageCheck(void);
 int MsEffectLimitCheck(int id, BtlChr *c);
 int MsMagicEffectEnd(int id);
 void Sg_FilterSub(int a, int b, int c, int d);
-void Sg_FilterReset(void);
+int Sg_FilterReset(void);
 void MsWeaponRead(int id, int a, int b);
 void MsSetChrMoveFlagAll(int flag);
 int MsEffectMotionDone(int unused, BtlChr *c);
@@ -264,7 +264,7 @@ void MsEffectStart(void)
                 btl.effectFadeStep--;
                 Sg_FilterSub(0, 0, 0, 0x80 - (btl.effectFadeStep << 3));
             } else {
-                EE_PROTO(int (*)(void), Sg_FilterReset)();
+                Sg_FilterReset();
                 c->effectState = 11;
             }
             break;

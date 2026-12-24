@@ -1482,7 +1482,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             }
             AtelRegistBattleEndDone(ok);
             if (ok) {
-                EE_PROTO(s32 (*)(s32), Sg_MenuSetReserve)(0x40010002);
+                Sg_MenuSetReserve(0x40010002);
                 g_AtelBattleEndKeepStatus &= ~ATEL_END_MODE_MASK;
             }
         }

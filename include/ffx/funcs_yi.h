@@ -553,7 +553,7 @@ void Sg_CacheClear(void);
 void Sg_CacheClearFast(void);
 int Sg_GetPlayerCameraFollowBit1(void);
 void Sg_CameraYawStore(void);
-void Sg_MemDump(int a);
+int Sg_MemDump(int a);
 Chr *AtelGetCharHandle(Actor *a);
 u16 AtelGetScenarioFlag(void);
 u16 AtelGetSphereMonitor(void);

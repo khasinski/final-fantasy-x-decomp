@@ -13,9 +13,10 @@ s32 Ch_GetFuka(s32 i)
     return g_ChrFuka[i];
 }
 
-void Ch_SetFuka(s32 i, s32 v)
+int Ch_SetFuka(s32 i, s32 v)
 {
     g_ChrFuka[i] = v;
+    NO_RESULT;
 }
 
 static inline float wrap_angle(float angle)
@@ -851,7 +852,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active && chr->param == blk) {
                 Ch_CbMapping(chr, blk);
-                EE_PROTO(s32 (*)(Chr *), Ch_TextureReMapping)(chr);
+                EE_PROTO(s32 (*)(Chr *), Ch_TextureReMapping)(chr); /* an int result is reserved here, Ch_TextureSetup calls it as void */
                 if (chr->textureAnim != 0) {
                     chr_texanim_memory_move(chr->param->textures, chr->textureAnimSlot);
                 }

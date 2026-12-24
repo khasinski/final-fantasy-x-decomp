@@ -691,7 +691,7 @@ void movie_csc(void)
 
     sprintf(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
     MovieDebug_PrintStub(0x20, 0x20, buf);
-    v = EE_PROTO(int (*)(int), Sg_GetFukaTotal)(EE_ONLY(0));
+    v = Sg_GetFukaTotal(0);
     sprintf(buf, g_MovieDbgFmtFuka, v);
     MovieDebug_PrintStub(0x20, 0x36, buf);
 }

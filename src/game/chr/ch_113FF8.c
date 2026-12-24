@@ -312,7 +312,7 @@ void Ch_ClothSetFast(Chr *c) {
  }
 }
 
-void Ch_ClothSetAtariJimenCheck(Chr *chr)
+int Ch_ClothSetAtariJimenCheck(Chr *chr)
 {
     chr->u828.flags2 &= ~(1UL << 35);
     if (chr->id == 2 || chr->id == 0x66) {
@@ -325,6 +325,7 @@ void Ch_ClothSetAtariJimenCheck(Chr *chr)
             break;
         }
     }
+    NO_RESULT;
 }
 
 void Ch_ClothSetParaEdit(s8 v)
