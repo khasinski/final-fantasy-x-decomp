@@ -48,7 +48,6 @@ Total: 191 in 23 functions.
 | `group11/09190/ovl_09190_22f8.c` | `holy_scene_task` | 5 | label at 0x01b0232c (mod 8 == 4); non-redispatch goto next_item stays DEBT(GOTO) |
 | `group11/09194/ovl_09194_01b058f0.c` | `energy_ray_camera_task` | 1 | label at 0x01b05954 (mod 8 == 4) |
 | `group11/09199/ovl_09199_01b0a628.c` | `ixion_thors_hammer_caster_task` | 2 | label at 0x01b0a644 (mod 8 == 4) |
-| `group11/09199/ovl_09199_01b0ae08.c` | `thors_hammer_arcs_task` | 1 | label at 0x01b0ae2c (mod 8 == 4) |
 | `group11/09199/ovl_09199_c000.c` | `ixion_thors_hammer_scene_task` | 8 | forms A/B/C all differ (dist 2520/2520/2548): frame 432->448 (+sd $23) and hoisted &D_01B06E30, &D_01B06D30 before loop |
 | `group11/09208/ovl_09208_01b0c458.c` | `thors_hammer_caster_task` | 2 | label at 0x01b0c474 (mod 8 == 4) |
 | `group11/09208/ovl_09208_dfa0.c` | `thors_hammer_scene_task` | 8 | label at 0x01b0dff4 (mod 8 == 4); non-redispatch goto check3F stays DEBT(GOTO) |
@@ -131,4 +130,4 @@ Total: 191 in 23 functions.
 | `group11/09693/ovl_09693_b768.c` | `power_wave_side_beam_task` | 4 | label at 0x01B0B784 (mod 8 = 4) |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 229 in 91 functions.
+Total: 228 in 90 functions.
