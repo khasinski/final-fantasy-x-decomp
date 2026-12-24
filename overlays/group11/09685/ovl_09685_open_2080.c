@@ -8,8 +8,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern T6_PrOps g_particle_prop_ops[];
-extern u8 g_s1_effect_timeline[];
-extern u8 g_s2_effect_timeline[];
+extern TtEnt g_s1_effect_timeline[];
+extern TtEnt g_s2_effect_timeline[];
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 *g_anim_particle_packet_buf;
@@ -27,11 +27,11 @@ extern u8 g_work_mem[];
 
 extern void jecht_shot_window_before_wot_cb(void *arg0, void *arg1);
 extern void effect_debug_log(const char *, ...);
-extern void timed_effect_ring_init(void *, void *, int);
+extern void timed_effect_ring_init(TtRing *, TtEnt *, int);
 
-int jecht_shot_effect_init(void *arg)
+int jecht_shot_effect_init(int id)
 {
-    HeapCfg *c;
+    HeapCfg *config;
 
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = g_work_mem;
@@ -43,17 +43,17 @@ int jecht_shot_effect_init(void *arg)
     effect_debug_log(g_msg_packet_oanm, g_anim_particle_packet_buf);
     effect_debug_log(g_msg_workmem_per, g_particle_work_mem);
     g_trail_particles = g_particle_work_mem;
-    g_effect_id = arg;
+    g_effect_id = id;
     g_effect_oef2 = g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2);
-    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    c = g_particle_cfg;
-    BindParticleResources(&g_particle_heap_mgr, c);
-    timed_effect_ring_init(g_s1_tt_scene, g_s1_effect_timeline, 2);
-    timed_effect_ring_init(g_s2_tt_scene, g_s2_effect_timeline, 1);
+    config = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, config);
+    timed_effect_ring_init(&g_s1_tt_scene, g_s1_effect_timeline, 2);
+    timed_effect_ring_init(&g_s2_tt_scene, g_s2_effect_timeline, 1);
     g_window_draw_hook_id = op_func_before_wot_set(jecht_shot_window_before_wot_cb, 0, 0, 0);
     op_wot_triger(1);
     return 1;

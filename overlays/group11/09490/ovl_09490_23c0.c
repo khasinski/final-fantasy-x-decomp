@@ -14,6 +14,6 @@ void reels_status_charge_start(EffectScript *script) {
     w = &s->objects[idx];
     particle_mgr_start(&g_particle_mgr, w, idx, 0, 0, 0, 0.12f);
     sub->source = w;
-    w->on_tick = func_01B046A8;
+    w->on_tick = effect_caster_weapon_sync_pobj_pos;
     *(w->rot.f + 1) = s->yaw;
 }

@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 void reels_status_aura_start(void) {
-    FlightScene *work = g_scene;
+    ReelsScene *work = g_scene;
     P8PObj *sub = &work->objects[16];
     float *dst;
     float *src;

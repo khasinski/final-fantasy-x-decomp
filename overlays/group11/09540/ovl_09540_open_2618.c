@@ -21,7 +21,7 @@ int kilika_port_smoke_all_init(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.271800399f;
+    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.2718004f;
     p->pose.scale[3] = 1.0f;
     return 1;
 }

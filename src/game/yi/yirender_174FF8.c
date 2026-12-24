@@ -94,21 +94,8 @@ int yiGetColorDObj(u32 i, int *a, int *b)
     return 0;
 }
 
-typedef struct YiRenderBCB {
-    u8 pad_00000[0xBCB20];
-    u8 *pBCB20;
-    u8 *pBCB24;
-    u8 *pBCB28;
-    u32 wBCB2C;
-    u_long128 *pBCB30;
-    u_long128 *pBCB34;
-    u_long128 *pBCB38;
-    u32 wBCB3C;
-    u32 wBCB40;
-} YiRenderBCB;
-
 /* declared int (no value is returned): yiRender_draw allocates as after an int call, see there */
-int yiRender_sendTagsToMFIFO(YiRenderBCB *s)
+int yiRender_sendTagsToMFIFO(YiRenderWork *s)
 {
     u_long128 *src;
     u_long128 *dst;
@@ -121,9 +108,9 @@ int yiRender_sendTagsToMFIFO(YiRenderBCB *s)
     SYNC_P();
     i = 0;
     dst = Sg_MFIFOGetSpadPtr();
-    src = s->pBCB30;
-    while (i < s->wBCB3C) {
-        n = s->wBCB3C - i;
+    src = s->chain;
+    while (i < s->chainCount) {
+        n = s->chainCount - i;
         if (n > 0x200) {
             n = 0x200;
         }
@@ -190,123 +177,19 @@ typedef struct YiBlk10 {
     unsigned long d[2];
 } YiBlk10;
 
-typedef struct YiSys5468 {
-    u8 pad_00000[0x13B10];
-    u32 w13B10;
-    u8 pad_13B14[0x540AC];
-    u8 pkt67BC0[0x60];
-    u8 pkt67C20[0x60];
-    u8 pkt67C80[0x60];
-    u8 pkt67CE0[0x60];
-    u8 pad_67D40[0xC0];
-    u8 pkt67E00[0x60];
-    u8 pkt67E60[0x60];
-    u8 pkt67EC0[0x60];
-    u32 w67F20;
-    u32 w67F24;
-    u8 pad_67F28[0xC];
-    u32 w67F34;
-    u32 w67F38;
-    u32 w67F3C;
-    u32 w67F40;
-    u32 paletteMode;
-    s32 w67F48;
-    s32 w67F4C;
-    V2Blk40 m67F50;
-    V2Blk40 m67F90;
-    V2Blk40 m67FD0;
-    V2Blk40 m68010;
-    V2Blk40 m68050;
-    V2Blk40 m68090;
-    V2Blk40 m680D0;
-    V2Blk40 m68110;
-    u64 v68150[2];
-    u64 v68160[2];
-    u64 v68170[2];
-    u8 pad_68180[0x34];
-    u32 w681B4;
-    u32 w681B8;
-    u32 w681BC;
-    float f681C0[4];
-    float f681D0[4];
-    float f681E0[4];
-    float f681F0[4];
-    float f68200[4];
-    float f68210[4];
-    u8 b68220[4];
-    u8 pad_68224[0xC];
-    float f68230[4];
-    float f68240[4];
-    float f68250[4];
-    u32 w68260;
-    u8 pad_68264[0x10C];
-    u8 b68370[4];
-    float f68374;
-    float f68378;
-    float f6837C;
-    u8 pad_68380[0x10];
-    float f68390;
-    u32 pad_68394;
-    float f68398;
-    float f6839C;
-    float f683A0;
-    u8 b683A4[4];
-    u8 b683A8[3][4];
-    u32 w683B4;
-    u8 pad_683B8[0x400];
-    u32 w687B8;
-    u8 pad_687BC[0x6004];
-    u32 w6E7C0;
-    u8 pad_6E7C4[0x3000C];
-    u32 w9E7D0;
-    u32 pad_9E7D4;
-    u32 w9E7D8;
-    u8 pad_9E7DC[0xA04];
-    void *preBgData;
-    struct FpPdtTbl *particleData;
-    u32 w9F1E8;
-    u32 w9F1EC;
-    u32 w9F1F0;
-    u32 w9F1F4;
-    u32 w9F1F8;
-    YiAnimInfo anim9F1FC;
-    u32 wA0108;
-    u8 pad_A010C[0x1CA04];
-    u8 *pBCB10;
-    u8 *pBCB14;
-    u8 *pBCB18;
-    u32 wBCB1C;
-    u8 *pBCB20;
-    u8 *pBCB24;
-    u8 *pBCB28;
-    u32 wBCB2C;
-    u8 *pBCB30;
-    u8 *pBCB34;
-    u8 *pBCB38;
-    u32 wBCB3C;
-    u32 wBCB40;
-    float fBCB44;
-    float fBCB48;
-    YiPaletteTransform palette;
-    u8 pad_BCB74[0x42A0];
-    u32 wC0E14;
-    u32 wC0E18;
-} YiSys5468;
-
 extern u64 g_YiRenderUnusedUnitXInit[2];
 extern const float g_YiRenderBoundsMinInit;
 extern const float g_YiRenderBoundsMaxInit;
 void sceVu0ViewScreenMatrix(void *, float, float, float, float, float, float, float, float, float);
-void yiPkUnpackMatrixDma(V2Blk40 *, R2Qw *, int);
+void yiPkUnpackMatrixDma(YiMatrix *, R2Qw *, int);
 void yiRender_setupparamVU1(YiRenderWork *);
 void yiRender_setupparamGS(YiRenderWork *);
 void yiImage_GSSInit(int, int);
 void yiRender_initpacket(YiRenderWork *);
 void yiClutAlloc_init(u32);
 
-void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
+void yiRender_init(YiRenderWork *s, int a1, int a2, int a3)
 {
-    YiSys5468 *s = (YiSys5468 *)s0;
     float v10[4];
     u64 v20[2];
     float m30[4][4];
@@ -337,60 +220,60 @@ void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
 
     s->w67F24 = 0xFFFFFFFF;
     s->w67F20 = 0;
-    s->w683B4 = 0;
+    s->objectCount = 0;
     s->w687B8 = 0;
-    s->w6E7C0 = 0;
-    s->w9E7D0 = 0;
+    s->nodeCount = 0;
+    s->imageCount = 0;
     s->w9E7D8 = 0;
 
     *(YiBlk10 *)s->v68150 = *(YiBlk10 *)v10;
-    ((u32 *)s->v68150)[2] = 0;
-    ((u32 *)s->v68150)[3] = 0;
+    s->v68150[2] = 0.0f;
+    s->v68150[3] = 0.0f;
     *(YiBlk10 *)s->v68160 = *(YiBlk10 *)v10;
     *(YiBlk10 *)s->v68170 = *(YiBlk10 *)v10;
-    ((float *)s->v68170)[3] = -1.0f;
+    s->v68170[3] = -1.0f;
 
-    sceVu0ViewScreenMatrix(&s->m67F50, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 2.0f, 65536.0f);
+    sceVu0ViewScreenMatrix(&s->screenMatrix, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 2.0f, 65536.0f);
 
-    s->m67F90 = *(V2Blk40 *)m30;
-    s->m67FD0 = *(V2Blk40 *)m30;
-    s->m68010 = *(V2Blk40 *)m30;
-    s->m68050 = *(V2Blk40 *)m30;
-    s->m680D0 = *(V2Blk40 *)m70;
-    s->m68110 = *(V2Blk40 *)mB0;
-    s->m68090 = *(V2Blk40 *)m30;
+    s->cameraMatrix = *(YiMatrix *)m30;
+    s->cameraRotMatrix = *(YiMatrix *)m30;
+    s->cameraMatrixAlt = *(YiMatrix *)m30;
+    s->cameraMulMatrix = *(YiMatrix *)m30;
+    s->lightMatrix = *(YiMatrix *)m70;
+    s->lightColorMatrix = *(YiMatrix *)mB0;
+    *(YiMatrix *)s->m68090 = *(YiMatrix *)m30;
 
-    yiPkUnpackMatrixDma(&s->m67F50, (R2Qw *)s->pkt67BC0, 8);
-    yiPkUnpackMatrixDma(&s->m67F90, (R2Qw *)s->pkt67C20, 0xC);
-    yiPkUnpackMatrixDma(&s->m67FD0, (R2Qw *)s->pkt67C80, 0xC);
-    yiPkUnpackMatrixDma(&s->m68010, (R2Qw *)s->pkt67CE0, 0xC);
-    yiPkUnpackMatrixDma(&s->m680D0, (R2Qw *)s->pkt67E00, 0x18);
-    yiPkUnpackMatrixDma(&s->m68110, (R2Qw *)s->pkt67E60, 0x1C);
-    yiPkUnpackMatrixDma(&s->m68090, (R2Qw *)s->pkt67EC0, 0x20);
+    yiPkUnpackMatrixDma(&s->screenMatrix, (R2Qw *)&s->screenPacket, 8);
+    yiPkUnpackMatrixDma(&s->cameraMatrix, (R2Qw *)&s->cameraPacket, 0xC);
+    yiPkUnpackMatrixDma(&s->cameraRotMatrix, (R2Qw *)&s->cameraRotPacket, 0xC);
+    yiPkUnpackMatrixDma(&s->cameraMatrixAlt, (R2Qw *)&s->cameraAltPacket, 0xC);
+    yiPkUnpackMatrixDma(&s->lightMatrix, (R2Qw *)&s->lightPacket, 0x18);
+    yiPkUnpackMatrixDma(&s->lightColorMatrix, (R2Qw *)&s->lightColorPacket, 0x1C);
+    yiPkUnpackMatrixDma((YiMatrix *)s->m68090, (R2Qw *)&s->pkt67EC0, 0x20);
 
-    s->f681C0[0] = 2048.0f;
-    s->f681C0[1] = 2048.0f;
-    s->f681C0[2] = 8388608.0f;
-    s->f681C0[3] = 1.0f;
-    s->f681D0[0] = 1.0f / 1983.0f;
-    s->f681D0[1] = 1.0f / 1983.0f;
-    s->f681D0[2] = 1.0f / 8388607.0f;
-    s->f681D0[3] = 1.0f;
-    s->f68210[0] = s->f68210[1] = s->f68210[2] = s->f68210[3] = 10.0f;
+    s->v681C0[0] = 2048.0f;
+    s->v681C0[1] = 2048.0f;
+    s->v681C0[2] = 8388608.0f;
+    s->v681C0[3] = 1.0f;
+    s->v681D0[0] = 1.0f / 1983.0f;
+    s->v681D0[1] = 1.0f / 1983.0f;
+    s->v681D0[2] = 1.0f / 8388607.0f;
+    s->v681D0[3] = 1.0f;
+    s->scaleFactor[0] = s->scaleFactor[1] = s->scaleFactor[2] = s->scaleFactor[3] = 10.0f;
     s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
     s->f68240[0] = s->f68240[1] = s->f68240[2] = s->f68240[3] = 0.0f;
-    s->f681E0[0] = g_YiRenderBoundsMinInit;
-    s->f681E0[1] = g_YiRenderBoundsMinInit;
-    s->f681E0[2] = g_YiRenderBoundsMinInit;
-    s->f681E0[3] = 1.0f;
-    s->f681F0[0] = g_YiRenderBoundsMaxInit;
-    s->f681F0[1] = g_YiRenderBoundsMaxInit;
-    s->f681F0[2] = g_YiRenderBoundsMaxInit;
-    s->f681F0[3] = 1.0f;
-    s->f68200[0] = 0.0f;
-    s->f68200[1] = 0.0f;
-    s->f68200[2] = 0.0f;
-    s->f68200[3] = 1.0f;
+    s->boundsMin[0] = g_YiRenderBoundsMinInit;
+    s->boundsMin[1] = g_YiRenderBoundsMinInit;
+    s->boundsMin[2] = g_YiRenderBoundsMinInit;
+    s->boundsMin[3] = 1.0f;
+    s->boundsMax[0] = g_YiRenderBoundsMaxInit;
+    s->boundsMax[1] = g_YiRenderBoundsMaxInit;
+    s->boundsMax[2] = g_YiRenderBoundsMaxInit;
+    s->boundsMax[3] = 1.0f;
+    s->boundsSize[0] = 0.0f;
+    s->boundsSize[1] = 0.0f;
+    s->boundsSize[2] = 0.0f;
+    s->boundsSize[3] = 1.0f;
     s->w681B4 = 1;
     s->w681B8 = 1;
     s->w681BC = 1;
@@ -398,42 +281,42 @@ void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
     s->b68220[1] = 0x80;
     s->b68220[2] = 0x80;
     s->b68220[3] = 0x80;
-    s->b68370[0] = 0;
-    s->b68370[1] = 0;
-    s->b68370[2] = 0;
-    s->b68370[3] = 0x80;
-    s->f68378 = 0.0f;
-    s->f6837C = 0.0f;
+    s->fogColor.c[0] = 0;
+    s->fogColor.c[1] = 0;
+    s->fogColor.c[2] = 0;
+    s->fogColor.c[3] = 0x80;
+    s->fogNear = 0.0f;
+    s->fogFar = 0.0f;
     s->f68374 = 0.0f;
     for (i = 0; i < 3; i++) {
-        s->b683A8[i][0] = s->b683A8[i][1] = s->b683A8[i][2] = s->b683A8[i][3] = 0;
+        s->backColor[i].c[0] = s->backColor[i].c[1] = s->backColor[i].c[2] = s->backColor[i].c[3] = 0;
     }
-    s->b683A4[0] = 0x80;
-    s->b683A4[1] = 0x80;
-    s->b683A4[2] = 0x80;
-    s->b683A4[3] = 0x20;
+    s->c683A4.c[0] = 0x80;
+    s->c683A4.c[1] = 0x80;
+    s->c683A4.c[2] = 0x80;
+    s->c683A4.c[3] = 0x20;
     s->w9E7D8 = 0;
-    s->w9F1EC = 0;
+    s->mapFile = 0;
     s->preBgData = 0;
     s->particleData = 0;
-    s->w9F1E8 = 0;
+    s->ownedParticleData = 0;
     s->w9F1F0 = 0;
     s->w9F1F4 = 0;
-    s->f68250[0] = s->f68250[1] = s->f68250[2] = 0.0f;
-    s->f68250[3] = 1.0f;
-    yiAnimInfo_init(&s->anim9F1FC);
+    s->battleCenter[0] = s->battleCenter[1] = s->battleCenter[2] = 0.0f;
+    s->battleCenter[3] = 1.0f;
+    yiAnimInfo_init(&s->anim);
     s->wA0108 = 0;
     s->w67F34 = 0;
     yiImage_GSSInit(0, 0);
     if (a1 != 0) {
-        s->pBCB10 = (u8 *)yiMalloc(a1 << 4);
-        s->pBCB14 = s->pBCB10;
+        s->wBCB10 = yiMalloc(a1 << 4);
+        s->wBCB14 = s->wBCB10;
         s->wBCB1C = a1;
-        s->pBCB18 = s->pBCB10 + (a1 << 4);
+        s->wBCB18 = s->wBCB10 + (a1 << 4);
     } else {
-        s->pBCB10 = 0;
-        s->pBCB14 = 0;
-        s->pBCB18 = 0;
+        s->wBCB10 = 0;
+        s->wBCB14 = 0;
+        s->wBCB18 = 0;
         s->wBCB1C = 0;
     }
     s->palette.hsv[0] = s->palette.hsv[1] = s->palette.hsv[2] = 0.0f;
@@ -444,82 +327,56 @@ void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
     s->palette.add[0] = s->palette.add[1] = s->palette.add[2] = 0.0f;
     s->paletteMode = 0;
 
-    s->pBCB20 = (u8 *)yiMalloc(a2 << 4);
-    s->pBCB24 = s->pBCB20;
-    s->pBCB28 = s->pBCB20 + (a2 << 4);
+    s->wBCB20 = yiMalloc(a2 << 4);
+    s->wBCB24 = s->wBCB20;
+    s->wBCB28 = s->wBCB20 + (a2 << 4);
     s->wBCB2C = a2;
 
-    s->pBCB30 = (u8 *)yiMalloc(a3 << 4);
-    s->pBCB34 = s->pBCB30;
-    s->wBCB3C = 0;
-    s->wBCB40 = a3;
+    s->chain = yiMalloc(a3 << 4);
+    s->chainEnd = s->chain;
+    s->chainCount = 0;
+    s->chainCapacity = a3;
 
     s->wC0E14 = 0;
     s->wC0E18 = 0;
     s->w9F1F8 = Sg_VramGetAddrZ();
     s->f68390 = 1024.0f;
     s->w68260 = 0;
-    s->fBCB48 = s->fBCB44 = 0.0f;
+    s->angleY = s->angleX = 0.0f;
     s->w67F40 = 0;
     s->w67F48 = -1;
     s->w67F4C = -1;
-    s->w13B10 = 0;
+    s->clutPacketQwc = 0;
     s->f6839C = s->f68398 = 2048.0f;
     s->f683A0 = 0.0f;
-    yiRender_initpacket(s0);
-    yiScreff_init(s0);
-    yiRender_initfog(s0);
-    yiClutAlloc_init(s->w67F38);
-    yiClutAlloc_makepacket(s, 0, 0x48, s->w67F38);
+    yiRender_initpacket(s);
+    yiScreff_init(s);
+    yiRender_initfog(s);
+    yiClutAlloc_init(s->mode);
+    yiClutAlloc_makepacket(s, 0, 0x48, s->mode);
 }
 
-typedef struct YiRender5C08 {
-    u8 pad_00000[0x67BC0];
-    R2Qw pkt67BC0[6];
-    R2Qw pkt67C20[6];
-    R2Qw pkt67C80[6];
-    R2Qw pkt67CE0[6];
-    u8 pad_67D40[0x60];
-    R2Qw pkt67DA0[6];
-    R2Qw pkt67E00[6];
-    R2Qw pkt67E60[6];
-    R2Qw pkt67EC0[6];
-    u8 pad_67F20[0x30];
-    V2Blk40 m67F50;
-    V2Blk40 m67F90;
-    V2Blk40 m67FD0;
-    V2Blk40 m68010;
-    u8 pad_68050[0x40];
-    V2Blk40 m68090;
-    V2Blk40 m680D0;
-    V2Blk40 m68110;
-    u8 pad_68150[0xC0];
-    float f68210;
-    float f68214;
-    float f68218;
-} YiRender5C08;
+void yiPkUnpackMatrix(YiMatrix *src, R2Qw *p, int addr);
 
-void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr);
-
-void yiRender_updatematrixp(YiRender5C08 *s)
+void yiRender_updatematrixp(YiRenderWork *s)
 {
     union {
         float m[16];
-        V2Blk40 block;
+        YiMatrix block;
     } matrix;
 
-    yiPkUnpackMatrix(&s->m67F50, s->pkt67BC0, 8);
-    yiPkUnpackMatrix(&s->m67F90, s->pkt67C20, 0xC);
-    yiPkUnpackMatrix(&s->m67FD0, s->pkt67C80, 0xC);
-    yiPkUnpackMatrix(&s->m68010, s->pkt67CE0, 0xC);
-    yiPkUnpackMatrix(&s->m680D0, s->pkt67E00, 0x18);
-    yiPkUnpackMatrix(&s->m68110, s->pkt67E60, 0x1C);
-    yiPkUnpackMatrix(&s->m68090, s->pkt67EC0, 0x20);
+    yiPkUnpackMatrix(&s->screenMatrix, (R2Qw *)&s->screenPacket, 8);
+    yiPkUnpackMatrix(&s->cameraMatrix, (R2Qw *)&s->cameraPacket, 0xC);
+    yiPkUnpackMatrix(&s->cameraRotMatrix, (R2Qw *)&s->cameraRotPacket, 0xC);
+    yiPkUnpackMatrix(&s->cameraMatrixAlt, (R2Qw *)&s->cameraAltPacket, 0xC);
+    yiPkUnpackMatrix(&s->lightMatrix, (R2Qw *)&s->lightPacket, 0x18);
+    yiPkUnpackMatrix(&s->lightColorMatrix, (R2Qw *)&s->lightColorPacket, 0x1C);
+    yiPkUnpackMatrix((YiMatrix *)s->m68090, (R2Qw *)&s->pkt67EC0, 0x20);
     sceVu0UnitMatrix(matrix.m);
-    matrix.m[0] = s->f68210;
-    matrix.m[5] = s->f68214;
-    matrix.m[10] = s->f68218;
-    yiPkUnpackMatrix(&matrix.block, s->pkt67DA0, 0x10);
+    matrix.m[0] = s->scaleFactor[0];
+    matrix.m[5] = s->scaleFactor[1];
+    matrix.m[10] = s->scaleFactor[2];
+    yiPkUnpackMatrix(&matrix.block, (R2Qw *)&s->pkt67DA0, 0x10);
 }
 
 void yiRender_destroy(YiRenderWork *s) {
@@ -534,33 +391,32 @@ void yiRender_resettex(YiRenderWork *s) {
     s->w67F4C = -1;
 }
 
-void yiRender_resetobj(YiRenderWork *sys)
+void yiRender_resetobj(YiRenderWork *s)
 {
-    YiSys5468 *s = (YiSys5468 *)sys;
     int i;
 
-    if (sys->mapFile != 0) {
-        yiFree(sys->mapFile);
-        sys->mapFile = 0;
+    if (s->mapFile != 0) {
+        yiFree(s->mapFile);
+        s->mapFile = 0;
     }
     s->w687B8 = 0;
-    s->w6E7C0 = 0;
+    s->nodeCount = 0;
     s->w67F24 = 0;
     s->w67F20 = 0x10000;
-    s->pBCB14 = s->pBCB10;
-    s->pBCB24 = s->pBCB20;
+    s->wBCB14 = s->wBCB10;
+    s->wBCB24 = s->wBCB20;
     s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
-    s->f68210[0] = s->f68210[1] = s->f68210[2] = s->f68210[3] = 1.0f;
+    s->scaleFactor[0] = s->scaleFactor[1] = s->scaleFactor[2] = s->scaleFactor[3] = 1.0f;
     for (i = 0; i < 3; i++) {
-        s->b683A8[i][0] = s->b683A8[i][1] = s->b683A8[i][2] = s->b683A8[i][3] = 0;
+        s->backColor[i].c[0] = s->backColor[i].c[1] = s->backColor[i].c[2] = s->backColor[i].c[3] = 0;
     }
     s->f68240[0] = s->f68240[1] = s->f68240[2] = s->f68240[3] = 0.0f;
     s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
-    sceVu0UnitMatrix(&s->m68050);
-    yiRender_setupparamVU1(sys);
-    yiRender_setupparamGS(sys);
-    yiAnimInfo_init(&s->anim9F1FC);
-    yiTexSwap_init(sys);
+    sceVu0UnitMatrix(&s->cameraMulMatrix);
+    yiRender_setupparamVU1(s);
+    yiRender_setupparamGS(s);
+    yiAnimInfo_init(&s->anim);
+    yiTexSwap_init(s);
     s->w67F48 = -1;
 }
 
@@ -582,60 +438,34 @@ void yiRender_term(void *p)
     s->wBCB24 = 0;
 }
 
-typedef struct YiSub5FA8 {
-    u8 pad_00[0xE];
-    u16 h0E;
-    u8 pad_10[0x10];
-    float v20[16][4];
-} YiSub5FA8;
-
-typedef struct YiObj5FA8 {
-    u8 pad_00[0x14];
-    s32 w14;
-    u8 pad_18[8];
-    YiSub5FA8 *subs;
-    u32 count;
-} YiObj5FA8;
-
-typedef struct YiSys5FA8 {
-    u8 pad_00000[0x681E0];
-    float min681E0[4];
-    float max681F0[4];
-    float size68200[4];
-    u8 pad_68210[0x1A4];
-    u32 n683B4;
-    YiObj5FA8 *objs683B8[1];
-} YiSys5FA8;
-
-void yiRender_calcBounds(YiRenderWork *s0)
+void yiRender_calcBounds(YiRenderWork *s)
 {
-    YiSys5FA8 *s = (YiSys5FA8 *)s0;
     u32 i;
     u32 j;
     int k;
     int m;
 
-    for (i = 0; i < s->n683B4; i++) {
-        if (s->objs683B8[i]->w14 != 1) {
-            for (j = 0; j < s->objs683B8[i]->count; j++) {
-                YiSub5FA8 *sub = &s->objs683B8[i]->subs[j];
+    for (i = 0; i < s->objectCount; i++) {
+        if (s->objects[i]->w14 != 1) {
+            for (j = 0; j < s->objects[i]->count; j++) {
+                YiSub180618 *sub = &s->objects[i]->subs[j];
                 for (k = 0; k < sub->h0E; k++) {
                     for (m = 0; m < 3; m++) {
-                        if (s->min681E0[m] > sub->v20[k][m]) {
-                            s->min681E0[m] = sub->v20[k][m];
+                        if (s->boundsMin[m] > sub->v20[k][m]) {
+                            s->boundsMin[m] = sub->v20[k][m];
                         }
-                        if (s->max681F0[m] < sub->v20[k][m]) {
-                            s->max681F0[m] = sub->v20[k][m];
+                        if (s->boundsMax[m] < sub->v20[k][m]) {
+                            s->boundsMax[m] = sub->v20[k][m];
                         }
                     }
                 }
             }
         }
     }
-    s->size68200[0] = s->max681F0[0] - s->min681E0[0];
-    s->size68200[1] = s->max681F0[1] - s->min681E0[1];
-    s->size68200[2] = s->max681F0[2] - s->min681E0[2];
-    s->size68200[3] = s->max681F0[3] = s->min681E0[3] = 1.0f;
+    s->boundsSize[0] = s->boundsMax[0] - s->boundsMin[0];
+    s->boundsSize[1] = s->boundsMax[1] - s->boundsMin[1];
+    s->boundsSize[2] = s->boundsMax[2] - s->boundsMin[2];
+    s->boundsSize[3] = s->boundsMax[3] = s->boundsMin[3] = 1.0f;
 }
 
 double sqrt(double);
@@ -657,31 +487,30 @@ typedef struct YiQw {
     u32 w[4];
 } YiQw;
 
-void yiRender_addUnpackBlock(YiRenderWork *s0, u32 addr, void *src0, u32 count)
+void yiRender_addUnpackBlock(YiRenderWork *s, u32 addr, void *src0, u32 count)
 {
-    YiRenderBCB *s = (YiRenderBCB *)s0;
     YiQw *src;
-    YiQw *tag = (YiQw *)s->pBCB34;
+    YiQw *tag = (YiQw *)s->chainEnd;
     YiQw *p;
     u32 i;
 
-    if ((uptr)s->pBCB24 & 0x3F) {
-        s->pBCB24 = (u8 *)((YiQw *)s->pBCB24 + ((0x40 - ((uptr)s->pBCB24 & 0x3F)) >> 4));
+    if ((uptr)s->wBCB24 & 0x3F) {
+        s->wBCB24 = (u8 *)((YiQw *)s->wBCB24 + ((0x40 - ((uptr)s->wBCB24 & 0x3F)) >> 4));
     }
-    p = (YiQw *)s->pBCB24;
-    s->pBCB24 = (u8 *)p + ((count << 4) + 0x10);
-    if ((u8 *)s->pBCB28 < s->pBCB24) {
+    p = (YiQw *)s->wBCB24;
+    s->wBCB24 = (u8 *)p + ((count << 4) + 0x10);
+    if (s->wBCB28 < s->wBCB24) {
         BREAK();
     }
-    if (s->wBCB3C >= s->wBCB40) {
+    if (s->chainCount >= s->chainCapacity) {
         BREAK();
     }
     tag->w[1] = (u32)(uptr)p;
     tag->w[2] = 0;
     tag->w[0] = ((count + 1) & 0xFFFF) | 0x30000000;
     tag->w[3] = 0;
-    s->pBCB34 = (u_long128 *)(tag + 1);
-    s->wBCB3C++;
+    s->chainEnd = (u_long128 *)(tag + 1);
+    s->chainCount++;
     p->w[0] = 0x11000000;
     p->w[1] = 0x05000000;
     p->w[2] = 0x01000404;
@@ -697,31 +526,30 @@ void yiRender_addUnpackBlock(YiRenderWork *s0, u32 addr, void *src0, u32 count)
     }
 }
 
-void yiRender_addDirectBlock(YiRenderWork *s0, void *src0, u32 count)
+void yiRender_addDirectBlock(YiRenderWork *s, void *src0, u32 count)
 {
-    YiRenderBCB *s = (YiRenderBCB *)s0;
     YiQw *src;
-    YiQw *tag = (YiQw *)s->pBCB34;
+    YiQw *tag = (YiQw *)s->chainEnd;
     YiQw *p;
     u32 i;
 
-    if ((uptr)s->pBCB24 & 0x3F) {
-        s->pBCB24 = (u8 *)((YiQw *)s->pBCB24 + ((0x40 - ((uptr)s->pBCB24 & 0x3F)) >> 4));
+    if ((uptr)s->wBCB24 & 0x3F) {
+        s->wBCB24 = (u8 *)((YiQw *)s->wBCB24 + ((0x40 - ((uptr)s->wBCB24 & 0x3F)) >> 4));
     }
-    p = (YiQw *)s->pBCB24;
-    s->pBCB24 = (u8 *)p + ((count << 4) + 0x10);
-    if ((u8 *)s->pBCB28 < s->pBCB24) {
+    p = (YiQw *)s->wBCB24;
+    s->wBCB24 = (u8 *)p + ((count << 4) + 0x10);
+    if (s->wBCB28 < s->wBCB24) {
         BREAK();
     }
-    if (s->wBCB3C >= s->wBCB40) {
+    if (s->chainCount >= s->chainCapacity) {
         BREAK();
     }
     tag->w[1] = (u32)(uptr)p;
     tag->w[2] = 0;
     tag->w[0] = ((count + 1) & 0xFFFF) | 0x30000000;
     tag->w[3] = 0;
-    s->pBCB34 = (u_long128 *)(tag + 1);
-    s->wBCB3C++;
+    s->chainEnd = (u_long128 *)(tag + 1);
+    s->chainCount++;
     p->w[0] = 0x11000000;
     p->w[1] = 0x05000000;
     p->w[2] = 0x01000404;
@@ -739,7 +567,7 @@ void yiRender_addDirectBlock(YiRenderWork *s0, void *src0, u32 count)
 
 void yiRender_initpacket(YiRenderWork *s)
 {
-    R2Qw *p = (R2Qw *)((u8 *)s + 0x27630);
+    R2Qw *p = (R2Qw *)s->textureHead;
 
     p->w[3] = 0x51000005;
     p->w[0] = 0;
@@ -943,7 +771,7 @@ void yiRender_draw(void *p, int v)
     } else {
         r778_ref(s, s, s->clutPacketQwc);
     }
-    yiRender_sendTagsToMFIFO((YiRenderBCB *)s);
+    yiRender_sendTagsToMFIFO(s);
     s->chainCount = 0;
     s->chainEnd = s->chain;
     sceVu0MulMatrix(m50, s->screenMatrix.m, s->cameraMatrix.m);
@@ -1181,43 +1009,21 @@ void yiRender_draw(void *p, int v)
     }
     yiRender_addZbufTest2(s);
     r778_pkt(s, g_YiVifFlushEndPacket);
-    yiRender_sendTagsToMFIFO((YiRenderBCB *)s);
+    yiRender_sendTagsToMFIFO(s);
 }
 
-typedef struct YiSysVU1 {
-    u8 pad_00000[0x676C0];
-    YiQw pkt676C0[10];
-    u8 pad_67760[0x7F0];
-    float f67F50;
-    u8 pad_67F54[0x10];
-    float f67F64;
-    u8 pad_67F68[0x258];
-    YiBlk10 v681C0;
-    YiBlk10 v681D0;
-    u8 pad_681E0[0x50];
-    YiBlk10 v68230;
-    YiBlk10 v68240;
-    u8 pad_68250[0x130];
-    YiBlk10 v68380;
-    u8 pad_68390[8];
-    float f68398;
-    float f6839C;
-    float f683A0;
-} YiSysVU1;
-
-void yiRender_setupparamVU1(YiRenderWork *s0)
+void yiRender_setupparamVU1(YiRenderWork *s)
 {
-    YiSysVU1 *s = (YiSysVU1 *)s0;
     YiQw *p;
     int dx;
     int dy;
     int max_v;
     int min_v;
 
-    yiRender_setfogparam(s0);
+    yiRender_setfogparam(s);
     dx = (int)(s->f68398 - 2048.0f);
     dy = (int)(s->f6839C - 2048.0f);
-    p = s->pkt676C0;
+    p = (YiQw *)s->pkt676C0;
     p->w[0] = 0x20000009;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1252,17 +1058,17 @@ void yiRender_setupparamVU1(YiRenderWork *s0)
     if (s->f683A0 < (float)(dy < 0 ? -dy : dy)) {
         s->f683A0 = (float)(dy < 0 ? -dy : dy);
     }
-    if (s->f67F50 < s->f67F64) {
-        ((float *)p)[3] = s->f67F64;
+    if (s->screenMatrix.m[0][0] < s->screenMatrix.m[1][1]) {
+        ((float *)p)[3] = s->screenMatrix.m[1][1];
     } else {
-        ((float *)p)[3] = s->f67F50;
+        ((float *)p)[3] = s->screenMatrix.m[0][0];
     }
     p++;
-    *(YiBlk10 *)p = s->v681C0;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->v681C0;
     p++;
-    *(YiBlk10 *)p = s->v681D0;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->v681D0;
     p++;
-    *(YiBlk10 *)p = s->v68380;
+    *(YiBlk10 *)p = *(YiBlk10 *)&s->f68380;
     p++;
     p->w[0] = 0xA000;
     p->w[1] = 0;
@@ -1274,9 +1080,9 @@ void yiRender_setupparamVU1(YiRenderWork *s0)
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
-    *(YiBlk10 *)p = s->v68230;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->f68230;
     p++;
-    *(YiBlk10 *)p = s->v68240;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->f68240;
 }
 
 static inline void yi_set_gs_reg(R2Qw *p, s64 val, int reg)
@@ -1287,14 +1093,13 @@ static inline void yi_set_gs_reg(R2Qw *p, s64 val, int reg)
     p->w[3] = 0;
 }
 
-void yiRender_setupparamGS(YiRenderWork *s0)
+void yiRender_setupparamGS(YiRenderWork *s)
 {
-    YiSys5468 *s = (YiSys5468 *)s0;
     R2Qw *p;
     float col[4];
     int i;
 
-    p = (R2Qw *)((u8 *)s + 0x677C0);
+    p = (R2Qw *)s->pkt677C0[0];
     p->w[0] = 0x2000000C;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1317,10 +1122,10 @@ void yiRender_setupparamGS(YiRenderWork *s0)
     yi_set_gs_reg(p++, 0, 0x4B);
     yi_set_gs_reg(p++, 0x2000000000000000ULL, 0xA);
     if (s->w67F20 & 4) {
-        col[0] = (float)s->b68370[0];
-        col[1] = (float)s->b68370[1];
-        col[2] = (float)s->b68370[2];
-        col[3] = (float)s->b68370[3];
+        col[0] = (float)s->fogColor.c[0];
+        col[1] = (float)s->fogColor.c[1];
+        col[2] = (float)s->fogColor.c[2];
+        col[3] = (float)s->fogColor.c[3];
         for (i = 0; i < 4; i++) {
             col[i] = col[i] * s->f68230[i] + s->f68240[i];
             if (col[i] < 0.0f) {
@@ -1332,7 +1137,7 @@ void yiRender_setupparamGS(YiRenderWork *s0)
         }
         yi_set_gs_reg(p++, (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16), 0x3D);
     } else {
-        yi_set_gs_reg(p++, (u64)s->b68370[0] | ((u64)s->b68370[1] << 8) | ((u64)s->b68370[2] << 16), 0x3D);
+        yi_set_gs_reg(p++, (u64)s->fogColor.c[0] | ((u64)s->fogColor.c[1] << 8) | ((u64)s->fogColor.c[2] << 16), 0x3D);
     }
     yi_set_gs_reg(p++, 0x0000008000000080ULL, 0x3B);
     yi_set_gs_reg(p++, 0, 0x49);
@@ -1345,7 +1150,7 @@ void yiRender_setupparamGS(YiRenderWork *s0)
         yi_set_gs_reg(p++, ((u32)s->w9F1F8 >> 11) | 0x1000000, 0x4F);
     }
 
-    p = (R2Qw *)((u8 *)s + 0x678C0);
+    p = (R2Qw *)s->pkt677C0[1];
     p->w[0] = 0x2000000C;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1368,10 +1173,10 @@ void yiRender_setupparamGS(YiRenderWork *s0)
     yi_set_gs_reg(p++, 0, 0x4B);
     yi_set_gs_reg(p++, 0x2000000000000000ULL, 0xA);
     if (s->w67F20 & 4) {
-        col[0] = (float)s->b68370[0];
-        col[1] = (float)s->b68370[1];
-        col[2] = (float)s->b68370[2];
-        col[3] = (float)s->b68370[3];
+        col[0] = (float)s->fogColor.c[0];
+        col[1] = (float)s->fogColor.c[1];
+        col[2] = (float)s->fogColor.c[2];
+        col[3] = (float)s->fogColor.c[3];
         for (i = 0; i < 4; i++) {
             col[i] = col[i] * s->f68230[i] + s->f68240[i];
             if (col[i] < 0.0f) {
@@ -1383,7 +1188,7 @@ void yiRender_setupparamGS(YiRenderWork *s0)
         }
         yi_set_gs_reg(p++, (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16), 0x3D);
     } else {
-        yi_set_gs_reg(p++, (u64)s->b68370[0] | ((u64)s->b68370[1] << 8) | ((u64)s->b68370[2] << 16), 0x3D);
+        yi_set_gs_reg(p++, (u64)s->fogColor.c[0] | ((u64)s->fogColor.c[1] << 8) | ((u64)s->fogColor.c[2] << 16), 0x3D);
     }
     yi_set_gs_reg(p++, 0x0000008000000080ULL, 0x3B);
     yi_set_gs_reg(p++, 0, 0x49);
@@ -1397,7 +1202,7 @@ void yiRender_setupparamGS(YiRenderWork *s0)
     }
 }
 
-void yiPkUnpackMatrixDma(V2Blk40 *src, R2Qw *p, int addr) {
+void yiPkUnpackMatrixDma(YiMatrix *src, R2Qw *p, int addr) {
     p->w[1] = 0;
     p->w[2] = 0;
     p->w[0] = 0x20000005;
@@ -1411,7 +1216,7 @@ void yiPkUnpackMatrixDma(V2Blk40 *src, R2Qw *p, int addr) {
     __builtin_memcpy(p, src, sizeof(*src));
 }
 
-void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
+void yiPkUnpackMatrix(YiMatrix *src, R2Qw *p, int addr) {
     p->w[0] = 0;
     p->w[1] = 0;
     p->w[3] = addr | 0x6C040000;

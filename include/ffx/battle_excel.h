@@ -116,7 +116,7 @@ int MsSetChrWeak(int a, int b);
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 void Ch_SetPos(Chr *chr, float x, float z);
 void op_et_bindeff_off_signal(Chr *chr);
-int op_et_eff(struct Oef2Hdr *a, int b, int c, int d);
+int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey);
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
 BtlChr *MsGetWeaponSpecial(int kind, int flag);
 extern float g_BtlGround;

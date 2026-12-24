@@ -1,49 +1,16 @@
 /* One function shared by containers 09194, 09647: the includer defines SHARED_FN and declares the globals. */
-#include "ego_init.h"
-#include "trail_effect.h"
+#include "energy_ray_beam.h"
 
-enum { BEAM_HITS = 10 };
-
-/* The energy ray with its two tasks: EnergyRayBeam of scene_54a0.inc.c and of 09194/energy_ray.h, up to the hit times. */
-typedef struct {
-    u8 pad0000[0x400];
-    EgoTask damageTask;             /* 0x0400 */
-    EgoTask motionTask;             /* 0x0418 */
-    TrailAttachment emitter;        /* 0x0430 */
-    TrailEffect laser;              /* 0x0540 */
-    EgoVec hitScale[BEAM_HITS];     /* 0x0EA0 */
-    EgoStdMat hitMats[BEAM_HITS];   /* 0x1080 */
-    EgoNdPart hitParts[BEAM_HITS];  /* 0x1DA0 */
-    EgoVec hitPos[BEAM_HITS];       /* 0x27A0 */
-    EgoVec scale;                   /* 0x2980 */
-    EgoIVec rotation;               /* 0x29B0 */
-    EgoStdMat transform;            /* 0x29E0 */
-#ifndef ENERGY_RAY_SHORT            /* defined by 09647 */
-    u8 pad2B30[0x150];
-#endif
-    int spin[3];                    /* 0x2C80 (09647: 0x2B30, all that follows is 0x150 lower too) */
-    int damageState;                /* 0x2C8C 1: the ray hits */
-    int state;                      /* 0x2C90 */
-    int hits;                       /* 0x2C94 */
-    float damageTime;               /* 0x2C98 */
-    float nextHitTime;              /* 0x2C9C */
-} EnergyRayDamageBeam;
-
-#if defined(__R5900__)
-typedef char EnergyRayDamageBeamLayout[
-    offsetof(EnergyRayDamageBeam, emitter.samples) == 0x460 && offsetof(EnergyRayDamageBeam, laser.gapOpacity) == 0xE78 &&
-    offsetof(EnergyRayDamageBeam, hitScale) == 0xEA0 && offsetof(EnergyRayDamageBeam, hitPos) == 0x27A0 &&
-#ifdef ENERGY_RAY_SHORT
-    offsetof(EnergyRayDamageBeam, hits) == 0x2B44 ? 1 : -1];
+#ifdef ENERGY_RAY_SHORT /* defined by 09647 */
+typedef EnergyRayShortBeam DamageBeam;
 #else
-    offsetof(EnergyRayDamageBeam, hits) == 0x2C94 ? 1 : -1];
-#endif
+typedef EnergyRayLongBeam DamageBeam;
 #endif
 
 /* Every 0.1 s one hit: particles where the ray touched something, and the damage number after the fifth. */
 void SHARED_FN(EgoTaskCall *call)
 {
-    EnergyRayDamageBeam *beam = call->context;
+    DamageBeam *beam = call->context;
 
     if (g_update_paused != 0) {
         return;

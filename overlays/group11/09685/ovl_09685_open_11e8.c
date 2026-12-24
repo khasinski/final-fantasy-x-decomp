@@ -29,17 +29,21 @@ extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern u8 *anim_particle_pool_draw(void *, void *, void *, float);
 extern void anim_particle_pool_set_forces(void *, int, float, float);
-extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_update(TtRing *);
 
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
+/* 0 to 1 */
+#define RANDOM_01() ((float)(rand() & 0x7FFF) / 32767.0f)
+
+/* A spark near the ball; it grows to four times its size and fades out in 16 frames. */
 void jecht_shot_trail_spawn_particle(void *pool, void *shape_anim, float *pos)
 {
     AnimatedParticle *p;
-    float f;
+    float scale;
 
     p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
@@ -49,15 +53,15 @@ void jecht_shot_trail_spawn_particle(void *pool, void *shape_anim, float *pos)
     p->remaining = 0x10;
     p->life = 0x10;
     p->flags = 0xC;
-    p->pos[0] = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->pos[1] = pos[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->pos[2] = pos[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->velocity[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->velocity[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->velocity[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
-    f = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
+    p->pos[0] = pos[0] + (RANDOM_01() - 0.5f) * 2.0f;
+    p->pos[1] = pos[1] + (RANDOM_01() - 0.5f) * 2.0f;
+    p->pos[2] = pos[2] + (RANDOM_01() - 0.5f) * 2.0f;
+    p->velocity[0] = (RANDOM_01() - 0.5f) * 2.0f;
+    p->velocity[1] = (RANDOM_01() - 0.5f) * 2.0f;
+    p->velocity[2] = (RANDOM_01() - 0.5f) * 2.0f;
+    p->anim.rotation = TkDegtoRad(RANDOM_01() * 360.0f);
+    p->anim.scale = RANDOM_01() * 0.0625f;
+    scale = RANDOM_01() * 0.0625f;
     p->color0[0] = 0x62;
     p->color0[1] = 0x74;
     p->color0[2] = 0xBA;
@@ -66,8 +70,8 @@ void jecht_shot_trail_spawn_particle(void *pool, void *shape_anim, float *pos)
     p->color1[1] = 0x2A;
     p->color1[2] = 0x6B;
     p->color1[3] = 0;
-    p->scale0 = f;
-    p->scale1 = f * 4.0f;
+    p->scale0 = scale;
+    p->scale1 = scale * 4.0f;
 }
 
 int jecht_shot_trail_init(void)
@@ -121,14 +125,14 @@ void jecht_shot_window_before_wot_cb(void *arg0, void *arg1)
         jecht_shot_window_flags_poll();
         jecht_shot_windows_state_update(1);
     }
-    timed_effect_ring_update(g_s1_tt_scene);
+    timed_effect_ring_update(&g_s1_tt_scene);
 }
 
 void jecht_shot_window_flags_clear(void)
 {
     int i;
 
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < WINDOW_COUNT; i++) {
         g_window_flags_prev[i] = g_window_flags[i];
         g_window_flags[i] = 0;
     }
@@ -138,10 +142,10 @@ void jecht_shot_window_flags_poll(void)
 {
     int i;
 
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < WINDOW_COUNT; i++) {
         g_window_flags_prev[i] = g_window_flags[i];
     }
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < WINDOW_COUNT; i++) {
         if (AtelGetEffectFlag(i) != 0) {
             g_window_flags[i] = 1;
         } else {

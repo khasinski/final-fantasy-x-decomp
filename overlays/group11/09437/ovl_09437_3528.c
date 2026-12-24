@@ -1,33 +1,12 @@
 #include "p8_motion.h"
 #include "common.h"
 
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "scene.h"
 extern const P8MotCmd g_landing_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-
-static inline void wrap_angle(float *p, float d) {
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
-}
-
-static inline void lerp_vec(void *dst, float *a, float *b, float t) {
-    float v[4];
-    float u = 1.0f - t;
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        v[i] = b[i] * u + a[i] * t;
-    }
-    v[3] = 1.0f;
-    copy_vec(dst, v);
-}
 
 void blitz_ace_backflip_return_update(void)
 {

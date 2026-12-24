@@ -55,6 +55,25 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
+/* Reserves 0x60 bytes for each sound. */
+typedef struct {
+    P8SoundFollower follower;
+    u8 pad5C[4];
+} RainbowSound;
+
+/* Work memory of the scene, behind the particle heap and the packet buffers. */
+typedef struct {
+    P8PObj casterParts[22];         /* 0x0000; two for each of the eleven steps */
+    P8PObj targetParts[8][3];       /* 0x1A20 */
+    BlurTrack blur;                 /* 0x36A0 */
+    ParticleShake shake;            /* 0x36BC */
+    TargetShadePulse shadePulse;    /* 0x36EC */
+    AttachedParticle bonded[32];    /* 0x3720 */
+    RainbowSound sounds[2];         /* 0x4520; of the caster and of the targets */
+} RainbowWork;
+
+#define RAINBOW_WORK ((RainbowWork *)(heap + 0x165000))
+
 int rainbow_scene_init(void)
 {
     float v00[4];
@@ -66,7 +85,7 @@ int rainbow_scene_init(void)
     BlurTrack *blur;
     ParticleShake *shake;
     TargetShadePulse *pulse;
-    P8SoundFollower *sound;
+    RainbowSound *sound;
     P8Task *task;
 
     g_particle_heap_buf = heap;
@@ -81,7 +100,7 @@ int rainbow_scene_init(void)
         effect_target_get_yaw(-1);
 
         t = 40;
-        obj = (P8PObj *)(heap + 0x165000);
+        obj = RAINBOW_WORK->casterParts;
         for (i = 0; i < 11; i++) {
             particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
             obj->param.chr = chr++;
@@ -98,7 +117,7 @@ int rainbow_scene_init(void)
     }
 
     for (i = 0; i < g_targets.count; i++) {
-        obj = (P8PObj *)(heap + 0x166A20 + i * 912);
+        obj = RAINBOW_WORK->targetParts[i];
         effect_target_get_pos(i, v00, 0);
         t = 140;
         for (j = 0; j < 3; j++) {
@@ -116,7 +135,7 @@ int rainbow_scene_init(void)
     }
 
     particle_obj_pool_init(heap + 0x160000, 64);
-    attached_particle_pool_init((AttachedParticle *)(heap + 0x168720), 32);
+    attached_particle_pool_init(RAINBOW_WORK->bonded, 32);
 
     t = 0;
     for (i = 0; i < 22; i++) {
@@ -144,7 +163,7 @@ int rainbow_scene_init(void)
         }
     }
 
-    blur = (BlurTrack *)(heap + 0x1686A0);
+    blur = &RAINBOW_WORK->blur;
     blur->onFinish = 0;
     blur->start = 80;
     blur->end = 0;
@@ -152,7 +171,7 @@ int rainbow_scene_init(void)
     effect_screen_blur_start(blur, 76);
     g_screen_blur = blur;
 
-    shake = (ParticleShake *)(heap + 0x1686BC);
+    shake = &RAINBOW_WORK->shake;
     effect_screen_shake_start(shake, 76);
     shake->delay = 144;
     shake->curve[0][0] = 1.0f;
@@ -167,7 +186,7 @@ int rainbow_scene_init(void)
     g_ray_emit_frames_left = 64;
     g_ray_emit_interval_timer = 0;
 
-    pulse = (TargetShadePulse *)(heap + 0x1686EC);
+    pulse = &RAINBOW_WORK->shadePulse;
     pulse->shadeR = 2.0f;
     pulse->shadeG = 2.0f;
     pulse->shadeB = 2.0f;
@@ -178,10 +197,10 @@ int rainbow_scene_init(void)
     pulse->targetIndex = -1;
     effect_target_shade_pulse_start(pulse);
 
-    sound = (P8SoundFollower *)(heap + 0x169520);
-    effect_sound_follower_start(sound, &g_res_data, g_caster_sound_cmds, 1);
-    sound->target = -1;
-    effect_sound_follower_start((u8 *)sound + 0x60, &g_res_data, g_targets_sound_cmds, 2);
+    sound = RAINBOW_WORK->sounds;
+    effect_sound_follower_start(&sound->follower, &g_res_data, g_caster_sound_cmds, 1);
+    sound->follower.target = -1;
+    effect_sound_follower_start(&sound[1].follower, &g_res_data, g_targets_sound_cmds, 2);
 
     effect_motion_seq_init(-1, &g_motion_seq, g_caster_motion_cmds);
     task = effect_task_alloc(shape_draw_work_reset_packet);

@@ -10,31 +10,35 @@
 
 /* ---- positions ---- */
 
-/*   OPU_POS_DELTA(dst, a, b)              dst = b->pos - a->pos (four lanes)
- *   OPU_SET_TRANSLATION(m, sub)           fourth row of m = sub->pos
- *   OPU_LERP_BONES(sub, th, t, tmp)       sub->params[1].xyz = (th->mC0[0] + (th->mC0[1] - th->mC0[0]) * t) * 16
- *   OPU_VELOCITY_FROM_POINT(sub, p, k)    sub->velocity[1].xyz = (sub->pos - p) * k, k holds the bits of a float
+/*   OPU_POS_DELTA(dst, a, b)              dst.xyz = b->pos - a->pos, dst.w = 1
+ *                                         DEBT(REG): clobbers beyond the text: $3 (opu_local_etc)
+ *   OPU_SET_TRANSLATION(m, sub)           fourth row of m = (sub->pos.xyz, 1)
+ *   OPU_LERP_BONES(sub, th, t, tmp)       sub->params[1].xyz = (th->drawMatrix[0] + (th->drawMatrix[1] - th->drawMatrix[0]) * t) * 16
+ *   OPU_VELOCITY_FROM_POINT(sub, p)       sub->velocity[1].xyz = (sub->pos - p) * 16
  *   OPU_LENGTH_XYZ(th)                    result vector 1 .x = length of result vector 0 .xyz; y, z, w hold no useful value
  *   OPU_NORMALIZE_BASIS(m)                the xyz of rows 0-2 of m are divided by their length; their w is left over
+ *   OPU_COPY_RESULT_TO_POS(sub, th)       sub->pos.xyz = result vector 0 of th; stores 12 bytes
  *   OPU_LERP_POS(dst, a, b, t, h)         dst.xyz = a + (b - a) * t / 4096, dst.y += h (floats). Stores 12 bytes
- * The next ones store 12 bytes by way of w (u32), a variable of the caller:
- *   OPU_COPY_RESULT_TO_POS(sub, th, w)    sub->pos.xyz = result vector 0 of th
- *   OPU_ADD_PARAM_XYZ(sub, th, w)         sub->params[1].xyz += result vector 0 of th */
+ *   OPU_ADD_PARAM_XYZ(dst, sub, th)       dst->params[1].xyz = sub->params[1].xyz + result vector 0 of th; stores 12 bytes itself */
 #if VU0_ASM
 #define OPU_POS_DELTA(dst, a, b) \
-    __asm__ volatile("lqc2     $vf31, 0x90(%0)\n" \
+    __asm__ volatile("li       $2, 0x3F800000\n" \
+                     "lqc2     $vf31, 0x90(%0)\n" \
                      "lqc2     $vf30, 0x90(%1)\n" \
                      "vsub.xyzw $vf31, $vf30, $vf31\n" \
-                     "sqc2     $vf31, 0(%2)" \
+                     "sqc2     $vf31, 0(%2)\n" \
+                     "sw       $2, 0xC(%2)" \
                      : \
                      : "r"(a), "r"(b), "r"(dst) \
-                     : "memory")
+                     : "$2", "$3", "memory")
 #define OPU_SET_TRANSLATION(m, sub) \
-    __asm__ volatile("lqc2     $vf31, 0x90(%0)\n" \
-                     "sqc2     $vf31, 0x30(%1)" \
+    __asm__ volatile("li       $2, 0x3F800000\n" \
+                     "lqc2     $vf31, 0x90(%0)\n" \
+                     "sqc2     $vf31, 0x30(%1)\n" \
+                     "sw       $2, 0x3C(%1)" \
                      : \
                      : "r"(sub), "r"(m) \
-                     : "memory")
+                     : "$2", "memory")
 #define OPU_LERP_BONES(sub, th, t, tmp) \
     __asm__ volatile("lqc2 $vf24, 0xC0(%1)\n\t" \
                      "lqc2 $vf25, 0xD0(%1)\n\t" \
@@ -50,17 +54,18 @@
                      : "=&r"(tmp) \
                      : "r"(th), "f"(t), "r"(sub) \
                      : "$3", "memory")
-#define OPU_VELOCITY_FROM_POINT(sub, p, k) \
-    __asm__ volatile("qmtc2.ni %0, $vf28\n" \
-                     "lqc2     $vf31, 0(%1)\n" \
-                     "lqc2     $vf30, 0x90(%2)\n" \
-                     "lqc2     $vf29, 0x60(%2)\n" \
+#define OPU_VELOCITY_FROM_POINT(sub, p) \
+    __asm__ volatile("li       $2, 0x41800000\n" \
+                     "qmtc2.ni $2, $vf28\n" \
+                     "lqc2     $vf31, 0(%0)\n" \
+                     "lqc2     $vf30, 0x90(%1)\n" \
+                     "lqc2     $vf29, 0x60(%1)\n" \
                      "vsub.xyz $vf29, $vf30, $vf31\n" \
                      "vmulx.xyz $vf29, $vf29, $vf28x\n" \
-                     "sqc2     $vf29, 0x60(%2)" \
+                     "sqc2     $vf29, 0x60(%1)" \
                      : \
-                     : "r"(k), "r"(p), "r"(sub) \
-                     : "memory")
+                     : "r"(p), "r"(sub) \
+                     : "$2", "memory")
 #define OPU_LENGTH_XYZ(th) \
     __asm__ volatile("lqc2     $vf31, 0(%0)\n" \
                      "vmul.xyz $vf31, $vf31, $vf31\n" \
@@ -117,26 +122,29 @@
                      : \
                      : "r"(dst), "r"(a), "r"(b), "f"(t), "f"(h) \
                      : "$2", "$3", "$4", "memory")
-#define OPU_COPY_RESULT_TO_POS(sub, th, w) \
-    __asm__ volatile("lqc2     $vf31, 0(%2)\n\t" \
-                     "qmfc2.ni %0, $vf31\n\t" \
-                     "sd       %0, 0x90(%1)\n\t" \
-                     "pexew    %0, %0" \
-                     : "=&r"(w) \
-                     : "r"(sub), "r"(th) \
-                     : "memory"); \
-    *(u32 *)&(sub)->pos[2] = w
-#define OPU_ADD_PARAM_XYZ(sub, th, w) \
+#define OPU_COPY_RESULT_TO_POS(sub, th) \
+    { \
+        u64 _v; \
+        __asm__ volatile("lqc2     $vf31, 0(%2)\n\t" \
+                         "qmfc2.ni %0, $vf31\n\t" \
+                         "sd       %0, 0x90(%1)\n\t" \
+                         "pexew    %0, %0\n\t" \
+                         "sw       %0, 0x98(%1)" \
+                         : "=&r"(_v) \
+                         : "r"(sub), "r"(th) \
+                         : "memory"); \
+    }
+#define OPU_ADD_PARAM_XYZ(dst, sub, th) \
     __asm__ volatile("lqc2     $vf31, 0x40(%1)\n\t" \
                      "lqc2     $vf30, 0(%2)\n\t" \
                      "vadd.xyz $vf31, $vf30, $vf31\n\t" \
-                     "qmfc2.ni %0, $vf31\n\t" \
-                     "sd       %0, 0x40(%1)\n\t" \
-                     "pexew    %0, %0" \
-                     : "=&r"(w) \
-                     : "r"(sub), "r"(th) \
-                     : "memory"); \
-    *(u32 *)&(sub)->params[1].xyz[2] = w
+                     "qmfc2.ni $2, $vf31\n\t" \
+                     "sd       $2, 0x40(%0)\n\t" \
+                     "pexew    $2, $2\n\t" \
+                     "sw       $2, 0x48(%0)" \
+                     : \
+                     : "r"(dst), "r"(sub), "r"(th) \
+                     : "$2", "memory")
 #else
 static inline void vu0m_lerp_scaled(void *dst, const void *a, const void *b, float t, float k)
 {
@@ -161,17 +169,17 @@ static inline void vu0m_normalize_basis(void *m)
         vu0m_store3(row + i, vu0m_normalizev(vu0m_load(row + i)));
     }
 }
-#define OPU_POS_DELTA(dst, a, b) vu0m_sub(dst, (b)->pos, (a)->pos, 4)
-#define OPU_SET_TRANSLATION(m, sub) vu0m_copy((u8 *)(m) + 0x30, (sub)->pos)
-#define OPU_LERP_BONES(sub, th, t, tmp) vu0m_lerp_scaled((sub)->params[1].xyz, (th)->mC0[0], (th)->mC0[1], t, 16.0f)
-#define OPU_VELOCITY_FROM_POINT(sub, p, k) \
-    vu0m_store3((sub)->velocity[1].xyz, vu0m_scalev(vu0m_subv(vu0m_load((sub)->pos), vu0m_load(p), 3), VU0M_RAW(k), 3))
+#define OPU_POS_DELTA(dst, a, b) (vu0m_sub(dst, (b)->pos, (a)->pos, 3), ((float *)(dst))[3] = 1.0f)
+#define OPU_SET_TRANSLATION(m, sub) (vu0m_copy((u8 *)(m) + 0x30, (sub)->pos), ((float *)(m))[15] = 1.0f)
+#define OPU_LERP_BONES(sub, th, t, tmp) vu0m_lerp_scaled((sub)->params[1].xyz, (th)->drawMatrix[0], (th)->drawMatrix[1], t, 16.0f)
+#define OPU_VELOCITY_FROM_POINT(sub, p) \
+    vu0m_store3((sub)->velocity[1].xyz, vu0m_scalev(vu0m_subv(vu0m_load((sub)->pos), vu0m_load(p), 3), 16.0f, 3))
 #define OPU_LENGTH_XYZ(th) ((th)->result.vectors[1].x = vu0m_len3v(vu0m_load(&(th)->result)))
 #define OPU_NORMALIZE_BASIS(m) vu0m_normalize_basis(m)
 #define OPU_LERP_POS(dst, a, b, t, h) vu0m_lerp_pos(dst, a, b, t, h, 1.0f / 4096.0f)
-#define OPU_COPY_RESULT_TO_POS(sub, th, w) vu0m_store3((sub)->pos, vu0m_load(&(th)->result))
-#define OPU_ADD_PARAM_XYZ(sub, th, w) \
-    vu0m_store3((sub)->params[1].xyz, vu0m_addv(vu0m_load(&(th)->result), vu0m_load(&(sub)->params[1]), 3))
+#define OPU_COPY_RESULT_TO_POS(sub, th) vu0m_store3((sub)->pos, vu0m_load(&(th)->result))
+#define OPU_ADD_PARAM_XYZ(dst, sub, th) \
+    vu0m_store3((dst)->params[1].xyz, vu0m_addv(vu0m_load(&(th)->result), vu0m_load(&(sub)->params[1]), 3))
 #endif
 
 /* ---- plain copies ---- */

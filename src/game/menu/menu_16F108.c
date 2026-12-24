@@ -5,14 +5,14 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-void *Kernel_GetItemName(int text_id)
+void *Kernel_GetItemName(int item)
 {
-    u8 *base;
-    BattleItemData *table;
-    if (text_id == 0) return g_KernelEmptyText;
-    table = MsGetRomItem(text_id, &base);
-    base += table->action.name.parts[0].offset;
-    return base;
+    u8 *text;
+    BattleItemData *data;
+    if (item == 0) return g_KernelEmptyText;
+    data = MsGetRomItem(item, &text);
+    text += data->action.name.parts[0].offset;
+    return text;
 }
 
 void *KernelSlotItemName_8c(int i) {

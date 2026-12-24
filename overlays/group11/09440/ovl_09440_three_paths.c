@@ -10,7 +10,7 @@ void banishing_blade_three_paths_start(void)
     void *shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 3);
     float angle;
     CurvedPath *path;
-    PathTask *task;
+    P8Task *task;
     int delay, i;
 
     rotation[0] = 0.0f;
@@ -119,15 +119,15 @@ void banishing_blade_three_paths_start(void)
         }
         copyPathPoint(path->spline.endCopy[0], path->spline.control[4]);
         copyPathPoint(path->spline.endCopy[1], path->spline.control[4]);
-        animated_trail_init(path->sprite, shape, path->startCopy);
-        path->intensity = 64;
+        animated_trail_init(&path->trail, shape, path->startCopy);
+        path->trail.steps = 64;
         path->spline.delay = delay;
-        path->scale = 0.5f;
-        path->color[0] = path->color[1] = path->color[2] = path->color[3] = 64;
+        path->trail.spacing = 0.5f;
+        path->trail.startColor.rgba[0] = path->trail.startColor.rgba[1] = path->trail.startColor.rgba[2] = path->trail.startColor.rgba[3] = 64;
         path->spline.frames = 50;
         path->spline.mode = 2;
         task = effect_task_alloc(banishing_blade_path_task);
-        task->work = path;
+        task->arg.work = path;
         effect_task_enqueue(task);
     }
 }

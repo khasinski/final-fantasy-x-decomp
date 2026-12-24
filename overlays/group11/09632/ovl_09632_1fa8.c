@@ -9,19 +9,19 @@ extern void yiSetBackColor(int *);
 
 void yojimbo_summon_portal_open_start(void)
 {
-    int arr[4];
-    YojimboScene *s = g_scene_work;
-    FadeActor *portal = &s->parts[8];
+    int color[4];
+    YojimboScene *scene = g_scene_work;
+    FadeActor *portal = &scene->parts[8];
     ColorTrack *flash;
 
     particle_mgr_start(g_particle_mgr, portal, 8, 0, 0, 0, 0.01f);
-    MMI_COPY_VEC_A3(portal->position, s->origin);
+    MMI_COPY_VEC_A3(portal->position, scene->origin);
 
     portal->rotation[0] = -1.5707963705062866f;
-    portal->rotation[1] = s->yaw;
+    portal->rotation[1] = scene->yaw;
     portal->position[1] -= 30.0f;
 
-    flash = &s->portalFlash;
+    flash = &scene->portalFlash;
     flash->end[3] = 64;
     flash->delay = 130;
     flash->blend = 68;
@@ -35,9 +35,9 @@ void yojimbo_summon_portal_open_start(void)
     flash->fix = 0;
     effect_color_flash_start(flash, 20);
 
-    arr[0] = 0;
-    arr[3] = 128;
-    arr[1] = 0;
-    arr[2] = 0;
-    yiSetBackColor(arr);
+    color[0] = 0;
+    color[3] = 128;
+    color[1] = 0;
+    color[2] = 0;
+    yiSetBackColor(color);
 }

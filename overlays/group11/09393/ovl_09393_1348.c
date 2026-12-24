@@ -64,27 +64,19 @@ void hellbiter_bite_strike_task(Task09393 *t)
         int slot;
         int chr;
         int slot4;
-        /* DEBT(REG): Keep tgt in $22 to avoid an extra move. */
-        register int tgt __asm__("$22");
         int idx;
-        int fp_tgt;
         void *cb;
         idx = t->b17;
-        {
-            int c304 = 304;
-            ctx = (P8PObj *)((u8 *)w->ctxA + idx * c304);
-        }
+        ctx = &w->ctxA[idx];
         slot = t->b16;
         chr = t->b15;
         slot4 = slot << 4;
-        tgt = slot + 3;
-        fp_tgt = tgt;
 
         particle_mgr_start(g_particle_mgr, ctx, 2, 2, 0.1f, 0, 0);
         ctx->rot.v.y = w->unk1A14;
         ctx->on_tick = hellbiter_snap_par_to_head_cb;
         ctx->param.chr = chr;
-        effect_target_get_pos(tgt, (u8 *)w->unk19E0 + slot4, 3);
+        effect_target_get_pos(slot + 3, (u8 *)w->unk19E0 + slot4, 3);
 
         vec[1] = 0.0f;
         flip = rand() & 1;
@@ -111,10 +103,10 @@ void hellbiter_bite_strike_task(Task09393 *t)
         effect_target_make_scale_rot_mtx(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
         effect_target_set_hide_effect(chr, 0);
 
-        owner = effect_target_get_chr_id(tgt);
+        owner = effect_target_get_chr_id(slot + 3);
         if (idx < 3) {
             if (flip == 0) {
-                owner = fp_tgt;
+                owner = slot + 3;
                 cb = hellbiter_trigger_hit_motion_cb;
             } else {
                 cb = particle_apply_hit_motion_only;
@@ -124,13 +116,10 @@ void hellbiter_bite_strike_task(Task09393 *t)
         }
 
         sc = (op_random(0.2f) + 1.0f) * 0.13f;
-        {
-            int off = idx * 304;
-            ctx = (P8PObj *)((u8 *)w->ctxB + off);
-        }
+        ctx = &w->ctxB[idx];
         particle_mgr_start(g_particle_mgr, ctx, 0, 6, sc, 0, cb);
         ctx->rot.v.y = w->unk1A14;
-        effect_target_get_pos(tgt, ctx->trans.f, 3);
+        effect_target_get_pos(slot + 3, ctx->trans.f, 3);
         ctx->trans.f[1] -= 10.0f;
         ctx->param.chr = owner;
         buf = w->unk1AE0[idx];

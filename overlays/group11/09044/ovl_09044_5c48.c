@@ -39,8 +39,8 @@ u8 *opus_cmd_md_band_spawn(ScriptThread *ctx, u8 *cmd)
         obj = opus_no_get(pool, sub, *(s16 *)(cmd + 2));
         list = opps_mdc_init(work, ctx, pool, sub, *(s16 *)(cmd + 4));
         opps_mdc_point4_init(work, ctx, pool, sub, (s16 *)(cmd + 4));
-        pC0 = ctx->mC0;
-        p80 = ctx->m80;
+        pC0 = ctx->drawMatrix;
+        p80 = ctx->modelMatrix;
         work->lightLevel = 0;
         work->baseLevel = 0x80;
         work->uv.packed = 0;
@@ -50,7 +50,7 @@ u8 *opus_cmd_md_band_spawn(ScriptThread *ctx, u8 *cmd)
         sub->a8.operands[1] = 0;
         work->color.packed = color;
         tmp = opus_local_get(ctx, sub);
-        op_mul_m(m1, ctx->m2C0, tmp);
+        op_mul_m(m1, ctx->screenMatrix, tmp);
         opus_rt_m_chara(m2, sub->characterId, 256.0f, sub->params, position, ctx->inBattle);
         MMI_SQ_ZERO(0, ctx);
         opus_rt_m_chara(m3, sub->characterId, 256.0f, &ctx->result.values[0][1], position, ctx->inBattle);

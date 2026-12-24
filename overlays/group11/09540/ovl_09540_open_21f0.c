@@ -34,7 +34,7 @@ int kilika_port_ripple_init(Slot80 *p)
         float one;
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
-        s = 0.209500998f;
+        s = 0.209501f;
         one = 1.0f;
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
         p->pose.scale[3] = one;

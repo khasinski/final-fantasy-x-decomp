@@ -46,7 +46,7 @@ void opu_main_host(int id_, int chr_)
     g_OpActiveThread = th;
     res = g_OpusPools[id];
     O4_M_COPY(th->localMatrix, g_OpCameraMatrix);
-    O4_M_COPY(th->m2C0, g_OpScreenMatrix);
+    O4_M_COPY(th->screenMatrix, g_OpScreenMatrix);
     pool = &th->pool;
     OPUS_POOL_COPY(pool, res);
     MMI_SQ_ZERO(0, &th->yieldTicks);
@@ -422,91 +422,88 @@ u16 *opu_gw(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
+/* An empty statement between equal returns: without it the compiler joins them into one, which the original does not do.
+ * One jump to a common return at the end (goto) gives the same code. */
+#define OPUS_SEPARATE_RETURN() __asm__("")
+
+/* Compares two float slots, or a slot and an immediate. The result decides between the next instruction and a jump by
+ * the offset in the second halfword, which counts from the start of the instruction. */
+u16 *opu_float_cmp(ScriptThread *th, u16 *pc)
 {
-    u8 *pc = (u8 *)instruction;
-    u8 *p = pc;
     int flags = th->flags;
-    u8 *orig_pc = p;
+    u16 *start = pc;
     ScriptSub *sub;
-    s32 step;
+    int step; /* length of the instruction without the slot number, in bytes */
     float a;
     float b;
 
     if (flags & 0x400) {
-        s32 no;
-        __asm__("" : "+r"(p), "+r"(th));
-        no = *(s16 *)(p + 4);
+        s16 no = pc[2];
+
+        pc += 1;
         sub = opus_no_get(&th->pool, th->sub, no);
-        p += 2;
         flags = th->flags;
     } else {
         sub = th->sub;
     }
     if (flags & 0x800) {
         step = 6;
-        a = *OPUS_FLOAT_AT(sub, p[4]);
-        b = *OPUS_FLOAT_AT(sub, p[5]);
+        a = *OPUS_FLOAT_AT(sub, ((u8 *)pc)[4]);
+        b = *OPUS_FLOAT_AT(sub, ((u8 *)pc)[5]);
     } else {
         step = 8;
-        b = (float)*(s16 *)(p + 6);
-        a = *OPUS_FLOAT_AT(sub, *(u16 *)(p + 4));
+        b = (float)(s16)pc[3];
+        a = *OPUS_FLOAT_AT(sub, pc[2]);
     }
     switch (flags & 0xF000) {
-    case 0x0000: {
-        register u8 *ret __asm__("$2");
-        MIPS_SET_ISA3();
+    case 0x0000:
         if (a != b) {
             break;
         }
-        ret = p + step;
-        MIPS_SET_ISA4();
-        return (u16 *)ret;
-    }
+        return (u16 *)((u8 *)pc + step);
     case 0x1000:
         if (a == b) {
             break;
         }
-        __asm__("");
-        return (u16 *)(p + step);
+        OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
+        return (u16 *)((u8 *)pc + step);
     case 0x2000:
-        MIPS_SET_ISA3();
         if (a <= b) {
             break;
         }
-        MIPS_SET_ISA4();
-        return (u16 *)(p + step);
+        OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
+        return (u16 *)((u8 *)pc + step);
     case 0x3000:
         if (a < b) {
             break;
         }
-        return (u16 *)(p + step);
+        OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
+        return (u16 *)((u8 *)pc + step);
     case 0x4000:
-        MIPS_SET_ISA3();
         if (a >= b) {
             break;
         }
-        MIPS_SET_ISA4();
-        return (u16 *)(p + step);
+        OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
+        return (u16 *)((u8 *)pc + step);
     case 0x5000:
-        MIPS_SET_ISA3();
-        if (!(a > b)) {
-            return (u16 *)(p + step);
+        if (a > b) {
+            break;
         }
-        MIPS_SET_ISA4();
-        break;
+        return (u16 *)((u8 *)pc + step);
     }
     {
-        int back = flags & 0x400;
+        int moved = flags & 0x400;
+
         if (flags & 0x200) {
             th->yieldTicks = 1;
-            if (back) {
-                return (u16 *)(p - 2);
+            if (moved) {
+                return pc - 1;
             }
-            return (u16 *)p;
+            return pc;
         }
     }
-    return (u16 *)(orig_pc + *(s16 *)(orig_pc + 2));
+    pc = (u16 *)((u8 *)start + (s16)start[1]);
+    return pc;
 }
 
 int MsGetDamageInfo(int a, int b, int *x, int *y, int *z);
@@ -519,6 +516,8 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
     s32 off = ((u8 *)pc)[2];
     float *dp = OPUS_FLOAT_AT(sub, off);
     s32 val;
+    float value;
+    float lower;
     float range; /* 0x1000: the random range; 0x4000: the upper bound */
 
     switch (op) {
@@ -552,25 +551,19 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         }
         *dp = (float)val;
         break;
-    case 0x4000: {
-        register s32 lo_i __asm__("$3") = (s16)pc[2]; /* DEBT(REG): Load the lower bound in v1 before conversion. */
-        float cur = *dp;
-        float lo = (float)lo_i;
-
-        __asm__(""); /* DEBT(ORDER): Read the current value and lower bound before the upper bound. */
-        range = (float)(s16)pc[3];
-        MIPS_SET_ISA3(); /* DEBT(ORDER): Keep the original MIPS III floating point comparisons. */
-        if (cur < lo) {
-            cur = lo;
+    case 0x4000:
+        value = *dp;
+        lower = (s16)pc[2];
+        range = (s16)pc[3];
+        if (value < lower) {
+            value = lower;
         }
-        if (cur > range) {
-            cur = range;
+        if (value > range) {
+            value = range;
         }
-        MIPS_SET_ISA4(); /* DEBT(ORDER): Restore the translation unit ISA after the clamp. */
-        *dp = cur;
+        *dp = value;
         pc += 4;
         break;
-    }
     }
     return pc;
 }
@@ -1006,9 +999,7 @@ float opus_cscale_get(int id, int live)
         a = T6_INTCALL(Ch_GetFixHeight, chr);
         b = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(chr);
     }
-    MIPS_SET_ISA3();
     m = a < b ? b : a;
-    MIPS_SET_ISA4();
     return m / 18.0f;
 }
 

@@ -8,10 +8,7 @@
  * The field names are guessed from their use. */
 typedef struct {
     u8 pad000[0x260];
-    int w260;                   /* 0x260: only cleared */
-    float yaw;                  /* 0x264: of the boss */
-    int w268;                   /* 0x268: only cleared */
-    int w26C;                   /* 0x26C: only cleared */
+    P8Vec rotation;             /* 0x260: of the boss, only y is used */
     P8Vec position;             /* 0x270: of the boss */
     ColorTrack flash;           /* 0x280 */
     u8 pad320[0x290];

@@ -7,15 +7,15 @@ void zanmato_screen_overlay_sync_cam(P8PObj *particle)
 {
     u8 screen_mtx[0x40];
     u8 camera_mtx[0x40];
-    float v[4];
+    float offset[4];
     P8Vec *basis = particle->basis.mtx;
 
     effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
     sceVu0InversMatrix(basis, camera_mtx);
-    v[0] = 0.0f;
-    v[1] = 0.0f;
-    v[2] = 5.0f;
-    v[3] = 1.0f;
-    sceVu0ApplyMatrix(particle->trans.f, basis, v);
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[2] = 5.0f;
+    offset[3] = 1.0f;
+    sceVu0ApplyMatrix(particle->trans.f, basis, offset);
     particle->trans.v.w = 1.0f;
 }

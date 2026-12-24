@@ -2,10 +2,10 @@
 
 #include "ovl_resident.h"
 extern struct Chr *g_reaper_chr;
-extern u8 D_01B00720;
+extern u8 g_reaper_motion_cmds;
 extern float g_reaper_scale;
-extern float D_01B00A30[4];
-extern float D_01B00A40[4];
+extern float g_reaper_anchor_rot[4];
+extern float g_reaper_anchor_scale[4];
 extern int g_reaper_fade_done;
 extern u8 g_reaper_motion_seq;
 
@@ -14,12 +14,12 @@ struct Chr;
 
 #define SHARED_FN reaper_chr_init
 #define SHARED_S1 g_reaper_fade_done
-#define SHARED_S2 D_01B00A40
+#define SHARED_S2 g_reaper_anchor_scale
 #define SHARED_S3 g_reaper_scale
-#define SHARED_S4 D_01B00A30
+#define SHARED_S4 g_reaper_anchor_rot
 #define SHARED_S5 effect_sys_motion_seq_init
 #define SHARED_S6 g_reaper_motion_seq
-#define SHARED_S7 D_01B00720
+#define SHARED_S7 g_reaper_motion_cmds
 #include "shared/func_01B04540_09487.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

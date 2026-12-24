@@ -8,12 +8,12 @@ void particle_mgr_free(void *a0, void *a1);
 
 void dark_hellfire_slab_emitter_stop(void)
 {
-    ParticleScene9607 *s1 = g_scene_work;
+    ParticleScene9607 *scene = g_scene_work;
 
-    if (s1->updateTask != 0) {
-        effect_task_free(s1->updateTask);
-        s1->updateTask = 0;
+    if (scene->updateTask != 0) {
+        effect_task_free(scene->updateTask);
+        scene->updateTask = 0;
     }
-    particle_mgr_free(g_particle_mgr, &s1->sourceModel);
-    particle_mgr_free(g_particle_mgr, &s1->model);
+    particle_mgr_free(g_particle_mgr, &scene->sourceModel);
+    particle_mgr_free(g_particle_mgr, &scene->model);
 }

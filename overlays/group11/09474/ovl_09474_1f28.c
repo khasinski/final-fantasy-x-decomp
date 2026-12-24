@@ -3,8 +3,8 @@
 
 extern void *g_yuna_mdc;
 
-void *effect_target_get_handle(int a0);
-void effect_target_set_texture_base(int a0, int a1, int a2);
+void *effect_target_get_handle(int target);
+void effect_target_set_texture_base(int target, int image, int clut);
 void *Sg_PacketGetPtr(void);
 struct Chr;
 
