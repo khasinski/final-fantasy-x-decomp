@@ -209,6 +209,16 @@ void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
     cue->model = model;
 }
 
+/* Offset from a model to data outside of it. The field has 32 bits as in the file: a 64-bit host must keep characters and
+ * model copies within 2 GB of each other, otherwise it stops here. */
+static inline s32 omdOffsetTo(const OmdH *model, sptr address)
+{
+    sptr offset = address - (sptr)model;
+
+    HOST_ONLY(if (offset != (s32)offset) __builtin_trap();)
+    return offset;
+}
+
 /* Sets the vertex, normal and matrix pointers of all noted copies to those that the characters have now */
 void op_mdc_mem_transfer(void)
 {
@@ -227,8 +237,8 @@ void op_mdc_mem_transfer(void)
             int j;
             for (j = 0; j < model->count; j++, entry++) {
                 OmdH *packet = mdcModel(entry);
-                packet->va = (s32)(Ch_ModelGetVtexPtr(chr, entry->model_idx) - (sptr)packet);
-                packet->na = (s32)(Ch_ModelGetNromPtr(chr, entry->model_idx) - (sptr)packet);
+                packet->va = omdOffsetTo(packet, Ch_ModelGetVtexPtr(chr, entry->model_idx));
+                packet->na = omdOffsetTo(packet, Ch_ModelGetNromPtr(chr, entry->model_idx));
                 entry->mat = Ch_ModelGetBaseMatrix(chr, entry->model_idx, 0);
             }
         }
@@ -2822,8 +2832,8 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     for (k = 0; k < i; k++, entry++) {
         OmdH *model = mdcModel(entry);
 
-        model->va = Ch_ModelGetVtexPtr(chr2, k) - (sptr)model;
-        model->na = Ch_ModelGetNromPtr(chr2, k) - (sptr)model;
+        model->va = omdOffsetTo(model, Ch_ModelGetVtexPtr(chr2, k));
+        model->na = omdOffsetTo(model, Ch_ModelGetNromPtr(chr2, k));
     }
     opus_chara_root_m_get(rootMatrix, chr);
     part = work->parts;
