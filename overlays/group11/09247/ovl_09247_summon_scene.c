@@ -20,7 +20,7 @@ extern u8 g_target_ids[], g_root_pos[], g_ego_unit_scale[], g_root_rot[], g_root
 extern EgoStdMat g_scene_mats[3];
 extern EgoNdPart g_meteor_part;
 extern EgoSe g_scene_ses[3];
-extern EgoTgts g_battle_chrs;
+extern EgoChrs g_battle_chrs;
 extern EgoChr g_caster_ego_chr;
 extern EgoIVec g_meteor_rot;
 extern MeteorRockSlot g_rocks[16];
@@ -49,7 +49,7 @@ DEF_CALL2(EgoShake_init)
 DEF_CALL2(EgoBgVal_init)
 DEF_CALL2(EgoFlash_init)
 
-static __inline__ void start_group(EgoTgts *group, void *parent, int actor, int mode)
+static __inline__ void start_group(EgoChrs *group, void *parent, int actor, int mode)
 {
     Word_09150 m[4];
     m[0].p = group;
@@ -150,7 +150,7 @@ static __inline__ void restore_light(ModelLight *light, int mode, float rate, fl
     EgoBgVal_start_fade_with_threshold(m);
 }
 
-static __inline__ void start_actor_group(void *node, void *parent, EgoChr *actor, EgoTgts *group, int alpha)
+static __inline__ void start_actor_group(void *node, void *parent, EgoChr *actor, EgoChrs *group, int alpha)
 {
     Word_09150 m[5];
     m[0].p = node;
@@ -238,7 +238,7 @@ static __inline__ void calc_center(float *dst)
 void meteor_scene_task(EgoTaskCall *update)
 {
     MeteorScene *s = update->context;
-    EgoTgts *group = &g_battle_chrs;
+    EgoChrs *group = &g_battle_chrs;
     ColorTransition *flash = &g_screen_flash;
     int i, j;
     EgoInt4 *angle;

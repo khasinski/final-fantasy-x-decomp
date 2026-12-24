@@ -7,13 +7,13 @@ void EgoChrDraw_init(void *raw) {
         EgoChrDrawNode *node;
         EgoNode *parent;
         EgoChr *caster;
-        EgoTgts *group;
+        EgoChrs *group;
         s32 situation;
     } *arg = raw;
     EgoChrDrawNode *node = arg->node;
     EgoNode *parent = arg->parent;
     EgoChr *a;
-    EgoTgts *b;
+    EgoChrs *b;
     s32 c;
 
     node->node.klass = &g_ego_chr_draw_class;

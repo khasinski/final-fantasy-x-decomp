@@ -2,7 +2,7 @@
 #define OVL_09247_SCENE_H
 
 #include "particle_node.h"
-#include "ego_tgts.h"
+#include "ego_chrs.h"
 #include "ego_objects.h"
 
 typedef struct MeteorDecalWork {
@@ -63,7 +63,7 @@ typedef struct MeteorScene {
 typedef struct EgoChrDrawNode {
     EgoNode node;               /* 0x00 */
     EgoChr *caster;             /* 0x1C */
-    EgoTgts *group;             /* 0x20 */
+    EgoChrs *group;             /* 0x20 */
     s32 situation;              /* 0x24 */
     int flags;                  /* 0x28 */
 } EgoChrDrawNode;

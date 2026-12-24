@@ -7,7 +7,7 @@ extern u8 g_target_ids;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
-extern EgoTgts g_battle_chrs;
+extern EgoChrs g_battle_chrs;
 extern EgoShake g_screen_shake;
 extern EgoIVec g_launch_part_rot;
 extern EgoIVec g_hit_part_rot;
@@ -31,7 +31,7 @@ int MsCheckChrDisableJump(s32);
 int MsSetDamage(int a, int v, int z);
 
 void heave_build_ground_omd(void *, EgoVec *, EgoIVec *);
-void heave_launch_start(HeaveLaunchWork *, EgoChr *, EgoTgts *, EgoChr *);
+void heave_launch_start(HeaveLaunchWork *, EgoChr *, EgoChrs *, EgoChr *);
 void EgoShake_init(void *);
 void effect_clear_screen_offset(void *);
 void EgoNode_detach(void *);
@@ -72,9 +72,9 @@ static __inline__ void call_5fe8(EgoChr *p)
     func_01B05FE8(&m);
 }
 
-static __inline__ void call_chrs_init(EgoTgts *chrs, EgoNode *parent, s32 id, s32 flags)
+static __inline__ void call_chrs_init(EgoChrs *chrs, EgoNode *parent, s32 id, s32 flags)
 {
-    struct { EgoTgts *chrs; EgoNode *parent; s32 id; s32 flags; } m;
+    struct { EgoChrs *chrs; EgoNode *parent; s32 id; s32 flags; } m;
     m.parent = parent;
     m.id = id;
     m.flags = flags;
@@ -162,7 +162,7 @@ static __inline__ void call_5ed8(EgoChr *chr, EgoInt4 *out)
 void heave_scene_task(EgoTaskCall *arg)
 {
     HeaveScene *ctx = arg->context;
-    EgoTgts *pA90 = &g_battle_chrs;
+    EgoChrs *pA90 = &g_battle_chrs;
     s32 i;
 
 retry:

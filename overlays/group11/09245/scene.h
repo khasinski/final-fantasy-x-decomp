@@ -1,7 +1,7 @@
 #ifndef OVL_09245_SCENE_H
 #define OVL_09245_SCENE_H
 
-#include "ego_tgts.h"
+#include "ego_chrs.h"
 #include "ego_objects.h"
 
 typedef struct HeaveTaskTagSlot {
@@ -15,7 +15,7 @@ typedef struct HeaveLaunchWork {
     u32 state;                  /* 0x18 */
     EgoChr *target;             /* 0x1C */
     EgoChr *caster;             /* 0x20 */
-    EgoTgts *targets;           /* 0x24 */
+    EgoChrs *targets;           /* 0x24 */
     float f28;                  /* 0x28 */
     float f2C;                  /* 0x2C */
     float f30;                  /* 0x30 */

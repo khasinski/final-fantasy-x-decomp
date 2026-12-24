@@ -1,17 +1,10 @@
-#include "ego.h"
-
-typedef struct {
-    EgoTask task;
-    unsigned int state;
-    u8 pad1C[0x20];
-    int timer;
-} Ovl9316Ctx;
+#include "scene.h"
 
 extern void EgoListItm_unlink(EgoListItm **);
 
 void leaping_swing_delay_task(EgoTaskCall *arg)
 {
-    Ovl9316Ctx *ctx = (Ovl9316Ctx *)arg->context;
+    LeapingSwingDelayWork *ctx = (LeapingSwingDelayWork *)arg->context;
     EgoListItm *m_end;
 
 top:

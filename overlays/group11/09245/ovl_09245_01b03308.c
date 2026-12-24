@@ -49,7 +49,7 @@ static __inline__ void call_EgoChr_set_draw_situation_thunk(void *a, u8 b)
     EgoChr_set_draw_situation_thunk(&m);
 }
 
-void heave_launch_start(HeaveLaunchWork *a0, EgoChr *a1, EgoTgts *a2, EgoChr *a3)
+void heave_launch_start(HeaveLaunchWork *a0, EgoChr *a1, EgoChrs *a2, EgoChr *a3)
 {
     s32 i;
 
