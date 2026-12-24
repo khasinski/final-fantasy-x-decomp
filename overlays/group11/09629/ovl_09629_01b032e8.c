@@ -10,8 +10,8 @@ typedef struct Obj32E8 {
     u32 flags68;              /* 0x68 (104) */
 } Obj32E8;
 
-extern u8 g_sym_0780[];
-extern u8 g_sym_0810[];
+extern u8 g_root_pos[];
+extern u8 g_root_mat[];
 extern u8 g_sym_0a38[];
 extern u8 draws_sword_aura_fp_task[];
 
@@ -36,19 +36,19 @@ void draws_sword_aura_fp_start(Obj32E8 *a0)
         void **q = msg2;
         void *v = g_ptr_0618;
         q[1] = g_sym_0a38;
-        q[2] = g_sym_0810;
-        q[3] = g_sym_0780;
+        q[2] = g_root_mat;
+        q[3] = g_root_pos;
         msg2[4] = v;
         q[5] = (void *)1;
         msg2[0] = a0->sub3C;
-        func_01B0B830(q);
+        EgoSe_init(q);
     }
 
     a0->flags68 |= 6;
 
     msg[0] = a0->sub3C;
     msg[1] = 0;
-    func_01B0B7F8(msg);
+    EgoSe_start_thunk(msg);
 
     a0->w18 = 0;
 }

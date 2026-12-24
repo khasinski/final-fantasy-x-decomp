@@ -17,7 +17,7 @@ extern u64 g_GsEnvFrameEntry;
 void op_init_draw(void)
 {
     ops_init_draw_work();
-    func_002B1F88();
+    op_init_draw_stub();
     ops_init_spr();
 }
 
@@ -48,7 +48,7 @@ extern DmaChannel *g_OpDmaVif1;
 extern DmaChannel *g_OpDmaFromSpr;
 extern DmaChannel *g_OpDmaToSpr;
 extern u32 g_OpInitDrawColor;
-extern float D_006F2E50[4];
+extern float g_OpInitOneVec[4];
 
 void ops_init_draw_work(void)
 {
@@ -76,17 +76,17 @@ void ops_init_draw_work(void)
     g_OpDmaFromSpr = sceDmaGetChan(8);
     g_OpDmaToSpr = sceDmaGetChan(9);
     g_OpInitDrawColor = 0x80808080;
-    D_006F2E50[3] = 1.0f;
-    D_006F2E50[2] = 1.0f;
-    D_006F2E50[1] = 1.0f;
-    D_006F2E50[0] = 1.0f;
+    g_OpInitOneVec[3] = 1.0f;
+    g_OpInitOneVec[2] = 1.0f;
+    g_OpInitOneVec[1] = 1.0f;
+    g_OpInitOneVec[0] = 1.0f;
     for (i = 0; i < OP_TIMED_CAPACITY; i++) {
         g_OpTimedActiveIds[i] = -1;
         g_OpTimedCallbacks[i].fn = 0;
     }
 }
 
-void func_002B1F88(void) {
+void op_init_draw_stub(void) {
 }
 
 static inline void initGsEnvRegisters(GsEnvPacket *dst, const SgDrawEnv *src)
@@ -169,10 +169,10 @@ void op_gs1_transfer(void)
     buf[8] = s->texa.quad;
     buf[9] = s->clamp.quad;
     buf[10] = s->fogcol.quad;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void op_random_seed(void)
@@ -237,7 +237,7 @@ void op_vram_clear(s32 x0, s32 n)
     }
     for (i = 0; i < n / 32; i++) {
         s32 j;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         p = buf + 0x110;
         for (j = 0; j < 8; j++) {
             /* DEBT(REG): the tag words are rebuilt in $4 on every iteration (not hoisted) */
@@ -265,7 +265,7 @@ void op_vram_clear(s32 x0, s32 n)
         *(u32 *)p = k0;
         OP_GIF_DMA_KICK(buf);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(0xC00);
 }
 
@@ -318,7 +318,7 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         u8 *q;
         register s32 j __asm__("$3"); /* DEBT(REG) */
         u32 k;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         q = buf + 0x110;
         for (j = 7; j >= 0; j--) {
             MMI_SQ_ZERO(0, q);
@@ -344,7 +344,7 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         *(u32 *)q = k;
         OP_GIF_DMA_KICK(buf);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(0xC00);
 }
 
@@ -382,9 +382,9 @@ void op_texflush(void)
     p[3] = 0xEUL;
     p[4] = 0;
     p[5] = 0x3FUL;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(0x100);
 }
 
@@ -397,28 +397,28 @@ void op_ot_draw(void) {
     temp_18 = *(volatile s32 *)0x10000000 & 0xFFFF; /* volatile: EE T0_COUNT (HW MMIO) */
     op_et_tex_load();
     op_tex_pool_load();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketMain);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     pppCallbackListRun(&g_pppOtList);
     op_func_after_ot3d_run();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketAfterPpp);
-    if (D_00703FF0.b[7] != 0) {
+    if (g_OpSysFlags.b[7] != 0) {
         op_wot_chain_init();
     }
     EE_PROTO(int (*)(), op_func_before_wot_run)();
-    if (D_00703FF0.b[7] != 0) {
-        func_002DA610(0, 0);
+    if (g_OpSysFlags.b[7] != 0) {
+        sceGsSyncPath(0, 0);
         FlushCache(0);
         sceDmaSend(g_OpDmaGif, g_OpWotBucket);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     EE_PROTO(int (*)(), op_func_final_run)();
     g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }

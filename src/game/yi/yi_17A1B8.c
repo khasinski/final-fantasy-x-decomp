@@ -14,7 +14,7 @@ void yiDumpVu1Mem(void)
     u32 *p = (u32 *)0x1100C000;
     u32 i;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSyncV(0);
     for (i = 0; i < 0x400; i++) {
         printf(g_YiDumpVu1AddrFmt, i, i);
@@ -33,7 +33,7 @@ void yiDumpVu1Code(void)
     u32 *p = (u32 *)0x11008000;
     u32 i;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSyncV(0);
     for (i = 0; i < 0x800; i++) {
         printf(g_YiDumpVu1AddrFmt, i, i);

@@ -32,14 +32,14 @@ typedef struct {
     u32 p0C;
 } Arg2A40;
 
-extern EgoClass D_01B01508; /* EgoChrOvr */
+extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 
 void EgoChrOvr_init(Arg2A40 *a)
 {
     EgoChrOvr *a2 = a->obj;
     EgoChrOvr *a1 = a->parent;
 
-    a2->klass = &D_01B01508;
+    a2->klass = &g_ego_chr_ovr_class;
     a2->b1A = 0xFF;
     a2->head = a2;
     a2->tail = a2;

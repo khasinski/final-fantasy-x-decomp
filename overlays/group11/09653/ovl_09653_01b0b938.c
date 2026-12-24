@@ -15,103 +15,103 @@ extern int MsGetSummonerNum(int);
 void thors_hammer_short_scene_task(EgoTaskCall *call)
 {
     EgoFloat4 unused[5]; /* DEBT(PADDING): 80 bytes of the stack, nothing uses them */
-    EgoStdMat *impactMat = &D_01B077C0[5];
-    EgoVec *chargeScale = &D_01B07280[0];
-    BlurNode *blur = &D_01B06E40;
-    struct Pool *pool = &D_01B00D80;
-    EgoVec *leftPos = &D_01B07280[5];
-    EgoNdPart *impactPart = &D_01B08CC0[5];
-    EgoVec *handScale = &D_01B07280[7];
+    EgoStdMat *impactMat = &g_scene_mats[5];
+    EgoVec *chargeScale = &g_scene_vecs[0];
+    BlurNode *blur = &g_screen_blur;
+    struct Pool *pool = &g_main_arc_pool;
+    EgoVec *leftPos = &g_scene_vecs[5];
+    EgoNdPart *impactPart = &g_scene_parts[5];
+    EgoVec *handScale = &g_scene_vecs[7];
     ThorsHammerScene *w = call->context;
-    EgoVec *burstScale = &D_01B07280[3];
-    EgoVec *rightPos = &D_01B07280[6];
-    EgoIVec *casterRot = &D_01B07760[0];
-    EgoStdMat *chargeMat = &D_01B077C0[0];
-    ColorTransition *flash = &D_01B06F40;
-    EgoStdMat *leftMat = &D_01B077C0[3];
-    EgoStdMat *rightMat = &D_01B077C0[4];
-    EgoChr *summoner = &D_01B07000;
-    EgoNdPart *chargePart = &D_01B08CC0[0];
-    ParticleNode *arc = &D_01B05130;
-    EgoVec *impactScale = &D_01B07280[8];
-    EgoNdPart *burstPart = &D_01B08CC0[2];
-    ParticleNode *thinArcs = &D_01B05190;
-    struct Pool *thinPool = &D_01B01FE0;
-    EgoVec *groupPos = &D_01B06E00;
-    EgoNdPart *rightPart = &D_01B08CC0[4];
-    ParticleTracker *head = &D_01B05290[0];
-    EgoChr *caster = &D_01B070A0;
-    ModelLight *light = &D_01B06D40;
-    EgoStdMat *glowMat = &D_01B077C0[1];
-    EgoVec *glowScale = &D_01B07280[1];
-    EgoBoneMat *bone = &D_01B06BE0;
-    EgoNdPart *leftPart = &D_01B08CC0[3];
-    SceneTranslation *hammerPos = &D_01B07140;
-    EgoStdMat *burstMat = &D_01B077C0[2];
-    LinkedEffectNode *lastTarget = &D_01B051F0[1];
-    EgoVec *burstPos = &D_01B07280[2];
-    SceneTranslation *bonePoint = &D_01B07190[0];
-    ParticleTracker *cameraHead = &D_01B05290[1];
-    LinkedEffectNode *firstTarget = &D_01B051F0[0];
-    ParticlePathTiming *timing = &D_01B00860;
-    ParticlePathTiming *thinTiming = &D_01B008B0;
+    EgoVec *burstScale = &g_scene_vecs[3];
+    EgoVec *rightPos = &g_scene_vecs[6];
+    EgoIVec *casterRot = &g_scene_rots[0];
+    EgoStdMat *chargeMat = &g_scene_mats[0];
+    ColorTransition *flash = &g_screen_flash;
+    EgoStdMat *leftMat = &g_scene_mats[3];
+    EgoStdMat *rightMat = &g_scene_mats[4];
+    EgoChr *summoner = &g_summoner_ego_chr;
+    EgoNdPart *chargePart = &g_scene_parts[0];
+    ParticleNode *arc = &g_main_arc;
+    EgoVec *impactScale = &g_scene_vecs[8];
+    EgoNdPart *burstPart = &g_scene_parts[2];
+    ParticleNode *thinArcs = &g_extra_arcs;
+    struct Pool *thinPool = &g_extra_arc_pool;
+    EgoVec *groupPos = &g_target_center;
+    EgoNdPart *rightPart = &g_scene_parts[4];
+    ParticleTracker *head = &g_arc_trackers[0];
+    EgoChr *caster = &g_caster_ego_chr;
+    ModelLight *light = &g_bg_light;
+    EgoStdMat *glowMat = &g_scene_mats[1];
+    EgoVec *glowScale = &g_scene_vecs[1];
+    EgoBoneMat *bone = &g_caster_bone_mat;
+    EgoNdPart *leftPart = &g_scene_parts[3];
+    SceneTranslation *hammerPos = &g_arc_origin_pos;
+    EgoStdMat *burstMat = &g_scene_mats[2];
+    LinkedEffectNode *lastTarget = &g_arc_targets[1];
+    EgoVec *burstPos = &g_scene_vecs[2];
+    SceneTranslation *bonePoint = &g_offset_positions[0];
+    ParticleTracker *cameraHead = &g_arc_trackers[1];
+    LinkedEffectNode *firstTarget = &g_arc_targets[0];
+    ParticlePathTiming *timing = &g_main_arc_path_params;
+    ParticlePathTiming *thinTiming = &g_extra_arc_path_params;
 
 retry:
     switch (w->state) {
     case 0:
-        if (MsGetSummonerNum(D_01B0090C) == 0xFF) {
-            ego_chr_init(summoner, &D_01B00D00, 1, 0);
+        if (MsGetSummonerNum(g_caster_id) == 0xFF) {
+            ego_chr_init(summoner, &g_scene_root, 1, 0);
         } else {
-            ego_chr_init(summoner, &D_01B00D00, MsGetSummonerNum(D_01B0090C), 0);
+            ego_chr_init(summoner, &g_scene_root, MsGetSummonerNum(g_caster_id), 0);
         }
         w->state = 10;
         /* fallthrough */
     case 10:
-        ego_bone_mat_init(bone, &D_01B00D20, &D_01B00A30, casterRot, &D_01B00A60);
+        ego_bone_mat_init(bone, &g_precam_scene_root, &g_root_pos, casterRot, &g_ego_unit_scale);
         bone->chr = caster->chr;
         bone->bone = 114;
-        ego_rt_pos2_init(hammerPos, &D_01B00D20, &bone->base);
+        ego_rt_pos2_init(hammerPos, &g_precam_scene_root, &bone->base);
         hammerPos->translation[0] = -0.25f;
         hammerPos->translation[1] = 4.0f;
         hammerPos->translation[2] = -0.1f;
-        ego_th_tgt_init(firstTarget, &D_01B00D00, groupPos, 0);
-        ego_th_tgt_init(lastTarget, &D_01B00D00, &bonePoint->node, firstTarget);
+        ego_th_tgt_init(firstTarget, &g_scene_root, groupPos, 0);
+        ego_th_tgt_init(lastTarget, &g_scene_root, &bonePoint->node, firstTarget);
         KeThResHd_Init(pool, 1, 96);
         KeThResHd_Init(thinPool, 4, 64);
-        ego_th_cst_init(arc, &D_01B00D40, lastTarget, &hammerPos->node, pool, timing, bone);
-        ego_th_cst_init(thinArcs, &D_01B00D40, lastTarget, &hammerPos->node, thinPool, thinTiming, bone);
-        ego_th_line_init(head, &D_01B00D40, arc);
-        ego_th_line_init(cameraHead, &D_01B00D40, arc);
-        thors_hammer_short_arcs_start(&D_01B09E08, arc, thinArcs, firstTarget, lastTarget, head);
+        ego_th_cst_init(arc, &g_effect_root, lastTarget, &hammerPos->node, pool, timing, bone);
+        ego_th_cst_init(thinArcs, &g_effect_root, lastTarget, &hammerPos->node, thinPool, thinTiming, bone);
+        ego_th_line_init(head, &g_effect_root, arc);
+        ego_th_line_init(cameraHead, &g_effect_root, arc);
+        thors_hammer_short_arcs_start(&g_arcs_task, arc, thinArcs, firstTarget, lastTarget, head);
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
     case 11:
-        ego_vec_init(chargeScale, &D_01B00D00);
+        ego_vec_init(chargeScale, &g_scene_root);
         chargeScale->v.x = 1.0f;
         chargeScale->v.y = 1.0f;
         chargeScale->v.z = 1.0f;
         chargeScale->v.w = 0.080000006f;
-        ego_std_mat_init(chargeMat, &D_01B00D00, &D_01B00AC0, &hammerPos->node, casterRot, chargeScale);
+        ego_std_mat_init(chargeMat, &g_scene_root, &g_root_mat, &hammerPos->node, casterRot, chargeScale);
         w->state++;
         /* fallthrough */
     case 12:
-        ego_vec_init(handScale, &D_01B00D00);
+        ego_vec_init(handScale, &g_scene_root);
         handScale->v.x = 1.0f;
         handScale->v.y = 1.0f;
         handScale->v.z = 1.0f;
         handScale->v.w = 0.05f;
-        ego_vec_init(rightPos, &D_01B00D00);
-        ego_chr_get_bone_pos(caster, D_01B00850[1], &rightPos->v);
+        ego_vec_init(rightPos, &g_scene_root);
+        ego_chr_get_bone_pos(caster, g_caster_part_bones[1], &rightPos->v);
         rightPos->v.w = 1.0f;
-        ego_std_mat_init(rightMat, &D_01B00D00, &D_01B00AC0, rightPos, casterRot, handScale);
+        ego_std_mat_init(rightMat, &g_scene_root, &g_root_mat, rightPos, casterRot, handScale);
         w->state++;
         /* fallthrough */
     case 13:
-        ego_vec_init(leftPos, &D_01B00D00);
-        ego_chr_get_bone_pos(caster, D_01B00850[0], &leftPos->v);
+        ego_vec_init(leftPos, &g_scene_root);
+        ego_chr_get_bone_pos(caster, g_caster_part_bones[0], &leftPos->v);
         leftPos->v.w = 1.0f;
-        ego_std_mat_init(leftMat, &D_01B00D00, &D_01B00AC0, leftPos, casterRot, handScale);
+        ego_std_mat_init(leftMat, &g_scene_root, &g_root_mat, leftPos, casterRot, handScale);
         w->state = 20;
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
@@ -123,12 +123,12 @@ retry:
         w->state++;
         /* fallthrough */
     case 22:
-        ego_vec_init(glowScale, &D_01B00D00);
+        ego_vec_init(glowScale, &g_scene_root);
         glowScale->v.x = 1.0f;
         glowScale->v.y = 1.0f;
         glowScale->v.z = 1.0f;
         glowScale->v.w = 0.03f;
-        ego_std_mat_init(glowMat, &D_01B00D00, &D_01B00AC0, &hammerPos->node, casterRot, glowScale);
+        ego_std_mat_init(glowMat, &g_scene_root, &g_root_mat, &hammerPos->node, casterRot, glowScale);
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
@@ -148,21 +148,21 @@ retry:
         w->state++;
         /* fallthrough */
     case 32:
-        ego_flash_init(flash, &D_01B00D40);
+        ego_flash_init(flash, &g_effect_root);
         flash->current.r = flash->current.g = flash->current.b = 255.0f;
         flash->current.a = 128.0f;
         flash->target.r = flash->target.g = flash->target.b = 255.0f;
         flash->target.a = 0.0f;
-        ego_vec_init(burstPos, &D_01B00D00);
+        ego_vec_init(burstPos, &g_scene_root);
         sceVu0CopyVector(&burstPos->v, &hammerPos->node.v);
-        ego_vec_init(burstScale, &D_01B00D00);
+        ego_vec_init(burstScale, &g_scene_root);
         burstScale->v.x = 1.0f;
         burstScale->v.y = 1.0f;
         burstScale->v.z = 1.0f;
         burstScale->v.w = 0.048f;
-        ego_std_mat_init(burstMat, &D_01B00D00, &D_01B00AC0, &hammerPos->node, casterRot, burstScale);
-        ego_part_init(burstPart, &D_01B00D40, burstMat, D_01B1B71C, &D_01B1B6F0, 10);
-        D_01B09E08.state = 10;
+        ego_std_mat_init(burstMat, &g_scene_root, &g_root_mat, &hammerPos->node, casterRot, burstScale);
+        ego_part_init(burstPart, &g_effect_root, burstMat, g_particle_cfg, &g_particle_heap_mgr, 10);
+        g_arcs_task.state = 10;
         handScale->v.x = 1.0f;
         handScale->v.y = 1.0f;
         handScale->v.z = 1.0f;
@@ -176,16 +176,16 @@ retry:
         goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 40:
-        ego_vec_init(impactScale, &D_01B00D00);
+        ego_vec_init(impactScale, &g_scene_root);
         impactScale->v.x = 1.0f;
         impactScale->v.y = 1.0f;
         impactScale->v.z = 1.0f;
         impactScale->v.w = 0.12f;
-        ego_std_mat_init(impactMat, &D_01B00D00, &D_01B00AC0, groupPos, casterRot, impactScale);
+        ego_std_mat_init(impactMat, &g_scene_root, &g_root_mat, groupPos, casterRot, impactScale);
         ego_std_mat_visit(impactMat, 0xFF);
-        ego_part_init(impactPart, &D_01B00D40, impactMat, D_01B1B71C, &D_01B1B6F0, 3);
-        D_01B09BD8.state = 30;
-        D_01B09DD0.state = 50;
+        ego_part_init(impactPart, &g_effect_root, impactMat, g_particle_cfg, &g_particle_heap_mgr, 3);
+        g_hits_task.state = 30;
+        g_caster_task.state = 50;
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
@@ -196,7 +196,7 @@ retry:
         w->state++;
         /* fallthrough */
     case 43:
-        D_01B09BD8.state = 10;
+        g_hits_task.state = 10;
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
@@ -208,14 +208,14 @@ retry:
         w->state = 51;
         /* fallthrough */
     case 51:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
         chargeScale->v.x = 1.0f;
         chargeScale->v.y = 1.0f;
         chargeScale->v.z = 1.0f;
         chargeScale->v.w = 0.0385f;
-        ego_part_init(chargePart, &D_01B00D40, chargeMat, D_01B1B71C, &D_01B1B6F0, 4);
-        ego_se_init(&D_01B09B30[0], &D_01B00D00, &D_01B00AC0, &hammerPos->node, D_01B00848, 2);
-        ego_se_start(&D_01B09B30[0], 0);
+        ego_part_init(chargePart, &g_effect_root, chargeMat, g_particle_cfg, &g_particle_heap_mgr, 4);
+        ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat, &hammerPos->node, g_effect_oef2, 2);
+        ego_se_start(&g_scene_ses[0], 0);
         w->stateFrames = 0;
         w->state++;
         break;
@@ -224,18 +224,18 @@ retry:
             burstScale->v.w -= 0.001f;
         }
         if (w->stateFrames >= 67) {
-            D_01B09DD0.state = 60;
-            D_01B09E08.state = 30;
-            D_01B09E50.state = 400;
+            g_caster_task.state = 60;
+            g_arcs_task.state = 30;
+            g_camera_task.state = 400;
             handScale->v.x = 1.0f;
             handScale->v.y = 1.0f;
             handScale->v.z = 1.0f;
             handScale->v.w = 0.044999998f;
             rightMat->n0 = (EgoVec *)head;
             ego_part_stop(rightPart);
-            ego_part_init(rightPart, &D_01B00D40, rightMat, D_01B1B71C, &D_01B1B6F0, 6);
-            ego_se_init(&D_01B09B30[2], &D_01B00D00, &D_01B00AC0, (EgoVec *)head, D_01B00848, 5);
-            ego_se_start(&D_01B09B30[2], 0);
+            ego_part_init(rightPart, &g_effect_root, rightMat, g_particle_cfg, &g_particle_heap_mgr, 6);
+            ego_se_init(&g_scene_ses[2], &g_scene_root, &g_root_mat, (EgoVec *)head, g_effect_oef2, 5);
+            ego_se_start(&g_scene_ses[2], 0);
             w->state++;
         }
         break;
@@ -261,15 +261,15 @@ retry:
         sceVu0CopyVector(&leftPos->v, head->position);
         leftMat->n0 = leftPos;
         ego_part_stop(leftPart);
-        ego_part_init(leftPart, &D_01B00D40, leftMat, D_01B1B71C, &D_01B1B6F0, 0);
-        ego_se_init(&D_01B09B30[1], &D_01B00D00, leftMat, &D_01B00A30, D_01B00848, 3);
-        ego_se_start(&D_01B09B30[1], 0);
+        ego_part_init(leftPart, &g_effect_root, leftMat, g_particle_cfg, &g_particle_heap_mgr, 0);
+        ego_se_init(&g_scene_ses[1], &g_scene_root, leftMat, &g_root_pos, g_effect_oef2, 3);
+        ego_se_start(&g_scene_ses[1], 0);
         w->stateFrames = 0;
         w->state++;
         break;
     case 62:
         if (w->stateFrames >= 8) {
-            ego_blur_init(blur, &D_01B00D40, leftPos, &D_01B00AC0);
+            ego_blur_init(blur, &g_effect_root, leftPos, &g_root_mat);
             initBlurFade(blur);
             ego_blur_start_fade(blur, 0, 1.0f / 29.0f, 1.0f / 29.0f);
             w->stateFrames = 0;
@@ -296,8 +296,8 @@ retry:
         break;
 
     case 70:
-        D_01B09BD8.state = 20;
-        D_01B09E50.state = 700;
+        g_hits_task.state = 20;
+        g_camera_task.state = 700;
         w->stateFrames = 0;
         w->state++;
         break;
@@ -350,10 +350,10 @@ retry:
         break;
 
     case 10000:
-        D_01B09DD0.state = 10000;
-        D_01B09BD8.state = 10000;
-        D_01B09E08.state = 10000;
-        D_01B09E50.state = 10000;
+        g_caster_task.state = 10000;
+        g_hits_task.state = 10000;
+        g_arcs_task.state = 10000;
+        g_camera_task.state = 10000;
         ego_chr_detach(summoner);
         ego_chr_restore(summoner);
         ego_task_unlink(call->task);

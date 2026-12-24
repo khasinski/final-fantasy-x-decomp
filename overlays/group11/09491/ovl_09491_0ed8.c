@@ -33,9 +33,9 @@ typedef struct {
     int done;
 } Work9491_09491;
 
-extern Work9491_09491 *g_work;
-extern u8 g_698[];
-extern u8 g_6b0[];
+extern Work9491_09491 *g_scene_work;
+extern u8 g_impact_success_sound_cmds[];
+extern u8 g_impact_miss_sound_cmds[];
 extern u8 effect_apply_damage_all[];
 
 extern float effect_target_get_width(int);
@@ -52,7 +52,7 @@ void spiral_cut_uw_approach_start(void)
 {
     float v0[4];
     float v1[4];
-    Work9491_09491 *w = g_work;
+    Work9491_09491 *w = g_scene_work;
 
     effect_target_get_pos(0, &w->pos600, 0);
     v0[0] = 0.0f;
@@ -74,7 +74,7 @@ void spiral_cut_uw_approach_start(void)
 void spiral_cut_uw_move_update(void)
 {
     float pos[4];
-    Work9491_09491 *w = g_work;
+    Work9491_09491 *w = g_scene_work;
     float t;
     float *p610;
     float *p620;
@@ -95,7 +95,7 @@ void spiral_cut_uw_move_update(void)
 
 void spiral_cut_uw_impact_start(void)
 {
-    Work9491_09491 *w = g_work;
+    Work9491_09491 *w = g_scene_work;
     int idx;
     void *tbl;
     SubObj9491 *obj;
@@ -103,10 +103,10 @@ void spiral_cut_uw_impact_start(void)
 
     if (w->f800 != 0) {
         idx = 1;
-        tbl = g_698;
+        tbl = g_impact_success_sound_cmds;
     } else {
         idx = 3;
-        tbl = g_6b0;
+        tbl = g_impact_miss_sound_cmds;
     }
     obj = &w->objs[idx];
     particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
@@ -128,7 +128,7 @@ void spiral_cut_uw_impact_start(void)
 
 void spiral_cut_uw_return_start(void)
 {
-    Work9491_09491 *w = g_work;
+    Work9491_09491 *w = g_scene_work;
 
     MMI_COPY_VEC_A3(&w->pos610, &w->pos600);
     MMI_COPY_VEC_A3(&w->pos620, &w->pos5f0);
@@ -138,7 +138,7 @@ void spiral_cut_uw_return_start(void)
 
 void spiral_cut_afterimage_fade(void)
 {
-    Work9491_09491 *w = g_work;
+    Work9491_09491 *w = g_scene_work;
 
     op_et_weapon_afterimage_fade(w->f7fc);
     w->f7fc = -1;

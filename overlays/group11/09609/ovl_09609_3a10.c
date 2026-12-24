@@ -2,9 +2,9 @@
 #include "animated_particle_slot.h"
 
 #include "ovl_resident.h"
-extern u32 D_00307F2C;
+extern u32 g_SgFrameCount;
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B17DF0;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
@@ -18,7 +18,7 @@ void reels_elem_spawn_fire_particles(float *pos) {
         return;
     }
 
-    tex = op_oef2_a_get(&D_01B17DF0, 9, 0);
+    tex = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
     shape_player_init(&p->animation, tex);
     p->pos[0] = pos[0] + op_random(2.0f);
     p->pos[1] = pos[1];
@@ -37,12 +37,12 @@ void reels_elem_spawn_fire_particles(float *pos) {
     p->life = 32;
     p->colorDuration = 32;
 
-    if ((D_00307F2C & 3) == 0) {
+    if ((g_SgFrameCount & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p == 0) {
             return;
         }
-        tex = *particle_mgr_get_shape_anim(&D_01B0DEB0, 6);
+        tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 6);
         shape_player_init(&p->animation, tex);
         p->pos[0] = pos[0] + op_random(2.0f);
         p->pos[1] = pos[1];

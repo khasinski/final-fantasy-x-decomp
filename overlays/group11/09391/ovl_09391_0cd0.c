@@ -8,7 +8,7 @@ int drain_beam_get_damage_tier(void)
 {
     int dmg;
 
-    MsGetDamageInfoNext(g_ovl_6430, effect_target_get_chr_id(-1), &dmg, 0, 0);
+    MsGetDamageInfoNext(g_effect_id, effect_target_get_chr_id(-1), &dmg, 0, 0);
     if (dmg >= 0) {
         return 0;
     }

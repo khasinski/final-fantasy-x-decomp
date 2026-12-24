@@ -10,9 +10,9 @@ static inline void copy_vec_v1(void *dst, void *src) {
     MMI_COPY_VEC_A3(d, src);
 }
 
-extern PartScene9348 *D_01B0AB88;
-extern s32 D_01B0AB7C;
-extern s32 D_01B0AB5C;
+extern PartScene9348 *g_scene_work;
+extern s32 g_caster_motion_seq_done;
+extern s32 g_yuna_motion_seq_done;
 
 void effect_target_get_pos(s32, float *, s32);
 float effect_target_get_yaw(s32);
@@ -26,7 +26,7 @@ void ifrit_summon_work_init(void) {
     float v0[4];
     float v1[4];
     float v2[4];
-    PartScene9348 *s1 = D_01B0AB88;
+    PartScene9348 *s1 = g_scene_work;
 
     effect_target_get_pos(0, v0, 0);
     copy_vec(s1->vec1570, v0);
@@ -60,6 +60,6 @@ void ifrit_summon_work_init(void) {
     v2[2] = -5.0f;
     vec3_add_rotated_offset(v1, s1->vec1580, v2);
     s1->finished = 0;
-    D_01B0AB5C = 1;
-    D_01B0AB7C = 1;
+    g_yuna_motion_seq_done = 1;
+    g_caster_motion_seq_done = 1;
 }

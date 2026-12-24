@@ -15,12 +15,12 @@ typedef struct {
     u8 flags;           /* 0x04 */
 } Ovl9141Arg78E0;
 
-extern void func_01B07BC8(Ovl9141Arg78E0 *arg);
+extern void EgoVec_visit(Ovl9141Arg78E0 *arg);
 extern void MsGetChrScale(u8 idx, float *v);
 
 void EgoChrScl_visit(register Ovl9141Arg78E0 *arg)
 {
-    func_01B07BC8(arg);
+    EgoVec_visit(arg);
     if ((u8)(arg->flags & 1) == 0) {
         return;
     }

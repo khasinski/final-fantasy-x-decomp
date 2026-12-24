@@ -3,13 +3,13 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern Scene9654 *g_state_db20;
+extern Scene9654 *g_scene;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
 void zanmato_camera_init(void)
 {
-    Scene9654 *st = g_state_db20;
+    Scene9654 *st = g_scene;
     EffectCamera *obj;
     u8 *dst;
     float *src;

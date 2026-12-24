@@ -12,8 +12,8 @@ typedef struct {
     float fE08;
 } Ovl09632State_1c50;
 
-extern u8 D_01B09660[];
-extern Ovl09632State_1c50 *D_01B096A0;
+extern u8 g_caster_motion_seq[];
+extern Ovl09632State_1c50 *g_scene_work;
 
 extern int MsSetChrVisibleAppear(int, int);
 
@@ -30,7 +30,7 @@ extern EffectCamera *effect_camera_get_slot(int);
 
 void yojimbo_summon_camera_init(void)
 {
-    Ovl09632State_1c50 *s = D_01B096A0;
+    Ovl09632State_1c50 *s = g_scene_work;
     EffectCamera *m;
 
     effect_camera_init(0);
@@ -46,7 +46,7 @@ void dark_yojimbo_summon_scene_cleanup(void)
     Ch_Dispose(effect_target_get_handle(1));
     effect_chr_dispose_with_mgrp(0x3016);
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(D_01B09660, 0);
+    effect_motion_seq_end(g_caster_motion_seq, 0);
     effect_set_other_allies_visible(1);
     effect_set_opponents_visible(1);
     effect_target_set_visible(-1, 1);
@@ -54,5 +54,5 @@ void dark_yojimbo_summon_scene_cleanup(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     effect_camera_free();
-    particle_mgr_free_all(D_01B09558);
+    particle_mgr_free_all(g_particle_mgr);
 }

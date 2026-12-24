@@ -1,24 +1,24 @@
 #include "particle_runtime.h"
 #include "ovl_resident.h"
 
-extern float D_01B00748;
-extern HeapCfg *D_01B007B0;
-extern HeapMgr D_01B007B8;
-extern u8 D_01B00A00[];
+extern float g_reaper_scale;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_reaper_pos[];
 
 
 int mega_death_portal_part1_init(Slot80 *a0)
 {
-    HeapCfg *cfg = D_01B007B0;
+    HeapCfg *cfg = g_particle_cfg;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float s;
 
-    SelectParticleHeap(&D_01B007B8);
+    SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
-    sceVu0CopyVector(&a0->pose.position.x, D_01B00A00);
+    sceVu0CopyVector(&a0->pose.position.x, g_reaper_pos);
     {
         float y = a0->pose.position.y + 1.0f;
-        float f = D_01B00748;
+        float f = g_reaper_scale;
         /* DEBT(REG): Keep one in $2 to avoid an extra move. */
         register int one __asm__("$2") = 1;
         a0->pose.angles[3] = one;

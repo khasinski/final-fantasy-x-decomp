@@ -173,13 +173,13 @@ static inline MdcTransferCue *opFindTransferCue(Chr *chr)
     MdcTransferCue *s;
     int i;
 
-    s = D_006F37E0;
+    s = g_OpMdcTransferCues;
     for (i = 0; i < MDC_TRANSFER_COUNT; i++, s++) {
         if (s->chr == chr) {
             return s;
         }
     }
-    s = D_006F37E0;
+    s = g_OpMdcTransferCues;
     for (i = 0; i < MDC_TRANSFER_COUNT; i++, s++) {
         if (s->chr == 0) {
             return s;
@@ -207,10 +207,10 @@ void op_mdc_mem_transfer(void)
     MdcTransferCue *cue;
     int i;
 
-    if (D_00703FF0.bA == 0) {
+    if (g_OpSysFlags.bA == 0) {
         return;
     }
-    cue = D_006F37E0;
+    cue = g_OpMdcTransferCues;
     for (i = 0; i < MDC_TRANSFER_COUNT; cue++, i++) {
         Chr *chr = cue->chr;
         if (chr != 0) {
@@ -229,7 +229,7 @@ void op_mdc_mem_transfer(void)
 
 void op_mdc_mem_transfer_cue_free_all(void)
 {
-    MdcTransferCue *s = D_006F37E0;
+    MdcTransferCue *s = g_OpMdcTransferCues;
     int i;
 
     for (i = MDC_TRANSFER_COUNT - 1; i >= 0; i--) {
@@ -243,8 +243,8 @@ void op_mdc_mem_transfer_cue_free(Chr *chr)
     int i;
 
     for (i = 0; i < MDC_TRANSFER_COUNT; i++) {
-        if (D_006F37E0[i].chr == chr) {
-            D_006F37E0[i].chr = 0;
+        if (g_OpMdcTransferCues[i].chr == chr) {
+            g_OpMdcTransferCues[i].chr = 0;
             return;
         }
     }
@@ -495,10 +495,10 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         spr->setup.zbuf = gsEnvQuad(&env->zbuf);
         spr->setup.clamp.data = 0ULL;
         spr->setup.clamp.reg = 8ULL;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         packet = &spr->setup;
         sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
 
         spr->pieceTag.ul64[0] = 0xA02DC00000008001ULL;
         spr->pieceTag.ul64[1] = 0x0000412412412EULL;
@@ -525,7 +525,7 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         g_OpDrawStats.drawnTriangles += ctx->pieces;
     }
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(sizeof(*spr));
 }
 
@@ -591,7 +591,7 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
             int *afterimageId = &sub->a8.afterimageId;
             *afterimageId = r;
         }
-        if (pool->slots.owner == D_0054D5E8[0]) {
+        if (pool->slots.owner == g_OpusPools[0]) {
             pool->cur_used++;
             if (pool->slots.max_used < pool->cur_used) {
                 pool->slots.max_used = pool->cur_used;
@@ -2605,10 +2605,10 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     i /= 6;
     pkt->drawTag = (u64)(i | 0x8000) | 0x602CC00000000000ULL;
     pkt->drawRegs = 0x412412ULL;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 typedef struct {

@@ -68,17 +68,17 @@ typedef struct {
     u8 b10;
 } OvlArgs5d78;
 
-extern void *g_370;
-extern int g_388;
-extern u8 g_750[];
-extern OvlG7B0 g_7b0;
+extern void *g_effect_oef2;
+extern int g_effect_id;
+extern u8 g_task_tag[];
+extern OvlG7B0 g_target_group;
 
 extern void fire_fury_burst_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void func_01B07770(void *);
-extern void func_01B0D260(void *);
-extern void func_01B0D228(void *);
+extern void EgoChr_get_optpos17_thunk(void *);
+extern void EgoSe_init(void *);
+extern void EgoSe_start_thunk(void *);
 extern void EgoTgts_init(void *);
 extern void MsEffectEndMotion(int, int);
 
@@ -92,34 +92,34 @@ void fire_fury_burst_start(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, flo
     args.p08 = st;
     EgoTask_init(&args);
 
-    args.p00 = g_750;
+    args.p00 = g_task_tag;
     args.p04 = st;
     EgoTaskTag_push_back(&args);
 
     args.p00 = st->s5A0;
-    args.p04 = g_768;
-    func_01B0A7E8(&args);
+    args.p04 = g_scene_root;
+    EgoVec_init(&args);
 
     args.p00 = item;
     args.p04 = st->v5C0;
-    func_01B07770(&args);
+    EgoChr_get_optpos17_thunk(&args);
 
     {
-        void *p370 = g_370;
+        void *p370 = g_effect_oef2;
         OvlArgs10 *a10 = &args10;
         st->f5CC = 1.0f;
-        *(volatile void **)&a10->p04 = g_768;
-        *(volatile void **)&a10->p08 = g_540;
+        *(volatile void **)&a10->p04 = g_scene_root;
+        *(volatile void **)&a10->p08 = g_root_mat;
         args10.p0C = st->s5A0;
         args10.p00 = st->sB24;
         args10.p10 = p370;
         args10.p14 = 0;
-        func_01B0D260(a10);
+        EgoSe_init(a10);
     }
 
     args.p00 = st->sB24;
     args.p04 = 0;
-    func_01B0D228(&args);
+    EgoSe_start_thunk(&args);
 
     st->fB14 = scale;
     st->pB20 = item;
@@ -141,12 +141,12 @@ void fire_fury_scene_task(OvlTask_09537_5c58 *task)
     float inv;
 
     st = (OvlMainState *)task->p04;
-    g7b0 = &g_7b0;
+    g7b0 = &g_target_group;
     switch (st->state) {
     case 0:
         args.p00 = g7b0;
-        args.p04 = g_768;
-        args.w08 = g_388;
+        args.p04 = g_scene_root;
+        args.w08 = g_effect_id;
         args.w0C = 0;
         args.b10 = 1;
         EgoTgts_init(&args);
@@ -155,7 +155,7 @@ void fire_fury_scene_task(OvlTask_09537_5c58 *task)
     case 10:
         st->w40 = 0;
         for (i = 0; i < g7b0->count; i++) {
-            r = MsGetDamageInfo(g_38c, *(int *)((u8 *)g7b0 + i * sizeof(OvlItem_09537_5c58) + 0x74), &tmp, &tmp, &tmp);
+            r = MsGetDamageInfo(g_caster_id, *(int *)((u8 *)g7b0 + i * sizeof(OvlItem_09537_5c58) + 0x74), &tmp, &tmp, &tmp);
             st->arr44[i] = r;
             st->w40 += r;
         }
@@ -179,7 +179,7 @@ void fire_fury_scene_task(OvlTask_09537_5c58 *task)
                 }
                 fire_fury_burst_start(&st->slots[i], &g7b0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
                 if (--st->w40 == 0) {
-                    MsEffectSetMotion(g_38c, 0x6A);
+                    MsEffectSetMotion(g_caster_id, 0x6A);
                     st->state = 10000;
                 } else {
                     st->arr44[tmp]--;
@@ -192,8 +192,8 @@ void fire_fury_scene_task(OvlTask_09537_5c58 *task)
         }
         break;
     case 10000:
-        if (MsEffectCheckMotion(g_38c)) {
-            MsEffectEndMotion(g_38c, 0);
+        if (MsEffectCheckMotion(g_caster_id)) {
+            MsEffectEndMotion(g_caster_id, 0);
             x = task->w00;
             EgoListItm_unlink(&x);
         }

@@ -8,8 +8,8 @@ typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 struct Oef2Hdr;
 extern struct Oef2Hdr g_ovl_res;
 
-extern void fn_ovl_0c30(BeamWork *);
-extern void fn_ovl_0f20(BeamWork *);
+extern void drain_beam_trail_init(BeamWork *);
+extern void drain_beam_emit_return_orbs(BeamWork *);
 extern void effect_task_free(P8Task *);
 extern float bezier_eval_cubic(float, float, float, float, float);
 extern void animated_trail_draw(AnimatedTrail *, void *, void *);
@@ -23,7 +23,7 @@ void drain_beam_flight_task(P8Task *task)
     if (work->launchDelay > 0) {
         work->launchDelay--;
         if (work->launchDelay == 0) {
-            fn_ovl_0c30(work);
+            drain_beam_trail_init(work);
         }
         return;
     }
@@ -52,7 +52,7 @@ void drain_beam_flight_task(P8Task *task)
         int i;
         work->flightFrames--;
         if (work->flightFrames == 0) {
-            fn_ovl_0f20(work);
+            drain_beam_emit_return_orbs(work);
         }
         for (i = 0; i < 6; i++) {
             AnimatedParticleSlot *part = animated_particle_pool_alloc();

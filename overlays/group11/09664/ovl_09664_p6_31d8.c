@@ -8,8 +8,8 @@ typedef struct {
     int state;              /* 0x18 */
 } EgoEffInit;
 
-extern EgoNode D_01B009F0;
-extern void func_01B02D50(void *);
+extern EgoNode g_task_tag;
+extern void ego_effect_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
@@ -18,11 +18,11 @@ void ego_effect_start_task(EgoEffInit *eff)
     void *msg[3];
 
     msg[0] = eff;
-    msg[1] = (void *)func_01B02D50;
+    msg[1] = (void *)ego_effect_task;
     msg[2] = eff;
     EgoTask_init(msg);
 
-    msg[0] = &D_01B009F0;
+    msg[0] = &g_task_tag;
     msg[1] = eff;
     EgoTaskTag_push_back(msg);
 

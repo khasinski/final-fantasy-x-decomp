@@ -47,7 +47,7 @@ void disk_open_check_set(u8 v);
 void read_thread_init(void);
 int cd_module_file_sector(int i, int off);
 int cd_CheckDisk(void);
-void func_00164A70(int vArg);
+void CdSetHddAvailable(int vArg);
 void CdSetInitStandbyFlag(int v);
 void FileReadMain(void);
 int hdd_InstalledMb(int unused);
@@ -596,7 +596,7 @@ void op_spr_free(int n);
 CdCallback sceCdCallback(CdCallback cb);
 
 /* ---- functions of the w3 chunks, 0x1999A0-0x1A2AB0 ---- */
-int func_001999A0(void);
+int rcbgSceneForceChadistStub(void);
 void rcbgSceneWaveC0Stop(RcbgScene *pool);
 void rcbgSceneWaveDCStop(RcbgScene *pool);
 void rcbgSceneSetPal(RcbgScene *pool);
@@ -673,8 +673,8 @@ void Yn_SeaResetMatrix(void);
 struct W3Whole *Yn_SeaGetMatrix(void);
 void Yn_SeaSetUvSpd(float x, float y);
 float *Yn_SeaGetUvSpd(void);
-void func_0019D258(void);
-void func_0019D288(void);
+void Yn_SeaWaveOn(void);
+void Yn_SeaWaveOff(void);
 void func_0019D2B8(void);
 void func_0019D2C0(void);
 void func_0019D2C8(void);

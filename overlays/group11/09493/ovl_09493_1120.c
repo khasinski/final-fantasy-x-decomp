@@ -17,7 +17,7 @@ typedef struct {
     int w5728;
 } Ovl09493Work_1120;
 
-extern Ovl09493Work_1120 *D_01B08E28;
+extern Ovl09493Work_1120 *g_scene_work;
 
 extern void *effect_target_get_handle(int);
 extern void effect_targets_get_center_pos(void *);
@@ -32,7 +32,7 @@ void energy_rain_uw_plan_swim_back(void)
         float sp10[4];
         float sp20[4];
     } s;
-    Ovl09493Work_1120 *s0 = D_01B08E28;
+    Ovl09493Work_1120 *s0 = g_scene_work;
 
     MMI_COPY_VEC_A3(&s.sp00, &s0->vF70);
     s.sp20[0] = 0.0f;

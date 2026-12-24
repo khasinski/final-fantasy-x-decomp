@@ -4,16 +4,16 @@
 #include "p6_overlay.h"
 
 /* Shared extern declarations for overlay container 09617. */
-extern struct Oef2Hdr *D_01B00708;
-extern int D_01B0073C;                  /* battle id of the caster */
-extern u8 D_01B00748;                   /* battle id of the target */
-extern EgoIVec D_01B008C0;              /* no rotation */
-extern EgoStdMat D_01B008F0;            /* identity transform */
-extern EgoTaskTag D_01B00B00;
-extern EgoNode D_01B00B18;              /* transforms and sounds of the scene */
-extern EgoNode D_01B00B38;              /* what the scene draws */
-extern struct HeapMgr D_01B0FDD0;
-extern EgoPartRes *D_01B0FDFC;
+extern struct Oef2Hdr *g_effect_oef2;
+extern int g_caster_id;                  /* battle id of the caster */
+extern u8 g_target_ids;                   /* battle id of the target */
+extern EgoIVec g_root_rot;              /* no rotation */
+extern EgoStdMat g_root_mat;            /* identity transform */
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;              /* transforms and sounds of the scene */
+extern EgoNode g_effect_root;              /* what the scene draws */
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 extern void MsEffectEndMotion(int, int);
 
 #endif /* OVL_09617_EXTERNS_H */

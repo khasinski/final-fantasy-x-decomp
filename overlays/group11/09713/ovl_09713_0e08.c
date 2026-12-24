@@ -1,26 +1,26 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern float D_01B00660[10][4];
-extern float D_01B00858;
-extern float D_01B0085C;
-extern float D_01B00868;
-extern int D_01B00B20;
-extern float D_01B00B2C;
-extern u8 D_01B00B40;
-extern float D_01B00B50[];
-extern char D_01B04990[];
+extern float g_path_points[10][4];
+extern float g_path_point_index;
+extern float g_path_frames;
+extern float g_path_paused;
+extern int g_effect_frame;
+extern float g_path_t;
+extern u8 g_spirit_path_pos;
+extern float g_path_spline_table[];
+extern char g_msg_s1_path_init[];
 
-extern void func_01B027D8(char *, ...);
+extern void effect_debug_log(char *, ...);
 extern void func_01B033E8(void *, int, int, float, int, float);
 extern void func_01B04678(void *, float);
 extern void op_spline_xyz(void *, void *, void *, int, float);
 
 int yu_yevon_s1_path_init(void)
 {
-    func_01B027D8(D_01B04990, D_01B00B20);
-    op_spline_xyz_table(D_01B00B50, D_01B00660[0], 3);
-    D_01B00B2C = 0.0f;
+    effect_debug_log(g_msg_s1_path_init, g_effect_frame);
+    op_spline_xyz_table(g_path_spline_table, g_path_points[0], 3);
+    g_path_t = 0.0f;
     return 1;
 }
 

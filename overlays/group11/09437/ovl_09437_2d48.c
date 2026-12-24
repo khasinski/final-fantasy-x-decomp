@@ -58,8 +58,8 @@ typedef struct {
     int w1F20;      /* 0x1F20 */
 } Ovl09494Work_09437_2d48;
 
-extern u8 D_01B0A228[];
-extern Ovl09494Work_09437_2d48 *D_01B0A310;
+extern u8 g_particle_mgr[];
+extern Ovl09494Work_09437_2d48 *g_scene_work;
 
 
 extern void *effect_target_get_handle(int);
@@ -75,5 +75,5 @@ void blitz_ace_ball_unbind(void)
 
 void blitz_ace_speedlines_stop(void)
 {
-    particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
+    particle_mgr_free(g_particle_mgr, &g_scene_work->s850);
 }

@@ -53,7 +53,7 @@ typedef struct {
     s32 w314C;     /* 0x314C */
 } Ovl09631Work_09631;
 
-extern Ovl09631Work_09631 *D_01B0A1E0;
+extern Ovl09631Work_09631 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern float bezier_eval_quad(float, float, float, float);
@@ -64,7 +64,7 @@ extern void effect_set_map_draw_group2(s32);
 extern void effect_task_free(void *);
 
 void bahamut_summon_lit_descent_step(void) {
-    Ovl09631Work_09631 *w = D_01B0A1E0;
+    Ovl09631Work_09631 *w = g_scene_work;
     float mtx[4][4];
     float vec[4];
     float t;
@@ -112,7 +112,7 @@ void bahamut_summon_lit_descent_step(void) {
 
 void bahamut_summon_restore_bg_and_fade(void) {
     u8 buf[16];
-    Ovl09631Work_09631 *w = D_01B0A1E0;
+    Ovl09631Work_09631 *w = g_scene_work;
 
     effect_get_saved_back_color(buf);
     bahamut_summon_back_color_lerp_start(buf, 20);
@@ -121,7 +121,7 @@ void bahamut_summon_restore_bg_and_fade(void) {
 }
 
 void bahamut_summon_stop_aux_task(void) {
-    Ovl09631Work_09631 *w = D_01B0A1E0;
+    Ovl09631Work_09631 *w = g_scene_work;
 
     if (w->p3144 != 0) {
         effect_task_free(w->p3144);

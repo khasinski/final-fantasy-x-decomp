@@ -22,7 +22,7 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
 
 void blitz_ace_ball_shot_update(void)
 {
-    u8 *s2 = D_01B0A5F0;
+    u8 *s2 = g_scene_work;
     float t;
 
     if (*(s32 *)(s2 + 0x1F24) > 0) {
@@ -39,10 +39,10 @@ void blitz_ace_ball_shot_update(void)
         u8 *s0;
         u8 *f;
 
-        particle_mgr_free(D_01B0A508, s2 + 0x130);
+        particle_mgr_free(g_particle_mgr, s2 + 0x130);
         idx = effect_target_is_flying(0) == 0 ? 4 : 3;
         s0 = s2 + idx * 0x130;
-        particle_mgr_start(D_01B0A508, s0, idx, 0, 0, effect_apply_damage_all, 0.02f);
+        particle_mgr_start(g_particle_mgr, s0, idx, 0, 0, effect_apply_damage_all, 0.02f);
         copy_vec(s0 + 0xD0, s2 + 0x1C40);
         *(float *)(s0 + 0xC4) = *(float *)(s2 + 0x1F10);
 

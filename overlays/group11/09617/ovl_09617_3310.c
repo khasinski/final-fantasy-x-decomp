@@ -5,7 +5,7 @@
 extern void EgoMovMat_set_target_scale(void *);
 extern void EgoMovMat_visit(void *);
 
-extern u8 D_01B00B14;                   /* visit mark of this frame */
+extern u8 g_ego_visit_mark;                   /* visit mark of this frame */
 
 /* Moves the matrix over to another parent; at `blend` 1 at once. */
 static __inline__ void ego_mov_mat_set_parent(GraspMovingMatrix *mat, EgoStdMat *parent, float blend) {
@@ -52,8 +52,8 @@ retry:
             }
             break;
         case 20:
-            ego_mov_mat_set_parent(&o->matrix, &D_01B008F0, 1.0f);
-            ego_mov_mat_visit(&o->matrix, D_01B00B14);
+            ego_mov_mat_set_parent(&o->matrix, &g_root_mat, 1.0f);
+            ego_mov_mat_visit(&o->matrix, g_ego_visit_mark);
             sceVu0CopyVector(&o->throwStart, &o->matrix.position);
             ego_chr_get_btl_pos(o->target, &position);
             sceVu0SubVector(&o->throwPath, &position, &o->throwStart);
@@ -79,20 +79,20 @@ retry:
         case 30:
             ego_chr_clear_org_mtx(o->target);
 
-            ego_vec_init(&o->hitPosition, &D_01B00B18);
+            ego_vec_init(&o->hitPosition, &g_scene_root);
             sceVu0CopyVector(&o->hitPosition.v, &o->matrix.position);
             o->hitPosition.v.y -= 0.2f;
-            ego_vec_init(&o->hitScale, &D_01B00B18);
+            ego_vec_init(&o->hitScale, &g_scene_root);
             o->hitScale.v.x = 1.0f;
             o->hitScale.v.y = 1.0f;
             o->hitScale.v.z = 1.0f;
             o->hitScale.v.w = 0.8f;
-            ego_std_mat_init(&o->hitTransform, &D_01B00B18, &D_01B008F0, &o->hitPosition, &D_01B008C0, &o->hitScale);
-            ego_part_init(&o->hit, &D_01B00B38, &o->hitTransform, D_01B0FDFC, &D_01B0FDD0, 2);
-            ego_se_init(&o->sound, &D_01B00B18, &D_01B008F0, &o->hitPosition, D_01B00708, 1);
+            ego_std_mat_init(&o->hitTransform, &g_scene_root, &g_root_mat, &o->hitPosition, &g_root_rot, &o->hitScale);
+            ego_part_init(&o->hit, &g_effect_root, &o->hitTransform, g_particle_cfg, &g_particle_heap_mgr, 2);
+            ego_se_init(&o->sound, &g_scene_root, &g_root_mat, &o->hitPosition, g_effect_oef2, 1);
             ego_se_start(&o->sound, 0);
 
-            MsSetDamage(D_01B0073C, D_01B00748, 2);
+            MsSetDamage(g_caster_id, g_target_ids, 2);
             MsEffectEndMotion(o->target->id, 5);
             o->state = 10000;
             break;

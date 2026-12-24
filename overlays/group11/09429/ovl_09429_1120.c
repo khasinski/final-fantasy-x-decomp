@@ -6,12 +6,12 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern P8Motion g_68a8;
-extern P8PppMgr g_68e0;
-extern u8 *g_6924;
-extern BlurTrack *g_68d4;
-extern ParticleShake *g_68d8;
-extern int g_0688[];
+extern P8Motion g_motion_seq;
+extern P8PppMgr g_particle_mgr;
+extern u8 *g_ppp_packet_buf;
+extern BlurTrack *g_screen_blur;
+extern ParticleShake *g_screen_shake;
+extern int g_caster_joint_ids[];
 extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
@@ -29,9 +29,9 @@ void rainbow_main_task(P8Task *task)
     int r0;
     int r1;
 
-    r0 = effect_motion_seq_update(&g_68a8);
-    r1 = particle_mgr_update(&g_68e0, g_6924);
-    if (r1 == 1 && r0 == 1 && g_68d0 <= 0 && (g_68d8->flags & 0x8000) && (g_68d4->flags & 0x8000)) {
+    r0 = effect_motion_seq_update(&g_motion_seq);
+    r1 = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
+    if (r1 == 1 && r0 == 1 && g_ray_emit_frames_left <= 0 && (g_screen_shake->flags & 0x8000) && (g_screen_blur->flags & 0x8000)) {
         task->arg.value = 3;
         task->top->fn = effect_task_terminate_after_delay;
     }
@@ -49,18 +49,18 @@ void rainbow_emit_rays_task(void)
     int i;
     P8PObj *obj;
 
-    if (g_68cc > 0) {
-        g_68cc--;
+    if (g_ray_emit_delay_frames > 0) {
+        g_ray_emit_delay_frames--;
         return;
     }
-    if (g_68d0 <= 0) {
+    if (g_ray_emit_frames_left <= 0) {
         return;
     }
-    g_68d0--;
-    if (++g_68c8 < 4) {
+    g_ray_emit_frames_left--;
+    if (++g_ray_emit_interval_timer < 4) {
         return;
     }
-    g_68c8 = 0;
+    g_ray_emit_interval_timer = 0;
 
     effect_targets_get_center_pos(vA0);
     vA0[1] = effect_target_get_ground_y(0) - 12.0f;
@@ -84,7 +84,7 @@ void rainbow_emit_rays_task(void)
         sceVu0RotMatrixY(m0, m0, op_random(3.1415927f));
         sceVu0MulMatrix(m0, m1, m0);
         sceVu0ApplyMatrix(vC0, m0, vB0);
-        particle_mgr_start(&g_68e0, obj, 0, 0.2f, 0, 0, 0);
+        particle_mgr_start(&g_particle_mgr, obj, 0, 0.2f, 0, 0, 0);
         obj->rot.v.x = op_random(0.17453294f);
         obj->rot.v.y = op_random(6.2831855f);
         obj->rot.v.z = op_random(0.17453294f);
@@ -99,7 +99,7 @@ void rainbow_attach_bone_cb(P8PObj *obj)
     float m0[16];
     float m1[16];
 
-    effect_target_get_bone_mtx_unscaled(-1, g_0688[obj->param.chr], m0);
+    effect_target_get_bone_mtx_unscaled(-1, g_caster_joint_ids[obj->param.chr], m0);
     sceVu0UnitMatrix(m1);
     sceVu0RotMatrixZ(m1, m1, 1.5707964f);
     sceVu0MulMatrix(obj->basis.matrix[0], m0, m1);

@@ -15,20 +15,20 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_04f0[];
-extern const P8MotCmd g_ovl_dat_0520[];
-extern const P8MotCmd g_ovl_dat_0540[];
-extern OvlCount_09342_0990 g_ovl_dat_0588;
-extern P8Motion g_ovl_55f8;
-extern BlurTrack g_ovl_5618;
-extern ParticleShake g_ovl_5638;
-extern void *g_ovl_ptr_5668;
-extern TargetMotion_09342 g_ovl_5670[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern const P8MotCmd g_target_motion_cmds[];
+extern OvlCount_09342_0990 g_targets;
+extern P8Motion g_caster_motion_seq;
+extern BlurTrack g_screen_blur;
+extern ParticleShake g_screen_shake;
+extern void *g_ground_omd;
+extern TargetMotion_09342 g_target_launches[];
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_59b0;
-extern void *g_ovl_ptr_5ae0;
-extern void *g_ovl_ptr_5ae4;
+extern P8PObj g_caster_particle;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
@@ -73,20 +73,20 @@ int earthquake_crack_scene_init(void)
     P8Task *t;
     int i;
 
-    g_ovl_ptr_5ae0 = p;
-    g_ovl_ptr_5ae4 = p + 0x40000;
-    g_ovl_ptr_5668 = p + 0x140000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_ground_omd = p + 0x140000;
     res = g_ovl_res;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5ae0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    ctx = &g_ovl_59b0;
+    ctx = &g_caster_particle;
     particle_mgr_start(mgr, ctx, 1.2f, 0, 66, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 3);
     ctx->rot.f[1] = effect_target_get_yaw(-1);
     p += 0x240000;
-    effect_sound_seq_init(p, res, g_ovl_dat_04f0);
+    effect_sound_seq_init(p, res, g_caster_sound_cmds);
     pos0p = pos0;
 
     ctx->attachment = p;
@@ -97,10 +97,10 @@ int earthquake_crack_scene_init(void)
     off[2] = -24.0f;
     off[3] = 1.0f;
 
-    work = g_ovl_5670;
-    for (i = 0; i < g_ovl_dat_0588.count; i++, work++) {
+    work = g_target_launches;
+    for (i = 0; i < g_targets.count; i++, work++) {
         work->savedState = effect_target_set_gravity(i, 0);
-        effect_motion_seq_init(i, &work->motion, g_ovl_dat_0540);
+        effect_motion_seq_init(i, &work->motion, g_target_motion_cmds);
         effect_target_get_pos(i, pos1, 3);
         pos0[1] = pos1[1];
         vec3_dir_to_pitch_yaw(rot, pos0p, pos1);
@@ -128,7 +128,7 @@ int earthquake_crack_scene_init(void)
         effect_task_enqueue(t);
     }
 
-    shk = &g_ovl_5638;
+    shk = &g_screen_shake;
     effect_screen_shake_start(shk, 32);
     shk->curve[0][0] = 4.0f;
     shk->curve[0][1] = 2.0f;
@@ -138,7 +138,7 @@ int earthquake_crack_scene_init(void)
     shk->curve[1][2] = 0.0f;
     shk->flags |= 3;
     shk->delay = 76;
-    f = &g_ovl_5618;
+    f = &g_screen_blur;
 
     f->onFinish = 0;
     f->start = 80;
@@ -148,7 +148,7 @@ int earthquake_crack_scene_init(void)
 
     earthquake_crack_build_omd();
     earthquake_crack_set_all_draw_situation(1);
-    effect_motion_seq_init(-1, &g_ovl_55f8, g_ovl_dat_0520);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     t = effect_task_alloc(earthquake_crack_main_task);
     t->group = 2;
     effect_task_enqueue(t);
@@ -163,7 +163,7 @@ void earthquake_crack_build_omd(void)
     float off[4];
     float v0[4];
     float v1[4];
-    P8PObj *ctx = &g_ovl_59b0;
+    P8PObj *ctx = &g_caster_particle;
     int s;
 
     sceVu0UnitMatrix(m);
@@ -196,6 +196,6 @@ void earthquake_crack_build_omd(void)
     v1[2] = 7.8f;
     v1[3] = 1.0f;
 
-    yiRectToOMD(g_ovl_ptr_5668, 0x100000, 0, 0, inv, v0, v1, 1);
-    yiRectToOMD_maketex(g_ovl_ptr_5668, v0, v1, 256, 0x10401C0UL, 0x00FF000000FF0000UL, 1.0f);
+    yiRectToOMD(g_ground_omd, 0x100000, 0, 0, inv, v0, v1, 1);
+    yiRectToOMD_maketex(g_ground_omd, v0, v1, 256, 0x10401C0UL, 0x00FF000000FF0000UL, 1.0f);
 }

@@ -14,7 +14,7 @@ extern float vec3_distance(float *, float *);
 
 void reels_status_throw_selected_targets(void) {
     float pos[4];
-    FlightScene *work = D_01B0DF78;
+    FlightScene *work = g_scene;
     TrailVolley *blk = &work->volley;
     TrailFlight *item = blk->items;
     s32 n = work->current->count;
@@ -43,7 +43,7 @@ void reels_status_throw_selected_targets(void) {
     }
     blk->count = n;
     blk->completed = 0;
-    particle_mgr_free(&D_01B0DEB0, blk->source);
+    particle_mgr_free(&g_particle_mgr, blk->source);
     effect_caster_weapon_hide();
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "p7_overlay.h"
 
-extern float D_01B00A90;
-extern s32 D_01B00AB8;
+extern float g_screen_color_scale;
+extern s32 g_tt_scene;
 
 
 int doom_screen_darken_update(void)
@@ -11,17 +11,17 @@ int doom_screen_darken_update(void)
     int c[4];
     float a;
 
-    if (D_01B00AB8 >= 176) {
-        D_01B00A90 += 0.035000002f;
-        D_01B00A90 = (D_01B00A90 < 0.30000001192092896f) ? 0.30000001192092896f : ((D_01B00A90 > 1.0f) ? 1.0f : D_01B00A90);
-        if (D_01B00A90 == 1.0f) {
+    if (g_tt_scene >= 176) {
+        g_screen_color_scale += 0.035000002f;
+        g_screen_color_scale = (g_screen_color_scale < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
+        if (g_screen_color_scale == 1.0f) {
             return 0;
         }
     } else {
-        D_01B00A90 -= 0.046666666865348816f;
-        D_01B00A90 = (D_01B00A90 < 0.30000001192092896f) ? 0.30000001192092896f : ((D_01B00A90 > 1.0f) ? 1.0f : D_01B00A90);
+        g_screen_color_scale -= 0.046666666865348816f;
+        g_screen_color_scale = (g_screen_color_scale < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
     }
-    a = D_01B00A90;
+    a = g_screen_color_scale;
     c[0] = 0x80;
     c[1] = 0x80;
     c[2] = 0x80;

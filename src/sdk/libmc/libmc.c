@@ -651,7 +651,7 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
     return ret;
 }
 
-void func_002E06A8_(s32 a, s32 b, s32 sema) __asm__("func_002E06A8");
+void func_002E06A8_(s32 a, s32 b, s32 sema) __asm__("cdDelayThreadAlarm");
 void func_002E06A8_(s32 a, s32 b, s32 sema)
 {
     iSignalSema(sema);

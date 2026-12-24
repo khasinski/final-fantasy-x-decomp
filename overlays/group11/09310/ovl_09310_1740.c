@@ -7,11 +7,11 @@ typedef struct {
     int count;
 } Info510_09310_1740;
 
-extern Info510_09310_1740 D_01B00510;
-extern int D_01B06C40;
-extern P8Motion D_01B06C48;
-extern u8 D_01B07170[];
-extern void *D_01B072E4;
+extern Info510_09310_1740 g_targets;
+extern int g_effect_id;
+extern P8Motion g_caster_motion_seq;
+extern u8 g_particle_mgr[];
+extern void *g_ppp_packet_buf;
 
 extern void MsEffectTerminate(int);
 extern int blender_spin_targets_step(void);
@@ -29,18 +29,18 @@ void blender_main_task(void)
 
     blender_draw_uv_overlay();
     effect_target_get_pos(-1, pos, 0);
-    effect_vec_copy(D_01B07110, pos);
-    r0 = effect_sound_seq_update(D_01B07110);
+    effect_vec_copy(g_caster_sound_seq, pos);
+    r0 = effect_sound_seq_update(g_caster_sound_seq);
     r1 = blender_spin_targets_step();
-    r2 = effect_motion_seq_update(&D_01B06C48);
-    r3 = particle_mgr_update(D_01B07170, D_01B072E4);
+    r2 = effect_motion_seq_update(&g_caster_motion_seq);
+    r3 = particle_mgr_update(g_particle_mgr, g_ppp_packet_buf);
 
     if (r3 == 1 && r1 == 1 && r2 == 1 && r0 == 1) {
         int i;
         effect_target_set_calc_norm(-1, 0);
-        for (i = 0; i < D_01B00510.count; i++) {
+        for (i = 0; i < g_targets.count; i++) {
             effect_target_set_org_mtx(i, 0);
         }
-        MsEffectTerminate(D_01B06C40);
+        MsEffectTerminate(g_effect_id);
     }
 }

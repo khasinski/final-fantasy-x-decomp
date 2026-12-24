@@ -16,7 +16,7 @@ typedef struct {
     u16 h08;
 } ArgD0B8;
 
-void func_01B0D0B8(ArgD0B8 *a)
+void EgoChrOvr_start_alpha_fade(ArgD0B8 *a)
 {
     OvlObj *v1 = a->obj;
     float f0;

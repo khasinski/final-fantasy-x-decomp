@@ -1,11 +1,11 @@
 #include "scene_objects.h"
 
-extern SceneSlot80 D_01B18A80[256];
+extern SceneSlot80 g_sprite_pool[256];
 
 void scene_slot80_pool_clear(void)
 {
     int i;
-    SceneSlot80 *p = D_01B18A80;
+    SceneSlot80 *p = g_sprite_pool;
     for (i = 256; i != 0; i--, p++) {
         p->animation = 0;
     }

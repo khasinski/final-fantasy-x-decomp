@@ -13,13 +13,13 @@ typedef struct {
     s32 i54B0;
 } Work1368;
 
-extern Work1368 *D_01B09358;
+extern Work1368 *g_scene_work;
 extern void effect_target_get_opt_pos(s32, s32, float *);
 extern float vec3_distance(float *, float *);
 
 void energy_rain_plan_vault(void)
 {
-    Work1368 *s0 = D_01B09358;
+    Work1368 *s0 = g_scene_work;
     float *s2 = s0->vF80;
     float *s1 = s0->vF90;
     float *a1;

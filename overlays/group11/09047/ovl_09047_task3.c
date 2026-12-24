@@ -2,19 +2,19 @@
 
 /* F2 TU rank 107: EgoTaskTag constructor. Compiled with -O0. */
 
-extern EgoClass D_01B027D8; /* EgoTaskTag */
+extern EgoClass g_ego_task_tag_class; /* EgoTaskTag */
 
-void func_01B0BE28(EgoListItm *ring);
+void ego_list_itm_init(EgoListItm *ring);
 
 void EgoTaskTag_init(EgoTaskTag **a)
 {
     EgoTaskTag *task;
     EgoTaskTag *self;
 
-    (*a)->klass = &D_01B027D8;
+    (*a)->klass = &g_ego_task_tag_class;
     task = *a;
     self = *a;
-    func_01B0BE28(&self->ring);
-    func_01B0BE28(&task->ring);
+    ego_list_itm_init(&self->ring);
+    ego_list_itm_init(&task->ring);
     task->flags = 1;
 }

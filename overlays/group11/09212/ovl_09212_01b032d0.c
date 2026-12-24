@@ -27,14 +27,14 @@ typedef struct Ovl09212Work_09212_01b032d0 {
     s32 w31CC;
 } Ovl09212Work_09212_01b032d0;
 
-extern Ovl09212Work_09212_01b032d0 *D_01B0A8E8;
+extern Ovl09212Work_09212_01b032d0 *g_scene_work;
 
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
 float bezier_eval_quad(float, float, float, float);
 
 void bahamut_summon_lit_descent_step(void)
 {
-    Ovl09212Work_09212_01b032d0 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b032d0 *w = g_scene_work;
     float mtx[4][4];
     float vec[4];
     float t;

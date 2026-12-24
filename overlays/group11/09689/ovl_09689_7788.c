@@ -21,8 +21,8 @@ typedef struct DeathSprites {
     EgoChr *source;                         /* 0xE80 */
 } DeathSprites;
 
-extern void *D_01B00048;        /* GS packet */
-extern float D_01B00920[4][4], D_01B00960[4][4];    /* view, projection */
+extern void *g_ego_packet_ptr;        /* GS packet */
+extern float g_ego_camera_mtx[4][4], g_ego_screen_mtx[4][4];    /* view, projection */
 
 static __inline__ void clear_frame(SpriteFrameCursor *cursor)
 {
@@ -100,7 +100,7 @@ loop:
         mat[2][3] = 0.0f;
         draw.secondMatrix = second;
         draw.packedParams = 0;
-        draw.packet = D_01B00048;
+        draw.packet = g_ego_packet_ptr;
         draw.color = 0x00808080;
         ((u8 *)&draw.color)[3] = work->alpha;
 
@@ -108,18 +108,18 @@ loop:
         if (work->count < DEATH_SPRITES)
             slot = work->count;
         for (i = 0; i < slot; i++) {
-            sceVu0ApplyMatrix(mat[3], D_01B00920, &work->position[i]);
+            sceVu0ApplyMatrix(mat[3], g_ego_camera_mtx, &work->position[i]);
             mat[0][0] = mat[1][1] = mat[2][2] = work->velocity[i].w;
-            sceVu0MulMatrix(screen, D_01B00960, mat);
+            sceVu0MulMatrix(screen, g_ego_screen_mtx, mat);
             sceVu0CopyMatrix(second, mat);
             second[3][2] -= 20.0f;
-            sceVu0MulMatrix(second, D_01B00960, second);
+            sceVu0MulMatrix(second, g_ego_screen_mtx, second);
             step_sprite_animation(&work->frames[i], work->animation, &draw, 0);
             work->position[i].x += work->velocity[i].x;
             work->position[i].y += work->velocity[i].y;
             work->velocity[i].y -= 0.05f;
         }
-        D_01B00048 = draw.packet;
+        g_ego_packet_ptr = draw.packet;
         if (work->fading != 0) {
             work->alpha -= 4;
         }

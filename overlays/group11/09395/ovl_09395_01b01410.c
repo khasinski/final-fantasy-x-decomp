@@ -2,9 +2,9 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 D_01B00FA0[];
-extern void *D_01B009A8;
-extern void *D_01B00978;
+extern u8 g_reaper_org_mtx[];
+extern void *g_model_draw_work_buf;
+extern void *g_reaper_mdc;
 
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
@@ -16,7 +16,7 @@ void mega_death_draw_glow_model(float f20)
     void *s1;
     u8 alpha;
 
-    s1 = op_oef2_a_get(D_01B009C0, 2, 5);
+    s1 = op_oef2_a_get(g_effect_oef2, 2, 5);
     sceVu0UnitMatrix(mat0);
     sceVu0UnitMatrix(mat1);
     mat0[0][0] = 0.0010000001f;
@@ -41,10 +41,10 @@ void mega_death_draw_glow_model(float f20)
     *(u8 *)(param + 0x1C) = 0;
     *(u8 *)(param + 0x4D) = 0;
     *(u8 *)(param + 0x09) = 0;
-    *(void **)(param + 0x04) = D_01B009A8;
-    *(int *)(param + 0x14) = D_01B0131C;
-    *(int *)(param + 0x10) = D_01B01318;
-    D_01B01318 = D_01B01318 + D_01B01320 + D_01B01324;
+    *(void **)(param + 0x04) = g_model_draw_work_buf;
+    *(int *)(param + 0x14) = g_glow_uv_offset_v;
+    *(int *)(param + 0x10) = g_glow_uv_offset_u;
+    g_glow_uv_offset_u = g_glow_uv_offset_u + g_glow_uv_step_1 + g_glow_uv_step_2;
 
-    op1_mdc_ref_nolight(D_01B00978, param, D_01B00FA0, 0, 0, s1, 0.0f, mat0);
+    op1_mdc_ref_nolight(g_reaper_mdc, param, g_reaper_org_mtx, 0, 0, s1, 0.0f, mat0);
 }

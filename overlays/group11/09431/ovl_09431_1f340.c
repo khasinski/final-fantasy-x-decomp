@@ -2,10 +2,9 @@
 #include "p6_visit.h"
 #include "ovl_resident.h"
 
-extern int D_01B00040;                  /* paused */
-extern float D_01B00738;                /* height of the ground */
-extern void (*D_01B19C80)(void *, void *);
-extern void func_01B28D48(EgoIter *);
+extern int g_update_paused;                  /* paused */
+extern float g_caster_ground_y;                /* height of the ground */
+extern void (*g_ego_rot_mtx_funcs)(void *, void *);
 extern void EgoRing_reserve_full_wrap(PointReservation *);
 
 static __inline__ void update_ring_samples(EgoIter *visit)
@@ -25,11 +24,11 @@ static __inline__ void update_ring_samples(EgoIter *visit)
 
         sourceVisit.cur = &source->node;
         sourceVisit.mark = visit->mark;
-        func_01B28D48(&sourceVisit);
+        EgoStdMat_visit_thunk(&sourceVisit);
         if (emitter->alpha < 0.0f) {
             emitter->alpha = 0.0f;
         }
-        if (emitter->active && !D_01B00040 && emitter->enabled) {
+        if (emitter->active && !g_update_paused && emitter->enabled) {
             request.ring = &emitter->ring;
             request.requested = 4;
             EgoRing_reserve_full_wrap(&request);
@@ -42,11 +41,11 @@ static __inline__ void update_ring_samples(EgoIter *visit)
                 point.x = 5.0f;
                 point.w = 1.0f;
                 point.z = 0.0f;
-                D_01B19C80(matrix, &emitter->rotation);
+                g_ego_rot_mtx_funcs(matrix, &emitter->rotation);
                 sceVu0CopyVector(&matrix[3], &emitter->position);
                 sceVu0MulMatrix(matrix, ((EgoStdMat *)emitter->source)->mA0, matrix);
                 sceVu0ApplyMatrix(&point, matrix, &point);
-                point.y = D_01B00738;
+                point.y = g_caster_ground_y;
                 point.w = emitter->alpha;
                 sceVu0CopyVector(&request.points[0][i], &point);
                 emitter->position.x += step.x;

@@ -31,13 +31,13 @@ typedef struct Burst_09215 {
     u8 pad39E[2];
 } Burst_09215;
 
-extern Sequence D_01B06108;
-extern int D_01B005DC;
-extern const P8MotCmd D_01B00580[], D_01B00588[];
-extern u8 D_01B09348[];
-extern Effect_09215 D_01B06140[], D_01B06AC0[];
-extern Burst_09215 D_01B07440[];
-extern u8 D_01B09140[][64], D_01B0EBC0[], D_01B00568[];
+extern Sequence g_breath_sequence;
+extern int g_target_count;
+extern const P8MotCmd g_breath_motion_cmds[], g_last_breath_motion_cmds[];
+extern u8 g_particle_mgr[];
+extern Effect_09215 g_breath_start_particles[], g_hit_particles[];
+extern Burst_09215 g_breath_projectiles[];
+extern u8 g_projectile_sound_seqs[][64], g_effect_oef2_data[], g_projectile_sound_cmds[];
 extern void effect_caster_face_target(int, int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
@@ -55,7 +55,7 @@ extern void particle_projectile_start(Burst_09215 *, int, float);
 
 void ovl_09215_sequence(void)
 {
-    Sequence *state = &D_01B06108;
+    Sequence *state = &g_breath_sequence;
     int index, frames;
     float delta[4] __attribute__((aligned(16)));
     float distance;
@@ -70,7 +70,7 @@ void ovl_09215_sequence(void)
 
     switch (state->phase) {
     case 0:
-        if (state->index < D_01B005DC) {
+        if (state->index < g_target_count) {
             effect_caster_face_target(state->index, 2, 11);
             state->index++;
             state->delay = 15;
@@ -81,28 +81,28 @@ void ovl_09215_sequence(void)
         }
         break;
     case 1:
-        if (state->index < D_01B005DC)
-            effect_motion_seq_init(-1, &state->motion, D_01B00580);
+        if (state->index < g_target_count)
+            effect_motion_seq_init(-1, &state->motion, g_breath_motion_cmds);
         else
-            effect_motion_seq_init(-1, &state->motion, D_01B00588);
+            effect_motion_seq_init(-1, &state->motion, g_last_breath_motion_cmds);
         state->delay = 14;
         state->phase = 2;
         break;
     case 2:
         index = state->index - 1;
-        effect = &D_01B06140[index];
-        particle_mgr_start(D_01B09348, effect, 2, 0, 0, 0, 0.1f);
+        effect = &g_breath_start_particles[index];
+        particle_mgr_start(g_particle_mgr, effect, 2, 0, 0, 0, 0.1f);
         effect_target_get_pos(-1, effect->pos, 2);
         effect->heading = effect_target_get_yaw(-1);
         effect->pos[1] += 11.0f;
         effect->rot[2] -= 17.0f;
 
-        burst = &D_01B07440[index];
-        particle_mgr_start(D_01B09348, burst, 0, 0, 0, 0, 0.11f);
+        burst = &g_breath_projectiles[index];
+        particle_mgr_start(g_particle_mgr, burst, 0, 0, 0, 0, 0.11f);
         effect_target_get_pos(-1, burst->effect.pos, 2);
         effect_target_get_pos(index, burst->target, 1);
-        model = D_01B09140[index];
-        effect_sound_seq_init(model, D_01B0EBC0, D_01B00568);
+        model = g_projectile_sound_seqs[index];
+        effect_sound_seq_init(model, g_effect_oef2_data, g_projectile_sound_cmds);
         burst->effect.model = model;
         vec3_dir_to_pitch_yaw(&burst->effect.angle, burst->effect.pos, burst->target);
         burst->effect.angle = 0.0f;
@@ -115,10 +115,10 @@ void ovl_09215_sequence(void)
         burst->w394 = -1;
         burst->h39C = 1;
         burst->rate = 0.11f;
-        burst->manager = D_01B09348;
+        burst->manager = g_particle_mgr;
         burst->w388 = 0;
         burst->index = index;
-        animated_trail_init(burst->particle, *particle_mgr_get_shape_anim(D_01B09348, 0), burst->effect.pos);
+        animated_trail_init(burst->particle, *particle_mgr_get_shape_anim(g_particle_mgr, 0), burst->effect.pos);
         burst->duration = 56;
         burst->sizeZ = 0.8f;
         burst->mode = 16;
@@ -131,8 +131,8 @@ void ovl_09215_sequence(void)
         frames = (int)(distance / 6.0f);
         if (frames >= 2)
             frames--;
-        effect = &D_01B06AC0[index];
-        particle_mgr_start(D_01B09348, effect, 1, frames, 0, particle_apply_damage, 0.14f);
+        effect = &g_hit_particles[index];
+        particle_mgr_start(g_particle_mgr, effect, 1, frames, 0, particle_apply_damage, 0.14f);
         effect_target_get_pos(index, effect->pos, 1);
         effect->heading = effect_target_get_yaw(index);
         effect->handle = effect_target_get_chr_id(index);

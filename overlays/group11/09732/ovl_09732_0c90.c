@@ -20,12 +20,12 @@ typedef struct {
     int idx;
 } OvlArg9732;
 
-extern P8PObj *g_78bc;
-extern SpawnTbl9732 g_4f0[];
-extern u8 g_7818[];
+extern P8PObj *g_scene_work;
+extern SpawnTbl9732 g_explosion_spawn_table[];
+extern u8 g_particle_mgr[];
 struct Oef2Hdr;
 extern struct Oef2Hdr g_res_data;
-extern int g_510[];
+extern int g_debris_bone_ids[];
 
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
@@ -34,11 +34,11 @@ extern void effect_target_get_bone_pos(int, int, void *, void *);
 
 P8PObj *overpass_expl1_start_entry(int idx)
 {
-    SpawnTbl9732 *e = &g_4f0[idx];
-    P8PObj *ctx = &g_78bc[idx];
+    SpawnTbl9732 *e = &g_explosion_spawn_table[idx];
+    P8PObj *ctx = &g_scene_work[idx];
     P8Vec *dst;
 
-    particle_mgr_start(g_7818, ctx, e->w18, 0, e->f10, 0, 0);
+    particle_mgr_start(g_particle_mgr, ctx, e->w18, 0, e->f10, 0, 0);
     dst = &ctx->trans;
     MMI_COPY_VEC_A3(dst, &e->pos);
     ctx->rot.v.y = e->f14;
@@ -63,7 +63,7 @@ void overpass_expl1_emit_debris(void)
     tmp[1] = op_random(1.0f) * 1000.0f;
     tmp[2] = op_random(1.0f) * 1000.0f;
     tmp[3] = 1.0f;
-    effect_target_get_bone_pos(-1, g_510[rand() % 5], tmp, p);
+    effect_target_get_bone_pos(-1, g_debris_bone_ids[rand() % 5], tmp, p);
     p->velocity[0] = op_random(5.0f);
     p->velocity[1] = -(op_random_p(5.0f) + 3.0f);
     p->velocity[2] = op_random(5.0f);

@@ -12,9 +12,9 @@ int MsBtlReadMonster(void);
 void Mon_LoadAll(void);
 void MsBtlReadCueDone(void);
 
-s8 func_001AF9E8(int flag) {
-    s8 old = D_003172F0.noEffectLoad;
-    D_003172F0.noEffectLoad = flag & 1;
+s8 MsSetNoEffectLoad(int flag) {
+    s8 old = btl.noEffectLoad;
+    btl.noEffectLoad = flag & 1;
     return old;
 }
 
@@ -35,7 +35,7 @@ void MsDebugFill(int n) {
 
 void MsBtlReadInit(void) {
     g_BtlMonScriptBinCount = 0;
-    D_003172F0.weaponReadIndex = D_003172F0.monsterReadIndex = 0;
+    btl.weaponReadIndex = btl.monsterReadIndex = 0;
     g_MsBtlReadSoundBank = 0;
 }
 
@@ -73,34 +73,34 @@ void MsBtlReadManage(void)
     BtlChr *c;
     int id;
 
-    if (D_003172F0.readDelayOn != 0 && (s8)D_003172F0.readDelay != 0) {
-        D_003172F0.readDelay--;
+    if (btl.readDelayOn != 0 && (s8)btl.readDelay != 0) {
+        btl.readDelay--;
         return;
     }
-    s = &D_003172F0.sceneBanks[1];
-    switch (D_003172F0.battlePhase) {
+    s = &btl.sceneBanks[1];
+    switch (btl.battlePhase) {
     case 4:
         if (AtelIsCallbackQue() != 0) {
             break;
         }
-        D_003172F0.battlePhase = 5;
+        btl.battlePhase = 5;
     case 5:
         {
             void *p = s->handle;
-            D_003172F0.battlePhase = 6;
-            MsBattleExeSetIndex(D_003172F0.f2109, D_003172F0.battleSceneFile);
-            GetCD()->readFile(D_003172F0.battleSceneFile, p, MsBtlReadFileDone, 0);
+            btl.battlePhase = 6;
+            MsBattleExeSetIndex(btl.f2109, btl.battleSceneFile);
+            GetCD()->readFile(btl.battleSceneFile, p, MsBtlReadFileDone, 0);
         }
         break;
     case 7:
         FlushCache(0);
         if (MsBtlReadSetScene() != 10) {
         case 8:
-            D_003172F0.battlePhase = 9;
-            D_003172F0.placeChrsOnRead = 1;
+            btl.battlePhase = 9;
+            btl.placeChrsOnRead = 1;
             {
-                int fld = (u16)D_003172F0.battleMapNo & 0x3FF;
-                if ((u16)D_003172F0.battleMapNo & 0x400) {
+                int fld = (u16)btl.battleMapNo & 0x3FF;
+                if ((u16)btl.battleMapNo & 0x400) {
                     yiBattleMapReadNB(fld, 0);
                 } else {
                     yiFieldMapReadNB(fld, 0);
@@ -114,24 +114,24 @@ void MsBtlReadManage(void)
             if ((yiGetRenderStatus() & 0x40) != 0) {
                 break;
             }
-            D_003172F0.battlePhase = 10;
+            btl.battlePhase = 10;
         case 10:
         }
-        D_003172F0.startReady = 1;
+        btl.startReady = 1;
         MsCalcChrDirAll();
-        D_003172F0.firstAttackMode = MsGetFirstAttack(0x20);
-        MsAtelRegist(0, D_003172F0.encounterName, D_003172F0.sceneBanks[0].script);
-        MsAtelRegist(0, D_003172F0.encounterName, s->script);
+        btl.firstAttackMode = MsGetFirstAttack(0x20);
+        MsAtelRegist(0, btl.encounterName, btl.sceneBanks[0].script);
+        MsAtelRegist(0, btl.encounterName, s->script);
         MsAtelSetUp(0);
-        if (D_003172F0.firstAttackSet != 0xFF) {
-            D_003172F0.firstAttackMode = D_003172F0.firstAttackSet;
+        if (btl.firstAttackSet != 0xFF) {
+            btl.firstAttackMode = btl.firstAttackSet;
         }
-        SndSetReverbPlaySwitch(D_003172F0.sceneBanks[1].scene->b1 == 1);
-        if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU && D_003172F0.battleType != 2) {
+        SndSetReverbPlaySwitch(btl.sceneBanks[1].scene->b1 == 1);
+        if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU && btl.battleType != 2) {
             g_SaveData.menu.battleCount++;
         }
         MsAtelRequestCamera(0, 0xFF, 0x18, 0xFFFF, 0, 1, 0, 0);
-        D_003172F0.readDelay = 0x3C;
+        btl.readDelay = 0x3C;
         for (i = 0; i < 18; i++) {
             c = MsGetChr(i);
             MsSetChrVisibleEvent(i, 0);
@@ -141,10 +141,10 @@ void MsBtlReadManage(void)
                 MsSetMotion(i, 0x3F, 0, 0, 1, 0, 0);
             }
         }
-        if (D_003172F0.placeChrsOnRead != 0) {
+        if (btl.placeChrsOnRead != 0) {
             MsPlaceMonsters();
         }
-        D_003172F0.battlePhase = 11;
+        btl.battlePhase = 11;
     case 11:
         for (i = 0; i < 18; i++) {
             c = MsGetChr(i);
@@ -161,13 +161,13 @@ void MsBtlReadManage(void)
                 MsBtlReadCueRegistChrWeapon(id, 3);
             }
         }
-        D_003172F0.battlePhase = 12;
+        btl.battlePhase = 12;
     case 12:
         if (MsBtlReadCueLevel() != 0) {
             break;
         }
         MsAtelRequestCamera(0, 0xFF, 0x75, 0xFFFF, 0, 1, 0, 0);
-        D_003172F0.readDelay = 0x3C;
+        btl.readDelay = 0x3C;
         MsBtlReadMonster();
         break;
     case 14:
@@ -184,17 +184,17 @@ void MsBtlReadManage(void)
                 MsBtlReadCueRegist(2, id, id, f08, 3);
             }
         }
-        D_003172F0.battlePhase = 15;
+        btl.battlePhase = 15;
         break;
     case 15:
         if (MsBtlReadCueLevel() != 0) {
             break;
         }
         MsAtelRequestCamera(0, 0xFF, 0x76, 0xFFFF, 0, 1, 0, 0);
-        D_003172F0.readDelay = 0x3C;
-        D_003172F0.battlePhase = 16;
+        btl.readDelay = 0x3C;
+        btl.battlePhase = 16;
     case 16:
-        D_003172F0.battlePhase = 17;
+        btl.battlePhase = 17;
         MsBtlReadScene(s->scene->soundBank);
         break;
     case 19:
@@ -205,14 +205,14 @@ void MsBtlReadManage(void)
                 MsBtlReadCueRegist(2, id, id, c->motionGroupId, 2);
             }
         }
-        D_003172F0.battlePhase = 20;
+        btl.battlePhase = 20;
     case 20:
         if (MsBtlReadCueLevel() != 0) {
             break;
         }
-        D_003172F0.battlePhase = 21;
+        btl.battlePhase = 21;
     case 21:
-        switch (D_003172F0.firstAttackMode) {
+        switch (btl.firstAttackMode) {
         case 0:
             break;
         case 1:
@@ -222,9 +222,9 @@ void MsBtlReadManage(void)
             MsMessageCueRegist(BTL_MSG_AMBUSH, 0, 0, 0x11, 0x19);
             break;
         }
-        D_003172F0.battlePhase = 22;
+        btl.battlePhase = 22;
     case 22:
-        if (D_003172F0.messages.drawResult != 0) {
+        if (btl.messages.drawResult != 0) {
             break;
         }
         if (MsSEPtransCheck() != 0) {
@@ -234,8 +234,8 @@ void MsBtlReadManage(void)
             break;
         }
         EE_PROTO(int (*)(void), func_0010AE48)();
-        D_003172F0.battlePhase = 1;
-        D_003172F0.mainPhaseStarted = 1;
+        btl.battlePhase = 1;
+        btl.mainPhaseStarted = 1;
         MsAtelRequestSystemCheckExe(5, 1, 0, 0);
         MsAtelRequestCamera(0, 0xFF, 0x7C, 0xFFFF, 0, 1, 0, 0);
         break;
@@ -256,8 +256,8 @@ extern char g_MsMonDataMemLabel[];
 void MsBtlReadMonsterDone(CdReadRequest *req);
 
 int MsBtlReadSetScene(void) {
-    s8 flag = D_003172F0.f2109;
-    BattleSceneBank *s = &D_003172F0.sceneBanks[1];
+    s8 flag = btl.f2109;
+    BattleSceneBank *s = &btl.sceneBanks[1];
     MsSceneHeader *p = s->handle;
     int off1;
     int off2;
@@ -284,7 +284,7 @@ int MsBtlReadSetScene(void) {
         }
     }
     s->actorCount = s->requests->actorCount;
-    D_003172F0.underwater = s->scene->mode;
+    btl.underwater = s->scene->mode;
     if (flag == 0 && FFXIsDebug() != 0) {
         func_20471E0();
     }
@@ -294,24 +294,24 @@ int MsBtlReadSetScene(void) {
         MsSetRamChrData();
         MsPushBtlPosAll();
         MsBtlBridgeEvent2Btl();
-        AtelEventRemoveForBattle(D_003172F0.battleMapNo);
+        AtelEventRemoveForBattle(btl.battleMapNo);
         Sg_SetPlayer(0);
         Sg_IdSetEffectTableIndex(1);
-        if (AtelGetNowEventJumpMapNo() != D_003172F0.battleMapNo) {
+        if (AtelGetNowEventJumpMapNo() != btl.battleMapNo) {
             next = 8;
         } else {
             next = 10;
         }
     }
-    D_003172F0.battlePhase = next;
+    btl.battlePhase = next;
     return next;
 }
 
 int MsBtlReadMonster(void) {
-    int i = (s8)D_003172F0.monsterReadIndex;
+    int i = (s8)btl.monsterReadIndex;
     CdReadArgs sp0;
 
-    D_003172F0.battlePhase = 0xD;
+    btl.battlePhase = 0xD;
     for (; i < 8; i++) {
         BtlChr *m = MsGetMon(i);
         if (m->chrNum != 0xFFFF) {
@@ -338,7 +338,7 @@ int MsBtlReadMonster(void) {
                     buf = user_malloc(sz, 5, g_MsMonDataMemLabel, -1);
                     sp0.key = i;
                     m->file.buffer = buf;
-                    D_003172F0.monsterReadIndex = i + 1;
+                    btl.monsterReadIndex = i + 1;
                     GetCD()->readFile(id, buf, MsBtlReadMonsterDone, &sp0);
                     return -1;
                 } else {
@@ -349,7 +349,7 @@ int MsBtlReadMonster(void) {
         }
     }
     Mon_LoadAll();
-    D_003172F0.battlePhase = 0xE;
+    btl.battlePhase = 0xE;
     return 0;
 }
 
@@ -403,11 +403,11 @@ void Mon_LoadAll(void) {
         i++;
     } while (i < 8);
     if (n > 0) {
-        D_003172F0.chrScriptsReady = 1;
+        btl.chrScriptsReady = 1;
         MsAtelSetUp(1);
     }
     MsMonShuffleVariants();
-    MsSetFirstCTB(D_003172F0.firstAttackMode);
+    MsSetFirstCTB(btl.firstAttackMode);
     MsCheckStatus();
 }
 
@@ -493,18 +493,18 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
 }
 
 int MsBtlReadWeapon(void) {
-    int i = (s8)D_003172F0.weaponReadIndex;
-    D_003172F0.battlePhase = 0x12;
+    int i = (s8)btl.weaponReadIndex;
+    btl.battlePhase = 0x12;
     for (; i < 0x12; i++) {
         BtlChr *c = MsGetChr(i);
         if (i < 0x12 && c->participation.bytes.active != 0) {
             if (MsCDreadWeapon(i, c, 0) == 0) {
-                D_003172F0.weaponReadIndex = i + 1;
+                btl.weaponReadIndex = i + 1;
                 return -1;
             }
         }
     }
-    D_003172F0.battlePhase = 0x13;
+    btl.battlePhase = 0x13;
     return 0;
 }
 
@@ -677,7 +677,7 @@ void MsBtlReadMonsterProcess(int id, int mode) {
 }
 
 int MsCheckHitTerminateAll(void) {
-    GameState *g = &D_003172F0;
+    GameState *g = &btl;
     int i;
 
     for (i = 0; i < 31; i++) {
@@ -727,13 +727,13 @@ void MsBtlReadCueManage(void)
 {
     int cont;
 
-    if (D_003172F0.readCueCount == 0) {
+    if (btl.readCueCount == 0) {
         return;
     }
     cont = 1;
     do {
-        int idx = D_003172F0.readCueHead;
-        BattleReadCue *q = &D_003172F0.readCues[idx];
+        int idx = btl.readCueHead;
+        BattleReadCue *q = &btl.readCues[idx];
         int id = q->chrId;
         BtlChr *c = MsGetChr(id);
 
@@ -827,9 +827,9 @@ void MsBtlReadCueManage(void)
                 case 9:
                     break;
                 }
-                D_003172F0.readCueHead = (idx + 1) % 32;
-                D_003172F0.readCueCount--;
-                if (D_003172F0.readCueCount == 0) {
+                btl.readCueHead = (idx + 1) % 32;
+                btl.readCueCount--;
+                if (btl.readCueCount == 0) {
                     cont = 0;
                 }
             }
@@ -839,8 +839,8 @@ void MsBtlReadCueManage(void)
 }
 
 void MsBtlReadCueRegist(int a, int b, int c, int d, int e) {
-    if (D_003172F0.readCueCount < 0x20) {
-        BattleReadCue *q = &D_003172F0.readCues[(D_003172F0.readCueHead + D_003172F0.readCueCount) % 32];
+    if (btl.readCueCount < 0x20) {
+        BattleReadCue *q = &btl.readCues[(btl.readCueHead + btl.readCueCount) % 32];
 
         q->type = a;
         q->chrId = b;
@@ -849,7 +849,7 @@ void MsBtlReadCueRegist(int a, int b, int c, int d, int e) {
         q->action = e;
         q->state = 0;
         q->w8 = 0;
-        D_003172F0.readCueCount++;
+        btl.readCueCount++;
         MsBtlReadCueManage();
     }
 }
@@ -891,7 +891,7 @@ void MsBtlReadCueRegistChrWeapon(int id, int mask)
 }
 
 void MsBtlReadCueDone(void) {
-    if (D_003172F0.readCueCount != 0) {
-        D_003172F0.readCues[D_003172F0.readCueHead].state = 2;
+    if (btl.readCueCount != 0) {
+        btl.readCues[btl.readCueHead].state = 2;
     }
 }

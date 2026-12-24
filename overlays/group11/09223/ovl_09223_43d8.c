@@ -3,8 +3,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern s32 D_01B004DC;
-extern s32 D_01B004E0[];
+extern s32 g_miss_result_sent;
+extern s32 g_hit_motion_kinds[];
 
 typedef struct {
     u8 pad00[0x18];
@@ -42,27 +42,27 @@ void seed_burst_seed_task(Arg43D8 *a0) {
                 break;
             }
             if (s4->flag != 0) {
-                if (D_01B00E14 == 0) {
-                    MsSetDamage(D_01B004EC, -5, 0);
+                if (g_attack_missed == 0) {
+                    MsSetDamage(g_caster_id, -5, 0);
                 }
-            } else if (D_01B00E14 != 0) {
-                if (D_01B004DC == 0) {
-                    MsSetDamage(D_01B004EC, -5, 0);
-                    D_01B004DC++;
+            } else if (g_attack_missed != 0) {
+                if (g_miss_result_sent == 0) {
+                    MsSetDamage(g_caster_id, -5, 0);
+                    g_miss_result_sent++;
                 }
             } else {
-                MsDamageSetMotion(D_01B004F8, D_01B004E0[MsRnd() & 1], 1);
+                MsDamageSetMotion(g_target_ids, g_hit_motion_kinds[MsRnd() & 1], 1);
             }
-            if (D_01B00E14 == 0) {
-                ego_vec_init(&s4->pos, (EgoNode *)D_01B008C8);
+            if (g_attack_missed == 0) {
+                ego_vec_init(&s4->pos, (EgoNode *)g_scene_root);
                 sceVu0CopyVector(&s4->pos.v.x, s4->f210);
                 ego_std_mat_init(
-                    &s4->mat, (EgoNode *)D_01B008C8, (EgoStdMat *)D_01B006A0,
-                    &s4->pos, (EgoIVec *)D_01B00DE0, (EgoVec *)D_01B00DB0
+                    &s4->mat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat,
+                    &s4->pos, (EgoIVec *)g_hit_effect_rot, (EgoVec *)g_hit_effect_scale
                 );
                 ego_part_init(
-                    &s4->part, (EgoNode *)D_01B008E8, &s4->mat,
-                    (EgoPartRes *)D_01B0D1F4, (struct HeapMgr *)D_01B0D1C8, 0
+                    &s4->part, (EgoNode *)g_effect_root, &s4->mat,
+                    (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 0
                 );
             }
             s4->f1F0 *= -0.01f;

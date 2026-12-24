@@ -30,7 +30,7 @@ int slice_dice_near_dest_xz(TargetMotion_09435 *motion)
 
 void slice_dice_combo_init(void)
 {
-    TargetScene *scene = D_01B09248;
+    TargetScene *scene = g_scene_work;
     TargetMotion_09435 *motion = &scene->motion;
 
     motion->count = effect_targets_pick_weighted_hits(motion->targets);
@@ -48,7 +48,7 @@ void slice_dice_combo_init(void)
 
 void slice_dice_set_pos_clamped(float *pos)
 {
-    TargetMotion_09435 *motion = &D_01B09248->motion;
+    TargetMotion_09435 *motion = &g_scene_work->motion;
 
     if (motion->limitRadius == 1) {
         float center[4];
@@ -81,7 +81,7 @@ void slice_dice_emit_skid_dust(void)
     ShapeAnimation *tex;
     int i;
 
-    tex = op_oef2_a_get((struct Oef2Hdr *)D_01B0ED00, 9, 0);
+    tex = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, 9, 0);
     effect_target_get_pos(-1, pos, 3);
     pos[1] -= 2.0f;
     for (i = 0; i < 1; i++) {

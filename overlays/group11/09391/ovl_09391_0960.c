@@ -19,13 +19,13 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern P8MotCmd g_ovl_dat_04e0[];
-extern P8Motion g_ovl_6438;
-extern u8 g_ovl_6460[];
-extern void *g_ovl_ptr_64e0;
+extern u8 g_particle_prop_ops[];
+extern P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern u8 g_screen_fades[];
+extern void *g_shape_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern void *g_ovl_ptr_6528;
+extern void *g_particle_heap_buf;
 
 extern u8 *MsGetTargetRandomList2(int, int *);
 extern void shape_draw_work_reset_packet(void);
@@ -51,14 +51,14 @@ int drain_fury_scene_init(void)
     int i;
     int delay;
 
-    g_ovl_ptr_6528 = p;
-    g_ovl_ptr_652c = p + 0x40000;
-    g_ovl_ptr_64e0 = p + 0x140000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_shape_packet_buf = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6528, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    list = MsGetTargetRandomList2(g_ovl_6430, &count);
+    list = MsGetTargetRandomList2(g_effect_id, &count);
     work = (OvlWork_09391_0960 *)(p + 0x190000);
     delay = 1;
     for (i = 0; i < count; i++, work++) {
@@ -73,11 +73,11 @@ int drain_fury_scene_init(void)
 
     {
         int d = delay - 25;
-        g_ovl_dat_04e0[0].arg = d;
-        effect_motion_seq_init(-1, &g_ovl_6438, (d > 0) ? &g_ovl_dat_04e0[0] : &g_ovl_dat_04e0[1]);
+        g_caster_motion_cmds[0].arg = d;
+        effect_motion_seq_init(-1, &g_caster_motion_seq, (d > 0) ? &g_caster_motion_cmds[0] : &g_caster_motion_cmds[1]);
     }
-    effect_screen_fade_gray_start(g_ovl_6460, 1.0f, 0.5f, 8, 0);
-    effect_screen_fade_gray_start(g_ovl_6460 + 0x40, 0.5f, 1.0f, 16, delay + 20);
+    effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.5f, 8, 0);
+    effect_screen_fade_gray_start(g_screen_fades + 0x40, 0.5f, 1.0f, 16, delay + 20);
     effect_set_map_color_mod(1);
     t = effect_task_alloc((void *)shape_draw_work_reset_packet);
     t->b18 = 1;

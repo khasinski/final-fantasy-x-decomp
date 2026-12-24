@@ -89,8 +89,8 @@ typedef struct {
     s32 w22FC;            /* 0x22FC */
 } Work9555_09555_1d08;
 
-extern Obj1258 D_01B01258;
-extern Work9555_09555_1d08 *D_01B0ABE8;
+extern Obj1258 g_targets;
+extern Work9555_09555_1d08 *g_scene_work;
 
 
 extern void *effect_target_get_handle(s32);
@@ -139,8 +139,8 @@ void magus_summon_load_sisters(void)
 
 void magus_summon_spawn_sisters_hidden(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
-    Obj1258 *d = &D_01B01258;
+    Work9555_09555_1d08 *w = g_scene_work;
+    Obj1258 *d = &g_targets;
     void *p;
 
     p = effect_chr_alloc_with_mgrp(0x301A);
@@ -196,7 +196,7 @@ void magus_summon_spawn_sisters_hidden(void)
 
 void magus_summon_brighten_screen(void)
 {
-    effect_screen_fade_gray_start(D_01B0ABE8->b1C10, 0x1E, 0, 1.0f, 1.2f);
+    effect_screen_fade_gray_start(g_scene_work->b1C10, 0x1E, 0, 1.0f, 1.2f);
 }
 
 void magus_summon_clear_zbuf_cb(void)
@@ -206,10 +206,10 @@ void magus_summon_clear_zbuf_cb(void)
 
 void magus_summon_start_dome_particle(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s = &w->sub[12];
 
-    particle_mgr_start(D_01B0AA60, s, 0xC, 0, 0, 0, 0.0055f);
+    particle_mgr_start(g_particle_mgr, s, 0xC, 0, 0, 0, 0.0055f);
     copy_vec(s->pos, w->v1A60);
     s->cb104 = (void *)magus_summon_clear_zbuf_cb;
     w->w22F4 = 0x28;
@@ -219,7 +219,7 @@ void magus_summon_start_dome_particle(void)
 
 void magus_summon_grow_dome_particle(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s;
     float t;
     float sc;
@@ -238,7 +238,7 @@ void magus_summon_grow_dome_particle(void)
 
 void magus_summon_flash_white_long(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     ColorTrack *a = &w->objA[0];
 
     a->end[2] = 0xFF;
@@ -272,7 +272,7 @@ void magus_summon_flash_white_long(void)
 
 void magus_summon_flash_white_short(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     ColorTrack *a = &w->objA[0];
 
     a->end[2] = 0xFF;
@@ -316,10 +316,10 @@ void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2)
 
 void magus_summon_prepare_sky_backdrop(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s = &w->sub[11];
 
-    particle_mgr_start(D_01B0AA60, s, 0xB, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, s, 0xB, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 5000.0f;
     s->fC4 = w->f22F0;
@@ -327,7 +327,7 @@ void magus_summon_prepare_sky_backdrop(void)
 
 void magus_summon_show_sky_backdrop(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
 
     w->sub[12].cb104 = 0;
     copy_vec(w->sub[11].pos, w->v1A60);
@@ -337,11 +337,11 @@ void magus_summon_show_sky_backdrop(void)
 void magus_summon_restore_battle_backdrop(void)
 {
     s32 col[4];
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s = &w->sub[10];
 
-    particle_mgr_free(D_01B0AA60, &w->sub[11]);
-    particle_mgr_start(D_01B0AA60, s, 0xA, 0, 0, 0, 0.01f);
+    particle_mgr_free(g_particle_mgr, &w->sub[11]);
+    particle_mgr_start(g_particle_mgr, s, 0xA, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 100.0f;
     s->fC4 = w->f22F0;
@@ -352,12 +352,12 @@ void magus_summon_restore_battle_backdrop(void)
 
 void magus_summon_start_magic_circle(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s = &w->sub[9];
     float ang;
 
-    particle_mgr_free(D_01B0AA60, &w->sub[10]);
-    particle_mgr_start(D_01B0AA60, s, 9, 0, 0, 0, 0.008f);
+    particle_mgr_free(g_particle_mgr, &w->sub[10]);
+    particle_mgr_start(g_particle_mgr, s, 9, 0, 0, 0, 0.008f);
     copy_vec(s->pos, w->v1A60);
     ang = w->f22F0 + 3.1415927f;
     if (ang > 3.1415927f) {
@@ -374,7 +374,7 @@ void magus_summon_start_sister_pillars(void)
 {
     float v00[4];
     float v10[4];
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s;
     float ang;
 
@@ -386,7 +386,7 @@ void magus_summon_start_sister_pillars(void)
     v10[3] = 1.0f;
 
     s = &w->sub[8];
-    particle_mgr_start(D_01B0AA60, s, 8, 0, 0, 0, 0.013f);
+    particle_mgr_start(g_particle_mgr, s, 8, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -0.8f;
@@ -402,7 +402,7 @@ void magus_summon_start_sister_pillars(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub[7];
-    particle_mgr_start(D_01B0AA60, s, 7, 0, 0, 0, 0.013f);
+    particle_mgr_start(g_particle_mgr, s, 7, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = 0.0f;
     v10[2] = 15.5f;
@@ -412,7 +412,7 @@ void magus_summon_start_sister_pillars(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub[6];
-    particle_mgr_start(D_01B0AA60, s, 6, 0, 0, 0, 0.013f);
+    particle_mgr_start(g_particle_mgr, s, 6, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -0.8f;
@@ -430,7 +430,7 @@ void magus_summon_start_sister_pillars(void)
 
 void magus_summon_scale_in_sisters_task(TimerTask *task)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     float t;
     float u;
 
@@ -454,23 +454,23 @@ void magus_summon_scale_in_sisters_task(TimerTask *task)
 
 void magus_summon_start_sister_auras(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s;
 
     s = &w->sub10A0[0];
-    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(g_particle_mgr, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19B0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub10A0[1];
-    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(g_particle_mgr, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19D0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub10A0[2];
-    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(g_particle_mgr, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19F0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
@@ -488,10 +488,10 @@ void magus_summon_follow_staff_tip_cb(Sub130_09555_1d08 *a0)
 
 void magus_summon_start_staff_glow(void)
 {
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     Sub130_09555_1d08 *s = &w->sub[5];
 
-    particle_mgr_start(D_01B0AA60, s, 5, 0, 0, 0, 0.007f);
+    particle_mgr_start(g_particle_mgr, s, 5, 0, 0, 0, 0.007f);
     s->fC4 = w->f22F0;
     s->cb104 = (void *)magus_summon_follow_staff_tip_cb;
 }
@@ -500,7 +500,7 @@ void magus_summon_staff_trail_task(void)
 {
     float mat[4][4];
     float pos[4];
-    Work9555_09555_1d08 *w = D_01B0ABE8;
+    Work9555_09555_1d08 *w = g_scene_work;
     AnimatedParticleSlot *sp;
     s32 i;
 
@@ -528,7 +528,7 @@ void magus_summon_staff_trail_task(void)
             if (sp == 0) {
                 return;
             }
-            shape_player_init(&sp->animation, *particle_mgr_get_shape_anim(D_01B0AA60, 2));
+            shape_player_init(&sp->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 2));
             copy_vec(sp->pos, pos);
             sp->pos[0] += op_random(1.0f);
             sp->pos[1] += op_random(1.0f);
@@ -551,7 +551,7 @@ void magus_summon_staff_trail_task(void)
                 if (sp == 0) {
                     return;
                 }
-                shape_player_init(&sp->animation, op_oef2_a_get(D_01B10320, 9, 0));
+                shape_player_init(&sp->animation, op_oef2_a_get(g_effect_oef2_data, 9, 0));
                 copy_vec(sp->pos, pos);
                 sp->pos[0] += op_random(1.0f);
                 sp->pos[1] += op_random(1.0f);

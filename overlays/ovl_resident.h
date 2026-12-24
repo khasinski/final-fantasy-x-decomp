@@ -55,7 +55,7 @@ extern void op_vram_clear(int, int);
 extern void op_oef2_set2(void *);
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern int op_oef2_tex_clut_cue_multi(void *, unsigned short, unsigned short, int);
-extern int func_002DA610(int, int);
+extern int sceGsSyncPath(int, int);
 
 extern void MsEffectReady(int, int);
 extern int MsEffectMotionLevel(int);
@@ -137,7 +137,7 @@ extern signed char MsEffectGetTargetFlag(unsigned char);
 extern void MsEffectCameraEnd(int);
 extern void MsEffectSetCameraBufFloat(int, float);
 extern void pppFpIDon(unsigned int);
-extern void func_0029A878(void);
+extern void op_et_notice3_origin_off(void);
 extern void op_oef2_tex_clut_ovl_trans(int);
 extern void op_oef2_tex_clut_ovl_clear(int);
 extern int DIntr(void);

@@ -4,14 +4,14 @@
 #include "ovl_resident.h"
 #include "vu0.h"
 
-extern PartScene9612 *D_01B0A568;
+extern PartScene9612 *g_scene_work;
 
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
 void ifrit_summon_camera_init(void)
 {
-    PartScene9612 *s = D_01B0A568;
+    PartScene9612 *s = g_scene_work;
     EffectCamera *p;
 
     effect_camera_init(0);

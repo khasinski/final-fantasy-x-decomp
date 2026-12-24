@@ -31,7 +31,7 @@ static inline float *oppAnmVector(const ScriptThread *th, AnimWork *work)
 
 static inline s32 oppAnmScale(const ScriptThread *th)
 {
-    return D_003735C0[(th->flags >> 8 & 7) * 2][0];
+    return g_OpVectorOperandScaleTable[(th->flags >> 8 & 7) * 2][0];
 }
 
 /* Sets the selected components */

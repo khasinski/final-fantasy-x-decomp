@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "vu0.h"
 
-extern u8 D_01B0D6B8[];
+extern u8 g_particle_mgr[];
 
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
@@ -36,7 +36,7 @@ void hellfire_explosion_sparks_update(ParticleModel *s2)
     v90[3] = 1.0f;
 
     for (i = 0; i < 8 && (p = animated_particle_pool_alloc()) != 0; i++) {
-        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 0));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 0));
         copyVec128(p->pos, s2->position);
         p->pos[1] += op_random(100.0f);
         sceVu0RotMatrixY(m40, m00, op_random(3.1415927f));
@@ -64,7 +64,7 @@ void hellfire_explosion_sparks_update(ParticleModel *s2)
 
     if (s2->frame < 0xB) {
         for (i = 0; i < 2 && (p = animated_particle_pool_alloc()) != 0; i++) {
-            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 5));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 5));
             copyVec128(p->pos, s2->position);
             p->pos[1] += op_random(100.0f);
             sceVu0RotMatrixY(m40, m00, op_random(3.1415927f));

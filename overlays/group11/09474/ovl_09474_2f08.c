@@ -18,8 +18,8 @@ typedef struct {
     u_long128 vD0;
 } EffObj_09474_2f08;
 
-extern WorkA480 *D_01B0A480;
-extern u8 D_01B0A2F8[];
+extern WorkA480 *g_scene;
+extern u8 g_particle_mgr[];
 
 extern EffObj_09474_2f08 *particle_obj_pool_alloc(void);
 extern int particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
@@ -33,7 +33,7 @@ extern void effect_task_enqueue(P8Task *);
 
 void yojimbo_summon_petals_loop_task(P8Task *task)
 {
-    WorkA480 *w = D_01B0A480;
+    WorkA480 *w = g_scene;
     EffObj_09474_2f08 *e;
 
     if (--w->wED4 > 0) {
@@ -43,13 +43,13 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
 
     e = particle_obj_pool_alloc();
     if (e != 0) {
-        particle_mgr_start(D_01B0A2F8, e, 1, 0, 0, 0, 0.01f);
+        particle_mgr_start(g_particle_mgr, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
         e = particle_obj_pool_alloc();
         if (e != 0) {
-            particle_mgr_start(D_01B0A2F8, e, 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(g_particle_mgr, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);
             e->fC4 = w->fEC8;
         }
@@ -58,7 +58,7 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
 
 void yojimbo_summon_petals_loop_start(void)
 {
-    WorkA480 *s2 = D_01B0A480;
+    WorkA480 *s2 = g_scene;
     P8Task *s0;
 
     s2->wED4 = 1;
@@ -70,7 +70,7 @@ void yojimbo_summon_petals_loop_start(void)
 
 void yojimbo_summon_petals_loop_stop(void)
 {
-    WorkA480 *s0 = D_01B0A480;
+    WorkA480 *s0 = g_scene;
 
     if (s0->pEC0 != 0) {
         effect_task_free(s0->pEC0);
