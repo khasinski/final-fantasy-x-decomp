@@ -18,10 +18,9 @@ extern s32 g_RcefMainTargetCount;
     OVL_VEC3_SCALE_L(d, a, ki)
 
 float rcVec3fLength(Vec4 *v);
-void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
+void rcefGetChrElemPos(int chr, int bone, float *in_off, float *out_pos);
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
-void rcefSetChrDirTarget(int chr, int a1, int a2);
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
+void rcefSetChrDirTarget(int chr, int rampFrames, int holdFrames);
 
 void fire_breath_enemy_seq_ready_branch(W3Task *t);
 void fire_breath_seq_inhale_motion_wait(W3Task *t);
