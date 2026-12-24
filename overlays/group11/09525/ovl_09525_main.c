@@ -51,9 +51,9 @@ static inline void scale_row(float *row, float s)
 
 int salvage_sin_update(void)
 {
-    float a0[4];
-    float a1[4];
-    float a2[4];
+    float position[4];
+    float previous[4];
+    float direction[4];
     float b0[4];
     float b1[4];
     float b2[4];
@@ -221,16 +221,16 @@ int salvage_sin_update(void)
         if (part->slotIndex != 0) {
             float t = g_flag3_frame / 48.0f;
 
-            op_spline_xyz(a0, t, g_flag3_path_points, g_flag3_path_table, 4);
-            op_spline_xyz(a1, t - 0.0199999996f, g_flag3_path_points, g_flag3_path_table, 4);
-            sceVu0SubVector(a2, a1, a0);
-            mtx_look_dir((float (*)[4])g_pppWorldMatrix, a2);
+            op_spline_xyz(position, t, g_flag3_path_points, g_flag3_path_table, 4);
+            op_spline_xyz(previous, t - 0.0199999996f, g_flag3_path_points, g_flag3_path_table, 4);
+            sceVu0SubVector(direction, previous, position);
+            mtx_look_dir((float (*)[4])g_pppWorldMatrix, direction);
             scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->pose.scale[0]);
             scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->pose.scale[1]);
             scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->pose.scale[2]);
-            ((float (*)[4])g_pppWorldMatrix)[3][0] = a0[0];
-            ((float (*)[4])g_pppWorldMatrix)[3][1] = a0[1];
-            ((float (*)[4])g_pppWorldMatrix)[3][2] = a0[2];
+            ((float (*)[4])g_pppWorldMatrix)[3][0] = position[0];
+            ((float (*)[4])g_pppWorldMatrix)[3][1] = position[1];
+            ((float (*)[4])g_pppWorldMatrix)[3][2] = position[2];
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             g_PppCurrentHeapMgr = &g_particle_heap_mgr;

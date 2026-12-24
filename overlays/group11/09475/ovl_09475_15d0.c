@@ -19,7 +19,7 @@ extern int particle_mgr_update(void *, void *);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 
-void kozuka_script_task(SceneTask *task)
+void kozuka_script_task(P8Task *task)
 {
     TriangleScene *s = g_scene;
     int r0, r1;
@@ -37,7 +37,7 @@ void kozuka_script_task(SceneTask *task)
     }
 }
 
-void kozuka_particle_task(SceneTask *task)
+void kozuka_particle_task(P8Task *task)
 {
     TriangleScene *s = g_scene;
 

@@ -91,7 +91,6 @@ typedef struct R2Obj1A44 {
 } R2Obj1A44;
 typedef struct R2Obj19B1 { int w0, w4; float f8; int wC, w10; } R2Obj19B1;
 
-extern u8 g_MsBtlDummyChr[];
 
 
 /* ---- batch 10 ---- */

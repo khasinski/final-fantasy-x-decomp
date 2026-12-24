@@ -16,7 +16,7 @@ struct Chr;
 extern void Ch_EffectSetMotionEventFunc(struct Chr *chr, void (*a)(void *, int), s32 b);
 extern void zanmato_get_blade_tip_pos(void *);
 
-void zanmato_blade_ribbon_task(void *a0)
+void zanmato_blade_ribbon_task(void *task)
 {
     RibbonVector right;
     RibbonVector left;
@@ -31,7 +31,7 @@ void zanmato_blade_ribbon_task(void *a0)
     } else if (trail->ribbon.colors[1].channel[3] >= 2) {
         trail->ribbon.colors[1].channel[3] -= 2;
     } else {
-        effect_task_free(a0);
+        effect_task_free(task);
         return;
     }
     ribbon_trail_draw(&trail->ribbon, &left, &right);
@@ -43,15 +43,15 @@ void zanmato_blade_ribbon_start(void)
     effect_task_enqueue(effect_task_alloc(zanmato_blade_ribbon_task));
 }
 
-void zanmato_footstep_dust_cb(void *a0, int a1)
+void zanmato_footstep_dust_cb(void *a0, int foot)
 {
-    if (a1 < 2) {
+    if (foot < 2) {
         PairedScene *scene = g_state_db20;
         P8PObj *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
             particle_mgr_start(g_particle_mgr, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
-            effect_target_get_bone_pos(-1, g_footstep_bones[a1], 0, obj->trans.f);
+            effect_target_get_bone_pos(-1, g_footstep_bones[foot], 0, obj->trans.f);
             obj->rot.v.y = scene->heading;
             obj->trans.v.y = effect_target_get_ground_y(-1);
         }

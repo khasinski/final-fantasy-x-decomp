@@ -8,22 +8,12 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_effects.h"
+#include "target_shade_pulse.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
-
-typedef struct {
-    float f00;
-    float f04;
-    float f08;
-    u8 pad0C[0xC];
-    int w18;
-    int w1C;
-    int w20;
-    int w24;
-    int w28;
-} OvlA1;
 
 extern u8 g_heap_base[];
 extern u8 *g_particle_heap_buf;
@@ -32,7 +22,7 @@ extern u8 *g_shape_packet_buf;
 extern P8PppMgr g_particle_mgr;
 extern Oef2Hdr g_res_data;
 extern u8 g_particle_prop_ops[];
-extern struct { int w00; int w04; } g_targets;
+extern P8Targets g_targets;
 extern int g_caster_joint_ids[];
 extern u8 g_caster_sound_cmds[];
 extern u8 g_targets_sound_cmds[];
@@ -59,7 +49,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void effect_target_shade_pulse_start(void *);
+extern void effect_target_shade_pulse_start(TargetShadePulse *);
 extern void effect_sound_follower_start(void *, void *, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -73,10 +63,10 @@ int rainbow_scene_init(void)
     int j;
     int t;
     P8PObj *obj;
-    BlurTrack *s0;
-    ParticleShake *s1;
-    OvlA1 *a1;
-    u8 *p;
+    BlurTrack *blur;
+    ParticleShake *shake;
+    TargetShadePulse *pulse;
+    P8SoundFollower *sound;
     P8Task *task;
 
     g_particle_heap_buf = heap;
@@ -107,7 +97,7 @@ int rainbow_scene_init(void)
         }
     }
 
-    for (i = 0; i < g_targets.w04; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         obj = (P8PObj *)(heap + 0x166A20 + i * 912);
         effect_target_get_pos(i, v00, 0);
         t = 140;
@@ -154,44 +144,44 @@ int rainbow_scene_init(void)
         }
     }
 
-    s0 = (BlurTrack *)(heap + 0x1686A0);
-    s0->onFinish = 0;
-    s0->start = 80;
-    s0->end = 0;
-    s0->delay = 144;
-    effect_screen_blur_start(s0, 76);
-    g_screen_blur = s0;
+    blur = (BlurTrack *)(heap + 0x1686A0);
+    blur->onFinish = 0;
+    blur->start = 80;
+    blur->end = 0;
+    blur->delay = 144;
+    effect_screen_blur_start(blur, 76);
+    g_screen_blur = blur;
 
-    s1 = (ParticleShake *)(heap + 0x1686BC);
-    effect_screen_shake_start(s1, 76);
-    s1->delay = 144;
-    s1->curve[0][0] = 1.0f;
-    s1->curve[0][1] = 1.0f;
-    s1->curve[0][2] = 0.0f;
-    s1->curve[1][0] = 4.0f;
-    s1->curve[1][1] = 4.0f;
-    s1->curve[1][2] = 0.0f;
-    s1->flags |= 3;
-    g_screen_shake = s1;
+    shake = (ParticleShake *)(heap + 0x1686BC);
+    effect_screen_shake_start(shake, 76);
+    shake->delay = 144;
+    shake->curve[0][0] = 1.0f;
+    shake->curve[0][1] = 1.0f;
+    shake->curve[0][2] = 0.0f;
+    shake->curve[1][0] = 4.0f;
+    shake->curve[1][1] = 4.0f;
+    shake->curve[1][2] = 0.0f;
+    shake->flags |= 3;
+    g_screen_shake = shake;
     g_ray_emit_delay_frames = 140;
     g_ray_emit_frames_left = 64;
     g_ray_emit_interval_timer = 0;
 
-    a1 = (OvlA1 *)(heap + 0x1686EC);
-    a1->f00 = 2.0f;
-    a1->f04 = 2.0f;
-    a1->f08 = 2.0f;
-    a1->w18 = 32;
-    a1->w1C = 0;
-    a1->w20 = 16;
-    a1->w24 = 110;
-    a1->w28 = -1;
-    effect_target_shade_pulse_start(a1);
+    pulse = (TargetShadePulse *)(heap + 0x1686EC);
+    pulse->shadeR = 2.0f;
+    pulse->shadeG = 2.0f;
+    pulse->shadeB = 2.0f;
+    pulse->shadeFadeFrames = 32;
+    pulse->shadeFadeDelay = 0;
+    pulse->endFadeFrames = 16;
+    pulse->endFadeDelay = 110;
+    pulse->targetIndex = -1;
+    effect_target_shade_pulse_start(pulse);
 
-    p = heap + 0x169520;
-    effect_sound_follower_start(p, &g_res_data, g_caster_sound_cmds, 1);
-    *(int *)(p + 0x54) = -1;
-    effect_sound_follower_start(p + 0x60, &g_res_data, g_targets_sound_cmds, 2);
+    sound = (P8SoundFollower *)(heap + 0x169520);
+    effect_sound_follower_start(sound, &g_res_data, g_caster_sound_cmds, 1);
+    sound->target = -1;
+    effect_sound_follower_start((u8 *)sound + 0x60, &g_res_data, g_targets_sound_cmds, 2);
 
     effect_motion_seq_init(-1, &g_motion_seq, g_caster_motion_cmds);
     task = effect_task_alloc(shape_draw_work_reset_packet);

@@ -14,10 +14,10 @@ extern void effect_task_terminate_after_delay(P8Task *);
 
 void bio_fury_main_task(P8Task *t)
 {
-    int r0 = effect_motion_seq_update(&g_caster_motion_seq);
-    int r1 = particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
+    int motion_done = effect_motion_seq_update(&g_caster_motion_seq);
+    int particles_done = particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
 
-    if (r1 == 1 && r0 == 1 && g_screen_fade_in_frames_left <= 0 && (g_last_target_shade_pulse->flags & 0x8000)) {
+    if (particles_done == 1 && motion_done == 1 && g_screen_fade_in_frames_left <= 0 && (g_last_target_shade_pulse->flags & 0x8000)) {
         t->arg.value = 3;
         t->top->fn = effect_task_terminate_after_delay;
     }

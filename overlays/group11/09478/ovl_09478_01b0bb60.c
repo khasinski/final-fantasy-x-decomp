@@ -1,64 +1,42 @@
-#include "common.h"
-
-typedef struct {
-    void *f00;
-    void *f04;
-    void *f08;
-} ListBB60;
-
-typedef struct {
-    u8 pad00[0x20];
-    u8 *f20;
-    s32 *f24;
-    u8 pad28[0x8];
-    ListBB60 list;
-    u8 pad3C[0xE4];
-    s32 f120;
-    u16 f124;
-} ObjBB60;
-
-typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-} PoolNodeBC80;
+#include "ffx/types.h"
+#include "p8_types.h"
 
 extern void *g_PppCurrentHeapMgr;
-extern PoolNodeBC80 g_list_node_pool[1023];
+extern P8Node g_list_node_pool[1023];
 extern u16 g_bc80_free;
 extern u16 g_bc80_used;
 
-extern void _pppAllFreePObject(ObjBB60 *);
-extern void effect_list_remove(ListBB60 *, ObjBB60 *);
-extern ObjBB60 *effect_list_iter_get(ListBB60 *);
-extern void effect_list_iter_next(ListBB60 *);
+extern void _pppAllFreePObject(P8PObj *);
+extern void effect_list_remove(P8List *, P8PObj *);
+extern P8PObj *effect_list_iter_get(P8List *);
+extern void effect_list_iter_next(P8List *);
 extern void effect_apply_damage(s32, s32);
 
-s32 particle_mgr_free_all(ObjBB60 *a0) {
+s32 particle_mgr_free_all(P8PppMgr *mgr) {
     s32 cnt = 0;
-    ListBB60 *s1 = &a0->list;
-    ObjBB60 *s0;
+    P8List *particles = &mgr->list;
+    P8PObj *particle;
 
-    s1->f08 = s1->f00;
-    while ((s0 = effect_list_iter_get(s1)) != 0) {
-        g_PppCurrentHeapMgr = a0;
-        _pppAllFreePObject(s0);
+    particles->links.iter.cur = particles->links.iter.head;
+    while ((particle = effect_list_iter_get(particles)) != 0) {
+        g_PppCurrentHeapMgr = mgr;
+        _pppAllFreePObject(particle);
         cnt++;
-        s0->f124 &= 0x7FFF;
-        effect_list_remove(s1, s0);
-        if (s0 == effect_list_iter_get(s1)) {
-            effect_list_iter_next(s1);
+        particle->flags &= 0x7FFF;
+        effect_list_remove(particles, particle);
+        if (particle == effect_list_iter_get(particles)) {
+            effect_list_iter_next(particles);
         }
     }
     return cnt;
 }
 
-u8 *particle_mgr_get_resource(ObjBB60 *a0, s32 a1) {
-    return a0->f20 + a1 * 32;
+T6_LtRes *particle_mgr_get_resource(P8PppMgr *mgr, s32 index) {
+    return &mgr->res[index];
 }
 
-s32 *particle_mgr_get_shape_anim(ObjBB60 *a0, s32 a1) {
-    return a0->f24 + a1;
+ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *mgr, s32 index) {
+    return &mgr->tbl[index];
 }
 
 void effect_apply_damage_all(void) {
@@ -69,23 +47,23 @@ void effect_apply_damage_all_no_motion(void) {
     effect_apply_damage(-5, 2);
 }
 
-void particle_apply_damage(ObjBB60 *a0) {
-    effect_apply_damage(a0->f120, 0);
+void particle_apply_damage(P8PObj *particle) {
+    effect_apply_damage(particle->param.chr, 0);
 }
 
-void particle_apply_hit_motion_only(ObjBB60 *a0) {
-    effect_apply_damage(a0->f120, 8);
+void particle_apply_hit_motion_only(P8PObj *particle) {
+    effect_apply_damage(particle->param.chr, 8);
 }
 
-void particle_apply_damage_no_motion(ObjBB60 *a0) {
-    effect_apply_damage(a0->f120, 2);
+void particle_apply_damage_no_motion(P8PObj *particle) {
+    effect_apply_damage(particle->param.chr, 2);
 }
 
 void effect_list_pool_init(void) {
-    PoolNodeBC80 *p = g_list_node_pool;
+    P8Node *p = g_list_node_pool;
     s32 i;
     for (i = 0; i < 1023; i++) {
-        p->f08 = 0;
+        p->val = 0;
         p++;
     }
     g_bc80_used = 0;
@@ -96,9 +74,9 @@ u16 effect_list_pool_free_count(void) {
     return g_bc80_free;
 }
 
-void effect_list_init(u32 *a0) {
-    a0[2] = 0;
-    a0[1] = 0;
-    a0[0] = 0;
-    a0[3] = 0;
+void effect_list_init(P8List *list) {
+    list->links.iter.cur = 0;
+    list->links.node.next = 0;
+    list->links.node.prev = 0;
+    list->count = 0;
 }

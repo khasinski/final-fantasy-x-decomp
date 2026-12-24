@@ -36,18 +36,18 @@ void reels_attack_aura_start(void) {
     w->rot.v.y = *(float *)(hi + (((u8 *)&s->yaw - (u8 *)s) - 0x8000));
 }
 
-void reels_attack_hit_start_with_se(BounceFlight *arg0, float *arg1) {
+void reels_attack_hit_start_with_se(BounceFlight *ball, float *angles) {
     P8PObj *w;
     s32 idx;
     s32 se;
 
     idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
-    w = &arg0->impact;
+    w = &ball->impact;
     particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], 0, 0, particle_apply_damage, g_attack_hit_scales[idx]);
-    MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
-    *w->rot.f = arg1[0];
-    *(w->rot.f + 1) = arg1[1];
-    w->param.chr = effect_target_get_chr_id(arg0->target);
+    MMI_COPY_VEC_A3(&w->trans, &ball->motion.destination);
+    *w->rot.f = angles[0];
+    *(w->rot.f + 1) = angles[1];
+    w->param.chr = effect_target_get_chr_id(ball->target);
 
     if (g_scene->bounce.mode == 0) {
         se = 0xD;
@@ -59,7 +59,7 @@ void reels_attack_hit_start_with_se(BounceFlight *arg0, float *arg1) {
     effect_se_3d_play(g_tex_se_oef2_data, se, &w->trans, 0x100);
 }
 
-void reels_attack_ball_rebound_task_ungated(P8Task *arg0) {
+void reels_attack_ball_rebound_task_ungated(P8Task *task) {
     float t;
     EffectVec prev;
     BounceFlight *obj;
@@ -71,7 +71,7 @@ void reels_attack_ball_rebound_task_ungated(P8Task *arg0) {
     float a;
     s32 alpha;
 
-    obj = arg0->arg.work;
+    obj = task->arg.work;
     s = g_scene;
     sub = &s->bounce;
 
@@ -164,18 +164,18 @@ void reels_attack_ball_rebound_task_ungated(P8Task *arg0) {
 
     if (obj->remaining <= 0) {
         sub->completed++;
-        effect_task_free(arg0);
+        effect_task_free(task);
     }
 }
 
-void reels_attack_ball_return_task(P8Task *arg0) {
+void reels_attack_ball_return_task(P8Task *task) {
     EffectVec pos;
     BounceFlight *obj;
     BounceGroup *sub;
     float t;
     s32 i;
 
-    obj = arg0->arg.work;
+    obj = task->arg.work;
     sub = &g_scene->bounce;
 
     if (obj->remaining > 0) {
@@ -191,11 +191,11 @@ void reels_attack_ball_return_task(P8Task *arg0) {
 
     {
         float *dst = &pos.x;
-        float *p1 = &obj->motion.destination.x;
-        float *p0 = &obj->position.x;
+        float *from = &obj->motion.destination.x;
+        float *to = &obj->position.x;
         t = (float)obj->remaining / (float)obj->duration;
         for (i = 0; i < 3; i++) {
-            *dst++ = *p0++ * (1.0f - t) + *p1++ * t;
+            *dst++ = *to++ * (1.0f - t) + *from++ * t;
         }
     }
 
@@ -213,11 +213,11 @@ void reels_attack_ball_return_task(P8Task *arg0) {
 
     if (obj->remaining <= 0 && sub->delay <= 0) {
         sub->completed++;
-        effect_task_free(arg0);
+        effect_task_free(task);
     }
 }
 
-void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
+void reels_attack_ball_flight_task_with_return(P8Task *task) {
     EffectVec pos;
     EffectVec rot;
     EffectVec zero;
@@ -230,7 +230,7 @@ void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
     float t;
     s32 i;
 
-    obj = arg0->arg.work;
+    obj = task->arg.work;
     s = g_scene;
     sub = &s->bounce;
 
@@ -243,11 +243,11 @@ void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
     v280 = &obj->angles;
     {
         float *dst = &pos.x;
-        float *p1 = &v260->x;
-        float *p0 = &v270->x;
+        float *from = &v260->x;
+        float *to = &v270->x;
         t = (float)obj->remaining / (float)obj->duration;
         for (i = 0; i < 3; i++) {
-            *dst++ = *p0++ * (1.0f - t) + *p1++ * t;
+            *dst++ = *to++ * (1.0f - t) + *from++ * t;
         }
     }
     pos.w = 1.0f;
@@ -258,22 +258,22 @@ void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
         reels_attack_hit_start_with_se(obj, &v280->x);
 
         if (sub->mode == 1) {
-            TrailFlash *sub2 = &s->flash;
-            sub2->drawArgs[0] = 0x48;
-            sub2->startColor.rgba[3] = 0x80;
-            sub2->startColor.rgba[2] = 0x80;
-            sub2->startColor.rgba[1] = 0x80;
-            sub2->startColor.rgba[0] = 0x80;
-            sub2->endColor.rgba[0] = 0x80;
-            sub2->endColor.rgba[1] = 0x80;
-            sub2->endColor.rgba[2] = 0x80;
-            sub2->endColor.rgba[3] = 0;
+            ColorTrack *sub2 = &s->flash;
+            sub2->blend = 0x48;
+            sub2->start[3] = 0x80;
+            sub2->start[2] = 0x80;
+            sub2->start[1] = 0x80;
+            sub2->start[0] = 0x80;
+            sub2->end[0] = 0x80;
+            sub2->end[1] = 0x80;
+            sub2->end[2] = 0x80;
+            sub2->end[3] = 0;
             sub2->delay = 0;
-            sub2->drawArgs[1] = 0;
+            sub2->fix = 0;
             effect_color_flash_start(sub2, 0x14);
             obj->remaining = obj->duration = obj->duration + 8;
             effect_target_get_opt_pos(-1, 0xB, v260);
-            arg0->top->fn = reels_attack_ball_return_task;
+            task->top->fn = reels_attack_ball_return_task;
         } else {
             float len;
 
@@ -312,7 +312,7 @@ void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
             obj->angularVelocity.y = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
             obj->angularVelocity.z = 0.0f;
             obj->remaining = 0x28;
-            arg0->top->fn = reels_attack_ball_rebound_task_ungated;
+            task->top->fn = reels_attack_ball_rebound_task_ungated;
         }
     }
 }

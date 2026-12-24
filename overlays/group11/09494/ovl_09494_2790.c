@@ -42,13 +42,13 @@ void blitz_ace_place_partner(void)
 
 void blitz_ace_speedlines_update(P8PObj *o)
 {
-    float m0[4][4];
-    float m1[4][4];
+    float screen_mtx[4][4];
+    float camera_mtx[4][4];
     float off[4];
     float s;
 
-    effect_copy_screen_camera_mtx(m0, m1);
-    sceVu0InversMatrix(o->basis.matrix, m1);
+    effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
+    sceVu0InversMatrix(o->basis.matrix, camera_mtx);
     off[0] = 0.0f;
     off[1] = 0.0f;
     off[2] = 5.0f;

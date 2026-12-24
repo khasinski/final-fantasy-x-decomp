@@ -3,6 +3,7 @@
 
 #include "vu0.h"
 #include "p8_types.h"
+#include "color_track.h"
 #include "vu0_overlay.h"
 
 typedef float Vec[4];
@@ -62,7 +63,8 @@ typedef struct {
     P8PObj objects[10];
     Vec origin;
     u8 padBF0[0x10];
-    u8 effect[0x220];
+    ColorTrack flash;           /* 0xC00 */
+    u8 padCA0[0x180];
     P8EffectTrack tracks[3];
     u8 padEE0[0x60];
     u8 attachment[0x40];

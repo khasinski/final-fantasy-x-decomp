@@ -310,10 +310,6 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
 }
 
 
-/* DEBT(ORDER): separate symbols for g_OpusResidentStorage.execution[0] and [1]
- * keep the compiler from sharing their high address load. */
-extern OpusResidentList g_OpusResidentExecList0;
-extern OpusResidentList g_OpusResidentExecList1;
 extern char g_OpuEtUnitFmt[];
 
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
@@ -358,16 +354,16 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     } else {
         id = (s16)((entry << 8) + 0x10);
         for (;;) {
-            for (i = 0; (v = g_OpusResidentExecList0[i]) >= 0; i++) {
+            for (i = 0; (v = *(g_OpusResidentStorage.execution[0] + i)) >= 0; i++) {
                 ScriptSub *e = &obj->slots.subs[v];
                 if (e->serial == id && e->resourceIndex == idx) {
-                    goto bump; /* goto: search hit: continue the outer loop from the inner scan */
+                    goto bump; /* DEBT(GOTO): search hit: continue the outer loop from the inner scan */
                 }
             }
-            for (i = 0; (v = g_OpusResidentExecList1[i]) >= 0; i++) {
+            for (i = 0; (v = *(g_OpusResidentStorage.execution[1] + i)) >= 0; i++) {
                 ScriptSub *e = &obj->slots.subs[v];
                 if (e->serial == id && e->resourceIndex == idx) {
-                    goto bump; /* goto: search hit: continue the outer loop from the inner scan */
+                    goto bump; /* DEBT(GOTO): search hit: continue the outer loop from the inner scan */
                 }
             }
             break;
@@ -560,7 +556,7 @@ void op_et_monster_init(Chr *chr, int key)
             j = 0;
             do {
                 if (characterIndices[j] == OP_CHARACTER_UNMAPPED) {
-                    goto found; /* goto: search hit: skip the not-found return */
+                    goto found; /* DEBT(GOTO): search hit: skip the not-found return */
                 }
                 j++;
             } while (j < OP_CHARACTER_COUNT);
@@ -859,25 +855,25 @@ int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 
     if (g_OpDebugMode != 0) {
         if (selected == 0) {
-            goto monster; /* goto: shared resource-type tail */
+            goto monster; /* DEBT(GOTO): shared resource-type tail */
         }
         if (op_is_not_cur_oef2(selected) >= 0) {
-            goto battle; /* goto: shared resource-type tail */
+            goto battle; /* DEBT(GOTO): shared resource-type tail */
         }
         if (opus_monster_index(selected) >= 0) {
-            goto monster; /* goto: shared resource-type tail */
+            goto monster; /* DEBT(GOTO): shared resource-type tail */
         }
         if (opus_weapon_index(selected) >= 0) {
-            goto weapon; /* goto: shared resource-type tail */
+            goto weapon; /* DEBT(GOTO): shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_BATTLE) {
-            goto battle; /* goto: shared resource-type tail */
+            goto battle; /* DEBT(GOTO): shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_MONSTER) {
-            goto monster; /* goto: shared resource-type tail */
+            goto monster; /* DEBT(GOTO): shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_WEAPON) {
-            goto weapon; /* goto: shared resource-type tail */
+            goto weapon; /* DEBT(GOTO): shared resource-type tail */
         }
         DebugPrintf(g_OpEtEffNoEffectModeMsg);
         return -1;
@@ -1200,7 +1196,7 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
             if (owu_chr_status[i].chr == 0) {
                 for (j = 0; j < OP_CHARACTER_COUNT; j++) {
                     if (owu_chr_hd[j] == chr) {
-                        goto found; /* goto: search hit: leave the nested scans */
+                        goto found; /* DEBT(GOTO): search hit: leave the nested scans */
                     }
                 }
                 if (res != 0) {
@@ -1506,7 +1502,7 @@ void op_et_bindeff(Chr *key)
         }
         if ((h40 & OP_TEST_MONSTER) && (uptr)h <= 0x1FFFFFF) {
             h = hw->monster.header;
-            goto ok; /* goto: skip the resource validation for monster headers */
+            goto ok; /* DEBT(GOTO): skip the resource validation for monster headers */
         }
         if (h40 != 0) {
             if (h == 0) {
@@ -2186,7 +2182,7 @@ void opus_end_all_sub(int a)
             if (e->key != 0) {
                 key = (uptr)e->sub;
                 if (key >= 0x1B00000) {
-                    goto found; /* goto: search hit: skip the not-found error report */
+                    goto found; /* DEBT(GOTO): search hit: skip the not-found error report */
                 }
             }
         }

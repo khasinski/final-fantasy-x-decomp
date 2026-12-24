@@ -139,7 +139,7 @@
     seg = acc;
 #if TRAIL_GRADIENT
     if (ev->drawFirst == 0) {
-        goto skip; /* DEBT(GOTO): enters the loop behind the first copy */
+        goto skip; /* DEBT(GOTO): enters the loop behind the first copy (without it 245 off) */
     }
 #endif
     while (1) {
@@ -179,7 +179,7 @@
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps */
+                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps (without it 132 and 144 off) */
             }
             keVecCopy(&previous, &next);
             keVecCopy(&next, &pts[idx]);

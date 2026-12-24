@@ -237,7 +237,7 @@ u8 *get_read_buffer(void) {
 }
 
 void Cd_ProcessBGRequest(void) {
-    switch ((s8)g_CdBGRequest) {
+    switch (g_CdBGRequest) {
     case 1:
         cd_decode_data(g_CdDecodeWork.request);
         break;
@@ -412,10 +412,6 @@ int read_err_disp_check(void) {
     HOST_ONLY(return 0;) /* the zero of the test is in $v0 */
 }
 
-extern s8 _mscd_g_CdReadErrDisp __asm__("g_CdReadErrDisp.NON_MATCHING");
-extern s8 _mscd_D_0030DE25 __asm__("g_CdDiskOpenCheck");
-extern u8 *_mscd_g_CdReadBuffer __asm__("g_CdReadBuffer.NON_MATCHING");
-extern s32 _mscd_g_CdDefaultReadMode __asm__("g_CdDefaultReadMode.NON_MATCHING");
 extern u8 *dvd_hdd_copy_system_cnf_buff;
 
 int CdWaitDisc(void)
@@ -429,7 +425,7 @@ int CdWaitDisc(void)
             if (sceCdDiskReady(1) == 2) {
                 if (sceCdStatus() != 1) {
                 check_de25:
-                    if (_mscd_D_0030DE25 == 0) {
+                    if (g_CdDiskOpenCheck == 0) {
                         return 0;
                     }
                     if (dvd_hdd_copy_system_cnf_buff == 0) {
@@ -439,7 +435,7 @@ int CdWaitDisc(void)
                     sa_read_flag_init();
                     s = cd_module_file_sector(1, 1);
                     FlushCache(0);
-                    if (sceCdRead(s, 1, _mscd_g_CdReadBuffer, (sceCdRMode *)&_mscd_g_CdDefaultReadMode) == 0) {
+                    if (sceCdRead(s, 1, g_CdReadBuffer, &g_CdDefaultReadMode) == 0) {
                         goto next_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                     while ((r = MovieCdGetReadStatus()) != 0) {
@@ -449,8 +445,8 @@ int CdWaitDisc(void)
                         task_wait(1);
                     }
                     FlushCache(0);
-                    _mscd_g_CdReadBuffer[0x20] = 0;
-                    if (memcmp(_mscd_g_CdReadBuffer, dvd_hdd_copy_system_cnf_buff, 0x20) == 0) {
+                    g_CdReadBuffer[0x20] = 0;
+                    if (memcmp(g_CdReadBuffer, dvd_hdd_copy_system_cnf_buff, 0x20) == 0) {
                         return 0;
                     }
                     for (;;) {
@@ -463,11 +459,11 @@ int CdWaitDisc(void)
                         task_wait(1);
                     }
                 } else {
-                    _mscd_g_CdReadErrDisp = 1;
+                    g_CdReadErrDisp = 1;
                     task_wait(1);
                 }
             } else {
-                _mscd_g_CdReadErrDisp = 1;
+                g_CdReadErrDisp = 1;
                 task_wait(1);
             }
         }
@@ -475,9 +471,8 @@ int CdWaitDisc(void)
     return 1;
 }
 
-extern s8 _mscd_D_005661F4 __asm__("g_HddMode");
-extern s8 _mscd_g_CdSaFileReadInit __asm__("g_CdSaFileReadInit");
-extern s8 _mscd_g_CdFatLoadedFromHdd __asm__("g_CdFatLoadedFromHdd");
+extern s8 g_CdSaFileReadInit;
+extern s8 g_CdFatLoadedFromHdd;
 int hd_file_read_th(int lbn, void *buf, int size, int a3);
 int get_hdd_err(void);
 
@@ -499,13 +494,13 @@ int Sa_CdRead_task(int lbn, int size, void *buf, void *mode, int a4)
     g_CdReadMode = *(Mode1631F0 *)mode;
     sectors = size / 2048;
     rmode = hdd_rmode_get(a4);
-    if (_mscd_D_005661F4 != 0 && rmode != 0) {
+    if (g_HddMode != 0 && rmode != 0) {
         sa_read_flag_init();
         hd_file_read_th(lbn, buf, sectors * 2048, a4);
         if (get_hdd_err() == 0) {
             return 1;
         }
-        _mscd_D_005661F4 = 0;
+        g_HddMode = 0;
         TkRefreshHDDMode();
     }
     g_CdReadRetryCount = 0;
@@ -634,8 +629,7 @@ extern char g_HddOpenErrSizeTblMsg[];
 extern char g_HddModuleSizePath[];
 extern char g_HddOpenErrModuleSizeMsg[];
 extern char g_HddMountErrMsg[];
-extern u8 _mscd_g_CdBGRequest_nv __asm__("g_CdBGRequest");
-extern s32 _mscd_g_CdDefaultReadMode_v __asm__("g_CdDefaultReadMode");
+extern u8 _mscd_g_CdBGRequest_nv __asm__("g_CdBGRequest"); /* DEBT(TYPE): cd_read_thread_file stores it in a delay slot, so not volatile there; 5 off with the type of the header */
 void hd_file_read_ex_th_main(char *path, u8 *buf, int size, s64 offset);
 int CDfileSize_PC(int a);
 void hdd_head_reset(void);
@@ -675,7 +669,7 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
         if (get_hdd_err() == 0) {
             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        _mscd_D_005661F4 = 0;
+        g_HddMode = 0;
         TkRefreshHDDMode();
     }
     if (vrec->compressed != 0 && (u32)vrec->size < (u32)len) {
@@ -684,21 +678,21 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
         len = vrec->size + 5;
         s4 = len / 2048;
         if (s4 != 0 && len > 0) {
-            Sa_CdRead_task(vrec->lsn, len, vrec->buffer.dst, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
+            Sa_CdRead_task(vrec->lsn, len, vrec->buffer.dst, &g_CdDefaultReadMode, vrec->file_type);
             FlushCache(0);
             if (*(s8 *)vrec->buffer.dst == 0) {
                 aligned = s4 << 11;
 
                 memcpy(vrec->buffer.dst, vrec->buffer.dst + 5, aligned);
                 len -= aligned;
-                Sa_CdRead_task(vrec->lsn + s4, 0x800, g_CdReadBuffer, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
+                Sa_CdRead_task(vrec->lsn + s4, 0x800, g_CdReadBuffer, &g_CdDefaultReadMode, vrec->file_type);
                 FlushCache(0);
                 memcpy(vrec->buffer.dst + aligned, g_CdReadBuffer, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             goto read_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
-            Sa_CdRead_task(vrec->lsn, 0x800, g_CdReadBuffer, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
+            Sa_CdRead_task(vrec->lsn, 0x800, g_CdReadBuffer, &g_CdDefaultReadMode, vrec->file_type);
             FlushCache(0);
             if (*(s8 *)g_CdReadBuffer == 0) {
                 memcpy(vrec->buffer.dst, g_CdReadBuffer + 5, len - 5);
@@ -708,15 +702,15 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
         }
     }
     if (len / 2048 != 0) {
-        Sa_CdRead_task(vrec->lsn, vrec->stored_size, vrec->buffer.dst, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
+        Sa_CdRead_task(vrec->lsn, vrec->stored_size, vrec->buffer.dst, &g_CdDefaultReadMode, vrec->file_type);
     read_rem:
         if ((len & 0x7FF) != 0) {
-            Sa_CdRead_task(vrec->lsn + len / 2048, 0x800, g_CdReadBuffer, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
+            Sa_CdRead_task(vrec->lsn + len / 2048, 0x800, g_CdReadBuffer, &g_CdDefaultReadMode, vrec->file_type);
             goto copy_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         FlushCache(0);
     } else {
-        Sa_CdRead_task(vrec->lsn, 0x800, g_CdReadBuffer, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
+        Sa_CdRead_task(vrec->lsn, 0x800, g_CdReadBuffer, &g_CdDefaultReadMode, vrec->file_type);
     copy_rem:
         {
             int rem0 = len & 0x7FF;
@@ -756,7 +750,6 @@ done:
     vrec->id = 0;
 }
 
-extern CdReadRequest _mscd_g_CdChannels[] __asm__("g_CdChannels.NON_MATCHING");
 
 void cd_read_thread_sector(SysVt *cd, CdReadRequest *rec, int idx)
 {
@@ -764,11 +757,11 @@ void cd_read_thread_sector(SysVt *cd, CdReadRequest *rec, int idx)
     int j;
     int cnt;
 
-    if (_mscd_D_005661F4 == 0) {
+    if (g_HddMode == 0) {
         cd->request_index = idx;
         cnt = 0;
         for (i = 0; i < 0x40; i++) {
-            if (_mscd_g_CdChannels[i].active != 0) {
+            if (g_CdChannels[i].active != 0) {
                 cnt++;
             }
         }
@@ -783,7 +776,7 @@ void cd_read_thread_sector(SysVt *cd, CdReadRequest *rec, int idx)
                 for (;;) {
                     cnt = 0;
                     for (i = 0; i < 0x40; i++) {
-                        if (_mscd_g_CdChannels[i].active != 0) {
+                        if (g_CdChannels[i].active != 0) {
                             cnt++;
                         }
                     }
@@ -861,7 +854,7 @@ extern char g_CdAssertSaFileReadInitSet[];
 s16 CdSetModule(s32 idx) {
     s16 v;
 
-    if (_mscd_g_CdSaFileReadInit == 0) {
+    if (g_CdSaFileReadInit == 0) {
         movie_err(g_CdAssertSaFileReadInitSet, g_CdSrcFileName, 0x534);
     }
     v = g_CdSys.groupOffsets[idx];
@@ -875,11 +868,7 @@ s16 CdSetModule(s32 idx) {
 }
 
 extern char g_CdAssertQueueCountNotFull[];
-extern char _f4648_g_CdSrcFileName[] __asm__("g_CdSrcFileName.NON_MATCHING");
-extern char _f4648_g_CdDvdFileLabel[] __asm__("g_CdDvdFileLabel.NON_MATCHING");
-extern s32 _f4648_g_CdReadId __asm__("g_CdReadId.NON_MATCHING");
-extern SysVt _f4648_D_0078E498 __asm__("g_CdSys.NON_MATCHING");
-extern char _f4648_g_CdChannelNames[][0x80] __asm__("g_CdChannelNames");
+extern char g_CdDvdFileLabel[];
 
 int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
 {
@@ -887,15 +876,15 @@ int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
     CdReadRequest *rec;
     char *name = 0;
 
-    for (i = 0; i < 0x40 && _mscd_g_CdChannels[i].active != 0; i++)
+    for (i = 0; i < 0x40 && g_CdChannels[i].active != 0; i++)
         ;
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, _f4648_g_CdSrcFileName, 0x550);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x550);
     }
-    rec = &_mscd_g_CdChannels[i];
+    rec = &g_CdChannels[i];
     rec->active = 1;
     rec->buffer.dst = a1;
-    rec->file_type = _f4648_D_0078E498.group;
+    rec->file_type = g_CdSys.group;
     rec->file_id = a0;
     if (a3 == 0) {
         rec->user.words[0] = 0;
@@ -910,20 +899,20 @@ int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
     }
     rec->kind = 0;
     rec->completion.callback = a2;
-    _f4648_g_CdReadId++;
-    if (_f4648_g_CdReadId > 0xFFFF) {
-        _f4648_g_CdReadId = 1;
+    g_CdReadId++;
+    if (g_CdReadId > 0xFFFF) {
+        g_CdReadId = 1;
     }
-    rec->id = _f4648_g_CdReadId;
-    switch (_f4648_D_0078E498.mode) {
+    rec->id = g_CdReadId;
+    switch (g_CdSys.mode) {
     case 0:
-        if (_mscd_D_005661F4 == 0) {
+        if (g_HddMode == 0) {
             rec->stored_size = rec->size = CDfileSize_PC(a0);
         } else {
             rec->size = CDfileSize_CD(a0);
         }
         rec->lsn = 0;
-        if (_mscd_D_005661F4 == 0) {
+        if (g_HddMode == 0) {
             name = CDfileName_PC(a0);
             TkSyncV(2);
         } else {
@@ -934,7 +923,7 @@ int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
         {
             int j;
             for (j = 0; j < 0x80; j++) {
-                _f4648_g_CdChannelNames[i][j] = name[j];
+                g_CdChannelNames[i][j] = name[j];
                 if (name[j] == 0) {
                     break;
                 }
@@ -945,15 +934,15 @@ int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
         rec->size = CDfileSize_CD(a0);
         rec->lsn = cd_module_file_sector_rel(a0);
         rec->stored_size = cd_file_size_bytes(a0);
-        name = _f4648_g_CdDvdFileLabel;
+        name = g_CdDvdFileLabel;
         break;
     }
     if (MovieIsActive() != 0) {
-        yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, _f4648_D_0078E498.group, a0);
+        yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, g_CdSys.group, a0);
     }
     rec->compressed = cd_size_from_table(a0);
     rec->b34 = 0;
-    return _f4648_g_CdReadId;
+    return g_CdReadId;
 }
 
 int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdReadArgs *a5)
@@ -962,15 +951,15 @@ int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdR
     CdReadRequest *rec;
     char *name = 0;
 
-    for (i = 0; i < 0x40 && _mscd_g_CdChannels[i].active != 0; i++)
+    for (i = 0; i < 0x40 && g_CdChannels[i].active != 0; i++)
         ;
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, _f4648_g_CdSrcFileName, 0x5AA);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x5AA);
     }
-    rec = &_mscd_g_CdChannels[i];
+    rec = &g_CdChannels[i];
     rec->active = 1;
     rec->buffer.dst = a1;
-    rec->file_type = _f4648_D_0078E498.group;
+    rec->file_type = g_CdSys.group;
     rec->file_id = a0;
     if (a5 == 0) {
         rec->user.words[0] = 0;
@@ -985,20 +974,20 @@ int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdR
     }
     rec->kind = 0;
     rec->completion.callback = a4;
-    _f4648_g_CdReadId++;
-    if (_f4648_g_CdReadId > 0xFFFF) {
-        _f4648_g_CdReadId = 1;
+    g_CdReadId++;
+    if (g_CdReadId > 0xFFFF) {
+        g_CdReadId = 1;
     }
-    rec->id = _f4648_g_CdReadId;
-    switch (_f4648_D_0078E498.mode) {
+    rec->id = g_CdReadId;
+    switch (g_CdSys.mode) {
     case 0:
-        if (_mscd_D_005661F4 == 0) {
+        if (g_HddMode == 0) {
             rec->size = a3;
             rec->stored_size = a3;
         } else {
             rec->size = a3;
         }
-        if (_mscd_D_005661F4 == 0) {
+        if (g_HddMode == 0) {
             rec->lsn = a2 / 2048;
             name = CDfileName_PC(a0);
             TkSyncV(2);
@@ -1010,7 +999,7 @@ int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdR
         {
             int j;
             for (j = 0; j < 0x80; j++) {
-                _f4648_g_CdChannelNames[i][j] = name[j];
+                g_CdChannelNames[i][j] = name[j];
                 if (name[j] == 0) {
                     break;
                 }
@@ -1021,15 +1010,15 @@ int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdR
         rec->size = a3;
         rec->lsn = cd_module_file_sector_rel(a0) + a2 / 2048;
         rec->stored_size = a3;
-        name = _f4648_g_CdDvdFileLabel;
+        name = g_CdDvdFileLabel;
         break;
     }
     if (MovieIsActive() != 0) {
-        yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, _f4648_D_0078E498.group, a0);
+        yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, g_CdSys.group, a0);
     }
     rec->compressed = cd_size_from_table(a0);
     rec->b34 = 0;
-    return _f4648_g_CdReadId;
+    return g_CdReadId;
 }
 
 int CDfileReadSector_CD(int a0, u8 *a1, int a2, CdCompletion a3, const CdReadArgs *a4)
@@ -1038,12 +1027,12 @@ int CDfileReadSector_CD(int a0, u8 *a1, int a2, CdCompletion a3, const CdReadArg
     CdReadRequest *rec;
     char *s;
 
-    for (i = 0; i < 0x40 && _mscd_g_CdChannels[i].active != 0; i++)
+    for (i = 0; i < 0x40 && g_CdChannels[i].active != 0; i++)
         ;
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, _f4648_g_CdSrcFileName, 0x604);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x604);
     }
-    rec = &_mscd_g_CdChannels[i];
+    rec = &g_CdChannels[i];
     rec->active = 1;
     rec->buffer.dst = a1;
     rec->file_id = -1;
@@ -1060,27 +1049,27 @@ int CDfileReadSector_CD(int a0, u8 *a1, int a2, CdCompletion a3, const CdReadArg
         rec->user.words[3] = a4->index;
     }
     rec->completion.callback = a3;
-    _f4648_g_CdReadId++;
-    if (_f4648_g_CdReadId > 0xFFFF) {
-        _f4648_g_CdReadId = 1;
+    g_CdReadId++;
+    if (g_CdReadId > 0xFFFF) {
+        g_CdReadId = 1;
     }
-    rec->id = _f4648_g_CdReadId;
+    rec->id = g_CdReadId;
     rec->size = a2;
     rec->stored_size = a2;
     rec->lsn = a0;
-    s = _f4648_g_CdDvdFileLabel;
-    if (_f4648_D_0078E498.mode == 0) {
+    s = g_CdDvdFileLabel;
+    if (g_CdSys.mode == 0) {
         int j;
 
         for (j = 0; j < 0x80; j++) {
-            if ((_f4648_g_CdChannelNames[i][j] = s[j]) == 0) {
+            if ((g_CdChannelNames[i][j] = s[j]) == 0) {
                 break;
             }
         }
     }
     rec->compressed = 0;
     rec->b34 = 0;
-    return _f4648_g_CdReadId;
+    return g_CdReadId;
 }
 
 extern char g_CdAssertReadTaskBuffNotNull[];
@@ -1179,10 +1168,10 @@ void CdEnvInit(int mode)
     SysVt *vt;
 
     g_CdBGRequest = 0;
-    if (_mscd_g_CdSaFileReadInit != 0) {
+    if (g_CdSaFileReadInit != 0) {
         movie_err(g_CdAssertSaFileReadInitClear, (char *)g_CdSrcFileName, 0x6B5);
     }
-    _mscd_g_CdSaFileReadInit = 1;
+    g_CdSaFileReadInit = 1;
     g_CdTaskGroup = sa_task_init(1);
     CdSetReadFuncs(mode);
     vt = &g_CdSys;
@@ -1198,13 +1187,13 @@ void CdEnvInit(int mode)
     Sg_MemSetAlign(0x40);
     g_CdReadBuffer = user_malloc(0x1800, 10, (char *)g_CdSrcFileName, 0x6C9);
     hdd_head_reset();
-    _mscd_g_CdFatLoadedFromHdd = 0;
+    g_CdFatLoadedFromHdd = 0;
     g_CdDiskOpenCheck = 0;
     if (mode == 0) {
         read_chgname_init();
         pc_fat_index_filename_set();
         g_CdPackedSizes = pc_module_sizetbl_set();
-        *(s32 **)((u8 *)&g_CdDecodeWork + 4) = pc_sizetbl_set();
+        g_HddModuleSectorCounts = pc_sizetbl_set();
         hdd_head_init();
     } else {
         int fd;
@@ -1226,7 +1215,7 @@ void CdEnvInit(int mode)
         case 0x12:
         case 0x13:
             if (hdd_mount_dev() == 0) {
-                _mscd_g_CdFatLoadedFromHdd = 1;
+                g_CdFatLoadedFromHdd = 1;
                 fd = sceOpen(g_HddCdromMdgPath, 1);
                 if (fd < 0) {
                     yiAssert(1, g_HddErrAssertTag, g_HddOpenErrCdromMdgMsg);
@@ -1276,9 +1265,9 @@ void CdEnvInit(int mode)
                 }
                 sz = sceLseek(fd, 0, 2);
                 Sg_MemSetAlign(0x40);
-                *(void **)((u8 *)&g_CdDecodeWork + 4) = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x732);
+                g_HddModuleSectorCounts = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x732);
                 sceLseek(fd, 0, 0);
-                if (sceRead(fd, *(void **)((u8 *)&g_CdDecodeWork + 4), sz) != sz) {
+                if (sceRead(fd, g_HddModuleSectorCounts, sz) != sz) {
                     BREAK();
                 }
                 sceClose(fd);
@@ -1303,7 +1292,7 @@ void CdEnvInit(int mode)
             sz += 0x7FF;
             Sg_MemSetAlign(0x40);
             g_CdSys.fat = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x75B);
-            while (CdReadDirect(sec, sz, g_CdSys.fat, &_mscd_g_CdDefaultReadMode_v) == 0) {
+            while (CdReadDirect(sec, sz, g_CdSys.fat, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
@@ -1322,7 +1311,7 @@ void CdEnvInit(int mode)
             sz += 0x7FF;
             Sg_MemSetAlign(0x40);
             g_CdSys.groupOffsets = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x772);
-            while (CdReadDirect(sec, sz, g_CdSys.groupOffsets, &_mscd_g_CdDefaultReadMode_v) == 0) {
+            while (CdReadDirect(sec, sz, g_CdSys.groupOffsets, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
@@ -1343,7 +1332,7 @@ void CdEnvInit(int mode)
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
             g_CdPackedSizes = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x78D);
-            while (CdReadDirect(cd_file_sector(dvd_cd_sizetbl_file()), sz, g_CdPackedSizes, &_mscd_g_CdDefaultReadMode_v) == 0) {
+            while (CdReadDirect(cd_file_sector(dvd_cd_sizetbl_file()), sz, g_CdPackedSizes, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
@@ -1355,8 +1344,8 @@ void CdEnvInit(int mode)
             sz = CDfileSize_CD(dvd_cd_modulesize_file());
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
-            *(void **)((u8 *)&g_CdDecodeWork + 4) = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C);
-            while (CdReadDirect(cd_file_sector(dvd_cd_modulesize_file()), sz, *(void **)((u8 *)&g_CdDecodeWork + 4), &_mscd_g_CdDefaultReadMode_v) == 0) {
+            g_HddModuleSectorCounts = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C);
+            while (CdReadDirect(cd_file_sector(dvd_cd_modulesize_file()), sz, g_HddModuleSectorCounts, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
@@ -1405,10 +1394,10 @@ void CdSetReadModeSpindle(int v)
     switch (v) {
     case 0:
     default:
-        g_CdDefaultReadModeSpindle = 1;
+        g_CdDefaultReadMode.spindlctrl = 1;
         break;
     case 1:
-        g_CdDefaultReadModeSpindle = 0;
+        g_CdDefaultReadMode.spindlctrl = 0;
         break;
     }
 }
@@ -1546,8 +1535,6 @@ void printf_mask_set(char *s, u8 v)
 }
 
 extern char g_PrintfDebugTag[];
-extern s32 _log_g_PrintfLogRingIndex __asm__("g_PrintfLogRingIndex");
-extern char _log_g_PrintfLogRing[0x80][0x28] __asm__("g_PrintfLogRing");
 int vsprintf(char *, char *, va_list);
 void printf_unhooked(char *);
 
@@ -1559,10 +1546,10 @@ void printf2(char *fmt, va_list ap)
     int i;
 
     vsprintf(buf, fmt, ap);
-    slot = _log_g_PrintfLogRing[_log_g_PrintfLogRingIndex];
+    slot = g_PrintfLogRing[g_PrintfLogRingIndex];
     strncpy(slot, buf, 0x27);
     slot[0x27] = 0;
-    _log_g_PrintfLogRingIndex = (_log_g_PrintfLogRingIndex + 1) & 0x7F;
+    g_PrintfLogRingIndex = (g_PrintfLogRingIndex + 1) & 0x7F;
     if (FFXIsPC() == 1) {
         if (g_PrintfMaskString[0] == 0) {
             printf_unhooked(buf);
@@ -1656,8 +1643,6 @@ void printf_cut(void) {
     FlushCache(2);
 }
 
-extern s32 _pw_g_PrintfLogRingIndex __asm__("g_PrintfLogRingIndex.NON_MATCHING");
-extern char _pw_g_PrintfLogRing[0x80][0x28] __asm__("g_PrintfLogRing.NON_MATCHING");
 
 void printf_write(void)
 {
@@ -1675,13 +1660,13 @@ void printf_write(void)
         case 0:
             break;
         case 1:
-            idx = _pw_g_PrintfLogRingIndex;
+            idx = g_PrintfLogRingIndex;
             fd = sceOpen(g_PrintfLogPath, 0x602);
             if (fd < 0) {
                 return;
             }
             for (i = 0; i < 0x80; i++) {
-                s = _pw_g_PrintfLogRing[idx];
+                s = g_PrintfLogRing[idx];
                 len = strlen(s);
                 if (len != 0) {
                     sceWrite(fd, s, len);
@@ -1692,20 +1677,20 @@ void printf_write(void)
             sceClose(fd);
             break;
         case 2:
-            idx = _pw_g_PrintfLogRingIndex;
+            idx = g_PrintfLogRingIndex;
             total = 0;
             for (i = 0; i < 0x80; i++) {
-                char *s0 = _pw_g_PrintfLogRing[idx];
+                char *s0 = g_PrintfLogRing[idx];
                 idx++;
                 idx &= 0x7F;
                 total += strlen(s0);
             }
             if (total != 0) {
                 buf = (char *)user_malloc(total, 10, (const char *)g_CdSrcFileName, 0x928);
-                idx = _pw_g_PrintfLogRingIndex;
+                idx = g_PrintfLogRingIndex;
                 p = buf;
                 for (i = 0; i < 0x80; i++) {
-                    s = _pw_g_PrintfLogRing[idx];
+                    s = g_PrintfLogRing[idx];
                     len = strlen(s);
                     if (len != 0) {
                         strncpy(p, s, len);
@@ -1718,7 +1703,7 @@ void printf_write(void)
             }
             break;
         }
-        _pw_g_PrintfLogRingIndex = 0;
+        g_PrintfLogRingIndex = 0;
     }
 }
 

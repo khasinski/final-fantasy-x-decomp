@@ -217,7 +217,7 @@ void MovieResetCameraMatrix(void);
 void MovieEndMessageAndCamera(void);
 void mpegstrendsub(MovieStrWork *s, int a);
 
-/* DEBT(ALIAS): the first part of PlayLoop must not share its address load with the rest; the second string must keep its own */
+/* DEBT(ALIAS): the first part of PlayLoop must not share its address load with the rest; the second string must keep its own. Without the alias of the work 57 off, without the one of the string 7 */
 extern MovieStrWork *_movm_D_0030DDF0 __asm__("g_MovieStrWork");
 extern char _movm_g_MovieAssertEndAdrsMagic[] __asm__("g_MovieAssertEndAdrsMagic");
 void MovieViewer_PlayLoop(void)
@@ -226,13 +226,13 @@ void MovieViewer_PlayLoop(void)
     int prev;
 
     {
-        register u32 off5 __asm__("$16") = 0x50000; /* DEBT(REG): keep the member base in s0 */
+        register u32 off5 __asm__("$16") = 0x50000; /* DEBT(REG): keep the member base in s0; natural form 106 */
 
         hdd_rmode_get(*(s8 *)((u8 *)g_MovieStrWork + off5 + 0x764));
         *(s8 *)((u8 *)g_MovieStrWork + off5 + 0x75D) = 0;
         if (g_HddMode != 0) {
             int rm = hdd_rmode_get(*(s8 *)((u8 *)g_MovieStrWork + off5 + 0x764));
-            __asm__("" : : : "$17", "$18"); /* DEBT(REG): keep the work address out of s1 and s2 */
+            __asm__("" : : : "$17", "$18"); /* DEBT(REG): keep the work address out of s1 and s2; natural form 106 */
             if (rm != 0) {
                 *(s8 *)((u8 *)g_MovieStrWork + off5 + 0x75D) = 1;
             }
@@ -242,7 +242,7 @@ void MovieViewer_PlayLoop(void)
         int dead_a;
         int dead_b;
 
-        __asm__("" : "=r"(dead_a), "=r"(dead_b) : "r"(_movm_D_0030DDF0), "r"(dead_a)); /* DEBT(ORDER): load the work address again before the loop */
+        __asm__("" : "=r"(dead_a), "=r"(dead_b) : "r"(_movm_D_0030DDF0), "r"(dead_a)); /* DEBT(ORDER): load the work address again before the loop; natural form 106 */
         g_CdSys.f84((s8)TkGetFFXCofingAdrs()[0xF]);
     }
     MovieSetDolbyFromSaveOption();
@@ -464,7 +464,7 @@ void MovieViewer_PlayLoop(void)
     SET_DISP_MODE(0);
     MovieSetDispMode(0);
     MovieEndMessageAndCamera();
-    __asm__("" : : : "$17", "$18"); /* DEBT(REG): keep the work address out of s1 and s2 */
+    __asm__("" : : : "$17", "$18"); /* DEBT(REG): keep the work address out of s1 and s2; natural form 106 */
     _movm_D_0030DDF0->w505C0 |= 0x8000;
     while (1) {
         task_wait(1);
