@@ -1,4 +1,3 @@
-#include "ffx/dma_channel.h"
 /* Three-pass mesh renderer: every triangle becomes one 36-qword scratchpad packet with three 12-qword GIF passes.
  * Pass 1 maps the caller's UV stream, pass 2 the mesh UVs with the face colors and pass 3 an environment
  * reflection from the rotated normals. All three share the projected XYZ.
@@ -8,14 +7,10 @@
 #include "vu0_overlay.h"
 #include "color_modulate.h"
 #include "ffx/oef2.h"
+#include "gs_packet.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
-typedef union {
-    u_long128 q;
-    unsigned long d[2];
-    u32 w[4];
-} Qword;
 typedef struct {
     u32 flags, groups, positions, normals;
     s16 faceCount;
@@ -37,18 +32,19 @@ typedef struct {
     s16 x, y, z;
 } ShortVec;
 
-extern void sceGsSyncPath(int, int);
-extern void sceVu0UnitMatrix(Matrix);
-extern void sceVu0RotMatrix(Matrix, Matrix, float *);
 extern void *GET_VIEW(int);
-extern void sceVu0CopyMatrix(Matrix, void *);
-extern void sceVu0MulMatrix(Matrix, Matrix, Matrix);
 extern int sceVu0ClipScreen3(Vec, Vec, Vec);
-struct Oef2Hdr;
-extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern MESH_EFFECT_TYPE *EFFECT;
 extern struct Oef2Hdr TEXTURES;
-extern unsigned long g_GsEnvInitPacket[];
+extern u64 g_GsEnvInitPacket[];
+
+/* One pass: the GIF tag, ALPHA_1, TEX0_1, then the three corners. */
+#define PASS_QWC 12
+#define PASS_TAG SCE_GIF_SET_TAG(1, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 0, 1, 0, 0, 0, 0), 0, 11)
+#define PASS_REGS (GIF_REGS2(GIF_REG_AD, GIF_REG_TEX0_1) | (GIF_REGS_TRIANGLE(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZ2) << 8))
+#define ADD_TEXTURE SCE_GS_SET_ALPHA(0, 2, 0, 1, 128) /* the texture added to the picture */
+/* The copy of the picture, as warp_grid.inc.c makes it. */
+#define PICTURE_TEXTURE SCE_GS_SET_TEX0(0x1A00, 8, SCE_GS_PSMCT16S, 9, 9, 1, 0, 0, 0, 0, 0, 0)
 
 /* out = m * in, optionally divided by its w. */
 static inline void transform(Vec out, Matrix m, Vec in, int project)
@@ -76,7 +72,7 @@ static inline void copy_qword(void *dst, void *src)
 }
 
 /* One corner: STQ of each pass, the face color (pass 2) shared by the other two passes with their own alpha,
- * then the shared XYZF2. A plain block (not do/while) so CSE shares the reflection alpha across corners. */
+ * then the shared XYZ2. A plain block (not do/while) so CSE shares the reflection alpha across corners. */
 #define VERTEX(k)                                                                                  \
     {                                                                                              \
         position[0] = positions[face->pos[k]].x;                                                   \
@@ -129,7 +125,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
 {
     Matrix axis, env, view;
     Vec projected[3], spare, position, normal, st;
-    Qword *p = (Qword *)0x70000000;
+    Qword *p = GS_PACKET;
     Qword *map, *reflection;
     void *camera;
     DmaChannel *ch;
@@ -146,26 +142,13 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
     flags = mesh->flags;
-    p->q = 0;
-    p->w[0] = 0x70000005;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008004UL;
-    p->d[1] = 14;
-    p++;
-    p->d[0] = 0x3000d;
-    p->d[1] = 71;
-    p++;
-    p->d[0] = 0x31000108;
-    p->d[1] = 78;
-    p++;
-    p->d[0] = flags & 4 ? 0 : 5;
-    p->d[1] = 8;
-    p++;
-    p->d[0] = 0x8000008080UL;
-    p->d[1] = 59;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 4);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0), GS_REG_ZBUF_1);
+    GS_PACKET_ADD(p, flags & 4 ? 0 : SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0), GS_REG_CLAMP_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEXA(128, 1, 128), GS_REG_TEXA);
+    GS_PACKET_SEND(ch);
+
     g = (Group *)((u8 *)mesh + mesh->groups);
     positions = (ShortVec *)((u8 *)mesh + mesh->positions);
     normals = (ShortVec *)((u8 *)mesh + mesh->normals);
@@ -192,41 +175,38 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
             for (j = 0; j < g->count; j++, face++) {
                 /* Widened per triangle: GCSE then keeps the 64-bit blend unshifted across the loop. */
                 wide = blend;
-                if ((j & 1) == 0)
-                    p = (Qword *)0x70000000;
-                else
-                    p = (Qword *)0x70002000;
+                p = SCRATCHPAD_BANK(j & 1);
                 base = p;
                 p->q = 0;
-                p->w[0] = 0x70000024;
+                p->w[0] = DMA_TAG_END(3 * PASS_QWC);
                 p++;
                 map = p;
-                p += 12;
+                p += PASS_QWC;
                 p->q = 0;
-                p->d[0] = 0xb02dc00000008001UL;
-                p->d[1] = 0x05125125126eUL;
-                reflection = p + 12;
+                p->d[0] = PASS_TAG;
+                p->d[1] = PASS_REGS;
+                reflection = p + PASS_QWC;
                 p++;
-                p->d[0] = 0x8000000048UL;
-                p->d[1] = 66;
+                p->d[0] = ADD_TEXTURE;
+                p->d[1] = GS_REG_ALPHA_1;
                 p++;
                 p->d[0] = tex;
                 p++;
                 map->q = 0;
-                map->d[0] = 0xb02dc00000008001UL;
-                map->d[1] = 0x05125125126eUL;
+                map->d[0] = PASS_TAG;
+                map->d[1] = PASS_REGS;
                 map++;
-                map->d[0] = (wide << 32) | 100;
-                map->d[1] = 66;
+                map->d[0] = SCE_GS_SET_ALPHA(0, 1, 2, 1, wide);
+                map->d[1] = GS_REG_ALPHA_1;
                 map++;
-                map->d[0] = 0x664a21a00UL;
+                map->d[0] = PICTURE_TEXTURE;
                 map++;
                 reflection->q = 0;
-                reflection->d[0] = 0xb02dc00000008001UL;
-                reflection->d[1] = 0x05125125126eUL;
+                reflection->d[0] = PASS_TAG;
+                reflection->d[1] = PASS_REGS;
                 reflection++;
-                reflection->d[0] = 0x8000000048UL;
-                reflection->d[1] = 66;
+                reflection->d[0] = ADD_TEXTURE;
+                reflection->d[1] = GS_REG_ALPHA_1;
                 reflection++;
                 reflection->d[0] = *(unsigned long *)op_oef2_a_get(&TEXTURES, OEF2_TABLE_TEXTURES, 14);
                 reflection++;
@@ -253,19 +233,8 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
         }
     }
     sceGsSyncPath(0, 0);
-    p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000003;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008002UL;
-    p->d[1] = 14;
-    p++;
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 71;
-    p++;
-    p->d[0] = g_GsEnvInitPacket[6];
-    p->d[1] = 78;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 2);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[GS_ENV_TEST], GS_REG_TEST_1);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[GS_ENV_ZBUF], GS_REG_ZBUF_1);
+    GS_PACKET_SEND(ch);
 }

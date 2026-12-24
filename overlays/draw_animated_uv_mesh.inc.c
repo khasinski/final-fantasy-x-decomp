@@ -1,28 +1,23 @@
-#include "ffx/dma_channel.h"
 /* Textured mesh renderer whose texture coordinates follow the view-space normals: back-face and guard-band culls
  * each triangle on VU0 and streams 20-triangle GIF packets from two alternating scratchpad banks.
  * The including file defines DRAW_TEXTURED_MESH, GET_PROJECTION_MATRICES, PROJECT_VERTICES, MATERIAL_BLEND,
  * MATERIAL_RED, MATERIAL_GREEN and MATERIAL_UV_SCALE. */
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "gs_packet.h"
 
-typedef unsigned long u64;
 typedef float Vec[4];
 typedef Vec Matrix[4];
-typedef union {
-    u_long128 q;
-    u64 d[2];
-    u32 w[4];
-} Qword;
 
 #include "textured_mesh_geometry.h"
 
-extern void *Sg_PacketGetPtr(void);
-extern void sceGsSyncPath(int, int);
 extern void GET_PROJECTION_MATRICES(Matrix, Matrix);
 extern void PROJECT_VERTICES(Vec *, Vec *, int);
 
 #include "textured_mesh_matrix.h"
+
+#define PACKET_TRIANGLES 20
+#define TRIANGLE_QWC 10
 
 /* The STQ of one corner by its view-space normal (and its scaled position). */
 #ifdef MATERIAL_POSITION_SCALE
@@ -87,21 +82,10 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
     ch = sceDmaGetChan(2);
 
     /* Upload the blend and texture registers. */
-    p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000003;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008002ULL;
-    p->d[1] = 14;
-    p++;
-    p->d[0] = MATERIAL_BLEND;
-    p->d[1] = 0x42;
-    p++;
-    p->d[0] = tex0;
-    p->d[1] = 6;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 2);
+    GS_PACKET_ADD(p, MATERIAL_BLEND, GS_REG_ALPHA_1);
+    GS_PACKET_ADD(p, tex0, GS_REG_TEX0_1);
+    GS_PACKET_SEND(ch);
 #ifndef MATERIAL_POSITION_SCALE
     cam = camera;
 #endif
@@ -112,14 +96,14 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag and RGBAQ). */
     for (j = 0; j < 2; j++) {
-        p = (j & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+        p = SCRATCHPAD_BANK(j & 1);
         p->q = 0;
-        p->w[0] = 0x700000C8;
+        p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
         p++;
-        for (k = 19; k >= 0; k--) {
+        for (k = PACKET_TRIANGLES - 1; k >= 0; k--) {
             p->q = 0;
-            p->d[0] = 0x302DC00000008003ULL;
-            p->d[1] = 0x412;
+            p->d[0] = SCE_GIF_SET_TAG(3, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 0, 1, 0, 0, 0, 0), 0, 3);
+            p->d[1] = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2);
             copy_qword(&p[2], color);
             copy_qword(&p[5], color);
             copy_qword(&p[8], color);
@@ -168,8 +152,8 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
     bias[3] = 0.0f;
     VU0_LQC2(17, 0, bias);
 
-    pkt = (Qword *)0x70000000;
-    p = (Qword *)0x70000010;
+    pkt = GS_PACKET;
+    p = GS_PACKET + 1;
 #ifdef DRAW_FIRST_ENTRY_ONLY
     entries = mesh->entries;
     for (i = 0, entry = entries; i < 1; entry++, i++) {
@@ -214,30 +198,30 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
                     WRITE_VERTEX(22, 0);
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
-                    if (++cnt >= 20) {
+                    if (++cnt >= PACKET_TRIANGLES) {
                         sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
-                        p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+                        p = SCRATCHPAD_BANK(info);
                         pkt = p;
                         p->q = 0;
-                        p->w[0] = 0x700000C8;
+                        p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                         p++;
                     }
                 }
             }
             if (cnt != 0) {
                 pkt->q = 0;
-                pkt->w[0] = (cnt * 10) | 0x70000000;
+                pkt->w[0] = DMA_TAG_END(cnt * TRIANGLE_QWC);
                 cnt = 0;
                 sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
-                p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
+                p = SCRATCHPAD_BANK(info);
                 pkt = p;
                 p->q = 0;
-                p->w[0] = 0x700000C8;
+                p->w[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                 p++;
             }
         }

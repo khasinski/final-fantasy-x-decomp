@@ -6,14 +6,11 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "ffx/yi_image.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
 
 typedef float ShardVec[4] __attribute__((aligned(16)));
 typedef ShardVec ShardMatrix[4];
-typedef union {
-    u_long128 q;
-    u64 d[2];
-    u32 w[4];
-} ShardQword;
 
 /* OMD type 3 uses a 40-byte per-triangle record after the 16-byte primitive header. */
 typedef struct {
@@ -31,6 +28,15 @@ extern void GET_FOG_VECTORS(ShardVec, s32 *);
 extern void PROJECT_VERTICES(void *, void *, void *, int);
 
 #include "textured_mesh_matrix.h"
+
+#define PACKET_TRIANGLES 10
+#define TRIANGLE_QWC 34
+
+/* The packet arena: the projected corners and, behind them, their depths. */
+typedef struct {
+    ShardVec projected[0x8000];
+    float depth[1]; /* open end */
+} ShardArena;
 
 /* One corner of all three passes: STQ from the mesh UV, from the shifted overlay UV and from the normal, then XYZF. */
 #define WRITE_VERTEX(vf, k) \
@@ -52,11 +58,11 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     ShardMatrix screen, camera, transform;
     ShardVec bias, scale, shift, fogParameters;
     s32 fogColor[4];
-    ShardQword colors[3];
+    Qword colors[3];
     ShardVec normal;
     DmaChannel *ch;
     s16(*normals)[3];
-    ShardQword *p, *q, *r, *pkt;
+    Qword *p, *q, *r, *pkt;
     OmdPrimH *group, *otherGroup;
     ShardTriangle *tri, *overlay;
     ShardVec *projected;
@@ -67,51 +73,51 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     int i = 0;
 
     sceGsSyncPath(0, 0);
-    colors[0].w[0] = 128;
-    colors[0].w[1] = 128;
-    colors[0].w[2] = 128;
-    colors[0].w[3] = (int)(firstAlpha << 7) / (int)colors[0].w[2];
-    colors[1].w[0] = tint + 64;
-    colors[1].w[1] = 64;
-    colors[1].w[2] = 128;
-    colors[1].w[3] = (int)(secondAlpha << 7) / (int)colors[1].w[2];
-    colors[2].w[0] = 128;
-    colors[2].w[1] = 128;
-    colors[2].w[2] = 128;
-    colors[2].w[3] = (int)(thirdAlpha << 7) / (int)colors[2].w[2];
+    colors[0].ui32[0] = 128;
+    colors[0].ui32[1] = 128;
+    colors[0].ui32[2] = 128;
+    colors[0].ui32[3] = (int)(firstAlpha << 7) / (int)colors[0].ui32[2];
+    colors[1].ui32[0] = tint + 64;
+    colors[1].ui32[1] = 64;
+    colors[1].ui32[2] = 128;
+    colors[1].ui32[3] = (int)(secondAlpha << 7) / (int)colors[1].ui32[2];
+    colors[2].ui32[0] = 128;
+    colors[2].ui32[1] = 128;
+    colors[2].ui32[2] = 128;
+    colors[2].ui32[3] = (int)(thirdAlpha << 7) / (int)colors[2].ui32[2];
 
     /* Prefill both scratchpad banks with ten triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ of all passes). */
     for (; i < 2; i = next) {
         next = i + 1;
-        p = (i & 1) == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
-        p->q = 0;
-        p->w[0] = 0x70000154;
+        p = SCRATCHPAD_BANK(i & 1);
+        p->ul128 = 0;
+        p->ui32[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
         p++;
-        for (k = 9; k >= 0; k--) {
+        for (k = PACKET_TRIANGLES - 1; k >= 0; k--) {
             q = p + 12;
             r = p + 23;
-            p->q = 0;
-            p->d[0] = 0xB02DC00000008003ULL;
-            p->d[1] = 0x04124124126EULL;
+            p->ul128 = 0;
+            p->ul64[0] = SCE_GIF_SET_TAG(3, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 0, 1, 0, 0, 0, 0), 0, 11);
+            p->ul64[1] = GIF_REGS2(GIF_REG_AD, GIF_REG_TEX0_1) | (GIF_REGS_TRIANGLE(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2) << 8);
             p++;
-            p->d[0] = 0x0000008000000044ULL;
-            p->d[1] = 0x42;
+            p->ul64[0] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 128);
+            p->ul64[1] = GS_REG_ALPHA_1;
             p++;
             copy_qword(&p[2], &colors[0]);
             copy_qword(&p[5], &colors[0]);
             copy_qword(&p[8], &colors[0]);
-            q->d[0] = 0x0000008000000048ULL;
-            q->d[1] = 0x42;
+            q->ul64[0] = SCE_GS_SET_ALPHA(0, 2, 0, 1, 128);
+            q->ul64[1] = GS_REG_ALPHA_1;
             q++;
-            q->d[0] = secondTexture;
+            q->ul64[0] = secondTexture;
             q++;
             copy_qword(&q[1], &colors[1]);
             copy_qword(&q[4], &colors[1]);
             copy_qword(&q[7], &colors[1]);
-            r->d[0] = 0x0000008000000048ULL;
-            r->d[1] = 0x42;
+            r->ul64[0] = SCE_GS_SET_ALPHA(0, 2, 0, 1, 128);
+            r->ul64[1] = GS_REG_ALPHA_1;
             r++;
-            r->d[0] = thirdTexture;
+            r->ul64[0] = thirdTexture;
             r++;
             copy_qword(&r[1], &colors[2]);
             copy_qword(&r[4], &colors[2]);
@@ -143,8 +149,8 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     VU0_SET_GUARD_BAND(20);
     OVL_LOAD_ROWS4(5, 6, 7, 8, normalMatrix);
 
-    pkt = (ShardQword *)0x70000000;
-    p = (ShardQword *)0x70000010;
+    pkt = SCRATCHPAD_BANK(0);
+    p = SCRATCHPAD_BANK(0) + 1;
     group = (OmdPrimH *)((u8 *)mesh + mesh->pa);
     vertices = (u8 *)mesh + mesh->va;
     normals = (s16(*)[3])((u8 *)mesh + mesh->na);
@@ -153,7 +159,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     multiply_matrix(transform, screen, transform);
     VU0_LOAD_MATRIX_ROWS(transform);
     projected = Sg_PacketGetPtr();
-    depth = (float *)((u8 *)Sg_PacketGetPtr() + 0x80000);
+    depth = ((ShardArena *)Sg_PacketGetPtr())->depth;
     PROJECT_VERTICES(vertices, projected, depth, mesh->vc);
     for (left = mesh->pc; left > 0; left -= group->pc, group = (OmdPrimH *)tri) {
         tex = ((u64)group->tex0.words[1] << 32) | group->tex0.words[0];
@@ -173,7 +179,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                     continue;
                 }
                 p += 2;
-                p->d[0] = tex;
+                p->ul64[0] = tex;
                 p++;
                 WRITE_VERTEX(22, 0);
                 p++;
@@ -181,30 +187,30 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                 p++;
                 WRITE_VERTEX(24, 2);
                 p += 23;
-                if (++used >= 10) {
+                if (++used >= PACKET_TRIANGLES) {
                     sceGsSyncPath(0, 0);
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     used = 0;
                     info ^= 1;
-                    p = info == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
+                    p = SCRATCHPAD_BANK(info);
                     pkt = p;
-                    p->q = 0;
-                    p->w[0] = 0x70000154;
+                    p->ul128 = 0;
+                    p->ui32[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
                     p++;
                 }
             }
         }
         if (used != 0) {
-            pkt->q = 0;
-            pkt->w[0] = (used * 34) | 0x70000000;
+            pkt->ul128 = 0;
+            pkt->ui32[0] = DMA_TAG_END(used * TRIANGLE_QWC);
             used = 0;
             sceGsSyncPath(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
-            p = info == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
+            p = SCRATCHPAD_BANK(info);
             pkt = p;
-            p->q = 0;
-            p->w[0] = 0x70000154;
+            p->ul128 = 0;
+            p->ui32[0] = DMA_TAG_END(PACKET_TRIANGLES * TRIANGLE_QWC);
             p++;
         }
         otherGroup = (OmdPrimH *)overlay;
