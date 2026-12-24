@@ -32,7 +32,7 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
     g_debug_pad_prev_up &= buttons;
     g_debug_pad_trig = g_debug_pad_prev_up;
 
-    if (g_debug_pad_trig & PAD_CROSS) {
+    if (g_debug_pad_trig & OP_PAD_CROSS) {
         g_debug_move_mode++;
         if (g_debug_move_mode >= DEBUG_MOVE_COUNT) {
             g_debug_move_mode = 0;
@@ -46,7 +46,7 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
         }
     }
 
-    if (g_debug_pad_trig & PAD_TRIANGLE) {
+    if (g_debug_pad_trig & OP_PAD_TRIANGLE) {
         if (pos != 0) {
             printf(g_msg_pos, (double)pos[0], (double)pos[1], (double)pos[2], (double)pos[3]);
         }
@@ -58,12 +58,12 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
         }
     }
 
-    if (g_debug_pad_held & PAD_R1) {
+    if (g_debug_pad_held & OP_PAD_R1) {
         step = 0.100000002f;
     }
 
     if (g_debug_move_mode < DEBUG_MOVE_LOCK) {
-        if (g_debug_pad_trig & PAD_L1) {
+        if (g_debug_pad_trig & OP_PAD_L1) {
             if (pos != 0) {
                 float z = 0.0f;
                 pos[2] = z;
@@ -77,11 +77,11 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
             }
         }
 
-        if (rot != 0 && (g_debug_pad_held & PAD_SQUARE)) {
+        if (rot != 0 && (g_debug_pad_held & OP_PAD_SQUARE)) {
             *(u128_t *)turn = 0;
-            if (g_debug_pad_held & PAD_LEFT) {
+            if (g_debug_pad_held & OP_PAD_LEFT) {
                 turn[1] = (int)((float)turn[1] - step * 32768.0f * 0.015625f);
-            } else if (g_debug_pad_held & PAD_RIGHT) {
+            } else if (g_debug_pad_held & OP_PAD_RIGHT) {
                 turn[1] = (int)((float)turn[1] + step * 32768.0f * 0.015625f);
             }
             if (rot != 0) {
@@ -89,9 +89,9 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
             }
 
             *(u128_t *)grow = 0;
-            if (g_debug_pad_held & PAD_UP) {
+            if (g_debug_pad_held & OP_PAD_UP) {
                 grow[1] = (float)((double)grow[1] + (double)step * 0.0010000000000000002);
-            } else if (g_debug_pad_held & PAD_DOWN) {
+            } else if (g_debug_pad_held & OP_PAD_DOWN) {
                 grow[1] = (float)((double)grow[1] - (double)step * 0.0010000000000000002);
             }
             if (scale != 0) {
@@ -101,21 +101,21 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
             }
         } else {
             *(u128_t *)move = 0;
-            if (g_debug_pad_held & PAD_LEFT) {
+            if (g_debug_pad_held & OP_PAD_LEFT) {
                 move[0] -= step;
-            } else if (g_debug_pad_held & PAD_RIGHT) {
+            } else if (g_debug_pad_held & OP_PAD_RIGHT) {
                 move[0] += step;
             }
-            if (g_debug_pad_held & PAD_CIRCLE) {
-                if (g_debug_pad_held & PAD_UP) {
+            if (g_debug_pad_held & OP_PAD_CIRCLE) {
+                if (g_debug_pad_held & OP_PAD_UP) {
                     move[1] -= step;
-                } else if (g_debug_pad_held & PAD_DOWN) {
+                } else if (g_debug_pad_held & OP_PAD_DOWN) {
                     move[1] += step;
                 }
             } else {
-                if (g_debug_pad_held & PAD_UP) {
+                if (g_debug_pad_held & OP_PAD_UP) {
                     move[2] += step;
-                } else if (g_debug_pad_held & PAD_DOWN) {
+                } else if (g_debug_pad_held & OP_PAD_DOWN) {
                     move[2] -= step;
                 }
             }
