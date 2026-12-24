@@ -279,65 +279,67 @@ void MenuCursorStep(SaMenuValue *result)
         if (dir >= 0) {
             target = (SaMenuRecord *)(g_SaMenuData + g_SaMenuCurRecord->links[dir].off);
             if (target != 0 && g_SaMenuLists != 0) {
-                for (i = 0; i < g_SaMenuListCount; i++) {
-                    register sptr base __asm__("$4") = g_SaMenuData; /* DEBT(REG): the code differs without any one of the four pins */
-                    register s32 off __asm__("$2") = g_SaMenuLists[i].off; /* DEBT(REG): see base */
-                    int count = g_SaMenuLists[i].cnt;
-                    register SaMenuRecord *record __asm__("$17") = (SaMenuRecord *)(base + off); /* DEBT(REG): see base */
-                    register int j __asm__("$18"); /* DEBT(REG): see base */
+                i = 0; /* do while, not for: with a for loop the registers of the inner loop differ */
+                if (g_SaMenuListCount > 0) {
+                    do {
+                        SaMenuRecord *record = (SaMenuRecord *)(g_SaMenuData + g_SaMenuLists[i].off);
+                        int count = g_SaMenuLists[i].cnt;
+                        int j;
 
-                    for (j = 0; j < count; j++, record++) {
-                        if (record == target) {
-                            int blocked = 0;
+                        for (j = 0; j < count; j++, record++) {
+                            if (record == target) {
+                                int blocked = 0;
 
-                            if (g_SaMenuCurRecord->links[dir].fnIdx >= 0) {
-                                value = _to_g_HddMenuEnterFunc.fn[g_SaMenuCurRecord->links[dir].fnIdx](g_SaMenuCurRecord->links[dir].arg);
+                                if (g_SaMenuCurRecord->links[dir].fnIdx >= 0) {
+                                    value = _to_g_HddMenuEnterFunc.fn[g_SaMenuCurRecord->links[dir].fnIdx](g_SaMenuCurRecord->links[dir].arg);
 
-                                if (g_SaMenuCurRecord->links[dir].mode == 0) {
-                                    if (value == 0) {
-                                        blocked = 1;
+                                    if (g_SaMenuCurRecord->links[dir].mode == 0) {
+                                        if (value == 0) {
+                                            blocked = 1;
+                                        }
+                                    } else {
+                                        if (value != 0) {
+                                            blocked = 1;
+                                        }
                                     }
+                                }
+                                if (blocked == 0) {
+                                    if (g_SaMenuCurRecord->listSound != 0 && played == 0 && i != oldIdx) {
+                                        played = 1;
+                                        SndSepPlaySimple(g_SaMenuCurRecord->listSound | 0x80000000);
+                                    }
+                                    if (g_SaMenuCurRecord->moveSound != 0 && played == 0 && i == oldIdx) {
+                                        SndSepPlaySimple(g_SaMenuCurRecord->moveSound | 0x80000000);
+                                    }
+                                    g_SaMenuCurRecord = target;
+                                    g_SaMenuCurList = i;
+                                    if (i != oldIdx) {
+                                        ResetRecords();
+                                    }
+                                    g_SaMenuCurRecordOffset = g_SaMenuCurList - g_SaMenuData;
+                                    if (record->pairCount != 0) {
+                                        s32 *tbl = g_SaMenuValuePairs[record->firstPair];
+                                        int k;
+
+                                        for (k = 0; k < record->pairCount; k++, tbl += 2) {
+                                            g_SaMenuValueSlots[tbl[0]].w = tbl[1];
+                                        }
+                                    }
+                                    g_SaMenuPad = 0;
+                                    g_SaMenuPadTrg = 0;
+                                    g_SaMenuPadRep = 0;
+                                    result->w = 1;
+                                    return;
                                 } else {
-                                    if (value != 0) {
-                                        blocked = 1;
+                                    if (g_SaMenuCurRecord->blockedSound != 0) {
+                                        played = 1;
+                                        SndSepPlaySimple(g_SaMenuCurRecord->blockedSound | 0x80000000);
                                     }
-                                }
-                            }
-                            if (blocked == 0) {
-                                if (g_SaMenuCurRecord->listSound != 0 && played == 0 && i != oldIdx) {
-                                    played = 1;
-                                    SndSepPlaySimple(g_SaMenuCurRecord->listSound | 0x80000000);
-                                }
-                                if (g_SaMenuCurRecord->moveSound != 0 && played == 0 && i == oldIdx) {
-                                    SndSepPlaySimple(g_SaMenuCurRecord->moveSound | 0x80000000);
-                                }
-                                g_SaMenuCurRecord = target;
-                                g_SaMenuCurList = i;
-                                if (i != oldIdx) {
-                                    ResetRecords();
-                                }
-                                g_SaMenuCurRecordOffset = g_SaMenuCurList - g_SaMenuData;
-                                if (record->pairCount != 0) {
-                                    s32 *tbl = g_SaMenuValuePairs[record->firstPair];
-                                    int k;
-
-                                    for (k = 0; k < record->pairCount; k++, tbl += 2) {
-                                        g_SaMenuValueSlots[tbl[0]].w = tbl[1];
-                                    }
-                                }
-                                g_SaMenuPad = 0;
-                                g_SaMenuPadTrg = 0;
-                                g_SaMenuPadRep = 0;
-                                result->w = 1;
-                                return;
-                            } else {
-                                if (g_SaMenuCurRecord->blockedSound != 0) {
-                                    played = 1;
-                                    SndSepPlaySimple(g_SaMenuCurRecord->blockedSound | 0x80000000);
                                 }
                             }
                         }
-                    }
+                        i++;
+                    } while (i < g_SaMenuListCount);
                 }
             }
         }
@@ -420,7 +422,8 @@ void MenuCursorStep(SaMenuValue *result)
     }
 }
 
-void menu_list_step(void)
+/* One step of the list. It starts again by calling itself when the current record has changed. */
+static inline int menu_list_update(void)
 {
     int jumped;
     SaMenuValue retry;
@@ -429,15 +432,6 @@ void menu_list_step(void)
     int i;
     int idx;
 
-    if (g_SaMenuTaskGroup != 0) {
-        g_SaMenuTaskGroup->enter.fn();
-    }
-    TODebugGetPadPrintFlag();
-    g_SaMenuPad = TOMenuGetControlPad();
-    g_SaMenuPadTrg = TOMenuGetControlPadTrg();
-    g_SaMenuPadRep = (TOMenuGetControlPadRep() & 0xFF0F) | (g_SaMenuPadTrg & 0xF0); /* TRIANGLE, CIRCLE, CROSS and SQUARE do not repeat */
-
-retry_top:
     g_SaMenuCurRecordFlag = 0;
     if (g_SaMenuLists != 0) {
         idx = g_SaMenuCurList;
@@ -524,11 +518,11 @@ retry_top:
                                 g_SaMenuPad = 0;
                                 g_SaMenuPadTrg = 0;
                                 g_SaMenuPadRep = 0;
-                                goto retry_top; /* DEBT(GOTO): preserve ee-gcc CFG */
+                                return menu_list_update();
                             }
                         }
                     }
-                    goto retry_top; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    return menu_list_update();
                 }
             }
         }
@@ -594,8 +588,22 @@ retry_top:
     }
     MenuCursorStep(&retry);
     if (retry.w == 1) {
-        goto retry_top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return menu_list_update();
     }
+    return 0;
+}
+
+void menu_list_step(void)
+{
+    if (g_SaMenuTaskGroup != 0) {
+        g_SaMenuTaskGroup->enter.fn();
+    }
+    TODebugGetPadPrintFlag();
+    g_SaMenuPad = TOMenuGetControlPad();
+    g_SaMenuPadTrg = TOMenuGetControlPadTrg();
+    g_SaMenuPadRep = (TOMenuGetControlPadRep() & 0xFF0F) | (g_SaMenuPadTrg & 0xF0); /* TRIANGLE, CIRCLE, CROSS and SQUARE do not repeat */
+
+    menu_list_update();
 }
 
 typedef struct {
