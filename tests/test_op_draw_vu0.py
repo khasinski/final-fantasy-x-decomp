@@ -15,6 +15,8 @@ SPR, PRIM, VTX, ROWS, CLIP, VIEW, ENV, TABLE, SYMS, MATS, OMD, IMAGE, PACKET, SI
     0, 0x10000, 0x20000, 0x24000, 0x28000, 0x2C000, 0x30000, 0x34000, 0x60000, 0x70000, 0x78000, 0x80000, 0x100000, 0x140000)
 BOUNDS, TEXSIZE, FOG = SYMS, SYMS + 0x100, SYMS + 0x200
 SYMBOLS = {"g_OpTexSizeTable": TEXSIZE, "g_OpFogParam": FOG, "g_OpFogParamScale": FOG + 0x10}
+# members of ModelRenderScratch that are "m" operands (checked against the C layout in ModelDrawOffsetCheck of op_md_vu0.h)
+MEMBERS = {"triangles": 0x1E0, "quads": 0x1E4, "state.request.packet": 0x334}
 OFFSETS = {"savedS2": 0x3D0, "color": 0x350, "uvScroll[0]": 0x360, "uvScroll[1]": 0x364, "specular": 0x370, "packet": 0x34,
            "matrix": 0x20, "points": 0x38, "secondMatrix": 0x44, "vertices": 0x394, "fog": 0x39C, "vc": 0x12,
            "bounds[0]": 0x30, "bounds[1]": 0x40, "bounds[2]": 0x50}
@@ -521,7 +523,11 @@ class DrawProgram(Program):
             for part in parts[1:3]:
                 for o in split_top(part, ","):
                     m = re.match(r'\s*"([^"]*)"\s*\(', o)
-                    if m and m[1] == "m":
+                    member = re.search(r"\(ModelRenderScratch\s*\*\)\s*\((\w+)\)\s*\)\s*->\s*([\w.]+)\s*\)\s*$", o)
+                    if m and m[1] in ("m", "+m") and member:      # a member of the scratchpad block: its address
+                        base = env[member[1]]
+                        ops.append([base[0] + MEMBERS[member[2]] & U32] + list(base[1:]))
+                    elif m and m[1] == "m":
                         ops.append(list(env[re.search(r"(\w+)\s*\)*\s*$", o)[1]]))
                     elif m:
                         ops.append(self.operand(o[m.end():].rstrip()[:-1], env))
