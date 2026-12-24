@@ -173,32 +173,32 @@ void op_md_tex0_change(OmdH *a, u64 b) {
 
 /* DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
 void op_md_tex0_change_tbp_cbp(OmdH *a0, u16 a1, u16 a2) {
-    u32 _a1 = a1;
-    register u32 _a2 __asm__("$6") = a2; /* DEBT(REG): keep the extended palette base in a2 */
     register u64 t0 __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
     register u64 t1 __asm__("$3"); /* DEBT(REG): shift CBP in v1 without clobbering a2 */
     register u64 res __asm__("$7"); /* DEBT(REG): stage TEX0 in a3 before moving it to a1 */
-    t0 = _a1 & 0x3FFF;
-    __asm__("" :  : "r"(_a1)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
-    t1 = _a2 & 0x3FFF;
+
+    t0 = a1 & 0x3FFF;
+    __asm__(""); /* DEBT(ORDER): mask the texture base before the palette base */
+    t1 = a2 & 0x3FFF;
     res = t0 | (t1 << 37);
-    __asm__("" :  : "r"(res)); /* DEBT(ORDER): finish packing before the tail call argument moves */
+    __asm__("" : : "r"(a1), "r"(a2)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
     op_md_tex0_change(a0, res);
 }
 
 /* DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
 void op_md_tex0_change_limit_tbp_cbp(OmdH *a0, u16 a1, u16 a2, u16 a3, u16 a4) {
-    register u32 _a1 __asm__("$5") = a1; /* DEBT(REG): keep the extended texture base in a1 */
-    register u32 _a2 __asm__("$6") = a2; /* DEBT(REG): keep the extended palette base in a2 */
+    u64 tbp = a1;
+    u64 cbp = a2;
     register u64 t0 __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
     register u64 t1 __asm__("$3"); /* DEBT(REG): shift CBP in v1 without clobbering a2 */
     register u64 res __asm__("$9"); /* DEBT(REG): stage TEX0 in t1 before moving it to a1 */
-    __asm__("" :  : "r"(_a2)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
-    t0 = _a1 & 0x3FFF;
+
+    __asm__("" : : "r"(cbp)); /* DEBT(ORDER): extend the palette base before the masks */
+    t0 = tbp & 0x3FFF;
     __asm__(""); /* DEBT(ORDER): mask the texture base before the palette base */
-    t1 = _a2 & 0x3FFF;
+    t1 = cbp & 0x3FFF;
     res = t0 | (t1 << 37);
-    __asm__("" :  : "r"(res)); /* DEBT(ORDER): finish packing before the tail call argument moves */
+    __asm__("" : : "r"(tbp), "r"(cbp)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
     op_md_tex0_change_limit(a0, res, a3, a4);
 }
 
