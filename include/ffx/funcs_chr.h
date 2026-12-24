@@ -440,7 +440,7 @@ s32 Sg_GetFukaTotal(void);
 s32 Sg_GetVif1IntrTime(void);
 s32 Sg_GetFuka(int i);
 void Sg_StoreVif1IntrTime(void);
-s8 Sg_GetKeepFps(void);
+int Sg_GetKeepFps(void);
 float Sg_GetFrameStepScale(void);
 s32 Sg_GetFrameStepFixed(void);
 s32 Sg_MenuGetResult(void);
