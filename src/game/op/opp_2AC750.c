@@ -294,7 +294,11 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     *(s32 *)&draw->params.p0 = 0;
     draw->flags = 0x80;
     draw->matrix = th->modelMatrix;
-    *(u32 *)&draw->params.otIndex = *(u32 *)&sub->data.draw.params; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
+    {
+        const s32 *params = &sub->data.draw.params.word;
+
+        *(s32 *)&draw->params.otIndex = *params;
+    }
     draw->field18 = 0;
     index = fifo->head;
     packet = pool->packetCursor;
@@ -725,7 +729,11 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
     op_m_copy(th->workMatrix.values, local);
     draw = &th->result.shape;
     th->result.words[2] = 0;
-    th->result.words[3] = *(u32 *)&list->drawParams; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
+    {
+        const u32 *params = &list->drawParams.word;
+
+        th->result.words[3] = *params;
+    }
     draw->flags = 0x80;
     draw->field18 = 0;
     draw->secondMatrix = *(void **)&draw->matrix = th->modelMatrix;
