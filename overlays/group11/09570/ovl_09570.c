@@ -155,7 +155,6 @@ void slime_projectile_par_task(W3Task *t)
     int idx;
     int tgt;
     W3Task *r;
-    int ki;
     float k;
 
     rcefPlaySe(0);

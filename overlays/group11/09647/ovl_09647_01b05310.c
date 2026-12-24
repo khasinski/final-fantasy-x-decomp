@@ -10,7 +10,7 @@ extern u8 g_beam_aim_pos_vec[];
 void energy_ray_short_beam_motion_task(EgoTaskCall *call)
 {
     float v[4];
-    EnergyRayBeam *beam = call->context;
+    EnergyRayShortBeam *beam = call->context;
 
     if (g_update_paused != 0) {
         return;

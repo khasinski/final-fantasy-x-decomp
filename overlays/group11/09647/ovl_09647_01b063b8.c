@@ -15,7 +15,7 @@ extern SceneTranslation g_beam_origin;     /* mouth of the caster */
 extern EgoChr g_summoner_ego_chr[2];
 extern EgoSe g_beam_se;
 
-extern void energy_ray_short_beam_start(void *beam, EgoStdMat *transform);
+extern void energy_ray_short_beam_start(EnergyRayShortBeam *beam, EgoStdMat *transform);
 
 void energy_ray_short_scene_task(EgoTaskCall *call)
 {
@@ -62,7 +62,7 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
         scene->state = 5;
         break;
     case 5:
-        energy_ray_short_beam_start(scene->beam, &scene->beamTransform);
+        energy_ray_short_beam_start(&scene->beam, &scene->beamTransform);
         ego_se_init(&g_beam_se, &g_scene_root, &scene->beamTransform, &g_root_pos, g_effect_oef2, 2);
         ego_se_start(&g_beam_se, 0);
         scene->state++;
