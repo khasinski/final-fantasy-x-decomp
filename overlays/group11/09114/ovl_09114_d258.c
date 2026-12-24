@@ -897,9 +897,8 @@ retry:
             m60.p.p0 = scale2;
             m->p.p4 = f70;
             EgoVec_init(m);
-            /* DEBT(ORDER): Set the object and uniform scale before the three axis stores. */
             m60.component.object = xf6;
-            *(volatile float *)&scale2->v.w = f06;
+            scale2->v.w = f06;
             m->component.componentData = d30;
             m60.component.scale = scale2;
             scale2->v.y = f1;
@@ -935,8 +934,7 @@ retry:
                 EgoNode *parent = &D_01B00FB0;
 
                 baseNode->position = r_21_p;
-                /* DEBT(ORDER): Store the transition step before setting the fade object. */
-                *(volatile float *)&((PositionTransition *)r_21_p)->step = 0.35f;
+                ((PositionTransition *)r_21_p)->step = 0.35f;
                 m60.w.p0 = p44f0;
                 m->w.w8 = 0xFF;
                 m->p.p4 = parent;
@@ -1111,12 +1109,7 @@ retry:
             *(float *)&p4cd0->translation[2] = 0.0f;
             r_20_p = g_arc_targets;
             (&m60.translation)->object = c30;
-            {
-                /* DEBT(REG): Stage the parent in a0 to leave the link calculation in the
-                 * call delay slot. Retail still uses s5 directly for this store. */
-                EgoNode *parent = f70;
-                (&command->translation)->parent = parent;
-            }
+            (&command->translation)->parent = f70;
             r_19_p = &g_arc_targets[1];
             EgoRtPos2_init(&command->translation);
             c30->translation[1] = 0.0f;
