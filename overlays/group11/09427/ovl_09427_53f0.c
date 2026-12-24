@@ -1,46 +1,41 @@
 /* Shared 09427-cluster track selector & mode dispatcher (116 B, 2 funcs). */
 
-#include "common.h"
+#include "effect_camera.h"
 
-typedef struct {
-    u8 pad00[0x3C];
-    int mode;
-} TrackObj;
+extern void effect_camera_track_step_lerp(EffectTrack *, EffectVec *);
+extern void effect_camera_track_step_vel(EffectTrack *, EffectVec *);
+extern void effect_camera_track_step_table(EffectTrack *, EffectVec *);
+extern void effect_camera_track_step_table_eased(EffectTrack *, EffectVec *);
+extern void effect_camera_track_step_orbit(EffectTrack *, EffectVec *);
+extern void effect_camera_track_step_orbit_eased(EffectTrack *, EffectVec *);
 
-extern void effect_camera_track_step_lerp(void *, void *);
-extern void effect_camera_track_step_vel(void *, void *);
-extern void effect_camera_track_step_table(void *, void *);
-extern void effect_camera_track_step_table_eased(void *, void *);
-extern void effect_camera_track_step_orbit(void *, void *);
-extern void effect_camera_track_step_orbit_eased(void *, void *);
-
-void *effect_camera_get_track(u8 *p, int sel)
+EffectTrack *effect_camera_get_track(EffectCamera *camera, int sel)
 {
-    return p + (sel == 0 ? 112 : 176);
+    return sel == 0 ? &camera->track[0] : &camera->track[1];
 }
 
-void effect_camera_track_step(TrackObj *p, void *out)
+void effect_camera_track_step(EffectTrack *track, EffectVec *out)
 {
-    switch (p->mode) {
+    switch (track->type) {
     case 0:
         break;
     case 1:
-        effect_camera_track_step_lerp(p, out);
+        effect_camera_track_step_lerp(track, out);
         break;
     case 2:
-        effect_camera_track_step_vel(p, out);
+        effect_camera_track_step_vel(track, out);
         break;
     case 3:
-        effect_camera_track_step_table(p, out);
+        effect_camera_track_step_table(track, out);
         break;
     case 4:
-        effect_camera_track_step_table_eased(p, out);
+        effect_camera_track_step_table_eased(track, out);
         break;
     case 5:
-        effect_camera_track_step_orbit(p, out);
+        effect_camera_track_step_orbit(track, out);
         break;
     case 6:
-        effect_camera_track_step_orbit_eased(p, out);
+        effect_camera_track_step_orbit_eased(track, out);
         break;
     }
 }

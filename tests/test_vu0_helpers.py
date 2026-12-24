@@ -443,7 +443,7 @@ CASES.update({
     "OPU_COLOR_PACK_IN_PLACE": ("Xp", "OPU_COLOR_LOAD_RESULT(a1); a0 = 0x437F0000; OPU_COLOR_PACK_IN_PLACE(a0);"),
     "OPU_COLOR_LOAD_PARAM": ("pp", "T_SEL(OPU_COLOR_LOAD_PARAM(a0, 1), vu0_regs.vf[31] = vu0m_load(a0 + 0x40)); OPU_COLOR_STORE_UNIT(a1);"),
     "OPU_PACK_COLOR": ("Xp", "T_SEL(OPU_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
-    "OPU_BREAK_UNPACK_UV": ("puuu", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), a1, a2, a3);"),
+    "OPU_BREAK_UNPACK_UV": ("ph", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), T_SEL(a1, (MdcTriangle *)a1));"),
     "OPU_BREAK_PLACE_PIECE": ("ppp", "OPU_BREAK_SET_CENTER(a1); OPU_BREAK_SET_MATRIX(a2); OPU_BREAK_PLACE_PIECE(T_SEL(a0, (MdcBreakPiece *)a0));"),
     "OPU_BREAK_SPIN": ("p", "OPU_BREAK_SPIN(T_SEL(a0, (MdcBreakPiece *)a0));"),
     "OPU_BREAK_MOVE": ("pp", "T_SEL(OPU_BREAK_MOVE(a0, a1), vu0m_break_move((MdcBreakPiece *)a0, a1 + 0x10));"),

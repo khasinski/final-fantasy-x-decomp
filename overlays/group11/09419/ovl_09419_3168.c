@@ -1,20 +1,15 @@
-#include "common.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-typedef struct {
-    int frame;
-    u8 pad04[0x10C];
-} TtRing_09419;
-
 extern int g_ppp_packet_buf;
 extern int g_anim_particle_packet_buf;
 extern u8 g_particle_heap_mgr;
-extern TtRing_09419 g_s0_tt_scene;
-extern TtRing_09419 g_s1_tt_scene;
-extern TtRing_09419 g_s2_tt_scene;
-extern TtRing_09419 g_s3_tt_scene;
+extern TtRing g_s0_tt_scene;
+extern TtRing g_s1_tt_scene;
+extern TtRing g_s2_tt_scene;
+extern TtRing g_s3_tt_scene;
 extern char g_msg_time0[];
 extern char g_msg_time1[];
 extern char g_msg_time2[];

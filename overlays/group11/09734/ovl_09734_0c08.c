@@ -16,8 +16,8 @@ void doom_mdc_delhide_init(void) {
         op_mdc_all_make_delhide(g_reaper_mdc_buf, g_reaper_chr, 2, g_SgPacketPtr);
     }
     {
-        s32 v0 = 0x1CCC8;
+        s32 uv_step = 0x1CCC8;
         g_glow_uv_offset_v = g_glow_uv_offset_u = 0;
-        g_glow_uv_step_2 = g_glow_uv_step_1 = v0;
+        g_glow_uv_step_2 = g_glow_uv_step_1 = uv_step;
     }
 }

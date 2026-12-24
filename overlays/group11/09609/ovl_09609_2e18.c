@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 
 
-void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 a) {
+void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 outer_gray, s32 inner_gray, s32 a) {
     DmaChannel *ch;
     Qword *p;
     s32 bx, by;
@@ -31,9 +31,9 @@ void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s3
     x1 = ((x + w) << 4) + 0x6FF8;
     y1 = ((y + h) << 4) + 0x72F8;
 
-    p->w[0] = c1;
-    p->w[1] = c1;
-    p->w[2] = c1;
+    p->w[0] = outer_gray;
+    p->w[1] = outer_gray;
+    p->w[2] = outer_gray;
     p->w[3] = a;
     p++;
 
@@ -74,9 +74,9 @@ void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s3
     x1 = ((bx + w) << 4) - 8;
     y1 = ((by + h) << 4) - 8;
 
-    p->w[0] = c2;
-    p->w[1] = c2;
-    p->w[2] = c2;
+    p->w[0] = inner_gray;
+    p->w[1] = inner_gray;
+    p->w[2] = inner_gray;
     p->w[3] = a;
     p++;
 

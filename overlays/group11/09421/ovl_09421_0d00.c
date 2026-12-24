@@ -2,40 +2,29 @@
 /* 09421 particle spawner callback (512 B). */
 
 #include "vu0.h"
+#include "pollen.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0xD0];
-    u8 pos[0x10];
-    u8 padE0[0x24];
-    int w104;
-    u8 pad108[0x10];
-    int w118;
-} Ovl09421Obj;
-
-extern u8 g_ovl_mgr[];
-
-extern void **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void pollen_emit_spores_cb(Ovl09421Obj *obj)
+void pollen_emit_spores_cb(P8PObj *obj)
 {
-    u8 *pos;
+    float *pos;
     int i;
 
-    if (obj->w118 >= 26) {
-        obj->w104 = 0;
+    if (obj->frame >= 26) {
+        obj->on_tick = 0;
     }
-    pos = obj->pos;
+    pos = obj->trans.f;
     for (i = 0; i < 4; i++) {
         AnimatedParticleSlot *part = animated_particle_pool_alloc();
         int r;
         if (part == 0) {
             break;
         }
-        shape_player_init(&part->animation, *particle_mgr_get_shape_anim(g_ovl_mgr, 0));
-        MMI_COPY_VEC_A3(part, pos);
+        shape_player_init(&part->animation, *particle_mgr_get_shape_anim(&g_ovl_mgr, 0));
+        MMI_COPY_VEC_A3(part->pos, pos);
         part->pos[0] += op_random(4.0f);
         part->pos[1] += op_random(2.0f) + 4.0f;
         part->pos[2] += op_random(4.0f);

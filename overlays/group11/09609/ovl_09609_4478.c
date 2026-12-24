@@ -19,7 +19,7 @@ void reels_elem_hit_start_with_se(TrailFlight *item, float *rot, s32 idx) {
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];
     sub->param.chr = effect_target_get_chr_id(item->target);
-    if (item->unk51C == 0) {
+    if (item->index == 0) {
         effect_se_3d_play(&g_tex_se_oef2_data, g_elem_hit_se_ids[idx], dst, 0x100);
     }
     effect_vibrate_stream_play(&g_effect_oef2_data, 1, 1);
