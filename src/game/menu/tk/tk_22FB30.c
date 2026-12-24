@@ -120,6 +120,7 @@ loop:
             break;
         }
         if (trg & OP_PAD_CROSS) {
+            /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *statep = 14;
             break;

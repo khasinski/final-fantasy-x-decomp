@@ -811,6 +811,7 @@ again:
         st = 7;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 6:
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
         *state = 7;
         st = 7;
