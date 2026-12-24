@@ -2,6 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B00760..0x01B01738 (32 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
@@ -298,8 +299,7 @@ void megiddo_flame_impact_hit_seq(W3Task *task)
     rcefPlaySe(1);
     rcefObjAttachChrOpt(obj, g_RcefMainCtx.targets[0], 6);
     rcefObjSetMode(obj, RCEF_OBJ_WORLD_AXES);
-    obj->scale[3] = 0;
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.075f;
+    rcef_obj_set_scale(obj, 0.075f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, PAR_IMPACT);
     rcefSetDamage(target, 0);
     rcefTaskSetSeq(task, megiddo_flame_task_end_seq);
@@ -350,10 +350,7 @@ void megiddo_flame_orb_ember_seq(W3Task *task)
     halfRange = 0.6f;
     obj->flagsBC |= RCEF_OBJ_BILLBOARD;
     VEC3_COPY(orbPos, g_orb_obj->pos);
-    obj->pos[0] = orbPos[0];
-    obj->pos[1] = orbPos[1];
-    obj->pos[2] = orbPos[2];
-    obj->pos[3] = 0;
+    rcef_obj_set_pos(obj, orbPos[0], orbPos[1], orbPos[2]);
     VEC3_COPY(velocity, g_orb_obj->vel);
     OVL_VEC3_SCALE_INPLACE_NR(velocity, -0.2f);
     velocity[0] += RCEF_RANDOM() * range - halfRange;
@@ -398,12 +395,8 @@ void megiddo_flame_shadow_init_seq(W3Task *task)
 {
     RcefObj *obj = (RcefObj *)task;
 
-    obj->scale[3] = 0;
-    obj->rot[1] = 0;
-    obj->rot[2] = 0;
-    obj->rot[3] = 0;
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 3.0f;
-    obj->rot[0] = 90.0f;
+    rcef_obj_set_scale(obj, 3.0f);
+    rcef_obj_set_rot(obj, 90.0f, 0, 0);
     obj->rgba[1] = obj->rgba[0] = 1.0f;
     obj->rgba[2] = 1.0f;
     obj->rgba[3] = 0.4f;

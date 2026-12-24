@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "scene.h"
 #include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "externs.h"

@@ -5,6 +5,7 @@
 #include "effect_script.h"
 #include "common.h"
 #include "paths.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -150,7 +151,6 @@ void banishing_blade_sake_spray_start(void)
 
     if (g_limit_mode != 0) {
         P8PObj *object = &work->objects[PARTICLE_SAKE_SPRAY];
-        float yaw;
         P8SoundSequence *soundSeq;
 
         particle_mgr_start(&g_particle_mgr, object, PARTICLE_SAKE_SPRAY, 0, 0, 0, 0.2f);
@@ -163,13 +163,7 @@ void banishing_blade_sake_spray_start(void)
         object->offset.f[0] = 0.5f;
         object->offset.f[2] = -4.8f;
         object->rot.f[0] = -0.47123894f;
-        yaw = work->angle + 0.3455752f;
-        if (yaw > 3.1415927f) {
-            yaw -= 6.2831855f;
-        } else if (yaw < -3.1415927f) {
-            yaw += 6.2831855f;
-        }
-        object->rot.f[1] = yaw;
+        object->rot.f[1] = wrapped_angle(work->angle + 0.3455752f);
         soundSeq = &work->sakeSound.sound;
         effect_sound_seq_init(soundSeq, g_effect_oef2_data, g_sake_spray_sound_cmds);
         object->attachment = soundSeq;
@@ -240,7 +234,6 @@ void banishing_blade_slash_wave_start(void)
 {
     EffectWork *work = g_scene_work;
     P8PObj *object = &work->objects[PARTICLE_SLASH_WAVE];
-    float yaw;
     ColorTrack *flash;
 
     particle_mgr_start(&g_particle_mgr, object, PARTICLE_SLASH_WAVE, 0, 0, 0, 0.08f);
@@ -251,13 +244,7 @@ void banishing_blade_slash_wave_start(void)
     }
     object->trans.f[1] -= 0.5f;
     object->offset.f[2] = -20.0f;
-    yaw = work->angle - 0.31415927f;
-    if (yaw > 3.1415927f) {
-        yaw -= 6.2831855f;
-    } else if (yaw < -3.1415927f) {
-        yaw += 6.2831855f;
-    }
-    object->rot.f[1] = yaw;
+    object->rot.f[1] = wrapped_angle(work->angle - 0.31415927f);
     flash = &work->flash;
     flash->start[0] = 0x80;
     flash->start[1] = 0x40;

@@ -1,35 +1,14 @@
-#include "rcef_overlay.h"
-
-extern float g_sweep_angles[3];
-extern float g_breath_distance;
-extern float g_breath_height_delta;
-extern int g_breath_frame;
-extern int g_breath_travel_frames;
-extern int g_cast_done;
-extern float g_breath_alpha;
-extern int g_target_count;
-extern float g_target_ground_pos[16][4];
-extern int g_target_hit_flags[16];
-
-extern void aqua_breath_ready_seq(W3Task *);
-
-extern float rcAngleDiff(float, float);
-extern float rcefTargetGetAngle(int);
-extern float rcefTargetGetDist(int);
-extern float rcefTargetGetOriginAngle(void);
-extern float rcefTargetGetHeight(int);
-extern void rcefGetChrElemPos(int, int, float *, float *);
-extern void rcefGetChrPosOptY0(int, int, float *);
+#include "aqua_breath.h"
 
 void aqua_breath_init_bone0b_seq(W3Task *task)
 {
     float offset[4];
-    float bone_pos[4];
+    float mouth_pos[4];
     float max_ang;
     float base_ang;
     int i;
 
-    if (MsGetBattleScene() == 0x02380000) {
+    if (MsGetBattleScene() == 0x02380000 /* one single scene; which one is not known */) {
         rcefSetTargets(0xB, 0, 0, 1);
     } else {
         rcefSetTargets(0xB, 0, 6, 1);
@@ -42,7 +21,7 @@ void aqua_breath_init_bone0b_seq(W3Task *task)
     offset[1] = max_ang;
     offset[2] = max_ang;
     offset[3] = max_ang;
-    rcefGetChrElemPos(g_RcefMainCtx.caster, 0xB, offset, bone_pos);
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0xB, offset, mouth_pos);
     for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;

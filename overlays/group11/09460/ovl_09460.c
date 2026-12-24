@@ -2,6 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B014B8 (27 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -185,14 +186,8 @@ void bad_breath_mouth_par_task(W3Task *task)
 
     rcefObjAttachChr(obj, g_RcefMainCtx.caster, MOUTH_ELEMENT);
     rcefObjSetMode(obj, RCEF_OBJ_CHR_YAW);
-    obj->pos[0] = 0;
-    obj->pos[1] = 0;
-    obj->pos[3] = 0;
-    obj->scale[3] = 0;
-    obj->pos[2] = -10.0f;
-    obj->scale[0] = 0.5f;
-    obj->scale[1] = 0.5f;
-    obj->scale[2] = 0.5f;
+    rcef_obj_set_pos(obj, 0, 0, -10.0f);
+    rcef_obj_set_scale(obj, 0.5f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 1);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);
@@ -262,10 +257,7 @@ void bad_breath_cloud_puff_wave_tick(W3Task *task)
     *(float *)&task->frame[task->sp].arg2 = waveHeight;
     VEC3_COPY(pos, obj->pos);
     pos[1] += waveHeight - value;
-    obj->pos[0] = pos[0];
-    obj->pos[1] = pos[1];
-    obj->pos[2] = pos[2];
-    obj->pos[3] = 0;
+    rcef_obj_set_pos(obj, pos[0], pos[1], pos[2]);
     frame++;
     if (frame >= g_cloud_life_frames) {
         task->flags |= RCEF_TASK_END;

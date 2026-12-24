@@ -2,6 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B00530..0x01B00930 (1024 bytes, 18 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -66,8 +67,7 @@ void rcef_par_target_opt0_scale005_se0(W3Task *task)
     RcefObj *obj = (RcefObj *)task;
 
     rcefObjAttachChrOpt(obj, g_RcefMainCtx.targets[0], 0);
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.05f;
-    obj->scale[3] = 0;
+    rcef_obj_set_scale(obj, 0.05f);
     rcefPlaySe(0);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 0);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
@@ -79,8 +79,7 @@ void rcef_par_target_opt0_par1_scale01(W3Task *task)
     RcefObj *obj = (RcefObj *)task;
 
     rcefObjAttachChrOpt(obj, g_RcefMainCtx.targets[0], 0);
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.1f;
-    obj->scale[3] = 0;
+    rcef_obj_set_scale(obj, 0.1f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 1);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);

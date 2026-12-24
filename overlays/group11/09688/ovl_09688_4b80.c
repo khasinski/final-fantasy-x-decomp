@@ -2,25 +2,9 @@
 #include "scene.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-
-static inline void wrap_angle(float *dst, float delta)
-{
-    float a = *dst + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *dst = a;
-}
-
 extern u8 g_effect_oef2_data[];
 extern u8 g_tex_se_oef2_data[];
 extern s32 g_attack_hit_particle_ids[];

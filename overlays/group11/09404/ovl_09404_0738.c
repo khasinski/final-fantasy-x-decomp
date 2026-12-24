@@ -139,8 +139,7 @@ void mortar_charge_par_task(W3Task *task)
     rcefObjAttachChrOpt(obj, g_RcefMainCtx.caster, 6);
     rcef_obj_set_pos(obj, 0.0f, 0.0f, -20.0f);
     rcef_obj_set_rot(obj, -15.0f, 0.0f, 0.0f);
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.25f;
-    obj->scale[3] = 0;
+    rcef_obj_set_scale(obj, 0.25f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 3);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);
@@ -153,8 +152,7 @@ void mortar_muzzle_par_task(W3Task *task)
     rcefObjAttachChrOpt(obj, g_RcefMainCtx.caster, 6);
     rcef_obj_set_pos(obj, 0.0f, 0.0f, -13.0f);
     rcef_obj_set_rot(obj, -15.0f, 0.0f, 0.0f);
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.15f;
-    obj->scale[3] = 0;
+    rcef_obj_set_scale(obj, 0.15f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 1);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);

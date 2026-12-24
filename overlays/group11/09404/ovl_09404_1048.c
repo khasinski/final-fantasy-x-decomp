@@ -34,13 +34,9 @@ void mortar_smoke_puff_anime_task(W3Task *task)
     rz = (float)rand() * (1.0f / 2147483648.0f) * 360.0f;
     sc = (float)rand() * (1.0f / 2147483648.0f) * 0.2f + 0.2f;
     VU0_COPY_VEC_VF31(pos, g_shell_obj->pos);
-    obj->pos[0] = pos[0];
-    obj->pos[1] = pos[1];
-    obj->pos[2] = pos[2];
-    obj->pos[3] = 0;
+    rcef_obj_set_pos(obj, pos[0], pos[1], pos[2]);
     rcef_obj_set_rot(obj, 0.0f, 0.0f, rz);
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = sc;
-    obj->scale[3] = 0;
+    rcef_obj_set_scale(obj, sc);
     obj->rgba[2] = obj->rgba[1] = obj->rgba[0] = 1.0f;
     obj->rgba[3] = 0.3f;
     obj->flagsBC |= RCEF_OBJ_BILLBOARD;
@@ -54,8 +50,7 @@ void mortar_ground_blast_par_task(W3Task *task)
     RcefObj *obj = (RcefObj *)task;
 
     rcef_obj_set_pos(obj, 0.0f, -0.1f, 0.0f);
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.5f;
-    obj->scale[3] = 0;
+    rcef_obj_set_scale(obj, 0.5f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 0);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);

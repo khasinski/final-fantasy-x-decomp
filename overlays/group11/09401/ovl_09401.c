@@ -138,8 +138,7 @@ void needles_caster_aura_par_task(W3Task *task)
     rcefObjAttachChrOpt(obj, g_RcefMainCtx.caster, 0);
     rcefObjSetMode(obj, RCEF_OBJ_CHR_YAW);
     rcef_obj_set_pos(obj, 0, 0, -5.0f);
-    obj->scale[3] = 0;
-    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.02f;
+    rcef_obj_set_scale(obj, 0.02f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 0);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);

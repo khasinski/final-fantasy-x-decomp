@@ -134,15 +134,9 @@ void fire_breath_mouth_flare_par_task(W3Task *task)
 
     rcefObjAttachChr(obj, g_RcefMainCtx.caster, MOUTH_ELEMENT);
     rcefObjSetMode(obj, RCEF_OBJ_CHR_YAW);
-    obj->pos[0] = 0;
-    obj->pos[3] = 0;
-    obj->pos[1] = -1.0f;
-    obj->pos[2] = -2.5f;
+    rcef_obj_set_pos(obj, 0, -1.0f, -2.5f);
     rcef_obj_set_rot(obj, 0, 0, 0);
-    obj->scale[3] = 0;
-    obj->scale[0] = 0.55f;
-    obj->scale[1] = 0.55f;
-    obj->scale[2] = 0.55f;
+    rcef_obj_set_scale(obj, 0.55f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, PAR_MOUTH_FLARE);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);
@@ -163,7 +157,7 @@ void fire_breath_stream_par_task(W3Task *task)
     index = task->frame[task->sp].count;
     target = g_RcefMainCtx.targets[index];
     rcefGetChrPos(g_RcefMainCtx.caster, MOUTH_ELEMENT, start);
-    if (MsGetBattleScene() == 0x2380000) {
+    if (MsGetBattleScene() == 0x02380000 /* one single scene; which one is not known */) {
         rcefGetChrPosOpt(target, 0, end);
         VEC3_SUB(velocity, end, start);
         distance = rcVec3fLength((Vec4 *)velocity) * 0.4f;
@@ -175,10 +169,7 @@ void fire_breath_stream_par_task(W3Task *task)
     frames = (int)(distance / 6.0f);
     rate = 1.0f / (float)frames;
     VEC3_SCALE(velocity, velocity, rate);
-    obj->pos[0] = start[0];
-    obj->pos[1] = start[1];
-    obj->pos[2] = start[2];
-    obj->pos[3] = 0;
+    rcef_obj_set_pos(obj, start[0], start[1], start[2]);
     obj->vel[0] = velocity[0];
     obj->vel[1] = velocity[1];
     obj->vel[2] = velocity[2];
@@ -296,10 +287,7 @@ void fire_breath_ember_puff_anime_task(W3Task *task)
     obj->vel[0] = velocity[0];
     obj->vel[1] = velocity[1];
     obj->vel[2] = velocity[2];
-    obj->scale[0] = scale;
-    obj->scale[1] = scale;
-    obj->scale[3] = 0;
-    obj->scale[2] = scale;
+    rcef_obj_set_scale(obj, scale);
     obj->rgba[0] = 1.42f;
     obj->rgba[1] = 1.11f;
     obj->rgba[2] = 0.8f;
@@ -331,14 +319,8 @@ void fire_breath_target_impact_par_se1(W3Task *task)
     rcefSetDamage(target, 0);
     rcefObjAttachChrOpt(obj, target, 6);
     rcefObjSetMode(obj, RCEF_OBJ_CHR_YAW);
-    obj->pos[0] = 0;
-    obj->pos[1] = 0;
-    obj->pos[3] = 0;
-    obj->scale[3] = 0;
-    obj->pos[2] = -4.0f;
-    obj->scale[0] = 0.3f;
-    obj->scale[1] = 0.3f;
-    obj->scale[2] = 0.3f;
+    rcef_obj_set_pos(obj, 0, 0, -4.0f);
+    rcef_obj_set_scale(obj, 0.3f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, PAR_IMPACT);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);

@@ -1,4 +1,5 @@
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
@@ -74,10 +75,7 @@ void mortar_shell_arc_par_task(W3Task *task)
     obj->pos[3] = 0;
     obj->vel[3] = 0;
     obj->acc[3] = 0;
-    obj->scale[3] = 0;
-    obj->scale[0] = 0.26f;
-    obj->scale[1] = 0.26f;
-    obj->scale[2] = 0.26f;
+    rcef_obj_set_scale(obj, 0.26f);
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 2);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
     {
