@@ -349,11 +349,13 @@ CASES.update({
     "OP_XYZ2_FAR": ("p", "u_long128 q; OP_XYZ2_FAR_7000(q); MMI_SQV(q, 0, a0); OP_XYZ2_FAR_9000(q); MMI_SQV(q, 16, a0);"),
     "OP_TEX0": ("IIpb", "u_long128 q; u32 k; MMI_LQV(q, 0, a3); OP_TEX0_BASES(a0, a1, q); OP_STORE_TEX0((TexGroup *)a2, q, k);"),
     "OP_TEX0_SET_BASES": ("buu", "u64 t; t = 0xFEDCBA9876543210ULL; OP_TEX0_SET_BASES(t, a1, a2); *(u64 *)(a0) = t;"),
+    "OP_TEX0_FROM_BASES": ("buu", "u64 t; OP_TEX0_FROM_BASES(t, a1, a2); *(u64 *)(a0) = t;"),
     "OP_MD_BBOX_TRANSFORM_VERTS": ("Ippp", "Vu0Vec *v; VU0_LQC2(16, 0, a3); VU0_LQC2(17, 16, a3); v = (Vu0Vec *)a2; a0 = 9; "
                                    "OP_MD_BBOX_TRANSFORM_VERTS(a1, v, a0); a0 = 0; VU0_SQC2(16, 0, a3); VU0_SQC2(17, 16, a3);"),
 })
 # op_md_vu0.h, unlit faces straight to the GIF: a1 = records, a2 = their number, a3 = ModelRenderScratch in the EE layout with the
 # packet buffers behind it, a4 = projected vertices, a5 = clip bounds. a0 = first word behind the last record.
+MD_MEMBERS = {"triangles": 0x1E0, "quads": 0x1E4, "packetBytes": 0x2C0, "state.request.packet": 0x334}  # that are "m" operands
 MD_DIRECT = "T_LOAD(27, a5); T_LOAD(28, a5 + 16); T_LOAD(29, a5 + 32); T_MD_BEGIN(a3); %s; T_MD_END(a3); T_GET(a0, a1, 0);"
 CASES.update({n: ("Xtctpp", MD_DIRECT % (n + "(a1, a2, a3, a4)")) for n in (
     "OP_MD_DRAW_DIRECT_TRI_UNTEX", "OP_MD_DRAW_DIRECT_TRI_TEX", "OP_MD_DRAW_DIRECT_QUAD_UNTEX", "OP_MD_DRAW_DIRECT_QUAD_TEX",
@@ -1459,6 +1461,11 @@ class Program:
                 if "m" in m[1] and cell:    # a quadword or word in memory: the pointer with its offset
                     template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (4 * int(cell[3] or 0), len(ops)), template)
                     ops.append(list(self.value(cell[1] or cell[2], env)))
+                    continue
+                member = re.search(r"\(ModelRenderScratch \*\)\s*\((\w+)\)\s*\)\s*->\s*([\w.]+)$", e)
+                if "m" in m[1] and member:  # a member of the scratchpad block: the block with its offset
+                    template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (MD_MEMBERS[member[2]], len(ops)), template)
+                    ops.append(list(self.value(member[1], env)))
                     continue
                 if k == 0 and "m" not in m[1]:
                     if "+" not in m[1]:

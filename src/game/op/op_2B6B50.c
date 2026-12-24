@@ -23,19 +23,6 @@
 
 extern s32 g_OpMdPrimSizeTable[];
 
-/* OpMdDrawReq.flags */
-enum {
-    MODEL_REQ_PATH3 = 0x4,           /* send the packets directly over PATH3, without an ordering table */
-    MODEL_REQ_MODEL_ZBUF = 0x8,      /* take ZBUF from g_OpMdGsEnvPacket, not from g_GsEnvInitPacket */
-    MODEL_REQ_CULL_BACK = 0x10,      /* drop the triangles that show their back */
-    MODEL_REQ_UNLIT = 0x20,          /* leave out the lighting of the normals */
-    MODEL_REQ_POINT_LIGHTS = 0x40,   /* light every vertex with four point lights */
-    MODEL_REQ_ORDERED = 0x80,        /* link every packet into the ordering table at its own depth */
-    MODEL_REQ_FOG = 0x300,           /* two bits, each selects one fog curve */
-    MODEL_REQ_FLOAT_VERTICES = 0x400, /* the vertices are floats, not s16; also a flag of the model */
-    MODEL_REQ_CLIP = 0x2000          /* clip the primitives at the borders of the view */
-};
-
 /* OmdH.flag */
 enum {
     OMD_TEXTURE_REPEAT = 0x4,        /* repeat the texture outside of its area, else clamp it */
@@ -261,36 +248,19 @@ void op_md_tex0_change(OmdH *model, u64 tex0) {
     op_md_tex0_change_limit(model, tex0, 0, TEX0_BASE_MASK + 1);
 }
 
-/* op_md_tex0_change with the two bases as numbers instead of a TEX0.
- * DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
+/* op_md_tex0_change with the two bases as numbers instead of a TEX0. */
 void op_md_tex0_change_tbp_cbp(OmdH *model, u16 tbp, u16 cbp) {
-    register u64 tbpBits __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
-    register u64 cbpBits __asm__("$3"); /* DEBT(REG): shift CBP in v1 without clobbering a2 */
-    register u64 tex0 __asm__("$7"); /* DEBT(REG): stage TEX0 in a3 before moving it to a1 */
+    u64 tex0;
 
-    tbpBits = tbp & TEX0_BASE_MASK;
-    __asm__(""); /* DEBT(ORDER): mask the texture base before the palette base */
-    cbpBits = cbp & TEX0_BASE_MASK;
-    tex0 = tbpBits | (cbpBits << TEX0_CBP_SHIFT64);
-    __asm__("" : : "r"(tbp), "r"(cbp)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
+    OP_TEX0_FROM_BASES(tex0, tbp, cbp);
     op_md_tex0_change(model, tex0);
 }
 
-/* The same for the textures between firstTbp and lastTbp.
- * DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
-void op_md_tex0_change_limit_tbp_cbp(OmdH *model, u16 tbpArg, u16 cbpArg, u16 firstTbp, u16 lastTbp) {
-    u64 tbp = tbpArg;
-    u64 cbp = cbpArg;
-    register u64 tbpBits __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
-    register u64 cbpBits __asm__("$3"); /* DEBT(REG): shift CBP in v1 without clobbering a2 */
-    register u64 tex0 __asm__("$9"); /* DEBT(REG): stage TEX0 in t1 before moving it to a1 */
+/* The same for the textures between firstTbp and lastTbp. */
+void op_md_tex0_change_limit_tbp_cbp(OmdH *model, u16 tbp, u16 cbp, u16 firstTbp, u16 lastTbp) {
+    u64 tex0;
 
-    __asm__("" : : "r"(cbp)); /* DEBT(ORDER): extend the palette base before the masks */
-    tbpBits = tbp & TEX0_BASE_MASK;
-    __asm__(""); /* DEBT(ORDER): mask the texture base before the palette base */
-    cbpBits = cbp & TEX0_BASE_MASK;
-    tex0 = tbpBits | (cbpBits << TEX0_CBP_SHIFT64);
-    __asm__("" : : "r"(tbp), "r"(cbp)); /* DEBT(ORDER): prevent folding the halfword extensions into the address masks */
+    OP_TEX0_FROM_BASES(tex0, tbp, cbp);
     op_md_tex0_change_limit(model, tex0, firstTbp, lastTbp);
 }
 
@@ -1405,12 +1375,12 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
     u8 *normalDst;
     s32 count;
     OmdPrimH *prim;
-    register u8 *spr2 __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr2;
     u8 *vtxBuf;
-    register u8 *spr __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr;
     register u8 *normBuf __asm__("$25"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    s32 index; /* vertex count, later the scratch stack index */
     int spIdx;
-    register s32 value __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation. Vertex count, offset, stack index. */
 
     (void)stackPad;
     __asm__ volatile("" : : ); /* DEBT(ORDER): empty in retail; volatile with operand lists: the prologue stays apart and the call below gets its arguments moved again */
@@ -1436,9 +1406,9 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
         u32 flags;
         register u8 *normalRows __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
         u8 *vertexRows;
-        value = omd->vc;
+        index = omd->vc;
         vertexCount = (u16)omd->vc;
-        normals = vertices + (value << 4);
+        normals = vertices + (index << 4);
         MODEL_RENDER(spr)->vertices = vertices;
         MODEL_ROWS(spr)->normals = normals;
         flags = reqBuf->flags;
@@ -1459,30 +1429,25 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                         if (count > 0) {
                             normalRows = MODEL_RENDER(spr)->normals;
                             vertexRows = MODEL_RENDER(spr)->vertices;
-                            value = omd->pa;
                             do {
                                 OP_MD_LIGHT_NORMAL_S16(normalSrc, normalDst);
                                 normalDst += 0x10;
                                 normalSrc += 6;
                                 count--;
                             } while (count > 0);
-                            __asm__("" : "+r"(value)); /* DEBT(ORDER): without it gcc adds the offset to omd before the loop */
                         } else {
                             normalRows = MODEL_RENDER(spr)->normals;
                             vertexRows = MODEL_RENDER(spr)->vertices;
-                            value = omd->pa;
                         }
                     }
                 } else {
                     op_md_white_vectors(omd, (sptr)reqBuf, MODEL_RENDER(spr));
                     normalRows = MODEL_RENDER(spr)->normals;
                     vertexRows = MODEL_RENDER(spr)->vertices;
-                    value = omd->pa;
                 }
             } else {
                 normalRows = MODEL_RENDER(spr)->normals;
                 vertexRows = MODEL_RENDER(spr)->vertices;
-                value = omd->pa;
             }
         } else {
             /* four point lights: the light depends on the position, so vertices and normals go together */
@@ -1495,22 +1460,19 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                     __asm__("" : "+r"(normalDst)); /* DEBT(ORDER): prevent gcse copy-prop of nb across skin asm */
                     normalRows = normalDst;
                     vertexRows = vertices;
-                    value = omd->pa;
                 } else {
                     op_md_vertex_point4_float(omd, reqBuf, spr);
                     normalRows = MODEL_RENDER(spr)->normals;
                     vertexRows = MODEL_RENDER(spr)->vertices;
-                    value = omd->pa;
                 }
             } else {
                 op_md_vertex_point4_s16(omd, reqBuf, spr);
                 normalRows = MODEL_RENDER(spr)->normals;
                 vertexRows = MODEL_RENDER(spr)->vertices;
-                value = omd->pa;
             }
         }
 
-        prim = (OmdPrimH *)((u8 *)omd + value);
+        prim = omdPrimitives(omd);
         vtxBuf = vertexRows;
         normBuf = normalRows;
         OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
@@ -1677,8 +1639,8 @@ next_prim:
     g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
     OP_MD_WAIT_GIF_DMA();
-    value = g_OpScratchStackIdx;
-    g_OpScratchStackIdx = value - 1;
+    index = g_OpScratchStackIdx;
+    g_OpScratchStackIdx = index - 1;
     return MODEL_RENDER(spr)->state.request.packet;
 }
 
@@ -2730,7 +2692,7 @@ u8 *op_md_draw_zbuf(OmdH *omd, OpMdDrawReq *reqBuf, s32 zValue, u32 frameMask)
     u8 *spr2;
     u8 *spr;
     u8 *vtxBuf;
-    register u8 *normBuf __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *normBuf; /* loaded, but no instruction uses it */
     s32 count;
     OmdPrimH *prim;
     GsEnvPacket *env;
@@ -2852,8 +2814,7 @@ next_prim:
         count = omdPrimCount(prim);
         prim++;
         g_OpDrawStats.submittedQuads += count;
-        __asm__("" : : "r"(normBuf)); /* DEBT(ORDER): retain dead normBuf load in s7 */
-        OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr2, vtxBuf);
+        OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G3L:

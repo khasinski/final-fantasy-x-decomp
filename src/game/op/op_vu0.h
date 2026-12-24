@@ -550,6 +550,23 @@ static inline void op_store_rgba_words(u_long128 *dst, u32 color)
     ((tex0) = ((tex0) & ~(0x3FFFULL << 37 | 0x3FFF)) | ((u64)(tbp) & 0x3FFF) | ((u64)(cbp) & 0x3FFF) << 37)
 #endif
 
+/* tex0 (a u64 variable) = a TEX0 with only the texture and palette base address, the low 14 bits of tbp and cbp: the last lines of
+ * OP_TEX0_SET_BASES with the same scratch registers. gcc could write each of these instructions; the evidence is that sister block and the
+ * register of the result, the first one that is free while both arguments still live, which C does not give. Only for
+ * op_md_tex0_change_tbp_cbp and op_md_tex0_change_limit_tbp_cbp. */
+#if VU0_ASM
+#define OP_TEX0_FROM_BASES(tex0, tbp, cbp) \
+    __asm__ volatile("andi   $2, %1, 0x3fff\n\t" \
+                     "andi   $3, %2, 0x3fff\n\t" \
+                     "dsll32 $3, $3, 5\n\t" \
+                     "or     %0, $2, $3" \
+                     : "=&r"(tex0) \
+                     : "r"(tbp), "r"(cbp) \
+                     : "$2", "$3")
+#else
+#define OP_TEX0_FROM_BASES(tex0, tbp, cbp) ((tex0) = ((u64)(tbp) & 0x3FFF) | ((u64)(cbp) & 0x3FFF) << 37)
+#endif
+
 /* group->tex0 = the 64-bit value v, stored as two words. hi is a scratch variable. */
 #if VU0_ASM
 #define OP_STORE_TEX0(group, v, hi) \
