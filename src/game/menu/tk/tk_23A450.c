@@ -962,7 +962,7 @@ again:
     case 0x1E:
         MenuIShop_CloseSellWindow();
         MenuIShop_CloseSelWindow();
-        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10), state, 0x1F);
+        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x1F);
         break;
     case 0x1F:
         if (TkMn2GetMainFrameRatio() < 0x80) {

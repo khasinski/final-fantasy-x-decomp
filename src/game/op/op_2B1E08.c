@@ -177,7 +177,7 @@ void op_gs1_transfer(void)
 
 void op_random_seed(void)
 {
-    register int seed __asm__("$3") = rand();
+    register int seed __asm__("$3") = rand(); /* DEBT(REG): the original copies the result to $3 */
 
     VU0_RAND_SEED(seed);
 }
@@ -409,7 +409,7 @@ void op_ot_draw(void) {
     if (g_OpSysFlags.b[7] != 0) {
         op_wot_chain_init();
     }
-    EE_PROTO(int (*)(), op_func_before_wot_run)();
+    op_func_before_wot_run();
     if (g_OpSysFlags.b[7] != 0) {
         sceGsSyncPath(0, 0);
         FlushCache(0);
@@ -419,7 +419,7 @@ void op_ot_draw(void) {
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
     sceGsSyncPath(0, 0);
-    EE_PROTO(int (*)(), op_func_final_run)();
+    op_func_final_run();
     g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
@@ -560,8 +560,8 @@ void op_ot_chain_check(void)
             DebugPrintf(g_OpOtChainCodeErrMsg);
             DebugPrintf(g_OpOtChainOldAddrFmt, prev);
             DebugPrintf(g_OpOtChainNowAddrFmt, p);
-            *(volatile OpChain10 **)0x70003F80 = prev; /* volatile: EE scratchpad RAM (HW SPR) */
-            *(volatile OpChain10 **)0x70003F90 = p; /* volatile: EE scratchpad RAM (HW SPR) */
+            *(OpChain10 **)0x70003F80 = prev; /* for the crash dump */
+            *(OpChain10 **)0x70003F90 = p;
             MIPS_CRASH();
         }
         prev = p;
@@ -610,12 +610,14 @@ void op_func_after_ot3d_run(void) {
     op_func_ot(OP_TIMED_BANK_1);
 }
 
-void op_func_before_wot_run(void) {
+int op_func_before_wot_run(void) {
     op_func_ot(OP_TIMED_BANK_2);
+    NO_RESULT;
 }
 
-void op_func_final_run(void) {
+int op_func_final_run(void) {
     op_func_ot(OP_TIMED_BANK_3);
+    NO_RESULT;
 }
 
 s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank)

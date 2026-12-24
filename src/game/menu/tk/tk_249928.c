@@ -157,7 +157,7 @@ void TkMenuCtrlMain(Task *o)
 again:
     switch (st) {
     case 0:
-        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-0x10), state, 1);
+        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(-0x10), state, 1);
         break;
     case 1:
         if (g_TkMenuMainFade >= 0x1000 && g_TkMenuMainRowSlideDone == 0) {
@@ -398,7 +398,7 @@ again:
         *state = 0x24;
     case 36:
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10), state, 0x25);
+            MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x25);
         }
         break;
     case 37:

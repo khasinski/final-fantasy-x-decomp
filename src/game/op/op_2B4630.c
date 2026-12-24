@@ -151,7 +151,7 @@ void op_oef2_set2_16(char *a) {
 void *op_oef2_a_get(Oef2Hdr *base, int b, int c)
 {
     u32 idx = c & 0xFF;
-    register u32 off __asm__("$2");
+    register u32 off __asm__("$2"); /* DEBT(REG): one variable for the limit and for the table offset, in $2 */
 
     switch (b) {
     case 2: {

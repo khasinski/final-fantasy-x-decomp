@@ -582,7 +582,7 @@ u16 *opu_motion_etc(ScriptThread *th, u16 *pc)
         MsEffectEndMotion(u->characterId, 0);
         break;
     case 0x2000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         MsEffectEndMotion(u->characterId, g_OpuMotionIdTable[pc[1]]);
         pc += 2;
         break;

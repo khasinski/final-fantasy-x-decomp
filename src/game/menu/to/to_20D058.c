@@ -71,7 +71,7 @@ void TODrawMovieMessage(void)
         TOClosePktbuff();
         TODrawKick();
         if (Sg_GetDispMode() != 0 && Sg_GetDispMode() != 6) {
-            EE_PROTO(void (*)(void), TOOpenPktbuff)();
+            TOOpenPktbuff();
             if ((dc & 1) == 0) {
                 TOMakePktFrame(db->page[0].draw[0].bits.frame.FBP, db->page[0].draw[0].bits.frame.FBW, db->page[0].draw[0].bits.frame.PSM, (s32)db->page[0].draw[0].bits.frame.FBMSK);
             } else {

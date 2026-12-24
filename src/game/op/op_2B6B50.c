@@ -333,14 +333,14 @@ void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
     op_light_flip_directions(a1);
     *(u32 *)(a1 + 0x0C) = one;
     *(u32 *)(a1 + 0x1C) = one;
-    __asm__("");
+    __asm__(""); /* DEBT(ORDER): without it the third w is stored first */
     *(u32 *)(a1 + 0x2C) = one;
     Sg_LightGetColor(0, a0);
     Sg_LightGetColor(1, a0 + 0x10);
     Sg_LightGetColor(2, a0 + 0x20);
     MMI_SQ_ZERO(0x30, a0);
     EE_PROTO(int (*)(int, void *), Sg_LightGetColor)(3, col);
-    __asm__("" : : "r"(0x70003F00));
+    __asm__("" : : "r"(0x70003F00)); /* DEBT(FAKE): the original loads the scratchpad base here and never uses it */
     OP_LIGHT_COLOR_RGBA(res, col);
     *a2 = res;
 }
@@ -1108,7 +1108,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 
 u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
-    volatile u32 savedPacket; /* volatile: the packet word is stored but never read back */
+    volatile u32 savedPacket; /* DEBT(FAKE): volatile only keeps the store, the packet word is never read back */
     u8 *reqPtr = (u8 *)reqArg;
     register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *spr;
@@ -3211,7 +3211,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
             qwc = (s32)(pkt - (u8 *)hdr) / 16;
             if (flags & 4) {
                 hdr->dma = qwc + 0x6FFFFFFF;
-                EE_PROTO(int (*)(void), op_gif_dma_wait)();
+                op_gif_dma_wait();
                 sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(hdr));
                 op_gif_dma_wait();
                 op_spr_free(0x1800);
