@@ -1,7 +1,7 @@
 #include "common.h"
 #include "externs.h"
 
-extern u8 D_01B00BC0[];
+extern u8 g_camera_mat[];
 
 void ChN_DataDispose(s32, s32);
 void Ch_Dispose(void *);
@@ -11,21 +11,21 @@ void Ch_SetOrgMatrix(struct Chr *, float *);
 void Sg_AccSetClear(s32, s32, s32, s32);
 void MsEffectEndMotion(s32, s32);
 void MsEffectSetMotionFlag(s32);
-void func_01B08F38(void *);
+void EgoCamMat_free(void *);
 
 s32 unused_anima_summon_cleanup(void)
 {
     void *args[1];
 
     Sg_AccSetClear(0, 0, 0, 0);
-    Ch_Dispose(D_01B00BAC);
+    Ch_Dispose(g_anima_chr);
     ChN_DataDispose(0x300F, 0);
     ChN_DisposeSystemMGRP(0x300F, 1);
-    Ch_SetOrgMatrix(D_01B02400, 0);
-    Ch_SetOrgMatrix(D_01B02640, 0);
-    args[0] = D_01B00BC0;
-    func_01B08F38(args);
-    MsEffectSetMotionFlag(D_01B00740);
-    MsEffectEndMotion(D_01B00740, 0);
+    Ch_SetOrgMatrix(g_caster_chr, 0);
+    Ch_SetOrgMatrix(g_target_chr, 0);
+    args[0] = g_camera_mat;
+    EgoCamMat_free(args);
+    MsEffectSetMotionFlag(g_caster_id);
+    MsEffectEndMotion(g_caster_id, 0);
     return 0;
 }

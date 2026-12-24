@@ -1,6 +1,6 @@
 #include "common.h"
 
-int ovl_09644_0fc8(void)
+int effect_empty_callback_stub(void)
 {
     return 0;
 }

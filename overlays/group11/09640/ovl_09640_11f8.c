@@ -39,8 +39,8 @@ typedef struct {
     float f740;
 } Work09640_09640;
 
-extern u8 D_01B087F8[];
-extern Work09640_09640 *D_01B08940;
+extern u8 g_particle_mgr[];
+extern Work09640_09640 *g_scene_work;
 
 extern void Sg_SetFocus(int, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, int);
@@ -51,7 +51,7 @@ extern void effect_zoom_blur_start(void *, int);
 
 void rock_swirl_darken_and_focus(void)
 {
-    Work09640_09640 *s0 = D_01B08940;
+    Work09640_09640 *s0 = g_scene_work;
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
@@ -60,7 +60,7 @@ void rock_swirl_darken_and_focus(void)
 
 void rock_swirl_burst_and_zoom_blur(void)
 {
-    Work09640_09640 *s1 = D_01B08940;
+    Work09640_09640 *s1 = g_scene_work;
     Eff260 *s2 = &s1->eff260;
     BlurTrack *a48c;
     ParticleShake *s0;
@@ -68,7 +68,7 @@ void rock_swirl_burst_and_zoom_blur(void)
     float y;
     s32 n50;
 
-    particle_mgr_start(D_01B087F8, s2, 2, 0.3f, 21, 0, 0);
+    particle_mgr_start(g_particle_mgr, s2, 2, 0.3f, 21, 0, 0);
     VEC_COPY(&s1->eff260.vD0, &s1->v450);
     {
         float f0 = s2->vD0.y;
@@ -123,7 +123,7 @@ void rock_swirl_burst_and_zoom_blur(void)
 
 void rock_swirl_sync_anchor_y(void)
 {
-    Work09640_09640 *v1 = D_01B08940;
+    Work09640_09640 *v1 = g_scene_work;
     float y = v1->v450.y;
 
     v1->v420.y = y;

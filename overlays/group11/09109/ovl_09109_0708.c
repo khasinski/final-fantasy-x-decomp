@@ -1,11 +1,11 @@
 /* Shared buffer swap helper (44 B, 09109 @ 0x01B00708, 34 open containers). */
 
 extern void shape_draw_work_reset(void);
-extern void *g_ovl_ptr_5ab0;
-extern void *g_ovl_ptr_0744;
+extern void *g_shape_packet_buf;
+extern void *g_shape_packet_ptr;
 
 void shape_draw_work_reset_packet(void)
 {
     shape_draw_work_reset();
-    g_ovl_ptr_0744 = g_ovl_ptr_5ab0;
+    g_shape_packet_ptr = g_shape_packet_buf;
 }

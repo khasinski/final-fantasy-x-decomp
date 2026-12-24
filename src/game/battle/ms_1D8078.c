@@ -187,9 +187,9 @@ void MsNumberCalcProcess(void) {
         e = e->next;
     }
     g_BtlNumberTail = prev;
-    D_003172F0.f2103 = c1;
-    D_003172F0.f2104 = c2;
-    D_003172F0.numberCount = total;
+    btl.f2103 = c1;
+    btl.f2104 = c2;
+    btl.numberCount = total;
 }
 
 void MsNumberDrawProcess(void)
@@ -349,12 +349,12 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     }
     switch (a6 & 0x7F) {
     case 1:
-        D_003172F0.f2103 = 1;
+        btl.f2103 = 1;
     case 2:
-        D_003172F0.f2104 = 1;
+        btl.f2104 = 1;
         break;
     }
-    D_003172F0.numberCount = 1;
+    btl.numberCount = 1;
     n = MsNumberDigits(val, &digits);
     x = (n * 12 + w) / 2;
     for (i = 0; i < n; i++) {

@@ -1,26 +1,26 @@
 /* Battle-effect overlay 09540: 0x01B027B8..0x01B0289C */
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00AF4;
-extern HeapMgr D_01B00AF8;
-extern Slot80 D_01B016B0[];
-extern float D_01B00640[][4];
-extern int D_01B01EB4;
-extern char D_01B033E0[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_smoke_fall_parts[];
+extern float g_smoke_fall_pos_table[][4];
+extern int g_effect_frame;
+extern char g_msg_s1_smk_fall_init[];
 
-int func_01B02FE0(char *, ...);
+int effect_debug_log(char *, ...);
 
 int kilika_port_smoke_fall_init(Slot80 *p)
 {
     int idx;
 
-    func_01B02FE0(D_01B033E0, D_01B01EB4);
-    g_PppCurrentHeapMgr = &D_01B00AF8;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00AF4->parts, 3), 1);
-    idx = p - D_01B016B0;
-    p->pose.position.x = D_01B00640[idx][0];
-    p->pose.position.y = D_01B00640[idx][1];
-    p->pose.position.z = D_01B00640[idx][2];
+    effect_debug_log(g_msg_s1_smk_fall_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 3), 1);
+    idx = p - g_smoke_fall_parts;
+    p->pose.position.x = g_smoke_fall_pos_table[idx][0];
+    p->pose.position.y = g_smoke_fall_pos_table[idx][1];
+    p->pose.position.z = g_smoke_fall_pos_table[idx][2];
     p->pose.position.w = 1.0f;
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;

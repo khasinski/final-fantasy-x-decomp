@@ -38,19 +38,19 @@ typedef struct {
 } Ovl09536Task;
 
 extern unsigned char g_ovl_buf[];
-extern unsigned char *g_ovl_ptr_5c00;
-extern unsigned char *g_ovl_ptr_5c04;
-extern unsigned char g_ovl_dat_0040[];
-extern unsigned char g_ovl_dat_0450[];
-extern P8MotCmd g_ovl_cam_cfg[];
+extern unsigned char *g_particle_heap_buf;
+extern unsigned char *g_ppp_packet_buf;
+extern unsigned char g_particle_prop_ops[];
+extern unsigned char g_hit_sound_cmds[];
+extern P8MotCmd g_caster_motion_cmds[];
 extern Ovl09536Ctx g_ovl_ctx;
 extern unsigned char particle_apply_damage[];
-extern P8Motion g_ovl_dat_4808;
-extern Ovl09536Fade g_ovl_fades[];
-extern Ovl09536ColorFade *g_ovl_cfade_p;
+extern P8Motion g_caster_motion_seq;
+extern Ovl09536Fade g_screen_fades[];
+extern Ovl09536ColorFade *g_last_target_shade_pulse;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_objs[];
-extern unsigned char g_ovl_dat_c870[];
+extern P8PObj g_hit_particles[];
+extern unsigned char g_effect_oef2_data[];
 
 extern int bio_fury_main_task(void);
 extern int effect_target_get_chr_id(int);
@@ -83,13 +83,13 @@ int bio_fury_scene_init(void) {
 
     p = g_ovl_buf;
     mgr = &g_ovl_mgr;
-    g_ovl_ptr_5c04 = p + 0x40000;
-    g_ovl_ptr_5c00 = p;
-    mgr->cfg = P8ParticleConfig(g_ovl_dat_c870, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5c00, 0x40000);
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_pick_weighted_hits(targets);
 
-    obj = g_ovl_objs;
+    obj = g_hit_particles;
     cf = (Ovl09536ColorFade *)(p + 0x140400);
     delay = 0;
     base_f = effect_target_get_yaw(-1);
@@ -111,7 +111,7 @@ int bio_fury_scene_init(void) {
         obj->rot.v.y = base_f;
         obj->param.chr = effect_target_get_chr_id(id);
         slot = p + ((i << 6) + 0x140000);
-        effect_sound_seq_init(slot, g_ovl_dat_c870, g_ovl_dat_0450);
+        effect_sound_seq_init(slot, g_effect_oef2_data, g_hit_sound_cmds);
         obj->attachment = slot;
 
         cf->r0 = 0.5f;
@@ -123,7 +123,7 @@ int bio_fury_scene_init(void) {
         cf->d1 = 58;
         cf->id = id;
         effect_target_shade_pulse_start(cf);
-        g_ovl_cfade_p = cf;
+        g_last_target_shade_pulse = cf;
 
         obj++;
         delay += 60;
@@ -131,10 +131,10 @@ int bio_fury_scene_init(void) {
     }
 
     end_delay = delay - 60;
-    g_ovl_cam_cfg[0].arg = end_delay;
-    effect_motion_seq_init(-1, &g_ovl_dat_4808, (end_delay > 0) ? &g_ovl_cam_cfg[0] : &g_ovl_cam_cfg[1]);
+    g_caster_motion_cmds[0].arg = end_delay;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, (end_delay > 0) ? &g_caster_motion_cmds[0] : &g_caster_motion_cmds[1]);
 
-    f = g_ovl_fades;
+    f = g_screen_fades;
     effect_screen_fade_gray_start(&f[0], 1.0f, 0.5f, 8, 0);
     f[0].f14 = 0.7f;
     effect_screen_fade_gray_start(&f[1], 0.5f, 1.0f, 16, delay + 20);

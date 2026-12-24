@@ -10,7 +10,7 @@ typedef struct {
     void *pC4;
 } OvlEA8;
 
-extern OvlEA8 D_01B00EA8;
+extern OvlEA8 g_targets;
 
 extern void effect_target_set_hide_effect(int, int);
 extern void effect_chr_load_start(int);
@@ -23,7 +23,7 @@ void yojimbo_summon_load_gate(void)
 
 void yojimbo_summon_alloc_gate(void)
 {
-    OvlEA8 *s0 = &D_01B00EA8;
+    OvlEA8 *s0 = &g_targets;
     void *v0 = effect_chr_alloc_with_mgrp(0x3016);
 
     s0->pC4 = v0;

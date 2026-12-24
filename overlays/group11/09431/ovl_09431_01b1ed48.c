@@ -26,9 +26,9 @@ typedef struct Visit1ED48 {
     u8 target_state;       /* 0x05 */
 } Visit1ED48;
 
-extern float func_001aced8(void);
-extern s32 func_001acea0(void);
-extern void func_001aac18(float, float);
+extern float frnd(void);
+extern s32 MsRnd(void);
+extern void MsScreenOffset(float, float);
 extern void EgoNode_detach(EgoShake **);
 extern void effect_clear_screen_offset(EgoShake **);
 
@@ -54,10 +54,10 @@ void EgoShake_visit(Visit1ED48 *v) {
         self = v->node;
         if (self->flags & 1) {
             if (self->timer-- != 0.0f) {
-                float r = func_001aced8() - 0.99f;
-                float x = (self->f1c + self->f20 * r) * (float)(1 - (func_001acea0() & 2));
-                float y = (self->f24 + self->f28 * r) * (float)(1 - (func_001acea0() & 2));
-                func_001aac18(x, y);
+                float r = frnd() - 0.99f;
+                float x = (self->f1c + self->f20 * r) * (float)(1 - (MsRnd() & 2));
+                float y = (self->f24 + self->f28 * r) * (float)(1 - (MsRnd() & 2));
+                MsScreenOffset(x, y);
             } else {
                 self->flags &= ~1;
                 if (self->flags & 2) {
@@ -70,7 +70,7 @@ void EgoShake_visit(Visit1ED48 *v) {
                 }
             }
         } else {
-            func_001aac18(0.0f, 0.0f);
+            MsScreenOffset(0.0f, 0.0f);
         }
     }
 }

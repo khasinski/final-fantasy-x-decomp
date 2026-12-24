@@ -10,7 +10,7 @@ typedef struct {
     P2Mesh *mesh;   /* 0x28 */
 } Ovl3E90Obj;
 
-extern void *func_01B04048(const P2Wave *, const P2Ring *, const P2Texture *, P2Mesh *, const Vec4 *, const Vec4 *, const Vec4 *);
+extern void *opus_ring_wave_mesh_build(const P2Wave *, const P2Ring *, const P2Texture *, P2Mesh *, const Vec4 *, const Vec4 *, const Vec4 *);
 extern void op_m_copy(void *dst, void *src);
 
 void opus_ring_wave_draw(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Texture *texture, const s16 *lights,
@@ -22,7 +22,7 @@ void opus_ring_wave_draw(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const
 
     thread = op_spr_alloc(0x400);
     mesh = a0->mesh;
-    func_01B04048(wave, ring, texture, mesh, a5, a6, a7);
+    opus_ring_wave_mesh_build(wave, ring, texture, mesh, a5, a6, a7);
 
     ctx = &thread->scratch.draw;
     opps_md_init_notc(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, -1);

@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern int D_01B0A9E0;
-extern int D_01B0A7B0;
+extern int g_scan_blur_tt_scene;
+extern int g_blur_stop_layer;
 
 static __inline__ void clamp_val(int *p, int lo, int hi) {
     int input = *p;
@@ -22,9 +22,9 @@ static __inline__ void clamp_val(int *p, int lo, int hi) {
 }
 
 int scan_blur_layer_step(void) {
-    if (D_01B0A9E0 % 5 == 0) {
-        D_01B0A7B0++;
+    if (g_scan_blur_tt_scene % 5 == 0) {
+        g_blur_stop_layer++;
     }
-    clamp_val(&D_01B0A7B0, 0, 8);
-    return D_01B0A7B0 != 7;
+    clamp_val(&g_blur_stop_layer, 0, 8);
+    return g_blur_stop_layer != 7;
 }

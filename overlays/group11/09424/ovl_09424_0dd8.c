@@ -62,7 +62,7 @@ void desperado_shot_task(TaskDD8 *a0)
         return;
     }
 
-    s2 = D_01B08300;
+    s2 = g_particle_mgr;
     s4 = s5;
     particle_mgr_start(s2, s4, 1, 0, 0, 0, 0.1f);
     pD0 = &s4->vecD0;

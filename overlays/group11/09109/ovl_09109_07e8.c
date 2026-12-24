@@ -10,8 +10,8 @@ typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec4;
 
-extern int g_5394;
-extern int g_5398;
+extern int g_provoke_frame;
+extern int g_hit_frame;
 
 extern void effect_task_free(void);
 extern void effect_target_get_opt_pos(int, int, Vec4 *);
@@ -24,22 +24,22 @@ void effect_timed_opt1_particle_burst_task(void)
     int i;
     int trigger;
 
-    if (g_5328 & 0x8000) {
+    if (g_target_shade_pulse_flags & 0x8000) {
         effect_task_free();
         return;
     }
-    g_5394++;
-    if (g_5394 == g_5398) {
+    g_provoke_frame++;
+    if (g_provoke_frame == g_hit_frame) {
         effect_target_set_motion_speed(0, 0x200);
     }
     trigger = 0;
-    if (g_5394 == g_5398 + 10) {
+    if (g_provoke_frame == g_hit_frame + 10) {
         trigger = 1;
     }
-    if (g_5394 == g_5398 + 26) {
+    if (g_provoke_frame == g_hit_frame + 26) {
         trigger = 1;
     }
-    if (g_5394 == g_5398 + 34) {
+    if (g_provoke_frame == g_hit_frame + 34) {
         trigger = 1;
     }
     if (trigger) {
@@ -49,7 +49,7 @@ void effect_timed_opt1_particle_burst_task(void)
             if (s == 0) {
                 break;
             }
-            shape_player_init(&s->animation, op_oef2_a_get(&g_b410, 9, 0));
+            shape_player_init(&s->animation, op_oef2_a_get(&g_tex_se_oef2_data, 9, 0));
             MMI_COPY_VEC_A3(&s->pos, &pos);
             s->pos[0] += op_random(1.0f);
             s->pos[2] += op_random(1.0f);

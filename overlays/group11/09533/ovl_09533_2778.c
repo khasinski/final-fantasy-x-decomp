@@ -1,29 +1,29 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B006A0;
-extern int D_01B006A4;
-extern int D_01B006A8;
-extern int D_01B006C0;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
+extern int g_effect_id;
 
 int timed_effect_ready_poll_ungated(void)
 {
-    if (D_01B006A0 == 0) {
+    if (g_cue_done == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
-        D_01B006A0 = D_01B006A0 + 1;
+        g_cue_done = g_cue_done + 1;
     }
-    if (D_01B006A4 == 0) {
-        D_01B006A4 = 1;
-        MsEffectReady(D_01B006C0, 0);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 0);
     }
-    if (D_01B006A8 == 0) {
-        if (MsEffectMotionLevel(D_01B006C0) > 0) {
-            D_01B006A8 = D_01B006A8 + 1;
-            return D_01B006A8;
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) > 0) {
+            g_motion_ready = g_motion_ready + 1;
+            return g_motion_ready;
         }
         return 1;
     }
-    return D_01B006A8;
+    return g_motion_ready;
 }

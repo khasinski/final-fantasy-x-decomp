@@ -7,12 +7,12 @@ extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void blitz_ace_dash_start(void)
 {
-    u8 *s0 = D_01B0A5F0;
+    u8 *s0 = g_scene_work;
     u8 *s1 = s0 + 0xBE0;
     u8 *s2;
     u8 *s3;
 
-    particle_mgr_start(D_01B0A508, s1, 10, 0, 0, 0, 0.015f);
+    particle_mgr_start(g_particle_mgr, s1, 10, 0, 0, 0, 0.015f);
     s2 = s0 + 0x1C10;
     copy_vec(s0 + 0xCB0, s2);
     *(float *)(s1 + 0xC4) = *(float *)(s0 + 0x1F10);

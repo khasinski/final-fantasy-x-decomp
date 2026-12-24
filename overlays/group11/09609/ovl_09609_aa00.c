@@ -23,8 +23,8 @@ void effect_controller_poll_history(void) {
             b |= TkGetControlerReptHist(i, 0, j);
             c |= TkGetControlerTrigHist(i, 0, j);
         }
-        D_01B12E90[i] = a;
-        D_01B12E98[i] = b;
-        D_01B12EA0[i] = c;
+        g_pad_held[i] = a;
+        g_pad_rept[i] = b;
+        g_pad_trig[i] = c;
     }
 }

@@ -42,24 +42,24 @@ typedef struct {
 } Msg54A0;
 
 extern u8 energy_ray_beam_damage_task[];
-extern u8 D_01B05310[];
-extern u8 D_01B00A60[];
-extern u8 D_01B00A78[];
-extern u8 D_01B00AB8[];
-extern u8 D_01B00830[];
-extern u8 D_01B011B0[];
-extern u8 D_01B01380[];
-extern u8 D_01B00FD0[];
-extern void *D_01B00A40;
+extern u8 energy_ray_beam_motion_task[];
+extern u8 g_task_tag[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern u8 g_root_mat[];
+extern u8 g_beam_aim_pos[];
+extern u8 g_target_ego_chr[];
+extern u8 g_beam_sweep_start[];
+extern void *g_target_mdc;
 struct Oef2Hdr;
-extern struct Oef2Hdr *D_01B00668;
-extern s32 D_01B011E0;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_target_model_kind;
 
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void func_01B0FC38(void *);
-extern void func_01B107A0(void *);
-extern void func_01B12030(void *);
+extern void EgoVec_init(void *);
+extern void EgoIVec_init(void *);
+extern void EgoStdMat_init(void *);
 extern void EgoLzrMv_init_with_mdc(void *);
 extern void EgoLzr_init(void *);
 extern void sceVu0CopyVector(void *, void *);
@@ -87,7 +87,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     Msg54A0 *p;
     void **q;
     register s32 s5_val __asm__("$21"); /* DEBT(REG): pin to match ee-gcc allocation */
-    /* DEBT(TYPE): pinned $5 holds s32 16 then D_01B00AB8 pointer. */
+    /* DEBT(TYPE): pinned $5 holds s32 16 then g_effect_root pointer. */
     register union { s32 i; void *p; } r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
     u8 *s3_400;
     register u8 *s7_2980 __asm__("$23"); /* DEBT(REG): pin to match ee-gcc allocation */
@@ -118,12 +118,12 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     }
 
     u.m.p04 = s3_400;
-    u.m.p00 = D_01B00A60;
+    u.m.p00 = g_task_tag;
     EgoTaskTag_push_back(p);
     *(s32 volatile *)&s1->w2B3C = s5_val;
 
     {
-        void *v0_5310 = D_01B05310;
+        void *v0_5310 = energy_ray_beam_motion_task;
         c_3_0 = *(void *volatile *)&sp.sub418; /* DEBT(FAKE): volatile stack read steers load order */
         u.m.p00 = c_3_0;
         p->p04 = v0_5310;
@@ -138,44 +138,44 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         c_3_0 = *(void**)&sp.sub418;
         __asm__("" : "+r"(a0p), "=m"(sp.flag) : "r"(c_3_0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         *(s32 volatile *)&sp.flag = s5_val;
-        *(void *volatile *)&u.m.p00 = D_01B00A60;
+        *(void *volatile *)&u.m.p00 = g_task_tag;
         s5_val = 90;
-        __asm__("" :  : "r"(D_01B00A60), "r"(s5_val)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        __asm__("" :  : "r"(g_task_tag), "r"(s5_val)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         u.m.p04 = c_3_0;
         EgoTaskTag_push_back(a0p);
     }
     s1->w2B40 = 0;
 
     u.m.p00 = s7_2980;
-    p->p04 = D_01B00A78;
-    func_01B0FC38(p);
+    p->p04 = g_scene_root;
+    EgoVec_init(p);
 
     { float f1 = 1.0f;
       __asm__("" : "+f"(f1), "=m"(u.m.p00)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
       u.m.p00 = s8_29b0;
-      p->p04 = D_01B00A78;
+      p->p04 = g_scene_root;
       s1->v29A0[0] = f1;
       s1->v29A0[1] = f1;
       s1->v29A0[2] = f1;
       s1->v29A0[3] = f1; }
-    func_01B107A0(p);
+    EgoIVec_init(p);
 
     q = u.b.w;
     u.b.w[0] = s4_29e0;
-    q[3] = D_01B011B0;
-    s6_830 = D_01B00830;
+    q[3] = g_beam_aim_pos;
+    s6_830 = g_root_mat;
     u.b.w[4] = s8_29b0;
     u.b.w[5] = s7_2980;
-    q[1] = D_01B00A78;
+    q[1] = g_scene_root;
     q[2] = s6_830;
-    func_01B12030(q);
+    EgoStdMat_init(q);
 
     {
-        void *a2_a40 = D_01B00A40;
-        u8 *v1_1380 = D_01B01380;
+        void *a2_a40 = g_target_mdc;
+        u8 *v1_1380 = g_target_ego_chr;
         r5.i = 16;
         __asm__("" : "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        p->p04 = D_01B00A78;
+        p->p04 = g_scene_root;
         u.m.u0C.h.h0 = 64;
         u.m.p10 = s4_29e0;
         u.m.u0C.h.h2 = r5.i;
@@ -191,11 +191,11 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         }
     }
 
-    sceVu0CopyVector(D_01B011B0 + 0x20, D_01B00FD0);
+    sceVu0CopyVector(g_beam_aim_pos + 0x20, g_beam_sweep_start);
 
     {
-        struct Oef2Hdr *d668 = D_01B00668;
-        s32 cond = D_01B011E0;
+        struct Oef2Hdr *d668 = g_effect_oef2;
+        s32 cond = g_target_model_kind;
         s32 fl;
         __asm__("" : "+r"(cond) : "r"(d668)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         fl = sp.flag;
@@ -205,13 +205,13 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         sp.flag = fl;
         r9 = op_oef2_a_get(d668, 9, 0);
     }
-    r4 = op_oef2_a_get(D_01B00668, 4, 0);
+    r4 = op_oef2_a_get(g_effect_oef2, 4, 0);
     {
         void *v1_540;
         s32 v0_fl;
         p->p08 = s6_830;
         v1_540 = s1->sub540;
-        r5.p = D_01B00AB8;
+        r5.p = g_effect_root;
         u.m.p00 = v1_540;
         p->p04 = r5.p;
         u.m.p18 = r4;

@@ -2,12 +2,12 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern float D_01B007D0;
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
-extern int D_01B012C0;
-extern int D_01B012C8;
-extern char D_01B04C40[];
+extern float g_swim_float_move_y;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern int g_yuna_chr;
+extern char g_msg_s1_swimmove_init[];
 
 extern u8 g_pppWorldMatrix;
 extern u8 g_pppCameraMatrix;
@@ -16,14 +16,14 @@ extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
 extern void mtx_make_scale_uniform(void *, float);
-extern int func_01B03970(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void func_01B04860(void *, float);
 
 int macalania_spring3_swimmove_init(Slot80 *p)
 {
-    func_01B03970(D_01B04C40, D_01B012C0);
-    g_PppCurrentHeapMgr = &D_01B00808;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 4), 1);
+    effect_debug_log(g_msg_s1_swimmove_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -38,7 +38,7 @@ int macalania_spring3_swimmove_init(Slot80 *p)
 }
 
 #define SHARED_FN macalania_spring3_swimmove_update
-#define SHARED_S1 D_01B007D0
+#define SHARED_S1 g_swim_float_move_y
 #include "shared/func_01B01F78_09710.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

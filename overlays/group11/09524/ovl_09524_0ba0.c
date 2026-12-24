@@ -17,7 +17,7 @@ typedef struct {
     LightSlot9524_09524_0ba0 col[4];
 } Light9524_09524_0ba0;
 
-extern Light9524_09524_0ba0 g_75d0;
+extern Light9524_09524_0ba0 g_light_mgr;
 extern void effect_light_mgr_set_dir(Light9524_09524_0ba0 *, int, float *, int);
 extern void effect_light_mgr_set_color(Light9524_09524_0ba0 *, int, float *, int);
 
@@ -26,7 +26,7 @@ void baaj_spark_multi_light_cb(void)
     Vec4 v0;
     Vec4 v1;
     float zero = 0.0f;
-    Light9524_09524_0ba0 *l = &g_75d0;
+    Light9524_09524_0ba0 *l = &g_light_mgr;
     float *vp;
     float two;
 

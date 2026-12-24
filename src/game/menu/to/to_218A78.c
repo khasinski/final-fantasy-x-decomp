@@ -426,7 +426,7 @@ extern char g_TOBtlLibraSeqDumm3[];
 extern char g_TOBtlLibraSeqDumm1[];
 extern char g_TOBtlLibraSeqDum39[];
 extern char g_TOBtlLibraSeqDum30[];
-extern s16 D_0069261E __asm__("g_TOBtlLibraWinRectY+2");
+extern s16 g_TOBtlLibraWinRectW __asm__("g_TOBtlLibraWinRectY+2");
 extern s16 g_TOBtlLibraWinRectH;
 extern s16 g_TOBtlLibraNameRectX;
 extern s16 g_TOBtlLibraNameRectY;
@@ -456,7 +456,7 @@ extern s16 g_TOBtlLibraRightRectW;
 
 void TOBtlInitLibraWindow(void)
 {
-    TOSeqGetRect(2, g_TOBtlLibraSeqDum28, &g_TOBtlLibraWinRectX, &g_TOBtlLibraWinRectY, &D_0069261E, &g_TOBtlLibraWinRectH);
+    TOSeqGetRect(2, g_TOBtlLibraSeqDum28, &g_TOBtlLibraWinRectX, &g_TOBtlLibraWinRectY, &g_TOBtlLibraWinRectW, &g_TOBtlLibraWinRectH);
     TOSeqGetRect(2, g_TOBtlLibraSeqDum29, &g_TOBtlLibraNameRectX, &g_TOBtlLibraNameRectY, &g_TOBtlLibraNameRectW, &g_TOBtlLibraNameRectH);
     TOSeqGetPoint(2, g_TOBtlLibraSeqDumm2, &g_TOBtlLibraHpX, &g_TOBtlLibraHpY);
     TOSeqGetPoint(2, g_TOBtlLibraSeqDum37, &g_TOBtlLibraShape1F8X, &g_TOBtlLibraShape1F8Y);

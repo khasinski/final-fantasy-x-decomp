@@ -58,7 +58,7 @@ s32 TOGetMessageWindowMode(void);
 s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *m);
 
 extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of g_TOBtlHelpMesText */
-extern s16 D_0069247A; /* height half of the pair above (passed separately to _TOGetMessageWH) */
+extern s16 g_TOBtlHelpMesHeight; /* height half of the pair above (passed separately to _TOGetMessageWH) */
 
 int MsSetVoice(int id, int a, int b, Actor *c, int *d); /* as defined in c_1DF4E8.c */
 

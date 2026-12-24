@@ -8,24 +8,24 @@ extern void razzia_lance_trail_task(EgoTaskCall *);
 void razzia_lance_trail_start(RazziaLanceTrail *o, EgoStdMat *source, int end)
 {
     ego_task_init(&o->task, razzia_lance_trail_task, o);
-    ego_task_push_back(&D_01B008D0, &o->task);
+    ego_task_push_back(&g_task_tag, &o->task);
 
-    ego_vec_init(&o->position, &D_01B008E8);
+    ego_vec_init(&o->position, &g_scene_root);
     sceVu0CopyVector(&o->position.v, &source->mA0[3]);
 
-    ego_vec_init(&o->scale, &D_01B008E8);
+    ego_vec_init(&o->scale, &g_scene_root);
     sceVu0CopyVector(&o->scale.v, &source->n2->v);
     o->scale.v.w *= 350.0f;
 
-    ego_ivec_init(&o->rotation, &D_01B008E8);
+    ego_ivec_init(&o->rotation, &g_scene_root);
     o->rotation.v.x = source->n1->v.x + 0x8000;
     o->rotation.v.y = source->n1->v.y;
     o->rotation.v.z = source->n1->v.z;
 
-    ego_std_mat_init(&o->transform, &D_01B008E8, &D_01B006C0, &o->position, &o->rotation, &o->scale);
+    ego_std_mat_init(&o->transform, &g_scene_root, &g_root_mat, &o->position, &o->rotation, &o->scale);
 
     o->source = source;
-    o->animation = op_oef2_a_get(D_01B00500, 9, 0);
+    o->animation = op_oef2_a_get(g_effect_oef2, 9, 0);
     o->state = 0;
     o->timer = (1 - end) * 15;
 }

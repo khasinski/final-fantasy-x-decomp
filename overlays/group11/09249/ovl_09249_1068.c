@@ -25,10 +25,10 @@ typedef struct {
     Vec4 vec3F0;
 } Work62B0_09249_1068;
 
-extern Work62B0_09249_1068 *D_01B062B0;
-extern Obj5E8 D_01B005E8;
-extern P8Motion D_01B06290;
-extern const P8MotCmd D_01B00560[];
+extern Work62B0_09249_1068 *g_scene_work;
+extern Obj5E8 g_targets;
+extern P8Motion g_actor_motion_seq;
+extern const P8MotCmd g_actor_motion_cmds[];
 
 extern void *effect_chr_alloc_with_mgrp(s32);
 extern float effect_target_get_yaw(s32);
@@ -40,8 +40,8 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void rising_actor_spawn(void)
 {
-    Work62B0_09249_1068 *s1 = D_01B062B0;
-    Obj5E8 *s0 = &D_01B005E8;
+    Work62B0_09249_1068 *s1 = g_scene_work;
+    Obj5E8 *s0 = &g_targets;
     void *id;
     float ang;
 
@@ -69,16 +69,16 @@ void rising_actor_spawn(void)
     s1->vec3E0.y -= 50.0f;
     effect_target_set_org_mtx(1, s1->sub390);
     effect_target_make_scale_rot_mtx(1, s1->sub390, &s1->w3D0);
-    effect_motion_seq_init_sys(1, &D_01B06290, D_01B00560);
+    effect_motion_seq_init_sys(1, &g_actor_motion_seq, g_actor_motion_cmds);
 }
 
 void rising_actor_emit_particles(void)
 {
-    Work62B0_09249_1068 *s1 = D_01B062B0;
+    Work62B0_09249_1068 *s1 = g_scene_work;
     AnimatedParticleSlot *s0 = animated_particle_pool_alloc();
 
     if (s0 != 0) {
-        shape_player_init(&s0->animation, op_oef2_a_get(&D_01B0BA10, 9, 0));
+        shape_player_init(&s0->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
         MMI_COPY_VEC_A3(&s0->pos, &s1->vec3E0);
         s0->pos[0] += op_random(4.0f);
         s0->pos[1] += op_random(4.0f);

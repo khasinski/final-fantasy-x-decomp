@@ -172,7 +172,7 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
                     WRITE_VERTEX(24, 2);
                     p += 11;
                     if (++cnt >= 20) {
-                        func_002DA610(0, 0);
+                        sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
@@ -188,7 +188,7 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
                 pkt->q = 0;
                 pkt->w[0] = (cnt * 23) | 0x70000000;
                 cnt = 0;
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
@@ -199,5 +199,5 @@ void mesh_draw_dual_scrolling_uv(void *unused, MdcHdr *mesh, Matrix model, Matri
             }
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

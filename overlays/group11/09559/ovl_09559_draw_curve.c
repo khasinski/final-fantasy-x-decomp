@@ -14,7 +14,7 @@ typedef struct {
     u8 padA4[12];
 } Curve;
 
-extern Curve D_01B0F590[32];
+extern Curve g_curve_pool[32];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern void op_spline_xyz(void *, void *, void *, int, float);
 extern int dpcmp(double, double);
@@ -65,13 +65,13 @@ void scene_curve_pool_draw(void) {
     v = point;
     for (i = 0; i < 32; i++) {
         int offset = i * sizeof(Curve);
-        /* DEBT(REG): Keep base in $4 for the assignment from D_01B0F590. */
+        /* DEBT(REG): Keep base in $4 for the assignment from g_curve_pool. */
         register Curve *base __asm__("$4");
         Curve *curve;
         /* DEBT(REG): Keep loaded in $3 for the assignment from curve->shape. */
         register void *loaded __asm__("$3");
         void *shape = 0;
-        base = D_01B0F590;
+        base = g_curve_pool;
         curve = (Curve *)((char *)base + offset);
         loaded = curve->shape;
         if (loaded) {

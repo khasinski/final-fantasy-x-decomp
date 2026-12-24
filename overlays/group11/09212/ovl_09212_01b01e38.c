@@ -8,7 +8,7 @@ static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
     return (TrailPoint4 *)(index * sizeof(TrailPoint4) + (uptr)trail + ((u8 *)&((ModelTrail *)0)->pos - (u8 *)0));
 }
 
-extern ShapeDrawParams D_01B012F0;
+extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
@@ -54,7 +54,7 @@ void model_trail_draw(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
 done_anim:
     {
         TrailPoint4 *dst = trailPosition(tr, tr->head);
-        draw = &D_01B012F0;
+        draw = &g_shape_draw_work;
         draw->matrix = mat0;
         draw->secondMatrix = 0;
         MMI_COPY_VEC_A3(dst, curPos);

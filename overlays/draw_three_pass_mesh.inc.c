@@ -35,7 +35,7 @@ typedef struct {
     s16 x, y, z;
 } ShortVec;
 
-extern void func_002DA610(int, int);
+extern void sceGsSyncPath(int, int);
 extern void sceVu0UnitMatrix(Matrix);
 extern void sceVu0RotMatrix(Matrix, Matrix, float *);
 extern void *GET_VIEW(int);
@@ -145,7 +145,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     u32 flags;
     unsigned long wide;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
     flags = mesh->flags;
     p->q = 0;
@@ -167,7 +167,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     p->d[0] = 0x8000008080UL;
     p->d[1] = 59;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     g = (Group *)((u8 *)mesh + mesh->groups);
     positions = (ShortVec *)((u8 *)mesh + mesh->positions);
     normals = (ShortVec *)((u8 *)mesh + mesh->normals);
@@ -248,13 +248,13 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                     d6 = d5 + left;
                 }
                 if (!sceVu0ClipScreen3(projected[0], projected[1], projected[2])) {
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(base));
                 }
             }
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000003;
@@ -269,5 +269,5 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     p->d[0] = g_GsEnvInitPacket[6];
     p->d[1] = 78;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

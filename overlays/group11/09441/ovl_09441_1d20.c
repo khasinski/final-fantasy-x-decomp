@@ -7,7 +7,7 @@ void tornado_reposition_start(void) {
     float v0[4];
     float v1[4];
     float v2[4];
-    SceneWork_09441 *s = D_01B093A8;
+    SceneWork_09441 *s = g_scene;
 
     MMI_COPY_VEC_A3(s->objects[0].trans.f, s->center);
     v1[0] = 0.0f;

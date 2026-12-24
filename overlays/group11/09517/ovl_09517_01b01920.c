@@ -29,9 +29,9 @@ typedef struct {
     s32 w660;
 } Ovl09517Work;
 
-extern Ovl09517Work *D_01B087B0;
-extern MdcHdr *D_01B087B4;
-extern Oef2Hdr D_01B0DF20;
+extern Ovl09517Work *g_scene_work;
+extern MdcHdr *g_caster_mdc;
+extern Oef2Hdr g_effect_oef2_data;
 
 void effect_task_free(void);
 void *effect_target_get_handle(s32);
@@ -45,7 +45,7 @@ void giga_graviton_uv_shell_task(void) {
     Mat4 m90;
     MeshColor col1;
     MeshColor col2;
-    Ovl09517Work *work = D_01B087B0;
+    Ovl09517Work *work = g_scene_work;
     Ovl09517Col *c;
     s32 dt, r, g, b, a;
     unsigned long t1, t2;
@@ -151,8 +151,8 @@ void giga_graviton_uv_shell_task(void) {
     col2.rgba[2] = b + 128;
     col2.rgba[3] = a;
 
-    t1 = oef2Texture(&D_01B0DF20, 2)->header.tex0;
-    t2 = oef2Texture(&D_01B0DF20, 10)->header.tex0;
+    t1 = oef2Texture(&g_effect_oef2_data, 2)->header.tex0;
+    t2 = oef2Texture(&g_effect_oef2_data, 10)->header.tex0;
     s3 = effect_target_get_handle(-1);
     effect_target_get_root_mtx(-1, m10);
     sceVu0UnitMatrix(m50);
@@ -161,6 +161,6 @@ void giga_graviton_uv_shell_task(void) {
     sceVu0UnitMatrix(m90);
     sceVu0RotMatrixY(m90, m90, -1.57079637f);
     effect_gs_set_test_tex1_zbuf_texa();
-    mesh_draw_dual_scrolling_uv(s3, D_01B087B4, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
+    mesh_draw_dual_scrolling_uv(s3, g_caster_mdc, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
     effect_gs_restore_test_zbuf();
 }

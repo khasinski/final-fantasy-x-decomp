@@ -25,7 +25,7 @@ typedef struct {
 } Influence;
 
 extern void *Sg_PacketGetPtr(void);
-extern void func_002DA610(int, int);
+extern void sceGsSyncPath(int, int);
 extern void DEPTH_PARAMS(Vec, int *);
 extern void PROJECT_MATRICES(Matrix, Matrix);
 extern void LIGHT_MATRIX(Matrix);
@@ -102,13 +102,13 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     int left, info;
     int n;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     Ch_TextureLoadImage(chr, -1);
     Ch_TextureLoadClut(chr, -1);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     DEPTH_PARAMS(depth, fogColor);
 #ifdef PACKED_SIGNED_UV
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 #endif
     ch = sceDmaGetChan(2);
 
@@ -136,7 +136,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     p->d[0] = (long)fogColor[0] | ((long)fogColor[1] << 8) | ((long)fogColor[2] << 16);
     p->d[1] = 61;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     /* Setup packet: the TEX0 and ALPHA registers follow per group. */
     p = (Qword *)0x70000000;
@@ -223,7 +223,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                 q->d[1] = 0x42;
             }
             tri = (Triangle *)(grp + 1);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(ch, (void *)0xF0000000U);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
@@ -246,7 +246,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
                     if (++cnt >= TRIANGLES_PER_BANK) {
-                        func_002DA610(0, 0);
+                        sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
@@ -262,7 +262,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                 pkt->q = 0;
                 pkt->w[0] = (cnt * 10) | 0x70000000;
                 cnt = 0;
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
@@ -273,5 +273,5 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
             }
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

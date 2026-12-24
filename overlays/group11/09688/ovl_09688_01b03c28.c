@@ -2,14 +2,14 @@
 #include "animated_particle_slot.h"
 
 #include "ovl_resident.h"
-extern u32 D_00307F2C;
+extern u32 g_SgFrameCount;
 
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void reels_elem_spawn_ice_particles(float *a0)
 {
-    ShapeAnimation *tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 1);
+    ShapeAnimation *tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 1);
     AnimatedParticleSlot *p = animated_particle_pool_alloc();
 
     if (p != 0) {
@@ -37,10 +37,10 @@ void reels_elem_spawn_ice_particles(float *a0)
         p->colorDuration = 0;
         p->life = -1;
 
-        if ((D_00307F2C & 7) == 0) {
+        if ((g_SgFrameCount & 7) == 0) {
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 13);
+                tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 13);
                 shape_player_init(&p->animation, tex);
                 p->pos[0] = a0[0] + op_random(2.0f);
                 p->pos[1] = a0[1];
@@ -67,10 +67,10 @@ void reels_elem_spawn_water_particles(float *a0)
     AnimatedParticleSlot *p;
     ShapeAnimation *tex;
 
-    if ((D_00307F2C & 3) == 0) {
+    if ((g_SgFrameCount & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p != 0) {
-            tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 10);
+            tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 10);
             shape_player_init(&p->animation, tex);
             p->pos[0] = a0[0] + op_random(2.0f);
             p->pos[1] = a0[1];

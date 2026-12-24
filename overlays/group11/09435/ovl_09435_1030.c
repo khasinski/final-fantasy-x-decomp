@@ -16,14 +16,14 @@ void slice_dice_set_target_weights(int weight)
 {
     int i;
 
-    for (i = 0; i < D_01B00718.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_weight(i, weight);
     }
 }
 
 void slice_dice_afterimage_start(void)
 {
-    TargetScene *scene = D_01B09248;
+    TargetScene *scene = g_scene_work;
 
     scene->afterimage = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }

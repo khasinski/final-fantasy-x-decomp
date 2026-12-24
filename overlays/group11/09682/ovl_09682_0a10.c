@@ -9,13 +9,13 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern EffectScriptWord g_ovl_dat_0510[];
-extern EffectScript g_ovl_script;
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScript g_scene_script;
 extern int g_ovl_arg0;
-extern void *g_ovl_ptr_69a0;
-extern void *g_ovl_ptr_69a4;
-extern Ovl09682Work *g_ovl_work;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern Ovl09682Work *g_scene_work;
 extern P8PppMgr g_ovl_mgr;
 
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -23,7 +23,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int effect_script_run(EffectScript *);
-extern void fn_ovl_0bd8(void);
+extern void znkd_shatter_cleanup_stub(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
@@ -37,13 +37,13 @@ int znkd_shatter_scene_init(void)
     P8PppMgr *mgr = &g_ovl_mgr;
     P8Task *task;
 
-    g_ovl_ptr_69a4 = p + 0x40000;
-    g_ovl_ptr_69a0 = p;
-    g_ovl_work = (Ovl09682Work *)(p + 0x140000);
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_scene_work = (Ovl09682Work *)(p + 0x140000);
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_69a0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     znkd_shatter_work_init();
-    effect_script_start(&g_ovl_script, g_ovl_dat_0510);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     task = effect_task_alloc(znkd_shatter_script_task);
     task->group = 1;
     effect_task_enqueue(task);
@@ -55,25 +55,25 @@ int znkd_shatter_scene_init(void)
 
 void znkd_shatter_script_task(P8Task *task)
 {
-    Ovl09682Work *w = g_ovl_work;
+    Ovl09682Work *w = g_scene_work;
 
-    if (effect_script_run(&g_ovl_script) == 1) {
+    if (effect_script_run(&g_scene_script) == 1) {
         w->done = 1;
-        fn_ovl_0bd8();
+        znkd_shatter_cleanup_stub();
         effect_task_free(task);
     }
 }
 
 void znkd_shatter_particles_task(P8Task *task)
 {
-    Ovl09682Work *w = g_ovl_work;
+    Ovl09682Work *w = g_scene_work;
 
-    if (particle_mgr_update(&g_ovl_mgr, g_ovl_ptr_69a4) == 1 && w->done == 1) {
+    if (particle_mgr_update(&g_ovl_mgr, g_ppp_packet_buf) == 1 && w->done == 1) {
         MsEffectTerminate(g_ovl_arg0);
     }
 }
 
 void znkd_shatter_work_init(void)
 {
-    g_ovl_work->done = 0;
+    g_scene_work->done = 0;
 }

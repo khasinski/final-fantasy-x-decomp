@@ -8,19 +8,19 @@
 #include "ovl_resident.h"
 
 extern u8 g_heap_buf[];
-extern void *g_7cf0;
-extern void *g_7cf4;
-extern P8PppMgr g_7590;
-extern P8CharacterPath g_7440;
-extern ParticleShake g_7500;
-extern EffectScript g_7530;
-extern P8PObj g_objs[6];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern P8CharacterPath g_caster_path;
+extern ParticleShake g_screen_shake;
+extern EffectScript g_scene_script;
+extern P8PObj g_particles[6];
 extern u8 g_res_data[];
-extern u8 g_hdr_40[];
-extern const P8MotCmd g_5e0[];
-extern EffectScriptWord g_568[];
-extern float g_630[];
-extern float g_648[];
+extern u8 g_particle_prop_ops[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern EffectScriptWord g_scene_script_code[];
+extern float g_camera_position_keys[];
+extern float g_camera_target_keys[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
@@ -53,20 +53,20 @@ int sink_death_scene_init(void)
 {
     float pos[4];
     u8 *heap = g_heap_buf;
-    P8PppMgr *mgr = &g_7590;
+    P8PppMgr *mgr = &g_particle_mgr;
     EffectCamera *cam;
 
-    g_7cf4 = heap + 0x40000;
-    g_7cf0 = heap;
+    g_ppp_packet_buf = heap + 0x40000;
+    g_particle_heap_buf = heap;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    particle_mgr_init(mgr, g_hdr_40, g_7cf0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     pos[0] = -194.0f;
     pos[1] = 0.0f;
     pos[2] = 60.0f;
     pos[3] = 1.0f;
-    effect_chr_path_start(&g_7440, -1, pos, 28, 0.7f, 1.3f, 0.99f);
-    effect_motion_seq_init(-1, &g_7440.motion, g_5e0);
+    effect_chr_path_start(&g_caster_path, -1, pos, 28, 0.7f, 1.3f, 0.99f);
+    effect_motion_seq_init(-1, &g_caster_path.motion, g_caster_motion_cmds);
     effect_target_bindeff_off(-1);
     effect_camera_init(1);
     effect_camera_set_active(0);
@@ -79,18 +79,18 @@ int sink_death_scene_init(void)
     cam->target.y = -5.0f;
     cam->target.z = 64.0f;
 
-    effect_script_start(&g_7530, g_568);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_task_enqueue(effect_task_alloc(sink_death_main_task));
     return 0;
 }
 
 void sink_death_main_task(P8Task *task)
 {
-    int a = effect_script_run(&g_7530);
-    int b = particle_mgr_update(&g_7590, g_7cf4);
+    int a = effect_script_run(&g_scene_script);
+    int b = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
 
     if (b == 1 && a == 1) {
-        effect_motion_seq_end(&g_7440.motion, 1);
+        effect_motion_seq_end(&g_caster_path.motion, 1);
         effect_target_set_visible_appear(-1, 0);
         effect_camera_free();
         SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
@@ -101,34 +101,34 @@ void sink_death_start_emitters(void)
 {
     P8PObj *obj;
 
-    obj = &g_objs[2];
-    particle_mgr_start(&g_7590, obj, 2, 0, 0, 0, 0.48f);
+    obj = &g_particles[2];
+    particle_mgr_start(&g_particle_mgr, obj, 2, 0, 0, 0, 0.48f);
     effect_target_get_pos(-1, obj->trans.f, 2);
     obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] -= 8.0f;
     obj->offset.v.x = -20.0f;
     obj->offset.v.z = 20.0f;
 
-    obj = &g_objs[0];
-    particle_mgr_start(&g_7590, obj, 0, 0x30, 0, 0, 0.8f);
+    obj = &g_particles[0];
+    particle_mgr_start(&g_particle_mgr, obj, 0, 0x30, 0, 0, 0.8f);
     effect_target_get_pos(-1, obj->trans.f, 1);
     obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] += 5.0f;
     obj->offset.v.z = 20.0f;
 
-    obj = &g_objs[4];
-    particle_mgr_start(&g_7590, obj, 4, 0x30, 0, 0, 0.6f);
+    obj = &g_particles[4];
+    particle_mgr_start(&g_particle_mgr, obj, 4, 0x30, 0, 0, 0.6f);
     effect_target_get_pos(-1, obj->trans.f, 1);
     obj->rot.v.y = effect_target_get_yaw(-1);
 
-    obj = &g_objs[1];
-    particle_mgr_start(&g_7590, obj, 1, 0x64, 0, 0, 0.6f);
+    obj = &g_particles[1];
+    particle_mgr_start(&g_particle_mgr, obj, 1, 0x64, 0, 0, 0.6f);
     obj->trans.f[0] = -194.0f;
     obj->trans.f[1] = 50.0f;
     obj->trans.f[2] = 60.0f;
 
-    obj = &g_objs[5];
-    particle_mgr_start(&g_7590, obj, 5, 0x8A, 0, 0, 0.5f);
+    obj = &g_particles[5];
+    particle_mgr_start(&g_particle_mgr, obj, 5, 0x8A, 0, 0, 0.5f);
     obj->trans.f[0] = -224.0f;
     obj->trans.f[1] = 30.0f;
     obj->trans.f[2] = 60.0f;
@@ -137,7 +137,7 @@ void sink_death_start_emitters(void)
 void sink_death_sink_path_start(void)
 {
     float pos[4];
-    P8CharacterPath *s = &g_7440;
+    P8CharacterPath *s = &g_caster_path;
 
     MsGetChrPos(s->characterId, pos);
     pos[3] = 1.0f;
@@ -177,13 +177,13 @@ void sink_death_cam_track_start(void)
 {
     EffectCamera *cam = effect_camera_get_slot(-1);
 
-    effect_camera_track_set_table(cam, 0, g_630, 2, 40);
-    effect_camera_track_set_table(cam, 1, g_648, 2, 40);
+    effect_camera_track_set_table(cam, 0, g_camera_position_keys, 2, 40);
+    effect_camera_track_set_table(cam, 1, g_camera_target_keys, 2, 40);
 }
 
 void sink_death_shake_start(void)
 {
-    ParticleShake *s = &g_7500;
+    ParticleShake *s = &g_screen_shake;
 
     effect_screen_shake_start(s, 0x30);
     s->curve[0][0] = 0.0f;

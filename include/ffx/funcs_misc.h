@@ -5,11 +5,11 @@
 void func_0011C340(void);
 void AtelDebugPrintLightColor(const char *s, float *v);
 void AtelDebugPrintLightDir(const char *s, float *v);
-void func_0013ABD0(int v);
+void Atel_TkCtrlHookStub(int v);
 void func_00146B38(void);
 void AtelOperationEmpty(void);
 void AtelPs2DebugStringStub(const char *text, int b);
-void func_0014D9E8(void);
+void AtelEventSetUpHookStub(void);
 void func_0014E180(void);
 void func_0014E188(void);
 void func_0014E190(void);
@@ -22,7 +22,7 @@ void func_00157938(void);
 void func_00157940(void);
 void func_00158500(void);
 void printf_cut_nop(void);
-void func_001660B8(void);
+void hdd_IopInitHookStub(void);
 void func_00173688(void);
 void func_00176360(void);
 void pppKeMdlBmpCon(void);
@@ -55,7 +55,7 @@ void yiPalette_ApplyMulAddAll(struct YiRenderWork *sys, const float *mul, const 
 
 void movie_err(void *a, void *b, int line);
 
-void func_00171530(void *a, int b, void (*fn)(), void *arg); /* Assembly trampoline passes arg in a0. */
+void SaCallOnStack(void *a, int b, void (*fn)(), void *arg); /* Assembly trampoline passes arg in a0. */
 
 s32 sceClose(s32 fd);
 

@@ -27,16 +27,16 @@ typedef struct {
     u8 pad126[0x0A];
 } Ovl09733Ctx;
 
-extern Ovl09733Ctx *g_ovl_work;
-extern SpawnTbl g_ovl_tbl[];
+extern Ovl09733Ctx *g_scene_work;
+extern SpawnTbl g_explosion_spawn_table[];
 extern u8 g_ovl_mgr[];
 
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 
 Ovl09733Ctx *overpass_expl2_start_entry(int idx)
 {
-    SpawnTbl *e = &g_ovl_tbl[idx];
-    Ovl09733Ctx *ctx = &g_ovl_work[idx];
+    SpawnTbl *e = &g_explosion_spawn_table[idx];
+    Ovl09733Ctx *ctx = &g_scene_work[idx];
 
     particle_mgr_start(g_ovl_mgr, ctx, e->w18, 0, e->f10, 0, 0);
     MMI_COPY_VEC_A3(&ctx->vD0, &e->pos);

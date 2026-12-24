@@ -3,8 +3,8 @@
 
 #include "vector_ops.h"
 #include "externs.h"
-extern const P8MotCmd D_01B00A90[];
-extern P8Motion D_01B0A5B0;
+extern const P8MotCmd g_landing_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
@@ -32,7 +32,7 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
 
 void blitz_ace_backflip_return_update(void)
 {
-    u8 *s0 = D_01B0A5F0;
+    u8 *s0 = g_scene_work;
 
     if (*(s32 *)(s0 + 0x1F2C) > 0) {
         float t;
@@ -44,8 +44,8 @@ void blitz_ace_backflip_return_update(void)
 
         if (*(s32 *)(s0 + 0x1F2C) == 0) {
             effect_target_set_org_mtx(-1, 0);
-            effect_motion_seq_init(-1, &D_01B0A5B0, D_01B00A90);
-            particle_mgr_start(D_01B0A508, s0, 0, 0, 0, 0, 0.02f);
+            effect_motion_seq_init(-1, &g_caster_motion_seq, g_landing_motion_cmds);
+            particle_mgr_start(g_particle_mgr, s0, 0, 0, 0, 0, 0.02f);
             copy_vec(s0 + 0xD0, s0 + 0x1C10);
             *(float *)(s0 + 0xC4) = *(float *)(s0 + 0x1F10);
             *(float *)(s0 + 0xD4) -= 0.5f;

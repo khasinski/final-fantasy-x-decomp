@@ -11,7 +11,7 @@ s32 Sg_CaptureGetGuiHide(void)
 {
     s32 r = 0;
 
-    if (D_00307FE0 != 0) {
+    if (g_SgCaptureFramesLeft != 0) {
         r = g_SgCaptureGuiHide != 0;
     }
     return r;
@@ -19,7 +19,7 @@ s32 Sg_CaptureGetGuiHide(void)
 
 void Sg_CaptureEnable(void)
 {
-    D_00307FE0 = 1;
+    g_SgCaptureFramesLeft = 1;
     g_SgCaptureGuiHide = 1 - (g_SgCaptureGui & 1);
     g_SgCaptureDelay = 3;
     g_SgCaptureId = 0;
@@ -35,7 +35,7 @@ void Sg_CaptureEnable_Kari(int a, int b)
 {
     if (b != 0) {
         g_SgCaptureId = a;
-        D_00307FE0 = b;
+        g_SgCaptureFramesLeft = b;
         g_SgCaptureGuiHide = 1;
         g_SgCaptureDelay = 3;
         g_SgCaptureContinuous = 0;
@@ -51,7 +51,7 @@ void Sg_CaptureEnable_Kari(int a, int b)
 void Sg_CaptureEnable_KariOn(int v)
 {
     g_SgCaptureId = v;
-    D_00307FE0 = 1;
+    g_SgCaptureFramesLeft = 1;
     g_SgCaptureGuiHide = 1;
     g_SgCaptureContinuous = 1;
     g_SgCaptureCounter = 0;
@@ -64,7 +64,7 @@ void Sg_CaptureEnable_KariOn(int v)
 
 void Sg_CaptureEnable_KariOff(void)
 {
-    D_00307FE0 = 0;
+    g_SgCaptureFramesLeft = 0;
 }
 
 extern s32 g_SgCaptureNeedMkdir;
@@ -75,7 +75,7 @@ extern char g_SgCapturePathFmt[];
 s32 Sg_Capture(void) {
     char buf[0x200];
 
-    if (D_00307FE0 == 0) {
+    if (g_SgCaptureFramesLeft == 0) {
         return 0;
     }
     if (Sg_GetUserName() != 0) {
@@ -96,7 +96,7 @@ s32 Sg_Capture(void) {
     } else if (g_SgCaptureDelay == 0) {
         Sg_CaptureToFile(buf);
         g_SgCaptureCounter += 1;
-        D_00307FE0 -= 1;
+        g_SgCaptureFramesLeft -= 1;
     } else {
         g_SgCaptureDelay -= 1;
     }

@@ -23,20 +23,20 @@ typedef struct {
     u8 b98, b99;
 } Obj8490;
 
-extern u8 D_01BF8B80[];
-extern s32 D_01B08400;
-extern u8 *D_01B085F0;
-extern u8 *D_01B089D0;
-extern u8 *D_01B089D4;
-extern P8PppMgr D_01B085F8;
-extern u8 D_01B00040[];
-extern Obj130_09314 D_01B08640[];
+extern u8 g_work_mem[];
+extern s32 g_effect_id;
+extern u8 *g_shape_packet_buf;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern u8 g_particle_prop_ops[];
+extern Obj130_09314 g_caster_particles[];
 extern u8 mana_beam_sync_caster_yaw[];
-extern u8 D_01B00680[];
-extern Obj8490 D_01B08490;
-extern u8 D_01B08530[];
-extern P8Motion D_01B08468;
-extern const P8MotCmd D_01B00878[];
+extern u8 g_caster_sound_cmds[];
+extern Obj8490 g_screen_flash;
+extern u8 g_screen_fades[];
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void mana_beam_main_task(P8Task *);
 
@@ -55,7 +55,7 @@ extern void simple_particle_pool_init(void *, s32);
 
 s32 mana_beam_scene_init(void)
 {
-    u8 *s4 = D_01BF8B80;
+    u8 *s4 = g_work_mem;
     struct Oef2Hdr *s2;
     P8PppMgr *s1;
     Obj130_09314 *s6;
@@ -63,20 +63,20 @@ s32 mana_beam_scene_init(void)
     Obj8490 *v0;
     P8Task *n;
 
-    D_01B089D0 = s4;
-    D_01B089D4 = s4 + 0x40000;
-    D_01B085F0 = s4 + 0x140000;
-    effect_targets_sort_list(D_01B08400, 0);
+    g_particle_heap_buf = s4;
+    g_ppp_packet_buf = s4 + 0x40000;
+    g_shape_packet_buf = s4 + 0x140000;
+    effect_targets_sort_list(g_effect_id, 0);
 
-    s2 = &D_01B0E110;
-    s1 = &D_01B085F8;
+    s2 = &g_effect_oef2_data;
+    s1 = &g_particle_mgr;
     s1->cfg = P8ParticleConfig(s2, 0);
-    particle_mgr_init(s1, D_01B00040, D_01B089D0, 0x40000);
+    particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     {
         u8 *s5;
         void *s3;
-        s6 = D_01B08640;
+        s6 = g_caster_particles;
         particle_mgr_start(s1, s6, 0, 16, 0, 0, 0.192f);
         s5 = (u8 *)&s6->x;
         effect_target_get_pos(-1, s5, 0);
@@ -84,7 +84,7 @@ s32 mana_beam_scene_init(void)
         s6->e8 -= 32.0f;
         s3 = mana_beam_sync_caster_yaw;
         s6->fn104 = s3;
-        effect_sound_seq_init(s4 + 0x16C000, s2, D_01B00680);
+        effect_sound_seq_init(s4 + 0x16C000, s2, g_caster_sound_cmds);
         s6->p110 = s4 + 0x16C000;
         s6++;
 
@@ -102,7 +102,7 @@ s32 mana_beam_scene_init(void)
         s6->fn104 = s3;
     }
 
-    v0 = &D_01B08490;
+    v0 = &g_screen_flash;
     v0->b82 = 255;
     v0->b81 = 255;
     v0->b80 = 255;
@@ -116,12 +116,12 @@ s32 mana_beam_scene_init(void)
     v0->b99 = 0;
     effect_color_flash_start(v0, 16);
 
-    s0 = D_01B08530;
+    s0 = g_screen_fades;
     effect_screen_fade_gray_start(s0, 32, 32, 1.0f, 0.5f);
     effect_screen_fade_gray_start(s0 + 0x40, 16, 220, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
     effect_caster_face_target(0, 2, 12);
-    effect_motion_seq_init(-1, &D_01B08468, D_01B00878);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     mana_beam_select_script();
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;

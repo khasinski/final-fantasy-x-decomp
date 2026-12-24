@@ -1,9 +1,9 @@
 #include "common.h"
 
 /* Scene-node forwarding methods, compiled with -O0. */
-void func_01B04A50(void *);
+void EgoChr_detach(void *);
 
-void func_01B04A18(void *arg)
+void EgoChr_detach_thunk(void *arg)
 {
-    func_01B04A50(arg);
+    EgoChr_detach(arg);
 }

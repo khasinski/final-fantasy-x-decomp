@@ -116,7 +116,7 @@ u32 MsChrSeGet(u32 id, int idx)
         switch (v & 0xF000) {
         case 0x1000:
             {
-                Gs1DFD60 *gs = (Gs1DFD60 *)&D_003172F0;
+                Gs1DFD60 *gs = (Gs1DFD60 *)&btl;
                 v &= 0xFF;
                 v += add;
                 if (gs->b1759 != 0 && v < 10) {
@@ -153,9 +153,9 @@ int MsChrSePlay(int id, int b) {
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
         r = MsChrSeGet(id, b);
-        if (r != 0 && D_003172F0.lastChrSound != r) {
+        if (r != 0 && btl.lastChrSound != r) {
             MsSEP3Dregist(3, id, r, 0, 0);
-            D_003172F0.lastChrSound = r;
+            btl.lastChrSound = r;
             return r;
         }
     }
@@ -213,9 +213,9 @@ int MsRegSEplay(int id, u32 key) {
     if (key != 0) {
         key |= 0x80000000;
         id = (u8)id;
-        if (D_003172F0.lastRegSound != key) {
+        if (btl.lastRegSound != key) {
             MsSEP3Dregist(3, id, key, 0, 0);
-            D_003172F0.lastRegSound = key;
+            btl.lastRegSound = key;
             return key;
         }
     }
@@ -290,8 +290,8 @@ void MsInitBallSpline(s32 id) {
     MsGetChrInfo(0xD, c->targets, 0x10, g_BtlBallTargetOfs);
 }
 
-extern double D_0056F7E8;
-extern double D_0056F7F0;
+extern double g_MsBallThrowStepDecay;
+extern double g_MsBallReturnStepDecay;
 double fptodp(float);
 void MsMoveSplineSet(int v);
 void MsAddPoint(float *dst, float *a, float *b);
@@ -367,7 +367,7 @@ void MsSetBallSpline(int id) {
             {
                 double _d;
                 _x = fptodp(dt);
-                MIPS_LD_CONST_AFTER(_d, D_0056F7E8, _x, 0.001);
+                MIPS_LD_CONST_AFTER(_d, g_MsBallThrowStepDecay, _x, 0.001);
                 dt = dptofp(dpsub(_x, _d));
             }
         }
@@ -400,7 +400,7 @@ void MsSetBallSpline(int id) {
                 {
                     double _d;
                     _x = fptodp(dt);
-                    MIPS_LD_CONST_AFTER(_d, D_0056F7F0, _x, 0.001);
+                    MIPS_LD_CONST_AFTER(_d, g_MsBallReturnStepDecay, _x, 0.001);
                     dt = dptofp(dpsub(_x, _d));
                 }
             }

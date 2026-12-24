@@ -23,33 +23,33 @@ typedef union {
     int i;
 } Reg24F8;
 
-extern int D_01B005C8, D_01B005CC, D_01B005D0;
-extern u8 D_01B006F0[], D_01B00720[], D_01B00750[], D_01B00780[];
-extern u8 D_01B009A8[], D_01B009C8[], D_01B009E8[], D_01B01050[];
+extern int g_effect_oef2, g_effect_id, g_caster_id;
+extern u8 g_root_pos[], g_ego_unit_scale[], g_root_rot[], g_root_mat[];
+extern u8 g_scene_root[], g_effect_root[], D_01B009E8[], g_caster_ego_chr[];
 extern EgoTgts D_01B00A20, D_01B00A20_2;
-extern EgoIVec D_01B00F60, D_01B00F90, D_01B00FC0[];
-extern EgoVec D_01B010F0, D_01B01120[], D_01B01180[], D_01B01210[];
-extern EgoStdMat D_01B012A0[2], D_01B013F0, D_01B01540, D_01B01690[];
-extern EgoNdPart D_01B01A80, D_01B01B80[];
-extern u8 D_01B0CB50[];
-extern void *D_01B0CB7C;
+extern EgoIVec D_01B00F60, g_caster_rot, g_target_part_rots[];
+extern EgoVec g_caster_ground_pos, D_01B01120[], D_01B01180[], g_target_part_scales[];
+extern EgoStdMat D_01B012A0[2], g_caster_mat, D_01B01540, g_target_part_mats[];
+extern EgoNdPart g_caster_part, g_target_parts[];
+extern u8 g_particle_heap_mgr[];
+extern void *g_particle_cfg;
 
 extern float sceVu0InnerProduct(Vector, Vector);
 extern void EgoTgts_init(void *);
-extern void func_01B041E8(void *);
-extern void func_01B042C8(void *);
-extern void func_01B045A0(void *);
-extern void func_01B046B8(void *);
-extern void func_01B046F0(void *);
-extern void func_01B04728(void *);
-extern void func_01B074C8(void *);
-extern void func_01B07998(void *);
-extern void func_01B08650(void *);
-extern void func_01B09F08(void *);
-extern void func_01B09F40(void *);
-extern void func_01B0A7B0(void *);
-extern void func_01B048D0(void *);
-extern void func_01B047C8(void *);
+extern void EgoChr_check_motion_thunk(void *);
+extern void EgoChr_play_motion_thunk(void *);
+extern void EgoChr_get_ground_pos_thunk(void *);
+extern void EgoChr_get_yaw16_thunk(void *);
+extern void EgoChr_get_yaw16_to_pos_thunk(void *);
+extern void EgoChr_init(void *);
+extern void EgoVec_init(void *);
+extern void EgoIVec_init(void *);
+extern void EgoStdMat_init(void *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoSe_init(void *);
+extern void EgoNdPart_init(void *);
+extern void EgoChr_detach_thunk(void *);
+extern void EgoChr_restore_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef union {
@@ -102,7 +102,7 @@ retry:
         void *a0;
 
         {
-            r2.ip = &D_01B005CC;
+            r2.ip = &g_effect_id;
             r19 = 0x01B00000;
             __asm__ volatile("" : "+r"(r19));
             s0 = &stk.u;
@@ -125,22 +125,22 @@ retry:
         }
 
         s0->bind.parent = (EgoNode *)r19;
-        stk.u.bind.actor = D_01B005D0;
+        stk.u.bind.actor = g_caster_id;
         stk.u.bind.node = s1;
         stk.u.bind.flags = 0;
-        func_01B04728(s0);
+        EgoChr_init(s0);
 
-        s2 = &D_01B010F0;
+        s2 = &g_caster_ground_pos;
         s0->pair.arg = (EgoNode *)r19;
         stk.u.pair.node = s2;
-        func_01B074C8(s0);
+        EgoVec_init(s0);
 
         stk.u.pair.node = s1;
         s0->pair.arg = &s2->v;
-        func_01B045A0(s0);
+        EgoChr_get_ground_pos_thunk(s0);
 
         {
-            int id = D_01B005C8;
+            int id = g_effect_oef2;
             float f0 = 1.0f;
             void *a0;
             __asm__("");
@@ -148,7 +148,7 @@ retry:
             __asm__ volatile("" : "+r"(r17));
             s2->v.w = f0;
             s0->setup.parent = (EgoNode *)r19;
-            s0->setup.resource = D_01B00780;
+            s0->setup.resource = g_root_mat;
             __asm__("");
             s1 = (u8 *)(r17 + 0x9E8);
             s0->setup.position = s2;
@@ -157,24 +157,24 @@ retry:
             stk.u.setup.id = id;
             stk.u.setup.node = s1;
             stk.u.setup.mode = 0;
-            func_01B09F40(a0);
+            EgoSe_init(a0);
         }
 
         stk.u.control.node = s1;
         stk.u.control.value = 0;
-        func_01B09F08(s0);
+        EgoSe_start_thunk(s0);
         effect->state = 10;
         break;
     }
     case 10: {
-        void *v0 = D_01B01050;
+        void *v0 = g_caster_ego_chr;
         MsgBuf *a1 = &stk.u;
         int v1 = 0xC2;
         void *a0;
         stk.u.control.node = v0;
         a0 = a1;
         a1->control.value = v1;
-        func_01B042C8(a0);
+        EgoChr_play_motion_thunk(a0);
         effect->timer = 0;
         effect->state++;
         break;
@@ -196,7 +196,7 @@ retry:
                 register uptr s4_h __asm__("$20");
                 uptr s1_h;
                 u8 *c1050;
-                s2 = &D_01B00F90;
+                s2 = &g_caster_rot;
                 r2.u = 0x01B00000;
                 s7 = &stk.u;
                 __asm__ volatile("" : "+r"(r2.u) : "r"(s7));
@@ -211,15 +211,15 @@ retry:
                 c1050 = (u8 *)(r16 + 0x1050);
                 __asm__ volatile("" : "+r"(s1));
                 s7->pair.arg = s3;
-                func_01B07998(s7);
+                EgoIVec_init(s7);
                 f20 = 1.0f;
                 stk.u.pair.node = c1050;
                 s7->pair.arg = &s2->v;
-                func_01B046B8(s7);
+                EgoChr_get_yaw16_thunk(s7);
                 s0 = &s1[1];
             }
             {
-                void *v1_p = &D_01B013F0;
+                void *v1_p = &g_caster_mat;
                 void *v0_p;
                 void *v1_p2;
                 r4 = 0x01B00000;
@@ -235,12 +235,12 @@ retry:
                 s7->link.n1 = s2;
                 s7->link.n2 = (void *)r5.u;
                 s7->link.ringParent = s3;
-                func_01B08650(s7);
+                EgoStdMat_init(s7);
             }
             {
                 stk.u.pair.node = &s1[0];
                 s7->pair.arg = s3;
-                func_01B074C8(s7);
+                EgoVec_init(s7);
             }
             {
                 s1[0].v.y = 10.0f;
@@ -249,7 +249,7 @@ retry:
                 s1[0].v.w = f20;
                 stk.u.pair.node = s0;
                 s7->pair.arg = s3;
-                func_01B074C8(s7);
+                EgoVec_init(s7);
             }
             {
                 float f1 = -1.0f;
@@ -276,21 +276,21 @@ retry:
                 s7->link.n1 = v0_p;
                 stk.u.link.n2 = s0;
                 s0->v.x = f20;
-                func_01B08650((void *)r4);
+                EgoStdMat_init((void *)r4);
             }
             {
-                void *a2 = D_01B0CB7C;
-                r4 = (uptr)&D_01B01A80;
+                void *a2 = g_particle_cfg;
+                r4 = (uptr)&g_caster_part;
                 stk.u.part.obj = (void *)r4;
                 s4->order = 1;
-                r3.p = D_01B009C8;
+                r3.p = g_effect_root;
                 s7->part.parent = r3.p;
-                r5.p = D_01B0CB50;
+                r5.p = g_particle_heap_mgr;
                 stk.u.part.transform = s4;
                 stk.u.part.res = a2;
                 s7->part.heap = r5.p;
                 stk.u.part.idx = 0;
-                func_01B0A7B0(s7);
+                EgoNdPart_init(s7);
             }
             {
                 uptr r60_h;
@@ -334,7 +334,7 @@ retry:
                 stk.u.pair.node = (EgoIVec *)r16;
                 r4 = (uptr)s7;
                 s7->pair.arg = s2_9a8;
-                func_01B07998((void *)r4);
+                EgoIVec_init((void *)r4);
                 {
                     void *a1_p;
                     void *v0_p;
@@ -356,7 +356,7 @@ retry:
                     ((EgoIVec *)r16)->v.y = 0;
                     ((EgoIVec *)r16)->v.z = 0;
                     ((EgoIVec *)r16)->v.x = 0;
-                    func_01B08650((void *)r4);
+                    EgoStdMat_init((void *)r4);
                     d12a0[0].order = 1;
                 }
             }
@@ -384,8 +384,8 @@ retry:
             register int targetStride __asm__("$23");
             register u8 *sp_reg __asm__("$29");
             u8 *poolBytes = (u8 *)&D_01B00A20;
-            u8 *rotationBytes = (u8 *)D_01B00FC0;
-            u8 *transformBytes = (u8 *)D_01B01690;
+            u8 *rotationBytes = (u8 *)g_target_part_rots;
+            u8 *transformBytes = (u8 *)g_target_part_mats;
             s5 = effect->pending;
             stk.ref_ptr = ref_v1;
             do {
@@ -399,7 +399,7 @@ retry:
                     r4 = (uptr)&((Frame *)sp_reg)->u;
                     __asm__("" :  : "r"(r4));
                 }
-                s2 = (float *)&D_01B010F0.v;
+                s2 = (float *)&g_caster_ground_pos.v;
                 __asm__ volatile("" : "+r"(s2));
                 r3.i = i << 2;
                 pptr = (int *)((u8 *)s5 + r3.i);
@@ -407,7 +407,7 @@ retry:
                 __asm__("");
                 stk.pend_ptr = pptr;
                 stk.u.pair.node = &((EgoTgts *)tptr)->slots[0].character;
-                func_01B045A0((void *)r4);
+                EgoChr_get_ground_pos_thunk((void *)r4);
 
                 {
                     float *a0_d = stk.direction;
@@ -456,7 +456,7 @@ retry:
                                 f20 = 1.0f;
                                 __asm__("" : "+f"(f20), "+r"(targetStride), "+r"(rotationStride) : "m"(s0->pair.arg));
                                 stk.u.pair.node = rv0;
-                                func_01B07998(s0);
+                                EgoIVec_init(s0);
                             }
                             {
                                 EgoChr *tv0;
@@ -466,7 +466,7 @@ retry:
                                 rv1 = (EgoIVec *)(rotationBytes + i * rotationStride);
                                 stk.u.aim.target = tv0;
                                 stk.u.aim.angles = &rv1->v;
-                                func_01B046F0(s0);
+                                EgoChr_get_yaw16_to_pos_thunk(s0);
                                 __asm__("" : "+r"(targetStride), "+r"(rotationStride));
                             }
                             {
@@ -487,20 +487,20 @@ retry:
                                 s4 = (EgoIVec *)(r17 + v0_r);
                                 s2_pos = (EgoVec *)(r17 + r3.u);
                                 r2.i = s4->v.y;
-                                v1_s = (uptr)D_01B01210;
+                                v1_s = (uptr)g_target_part_scales;
                                 stk.u.pair.node = s2_pos;
                                 __asm__ volatile("" : "+r"(v1_s));
                                 r2.i -= 0x2000;
                                 s1_scl = (EgoVec *)(r17 + v1_s);
                                 s4->v.y = r2.i;
-                                func_01B074C8((void *)r4);
+                                EgoVec_init((void *)r4);
                             }
                             {
                                 EgoChr *tv1;
                                 tv1 = &((EgoTgts *)(poolBytes + i * targetStride))->slots[0].character;
                                 stk.u.pair.arg = &s2_pos->v;
                                 stk.u.pair.node = tv1;
-                                func_01B045A0(s0);
+                                EgoChr_get_ground_pos_thunk(s0);
                             }
                             {
                                 float f1 = s2_pos->v.y;
@@ -510,7 +510,7 @@ retry:
                                 stk.u.pair.node = s1_scl;
                                 s0->pair.arg = s3;
                                 s2_pos->v.y = f1;
-                                func_01B074C8(s0);
+                                EgoVec_init(s0);
                             }
                             {
                                 float f0 = 0.7f;
@@ -519,7 +519,7 @@ retry:
                                 s1_scl->v.w = f0;
                                 xf = transformBytes + i * sizeof(EgoStdMat);
                                 s0->link.ringParent = s3;
-                                r2.p = D_01B00780;
+                                r2.p = g_root_mat;
                                 stk.u.link.obj = xf;
                                 s0->link.parent = r2.p;
                                 stk.u.link.n0 = s2_pos;
@@ -527,7 +527,7 @@ retry:
                                 stk.u.link.n2 = s1_scl;
                                 s1_scl->v.y = f20;
                                 s1_scl->v.x = f20;
-                                func_01B08650(s0);
+                                EgoStdMat_init(s0);
                                 __asm__("" : "+r"(i));
                             }
                             {
@@ -537,16 +537,16 @@ retry:
                                 register int a3_1 __asm__("$7");
                                 void *t0_p;
                                 int v0_1;
-                                r4 = (uptr)D_01B01B80;
+                                r4 = (uptr)g_target_parts;
                                 v1_b = (void *)(r4 + (i * sizeof(EgoNdPart)));
                                 __asm__("" : "+r"(v1_b));
-                                r5.p = D_01B009C8;
+                                r5.p = g_effect_root;
                                 __asm__("" : "+r"(r5.p) : "r"(v1_b));
-                                a2_p = D_01B0CB50;
+                                a2_p = g_particle_heap_mgr;
                                 a3_1 = 1;
                                 stk.u.part.transform = r2.p;
                                 __asm__ volatile("" : "+r"(a2_p));
-                                t0_p = D_01B0CB7C;
+                                t0_p = g_particle_cfg;
                                 __asm__("" :  : "r"(a3_1), "l"(xf), "r"(r4));
                                 r4 = (uptr)*(EgoStdMat *volatile *)&stk.u.part.transform; /* DEBT(FAKE): volatile stack read steers load order */
                                 v0_1 = 1;
@@ -556,11 +556,11 @@ retry:
                                 stk.u.part.res = t0_p;
                                 s0->part.heap = a2_p;
                                 s0->part.idx = a3_1;
-                                func_01B0A7B0(s0);
+                                EgoNdPart_init(s0);
                             }
                             {
                                 r3.b = poolBytes + i * targetStride;
-                                MsSetDamage(D_01B005D0, ((EgoTgts *)r3.b)->slots[0].character.id, 0);
+                                MsSetDamage(g_caster_id, ((EgoTgts *)r3.b)->slots[0].character.id, 0);
                             }
                             {
                                 r3.ip = stk.pend_ptr;
@@ -609,18 +609,18 @@ retry:
         break;
     }
     case 14:
-        stk.u.control.node = D_01B01050;
-        func_01B041E8(&stk.u);
+        stk.u.control.node = g_caster_ego_chr;
+        EgoChr_check_motion_thunk(&stk.u);
         if (stk.u.control.value) {
             effect->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:
-        stk.m48d0 = D_01B01050;
-        func_01B048D0(&stk.m48d0);
-        stk.m47c8 = D_01B01050;
-        func_01B047C8(&stk.m47c8);
+        stk.m48d0 = g_caster_ego_chr;
+        EgoChr_detach_thunk(&stk.m48d0);
+        stk.m47c8 = g_caster_ego_chr;
+        EgoChr_restore_thunk(&stk.m47c8);
         stk.mb808 = task->node;
         EgoListItm_unlink(&stk.mb808);
         break;

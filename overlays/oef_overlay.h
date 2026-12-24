@@ -56,7 +56,7 @@ int MsGetEff2Chr(int eff_id);
 int MsEffectSetMotion(int chr_id, int motion_id);
 void MsEffectEndMotion(int chr_id, int a1);
 u8 *MsGetTargetList(int eff_id, int *count);
-void func_00266F40(void);
+void pppEffectInitStub(void);
 struct HHead;
 void *pppMemAlloc(struct HHead *heap, struct HHead *sub, int size);
 struct PppMngFull;

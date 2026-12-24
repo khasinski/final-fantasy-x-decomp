@@ -5,13 +5,13 @@ typedef struct {
     void *pEC0;
 } Ovl09644Work_1770;
 
-extern Ovl09644Work_1770 *D_01B08A90;
+extern Ovl09644Work_1770 *g_scene;
 
 extern void effect_task_free(void *);
 
 void yojimbo_summon_petals_loop_stop(void)
 {
-    Ovl09644Work_1770 *s0 = D_01B08A90;
+    Ovl09644Work_1770 *s0 = g_scene;
 
     if (s0->pEC0 != 0) {
         effect_task_free(s0->pEC0);

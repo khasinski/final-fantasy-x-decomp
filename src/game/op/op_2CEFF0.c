@@ -46,9 +46,9 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
     if (v->width * v->height <= 0x3FFFF) {
         sceGsSetDefLoadImage(&g_OpGsLoadImage, v->base, v->bufferWidth, v->format, v->x, v->y, v->width, v->height);
         FlushCache(0);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceGsExecLoadImage(&g_OpGsLoadImage, src);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         return;
     }
     /* Upload large images in strips of 256 lines. */
@@ -59,10 +59,10 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
         sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, strip->bufferWidth, strip->format, strip->x, 0, strip->width,
                       (s16)lines);
         FlushCache(0);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceGsExecLoadImage(&g_OpGsLoadImage, src);
         src += w << 8;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         dbp += w;
     }
 }
@@ -70,10 +70,10 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
 void op_gs_store(const OpImageTransfer *values, u_long128 *destination)
 {
     sceGsSetDefStoreImage(&g_OpGsStoreImage, values->base, values->bufferWidth, values->format, values->x, values->y, values->width, values->height);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
     sceGsExecStoreImage(&g_OpGsStoreImage, destination);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
 }
 
@@ -126,14 +126,14 @@ void op_tim2_upload(OpTim2 *tim2)
         sceGsSetDefLoadImage(&li1, tbp, bw / 4, psm,
                       pic->b2A << 4, pic->b2B << 4, pic->width, pic->height);
         data = tim2->data;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         FlushCache(0);
         sceGsExecLoadImage(&li1, data);
     }
     if (pic->clutSize != 0) {
         sceGsSetDefLoadImage(&li2, (pic->gsTex0Hi >> 5) & 0x3FFF, 1, g_OpTim2PsmTable[pic->clutType],
                       0, 0, 0x10, (s16)(pic->clutSize / 64));
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         FlushCache(0);
         sceGsExecLoadImage(&li2, data + pic->imageSize);
     }
@@ -185,7 +185,7 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
         p = (OpClutTransfer *)&buf[17];
         /* DEBT(ORDER): Keep p live here to preserve the original instruction order. */
         __asm__("");
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         for (i = 0; i < n; i++) {
             u_long128 q;
 
@@ -224,7 +224,7 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
         }
         OP_GIF_DMA_KICK(buf);
         if (flag != 0) {
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             op_texflush();
         }
         op_spr_free(0x800);
@@ -274,7 +274,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
     if (w * h <= 0x3FFFF) {
         EE_PROTO(int (*)(void *, int, int, int, int, int, int, int), sceGsSetDefLoadImage)(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
         FlushCache(0);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceGsExecLoadImage(li, DISC_PTR(u8, t->data));
     } else {
         u8 *src;
@@ -296,15 +296,15 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
             }
             sceGsSetDefLoadImage(li, (s16)dbp, bw / 64, t->format, (u32)(x << 20) >> 16, 0, (s16)w, (s16)lines);
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecLoadImage(li, src);
             src += ww << 8;
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             dbp += ww;
         }
     }
     if (flag != 0) {
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         op_texflush();
     }
 }
@@ -936,7 +936,7 @@ void op_clutinfo_copy(u_long128 *d, u_long128 *s)
     d[0] = s[0];
 }
 
-void func_002D0938(void) {
+void op_et_battle_tex_load(void) {
 }
 
 extern u8 g_OpEtTexOef2[];
@@ -945,7 +945,7 @@ void op_et_tex_load(void) {
     u8 *base;
     int i;
 
-    if (D_00703FF0.b[3] != 0) {
+    if (g_OpSysFlags.b[3] != 0) {
         base = g_OpEtTexOef2;
         op_oef2_set2(base);
         for (i = 0; i < 6; i++) {

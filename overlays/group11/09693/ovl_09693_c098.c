@@ -25,11 +25,11 @@ typedef struct {
     EgoSe sound;
 } PowerWaveScene;
 
-extern struct Oef2Hdr *D_01B004D8;
-extern int D_01B0059C;                  /* battle id of the character that acts */
-extern u8 D_01B005A8;                   /* battle id of the lead */
-extern EgoVec D_01B006C0;               /* origin */
-extern u8 D_01B181D0[];
+extern struct Oef2Hdr *g_effect_oef2;
+extern int g_caster_id;                  /* battle id of the character that acts */
+extern u8 g_target_ids;                   /* battle id of the lead */
+extern EgoVec g_root_pos;               /* origin */
+extern u8 g_chr_glow_mdc_buf[];
 extern u8 *MsGetBattleList(s32, s32 *);
 extern int power_wave_parented_caster_start(EgoPair9693 *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
 
@@ -46,14 +46,14 @@ again:
         int otherModel;
         u8 *id;
 
-        if (MsGetChrModelID(D_01B0059C) == POWER_WAVE_LEFT_MODEL) {
-            ego_chr_init(&o->actors[0], &D_01B00978, D_01B0059C, 0);
+        if (MsGetChrModelID(g_caster_id) == POWER_WAVE_LEFT_MODEL) {
+            ego_chr_init(&o->actors[0], &g_scene_root, g_caster_id, 0);
             otherModel = POWER_WAVE_RIGHT_MODEL;
         } else {
-            ego_chr_init(&o->actors[1], &D_01B00978, D_01B0059C, 0);
+            ego_chr_init(&o->actors[1], &g_scene_root, g_caster_id, 0);
             otherModel = POWER_WAVE_LEFT_MODEL;
         }
-        ego_chr_init(&o->lead, &D_01B00978, D_01B005A8, 0);
+        ego_chr_init(&o->lead, &g_scene_root, g_target_ids, 0);
 
         id = MsGetBattleList(11, &count);
         for (i = 0; i < count; i++, id++) {
@@ -62,44 +62,44 @@ again:
             }
         }
         if (otherModel == POWER_WAVE_RIGHT_MODEL) {
-            ego_chr_init(&o->actors[1], &D_01B00978, *id, 0);
+            ego_chr_init(&o->actors[1], &g_scene_root, *id, 0);
         } else {
-            ego_chr_init(&o->actors[0], &D_01B00978, *id, 0);
+            ego_chr_init(&o->actors[0], &g_scene_root, *id, 0);
         }
 
-        ego_vec_init(&o->leadPosition, &D_01B00978);
+        ego_vec_init(&o->leadPosition, &g_scene_root);
         ego_chr_get_pos(&o->lead, &o->leadPosition.v);
         o->leadPosition.v.w = 1.0f;
-        ego_ivec_init(&o->leadRotation, &D_01B00978);
+        ego_ivec_init(&o->leadRotation, &g_scene_root);
         ego_chr_get_yaw16(&o->lead, &o->leadRotation.v);
-        ego_vec_init(&o->leadScale, &D_01B00978);
+        ego_vec_init(&o->leadScale, &g_scene_root);
         ego_chr_get_scale(&o->lead, &o->leadScale.v);
-        ego_std_mat_init(&o->root, &D_01B00978, &D_01B00750, &o->leadPosition, &o->leadRotation, &o->leadScale);
+        ego_std_mat_init(&o->root, &g_scene_root, &g_root_mat, &o->leadPosition, &o->leadRotation, &o->leadScale);
 
-        ego_vec_init(&o->positions[0], &D_01B00978);
+        ego_vec_init(&o->positions[0], &g_scene_root);
         ego_chr_get_pos(&o->actors[0], &o->positions[0].v);
         o->positions[0].v.w = 1.0f;
-        ego_ivec_init(&o->rotations[0], &D_01B00978);
+        ego_ivec_init(&o->rotations[0], &g_scene_root);
         ego_chr_get_yaw16(&o->actors[0], &o->rotations[0].v);
-        ego_vec_init(&o->scales[0], &D_01B00978);
+        ego_vec_init(&o->scales[0], &g_scene_root);
         ego_chr_get_scale(&o->actors[0], &o->scales[0].v);
-        ego_std_mat_init(&o->transforms[0], &D_01B00978, &D_01B00750, &o->positions[0], &o->rotations[0], &o->scales[0]);
+        ego_std_mat_init(&o->transforms[0], &g_scene_root, &g_root_mat, &o->positions[0], &o->rotations[0], &o->scales[0]);
 
-        ego_vec_init(&o->positions[1], &D_01B00978);
+        ego_vec_init(&o->positions[1], &g_scene_root);
         ego_chr_get_pos(&o->actors[1], &o->positions[1].v);
         o->positions[1].v.w = 1.0f;
-        ego_ivec_init(&o->rotations[1], &D_01B00978);
+        ego_ivec_init(&o->rotations[1], &g_scene_root);
         ego_chr_get_yaw16(&o->actors[1], &o->rotations[1].v);
-        ego_vec_init(&o->scales[1], &D_01B00978);
+        ego_vec_init(&o->scales[1], &g_scene_root);
         ego_chr_get_scale(&o->actors[1], &o->scales[1].v);
-        ego_std_mat_init(&o->transforms[1], &D_01B00978, &D_01B00750, &o->positions[1], &o->rotations[1], &o->scales[1]);
+        ego_std_mat_init(&o->transforms[1], &g_scene_root, &g_root_mat, &o->positions[1], &o->rotations[1], &o->scales[1]);
 
-        ego_vec_init(&o->origins[0], &D_01B00978);
+        ego_vec_init(&o->origins[0], &g_scene_root);
         o->origins[0].v.x = 12.0f;
         o->origins[0].v.y = -5.0f;
         o->origins[0].v.z = 0.0f;
         o->origins[0].v.w = 1.0f;
-        ego_vec_init(&o->origins[1], &D_01B00978);
+        ego_vec_init(&o->origins[1], &g_scene_root);
         o->origins[1].v.x = -12.0f;
         o->origins[1].v.y = -5.0f;
         o->origins[1].v.z = 0.0f;
@@ -108,7 +108,7 @@ again:
         power_wave_parented_caster_start(&o->sequences[0], &o->actors[0], 0, &o->origins[0], &o->transforms[0]);
         power_wave_parented_caster_start(&o->sequences[1], &o->actors[1], 1, &o->origins[1], &o->transforms[1]);
 
-        ego_se_init(&o->sound, &D_01B00978, &o->root, &D_01B006C0, D_01B004D8, 0);
+        ego_se_init(&o->sound, &g_scene_root, &o->root, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&o->sound, 0);
         o->timer = 15;
         o->state++;
@@ -117,7 +117,7 @@ again:
 
     case 1:
         if (o->timer <= 0) {
-            ego_flash_init(&o->flash, &D_01B00998);
+            ego_flash_init(&o->flash, &g_effect_root);
             o->flash.color.x = o->flash.color.y = o->flash.color.z = 255.0f;
             o->flash.color.w = 64.0f;
             o->flash.targetColor.w = o->flash.targetColor.x = o->flash.targetColor.y = o->flash.targetColor.z = 0.0f;
@@ -143,7 +143,7 @@ again:
 
     case 12:
         if (o->timer <= 0) {
-            power_wave_chr_glow_start(&o->fade, &o->lead, &o->root, D_01B181D0, 0x60000);
+            power_wave_chr_glow_start(&o->fade, &o->lead, &o->root, g_chr_glow_mdc_buf, 0x60000);
             o->timer = 60;
             o->state++;
         }

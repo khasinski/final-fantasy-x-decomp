@@ -2,7 +2,7 @@
 /* Shared 09146-family overlay setup (144 B). */
 
 extern int g_ovl_arg;
-extern int g_ovl_flag;
+extern int g_ready_sent;
 extern unsigned char g_ovl_res[];
 
 extern void effect_targets_init_battle(void);
@@ -25,6 +25,6 @@ int effect_ovl_init_with_vram_clear(int arg)
     effect_tex_clut_cue_range(g_ovl_res, 0, 1000);
     effect_sound_cue_range(g_ovl_res, 0, 1000);
     effect_sound_stream_cue(g_ovl_res, 2, 0);
-    g_ovl_flag = 0;
+    g_ready_sent = 0;
     return 0;
 }

@@ -38,11 +38,11 @@ typedef struct ResPtr {
     u8 *p04;
 } ResPtr;
 
-extern Part30_09525 D_01B00660[128];
+extern Part30_09525 g_debris_particles[128];
 extern int D_01B062C8;
 extern int D_01B062F4;
-extern ResPtr *D_01B06378;
-extern u8 D_01B65100[];
+extern ResPtr *g_particle_shape_tbl;
+extern u8 g_effect_oef2_data[];
 
 extern void *op_spr_alloc(int);
 extern void op_spr_free(int);
@@ -54,12 +54,12 @@ extern void salvage_sin_debris_clear(void);
 
 void salvage_sin_debris_update_draw(void)
 {
-    Part30_09525 *p = D_01B00660;
+    Part30_09525 *p = g_debris_particles;
     WorkC0 *w = (WorkC0 *)op_spr_alloc(0xC0);
     int i;
 
     w->pB4 = g_pppPacketPtr;
-    w->pB0 = D_01B06378->p04;
+    w->pB0 = g_particle_shape_tbl->p04;
     for (i = 127; i != -1; i--, p++) {
         if (p->h28 != 0) {
             float sc;
@@ -100,14 +100,14 @@ void salvage_sin_debris_update_draw(void)
 
 int salvage_sin_init(int eff_id)
 {
-    D_01B057E0 = eff_id;
-    func_00266F40();
-    D_01B062A0 = AtelGetCharHandleFromBindPC2(0);
-    oef2_cue_tex_and_sound_100(D_01B65100);
+    g_effect_id = eff_id;
+    pppEffectInitStub();
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    oef2_cue_tex_and_sound_100(g_effect_oef2_data);
     salvage_sin_debris_clear();
-    D_01B0629C = D_01B062A4 = D_01B062A8 = D_01B062B0 = D_01B062B4 = D_01B062B8 = D_01B062BC =
-    D_01B062C0 = D_01B062C4 = D_01B062C8 = D_01B062CC = D_01B062D0 = D_01B062D4 = D_01B062D8 =
-    D_01B062DC = D_01B062E0 = D_01B062E4 = D_01B062E8 = D_01B062EC = D_01B062F0 = D_01B062F4 =
-    D_01B062F8 = D_01B062FC = D_01B062AC = 0;
+    g_effect_frame = g_flag0_frame = g_flag1_frame = g_flag2_frame = g_flag3_frame = g_flag4_frame = g_flag5_frame =
+    g_flag6_frame = g_flag7_frame = D_01B062C8 = g_flag10_frame = g_flag11_frame = g_flag0_started = g_flag1_started =
+    g_flag2_started = g_flag3_started = g_flag4_started = g_flag5_started = g_flag6_started = g_flag7_started = D_01B062F4 =
+    g_flag10_started = g_flag11_started = g_flag2_ready = 0;
     return 0;
 }

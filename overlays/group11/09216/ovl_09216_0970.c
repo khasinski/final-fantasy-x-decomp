@@ -37,20 +37,20 @@ typedef struct {
     u8 pad158[0x08];
 } OvlCtx_09216_0970;
 
-extern u8 D_01B00040[];
-extern u8 D_01B00518[];
-extern const P8MotCmd D_01B00530[];
-extern Cfg578_09216_0970 D_01B00578;
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern Cfg578_09216_0970 g_targets;
 extern void effect_task_terminate_after_delay(P8Task *);
 extern u8 particle_apply_damage[];
-extern P8Motion D_01B04638;
-extern OvlCtx_09216_0970 D_01B04660[];
-extern P8PppMgr D_01B05160;
-extern OvlCtx_09216_0970 D_01B052D0;
-extern u8 *D_01B05400;
-extern u8 *D_01B05404;
-extern u8 D_01B0A950[];
-extern u8 D_01B82100[];
+extern P8Motion g_caster_motion_seq;
+extern OvlCtx_09216_0970 g_target_hits[];
+extern P8PppMgr g_particle_mgr;
+extern OvlCtx_09216_0970 g_breath_particle;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 extern double sqrt(double);
 
@@ -79,33 +79,33 @@ static inline void copy_vec(Vec4 *dst, Vec4 *src)
 
 int stream_breath_scene_init(void)
 {
-    u8 *p = D_01B82100;
-    u8 *res = D_01B0A950;
-    P8PppMgr *mgr = &D_01B05160;
+    u8 *p = g_work_mem;
+    u8 *res = g_effect_oef2_data;
+    P8PppMgr *mgr = &g_particle_mgr;
     OvlCtx_09216_0970 *ctx;
     PartObj_09216_0970 *obj;
     Vec4 tmp;
     Vec4 vec10;
     int i;
 
-    D_01B05400 = p;
-    D_01B05404 = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B05400, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    ctx = &D_01B052D0;
+    ctx = &g_breath_particle;
     obj = particle_mgr_start(mgr, ctx, 0.14f, 1, 16, 0, 0);
     effect_target_get_pos(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
     ctx->p104 = (void *)stream_breath_attach_mouth_cb;
     p += 0x140000;
-    effect_sound_seq_init(p, res, D_01B00518);
+    effect_sound_seq_init(p, res, g_caster_sound_cmds);
     ctx->p110 = p;
 
     effect_target_get_pos(-1, &vec10, 3);
     {
-        OvlCtx_09216_0970 *e = D_01B04660;
-        for (i = 0; i < D_01B00578.w04; i++, e++) {
+        OvlCtx_09216_0970 *e = g_target_hits;
+        for (i = 0; i < g_targets.w04; i++, e++) {
             effect_target_get_pos(i, &e->v130, 3);
             copy_vec(&e->v140, &vec10);
             sceVu0SubVector(&tmp, &vec10, &e->v130);
@@ -114,16 +114,16 @@ int stream_breath_scene_init(void)
         }
     }
 
-    effect_motion_seq_init(-1, &D_01B04638, D_01B00530);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(stream_breath_main_task));
     return 0;
 }
 
 void stream_breath_main_task(P8Task *a0)
 {
-    int r = particle_mgr_update(&D_01B05160, D_01B05404);
+    int r = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     stream_breath_update_targets();
-    if (effect_motion_seq_update(&D_01B04638) == 1 && r == 1) {
+    if (effect_motion_seq_update(&g_caster_motion_seq) == 1 && r == 1) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }
@@ -133,15 +133,15 @@ void stream_breath_update_targets(void)
 {
     Vec4 tmp;
     Vec4 diff;
-    OvlCtx_09216_0970 *ctx = &D_01B052D0;
+    OvlCtx_09216_0970 *ctx = &g_breath_particle;
     int i;
 
     if (ctx->w118 <= 0) {
         return;
     }
     {
-        OvlCtx_09216_0970 *e = D_01B04660;
-        for (i = 0; i < D_01B00578.w04; i++, e++) {
+        OvlCtx_09216_0970 *e = g_target_hits;
+        for (i = 0; i < g_targets.w04; i++, e++) {
             if (e->w154 != 1) {
                 ctx->mat80[3][0] = 0.0f;
                 ctx->mat80[3][1] = 0.0f;
@@ -155,7 +155,7 @@ void stream_breath_update_targets(void)
                 sceVu0AddVector(&tmp, &tmp, &e->v140);
                 sceVu0SubVector(&diff, &tmp, &e->v130);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->f150 * e->f150 * 0.0018f) {
-                    particle_mgr_start(&D_01B05160, e, 0.1f, 0, 0, 0, particle_apply_damage);
+                    particle_mgr_start(&g_particle_mgr, e, 0.1f, 0, 0, 0, particle_apply_damage);
                     effect_target_get_pos(i, &e->pos, 1);
                     e->w120 = effect_target_get_chr_id(i);
                     e->w154 = 1;

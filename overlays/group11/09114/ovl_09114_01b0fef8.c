@@ -1,11 +1,11 @@
 #include "directional_sprite_emitter.h"
 #include "ovl_resident.h"
 
-extern EgoClass g_vt_fef8; /* EgoAncBld */
+extern EgoClass g_ego_anc_bld_class; /* EgoAncBld */
 
 void EgoAncBld_init_directional(EgoAncBldDirectionalInit *init)
 {
-    EgoClass *klass = &g_vt_fef8;
+    EgoClass *klass = &g_ego_anc_bld_class;
     EgoAncBldDirectional *emitter = init->object;
     EgoNode *parent = init->parent;
 

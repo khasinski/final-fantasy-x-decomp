@@ -8,8 +8,8 @@ typedef struct {
     int state;
 } FadeState_09320;
 
-extern FadeState_09320 g_fade_6060;
-extern int g_fade_done_606c;
+extern FadeState_09320 g_strip_fade;
+extern int g_finish_allowed;
 
 extern void effect_draw_jittered_screen_strips(int, int, int, int, int, int, int, int);
 
@@ -22,8 +22,8 @@ void sonic_tail_strip_fade_task(void)
 {
     int r, g, b, a;
 
-    if (g_fade_6060.delay > 0) {
-        g_fade_6060.delay--;
+    if (g_strip_fade.delay > 0) {
+        g_strip_fade.delay--;
         return;
     }
 
@@ -32,45 +32,45 @@ void sonic_tail_strip_fade_task(void)
     b = 0x80;
     a = 0;
 
-    switch (g_fade_6060.state) {
+    switch (g_strip_fade.state) {
     case 0:
-        g_fade_6060.timer--;
-        r = lerp_chan(0x80, 0x80, g_fade_6060.timer, 0x18);
-        g = lerp_chan(0x80, 0x40, g_fade_6060.timer, 0x18);
-        b = lerp_chan(0x80, 0x80, g_fade_6060.timer, 0x18);
-        a = lerp_chan(0x00, 0x40, g_fade_6060.timer, 0x18);
-        if (g_fade_6060.timer <= 0) {
-            g_fade_6060.state = 1;
-            g_fade_6060.timer = 0x20;
+        g_strip_fade.timer--;
+        r = lerp_chan(0x80, 0x80, g_strip_fade.timer, 0x18);
+        g = lerp_chan(0x80, 0x40, g_strip_fade.timer, 0x18);
+        b = lerp_chan(0x80, 0x80, g_strip_fade.timer, 0x18);
+        a = lerp_chan(0x00, 0x40, g_strip_fade.timer, 0x18);
+        if (g_strip_fade.timer <= 0) {
+            g_strip_fade.state = 1;
+            g_strip_fade.timer = 0x20;
         }
         break;
     case 1:
-        g_fade_6060.timer--;
-        r = lerp_chan(0x80, 0x50, g_fade_6060.timer, 0x20);
-        g = lerp_chan(0x40, 0x46, g_fade_6060.timer, 0x20);
-        b = lerp_chan(0x80, 0x80, g_fade_6060.timer, 0x20);
+        g_strip_fade.timer--;
+        r = lerp_chan(0x80, 0x50, g_strip_fade.timer, 0x20);
+        g = lerp_chan(0x40, 0x46, g_strip_fade.timer, 0x20);
+        b = lerp_chan(0x80, 0x80, g_strip_fade.timer, 0x20);
         a = 0x40;
-        if (g_fade_6060.timer <= 0) {
-            g_fade_6060.timer = 0x20;
-            g_fade_6060.state = 2;
+        if (g_strip_fade.timer <= 0) {
+            g_strip_fade.timer = 0x20;
+            g_strip_fade.state = 2;
         }
         break;
     case 2:
-        g_fade_6060.timer--;
-        r = lerp_chan(0x50, 0x80, g_fade_6060.timer, 0x20);
-        g = lerp_chan(0x46, 0x80, g_fade_6060.timer, 0x20);
-        b = lerp_chan(0x80, 0x80, g_fade_6060.timer, 0x20);
-        a = lerp_chan(0x40, 0x00, g_fade_6060.timer, 0x20);
-        if (g_fade_6060.timer <= 0) {
-            g_fade_6060.state = 3;
+        g_strip_fade.timer--;
+        r = lerp_chan(0x50, 0x80, g_strip_fade.timer, 0x20);
+        g = lerp_chan(0x46, 0x80, g_strip_fade.timer, 0x20);
+        b = lerp_chan(0x80, 0x80, g_strip_fade.timer, 0x20);
+        a = lerp_chan(0x40, 0x00, g_strip_fade.timer, 0x20);
+        if (g_strip_fade.timer <= 0) {
+            g_strip_fade.state = 3;
         }
         break;
     default:
-        g_fade_done_606c = 1;
+        g_finish_allowed = 1;
         break;
     }
 
-    if (g_fade_done_606c == 0) {
+    if (g_finish_allowed == 0) {
         effect_draw_jittered_screen_strips(0xC, 2, 0x80, 0x40, r, g, b, a);
     }
 }

@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_01B00E08(void);
+extern void doom_fade_end_stub(void);
 
-int func_01B01528(void)
+int doom_fade_end(void)
 {
-    func_01B00E08();
+    doom_fade_end_stub();
     return 1;
 }

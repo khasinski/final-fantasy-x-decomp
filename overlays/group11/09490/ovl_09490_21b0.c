@@ -1,7 +1,7 @@
 #include "trail_scene.h"
 #include "vu0.h"
 
-extern s32 D_01B00D2C;
+extern s32 g_target_count;
 extern void reels_elem_ball_flight_task(P8Task *);
 
 extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
@@ -9,9 +9,9 @@ extern float vec3_distance(float *, float *);
 
 void reels_elem_throw_all_targets(void) {
     float pos[4];
-    TrailGroup *blk = &D_01B0B398->group;
+    TrailGroup *blk = &g_scene->group;
     TrailFlight *item = blk->items;
-    s32 count = D_01B00D2C;
+    s32 count = g_target_count;
     s32 i;
 
     effect_caster_weapon_get_pos(pos);

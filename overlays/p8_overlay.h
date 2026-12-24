@@ -5,7 +5,7 @@
 
 #include "p8_types.h"
 
-extern P8Targets D_01B005A0;
+extern P8Targets g_targets;
 extern P8PppMgr *g_PppCurrentHeapMgr;
 extern P8Mtx g_pppWorldMatrix;
 extern P8Mtx g_pppCameraMatrix;

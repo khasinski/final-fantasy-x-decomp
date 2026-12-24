@@ -3,23 +3,23 @@
 
 /* Shared extern declarations for overlay container 09734. */
 extern void *g_PppCurrentHeapMgr;
-extern float D_01B00798;
-extern float D_01B007A0;
-extern float D_01B007A4;
-extern void *D_01B007B8;
-extern int D_01B007DC;
-extern int D_01B007F0;
+extern float g_reaper_scale;
+extern float g_finger_beam_scale;
+extern float g_finger_beam_offset_y;
+extern void *g_reaper_mdc;
+extern int g_motion_ready;
+extern int g_effect_id;
 extern unsigned char D_01B00800[];
-extern float D_01B009E0[4];
-extern unsigned char D_01B009F0[];
-extern void *D_01B00A3C;
-extern int D_01B00BC8;
-extern int D_01B00BCC;
-extern int D_01B00BD0;
-extern int D_01B00BD4;
-extern unsigned short D_01B00BE0;
-extern unsigned short D_01B00BE4;
-extern unsigned char D_01B00BE6;
+extern float g_reaper_scale_vec[4];
+extern unsigned char g_reaper_org_mtx[];
+extern void *g_target_chr;
+extern int g_glow_uv_offset_u;
+extern int g_glow_uv_offset_v;
+extern int g_glow_uv_step_1;
+extern int g_glow_uv_step_2;
+extern unsigned short g_debug_pad_held;
+extern unsigned short g_debug_pad_trig;
+extern unsigned char g_debug_move_mode;
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
 #endif /* OVL_09734_EXTERNS_H */

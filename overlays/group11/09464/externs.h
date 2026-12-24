@@ -4,26 +4,26 @@
 #include "ego_init.h"
 
 /* Shared extern declarations for overlay container 09464. */
-extern struct Oef2Hdr *D_01B00410;
-extern int D_01B00418;                  /* battle id of the caster */
-extern u8 D_01B00428;                   /* battle id of the target */
-extern EgoVec D_01B00540;               /* origin */
-extern EgoStdMat D_01B005D0;            /* world */
-extern EgoTaskTag D_01B007E0;
-extern EgoNode D_01B007F8;
-extern EgoNode D_01B00818;
+extern struct Oef2Hdr *g_effect_oef2;
+extern int g_caster_id;                  /* battle id of the caster */
+extern u8 g_target_ids;                   /* battle id of the target */
+extern EgoVec g_root_pos;               /* origin */
+extern EgoStdMat g_root_mat;            /* world */
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 /* Battle position, rotation and scale of the caster, and its transform. */
-extern EgoChrPos D_01B00840;
-extern EgoChrAng D_01B00880;
-extern EgoChrScl D_01B008C0;
-extern EgoStdMat D_01B00910;
+extern EgoChrPos g_caster_pos;
+extern EgoChrAng g_caster_ang;
+extern EgoChrScl g_caster_scale;
+extern EgoStdMat g_caster_mat;
 /* Rotation, scale and transform of the target; its position is D_01B00A60. */
-extern EgoChrAng D_01B00A90;
-extern EgoChrScl D_01B00AD0;
-extern EgoStdMat D_01B00B20;
-extern EgoChr D_01B00CA0[2];            /* caster, target */
-extern EgoSe D_01B00DE0[3];             /* flight, throw, hit */
-extern struct HeapMgr D_01B0F778;
-extern EgoPartRes *D_01B0F7A4;
+extern EgoChrAng g_target_ang;
+extern EgoChrScl g_target_scale;
+extern EgoStdMat g_target_mat;
+extern EgoChr g_ego_chrs[2];            /* caster, target */
+extern EgoSe g_shot_ses[3];             /* flight, throw, hit */
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 #endif /* OVL_09464_EXTERNS_H */

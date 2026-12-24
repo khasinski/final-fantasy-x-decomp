@@ -5,11 +5,11 @@ typedef struct {
     int w1F20;
 } Work2A40;
 
-extern Work2A40 *D_01B0A5F0;
-extern u8 D_01B12470[];
+extern Work2A40 *g_scene_work;
+extern u8 g_effect_oef2_data[];
 extern void effect_se_play(void *, int, int, int);
 
 void blitz_ace_play_partner_voice(void)
 {
-    effect_se_play(D_01B12470, D_01B0A5F0->w1F20, 0x40, 0x100);
+    effect_se_play(g_effect_oef2_data, g_scene_work->w1F20, 0x40, 0x100);
 }

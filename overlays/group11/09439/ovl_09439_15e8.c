@@ -5,12 +5,12 @@
 #include "ffx/oef2.h"
 #include "scene.h"
 
-extern u8 D_01B00040[];
+extern u8 g_particle_prop_ops[];
 extern EffectScriptWord D_01B00588[];
 extern void *D_01B08118;
-extern EffectScript D_01B08120;
-extern void *D_01B081A4;
-extern Oef2Hdr D_01B0DF70;
+extern EffectScript g_scene_script;
+extern void *g_framebuffer_save_buf;
+extern Oef2Hdr g_effect_oef2_data;
 extern u8 D_01BD3200[];
 
 
@@ -23,16 +23,16 @@ void effect_task_enqueue(P8Task *);
 
 #define SHARED_FN effect_script_work_scene_init
 #define SHARED_S1 D_01BD3200
-#define SHARED_S2 D_01B080D8
-#define SHARED_S3 D_01B0811C
-#define SHARED_S4 D_01B081A4
-#define SHARED_S5 D_01B081A0
+#define SHARED_S2 g_particle_mgr
+#define SHARED_S3 g_ppp_packet_buf
+#define SHARED_S4 g_framebuffer_save_buf
+#define SHARED_S5 g_scene_work
 #define SHARED_S6 D_01B08118
-#define SHARED_S7 D_01B0DF70
+#define SHARED_S7 g_effect_oef2_data
 #define SHARED_S8 particle_mgr_init
 #define SHARED_S9 dragon_fang_init_state
 #define SHARED_S10 effect_script_start
-#define SHARED_S11 D_01B08120
+#define SHARED_S11 g_scene_script
 #define SHARED_S12 D_01B00588
 #define SHARED_S13 effect_set_map_color_mod
 #define SHARED_S14 effect_task_alloc

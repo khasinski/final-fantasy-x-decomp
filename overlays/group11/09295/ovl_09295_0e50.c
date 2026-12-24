@@ -3,11 +3,11 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern int g_0514;
-extern MotionPath9295 g_73d0[];
-extern int g_88b4;
-extern u8 g_84d8[];
-extern u16 g_6dc0;
+extern int g_target_count;
+extern MotionPath9295 g_target_paths[];
+extern int g_ppp_packet_buf;
+extern u8 g_particle_mgr[];
+extern u16 g_caster_path_flags;
 extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int particle_mgr_update(void *, int);
@@ -26,15 +26,15 @@ void thwack_launch_main_task(P8Task *task)
     int r;
 
     ok = 1;
-    n = g_0514;
+    n = g_target_count;
     for (i = 0; i < n; i++) {
-        if (((MotionPath9295 *)(i * sizeof(MotionPath9295) + (u8 *)g_73d0))->done == 0) {
+        if (((MotionPath9295 *)(i * sizeof(MotionPath9295) + (u8 *)g_target_paths))->done == 0) {
             ok = 0;
             break;
         }
     }
-    r = particle_mgr_update(g_84d8, g_88b4);
-    if (r == 1 && (g_6dc0 & 0x8000) && ok == 1) {
+    r = particle_mgr_update(g_particle_mgr, g_ppp_packet_buf);
+    if (r == 1 && (g_caster_path_flags & 0x8000) && ok == 1) {
         for (i = 0; i < n; i++) {
             effect_target_set_org_mtx(i, 0);
             effect_target_set_visible(i, 0);

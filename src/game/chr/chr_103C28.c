@@ -187,11 +187,11 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
 void Ch_TexSendToGs(ChrTexture *p)
 {
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&p->img_dma, p->img_buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&p->clut_dma, p->clut_buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 char *func_001041B8(Chr *chr)

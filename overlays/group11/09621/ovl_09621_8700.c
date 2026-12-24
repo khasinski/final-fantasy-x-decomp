@@ -2,8 +2,8 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern EgoTaskTag D_01B00B80;
-extern EgoFloat4 D_01B00D00;            /* way of the meteor */
+extern EgoTaskTag g_task_tag;
+extern EgoFloat4 g_meteor_start_offset;            /* way of the meteor */
 
 extern void jecht_shot_meteor_task(EgoTaskCall *);
 extern struct Chr *Ch_Allocate(s32 id);
@@ -15,12 +15,12 @@ void jecht_shot_meteor_start(Meteor *w, EgoStdMat *hand, EgoStdMat *frame, Scree
     EgoFloat4 start;
 
     ego_task_init(&w->task, jecht_shot_meteor_task, w);
-    ego_task_push_back(&D_01B00B80, &w->task);
+    ego_task_push_back(&g_task_tag, &w->task);
     ChN_ReadSystemMGRP(0x301E, 1);
-    ego_chr_init_from_handle(&w->model, &D_01B00BB0, Ch_Allocate(0x301E), 0);
+    ego_chr_init_from_handle(&w->model, &g_scene_root, Ch_Allocate(0x301E), 0);
     ego_chr_set_clip(&w->model, 0);
     ego_chr_set_transparent(&w->model, 0.0f, 0);
-    ego_ivec_init(&w->sourceRotation, &D_01B00BB0);
+    ego_ivec_init(&w->sourceRotation, &g_scene_root);
     w->sourceRotation.v.x = frame->n1->v.x - 0x2000;
     w->sourceRotation.v.y = frame->n1->v.y + 0x4000;
     w->sourceRotation.v.z = frame->n1->v.z;
@@ -28,12 +28,12 @@ void jecht_shot_meteor_start(Meteor *w, EgoStdMat *hand, EgoStdMat *frame, Scree
     w->spin.v.x = 0;
     w->spin.v.y = 0;
     w->spin.v.z = -0x800;
-    ego_vec_init(&w->modelScale, &D_01B00BB0);
+    ego_vec_init(&w->modelScale, &g_scene_root);
     w->modelScale.v.x = 1.0f;
     w->modelScale.v.y = 1.0f;
     w->modelScale.v.z = 1.0f;
     w->modelScale.v.w = 0.004f;
-    ego_mov_mat_init_scaled(&w->tracking, &D_01B00BB0, &D_01B00970, &w->sourceRotation, &w->modelScale, &w->model);
+    ego_mov_mat_init_scaled(&w->tracking, &g_scene_root, &g_root_mat, &w->sourceRotation, &w->modelScale, &w->model);
     w->tracking.base.order = 4;
     target.x = 0.0f;
     target.y = -75000.0f;
@@ -47,7 +47,7 @@ void jecht_shot_meteor_start(Meteor *w, EgoStdMat *hand, EgoStdMat *frame, Scree
     sceVu0ApplyMatrix(&w->start, frame->mA0, &start);
     sceVu0CopyVector(&w->tracking.position, &w->start);
     sceVu0CopyVector(&D_01B00CF0, &w->start);
-    sceVu0SubVector(&D_01B00D00, &start, &target);
+    sceVu0SubVector(&g_meteor_start_offset, &start, &target);
     ego_chr_set_org_mtx(&w->model, &w->tracking.base);
     w->frame = frame;
     w->state = 0;

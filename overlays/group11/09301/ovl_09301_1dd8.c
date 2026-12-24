@@ -1,25 +1,25 @@
 /* Battle-effect overlay 09301: 0x01B01DD8..0x01B02234 */
 #include "common.h"
 
-extern void *D_01B00758;
-extern u32 D_01B0075C;
-extern u32 D_01B00760;
-extern u8 D_01B00880[];
-extern u8 D_01B008E0[];
-extern u8 D_01B00910[];
-extern u8 D_01B00B38[];
-extern u8 D_01B00B58[];
-extern u8 D_01B00B80[];
-extern u8 D_01B010C0[];
-extern u8 D_01B01160[];
-extern u8 D_01B011C0[];
-extern u8 D_01B01220[];
-extern u8 D_01B01370[];
-extern u8 D_01B014C0[];
-extern u8 D_01B015C0[];
-extern u8 D_01B016C0[];
-extern u8 D_01B0C090[];
-extern void *D_01B0C0BC;
+extern void *g_effect_oef2;
+extern u32 g_effect_id;
+extern u32 g_caster_id;
+extern u8 g_root_pos[];
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern u8 g_target_group[];
+extern u8 g_caster_ego_chr[];
+extern u8 g_start_part_vecs[];
+extern u8 g_vanish_part_vecs[];
+extern u8 g_start_part_mat[];
+extern u8 g_vanish_part_mat[];
+extern u8 g_start_part[];
+extern u8 g_vanish_part[];
+extern u8 g_start_se[];
+extern u8 g_particle_heap_mgr[];
+extern void *g_particle_cfg;
 
 int MsEffectSetMotion(u32 a0, int a1);
 struct Chr;
@@ -27,16 +27,16 @@ s32 Ch_EffectGetEffectLevel(struct Chr *chr);
 void Ch_EffectSetEffectLevel(struct Chr *a0, s32 a1);
 
 void EgoTgts_init(void *arg);
-void func_01B036F8(void *arg);
-void func_01B03960(void *arg);
-void func_01B03C70(void *arg);
-void func_01B03D10(void *arg);
-void func_01B03E18(void *arg);
-void func_01B06A10(void *arg);
-void func_01B07B98(void *arg);
-void func_01B09450(void *arg);
-void func_01B09488(void *arg);
-void func_01B09CF8(void *arg);
+void EgoChr_set_transparent_thunk(void *arg);
+void EgoChr_get_center_pos_thunk(void *arg);
+void EgoChr_init(void *arg);
+void EgoChr_restore_thunk(void *arg);
+void EgoChr_detach_thunk(void *arg);
+void EgoVec_init(void *arg);
+void EgoStdMat_init(void *arg);
+void EgoSe_start_thunk(void *arg);
+void EgoSe_init(void *arg);
+void EgoNdPart_init(void *arg);
 void EgoListItm_unlink(void *arg);
 
 typedef struct {
@@ -96,21 +96,21 @@ void ego_death_scene_task(Ovl09301Arg *a0)
 
     switch (st->state) {
     case 0:
-        arg.c26c0.a0 = D_01B00B80;
-        arg.c26c0.a1 = D_01B00B38;
-        arg.c26c0.a2 = D_01B0075C;
+        arg.c26c0.a0 = g_target_group;
+        arg.c26c0.a1 = g_scene_root;
+        arg.c26c0.a2 = g_effect_id;
         arg.c26c0.a3 = 0;
         arg.c26c0.a4 = 1;
         EgoTgts_init(&arg);
 
         {
-            u8 *p = D_01B010C0;
-            u32 t = D_01B00760;
+            u8 *p = g_caster_ego_chr;
+            u32 t = g_caster_id;
             arg.c3c70.a0 = p;
-            arg.c3c70.a1 = D_01B00B38;
+            arg.c3c70.a1 = g_scene_root;
             arg.c3c70.a2 = t;
             arg.c3c70.a3 = 0;
-            func_01B03C70(&arg);
+            EgoChr_init(&arg);
         }
 
         st->state = 10;
@@ -123,27 +123,27 @@ void ego_death_scene_task(Ovl09301Arg *a0)
         u8 *s4;
         u8 *s5;
 
-        s5 = D_01B010C0;
-        MsEffectSetMotion(D_01B00760, 74);
-        s4 = D_01B00B38;
-        s0 = D_01B01160;
-        s2 = D_01B01220;
-        s3 = D_01B014C0;
+        s5 = g_caster_ego_chr;
+        MsEffectSetMotion(g_caster_id, 74);
+        s4 = g_scene_root;
+        s0 = g_start_part_vecs;
+        s2 = g_start_part_mat;
+        s3 = g_start_part;
         s1 = s0 + 0x30;
 
         arg.c6.a0 = s0;
         arg.c6.a1 = s4;
-        func_01B06A10(&arg);
+        EgoVec_init(&arg);
 
         arg.c6.a0 = s5;
         arg.c6.a1 = s0 + 0x20;
-        func_01B03960(&arg);
+        EgoChr_get_center_pos_thunk(&arg);
 
         *(float *)(s0 + 0x2C) = 1.0f;
 
         arg.c6.a0 = s1;
         arg.c6.a1 = s4;
-        func_01B06A10(&arg);
+        EgoVec_init(&arg);
 
         *(float *)(s1 + 0x20) = 1.0f;
         *(float *)(s1 + 0x24) = 1.0f;
@@ -152,35 +152,35 @@ void ego_death_scene_task(Ovl09301Arg *a0)
 
         arg.c6.a0 = s2;
         arg.c6.a1 = s4;
-        arg.c6.a2 = D_01B00910;
+        arg.c6.a2 = g_root_mat;
         arg.c6.a3 = s0;
-        arg.c6.a4 = D_01B008E0;
+        arg.c6.a4 = g_root_rot;
         arg.c6.a5 = s1;
-        func_01B07B98(&arg);
+        EgoStdMat_init(&arg);
 
         s2[0x14C] = 1;
 
         arg.c6.a0 = s3;
-        arg.c6.a1 = D_01B00B58;
+        arg.c6.a1 = g_effect_root;
         arg.c6.a2 = s2;
-        arg.c6.a3 = D_01B0C0BC;
-        arg.c6.a4 = D_01B0C090;
+        arg.c6.a3 = g_particle_cfg;
+        arg.c6.a4 = g_particle_heap_mgr;
         arg.c6.a5 = 0;
-        func_01B09CF8(&arg);
+        EgoNdPart_init(&arg);
 
         Ch_EffectSetEffectLevel(*(struct Chr **)(s5 + 0x58), Ch_EffectGetEffectLevel(*(struct Chr **)(s5 + 0x58)) & ~3);
 
-        arg.c6.a0 = D_01B016C0;
+        arg.c6.a0 = g_start_se;
         arg.c6.a1 = s4;
         arg.c6.a2 = s2;
-        arg.c6.a3 = D_01B00880;
-        arg.c6.a4 = D_01B00758;
+        arg.c6.a3 = g_root_pos;
+        arg.c6.a4 = g_effect_oef2;
         arg.c6.a5 = 0;
-        func_01B09488(&arg);
+        EgoSe_init(&arg);
 
-        arg.c6.a0 = D_01B016C0;
+        arg.c6.a0 = g_start_se;
         arg.c6.a1 = 0;
-        func_01B09450(&arg);
+        EgoSe_start_thunk(&arg);
 
         st->timer = 0;
         st->state = 30;
@@ -188,36 +188,36 @@ void ego_death_scene_task(Ovl09301Arg *a0)
     }
     case 30:
         if (st->timer >= 170) {
-            arg.c36f8.a0 = D_01B010C0;
+            arg.c36f8.a0 = g_caster_ego_chr;
             arg.c36f8.a1 = 0;
             arg.c36f8.a2 = 10;
-            func_01B036F8(&arg);
+            EgoChr_set_transparent_thunk(&arg);
             st->timer = 0;
             st->state = 60;
         }
         break;
     case 60:
         if (st->timer >= 0) {
-            u8 *s0 = D_01B011C0;
+            u8 *s0 = g_vanish_part_vecs;
             u8 *s1 = s0 + 0x30;
-            u8 *s2 = D_01B00B38;
-            u8 *s3 = D_01B01370;
-            u8 *s4 = D_01B015C0;
+            u8 *s2 = g_scene_root;
+            u8 *s3 = g_vanish_part_mat;
+            u8 *s4 = g_vanish_part;
 
             arg.c6.a0 = s0;
             arg.c6.a1 = s2;
-            func_01B06A10(&arg);
+            EgoVec_init(&arg);
 
-            arg.c6.a0 = D_01B010C0;
+            arg.c6.a0 = g_caster_ego_chr;
             arg.c6.a1 = s0 + 0x20;
-            func_01B03960(&arg);
+            EgoChr_get_center_pos_thunk(&arg);
 
             *(float *)(s0 + 0x24) += 10.0f;
             *(float *)(s0 + 0x2C) = 1.0f;
 
             arg.c6.a0 = s1;
             arg.c6.a1 = s2;
-            func_01B06A10(&arg);
+            EgoVec_init(&arg);
 
             *(float *)(s1 + 0x20) = 1.0f;
             *(float *)(s1 + 0x24) = 1.0f;
@@ -226,21 +226,21 @@ void ego_death_scene_task(Ovl09301Arg *a0)
 
             arg.c6.a0 = s3;
             arg.c6.a1 = s2;
-            arg.c6.a2 = D_01B00910;
+            arg.c6.a2 = g_root_mat;
             arg.c6.a3 = s0;
-            arg.c6.a4 = D_01B008E0;
+            arg.c6.a4 = g_root_rot;
             arg.c6.a5 = s1;
-            func_01B07B98(&arg);
+            EgoStdMat_init(&arg);
 
             s3[0x14C] = 1;
 
             arg.c6.a0 = s4;
-            arg.c6.a1 = D_01B00B58;
+            arg.c6.a1 = g_effect_root;
             arg.c6.a2 = s3;
-            arg.c6.a3 = D_01B0C0BC;
-            arg.c6.a4 = D_01B0C090;
+            arg.c6.a3 = g_particle_cfg;
+            arg.c6.a4 = g_particle_heap_mgr;
             arg.c6.a5 = (void *)1;
-            func_01B09CF8(&arg);
+            EgoNdPart_init(&arg);
 
             st->timer = 0;
             st->state++;
@@ -252,10 +252,10 @@ void ego_death_scene_task(Ovl09301Arg *a0)
         }
         break;
     case 10000:
-        p32 = D_01B010C0;
-        func_01B03E18(&p32);
-        p36 = D_01B010C0;
-        func_01B03D10(&p36);
+        p32 = g_caster_ego_chr;
+        EgoChr_detach_thunk(&p32);
+        p36 = g_caster_ego_chr;
+        EgoChr_restore_thunk(&p36);
         p40 = a0->unk00;
         EgoListItm_unlink(&p40);
         break;
