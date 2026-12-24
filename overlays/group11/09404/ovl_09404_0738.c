@@ -1,5 +1,6 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 1: 0x01B00738..0x01B00D68, 15 functions) */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 
 extern RcefObj *g_shell_obj;
 extern s32 g_smoke_trail_frames_left;
@@ -136,14 +137,8 @@ void mortar_charge_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 6);
-    o->pos[0] = 0.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = -20.0f;
-    o->pos[3] = 0;
-    o->rot[0] = -15.0f;
-    o->rot[1] = 0.0f;
-    o->rot[2] = 0.0f;
-    o->rot[3] = 0;
+    rcef_obj_set_pos(o, 0.0f, 0.0f, -20.0f);
+    rcef_obj_set_rot(o, -15.0f, 0.0f, 0.0f);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.25f;
     o->scale[3] = 0;
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
@@ -156,14 +151,8 @@ void mortar_muzzle_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 6);
-    o->pos[0] = 0.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = -13.0f;
-    o->pos[3] = 0;
-    o->rot[0] = -15.0f;
-    o->rot[1] = 0.0f;
-    o->rot[2] = 0.0f;
-    o->rot[3] = 0;
+    rcef_obj_set_pos(o, 0.0f, 0.0f, -13.0f);
+    rcef_obj_set_rot(o, -15.0f, 0.0f, 0.0f);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.15f;
     o->scale[3] = 0;
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);

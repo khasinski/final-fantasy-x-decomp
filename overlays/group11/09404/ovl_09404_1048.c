@@ -1,5 +1,6 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 2: 0x01B01048..0x01B012A8, 4 functions) */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -37,10 +38,7 @@ void mortar_smoke_puff_anime_task(W3Task *t)
     o->pos[1] = pos[1];
     o->pos[2] = pos[2];
     o->pos[3] = 0;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 0.0f;
-    o->rot[2] = rz;
-    o->rot[3] = 0;
+    rcef_obj_set_rot(o, 0.0f, 0.0f, rz);
     o->scale[2] = o->scale[1] = o->scale[0] = sc;
     o->scale[3] = 0;
     o->rgba[2] = o->rgba[1] = o->rgba[0] = 1.0f;
@@ -55,10 +53,7 @@ void mortar_ground_blast_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    o->pos[0] = 0.0f;
-    o->pos[1] = -0.1f;
-    o->pos[2] = 0.0f;
-    o->pos[3] = 0;
+    rcef_obj_set_pos(o, 0.0f, -0.1f, 0.0f);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.5f;
     o->scale[3] = 0;
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);

@@ -2,6 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B011A8 (26 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
@@ -129,10 +130,7 @@ void fire_breath_mouth_flare_par_task(W3Task *t)
     o->pos[3] = 0;
     o->pos[1] = -1.0f;
     o->pos[2] = -2.5f;
-    o->rot[0] = 0;
-    o->rot[1] = 0;
-    o->rot[2] = 0;
-    o->rot[3] = 0;
+    rcef_obj_set_rot(o, 0, 0, 0);
     o->scale[3] = 0;
     o->scale[0] = 0.55f;
     o->scale[1] = 0.55f;
@@ -177,10 +175,7 @@ void fire_breath_stream_par_task(W3Task *t)
     o->vel[1] = c[1];
     o->vel[2] = c[2];
     o->vel[3] = 0;
-    o->scale[0] = 0.17f;
-    o->scale[1] = 0.17f;
-    o->scale[2] = 0.17f;
-    o->scale[3] = 0;
+    rcef_obj_set_scale(o, 0.17f);
     t->frame[t->sp].arg1 = n;
     rcefPlaySe(0);
     rcefSetVibrate(0, 0);

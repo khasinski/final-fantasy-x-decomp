@@ -6,6 +6,7 @@
  * 8-step finish counter.
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 
 extern void rcefSetMove(int chr_id, int mode, int target, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);
 extern int g_particle_prop_ops_tbl[];
@@ -138,10 +139,7 @@ void body_splash_shockwave_par_task(W3Task *t)
     rcefPlaySe(1);
     rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 0);
     rcefObjSetMode(o, 64);
-    o->scale[0] = 0.9f;
-    o->scale[1] = 0.9f;
-    o->scale[2] = 0.9f;
-    o->scale[3] = 0;
+    rcef_obj_set_scale(o, 0.9f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -235,14 +233,8 @@ void body_splash_ground_mote_par_task(W3Task *t)
 
     rcefObjAttachChrOpt(o, caster, 0);
     rcefObjSetMode(o, 64);
-    o->pos[0] = 0;
-    o->pos[1] = -1.0f;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
-    o->scale[0] = 0.5f;
-    o->scale[1] = 0.5f;
-    o->scale[2] = 0.5f;
-    o->scale[3] = 0;
+    rcef_obj_set_pos(o, 0, -1.0f, 0);
+    rcef_obj_set_scale(o, 0.5f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);

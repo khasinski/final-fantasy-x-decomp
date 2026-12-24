@@ -5,6 +5,7 @@
  * different tail (spawn cue, damage-motion cues, and a caster-bone mote).
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -136,10 +137,7 @@ void needles_caster_aura_par_task(W3Task *t)
 
     rcefObjAttachChrOpt(o, g_RcefMainCtx.caster, 0);
     rcefObjSetMode(o, 16);
-    o->pos[0] = 0;
-    o->pos[1] = 0;
-    o->pos[2] = -5.0f;
-    o->pos[3] = 0;
+    rcef_obj_set_pos(o, 0, 0, -5.0f);
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.02f;
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);

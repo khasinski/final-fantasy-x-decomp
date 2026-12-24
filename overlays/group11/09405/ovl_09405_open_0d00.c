@@ -2,6 +2,7 @@
  * .text: 0x01B00D00..0x01B01AD8 (12 functions).
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
@@ -60,18 +61,9 @@ void munch_suction_par_seq(W3Task *t)
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
-    o->pos[0] = 5.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = 0.0f;
-    o->pos[3] = 0;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 0.0f;
-    o->rot[2] = -90.0f;
-    o->rot[3] = 0;
-    o->scale[0] = 0.08f;
-    o->scale[1] = 0.08f;
-    o->scale[2] = 0.08f;
-    o->scale[3] = 0.0f;
+    rcef_obj_set_pos(o, 5.0f, 0.0f, 0.0f);
+    rcef_obj_set_rot(o, 0.0f, 0.0f, -90.0f);
+    rcef_obj_set_scale(o, 0.08f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, munch_suction_par_wait_seq);
     rcefTaskWait(t, 6);
@@ -90,18 +82,9 @@ void munch_chew_splash_center_seq(W3Task *t)
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
-    o->pos[0] = 2.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = 0.0f;
-    o->pos[3] = 0;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 90.0f;
-    o->rot[2] = 10.0f;
-    o->rot[3] = 0;
-    o->scale[0] = 0.25f;
-    o->scale[1] = 0.25f;
-    o->scale[2] = 0.25f;
-    o->scale[3] = 0.0f;
+    rcef_obj_set_pos(o, 2.0f, 0.0f, 0.0f);
+    rcef_obj_set_rot(o, 0.0f, 90.0f, 10.0f);
+    rcef_obj_set_scale(o, 0.25f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -113,18 +96,9 @@ void munch_chew_splash_right_seq(W3Task *t)
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
-    o->pos[0] = 2.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = 2.0f;
-    o->pos[3] = 0;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 90.0f;
-    o->rot[2] = 10.0f;
-    o->rot[3] = 0;
-    o->scale[0] = 0.25f;
-    o->scale[1] = 0.25f;
-    o->scale[2] = 0.25f;
-    o->scale[3] = 0.0f;
+    rcef_obj_set_pos(o, 2.0f, 0.0f, 2.0f);
+    rcef_obj_set_rot(o, 0.0f, 90.0f, 10.0f);
+    rcef_obj_set_scale(o, 0.25f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -136,18 +110,9 @@ void munch_chew_splash_left_seq(W3Task *t)
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
     rcefObjSetMode(o, 256);
-    o->pos[0] = 2.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = -2.0f;
-    o->pos[3] = 0;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 90.0f;
-    o->rot[2] = 10.0f;
-    o->rot[3] = 0;
-    o->scale[0] = 0.25f;
-    o->scale[1] = 0.25f;
-    o->scale[2] = 0.25f;
-    o->scale[3] = 0.0f;
+    rcef_obj_set_pos(o, 2.0f, 0.0f, -2.0f);
+    rcef_obj_set_rot(o, 0.0f, 90.0f, 10.0f);
+    rcef_obj_set_scale(o, 0.25f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -158,18 +123,9 @@ void munch_spit_par_seq(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 281);
-    o->pos[0] = 5.0f;
-    o->pos[1] = 0.0f;
-    o->pos[2] = 0.0f;
-    o->pos[3] = 0;
-    o->rot[0] = 0.0f;
-    o->rot[1] = 0.0f;
-    o->rot[2] = -90.0f;
-    o->rot[3] = 0;
-    o->scale[0] = 0.15f;
-    o->scale[1] = 0.15f;
-    o->scale[2] = 0.15f;
-    o->scale[3] = 0.0f;
+    rcef_obj_set_pos(o, 5.0f, 0.0f, 0.0f);
+    rcef_obj_set_rot(o, 0.0f, 0.0f, -90.0f);
+    rcef_obj_set_scale(o, 0.15f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -181,14 +137,8 @@ void munch_bounce_splash_seq(W3Task *t)
 
     rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 0);
     rcefObjSetMode(o, 32);
-    o->pos[0] = 0.0f;
-    o->pos[1] = -1.5f;
-    o->pos[2] = 0.0f;
-    o->pos[3] = 0;
-    o->scale[0] = 0.15f;
-    o->scale[1] = 0.15f;
-    o->scale[2] = 0.15f;
-    o->scale[3] = 0.0f;
+    rcef_obj_set_pos(o, 0.0f, -1.5f, 0.0f);
+    rcef_obj_set_scale(o, 0.15f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, munch_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);

@@ -52,43 +52,8 @@ void vec3_add_rotated_offset(void *rot, void *pos, void *offset);
 void reels_attack_ball_drift_task_underwater(P8Task *task);
 void reels_attack_ball_return_task_underwater(P8Task *task);
 
-void reels_status_throw_selected_targets(void)
-{
-    float ballPosition[4];
-    ReelsScene *scene = g_scene;
-    TrailVolley *group = &scene->volley;
-    TrailFlight *item = group->items;
-    s32 count;
-    s32 i;
-
-    count = scene->current->count;
-    effect_caster_weapon_get_pos(ballPosition);
-    for (i = 0; i < count; i++, item++) {
-        u8 target = scene->current->targets[i];
-        copy_vec(item->start, ballPosition);
-        effect_target_get_pos(target, item->end, 4);
-        vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
-        item->remaining = (s32)(vec3_distance(item->start, item->end) * 0.125f);
-        if (item->remaining < 0) {
-            item->remaining = 1;
-        }
-        item->duration = item->remaining;
-        reels_status_ball_aura_start(item, group->mode);
-        copy_vec(&item->moving.rot.q, item->angles);
-        item->index = i;
-        item->target = target;
-        {
-            P8Task *task = effect_task_alloc(reels_status_ball_flight_task_underwater);
-            task->arg.work = item;
-            effect_task_enqueue(task);
-        }
-    }
-    group->count = count;
-    group->completed = 0;
-    particle_mgr_free(&g_particle_mgr, group->source);
-    effect_caster_weapon_hide();
-    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
-}
+#define REELS_STATUS_FLIGHT_TASK reels_status_ball_flight_task_underwater
+#include "../../reels_status_throw_targets.inc.c"
 
 void reels_status_wait_done(EffectScript *task)
 {
@@ -111,26 +76,7 @@ void reels_attack_aura_start(void)
     object->rot.v.y = scene->yaw;
 }
 
-void reels_attack_hit_start_with_se(TrailFlight *item, float *rotation)
-{
-    P8PObj *object = &item->impact;
-    s32 index = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 16425;
-    s32 sound;
-
-    particle_mgr_start(&g_particle_mgr, object, g_attack_hit_particle_ids[index], 0, 0, particle_apply_damage, g_attack_hit_scales[index]);
-    copy_vec(&object->trans.q, item->end);
-    *object->rot.f = rotation[0];
-    *(object->rot.f + 1) = rotation[1];
-    object->param.chr = effect_target_get_chr_id(item->target);
-    if (g_scene->bounce.mode == 0) {
-        sound = 13;
-        effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
-    } else {
-        sound = 11;
-        effect_vibrate_stream_play(g_effect_oef2_data, 1, 1);
-    }
-    effect_se_3d_play(g_tex_se_oef2_data, sound, &object->trans.q, 256);
-}
+#include "../../reels_attack_hit_start.inc.c"
 
 void reels_attack_ball_drift_task_underwater(P8Task *task)
 {
