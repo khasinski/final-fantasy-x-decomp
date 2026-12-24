@@ -370,7 +370,7 @@ CASES.update({
     "OPP_COPY_MATRIX": call("OPP_COPY_MATRIX", "pp"),
     "OPP_ZERO_TWO_MATRICES": call("OPP_ZERO_TWO_MATRICES", "pp"),
     "OPP_PACK_COLOR": ("Xp", "T_SEL(OPP_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
-    "OPP_CLAMP_ALPHA": ("ppu", "T_SEL(OPP_CLAMP_ALPHA(a0, 0, a1, a2), a1[7] = vu0m_clamp_byte(T_F(a0, 0x3C)));"),
+    "OPP_CLAMP_ALPHA": ("ppu", "OPP_CLAMP_ALPHA(SLOT(a0), 0, (ShapeDrawParams *)a1, a2);"),
     "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pb"),
     "OPP_LOAD_FTOI0": ("Xp", "T_SEL(OPP_LOAD_FTOI0(a0, a1, pos[0]), a0 = vu0m_ftoi(T_F(a1, 0x90)));"),
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
