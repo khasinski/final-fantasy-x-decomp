@@ -392,12 +392,12 @@ void MsCalcCursorPos(void);
 void MsNumberDrawProcess(void);
 int MsMenuReadText(int, int);
 void op_oef2_sep_free_all(int);
-void op_et_weapon_init(struct Oef2Hdr *, int);
-void op_et_weapon_free(struct Oef2Hdr *id);
+void op_et_weapon_init(struct Oef2Hdr *effect, int flag);
+void op_et_weapon_free(struct Oef2Hdr *effect);
 void op_et_battle_effect_init(void);
 void op_et_battle_effect_free(void);
-void op_et_bindeff_send_common_signal(void *, int);
-void op_et_bindeff2(Chr *key);
+void op_et_bindeff_send_common_signal(void *chr, int signal);
+void op_et_bindeff2(Chr *chr);
 
 /* ---- functions of the w5 chunks, 0x1D2258-0x1EF878 ---- */
 u8 *MsGetTargetSortList(int chr_id, int *out_cnt, int mode);

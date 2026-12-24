@@ -9,8 +9,8 @@
     "functions": 9,
     "discovered_code_bytes": 1044,
     "syms": {
-      "D_01B01670": "0x01B01670",
-      "D_01B01680": "0x01B01680"
+      "g_look_dir_up": "0x01B01670",
+      "g_look_at_up": "0x01B01680"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

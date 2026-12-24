@@ -21,9 +21,9 @@ float rcVec3fLength(Vec4 *v);
 int MsGetBattleScene(void);
 void rcefGetChrPosOpt(int chr, int idx, float *out);
 void rcefReverseList(void);
-void rcefSetChrDirTarget2(int a0, int a1, int a2, int a3);
-void rcefSetChrDirTarget(int chr, int a1, int a2);
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
+void rcefSetChrDirTarget2(int chr, int target, int rampFrames, int holdFrames);
+void rcefSetChrDirTarget(int chr, int rampFrames, int holdFrames);
+void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int table, int index);
 extern s32 g_RcefMainCaster;
 
 void rcef_seq_ready0_wait_motion(W3Task *t);

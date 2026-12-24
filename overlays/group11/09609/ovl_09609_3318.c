@@ -1,12 +1,11 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 
-#include "ovl_qword.h"
+#include "ffx/gs_image.h"
 #include "ovl_resident.h"
 #include "externs.h"
 #include "reels_slot.h"
 
-typedef unsigned long u64;
 
 extern void reels_slot_draw_reel_shade(s32, s32);
 
@@ -42,17 +41,17 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
         if (y1 > 0x1A0) y1 = 0x1A0;
     }
 
-    p->q = 0;
-    p->w[0] = 0x70000002;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000002;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0xEULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008001ULL;
+    p->ul64[1] = 0xEULL;
     p++;
 
-    p->d[0] = (u64)x0 | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
-    p->d[1] = 0x40ULL;
+    p->ul64[0] = (u64)x0 | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
+    p->ul64[1] = 0x40ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
@@ -90,17 +89,17 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000002;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0xEULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008001ULL;
+    p->ul64[1] = 0xEULL;
     p++;
 
-    p->d[0] = g_GsEnvInitPacket[10];
-    p->d[1] = 0x40ULL;
+    p->ul64[0] = g_GsEnvInitPacket[10];
+    p->ul64[1] = 0x40ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
