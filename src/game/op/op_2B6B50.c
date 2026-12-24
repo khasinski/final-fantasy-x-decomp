@@ -1789,7 +1789,7 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     u8 *spr;
     OpMdDrawReq *reqBuf;
     register u32 keepS7 __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
+    OmdPrimH *prim;
     u8 *rawVtxBuf;
     register u32 tmp15 __asm__("$15"); /* DEBT(REG): pin to match ee-gcc register allocation */
     s32 index; /* table offset, later the scratch stack index */
@@ -1844,13 +1844,10 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     tmp15 = reqBuf->color.packed;
     OP_MD_UNPACK_COLOR(tmp15);
     OP_MD_STORE_COLOR(spr2);
-    {
-        r2_6_1 = &reqBuf->specular;
-        OP_MD_UNPACK_SPECULAR(r2_6_1, spr2);
-    }
+    r2_6_1 = &reqBuf->specular;
+    OP_MD_UNPACK_SPECULAR(r2_6_1, spr2);
 
     mtx = MODEL_RENDER(spr)->clipMatrix.values;
-    __asm__("" : "+r"(mtx));
     {
         float one = 1.0f;
         op_unit_m(mtx);
@@ -1868,7 +1865,6 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         register sptr vcnt __asm__("$14"); /* DEBT(REG): pin to match ee-gcc register allocation */
         register u8 *clipBuf __asm__("$9"); /* DEBT(REG): pin to match ee-gcc register allocation */
         register sptr tmp3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        u32 gsFlag;
         mvp = reqBuf->matrix;
         tmp15 = 0;
 
@@ -1901,27 +1897,22 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
             register u8 *dstRaw __asm__("$10"); /* DEBT(REG): pin to match ee-gcc register allocation */
             *(u_long128 *)(spr + offsetof(ModelRenderScratch, modelMatrix.row[3])) = *(u_long128 *)(mvp + 0x30);
             if ((rf | of) & 0x400) {
+                s32 n;
                 tmp3 = (sptr)mtx;
                 src = vertSrc;
                 dstScr = scrBuf;
                 dstClip = clipBuf;
                 dstRaw = r2_6_1;
                 OP_MD_LOAD_CLIP_MTX(mvp, (float *)tmp3, tmp15);
+                n = vcnt;
                 if (vcnt > 0) {
-                    s32 n = vcnt;
-                    mtx = (float *)(sptr)omd->pa;
-                    vcnt = (sptr)r2_6_1;
-                    gsFlag = reqBuf->drawId;
-                    __asm__(""); /* DEBT(ORDER): load before F32 loop */
-                    do {
+                    for (; n > 0; n--) {
                         OP_MD_TRANSFORM_CLIP_VERT_F32(src, dstScr, dstRaw, dstClip);
                         src += 0x10;
                         dstScr += 0x10;
                         dstRaw += 0x10;
                         dstClip += 0x10;
-                        n--;
-                    } while (n > 0);
-                    goto setup_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                    }
                 }
             } else {
                 tmp3 = (sptr)mtx;
@@ -1931,67 +1922,34 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
                 dstRaw = r2_6_1;
                 OP_MD_LOAD_CLIP_MTX(mvp, (float *)tmp3, tmp15);
                 tmp3 = vcnt;
-                __asm__("" : "+r"(dstRaw));
-                vcnt = (sptr)dstRaw;
-                if (tmp3 <= 0) {
-                    goto s16_zero; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                if (tmp3 > 0) {
+                    __asm__("" : "+r"(r2_6_1)); /* DEBT(ORDER): the row pointer is copied from dstRaw in front of this loop */
+                    do {
+                        OP_MD_TRANSFORM_CLIP_VERT_S16(src, dstScr, dstRaw, dstClip);
+                        src += 0x6;
+                        dstScr += 0x10;
+                        dstRaw += 0x10;
+                        dstClip += 0x10;
+                        tmp3--;
+                    } while (tmp3 > 0);
                 }
-                mtx = (float *)(sptr)omd->pa;
-                gsFlag = reqBuf->drawId;
-                __asm__(""); /* DEBT(ORDER): load before S16 loop */
-                do {
-                    OP_MD_TRANSFORM_CLIP_VERT_S16(src, dstScr, dstRaw, dstClip);
-                    src += 0x6;
-                    dstScr += 0x10;
-                    dstRaw += 0x10;
-                    dstClip += 0x10;
-                    tmp3--;
-                } while (tmp3 > 0);
-                goto setup_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
 
-        vcnt = (sptr)r2_6_1;
-        mtx = (float *)(sptr)omd->pa;
-        __asm__("" : "+r"(mtx) : "r"(vcnt)); /* DEBT(ORDER): keep move t6 before lw s0 */
-        __asm__("" : "+r"(reqBuf) : "r"(mtx)); /* DEBT(ORDER): schedule lhu t7 after lui s3/s2 so only lui fp cross-jumps */
-        gsFlag = reqBuf->drawId;
-        goto setup_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-
-    s16_zero:
-        mtx = (float *)(sptr)omd->pa;
-        vcnt = (sptr)r2_6_1;
-        gsFlag = reqBuf->drawId;
-
-    setup_gs:
         {
-            u64 dma75 = 0x70000005ULL;
-            u64 g40 = 0x4000000000008001ULL;
-            u64 regE = 0xEEEEULL;
-            u64 six = 6ULL;
+            u64 dmaTag = 0x70000005ULL; /* set before prim: decides which of the two header loads gets $15 */
             GsEnvPacket *pCE0;
             GsEnvPacket *pD90;
-            ModelClipData *clipTab;
-            __asm__ volatile("" : "+r"(mtx) : "r"(six), "r"(regE), "r"(g40)); /* DEBT(ORDER): keep constants and prim in setup_gs */
-            prim = (OmdPrimH *)((u8 *)omd + (sptr)mtx);
-            __asm__("" : "+r"(prim)); /* DEBT(ORDER): emit addu $t8 before addiu pCE0/pD90 */
-            rawVtxBuf = (u8 *)vcnt;
+            prim = omdPrimitives(omd);
+            rawVtxBuf = MODEL_RENDER(spr)->vertices;
             pCE0 = &g_GsEnvInitPacket;
             pD90 = &g_OpMdGsEnvPacket;
-            MODEL_DRAW(spr)->dma[0] = dma75;
-            /* DEBT(ORDER): Three references raise the clip address priority above the scratch index. */
-            __asm__ volatile("" : : "m"(g_OpClipBounds.vif[0]), "m"(g_OpClipBounds.vif[0]),
-                                   "m"(g_OpClipBounds.vif[0]));
-            /* DEBT(FAKE): 31 empty statements extend the live range so GCC assigns fp to the clip address. */
-#define PAD10 __asm__(""); __asm__(""); __asm__(""); __asm__(""); __asm__(""); \
-              __asm__(""); __asm__(""); __asm__(""); __asm__(""); __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            PAD10 PAD10 PAD10 __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-#undef PAD10
-            MODEL_DRAW(spr)->gif[0] = g40;
-            MODEL_DRAW(spr)->gif[1] = regE;
-            MODEL_DRAW(spr)->tex0.reg = six;
+            MODEL_DRAW(spr)->dma[0] = dmaTag;
             MODEL_DRAW(spr)->dma[1] = 0ULL;
-            if (gsFlag != 0) {
+            MODEL_DRAW(spr)->gif[0] = 0x4000000000008001ULL;
+            MODEL_DRAW(spr)->gif[1] = 0xEEEEULL;
+            MODEL_DRAW(spr)->tex0.reg = 6ULL;
+            if ((s16)reqBuf->drawId != 0) {
                 MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
                 MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
             } else {
@@ -2005,13 +1963,20 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
                 MODEL_COMPACT(spr)->zbuf = gsEnvQuad(&pCE0->zbuf);
             }
             if (omd->flag & 4) {
+                /* DEBT(ORDER): Four references raise the clip address priority above the scratch index. */
+                __asm__ volatile("" : : "m"(g_OpClipBounds.vif[0]), "m"(g_OpClipBounds.vif[0]),
+                                       "m"(g_OpClipBounds.vif[0]), "m"(g_OpClipBounds.vif[0]));
+                /* DEBT(FAKE): 40 empty statements extend the live range so GCC assigns fp to the clip address. */
+#define PAD10 __asm__(""); __asm__(""); __asm__(""); __asm__(""); __asm__(""); \
+              __asm__(""); __asm__(""); __asm__(""); __asm__(""); __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                PAD10 PAD10 PAD10 PAD10 /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+#undef PAD10
                 MODEL_COMPACT(spr)->clamp.data = 0ULL;
             } else {
                 MODEL_COMPACT(spr)->clamp.data = 5ULL;
             }
             MODEL_COMPACT(spr)->clamp.reg = 8ULL;
-            clipTab = &g_OpClipBounds;
-            OP_MD_LOAD_CLIP_BOUNDS(clipTab);
+            OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
         }
     }
 
@@ -2118,174 +2083,121 @@ next_prim:
     return MODEL_RENDER(spr)->state.request.packet;
 }
 
-u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
+u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x140 stack frame */
     u8 mtxBuf[0x80];
-    u8 *reqPtr = (u8 *)reqArg;
-    u8 *nbDst;
     register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): the drawing blocks read it once each, too little weight for this register */
     u8 *spr;
     OpMdDrawReq *reqBuf;
     u8 *normBuf;
     s32 count;
-    s32 index; /* table offset, later the vertex count */
     OmdPrimH *prim;
-    int spIdx;
+    GsEnvPacket *env0;
+    GsEnvPacket *env1;
 
     (void)stackPad;
 
-    if (op_md_packet_size_check(omd, reqArg->packet, 1) != 0) {
-        return reqArg->packet;
+    if (op_md_packet_size_check(omd, req->packet, 1) != 0) {
+        return req->packet;
     }
-    __asm__("");
-
-    spIdx = g_OpScratchStackIdx;
+    __asm__(""); /* DEBT(ORDER): keep lui %hi(g_OpScratchStackIdx) out of beqz delay slot */
     {
-        u8 **spTab = g_OpScratchStack.cursor;
-        register u8 *nextSpr __asm__("$3"); /* DEBT(REG): Reuse v1 for the next scratch cursor before publishing it. */
-        spr = spTab[spIdx];
-        spIdx++;
-        g_OpScratchStackIdx = spIdx;
-        nextSpr = spr + 0x2800;
+        int idx = g_OpScratchStackIdx;
+        u8 **stack = g_OpScratchStack.cursor;
+
+        spr = stack[idx];
+        idx++;
+        g_OpScratchStackIdx = idx;
         spr2 = spr;
         reqBuf = &MODEL_RENDER(spr)->state.request;
-        __asm__("" : "+r"(spr2) : "r"(reqBuf)); /* DEBT(ORDER): move $s3 before addiu $s6 */
-        spTab[spIdx] = nextSpr;
+        stack[idx] = spr + 0x2800;
     }
-
-    opMdCopyRequest(reqBuf, reqPtr);
-    reqPtr = (u8 *)reqBuf;
+    opMdCopyRequest(reqBuf, (u8 *)req);
+    req = reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
-        void *table = reqBuf->geometry.tables.points;
-        void *points;
-        void *normals;
+        void *points = reqBuf->geometry.tables.points;
+
         reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
-        if (table == 0) {
-            index = omd->va;
-            points = (u8 *)omd + index;
-        } else {
-            points = table;
-        }
-        normals = reqBuf->geometry.tables.normals;
-        if (normals == 0) {
-            normals = (u8 *)omd + omd->na;
-        }
-        reqBuf->geometry.tables.points = points;
-        reqBuf->geometry.tables.normals = normals;
+        OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, points);
     }
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
     {
-        u8 *vb;
-        u8 *nb;
+        u8 *vertices = reqBuf->workBuffer;
+        u8 *normals = vertices + (omd->vc << 4);
         u32 flags;
-        register u8 *vbOut __asm__("$14"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        register s32 primOfs __asm__("$11"); /* DEBT(REG): keep the header offset live until the buffers are ready in $11. */
-        u32 blendVal;
-        index = omd->vc;
-        vb = reqBuf->workBuffer;
-        nb = vb + (index << 4);
-        MODEL_RENDER(spr)->vertices = vb;
-        MODEL_RENDER(spr)->normals = nb;
-        __asm__("" :  : "r"(nb)); /* DEBT(ORDER): store 0x394/0x390 before loading flags */
+
+        MODEL_RENDER(spr)->vertices = vertices;
+        MODEL_ROWS(spr)->normals = normals;
         flags = reqBuf->flags;
         if (!(flags & 0x40)) {
-            OP_MD_TRANSFORM_VERTS_ONE8(omd, reqPtr, spr2);
+            OP_MD_TRANSFORM_VERTS_ONE8(omd, req, spr2);
             if (omd->nc != 0 && !(flags & 0x20)) {
-                nbDst = nb;
+                u8 *source;
+                u8 *normal = normals;
+
                 op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
-                {
-                    u8 *nsrc;
-
-                    count = omd->nc;
-                    nsrc = reqBuf->geometry.tables.normals;
-                    if (count > 0) {
-                        vbOut = MODEL_RENDER(spr)->vertices;
-                        vb = MODEL_RENDER(spr)->normals;
-                        primOfs = omd->pa;
-                        blendVal = reqBuf->drawId;
-                        do {
-                            OP_MD_LIGHT_NORMAL_S16(nsrc, nbDst);
-                            nbDst += 0x10;
-                            nsrc += 6;
-                            count--;
-                        } while (count > 0);
-                        goto gs_setup; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-                    }
+                source = reqBuf->geometry.tables.normals;
+                for (count = omd->nc; count > 0; count--) {
+                    OP_MD_LIGHT_NORMAL_S16(source, normal);
+                    normal += 0x10;
+                    source += 6;
                 }
-                goto reload_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         } else {
             if (reqBuf->secondMatrix == 0) {
                 reqBuf->secondMatrix = reqBuf->matrix;
             }
             op_md_vertex_point4_s16(omd, reqBuf, spr);
-            goto reload_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        }
-        vbOut = vb;
-        primOfs = omd->pa;
-        vb = nb;
-        __asm__("" : "+r"(reqBuf) : "r"(vb)); /* DEBT(ORDER): schedule lui $t7/$t5 before lhu $t2 */
-        blendVal = reqBuf->drawId;
-        goto gs_setup; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-    reload_gs:
-        vbOut = MODEL_RENDER(spr)->vertices;
-        vb = MODEL_RENDER(spr)->normals;
-        primOfs = omd->pa;
-        blendVal = reqBuf->drawId;
-
-    gs_setup:
-        {
-            GsEnvPacket *env0;
-            GsEnvPacket *env1;
-            u64 c20 = 0x20000000ULL;
-            u64 g0 = 0x5000000000008001ULL;
-            u64 e5 = 0xEEEEEULL;
-            u64 c6 = 6ULL;
-
-            __asm__("" : "+r"(primOfs)); /* DEBT(ORDER): build 4 constants before moves & keep addu in gs_setup */
-            vtxBuf = vbOut;
-            normBuf = vb;
-            prim = (OmdPrimH *)((u8 *)omd + primOfs);
-            env0 = &g_GsEnvInitPacket;
-            env1 = &g_OpMdGsEnvPacket;
-            MODEL_DRAW(spr)->dma[0] = c20;
-            MODEL_DRAW(spr)->gif[0] = g0;
-            MODEL_DRAW(spr)->gif[1] = e5;
-            MODEL_DRAW(spr)->tex0.reg = c6;
-            MODEL_DRAW(spr)->dma[1] = 0ULL;
-
-            if (blendVal != 0) {
-                MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
-                MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
-            } else {
-                MODEL_DRAW(spr)->blend.alpha = omd->blend.bytes.alpha;
-                MODEL_DRAW(spr)->blend.fix = omd->blend.bytes.alphafix;
-            }
-            MODEL_DRAW(spr)->blend.reg = 0x42ULL;
-            MODEL_FULL(spr)->test = gsEnvQuad(&env1->test);
-            if (reqBuf->flags & 8) {
-                MODEL_FULL(spr)->zbuf = gsEnvQuad(&env1->zbuf);
-            } else {
-                MODEL_FULL(spr)->zbuf = gsEnvQuad(&env0->zbuf);
-            }
-            if (omd->flag & 4) {
-                MODEL_FULL(spr)->clamp.data = 0ULL;
-            } else {
-                MODEL_FULL(spr)->clamp.data = 5ULL;
-            }
-            MODEL_FULL(spr)->clamp.reg = 8ULL;
-            MODEL_RENDER(spr)->adTag.control = 0x1000000000008001ULL;
-            MODEL_RENDER(spr)->adTag.registers = 0xEULL;
-            OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
-            MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
         }
     }
+
+    {
+        u8 *vertices = MODEL_RENDER(spr)->vertices;
+        u8 *normals = MODEL_RENDER(spr)->normals;
+        s32 primOffset = omd->pa;
+        __asm__("" : "+r"(vertices)); /* DEBT(ORDER): keep the load apart from the pinned vtxBuf */
+        vtxBuf = vertices;
+        normBuf = normals;
+        prim = (OmdPrimH *)((u8 *)omd + primOffset);
+        env0 = &g_GsEnvInitPacket;
+        env1 = &g_OpMdGsEnvPacket;
+    }
+    MODEL_DRAW(spr)->dma[0] = 0x20000000ULL;
+    MODEL_DRAW(spr)->dma[1] = 0ULL;
+    MODEL_DRAW(spr)->gif[0] = 0x5000000000008001ULL;
+    MODEL_DRAW(spr)->gif[1] = 0xEEEEEULL;
+    MODEL_DRAW(spr)->tex0.reg = 6ULL;
+
+    if (reqBuf->drawId != 0) {
+        MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
+        MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
+    } else {
+        MODEL_DRAW(spr)->blend.alpha = omd->blend.bytes.alpha;
+        MODEL_DRAW(spr)->blend.fix = omd->blend.bytes.alphafix;
+    }
+    MODEL_DRAW(spr)->blend.reg = 0x42ULL;
+    MODEL_FULL(spr)->test = gsEnvQuad(&env1->test);
+    if (reqBuf->flags & 8) {
+        MODEL_FULL(spr)->zbuf = gsEnvQuad(&env1->zbuf);
+    } else {
+        MODEL_FULL(spr)->zbuf = gsEnvQuad(&env0->zbuf);
+    }
+    if (omd->flag & 4) {
+        MODEL_FULL(spr)->clamp.data = 0ULL;
+    } else {
+        MODEL_FULL(spr)->clamp.data = 5ULL;
+    }
+    MODEL_FULL(spr)->clamp.reg = 8ULL;
+    MODEL_RENDER(spr)->adTag.control = 0x1000000000008001ULL;
+    MODEL_RENDER(spr)->adTag.registers = 0xEULL;
+    OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
+    MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
 
     OP_MD_INIT_ONE8_OT(spr2);
 
@@ -2298,12 +2210,10 @@ next_prim:
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
         if (prim->ptype == OMD_G3L) {
-            prim++;
-            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
         }
         prim++;
         OP_MD_DRAW_ONE8_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        __asm__("" : : "m"(g_OpScratchStackIdx), "m"(g_OpScratchStackIdx)); /* DEBT(ORDER): Weight the scratch index over the draw counters so its address stays in fp. */
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
@@ -2312,17 +2222,11 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        {
-            u32 *texTab = g_OpTexSizeTable;
-            u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-            u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-            OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
-        }
+        OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
         if (prim->ptype == OMD_GT3L) {
-            prim++;
-            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
         }
         prim++;
         OP_MD_DRAW_ONE8_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
@@ -2335,8 +2239,7 @@ next_prim:
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
         if (prim->ptype == OMD_G4L) {
-            prim++;
-            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
         }
         prim++;
         OP_MD_DRAW_ONE8_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
@@ -2348,12 +2251,7 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        {
-            u32 *texTab = g_OpTexSizeTable;
-            u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
-            u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
-            OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
-        }
+        OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
         if (prim->ptype != OMD_GT4L) {
