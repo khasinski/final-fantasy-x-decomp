@@ -425,16 +425,17 @@ CASES.update({
     "MMI_ABM_SPLAT_V": ("pun", "T_SEL(, u_long128 q;) MMI_ABM_SPLAT_V(T_SEL(a2, q), a1); T_STOREQ(T_SEL(a2, q), a0);"),
     "MMI_ABM_COLOR_SCALE_BY": ("Xu", "a0 = 0x5A; MMI_ABM_COLOR_SCALE_BY(a0, a1);"),
     # op/opu
-    "OPU_POS_DELTA": ("ppp", "T_SEL(OPU_POS_DELTA(a0, a1, a2), vu0m_sub(a0, a2 + 0x90, a1 + 0x90, 4));"),
+    "OPU_POS_DELTA": ("ppp", "T_SEL(OPU_POS_DELTA(a0, a1, a2), (vu0m_sub(a0, a2 + 0x90, a1 + 0x90, 3), T_F(a0, 0xC) = 1.0f));"),
+    "OPU_SET_TRANSLATION": ("pp", "T_SEL(OPU_SET_TRANSLATION(a0, a1), (vu0m_copy(a0 + 0x30, a1 + 0x90), T_F(a0, 0x3C) = 1.0f));"),
     "OPU_LERP_BONES": ("ppfu", "T_SEL(OPU_LERP_BONES(a0, a1, a2, a3), vu0m_lerp_scaled(a0 + 0x40, a1 + 0xC0, a1 + 0xD0, a2, 16.0f));"),
-    "OPU_VELOCITY_FROM_POINT": ("ppf", "T_SEL(OPU_VELOCITY_FROM_POINT(a0, a1, a2), "
-                                "vu0m_store3(a0 + 0x60, vu0m_scalev(vu0m_subv(vu0m_load(a0 + 0x90), vu0m_load(a1), 3), a2, 3)));"),
+    "OPU_VELOCITY_FROM_POINT": ("pp", "T_SEL(OPU_VELOCITY_FROM_POINT(a0, a1), "
+                                "vu0m_store3(a0 + 0x60, vu0m_scalev(vu0m_subv(vu0m_load(a0 + 0x90), vu0m_load(a1), 3), 16.0f, 3)));"),
     "OPU_LENGTH_XYZ": ("p", "T_SEL(OPU_LENGTH_XYZ(a0), T_F(a0, 0x10) = vu0m_len3v(vu0m_load(a0)));"),
     "OPU_NORMALIZE_BASIS": call("OPU_NORMALIZE_BASIS", "p"),
     "OPU_LERP_POS": call("OPU_LERP_POS", "pppff"),
-    "OPU_COPY_RESULT_TO_POS": ("ppu", "T_SEL(OPU_COPY_RESULT_TO_POS(a0, a1, a2), vu0m_store3(a0 + 0x90, vu0m_load(a1)));"),
-    "OPU_ADD_PARAM_XYZ": ("ppu", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2), "
-                          "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a1), vu0m_load(a0 + 0x40), 3)));"),
+    "OPU_COPY_RESULT_TO_POS": ("pp", "T_SEL(OPU_COPY_RESULT_TO_POS(a0, a1), vu0m_store3(a0 + 0x90, vu0m_load(a1)));"),
+    "OPU_ADD_PARAM_XYZ": ("ppp", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2), "
+                          "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a2), vu0m_load(a1 + 0x40), 3)));"),
     "OPU_LOAD_TEX0": ("ph", "T_SEL(, u_long128 q = 0; u64 v;) OPU_LOAD_TEX0(T_SEL(a1, v), a1); T_SEL(, q = v;) T_STOREQ(T_SEL(a1, q), a0);"),
     "OPU_STORE_TRAIL_PAIR": call("OPU_STORE_TRAIL_PAIR", "ppp"),
     "MMI_ZERO_3Q": call("MMI_ZERO_3Q", "ppp"),

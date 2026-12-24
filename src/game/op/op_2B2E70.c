@@ -1,5 +1,9 @@
-/* Task removal and packet emission in tu_327. */
+/* Second part of the drawing code of op_2B1E08.c. It removes callbacks from the four lists which op_ot_draw runs. It
+ * also draws the screen flash, a rectangle in one color, either as a packet in the ordering table or directly by DMA
+ * to the GS, and copies a frame buffer into a work buffer in VRAM, which a movie script command uses. */
 #include "common.h"
+#include "ffx/gs_regs.h"
+#include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG */
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
 #include "vu0.h"
@@ -11,18 +15,19 @@
 #include "op_vu0.h"
 
 
+/* Removes the callback with number id from a bank and closes the gap in the list of active ones. */
 void op_func_ot_free(u32 id, s32 bank)
 {
-    s8 *list;
+    s8 *active;
     int i;
 
     if (id < OP_TIMED_CAPACITY) {
-        int idx = id + bank;
+        int slot = id + bank;
 
-        g_OpTimedCallbacks[idx].fn = 0;
-        list = &g_OpTimedActiveIds[bank];
+        g_OpTimedCallbacks[slot].fn = 0;
+        active = &g_OpTimedActiveIds[bank];
         for (i = 0; i < OP_TIMED_BANK_SIZE; i++) {
-            if (list[i] == (s32)id) {
+            if (active[i] == (s32)id) {
                 goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
@@ -30,9 +35,9 @@ void op_func_ot_free(u32 id, s32 bank)
     found:
         /* The original copies one byte past this bank before replacing the tail with -1. */
         for (; i < OP_TIMED_BANK_SIZE; i++) {
-            list[i] = list[i + 1];
+            active[i] = active[i + 1];
         }
-        list[i - 1] = -1;
+        active[i - 1] = -1;
     }
 }
 
@@ -84,70 +89,77 @@ typedef struct OpFlashPath3Packet {
     /* 0x70 */ u_long128 restoreTest;
 } OpFlashPath3Packet;
 
-void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
-{
-    OpFlashPacket *packet = (OpFlashPacket *)p;
-    u_long128 qcol;
-    u64 t10 = 0x40A3400000008001ULL;
-    register u64 t18 __asm__("$2") = 0x441EULL; /* DEBT(REG): without the pin the two constants swap $2 and $3 */
-    u_long128 v0, v1;
+/* PRIM of the flash: a sprite (6) with ABE and FST */
+#define FLASH_PRIM 0x146
 
-    packet->gif.tag = t10;
-    packet->gif.registers = t18;
+/* Colors the whole screen: writes the packet into buffer, adds it to the ordering table after the ppp callbacks and
+ * returns the end of the packet. blend and fix are the two bytes of ALPHA_1. */
+void *op_flash_ot(u8 *buffer, u32 color, u8 blend, u8 fix)
+{
+    OpFlashPacket *packet = (OpFlashPacket *)buffer;
+    u_long128 rgba;
+    u64 tag = SCE_GIF_SET_TAG(1, 1, 1, FLASH_PRIM, 0, 4);
+    register u64 registers __asm__("$2") = 0x441EULL; /* A+D, RGBAQ, XYZF2, XYZF2; DEBT(REG): without the pin the two constants swap $2 and $3 */
+    u_long128 corner0, corner1;
+
+    packet->gif.tag = tag;
+    packet->gif.registers = registers;
     MMI_SQ_ZERO(0x20, packet); /* alpha */
-    packet->alpha.blend = a2;
-    packet->alpha.fix = a3;
-    packet->alpha.reg = 0x42ULL;
-    MMI_EXPAND_U8X4(qcol, col);
-    packet->rgba = qcol;
-    OP_XYZ2_FAR_7000(v0);
-    OP_XYZ2_FAR_9000(v1);
-    packet->xyz0 = v0;
-    packet->xyz1 = v1;
+    packet->alpha.blend = blend;
+    packet->alpha.fix = fix;
+    packet->alpha.reg = GS_REG_ALPHA_1;
+    MMI_EXPAND_U8X4(rgba, color);
+    packet->rgba = rgba;
+    OP_XYZ2_FAR_7000(corner0);
+    OP_XYZ2_FAR_9000(corner1);
+    packet->xyz0 = corner0;
+    packet->xyz1 = corner1;
     op_packet_add_ot_after_ppp((OpChain10 *)packet->dma, sizeof(*packet) / sizeof(Qword), 0x17, 0);
     return packet + 1;
 }
 
-/* Everything op_flash_path3 sends. blend and fix are s16: with int parameters gcc gives op_flash_path3 other registers. */
+/* The packet of op_flash_path3. blend and fix are s16 because the bytes ask for it: with int parameters gcc gives op_flash_path3 other registers. */
 static inline void opFlashFillPacket(OpFlashPath3Packet *packet, s32 color, s16 blend, s16 fix)
 {
-    GsEnvPacket *gs = &g_GsEnvInitPacket;
-    u_long128 v0, v1;
+    GsEnvPacket *env = &g_GsEnvInitPacket;
+    u_long128 corner0, corner1;
 
-    packet->dmaTag = 0x70000007ULL;
-    packet->gif.tag = 0x60A3400000008001ULL;
-    packet->gif.registers = 0xE441EEULL;
+    packet->dmaTag = DMA_TAG_END(sizeof(*packet) / sizeof(Qword) - 1);
+    packet->gif.tag = SCE_GIF_SET_TAG(1, 1, 1, FLASH_PRIM, 0, 6);
+    packet->gif.registers = 0xE441EEULL; /* A+D, A+D, RGBAQ, XYZF2, XYZF2, A+D */
     MMI_SQ_ZERO(0x20, packet); /* alpha */
-    packet->alpha.reg = 0x42ULL;
-    packet->test.data = 0x3000DULL;
-    packet->test.reg = 0x47ULL;
+    packet->alpha.reg = GS_REG_ALPHA_1;
+    packet->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1); /* alpha > 0, any depth */
+    packet->test.reg = GS_REG_TEST_1;
     packet->alpha.blend = blend;
     packet->alpha.fix = fix;
     MMI_EXPAND_U8X4_SQ(packet, 0x40, color); /* rgba */
-    OP_XYZ2_FAR_7000(v0);
-    OP_XYZ2_FAR_9000(v1);
-    packet->xyz0 = v0;
-    packet->xyz1 = v1;
-    packet->restoreTest = gs->test.quad;
+    OP_XYZ2_FAR_7000(corner0);
+    OP_XYZ2_FAR_9000(corner1);
+    packet->xyz0 = corner0;
+    packet->xyz1 = corner1;
+    packet->restoreTest = env->test.quad;
 }
 
-void op_flash_path3(s32 col, s32 a1, s32 a2)
+/* The same at once, over PATH3. */
+void op_flash_path3(s32 color, s32 blend, s32 fix)
 {
-    u8 blend = a1;
-    u8 fix = a2;
+    u8 blendByte = blend;
+    u8 fixByte = fix;
     OpFlashPath3Packet *packet = (OpFlashPath3Packet *)op_spr_alloc(0x100);
 
-    opFlashFillPacket(packet, col, blend, fix);
+    opFlashFillPacket(packet, color, blendByte, fixByte);
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
     sceGsSyncPath(0, 0);
     op_spr_free(0x100);
 }
 
-void op_flash_path3_forced(int a, u8 b, u8 c)
+/* Sets the GS registers of the frame first. */
+void op_flash_path3_forced(int color, u8 blend, u8 fix)
 {
     op_gs1_transfer();
-    op_flash_path3(a, b, c);
+    op_flash_path3(color, blend, fix);
 }
 
 void FlushCache(int);

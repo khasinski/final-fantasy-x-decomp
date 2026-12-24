@@ -34,7 +34,7 @@ int kilika_port_splash_init(Slot80 *p)
     p->pose.angles[3] = 1;
     s = 0.21875f;
     if (idx == 4) {
-        s = 0.131250009f;
+        s = 0.13125001f;
     }
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
     p->pose.scale[3] = 1.0f;
