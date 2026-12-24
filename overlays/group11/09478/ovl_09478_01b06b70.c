@@ -34,7 +34,7 @@ extern void effect_gs_restore_test_zbuf_nowait(void);
 extern void effect_gs_set_overlay_blend_state(void);
 extern void zanmato_draw_blade_reflection(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
 extern void effect_gs_restore_test_zbuf(void);
-extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
+extern void effect_target_make_scale_rot_mtx(s32, float (*)[4], float *);
 
 /* Two sparks a frame at the tip of the blade; the first register of the script is the time they have left. */
 void zanmato_blade_sparks_cb(EffectScript *script)
@@ -107,7 +107,7 @@ void zanmato_slash_flash_start(void)
     effect_screen_fade_gray_start(&work->scene.effects.screen.fades[1], 0.7f, 0.5f, 30, 0);
 }
 
-void zanmato_blade_draw_task(void)
+void zanmato_blade_draw_task(P8Task *task)
 {
     float bladeMatrix[4][4];
     float reflectionMatrix[4][4];

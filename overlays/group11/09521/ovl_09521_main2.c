@@ -24,7 +24,7 @@ extern char g_msg_monster1[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-void effect_debug_error(char *);
+void effect_debug_error(char *, ...);
 void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
