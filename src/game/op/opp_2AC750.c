@@ -196,9 +196,6 @@ typedef struct {
     float colorStep[4];
 } OppTrailDrawState;
 
-/* DEBT(CAST): A byte pointer load keeps the pool spill after the slot lookup. */
-#define TRAIL_SLOT(th) ((ScriptSub *)*(u8 **)((u8 *)(th) + offsetof(ScriptThread, sub)))
-
 /* Start colour and colour step of a trail. The colour of the end is a variable of the caller. */
 #define INIT_TRAIL_COLOR(w, start, end, count, first, endColor) { \
     u32 startColor; \
