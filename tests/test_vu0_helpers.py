@@ -105,7 +105,7 @@ CASES.update({
     "OVL_VEC3_SCALE_BY_X_SPLIT": call("OVL_VEC3_SCALE_BY_X_SPLIT", "ppp"),
     "OVL_VEC3_SCALE_SPLIT": call("OVL_VEC3_SCALE_SPLIT", "ppf"),
     "OVL_VEC3_SCALE_SPLIT_PAIR": call("OVL_VEC3_SCALE_SPLIT_PAIR", "ppf"),
-    "OVL_SCALE_FTOI0_VF31X_SPLIT": ("ppf", "VU0_QMTC2(31, a2); OVL_SCALE_FTOI0_VF31X_SPLIT(a0, a1);"),
+    "OVL_SCALE_FTOI0_REVERSED3": ("pppppppf", "u32 k; T_RAW(k, a7); OVL_SCALE_FTOI0_REVERSED3(a0, a1, a2, T_POINTERS3(a3, a4, a5, a6), 8, k);"),
     "OVL_LENGTH_XYZ_V0": call("OVL_LENGTH_XYZ_V0", "Fp"),
     "OVL_LENGTH_XZ": call("OVL_LENGTH_XZ", "Fp"),
     "OVL_SQRT_Y": call("OVL_SQRT_Y", "Fp"),
@@ -181,6 +181,8 @@ CASES.update({
     "OVL_FACE_NORMAL": ("pppp", "OVL_FACE_NORMAL(a0, a1, a2, a3);"),
     "OVL_FACE_NORMAL_DST2": ("pppp", "OVL_FACE_NORMAL_DST2(a0, a1, a2, a3);"),
     "OVL_FACE_NORMAL_SPLIT": ("pppp", "OVL_FACE_NORMAL_SPLIT(a0, a1, a2, a3);"),
+    "ovl_triangle_normal": call("ovl_triangle_normal", "pppp"),
+    "ovl_load_triangle": ("pppp", "ovl_load_triangle(a1, a2, a3); OVL_FACE_NORMAL_LOADED(a0);"),
     "OVL_FACE_NORMAL_LOADED": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED(a0);"),
     "OVL_FACE_NORMAL_LOADED_SPLIT": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED_SPLIT(a0);"),
     "OVL_OFF_SCREEN": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN(a0);"),
@@ -284,7 +286,6 @@ CASES.update({n: call(n, k) for k, names in {
 CASES.update({
     "RC_VEC3_SCALE_F": ("Ippf", "RC_VEC3_SCALE_F(a1, a2, a3, a0);"),
     "RC_VEC3_ADD_VF31": ("ppp", "RC_VEC3_ADD_VF31(a1, a2); VU0_SQC2_NR(31, 0, a0);"),
-    "RC_CLIP_NEXT": ("Ipp", "vu0_clip_begin(a1); RC_CLIP_NEXT(a2, a0); RC_CLIP_NEXT(a2, a0); a0 &= 0x3F;"),
     "VU0_LOAD_MATRIX_ROWS_NM": ("pp", "VU0_LOAD_MATRIX_ROWS_NM(a1); yi_transform_triangle(a0);"),
     "yi_transform_point": ("pp", "yi_load_point_matrix(a1); yi_transform_point(a0);"),
     "yi rgb to hsv": ("mpppp", "VU0_LOAD_VF1_I(a4, a4); YI_RGB_TO_HSV(a0, a1, a2, a3, 0, 0, 0);"),
@@ -320,7 +321,9 @@ CASES.update({
     "MMI_EXPAND_U8X4_SQ": ("pb", "u_long128 q; int v; LOAD_WORD(v, 4, a1); MMI_EXPAND_U8X4(q, v); MMI_SQV(q, 32, a0); "
                         "MMI_EXPAND_U8X4_SQ(a0, 64, v);"),
     "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4(q, a0, a1, a2, a3); OP_FILL4(q, a0, a1, a2, a3);"),
-    "OP_CLAMP_RGBA": ("Ip", "u32 k; OP_CLAMP_RGBA(a0, a1, 0, k);"),
+    "OPU_CLAMP_RGBA": ("Ip", "u32 k; OPU_CLAMP_RGBA(a0, a1, 0, k);"),
+    "OPF_LOAD_FTOI0": ("Ip", "OPF_LOAD_FTOI0(a0, *(float *)a1);"),
+    "OPF_SQRT": ("Ff", "OPF_SQRT(a0, a1);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
     # whole structs: the C versions take the size from the type, here types of the size on the EE
@@ -370,6 +373,8 @@ CASES.update({
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
                            "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
+    "OPP_POINT_LIGHT": ("ppp", "T_SEL(OPP_POINT_LIGHT(a0, a1, a2), vu0m_point_light(a0 + 0x90, T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
+    "OPP_POINT_LIGHT_MDC": ("ppp", "T_SEL(OPP_POINT_LIGHT_MDC(a0, a1, a2), vu0m_point_light_mdc(a0 + 0x90, T_F(a0, 0x3C), T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
     "OPP_SCALE_BITS": ("Xf", "T_RAW(a0, a1); OPP_SCALE_BITS(a0, 0x3D800000);"),
     "OPP_COLOR_SCALED": ("puu", "OPP_COLOR_SCALED(a0, a1, a2, 0x3C800000);"),
     "OPP_POINT_LIGHT_COLOR": ("ppu", "T_SEL(OPP_POINT_LIGHT_COLOR(a0, a2, a1), vu0m_point_light_color(T_U(a0, 0xC8), T_F(a0, 0x3C), a1));"),
@@ -562,7 +567,7 @@ static void p1_test_transform(u8 *req, u8 *b, u8 *matrix, u8 *local, u8 *points,
 {
     OpMdDrawReq r;
 
-    r.matrix = matrix, r.localMatrix = local, r.geometry.tables.points = (void *)points;
+    r.matrix = matrix, r.localMatrix = local, r.geometry.points = (void *)points;
     p1MdTransformFaded((P1MdOmd *)omd, &r, out, (Vu0Vec *)weights, (u16 *)(b + 0x430), T_F(b, 0x414), T_F(b, 0x418), T_F(b, 0x424), T_F(b, 0x428), 0);
     T_U(req, 0x44) = T_U(req, 0x20);
 }
@@ -664,6 +669,9 @@ def fixup(name, mem, rng):
             put(mem[0], 0x414, "f", rng.uniform(-20, 20)), put(mem[0], 0x420, "f", rng.uniform(-.1, .1))
             put(mem[1], 0x2C, "I", BASE * 3), put(mem[1], 0x38, "I", BASE * 5)
             put(mem[5], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name == "OVL_SCALE_FTOI0_REVERSED3":     # the pointers T_POINTERS3 gives the C version
+        put(mem[3], 8, "3I", BASE * 5, BASE * 6, BASE * 7)
         return
     if name == "p1 transform":
         req, spr, matrix, local, points, omd, out, weights = mem
@@ -959,7 +967,7 @@ class Machine:
                 reg(a)[:] = v
 
         def addr(a):
-            if re.fullmatch(r"%\d+", a):    # a memory operand
+            if re.fullmatch(r"%\d+", a):        # an "m" operand: asm() passes its address
                 return s32(ops[int(a[1:])][0])
             off, base = re.fullmatch(r"(.*)\((.*)\)", a).groups()
             off = eval(re.sub(r"%(\d+)", lambda m: str(ops[int(m[1])][0]), off) or "0")
@@ -1435,6 +1443,10 @@ class Program:
                     ops.append(env[e])
                     outs.append(e)
                     continue
+                memory = re.fullmatch(r"\*\s*\(float \*\)\s*(\w+)", e) if m[1] == "m" else None
+                if memory:
+                    ops.append(list(env[memory[1]]))
+                    continue
                 v = self.value(e, env)
                 if m[1].isdigit():      # same register as an output
                     ops[int(m[1])][:] = v
@@ -1473,6 +1485,8 @@ class Vu0Helpers(unittest.TestCase):
                '#include "op_md_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
+               # a struct with an array of three pointers at offset 8: 32-bit words from fixup() here, host pointers below
+               "#define T_POINTERS3(p, a, b, c) p",
                "#define T_MD_BEGIN(p)", "#define T_MD_END(p)",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
                '#define T_STORE3(n, p) __asm__ volatile("qmfc2.ni $2, $vf" #n "\\n\\tsd $2, 0(%0)\\n\\tpexew $2, $2\\n\\tsw $2, 8(%0)" : : "r"(p))',
@@ -1485,6 +1499,7 @@ class Vu0Helpers(unittest.TestCase):
                "__builtin_memcpy(&_s.params[0], (p) + 0x30, 16); &_s; })",
                "#define LOAD_WORD(d, off, p) ((d) = *(int *)((p) + (off)))",
                "Vu0Regs vu0_regs = VU0_REGS_INIT;", "Vu0Vec vu0_data_mem[256];",
+               "#define T_POINTERS3(p, a, b, c) ({ static void *_v[4]; _v[1] = a; _v[2] = b; _v[3] = c; _v; })",
                "#define T_SEL(a, c) c", "#define T_RAW(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define T_F(p, o) (*(float *)((p) + (o)))",
                "#define T_U(p, o) (*(u32 *)((p) + (o)))", "#define T_H(p, o) (*(s16 *)((p) + (o)))",
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",

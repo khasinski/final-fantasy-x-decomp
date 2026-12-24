@@ -1,5 +1,6 @@
 /* Battle-effect overlay 09705: 0x01B02240..0x01B025B4 */
 #include "particle_runtime.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -7,10 +8,6 @@ typedef struct SlotPair {
     int a;
     int b;
 } SlotPair;
-
-typedef struct TtTask_09705_open_2240 {
-    u8 pad[0x110];
-} TtTask_09705_open_2240;
 
 extern int g_active_tt_scene_index;
 extern float g_first_sparkle_positions[][4];
@@ -21,7 +18,7 @@ extern Slot80 g_sparkle_parts[];
 extern int g_effect_flags[28];
 extern int g_tt_scene_ended[14];
 extern int g_fill_flash_countdown;
-extern TtTask_09705_open_2240 g_tt_scenes[14];
+extern TtRing g_tt_scenes[14];
 extern char g_msg_s1_fill_flash_init[];
 extern char g_msg_s1_fill_flash_close[];
 extern char g_msg_s1_kirakira2_init[];
@@ -29,8 +26,8 @@ extern char g_msg_s1_kirakira2_init[];
 void Sg_Flash(int, int, int, int);
 int effect_debug_log(char *, ...);
 void effect_debug_error(char *);
-void timed_effect_ring_update(void *);
-int timed_effect_ring_end(void *);
+void timed_effect_ring_update(TtRing *);
+int timed_effect_ring_end(TtRing *);
 
 int celestial_mirror_find_active_slot(void)
 {

@@ -60,6 +60,7 @@ void EgoCam_start_screen_offset(S10FB8Arg *a0)
     obj->b13B = a0->s0C;
 }
 
+/* Returning the destination is inferred from the non-tail call to sceVu0SubVector. */
 static inline float *subtract_vector(float *dst, float *a, float *b)
 {
     sceVu0SubVector(dst, a, b);

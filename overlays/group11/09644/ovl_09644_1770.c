@@ -1,20 +1,13 @@
-#include "common.h"
-
-typedef struct {
-    u8 pad00[0xEC0];
-    void *pEC0;
-} Ovl09644Work_1770;
-
-extern Ovl09644Work_1770 *g_scene;
+#include "yojimbo_scene.h"
 
 extern void effect_task_free(void *);
 
 void yojimbo_summon_petals_loop_stop(void)
 {
-    Ovl09644Work_1770 *s0 = g_scene;
+    YojimboWork *w = g_scene;
 
-    if (s0->pEC0 != 0) {
-        effect_task_free(s0->pEC0);
-        s0->pEC0 = 0;
+    if (w->petalsTask != 0) {
+        effect_task_free(w->petalsTask);
+        w->petalsTask = 0;
     }
 }

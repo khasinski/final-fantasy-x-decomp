@@ -1,13 +1,9 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "common.h"
-#include "vu0.h"
+#include "scene.h"
+#include "vector_ops.h"
 
-static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-extern u8 *g_scene_work;
 extern u8 *g_shape_packet_buf;
 extern u8 *g_shape_packet_ptr;
 extern EffectScript g_scene_script;
@@ -19,8 +15,8 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void energy_rain_clear_caster_mtx(void);
 extern void effect_task_free(void *);
 
-void energy_rain_script_task(void *a0) {
-    u8 *s = g_scene_work;
+void energy_rain_script_task(P8Task *task) {
+    EnergyRainWork *w = g_scene_work;
     s32 r1;
     s32 r2;
 
@@ -29,10 +25,10 @@ void energy_rain_script_task(void *a0) {
     r1 = effect_script_run(&g_scene_script);
     r2 = effect_motion_seq_update(&g_caster_motion_seq);
     if (r1 != 0 && r2 != 0) {
-        *(s32 *)(s + 0x54C8) = 1;
+        w->finished = 1;
         energy_rain_clear_caster_mtx();
-        effect_task_free(a0);
+        effect_task_free(task);
     } else {
-        copy_vec(s + 0xD40, s + 0xF60);
+        copy_vec(&w->casterMatrix.r[3], &w->casterPosition);
     }
 }

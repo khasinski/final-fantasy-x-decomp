@@ -507,18 +507,16 @@ void MsClearDamageSlots(BtlChr *p) {
 
 void MsSetRamChr(int unused, int id)
 {
-    register int r_6_1 __asm__("$6");
-    register uptr r5 __asm__("$5"); /* DEBT(REG): hold the item array base in the player branch and the item section offset in the monster branch. */
-    register u8 *r7 __asm__("$7"); /* DEBT(REG): hold the item pointer in the player branch and the equipment base in the monster branch. */
     BtlChr *c = MsGetChr(id);
     BattleChrParams *params = &c->params;
+    BtlItemSlot *items;
+    int j;
 
     MsStructClear(params, sizeof(*params));
     if (MsGetRamChrMonster(id) == 0) {
         BattlePlayerData *ex = MsGetExcelData(id, btl.playerTable, 0);
-        PartySlot *ps = &g_SavePartySlots[id];
-        u8 *name = ((u8 *)g_SavePartySlots) + 0xD80 + id * 0x14;
-        int j;
+        PartySlot *ps = &g_SaveData.slot[id];
+        char *name = g_SaveData.names[id];
 
         for (j = 0; j < 0x14; j++) {
             params->name[j] = *name++;
@@ -553,16 +551,11 @@ void MsSetRamChr(int unused, int id)
         params->apMultiplier = 1.0f;
         params->gilStealRate = 0xFF;
         MsSetRamChrParam(id);
-        {
-            register s32 off __asm__("$2") = id * sizeof(BtlItemSlot); /* DEBT(REG): compute the item offset in v0 before loading the slot. */
-            u16 c3000 = 0x3000;
-            r5 = (uptr)g_BtlItemMem;
-            params->statusFlags = 0;
-            params->statusFlags2 = 0;
-            params->forcedCommand = c3000;
-            r7 = (u8 *)r5 + off;
-            c->items = (BtlItemSlot *)r7;
-        }
+        params->statusFlags = 0;
+        params->statusFlags2 = 0;
+        params->forcedCommand = 0x3000;
+        items = &g_BtlItemMem[id];
+        c->items = items;
         if (MsGetRamChrSummon(id) != 0) {
             params->skipCommand = 0;
         } else {
@@ -589,37 +582,18 @@ void MsSetRamChr(int unused, int id)
         BattleMonsterFile *m48 = c->file.monsterFile;
         int cnt;
         int i;
+        int k;
 
         if (m48 != 0) {
-            u8 *mname;
-            BtlItemSlot *dst;
-            u8 *m2F;
+            u8 *name;
 
-            {
-                u16 w08 = m->motionGroupId;
-                c->motionGroupId = w08;
-                __asm__("" : "+r"(m) : "m"(c->motionGroupId)); /* DEBT(ORDER): commit the motion group ID before reading status resistance. */
+            c->motionGroupId = m->motionGroupId;
+            name = lang->text + (u16)lang->name;
+            for (j = 0; j < 0x28; j++) {
+                params->name[j] = name[j];
             }
-            m2F = m->statusResist;
-            __asm__("" : "+r"(lang) : "r"(m2F)); /* DEBT(ORDER): keep the name lookup after the resistance pointer is formed. */
-            {
-                int loff = lang->name.offset;
-                mname = lang->text + loff;
-            }
-            {
-                for (r_6_1 = 0; r_6_1 < 0x28; r_6_1++) {
-                    params->name[r_6_1] = mname[r_6_1];
-                }
-            }
-            {
-                u8 *p52;
-                u8 ff;
-                r7 = params->equipmentIds;
-                p52 = r7 + 1;
-                ff = 0xFF;
-                for (r_6_1 = 1; r_6_1 >= 0; r_6_1--) {
-                    *p52-- = ff;
-                }
+            for (j = 0; j < 2; j++) {
+                params->equipmentIds[j] = 0xFF;
             }
             params->maxHp = m->hp;
             params->maxMp = m->mp;
@@ -666,24 +640,16 @@ void MsSetRamChr(int unused, int id)
             params->autoStatus.flags = 0;
             params->autoStatus.flags2 = 0;
             params->baseAutoStatus.flags = m->autoStatusFlags;
-            {
-                u16 h4A = m->autoStatusTimed;
-                params->baseAutoStatus.timed = h4A;
-            }
+            params->baseAutoStatus.timed = m->autoStatusTimed;
             params->baseAutoStatus.flags2 = m->autoStatusFlags2;
             params->extraAutoStatus.flags = 0;
             params->extraAutoStatus.timed = 0;
             params->extraAutoStatus.flags2 = 0;
-            {
-                BtlItemSlot *src;
-                r5 = m48->itemsOffset;
-                src = (BtlItemSlot *)((u8 *)m48 + (s32)r5);
-                dst = &g_BtlItemMem[id];
-                *dst = *src;
-                c->items = dst;
-            }
+            items = &g_BtlItemMem[id];
+            *items = *(BtlItemSlot *)((u8 *)m48 + m48->itemsOffset);
+            c->items = items;
             for (i = 0; i < 0x19; i++) {
-                params->statusResist[i] = MsCheckRange(params->statusResist[i] + m2F[i], 0, 0xFF);
+                params->statusResist[i] = MsCheckRange(params->statusResist[i] + m->statusResist[i], 0, 0xFF);
             }
             params->extraStatusResist = m->extraStatusResist;
             params->forcedCommand = m->forcedCommand;
@@ -695,16 +661,10 @@ void MsSetRamChr(int unused, int id)
         params->apMultiplier = 1.0f;
         MsSetChrImageDamageAttack(c);
         cnt = 0;
-        {
-            u16 cmd0 = 0x3001;
-            btl_ply_win[id].commands[cnt++] = cmd0;
-        }
-        {
-            int j;
-            for (j = 0; j < 16; j++) {
-                if (cnt < 0x14 && m->commands[j] != 0) {
-                    btl_ply_win[id].commands[cnt++] = m->commands[j];
-                }
+        btl_ply_win[id].commands[cnt++] = 0x3001;
+        for (k = 0; k < 16; k++) {
+            if (cnt < 0x14 && m->commands[k] != 0) {
+                btl_ply_win[id].commands[cnt++] = m->commands[k];
             }
         }
         for (; cnt < 0x14; cnt++) {
@@ -718,10 +678,8 @@ void MsSetRamChr(int unused, int id)
     MsSetChrWeak(id, -1);
     MsSetAutoStatus(c);
     if (params->currentHp <= 0 || (c->params.statusFlags & 1)) {
-        u16 f = c->params.statusFlags | 1;
-        s8 v2 = 2;
-        c->condition.bytes.death = v2;
-        c->params.statusFlags = f;
+        c->condition.bytes.death = 2;
+        c->params.statusFlags |= 1;
     }
 }
 
@@ -908,25 +866,23 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
 }
 
 void MsBuildGearList(int id) {
-    register BtlPlyWin *win __asm__("$5") = btl_ply_win; /* DEBT(REG): keep the window in a1 across both equipment passes. */
-    int k;
+    BtlPlyWin *win = btl_ply_win;
+    int kind;
+    int i;
+    int n;
+    u16 *dst;
 
-    win = &win[id];
-    for (k = 0; k < 2; k++) {
-        u16 *h2 = win->armor;
-        u16 *dst = win->weapons;
-        int i;
-
-        if (k != 0) {
-            dst = h2;
+    for (kind = 0; kind < 2; kind++) {
+        n = 0;
+        if (kind == 0) {
+            dst = win[id].weapons;
+        } else {
+            dst = win[id].armor;
         }
-
-        for (i = 0; i < 0xC8; i++) {
-            SaveEquipment *p = &g_SaveEquipment[i];
-            if (p->occupied != 0 && p->kind == k && p->owner == id && !((p->flags >> 1) & 1)) {
-                *dst++ = i + 0x5000;
+        for (i = 0; i < 200; i++) {
+            if (g_SaveEquipment[i].occupied != 0 && g_SaveEquipment[i].kind == kind && g_SaveEquipment[i].owner == id && !((g_SaveEquipment[i].flags >> 1) & 1)) {
+                dst[n++] = i + 0x5000;
             }
         }
-        __asm__("" : "+r"(win)); /* DEBT(ORDER): recompute the destination for the armor pass. */
     }
 }

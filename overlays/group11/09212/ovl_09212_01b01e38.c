@@ -8,6 +8,29 @@ static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
     return (TrailPoint4 *)(index * sizeof(TrailPoint4) + (uptr)trail + ((u8 *)&((ModelTrail *)0)->pos - (u8 *)0));
 }
 
+static __inline__ TrailFrame *tickModelTrail(ModelTrail *tr)
+{
+    TrailFrame *fr = &tr->res->frames[tr->frame];
+    if (tr->active != 0) {
+        tr->timer -= 512;
+        if (tr->timer <= 0) {
+            tr->frame++;
+            if (tr->frame >= tr->res->count) {
+                if (fr->flags & 0x80) {
+                    tr->frame = 0;
+                } else {
+                    tr->frame--;
+                    tr->active = 0;
+                    return fr;
+                }
+            }
+            fr = &tr->res->frames[tr->frame];
+            tr->timer = fr->duration;
+        }
+    }
+    return fr;
+}
+
 extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
@@ -33,25 +56,7 @@ void model_trail_draw(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
     TrailFrame *fr;
 
     effect_copy_screen_camera_mtx(m1, m2);
-    fr = &tr->res->frames[tr->frame];
-    if (tr->active != 0) {
-        tr->timer -= 512;
-        if (tr->timer <= 0) {
-            tr->frame++;
-            if (tr->frame >= tr->res->count) {
-                if (fr->flags & 0x80) {
-                    tr->frame = 0;
-                } else {
-                    tr->frame--;
-                    tr->active = 0;
-                    goto done_anim; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            fr = &tr->res->frames[tr->frame];
-            tr->timer = fr->duration;
-        }
-    }
-done_anim:
+    fr = tickModelTrail(tr);
     {
         TrailPoint4 *dst = trailPosition(tr, tr->head);
         draw = &g_shape_draw_work;

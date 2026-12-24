@@ -121,24 +121,24 @@ void TOClearAllEntries(void)
 void TOMenuSet(int i, int v)
 {
     if (i < 0x10) {
-        g_TOWindowEntries[i].hE = v;
+        g_TOWindowEntries[i].keepWidth = v;
     }
 }
 
 void TOMoveEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
-        if (x == g_TOWindowEntries[i].h2 && y == g_TOWindowEntries[i].h4) {
+        if (x == g_TOWindowEntries[i].x && y == g_TOWindowEntries[i].y) {
             return;
         }
-        g_TOWindowEntries[i].h0 = 1;
-        g_TOWindowEntries[i].h2 = x;
-        g_TOWindowEntries[i].h4 = y;
-        if (g_TOWindowEntries[i].hE != 1) {
-            g_TOWindowEntries[i].h6 = v;
-            g_TOWindowEntries[i].h8 = 0;
-            g_TOWindowEntries[i].hC = v / 14 + 2;
-            g_TOWindowEntries[i].hA = 0;
+        g_TOWindowEntries[i].active = 1;
+        g_TOWindowEntries[i].x = x;
+        g_TOWindowEntries[i].y = y;
+        if (g_TOWindowEntries[i].keepWidth != 1) {
+            g_TOWindowEntries[i].width = v;
+            g_TOWindowEntries[i].drawWidth = 0;
+            g_TOWindowEntries[i].frameCount = v / 14 + 2;
+            g_TOWindowEntries[i].frame = 0;
         }
     }
 }
@@ -146,17 +146,17 @@ void TOMoveEntry(int i, int x, int y, int v)
 void TOMoveWindowEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
-        if (x == g_TOWindowEntries[i].h2 && y == g_TOWindowEntries[i].h4) {
+        if (x == g_TOWindowEntries[i].x && y == g_TOWindowEntries[i].y) {
             return;
         }
-        g_TOWindowEntries[i].h0 = 1;
-        g_TOWindowEntries[i].h2 = x;
-        g_TOWindowEntries[i].h4 = y;
-        if (g_TOWindowEntries[i].hE != 1) {
-            g_TOWindowEntries[i].h6 = v;
-            g_TOWindowEntries[i].h8 = v;
-            g_TOWindowEntries[i].hC = 10;
-            g_TOWindowEntries[i].hA = 10;
+        g_TOWindowEntries[i].active = 1;
+        g_TOWindowEntries[i].x = x;
+        g_TOWindowEntries[i].y = y;
+        if (g_TOWindowEntries[i].keepWidth != 1) {
+            g_TOWindowEntries[i].width = v;
+            g_TOWindowEntries[i].drawWidth = v;
+            g_TOWindowEntries[i].frameCount = 10;
+            g_TOWindowEntries[i].frame = 10;
         }
     }
 }
@@ -164,18 +164,18 @@ void TOMoveWindowEntry(int i, int x, int y, int v)
 void TOStartWindowEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
-        if (x == g_TOWindowEntries[i].h2 && y == g_TOWindowEntries[i].h4) {
+        if (x == g_TOWindowEntries[i].x && y == g_TOWindowEntries[i].y) {
             return;
         }
-        g_TOWindowEntries[i].h0 = 1;
-        g_TOWindowEntries[i].h2 = x;
-        g_TOWindowEntries[i].h4 = y;
-        if (g_TOWindowEntries[i].hE == 0) {
-            g_TOWindowEntries[i].h6 = v;
-            g_TOWindowEntries[i].h8 = 0;
-            g_TOWindowEntries[i].hC = v / 14 + 2;
-            g_TOWindowEntries[i].hA = 0;
-            g_TOWindowEntries[i].hE = 1;
+        g_TOWindowEntries[i].active = 1;
+        g_TOWindowEntries[i].x = x;
+        g_TOWindowEntries[i].y = y;
+        if (g_TOWindowEntries[i].keepWidth == 0) {
+            g_TOWindowEntries[i].width = v;
+            g_TOWindowEntries[i].drawWidth = 0;
+            g_TOWindowEntries[i].frameCount = v / 14 + 2;
+            g_TOWindowEntries[i].frame = 0;
+            g_TOWindowEntries[i].keepWidth = 1;
         }
     }
 }
@@ -187,17 +187,17 @@ void TOClearEntry(int i)
     }
 }
 
-CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
+void *TOAddPktWindowEntryBar(int i, void *list)
 {
-    if (g_TOWindowEntries[i].h0 == 0) return list;
+    if (g_TOWindowEntries[i].active == 0) return list;
     {
-        if (g_TOWindowEntries[i].hA < g_TOWindowEntries[i].hC) {
-            g_TOWindowEntries[i].hA++;
+        if (g_TOWindowEntries[i].frame < g_TOWindowEntries[i].frameCount) {
+            g_TOWindowEntries[i].frame++;
         }
-        g_TOWindowEntries[i].h8 = g_TOWindowEntries[i].h6 * RatioSquared(g_TOWindowEntries[i].hA, g_TOWindowEntries[i].hC);
-        list = TOAddPktShapeXY(list, 0xE2, g_TOWindowEntries[i].h2 - 5, g_TOWindowEntries[i].h4);
-        list = TOAddPktShapeXYWHC2(list, 0xE3, g_TOWindowEntries[i].h2 + 11, g_TOWindowEntries[i].h4, g_TOWindowEntries[i].h8 - 11, 0, 0x80808080, 0x80808080);
-        list = TOAddPktShapeXY(list, 0xE4, g_TOWindowEntries[i].h2 + g_TOWindowEntries[i].h8, g_TOWindowEntries[i].h4);
+        g_TOWindowEntries[i].drawWidth = g_TOWindowEntries[i].width * RatioSquared(g_TOWindowEntries[i].frame, g_TOWindowEntries[i].frameCount);
+        list = TOAddPktShapeXY(list, 0xE2, g_TOWindowEntries[i].x - 5, g_TOWindowEntries[i].y);
+        list = TOAddPktShapeXYWHC2(list, 0xE3, g_TOWindowEntries[i].x + 11, g_TOWindowEntries[i].y, g_TOWindowEntries[i].drawWidth - 11, 0, 0x80808080, 0x80808080);
+        list = TOAddPktShapeXY(list, 0xE4, g_TOWindowEntries[i].x + g_TOWindowEntries[i].drawWidth, g_TOWindowEntries[i].y);
     }
     return list;
 }
@@ -206,13 +206,13 @@ CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
 
 void TOMkpWindowEntryBar(int i)
 {
-    if (g_TOWindowEntries[i].h0 != 0) {
-        if (g_TOWindowEntries[i].hA < g_TOWindowEntries[i].hC) {
-            g_TOWindowEntries[i].hA++;
+    if (g_TOWindowEntries[i].active != 0) {
+        if (g_TOWindowEntries[i].frame < g_TOWindowEntries[i].frameCount) {
+            g_TOWindowEntries[i].frame++;
         }
-        g_TOWindowEntries[i].h8 = g_TOWindowEntries[i].h6 * RatioSquared(g_TOWindowEntries[i].hA, g_TOWindowEntries[i].hC);
-        TOMkpShapeXY(0xE2, g_TOWindowEntries[i].h2 - 5, g_TOWindowEntries[i].h4);
-        TOMkpShapeXYWHC2(0xE3, g_TOWindowEntries[i].h2 + 11, g_TOWindowEntries[i].h4, g_TOWindowEntries[i].h8 - 11, 0, 0x80808080, 0x80808080);
-        TOMkpShapeXY(0xE4, g_TOWindowEntries[i].h2 + g_TOWindowEntries[i].h8, g_TOWindowEntries[i].h4);
+        g_TOWindowEntries[i].drawWidth = g_TOWindowEntries[i].width * RatioSquared(g_TOWindowEntries[i].frame, g_TOWindowEntries[i].frameCount);
+        TOMkpShapeXY(0xE2, g_TOWindowEntries[i].x - 5, g_TOWindowEntries[i].y);
+        TOMkpShapeXYWHC2(0xE3, g_TOWindowEntries[i].x + 11, g_TOWindowEntries[i].y, g_TOWindowEntries[i].drawWidth - 11, 0, 0x80808080, 0x80808080);
+        TOMkpShapeXY(0xE4, g_TOWindowEntries[i].x + g_TOWindowEntries[i].drawWidth, g_TOWindowEntries[i].y);
     }
 }

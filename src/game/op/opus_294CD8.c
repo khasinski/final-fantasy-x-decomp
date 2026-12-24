@@ -519,6 +519,7 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
     s32 off = ((u8 *)pc)[2];
     float *dp = OPUS_FLOAT_AT(sub, off);
     s32 val;
+    float range; /* 0x1000: the random range; 0x4000: the upper bound */
 
     switch (op) {
     case 0x0000: {
@@ -528,10 +529,9 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x1000: {
-        register float s __asm__("$f12") = 0.00390625f; /* DEBT(REG): Scale the random range in the argument register f12. */
-        float v = (float)(s16)pc[2];
+        range = (float)(s16)pc[2];
         pc += 3;
-        *dp += op_random(v * s);
+        *dp += op_random(range * 0.00390625f);
         break;
     }
     case 0x2000:
@@ -556,17 +556,15 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         register s32 lo_i __asm__("$3") = (s16)pc[2]; /* DEBT(REG): Load the lower bound in v1 before conversion. */
         float cur = *dp;
         float lo = (float)lo_i;
-        s32 hi_i;
-        register float hi __asm__("$f0"); /* DEBT(REG): Compare the upper bound in f0. */
+
         __asm__(""); /* DEBT(ORDER): Read the current value and lower bound before the upper bound. */
-        hi_i = (s16)pc[3];
-        hi = (float)hi_i;
+        range = (float)(s16)pc[3];
         MIPS_SET_ISA3(); /* DEBT(ORDER): Keep the original MIPS III floating point comparisons. */
         if (cur < lo) {
             cur = lo;
         }
-        if (cur > hi) {
-            cur = hi;
+        if (cur > range) {
+            cur = range;
         }
         MIPS_SET_ISA4(); /* DEBT(ORDER): Restore the translation unit ISA after the clamp. */
         *dp = cur;

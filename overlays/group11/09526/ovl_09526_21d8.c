@@ -2,24 +2,10 @@
 struct Pool;
 #include "ego_objects.h"
 #include "p6_character_group.h"
+#include "jecht_beam.h"
 #include "ovl_resident.h"
 
 /* Jecht Beam: a beam from the eyes of the caster to the first target. */
-
-/* Matrix that spans two points, see EgoMovMat_init. */
-typedef struct BeamSpan {
-    EgoStdMat base;             /* 0x000 */
-    float blend;                /* 0x150 */
-    int horizontal;             /* 0x154 */
-    EgoVec *end;                /* 0x158 */
-    u8 pad15C[4];
-} BeamSpan;
-
-/* Plays the motion of the caster. */
-typedef struct BeamMotion {
-    EgoTask task;
-    int state;                  /* 0x18 20000: at the end */
-} BeamMotion;
 
 typedef struct JechtBeamScene {
     EgoTask task;
@@ -66,10 +52,8 @@ extern EgoPartRes *g_particle_cfg;
 extern int MsGetMotionNum(int);
 
 extern void EgoTgts_init(void *);
-extern void EgoMovMat_init(void *);
 extern void EgoTgts_restore(void *);
 extern void EgoTgts_detach(void *);
-extern void jecht_beam_motion_start(BeamMotion *, EgoChr *);
 
 static __inline__ void ego_tgts_init(EgoTgts *targets, EgoNode *parent, int sourceId, int context, u8 flags)
 {
@@ -94,12 +78,12 @@ static __inline__ void ego_tgts_detach(EgoTgts *targets)
     EgoTgts_detach(&m);
 }
 
-static __inline__ void ego_mov_mat_init(BeamSpan *span, EgoNode *parent, EgoVec *position, EgoVec *scale, EgoVec *end)
+static __inline__ void ego_mov_mat_init(BeamSpan *span, EgoNode *parent, EgoVec *start, EgoVec *scale, EgoVec *end)
 {
-    struct { BeamSpan *span; EgoNode *parent; EgoVec *position, *scale, *end; } m;
+    BeamSpanInit m;
     m.span = span;
     m.parent = parent;
-    m.position = position;
+    m.start = start;
     m.scale = scale;
     m.end = end;
     EgoMovMat_init(&m);

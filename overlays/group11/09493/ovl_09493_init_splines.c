@@ -1,5 +1,4 @@
 #define SPLINE_HEIGHT_JITTER
-#define SCALE_REGISTER "$4"
 #define RENDER_OFFSET 0x190
 #define TRACK_OFFSET 0x11D0
 #define SPLINE_ARRAY 0x1250
@@ -13,7 +12,4 @@
 #define QUEUE_UPDATE effect_task_enqueue
 #define CREATE_UPDATE effect_task_alloc
 #define INIT_TRACK effect_screen_fade_gray_start
-#define OFFSET_VECTOR offset
-#define ROTATED_VECTOR rotated
-#define COLOR_COMPONENT 32
 #include "../../init_splines.inc.c"

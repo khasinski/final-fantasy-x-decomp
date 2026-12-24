@@ -26,6 +26,11 @@ static __inline__ void set_draw(OvlDraw70 *d, void **tex, int *frame, int intens
     d->w14 = *frame;
 }
 
+static __inline__ void scroll(int *offset, int step1, int step2)
+{
+    *offset = *offset + step1 + step2;
+}
+
 void death_fury_draw_glow_model(float f0) {
     Mat4 m0;
     Mat4 m1;
@@ -54,7 +59,7 @@ void death_fury_draw_glow_model(float f0) {
     d.b4D = 0;
     d.b09 = 0;
     d.w10 = g_glow_uv_offset_u;
-    *(volatile int *)&g_glow_uv_offset_u = g_glow_uv_offset_u + g_glow_uv_step_1 + g_glow_uv_step_2;
+    scroll(&g_glow_uv_offset_u, g_glow_uv_step_1, g_glow_uv_step_2);
 
     d.p28 = m2;
     d.p24 = m2;
