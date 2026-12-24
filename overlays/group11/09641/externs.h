@@ -4,12 +4,9 @@
 /* Shared extern declarations for overlay container 09641. */
 extern void *g_PppCurrentHeapMgr;
 extern int g_caster_id;
-extern unsigned char D_01B00D30[];
 extern unsigned char g_precam_task_tag[];
 extern unsigned char g_ego_visit_mark;
-extern unsigned char D_01B00F70[];
 extern unsigned char g_precam_scene_root[];
-extern unsigned char D_01B00FB0[];
 extern unsigned char g_precam_effect_root[];
 extern void Ch_MotionSetHokan(void *, int);
 extern void ego_color_scalar_fade_start(void *);

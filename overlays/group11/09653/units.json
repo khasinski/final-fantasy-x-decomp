@@ -467,20 +467,18 @@
       "-malign-loops=2"
     ],
     "syms": {
-      "D_01B09F00": "0x01B09F00",
-      "D_01B00AC0": "0x01B00AC0",
-      "func_01B110E8": "0x01B110E8",
-      "func_01B10D30": "0x01B10D30",
-      "func_01B10F60": "0x01B10F60",
-      "func_01B10DD8": "0x01B10DD8",
-      "func_01B14B40": "0x01B14B40",
-      "func_01B156A8": "0x01B156A8",
-      "func_01B16360": "0x01B16360",
-      "func_01B163E8": "0x01B163E8",
-      "func_01B11078": "0x01B11078",
-      "func_01B109E8": "0x01B109E8",
-      "g_root_mat": "0x01B00AB0",
-      "g_ego_tgts_class": "0x01B09EF0"
+      "g_ego_tgts_class": "0x01B09F00",
+      "g_root_mat": "0x01B00AC0",
+      "EgoChr_init": "0x01B110E8",
+      "EgoChr_get_pos_thunk": "0x01B10D30",
+      "EgoChr_get_ground_pos_thunk": "0x01B10F60",
+      "ego_chr_get_group_point": "0x01B10DD8",
+      "EgoVec_init": "0x01B14B40",
+      "EgoIVec_init": "0x01B156A8",
+      "EgoStdMat_init": "0x01B16360",
+      "EgoStdMat_visit_thunk": "0x01B163E8",
+      "EgoChr_get_yaw16_thunk": "0x01B11078",
+      "EgoChr_set_org_mtx_thunk": "0x01B109E8"
     },
     "container_layouts": [
       {
@@ -488,18 +486,18 @@
         "text_start": "0x01B0D728",
         "text_end": "0x01B0DBC4",
         "syms": {
-          "D_01B09F00": "0x01B09F00",
-          "D_01B00AC0": "0x01B00AC0",
-          "func_01B110E8": "0x01B110E8",
-          "func_01B10D30": "0x01B10D30",
-          "func_01B10F60": "0x01B10F60",
-          "func_01B10DD8": "0x01B10DD8",
-          "func_01B14B40": "0x01B14B40",
-          "func_01B156A8": "0x01B156A8",
-          "func_01B16360": "0x01B16360",
-          "func_01B163E8": "0x01B163E8",
-          "func_01B11078": "0x01B11078",
-          "func_01B109E8": "0x01B109E8"
+          "g_ego_tgts_class": "0x01B09F00",
+          "g_root_mat": "0x01B00AC0",
+          "EgoChr_init": "0x01B110E8",
+          "EgoChr_get_pos_thunk": "0x01B10D30",
+          "EgoChr_get_ground_pos_thunk": "0x01B10F60",
+          "ego_chr_get_group_point": "0x01B10DD8",
+          "EgoVec_init": "0x01B14B40",
+          "EgoIVec_init": "0x01B156A8",
+          "EgoStdMat_init": "0x01B16360",
+          "EgoStdMat_visit_thunk": "0x01B163E8",
+          "EgoChr_get_yaw16_thunk": "0x01B11078",
+          "EgoChr_set_org_mtx_thunk": "0x01B109E8"
         }
       }
     ]
