@@ -47,18 +47,7 @@ void Ch_ModelSetHide(void *chr, int index, int hide);
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-    float matrix[16];
-    float z;
-    float one;
-
-    pppGetRotMatrixY(matrix, -angle);
-    one = 1.0f;
-    z = 0.0f;
-    out[0] = len;
-    out[2] = z;
-    out[1] = z;
-    out[3] = one;
-    sceVu0ApplyMatrix(out, matrix, out);
+#include "shared/vec_polar_09559_body.inc.c"
 }
 
 #define SHARED_FN scene_screen_flash_draw
@@ -102,26 +91,7 @@ void penance_actor_set_motion(PenanceActor *actor, int motion)
     }
 }
 
-void particle_slot_start_transform(OefParticleSlot *slot, int id,
-    float x, float y, float z, float rx, float ry, float rz,
-    float sx, float sy, float sz)
-{
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(&slot->runtime, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    slot->effect.rotation[0] = (int)rx;
-    slot->effect.rotation[1] = (int)ry;
-    slot->effect.position[0] = x;
-    slot->effect.rotation[2] = (int)rz;
-    slot->effect.position[1] = y;
-    slot->effect.position[2] = z;
-    slot->effect.scale[0] = sx;
-    slot->effect.scale[1] = sy;
-    slot->effect.scale[2] = sz;
-    slot->effect.position[3] = 1.0f;
-    slot->effect.enabled = 1;
-    slot->effect.flag5C = 1;
-    slot->effect.scale[3] = 1.0f;
-}
+#include "oef_slot_start.inc.c"
 
 #define SHARED_FN particle_slot_update_active
 #define SHARED_S1 g_particle_heap_mgr

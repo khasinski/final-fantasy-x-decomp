@@ -4,7 +4,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09752
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B01AF0 (22 functions)
  */
-#include "oef_overlay.h"
+#include "oef_particle_slot.h"
 #include "ffx/mdc_model.h"
 #include "ffx/model_draw_types.h"
 #include "vu0.h"
@@ -45,8 +45,8 @@ extern void *g_sound_cue_1;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_particle_heap_mem[];
 extern u8 g_ppp_packet_mem[];
-extern OefPartObj g_surface_parts[16];
-extern OefPartObj g_final_burst_part;
+extern OefParticleSlot g_surface_parts[16];
+extern OefParticleSlot g_final_burst_part;
 extern int g_effect_frame;
 extern int g_caster_id;
 extern int g_strobe_frames_left;
@@ -124,10 +124,10 @@ void effect_path3_flash_trapezoid(int cur, int start, int in, int hold_end, int 
 #include "shared/func_01B048A8_09559.inc.c"
 #undef SHARED_FN
 
-OefPartObj *particle_slot_pool_alloc(OefPartObj *slot, int count)
+OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
 {
     do {
-        if (slot->enabled == 0) {
+        if (slot->effect.enabled == 0) {
             return slot;
         }
         slot++;
@@ -137,18 +137,7 @@ OefPartObj *particle_slot_pool_alloc(OefPartObj *slot, int count)
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-    float matrix[16];
-    float z;
-    float one;
-
-    pppGetRotMatrixY(matrix, -angle);
-    one = 1.0f;
-    z = 0.0f;
-    out[0] = len;
-    out[2] = z;
-    out[1] = z;
-    out[3] = one;
-    sceVu0ApplyMatrix(out, matrix, out);
+#include "shared/vec_polar_09559_body.inc.c"
 }
 
 void penance_death_cue_resources(void *res)
@@ -288,39 +277,13 @@ int mdc_count_total_vertices(MdcHdr *model)
     return sum;
 }
 
-void particle_slot_start_transform(OefPartObj *part, int id,
-    float x, float y, float z, float rx, float ry, float rz,
-    float sx, float sy, float sz)
-{
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart((struct PppMngFull *)part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    part->rotation[0] = (int)rx;
-    part->rotation[1] = (int)ry;
-    part->position[0] = x;
-    part->rotation[2] = (int)rz;
-    part->position[1] = y;
-    part->position[2] = z;
-    part->scale[0] = sx;
-    part->scale[1] = sy;
-    part->scale[2] = sz;
-    part->position[3] = 1.0f;
-    part->enabled = 1;
-    part->flag5C = 1;
-    part->scale[3] = 1.0f;
-}
+#include "oef_slot_start.inc.c"
 
-void particle_slot_update_active(OefPartObj *part)
-{
-    if (part->enabled != 0) {
-        pppSetMatrix((Slot80 *)part);
-        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        if (_pppRunPart((Slot80 *)part, PARTICLE_STEP_CALLBACKS) != 0) {
-            part->enabled = 0;
-        }
-    }
-}
+#define SHARED_FN particle_slot_update_active
+#define SHARED_S1 g_particle_heap_mgr
+#include "shared/func_01B00B28_09748.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
 
 int penance_death_init(int eff_id)
 {
@@ -347,7 +310,7 @@ int effect_callback08_stub(void)
 int penance_death_update(void)
 {
     u32 frame;
-    OefPartObj *part;
+    OefParticleSlot *part;
     float yaw;
     float random;
     float scale;
@@ -465,7 +428,7 @@ int penance_death_draw(void)
     void *envTexture;
     int i;
     int frame;
-    OefPartObj *part;
+    OefParticleSlot *part;
     float random;
     float unit;
     float frames;
@@ -550,13 +513,13 @@ skip:
     }
     part = g_surface_parts;
     for (i = 16; i != 0; i--, part++) {
-        if (part->enabled != 0) {
+        if (part->effect.enabled != 0) {
             particle_slot_update_active(part);
         }
     }
     particle_slot_update_active(&g_final_burst_part);
     scene_screen_flash_draw(g_effect_frame, 0x172, 1, 12, 255, 255, 255, 0x44);
-    if (g_effect_frame >= 0x173 && g_final_burst_part.enabled == 0) {
+    if (g_effect_frame >= 0x173 && g_final_burst_part.effect.enabled == 0) {
         Ch_TextureSetImageBase(g_caster_actor.actor.handle, -1, -1);
         Ch_TextureSetClutBase(g_caster_actor.actor.handle, -1, -1);
         Ch_ClutDispose(g_caster_actor.actor.handle);

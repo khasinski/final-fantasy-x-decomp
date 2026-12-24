@@ -76,20 +76,9 @@ struct SgDBuffDc;
 struct SgDBuffDc *Sg_GetDBuffDC(s32 *index);
 float frnd(void);
 
-void vec3_from_yaw_len(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, int angle, float len)
 {
-    float matrix[16];
-    float z;
-    float one;
-
-    pppGetRotMatrixY(matrix, -angle);
-    one = 1.0f;
-    z = 0.0f;
-    out[0] = len;
-    out[2] = z;
-    out[1] = z;
-    out[3] = one;
-    sceVu0ApplyMatrix(out, matrix, out);
+#include "shared/vec_polar_09559_body.inc.c"
 }
 
 void vec3_rotate_neg_yaw(float *out, int angle, float *in)
@@ -247,26 +236,7 @@ void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int f
     }
 }
 
-void particle_slot_start_transform(OefParticleSlot *slot, int id,
-    float x, float y, float z, float rx, float ry, float rz,
-    float sx, float sy, float sz)
-{
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(&slot->runtime, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    slot->effect.rotation[0] = (int)rx;
-    slot->effect.rotation[1] = (int)ry;
-    slot->effect.position[0] = x;
-    slot->effect.rotation[2] = (int)rz;
-    slot->effect.position[1] = y;
-    slot->effect.position[2] = z;
-    slot->effect.scale[0] = sx;
-    slot->effect.scale[1] = sy;
-    slot->effect.scale[2] = sz;
-    slot->effect.position[3] = 1.0f;
-    slot->effect.enabled = 1;
-    slot->effect.flag5C = 1;
-    slot->effect.scale[3] = 1.0f;
-}
+#include "oef_slot_start.inc.c"
 
 #define SHARED_FN particle_slot_update_active
 #define SHARED_S1 g_particle_heap_mgr
@@ -330,7 +300,7 @@ void obliteration_get_muzzle_pos(float *out, float len)
 
     Ch_ElemGetPos(g_caster_actor.handle, 0x11, 0, (struct Vec4 *)bone0);
     Ch_ElemGetPos(g_caster_actor.handle, 0x14, 0, (struct Vec4 *)bone1);
-    vec3_from_yaw_len(out, len, g_caster_actor.battleYaw);
+    vec3_from_yaw_len(out, g_caster_actor.battleYaw, len);
     out[0] += (bone0[0] + bone1[0]) * 0.5f;
     out[1] = (bone0[1] + bone1[1]) * 0.5f + 5.0f;
     out[2] += (bone0[2] + bone1[2]) * 0.5f;

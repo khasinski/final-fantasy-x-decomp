@@ -28,30 +28,8 @@ void particle_mgr_free(void *mgr, void *particle);
 void particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 
-void bahamut_summon_wing_trails_task(P8Task *task)
-{
-    float basis[4][4];
-    float pos[4];
-    FadeScene *scene = g_scene_work;
-    ModelTrail *trail;
-    int i;
-
-    sceVu0UnitMatrix(basis);
-    trail = scene->set.trails;
-    basis[0][0] = basis[1][1] = basis[2][2] = 0.3f;
-    for (i = 0; i < 4; i++) {
-        effect_target_get_bone_pos(-1, g_wing_trail_bone_ids[i], 0, pos);
-        if (scene->set.enabled == 0) {
-            if (trail->startColor.rgba[3] >= 2) {
-                trail->startColor.rgba[3]--;
-            } else {
-                trail->startColor.rgba[3] = 0;
-            }
-        }
-        model_trail_draw(trail, basis, pos);
-        trail++;
-    }
-}
+typedef FadeScene BahamutScene;
+#include "bahamut_wing_trails.inc.c"
 
 void bahamut_summon_pause_chr_effects(void)
 {

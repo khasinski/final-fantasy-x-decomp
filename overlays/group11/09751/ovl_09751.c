@@ -4,23 +4,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09751
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B00F08 (14 functions)
  */
-#include "oef_overlay.h"
-
-typedef struct AttachedPart {
-    u8 pad00[8];
-    int currentTime;   /* 0x08 */
-    u8 pad0C[0x12];
-    u16 enabled;       /* 0x1E */
-    u8 pad20[0x20];
-    union {
-        float f[4];
-        u_long128 q;
-    } position;        /* 0x40 */
-    int rotation[3];   /* 0x50 */
-    int flag5C;        /* 0x5C */
-    float scale[4];    /* 0x60 */
-    u8 pad70[0x10];
-} AttachedPart;
+#include "oef_particle_slot.h"
 
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
@@ -31,7 +15,7 @@ extern void *g_sound_cue_0;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_particle_heap_mem[];
 extern u8 g_ppp_packet_mem[];
-extern AttachedPart g_attached_parts[16];
+extern OefParticleSlot g_attached_parts[16];
 extern int g_effect_frame;
 extern int g_caster_id;
 extern PenanceActor g_caster_actor;
@@ -52,10 +36,10 @@ int Sg_GetCurExecFrames(void);
 void Ch_ModelSetHide(void *chr, int index, int hide);
 float frnd(void);
 
-AttachedPart *particle_slot_pool_alloc(AttachedPart *slot, int count)
+OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
 {
     do {
-        if (slot->enabled == 0) {
+        if (slot->effect.enabled == 0) {
             return slot;
         }
         slot++;
@@ -101,39 +85,13 @@ void penance_actor_set_motion(PenanceActor *actor, int motion)
     }
 }
 
-void particle_slot_start_transform(AttachedPart *part, int id,
-    float x, float y, float z, float rx, float ry, float rz,
-    float sx, float sy, float sz)
-{
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart((struct PppMngFull *)part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    part->rotation[0] = (int)rx;
-    part->rotation[1] = (int)ry;
-    part->position.f[0] = x;
-    part->rotation[2] = (int)rz;
-    part->position.f[1] = y;
-    part->position.f[2] = z;
-    part->scale[0] = sx;
-    part->scale[1] = sy;
-    part->scale[2] = sz;
-    part->position.f[3] = 1.0f;
-    part->enabled = 1;
-    part->flag5C = 1;
-    part->scale[3] = 1.0f;
-}
+#include "oef_slot_start.inc.c"
 
-void particle_slot_update_active(AttachedPart *part)
-{
-    if (part->enabled != 0) {
-        pppSetMatrix((Slot80 *)part);
-        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        if (_pppRunPart((Slot80 *)part, PARTICLE_STEP_CALLBACKS) != 0) {
-            part->enabled = 0;
-        }
-    }
-}
+#define SHARED_FN particle_slot_update_active
+#define SHARED_S1 g_particle_heap_mgr
+#include "shared/func_01B00B28_09748.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
 
 int separation_init(int eff_id)
 {
@@ -160,7 +118,7 @@ int effect_callback08_stub(void)
 int separation_update(void)
 {
     unsigned frame;
-    AttachedPart *part;
+    OefParticleSlot *part;
     float yaw;
     float random;
     float scale;
@@ -240,7 +198,7 @@ int separation_draw(void)
 {
     float boneMatrix[16];
     union { float f[4]; u_long128 q; } localPosition;
-    AttachedPart *part;
+    OefParticleSlot *part;
     int i;
 
     if (g_motion_ready == 0) {
@@ -257,11 +215,11 @@ int separation_draw(void)
     part = g_attached_parts;
     Ch_ElemGetMatrix(g_caster_actor.handle, 6, boneMatrix);
     for (; i != 0; i--, part++) {
-        if (part->enabled != 0) {
-            localPosition.q = part->position.q;
-            sceVu0ApplyMatrix(&part->position, boneMatrix, &localPosition);
+        if (part->effect.enabled != 0) {
+            localPosition.q = part->savedPose.position;
+            sceVu0ApplyMatrix(part->effect.position, boneMatrix, &localPosition);
             particle_slot_update_active(part);
-            part->position.q = localPosition.q;
+            part->savedPose.position = localPosition.q;
         }
     }
     if (g_caster_actor.motion == 202 && g_caster_actor.frame == g_caster_actor.endFrame) {
