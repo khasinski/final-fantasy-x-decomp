@@ -60,19 +60,28 @@ u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
     }
     case 0x2000:
     {
-        /* DEBT(REG): keep the packed component pointer in v0 while v1 receives each word. */
-        register const s32 *tex __asm__("$2");
+        const s32 *tex;
+        s32 component;
         op_unit_m(th->mtx);
         op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
         tex = g_part_pointers.data[SHARD_PACKED_COMPONENTS];
         if (o1 != 0) {
-            *p1 = (float)((tex[0] >> 4) & 0xFFF);
+            component = tex[0];
+            component >>= 4;
+            component &= 0xFFF;
+            *p1 = (float)component;
         }
         if (o2 != 0) {
-            *p2 = (float)((tex[1] >> 4) & 0xFFF);
+            component = tex[1];
+            component >>= 4;
+            component &= 0xFFF;
+            *p2 = (float)component;
         }
         if (o3 != 0) {
-            *p3 = (float)((tex[2] >> 4) & 0xFFF);
+            component = tex[2];
+            component >>= 4;
+            component &= 0xFFF;
+            *p3 = (float)component;
         }
         pc += 4;
         break;
