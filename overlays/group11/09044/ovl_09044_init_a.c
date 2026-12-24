@@ -5,7 +5,7 @@ extern HeapCfg *g_particle_cfgs[64];
 extern int g_particle_slot_keys[64];
 extern Slot80 g_particle_slots[64];
 extern HeapMgr g_particle_heap_mgr;
-extern OvlR6Obj *D_0054D5EC;
+extern OvlR6Obj *g_OpusOverlayPool;
 
 /* 0x01B00438: overlay init */
 void opus_ovl_init_debug_direct(OvlR6Obj *th)
@@ -17,10 +17,10 @@ void opus_ovl_init_debug_direct(OvlR6Obj *th)
 
     op_vram_clear(0x3400, 0x800);
     if (g_OpDebugMode != 0) {
-        h = D_2008250.h40;
-        D_2008250.h40 = 0x10;
+        h = g_OpDebugControls.h40;
+        g_OpDebugControls.h40 = 0x10;
         opu_test_data_read(1);
-        D_2008250.h40 = h;
+        g_OpDebugControls.h40 = h;
     }
     th->vt50 = g_overlay_header;
     slot = g_particle_slots;
@@ -42,14 +42,14 @@ void opus_ovl_init_debug_direct(OvlR6Obj *th)
 /* 0x01B00550 */
 void opus_ovl_shutdown(void)
 {
-    D_0054D5EC = 0;
+    g_OpusOverlayPool = 0;
     g_OpRuntimeState.b11 = 0;
     if (g_OpRuntimeState.mirror == 0) {
         return;
     }
-    func_206C3B8(1);
-    func_206C3B8(2);
-    func_206C3B8(0x8003);
+    opd_heap_display_set(1);
+    opd_heap_display_set(2);
+    opd_heap_display_set(0x8003);
 }
 
 /* 0x01B005A0 */

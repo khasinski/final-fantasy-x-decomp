@@ -70,7 +70,7 @@ int opu_code_name_print(void *thread, u16 *pc)
     int low;
     int mid;
     int hi;
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
 
     if (0 && &thread) { /* DEBT(ORDER): Taking the argument address keeps the original stack frame. */
     }
@@ -226,7 +226,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     int idx;
     ScriptSub *sub;
 
-    D_0054D5E8[kind] = obj;
+    g_OpusPools[kind] = obj;
     if (effectKey >= 0) {
         g_OpuLastEffectKey = effectKey;
     }
@@ -316,7 +316,7 @@ extern char g_OpuEtUnitFmt[];
 
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
-    OpusPool *obj = D_0054D5E8[0];
+    OpusPool *obj = g_OpusPools[0];
     int idx;
     ScriptSub *sub;
     s32 *offsets;
@@ -445,7 +445,7 @@ void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a)
 }
 
 void opu_et_oef2_free(struct Oef2Hdr *a) {
-    opu_unit_free_by_oef2(D_0054D5E8[0], a);
+    opu_unit_free_by_oef2(g_OpusPools[0], a);
 }
 
 void opu_unit_free_by_id(OpusPool *obj, int a)
@@ -482,7 +482,7 @@ void opu_unit_free_by_id(OpusPool *obj, int a)
 }
 
 void opu_et_unit_free_by_id(int a) {
-    opu_unit_free_by_id(D_0054D5E8[0], a);
+    opu_unit_free_by_id(g_OpusPools[0], a);
 }
 
 void opu_et_oef2_start(struct Oef2Hdr *a) {
@@ -499,7 +499,7 @@ void op_et_oef2_free(struct Oef2Hdr *a) {
 }
 
 void op_et_ffx_init(struct Oef2Hdr *a) {
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
     struct Oef2Hdr *v = a;
 
     if (g_OpDebugMode != 0 && (hw->h40 & OP_TEST_ENCOUNTER)) {
@@ -520,7 +520,7 @@ void op_et_encount_effect_free(struct Oef2Hdr *unusedEncounter) {
 
 void op_et_battle_init(struct Oef2Hdr *h)
 {
-    HwRegs2008250 *pad = &D_2008250;
+    HwRegs2008250 *pad = &g_OpDebugControls;
 
     op_et_battle_free();
     if (g_OpDebugMode != 0 && (pad->h40 & OP_TEST_BATTLE)) {
@@ -752,8 +752,8 @@ void op_et_battle_effect_init(void) {
     DebugPrintf(g_OpEtBattleEffectInitMsg);
     g_OpBattleEffect = 1;
     op_ovl_effect_free();
-    if (D_0054D5E8[0] != 0) {
-        D_0054D5E8[0]->genkoCounter = 0;
+    if (g_OpusPools[0] != 0) {
+        g_OpusPools[0]->genkoCounter = 0;
     }
 }
 
@@ -786,9 +786,9 @@ void op_ovl_effect_init(void)
     op_oef2_sep_free_all(0xFFFF);
     op_mdc_mem_transfer_cue_free_all();
     EE_PROTO(int (*)(void), opus_clip_off_all_in_battle)();
-    D_00703FF0.bA = 1;
-    D_00703FF0.hC = 0;
-    D_00703FF0.b23 = 0;
+    g_OpSysFlags.bA = 1;
+    g_OpSysFlags.hC = 0;
+    g_OpSysFlags.b23 = 0;
 }
 
 void op_ovl_effect_free(void)
@@ -802,13 +802,13 @@ void op_ovl_effect_free(void)
     op_mdc_mem_transfer_cue_free_all();
     opus_clip_on_all_in_battle();
     TkStopVibrate(7);
-    if (D_00703FF0.b22 == 0) {
+    if (g_OpSysFlags.b22 == 0) {
         op_oef2_sep_free_all(0xFFFF);
     }
-    D_00703FF0.bA = 0;
-    D_00703FF0.hC = 0;
-    D_00703FF0.bE = 0;
-    D_00703FF0.b23 = 0;
+    g_OpSysFlags.bA = 0;
+    g_OpSysFlags.hC = 0;
+    g_OpSysFlags.bE = 0;
+    g_OpSysFlags.b23 = 0;
 }
 
 void op_ovl_effect_forced_free(void) {
@@ -855,7 +855,7 @@ int opus_weapon_index(struct Oef2Hdr *);
 int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
     struct Oef2Hdr *selected = effect;
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
 
     if (g_OpDebugMode != 0) {
         if (selected == 0) {
@@ -1187,7 +1187,7 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
     }
     if (add != 0) {
         if (g_OpDebugMode != 0) {
-            hw = &D_2008250;
+            hw = &g_OpDebugControls;
             if (hw->h40 & OP_TEST_MONSTER) {
                 res = hw->monster.header;
             } else {
@@ -1380,7 +1380,7 @@ void opus_change_chrhd_ffx_to_battle(void)
             } while (j < OP_EXTRA_HANDLES);
         }
     }
-    opus_change_osu_en_by_chr_status(D_0054D5E8[0]);
+    opus_change_osu_en_by_chr_status(g_OpusPools[0]);
     opus_change_eff_status_en();
     opus_change_chr_status_en();
 }
@@ -1405,7 +1405,7 @@ void opus_change_chrhd_battle_to_ffx(void)
             } while (j < OP_EXTRA_HANDLES);
         }
     }
-    opus_change_osu_en_by_chr_status(D_0054D5E8[0]);
+    opus_change_osu_en_by_chr_status(g_OpusPools[0]);
     opus_change_eff_status_en();
     opus_change_chr_status_en();
 }
@@ -1442,13 +1442,13 @@ void op_chr_status_reset_exception(Chr *key) {
 }
 
 void op_chr_status_reset_exception_wrap(Chr *key) {
-    ScriptThread *active = D_0054D5E0;
+    ScriptThread *active = g_OpActiveThread;
 
     if (active != 0 && (sptr)active->pool.slots.subs > 0x1AFFFFF) {
-        D_0054D5E0 = 0;
+        g_OpActiveThread = 0;
     }
     op_chr_status_reset_exception(key);
-    D_0054D5E0 = active;
+    g_OpActiveThread = active;
 }
 
 extern char g_OpEtBindDebugModeFalseMsg[];
@@ -1458,7 +1458,7 @@ extern char g_OpEtBindOnFmt[];
 void op_et_bindeff(Chr *key)
 {
     extern u8 _bind_g_OpEtBindEffOff __asm__("g_OpEtBindEffOff.NON_MATCHING");
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
     int i;
     OpCharacterStatus *e;
     struct Oef2Hdr *h;
@@ -1625,8 +1625,8 @@ int op_et_bindeff_draw_off(Chr *key) {
 void op_et_bindeff_on_all(void) {
     int i;
 
-    if (D_00703FF0.b[5] != 0) {
-        D_00703FF0.b[5] = 0;
+    if (g_OpSysFlags.b[5] != 0) {
+        g_OpSysFlags.b[5] = 0;
         for (i = 0; i < 0xCF; i++) {
             if (owu_chr_status[i].chr != 0) {
                 op_et_bindeff(owu_chr_status[i].chr);
@@ -1638,7 +1638,7 @@ void op_et_bindeff_on_all(void) {
 void op_et_bindeff_off_all(void) {
     int i;
 
-    D_00703FF0.b[5] = 1;
+    g_OpSysFlags.b[5] = 1;
     for (i = 0; i < 0xCF; i++) {
         if (owu_chr_status[i].chr != 0) {
             op_et_bindeff_off(owu_chr_status[i].chr);
@@ -1657,7 +1657,7 @@ void op_et_bindeff2(Chr *key)
 
     if (g_OpEtBindEffOff == 0) {
         h = g_OpEtEncountOef2Hdr;
-        idx = opus_get_resource_index(D_0054D5E8[0], h, 1);
+        idx = opus_get_resource_index(g_OpusPools[0], h, 1);
         if (idx != 0xFF) {
             i = opus_get_chr_status_index(key, 0, 0);
             if (i >= 0) {
@@ -1735,7 +1735,7 @@ void op_et_bindeff2_walk(Chr *key, float *src, int unused1, int unused2)
             if (e > 0) {
                 OpEffectStatus *se = &owu_eff_status[e];
 
-                b = opus_osu_set(D_0054D5E8[0], se->sub, op_oef2_obj_a_get(g_OpEtEncountOef2Hdr, 0, 0x20), 1);
+                b = opus_osu_set(g_OpusPools[0], se->sub, op_oef2_obj_a_get(g_OpEtEncountOef2Hdr, 0, 0x20), 1);
                 if (b != 0) {
                     op_xyz_scale(b->params[1].xyz, src, 16.0f);
                 }
@@ -1793,40 +1793,40 @@ void op_et_bindeff2_water_on(Chr *key) {
 }
 
 void op_et_bind_default_water(void) {
-    D_00703FF0.h20 = (D_00703FF0.h20 & 0xC3FF) | 0x800;
+    g_OpSysFlags.h20 = (g_OpSysFlags.h20 & 0xC3FF) | 0x800;
 }
 
-void func_00299AF8(void) {
-    D_00703FF0.h20 = (D_00703FF0.h20 & 0xC3FF) | 0x800;
+void EtBindDefault_setOnlyBit11(void) {
+    g_OpSysFlags.h20 = (g_OpSysFlags.h20 & 0xC3FF) | 0x800;
 }
 
 void EtBindDefault_setBits10to13(void) {
-    D_00703FF0.h20 |= 0x3C00;
+    g_OpSysFlags.h20 |= 0x3C00;
 }
 
 void op_et_chr_field_mode_update(void) {
-    D_00703FF0.h20 &= 0xF7FF;
+    g_OpSysFlags.h20 &= 0xF7FF;
     op_et_chr_field_mode_save();
 }
 
 void EtBindDefault_setBit11(void) {
-    D_00703FF0.h20 |= 0x800;
+    g_OpSysFlags.h20 |= 0x800;
 }
 
 void EtBindDefault_clearBit12(void) {
-    D_00703FF0.h20 &= 0xEFFF;
+    g_OpSysFlags.h20 &= 0xEFFF;
 }
 
 void EtBindDefault_setBit12(void) {
-    D_00703FF0.h20 |= 0x1000;
+    g_OpSysFlags.h20 |= 0x1000;
 }
 
 void EtBindDefault_clearBit13(void) {
-    D_00703FF0.h20 &= 0xDFFF;
+    g_OpSysFlags.h20 &= 0xDFFF;
 }
 
 void EtBindDefault_setBit13(void) {
-    D_00703FF0.h20 |= 0x2000;
+    g_OpSysFlags.h20 |= 0x2000;
 }
 
 int op_et_bindeff2_ripple_check(Chr *key)
@@ -2142,7 +2142,7 @@ extern char _oeas_g_OpuEndAllOvlTerminateFmt[] __asm__("g_OpuEndAllOvlTerminateF
 
 void opus_end_all_sub(int a)
 {
-    OpusPool *pool = D_0054D5E8[1];
+    OpusPool *pool = g_OpusPools[1];
     OpEffectStatus *e;
     uptr key;
 
@@ -2295,18 +2295,18 @@ int op_get_chr_status_stone(Chr *key) {
     return owu_chr_status[i].statusFlags & OP_STATUS_STONE;
 }
 
-void func_0029A848(void *unused) {
-    D_00703FF0.bE |= 1;
+void op_et_sword_attribute_origin_off(void *unused) {
+    g_OpSysFlags.bE |= 1;
 }
 
-void func_0029A860(void) {
-    D_00703FF0.bE &= 0xFE;
+void op_et_sword_attribute_origin_on(void) {
+    g_OpSysFlags.bE &= 0xFE;
 }
 
-void func_0029A878(void) {
-    D_00703FF0.bE |= 2;
+void op_et_notice3_origin_off(void) {
+    g_OpSysFlags.bE |= 2;
 }
 
-void func_0029A890(void) {
-    D_00703FF0.bE &= 0xFD;
+void op_et_notice3_origin_on(void) {
+    g_OpSysFlags.bE &= 0xFD;
 }

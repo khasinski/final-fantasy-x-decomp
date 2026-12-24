@@ -312,7 +312,7 @@
       "func_002DB6D8": "0x002DB6D8",
       "func_002F8660": "0x002F8660",
       "func_002DBA28": "0x002DBA28",
-      "func_002DA610": "0x002DA610"
+      "sceGsSyncPath": "0x002DA610"
     }
   },
   {
@@ -334,7 +334,7 @@
       "func_002DB6D8": "0x002DB6D8",
       "func_002F8660": "0x002F8660",
       "func_002DBA28": "0x002DBA28",
-      "func_002DA610": "0x002DA610"
+      "sceGsSyncPath": "0x002DA610"
     }
   },
   {
@@ -356,7 +356,7 @@
       "func_002DB6D8": "0x002DB6D8",
       "func_002F8660": "0x002F8660",
       "func_002DBA28": "0x002DBA28",
-      "func_002DA610": "0x002DA610"
+      "sceGsSyncPath": "0x002DA610"
     }
   },
   {
@@ -441,7 +441,7 @@
       "func_002DB6D8": "0x002DB6D8",
       "func_002F8660": "0x002F8660",
       "func_002DBA28": "0x002DBA28",
-      "func_002DA610": "0x002DA610"
+      "sceGsSyncPath": "0x002DA610"
     }
   },
   {

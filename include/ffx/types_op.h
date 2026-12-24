@@ -594,7 +594,7 @@ typedef struct OpTestPaths {
     char data[0x100];
 } OpTestPaths;
 
-/* Shared input and effect test controls at D_2008250. */
+/* Shared input and effect test controls at g_OpDebugControls. */
 typedef struct HwRegs2008250 {
     u8 pad0;
     s8 b1;
@@ -633,7 +633,7 @@ typedef struct HwRegs2008250 {
 
 typedef ListNode ObjTable;
 
-/* D_00703FF0. DEBT(NAME): the members named by letter and offset. */
+/* g_OpSysFlags. DEBT(NAME): the members named by letter and offset. */
 typedef struct SysFlags {
     u8 b[8];
     u8 hasSavedFocus; /* opus_ffxfocus_off, opus_ffxfocus_free */

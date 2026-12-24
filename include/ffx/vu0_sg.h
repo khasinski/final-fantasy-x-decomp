@@ -2,7 +2,7 @@
 #define FFX_VU0_SG_H
 
 /* VU0/MMI loops of the Sg model library (0x1238B0) over indexed vertices. The tables are found through two globals:
- * D_00580E00 holds the address of the positions and D_00580E04 that of the normals, 16 bytes per entry. */
+ * g_SgVtexTable holds the address of the positions and g_SgNormTable that of the normals, 16 bytes per entry. */
 
 #include "vu0.h"
 #include "ffx/chr_cmd.h"
@@ -11,10 +11,10 @@
  * indices += 2 and dst += 3 quadwords (the third is not written). Advances all three operands. Evidence: trapping addi. */
 #if VU0_ASM
 #define VU0_SG_COPY_INDEXED(dst, indices, count) \
-    __asm__ volatile("lui      $15, %%hi(D_00580E00)\n" \
-            "lw       $15, %%lo(D_00580E00)($15)\n" \
-            "lui      $24, %%hi(D_00580E04)\n" \
-            "lw       $24, %%lo(D_00580E04)($24)\n" \
+    __asm__ volatile("lui      $15, %%hi(g_SgVtexTable)\n" \
+            "lw       $15, %%lo(g_SgVtexTable)($15)\n" \
+            "lui      $24, %%hi(g_SgNormTable)\n" \
+            "lw       $24, %%lo(g_SgNormTable)($24)\n" \
             "1:\n" \
             "lhu      $8, 0(%1)\n" \
             "sll      $8, $8, 4\n" \
@@ -38,8 +38,8 @@
 #define VU0_SG_COPY_INDEXED(dst, indices, count) \
     do { \
         u8 *_out = (u8 *)(dst); \
-        const Vu0Vec *_pos = (const Vu0Vec *)D_00580E00; \
-        const Vu0Vec *_nrm = (const Vu0Vec *)D_00580E04; \
+        const Vu0Vec *_pos = (const Vu0Vec *)g_SgVtexTable; \
+        const Vu0Vec *_nrm = (const Vu0Vec *)g_SgNormTable; \
         do { \
             vu0m_copy(_out, &_pos[(indices)[0]]); \
             vu0m_copy(_out + 0x10, &_nrm[(indices)[1]]); \
@@ -55,8 +55,8 @@
  * Evidence: trapping addi, fixed scratch registers. */
 #if VU0_ASM
 #define VU0_SG_PERSPECTIVE_INDEXED(dst, indices, count, stride) \
-    __asm__ volatile("lui      $15, %%hi(D_00580E00)\n" \
-            "lw       $15, %%lo(D_00580E00)($15)\n" \
+    __asm__ volatile("lui      $15, %%hi(g_SgVtexTable)\n" \
+            "lw       $15, %%lo(g_SgVtexTable)($15)\n" \
             "1:\n" \
             "lhu      $8, 0(%1)\n" \
             "addu     %1, %1, %3\n" \
@@ -82,7 +82,7 @@
 #else
 #define VU0_SG_PERSPECTIVE_INDEXED(dst, indices, count, stride) \
     do { \
-        const Vu0Vec *_pos = (const Vu0Vec *)D_00580E00; \
+        const Vu0Vec *_pos = (const Vu0Vec *)g_SgVtexTable; \
         do { \
             Vu0Vec _v = vu0m_load(&_pos[*(const u16 *)(indices)]); \
             _v = vu0m_xform(&vu0_regs.vf[4], _v.f[0], _v.f[1], _v.f[2], _v.f[3]); \

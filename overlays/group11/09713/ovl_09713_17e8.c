@@ -42,6 +42,6 @@ int yu_yevon_s1_tail_genko_update(void)
             effect_debug_error(g_msg_packet_oanm_overflow);
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     return 1;
 }

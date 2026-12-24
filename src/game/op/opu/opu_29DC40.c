@@ -330,7 +330,7 @@ INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vr);
 #else
 #include "../op_vector_c.h"
 
-extern s32 D_00373620[6][4]; /* factors of opu_v_256 */
+extern s32 g_OpVector256OperandScaleTable[6][4]; /* factors of opu_v_256 */
 
 /* Vector number n: position, angle, and their velocities and accelerations */
 static inline float *opuVector(ScriptSub *sub, int n)
@@ -354,7 +354,7 @@ static inline u16 *opuVectorEnd(ScriptThread *th, u16 *pc)
 u16 *opu_v(ScriptThread *th, u16 *pc)
 {
     int n = (th->flags & 0x1FF) - 0x0A;
-    int used = opVectorSet(opuVector(th->sub, n), (s16 *)pc + 1, D_003735C0[n][0], th->flags, 4);
+    int used = opVectorSet(opuVector(th->sub, n), (s16 *)pc + 1, g_OpVectorOperandScaleTable[n][0], th->flags, 4);
 
     return opuVectorEnd(th, pc + 1 + used);
 }
@@ -364,7 +364,7 @@ u16 *opu_v(ScriptThread *th, u16 *pc)
 u16 *opu_v_256(ScriptThread *th, u16 *pc)
 {
     int n = th->flags >> 9 & 7;
-    int used = opVectorSet(opuVector(th->sub, n), (s16 *)pc + 1, D_00373620[n][0], th->flags, 4);
+    int used = opVectorSet(opuVector(th->sub, n), (s16 *)pc + 1, g_OpVector256OperandScaleTable[n][0], th->flags, 4);
 
     return opuVectorEnd(th, pc + 1 + used);
 }
@@ -373,7 +373,7 @@ u16 *opu_v_256(ScriptThread *th, u16 *pc)
 u16 *opu_vr(ScriptThread *th, u16 *pc)
 {
     int n = (th->flags & 0x1FF) - 0xD6;
-    int used = opVectorAdd(opuVector(th->sub, n), (s16 *)pc + 1, D_003735C0[n][0], th->flags, 4, 0);
+    int used = opVectorAdd(opuVector(th->sub, n), (s16 *)pc + 1, g_OpVectorOperandScaleTable[n][0], th->flags, 4, 0);
 
     return opuVectorEnd(th, pc + 1 + used);
 }
@@ -393,7 +393,7 @@ u16 *opu_vran(ScriptThread *th, u16 *pc)
     const s16 *operand = (const s16 *)pc + 1;
     int n = (th->flags & 0x1FF) - 0x12;
     float *v = opuVector(th->sub, n);
-    s32 scale = D_003735C0[n][0];
+    s32 scale = g_OpVectorOperandScaleTable[n][0];
     float random[4];
     u32 seed;
     int used;

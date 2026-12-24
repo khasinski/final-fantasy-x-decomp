@@ -2,6 +2,6 @@
 void MsEffectEndMotion(int,int);
 void munch_target_end_motion_seq(W3Task *t)
 {
- MsEffectEndMotion(D_00313CB0.targets[0],0);
+ MsEffectEndMotion(g_RcefMainCtx.targets[0],0);
  t->flags |= 4;
 }

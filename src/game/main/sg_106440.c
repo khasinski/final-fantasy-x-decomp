@@ -127,7 +127,7 @@ void Sg_LightSetDirXYZ(s32 a, float x, float y, float z)
     Sg_LightSetDir(a, v);
 }
 
-void func_001067E0(s32 a, float x, float y, float z)
+void Sg_LightSetDirXYZ2(s32 a, float x, float y, float z)
 {
     float v[4];
 

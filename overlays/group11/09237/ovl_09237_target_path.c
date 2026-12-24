@@ -11,7 +11,7 @@ extern void bad_breath_seq_play_se0_emit(W3Task *);
 
 void bad_breath_seq_setup_cloud_path_bone119(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
     int targetCount;
     int index;
     float *secondStep;
@@ -26,9 +26,9 @@ void bad_breath_seq_setup_cloud_path_bone119(W3Task *t)
     rcefGetChrPos(caster, 0x119, g_breath_start_pos);
     rcefGetChrMatrixOpt(caster, 0, g_caster_mtx);
     g_breath_end_pos[0] = g_breath_end_pos[1] = g_breath_end_pos[2] = g_breath_end_pos[3] = 0.0f;
-    targetCount = D_00313CB0.target_count;
+    targetCount = g_RcefMainCtx.target_count;
     for (index = 0; index < targetCount; index++) {
-        rcefGetChrPosOpt(D_00313CB0.targets[index], 0, delta);
+        rcefGetChrPosOpt(g_RcefMainCtx.targets[index], 0, delta);
         RC_VEC3_ADD(g_breath_end_pos, g_breath_end_pos, delta);
     }
     count = (float)targetCount;
@@ -55,7 +55,7 @@ void bad_breath_seq_setup_cloud_path_bone119(W3Task *t)
     g_cloud_side_accel_range = 400.0f / (float)((g_cloud_life_frames * g_cloud_life_frames + g_cloud_life_frames) / 2);
     g_cloud_side_accel_min = g_cloud_side_accel_range * -0.5f;
     rcefPlaySeIfCueIdle(2);
-    rcefMainCreateTask(&D_00313CB0, bad_breath_bone119_mouth_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, bad_breath_bone119_mouth_par_task);
     rcefTaskSetSeq(t, bad_breath_seq_play_se0_emit);
     rcefTaskWait(t, 5);
 }

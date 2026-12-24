@@ -35,12 +35,12 @@ void opus_ovl_shutdown(void)
 {
     V6MirrorState *d = &g_OpRuntimeState;
 
-    D_0054D5E8[1] = 0;
+    g_OpusPools[1] = 0;
     d->b11 = 0;
     if (d->mirror != 0) {
-        func_206C3B8(1);
-        func_206C3B8(2);
-        func_206C3B8(0x8003);
+        opd_heap_display_set(1);
+        opd_heap_display_set(2);
+        opd_heap_display_set(0x8003);
     }
 }
 
@@ -66,7 +66,7 @@ void effect_callback3c_stub(void)
 
 void opus_ovl_run_post(void)
 {
-    OvlR6Obj *o = D_0054D5E8[1];
+    OvlR6Obj *o = g_OpusPools[1];
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
     if (o != 0) {

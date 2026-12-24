@@ -144,7 +144,7 @@ s32 TkSyncV(s32 a)
     } while (s1 == s0);
     s0--;
     g_TkGsCsrSaved = g_TkGsCsrLatest;
-    func_002D41E0();
+    TkSyncVStub();
     TkSyncVDI();
     g_TkSyncVCounter = 1;
     TkSyncVEI();

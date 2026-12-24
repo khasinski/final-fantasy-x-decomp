@@ -37,5 +37,5 @@ void effect_gs_set_test_tex1_zbuf_clamp_nowait(void) {
     p->d[1] = 0x8ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

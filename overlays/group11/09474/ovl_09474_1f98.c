@@ -52,7 +52,7 @@ void yojimbo_summon_init_state(void) {
 
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
-    func_0029A878();
+    op_et_notice3_origin_off();
 
     *(s32 *)(s + 0xEDC) = 0;
     *(float *)(s + 0xEC8) = v1[1];

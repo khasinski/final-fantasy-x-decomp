@@ -7,7 +7,7 @@
 
 void TexAnim_StartOld(int a0, int a1, int a2)
 {
-    TexAnimSlot *r = &D_0078D898[a0];
+    TexAnimSlot *r = &g_TexAnimSlots[a0];
 
     if (r->header != 0) {
         TexAnimChannel *ent = &((TexAnimWorkOld *)r->work)->ent[a1];
@@ -44,7 +44,7 @@ typedef struct {
 
 void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
 {
-    TaFileHdrOld *hdr = (TaFileHdrOld *)D_0078D898[idx].header;
+    TaFileHdrOld *hdr = (TaFileHdrOld *)g_TexAnimSlots[idx].header;
     TexAnimWorkOld *w;
     TexAnimChannel *ent;
     int i;
@@ -52,8 +52,8 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
     int cnt;
 
     w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), 10, g_TexAnimOldSrcFileName, 0x69);
-    D_0078D898[idx].work = w;
-    D_0078D898[idx].animation = 0;
+    g_TexAnimSlots[idx].work = w;
+    g_TexAnimSlots[idx].animation = 0;
     ent = w->ent;
     for (i = 7; i >= 0; i--, ent++) {
         ent->keyIndex = 0;
@@ -133,7 +133,7 @@ void chr_texanim_main_sub_old(int idx)
     TexAnimKey *key;
     TexAnimTexture *tex;
 
-    r = &D_0078D898[idx];
+    r = &g_TexAnimSlots[idx];
     hdr = r->header;
     if (hdr == 0) {
         return;
@@ -293,7 +293,7 @@ u32 *setLoadImageTagsTexAnim(u32 *tag, u32 *data, u32 x, u32 y, int w, int h, in
 
 sptr chr_texanim_draw_sub_old(int index, sptr value)
 {
-    TexAnimSlot *r = &D_0078D898[index];
+    TexAnimSlot *r = &g_TexAnimSlots[index];
     TexAnimWorkOld *w;
     int i;
 
@@ -334,8 +334,8 @@ void chr_texanim_memory_move_old(ChrParamSub *sub, int idx)
     TexAnimWorkOld *w;
     int i = 0;
 
-    D_0078D898[idx].header = DISC_PTR(TexAnimHeader, sub->animation);
-    w = D_0078D898[idx].work;
+    g_TexAnimSlots[idx].header = DISC_PTR(TexAnimHeader, sub->animation);
+    w = g_TexAnimSlots[idx].work;
     if (sub->imageCount != 0) {
         do {
             w->images[i].w = CHR_TEX_IMAGES(sub)[i].data;
@@ -346,7 +346,7 @@ void chr_texanim_memory_move_old(ChrParamSub *sub, int idx)
 
 void tex_anim_pos_set_old(int a0, int a1, int a2)
 {
-    TexAnimSlot *r = &D_0078D898[a0];
+    TexAnimSlot *r = &g_TexAnimSlots[a0];
 
     if (r->header != 0) {
         TexAnimWorkOld *w = r->work;
@@ -392,7 +392,7 @@ void tex_anim_no_set_old(int i, int mode, int v)
     int n;
 
     if (mode == 4) {
-        r = &D_0078D898[i];
+        r = &g_TexAnimSlots[i];
         if (r->header != 0) {
             r->animation = v;
             s = ((TexAnimWorkOld *)r->work)->ent;

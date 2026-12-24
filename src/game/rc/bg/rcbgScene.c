@@ -304,7 +304,7 @@ void rcbgSceneDrawLayerSorted(RcbgScene *p, int a1, int a2)
     }
 }
 
-int func_001999A0(void);
+int rcbgSceneForceChadistStub(void);
 
 void rcbgSceneSetChadist(RcbgScene *p)
 {
@@ -312,12 +312,12 @@ void rcbgSceneSetChadist(RcbgScene *p)
     Chr *chr;
     RcbgPre *core;
 
-    if (p->i10C != 0 || func_001999A0() != 0) {
+    if (p->i10C != 0 || rcbgSceneForceChadistStub() != 0) {
         chr = Sg_GetPlayer();
         if (chr != 0) {
             Ch_GetPos(chr, &v[0], &v[1], &v[2]);
             v[3] = 1.0f;
-            sceVu0ApplyMatrix(v, D_003142A0, v);
+            sceVu0ApplyMatrix(v, ms_camera_matrix, v);
             p->f108 = (v[2] / v[3]) * 0.1f;
         } else {
             p->f108 = 98.0f;
@@ -329,7 +329,7 @@ void rcbgSceneSetChadist(RcbgScene *p)
     core->w10 = 0;
 }
 
-int func_001999A0(void)
+int rcbgSceneForceChadistStub(void)
 {
     return 0;
 }

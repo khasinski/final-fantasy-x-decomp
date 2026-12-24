@@ -20,7 +20,7 @@ void rcef_kick_par_fade_in_task(W3Task *t)
     o->rgba[1] = 1.0f;
     o->rgba[3] = 0.0f;
     o->rgba_vel[3] = 1.0f / (float)(g_breath_travel_frames / 4);
-    rcefMainKickPar(&D_00313CB0, o, 0, 3);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, rcef_kick_par_fade_out_task);
     rcefTaskWait(t, g_breath_travel_frames / 4);
 }
@@ -73,7 +73,7 @@ void rcef_spark_child_spawn_task(W3Task *t)
     o->rgba_vel[1] = 0.0f;
     o->rgba_vel[2] = 0.0f;
     o->rgba_vel[3] = -0.05f;
-    rcefObjAnimeStart(&D_00313CB0, o, 1);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 1);
     rcefTaskSetSeq(t, aqua_breath_task_end_seq);
     rcefTaskWait(t, 20);
 }

@@ -31,9 +31,9 @@ void bad_breath_seq_emit_clouds_loop(W3Task *t)
         rcefTaskSetSeq(t, bad_breath_seq_apply_all_damage_wait);
         rcefTaskWait(t, g_cloud_life_frames - 0x23);
     } else {
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
         g_emit_frame++;
     }
 }
@@ -44,9 +44,9 @@ void bad_breath_seq_apply_all_damage_wait(W3Task *t)
     W3Task *r;
 
     rcefPlaySe(1);
-    for (i = 0; i < D_00313CB0.target_count; i++) {
-        rcefSetDamage(D_00313CB0.targets[i], 0);
-        r = RcefStartTask(&D_00313CB0, bad_breath_target_hit_par_task);
+    for (i = 0; i < g_RcefMainCtx.target_count; i++) {
+        rcefSetDamage(g_RcefMainCtx.targets[i], 0);
+        r = RcefStartTask(&g_RcefMainCtx, bad_breath_target_hit_par_task);
         r->frame[r->sp].count = i;
     }
     rcefTaskSetSeq(t, rcef_seq_reset_caster_wait_sound);
@@ -69,7 +69,7 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 0x119);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 0x119);
     rcefObjSetMode(o, 0x10);
     o->pos[0] = 0;
     o->pos[1] = 0;
@@ -79,7 +79,7 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
     o->scale[0] = 0.5f;
     o->scale[1] = 0.5f;
     o->scale[2] = 0.5f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }

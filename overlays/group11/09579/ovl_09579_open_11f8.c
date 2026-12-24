@@ -22,7 +22,7 @@ void rcef_dual_ring_emitter_task(W3Task *t)
     }
     ang = g_sweep_angle_max;
     for (i = 0; i < 2; i++) {
-        RcefObj *o = rcefMainCreateTask(&D_00313CB0, rcef_spark_trail_parent_task_thunk);
+        RcefObj *o = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
         aqua_breath_ring_particle_spawn(o, ang, i, 2);
     }
     g_breath_frame++;
@@ -40,7 +40,7 @@ void rcef_spark_trail_parent_task(W3Task *t)
     alpha = g_breath_alpha * 0.4f;
     cnt = t->frame[t->sp].count;
     if ((rand() & 0xF) == 0) {
-        W3Task *c = RcefStartTask(&D_00313CB0, rcef_spark_child_spawn_task);
+        W3Task *c = RcefStartTask(&g_RcefMainCtx, rcef_spark_child_spawn_task);
         c->frame[c->sp].count = (sptr)t;
     }
     cnt++;

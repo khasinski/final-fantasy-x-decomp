@@ -120,10 +120,10 @@ void pppPointSpawnWorldStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
     w->delay--;
 }
 
-void func_0026B648(void) {
+void pppEmptyStep1(void) {
 }
 
-void func_0026B650(void) {
+void pppEmptyStep2(void) {
 }
 
 void pppPointSpawnLocalInit(ScriptWork *base, T6_PrEnt *ctx) {

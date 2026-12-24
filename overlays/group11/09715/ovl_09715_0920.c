@@ -18,7 +18,7 @@ void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1)
     DmaChannel *ch;
     SprQword *p;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (SprQword *)0x70000000;
@@ -35,7 +35,7 @@ void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1)
     p->d[0] = 0x0000008000000044ULL;
     p->d[1] = 0x42ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (SprQword *)0x70000000;
     p->q = 0;
@@ -60,7 +60,7 @@ void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1)
     p->w[2] = 0;
     p->w[3] = 0;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (SprQword *)0x70000000;
     p->q = 0;
@@ -73,7 +73,7 @@ void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1)
     p->d[0] = g_GsEnvTestEntry.d[0];
     p->d[1] = 0x47ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
 }

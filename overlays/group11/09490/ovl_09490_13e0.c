@@ -3,7 +3,7 @@
 #include "ffx/oef2.h"
 
 #include "ovl_resident.h"
-extern u32 D_00307F2C;
+extern u32 g_SgFrameCount;
 extern Oef2Hdr g_effect_oef2_data;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
@@ -37,7 +37,7 @@ void reels_elem_spawn_fire_particles(float *pos) {
     p->life = 0x20;
     p->colorDuration = 0x20;
 
-    if ((D_00307F2C & 3) == 0) {
+    if ((g_SgFrameCount & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p != 0) {
             tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 8);

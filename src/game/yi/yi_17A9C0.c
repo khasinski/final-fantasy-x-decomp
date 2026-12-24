@@ -465,7 +465,7 @@ void yiSendFrameRegsPacket(void) {
     DMA_SET_NORMAL_MODE(temp_2_2);
     FlushCache(0);
     sceDmaSendN(temp_2_2, g_YiFrameGifPacket, 5);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void yiLoadVramImage(YiRenderWork *ctx, void *tex, void *p);
@@ -483,7 +483,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
     u32 curIdx;
 
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     hdr = (u32 *)data;
     data += 0x40;
     if (hdr[0] != 0x214365) {
@@ -556,7 +556,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             yiTexHeaderLoad(tex, (YiTexHeaderChunk *)data);
             data += 0x40;
             Sg_MFIFOSync();
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             if (tex->psm == 0x14) {
                 sceGsSetDefLoadImage(&gs_ctx, (s16)tex->bp, (s16)(tex->tbw >> 1), 0, 0, 0, (s16)(tex->w >> 1), (s16)(tex->h >> 2));
                 info[2] = tex->tbw >> 1;
@@ -581,7 +581,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             if (tex->bp >= 0x3C00) {
                 yiLoadVramImage(ctx, tex, data);
             } else {
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 FlushCache(0);
                 sceGsExecLoadImage(&gs_ctx, data);
             }
@@ -1111,11 +1111,11 @@ void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     DMA_SET_NORMAL_MODE(ch);
     FlushCache(0);
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSync(ch, 0, 0x100);
     sceDmaSendN(ch, start, qwc);
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     p[0] = 0x06000000;
     p[1] = 0;
     p[2] = 0;
@@ -1128,11 +1128,11 @@ void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     DMA_SET_NORMAL_MODE(ch);
     FlushCache(0);
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSync(ch, 0, 0x100);
     sceDmaSendN(ch, pkt, ((u8 *)p - (u8 *)pkt) >> 4);
     Sg_MFIFOSync();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 
@@ -1154,7 +1154,7 @@ void yiExecStoreImage(const GsStoreImage *packet, void *a1)
 
     u8 *csr = (u8 *)0x12001000;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     *csr &= 0xFD;
     p = g_YiGsReadbackPacket;
     ch = sceDmaGetChan(2);
@@ -1220,7 +1220,7 @@ wait_finish:
     FlushCache(0);
     sceDmaSendN(ch, p, 2);
     sceDmaSync(ch, 0, 0x100);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
 }
 
@@ -1295,7 +1295,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)(ctx->res[i].tbw >> 1), 0, 0, 0, (s16)(ctx->res[i].w >> 1), (s16)(ctx->res[i].h >> 2));
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             FlushCache(0);
             break;
         case 0x2C: {
@@ -1304,7 +1304,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             FlushCache(0);
             for (j = 0; j < size; j++) {
                 u8 lo = buf[j * 8 + 3] >> 4;
@@ -1321,7 +1321,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             FlushCache(0);
             for (j = 0; j < size; j++) {
                 buf[j] = (buf[j * 8 + 3] & 0xF) | (buf[j * 8 + 7] << 4);
@@ -1335,7 +1335,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, (s16)ctx->res[i].psm, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             FlushCache(0);
             break;
         }

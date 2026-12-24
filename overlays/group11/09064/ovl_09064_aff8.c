@@ -11,7 +11,7 @@ extern void op_oef2_tex_clut_cue_trans(int);
 
 void scan_before_wot_draw_cb(void *arg0, void *arg1) {
     g_pppPacketPtr = g_ppp_packet_buf;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     timed_effect_ring_update(g_scan_blur_tt_scene);

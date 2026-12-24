@@ -31,14 +31,14 @@ void rcef_seq_ready_wait_motion(W3Task *t)
 void rcef_seq_spawn_target_par_darken(W3Task *t)
 {
     rcefColorSet(0, 0, 0, 64, 15);
-    rcefMainCreateTask(&D_00313CB0, rcef_par_target_opt3_mode40_scale01);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_par_target_opt3_mode40_scale01);
     rcefTaskSetSeq(t, rcef_seq_apply_damage_wait_only);
     rcefTaskWait(t, 30);
 }
 
 void rcef_seq_apply_damage_wait_only(W3Task *t)
 {
-    rcefSetDamage(D_00313E50, 0);
+    rcefSetDamage(g_RcefMainFirstTarget, 0);
     rcefTaskSetSeq(t, rcef_seq_restore_color_wait);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
@@ -65,44 +65,44 @@ void rcef_par_target_opt3_mode40_scale01(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 3);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 3);
     rcefObjSetMode(o, 0x40);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.1f;
     o->scale[3] = 0;
     rcefPlaySe(0);
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, rcef_seq_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_seq_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 

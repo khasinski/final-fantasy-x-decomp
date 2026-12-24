@@ -934,17 +934,17 @@ void opus_map_rgba_free(void)
 }
 
 void opus_map_back_color_restore(void) {
-    if (D_00703FF0.hasSavedBackColor) {
-        yiSetBackColor(D_00703FF0.savedBackColor);
-        D_00703FF0.hasSavedBackColor = 0;
+    if (g_OpSysFlags.hasSavedBackColor) {
+        yiSetBackColor(g_OpSysFlags.savedBackColor);
+        g_OpSysFlags.hasSavedBackColor = 0;
     }
 }
 
 void opus_map_back_color_set(const float *rgba) {
     s32 sp[4];
-    if (D_00703FF0.hasSavedBackColor == 0) {
-        D_00703FF0.hasSavedBackColor = 1;
-        yiGetBackColor(D_00703FF0.savedBackColor);
+    if (g_OpSysFlags.hasSavedBackColor == 0) {
+        g_OpSysFlags.hasSavedBackColor = 1;
+        yiGetBackColor(g_OpSysFlags.savedBackColor);
     }
     sp[0] = (s32)rgba[0];
     sp[1] = (s32)rgba[1];

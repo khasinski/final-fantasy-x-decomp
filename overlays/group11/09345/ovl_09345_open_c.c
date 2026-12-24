@@ -22,7 +22,7 @@ void all_attack_impact_blast_seq(W3Task *t);
 void all_attack_upper_muzzle_glow_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    RcefMainCtx *c = &D_00313CB0;
+    RcefMainCtx *c = &g_RcefMainCtx;
 
     rcefObjAttachChr(o, c->caster, 0x18);
     o->pos[0] = 0.0f;
@@ -45,7 +45,7 @@ void all_attack_upper_muzzle_glow_seq(W3Task *t)
 void all_attack_lower_muzzle_glow_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    RcefMainCtx *c = &D_00313CB0;
+    RcefMainCtx *c = &g_RcefMainCtx;
 
     rcefObjAttachChr(o, c->caster, 0x25);
     o->pos[0] = 0.0f;
@@ -63,7 +63,7 @@ void all_attack_lower_muzzle_glow_seq(W3Task *t)
 
 void all_attack_spawn_muzzle_pair_seq(W3Task *t)
 {
-    RcefMainCtx *c = &D_00313CB0;
+    RcefMainCtx *c = &g_RcefMainCtx;
 
     rcefMainCreateTask(c, all_attack_upper_muzzle_burst_seq);
     rcefMainCreateTask(c, all_attack_lower_muzzle_burst_seq);
@@ -73,7 +73,7 @@ void all_attack_spawn_muzzle_pair_seq(W3Task *t)
 void all_attack_upper_muzzle_burst_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    RcefMainCtx *c = &D_00313CB0;
+    RcefMainCtx *c = &g_RcefMainCtx;
 
     rcefObjAttachChr(o, c->caster, 0x18);
     o->pos[0] = 0.0f;
@@ -96,7 +96,7 @@ void all_attack_upper_muzzle_burst_seq(W3Task *t)
 void all_attack_lower_muzzle_burst_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    RcefMainCtx *c = &D_00313CB0;
+    RcefMainCtx *c = &g_RcefMainCtx;
 
     rcefObjAttachChr(o, c->caster, 0x25);
     o->pos[0] = 0.0f;
@@ -145,7 +145,7 @@ void all_attack_projectile_launch_seq(W3Task *t)
     o->scale[1] = 0.06f;
     o->scale[2] = 0.06f;
     o->scale[3] = z;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, all_attack_projectile_impact_seq);
     rcefTaskWait(t, 20);
 }
@@ -158,9 +158,9 @@ void all_attack_projectile_impact_seq(W3Task *t)
     float *p;
 
     if (idx & 1) {
-        o = rcefMainCreateTask(&D_00313CB0, all_attack_impact_blast_seq);
+        o = rcefMainCreateTask(&g_RcefMainCtx, all_attack_impact_blast_seq);
     } else {
-        o = rcefMainCreateTask(&D_00313CB0, all_attack_impact_blast_se_seq);
+        o = rcefMainCreateTask(&g_RcefMainCtx, all_attack_impact_blast_se_seq);
     }
     ang = rcefGetChrDir(g_volley_target_ids[idx / 2]);
     p = g_projectile_landing_positions[idx];
@@ -185,7 +185,7 @@ void all_attack_impact_blast_se_seq(W3Task *t)
     o->scale[1] = 0.05f;
     o->scale[2] = 0.05f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, all_attack_impact_se_wait_seq);
     rcefTaskWait(t, 9);
 }

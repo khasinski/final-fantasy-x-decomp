@@ -27,7 +27,7 @@ void effect_camera_draw_debug_marker(void) {
     int i;
     if (!g_camera_marker_enabled)
         return;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     channel = sceDmaGetChan(2);
     effect_copy_screen_camera_mtx(projection, view);
     actor = scene_camera_get_slot(-1);
@@ -87,7 +87,7 @@ void effect_camera_draw_debug_marker(void) {
         }
         if (!sceVu0ClipScreen3(p0, p1, p2)) {
             sceDmaSend(channel, (void *)0xF0000000U);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
         }
     }
 }

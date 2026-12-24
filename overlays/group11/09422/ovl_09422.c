@@ -31,21 +31,21 @@ void rcef_seq_ready_wait_motion(W3Task *t)
 
 void break_seq_spawn_petrify_par1(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, rcef_par_target_opt0_scale005_se0);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_par_target_opt0_scale005_se0);
     rcefTaskSetSeq(t, break_seq_spawn_petrify_par2);
     rcefTaskWait(t, 15);
 }
 
 void break_seq_spawn_petrify_par2(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, rcef_par_target_opt0_par1_scale01);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_par_target_opt0_par1_scale01);
     rcefTaskSetSeq(t, rcef_seq_ms_damage_wait_only);
     rcefTaskWait(t, 5);
 }
 
 void rcef_seq_ms_damage_wait_only(W3Task *t)
 {
-    MsSetDamage(D_00313CB0.eff_id, D_00313CB0.targets[0], 0);
+    MsSetDamage(g_RcefMainCtx.eff_id, g_RcefMainCtx.targets[0], 0);
     rcefTaskSetSeq(t, rcef_seq_reset_caster_motion);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
@@ -65,11 +65,11 @@ void rcef_par_target_opt0_scale005_se0(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 0);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.05f;
     o->scale[3] = 0;
     rcefPlaySe(0);
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -78,42 +78,42 @@ void rcef_par_target_opt0_par1_scale01(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 0);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 0);
     o->scale[2] = o->scale[1] = o->scale[0] = 0.1f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, rcef_seq_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, rcef_seq_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
