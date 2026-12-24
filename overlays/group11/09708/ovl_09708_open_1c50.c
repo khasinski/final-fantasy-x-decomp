@@ -5,7 +5,7 @@
 extern T6_PrOps g_particle_prop_ops;
 extern u8 g_effect_timeline;
 extern u8 g_dive_effect_timeline;
-extern void *g_particle_heap_buf;
+extern u8 *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern int g_effect_id;
 extern void *g_effect_oef2;
@@ -31,7 +31,7 @@ int macalania_spring1_effect_init(int effectId)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;
-    g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
     g_effect_oef2 = &g_effect_oef2_data;
     g_effect_id = effectId;
     op_oef2_set2(g_effect_oef2);

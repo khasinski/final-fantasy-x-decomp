@@ -1,18 +1,9 @@
 /* Group 11 effect 09614 (summon of Dark Ixion): start of the effect. */
 #include "p8_particle_setup.h"
 #include "../../ego_init.h"
+#include "../../debris_particle.h"
 
 #include "ovl_resident.h"
-
-/* The particles of random_particle_update.inc.c (Particle there). */
-typedef struct DebrisParticle {
-    float velocity[4];
-    float acceleration[4];
-    u16 age;
-    u8 state;                   /* 0x22 0: free */
-    u8 pad23;
-    int spin[3];
-} DebrisParticle;
 
 extern u8 g_refract_cache_and_packet_mem[];
 extern void *g_packet_buf_start;
