@@ -24,8 +24,6 @@ void blender_draw_uv_overlay(void)
             g_uv_overlay_stage_frames_left--;
             alpha = ((n - g_uv_overlay_stage_frames_left) * 128) / n;
             if (g_uv_overlay_stage_frames_left == 0) {
-                /* DEBT(FAKE): Clobber $16 so the timer reload uses the retail register allocation. */
-                __asm__("" : : : "$16");
                 g_uv_overlay_stage_frames_left = n;
                 g_uv_overlay_stage++;
             }

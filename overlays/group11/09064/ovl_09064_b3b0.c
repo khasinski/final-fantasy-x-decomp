@@ -4,7 +4,8 @@ extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_scan_parts[];
 
-void scan_reticle_part_init(Slot80 *p) {
+/* Declared as returning a value but has no return statement: the compiler then keeps v0 busy at the end. */
+s32 scan_reticle_part_init(Slot80 *p) {
     int idx = p - g_scan_parts;
     if (idx == 0) {
         HeapCfg *cfg = g_particle_cfg;
@@ -21,7 +22,6 @@ void scan_reticle_part_init(Slot80 *p) {
         *slot = env;
         _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
     }
-    p->pose.angles[3] = 1;
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.w = 1.0f;
@@ -33,6 +33,5 @@ void scan_reticle_part_init(Slot80 *p) {
     p->pose.scale[0] = 0.13197001f;
     p->pose.scale[1] = 0.13197001f;
     p->pose.scale[2] = 0.13197001f;
-    /* DEBT(ORDER): Keep p->pose.angles[3] live across this instruction boundary. */
-    __asm__("" : "+m"(p->pose.angles[3]));
+    p->pose.angles[3] = 1;
 }
