@@ -97,11 +97,11 @@ typedef struct UiPrim {
 
 extern s32 g_TkMenuSceneOffsetX; /* screen offset x */
 extern s32 g_TkMenuSceneOffsetY; /* screen offset y */
-void TOSeqDrawRect(UiPrim *p);
-void TOMkpUiPrimLine(UiPrim *p);
-void TOMakePktSeqPrimLayout(UiPrim *p);
-void TOMakePktSeqPrimMes(UiPrim *p);
-void TOMakePktSeqPrimFunc(UiPrim *p);
+void TOSeqDrawRect(UiPrim *prim);
+void TOMkpUiPrimLine(UiPrim *prim);
+void TOMakePktSeqPrimLayout(UiPrim *prim);
+void TOMakePktSeqPrimMes(UiPrim *prim);
+void TOMakePktSeqPrimFunc(UiPrim *prim);
 
 /* group of animation tracks: count, then the tracks */
 typedef struct MenuTrackGroup {
@@ -174,7 +174,7 @@ void TOMkpButtonIcon(int id, int x, int y);
 /* GS image upload packet: GIF tag + BITBLTBUF/TRXPOS/TRXREG/TRXDIR (A+D), then the IMAGE tag */
 extern u64 g_TOGsCopyPacket[24];
 
-int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int leftId, int rightId, int x, int y, int w, u32 leftColor, u32 rightColor);
 
 extern char g_TOMeswinSrcFileName[];
 void TODVDFileRead(int group, int id, void *buf);

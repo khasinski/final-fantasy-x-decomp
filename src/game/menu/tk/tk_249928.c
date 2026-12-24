@@ -10,6 +10,7 @@
 #include "ffx/menu_aeon.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
+#include "ffx/op_pad.h"
 
 typedef struct {
     s8 c[2];
@@ -165,7 +166,7 @@ again:
     case 4:
         *state = 5;
     case 5:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (TkMenuMainGetOptionEnabled(g_TkMenuMainOptionCursor) != 0) {
                 SndSepPlaySimple(0x80000001);
                 if (TkMenuMainGetOptionMenu(g_TkMenuMainOptionCursor) == 6) {
@@ -184,21 +185,21 @@ again:
                     *state = 6;
                     break;
                 }
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             } else {
                 SndSepPlaySimple(0x80000003);
             }
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *state = 0x23;
-        } else if (rep & 0x1000) {
+        } else if (rep & OP_PAD_UP) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             g_TkMenuMainOptionCursor--;
             if (g_TkMenuMainOptionCursor < 0) {
                 g_TkMenuMainOptionCursor = TkMenuMainGetMaxOptions() - 1;
             }
             TkMenuSetHelpMessage(TkMenuMainHelp(TkMenuMainGetOptionMenu(g_TkMenuMainOptionCursor)));
-        } else if (rep & 0x4000) {
+        } else if (rep & OP_PAD_DOWN) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             g_TkMenuMainOptionCursor++;
             if (g_TkMenuMainOptionCursor >= TkMenuMainGetMaxOptions()) {
@@ -211,21 +212,21 @@ again:
         g_TkMenuMainCursorPlayer = TkMenuGetCurrentPlayer();
         *state = 7;
     case 7:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (TkMenuGetCurrentPlayerPos() < TkMenuGetPlayerListMax()) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
                 st = TkMenuMainOpenSelected(state);
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SndSepPlaySimple(0x80000003);
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *state = 8;
         } else if (TkMenuGetPlayerListMax2() >= 2) {
-            if (rep & 0x1000) {
+            if (rep & OP_PAD_UP) {
                 SndSepPlaySimple(0x80000001);
                 TkMenuSetPrevPlayer2();
-            } else if (rep & 0x4000) {
+            } else if (rep & OP_PAD_DOWN) {
                 SndSepPlaySimple(0x80000001);
                 TkMenuSetNextPlayer2();
             } else {
@@ -256,23 +257,23 @@ again:
         *state = 0xE;
         break;
     case 14:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (MsGetSavePlyJoin(TkMenuGetPlayerFromIndex2(g_TkMenuMainSwapRows[0])) != 0) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
                 *state = 0x11;
             } else {
                 SndSepPlaySimple(0x80000003);
             }
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *state = 0xF;
-        } else if (rep & 0x4000) {
+        } else if (rep & OP_PAD_DOWN) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             g_TkMenuMainSwapRows[0]++;
             if (g_TkMenuMainSwapRows[0] >= TkMenuGetPlayerListMax2()) {
                 g_TkMenuMainSwapRows[0] = 0;
             }
-        } else if (rep & 0x1000) {
+        } else if (rep & OP_PAD_UP) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             g_TkMenuMainSwapRows[0]--;
             if (g_TkMenuMainSwapRows[0] < 0) {
@@ -297,7 +298,7 @@ again:
     case 19:
         *state = 0x14;
     case 20:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (g_TkMenuMainSwapRows[0] != g_TkMenuMainSwapRows[1] &&
                 MsGetSavePlyJoin(TkMenuGetPlayerFromIndex2(g_TkMenuMainSwapRows[1])) != 0) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
@@ -305,16 +306,16 @@ again:
             } else {
                 SndSepPlaySimple(0x80000003);
             }
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *state = 0x17;
-        } else if (rep & 0x1000) {
+        } else if (rep & OP_PAD_UP) {
             SndSepPlaySimple(0x80000001);
             g_TkMenuMainSwapRows[1]--;
             if (g_TkMenuMainSwapRows[1] < 0) {
                 g_TkMenuMainSwapRows[1] = TkMenuGetPlayerListMax2() - 1;
             }
-        } else if (rep & 0x4000) {
+        } else if (rep & OP_PAD_DOWN) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             g_TkMenuMainSwapRows[1]++;
             if (g_TkMenuMainSwapRows[1] >= TkMenuGetPlayerListMax2()) {
