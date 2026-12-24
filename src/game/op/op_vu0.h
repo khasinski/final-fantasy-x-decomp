@@ -539,14 +539,17 @@ static inline void vu0m_grow_box(const void *m, const void *v)
 
 /* ---- Added with op_2B6B50.c: the light set of a character for the model drawers ---- */
 
-/* dir[k] = (-dir[k].xyz, 1) for the three light directions ($vf28-$vf30) */
+/* dir[k] = (-dir[k].xyz, 1) for the three light directions ($vf28-$vf30). The original sets w twice: with vmove.w, and
+ * with the three sw behind the vectors. */
 static inline void op_light_flip_directions(void *dir)
 {
 #if VU0_ASM
-    __asm__ volatile("lqc2 $vf28, 0(%0)\n\tlqc2 $vf29, 0x10(%0)\n\tlqc2 $vf30, 0x20(%0)\n\t"
+    __asm__ volatile("lui $2, 0x3f80\n\t"
+                     "lqc2 $vf28, 0(%0)\n\tlqc2 $vf29, 0x10(%0)\n\tlqc2 $vf30, 0x20(%0)\n\t"
                      "vsub.xyzw $vf28, $vf0, $vf28\n\tvsub.xyzw $vf29, $vf0, $vf29\n\tvsub.xyzw $vf30, $vf0, $vf30\n\t"
                      "vmove.w $vf28, $vf0\n\tvmove.w $vf29, $vf0\n\tvmove.w $vf30, $vf0\n\t"
-                     "sqc2 $vf28, 0(%0)\n\tsqc2 $vf29, 0x10(%0)\n\tsqc2 $vf30, 0x20(%0)" : : "r"(dir) : "memory");
+                     "sqc2 $vf28, 0(%0)\n\tsqc2 $vf29, 0x10(%0)\n\tsqc2 $vf30, 0x20(%0)\n\t"
+                     "sw $2, 0xC(%0)\n\tsw $2, 0x1C(%0)\n\tsw $2, 0x2C(%0)" : : "r"(dir) : "$2", "memory");
 #else
     Vu0Vec *row = dir;
     int i;
