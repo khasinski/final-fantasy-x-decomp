@@ -14,10 +14,6 @@ void all_attack_ready_seq(W3Task *t);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
-#define VEC3_SCALE_BITS(d, s, bits) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2 %2, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(s), "r"(bits) : "memory")
-
 #define RAND_SCALE() ((float)rand() * 4.6566128730773926e-10f * 0.4f + 1.0f)
 
 void all_attack_init_targets_seq(W3Task *t)

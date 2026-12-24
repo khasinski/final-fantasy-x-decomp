@@ -3,8 +3,6 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-#define MIPS_MFC1_NV(v, f) __asm__("mfc1 %0, %1" : "=r"(v) : "f"(f))
-
 extern int g_cloud_life_frames;
 extern int g_cloud_path_frames;
 extern int g_cloud_decel_start_frame;
