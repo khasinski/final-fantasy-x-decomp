@@ -1,6 +1,6 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
-#include "common.h"
+#include "model_particle_scene.h"
 #include "ovl_resident.h"
 
 extern u8 g_sound_oef2_data[];
@@ -11,18 +11,18 @@ extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern u8 *g_scene_work;
+extern ParticleScene9649 *g_scene_work;
 extern u8 *g_ground_slab_mesh;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 
-extern void hellfire_script_task(void);
-extern void hellfire_particle_task(void);
+extern void hellfire_script_task(P8Task *);
+extern void hellfire_particle_task(P8Task *);
 extern void hellfire_init_arena_layout(void);
 extern void hellfire_camera_init(void);
 extern void effect_set_map_color_mod(s32);
-extern u8 *effect_task_alloc(void (*)(void));
-extern void effect_task_enqueue(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void animated_particle_pool_init(void *, s32);
@@ -31,7 +31,7 @@ s32 hellfire_scene_start(void)
 {
     u8 *s1;
     P8PppMgr *s0;
-    u8 *p;
+    P8Task *p;
 
     op_oef2_set2(g_sound_oef2_data);
     s1 = g_work_mem;
@@ -39,7 +39,7 @@ s32 hellfire_scene_start(void)
     g_ppp_packet_buf = s1 + 0x40000;
     g_shape_packet_buf = s1 + 0x160000;
     g_ground_slab_mesh = s1 + 0x190000;
-    g_scene_work = s1 + 0x220000;
+    g_scene_work = (ParticleScene9649 *)(s1 + 0x220000);
     s0 = &g_particle_mgr;
     s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
@@ -48,11 +48,11 @@ s32 hellfire_scene_start(void)
     effect_set_map_color_mod(1);
     effect_script_start(&g_scene_script, g_scene_script_code);
     p = effect_task_alloc(hellfire_script_task);
-    p[0x18] = 1;
+    p->group = 1;
     effect_task_enqueue(p);
     animated_particle_pool_init(s1 + 0x210000, 0x200);
     p = effect_task_alloc(hellfire_particle_task);
-    p[0x18] = 2;
+    p->group = 2;
     effect_task_enqueue(p);
     return 0;
 }

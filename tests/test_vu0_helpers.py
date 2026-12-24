@@ -320,6 +320,9 @@ CASES.update({
     "MMI_EXPAND_U8X4_SQ": ("pb", "u_long128 q; int v; LOAD_WORD(v, 4, a1); MMI_EXPAND_U8X4(q, v); MMI_SQV(q, 32, a0); "
                         "MMI_EXPAND_U8X4_SQ(a0, 64, v);"),
     "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4(q, a0, a1, a2, a3); OP_FILL4(q, a0, a1, a2, a3);"),
+    "OPU_CLAMP_RGBA": ("Ip", "u32 k; OPU_CLAMP_RGBA(a0, a1, 0, k);"),
+    "OPF_LOAD_FTOI0": ("Ip", "OPF_LOAD_FTOI0(a0, *(float *)a1);"),
+    "OPF_SQRT": ("Ff", "OPF_SQRT(a0, a1);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
     # whole structs: the C versions take the size from the type, here types of the size on the EE
@@ -369,6 +372,8 @@ CASES.update({
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
                            "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
+    "OPP_POINT_LIGHT": ("ppp", "T_SEL(OPP_POINT_LIGHT(a0, a1, a2), vu0m_point_light(a0 + 0x90, T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
+    "OPP_POINT_LIGHT_MDC": ("ppp", "T_SEL(OPP_POINT_LIGHT_MDC(a0, a1, a2), vu0m_point_light_mdc(a0 + 0x90, T_F(a0, 0x3C), T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
     "OPP_SCALE_BITS": ("Xf", "T_RAW(a0, a1); OPP_SCALE_BITS(a0, 0x3D800000);"),
     "OPP_COLOR_SCALED": ("puu", "OPP_COLOR_SCALED(a0, a1, a2, 0x3C800000);"),
     "OPP_POINT_LIGHT_COLOR": ("ppu", "T_SEL(OPP_POINT_LIGHT_COLOR(a0, a2, a1), vu0m_point_light_color(T_U(a0, 0xC8), T_F(a0, 0x3C), a1));"),
@@ -961,7 +966,7 @@ class Machine:
                 reg(a)[:] = v
 
         def addr(a):
-            if re.fullmatch(r"%\d+", a):    # a memory operand
+            if re.fullmatch(r"%\d+", a):        # an "m" operand: asm() passes its address
                 return s32(ops[int(a[1:])][0])
             off, base = re.fullmatch(r"(.*)\((.*)\)", a).groups()
             off = eval(re.sub(r"%(\d+)", lambda m: str(ops[int(m[1])][0]), off) or "0")
@@ -1436,6 +1441,10 @@ class Program:
                         env[e] = env.get(e) or [None] * 4
                     ops.append(env[e])
                     outs.append(e)
+                    continue
+                memory = re.fullmatch(r"\*\s*\(float \*\)\s*(\w+)", e) if m[1] == "m" else None
+                if memory:
+                    ops.append(list(env[memory[1]]))
                     continue
                 v = self.value(e, env)
                 if m[1].isdigit():      # same register as an output

@@ -1,5 +1,6 @@
 /* Group 11 effect 09614 (summon of Dark Ixion): the target, the particles, their sounds, blur, flash and light. */
 #include "../../ego_scene_calls.h"
+#include "../../ego_chr_draw.h"
 #include "../../directional_sprite_emitter.h"
 #include "ovl_resident.h"
 
@@ -23,12 +24,6 @@ typedef struct CameraWork {
     s32 stateFrames;            /* 0x38 */
     s32 angularStep;            /* 0x3C */
 } CameraWork;
-
-/* Draws the characters while the scene runs. */
-typedef struct EgoChrDraw {
-    EgoNode node;
-    int w1C;
-} EgoChrDraw;
 
 extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */
 extern PartCallback g_debris_particle_callbacks[];
@@ -67,9 +62,6 @@ extern void EgdBlur2_free(void *);      /* empty in retail, name from its use on
 extern void EgoAncBld_init_directional(void *);
 extern void EgoChr_get_center_pos(void *);
 extern void EgoChr_set_gravity(void *);
-extern void EgoChrDraw_detach(void *);
-extern void EgoChrDraw_free(void *);    /* empty in retail, name from its use only */
-extern void EgoChrDraw_init_simple(void *);
 extern void EgoFlash_start_fade(void *);
 extern void EgoNdPart_set_active(void *);
 extern void EgoThTgt_clear_active(void *);
@@ -110,27 +102,6 @@ static __inline__ void ego_chr_set_gravity(EgoChr *chr, int gravity)
     m.chr = chr;
     m.gravity = gravity;
     EgoChr_set_gravity(&m);
-}
-
-static __inline__ void ego_chr_draw_init_simple(EgoChrDraw *draw, EgoNode *parent, int w1C)
-{
-    struct { EgoChrDraw *draw; EgoNode *parent; int w1C; } m;
-    m.draw = draw;
-    m.parent = parent;
-    m.w1C = w1C;
-    EgoChrDraw_init_simple(&m);
-}
-
-static __inline__ void ego_chr_draw_detach(EgoChrDraw *draw)
-{
-    EgoChrDraw *m = draw;
-    EgoChrDraw_detach(&m);
-}
-
-static __inline__ void ego_chr_draw_free(EgoChrDraw *draw)
-{
-    EgoChrDraw *m = draw;
-    EgoChrDraw_free(&m);
 }
 
 static __inline__ void ego_part_set_active(EgoNdPart *part, int active)
