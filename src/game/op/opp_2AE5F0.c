@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
+#include "op_vu0.h"
 #include "opp_vu0.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
@@ -66,10 +67,10 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 /* Adds a random number between -arg and arg to the 16-bit field that the channel in the flags selects. */
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
-    register u32 channel __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): the original leaves $2 free around the random block. */
-    register s16 *table __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): as channel */
-    register s32 range __asm__("$11") = p->arg; /* DEBT(REG): as channel, and not in the register of the result */
-    register s32 value __asm__("$8"); /* DEBT(REG): as channel */
+    u32 channel = o->flags & 0x7000;
+    register s16 *table __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): without it table and range have each other's register */
+    s32 range = p->arg;
+    register s32 value __asm__("$8"); /* DEBT(REG): the sum is computed in the register of the random number */
     s64 random;
     u16 *dst;
 
@@ -157,20 +158,19 @@ OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *o, OpusPool *b, OppCmd16 *p
 u8 *opp_anmm_branch_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmdRandomJump *p = (OppCmdRandomJump *)pc;
-    register s32 n256 __asm__("$7") = 0x100; /* DEBT(REG): n256 in $7 holds the 256-valued bound for the randomized command. */
-    register s64 r __asm__("$6"); /* DEBT(REG): r in $6 holds the random vector result transferred into the integer assignment. */
-    register s32 lim __asm__("$8"); /* DEBT(REG): lim in $8 holds the animation command scalar passed to the random vector calculation. */
-    s32 rv;
-    register int off __asm__("$2"); /* DEBT(REG): off in $2 holds the animation channel selector used to index the destination offsets. */
+    s64 random;
+    s32 value;
+    register s32 threshold __asm__("$8"); /* DEBT(REG): the original leaves $2 free although nothing holds it here */
+    int offset;
 
-    OPP_RANDOM_SCALED(r, n256);
-    rv = r;
-    lim = p->threshold;
-    off = sizeof(*p);
-    if ((s16)rv < lim) {
-        off = p->jump;
+    OPP_RANDOM_SCALED(random, 0x100);
+    value = random;
+    threshold = p->threshold;
+    offset = sizeof(*p);
+    if ((s16)value < threshold) {
+        offset = p->jump;
     }
-    return pc + off;
+    return pc + offset;
 }
 
 u8 *opp_anmm_rgba3(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
@@ -225,39 +225,22 @@ u8 *opp_anmm_gw_bscale(ScriptThread *o, OpusPool *arg1, u8 *pc, AnimWork *w)
 u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
 {
     OppCmdFrameRange *p = (OppCmdFrameRange *)pc;
-    register OppCmdFrameRange *t0 __asm__("$8") = p; /* DEBT(REG): t0 in $8 holds the original command pointer retained for reading operands and returning the next command. */
-    register int cnt __asm__("$6"); /* DEBT(REG): cnt in $6 holds the range used to choose the random index offset. */
-    register int base __asm__("$9"); /* DEBT(REG): base in $9 holds the first allowed index from the command. */
-    sptr r2;
-    u32 r3;
-    ShapeAnimation *animation;
+    int count = p->count;
+    int first = p->first;
+    ShapeAnimation *animation = w->animation;
 
-    cnt = t0->count;
-    __asm__("" : "+r"(t0), "+r"(w)); /* DEBT(ORDER): Keep t0, cnt live here before the update of base. */
-    base = t0->first;
-    animation = w->animation;
-    if (cnt == -1) {
-        r2 = (u16)animation->frameCount;
-        r2 -= base;
-        r2 <<= 16;
-        cnt = (s32)r2 >> 16;
+    if (count == -1) {
+        count = (s16)(animation->frameCount - first);
     }
-    if (cnt != 0) {
-        register s32 res __asm__("$10"); /* DEBT(REG): res in $10 holds the randomized integer index offset returned by the VU. */
-        OPP_RANDOM_COUNT(cnt);
-        r3 = 0x3F800000;
-        OPP_RANDOM_BELOW(res, r3);
-        cnt = res;
-        __asm__("" :  : "r"(cnt)); /* DEBT(ORDER): Keep cnt live here before the update of cnt. */
-        cnt = (s16)cnt;
+    if (count != 0) {
+        s32 random;
+
+        OP_RAND_INT_POSITIVE(random, count);
+        count = (s16)random;
     }
-    r2 = 1;
-    r3 = base + cnt;
-    w->control.state.frameDelay = r2;
-    r2 = (sptr)(t0 + 1);
-    __asm__("" :  : "r"(r2)); /* DEBT(ORDER): Keep w, r2 live here before the store to w->control.state.frame. */
-    w->control.state.frame = r3;
-    return (u8 *)r2;
+    w->control.state.frame = first + count;
+    w->control.state.frameDelay = 1;
+    return (u8 *)(p + 1);
 }
 
 u8 *opp_anmm_fin_en_bone5(ScriptThread *arg0, OpusPool *r, u8 *pc, AnimWork *w)
@@ -393,162 +376,69 @@ typedef struct {
 
 void op_packet_add_ot_after_ppp(OpChain10 *, int, int, int);
 
-#define OPP_SEQ() __asm__("") /* DEBT(ORDER): Separate GS packet stores from adjacent field calculations. */
-#define OPP_KEEP(x) __asm__ volatile("" : "+r"(x)) /* DEBT(ORDER): Materialize the operand before subsequent packet fields are computed. */
-
 void opp_blur(ScriptThread *o, OpusPool *b)
 {
-    ScriptSub *t;
+    OppSpritePacket *p = (OppSpritePacket *)b->packetCursor;
     GsEnvPacket *g = &g_GsEnvInitPacket;
-    OppSpritePacket *p;
-    u64 fl;
-    u64 v0;
-    register u64 v1 __asm__("$3"); /* DEBT(REG): Keep v1 in $3 for the store to p->setupTag.ul64[1]. */
-    register u64 a0 __asm__("$4"); /* DEBT(REG): Keep a0 in $4 for the store to p->clamp.data. */
-    register u64 a1 __asm__("$5"); /* DEBT(REG): Keep a1 in $5 for the store to p->clamp.reg. */
-    u64 a2;
-    s32 a3;
-    register u64 t0 __asm__("$8"); /* DEBT(REG): Keep t0 in $8 for the store to p->test.reg. */
-    register u64 t1 __asm__("$9"); /* DEBT(REG): Keep t1 in $9 for the store to p->texa.reg. */
-    u32 t2;
-    s32 k13;
-    u32 w0;
-    u32 k42;
-    u32 t3;
-    float f0;
-    float f1;
-    float f2;
+    u16 fba = g->frame.ad.data & 0x1FF;
+    int x, y, w, h;
+    int xr, yb;
+    u32 rgba;
+    ScriptSub *t;
 
-    v0 = g->frame.ad.data & 0x1FF;
-    OPP_KEEP(v0); /* DEBT(ORDER): Materialize v0 before computing p. */
-    p = (OppSpritePacket *)b->packetCursor;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of extracting the GS mode field. */
-    fl = v0 & 0xFFFF;
     t = o->sub;
-    if (fl == 0) {
-        fl = 0xD00;
+    if (fba == 0) {
+        fba = 0xD00;
     } else {
-        fl = 0;
+        fba = 0;
     }
-    v0 = 0x5000000000000001ULL;
-    v1 = 0xEEEEEEEEEEULL;
-    p->setupTag.ul64[0] = v0;
-    a0 = 5;
-    a1 = 8;
-    a2 = 0x3000D;
-    t0 = 0x47;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0x18. */
-    p->setupTag.ul64[1] = v1;
-    p->clamp.data = a0;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing k13. */
-    k13 = 0xD;
-    p->clamp.reg = a1;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing a3. */
-    a3 = *(s32 *)&t->params[0].xyz[1];
-    VU0_FTOI0_INPLACE(a3);
-    p->test.data = a2;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing a3. */
-    a3 = a3 * k13;
-    p->test.reg = t0;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing t1. */
-    t1 = 0x3B;
-    f0 = 1.0f;
-    v1 = 0x264120000ULL;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing v0. */
-    v0 = t->data.draw.color.channel[3];
-    v1 = fl | v1;
-    p->texa.reg = t1;
-    k42 = 0x42;
-    OPP_KEEP(k42); /* DEBT(ORDER): Materialize k42 before writing packet offset 0x30. */
-    p->texa.data = v0;
-    t3 = 0x8000;
-    f1 = 0.8125f;
-    {
-        register s32 w __asm__("$6"); /* DEBT(REG): w in $6 holds the scalar bits transferred into the packet's VU calculation. */
-        s32 x;
-        s32 y;
-        s32 xr;
-        s32 yb;
-        u32 c;
-        u_long128 q;
-        u_long128 e;
-
-        w = *(s32 *)&t->params[0].xyz[0];
-        VU0_FTOI0_INPLACE(w);
-        {
-        u8 alphaLow = t->data.draw.mode.alpha.low;
-        w0 = alphaLow;
-    }
-        a1 = 6;
-        f2 = 16.0f;
-        w <<= 4;
-        p->alpha.abcd = w0;
-        t2 = 0xF;
-        t0 = 0x602B400000008001ULL;
-        t1 = 0xE42412;
-        w0 = t->data.draw.mode.alpha.high;
-        p->st1.t = f1;
-        p->st1.q = f0;
-        p->st0.q = f0;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0xB0. */
-        p->st1.s = f0;
-        p->st0.s = 0.0f;
-        p->st0.t = 0.0f;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0x64. */
-        p->alpha.fix = w0;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing f0. */
-        {
-            float px = t->pos[0];
-            float py = t->pos[1];
-            px = px * f2;
-            p->tex0.data = v1;
-            py = py * f2;
-            p->alpha.reg = k42;
-            p->tex0.reg = a1;
-            x = (s32)px;
-            p->spriteTag.ul64[0] = t0;
-            y = (s32)py;
-            p->spriteTag.ul64[1] = t1;
-        }
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0xC8. */
-        p->xyz1.z = t2;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing x. */
-        x += t3;
-        p->xyz0.z = t2;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing y. */
-        y += t3;
-        xr = x + w;
-        yb = y + a3;
-        x -= w;
-        y -= a3;
-        p->xyz0.x = x;
-        p->xyz0.y = y;
-        p->xyz1.x = xr;
-        p->xyz1.y = yb;
-        p->xyz0.f = 0;
-        p->xyz1.f = 0;
-        c = t->data.draw.color.word;
-        MMI_EXPAND_U8X4(q, c);
-        p->rgbaq.ul128 = q;
-        e = g->test.quad;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing pa. */
-        {
-            OpChain10 *pa = &p->dma.chain;
-            int n;
-            int z;
-            OPP_KEEP(pa); /* DEBT(ORDER): Materialize pa before computing n. */
-            n = sizeof(*p) / sizeof(Qword);
-            OPP_KEEP(n); /* DEBT(ORDER): Materialize n before computing z. */
-            z = 0;
-            OPP_KEEP(z); /* DEBT(ORDER): Materialize z before writing packet offset 0xD0. */
-            p->restore.ul128 = e;
-            op_packet_add_ot_after_ppp(pa, n, z, 0);
-        }
-    }
+    p->setupTag.ul64[0] = 0x5000000000000001ULL;
+    p->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
+    p->clamp.data = 5;
+    p->clamp.reg = 8;
+    p->test.data = 0x3000D;
+    p->test.reg = 0x47;
+    p->texa.data = t->data.draw.color.channel[3];
+    p->texa.reg = 0x3B;
+    p->alpha.abcd = t->data.draw.mode.alpha.low;
+    p->alpha.fix = t->data.draw.mode.alpha.high;
+    p->alpha.reg = 0x42;
+    p->st0.s = 0.0f;
+    p->st0.t = 0.0f;
+    p->st0.q = 1.0f;
+    p->st1.s = 1.0f;
+    p->st1.t = 0.8125f;
+    p->st1.q = 1.0f;
+    p->tex0.data = 0x264120000ULL | fba;
+    p->tex0.reg = 6;
+    p->spriteTag.ul64[0] = 0x602B400000008001ULL;
+    p->spriteTag.ul64[1] = 0xE42412;
+    x = (int)(t->pos[0] * 16.0f) + 0x8000;
+    y = (int)(t->pos[1] * 16.0f) + 0x8000;
+    OPP_LOAD_FTOI0(w, t, params[0].xyz[0]);
+    w <<= 4;
+    OPP_LOAD_FTOI0(h, t, params[0].xyz[1]);
+    h *= 13;
+    p->xyz0.z = 0xF;
+    p->xyz1.z = 0xF;
+    xr = x + w;
+    yb = y + h;
+    x -= w;
+    y -= h;
+    p->xyz0.x = x;
+    p->xyz0.y = y;
+    p->xyz1.x = xr;
+    p->xyz1.y = yb;
+    p->xyz0.f = 0;
+    p->xyz1.f = 0;
+    rgba = t->data.draw.color.word;
+    /* the base is derived from the field, so that the offset is also right with 64-bit pointers */
+    MMI_EXPAND_U8X4_SQ((u8 *)&p->rgbaq - 0x90, 0x90, rgba);
+    p->restore.ul128 = g->test.quad;
+    op_packet_add_ot_after_ppp(&p->dma.chain, sizeof(*p) / sizeof(Qword), 0, 0);
     p++;
     b->packetCursor = (u8 *)p;
 }
-
 
 void *op_spr_alloc(int n);
 int sceGsSyncPath(int a, int b);

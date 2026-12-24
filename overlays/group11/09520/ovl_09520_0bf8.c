@@ -42,7 +42,7 @@ extern int particle_mgr_update(void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 extern void sin_death_hsv_fade_task(P8Task *);
-void sin_death_main_task(P8Task *a0);
+void sin_death_main_task(P8Task *task);
 
 int sin_death_scene_init(void)
 {
@@ -51,7 +51,7 @@ int sin_death_scene_init(void)
     P8PppMgr *mgr;
     P8PObj *ctx;
     Vec4 pos;
-    float f20;
+    float yaw;
     void *chr;
 
     g_particle_heap_buf = p;
@@ -66,29 +66,29 @@ int sin_death_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_target_get_pos(-1, &pos, 0);
-    f20 = effect_target_get_yaw(-1);
+    yaw = effect_target_get_yaw(-1);
 
     ctx = &g_caster_particles[2];
     particle_mgr_start(mgr, ctx, 0.4f, 2, 0, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
-    ctx->rot.v.y = f20;
+    ctx->rot.v.y = yaw;
     ctx->offset.v.z = -14.0f;
 
     ctx = &g_caster_particles[0];
     particle_mgr_start(mgr, ctx, 0.4f, 0, 30, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
-    ctx->rot.v.y = f20;
+    ctx->rot.v.y = yaw;
 
     ctx = &g_caster_particles[3];
     particle_mgr_start(mgr, ctx, 1.5f, 3, 150, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
-    ctx->rot.v.y = f20;
+    ctx->rot.v.y = yaw;
     ctx->trans.v.y += 40.0f;
 
     ctx = &g_caster_particles[1];
     particle_mgr_start(mgr, ctx, 0.6f, 1, 300, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
-    ctx->rot.v.y = f20;
+    ctx->rot.v.y = yaw;
 
     chr = effect_target_get_handle(-1);
     Ch_ClutCreate(chr);
@@ -106,12 +106,12 @@ int sin_death_scene_init(void)
     return 0;
 }
 
-void sin_death_main_task(P8Task *a0)
+void sin_death_main_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_caster_motion_seq);
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1) {
         Ch_ClutDispose(effect_target_get_handle(-1));
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

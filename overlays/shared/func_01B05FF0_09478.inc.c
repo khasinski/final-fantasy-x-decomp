@@ -5,7 +5,7 @@ void SHARED_FN(void)
 
     Ch_Dispose(effect_target_get_handle(0));
     effect_chr_dispose_with_mgrp(0x3018);
-    for (i = 1; i < g_targets[1]; i++) {
+    for (i = 1; i < g_targets.count; i++) {
         effect_target_draw_flags_restore(i);
     }
     if (g_scene->cleanedUp == 0) {

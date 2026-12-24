@@ -25,9 +25,9 @@ void diamond_dust_short_gray_fade_in(void)
     effect_screen_fade_gray_start(&work->fades[0], 0x14, 0, 1.0f, 0.5f);
 }
 
-void diamond_dust_get_hand_pos(void *a0)
+void diamond_dust_get_hand_pos(void *out_pos)
 {
-    effect_target_get_bone_pos(-1, 0x8A, 0, a0);
+    effect_target_get_bone_pos(-1, 0x8A, 0, out_pos);
 }
 
 void diamond_dust_targets_tint_ice_fast(void)

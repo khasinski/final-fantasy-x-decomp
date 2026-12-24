@@ -232,11 +232,10 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     OppTrailDrawState *state;
     void *model;
     void *packet;
-    void *matrix;
-    float value; /* distance of a point, depth offset, phase step */
+    float value; /* distance of a point, depth offset */
     float distance;
     float step;
-    float total; /* length of the trail in segments, then the phase step as an integer */
+    float total; /* length of the trail in segments */
     float scaleStep; /* change of the scale over the whole trail, then for one segment */
     u32 index;
     u32 previous;
@@ -245,7 +244,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     u32 oldest;
     int count;
     int first; /* first segment that is drawn; in the draw loop the capacity of the ring */
-    int more;
+    int phaseStep;
     register uptr work __asm__("$3");    /* DEBT(REG): Keep the address of a point and the packed end colour in v1. */
     register uptr a0 __asm__("$4");      /* DEBT(REG): Keep the remainder in a0. */
     register uptr r2 __asm__("$2");      /* DEBT(REG): Keep a byte offset and the parameter word in v0. */
@@ -299,16 +298,16 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     i = 0;
     passed = 0;
     op_m_copy(th->workMatrix.values, local);
+    /* DEBT(ORDER): the four lengthen the life of state by four instructions, so that th->screenMatrix is allocated before it (s2, s3) */
+    TRAIL_SEQ();
+    TRAIL_SEQ();
+    TRAIL_SEQ();
+    TRAIL_SEQ();
     *(s32 *)&draw->params.p0 = 0;
-    TRAIL_SEQ();
     draw->flags = 0x80;
-    TRAIL_SEQ();
-    matrix = th->modelMatrix;
-    r2 = sub->data.draw.params.word;
-    TRAIL_SEQ();
+    draw->matrix = th->modelMatrix;
+    *(u32 *)&draw->params.otIndex = *(u32 *)&sub->data.draw.params; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
     draw->field18 = 0;
-    draw->matrix = matrix;
-    *(u32 *)&draw->params.otIndex = r2;
     index = fifo->head;
     packet = pool->packetCursor;
     left = count - first;
@@ -348,27 +347,10 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
                 packet = op_shape_draw(model, draw);
                 distance += step;
                 i++;
-                {
-                    float scale;
-                    int phaseStep;
-                    u32 phase;
-
-                    value = sub->params[0].xyz[2];
-                    scale = state->scale;
-                    MIPS_CVT_W_S(total, value); /* DEBT(REG) */
-                    /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of the scaleStep load (C cast reorders lwc1). */
-                    MIPS_MFC1(phaseStep, total);
-                    scaleStep = state->scaleStep;
-                    phase = state->phase;
-                    scale -= scaleStep;
-                    TRAIL_SEQ();
-                    phase -= phaseStep << 1;
-                    more = i < left;
-                    TRAIL_SEQ();
-                    state->phase = phase;
-                    state->scale = scale;
-                }
-                if (more) {
+                phaseStep = (int)sub->params[0].xyz[2];
+                state->phase -= phaseStep << 1;
+                state->scale -= state->scaleStep;
+                if (i < left) {
                     continue;
                 }
                 goto done; /* DEBT(GOTO): leaves both the segment and the search */
@@ -418,7 +400,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     float distance;
     float step;
     float phaseStep; /* also the first segment as a float */
-    float total; /* length of the trail in segments, then the phase step as an integer */
+    float total; /* length of the trail in segments */
     u32 index;
     u32 previous;
     u32 color;
@@ -427,12 +409,11 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     int count; /* also the capacity that the hits are compared with, an offset, the phase step */
     int first;
     int i;
-    int more;
     u32 capacity;
     u16 *events;
     void *model;
     register sptr n0 __asm__("$20"); /* DEBT(REG): Keep the segment count, then the projection matrix, in s4. */
-    register u32 r2 __asm__("$2"); /* DEBT(REG): Keep a remainder, the reloaded segment count and the phase step in v0. */
+    register u32 r2 __asm__("$2"); /* DEBT(REG): Keep the remainder of the ring index in v0. */
     register u32 r5 __asm__("$5"); /* DEBT(REG): Keep the byte offset of a point in a1. */
 
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
@@ -579,16 +560,10 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
                 i++;
                 distance += step;
                 phaseStep = other->params[0].xyz[2];
-                MIPS_CVT_W_S(total, phaseStep); /* DEBT(REG) */
-                /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of surrounding loads (C cast changes codegen). */
-                MIPS_MFC1(count, total);
-                r2 = left;
-                __asm__("" : "+r"(r2)); /* DEBT(REG): Reload the segment count into v0. */
-                more = i < (int)r2;
+                count = (int)phaseStep;
+                state->phase -= count << 1;
                 state->scale -= state->scaleStep;
-                r2 = count << 1;
-                state->phase -= r2;
-                if (more) {
+                if (i < left) {
                     continue;
                 }
                 goto done; /* DEBT(GOTO): leaves both the segment and the search */
@@ -762,9 +737,8 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
     OPP_ANM_LOAD_POLAR(0x3D800000, th);
 }
 
-void opp_anmm(ScriptThread *th_, OpusPool *pool)
+void opp_anmm(ScriptThread *th, OpusPool *pool)
 {
-    ScriptThread *th = th_;
     ScriptSub *sub;
     OppAnimList *list;
     ShapeDrawParams *draw;
@@ -776,160 +750,141 @@ void opp_anmm(ScriptThread *th_, OpusPool *pool)
     u8 *pc;
     Chr *chr;
     s32 i;
-    s32 count;
     OpShapePacket *model;
     register u32 id __asm__("$8"); /* DEBT(REG): character id of case 5; case 4 loads a constant that nothing reads into it */
-    void *m80;
-    u32 word;
-    register s32 paused __asm__("$12"); /* DEBT(REG): the update flag in t4 across the matrix block */
+    register s64 paused __asm__("$12"); /* DEBT(REG): the update flag in t4 behind the matrix block. 64 bits: a 32-bit zero is stored again below */
 
-    /* DEBT(ORDER): three empty statements (no instruction): e is "set" here and "read" in front of its real assignment,
-     * so the prologue saves $s4 directly after $s5. */
-    __asm__("" : "=r"(e));
-    __asm__("" : "+r"(th)); /* DEBT(REG): keep the thread in s5, apart from the argument */
     sub = th->sub;
     list = sub->a8.animations;
     th->yieldTicks = 0;
-    __asm__("" : : "r"(e)); /* DEBT(ORDER): second half of the statement above */
     e = list->entries;
-    local = opus_local_get(th_, sub);
-    __asm__("" : : "r"(local)); /* DEBT(ORDER): move the local transform before the destination of the copy */
+    local = opus_local_get(th, sub);
     op_m_copy(th->workMatrix.values, local);
     draw = &th->result.shape;
     th->result.words[2] = 0;
-    TRAIL_SEQ(); /* DEBT(ORDER): clear the draw parameter before the flags */
+    th->result.words[3] = *(u32 *)&list->drawParams; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
     draw->flags = 0x80;
-    TRAIL_SEQ(); /* DEBT(ORDER): store the flags before the matrix address */
-    m80 = th->modelMatrix;
-    word = list->drawParams.word;
-    i = 0;
-    TRAIL_SEQ(); /* DEBT(ORDER): clear the counter before the stores */
     draw->field18 = 0;
-    draw->secondMatrix = *(void **)&draw->matrix = m80;
-    th->result.words[3] = word;
+    draw->secondMatrix = *(void **)&draw->matrix = th->modelMatrix;
     packet = pool->packetCursor;
-    count = list->count;
-    if (count != 0) {
-        do {
-            pc = e->pc;
-            if (pc == 0) {
-                continue;
-            }
-            slot = &pool->slots.subs[e->subIndex];
-            if (th->updatesPaused != 0) {
-                th->result.shape.color = e->position.parts.color.word;
-                OPP_ANM_LOAD(16, e, position);
-            } else {
-                if (--e->control.state.commandDelay == 0) {
-                    /* a do-while would align the loop to 8 bytes, which the original does not */
-                again:
-                    th->flags = *(u16 *)pc;
-                    pc = g_OppAnimHandlerTable[th->flags & 0xFF](th, pool, pc, e);
-                    if (th->yieldTicks == 0) {
-                        goto again; /* DEBT(GOTO): loop without alignment */
-                    }
-                    e->control.state.commandDelay = th->yieldTicks;
-                    e->pc = pc;
-                    th->yieldTicks = 0;
-                    if (pc == 0) {
-                        continue;
-                    }
+    for (i = 0; i < list->count; i++, e++) {
+        pc = e->pc;
+        if (pc == 0) {
+            continue;
+        }
+        slot = &pool->slots.subs[e->subIndex];
+        if (th->updatesPaused != 0) {
+            th->result.shape.color = e->position.parts.color.word;
+            OPP_ANM_LOAD(16, e, position);
+        } else {
+            if (--e->control.state.commandDelay == 0) {
+                /* a do-while would align the loop to 8 bytes, which the original does not */
+            again:
+                th->flags = *(u16 *)pc;
+                pc = g_OppAnimHandlerTable[th->flags & 0xFF](th, pool, pc, e);
+                if (th->yieldTicks == 0) {
+                    goto again; /* DEBT(GOTO): loop without alignment */
                 }
-                OPP_ANM_LOAD(16, e, position);
-                OPP_ANM_LOAD(17, e, velocity);
-                OPP_ANM_LOAD(18, e, acceleration);
-                OPP_ANM_INTEGRATE(e, th);
-            }
-            switch (e->finishMode) {
-            case 0:
-                OPP_ANM_SCALE(0x3D800000);
-                break;
-            case 2:
-                oppPolarPosition(th, e);
-                OPP_ANM_LOAD(30, e, finishArgs);
-                OPP_ANM_ADD_VF30_SCALE();
-                break;
-            case 3:
-                oppPolarPosition(th, e);
-                OPP_ANM_SCALE_KEPT();
-                break;
-            case 4:
-                chr = owu_chr_hd[slot->characterId];
-                Ch_ElemGetPos(chr, (s32)e->finishArgs[0], 0, (Vec4 *)th->drawMatrix[0]);
-                Ch_ElemGetPos(chr, (s32)e->finishArgs[1], 0, (Vec4 *)th->drawMatrix[1]);
-                id = 0x70000000;
-                __asm__("" : : "r"(id)); /* DEBT(FAKE): keep the unused constant */
-                OPP_ANM_SCALE_VF27(0x3D800000);
-                OPP_ANM_LOAD(29, e, finishArgs);
-                OPP_ANM_ADD_LERP(th);
-                break;
-            case 5: {
-                float len;
-                void *root;
-                void *bone;
-                float *pos;
-
-                OPP_ANM_SAVE(th);
-                id = slot->characterId;
-                root = th->scratch.matrix;
-                bone = th->scratch.bytes + 0x40;
-                pos = th->drawMatrix[0];
-                chr = owu_chr_hd[id];
-                len = Ch_GetDataScale(chr);
-                opus_chara_root_m_get(root, chr);
-                opus_get_bone_matrix(bone, chr, (s32)e->finishArgs[0]);
-                op_mul_m(root, root, bone);
-                op_xyz_scale(pos, pos, 10.0f / len);
-                op_apply_m_w1(pos, root, pos);
-                OPP_ANM_RELOAD(th);
-                break;
-            }
-            }
-            OPP_ANM_MATRIX(e, th, eff_sin_t);
-            paused = th->updatesPaused;
-            if (paused == 0) {
-                an = e->animation;
-                if (an == 0) {
+                e->control.state.commandDelay = th->yieldTicks;
+                e->pc = pc;
+                th->yieldTicks = 0;
+                if (pc == 0) {
                     continue;
                 }
-                if (--e->control.state.frameDelay == 0) {
-                    s32 frame;
-                    ShapeFrame *f;
+            }
+            OPP_ANM_LOAD(16, e, position);
+            OPP_ANM_LOAD(17, e, velocity);
+            OPP_ANM_LOAD(18, e, acceleration);
+            OPP_ANM_INTEGRATE(e, th);
+        }
+        switch (e->finishMode) {
+        case 0:
+            OPP_ANM_SCALE(0x3D800000);
+            break;
+        case 2:
+            oppPolarPosition(th, e);
+            OPP_ANM_LOAD(30, e, finishArgs);
+            OPP_ANM_ADD_VF30_SCALE();
+            break;
+        case 3:
+            oppPolarPosition(th, e);
+            OPP_ANM_SCALE_KEPT();
+            break;
+        case 4:
+            chr = owu_chr_hd[slot->characterId];
+            Ch_ElemGetPos(chr, (s32)e->finishArgs[0], 0, (Vec4 *)th->drawMatrix[0]);
+            Ch_ElemGetPos(chr, (s32)e->finishArgs[1], 0, (Vec4 *)th->drawMatrix[1]);
+            id = 0x70000000;
+            __asm__("" : : "r"(id)); /* DEBT(FAKE): keep the unused constant */
+            OPP_ANM_SCALE_VF27(0x3D800000);
+            OPP_ANM_LOAD(29, e, finishArgs);
+            OPP_ANM_ADD_LERP(th);
+            break;
+        case 5: {
+            float len;
+            void *root;
+            void *bone;
+            float *pos;
 
-                    e->control.state.frame++;
-                    frame = e->control.state.frame;
-                    if (frame >= an->frameCount) {
-                        frame = (u8)(an->frameCount - 1);
-                        f = &an->frames[frame];
-                        if (f->flags & 0x80) {
-                            e->control.state.frame = 0;
-                        zero:
-                            frame = 0;
-                        } else {
-                            if (e->control.state.flags & 0x80) {
-                                e->control.state.frame = 0;
-                                goto zero; /* DEBT(GOTO): the two tests share only the second assignment */
-                            }
-                            __asm__("" : "+r"(paused)); /* DEBT(FAKE): keeps the known zero from being stored below */
-                            e->pc = 0;
-                            continue;
-                        }
-                    }
-                    f = &an->frames[frame];
-                    e->control.state.frameDelay = f->duration / 512;
-                }
-            }
-            if (owu_chr_drawoff_back[slot->characterId] & slot->flags.drawOffMask) {
-                continue;
-            }
+            OPP_ANM_SAVE(th);
+            id = slot->characterId;
+            root = th->scratch.matrix;
+            bone = th->scratch.bytes + 0x40;
+            pos = th->drawMatrix[0];
+            chr = owu_chr_hd[id];
+            len = Ch_GetDataScale(chr);
+            opus_chara_root_m_get(root, chr);
+            opus_get_bone_matrix(bone, chr, (s32)e->finishArgs[0]);
+            op_mul_m(root, root, bone);
+            op_xyz_scale(pos, pos, 10.0f / len);
+            op_apply_m_w1(pos, root, pos);
+            OPP_ANM_RELOAD(th);
+            break;
+        }
+        }
+        OPP_ANM_MATRIX(e, th, eff_sin_t);
+        paused = th->updatesPaused;
+        if (paused == 0) {
             an = e->animation;
             if (an == 0) {
                 continue;
             }
-            model = (OpShapePacket *)((e->control.state.frame + an->frames)->offset + (sptr)an);
-            th->result.shape.packet = packet;
-            packet = op_shape_draw(model, &th->result.shape);
-        } while (i++, e++, i < list->count);
+            if (--e->control.state.frameDelay == 0) {
+                s32 frame;
+                ShapeFrame *f;
+
+                e->control.state.frame++;
+                frame = e->control.state.frame;
+                if (frame >= an->frameCount) {
+                    frame = (u8)(an->frameCount - 1);
+                    f = &an->frames[frame];
+                    if (f->flags & 0x80) {
+                        e->control.state.frame = 0;
+                    zero:
+                        frame = 0;
+                    } else {
+                        if (e->control.state.flags & 0x80) {
+                            e->control.state.frame = 0;
+                            goto zero; /* DEBT(GOTO): the two tests share only the second assignment */
+                        }
+                        e->pc = 0;
+                        continue;
+                    }
+                }
+                f = &an->frames[frame];
+                e->control.state.frameDelay = f->duration / 512;
+            }
+        }
+        if (owu_chr_drawoff_back[slot->characterId] & slot->flags.drawOffMask) {
+            continue;
+        }
+        an = e->animation;
+        if (an == 0) {
+            continue;
+        }
+        model = (OpShapePacket *)((e->control.state.frame + an->frames)->offset + (sptr)an);
+        th->result.shape.packet = packet;
+        packet = op_shape_draw(model, &th->result.shape);
     }
     pool->packetCursor = packet;
 }

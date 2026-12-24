@@ -1,5 +1,4 @@
-#include "common.h"
-
+#include "p8_types.h"
 #include "blur_track.h"
 #include "ovl_vec.h"
 #include "particle_shake.h"
@@ -13,11 +12,11 @@ extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
 void desperado_get_muzzle_pos(void *a0);
 void desperado_get_muzzle_mtx(void *a0);
 
-void desperado_muzzle_attach_cb(u8 *a0)
+void desperado_muzzle_attach_cb(P8PObj *muzzle)
 {
-    desperado_get_muzzle_mtx(a0 + 0x80);
-    desperado_get_muzzle_pos(a0 + 0xD0);
-    a0[0x126] = 2;
+    desperado_get_muzzle_mtx(muzzle->basis.matrix);
+    desperado_get_muzzle_pos(&muzzle->trans);
+    muzzle->mode = 2;
 }
 
 void desperado_blur_shake_reset(void)

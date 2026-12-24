@@ -1,41 +1,20 @@
 #include "particle_runtime.h"
+#include "animated_particle.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct SpawnParticle_09420_u24d0 {
-    int active;         /* 0x00 */
-    u8 pad04[0xC];
-    float pos[3];       /* 0x10 */
-    float f1c;          /* 0x1C */
-    float vel[3];       /* 0x20 */
-    float f2c;          /* 0x2C */
-    int w30;            /* 0x30 */
-    int w34;            /* 0x34 */
-    u8 pad38[0x38];
-    float f70;          /* 0x70 */
-    float f74;          /* 0x74 */
-    int c78;            /* 0x78 */
-    int c7c;            /* 0x7C */
-    int c80;            /* 0x80 */
-    float f84;          /* 0x84 */
-    u8 pad88[0x38];     /* total 0xC0 */
-} SpawnParticle_09420_u24d0;
 
-typedef struct PPool_09420 {
-    int count;          /* 0x00 */
-    SpawnParticle_09420_u24d0 *items;    /* 0x04 */
-    u8 pad08[0x68];
-} PPool_09420;
+#define SMOKE_LIFE 32
 
 extern float g_smoke_alpha_curve[];
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
-extern u8 g_smoke_draw_work[];
-extern u8 *g_smoke_shape_anim;
+extern ShapeDrawWork g_smoke_draw_work;
+extern ShapeAnimation *g_smoke_shape_anim;
 extern void *g_smoke_particle_bufs;
 extern void *g_s3_smoke_particle_buf;
-extern PPool_09420 g_s0_smoke_pool;
-extern PPool_09420 g_s3_smoke_pool;
+extern AnimatedParticlePool g_s0_smoke_pool;
+extern AnimatedParticlePool g_s3_smoke_pool;
 extern struct Chr *g_tidus_chr;
 extern int g_s0_tt_scene;
 extern int g_s3_tt_scene;
@@ -51,48 +30,48 @@ int effect_debug_log(char *, ...);
 void effect_debug_error(char *, ...);
 void anim_particle_pool_init(void *, void *, int);
 void anim_particle_pool_update(void *);
-SpawnParticle_09420_u24d0 *anim_particle_pool_alloc(void *, void *);
+AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 void *anim_particle_pool_draw(void *, void *, void *, float);
 void anim_particle_pool_set_forces(void *, int, float, float);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-SpawnParticle_09420_u24d0 *geosgano_spawn_smoke_particle(void *a0, void *a1, float *a2)
+AnimatedParticle *geosgano_spawn_smoke_particle(AnimatedParticlePool *pool, ShapeAnimation *shape_anim, float *center)
 {
-    SpawnParticle_09420_u24d0 *p = anim_particle_pool_alloc(a0, a1);
+    AnimatedParticle *p = anim_particle_pool_alloc(pool, shape_anim);
 
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return 0;
     }
-    p->w34 = 0x20;
-    p->pos[0] = a2[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->pos[1] = a2[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->pos[2] = a2[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->vel[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
-    p->vel[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
-    p->vel[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
-    p->f70 = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.5f + 1.0f;
-    p->c78 = 0x12;
-    p->c7c = 0x13;
-    p->c80 = 0x10;
+    p->remaining = SMOKE_LIFE;
+    p->pos[0] = center[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
+    p->pos[1] = center[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
+    p->pos[2] = center[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
+    p->velocity[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
+    p->velocity[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
+    p->velocity[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
+    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.5f + 1.0f;
+    p->anim.r = 0x12;
+    p->anim.g = 0x13;
+    p->anim.b = 0x10;
     return p;
 }
 
 int geosgano_s3_smoke_init(void)
 {
     effect_debug_log(g_msg_s3_smoke_init);
-    g_smoke_shape_anim = (u8 *)op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     anim_particle_pool_init(&g_s3_smoke_pool, g_s3_smoke_particle_buf, 100);
     anim_particle_pool_set_forces(&g_s3_smoke_pool, 0, 0.0f, 0.0f);
     return 1;
 }
 
-int geosgano_s3_smoke_update(PPool_09420 *pool)
+int geosgano_s3_smoke_update(AnimatedParticlePool *pool)
 {
     float pos[4];
     int i;
-    SpawnParticle_09420_u24d0 *p;
+    AnimatedParticle *p;
 
     Ch_ElemGetPos(g_tidus_chr, 0x85, 0, (struct Vec4 *)pos);
     if (g_s3_tt_scene < 100) {
@@ -100,24 +79,24 @@ int geosgano_s3_smoke_update(PPool_09420 *pool)
         if (p == 0) {
             effect_debug_error(g_msg_smoke_spawn);
         }
-        p->f70 *= 0.5f;
+        p->anim.scale *= 0.5f;
         p->pos[0] = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
         p->pos[1] = pos[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
         p->pos[2] = pos[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 2.0f;
-        p->c78 = 0x46;
-        p->c7c = 0x50;
-        p->c80 = 0x5A;
+        p->anim.r = 0x46;
+        p->anim.g = 0x50;
+        p->anim.b = 0x5A;
     }
     p = pool->items;
     for (i = 0; i < pool->count; i++, p++) {
         if (p->active != 0) {
-            p->f84 = (float)((double)g_smoke_alpha_curve[0x20 - p->w34] * 0.0390625);
+            p->anim.alpha = (float)((double)g_smoke_alpha_curve[SMOKE_LIFE - p->remaining] * 0.0390625);
         }
     }
     anim_particle_pool_update(pool);
     {
-        void *tmp = g_anim_particle_packet_ptr;
-        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, g_smoke_draw_work, tmp, 0.0f);
+        void *packet = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_smoke_draw_work, packet, 0.0f);
     }
     return 1;
 }
@@ -125,17 +104,17 @@ int geosgano_s3_smoke_update(PPool_09420 *pool)
 int geosgano_s0_smoke_init(void)
 {
     effect_debug_log(g_msg_s0_smoke_init);
-    g_smoke_shape_anim = (u8 *)op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     anim_particle_pool_init(&g_s0_smoke_pool, g_smoke_particle_bufs, 100);
     anim_particle_pool_set_forces(&g_s0_smoke_pool, 0, 0.0f, 0.0f);
     return 1;
 }
 
-int geosgano_s0_smoke_update(PPool_09420 *pool)
+int geosgano_s0_smoke_update(AnimatedParticlePool *pool)
 {
     float pos[4];
     int i;
-    SpawnParticle_09420_u24d0 *p;
+    AnimatedParticle *p;
 
     Ch_ElemGetPos(g_monster_chr, 0xA, 0, (struct Vec4 *)pos);
     if (g_s0_tt_scene < 0x235 && g_s0_tt_scene % 5 == 0) {
@@ -144,9 +123,9 @@ int geosgano_s0_smoke_update(PPool_09420 *pool)
     p = pool->items;
     for (i = 0; i < pool->count; i++, p++) {
         if (p->active != 0) {
-            int idx = 0x20 - p->w34;
-            p->f84 = g_smoke_alpha_curve[idx];
-            if (idx >= 0x20) {
+            int idx = SMOKE_LIFE - p->remaining;
+            p->anim.alpha = g_smoke_alpha_curve[idx];
+            if (idx >= SMOKE_LIFE) {
                 effect_debug_error(g_msg_empty);
             } else if (idx < 0) {
                 effect_debug_error(g_msg_empty);
@@ -155,8 +134,8 @@ int geosgano_s0_smoke_update(PPool_09420 *pool)
     }
     anim_particle_pool_update(pool);
     {
-        void *tmp = g_anim_particle_packet_ptr;
-        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, g_smoke_draw_work, tmp, 100.0f);
+        void *packet = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_smoke_draw_work, packet, 100.0f);
     }
     return 1;
 }

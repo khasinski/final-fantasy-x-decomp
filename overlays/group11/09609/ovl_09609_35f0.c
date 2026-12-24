@@ -18,13 +18,13 @@ void reels_slot_draw_result_strip(ReelGroup *grp, s32 x, s32 y) {
     s32 sx = x;
     s32 sy = y << 4;
 
-    if (grp->resultFade > 0) {
-        grp->resultFade--;
+    if (grp->strip_fade_timer > 0) {
+        grp->strip_fade_timer--;
     }
 
     {
         s32 d = 8;
-        alpha = ((d - grp->resultFade) * 0x80) / d;
+        alpha = ((d - grp->strip_fade_timer) * 0x80) / d;
     }
     r = grp->reels;
     for (i = 0; i < 3; i++, r++) {
@@ -53,14 +53,14 @@ void reels_slot_draw(void *arg0, void *arg1) {
         if (g->visible == 1) {
             Reel *r = g->reels;
             for (j = 0; j < 3; j++) {
-                reels_slot_draw_reel(r++, g->x + j * 0x3F, g->y);
+                reels_slot_draw_reel(r++, g->reels_x + j * 0x3F, g->reels_y);
             }
         }
     }
 
     g = slot->groups;
     for (i = 0; i < slot->count - 1; i++) {
-        if (i < slot->current) {
+        if (i < slot->cur_idx) {
             reels_slot_draw_result_strip(g, 0x41 + i * 0x82, 0x4E);
         }
         g++;

@@ -1,8 +1,8 @@
 /* Overlay 9583: scalar normalization, debug stubs and timed callbacks. */
 
 #include "timed_effect.h"
-extern char D_01B01BC0[];
-extern char D_01B01BD0[];
+extern char g_msg_tt_scene_init[];
+extern char g_msg_tt_scene_close[];
 
 void *memset(void *p, int v, int n);
 double fptodp(float f);
@@ -51,7 +51,7 @@ void effect_debug_screen_locate(int a, int b)
 
 #define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B01BC0
+#define SHARED_S2 g_msg_tt_scene_init
 #define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
@@ -66,7 +66,7 @@ int timed_effect_ring_update(TtRing *r)
 
 #define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 effect_debug_error
-#define SHARED_S2 D_01B01BD0
+#define SHARED_S2 g_msg_tt_scene_close
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

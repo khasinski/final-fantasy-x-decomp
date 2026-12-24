@@ -24,7 +24,7 @@ void op_init_draw(void)
 extern u64 g_OpGsZbufReg;
 extern s32 D_003F3824;
 extern s32 D_003F3828;
-extern s16 g_OpOtDrawTime;
+extern s16 g_OpOtDrawTime[3];
 extern OpChain10 g_OpOtBucketMain[];
 extern OpChain10 g_OpWotBucket[];
 extern OpChain10 g_OpModelOrderingTable[];
@@ -41,7 +41,6 @@ extern s8 g_OpsInitDrawDone;
 extern u8 g_OpEffectPacketBuf[];
 extern s32 g_OpGlobalPacketBufPtr;
 extern u8 g_OpInitUnitMatrices[];
-extern s16 _op_g_OpOtDrawTime[3] __asm__("g_OpOtDrawTime");
 extern s16 g_OpLoopEndSyncH[3];
 extern DmaChannel *g_OpDmaVif0;
 extern DmaChannel *g_OpDmaVif1;
@@ -67,9 +66,9 @@ void ops_init_draw_work(void)
     g_OpLoopEndSyncH[2] = 0;
     g_OpLoopEndSyncH[1] = 0;
     g_OpLoopEndSyncH[0] = 0;
-    _op_g_OpOtDrawTime[2] = 0;
-    _op_g_OpOtDrawTime[1] = 0;
-    _op_g_OpOtDrawTime[0] = 0;
+    g_OpOtDrawTime[2] = 0;
+    g_OpOtDrawTime[1] = 0;
+    g_OpOtDrawTime[0] = 0;
     g_OpDmaVif0 = sceDmaGetChan(0);
     g_OpDmaVif1 = sceDmaGetChan(1);
     g_OpDmaGif = sceDmaGetChan(2);
@@ -299,6 +298,7 @@ typedef union OpImageQuad {
     } while (0)
 
 /* Head of an image upload: CNT tag, the GIF tag of the setup packet and the A+D address of BITBLTBUF. */
+/* DEBT(ORDER): a macro with one use; the notes of do { } while (0) keep the order of the stores */
 #define OP_IMAGE_HEAD(packet, setup, tag) \
     do { \
         MMI_SQ_ZERO(0, packet); \
@@ -331,9 +331,9 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         p = buf + 0x100;
         tex = buf + k1;
         tag |= 5;
-        __asm__("" : "+r"(k1), "+r"(tag), "+r"(p));
+        __asm__("" : "+r"(k1), "+r"(tag), "+r"(p)); /* DEBT(ORDER): both constants and p are complete before the first store */
         *(u32 *)p = tag;
-        __asm__("");
+        __asm__(""); /* DEBT(ORDER): the tag is stored before the address is computed */
     }
     *(u32 *)(p + 4) = buf - (u8 *)0x80000000;
     __asm__(""); /* DEBT(ORDER) */
@@ -447,7 +447,7 @@ void op_ot_draw(void) {
     sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
     sceGsSyncPath(0, 0);
     op_func_final_run();
-    g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
+    g_OpOtDrawTime[0] = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
 /* Link a bucket into the doubly linked chain: next is the following bucket, last points to the bucket itself (empty). */

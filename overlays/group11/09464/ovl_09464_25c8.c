@@ -2,17 +2,13 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-typedef struct {
-    void *task;
-} TaskArg_09464;
-
 extern u16 g_scene_state;
 extern float g_scene_time_sec;
 
 extern void MsEffectEndMotion(s32, s32);
 extern s32 MsTestCheckMotion(s32);
 
-void ronso_seed_cannon_scene_task(TaskArg_09464 *ctx)
+void ronso_seed_cannon_scene_task(EgoTaskCall *call)
 {
     switch (g_scene_state) {
     case 0:
@@ -38,10 +34,8 @@ void ronso_seed_cannon_scene_task(TaskArg_09464 *ctx)
         break;
     case 4:
         if (MsTestCheckMotion(g_caster_id) != 0) {
-            TaskArg_09464 arg;
             MsEffectEndMotion(g_caster_id, 0);
-            arg.task = ctx->task;
-            EgoListItm_unlink(&arg);
+            ego_task_unlink(call->task);
         }
         break;
     }

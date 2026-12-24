@@ -42,9 +42,9 @@ s16 TkMn2GetStatusBG(void)
     return g_TkMn2StatusBGValue;
 }
 
-void TkMn2GetStatusWeaponMesPos(s16 *dst, int a1)
+void TkMn2GetStatusWeaponMesPos(s16 *dst, int shifted)
 {
-    if (a1) {
+    if (shifted) {
         dst[0] = g_TkMn2StatusWeaponMesPlateShifted.rect[0] + g_TkMn2StatusWeaponMesTextOfs[0];
         dst[1] = g_TkMn2StatusWeaponMesPlateShifted.rect[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     } else {
@@ -53,9 +53,9 @@ void TkMn2GetStatusWeaponMesPos(s16 *dst, int a1)
     }
 }
 
-void TkMn2GetStatusWeaponMesPos2(s16 *dst, int a1)
+void TkMn2GetStatusWeaponMesPos2(s16 *dst, int shifted)
 {
-    if (a1) {
+    if (shifted) {
         dst[0] = g_TkMn2StatusWeaponMes2PlateShifted.rect[0] + g_TkMn2StatusWeaponMesTextOfs[0];
         dst[1] = g_TkMn2StatusWeaponMes2PlateShifted.rect[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     } else {
@@ -564,31 +564,31 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
 {
     int dx = x + (g_TkMn2SummonCmdRowPos[0] - g_TkMn2StatusWeaponMesPlate.rect[0]);
     int dy = y + (g_TkMn2SummonCmdRowPos[1] - g_TkMn2StatusWeaponMesPlate.rect[1]);
-    FlagRec r0 = g_TkMn2StatusEquipPlate;
-    FlagRec r1 = g_TkMn2StatusWeaponMesPlate;
-    FlagRec r2 = g_TkMn2StatusWeaponMes2Plate;
-    FlagRec r3 = g_TkMn2StatusEquipPlate2;
+    FlagRec equipPlate = g_TkMn2StatusEquipPlate;
+    FlagRec mesPlate = g_TkMn2StatusWeaponMesPlate;
+    FlagRec mes2Plate = g_TkMn2StatusWeaponMes2Plate;
+    FlagRec equipPlate2 = g_TkMn2StatusEquipPlate2;
     int x;
     int y;
 
-    r0.rect[0] += dx;
-    r1.rect[0] += dx;
-    r2.rect[0] += dx;
-    r3.rect[0] += dx;
-    r0.rect[1] += dy;
-    r1.rect[1] += dy;
-    r2.rect[1] += dy;
-    r3.rect[1] += dy;
-    TkMn2DrawCommonWindow(&r0);
-    TkMn2DrawCommonPlateL(&r1);
-    TkMn2DrawRectPlate(&r2);
-    TkMn2DrawCommonPlateR(&r3);
-    TkMn2DrawShapeXY(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
-    x = r1.rect[0] + g_TkMn2StatusWeaponMesTextOfs[0];
-    y = r1.rect[1] + g_TkMn2StatusWeaponMesTextOfs[1];
+    equipPlate.rect[0] += dx;
+    mesPlate.rect[0] += dx;
+    mes2Plate.rect[0] += dx;
+    equipPlate2.rect[0] += dx;
+    equipPlate.rect[1] += dy;
+    mesPlate.rect[1] += dy;
+    mes2Plate.rect[1] += dy;
+    equipPlate2.rect[1] += dy;
+    TkMn2DrawCommonWindow(&equipPlate);
+    TkMn2DrawCommonPlateL(&mesPlate);
+    TkMn2DrawRectPlate(&mes2Plate);
+    TkMn2DrawCommonPlateR(&equipPlate2);
+    TkMn2DrawShapeXY(mes2Plate.rect[0] + 0x58, mes2Plate.rect[1], 0xD7);
+    x = mesPlate.rect[0] + g_TkMn2StatusWeaponMesTextOfs[0];
+    y = mesPlate.rect[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     TkMn2DrawMesL(x, y, idx < g_TkMenuSummonCommandCountA ? TOMenuGetStatusMes(0x15) : TOMenuGetStatusMes(0x16), 0);
-    x = r2.rect[0] + g_TkMn2StatusWeaponMesTextOfs[0];
-    y = r2.rect[1] + g_TkMn2StatusWeaponMesTextOfs[1];
+    x = mes2Plate.rect[0] + g_TkMn2StatusWeaponMesTextOfs[0];
+    y = mes2Plate.rect[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     TkMn2DrawMesL(x, y, TkMn2GetCommandName(g_TkMenuSummonCommands[idx]), 0);
 }
 
@@ -627,16 +627,16 @@ void MenuStatus_DrawSummonPlate(int x, int y, int chr, int mode, s32 *slideRatio
 
 void MenuStatus_DrawEquipPlate(int, int);
 
-int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int *p6, int *p7, int t52)
+int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *slideRatio, int *slideFrom, int *slideTo, int *playerPos, int openRatio)
 {
-    int s2 = (MenuMn2_Ease(t52, 1) * 0x155) / 0x1000;
+    int slideX = (MenuMn2_Ease(openRatio, 1) * 0x155) / 0x1000;
 
     MenuPlayer_DamageClass(chr);
     switch (mode) {
     case 0:
         chr = TkMenuGetCurrentPlayer();
         TkMn2TransFaceTex(0);
-        MenuPlayer_DrawFaceSlide(x + g_TkMn2StatusFaceSlidePos[0], y + g_TkMn2StatusFaceSlidePos[1], *p4, *p5, *p6);
+        MenuPlayer_DrawFaceSlide(x + g_TkMn2StatusFaceSlidePos[0], y + g_TkMn2StatusFaceSlidePos[1], *slideRatio, *slideFrom, *slideTo);
         break;
     case 3:
         chr = TkMenuGetCurrentSummon();
@@ -644,22 +644,22 @@ int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int *
     case 1:
         chr = TkMenuGetCurrentSummon();
         TkMn2TransFaceTex(1);
-        MenuSummon_DrawFaceSlide(x + g_TkMn2FaceSlideOfs[0], y + g_TkMn2FaceSlideOfs[1], *p4, *p5, *p6);
+        MenuSummon_DrawFaceSlide(x + g_TkMn2FaceSlideOfs[0], y + g_TkMn2FaceSlideOfs[1], *slideRatio, *slideFrom, *slideTo);
         break;
     }
     switch (mode) {
     case 0:
-        MenuStatus_DrawEquipPlate(chr, s2);
-        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageGaugePlate.rect[0], g_TkMn2LimitPageGaugePlate.rect[1], chr);
+        MenuStatus_DrawEquipPlate(chr, slideX);
+        DrawLimitPageOverDrive(slideX + g_TkMn2LimitPageGaugePlate.rect[0], g_TkMn2LimitPageGaugePlate.rect[1], chr);
     case 2:
         TkMn2DrawChrStatusPlate(g_TkMn2StatusNamePlateRect[0], g_TkMn2StatusNamePlateRect[1], chr);
         break;
     case 3:
-        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.rect[0], g_TkMn2LimitPageSummonGaugePlate.rect[1], chr);
+        DrawLimitPageOverDrive(slideX + g_TkMn2LimitPageSummonGaugePlate.rect[0], g_TkMn2LimitPageSummonGaugePlate.rect[1], chr);
         break;
     case 1:
-        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.rect[0], g_TkMn2LimitPageSummonGaugePlate.rect[1], chr);
-        MenuSummon_DrawCommandRows(chr, s2);
+        DrawLimitPageOverDrive(slideX + g_TkMn2LimitPageSummonGaugePlate.rect[0], g_TkMn2LimitPageSummonGaugePlate.rect[1], chr);
+        MenuSummon_DrawCommandRows(chr, slideX);
         break;
     }
     TkMn2DrawKickPacket();
@@ -725,13 +725,13 @@ void TkMenuStatusClearWindowSlots(void)
     TkMn2GetStatusPos();
 }
 
-void MenuStatus_Start(Task *o, int a1)
+void MenuStatus_Start(Task *o, int startArg)
 {
     g_TkMenuFaceSlideRatio = 0;
     g_TkMenuFaceSlideFromPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFaceSlideToPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFacePlayerPos = TkMenuGetCurrentPlayerPos();
-    o->startArg = a1;
+    o->startArg = startArg;
     o->control.step = 0;
     {
         Task *task = MenuStatus_OpenMainWindow();
@@ -801,7 +801,7 @@ void TkMn2WindowStepFade(Task *o) {
     }
 }
 
-int TkMenuGetCommandMax(MenuCommandEntry *p, int flag, int a2, int a3)
+int TkMenuGetCommandMax(MenuCommandEntry *p, int flag, int group, int subgroup)
 {
     int n = 0;
 
@@ -809,7 +809,7 @@ int TkMenuGetCommandMax(MenuCommandEntry *p, int flag, int a2, int a3)
         return 8;
     }
     while (p->group != 0xFF) {
-        if (p->group == a2 && p->subgroup == a3) {
+        if (p->group == group && p->subgroup == subgroup) {
             n++;
         }
         p++;
@@ -817,7 +817,7 @@ int TkMenuGetCommandMax(MenuCommandEntry *p, int flag, int a2, int a3)
     return n;
 }
 
-int TkMenuGetCommandOffset(MenuCommandEntry *p, int flag, int a2, int a3)
+int TkMenuGetCommandOffset(MenuCommandEntry *p, int flag, int group, int subgroup)
 {
     int n = 0;
 
@@ -825,7 +825,7 @@ int TkMenuGetCommandOffset(MenuCommandEntry *p, int flag, int a2, int a3)
         return 0;
     }
     while (p->group != 0xFF) {
-        if (p->group == a2 && p->subgroup == a3) {
+        if (p->group == group && p->subgroup == subgroup) {
             return n;
         }
         p++;
@@ -897,7 +897,7 @@ void TkMenuFlushSummonCommand(int chr)
     }
 }
 
-int TkMenuGetDispCommand(int a0, int a1, int a2, int chr, int *out)
+int TkMenuGetDispCommand(int page, int kind, int sub, int chr, int *out)
 {
     u8 *dummy;
     u8 *dummy2;
@@ -909,13 +909,13 @@ int TkMenuGetDispCommand(int a0, int a1, int a2, int chr, int *out)
     int i;
 
     tbl = MsMenuStatusNum(0, &dummy);
-    n = TkMenuGetCommandMax(tbl, a0, a1, a2);
-    off = TkMenuGetCommandOffset(tbl, a0, a1, a2);
+    n = TkMenuGetCommandMax(tbl, page, kind, sub);
+    off = TkMenuGetCommandOffset(tbl, page, kind, sub);
     ret = n;
     for (i = 0; i < ret; i++) {
         out[i] = 0;
     }
-    if (a1 == 1) {
+    if (kind == 1) {
         for (i = 0; i < n; i++) {
             int c64 = 0x64;
             u16 id;
@@ -934,30 +934,30 @@ int TkMenuGetDispCommand(int a0, int a1, int a2, int chr, int *out)
         }
         return n;
     }
-    if (a0 == 0) {
-        int w = TkMenuGetWeapon(chr);
-        int a = TkMenuGetArmor(chr);
+    if (page == 0) {
+        int weapon = TkMenuGetWeapon(chr);
+        int armor = TkMenuGetArmor(chr);
 
-        if (w != 0xFF) {
-            u16 *p = MsGetSaveWeapon(w, &dummy2)->abilities;
+        if (weapon != 0xFF) {
+            u16 *p = MsGetSaveWeapon(weapon, &dummy2)->abilities;
             for (i = 0; i < 4; i++) {
-                u16 v = p[i];
-                if (v != 0 && v != 0xFF) {
-                    *out++ = v;
+                u16 ability = p[i];
+                if (ability != 0 && ability != 0xFF) {
+                    *out++ = ability;
                 }
             }
         }
-        if (a != 0xFF) {
-            u16 *p = MsGetSaveWeapon(a, &dummy2)->abilities;
+        if (armor != 0xFF) {
+            u16 *p = MsGetSaveWeapon(armor, &dummy2)->abilities;
             for (i = 0; i < 4; i++) {
-                u16 v = p[i];
-                if (v != 0 && v != 0xFF) {
-                    *out++ = v;
+                u16 ability = p[i];
+                if (ability != 0 && ability != 0xFF) {
+                    *out++ = ability;
                 }
             }
         }
     } else {
-        switch (a1) {
+        switch (kind) {
         case 0x40:
         case 0x41:
         case 0x42:

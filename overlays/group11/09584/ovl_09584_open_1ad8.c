@@ -11,8 +11,8 @@ extern int g_before_ot_cb_registered;
 extern u8 g_dark_effect_timeline[];
 extern u8 g_charge_effect_timeline[];
 extern u8 g_swarm_fadeout_seymour_effect_timeline[];
-extern int D_01B00900;
-extern int D_01B00904;
+extern int g_cue_done;
+extern int g_ready_sent;
 extern int g_motion_ready;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
@@ -99,8 +99,8 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B00900
-#define SHARED_S2 D_01B00904
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"

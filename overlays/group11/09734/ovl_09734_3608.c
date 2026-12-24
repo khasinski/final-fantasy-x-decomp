@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 
-void spline_init_linear_segment(float *a0, float (*pts)[4], int n,
+void spline_init_linear_segment(float *table, float (*pts)[4], int n,
                    float x0, float y0, float z0,
                    float x1, float y1, float z1)
 {
@@ -16,5 +16,5 @@ void spline_init_linear_segment(float *a0, float (*pts)[4], int n,
         (*p)[2] = z0 + (z1 - z0) * t;
         (*p)[3] = 1.0f;
     }
-    op_spline_xyz_table(a0, pts[0], n);
+    op_spline_xyz_table(table, pts[0], n);
 }

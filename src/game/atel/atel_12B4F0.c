@@ -146,7 +146,7 @@ int Native_00a3_GetWorkerPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     sptr r = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    /* DEBT(CAST): keep each resolved address in its original operand register. */
+    /* DEBT(CAST): the operand variables also hold their resolved addresses, 16 off with separate variables */
     r = (sptr)AtelGetRealVarAdrs(a, r);
     q = (sptr)AtelGetRealVarAdrs(a, q);
     Script_GetWorkerPos(v, (float *)r, (float *)q, AtelGetRealVarAdrs(a, p));

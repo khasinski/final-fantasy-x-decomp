@@ -18,6 +18,9 @@
 
 VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
 VU0_CHECK_OFFSET(MdcBreakWork, center, 0x10);
+VU0_CHECK_OFFSET(ScriptSub, data.draw.color, 0xC8);
+VU0_CHECK_OFFSET(ScriptThread, result, 0);
+VU0_CHECK_OFFSET(ScriptThread, modelMatrix, 0x80);
 VU0_CHECK_OFFSET(MdcBreakPiece, uv0, 0x30);
 VU0_CHECK_OFFSET(MdcBreakPiece, centroid, 0x60);
 VU0_CHECK_OFFSET(MdcBreakPiece, direction, 0x70);
@@ -295,9 +298,7 @@ out:
 }
 
 /* NOTE: needs `-Btools/cc/ee-as-delay-r5900/` for this unit in config/cflags.txt (the period assembler moves the
- * `cvt.s.w` of the int->float conversions into the unfilled `jal` delay slots); the rest of the unit is unchanged by it.
- * DEBT(ORDER): the record loop is written with gotos: in the original the -1 terminator
- * constant was rematerialised by reload at both loop tests. */
+ * `cvt.s.w` of the int->float conversions into the unfilled `jal` delay slots); the rest of the unit is unchanged by it. */
 void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams *prm, void *m, u_long128 *center, float f)
 {
     u8 mtx[0x40];
@@ -316,7 +317,6 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
     for (i = 0; i < mdc->count; i++, ent++) {
         OmdH *obj;
         s32 w8;
-        u8 c;
         u8 *vtx;
         MdcTriangleGroup *h;
         MdcTriangle *t;
@@ -325,21 +325,13 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
         OPU_BREAK_SET_MATRIX(mtx);
         obj = mdcModel(ent);
         w8 = obj->va;
-        h = mdcTriangleGroups(obj);
         vtx = (u8 *)(sptr)w8 + (sptr)obj;
-        {
-            s32 b = h->type;
-            c = (u8)h->type;
-            if (b == -1) {
-                continue;
-            }
-        }
-    top: {
+        for (h = mdcTriangleGroups(obj); h->type != -1; h = (MdcTriangleGroup *)t) {
             int n;
             int tot;
             int j;
 
-            if ((s8)c != 0x10) {
+            if (h->type != MDC_TRIANGLE_GROUP) {
                 func_002EA328(1);
             }
             n = h->count;
@@ -350,21 +342,16 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
             } else {
                 out->count = tot;
                 for (j = 0; j < h->count; e++) {
-                    u32 w0, w1, w2;
                     float a;
 
-                    w0 = t->uv[0];
-                    w1 = t->uv[1];
-                    w2 = t->uv[2];
-                    __asm__("" : : "r"(w0), "r"(w1), "r"(w2)); /* DEBT(ORDER): load all three UV pairs before unpacking */
-                    OPU_BREAK_UNPACK_UV(e, w0, w1, w2);
+                    OPU_BREAK_UNPACK_UV(e, t);
                     {
                         float x0, y0, z0;
                         float x1, y1, z1;
                         float x2, y2, z2;
                         float cx, cy, cz;
                         float *p;
-                        register int i0 __asm__("$5") = t->vertex[0]; /* DEBT(REG): load the first vertex index into a1 */
+                        int i0 = t->vertex[0];
                         int i1 = t->vertex[1];
                         int i2 = t->vertex[2];
                         p = (float *)(vtx + i0 * 16);
@@ -413,14 +400,6 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
                     e->tex0[0] = h->tex0[0];
                     e->tex0[1] = h->tex0[1];
                     e->color = h->color;
-                }
-            }
-            h = (MdcTriangleGroup *)t;
-            {
-                s32 b = h->type;
-                c = (u8)h->type;
-                if (b != -1) {
-                    goto top; /* DEBT(GOTO): while(h->type!=-1) swaps s1/s2 (prm vs t) in global.c due to loop_depth */
                 }
             }
         }
@@ -1572,11 +1551,11 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             u32 offsets;
             value = (uptr)*(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
             offsets = sub->data.draw.textureOffsets.packed;
-            *(volatile u32 *)&ctx->specular = 0;
+            *(volatile u32 *)&ctx->specular = 0; /* DEBT(FAKE): the plain store gives other code */
             ctx->textureOffsets.packed = offsets;
         }
         __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
-        *(volatile u32 *)&ctx->secondMatrix = 0;
+        *(volatile u32 *)&ctx->secondMatrix = 0; /* DEBT(FAKE): the plain store gives other code */
         {
             u32 w40 = sub->data.draw.params.word;
             ctx->x40 = w40;
@@ -1651,12 +1630,18 @@ typedef struct EncSurface {
 void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
 void op_zbuf_fill(s32);
 
+/* The last lane of a parameter vector is a float here and a packed word elsewhere (opp_2AF1D0.c reads it as u32). */
+typedef union OpusParameterWord {
+    float value;
+    u32 word;
+} OpusParameterWord;
+
 void op_ota_encount1_draw(void *arg0, void *slot)
 {
     EncWork *w = (EncWork *)arg0;
     Oef2TextureCopy buf;
     EncSurface *surface;
-    register ScriptThread *mem __asm__("$19") = op_spr_alloc(0x400); /* DEBT(REG): retain the temporary thread in s3 across setup calls */
+    ScriptThread *mem = op_spr_alloc(0x400);
     EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
@@ -1664,6 +1649,7 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     OpusPool *pool = w->pool;
     void *projected = mem->drawMatrix;
     ScriptSub *target = w->target;
+    float light;
 
     op_oef2_tex0_get(w->resource, command->texture, &buf);
     surface = pool->slots.workBuffer;
@@ -1673,21 +1659,15 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     request->specular = 0;
     request->workBuffer = (void *)(uptr)0x01F80000;
     opps_md_point4_init(request, mem, pool, source, command->lights);
-    {
-        s16 right = 0x1FF;
-        register s16 low __asm__("$6") = 1; /* DEBT(REG): reuse a2 for the minimum X and Y coordinates */
-        float light;
-
-        request->baseLevel = (s32)(source->params[0].w * 0.5f);
-        light = *(volatile float *)&source->params[1].w; /* DEBT(FAKE): volatile keeps this load before the four stores and the stores in this order */
-        __asm__("" : "+f"(light) : "r"(mem)); /* DEBT(ORDER): the thread lives past the call, so that its argument copy stays behind the stores */
-        *(volatile s16 *)&request->right = right;
-        *(volatile s16 *)&request->top = low;
-        *(volatile s16 *)&request->bottom = 0x19F;
-        *(volatile s16 *)&request->left = low;
-        request->lightLevel = (s32)(light * 0.5f);
-    }
+    request->baseLevel = (s32)(source->params[0].w * 0.5f);
+    light = ((OpusParameterWord *)&source->params[1].w)->value; /* DEBT(TYPE): through the union, so that the stores below stay behind it */
+    request->left = 1;
+    request->right = 0x1FF;
+    request->top = 1;
+    request->bottom = 0x19F;
+    request->lightLevel = (s32)(light * 0.5f);
     op_m_copy(scaleMatrix, w->scale);
+    __asm__("" : "=m"(mem->yieldTicks)); /* DEBT(ORDER): the original still uses the temporary thread here; it orders the arguments and gives mem $s3 */
     op_mul_m(projected, w->local, scaleMatrix);
     op_mul_m(projected, w->projection, projected);
     op_zbuf_fill(0);
@@ -2076,7 +2056,7 @@ void opus_encount4_init(EncModels *w, Oef2Hdr *res, OpusPool *p324, ScriptSub *s
 
 int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no_arg, s16 *pc)
 {
-    u8 unused_mat[0x40];
+    u8 unused_mat[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes, the size of a matrix */
     EncModels *a0 = p_arg;
     ScriptSub *no = no_arg;
     EncModel *p;
@@ -2292,8 +2272,12 @@ void opus_encount4_ref_draw(void *models, void *command)
     opps_md_point4_init(ctx, 0, pool, source, lightArgs);
 
     {
-        register u32 n __asm__("$3") = source->resourceIndex; /* DEBT(REG): reuse v1 for resource index and entry count */
-        tex = op_oef2_a_get(pool->resources[n].effect, 2, 1);
+        int n;
+
+        n = source->resourceIndex;
+        n *= sizeof(pool->resources[0]);
+        /* DEBT(CAST): entry n / sizeof of the resources, by its byte offset: the offset and the count below share a register */
+        tex = op_oef2_a_get(((OpusPool *)((u8 *)pool + n))->resources[0].effect, 2, 1);
         n = group->count;
         if (n != 0) {
             do {
@@ -2318,7 +2302,7 @@ void opus_encount4_ref_draw(void *models, void *command)
                 }
                 i++;
                 p++;
-            } while (i < (s32)n);
+            } while (i < (u16)n);
         }
     }
 }
@@ -2753,11 +2737,11 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     MdcModelEntry *entry;
     MimicPart *p;
     ScriptSub *partSub;
-    int i;
+    int i; /* the slot, in between the number of models */
     int k;
     u32 color;
-    int nb;
     MdcHdr *header;
+    u_long128 translation; /* the row that op_unit_m clears */
 
     sub = thread->sub;
     pool = &thread->pool;
@@ -2765,7 +2749,6 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     mC0 = (Vec4 *)thread->drawMatrix;
     req = &thread->scratch.draw;
     w = sub->work.mimic;
-    __asm__("" : "+r"(w) : "r"(sub), "r"(pool), "r"(m80)); /* DEBT(ORDER): save the three pointers first; makes a0 a reload register */
     chr = w->srcEntry->chr;
     chr2 = w->dstEntry->chr;
     if (Ch_GetMotionSpeed(chr) != 0) {
@@ -2784,8 +2767,8 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         opus_get_bone_matrix(m80, w->srcEntry->chr, p->boneIdx);
         OPU_COPY_QUAD(thread->workMatrix.values[3], thread->modelMatrix[3]);
         op_unit_m((float *)m80);
-        *(u_long128 *)thread->modelMatrix[3] = *(const u_long128 *)thread->workMatrix.values[3];
-        __asm__("" : : "r"(i)); /* DEBT(ORDER): restore the translation before the scale is set up */
+        translation = *(const u_long128 *)thread->workMatrix.values[3];
+        MMI_SQV(translation, 0xB0, thread); /* modelMatrix[3] */
         op_xyz_scale(thread->workMatrix.values[0], p->pos, p->pos[3]);
         MMI_SQ_ZERO(0x50, thread);
         op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
@@ -2805,15 +2788,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     Ch_DrawCalcShade(chr, &thread->result.vectors[0].x, &thread->result.vectors[0].y, &thread->result.vectors[0].z);
     thread->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, -1);
     op_xyzw_scale(&thread->result.vectors[0], &thread->result.vectors[0], 128.0f);
-    __asm__("" : : "r"(sub)); /* DEBT(ORDER): load the slot before the colour block */
-    {
-        u32 rgba;
-
-        OPU_COLOR_LOAD_RESULT(thread);
-        OPU_COLOR_PACK(rgba);
-        sub->data.draw.color.word = rgba;
-    }
-    __asm__(""); /* DEBT(ORDER): store the colour before reading the model data */
+    OPU_COLOR_PACK_RESULT(thread, sub);
     mdc = w->mdcBuf;
     rootMatrix = root;
     for (k = 0; k < 16; k++) {
@@ -2821,8 +2796,8 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     }
     header = w->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
     entry = header->entries;
-    nb = Ch_GetNbModel(chr2);
-    for (k = 0; k < nb; k++, entry++) {
+    i = Ch_GetNbModel(chr2);
+    for (k = 0; k < i; k++, entry++) {
         OmdH *model = mdcModel(entry);
 
         model->va = Ch_ModelGetVtexPtr(chr2, k) - (sptr)model;

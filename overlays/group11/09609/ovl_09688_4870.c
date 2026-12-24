@@ -4,14 +4,14 @@ extern s32 g_status_charge_particle_ids[];
 
 extern void effect_caster_weapon_sync_pobj_pos(P8PObj *);
 
-void reels_status_charge_start(EffectScript *arg0) {
+void reels_status_charge_start(EffectScript *script) {
     Scene9688 *work = g_scene;
-    DirectGroup *sub = &work->subB;
+    TrailVolley *sub = &work->status;
     s32 idx;
     s32 slotIdx;
     P8PObj *slot;
 
-    idx = arg0->reg[0].number;
+    idx = script->reg[0].number;
     sub->mode = idx;
     slotIdx = g_status_charge_particle_ids[idx];
     slot = &work->items[slotIdx];

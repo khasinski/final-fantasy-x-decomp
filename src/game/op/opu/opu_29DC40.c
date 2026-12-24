@@ -730,23 +730,7 @@ u16 *opu_v_u2(ScriptThread *th, u16 *pc)
         break;
     }
     }
-    {
-        float *dst = sub->pos;
-        register float *start __asm__("$6") = s1->pos; /* DEBT(REG): feed the first VU vector load from a2 */
-        register float *end __asm__("$5"); /* DEBT(REG): feed the second VU vector load from a1 */
-        register u32 scale __asm__("$2"); /* DEBT(REG): stage the 1/4096 scale in v0 for qmtc2 */
-        u32 t3;
-        u32 t4;
-        u64 v;
-        u32 w;
-        __asm__("" : "+r"(dst)); /* DEBT(ORDER): form the destination address before loading the second position */
-        end = s2->pos;
-        scale = 0x39800000;
-        /* DEBT(FAKE): Explicit MIPS_MFC1 keeps weight/height mfc1 ahead of the split qmtc2/lqc2 sequence (direct float "r" shifts schedule). */
-        MIPS_MFC1(t3, weight);
-        MIPS_MFC1(t4, height);
-        OPU_LERP_POS(dst, start, end, t3, t4, scale, v, w);
-    }
+    OPU_LERP_POS(sub->pos, s1->pos, s2->pos, weight, height);
     return pc;
 }
 

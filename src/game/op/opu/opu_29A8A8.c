@@ -77,30 +77,32 @@ extern s32 g_OpuDebugCamAngle;
 extern R6Vec3 g_OpuDebugCamPos;
 extern R6Vec3 g_OpuDebugCamDir;
 
+/* g_OpRuntimeState as opu_debug_check uses it (OpRuntimeState names only a part, some members with another type).
+   The names are guessed from the use in this function. */
 typedef struct {
-    u8 b0;
-    s8 b1;
+    u8 paused;           /* OpRuntimeState.pauseMasks: switched by a button, */
+    s8 pauseHeld;        /* 0 while the button for single frames is pressed; the pause needs both */
     u8 pad2[4];
-    s16 h6;
-    u16 h8;
-    u16 hA;
-    u8 bC;
+    s16 slotRow;         /* slot chosen in the list below */
+    u16 slotList;        /* 0 or 1, index of slots.lists */
+    u16 runFrames16;     /* frames without pause since the restart */
+    u8 bC;               /* switched by a button, not read here */
     u8 padD;
-    s8 bE;
+    s8 debugCamera;
     u8 padF;
-    s8 b10;
+    s8 mirror;
     u8 pad11[4];
-    s8 b15;
+    s8 mode15;
     u8 pad16[2];
-    s32 w18;
+    s32 cameraHandle;
     u8 pad1C[0x18];
-    s32 w34;
+    s32 startArg;        /* passed to effect.start */
     u8 pad38[6];
-    s8 b3E;
-    s8 b3F;
-    s32 w40;
+    s8 targetIndex;      /* character the debug camera looks at */
+    s8 debugControls;    /* the pad controls the effects, the debug menu is off */
+    s32 runFrames;
     u8 pad44;
-    s8 b45;
+    s8 targetDrawIndex;
 } OpDbg;
 #define DBG (*(OpDbg *)&g_OpRuntimeState)
 
@@ -124,23 +126,23 @@ void opu_debug_check(void)
     s16 speed;
     s32 pause_and;
 
-    if (DBG.b10 == 0) {
+    if (DBG.mirror == 0) {
         return;
     }
 
     flag = 0;
     pad = &g_OpPad1State;
     if ((pad[0] & 0x8) && (pad[2] & 0x2) && hw->b8 != 0) {
-        if (DBG.b3F != 0) {
-            DBG.b3F = 0;
+        if (DBG.debugControls != 0) {
+            DBG.debugControls = 0;
             TkSetDebugMenuStatus(1);
         } else {
-            DBG.b3F = 1;
+            DBG.debugControls = 1;
             TkSetDebugMenuStatus(0);
         }
     }
 
-    if (DBG.b3F == 0) {
+    if (DBG.debugControls == 0) {
         return;
     }
 
@@ -182,10 +184,10 @@ do_reload:
                 if (hw->resourceMask & OP_TEST_EXTRA) {
                     op_vram_clear(0x3400, 0x800);
                 }
-                DBG.b0 = 0;
-                DBG.b1 = 0;
-                DBG.hA = 0;
-                DBG.w40 = 0;
+                DBG.paused = 0;
+                DBG.pauseHeld = 0;
+                DBG.runFrames16 = 0;
+                DBG.runFrames = 0;
                 {
                     u8 *cs = (u8 *)owu_chr_status;
                     for (i = 0; i < 0xF0; i++, cs += 0x20) {
@@ -222,12 +224,12 @@ do_reload:
                 if (obj1 != 0) {
                     OpusCallbacks *vt = obj1->callbacks;
                     OpusPoolCallbacks *pool = &vt->pool;
-                    s8 saved = DBG.b15;
-                    DBG.b15 = 0;
+                    s8 saved = DBG.mode15;
+                    DBG.mode15 = 0;
                     pool->f4C(0);
-                    vt->effect.start(DBG.w34);
+                    vt->effect.start(DBG.startArg);
                     pool->f5C(0);
-                    DBG.b15 = saved;
+                    DBG.mode15 = saved;
                 }
                 goto tail; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -237,20 +239,20 @@ do_reload:
             }
             if (pad[2] & 0x800) {
                 flag = 1;
-                DBG.b0 = ~DBG.b0;
+                DBG.paused = ~DBG.paused;
             }
-            if ((s8)DBG.b0 == 0) {
-                DBG.b1 = 0;
+            if ((s8)DBG.paused == 0) {
+                DBG.pauseHeld = 0;
                 p3 = pad[3];
             } else {
                 p3 = pad[3];
-                DBG.b1 = -1;
+                DBG.pauseHeld = -1;
                 if (p3 & 0x80) {
-                    DBG.b1 = 0;
+                    DBG.pauseHeld = 0;
                 }
             }
             {
-                s16 idx = DBG.h6;
+                s16 idx = DBG.slotRow;
                 if (p3 & 0x1) {
                     idx--;
                     if (idx < 0) {
@@ -263,7 +265,7 @@ do_reload:
                         idx = 0;
                     }
                 }
-                DBG.h6 = idx;
+                DBG.slotRow = idx;
             }
         }
 
@@ -276,17 +278,17 @@ do_reload:
                 DBG.bC = ~DBG.bC;
             }
             if (p2 & 0x20) {
-                DBG.h8 = (DBG.h8 + 1) & 1;
+                DBG.slotList = (DBG.slotList + 1) & 1;
             }
             if (p2 & 0x40) {
-                DBG.bE = ~(u8)DBG.bE;
-                opd_camera_change(DBG.bE);
+                DBG.debugCamera = ~(u8)DBG.debugCamera;
+                opd_camera_change(DBG.debugCamera);
             }
         }
 
         {
-            s16 bank = (s16)DBG.h8;
-            s16 idx = DBG.h6;
+            s16 bank = (s16)DBG.slotList;
+            s16 idx = DBG.slotRow;
             s16 *tbl = obj0->slots.lists[bank];
             s16 slot = tbl[idx];
             if (slot >= 0) {
@@ -315,7 +317,7 @@ do_reload:
             }
         }
 
-        if (DBG.w18 != 0) {
+        if (DBG.cameraHandle != 0) {
             if (!(pad[0] & 0x10)) {
                 if (!(pad[0] & 0x20)) {
                     float step = 1.0f;
@@ -347,23 +349,23 @@ do_reload:
 
                             /* both buttons select the next target, in the original too */
                             if (opuPadTrigger(pad, 0x2)) {
-                                DBG.b3E += 1;
+                                DBG.targetIndex += 1;
                             } else {
-                                DBG.b3E += 1;
+                                DBG.targetIndex += 1;
                             }
                             i = opus_chr_handle_count();
-                            if (DBG.b3E < 0) {
-                                DBG.b3E = i - 1;
+                            if (DBG.targetIndex < 0) {
+                                DBG.targetIndex = i - 1;
                             }
-                            if (DBG.b3E >= i) {
-                                DBG.b3E = 0;
+                            if (DBG.targetIndex >= i) {
+                                DBG.targetIndex = 0;
                             }
-                            i = (sptr)opd_target_handle_by_index(DBG.b3E);
+                            i = (sptr)opd_target_handle_by_index(DBG.targetIndex);
                             if (i != 0) {
                                 float pos[4];
                                 Ch_OptposGet((Chr *)i, 0, pos);
                                 op_xyz_scale(&g_OpuDebugCamTarget.x, pos, 1.0f);
-                                DBG.b45 = opus_chr_draw_index_nth(DBG.b3E);
+                                DBG.targetDrawIndex = opus_chr_draw_index_nth(DBG.targetIndex);
                             }
                             angle = g_OpuDebugCamTarget.y;
                             angle -= g_OpuDebugCamPos.y;
@@ -396,24 +398,24 @@ do_reload:
                     g_OpuDebugCamDir.x = g_OpuDebugCamTarget.x - g_OpuDebugCamPos.x;
                     g_OpuDebugCamDir.y = g_OpuDebugCamTarget.y - g_OpuDebugCamPos.y;
                     g_OpuDebugCamDir.z = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
-                    MsCameraSetRect(DBG.w18, 1, (void *)&g_OpuDebugCamPos);
-                    MsCameraSetRect(DBG.w18, 0, (void *)&g_OpuDebugCamTarget);
+                    MsCameraSetRect(DBG.cameraHandle, 1, (void *)&g_OpuDebugCamPos);
+                    MsCameraSetRect(DBG.cameraHandle, 0, (void *)&g_OpuDebugCamTarget);
                 }
             }
         }
     }
 
 tail:
-    pause_and = (s8)(DBG.b0 & (u8)DBG.b1);
+    pause_and = (s8)(DBG.paused & (u8)DBG.pauseHeld);
     if (pause_and == 0) {
-        DBG.hA += 1;
-        DBG.w40 += 1;
+        DBG.runFrames16 += 1;
+        DBG.runFrames += 1;
     }
     speed = 0x100;
     if (pause_and != 0) {
         speed = 0;
     }
-    if ((s8)DBG.b0 != 0 || flag != 0) {
+    if ((s8)DBG.paused != 0 || flag != 0) {
         for (i = 0; i < 0xF0; i++) {
             if (owu_chr_hd[i] != 0) {
                 Ch_SetMotionSpeed(owu_chr_hd[i], (s16)speed);

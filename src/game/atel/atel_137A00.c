@@ -107,7 +107,7 @@ int Native_c052_GetTGS(void) {
 }
 
 int Native_c053_DropFour(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    char buf[0x200]; /* DEBT(PADDING): unused local buffer, only reserves the frame */
+    char buf[0x200]; /* DEBT(PADDING): unused local buffer, only reserves the frame (8 off without it) */
 
     AtelPopStackInteger(a, ctx);
     AtelPopStackInteger(a, ctx);

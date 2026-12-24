@@ -6,6 +6,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
+#include "ffx/tex_anim.h"
 
 #ifndef NULL
 #define NULL ((void *)0)
@@ -227,10 +228,8 @@ typedef struct {
     char name[1];
 } PcFileEntry;
 
-extern char g_CdChannelNames[][0x80];
 extern char g_SaHddExFilePath[];
 extern char g_SaHddExFilePathFmt[];
-extern volatile u8 g_CdBGRequest; /* volatile: CD/decode busy-wait completion flag */
 
 extern u8 *get_read_buffer(void);
 extern void cd_channel_clear(int);
