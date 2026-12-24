@@ -42,7 +42,7 @@ static inline void convert_colors(u32 *c0, u32 *c1, u32 *c2, Strip *s)
 {
     EgoFloat4 *color;
 
-    OVL_SET_FACTOR_VF31X(0x437f0000); /* 255.0f */
+    OVL_LOAD_255_VF31X();
     OVL_SCALE_FTOI0_PTR(c0, color, s, offsetof(Strip, colors[2]));
     OVL_SCALE_FTOI0_PTR(c1, color, s, offsetof(Strip, colors[1]));
     OVL_SCALE_FTOI0_PTR(c2, color, s, offsetof(Strip, colors[0]));
