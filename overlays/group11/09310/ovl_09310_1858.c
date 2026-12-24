@@ -1,45 +1,17 @@
-#include "common.h"
-
+#include "scene.h"
+#include "p8_math.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    int w00;
-    int count;
-} Info510_09310_1858;
 
-typedef struct {
-    u8 pad00[0x30];
-    float pos[4];
-    float rot[4];
-    float base[4];
-    float ang[4];
-    float off[4];
-    float speed;
-    int timer;
-    u8 pad88[0x08];
-} Elem90_09310_1858;
-
-extern Info510_09310_1858 g_targets;
-extern Elem90_09310_1858 g_target_spins[];
-
-
-static inline void wrap_angle(float *p, float d)
-{
-    float v = *p + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *p = v;
-}
+extern P8Targets g_targets;
+extern BlenderTargetSpin g_target_spins[];
 
 int blender_spin_targets_step(void)
 {
     float m0[16];
     float m1[16];
     float tmp[4];
-    Elem90_09310_1858 *e;
+    BlenderTargetSpin *e;
     int i;
 
     if (g_target_spin_delay_frames > 0) {
