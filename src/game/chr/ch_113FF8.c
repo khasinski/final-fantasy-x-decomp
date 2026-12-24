@@ -1,6 +1,7 @@
 /* tu_021 0x113ff8-0x115e70: low; ~Ch (config/tu_map.tsv) */
 #include "common.h"
 #include "vu0.h"
+#include "ffx/vu0_lib.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -808,6 +809,5 @@ void Sg_VecScale(Vec4 *dst, const Vec4 *src, float scale)
 
 void Sg_VecCopy4(u_long128 *dst, u_long128 *src)
 {
-    register u_long128 t __asm__("$6") = *src; /* DEBT(FAKE): original quadword temp lives in a2 */
-    *dst = t;
+    libvu0_copy_vector(dst, src);
 }

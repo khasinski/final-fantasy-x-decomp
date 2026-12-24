@@ -68,7 +68,7 @@ game/menu/to/to_218A78 -Btools/cc/ee-as-delay-r5900/
 game/op/opu/opu_2A0820 -Btools/cc/ee-as-delay-r5900/
 game/op/op_2B2E70 -Btools/cc/ee-as-delay/
 game/chr/ch_111B50 -Wa,-G4
-game/chr/ch_113FF8 -Wa,-G4
+game/chr/ch_113FF8 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/chr/ch_10AD70 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/main/sg_115E70 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/chr/ch_1074A8 -Wa,-G4
