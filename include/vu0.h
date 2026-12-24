@@ -427,7 +427,6 @@ static inline void VU0_FTOI0_SHL16_SW(void *dst, int doff, const void *src, int 
 /* Named block (docs/ASM_POLICY.md §4 rule 5): inline VU0 helpers of the abm world-map code, one straight-line block per operation,
  * pointers chosen by the compiler.
  *   VU0_ABM_APPLY_POINT(dst, m, v)  dst = m * (v.xyz, 1)   (4x4 matrix times point)
- *   VU0_ABM_PERSP_DIV(p, bits)      p.xyz /= w             (w given as raw float bits in a GPR)
  *   VU0_ABM_FTOI4XY(dst, src)       dst.xy = 28.4 fixed point of src.xy, dst.zw = (int)src.zw */
 #if VU0_ASM
 #define VU0_ABM_APPLY_POINT(dst, m, v) \
@@ -457,15 +456,6 @@ static inline void VU0_FTOI0_SHL16_SW(void *dst, int doff, const void *src, int 
         "vmaddw.xyzw $vf26, $vf31, $vf0w\n" \
         "sqc2 $vf26, 0x0(%2)" \
         : : "r"(v), "r"(m), "r"(dst) : "memory")
-#define VU0_ABM_PERSP_DIV(p, bits) \
-    __asm__ volatile( \
-        "lqc2 $vf4, 0x0(%0)\n" \
-        "qmtc2.ni %1, $vf5\n" \
-        "vdiv Q, $vf0w, $vf5x\n" \
-        "vwaitq\n" \
-        "vmulq.xyz $vf4, $vf4, Q\n" \
-        "sqc2 $vf4, 0x0(%0)" \
-        : : "r"(p), "r"(bits) : "memory")
 #define VU0_ABM_FTOI4XY(dst, src) \
     __asm__ volatile( \
         "lqc2 $vf8, 0x0(%1)\n" \
@@ -476,7 +466,6 @@ static inline void VU0_FTOI0_SHL16_SW(void *dst, int doff, const void *src, int 
 #else
 #define VU0_ABM_APPLY_POINT(dst, m, v) vu0m_apply_point(dst, m, v)
 #define VU0_ABM_APPLY_POINT_SRC_FIRST(dst, m, v) vu0m_apply_point(dst, m, v)
-#define VU0_ABM_PERSP_DIV(p, bits) vu0m_scale(p, p, vu0m_div(1.0f, VU0M_RAW(bits)), 3)
 static inline void VU0_ABM_FTOI4XY(void *dst, const void *src)
 {
     Vu0Vec v = vu0m_load(src), xy = vu0m_ftoiv(v, 4, 2);
