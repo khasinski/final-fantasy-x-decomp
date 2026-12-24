@@ -52,56 +52,89 @@ void op_func_final_free(u32 id) {
     op_func_ot_free(id, OP_TIMED_BANK_3);
 }
 
+/* ALPHA_1 write: the blend equation and the fixed alpha value are stored as single bytes. */
+typedef struct OpAlphaBytes {
+    u8 blend;
+    u8 pad1[3];
+    u8 fix;
+    u8 pad5[3];
+    u64 reg;
+} OpAlphaBytes;
+
+/* A blended rectangle over the whole screen, for an ordering table. */
+typedef struct OpFlashPacket {
+    /* 0x00 */ u64 dma[2]; /* OpChain10; no pointers here, the offsets are fixed */
+    /* 0x10 */ struct { u64 tag, registers; } gif;
+    /* 0x20 */ OpAlphaBytes alpha;
+    /* 0x30 */ u_long128 rgba;
+    /* 0x40 */ u_long128 xyz0;
+    /* 0x50 */ u_long128 xyz1;
+} OpFlashPacket;
+
+/* The same sent at once: it switches the depth test off and restores TEST at the end. */
+typedef struct OpFlashPath3Packet {
+    /* 0x00 */ u64 dmaTag;
+    /* 0x08 */ u64 dmaPad;
+    /* 0x10 */ struct { u64 tag, registers; } gif;
+    /* 0x20 */ OpAlphaBytes alpha;
+    /* 0x30 */ GsAdPacket test;
+    /* 0x40 */ u_long128 rgba;
+    /* 0x50 */ u_long128 xyz0;
+    /* 0x60 */ u_long128 xyz1;
+    /* 0x70 */ u_long128 restoreTest;
+} OpFlashPath3Packet;
+
 void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
 {
+    OpFlashPacket *packet = (OpFlashPacket *)p;
     u_long128 qcol;
     u64 t10 = 0x40A3400000008001ULL;
     register u64 t18 __asm__("$2") = 0x441EULL;
     u_long128 v0, v1;
 
-    *(u64 *)(p + 0x10) = t10;
-    *(u64 *)(p + 0x18) = t18;
-    MMI_SQ_ZERO(0x20, p);
-    p[0x20] = a2;
-    p[0x24] = a3;
-    *(u64 *)(p + 0x28) = 0x42ULL;
+    packet->gif.tag = t10;
+    packet->gif.registers = t18;
+    MMI_SQ_ZERO(0x20, packet); /* alpha */
+    packet->alpha.blend = a2;
+    packet->alpha.fix = a3;
+    packet->alpha.reg = 0x42ULL;
     MMI_EXPAND_U8X4(qcol, col);
-    *(u_long128 *)(p + 0x30) = qcol;
+    packet->rgba = qcol;
     OP_XYZ2_FAR_7000(v0);
     OP_XYZ2_FAR_9000(v1);
-    *(u_long128 *)(p + 0x40) = v0;
-    *(u_long128 *)(p + 0x50) = v1;
-    op_packet_add_ot_after_ppp(p, 6, 0x17, 0);
-    return p + 0x60;
+    packet->xyz0 = v0;
+    packet->xyz1 = v1;
+    op_packet_add_ot_after_ppp((OpChain10 *)packet->dma, sizeof(*packet) / sizeof(Qword), 0x17, 0);
+    return packet + 1;
 }
 
 void op_flash_path3(s32 col, s32 a1, s32 a2)
 {
     register u32 b2 __asm__("$18") = a2 & 0xFF;
     register u32 b1 __asm__("$17") = a1 & 0xFF;
-    u8 *p;
+    OpFlashPath3Packet *packet;
     u_long128 v0, v1;
     GsEnvPacket *gs;
 
-    p = (u8 *)op_spr_alloc(0x100);
+    packet = (OpFlashPath3Packet *)op_spr_alloc(0x100);
     gs = &g_GsEnvInitPacket;
-    *(u64 *)(p + 0x00) = 0x70000007ULL;
-    *(u64 *)(p + 0x10) = 0x60A3400000008001ULL;
-    *(u64 *)(p + 0x18) = 0xE441EEULL;
-    MMI_SQ_ZERO(0x20, p);
-    *(u64 *)(p + 0x28) = 0x42ULL;
-    *(u64 *)(p + 0x30) = 0x3000DULL;
-    *(u64 *)(p + 0x38) = 0x47ULL;
-    p[0x20] = b1;
-    p[0x24] = b2;
-    MMI_EXPAND_U8X4_SQ(p, 0x40, col);
+    packet->dmaTag = 0x70000007ULL;
+    packet->gif.tag = 0x60A3400000008001ULL;
+    packet->gif.registers = 0xE441EEULL;
+    MMI_SQ_ZERO(0x20, packet); /* alpha */
+    packet->alpha.reg = 0x42ULL;
+    packet->test.data = 0x3000DULL;
+    packet->test.reg = 0x47ULL;
+    packet->alpha.blend = b1;
+    packet->alpha.fix = b2;
+    MMI_EXPAND_U8X4_SQ(packet, 0x40, col); /* rgba */
     OP_XYZ2_FAR_7000(v0);
     OP_XYZ2_FAR_9000(v1);
-    *(u_long128 *)(p + 0x50) = v0;
-    *(u_long128 *)(p + 0x60) = v1;
-    *(u_long128 *)(p + 0x70) = gs->test.quad;
+    packet->xyz0 = v0;
+    packet->xyz1 = v1;
+    packet->restoreTest = gs->test.quad;
     sceGsSyncPath(0, 0);
-    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
     sceGsSyncPath(0, 0);
     op_spr_free(0x100);
 }

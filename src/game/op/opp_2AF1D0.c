@@ -183,6 +183,12 @@ typedef struct OppMarker {
     OppLineVector color, low, high;
 } OppMarker;
 
+typedef struct OppMarkerPacket {
+    u_long128 dma;
+    u64 tag, regs;
+    OppMarker markers[1]; /* as many as the tag counts */
+} OppMarkerPacket;
+
 void op_xyz_scale(void *, void *, float);
 void opus_chara_root_m_get(void *, void *);
 void opus_get_bone_matrix(void *, void *, int);
@@ -377,17 +383,17 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
         float step;
         r4 = (sptr)o->scratch.matrix[1];
         targets[2].scratch = (u8 *)r4;
-        *(u64 *)(s0 + 0x10) = 0x4003400000008040ULL;
+        ((OppMarkerPacket *)s0)->tag = 0x4003400000008040ULL;
         k2 = 0x441EULL;
         sc = 0.0625f;
         t390 = (u8 *)t3->pos;
         pt = *(u8 * *)&targets[2].scratch;
         p100 = (u8 *)o->scratch.matrix[0];
         __asm__ volatile("" : "+r"(p100)); /* DEBT(ORDER): prepare the intersection buffer before the GIF registers */
-        *(u64 *)(s0 + 0x18) = k2;
+        ((OppMarkerPacket *)s0)->regs = k2;
         col = 0x40;
         step = 64.0f;
-        s0 += 0x20;
+        s0 = (u8 *)((OppMarkerPacket *)s0)->markers;
         i = 0x3F;
         do {
             OppMarker *marker = (OppMarker *)s0;
@@ -458,9 +464,9 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     pt = p100;
     s0 = pool->packetCursor;
-    *(u64 *)(s0 + 0x10) = (u64)(n | 0x8000) | 0x4003400000000000ULL;
-    *(u64 *)(s0 + 0x18) = 0x441EULL;
-    s0 += 0x20;
+    ((OppMarkerPacket *)s0)->tag = (u64)(n | 0x8000) | 0x4003400000000000ULL;
+    ((OppMarkerPacket *)s0)->regs = 0x441EULL;
+    s0 = (u8 *)((OppMarkerPacket *)s0)->markers;
     if (n > 0) {
         /* DEBT(ORDER): clear the high corner before ALPHA and interleave the colour stores with the projection arguments. */
         u64 alphaReg = 0x42ULL;
