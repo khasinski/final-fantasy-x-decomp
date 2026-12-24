@@ -7,10 +7,10 @@
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_vault_motion_cmds[];
 
-int effect_target_get_handle(int a0);
-int op_et_weapon_afterimage(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
-void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
-void effect_target_set_org_mtx(int a0, void *a1);
+int effect_target_get_handle(int idx);
+int op_et_weapon_afterimage(int key, int, int, int, int, int, int);
+void effect_target_make_scale_rot_mtx(int id, void *m, void *rot);
+void effect_target_set_org_mtx(int idx, void *m);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
 void energy_rain_afterimage_start(void)

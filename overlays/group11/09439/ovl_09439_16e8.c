@@ -22,22 +22,22 @@ extern void particle_apply_damage(P8PObj *);
 
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-void effect_task_free(P8Task *a0);
-int particle_mgr_update(void *a0, void *a1);
-void effect_target_get_pos(int a0, void *a1, int a2);
-float effect_target_get_yaw(int a0);
+void effect_task_free(P8Task *task);
+int particle_mgr_update(void *mgr, void *packet);
+void effect_target_get_pos(int actor_idx, void *pos, int mode);
+float effect_target_get_yaw(int idx);
 void effect_overdrive_slot_reset(void);
-void *effect_target_get_handle(int a0);
+void *effect_target_get_handle(int idx);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void effect_sound_seq_init(void *a0, void *a1, void *a2);
-void effect_color_flash_start(ColorTrack *a0, int a1);
+void effect_sound_seq_init(void *g, void *resource, void *commands);
+void effect_color_flash_start(ColorTrack *flash, int duration);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_screen_fade_gray_start(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
-void effect_vibrate_stream_play(void *a0, int a1, int a2);
+void effect_screen_fade_gray_start(P8EffectTrack *f, int frames, int delay, float from, float to);
+void effect_vibrate_stream_play(void *resource, int entry, int vibration);
 void effect_targets_pick_weighted_hits(u8 *buf);
-int effect_target_is_flying(int a0);
-int effect_target_get_chr_id(int a0);
-void effect_screen_shake_start(TargetTrack *a0, int a1);
+int effect_target_is_flying(int idx);
+int effect_target_get_chr_id(int idx);
+void effect_screen_shake_start(TargetTrack *, int);
 
 void effect_clear_pause(void);
 

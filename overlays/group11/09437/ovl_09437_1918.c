@@ -11,7 +11,7 @@ extern s32 g_framebuffer_captured;
 
 extern void MsEffectLimitStart(s32, s32);
 extern int MsEffectLimitSync(s32);
-extern void effect_limit_overlay_draw(void *arg0, void *arg1);
+extern void effect_limit_overlay_draw(void *, void *);
 extern s32 effect_target_get_chr_id(s32);
 
 void effect_limit_overlay_init(void) {

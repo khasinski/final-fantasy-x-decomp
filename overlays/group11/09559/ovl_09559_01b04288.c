@@ -9,8 +9,8 @@ void effect_debug_error_screen(int, const char *, int);
 float curve_blend_5pt(float, float, float, float, float, float);
 float float_table_sample_smooth(float, float *, int, int);
 
-void effect_camera_depth_step_table(CameraDepth *a0, float *a1);
-void effect_camera_depth_step_table_eased(CameraDepth *a0, float *a1);
+void effect_camera_depth_step_table(CameraDepth *depth, float *out);
+void effect_camera_depth_step_table_eased(CameraDepth *depth, float *out);
 
 void effect_camera_depth_step_checked(CameraDepth *depth, float *out) {
     switch (depth->mode) {

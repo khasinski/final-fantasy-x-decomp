@@ -1,9 +1,9 @@
 #include "scene.h"
 #include "vu0.h"
 
-float angle_unwrap_signed(float a0, float a1);
-void effect_target_set_yaw(int a0, float a1);
-void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
+float angle_unwrap_signed(float a, float b);
+void effect_target_set_yaw(int idx, float dir);
+void effect_target_get_bone_pos(int, int, int, void *);
 
 void tornado_turn_step(void)
 {

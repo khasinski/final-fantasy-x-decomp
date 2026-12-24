@@ -25,8 +25,8 @@ extern void effect_camera_free(void);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void magus_summon_clear_zbuf_cb(MagusParticle *o);
-void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2);
-void magus_summon_get_staff_tip_pos(float *a0);
+void magus_summon_set_back_color(s32 r, s32 g, s32 b);
+void magus_summon_get_staff_tip_pos(float *pos);
 void magus_summon_follow_staff_tip_cb(MagusParticle *o);
 void magus_summon_staff_trail_task(P8Task *task);
 

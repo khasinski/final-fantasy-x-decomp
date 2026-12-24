@@ -42,7 +42,7 @@ extern int particle_mgr_update(void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 extern void sin_death_hsv_fade_task(P8Task *);
-void sin_death_main_task(P8Task *a0);
+void sin_death_main_task(P8Task *task);
 
 int sin_death_scene_init(void)
 {

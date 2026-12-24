@@ -15,13 +15,13 @@ void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
 void ego_ivec_visit(register void *node, register unsigned char mark)
 {
     struct {
-        void *p;
-        unsigned char f4;
-        unsigned char f5;
+        void *node;
+        unsigned char done;
+        unsigned char mark;
     } m;
 
-    m.p = node;
-    m.f5 = mark;
+    m.node = node;
+    m.mark = mark;
     EgoIVec_visit_thunk(&m);
 }
 

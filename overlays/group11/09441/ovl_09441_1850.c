@@ -5,7 +5,7 @@ extern EffectScript g_scene_script;
 
 int effect_script_run(EffectScript *);
 int Sg_GetPause(void);
-int effect_motion_seq_update(P8Motion *a0);
+int effect_motion_seq_update(P8Motion *m);
 void effect_clear_pause(void);
 
 void tornado_script_task(P8Task *task)

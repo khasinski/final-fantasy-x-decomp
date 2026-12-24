@@ -16,7 +16,7 @@ extern int g_glow_uv_offset_v;
 extern int g_glow_uv_step_1;
 extern int g_glow_uv_step_2;
 
-int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *matrix, void *camera, void *screen, void *texture, float scale, void *localMatrix);
 
 static __inline__ void set_draw(OvlDraw70 *d, void **tex, int *frame, int intensity, int blend)
 {

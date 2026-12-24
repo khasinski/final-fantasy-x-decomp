@@ -4,7 +4,7 @@
 extern u32 g_effect_id;
 extern void *g_ppp_packet_buf;
 
-int particle_mgr_update(void *a0, void *a1);
+int particle_mgr_update(void *mgr, void *packet);
 
 void tornado_particle_task(P8Task *task)
 {
