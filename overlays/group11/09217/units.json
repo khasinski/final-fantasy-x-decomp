@@ -116,6 +116,7 @@
     "discovered_code_bytes": 1912,
     "syms": {
       "g_effect_oef2": "0x01B00690",
+      "D_01B006A0": "0x01B006A0",
       "g_effect_id": "0x01B006F4",
       "g_caster_id": "0x01B006F8",
       "g_root_rot": "0x01B00880",

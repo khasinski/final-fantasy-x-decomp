@@ -715,7 +715,7 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
     case 0:
         count = a0->count;
         {
-            u32 *colPtr = &shapeWork.draw.color.word;
+            u32 *colPtr = &shapeWork.draw.color;
             do {
                 u8 **slot = (u8 **)((u8 *)node + a1->ofs20 + a3 * 4);
                 u8 *p = *slot;

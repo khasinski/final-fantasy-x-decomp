@@ -90,7 +90,7 @@ int shield_break_particle_init(void)
     g_white_mote_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 1);
     g_blue_mote_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     memset(&g_shape_draw_work, 0, 0x30);
-    g_shape_draw_work.draw.color.word = 0x80808080;
+    g_shape_draw_work.draw.color = 0x80808080;
     g_shape_draw_work.draw.flags = 0x80;
     anim_particle_pool_init(&g_mote_pool, g_mote_particles, 500);
     anim_particle_pool_set_forces(&g_mote_pool, 0, 0.0f, 0.0f);

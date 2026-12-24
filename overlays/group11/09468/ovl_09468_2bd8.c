@@ -3,12 +3,17 @@
 
 extern HeapMgr *g_PppCurrentHeapMgr;
 
+/* Name guessed. The unused result is what keeps the call below from becoming a jump. */
+static __inline__ int free_particles(HeapMgr *heap, Slot80 *slot)
+{
+    g_PppCurrentHeapMgr = heap;
+    _pppAllFreePObject(slot);
+    return 0;
+}
+
 void EgoWotPart_cleanup(MsgSet *m) {
     Ovl9468Node *o = m->obj;
     if (!(o->flags & 4)) {
-        g_PppCurrentHeapMgr = o->mgr;
-        _pppAllFreePObject(&o->particle);
-        /* DEBT(ORDER): prevent sibling-call tail optimization on _pppAllFreePObject */
-        __asm__("");
+        free_particles(o->mgr, &o->particle);
     }
 }

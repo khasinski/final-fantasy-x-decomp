@@ -1,108 +1,100 @@
-/* 09522 state machine 1 (808 B). */
-#include "jecht_bomber.h"
+/* 09522: Jecht Bomber, task of the hit: the target shakes, is pressed down and springs back. */
+#include "scene.h"
 #include "ovl_resident.h"
-
-extern int g_caster_id;
 
 void jecht_bomber_hit_task(EgoTaskCall *call)
 {
-    JechtBomberHit *hit = call->context;
-    EgoFloat4 color; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
+    HitEffect *w = call->context;
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
 
 again:
-    switch (hit->state) {
+    switch (w->state) {
     case 0:
-        hit->state++;
-        hit->stretch = 1.0f;
-        hit->timer = 6;
-        hit->shakeFrames = 0;
-        hit->shakeCount = 0;
+        w->state++;
+        w->squash = 1.0f;
+        w->timer = 6;
+        w->delay = 0;
+        w->direction = 0;
         /* fallthrough */
-
     case 1:
-        hit->stretch += (float)(1 - ((hit->shakeCount & 1) << 1)) * 0.05f;
-        if (++hit->shakeFrames > 0) {
-            hit->shakeFrames = 0;
-            hit->shakeCount++;
+        w->squash += (float)(1 - (w->direction & 1) * 2) * 0.05f;
+        if (++w->delay > 0) {
+            w->delay = 0;
+            w->direction++;
         }
-        if (hit->timer > 0) {
+        if (w->timer > 0) {
             break;
         }
-        hit->state = 20;
+        w->state = 20;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
-        hit->timer = 25;
-        hit->pressSpeed = 0.15f;
-        hit->state = 21;
+        w->timer = 25;
+        w->speed = 0.15f;
+        w->state = 21;
         /* fallthrough */
-
     case 21:
-        hit->pressSpeed -= 0.02f;
-        if (hit->pressSpeed <= 0.0f) {
-            hit->state = 10;
+        w->speed -= 0.02f;
+        if (w->speed <= 0.0f) {
+            w->state = 10;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        hit->stretch -= hit->pressSpeed;
+        w->squash -= w->speed;
         break;
 
     case 10:
-        hit->shakeFrames = 0;
-        hit->state = 11;
-        hit->shakeCount = 0;
+        w->delay = 0;
+        w->state = 11;
+        w->direction = 0;
         /* fallthrough */
-
     case 11:
-        hit->stretch += (float)(1 - ((hit->shakeCount & 1) << 1)) * 0.03f;
-        if (++hit->shakeFrames > 0) {
-            hit->shakeFrames = 0;
-            hit->shakeCount++;
+        w->squash += (float)(1 - (w->direction & 1) * 2) * 0.03f;
+        if (++w->delay > 0) {
+            w->delay = 0;
+            w->direction++;
         }
-        if (hit->timer > 0) {
+        if (w->timer > 0) {
             break;
         }
-        hit->state = 30;
+        w->state = 30;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
-        hit->motionState = 10;
-        hit->state = 31;
+        w->reaction = 10;
+        w->state = 31;
         /* fallthrough */
-
     case 31:
-        hit->stretch += 0.05f;
-        if (hit->stretch >= 1.0f) {
-            hit->stretch = 1.0f;
-            hit->state = 10000;
+        w->squash += 0.05f;
+        if (w->squash >= 1.0f) {
+            w->squash = 1.0f;
+            w->state = 10000;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 10000:
         ego_task_unlink(call->task);
-        hit->state = 20000;
+        w->state = 20000;
         break;
     }
 
-    switch (hit->motionState) {
+    switch (w->reaction) {
     case 0:
-        MsEffectSetMotion(hit->target->id, 24);
-        hit->motionState++;
+        MsEffectSetMotion(w->target->id, 24);
+        w->reaction++;
         break;
-
     case 1:
-        if (MsEffectCheckMotion(hit->target->id) != 0) {
-            MsEffectSetMotion(hit->target->id, 25);
-            hit->motionState++;
+        if (MsEffectCheckMotion(w->target->id) != 0) {
+            MsEffectSetMotion(w->target->id, 25);
+            w->reaction++;
         }
         break;
-
     case 10:
-        MsSetDamage(g_caster_id, hit->target->id, 0);
-        hit->motionState++;
+        MsSetDamage(g_caster_id, w->target->id, 0);
+        w->reaction++;
         break;
     }
 
-    hit->timer--;
-    hit->position.v.y = hit->groundY - hit->height * (1.0f - hit->stretch);
+    w->timer--;
+    w->origin.v.y = w->groundY - w->height * (1.0f - w->squash);
 }

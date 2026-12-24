@@ -200,14 +200,13 @@ int msSetChrVisibleReq(int id, int idx, int v) {
     wchr = chr;
     c->shown = vis;
     if (vis != 0 && (s8)c->bindEffectRequested != 0) {
-        if (wchr == 0) {
-            goto after_chr; /* DEBT(GOTO): structured if/loop likely original */
+        if (wchr != 0) {
+            c->bindEffectRequested = 0;
+            c->bindEffectActive = 1;
+            op_et_bindeff(wchr);
         }
-        c->bindEffectRequested = 0;
-        c->bindEffectActive = 1;
-        op_et_bindeff(wchr);
     }
-    if (chr != 0) {
+    if (wchr != 0) {
         if (vis != 0) {
             Ch_SetHideBattle(chr, 0);
             Ch_SetHideEffect(chr, 0);
@@ -224,7 +223,6 @@ int msSetChrVisibleReq(int id, int idx, int v) {
         msSetChrBodyHit(c, 1, vis);
         r = 1;
     }
-after_chr:
     if (c->specialWeaponId != 0xFF) {
         msSetChrVisibleReq(c->specialWeaponId, idx, v);
     }

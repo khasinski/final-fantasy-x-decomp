@@ -348,7 +348,9 @@ void meteor_scene_task(Update_09247_summon_scene *update)
         g_bg_light.color[1] = 0.35f;
         g_bg_light.color[3] = 1;
         fade_light(&g_bg_light, 0, 0.03f);
-        goto advance; /* DEBT(GOTO): preserve ee-gcc CFG */
+        s->frame = 0;
+        s->state++;
+        break;
     }
     case 1:
         if (s->frame >= 20) {
@@ -394,7 +396,9 @@ void meteor_scene_task(Update_09247_summon_scene *update)
         g_scene_vecs[0].value[3] = 1.25f;
         start_transform(&g_scene_mats[0], g_scene_root, &g_scene_mats[2], g_root_pos, g_root_rot, &g_scene_vecs[0]);
         start_particles(&g_meteor_part, g_effect_root, &g_scene_mats[0], g_particle_cfg, g_particle_heap_mgr, 0);
-        goto advance; /* DEBT(GOTO): preserve ee-gcc CFG */
+        s->frame = 0;
+        s->state++;
+        break;
     case 21:
         s->state = 22;
         /* fall through */
@@ -448,7 +452,9 @@ void meteor_scene_task(Update_09247_summon_scene *update)
         flash->target.b = 165;
         flash->target.a = 128;
         blend_color(flash, 0.125f, 1);
-        goto advance; /* DEBT(GOTO): preserve ee-gcc CFG */
+        s->frame = 0;
+        s->state++;
+        break;
     }
     case 23:
         if (s->frame >= 7) {
@@ -481,7 +487,6 @@ void meteor_scene_task(Update_09247_summon_scene *update)
         if (!(s->particle.flags & 4))
             break;
         call_EgoChrDraw_enable(g_chr_draw);
-    advance:
         s->frame = 0;
         s->state++;
         break;

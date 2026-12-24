@@ -12,8 +12,6 @@ extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
-extern char g_msg_mag0483_eff_init[];
-extern char g_msg_tgthd[];
 extern int g_effect_id;
 extern Slot80 g_phase0_bone_part;
 extern Slot80 g_phase0_fixed_part;
@@ -52,9 +50,9 @@ int oblitzerator_dust_init(int eff_id)
 {
     g_effect_id = eff_id;
     pppEffectInitStub();
-    printf(g_msg_mag0483_eff_init);
+    printf("mag0483 eff_init\n");
     g_target_chr = AtelGetCharHandleFromBindPC2(20);
-    printf(g_msg_tgthd, g_target_chr);
+    printf("tgthd=0x%x\n", g_target_chr);
     oef2_cue_tex_and_sound_100(g_effect_oef2_data);
     g_effect_frame = g_phase0_frame = g_phase1_frame = g_phase2_frame = g_phase0_started = g_phase1_started = g_phase2_started = 0;
     return 0;

@@ -74,7 +74,7 @@ int besaid_splash_effect_init(int a0)
     g_splash_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
     memset(&g_shape_draw_work, 0, sizeof(g_shape_draw_work));
     g_shape_draw_work.draw.flags = 0x80;
-    g_shape_draw_work.draw.color.word = 0x80808080;
+    g_shape_draw_work.draw.color = 0x80808080;
     for (i = 0; i < 2; i++) {
         anim_particle_pool_init(&g_splash_particle_pools[i], g_splash_particles[i], 250);
         anim_particle_pool_set_forces(&g_splash_particle_pools[i], 0, 0.1f, 0.0f);

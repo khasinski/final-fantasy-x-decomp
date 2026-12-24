@@ -32,9 +32,7 @@ void TOBtlInit(void)
     }
     for (i = 0; i < 18; i++) {
         for (j = 0; j < 10; j++) {
-            /* DEBT(CAST): add the column and row offsets before the base address. */
-            memset((u8 *)g_TOBtlCursorSaveTable + (j * sizeof(BattleCursorSave) + i * sizeof(g_TOBtlCursorSaveTable[0])),
-                          0, sizeof(BattleCursorSave));
+            g_TOBtlCursorSaveTable[i][j] = (BattleCursorSave){0};
             for (k = 0; k < 4; k++) {
                 g_TOBtlCursorSaveTable[i][j].selectedItems[k] = 0xFF;
             }
@@ -631,8 +629,9 @@ void TOBtlScanCommandWH(BattleMenuWindow *o)
     s16 h1;
     u8 *strBase;
     s32 cnt;
-    register int maxW __asm__("$21") = 0; /* DEBT(REG): retain the maximum label width in s5 across text measurements */
-    register int i __asm__("$20"); /* DEBT(REG): share s4 between the item and field loops */
+    int colWidth;
+    int maxW = 0;
+    int i;
 
     for (i = 0; i < o->count; i++) {
         s16 cmd = o->items[i];
@@ -654,59 +653,54 @@ void TOBtlScanCommandWH(BattleMenuWindow *o)
         }
     }
     w0 = maxW;
-    i = 0;
-    if (o->nfields > 0) {
-        int cond;
-        do {
-            u16 entry = o->fields[i];
-            int param = entry & 0xFF;
+    for (i = 0; i < o->nfields; i++) {
+        u16 entry = o->fields[i];
+        int param = entry & 0xFF;
 
-            switch (entry >> 8) {
-            case 3:
-                w0 += 12;
-                break;
-            case 2:
-            case 4: {
-                int t = (u16)w0 + param * 12;
-                w0 = t + 5;
-                break;
+        switch (entry >> 8) {
+        case 3:
+            w0 += 12;
+            break;
+        case 2:
+        case 4:
+            w0 += param * 12;
+            w0 += 5;
+            break;
+        case 1:
+        case 7:
+            w0 += 20;
+            break;
+        case 17: {
+            u16 labelW;
+            u16 width;
+
+            /* The labels are counted with the field index too. Only the width of the last one is added. */
+            i = 0;
+            if (o->nlabels > 0) {
+                do {
+                    _TOGetMessageWH(-1, o->label[i], &w1, &h1, 0, 0);
+                    labelW = w1;
+                } while (++i < o->nlabels);
+            } else {
+                labelW = w1;
             }
-            case 1:
-            case 7:
-                w0 += 20;
-                break;
-            case 17: {
-                u16 x;
-                u16 t;
-                i = 0;
-                if (o->nlabels > 0) {
-                    do {
-                        _TOGetMessageWH(-1, o->label[i], &w1, &h1, 0, 0);
-                        t = w1;
-                    } while (++i < (cond = o->nlabels));
-                } else {
-                    t = w1;
-                }
-                x = w0;
-                w0 = x + t;
-                break;
-            }
-            case 5:
-            case 6:
-            case 18:
-                w0 += param * 12;
-                break;
-            }
-            i++;
-            cond = i < o->nfields;
-        } while (cond);
+            width = w0;
+            w0 = width + labelW;
+            break;
+        }
+        case 5:
+        case 6:
+            w0 += param * 12;
+            break;
+        case 18:
+            w0 += param * 12;
+            break;
+        }
     }
-    {
-        int finalW = w0;
-        o->nameWidth = maxW;
-        o->colWidth = finalW;
-        o->h64 = 18;
-    }
+    colWidth = w0;
+    o->nameWidth = maxW;
+    o->colWidth = colWidth;
+    o->h64 = 18;
 }
 
 void TOBtlPadScrollDown(BattleMenuWindow *o);

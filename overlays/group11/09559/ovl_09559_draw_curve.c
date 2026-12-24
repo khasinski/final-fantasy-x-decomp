@@ -6,8 +6,21 @@
 #include "ovl_resident.h"
 
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
-extern void op_spline_xyz(void *dst, float t, void *points, void *tangents, int count);
+extern void op_spline_xyz(float *dst, float t, void *pts, void *tbl, int n);
 extern void *op_shape_draw(void *, ShapeDraw *);
+
+/* Draw the shape at the point t of the curve, unless t is at or past the end (1.0). */
+#define DRAW_POINT()                                                            \
+    if (t <= 0.9999999999) {                                                    \
+        op_spline_xyz(point, t, curve->points, curve->tangents, curve->segments); \
+        point[3] = 1.0f;                                                        \
+        model[0][0] = model[1][1] = model[2][2] = scale;                        \
+        TRANSFORM_POINT(model[3], g_pppCameraMatrix, point);                    \
+        VU0_ABM_MUL_MATRIX(projected, g_pppScreenMatrix, model);                \
+        shape = curve->shape;                                                   \
+        draw.color = color;                                                     \
+        op_shape_draw(shape, &draw);                                            \
+    }
 
 void scene_curve_pool_draw(void)
 {
@@ -20,76 +33,59 @@ void scene_curve_pool_draw(void)
     draw.flags18 = 0;
     draw.matrix = draw.matrix1C = projected;
     sceVu0UnitMatrix(model);
-
     for (i = 0; i < 32; i++) {
         SceneCurve *curve = &g_curve_pool[i];
 
         if (curve->shape) {
-            float t, scale, step, accel;
-            u32 color, fade;
-            int samples;
+            float t = (float)curve->frame / (float)curve->duration;
+            float scale = curve->scale;
+            float step = curve->scaleStep;
+            float accel = curve->scaleAccel;
+            int samples = curve->samples;
+            u32 color = curve->color;
+            u32 fade = curve->colorStep;
             float spacing;
-            void *shape = 0;
+            void *shape = 0;            /* stays 0 when no point is drawn, which frees the curve */
 
-            t = (float)curve->frame / (float)curve->duration;
-            scale = curve->scale;
-            step = curve->scaleStep;
-            accel = curve->scaleAccel;
-            samples = curve->samples;
-            color = curve->color;
-            fade = curve->colorStep;
             if (!curve->mode) {
                 spacing = 1.0f / (samples * curve->duration);
-                do {
-                    if (t <= 0.9999999999) {
-                        op_spline_xyz(point, t, curve->points, curve->tangents, curve->segments);
-                        point[3] = 1.0f;
-                        model[0][0] = model[1][1] = model[2][2] = scale;
-                        TRANSFORM_POINT(model[3], g_pppCameraMatrix, point);
-                        VU0_ABM_MUL_MATRIX(projected, g_pppScreenMatrix, model);
-                        shape = curve->shape;
-                        draw.color = color;
-                        op_shape_draw(shape, &draw);
-                    }
+                for (;;) {
+                    DRAW_POINT();
                     t -= spacing;
                     samples--;
-                    if (t < 0.0)
+                    if (t < 0.0) {
                         break;
+                    }
                     if (!samples) {
                         color -= fade;
                         samples = curve->samples;
-                        if (!(color & 0xFF000000))
+                        if (!(color & 0xFF000000)) {
                             break;
+                        }
                         if (step < 0.0f) {
                             scale += step;
-                            if (scale <= 0.0)
+                            if (scale <= 0.0) {
                                 break;
+                            }
                             step += accel;
                         }
                     }
-                } while (1);
+                }
             } else {
                 spacing = curve->spacing;
-                do {
-                    if (t <= 0.9999999999) {
-                        op_spline_xyz(point, t, curve->points, curve->tangents, curve->segments);
-                        point[3] = 1.0f;
-                        model[0][0] = model[1][1] = model[2][2] = scale;
-                        TRANSFORM_POINT(model[3], g_pppCameraMatrix, point);
-                        VU0_ABM_MUL_MATRIX(projected, g_pppScreenMatrix, model);
-                        shape = curve->shape;
-                        draw.color = color;
-                        op_shape_draw(shape, &draw);
-                    }
+                for (;;) {
+                    DRAW_POINT();
                     t -= spacing;
                     color -= fade;
-                    if (t < 0.0)
+                    if (t < 0.0) {
                         break;
-                    if (!(color & 0xFF000000))
+                    }
+                    if (!(color & 0xFF000000)) {
                         break;
+                    }
                     scale += step;
                     step += accel;
-                } while (1);
+                }
             }
             curve->shape = shape;
         }
