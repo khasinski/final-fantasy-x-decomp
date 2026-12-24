@@ -2,6 +2,7 @@
 #include "externs.h"
 #include "ovl_resident.h"
 #include "p8_math.h"
+#include "ffx/oef2.h"
 
 typedef unsigned long u64;
 
@@ -29,7 +30,7 @@ void kozuka_draw_glint_task(P8Task *task) {
 
     effect_gs_set_test_tex1_zbuf_clamp_nowait();
     chr = effect_target_get_handle(1);
-    tex0 = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
+    tex0 = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 5);
     wrap_angle(&work->angle, 0.06283186f);
 
     sceVu0UnitMatrix(mat);

@@ -1,5 +1,6 @@
 #include "effect_script.h"
 #include "model_particle_scene.h"
+#include "ffx/oef2.h"
 
 extern u8 g_se_oef2_data[];
 /* Both scenes use the same arena layout. units.json relocates the symbols per scene. */
@@ -54,7 +55,7 @@ int model_particle_scene_init(void)
     g_ground_slab_mesh = (struct YiMesh1854D8 *)arena->meshBuffer;
     g_scene_work = &arena->scene;
     manager = g_particle_mgr;
-    manager->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    manager->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(manager, g_particle_prop_ops, arena->heap, sizeof(arena->heap));
     dark_hellfire_init_arena_layout();
     hellfire_camera_init();

@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern T6_PrOps g_particle_prop_ops;
 extern TtEnt g_s1_effect_timeline[];
 extern TtEnt g_s2_effect_timeline[];
@@ -37,7 +38,7 @@ extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 void blitzoff_bubble_init(void)
 {
     effect_debug_log(g_msg_s2_bubble_init);
-    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     memset(&g_shape_draw_work, 0, sizeof(g_shape_draw_work));
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;
@@ -80,7 +81,7 @@ int blitzoff_effect_init(int eff_id)
     if (g_monster1_chr == 0) {
         effect_debug_error(g_msg_monster1);
     }
-    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     memset(&g_shape_draw_work, 0, sizeof(g_shape_draw_work));
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;

@@ -7,6 +7,7 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern struct Chr *g_monster1_chr;
 extern struct Oef2Hdr *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
@@ -70,9 +71,9 @@ void sahagin_eaten_blood_init(void)
     for (i = 0; i < 2; i++) {
         ShapeDrawWork *work;
         if (i == 0) {
-            anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+            anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
         } else if (i == 1) {
-            anim = op_oef2_a_get(g_effect_oef2, 4, 1);
+            anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 1);
         }
         g_blood_shape_anims[i] = anim;
         work = &g_blood_draw_works[i];

@@ -97,8 +97,8 @@ void obliteration_cue_resources(void *res)
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *cue0 = op_oef2_a_get(res, 6, 0);
-    *cue1 = op_oef2_a_get(res, 6, 1);
+    *cue0 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
+    *cue1 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 1);
 }
 
 void obliteration_actor_init(ObliterationActor *actor, int chr)

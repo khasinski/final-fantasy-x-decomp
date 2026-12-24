@@ -5,6 +5,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern float g_bubble_alpha_curve[];     /* by age, BUBBLE_LIFE frames */
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
@@ -60,7 +61,7 @@ int sahagin_dive_emit_bubbles(int idx)
 int sahagin_dive_bubble_draw_init(void)
 {
     effect_debug_log(g_msg_bubble_draw_init, g_effect_frame);
-    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 1000);
     anim_particle_pool_set_forces(&g_bubble_pool, 0.025f, 0.0f, 0);
     return 1;

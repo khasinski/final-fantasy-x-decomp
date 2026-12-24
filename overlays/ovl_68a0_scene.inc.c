@@ -1,4 +1,5 @@
 #include "ego_objects.h"
+#include "ffx/oef2.h"
 
 /* Camera that looks from one matrix to another; both points have an offset. */
 typedef struct EgoCamMat {
@@ -436,7 +437,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             break;
 
         case 60:
-            TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, 5, 0));
+            TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
             g_camera_state++;
         case 61:
             ego_std_mat_init(&work->viewFrame, &g_precam_scene_root, &g_scene_origin_pos_mat, &g_root_pos, &g_caster_rot, &g_ego_unit_scale);

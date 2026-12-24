@@ -31,7 +31,7 @@ void extract_cue_resources(void *res)
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *p = op_oef2_a_get(res, 6, 0);
+    *p = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
 }
 
 void particle_slot_start_transform(Slot80 *o, int id,

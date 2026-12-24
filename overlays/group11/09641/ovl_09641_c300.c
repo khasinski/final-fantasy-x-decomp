@@ -2,6 +2,7 @@
 #include "../../ego_scene_calls.h"
 #include "aerospark_uw_work.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */
 extern int D_01B00B78[];        /* bones that are hit */
@@ -59,7 +60,7 @@ loop:
         }
         break;
     case 90:
-        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         {
             EgoVec *targetPosition = &g_scene_vecs_tail[4];
             EgoIVec *angles = &g_scene_rots[3];

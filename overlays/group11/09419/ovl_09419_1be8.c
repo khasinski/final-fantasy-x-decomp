@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 struct Oef2Texture;
 extern void *g_effect_oef2;
@@ -15,7 +16,7 @@ extern void anim_particle_pool_set_forces(void *, int, float, float);
 int geosgano_escape_tidus_bubble_init(void)
 {
     effect_debug_log(g_msg_s0_tida_bubble_init);
-    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 2);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 2);
     anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 500);
     anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.0f, 0.0f);
     return 1;

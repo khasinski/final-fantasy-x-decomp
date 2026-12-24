@@ -722,7 +722,7 @@ void op_oef2_sep_wave_load_all(Oef2Hdr *res, int flags)
     Oef2SoundCue *cue;
 
     for (i = 0; i < count; i++) {
-        cue = op_oef2_a_get(res, 6, i);
+        cue = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, i);
         if (cue != 0) {
             op_oef2_sep_wave_load(cue, flags);
         }
@@ -829,7 +829,7 @@ int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int flags)
         end = res->cnt[6];
     }
     for (i = from; i < end; i++) {
-        cue = op_oef2_a_get(res, 6, i);
+        cue = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, i);
         if (cue != 0 && cue->type == OEF2_CUE_SEP) {
             op_oef2_sound_cue_push(cue, flags);
         }

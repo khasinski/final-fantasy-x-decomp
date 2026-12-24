@@ -208,7 +208,7 @@ retry:
         work->state = 51;
         /* fallthrough */
     case 51:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         chargeScale->v.x = 1.0f;
         chargeScale->v.y = 1.0f;
         chargeScale->v.z = 1.0f;

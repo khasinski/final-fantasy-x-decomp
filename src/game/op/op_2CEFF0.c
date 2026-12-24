@@ -741,10 +741,10 @@ int op_oef2_tex_clut_cue_multi(Oef2Hdr *resource, u16 start, u16 end, int mask)
         clutEnd = resource->cnt[3];
     }
     for (i = start; i < textureEnd; i++) {
-        op_oef2_tex_cue(op_oef2_a_get(resource, 2, i), mask);
+        op_oef2_tex_cue(op_oef2_a_get(resource, OEF2_TABLE_TEXTURES, i), mask);
     }
     for (i = start; i < clutEnd; i++) {
-        op_oef2_clut_cue(op_oef2_a_get(resource, 3, i), mask);
+        op_oef2_clut_cue(op_oef2_a_get(resource, OEF2_TABLE_CLUTS, i), mask);
     }
     NO_RESULT;
 }
@@ -876,7 +876,7 @@ void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
     int tbp;
 
     if (id >= 0) {
-        u_long128 *texture = op_oef2_a_get(resource, 2, id);
+        u_long128 *texture = op_oef2_a_get(resource, OEF2_TABLE_TEXTURES, id);
         out->quadwords[0] = texture[0];
         out->quadwords[1] = texture[1];
         return;
@@ -950,8 +950,8 @@ void op_et_tex_load(void) {
         base = (Oef2Hdr *)g_OpEtTexOef2;
         op_oef2_set2(base);
         for (i = 0; i < 6; i++) {
-            op_oef2_texture_load(op_oef2_a_get(base, 2, i), 1);
-            op_oef2_clut_load(op_oef2_a_get(base, 3, i), 1);
+            op_oef2_texture_load(op_oef2_a_get(base, OEF2_TABLE_TEXTURES, i), 1);
+            op_oef2_clut_load(op_oef2_a_get(base, OEF2_TABLE_CLUTS, i), 1);
         }
     }
 }

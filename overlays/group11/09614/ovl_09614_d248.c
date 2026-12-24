@@ -3,6 +3,7 @@
 #include "../../ego_chr_draw.h"
 #include "../../directional_sprite_emitter.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 typedef struct SceneWork {
     EgoTask task;
@@ -145,7 +146,7 @@ void dark_ixion_summon_scene_task(EgoTaskCall *call)
 loop:
     switch (work->state) {
     case 0:
-        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         ego_rt_pos2_init(&g_offset_positions[0], &g_scene_root, casterMat);
         g_offset_positions[0].translation[0] = 0.0f;
         g_offset_positions[0].translation[1] = -50.0f;
@@ -492,7 +493,7 @@ loop:
         }
         break;
     case 90:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         g_camera_task.state = 900;
         work->state++;
         break;
