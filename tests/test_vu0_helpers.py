@@ -18,7 +18,8 @@ def call(name, kinds):
 
 CASES = {n: call(n, k) for k, names in {
     "p": "VU0_STORE_UNIT_W VU0_STORE_UNIT_W_NOP MMI_ZERO_MAT4 MMI_SD_ZERO_NOP",
-    "pp": """MMI_COPY_VEC_A3 MMI_COPY_VEC_A3_SRC_FIRST MMI_COPY_VEC_T0 VU0_KE_COPY_XYZW VU0_COPY_VEC_VF31 RC_VEC4_COPY RC_VEC4_FTOI4
+    "pp": """MMI_COPY_VEC_A3 MMI_COPY_VEC_A3_SRC_FIRST MMI_COPY_VEC_T0 MMI_COPY_VEC_V0 MMI_COPY_VEC_V0_MEM
+             VU0_KE_COPY_XYZW VU0_COPY_VEC_VF31 RC_VEC4_COPY RC_VEC4_FTOI4
              VU0_FTOI4_VF31 vu0_ftoi0_vf31 VU0_ABM_FTOI4XY VU0_ADD_XYZ_INPLACE VU0_ADD_XYZ_VF31_INPLACE VU0_SUB_XYZ_VF31_INPLACE
              VU0_ADD_XYZW_VF10_INPLACE VU0_KE_FTOI0_SB4 vu0_length_xyz_to VU0_LENGTH_XYZ_TO_V0 VU0_SCALE_BASIS_VF9_INPLACE""",
     "ppp": """VU0_MUL_MATRIX VU0_ABM_MUL_MATRIX VU0_ABM_MUL_MATRIX_SRC_FIRST VU0_ABM_APPLY_POINT VU0_ABM_APPLY_POINT_SRC_FIRST
@@ -1440,7 +1441,7 @@ class Program:
                 if not m:
                     continue
                 e = bare(o[m.end() - 1:].strip())
-                cell = re.fullmatch(r"\*\(u_long128 \*\)\((\w+)\)|\(\(u32 \*\)\((\w+)\)\)\[(\d+)\]", e)
+                cell = re.fullmatch(r"\*\((?:const )?u_long128 \*\)\((\w+)\)|\(\(u32 \*\)\((\w+)\)\)\[(\d+)\]", e)
                 if "m" in m[1] and cell:    # a quadword or word in memory: the pointer with its offset
                     template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (4 * int(cell[3] or 0), len(ops)), template)
                     ops.append(list(self.value(cell[1] or cell[2], env)))

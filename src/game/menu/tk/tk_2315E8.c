@@ -501,7 +501,7 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
                 mode = 0;
                 if (type != 11) {
                     mode = 1;
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): keeps the second mode = 1 as a branch; without it gcc makes one sltu of the choice */
                 }
             }
             TkMenuDrawMenuAbility(entry->id, x, y, mode);

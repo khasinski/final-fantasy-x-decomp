@@ -2,6 +2,7 @@
  * .text: 0x01B02D98..0x01B0327C (1 function).
  */
 #include "p6_character_group.h"
+#include "model_light_fade.h"
 #include "ovl_resident.h"
 
 extern void *g_effect_oef2;
@@ -17,7 +18,7 @@ extern EgoGroupNodes g_target_part_vecs;
 extern EgoStdMat g_target_part_mats[8];
 extern EgoNdPart g_target_parts[8];
 extern EgoMotionSlot g_target_ses[8];
-extern EgoFadeObj g_bg_light;
+extern ModelLight g_bg_light;
 extern struct HeapMgr g_particle_heap_mgr;
 extern void *g_particle_cfg;
 
@@ -35,7 +36,7 @@ extern void EgoSe_init(EgoGroupMotion *);
 extern void EgoNdPart_init(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void panacea_scene_task(EgoGroupCallback *arg)
+void panacea_scene_task(EgoGroupCallback *callback)
 {
     union {
         void *p[6];
@@ -45,8 +46,8 @@ void panacea_scene_task(EgoGroupCallback *arg)
         EgoPartArg part;
         EgoGroupMotion mot;
     } msg;
-    EgoGroupEffect *eff = arg->effect;
-    EgoFadeObj *fade = &g_bg_light;
+    EgoGroupEffect *eff = callback->effect;
+    ModelLight *light = &g_bg_light;
 
     eff->elapsed += 1.0f / 30.0f;
     eff->elapsed20 += 1.0f / 30.0f;
@@ -61,17 +62,17 @@ void panacea_scene_task(EgoGroupCallback *arg)
         msg.grp.flags = 0;
         EgoTgts_init(&msg.grp);
 
-        msg.p[0] = fade;
+        msg.p[0] = light;
         msg.p[1] = &g_effect_root;
         EgoBgVal_init(&msg);
-        fade->f6C = 0.5f;
-        fade->f68 = 0.5f;
-        fade->f64 = 0.5f;
-        fade->f60 = 0.5f;
-        fade->f38 = 0.5f;
-        fade->f34 = 0.5f;
-        fade->f30 = 0.5f;
-        msg.fade.obj = fade;
+        light->factors[3] = 0.5f;
+        light->factors[2] = 0.5f;
+        light->factors[1] = 0.5f;
+        light->factors[0] = 0.5f;
+        light->color[2] = 0.5f;
+        light->color[1] = 0.5f;
+        light->color[0] = 0.5f;
+        msg.fade.obj = light;
         msg.fade.mode = 0;
         msg.fade.step = 0.1f;
         EgoBgVal_start_fade(&msg);
@@ -173,14 +174,14 @@ void panacea_scene_task(EgoGroupCallback *arg)
         break;
     case 13:
         if (eff->frame > 80) {
-            fade->f6C = 1.0f;
-            fade->f68 = 1.0f;
-            fade->f64 = 1.0f;
-            fade->f60 = 1.0f;
-            fade->f38 = 1.0f;
-            fade->f34 = 1.0f;
-            fade->f30 = 1.0f;
-            msg.fade.obj = fade;
+            light->factors[3] = 1.0f;
+            light->factors[2] = 1.0f;
+            light->factors[1] = 1.0f;
+            light->factors[0] = 1.0f;
+            light->color[2] = 1.0f;
+            light->color[1] = 1.0f;
+            light->color[0] = 1.0f;
+            msg.fade.obj = light;
             msg.fade.mode = 0;
             msg.fade.step = 0.025f;
             msg.fade.value = 1.0f;
@@ -191,7 +192,7 @@ void panacea_scene_task(EgoGroupCallback *arg)
     case 10000:
         {
             void *end_msg[1];
-            end_msg[0] = arg->task;
+            end_msg[0] = callback->task;
             EgoListItm_unlink(end_msg);
         }
         break;

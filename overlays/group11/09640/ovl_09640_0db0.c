@@ -2,7 +2,7 @@
 #include "effect_script.h"
 #include "effect_camera.h"
 #include "ffx/oef2.h"
-#include "p8_types.h"
+#include "rock_swirl.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -10,28 +10,6 @@ static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
-
-typedef struct {
-    u8 pad00[0x390];
-    u8 sub390[0x30];
-    Vec4 v3C0;
-    u8 sub3D0[0x30];
-    Vec4 v400;
-    Vec4 v410;
-    Vec4 v420;
-    Vec4 v430;
-    Vec4 v440;
-    Vec4 v450;
-    Vec4 v460;
-    u8 pad470[0x2D0];
-    float f740;
-    u8 pad744[0x08];
-    s32 w74C;
-} Work09640_09640_0db0;
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
@@ -47,18 +25,17 @@ extern P8Motion g_target_motion_seq;
 extern s32 g_target_motion_seq_done;
 extern P8Motion g_caster_motion_seq;
 extern s32 g_caster_motion_seq_done;
-extern Work09640_09640_0db0 *g_scene_work;
 extern u8 *g_shape_packet_buf;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
 extern void effect_camera_free_thunk(void);
 extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_get_pos(int, EffectVec *, int);
 extern void effect_target_set_visible(int, int);
 extern void effect_target_set_visible_appear(int, int);
 extern void effect_target_set_org_mtx(int, void *);
-extern void effect_target_make_scale_rot_mtx(int, void *, Vec4 *);
+extern void effect_target_make_scale_rot_mtx(int, void *, EffectVec *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -66,7 +43,7 @@ extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
-extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
+extern void vec3_add_rotated_offset(EffectVec *, EffectVec *, EffectVec *);
 extern void shape_draw_work_reset(void);
 extern void effect_camera_init(int);
 extern void effect_camera_update_all(void);
@@ -75,7 +52,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern int effect_script_run(EffectScript *);
 extern void animated_particle_pool_init(void *, int);
 
-void rock_swirl_script_task(P8Task *a0);
+void rock_swirl_script_task(P8Task *task);
 void rock_swirl_particles_task(P8Task *);
 void rock_swirl_setup_anchors(void);
 void rock_swirl_camera_init(void);
@@ -89,7 +66,7 @@ int rock_swirl_scene_init(void)
     g_ppp_packet_buf = heap + 0x80000;
     g_particle_heap_buf = 0;
     g_shape_packet_buf = heap + 0x160000;
-    g_scene_work = (Work09640_09640_0db0 *)(heap + 0x1C0000);
+    g_scene_work = (RockSwirlScene *)(heap + 0x1C0000);
     mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, heap + 0x60000, 0x20000);
     rock_swirl_setup_anchors();
@@ -107,79 +84,79 @@ int rock_swirl_scene_init(void)
     return 0;
 }
 
-void rock_swirl_script_task(P8Task *a0)
+void rock_swirl_script_task(P8Task *task)
 {
-    Work09640_09640_0db0 *s1 = g_scene_work;
-    int s0;
+    RockSwirlScene *work = g_scene_work;
+    int finished;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    s0 = effect_script_run(&g_scene_script);
+    finished = effect_script_run(&g_scene_script);
     effect_script_run(&g_camera_script);
-    if (s0 == 0) {
-        copy_vec(&s1->v400, &s1->v440);
+    if (finished == 0) {
+        copy_vec(&work->casterMatrix[3], &work->casterPosition);
         effect_motion_seq_update(&g_target_motion_seq);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();
     } else {
-        s1->w74C = 1;
+        work->scriptDone = 1;
         effect_camera_free_thunk();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
 void rock_swirl_particles_task(P8Task *task)
 {
-    Work09640_09640_0db0 *s0 = g_scene_work;
+    RockSwirlScene *work = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->w74C == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && work->scriptDone == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }
 
 void rock_swirl_setup_anchors(void)
 {
-    Vec4 position, rotation, offset;
-    Work09640_09640_0db0 *work = g_scene_work;
+    EffectVec position, rotation, offset;
+    RockSwirlScene *work = g_scene_work;
 
     effect_target_get_pos(0, &position, 0);
-    copy_vec(&work->v450, &position);
+    copy_vec(&work->targetStart, &position);
     rotation.x = 0.0f;
     rotation.y = effect_target_get_yaw(0);
     rotation.z = 0.0f;
-    copy_vec(&work->v410, &rotation);
-    copy_vec(&work->v420, &position);
-    effect_target_set_org_mtx(0, work->sub390);
-    effect_target_make_scale_rot_mtx(0, work->sub390, &rotation);
-    copy_vec(&work->v3C0, &work->v420);
-    copy_vec(&work->v430, &rotation);
-    copy_vec(&work->v440, &position);
-    work->v440.y += 47.0f;
-    effect_target_set_org_mtx(-1, work->sub3D0);
-    effect_target_make_scale_rot_mtx(-1, work->sub3D0, &rotation);
-    copy_vec(&work->v400, &work->v440);
+    copy_vec(&work->targetRotation, &rotation);
+    copy_vec(&work->targetPosition, &position);
+    effect_target_set_org_mtx(0, work->targetMatrix);
+    effect_target_make_scale_rot_mtx(0, work->targetMatrix, &rotation);
+    copy_vec(&work->targetMatrix[3], &work->targetPosition);
+    copy_vec(&work->casterRotation, &rotation);
+    copy_vec(&work->casterPosition, &position);
+    work->casterPosition.y += 47.0f;
+    effect_target_set_org_mtx(-1, work->casterMatrix);
+    effect_target_make_scale_rot_mtx(-1, work->casterMatrix, &rotation);
+    copy_vec(&work->casterMatrix[3], &work->casterPosition);
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
-    work->f740 = rotation.y;
-    copy_vec(&work->v460, &work->v420);
+    work->targetYaw = rotation.y;
+    copy_vec(&work->targetOffsetPosition, &work->targetPosition);
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = -5.0f;
-    vec3_add_rotated_offset(&rotation, &work->v460, &offset);
-    work->w74C = 0;
+    vec3_add_rotated_offset(&rotation, &work->targetOffsetPosition, &offset);
+    work->scriptDone = 0;
     g_target_motion_seq_done = 1;
     g_caster_motion_seq_done = 1;
 }
 
 void rock_swirl_camera_init(void)
 {
-    Work09640_09640_0db0 *s1 = g_scene_work;
-    EffectCamera *s0;
+    RockSwirlScene *work = g_scene_work;
+    EffectCamera *camera;
 
     effect_camera_init(0);
-    s0 = effect_camera_get_slot(0);
-    s0->useTransform = 1;
-    sceVu0UnitMatrix(s0);
-    sceVu0RotMatrixY(s0, s0, s1->f740);
-    copy_vec(&s0->transform.m[3], &s1->v420);
+    camera = effect_camera_get_slot(0);
+    camera->useTransform = 1;
+    sceVu0UnitMatrix(camera);
+    sceVu0RotMatrixY(camera, camera, work->targetYaw);
+    copy_vec(&camera->transform.m[3], &work->targetPosition);
 }

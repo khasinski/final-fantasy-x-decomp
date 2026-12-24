@@ -266,11 +266,11 @@ void MenuCursorStep(SaMenuValue *result)
             target = (SaMenuRecord *)(g_SaMenuData + g_SaMenuCurRecord->links[dir].off);
             if (target != 0 && g_SaMenuLists != 0) {
                 for (i = 0; i < g_SaMenuListCount; i++) {
-                    register sptr base __asm__("$4") = g_SaMenuData;
-                    register s32 off __asm__("$2") = g_SaMenuLists[i].off;
+                    register sptr base __asm__("$4") = g_SaMenuData; /* DEBT(REG): the code differs without any one of the four pins */
+                    register s32 off __asm__("$2") = g_SaMenuLists[i].off; /* DEBT(REG): see base */
                     int n = g_SaMenuLists[i].cnt;
-                    register SaMenuRecord *p __asm__("$17") = (SaMenuRecord *)(base + off);
-                    register int j __asm__("$18");
+                    register SaMenuRecord *p __asm__("$17") = (SaMenuRecord *)(base + off); /* DEBT(REG): see base */
+                    register int j __asm__("$18"); /* DEBT(REG): see base */
 
                     for (j = 0; j < n; j++, p++) {
                         if (p == target) {
