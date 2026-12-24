@@ -61,7 +61,7 @@ void op_gs_loadImage(const s16 *operands, u8 *src)
     width = image->width;
     lines = 0x100;
     for (i = 0; i < image->height; i += 0x100) {
-        sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)base, image->bufferWidth, image->format, image->x, 0, image->width,
+        sceGsSetDefLoadImage(&g_OpGsLoadImage, base, image->bufferWidth, image->format, image->x, 0, image->width,
                       (s16)lines);
         FlushCache(0);
         sceGsSyncPath(0, 0);
@@ -141,7 +141,7 @@ void op_tim2_upload(OpTim2 *tim2)
     }
     if (pic->clutSize != 0) {
         sceGsSetDefLoadImage(&clutLoad, (pic->gsTex0Hi >> 5) & 0x3FFF, 1, g_OpTim2PsmTable[pic->clutType],
-                      0, 0, 0x10, (s16)(pic->clutSize / 64));
+                      0, 0, 0x10, pic->clutSize / 64);
         sceGsSyncPath(0, 0);
         FlushCache(0);
         sceGsExecLoadImage(&clutLoad, data + pic->imageSize);
@@ -183,7 +183,7 @@ void op_clut_dma_upload(u8 *palettes, int paletteCount, int firstBase, int flush
 
     if (paletteCount <= 16) {
         chain = op_spr_alloc(0x800);
-        sceGsSetDefLoadImage(chain, (s16)base, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(chain, base, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
         transfer = (OpClutTransfer *)&chain[16];
         /* DEBT(ORDER): Keep transfer live here to preserve the original instruction order. */
         __asm__("" : "+r"(transfer));
@@ -269,11 +269,10 @@ void op_oef2_texture_load(Oef2Texture *tex, int flushTextures)
     height = tex->height;
     tbp = tex->header.halfwords[0] & 0x3FFF;
     bufferWidth = tex->bufferWidth << 4;
-    x = tex->x;
-    y = tex->y;
+    x = tex->x << 4;
+    y = tex->y << 4;
     if (width * height <= 0x3FFFF) {
-        /* DEBT(TYPE): full words here. The SDK's s16 prototype adds sign extensions to the coordinates. */
-        EE_PROTO(int (*)(void *, int, int, int, int, int, int, int), sceGsSetDefLoadImage)(request, tbp, bufferWidth / 64, tex->format, x << 4, y << 4, (s16)width, (s16)height);
+        sceGsSetDefLoadImage(request, tbp, bufferWidth / 64, tex->format, x, y, width, height);
         FlushCache(0);
         sceGsSyncPath(0, 0);
         sceGsExecLoadImage(request, DISC_PTR(u8, tex->data));
@@ -295,7 +294,7 @@ void op_oef2_texture_load(Oef2Texture *tex, int flushTextures)
             if (height >= nextLine) {
                 lines = 0x100;
             }
-            sceGsSetDefLoadImage(request, (s16)base, bufferWidth / 64, tex->format, (u32)(x << 20) >> 16, 0, (s16)width, (s16)lines);
+            sceGsSetDefLoadImage(request, base, bufferWidth / 64, tex->format, x, 0, width, lines);
             FlushCache(0);
             sceGsSyncPath(0, 0);
             sceGsExecLoadImage(request, src);
@@ -538,7 +537,7 @@ void *op_tim2_upload_packet(u8 *pkt, int prio, OpTim2 *tim2, s16 tbp, s16 cbp)
         bufferWidth = width;
     }
     upload->dmaTag = DMA_TAG_CNT(6);
-    sceGsSetDefLoadImage(&upload->image, tbp, bufferWidth / 64, g_OpTim2PsmTable[pic->imageType], x, y, (s16)width, (s16)height);
+    sceGsSetDefLoadImage(&upload->image, tbp, bufferWidth / 64, g_OpTim2PsmTable[pic->imageType], x, y, width, height);
     {
         u32 tag = (*(u32 *)&upload->image.giftag2 & 0x7FFF) | DMA_TAG_REF(0);
         MMI_SQ_ZERO(0x70, upload); /* sourceTag */
