@@ -581,23 +581,27 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
         }
         case 3: {
             u32 m = chunk[9];
-            if (m == 2) goto clut_2; /* DEBT(GOTO): preserve ee-gcc CFG */
-            if (m < 2) goto clut_end;
-            if (m == 4) goto clut_4; /* DEBT(GOTO): preserve ee-gcc CFG */
-            if (m < 4) goto clut_3;
-            goto clut_end; /* DEBT(GOTO): preserve ee-gcc CFG */
-        clut_2:
-            ctx->mode = m;
-            yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
-            goto clut_end; /* DEBT(GOTO): preserve ee-gcc CFG */
-        clut_3:
-            ctx->mode = m;
-            yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
-            goto clut_end; /* DEBT(GOTO): preserve ee-gcc CFG */
-        clut_4:
-            ctx->mode = m;
-            yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
-        clut_end:
+
+            switch (m) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                ctx->mode = m;
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                break;
+            case 3:
+                ctx->mode = m;
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                break;
+            case 4:
+                ctx->mode = m;
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                break;
+            case -1: /* DEBT(FAKE): guessed value. The order of the tests needs one more label; 61 and everything above fits.
+                      * The same function in FFX.exe, at 0x90F900, could settle it. */
+                break;
+            }
             data += chunk[1];
             break;
         }

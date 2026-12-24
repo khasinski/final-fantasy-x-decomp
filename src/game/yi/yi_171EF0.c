@@ -17,7 +17,7 @@ void yiInit(void)
 
 void yiResetObj(void)
 {
-    int sync[16]; /* DEBT(PADDING): only 4 elements written, frame size 0x70 */
+    int sync[16]; /* DEBT(PADDING): only 4 are written; the frame (0x70) has room for 16, as in yiObjReadCallback */
     int i;
 
     sceGsSyncPath(0, 0);
@@ -214,7 +214,7 @@ void *yiReadPackedFileToWorkBuf(u32 group, int idx) {
 
 void yiCdQueryFileSize(int a, int b)
 {
-    u8 unused[0x20]; /* DEBT(PADDING): the original frame has room for an unused local */
+    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes, the size of the req in yiCdReadFileAlloc below */
     SysVt *vt = GetCD();
 
     vt->f10(a);
@@ -317,7 +317,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) {
 
 void yiObjReadCallback(CdReadRequest *req)
 {
-    int sync[16]; /* DEBT(PADDING): only 7 elements written, frame size 0xB0 */
+    int sync[16]; /* DEBT(PADDING): only 7 are written; the frame (0xB0) has room for 16, as in yiResetObj */
     YiMapHeader *p;
     int e;
     void *h;
@@ -419,7 +419,7 @@ void yiTexReadCallback(CdReadRequest *req)
 
 int yiObjReadNB(int id, int n, int c)
 {
-    u8 unused[0x20]; /* DEBT(PADDING): unused stack space before req */
+    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes here, the size of a CdReadArgs; in yiTexReadNB behind req */
     int file = n * 2 + 1;
     SysVt *vt;
     int size;
@@ -454,7 +454,8 @@ int yiTexReadNB(int id, int n)
     SysVt *vt;
     int size;
     void *buf;
-    struct { CdReadArgs args; u8 pad[0x20]; } req; /* DEBT(PADDING): texture loader reserves 0x40 bytes. */
+    CdReadArgs req;
+    CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes here, the size of a CdReadArgs; in yiObjReadNB in front of req */
 
     vt = GetCD();
     sceGsSyncPath(0, 0);
@@ -468,11 +469,11 @@ int yiTexReadNB(int id, int n)
         }
         buf = yiMalloc64(size);
         g_YiRenderWork.w67F20 |= 0xC0;
-        req.args.index = n;
-        req.args.key = 0;
-        req.args.value = (sptr)buf;
+        req.index = n;
+        req.key = 0;
+        req.value = (sptr)buf;
         vt->f10(id);
-        return vt->readFile(file, buf, yiTexReadCallback, &req.args);
+        return vt->readFile(file, buf, yiTexReadCallback, &req);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
@@ -843,12 +844,13 @@ int yiGetDObjGroup(u32 i) {
 int yiCheckDObj(u32 i)
 {
     u8 unused[0x20];
-    int k = 0x68000;
 
     if (i >= g_YiRenderWork.w687B8) {
         return -1;
     }
-    __asm__("" :  : "r"(i), "r"(&g_YiRenderWork), "r"(k)); /* DEBT(ORDER): keep branch and address setup instead of movn */
+    /* DEBT(FAKE): no code comes from this. The original still prepares the address of the object here, and any store of a field of
+     * ent[i] to itself gives that; which statement stood here is not known. */
+    g_YiRenderWork.ent[i].h86 &= ~0x10000;
     return 0;
 }
 
@@ -942,7 +944,7 @@ void yiAddRotTransDObj(u32 i, float *a, float *b)
 
 void yiAddRotTransGroup(int id, float *a, float *b)
 {
-    Blk64 unused; /* DEBT(PADDING): the original frame has room for an unused 64-byte local */
+    Blk64 unused; /* DEBT(PADDING): the frame has 0x40 bytes more, the size of the matrix in yiSetRotTransGroup */
     u32 i;
 
     for (i = 0; i < g_YiRenderWork.w687B8; i++) {

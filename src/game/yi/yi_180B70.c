@@ -393,26 +393,19 @@ int yiScanGifTags(void *unused, int *arg1, u32 arg2) {
 
 extern u32 g_YiVifInitPacket[4];
 
-typedef struct YiPktNode {
-    u8 pad00[0x44];
-    u8 *pkt;                /* 0x44: VIF packet, payload at +0x10 */
-    u32 qwc;                /* 0x48 */
-    struct YiPktNode *next; /* 0x4C */
-} YiPktNode; /* DEBT(NAME) */
-typedef struct { u8 pad0[0x7B8]; u32 cnt; u8 pad1[0xAC]; u8 *head; } YiConvOff;
-
-void yiVifExecPacketChain(u8 *arg0) {
+/* run the packets of the first object through the VIF interpreter */
+void yiVifExecPacketChain(YiRenderWork *work) {
     YiVifCtx ctx;
-    YiPktNode *head;
-    YiPktNode *node;
+    YiPacketNode *head;
+    YiPacketNode *node;
 
     yiVifCtx_Clear(&ctx);
     yiExecVIFpacket(&ctx, g_YiVifInitPacket, 4);
-    head = (YiPktNode *)((YiConvOff *)(arg0 + 0x68000))->head;
+    head = work->ent[0].head;
     if (head != 0) {
         node = head;
         do {
-            u32 *pkt = (u32 *)(node->pkt + 0x10);
+            u32 *pkt = (u32 *)node->packet + 4; /* behind the DMA tag */
             u32 rem = node->qwc * 4;
 
             while (rem != 0) {

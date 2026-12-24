@@ -77,28 +77,15 @@ void yiColor_TestHsvRoundTrip(void)
 void yiPalette_AddBlueBias(YiRenderWork *p)
 {
     u8 unused[0x1000];
-    float a[4];
-    float b[4];
-    u8 *q;
+    float mul[4] = { 1.0f, 0.0f, 0.0f, 0.0f };
+    float add[4] = { 0.0f, 0.0f, 64.0f, 0.0f };
     int i;
 
-    memset(a, 0, 0x10);
-    q = (u8 *)p + offsetof(YiRenderWork, source[0].colors);
-    i = YI_PALETTE_COUNT - 1;
-    a[0] = 1.0f;
-    memset(b, 0, 0x10);
-    {
-        register volatile int *reg __asm__("$2") = (volatile int *)0x10000000; /* DEBT(REG): issue the timer reset via v0. */
-        __asm__("" : "+r"(reg)); /* DEBT(ORDER): load the timer address before setting the blue bias. */
-        b[2] = 64.0f;
-        *reg = 0;
+    *(volatile int *)0x10000000 = 0; /* EE T0_COUNT: the function measures its own time */
+    for (i = 0; i < YI_PALETTE_COUNT; i++) {
+        yiColor_TransformMulAdd(p->source[i].colors, p->source[i].colors, mul, add, YI_PALETTE_COLORS);
     }
-    do {
-        yiColor_TransformMulAdd((u32 *)q, (u32 *)q, a, b, YI_PALETTE_COLORS);
-        q += sizeof(YiPaletteRow);
-        i--;
-    } while (i >= 0);
-    *(volatile int *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+    *(volatile int *)0x10000000;
 }
 
 extern float g_YiColorHslVuConstVec[4];
