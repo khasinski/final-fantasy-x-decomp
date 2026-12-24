@@ -17,8 +17,8 @@ extern void vec3_add_rotated_offset(float *rotation, float *position, float *off
 
 void reels_attack_throw_step_selected(EffectScript *script)
 {
-    float position[4];
-    float rotation[4];
+    float start_pos[4];
+    float yaw_rot[4];
     float offset[4];
     Scene9688 *g = g_scene;
     BurstGroup *group = &g->attack;
@@ -33,16 +33,16 @@ void reels_attack_throw_step_selected(EffectScript *script)
     }
 
     if (group->mode == 0) {
-        COPY_VEC(position, g->origin);
+        COPY_VEC(start_pos, g->origin);
     } else {
-        effect_caster_weapon_get_pos(position);
+        effect_caster_weapon_get_pos(start_pos);
     }
 
     ent = &group->entries[group->next];
-    rotation[0] = 0.0f;
-    rotation[1] = g->heading;
-    rotation[2] = 0.0f;
-    rotation[3] = 0.0f;
+    yaw_rot[0] = 0.0f;
+    yaw_rot[1] = g->heading;
+    yaw_rot[2] = 0.0f;
+    yaw_rot[3] = 0.0f;
     offset[0] = 0.0f;
     offset[1] = 0.0f;
     offset[2] = 0.0f;
@@ -50,10 +50,10 @@ void reels_attack_throw_step_selected(EffectScript *script)
     if (group->mode == 0) {
         offset[0] = op_random(5.0f);
         offset[1] = op_random(2.0f) + -16.0f;
-        vec3_add_rotated_offset(rotation, position, offset);
+        vec3_add_rotated_offset(yaw_rot, start_pos, offset);
     }
 
-    COPY_VEC(ent->start, position);
+    COPY_VEC(ent->start, start_pos);
     target = g->cur_slot->targets[group->next];
     effect_target_get_pos(target, ent->end, 4);
     if (group->mode == 0) {

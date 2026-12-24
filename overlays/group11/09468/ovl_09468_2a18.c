@@ -10,7 +10,7 @@ void EgoWotPart_start_scale_lerp(EgoWotPartFade *m) {
     o->startColor.z = (float)o->particle.scale[2] * (1.0f / 4096.0f);
     o->startColor.w = (float)o->particle.scale[3] * (1.0f / 4096.0f);
     sceVu0CopyVector(&o->targetColor, m->target);
-    duration = m->duration;
+    duration = m->frames;
     o->duration = duration;
     o->remaining = duration;
     o->flags |= 1U;

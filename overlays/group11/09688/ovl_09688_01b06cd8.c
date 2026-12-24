@@ -20,7 +20,7 @@ extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void effect_get_light_color_mtx(float (*m)[4]);
 extern void effect_get_light_dir_mtx(float (*m)[4]);
 
-void blitz_weapon_draw_mdc_underwater(void *angles, float *position, s32 alpha)
+void blitz_weapon_draw_mdc_underwater(void *rot, float *pos, s32 opacity)
 {
     OverlayDraw draw;
     float world[4][4];
@@ -35,7 +35,7 @@ void blitz_weapon_draw_mdc_underwater(void *angles, float *position, s32 alpha)
     draw.flags = 0x21C;
     draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 0x44;
-    draw.alpha = alpha;
+    draw.alpha = opacity;
     draw.drawIdHi = 0x80;
     draw.red = 0x80;
     draw.green = 0x80;
@@ -68,8 +68,8 @@ void blitz_weapon_draw_mdc_underwater(void *angles, float *position, s32 alpha)
     world[0][0] *= Ch_GetScaleX(chr);
     world[1][1] *= Ch_GetScaleY(chr);
     world[2][2] *= Ch_GetScaleZ(chr);
-    mtx_rot_zxy(world, angles);
-    copy_vec(world[3], position);
+    mtx_rot_zxy(world, rot);
+    copy_vec(world[3], pos);
     effect_copy_screen_camera_mtx(screen, camera);
     sceVu0MulMatrix(screenWorld, camera, world);
     sceVu0MulMatrix(screenWorld, screen, screenWorld);

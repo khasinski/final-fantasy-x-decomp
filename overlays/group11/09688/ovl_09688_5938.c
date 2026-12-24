@@ -80,7 +80,7 @@ void reels_aurochs_throw_flash_start(void)
 
 void reels_aurochs_ball_flight_task_underwater(P8Task *task)
 {
-    float tmp[4];
+    float pos[4];
     SceneMotion *sub = task->arg.work;
     Scene9688 *base = g_scene;
     FinalGroup *group = &base->aurochs;
@@ -99,15 +99,15 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
     t = (float)rem / (float)sub->duration;
     omt = 1.0f - t;
     for (i = 0; i < 3; i++) {
-        tmp[i] = sub->end[i] * omt + sub->start[i] * t;
+        pos[i] = sub->end[i] * omt + sub->start[i] * t;
     }
-    tmp[3] = 1.0f;
+    pos[3] = 1.0f;
     {
         float *rotation = sub->rotation;
         position = &sub->object.trans.q;
-        blitz_weapon_draw_mdc_underwater(rotation, tmp, 128);
+        blitz_weapon_draw_mdc_underwater(rotation, pos, 128);
     }
-    MMI_COPY_VEC_A3(position, tmp);
+    MMI_COPY_VEC_A3(position, pos);
 
     if (sub->remaining <= 0) {
         P8PObj *w;
@@ -134,44 +134,44 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
 
 void reels_aurochs_throw_triple_underwater(void)
 {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float v3[4];
+    float start_pos[4];
+    float target_pos[4];
+    float yaw_rot[4];
+    float offset[4];
     Scene9688 *base = g_scene;
     FinalGroup *group = &base->aurochs;
     SceneMotion *sub = group->entries;
     s32 i;
 
-    effect_caster_weapon_get_pos(v0);
-    v2[0] = 0.0f;
-    v2[1] = base->heading;
-    v2[2] = 0.0f;
-    v2[3] = 0.0f;
-    v3[3] = 1.0f;
-    effect_targets_get_center_pos(v1);
+    effect_caster_weapon_get_pos(start_pos);
+    yaw_rot[0] = 0.0f;
+    yaw_rot[1] = base->heading;
+    yaw_rot[2] = 0.0f;
+    yaw_rot[3] = 0.0f;
+    offset[3] = 1.0f;
+    effect_targets_get_center_pos(target_pos);
 
     for (i = 0; i < 3; i++, sub++) {
-        MMI_COPY_VEC_A3(sub->start, v0);
-        MMI_COPY_VEC_A3(sub->end, v1);
+        MMI_COPY_VEC_A3(sub->start, start_pos);
+        MMI_COPY_VEC_A3(sub->end, target_pos);
         switch (i) {
         case 0:
-            v3[0] = 0.0f;
-            v3[1] = -15.0f;
-            v3[2] = 0.0f;
+            offset[0] = 0.0f;
+            offset[1] = -15.0f;
+            offset[2] = 0.0f;
             break;
         case 1:
-            v3[0] = 40.0f;
-            v3[1] = 10.0f;
-            v3[2] = op_random(15.0f);
+            offset[0] = 40.0f;
+            offset[1] = 10.0f;
+            offset[2] = op_random(15.0f);
             break;
         case 2:
-            v3[0] = -40.0f;
-            v3[1] = 10.0f;
-            v3[2] = op_random(15.0f);
+            offset[0] = -40.0f;
+            offset[1] = 10.0f;
+            offset[2] = op_random(15.0f);
             break;
         }
-        vec3_add_rotated_offset(v2, sub->end, v3);
+        vec3_add_rotated_offset(yaw_rot, sub->end, offset);
         vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
         sub->remaining = (s32)(vec3_distance(sub->start, sub->end) / 10.0f);
         if (sub->remaining < 0) {

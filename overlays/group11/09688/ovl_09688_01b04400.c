@@ -15,7 +15,7 @@ extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
 void reels_elem_ball_flight_task_underwater(P8Task *task)
 {
     float basis[4][4];
-    float position[4];
+    float pos[4];
     SceneMotion *ent = task->arg.work;
     TrailGroup *group = &g_scene->elem;
     SeededTrail *trail = &ent->trail;
@@ -29,12 +29,12 @@ void reels_elem_ball_flight_task_underwater(P8Task *task)
         float omt = 1.0f - t;
         s32 i;
         for (i = 0; i < 3; i++) {
-            position[i] = ent->end[i] * omt + ent->start[i] * t;
+            pos[i] = ent->end[i] * omt + ent->start[i] * t;
         }
-        position[3] = 1.0f;
-        reels_elem_spawn_particles(group->mode, position);
-        blitz_weapon_draw_mdc_underwater(ent->rotation, position, 0x80);
-        COPY_VEC(ent->object.trans.f, position);
+        pos[3] = 1.0f;
+        reels_elem_spawn_particles(group->mode, pos);
+        blitz_weapon_draw_mdc_underwater(ent->rotation, pos, 0x80);
+        COPY_VEC(ent->object.trans.f, pos);
         if (ent->remaining == 0) {
             s32 mode;
             reels_elem_hit_start_with_se(ent, ent->rotation, group->mode);
@@ -55,7 +55,7 @@ void reels_elem_ball_flight_task_underwater(P8Task *task)
             return;
         }
         trail->steps--;
-        COPY_VEC(position, ent->end);
+        COPY_VEC(pos, ent->end);
     }
 
     if (group->mode == 0) {
@@ -63,6 +63,6 @@ void reels_elem_ball_flight_task_underwater(P8Task *task)
         basis[2][2] = 0.2f;
         basis[1][1] = 0.2f;
         basis[0][0] = 0.2f;
-        seeded_trail_draw_zbias(trail, basis, position);
+        seeded_trail_draw_zbias(trail, basis, pos);
     }
 }

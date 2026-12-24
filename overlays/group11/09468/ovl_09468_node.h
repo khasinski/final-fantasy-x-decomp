@@ -28,7 +28,7 @@ typedef struct EgoWotPart {
 
 typedef struct { EgoWotPart *part; } EgoWotPartRef;
 typedef struct { EgoWotPart *part; int value; } EgoWotPartControl;
-typedef struct { EgoWotPart *part; EgoFloat4 *target; u16 duration; } EgoWotPartFade;
+typedef struct { EgoWotPart *part; EgoFloat4 *target; u16 frames; } EgoWotPartFade;
 typedef struct {
     EgoWotPart *part;
     EgoNode *parent;

@@ -16,20 +16,20 @@ extern void effect_caster_weapon_hide(void);
 
 void reels_elem_throw_selected_targets(void *a0)
 {
-    float position[4];
+    float start_pos[4];
     Scene9688 *g = g_scene;
     TrailGroup *group = &g->elem;
     SceneMotion *ent = group->entries;
     s32 count = g->cur_slot->count;
     s32 i;
 
-    effect_caster_weapon_get_pos(position);
+    effect_caster_weapon_get_pos(start_pos);
     for (i = 0; i < count; i++, ent++) {
         s32 target = g->cur_slot->targets[i];
         s32 frames;
         P8Task *t;
 
-        copy_vec(ent->start, position);
+        copy_vec(ent->start, start_pos);
         effect_target_get_pos(target, ent->end, 4);
         vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
         frames = (s32)(vec3_distance(ent->start, ent->end) / 6.0f);
@@ -56,12 +56,12 @@ void reels_elem_throw_selected_targets(void *a0)
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
-void reels_elem_wait_done(EffectScript *a0)
+void reels_elem_wait_done(EffectScript *script)
 {
     TrailGroup *group = &g_scene->elem;
     if (group->count == group->completed) {
         group->done = 1;
-        a0->state = EFFECT_SCRIPT_RUNNING;
+        script->state = EFFECT_SCRIPT_RUNNING;
     }
 }
 

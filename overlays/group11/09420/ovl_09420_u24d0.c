@@ -36,18 +36,18 @@ void anim_particle_pool_set_forces(void *, int, float, float);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-AnimatedParticle *geosgano_spawn_smoke_particle(AnimatedParticlePool *pool, ShapeAnimation *animation, float *position)
+AnimatedParticle *geosgano_spawn_smoke_particle(AnimatedParticlePool *pool, ShapeAnimation *shape_anim, float *center)
 {
-    AnimatedParticle *p = anim_particle_pool_alloc(pool, animation);
+    AnimatedParticle *p = anim_particle_pool_alloc(pool, shape_anim);
 
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return 0;
     }
     p->remaining = SMOKE_LIFE;
-    p->pos[0] = position[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->pos[1] = position[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
-    p->pos[2] = position[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
+    p->pos[0] = center[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
+    p->pos[1] = center[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
+    p->pos[2] = center[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 5.0f;
     p->velocity[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
     p->velocity[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
     p->velocity[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.3f;
@@ -95,8 +95,8 @@ int geosgano_s3_smoke_update(AnimatedParticlePool *pool)
     }
     anim_particle_pool_update(pool);
     {
-        void *tmp = g_anim_particle_packet_ptr;
-        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_smoke_draw_work, tmp, 0.0f);
+        void *packet = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_smoke_draw_work, packet, 0.0f);
     }
     return 1;
 }
@@ -134,8 +134,8 @@ int geosgano_s0_smoke_update(AnimatedParticlePool *pool)
     }
     anim_particle_pool_update(pool);
     {
-        void *tmp = g_anim_particle_packet_ptr;
-        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_smoke_draw_work, tmp, 100.0f);
+        void *packet = g_anim_particle_packet_ptr;
+        g_anim_particle_packet_ptr = anim_particle_pool_draw(pool, &g_smoke_draw_work, packet, 100.0f);
     }
     return 1;
 }

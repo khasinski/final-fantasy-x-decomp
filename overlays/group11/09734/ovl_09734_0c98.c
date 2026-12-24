@@ -11,9 +11,9 @@ void doom_draw_glow_model(float opacity) {
     float scale[4][4] __attribute__((aligned(16)));
     float lights[4][4] __attribute__((aligned(16)));
     OverlayDraw draw;
-    void *texture;
+    void *env_tex;
 
-    texture = op_oef2_a_get(g_effect_oef2, 2, 3);
+    env_tex = op_oef2_a_get(g_effect_oef2, 2, 3);
     sceVu0UnitMatrix(scale);
     sceVu0UnitMatrix(lights);
     scale[0][0] = 0.00100000005f;
@@ -41,5 +41,5 @@ void doom_draw_glow_model(float opacity) {
     draw.u = g_glow_uv_offset_u;
     g_glow_uv_offset_u = g_glow_uv_offset_u + g_glow_uv_step_1 + g_glow_uv_step_2;
 
-    op1_mdc_ref_nolight(g_reaper_mdc, mdcRequest(&draw), g_reaper_org_mtx, 0, 0, texture, 0.0f, scale);
+    op1_mdc_ref_nolight(g_reaper_mdc, mdcRequest(&draw), g_reaper_org_mtx, 0, 0, env_tex, 0.0f, scale);
 }

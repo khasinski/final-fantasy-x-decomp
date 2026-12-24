@@ -21,8 +21,8 @@ void reels_overdrive_particles_task(void)
 
 void reels_overdrive_build_target_slots(void)
 {
-    s32 targetCount;
-    s32 scriptIndex;
+    s32 target_count;
+    s32 script_index;
     Scene9688 *w = g_scene;
     s32 sceneTargets = g_target_count;
     SceneSlot *slot = w->slots;
@@ -30,12 +30,12 @@ void reels_overdrive_build_target_slots(void)
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        u8 *buf = MsGetTargetListWakka(g_effect_id, &targetCount, i, &scriptIndex);
-        if (scriptIndex != 0) {
+        u8 *buf = MsGetTargetListWakka(g_effect_id, &target_count, i, &script_index);
+        if (script_index != 0) {
             s32 j;
-            slot->scriptIndex = scriptIndex;
-            slot->count = targetCount;
-            for (j = 0; j < targetCount; j++) {
+            slot->scriptIndex = script_index;
+            slot->count = target_count;
+            for (j = 0; j < target_count; j++) {
                 s32 k;
                 for (k = 0; k < sceneTargets; k++) {
                     if (buf[j] == effect_target_get_chr_id(k)) {

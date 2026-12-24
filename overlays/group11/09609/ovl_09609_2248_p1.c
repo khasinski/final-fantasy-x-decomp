@@ -54,18 +54,18 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
         case 1:
             r->timer--;
             if (r->timer <= 0) {
-                r->speed = grp->spinSpeed;
+                r->speed = grp->spin_speed;
                 r->state = 2;
             } else {
                 s32 d = 20;
-                r->speed = (grp->spinSpeed * (d - r->timer)) / d;
+                r->speed = (grp->spin_speed * (d - r->timer)) / d;
             }
             r->pos -= r->speed;
             break;
         case 2:
             {
                 s32 trig = 0;
-                if (grp->nextStop == i) {
+                if (grp->cur_reel == i) {
                     s32 pad = effect_controller_get_trig_hist(0);
                     float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
@@ -113,7 +113,7 @@ s32 reels_slot_group_spin_step(ReelGroup *grp) {
     }
 
     if (stopped == 1) {
-        grp->nextStop++;
+        grp->cur_reel++;
     }
     return done >= 3;
 }
@@ -140,13 +140,13 @@ s32 reels_slot_group_check_match(ReelGroup *grp) {
             break;
         }
     }
-    grp->matched = match;
+    grp->is_match = match;
     return match;
 }
 
 s32 reels_slot_group_step(ReelsSlot *slot) {
-    ReelGroup *grp = &slot->groups[slot->current];
-    s32 ret = 0;
+    ReelGroup *grp = &slot->groups[slot->cur_idx];
+    s32 finished = 0;
 
     switch (grp->state) {
     case 0:
@@ -157,18 +157,18 @@ s32 reels_slot_group_step(ReelsSlot *slot) {
             TOBtlSetLimitTimerPos(0x138, 0x81);
             TOBtlStandbyLimitTimer();
             TOBtlStartLimitTimer();
-            grp->x = 0xA6;
+            grp->reels_x = 0xA6;
             reels_slot_group_spin_start(grp);
             grp->state = 1;
         } else {
             float t = curve_blend_5pt(0.0f, -0.05f, -0.1f, 0.2f, 1.0f, (float)grp->timer / 15.0f);
-            grp->x = (s32)((1.0f - t) * 166.0f + t * 512.0f);
+            grp->reels_x = (s32)((1.0f - t) * 166.0f + t * 512.0f);
         }
         break;
     case 1:
         if (reels_slot_group_spin_step(grp) == 1) {
             TOBtlStopLimitTimer();
-            grp->timeLeft = TOBtlGetLimitTimerNowTime();
+            grp->time_left = TOBtlGetLimitTimerNowTime();
             if (reels_slot_group_check_match(grp) == 1) {
                 effect_se_play(g_tex_se_oef2_data, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
@@ -180,7 +180,7 @@ s32 reels_slot_group_step(ReelsSlot *slot) {
         }
         break;
     case 2:
-        if (grp->matched == 1) {
+        if (grp->is_match == 1) {
             if (TOBtlGetWakkaSuccessAnmStatus() == 0) {
                 break;
             }
@@ -196,20 +196,20 @@ s32 reels_slot_group_step(ReelsSlot *slot) {
         grp->timer--;
         if (grp->timer <= 0) {
             grp->visible = 0;
-            grp->resultFade = 8;
-            grp->x = 0xB5;
+            grp->strip_fade_timer = 8;
+            grp->reels_x = 0xB5;
             grp->state = 4;
         } else {
             float t = curve_blend_5pt(0.0f, 0.6f, 0.9f, 0.999f, 1.0f, (float)grp->timer / 10.0f);
-            grp->x = (s32)((1.0f - t) * -231.0f + t * 166.0f);
+            grp->reels_x = (s32)((1.0f - t) * -231.0f + t * 166.0f);
         }
         break;
     case 4:
-        ret = 1;
+        finished = 1;
         break;
     }
 
-    return ret;
+    return finished;
 }
 
 s32 reels_slot_update(void) {
@@ -222,8 +222,8 @@ s32 reels_slot_update(void) {
         break;
     case 1:
         if (reels_slot_group_step(slot) == 1) {
-            slot->current++;
-            if (slot->current < slot->count) {
+            slot->cur_idx++;
+            if (slot->cur_idx < slot->count) {
                 slot->state = 0;
             } else {
                 slot->state = 2;
@@ -255,13 +255,13 @@ void reels_slot_commit_result(void) {
     g = slot->groups;
     for (i = 0; i < slot->count; i++, g++) {
         Reel *r = g->reels;
-        s32 idx = slot->reelSets[i] * 3;
+        s32 idx = slot->reel_sets[i] * 3;
         for (j = 0; j < 3; j++, r++, idx++) {
             res[idx] = reels_slot_get_symbol(r);
         }
     }
 
-    MsSetReelResult(g_effect_id, res, slot->groups[0].timeLeft, 20.0f);
+    MsSetReelResult(g_effect_id, res, slot->groups[0].time_left, 20.0f);
 }
 
 void effect_gs_set_test_always(void) {

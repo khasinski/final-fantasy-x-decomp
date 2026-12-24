@@ -19,7 +19,7 @@ void EgoWotPart_draw_cb(void *node, void *unused)
 {
     EgoWotPart *o = node;
     float scale[4];
-    int tmp[4];
+    int fade[4];
     Slot80 *pobj = &o->particle;
     EgoWotPartRef msg;
 
@@ -36,19 +36,19 @@ void EgoWotPart_draw_cb(void *node, void *unused)
     if (g_pppUpdatePaused == 0) {
         u32 flags = o->flags;
         if (flags & 1) {
-        int a2 = o->remaining;
-        u16 t0 = (u16)o->remaining;
-        tmp[1] = o->duration;
-        tmp[0] = a2;
-        OVL_FADE_FTOI12(tmp, &o->startColor, &o->targetColor);
-        o->particle.scale[0] = (u16)tmp[0];
-        o->particle.scale[1] = (u16)tmp[1];
-        o->particle.scale[2] = (u16)tmp[2];
-        o->particle.scale[3] = (u16)tmp[3];
-        if (a2 == 0) {
+        int frames_left = o->remaining;
+        u16 frames_left_u16 = (u16)o->remaining;
+        fade[1] = o->duration;
+        fade[0] = frames_left;
+        OVL_FADE_FTOI12(fade, &o->startColor, &o->targetColor);
+        o->particle.scale[0] = (u16)fade[0];
+        o->particle.scale[1] = (u16)fade[1];
+        o->particle.scale[2] = (u16)fade[2];
+        o->particle.scale[3] = (u16)fade[3];
+        if (frames_left == 0) {
             o->flags = flags & ~1U;
         }
-        o->remaining = t0 - 1;
+        o->remaining = frames_left_u16 - 1;
         }
     }
     g_pppChrScale[0] = 1.0f;

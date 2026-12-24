@@ -19,17 +19,17 @@ static __inline__ void ego_add_ivec_init(EgoIVec *add, EgoIVec *vec)
 }
 
 /* Throws `position` at `target`; `speed` receives the speed that reaches it. */
-static __inline__ void ego_trw_gd_hit_init(EffectMotion *motion, EgoVec *position, EgoFloat4 *target, float ground,
-                                           float gravity, int unk14, float maxTime, float *speed)
+static __inline__ void ego_trw_gd_hit_init(EgoTrwGdHit *motion, EgoVec *position, EgoFloat4 *target, float ground,
+                                           float gravity, int pickLater, float minTime, float *speed)
 {
-    struct { EffectMotion *motion; EgoVec *position; EgoFloat4 *target; float ground, gravity; int unk14; float maxTime; float *speed; } m;
-    m.motion = motion;
-    m.position = position;
+    EgoTrwGdHitInit m;
+    m.obj = motion;
+    m.parent = position;
     m.target = target;
     m.ground = ground;
     m.gravity = gravity;
-    m.unk14 = unk14;
-    m.maxTime = maxTime;
+    m.pickLater = pickLater;
+    m.minTime = minTime;
     m.speed = speed;
     EgoTrwGdHit_init(&m);
 }
@@ -69,8 +69,8 @@ void ronso_seed_cannon_shot_start(Work09464 *work)
     sceVu0CopyVector(&work->target, &g_target_pos.v);
     ego_trw_gd_hit_init(&work->motion, &work->meshPosition, &work->target, Ch_GetJimen(MsGetChrHandle(g_target_ids)), 0.63f, 0,
                         3.0f, &work->speed);
-    work->motion.factors[0] = 0.5f;
-    work->motion.factors[1] = 0.5f;
+    work->motion.bounce = 0.5f;
+    work->motion.friction = 0.5f;
     ego_omd_init(&work->mesh, &g_effect_root, &work->meshTransform, op_oef2_a_get(g_effect_oef2, 4, 0));
 
     ego_task_init(&work->task, ronso_seed_cannon_shot_task, work);
