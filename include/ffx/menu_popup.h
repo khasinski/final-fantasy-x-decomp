@@ -65,7 +65,7 @@ extern s32 g_TkMn2StatusPlateYStep;
 void MenuSummon_DrawCommandRow(int a, int y, int i);
 extern s16 g_TkMenuSummonGrowRowsPos[];
 struct Task;
-void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
+void MenuWeapon_DrawRow(struct Task *t, int x, int y, int index, int mode);
 void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
