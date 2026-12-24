@@ -283,7 +283,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     pool->slots.lists[0][0] = 0;
     opus_osu_init_group(kind, slotCount);
     sub = pool->slots.subs;
-    EE_PROTO(s32 (*)(ScriptSub *), opus_osu_init)(sub);
+    opus_osu_init(sub);
     {
         u16 *pc;
         u32 noCharacter;
