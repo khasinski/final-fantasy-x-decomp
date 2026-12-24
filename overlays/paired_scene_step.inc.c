@@ -6,7 +6,7 @@ extern SceneWork *g_scene;
 extern u8 g_motion_seq[];
 extern u8 g_blade_motion_seq[];
 
-extern void effect_motion_seq_update(void *);
+extern int effect_motion_seq_update(void *);
 extern void effect_camera_update_all(void);
 extern void zanmato_scene_cleanup(void);
 extern void effect_task_free(void *);

@@ -17,7 +17,7 @@ extern void blitz_weapon_build_mdc(void);
 extern void reels_overdrive_state_reset(void);
 extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
-extern void animated_particle_pool_init(void *, s32);
+extern void *animated_particle_pool_init(void *, s32);
 
 void reels_overdrive_cue_extra_tex(void) {
     op_oef2_set2(&g_tex_se_oef2_data);

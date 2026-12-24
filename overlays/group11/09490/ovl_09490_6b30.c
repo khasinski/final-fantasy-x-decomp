@@ -5,8 +5,8 @@
 extern void effect_se_play(void *, s32, s16, s16);
 extern void effect_se_3d_play(void *, s32, P8SoundSequence *, s16);
 extern s32 effect_se_3d_move(void *, s32, P8SoundSequence *, s16);
-extern void effect_list_push_back(P8List *, P8SeqCmd *);
-extern void effect_list_remove(P8List *, P8SeqCmd *);
+extern int effect_list_push_back(P8List *, P8SeqCmd *);
+extern int effect_list_remove(P8List *, P8SeqCmd *);
 extern void effect_list_iter_next(P8List *);
 extern P8SeqCmd *effect_list_iter_get(P8List *);
 

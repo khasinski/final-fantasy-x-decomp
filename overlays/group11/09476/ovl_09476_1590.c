@@ -8,7 +8,7 @@ extern u8 g_particle_mgr[];
 extern void wakizashi_ribbon_init(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_start(void *, void *, int, int, float, int, int);
+extern void *particle_mgr_start(void *, void *, int, int, float, int, int);
 
 void wakizashi_slash_start(void)
 {

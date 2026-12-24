@@ -9,7 +9,7 @@ struct Chr;
 extern u16 Ch_TextureGetNbClut(struct Chr *chr);
 extern u8 *Ch_ClutGetPtr(void *, int);
 extern void *Ch_TextureGetClutPtr(struct Chr *chr, int i, s32 *out);
-extern void effect_target_set_calc_norm(int, int);
+extern int effect_target_set_calc_norm(int, int);
 
 void boss_hsv_death_cleanup(void)
 {

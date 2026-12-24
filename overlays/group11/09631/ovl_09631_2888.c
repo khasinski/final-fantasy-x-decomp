@@ -2,8 +2,8 @@
 #include "externs.h"
 #include "scene.h"
 
-void particle_mgr_free(void *mgr, void *particle);
-int particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+int particle_mgr_free(void *mgr, void *particle);
+void *particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 void **particle_mgr_get_shape_anim(void *mgr, int index);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);

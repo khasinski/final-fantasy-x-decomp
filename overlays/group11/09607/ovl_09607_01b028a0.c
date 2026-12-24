@@ -6,7 +6,7 @@ extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
 void effect_target_set_damage_motion(int a0, int a1);
-extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern ParticleModel *particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 void effect_color_flash_start(ColorTrack *a0, int a1);
 void effect_screen_blur_start(BlurTrack *a0, int a1);
 void effect_screen_shake_start(ParticleShake *a0, int a1);

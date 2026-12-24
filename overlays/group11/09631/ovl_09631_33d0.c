@@ -3,9 +3,9 @@
 #include "ovl_resident.h"
 #include "scene.h"
 
-void particle_mgr_free(void *mgr, void *particle);
+int particle_mgr_free(void *mgr, void *particle);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
-int particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void *particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
 void effect_screen_blur_start(BlurTrack *track, int frames);
 void effect_screen_shake_start(ParticleShake *track, int frames);
 void effect_set_map_draw_group2(int on);

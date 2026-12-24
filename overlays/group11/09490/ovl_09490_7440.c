@@ -16,9 +16,9 @@ extern u8 *g_pppPacketPtr;
 
 extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void effect_copy_screen_camera_mtx(float *, float *);
-extern void effect_sound_seq_update_gated(P8SoundSequence *);
+extern s32 effect_sound_seq_update_gated(P8SoundSequence *);
 extern void effect_vec_copy(P8SoundSequence *, float *);
-extern void effect_list_remove(P8List *, P8PObj *);
+extern int effect_list_remove(P8List *, P8PObj *);
 extern void effect_list_iter_next(P8List *);
 extern P8PObj *effect_list_iter_get(P8List *);
 

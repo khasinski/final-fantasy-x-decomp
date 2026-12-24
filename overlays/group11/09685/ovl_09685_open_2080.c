@@ -26,7 +26,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 extern void jecht_shot_window_before_wot_cb(void *arg0, void *arg1);
-extern void effect_debug_log(const char *, ...);
+extern int effect_debug_log(const char *, ...);
 extern void timed_effect_ring_init(TtRing *, TtEnt *, int);
 
 int jecht_shot_effect_init(int id)

@@ -18,7 +18,7 @@ extern void effect_overdrive_slot_reset(void);
 extern void reels_limit_window_draw(void *unused1, void *unused2);
 extern void reels_slot_start(void);
 extern s32 reels_slot_update(void);
-extern void effect_target_get_chr_id(s32);
+extern int effect_target_get_chr_id(s32);
 
 void reels_limit_window_init(void) {
     g_limit_window_state = 0;

@@ -15,7 +15,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void kozuka_init_state(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
-extern void animated_particle_pool_init(void *, s32);
+extern void *animated_particle_pool_init(void *, s32);
 
 s32 kozuka_scene_start(void) {
     u8 *base = g_work_mem;

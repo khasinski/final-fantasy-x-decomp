@@ -12,7 +12,7 @@ extern int g_limit_stage;
 
 void effect_limit_overlay_draw(void *, void *);
 int effect_target_get_chr_id(int idx);
-void MsEffectLimitStart(int, int);
+int MsEffectLimitStart(int, int);
 int MsEffectLimitSync(int id);
 void Sg_SetPause(signed char v);
 int MsGetDamageLimit(int, int);

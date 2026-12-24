@@ -15,7 +15,7 @@ extern void *effect_target_get_handle(int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern void effect_target_set_pos(int, void *);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_color_flash_start(ColorTrack *, int);
 

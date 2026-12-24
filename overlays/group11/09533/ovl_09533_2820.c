@@ -31,8 +31,8 @@ struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern int effect_debug_screen_print(char *, ...);
 extern void effect_debug_screen_locate(s32, s32);
-extern void timed_effect_ring_update(TtRing *);
-extern void timed_effect_ring_end_quiet(TtRing *);
+extern int timed_effect_ring_update(TtRing *);
+extern int timed_effect_ring_end_quiet(TtRing *);
 
 int ss_liki_effect_update(void)
 {

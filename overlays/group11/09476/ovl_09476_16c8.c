@@ -4,7 +4,7 @@
 
 extern u8 g_particle_mgr[];
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, int);
+extern void *particle_mgr_start(void *, void *, int, int, float, int, int);
 extern P8PObj *particle_obj_pool_alloc(void);
 
 void wakizashi_wave_trail_cb(ParticleProjectile *wave)

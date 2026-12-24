@@ -9,7 +9,7 @@ extern void *g_pppPacketPtr;
 extern int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
 extern int sceGsExecStoreImage(void *, void *);
 extern void op_oef2_tex_clut_cue_trans(int);
-extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_update(void *);
 extern int sceGsSetDefLoadImage(void *, short, short, short, short, short, short, short);
 extern int sceGsExecLoadImage(void *, void *);
 

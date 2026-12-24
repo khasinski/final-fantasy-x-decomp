@@ -9,7 +9,7 @@ extern void op_et_tex_load_triger(int);
 extern void MsCameraSetScrDpt(int, float);
 extern signed char MsEffectGetTargetFlag(unsigned char);
 extern int Sg_EnFocus(int);
-extern void Sg_SetFocus(int, int);
+extern int Sg_SetFocus(int, int);
 
 /* Camera of Jecht Shot. */
 void jecht_shot_camera_task(EgoTaskCall *call)

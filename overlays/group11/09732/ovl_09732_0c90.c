@@ -12,7 +12,7 @@ struct Oef2Hdr;
 extern struct Oef2Hdr g_res_data;
 extern int g_debris_bone_ids[];
 
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, void *, void *);

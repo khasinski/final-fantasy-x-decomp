@@ -37,7 +37,7 @@ extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern void *particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 

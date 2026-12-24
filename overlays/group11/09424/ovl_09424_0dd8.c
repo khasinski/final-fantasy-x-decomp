@@ -7,7 +7,7 @@
 #include "p8_math.h"
 extern void desperado_blur_shake_reset(P8PObj *);
 
-extern void particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
+extern void *particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
 extern float vec3_distance(void *, void *);
 extern float effect_target_get_ground_y(s32);
 extern void particle_projectile_start(void *, s32, float);

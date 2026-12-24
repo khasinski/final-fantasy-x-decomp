@@ -82,7 +82,7 @@ extern void Sg_Blur(int);
 struct SgDBuffDc;
 extern struct SgDBuffDc *Sg_GetDBuffDC(int *);
 extern void Sg_SetPause(signed char);
-extern int Sg_GetPause(void);
+extern signed char Sg_GetPause(void);
 extern void yiRenderEnable(int);
 extern void yiRenderDisable(int);
 extern int yiRectToOMD(void *, int, void *, int, void *, void *, void *, int);

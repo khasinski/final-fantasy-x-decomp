@@ -45,8 +45,8 @@ void tornado_targets_lift_task(P8Task *);
 void tornado_targets_drop_task(P8Task *);
 void tornado_target_track_pos(P8PObj *);
 void tornado_target_hit_cb(P8PObj *);
-s32 particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
-void particle_mgr_free(P8PppMgr *, P8PObj *);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
+int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 void effect_target_get_pos(int, float *, int);
 void effect_target_make_scale_rot_mtx(int, float (*)[4], float *);

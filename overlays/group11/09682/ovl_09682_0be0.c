@@ -9,7 +9,7 @@ extern ParticleSpawnScene *g_scene_work;
 extern ParticleSpawn g_particle_spawn_table[];
 extern P8PppMgr g_ovl_mgr;
 
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
 
 P8PObj *znkd_shatter_start_entry(int idx)
 {

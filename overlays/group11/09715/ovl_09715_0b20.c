@@ -14,9 +14,9 @@ extern P8PObj g_screen_overlay_particle;
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
 extern void Sg_FadeInW(int);
-extern int particle_mgr_start(void *, void *, int, int, float, int, int);
+extern void *particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void screen_overlay_draw_white_flash_cb(void *unused0, void *unused1);
-extern void particle_mgr_free_all(void *);
+extern int particle_mgr_free_all(void *);
 
 void screen_overlay_sync_cam_cb(P8PObj *overlay)
 {

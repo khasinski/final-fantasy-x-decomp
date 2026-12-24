@@ -26,7 +26,7 @@ extern BlurTrack g_screen_blur;
 extern ParticleShake g_screen_shake;
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern int particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
+extern void *particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_sound_follower_start(void *, void *, void *, s32);

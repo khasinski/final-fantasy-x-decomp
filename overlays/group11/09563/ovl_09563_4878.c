@@ -7,7 +7,7 @@ extern u8 g_preload_tex_oef2_data[];
 
 extern void effect_cue_tex_clut_all(void *);
 extern void effect_camera_init_prio8(int);
-extern void effect_camera_set_active(int);
+extern int effect_camera_set_active(int);
 
 int event_scene_ovl_init(int a0) {
     EventParticleGroup *groups = g_particle_groups;

@@ -74,7 +74,7 @@ typedef struct {
 
 extern EffectWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
-void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 void banishing_blade_path_task(P8Task *);
 extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);

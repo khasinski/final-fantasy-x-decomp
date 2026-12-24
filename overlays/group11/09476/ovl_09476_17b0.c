@@ -13,7 +13,7 @@ extern void particle_projectile_start(void *, int, float);
 extern float vec3_distance(P8Vec *, P8Vec *);
 extern int effect_target_is_flying(int);
 extern void particle_apply_damage(P8PObj *);
-extern int particle_mgr_start(void *, void *, int, int, int, P8PObjFn, float);
+extern void *particle_mgr_start(void *, void *, int, int, int, P8PObjFn, float);
 extern void wakizashi_hit_vibrate_cb(P8PObj *);
 extern s32 effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);

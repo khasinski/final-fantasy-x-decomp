@@ -11,7 +11,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void *particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern int effect_target_set_gravity(int, int);
 extern float vec3_distance_xz(void *, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);

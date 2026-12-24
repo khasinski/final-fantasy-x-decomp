@@ -27,8 +27,8 @@ void func_002B4340(void);
 int TkSyncV(int);
 int sceGsSwapDBuff(DBuff *, int);
 void effect_controller_poll_history(void);
-int scene_pad_get_held(int);
-int scene_pad_get_trigger(int);
+u16 scene_pad_get_held(int);
+u16 scene_pad_get_trigger(int);
 u16 TkGetControlerTrigHist(int, int, int);
 u16 TkGetControlerReptHist(int, int, int);
 

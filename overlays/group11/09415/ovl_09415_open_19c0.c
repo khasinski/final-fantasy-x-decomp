@@ -20,7 +20,7 @@ extern void *g_pppPacketPtr;
 extern int effect_debug_log(char *, ...);
 extern int effect_debug_screen_print(char *, ...);
 extern void effect_debug_screen_locate(int, int);
-extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
 #define SHARED_FN sahagin_dive_effect_update

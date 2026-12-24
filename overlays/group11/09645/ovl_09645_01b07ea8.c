@@ -6,7 +6,7 @@ extern struct Chr *g_caster_chr;
 extern struct Chr *g_target_chr;
 extern EgoCamMat g_camera_mat;
 
-void ChN_DataDispose(s32, s32);
+int ChN_DataDispose(s32, s32);
 void Ch_Dispose(void *);
 void ChN_DisposeSystemMGRP(s32, s32);
 void Ch_SetOrgMatrix(struct Chr *, float *);

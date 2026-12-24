@@ -28,10 +28,10 @@ extern float g_camera_edit_rolls[];
 extern float g_camera_edit_depths[];
 extern int g_camera_edit_last_key;
 
-int scene_pad_get_held(int);
-int scene_pad_get_trigger(int);
+u16 scene_pad_get_held(int);
+u16 scene_pad_get_trigger(int);
 int effect_camera_get_active_index(void);
-void effect_camera_set_active(int);
+int effect_camera_set_active(int);
 SceneCamera *scene_camera_get_slot(int);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void effect_camera_track_set_table(SceneCamera *, int, Vec3 *, int, int);

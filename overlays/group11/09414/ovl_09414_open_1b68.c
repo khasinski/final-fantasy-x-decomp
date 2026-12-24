@@ -18,7 +18,7 @@ extern char g_msg_effect_terminate[];
 extern void *g_pppPacketPtr;
 
 extern int effect_debug_log(char *, ...);
-extern void effect_debug_screen_print(char *, ...);
+extern int effect_debug_screen_print(char *, ...);
 extern void effect_debug_screen_locate(int, int);
 extern int timed_effect_ring_update(TtRing *);
 extern int timed_effect_ring_end(TtRing *);

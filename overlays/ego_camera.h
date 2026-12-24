@@ -6,7 +6,7 @@
 
 /* Calls of the camera of an effect (EgoCam), see ego_init.h. */
 
-extern void EgoCam_init(void *);
+extern int EgoCam_init(void *);
 extern void EgoCam_set_eye_src(void *);
 extern void EgoCam_set_target_src(void *);
 extern void EgoCam_set_eye_damp(void *);

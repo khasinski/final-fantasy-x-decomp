@@ -15,7 +15,7 @@ extern float g_monster4_pos_history[10][4];     /* the newest first */
 extern char g_msg_per_overflow[];
 
 extern int effect_debug_log(char *, ...);
-extern int vec3_normalize_len(float *);
+extern float vec3_normalize_len(float *);
 extern void anim_particle_pool_init(AnimatedParticlePool *, AnimatedParticle *, int);
 extern void anim_particle_pool_update(AnimatedParticlePool *);
 extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *, ShapeAnimation *);

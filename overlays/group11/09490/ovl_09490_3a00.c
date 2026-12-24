@@ -18,7 +18,7 @@ extern u8 *g_shape_packet_buf;
 extern void effect_task_terminate_after_delay(P8Task *);
 extern void reels_scene_state_reset(void);
 extern void reels_scene_cleanup(void);
-extern void effect_motion_seq_update_gated(void *);
+extern s32 effect_motion_seq_update_gated(void *);
 extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern s32 particle_mgr_update_gated(P8PppMgr *, u8 *);

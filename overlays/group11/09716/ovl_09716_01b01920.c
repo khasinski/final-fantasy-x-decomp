@@ -8,7 +8,7 @@ typedef unsigned long u64;
 extern u8 *g_caster_mdc;
 extern Oef2Hdr g_effect_oef2_data;
 extern void effect_gs_set_overlay_blend_state(void);
-extern s32 effect_target_get_handle(s32);
+extern void *effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, float *);
 extern void mesh_draw_animated_uv(s32, void *, float *, float *, u64, s32, float, float);
 extern void effect_gs_restore_test_zbuf(void);
