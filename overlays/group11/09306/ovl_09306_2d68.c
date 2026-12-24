@@ -1,6 +1,6 @@
 #include "p6_overlay.h"
 
-extern EgoClass D_01B01810; /* EgoMoveVec */
+extern EgoClass g_ego_move_vec_class; /* EgoMoveVec */
 
 typedef struct {
     EgoNode node;
@@ -30,7 +30,7 @@ void EgoMoveVec_rebind(Arg2D68 *a)
 {
     Obj2D68 *o = a->obj;
 
-    o->node.klass = &D_01B01810;
+    o->node.klass = &g_ego_move_vec_class;
     o->p40 = a->p04;
     o->w44 = 0;
     o->w54 = 0;
@@ -41,7 +41,7 @@ void EgoMoveVec_init(Arg2D90 *a)
     Obj2D68 *o = a->obj;
     EgoNode *p = a->parent;
 
-    o->node.klass = &D_01B01810;
+    o->node.klass = &g_ego_move_vec_class;
     o->node.mark = 0xFF;
     o->node.last = &o->node;
     o->node.first = &o->node;

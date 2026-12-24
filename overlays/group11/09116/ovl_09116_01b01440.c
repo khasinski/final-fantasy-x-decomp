@@ -3,11 +3,11 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern ShapeDrawParams D_01B00720;
-extern s32 D_01B06D20;
-extern ImpactParticle *D_01B06D28;
-extern s32 D_01B06D30;
-extern s32 D_01B06D34;
+extern ShapeDrawParams g_shape_draw_work;
+extern s32 g_breath_fade_delay_frames;
+extern ImpactParticle *g_impact_particle_pool;
+extern s32 g_impact_particle_pool_size;
+extern s32 g_impact_particle_active_count;
 
 void effect_copy_screen_camera_mtx(float *, float *);
 void *op_shape_draw(void *, ShapeDrawParams *);
@@ -23,14 +23,14 @@ void impact_particle_pool_update(P8Task *task) {
     s32 i;
     s32 active = 0;
 
-    e = D_01B06D28;
+    e = g_impact_particle_pool;
     effect_copy_screen_camera_mtx(mat40, mat80);
-    draw = &D_01B00720;
+    draw = &g_shape_draw_work;
     draw->matrix = matC0;
     draw->secondMatrix = mat100;
     sceVu0UnitMatrix(mat00);
 
-    for (i = 0; i < D_01B06D30; i++, e++) {
+    for (i = 0; i < g_impact_particle_pool_size; i++, e++) {
         if (e->active == 0) {
             continue;
         }
@@ -38,7 +38,7 @@ void impact_particle_pool_update(P8Task *task) {
             e->delay--;
             continue;
         }
-        if (D_01B06D20 == 0) {
+        if (g_breath_fade_delay_frames == 0) {
             e->motion.colorHold = 0.0f;
         }
 
@@ -103,5 +103,5 @@ void impact_particle_pool_update(P8Task *task) {
         active++;
     }
 
-    D_01B06D34 = active;
+    g_impact_particle_active_count = active;
 }

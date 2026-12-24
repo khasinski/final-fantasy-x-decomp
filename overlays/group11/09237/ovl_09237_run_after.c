@@ -3,6 +3,6 @@
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini(&D_00313CB0);
+    rcefMainFini(&g_RcefMainCtx);
     return 0;
 }

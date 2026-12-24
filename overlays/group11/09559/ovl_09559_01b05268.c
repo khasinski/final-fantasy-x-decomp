@@ -51,11 +51,11 @@ void scene_actor_init_from_chr(ChrInfo *c)
             c->scale28 = c->height;
         }
         if (c->scale28 > 25.0f) {
-            if (D_01B0D280 != 0) {
+            if (g_is_battle_565_0 != 0) {
                 c->scale28 = 0.025 / (double)c->scale28;
-            } else if (D_01B0D284 != 0) {
+            } else if (g_is_battle_566_0 != 0) {
                 c->scale28 = 0.025 / (double)c->scale28;
-            } else if (D_01B0D294 != 0) {
+            } else if (g_is_battle_395_70 != 0) {
                 c->scale28 = 0.0005f;
             } else {
                 c->scale28 = (0.025 / (double)c->scale28) * 0.66f;

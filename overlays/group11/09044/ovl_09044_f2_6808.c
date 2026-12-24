@@ -83,7 +83,7 @@ int opus_tri_fade_pool_size(void *a, int n);
 void opus_tri_fade_pool_init(void *work, void *a, void *m80, int n);
 void opus_tri_fade_pool_collect(void *a, F2Work5 *work, void *other_work, void *m80, void *ptr, float f);
 void opus_tri_fade_pool_update(F2Work5 *work);
-int func_01B07518(void *p00, F2DrawCtx *ctx, F2Sub *sub, F2Sub *other, void *work, int flag);
+int opus_md_draw_tri_dissolve_fog(void *p00, F2DrawCtx *ctx, F2Sub *sub, F2Sub *other, void *work, int flag);
 
 s16 *opus_cmd_tri_dissolve(F2Th *th, s16 *pc)
 {
@@ -176,7 +176,7 @@ s16 *opus_cmd_tri_dissolve(F2Th *th, s16 *pc)
         for (i = ((F2Model *)a)->count; i > 0; i--, part++) {
             op_mul_m(m80, m80_p, part->m04);
             op_mul_m(mC0_p, m40_p, m80);
-            flag = func_01B07518(part->p00, ctx, sub, other, work, flag);
+            flag = opus_md_draw_tri_dissolve_fog(part->p00, ctx, sub, other, work, flag);
         }
         pc += 7;
         break;

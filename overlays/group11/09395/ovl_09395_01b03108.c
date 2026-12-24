@@ -1,26 +1,26 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern int D_01B00F6C;
-extern int D_01B011EC;
-extern int D_01B00F58;
-extern int D_01B00F60[];
-extern u8 *D_01B00F54;
-extern int D_01B009BC;
+extern int g_no_target_dies;
+extern int g_flash_frames;
+extern int g_target_count;
+extern int g_target_death_flags[];
+extern u8 *g_target_chr_ids;
+extern int g_effect_id;
 
 int mega_death_apply_all_damage(void)
 {
     int i;
 
-    if (D_01B00F6C != 0) {
+    if (g_no_target_dies != 0) {
         return 0;
     }
-    if (D_01B011EC < 0x28) {
+    if (g_flash_frames < 0x28) {
         return 1;
     }
-    for (i = 0; i < 3 && i <= D_01B00F58 - 1; i++) {
-        if (D_01B00F60[i] != 0) {
-            MsSetDamage(D_01B009BC, D_01B00F54[i], 0);
+    for (i = 0; i < 3 && i <= g_target_count - 1; i++) {
+        if (g_target_death_flags[i] != 0) {
+            MsSetDamage(g_effect_id, g_target_chr_ids[i], 0);
         }
     }
     return 0;

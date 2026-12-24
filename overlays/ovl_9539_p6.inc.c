@@ -1,6 +1,6 @@
 #include "ego_init.h"
 
-extern void fn_ovl_29d8(EgoTaskCall *);
+extern void ego_multi_hit_strike_task(EgoTaskCall *);
 extern void fn_ovl_8558(void *msg);
 extern void fn_ovl_4860(void *msg);
 extern void fn_ovl_96e0(void *msg);
@@ -10,15 +10,15 @@ extern void fn_ovl_af98(void *msg);
 extern void fn_sys_1c5e90(void *a0, void *a1, int a2);
 extern float fn_sys_1aced8(void);
 
-extern EgoTaskTag g_ovl_dat_9f0;
-extern EgoNode g_ovl_dat_a08;
-extern EgoIVec g_ovl_dat_7b0;
-extern EgoStdMat g_ovl_dat_7e0;
-extern EgoNode g_ovl_dat_a28;
-extern EgoPartRes *g_ovl_ptr_dc0c;
-extern struct HeapMgr g_ovl_dat_dbe0;
-extern void *g_ovl_ptr_618;
-extern void *g_ovl_ptr_634;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_effect_root;
+extern EgoPartRes *g_particle_cfg;
+extern struct HeapMgr g_particle_heap_mgr;
+extern void *g_effect_oef2;
+extern void *g_caster_id;
 
 typedef struct {
     EgoTask task;           /* 0x000 */
@@ -130,32 +130,32 @@ static __inline__ void call_EgoSe_play(EgoSe *obj, int val) {
 }
 
 void OVL_9539_FUNC(Ovl9539Eff *ctx, u8 *arg1, float farg) {
-    ego_task_init(&ctx->task, fn_ovl_29d8, ctx);
-    ego_task_push_back(&g_ovl_dat_9f0, &ctx->task);
+    ego_task_init(&ctx->task, ego_multi_hit_strike_task, ctx);
+    ego_task_push_back(&g_task_tag, &ctx->task);
 
-    call_EgoVec_init(&ctx->pos, &g_ovl_dat_a08);
+    call_EgoVec_init(&ctx->pos, &g_scene_root);
     call_4860(arg1, &ctx->pos.v.x, 0);
 
-    call_EgoVec_init(&ctx->scale, &g_ovl_dat_a08);
+    call_EgoVec_init(&ctx->scale, &g_scene_root);
     ctx->scale.v.x = 1.0f;
     ctx->scale.v.y = 1.0f;
     ctx->scale.v.z = 1.0f;
     ctx->scale.v.w = farg * OVL_9539_SCALE;
     call_EgoStdMat_init(
-        &ctx->transform, &g_ovl_dat_a08, &g_ovl_dat_7e0,
-        &ctx->pos, &g_ovl_dat_7b0, &ctx->scale
+        &ctx->transform, &g_scene_root, &g_root_mat,
+        &ctx->pos, &g_root_rot, &ctx->scale
     );
 
     call_EgoNdPart_init(
-        &ctx->b20, &g_ovl_dat_a28, &ctx->transform,
-        g_ovl_ptr_dc0c, &g_ovl_dat_dbe0, OVL_9539_M5
+        &ctx->b20, &g_effect_root, &ctx->transform,
+        g_particle_cfg, &g_particle_heap_mgr, OVL_9539_M5
     );
 
-    call_EgoSe_init(&ctx->se, &g_ovl_dat_a08, &g_ovl_dat_7e0, &ctx->pos, g_ovl_ptr_618, 0);
+    call_EgoSe_init(&ctx->se, &g_scene_root, &g_root_mat, &ctx->pos, g_effect_oef2, 0);
     call_EgoSe_play(&ctx->se, 0);
 
 #ifndef OVL_9539_NO_SYS_CALL
-    fn_sys_1c5e90(g_ovl_ptr_634, *(void **)(arg1 + 84), 32);
+    fn_sys_1c5e90(g_caster_id, *(void **)(arg1 + 84), 32);
 #endif
 
     ctx->pos.v.x += (fn_sys_1aced8() - 0.99f) * 10.0f + (-5.0f);

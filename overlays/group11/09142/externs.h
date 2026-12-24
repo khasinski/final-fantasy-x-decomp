@@ -3,18 +3,18 @@
 
 /* Shared extern declarations for overlay container 09142. */
 extern void *g_PppCurrentHeapMgr;
-extern void *D_01B00860;
-extern float D_01B00AC0[4];
-extern float D_01B00AF0[16];
-extern unsigned char D_01B00E68[];
-extern unsigned char D_01B00E78[];
-extern int D_01B00F00;
-extern int D_01B00F04;
-extern int D_01B00F08;
-extern int D_01B00F0C;
-extern unsigned short D_01B00F10;
-extern unsigned short D_01B00F14;
-extern unsigned char D_01B00F16;
+extern void *g_effect_oef2;
+extern float g_reaper_pos[4];
+extern float g_reaper_org_mtx[16];
+extern unsigned char g_target_dies_motion_seq[];
+extern unsigned char g_target_survives_motion_seq[];
+extern int g_glow_uv_offset_u;
+extern int g_glow_uv_offset_v;
+extern int g_glow_uv_step_1;
+extern int g_glow_uv_step_2;
+extern unsigned short g_debug_pad_held;
+extern unsigned short g_debug_pad_trig;
+extern unsigned char g_debug_move_mode;
 extern void effect_debug_line_pkt_alloc(void);
 extern void effect_debug_line_pkt_free(void);
 extern void func_01B04148(void *, float);

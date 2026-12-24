@@ -484,7 +484,7 @@ void MenuSummon_WindowCtrl(Task *t)
     TkMenuCtrlSelFileWindow(t);
     if (t->selection < (u16)t->itemCount) {
         if (t->selectionStep == 0) {
-            TkMenuSetHelpMessage(TOMenuGetSummonHelp(D_00325900[t->selection].helpId));
+            TkMenuSetHelpMessage(TOMenuGetSummonHelp(g_TkMenuSummonGrowStats[t->selection].helpId));
         }
     }
 }
@@ -517,8 +517,8 @@ void MenuSummon_DrawGrowRow(Task *t, int x, int y, int idx, int flg)
     TkMn2DrawShapeByKind(x, y, 0x10);
     TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     dis = ((g_TkMenuSummonGrowUsableMask >> idx) & 1) ^ 1;
-    TkMn2DrawMesL(x + 0x1D, y + 1, TOMenuGetSummonMes(D_00325900[idx].helpId), dis);
-    val = MenuSummon_GetStat(MsGetSavePlayerPtr(TkMenuGetCurrentSummon()), &D_00325900[idx], 1);
+    TkMn2DrawMesL(x + 0x1D, y + 1, TOMenuGetSummonMes(g_TkMenuSummonGrowStats[idx].helpId), dis);
+    val = MenuSummon_GetStat(MsGetSavePlayerPtr(TkMenuGetCurrentSummon()), &g_TkMenuSummonGrowStats[idx], 1);
     TkMn2DrawValueMR(x + g_TkMenuSummonGrowValuePos[0], y + g_TkMenuSummonGrowValuePos[1], val, dis);
 }
 
@@ -575,7 +575,7 @@ void MenuSummon_GrowStat(int statIndex, int aeonId)
 
     if (statIndex < 10) {
         upgrade = MenuSummon_GrowEntry(statIndex);
-        stat = &D_00325900[statIndex];
+        stat = &g_TkMenuSummonGrowStats[statIndex];
         cost = Math_Clamp1To99(stat->materialCost(aeonId, MenuSummon_GetStat(chr, stat, 1)));
         MsSaveItemUse(upgrade->materialId, -cost);
         val = MenuSummon_GetStat(chr, stat, 0) + upgrade->amount;
@@ -601,7 +601,7 @@ s32 MenuSummon_GrowInfo(s32 statIndex, s32 aeonId, s32 *materialId, s32 *cost) {
     player = MsGetSavePlayerPtr(aeonId);
     if (statIndex < 0xA) {
         upgrade = MenuSummon_GrowEntry(statIndex);
-        stat = &D_00325900[statIndex];
+        stat = &g_TkMenuSummonGrowStats[statIndex];
         item = upgrade->materialId;
         *materialId = item;
         value = MenuSummon_GetStat(player, stat, 1);
@@ -977,7 +977,7 @@ again:
             u8 *m2;
             Task *yn;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(g_TkMenuSummonGrowStats[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             if ((g_TkMenuSummonGrowUsableMask >> idx) & 1) {
                 m0 = TkMenuSummonMes(0xE);
@@ -1029,7 +1029,7 @@ again:
             BattleUpgrade *p = MenuSummon_GrowEntry(idx);
             Task *yn;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(g_TkMenuSummonGrowStats[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xF), 0, 0);
             yn = TOMenuGetYesNoWindow();

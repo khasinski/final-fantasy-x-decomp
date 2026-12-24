@@ -8,7 +8,7 @@ typedef struct {
 extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 extern void effect_vibrate_stream_play(void *, s32, s32);
 
-extern u8 D_01B0D3E0;
+extern u8 g_effect_oef2_data;
 
 void stone_breath_attach_bone11_cb(u8 *a0)
 {
@@ -17,6 +17,6 @@ void stone_breath_attach_bone11_cb(u8 *a0)
 
 void stone_breath_vibrate_cb(Obj1940 *s0)
 {
-    effect_vibrate_stream_play(&D_01B0D3E0, 2, 0);
+    effect_vibrate_stream_play(&g_effect_oef2_data, 2, 0);
     s0->w104 = 0;
 }

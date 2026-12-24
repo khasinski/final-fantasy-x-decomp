@@ -21,21 +21,21 @@ typedef struct {
     s32 w04;
 } Cfg808;
 
-extern u8 D_01B00040[];
-extern const P8MotCmd D_01B007C0[];
-extern Cfg808 D_01B00808;
+extern u8 g_particle_prop_ops[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern Cfg808 g_targets;
 extern void effect_task_terminate_after_delay(P8Task *);
-extern s32 D_01B04AA0;
-extern P8Motion D_01B04AA8;
-extern P8Fade D_01B04AD0[];
-extern u8 *D_01B04B50;
-extern s32 D_01B04B54;
-extern P8PppMgr D_01B04B58;
-extern Ovl09520Ctx D_01B04BA0[];
-extern u8 *D_01B05060;
-extern u8 *D_01B05064;
-extern u8 D_01B0A2D0[];
-extern u8 D_01B8F400[];
+extern s32 g_effect_id;
+extern P8Motion g_caster_motion_seq;
+extern P8Fade g_screen_fades[];
+extern u8 *g_caster_hsv_palette;
+extern s32 g_hsv_fade_frames_left;
+extern P8PppMgr g_particle_mgr;
+extern Ovl09520Ctx g_caster_particles[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 extern void Ch_ClutCreate(void *);
 extern void op_chara_hsv_make(void *, void *);
@@ -61,7 +61,7 @@ void sin_death_main_task(P8Task *a0);
 
 int sin_death_scene_init(void)
 {
-    u8 *p = D_01B8F400;
+    u8 *p = g_work_mem;
     u8 *res;
     P8PppMgr *mgr;
     Ovl09520Ctx *ctx;
@@ -69,53 +69,53 @@ int sin_death_scene_init(void)
     float f20;
     void *chr;
 
-    D_01B05060 = p;
-    D_01B05064 = p + 0x40000;
-    D_01B04B50 = p + 0x140000;
-    D_01B00808.w00 = 20;
-    D_01B00808.w04 = 0;
-    effect_targets_init_field(D_01B04AA0);
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_caster_hsv_palette = p + 0x140000;
+    g_targets.w00 = 20;
+    g_targets.w04 = 0;
+    effect_targets_init_field(g_effect_id);
 
-    res = D_01B0A2D0;
-    mgr = &D_01B04B58;
+    res = g_effect_oef2_data;
+    mgr = &g_particle_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B05060, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_target_get_pos(-1, &pos, 0);
     f20 = effect_target_get_yaw(-1);
 
-    ctx = &D_01B04BA0[2];
+    ctx = &g_caster_particles[2];
     particle_mgr_start(mgr, ctx, 0.4f, 2, 0, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
     ctx->fE8 = -14.0f;
 
-    ctx = &D_01B04BA0[0];
+    ctx = &g_caster_particles[0];
     particle_mgr_start(mgr, ctx, 0.4f, 0, 30, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
 
-    ctx = &D_01B04BA0[3];
+    ctx = &g_caster_particles[3];
     particle_mgr_start(mgr, ctx, 1.5f, 3, 150, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
     ctx->pos.y += 40.0f;
 
-    ctx = &D_01B04BA0[1];
+    ctx = &g_caster_particles[1];
     particle_mgr_start(mgr, ctx, 0.6f, 1, 300, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
 
     chr = effect_target_get_handle(-1);
     Ch_ClutCreate(chr);
-    op_chara_hsv_make(chr, D_01B04B50);
+    op_chara_hsv_make(chr, g_caster_hsv_palette);
 
-    D_01B04B54 = 120;
-    effect_screen_fade_gray_start(&D_01B04AD0[0], 1.0f, 0.5f, 60, 0);
-    effect_screen_fade_gray_start(&D_01B04AD0[1], 0.5f, 1.0f, 30, 450);
+    g_hsv_fade_frames_left = 120;
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.5f, 60, 0);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 30, 450);
     effect_set_map_color_mod(1);
     effect_target_bindeff_off(-1);
     effect_se_play(res, 0, 64, 256);
-    effect_motion_seq_init(-1, &D_01B04AA8, D_01B007C0);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(sin_death_hsv_fade_task));
     effect_task_enqueue(effect_task_alloc(sin_death_main_task));
     return 0;
@@ -123,8 +123,8 @@ int sin_death_scene_init(void)
 
 void sin_death_main_task(P8Task *a0)
 {
-    int r = effect_motion_seq_update(&D_01B04AA8);
-    if (particle_mgr_update(&D_01B04B58, D_01B05064) == 1 && r == 1) {
+    int r = effect_motion_seq_update(&g_caster_motion_seq);
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1) {
         Ch_ClutDispose(effect_target_get_handle(-1));
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;

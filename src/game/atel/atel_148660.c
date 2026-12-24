@@ -90,7 +90,7 @@ void AtelSetBattleSceneGroup(int v)
 void AtelSetSaveDicIndex(int idx)
 {
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    ScrBlobQ *p = D_0058E3D8->script;
+    ScrBlobQ *p = g_AtelCurCtrlWork->script;
     u16 v;
 
     if (p != 0) {

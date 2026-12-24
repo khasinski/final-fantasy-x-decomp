@@ -10,14 +10,14 @@ typedef struct {
     void *pC4;
 } OvlA90;
 
-extern OvlA90 D_01B00A90;
+extern OvlA90 g_targets;
 
 extern void effect_target_set_hide_effect(int, int);
 extern void *effect_chr_alloc_with_mgrp(int);
 
 void yojimbo_summon_alloc_gate(void)
 {
-    OvlA90 *s0 = &D_01B00A90;
+    OvlA90 *s0 = &g_targets;
     void *v0 = effect_chr_alloc_with_mgrp(0x3016);
 
     s0->pC4 = v0;

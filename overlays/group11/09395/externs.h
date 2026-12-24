@@ -3,20 +3,20 @@
 
 /* Shared extern declarations for overlay container 09395. */
 extern void *g_PppCurrentHeapMgr;
-extern float D_01B00950;
-extern void *D_01B009C0;
-extern void *D_01B00E90;
-extern unsigned char D_01B00EA0[];
-extern unsigned char *D_01B00F54;
-extern int D_01B00F58;
-extern int D_01B00F60[];
-extern float D_01B00F70[4];
-extern float D_01B00F80[4];
-extern float D_01B00F90[4];
-extern unsigned char D_01B01308[];
-extern int D_01B01318;
-extern int D_01B0131C;
-extern int D_01B01320;
-extern int D_01B01324;
+extern float g_reaper_scale;
+extern void *g_effect_oef2;
+extern void *g_wisp_shape_anim;
+extern unsigned char g_wisp_draw_work[];
+extern unsigned char *g_target_chr_ids;
+extern int g_target_count;
+extern int g_target_death_flags[];
+extern float g_reaper_pos[4];
+extern float g_reaper_rot[4];
+extern float g_reaper_scale_vec[4];
+extern unsigned char g_reaper_motion_seq[];
+extern int g_glow_uv_offset_u;
+extern int g_glow_uv_offset_v;
+extern int g_glow_uv_step_1;
+extern int g_glow_uv_step_2;
 
 #endif /* OVL_09395_EXTERNS_H */

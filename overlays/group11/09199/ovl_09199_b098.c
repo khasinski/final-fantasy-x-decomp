@@ -31,35 +31,35 @@ typedef struct {
     EgoStdMat second;
 } SceneTransformSpan;
 
-extern s32 D_01B00904;
-extern EgoVec D_01B00A20;
-extern EgoVec D_01B00A50;
-extern EgoStdMat D_01B00AB0;
-extern EgoNode D_01B00CF0;
-extern EgoNode D_01B00D10;
-extern EgoNode D_01B00D30;
-extern ParticleTracker D_01B052C0;
-extern CameraTargetState D_01B05300;
-extern TargetGroup D_01B05440;
-extern EgoVec D_01B06DF0;
-extern BlurNode D_01B06EB0;
-extern EgoChr D_01B07090;
-extern SceneTrans D_01B071D0[2];
+extern s32 g_caster_id;
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_precam_scene_root;
+extern EgoNode g_effect_root;
+extern ParticleTracker g_camera_arc_tracker;
+extern CameraTargetState g_ego_cam;
+extern TargetGroup g_target_group;
+extern EgoVec g_target_center;
+extern BlurNode g_camera_blur;
+extern EgoChr g_caster_ego_chr;
+extern SceneTrans g_camera_offset_positions[2];
 extern struct {
     EgoVec scale;
     u8 pad30[0xC0];
     EgoVec position;
-} D_01B07330;
-extern EgoIVec D_01B07750[2];
-extern SceneTransformSpan D_01B08030;
-extern EgoStdMat D_01B07F90[2];
-extern u8 D_01B09BC8[];
-extern u8 D_01B09DC0[];
-extern float D_01B1C128;
+} g_caster_camera_vecs;
+extern EgoIVec g_scene_rots[2];
+extern SceneTransformSpan g_caster_mtx_and_camera_mat;
+extern EgoStdMat g_caster_camera_mats[2];
+extern u8 g_hits_task[];
+extern u8 g_caster_task[];
+extern float g_neg_zero;
 
-extern void func_01B0A898(void *, void *);
-extern void func_01B0AD98(void *, void *);
-extern void func_01B0E198(TargetGroupInit *);
+extern void ixion_thors_hammer_caster_start(void *, void *);
+extern void ixion_thors_hammer_hits_start(void *, void *);
+extern void EgoTgts_init(TargetGroupInit *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
 extern void EgoCam_set_target_damp(CameraValue *);
@@ -68,15 +68,15 @@ extern void EgoCam_set_roll(CameraAngle *);
 extern void EgoCam_set_screen_offset(CameraPosition *);
 extern void EgoCam_start_depth_ramp(CameraRange *);
 extern void EgoCam_init(CameraInit *);
-extern void func_01B0F008(void *);
-extern void func_01B0F608(void *);
+extern void EgoCam_free(void *);
+extern void EgoCam_detach(void *);
 extern void EgdBlur2_init(void *);
-extern void func_01B0FDD8(void *);
-extern void func_01B103A8(void *);
+extern void EgdBlur2_free(void *);
+extern void EgdBlur2_detach(void *);
 extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
-extern void func_01B116C0(void *);
+extern void EgoChr_play_motion_thunk(void *);
 extern void func_01B11998(void *);
-extern void func_01B15A48(void *);
+extern void EgoRtPos2_init(void *);
 
 static __inline__ void call_11998(EgoChr *chr, float *pos)
 {
@@ -91,7 +91,7 @@ static __inline__ void call_116c0(EgoChr *chr, s32 motion)
     struct { EgoChr *chr; s32 motion; } m;
     m.chr = chr;
     m.motion = motion;
-    func_01B116C0(&m);
+    EgoChr_play_motion_thunk(&m);
 }
 
 static __inline__ void call_target_group_init(TargetGroup *group, EgoNode *parent, s32 sourceId, s32 w0C, u8 flags)
@@ -102,7 +102,7 @@ static __inline__ void call_target_group_init(TargetGroup *group, EgoNode *paren
     m.sourceId = sourceId;
     m.w0C = w0C;
     m.flags = flags;
-    func_01B0E198(&m);
+    EgoTgts_init(&m);
 }
 
 static __inline__ void call_scene_trans_init(SceneTrans *obj, EgoNode *parent, EgoStdMat *source)
@@ -111,7 +111,7 @@ static __inline__ void call_scene_trans_init(SceneTrans *obj, EgoNode *parent, E
     m.obj = obj;
     m.parent = parent;
     m.source = source;
-    func_01B15A48(&m);
+    EgoRtPos2_init(&m);
 }
 
 static __inline__ void call_cam_init(CameraTargetState *cam, EgoNode *parent, float dist)
@@ -201,15 +201,15 @@ static __inline__ void call_blur_fade_start(BlurNode *blur, s32 mode, float colo
     ego_color_scalar_fade_start(&m);
 }
 
-static __inline__ void call_103a8(BlurNode *p) { BlurNode *m = p; func_01B103A8(&m); }
-static __inline__ void call_fdd8(BlurNode *p) { BlurNode *m = p; func_01B0FDD8(&m); }
-static __inline__ void call_f608(CameraTargetState *p) { CameraTargetState *m = p; func_01B0F608(&m); }
-static __inline__ void call_f008(CameraTargetState *p) { CameraTargetState *m = p; func_01B0F008(&m); }
+static __inline__ void call_103a8(BlurNode *p) { BlurNode *m = p; EgdBlur2_detach(&m); }
+static __inline__ void call_fdd8(BlurNode *p) { BlurNode *m = p; EgdBlur2_free(&m); }
+static __inline__ void call_f608(CameraTargetState *p) { CameraTargetState *m = p; EgoCam_detach(&m); }
+static __inline__ void call_f008(CameraTargetState *p) { CameraTargetState *m = p; EgoCam_free(&m); }
 
 static inline void hide_bystander(TargetGroup *group, u8 *list)
 {
     s32 id = *list;
-    if (id != D_01B00904) {
+    if (id != g_caster_id) {
         s32 j;
         for (j = 0; j < group->count; j++) {
             if (id == group->targets[j].character.id) {
@@ -233,20 +233,20 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
     float mat00[16];
     float vec40[4];
     u8 pad50[0x20];
-    SceneTrans *p71d0 = D_01B071D0;
-    EgoVec *p7420 = &D_01B07330.position;
-    TargetGroup *p5440 = &D_01B05440;
-    EgoStdMat *p7f90 = D_01B07F90;
-    EgoIVec *p7750 = &D_01B07750[0];
-    EgoChr *p7090 = &D_01B07090;
-    CameraTargetState *p5300 = &D_01B05300;
+    SceneTrans *p71d0 = g_camera_offset_positions;
+    EgoVec *p7420 = &g_caster_camera_vecs.position;
+    TargetGroup *p5440 = &g_target_group;
+    EgoStdMat *p7f90 = g_caster_camera_mats;
+    EgoIVec *p7750 = &g_scene_rots[0];
+    EgoChr *p7090 = &g_caster_ego_chr;
+    CameraTargetState *p5300 = &g_ego_cam;
     ObjB098 *s1 = s0->context;
-    BlurNode *p6eb0 = &D_01B06EB0;
-    EgoVec *p6df0 = &D_01B06DF0;
-    ParticleTracker *p52c0 = &D_01B052C0;
+    BlurNode *p6eb0 = &g_camera_blur;
+    EgoVec *p6df0 = &g_target_center;
+    ParticleTracker *p52c0 = &g_camera_arc_tracker;
     SceneTrans *p7220 = p71d0 + 1;
-    EgoVec *p7330 = &D_01B07330.scale;
-    EgoStdMat *p80e0 = &D_01B08030.second;
+    EgoVec *p7330 = &g_caster_camera_vecs.scale;
+    EgoStdMat *p80e0 = &g_caster_mtx_and_camera_mat.second;
     EgoIVec *p7780 = p7750 + 1;
 
     switch (s1->state) {
@@ -261,21 +261,21 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
         u8 *list;
         s32 i;
 
-        ego_chr_init(p7090, &D_01B00D10, D_01B00904, 0);
-        func_01B0A898(D_01B09DC0, p7090);
+        ego_chr_init(p7090, &g_precam_scene_root, g_caster_id, 0);
+        ixion_thors_hammer_caster_start(g_caster_task, p7090);
 
-        ego_vec_init(p7330, &D_01B00D10);
+        ego_vec_init(p7330, &g_precam_scene_root);
         call_11998(p7090, &p7330->v.x);
         p7330->v.w = 1.0f;
 
-        ego_ivec_init(p7750, &D_01B00D10);
+        ego_ivec_init(p7750, &g_precam_scene_root);
         ego_chr_get_yaw16(p7090, &p7750->v);
 
-        ego_std_mat_init(p7f90, &D_01B00D10, &D_01B00AB0, p7330, p7750, &D_01B00A50);
+        ego_std_mat_init(p7f90, &g_precam_scene_root, &g_root_mat, p7330, p7750, &g_ego_unit_scale);
         call_116c0(p7090, 0xB8);
 
-        call_target_group_init(p5440, &D_01B00CF0, D_01B00904, 0, 0);
-        func_01B0AD98(D_01B09BC8, p5440);
+        call_target_group_init(p5440, &g_scene_root, g_caster_id, 0, 0);
+        ixion_thors_hammer_hits_start(g_hits_task, p5440);
 
         list = MsGetBattleList(0x10, &cntA0);
         for (i = 0; i < cntA0; list++, i++) {
@@ -285,30 +285,30 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
         /* fallthrough */
     }
     case 101:
-        ego_vec_init(p7420, &D_01B00D10);
+        ego_vec_init(p7420, &g_precam_scene_root);
         p7420->v.x = -10.0f;
         p7420->v.y = -18.0f;
-        p7420->v.z = D_01B1C128;
+        p7420->v.z = g_neg_zero;
         p7420->v.w = 1.0f;
 
-        ego_ivec_init(p7780, &D_01B00D10);
+        ego_ivec_init(p7780, &g_precam_scene_root);
         p7780->v.x = 0;
         p7780->v.y = -0x2000;
         p7780->v.z = 0;
 
-        ego_std_mat_init(p80e0, &D_01B00D10, p7f90, p7420, p7780, &D_01B00A50);
+        ego_std_mat_init(p80e0, &g_precam_scene_root, p7f90, p7420, p7780, &g_ego_unit_scale);
 
-        call_scene_trans_init(p7220, &D_01B00D10, p7f90);
+        call_scene_trans_init(p7220, &g_precam_scene_root, p7f90);
         p7220->translation[0] = p7420->v.x;
         p7220->translation[1] = p7420->v.y;
         p7220->translation[2] = p7420->v.z;
 
-        call_scene_trans_init(p71d0, &D_01B00D10, p80e0);
+        call_scene_trans_init(p71d0, &g_precam_scene_root, p80e0);
         p71d0->translation[2] = -40.0f;
         p71d0->translation[0] = 0.0f;
         p71d0->translation[1] = 0.0f;
 
-        call_cam_init(p5300, &D_01B00D10, 600.0f);
+        call_cam_init(p5300, &g_precam_scene_root, 600.0f);
         call_cam_set_target_damp(p5300, 0.0f);
         call_cam_set_eye_src(p5300, p7220);
         call_cam_set_target_src(p5300, p71d0);
@@ -341,7 +341,7 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
         break;
     case 105: {
         float z;
-        call_blur_init(p6eb0, &D_01B00D30, &D_01B00A20, &D_01B00AB0);
+        call_blur_init(p6eb0, &g_effect_root, &g_root_pos, &g_root_mat);
         p6eb0->fade.currentColor[3] = 96.0f;
         p6eb0->fade.currentColor[2] = 128.0f;
         p6eb0->fade.currentColor[1] = 128.0f;
@@ -495,7 +495,7 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
 
     case 410:
         p80e0->order = 0;
-        p7220->source = &D_01B00AB0;
+        p7220->source = &g_root_mat;
         sceVu0CopyVector(p7220->translation, p52c0->position);
         p7420->v.x = 0.0f;
         p7420->v.y = -14.0f;
@@ -553,7 +553,7 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
     case 402:
         p52c0->sampleTime += 7.0f;
         if (p52c0->flags & 1) {
-            p7220->source = &D_01B00AB0;
+            p7220->source = &g_root_mat;
             sceVu0CopyVector(p7220->translation, p52c0->position);
             call_cam_set_eye_src(p5300, p7220);
             s1->state++;
@@ -567,7 +567,7 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
         sceVu0CopyVector(p7220->translation, &p6df0->v);
         call_11998(p7090, vec40);
         p7220->translation[1] = vec40[1] - 20.0f;
-        sceVu0InversMatrix(mat00, D_01B08030.matrix);
+        sceVu0InversMatrix(mat00, g_caster_mtx_and_camera_mat.matrix);
         sceVu0ApplyMatrix(&p7420->v, mat00, p7220->translation);
         p7780->v.x = 0x2000;
         p7780->v.y = -0x1000;

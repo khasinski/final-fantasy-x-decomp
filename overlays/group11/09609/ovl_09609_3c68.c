@@ -2,7 +2,7 @@
 #include "animated_particle_slot.h"
 
 #include "ovl_resident.h"
-extern s32 D_00307F2C;
+extern s32 g_SgFrameCount;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
@@ -11,7 +11,7 @@ void reels_elem_spawn_ice_particles(float *arg0) {
     ShapeAnimation *val;
     AnimatedParticleSlot *p;
 
-    val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 0);
+    val = *particle_mgr_get_shape_anim(&g_particle_mgr, 0);
     p = animated_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(&p->animation, val);
@@ -35,10 +35,10 @@ void reels_elem_spawn_ice_particles(float *arg0) {
         p->endColor.rgba[2] = 0xB4;
         p->endColor.rgba[3] = 0x18;
 
-        if ((D_00307F2C & 7) == 0) {
+        if ((g_SgFrameCount & 7) == 0) {
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 12);
+                val = *particle_mgr_get_shape_anim(&g_particle_mgr, 12);
                 shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
@@ -64,10 +64,10 @@ void reels_elem_spawn_water_particles(float *arg0) {
     AnimatedParticleSlot *p;
     ShapeAnimation *val;
 
-    if ((D_00307F2C & 3) == 0) {
+    if ((g_SgFrameCount & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p != 0) {
-            val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 16);
+            val = *particle_mgr_get_shape_anim(&g_particle_mgr, 16);
             shape_player_init(&p->animation, val);
             p->pos[0] = arg0[0] + op_random(2.0f);
             p->pos[1] = arg0[1];
@@ -89,7 +89,7 @@ void reels_elem_spawn_water_particles(float *arg0) {
 
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 17);
+                val = *particle_mgr_get_shape_anim(&g_particle_mgr, 17);
                 shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];

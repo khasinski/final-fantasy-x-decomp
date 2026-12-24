@@ -5,19 +5,19 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern MeshEffect09206 *D_01B0C888;
-extern P8PppMgr D_01B0C700;
+extern MeshEffect09206 *g_scene_work;
+extern P8PppMgr g_particle_mgr;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 
 void shiva_summon_descent_start(void) {
-    MeshEffect09206 *s = D_01B0C888;
+    MeshEffect09206 *s = g_scene_work;
     P8PObj *obj = &s->objects[2];
     P8Vec *p8d0;
 
-    particle_mgr_start(&D_01B0C700, obj, 2, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, obj, 2, 0, 0, 0, 0.2f);
     copy_vec(obj->trans.f, s->restorePosition.f);
     obj->rot.v.y = s->heading;
     obj->trans.v.y -= 120.0f;

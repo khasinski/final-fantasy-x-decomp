@@ -45,11 +45,11 @@ typedef struct DrawCtx209F0 {
     u8 pad48[0x20];           /* 0x48..0x67 */
 } DrawCtx209F0;
 
-extern void *g_ptr_0048;
-extern float g_mtx_0ab0[16];
+extern void *g_ego_packet_ptr;
+extern float g_ego_world_screen_mtx[16];
 extern void *g_SgPacketPtr;
 
-void ovl_09431_01b209e8(void)
+void EgoOmd_free(void)
 {
 }
 
@@ -88,14 +88,14 @@ void EgoOmd_visit(Visit209E8 *it)
         dctx.rgba18 = cur->rgba24;
         dctx.d10 = 0;
         dctx.w40 = 0;
-        sceVu0MulMatrix(mtx, g_mtx_0ab0, cur->p1C + 0xA0);
+        sceVu0MulMatrix(mtx, g_ego_world_screen_mtx, cur->p1C + 0xA0);
 
         dctx.p20 = mtx;
-        dctx.p34 = g_ptr_0048;
+        dctx.p34 = g_ego_packet_ptr;
         dctx.w44 = 0;
         dctx.p24 = mtx;
         dctx.p28 = mtx;
         dctx.p2C = mtx;
-        g_ptr_0048 = op1_md_draw((OmdH *)p20, (OpMdDrawReq *)&dctx);
+        g_ego_packet_ptr = op1_md_draw((OmdH *)p20, (OpMdDrawReq *)&dctx);
     }
 }

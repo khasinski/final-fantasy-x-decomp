@@ -4,9 +4,9 @@
 /* F3 TU rank 53 without its last function (func_01B03600, a 16-byte copy through lq/sq a3,
  * see ovl_09053_01b03600.c). */
 
-extern u_long128 D_01B05EE0;
-extern u_long128 D_01B05EF0;
-extern u_long128 D_01B05F00;
+extern u_long128 g_saved_color_scale;
+extern u_long128 g_saved_color_offset;
+extern u_long128 g_saved_back_color;
 
 void effect_motion_seq_set_speed(P8Motion *m, int speed)
 {
@@ -29,14 +29,14 @@ void effect_clear_blur_and_offset(void)
 
 void effect_save_screen_color(void)
 {
-    yiGetColorScale(&D_01B05EE0);
-    yiGetColorOffsetInt(&D_01B05EF0);
-    yiGetBackColor(&D_01B05F00);
+    yiGetColorScale(&g_saved_color_scale);
+    yiGetColorOffsetInt(&g_saved_color_offset);
+    yiGetBackColor(&g_saved_back_color);
 }
 
 void effect_restore_screen_color(void)
 {
-    yiSetColorScale(&D_01B05EE0);
-    yiSetColorOffset(&D_01B05EF0);
-    yiSetBackColor(&D_01B05F00);
+    yiSetColorScale(&g_saved_color_scale);
+    yiSetColorOffset(&g_saved_color_offset);
+    yiSetBackColor(&g_saved_back_color);
 }

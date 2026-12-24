@@ -25,27 +25,27 @@ typedef struct {
     float f68;
 } CamObj_09347_0ce0;
 
-extern s32 D_01B07D10;
-extern Pair7E8 D_01B007E8;
-extern u8 D_01B92C00[];
-extern u8 *D_01B08130;
-extern u8 *D_01B08134;
-extern u8 *D_01B07E80;
-extern u8 D_01B0D6B0[];
-extern P8PppMgr D_01B07E88;
-extern u8 D_01B00040[];
-extern Obj8000 D_01B08000;
-extern P8Motion D_01B07DD8;
-extern const P8MotCmd D_01B00790[];
-extern EffectScript D_01B07D18;
-extern EffectScriptWord D_01B00720[];
-extern EffectScript D_01B07D78;
-extern EffectScriptWord D_01B00748[];
-extern P8SoundFollower D_01B07E20;
-extern u8 D_01B00680[];
+extern s32 g_effect_id;
+extern Pair7E8 g_targets;
+extern u8 g_work_mem[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern P8PppMgr g_particle_mgr;
+extern u8 g_particle_prop_ops[];
+extern Obj8000 g_caster_particle;
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_caster_motion_cmds[];
+extern EffectScript g_scene_script;
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScript g_camera_script;
+extern EffectScriptWord g_camera_script_code[];
+extern P8SoundFollower g_caster_sound_follower;
+extern u8 g_caster_sound_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void float_death_main_task(P8Task *);
-extern s32 D_01B07E84;
+extern s32 g_caster_sink_speed;
 
 extern void effect_targets_init_field(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -64,28 +64,28 @@ extern void simple_particle_pool_init(void *, s32);
 s32 float_death_scene_init(void)
 {
     Vec4 v;
-    u8 *s3 = D_01B92C00;
+    u8 *s3 = g_work_mem;
     u8 *s2;
     P8PppMgr *s1;
     CamObj_09347_0ce0 *cam;
     P8Task *n;
 
-    D_01B08130 = s3;
-    D_01B08134 = s3 + 0x40000;
-    D_01B07E80 = s3 + 0x140000;
-    D_01B007E8.w00 = 20;
-    D_01B007E8.w04 = 0;
-    effect_targets_init_field(D_01B07D10);
+    g_particle_heap_buf = s3;
+    g_ppp_packet_buf = s3 + 0x40000;
+    g_shape_packet_buf = s3 + 0x140000;
+    g_targets.w00 = 20;
+    g_targets.w04 = 0;
+    effect_targets_init_field(g_effect_id);
 
-    s2 = D_01B0D6B0;
-    s1 = &D_01B07E88;
+    s2 = g_effect_oef2_data;
+    s1 = &g_particle_mgr;
     s1->cfg = P8ParticleConfig(s2, 0);
-    particle_mgr_init(s1, D_01B00040, D_01B08130, 0x40000);
-    particle_mgr_start(s1, &D_01B08000, 1, 0, 0, 0, 0.4f);
-    effect_target_get_pos(-1, D_01B08000.vecD0, 1);
-    effect_motion_seq_init(-1, &D_01B07DD8, D_01B00790);
-    effect_script_start(&D_01B07D18, D_01B00720);
-    effect_script_start(&D_01B07D78, D_01B00748);
+    particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particle_mgr_start(s1, &g_caster_particle, 1, 0, 0, 0, 0.4f);
+    effect_target_get_pos(-1, g_caster_particle.vecD0, 1);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
     effect_camera_init(1);
     effect_target_get_pos(-1, &v, 1);
     effect_camera_set_active(0);
@@ -101,8 +101,8 @@ s32 float_death_scene_init(void)
         cam->f64 = y;
         cam->f68 = z;
     }
-    effect_sound_follower_start(&D_01B07E20, s2, D_01B00680, 1);
-    D_01B07E20.target = -1;
+    effect_sound_follower_start(&g_caster_sound_follower, s2, g_caster_sound_cmds, 1);
+    g_caster_sound_follower.target = -1;
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
@@ -110,6 +110,6 @@ s32 float_death_scene_init(void)
     n = effect_task_alloc(float_death_main_task);
     n->group = 2;
     effect_task_enqueue(n);
-    D_01B07E84 = 0;
+    g_caster_sink_speed = 0;
     return 0;
 }

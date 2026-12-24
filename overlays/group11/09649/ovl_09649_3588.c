@@ -7,9 +7,9 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern ParticleScene9649 *D_01B0B1F8;
-extern s32 D_01B008F4;
-extern P8Motion D_01B0B1D8;
+extern ParticleScene9649 *g_scene_work;
+extern s32 g_target_count;
+extern P8Motion g_caster_motion_seq;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -21,8 +21,8 @@ extern void effect_set_other_allies_visible(s32);
 
 void hellfire_targets_fall_start(void) {
     float v[4];
-    ParticleScene9649 *base = D_01B0B1F8;
-    s32 count = D_01B008F4;
+    ParticleScene9649 *base = g_scene_work;
+    s32 count = g_target_count;
     ParticleModel *model = base->items;
     ParticleShake *shake = base->shakes;
     ParticleTarget *target = base->targets;
@@ -63,7 +63,7 @@ void hellfire_targets_fall_start(void) {
         target->mode = 0;
         target->finished = 0;
         target->remaining = 16;
-        particle_mgr_start(D_01B0B130, model, 5, trigger, 0, hellfire_target_impact_cb, 0.1f);
+        particle_mgr_start(g_particle_mgr, model, 5, trigger, 0, hellfire_target_impact_cb, 0.1f);
 
         copy_vec(model->position, v);
         model->arg.value = i;
@@ -85,6 +85,6 @@ void hellfire_targets_fall_start(void) {
     }
 
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(&D_01B0B1D8, 0);
+    effect_motion_seq_end(&g_caster_motion_seq, 0);
     effect_set_other_allies_visible(1);
 }

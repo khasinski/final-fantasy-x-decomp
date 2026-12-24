@@ -55,7 +55,7 @@ buffer. A host renderer replaces these packets.
 **Layouts with 4-byte pointers.**
 - `mem.c` places a 16-byte header before each block, and `op_heap_init` writes block pointers at 4-byte steps.
 - The `ScriptWork` event table has 4-byte entries.
-- The movie work area is seen through several partial structures and raw offsets, for example `D_0030DDF0 + 0x503CC`.
+- The movie work area is seen through several partial structures and raw offsets, for example `g_MovieStrWork + 0x503CC`.
 - Raw offsets into structures with pointers: `t + 0x54` in `yi_180B70.c`, `p + 0x110` in `rcbgScene.c`, `+0x410` and `+0x470` into `Chr`.
 - `opu_mdc_break` reads a pointer from `a8.w`.
 - `op_oef2_a_set` stores native pointers in tables that came from the disc.
@@ -92,7 +92,7 @@ The task switch and the printf hook need the host, see below.
 
 **Tasks.** Loader and movie code runs in cooperative tasks: `task_create_asm` fills a slot, `task_run_asm` runs each task whose delay is over
 until it calls `task_wait(n)` or returns. The original saves all callee-saved and FPU registers with `$sp`, `$gp` and `$ra` in the slot,
-loads those of the other side, and jumps. `func_00171090` is the return address of a new task and frees its slot.
+loads those of the other side, and jumps. `task_entry_asm` is the return address of a new task and frees its slot.
 In C the slots, delays and priorities work as before (`src/game/sa/sa_task_c.h`), and the host only switches:
 
 | Hook | Must do |
@@ -102,14 +102,14 @@ In C the slots, delays and priorities work as before (`src/game/sa/sa_task_c.h`)
 | `saHostTaskYield(task)` | called inside the task: go back to `saHostTaskResume`, return at the next resume |
 
 Fibers, `ucontext`, or threads that hand over to each other are enough. Only one task may run at a time. The 0x1000 bytes of stack
-in `SaTask` are for the EE; give a coroutine 256 KB or more, because `func_00171530`, which ran its callback on a larger stack
+in `SaTask` are for the EE; give a coroutine 256 KB or more, because `SaCallOnStack`, which ran its callback on a larger stack
 (up to 0x10000 bytes), is a plain call in C.
 
 **printf.** `printf_hook_set` overwrites the first two instructions of the SDK's `printf` (`func_002EF240`) with a jump to the hook and
-moves the originals to `func_001715C0`. In C it sets `g_SaPrintfHook`. The port's `func_002EF240` has to forward to that function if it
+moves the originals to `printf_unhooked`. In C it sets `g_SaPrintfHook`. The port's `func_002EF240` has to forward to that function if it
 is set, and `saHostPrint(text)` prints without the hook.
 
-**VU1.** `func_00123C40` waits for VU1 and then writes FBRST. In C both registers are dummies (`ffx/vu0_dev.h`), so it does nothing.
+**VU1.** `Sg_Vu0SetFbrst` waits for VU1 and then writes FBRST. In C both registers are dummies (`ffx/vu0_dev.h`), so it does nothing.
 
 ## Suspected bugs in the original
 
@@ -157,7 +157,7 @@ value in the last column.
 | `opu_v_en`, `opu_matrix_chara` | call `opus_chara_center_check` without its second argument | `inBattle`, 1 |
 | `Native_4038_MemDump`, `user_aligned_malloc` | call `Sg_MemDump` without an argument | heap 0 |
 | `Sg_MainLoop`, `TkMenuDrawMain` | call `Sg_MainDebug` and `TkMenuGetTime` without an argument | 0 |
-| `func_00256098` | calls two spline functions without arguments; no caller found | see `abmap_256098.c` |
+| `abmap_spline_get_near_point` | calls two spline functions without arguments; no caller found | see `abmap_256098.c` |
 
 Arguments of the wrong type:
 

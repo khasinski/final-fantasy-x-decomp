@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B0AA5C;
+extern s32 g_ready_sent;
 
 extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);

@@ -15,7 +15,7 @@ extern char g_OpSprAllocErrMsg[];
 extern char g_OpSprRevAllocErrMsg[];
 extern char g_OpSprFreeErrMsg[];
 extern char g_OpSprRevFreeErrMsg[];
-extern double D_00575B48;
+extern double g_OpSplineDrawStep;
 double dpmul(double, double);
 
 typedef union SplQuad {
@@ -61,7 +61,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             float tt;
             d = fptodp((float)i++);
             /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
-            MIPS_LD_CONST_SPLIT(k, D_00575B48);
+            MIPS_LD_CONST_SPLIT(k, g_OpSplineDrawStep);
             e = dpmul(d, k);
             tt = dptofp(dpadd(e, fptodp(ph)));
             {
@@ -168,9 +168,9 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     MMI_SQ_ZERO(0x0, head);
     *(u32 *)pkt = i + dmaEnd;
     FlushCache(0);
-    EE_PROTO(void (*)(int, int), func_002DA610)(0, 0);
+    EE_PROTO(void (*)(int, int), sceGsSyncPath)(0, 0);
     sceDmaSend(g_OpDmaGif, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 
@@ -223,7 +223,7 @@ extern OpPadState g_OpPadState[];
 void op_pad_set(int pad, int unused_arg, u16 in)
 {
     u8 unused_stack[0x20];
-    HwRegs2008250 *hw = &D_2008250;
+    HwRegs2008250 *hw = &g_OpDebugControls;
     OpPadState *p;
 
     if (g_OpDebugMode != 0) {

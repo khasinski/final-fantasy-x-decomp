@@ -43,6 +43,6 @@ void SHARED_FN(W3Task *t)
     o->rgba_vel[0] = -0.546875f / (float)SHARED_S1;
     o->rgba_vel[1] = -0.5859375f / (float)SHARED_S1;
     o->rgba_vel[2] = -0.390625f / (float)SHARED_S1;
-    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
     rcefTaskSetSeqCont(t, SHARED_S4);
 }

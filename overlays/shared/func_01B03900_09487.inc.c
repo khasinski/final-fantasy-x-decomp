@@ -4,14 +4,14 @@ int SHARED_FN(Elem3900 *p)
     int flag;
     int i;
 
-    D_01B032C0 = D_01B00A78;
-    D_01B032C4 = 1;
+    g_hit_target_count = g_target_count;
+    g_hit_started_count = 1;
     i = 0;
-    if (D_01B032C0 > 0) {
+    if (g_hit_target_count > 0) {
         int n;
         do {
-            int id = D_01B00A7C[i];
-            int a = D_01B007A0;
+            int id = g_target_ids[i];
+            int a = g_effect_id;
             p->f00 = id;
             MsGetDamageStatus(a, id, &flag, 0, 0, 0, 0, 0);
             p->f08 = 0x23;
@@ -20,7 +20,7 @@ int SHARED_FN(Elem3900 *p)
             death_fury_ppp_start_part(p->f20, p->f10);
             i++;
             p++;
-            n = D_01B032C0;
+            n = g_hit_target_count;
         } while (i < n);
     }
     return 1;

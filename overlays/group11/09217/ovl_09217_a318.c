@@ -27,7 +27,7 @@ typedef struct {
     EgoThTgt *p44;
 } InitArgsA;
 
-extern EgoClass g_vtable_a318; /* EgoThTgt */
+extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
 void EgoThTgt_init_with_aux(InitArgsA *args)
 {
@@ -35,7 +35,7 @@ void EgoThTgt_init_with_aux(InitArgsA *args)
     EgoThTgt *parent = args->parent;
     EgoThTgt *p44;
 
-    node->klass = &g_vtable_a318;
+    node->klass = &g_ego_th_tgt_class;
     node->flag1A = 0xFF;
     node->head = node;
     node->tail = node;

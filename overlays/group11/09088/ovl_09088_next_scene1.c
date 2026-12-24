@@ -15,7 +15,7 @@ int effect_run_camera_tasks(void)
     return 0;
 }
 
-int func_01B008D8(int a)
+int effect_empty_callback_stub(int a)
 {
     return 0;
 }

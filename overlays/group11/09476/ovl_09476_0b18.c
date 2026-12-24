@@ -1,17 +1,17 @@
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00580[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
 extern void wakizashi_script_task(P8Task *);
 extern void wakizashi_particle_task(P8Task *);
-extern P8PppMgr D_01B087A0;
-extern void *D_01B087E0;
-extern void *D_01B087E4;
-extern EffectScript D_01B087E8;
-extern void *D_01B08868;
-extern u8 D_01B0EB10[];
-extern u8 D_01BB2580[];
+extern P8PppMgr g_particle_mgr;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern void *g_scene;
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 extern void wakizashi_init_state(void);
 extern void effect_set_map_color_mod(int);
@@ -23,18 +23,18 @@ extern void particle_obj_pool_init(void *, int);
 
 int wakizashi_scene_start(void)
 {
-    u8 *p = D_01BB2580;
-    P8PppMgr *mgr = &D_01B087A0;
+    u8 *p = g_work_mem;
+    P8PppMgr *mgr = &g_particle_mgr;
     P8Task *t;
 
-    D_01B087E0 = 0;
-    D_01B087E4 = p + 0xE0000;
-    D_01B08868 = p + 0x29F400;
-    mgr->cfg = P8ParticleConfig(D_01B0EB10, 0);
-    particle_mgr_init(mgr, D_01B00040, p, 0xE0000);
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = p + 0xE0000;
+    g_scene = p + 0x29F400;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, p, 0xE0000);
     wakizashi_init_state();
     particle_obj_pool_init(p + 0x280000, 0x190);
-    effect_script_start(&D_01B087E8, D_01B00580);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(wakizashi_script_task);
     t->group = 1;

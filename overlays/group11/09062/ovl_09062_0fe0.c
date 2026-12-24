@@ -16,12 +16,12 @@ typedef struct {
     u8 pad44[0x0C];
 } Ovl09062Slot50;
 
-extern CoinEffect *g_ptr_6128;
-extern Ovl09062Slot50 *g_ptr_612c;
-extern P8PppMgr g_mgr_6540[];
-extern u8 g_ovl_6500[];
-extern u8 g_res_c3f0[];
-extern u8 g_data_03a0[];
+extern CoinEffect *g_coins;
+extern Ovl09062Slot50 *g_bouncing_coins;
+extern P8PppMgr g_particle_mgr[];
+extern u8 g_coin_hit_sound_seq[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_coin_hit_sound_cmds[];
 extern void effect_apply_damage_all(P8PObj *);
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -37,7 +37,7 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
     Ovl09062Slot50 *s;
     float ang;
 
-    base = &g_ptr_6128[obj->index];
+    base = &g_coins[obj->index];
     sub = &base->impact;
     {
         P8PObjFn cb;
@@ -46,7 +46,7 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
         } else {
             cb = 0;
         }
-        particle_mgr_start(g_mgr_6540, sub, 7, 0, 0, cb, base->impactScale);
+        particle_mgr_start(g_particle_mgr, sub, 7, 0, 0, cb, base->impactScale);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
     ang = obj->object.rot.v.y + 3.1415927f;
@@ -57,11 +57,11 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
     }
     *(sub->rot.f + 1) = ang;
     if (obj->index == 0) {
-        effect_sound_seq_init(g_ovl_6500, g_res_c3f0, g_data_03a0);
-        sub->attachment = g_ovl_6500;
+        effect_sound_seq_init(g_coin_hit_sound_seq, g_effect_oef2_data, g_coin_hit_sound_cmds);
+        sub->attachment = g_coin_hit_sound_seq;
     }
 
-    s = &g_ptr_612c[obj->index];
+    s = &g_bouncing_coins[obj->index];
     s->rot[0] = op_random(0.8f);
     s->rot[1] = op_random(0.8f);
     s->rot[2] = op_random(0.8f);

@@ -22,42 +22,42 @@ typedef struct {
     s32 w38; /* 0x38 */
 } Rot0FB0;
 
-extern struct Oef2Hdr *D_01B005A0;
-extern s32 D_01B005A8;
-extern EgoVec D_01B006D0;
-extern EgoVec D_01B00700;
-extern EgoIVec D_01B00730;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_caster_id;
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoIVec g_root_rot;
 extern EgoStdMat D_01B00760;
-extern EgoNode D_01B00988;
-extern EgoNode D_01B009A8;
-extern void *D_01B00A44;
-extern EgoChr D_01B00F10;
-extern Rot0FB0 D_01B00FB0;
-extern ChrAng1040 D_01B01040;
-extern EgoBoneMat D_01B01080;
-extern u8 D_01B011E0[];
-extern u8 D_01B01270[];
-extern EgoVec D_01B012B0;
-extern EgoVec D_01B01310;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern void *g_target_id;
+extern EgoChr g_caster_ego_chr;
+extern Rot0FB0 g_caster_ofs_ang;
+extern ChrAng1040 g_caster_ang;
+extern EgoBoneMat g_caster_bone_mat;
+extern u8 g_caster_bone_pos[];
+extern u8 g_caster_bone_offset_pos[];
+extern EgoVec g_start_part_scale;
+extern EgoVec g_caster_bone_offset;
 extern EgoStdMat D_01B013A0;
 extern EgoNdPart D_01B01640;
-extern EgoSe D_01B01740[2];
-extern u8 D_01B017B0[];
-extern struct HeapMgr D_01B0FDF0;
-extern EgoPartRes *D_01B0FE1C;
+extern EgoSe g_scene_ses[2];
+extern u8 g_pull_task[];
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern Chr *MsGetChrHandle(int arg);
 extern s32 MsEffectCheckMotion(s32);
 extern void MsEffectEndMotion(s32, s32);
 
 extern void ego_swallow_pull_start(void *);
-extern void func_01B041E0(void *);
-extern void func_01B04250(void *);
-extern void func_01B042C0(void *);
+extern void EgoChr_start_return_lerp_thunk(void *);
+extern void EgoChr_start_lerp_offset_thunk(void *);
+extern void EgoChr_calc_arc_height_to_chr_thunk(void *);
 extern void EgoBonePos_init(void *);
-extern void func_01B08658(void *);
+extern void EgoRtPos_init(void *);
 extern void EgoChrAng_init(void *);
-extern void func_01B09B40(void *);
+extern void EgoOfsIVec_init(void *);
 
 static __inline__ void call_8658(void *obj, EgoNode *parent, EgoVec *vec, EgoBoneMat *mat)
 {
@@ -66,7 +66,7 @@ static __inline__ void call_8658(void *obj, EgoNode *parent, EgoVec *vec, EgoBon
     m.parent = parent;
     m.vec = vec;
     m.mat = mat;
-    func_01B08658(&m);
+    EgoRtPos_init(&m);
 }
 
 static __inline__ void call_bone_pos_init(void *obj, EgoNode *parent, Chr *chr, int bone)
@@ -93,7 +93,7 @@ static __inline__ void call_9b40(Rot0FB0 *obj, EgoNode *parent, ChrAng1040 *ang)
     m.obj = obj;
     m.parent = parent;
     m.ang = ang;
-    func_01B09B40(&m);
+    EgoOfsIVec_init(&m);
 }
 
 static __inline__ void call_4250(EgoChr *chr, EgoFloat4 *vec, float speed)
@@ -102,7 +102,7 @@ static __inline__ void call_4250(EgoChr *chr, EgoFloat4 *vec, float speed)
     m.chr = chr;
     m.vec = vec;
     m.speed = speed;
-    func_01B04250(&m);
+    EgoChr_start_lerp_offset_thunk(&m);
 }
 
 static __inline__ void call_41e0(EgoChr *chr, float speed)
@@ -110,7 +110,7 @@ static __inline__ void call_41e0(EgoChr *chr, float speed)
     struct { EgoChr *chr; float speed; } m;
     m.chr = chr;
     m.speed = speed;
-    func_01B041E0(&m);
+    EgoChr_start_return_lerp_thunk(&m);
 }
 
 void ego_swallow_scene_task(EgoTaskCall *task)
@@ -119,31 +119,31 @@ void ego_swallow_scene_task(EgoTaskCall *task)
 
     switch (work->state) {
     case 0: {
-        EgoBoneMat *p1080 = &D_01B01080;
-        ChrAng1040 *p1040 = &D_01B01040;
-        u8 *p11e0 = D_01B011E0;
-        Rot0FB0 *p0fb0 = &D_01B00FB0;
-        u8 *p1270 = D_01B01270;
-        EgoVec *p1310 = &D_01B01310;
+        EgoBoneMat *p1080 = &g_caster_bone_mat;
+        ChrAng1040 *p1040 = &g_caster_ang;
+        u8 *p11e0 = g_caster_bone_pos;
+        Rot0FB0 *p0fb0 = &g_caster_ofs_ang;
+        u8 *p1270 = g_caster_bone_offset_pos;
+        EgoVec *p1310 = &g_caster_bone_offset;
 
-        ego_chr_init(&D_01B00F10, &D_01B00988, D_01B005A8, 0);
-        ego_bone_mat_init(p1080, &D_01B00988, &D_01B006D0, &D_01B00730, &D_01B00700);
+        ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
+        ego_bone_mat_init(p1080, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
         p1080->bone = 0xC;
-        p1080->chr = D_01B00F10.chr;
-        ego_vec_init(p1310, &D_01B00988);
+        p1080->chr = g_caster_ego_chr.chr;
+        ego_vec_init(p1310, &g_scene_root);
         p1310->v.x = 0.0f;
         p1310->v.y = 0.0f;
         p1310->v.z = 15.0f;
         p1310->v.w = 1.0f;
-        call_8658(p1270, &D_01B00988, p1310, p1080);
-        call_bone_pos_init(p11e0, &D_01B00988, MsGetChrHandle(D_01B005A8), 0xC);
-        call_chr_ang_init(p1040, &D_01B00988);
-        p1040->b34 = (u8)D_01B005A8;
-        call_9b40(p0fb0, &D_01B00988, p1040);
+        call_8658(p1270, &g_scene_root, p1310, p1080);
+        call_bone_pos_init(p11e0, &g_scene_root, MsGetChrHandle(g_caster_id), 0xC);
+        call_chr_ang_init(p1040, &g_scene_root);
+        p1040->b34 = (u8)g_caster_id;
+        call_9b40(p0fb0, &g_scene_root, p1040);
         p0fb0->w30 = 0x1555;
         p0fb0->w34 = 0;
         p0fb0->w38 = 0;
-        ego_swallow_pull_start(D_01B017B0);
+        ego_swallow_pull_start(g_pull_task);
         work->state = 10;
     }
         /* fallthrough */
@@ -152,11 +152,11 @@ void ego_swallow_scene_task(EgoTaskCall *task)
         struct { EgoChr *chr; float out; void *pos; s32 w0C; } m0;
         EgoFloat4 v;
         float z;
-        MsEffectSetMotion(D_01B005A8, 0xB2);
-        m0.chr = &D_01B00F10;
-        m0.pos = D_01B00A44;
+        MsEffectSetMotion(g_caster_id, 0xB2);
+        m0.chr = &g_caster_ego_chr;
+        m0.pos = g_target_id;
         m0.w0C = -0x71C;
-        func_01B042C0(&m0);
+        EgoChr_calc_arc_height_to_chr_thunk(&m0);
         z = 0.0f;
         v.w = z;
         v.z = z;
@@ -170,24 +170,24 @@ void ego_swallow_scene_task(EgoTaskCall *task)
 
     case 11:
         if (work->timer >= 0x19) {
-            EgoVec *p12b0 = &D_01B012B0;
+            EgoVec *p12b0 = &g_start_part_scale;
             EgoStdMat *p13a0 = &D_01B013A0;
             EgoNdPart *p1640 = &D_01B01640;
-            u8 *p11e0 = D_01B011E0;
-            Rot0FB0 *p0fb0 = &D_01B00FB0;
+            u8 *p11e0 = g_caster_bone_pos;
+            Rot0FB0 *p0fb0 = &g_caster_ofs_ang;
 
-            ego_vec_init(p12b0, &D_01B00988);
+            ego_vec_init(p12b0, &g_scene_root);
             p12b0->v.x = 1.0f;
             p12b0->v.y = 1.0f;
             p12b0->v.z = 1.0f;
             p12b0->v.w = 0.15f;
-            ego_std_mat_init(p13a0, &D_01B00988, &D_01B00760, (EgoVec *)p11e0, (EgoIVec *)p0fb0, p12b0);
+            ego_std_mat_init(p13a0, &g_scene_root, &D_01B00760, (EgoVec *)p11e0, (EgoIVec *)p0fb0, p12b0);
             p13a0->order = 1;
-            ego_part_init(p1640, &D_01B009A8, p13a0, D_01B0FE1C, &D_01B0FDF0, 0);
-            ego_se_init(&D_01B01740[0], &D_01B00988, p13a0, &D_01B006D0, D_01B005A0, 0);
-            ego_se_start(&D_01B01740[0], 0);
-            ego_se_init(&D_01B01740[1], &D_01B00988, p13a0, &D_01B006D0, D_01B005A0, 1);
-            ego_se_start(&D_01B01740[1], 0);
+            ego_part_init(p1640, &g_effect_root, p13a0, g_particle_cfg, &g_particle_heap_mgr, 0);
+            ego_se_init(&g_scene_ses[0], &g_scene_root, p13a0, &g_root_pos, g_effect_oef2, 0);
+            ego_se_start(&g_scene_ses[0], 0);
+            ego_se_init(&g_scene_ses[1], &g_scene_root, p13a0, &g_root_pos, g_effect_oef2, 1);
+            ego_se_start(&g_scene_ses[1], 0);
             work->timer = 0;
             work->state++;
         }
@@ -202,14 +202,14 @@ void ego_swallow_scene_task(EgoTaskCall *task)
 
     case 60:
         if (work->timer >= 0x87) {
-            call_41e0(&D_01B00F10, 0.01f);
+            call_41e0(&g_caster_ego_chr, 0.01f);
             work->state++;
         }
         break;
 
     case 61:
-        if (MsEffectCheckMotion(D_01B005A8) != 0) {
-            MsEffectEndMotion(D_01B005A8, 0);
+        if (MsEffectCheckMotion(g_caster_id) != 0) {
+            MsEffectEndMotion(g_caster_id, 0);
             work->state = 10000;
         }
         break;

@@ -15,8 +15,8 @@ static inline void copy_vec128(void *dst, void *src)
 
 void diamond_dust_freeze_burst_start(void)
 {
-    u8 *s0 = D_01B0BD58;
-    u8 *s1 = D_01B0BC30;
+    u8 *s0 = g_scene_work;
+    u8 *s1 = g_particle_mgr;
     u8 *s2 = s0 + 0x9E0;
     u8 *s3;
 

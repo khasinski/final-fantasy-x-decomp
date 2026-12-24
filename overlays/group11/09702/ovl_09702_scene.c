@@ -12,16 +12,16 @@ extern u8 *D_01B0062C;
 extern u8 *D_01B00630;
 extern int D_01B00634;
 extern Oef2Hdr *D_01B00638;
-extern HeapCfg *D_01B0063C;
-extern HeapMgr D_01B00640;
-extern char D_01B014A8[];
-extern int D_01B006F0;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern char g_msg_s1_genko_init[];
+extern int g_effect_frame;
 extern TtRing D_01B006F8;
 extern TtEnt D_01B00608[];
-extern T6_PrOps D_01B00040[];
+extern T6_PrOps g_particle_prop_ops[];
 extern u8 D_01B01550[];
 extern u8 D_01B38840[];
-extern char D_01B014C0[];
+extern char g_msg_s1_genko_close[];
 extern char D_01B014D8[];
 extern char D_01B014E8[];
 
@@ -32,16 +32,16 @@ extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-int func_01B01110(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
 
 int sin_pyrefly_init(Slot80 *p)
 {
-    func_01B01110(D_01B014A8, D_01B006F0);
-    g_PppCurrentHeapMgr = &D_01B00640;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0063C->parts, 0), 1);
+    effect_debug_log(g_msg_s1_genko_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = -2.0f;
     p->pose.position.z = -30.59998893737793f;
@@ -62,20 +62,20 @@ int sin_pyrefly_update(Slot80 *p)
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00640;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int sin_pyrefly_close(Slot80 *p)
 {
-    func_01B01110(D_01B014C0, D_01B006F0);
-    g_PppCurrentHeapMgr = &D_01B00640;
+    effect_debug_log(g_msg_s1_genko_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }
 
 #define SHARED_FN timed_effect_single_ring_init
-#define SHARED_S1 func_01B01110
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B014D8
 #define SHARED_S3 D_01B38840
 #define SHARED_S4 D_01B0062C
@@ -83,8 +83,8 @@ int sin_pyrefly_close(Slot80 *p)
 #define SHARED_S6 D_01B00634
 #define SHARED_S7 D_01B00638
 #define SHARED_S8 D_01B01550
-#define SHARED_S9 D_01B0063C
-#define SHARED_S10 D_01B00640
+#define SHARED_S9 g_particle_cfg
+#define SHARED_S10 g_particle_heap_mgr
 #define SHARED_S11 timed_effect_ring_init
 #define SHARED_S12 D_01B006F8
 #define SHARED_S13 D_01B00608
@@ -104,12 +104,12 @@ int sin_pyrefly_close(Slot80 *p)
 #undef SHARED_S12
 #undef SHARED_S13
 
-int func_01B00AC8(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B00AD0(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -128,14 +128,14 @@ int func_01B00AD0(void)
 
 #define SHARED_FN sins0300_pyreflies_update
 #define SHARED_S1 D_01B00628
-#define SHARED_S2 D_01B00640
+#define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 D_01B00630
 #define SHARED_S4 timed_effect_ring_update
 #define SHARED_S5 D_01B006F8
 #define SHARED_S6 timed_effect_ring_end
-#define SHARED_S7 func_01B01110
+#define SHARED_S7 effect_debug_log
 #define SHARED_S8 D_01B014E8
-#define SHARED_S9 D_01B006F0
+#define SHARED_S9 g_effect_frame
 #define SHARED_S10 D_01B00634
 #include "shared/func_01B01158_09299.inc.c"
 #undef SHARED_FN
@@ -150,12 +150,12 @@ int func_01B00AD0(void)
 #undef SHARED_S9
 #undef SHARED_S10
 
-int func_01B00C58(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B00C60(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }

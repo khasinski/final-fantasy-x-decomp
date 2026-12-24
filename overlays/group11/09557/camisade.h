@@ -93,18 +93,18 @@ typedef struct {
 typedef char CamisadeLayout[sizeof(Burst) == 0x300 && offsetof(SceneController, chargeBurst) == 0x14A0 ? 1 : -1];
 #endif
 
-extern Oef2Hdr *D_01B00640;
-extern int D_01B00648;
+extern Oef2Hdr *g_effect_oef2;
+extern int g_caster_id;
 extern u8 D_01B00658;
 extern EgoVec D_01B00770;
-extern EgoStdMat D_01B00800;
-extern EgoTaskTag D_01B00A10;
-extern u8 D_01B00A24;
-extern EgoNode D_01B00A28;
-extern EgoNode D_01B00A48;
-extern ScreenShake D_01B00A68;
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern u8 g_ego_visit_mark;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern ScreenShake g_screen_shake;
 extern ModelLight D_01B00AB0;
-extern struct HeapMgr D_01B10530;
+extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *D_01B1055C;
 
 extern void EgoVec_visit(void *);

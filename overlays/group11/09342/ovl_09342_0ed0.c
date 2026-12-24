@@ -3,12 +3,12 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern s32 D_01B0058C;
+extern s32 g_target_count;
 extern void effect_task_terminate_after_delay(P8Task *);
-extern P8Motion D_01B055F8;
-extern TargetMotion_09342 D_01B05670[];
-extern u8 D_01B05970[];
-extern u8 *D_01B05AE4;
+extern P8Motion g_caster_motion_seq;
+extern TargetMotion_09342 g_target_launches[];
+extern u8 g_particle_mgr[];
+extern u8 *g_ppp_packet_buf;
 
 extern void *MsGetWeaponHandle(u32, int);
 
@@ -25,16 +25,16 @@ void earthquake_crack_set_list_draw_situation(u8 *a0, int a1, int a2);
 
 void earthquake_crack_main_task(P8Task *a0)
 {
-    int r1 = effect_motion_seq_update(&D_01B055F8);
-    int r2 = particle_mgr_update(D_01B05970, D_01B05AE4);
+    int r1 = effect_motion_seq_update(&g_caster_motion_seq);
+    int r2 = particle_mgr_update(g_particle_mgr, g_ppp_packet_buf);
     int i;
     int n;
 
     Ch_DrawMainSituation(1);
     if (r2 == 1 && r1 == 1) {
-        n = D_01B0058C;
+        n = g_target_count;
         for (i = 0; i < n; i++) {
-            if (D_01B05670[i].done == 0) {
+            if (g_target_launches[i].done == 0) {
                 break;
             }
         }

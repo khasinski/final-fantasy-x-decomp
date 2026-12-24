@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern int D_01B1DBA0, D_01B1DBA4, D_01B1DBA8;
+extern int g_camera_keyframe, g_camera_keyframe_frames, g_camera_keyframe_index;
 
 void scene_camera_seq_stop(void)
 {
-    D_01B1DBA0 = 0;
+    g_camera_keyframe = 0;
 }

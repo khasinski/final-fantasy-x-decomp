@@ -3,18 +3,18 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern float D_01B004F0[];
-extern HeapCfg *D_01B005B0;
-extern HeapMgr D_01B005B8;
-extern Slot80 D_01B00770[];
-extern void *D_01B00C00;
-extern u8 D_01B00C10;
-extern AnimatedParticlePool D_01B00C50;
-extern char D_01B028C8[];
-extern char D_01B028E0[];
-extern char D_01B028F8[];
+extern float g_bubble_alpha_curve[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_splash_parts[];
+extern void *g_bubble_shape_anim;
+extern u8 g_bubble_draw_work;
+extern AnimatedParticlePool g_bubble_pool;
+extern char g_msg_particle_overflow[];
+extern char g_msg_bubble_draw_init[];
+extern char g_msg_splash_init[];
 
-extern int func_01B01CA8(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
@@ -30,7 +30,7 @@ void sahagin_dive_spawn_bubble(void *a0, void *a1, float *a2)
 
     p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
-        func_01B01CA8(D_01B028C8);
+        effect_debug_log(g_msg_particle_overflow);
         return;
     }
     p->remaining = 0x20;
@@ -49,46 +49,46 @@ int sahagin_dive_emit_bubbles(int idx)
     float pos[4];
     int i;
 
-    Ch_ElemGetPos(D_01B00588[idx], 0x39, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos(g_monster_chrs[idx], 0x39, 0, (struct Vec4 *)pos);
     for (i = 0; i < 5; i++) {
-        sahagin_dive_spawn_bubble(&D_01B00C50, D_01B00C00, pos);
+        sahagin_dive_spawn_bubble(&g_bubble_pool, g_bubble_shape_anim, pos);
     }
     return 1;
 }
 
 int sahagin_dive_bubble_draw_init(void)
 {
-    func_01B01CA8(D_01B028E0, D_01B00594);
-    D_01B00C00 = op_oef2_a_get(D_01B00598, 4, 0);
-    anim_particle_pool_init(&D_01B00C50, D_01B00C40, 1000);
-    anim_particle_pool_set_forces(&D_01B00C50, 0, 0.0250000004f, 0.0f);
+    effect_debug_log(g_msg_bubble_draw_init, g_effect_frame);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    anim_particle_pool_init(&g_bubble_pool, g_bubble_particles, 1000);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.0250000004f, 0.0f);
     return 1;
 }
 
 int sahagin_dive_bubble_draw_update(void)
 {
     int i;
-    AnimatedParticle *item = D_01B00C50.items;
+    AnimatedParticle *item = g_bubble_pool.items;
     void *tmp;
 
-    for (i = 0; i < D_01B00C50.count; i++, item++) {
+    for (i = 0; i < g_bubble_pool.count; i++, item++) {
         if (item->active != 0) {
-            item->anim.alpha = D_01B004F0[0x20 - item->remaining] * 0.5f;
+            item->anim.alpha = g_bubble_alpha_curve[0x20 - item->remaining] * 0.5f;
         }
     }
-    anim_particle_pool_update(&D_01B00C50);
-    tmp = D_01B005A8;
-    D_01B005A8 = anim_particle_pool_draw(&D_01B00C50, &D_01B00C10, tmp, 0.0f);
+    anim_particle_pool_update(&g_bubble_pool);
+    tmp = g_shape_packet_ptr;
+    g_shape_packet_ptr = anim_particle_pool_draw(&g_bubble_pool, &g_bubble_draw_work, tmp, 0.0f);
     return 1;
 }
 
 int sahagin_dive_splash_init(Slot80 *p)
 {
-    int idx = p - D_01B00770;
+    int idx = p - g_splash_parts;
 
-    func_01B01CA8(D_01B028F8, D_01B00594);
-    g_PppCurrentHeapMgr = &D_01B005B8;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005B0->parts, 0), 1);
+    effect_debug_log(g_msg_splash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     if (idx == 0) {
         p->pose.position.x = -3.63757491f;
         p->pose.position.y = -120.724068f;

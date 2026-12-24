@@ -3,8 +3,8 @@
 #include "vector_ops.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern P8PppMgr D_01B0C700;
-extern MeshEffect09206 *D_01B0C888;
+extern P8PppMgr g_particle_mgr;
+extern MeshEffect09206 *g_scene_work;
 
 extern void shiva_summon_crystal_draw_task(P8Task *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -24,12 +24,12 @@ void shiva_summon_crystal_draw_start(void)
 {
     float v0[4];
     float v1[4];
-    MeshEffect09206 *s1 = D_01B0C888;
+    MeshEffect09206 *s1 = g_scene_work;
     float *s3;
     float *s2;
     P8Task *t;
 
-    particle_mgr_free(&D_01B0C700, &s1->objects[3]);
+    particle_mgr_free(&g_particle_mgr, &s1->objects[3]);
     s3 = s1->poses[1].rotation.f;
     copy_vec(s1->mesh.modelRotation, s3);
     s2 = s1->poses[1].position.f;

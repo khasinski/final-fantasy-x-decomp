@@ -64,21 +64,21 @@ typedef struct {
     int wD80C;
 } Obj9392;
 
-extern u8 D_01BCFA80[];
-extern u8 D_01B00040[];
-extern int D_01B006A8[];
-extern int D_01B006C0[];
-extern EffectScriptWord D_01B006D8[];
-extern int D_01B09840;
-extern P8PppMgr D_01B09848;
-extern u8 *D_01B09888;
-extern u8 *D_01B0988C;
-extern EffectScript D_01B09890;
-extern P8Motion D_01B098F0;
-extern int D_01B09904;
-extern Obj9392 *D_01B09910;
-extern u8 *D_01B09914;
-extern struct Oef2Hdr D_01B0F3B0;
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern int g_spark_bone_ids[];
+extern int g_spark_start_frames[];
+extern EffectScriptWord g_scene_script_code[];
+extern int g_effect_id;
+extern P8PppMgr g_particle_mgr;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern P8Motion g_caster_motion_seq;
+extern int g_caster_motion_seq_done;
+extern Obj9392 *g_scene_work;
+extern u8 *g_caster_mdc;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
@@ -103,10 +103,10 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_gs_set_overlay_blend_state(void);
 extern void effect_target_get_root_mtx(int, void *);
 extern void mesh_draw_animated_uv(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
-extern void func_01B00D30(void);
+extern void effect_gs_restore_test_zbuf(void);
 extern void triangle_particles_gs_setup(void);
 extern int triangle_particles_update_draw(void *, void *, void *, int);
-extern void func_01B01A20(void);
+extern void triangle_particles_gs_restore(void);
 extern void triangle_particles_init_from_mesh(void *, void *);
 extern void pppFpIDdispOff(int);
 extern void effect_color_flash_start(void *, int);
@@ -125,27 +125,27 @@ void metamorphosis1_snap_bone_pos_cb(Slot9392 *a0);
 
 int metamorphosis1_scene_init(void)
 {
-    u8 *base = D_01BCFA80;
+    u8 *base = g_work_mem;
     P8PppMgr *s0;
     P8Task *task;
 
-    D_01B09888 = 0;
-    D_01B0988C = base + 0x40000;
-    D_01B09914 = base + 0x140000;
-    D_01B09910 = (Obj9392 *)(base + 0x190000);
-    s0 = &D_01B09848;
-    s0->cfg = P8ParticleConfig(&D_01B0F3B0, 0);
-    particle_mgr_init(s0, D_01B00040, base, 0x40000);
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = base + 0x40000;
+    g_caster_mdc = base + 0x140000;
+    g_scene_work = (Obj9392 *)(base + 0x190000);
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, base, 0x40000);
     metamorphosis1_work_init();
     metamorphosis1_build_mdc();
-    effect_script_start(&D_01B09890, D_01B006D8);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
 
     task = effect_task_alloc(metamorphosis1_script_task);
     task->group = 1;
     effect_task_enqueue(task);
 
-    effect_light_mgr_init(&D_01B09910->subD590);
+    effect_light_mgr_init(&g_scene_work->subD590);
 
     task = effect_task_alloc(metamorphosis1_particles_task);
     task->group = 2;
@@ -156,9 +156,9 @@ int metamorphosis1_scene_init(void)
 
 void metamorphosis1_script_task(P8Task *a0)
 {
-    Obj9392 *s1 = D_01B09910;
-    int s0 = effect_script_run(&D_01B09890);
-    int v1 = effect_motion_seq_update(&D_01B098F0);
+    Obj9392 *s1 = g_scene_work;
+    int s0 = effect_script_run(&g_scene_script);
+    int v1 = effect_motion_seq_update(&g_caster_motion_seq);
 
     if (s0 == 1 && v1 == 1) {
         s1->wD80C = 1;
@@ -169,16 +169,16 @@ void metamorphosis1_script_task(P8Task *a0)
 
 void metamorphosis1_particles_task(P8Task *task)
 {
-    Obj9392 *s0 = D_01B09910;
+    Obj9392 *s0 = g_scene_work;
 
-    if (particle_mgr_update(&D_01B09848, D_01B0988C) == 1 && s0->wD80C == 1) {
-        MsEffectTerminate(D_01B09840);
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->wD80C == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }
 
 void metamorphosis1_work_init(void)
 {
-    Obj9392 *s0 = D_01B09910;
+    Obj9392 *s0 = g_scene_work;
 
     effect_set_party_visible(0);
     s0->wD10 = 0;
@@ -187,12 +187,12 @@ void metamorphosis1_work_init(void)
     s0->wD1C = 0;
     effect_target_get_pos(-1, &s0->qD20, 3);
     s0->wD80C = 0;
-    D_01B09904 = 1;
+    g_caster_motion_seq_done = 1;
 }
 
 void metamorphosis1_cleanup(void)
 {
-    effect_light_mgr_restore(&D_01B09910->subD590);
+    effect_light_mgr_restore(&g_scene_work->subD590);
     effect_set_party_visible(1);
 }
 
@@ -202,7 +202,7 @@ void metamorphosis1_build_mdc(void)
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    op_mdc_all_make_delhide(D_01B09914, s0, 1, 0);
+    op_mdc_all_make_delhide(g_caster_mdc, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
 }
@@ -211,9 +211,9 @@ void metamorphosis1_intro_aura_start(void)
 {
     float v3[4];
     float zero;
-    Obj9392 *s0 = D_01B09910;
+    Obj9392 *s0 = g_scene_work;
 
-    particle_mgr_start(&D_01B09848, &s0->slots[0], 0, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, &s0->slots[0], 0, 0, 0, 0, 0.12f);
     P8CopyTaskVector(&s0->slots[0].pos, &s0->qD20);
     s0->slots[0].pos.v.y -= 1.5f;
     s0->slots[0].fC4 = s0->fD14;
@@ -227,12 +227,12 @@ void metamorphosis1_intro_aura_start(void)
 
 void metamorphosis1_quake_start(void)
 {
-    Obj9392 *s1 = D_01B09910;
+    Obj9392 *s1 = g_scene_work;
     Slot9392 *s2 = &s1->slots[2];
     ParticleShake *s0;
     float tmp;
 
-    particle_mgr_start(&D_01B09848, s2, 2, 0, 0, 0, 0.24f);
+    particle_mgr_start(&g_particle_mgr, s2, 2, 0, 0, 0, 0.24f);
     P8CopyTaskVector(&s2->pos, &s1->qD20);
     tmp = s2->pos.v.y - 0.2f;
     s2->fC4 = s1->fD14;
@@ -253,7 +253,7 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
 {
     float mat1[4][4];
     float mat2[4][4];
-    Obj9392 *s3 = D_01B09910;
+    Obj9392 *s3 = g_scene_work;
     int s4;
     struct Chr *s2;
     unsigned long s1;
@@ -272,17 +272,17 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
 
     effect_gs_set_overlay_blend_state();
     s2 = effect_target_get_handle(-1);
-    s1 = ((Oef2Texture *)op_oef2_a_get(&D_01B0F3B0, 2, 6))->header.tex0;
+    s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, 2, 6))->header.tex0;
     sceVu0UnitMatrix(mat2);
     effect_target_get_root_mtx(-1, mat1);
-    mesh_draw_animated_uv(s2, D_01B09914, mat1, mat2, s1, 0.0f, s4, s3->fD800);
-    func_01B00D30();
+    mesh_draw_animated_uv(s2, g_caster_mdc, mat1, mat2, s1, 0.0f, s4, s3->fD800);
+    effect_gs_restore_test_zbuf();
 }
 
 void metamorphosis1_shatter_draw_task(P8Task *a0)
 {
     float mat[4][4];
-    Obj9392 *s0 = D_01B09910;
+    Obj9392 *s0 = g_scene_work;
     void *p;
     int r;
 
@@ -293,9 +293,9 @@ void metamorphosis1_shatter_draw_task(P8Task *a0)
     P8CopyTaskVector(mat[3], &s0->qD20);
     mat[3][1] -= 1.5f;
     triangle_particles_gs_setup();
-    p = op_oef2_a_get(&D_01B0F3B0, 4, 0);
+    p = op_oef2_a_get(&g_effect_oef2_data, 4, 0);
     r = triangle_particles_update_draw(p, s0->subD30, mat, 0x80);
-    func_01B01A20();
+    triangle_particles_gs_restore();
     if (r == 0) {
         effect_task_free(a0);
     }
@@ -303,14 +303,14 @@ void metamorphosis1_shatter_draw_task(P8Task *a0)
 
 void metamorphosis1_shatter_init(void)
 {
-    Obj9392 *s0 = D_01B09910;
+    Obj9392 *s0 = g_scene_work;
 
-    triangle_particles_init_from_mesh(op_oef2_a_get(&D_01B0F3B0, 4, 0), s0->subD30);
+    triangle_particles_init_from_mesh(op_oef2_a_get(&g_effect_oef2_data, 4, 0), s0->subD30);
 }
 
 void metamorphosis1_flash_shatter_start(void)
 {
-    Obj9392 *s0 = D_01B09910;
+    Obj9392 *s0 = g_scene_work;
     ColorTrack *v0;
 
     pppFpIDdispOff(0x5A);
@@ -344,15 +344,15 @@ void metamorphosis1_bone_sparks_start(void)
 {
     float v3[4];
     float v2[2];
-    Obj9392 *s2 = D_01B09910;
+    Obj9392 *s2 = g_scene_work;
     Slot9392 *slot = &s2->slots[6];
     SubD590_9392 *s0;
     int i;
 
     for (i = 0; i < 5; i++, slot++) {
-        particle_mgr_start(&D_01B09848, slot, 4, D_01B006C0[i] - 45, 0, 0, 0.12f);
+        particle_mgr_start(&g_particle_mgr, slot, 4, g_spark_start_frames[i] - 45, 0, 0, 0.12f);
         slot->p104 = metamorphosis1_snap_bone_pos_cb;
-        slot->w120 = D_01B006A8[i];
+        slot->w120 = g_spark_bone_ids[i];
         slot->fC4 = s2->fD14;
     }
 
@@ -378,12 +378,12 @@ void metamorphosis1_bone_sparks_start(void)
 
 void metamorphosis1_finale_restore_start(void)
 {
-    Obj9392 *s2 = D_01B09910;
+    Obj9392 *s2 = g_scene_work;
     Slot9392 *s1 = &s2->slots[3];
     SubD590_9392 *s0;
     float tmp;
 
-    particle_mgr_start(&D_01B09848, s1, 3, 0, 0, 0, 0.28f);
+    particle_mgr_start(&g_particle_mgr, s1, 3, 0, 0, 0, 0.28f);
     P8CopyTaskVector(&s1->pos, &s2->qD20);
     tmp = s1->pos.v.y - 1.0f;
     s1->fC4 = s2->fD14;

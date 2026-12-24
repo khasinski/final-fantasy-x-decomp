@@ -4,13 +4,13 @@
 extern int D_01B004E0;
 extern int D_01B004E4;
 extern int D_01B004E8;
-extern int D_01B004EC;
-extern int D_01B00504;
-extern void *D_01B00510;
-extern void *D_01B00514;
-extern void *D_01B00518;
-extern u8 D_01B00528;
-extern int D_01B007E0;
+extern int g_effect_id;
+extern int g_effect_frame;
+extern void *g_ppp_packet_buf;
+extern void *g_anim_particle_packet_buf;
+extern void *g_anim_particle_packet_ptr;
+extern u8 g_particle_heap_mgr;
+extern int g_tt_scene;
 extern char D_01B01FE8[];
 extern char D_01B01FF8[];
 
@@ -19,16 +19,16 @@ extern u8 g_pppCameraMatrix;
 extern u8 g_pppScreenMatrix;
 extern void *g_pppPacketPtr;
 
-extern int func_01B01380(char *, ...);
-extern void func_01B013D8(char *, ...);
-extern void func_01B01418(int, int);
+extern int effect_debug_log(char *, ...);
+extern void effect_debug_screen_print(char *, ...);
+extern void effect_debug_screen_locate(int, int);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B004E0
 #define SHARED_S2 D_01B004E4
-#define SHARED_S3 D_01B004EC
+#define SHARED_S3 g_effect_id
 #define SHARED_S4 D_01B004E8
 #include "shared/func_01B01A08_09089.inc.c"
 #undef SHARED_FN
@@ -39,20 +39,20 @@ extern int timed_effect_ring_end_quiet(void *);
 
 #define SHARED_FN luca_water_lines_update
 #define SHARED_S1 D_01B004E8
-#define SHARED_S2 D_01B00528
-#define SHARED_S3 D_01B00510
-#define SHARED_S4 D_01B00518
-#define SHARED_S5 D_01B00514
-#define SHARED_S6 func_01B01418
-#define SHARED_S7 func_01B013D8
+#define SHARED_S2 g_particle_heap_mgr
+#define SHARED_S3 g_ppp_packet_buf
+#define SHARED_S4 g_anim_particle_packet_ptr
+#define SHARED_S5 g_anim_particle_packet_buf
+#define SHARED_S6 effect_debug_screen_locate
+#define SHARED_S7 effect_debug_screen_print
 #define SHARED_S8 D_01B01FE8
-#define SHARED_S9 D_01B007E0
+#define SHARED_S9 g_tt_scene
 #define SHARED_S10 timed_effect_ring_update
 #define SHARED_S11 timed_effect_ring_end_quiet
-#define SHARED_S12 func_01B01380
+#define SHARED_S12 effect_debug_log
 #define SHARED_S13 D_01B01FF8
-#define SHARED_S14 D_01B004EC
-#define SHARED_S15 D_01B00504
+#define SHARED_S14 g_effect_id
+#define SHARED_S15 g_effect_frame
 #include "shared/func_01B019C0_09415.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

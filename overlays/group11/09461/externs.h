@@ -2,9 +2,9 @@
 #define OVL_09461_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09461. */
-extern int D_01B06D70;
-extern int D_01B06D74;
-extern unsigned char D_01B06D78;
-extern void *D_01B07024;
+extern int g_scaled_impact_particle_pool_size;
+extern int g_scaled_impact_particle_active_count;
+extern unsigned char g_particle_mgr;
+extern void *g_ppp_packet_buf;
 
 #endif /* OVL_09461_EXTERNS_H */

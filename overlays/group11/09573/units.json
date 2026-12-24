@@ -9,13 +9,13 @@
     "discovered_code_bytes": 2624,
     "functions": 25,
     "syms": {
-      "D_01B00680": "0x01B00680",
-      "D_01B00688": "0x01B00688",
-      "D_01B01138": "0x01B01138",
-      "D_01B0113C": "0x01B0113C",
-      "D_01B01140": "0x01B01140",
-      "D_01B01144": "0x01B01144",
-      "D_01B01150": "0x01B01150"
+      "g_particle_prop_ops_tbl": "0x01B00680",
+      "g_particle_heap_mgr": "0x01B00688",
+      "g_dissolve_frame": "0x01B01138",
+      "g_caster_rcef_chr": "0x01B0113C",
+      "g_caster_id": "0x01B01140",
+      "g_caster_chr": "0x01B01144",
+      "g_effect_oef2_packet": "0x01B01150"
     }
   }
 ]

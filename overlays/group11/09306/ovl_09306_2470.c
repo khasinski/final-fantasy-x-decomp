@@ -6,10 +6,10 @@ typedef struct {
     int state;
 } Effect_09306;
 
-extern int D_01B005A4;
-extern EgoTaskTag D_01B00970;
-extern EgoNode D_01B00988;
-extern EgoTgts D_01B009D0;
+extern int g_effect_id;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoTgts g_target_group;
 extern void ego_swallow_pull_task(EgoTaskCall *);
 extern void EgoTgts_init(EgoTgtsInit *);
 
@@ -27,7 +27,7 @@ static __inline__ void init_targets(EgoTgts *group, EgoNode *parent, int sourceI
 void ego_swallow_pull_start(Effect_09306 *effect)
 {
     ego_task_init(&effect->task, ego_swallow_pull_task, effect);
-    ego_task_push_back(&D_01B00970, &effect->task);
-    init_targets(&D_01B009D0, &D_01B00988, D_01B005A4, 0, 1);
+    ego_task_push_back(&g_task_tag, &effect->task);
+    init_targets(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
     effect->state = 0;
 }

@@ -11,11 +11,11 @@ typedef struct {
     EgoChrMat transform;        /* 0x140 */
 } ChrAura;
 
-extern EgoVec D_01B00610;
-extern EgoStdMat D_01B00670;
-extern EgoTaskTag D_01B00880;
-extern EgoNode D_01B00898;
-extern EgoNode D_01B008B8;
+extern EgoVec g_ego_unit_scale;
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 
 void vitality_chr_aura_task(EgoTaskCall *call)
 {
@@ -55,16 +55,16 @@ retry:
 void vitality_chr_aura_start(ChrAura *aura, EgoChr *character, MdcHdr *buffer, s32 size)
 {
     ego_task_init(&aura->task, vitality_chr_aura_task, aura);
-    ego_task_push_back(&D_01B00880, &aura->task);
+    ego_task_push_back(&g_task_tag, &aura->task);
 
-    ego_vec_init(&aura->position, &D_01B00898);
+    ego_vec_init(&aura->position, &g_scene_root);
     ego_chr_get_pos(character, &aura->position.v);
     aura->position.v.w = 1.0f;
-    ego_ivec_init(&aura->rotation, &D_01B00898);
+    ego_ivec_init(&aura->rotation, &g_scene_root);
     ego_chr_get_yaw16(character, &aura->rotation.v);
-    ego_chr_mat_init(&aura->transform, &D_01B00898, &D_01B00670, &aura->position, &aura->rotation, &D_01B00610);
+    ego_chr_mat_init(&aura->transform, &g_scene_root, &g_root_mat, &aura->position, &aura->rotation, &g_ego_unit_scale);
 
-    ego_chr_ovr_init(&aura->overlay, &D_01B008B8, character, &aura->transform.base);
+    ego_chr_ovr_init(&aura->overlay, &g_effect_root, character, &aura->transform.base);
     ego_chr_ovr_build_mdc(&aura->overlay, buffer, size, 0xF0000, 0xBB800, 1, 0, 1);
     ego_chr_ovr_enable(&aura->overlay);
 

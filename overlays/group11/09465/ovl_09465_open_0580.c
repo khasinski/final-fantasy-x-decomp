@@ -1,16 +1,16 @@
 #include "rcef_overlay.h"
 #include "target_spread.h"
 
-extern float D_01B01AD0[3];
-extern float D_01B01ADC;
-extern float D_01B01AE0;
-extern int D_01B01AE4;
-extern int D_01B01AE8;
-extern int D_01B01AEC;
-extern float D_01B01AF0;
-extern int D_01B01AF4;
-extern float D_01B01B00[16][4];
-extern int D_01B01C00[16];
+extern float g_sweep_angles[3];
+extern float g_breath_distance;
+extern float g_breath_height_delta;
+extern int g_breath_frame;
+extern int g_breath_travel_frames;
+extern int g_cast_done;
+extern float g_breath_alpha;
+extern int g_target_count;
+extern float g_target_ground_pos[16][4];
+extern int g_target_hit_flags[16];
 
 extern void aqua_breath_ready_seq(W3Task *);
 
@@ -34,35 +34,35 @@ void aqua_breath_init_bone0b_seq(W3Task *t)
         rcefSetTargets(0xB, 0, 6, 1);
     }
     max_ang = 0.0f;
-    D_01B01AF4 = D_00313CB0.target_count;
-    D_01B01ADC = max_ang;
+    g_target_count = g_RcefMainCtx.target_count;
+    g_breath_distance = max_ang;
     base_ang = rcefTargetGetOriginAngle();
     v0[0] = max_ang;
     v0[1] = max_ang;
     v0[2] = max_ang;
     v0[3] = max_ang;
-    rcefGetChrElemPos(D_00313CB0.caster, 0xB, v0, v1);
-    for (i = 0; i < D_01B01AF4; i++) {
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0xB, v0, v1);
+    for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;
-        if (D_01B01ADC < dist) {
-            D_01B01ADC = dist;
-            D_01B01AE8 = (int)(dist / 3.0f);
-            D_01B01AE0 = rcefTargetGetHeight(i);
+        if (g_breath_distance < dist) {
+            g_breath_distance = dist;
+            g_breath_travel_frames = (int)(dist / 3.0f);
+            g_breath_height_delta = rcefTargetGetHeight(i);
         }
         max_ang = targetSpread(i, base_ang, max_ang);
-        rcefGetChrPosOptY0(D_00313CB0.targets[i], 0, D_01B01B00[i]);
+        rcefGetChrPosOptY0(g_RcefMainCtx.targets[i], 0, g_target_ground_pos[i]);
     }
     if (max_ang < 0.436332315f) {
         max_ang = 0.436332315f;
     }
-    D_01B01AD0[0] = base_ang;
-    D_01B01AD0[1] = base_ang - max_ang;
-    D_01B01AD0[2] = base_ang + max_ang;
-    D_01B01AF0 = 1.0f;
-    D_01B01AE4 = 0;
-    D_01B01AEC = 0;
-    memset(D_01B01C00, 0, 0x40);
+    g_sweep_angles[0] = base_ang;
+    g_sweep_angles[1] = base_ang - max_ang;
+    g_sweep_angles[2] = base_ang + max_ang;
+    g_breath_alpha = 1.0f;
+    g_breath_frame = 0;
+    g_cast_done = 0;
+    memset(g_target_hit_flags, 0, 0x40);
     rcefTaskSetSeq(t, aqua_breath_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

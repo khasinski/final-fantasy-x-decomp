@@ -32,26 +32,26 @@ extern void func_01B11220(void *);
 extern void func_01B11820(void *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
-extern void func_01B138D8(void *);
+extern void EgoChr_play_motion_thunk(void *);
 
-extern int D_01B00904;
-extern EgoVec D_01B00A20;
-extern EgoVec D_01B00A50;
-extern EgoStdMat D_01B00AB0;
-extern EgoNode D_01B00D10;
-extern EgoNode D_01B00D30;
-extern MotionNode_09208 D_01B070C0;
-extern EgoCam D_01B07100;
-extern TargetGroup D_01B07240;
-extern EgoVec D_01B08C00;
-extern BlurNode D_01B08CC0;
-extern EgoChr D_01B08EA0;
-extern SceneTranslation D_01B08FE0[2];
-extern EgoVec D_01B09080[10];
-extern EgoIVec D_01B09560[2];
-extern EgoStdMat D_01B095C0[8];
-extern u8 D_01B0B9D8[];
-extern float D_01B1E338;
+extern int g_caster_id;
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_precam_scene_root;
+extern EgoNode g_effect_root;
+extern MotionNode_09208 g_camera_arc_tracker;
+extern EgoCam g_ego_cam;
+extern TargetGroup g_target_group;
+extern EgoVec g_target_center;
+extern BlurNode g_camera_blur;
+extern EgoChr g_caster_ego_chr;
+extern SceneTranslation g_camera_offset_positions[2];
+extern EgoVec g_scene_vecs[10];
+extern EgoIVec g_scene_rots[2];
+extern EgoStdMat g_scene_mats[8];
+extern u8 g_caster_task[];
+extern float g_neg_zero;
 
 static __inline__ void call_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int unk0C, u8 flags)
 {
@@ -69,7 +69,7 @@ static __inline__ void call_chr_138d8(EgoChr *chr, s32 motion)
     struct { EgoChr *chr; s32 motion; } m;
     m.chr = chr;
     m.motion = motion;
-    func_01B138D8(&m);
+    EgoChr_play_motion_thunk(&m);
 }
 
 static __inline__ void call_blur_detach(BlurNode *blur)
@@ -102,21 +102,21 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     EgoFloat4 vector;
     EgoFloat4 unused[2];
     int count;
-    EgoIVec *casterRot = &D_01B09560[0];
-    EgoVec *position = &D_01B09080[9];
-    SceneTranslation *target = &D_01B08FE0[0];
-    EgoChr *caster = &D_01B08EA0;
-    EgoCam *camera = &D_01B07100;
-    BlurNode *blur = &D_01B08CC0;
-    TargetGroup *group = &D_01B07240;
-    MotionNode_09208 *motion = &D_01B070C0;
-    EgoIVec *rotation = &D_01B09560[1];
-    EgoVec *casterPos = &D_01B09080[4];
+    EgoIVec *casterRot = &g_scene_rots[0];
+    EgoVec *position = &g_scene_vecs[9];
+    SceneTranslation *target = &g_camera_offset_positions[0];
+    EgoChr *caster = &g_caster_ego_chr;
+    EgoCam *camera = &g_ego_cam;
+    BlurNode *blur = &g_camera_blur;
+    TargetGroup *group = &g_target_group;
+    MotionNode_09208 *motion = &g_camera_arc_tracker;
+    EgoIVec *rotation = &g_scene_rots[1];
+    EgoVec *casterPos = &g_scene_vecs[4];
     ThorsHammerCamWork *obj = call->context;
-    SceneTranslation *eye = &D_01B08FE0[1];
-    EgoStdMat *transform = &D_01B095C0[7];
-    EgoStdMat *casterMat = &D_01B095C0[6];
-    EgoVec *groupPos = &D_01B08C00;
+    SceneTranslation *eye = &g_camera_offset_positions[1];
+    EgoStdMat *transform = &g_scene_mats[7];
+    EgoStdMat *casterMat = &g_scene_mats[6];
+    EgoVec *groupPos = &g_target_center;
 
     switch (obj->state) {
     case 0:
@@ -128,20 +128,20 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         u8 *p;
         int i, j;
 
-        ego_chr_init(caster, &D_01B00D10, D_01B00904, 0);
-        ego_task_start_with_arg(D_01B0B9D8, caster);
-        ego_vec_init(casterPos, &D_01B00D10);
+        ego_chr_init(caster, &g_precam_scene_root, g_caster_id, 0);
+        ego_task_start_with_arg(g_caster_task, caster);
+        ego_vec_init(casterPos, &g_precam_scene_root);
         ego_chr_get_ground_pos(caster, &casterPos->v);
         casterPos->v.w = 1.0f;
-        ego_ivec_init(casterRot, &D_01B00D10);
+        ego_ivec_init(casterRot, &g_precam_scene_root);
         ego_chr_get_yaw16(caster, &casterRot->v);
-        ego_std_mat_init(casterMat, &D_01B00D10, &D_01B00AB0, casterPos, casterRot, &D_01B00A50);
+        ego_std_mat_init(casterMat, &g_precam_scene_root, &g_root_mat, casterPos, casterRot, &g_ego_unit_scale);
         call_chr_138d8(caster, 0xB8);
-        call_tgts_init(group, &D_01B00D10, D_01B00904, 0, 0);
+        call_tgts_init(group, &g_precam_scene_root, g_caster_id, 0, 0);
 
         p = MsGetBattleList(0x10, &count);
         for (i = 0; i < count; p++, i++) {
-            if (*p != D_01B00904) {
+            if (*p != g_caster_id) {
                 for (j = 0; j < group->count; j++) {
                     if (*p == group->targets[j].character.id) {
                         goto next_i; /* goto: search hit: continue outer loop from inner scan */
@@ -163,12 +163,12 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     }
     /* fallthrough */
     case 101:
-        ego_vec_init(position, &D_01B00D10);
+        ego_vec_init(position, &g_precam_scene_root);
         position->v.x = -10.0f;
         position->v.y = -18.0f;
-        position->v.z = D_01B1E338;
+        position->v.z = g_neg_zero;
         position->v.w = 1.0f;
-        ego_ivec_init(rotation, &D_01B00D10);
+        ego_ivec_init(rotation, &g_precam_scene_root);
 
         rotation->v.x = 0;
         if (MsGetBattleScene() == 0x024F000A) {
@@ -177,17 +177,17 @@ void thors_hammer_camera_task(EgoTaskCall *call)
             rotation->v.y = -0x2000;
         }
         rotation->v.z = 0;
-        ego_std_mat_init(transform, &D_01B00D10, casterMat, position, rotation, &D_01B00A50);
-        ego_rt_pos2_init(eye, &D_01B00D10, casterMat);
+        ego_std_mat_init(transform, &g_precam_scene_root, casterMat, position, rotation, &g_ego_unit_scale);
+        ego_rt_pos2_init(eye, &g_precam_scene_root, casterMat);
         eye->translation[0] = position->v.x;
         eye->translation[1] = position->v.y;
         eye->translation[2] = position->v.z;
-        ego_rt_pos2_init(target, &D_01B00D10, transform);
+        ego_rt_pos2_init(target, &g_precam_scene_root, transform);
 
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = -40.0f;
-        ego_cam_init(camera, &D_01B00D10, 600.0f);
+        ego_cam_init(camera, &g_precam_scene_root, 600.0f);
         ego_cam_set_target_damp(camera, 0.0f);
         ego_cam_set_eye_src(camera, &eye->node);
         ego_cam_set_target_src(camera, &target->node);
@@ -220,7 +220,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         }
         break;
     case 105:
-        ego_blur_init(blur, &D_01B00D30, &D_01B00A20, &D_01B00AB0);
+        ego_blur_init(blur, &g_effect_root, &g_root_pos, &g_root_mat);
         blur->fade.currentColor[0] = blur->fade.currentColor[1] = blur->fade.currentColor[2] = 128.0f;
         blur->fade.currentColor[3] = 96.0f;
         blur->fade.targetColor[0] = blur->fade.targetColor[1] = blur->fade.targetColor[2] = 128.0f;
@@ -364,7 +364,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         break;
     case 410:
         transform->order = 0;
-        eye->source = (ComponentTransformNode *)&D_01B00AB0;
+        eye->source = (ComponentTransformNode *)&g_root_mat;
         sceVu0CopyVector(eye->translation, &motion->position.v);
         position->v.x = 0.0f;
         position->v.y = -14.0f;
@@ -434,7 +434,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     case 402:
         motion->f34 += 13.0f;
         if (motion->flags & 1) {
-            eye->source = (ComponentTransformNode *)&D_01B00AB0;
+            eye->source = (ComponentTransformNode *)&g_root_mat;
             sceVu0CopyVector(eye->translation, &motion->position.v);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;

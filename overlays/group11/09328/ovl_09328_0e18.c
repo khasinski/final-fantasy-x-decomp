@@ -5,9 +5,9 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern P8Motion D_01B064B8;
-extern P8PppMgr D_01B06528;
-extern void *D_01B0656C;
+extern P8Motion g_caster_motion_seq;
+extern P8PppMgr g_particle_mgr;
+extern void *g_ppp_packet_buf;
 extern void effect_task_terminate_after_delay(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
@@ -23,14 +23,14 @@ extern s32 effect_target_get_chr_id(s32);
 void blitzball_rush_main_task(P8Task *s2)
 {
     EffectVec v;
-    s32 s1 = effect_motion_seq_update(&D_01B064B8);
+    s32 s1 = effect_motion_seq_update(&g_caster_motion_seq);
     s32 s0;
     s32 r;
 
     effect_target_get_pos(-1, &v, 0);
-    effect_vec_copy(D_01B064E0, &v);
-    s0 = effect_sound_seq_update(D_01B064E0);
-    r = particle_mgr_update(&D_01B06528, D_01B0656C);
+    effect_vec_copy(g_caster_sound_seq, &v);
+    s0 = effect_sound_seq_update(g_caster_sound_seq);
+    r = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     if (r == 1 && s1 == 1 && s0 == 1) {
         s2->arg.value = 3;
         s2->top->fn = effect_task_terminate_after_delay;
@@ -59,7 +59,7 @@ void blitzball_rush_ground_hit_cb(Flight *s0)
             if (obj != 0) {
                 u_long128 *out;
 
-                particle_mgr_start(&D_01B06528, obj, 0, 0, 0, 0, 0.12f);
+                particle_mgr_start(&g_particle_mgr, obj, 0, 0, 0, 0, 0.12f);
                 out = (u_long128 *)&obj->trans;
                 /* DEBT(ORDER): Compute the translation address before reloading the impact position. */
                 __asm__("" : "+r"(out));
@@ -76,7 +76,7 @@ void blitzball_rush_target_hit_cb(Flight *s1)
     P8PObj *s0 = particle_obj_pool_alloc();
 
     if (s0 != 0) {
-        particle_mgr_start(&D_01B06528, s0, 0, 0, 0, particle_apply_damage, 0.12f);
+        particle_mgr_start(&g_particle_mgr, s0, 0, 0, 0, particle_apply_damage, 0.12f);
         sceVu0CopyVector(&s0->trans, &s1->target);
         s0->param.chr = effect_target_get_chr_id(s1->index);
         shape_projectile_spawn_bounce_debris(s1);

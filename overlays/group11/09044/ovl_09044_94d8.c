@@ -133,7 +133,7 @@ extern u_long128 g_GsEnvInitPacket[];
 extern u32 g_OpDrawStats[];
 
 void *op_spr_alloc(s32 size);
-u32 func_002DA610(s32 a0, s32 a1);
+u32 sceGsSyncPath(s32 a0, s32 a1);
 float op_random(float a0);
 float op_deg_get(float *a0, float f0, float f1, float f2, float f3);
 void op_gs1_transfer(void);
@@ -173,9 +173,9 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
         setup->test_val = 0x3000DULL;
         setup->test_reg = 0x47ULL;
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     {
         void *v90p = &node_arg->v90;

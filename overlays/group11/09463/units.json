@@ -10,7 +10,7 @@
     "discovered_code_bytes": 56,
     "syms": {
       "effect_vibrate_stream_play": "0x01B036E0",
-      "g_c420": "0x01B0C420"
+      "g_effect_oef2_data": "0x01B0C420"
     },
     "cflags": [
       "-O2"
@@ -30,13 +30,13 @@
       "effect_target_set_shade_color": "0x01B025B0",
       "effect_motion_seq_end": "0x01B03170",
       "particle_mgr_update": "0x01B03E30",
-      "g_data_6450": "0x01B06450",
-      "g_data_6638": "0x01B06638",
-      "g_flags_6500": "0x01B06500",
+      "g_caster_path": "0x01B06450",
+      "g_particle_mgr": "0x01B06638",
+      "g_caster_path_flags": "0x01B06500",
       "effect_task_terminate_after_delay": "0x01B00960",
-      "g_ptr_67b4": "0x01B067B4",
-      "g_timer_6630": "0x01B06630",
-      "g_val_661c": "0x01B0661C"
+      "g_ppp_packet_buf": "0x01B067B4",
+      "g_detonation_timer": "0x01B06630",
+      "g_screen_fade_in_remaining": "0x01B0661C"
     },
     "cflags": [
       "-O2"
@@ -52,8 +52,8 @@
     "functions": 1,
     "discovered_code_bytes": 532,
     "syms": {
-      "D_01B06630": "0x01B06630",
-      "D_01B0C420": "0x01B0C420",
+      "g_detonation_timer": "0x01B06630",
+      "g_effect_oef2_data": "0x01B0C420",
       "func_001ACED8": "0x001ACED8",
       "func_002B3DB0": "0x002B3DB0",
       "func_002B3DF8": "0x002B3DF8",
@@ -77,21 +77,21 @@
     "functions": 1,
     "discovered_code_bytes": 932,
     "syms": {
-      "D_01B00040": "0x01B00040",
-      "D_01B004F0": "0x01B004F0",
-      "D_01B00508": "0x01B00508",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_explosion_sound_cmds": "0x01B004F0",
+      "g_caster_motion_cmds": "0x01B00508",
       "effect_apply_damage_all": "0x01B042F0",
-      "D_01B06450": "0x01B06450",
-      "D_01B06510": "0x01B06510",
-      "D_01B065B0": "0x01B065B0",
-      "D_01B06630": "0x01B06630",
-      "D_01B06634": "0x01B06634",
-      "D_01B06638": "0x01B06638",
-      "D_01B06680": "0x01B06680",
-      "D_01B067B0": "0x01B067B0",
-      "D_01B067B4": "0x01B067B4",
-      "D_01B0C420": "0x01B0C420",
-      "D_01B6A180": "0x01B6A180",
+      "g_caster_path": "0x01B06450",
+      "g_explosion_flash": "0x01B06510",
+      "g_screen_fades": "0x01B065B0",
+      "g_detonation_timer": "0x01B06630",
+      "g_shape_packet_buf": "0x01B06634",
+      "g_particle_mgr": "0x01B06638",
+      "g_explosion_particle": "0x01B06680",
+      "g_particle_heap_buf": "0x01B067B0",
+      "g_ppp_packet_buf": "0x01B067B4",
+      "g_effect_oef2_data": "0x01B0C420",
+      "g_work_mem": "0x01B6A180",
       "shape_draw_work_reset_packet": "0x01B00D28",
       "bomb_self_destruct_main_task": "0x01B00D58",
       "bomb_self_destruct_emit_embers_task": "0x01B00E20",

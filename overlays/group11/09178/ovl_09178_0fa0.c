@@ -8,7 +8,7 @@
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 
 
-extern int fn_ovl_0bd0(void);
+extern int drain_beam_get_damage_tier(void);
 
 void drain_beam_impact_burst(BeamWork *work)
 {
@@ -20,7 +20,7 @@ void drain_beam_impact_burst(BeamWork *work)
     P8PObj *ctx;
 
     effect_target_get_pos(-1, vec, 5);
-    switch (fn_ovl_0bd0()) {
+    switch (drain_beam_get_damage_tier()) {
         case 1:
             type = 2;
             count = 32;
@@ -36,7 +36,7 @@ void drain_beam_impact_burst(BeamWork *work)
     }
 
     ctx = &work->impact;
-    particle_mgr_start(&g_ovl_mgr, ctx, type, 0, 0, g_ovl_dat_4680, 0.06f);
+    particle_mgr_start(&g_ovl_mgr, ctx, type, 0, 0, particle_apply_damage, 0.06f);
     MMI_COPY_VEC_A3(ctx->trans.f, vec);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->param.chr = effect_target_get_chr_id(-1);

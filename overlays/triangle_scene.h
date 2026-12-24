@@ -47,9 +47,9 @@ typedef struct {
     s32 ready;
 } TriangleScene;
 
-extern MdcHdr *D_01B0A074;
-extern MdcHdr *D_01B0A078;
-extern TriangleScene *D_01B0A068;
+extern MdcHdr *g_caster_prop_mdc;
+extern MdcHdr *g_embedded_knife_mdc;
+extern TriangleScene *g_scene;
 SceneTask *effect_task_alloc(void (*callback)(SceneTask *));
 void effect_task_enqueue(SceneTask *);
 void effect_task_free(SceneTask *);

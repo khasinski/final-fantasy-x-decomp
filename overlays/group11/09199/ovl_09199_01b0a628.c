@@ -14,8 +14,8 @@ typedef struct {
     ObjA628 *obj;
 } MsgA628;
 
-extern void func_01B115E0(void *);
-extern void func_01B116C0(void *);
+extern void EgoChr_check_motion_thunk(void *);
+extern void EgoChr_play_motion_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 void ixion_thors_hammer_caster_task(MsgA628 *a0)
@@ -39,7 +39,7 @@ loop:
         break;
     case 11:
         m0[0] = s0->f1C;
-        func_01B115E0(m0);
+        EgoChr_check_motion_thunk(m0);
         if (m0[1] != 0) {
             s0->state = 20;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -50,7 +50,7 @@ loop:
             void **p = m1;
             m1[0] = s0->f1C;
             p[1] = (void *)0xB9;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
         }
         s0->state++;
         break;
@@ -61,13 +61,13 @@ loop:
             void **p = m1;
             m1[0] = s0->f1C;
             p[1] = (void *)0xBA;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
         }
         s0->state++;
         break;
     case 31:
         m1[0] = s0->f1C;
-        func_01B115E0(m1);
+        EgoChr_check_motion_thunk(m1);
         if (m1[1] != 0) {
             s0->state = 40;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -78,7 +78,7 @@ loop:
             void **p = m2;
             m2[0] = s0->f1C;
             p[1] = (void *)0xBB;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
         }
         s0->state++;
         break;
@@ -89,18 +89,18 @@ loop:
             void **p = m2;
             m2[0] = s0->f1C;
             p[1] = (void *)0xBE;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
         }
         s0->state++;
         break;
     case 51:
         m2[0] = s0->f1C;
-        func_01B115E0(m2);
+        EgoChr_check_motion_thunk(m2);
         if (m2[1] != 0) {
             void **p = m3;
             m3[0] = s0->f1C;
             p[1] = (void *)0xBC;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
             s0->state++;
         }
         break;
@@ -111,18 +111,18 @@ loop:
             void **p = m3;
             m3[0] = s0->f1C;
             p[1] = (void *)0xBD;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
         }
         s0->state++;
         break;
     case 61:
         m3[0] = s0->f1C;
-        func_01B115E0(m3);
+        EgoChr_check_motion_thunk(m3);
         if (m3[1] != 0) {
             void **p = m4;
             m4[0] = s0->f1C;
             p[1] = (void *)0xBC;
-            func_01B116C0(p);
+            EgoChr_play_motion_thunk(p);
             s0->state++;
         }
         break;

@@ -1,14 +1,14 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-extern Scene9642 *D_01B09148;
+extern Scene9642 *g_scene_work;
 
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void shiva_summon_short_fade_blur_in(void)
 {
-    u8 *p = (u8 *)D_01B09148;
+    u8 *p = (u8 *)g_scene_work;
     BlurTrack *blur;
 
     effect_screen_fade_gray_start((P8Fade *)(p + 0xB80), 1, 0, 1.0f, 0.5f);

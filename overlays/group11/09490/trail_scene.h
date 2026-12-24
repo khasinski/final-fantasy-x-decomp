@@ -6,8 +6,8 @@
 #include "animated_particle_slot.h"
 #include "vu0_overlay.h"
 
-extern TrailScene *D_01B0B398;
-extern P8PppMgr D_01B0B2D0;
+extern TrailScene *g_scene;
+extern P8PppMgr g_particle_mgr;
 
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_free(P8Task *);
@@ -17,7 +17,7 @@ int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 struct Chr;
 struct MdcHdr;
-extern struct MdcHdr *D_01B0B39C;
+extern struct MdcHdr *g_weapon_mdc;
 
 void reels_elem_spawn_fire_particles(float *);
 void reels_elem_spawn_ice_particles(float *);
@@ -42,7 +42,7 @@ void effect_target_get_pos(int, float *position, int);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 void particle_apply_damage(P8PObj *);
 
-extern AnimatedParticleSlot *D_01B10470;
+extern AnimatedParticleSlot *g_animated_particle_pool;
 void effect_color_flash_start(TrailFlash *, int);
 void effect_color_flash_task_gated(P8Task *);
 P8Task *animated_particle_pool_init(AnimatedParticleSlot *, int);

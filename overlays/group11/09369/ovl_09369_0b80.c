@@ -21,13 +21,13 @@ typedef struct {
 } Ovl09369Task;
 
 extern unsigned char g_ovl_buf[];
-extern unsigned char g_ovl_dat_0040[];
+extern unsigned char g_particle_prop_ops[];
 extern int g_ovl_cfg[];
-extern int g_ovl_5620;
-extern Ovl09369Fade g_ovl_fades[];
+extern int g_effect_id;
+extern Ovl09369Fade g_screen_fades[];
 extern P8PppMgr g_ovl_mgr;
-extern unsigned char *g_ovl_ptr_62d0;
-extern unsigned char *g_ovl_ptr_62d4;
+extern unsigned char *g_particle_heap_buf;
+extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_ovl_res[];
 
 extern void boss_flash_death_burst_task(void);
@@ -45,17 +45,17 @@ int boss_flash_death_scene_init(void) {
     Ovl09369Task *t;
 
     p = g_ovl_buf;
-    g_ovl_ptr_62d0 = p;
-    g_ovl_ptr_62d4 = p + 0x80000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x80000;
     g_ovl_cfg[0] = 20;
     g_ovl_cfg[1] = 0;
-    effect_targets_init_field(g_ovl_5620);
+    effect_targets_init_field(g_effect_id);
 
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x80000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x80000);
 
-    f = g_ovl_fades;
+    f = g_screen_fades;
     effect_screen_fade_gray_start(f, 1.0f, 0.5f, 64, 0);
     f->a0 = 128;
     f->b0 = 128;

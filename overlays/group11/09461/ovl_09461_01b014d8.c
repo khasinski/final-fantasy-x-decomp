@@ -4,8 +4,8 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern ShapeDrawParams D_01B00720;
-extern ScaledImpactParticle *D_01B06D68;
+extern ShapeDrawParams g_shape_draw_work;
+extern ScaledImpactParticle *g_scaled_impact_particle_pool;
 
 void effect_copy_screen_camera_mtx(float *, float *);
 void *op_shape_draw(void *, ShapeDrawParams *);
@@ -21,14 +21,14 @@ void stone_breath_particles_draw_task(P8Task *task) {
     s32 i;
     s32 active = 0;
 
-    e = D_01B06D68;
+    e = g_scaled_impact_particle_pool;
     effect_copy_screen_camera_mtx(mat40, mat80);
-    draw = &D_01B00720;
+    draw = &g_shape_draw_work;
     draw->matrix = matC0;
     draw->secondMatrix = mat100;
     sceVu0UnitMatrix(mat00);
 
-    for (i = 0; i < D_01B06D70; i++, e++) {
+    for (i = 0; i < g_scaled_impact_particle_pool_size; i++, e++) {
         float s;
         float *position;
         if (e->active == 0) {
@@ -111,5 +111,5 @@ void stone_breath_particles_draw_task(P8Task *task) {
         active++;
     }
 
-    D_01B06D74 = active;
+    g_scaled_impact_particle_active_count = active;
 }

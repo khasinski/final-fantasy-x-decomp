@@ -112,5 +112,5 @@ void scan_dma_blend_fb_offset(PktD930 *pkt, float alpha, float u0, float v0, flo
     ch->chcr.word |= 0x40;
     FlushCache(0);
     sceDmaSend(ch, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

@@ -7,8 +7,8 @@ typedef struct Ovl09351Cfg {
     s32 count;
 } Ovl09351Cfg;
 
-extern Ovl09351Cfg D_01B011F0;
-extern ParticleScene9351 *D_01B0E828;
+extern Ovl09351Cfg g_targets;
+extern ParticleScene9351 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
 extern s32 effect_motion_seq_update(P8Motion *);
@@ -27,7 +27,7 @@ void hellfire_targets_lift_task(P8Task *task) {
     float mat[16];
     float v0[4];
     float v1[4];
-    ParticleScene9351 *work = D_01B0E828;
+    ParticleScene9351 *work = g_scene_work;
     ParticleTarget *elem = work->targets;
     s32 allDone = 1;
     s32 i;
@@ -37,7 +37,7 @@ void hellfire_targets_lift_task(P8Task *task) {
     v0[1] = 0.0f;
     v0[3] = 0.0f;
 
-    for (i = 0; i < D_01B011F0.count; i++, elem++) {
+    for (i = 0; i < g_targets.count; i++, elem++) {
         if (effect_motion_seq_update(&elem->motion) == 0) {
             allDone = 0;
         }

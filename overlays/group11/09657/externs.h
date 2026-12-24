@@ -4,10 +4,10 @@
 #include "ego_init.h"
 
 /* Shared extern declarations for overlay container 09657. */
-extern EgoVec D_01B00A60;               /* scale 1 */
-extern EgoNode D_01B00D00;
-extern EgoNode D_01B00D20;
-extern EgoVec D_01B06E10;               /* center of the targets */
+extern EgoVec g_ego_unit_scale;               /* scale 1 */
+extern EgoNode g_scene_root;
+extern EgoNode g_precam_scene_root;
+extern EgoVec g_target_group_pos;               /* center of the targets */
 extern void EgoListItm_unlink(void *);
 
 #endif /* OVL_09657_EXTERNS_H */

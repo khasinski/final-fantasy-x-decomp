@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_01B07578(void *);
+extern void EgoVec_visit(void *);
 extern void ego_vec3_add(void *, void *, void *);
 
 typedef struct {
@@ -25,7 +25,7 @@ typedef struct {
 } Arg71D8;
 
 void EgoVecThrow_visit(register Arg71D8 *a0) {
-    func_01B07578(a0);
+    EgoVec_visit(a0);
     if (!(a0->unk04 & 1)) {
         return;
     }

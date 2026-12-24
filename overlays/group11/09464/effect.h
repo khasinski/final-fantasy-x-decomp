@@ -39,9 +39,9 @@ typedef struct {
     u8 pad828[0x20];
 } Work09464;
 
-extern EgoVec D_01B00A60;               /* position of the target */
-extern EgoVec D_01B00C70;               /* scale 2 */
-extern Work09464 D_01B00E90;
+extern EgoVec g_target_pos;               /* position of the target */
+extern EgoVec g_hit_effect_scale;               /* scale 2 */
+extern Work09464 g_seed_shot;
 void ronso_seed_cannon_shot_start(Work09464 *);
 
 #endif

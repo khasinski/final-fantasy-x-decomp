@@ -132,7 +132,7 @@ extern u_long128 g_OpMdGsEnvPacket[];
 extern u32 g_OpDrawStats[];
 
 void *op_spr_alloc(s32 size);
-u32 func_002DA610(s32 a0, s32 a1);
+u32 sceGsSyncPath(s32 a0, s32 a1);
 void op_mul_m(void *dst, void *a, void *b);
 void op_gs1_transfer(void);
 void op_spr_free(s32 size);
@@ -174,9 +174,9 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
         setup->alpha_hi = sub->bC3;
         setup->alpha_reg = 0x42ULL;
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     {
         u_long128 q3 = t_ce0[3];

@@ -22,7 +22,7 @@ typedef struct {
     void *unk14;
 } Arg6FE0;
 
-void EgoVecThrow_init(register Arg6FE0 *a0) {
+void EgoVecThrow_init_base(register Arg6FE0 *a0) {
     Sub6FE0 *p0;
     Sub6FE0 *p1;
     float m[16] __attribute__((aligned(16)));

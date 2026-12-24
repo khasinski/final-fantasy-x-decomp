@@ -17,7 +17,7 @@ typedef struct {
     int w1F20;
 } Ovl09494Work_09494_2320;
 
-extern Ovl09494Work_09494_2320 *D_01B0A310;
+extern Ovl09494Work_09494_2320 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
@@ -25,7 +25,7 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 void blitz_ace_uw_ascend_start(void)
 {
     Vec4 off;
-    Ovl09494Work_09494_2320 *w = D_01B0A310;
+    Ovl09494Work_09494_2320 *w = g_scene_work;
 
     copy_vec(&w->v1C30, &w->v1BA0);
     copy_vec(&w->v1C40, &w->v1BA0);

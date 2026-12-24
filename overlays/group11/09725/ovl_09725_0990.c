@@ -4,17 +4,17 @@
 /* 09725 unique init function (632 B). */
 
 extern u8 g_heap_base[];
-extern u8 *g_ptr_5090;
-extern u8 *g_ptr_63e0;
-extern u8 *g_ptr_63e4;
-extern P8PppMgr g_work_5098;
-extern P8PObj g_obj_50e0[16];
+extern u8 *g_env_tri_packet_buf;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_hit_particles[16];
 extern Oef2Hdr g_res_data;
-extern u8 g_hdr_40[];
-extern ScriptSlotCallback g_tbl_478[];
-extern P8SeqCmd g_tbl_540[];
-extern P8Targets g_tbl_590;
-extern P8Fade g_fade_5010[2];
+extern u8 g_particle_prop_ops[];
+extern ScriptSlotCallback g_hit_slot_callbacks[];
+extern P8SeqCmd g_hit_sound_cmds[];
+extern P8Targets g_targets;
+extern P8Fade g_screen_fades[2];
 extern void blizzaga_uw_draw_ice_cb(struct ScriptWork *, int);
 extern void effect_env_tri_particles_task_slow(P8Task *);
 extern void particle_apply_damage(P8PObj *);
@@ -42,18 +42,18 @@ int icefall_uw_scene_init(void)
     int delay = 0;
     float heading;
 
-    g_ptr_63e0 = heap;
-    g_ptr_63e4 = heap + 0x40000;
-    g_ptr_5090 = heap + 0x120000;
-    mgr = &g_work_5098;
+    g_particle_heap_buf = heap;
+    g_ppp_packet_buf = heap + 0x40000;
+    g_env_tri_packet_buf = heap + 0x120000;
+    mgr = &g_particle_mgr;
     mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    particle_mgr_init(mgr, g_hdr_40, g_ptr_63e0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_targets_pick_weighted_hits(order);
-    obj = g_obj_50e0;
+    obj = g_hit_particles;
     heading = effect_target_get_yaw(-1);
-    g_tbl_478[30] = blizzaga_uw_draw_ice_cb;
+    g_hit_slot_callbacks[30] = blizzaga_uw_draw_ice_cb;
 
-    for (i = 0; i < g_tbl_590.total; i++) {
+    for (i = 0; i < g_targets.total; i++) {
         int slot = order[i];
         float scale = (op_random_p(0.2f) + 1.0f) * 0.3f;
         P8HitSound *hit;
@@ -64,17 +64,17 @@ int icefall_uw_scene_init(void)
         obj->rot.v.y = heading;
         obj->param.chr = effect_target_get_chr_id(slot);
         hit = (P8HitSound *)(heap + 0x200000) + i;
-        effect_sound_seq_init(&hit->sound, &g_res_data, g_tbl_540);
+        effect_sound_seq_init(&hit->sound, &g_res_data, g_hit_sound_cmds);
         obj->attachment = &hit->sound;
-        obj->slotCallbacks = g_tbl_478;
+        obj->slotCallbacks = g_hit_slot_callbacks;
         obj++;
     }
 
     vu0_env_tri_set_rot(0.0f, 0.0f);
-    effect_screen_fade_gray_start(g_fade_5010, 1.0f, 0.33f, 8, 0);
-    g_fade_5010[0].end[2] = 0.45f;
-    effect_screen_fade_gray_start(&g_fade_5010[1], 0.33f, 1.0f, 0x10, delay + 0x14);
-    g_fade_5010[1].start[2] = 0.45f;
+    effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.33f, 8, 0);
+    g_screen_fades[0].end[2] = 0.45f;
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.33f, 1.0f, 0x10, delay + 0x14);
+    g_screen_fades[1].start[2] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(effect_env_tri_particles_task_slow));
     return 0;
