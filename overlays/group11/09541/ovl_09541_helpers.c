@@ -1,7 +1,4 @@
-/* EE battle-effect overlay 09541: byte-exact C.
- * .text 0x01B00C78..0x01B01448.
- * Shared vector/matrix, particle scene, and timed callback helpers.
- */
+/* Overlay 09541: vector and matrix helpers, the compiled-out debug output, and the ring of timed effects. */
 #include "timed_effect.h"
 
 #include "ovl_vec_helpers.h"
