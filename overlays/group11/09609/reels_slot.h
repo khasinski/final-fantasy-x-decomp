@@ -5,6 +5,11 @@
 
 /* The slot machine of Wakka's overdrives. One group of three reels runs after the other, up to four groups. */
 
+/* A reel on the screen, in points */
+#define REEL_WIDTH 55
+#define REEL_HEIGHT 105
+#define REEL_SYMBOL_HEIGHT 35
+
 /* Symbols on a reel, from top to bottom. */
 typedef struct {
     s32 count;
