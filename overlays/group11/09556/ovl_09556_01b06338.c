@@ -23,13 +23,13 @@ void EgoMovMat_init(RazziaSpanInit *args)
     horizontal = args->horizontal;
     n->base.mA0[1].z = 0.0f;
     n->base.mA0[1].w = 0.0f;
-    n->base.u120.rot.z = 0;
-    n->base.u120.rot.y = 0;
-    n->base.u120.rot.x = 0;
+    n->base.rot.z = 0;
+    n->base.rot.y = 0;
+    n->base.rot.x = 0;
     n->base.n0 = start;
     n->base.n1 = &g_root_rot;
     n->base.n2 = width;
-    n->base.u120.p.parent = &g_root_mat;
+    n->base.parent = &g_root_mat;
     n->horizontal = horizontal;
     n->blend = 1.0f;
     n->base.mA0[1].y = 1.0f;

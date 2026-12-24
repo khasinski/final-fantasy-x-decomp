@@ -28,7 +28,7 @@ void OVL_9617_FUNC(EgoIter *visit)
     EgoIter m3;
     void *tailArg;
     EgoMovMat *mat = (EgoMovMat *)visit->cur;
-    EgoStdMat *parent = mat->base.u120.p.parent;
+    EgoStdMat *parent = mat->base.parent;
 
     EgoVisitChildren(visit);
     if (!(visit->done & 1)) {
@@ -84,7 +84,7 @@ void OVL_9617_FUNC(EgoIter *visit)
         sceVu0ApplyMatrix(&mat->position, mat0, &mat->base.mA0[3]);
         sceVu0ScaleVector(&mat->position, &mat->position, mat->scaleFactor);
         mat->position.w = 1.0f;
-        mat->base.u120.p.parent = mat->newParent;
+        mat->base.parent = mat->newParent;
         EGO_MOV_MAT_MOVING(mat) = 0;
     }
 

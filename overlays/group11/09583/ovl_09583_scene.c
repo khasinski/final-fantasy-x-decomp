@@ -4,25 +4,15 @@
  * Particle scene shell ("tt_scene"): ppp part start/run/free, a small timed-callback ring
  * (24-byte entries, 8-byte slots) and debug-print stubs.
  */
+#include "particle_scene_setup.h"
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_runtime.h"
 
-#include "ovl_resident.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
-extern u8 *g_particle_heap_buf;
-extern u8 *g_ppp_packet_buf;
-extern int g_effect_id;
-extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern TtRing g_s1_tt_scene;
 extern TtEnt g_s1_effect_timeline[];
-extern T6_PrOps g_particle_prop_ops[];
-extern u8 g_effect_oef2_data[];
-extern u8 g_work_mem[];
 extern char g_msg_op_effect_init[];
 
 extern void *g_pppPacketPtr;
@@ -33,24 +23,10 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 extern TtRing g_s2_tt_scene;
 extern TtEnt g_s2_effect_timeline[];
 
-int evrae_pyreflies_init(int a)
+int evrae_pyreflies_init(int effectId)
 {
-    u8 *base;
-    HeapCfg *c;
-
     effect_debug_log(g_msg_op_effect_init);
-    base = g_work_mem;
-    g_particle_heap_buf = base;
-    g_ppp_packet_buf = base + 0x80000;
-    g_effect_id = a;
-    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
-    op_oef2_set2(g_effect_oef2);
-    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
-    _pppInitData(g_particle_cfg, g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    c = g_particle_cfg;
-    BindParticleResources(&g_particle_heap_mgr, c);
+    SetupSceneParticles(effectId);
     timed_effect_ring_init(&g_s1_tt_scene, g_s1_effect_timeline, 2);
     timed_effect_ring_init(&g_s2_tt_scene, g_s2_effect_timeline, 1);
     return 1;

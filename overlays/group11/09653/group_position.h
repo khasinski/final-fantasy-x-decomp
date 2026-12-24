@@ -21,9 +21,4 @@ typedef struct {
     TargetGroup *group;
 } GroupPositionInit;
 
-extern GroupPosition D_01B06E00;
-extern EgoNode D_01B00D20;
-extern SceneVectorNode D_01B00A60;
-extern SceneRotationNode D_01B07760[2];
-
 #endif
