@@ -35,7 +35,7 @@ extern s32 g_CdReadFuncsMode;
 extern char g_HddProductPassPathFmt[];
 extern char g_HddFileCheckInMsg[];
 extern char g_HddFileCheckOutMsg[];
-extern s32 *g_HddModuleSectorCounts __asm__("g_CdDecodeWork+4"); /* DEBT(TYPE): a variable of its own without a symbol; as a member of g_CdDecodeWork hdd_head_init is 6 off */
+extern s32 *g_HddModuleSectorCounts; /* size in sectors of every module file */
 extern s32 g_HddWallNextProgress;
 extern s32 g_HddWallFrameIndex;
 extern int g_HddProgressFrame;

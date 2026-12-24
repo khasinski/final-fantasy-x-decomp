@@ -27,6 +27,7 @@ D_0069bbf8 = 0x0069BBF8;
 /* Projection work backing view starts inside an existing BSS allocation. */
 D_00600110 = 0x00600110;
 g_TOBtlHelpMesHeight = 0x0069247a;
+g_HddModuleSectorCounts = 0x0057cb84;
 g_HddWallNextProgress = 0x0057cb88;
 g_HddWallFrameIndex = 0x0057cb8c;
 errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the end */
