@@ -1320,13 +1320,19 @@ static inline void vu0_scale_basis_vf9(void *dst, const void *src, const void *s
 /* out = (length of v.xyz, v.y * v.y, v.z * v.z, v.w): callers only use x ($vf9/$vf10).
  * VU0_LENGTH_XYZ_TO is the
  * macro form, for pointers in variables tied to a hard register (an inline function would copy them to another one).
- * VU0_LENGTH_XYZ_TO_V0 also names $v0 as scratch, which the original block does not use but evidently declared. */
+ * VU0_LENGTH_XYZ_TO_V0 also names $v0 as scratch, which the original block does not use but evidently declared.
+ * It writes 16 bytes at out, but has no "memory" clobber, as in the original: there gcc keeps the result of the first
+ * block in $f0 over the next two, which write new lengths to the same address, and never loads it again:
+ *   pppDrawMdlInfDraw     load 0x273DB0, blocks store at 0x273DD8 and 0x273E00, $f0 stored at 0x273DDC and 0x273E20
+ *   pppDrawMdlCameraDraw  load 0x275790, blocks store at 0x2757BC and 0x2757E8, $f0 stored at 0x2757C0 and 0x2757F8
+ * So C that reads out again after a second block with the same out sees the first length on the EE. All users were
+ * looked at for this: they read out once, use the first length openly, or have a comment (and HOST_ONLY where it matters). */
 #if VU0_ASM
 #define VU0_LENGTH_XYZ_TO_INSNS(out, v) \
     "lqc2 $vf10, 0(" v ")\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\tvaddx.y $vf9, $vf9, $vf9x\n\t" \
     "vaddy.z $vf9, $vf9, $vf9y\n\tvsqrt Q, $vf9z\n\tvwaitq\n\tvaddq.x $vf10, $vf0, Q\n\tsqc2 $vf10, 0(" out ")"
 #define VU0_LENGTH_XYZ_TO(out, v) __asm__ volatile(VU0_LENGTH_XYZ_TO_INSNS("%1", "%0") : : "r"(v), "r"(out) : "memory")
-#define VU0_LENGTH_XYZ_TO_V0(out, v) __asm__ volatile(VU0_LENGTH_XYZ_TO_INSNS("%0", "%1") : : "r"(out), "r"(v) : "$2", "memory")
+#define VU0_LENGTH_XYZ_TO_V0(out, v) __asm__ volatile(VU0_LENGTH_XYZ_TO_INSNS("%0", "%1") : : "r"(out), "r"(v) : "$2")
 #else
 #define VU0_LENGTH_XYZ_TO(out, v) vu0_length_xyz_to(out, v)
 #define VU0_LENGTH_XYZ_TO_V0(out, v) vu0_length_xyz_to(out, v)

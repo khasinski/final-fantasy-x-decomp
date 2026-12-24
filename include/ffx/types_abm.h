@@ -434,7 +434,7 @@ struct T6_PrDef {
 /* Objects of a class are contiguous in the manager list. */
 struct T6_PrCls {
     T6_PrDef *def;
-    ScriptWork *first;
+    struct ScriptWork *first;
     s32 spawnTime;
     u16 count;
     u8 callbackIndex;

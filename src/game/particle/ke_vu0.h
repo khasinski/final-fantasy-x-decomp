@@ -205,10 +205,11 @@ VU0_CHECK_OFFSET(KeStrip, clip, 0x38);
                      : \
                      : "r"(bp) \
                      : "memory")
+/* No "memory" clobber: the blocks write no memory, and the original does not load s->cur again after them. */
 #define KE_STRIP_LOAD_FIRST(cur) \
-    __asm__ volatile("lqc2 $vf11, 0(%0)" : : "r"(cur) : "memory")
+    __asm__ volatile("lqc2 $vf11, 0(%0)" : : "r"(cur))
 #define KE_STRIP_LOAD_SECOND(cur) \
-    __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(cur) : "memory")
+    __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(cur))
 #define KE_STRIP_START(s, tags) \
     __asm__ volatile("ori      $2, $0, 0x8000\n" \
                      "ctc2.ni  $2, $vi5\n" \
