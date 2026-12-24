@@ -283,7 +283,6 @@ CASES.update({n: call(n, k) for k, names in {
 CASES.update({
     "RC_VEC3_SCALE_F": ("Ippf", "RC_VEC3_SCALE_F(a1, a2, a3, a0);"),
     "RC_VEC3_ADD_VF31": ("ppp", "RC_VEC3_ADD_VF31(a1, a2); VU0_SQC2_NR(31, 0, a0);"),
-    "RC_CLIP_NEXT": ("Ipp", "vu0_clip_begin(a1); RC_CLIP_NEXT(a2, a0); RC_CLIP_NEXT(a2, a0); a0 &= 0x3F;"),
     "VU0_LOAD_MATRIX_ROWS_NM": ("pp", "VU0_LOAD_MATRIX_ROWS_NM(a1); yi_transform_triangle(a0);"),
     "yi_transform_point": ("pp", "yi_load_point_matrix(a1); yi_transform_point(a0);"),
     "yi rgb to hsv": ("mpppp", "VU0_LOAD_VF1_I(a4, a4); YI_RGB_TO_HSV(a0, a1, a2, a3, 0, 0, 0);"),

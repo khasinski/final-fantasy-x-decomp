@@ -58,19 +58,6 @@
 #define RC_VEC3_ADD_VF31(a, b) (vu0_regs.vf[31] = vu0m_addv(vu0m_load(a), vu0m_load(b), 3))
 #endif
 
-/* RC_CLIP_NEXT(v, flags): flags = clip tests of m * *v++, with m from vu0_clip_begin (bits as in VU0_CLIP_NEXT; on the PS2 the
- * bits above 5 hold the three tests before). */
-#if VU0_ASM
-#define RC_CLIP_NEXT(v, flags) \
-    __asm__ volatile( \
-        "lqc2 $vf8, 0(%2)\n\taddi %0, %0, 0x10\n\tvmulax.xyzw ACC, $vf4, $vf8x\n\tvmadday.xyzw ACC, $vf5, $vf8y\n\t" \
-        "vmaddaz.xyzw ACC, $vf6, $vf8z\n\tvmaddw.xyzw $vf9, $vf7, $vf8w\n\tvclipw.xyz $vf9, $vf9w\n\t" \
-        "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2.ni %1, $vi18" \
-        : "+r"(v), "=r"(flags) : "r"(v) : "memory")
-#else
-#define RC_CLIP_NEXT(v, flags) ((flags) = vu0m_clip_flags(&vu0_regs.vf[4], v), (v) = (void *)((u8 *)(v) + 16))
-#endif
-
 /* Inline function forms of the same operations. With an array element as argument the PS2 compiler adds index and base in the other
  * order than for the macros, which is what most of the rcfx code has. */
 static inline void rc_vec4_copy(void *dst, const void *src) { VU0_COPY_VEC_VF31(dst, src); }
