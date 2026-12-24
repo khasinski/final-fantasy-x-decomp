@@ -9,6 +9,7 @@ typedef struct EgoChrDraw {
     int situation;
 } EgoChrDraw;
 
+/* Both visits call Ch_DrawMainSituation with jal. The unused draw result is inferred. */
 static inline int draw_situation(EgoShortVisit *visit)
 {
     EgoVisitShortChildren(visit);

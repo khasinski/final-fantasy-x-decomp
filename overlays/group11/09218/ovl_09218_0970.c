@@ -225,13 +225,8 @@ void shade_breath_attach_mouth_cb(OvlCtxSmall *a0)
     mat[3][2] = 3.0f;
     effect_target_get_bone_mtx_unscaled(-1, 21, a0->mat80);
     sceVu0MulMatrix(a0->mat80, a0->mat80, mat);
-    {
-        Vec4 *dst = &a0->pos;
-        Vec4 *src = (Vec4 *)a0->mat80[3];
-        /* DEBT(REG): Keep two in $3 to avoid an extra move. */
-        MMI_COPY_VEC_A3(dst, src);
-        a0->b126 = 2;
-    }
+    MMI_COPY_VEC_A3(&a0->pos, (Vec4 *)a0->mat80[3]);
+    a0->b126 = 2;
 }
 
 void shade_breath_attach_ground_cb(OvlCtxSmall *a0)

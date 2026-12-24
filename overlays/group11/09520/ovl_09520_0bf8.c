@@ -5,25 +5,10 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0xC4];
-    float fC4;
-    u8 padC8[0x08];
-    Vec4 pos;
-    float fE0;
-    float fE4;
-    float fE8;
-    u8 padEC[0x44];
-} Ovl09520Ctx;
-
-typedef struct {
-    s32 w00;
-    s32 w04;
-} Cfg808;
 
 extern u8 g_particle_prop_ops[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern Cfg808 g_targets;
+extern P8Targets g_targets;
 extern void effect_task_terminate_after_delay(P8Task *);
 extern s32 g_effect_id;
 extern P8Motion g_caster_motion_seq;
@@ -31,7 +16,7 @@ extern P8Fade g_screen_fades[];
 extern u8 *g_caster_hsv_palette;
 extern s32 g_hsv_fade_frames_left;
 extern P8PppMgr g_particle_mgr;
-extern Ovl09520Ctx g_caster_particles[];
+extern P8PObj g_caster_particles[];
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
@@ -64,7 +49,7 @@ int sin_death_scene_init(void)
     u8 *p = g_work_mem;
     u8 *res;
     P8PppMgr *mgr;
-    Ovl09520Ctx *ctx;
+    P8PObj *ctx;
     Vec4 pos;
     float f20;
     void *chr;
@@ -72,8 +57,8 @@ int sin_death_scene_init(void)
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
     g_caster_hsv_palette = p + 0x140000;
-    g_targets.w00 = 20;
-    g_targets.w04 = 0;
+    g_targets.chr = 20;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
     res = g_effect_oef2_data;
@@ -85,25 +70,25 @@ int sin_death_scene_init(void)
 
     ctx = &g_caster_particles[2];
     particle_mgr_start(mgr, ctx, 0.4f, 2, 0, 0, 0);
-    MMI_COPY_VEC_A3(&ctx->pos, &pos);
-    ctx->fC4 = f20;
-    ctx->fE8 = -14.0f;
+    MMI_COPY_VEC_A3(&ctx->trans, &pos);
+    ctx->rot.v.y = f20;
+    ctx->offset.v.z = -14.0f;
 
     ctx = &g_caster_particles[0];
     particle_mgr_start(mgr, ctx, 0.4f, 0, 30, 0, 0);
-    MMI_COPY_VEC_A3(&ctx->pos, &pos);
-    ctx->fC4 = f20;
+    MMI_COPY_VEC_A3(&ctx->trans, &pos);
+    ctx->rot.v.y = f20;
 
     ctx = &g_caster_particles[3];
     particle_mgr_start(mgr, ctx, 1.5f, 3, 150, 0, 0);
-    MMI_COPY_VEC_A3(&ctx->pos, &pos);
-    ctx->fC4 = f20;
-    ctx->pos.y += 40.0f;
+    MMI_COPY_VEC_A3(&ctx->trans, &pos);
+    ctx->rot.v.y = f20;
+    ctx->trans.v.y += 40.0f;
 
     ctx = &g_caster_particles[1];
     particle_mgr_start(mgr, ctx, 0.6f, 1, 300, 0, 0);
-    MMI_COPY_VEC_A3(&ctx->pos, &pos);
-    ctx->fC4 = f20;
+    MMI_COPY_VEC_A3(&ctx->trans, &pos);
+    ctx->rot.v.y = f20;
 
     chr = effect_target_get_handle(-1);
     Ch_ClutCreate(chr);

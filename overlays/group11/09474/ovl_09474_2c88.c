@@ -1,16 +1,7 @@
 #include "mdc_draw.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0xAD0];
-    float model[4][4];
-    u8 padB10[0xC0];
-    float lightPositions[4][4], lightColors[4][4];
-    u8 padC50[0x288];
-    s32 fadeFrames;
-} FadeWork;
-
-extern FadeWork *g_scene;
+#include "yojimbo_scene.h"
 extern MdcHdr *g_yuna_mdc;
 
 extern void effect_target_set_texture_base(s32, s32, s32);
@@ -22,7 +13,7 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     float m0[16];
     float m1[16];
     float m2[16];
-    FadeWork *ctx = g_scene;
+    YojimboWork *w = g_scene;
     void *h;
     float (*mat_ptr)[4];
 
@@ -31,11 +22,11 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     Ch_TextureLoadImage(h, -1);
     Ch_TextureLoadClut(h, -1);
 
-    if (ctx->fadeFrames > 0) {
-        ctx->fadeFrames -= 1;
+    if (w->yunaFadeFrames > 0) {
+        w->yunaFadeFrames -= 1;
     }
 
-    mat_ptr = ctx->model;
+    mat_ptr = &w->yunaMatrix.r[0].f;
     draw.flags = 0x5C;
     draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 0x44;
@@ -62,8 +53,8 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     draw.clear48 = 0.0f;
     {
         int d = 100;
-        draw.baseLevel = (ctx->fadeFrames * 64 + (d - ctx->fadeFrames) * 128) / d;
-        draw.lightLevel = (ctx->fadeFrames * 64) / 100;
+        draw.baseLevel = (w->yunaFadeFrames * 64 + (d - w->yunaFadeFrames) * 128) / d;
+        draw.lightLevel = (w->yunaFadeFrames * 64) / 100;
     }
 
     effect_copy_screen_camera_mtx(m1, m2);
@@ -71,8 +62,8 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     sceVu0MulMatrix(m0, m1, m0);
 
     draw.matrix = m0;
-    draw.lightColors = ctx->lightColors;
-    draw.lightPositions = ctx->lightPositions;
+    draw.lightColors = w->lightColors;
+    draw.lightPositions = w->lightPositions;
     draw.localMatrix = mat_ptr;
 
     op1_mdc_draw(g_yuna_mdc, mdcRequest(&draw), mat_ptr, m2, m1);

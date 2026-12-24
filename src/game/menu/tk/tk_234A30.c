@@ -457,10 +457,10 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
     box.rect[1] += g_TkMenuConfigRowPos[1];
     box.rect[2] = g_TkMenuConfigRowRect[2];
     box.rect[3] = g_TkMenuConfigRowRect[3];
-    box.x08 = g_TkMenuConfigPlateColorA;
-    box.x0C = g_TkMenuConfigPlateColorB;
-    box.x10 = 0xD8;
-    box.x14 = 0xD9;
+    box.color0 = g_TkMenuConfigPlateColorA;
+    box.color1 = g_TkMenuConfigPlateColorB;
+    box.shapeLeft = 0xD8;
+    box.shapeRight = 0xD9;
     TkMn2DrawCommonWindow(&box);
     dim = cfg->enabled == 0;
     for (i = 0; i < cfg->count; i++) {

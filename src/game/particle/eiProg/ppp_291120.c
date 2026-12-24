@@ -394,8 +394,8 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
@@ -445,8 +445,8 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     draw.x0A = 0;
     draw.drawId = param->drawId;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
@@ -512,8 +512,8 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
@@ -594,76 +594,76 @@ typedef struct ShapeLightEvent {
 
 void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *param, T6_PrEnt *ctx)
 {
-    ShapeDrawWork shapeWork;
-    V2Vec4 col;
+    ShapeDrawWork work;
+    V2Vec4 sum;
     ParticleFrameCursor *w = SLOT_WORK(ParticleFrameCursor, base, ctx, 0);
-    ParticleLightColor *colSrc = SLOT_WORK(ParticleLightColor, base, ctx, 1);
-    ShapeAnimation *hdr;
-    ShapeFrame *key;
+    ParticleLightColor *color = SLOT_WORK(ParticleLightColor, base, ctx, 1);
+    DISC_WORD(ShapeAnimation) *entry;
+    ShapeAnimation *anim;
+    ShapeFrame *frame;
+    OpShapePacket *shape;
 
     if (param->shape == 0xFFFF) {
         return;
     }
+    if (param->lights.levels.classIndex != SCRIPT_CLASS_NONE) {
+        LightLevels *p = scriptWorkRef(&param->lights.levels);
+        u8 light = (u32)(p->light.value * 128.0);
+        u8 ambient = (u32)(p->base.value * 128.0);
+        int value;
 
-    {
-        u32 idx = param->lights.levels.classIndex;
-        if (idx != SCRIPT_CLASS_NONE) {
-            LightLevels *ref = scriptWorkRef(&param->lights.levels);
-            u32 lightLevel = (u8)(u32)(ref->light.value * 128.0);
-            u32 baseLevel = (u8)(u32)(ref->base.value * 128.0);
-            s32 c;
-            T6_ColMgr *mng;
-
-            col.q = 0;
-            pppNeiPointLightAdd(base, &param->lights.light[0], col.f);
-            pppNeiPointLightAdd(base, &param->lights.light[1], col.f);
-            pppNeiPointLightAdd(base, &param->lights.light[2], col.f);
-            pppNeiPointLightAdd(base, &param->lights.light[3], col.f);
-
-            mng = ppvMng;
-            c = ((colSrc->channel[0] * (s32)baseLevel) >> 7) + (s32)col.f[0] * (s32)lightLevel;
-            if (c > 0x7FFF) c = 0x7FFF;
-            SHAPE_RGBA(shapeWork.draw)[0] = (c * mng->scale[0]) >> 19;
-            c = ((colSrc->channel[1] * (s32)baseLevel) >> 7) + (s32)col.f[1] * (s32)lightLevel;
-            if (c > 0x7FFF) c = 0x7FFF;
-            SHAPE_RGBA(shapeWork.draw)[1] = (c * mng->scale[1]) >> 19;
-            c = ((colSrc->channel[2] * (s32)baseLevel) >> 7) + (s32)col.f[2] * (s32)lightLevel;
-            if (c > 0x7FFF) c = 0x7FFF;
-            SHAPE_RGBA(shapeWork.draw)[2] = (c * mng->scale[2]) >> 19;
-            c = ((colSrc->channel[3] * (s32)baseLevel) >> 7) + (s32)col.f[3] * (s32)lightLevel;
-            if (c > 0x7FFF) c = 0x7FFF;
-            SHAPE_RGBA(shapeWork.draw)[3] = (c * mng->scale[3]) >> 19;
-        } else {
-            MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), colSrc, ppvMng->scale);
+        sum.q = 0;
+        pppNeiPointLightAdd(base, &param->lights.light[0], sum.f);
+        pppNeiPointLightAdd(base, &param->lights.light[1], sum.f);
+        pppNeiPointLightAdd(base, &param->lights.light[2], sum.f);
+        pppNeiPointLightAdd(base, &param->lights.light[3], sum.f);
+        value = ((color->channel[0] * ambient) >> 7) + (s32)sum.f[0] * light;
+        if (value > 0x7FFF) {
+            value = 0x7FFF;
         }
+        SHAPE_RGBA(work.draw)[0] = (value * ppvMng->scale[0]) >> 19;
+        value = ((color->channel[1] * ambient) >> 7) + (s32)sum.f[1] * light;
+        if (value > 0x7FFF) {
+            value = 0x7FFF;
+        }
+        SHAPE_RGBA(work.draw)[1] = (value * ppvMng->scale[1]) >> 19;
+        value = ((color->channel[2] * ambient) >> 7) + (s32)sum.f[2] * light;
+        if (value > 0x7FFF) {
+            value = 0x7FFF;
+        }
+        SHAPE_RGBA(work.draw)[2] = (value * ppvMng->scale[2]) >> 19;
+        value = ((color->channel[3] * ambient) >> 7) + (s32)sum.f[3] * light;
+        if (value > 0x7FFF) {
+            value = 0x7FFF;
+        }
+        SHAPE_RGBA(work.draw)[3] = (value * ppvMng->scale[3]) >> 19;
+    } else {
+        MMI_MUL_COLOR(SHAPE_RGBA(work.draw), color, ppvMng->scale);
     }
-
-    {
-        DISC_WORD(ShapeAnimation) *entry = g_PppCurrentHeapMgr->tbl + param->shape;
-        s32 ofs;
-        shapeWork.draw.field18 = 0;
-        *(u64 *)&shapeWork.draw.params = 0; /* DEBT(CAST): preserve the single doubleword clear after the matrix store. */
-        shapeWork.draw.matrix = shapeWork.draw.secondMatrix = base->m50;
-        shapeWork.draw.flags = 0x80;
-        hdr = DISC_PTR(ShapeAnimation, *entry);
-        key = &hdr->frames[w->frame.word];
-        ofs = key->offset;
-        shapeWork.draw.packet = g_pppPacketPtr;
-        g_pppPacketPtr = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
-    }
+    entry = &g_PppCurrentHeapMgr->tbl[param->shape];
+    *(u64 *)&work.draw.params = 0; /* DEBT(CAST): clear all four parameters with one doubleword store. */
+    work.draw.secondMatrix = base->m50;
+    work.draw.matrix = base->m50;
+    work.draw.flags = 0x80;
+    work.draw.field18 = 0;
+    anim = DISC_PTR(ShapeAnimation, *entry);
+    frame = &anim->frames[w->frame.word];
+    shape = shapePacketAt(anim, frame->offset);
+    work.draw.packet = g_pppPacketPtr;
+    g_pppPacketPtr = op_shape_draw(shape, &work.draw);
     if (g_pppUpdatePaused == 0) {
         w->elapsed += param->step;
-        if (w->elapsed >= key->duration) {
-            u16 prev;
-            w->elapsed -= key->duration;
-            prev = w->frame.word;
-            w->frame.word++;
-            if (w->frame.word >= hdr->packetCount) {
-                if (key->flags & 0x80) {
+        if (w->elapsed >= frame->duration) {
+            u16 old = w->frame.word;
+
+            w->elapsed -= (u16)frame->duration;
+            w->frame.word = old + 1;
+            if (w->frame.word >= anim->packetCount) {
+                if (frame->flags & 0x80) {
                     w->frame.word = 0;
                     w->elapsed = 0;
                 } else {
-                    w->frame.word = prev;
+                    w->frame.word = old;
                     w->elapsed = 0;
                 }
             }

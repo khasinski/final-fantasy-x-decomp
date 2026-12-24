@@ -1,12 +1,10 @@
-#include "common.h"
+#include "scene.h"
 
-extern int g_camera_keyframe, g_camera_keyframe_frames, g_camera_keyframe_index;
 void scene_camera_frame_reset(void);
-int scene_camera_apply_keyframe(int);
 
-void scene_camera_seq_start(int a)
+void scene_camera_seq_start(CameraKeyframe *keys)
 {
-    g_camera_keyframe = a;
+    g_camera_keyframe = keys;
     scene_camera_frame_reset();
     g_camera_keyframe_frames = 0;
     g_camera_keyframe_index = 0;

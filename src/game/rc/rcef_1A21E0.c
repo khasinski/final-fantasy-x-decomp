@@ -332,9 +332,8 @@ float rcefTargetGetHeight(s32 arg0) {
 
 void rcefGetTargetCenter(float *dst)
 {
-    /* DEBT(ORDER): delay slot of jr $ra */
-    VU0_COPY_VEC_VF31(dst, g_RcefTargetCenter);
-    MIPS_NOP();
+    VU0_LQC2(31, 0, g_RcefTargetCenter);
+    VU0_SQC2_NR(31, 0, dst);
 }
 
 int rcefIsBattle(void)
@@ -440,22 +439,20 @@ void rcefBindEffDrawOff(Chr *arg0) {
 
 void rcefScaleMatrix100(float *matrix)
 {
-    u32 scale = 0x42C80000; /* 100.0f */
+    float scale = 100.0f;
 
     RC_VEC3_SCALE_INPLACE(matrix, scale);
     RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
     RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
 void rcefScaleMatrix001(float *matrix)
 {
     float scale = 0.01f;
 
-    RC_VEC3_SCALE(matrix, matrix, scale);
-    RC_VEC3_SCALE(matrix + 4, matrix + 4, scale);
-    RC_VEC3_SCALE(matrix + 8, matrix + 8, scale);
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+    RC_VEC3_SCALE_INPLACE(matrix, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
 }
 
 void rcMat4fSetScale001(float *p) {
@@ -915,8 +912,6 @@ void rcefCalcChrElemRotBaseMatrix(int id, int elem, float *dst, float *in)
 
 void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float ang)
 {
-    float *in_r = in;
-    float *m0_r;
     float v0[4];
     float v1[4];
     float v2[4];
@@ -928,16 +923,15 @@ void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float 
     Chr *c;
     float k;
     int ki;
-    register float *q __asm__("$16");
+    float *q;
     float *p;
 
     c = rcefGetChrHandle(id);
     sceVu0UnitMatrix(m4);
-    VU0_COPY_VEC_VF31(v0, in_r);
+    VU0_COPY_VEC_VF31(v0, in);
     rcefVecToField(v0);
     v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
-    m0_r = m0;
-    op_rt_m_yxz(m0_r, m4, v0, v2);
+    op_rt_m_yxz(m0, m4, v0, v2);
     v0[0] = v0[2] = v0[3] = 0.0f;
     v0[1] = ang;
     rcefVecToField(v0);
@@ -951,12 +945,11 @@ void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float 
     sceVu0ApplyMatrix(v1, m1, q);
     VU0_SUB_XYZ_VF31_INPLACE(v1, q);
     sceVu0UnitMatrix(m3);
-    q = m3 + 12;
-    MsGetChrPos(id, q);
-    VU0_SUB_XYZ_VF31_INPLACE(q, v1);
+    MsGetChrPos(id, m3 + 12);
+    VU0_SUB_XYZ_VF31_INPLACE(m3 + 12, v1);
     rcMat4fSetScale001(dst);
     sceVu0MulMatrix(dst, m2, dst);
-    sceVu0MulMatrix(dst, m0_r, dst);
+    sceVu0MulMatrix(dst, m0, dst);
     m2[12] = -m2[12];
     m2[13] = -m2[13];
     m2[14] = -m2[14];

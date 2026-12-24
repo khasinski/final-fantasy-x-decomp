@@ -12,7 +12,6 @@ extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
-extern void func_01B11980(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoListItm_unlink(void *);

@@ -1,52 +1,11 @@
 #include "common.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
-#include "externs.h"
-static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-typedef struct {
-    s32 unk0;
-    s32 count;
-} Cnt2258_09436_2258;
-
-extern Cnt2258_09436_2258 g_targets;
+#include "scene.h"
 
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_apply_damage(s32, s32);
-
-typedef struct {
-    float mat00[12];
-    float vec30[4];
-    float mat40[12];
-    float vec70[4];
-    float unk80;
-    float unk84;
-    float unk88;
-    float unk8C;
-    float unk90;
-    float unk94;
-    float unk98;
-    float unk9C;
-    float unkA0;
-    float unkA4;
-    float unkA8;
-    float unkAC;
-    float unkB0;
-    float unkB4;
-    float unkB8;
-    float unkBC;
-    float unkC0;
-    float unkC4;
-    float unkC8;
-    float unkCC;
-    s32 unkD0;
-    s32 unkD4;
-    s32 unkD8;
-    s32 unkDC;
-} Item2258_09436_2258;
 
 static inline float lerp_ang(float a, float b, float t) {
     float r = a * (1.0f - t) + b * t;
@@ -60,36 +19,36 @@ static inline float lerp_ang(float a, float b, float t) {
 
 void energy_rain_targets_knockback_task(void) {
     float mat[16];
-    Item2258_09436_2258 *it = (Item2258_09436_2258 *)(g_scene_work + 0x4D20);
+    EnergyRainTarget *it = g_scene_work->targets;
     s32 i;
 
     for (i = 0; i < g_targets.count; i++, it++) {
-        if (it->unkD0 > 0) {
-            it->unkD0--;
-            if (it->unkDC == 1) {
+        if (it->frames > 0) {
+            it->frames--;
+            if (it->jumps == 1) {
                 float t;
 
-                it->unkB4 += it->unkC4;
-                it->vec30[1] += it->unkB4;
-                if (it->vec30[1] > it->unkA4) {
-                    it->vec30[1] = it->unkA4;
+                it->velocity.f[1] += it->acceleration.f[1];
+                it->start.r[3].f[1] += it->velocity.f[1];
+                if (it->start.r[3].f[1] > it->ground.f[1]) {
+                    it->start.r[3].f[1] = it->ground.f[1];
                 }
 
-                t = (float)it->unkD0 / (float)it->unkD4;
-                it->unk80 = lerp_ang(it->unk90, 0.0f, t);
-                it->unk84 = lerp_ang(it->unk94, 0.0f, t);
-                it->unk88 = lerp_ang(it->unk98, 0.0f, t);
+                t = (float)it->frames / (float)it->duration;
+                it->angle.f[0] = lerp_ang(it->spin.f[0], 0.0f, t);
+                it->angle.f[1] = lerp_ang(it->spin.f[1], 0.0f, t);
+                it->angle.f[2] = lerp_ang(it->spin.f[2], 0.0f, t);
 
-                if (it->unkD8 == 1) {
+                if (it->turns == 1) {
                     sceVu0UnitMatrix(mat);
-                    sceVu0RotMatrixZ(mat, mat, it->unk88);
-                    sceVu0RotMatrixX(mat, mat, it->unk80);
-                    sceVu0RotMatrixY(mat, mat, it->unk84);
-                    sceVu0MulMatrix(it->mat40, it->mat00, mat);
+                    sceVu0RotMatrixZ(mat, mat, it->angle.f[2]);
+                    sceVu0RotMatrixX(mat, mat, it->angle.f[0]);
+                    sceVu0RotMatrixY(mat, mat, it->angle.f[1]);
+                    sceVu0MulMatrix(&it->matrix, &it->start, mat);
                 }
-                copy_vec(it->vec70, it->vec30);
+                copy_vec(it->matrix.r[3].f, it->start.r[3].f);
             }
-            if (it->unkD0 == 0) {
+            if (it->frames == 0) {
                 effect_target_set_org_mtx(i, 0);
                 effect_apply_damage(effect_target_get_chr_id(i), 0);
             }

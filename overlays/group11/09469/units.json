@@ -15,19 +15,17 @@
       "EgoBgVal_start_fade": "0x01B07988",
       "EgoBgVal_start_fade_with_threshold": "0x01B07A68",
       "EgoListItm_unlink": "0x01B0C850",
-      "fn_sys_1aced8": "0x001ACED8",
-      "fn_sys_1bb3f0": "0x001BB3F0",
-      "fn_sys_1cdd38": "0x001CDD38",
-      "fn_sys_1ce1a8": "0x001CE1A8",
-      "fn_sys_1ce2f0": "0x001CE2F0",
+      "frnd": "0x001ACED8",
+      "MsGetDamageInfo": "0x001BB3F0",
+      "MsEffectPlayEndMotion": "0x001CDD38",
+      "MsEffectCheckMotion": "0x001CE1A8",
+      "MsEffectEndMotion": "0x001CE2F0",
       "g_scene_root": "0x01B00968",
       "g_effect_root": "0x01B00988",
       "g_bg_light": "0x01B009B0",
       "g_target_group": "0x01B00A70",
-      "g_ovl_ptr_630": "0x01B00590",
-      "g_ovl_ptr_634": "0x01B00594",
-      "g_ovl_ptr_658": "0x01B00590",
-      "g_ovl_ptr_65c": "0x01B00594"
+      "g_effect_id": "0x01B00590",
+      "g_caster_id": "0x01B00594"
     },
     "cflags": [
       "-O2"
@@ -44,19 +42,17 @@
           "EgoBgVal_start_fade": "0x01B07988",
           "EgoBgVal_start_fade_with_threshold": "0x01B07A68",
           "EgoListItm_unlink": "0x01B0C850",
-          "fn_sys_1aced8": "0x001ACED8",
-          "fn_sys_1bb3f0": "0x001BB3F0",
-          "fn_sys_1cdd38": "0x001CDD38",
-          "fn_sys_1ce1a8": "0x001CE1A8",
-          "fn_sys_1ce2f0": "0x001CE2F0",
+          "frnd": "0x001ACED8",
+          "MsGetDamageInfo": "0x001BB3F0",
+          "MsEffectPlayEndMotion": "0x001CDD38",
+          "MsEffectCheckMotion": "0x001CE1A8",
+          "MsEffectEndMotion": "0x001CE2F0",
           "g_scene_root": "0x01B00968",
           "g_effect_root": "0x01B00988",
           "g_bg_light": "0x01B009B0",
           "g_target_group": "0x01B00A70",
-          "g_ovl_ptr_630": "0x01B00590",
-          "g_ovl_ptr_634": "0x01B00594",
-          "g_ovl_ptr_658": "0x01B00590",
-          "g_ovl_ptr_65c": "0x01B00594"
+          "g_effect_id": "0x01B00590",
+          "g_caster_id": "0x01B00594"
         }
       }
     ]

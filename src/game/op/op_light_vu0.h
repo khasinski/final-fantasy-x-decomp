@@ -1161,7 +1161,7 @@ static inline void opMdLight4Matrix(void *output, const void *input, const void 
 static inline void OP_MD_LIGHT_NORMALS_FFX(const OmdH *omd, const OpMdDrawReq *req, const ModelRenderScratch *scratch, const u8 *w)
 {
     Vu0Vec color[4], row[4], fxColor[4], fxRow[4];
-    const Vu0Vec *in = (const Vu0Vec *)req->geometry.vectors.normals;
+    const Vu0Vec *in = (const Vu0Vec *)req->geometry.normals;
     Vu0Vec *out = (Vu0Vec *)scratch->normals;
     float level = req->baseLevel / 128.0f;
     int i;
@@ -1194,7 +1194,7 @@ static inline void OP_MD_POINT_LIGHT_FFX_FOG(const OmdH *omd, const OpMdDrawReq 
                                              const u8 *vna)
 {
     const float *curve = (const float *)&g_OpFogParam + 4;
-    const Vu0Vec *points = (const Vu0Vec *)req->geometry.vectors.points, *normals = (const Vu0Vec *)req->geometry.vectors.normals;
+    const Vu0Vec *points = (const Vu0Vec *)req->geometry.points, *normals = (const Vu0Vec *)req->geometry.normals;
     struct { Vu0Vec pos; float unused[3]; s32 fog; } *vertex = (void *)scratch->vertices;
     Vu0Vec *out = (Vu0Vec *)scratch->normals;
     const u16 *list = (const u16 *)vna;
@@ -1248,7 +1248,7 @@ static inline Vu0Vec opMdPackedVector(const s16 *v, int frac)
 static inline void opMdPointLight(const OmdH *omd, const OpMdDrawReq *req, const ModelRenderScratch *scratch, int packed)
 {
     const Vu0Vec *projection = &vu0_regs.vf[16], *color = &vu0_regs.vf[20], *light = &vu0_regs.vf[24], *local = &vu0_regs.vf[28];
-    const u8 *points = (const u8 *)req->geometry.tables.points, *normals = req->geometry.tables.normals;
+    const u8 *points = (const u8 *)req->geometry.points, *normals = req->geometry.normals;
     Vu0Vec *vertex = (Vu0Vec *)scratch->vertices, *out = (Vu0Vec *)scratch->normals;
     Vu0Vec axis[3];
     float baseLevel = req->baseLevel / 128.0f, lightLevel = req->lightLevel / 128.0f;
@@ -1286,7 +1286,7 @@ static inline void opMdPointLight(const OmdH *omd, const OpMdDrawReq *req, const
 
 static inline void OP_MD_REFLECT_UV(const OmdH *omd, const OpMdDrawReq *req, void *uv, s32 w, s32 h)
 {
-    const Vu0Vec *points = (const Vu0Vec *)req->geometry.vectors.points, *normals = (const Vu0Vec *)req->geometry.vectors.normals;
+    const Vu0Vec *points = (const Vu0Vec *)req->geometry.points, *normals = (const Vu0Vec *)req->geometry.normals;
     const u16 *list = omd->vna != 0 ? (const u16 *)((const u8 *)omd + omd->vna + 0x10) : 0;
     Vu0Vec *out = uv;
     Vu0Vec axis[4], shift[4];

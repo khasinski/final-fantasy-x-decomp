@@ -100,8 +100,8 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = g_pppPacketPtr;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.specular = 0;
     draw.x40 = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
@@ -205,8 +205,8 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = mat0;
     draw.packet = g_pppPacketPtr;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.specular = 0;
     draw.x40 = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
