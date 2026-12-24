@@ -46,7 +46,7 @@ extern int g_TOBtlWinFrameColor0;
 extern int g_TOBtlWinFrameColor1;
 void TOMkpMenuIcon(int x, int y, int icon);
 void TOMkpMesValueType(int digits, int value, int x, int y, int clut);
-void TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int page);
+void TOMkpScrollBar(int x, int y, int w, int h, int total, int page, int pos);
 int MsGetCommandMP(int owner, BattleActionData *ent);
 int TOCheckBtlCommandUse(int owner, int item);
 
@@ -183,8 +183,8 @@ extern s8 g_TOMovieMessageEnable;
 extern s8 g_TOMovieMessageFlagB;
 extern s8 g_TOMovieMessageFlagC;
 extern void *g_TOMovieMsgImageBuf;
-void TOClearMessageSlot(int i);
-void TOSetMessageWindowMode(s32 v);
+void TOClearMessageSlot(int id);
+void TOSetMessageWindowMode(s32 mode);
 
 extern char g_TONumberQueueFmt[];
 
@@ -192,7 +192,7 @@ int TOMkpPlainDrawRegs(void); /* no return value */
 
 void MsGetChrTargetPos(int id, s32 *x, s32 *y);
 void TOMkpSetEnvWindowSheet(void);
-void TOMakePktShapeCursor(int kind, int x, int y);
+void TOMakePktShapeCursor(int mode, int x, int y);
 
 void TOMkpSetEnvSubFont(void);
 

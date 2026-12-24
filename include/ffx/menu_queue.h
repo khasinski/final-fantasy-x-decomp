@@ -216,13 +216,13 @@ void *TOAdpSetEnvScreenScissor(void *list);
 
 void *TOAdpSetEnvSubFont(void *list);
 
-void *TOAdpIconSpriteTriple(void *list, int a, int b);
+void *TOAdpIconSpriteTriple(void *list, int x, int y);
 
-void *TOAddPktMenuIcon(void *list, int a, int b, u8 c);
+void *TOAddPktMenuIcon(void *list, int x, int y, u8 icon);
 
-void *TOAdpBtlIcon(void *list, int a, int b, int c);
+void *TOAdpBtlIcon(void *list, int icon, int x, int y);
 
-void *TOAdpButtonIcon(void *list, int a, int b, int c);
+void *TOAdpButtonIcon(void *list, int id, int x, int y);
 
 void *TOAddPktBaseMesFontPlain(void *list, void *text, int x, int y);
 
@@ -232,7 +232,7 @@ void *TOAdpValueFontSRight(void *list, int value, int x, int y, int clut);
 
 void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1);
 
-void *TOAddPktMenuWeaponNameIcon(void *list, int a, int b, int c, int d);
+void *TOAddPktMenuWeaponNameIcon(void *list, int id, int x, int y, int clut);
 
 void *TOAddPktMesValue(void *list, int value, int x, int y, int clut);
 
@@ -264,7 +264,7 @@ void *TOAdpValueFontMClutRight(void *list, int value, int x, int y, int clut);
 
 void *TOAdpValueFont3d80(void *list, int value, int x, int y, int clut);
 
-void *TODrawUIPicture(void *list, int a, int b, int c, int d);
+void *TODrawUIPicture(void *list, int x, int y, int c0, int c1);
 
 void *TOAddPktMesValueType(void *list, int digits, int value, int x, int y, int clut);
 
@@ -276,21 +276,21 @@ void *TOAddPktBaseMesFontLClut(void *list, int id, void *text, int x, int y, int
 
 void *TOAddPktMesFont1612Grey(void *list, u8 *text, int x, int y, int clut, int inter);
 
-void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpFaceSprite(void *list, int id, int x, int y, int r, int g, int b, int a);
 
-void *TOAdpFacePlySmnSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpFacePlySmnSprite(void *list, int id, int x, int y, int r, int g, int b, int a);
 
 void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h);
 
-void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBtlIconRGBA(void *list, int icon, int x, int y, u8 r, u8 g, u8 b, u8 a);
 
 void *TOAdpBlackBarXYW(void *list, int a, int b, int c, int d, int e, int f, u8 g);
 
 void *TOAddPktBaseMesFontLClutAlpha(void *list, int id, void *text, int x, int y, int clut, int alpha);
 
-void *TOAdpBtlDamageNumRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBtlDamageNumRGBA(void *list, int digit, int x, int y, u8 r, u8 g, u8 b, u8 a);
 
-void *TOAdpShapePartIndexXYWHC2(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpShapePartIndexXYWHC2(void *list, int id, int x, int y, int w, int h, int c0, int c1);
 
 extern Task *g_TOMenuWorldMapTask;
 
@@ -330,13 +330,13 @@ void TOInitWindowCallBack(MenuSlot *window);
 
 s32 TOWinGrowRightEnd(MenuSlot *window);
 
-void *TOAdpCursorFlipRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpCursorFlipRGBA(void *list, int x, int y, int flip, u8 r, u8 g, u8 b, u8 a);
 
-void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBarCaps(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a);
 
-void *TOAdpThreePartBarH18RGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpThreePartBarH18RGBA(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a);
 
-void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpButtonIconRGBA(void *list, int id, int x, int y, u8 r, u8 g, u8 b, u8 a);
 
 extern MenuShapeBank g_TOShapeBank0;
 
@@ -462,9 +462,9 @@ extern s32 g_TkMenuSummonCmdCount;
 
 extern R4Ptrs *g_TOMessageWindows[];
 
-void TOOpenWindow(int i);
+void TOOpenWindow(int id);
 
-void TOOpenMessage(int i);
+void TOOpenMessage(int id);
 
 extern char g_TODapsBuf[]; /* text with inline control codes (8 = locate), built by to_20E8A0.c */
 

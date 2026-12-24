@@ -95,8 +95,8 @@ extern DmaChannel *g_TODmaChannel;
 
 s8 Native_70cf_btlGetReverbe(void);
 float Native_70f0_btlGetCameraCount(void);
-u8 *TOGetFontImageAdrs(int i);
-u8 *TOGetFontWidthTblAdrs(int i);
+u8 *TOGetFontImageAdrs(int font);
+u8 *TOGetFontWidthTblAdrs(int font);
 void TODrawFontStringEx(u8 *text, s16 x, s16 y, int clut);
 void TODrawFontString(u8 *text, s16 x, s16 y);
 void TOBtlHideSimpleHelpMes(int index);
@@ -134,15 +134,15 @@ void TODapsString(char *s);
 void TOBtlSetLimitTimerDuration(float seconds);
 
 float TOEaseOutSquare(int step, int count);
-void TOSetMessageArea(int i, int x, int y, int w, int h);
-void TOSetWindowRect(int i, int x, int y, int w, int h);
+void TOSetMessageArea(int id, int x, int y, int w, int h);
+void TOSetWindowRect(int id, int x, int y, int w, int h);
 int TOGetInternationalBaseDicType(void);
 u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *track, u8 *root, int position, s32 *commands, int savePrevious);
 void TOBtlSetTargetCallback(BattleMenuWindow *window);
 int TOWaitBtlWinStart(BattleMenuWindow *window);
 void TOBtlInitSimpleHelpMes(int index);
 void TOMkpButtonIconCode(u8 *s, int x, int y);
-int TOIsMessageStatus3Pressed(int a);
+int TOIsMessageStatus3Pressed(int id);
 
 int TOOpenBtlWinTarget(BattleMenuWindow *window);
 int TOWaitBtlWinMain(BattleMenuWindow *window);
@@ -184,10 +184,10 @@ u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *track, int op, int savePrevious)
 int Native_710e_btlGetWakkaLimitSkill(void);
 void *TOAddPktBaseMesFontPlain(void *list, void *text, int x, int y);
 void TOMkpMenuIconCommandName(int id, int x, int y, int clut);
-int TOControlWindow(int i);
+int TOControlWindow(int id);
 extern u8 g_TkMenuSceneOpLengthTable[];
 
-void *TOAddPktMenuIconRGBA(void *list, int a, int b, u8 c, u8 d, u8 e, u8 f, u8 g);
+void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, u8 a);
 void *TOAddPktBaseMesFontRGBA(void *list, void *text, int x, int y, int clut, int r, int g, int b, int a);
 void *TOAdpStrFontMCode(void *list, u8 *text, int x, int y, int clut, int r, int g, int b, int a);
 void TOMkpStrFontMCode(u8 *text, int x, int y);
@@ -199,7 +199,7 @@ void *TODrawFont3d80String(void *list, char *text, int x, int y, int clut, int r
 void TOMkpFont3d80String(char *text, int x, int y);
 void *TODrawFont3d80SmallString(void *list, char *text, int x, int y, int clut, int r, int g, int b, int a);
 void TOMkpFont3d80SmallString(char *text, int x, int y);
-void TOMkpShapeXYC2(int a, int b, int c, int d, int e);
+void TOMkpShapeXYC2(int id, int x, int y, int c0, int c1);
 void TOMkpStrFontMCodeColour(u8 *text, int x, int y, int clut);
 void TOMkpStrFontMCodeAlpha(u8 *text, int x, int y, int clut, int alpha);
 void TOMkpStrFontM(char *text, int x, int y, int clut);
@@ -208,7 +208,7 @@ void TOMkpFont3d80StringColour(char *text, int x, int y, int clut);
 void TOMkpFont3d80StringAlpha(char *text, int x, int y, int clut, int alpha);
 void TOMkpFont3d80SmallStringColour(char *text, int x, int y, int clut);
 void TOMkpFont3d80SmallStringAlpha(char *text, int x, int y, int clut, int alpha);
-void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
+void TOMkpShapeXYWHC2(int id, int x, int y, int w, int h, int c0, int c1);
 void TOMkpBaseMesFontRGBA(void *text, int x, int y, int clut, int r, int g, int b, int a);
 void TOMkpStrFontMCodeRGBA(u8 *text, int x, int y, int clut, int r, int g, int b, int a);
 void TOMkpStrFontMRGBA(char *text, int x, int y, int clut, int r, int g, int b, int a);
@@ -231,7 +231,7 @@ extern const WindowCallbacks g_TOWindowCallbacks[13];
 extern u8 g_TOBtlLuluLimitThresholdTbl[];
 void TOSeqClearSlots(void);
 void TOSeqInitParam(void);
-int TOControlMessage(int i);
+int TOControlMessage(int id);
 
 u16 *TOGetSaveWindow(int chr, int kind, s32 *out);
 void TOSeqInitScene(int bank);
@@ -326,14 +326,14 @@ extern BattleTargetSelection toTarget __attribute__((aligned(8)));
 extern BattleTargetSelection g_TOBtlSavedTargetSelection __attribute__((aligned(8)));
 extern s8 g_BtlActionDepth;
 int TOCheckBtlCommandTarget(int owner, int commandId);
-void *TOAdpShapePair(void *list, int a, int b, int c, int d, int e, u32 f, u32 g);
+void *TOAdpShapePair(void *list, int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void *TOAdpMenuSheetCell(void *list, int cell, int x, int y, u32 color);
 extern s32 g_TOSwapEnvMenuState;
 extern s32 g_TOSwapEnvMenuLanguage;
 extern s32 g_TOSwapEnvMenuDone;
 
 
-void TOMkpShapeXY(int a, int b, int c);
+void TOMkpShapeXY(int id, int x, int y);
 int TOGetFFXVideoMode(void);
 s32 _TOInitMessageWaitNormal(TOMsgWindow *win);
 
@@ -378,7 +378,7 @@ typedef struct BattleDamageGlyph {
 
 extern BattleDamageGlyph g_TOBtlDamageGlyphs[64];
 extern s16 g_TOBtlDamageGlyphCount;
-void TOValueToMesFontL(int a, void *out, int c);
+void TOValueToMesFontL(int value, void *out, int width);
 
 int MsSetCommonEffect7(int id, int b, int c);
 int MsSetCommonEffect8(int id, int b, int c);

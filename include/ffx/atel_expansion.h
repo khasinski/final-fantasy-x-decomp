@@ -113,7 +113,7 @@ void EtBindDefault_setBit13(void);
 void EtBindDefault_setBit12(void);
 
 void AbmapBuildInitialSave(void *p);
-void TOSwapInternationalEnvInit(int v);
+void TOSwapInternationalEnvInit(int english);
 int TOSwapInternationalEnvExec(void);
 void TkSetMessageSpeed(int a, float f);
 int TkGetAsiaMode(void);

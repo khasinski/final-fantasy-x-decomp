@@ -64,12 +64,12 @@ void TkMenuDrawSp3(int x, int y, int id);
 extern MenuPos g_TkMn2MainPlatePos;
 extern int g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1;
 extern s16 g_TkMn2MainPlateHeight;
-void TOMenuDrawYesNoWindow(Task *t);
+void TOMenuDrawYesNoWindow(Task *window);
 void MenuSelList_DrawRow(Task *t, int x, int y, int idx, int mode);
 void MenuItem_DrawRow(Task *t, int x, int y, int index, int mode);
-void MenuSubCmd_DrawItems(Task *o);
+void MenuSubCmd_DrawItems(Task *window);
 void TOMenuCtrlYesNoWindow(Task *window);
-void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
+void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int clut);
 extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* separate variables: TOSeqGetRect and TOSeqGetPoint fill them one by one */
 extern int g_TOHelpWinColor0, g_TOHelpWinColor1, g_TOHelpPlateColor0, g_TOHelpPlateColor1;
 void *TOMenuDrawChrStatusPlate(void *list, int chr, int x, int y);

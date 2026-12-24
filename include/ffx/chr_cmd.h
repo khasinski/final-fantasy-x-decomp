@@ -53,7 +53,7 @@ extern s32 g_SgCameraFrameCount;
 extern float g_SgCameraDistance;
 extern float g_SgCameraDistanceTarget;
 
-s32 TOGetMessageInputValue(s32 v);
+s32 TOGetMessageInputValue(s32 id);
 s32 Math_AngleTo15Bits(float v);
 s32 Math_AngleTo12Bits(float v);
 float Math_AngleFrom15Bits(int a);

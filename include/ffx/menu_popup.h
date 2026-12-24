@@ -31,7 +31,7 @@ void TOBtlMemoryCursorPos(void);
 void TOBtlCloseHelpWin(void);
 extern char g_MsRandCheckDebugFmt[];
 
-void TOMakePktShapeCursor(int kind, int x, int y);
+void TOMakePktShapeCursor(int mode, int x, int y);
 
 void TOMoveEntry(int entry, int x, int y, int width);
 void TOMoveWindowEntry(int entry, int x, int y, int width);
@@ -73,7 +73,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *code);
 int TOGetChangeMacroWordCount(int id, u8 *code);
 
 void TOSetMessageFunc(int id, int func);
-void TOGetControlPadStatus(int i);
+void TOGetControlPadStatus(int id);
 
 typedef struct BattleMessagePopup {
     s16 state;
@@ -125,7 +125,7 @@ int MenuStatus_DrawPage(int x, int y, int chr, int mode, s32 *slideRatio, s32 *s
 void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int openRatio);
 s16 TkMn2GetStatusBG(void);
 int TkMn2DrawStatusBG(int ratio, int mode);
-void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int a, int b, int c, int d);
+void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
 extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;
@@ -149,11 +149,11 @@ extern FlagRec g_TkMenuLimitWindowPlate;
 extern s16 g_TkMenuSelListScrollBarRect[];
 extern s16 g_TkMenuLimitFrameRect[];
 int MsGetSameTarget(int a, int b, int c, int d);
-struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
-struct TOMsgWindow *_TOGetMessageStructAdrs(s32 idx);
-struct MessageInput *_TOGetSelectStructAdrs(s32 idx);
+struct MenuSlot *TOGetWindowStructAdrs(s32 id);
+struct TOMsgWindow *_TOGetMessageStructAdrs(s32 id);
+struct MessageInput *_TOGetSelectStructAdrs(s32 id);
 
-void TOInitMessage(int i);
+void TOInitMessage(int id);
 
 void BtlEnd_AddAP(int id, int amount, int index);
 extern char g_TkMn2GillSeqPosGilshape2[];

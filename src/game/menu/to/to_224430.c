@@ -6,17 +6,20 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/menu_layout.h"
+#include "ffx/op_pad.h"
+#include "ffx/gs_psm.h"
 #include "ffx/globals.h"
 
-void TkMenuCtrlWorldMap(Task *o)
+void TkMenuCtrlWorldMap(Task *window)
 {
-    s32 *state = &o->control.step;
-    u16 trig;
+    s32 *state = &window->control.step;
+    u16 trigger;
 
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
-    trig = TOMenuGetControlPadTrg();
-    switch (o->control.step) {
+    trigger = TOMenuGetControlPadTrg();
+    switch (window->control.step) {
     case 0:
         *state = 1;
         break;
@@ -31,7 +34,7 @@ void TkMenuCtrlWorldMap(Task *o)
         break;
     case 3:
         if (TODVDFileReadPoll() == 0) {
-            TOTransImageHL((void *)0x800000, 0x3800, 0x13, 0, 0, 0x200, 0x1A0);
+            TOTransImageHL((void *)0x800000, 0x3800, SCE_GS_PSMT8, 0, 0, 0x200, 0x1A0);
             *state = 4;
         }
         break;
@@ -48,7 +51,7 @@ void TkMenuCtrlWorldMap(Task *o)
         *state = 7;
         break;
     case 7:
-        if (trig & 0x40) {
+        if (trigger & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             *state = 8;
         }
@@ -76,7 +79,7 @@ void MenuWorldMap_DrawNop(void) {
 void MenuWorldMap_RegistNop(void) {
 }
 
-void MenuWorldMap_ResetStep(Task *o) { o->control.step = 0; }
+void MenuWorldMap_ResetStep(Task *window) { window->control.step = 0; }
 
 void MenuWorldMap_SleepNop(void) {
 }
@@ -86,25 +89,25 @@ void MenuWorldMap_RemoveNop(void) {
 
 Task * TOMenuOpenWorldMapWindow(void)
 {
-    Task *t = TkMenuMainAllocWindow();
+    Task *window = TkMenuMainAllocWindow();
 
-    g_TOMenuWorldMapTask = t;
-    t->canClose = 0;
+    g_TOMenuWorldMapTask = window;
+    window->canClose = 0;
     {
-        s32 *step = &t->control.step;
+        s32 *step = &window->control.step;
         *step = 0;
     }
-    MENU_MAP(t)->alpha = 0;
-    t->onRegister = MenuWorldMap_WindowInitNop;
-    t->update = Menu_FadeStep;
-    t->draw = TOMenuDrawWorldMapWindow;
-    t->layer = 0x7;
-    MENU_MAP(t)->color[0] = 0x80;
-    MENU_MAP(t)->color[1] = 0x80;
-    MENU_MAP(t)->color[2] = 0x80;
-    MENU_MAP(t)->alphaStep = 0x6;
-    TkMenuMainRegistWindow(t);
-    return t;
+    MENU_MAP(window)->alpha = 0;
+    window->onRegister = MenuWorldMap_WindowInitNop;
+    window->update = Menu_FadeStep;
+    window->draw = TOMenuDrawWorldMapWindow;
+    window->layer = 0x7;
+    MENU_MAP(window)->color[0] = 0x80;
+    MENU_MAP(window)->color[1] = 0x80;
+    MENU_MAP(window)->color[2] = 0x80;
+    MENU_MAP(window)->alphaStep = 0x6;
+    TkMenuMainRegistWindow(window);
+    return window;
 }
 
 void MenuWorldMap_CloseWindow(void)
@@ -118,13 +121,13 @@ void MenuWorldMap_CloseWindow(void)
 void MenuWorldMap_WindowInitNop(Task *window) {
 }
 
-void Menu_FadeStep(Task *o) {
-    MENU_MAP(o)->alpha += MENU_MAP(o)->alphaStep;
-    if (MENU_MAP(o)->alpha < 0) {
-        MENU_MAP(o)->alpha = 0;
+void Menu_FadeStep(Task *window) {
+    MENU_MAP(window)->alpha += MENU_MAP(window)->alphaStep;
+    if (MENU_MAP(window)->alpha < 0) {
+        MENU_MAP(window)->alpha = 0;
     }
-    if (MENU_MAP(o)->alpha > 0x80) {
-        MENU_MAP(o)->alpha = 0x80;
+    if (MENU_MAP(window)->alpha > 0x80) {
+        MENU_MAP(window)->alpha = 0x80;
     }
 }
 
@@ -132,45 +135,42 @@ extern s32 g_TkMenuMainPlateAColor0;
 extern s32 g_TkMenuMainPlateAColor1;
 extern s32 g_TkMenuMainPlateBColor0;
 extern s32 g_TkMenuMainPlateBColor1;
-void TOMkpUIPicture(int, int, int, int);
-void TOSeqSetScenePosByName(int, void *, int, int);
 
-void TOMenuDrawWorldMapWindow(Task *t)
+void TOMenuDrawWorldMapWindow(Task *window)
 {
-    int col;
+    int rgba;
 
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    col = (t->data.map.alpha << 24) | 0x808080;
-    TOMkpUIPicture(0, 0, col, col);
-    if (t->data.map.alpha == 0x80) {
-        int mx = AtelGetItemMapX();
-        int my = AtelGetItemMapY();
-        int minx;
-        int r1;
-        int r2;
-        int dx;
-        int a;
+    rgba = (window->data.map.alpha << 24) | 0x808080;
+    TOMkpUIPicture(0, 0, rgba, rgba);
+    if (window->data.map.alpha == 0x80) {
+        int mapX = AtelGetItemMapX();
+        int mapY = AtelGetItemMapY();
+        int minX;
+        int rightA;
+        int rightB;
+        int place;
 
-        if (mx != 0 || my != 0) {
-            mx /= 2;
-            my = my / 2 - 0x10;
+        if (mapX != 0 || mapY != 0) {
+            mapX /= 2;
+            mapY = mapY / 2 - 0x10;
             TOSeqStartScene(1, g_TOMenuWorldMapSeqScene30);
-            TOSeqSetScenePosByName(1, g_TOMenuWorldMapSeqScene30, mx, my);
+            TOSeqSetScenePosByName(1, g_TOMenuWorldMapSeqScene30, mapX, mapY);
         }
         if (g_TkMenuMainPlateAX < g_TkMenuMainPlateBX) {
-            minx = g_TkMenuMainPlateAX;
+            minX = g_TkMenuMainPlateAX;
         } else {
-            minx = g_TkMenuMainPlateBX;
+            minX = g_TkMenuMainPlateBX;
         }
-        r1 = g_TkMenuMainPlateAX + g_TkMenuMainPlateAW;
-        r2 = g_TkMenuMainPlateBX + g_TkMenuMainPlateBW;
-        minx = (0x200 - (((r1 < r2) ? r1 : r2) - minx)) / 2 - minx;
-        TOMkpShapePair(0xD2, 0xD3, g_TkMenuMainPlateAX + minx, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
-        TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX + minx, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
-        TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
-        a = AtelGetPlaceId();
-        TODrawPlainTextDefault(AtelGetSaveDicName(a, MsGetSaveConfigEnglish()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
+        rightA = g_TkMenuMainPlateAX + g_TkMenuMainPlateAW;
+        rightB = g_TkMenuMainPlateBX + g_TkMenuMainPlateBW;
+        minX = (0x200 - (((rightA < rightB) ? rightA : rightB) - minX)) / 2 - minX;
+        TOMkpShapePair(0xD2, 0xD3, g_TkMenuMainPlateAX + minX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
+        TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX + minX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
+        TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
+        place = AtelGetPlaceId();
+        TODrawPlainTextDefault(AtelGetSaveDicName(place, MsGetSaveConfigEnglish()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
     }
     TOMenuDrawKickTmp();
 }
@@ -180,7 +180,7 @@ s32 TkMenuWorldMapWindowWord64(void)
     return MENU_MAP(g_TOMenuWorldMapTask)->alpha;
 }
 
-void TkMenuWorldMapWindowSetWord68(s32 v)
+void TkMenuWorldMapWindowSetWord68(s32 step)
 {
-    MENU_MAP(g_TOMenuWorldMapTask)->alphaStep = v;
+    MENU_MAP(g_TOMenuWorldMapTask)->alphaStep = step;
 }
