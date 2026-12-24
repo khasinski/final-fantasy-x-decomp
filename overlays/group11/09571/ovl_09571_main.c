@@ -6,15 +6,12 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern u8 g_pppWorldMatrix[];
-extern u8 g_pppCameraMatrix[];
-extern u8 g_pppWorldViewMatrix[];
-extern u8 g_pppScreenMatrix[];
-extern u8 g_pppWorldScreenMatrix[];
+#include "ovl_globals.h"
+#include "timed_effect.h"
 extern void *g_pppPacketPtr;
 
 extern T6_PrOps g_particle_prop_ops[];
-extern u8 g_effect_timeline[];
+extern TtEnt g_effect_timeline[];
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -27,7 +24,7 @@ extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_elec_part;
 extern void *g_tidus_chr;
-extern u8 g_tt_scene[];
+extern TtRing g_tt_scene;
 extern char g_msg_s1_elec_close[];
 extern char g_msg_op_effect_init[];
 extern char g_msg_pc_tidus[];
@@ -37,13 +34,14 @@ extern u8 g_work_mem[];
 
 extern int effect_debug_log(char *, ...);
 extern int effect_debug_error(char *, ...);
-extern void timed_effect_ring_init(void *, void *, int);
-extern void timed_effect_ring_update(void *);
-extern void timed_effect_ring_end_quiet(void *);
+extern void timed_effect_ring_init(TtRing *, TtEnt *, int);
+extern int timed_effect_ring_update(TtRing *);
+extern int timed_effect_ring_end_quiet(TtRing *);
 
 struct Chr;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
+
 void celestial_sphere_busy_wait(void)
 {
     int i;
@@ -91,12 +89,12 @@ int effect_unused_stub_return_1(void)
     return 1;
 }
 
-int celestial_sphere_init(int arg)
+int celestial_sphere_init(int id)
 {
-    HeapCfg *c;
+    HeapCfg *config;
 
     effect_debug_log(g_msg_op_effect_init);
-    g_effect_id = arg;
+    g_effect_id = id;
     g_particle_heap_buf = g_work_mem;
     g_ppp_packet_buf = g_particle_heap_buf + 0x100000;
     g_effect_oef2 = g_effect_oef2_data;
@@ -105,9 +103,9 @@ int celestial_sphere_init(int arg)
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x100000);
-    c = g_particle_cfg;
-    BindParticleResources(&g_particle_heap_mgr, c);
-    timed_effect_ring_init(g_tt_scene, g_effect_timeline, 1);
+    config = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, config);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 1);
     g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
     if (g_tidus_chr == 0) {
         effect_debug_error(g_msg_pc_tidus);
@@ -144,10 +142,10 @@ int celestial_sphere_update(void)
     }
     g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        timed_effect_ring_update(g_tt_scene);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end_quiet(g_tt_scene);
+        timed_effect_ring_end_quiet(&g_tt_scene);
         effect_debug_log(g_msg_effect_terminate);
         MsEffectTerminate(g_effect_id);
         return 1;

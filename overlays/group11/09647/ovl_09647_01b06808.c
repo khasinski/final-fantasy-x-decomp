@@ -1,6 +1,4 @@
-/* 9647 copy of the 9194 06F20 effect setup; the character handle is fetched after the
- * centre is computed. Overlay-local data keeps the 9194 names (D_01B00xxx at their 9194
- * addresses); units.json maps them to the 9647 layout. */
+/* Set-up of the short energy ray: caster, beam origin and the line on the ground that the beam sweeps. */
 #include "ego_objects.h"
 #include "vector_ops.h"
 #include "ffx/oef2.h"
@@ -12,6 +10,7 @@ typedef struct EgoChrMat {
 } EgoChrMat;
 
 struct HeapMgr;
+struct HeapCfg;
 extern void *g_packet_buf_start;
 extern u8 g_particle_prop_ops[];
 extern struct Oef2Hdr *g_effect_oef2;
@@ -48,8 +47,8 @@ extern s32 g_target_model_kind;
 extern s32 g_target_model_id;
 extern EgoVec g_caster_scale;               /* scale of the caster */
 extern u8 g_scene_work_data[];
-extern u8 g_particle_heap_mgr[];
-extern void *g_particle_cfg;
+extern struct HeapMgr g_particle_heap_mgr;
+extern struct HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_mdc_and_packet_buf[];
 
@@ -61,8 +60,8 @@ float Ch_GetDataScale(struct Chr *chr);
 int MsGetChrModelID(s32);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
-void _pppInitData(void *, void *);
-void pppInitEnv(void *, void *, void *, s32);
+void _pppInitData(struct HeapCfg *, void *);
+void pppInitEnv(struct HeapMgr *, struct HeapCfg *, void *, s32);
 
 void ego_targets_init_battle(int id);
 void energy_ray_short_camera_start(void);
@@ -225,7 +224,7 @@ s32 energy_ray_short_init(int id)
 
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
 
-    pppInitEnv(g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
 
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
 

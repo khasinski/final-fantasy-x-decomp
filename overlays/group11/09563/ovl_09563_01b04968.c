@@ -76,7 +76,7 @@ void event_particle_groups_clear_heap(void) {
 }
 
 int event_scene_ovl_update(void) {
-    u8 pad[0x50];
+    u8 pad[0x50]; /* DEBT(PADDING): 80 bytes of the stack, nothing uses them */
     (void)pad;
     if (g_cue_done == 0) {
         if (op_et_cue_busy_check(g_effect_id) != 0) {
