@@ -912,8 +912,6 @@ void rcefCalcChrElemRotBaseMatrix(int id, int elem, float *dst, float *in)
 
 void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float ang)
 {
-    float *in_r = in;
-    float *m0_r;
     float v0[4];
     float v1[4];
     float v2[4];
@@ -925,16 +923,15 @@ void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float 
     Chr *c;
     float k;
     int ki;
-    register float *q __asm__("$16");
+    float *q;
     float *p;
 
     c = rcefGetChrHandle(id);
     sceVu0UnitMatrix(m4);
-    VU0_COPY_VEC_VF31(v0, in_r);
+    VU0_COPY_VEC_VF31(v0, in);
     rcefVecToField(v0);
     v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
-    m0_r = m0;
-    op_rt_m_yxz(m0_r, m4, v0, v2);
+    op_rt_m_yxz(m0, m4, v0, v2);
     v0[0] = v0[2] = v0[3] = 0.0f;
     v0[1] = ang;
     rcefVecToField(v0);
@@ -948,12 +945,11 @@ void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float 
     sceVu0ApplyMatrix(v1, m1, q);
     VU0_SUB_XYZ_VF31_INPLACE(v1, q);
     sceVu0UnitMatrix(m3);
-    q = m3 + 12;
-    MsGetChrPos(id, q);
-    VU0_SUB_XYZ_VF31_INPLACE(q, v1);
+    MsGetChrPos(id, m3 + 12);
+    VU0_SUB_XYZ_VF31_INPLACE(m3 + 12, v1);
     rcMat4fSetScale001(dst);
     sceVu0MulMatrix(dst, m2, dst);
-    sceVu0MulMatrix(dst, m0_r, dst);
+    sceVu0MulMatrix(dst, m0, dst);
     m2[12] = -m2[12];
     m2[13] = -m2[13];
     m2[14] = -m2[14];

@@ -530,7 +530,7 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     DbgPsm13 psm;
     u32 z;
     R2Pkt pkt;
-    u8 pad[0x10];
+    u8 pad[0x10]; /* DEBT(PADDING): 16 unused bytes in the stack frame */
     R2Qw *q;
     int sw;
     int sh;
@@ -589,9 +589,6 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     w = dbg->wB08;
     h = dbg->wB0C;
     {
-        int uw;
-        int uh;
-
         q->d.lo = 0x408B400000000001ULL;
         q->d.hi = 0x5353;
         q++;
@@ -607,16 +604,16 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
         q++;
         {
             int uw = w << 4;
-            register int uh __asm__("$5") = h << 4;
+            register int uh __asm__("$5") = h << 4; /* DEBT(REG): height in a1, width in a0; natural form 4 */
             int x1 = x0 + sw;
             int y1 = y0 + sh;
 
             q->w[0] = uw;
             q->w[1] = uh;
-            __asm__("");
+            __asm__(""); /* DEBT(ORDER): texture size stored before the packet address is loaded; natural form 4 */
             {
-                register R2Pkt *pktp __asm__("$4") = &pkt;
-                __asm__("" :  : "r"(pktp));
+                register R2Pkt *pktp __asm__("$4") = &pkt; /* DEBT(REG): packet address in a0 before the last vertex; natural form 4 */
+                __asm__("" :  : "r"(pktp)); /* DEBT(ORDER): packet address before the pointer step; natural form 4 */
                 q++;
                 q->w[0] = x1;
                 q->w[1] = y1;
@@ -950,12 +947,7 @@ void rcbgLayerDraw(RcbgLayer *v, int mode)
     RcbgScene *pool;
     R2AnimFrame *off;
 
-    if (g_pMainWork != 0 && g_pMainWork->core != 0) {
-        register RcbgPre *p __asm__("$5") = g_pMainWork->core;
-        pool = p->pool;
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_PRE() != 0 ? RCBG_PRE()->pool : 0;
     off = rcbgAnimeGetCurrent(&v->sub90);
     rect[0] = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
     rect[1] = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
@@ -1104,7 +1096,6 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     R2Qw *base;
     R2Qw *q;
     u64 tex0;
-    u64 clamp;
     u32 qwc;
 
     if ((flags & 3) != 0) {
@@ -1137,23 +1128,7 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
     q->d.hi = 1;
     q++;
-    clamp = __fixunssfdi(rect[4]) << 4;
-    {
-        float h = rect[3];
-        clamp |= __fixunssfdi(rect[5] + h - 1.0f) << 34;
-    }
-    {
-        float w = rect[2];
-        u64 t = __fixunssfdi(rect[4] + w - 1.0f) << 14;
-        u64 ten = 0xA;
-        float v5;
-        v5 = rect[5];
-        __asm__("" :  : "f"(v5));
-        t |= ten;
-        clamp |= t;
-        clamp |= __fixunssfdi(v5) << 24;
-    }
-    q->d.lo = clamp;
+    q->d.lo = SCE_GS_SET_CLAMP(2, 2, rect[4], rect[4] + rect[2] - 1.0f, rect[5], rect[5] + rect[3] - 1.0f);
     q->d.hi = 8;
     q++;
     q->d.lo = 0x31000108ULL | ((u64)b5 << 32);
