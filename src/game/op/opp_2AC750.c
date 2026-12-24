@@ -90,7 +90,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
     float rot;
     uptr r3;
 
-    dst->color.word = sub->data.draw.color.word;
+    dst->color = sub->data.draw.color.word;
     value = sub->data.draw.playback.anim.scale;
     scale = value;
     value = sub->data.draw.playback.anim.rotation;
@@ -837,7 +837,7 @@ void opp_anmm(ScriptThread *th_, OpusPool *pool)
             }
             slot = &pool->slots.subs[e->subIndex];
             if (th->updatesPaused != 0) {
-                th->result.shape.color.word = e->position.parts.color.word;
+                th->result.shape.color = e->position.parts.color.word;
                 OPP_ANM_LOAD(16, e, position);
             } else {
                 if (--e->control.state.commandDelay == 0) {

@@ -558,7 +558,7 @@ static inline u32 vu0m_trail_color_next(void *color, const void *step)
     vu0m_trail_color_ramp((w)->color.channels, (w)->colorStep, from, (u32)(to), (s32)(count), (s32)(first))
 #define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
     ((c) = vu0m_trail_color_next((w)->color.channels, (w)->colorStep), \
-     ((ShapeDrawParams *)(void *)(draw))->color.word = (c))
+     ((ShapeDrawParams *)(void *)(draw))->color = (c))
 #endif
 
 /* ---- script animations: $vf16 = position, $vf17 = velocity, $vf18 = acceleration of the entry e ---- */
@@ -612,7 +612,7 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
      (e)->acceleration.parts.angle.parts.value += (e)->acceleration.parts.angle.parts.step, \
      (e)->position.parts.color.word = \
          vu0m_add_u8x4((e)->position.parts.color.word, (e)->velocity.parts.colorStep.word), \
-     (th)->result.shape.color.word = (e)->position.parts.color.word)
+     (th)->result.shape.color = (e)->position.parts.color.word)
 #endif
 
 /* Steps from script units to the position of the sprite, on $vf16. k holds the bits of a factor (1/16).

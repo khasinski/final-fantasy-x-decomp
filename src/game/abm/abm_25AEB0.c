@@ -859,7 +859,7 @@ void AbmapDrawNodesEamap(void)
                 op_shape_draw(a0, &shapeWork.draw);
                 if (flag && (ent->selectionFlags & 2)) {
                     a0 = e->highlight;
-                    shapeWork.draw.color.word = col;
+                    shapeWork.draw.color = col;
                     op_shape_draw(a0, &shapeWork.draw);
                 }
             }
