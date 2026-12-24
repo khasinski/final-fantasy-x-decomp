@@ -1,6 +1,7 @@
 #include "triangle_scene.h"
 #include "externs.h"
 #include "ovl_resident.h"
+#include "p8_math.h"
 
 typedef unsigned long u64;
 
@@ -19,16 +20,6 @@ extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void *effect_chr_alloc_with_mgrp(s32);
 
-static inline void add_angle(float *angle, float delta) {
-    float a = *angle + delta;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *angle = a;
-}
-
 void kozuka_draw_glint_task(P8Task *task) {
     float mat[4][4];
     TriangleScene *work = g_scene;
@@ -39,7 +30,7 @@ void kozuka_draw_glint_task(P8Task *task) {
     effect_gs_set_test_tex1_zbuf_clamp_nowait();
     chr = effect_target_get_handle(1);
     tex0 = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
-    add_angle(&work->angle, 0.06283186f);
+    wrap_angle(&work->angle, 0.06283186f);
 
     sceVu0UnitMatrix(mat);
     angle = effect_target_get_yaw(-1) + 3.1415927f + work->angle;
