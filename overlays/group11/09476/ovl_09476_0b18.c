@@ -9,7 +9,7 @@ extern P8PppMgr g_particle_mgr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern void *g_scene;
+extern struct WakizashiScene *g_scene;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
@@ -23,24 +23,24 @@ extern void particle_obj_pool_init(void *, int);
 
 int wakizashi_scene_start(void)
 {
-    u8 *p = g_work_mem;
+    u8 *heap = g_work_mem;
     P8PppMgr *mgr = &g_particle_mgr;
-    P8Task *t;
+    P8Task *task;
 
     g_particle_heap_buf = 0;
-    g_ppp_packet_buf = p + 0xE0000;
-    g_scene = p + 0x29F400;
+    g_ppp_packet_buf = heap + 0xE0000;
+    g_scene = (struct WakizashiScene *)(heap + 0x29F400);
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(mgr, g_particle_prop_ops, p, 0xE0000);
+    particle_mgr_init(mgr, g_particle_prop_ops, heap, 0xE0000);
     wakizashi_init_state();
-    particle_obj_pool_init(p + 0x280000, 0x190);
+    particle_obj_pool_init(heap + 0x280000, 0x190);
     effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(wakizashi_script_task);
-    t->group = 1;
-    effect_task_enqueue(t);
-    t = effect_task_alloc(wakizashi_particle_task);
-    t->group = 2;
-    effect_task_enqueue(t);
+    task = effect_task_alloc(wakizashi_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
+    task = effect_task_alloc(wakizashi_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

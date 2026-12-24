@@ -6,6 +6,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+#include "ovl_globals.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -17,8 +18,6 @@ extern TtRing g_tt_scene;
 extern char g_msg_s0_time[];
 extern char g_msg_effect_terminate_time[];
 
-extern u8 g_pppCameraMatrix[];
-extern u8 g_pppScreenMatrix[];
 extern void *g_pppPacketPtr;
 
 int effect_debug_log(char *fmt, ...);
