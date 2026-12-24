@@ -12,6 +12,17 @@ extern float eff_sin_t[4096];
 extern void EgoRing_reserve(EgoReservation *arg);
 extern void EgoNode_detach(EgoAncBld **arg);
 
+static inline void project_and_grow(SpriteParticle *p, float out[4][4], float m[4][4])
+{
+    sceVu0MulMatrix(out, g_ego_screen_mtx, m);
+    if (p->growth < 4.0f) {
+        p->growth += 0.2f;
+        if (p->growth > 4.0f) {
+            p->growth = 4.0f;
+        }
+    }
+}
+
 void EgoAncBld_visit(EgoIter *arg)
 {
     float mat[4][4];
@@ -80,11 +91,8 @@ void EgoAncBld_visit(EgoIter *arg)
         return;
     }
 
-    /* DEBT(ORDER): Preserve the compiler-visible access in the assignment to ((SpriteDraw *)&spr)->flags. */
-    ((volatile SpriteDraw *)&spr)->flags = 0x80;
-    /* DEBT(ORDER): Preserve the compiler-visible access in the assignment to ((SpriteDraw *)&spr)->field18. */
-    ((volatile SpriteDraw *)&spr)->field18 = 0;
-    spr.matrix = mtx;
+    spr.flags = 0x80;
+    spr.field18 = 0;
     mat[0][1] = 0.0f;
     mat[0][2] = 0.0f;
     mat[0][3] = 0.0f;
@@ -95,6 +103,7 @@ void EgoAncBld_visit(EgoIter *arg)
     mat[2][1] = 0.0f;
     mat[2][3] = 0.0f;
     spr.secondMatrix = mtx;
+    spr.matrix = mtx;
     spr.packedParams = 0;
     {
         void *tmp = g_ego_packet_ptr;
@@ -117,20 +126,7 @@ void EgoAncBld_visit(EgoIter *arg)
                 sc[0] = eff_sin_t[(rot >> 4) & 0xFFF];
                 sc[1] = eff_sin_t[((rot + 0x4000) >> 4) & 0xFFF];
                 OVL_ROTATE_XY(mat, sc);
-                {
-                    /* DEBT(FAKE): retail keeps the matrix address live in a callee-saved
-                     * register across the loop but rebuilds it from sp for this call. */
-                    void *dst;
-                    OVL_STACK_ADDRESS(dst, 64, mtx);
-                    sceVu0MulMatrix(dst, g_ego_screen_mtx, mat);
-                }
-                __asm__("" :: "r"(mtx));
-                if (p->growth < 4.0f) {
-                    p->growth += 0.2f;
-                    if (p->growth > 4.0f) {
-                        p->growth = 4.0f;
-                    }
-                }
+                project_and_grow(p, mtx, mat);
                 spr.color = p->c.color;
                 p->active = step_sprite_animation(&p->anim, st->anims[p->animationIndex], &spr, 0);
                 p->c.rgba.a -= 4;
