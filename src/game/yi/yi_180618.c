@@ -6,18 +6,6 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-typedef struct YiSub180618 {
-    u32 w00;
-    u32 imgIdx;
-    u8 pad_08[0x118];
-} YiSub180618;
-
-typedef struct YiObj180618 {
-    u8 pad_00[0x20];
-    YiSub180618 *subs;
-    u32 count;
-} YiObj180618;
-
 void yiImage_CountReferences(YiRenderWork *s)
 {
     u32 i, j;

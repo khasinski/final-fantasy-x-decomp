@@ -217,6 +217,24 @@ typedef struct YiMatrix {
     float m[4][4];
 } __attribute__((aligned(8))) YiMatrix;
 
+/* One of YiRenderWork.objects, and its parts */
+typedef struct YiSub180618 {
+    u32 w00;
+    u32 imgIdx;         /* 0: none, else index + 1 in YiRenderWork.images */
+    u8 pad_08[6];
+    u16 h0E;            /* count of v20 */
+    u8 pad_10[0x10];
+    float v20[16][4];
+} YiSub180618;
+
+typedef struct YiObj180618 {
+    u8 pad_00[0x14];
+    s32 w14;            /* 1: left out of the bounds */
+    u8 pad_18[8];
+    YiSub180618 *subs;
+    u32 count;
+} YiObj180618;
+
 /* What yiPushRenderState keeps of a YiDObj */
 typedef struct YiSavedDObj {
     float f98;
@@ -240,7 +258,7 @@ typedef struct YiSavedState {
     YiSavedDObj ent[128];
 } YiSavedState;
 
-/* A matrix as yiRender_draw sends it to VU1: one quadword of tag and VIF codes in front (yiPkUnpackMatrixDma) */
+/* A matrix as yiRender_draw sends it to VU1: one quadword of VIF codes in front (yiPkUnpackMatrix) */
 typedef struct YiMatrixPacket {
     u32 head[4];
     float m[4][4];
@@ -274,7 +292,7 @@ typedef struct YiRenderWork {
     u8 pad_67F28[4];
     u32 w67F2C;
     u32 w67F30;
-    u8 pad_67F34[4];
+    u32 w67F34;
     u32 mode;
     u8 pad_67F3C[4];
     s32 w67F40;
@@ -289,9 +307,21 @@ typedef struct YiRenderWork {
     float m68090[4][4]; /* rotation by angleX and angleY */
     YiMatrix lightMatrix;      /* sceVu0NormalLightMatrix, see yiGetLightInfo */
     YiMatrix lightColorMatrix; /* sceVu0LightColorMatrix */
-    u8 pad_68150[0xC0];
+    float v68150[4];
+    float v68160[4];
+    float v68170[4];
+    u8 pad_68180[0x34];
+    u32 w681B4;
+    u32 w681B8;
+    u32 w681BC;
+    float v681C0[4]; /* sent to VU1, like v681D0 and f68380 */
+    float v681D0[4];
+    float boundsMin[4]; /* yiRender_calcBounds */
+    float boundsMax[4];
+    float boundsSize[4];
     float scaleFactor[4]; /* scale vector: yiGetBattleCenter multiplies by all four, c_172DA0 sets three */
-    u8 pad_68220[0x10];
+    u8 b68220[4];
+    u8 pad_68224[0xC];
     float f68230[4];
     float f68240[4];
     float battleCenter[4]; /* divided by scaleFactor */
@@ -311,10 +341,10 @@ typedef struct YiRenderWork {
     float f68398;
     float f6839C;
     float f683A0;
-    u8 pad_683A4[4];
+    YiRgba c683A4;
     YiRgba backColor[3]; /* only the first one is used by yiSetBackColor */
     u32 objectCount;
-    struct YiObj180618 *objects[256];
+    YiObj180618 *objects[256];
     u32 w687B8;
     u8 pad_687BC[0x4];
     YiDObj ent[128];
@@ -330,23 +360,24 @@ typedef struct YiRenderWork {
     struct FpPdtTbl *particleData;
     struct FpPdtTbl *ownedParticleData;
     YiMapHeader *mapFile;
-    u8 pad_9F1F0[0x8];
+    u32 w9F1F0;
+    u32 w9F1F4;
     u32 w9F1F8;
     YiAnimInfo anim;
     u32 wA0108;   /* count of grp */
     YiTexSwapGroup grp[64];
     u8 pad_BC90C[0x204];
-    void *wBCB10;
-    s32 wBCB14;
-    u8 pad_BCB18[0x4];
+    u8 *wBCB10;
+    u8 *wBCB14;
+    u8 *wBCB18; /* end of the wBCB10 buffer */
     u32 wBCB1C; /* capacity of the wBCB10 buffer in 16-byte units */
-    void *wBCB20;
-    void *wBCB24;
-    void *wBCB28;
-    u32 wBCB2C;
+    u8 *wBCB20; /* buffer of the packets built in the frame */
+    u8 *wBCB24; /* its first free byte */
+    u8 *wBCB28; /* its end */
+    u32 wBCB2C; /* its size in quadwords */
     u_long128 *chain; /* DMA tags of the frame */
     u_long128 *chainEnd;
-    u8 pad_BCB38[4];
+    u_long128 *chainLimit;
     u32 chainCount;
     u32 chainCapacity;
     float angleX; /* degrees */
