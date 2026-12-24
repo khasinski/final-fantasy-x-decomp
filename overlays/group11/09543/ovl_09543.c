@@ -1,4 +1,5 @@
 #include "particle_runtime.h"
+#include "particle_slot_pose.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09543
  * Load base: 0x01B00000, .text: 0x01B00450..0x01B00C58 (2056 bytes, 12 functions)
@@ -33,19 +34,7 @@ void particle_slot_start_transform(Slot80 *part, int id,
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    part->pose.angles[0] = (int)rx;
-    part->pose.angles[1] = (int)ry;
-    part->pose.position.x = x;
-    part->pose.angles[2] = (int)rz;
-    part->pose.position.y = y;
-    part->pose.position.z = z;
-    part->pose.scale[0] = sx;
-    part->pose.scale[1] = sy;
-    part->pose.scale[2] = sz;
-    part->pose.position.w = 1.0f;
-    part->slotIndex = 1;
-    part->pose.angles[3] = 1;
-    part->pose.scale[3] = 1.0f;
+    SetSlotTransform(part, x, y, z, rx, ry, rz, sx, sy, sz);
 }
 
 void particle_slot_update_active(Slot80 *part)

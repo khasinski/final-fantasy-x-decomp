@@ -85,17 +85,10 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
         ego_std_mat_init(casterMat, &g_precam_scene_root, &g_root_mat, casterPosition, casterAngles, &g_ego_unit_scale);
         ego_std_mat_visit(casterMat, g_ego_visit_mark);
 
-        ego_vec_init(&g_target_org_pos, &g_precam_scene_root);
-        g_target_org_pos.v.x = 0.0f;
-        g_target_org_pos.v.y = 0.0f;
-        g_target_org_pos.v.z = 0.0f;
-        g_target_org_pos.v.w = 1.0f;
+        ego_vec_init_origin(&g_target_org_pos, &g_precam_scene_root);
         ego_vec_init(&g_target_org_scale, &g_precam_scene_root);
         ego_chr_get_scale(caster, &g_target_org_scale.v);
-        ego_ivec_init(&g_target_org_rot, &g_precam_scene_root);
-        g_target_org_rot.v.x = 0;
-        g_target_org_rot.v.y = 0;
-        g_target_org_rot.v.z = 0;
+        ego_ivec_init_zero(&g_target_org_rot, &g_precam_scene_root);
         ego_std_mat_init(&g_target_org_mat, &g_precam_scene_root, casterMat, &g_target_org_pos, &g_target_org_rot, &g_target_org_scale);
         ego_chr_set_org_mtx(caster, &g_target_org_mat);
         ego_chr_cloth_reset(caster);
@@ -117,10 +110,7 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
         eye->v.x = -7.0f;
         eye->v.y = -10.0f;
         eye->v.z = -70.0f;
-        ego_ivec_init(eyeAngles, &g_precam_scene_root);
-        eyeAngles->v.x = 0;
-        eyeAngles->v.y = 0;
-        eyeAngles->v.z = 0;
+        ego_ivec_init_zero(eyeAngles, &g_precam_scene_root);
         ego_std_mat_init(eyeMat, &g_precam_scene_root, casterMat, eye, eyeAngles, &g_ego_unit_scale);
         eyeMat->order = 2;
         ego_rt_pos2_init(focus, &g_precam_scene_root, eyeMat);

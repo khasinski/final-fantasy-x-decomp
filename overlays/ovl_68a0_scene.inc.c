@@ -505,7 +505,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
 
         case 70:
             g_camera_state = 71;
-            work->viewFrame.u120.p.parent = &g_root_mat;
+            work->viewFrame.parent = &g_root_mat;
             work->viewFrame.n0 = &g_caster_bone_pos;
             work->eyeOffset.v.x = 30.0f;
             work->eyeOffset.v.y = -20.0f;

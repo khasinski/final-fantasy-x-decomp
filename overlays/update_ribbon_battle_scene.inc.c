@@ -388,7 +388,7 @@ again:
             }
             g_prop_pos_offset.v.y -= 200.0f;
             g_prop_pos.b = &g_root_pos;
-            g_prop_mat.u120.p.parent = &g_scene_origin_pos_mat;
+            g_prop_mat.parent = &g_scene_origin_pos_mat;
             Ch_SetSysMotion(g_prop_chr, 1, 179);
             Ch_MotionSetHokan(g_prop_chr, 0);
             for (i = 0; i < 4; i++) {
@@ -640,7 +640,7 @@ again:
             {
                 Scene *shifted = (Scene *)((u8 *)w + k * sizeof(EgoStdMat)); /* its burstMats[0] is w->burstMats[k] */
 
-                shifted->burstMats[0].u120.p.parent = &g_prop_pair_origin_mats[0];
+                shifted->burstMats[0].parent = &g_prop_pair_origin_mats[0];
                 free_particles(&w->burstParts[k]);
                 ego_part_init(&w->burstParts[k], &g_effect_root, shifted->burstMats, g_particle_cfg,
                               &g_particle_heap_mgr, 0);
@@ -692,7 +692,7 @@ again:
                          &g_ego_unit_scale);
         w->propVelocity.v.y = 0.0f;
         {
-            g_prop_mat.u120.p.parent = &g_caster_bone_mat;
+            g_prop_mat.parent = &g_caster_bone_mat;
             g_prop_rot.v.y = 0;
             g_prop_pos.b = &g_root_pos;
             g_prop_pos_offset.v.x = g_caster_scale.v.x + g_caster_scale.v.x;
