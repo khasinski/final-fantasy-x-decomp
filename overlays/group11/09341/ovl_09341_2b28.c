@@ -121,17 +121,8 @@ static __inline__ float *transform_light(float *row, float (*mtx)[4])
     return row;
 }
 
-typedef union {
-    u8 *p;
-    s32 i;
-} Reg2B28; /* DEBT(TYPE): pinned $5 holds s32 block offset then u8 * CLUT pointer in alpha-fade loop */
-
 void EgoChrOvr_visit(EgoShortVisit *visitor)
 {
-    register Reg2B28 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
-    register s32 r_6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
-    register s32 r_7 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
-    register s32 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
     DrawFrame frame;
     EgoNode *root = visitor->cur;
     EgoChrOvr *node;
@@ -197,34 +188,26 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
         if (g_update_paused == 0) {
             node->progress -= node->step;
         }
-        r_8 = (s32)(node->progress * 256.0f);
-        r_6 = r_8;
-        __asm__("" : "+r"(r_6)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        if (r_6 < 0) {
-            r_6 = 0;
-        }
-        width = node->rampWidth;
-        for (; r_6 < 256 && r_6 < r_8 + width; r_6++) {
-            u8 *p = node->clutData + ((r_6 & 0xE0) << 2);
-            p += g_KeMdlClutBlockOfs[r_6 & 0x1F] << 2;
-            p[3] = (u8)(s32)(((float)(r_6 - r_8) / (float)width) * 128.0f);
-        }
         {
-            s32 cond;
-            r_7 = r_6;
-            cond = (r_7 < 256);
+            s32 start = (s32)(node->progress * 256.0f);
+            s32 i = start;
+            s32 end;
+            u8 *p;
+            width = node->rampWidth;
+            if (i < 0) {
+                i = 0;
+            }
+            end = start + width;
+            for (; i < 256 && i < end; i++) {
+                p = node->clutData + ((i & 0xE0) << 2) + (g_KeMdlClutBlockOfs[i & 0x1F] << 2);
+                p[3] = (u8)(s32)(((float)(i - start) / (float)width) * 128.0f);
+            }
+            end = i;
             zero_cnt = 0;
-            if (cond) {
-                do {
-                    u8 *p;
-                    r_5.i = g_KeMdlClutBlockOfs[r_7 & 0x1F];
-                    p = node->clutData + ((r_7 & 0xE0) << 2);
-                    r_5.p = p + (r_5.i << 2);
-                    __asm__("" : "+r"(r_5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    r_5.p[3] = 0;
-                    zero_cnt++;
-                    r_7++;
-                } while (r_7 < 256);
+            for (; end < 256; end++) {
+                p = node->clutData + ((end & 0xE0) << 2) + (g_KeMdlClutBlockOfs[end & 0x1F] << 2);
+                p[3] = 0;
+                zero_cnt++;
             }
         }
         sceGsSetDefLoadImage(node->loadImage, node->clutAddress, 4, node->clutFormat, 0, 0, 16, 16);
