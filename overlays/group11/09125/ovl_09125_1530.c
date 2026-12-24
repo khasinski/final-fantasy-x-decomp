@@ -6,16 +6,12 @@
 #include "p6_overlay.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x1B];
-    u8 b1B;             /* 0x1B */
-} Ovl9125S0;
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
 extern void *g_effect_oef2;
 extern u8 g_task_tag[];
-extern Ovl9125S0 g_scene_root;
+extern EgoNode g_scene_root;
 extern u8 g_effect_root[];
 extern u8 g_scene_task[];
 extern HeapMgr g_particle_heap_mgr;

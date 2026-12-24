@@ -3,22 +3,14 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    void *a;
-    void *b;
-} PairArg;
-
-typedef struct {
-    u8 pad00[0x1B];
-    u8 flag1B;
-} Node1B;
+#include "p6_node.h"
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
 extern void *g_effect_oef2;
 extern u8 g_task_tag;
-extern Node1B g_scene_root;
-extern u8 g_effect_root;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern u8 g_scene_task;
 extern HeapMgr g_particle_heap_mgr;
 extern HeapCfg *g_particle_cfg;
@@ -27,24 +19,24 @@ extern u8 g_packet_buf;
 
 extern void ego_targets_init_battle(void);
 extern void holy_scene_start(void *);
-extern void EgoCtrl_init(PairArg *);
+extern void EgoCtrl_init(EgoAttachArg *);
 extern void EgoTaskTag_init(void **);
 
 int holy_init(void)
 {
-    PairArg p;
+    EgoAttachArg p;
     void *arg10;
 
     ego_targets_init_battle();
     g_packet_buf_start = &g_packet_buf;
     arg10 = &g_task_tag;
     EgoTaskTag_init(&arg10);
-    p.a = &g_scene_root;
-    p.b = 0;
+    p.node = &g_scene_root;
+    p.parent = 0;
     EgoCtrl_init(&p);
-    g_scene_root.flag1B = 1;
-    p.a = &g_effect_root;
-    p.b = 0;
+    g_scene_root.b1B = 1;
+    p.node = &g_effect_root;
+    p.parent = 0;
     EgoCtrl_init(&p);
     op_oef2_set2(g_effect_oef2);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);

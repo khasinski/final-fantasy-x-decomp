@@ -2,18 +2,7 @@
  * .text: 0x01B020F8..0x01B02818 (1 function).
  */
 #include "p6_character_group.h"
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;              /* 0x20 */
-    float f24;              /* 0x24 */
-    float f28;              /* 0x28 */
-    float f2C;              /* 0x2C */
-    float f30;              /* 0x30 */
-    float f34;              /* 0x34 */
-    float f38;              /* 0x38 */
-    float f3C;              /* 0x3C */
-} EgoFade9188;
+#include "model_light_fade.h"
 
 extern void *g_effect_oef2;
 extern int g_effect_id;
@@ -38,7 +27,7 @@ extern EgoNdPart g_part3;
 extern EgoNdPart g_part0;
 extern EgoNdPart g_part1;
 extern EgoNdPart g_part2;
-extern EgoFade9188 g_bg_light;
+extern ModelLight g_bg_light;
 extern EgoMotionSlot g_auto_life_se;
 extern float g_target_top_offset_y;
 extern struct HeapMgr g_particle_heap_mgr;
@@ -88,14 +77,14 @@ retry:
             msg.p[0] = &g_bg_light;
             msg.p[1] = &g_scene_root;
             EgoBgVal_init(&msg);
-            g_bg_light.f20 = 1.0f;
-            g_bg_light.f24 = 1.0f;
-            g_bg_light.f28 = 1.0f;
-            g_bg_light.f2C = 1.0f;
-            g_bg_light.f3C = 1.0f / 3.0f;
-            g_bg_light.f38 = 1.0f / 3.0f;
-            g_bg_light.f34 = 1.0f / 3.0f;
-            g_bg_light.f30 = 1.0f / 3.0f;
+            g_bg_light.currentColor[0] = 1.0f;
+            g_bg_light.currentColor[1] = 1.0f;
+            g_bg_light.currentColor[2] = 1.0f;
+            g_bg_light.currentColor[3] = 1.0f;
+            g_bg_light.color[3] = 1.0f / 3.0f;
+            g_bg_light.color[2] = 1.0f / 3.0f;
+            g_bg_light.color[1] = 1.0f / 3.0f;
+            g_bg_light.color[0] = 1.0f / 3.0f;
             msg.fade.obj = &g_bg_light;
             msg.fade.mode = one;
             msg.fade.step = 0.03f;
@@ -310,10 +299,10 @@ retry:
             /* fallthrough */
         case 41:
             if (eff->frame > 24) {
-                g_bg_light.f30 = 1.0f;
-                g_bg_light.f34 = 1.0f;
-                g_bg_light.f38 = 1.0f;
-                g_bg_light.f3C = 1.0f;
+                g_bg_light.color[0] = 1.0f;
+                g_bg_light.color[1] = 1.0f;
+                g_bg_light.color[2] = 1.0f;
+                g_bg_light.color[3] = 1.0f;
                 msg.fade.obj = &g_bg_light;
                 msg.fade.mode = 0;
                 msg.fade.step = 0.025f;
