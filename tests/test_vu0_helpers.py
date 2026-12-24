@@ -106,7 +106,7 @@ CASES.update({
     "OVL_VEC3_SCALE_SPLIT": call("OVL_VEC3_SCALE_SPLIT", "ppf"),
     "OVL_VEC3_SCALE_SPLIT_PAIR": call("OVL_VEC3_SCALE_SPLIT_PAIR", "ppf"),
     "OVL_SCALE_FTOI0_REVERSED3": ("pppppppf", "u32 k; T_RAW(k, a7); OVL_SCALE_FTOI0_REVERSED3(a0, a1, a2, T_POINTERS3(a3, a4, a5, a6), 8, k);"),
-    "OVL_SCALE_FTOI0_PTR": ("pppppf", "u32 k; void *v; T_RAW(k, a5); OVL_SET_FACTOR_VF31X(k); OVL_SCALE_FTOI0_PTR(a0, v, T_POINTERS3(a1, a2, a3, a4), 8);"),
+    "OVL_SCALE_FTOI0_PTR": ("ppppp", "void *v; OVL_LOAD_255_VF31X(); OVL_SCALE_FTOI0_PTR(a0, v, T_POINTERS3(a1, a2, a3, a4), 8);"),
     "OVL_LENGTH_XYZ_V0": call("OVL_LENGTH_XYZ_V0", "Fp"),
     "OVL_LENGTH_XZ": call("OVL_LENGTH_XZ", "Fp"),
     "OVL_SQRT_Y": call("OVL_SQRT_Y", "Fp"),

@@ -58,7 +58,7 @@ extern char g_MenuSavePathSlash[2];
 
 extern u8 g_TkMenuLoadMode;
 extern s16 g_TkMn2IShopGilPlatePos[2];
-void TkMn2DrawGillPlate(int x, int y, int n);
+void TkMn2DrawGillPlate(int x, int y, int gil);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
 extern s16 g_TkMenuIShopRowPairPos[2]; /* text origin x, y */
@@ -84,7 +84,7 @@ typedef struct U4Id4 {
 } U4Id4;
 extern U4Id4 g_TkMenuNameEntryCharInfoJp[];
 extern U4Id4 g_TkMenuNameEntryCharInfoIntl[];
-void MenuNameEntry_ParseName(u8 *s);
+void MenuNameEntry_ParseName(u8 *text);
 
 /* layout names looked up by TkMn2GetMainPos */
 extern char g_TkMn2SeqRectNoActive[], g_TkMn2SeqPosNoActive[], g_TkMn2SeqPosNmBlkLine[], g_TkMn2SeqRectNmBlkLine[], g_TkMn2SeqColNoActive0[], g_TkMn2SeqColNoActive1[];
@@ -100,8 +100,8 @@ void MenuSaveLoad_ResetToggles(void);
 extern SaveData *g_MenuTutoSaveBackupPtr; /* backup copy of the save block taken before a menu edits it */
 
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
-void TkMn2DrawShapeByKind(int x, int y, int a);
-void TkMn2DrawShapeXY(int x, int y, int a);
+void TkMn2DrawShapeByKind(int x, int y, int kind);
+void TkMn2DrawShapeXY(int x, int y, int shape);
 
 void eiAbmStart(void);
 void eiAbmCalc(void);
@@ -114,7 +114,7 @@ extern ExcelTable *g_MenuWShopAbilityPriceTable;
 extern ExcelTable *g_MenuWShopStockTable;
 Task *MenuWShop_OpenSubWindow4(void);
 Task *MenuIShop_OpenWindow3(void);
-void MenuMain_StoreFrameBlock(void *dst, int src, int size);
+void MenuMain_StoreFrameBlock(void *buffer, int y, int size);
 
 /* PAL group 47. Item and equipment shops use parallel stock tables. */
 typedef struct ShopStock {
@@ -191,27 +191,27 @@ void MenuConfig_LoadLayout(void);
 
 extern struct Pt16s g_TkMenuKaizouRowsPos; /* list origin x, y (Pt16s, q6.h) */
 void MenuKaizou_DrawRow(struct Task *t, int x, int y, int i, int b);
-void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page);
+void MenuKaizouItem_DrawRow(Task *window, int x, int y, int index, int mode);
 void MenuWShop_StockWindowCtrl(Task *t);
 
 
 extern FlagRec g_TkMenuNameEntryFramePlate;
-void TkMn2DrawCommonWindow(FlagRec *a);
-void MenuNameEntry_DrawTypedName(Task *a);
-void MenuNameEntry_DrawKeys(Task *a);
-void MenuNameEntry_DrawKeyCursor(Task *a, int b, int c);
+void TkMn2DrawCommonWindow(FlagRec *plate);
+void MenuNameEntry_DrawTypedName(Task *unused);
+void MenuNameEntry_DrawKeys(Task *unused);
+void MenuNameEntry_DrawKeyCursor(Task *unused, int offsetX, int offsetY);
 
 int TkMenuMainGetIgnoreJoinFlag(void);
 extern char *g_pppFpTexBuf;
 extern char g_pppFpTexAllocName[];
 
-void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock);
-void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
+void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int mode, ShopStock *stock);
+void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int mode, ShopStock *unused);
 
 extern struct Pt16s g_TkMn2WShopOwnerFacePos;
-int TkMn2DrawChrSmallPlate(int x, int y, int n); /* no return value */
-void MenuWShop_DrawCompare(Task *t, int a);
-Task *TkMenuOpenNameEntryWindow(int a0, int a1);
+int TkMn2DrawChrSmallPlate(int x, int y, int chr); /* no return value */
+void MenuWShop_DrawCompare(Task *t, int is_buy);
+Task *TkMenuOpenNameEntryWindow(int mode, int chr);
 
 void Atel_NameToLang1(u8 *src, u8 *dst); /* as in q1.h */
 
@@ -223,7 +223,7 @@ void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d); /* as in q5
 AbmLink *abmap_find_linked_node(AbmLink *p, int id, u16 *out);
 
 void op_fp_effect_init(void);
-void MenuConfig_DrawOptionRow(int a, int b, int i);
+void MenuConfig_DrawOptionRow(int x, int y, int row);
 
 
 #endif

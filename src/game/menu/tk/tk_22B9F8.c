@@ -24,9 +24,9 @@ void TkMenuEquipLoadLayout(void)
     TkMn2SeqGetRect(g_TkMenuEquipSeqRectSoscrol, g_TkMenuEquipScrollBarRect);
 }
 
-void MenuWeapon_BuildKindList(int a, int b)
+void MenuWeapon_BuildKindList(int player, int isArmor)
 {
-    TkMn2BuildItemList_thunk(0x14, b);
+    TkMn2BuildItemList_thunk(0x14, isArmor);
     g_TkMenuWeaponKindCount = TkMn2GetListMax();
 }
 
@@ -34,23 +34,23 @@ void MenuEquip_DrawWeaponAbilities(void)
 {
     u8 *buf;
     int i;
-    SaveEquipment *w;
+    SaveEquipment *weapon;
     int x;
     int y;
 
     if (g_TkMenuEquipAbilityGear != 0xFF) {
         i = 0;
-        w = MsGetSaveWeapon(g_TkMenuEquipAbilityGear, &buf);
+        weapon = MsGetSaveWeapon(g_TkMenuEquipAbilityGear, &buf);
         x = g_TkMenuEquipAbilityPos[0];
         y = g_TkMenuEquipAbilityPos[1];
-        for (; i < w->slots; i++, y += 0x20) {
+        for (; i < weapon->slots; i++, y += 0x20) {
             TkMn2DrawShapeByKind(x, y, 0x10);
             TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         }
         x = g_TkMenuEquipAbilityPos[0];
         y = g_TkMenuEquipAbilityPos[1];
         for (i = 0; i < 4; i++, y += 0x20) {
-            int id = w->abilities[i];
+            int id = weapon->abilities[i];
 
             if (id != 0 && id != 0xFF) {
                 TkMenuDrawMenuAbility(id, x, y, 0);
@@ -61,26 +61,26 @@ void MenuEquip_DrawWeaponAbilities(void)
 
 int TkMenuEquip_DrawCursor(void)
 {
-    s16 v[2];
+    s16 pos[2];
 
     if (g_TkMenuEquipFade >= 0x1000) {
-        TkMn2GetStatusWeaponMesPos(v, g_TkMenuEquipIsArmor);
-        TkMn2DrawHandCursor(v[0], v[1], g_TkMenuEquipListOpen);
+        TkMn2GetStatusWeaponMesPos(pos, g_TkMenuEquipIsArmor);
+        TkMn2DrawHandCursor(pos[0], pos[1], g_TkMenuEquipListOpen);
     }
     NO_RESULT;
 }
 
-void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
+void MenuWeapon_DrawRow(Task *t, int x, int y, int index, int mode)
 {
     u8 *buf;
 
-    if (b == 0) {
+    if (mode == 0) {
         y -= t->transition / 128;
     }
-    if (i >= 0 && i < (u16)t->itemCount) {
+    if (index >= 0 && index < (u16)t->itemCount) {
         MenuListRow *e = SYS_TBL;
 
-        e += i;
+        e += index;
         TkMn2DrawShapeByKind(x, y, 0);
         TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->id != 0) {
@@ -90,16 +90,16 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
     }
 }
 
-void MenuWeapon_DrawListCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuWeapon_DrawListCursor(Task *window, int x, int y) { TkMn2DrawHandCursor(x, y + ((window->selection - window->firstRow) << 5), 0); }
 
-void MenuWeapon_DrawRows(Task *t, int b, int c, int x, int y)
+void MenuWeapon_DrawRows(Task *t, int mode, int firstRow, int x, int y)
 {
     int i;
 
     x += g_TkMenuEquipListPos[0];
     y += g_TkMenuEquipListPos[1];
     for (i = -1; i < 6; i++) {
-        MenuWeapon_DrawRow(t, x, y, i + c, b);
+        MenuWeapon_DrawRow(t, x, y, i + firstRow, mode);
         TkMn2DrawKickSyncPacket2();
         y += 0x20;
     }
@@ -126,15 +126,15 @@ void MenuWeapon_DrawList(Task *t)
 
 int MenuEquip_WeaponWindowCanClose(Task *window) { return 1; }
 
-void MenuEquip_WeaponWindowInit(Task *o) { o->state = 0; }
+void MenuEquip_WeaponWindowInit(Task *window) { window->state = 0; }
 
 int MenuEquip_WeaponSelectionCheck(Task *window, int index, int action) { return 1; }
 
-void MenuEquip_OpenWeaponWindow(int a, int b)
+void MenuEquip_OpenWeaponWindow(int player, int isArmor)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    MenuWeapon_BuildKindList(a, b);
+    MenuWeapon_BuildKindList(player, isArmor);
     t->owner = 2;
     t->layer = 1;
     t->requiredSelections = 1;
@@ -633,7 +633,7 @@ void TkMenuEquipInitScene(void) { TkMenuEquipLoadLayout(); }
 void MenuEquip_Open(Task *t)
 {
     int i;
-    int p;
+    int player;
 
     t->control.step = 0;
     g_TkMenuEquipListOpen = 0;
@@ -649,8 +649,8 @@ void MenuEquip_Open(Task *t)
         g_TkMenuEquipKeptMP[i] = TkMenuGetMP(i);
     }
     g_TkMenuEquipIsArmor = 0;
-    p = TkMenuGetCurrentPlayer();
-    MenuWeapon_BuildKindList(p, MenuEquip_IsArmorMode());
+    player = TkMenuGetCurrentPlayer();
+    MenuWeapon_BuildKindList(player, MenuEquip_IsArmorMode());
     g_TkMenuEquipFadeStep = 0x155;
     g_TkMenuEquipFade = 0;
     TkMn2SeqStartScene(g_TkMenuEquipSeqScene0);

@@ -7,95 +7,117 @@
 #include "ffx/menu_popup.h"
 #include "ffx/battle_menu_ext.h"
 
-MenuSceneBank *TkMenuGetSceneDataAdrs(int a)
+/* Commands of a track; the primitives 4 to 7 and 10 are the kinds of UiPrim.flags. */
+enum {
+    TRACK_END,
+    TRACK_NOP,
+    TRACK_WAIT_TRACK, /* until the track with this id has ended */
+    TRACK_DELAY,
+    TRACK_RECT,
+    TRACK_LINE,
+    TRACK_LAYOUT,
+    TRACK_MESSAGE,
+    TRACK_LOOP, /* back to the loop start */
+    TRACK_LOOP_START,
+    TRACK_FUNCTION
+};
+
+#define TRACK_LOOP_FOREVER 0x800 /* in the TRACK_LOOP command */
+
+/* MenuScene.groupAndFlags and MenuTrack.idAndFlags */
+#define SCENE_STARTED 0x80000000
+#define SCENE_RUNNING 0x40000000
+#define SCENE_OFFSET_MASK 0x3FFFFFFF
+
+MenuSceneBank *TkMenuGetSceneDataAdrs(int bank)
 {
-    return g_TkMenuSceneBankTable[a];
+    return g_TkMenuSceneBankTable[bank];
 }
 
-void TkMenuSetSceneDataAdrs(int i, void *e)
+void TkMenuSetSceneDataAdrs(int bank, void *data)
 {
-    g_TkMenuSceneBankTable[i] = e;
+    g_TkMenuSceneBankTable[bank] = data;
 }
 
-MenuScene *TkMenuGetSceneRecord(int a, int idx)
+MenuScene *TkMenuGetSceneRecord(int bank, int handle)
 {
-    MenuSceneBank *base;
+    MenuSceneBank *data;
 
-    if (idx != 0) {
-        base = TkMenuGetSceneDataAdrs(a);
-        if (base != 0) {
-            return MENU_SCENE(base, idx);
+    if (handle != 0) {
+        data = TkMenuGetSceneDataAdrs(bank);
+        if (data != 0) {
+            return MENU_SCENE(data, handle);
         }
     }
     return 0;
 }
 
-MenuScene *MenuScene_ResetGroup(int a, int idx, int start)
+MenuScene *MenuScene_ResetGroup(int bank, int handle, int start)
 {
-    MenuScene *e = TkMenuGetSceneRecord(a, idx);
-    MenuTrackGroup *grp;
-    MenuTrack *an;
-    int n;
+    MenuScene *scene = TkMenuGetSceneRecord(bank, handle);
+    MenuTrackGroup *group;
+    MenuTrack *track;
+    int count;
 
-    if (e != 0) {
-        e->groupAndFlags &= 0x3FFFFFFF;
-        grp = (MenuTrackGroup *)((u8 *)TkMenuGetSceneDataAdrs(a) + (e->groupAndFlags & 0x3FFFFFFF));
-        for (n = grp->count, an = grp->tracks; n > 0; n--, an++) {
+    if (scene != 0) {
+        scene->groupAndFlags &= SCENE_OFFSET_MASK;
+        group = (MenuTrackGroup *)((u8 *)TkMenuGetSceneDataAdrs(bank) + (scene->groupAndFlags & SCENE_OFFSET_MASK));
+        for (count = group->count, track = group->tracks; count > 0; count--, track++) {
             if (!start) {
-                an->idAndFlags &= 0x3FFFFFFF;
+                track->idAndFlags &= SCENE_OFFSET_MASK;
             } else {
-                an->idAndFlags |= 0x80000000;
+                track->idAndFlags |= SCENE_STARTED;
             }
-            an->position = 0;
-            an->previousPosition = 0;
-            an->waitTrack = -1;
-            an->remainingFrames = 0;
-            an->loopStart = 0;
-            an->loopCount = 0;
+            track->position = 0;
+            track->previousPosition = 0;
+            track->waitTrack = -1;
+            track->remainingFrames = 0;
+            track->loopStart = 0;
+            track->loopCount = 0;
         }
     }
-    return e;
+    return scene;
 }
 
-void TkMenuStartScene(int a, int idx)
+void TkMenuStartScene(int bank, int handle)
 {
-    MenuScene *e = MenuScene_ResetGroup(a, idx, 1);
+    MenuScene *scene = MenuScene_ResetGroup(bank, handle, 1);
 
-    if (e != 0) {
-        e->groupAndFlags |= 0xC0000000;
+    if (scene != 0) {
+        scene->groupAndFlags |= SCENE_STARTED | SCENE_RUNNING;
     }
 }
 
-void TkMenuStopScene(int a, int idx)
+void TkMenuStopScene(int bank, int handle)
 {
-    MenuScene *e = MenuScene_ResetGroup(a, idx, 0);
+    MenuScene *scene = MenuScene_ResetGroup(bank, handle, 0);
 
-    if (e != 0) {
-        e->groupAndFlags &= 0x3FFFFFFF;
+    if (scene != 0) {
+        scene->groupAndFlags &= SCENE_OFFSET_MASK;
     }
 }
 
-MenuScene *TkMenuIsStartScene(int a, int idx)
+MenuScene *TkMenuIsStartScene(int bank, int handle)
 {
-    MenuScene *e = TkMenuGetSceneRecord(a, idx);
+    MenuScene *scene = TkMenuGetSceneRecord(bank, handle);
 
-    if (e && (e->groupAndFlags & 0x80000000)) {
-        return e;
-    }
-    return 0;
-}
-
-MenuScene *TkMenuIsTermScene(int a, int idx)
-{
-    MenuScene *e = TkMenuGetSceneRecord(a, idx);
-
-    if (e && !(e->groupAndFlags & 0x40000000)) {
-        return e;
+    if (scene && (scene->groupAndFlags & SCENE_STARTED)) {
+        return scene;
     }
     return 0;
 }
 
-void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
+MenuScene *TkMenuIsTermScene(int bank, int handle)
+{
+    MenuScene *scene = TkMenuGetSceneRecord(bank, handle);
+
+    if (scene && !(scene->groupAndFlags & SCENE_RUNNING)) {
+        return scene;
+    }
+    return 0;
+}
+
+void MenuScene_KeyLerp(u16 flags, UiPrim *from, UiPrim *to, float ratio)
 {
     int kind;
     u32 col0;
@@ -111,77 +133,77 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     kind = flags;
     kind &= UI_PRIM_KIND;
     switch (kind) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 8:
-    case 9:
+    case TRACK_END:
+    case TRACK_NOP:
+    case TRACK_WAIT_TRACK:
+    case TRACK_DELAY:
+    case TRACK_LOOP:
+    case TRACK_LOOP_START:
         return;
     }
-    if (a == b) {
-        col0 = a->col0;
-        col1 = a->col1;
+    if (from == to) {
+        col0 = from->col0;
+        col1 = from->col1;
     } else {
-        u32 aCol0 = a->col0;
-        u32 bCol0 = b->col0;
-        u32 aCol1, bCol1;
-        int red = aCol0 & 0xFF;
-        int green = (aCol0 >> 8) & 0xFF;
-        int blue = (aCol0 >> 16) & 0xFF;
-        int alpha = aCol0 >> 24;
-        int bRed = bCol0 & 0xFF;
-        int bGreen = (bCol0 >> 8) & 0xFF;
-        int bBlue = (bCol0 >> 16) & 0xFF;
-        int bAlpha = bCol0 >> 24;
+        u32 fromCol0 = from->col0;
+        u32 toCol0 = to->col0;
+        u32 fromCol1, toCol1;
+        int red = fromCol0 & 0xFF;
+        int green = (fromCol0 >> 8) & 0xFF;
+        int blue = (fromCol0 >> 16) & 0xFF;
+        int alpha = fromCol0 >> 24;
+        int toRed = toCol0 & 0xFF;
+        int toGreen = (toCol0 >> 8) & 0xFF;
+        int toBlue = (toCol0 >> 16) & 0xFF;
+        int toAlpha = toCol0 >> 24;
 
-        if (bRed != red) {
-            red = (int)(bRed * (1.0f - t) + red * t);
+        if (toRed != red) {
+            red = (int)(toRed * (1.0f - ratio) + red * ratio);
         }
-        if (bGreen != green) {
-            green = (int)(bGreen * (1.0f - t) + green * t);
+        if (toGreen != green) {
+            green = (int)(toGreen * (1.0f - ratio) + green * ratio);
         }
-        if (bBlue != blue) {
-            blue = (int)(bBlue * (1.0f - t) + blue * t);
+        if (toBlue != blue) {
+            blue = (int)(toBlue * (1.0f - ratio) + blue * ratio);
         }
-        if (bAlpha != alpha) {
-            alpha = (int)(bAlpha * (1.0f - t) + alpha * t);
+        if (toAlpha != alpha) {
+            alpha = (int)(toAlpha * (1.0f - ratio) + alpha * ratio);
         }
         col0 = red | (green << 8) | (blue << 16) | (alpha << 24);
-        aCol1 = a->col1;
-        bCol1 = b->col1;
-        red = aCol1 & 0xFF;
-        green = (aCol1 >> 8) & 0xFF;
-        blue = (aCol1 >> 16) & 0xFF;
-        alpha = aCol1 >> 24;
-        bRed = bCol1 & 0xFF;
-        bGreen = (bCol1 >> 8) & 0xFF;
-        bBlue = (bCol1 >> 16) & 0xFF;
-        bAlpha = bCol1 >> 24;
-        if (bRed != red) {
-            red = (int)(bRed * (1.0f - t) + red * t);
+        fromCol1 = from->col1;
+        toCol1 = to->col1;
+        red = fromCol1 & 0xFF;
+        green = (fromCol1 >> 8) & 0xFF;
+        blue = (fromCol1 >> 16) & 0xFF;
+        alpha = fromCol1 >> 24;
+        toRed = toCol1 & 0xFF;
+        toGreen = (toCol1 >> 8) & 0xFF;
+        toBlue = (toCol1 >> 16) & 0xFF;
+        toAlpha = toCol1 >> 24;
+        if (toRed != red) {
+            red = (int)(toRed * (1.0f - ratio) + red * ratio);
         }
-        if (bGreen != green) {
-            green = (int)(bGreen * (1.0f - t) + green * t);
+        if (toGreen != green) {
+            green = (int)(toGreen * (1.0f - ratio) + green * ratio);
         }
-        if (bBlue != blue) {
-            blue = (int)(bBlue * (1.0f - t) + blue * t);
+        if (toBlue != blue) {
+            blue = (int)(toBlue * (1.0f - ratio) + blue * ratio);
         }
-        if (bAlpha != alpha) {
-            alpha = (int)(bAlpha * (1.0f - t) + alpha * t);
+        if (toAlpha != alpha) {
+            alpha = (int)(toAlpha * (1.0f - ratio) + alpha * ratio);
         }
         col1 = red | (green << 8) | (blue << 16) | (alpha << 24);
     }
-    x = UI_LERP(a->x, b->x, t);
-    y = UI_LERP(a->y, b->y, t);
+    x = UI_LERP(from->x, to->x, ratio);
+    y = UI_LERP(from->y, to->y, ratio);
     if (flags & UI_PRIM_SCREEN) {
         x += g_TkMenuSceneOffsetX;
         y += g_TkMenuSceneOffsetY;
     }
     switch (kind) {
-    case 4: {
-        int x2 = UI_LERP(a->x2, b->x2, t);
-        int y2 = UI_LERP(a->y2, b->y2, t);
+    case TRACK_RECT: {
+        int x2 = UI_LERP(from->x2, to->x2, ratio);
+        int y2 = UI_LERP(from->y2, to->y2, ratio);
 
         rect.col0 = col0;
         rect.col1 = col1;
@@ -192,9 +214,9 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         TOSeqDrawRect(&rect);
         break;
     }
-    case 5: {
-        int x2 = UI_LERP(a->x2, b->x2, t);
-        int y2 = UI_LERP(a->y2, b->y2, t);
+    case TRACK_LINE: {
+        int x2 = UI_LERP(from->x2, to->x2, ratio);
+        int y2 = UI_LERP(from->y2, to->y2, ratio);
 
         if (flags & UI_PRIM_SCREEN) {
             x2 += g_TkMenuSceneOffsetX;
@@ -209,20 +231,20 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         TOMkpUiPrimLine(&line);
         break;
     }
-    case 6: {
-        int bLayout = b->layout.u;
-        int aLayout = a->layout.u;
+    case TRACK_LAYOUT: {
+        int toLayout = to->layout.u;
+        int fromLayout = from->layout.u;
         int layout;
         int x2;
         int y2;
 
-        if (bLayout == aLayout) {
-            layout = aLayout;
+        if (toLayout == fromLayout) {
+            layout = fromLayout;
         } else {
-            layout = (int)(bLayout * (1.0f - t) + aLayout * t);
+            layout = (int)(toLayout * (1.0f - ratio) + fromLayout * ratio);
         }
-        x2 = UI_LERP(a->x2, b->x2, t);
-        y2 = UI_LERP(a->y2, b->y2, t);
+        x2 = UI_LERP(from->x2, to->x2, ratio);
+        y2 = UI_LERP(from->y2, to->y2, ratio);
 
         layoutPrim.col0 = col0;
         layoutPrim.col1 = col1;
@@ -234,10 +256,10 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         TOMakePktSeqPrimLayout(&layoutPrim);
         break;
     }
-    case 7: {
-        int x2 = UI_LERP(a->x2, b->x2, t);
-        int y2 = UI_LERP(a->y2, b->y2, t);
-        int layout = UI_LERP(a->layout.s, b->layout.s, t);
+    case TRACK_MESSAGE: {
+        int x2 = UI_LERP(from->x2, to->x2, ratio);
+        int y2 = UI_LERP(from->y2, to->y2, ratio);
+        int layout = UI_LERP(from->layout.s, to->layout.s, ratio);
 
         mes.col0 = col0;
         mes.col1 = col1;
@@ -249,14 +271,14 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         TOMakePktSeqPrimMes(&mes);
         break;
     }
-    case 10: {
-        int layout = UI_LERP(a->layout.s, b->layout.s, t);
-        int p16 = UI_LERP(a->p16, b->p16, t);
-        int p18 = UI_LERP(a->p18, b->p18, t);
-        int x2 = UI_LERP(a->x2, b->x2, t);
-        int y2 = UI_LERP(a->y2, b->y2, t);
-        int anim = UI_LERP(a->anim, b->anim, t);
-        int p1E = UI_LERP(a->p1E, b->p1E, t);
+    case TRACK_FUNCTION: {
+        int layout = UI_LERP(from->layout.s, to->layout.s, ratio);
+        int p16 = UI_LERP(from->p16, to->p16, ratio);
+        int p18 = UI_LERP(from->p18, to->p18, ratio);
+        int x2 = UI_LERP(from->x2, to->x2, ratio);
+        int y2 = UI_LERP(from->y2, to->y2, ratio);
+        int anim = UI_LERP(from->anim, to->anim, ratio);
+        int p1E = UI_LERP(from->p1E, to->p1E, ratio);
 
         func.col0 = col0;
         func.col1 = col1;
@@ -275,62 +297,63 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     }
 }
 
-float MenuScene_KeyEase(u16 mode, int elapsed, int duration)
+/* Weight of the old key: 1 at the start of the blend, 0 at the end. */
+float MenuScene_KeyEase(u16 mode, int remaining, int duration)
 {
-    float t = (float)elapsed / (float)duration;
+    float ratio = (float)remaining / (float)duration;
 
     if (duration) {
-        switch (mode & 0x7000) {
-        case 0x1000:
+        switch (mode & UI_PRIM_EASE) {
+        case 0x1000: /* linear */
             break;
-        case 0x2000:
-            t = 1.0f - t;
-            t = t * t;
-            t = 1.0f - t;
+        case 0x2000: /* fast at the end */
+            ratio = 1.0f - ratio;
+            ratio = ratio * ratio;
+            ratio = 1.0f - ratio;
             break;
-        case 0x3000:
-            t = t * t;
+        case 0x3000: /* slow at the end */
+            ratio = ratio * ratio;
             break;
-        case 0x4000:
-            t = 1.0f - t;
-            t *= 3.14159265358979323846f;
-            if (t > 3.14159265358979323846f) {
-                t = 3.14159265358979323846f;
+        case 0x4000: /* cosine */
+            ratio = 1.0f - ratio;
+            ratio *= 3.14159265358979323846f;
+            if (ratio > 3.14159265358979323846f) {
+                ratio = 3.14159265358979323846f;
             }
-            if (t < 0.0f) {
-                t = 0.0f;
+            if (ratio < 0.0f) {
+                ratio = 0.0f;
             }
-            t = cosf(t) + 1.0f;
-            t *= 0.5f;
+            ratio = cosf(ratio) + 1.0f;
+            ratio *= 0.5f;
             break;
         }
     } else {
-        t = 1.0f;
+        ratio = 1.0f;
     }
-    return t;
+    return ratio;
 }
 
-void MenuScene_KeyPick(u16 *code, MenuTrack *an, int t, int dur)
+void MenuScene_KeyPick(u16 *code, MenuTrack *track, int remaining, int duration)
 {
-    UiPrim *cur = (UiPrim *)&code[an->position]; /* DEBT(CAST): primitives are stored inline in the command stream */
-    UiPrim *prev = (UiPrim *)&code[an->previousPosition];
+    UiPrim *cur = (UiPrim *)&code[track->position]; /* DEBT(CAST): primitives are stored inline in the command stream */
+    UiPrim *prev = (UiPrim *)&code[track->previousPosition];
     u16 curFlags = cur->flags;
     u16 prevFlags = prev->flags;
     float ratio;
 
-    if (an->duration < 0) {
+    if (track->duration < 0) {
         MenuScene_KeyLerp(prevFlags, prev, prev, 0.0f);
         return;
     }
-    if (t == 0) {
+    if (remaining == 0) {
         MenuScene_KeyLerp(curFlags, cur, cur, 0.0f);
         return;
     }
-    if (t == dur) {
+    if (remaining == duration) {
         MenuScene_KeyLerp(prevFlags, prev, prev, 0.0f);
         return;
     }
-    ratio = MenuScene_KeyEase(prevFlags, t, dur);
+    ratio = MenuScene_KeyEase(prevFlags, remaining, duration);
     if ((curFlags & UI_PRIM_KIND) == (prevFlags & UI_PRIM_KIND)) {
         MenuScene_KeyLerp(curFlags, prev, cur, ratio);
         return;
@@ -342,262 +365,261 @@ void MenuScene_KeyPick(u16 *code, MenuTrack *an, int t, int dur)
     MenuScene_KeyLerp(curFlags, cur, cur, 0.0f);
 }
 
-u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *a, int op, int flag)
+u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *track, int op, int savePrevious)
 {
-    u8 *st = &g_TkMenuSceneOpLengthTable[op];
-    u16 *r = pc + *st;
+    u16 *next = pc + g_TkMenuSceneOpLengthTable[op];
 
-    if (flag) {
-        a->previousPosition = a->position;
+    if (savePrevious) {
+        track->previousPosition = track->position;
     }
-    a->position += *st;
-    return r;
+    track->position += g_TkMenuSceneOpLengthTable[op];
+    return next;
 }
 
-u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag)
+u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *track, u8 *root, int position, s32 *commands, int savePrevious)
 {
-    if (flag) {
-        a->previousPosition = a->position;
+    if (savePrevious) {
+        track->previousPosition = track->position;
     }
-    a->position = pos;
-    return (u16 *)(root + ofs[a->idAndFlags]) + pos;
+    track->position = position;
+    return (u16 *)(root + commands[track->idAndFlags]) + position;
 }
 
-int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
+int MenuScene_TrackStep(u8 *root, MenuTrackGroup *group, MenuTrack *track, s32 *commands)
 {
-    int ret = 1;
+    int running = 1;
     int loop = 1;
-    u16 *code = (u16 *)(root + ofs[an->idAndFlags]);
-    u16 *pc = code + an->position;
+    u16 *code = (u16 *)(root + commands[track->idAndFlags]);
+    u16 *pc = code + track->position;
 
-    if (an->remainingFrames != 0) {
-        an->remainingFrames--;
-        MenuScene_KeyPick(code, an, an->remainingFrames, an->duration);
+    if (track->remainingFrames != 0) {
+        track->remainingFrames--;
+        MenuScene_KeyPick(code, track, track->remainingFrames, track->duration);
     } else {
         do {
             u16 op = *pc;
-            int kind = op & 0x7FF;
+            int kind = op & UI_PRIM_KIND;
 
             switch (kind) {
-            case 2:
-                an->duration = -1;
-                an->remainingFrames = 0;
-                if (an->waitTrack < 0) {
-                    u32 n = grp->count;
-                    MenuTrack *e = grp->tracks;
+            case TRACK_WAIT_TRACK:
+                track->duration = -1;
+                track->remainingFrames = 0;
+                if (track->waitTrack < 0) {
+                    u32 count = group->count;
+                    MenuTrack *other = group->tracks;
                     u16 id = pc[1];
                     u32 i;
 
-                    for (i = 0; i < n; i++, e++) {
-                        if (id == (e->idAndFlags & 0x3FFFFFFF)) {
-                            an->waitTrack = i;
+                    for (i = 0; i < count; i++, other++) {
+                        if (id == (other->idAndFlags & SCENE_OFFSET_MASK)) {
+                            track->waitTrack = i;
                             break;
                         }
                     }
                 }
-                if (an->waitTrack >= 0 && (grp->tracks + an->waitTrack)->idAndFlags < 0) {
+                if (track->waitTrack >= 0 && (group->tracks + track->waitTrack)->idAndFlags < 0) {
                     loop = 0;
                 } else {
-                    an->duration = 0;
-                    an->waitTrack = -1;
-                    pc = MenuScene_TrackAdvance(pc, an, kind, 0);
+                    track->duration = 0;
+                    track->waitTrack = -1;
+                    pc = MenuScene_TrackAdvance(pc, track, kind, 0);
                 }
                 break;
-            case 3: {
-                u16 dur = pc[1];
+            case TRACK_DELAY: {
+                u16 duration = pc[1];
 
-                an->duration = -1;
-                an->remainingFrames = dur;
-                if (dur != 0) {
-                    an->remainingFrames = dur - 1;
+                track->duration = -1;
+                track->remainingFrames = duration;
+                if (duration != 0) {
+                    track->remainingFrames = duration - 1;
                     loop = 0;
                 }
-                pc = MenuScene_TrackAdvance(pc, an, kind, 1);
+                pc = MenuScene_TrackAdvance(pc, track, kind, 1);
                 break;
             }
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 10: {
-                u16 dur = pc[1];
+            case TRACK_RECT:
+            case TRACK_LINE:
+            case TRACK_LAYOUT:
+            case TRACK_MESSAGE:
+            case TRACK_FUNCTION: {
+                u16 duration = pc[1];
 
-                pc = MenuScene_TrackAdvance(pc, an, kind, 1);
-                an->remainingFrames = dur;
-                an->duration = dur;
-                if (dur != 0) {
-                    an->remainingFrames = dur - 1;
+                pc = MenuScene_TrackAdvance(pc, track, kind, 1);
+                track->remainingFrames = duration;
+                track->duration = duration;
+                if (duration != 0) {
+                    track->remainingFrames = duration - 1;
                     loop = 0;
                 }
                 break;
             }
-            case 8:
-                if (op & 0x800) {
-                    an->loopCount = 1;
-                } else if (an->loopCount <= 0) {
-                    an->loopCount = pc[1];
+            case TRACK_LOOP:
+                if (op & TRACK_LOOP_FOREVER) {
+                    track->loopCount = 1;
+                } else if (track->loopCount <= 0) {
+                    track->loopCount = pc[1];
                 } else {
-                    an->loopCount--;
+                    track->loopCount--;
                 }
-                if (an->loopCount > 0) {
-                    pc = MenuScene_TrackJump(pc, an, root, an->loopStart, ofs, 0);
+                if (track->loopCount > 0) {
+                    pc = MenuScene_TrackJump(pc, track, root, track->loopStart, commands, 0);
                 } else {
-                    pc = MenuScene_TrackAdvance(pc, an, kind, 0);
-                    an->loopCount = 0;
+                    pc = MenuScene_TrackAdvance(pc, track, kind, 0);
+                    track->loopCount = 0;
                 }
                 break;
-            case 9:
-                pc = MenuScene_TrackAdvance(pc, an, kind, 0);
-                an->loopStart = an->position;
+            case TRACK_LOOP_START:
+                pc = MenuScene_TrackAdvance(pc, track, kind, 0);
+                track->loopStart = track->position;
                 break;
-            case 1:
-                pc = MenuScene_TrackAdvance(pc, an, kind, 1);
+            case TRACK_NOP:
+                pc = MenuScene_TrackAdvance(pc, track, kind, 1);
                 break;
-            case 0:
-                an->idAndFlags &= 0x3FFFFFFF;
-                an->duration = -1;
-                an->remainingFrames = 0;
-                ret = 0;
+            case TRACK_END:
+                track->idAndFlags &= SCENE_OFFSET_MASK;
+                track->duration = -1;
+                track->remainingFrames = 0;
+                running = 0;
                 loop = 0;
                 break;
             }
         } while (loop != 0);
-        MenuScene_KeyPick(code, an, an->remainingFrames, an->duration);
+        MenuScene_KeyPick(code, track, track->remainingFrames, track->duration);
     }
-    return ret;
+    return running;
 }
 
-int TkMenuExecScene(int a, int idx)
+int TkMenuExecScene(int bank, int handle)
 {
-    MenuScene *e = TkMenuIsStartScene(a, idx);
+    MenuScene *scene = TkMenuIsStartScene(bank, handle);
     MenuSceneBank *root;
-    s32 *ofs;
-    MenuTrackGroup *grp;
-    MenuTrack *an;
-    int n;
-    int res;
+    s32 *commands;
+    MenuTrackGroup *group;
+    MenuTrack *track;
+    int count;
+    int running;
 
-    if (e == 0) {
+    if (scene == 0) {
         return 0;
     }
-    res = 0;
-    g_TkMenuSceneOffsetX = e->x;
-    g_TkMenuSceneOffsetY = e->y;
-    root = TkMenuGetSceneDataAdrs(a);
-    ofs = (s32 *)((u8 *)root + root->commandTable);
-    grp = (MenuTrackGroup *)((u8 *)root + (e->groupAndFlags & 0x3FFFFFFF));
-    for (n = grp->count, an = grp->tracks; n > 0; n--, an++) {
-        res |= MenuScene_TrackStep((u8 *)root, grp, an, ofs);
+    running = 0;
+    g_TkMenuSceneOffsetX = scene->x;
+    g_TkMenuSceneOffsetY = scene->y;
+    root = TkMenuGetSceneDataAdrs(bank);
+    commands = (s32 *)((u8 *)root + root->commandTable);
+    group = (MenuTrackGroup *)((u8 *)root + (scene->groupAndFlags & SCENE_OFFSET_MASK));
+    for (count = group->count, track = group->tracks; count > 0; count--, track++) {
+        running |= MenuScene_TrackStep((u8 *)root, group, track, commands);
     }
-    if (res == 0) {
-        e->groupAndFlags &= 0xBFFFFFFF;
+    if (running == 0) {
+        scene->groupAndFlags &= ~SCENE_RUNNING;
     }
-    return res;
+    return running;
 }
 
-void TkMenuExecLayer(int a, int g)
+void TkMenuExecLayer(int bank, int layer)
 {
     MenuSceneBank *root;
-    s32 *p;
-    s32 n;
+    s32 *handles;
+    s32 count;
 
-    g = g < 0 ? 0 : (g < 16 ? g : 15);
-    root = TkMenuGetSceneDataAdrs(a);
-    if (root == 0 || root->layers[g] == 0) {
+    layer = layer < 0 ? 0 : (layer < 16 ? layer : 15);
+    root = TkMenuGetSceneDataAdrs(bank);
+    if (root == 0 || root->layers[layer] == 0) {
         return;
     }
-    p = (s32 *)((u8 *)root + root->layers[g]);
-    for (n = *p++; n != 0; n--) {
-        TkMenuExecScene(a, *p++);
+    handles = (s32 *)((u8 *)root + root->layers[layer]);
+    for (count = *handles++; count != 0; count--) {
+        TkMenuExecScene(bank, *handles++);
     }
 }
 
-void TOMenuExecLayerHandle(int a, int g, int idx)
+void TOMenuExecLayerHandle(int bank, int layer, int handle)
 {
     MenuSceneBank *root;
-    s32 *p;
-    s32 n;
+    s32 *handles;
+    s32 count;
 
-    g = g < 0 ? 0 : (g < 16 ? g : 15);
-    root = TkMenuGetSceneDataAdrs(a);
-    if (root == 0 || root->layers[g] == 0) {
+    layer = layer < 0 ? 0 : (layer < 16 ? layer : 15);
+    root = TkMenuGetSceneDataAdrs(bank);
+    if (root == 0 || root->layers[layer] == 0) {
         return;
     }
-    p = (s32 *)((u8 *)root + root->layers[g]);
-    for (n = *p++; n != 0; n--) {
-        if (idx == *p++) {
-            TkMenuExecScene(a, idx);
+    handles = (s32 *)((u8 *)root + root->layers[layer]);
+    for (count = *handles++; count != 0; count--) {
+        if (handle == *handles++) {
+            TkMenuExecScene(bank, handle);
         }
     }
 }
 
-int TkMenuGetSceneOffsetX(int a, int idx)
+int TkMenuGetSceneOffsetX(int bank, int handle)
 {
-    MenuSceneBank *base;
+    MenuSceneBank *data;
 
-    if (idx == 0) {
+    if (handle == 0) {
         return 0;
     }
-    base = TkMenuGetSceneDataAdrs(a);
-    if (base == 0) {
+    data = TkMenuGetSceneDataAdrs(bank);
+    if (data == 0) {
         return 0;
     }
-    return MENU_SCENE(base, idx)->x;
+    return MENU_SCENE(data, handle)->x;
 }
 
-int TkMenuGetSceneOffsetY(int a, int idx)
+int TkMenuGetSceneOffsetY(int bank, int handle)
 {
-    MenuSceneBank *base;
+    MenuSceneBank *data;
 
-    if (idx == 0) {
+    if (handle == 0) {
         return 0;
     }
-    base = TkMenuGetSceneDataAdrs(a);
-    if (base == 0) {
+    data = TkMenuGetSceneDataAdrs(bank);
+    if (data == 0) {
         return 0;
     }
-    return MENU_SCENE(base, idx)->y;
+    return MENU_SCENE(data, handle)->y;
 }
 
-void TkMenuSetSceneOffset(int a, int idx, int x, int y)
+void TkMenuSetSceneOffset(int bank, int handle, int x, int y)
 {
-    MenuSceneBank *base;
-    MenuScene *e;
+    MenuSceneBank *data;
+    MenuScene *scene;
 
-    if (idx != 0) {
-        base = TkMenuGetSceneDataAdrs(a);
-        if (base != 0) {
-            e = MENU_SCENE(base, idx);
-            e->x = x;
-            e->y = y;
+    if (handle != 0) {
+        data = TkMenuGetSceneDataAdrs(bank);
+        if (data != 0) {
+            scene = MENU_SCENE(data, handle);
+            scene->x = x;
+            scene->y = y;
         }
     }
 }
 
-int TkMenuGetSceneHandle(int a, const char *name)
+int TkMenuGetSceneHandle(int bank, const char *name)
 {
     MenuSceneBank *root;
-    const u8 *c;
+    const u8 *s;
     u8 ch;
-    u32 h;
-    s32 *p;
-    int n;
+    u32 hash;
+    s32 *bucket;
+    int count;
 
-    a = a < 0 ? 0 : (a < 8 ? a : 7);
-    root = TkMenuGetSceneDataAdrs(a);
+    bank = bank < 0 ? 0 : (bank < 8 ? bank : 7);
+    root = TkMenuGetSceneDataAdrs(bank);
     if (root == 0) {
         return 0;
     }
-    h = 0;
-    c = (const u8 *)name;
-    while ((ch = *c++) != 0) {
-        h ^= ch;
+    hash = 0;
+    s = (const u8 *)name;
+    while ((ch = *s++) != 0) {
+        hash ^= ch;
     }
-    p = (s32 *)(sptr)root->sceneBuckets[h & 0xF];
-    if (p != 0) {
-        p = (s32 *)((u8 *)p + (uptr)root);
-        for (n = *p++; n != 0; n--, p += sizeof(MenuScene) / sizeof(*p)) {
-            MenuScene *scene = (MenuScene *)p;
+    bucket = (s32 *)(sptr)root->sceneBuckets[hash & 0xF];
+    if (bucket != 0) {
+        bucket = (s32 *)((u8 *)bucket + (uptr)root);
+        for (count = *bucket++; count != 0; count--, bucket += sizeof(MenuScene) / sizeof(*bucket)) {
+            MenuScene *scene = (MenuScene *)bucket;
             if (strcmp((u8 *)root + scene->nameOffset, name) == 0) {
                 return (u8 *)scene - (u8 *)root;
             }
@@ -606,70 +628,70 @@ int TkMenuGetSceneHandle(int a, const char *name)
     return 0;
 }
 
-u32 TkMenuGetParam(int a, int idx)
+u32 TkMenuGetParam(int bank, int handle)
 {
     MenuScene *scene;
 
-    if (idx < 0) {
+    if (handle < 0) {
         return 0;
     }
-    scene = (MenuScene *)TkMenuGetSceneDataAdrs(a);
+    scene = (MenuScene *)TkMenuGetSceneDataAdrs(bank);
     if (scene == 0) {
         return 0;
     }
-    scene = MENU_SCENE(scene, idx);
+    scene = MENU_SCENE(scene, handle);
     return scene->groupAndFlags;
 }
 
-int TkMenuGetParamOffset(int a, int idx, int i)
+int TkMenuGetParamOffset(int bank, int handle, int index)
 {
     MenuParameter *param;
-    int ret;
+    int value;
 
-    if (idx < 0) {
+    if (handle < 0) {
         return 0;
     }
-    param = (MenuParameter *)TkMenuGetSceneDataAdrs(a);
+    param = (MenuParameter *)TkMenuGetSceneDataAdrs(bank);
     if (param == 0) {
-        ret = 0;
+        value = 0;
     } else {
-        param = (MenuParameter *)((u8 *)param + idx);
-        ret = *(param->values + i);
+        param = (MenuParameter *)((u8 *)param + handle);
+        value = *(param->values + index);
     }
-    return ret;
+    return value;
 }
 
-int TkMenuGetParamHandle(int a, const char *name)
+int TkMenuGetParamHandle(int bank, const char *name)
 {
     MenuSceneBank *root;
-    const u8 *c;
+    const u8 *s;
     u8 ch;
-    u32 h;
-    u32 *p;
-    int n;
-    u32 w;
+    u32 hash;
+    u32 *bucket;
+    int count;
+    u32 nameAndCount;
     int step;
 
-    a = a < 0 ? 0 : (a < 8 ? a : 7);
-    root = TkMenuGetSceneDataAdrs(a);
+    bank = bank < 0 ? 0 : (bank < 8 ? bank : 7);
+    root = TkMenuGetSceneDataAdrs(bank);
     if (root == 0) {
         return 0;
     }
-    h = 0;
-    c = (const u8 *)name;
-    while ((ch = *c++) != 0) {
-        h ^= ch;
+    hash = 0;
+    s = (const u8 *)name;
+    while ((ch = *s++) != 0) {
+        hash ^= ch;
     }
-    p = (u32 *)(sptr)root->parameterBuckets[h & 0xF];
-    if (p != 0) {
-        p = (u32 *)((u8 *)p + (uptr)root);
-        for (n = *p++; n != 0; n--) {
-            w = ((MenuParameter *)p)->nameAndCount;
-            if (strcmp((u8 *)root + (w & 0xFFFFFF), name) == 0) {
-                return (u8 *)p - (u8 *)root;
+    bucket = (u32 *)(sptr)root->parameterBuckets[hash & 0xF];
+    if (bucket != 0) {
+        bucket = (u32 *)((u8 *)bucket + (uptr)root);
+        for (count = *bucket++; count != 0; count--) {
+            nameAndCount = ((MenuParameter *)bucket)->nameAndCount;
+            if (strcmp((u8 *)root + (nameAndCount & 0xFFFFFF), name) == 0) {
+                return (u8 *)bucket - (u8 *)root;
             }
-            step = (w >> 24) + 1;
-            p += step;
+            step = (nameAndCount >> 24) + 1;
+            bucket += step;
         }
     }
     return 0;
@@ -677,9 +699,9 @@ int TkMenuGetParamHandle(int a, const char *name)
 
 void TkMenuInitSeq(void)
 {
-    int i;
+    int bank;
 
-    for (i = 0; i < 8; i++) {
-        TkMenuSetSceneDataAdrs(i, 0);
+    for (bank = 0; bank < 8; bank++) {
+        TkMenuSetSceneDataAdrs(bank, 0);
     }
 }

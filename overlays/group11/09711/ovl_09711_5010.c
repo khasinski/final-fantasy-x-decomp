@@ -1,24 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-typedef struct ChrInfo_09711 {
-    int id;            /* 0x00 */
-    void *hnd;         /* 0x04 */
-    u8 pad08[0x0C];
-    s16 a14;           /* 0x14 */
-    s16 a16;           /* 0x16 */
-    u8 pad18[4];
-    float w;           /* 0x1C */
-    float h;           /* 0x20 */
-    float s24;         /* 0x24 */
-    float sz;          /* 0x28 */
-    u8 pad2C[4];
-    u_long128 pos0;    /* 0x30 */
-    u_long128 pos1;    /* 0x40 */
-    float mtx0[16];    /* 0x50 */
-    float mtx1[16];    /* 0x90 */
-} ChrInfo_09711;
-
+#include "scene_objects.h"
 
 struct Chr;
 void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
@@ -28,7 +11,7 @@ float MsGetChrHeight(int);
 int MsGetChrScale(int, float *);
 float Ch_GetDataScale(void *);
 
-void scene_actor_init_from_chr(ChrInfo_09711 *c)
+void scene_actor_init_from_chr(SceneActor *c)
 {
     float sc[4];
     int ang;
@@ -36,29 +19,29 @@ void scene_actor_init_from_chr(ChrInfo_09711 *c)
     if (c->id == 255) {
         return;
     }
-    c->hnd = MsGetChrHandle(c->id);
-    MsGetChrPos(c->id, &c->pos0);
+    c->handle = MsGetChrHandle(c->id);
+    MsGetChrPos(c->id, &c->battlePos.quad);
     {
-        u_long128 pos = c->pos0;
-        c->pos1 = pos;
+        u_long128 pos = c->battlePos.quad;
+        c->position.quad = pos;
     }
-    Ch_GetRootGlobalMatrix(c->hnd, c->mtx0);
-    sceVu0CopyMatrix(c->mtx1, c->mtx0);
+    Ch_GetRootGlobalMatrix(c->handle, c->battleMtx);
+    sceVu0CopyMatrix(c->mtx.f, c->battleMtx);
     ang = (int)(MsGetChrBtlDir(c->id) * 32768.0f / 3.1415927f);
-    c->a16 = ang;
-    c->a14 = ang;
-    c->w = MsGetChrWidth(c->id);
-    c->h = MsGetChrHeight(c->id);
-    if (c->h < c->w) {
-        c->sz = c->w;
+    c->yaw = ang;
+    c->battleYaw = ang;
+    c->width = MsGetChrWidth(c->id);
+    c->height = MsGetChrHeight(c->id);
+    if (c->height < c->width) {
+        c->scale = c->width;
     } else {
-        c->sz = c->h;
+        c->scale = c->height;
     }
-    if (c->sz > 25.0f) {
-        c->sz = (float)(0.025 / (double)c->sz);
+    if (c->scale > 25.0f) {
+        c->scale = (float)(0.025 / (double)c->scale);
     } else {
-        c->sz = 0.001f;
+        c->scale = 0.001f;
     }
     MsGetChrScale(c->id, sc);
-    c->s24 = c->sz = c->sz * (Ch_GetDataScale(c->hnd) * sc[1]);
+    c->baseScale = c->scale = c->scale * (Ch_GetDataScale(c->handle) * sc[1]);
 }
