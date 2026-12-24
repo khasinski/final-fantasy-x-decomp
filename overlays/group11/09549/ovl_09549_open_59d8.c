@@ -42,7 +42,7 @@ void blitzoff_bubble_init(void)
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;
     anim_particle_pool_init(&g_bubble_pool, &g_bubble_particles, 100);
-    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.100000001f, 0.0f);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.1f, 0.0f);
 }
 
 void blitzoff_bubble_update(void)
@@ -85,6 +85,6 @@ int blitzoff_effect_init(void *eff_id)
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;
     anim_particle_pool_init(&g_bubble_pool, &g_bubble_particles, 100);
-    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.100000001f, 0.0f);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.1f, 0.0f);
     return 1;
 }

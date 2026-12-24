@@ -30,7 +30,7 @@ void blitzoff_ballup_init(void)
     g_ballup_part.pose.angles[2] = 0;
     g_ballup_part.pose.angles[3] = 1;
     g_ballup_part.pose.scale[0] = 0.03125f;
-    g_ballup_part.pose.scale[1] = 0.0375000015f;
+    g_ballup_part.pose.scale[1] = 0.0375f;
     g_ballup_part.pose.scale[2] = 0.03125f;
     g_ballup_part.pose.scale[3] = 1.0f;
     g_ballup_pos[0] = 0.0f;

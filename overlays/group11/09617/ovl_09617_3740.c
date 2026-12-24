@@ -3,26 +3,6 @@
 #include "externs.h"
 
 extern void triumphant_grasp_grab_task(EgoTaskCall *);
-extern void EgoMovMat_init_scaled(void *);
-
-static __inline__ void call_EgoMovMat_init_scaled(GraspMovingMatrix *obj, EgoNode *ringParent, EgoStdMat *parent,
-                                                  EgoIVec *rotation, EgoVec *scale, EgoChr *character) {
-    struct {
-        GraspMovingMatrix *obj;
-        EgoNode *ringParent;
-        EgoStdMat *parent;
-        EgoIVec *rotation;
-        EgoVec *scale;
-        EgoChr *character;
-    } m;
-    m.obj = obj;
-    m.ringParent = ringParent;
-    m.parent = parent;
-    m.rotation = rotation;
-    m.scale = scale;
-    m.character = character;
-    EgoMovMat_init_scaled(&m);
-}
 
 void triumphant_grasp_grab_start(GraspGrab *o, EgoChr *target, EgoChr *caster, EgoBoneMat *hand) {
     EgoFloat4 matrix[4];
@@ -35,7 +15,7 @@ void triumphant_grasp_grab_start(GraspGrab *o, EgoChr *target, EgoChr *caster, E
     ego_chr_get_scale(target, &o->targetScale.v);
     ego_ivec_init(&o->rotation, &g_scene_root);
     ego_chr_get_yaw16(target, &o->rotation.v);
-    call_EgoMovMat_init_scaled(&o->matrix, &g_scene_root, &g_root_mat, &o->rotation, &o->targetScale, target);
+    ego_mov_mat_init_scaled(&o->matrix, &g_scene_root, &g_root_mat, &o->rotation, &o->targetScale, target);
     o->matrix.base.order = 1;
 
     ego_chr_get_root_mtx(caster, matrix);

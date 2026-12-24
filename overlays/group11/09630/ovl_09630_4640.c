@@ -19,15 +19,14 @@ static inline void copy_vec(void *dst, void *src) {
 void dark_shiva_summon_cloak_burst_start(void) {
     MeshEffect09630 *work = g_scene_work;
     P8PObj *emitter;
-    u8 *v0;
     float ang1;
     float ang2;
 
     emitter = &work->objects[4];
     particle_mgr_start(&g_particle_mgr, emitter, 0, 0, 0, 0, 0.0007f);
     copy_vec(emitter->trans.f, work->emissionPosition.f);
-    *(emitter->rot.f + 1) = work->heading;
-    *(emitter->trans.f + 1) -= 15.0f;
+    emitter->rot.f[1] = work->heading;
+    emitter->trans.f[1] -= 15.0f;
 
     emitter = &work->objects[5];
     particle_mgr_start(&g_particle_mgr, emitter, 0, 0, 0, 0, 0.000525f);
@@ -38,10 +37,10 @@ void dark_shiva_summon_cloak_burst_start(void) {
     } else if (ang1 < -3.1415927f) {
         ang1 += 6.2831855f;
     }
-    *(emitter->rot.f + 1) = ang1;
-    *(emitter->rot.f + 2) = 0.7853982f;
-    *(emitter->offset.f) = 15.0f;
-    *(emitter->trans.f + 1) -= 15.0f;
+    emitter->rot.f[1] = ang1;
+    emitter->rot.f[2] = 0.7853982f;
+    emitter->offset.f[0] = 15.0f;
+    emitter->trans.f[1] -= 15.0f;
 
     emitter++;
     particle_mgr_start(&g_particle_mgr, emitter, 0, 0, 0, 0, 0.00035f);
@@ -70,34 +69,34 @@ void dark_shiva_summon_cloak_burst_start(void) {
     effect_target_set_calc_norm(2, 1);
 
     {
-        ColorTrack *v0 = &work->flash;
-        v0->start[2] = 0x80;
-        v0->start[1] = 0x80;
-        v0->start[0] = 0x80;
-        v0->start[3] = 0x80;
-        v0->end[0] = 0x80;
-        v0->end[1] = 0x80;
-        v0->end[2] = 0x80;
-        v0->end[3] = 0;
-        v0->delay = 0;
-        v0->blend = 0x48;
-        v0->fix = 0;
-        effect_color_flash_start(v0, 0x18);
+        ColorTrack *flash = &work->flash;
+        flash->start[2] = 0x80;
+        flash->start[1] = 0x80;
+        flash->start[0] = 0x80;
+        flash->start[3] = 0x80;
+        flash->end[0] = 0x80;
+        flash->end[1] = 0x80;
+        flash->end[2] = 0x80;
+        flash->end[3] = 0;
+        flash->delay = 0;
+        flash->blend = 0x48;
+        flash->fix = 0;
+        effect_color_flash_start(flash, 0x18);
     }
 
     {
-        Burst *v0 = &work->burst;
-        v0->color[0] = 0x80;
-        v0->color[1] = 0x80;
-        v0->color[2] = 0x80;
-        v0->color[3] = 0x30;
-        v0->mode = 4;
-        v0->scale = 0.05f;
-        v0->phase = 0;
-        v0->timer = 0;
-        v0->start = 0;
-        v0->end = 0;
-        effect_zoom_blur_start(v0, 0x32);
+        Burst *burst = &work->burst;
+        burst->color[0] = 0x80;
+        burst->color[1] = 0x80;
+        burst->color[2] = 0x80;
+        burst->color[3] = 0x30;
+        burst->mode = 4;
+        burst->scale = 0.05f;
+        burst->phase = 0;
+        burst->timer = 0;
+        burst->start = 0;
+        burst->end = 0;
+        effect_zoom_blur_start(burst, 0x32);
     }
 
     Sg_SetFocus(0, 0);

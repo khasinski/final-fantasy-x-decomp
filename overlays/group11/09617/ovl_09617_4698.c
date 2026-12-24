@@ -1,17 +1,12 @@
-#include "common.h"
+#include "ego_mov_mat.h"
 
-typedef struct {
-    u8 *p00;
-    u32 w04;
-    float f08;
-} Arg4698_09617_4698;
-
-void EgoMovMat_set_target_scale(Arg4698_09617_4698 *a0)
+/* The move itself happens in EgoMovMat_visit. */
+void EgoMovMat_set_target_scale(EgoMovMatMove *move)
 {
-    u8 *v0 = a0->p00;
-    u32 w = a0->w04;
+    EgoMovMat *mat = move->mat;
+    EgoStdMat *parent = move->parent;
 
-    v0[0x14D] = 1;
-    *(u32 *)(v0 + 0x150) = w;
-    *(float *)(v0 + 0x1B8) = a0->f08;
+    EGO_MOV_MAT_MOVING(mat) = 1;
+    mat->newParent = parent;
+    mat->newScaleFactor = move->scaleFactor;
 }

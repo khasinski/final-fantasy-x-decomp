@@ -122,10 +122,10 @@
     "functions": 1,
     "discovered_code_bytes": 160,
     "syms": {
-      "D_01B0AA58": "0x01B0BB68",
+      "g_effect_id": "0x01B0BB68",
       "g_ready_sent": "0x01B0BB6C",
       "g_effect_oef2_data": "0x01B11350",
-      "D_01BEC260": "0x01BC0E10",
+      "g_se_oef2_data": "0x01BC0E10",
       "effect_targets_init_battle": "0x01B04610",
       "effect_tex_clut_cue_range": "0x01B06048",
       "effect_save_screen_color": "0x01B06778",

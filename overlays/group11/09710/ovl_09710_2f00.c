@@ -2,7 +2,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern float D_01B007D4;
+extern float g_s3_move_y;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
@@ -38,7 +38,7 @@ int macalania_spring3_s3_move_init(Slot80 *p)
 }
 
 #define SHARED_FN macalania_spring3_s3_move_update
-#define SHARED_S1 D_01B007D4
+#define SHARED_S1 g_s3_move_y
 #include "shared/func_01B01F78_09710.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

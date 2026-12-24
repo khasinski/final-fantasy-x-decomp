@@ -37,7 +37,7 @@ void yojimbo_summon_portal_open_start(void) {
     portal = (ParticlePoseView *)&s->particles[8];
     particle_mgr_start(&g_particle_mgr, portal, 8, 0, 0, 0, 0.01f);
     copy_vec(portal->translation, s->origin.f);
-    portal->rotation[0] = -1.57079637f;
+    portal->rotation[0] = -1.5707964f;
     portal->rotation[1] = s->yaw;
     portal->translation[1] -= 30.0f;
 
@@ -66,12 +66,12 @@ void yojimbo_summon_emit_point_light(struct ScriptWork *script_work, void *conte
     PetalWork *petal = (PetalWork *)script_work;
     P8PObj *pobj = context;
     float mat[16];
-    float v[4];
+    float world[4];
     YojimboWork *s = g_scene;
-    int idx = script_work->cls->callbackIndex;
-    float *src = petal->lightPosition;
-    float *dst1 = s->lightPositions[idx];
-    float *dst2 = s->lightColors[idx];
+    int index = script_work->cls->callbackIndex;
+    float *offset = petal->lightPosition;
+    float *position = s->lightPositions[index];
+    float *color = s->lightColors[index];
 
     sceVu0UnitMatrix(mat);
     mat[0] = pobj->scale.f[0];
@@ -79,17 +79,17 @@ void yojimbo_summon_emit_point_light(struct ScriptWork *script_work, void *conte
     mat[10] = pobj->scale.f[2];
     sceVu0RotMatrix(mat, mat, pobj->rot.f);
     sceVu0CopyVectorXYZ(&mat[12], pobj->trans.f);
-    v[0] = src[0];
-    v[1] = src[1];
-    v[2] = src[2];
-    v[3] = 1.0f;
-    sceVu0ApplyMatrix(v, mat, v);
-    dst1[0] = v[0];
-    dst1[1] = v[1];
-    dst1[2] = v[2];
-    dst1[3] = 10.0f;
-    dst2[0] = 0.5f;
-    dst2[1] = 0.5f;
-    dst2[2] = 0.5f;
-    dst2[3] = 1.0f;
+    world[0] = offset[0];
+    world[1] = offset[1];
+    world[2] = offset[2];
+    world[3] = 1.0f;
+    sceVu0ApplyMatrix(world, mat, world);
+    position[0] = world[0];
+    position[1] = world[1];
+    position[2] = world[2];
+    position[3] = 10.0f;
+    color[0] = 0.5f;
+    color[1] = 0.5f;
+    color[2] = 0.5f;
+    color[3] = 1.0f;
 }

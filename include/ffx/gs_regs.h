@@ -9,6 +9,7 @@
 #define GS_REG_TEX1_1     0x14
 #define GS_REG_XYOFFSET_1 0x18
 #define GS_REG_XYOFFSET_2 0x19
+#define GS_REG_TEXA       0x3B
 #define GS_REG_FOGCOL     0x3D
 #define GS_REG_TEXFLUSH   0x3F
 #define GS_REG_SCISSOR_1  0x40

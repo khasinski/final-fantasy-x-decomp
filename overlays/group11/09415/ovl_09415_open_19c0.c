@@ -9,8 +9,8 @@ extern void *g_shape_packet_buf;
 extern void *g_shape_packet_ptr;
 extern u8 g_particle_heap_mgr;
 extern int g_tt_scene;
-extern char D_01B029C8[];
-extern char D_01B029D8[];
+extern char g_msg_s1_time[];
+extern char g_msg_effect_terminate[];
 
 extern void *g_PppCurrentHeapMgr;
 extern u8 g_pppCameraMatrix;
@@ -23,7 +23,7 @@ extern void effect_debug_screen_locate(int, int);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
-#define SHARED_FN sahagin_splash_update
+#define SHARED_FN sahagin_dive_effect_update
 #define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 g_ppp_packet_buf
@@ -31,12 +31,12 @@ extern int timed_effect_ring_end_quiet(void *);
 #define SHARED_S5 g_shape_packet_buf
 #define SHARED_S6 effect_debug_screen_locate
 #define SHARED_S7 effect_debug_screen_print
-#define SHARED_S8 D_01B029C8
+#define SHARED_S8 g_msg_s1_time
 #define SHARED_S9 g_tt_scene
 #define SHARED_S10 timed_effect_ring_update
 #define SHARED_S11 timed_effect_ring_end_quiet
 #define SHARED_S12 effect_debug_log
-#define SHARED_S13 D_01B029D8
+#define SHARED_S13 g_msg_effect_terminate
 #define SHARED_S14 g_effect_id
 #define SHARED_S15 g_effect_frame
 #include "shared/func_01B019C0_09415.inc.c"

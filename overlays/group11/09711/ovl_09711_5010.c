@@ -11,37 +11,37 @@ float MsGetChrHeight(int);
 int MsGetChrScale(int, float *);
 float Ch_GetDataScale(void *);
 
-void scene_actor_init_from_chr(SceneActor *c)
+void scene_actor_init_from_chr(SceneActor *actor)
 {
-    float sc[4];
-    int ang;
+    float chrScale[4];
+    int yaw;
 
-    if (c->id == 255) {
+    if (actor->id == 255) {
         return;
     }
-    c->handle = MsGetChrHandle(c->id);
-    MsGetChrPos(c->id, &c->battlePos.quad);
+    actor->handle = MsGetChrHandle(actor->id);
+    MsGetChrPos(actor->id, &actor->battlePos.quad);
     {
-        u_long128 pos = c->battlePos.quad;
-        c->position.quad = pos;
+        u_long128 pos = actor->battlePos.quad;
+        actor->position.quad = pos;
     }
-    Ch_GetRootGlobalMatrix(c->handle, c->battleMtx);
-    sceVu0CopyMatrix(c->mtx.f, c->battleMtx);
-    ang = (int)(MsGetChrBtlDir(c->id) * 32768.0f / 3.1415927f);
-    c->yaw = ang;
-    c->battleYaw = ang;
-    c->width = MsGetChrWidth(c->id);
-    c->height = MsGetChrHeight(c->id);
-    if (c->height < c->width) {
-        c->scale = c->width;
+    Ch_GetRootGlobalMatrix(actor->handle, actor->battleMtx);
+    sceVu0CopyMatrix(actor->mtx.f, actor->battleMtx);
+    yaw = (int)(MsGetChrBtlDir(actor->id) * 32768.0f / 3.1415927f);
+    actor->yaw = yaw;
+    actor->battleYaw = yaw;
+    actor->width = MsGetChrWidth(actor->id);
+    actor->height = MsGetChrHeight(actor->id);
+    if (actor->height < actor->width) {
+        actor->scale = actor->width;
     } else {
-        c->scale = c->height;
+        actor->scale = actor->height;
     }
-    if (c->scale > 25.0f) {
-        c->scale = (float)(0.025 / (double)c->scale);
+    if (actor->scale > 25.0f) {
+        actor->scale = (float)(0.025 / (double)actor->scale);
     } else {
-        c->scale = 0.001f;
+        actor->scale = 0.001f;
     }
-    MsGetChrScale(c->id, sc);
-    c->baseScale = c->scale = c->scale * (Ch_GetDataScale(c->handle) * sc[1]);
+    MsGetChrScale(actor->id, chrScale);
+    actor->baseScale = actor->scale = actor->scale * (Ch_GetDataScale(actor->handle) * chrScale[1]);
 }

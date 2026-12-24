@@ -12,14 +12,14 @@ SceneSlot80 *scene_slot80_pool_alloc(void);
 void scene_sprite_step_anim(SceneSlot80 *, ShapeFrame *);
 
 /* Puts up to n sprites on random bones of the actor. */
-void scene_sprite_pool_spawn_on_bones(SceneActor *actor, ShapeAnimation *animation, int n, float scale)
+void scene_sprite_pool_spawn_on_bones(SceneActor *actor, ShapeAnimation *animation, int count, float scale)
 {
     int nbones;
     SceneSlot80 *p;
     float r;
 
     nbones = Ch_GetNbElem(actor->handle);
-    while (--n != -1) {
+    while (--count != -1) {
         p = scene_slot80_pool_alloc();
         if (p == 0) {
             break;

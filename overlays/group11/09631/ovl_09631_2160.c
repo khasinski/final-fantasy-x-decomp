@@ -1,7 +1,7 @@
 #include "ovl_resident.h"
 #include "scene.h"
 
-void effect_color_flash_start(void *a0, int a1);
+void effect_color_flash_start(void *flash, int duration);
 
 void dark_bahamut_summon_intro_flash_start(void)
 {

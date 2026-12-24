@@ -30,7 +30,7 @@ extern u8 g_s2_tt_scene[];
 extern float g_bubble_pos[4];
 extern float g_smallsplash_base_pos[4];
 extern float g_splash_base_pos[4];
-extern char D_01B01A10[];
+extern char g_msg_s1_bubble_init[];
 extern char g_msg_s1_bubble_close[];
 extern char g_msg_s2_smallsplash_init[];
 extern char g_msg_s2_smallsplash_close[];
@@ -57,7 +57,7 @@ int effect_unused_stub_return_1(void)
 
 #define SHARED_FN oasis_splash_part0_start
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B01A10
+#define SHARED_S2 g_msg_s1_bubble_init
 #define SHARED_S3 g_particle_heap_mgr
 #define SHARED_S4 g_bubble_part
 #define SHARED_S5 g_particle_cfg
@@ -257,7 +257,7 @@ void oasis_splash_busy_wait(void)
 
 int oasis_splash_update(void)
 {
-    int pad[4]; /* DEBT(PADDING): match 0x20 stack frame */
+    int pad[4]; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them; the same in 09581 */
     if (Sg_GetCurExecFrames() == 0 || g_motion_ready == 0) {
         return 0;
     }

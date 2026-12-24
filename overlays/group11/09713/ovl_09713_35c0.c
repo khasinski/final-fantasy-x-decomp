@@ -7,12 +7,12 @@ extern u8 g_debug_line_screen_mtx[];
 
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(s32 *, float *);
-extern void effect_debug_screen_print(const char *, ...);
+extern int effect_debug_screen_print(char *, ...);
 extern void effect_debug_emit_line_xyz(s32, s32, s32, s32, s32, s32, unsigned long);
 
 #define print_vec(fmt, name, v) effect_debug_screen_print((fmt), (name), (v)[0], (v)[1], (v)[2], (v)[3])
 
-s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
+s32 effect_debug_line_draw_clip_log(float *from, float *to, unsigned long color)
 {
     register struct vector_frame *vectors __asm__("$29"); /* DEBT(REG): pin to match ee-gcc register allocation */
     struct vector_frame {
@@ -33,8 +33,8 @@ s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
     float t;
     float b;
 
-    sceVu0CopyVector(frame.p0, a0);
-    sceVu0CopyVector(frame.p1, a1);
+    sceVu0CopyVector(frame.p0, from);
+    sceVu0CopyVector(frame.p1, to);
     {
         vectors = &frame;
 
@@ -130,6 +130,6 @@ s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
     sceVu0DivVectorXYZ(n1, pc1, frame.c1[3]);
     sceVu0FTOI4Vector(i0, pn0);
     sceVu0FTOI4Vector(i1, n1);
-    effect_debug_emit_line_xyz(i1[0], i1[1], i1[2], i0[0], i0[1], i0[2], a2);
+    effect_debug_emit_line_xyz(i1[0], i1[1], i1[2], i0[0], i0[1], i0[2], color);
     return 1;
 }

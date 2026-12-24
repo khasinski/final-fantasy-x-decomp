@@ -21,9 +21,9 @@ UNITS = {  # source file: folders of its functions in asm/
     "op/op_2CEFF0.c": "op/op_2CEFF0", "op/opp_2AE320.c": "op/opp_2AC750", "op/opu/opu_29DC40.c": "op/opu/opu_29DC40",
     "platform/ffx_2DCE38.c": "platform/ffx_2DCE38", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
     "sa/sa_170BC4.c": "sa/sa_170BC4", "sa/sa_task.c": "sa/sa_task"}
-TABLES = {"eff_sin_t": 0x4000, "D_003735C0": 0x60, "D_00373620": 0x60, "D_00373710": 0x10, "g_OpuVRevOffsetTable": 0x10,
-          "D_00566300": 0x10, "g_OpTexSizeTable": 0x40}
-EXTRA = {"g_GsEnvInitPacket": 0x100, "g_OpMdGsEnvPacket": 0x100, "D_00580E00": 8, "D_00580E04": 8, "D_00580E10": 8,
+TABLES = {"eff_sin_t": 0x4000, "g_OpVectorOperandScaleTable": 0x60, "g_OpVector256OperandScaleTable": 0x60, "D_00373710": 0x10, "g_OpuVRevOffsetTable": 0x10,
+          "g_Vu0SinCoeffs": 0x10, "g_OpTexSizeTable": 0x40}
+EXTRA = {"g_GsEnvInitPacket": 0x100, "g_OpMdGsEnvPacket": 0x100, "g_SgVtexTable": 8, "g_SgNormTable": 8, "D_00580E10": 8,
          "jtbl_00373518": 0x40}
 
 # C code behind the functions of a unit: converts between the 32-bit layouts of the test data and the structures
@@ -122,7 +122,7 @@ void t_pack(u8 *ee, int offset) { load(ee); SaMovPackDecodedToU8(&work, offset);
 int t_step(const u8 *src, const u8 *end, const u8 *next, int split, int which)
 {
     SaLzInput in = { src, split ? 0 : end, next };
-    if (which) func_00256074(&in); else func_00255EA4(&in);
+    if (which) sa_meth02dec_split_check_end(&in); else sa_meth01dec_split_check_end(&in);
     return (in.end == 0) << 16 | (in.src == next ? 1 : in.src == src ? 2 : 3);
 }
 """}
@@ -406,7 +406,13 @@ def c_unit(path):
         asm, _, rest = block.partition("\n#else\n")
         if "INCLUDE_HASM(" in asm and "\n#endif" not in asm:
             parts.append(rest[:rest.index("\n#endif")] + "\n")
-    return top + "\n" + "\n".join(p for p in parts if "sa_task_c.h" not in p)
+    parts = [p for p in parts if "sa_task_c.h" not in p]
+    # the constants of the file itself: its unnamed enums, and the macros that the C versions use and that have one definition
+    local = re.findall(r"^enum \{.*?\};", text, re.M | re.S)
+    macros = re.findall(r"^(#define (\w+)(?:.*\\\n)*.*)$", text, re.M)
+    names = [name for _, name in macros]
+    local += [m for m, name in macros if names.count(name) == 1 and m not in top and re.search(r"\b%s\b" % name, "".join(parts))]
+    return "\n".join([top, *local, *parts])
 
 
 @unittest.skipUnless(shutil.which("clang"), "needs clang")
@@ -423,7 +429,7 @@ class Handwritten(unittest.TestCase):
         files = [os.path.join(cls.tmp, "data.c")]
         with open(files[0], "w") as f:
             f.write('#include "common.h"\n#include "vu0.h"\nVu0Regs vu0_regs = VU0_REGS_INIT;\nVu0Vec vu0_data_mem[256];\n'
-                    "sptr D_00580E00, D_00580E04;\nvoid saHostPrint(const char *s) {}\n")
+                    "sptr g_SgVtexTable, g_SgNormTable;\nvoid saHostPrint(const char *s) {}\n")
             for n, data in cls.tables.items():
                 f.write("__attribute__((aligned(16))) u8 %s[] = {%s};\n" % (n, ",".join(map(str, data))))
         flags = ["-std=gnu89", "-w", "-O1", "-ffp-contract=off", "-fsigned-char", "-I" + ROOT + "/include", "-I" + ROOT + "/src"]
@@ -490,9 +496,9 @@ class Handwritten(unittest.TestCase):
 
     def test_coverage(self):
         """Every handwritten function of src/game has a test here, or is in this list with its reason"""
-        untested = {"task_init_asm", "task_create_asm", "func_00171090", "task_run_asm", "task_wait",   # stack switch
-                    "func_00171530", "printf_hook_set", "func_001715C0",                              # stack, code patching
-                    "func_00123C40"}                                                                    # waits for VU1
+        untested = {"task_init_asm", "task_create_asm", "task_entry_asm", "task_run_asm", "task_wait",   # stack switch
+                    "SaCallOnStack", "printf_hook_set", "printf_unhooked",                              # stack, code patching
+                    "Sg_Vu0SetFbrst"}                                                                    # waits for VU1
         with open(os.path.abspath(__file__)) as f:
             text = f.read()
         for path in glob.glob(ROOT + "/src/game/**/*.c", recursive=True):
@@ -697,7 +703,7 @@ class Handwritten(unittest.TestCase):
                 self.equal(out, got, exact=True, what="%s seed %d" % (name, seed))
 
     def test_lz_step(self):
-        for which, name in enumerate(["func_00255EA4", "func_00256074"]):
+        for which, name in enumerate(["sa_meth01dec_split_check_end", "sa_meth02dec_split_check_end"]):
             for at in (9, 10, 11):
                 for done in (0, 1):
                     cpu = self.cpu()
@@ -735,7 +741,7 @@ class Handwritten(unittest.TestCase):
                 self.equal(m, c, exact=True, what="%s seed %d" % (name, seed))
 
     def test_fills(self):
-        for name in ("SaMovFillBlackMacroblock", "func_00170E14"):
+        for name in ("SaMovFillBlackMacroblock", "SaMovClearMacroblock"):
             cpu = self.cpu()
             m = cpu.region(0x10000, b"\xA5" * 0x320)
             c = self.buf(m)
@@ -775,8 +781,8 @@ class Handwritten(unittest.TestCase):
         data = self.floats(rng, 44)
         cpu.region(0x10000, data)
         c = self.buf(data)
-        cpu.call("func_00123844", 0x10000, 0x10040, 0x10070)
-        self.lib.func_00123844(*[ctypes.c_void_p(ctypes.addressof(c) + o) for o in (0, 0x40, 0x70)])
+        cpu.call("Sg_Vu0LoadMatrices", 0x10000, 0x10040, 0x10070)
+        self.lib.Sg_Vu0LoadMatrices(*[ctypes.c_void_p(ctypes.addressof(c) + o) for o in (0, 0x40, 0x70)])
         for n in [*range(4, 8), *range(17, 24)]:
             self.assertEqual(cpu.vf[n], list(self.vf(n)), n)
         # and a vector through the first matrix
@@ -786,19 +792,19 @@ class Handwritten(unittest.TestCase):
             cpu.region(0x20000 + seed * 0x100, coords)
             out = cpu.region(0x30000 + seed * 0x100, bytes(16))
             got = self.buf(bytes(16))
-            cpu.call("func_00123C00", 0x30000 + seed * 0x100, 0x20000 + seed * 0x100)
-            self.lib.func_00123C00(got, self.buf(coords))
+            cpu.call("Sg_Vu0TransformU16Vec", 0x30000 + seed * 0x100, 0x20000 + seed * 0x100)
+            self.lib.Sg_Vu0TransformU16Vec(got, self.buf(coords))
             self.equal(out, got)
 
     def tables_at(self, cpu, positions, normals):
-        """Sets the vertex tables with func_00123878 on both sides"""
-        for n in ("D_00580E00", "D_00580E04"):
+        """Sets the vertex tables with sg_setvtex_and_normal on both sides"""
+        for n in ("g_SgVtexTable", "g_SgNormTable"):
             cpu.region(self.symbols[n], bytes(8))
         cpu.region(0x500000 + 0x800000, positions)
         cpu.region(0x600000 + 0x800000, normals)
-        cpu.call("func_00123878", 0xD00000, 0xE00000)
+        cpu.call("sg_setvtex_and_normal", 0xD00000, 0xE00000)
         c = self.buf(positions), self.buf(normals)
-        self.lib.func_00123878(*[ctypes.c_void_p(ctypes.addressof(x)) for x in c])
+        self.lib.sg_setvtex_and_normal(*[ctypes.c_void_p(ctypes.addressof(x)) for x in c])
         return c
 
     def test_expand(self):

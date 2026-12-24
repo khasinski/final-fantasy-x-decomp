@@ -3,13 +3,13 @@
 
 void EgoNode_append_child(EgoAppendChildArg *args)
 {
-    EgoNode *p = args->parent;
-    EgoNode *c = args->child;
+    EgoNode *parent = args->parent;
+    EgoNode *child = args->child;
 
-    c->next = p;
-    c->prev = p->last;
-    p->last->next = c;
-    p->last = c;
-    c->parent = p;
-    p->count++;
+    child->next = parent;
+    child->prev = parent->last;
+    parent->last->next = child;
+    parent->last = child;
+    child->parent = parent;
+    parent->count++;
 }

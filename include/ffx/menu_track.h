@@ -60,7 +60,7 @@ extern u8 g_TOSjisConvTable[];
 extern char g_TOSwapEnvReadStateFmt[];
 extern char g_TOSwapEnvCountFmt[];
 void *TOGetFFXToAlbhedTblAdrs(void);
-void TOSeqInitAllScene(int i);
+void TOSeqInitAllScene(int bank);
 void TODapsSetPos(int x, int y);
 
 void TODapsPrintf(char *fmt, ...);
