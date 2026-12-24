@@ -4,7 +4,6 @@
 
 extern DiamondDustScene *g_scene_work;
 
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void diamond_dust_gray_fade_in(void)
 {

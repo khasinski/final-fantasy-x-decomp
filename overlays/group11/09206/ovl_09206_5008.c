@@ -3,7 +3,6 @@
 #include "p8_api.h"
 extern MeshEffect09206 *g_scene_work;
 
-extern void effect_screen_fade_gray_start(P8Fade *, float, float, s32, s32);
 
 void shiva_summon_yuna_reposition_fade_out(void)
 {

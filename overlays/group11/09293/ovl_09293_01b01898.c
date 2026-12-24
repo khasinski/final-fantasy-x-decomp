@@ -31,7 +31,6 @@ extern u8 g_work_mem[];
 void death_aura_nodes_init(void);
 void death_target_apply_tex_and_mdc(void);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
-void effect_screen_fade_gray_start(void *a0, float a3, float a4, int a1, int a2);
 
 int dissolve_death_scene_init(void)
 {

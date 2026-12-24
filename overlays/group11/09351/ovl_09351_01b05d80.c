@@ -1,7 +1,7 @@
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
 extern ParticleScene9351 *g_scene_work;
-extern void effect_screen_fade_gray_start(ParticleTransition *, float, float, int, int);
 
 void hellfire_restore_gray_fade(void)
 {

@@ -26,7 +26,6 @@ extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 int ochu_dance_scene_init(void)
 {

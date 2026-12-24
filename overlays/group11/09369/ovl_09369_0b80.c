@@ -13,7 +13,6 @@ extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_ovl_res[];
 
 extern void boss_flash_death_burst_task(P8Task *);
-extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 int boss_flash_death_scene_init(void) {
     unsigned char *p;

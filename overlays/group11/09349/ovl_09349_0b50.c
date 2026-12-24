@@ -29,7 +29,6 @@ extern u8 effect_apply_damage_all[];
 
 extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void particle_projectile_start(void *, int, float);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 static inline void copy_vec(void *dst, void *src)
 {

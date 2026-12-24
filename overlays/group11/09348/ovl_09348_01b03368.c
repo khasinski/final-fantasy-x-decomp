@@ -7,7 +7,6 @@ extern PartScene9348 *g_scene_work;
 
 extern void Ch_Vu1SetClipmode(void *, int);
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void ifrit_summon_drop_prepare(void) {
     PartScene9348 *s = g_scene_work;

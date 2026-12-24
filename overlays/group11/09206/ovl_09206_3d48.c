@@ -6,7 +6,6 @@
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void shiva_summon_fade_blur_in(void)
 {

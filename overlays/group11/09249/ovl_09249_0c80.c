@@ -39,7 +39,6 @@ extern u8 g_impact_sound_cmds[];
 extern P8Motion g_actor_motion_seq;
 
 extern void rising_actor_spawn(void);
-extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void rising_actor_emit_particles(void);
 

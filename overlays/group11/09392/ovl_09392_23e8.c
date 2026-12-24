@@ -83,7 +83,6 @@ extern struct Oef2Hdr g_effect_oef2_data;
 
 struct Chr;
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void mesh_draw_animated_uv(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
 extern void triangle_particles_gs_setup(void);
 extern int triangle_particles_update_draw(void *, void *, void *, int);

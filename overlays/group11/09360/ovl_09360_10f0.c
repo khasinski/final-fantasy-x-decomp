@@ -8,7 +8,6 @@ extern SparkDeathWork *g_scene_work;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void effect_target_set_transparent(int, int, float);
 
 void spark_death_hide_target_cb(P8PObj *obj);

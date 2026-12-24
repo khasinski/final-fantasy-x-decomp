@@ -40,7 +40,6 @@ extern u8 g_work_mem[];
 
 extern float atan2f(float, float);
 
-extern void effect_target_set_shade_color(int, float, float, float, int);
 extern P8PObj *particle_mgr_start(void *, void *, float, int, int, int, void *);
 
 void shade_breath_main_task(P8Task *a0);

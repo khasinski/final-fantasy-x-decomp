@@ -24,7 +24,6 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void spark_death_ambient_sparks_task(P8Task *);
 extern void spark_death_brighten_target(void);
 extern void spark_death_fade_out_cb(P8PObj *);

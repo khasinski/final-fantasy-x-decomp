@@ -24,7 +24,6 @@ extern void mana_beam_main_task(P8Task *);
 
 extern void effect_targets_sort_list(s32, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern void mana_beam_select_script(void);
 
 s32 mana_beam_scene_init(void)

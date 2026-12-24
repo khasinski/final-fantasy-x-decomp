@@ -21,7 +21,6 @@ extern u8 g_work_mem[];
 
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
 extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, int, float, float, float);
-extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void flan_self_destruct_main_task(P8Task *a0);
 

@@ -7,7 +7,6 @@
 extern P8Targets g_targets;
 extern DiamondDustScene *g_scene_work;
 
-void effect_target_set_shade_color(int a0, float f0, float f1, float f2, int a1);
 
 static inline void copy_vec(void *dst, void *src)
 {

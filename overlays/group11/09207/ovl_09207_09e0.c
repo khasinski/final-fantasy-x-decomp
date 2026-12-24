@@ -25,7 +25,6 @@ extern u8 g_work_mem[];
 
 extern int effect_target_is_flying(int);
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void heavenly_strike_main_task(P8Task *a0);
 void heavenly_strike_fall_cb(P8PObj *a0);

@@ -8,7 +8,6 @@
 
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
-void effect_target_set_shade_color(int a0, float f0, float f1, float f2, int a1);
 
 void bahamut_summon_approach_spin_step(void)
 {

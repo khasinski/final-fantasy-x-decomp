@@ -8,7 +8,6 @@ extern ParticleModel g_front_flame_model;
 extern ParticleScene9351 *g_scene_work;
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void effect_screen_fade_gray_start(ParticleTransition *, float, float, int, int);
 
 void hellfire_camera_free(void)
 {

@@ -9,7 +9,6 @@ extern u8 g_eruption_intro_sound_cmds[];
 extern void ifrit_summon_emblem_lift_cb(P8PObj *);
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void ifrit_summon_eruption_intro_start(void)
 {

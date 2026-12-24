@@ -4,6 +4,7 @@
 #include "scene.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8Vec g_finish_particle_offsets[5];
 extern int g_finish_particle_delay_frames[5];
@@ -11,7 +12,6 @@ extern u8 g_particle_mgr[];
 extern HellbiterWork *g_scene_work;
 
 void particle_mgr_start(void *a0, P8PObj *a1, int a2, int a3, float f0, int t0, void *t1);
-void effect_screen_fade_gray_start(P8Fade *a0, float f0, float f1, int a1, int a2);
 
 void hellbiter_boss_finish_cb(void)
 {
