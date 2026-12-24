@@ -2,7 +2,7 @@
 
 extern s32 g_elem_charge_particle_ids[];
 extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);
-extern void D_01B046A8(P8PObj *);
+extern void effect_caster_weapon_sync_pobj_pos(P8PObj *);
 
 void reels_elem_charge_start(EffectScript *script) {
     TrailScene *work = g_scene;
@@ -15,7 +15,7 @@ void reels_elem_charge_start(EffectScript *script) {
     id = g_elem_charge_particle_ids[kind];
     sub = &work->objects[id];
     particle_mgr_start(&g_particle_mgr, sub, id, 0, 0, 0, 0.1f);
-    sub->on_tick = &D_01B046A8;
+    sub->on_tick = &effect_caster_weapon_sync_pobj_pos;
     *(sub->rot.f + 1) = work->yaw;
     {
         s32 kind2 = blk->mode;

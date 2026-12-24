@@ -152,7 +152,7 @@ void needles_projectile_task_10k(W3Task *t)
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.01f;
     rcefObjSetupDraw(&g_RcefMainCtx, o, 1);
-    *((u8 *)o + 984) = 66;
+    *(u8 *)&o->draw.draw.request.drawId = 66; /* low byte only */
     r = rand();
     if (r != r / 2 * 2) {
         rcefTaskSetSeq(t, needles_spawn_hit_anime);

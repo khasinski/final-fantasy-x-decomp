@@ -4,7 +4,7 @@
 #include "reels_slot.h"
 
 extern s32 g_reel_set_by_kind[];
-extern void reels_slot_draw(void *arg0, void *arg1);
+extern void reels_slot_draw(void *unused1, void *unused2);
 extern s32 g_effect_id;
 extern ReelsSlot g_reels_slot;
 

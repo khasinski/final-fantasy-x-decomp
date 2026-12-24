@@ -19,5 +19,5 @@ void banishing_blade_paths_dispatch(void)
     }
     banishing_blade_four_paths_start();
     effect_screen_fade_gray_start(&w->tracks[2], 0.6f, 1.0f, 0x1E, 0x6E);
-    w->tracks[2].value = 0.7f;
+    w->tracks[2].start[0] = 0.7f;
 }

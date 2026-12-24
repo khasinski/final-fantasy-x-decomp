@@ -2,9 +2,8 @@
 #include "ffx/dma_channel.h"
 #include "ffx/oef2.h"
 
-#include "ovl_qword.h"
+#include "ffx/gs_image.h"
 #include "ovl_resident.h"
-typedef unsigned long u64;
 
 typedef struct {
     s32 tex_idx;
@@ -39,94 +38,94 @@ void reels_slot_draw_symbol(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 
     y1 = y16 + ((h + 0x730) << 4) - 8;
 
     p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000010;
+    p->ul128 = 0;
+    p->ui32[0] = 0x70000010;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0xEULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0x1000000000008001ULL;
+    p->ul64[1] = 0xEULL;
     p++;
 
-    p->d[0] = 0x0000008000000044ULL;
-    p->d[1] = 0x42ULL;
+    p->ul64[0] = 0x0000008000000044ULL;
+    p->ul64[1] = 0x42ULL;
     p++;
 
-    p->q = 0;
-    p->d[0] = 0xD02E400000008001ULL;
-    p->d[1] = 0x0005125125125126ULL;
+    p->ul128 = 0;
+    p->ul64[0] = 0xD02E400000008001ULL;
+    p->ul64[1] = 0x0005125125125126ULL;
     p++;
 
     tex = (u64 *)op_oef2_a_get(&g_tex_se_oef2_data, 2, t->tex_idx);
-    p->d[0] = *tex;
+    p->ul64[0] = *tex;
     p++;
 
-    p->f[0] = u0;
-    p->f[1] = v0;
-    p->f[2] = 1.0f;
+    p->f32[0] = u0;
+    p->f32[1] = v0;
+    p->f32[2] = 1.0f;
     p++;
 
-    p->w[0] = rgb;
-    p->w[1] = rgb;
-    p->w[2] = rgb;
-    p->w[3] = alpha;
+    p->ui32[0] = rgb;
+    p->ui32[1] = rgb;
+    p->ui32[2] = rgb;
+    p->ui32[3] = alpha;
     p++;
 
-    p->w[0] = x0;
-    p->w[1] = y0;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x0;
+    p->ui32[1] = y0;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->f[0] = u1;
-    p->f[1] = v0;
-    p->f[2] = 1.0f;
+    p->f32[0] = u1;
+    p->f32[1] = v0;
+    p->f32[2] = 1.0f;
     p++;
 
-    p->w[0] = rgb;
-    p->w[1] = rgb;
-    p->w[2] = rgb;
-    p->w[3] = alpha;
+    p->ui32[0] = rgb;
+    p->ui32[1] = rgb;
+    p->ui32[2] = rgb;
+    p->ui32[3] = alpha;
     p++;
 
-    p->w[0] = x1;
-    p->w[1] = y0;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x1;
+    p->ui32[1] = y0;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->f[0] = u0;
-    p->f[1] = v1;
-    p->f[2] = 1.0f;
+    p->f32[0] = u0;
+    p->f32[1] = v1;
+    p->f32[2] = 1.0f;
     p++;
 
-    p->w[0] = rgb;
-    p->w[1] = rgb;
-    p->w[2] = rgb;
-    p->w[3] = alpha;
+    p->ui32[0] = rgb;
+    p->ui32[1] = rgb;
+    p->ui32[2] = rgb;
+    p->ui32[3] = alpha;
     p++;
 
-    p->w[0] = x0;
-    p->w[1] = y1;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x0;
+    p->ui32[1] = y1;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
     p++;
 
-    p->f[0] = u1;
-    p->f[1] = v1;
-    p->f[2] = 1.0f;
+    p->f32[0] = u1;
+    p->f32[1] = v1;
+    p->f32[2] = 1.0f;
     p++;
 
-    p->w[0] = rgb;
-    p->w[1] = rgb;
-    p->w[2] = rgb;
-    p->w[3] = alpha;
+    p->ui32[0] = rgb;
+    p->ui32[1] = rgb;
+    p->ui32[2] = rgb;
+    p->ui32[3] = alpha;
     p++;
 
-    p->w[0] = x1;
-    p->w[1] = y1;
-    p->w[2] = 0;
-    p->w[3] = 0;
+    p->ui32[0] = x1;
+    p->ui32[1] = y1;
+    p->ui32[2] = 0;
+    p->ui32[3] = 0;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);

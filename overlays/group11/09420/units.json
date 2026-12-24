@@ -219,8 +219,8 @@
     "functions": 3,
     "discovered_code_bytes": 704,
     "syms": {
-      "D_01B046F8": "0x01B046F8",
-      "D_01B04708": "0x01B04708",
+      "g_msg_tt_scene_init": "0x01B046F8",
+      "g_msg_tt_scene_close": "0x01B04708",
       "effect_debug_log": "0x01B03858",
       "effect_debug_error": "0x01B03888"
     }
@@ -274,8 +274,8 @@
     "functions": 1,
     "src": "ovl_09420_next_ready0.c",
     "syms": {
-      "D_01B00850": "0x01B00850",
-      "D_01B00854": "0x01B00854",
+      "g_cue_done": "0x01B00850",
+      "g_ready_sent": "0x01B00854",
       "g_motion_ready": "0x01B00858",
       "g_effect_id": "0x01B00870",
       "geosgano_ready_poll": "0x01B03510"

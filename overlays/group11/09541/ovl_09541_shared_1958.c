@@ -13,7 +13,7 @@ extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern u64 g_GsEnvInitPacket[];
 extern int g_debug_line_pkt_index;
-extern float D_01B005D0[3];
+extern float g_debug_cursor_pos[3];
 extern DbgPkt *g_debug_line_pkts[2];
 
 extern void *op_spr_alloc(int);
@@ -118,7 +118,7 @@ void effect_debug_draw_line_3d(void *mtx, float *p0, float *p1, u64 rgba)
 }
 
 #define SHARED_FN effect_debug_draw_axis_cross
-#define SHARED_S1 D_01B005D0
+#define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 effect_debug_draw_line_3d
 #include "shared/func_01B04028_09142.inc.c"
 #undef SHARED_FN
