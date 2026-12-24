@@ -18,6 +18,8 @@ extern s32 g_WeaponNameTableSize;
 extern ExcelTable *g_WeaponNameTable; /* weapon-name text table (MsWeaponNameRead) */
 extern s32 g_SepTransCount;
 extern s32 g_BtlMemCheck;
+/* Address of the reserved block. An integer in the original: MsMemCheckSum matches only with a signed integer (12 off with any
+   pointer type or u32, 19 as a struct or an array with g_BtlMemCheck). */
 extern sptr g_BtlMemCheckBuf;
 extern void *g_BtlRegMotion;
 extern s8 g_BtlRegMotionFlag;
