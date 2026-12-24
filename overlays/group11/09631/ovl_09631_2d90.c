@@ -5,8 +5,8 @@
 
 void **particle_mgr_get_shape_anim(void *mgr, int index);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
-void particle_mgr_free(void *mgr, void *particle);
-void particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
+int particle_mgr_free(void *mgr, void *particle);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);

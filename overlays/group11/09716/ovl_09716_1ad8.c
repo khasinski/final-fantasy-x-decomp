@@ -7,7 +7,7 @@
 extern void *g_caster_hsv_palette;
 
 extern P8PObj *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void op_chara_hsv(struct Chr *, void *, int, int, int, int);

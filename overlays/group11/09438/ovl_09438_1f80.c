@@ -11,7 +11,7 @@ extern u8 g_impact_sound_cmds[];
 extern int g_limit_mode;
 extern void shooting_star_eject_flight_task(P8Task *);
 
-void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 void effect_sound_seq_init(void *g, void *resource, void *commands);
 int effect_apply_damage(int, int);
 void effect_target_set_visible_appear(int, int);

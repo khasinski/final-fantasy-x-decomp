@@ -427,7 +427,7 @@ int penance_death_draw(void)
     float envMatrix[16];
     void *envTexture;
     int i;
-    int frame;
+    u32 frame;
     OefParticleSlot *part;
     float random;
     float unit;
@@ -475,15 +475,15 @@ int penance_death_draw(void)
     if (g_effect_frame >= 0xF) {
         if (g_effect_frame < 0x69) {
             frame = g_effect_frame - 0xF;
-            draw.request.color.channel[3] = (u32)(frame << 7) / 0x5A;
+            draw.request.color.channel[3] = (frame << 7) / 0x5A;
         } else if (g_effect_frame < 0x78) {
             draw.request.color.channel[3] = 0x80;
         } else {
             frame = g_effect_frame - 0x78;
-            if ((u32)frame >= 0x64) {
+            if (frame >= 0x64) {
                 goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            draw.request.color.channel[3] = (u32)((0x64 - frame) << 7) / 0x64;
+            draw.request.color.channel[3] = ((0x64 - frame) << 7) / 0x64;
         }
         draw.request.workBuffer = g_SgPacketPtr;
         draw.request.matrix = worldScreen;
@@ -493,9 +493,9 @@ int penance_death_draw(void)
     }
 skip:
     frame = g_effect_frame - 0xBE;
-    if ((u32)frame < 0xB4) {
+    if (frame < 0xB4) {
         if (g_strobe_frames_left == 0) {
-            if ((u32)frame < 0x96) {
+            if (frame < 0x96) {
                 g_strobe_start_frame = frame;
                 frames = 20.0f;
                 random = frnd();

@@ -16,7 +16,7 @@ extern void effect_set_opponents_visible(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_chr_dispose_with_mgrp(int);
 extern void effect_motion_seq_end(void *, int);
-extern void particle_mgr_free_all(void *);
+extern int particle_mgr_free_all(void *);
 extern void effect_camera_init(int);
 extern void effect_camera_free(void);
 extern EffectCamera *effect_camera_get_slot(int);

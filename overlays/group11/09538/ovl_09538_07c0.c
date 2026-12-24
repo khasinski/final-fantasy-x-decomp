@@ -19,7 +19,7 @@ extern P8PObj g_hit_particles[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(signed char *);
-extern void effect_target_get_yaw(int);
+extern float effect_target_get_yaw(int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);

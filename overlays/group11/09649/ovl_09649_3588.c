@@ -13,7 +13,7 @@ extern P8Motion g_caster_motion_seq;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern s32 particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, ParticleModelUpdate);
+extern ParticleModel *particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, ParticleModelUpdate);
 extern void hellfire_target_impact_cb(ParticleModel *);
 extern void effect_screen_shake_start(void *, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);

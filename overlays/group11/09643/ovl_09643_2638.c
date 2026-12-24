@@ -11,10 +11,10 @@
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void particle_mgr_free(void *mgr, void *particle);
+int particle_mgr_free(void *mgr, void *particle);
 void vec3_add_rotated_offset(void *rot, void *pos, void *ofs);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
-int particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_screen_blur_start(BlurTrack *track, int frames);
 void effect_screen_shake_start(ParticleShake *track, int frames);
 void effect_set_map_draw_group2(int on);

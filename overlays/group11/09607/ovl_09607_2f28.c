@@ -5,7 +5,7 @@ extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern s32 particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
+extern ParticleModel *particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void effect_zoom_blur_start(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);

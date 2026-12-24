@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 
-extern s32 Sg_LightSetDir(int, void *);
+extern void Sg_LightSetDir(int, void *);
 extern void Sg_LightSetColor(int, void *);
 extern void effect_task_free(P8Task *);
 extern float angle_unwrap_signed(float, float);

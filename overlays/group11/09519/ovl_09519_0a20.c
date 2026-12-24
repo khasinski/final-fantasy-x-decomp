@@ -18,7 +18,7 @@ extern P8SoundFollower g_caster_sound_follower;
 extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);

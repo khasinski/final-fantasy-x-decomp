@@ -20,7 +20,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void animated_particle_pool_init(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 extern void particle_obj_pool_init(void *, int);
 
 int blitz_ace_scene_start(void)

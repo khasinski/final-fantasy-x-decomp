@@ -12,7 +12,7 @@ extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
 extern int effect_debug_log(char *, ...);
-extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 int macalania_spring1_effect_update(void)
 {

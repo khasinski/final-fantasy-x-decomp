@@ -3,7 +3,7 @@
 
 extern u8 g_particle_mgr[];
 extern ParticleScene9649 *g_scene_work;
-extern s32 particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
+extern ParticleModel *particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
 
 void hellfire_short_origin_flame_start(void)
 {

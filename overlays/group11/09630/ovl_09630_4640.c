@@ -8,7 +8,7 @@ extern MeshEffect09630 *g_scene_work;
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_org_mtx(s32, void *);
-extern void effect_target_set_calc_norm(s32, s32);
+extern int effect_target_set_calc_norm(s32, s32);
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_zoom_blur_start(Burst *, s32);
 

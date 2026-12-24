@@ -16,7 +16,7 @@ extern void effect_scene_init_state(void);
 extern void effect_set_map_color_mod(int);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void animated_particle_pool_init(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 
 int effect_script_anim_scene_init(void)
 {

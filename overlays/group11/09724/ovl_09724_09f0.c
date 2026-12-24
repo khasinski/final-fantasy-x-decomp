@@ -22,7 +22,7 @@ extern void icefall_main_task(P8Task *);
 extern void effect_env_tri_draw_shape1_rot094(struct ScriptWork *, int);
 extern void effect_env_tri_draw_shape8_rot0(struct ScriptWork *, int);
 extern int effect_target_get_chr_id(int);
-extern void effect_target_get_yaw(int);
+extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_ground_y(int);
 extern int effect_target_is_flying(int);

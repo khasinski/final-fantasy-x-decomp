@@ -3,7 +3,7 @@
 extern void wakizashi_track_sword_bone(P8PObj *);
 extern u8 g_particle_mgr[];
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, int);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, int);
 
 void wakizashi_sword_glint_start(void)
 {

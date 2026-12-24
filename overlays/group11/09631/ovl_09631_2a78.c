@@ -5,7 +5,7 @@
 extern u8 g_particle_mgr[];
 
 int particle_mgr_free(void *mgr, void *particle);
-void particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_set_transparent(int idx, int frames, float alpha);
 
 #define SHARED_FN bahamut_summon_fade_ascent_emitters_step

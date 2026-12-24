@@ -10,7 +10,7 @@ extern void sceVu0MulMatrix(void *, void *, void *);
 extern void sceVu0ApplyMatrix(void *, void *, void *);
 extern void sceVu0ScaleVectorXYZ(void *, void *, float);
 extern float op_random(float);
-extern s32 INIT_MODEL(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
+extern void *INIT_MODEL(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
 extern void MODEL_UPDATE(ParticleModel *);
 extern void INIT_COLOR(ColorTrack *, int);
 extern void SET_OBJECT(int, int);

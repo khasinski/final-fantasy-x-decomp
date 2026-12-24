@@ -13,7 +13,7 @@ extern void effect_caster_weapon_get_pos(void *);
 extern void blitz_weapon_draw_mdc(void *, void *, s32);
 extern float effect_target_get_ground_y(s32);
 extern void effect_targets_get_center_pos(void *);
-extern void effect_apply_damage(s32, s32);
+extern int effect_apply_damage(s32, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 

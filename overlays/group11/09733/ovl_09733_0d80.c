@@ -7,7 +7,7 @@ extern ParticleSpawnScene3 *g_scene_work;
 extern P8PppMgr g_ovl_mgr;
 extern ParticleSpawn g_explosion_spawn_table[];
 
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, int);
 
 P8PObj *overpass_expl2_start_entry(int idx)
 {

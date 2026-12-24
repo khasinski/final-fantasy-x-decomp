@@ -37,7 +37,7 @@ void effect_set_map_color_mod(int a0);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *task);
-void animated_particle_pool_init(void *a0, int a1);
+void *animated_particle_pool_init(void *a0, int a1);
 void dark_hellfire_script_task(P8Task *task);
 void model_particle_scene_particles_task(P8Task *task);
 

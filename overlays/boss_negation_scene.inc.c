@@ -16,7 +16,7 @@ extern P8PObj g_caster_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_yaw(int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_set_map_color_mod(int);

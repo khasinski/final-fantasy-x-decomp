@@ -30,7 +30,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern void effect_target_shade_pulse_start(TargetShadePulse *);
 

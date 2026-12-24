@@ -3,7 +3,7 @@
 
 extern u8 g_particle_mgr[];
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, int);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_color_flash_start(void *, int);
 extern void yiSetBackColor(int *);
 

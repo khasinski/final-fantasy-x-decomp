@@ -10,7 +10,7 @@ float op_random(float a0);
 
 void effect_task_free(P8Task *task);
 ParticleModel *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, int a5);
-void particle_mgr_free(void *a0, void *a1);
+int particle_mgr_free(void *a0, void *a1);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);

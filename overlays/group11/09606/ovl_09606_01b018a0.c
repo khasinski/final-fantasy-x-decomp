@@ -43,7 +43,7 @@ P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
-void simple_particle_pool_init(void *a0, int a1);
+void *simple_particle_pool_init(void *a0, int a1);
 void effect_color_flash_start(void *a0, int a1);
 void effect_screen_fade_gray_start(P8Fade *fade, float start, float end, int duration, int delay);
 void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);

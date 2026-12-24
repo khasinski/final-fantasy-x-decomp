@@ -11,7 +11,7 @@ extern void effect_gs_copy_fb_to_vram_d00(void);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void mesh_draw_three_pass(void *, void *, void *, s32, s32, s32);
-extern void particle_mgr_free(void *, void *);
+extern int particle_mgr_free(void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 

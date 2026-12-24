@@ -45,7 +45,7 @@ extern void effect_camera_init(int);
 extern void effect_camera_update_all(void);
 extern EffectCamera *effect_camera_get_slot(int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void animated_particle_pool_init(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 
 void rock_swirl_script_task(P8Task *task);
 void rock_swirl_particles_task(P8Task *);

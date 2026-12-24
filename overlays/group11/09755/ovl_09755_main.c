@@ -43,7 +43,7 @@ extern u8 g_work_mem[];
 
 extern void mtx_make_scale_uniform(float *, float);
 extern void timed_effect_ring_init_quiet(void *, void *, int);
-extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
 extern void op_oef2_tex_clut_cue_trans(int);

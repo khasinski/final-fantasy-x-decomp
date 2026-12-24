@@ -7,7 +7,7 @@
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_scene_center[3];
 extern void *g_SgPacketPtr;
-extern int op1_md_draw(OmdH *model, OpMdDrawReq *req);
+extern u8 *op1_md_draw(OmdH *model, OpMdDrawReq *req);
 
 void scene_draw_formation_ground_model(void)
 {

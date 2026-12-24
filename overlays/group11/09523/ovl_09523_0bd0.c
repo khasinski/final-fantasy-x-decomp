@@ -5,8 +5,8 @@
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_explosion_particles[];
 
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void particle_mgr_free(P8PppMgr *, P8PObj *);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 void baaj_door_expl_start_cb(EffectScript *script)
 {

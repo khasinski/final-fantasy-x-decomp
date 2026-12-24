@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern void *effect_target_get_handle(s32);
 struct Chr;
-extern void effect_target_set_calc_norm(s32, s32);
+extern int effect_target_set_calc_norm(s32, s32);
 
 void kozuka_capture_props_mdc(void) {
     struct Chr *chr;

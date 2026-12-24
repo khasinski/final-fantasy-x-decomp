@@ -4,7 +4,7 @@
 extern ParticleScene9649 *g_scene_work;
 
 extern s32 effect_target_get_chr_id(s32);
-extern void effect_apply_damage(s32, s32);
+extern int effect_apply_damage(s32, s32);
 extern void effect_target_set_damage_motion(s32, s32);
 extern void effect_se_3d_play(void *, s32, void *, s32);
 

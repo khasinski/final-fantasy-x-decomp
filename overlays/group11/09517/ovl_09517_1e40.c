@@ -2,7 +2,7 @@
 
 extern void giga_graviton_uv_shell_task(P8Task *);
 
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_light_mgr_set_color(LightMgr *, int, float *, int);
@@ -12,8 +12,8 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void Sg_FadeOutW(int);
-extern void effect_apply_damage(int, int);
-extern void particle_mgr_free_all(void *);
+extern int effect_apply_damage(int, int);
+extern int particle_mgr_free_all(void *);
 
 void giga_graviton_start_shell_and_lights(void)
 {

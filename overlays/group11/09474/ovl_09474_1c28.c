@@ -26,7 +26,7 @@ extern void effect_set_map_color_mod(s32);
 extern void particle_obj_pool_init(void *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(void *);
-extern void animated_particle_pool_init(void *, s32);
+extern void *animated_particle_pool_init(void *, s32);
 extern void yojimbo_summon_particle_task(P8Task *);
 
 extern void yojimbo_summon_script_task(P8Task *);

@@ -4,7 +4,7 @@
 
 extern SCENE_TYPE *WORK;
 extern u8 MANAGER[];
-extern int START_EFFECT(void *, void *, int, float, int, int, void *);
+extern void *START_EFFECT(void *, void *, int, float, int, int, void *);
 extern void sceVu0UnitMatrix(void *);
 extern void sceVu0RotMatrixY(void *, void *, float);
 extern void sceVu0ApplyMatrix(void *, void *, void *);

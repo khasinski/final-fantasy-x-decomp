@@ -89,7 +89,7 @@ extern EnergyRainWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 extern P8Targets g_targets;
 
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 
 #endif

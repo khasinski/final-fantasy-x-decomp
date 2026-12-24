@@ -4,7 +4,7 @@ extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
 void effect_task_free(P8Task *a0);
-void particle_mgr_free(void *a0, void *a1);
+int particle_mgr_free(void *a0, void *a1);
 
 void dark_hellfire_slab_emitter_stop(void)
 {

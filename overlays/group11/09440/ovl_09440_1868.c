@@ -39,7 +39,7 @@ float float_table_sample_smooth(float t, void *table, int count, int stride);
 float vec3_distance(void *a, void *b);
 void vec3_dir_to_pitch_yaw(void *angles, void *from, void *to);
 void animated_trail_draw(void *trail, void *basis, void *position);
-void particle_mgr_free(void *manager, void *object);
+int particle_mgr_free(void *manager, void *object);
 
 void effect_clear_pause(void);
 
