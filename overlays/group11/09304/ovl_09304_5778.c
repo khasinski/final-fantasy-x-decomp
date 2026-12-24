@@ -2,9 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void particle_mgr_free(P8PppMgr *, P8PObj *);
-extern void effect_task_free(P8Task *);
-extern void animated_trail_draw(AnimatedTrail *, float *, float *);
+#include "p8_api.h"
 extern void particle_projectile_trail_fade_task(P8Task *);
 
 static inline float vu0_vec3_len(float *v)

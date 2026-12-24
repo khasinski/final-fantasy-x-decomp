@@ -7,8 +7,6 @@
 extern MindBlastWork *g_scene_work;
 
 
-float effect_camera_get_depth_scale(void);
-int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
 void mind_blast_pre_shatter_lens_start(void)
 {

@@ -1,117 +1,80 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B01030..0x01B01374)
  * .text: 2 functions (836 bytes)
  */
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-typedef unsigned long u64;
-
-#include "../../types/SprQword.h"
+#include "p8_api.h"
+#include "gs_primitive.h"
+#include "externs.h"
 
 extern u8 *g_scene_work;
 extern u8 *g_screen_capture_buf;
 extern u64 g_GsEnvInitPacket[];
 
-void mind_blast_calc_camera_front_pose(void *a0, float *a1);
-int sceGsSyncPath(int a0, int a1);
-int sceGsSetDefLoadImage(void *a0, short a1, short a2, short a3, short a4, short a5, short a6, short a7);
-void FlushCache(int a0);
-int sceGsExecLoadImage(void *a0, void *a1);
-void effect_task_free(void *a0);
+int sceGsSetDefLoadImage(void *loadImg, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
+int sceGsExecLoadImage(void *loadImg, void *src);
 
-void mind_blast_upload_capture_cb(u8 *a0)
+/* Upload the captured screen buffer to VRAM page 0x1A00 and flush texture cache for shatter pieces. */
+void mind_blast_upload_capture_cb(u8 *obj)
 {
-    u8 buf[0x60];
-    DmaChannel *ch;
-    SprQword *p;
+    u8 loadImg[0x60];
+    DmaChannel *gifChan;
+    Qword *p;
 
-    mind_blast_calc_camera_front_pose(a0 + 0x80, (float *)(a0 + 0xD0));
+    mind_blast_calc_camera_front_pose(obj + 0x80, (float *)(obj + 0xD0));
     sceGsSyncPath(0, 0);
-    sceGsSetDefLoadImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
+    sceGsSetDefLoadImage(loadImg, 0x1A00, 8, SCE_GS_PSMCT16S, 0, 0, 512, 416);
     FlushCache(0);
-    sceGsExecLoadImage(buf, g_screen_capture_buf);
+    sceGsExecLoadImage(loadImg, g_screen_capture_buf);
     sceGsSyncPath(0, 0);
-    ch = sceDmaGetChan(2);
+    gifChan = sceDmaGetChan(2);
 
-    p = (SprQword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0x0EULL;
-    p++;
+    GS_PACKET_BEGIN(p, 1);
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    p->d[1] = GS_REG_TEXFLUSH;
+    GS_PACKET_SEND(gifChan);
 }
 
-void mind_blast_white_fade_task(void *a0)
+/* Draw a fading full-screen additive white quad after Mind Blast shatters the screen. */
+void mind_blast_white_fade_task(P8Task *task)
 {
-    u8 *w = g_scene_work;
-    DmaChannel *ch;
-    SprQword *p;
-    int a;
+    u8 *work = g_scene_work;
+    DmaChannel *gifChan;
+    Qword *p;
+    int alpha;
 
-    if (*(int *)(w + 0xC04) <= 0) {
-        if (*(int *)(w + 0xC08) <= 0) {
-            effect_task_free(a0);
+    if (*(int *)(work + 0xC04) <= 0) {
+        if (*(int *)(work + 0xC08) <= 0) {
+            effect_task_free(task);
             return;
         }
-        *(int *)(w + 0xC08) -= 1;
+        *(int *)(work + 0xC08) -= 1;
     } else {
-        *(int *)(w + 0xC04) -= 1;
+        *(int *)(work + 0xC04) -= 1;
     }
 
-    ch = sceDmaGetChan(2);
-    p = (SprQword *)0x70000000;
+    gifChan = sceDmaGetChan(2);
+    p = GS_PACKET;
     p->q = 0;
-    p->w[0] = 0x7000000D;
+    p->w[0] = 0x70000000 | 13;
     p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008003ULL;
-    p->d[1] = 0x0EULL;
-    p++;
-    p->d[0] = 0x0005000DULL;
-    p->d[1] = 0x47ULL;
-    p++;
-    p->d[0] = 0x31000108ULL;
-    p->d[1] = 0x4EULL;
-    p++;
-    p->d[0] = 0x0000008000000048ULL;
-    p->d[1] = 0x42ULL;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x5022400000008001ULL;
-    p->d[1] = 0x00055551ULL;
-    p++;
+    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(3, 1, 0, 0, 0, 1), GIF_REG_AD);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2), GS_REG_TEST_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0), GS_REG_ZBUF_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_ALPHA(0, 2, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GS_PRIMITIVE_TAG(p,
+        SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_BLEND, 0, 5),
+        GIF_REGS4(GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_XYZ2, GIF_REG_XYZ2) | (GIF_REG_XYZ2 << 16));
     {
-        int c = 0xFF;
-        a = (*(int *)(w + 0xC08) * c) / 0x3C;
-        p->w[0] = c;
-        p->w[1] = c;
-        p->w[2] = c;
-        p->w[3] = a;
+        int white = 0xFF;
+        alpha = (*(int *)(work + 0xC08) * white) / 60;
+        GS_PRIMITIVE_COLOR(p, white, white, white, alpha);
     }
-    p++;
-    p->w[0] = 0x6FF8; p->w[1] = 0x72F8; p->w[2] = 0x300000; p->w[3] = 0;
-    p++;
-    p->w[0] = 0x8FF8; p->w[1] = 0x72F8; p->w[2] = 0x300000; p->w[3] = 0;
-    p++;
-    p->w[0] = 0x6FF8; p->w[1] = 0x8CF8; p->w[2] = 0x300000; p->w[3] = 0;
-    p++;
-    p->w[0] = 0x8FF8; p->w[1] = 0x8CF8; p->w[2] = 0x300000; p->w[3] = 0;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008002ULL;
-    p->d[1] = 0x0EULL;
-    p++;
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
-    p++;
-    p->d[0] = g_GsEnvInitPacket[6];
-    p->d[1] = 0x4EULL;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    p->w[0] = GS_SCREEN_X(0);   p->w[1] = GS_SCREEN_Y(0);   p->w[2] = 0x300000; p->w[3] = 0; p++;
+    p->w[0] = GS_SCREEN_X(512); p->w[1] = GS_SCREEN_Y(0);   p->w[2] = 0x300000; p->w[3] = 0; p++;
+    p->w[0] = GS_SCREEN_X(0);   p->w[1] = GS_SCREEN_Y(416); p->w[2] = 0x300000; p->w[3] = 0; p++;
+    p->w[0] = GS_SCREEN_X(512); p->w[1] = GS_SCREEN_Y(416); p->w[2] = 0x300000; p->w[3] = 0; p++;
+    GS_PRIMITIVE_TAG(p, SCE_GIF_SET_TAG(2, 1, 0, 0, 0, 1), GIF_REG_AD);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[GS_ENV_TEST], GS_REG_TEST_1);
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_ZBUF];
+    p->d[1] = GS_REG_ZBUF_1;
+    GS_PACKET_SEND(gifChan);
 }

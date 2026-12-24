@@ -4,6 +4,7 @@
  * Effect scene: caster motions 104..106 sequence with motes and sparks.
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
 
 extern void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
 
@@ -13,7 +14,6 @@ extern u8 g_particle_prop_ops_tbl[8];
 extern u8 g_particle_heap_mgr[8];
 extern u8 g_effect_oef2_packet[8];
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void single_shot_caster_motion_104_wait(W3Task *t);
 void single_shot_caster_motion_105(W3Task *t);
 void single_shot_seq_charge_delay20(W3Task *t);
@@ -21,8 +21,6 @@ void single_shot_seq_fire_start(W3Task *t);
 void single_shot_seq_launch_ascent(W3Task *t);
 void single_shot_seq_launch_descent(W3Task *t);
 void single_shot_seq_impact_damage_wait(W3Task *t);
-void rcef_seq_dispatch_finish(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void single_shot_caster_motion_106_wait(W3Task *t);
 void rcef_seq_reset_caster_and_finish(W3Task *t);
 void single_shot_bone37_charge_par_task(W3Task *t);

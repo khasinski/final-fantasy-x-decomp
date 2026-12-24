@@ -8,7 +8,7 @@ extern u8 g_particle_prop_ops_cfg1[];
 extern u8 g_particle_prop_ops_cfg2[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern s32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_particle_mgr_cfg1[];
 extern u8 g_particle_mgr_cfg2[];
@@ -17,20 +17,14 @@ extern EffectScript g_camera_script;
 extern PartScene9348 *g_scene_work;
 extern u8 g_work_mem[];
 
-extern void particle_mgr_init(void *, void *, void *, s32);
 extern void ifrit_summon_work_init(void);
 extern void ifrit_summon_camera_init(void);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_set_map_color_mod(s32);
-extern u8 *effect_task_alloc(void *);
-extern void effect_task_enqueue(void *);
-extern void animated_particle_pool_init(void *, s32);
-extern void ifrit_summon_script_task(void);
-extern void ifrit_summon_particles_task(void);
+extern void ifrit_summon_script_task(P8Task *);
+extern void ifrit_summon_particles_task(P8Task *);
 
 s32 ifrit_summon_scene_init(void) {
     u8 *base = g_work_mem;
-    u8 *p;
+    P8Task *p;
     P8PppMgr *t;
 
     g_particle_heap_buf = 0;
@@ -58,14 +52,14 @@ s32 ifrit_summon_scene_init(void) {
 
     effect_set_map_color_mod(1);
 
-    p = effect_task_alloc((void *)ifrit_summon_script_task);
-    p[0x18] = 1;
+    p = effect_task_alloc(ifrit_summon_script_task);
+    p->group = 1;
     effect_task_enqueue(p);
 
     animated_particle_pool_init(base + 0x1A0000, 0x400);
 
-    p = effect_task_alloc((void *)ifrit_summon_particles_task);
-    p[0x18] = 2;
+    p = effect_task_alloc(ifrit_summon_particles_task);
+    p->group = 2;
     effect_task_enqueue(p);
 
     return 0;

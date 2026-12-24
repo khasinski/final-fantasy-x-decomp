@@ -1,6 +1,6 @@
 #include "scene.h"
+#include "externs.h"
 
-extern void EgoListItm_unlink(EgoListItm **);
 
 void leaping_swing_delay_task(EgoTaskCall *arg)
 {

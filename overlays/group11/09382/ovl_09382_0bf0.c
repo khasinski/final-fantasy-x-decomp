@@ -1,6 +1,7 @@
 #include "ovl_resident.h"
 #include "ovl_vec.h"
 #include "p8_types.h"
+#include "p8_api.h"
 
 typedef struct {
     unsigned char pad0[0x0C];
@@ -16,10 +17,8 @@ extern unsigned char g_ovl_mgr[];
 extern P8PObj g_particles[];
 
 extern void sceVu0CopyVectorXYZ(float *, float *);
-extern P8PObj *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
-void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part) {
+void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part, void *unused) {
     float mat[16];
     float pos[4];
     P8PObj *base = &g_particles[0];

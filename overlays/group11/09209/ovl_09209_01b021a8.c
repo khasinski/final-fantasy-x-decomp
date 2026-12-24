@@ -2,20 +2,14 @@
 #include "p8_motion.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern DiamondDustScene *g_scene_work;
 extern s32 g_alt_ice_block_scenes[];
 extern P8Targets g_targets;
 extern P8Motion g_caster_motion_seq;
 
-extern void effect_target_get_pos(s32, float *, s32);
-extern float effect_target_get_yaw(s32);
-extern void effect_target_set_org_mtx(s32, void *);
-extern void effect_target_make_scale_rot_mtx(s32, void *, float *);
-extern void effect_target_set_effect_level(s32, s32);
 extern s32 effect_targets_get_focus_pos(void *);
-extern float effect_target_get_ground_y(s32);
-extern void effect_set_other_allies_visible(s32);
 extern void diamond_dust_ice_shards_init(void);
 extern s32 effect_target_get_normal_motion_speed(s32);
 

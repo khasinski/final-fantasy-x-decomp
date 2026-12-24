@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "ffx/oef2.h"
+#include "init_model_emitter.h"
 extern void *g_effect_oef2;
 extern EgoVec g_ego_unit_scale;
 extern EgoStdMat g_root_mat;
@@ -10,7 +11,6 @@ extern EgoNode g_scene_root;
 extern void *g_ground_omd;
 
 extern void func_01B09CC0(void *);
-extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
 typedef struct {
     u8 pad00[0x18];

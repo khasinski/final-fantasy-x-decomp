@@ -1,6 +1,8 @@
 #include "p8_motion.h"
 #include "p8_types.h"
 #include "externs.h"
+#include "p8_api.h"
+#include "ffx/particle_light.h"
 /* 09332 task update & completion check (616 B). */
 
 
@@ -10,15 +12,7 @@ extern float g_screen_offset_y;
 extern u8 g_ovl_mgr[];
 extern P8PObj g_particles[];
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern void MsScreenOffset(float, float);
-extern int particle_mgr_update(void *, void *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_vec_copy(void *, float *);
-extern int effect_sound_seq_update(void *);
 extern void effect_target_set_model_hide(int, int, int);
-extern void effect_task_terminate_after_delay(P8Task *);
 
 void crane_main_task(P8Task *t)
 {

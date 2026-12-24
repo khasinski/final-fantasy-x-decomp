@@ -14,4 +14,6 @@ typedef struct {
     u8 pad54[0x0C];
 } TargetMotion_09342;
 
+extern void earthquake_crack_set_all_draw_situation(int a0);
+
 #endif

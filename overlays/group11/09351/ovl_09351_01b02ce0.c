@@ -1,13 +1,10 @@
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
 extern ParticleScene9351 *g_scene_work;
 extern void hellfire_bezier_beams_task(P8Task *);
 
-extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void hellfire_bezier_beam_init(BeamPath *, float *, float *, float);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_screen_blur_start(BlurTrack *, int);
 
 void hellfire_bezier_beams_start(void)
 {

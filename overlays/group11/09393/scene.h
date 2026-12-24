@@ -41,4 +41,6 @@ typedef char check_09393_layout[
     offsetof(HellbiterWork, finished) == 0x1C60 ? 1 : -1];
 #endif
 
+extern void effect_target_set_hide_effect(int idx, int val);
+
 #endif /* OVL_09393_SCENE_H */

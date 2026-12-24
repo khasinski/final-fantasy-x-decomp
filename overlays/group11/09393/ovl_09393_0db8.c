@@ -5,16 +5,14 @@
 #include "effect_script.h"
 #include "scene.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 extern P8Motion g_head_motion_seqs[3];
 extern HellbiterWork *g_scene_work;
 
-int effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
 void hellbiter_dispose_head_chrs(void);
-void effect_task_free(P8Task *a0);
 
 static __inline__ void copy_vec(void *dst, void *src)
 {

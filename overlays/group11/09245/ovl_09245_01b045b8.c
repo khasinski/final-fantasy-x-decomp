@@ -1,10 +1,9 @@
 #include "p6_short_visit.h"
 #include "ego_objects.h"
 #include "ovl_resident.h"
+#include "scene.h"
 
 extern void MsScreenOffset(float, float);
-extern void EgoNode_detach(void *);
-extern void effect_clear_screen_offset(void *);
 
 void EgoShake_visit(EgoShortVisit *a0)
 {

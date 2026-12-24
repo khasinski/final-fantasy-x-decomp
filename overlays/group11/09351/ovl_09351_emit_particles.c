@@ -8,10 +8,7 @@ extern ParticleModel g_slab_burst_model;
 extern struct {
     int unused, count;
 } g_targets;
-extern s32 particle_mgr_start(void *, ParticleModel *, int, float, int, int, int);
 extern void particle_model_inv_cam_mtx(ParticleModel *);
-extern void effect_color_flash_start(ColorTrack *, int);
-extern void effect_zoom_blur_start(Burst *, int);
 
 void hellfire_slab_phase1_update(void) {
     float matrix[4][4], point[4];

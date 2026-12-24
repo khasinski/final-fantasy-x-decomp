@@ -1,4 +1,5 @@
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern unsigned char g_ovl_buf[];
 extern unsigned char *g_particle_heap_buf;
@@ -6,23 +7,12 @@ extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_particle_prop_ops[];
 extern PartCallback g_droplet_part_callbacks[];
 extern unsigned char g_sound_cmds[];
-extern unsigned char effect_apply_damage_all[];
 extern float g_target_ground_y;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];
 extern unsigned char g_effect_oef2_data[];
 
-extern void effect_poll_particles_and_terminate(P8Task *);
 extern void curse_droplet_floor_hit_cb(struct ScriptWork *, void *);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern float effect_target_get_ground_y(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
-extern void particle_obj_pool_init(void *, int);
 
 int curse_scene_init(void) {
     unsigned char *p;

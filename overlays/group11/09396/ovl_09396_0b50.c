@@ -4,12 +4,12 @@
 #include "effect_script.h"
 #include "common.h"
 #include "ffx/oef2.h"
-#include "p8_types.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern P8PppMgr g_particle_mgr;
-extern int g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern void *g_scene_work;
@@ -17,22 +17,17 @@ extern void *g_screen_capture_buf;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
-extern void mind_blast_script_task(void);
-extern void mind_blast_particles_task(void);
+extern void mind_blast_script_task(P8Task *);
+extern void mind_blast_particles_task(P8Task *);
 
-void particle_mgr_init(void *, void *, void *, int);
 void mind_blast_work_init(void);
 void mind_blast_rebind_shatter_tex0(void);
-void effect_script_start(EffectScript *, EffectScriptWord *);
-void effect_set_map_color_mod(int);
-u8 *effect_task_alloc(void *);
-void effect_task_enqueue(void *);
 
 int mind_blast_scene_init(void)
 {
     u8 *buf = g_work_mem;
     P8PppMgr *mgr = &g_particle_mgr;
-    u8 *t;
+    P8Task *t;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = buf + 0x40000;
@@ -45,10 +40,10 @@ int mind_blast_scene_init(void)
     effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(mind_blast_script_task);
-    t[0x18] = 1;
+    t->group = 1;
     effect_task_enqueue(t);
     t = effect_task_alloc(mind_blast_particles_task);
-    t[0x18] = 2;
+    t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }

@@ -2,19 +2,15 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void karma_trail_update_task(P8Task *);
 extern P8PObj g_hit_particle;
-extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_hit_sound_cmds[];
 
 void seeded_trail_init(SeededTrail *, ShapeAnimation *);
-void effect_target_get_pos(s32, Vec4, s32);
-float effect_target_get_ground_y(s32);
-void vec3_dir_to_pitch_yaw(Vec4, Vec4, Vec4);
-void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
-void effect_sound_seq_init(void *, void *, void *);
+void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 void karma_spawn_trails_task(P8Task *arg0) {
     float mat[16];
@@ -115,7 +111,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
         s0->rot.v.y = w->yaw;
         effect_sound_seq_init(b1f00, &g_effect_oef2_data, g_hit_sound_cmds);
         s0->attachment = b1f00;
-        effect_screen_fade_gray_start(&w->fades[1], 16, 60, 0.5f, 1.0f);
+        effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 16, 60);
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;
         v[2] = 0.7f;

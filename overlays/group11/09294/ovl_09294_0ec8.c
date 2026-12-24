@@ -5,6 +5,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -14,10 +15,6 @@ struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
 extern int MsGetChrDir(s32, void *);
-extern ShapeParticle *simple_particle_pool_alloc(void);
-extern BounceParticle *bounce_particle_pool_alloc(void);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void thwack_path_debris_cb(P8CharacterPath *arg)
 {

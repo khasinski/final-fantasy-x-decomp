@@ -1,9 +1,8 @@
 #include "init_model_emitter.h"
+#include "p8_api.h"
 
 extern ParticleScene9351 *g_scene_work;
 extern struct YiMesh1854D8 *g_ground_slab_mesh;
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void hellfire_slab_emitter_task(P8Task *);
 extern void hellfire_slab_pieces_emit_task(P8Task *);
 

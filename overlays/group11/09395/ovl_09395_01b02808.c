@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 extern float g_reaper_org_mtx[16];
 extern float g_soul_gather_pos[4];
 extern void *g_reaper_chr;
@@ -9,7 +10,6 @@ extern int g_reaper_fade_done;
 
 extern void func_01B04890(void *, void *, int);
 extern void func_01B05450(void *, float);
-extern void effect_sys_motion_seq_update(void *);
 extern void func_01B05458(void *, float);
 
 int mega_death_chr_update(void)

@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "externs.h"
+#include "p8_api.h"
 /* 09332 effect initializer (280 B). */
 
 
@@ -16,11 +17,6 @@ extern int g_ovl_w4470;
 extern P8PppMgr g_ovl_mgr;
 extern void *g_particle_heap_buf;
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void crane_main_task(P8Task *);
 
 int crane_scene_init(void)

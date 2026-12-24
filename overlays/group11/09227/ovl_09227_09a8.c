@@ -12,12 +12,9 @@ extern s16 g_target_spin_speed;
 extern float g_target_org_mtx[4][4];
 extern float g_target_base_mtx[4][4];
 
-extern void pppGetRotMatrixZ(float (*)[4], int);
 extern void swallow_eval_pull_pos(float *, float);
 extern void sceVu0InterVector(float *, float *, float *, float);
-extern int MsSetChrVisible(int, int);
 struct Chr;
-extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
 
 int swallow_ready_and_pull_step(void)
 {

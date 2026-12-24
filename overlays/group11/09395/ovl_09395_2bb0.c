@@ -4,13 +4,13 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
+#include "p8_api.h"
 extern float g_reaper_scale;
 extern float g_aura_part_scale;
 extern float g_aura_part_offset_y;
 extern HeapMgr g_particle_heap_mgr;
 extern float g_reaper_pos[4];
 
-extern void mtx_make_scale_uniform(void *, float);
 
 s32 mega_death_aura_part0_update(Slot80 *s3) {
     float m0[16];

@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 
 typedef struct {
     P8PObj objs[3];     /* 0x000..0x38F */
@@ -33,22 +34,13 @@ typedef struct {
 extern Work62B0_09249 *g_scene_work;
 extern u8 g_spawn_sound_cmds[];
 extern u8 g_arrival_sound_cmds[];
-extern u8 effect_apply_damage_all[];
 extern u8 g_impact_sound_cmds[];
 extern P8Motion g_actor_motion_seq;
 
 extern void rising_actor_spawn(void);
-extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
-extern P8PObj *particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern float bezier_eval_cubic(float, float, float, float, float);
-extern struct Chr *effect_target_get_handle(s32);
-extern void effect_motion_seq_end(P8Motion *, s32);
-extern void effect_chr_dispose_with_mgrp(s32);
 extern void rising_actor_emit_particles(void);
-extern int effect_motion_seq_update(P8Motion *);
 
-void rising_actor_main_task(void)
+void rising_actor_main_task(P8Task *task)
 {
     Work62B0_09249 *s4 = g_scene_work;
     s32 st;

@@ -1,18 +1,15 @@
 #include "blur_track.h"
 #include "color_track.h"
 #include "common.h"
+#include "p8_api.h"
 
 extern u8 *g_scene_work;
-extern void diamond_dust_shards_update_task(void);
-extern void effect_color_flash_start(ColorTrack *, s32);
-extern void effect_screen_blur_start(BlurTrack *, s32);
-extern s32 effect_task_alloc(void (*)(void));
-extern void effect_task_enqueue(s32);
+extern void diamond_dust_shards_update_task(P8Task *);
 
 void diamond_dust_shatter_start(void)
 {
     u8 *base = g_scene_work;
-    s32 r;
+    P8Task *r;
 
     {
         ColorTrack *p = (ColorTrack *)(base + 0x5BE0);
@@ -40,6 +37,6 @@ void diamond_dust_shatter_start(void)
 
     *(s32 *)(base + 0x62A4) = 0xC;
     r = effect_task_alloc(diamond_dust_shards_update_task);
-    *(s32 *)(base + 0x6270) = r;
+    *(P8Task **)(base + 0x6270) = r;
     effect_task_enqueue(r);
 }

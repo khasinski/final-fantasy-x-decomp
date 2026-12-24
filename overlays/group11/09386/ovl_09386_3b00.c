@@ -1,10 +1,8 @@
 typedef unsigned char u8;
 #include "../../types/Msg1_09386.h"
 #include "../../types/Msg2_09386.h"
+#include "ego_api.h"
 extern void ego_targets_init(void);
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
-extern void ego_effect_start_task(void *);
 extern void fn_sys_2b4980(void *);
 extern void *fn_sys_2b49a0(void *, int, int);
 extern void fn_sys_2678e0(void *, void *);

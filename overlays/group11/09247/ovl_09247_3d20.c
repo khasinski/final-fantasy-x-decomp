@@ -2,6 +2,8 @@
 #include "particle_runtime.h"
 #include "p6_node.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_targets_init.h"
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
@@ -16,18 +18,14 @@ extern void *g_ground_omd;
 extern u8 g_work_mem[];
 extern u8 g_ground_omd_buf[];
 
-extern void ego_targets_init_battle(void);
-extern void ego_effect_start_task(void *);
-extern void EgoCtrl_init(void *);
-extern void EgoTaskTag_init(void **);
 
-int meteor_init(void)
+int meteor_init(int id)
 {
     void *args[2];
     void *p;
     u8 *base;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     base = g_ground_omd_buf;
     g_ground_omd = base;
     g_packet_buf_start = base + 0x40000;

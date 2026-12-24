@@ -1,6 +1,6 @@
 /* 09320 fade task (572 B, 09320 @ 0x01B00C18). */
 
-#include "common.h"
+#include "p8_types.h"
 
 typedef struct {
     int delay;
@@ -11,14 +11,14 @@ typedef struct {
 extern FadeState_09320 g_strip_fade;
 extern int g_finish_allowed;
 
-extern void effect_draw_jittered_screen_strips(int, int, int, int, int, int, int, int);
+extern void effect_draw_jittered_screen_strips(int, int, int, int, u8, u8, u8, u8);
 
 static inline int lerp_chan(int a, int b, int t, int d)
 {
     return ((t * a + (d - t) * b) / d) & 0xFF;
 }
 
-void sonic_tail_strip_fade_task(void)
+void sonic_tail_strip_fade_task(P8Task *task)
 {
     int r, g, b, a;
 

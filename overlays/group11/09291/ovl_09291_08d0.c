@@ -3,6 +3,7 @@
 #include "p8_particle_setup.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 typedef struct {
     u8 pad00[0x40];
 } Sub40_09291_08d0;
@@ -15,7 +16,6 @@ extern P8PppMgr g_particle_mgr;
 extern u8 g_particle_prop_ops[];
 extern P8Targets g_targets;
 extern P8PObj g_hit_particles[][6];
-extern u8 particle_apply_hit_motion_only[];
 extern Sub40_09291_08d0 g_hit_sound_seqs[][6];
 extern u8 g_hit_sound_cmds[];
 extern s32 g_damage_applied;
@@ -25,16 +25,6 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern void effect_motion_particles_damage_on_end_task(P8Task *);
 
-extern double sqrt(double);
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern void effect_target_get_pos(s32, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
-extern s32 effect_target_get_chr_id(s32);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 s32 hundred_thorns_scene_init(void)
 {

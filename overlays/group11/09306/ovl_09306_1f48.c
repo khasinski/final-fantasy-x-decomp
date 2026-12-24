@@ -2,6 +2,8 @@
 #include "p6_character_group.h"
 #include "ego_init.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "p6_beam.h"
 /* PAL 0x01B01F48: effect state machine (particle setup, fades, target messages). */
 
 typedef struct {
@@ -45,14 +47,9 @@ extern EgoStdMat g_target_mat;
 extern void MsSetBindToElem(s32 a0, s32 a1, s32 a2);
 extern void MsEffectSetSpeed(s32 a0, s32 a1);
 
-extern void EgoMoveVec_rebind(void *msg);
-extern void EgoMoveVec_init(void *msg);
-extern void EgoSpinAng_init(void *msg);
 extern void EgoTgts_cleanup_simple(void *msg);
 extern void EgoTgts_detach_all(void *msg);
-extern void EgoChr_play_motion_loop_thunk(void *msg);
 extern void func_01B044F0(void *msg);
-extern void EgoOptpos_init(void *msg);
 
 static __inline__ void call_move_vec_init(EgoMoveVec *obj, EgoNode *parent, EgoVec *target)
 {

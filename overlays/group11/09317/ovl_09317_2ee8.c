@@ -1,6 +1,6 @@
 #include "scene.h"
+#include "ego_init.h"
 
-extern void EgoListItm_unlink(EgoListItm **);
 
 void double_reaper_delay_unlink_task(EgoTaskCall *arg)
 {

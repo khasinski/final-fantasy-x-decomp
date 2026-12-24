@@ -3,22 +3,16 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 #define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern u8 g_target_sound_cmds[];
-extern u8 effect_apply_damage_all[];
 extern VoodooWork *g_scene_work;
 extern P8PObj g_particles[];
 extern u8 g_effect_oef2_data[];
 
 
-extern void voodoo_draw_clone(P8Vec *, int);
-extern void *effect_target_get_handle(int);
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern void effect_target_make_scale_rot_mtx(int, P8Vec *, VoodooWork *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_task_free(void *);
-extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
+extern void voodoo_draw_clone(P8Vec *, u8);
 
 void voodoo_doll_task(void *task)
 {

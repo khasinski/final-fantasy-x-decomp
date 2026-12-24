@@ -1,5 +1,6 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 *g_particle_heap_buf;
@@ -12,16 +13,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_caster_sound_cmds[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void effect_script_particles_poll(P8Task *);
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, int);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_sound_follower_start(void *, void *, void *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 int transform_scene_init(void) {
     u8 *base = g_ovl_buf;

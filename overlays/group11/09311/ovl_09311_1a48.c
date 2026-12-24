@@ -5,6 +5,7 @@
 #include "ffx/op_timed.h"
 #include "vu0.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -21,15 +22,6 @@ extern P8PppMgr g_particle_mgr;
 extern P8PObj g_caster_particles[];
 extern void *g_particle_heap_buf;
 
-extern void effect_targets_init_field(int);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern float effect_target_get_yaw(int);
-extern void effect_color_flash_start(void *, int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void orb_death_spin_scale_task_thunk(P8Task *);
 extern void orb_death_main_task(P8Task *);
 extern void orb_death_mesh_draw_cb(void *arg0, void *arg1);

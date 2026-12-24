@@ -3,6 +3,9 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ego_api.h"
+#include "ego_targets_init.h"
+#include "particle_runtime.h"
 
 extern u8 g_monster_mdc_buf[];
 extern u8 g_task_tag[];
@@ -14,14 +17,8 @@ extern void *g_monster_mdc;
 extern void *g_effect_oef2;
 extern void *g_particle_cfg;
 
-extern void ego_targets_init_simple(void);
-extern void EgoTaskTag_init(Arg4 *);
-extern void EgoCtrl_init(void *);
-extern void _pppInitData(void *, void *);
-extern void pppInitEnv(void *, void *, void *, int);
-extern void ego_group_effect_start(void *);
 
-int ego_chr_ovr_death_init(void) {
+int ego_chr_ovr_death_init(int id) {
     struct {
         void *p00;
         int w04;
@@ -29,7 +26,7 @@ int ego_chr_ovr_death_init(void) {
     Arg4 c1;
     u8 *p;
 
-    ego_targets_init_simple();
+    ego_targets_init_simple(id);
     p = g_monster_mdc_buf;
     g_monster_mdc = p;
     g_packet_buf_start = p + 0x80000;

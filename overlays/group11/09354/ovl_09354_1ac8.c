@@ -2,12 +2,13 @@
  * .text: 0x01B01AC8..0x01B01B24 (1 function, 92B).
  */
 #include "scene.h"
+#include "ego_api.h"
 
 extern EgoTaskTag g_task_tag;
-extern void ego_effect_scene_task(EgoTaskCall *);
 
-void ego_effect_start_task_reset_frame(DismissAnimaState *eff)
+void ego_effect_start_task_reset_frame(void *arg)
 {
+    DismissAnimaState *eff = arg;
     ego_task_init(&eff->task, ego_effect_scene_task, eff);
     ego_task_push_back(&g_task_tag, &eff->task);
     eff->totalFrames = 0;

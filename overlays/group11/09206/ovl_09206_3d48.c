@@ -1,19 +1,17 @@
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_screen_blur_start(BlurTrack *, int);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void shiva_summon_fade_blur_in(void)
 {
     MeshEffect09206 *w = g_scene_work;
     BlurTrack *p;
 
-    effect_screen_fade_gray_start(&w->fades[0], 0x1E, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fades[0], 1.0f, 0.5f, 0x1E, 0);
     p = &w->blur;
     p->start = 0x64;
     p->onFinish = 0;

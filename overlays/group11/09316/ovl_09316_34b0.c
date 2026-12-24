@@ -2,13 +2,13 @@
  * Shared across open battle-effect containers (3 functions, 372 bytes)
  */
 #include "scene.h"
+#include "ovl_resident.h"
+#include "ego_init.h"
 
 extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 
-void Ch_DrawMainSituation(int a0);
 void ego_obj_detach(void *m);
 void ego_obj_restore(void *m);
-void EgoNode_detach(void *m);
 void EgoChrDraw_free(void *m);
 
 void EgoChrDraw_mark_done(EgoChrDrawLocal **a0)

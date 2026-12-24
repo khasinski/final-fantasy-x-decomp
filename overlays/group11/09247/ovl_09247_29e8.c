@@ -5,14 +5,6 @@
 extern u32 g_damage_motion_kinds[];
 extern u8 g_screen_shake[];
 
-extern void EgoNdPart_free(void *);
-extern void EgoNdPart_stop_thunk(void *);
-extern void EgoVec_detach_thunk(void *);
-extern void EgoVec_free(void *);
-extern void EgoIVec_detach_thunk(void *);
-extern void EgoIVec_free_thunk(void *);
-extern void EgoStdMat_detach_thunk(void *);
-extern void EgoStdMat_free_thunk(void *);
 
 void meteor_rock_task(EgoTaskCall *arg) {
     union {

@@ -4,6 +4,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern int D_01B00728;
 extern int D_01B0072C;
 extern int D_01B00730;
@@ -29,10 +30,7 @@ extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-int effect_debug_log(char *fmt, ...);
-void effect_debug_error(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
-int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
 
 int event_death_effect_init(int a)

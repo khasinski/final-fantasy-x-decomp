@@ -1,8 +1,7 @@
 #include "p8_character_path.h"
+#include "p8_api.h"
 extern P8CharacterPath g_caster_return_path;
 
-extern void effect_target_get_btl_pos(int, void *);
-extern void effect_chr_path_start(P8CharacterPath *, s32, float *, float, float, float, int);
 
 void thwack_return_path_cb(P8CharacterPath *path)
 {

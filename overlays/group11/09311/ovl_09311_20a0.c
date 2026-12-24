@@ -4,15 +4,14 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "ffx/oef2.h"
+#include "p8_api.h"
 
 typedef float sceVu0FMATRIX[4][4];
 
 extern float g_orb_normal_rot_x;
 extern float g_orb_normal_rot_y;
 
-extern void mesh_draw_lit_dual_mode(void *, void *, void *, int, int);
-extern void effect_gs_restore_test_zbuf(void);
-extern void effect_copy_screen_camera_mtx(void *, void *);
+extern void mesh_draw_lit_dual_mode(void *, void *, void *, u32, int);
 
 void orb_death_mesh_draw_cb(void *arg0, void *arg1)
 {

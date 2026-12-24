@@ -2,6 +2,8 @@
 #include "common.h"
 
 #include "ovl_vec.h"
+#include "externs.h"
+#include "p8_api.h"
 extern s32 g_target_count;
 extern EffectScriptWord g_scene_script_code_one_target[];
 extern EffectScriptWord g_scene_script_code_two_targets_wide[];
@@ -9,9 +11,6 @@ extern EffectScriptWord g_scene_script_code_two_targets_narrow[];
 extern EffectScriptWord g_scene_script_code_three_targets[];
 extern EffectScript g_scene_script;
 
-extern void effect_target_get_pos(s32, void *, s32);
-extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
 
 void mana_beam_select_script(void)
 {

@@ -1,5 +1,6 @@
 #ifndef OVL_09222_EXTERNS_H
 #define OVL_09222_EXTERNS_H
+#include "ego_init.h"
 
 /* Shared extern declarations for overlay container 09222. */
 extern int g_caster_id;
@@ -18,6 +19,5 @@ extern void func_01B0AAA8(void *);
 extern void func_01B0CA88(void *);
 extern void func_01B0CAC0(void *);
 extern void func_01B0D330(void *);
-extern void EgoListItm_unlink(void *);
 
 #endif /* OVL_09222_EXTERNS_H */

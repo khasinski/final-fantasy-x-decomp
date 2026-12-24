@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ego_tgts.h"
 
 typedef struct Ovl09307Work {
     u8 pad00[0x18];
@@ -26,9 +27,6 @@ extern Ovl09307Table g_target_group;
 
 unsigned char MsGetChrEffectVariable(s32);
 void ego_regurgitate_spit_task(void *);
-void EgoTgts_init(void *);
-void EgoTask_init(void *);
-void EgoTaskTag_push_back(void *);
 
 typedef struct {
     void *a;

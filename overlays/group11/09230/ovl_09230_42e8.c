@@ -7,7 +7,6 @@ typedef Vector Matrix[4];
 
 extern void (*g_ego_rot_mtx_funcs[])(void *, void *);
 extern void Ch_ModelSetAlpha(struct Chr *chr, s32 i, float v);
-extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 i, void *v);
 
 static __inline__ void *scale_tenth(void *dst, void *src)

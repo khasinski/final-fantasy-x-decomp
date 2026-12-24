@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "externs.h"
+#include "p8_api.h"
 
 typedef struct {
     float p0[4];
@@ -19,7 +20,6 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern u8 g_hit_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern u8 effect_apply_damage_all[];
 extern P8Motion g_caster_motion_seq;
 extern Ovl09290Arc g_spray_arc;
 extern P8PppMgr g_ovl_mgr;
@@ -29,13 +29,6 @@ extern void *g_ppp_packet_buf;
 
 extern void toxic_spray_main_task(P8Task *);
 extern void toxic_spray_arc_task(P8Task *);
-extern float effect_target_get_yaw(int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void vec3_add_rotated_offset(void *, void *, void *);
 
 static inline void copy_vec(float *dst, float *src)
 {

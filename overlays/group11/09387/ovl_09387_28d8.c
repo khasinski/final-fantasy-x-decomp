@@ -4,6 +4,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_targets_init.h"
 extern T6_PrOps g_particle_prop_ops;
 extern u8 *g_packet_buf_start;
 extern void *g_effect_oef2;
@@ -16,19 +18,15 @@ extern HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(void);
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
-extern void ego_effect_start_task_reset_frame(void *);
 
-int ego_vanish_death_init(void)
+int ego_vanish_death_init(int id)
 {
     void *arg0[4];
     void *arg10;
     u8 *s0;
     HeapCfg *v0;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
     arg10 = g_task_tag;
     EgoTaskTag_init(&arg10);

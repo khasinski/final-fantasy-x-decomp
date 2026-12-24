@@ -4,16 +4,13 @@
  * Small effect scene: falling mote on the first target.
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
 
 extern u8 g_particle_prop_ops_tbl[8];
 extern u8 g_particle_heap_mgr[8];
 extern u8 g_effect_oef2_packet[8];
 
-void rcef_seq_ready_wait_motion(W3Task *t);
 void rcef_seq_spawn_target_par(W3Task *t);
-void rcef_seq_apply_damage_wait_only(W3Task *t);
-void rcef_seq_reset_caster_motion(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void rcef_par_target_opt6_scale006(W3Task *t);
 
 void rcef_seq_wait_cue_idle(W3Task *t)

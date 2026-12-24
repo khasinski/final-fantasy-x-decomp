@@ -1,5 +1,6 @@
 #ifndef OVL_09223_EXTERNS_H
 #define OVL_09223_EXTERNS_H
+#include "ego_api.h"
 
 /* Shared extern declarations for overlay container 09223. */
 extern int g_caster_id;
@@ -20,8 +21,5 @@ extern void *g_particle_cfg;
 extern void func_01B05C60(void *);
 extern void func_01B08CB0(void *);
 extern void func_01B0AE10(void *);
-extern void EgoTask_init(void *);
-extern void EgoListItm_unlink(void *);
-extern void EgoTaskTag_push_back(void *);
 
 #endif /* OVL_09223_EXTERNS_H */

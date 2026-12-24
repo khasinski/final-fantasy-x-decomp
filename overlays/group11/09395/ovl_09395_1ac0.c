@@ -3,12 +3,11 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "ffx/oef2.h"
+#include "p8_api.h"
 
 extern void *g_wisp_particles;
 extern u8 g_wisp_pool[];
 
-extern void anim_particle_pool_init(void *, void *, s32);
-extern void anim_particle_pool_set_forces(void *, float gravity, float drag, float *matrix);
 
 void mega_death_wisp_pool_init(void)
 {

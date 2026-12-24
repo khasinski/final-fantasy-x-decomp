@@ -1,6 +1,9 @@
 struct Oef2Hdr;
 #include "ego_init.h"
 #include "ovl_resident.h"
+#include "externs.h"
+#include "ego_api.h"
+#include "ego_tgts.h"
 
 typedef struct {
     EgoTask task;
@@ -49,13 +52,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void MsSetBindToElem(s32, s32, s32);
-extern void EgoSpinAng_init(void *);
-extern void EgoMoveVec_rebind(void *);
-extern void EgoMoveVec_init(void *);
-extern void effect_calc_target_group_center(void *);
-extern void EgoTgts_free(void *);
-extern void EgoChr_play_motion_loop_thunk(void *);
-extern void EgoChr_get_optpos_thunk(void *);
 
 static __inline__ void call_move_vec_init(EgoMoveVec *obj, EgoNode *parent, EgoVec *target)
 {

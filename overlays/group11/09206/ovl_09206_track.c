@@ -1,9 +1,8 @@
 #include "p9_overlay.h"
+#include "p8_api.h"
 
 /* Eased angle-triple track step (family F9, TU rank 89, file09206). */
 
-float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
-float float_table_sample_smooth(float x, float *tbl, int n, int stride);
 
 void effect_camera_track_step_table_eased(EffectTrack *t, float out[3])
 {

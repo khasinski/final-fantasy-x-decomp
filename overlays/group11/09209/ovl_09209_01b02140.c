@@ -1,10 +1,8 @@
 #include "common.h"
 #include "externs.h"
+#include "ovl_resident.h"
 
-
-extern int particle_mgr_update(void *, void *);
-extern void MsEffectTerminate(int);
-void diamond_dust_particle_task(void)
+void diamond_dust_particle_task(P8Task *task)
 {
     u8 *st = g_scene_work;
 

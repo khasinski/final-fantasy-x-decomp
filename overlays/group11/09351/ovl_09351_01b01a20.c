@@ -1,18 +1,12 @@
 #include "vu0.h"
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern ParticleScene9351 *g_scene_work;
 extern s32 g_caster_motion_seq_done;
 
-extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
-extern void effect_get_map_center(float *a0);
-extern void vec3_dir_to_pitch_yaw(float *dst, float *a, float *b);
-extern void effect_target_set_org_mtx(s32 a0, void *a1);
-extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
-extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
-extern float effect_target_get_ground_y(s32 a0);
 extern void hellfire_init_ground_slab_bounds(void);
 extern void hellfire_slab_centroids_init(void);
 

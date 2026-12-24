@@ -1,6 +1,9 @@
 #include "p6_overlay.h"
 #include "p6_short_visit.h"
 #include "externs.h"
+#include "ego_api.h"
+#include "ego_init.h"
+#include "ego_visit.h"
 
 extern void *g_ego_packet_ptr;
 extern u8 g_ego_visit_mark;
@@ -9,10 +12,6 @@ extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 
-extern void ego_sync_camera_and_pause(void);
-extern void EgoTaskTag_run_tasks(void *);
-extern void EgoStdMat_visit_thunk(void *);
-extern void EgoCtrl_visit(void *);
 extern void fn_sys_1cddd8(void *);
 
 static __inline__ void call_cc08(EgoTaskTag *a) { void *pad[4]; EgoTaskTag *m = a; EgoTaskTag_run_tasks(&m); }

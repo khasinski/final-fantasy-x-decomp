@@ -5,7 +5,7 @@
 extern void *g_ppp_packet_buf;
 extern void *g_anim_particle_packet_buf;
 extern void *g_anim_particle_packet_ptr;
-extern void *g_effect_id;
+extern int g_effect_id;
 extern void *g_effect_oef2;
 extern void *g_mote_particles;
 extern int g_effect_frame;

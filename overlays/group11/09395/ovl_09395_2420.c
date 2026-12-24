@@ -1,3 +1,4 @@
+#include "particle_step.h"
 #include "common.h"
 #include "ffx/particle_slot.h"
 #include "externs.h"
@@ -5,7 +6,6 @@
 extern u8 g_particle_heap_mgr[];
 extern Slot80 g_soul_parts[];
 
-extern void _pppAllFreePObject(Slot80 *);
 
 s32 mega_death_soul_spline_close(Slot80 *a0) {
     s32 idx = a0 - g_soul_parts;

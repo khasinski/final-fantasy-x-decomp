@@ -1,25 +1,17 @@
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 /* Overlay 09275 effect initializer (404 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 effect_apply_damage_all[];
 extern u8 g_target_sound_cmds[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_particle;
 
-extern void particle_mgr_init(void *, void *, void *, int);
 extern int effect_target_is_party(int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_poll_particles_and_terminate(P8Task *);
 
 int soft_scene_init(void)
 {

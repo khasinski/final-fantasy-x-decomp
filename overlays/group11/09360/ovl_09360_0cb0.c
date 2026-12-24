@@ -2,6 +2,7 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "scene.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -11,7 +12,6 @@ extern EffectScriptWord g_scene_script_code[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_targets;
 extern u8 *g_shape_packet_ptr;
-extern void effect_task_terminate_after_delay(P8Task *);
 extern int g_effect_id;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
@@ -23,27 +23,9 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 
-extern void effect_targets_init_field(int);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern float effect_target_get_yaw(int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern void effect_set_map_color_mod(int);
-extern void effect_se_play(void *, int, int, int);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *, int);
-extern void shape_draw_work_reset(void);
-extern int effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, void *);
 extern void spark_death_ambient_sparks_task(P8Task *);
 extern void spark_death_brighten_target(void);
-extern void spark_death_fade_out_cb(void);
+extern void spark_death_fade_out_cb(P8PObj *);
 
 void spark_death_script_task(P8Task *);
 void spark_death_particles_task(P8Task *a0);
@@ -99,8 +81,8 @@ int spark_death_scene_init(void)
 
     obj = (SparkDeathWork *)(s4 + 0x180000);
     g_scene_work = obj;
-    effect_screen_fade_gray_start(&obj->fades[0], 0x40, 0, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(&obj->fades[1], 0x34, 0x1C7, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&obj->fades[0], 1.0f, 0.5f, 0x40, 0);
+    effect_screen_fade_gray_start(&obj->fades[1], 0.5f, 1.0f, 0x34, 0x1C7);
     effect_set_map_color_mod(1);
     effect_se_play(g_effect_oef2_data, 0, 0x40, 0x100);
     effect_se_play(g_effect_oef2_data, 1, 0x40, 0x100);

@@ -5,12 +5,13 @@
 #include "common.h"
 #include "ffx/oef2.h"
 #include "scene.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern P8Targets g_targets;
 extern P8PppMgr g_particle_mgr;
-extern int g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern HellbiterWork *g_scene_work;
@@ -21,13 +22,6 @@ extern u8 g_work_mem[];
 void hellbiter_script_task(P8Task *a0);
 void hellbiter_particles_task(P8Task *a0);
 void hellbiter_work_init(void);
-void effect_chr_load_start(int id);
-int effect_chr_load_poll(int id);
-void effect_set_map_color_mod(int a0);
-P8Task *effect_task_alloc(P8TaskFn fn);
-void effect_task_enqueue(P8Task *p);
-void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void effect_script_start(EffectScript *, EffectScriptWord *);
 
 void hellbiter_load_head_chr_start(void)
 {

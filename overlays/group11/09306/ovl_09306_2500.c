@@ -3,6 +3,7 @@ struct Oef2Hdr;
 #include "ego_init.h"
 #include "ego_ofs_ivec.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
 
 typedef struct {
     EgoTask task;
@@ -35,18 +36,10 @@ extern u8 g_pull_task[];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern Chr *MsGetChrHandle(int arg);
-extern s32 MsEffectCheckMotion(s32);
-extern void MsEffectEndMotion(s32, s32);
 
 extern void ego_swallow_pull_start(void *);
 extern void EgoChr_start_return_lerp_thunk(void *);
-extern void EgoChr_start_lerp_offset_thunk(void *);
 extern void EgoChr_calc_arc_height_to_chr_thunk(void *);
-extern void EgoBonePos_init(void *);
-extern void EgoRtPos_init(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoOfsIVec_init(void *);
 
 static __inline__ void call_8658(void *obj, EgoNode *parent, EgoVec *vec, EgoBoneMat *mat)
 {

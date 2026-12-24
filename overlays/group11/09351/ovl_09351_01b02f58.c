@@ -3,12 +3,11 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8Targets g_targets;
 extern ParticleScene9351 *g_scene_work;
 
-extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
-extern s32 effect_motion_seq_update(P8Motion *);
 
 void hellfire_targets_lift_task(P8Task *task) {
     float mat[16];

@@ -3,19 +3,14 @@
 #include "shape_particle.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8Targets g_targets;
 extern P8CharacterPath g_chr_paths[];
 extern P8Motion g_caster_motion_seq;
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_particle_mgr;
-extern void effect_task_terminate_after_delay(P8Task *);
 
-extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, int);
-extern ShapeParticle *simple_particle_pool_alloc(void);
-extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void thwack_main_task(P8Task *task)
 {

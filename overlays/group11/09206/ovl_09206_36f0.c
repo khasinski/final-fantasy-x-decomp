@@ -3,6 +3,7 @@
 #include "three_pass_mesh_state.h"
 
 #include "vector_ops.h"
+#include "p8_api.h"
 extern u8 *g_shape_packet_ptr;
 extern EffectScript g_scene_script;
 extern EffectScript g_camera_script;
@@ -13,11 +14,6 @@ extern P8Motion g_cloak_motion_seq;
 extern MeshEffect09206 *g_scene_work;
 extern u8 *g_shape_packet_buf;
 
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(P8Task *);
-extern void shape_draw_work_reset(void);
-extern void effect_camera_update_all(void);
-extern s32 effect_script_run(EffectScript *);
 
 void shiva_summon_script_task(P8Task *a0)
 {

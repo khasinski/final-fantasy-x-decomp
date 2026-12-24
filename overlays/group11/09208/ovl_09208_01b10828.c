@@ -1,9 +1,8 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "target_group.h"
 #include "externs.h"
+#include "ego_init.h"
 
-extern void EgoChr_restore_thunk(void *);
-extern void EgoStdMat_free_thunk(void *);
 
 void EgoTgts_cleanup(TargetGroup **a)
 {

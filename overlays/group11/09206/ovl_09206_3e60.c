@@ -1,5 +1,6 @@
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -8,9 +9,6 @@ static inline void copy_vec(void *dst, void *src) {
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_screen_blur_start(BlurTrack *, s32);
-extern void effect_screen_shake_start(ParticleShake *, s32);
 
 void shiva_summon_ice_pillar_start(void) {
     MeshEffect09206 *s = g_scene_work;

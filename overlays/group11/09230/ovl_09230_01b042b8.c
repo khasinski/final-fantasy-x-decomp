@@ -1,7 +1,7 @@
 #include "common.h"
+#include "ffx/atel_rumble.h"
 
 struct Chr;
-extern void Ch_ModelSetAlpha(struct Chr *chr, s32 i, float v);
 
 static __inline__ struct Chr *set_model_alpha_ret(struct Chr *chr, s32 i, float v)
 {

@@ -3,6 +3,7 @@
 #include "ego_objects.h"
 #include "ego_tgts.h"
 #include "ovl_resident.h"
+#include "ego_chr_pos2.h"
 
 typedef struct {
     EgoTask task;
@@ -81,7 +82,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void Ch_CalcElement(Chr *);
-extern void MsEffectEndMotion(s32, s32);
 extern void EgoSpinVec_init(void *);
 extern void EgoFixMat_init(void *);
 extern void EgoFixMat_copy_from(void *);
@@ -89,7 +89,6 @@ extern void EgoOvrMat_init(void *);
 extern void EgoOvrMat_cleanup(void *);
 extern void EgoLookAng_init(void *);
 extern void EgoGoTgt_init(void *);
-extern void EgoChrPos2_init(void *);
 
 static __inline__ void call_fix_mat_init(EgoStdMat *mat, EgoNode *parent, EgoStdMat *src)
 {

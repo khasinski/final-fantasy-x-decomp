@@ -3,6 +3,8 @@
  */
 #include "p6_character_group.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_init.h"
 
 extern void *g_effect_oef2;
 extern int g_effect_id;
@@ -19,14 +21,6 @@ extern EgoMotionSlot g_target_ses[64];
 extern struct HeapMgr g_particle_heap_mgr;
 extern void *g_particle_cfg;
 
-extern void EgoTgts64_init_random(EgoTgtsInit64 *);
-extern void EgoChr_get_optpos17_thunk(void *);
-extern void EgoVec_init(void *);
-extern void EgoStdMat_init(EgoStdMatInit *);
-extern void EgoSe_start_thunk(void *);
-extern void EgoSe_init(EgoGroupMotion64 *);
-extern void EgoNdPart_init(EgoPartArg *);
-extern void EgoListItm_unlink(void *);
 
 void boss_thunder_scene_task(EgoGroupCallback *arg)
 {

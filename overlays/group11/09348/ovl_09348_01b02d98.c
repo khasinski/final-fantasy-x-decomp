@@ -3,14 +3,11 @@
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
+#include "externs.h"
 extern u8 g_particle_mgr_cfg1;
 extern u8 g_particle_mgr_cfg2;
 extern PartScene9348 *g_scene_work;
 
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, float, int, int, P8PObjFn);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ifrit_summon_spawn_rising_sparks(void) {
     float mat0[16];

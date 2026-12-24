@@ -1,7 +1,7 @@
 #include "model_particle_scene.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
-void effect_copy_screen_camera_mtx(void *a0, void *a1);
-void sceVu0InversMatrix(void *a0, void *a1);
 
 void particle_model_inv_cam_mtx(ParticleModel *model)
 {

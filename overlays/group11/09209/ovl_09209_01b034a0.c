@@ -1,11 +1,9 @@
 #include "scene.h"
+#include "p8_api.h"
 
 extern DiamondDustScene *g_scene_work;
 
 extern void diamond_dust_draw_shiva_mdc(void);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_free(void *);
-extern void effect_task_enqueue(P8Task *);
 
 void diamond_dust_shiva_mdc_task(P8Task *task)
 {

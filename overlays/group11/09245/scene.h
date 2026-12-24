@@ -64,4 +64,6 @@ typedef char HeaveSceneLayout[
     offsetof(HeaveScene, sub70) == 0x70 ? 1 : -1];
 #endif
 
+void effect_clear_screen_offset(void *arg);
+
 #endif /* OVL_09245_SCENE_H */

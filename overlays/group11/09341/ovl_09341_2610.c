@@ -2,11 +2,10 @@
 #include "ego_chr_mat2.h"
 #include "ovl_resident.h"
 #include "../../types/Vec128.h"
+#include "ego_init.h"
 
 typedef void (*RotFn)(void *, void *);
 
-extern void EgoChr_get_yaw16_thunk(void *);
-extern void EgoChr_get_pos_thunk(void *);
 
 extern RotFn g_ego_rot_mtx_funcs[];
 extern u8 g_ego_unit_scale_vec;

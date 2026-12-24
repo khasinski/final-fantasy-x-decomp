@@ -1,4 +1,5 @@
 #include "p8_types.h"
+#include "p8_api.h"
 /* Shared 09285-family parabolic arc task (240 B, 5 containers). */
 
 typedef struct {
@@ -13,11 +14,7 @@ extern Ovl09285Arc g_thrown_item_arc;
 extern P8PObj g_particles[];
 extern u8 g_ovl_mgr[];
 
-extern void effect_get_caster_bone_pos_indexed(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
-extern float bezier_eval_quad(float, float, float, float);
-extern void particle_mgr_free(void *, void *);
-extern void effect_task_free(void *);
 
 void thrown_item_arc_task(void *task)
 {

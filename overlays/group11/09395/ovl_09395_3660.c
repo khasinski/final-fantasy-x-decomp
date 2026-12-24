@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
+#include "p8_api.h"
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 extern s32 g_motion_ready;
@@ -13,7 +14,6 @@ extern u8 g_particle_heap_mgr[];
 extern s32 g_effect_frame;
 extern u8 g_tt_scene[];
 
-extern s32 timed_effect_ring_update(void *);
 s32 mega_death_main_update(void) {
     if (g_motion_ready == 0) {
         return 0;

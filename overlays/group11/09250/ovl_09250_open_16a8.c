@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 extern T6_PrOps g_particle_prop_ops;
 extern u8 g_effect_timeline;
 extern void *g_particle_heap_buf;
@@ -20,13 +21,11 @@ extern char g_msg_monster2[];
 extern u8 g_effect_oef2_data;
 extern u8 g_work_mem;
 
-extern int effect_debug_log(char *, ...);
-extern void effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int shield_break_effect_init(void *a0)
+int shield_break_effect_init(int a0)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;

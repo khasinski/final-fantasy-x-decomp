@@ -1,7 +1,7 @@
 #include "p8_types.h"
+#include "p8_api.h"
 /* 09318 context callback (96 B). */
 
-extern void effect_target_get_bone_pos(int, int, float *, float *);
 
 void stone_gaze_attach_bone14_cb(P8PObj *ctx)
 {

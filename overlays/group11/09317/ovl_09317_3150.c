@@ -1,14 +1,10 @@
 #include "scene.h"
+#include "ego_init.h"
 
-extern int g_effect_oef2;
+extern void *g_effect_oef2;
 extern u8 g_root_mat[];
 extern u8 g_scene_root[];
 
-extern void EgoVec_init(void *);
-extern void EgoChr_get_ground_pos_thunk(void *);
-extern void EgoSe_init(void *);
-extern void EgoSe_start_thunk(void *);
-extern void EgoListItm_unlink(EgoListItm **);
 
 void double_reaper_hit_burst_task(EgoTaskCall *call)
 {
@@ -26,7 +22,7 @@ void double_reaper_hit_burst_task(EgoTaskCall *call)
                 void *p1;
                 void *p2;
                 void *p3;
-                int w4;
+                void *w4;
                 int w5;
             } c260;
         } s;
@@ -44,7 +40,7 @@ void double_reaper_hit_burst_task(EgoTaskCall *call)
             EgoChr_get_ground_pos_thunk(u.w);
 
             {
-                int c5c8 = g_effect_oef2;
+                void *c5c8 = g_effect_oef2;
                 u8 *d780 = g_root_mat;
                 __typeof__(u.s.c260) *p = &u.s.c260;
                 int one = 1;

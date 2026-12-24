@@ -5,11 +5,11 @@
 #include "ovl_resident.h"
 #include "ffx/oef2.h"
 
-ScriptSub *opus_no_get(void *a0, void *a1, s32 a2);
+ScriptSub *opus_no_get(void *a0, void *a1, s16 a2);
 MdcHdr *opps_mdc_init(void *a0, void *a1, void *a2, void *a3, s32 a4);
 void opps_mdc_point4_init(void *a0, void *a1, void *a2, void *a3, void *a4);
 void *opus_local_get(void *a0, void *a1);
-void opus_rt_m_chara(void *dst, u32 a1, float f0, void *a2, void *a3, s32 a4);
+void opus_rt_m_chara(void *dst, s32 a1, float f0, void *a2, void *a3, s32 a4);
 s32 opus_md_draw_band_nofog(void *a0, void *a1, void *a2, void *a3);
 struct T6_BlkPool;
 ScriptSub *opus_osu_set(struct T6_BlkPool *p, void *arg, void *w, int key);

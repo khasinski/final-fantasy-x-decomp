@@ -1,5 +1,6 @@
 #include "model_particle_scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_particle_mgr[];
 extern ParticleModel g_fireball_charge_models[];
@@ -7,8 +8,6 @@ extern ParticleScene9351 *g_scene_work;
 extern void hellfire_mouth_charge_update(ParticleModel *);
 extern void hellfire_fireball_launch_update(ParticleModel *);
 
-extern void particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, s32);
-extern void effect_screen_blur_start(BlurTrack *, s32);
 
 void hellfire_fireball_charge_start(void)
 {

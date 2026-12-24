@@ -5,32 +5,19 @@
 #include "blur_track.h"
 #include "common.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern EffectScript g_scene_script;
 extern EffectScript g_camera_script;
 extern P8PppMgr g_particle_mgr;
 extern void *g_ppp_packet_buf;
-extern void effect_task_terminate_after_delay(P8Task *);
 extern BlurTrack g_screen_blur;
 extern float g_caster_sink_speed;
 extern P8PObj g_burst_particle;
 extern u8 g_camera_position_keys_1[];
 extern u8 g_camera_position_keys_2[];
 
-extern int effect_motion_seq_update(P8Motion *);
-extern s32 effect_script_run(EffectScript *);
-extern s32 particle_mgr_update(P8PppMgr *, void *);
-extern void effect_camera_free(void);
-extern void effect_target_set_visible(s32, s32);
-extern void effect_target_set_transparent(s32, s32, float);
-extern void effect_target_bindeff_off(s32);
-extern void effect_screen_blur_start(BlurTrack *, s32);
-extern void effect_target_get_pos(s32, void *, s32);
-extern void effect_target_set_pos(s32, void *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern EffectCamera *effect_camera_get_slot(s32);
-extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
 extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 
 void float_death_main_task(P8Task *s3)
@@ -50,7 +37,7 @@ void float_death_main_task(P8Task *s3)
 
 void float_death_fade_out_cb(P8PObj *obj)
 {
-    effect_target_set_transparent(-1, 16, 0.0f);
+    effect_target_set_transparent(-1, 0.0f, 16);
     effect_target_bindeff_off(-1);
 }
 

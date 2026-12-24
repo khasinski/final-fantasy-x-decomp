@@ -1,13 +1,12 @@
 /* Overlay 9250: particle and scene helpers. */
 
 #include "timed_effect.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 extern char g_msg_tt_scene_init[];
 extern char g_msg_tt_scene_close[];
 
-void *memset(void *p, int v, int n);
 
-int effect_debug_log(char *fmt, ...);
-void effect_debug_error(char *fmt, ...);
 
 #define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 effect_debug_log
@@ -19,8 +18,9 @@ void effect_debug_error(char *fmt, ...);
 #undef SHARED_S2
 #undef SHARED_S3
 
-int timed_effect_ring_update(TtRing *r)
+int timed_effect_ring_update(void *arg)
 {
+    TtRing *r = arg;
 #include "timed_effect_update.inc"
 }
 

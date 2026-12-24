@@ -1,8 +1,8 @@
 #include "common.h"
 #include "ovl_resident.h"
+#include "externs.h"
 
 extern s32 MsGetChrModelID(s32);
-extern float Ch_GetThicknessBtl(void *);
 
 float doom_get_target_thickness(s32 a0) {
     s32 id = MsGetChrModelID(a0);

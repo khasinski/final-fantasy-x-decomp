@@ -2,6 +2,7 @@
 #include "model_particle_scene.h"
 #include "animated_particle_slot.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -9,13 +10,6 @@ extern ParticleScene9351 *g_scene_work;
 extern u8 g_particle_mgr[];
 extern void particle_model_track_caster_bone(ParticleModel *);
 
-extern void particle_mgr_start(void *a0, void *a1, s32 a2, float f0, s32 a3, s32 a4, s32 a5);
-extern float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
-extern void particle_mgr_free(void *a0, void *a1);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern void effect_task_free(P8Task *a0);
 
 void hellfire_hand_flames_start(void)
 {

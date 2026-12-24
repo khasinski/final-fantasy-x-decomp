@@ -7,10 +7,10 @@ extern u8 g_root_mat[];
 extern u8 g_ego_visit_mark;
 
 extern void func_01B0B2D8(void *);
-extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
 #include "externs.h"
 #include "ffx/oef2.h"
+#include "init_model_emitter.h"
 
 typedef struct {
     u8 pad00[0x18];

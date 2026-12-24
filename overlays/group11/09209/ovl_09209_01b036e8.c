@@ -1,10 +1,10 @@
 #include "scene.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern u8 g_particle_mgr[];
 extern DiamondDustScene *g_scene_work;
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 
 static inline void copy_vec(void *dst, void *src)
 {

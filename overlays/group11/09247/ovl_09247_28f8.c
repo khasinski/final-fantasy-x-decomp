@@ -2,7 +2,6 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void MsEffectEndMotion(s32, int);
 
 void meteor_caster_motion_task(EgoTaskCall *a)
 {

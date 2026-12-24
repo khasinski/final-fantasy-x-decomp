@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 typedef struct {
     u8 pad00[0x04];
@@ -14,8 +15,6 @@ typedef struct {
 
 extern StateB48_09206_3cb0 g_targets;
 extern void shiva_summon_capture_prop_mdc(void);
-extern void effect_chr_load_start(int);
-extern void *effect_chr_alloc_with_mgrp(int);
 
 void shiva_summon_load_props(void)
 {

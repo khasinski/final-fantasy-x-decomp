@@ -2,6 +2,7 @@
 #include "ego_tgts.h"
 
 #include "ovl_resident.h"
+#include "ego_api.h"
 extern int op_oef2_tex_clut_cue_check(int);
 typedef struct {
     u8 pad00[0x18];
@@ -37,9 +38,7 @@ extern EgoSe g_caster_ground_part_se;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern void EgoChr_play_motion_loop_thunk(void *);
 extern void func_1B03DB0(void *);
-extern void EgoChr_start_lerp_offset_thunk(void *);
 extern void func_1B04130(void *);
 
 static inline void call_3e90(EgoChr *a0, int a1) {

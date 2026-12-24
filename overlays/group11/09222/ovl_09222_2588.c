@@ -2,11 +2,11 @@
 
 #include "ovl_msg_types.h"
 #include "externs.h"
+#include "ovl_resident.h"
 extern u8 g_seed_shot[];
 extern u16 g_scene_state;
 extern float g_state_time_sec;
 
-extern void MsEffectEndMotion(s32, s32);
 extern int MsEffectSetMotionAlias(s32, s32);
 extern s32 MsTestCheckMotion(s32);
 extern void seed_cannon_shot_start(void *);

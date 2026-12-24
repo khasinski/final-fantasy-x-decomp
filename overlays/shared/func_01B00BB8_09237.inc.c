@@ -9,7 +9,8 @@ void SHARED_FN(W3Task *t)
 
     t->frame[t->sp].count = 0;
     t->frame[t->sp].arg1 = rand() % 256;
-    *(int *)((t->sp << 4) + (sptr)t + 0x34) = 0;
+    /* t->frame[t->sp].arg2 = 0 differs by 1 insn in 09237 and 09460; keep portable offsetof arithmetic. */
+    *(int *)((t->sp * sizeof(W3Frame)) + (sptr)t + offsetof(W3Task, frame) + offsetof(W3Frame, arg2)) = 0;
     ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
     sc = (float)rand() * 4.656612873077393e-10f * 0.2f + 0.1f;
     spd = 0.2f / (float)SHARED_S1;

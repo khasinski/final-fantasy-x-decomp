@@ -1,10 +1,9 @@
 #include "scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern BahamutSummonWork *g_scene_work;
 
-void effect_target_make_scale_rot_mtx(s32, void *, void *);
-float bezier_eval_quad(float, float, float, float);
 
 void bahamut_summon_lit_descent_step(void)
 {

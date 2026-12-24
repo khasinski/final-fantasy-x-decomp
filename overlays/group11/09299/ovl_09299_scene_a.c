@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
+#include "p8_api.h"
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
@@ -19,9 +20,7 @@ extern char g_msg_s1_blur_close[];
 
 
 struct Chr;
-void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int effect_debug_log(char *fmt, ...);
 
 int event_death_pyrefly1_init(Slot80 *p)
 {

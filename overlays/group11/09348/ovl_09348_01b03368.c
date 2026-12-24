@@ -1,16 +1,11 @@
 #include "particle_part_scene.h"
 
 #include "vector_ops.h"
+#include "p8_api.h"
 extern u8 g_particle_mgr_cfg2;
 extern PartScene9348 *g_scene_work;
 
 extern void Ch_Vu1SetClipmode(void *, int);
-extern void *effect_target_get_weapon_handle(int, int);
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_screen_blur_start(BlurTrack *, int);
-extern void effect_screen_shake_start(ParticleShake *, int);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern void effect_zoom_blur_start(void *, int);
 
 void ifrit_summon_drop_prepare(void) {
     PartScene9348 *s = g_scene_work;
@@ -79,7 +74,7 @@ void ifrit_summon_landing_impact_start(void) {
     *(float *)(p + 0x100) = 0.0f;
     effect_zoom_blur_start(p, 48);
 
-    effect_screen_fade_gray_start(s->buf1630, 16, 180, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s->buf1630, 0.5f, 1.0f, 16, 180);
 }
 
 void ifrit_summon_yuna_ground_snap(void) {

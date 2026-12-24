@@ -1,6 +1,6 @@
 #include "common.h"
+#include "ego_api.h"
 
-extern void EgoVec_visit(void *);
 extern void ego_vec3_add(void *, void *, void *);
 
 typedef struct {

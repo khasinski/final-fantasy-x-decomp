@@ -2,16 +2,11 @@
 #include "scene.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8Targets g_targets;
 extern DiamondDustScene *g_scene_work;
 
-void effect_target_set_motion_speed(int a0, int a1);
-void effect_target_set_effect_level(int a0, int a1);
-void effect_target_set_shade_color(int a0, float f0, float f1, float f2, int a1);
-void effect_camera_init(int a0);
-void effect_camera_free(void);
-EffectCamera *effect_camera_get_slot(int a0);
 
 static inline void copy_vec(void *dst, void *src)
 {

@@ -1,10 +1,11 @@
 #ifndef OVL_09206_EXTERNS_H
 #define OVL_09206_EXTERNS_H
 
+#include "p8_api.h"
+
 /* Shared extern declarations for overlay container 09206. */
-extern void *effect_target_get_handle(int);
-extern void effect_target_set_calc_norm(int, int);
-extern void particle_mgr_free(void *, void *);
-extern void vec3_add_rotated_offset(void *, void *, void *);
+struct EffectCamera;
+struct EffectTrack;
+extern struct EffectTrack *effect_camera_get_track(struct EffectCamera *cam, int sel);
 
 #endif /* OVL_09206_EXTERNS_H */

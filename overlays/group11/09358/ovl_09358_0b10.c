@@ -1,11 +1,11 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 /* 09358 effect initializer (612 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 effect_apply_damage_all[];
 extern u8 g_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
@@ -15,15 +15,6 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_bone_particles[];
 extern P8PObj g_particles[];
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern float effect_target_get_yaw(int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 extern void convergence_attach_bone11_cb(P8PObj *);
 
 int convergence_scene_init(void)

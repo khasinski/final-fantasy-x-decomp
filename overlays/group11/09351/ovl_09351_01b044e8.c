@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "model_particle_scene.h"
+#include "p8_api.h"
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -8,12 +9,6 @@ extern u8 g_particle_mgr[];
 extern ParticleModel g_rear_stance_model[];
 extern ParticleScene9351 *g_scene_work;
 
-extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern int particle_mgr_start(void *, void *, s32, float, s32, s32, s32);
-extern void effect_screen_shake_start(ParticleShake *, s32);
-extern void effect_zoom_blur_start(Burst *, s32);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 void hellfire_rear_stance_start(void)
 {

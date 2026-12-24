@@ -1,9 +1,9 @@
 #include "ego_init.h"
+#include "ego_api.h"
 
 extern EgoTaskTag g_task_tag;
 extern EgoTask g_scene_task;
 extern s16 g_scene_state;
-extern void ego_effect_scene_task(EgoTaskCall *);
 
 void ego_effect_start_task_clear_frame(void)
 {

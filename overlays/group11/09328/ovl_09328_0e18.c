@@ -4,21 +4,12 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern P8PppMgr g_particle_mgr;
 extern void *g_ppp_packet_buf;
-extern void effect_task_terminate_after_delay(P8Task *);
-extern void particle_apply_damage(P8PObj *);
 
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_vec_copy(void *, void *);
-extern s32 effect_sound_seq_update(void *);
-extern s32 particle_mgr_update(void *, void *);
-extern P8PObj *particle_obj_pool_alloc(void);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void shape_projectile_spawn_bounce_debris(Flight *);
-extern s32 effect_target_get_chr_id(s32);
 
 void blitzball_rush_main_task(P8Task *s2)
 {

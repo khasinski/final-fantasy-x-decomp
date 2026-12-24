@@ -1,15 +1,14 @@
 #include "particle_flight.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 
 #ifndef ARG_A2
 #define ARG_A2 0
 #endif
 
 extern P8PObj g_hit_particle;
-extern u8 effect_apply_damage_all[];
 
-extern void particle_mgr_start(void *, P8PObj *, s32, float, s32, s32, void *);
 
 void doze_ball_impact_cb(Flight *s1)
 {

@@ -2,6 +2,7 @@
  * .text: 0x01B00768..0x01B01040 (18 functions, 2264B).
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
 
 extern float rcefLerp(int, float, float, float);
 extern void flamethrower_init_aim_seq(W3Task *t);
@@ -20,7 +21,6 @@ extern u8 g_effect_oef2_packet[];
 
 void flamethrower_start_seq(W3Task *t);
 void flamethrower_reset_wait_se_seq(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void flamethrower_stream1_init_seq(RcefObj *o);
 void flamethrower_stream1_kick_seq(RcefObj *o);
 void flamethrower_stream1_sweep_fwd_seq(RcefObj *o);

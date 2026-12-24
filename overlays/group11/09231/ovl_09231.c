@@ -2,18 +2,15 @@
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B009D8 (1312 bytes, 18 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
 extern u8 g_effect_oef2_packet[];
 
-void rcef_seq_ready0_wait_motion(W3Task *t);
 void rifle_seq_aim_motion_delay(W3Task *t);
 void rifle_seq_fire_and_wait_motion(W3Task *t);
 void rifle_seq_recoil_motion_wait(W3Task *t);
-void rcef_seq_reset_caster_wait_only(W3Task *t);
-void rcef_seq_dispatch_finish(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
 void rifle_muzzle_flash_par_task(W3Task *t);
 void rifle_target_hit_par_task(W3Task *t);
 

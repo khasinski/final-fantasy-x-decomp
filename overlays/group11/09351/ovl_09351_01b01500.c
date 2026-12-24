@@ -1,7 +1,10 @@
 #include "common.h"
-
 #include "ovl_resident.h"
-#include "externs.h"
+
+/* Wait until shared/func_01B01500_09351_body.inc.c passes a0 to effect_targets_init_battle
+ * before including externs.h / p8_api.h here. */
+extern unsigned char D_01B13FE0[];
+extern unsigned char g_se_oef2_data[];
 extern s32 g_effect_id;
 extern s32 g_ready_sent;
 

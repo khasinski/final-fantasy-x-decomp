@@ -1,15 +1,13 @@
 /* Battle-effect overlay 09345: 0x01B01018..0x01B01604 */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "externs.h"
 
 extern float g_projectile_landing_positions[][4];
 extern int g_volley_target_ids[];
 
-void rcefObjAttachChr(RcefObj *o, int chr, int bone);
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 float rcefGetChrDir(int chr);
 
-void all_attack_task_end_seq(W3Task *t);
 void all_attack_upper_muzzle_burst_seq(W3Task *t);
 void all_attack_lower_muzzle_burst_seq(W3Task *t);
 void all_attack_projectile_impact_seq(W3Task *t);

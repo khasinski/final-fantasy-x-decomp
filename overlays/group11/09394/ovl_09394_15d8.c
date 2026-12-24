@@ -2,6 +2,8 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "p8_types.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 typedef struct {
     u8 pad000[0x980];
@@ -20,7 +22,7 @@ extern EffectScriptWord g_scene_script_code[];
 extern u8 *g_shape_packet_ptr;
 extern int g_effect_id;
 extern P8PppMgr g_particle_mgr;
-extern int g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
@@ -30,24 +32,7 @@ extern u8 *g_caster_mdc;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 
-extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_build_target_mdc_vram_3c00(void);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_light_mgr_init(void *);
-extern void animated_particle_pool_init(void *, int);
-extern void shape_draw_work_reset(void);
-extern int effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(void *);
-extern int particle_mgr_update(void *, void *);
-extern void MsEffectTerminate(int);
-extern void effect_set_party_visible(int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_light_mgr_restore(void *);
 
 void metamorphosis2_script_task(P8Task *a0);
 void metamorphosis2_particles_task(P8Task *);

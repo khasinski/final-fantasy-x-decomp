@@ -1,9 +1,9 @@
 #include "common.h"
 
 #include "ovl_msg_types.h"
+#include "ego_init.h"
 extern u8 g_target_ego_chr[];
 
-extern void EgoChr_restore_thunk(Arg4 *);
 
 int seed_cannon_cleanup(void)
 {

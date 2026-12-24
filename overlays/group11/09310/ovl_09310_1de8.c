@@ -3,15 +3,9 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "ffx/oef2.h"
+#include "p8_api.h"
 extern u8 *g_caster_mdc;
 
-extern void effect_target_get_root_mtx(int, float *);
-extern void effect_target_get_root_light_mtx(int, float *);
-extern void effect_get_light_color_mtx(float *);
-extern int effect_target_get_handle(int);
-extern void effect_gs_set_overlay_blend_state(void);
-extern void mesh_draw_animated_uv(int, void *, float *, float *, unsigned long, float, int, float);
-extern void effect_gs_restore_test_zbuf(void);
 
 void blender_draw_uv_overlay(void)
 {
@@ -20,7 +14,7 @@ void blender_draw_uv_overlay(void)
     float m2[16];
     float m3[16];
     int alpha;
-    int tmp;
+    void *chr;
     unsigned long *p;
 
     switch (g_uv_overlay_stage) {
@@ -63,7 +57,7 @@ void blender_draw_uv_overlay(void)
     effect_target_get_root_mtx(-1, m0);
     effect_target_get_root_light_mtx(-1, m1);
     effect_get_light_color_mtx(m2);
-    tmp = effect_target_get_handle(-1);
+    chr = effect_target_get_handle(-1);
     effect_gs_set_overlay_blend_state();
 
     g_uv_overlay_scroll += 0.02f;
@@ -72,6 +66,6 @@ void blender_draw_uv_overlay(void)
     }
 
     p = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 3);
-    mesh_draw_animated_uv(tmp, g_caster_mdc, m0, m3, *p, 0.0f, alpha, g_uv_overlay_scroll);
+    mesh_draw_animated_uv(chr, g_caster_mdc, m0, m3, *p, 0.0f, g_uv_overlay_scroll, alpha);
     effect_gs_restore_test_zbuf();
 }

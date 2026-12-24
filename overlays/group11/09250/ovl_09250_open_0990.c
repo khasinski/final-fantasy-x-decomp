@@ -5,6 +5,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "ffx/oef2.h"
+#include "p8_api.h"
 extern float g_mote_spread;
 extern float g_blue_mote_scale;
 extern float g_white_mote_scale;
@@ -28,17 +29,9 @@ extern char g_msg_packet_oanm_overflow[];
 extern char g_msg_s2_particle_close[];
 extern char g_msg_s1_hit_init[];
 
-extern int effect_debug_log(char *, ...);
-extern void effect_debug_error(char *, ...);
-extern void anim_particle_pool_init(void *, void *, int);
-extern void anim_particle_pool_update(void *);
-extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
-extern void *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, float gravity, float drag, float *matrix);
 extern int anim_particle_pool_count_active(void *);
 struct Chr;
 struct Vec4;
-extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 void shield_break_spawn_blue_mote(void *a0, void *a1, float *a2)
 {

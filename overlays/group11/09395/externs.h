@@ -19,4 +19,7 @@ extern int g_glow_uv_offset_v;
 extern int g_glow_uv_step_1;
 extern int g_glow_uv_step_2;
 
+extern int op_oef2_se_on(void *, int, int);
+extern void op_spline_xyz(void *, float, void *, void *, int);
+
 #endif /* OVL_09395_EXTERNS_H */

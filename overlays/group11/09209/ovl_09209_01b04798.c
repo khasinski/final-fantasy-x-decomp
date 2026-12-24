@@ -1,11 +1,11 @@
 #include "common.h"
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "externs.h"
 
 extern Vec3 g_shatter_camera_pos_end;
 extern Vec3 g_shatter_camera_target_end;
 
-extern void diamond_dust_focus_to_cam_local(Vec3 *out);
 
 void diamond_dust_set_cam_shatter_view(void)
 {

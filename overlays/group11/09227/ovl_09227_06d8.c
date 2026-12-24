@@ -20,20 +20,7 @@ extern float g_target_base_mtx[16];
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
 
-void op_oef2_set2(void *res);
-void *MsGetWeaponHandle(int id, int n);
-float MsGetChrHeight(int id);
-int MsSetChrVisible(int id, int v);
-int MsEffectMotionLevel(int id);
-void MsEffectEndMotion(int h, int v);
-int MsEffectSetMotion(int h, int v);
-int op_oef2_se_on(void *h, int a, int b);
 struct Chr;
-void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *dst);
-signed char Ch_SetShadowMode(void *chr, int v);
-void pppGetRotMatrixZ(void *m, int angle);
-void sceVu0ApplyMatrix(void *out, void *m, void *in);
-void func_01B00938(float *p, float scale);
 
 void opus_cue_oef2_tex_sound_shapes(void *res);
 

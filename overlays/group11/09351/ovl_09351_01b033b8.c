@@ -2,25 +2,13 @@
 #include "model_particle_scene.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern ParticleScene9351 *g_scene_work;
 extern P8Targets g_targets;
 extern void hellfire_targets_lift_task(P8Task *);
 
-extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
-extern float effect_target_get_ground_y(s32 a0);
-extern float vec3_distance(float *a0, float *a1);
-extern void vec3_dir_to_pitch_yaw(float *dst, float *a1, float *a2);
-extern float effect_target_get_yaw(s32 a0);
-extern void effect_target_set_org_mtx(s32 a0, float (*m)[4]);
-extern void effect_target_play_foot_se(s32 a0, s32 a1);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
-extern void mtx_rot_zxy(float (*m)[4], float *v);
-extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
-extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 
 void hellfire_targets_lift_start(void)
 {

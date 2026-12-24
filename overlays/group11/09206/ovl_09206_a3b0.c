@@ -3,10 +3,7 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
-float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
-float float_table_sample_smooth(float t, float *p, s32 n, int stride);
-void mtx_rot_zxy(void *m, float *rot);
-float angle_table_sample_smooth(float t, float *p, s32 n, int stride);
+#include "p8_api.h"
 
 void effect_camera_track_step_orbit(EffectTrack *tr, float *dst)
 {

@@ -2,6 +2,7 @@
 #include "effect_script.h"
 #include "particle_part_scene.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -15,14 +16,9 @@ extern EffectScript g_camera_script;
 extern P8Motion g_yuna_motion_seq;
 extern P8Motion g_caster_motion_seq;
 
-extern void shape_draw_work_reset(void);
-extern s32 effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_camera_update_all(void);
 extern void effect_camera_free_thunk(void);
-extern void effect_task_free(void *);
 
-void ifrit_summon_script_task(void *a0) {
+void ifrit_summon_script_task(P8Task *a0) {
     PartScene9348 *s = g_scene_work;
     s32 r;
 

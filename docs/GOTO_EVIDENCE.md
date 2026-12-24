@@ -50,16 +50,16 @@ Total: 168 in 22 functions.
 | `group11/09199/ovl_09199_c000.c` | `ixion_thors_hammer_scene_task` | 8 | forms A/B/C all differ (dist 2520/2520/2548): frame 432->448 (+sd $23) and hoisted &D_01B06E30, &D_01B06D30 before loop | 0x01B0C060, 0 | none |
 | `group11/09208/ovl_09208_01b0c458.c` | `thors_hammer_caster_task` | 2 | label at 0x01b0c474 (mod 8 == 4) | 0x01B0C474, 4 | none |
 | `group11/09208/ovl_09208_dfa0.c` | `thors_hammer_scene_task` | 8 | label at 0x01b0dff4 (mod 8 == 4); non-redispatch goto check3F stays DEBT(GOTO) | 0x01B0DFF4, 4 | none |
-| `group11/09230/ovl_09230_27d8.c` | `blast_punch_scene_task` | 2 | forms A/B/C all differ (dist 785/773/779): hoisted &D_01B01780, &D_01B01160 and floats into extra saved regs ($19, $23, $f20-$f21) | 0x01B02810, 0 | none |
+| `group11/09230/ovl_09230_27d8.c` | `blast_punch_scene_task` | 2 | forms A/B/C all differ (dist 785/773/779): hoisted &D_01B01780, &D_01B01160 and floats into extra saved regs ($19, $23, $f20-$f21); form D 583 off (hoists g_fist_bone_vecs and g_fist_spins+80) | 0x01B02810, 0 | none |
 | `group11/09245/ovl_09245_2e70.c` | `heave_launch_task` | 1 | label at 0x01b02ea4 (mod 8 == 4) | 0x01B02EA4, 4 | none |
-| `group11/09245/ovl_09245_3628.c` | `heave_scene_task` | 2 | forms A/B/C all differ (dist 679/679/691): hoisted &D_01B00A90, &D_01B013E0, &D_01B01120, &D_01B01380+48, $sp+16 and $f21-$f22 before loop | 0x01B03660, 0 | none |
+| `group11/09245/ovl_09245_3628.c` | `heave_scene_task` | 2 | forms A/B/C all differ (dist 679/679/691): hoisted &D_01B00A90, &D_01B013E0, &D_01B01120, &D_01B01380+48, $sp+16 and $f21-$f22 before loop; form D 522 off | 0x01B03660, 0 | none |
 | `group11/09246/ovl_09246_24f8.c` | `tail_scene_task` | 1 | label at 0x01b02534 (mod 8 == 4) | 0x01B02534, 4 | none |
-| `group11/09247/ovl_09247_29e8.c` | `meteor_rock_task` | 1 | label at 0x01b02a14 (mod 8 == 4) | 0x01B02A14, 4 | none |
+| `group11/09247/ovl_09247_29e8.c` | `meteor_rock_task` | 1 | label at 0x01b02a14 (mod 8 == 4); form D 147 off (larger frame for constants moved out of loop) | 0x01B02A14, 4 | none |
 | `group11/09251/ovl_09251_2a78.c` | `electrocute_scene_task` | 3 | label at 0x01b02ab4 (mod 8 == 4) | 0x01B02AB4, 4 | none |
-| `group11/09316/ovl_09316_26a0.c` | `leaping_swing_scene_task` | 4 | forms A/B/C all differ (dist 523/523/535): hoisted %hi(D_01B00530) and floats into extra saved regs ($fp, $f21) before loop | 0x01B026E0, 0 | none |
-| `group11/09317/ovl_09317_32e0.c` | `double_reaper_slash_task` | 4 | forms A/B/C all differ (dist 322/322/407): frame 304->320 (+s.s $f20) and hoisted &D_01B01270+32 before loop | 0x01B03318, 0 | none |
-| `group11/09317/ovl_09317_target_scene.c` | `double_reaper_scene_task` | 3 | forms A/B/C all differ (dist 963/963/1057): frame 288->304 and hoisted &D_01B011E0+144 into $23 before loop | 0x01B03A98, 0 | none |
-| `group11/09341/ovl_09341_1b78.c` | `ego_chr_ovr_death_scene_task` | 3 | forms A/B/C all differ (dist 470/470/484): frame 240->288 (+s.s $f21-$f24) and hoisted &D_01B00A00, &D_01B00A60, 1, $sp+16 before loop | 0x01B01BB0, 0 | none |
+| `group11/09316/ovl_09316_26a0.c` | `leaping_swing_scene_task` | 4 | forms A/B/C all differ (dist 523/523/535): hoisted %hi(D_01B00530) and floats into extra saved regs ($fp, $f21) before loop; form D 405 off | 0x01B026E0, 0 | none |
+| `group11/09317/ovl_09317_32e0.c` | `double_reaper_slash_task` | 4 | forms A/B/C all differ (dist 322/322/407): frame 304->320 (+s.s $f20) and hoisted &D_01B01270+32 before loop; form D 342 off | 0x01B03318, 0 | none |
+| `group11/09317/ovl_09317_target_scene.c` | `double_reaper_scene_task` | 3 | forms A/B/C all differ (dist 963/963/1057): frame 288->304 and hoisted &D_01B011E0+144 into $23 before loop; form D 469 off | 0x01B03A98, 0 | none |
+| `group11/09341/ovl_09341_1b78.c` | `ego_chr_ovr_death_scene_task` | 3 | forms A/B/C all differ (dist 470/470/484): frame 240->288 (+s.s $f21-$f24) and hoisted &D_01B00A00, &D_01B00A60, 1, $sp+16 before loop; form D 422 off | 0x01B01BB0, 0 | none |
 | `group11/09361/ovl_09361_2908.c` | `cross_cleave_scene_task` | 1 | label at 0x01b02944 (mod 8 == 4) | 0x01B02944, 4 | none |
 | `group11/09386/ovl_09386_35d8.c` | `elemental_shift_scene_task` | 1 | label at 0x01b03604 (mod 8 == 4) | 0x01B03604, 4 | none |
 | `random_particle_update.inc.c` | `UPDATE_PARTICLE` | 1 | label at 0x01b0b564 (09114), 0x01b0b4e4 (09614), 0x01b0b614 (09641), all mod 8 == 4; self call 10 off with `params` handed in by pointer (two pointers more in registers); inside the step `params` lies on its stack and the call stays (30 off), measured in 09614 | see text | not read |

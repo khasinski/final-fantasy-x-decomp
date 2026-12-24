@@ -1,5 +1,6 @@
 #include "blur_track.h"
 #include "common.h"
+#include "p8_api.h"
 
 typedef struct {
     u8 pad00[0xC4];
@@ -23,9 +24,7 @@ typedef struct {
 
 extern State33f0 *g_scene_work;
 extern u8 g_particle_mgr[];
-extern void diamond_dust_track_hand_pos(void);
-extern void particle_mgr_start(void *, void *, s32, float, s32, s32, s32);
-extern void effect_screen_blur_start(BlurTrack *, s32);
+extern void diamond_dust_track_hand_pos(P8PObj *);
 
 void diamond_dust_hand_charge_start(void)
 {
@@ -36,7 +35,7 @@ void diamond_dust_hand_charge_start(void)
 
     particle_mgr_start(g_particle_mgr, obj, 2, 0.11f, 0, 0, 0);
     {
-        void (*fn)(void) = diamond_dust_track_hand_pos;
+        P8PObjFn fn = diamond_dust_track_hand_pos;
         s32 v80 = 0x50;
         s32 v20 = 0x14;
         cur = &s->items[s->idx];

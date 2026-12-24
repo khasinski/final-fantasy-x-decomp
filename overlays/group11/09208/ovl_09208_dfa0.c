@@ -62,7 +62,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern s32 MsGetSummonerNum(s32);
-extern void sceVu0AddVector(void *, void *, void *);
 
 extern void thors_hammer_arcs_start(void *, void *, void *, void *, void *, void *);
 extern void func_01B13830(void *);

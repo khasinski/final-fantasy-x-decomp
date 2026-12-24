@@ -2,13 +2,14 @@
 #include "effect_script.h"
 #include "model_particle_scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_se_oef2_data[];
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern P8PppMgr g_particle_mgr;
-extern s32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern ParticleScene9351 *g_scene_work;
@@ -20,12 +21,6 @@ extern void hellfire_script_task(P8Task *);
 extern void hellfire_particle_task(P8Task *);
 extern void hellfire_init_arena_layout(void);
 extern void hellfire_camera_init(void);
-extern void effect_set_map_color_mod(s32);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void animated_particle_pool_init(void *, s32);
 
 s32 hellfire_scene_start(void)
 {

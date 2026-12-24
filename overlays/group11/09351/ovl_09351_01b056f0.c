@@ -16,18 +16,7 @@ extern ParticleScene9351 *g_scene_work;
 extern void hellfire_target_impact_cb(ParticleModel *);
 extern P8Motion g_caster_motion_seq;
 
-extern void effect_target_get_pos(s32, void *, s32);
-extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern s32 particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, ParticleModelUpdate);
-extern void effect_screen_shake_start(ParticleShake *, s32);
-extern void effect_target_set_org_mtx(s32, s32);
-extern void effect_motion_seq_end(P8Motion *, s32);
-extern void effect_set_other_allies_visible(s32);
 
-extern void effect_targets_get_center_pos(void *);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void hellfire_targets_fall_start(void)
 {

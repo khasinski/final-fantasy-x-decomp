@@ -8,7 +8,6 @@ extern s32 g_target_death_flags[];
 extern HeapMgr g_particle_heap_mgr;
 extern u8 *g_target_chr_ids;
 struct Chr;
-extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
 extern float g_soul_part_scale;
 extern const float g_soul_path_frames;
@@ -18,10 +17,8 @@ extern HeapCfg *g_particle_cfg;
 extern float g_soul_positions[][4], g_soul_gather_pos[4], g_soul_path_points[][4][4], g_soul_path_spline_tables[][4][4];
 extern float g_soul_path_t[], g_soul_path_step[];
 extern void mega_death_build_jittered_path(float *, float *, float *, int);
-extern void op_spline_xyz_table(float *, float *, int);
 extern void op_spline_xyz(float *, float, float *, float *, int);
 struct PtrHolder8;
-extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *a, int b);
 
 int mega_death_soul_spline_init(Slot80 *obj)
 {

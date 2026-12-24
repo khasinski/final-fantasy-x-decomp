@@ -3,24 +3,16 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern s32 g_target_count;
-extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern TargetMotion_09342 g_target_launches[];
 extern u8 g_particle_mgr[];
 extern u8 *g_ppp_packet_buf;
 
-extern void *MsGetWeaponHandle(u32, int);
+extern void *MsGetWeaponHandle(int, int);
 
-extern void effect_target_get_pos(int, MotionVector *, int);
-extern void effect_target_set_pos(int, MotionVector *);
-extern s32 effect_target_set_gravity(int, int);
-extern void effect_apply_damage(s32, int);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(P8Task *);
-extern int particle_mgr_update(void *, void *);
 
-void earthquake_crack_set_all_draw_situation(int a0);
 void earthquake_crack_set_list_draw_situation(u8 *a0, int a1, int a2);
 
 void earthquake_crack_main_task(P8Task *a0)

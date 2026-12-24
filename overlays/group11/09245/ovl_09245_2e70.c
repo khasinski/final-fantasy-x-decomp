@@ -1,6 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ego_api.h"
 
 extern void *g_effect_oef2;
 extern EgoIVec g_launch_rots[3];
@@ -12,7 +13,6 @@ extern u8 g_fall_part[];
 extern u8 g_landing_se[];
 
 extern void MsEffectSetSpeed(int, int);
-extern void EgoChrDraw_mark_done(void *);
 
 void heave_launch_task(EgoTaskCall *arg)
 {

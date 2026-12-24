@@ -4,14 +4,11 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 extern P8PppMgr g_particle_mgr;
 
-extern ShapeParticle *simple_particle_pool_alloc(void);
-extern void effect_target_get_bone_pos(int, int, float *, float *);
-extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void blender_emit_sparks_step(void)
+void blender_emit_sparks_step(P8Task *task)
 {
     float v0[4];
     float v1[4];

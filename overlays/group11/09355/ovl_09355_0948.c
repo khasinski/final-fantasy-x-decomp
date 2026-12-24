@@ -2,12 +2,11 @@
 #include "color_track.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_explosion_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void effect_task_terminate_after_delay(P8Task *);
-extern void effect_apply_damage_all(P8PObj *);
 extern P8CharacterPath g_caster_path;
 extern ColorTrack g_explosion_flash;
 extern P8Fade g_screen_fades[];
@@ -19,22 +18,6 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern void effect_target_set_visible(int, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_set_map_color_mod(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern int particle_mgr_update(void *, void *);
-extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
-extern void vec3_add_rotated_offset(P8Vec *, P8Vec *, P8Vec *);
-extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, float, float, float, int);
-extern void effect_color_flash_start(void *, int);
-extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void flan_self_destruct_main_task(P8Task *a0);
 

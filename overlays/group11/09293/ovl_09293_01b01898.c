@@ -4,12 +4,12 @@
 #include "p8_particle_setup.h"
 #include "vu0.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_targets;
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void death_effect_update_task(P8Task *);
 extern void death_blade_spark_emitter_task(P8Task *);
 extern u8 death_sync_par_to_bone45_cb[];
@@ -29,20 +29,6 @@ extern u8 g_work_mem[];
 
 void death_aura_nodes_init(void);
 void death_target_apply_tex_and_mdc(void);
-void effect_targets_init_field(int a0);
-float effect_target_get_yaw(int a0);
-void effect_target_get_pos(int a0, float *a1, int a2);
-void effect_target_set_draw_en_effect(int a0, int a1);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_set_map_color_mod(int a0);
-P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *a0);
-void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
-void simple_particle_pool_init(void *a0, int a1);
-void effect_color_flash_start(void *a0, int a1);
-void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
-void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
 
 int dissolve_death_scene_init(void)
 {
@@ -129,9 +115,9 @@ int dissolve_death_scene_init(void)
     g_screen_flash.fix = 0;
     effect_color_flash_start(&g_screen_flash, 0x18);
 
-    effect_screen_fade_gray_start(&g_screen_fades[0], 0x5A, 0, 1.0f, 0.45f);
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.45f, 0x5A, 0);
     g_screen_fades[0].end[1] = 0.5f;
-    effect_screen_fade_gray_start(&g_screen_fades[1], 0x5A, 0x15E, 0.45f, 1.0f);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.45f, 1.0f, 0x5A, 0x15E);
     g_screen_fades[1].start[1] = 0.5f;
 
     effect_set_map_color_mod(1);

@@ -8,6 +8,8 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
+#include "p8_api.h"
+#include "init_model_emitter.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -26,26 +28,10 @@ extern P8PObj g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 extern void earthquake_crack_main_task(P8Task *);
 extern void earthquake_crack_target_launch_task(P8Task *);
-extern void earthquake_crack_set_all_draw_situation(int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_ground_y(int);
-extern int effect_target_set_gravity(int, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void effect_screen_blur_start(BlurTrack *, int);
-extern void effect_screen_shake_start(ParticleShake *, int);
 
 void earthquake_crack_build_omd(void);
 

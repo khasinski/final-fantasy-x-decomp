@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 typedef struct {
     float p0[4];
     float p1[4];
@@ -47,8 +48,6 @@ extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 extern void fn_ovl_0ee8(OvlPart_09290_0d48 *);
 extern OvlCtx_09290_0d48 *toxic_spray_puddle_alloc(void);
-extern void effect_task_free(void *);
-extern float bezier_eval_quad(float, float, float, float);
 
 void toxic_spray_arc_task(void *task)
 {

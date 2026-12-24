@@ -1,10 +1,8 @@
 #include "three_pass_mesh_state.h"
 #include "p8_math.h"
+#include "p8_api.h"
 extern MeshEffect09206 *g_scene_work;
 
-extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
 
 void shiva_summon_yuna_reposition_fade_out(void)
 {
@@ -30,5 +28,5 @@ void shiva_summon_yuna_reposition_fade_out(void)
     copy_vec(s2->poses[3].rotation.f, s0);
     copy_vec(s2->poses[3].position.f, s1);
     effect_target_make_scale_rot_mtx(2, s2->transforms[3].r, s2->poses[3].rotation.f);
-    effect_screen_fade_gray_start(&s2->fades[1], 30, 0x55, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&s2->fades[1], 0.5f, 1.0f, 30, 0x55);
 }

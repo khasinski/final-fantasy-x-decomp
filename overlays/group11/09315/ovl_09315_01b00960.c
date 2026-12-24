@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "haze_scene.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -11,18 +12,9 @@ extern P8PObj g_caster_bone_particle;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 
-extern void shape_draw_work_reset_packet(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 extern void karma_spawn_trails_task(P8Task *);
 extern void effect_anchor_sync_pobj_pos(P8PObj *);
 
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern void effect_set_map_color_mod(int);
-extern void effect_se_play(void *, int, int, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
 int karma_scene_init(void)
 {
@@ -60,7 +52,7 @@ int karma_scene_init(void)
     scene->pending = 8;
     scene->finished = 0;
 
-    effect_screen_fade_gray_start(fade, 0x3C, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(fade, 1.0f, 0.5f, 0x3C, 0);
     fade->end[0] = 0.7f;
     fade->end[2] = 0.7f;
     effect_set_map_color_mod(1);

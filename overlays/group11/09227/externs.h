@@ -18,4 +18,18 @@ extern float g_pull_distance;
 extern float g_mouth_dir[4];
 extern float g_swallow_pos[4];
 
+extern void op_oef2_set2(void *res);
+extern void *MsGetWeaponHandle(int id, int n);
+extern float MsGetChrHeight(int id);
+extern int MsSetChrVisible(int id, int v);
+extern int MsEffectMotionLevel(int id);
+extern void MsEffectEndMotion(int h, int v);
+extern int MsEffectSetMotion(int h, int v);
+extern int op_oef2_se_on(void *h, int a, int b);
+extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *dst);
+extern signed char Ch_SetShadowMode(struct Chr *chr, int v);
+extern void pppGetRotMatrixZ(void *m, int angle);
+extern void sceVu0ApplyMatrix(void *out, void *m, void *in);
+extern void func_01B00938(float *p, float scale);
+
 #endif /* OVL_09227_EXTERNS_H */

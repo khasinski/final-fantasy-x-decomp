@@ -3,6 +3,7 @@
 /* Shared 09286/09695/09698/09699/09701 effect init (612 B). */
 
 #include "vu0.h"
+#include "p8_api.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));
 
@@ -29,21 +30,7 @@ extern P8PObj g_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void shape_draw_work_reset_packet(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 extern void thrown_item_arc_spark_task(P8Task *);
-extern int effect_get_caster_chr_id(void);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, float *, int);
-extern void effect_targets_get_center_pos(u128 *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_apply_damage_all(void);
-extern void simple_particle_pool_init(void *, int);
 
 int thrown_item_arc_spark_scene_init(void)
 {

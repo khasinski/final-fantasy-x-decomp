@@ -1,10 +1,9 @@
 #include "three_pass_mesh_state.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern MeshEffect09206 *g_scene_work;
 
-extern struct Chr *effect_target_get_handle(s32);
-extern void effect_task_free(P8Task *);
 
 void shiva_summon_blend_draw_stop(void)
 {

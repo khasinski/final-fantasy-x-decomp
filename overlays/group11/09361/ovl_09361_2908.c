@@ -4,6 +4,8 @@
 #include "ego_tgts.h"
 #include "model_light_fade.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_objects.h"
 
 typedef struct {
     EgoTask task;           /* 0x00 */
@@ -45,13 +47,6 @@ extern void *g_particle_cfg;
 
 extern float sceVu0InnerProduct(float *, float *);
 
-extern void EgoChr_check_motion_thunk(void *);
-extern void EgoChr_play_motion_thunk(void *);
-extern void EgoChr_get_center_pos_thunk(void *);
-extern void EgoChr_get_yaw16_to_pos_thunk(void *);
-extern void EgoBgVal_init(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
 
 static __inline__ void call_3820(void *a0, void *a1, void *a2, void *a3, u8 a4) {
     struct { void *a0; void *a1; void *a2; void *a3; u8 a4; } m;

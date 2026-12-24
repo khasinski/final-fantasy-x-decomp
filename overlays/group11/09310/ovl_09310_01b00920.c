@@ -1,44 +1,38 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
+#include "gs_packet.h"
 
-#include "ovl_qword.h"
-#include "ovl_resident.h"
-typedef unsigned int u128 __attribute__((mode(TI)));
-
-
+/* Configure GS TEST/TEX1/ZBUF/CLAMP state for UV-scrolled character overlay meshes. */
 void effect_gs_set_overlay_blend_state(void)
 {
-    DmaChannel *ch;
+    DmaChannel *gifChan;
     Qword *spad;
 
     sceGsSyncPath(0, 0);
-    ch = sceDmaGetChan(2);
+    gifChan = sceDmaGetChan(2);
 
-    spad = (Qword *)0x70000000;
+    spad = GS_PACKET;
     spad->q = 0;
-    spad->w[0] = 0x70000005;
+    spad->w[0] = 0x70000000 | 5;
 
-    spad = (Qword *)0x70000010;
+    spad = GS_PACKET + 1;
     spad->q = 0;
-    spad->d[0] = 0x1000000000008004UL;
-    spad->d[1] = 14;
+    spad->d[0] = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
+    spad->d[1] = GIF_REG_AD;
 
-    spad = (Qword *)0x70000020;
-    spad->d[0] = 0x0005000DUL;
-    spad->d[1] = 71;
+    spad = GS_PACKET + 2;
+    spad->d[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+    spad->d[1] = GS_REG_TEST_1;
 
-    spad = (Qword *)0x70000030;
-    spad->d[0] = 33;
-    spad->d[1] = 20;
+    spad = GS_PACKET + 3;
+    spad->d[0] = SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0);
+    spad->d[1] = GS_REG_TEX1_1;
 
-    spad = (Qword *)0x70000040;
-    spad->d[0] = 0x31000108UL;
-    spad->d[1] = 78;
+    spad = GS_PACKET + 4;
+    spad->d[0] = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0);
+    spad->d[1] = GS_REG_ZBUF_1;
 
-    spad = (Qword *)0x70000050;
-    spad->d[0] = 0;
-    spad->d[1] = 8;
+    spad = GS_PACKET + 5;
+    spad->d[0] = SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0);
+    spad->d[1] = GS_REG_CLAMP_1;
 
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_SEND(gifChan);
 }

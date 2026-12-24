@@ -1,42 +1,32 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-#include "ovl_qword.h"
-#include "ovl_resident.h"
-typedef unsigned long u64;
+#include "gs_primitive.h"
 
 extern u64 g_GsEnvInitPacket[];
 
+/* Copy the current front framebuffer into VRAM page 0xD0 (16-bit texture copy) and restore FRAME/TEST. */
 void effect_gs_copy_fb_to_vram_d00(void) {
-    s32 info;
-    DmaChannel *ch;
+    s32 dbuff;
+    DmaChannel *gifChan;
     Qword *p;
 
     sceGsSyncPath(0, 0);
-    ch = sceDmaGetChan(2);
+    gifChan = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
+    p = GS_PACKET;
     p->q = 0;
-    p->w[0] = 0x7000000C;
+    p->w[0] = 0x70000000 | 12;
     p++;
 
-    Sg_GetDBuffDC(&info);
+    Sg_GetDBuffDC(&dbuff);
     {
-        s32 field = info;
+        s32 field = dbuff;
         s32 tbp;
 
-        p->q = 0;
-        p->d[0] = 0xB08B400000008001ULL;
-        p->d[1] = 0x0EEE535136EEULL;
-        p++;
+        GS_PRIMITIVE_TAG(p,
+            SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_UV, 0, 11),
+            0x0EEE535136EEULL);
 
-        p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
-        p++;
-
-        p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
-        p++;
+        GS_PACKET_ADD(p, SCE_GS_SET_FRAME(0xD0, 8, SCE_GS_PSMCT16S, 0), GS_REG_FRAME_1);
+        GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
 
         if (field & 1) {
             tbp = 0;
@@ -51,39 +41,19 @@ void effect_gs_copy_fb_to_vram_d00(void) {
     p->w[1] = 0;
     p++;
 
-    p->w[0] = 0x80;
-    p->w[1] = 0x80;
-    p->w[2] = 0x80;
-    p->w[3] = 0x80;
+    GS_PRIMITIVE_COLOR(p, 0x80, 0x80, 0x80, 0x80);
+    GS_PRIMITIVE_POINT(p, GS_SCREEN_X(0), GS_SCREEN_Y(0));
+
+    p->w[0] = 512 << 4;
+    p->w[1] = 416 << 4;
     p++;
 
-    p->w[0] = 0x6FF8;
-    p->w[1] = 0x72F8;
-    p->w[2] = 0;
-    p->w[3] = 0;
-    p++;
+    GS_PRIMITIVE_POINT(p, GS_SCREEN_X(512), GS_SCREEN_Y(416));
+    GS_PACKET_ADD(p, 0, GS_REG_TEXFLUSH);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[GS_ENV_FRAME], GS_REG_FRAME_1);
 
-    p->w[0] = 0x2000;
-    p->w[1] = 0x1A00;
-    p++;
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_TEST];
+    p->d[1] = GS_REG_TEST_1;
 
-    p->w[0] = 0x8FF8;
-    p->w[1] = 0x8CF8;
-    p->w[2] = 0;
-    p->w[3] = 0;
-    p++;
-
-    p->d[0] = 0;
-    p->d[1] = 0x3FULL;
-    p++;
-
-    p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
-    p++;
-
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_SEND(gifChan);
 }

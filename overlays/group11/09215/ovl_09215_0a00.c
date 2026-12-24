@@ -1,5 +1,6 @@
 #include "sequence.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 /* 09215 effect init (296 B). */
 
 extern u8 g_ovl_buf[];
@@ -12,14 +13,8 @@ extern P8PppMgr g_ovl_mgr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void burst_breath_sequence_task(P8Task *);
 extern void burst_breath_main_task(P8Task *);
-extern void effect_targets_sort_list(int, int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void simple_particle_pool_init(void *, int);
 
 int burst_breath_scene_init(void)
 {

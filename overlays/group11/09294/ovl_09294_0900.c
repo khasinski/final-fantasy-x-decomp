@@ -3,6 +3,7 @@
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -26,27 +27,12 @@ extern const P8MotCmd g_target_motion_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
 
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern void effect_targets_get_center_pos(void *);
-extern P8PObj *particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
-extern float effect_target_get_yaw(s32);
-extern void effect_chr_path_start(P8CharacterPath *, s32, float *, float, float, float, s32);
 extern signed char MsGetChrFormation(s32);
 extern int MsSetChrFormation(s32, s32);
-extern void effect_target_get_pos(s32, void *, s32);
-extern void effect_target_get_btl_pos(s32, void *);
-extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void simple_particle_pool_init(void *, s32);
-extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void thwack_main_task(P8Task *);
 extern void thwack_path_dust_cb(P8CharacterPath *);
 extern void thwack_path_debris_cb(P8CharacterPath *);
 extern void thwack_return_path_cb(P8CharacterPath *);
-extern void effect_apply_damage_all_no_motion(void);
 
 s32 thwack_scene_init(void)
 {

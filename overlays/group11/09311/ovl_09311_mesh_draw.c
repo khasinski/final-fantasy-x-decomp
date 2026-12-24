@@ -1,17 +1,19 @@
 #include "common.h"
 #include "ffx/types.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
+#include "ffx/gs_prim.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u64 g_GsEnvInitPacket[];
 
 extern void *sceDmaGetChan(s32);
 extern void sceDmaSend(void *, void *);
 extern void vu0_project_points_both(float *, float *, int, float *, float *);
-extern void effect_copy_screen_camera_mtx(float *, float *);
-extern float bezier_eval_quad(float, float, float, float);
 extern double fabs(double);
 
 static inline void copy_qword(void *dst, void *src)
@@ -41,6 +43,7 @@ static inline void copy_qword(void *dst, void *src)
         OVL_PUT_XYZ(vf, p + 2);                                                             \
     }
 
+/* Copy the framebuffer to VRAM and draw a refractive/lit OMD mesh using screen-space UV projection. */
 void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int mode)
 {
     float m00[16];
@@ -92,16 +95,16 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
         s32 tbp;
 
         p->ul128 = 0;
-        p->ul64[0] = 0xB08B400000008001ULL;
+        p->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_UV, 0, 11);
         p->ul64[1] = 0x0EEE535136EEULL;
         p++;
 
-        p->ul64[0] = 0x0A0800D0ULL;
-        p->ul64[1] = 0x4CULL;
+        p->ul64[0] = SCE_GS_SET_FRAME(0xD0, 8, SCE_GS_PSMCT16S, 0);
+        p->ul64[1] = GS_REG_FRAME_1;
         p++;
 
-        p->ul64[0] = 0x0003000DULL;
-        p->ul64[1] = 0x47ULL;
+        p->ul64[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+        p->ul64[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -140,38 +143,38 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     p++;
 
     p->ul64[0] = 0;
-    p->ul64[1] = 0x3FULL;
+    p->ul64[1] = GS_REG_TEXFLUSH;
     p++;
 
-    p->ul64[0] = g_GsEnvInitPacket[4];
-    p->ul64[1] = 0x4CULL;
+    p->ul64[0] = g_GsEnvInitPacket[GS_ENV_FRAME];
+    p->ul64[1] = GS_REG_FRAME_1;
     p++;
 
-    p->ul64[0] = g_GsEnvInitPacket[12];
-    p->ul64[1] = 0x47ULL;
+    p->ul64[0] = g_GsEnvInitPacket[GS_ENV_TEST];
+    p->ul64[1] = GS_REG_TEST_1;
     p++;
 
     p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008006ULL;
-    p->ul64[1] = 0xE;
+    p->ul64[0] = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
+    p->ul64[1] = GIF_REG_AD;
     p++;
-    p->ul64[0] = 0x50000;
-    p->ul64[1] = 0x47;
+    p->ul64[0] = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2);
+    p->ul64[1] = GS_REG_TEST_1;
     p++;
-    p->ul64[0] = 0x21;
-    p->ul64[1] = 0x14;
+    p->ul64[0] = SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0);
+    p->ul64[1] = GS_REG_TEX1_1;
     p++;
-    p->ul64[0] = 0x31000108;
-    p->ul64[1] = 0x4E;
+    p->ul64[0] = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0);
+    p->ul64[1] = GS_REG_ZBUF_1;
     p++;
-    p->ul64[0] = 0x067C007FC00AULL;
-    p->ul64[1] = 8;
+    p->ul64[0] = SCE_GS_SET_CLAMP(2, 2, 0, 511, 0, 415);
+    p->ul64[1] = GS_REG_CLAMP_1;
     p++;
-    p->ul64[0] = 0x8000008080ULL;
-    p->ul64[1] = 0x3B;
+    p->ul64[0] = SCE_GS_SET_TEXA(0x80, 1, 0x80);
+    p->ul64[1] = GS_REG_TEXA;
     p++;
     p->ul64[0] = 1;
-    p->ul64[1] = 0x45;
+    p->ul64[1] = 0x45; /* DTHE */
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 
@@ -182,16 +185,16 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     color[3] = 0x80;
     for (; i < 2; i = next_x) {
         next_x = i + 1;
-        p = (i & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
+        p = SCRATCHPAD_BANK_AT(i & 1, 16);
         p->ul128 = 0;
-        p->ui32[0] = 0x7000000C;
+        p->ui32[0] = 0x70000000 | 12;
         p++;
         /* One packet bank per pass; retail counts the bank loop down to -1. */
         for (j = 0; j >= 0; j--) {
-            u64 giftag = 0xB02DC00000008001ULL;
+            u64 giftag = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 11);
             u64 regs = 0x05125125126EULL;
-            u64 alphareg = 0x42;
-            u64 rgbaq = 0x664A21A00ULL;
+            u64 alphareg = GS_REG_ALPHA_1;
+            u64 tex0 = SCE_GS_SET_TEX0(0x1A00, 8, SCE_GS_PSMCT16S, 9, 9, 1, 0, 0, 0, 0, 0, 0);
             u32 *c = color;
 
             p->ul128 = 0;
@@ -201,7 +204,7 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
             p->ul64[0] = alpha | 0x64;
             p->ul64[1] = alphareg;
             p++;
-            p->ul64[0] = rgbaq;
+            p->ul64[0] = tex0;
             p++;
             copy_qword(&p[1], c);
             copy_qword(&p[4], c);
@@ -376,14 +379,14 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     sceGsSyncPath(0, 0);
     p = (Qword *)0x70000000;
     p->ul128 = 0;
-    p->ui32[0] = 0x70000002;
+    p->ui32[0] = 0x70000000 | 2;
     p++;
     p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008001ULL;
-    p->ul64[1] = 0xE;
+    p->ul64[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    p->ul64[1] = GIF_REG_AD;
     p++;
     p->ul64[0] = 0;
-    p->ul64[1] = 0x45;
+    p->ul64[1] = 0x45; /* DTHE */
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 }

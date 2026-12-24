@@ -2,14 +2,9 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 extern int MsSetChrPos(int, P8Point *);
 
-extern int effect_target_get_chr_id(int);
-extern int effect_motion_seq_update(P8Motion *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_free(P8Task *);
-extern void effect_task_enqueue(P8Task *);
-extern float curve_blend_5pt(float, float, float, float, float, float);
 
 void effect_chr_path_task(P8Task *a0);
 
@@ -18,8 +13,10 @@ static inline void copy_vec(P8Point *dst, P8Point *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void effect_chr_path_start(P8CharacterPath *a0, int a1, P8Point *a2, float f12, float f13, float f14, int a3)
+void effect_chr_path_start(void *pathArg, int a1, void *destArg, float f12, float f13, float f14, int a3)
 {
+    P8CharacterPath *a0 = pathArg;
+    P8Point *a2 = destArg;
     P8Point v00;
     P8Point v10;
     int id;

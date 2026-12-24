@@ -1,4 +1,5 @@
 #include "ego_init.h"
+#include "ego_api.h"
 
 typedef struct {
     EgoTask task;
@@ -14,8 +15,6 @@ typedef struct {
     s32 val;
 } EgoChrMotionMsg;
 
-extern void EgoChr_check_motion_thunk(void *msg);
-extern void EgoChr_play_motion_thunk(void *msg);
 
 void thors_hammer_caster_task(EgoTaskCall *ctx)
 {

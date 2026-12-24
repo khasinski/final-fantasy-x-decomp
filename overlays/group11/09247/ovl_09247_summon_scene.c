@@ -32,7 +32,6 @@ extern void EgoChrs_init(void *), EgoShake_init(void *), EgoChrDraw_init(void *)
 extern void meteor_caster_motion_start(MeteorCasterMotion *, EgoChr *);
 extern void meteor_rock_start(MeteorRockSlot *, float *, int, EgoChr **, int);
 extern void meteor_decal_init(void *, EgoVec *, EgoIVec *);
-extern s8 MsEffectGetTargetFlag(u8 id);
 extern int MsGetSaveChrSummon(int a);
 struct Oef2Hdr;
 

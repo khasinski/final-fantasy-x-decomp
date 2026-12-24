@@ -4,12 +4,10 @@
 
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_mgr[];
 
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void meteor_strike_emit_sparks_cb(P8PObj *obj)
 {

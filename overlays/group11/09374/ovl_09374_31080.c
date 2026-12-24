@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "externs.h"
+#include "ego_api.h"
 
-extern void EgoTgts64_init_random(void *msg);
 extern void boss_fire_burst_start(BossFireBurstCtx *a0, int a1);
 
 extern void *g_effect_id;

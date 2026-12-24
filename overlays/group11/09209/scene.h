@@ -73,4 +73,6 @@ typedef char DiamondDustSceneLayout[
     sizeof(DiamondDustScene) == 0x62C0 ? 1 : -1];
 #endif
 
+extern void diamond_dust_get_hand_pos(void *out);
+
 #endif

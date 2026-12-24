@@ -4,6 +4,9 @@
 #include "ego_init.h"
 #include "color_transition.h"
 #include "ovl_resident.h"
+#include "ego_api.h"
+#include "ego_chr_pos2.h"
+#include "ego_objects.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoVec g_ego_unit_scale;
@@ -33,13 +36,8 @@ extern void EgoChrOvr_set_blend_params(void *);
 extern void EgoChrOvr_start_alpha_fade(void *);
 extern void EgoChrOvr_enable(void *);
 extern void EgoChrOvr_init(void *);
-extern void EgoFlash_init(void *);
-extern void EgoFlash_start_fade_and_detach(void *);
 extern void EgoChr_set_draw_en_effect_thunk(void *);
-extern void EgoChr_check_motion_thunk(void *);
-extern void EgoChr_play_motion_thunk(void *);
 extern void func_01B050C0(void *);
-extern void EgoChrPos2_init(void *);
 
 static __inline__ void call_4798(EgoChr *chr, s32 v)
 {

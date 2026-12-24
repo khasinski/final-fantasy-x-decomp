@@ -1,18 +1,17 @@
 #include "flight.h"
 #include "p9_overlay.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
-void effect_task_free(P8Task *task);
-void vec3_dir_to_pitch_yaw(EffectVec *rot, EffectVec *from, EffectVec *to);
 void shape_draw_object_list(Flight *s, float m[4][4], int a2);
-void animated_trail_draw(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
 void shape_projectile_move_task(P8Task *task);
 void shape_projectile_trail_fade_task(P8Task *task);
 
-void shape_projectile_start(Flight *s, float speed)
+void shape_projectile_start(void *arg, float speed)
 {
+    Flight *s = arg;
     float m[4][4];
     EffectVec rot;
     P8Task *task;

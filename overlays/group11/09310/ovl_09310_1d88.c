@@ -1,11 +1,10 @@
 #include "ffx/model_work.h"
 #include "common.h"
+#include "p8_api.h"
 
 extern void *g_caster_mdc;
 
 struct Chr;
-extern void *effect_target_get_handle(int);
-extern void effect_target_set_texture_base(int, int, int);
 
 void blender_build_caster_mdc(void)
 {

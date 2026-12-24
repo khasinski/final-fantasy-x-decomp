@@ -1,8 +1,8 @@
 #include "vu0.h"
 #include "common.h"
+#include "p8_api.h"
 
 extern u8 *g_scene_work;
-extern void effect_zoom_blur_start(void *, s32);
 
 static inline void copy_vec128(void *dst, void *src)
 {

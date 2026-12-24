@@ -1,5 +1,8 @@
 #include "ffx/dma_channel.h"
 #include "ffx/funcs.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
+#include "ffx/gs_prim.h"
 
 typedef union {
     u_long128 q;
@@ -17,6 +20,7 @@ static __inline__ void setWords(StripQword *p, u32 x, u32 y, u32 z, u32 w)
     p->w[3] = w;
 }
 
+/* Copy the front buffer to VRAM, draw jittered horizontal distortion strips, then tint the screen. */
 void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter, int maxHeight,
                     int stripCount, u8 red, u8 green, u8 blue, u8 alpha)
 {
@@ -47,16 +51,16 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
         s32 tbp;
 
         p->q = 0;
-        p->d[0] = 0xB08B400000008001ULL;
+        p->d[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_UV, 0, 11);
         p->d[1] = 0x0EEE535136EEULL;
         p++;
 
-        p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
+        p->d[0] = SCE_GS_SET_FRAME(0xD0, 8, SCE_GS_PSMCT16S, 0);
+        p->d[1] = GS_REG_FRAME_1;
         p++;
 
-        p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
+        p->d[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+        p->d[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -95,49 +99,49 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     p++;
 
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->d[1] = GS_REG_TEXFLUSH;
     p++;
 
-    p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_FRAME];
+    p->d[1] = GS_REG_FRAME_1;
     p++;
 
-    restoredTest = g_GsEnvInitPacket[12];
+    restoredTest = g_GsEnvInitPacket[GS_ENV_TEST];
     p->d[0] = restoredTest;
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
 
     p++;
     p->q = 0;
-    p->d[0] = 0x1000000000008006ULL;
-    p->d[1] = 0xE;
+    p->d[0] = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
+    p->d[1] = GIF_REG_AD;
     p++;
-    p->d[0] = 0x3000D;
-    p->d[1] = 0x47;
+    p->d[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+    p->d[1] = GS_REG_TEST_1;
     p++;
-    p->d[0] = ((u64)alpha << 32) | 0x64;
-    p->d[1] = 0x42;
+    p->d[0] = SCE_GS_SET_ALPHA(0, 1, 2, 1, alpha);
+    p->d[1] = GS_REG_ALPHA_1;
     p++;
-    p->d[0] = 0x664A21A00ULL;
-    p->d[1] = 6;
+    p->d[0] = SCE_GS_SET_TEX0(0x1A00, 8, SCE_GS_PSMCT16S, 9, 9, 1, 0, 0, 0, 0, 0, 0);
+    p->d[1] = GS_REG_TEX0_1;
     p++;
-    p->d[0] = 0x067C007FC00AULL;
-    p->d[1] = 8;
+    p->d[0] = SCE_GS_SET_CLAMP(2, 2, 0, 511, 0, 415);
+    p->d[1] = GS_REG_CLAMP_1;
     p++;
-    p->d[0] = 0x8000008080ULL;
-    p->d[1] = 0x3B;
+    p->d[0] = SCE_GS_SET_TEXA(0x80, 1, 0x80);
+    p->d[1] = GS_REG_TEXA;
     p++;
     p->d[0] = 1;
-    p->d[1] = 0x45;
+    p->d[1] = 0x45; /* DTHE */
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 
     for (i = 0; i < 2; i++) {
         p = (i & 1) == 0 ? (StripQword *)0x70000000 : (StripQword *)0x70002000;
         p->q = 0;
-        p->w[0] = 0x7000001A;
+        p->w[0] = 0x70000000 | 26;
         p++;
         p->q = 0;
-        p->d[0] = 0xC0AE400000008001ULL;
+        p->d[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV, 0, 12);
         p->d[1] = 0x513513513513ULL;
         p += 2;
         setWords(p, 128, 128, 128, 0);
@@ -149,7 +153,7 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
         setWords(p, 128, 128, 128, alpha);
         p += 2;
         p->q = 0;
-        p->d[0] = 0xC0AE400000008001ULL;
+        p->d[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV, 0, 12);
         p->d[1] = 0x513513513513ULL;
         p += 2;
         setWords(p, 128, 128, 128, alpha);
@@ -241,11 +245,12 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
 
     p = (StripQword *)0x70000000;
     p->q = 0;
-    p->w[0] = 0x70000008;
+    p->w[0] = 0x70000000 | 8;
     p++;
     p->q = 0;
-    p->d[0] = 0x70AB400000008001ULL;
-    p->d[1] = 0x0EE53531;
+    p->d[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV, 0, 7);
+    p->d[1] = GIF_REGS4(GIF_REG_RGBAQ, GIF_REG_UV, GIF_REG_XYZ2, GIF_REG_UV) |
+              (GIF_REGS3(GIF_REG_XYZ2, GIF_REG_AD, GIF_REG_AD) << 16);
     p++;
     setWords(p, red, green, blue, alpha);
     p++;
@@ -256,18 +261,18 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     top = 0x72F8;
     setWords(p, left, top, 0, 0);
     p++;
-    p->w[0] = 0x2000;
-    p->w[1] = 0x1A00;
+    p->w[0] = 512 << 4;
+    p->w[1] = 416 << 4;
     p++;
     right = 0x8FF8;
     bottomEdge = 0x8CF8;
     setWords(p, right, bottomEdge, 0, 0);
     p++;
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47;
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_TEST];
+    p->d[1] = GS_REG_TEST_1;
     p++;
     p->d[0] = 0;
-    p->d[1] = 0x45;
+    p->d[1] = 0x45; /* DTHE */
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 }

@@ -3,6 +3,7 @@
 #include "particle_projectile.h"
 #include "ffx/oef2.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_particle_heap_buf;
@@ -20,27 +21,10 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_meteor_sound_cmds[];
 extern u8 g_hit_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void shape_draw_work_reset_packet(P8Task *);
 extern void meteor_strike_main_task(P8Task *);
 extern void meteor_strike_attach_bone92_cb(P8PObj *);
 extern void meteor_strike_emit_sparks_cb(ParticleProjectile *);
-extern u8 effect_apply_damage_all[];
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern float effect_target_get_ground_y(int);
-extern void effect_target_get_pos(int, void *, int);
-extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void particle_projectile_start(void *, int, float);
-extern float vec3_distance(void *, void *);
-extern void effect_screen_fade_gray_start(void *, float, float, int, int);
-extern void effect_set_map_color_mod(int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *, int);
 
 static inline void copy_vec(void *dst, void *src)
 {

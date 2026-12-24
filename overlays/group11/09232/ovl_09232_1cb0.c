@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 struct Chr;
 extern struct Chr *g_reaper_chr;
 extern s32 g_reaper_fade_done;
@@ -10,11 +11,6 @@ extern u8 g_reaper_motion_cmds[];
 extern void *g_target_chr;
 extern u8 g_target_optpos16[];
 
-extern struct Chr *Ch_Allocate(s32);
-extern void Ch_SetMotionType(struct Chr *, s32);
-extern void Ch_SetFieldMode(struct Chr *, s32);
-extern void Ch_SetGravMode(struct Chr *, s32);
-extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
 s32 doom_chr_init(void)
 {

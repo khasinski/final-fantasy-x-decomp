@@ -5,6 +5,7 @@
 #include "ovl_vec.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 typedef struct {
     u8 pad00[0x4];
     s32 w04;
@@ -30,13 +31,6 @@ extern Obj5E8 g_targets;
 extern P8Motion g_actor_motion_seq;
 extern const P8MotCmd g_actor_motion_cmds[];
 
-extern void *effect_chr_alloc_with_mgrp(s32);
-extern float effect_target_get_yaw(s32);
-extern void effect_target_set_org_mtx(s32, void *);
-extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void rising_actor_spawn(void)
 {

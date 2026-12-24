@@ -4,7 +4,6 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void mana_beam_hit_sparks_task(P8Task *a0)
 {

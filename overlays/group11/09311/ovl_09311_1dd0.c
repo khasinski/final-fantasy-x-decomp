@@ -4,13 +4,12 @@
 #include "ffx/op_timed.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 
 typedef float sceVu0FMATRIX[4][4];
 
 extern int g_orb_draw_hook_id;
 
-extern void effect_target_bindeff_off(int);
-extern void effect_target_set_visible(int, void *);
 extern void effect_target_make_scale_mtx(int, void *);
 
 void orb_death_spin_scale_task(void)

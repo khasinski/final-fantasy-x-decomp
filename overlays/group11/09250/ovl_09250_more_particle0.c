@@ -3,15 +3,15 @@
 #include "timed_effect.h"
 #include "particle_runtime.h"
 #include "ovl_globals.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern HeapMgr g_particle_heap_mgr;
 
 
-void sceVu0MulMatrix(void *a, void *b, void *c);
 
 extern int g_effect_frame;
 extern char g_msg_s1_hit_close[],g_msg_s1_smoke_close[],g_msg_s1_shield_close[];
-int effect_debug_log(char *,...);
 
 int shield_break_hit_update(Slot80 *p)
 {

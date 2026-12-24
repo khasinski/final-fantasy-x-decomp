@@ -1,5 +1,6 @@
 #include "particle_part_scene.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -14,13 +15,6 @@ extern PartScene9348 *g_scene_work;
 extern s32 g_caster_motion_seq_done;
 extern s32 g_yuna_motion_seq_done;
 
-void effect_target_get_pos(s32, float *, s32);
-float effect_target_get_yaw(s32);
-void effect_target_set_org_mtx(s32, void *);
-void effect_target_make_scale_rot_mtx(s32, void *, void *);
-void effect_target_set_visible_appear(s32, s32);
-void effect_target_set_visible(s32, s32);
-void vec3_add_rotated_offset(void *, void *, void *);
 
 void ifrit_summon_work_init(void) {
     float v0[4];

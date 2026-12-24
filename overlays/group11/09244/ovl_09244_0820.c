@@ -8,6 +8,8 @@
 
 #include "ovl_vec.h"
 #include "externs.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern u8 g_particle_prop_ops[];
 extern int g_hit_particle_delay_frames[4];
@@ -22,22 +24,8 @@ extern void *g_particle_heap_buf;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
-extern void blades_main_task(void *);
-extern void particle_apply_damage(void);
-extern void particle_apply_hit_motion_only(void);
+extern void blades_main_task(P8Task *);
 
-float op_random(float);
-void particle_mgr_init(void *, void *, void *, int);
-void effect_target_get_pos(int, void *, int);
-void *particle_mgr_start(void *, void *, int, float, int, int, void *);
-int effect_target_get_chr_id(int);
-void vec3_dir_to_pitch_yaw(void *, void *, void *);
-void vec3_add_rotated_offset(void *, void *, void *);
-void effect_chr_path_start(P8CharacterPath *, int, void *, float, float, float, int);
-void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
-void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-u8 *effect_task_alloc(void *);
-void effect_task_enqueue(void *);
 
 int blades_scene_init(void)
 {
@@ -48,7 +36,7 @@ int blades_scene_init(void)
     P8PppMgr *mgr;
     P8PObj *ctx;
     int i;
-    u8 *t;
+    P8Task *t;
 
     g_particle_heap_buf = buf;
     g_ppp_packet_buf = buf + 0x40000;
@@ -93,7 +81,7 @@ int blades_scene_init(void)
     g_caster_sound_follower.target = -1;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     t = effect_task_alloc(blades_main_task);
-    t[0x18] = 2;
+    t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }

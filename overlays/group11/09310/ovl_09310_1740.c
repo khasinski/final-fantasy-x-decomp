@@ -1,6 +1,8 @@
 #include "p8_motion.h"
 #include "p8_types.h"
 #include "externs.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern P8Targets g_targets;
 extern int g_effect_id;
@@ -8,16 +10,10 @@ extern P8Motion g_caster_motion_seq;
 extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;
 
-extern void MsEffectTerminate(int);
 extern int blender_spin_targets_step(void);
 extern void blender_draw_uv_overlay(void);
-extern void effect_target_set_org_mtx(int, int);
-extern int effect_motion_seq_update(P8Motion *);
-extern int effect_sound_seq_update(void *);
-extern void effect_vec_copy(void *, float *);
-extern int particle_mgr_update(void *, void *);
 
-void blender_main_task(void)
+void blender_main_task(P8Task *task)
 {
     float pos[4];
     int r0, r1, r2, r3;

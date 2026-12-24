@@ -3,16 +3,14 @@
  */
 #include "scene.h"
 #include "vu0.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern P8Vec g_impact_particle_offsets[5];
 extern int g_impact_particle_delay_frames[5];
 extern u8 g_particle_mgr[];
 extern HellbiterWork *g_scene_work;
 
-float op_random_p(float);
-void particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
-void effect_screen_shake_start(ParticleShake *, int);
-void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void hellbiter_boss_impact_cb(void)
 {
@@ -48,6 +46,6 @@ void hellbiter_boss_impact_cb(void)
     sub->curve[1][1] = 5.0f;
     sub->flags |= 3;
     sub->delay = 0xC;
-    effect_screen_fade_gray_start(sub2, 0x1E, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(sub2, 1.0f, 0.5f, 0x1E, 0);
     sub2->end[1] = 0.65f;
 }

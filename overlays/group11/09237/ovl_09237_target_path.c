@@ -1,12 +1,12 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "externs.h"
 
 extern int g_cloud_life_frames, g_cloud_path_frames, g_cloud_decel_start_frame;
 extern float D_01B013A0, g_cloud_big_wave_start_frame, g_cloud_side_accel_range, g_cloud_side_accel_min;
 extern float g_breath_start_pos[4], g_breath_end_pos[4], g_cloud_velocity[4], g_cloud_brake_accel[4];
 extern float g_caster_mtx[4], g_caster_mtx_z_axis[4];
 extern void rcefGetChrPosOpt(int, int, float *);
-extern void bad_breath_bone119_mouth_par_task(W3Task *);
 extern void bad_breath_seq_play_se0_emit(W3Task *);
 
 void bad_breath_seq_setup_cloud_path_bone119(W3Task *t)

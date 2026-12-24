@@ -6,12 +6,10 @@
 #include "externs.h"
 
 extern P8PObj g_hit_particles[];
-extern void effect_apply_damage_all(P8PObj *);
 extern P8PppMgr g_particle_mgr;
 extern u8 g_hit_sound_seq[];
 extern u8 g_hit_sound_cmds[];
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 
 void spines_impact_cb(ParticleProjectile *o)
 {

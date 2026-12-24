@@ -13,8 +13,6 @@ extern u8 g_target_ids[];
 extern void *g_particle_cfg, *g_effect_oef2;
 extern u8 g_scene_root[], g_effect_root[], g_monster2_ego_chr[], g_screen_shake[], g_chr_draw[], g_screen_blur[], g_monster2_rot[],
     g_monster2_rot_vec[], g_slash_task[], g_monster2_part[], g_impact_part[], g_targets_center_se[], g_root_mat[], g_particle_heap_mgr[];
-extern u8 *MsGetTargetList(int, int *);
-extern s8 MsEffectGetTargetFlag(unsigned char);
 extern void ego_build_ground_omd_256(void *, void *, void *), double_reaper_slash_start(void *, void *, int),
     double_reaper_hit_burst_start(void *, void *, int);
 extern void EgoChrs_init(void *), EgoChr_set_draw_situation_thunk(void *), EgoChr_init(void *), EgoShake_init(void *),

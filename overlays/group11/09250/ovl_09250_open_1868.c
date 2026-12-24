@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern int D_01B00534;
 extern int D_01B00538;
 extern int g_motion_ready;
@@ -16,8 +17,6 @@ extern char g_msg_effect_terminate_time[];
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
-extern int effect_debug_log(char *, ...);
-extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00534
