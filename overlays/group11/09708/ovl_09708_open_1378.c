@@ -10,7 +10,7 @@ extern float D_01B00640;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern Slot80 D_01B00930[];
-extern char D_01B02820[];
+extern char g_msg_s1_hamonlight_init[];
 
 extern u8 g_pppWorldMatrix;
 extern u8 g_pppCameraMatrix;
@@ -23,7 +23,7 @@ extern int effect_debug_log(char *, ...);
 
 #define SHARED_FN lake_ripple_light_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B02820
+#define SHARED_S2 g_msg_s1_hamonlight_init
 #define SHARED_S3 g_effect_frame
 #define SHARED_S4 g_particle_heap_mgr
 #define SHARED_S5 g_particle_cfg

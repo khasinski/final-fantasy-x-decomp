@@ -2,6 +2,7 @@
 
 enum { PARTICLE_DONE = 4 };     /* the name is guessed */
 
+/* Frees a spark when its particle is over. */
 void ego_spark_cleanup_task(EgoTaskCall *call)
 {
     EgoSpark *spark = call->context;
