@@ -24,7 +24,6 @@ extern u8 g_effect_oef2_data[];
 extern void hellbiter_snap_par_to_head_cb(P8PObj *);
 extern void hellbiter_trigger_hit_motion_cb(P8PObj *);
 
-void particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 void hellbiter_bite_strike_task(P8Task *task)
 {
@@ -51,7 +50,7 @@ void hellbiter_bite_strike_task(P8Task *task)
         slot = t->b16;
         chr = t->b15;
 
-        particle_mgr_start(g_particle_mgr, ctx, 2, 2, 0.1f, 0, 0);
+        particle_mgr_start(g_particle_mgr, ctx, 2, 0.1f, 2, 0, 0);
         ctx->rot.v.y = w->casterYaw;
         ctx->on_tick = hellbiter_snap_par_to_head_cb;
         ctx->param.chr = chr;
@@ -96,7 +95,7 @@ void hellbiter_bite_strike_task(P8Task *task)
 
         sc = (op_random(0.2f) + 1.0f) * 0.13f;
         ctx = &w->biteB[idx];
-        particle_mgr_start(g_particle_mgr, ctx, 0, 6, sc, 0, cb);
+        particle_mgr_start(g_particle_mgr, ctx, 0, sc, 6, 0, cb);
         ctx->rot.v.y = w->casterYaw;
         effect_target_get_pos(slot + 3, ctx->trans.f, 3);
         ctx->trans.f[1] -= 10.0f;

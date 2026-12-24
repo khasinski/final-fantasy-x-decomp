@@ -15,7 +15,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_center_particle[];
 
-extern P8PObj *particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 int sonic_boom_scene_init(void)
 {
@@ -32,7 +31,7 @@ int sonic_boom_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = g_target_center_particle;
-    obj = particle_mgr_start(mgr, ctx, 0, 20, 0.12f, 0, effect_apply_damage_all);
+    obj = particle_mgr_start(mgr, ctx, 0, 0.12f, 20, 0, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, 1);
     effect_targets_get_center_pos(&ctx->trans.v.x);
     p += 0x140000;

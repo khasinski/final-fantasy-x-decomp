@@ -16,7 +16,7 @@ SPR, PRIM, VTX, ROWS, CLIP, VIEW, ENV, TABLE, SYMS, MATS, OMD, IMAGE, PACKET, SI
 BOUNDS, TEXSIZE, FOG = SYMS, SYMS + 0x100, SYMS + 0x200
 SYMBOLS = {"g_OpTexSizeTable": TEXSIZE, "g_OpFogParam": FOG, "g_OpFogParamScale": FOG + 0x10}
 # members of ModelRenderScratch that are "m" operands (checked against the C layout in ModelDrawOffsetCheck of op_md_vu0.h)
-MEMBERS = {"triangles": 0x1E0, "quads": 0x1E4, "state.request.packet": 0x334}
+MEMBERS = {"triangles": 0x1E0, "quads": 0x1E4, "state.request.packet": 0x334, "packetBytes": 0x2C0}
 OFFSETS = {"savedS2": 0x3D0, "color": 0x350, "uvScroll[0]": 0x360, "uvScroll[1]": 0x364, "specular": 0x370, "packet": 0x34,
            "matrix": 0x20, "points": 0x38, "secondMatrix": 0x44, "vertices": 0x394, "fog": 0x39C, "vc": 0x12,
            "bounds[0]": 0x30, "bounds[1]": 0x40, "bounds[2]": 0x50}
@@ -29,7 +29,7 @@ MACROS = """TRI_UNLIT TRI_LIT ENV_TRI_VCOL ENV_QUAD_VCOL ENV_TRI_FLAT SHADOW_TRI
     OT_FOG_TRI_UNTEX OT_FOG_TRI_TEX OT_FOG_QUAD_UNTEX OT_FOG_QUAD_TEX ONE8_TRI_UNTEX ONE8_TRI_TEX ONE8_QUAD_UNTEX ONE8_QUAD_TEX
     OT_TRI_UNTEX OT_TRI_TEX OT_QUAD_UNTEX OT_QUAD_TEX OT_TRI_UNTEX_LIT OT_TRI_TEX_LIT OT_QUAD_UNTEX_LIT OT_QUAD_TEX_LIT""".split()
 FOUR = {"TRI_UNLIT", "DIRECT_TRI_UNTEX", "DIRECT_TRI_TEX", "DIRECT_QUAD_UNTEX", "DIRECT_QUAD_TEX", "DIRECT_TRI_UNTEX_20",
-        "OT_TRI_UNTEX", "OT_TRI_TEX", "OT_QUAD_UNTEX", "OT_QUAD_TEX"} | {m for m in MACROS if m.startswith(("SHADOW", "CLIP"))}   # no rows argument
+        "OT_TRI_UNTEX", "OT_TRI_TEX", "OT_QUAD_UNTEX", "OT_QUAD_TEX"} | {m for m in MACROS if m.startswith(("SHADOW", "CLIP")) and m != "SHADOW_QUAD_TEX"}   # no rows argument
 
 # name: C statements. m = memory image, spr, req = the request in the scratchpad, omd, prim, count
 CASES = {}
@@ -524,7 +524,7 @@ class DrawProgram(Program):
                 for o in split_top(part, ","):
                     m = re.match(r'\s*"([^"]*)"\s*\(', o)
                     member = re.search(r"\(ModelRenderScratch\s*\*\)\s*\((\w+)\)\s*\)\s*->\s*([\w.]+)\s*\)\s*$", o)
-                    if m and m[1] in ("m", "+m") and member:      # a member of the scratchpad block: its address
+                    if m and m[1] in ("m", "+m", "=m") and member:      # a member of the scratchpad block: its address
                         base = env[member[1]]
                         ops.append([base[0] + MEMBERS[member[2]] & U32] + list(base[1:]))
                     elif m and m[1] == "m":

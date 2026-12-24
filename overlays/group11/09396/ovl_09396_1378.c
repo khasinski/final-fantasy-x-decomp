@@ -14,7 +14,6 @@ extern void mind_blast_white_fade_task(P8Task *);
 struct SgDBuffDc;
 int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
 int sceGsExecStoreImage(void *, void *);
-P8PObj *particle_mgr_start(void *, P8PObj *, int, int, float, int, void *);
 
 /* Capture the front framebuffer to RAM, spawn shatter screen-piece particles, flash, and zoom blur. */
 void mind_blast_shatter_screen_start(void)
@@ -95,20 +94,20 @@ void mind_blast_shatter_screen_start(void)
 
     pieceScale = effect_camera_get_depth_scale() * 0.000157f;
     ctx = &work->shatter[4];
-    started = particle_mgr_start(mgr, ctx, 4, 0, pieceScale, 0, 0);
+    started = particle_mgr_start(mgr, ctx, 4, pieceScale, 0, 0, 0);
     pieceScaleY = pieceScale * 0.9285714f;
     ctx->mode = 2;
     ctx->on_tick = mind_blast_upload_capture_cb;
     started->scale.v.y = pieceScaleY;
 
     ctx = &work->shatter[3];
-    started = particle_mgr_start(mgr, ctx, 3, 0, pieceScale, 0, 0);
+    started = particle_mgr_start(mgr, ctx, 3, pieceScale, 0, 0, 0);
     ctx->mode = 2;
     started->scale.v.y = pieceScaleY;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
 
     ctx = &work->shatter[2];
-    started = particle_mgr_start(mgr, ctx, 2, 0, pieceScale, 0, 0);
+    started = particle_mgr_start(mgr, ctx, 2, pieceScale, 0, 0, 0);
     ctx->mode = 2;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
     {
@@ -117,7 +116,7 @@ void mind_blast_shatter_screen_start(void)
     }
 
     ctx = &work->shatter[1];
-    started = particle_mgr_start(mgr, ctx, 1, 0, pieceScale, 0, 0);
+    started = particle_mgr_start(mgr, ctx, 1, pieceScale, 0, 0, 0);
     ctx->mode = 2;
     started->scale.v.y = pieceScaleY;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;

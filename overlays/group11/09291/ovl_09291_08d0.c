@@ -25,7 +25,6 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern void effect_motion_particles_damage_on_end_task(P8Task *);
 
-extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 
 s32 hundred_thorns_scene_init(void)
 {
@@ -55,7 +54,7 @@ s32 hundred_thorns_scene_init(void)
             P8PObj *ctx = &g_hit_particles[i][j];
             Sub40_09291_08d0 *sub;
 
-            particle_mgr_start(mgr, ctx, 0, delay, 0.3f, 0, particle_apply_hit_motion_only);
+            particle_mgr_start(mgr, ctx, 0, 0.3f, delay, 0, particle_apply_hit_motion_only);
             effect_target_get_pos(i, ctx->trans.f, 1);
             ctx->rot.v.x += 0.34906587f;
             ctx->trans.f[0] += op_random(5.0f);

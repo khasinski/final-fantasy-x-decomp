@@ -10,7 +10,6 @@ extern ParticleScene9351 *g_scene_work;
 extern ParticleModel g_blast_wave_models[];
 extern void hellfire_meteor_impact_cb(ParticleImpactModel *);
 
-extern void *particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern void particle_projectile_start(ParticleImpactModel *a0, s32 a1, float f0);
 
 void hellfire_meteor_launch_start(void)
@@ -21,7 +20,7 @@ void hellfire_meteor_launch_start(void)
     s32 i;
     ParticleTarget *e;
 
-    particle_mgr_start(g_particle_mgr, big, 9, 0, 0, 0, 0.06000000238418579f);
+    particle_mgr_start(g_particle_mgr, big, 9, 0.06000000238418579f, 0, 0, 0);
     COPY_VEC(big->model.position, g->launchPoint);
     big->model.pitch = g->facing[0];
     big->model.heading = g->facing[1];
@@ -64,7 +63,7 @@ void hellfire_slab_ring_explode(void)
     ParticleModel *it1 = &g_blast_wave_models[1];
 
     particle_mgr_free(g_particle_mgr, it0);
-    particle_mgr_start(g_particle_mgr, it1, 4, 0, 0, 0, 0.18f);
+    particle_mgr_start(g_particle_mgr, it1, 4, 0.18f, 0, 0, 0);
     COPY_VEC(it1->position, it0->position);
     it1->heading = g->heading;
 }

@@ -1,10 +1,3 @@
-#define TT_RING_STR_INIT g_msg_tt_scene_init
+/* Overlay 09532: the ring of timed effects. */
 #define TT_RING_STR_END g_msg_tt_scene_end
-#define TT_RING_FN_LOG effect_debug_log
-#define TT_RING_FN_ERR effect_debug_error
-
-#define TT_RING_FN_INIT timed_effect_ring_init
-#define TT_RING_FN_UPDATE timed_effect_ring_update
-#define TT_RING_FN_END timed_effect_ring_end_quiet
-
-#include "../../timed_effect_ring.inc.c"
+#include "timed_effect_ring_debug_init.inc.c"

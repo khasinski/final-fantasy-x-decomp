@@ -48,7 +48,6 @@ extern Obj9397_B *g_scene_work;
 extern void dissolve_death_uv_shell_task(P8Task *);
 
 extern Spawn9397 *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 /* Start four intro screen flashes, warm directional lighting, and a gray fade for dissolve death. */
 void dissolve_death_intro_flashes_start(void)
@@ -123,7 +122,7 @@ void dissolve_death_spawn_sparks_step(TaskArg9397 *timer)
     timer->w2C = (rand() % 11) + 10;
     spark = particle_obj_pool_alloc();
     if (spark != 0) {
-        particle_mgr_start(g_particle_mgr, spark, 1, 0, 0, 0, 0.2f);
+        particle_mgr_start(g_particle_mgr, spark, 1, 0.2f, 0, 0, 0);
         P8CopyTaskVector(&spark->qD0, &work->qE50);
         spark->fC4 = work->fE44;
         spark->fE0 = op_random(30.0f);

@@ -13,7 +13,7 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_ball_return_motion_cmds[];
 
 void effect_caster_weapon_get_pos(void *pos);
-void effect_target_get_pos(u32 idx, void *pos, s32 mode);
+void effect_target_get_pos(int idx, void *pos, s32 mode);
 void vec3_dir_to_pitch_yaw(void *angles, void *from, void *to);
 float vec3_distance(void *a, void *b);
 void reels_status_ball_aura_start(void *item, s32 mode);
@@ -54,7 +54,7 @@ void reels_attack_aura_start(void)
     ReelsScene *scene = g_scene;
     P8PObj *object = &scene->objects[15];
 
-    particle_mgr_start(&g_particle_mgr, object, 15, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, object, 15, 0.5f, 0, 0, 0);
     copy_vec(&object->trans.q, scene->origin);
     scene->bounce.mode = 0;
     object->rot.v.y = scene->yaw;

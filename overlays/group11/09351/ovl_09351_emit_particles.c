@@ -8,7 +8,6 @@ extern ParticleModel g_slab_burst_model;
 extern struct {
     int unused, count;
 } g_targets;
-extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void particle_model_inv_cam_mtx(ParticleModel *);
 
 void hellfire_slab_phase1_update(void) {
@@ -47,7 +46,7 @@ void hellfire_slab_phase1_update(void) {
         }
 
         model = &g_slab_burst_model;
-        particle_mgr_start(g_particle_mgr, model, 0, 0, 0, 0, 0.2f);
+        particle_mgr_start(g_particle_mgr, model, 0, 0.2f, 0, 0, 0);
         model->update = particle_model_inv_cam_mtx;
         model->mode = 2;
         MMI_COPY_VEC_A3(model->position, effect->origin);

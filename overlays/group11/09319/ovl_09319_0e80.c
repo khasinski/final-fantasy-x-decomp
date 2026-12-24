@@ -14,7 +14,6 @@ extern u8 g_effect_oef2_data[];
 
 
 extern void voodoo_draw_clone(P8Vec *, u8);
-extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
 void voodoo_doll_task(void *task)
 {

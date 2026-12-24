@@ -19,7 +19,7 @@ extern P8Fade g_screen_fades[];
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_height_scale(int);
 extern int effect_target_is_flying(int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -52,11 +52,11 @@ int shell_scene_init(void)
         float y;
         if (effect_target_is_flying(i) == 0) {
             ctx = &g_target_particles[i];
-            particle_mgr_start(mgr, ctx, 0, delay, s, 20, particle_apply_damage);
+            particle_mgr_start(mgr, ctx, 0, s, delay, 20, particle_apply_damage);
             effect_target_get_pos(i, &ctx->trans.v.x, 5);
         } else {
             ctx = &g_target_particles[i];
-            particle_mgr_start(mgr, ctx, 1, delay, s, 20, particle_apply_damage);
+            particle_mgr_start(mgr, ctx, 1, s, delay, 20, particle_apply_damage);
             effect_target_get_pos(i, &ctx->trans.v.x, 5);
         }
         ctx->param.chr = effect_target_get_chr_id(i);

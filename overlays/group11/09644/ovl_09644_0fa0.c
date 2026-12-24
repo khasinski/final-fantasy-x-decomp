@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void effect_task_run_group(int);
+extern int effect_task_run_group(int);
 
 int effect_run_update_tasks(void)
 {

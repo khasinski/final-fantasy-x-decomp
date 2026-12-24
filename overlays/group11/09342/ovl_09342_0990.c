@@ -32,7 +32,6 @@ extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 extern void earthquake_crack_main_task(P8Task *);
 extern void earthquake_crack_target_launch_task(P8Task *);
-extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 
 void earthquake_crack_build_omd(void);
 
@@ -65,7 +64,7 @@ int earthquake_crack_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     ctx = &g_caster_particle;
-    particle_mgr_start(mgr, ctx, 1.2f, 0, 66, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 1.2f, 66, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 3);
     ctx->rot.f[1] = effect_target_get_yaw(-1);
     p += 0x240000;

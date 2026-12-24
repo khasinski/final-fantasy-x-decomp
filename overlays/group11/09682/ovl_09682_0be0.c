@@ -9,7 +9,7 @@ extern ParticleSpawnScene *g_scene_work;
 extern ParticleSpawn g_particle_spawn_table[];
 extern P8PppMgr g_ovl_mgr;
 
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, int);
 
 P8PObj *znkd_shatter_start_entry(int idx)
 {
@@ -17,7 +17,7 @@ P8PObj *znkd_shatter_start_entry(int idx)
     P8PObj *ctx = &g_scene_work->particles[idx];
     P8Vec *dst;
 
-    particle_mgr_start(&g_ovl_mgr, ctx, e->resource, 0, e->speed, 0, 0);
+    particle_mgr_start(&g_ovl_mgr, ctx, e->resource, e->speed, 0, 0, 0);
     dst = &ctx->trans;
     MMI_COPY_VEC_A3(dst, &e->position);
     ctx->rot.v.y = e->yaw;

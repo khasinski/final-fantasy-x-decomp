@@ -33,7 +33,7 @@ extern s32 g_RcefMainCaster;
     OVL_VEC3_SCALE_F(d, a, kf, tmp)
 
 int MsGetDamageStatus(int eff_id, int chr_id, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5);
-void MsEffectSetCameraBuf(int index, int value);
+void MsEffectSetCameraBuf(u32 index, int value);
 void rcefPlaySe(int se_id);
 void rcefSetVibrate(int id, int stream);
 void rcefSetMove(int chr_id, int mode, int to, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);

@@ -23,7 +23,6 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void mana_beam_main_task(P8Task *);
 
 extern void effect_targets_sort_list(s32, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void mana_beam_select_script(void);
 
 /* Partition Mana Beam work memory, spawn caster beam particles, screen flash/fades, and enqueue tasks. */
@@ -51,7 +50,7 @@ s32 mana_beam_scene_init(void)
         u8 *firstTrans;
         void (*syncYaw)(P8PObj *);
         part = g_caster_particles;
-        particle_mgr_start(mgr, part, 0, 16, 0, 0, 0.192f);
+        particle_mgr_start(mgr, part, 0, 0.192f, 16, 0, 0);
         firstTrans = (u8 *)part->trans.f;
         effect_target_get_pos(-1, firstTrans, 0);
         part->trans.v.y -= 28.0f;
@@ -62,14 +61,14 @@ s32 mana_beam_scene_init(void)
         part->attachment = workMem + 0x16C000;
         part++;
 
-        particle_mgr_start(mgr, part, 1, 122, 0, 0, 0.216f);
+        particle_mgr_start(mgr, part, 1, 0.216f, 122, 0, 0);
         effect_target_get_pos(-1, part->trans.f, 0);
         part->trans.v.y -= 23.0f;
         part->offset.v.z -= 30.0f;
         part->on_tick = syncYaw;
 
         part = (P8PObj *)(firstTrans + 400);
-        particle_mgr_start(mgr, part, 2, 16, 0, 0, 1.08f);
+        particle_mgr_start(mgr, part, 2, 1.08f, 16, 0, 0);
         effect_target_get_pos(-1, firstTrans + 608, 3);
         part->trans.v.y -= 0.1f;
         part->offset.v.z -= 30.0f;

@@ -5,7 +5,7 @@ extern u8 g_particle_mgr[];
 extern DiamondDustScene *g_scene_work;
 
 extern void diamond_dust_get_hand_pos(void *);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -17,7 +17,7 @@ void diamond_dust_ice_block_start(void)
     DiamondDustScene *s = g_scene_work;
     P8PObj *it = &s->particles[s->iceBlockParticle];
 
-    particle_mgr_start(g_particle_mgr, it, s->iceBlockParticle, 0, 0, 0, 0.18f);
+    particle_mgr_start(g_particle_mgr, it, s->iceBlockParticle, 0.18f, 0, 0, 0);
     copy_vec(&it->trans.f, s->focusPos);
     it->rot.v.y = s->casterYaw;
     it->offset.v.z = 90.0f;
@@ -29,7 +29,7 @@ void diamond_dust_shiva_aura_start(void)
     P8PObj *it = &g_scene_work->particles[1];
     DiamondDustScene *s = g_scene_work;
 
-    particle_mgr_start(g_particle_mgr, it, 1, 0, 0, 0, 0.13f);
+    particle_mgr_start(g_particle_mgr, it, 1, 0.13f, 0, 0, 0);
     copy_vec(&s->particles[1].trans.f, s->casterStartPos);
     it->rot.v.y = s->casterYaw;
     it->offset.v.z = -5.0f;

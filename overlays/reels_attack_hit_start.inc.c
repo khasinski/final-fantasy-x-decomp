@@ -6,7 +6,7 @@ void reels_attack_hit_start_with_se(TrailFlight *ball, float *angles) {
 
     weapon = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 16425;
     object = &ball->impact;
-    particle_mgr_start(&g_particle_mgr, object, g_attack_hit_particle_ids[weapon], 0, 0, particle_apply_damage, g_attack_hit_scales[weapon]);
+    particle_mgr_start(&g_particle_mgr, object, g_attack_hit_particle_ids[weapon], g_attack_hit_scales[weapon], 0, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(&object->trans, ball->end);
     *object->rot.f = angles[0];
     *(object->rot.f + 1) = angles[1];

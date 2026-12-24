@@ -4,7 +4,7 @@
 void effect_target_set_draw_en_effect(int target, int on);
 void effect_se_play(void *resource, int sound, int pan, int volumeScale);
 void effect_sound_stream_cue(void *resource, int sound, int stream);
-void effect_sound_cue_poll(void);
+int effect_sound_cue_poll(void);
 void effect_target_set_shadow(int target, int on);
 
 void *effect_script_op_target_en_effect(EffectScript *vm, EffectScriptTargetValue *cmd)

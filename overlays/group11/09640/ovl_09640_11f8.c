@@ -6,7 +6,7 @@
 
 extern u8 g_particle_mgr[];
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, int);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);

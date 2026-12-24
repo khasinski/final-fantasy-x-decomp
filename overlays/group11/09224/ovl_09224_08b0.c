@@ -44,7 +44,7 @@ s32 water_spurt_scene_init(void)
     particle_mgr_init(s4, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     s0 = &g_particles[0];
-    particle_mgr_start(s4, s0, 0, 24, 0, 0, 0.03f);
+    particle_mgr_start(s4, s0, 0, 0.03f, 24, 0, 0);
     effect_target_get_pos(-1, &s0->trans.f, 0);
     s0->rot.v.y = effect_target_get_yaw(-1);
     s0->trans.v.y -= 8.0f;

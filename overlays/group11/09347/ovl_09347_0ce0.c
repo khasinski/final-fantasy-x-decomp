@@ -28,7 +28,6 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void float_death_main_task(P8Task *);
 extern s32 g_caster_sink_speed;
 
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 s32 float_death_scene_init(void)
 {
@@ -50,7 +49,7 @@ s32 float_death_scene_init(void)
     s1 = &g_particle_mgr;
     s1->cfg = P8ParticleConfig(s2, 0);
     particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(s1, &g_caster_particle, 1, 0, 0, 0, 0.4f);
+    particle_mgr_start(s1, &g_caster_particle, 1, 0.4f, 0, 0, 0);
     effect_target_get_pos(-1, g_caster_particle.trans.f, 1);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_script_start(&g_scene_script, g_scene_script_code);

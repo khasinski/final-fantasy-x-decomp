@@ -6,7 +6,7 @@ extern int g_effect_frame;
 extern char g_msg_s1_flash_init[];
 
 
-extern void effect_debug_log(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int yu_yevon_s1_flash_init(Slot80 *p)
 {

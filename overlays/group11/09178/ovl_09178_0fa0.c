@@ -36,7 +36,7 @@ void drain_beam_impact_burst(BeamWork *work)
     }
 
     ctx = &work->impact;
-    particle_mgr_start(&g_ovl_mgr, ctx, type, 0, 0, particle_apply_damage, 0.06f);
+    particle_mgr_start(&g_ovl_mgr, ctx, type, 0.06f, 0, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(ctx->trans.f, vec);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->param.chr = effect_target_get_chr_id(-1);

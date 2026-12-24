@@ -9,6 +9,7 @@
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/op_pad.h"
 #include "ffx/text.h"
+#include "ffx/menu_screens.h"
 
 void TOBtlClearHelpText(void)
 {
@@ -96,10 +97,10 @@ void TOBtlDrawHelpWin(void)
     }
     if ((MsGetSaveMenu()->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
         if (g_TOBtlHelpWinOpenFlag == 1) {
-            TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-            TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
-            TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
-            TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
+            TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
+            TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_HELP_WINDOW, MENU_SHAPE_HELP_WINDOW_BAR, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+            TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_HELP_PLATE, MENU_SHAPE_HELP_PLATE_BAR, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
+            TOMkpShapeXY(MENU_SHAPE_HELP_LABEL, g_TOHelpWinX + 0x50, g_TOHelpWinY);
             TOMkpBaseMesFontLClut(0, g_TOBtlHelpMesText, 0x28, 0xC, 0);
         }
     }

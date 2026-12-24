@@ -7,7 +7,7 @@
 extern void effect_target_set_org_mtx(s32, s32);
 extern s32 effect_apply_damage(s32, s32);
 
-void energy_rain_targets_knockback_task(void) {
+void energy_rain_targets_knockback_task(P8Task *task) {
     float mat[16];
     EnergyRainTarget *it = g_scene_work->targets;
     s32 i;

@@ -8,14 +8,14 @@ extern u8 g_particle_mgr[];
 extern void wakizashi_ribbon_init(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_start(void *, void *, int, int, float, int, int);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, int);
 
 void wakizashi_slash_start(void)
 {
     WakizashiScene *scene = g_scene;
     P8PObj *slash = &scene->slash;
 
-    particle_mgr_start(g_particle_mgr, slash, 3, 4, 0.025f, 0, 0);
+    particle_mgr_start(g_particle_mgr, slash, 3, 0.025f, 4, 0, 0);
     copy_vec(&slash->trans, &scene->casterPosition);
     slash->rot.v.x = -0.174532935f;
     slash->rot.v.y = wrapped_angle(scene->casterYaw + 3.45575213f);

@@ -3,7 +3,7 @@
 extern ScreenShake g_screen_shake;
 extern EgoChr g_caster_ego_chr;               /* the caster */
 
-extern void ChN_DataDispose(s32, s32);
+extern int ChN_DataDispose(s32, s32);
 extern void ChN_DisposeSystemMGRP(s32, s32);
 extern void effect_clear_screen_offset(void *);
 

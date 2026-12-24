@@ -9,7 +9,6 @@ static inline void copy_vec(void *dst, void *src) {
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 
 void shiva_summon_ice_pillar_start(void) {
     MeshEffect09206 *s = g_scene_work;
@@ -17,7 +16,7 @@ void shiva_summon_ice_pillar_start(void) {
     BlurTrack *p1;
     ParticleShake *p2;
 
-    particle_mgr_start(&g_particle_mgr, obj, 3, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, obj, 3, 0.12f, 0, 0, 0);
     copy_vec(obj->trans.f, s->emissionPosition.f);
     *(obj->rot.f + 1) = s->heading;
     obj->trans.v.y -= 1.0f;

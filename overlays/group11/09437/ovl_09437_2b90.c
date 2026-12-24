@@ -20,7 +20,7 @@ void blitz_ace_kick_pose_start(void)
     }
     Ch_BindToElem(ball, effect_target_get_handle(-1), 18);
     lines = &w->particles[7];
-    particle_mgr_start(&g_particle_mgr, lines, 7, 0, 0, 0, 0.001f);
+    particle_mgr_start(&g_particle_mgr, lines, 7, 0.001f, 0, 0, 0);
     lines->on_tick = blitz_ace_speedlines_update;
     lines->mode = 2;
     lines->param.countdown = 6;

@@ -6,7 +6,6 @@
 #include "externs.h"
 
 
-int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
 
 /* Advance Bahamut's spinning approach pose and fade the trailing ring particle. */
@@ -54,7 +53,7 @@ void bahamut_summon_start_emblem_burst(void)
     u8 *work = g_scene_work;
     u8 *emblemPart = work + 0x4C0;
 
-    particle_mgr_start(g_particle_mgr, emblemPart, 4, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, emblemPart, 4, 0.8f, 0, 0, 0);
     {
         u8 *dst = work + 0x590;
         u8 *src = work + 0xAC0;
@@ -76,7 +75,7 @@ void bahamut_summon_start_ascent_burst(void)
     int i;
 
     particle_mgr_free(g_particle_mgr, work + 0x5F0);
-    particle_mgr_start(g_particle_mgr, burstPart, 3, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, burstPart, 3, 0.8f, 0, 0, 0);
     {
         u8 *dst = work + 0x460;
         MMI_COPY_VEC_A3(dst, origin);

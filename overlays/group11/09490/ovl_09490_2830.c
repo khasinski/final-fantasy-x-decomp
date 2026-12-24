@@ -15,7 +15,7 @@ void reels_attack_aura_start(void) {
     TrailScene *scene = g_scene;
     P8PObj *w = &scene->objects[16];
 
-    particle_mgr_start(&g_particle_mgr, w, 0x10, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, w, 0x10, 0.5f, 0, 0, 0);
     MMI_COPY_VEC_A3(&w->trans, &scene->origin);
     scene->bounce.mode = 0;
     w->rot.f[1] = scene->yaw;
@@ -27,7 +27,7 @@ void reels_attack_hit_start(TrailFlight *flight, float *angles) {
 
     idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
     w = &flight->impact;
-    particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], 0, 0, particle_apply_damage, g_attack_hit_scales[idx]);
+    particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], g_attack_hit_scales[idx], 0, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(&w->trans, flight->end);
     *w->rot.f = angles[0];
     *(w->rot.f + 1) = angles[1];

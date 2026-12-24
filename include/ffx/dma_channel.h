@@ -54,6 +54,15 @@ typedef struct DmaRegisterMap {
 #define DMA_TAG_REF(qwc) (0x30000000ULL | (qwc))
 #define DMA_TAG_END(qwc) (0x70000000ULL | (qwc))
 
+/* Tag word of a record in a DMA packet: clears the quadword at offset, then stores the word. member is the field of the
+ * record that lies there. The word goes through a variable of the caller. Needs vu0.h. */
+#define DMA_PACKET_TAG(packet, offset, member, word, value) \
+    do { \
+        MMI_SQ_ZERO(offset, packet); \
+        (word) = (value); \
+        (packet)->member.tag = (word); \
+    } while (0)
+
 /* MADR and TADR select scratchpad memory with bit 31. */
 #define DMA_SCRATCHPAD_ADDR(packet) ((u32)(uptr)(packet) | 0x80000000U)
 #define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)((uptr)(packet) | 0x80000000U))

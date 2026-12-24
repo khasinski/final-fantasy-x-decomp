@@ -148,9 +148,6 @@ void op_tim2_upload(OpTim2 *tim2)
     }
 }
 
-/* DEBT(ORDER): empty asm statement that keeps the original statement order */
-#define ORD(x) __asm__("" : : "r"(x))
-
 void op_texflush(void);
 
 /* Each 16x16 palette reuses the template BITBLTBUF and IMAGE tag. */
@@ -208,12 +205,8 @@ void op_clut_dma_upload(u8 *palettes, int paletteCount, int firstBase, int flush
             transfer->gif.registers = 0xE; /* A+D */
             transfer->buffer.bitblt.destination = base;
             transfer->image.ul128 = chain[5].ul128;
-            MMI_SQ_ZERO(0x40, transfer); /* reference */
-            word = DMA_TAG_REF(0x40);
-            transfer->reference.tag = word;
-            ORD(transfer);
+            DMA_PACKET_TAG(transfer, 0x40, reference, word, DMA_TAG_REF(0x40));
             transfer->reference.next = palettes;
-            ORD(transfer);
             base += 4; /* blocks of one palette */
             palettes += 0x400;
             transfer++;
@@ -232,7 +225,6 @@ void op_clut_dma_upload(u8 *palettes, int paletteCount, int firstBase, int flush
         op_spr_free(0x800);
     }
 }
-#undef ORD
 
 extern char g_OpOef2TextureLoadErrMsg[];
 extern char g_OpTexcuevDumpLabel[];

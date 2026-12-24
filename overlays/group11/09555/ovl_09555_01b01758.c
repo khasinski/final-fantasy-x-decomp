@@ -47,7 +47,7 @@ void effect_camera_init(s32);
 void effect_camera_update_all(void);
 EffectCamera *effect_camera_get_slot(s32);
 void effect_script_start(EffectScript *, EffectScriptWord *);
-void animated_particle_pool_init(void *, s32);
+void *animated_particle_pool_init(void *, s32);
 
 void magus_summon_script_task(P8Task *task);
 void magus_summon_particles_task(P8Task *);

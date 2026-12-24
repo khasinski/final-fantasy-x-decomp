@@ -22,7 +22,7 @@ extern void particle_apply_damage(P8PObj *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern float effect_target_get_yaw(int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
@@ -58,7 +58,7 @@ int snow_flurry_uw_scene_init(void)
         float scale = (op_random_p(0.2f) + 1.0f) * 0.2f;
         P8HitSound *hit;
 
-        particle_mgr_start(mgr, obj, 0, delay, 0x14, particle_apply_damage, scale);
+        particle_mgr_start(mgr, obj, 0, scale, delay, 0x14, particle_apply_damage);
         delay += 0x14;
         effect_target_get_pos(slot, obj->trans.f, 5);
         obj->rot.v.y = heading;

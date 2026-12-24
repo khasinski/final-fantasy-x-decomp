@@ -46,7 +46,7 @@ void metamorphosis2_intro_quake_start(void)
     ParticleShake *shake;
     SubC30_9394 *lightMgr;
 
-    particle_mgr_start(g_particle_mgr, aura, 1, 0, 0, 0, 0.23f);
+    particle_mgr_start(g_particle_mgr, aura, 1, 0.23f, 0, 0, 0);
     MMI_COPY_VEC_A3((u8 *)work + 0x200, &work->q990);
     aura->rot.v.y = work->f984;
     aura->trans.v.y -= 0.5f;

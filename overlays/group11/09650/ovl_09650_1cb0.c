@@ -14,7 +14,7 @@ extern float effect_target_get_yaw(s32);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_effect_level(s32, s32);
-extern void *effect_targets_get_focus_pos(void *);
+extern int effect_targets_get_focus_pos(void *);
 extern float effect_target_get_ground_y(void *);
 extern void effect_set_other_allies_visible(s32);
 extern void diamond_dust_ice_shards_init(void);

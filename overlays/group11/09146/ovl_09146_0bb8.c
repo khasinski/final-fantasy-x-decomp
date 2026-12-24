@@ -21,7 +21,7 @@ extern void effect_targets_get_center_pos(float *);
 extern int effect_target_get_model_id(int);
 extern float effect_target_get_ground_y(int);
 extern void effect_target_get_pos(int, float *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
@@ -77,7 +77,7 @@ int demi_scene_init(void)
         dat = g_sound_cmds_alt_caster;
     }
     ctx = g_particles;
-    particle_mgr_start(mgr, ctx, 0, 0, 0.27f, 30, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.27f, 0, 30, effect_apply_damage_all);
     ctx->trans.v.x = pos[0];
     ctx->trans.v.y = y;
     ctx->trans.v.z = pos[2];
@@ -85,7 +85,7 @@ int demi_scene_init(void)
     effect_sound_seq_init(q, g_ovl_res, dat);
     ctx->attachment = q;
     ctx++;
-    particle_mgr_start(mgr, ctx, 1, 0, 0.27f, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.27f, 0, 0, 0);
     ctx->trans.v.x = pos[0];
     ctx->trans.v.y = y;
     ctx->trans.v.z = pos[2];

@@ -26,7 +26,7 @@ extern void effect_set_map_color_mod(int);
 extern void particle_obj_pool_init(void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 
 int dark_yojimbo_summon_scene_start(void) {
     u8 *base = g_work_mem;

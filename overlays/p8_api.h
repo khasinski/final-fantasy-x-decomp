@@ -21,6 +21,7 @@ void effect_poll_particles_and_terminate(P8Task *task);
 
 /* Particle manager and pools */
 void particle_mgr_init(void *mgr, void *data, void *buf, int size);
+void *particle_mgr_start(void *mgr, void *obj, int idx, float scale, int delay, int trigger, void *on_frame);
 int particle_mgr_update(void *mgr, void *arg);
 int particle_mgr_free(void *mgr, void *obj);
 struct ShapeAnimation **particle_mgr_get_shape_anim(void *mgr, int idx);
@@ -112,6 +113,7 @@ void *effect_chr_alloc_with_mgrp(int id);
 void effect_chr_dispose_with_mgrp(int id);
 void effect_chr_load_start(int id);
 int effect_chr_load_poll(int id);
+void effect_chr_path_start(void *path, int target, void *dest, float f0, float f1, float f2, int frames);
 int effect_debug_log(char *fmt, ...);
 void effect_debug_error(char *fmt, ...);
 
@@ -122,6 +124,8 @@ float vec3_distance(void *a, void *b);
 float bezier_eval_quad(float a, float b, float c, float t);
 float bezier_eval_cubic(float a, float b, float c, float d, float t);
 float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
+float float_table_sample_smooth(float t, float *tbl, int count, int stride);
+float angle_table_sample_smooth(float x, float *tbl, int count, int stride);
 void mtx_rot_zxy(void *m, void *rot);
 void mtx_make_scale_uniform(void *m, float scale);
 void effect_vec_copy(void *dst, void *src);

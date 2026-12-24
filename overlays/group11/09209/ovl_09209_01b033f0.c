@@ -25,7 +25,6 @@ typedef struct {
 extern State33f0 *g_scene_work;
 extern u8 g_particle_mgr[];
 extern void diamond_dust_track_hand_pos(P8PObj *);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void diamond_dust_hand_charge_start(void)
 {
@@ -34,7 +33,7 @@ void diamond_dust_hand_charge_start(void)
     Item33f0 *cur;
     BlurTrack *p;
 
-    particle_mgr_start(g_particle_mgr, obj, 2, 0, 0, 0, 0.11f);
+    particle_mgr_start(g_particle_mgr, obj, 2, 0.11f, 0, 0, 0);
     {
         P8PObjFn fn = diamond_dust_track_hand_pos;
         s32 v80 = 0x50;

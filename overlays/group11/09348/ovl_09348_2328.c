@@ -8,7 +8,6 @@ extern int g_raised_intro_particle_scenes[];
 extern u8 g_eruption_intro_sound_cmds[];
 extern void ifrit_summon_emblem_lift_cb(P8PObj *);
 
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 
 void ifrit_summon_eruption_intro_start(void)
 {
@@ -45,7 +44,7 @@ void ifrit_summon_eruption_intro_start(void)
     if (found != -1) base_y = y - 0.2f; else base_y = y;
 
     part = &s->parts.objects[0];
-    particle_mgr_start(g_particle_mgr_cfg0, part, 0, 0, 0, 0, 0.035f);
+    particle_mgr_start(g_particle_mgr_cfg0, part, 0, 0.035f, 0, 0, 0);
     MMI_COPY_VEC_A3(part->trans.f, s->vec1580);
     part->trans.f[1] -= 12.0f;
     part->rot.v.y = s->f1840;
@@ -53,13 +52,13 @@ void ifrit_summon_eruption_intro_start(void)
     part->on_tick = ifrit_summon_emblem_lift_cb;
 
     part = &s->parts.objects[2];
-    particle_mgr_start(g_particle_mgr_cfg0, part, 2, 0x98, 0, 0, 0.003f);
+    particle_mgr_start(g_particle_mgr_cfg0, part, 2, 0.003f, 0x98, 0, 0);
     MMI_COPY_VEC_A3(part->trans.f, s->vec1580);
     part->rot.v.y = s->f1840;
     part->trans.f[1] = base_y - 0.2f;
 
     part = &s->parts.objects[1];
-    particle_mgr_start(g_particle_mgr_cfg0, part, 1, 0x66, 0, 0, 0.035f);
+    particle_mgr_start(g_particle_mgr_cfg0, part, 1, 0.035f, 0x66, 0, 0);
     MMI_COPY_VEC_A3(part->trans.f, s->vec1580);
 
     effect_sound_seq_init(s->buf1800, g_tex_se_oef2_data, g_eruption_intro_sound_cmds);

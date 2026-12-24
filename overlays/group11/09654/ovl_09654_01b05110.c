@@ -11,7 +11,7 @@ void zanmato_slash_flash_start(void)
     ColorTrack *flash;
     float scale = effect_camera_get_depth_scale() * 0.0018f;
 
-    particle_mgr_start(g_particle_mgr, slash, 6, 0, 0, 0, scale);
+    particle_mgr_start(g_particle_mgr, slash, 6, scale, 0, 0, 0);
     slash->mode = 2;
     slash->on_tick = zanmato_screen_slash_diag_sync_cam;
 

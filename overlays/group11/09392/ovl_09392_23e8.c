@@ -82,7 +82,6 @@ extern u8 *g_caster_mdc;
 extern struct Oef2Hdr g_effect_oef2_data;
 
 struct Chr;
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void mesh_draw_animated_uv(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
 extern void triangle_particles_gs_setup(void);
 extern int triangle_particles_update_draw(void *, void *, void *, int);
@@ -189,7 +188,7 @@ void metamorphosis1_intro_aura_start(void)
     float zero;
     Obj9392 *s0 = g_scene_work;
 
-    particle_mgr_start(&g_particle_mgr, &s0->slots[0], 0, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, &s0->slots[0], 0, 0.12f, 0, 0, 0);
     P8CopyTaskVector(&s0->slots[0].pos, &s0->qD20);
     s0->slots[0].pos.v.y -= 1.5f;
     s0->slots[0].fC4 = s0->fD14;
@@ -208,7 +207,7 @@ void metamorphosis1_quake_start(void)
     ParticleShake *s0;
     float tmp;
 
-    particle_mgr_start(&g_particle_mgr, s2, 2, 0, 0, 0, 0.24f);
+    particle_mgr_start(&g_particle_mgr, s2, 2, 0.24f, 0, 0, 0);
     P8CopyTaskVector(&s2->pos, &s1->qD20);
     tmp = s2->pos.v.y - 0.2f;
     s2->fC4 = s1->fD14;
@@ -326,7 +325,7 @@ void metamorphosis1_bone_sparks_start(void)
     int i;
 
     for (i = 0; i < 5; i++, slot++) {
-        particle_mgr_start(&g_particle_mgr, slot, 4, g_spark_start_frames[i] - 45, 0, 0, 0.12f);
+        particle_mgr_start(&g_particle_mgr, slot, 4, 0.12f, g_spark_start_frames[i] - 45, 0, 0);
         slot->p104 = metamorphosis1_snap_bone_pos_cb;
         slot->w120 = g_spark_bone_ids[i];
         slot->fC4 = s2->fD14;
@@ -359,7 +358,7 @@ void metamorphosis1_finale_restore_start(void)
     SubD590_9392 *s0;
     float tmp;
 
-    particle_mgr_start(&g_particle_mgr, s1, 3, 0, 0, 0, 0.28f);
+    particle_mgr_start(&g_particle_mgr, s1, 3, 0.28f, 0, 0, 0);
     P8CopyTaskVector(&s1->pos, &s2->qD20);
     tmp = s1->pos.v.y - 1.0f;
     s1->fC4 = s2->fD14;

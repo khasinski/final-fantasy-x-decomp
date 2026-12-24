@@ -19,7 +19,6 @@ extern P8Targets g_ovl_hdr;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle;
 
-extern P8PObj *particle_mgr_start(void *, void *, int, int, float, int, int);
 
 int toxic_cloud_scene_init(void) {
     float vec[4];
@@ -35,7 +34,7 @@ int toxic_cloud_scene_init(void) {
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x50000);
 
     ctx = &g_caster_particle;
-    node = particle_mgr_start(mgr, ctx, 0, 34, 1.0f, 0, 0);
+    node = particle_mgr_start(mgr, ctx, 0, 1.0f, 34, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 0.2f;

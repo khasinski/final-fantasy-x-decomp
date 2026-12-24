@@ -3,7 +3,7 @@
 
 float angle_unwrap_signed(float a, float b);
 void effect_target_set_yaw(int idx, float dir);
-void effect_target_get_bone_pos(int, int, int, void *);
+void effect_target_get_bone_pos(int, int, void *, void *);
 
 void tornado_turn_step(void)
 {
@@ -54,7 +54,7 @@ void tornado_vortex_start(void)
 {
     SceneWork_09441 *work = g_scene;
 
-    particle_mgr_start(&g_particle_mgr, &work->objects[0], 0.04f, 0, 0, 0, 0);
+    particle_mgr_start(&g_particle_mgr, &work->objects[0], 0, 0.04f, 0, 0, 0);
     {
         float *dst = work->objects[0].trans.f;
         float *src = work->origin;

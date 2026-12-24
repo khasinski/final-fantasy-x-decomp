@@ -29,7 +29,7 @@ void blitz_ace_ball_shot_update(void)
         particle_mgr_free(&g_particle_mgr, &w->particles[1]);
         idx = effect_target_is_flying(0) == 0 ? 4 : 3;
         hit = &w->particles[idx];
-        particle_mgr_start(&g_particle_mgr, hit, idx, 0, 0, effect_apply_damage_all, 0.02f);
+        particle_mgr_start(&g_particle_mgr, hit, idx, 0.02f, 0, 0, effect_apply_damage_all);
         copy_vec(&hit->trans, &w->pathEnd);
         hit->rot.f[1] = w->yaw;
 

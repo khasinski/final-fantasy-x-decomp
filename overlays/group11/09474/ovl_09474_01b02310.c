@@ -59,18 +59,18 @@ void yojimbo_summon_staff_aura_start(void) {
     P8PObj *obj;
 
     obj = &s->particles[4];
-    particle_mgr_start(&g_particle_mgr, obj, 4, 0, 0, 0, 0.012f);
+    particle_mgr_start(&g_particle_mgr, obj, 4, 0.012f, 0, 0, 0);
     copy_vec(obj->trans.f, s->origin.f);
     obj->rot.f[1] = s->yaw;
     obj->trans.f[1] -= 0.7f;
 
     obj = &s->particles[3];
-    particle_mgr_start(&g_particle_mgr, obj, 3, 58, 0, 0, 0.045f);
+    particle_mgr_start(&g_particle_mgr, obj, 3, 0.045f, 58, 0, 0);
     obj->on_tick = yojimbo_summon_staff_sparks_cb;
     obj->rot.f[1] = s->yaw;
 
     obj = &s->particles[2];
-    particle_mgr_start(&g_particle_mgr, obj, 2, 58, 0, 0, 0.045f);
+    particle_mgr_start(&g_particle_mgr, obj, 2, 0.045f, 58, 0, 0);
     obj->on_tick = yojimbo_summon_staff_snap_pos_cb;
     obj->rot.f[1] = s->yaw;
 }

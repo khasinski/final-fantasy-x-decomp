@@ -18,7 +18,6 @@ typedef struct {
 
 extern P8PppMgr g_particle_mgr;
 extern P8PObj g_particles[];
-void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void shape_projectile_start(Flight *, float);
 
 #endif

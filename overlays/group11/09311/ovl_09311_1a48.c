@@ -22,7 +22,6 @@ extern P8PppMgr g_particle_mgr;
 extern P8PObj g_caster_particles[];
 extern void *g_particle_heap_buf;
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void orb_death_spin_scale_task_thunk(P8Task *);
 extern void orb_death_main_task(P8Task *);
 extern void orb_death_mesh_draw_cb(void *arg0, void *arg1);

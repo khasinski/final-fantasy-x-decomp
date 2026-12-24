@@ -27,8 +27,6 @@ extern const P8MotCmd g_target_motion_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
 
-extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void effect_chr_path_start(P8CharacterPath *, s32, float *, s32, float, float, float);
 extern signed char MsGetChrFormation(s32);
 extern int MsSetChrFormation(s32, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
@@ -59,7 +57,7 @@ s32 thwack_scene_init(void)
     {
         P8PObj *e0 = &g_target_center_particle;
         float *dst;
-        particle_mgr_start(mgr, e0, 1, 0x1D, 0, 0, 0.5f);
+        particle_mgr_start(mgr, e0, 1, 0.5f, 0x1D, 0, 0);
         dst = e0->trans.f;
         MMI_COPY_VEC_A3(dst, v00);
         e0->trans.f[1] -= 4.0f;
@@ -67,7 +65,7 @@ s32 thwack_scene_init(void)
     }
 
     c = g_chr_paths;
-    effect_chr_path_start(c, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
+    effect_chr_path_start(c, -1, v00, 0.02f, 0.03f, 0.99f, 0x1E);
     c->motion.done = 1;
     c->delay = 0xE;
     c->onStep = thwack_path_debris_cb;
@@ -80,12 +78,12 @@ s32 thwack_scene_init(void)
 
     e = g_hit_particles;
     for (i = 0; i < g_targets[1]; i++, c++) {
-        particle_mgr_start(mgr, e, 0, 0x25, 0, (void *)effect_apply_damage_all_no_motion, 0.3f);
+        particle_mgr_start(mgr, e, 0, 0.3f, 0x25, 0, (void *)effect_apply_damage_all_no_motion);
         effect_target_get_pos(i, e->trans.f, 1);
         e->rot.v.y = effect_target_get_yaw(i);
         effect_target_get_btl_pos(i, v00);
         e++;
-        effect_chr_path_start(c, i, v00, 0x10, 0.6f, 1.2f, 1.0f);
+        effect_chr_path_start(c, i, v00, 0.6f, 1.2f, 1.0f, 0x10);
         effect_motion_seq_init(i, &c->motion, g_target_motion_cmds);
         c->delay = 0x25;
         c->onStep = thwack_path_dust_cb;

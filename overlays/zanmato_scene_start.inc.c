@@ -32,7 +32,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32 on);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *buf, s32 count);
+extern void *animated_particle_pool_init(void *buf, s32 count);
 
 s32 ZANMATO_SCENE_START(void)
 {

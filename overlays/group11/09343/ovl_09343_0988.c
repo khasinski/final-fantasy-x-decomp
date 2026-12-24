@@ -25,7 +25,6 @@ extern P8PObj g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 
 int ochu_dance_scene_init(void)
 {
@@ -46,7 +45,7 @@ int ochu_dance_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     ctx = &g_caster_particle;
-    particle_mgr_start(mgr, ctx, 0.75f, 1, 27, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.75f, 27, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 3);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] -= 8.0f;
@@ -61,7 +60,7 @@ int ochu_dance_scene_init(void)
         effect_target_get_pos(i, pos1, 0);
         pos1[1] = 0.0f;
         vec3_dir_to_pitch_yaw(vec, pos1, pos0);
-        particle_mgr_start(mgr, ctx, 0.2f, 0, (int)(vec3_distance(pos0, pos1) * 0.8f), 0, particle_apply_damage);
+        particle_mgr_start(mgr, ctx, 0, 0.2f, (int)(vec3_distance(pos0, pos1) * 0.8f), 0, particle_apply_damage);
         effect_target_get_pos(i, ctx->trans.f, 1);
         ctx->rot.v.y = vec[1];
         ctx->param.chr = effect_target_get_chr_id(i);

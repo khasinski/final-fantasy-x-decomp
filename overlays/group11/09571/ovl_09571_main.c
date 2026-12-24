@@ -33,7 +33,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 extern int effect_debug_log(char *, ...);
-extern int effect_debug_error(char *, ...);
+extern void effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(TtRing *, TtEnt *, int);
 extern int timed_effect_ring_update(TtRing *);
 extern int timed_effect_ring_end_quiet(TtRing *);

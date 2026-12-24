@@ -6,7 +6,7 @@ extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
 void effect_target_set_damage_motion(int a0, int a1);
-extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern ParticleModel *particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
 void effect_color_flash_start(ColorTrack *a0, int a1);
 void effect_screen_blur_start(BlurTrack *a0, int a1);
 void effect_screen_shake_start(ParticleShake *a0, int a1);
@@ -57,7 +57,7 @@ void hellfire_ground_burst_start(void)
     sh->curve[0][2] = 0;
 
     s = &w->sourceModel;
-    particle_mgr_start(g_particle_mgr, s, 5, 0, 0, 0, 0.15f);
+    particle_mgr_start(g_particle_mgr, s, 5, 0.15f, 0, 0, 0);
     {
         float *p = s->position;
         copy_vec(p, w->ground);
@@ -67,7 +67,7 @@ void hellfire_ground_burst_start(void)
     }
 
     s = &w->groundModel;
-    particle_mgr_start(g_particle_mgr, s, 4, 0, 0, 0, 0.5f);
+    particle_mgr_start(g_particle_mgr, s, 4, 0.5f, 0, 0, 0);
     {
         float *p = s->position;
         MMI_COPY_VEC_A3(p, w->ground);

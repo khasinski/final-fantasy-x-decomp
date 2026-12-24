@@ -27,7 +27,6 @@ extern void meteor_strike_attach_bone92_cb(P8PObj *);
 extern void meteor_strike_emit_sparks_cb(ParticleProjectile *);
 extern u8 effect_apply_damage_all[];
 
-extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void particle_projectile_start(void *, int, float);
 
 static inline void copy_vec(void *dst, void *src)

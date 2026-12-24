@@ -9,7 +9,7 @@ extern double fabs(double);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(s32 *, float *);
 extern int effect_debug_screen_print(char *, ...);
-extern void effect_debug_emit_line_xyz(s32, s32, s32, s32, s32, s32, unsigned long);
+extern void effect_debug_emit_line_xyz(u32, u32, u32, u32, u32, u32, unsigned long);
 
 #define print_vec(fmt, name, v) effect_debug_screen_print((fmt), (name), (v)[0], (v)[1], (v)[2], (v)[3])
 

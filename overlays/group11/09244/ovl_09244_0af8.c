@@ -13,7 +13,6 @@ extern P8CharacterPath g_caster_paths[2];
 extern u8 g_particle_mgr[];
 
 
-void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
 
 void blades_main_task(P8Task *t)
 {
@@ -26,7 +25,7 @@ void blades_main_task(P8Task *t)
         if (g_caster_paths[0].flags & P8_PATH_COMPLETE) {
             P8CharacterPath *s = &g_caster_paths[1];
             MsGetChrBtlPos(effect_target_get_chr_id(-1), &v.x);
-            effect_chr_path_start(s, -1, &v, 0x18, 0.5f, 0.75f, 0.99f);
+            effect_chr_path_start(s, -1, &v, 0.5f, 0.75f, 0.99f, 0x18);
             s->motion.done = 1;
             s->delay = 0x28;
             g_return_started = 1;

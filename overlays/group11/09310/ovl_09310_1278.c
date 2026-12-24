@@ -27,7 +27,6 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void blender_main_task(P8Task *);
 extern void blender_emit_sparks_step(P8Task *);
 extern void blender_build_caster_mdc(void);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_apply_damage_all(P8PObj *);
 
 static inline float wrap_angle(float v)
@@ -62,7 +61,7 @@ int blender_scene_init(void)
     w7170->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
     particle_mgr_init(w7170, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     w = &g_caster_particle;
-    particle_mgr_start(w7170, w, 0, 0x76, 0x25, effect_apply_damage_all, 0.2f);
+    particle_mgr_start(w7170, w, 0, 0.2f, 0x76, 0x25, effect_apply_damage_all);
 
     effect_target_get_pos(-1, w->trans.f, 0);
     w->rot.f[0] = 0.5235988f;

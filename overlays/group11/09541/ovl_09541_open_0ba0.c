@@ -13,7 +13,7 @@ extern int g_effect_id;
 extern u8 g_particle_heap_mgr[];
 extern char g_msg_effect_terminate_time[];
 
-extern int effect_debug_log(const char *, int);
+extern int effect_debug_log(const char *, ...);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 int bevelle_transform_update(void)

@@ -10,7 +10,6 @@ extern ParticleScene9351 *g_scene_work;
 extern u8 g_particle_mgr[];
 extern void particle_model_track_caster_bone(ParticleModel *);
 
-extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void hellfire_hand_flames_start(void)
@@ -18,12 +17,12 @@ void hellfire_hand_flames_start(void)
     ParticleScene9351 *g = g_scene_work;
     ParticleModel *it = &g->items[8];
 
-    particle_mgr_start(g_particle_mgr, it, 11, 0, 0, 0, 0.05f);
+    particle_mgr_start(g_particle_mgr, it, 11, 0.05f, 0, 0, 0);
     it->arg.value = 0x11;
     it->update = particle_model_track_caster_bone;
 
     it = &g->items[9];
-    particle_mgr_start(g_particle_mgr, it, 11, 0, 0, 0, 0.05f);
+    particle_mgr_start(g_particle_mgr, it, 11, 0.05f, 0, 0, 0);
     BindSecondBeamModel(it, particle_model_track_caster_bone);
 }
 

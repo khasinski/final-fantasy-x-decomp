@@ -20,7 +20,8 @@ void TkInitPadStub(void) {
 void TkSyncVStub(void) {
 }
 
-void TkRestartSyncH(int v) {
+int TkRestartSyncH(int v) {
+    NO_RESULT;
 }
 
 void TkFlushSyncH(int v) {

@@ -8,7 +8,6 @@ extern u8 g_particle_mgr_cfg1;
 extern u8 g_particle_mgr_cfg2;
 extern PartScene9348 *g_scene_work;
 
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 
 void ifrit_summon_spawn_rising_sparks(void) {
     float mat0[16];
@@ -98,7 +97,7 @@ void ifrit_summon_ascent_step(void) {
 void ifrit_summon_pillar_flame_start(void) {
     PartScene9348 *s = g_scene_work;
     P8PObj *obj = &s->parts.objects[6];
-    particle_mgr_start(&g_particle_mgr_cfg2, obj, 1, 0, 0, 0, 0.055f);
+    particle_mgr_start(&g_particle_mgr_cfg2, obj, 1, 0.055f, 0, 0, 0);
     copy_vec(obj->trans.f, s->vec1560);
     obj->rot.v.y = s->f1840;
     obj->trans.f[1] += 20.0f;

@@ -41,7 +41,6 @@ extern Ovl09320Ctx g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_motion_particles_done_task(P8Task *);
 extern void sonic_tail_attach_bone77_cb(u8 *);
 extern void sonic_tail_strip_fade_task(P8Task *);
@@ -61,7 +60,7 @@ int sonic_tail_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = &g_caster_particle;
-    particle_mgr_start(mgr, ctx, 1, 0x16, 0, 0, 0.15f);
+    particle_mgr_start(mgr, ctx, 1, 0.15f, 0x16, 0, 0);
     effect_target_get_pos(-1, ctx->fD0, 0);
     ctx->fC4 = effect_target_get_yaw(-1);
     ctx->w104 = (void *)sonic_tail_attach_bone77_cb;
@@ -71,7 +70,7 @@ int sonic_tail_scene_init(void)
 
     ctx = g_target_particles;
     for (i = 0; i < g_targets.cnt; i++, ctx++) {
-        particle_mgr_start(mgr, ctx, 0, 0x2E, 0, effect_apply_damage_all, 0.1f);
+        particle_mgr_start(mgr, ctx, 0, 0.1f, 0x2E, 0, effect_apply_damage_all);
         effect_target_get_pos(i, ctx->fD0, 1);
         vec3_dir_to_pitch_yaw(vec, ctx->fD0, g_caster_particle.fD0);
         ctx->fC4 = vec[1];

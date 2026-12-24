@@ -33,24 +33,6 @@ VU0_CHECK_OFFSET(ScriptSub, pos, offsetof(ScriptSub, params) + 0x60);
 #define OPF_SQRT(r, x) ((r) = vu0m_sqrt(x))
 #endif
 
-/* dst.xyz = start.xyz + (end.xyz - start.xyz) * factor.x / 256. The fourth lane of dst belongs to the script and is not written.
- * DEBT(REG): clobbers beyond the text: $3 (opf_rel, opf_rel2) */
-#if VU0_ASM
-#define OPF_LERP_POS(dst, factor, start, end) \
-    __asm__ volatile("lui $2, 0x3b80\n\tlqc2 $vf20, 0(%0)\n\tlqc2 $vf22, 0(%2)\n\tlqc2 $vf23, 0(%3)\n\tqmtc2.ni $2, $vf31\n\t" \
-                     "vsub.xyz $vf30, $vf23, $vf22\n\tvmulx.xyz $vf30, $vf30, $vf20x\n\tvmulx.xyz $vf30, $vf30, $vf31x\n\t" \
-                     "vadd.xyz $vf30, $vf30, $vf22\n\tqmfc2.ni $2, $vf30\n\tsd $2, 0(%1)\n\tpextuw $2, $0, $2\n\tsw $2, 8(%1)" \
-                     : : "r"(factor), "r"(dst), "r"(start), "r"(end) : "$2", "$3", "memory")
-#else
-static inline void OPF_LERP_POS(float *dst, const float *factor, const float *start, const float *end)
-{
-    Vu0Vec from = vu0m_load(start), d = vu0m_subv(vu0m_load(end), from, 3);
-
-    d = vu0m_addv(vu0m_scalev(vu0m_scalev(d, factor[0], 3), 1.0f / 256.0f, 3), from, 3);
-    __builtin_memcpy(dst, &d, 12);
-}
-#endif
-
 /* The x, y and z of a vector q in a 128-bit variable: OPF_STORE_XY stores the first two at base + offset (a constant),
  * OPF_GET_Z gives the bits of the third (_APART: in another register than q). The compiler cannot take a part of such a variable in C. */
 #if VU0_ASM

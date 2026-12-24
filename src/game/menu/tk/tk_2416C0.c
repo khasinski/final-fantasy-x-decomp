@@ -5,6 +5,17 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/menu_packet.h"
+#include "ffx/gs_values.h"
+#include "ffx/gs_prim.h"
+#include "ffx/menu_screens.h"
+
+enum {
+    PRIM_ANTIALIASED = 0x80,
+    PRIM_LINE_SMOOTH = GS_PRIM_LINE | GS_PRIM_GOURAUD | GS_PRIM_BLEND | PRIM_ANTIALIASED | GS_PRIM_UV,
+    PRIM_LINE_STRIP_SMOOTH = GS_PRIM_LINE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | PRIM_ANTIALIASED | GS_PRIM_UV,
+    PRIM_QUAD = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_UV
+};
 
 float acosf(float a);
 
@@ -14,14 +25,14 @@ void Math_SemicircleTable(s16 *out, int count, int scale)
     s16 *first = out;
 
     for (i = 0; i < count; i++, out++) {
-        float x = ((float)i * 2.0f - ((float)count - 1.0f)) / ((float)count - 1.0f);
-        if (x > 1.0f) {
-            x = 1.0f;
+        float cosine = ((float)i * 2.0f - ((float)count - 1.0f)) / ((float)count - 1.0f);
+        if (cosine > 1.0f) {
+            cosine = 1.0f;
         }
-        if (x < -1.0f) {
-            x = -1.0f;
+        if (cosine < -1.0f) {
+            cosine = -1.0f;
         }
-        *out = (s16)(sinf(acosf(x)) * (float)scale * 16.0f);
+        *out = (s16)(sinf(acosf(cosine)) * (float)scale * 16.0f);
     }
     first[0] = 0;
     first[count - 1] = 0;
@@ -39,75 +50,75 @@ typedef struct TkBoxParam {
     s16 *curve; /* width of the bulge in every line, in 1/16 pixel */
 } TkBoxParam;
 
-static inline u64 *draw_hline(u64 *p, int x, int y, int w, u32 color0, u32 color1)
+static inline u64 *draw_hline(u64 *packet, int x, int y, int w, u32 color0, u32 color1)
 {
     int right = x + w;
-    p[0] = 0x6400000000000001ULL;
-    p[1] = 0xF51510ULL;
-    p[2] = 0x1C9;
-    p[3] = color0;
-    p[4] = x | ((long)y << 16);
-    p[5] = color1;
-    p[6] = right | ((long)y << 16);
-    p[7] = 0;
-    return p + 8;
+    packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 6);
+    packet[1] = MENU_REGS_LINE;
+    packet[2] = PRIM_LINE_SMOOTH;
+    packet[3] = color0;
+    packet[4] = x | ((long)y << 16);
+    packet[5] = color1;
+    packet[6] = right | ((long)y << 16);
+    packet[7] = 0;
+    return packet + 8;
 }
 
-static inline u64 *draw_strip_r(u64 *p, int x, int y, int h, u16 *curve, u32 color, int offset)
+static inline u64 *draw_strip_r(u64 *packet, int x, int y, int rows, u16 *curve, u32 color, int offset)
 {
-    u64 *q;
+    u64 *out;
     int i;
 
-    p[0] = 0x2400000000000001ULL;
-    p[1] = 0x10;
-    p[2] = 0x1CA;
-    p[3] = color;
-    p[4] = 0x1400000000008000ULL | h;
-    p[5] = 5;
-    q = p + 6;
-    for (i = 0; i < h; curve++, y += 16, i++) {
-        *q++ = (x + *curve + offset) | ((long)y << 16);
+    packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 2);
+    packet[1] = GIF_REGS2(GIF_REG_PRIM, GIF_REG_RGBAQ);
+    packet[2] = PRIM_LINE_STRIP_SMOOTH;
+    packet[3] = color;
+    packet[4] = SCE_GIF_SET_TAG(0, 1, 0, 0, 1, 1) | rows;
+    packet[5] = GIF_REG_XYZ2;
+    out = packet + 6;
+    for (i = 0; i < rows; curve++, y += 16, i++) {
+        *out++ = (x + *curve + offset) | ((long)y << 16);
     }
-    if (h & 1) {
-        *q++ = 0;
+    if (rows & 1) {
+        *out++ = 0;
     }
-    return q;
+    return out;
 }
 
-static inline u64 *draw_strip_l(u64 *p, int x, int y, int h, u16 *curve, u32 color, int offset)
+static inline u64 *draw_strip_l(u64 *packet, int x, int y, int rows, u16 *curve, u32 color, int offset)
 {
-    u64 *q;
+    u64 *out;
     int i;
 
-    p[0] = 0x2400000000000001ULL;
-    p[1] = 0x10;
-    p[2] = 0x1CA;
-    p[3] = color;
-    p[4] = 0x1400000000008000ULL | h;
-    p[5] = 5;
-    q = p + 6;
-    for (i = 0; i < h; curve++, y += 16, i++) {
-        *q++ = (x - *curve + offset) | ((long)y << 16);
+    packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 2);
+    packet[1] = GIF_REGS2(GIF_REG_PRIM, GIF_REG_RGBAQ);
+    packet[2] = PRIM_LINE_STRIP_SMOOTH;
+    packet[3] = color;
+    packet[4] = SCE_GIF_SET_TAG(0, 1, 0, 0, 1, 1) | rows;
+    packet[5] = GIF_REG_XYZ2;
+    out = packet + 6;
+    for (i = 0; i < rows; curve++, y += 16, i++) {
+        *out++ = (x - *curve + offset) | ((long)y << 16);
     }
-    if (h & 1) {
-        *q++ = 0;
+    if (rows & 1) {
+        *out++ = 0;
     }
-    return q;
+    return out;
 }
 
-static inline u64 *draw_box(u64 *p, int x0, int y0, int x1, int y1, u32 colorLeft, u32 colorRight)
+static inline u64 *draw_box(u64 *packet, int x0, int y0, int x1, int y1, u32 colorLeft, u32 colorRight)
 {
-    p[0] = 0x8400000000000001ULL;
-    p[1] = 0xF5515510ULL;
-    p[2] = 0x14C;
-    p[3] = colorLeft;
-    p[4] = x0 | ((long)y0 << 16);
-    p[5] = x0 | ((long)y1 << 16);
-    p[6] = colorRight;
-    p[7] = x1 | ((long)y0 << 16);
-    p[8] = x1 | ((long)y1 << 16);
-    p[9] = 0;
-    return p + 10;
+    packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 8);
+    packet[1] = MENU_REGS_BOX;
+    packet[2] = PRIM_QUAD;
+    packet[3] = colorLeft;
+    packet[4] = x0 | ((long)y0 << 16);
+    packet[5] = x0 | ((long)y1 << 16);
+    packet[6] = colorRight;
+    packet[7] = x1 | ((long)y0 << 16);
+    packet[8] = x1 | ((long)y1 << 16);
+    packet[9] = 0;
+    return packet + 10;
 }
 
 #define CURVED_BOX_RIGHT 1
@@ -115,11 +126,11 @@ static inline u64 *draw_box(u64 *p, int x0, int y0, int x1, int y1, u32 colorLef
 
 GsAdPacket *MenuDraw_CurvedBox(GsAdPacket *packet, int flags, TkBoxParam *box)
 {
-    u64 *p = (u64 *)packet;
+    u64 *cur = (u64 *)packet;
     int x0 = box->x;
     int x1 = (x0 + box->w) * 16;
-    int h = box->h;
-    int yy = box->y;
+    int rows = box->h;
+    int lineY = box->y;
     u32 edgeLeft = box->edgeLeft;
     u32 fillLeft = box->fillLeft;
     u32 edgeRight = box->edgeRight;
@@ -128,63 +139,63 @@ GsAdPacket *MenuDraw_CurvedBox(GsAdPacket *packet, int flags, TkBoxParam *box)
     int y1;
     int i;
     int y0;
-    s16 *ap;
+    s16 *bulge;
     u64 *last;
 
-    yy *= 16;
-    yy += 0x7300;
-    ap = curve;
-    y1 = yy + (h - 1) * 16;
-    x1 += 0x6FF0;
+    lineY *= 16;
+    lineY += MENU_ORIGIN_Y * 16;
+    bulge = curve;
+    y1 = lineY + (rows - 1) * 16;
+    x1 += MENU_ORIGIN_X * 16 - 16;
     x0 *= 16;
-    x0 += 0x7000;
+    x0 += MENU_ORIGIN_X * 16;
 
-    p = draw_box(p, x0, yy, x1 + 16, y1 + 16, fillLeft, fillRight);
-    y0 = yy;
+    cur = draw_box(cur, x0, lineY, x1 + 16, y1 + 16, fillLeft, fillRight);
+    y0 = lineY;
 
     if (flags & CURVED_BOX_RIGHT) {
-        for (i = 0; i < h; i++, ap++, yy += 16) {
-            p = draw_hline(p, x1, yy, *ap + 16, fillRight, fillRight);
+        for (i = 0; i < rows; i++, bulge++, lineY += 16) {
+            cur = draw_hline(cur, x1, lineY, *bulge + 16, fillRight, fillRight);
         }
-        yy = y0;
-        ap = curve;
-        p = draw_strip_r(p, x1, yy, h, (u16 *)curve, edgeRight, -7);
-        p = draw_strip_r(p, x1, yy, h, (u16 *)curve, edgeRight, 0);
-        p = draw_strip_r(p, x1, yy, h, (u16 *)curve, edgeRight, 7);
+        lineY = y0;
+        bulge = curve;
+        cur = draw_strip_r(cur, x1, lineY, rows, (u16 *)curve, edgeRight, -7);
+        cur = draw_strip_r(cur, x1, lineY, rows, (u16 *)curve, edgeRight, 0);
+        cur = draw_strip_r(cur, x1, lineY, rows, (u16 *)curve, edgeRight, 7);
     }
 
     if (flags & CURVED_BOX_LEFT) {
-        for (i = 0; i < h; i++, ap++, yy += 16) {
-            p = draw_hline(p, x0, yy, -*ap - 16, fillLeft, fillLeft);
+        for (i = 0; i < rows; i++, bulge++, lineY += 16) {
+            cur = draw_hline(cur, x0, lineY, -*bulge - 16, fillLeft, fillLeft);
         }
-        p = draw_strip_l(p, x0, y0, h, (u16 *)curve, edgeLeft, -7);
-        p = draw_strip_l(p, x0, y0, h, (u16 *)curve, edgeLeft, 0);
-        p = draw_strip_l(p, x0, y0, h, (u16 *)curve, edgeLeft, 7);
+        cur = draw_strip_l(cur, x0, y0, rows, (u16 *)curve, edgeLeft, -7);
+        cur = draw_strip_l(cur, x0, y0, rows, (u16 *)curve, edgeLeft, 0);
+        cur = draw_strip_l(cur, x0, y0, rows, (u16 *)curve, edgeLeft, 7);
     }
 
-    yy = y0;
-    p = draw_hline(p, x0, yy, (x1 - x0) + 16, edgeLeft, edgeRight);
-    last = p;
-    p = draw_hline(p, x0, y1, (x1 - x0) + 16, edgeLeft, edgeRight);
+    lineY = y0;
+    cur = draw_hline(cur, x0, lineY, (x1 - x0) + 16, edgeLeft, edgeRight);
+    last = cur;
+    cur = draw_hline(cur, x0, y1, (x1 - x0) + 16, edgeLeft, edgeRight);
     *last |= 0x8000;
-    return (GsAdPacket *)p;
+    return (GsAdPacket *)cur;
 }
-u64 *MenuDraw_Line(u64 *p, int x, int y, int w, u32 color0, u32 color1)
+u64 *MenuDraw_Line(u64 *packet, int x, int y, int w, u32 color0, u32 color1)
 {
     int right;
 
-    x = x * 16 + 0x7000;
+    x = x * 16 + MENU_ORIGIN_X * 16;
     right = x + w * 16;
-    y = y * 16 + 0x7300;
-    p[0] = 0x6400000000008001;
-    p[1] = 0xF51510;
-    p[2] = 0x1C9;
-    p[3] = color0;
-    p[4] = x | ((long)y << 16);
-    p[5] = color1;
-    p[6] = right | ((long)y << 16);
-    p[7] = 0;
-    return p + 8;
+    y = y * 16 + MENU_ORIGIN_Y * 16;
+    packet[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
+    packet[1] = MENU_REGS_LINE;
+    packet[2] = PRIM_LINE_SMOOTH;
+    packet[3] = color0;
+    packet[4] = x | ((long)y << 16);
+    packet[5] = color1;
+    packet[6] = right | ((long)y << 16);
+    packet[7] = 0;
+    return packet + 8;
 }
 
 void *TkMenuGetBuildDateStringA(void) {

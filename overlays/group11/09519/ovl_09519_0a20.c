@@ -18,7 +18,7 @@ extern P8SoundFollower g_caster_sound_follower;
 extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
@@ -42,7 +42,7 @@ int sin_gravija_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = g_gravija_particle;
-    particle_mgr_start(mgr, ctx, 0, 60, 0.35f, 130, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.35f, 60, 130, effect_apply_damage_all);
     ctx->offset.v.z = -70.0f;
     ctx->rot.v.y = effect_target_get_yaw(-1);
     obj = &g_caster_sound_follower;

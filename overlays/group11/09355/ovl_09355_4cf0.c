@@ -13,8 +13,10 @@ static inline void copy_vec(P8Point *dst, P8Point *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void effect_chr_path_start(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12, float f13, float f14)
+void effect_chr_path_start(void *pathArg, int a1, void *destArg, float f12, float f13, float f14, int a3)
 {
+    P8CharacterPath *a0 = pathArg;
+    P8Point *a2 = destArg;
     P8Point v00;
     P8Point v10;
     int id;

@@ -16,7 +16,6 @@ extern P8PObj g_caster_particle[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 int sonic_wave_scene_init(void)
 {
@@ -35,7 +34,7 @@ int sonic_wave_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = g_caster_particle;
-    particle_mgr_start(mgr, ctx, 0, 4, 2.0f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 2.0f, 4, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 1);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] -= 3.0f;
@@ -47,7 +46,7 @@ int sonic_wave_scene_init(void)
 
     ctx = g_target_particles;
     for (i = 0; i < g_targets.count; i++, ctx++) {
-        particle_mgr_start(mgr, ctx, 1, 0x13, 1.5f, 0, effect_apply_damage_all);
+        particle_mgr_start(mgr, ctx, 1, 1.5f, 0x13, 0, effect_apply_damage_all);
         effect_target_get_pos(i, ctx->trans.f, 1);
         vec3_dir_to_pitch_yaw(v0, ctx->trans.f, v1);
         {

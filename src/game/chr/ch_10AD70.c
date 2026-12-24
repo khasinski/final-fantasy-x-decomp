@@ -937,7 +937,7 @@ void Ch_SysDrawSetSituation(int v)
     g_ChrDrawSituation = v;
 }
 
-void Ch_DrawSetSituation(Chr *chr, s8 v)
+void Ch_DrawSetSituation(Chr *chr, int v)
 {
     chr->drawSituation = v;
 }

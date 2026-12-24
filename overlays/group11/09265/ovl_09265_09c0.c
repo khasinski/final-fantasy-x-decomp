@@ -13,7 +13,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_particles[];
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 int elixir_scene_init(void)
 {
@@ -29,7 +28,7 @@ int elixir_scene_init(void)
     for (i = 0; i < g_ovl_hdr.count; i++) {
         P8PObj *ctx = &g_target_particles[i];
         u8 *q;
-        particle_mgr_start(mgr, ctx, 0, delay, 0.2f, 5, particle_apply_damage);
+        particle_mgr_start(mgr, ctx, 0, 0.2f, delay, 5, particle_apply_damage);
         delay += 15;
         effect_target_get_pos(i, &ctx->trans.v.x, 5);
         ctx->param.chr = effect_target_get_chr_id(i);

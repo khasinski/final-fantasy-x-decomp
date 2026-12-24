@@ -10,7 +10,7 @@ extern void zanmato_ribbon_init(DelayedRibbon *);
 extern void *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 extern P8PObj *particle_obj_pool_alloc(void);
-extern void effect_target_get_bone_pos(int, u32, int, void *);
+extern void effect_target_get_bone_pos(int, int, void *, void *);
 extern float effect_target_get_ground_y(int);
 extern void *effect_target_get_handle(int);
 struct Chr;
@@ -51,7 +51,7 @@ void zanmato_footstep_dust_cb(void *unused, int foot)
         P8PObj *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
-            particle_mgr_start(g_particle_mgr, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
+            particle_mgr_start(g_particle_mgr, obj, 4, (r + 0.5f) * 0.01f, 0, 0, 0);
             effect_target_get_bone_pos(-1, g_footstep_bones[foot], 0, obj->trans.f);
             obj->rot.v.y = scene->heading;
             obj->trans.v.y = effect_target_get_ground_y(-1);
@@ -76,7 +76,7 @@ void zanmato_blade_drag_spark_cb(EffectScript *script)
         P8PObj *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
-            particle_mgr_start(g_particle_mgr, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
+            particle_mgr_start(g_particle_mgr, obj, 3, (r + 0.5f) * 0.015f, 0, 0, 0);
             zanmato_get_blade_tip_pos(obj->trans.f);
             obj->rot.v.y = scene->heading;
             obj->trans.v.y = effect_target_get_ground_y(-1);

@@ -4,7 +4,7 @@
 extern P8PppMgr g_particle_mgr;
 extern Scene9642 *g_scene_work;
 
-extern void particle_mgr_free(void *, void *);
+extern int particle_mgr_free(void *, void *);
 
 void shiva_summon_short_cloak_drop_start(void)
 {

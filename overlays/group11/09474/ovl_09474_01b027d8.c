@@ -36,7 +36,7 @@ void yojimbo_summon_portal_open_start(void) {
 
     /* Plain float arrays: the members of the P8Vec union would change the order of the stores. */
     portal = (ParticlePoseView *)&s->particles[8];
-    particle_mgr_start(&g_particle_mgr, portal, 8, 0, 0, 0, 0.01f);
+    particle_mgr_start(&g_particle_mgr, portal, 8, 0.01f, 0, 0, 0);
     copy_vec(portal->translation, s->origin.f);
     portal->rotation[0] = -1.5707964f;
     portal->rotation[1] = s->yaw;

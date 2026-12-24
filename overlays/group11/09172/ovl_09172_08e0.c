@@ -18,7 +18,7 @@ extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_height_scale(int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_chr_id(int);
@@ -48,7 +48,7 @@ int protect_scene_init(void)
         float s = effect_target_get_height_scale(i) * 0.12f;
         P8PObj *ctx = &g_target_particles[i];
         u8 *q;
-        particle_mgr_start(mgr, ctx, 0, delay, s, 20, particle_apply_damage);
+        particle_mgr_start(mgr, ctx, 0, s, delay, 20, particle_apply_damage);
         delay += 15;
         effect_target_get_pos(i, &ctx->trans.v.x, 5);
         ctx->rot.v.y = effect_target_get_yaw(i);

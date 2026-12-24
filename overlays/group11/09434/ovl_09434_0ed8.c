@@ -11,7 +11,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern int effect_target_set_gravity(int, int);
 extern float vec3_distance_xz(void *, void *);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
@@ -64,7 +64,7 @@ void spiral_cut_leap_start(void)
         int k = 28;
         for (i = 0; i < 4; i++, obj++, k += 2) {
             float spd = (op_random(0.2f) + 1.0f) * 0.075f;
-            particle_mgr_start(g_mgr, obj, 2, k, 0, 0, spd);
+            particle_mgr_start(g_mgr, obj, 2, spd, k, 0, 0);
             obj->on_tick = spiral_cut_align_bone3_once;
             obj->mode = 2;
         }
@@ -125,7 +125,7 @@ void spiral_cut_impact_start(void)
         tbl = g_impact_miss_sound_cmds;
     }
     obj = &w->parts[idx];
-    particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
+    particle_mgr_start(g_mgr, obj, idx, 0.15f, 0, 2, effect_apply_damage_all);
     effect_target_get_pos(0, obj->trans.f, 6);
     obj->rot.v.y = w->yaw;
     if (MsGetBattleScene() == 0x018B0046) {

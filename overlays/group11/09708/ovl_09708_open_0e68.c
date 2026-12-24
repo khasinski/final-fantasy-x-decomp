@@ -10,22 +10,15 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void lake_build_surface_mtx_bone3(void *out, struct Chr *a1, float f0, float f1)
-{
-    float m0[4][4];
-    float m1[4][4];
-    float m2[4][4];
-    float v0[4];
-
-    chr_get_elem_mtx_normalized(a1, 3, m1);
-    sceVu0CopyVector(v0, m1[1]);
-    v0[1] = 0.0f;
-    mtx_look_dir(m0, v0);
-    sceVu0CopyVector(m0[3], m1[3]);
-    m0[3][1] = f0;
-    mtx_make_scale_uniform(m2, f1);
-    sceVu0MulMatrix(out, m0, m2);
-}
+#define SHARED_FN lake_build_surface_mtx_bone3
+#define SHARED_S1 chr_get_elem_mtx_normalized
+#define SHARED_S2 mtx_look_dir
+#define SHARED_S3 mtx_make_scale_uniform
+#include "shared/func_01B00D60_09089.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
+#undef SHARED_S2
+#undef SHARED_S3
 
 int macalania_spring1_dive_init(Slot80 *p)
 {

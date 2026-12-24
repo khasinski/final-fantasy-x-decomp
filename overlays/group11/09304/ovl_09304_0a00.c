@@ -23,7 +23,6 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_work_mem[];
 
 extern void spines_impact_cb(ParticleProjectile *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 extern void particle_projectile_start(void *, int, float);
 
@@ -49,7 +48,7 @@ int spines_scene_init(void)
 
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(mgr, &g_caster_particle, 1, 0x12, 0, 0, 0.12f);
+    particle_mgr_start(mgr, &g_caster_particle, 1, 0.12f, 0x12, 0, 0);
 
     vec = g_caster_particle_pos;
     effect_target_get_pos(-1, vec, 0);
@@ -78,7 +77,7 @@ int spines_scene_init(void)
     for (i = 0; i < 5; i++, proj++, tbl++) {
         s32 val = *tbl + 0x14;
 
-        particle_mgr_start(mgr, &proj->object, 2, val, 0, 0, 0.01f);
+        particle_mgr_start(mgr, &proj->object, 2, 0.01f, val, 0, 0);
         sceVu0CopyVector(proj->object.trans.f, vec);
 
         vec60[0] = op_random(1.0f);

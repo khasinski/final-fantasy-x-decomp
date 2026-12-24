@@ -5,7 +5,7 @@ typedef struct CameraKeyframe CameraKeyframe;
 extern CameraKeyframe *g_camera_keyframe;
 extern int g_camera_keyframe_frames, g_camera_keyframe_index;
 void scene_camera_frame_reset(void);
-void scene_camera_apply_keyframe(CameraKeyframe *);
+int scene_camera_apply_keyframe(CameraKeyframe *);
 
 void scene_camera_start_script(CameraKeyframe *script)
 {

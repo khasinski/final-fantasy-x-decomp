@@ -12,7 +12,7 @@ extern int effect_target_get_chr_id(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 
 void slice_dice_strike_start(TargetMotion_09435 *motion)
 {
@@ -44,7 +44,7 @@ void slice_dice_strike_start(TargetMotion_09435 *motion)
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     hit = motion->next - 1;
     effect = &motion->parts[hit];
-    particle_mgr_start(&g_particle_mgr, effect, 1, 3, 0, particle_apply_damage, scale);
+    particle_mgr_start(&g_particle_mgr, effect, 1, scale, 3, 0, particle_apply_damage);
     effect_target_get_pos(motion->targets[hit], effect->trans.f, 4);
     effect->rot.v.y = motion->initialRotation[1];
     effect->param.chr = effect_target_get_chr_id(motion->targets[hit]);

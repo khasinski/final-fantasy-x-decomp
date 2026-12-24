@@ -63,7 +63,7 @@ extern void mtx_scale_xyz(P8Mtx *, float);
 extern void effect_target_set_org_mtx_scale(s32, float);
 extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
 extern void particle_mgr_free(void *, void *);
-extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern s32 particle_mgr_start(void *, void *, s32, float, s32, s32, s32);
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_zoom_blur_start(ScreenProjection *, s32);
 

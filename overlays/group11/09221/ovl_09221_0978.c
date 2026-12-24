@@ -18,7 +18,6 @@ extern P8PObj g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 int ultrasonics_scene_init(void)
 {
@@ -36,7 +35,7 @@ int ultrasonics_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = &g_caster_particle;
-    particle_mgr_start(mgr, ctx, 0, 20, 0.04f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.04f, 20, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y += 3.0f;
@@ -48,11 +47,11 @@ int ultrasonics_scene_init(void)
     for (i = 0; i < g_ovl_hdr.count; i++) {
         float *pos2;
         ctx = &g_target_particles[i * 2];
-        particle_mgr_start(mgr, ctx, 1, 35, 0.15f, 0, effect_apply_damage_all);
+        particle_mgr_start(mgr, ctx, 1, 0.15f, 35, 0, effect_apply_damage_all);
         effect_target_get_pos(i, ctx->trans.f, 1);
         ctx->rot.v.y = effect_target_get_yaw(i);
         ctx++;
-        particle_mgr_start(mgr, ctx, 2, 35, 0.36f, 0, 0);
+        particle_mgr_start(mgr, ctx, 2, 0.36f, 35, 0, 0);
         pos2 = ctx->trans.f;
         effect_target_get_pos(i, pos2, 3);
         vec3_dir_to_pitch_yaw(rot, pos2, pos);

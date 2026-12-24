@@ -15,7 +15,6 @@ extern P8PObj g_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void gaze_attach_bone52_cb(P8PObj *);
 
 int gaze_scene_init(void)
@@ -35,7 +34,7 @@ int gaze_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = &g_particles[0];
     pos0 = &ctx->trans.v.x;
-    particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.4f, 0, 0, 0);
     effect_target_get_pos(-1, pos0, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->on_tick = gaze_attach_bone52_cb;
@@ -43,7 +42,7 @@ int gaze_scene_init(void)
     effect_sound_seq_init(p, res, g_caster_sound_cmds);
     ctx->attachment = p;
     ctx++;
-    particle_mgr_start(mgr, ctx, 1, 23, 0.1f, 0, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 1, 0.1f, 23, 0, effect_apply_damage_all);
     pos1 = &ctx->trans.v.x;
     effect_target_get_pos(0, pos1, 1);
     ctx->trans.v.y -= 2.0f;

@@ -7,7 +7,7 @@
 #include "p8_math.h"
 extern void desperado_blur_shake_reset(P8PObj *);
 
-extern void particle_mgr_start(void *, void *, s32, s32, s32, P8PObjFn, float);
+extern void *particle_mgr_start(void *, void *, s32, float, s32, s32, P8PObjFn);
 extern float vec3_distance(void *, void *);
 extern float effect_target_get_ground_y(s32);
 extern void particle_projectile_start(void *, s32, float);
@@ -32,7 +32,7 @@ void desperado_shot_task(P8Task *task)
 
     mgr = g_particle_mgr;
     obj = &shot->bullet.object;
-    particle_mgr_start(mgr, obj, 1, 0, 0, 0, 0.1f);
+    particle_mgr_start(mgr, obj, 1, 0.1f, 0, 0, 0);
     start = &obj->trans;
     desperado_get_muzzle_pos(start);
     {
@@ -63,7 +63,7 @@ void desperado_shot_task(P8Task *task)
     travel_frames = (s32)(vec3_distance(start, end) / 6.0f);
     {
         float rate = (op_random_p(0.25f) + 0.75f) * 0.1f;
-        particle_mgr_start(mgr, obj, 3, travel_frames, 0, desperado_blur_shake_reset, rate);
+        particle_mgr_start(mgr, obj, 3, rate, travel_frames, 0, desperado_blur_shake_reset);
     }
     MMI_COPY_VEC_A3(&obj->trans, shot->bullet.target);
 

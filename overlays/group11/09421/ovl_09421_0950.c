@@ -34,8 +34,8 @@ extern void effect_sound_seq_init(P8SoundSequence *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void animated_particle_pool_init(void *, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern void *animated_particle_pool_init(void *, int);
 
 int pollen_scene_init(void)
 {
@@ -54,7 +54,7 @@ int pollen_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    particle_mgr_start(mgr, &g_caster_particle, 0, 23, 0, 0, 0.15f);
+    particle_mgr_start(mgr, &g_caster_particle, 0, 0.15f, 23, 0, 0);
     effect_target_get_pos(-1, g_caster_particle.trans.f, 0);
     g_caster_particle.rot.v.y = effect_target_get_yaw(-1);
     g_caster_particle.trans.v.y -= 8.0f;
@@ -71,7 +71,7 @@ int pollen_scene_init(void)
         int delay = rand() % 10 + 163;
         P8SoundSequence *sound;
 
-        particle_mgr_start(mgr, &target->object, 1, delay, 0, particle_apply_damage, 0.15f);
+        particle_mgr_start(mgr, &target->object, 1, 0.15f, delay, 0, particle_apply_damage);
         effect_target_get_pos(i, pos, 1);
         target->object.rot.v.y = effect_target_get_yaw(i);
         target->object.param.chr = effect_target_get_chr_id(i);

@@ -28,8 +28,6 @@ extern u8 *g_ppp_packet_buf;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
-extern void effect_chr_path_start(P8CharacterPath *, int, P8Vec *, float, float, float, int);
 
 int bulldoze_scene_init(void)
 {

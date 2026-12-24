@@ -15,7 +15,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle[];
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_motion_particles_hide_caster_task(P8Task *);
 
 int hide_caster_short_scene_init(void)
@@ -30,7 +29,7 @@ int hide_caster_short_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = g_caster_particle;
-    particle_mgr_start(mgr, ctx, 0, 5, 0.1f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.1f, 5, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->trans.v.y -= 0.5f;
     ctx->rot.v.y = effect_target_get_yaw(-1);

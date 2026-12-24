@@ -32,7 +32,6 @@ extern void *g_ppp_packet_buf;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void thrown_item_arc_spark_task(P8Task *);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_apply_damage_all(P8PObj *);
 
 int thrown_item_arc_spark_scene_init(void)
@@ -58,7 +57,7 @@ int thrown_item_arc_spark_scene_init(void)
     ctx = g_particles;
     val = g_throw_delay_frames[idx];
 
-    particle_mgr_start(mgr, ctx, 0, val - 1, 0, 0, 0.12f);
+    particle_mgr_start(mgr, ctx, 0, 0.12f, val - 1, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     effect_sound_seq_init(p + 0x163000, g_ovl_res, g_thrown_item_sound_cmds);
@@ -66,7 +65,7 @@ int thrown_item_arc_spark_scene_init(void)
     effect_targets_get_center_pos(&v);
 
     ctx++;
-    particle_mgr_start(mgr, ctx, 1, val + 0x13, 0, (void *)effect_apply_damage_all, 0.9f);
+    particle_mgr_start(mgr, ctx, 1, 0.9f, val + 0x13, 0, (void *)effect_apply_damage_all);
     effect_target_get_pos(0, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(ctx->trans.f, &v);

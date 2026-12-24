@@ -37,7 +37,7 @@ extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern int particle_mgr_update(void *, void *);
 extern void vu0_env_tri_set_pkt_buf(void *);
 extern void vu0_env_tri_set_rot(float, float);
@@ -76,12 +76,12 @@ int blizzara_fury_scene_init(void)
 
         scale = op_random_p(scale) * scale + scale;
         if (effect_target_is_flying(id) == 0) {
-            particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, scale);
+            particle_mgr_start(mgr, ctx, 0, scale, delay, 20, particle_apply_damage);
             effect_target_get_pos(id, &ctx->trans.v.x, 7);
             ctx->slotCallbacks = g_ground_hit_slot_callbacks;
             ctx->trans.v.y -= 0.5f;
         } else {
-            particle_mgr_start(mgr, ctx, 1, delay, 20, particle_apply_damage, scale);
+            particle_mgr_start(mgr, ctx, 1, scale, delay, 20, particle_apply_damage);
             effect_target_get_pos(id, &ctx->trans.v.x, 5);
             ctx->slotCallbacks = g_flying_hit_slot_callbacks;
         }

@@ -29,7 +29,6 @@ extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern u8 g_bounce_particles[];
 
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void shape_projectile_launch_trail(Flight *);
 extern void doze_ball_impact_cb(Flight *);
 extern void shape_projectile_ground_impact_cb(Flight *);
@@ -70,7 +69,7 @@ s32 doze_ball_scene_init(void)
     vec3_add_rotated_offset(&v10, &v00, &v20);
 
     s4 = g_launch_particles;
-    particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
+    particle_mgr_start(ctx, s4, ARG_A2, 0.12f, 4, ARG_T0, 0);
     MMI_COPY_VEC_A3(&s4->trans, &v00);
     {
         s32 r = rand() % 5;
@@ -94,7 +93,7 @@ s32 doze_ball_scene_init(void)
         shape_projectile_launch_trail(s1);
         s1++;
         for (i = 0; i < 2; i++, s5 += 2, s1++) {
-            particle_mgr_start(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
+            particle_mgr_start(ctx, s4, ARG_A2, 0.12f, s5, ARG_T0, 0);
             MMI_COPY_VEC_A3(&s4->trans, &v00);
             s4->rot.v.y = f20;
             s4->trans.v.y += g_launch_y_offsets[rand() % 5];

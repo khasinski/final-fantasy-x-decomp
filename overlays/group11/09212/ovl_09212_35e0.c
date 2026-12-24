@@ -8,7 +8,6 @@
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_set_map_draw_group2(int a0);
 
 #define SHARED_FN bahamut_summon_landing_impact_start

@@ -6,6 +6,5 @@
 /* Shared extern declarations for overlay container 09394. */
 extern unsigned char g_particle_mgr[];
 extern unsigned char *g_caster_mdc;
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 #endif /* OVL_09394_EXTERNS_H */

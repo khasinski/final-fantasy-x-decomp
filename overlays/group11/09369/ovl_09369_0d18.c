@@ -21,7 +21,6 @@ extern P8PObj g_vanish_particle;
 extern unsigned char g_ovl_res[];
 
 extern void boss_flash_death_main_task(P8Task *);
-extern void particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
 void boss_flash_death_burst_task(P8Task *t) {
     unsigned char *mgr;

@@ -19,7 +19,6 @@ extern u8 g_camera_position_keys_1[];
 extern u8 g_camera_position_keys_2[];
 
 extern void effect_target_set_transparent(s32, s32, float);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
 extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 
@@ -81,7 +80,7 @@ void float_death_burst_start(void)
 {
     P8PObj *s0 = &g_burst_particle;
 
-    particle_mgr_start(&g_particle_mgr, s0, 0, 0, 8, float_death_fade_out_cb, 0.4f);
+    particle_mgr_start(&g_particle_mgr, s0, 0, 0.4f, 0, 8, float_death_fade_out_cb);
     effect_target_get_pos(-1, s0->trans.f, 1);
     s0->trans.f[1] += 5.0f;
 }

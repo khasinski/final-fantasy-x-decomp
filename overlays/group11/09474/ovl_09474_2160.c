@@ -14,7 +14,7 @@ void effect_motion_seq_end(P8Motion *seq, int motion);
 void effect_target_set_visible(int target, int visible);
 void effect_set_opponents_visible(int visible);
 void effect_camera_free(void);
-void particle_mgr_free_all(void *mgr);
+int particle_mgr_free_all(void *mgr);
 void op_et_notice3_origin_on(void);
 
 #define SCENE_CLEANUP yojimbo_summon_scene_cleanup

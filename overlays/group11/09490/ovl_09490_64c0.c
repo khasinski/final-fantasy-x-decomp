@@ -4,7 +4,7 @@
 extern signed char Ch_GetWaitMotion(void *);
 extern void Ch_MotionSetNextHokan(void *, s32);
 extern void Ch_ResetMotion(void *);
-extern int Ch_SetSequence(void *, s32);
+extern int Ch_SetSequence(void *, u32);
 extern void Ch_SetSysMotion(void *chr, int grp, int idx);
 extern s32 Ch_GetSeqFrame(void *);
 extern void effect_target_cloth_reset_with_norm(int);

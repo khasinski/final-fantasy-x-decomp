@@ -55,7 +55,7 @@ extern void EgoChrOvr_init(EgoChrOvrInit *);
 extern void EgoChrOvr_build_mdc(EgoChrOvrBuild *);
 extern void EgoChrOvr_enable(EgoChrOvr **);
 extern void EgoChrOvr_restore_chr(EgoChrOvr **);
-extern void EgoChrOvr_cleanup(EgoChrOvr **);
+extern int EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoChrMat_init(void *);
 
 /*

@@ -7,6 +7,7 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_queue.h"
 #include "ffx/globals.h"
+#include "ffx/menu_screens.h"
 
 
 
@@ -26,10 +27,10 @@ void TOBtlCtrlSimpleHelpMesNop(int index) {
 void TOBtlDrawSimpleHelpMes(int index)
 {
     if (g_TOBtlSimpleHelpMes[index].visible != 0) {
-        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
-        TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
-        TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
-        TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[index].font, g_TOBtlSimpleHelpMes[index].text, (0x200 - g_TOBtlSimpleHelpMes[index].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
+        TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_HELP_WINDOW, MENU_SHAPE_HELP_WINDOW_BAR, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_HELP_PLATE, MENU_SHAPE_HELP_PLATE_BAR, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
+        TOMkpShapeXY(MENU_SHAPE_HELP_LABEL, g_TOHelpWinX + 0x50, g_TOHelpWinY);
+        TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[index].font, g_TOBtlSimpleHelpMes[index].text, (MENU_SCREEN_W - g_TOBtlSimpleHelpMes[index].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
     }
 }
 

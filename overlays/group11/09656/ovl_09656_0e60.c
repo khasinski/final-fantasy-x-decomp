@@ -10,7 +10,7 @@ extern void effect_targets_init_battle(int id);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
-extern void effect_tex_clut_cue_range(void *a0, int a1, int a2);
+extern void effect_tex_clut_cue_range(void *a0, u16 a1, u16 a2);
 extern void effect_sound_cue_range(void *a0, int a1, int a2);
 
 int dark_hellfire_effect_init(int id)

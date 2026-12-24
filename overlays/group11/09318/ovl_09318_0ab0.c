@@ -18,7 +18,6 @@ extern P8PObj g_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void stone_gaze_attach_bone14_cb(P8PObj *);
 
 int stone_gaze_scene_init(void)

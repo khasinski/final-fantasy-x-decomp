@@ -12,7 +12,7 @@ void yojimbo_summon_staff_burst_start(void)
     P8PObj *burst = &w->particles[6];
     P8Vec *tip;
 
-    particle_mgr_start(&g_particle_mgr, burst, 6, 0, 0, 0, 0.0075f);
+    particle_mgr_start(&g_particle_mgr, burst, 6, 0.0075f, 0, 0, 0);
     tip = &w->particles[6].trans;
     copy_vec(tip, &w->origin);
     burst->rot.f[1] = w->yaw;

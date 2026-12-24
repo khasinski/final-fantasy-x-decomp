@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 extern float g_s3_move_y;
 extern int g_effect_frame;
-extern int g_yuna_chr;
+extern struct Chr *g_yuna_chr;
 extern char g_msg_s3_move_init[];
 
 

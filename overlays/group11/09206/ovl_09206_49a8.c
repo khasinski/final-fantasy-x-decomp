@@ -10,7 +10,6 @@ static inline void copy_vec(void *dst, void *src) {
 extern MeshEffect09206 *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 
 /* Spawn Shiva's cloak-burst particles, attach Shiva's prop matrix, and trigger flash plus zoom blur. */
 void shiva_summon_cloak_burst_start(void) {
@@ -18,13 +17,13 @@ void shiva_summon_cloak_burst_start(void) {
     P8PObj *part = &work->objects[4];
     float yawLeft, yawRight;
 
-    particle_mgr_start(&g_particle_mgr, part, 0, 0, 0, 0, 0.0007f);
+    particle_mgr_start(&g_particle_mgr, part, 0, 0.0007f, 0, 0, 0);
     copy_vec(part->trans.f, work->emissionPosition.f);
     *(part->rot.f + 1) = work->heading;
     *(part->trans.f + 1) -= 15.0f;
 
     part = &work->objects[5];
-    particle_mgr_start(&g_particle_mgr, part, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&g_particle_mgr, part, 0, 0.000525f, 0, 0, 0);
     copy_vec(part->trans.f, work->emissionPosition.f);
     yawLeft = work->heading + 0.785398185f;
     if (yawLeft > 3.14159274f) {
@@ -38,7 +37,7 @@ void shiva_summon_cloak_burst_start(void) {
     *(part->trans.f + 1) -= 15.0f;
 
     part++;
-    particle_mgr_start(&g_particle_mgr, part, 0, 0, 0, 0, 0.00035f);
+    particle_mgr_start(&g_particle_mgr, part, 0, 0.00035f, 0, 0, 0);
     copy_vec(part->trans.f, work->emissionPosition.f);
     yawRight = work->heading + -0.785398185f;
     if (yawRight > 3.14159274f) {

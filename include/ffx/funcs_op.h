@@ -474,7 +474,7 @@ void TkInitSyncV(void);
 void TkSetSyncH(s32 unused, u16 b, s32 c);
 void TkInitPadStub(void);
 void TkSyncVStub(void);
-void TkRestartSyncH(int v);
+int TkRestartSyncH(int v);
 void TkFlushSyncH(int v);
 s32 TkGetSyncH(s32 i);
 void TkInitWorkStub(void);

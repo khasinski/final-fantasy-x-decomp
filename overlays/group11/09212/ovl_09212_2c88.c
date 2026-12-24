@@ -7,7 +7,6 @@
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_target_set_transparent(int a0, int a1, float f0);
 
 #define SHARED_FN bahamut_summon_fade_ascent_emitters_step
@@ -27,7 +26,7 @@ void bahamut_summon_start_descent(void)
     u8 *s0 = s1 + 0x130;
     float ang;
 
-    particle_mgr_start(g_particle_mgr, s0, 1, 0, 0, 0, 0.25f);
+    particle_mgr_start(g_particle_mgr, s0, 1, 0.25f, 0, 0, 0);
     {
         u8 *dst = s1 + 0x200;
         u8 *src = s1 + 0xAC0;

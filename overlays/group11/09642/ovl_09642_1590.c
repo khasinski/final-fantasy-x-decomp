@@ -8,7 +8,7 @@ extern P8PppMgr g_particle_mgr;
 extern Scene9642 *g_scene_work;
 
 extern void effect_target_set_org_mtx(int, void *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_zoom_blur_start(Burst *, int);
 
@@ -19,13 +19,13 @@ void shiva_summon_short_cloak_burst_start(void)
     float yaw;
 
     emitter = &work->objects[4];
-    particle_mgr_start(&g_particle_mgr, emitter, 0, 0, 0, 0, 0.00069999998f);
+    particle_mgr_start(&g_particle_mgr, emitter, 0, 0.00069999998f, 0, 0, 0);
     copy_vec4_a3(&emitter->trans.v, &work->emissionPosition.v);
     emitter->rot.v.y = work->heading;
     emitter->trans.v.y -= 15.0f;
 
     emitter = &work->objects[5];
-    particle_mgr_start(&g_particle_mgr, emitter, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&g_particle_mgr, emitter, 0, 0.000525f, 0, 0, 0);
     copy_vec4_a3(&emitter->trans.v, &work->emissionPosition.v);
     {
         float heading = work->heading;
@@ -47,7 +47,7 @@ void shiva_summon_short_cloak_burst_start(void)
     }
 
     emitter++;
-    particle_mgr_start(&g_particle_mgr, emitter, 0, 0, 0, 0, 0.00034999999f);
+    particle_mgr_start(&g_particle_mgr, emitter, 0, 0.00034999999f, 0, 0, 0);
     copy_vec4_a3(&emitter->trans.v, &work->emissionPosition.v);
     yaw = work->heading + -0.785398185f;
     if (yaw > 3.14159274f) {

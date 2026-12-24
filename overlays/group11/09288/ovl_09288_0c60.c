@@ -15,7 +15,6 @@ extern u8 g_ppp_packet_mem_cfg0[];
 extern u8 g_particle_heap_mem_cfg1[];
 extern u8 g_ppp_packet_mem_cfg1[];
 
-extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 
 s32 boss_appear_scene_init(void)
 {
@@ -30,7 +29,7 @@ s32 boss_appear_scene_init(void)
     mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops_cfg0, g_particle_heap_bufs[0], 0x80000);
     sub = g_appear_particles;
-    particle_mgr_start(mgr, sub, 0, 0, 0, 0, 0.01f);
+    particle_mgr_start(mgr, sub, 0, 0.01f, 0, 0, 0);
     sub->trans.f[0] = -90.0f;
     sub->trans.f[1] = -159.3f;
     sub->trans.f[2] = 566.0f;
@@ -39,7 +38,7 @@ s32 boss_appear_scene_init(void)
     mgr->cfg = op_oef2_a_get((struct Oef2Hdr *)g_effect_oef2_data, OEF2_TABLE_PARTICLES, 1);
     sub++;
     particle_mgr_init(mgr, g_particle_prop_ops_cfg1, g_particle_heap_bufs[1], 0x80000);
-    particle_mgr_start(mgr, sub, 0, 0x8C, 0, 0, 0.09f);
+    particle_mgr_start(mgr, sub, 0, 0.09f, 0x8C, 0, 0);
     sub->trans.f[2] = 566.0f;
     sub->trans.f[0] = -90.0f;
     sub->trans.f[1] = -159.3f;

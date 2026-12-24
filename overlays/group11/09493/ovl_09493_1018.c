@@ -12,7 +12,7 @@ void energy_rain_uw_launch_start(void)
     EnergyRainWork *w = g_scene_work;
     P8PObj *launch = &w->particles[8];
 
-    particle_mgr_start(&g_particle_mgr, launch, 8, 0, 0, 0, 0.15f);
+    particle_mgr_start(&g_particle_mgr, launch, 8, 0.15f, 0, 0, 0);
     copy_vec(&launch->trans, &w->origin);
     launch->rot.f[1] = w->yaw;
     launch->trans.f[1] -= 2.0f;

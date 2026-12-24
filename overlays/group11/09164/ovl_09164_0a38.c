@@ -16,7 +16,7 @@ extern P8PObj g_target_particles[];
 extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -43,7 +43,7 @@ int esuna_scene_init(void)
         do {
             P8PObj *ctx = &g_target_particles[i];
             u8 *q;
-            particle_mgr_start(mgr, ctx, 0, delay, 0.2f, 20, particle_apply_damage);
+            particle_mgr_start(mgr, ctx, 0, 0.2f, delay, 20, particle_apply_damage);
             delay += 15;
             effect_target_get_pos(i, &ctx->trans.v.x, 7);
             ctx->trans.v.y -= 0.5f;

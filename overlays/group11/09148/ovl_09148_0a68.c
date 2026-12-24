@@ -16,7 +16,7 @@ extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int effect_target_get_model_id(int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_ground_y(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -49,7 +49,7 @@ int flare_scene_init(void)
         }
     }
     ctx = g_hit_particle;
-    particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 30, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.4f, 0, 30, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, mode);
     if (id == 4215 || id == 4440 || id == 4441 || id == 4442) {
         ctx->trans.v.y = effect_target_get_ground_y(-1);

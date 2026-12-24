@@ -67,7 +67,6 @@ typedef struct {
 extern Obj9397_D *g_scene_work;
 extern void particle_fade_out_60f_tick(Slot9397_D *);
 
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void mesh_draw_influence_spheres(struct Chr *, void *, void *, void *, void *, void *, int);
 
 void dissolve_death_arm_fade60_cb(Slot9397_D *a0)
@@ -81,7 +80,7 @@ void dissolve_death_pillar_burst_start(void)
     Obj9397_D *s0 = g_scene_work;
     ColorTrack *v0;
 
-    particle_mgr_start(g_particle_mgr, &s0->slot0, 0, 0, 500, dissolve_death_arm_fade60_cb, 0.3f);
+    particle_mgr_start(g_particle_mgr, &s0->slot0, 0, 0.3f, 0, 500, dissolve_death_arm_fade60_cb);
     P8CopyTaskVector(&s0->slot0.fD0, &s0->qE50);
     s0->slot0.fD4 -= 20.0f;
     s0->slot0.fC4 = s0->fE44;

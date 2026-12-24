@@ -5,8 +5,8 @@
 
 void **particle_mgr_get_shape_anim(void *mgr, int index);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
-void particle_mgr_free(void *mgr, void *particle);
-void particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+int particle_mgr_free(void *mgr, void *particle);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
@@ -35,13 +35,13 @@ void bahamut_summon_start_lit_descent(void)
     scene->set.enabled = 1;
     particle_mgr_free(g_particle_mgr, &scene->actors[1]);
     first = &scene->actors[6];
-    particle_mgr_start(g_particle_mgr, first, 6, 0, 0, 0, 0.3f);
+    particle_mgr_start(g_particle_mgr, first, 6, 0.3f, 0, 0, 0);
     MMI_COPY_VEC_A3(first->position, scene->origin);
     first->position[1] += -850.0f;
     first->rotation[1] = scene->set.yaw;
     first->scale[1] *= 1.5f;
     second = &scene->actors[7];
-    particle_mgr_start(g_particle_mgr, second, 7, 0, 0, 0, 0.075f);
+    particle_mgr_start(g_particle_mgr, second, 7, 0.075f, 0, 0, 0);
     MMI_COPY_VEC_A3(second->position, scene->origin);
     second->position[1] += -1070.0f;
     second->rotation[1] = scene->set.yaw;

@@ -41,7 +41,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 extern float float_table_sample_smooth(float, float *, int, int);
 extern void vec3_dir_to_pitch_yaw(Vec4 *, Vec4 *, Vec4 *);
@@ -70,7 +70,7 @@ int target_flee_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     object = &g_caster_particle;
-    particle_mgr_start(mgr, object, 0, 10, 0, 0, 0.8f);
+    particle_mgr_start(mgr, object, 0, 0.8f, 10, 0, 0);
     effect_target_get_pos(-1, object->trans.f, 0);
     object->trans.v.y -= 0.5f;
     object->rot.v.y = effect_target_get_yaw(-1);

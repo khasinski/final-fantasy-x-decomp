@@ -5,7 +5,6 @@
 
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 
 void shiva_summon_fade_blur_in(void)
 {
@@ -28,7 +27,7 @@ void shiva_summon_summoner_aura_start(void)
     MeshEffect09206 *w = g_scene_work;
     P8PObj *s = &w->objects[1];
 
-    particle_mgr_start(&g_particle_mgr, s, 1, 0, 0, 0, 0.150000006f);
+    particle_mgr_start(&g_particle_mgr, s, 1, 0.150000006f, 0, 0, 0);
     MMI_COPY_VEC_A3(&s->trans, &w->poses[0].position);
     s->rot.v.y = w->heading;
     s->trans.v.y -= 0.5f;

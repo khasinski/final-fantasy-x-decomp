@@ -23,7 +23,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 
-extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void spark_death_ambient_sparks_task(P8Task *);
 extern void spark_death_brighten_target(void);
 extern void spark_death_fade_out_cb(P8PObj *);
@@ -55,7 +54,7 @@ int spark_death_scene_init(void)
 
     fs0 = effect_target_get_yaw(-1);
     s3 = &g_particles[1];
-    particle_mgr_start(s1, s3, 0.3f, 1, 0xB9, 0x78, spark_death_brighten_target);
+    particle_mgr_start(s1, s3, 1, 0.3f, 0xB9, 0x78, spark_death_brighten_target);
     effect_target_get_pos(-1, &s3->trans.v.x, 3);
     s3->trans.v.y -= 0.5f;
     s3->rot.v.y = fs0;
@@ -64,7 +63,7 @@ int spark_death_scene_init(void)
     s3->attachment = p1;
 
     s3 = &g_particles[0];
-    particle_mgr_start(s1, s3, 0.5f, 0, 0x131, 0x3C, spark_death_fade_out_cb);
+    particle_mgr_start(s1, s3, 0, 0.5f, 0x131, 0x3C, spark_death_fade_out_cb);
     effect_target_get_pos(-1, &s3->trans.v.x, 0);
     {
         float f2 = fs0 + 3.1415927410125732f;

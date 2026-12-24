@@ -6,7 +6,6 @@ extern u8 g_particle_mgr_cfg2;
 extern PartScene9348 *g_scene_work;
 
 extern void Ch_Vu1SetClipmode(void *, int);
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 
 void ifrit_summon_drop_prepare(void) {
     PartScene9348 *s = g_scene_work;
@@ -34,7 +33,7 @@ void ifrit_summon_landing_impact_start(void) {
     u8 *p;
     float y;
 
-    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 21, 0, 0, 0.3f);
+    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 0.3f, 21, 0, 0);
     copy_vec(obj->trans.f, s->vec1570);
     *(obj->rot.f + 1) = s->f1840;
     *(obj->trans.f + 1) -= 2.0f;

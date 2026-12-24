@@ -31,8 +31,6 @@ extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_target_motion_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 
-extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void effect_chr_path_start(P8CharacterPath *, s32, float *, s32, float, float, float);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void thwack_launch_main_task(P8Task *);
 extern void thwack_launch_path_task(P8Task *);
@@ -60,7 +58,7 @@ s32 thwack_launch_scene_init(void)
     {
         P8PObj *e0 = &g_target_center_particle;
         float *dst;
-        particle_mgr_start(mgr, e0, 1, 0x1D, 0, 0, 0.5f);
+        particle_mgr_start(mgr, e0, 1, 0.5f, 0x1D, 0, 0);
         dst = e0->trans.f;
         MMI_COPY_VEC_A3(dst, v00);
         e0->trans.f[1] -= 4.0f;
@@ -69,7 +67,7 @@ s32 thwack_launch_scene_init(void)
 
     {
         P8CharacterPath *o = &g_caster_path;
-        effect_chr_path_start(o, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
+        effect_chr_path_start(o, -1, v00, 0.02f, 0.03f, 0.99f, 0x1E);
         effect_motion_seq_init(-1, &o->motion, g_caster_motion_cmds);
         o->delay = 0xE;
         o->onStep = thwack_launch_debris_cb;
@@ -79,7 +77,7 @@ s32 thwack_launch_scene_init(void)
     e = g_hit_particles;
     s3 = g_target_paths;
     for (i = 0; i < g_targets[1]; i++, s3++) {
-        particle_mgr_start(mgr, e, 0, 0x25, 0, (void *)effect_apply_damage_all_no_motion, 0.3f);
+        particle_mgr_start(mgr, e, 0, 0.3f, 0x25, 0, (void *)effect_apply_damage_all_no_motion);
         effect_target_get_pos(i, e->trans.f, 1);
         e->rot.v.y = effect_target_get_yaw(i);
         effect_target_set_org_mtx(i, s3->transform);

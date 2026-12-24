@@ -56,7 +56,6 @@ extern Spawner9313 g_hit_spawner;
 extern int g_targets[];
 
 void particle_obj_pool_init(void *a0, int a1);
-P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 void effect_targets_pick_weighted_hits(void *a0);
 P8PObj *particle_obj_pool_alloc(void);
 

@@ -7,7 +7,6 @@ extern u8 g_particle_mgr[];
 extern ParticleModel g_front_flame_model;
 extern ParticleScene9351 *g_scene_work;
 
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void hellfire_camera_free(void)
 {
@@ -63,7 +62,7 @@ void hellfire_front_flame_start(void)
     ParticleScene9351 *s = g_scene_work;
     ParticleModel *o = &g_front_flame_model;
 
-    particle_mgr_start(g_particle_mgr, o, 7, 0, 0, 0, 0.12f);
+    particle_mgr_start(g_particle_mgr, o, 7, 0.12f, 0, 0, 0);
     MMI_COPY_VEC_A3(o->position, s->front);
     o->heading = s->heading;
     o->position[1] -= 1.0f;

@@ -16,7 +16,6 @@ extern ParticleScene9351 *g_scene_work;
 extern void hellfire_target_impact_cb(ParticleModel *);
 extern P8Motion g_caster_motion_seq;
 
-extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 
 
 void hellfire_targets_fall_start(void)
@@ -67,7 +66,7 @@ void hellfire_targets_fall_start(void)
         target->delay = delay;
         target->mode = 0;
         target->finished = 0;
-        particle_mgr_start(g_particle_mgr, model, 13, trigger, 0, hellfire_target_impact_cb, 0.1f);
+        particle_mgr_start(g_particle_mgr, model, 13, 0.1f, trigger, 0, hellfire_target_impact_cb);
 
         {
             void *dst = model->position;

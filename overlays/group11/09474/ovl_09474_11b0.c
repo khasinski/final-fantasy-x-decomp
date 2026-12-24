@@ -10,7 +10,7 @@ void effect_targets_init_battle(int);
 void effect_save_screen_color(void);
 void effect_task_pool_init(void);
 void effect_list_pool_init(void);
-void effect_tex_clut_cue_range(void *res, int from, int to);
+void effect_tex_clut_cue_range(void *res, u16 from, u16 to);
 void effect_sound_cue_range(void *res, int from, int to);
 void effect_sound_stream_cue(void *res, int index, int stream);
 

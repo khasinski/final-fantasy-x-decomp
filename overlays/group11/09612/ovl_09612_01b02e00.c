@@ -4,7 +4,7 @@
 extern u8 g_particle_mgr_cfg2;
 extern PartScene9612 *g_scene_work;
 
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(void *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, float, float, int);
@@ -27,7 +27,7 @@ void dark_ifrit_summon_landing_impact_start(void) {
     ParticleShake *wave;
     Burst *impact;
 
-    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 21, 0, 0, 0.3f);
+    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 0.3f, 21, 0, 0);
     copy_vec(obj->trans.f, s->origin);
     *(obj->rot.f + 1) = s->yaw;
     *(obj->trans.f + 1) -= 2.0f;

@@ -164,7 +164,7 @@ float Ch_DrawGetModelAlpha(Chr *chr, s32 i);
 s32 Ch_CompareDrawOrder(Chr **a, Chr **b);
 void Ch_SysDrawSetSituation(int v);
 void *chr_texanim_draw(int index, void *packet, int unused);
-void Ch_DrawSetSituation(Chr *chr, s8 v);
+void Ch_DrawSetSituation(Chr *chr, int v);
 void Ch_DrawShadow(s32 use_spad);
 s32 Ch_TextureSetImageBase(Chr *chr, s32 v, s32 w);
 s32 Ch_TextureSetClutBase(Chr *chr, s32 v, s32 w);

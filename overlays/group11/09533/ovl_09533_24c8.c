@@ -44,7 +44,7 @@ extern char g_msg_monster4[];
 extern Oef2Hdr g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern int effect_debug_error(char *, ...);
+extern void effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(TtRing *, TtEnt *, s32);
 extern struct Chr *AtelGetCharHandleFromBindPC2(s32);
 

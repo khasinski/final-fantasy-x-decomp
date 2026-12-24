@@ -8,7 +8,7 @@ extern SceneController g_camisade_scene;
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void camisade_scene_task(EgoTaskCall *);
 extern void EgoShake_init(void *);
 extern void effect_clear_screen_offset(void *);
@@ -36,9 +36,9 @@ void camisade_scene_start(SceneController *w)
     w->state = 0;
 }
 
-int camisade_effect_init(void)
+int camisade_effect_init(int effect_id)
 {
-    ego_targets_init_battle();
+    ego_targets_init_battle(effect_id);
     g_packet_buf_start = g_packet_buf;
     ego_task_tag_init(&g_task_tag);
     ego_ctrl_init(&g_scene_root, 0);

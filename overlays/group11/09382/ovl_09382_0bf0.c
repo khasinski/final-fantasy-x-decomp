@@ -17,7 +17,7 @@ extern P8PObj g_particles[];
 
 extern void sceVu0CopyVectorXYZ(float *, float *);
 extern P8PObj *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, P8PObj *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
 void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part, void *unused) {
     float mat[16];
@@ -42,7 +42,7 @@ void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part, void *unused) {
     if (pos[1] >= g_target_ground_y) {
         P8PObj *it = particle_obj_pool_alloc();
         if (it != 0) {
-            particle_mgr_start(g_ovl_mgr, it, 2, 1, 0, 0, 0.01f);
+            particle_mgr_start(g_ovl_mgr, it, 2, 0.01f, 1, 0, 0);
             it->rot.v.y = op_random(6.2831854820251465f);
             it->trans.v.x = pos[0];
             it->trans.v.y = g_target_ground_y - 0.5f;

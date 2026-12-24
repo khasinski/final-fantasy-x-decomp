@@ -11,7 +11,6 @@ extern P8PppMgr g_particle_mgr;
 extern P8PObj g_breath_start_particles[], g_hit_particles[];
 extern ParticleProjectile g_breath_projectiles[];
 extern u8 g_projectile_sound_seqs[][64], g_effect_oef2_data[], g_projectile_sound_cmds[];
-extern void particle_mgr_start(P8PppMgr *, void *, int, int, int, void (*)(P8PObj *), float);
 extern void burst_breath_emit_sparks_cb(ParticleProjectile *);
 extern void animated_trail_init(AnimatedTrail *, void *, float *);
 extern void particle_projectile_start(ParticleProjectile *, int, float);
@@ -54,14 +53,14 @@ void ovl_09215_sequence(void)
     case 2:
         index = state->index - 1;
         effect = &g_breath_start_particles[index];
-        particle_mgr_start(&g_particle_mgr, effect, 2, 0, 0, 0, 0.1f);
+        particle_mgr_start(&g_particle_mgr, effect, 2, 0.1f, 0, 0, 0);
         effect_target_get_pos(-1, effect->trans.f, 2);
         effect->rot.v.y = effect_target_get_yaw(-1);
         effect->trans.v.y += 11.0f;
         effect->offset.v.z -= 17.0f;
 
         burst = &g_breath_projectiles[index];
-        particle_mgr_start(&g_particle_mgr, burst, 0, 0, 0, 0, 0.11f);
+        particle_mgr_start(&g_particle_mgr, burst, 0, 0.11f, 0, 0, 0);
         effect_target_get_pos(-1, burst->object.trans.f, 2);
         effect_target_get_pos(index, burst->target, 1);
         model = g_projectile_sound_seqs[index];
@@ -95,7 +94,7 @@ void ovl_09215_sequence(void)
         if (frames >= 2)
             frames--;
         effect = &g_hit_particles[index];
-        particle_mgr_start(&g_particle_mgr, effect, 1, frames, 0, particle_apply_damage, 0.14f);
+        particle_mgr_start(&g_particle_mgr, effect, 1, 0.14f, frames, 0, particle_apply_damage);
         effect_target_get_pos(index, effect->trans.f, 1);
         effect->rot.v.y = effect_target_get_yaw(index);
         effect->param.chr = effect_target_get_chr_id(index);

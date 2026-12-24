@@ -9,6 +9,7 @@
 #include "ffx/op_pad.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/menu_screens.h"
 
 void TOMkpBaseMesFontL(int id, void *text, int x, int y);
 
@@ -431,11 +432,11 @@ void MenuSubCmd_DrawRow(Task *window)
     clipX = windowX + 0xC;
     y = windowY + 2;
     startX = (windowX * open + (windowX - skipped - 0x24) * (0x1000 - open)) / 0x1000;
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     if (window->data.list.hidePlate != 1) {
-        TOMkpShapePair(0xD8, 0xD9, windowX, windowY, window->width, 0x80101010, 0x80101010);
+        TOMkpShapePair(MENU_SHAPE_PLACE_PLATE_A2, MENU_SHAPE_PLACE_PLATE_BAR_A2, windowX, windowY, window->width, 0x80101010, 0x80101010);
     }
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     x = startX + 0x30;
     for (i = 0; i <= last; i++) {
         int w;
@@ -451,10 +452,10 @@ void MenuSubCmd_DrawRow(Task *window)
             enabled = 1;
         }
         clut = (enabled == 0);
-        TODrawScissorXYWH(clipX, 0, clipW, 0x19F);
+        TODrawScissorXYWH(clipX, 0, clipW, MENU_SCREEN_H - 1);
         TOMkpBaseMesFont(label, x, y, clut);
         /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
-        EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
+        EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
         if (i == window->selection) {
             if (window->selectionStep <= 0) {
                 TOMakePktShapeCursor(0, x, y);
@@ -493,7 +494,7 @@ void MenuSubCmd_DrawItems(Task *window)
         u8 *label;
         int enabled;
 
-        TODrawScissorXYWH(window->x, 0, window->width, 0x19F);
+        TODrawScissorXYWH(window->x, 0, window->width, MENU_SCREEN_H - 1);
         w = CHOICE_WIDTH(window, i);
         label = window->data.list.choices.records[i].label;
         if (window->control.check != 0) {
@@ -502,7 +503,7 @@ void MenuSubCmd_DrawItems(Task *window)
             enabled = 1;
         }
         TOMkpBaseMesFont(label, x, y, enabled == 0);
-        EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
+        EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
         if (i == window->selection) {
             if (window->selectionStep <= 0) {
                 if (window->transition == 0x1000) {

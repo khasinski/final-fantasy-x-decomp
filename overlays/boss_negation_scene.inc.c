@@ -16,7 +16,7 @@ extern P8PObj g_caster_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_yaw(int);
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_set_map_color_mod(int);
@@ -43,7 +43,7 @@ int SCENE_INIT(void)
         yaw += 6.2831855f;
     }
     particle = g_caster_particles;
-    particle_mgr_start(mgr, particle, 0, 70, 1.2f, 130, effect_apply_damage_all);
+    particle_mgr_start(mgr, particle, 0, 1.2f, 70, 130, effect_apply_damage_all);
     effect_target_get_pos(-1, &particle->trans.v.x, 0);
     particle->rot.v.y = yaw;
     particle->offset.v.x = -400.0f;
@@ -55,7 +55,7 @@ int SCENE_INIT(void)
         particle->attachment = sound_seq1;
     }
     particle++;
-    particle_mgr_start(mgr, particle, 1, 0, 2.0f, 0, 0);
+    particle_mgr_start(mgr, particle, 1, 2.0f, 0, 0, 0);
     particle->rot.v.y = effect_target_get_yaw(-1);
     particle->on_tick = boss_attach_bone153_cb;
     {

@@ -19,7 +19,6 @@ extern P8PObj g_caster_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void death_hide_and_terminate_task(P8Task *);
 
 int quick_fade_death_scene_init(void)
@@ -40,10 +39,10 @@ int quick_fade_death_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = g_caster_particles;
-    particle_mgr_start(mgr, ctx, 0, 152, 1.5f, 0, quick_fade_death_dissolve_cb);
+    particle_mgr_start(mgr, ctx, 0, 1.5f, 152, 0, quick_fade_death_dissolve_cb);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx++;
-    particle_mgr_start(mgr, ctx, 1, 0, 0.3f, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.3f, 0, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 1);
     ctx->trans.v.y -= 5.0f;
     obj = &g_caster_sound_follower;

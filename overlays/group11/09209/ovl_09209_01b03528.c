@@ -2,7 +2,6 @@
 #include "common.h"
 #include "externs.h"
 
-extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 static inline void copy_vec128(void *dst, void *src)
 {
@@ -20,14 +19,14 @@ void diamond_dust_freeze_burst_start(void)
 
     particle_mgr_free(s1, s0 + 0x260);
     s3 = s0 + 0x390;
-    particle_mgr_start(s1, s3, 3, 0, 0, 0, 0.13f);
+    particle_mgr_start(s1, s3, 3, 0.13f, 0, 0, 0);
     copy_vec128(s0 + 0x460, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x6278);
     *(float *)(s3 + 0xD4) -= 15.0f;
     *(float *)(s3 + 0xE8) = -5.0f;
 
     s3 = s0 + 0x5F0;
-    particle_mgr_start(s1, s3, 5, 0, 0, 0, 0.08f);
+    particle_mgr_start(s1, s3, 5, 0.08f, 0, 0, 0);
     copy_vec128(s0 + 0x6C0, s2);
     {
         s32 idx = *(s32 *)(s0 + 0x62AC);

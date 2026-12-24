@@ -6,7 +6,7 @@
 extern s32 g_detonation_timer;
 extern Oef2Hdr g_effect_oef2_data;
 
-extern void effect_target_get_bone_pos(int, int, int, AnimatedParticleSlot *);
+extern void effect_target_get_bone_pos(int, int, void *, AnimatedParticleSlot *);
 extern void effect_task_free(P8Task *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);

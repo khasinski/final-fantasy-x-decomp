@@ -28,7 +28,7 @@ extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_chr_id(int);
@@ -67,7 +67,7 @@ int stone_breath_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x80000);
 
     ctx = &g_mouth_particle;
-    particle_mgr_start(mgr, ctx, 0, 0x1D, 0, stone_breath_vibrate_cb, 0.03f);
+    particle_mgr_start(mgr, ctx, 0, 0.03f, 0x1D, 0, stone_breath_vibrate_cb);
     effect_target_get_pos(-1, ctx->trans.f, 1);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->offset.v.z = -0.5f;
@@ -97,7 +97,7 @@ int stone_breath_scene_init(void)
         int baseDelay = t + 0x49;
         for (i = 0; i < n; i++, ctx++) {
             int r = rand() % 10;
-            particle_mgr_start(mgr, ctx, 1, baseDelay + r, 0, particle_apply_damage, 0.2f);
+            particle_mgr_start(mgr, ctx, 1, 0.2f, baseDelay + r, 0, particle_apply_damage);
             effect_target_get_pos(i, ctx->trans.f, 1);
             ctx->param.chr = effect_target_get_chr_id(i);
             vec3_dir_to_pitch_yaw(angles, ctx->trans.f, casterPos);

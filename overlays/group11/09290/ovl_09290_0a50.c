@@ -56,7 +56,7 @@ int toxic_spray_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     ctx = g_particles;
-    particle_mgr_start(mgr, ctx, 0.28f, 0, 12, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.28f, 12, 0, 0);
     effect_target_get_pos(-1, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     sub = p + 0x140000;
@@ -85,7 +85,7 @@ int toxic_spray_scene_init(void)
         arc->w28 = 16;
         arc->w24 = 19;
 
-        particle_mgr_start(mgr, ctx, 0.19f, 1, 16, 20, effect_apply_damage_all);
+        particle_mgr_start(mgr, ctx, 1, 0.19f, 16, 20, effect_apply_damage_all);
         effect_target_get_pos(0, pos2, 0);
         MMI_COPY_VEC_A3(pos2, arc_p1);
     }

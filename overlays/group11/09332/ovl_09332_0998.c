@@ -11,7 +11,6 @@ extern float g_screen_offset_y;
 extern u8 g_ovl_mgr[];
 extern P8PObj g_particles[];
 
-extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void MsScreenOffset(float, float);
 extern void effect_target_set_model_hide(int, int, int);
 
@@ -26,7 +25,7 @@ void crane_main_task(P8Task *t)
     if (g_particle_0_delay_frames > 0) {
         if (--g_particle_0_delay_frames == 0) {
             ctx = &g_particles[0];
-            particle_mgr_start(g_ovl_mgr, ctx, 0, 0, 0.8f, 0, 0);
+            particle_mgr_start(g_ovl_mgr, ctx, 0, 0.8f, 0, 0, 0);
             effect_target_get_pos(0, &ctx->trans.v.x, 0);
             ctx->trans.v.y -= 65.0f;
         }
@@ -34,7 +33,7 @@ void crane_main_task(P8Task *t)
     if (g_particle_1_delay_frames > 0) {
         if (--g_particle_1_delay_frames == 0) {
             ctx = &g_particles[1];
-            particle_mgr_start(g_ovl_mgr, ctx, 1, 0, 0.8f, 0, 0);
+            particle_mgr_start(g_ovl_mgr, ctx, 1, 0.8f, 0, 0, 0);
             effect_target_get_pos(0, &ctx->trans.v.x, 3);
             ctx->trans.v.y -= 10.0f;
         }

@@ -24,7 +24,6 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 extern int effect_target_is_flying(int);
-extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 
 void heavenly_strike_main_task(P8Task *a0);
 void heavenly_strike_fall_cb(P8PObj *a0);
@@ -59,7 +58,7 @@ int heavenly_strike_scene_init(void)
     }
 
     ctx = &g_particles[1];
-    particle_mgr_start(mgr, ctx, 0.08f, 1, 0, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.08f, 0, 0, 0);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
@@ -70,7 +69,7 @@ int heavenly_strike_scene_init(void)
     MMI_COPY_VEC_A3(pos1p, &ctx->trans);
 
     ctx = &g_particles[0];
-    particle_mgr_start(mgr, ctx, 0.06f, 0, 16, 0, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.06f, 16, 0, effect_apply_damage_all);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
@@ -82,13 +81,13 @@ int heavenly_strike_scene_init(void)
 
     if (effect_target_is_flying(0) == 0) {
         ctx = &g_particles[3];
-        particle_mgr_start(mgr, ctx, 0.06f, 3, 16, 0, 0);
+        particle_mgr_start(mgr, ctx, 3, 0.06f, 16, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 0.5f;
 
         ctx = &g_particles[4];
-        particle_mgr_start(mgr, ctx, 0.08f, 4, 14, 0, 0);
+        particle_mgr_start(mgr, ctx, 4, 0.08f, 14, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 14.0f;
@@ -100,7 +99,7 @@ int heavenly_strike_scene_init(void)
     for (i = 0; i < 3; i++, ctx++) {
         delay += 2;
         pos1.v.y += 18.75f;
-        particle_mgr_start(mgr, ctx, 0.08f, 2, delay, 0, 0);
+        particle_mgr_start(mgr, ctx, 2, 0.08f, delay, 0, 0);
         ctx->rot.v.y = rot;
         copy_vec(&ctx->trans, pos1p);
     }

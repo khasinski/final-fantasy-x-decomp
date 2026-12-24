@@ -25,7 +25,6 @@ extern u8 g_work_mem[];
 
 extern void voodoo_spawn_clone(void);
 extern void voodoo_set_clone_scale(void);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 
 static inline float wrap_angle(float a)
 {

@@ -13,7 +13,7 @@ extern void particle_projectile_start(void *, int, float);
 extern float vec3_distance(P8Vec *, P8Vec *);
 extern int effect_target_is_flying(int);
 extern void particle_apply_damage(P8PObj *);
-extern int particle_mgr_start(void *, void *, int, int, int, P8PObjFn, float);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, P8PObjFn);
 extern void wakizashi_hit_vibrate_cb(P8PObj *);
 extern s32 effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -65,7 +65,7 @@ void wakizashi_waves_launch(void)
         }
 
         scale = (op_random(0.3f) + 1.0f) * 0.036f;
-        particle_mgr_start(g_particle_mgr, hit, mode, (int)(distance / 20.0f), 0, particle_apply_damage, scale);
+        particle_mgr_start(g_particle_mgr, hit, mode, scale, (int)(distance / 20.0f), 0, particle_apply_damage);
         hit->on_tick = wakizashi_hit_vibrate_cb;
         hit->param.chr = effect_target_get_chr_id(i);
         copy_vec(&hit->trans, &targetPos);

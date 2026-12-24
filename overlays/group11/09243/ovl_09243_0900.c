@@ -19,8 +19,6 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void effect_chr_path_start(P8CharacterPath *, int, Vec4 *, int, float, float, float);
 
 void gnaw_main_task(P8Task *a0);
 
@@ -45,7 +43,7 @@ int gnaw_scene_init(void)
     ctx = g_hit_particles;
     rot = effect_target_get_yaw(0);
     for (i = 0; i < 2; i++, ctx++) {
-        particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, 0);
+        particle_mgr_start(mgr, ctx, 0, 0.35f, 28, 0, 0);
         effect_target_get_pos(0, ctx->trans.f, 1);
         ctx->trans.v.x += op_random(2.0f);
         ctx->trans.v.y += op_random(4.0f);
@@ -54,7 +52,7 @@ int gnaw_scene_init(void)
         ctx->delay += rand() % 8;
     }
 
-    particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.35f, 28, 0, effect_apply_damage_all);
     effect_target_get_pos(0, ctx->trans.f, 1);
     ctx->rot.v.y = rot;
 
@@ -66,7 +64,7 @@ int gnaw_scene_init(void)
     v30.z = 4.0f;
     vec3_add_rotated_offset(&v20, &v10, &v30);
 
-    effect_chr_path_start(&g_caster_path, -1, &v10, 28, 0.5f, 1.2f, 0.99f);
+    effect_chr_path_start(&g_caster_path, -1, &v10, 0.5f, 1.2f, 0.99f, 28);
     g_caster_path.motion.done = 1;
     effect_sound_follower_start(&g_caster_sound_follower, g_effect_oef2_data, g_caster_sound_cmds, 1);
     g_caster_sound_follower.target = -1;

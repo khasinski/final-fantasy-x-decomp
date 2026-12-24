@@ -30,7 +30,6 @@ extern u8 g_work_mem[];
 
 void death_aura_nodes_init(void);
 void death_target_apply_tex_and_mdc(void);
-void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 
 int dissolve_death_scene_init(void)
 {
@@ -58,37 +57,37 @@ int dissolve_death_scene_init(void)
     dir = effect_target_get_yaw(-1);
 
     p = &g_death_particles[0];
-    particle_mgr_start(&g_particle_mgr, p, 3, 10, -1, 0, 0.06f);
+    particle_mgr_start(&g_particle_mgr, p, 3, 0.06f, 10, -1, 0);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &g_death_particles[1];
-    particle_mgr_start(&g_particle_mgr, p, 3, 35, -1, 0, 0.06f);
+    particle_mgr_start(&g_particle_mgr, p, 3, 0.06f, 35, -1, 0);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &g_death_particles[2];
-    particle_mgr_start(&g_particle_mgr, p, 1, 98, 0, death_sync_par_to_bone45_cb, 0.6f);
+    particle_mgr_start(&g_particle_mgr, p, 1, 0.6f, 98, 0, death_sync_par_to_bone45_cb);
     p->offset.v.x += 500.0f;
 
     p = &g_death_particles[3];
-    particle_mgr_start(&g_particle_mgr, p, 4, 118, -1, 0, 0.03f);
+    particle_mgr_start(&g_particle_mgr, p, 4, 0.03f, 118, -1, 0);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 10.0f;
     p->offset.v.z -= 20.0f;
 
     p = &g_death_particles[4];
-    particle_mgr_start(&g_particle_mgr, p, 5, 168, -1, 0, 0.52f);
+    particle_mgr_start(&g_particle_mgr, p, 5, 0.52f, 168, -1, 0);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 20.0f;
     p->offset.v.z -= 5.0f;
 
     p = &g_death_particles[5];
-    particle_mgr_start(&g_particle_mgr, p, 2, 208, 0, death_aura_activate_cb, 0.32f);
+    particle_mgr_start(&g_particle_mgr, p, 2, 0.32f, 208, 0, death_aura_activate_cb);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 12.0f;

@@ -8,8 +8,8 @@ extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_get_saved_back_color(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern int particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void particle_mgr_free(void *, void *);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, int);
+extern int particle_mgr_free(void *, void *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern P8PObj *particle_obj_pool_alloc(void);
@@ -21,12 +21,12 @@ void dark_yojimbo_summon_petals_start(void)
     YojimboScene *scene = g_scene_work;
     FadeActor *petals = &scene->parts[1];
 
-    particle_mgr_start(g_particle_mgr, petals, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, petals, 1, 0.01f, 0, 0, 0);
     MMI_COPY_VEC_A3(petals->position, scene->origin);
     petals->rotation[1] = scene->yaw;
     petals->position[1] -= 3000.0f;
 
-    particle_mgr_start(g_particle_mgr, &scene->parts[0], 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, &scene->parts[0], 0, 0.02f, 0, 0, 0);
     MMI_COPY_VEC_A3(scene->parts[0].position, scene->origin);
     scene->parts[0].rotation[1] = scene->yaw;
     scene->parts[0].position[1] -= 3000.0f;
@@ -62,7 +62,7 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
     if (petals == 0) {
         return;
     }
-    particle_mgr_start(g_particle_mgr, petals, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, petals, 1, 0.01f, 0, 0, 0);
     MMI_COPY_VEC_A3(petals->trans.f, scene->origin);
     petals->rot.v.y = scene->yaw;
 
@@ -70,7 +70,7 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
     if (petals == 0) {
         return;
     }
-    particle_mgr_start(g_particle_mgr, petals, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, petals, 0, 0.02f, 0, 0, 0);
     MMI_COPY_VEC_A3(petals->trans.f, scene->origin);
     petals->rot.v.y = scene->yaw;
 }
