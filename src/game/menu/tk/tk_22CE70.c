@@ -7,6 +7,7 @@
 #include "ffx/menu_transition.h"
 #include "ffx/menu_popup.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/op_pad.h"
 
 void TkMenuSummonLoadLayout(void)
 {
@@ -65,24 +66,24 @@ void MenuSummon_StatusWindowCtrl(Task *window)
         case 0x11:
             break;
         default:
-            if (trg & 0x20) {
+            if (trg & OP_PAD_CIRCLE) {
                 PLAY_SE(0x80000001);
                 *state = 7;
                 return;
             }
         }
-        if (trg & 0x40) {
+        if (trg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             *state = 0xF;
         }
         if (TkMenuGetSummonListMax() >= 2) {
             if (TkMenuGetPlayerSwitchEnabled() != 0) {
-                if ((rep & 4) && pad == 4) {
+                if ((rep & OP_PAD_L1) && pad == OP_PAD_L1) {
                     PLAY_SE(0x80000004);
                     TkMenuSetPrevSummon();
                     TkMenuFlushSummonCommand(TkMenuGetCurrentSummon());
                     return;
-                } else if ((rep & 8) && pad == 8) {
+                } else if ((rep & OP_PAD_R1) && pad == OP_PAD_R1) {
                     PLAY_SE(0x80000004);
                     TkMenuSetNextSummon();
                     TkMenuFlushSummonCommand(TkMenuGetCurrentSummon());
@@ -101,11 +102,11 @@ void MenuSummon_StatusWindowCtrl(Task *window)
         *state = 8;
         break;
     case 8:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             PLAY_SE(0x80000001);
             TkMenuCloseStatusPageWindow(1);
             *state = 9;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             TkMenuCloseStatusPageWindow(1);
             *state = 3;
@@ -116,11 +117,11 @@ void MenuSummon_StatusWindowCtrl(Task *window)
         *state = 10;
         break;
     case 10:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             PLAY_SE(0x80000001);
             TkMenuCloseStatusPageWindow(2);
             *state = 11;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             TkMenuCloseStatusPageWindow(2);
             *state = 3;
@@ -131,11 +132,11 @@ void MenuSummon_StatusWindowCtrl(Task *window)
         *state = 12;
         break;
     case 12:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             PLAY_SE(0x80000001);
             TkMenuCloseStatusPageWindow(3);
             *state = 13;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             TkMenuCloseStatusPageWindow(3);
             *state = 3;
@@ -146,9 +147,9 @@ void MenuSummon_StatusWindowCtrl(Task *window)
         *state = 14;
         break;
     case 14:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             se = 0x80000001;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             se = 0x80000004;
         } else {
             break;
@@ -351,7 +352,7 @@ again:
         *state = 2;
     case 2:
         TkMenuCtrlSelFileWindow(window);
-        if (window->selectionStep == 0 && (trg & 0x10) && pad == 0x10) {
+        if (window->selectionStep == 0 && (trg & OP_PAD_TRIANGLE) && pad == OP_PAD_TRIANGLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuSetHelpMessage(0);
             *state = 3;
@@ -368,11 +369,11 @@ again:
         *state = 4;
         break;
     case 4:
-        if (trg & 0x10) {
+        if (trg & OP_PAD_TRIANGLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(1);
             *state = 5;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(1);
             *state = 1;
@@ -383,11 +384,11 @@ again:
         *state = 6;
         break;
     case 6:
-        if (trg & 0x10) {
+        if (trg & OP_PAD_TRIANGLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(2);
             *state = 7;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(2);
             *state = 1;
@@ -398,11 +399,11 @@ again:
         *state = 8;
         break;
     case 8:
-        if (trg & 0x10) {
+        if (trg & OP_PAD_TRIANGLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(3);
             *state = 9;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(3);
             *state = 1;
@@ -413,11 +414,11 @@ again:
         *state = 10;
         break;
     case 10:
-        if (trg & 0x10) {
+        if (trg & OP_PAD_TRIANGLE) {
             SndSepPlaySimple(0x80000001);
             TkMenuCloseStatusPageWindow(4);
             *state = 1;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
             TkMenuCloseStatusPageWindow(4);
             *state = 1;
@@ -1145,7 +1146,7 @@ void MenuSummon_CmdWindowCtrl(Task *window)
         *state = 3;
         break;
     case 3:
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (window->control.check != 0) {
                 if (window->control.check(window, window->selection, window->selectionStep) == 0) {
                     SndSepPlaySimple(0x80000003);
@@ -1153,14 +1154,14 @@ void MenuSummon_CmdWindowCtrl(Task *window)
                 }
             }
             *state = 4;
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             *state = 6;
         } else if (TkMenuGetSummonListMax() >= 2) {
-            if ((rep & 0x1000) || ((rep & 4) && pad == 4)) {
+            if ((rep & OP_PAD_UP) || ((rep & OP_PAD_L1) && pad == OP_PAD_L1)) {
                 PLAY_SE(0x80000001);
                 TkMenuSetPrevSummon();
                 return;
-            } else if ((rep & 0x4000) || ((rep & 8) && pad == 8)) {
+            } else if ((rep & OP_PAD_DOWN) || ((rep & OP_PAD_R1) && pad == OP_PAD_R1)) {
                 PLAY_SE(0x80000001);
                 TkMenuSetNextSummon();
                 return;

@@ -48,7 +48,7 @@ void ifrit_summon_debris_explode_start(void) {
     ifrit_summon_spawn_burst_embers();
     ifrit_summon_spawn_rising_sparks();
 
-    ClearBlurCallback(&base->blurs[0]);
+    base->blurs[0].onFinish = 0;
     blur->start = 0x64;
     blur->end = 0x28;
     blur->delay = 0;

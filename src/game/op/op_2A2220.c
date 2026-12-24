@@ -319,7 +319,7 @@ extern char g_OpuTcNoBlockMonsterMsg[];
 int opus_get_monster_gstex(int idx);
 int opus_get_monster_gsclut(int idx);
 struct Oef2Hdr;
-void op_oef2_tex0_remap(struct Oef2Hdr *base, int oldTexture, int oldClut, int newTexture, int newClut);
+void op_oef2_tex0_remap(struct Oef2Hdr *base, u16 oldTexture, u16 oldClut, u16 newTexture, u16 newClut);
 void func_002EA328(int code);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
@@ -403,10 +403,10 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
                 tex = op_oef2_a_get(effect, 2, arg);
                 clut = op_oef2_a_get(effect, 3, arg);
                 if (tex->relocated == 0) {
-                    u32 oldTexture = tex->header.halfwords[0] & 0x3FFF;
-                    int newTexture = op_oef2_tex_pos_set(tex, texturePage);
-                    u32 oldClut = clut->address;
-                    int newClut = op_oef2_clut_change_monster(clut, clutPage);
+                    u16 oldTexture = tex->header.halfwords[0] & 0x3FFF;
+                    u16 newTexture = op_oef2_tex_pos_set(tex, texturePage);
+                    u16 oldClut = clut->address;
+                    u16 newClut = op_oef2_clut_change_monster(clut, clutPage);
                     op_oef2_tex0_remap(effect, oldTexture, oldClut, newTexture, newClut);
                 }
                 for (i = 0; i < 2; i++) {
@@ -718,7 +718,6 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     GsEnvPacket *g = &g_GsEnvInitPacket;
     u16 fba = g->frame.ad.data & 0x1FF;
     int x, y, w, h;
-    u32 rgba;
 
     if (flag == 0) {
         if (fba != 0) {
@@ -778,8 +777,7 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     p->xyz1.z = 1;
     p->xyz0.f = 0;
     p->xyz1.f = 0;
-    rgba = sub->data.draw.color.word;
-    MMI_EXPAND_U8X4_SQ(p, 0xD0, rgba);
+    op_store_rgba_words(&p->rgbaq.ul128, sub->data.draw.color.word);
     p->restoreFrame.ul128 = g->frame.quad;
     p->restoreTag.ul64[0] = 0x5000000000008001UL;
     p->dma.ul64[1] = 0;

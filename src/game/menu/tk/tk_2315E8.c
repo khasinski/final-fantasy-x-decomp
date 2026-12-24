@@ -82,88 +82,48 @@ void MenuKaizou_OpenListWindow(int index);
 void MenuKaizou_RestartItemList(void);
 void TkMenuKaizouCloseWindow2(void);
 
-static inline int MenuKaizou_SelectWeapon(Task *window)
-{
-    u8 *message;
-
-    if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[window->selection], 0) != 0) {
-        PLAY_SE(0x80000001);
-        return 5;
-    } else {
-        SaveEquipment *equipment;
-
-        PLAY_SE(0x80000003);
-        equipment = MsGetSaveWeapon(g_MenuKaizouWeaponList[window->selection], &message);
-        if (((equipment->flags >> 2) & 1) || ((equipment->flags >> 3) & 1)) {
-            message = TOMenuGetSummonMes(0x1A);
-        } else {
-            message = TOMenuGetSummonMes(0x1B);
-        }
-        TkMenuOpenSubCmdWindow(message, 0, 0);
-        TOMenuGetYesNoWindow()->layer = 4;
-        return 3;
-    }
-}
-
-static inline int MenuKaizou_SelectItem(void)
-{
-    MenuListRow *row = SYS_TBL;
-    u8 *message;
-
-    row += g_MenuKaizouItemWindow->selection;
-    TkMn2SetMacroParam(1, 0x35, row->id);
-    switch (row->b2) {
-    case 0xB:
-        PLAY_SE(0x80000001);
-        return 0xB;
-    case 0xE:
-        message = TOMenuGetSummonMes(6);
-        break;
-    case 0xF:
-        message = TOMenuGetSummonMes(0x1D);
-        break;
-    case 0x10:
-        message = TOMenuGetSummonMes(0x1B);
-        break;
-    case 0xC:
-    case 0xD:
-    default:
-        message = TOMenuGetSummonMes(0x1C);
-        break;
-    }
-    PLAY_SE(0x80000003);
-    TkMenuOpenSubCmdWindow(message, 0, 0);
-    TOMenuGetYesNoWindow()->layer = 4;
-    return 9;
-}
-
-void UpdateGearCustomizationMenuState(Task *window)
+/* One step of the menu. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
 {
     u8 *name;
-    s32 *state;
-    int st;
 
-    TkMn2CalcStatusBGRatio();
-    state = &g_MenuKaizouState;
-    st = *state;
-loop:
-    switch (st) {
+    switch (step) {
     case 0:
         *state = 2;
-        st = 2;
-        break;
+        MenuKaizou_Step(window, state, 2);
+        return;
     case 1:
         TkMenuSetHelpMessage(TkMenuMainHelp(7));
         TkMenuRestartSelFileWindow(window);
         TMn2SetStatusBGDiff(-0x155);
         *state = 2;
-        st = 2;
-        break;
+        MenuKaizou_Step(window, state, 2);
+        return;
     case 2:
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(window);
         if (window->selectionStep > 0) {
-            st = MenuKaizou_SelectWeapon(window);
-            break;
+            u8 *message;
+
+            if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[window->selection], 0) != 0) {
+                PLAY_SE(0x80000001);
+                MenuKaizou_Step(window, state, 5);
+                return;
+            } else {
+                SaveEquipment *equipment;
+
+                PLAY_SE(0x80000003);
+                equipment = MsGetSaveWeapon(g_MenuKaizouWeaponList[window->selection], &message);
+                if (((equipment->flags >> 2) & 1) || ((equipment->flags >> 3) & 1)) {
+                    message = TOMenuGetSummonMes(0x1A);
+                } else {
+                    message = TOMenuGetSummonMes(0x1B);
+                }
+                TkMenuOpenSubCmdWindow(message, 0, 0);
+                TOMenuGetYesNoWindow()->layer = 4;
+                MenuKaizou_Step(window, state, 3);
+                return;
+            }
         }
         return;
     case 3:
@@ -194,8 +154,36 @@ loop:
             return;
         }
         if (g_MenuKaizouItemWindow->selectionStep != 0) {
-            st = MenuKaizou_SelectItem();
-            break;
+            MenuListRow *row = SYS_TBL;
+            u8 *message;
+
+            row += g_MenuKaizouItemWindow->selection;
+            TkMn2SetMacroParam(1, 0x35, row->id);
+            switch (row->b2) {
+            case 0xB:
+                PLAY_SE(0x80000001);
+                MenuKaizou_Step(window, state, 0xB);
+                return;
+            case 0xE:
+                message = TOMenuGetSummonMes(6);
+                break;
+            case 0xF:
+                message = TOMenuGetSummonMes(0x1D);
+                break;
+            case 0x10:
+                message = TOMenuGetSummonMes(0x1B);
+                break;
+            case 0xC:
+            case 0xD:
+            default:
+                message = TOMenuGetSummonMes(0x1C);
+                break;
+            }
+            PLAY_SE(0x80000003);
+            TkMenuOpenSubCmdWindow(message, 0, 0);
+            TOMenuGetYesNoWindow()->layer = 4;
+            MenuKaizou_Step(window, state, 9);
+            return;
         }
         return;
     case 8:
@@ -244,8 +232,8 @@ loop:
             selection = yesNo->selection;
             TOMenuCloseYesNoWindow();
             if (selection == 0) {
-                st = 0xD;
-                break;
+                MenuKaizou_Step(window, state, 0xD);
+                return;
             }
             PLAY_SE(0x80000001);
             printf(g_TkMenuKaizouOkCancelMsg);
@@ -285,9 +273,13 @@ loop:
     default:
         return;
     }
-    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
 }
 
+void UpdateGearCustomizationMenuState(Task *window)
+{
+    TkMn2CalcStatusBGRatio();
+    MenuKaizou_Step(window, &g_MenuKaizouState, g_MenuKaizouState);
+}
 int MenuKaizou_WeaponOwner(Task *window)
 {
     u8 *name;

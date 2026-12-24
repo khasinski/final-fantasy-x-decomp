@@ -43,7 +43,7 @@ int fire_init(int id) {
     pppInitEnv(&g_ovl_mgr, g_particle_cfg, g_ovl_buf, 0x100000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 1), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 1), 0, 2);
     fire_burst_start(&g_scene_task);
     return 0;
 }

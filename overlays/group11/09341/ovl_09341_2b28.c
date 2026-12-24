@@ -98,15 +98,14 @@ static __inline__ float *transform_light(float *row, float (*mtx)[4])
 typedef union {
     u8 *p;
     s32 i;
-} Reg2B28; /* DEBT(TYPE): splitting $3/$5/$6/$8 into separate int and pointer vars alters CLUT/DMA reg allocation */
+} Reg2B28; /* DEBT(TYPE): pinned $5 holds s32 block offset then u8 * CLUT pointer in alpha-fade loop */
 
 void EgoChrOvr_visit(EgoShortVisit *visitor)
 {
-    register Reg2B28 r_3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register Reg2B28 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register Reg2B28 r_6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 r_7 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register Reg2B28 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register Reg2B28 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
+    register s32 r_6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
+    register s32 r_7 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
+    register s32 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc CLUT loop allocation */
     DrawFrame frame;
     EgoNode *root = visitor->cur;
     EgoChrOvr *node;
@@ -172,21 +171,21 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
         if (g_update_paused == 0) {
             node->progress -= node->step;
         }
-        r_8.i = (s32)(node->progress * 256.0f);
-        r_6.i = r_8.i;
+        r_8 = (s32)(node->progress * 256.0f);
+        r_6 = r_8;
         __asm__("" : "+r"(r_6)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        if (r_6.i < 0) {
-            r_6.i = 0;
+        if (r_6 < 0) {
+            r_6 = 0;
         }
         width = node->rampWidth;
-        for (; r_6.i < 256 && r_6.i < r_8.i + width; r_6.i++) {
-            u8 *p = node->clutData + ((r_6.i & 0xE0) << 2);
-            p += g_KeMdlClutBlockOfs[r_6.i & 0x1F] << 2;
-            p[3] = (u8)(s32)(((float)(r_6.i - r_8.i) / (float)width) * 128.0f);
+        for (; r_6 < 256 && r_6 < r_8 + width; r_6++) {
+            u8 *p = node->clutData + ((r_6 & 0xE0) << 2);
+            p += g_KeMdlClutBlockOfs[r_6 & 0x1F] << 2;
+            p[3] = (u8)(s32)(((float)(r_6 - r_8) / (float)width) * 128.0f);
         }
         {
             s32 cond;
-            r_7 = r_6.i;
+            r_7 = r_6;
             cond = (r_7 < 256);
             zero_cnt = 0;
             if (cond) {
@@ -258,8 +257,6 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
             ChrSpr *spr;
             u8 *nrm_base;
             ChrTri *tri;
-            register ChrPrim *prim __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
-            ChrTri *next_tri;
             u_long128 *tbl;
             u32 init_cnt;
             u32 mesh_cnt;
@@ -292,7 +289,6 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
             }
 
             if (init_cnt != 0) {
-                r_8.p = spr->cur;
                 do {
                     ChrMesh *mesh = spr->mesh;
                     ChrModel *model;
@@ -310,130 +306,69 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
                     spr->model = model;
                     do {
                         s32 tri_cnt;
-                        prim = spr->prim;
-                        if (prim->type != 0x10) {
+                        if (spr->prim->type != 0x10) {
                             goto flush_cur_live; /* goto: exit nested prim/mesh loops to DMA flush on non-triangle primitive */
                         }
-                        tri = (ChrTri *)(prim + 1);
-                        tri_cnt = prim->tri_cnt;
+                        tri = (ChrTri *)(spr->prim + 1);
+                        tri_cnt = spr->prim->tri_cnt;
                         spr->tri_cnt = tri_cnt;
-                        if ((tri_cnt << 16) > 0) {
+                        if ((s16)spr->tri_cnt > 0) {
                             /* volatile: EE DMA GIF channel & D_STAT MMIO registers (HW MMIO) */
-                            register volatile u32 *d_stat __asm__("$22") = (volatile u32 *)0x1000E010; /* DEBT(REG): pin to match ee-gcc allocation */
-                            register volatile u32 *d2_madr __asm__("$21") = (volatile u32 *)0x1000A010; /* DEBT(REG): pin to match ee-gcc allocation */
-                            register volatile u32 *d2_qwc __asm__("$20") = (volatile u32 *)0x1000A020; /* DEBT(REG): pin to match ee-gcc allocation */
-                            register volatile u32 *d2_chcr __asm__("$19") = (volatile u32 *)0x1000A000; /* DEBT(REG): pin to match ee-gcc allocation */
+                            register volatile u32 *d_stat __asm__("$22") = (volatile u32 *)0x1000E010; /* DEBT(REG): loop.c pass 2 hoists 0x80000000/256 instead of 4 without these 4 MMIO pins */
+                            register volatile u32 *d2_madr __asm__("$21") = (volatile u32 *)0x1000A010; /* DEBT(REG): pin to match ee-gcc hoisted DMA MMIO regs */
+                            register volatile u32 *d2_qwc __asm__("$20") = (volatile u32 *)0x1000A020; /* DEBT(REG): pin to match ee-gcc hoisted DMA MMIO regs */
+                            register volatile u32 *d2_chcr __asm__("$19") = (volatile u32 *)0x1000A000; /* DEBT(REG): pin to match ee-gcc hoisted DMA MMIO regs */
                             u32 c4 = 4;
-                            goto tri_loop_entry; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
                             do {
-                                prim = spr->prim;
-                                r_8.p = spr->cur;
-                            tri_loop_entry:
+                                u8 *lim = spr->buf_end - 0x10;
+                                if ((u32)(lim - spr->cur) < 0x160U) {
+                                    u32 toggle;
+                                    u8 *new_buf;
+                                    *(unsigned long *)spr->cur = 0x8000UL;
+                                    while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+                                    }
+                                    *d_stat = c4;
+                                    *d2_madr = (u32)(uptr)spr->buf_start | 0x80000000U;
+                                    *d2_qwc = (u32)((spr->cur + 0x10) - spr->buf_start) >> 4;
+                                    *d2_chcr = 0x100;
+                                    toggle = spr->buf_toggle + 1;
+                                    spr->buf_toggle = toggle;
+                                    new_buf = spr->dma_buf[toggle & 1];
+                                    spr->cur = new_buf;
+                                    spr->buf_start = new_buf;
+                                    spr->buf_end = new_buf + 0x1C00;
+                                }
                                 {
-                                    u8 *lim = spr->buf_end - 0x10;
-                                    register u32 i0 __asm__("$24"); /* DEBT(REG): pin to match ee-gcc allocation */
-                                    u32 i1;
-                                    u32 i2;
-                                    u32 u0;
-                                    u32 v0;
-                                    u32 u1;
-                                    u32 v1;
+                                    register u32 i0 __asm__("$24") = tri->i0; /* DEBT(REG): pin to match ee-gcc allocation */
+                                    ChrVtx *vb = (ChrVtx *)spr->vtx_base;
+                                    ChrVtx *vp0 = &vb[i0];
+                                    ChrVtx *vp1 = &vb[tri->i1];
+                                    ChrVtx *vp2 = &vb[tri->i2];
                                     register u32 u2 __asm__("$17"); /* DEBT(REG): pin to match ee-gcc allocation */
                                     register u32 v2 __asm__("$18"); /* DEBT(REG): pin to match ee-gcc allocation */
-                                    ChrVtx *vp0;
-                                    ChrVtx *vp1;
-                                    ChrVtx *vp2;
-                                    if ((u32)(lim - r_8.p) < 0x160U) {
-                                        u8 *buf_start;
-                                        u32 toggle;
-                                        u8 *new_buf;
-                                        *(unsigned long *)r_8.p = 0x8000UL;
-                                        next_tri = tri + 1;
-                                        buf_start = spr->buf_start;
-                                        i0 = tri->i0;
-                                        r_6.p = spr->vtx_base;
-                                        i1 = tri->i1;
-                                        i2 = tri->i2;
-                                        u0 = tri->u0;
-                                        v0 = tri->v0;
-                                        u1 = tri->u1;
-                                        v1 = tri->v1;
-                                        u2 = tri->u2;
-                                        v2 = tri->v2;
-                                        while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-                                        }
-                                        __asm__("" : "+r"(buf_start), "+r"(i0), "+r"(i1), "+r"(i2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                                        r_3.p = buf_start - 0x10;
-                                        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                                        {
-                                            u32 madr = 0x80000000U;
-                                            u32 qwc;
-                                            u32 c256;
-                                            *d_stat = c4;
-                                            madr = (u32)(uptr)buf_start | madr;
-                                            qwc = (u32)(r_8.p - r_3.p);
-                                            *d2_madr = madr;
-                                            qwc >>= 4;
-                                            c256 = 0x100;
-                                            *d2_qwc = qwc;
-                                            r_5.i = 0x1C00;
-                                            __asm__ volatile("" : "+r"(c256) : "r"(r_5), "r"(qwc)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                                            *d2_chcr = c256;
-                                            toggle = spr->buf_toggle + 1;
-                                            spr->buf_toggle = toggle;
-                                            new_buf = (u8 *)spr + ((toggle & 1) * (u32)r_5.i + 0x1E0);
-                                        }
-                                        spr->cur = new_buf;
-                                        spr->buf_start = new_buf;
-                                        spr->buf_end = new_buf + 0x1C00;
-                                    } else {
-                                        i0 = tri->i0;
-                                        next_tri = tri + 1;
-                                        r_6.p = spr->vtx_base;
-                                        i1 = tri->i1;
-                                        i2 = tri->i2;
-                                        u0 = tri->u0;
-                                        v0 = tri->v0;
-                                        u1 = tri->u1;
-                                        v1 = tri->v1;
-                                        u2 = tri->u2;
-                                        v2 = tri->v2;
-                                    }
-                                    {
-                                        register u32 o0 __asm__("$2") = i0 << 4; /* DEBT(REG): pin to match ee-gcc allocation */
-                                        register u32 o1 __asm__("$4") = i1 << 4; /* DEBT(REG): pin to match ee-gcc allocation */
-                                        r_3.i = (s32)(i2 << 4);
-                                        vp0 = (ChrVtx *)(r_6.p + o0);
-                                        vp1 = (ChrVtx *)(r_6.p + o1);
-                                        vp2 = (ChrVtx *)(r_6.p + (u32)r_3.i);
-                                        spr->st[0].u = u0;
-                                        spr->st[0].v = v0;
-                                        spr->st[1].u = u1;
-                                        spr->st[1].v = v1;
-                                        spr->st[2].u = u2;
-                                        spr->st[2].v = v2;
-                                        spr->vtx[0].x = vp0->x;
-                                        spr->vtx[0].y = vp0->y;
-                                        spr->vtx[0].z = vp0->z;
-                                        spr->vp2_save = vp2;
-                                        spr->vtx[1].x = vp1->x;
-                                        spr->vtx[1].y = vp1->y;
-                                        spr->vtx[1].z = vp1->z;
-                                        spr->vtx[2].x = vp2->x;
-                                        spr->vtx[2].y = vp2->y;
-                                        spr->vtx[2].z = vp2->z;
-                                    }
-                                    spr->tex0 = ((unsigned long)prim->tex0_hi << 32) | (unsigned long)prim->tex0_lo;
-                                    CHR_VU0_DRAW_TRI(spr, tri, nrm_base);
-                                    tri = next_tri;
+                                    spr->st[0].u = tri->u0;
+                                    spr->st[0].v = tri->v0;
+                                    spr->st[1].u = tri->u1;
+                                    spr->st[1].v = tri->v1;
+                                    u2 = tri->u2;
+                                    v2 = tri->v2;
+                                    spr->st[2].u = u2;
+                                    spr->st[2].v = v2;
+                                    spr->vtx[0].x = vp0->x;
+                                    spr->vtx[0].y = vp0->y;
+                                    spr->vtx[0].z = vp0->z;
+                                    spr->vp2_save = vp2;
+                                    spr->vtx[1].x = vp1->x;
+                                    spr->vtx[1].y = vp1->y;
+                                    spr->vtx[1].z = vp1->z;
+                                    spr->vtx[2].x = vp2->x;
+                                    spr->vtx[2].y = vp2->y;
+                                    spr->vtx[2].z = vp2->z;
                                 }
-                                {
-                                    s32 tc = spr->tri_cnt - 1;
-                                    spr->tri_cnt = tc;
-                                    tri_cnt = tc;
-                                }
-                            } while ((tri_cnt << 16) > 0);
-                            r_8.p = spr->cur;
+                                spr->tex0 = ((unsigned long)spr->prim->tex0_hi << 32) | (unsigned long)spr->prim->tex0_lo;
+                                CHR_VU0_DRAW_TRI(spr, tri, nrm_base);
+                                tri++;
+                            } while ((s16)(--spr->tri_cnt) > 0);
                         }
                         spr->prim = (ChrPrim *)tri;
                     } while (((ChrPrim *)tri)->type != -1);
@@ -444,31 +379,18 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
                         mesh_cnt = rem & 0xFF;
                     }
                 } while (mesh_cnt != 0);
-            } else {
-                r_8.p = spr->cur;
             }
 
         flush_cur_live:
-            {
-                u8 *buf_start = spr->buf_start;
-                if (r_8.p != buf_start) {
-                    *(unsigned long *)r_8.p = 0x8000UL;
-                    while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-                    }
-                    __asm__("" : "+r"(buf_start) : : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    r_6.p = buf_start - 0x10;
-                    __asm__("" : "+r"(r_6)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    {
-                        u32 v_stat = 4;
-                        volatile u32 *r_madr = (volatile u32 *)0x1000A010; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
-                        u32 v_madr = (u32)(uptr)buf_start | 0x80000000U;
-                        *((volatile u32 *)0x1000E010) = v_stat; /* volatile: DMA D_STAT (HW MMIO) */
-                        *r_madr = v_madr;
-                    }
-                    *(volatile u32 *)0x1000A020 = (u32)(r_8.p - r_6.p) >> 4; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
-                    *(volatile u32 *)0x1000A000 = 0x100; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-                    while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-                    }
+            if (spr->cur != spr->buf_start) {
+                *(unsigned long *)spr->cur = 0x8000UL;
+                while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+                }
+                *(volatile u32 *)0x1000E010 = 4; /* volatile: DMA D_STAT (HW MMIO) */
+                *(volatile u32 *)0x1000A010 = (u32)(uptr)spr->buf_start | 0x80000000U; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
+                *(volatile u32 *)0x1000A020 = (u32)((spr->cur + 0x10) - spr->buf_start) >> 4; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
+                *(volatile u32 *)0x1000A000 = 0x100; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+                while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
                 }
             }
             op_spr_free(sizeof(ChrSpr));

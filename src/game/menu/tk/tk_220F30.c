@@ -8,6 +8,7 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/menu_tk_ui_ext.h"
+#include "ffx/op_pad.h"
 
 int TkBtlEndCheckLegendWeapon(void)
 {
@@ -323,70 +324,18 @@ int AtelGetKeepPlayStatusFanfare(void);
 int AtelGetKeepPlayStatusFadeIn(void);
 void Sg_FadeIn(int a);
 
-void TkBtlEndCtrl(void)
+/* One step of the result screens. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void TkBtlEnd_Step(s32 *state, int step, int pad, int rep, int trg)
 {
     u8 *buf;
-    int pad;
-    int rep;
-    int trg;
-    s32 *state;
-    int st;
     int i;
     int ok;
 
-    pad = TOMenuGetControlPad();
-    rep = TOMenuGetControlPadRep();
-    trg = TOMenuGetControlPadTrg();
-
-    g_BtlEndFadeMain += g_TkBtlEndFadeMainStep;
-    if (g_BtlEndFadeMain > 0x1000) {
-        g_BtlEndFadeMain = 0x1000;
-    }
-    if (g_BtlEndFadeMain < 0) {
-        g_BtlEndFadeMain = 0;
-    }
-
-    g_BtlEndFadeGil += g_BtlEndFadeGilSpeed;
-    if (g_BtlEndFadeGil > 0x1000) {
-        g_BtlEndFadeGil = 0x1000;
-    }
-    if (g_BtlEndFadeGil < 0) {
-        g_BtlEndFadeGil = 0;
-    }
-
-    g_BtlEndFadeSpoils += g_BtlEndFadeSpoilsSpeed;
-    if (g_BtlEndFadeSpoils > 0x1000) {
-        g_BtlEndFadeSpoils = 0x1000;
-    }
-    if (g_BtlEndFadeSpoils < 0) {
-        g_BtlEndFadeSpoils = 0;
-    }
-
-    g_BtlEndFadeTicker += 0x100;
-    if (g_BtlEndFadeTicker > 0x1000) {
-        g_BtlEndFadeTicker = 0x1000;
-    }
-
-    g_BtlEndFadeNotice += g_TkBtlEndFadeNoticeStep;
-    if (g_BtlEndFadeNotice > 0x1000) {
-        g_BtlEndFadeNotice = 0x1000;
-    }
-    if (g_BtlEndFadeNotice < 0) {
-        g_BtlEndFadeNotice = 0;
-    }
-
-    if (trg == 0x100) {
-        TODebugClearPrintFlag();
-    }
-
-    st = g_TkBtlEndState;
-    state = &g_TkBtlEndState;
-again:
-    switch (st) {
+    switch (step) {
     case 0:
         *state = 9;
-        st = 9;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        TkBtlEnd_Step(state, 9, pad, rep, trg);
+        return;
     case 1:
         if (AtelGetKeepPlayStatusFanfare() != 0) {
             *state = 2;
@@ -422,8 +371,8 @@ again:
     case 9:
         TOSeqStartScene(1, g_TkBtlEndSeqScene4);
         if (g_TkBtlEndHasAp == 0) {
-            st = 0x10;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            TkBtlEnd_Step(state, 0x10, pad, rep, trg);
+            return;
         }
         *state = 0xA;
     case 10:
@@ -447,7 +396,7 @@ again:
         if (BtlEnd_CountApSteps() == 0) {
             *state = 0xD;
         }
-        if (rep & 0x20) {
+        if (rep & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             while (BtlEnd_CountApSteps() != 0) {
             }
@@ -459,7 +408,7 @@ again:
         *state = 0xE;
         break;
     case 14:
-        if (rep & 0x20) {
+        if (rep & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             BtlEnd_SetListState(3);
             *state = 0xF;
@@ -495,7 +444,7 @@ again:
         }
         break;
     case 19:
-        if (rep & 0x20) {
+        if (rep & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             g_TkBtlEndFadeNoticeStep = -0x200;
             g_BtlEndFadeGilSpeed = 0x80;
@@ -534,10 +483,10 @@ again:
     case 24:
         if (BtlEnd_StepGil() == 0) {
             *state = 0x19;
-            st = 0x19;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            TkBtlEnd_Step(state, 0x19, pad, rep, trg);
+            return;
         }
-        if (rep & 0x20) {
+        if (rep & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             while (BtlEnd_StepGil() != 0) {
             }
@@ -552,7 +501,7 @@ again:
         *state = 0x1A;
         break;
     case 26:
-        if (rep & 0x20) {
+        if (rep & OP_PAD_CIRCLE) {
             SndSepPlaySimple(0x80000001);
             g_TkBtlEndFadeNoticeStep = -0x200;
             g_BtlEndFadeGilSpeed = -0x80;
@@ -592,28 +541,28 @@ again:
         *state = 0x20;
         break;
     case 32:
-        if (trg & 0x100) {
+        if (trg & OP_PAD_SELECT) {
             if (TkBtlEndCheckLegendWeapon() == 0) {
                 SndSepPlaySimple(0x80000001);
                 *state = 0x2A;
-                st = 0x2A;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x2A, pad, rep, trg);
+                return;
             }
             SndSepPlaySimple(0x80000003);
             *state = 0x22;
-            st = 0x22;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            TkBtlEnd_Step(state, 0x22, pad, rep, trg);
+            return;
         }
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             if (BtlEnd_SelectedWeapon()->equippedBy != 0xFF) {
                 SndSepPlaySimple(0x80000003);
             } else {
                 SndSepPlaySimple(0x80000001);
                 *state = 0x24;
             }
-        } else if (trg & 0x40) {
+        } else if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000003);
-        } else if (rep & 0x1000) {
+        } else if (rep & OP_PAD_UP) {
             if (g_BtlEndSpoilWeaponSide == 0) {
                 g_TkBtlEndSpoilWeaponCursor[0]--;
                 if (g_TkBtlEndSpoilWeaponCursor[0] >= 0) {
@@ -627,8 +576,8 @@ again:
                         g_BtlEndSpoilWeaponSpeed = 0x333;
                         SndSepPlaySimple(0x80000001);
                         *state = 0x21;
-                        st = 0x21;
-                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                        TkBtlEnd_Step(state, 0x21, pad, rep, trg);
+                        return;
                     }
                 }
             } else {
@@ -639,7 +588,7 @@ again:
                     g_TkBtlEndSpoilWeaponCursor[g_BtlEndSpoilWeaponSide] = 0;
                 }
             }
-        } else if (rep & 0x4000) {
+        } else if (rep & OP_PAD_DOWN) {
             if (g_BtlEndSpoilWeaponSide == 0) {
                 g_TkBtlEndSpoilWeaponCursor[0]++;
                 if (g_TkBtlEndSpoilWeaponCursor[0] < 6) {
@@ -653,8 +602,8 @@ again:
                         g_BtlEndSpoilWeaponSpeed = 0x333;
                         SndSepPlaySimple(0x80000001);
                         *state = 0x21;
-                        st = 0x21;
-                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                        TkBtlEnd_Step(state, 0x21, pad, rep, trg);
+                        return;
                     }
                 }
             } else {
@@ -665,18 +614,18 @@ again:
                     g_TkBtlEndSpoilWeaponCursor[g_BtlEndSpoilWeaponSide] = 7;
                 }
             }
-        } else if (trg & 0x8000) {
+        } else if (trg & OP_PAD_LEFT) {
             if (g_BtlEndSpoilWeaponSide == 1) {
                 g_BtlEndSpoilWeaponSide = 0;
                 SndSepPlaySimple(0x80000001);
             }
-        } else if (trg & 0x2000) {
+        } else if (trg & OP_PAD_RIGHT) {
             if (g_BtlEndSpoilWeaponSide == 0) {
                 g_BtlEndSpoilWeaponSide = 1;
                 SndSepPlaySimple(0x80000001);
             }
         } else {
-            if ((rep & 1) && pad == 1 && g_BtlEndSpoilWeaponSide == 0) {
+            if ((rep & OP_PAD_L2) && pad == OP_PAD_L2 && g_BtlEndSpoilWeaponSide == 0) {
                 g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop - 6;
                 if (g_BtlEndSpoilWeaponTarget < 0) {
                     g_BtlEndSpoilWeaponTarget = 0;
@@ -686,11 +635,11 @@ again:
                     g_BtlEndSpoilWeaponScroll = -0x1000;
                     g_BtlEndSpoilWeaponSpeed = 0x111;
                     *state = 0x21;
-                    st = 0x21;
-                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                    TkBtlEnd_Step(state, 0x21, pad, rep, trg);
+                    return;
                 }
             }
-            if (rep & 2) {
+            if (rep & OP_PAD_R2) {
                 if (pad != 2) {
                     break;
                 }
@@ -709,8 +658,8 @@ again:
                     g_BtlEndSpoilWeaponSpeed = 0x111;
                     g_BtlEndSpoilWeaponScroll = 0x1000;
                     *state = 0x21;
-                    st = 0x21;
-                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                    TkBtlEnd_Step(state, 0x21, pad, rep, trg);
+                    return;
                 }
             }
         }
@@ -722,8 +671,8 @@ again:
                 g_BtlEndSpoilWeaponScroll = 0;
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x20;
-                st = 0x20;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x20, pad, rep, trg);
+                return;
             }
         } else {
             g_BtlEndSpoilWeaponScroll += g_BtlEndSpoilWeaponSpeed;
@@ -731,8 +680,8 @@ again:
                 g_BtlEndSpoilWeaponScroll = 0;
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x20;
-                st = 0x20;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x20, pad, rep, trg);
+                return;
             }
         }
         break;
@@ -751,33 +700,33 @@ again:
         g_BtlEndSwapping = 1;
         *state = 0x25;
     case 37:
-        if (trg & 0x100) {
+        if (trg & OP_PAD_SELECT) {
             if (TkBtlEndCheckLegendWeapon() == 0) {
                 SndSepPlaySimple(0x80000001);
                 *state = 0x2A;
-                st = 0x2A;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x2A, pad, rep, trg);
+                return;
             }
             SndSepPlaySimple(0x80000003);
             *state = 0x28;
-            st = 0x28;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            TkBtlEnd_Step(state, 0x28, pad, rep, trg);
+            return;
         }
-        if (trg & 0x40) {
+        if (trg & OP_PAD_CROSS) {
             SndSepPlaySimple(0x80000004);
-            st = 0x27;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            TkBtlEnd_Step(state, 0x27, pad, rep, trg);
+            return;
         }
-        if (trg & 0x20) {
+        if (trg & OP_PAD_CIRCLE) {
             SaveEquipment *weapon = MsGetSaveWeapon(g_BtlEndSaveWeaponList[g_BtlEndSpoilWeaponTop + g_TkBtlEndSpoilWeaponCursor[0]], &buf);
             if (weapon->equippedBy == 0xFF || !weapon->occupied) {
                 SndSepPlaySimple(0x80000001);
                 MsExchangeSaveWeapon();
-                st = 0x27;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x27, pad, rep, trg);
+                return;
             }
             SndSepPlaySimple(0x80000003);
-        } else if (rep & 0x1000) {
+        } else if (rep & OP_PAD_UP) {
             if (g_BtlEndSpoilWeaponSide != 0) {
                 g_TkBtlEndSpoilWeaponCursor[0]--;
                 if (g_TkBtlEndSpoilWeaponCursor[0] >= 0) {
@@ -791,8 +740,8 @@ again:
                         g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop;
                         g_BtlEndSpoilWeaponSpeed = 0x333;
                         *state = 0x26;
-                        st = 0x26;
-                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                        TkBtlEnd_Step(state, 0x26, pad, rep, trg);
+                        return;
                     }
                 }
             } else {
@@ -803,7 +752,7 @@ again:
                     g_TkBtlEndSpoilWeaponCursor[1] = 0;
                 }
             }
-        } else if (rep & 0x4000) {
+        } else if (rep & OP_PAD_DOWN) {
             if (g_BtlEndSpoilWeaponSide != 0) {
                 g_TkBtlEndSpoilWeaponCursor[0]++;
                 if (g_TkBtlEndSpoilWeaponCursor[0] < 6) {
@@ -817,8 +766,8 @@ again:
                         g_BtlEndSpoilWeaponSpeed = 0x333;
                         SndSepPlaySimple(0x80000001);
                         *state = 0x26;
-                        st = 0x26;
-                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                        TkBtlEnd_Step(state, 0x26, pad, rep, trg);
+                        return;
                     }
                 }
             } else {
@@ -830,7 +779,7 @@ again:
                 }
             }
         } else {
-            if ((rep & 1) && g_BtlEndSpoilWeaponSide != 0) {
+            if ((rep & OP_PAD_L2) && g_BtlEndSpoilWeaponSide != 0) {
                 g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop - 6;
                 if (g_BtlEndSpoilWeaponTarget < 0) {
                     g_BtlEndSpoilWeaponTarget = 0;
@@ -840,11 +789,11 @@ again:
                     g_BtlEndSpoilWeaponScroll = -0x1000;
                     g_BtlEndSpoilWeaponSpeed = 0x111;
                     *state = 0x26;
-                    st = 0x26;
-                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                    TkBtlEnd_Step(state, 0x26, pad, rep, trg);
+                    return;
                 }
             }
-            if ((rep & 2) && g_BtlEndSpoilWeaponSide != 0) {
+            if ((rep & OP_PAD_R2) && g_BtlEndSpoilWeaponSide != 0) {
                 g_BtlEndSpoilWeaponTarget = g_BtlEndSpoilWeaponTop + 6;
                 if (g_BtlEndSpoilWeaponTarget >= g_BtlEndSaveWeaponCount - 6) {
                     g_BtlEndSpoilWeaponTarget = g_BtlEndSaveWeaponCount - 6;
@@ -857,8 +806,8 @@ again:
                     g_BtlEndSpoilWeaponSpeed = 0x111;
                     g_BtlEndSpoilWeaponScroll = 0x1000;
                     *state = 0x26;
-                    st = 0x26;
-                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                    TkBtlEnd_Step(state, 0x26, pad, rep, trg);
+                    return;
                 }
             }
         }
@@ -870,8 +819,8 @@ again:
                 g_BtlEndSpoilWeaponScroll = 0;
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x25;
-                st = 0x25;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x25, pad, rep, trg);
+                return;
             }
         } else {
             g_BtlEndSpoilWeaponScroll += g_BtlEndSpoilWeaponSpeed;
@@ -879,8 +828,8 @@ again:
                 g_BtlEndSpoilWeaponScroll = 0;
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x25;
-                st = 0x25;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                TkBtlEnd_Step(state, 0x25, pad, rep, trg);
+                return;
             }
         }
         break;
@@ -927,6 +876,59 @@ again:
     }
 }
 
+void TkBtlEndCtrl(void)
+{
+    int pad;
+    int rep;
+    int trg;
+
+    pad = TOMenuGetControlPad();
+    rep = TOMenuGetControlPadRep();
+    trg = TOMenuGetControlPadTrg();
+
+    g_BtlEndFadeMain += g_TkBtlEndFadeMainStep;
+    if (g_BtlEndFadeMain > 0x1000) {
+        g_BtlEndFadeMain = 0x1000;
+    }
+    if (g_BtlEndFadeMain < 0) {
+        g_BtlEndFadeMain = 0;
+    }
+
+    g_BtlEndFadeGil += g_BtlEndFadeGilSpeed;
+    if (g_BtlEndFadeGil > 0x1000) {
+        g_BtlEndFadeGil = 0x1000;
+    }
+    if (g_BtlEndFadeGil < 0) {
+        g_BtlEndFadeGil = 0;
+    }
+
+    g_BtlEndFadeSpoils += g_BtlEndFadeSpoilsSpeed;
+    if (g_BtlEndFadeSpoils > 0x1000) {
+        g_BtlEndFadeSpoils = 0x1000;
+    }
+    if (g_BtlEndFadeSpoils < 0) {
+        g_BtlEndFadeSpoils = 0;
+    }
+
+    g_BtlEndFadeTicker += 0x100;
+    if (g_BtlEndFadeTicker > 0x1000) {
+        g_BtlEndFadeTicker = 0x1000;
+    }
+
+    g_BtlEndFadeNotice += g_TkBtlEndFadeNoticeStep;
+    if (g_BtlEndFadeNotice > 0x1000) {
+        g_BtlEndFadeNotice = 0x1000;
+    }
+    if (g_BtlEndFadeNotice < 0) {
+        g_BtlEndFadeNotice = 0;
+    }
+
+    if (trg == OP_PAD_SELECT) {
+        TODebugClearPrintFlag();
+    }
+
+    TkBtlEnd_Step(&g_TkBtlEndState, g_TkBtlEndState, pad, rep, trg);
+}
 void TkBtlEndBGRect(void)
 {
     TkMenuDrawRect(0, 0, 0x200, 0x1A0, 0x80BA8C00, 0x80832400);

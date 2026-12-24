@@ -23,7 +23,7 @@ extern char g_msg_s1_kirakira2_init[];
 
 void Sg_Flash(int, int, int, int);
 int effect_debug_log(char *, ...);
-void effect_debug_error(char *);
+void effect_debug_error(char *, ...);
 void timed_effect_ring_update(TtRing *);
 int timed_effect_ring_end(TtRing *);
 

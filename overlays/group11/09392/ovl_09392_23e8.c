@@ -272,7 +272,7 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
 
     effect_gs_set_overlay_blend_state();
     s2 = effect_target_get_handle(-1);
-    s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, 2, 6))->header.tex0;
+    s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 6))->header.tex0;
     sceVu0UnitMatrix(mat2);
     effect_target_get_root_mtx(-1, mat1);
     mesh_draw_animated_uv(s2, g_caster_mdc, mat1, mat2, s1, 0.0f, s4, s3->fD800);
@@ -293,7 +293,7 @@ void metamorphosis1_shatter_draw_task(P8Task *a0)
     P8CopyTaskVector(mat[3], &s0->qD20);
     mat[3][1] -= 1.5f;
     triangle_particles_gs_setup();
-    p = op_oef2_a_get(&g_effect_oef2_data, 4, 0);
+    p = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
     r = triangle_particles_update_draw(p, s0->subD30, mat, 0x80);
     triangle_particles_gs_restore();
     if (r == 0) {
@@ -305,7 +305,7 @@ void metamorphosis1_shatter_init(void)
 {
     Obj9392 *s0 = g_scene_work;
 
-    triangle_particles_init_from_mesh(op_oef2_a_get(&g_effect_oef2_data, 4, 0), s0->subD30);
+    triangle_particles_init_from_mesh(op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0), s0->subD30);
 }
 
 void metamorphosis1_flash_shatter_start(void)

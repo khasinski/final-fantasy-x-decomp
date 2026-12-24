@@ -77,8 +77,8 @@ s32 anima_summon_init(int id)
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x100000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0xB, 2);
     op_oef2_sound_cue_multi(g_model_se_oef2, 0, 0x3E8, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, 6, 6), 0, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, 6, 7), 1, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 6), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 7), 1, 2);
 
     ego_task_tag_init(&g_precam_task_tag);
     ego_task_tag_init(&g_task_tag);

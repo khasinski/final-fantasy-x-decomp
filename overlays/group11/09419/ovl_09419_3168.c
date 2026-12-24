@@ -3,9 +3,9 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern int g_ppp_packet_buf;
-extern int g_anim_particle_packet_buf;
-extern u8 g_particle_heap_mgr;
+extern void *g_ppp_packet_buf;
+extern void *g_anim_particle_packet_buf;
+extern HeapMgr g_particle_heap_mgr;
 extern TtRing g_s0_tt_scene;
 extern TtRing g_s1_tt_scene;
 extern TtRing g_s2_tt_scene;
@@ -16,11 +16,11 @@ extern char g_msg_time2[];
 extern char g_msg_time3[];
 extern char g_msg_effect_terminate_time[];
 
-extern void *g_PppCurrentHeapMgr;
-extern int g_pppPacketPtr;
+extern HeapMgr *g_PppCurrentHeapMgr;
+extern void *g_pppPacketPtr;
 
 extern int effect_debug_log(char *, ...);
-extern void effect_debug_screen_print(char *, ...);
+extern int effect_debug_screen_print(char *, ...);
 extern void effect_debug_screen_locate(int, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);

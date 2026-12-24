@@ -32,13 +32,13 @@ void self_destruct_load_resources(Oef2Hdr *res)
 
     op_oef2_set2(res);
     for (i = 0; i < res->cnt[2]; i++) {
-        op_oef2_texture_load(op_oef2_a_get(res, 2, i), 1);
+        op_oef2_texture_load(op_oef2_a_get(res, OEF2_TABLE_TEXTURES, i), 1);
     }
     for (i = 0; i < res->cnt[3]; i++) {
-        op_oef2_clut_load(op_oef2_a_get(res, 3, i), 1);
+        op_oef2_clut_load(op_oef2_a_get(res, OEF2_TABLE_CLUTS, i), 1);
     }
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    g_sound_cue_0 = op_oef2_a_get(res, 6, 0);
+    g_sound_cue_0 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
 }
 
 int self_destruct_init(int eff_id)

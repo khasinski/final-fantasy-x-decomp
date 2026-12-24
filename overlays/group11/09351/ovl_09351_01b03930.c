@@ -35,17 +35,13 @@ void hellfire_fireball_charge_start(void)
     motion->acceleration[3] = 0.0f;
     sceVu0ApplyMatrix(motion->acceleration, scene->transform, motion->acceleration);
 
-    /* DEBT(ORDER): Preserve the countdown and velocity store sequence before starting the blur. */
-    {
-        volatile ParticleModelMotion *state = motion;
-        state->remaining = 43;
-        state->velocity[3] = 0.0f;
-        state->velocity[0] = 0.0f;
-        state->velocity[1] = 0.0f;
-        state->velocity[2] = 0.0f;
-    }
+    motion->remaining = 43;
+    motion->velocity[0] = 0.0f;
+    motion->velocity[1] = 0.0f;
+    motion->velocity[2] = 0.0f;
+    motion->velocity[3] = 0.0f;
     blur = &scene->phaseBlur;
-    ClearBlurCallback(blur);
+    blur->onFinish = 0;
     {
         s32 end = 60;
         blur->start = 40;

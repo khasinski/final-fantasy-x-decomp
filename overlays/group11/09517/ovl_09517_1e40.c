@@ -7,7 +7,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_light_mgr_set_color(LightMgr *, int, float *, int);
 extern void effect_light_mgr_set_dir(LightMgr *, int, float *, int);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_color_flash_start(ColorTrack *, int);
@@ -49,7 +49,7 @@ void giga_graviton_start_shell_and_lights(void)
     color[2] = 1.3f;
     effect_light_mgr_set_color(lights, 2, color, 100);
 
-    effect_screen_fade_gray_start(&w->fades[0], 60, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fades[0], 1.0f, 0.5f, 60, 0);
     effect_task_enqueue(effect_task_alloc(giga_graviton_uv_shell_task));
 }
 

@@ -21,7 +21,7 @@ extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **slot, void *res, int i)
 {
-    *slot = op_oef2_a_get(res, 6, i);
+    *slot = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, i);
 }
 
 static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
@@ -58,7 +58,7 @@ int mega_death_effect_setup(int effect)
     load_se(&g_sound_cue_0, g_effect_oef2, 0);
     load_se(&g_sound_cue_1, g_effect_oef2, 1);
     load_se(&g_sound_cue_2, g_effect_oef2, 2);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     apply_resources(DISC_PTR(struct T6_LtRes, g_particle_cfg->res), &g_wisp_particles,

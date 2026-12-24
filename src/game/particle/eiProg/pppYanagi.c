@@ -72,20 +72,22 @@ void ScreenProjection(struct W3Whole *arg0) {
     arg0->m[3][2] = (float) ((temp_f21 * -2.0f * temp_f22) / temp_f2);
 }
 
-int prcClipVertex(char *m, char *v, int n) {
-    int f;
-
-    vu0_clip_begin(m);
-    f = 0x3F;
-loop:
+/* Clips the vertices from v on against the matrix set by vu0_clip_begin. f keeps the planes that all vertices so far are
+ * outside of; the rest of the list is skipped when none is left. */
+static inline int prcClipRest(char *v, int n, int f) {
     VU0_CLIP_NEXT(v, f);
     if (f != 0) {
         MIPS_ADDI(n, -1);
         if (n > 0) {
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return prcClipRest(v, n, f);
         }
     }
     return f;
+}
+
+int prcClipVertex(char *m, char *v, int n) {
+    vu0_clip_begin(m);
+    return prcClipRest(v, n, 0x3F);
 }
 
 void KeVecAddRandom(float *v, float *d, int mode)

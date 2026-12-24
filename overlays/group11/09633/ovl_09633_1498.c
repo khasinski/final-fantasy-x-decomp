@@ -58,7 +58,7 @@ extern void effect_chr_load_start(s32);
 extern void *effect_chr_alloc_with_mgrp(s32);
 extern void mtx_scale_xyz(P8Mtx *, float);
 extern void effect_target_set_org_mtx_scale(s32, float);
-extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, s32, s32);
 extern void effect_color_flash_start(ColorTrack *, s32);
 
 void dark_magus_summon_script_task(P8Task *task);
@@ -208,82 +208,15 @@ void magus_summon_camera_init(void)
     copy_vec(camera->transform.m[3], work->poses[0].position.f);
 }
 
-void magus_summon_cleanup(void)
-{
-    Ch_Dispose(effect_target_get_handle(3));
-    Ch_Dispose(effect_target_get_handle(4));
-    Ch_Dispose(effect_target_get_handle(5));
-    effect_chr_dispose_with_mgrp(0x301A);
-    effect_chr_dispose_with_mgrp(0x301B);
-    effect_chr_dispose_with_mgrp(0x301C);
-    effect_set_map_render(1);
-    effect_camera_free();
-}
-
-void magus_summon_load_sisters(void)
-{
-    effect_chr_load_start(0x301A);
-    effect_chr_load_start(0x301B);
-    effect_chr_load_start(0x301C);
-}
-
-void magus_summon_spawn_sisters_hidden(void)
-{
-    MagusSummonWork *work = g_scene_work;
-    EffectTargetTable *targets = &g_targets;
-    void *chr;
-
-    chr = effect_chr_alloc_with_mgrp(0x301A);
-    targets->handles[0x20] = (uptr)chr;
-    targets->ids[3] = 0x20;
-    Ch_EnClip(chr, 0);
-
-    chr = effect_chr_alloc_with_mgrp(0x301B);
-    targets->handles[0x21] = (uptr)chr;
-    targets->ids[4] = 0x21;
-    Ch_EnClip(chr, 0);
-
-    chr = effect_chr_alloc_with_mgrp(0x301C);
-    targets->handles[0x22] = (uptr)chr;
-    targets->ids[5] = 0x22;
-    Ch_EnClip(chr, 0);
-
-    {
-        s32 count = targets->count;
-        targets->count = count + 3;
-    }
-
-    effect_target_set_org_mtx(3, &work->chrMatrices[3]);
-    copy_vec(work->poses[3].rotation.f, work->poses[0].rotation.f);
-    copy_vec(work->poses[3].position.f, work->poses[0].position.f);
-    work->poses[3].position.f[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(3, &work->chrMatrices[3], work->poses[3].rotation.f);
-    mtx_scale_xyz(&work->chrMatrices[3], 0.0f);
-    effect_target_set_org_mtx_scale(3, 0.0001f);
-
-    effect_target_set_org_mtx(4, &work->chrMatrices[4]);
-    copy_vec(work->poses[4].rotation.f, work->poses[1].rotation.f);
-    copy_vec(work->poses[4].position.f, work->poses[1].position.f);
-    work->poses[4].position.f[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(4, &work->chrMatrices[4], work->poses[4].rotation.f);
-    mtx_scale_xyz(&work->chrMatrices[4], 0.0f);
-    effect_target_set_org_mtx_scale(4, 0.0001f);
-
-    effect_target_set_org_mtx(5, &work->chrMatrices[5]);
-    copy_vec(work->poses[5].rotation.f, work->poses[2].rotation.f);
-    copy_vec(work->poses[5].position.f, work->poses[2].position.f);
-    work->poses[5].position.f[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(5, &work->chrMatrices[5], work->poses[5].rotation.f);
-    mtx_scale_xyz(&work->chrMatrices[5], 0.0f);
-    effect_target_set_org_mtx_scale(5, 0.0001f);
-}
+#define MAGUS_SISTERS 0
+#include "magus_sister_models.inc.c"
 
 void dark_magus_summon_brighten_flash(void)
 {
     MagusSummonWork *work = g_scene_work;
     ColorTrack *flash;
 
-    effect_screen_fade_gray_start(&work->fades[0], 1, 0, 1.0f, 1.2f);
+    effect_screen_fade_gray_start(&work->fades[0], 1.0f, 1.2f, 1, 0);
     flash = &work->flashes[0];
     flash->start[2] = 0xFF;
     flash->start[1] = 0xFF;
@@ -299,46 +232,4 @@ void dark_magus_summon_brighten_flash(void)
     effect_color_flash_start(flash, 0x4B);
 }
 
-void magus_summon_flash_white_short(void)
-{
-    MagusSummonWork *work = g_scene_work;
-    ColorTrack *flash = &work->flashes[0];
-
-    flash->end[2] = 0xFF;
-    flash->end[1] = 0xFF;
-    flash->end[0] = 0xFF;
-    flash->end[3] = 0x80;
-    flash->blend = 0x48;
-    flash->start[3] = 0;
-    flash->start[2] = 0;
-    flash->start[1] = 0;
-    flash->start[0] = 0;
-    flash->delay = 0;
-    flash->fix = 0;
-    effect_color_flash_start(flash, 0x14);
-    flash->hold = 1;
-
-    flash = &work->flashes[1];
-    flash->start[2] = 0xFF;
-    flash->start[1] = 0xFF;
-    flash->start[0] = 0xFF;
-    flash->start[3] = 0x80;
-    flash->blend = 0x48;
-    flash->end[3] = 0;
-    flash->end[2] = 0;
-    flash->end[1] = 0;
-    flash->end[0] = 0;
-    flash->fix = 0;
-    flash->delay = 0x15;
-    effect_color_flash_start(flash, 0x1E);
-}
-
-void magus_summon_set_back_color(s32 red, s32 green, s32 blue)
-{
-    s32 color[4];
-    color[0] = red;
-    color[1] = green;
-    color[2] = blue;
-    color[3] = 0x80;
-    yiSetBackColor(color);
-}
+#include "magus_white_flash.inc.c"

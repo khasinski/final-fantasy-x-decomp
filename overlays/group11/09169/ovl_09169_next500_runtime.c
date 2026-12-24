@@ -164,7 +164,7 @@ void opus_ovl_part_unload_oef2(Oef2Hdr *res)
     void *p;
 
     for (i = 0; i < res->cnt[8]; i++) {
-        p = op_oef2_a_get(res, 8, i);
+        p = op_oef2_a_get(res, OEF2_TABLE_PARTICLES, i);
         if (p != 0) {
             for (j = 0; j < 64; j++) {
                 if (g_particle_cfgs[j] == p) {
@@ -203,7 +203,7 @@ int opus_ovl_part_find_cfg(void *target)
 
     if (res != 0) {
         for (i = 0; i < res->cnt[8]; i++) {
-            if (op_oef2_a_get(res, 8, i) == target) {
+            if (op_oef2_a_get(res, OEF2_TABLE_PARTICLES, i) == target) {
                 return i;
             }
         }

@@ -49,7 +49,7 @@ extern void *g_ego_packet_ptr;
 extern float g_ego_world_screen_mtx[16];
 extern void *g_SgPacketPtr;
 
-void EgoOmd_free(void)
+void EgoOmd_free(void *msg)
 {
 }
 

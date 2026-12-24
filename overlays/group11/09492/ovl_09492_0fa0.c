@@ -2,6 +2,7 @@
 #include "target_geometry.h"
 
 extern void effect_get_map_center(float *);
+extern double fabs(double);
 extern double sqrt(double);
 
 /* Intersects the line from `start` to `end` with the circle of the arena, in the XZ plane. Gives the point
@@ -16,7 +17,6 @@ int slice_dice_uw_intersect_arena(float *out, float *start, float *end)
     float x1, z1;
     float x2, z2;
     float dx, dz;
-    double absA, absB;
 
     effect_get_map_center(center);
     a = end[2] - start[2];
@@ -32,15 +32,7 @@ int slice_dice_uw_intersect_arena(float *out, float *start, float *end)
         return 0;
     }
 
-    absB = b;
-    if (absB < 0.0) {
-        absB = -absB;
-    }
-    absA = a;
-    if (absA < 0.0) {
-        absA = -absA;
-    }
-    if (absB >= absA) {
+    if (fabs(b) >= fabs(a)) {
         x1 = (-ac + sqrt(discX)) / lengthSq;
         z1 = -(a * x1 + c) / b;
         x2 = (-ac - sqrt(discX)) / lengthSq;

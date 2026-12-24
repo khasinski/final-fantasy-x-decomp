@@ -4,7 +4,10 @@
  * fonts and menu textures with it, and the first-read step of the menu loads its data in the background. One unused
  * function uploads a file straight to GS memory. */
 #include "common.h"
+#include "ffx/menu_vram.h"
 #include "ffx/dma_channel.h"
+#include "ffx/gs_image.h"
+#include "ffx/gs_regs.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
@@ -66,19 +69,19 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
     }
     qwc = size / 16;
     pkt[0].ul128 = 0;
-    pkt[0].ui32[0] = (qwc + 6) | 0x70000000;
-    pkt[1].ul64[0] = 0x1000000000000004UL;
-    pkt[1].ul64[1] = 0xE;
-    pkt[2].ul64[0] = ((u64)dbp << 32) | ((u64)dbw << 48) | ((u64)dpsm << 56);
-    pkt[2].ul64[1] = 0x50;
+    pkt[0].ui32[0] = DMA_TAG_END(qwc + 6);
+    pkt[1].ul64[0] = SCE_GIF_SET_TAG(4, 0, 0, 0, 0, 1);
+    pkt[1].ul64[1] = 0xE; /* A+D */
+    pkt[2].ul64[0] = GS_SET_BITBLTBUF(0, 0, 0, dbp, dbw, dpsm);
+    pkt[2].ul64[1] = GS_REG_BITBLTBUF;
     pkt[3].ul64[0] = ((u64)dsax << 32) | ((u64)dsay << 48);
-    pkt[3].ul64[1] = 0x51;
+    pkt[3].ul64[1] = GS_REG_TRXPOS;
     pkt[4].ul64[0] = (u64)rrw | ((u64)rrh << 32);
-    pkt[4].ul64[1] = 0x52;
-    pkt[5].ul64[0] = 0;
-    pkt[5].ul64[1] = 0x53;
-    pkt[6].ul64[0] = (qwc | 0x8000) | 0x0800000000000000UL;
-    pkt[6].ul64[1] = 0x54;
+    pkt[4].ul64[1] = GS_REG_TRXREG;
+    pkt[5].ul64[0] = 0; /* from main memory to the GS */
+    pkt[5].ul64[1] = GS_REG_TRXDIR;
+    pkt[6].ul64[0] = SCE_GIF_SET_TAG(qwc, 1, 0, 0, 2, 0); /* IMAGE data */
+    pkt[6].ul64[1] = GS_REG_HWREG;
     vt->readFile(id, &pkt[7], 0, 0);
     vt->f8(0);
     FlushCache(0);

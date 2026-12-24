@@ -8,6 +8,7 @@ extern void func_01B09EF8(void *);
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
 #include "externs.h"
+#include "ffx/oef2.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -31,7 +32,7 @@ void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
     float v1[4];
     u32 *tex;
 
-    tex = op_oef2_a_get(g_effect_oef2, 2, 6);
+    tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 6);
 
     ego_vec_init(&a0->pos, (EgoNode *)g_scene_root);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);

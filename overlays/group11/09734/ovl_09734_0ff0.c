@@ -32,23 +32,23 @@ void doom_build_reaper_mtx(void *out_mtx) {
     float look_mtx[16];
     float target_pos[4];
     float caster_pos[4];
-    s32 r[2];
-    float vB0[4];
-    float vC0[4];
+    s32 side[2];
+    float party_target[4];
+    float enemy_target[4];
 
     sceVu0UnitMatrix(out_mtx);
     sceVu0UnitMatrix(look_mtx);
     sceVu0UnitMatrix(scale_mtx);
-    r[0] = effect_chr_get_team_side(g_caster_id);
-    r[1] = effect_chr_get_team_side(g_target_id);
-    if (r[0] == 1 && r[1] == 1) {
-        sceVu0CopyVector(vB0, g_target_optpos16);
-        vB0[1] = g_reaper_pos[1];
-        mtx_look_at(look_mtx, vB0, g_reaper_pos);
-    } else if (r[0] == 0 && r[1] == 0) {
-        sceVu0CopyVector(vC0, g_target_optpos16);
-        vC0[1] = g_reaper_pos[1];
-        mtx_look_at(look_mtx, vC0, g_reaper_pos);
+    side[0] = effect_chr_get_team_side(g_caster_id);
+    side[1] = effect_chr_get_team_side(g_target_id);
+    if (side[0] == 1 && side[1] == 1) {
+        sceVu0CopyVector(party_target, g_target_optpos16);
+        party_target[1] = g_reaper_pos[1];
+        mtx_look_at(look_mtx, party_target, g_reaper_pos);
+    } else if (side[0] == 0 && side[1] == 0) {
+        sceVu0CopyVector(enemy_target, g_target_optpos16);
+        enemy_target[1] = g_reaper_pos[1];
+        mtx_look_at(look_mtx, enemy_target, g_reaper_pos);
     } else {
         MsGetChrPos(g_target_id, target_pos);
         MsGetChrPos(g_caster_id, caster_pos);

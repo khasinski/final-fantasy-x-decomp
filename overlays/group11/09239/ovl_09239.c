@@ -48,10 +48,7 @@ void full_auto_seq_init_targets_wait_cue(W3Task *t)
     float d[4];
     int i;
     int idx;
-    int *slot;
-    float *vp;
     float k;
-    int ki;
 
     g_shot_index = 0;
     g_salvo_index = 0;
@@ -60,8 +57,7 @@ void full_auto_seq_init_targets_wait_cue(W3Task *t)
     for (i = 0; i < 7; i++) {
         do {
             idx = rand() % 7;
-            slot = &g_shot_impact_kinds[idx];
-        } while (*slot != 0);
+        } while (g_shot_impact_kinds[idx] != 0);
         if (i < g_RcefMainCtx.target_count) {
             rcefGetChrPosOpt(g_RcefMainCtx.targets[i], 6, g_shot_impact_positions[idx]);
             g_shot_impact_kinds[idx] = 1;
@@ -69,13 +65,10 @@ void full_auto_seq_init_targets_wait_cue(W3Task *t)
         } else {
             rcefGetChrPosOpt(g_RcefMainCtx.targets[rand() % g_RcefMainCtx.target_count], 0, g_shot_impact_positions[idx]);
             rcRandomDirXZ(d);
-            k = (float)rand() * 4.656612873077393e-10f * 10.0f + 10.0f;
-            /* DEBT(FAKE): Explicit MIPS_MFC1 prevents ee-gcc from rescheduling the random float move across VEC3_SCALE. */
-            MIPS_MFC1(ki, k);
-            VEC3_SCALE(d, d, ki);
-            vp = g_shot_impact_positions[idx];
-            VEC3_ADD(vp, vp, d);
-            *slot = 2;
+            k = RCEF_RANDOM() * 10.0f + 10.0f;
+            VEC3_SCALE(d, d, k);
+            VEC3_ADD(g_shot_impact_positions[idx], g_shot_impact_positions[idx], d);
+            g_shot_impact_kinds[idx] = 2;
             g_shot_target_ids[idx] = -1;
         }
     }

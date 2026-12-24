@@ -5,22 +5,22 @@
 
 extern float TkGetMessageSpeed(int speed);
 
-void TOTextScrollTick(TOMsgWindow *m)
+void TOTextScrollTick(TOMsgWindow *window)
 {
-    if (m->wait == 0) {
-        m->revealTime = (int)((float)m->revealTime + (float)m->speed * TkGetMessageSpeed(MsGetSaveConfigEnglish()));
+    if (window->wait == 0) {
+        window->revealTime = (int)((float)window->revealTime + (float)window->speed * TkGetMessageSpeed(MsGetSaveConfigEnglish()));
         if (TOGetFFXVideoMode() == 0) {
-            if (m->revealTime >= 30) {
-                m->shownWords += m->revealTime / 30;
-                m->revealTime %= 30;
+            if (window->revealTime >= 30) {
+                window->shownWords += window->revealTime / 30;
+                window->revealTime %= 30;
             }
         } else {
-            if (m->revealTime >= 25) {
-                m->shownWords += m->revealTime / 25;
-                m->revealTime %= 25;
+            if (window->revealTime >= 25) {
+                window->shownWords += window->revealTime / 25;
+                window->revealTime %= 25;
             }
         }
     } else {
-        m->wait--;
+        window->wait--;
     }
 }
