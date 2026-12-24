@@ -166,7 +166,7 @@ static inline void *atelSaveEventField(int byteOffset)
 }
 void MovieStopAndRelease(void);
 
-void TOSetAlbhedFlg(int v);
+void TOSetAlbhedFlg(int primer);
 void TkMsImportantClear(int v);
 
 int AtelBattleEndCallback(int a, int b, int c, int d);

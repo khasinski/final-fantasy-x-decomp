@@ -53,7 +53,7 @@ extern BtlChangeWinSel g_TOBtlChangeWinSel;
 extern GsAdPacket *g_TkMn2DrawBase;
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
-void TOMkpEasyMesFontLCenter(void *a, int b, int c);
+void TOMkpEasyMesFontLCenter(void *text, int x, int y);
 void TOBtlDrawParamPlate(int a, int b, int c);
 u8 *TOBtlGetChrName(int a);
 int MsGetCommandTarget(int id, int v, int flag, int d);
@@ -162,7 +162,7 @@ void TkMn2DrawValueSR(int p, int x, int y, int id);
 extern s16 g_TkMn2GillPlateValueOfs[2];
 extern s16 g_TkMn2GillPlateBaseOfs[2];
 
-void *TODrawFont3d80SmallGlyph(void *list, char *s, int x, int a, int b, int c, int d, int e, int f);
+void *TODrawFont3d80SmallGlyph(void *list, char *text, int x, int y, int clut, int r, int g, int b, int alpha);
 
 void *TOAddPktSheetCellPlateRGBA(void *list, int a, int x, int y, u32 c0, u32 c1);
 

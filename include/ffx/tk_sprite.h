@@ -72,8 +72,8 @@ void TOMenuCtrlYesNoWindow(Task *o);
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
 extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* separate variables: TOSeqGetRect and TOSeqGetPoint fill them one by one */
 extern int g_TOHelpWinColor0, g_TOHelpWinColor1, g_TOHelpPlateColor0, g_TOHelpPlateColor1;
-void *TOMenuDrawChrStatusPlate(void *list, int k, int x, int y);
-void *TOMenuDrawChrSmallPlate(void *list, int k, int x, int y);
+void *TOMenuDrawChrStatusPlate(void *list, int chr, int x, int y);
+void *TOMenuDrawChrSmallPlate(void *list, int chr, int x, int y);
 extern char g_TkMenuNameEntrySeqRectFchplt[], g_TkMenuNameEntrySeqColFchplt[], g_TkMenuNameEntrySeqRectNmfwnd[], g_TkMenuNameEntrySeqColNmfwnd0[], g_TkMenuNameEntrySeqColNmfwnd1[], g_TkMenuNameEntrySeqRectNmnplt[], g_TkMenuNameEntrySeqColNmnplt[], g_TkMenuNameEntrySeqNumFchplt[], g_TkMenuNameEntrySeqNumName1[], g_TkMenuNameEntrySeqNumName2[], g_TkMenuNameEntrySeqColNmline[], g_TkMenuNameEntrySeqPosNface[], g_TkMenuNameEntrySeqPosFchfont[], g_TkMenuNameEntrySeqPosNmline[], g_TkMenuNameEntrySeqPosName[], g_TkMenuNameEntrySeqPosKanaa[], g_TkMenuNameEntrySeqPosKanama[], g_TkMenuNameEntrySeqPosKanaga[], g_TkMenuNameEntrySeqPosAce[], g_TkMenuNameEntrySeqRectNmline[];
 extern s16 g_TkMenuNameEntryFacePos[2], g_TkMenuNameEntryKeyUsePosA[2], g_TkMenuNameEntryKeyUsePosB[2], g_TkMenuNameEntryKeyBlockPos0[2], g_TkMenuNameEntryKeyBlockPos1[2], g_TkMenuNameEntryKeyBlockPos2[2], g_TkMenuNameEntryAcePos[2];
 extern s16 g_TkMenuNameEntryKeyUseCellRect[4];

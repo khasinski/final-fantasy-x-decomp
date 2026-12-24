@@ -112,7 +112,7 @@ void TOInitSceneMessageWindow(void);
 void AtelEventRemove(void);
 void Sg_MemCheck(s32 a, void *b, s32 c);
 extern u8 g_TkMemCheckFileName[];
-void TOSetAlbhedFlg(int v);
+void TOSetAlbhedFlg(int primer);
 extern s8 g_SgExecSpecialEnable;
 void Sg_PlayerSetSpeed(s32 a, float v);
 void AtelSetMoveArrivalRadius(Actor *a, s32 slot, float v);

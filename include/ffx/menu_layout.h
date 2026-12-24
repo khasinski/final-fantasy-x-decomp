@@ -29,7 +29,7 @@ void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 
 struct TOMsgWindow;
-s32 _TOWaitMessageWaitNormal(struct TOMsgWindow *m);
+s32 _TOWaitMessageWaitNormal(struct TOMsgWindow *win);
 void TOTextScrollTick(struct TOMsgWindow *m);
 
 int AtelGetHyoukaMenuEnable(void);
@@ -55,7 +55,7 @@ typedef struct V4MenuDef {
 } V4MenuDef;
 extern const V4MenuDef g_TOMessageCallbackTable[];
 s32 TOGetMessageWindowMode(void);
-s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *m);
+s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *win);
 
 extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of g_TOBtlHelpMesText */
 extern s16 g_TOBtlHelpMesHeight; /* height half of the pair above (passed separately to _TOGetMessageWH) */

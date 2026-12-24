@@ -45,7 +45,7 @@ void TOBtlScanCommandWH(BattleMenuWindow *list);
 extern int g_TOBtlWinFrameColor0;
 extern int g_TOBtlWinFrameColor1;
 void TOMkpMenuIcon(int x, int y, int icon);
-void TOMkpMesValueType(int digits, int value, int x, int y, int dim);
+void TOMkpMesValueType(int digits, int value, int x, int y, int clut);
 void TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int page);
 int MsGetCommandMP(int owner, BattleActionData *ent);
 int TOCheckBtlCommandUse(int owner, int item);
@@ -166,10 +166,10 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *window);
 int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 
 
-void TODrawPlainTextStyle(u8 *text, int x, int y, u8 dim);
+void TODrawPlainTextStyle(u8 *text, int x, int y, u8 clut);
 void TOBtlAddCursorQueue(int a, s16 x, s16 y);
 
-void TOMkpButtonIcon(int c, int x, int y);
+void TOMkpButtonIcon(int id, int x, int y);
 
 /* GS image upload packet: GIF tag + BITBLTBUF/TRXPOS/TRXREG/TRXDIR (A+D), then the IMAGE tag */
 extern u64 g_TOGsCopyPacket[24];

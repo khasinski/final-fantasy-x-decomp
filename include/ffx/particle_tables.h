@@ -107,7 +107,7 @@ void eiAbmStart(void);
 void eiAbmCalc(void);
 
 /* also declared in s0.h / r0.h / q5.h (headers these chunks do not include) */
-void *TOAdpWindowFrameSheet3E00(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1);
 
 extern s16 g_TkMn2IShopChoPlateWidth;
 extern ExcelTable *g_MenuWShopAbilityPriceTable;
@@ -215,11 +215,11 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 
 void Atel_NameToLang1(u8 *src, u8 *dst); /* as in q1.h */
 
-void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style); /* as in r4.h */
+void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int clut); /* as in r4.h */
 
-void *TOAddPktMesFontLStyle(void *list, void *a, int b, int c, int d); /* as in r4.h */
+void *TOAddPktMesFontLStyle(void *list, void *text, int x, int y, int clut); /* as in r4.h */
 
-void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d); /* as in q5.h */
+void *TOAddPktBaseMesFont(void *list, void *text, int x, int y, int clut); /* as in q5.h */
 AbmLink *abmap_find_linked_node(AbmLink *p, int id, u16 *out);
 
 void op_fp_effect_init(void);

@@ -14,13 +14,13 @@ void TOMakePktXYOffset(int x, int y);
 void TOSetPolyG4A_RGBA(struct R4Quad *q, u32 i, u8 r, u8 g, u8 b, u8 a);
 void TODrawPolyG4A(struct R4Quad *q);
 void TOMkpSetEnvScreenScissor(void);
-void TOMkpValueFontLClutRightType(int a, int b, int c, int d, int e);
-int TOMkpBaseMesFontPlain(void *a, int b, int c); /* no return value */
-void TOMkpBaseMesFont(void *a, int b, int c, int d);
-void TOMkpBaseMesFontLClutTypeRGBA(int a, void *b, int c, int d, int e, int f, int g, int h, int i, int j);
+void TOMkpValueFontLClutRightType(int digits, int value, int x, int y, int clut);
+int TOMkpBaseMesFontPlain(void *text, int x, int y); /* no return value */
+void TOMkpBaseMesFont(void *text, int x, int y, int clut);
+void TOMkpBaseMesFontLClutTypeRGBA(int id, void *text, int x, int y, int clut, int fontMode, int r, int g, int b, int a);
 int TOMkpShapeByKind(int a, int b, int sel); /* no return value */
-int TOMkpMenuIconItemName(int a, int b, int c, int d); /* no return value */
-int TOMkpValueFontMClutRight(int a, int b, int c, int d); /* no return value */
+int TOMkpMenuIconItemName(int id, int x, int y, int clut); /* no return value */
+int TOMkpValueFontMClutRight(int value, int x, int y, int clut); /* no return value */
 void TOMkpWindowFrame(int x, int y, int w, int h, int c0, int c1);
 void TOMkpSetEnvBtlWindow(void);
 void TOMakePktButtonIconBox(u8 kind, s16 x, s16 y);
@@ -107,7 +107,7 @@ void TODrawScrollBar(int x, int y, int w, int h, int pos, int page, int total);
 void TOMoveEntry(int i, int x, int y, int v);
 void TOClearEntry(int i);
 void TOMkpWindowEntryBar(int i);
-int _TONopMessage(TOMsgWindow *window);
+int _TONopMessage(TOMsgWindow *win);
 int _TOShiftUpMessageRestart(TOMsgWindow *win);
 int _TOClearMessageWaitNormal(TOMsgWindow *win);
 int TOFirstInitMessageNormal(TOMsgWindow *win);
@@ -404,7 +404,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *o);
 void _TOBtlGetStdPad(BattleMenuWindow *wk);
 void _TOGetPadStatusPrepare(BattleMenuWindow *wk);
 void _TOBtlDrawTargetCursor(void);
-void TOMkpValueFont3d80(int value, int x, int y, int style);
+void TOMkpValueFont3d80(int value, int x, int y, int clut);
 int TOBtlOpenSimpleHelpMes(int index, u8 *text);
 void _TOBtlGetTargetPad(BattleMenuWindow *arg);
 int TkMenuGetDummyControlerFlag(void);
@@ -806,7 +806,7 @@ void MsSetSaveConfigEnglish(int a);
 int MsGetNextAP(int a);
 void MsEquipSaveWeapon(int a, int b, int c);
 KeyItemData *MsImportantPtr(int id, u8 **pos);
-void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1);
+void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 leftColor, u32 rightColor);
 void TODrawScissorXYWH(int x, int y, int w, int h);
 void TOMkpShapePair(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void TOMkpMenuSheetCell(int a, int b, int c);

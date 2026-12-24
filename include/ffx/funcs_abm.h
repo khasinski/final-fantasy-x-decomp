@@ -282,8 +282,8 @@ void Thunk_hdd_ReadModuleFiles(void);
 void rcbgPSimClearOMD(void *a);
 int MsSetCountryName(char *s);
 void MsInitChrAbilityMap(void);
-void *TOAddPktCommandIconName(void *list, int id, int x, int y, int d); /* returns the display-list cursor */
-void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int d); /* returns the display-list cursor */
+void *TOAddPktCommandIconName(void *list, int id, int x, int y, int clut); /* returns the display-list cursor */
+void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int clut); /* returns the display-list cursor */
 struct SaTaskGroup *MenuMain_GetTask(void);
 int TkMenuGetImportantCounter(void);
 int Sqs_CallRpc(int a, int b);

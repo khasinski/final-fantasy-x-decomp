@@ -111,7 +111,7 @@ void op_mdc_mem_transfer_cue_free_all(void);
 typedef struct R6Link { struct R6Link *next; } R6Link;
 
 
-void func_206C440(int a, int b);
+void func_206C440(sptr heap, int b);
 
 typedef struct R6Vec3 { float x; float y; float z; } R6Vec3;
 

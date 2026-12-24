@@ -63,8 +63,8 @@ extern s32 g_TOAddPktEnabled;
 
 typedef struct AlbhedTbl {
     u8 f0;
-    u8 f1;
-    u8 f2;
+    u8 letter; /* Al Bhed character code */
+    u8 primer; /* bit in g_TOAlbhedFlg: the letter is known */
     u8 f3;
 } AlbhedTbl;
 
@@ -208,7 +208,7 @@ extern sptr g_TOPktBuffKickLimit;
 s32 TOGetWordCount(s32 id, u8 *text);
 int TOGetWordCountLimit(int id, u8 *text, int limit);
 s32 TOTextScrollStepLang(TOMsgWindow *win);
-s32 _TOCloseMessageWaitNormal(TOMsgWindow *m);
+s32 _TOCloseMessageWaitNormal(TOMsgWindow *win);
 
 void *TOAdpSetEnvScreenScissor(void *list);
 
@@ -222,23 +222,23 @@ void *TOAdpBtlIcon(void *list, int a, int b, int c);
 
 void *TOAdpButtonIcon(void *list, int a, int b, int c);
 
-void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
+void *TOAddPktBaseMesFontPlain(void *list, void *text, int x, int y);
 
-void *TOAdpWindowFrameSheet3E00(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1);
 
-void *TOAdpValueFontSRight(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontSRight(void *list, int value, int x, int y, int clut);
 
-void *TOAdpWindowFrameSheet3F00(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1);
 
 void *TOAddPktMenuWeaponNameIcon(void *list, int a, int b, int c, int d);
 
-void *TOAddPktMesValue(void *list, int a, int b, int c, int d);
+void *TOAddPktMesValue(void *list, int value, int x, int y, int clut);
 
-void *TOAdpValueFontLClutRight(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontLClutRight(void *list, int value, int x, int y, int clut);
 
-void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d);
+void *TOAddPktBaseMesFont(void *list, void *text, int x, int y, int clut);
 
-void *TOAddPktBaseMesFontL(void *list, int a, void *b, int c, int d);
+void *TOAddPktBaseMesFontL(void *list, int id, void *text, int x, int y);
 
 void *TOAdpShapeDaDb(void *list, int a, int b, int c, int d, int e);
 
@@ -248,31 +248,31 @@ void *TOAdpShapeDaDbIcon10b(void *list, int a, int b, int c, int d, int e);
 
 void *TOAdpShapeDaDbIcon10a(void *list, int a, int b, int c, int d, int e);
 
-void *TOAdpMenuIconWeaponName(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconWeaponName(void *list, int id, int x, int y, int clut);
 
-void *TOAdpMenuIconAbilityName(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconAbilityName(void *list, int id, int x, int y, int clut);
 
-void *TOAdpMenuIconImportantName(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconImportantName(void *list, int id, int x, int y, int clut);
 
-void *TOAdpMenuIconChrName(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconChrName(void *list, int id, int x, int y, int clut);
 
-void *TOAdpValueFontM(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontM(void *list, int value, int x, int y, int clut);
 
-void *TOAdpValueFontMClutRight(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontMClutRight(void *list, int value, int x, int y, int clut);
 
-void *TOAdpValueFont3d80(void *list, int a, int b, int c, int d);
+void *TOAdpValueFont3d80(void *list, int value, int x, int y, int clut);
 
 void *TODrawUIPicture(void *list, int a, int b, int c, int d);
 
-void *TOAddPktMesValueType(void *list, int a, int b, int c, int d, int e);
+void *TOAddPktMesValueType(void *list, int digits, int value, int x, int y, int clut);
 
-void *TOAdpValueFontLClutRightType(void *list, int a, int b, int c, int d, int e);
+void *TOAdpValueFontLClutRightType(void *list, int digits, int value, int x, int y, int clut);
 
-void *TOAddPktBaseMesFontAlpha(void *list, void *a, int b, int c, int d, int e);
+void *TOAddPktBaseMesFontAlpha(void *list, void *text, int x, int y, int clut, int alpha);
 
-void *TOAddPktBaseMesFontLClut(void *list, int a, void *b, int c, int d, int e);
+void *TOAddPktBaseMesFontLClut(void *list, int id, void *text, int x, int y, int clut);
 
-void *TOAddPktMesFont1612Grey(void *list, u8 *a, int b, int c, int d, int e);
+void *TOAddPktMesFont1612Grey(void *list, u8 *text, int x, int y, int clut, int inter);
 
 void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 
@@ -284,7 +284,7 @@ void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *TOAdpBlackBarXYW(void *list, int a, int b, int c, int d, int e, int f, u8 g);
 
-void *TOAddPktBaseMesFontLClutAlpha(void *list, int a, void *b, int c, int d, int e, int f);
+void *TOAddPktBaseMesFontLClutAlpha(void *list, int id, void *text, int x, int y, int clut, int alpha);
 
 void *TOAdpBtlDamageNumRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
@@ -300,7 +300,7 @@ extern Task *g_TkMenuLimitWindow;
 
 extern Task *g_TkMenuLimitModeWindow;
 
-void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4);
+void TODrawPlainText(u8 *text, int x, int y, u8 clut, u8 alpha);
 
 void TkMenuDrawThreePartBarH14(int a, int b, int c);
 

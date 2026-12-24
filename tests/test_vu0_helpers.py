@@ -338,6 +338,9 @@ CASES.update({
                       "OP_RAND_FLOAT_POSITIVE(a1, k, 7.0f); OP_RAND_FLOAT(a0, k, 40.0f);"),
     "OP_RAND_INT": ("IIb", "int v; LOAD_WORD(v, 4, a2); VU0_RAND_SEED(v); OP_RAND_INT(a0, 5000); OP_RAND_INT_POSITIVE(a1, 900); "
                     "OP_RAND_INT(a0, 5000);"),
+    # as they are (seed 0: both words are 0), then with x and with z set
+    "OP_DIRECTION_NOT_VERTICAL": ("IIIpp", "u32 *q; int v; OP_DIRECTION_NOT_VERTICAL(a0, a3); v = 1; *(u32 *)(a3) = v; "
+                                  "OP_DIRECTION_NOT_VERTICAL(a1, a3); q = (u32 *)a4; *(u32 *)&(q)[2] = v; OP_DIRECTION_NOT_VERTICAL(a2, q);"),
     "op_status_shade": ("pb", "op_status_shade(a0, STATUS(a1));"),
     "op_light_from_slot": ("ppp", "op_light_from_slot(a0, SLOT(a1), SLOT(a2));"),
     "OP_FIFO_LENGTH": ("p", "OP_FIFO_LENGTH_BEGIN(); OP_FIFO_LENGTH_ADD(a0, 0, 16); OP_FIFO_LENGTH_ADD(a0, 16, 48);"),

@@ -355,22 +355,9 @@ void op_vector_m(float *dst, void *position, float *direction)
 {
     float axes[4][4];
     float side[4];
-    /* DEBT(REG): Count the nonzero test in a3. */
-    register int slanted __asm__("$7");
-    int xBits, zBits;
+    int slanted;
 
-    xBits = ((int *)direction)[0];
-    zBits = ((int *)direction)[2];
-    /* DEBT(ORDER): Clear the counter only after both loads. */
-    __asm__("");
-    slanted = 0;
-    if (xBits | zBits) {
-        /* DEBT(FAKE): The two nops and the opaque counter keep the original's explicit flag test. */
-        MIPS_NOP();
-        __asm__("" : "+r"(slanted));
-        slanted++;
-    }
-    MIPS_NOP();
+    OP_DIRECTION_NOT_VERTICAL(slanted, direction);
     if (slanted) {
         sceVu0OuterProduct(side, g_OpAxisYVec, direction);
     } else {
