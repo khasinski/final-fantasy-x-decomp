@@ -12,7 +12,7 @@ s16 *opus_cmd_shards(P4Thread *th, s16 *pc)
 
     if ((th->h21A & 0xF000) == 0) {
         param = (P4Param *)((u8 *)pc + pc[2]);
-        model = op_oef2_a_get(th->res[prm->res_idx], 4, pc[1]);
+        model = op_oef2_a_get(th->res[prm->res_idx], OEF2_TABLE_MODELS, pc[1]);
         pc += 3;
         dst = op_malloc(th->heap, sizeof(P4Shards) + model->count * sizeof(P4Shard));
         prm->param = param;

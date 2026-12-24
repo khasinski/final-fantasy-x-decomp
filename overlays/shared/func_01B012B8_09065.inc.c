@@ -1,4 +1,5 @@
 /* One function shared by containers 09065, 09168, 09169, 09192, 09613, 09754: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+#include "ffx/oef2.h"
 void SHARED_FN(int a)
 {
     V6DebugState *hw = &g_OpDebugControls;
@@ -14,5 +15,5 @@ void SHARED_FN(int a)
     }
     h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
-    SHARED_S3(opu_init(1, op_oef2_a_get(h, 1, 0), h, end, 0x200, 0, a));
+    SHARED_S3(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, end, 0x200, 0, a));
 }
