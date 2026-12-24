@@ -429,7 +429,6 @@ int MenuShop_CanBuy(int id)
     return 1;
 }
 
-void TkMn2DrawCommonPlateL(FlagRec *r);
 
 void MenuShop_DrawRow(Task *t, int x, int y, int index, int mode, ShopStock *stock)
 {
@@ -478,8 +477,6 @@ void MenuIShop_BuyListCursor(Task *t, int x, int y) {
     TkMn2DrawHandCursor(x + g_TkMn2IShopRowRect.x, y + g_TkMn2IShopRowRect.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
-void TkMn2DrawScissorWipeY(int, int, int, int);
-void TkMn2DrawVertBar(int, int, int, int, int, int, int);
 
 void MenuIShop_BuyListDraw(Task *t)
 {
@@ -1005,7 +1002,6 @@ void TkMenuIShopCloseAll(void) {
 void TkMenuIShopRemoveNop(void) {
 }
 
-void TkMenuDebugPrintProcState(char *label, V5Proc *p);
 
 void TkMenuIShopDebugDraw(void)
 {

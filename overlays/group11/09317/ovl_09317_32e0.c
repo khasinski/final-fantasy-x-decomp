@@ -1,16 +1,7 @@
 struct Oef2Hdr;
+#include "scene.h"
 #include "ego_init.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    EgoTask task;
-    u32 state;
-    char pad1C[0xC];
-    int counter28;
-    int counter2C;
-    int count;
-    EgoChr **nodes;
-} DoubleReaperScene;
 
 extern int g_caster_id;
 extern EgoStdMat g_root_mat;
@@ -127,7 +118,7 @@ static __inline__ void call_6ae8(EgoChr *p)
 
 void double_reaper_slash_task(EgoTaskCall *call)
 {
-    DoubleReaperScene *state = call->context;
+    DoubleReaperSlashWork *state = call->context;
 
 loop_1:
     switch (state->state) {
@@ -251,7 +242,7 @@ loop_1:
             MsSetDamage(g_caster_id, -5, 2);
             for (idx = 0; idx < state->count; idx++) {
                 EgoChr *node = state->nodes[idx];
-                *(u16 *)((u8 *)node + 0x94) &= ~0x100;
+                node->flags &= ~0x100;
                 MsDamageSetMotion(node->id, 0xF, 1);
             }
             state->state++;

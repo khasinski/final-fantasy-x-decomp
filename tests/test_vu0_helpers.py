@@ -29,7 +29,7 @@ CASES = {n: call(n, k) for k, names in {
     "pppp": "VU0_LERP3_256",
     "ppf": """VU0_SCALE_XYZ RC_VEC3_SCALE VU0_KE_SCALE_XYZ VU0_KE_SCALE_XYZW VU0_SCALE_XYZ_VF1 VU0_SCALE_XYZ_VF31
               vu0_scale_xyz_vf4""",
-    "pf": "VU0_ABM_PERSP_DIV VU0_SCALE_XYZW_VF1_INPLACE VU0_DIV_XYZ_INPLACE VU0_SCALE_XYZ_BITS_INPLACE vu0_scale_xyz_vf31",
+    "pf": "VU0_SCALE_XYZW_VF1_INPLACE VU0_DIV_XYZ_INPLACE VU0_SCALE_XYZ_BITS_INPLACE vu0_scale_xyz_vf31",
     "pppff": "VU0_WEIGHTED_BLEND_XYZ", "phh": "MMI_MUL_COLOR mmi_add_s16x4 VU0_ABM_PACK_XY_OFS", "pii": "mmi_add_s32x4",
     "ph": "VU0_ABM_PACK_XYZ1 VU0_ABM_PACK_XY_FIX12", "Fp": "VU0_LENGTH_XYZ_A3", "Fpp": "VU0_ABM_DIST2 VU0_DISTANCE_XYZ_VF9",
     "Ff": "VU0_SQRT VU0_ABM_SQRT", "If": "VU0_FTOI0 VU0_ABM_FTOI0", "F": "VU0_RAND_UNIT",
@@ -165,6 +165,7 @@ CASES.update({
     "OVL_LQ_A3_IN2": ("pp", "OVL_LQ_A3_IN2(a0, a1); OVL_SQ_A3_IN2(a0, a1);"),
     "OVL_COPY_VEC_A3_IN3": call("OVL_COPY_VEC_A3_IN3", "ppp"),
     "OVL_COPY_VEC2_A3": call("OVL_COPY_VEC2_A3", "pppp"),
+    "OVL_COPY_VEC_VF31_M": call("OVL_COPY_VEC_VF31_M", "pp"),
     "OVL_COPY_ROW": ("pp", "OVL_COPY_ROW(a0, 0x20, a1);"),
     "OVL_COPY_ROW_2": ("pp", "OVL_COPY_ROW_2(a0, 0x20, 0x30, a1);"),
     "OVL_LENGTH_XYZ_VF31": call("OVL_LENGTH_XYZ_VF31", "Fp"),
@@ -338,6 +339,9 @@ CASES.update({
                       "OP_RAND_FLOAT_POSITIVE(a1, k, 7.0f); OP_RAND_FLOAT(a0, k, 40.0f);"),
     "OP_RAND_INT": ("IIb", "int v; LOAD_WORD(v, 4, a2); VU0_RAND_SEED(v); OP_RAND_INT(a0, 5000); OP_RAND_INT_POSITIVE(a1, 900); "
                     "OP_RAND_INT(a0, 5000);"),
+    # as they are (seed 0: both words are 0), then with x and with z set
+    "OP_DIRECTION_NOT_VERTICAL": ("IIIpp", "u32 *q; int v; OP_DIRECTION_NOT_VERTICAL(a0, a3); v = 1; *(u32 *)(a3) = v; "
+                                  "OP_DIRECTION_NOT_VERTICAL(a1, a3); q = (u32 *)a4; *(u32 *)&(q)[2] = v; OP_DIRECTION_NOT_VERTICAL(a2, q);"),
     "op_status_shade": ("pb", "op_status_shade(a0, STATUS(a1));"),
     "op_light_from_slot": ("ppp", "op_light_from_slot(a0, SLOT(a1), SLOT(a2));"),
     "OP_FIFO_LENGTH": ("p", "OP_FIFO_LENGTH_BEGIN(); OP_FIFO_LENGTH_ADD(a0, 0, 16); OP_FIFO_LENGTH_ADD(a0, 16, 48);"),
@@ -408,15 +412,12 @@ CASES.update({
     "VU0_ABM_LOAD_PRODUCT": ("pphp", "VU0_ABM_LOAD_PRODUCT(a0, a1); VU0_ABM_XFORM_XY4(a3, a2);"),
     "VU0_ABM_MUL_MATRIX_SPLIT": call("VU0_ABM_MUL_MATRIX_SPLIT", "ppp"),
     "VU0_ABM_PERSP_DIV_TO": call("VU0_ABM_PERSP_DIV_TO", "ppf"),
-    "VU0_ABM_PERSP_DIV_V1": call("VU0_ABM_PERSP_DIV_V1", "pf"),
-    "VU0_ABM_PERSP_DIV_TMP": call("VU0_ABM_PERSP_DIV_TMP", "pfu"),
     "VU0_ABM_PERSP_DIV_Q": ("pfF", "VU0_ABM_PERSP_DIV_Q(a0, a1, a2);"),
     "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),
     "VU0_ABM_FTOI4_XY_SRC_FIRST": call("VU0_ABM_FTOI4_XY_SRC_FIRST", "pp"),
     "VU0_ABM_SCALE_ST": call("VU0_ABM_SCALE_ST", "ppf"),
     "VU0_ABM_LENGTH_XYZ": call("VU0_ABM_LENGTH_XYZ", "Fp"),
     "VU0_ABM_NORMALIZE_XYZ": call("VU0_ABM_NORMALIZE_XYZ", "Fp"),
-    "VU0_ABM_NORMALIZE_XYZ_SPLIT": call("VU0_ABM_NORMALIZE_XYZ_SPLIT", "Fp"),
     "VU0_ABM_SQRT_SPLIT": call("VU0_ABM_SQRT_SPLIT", "Ff"),
     "VU0_ABM_CLIP_XY": ("Xp", "VU0_ABM_CLEAR_LOW(); VU0_ABM_CLIP_XY(a0, a1, 0x4220000041A00000ULL); a0 &= 0xC0;"),
     "VU0_ABM_RANGE_XY": ("Xp", "VU0_ABM_SET_LOW(0xC2200000C1A00000ULL); VU0_ABM_RANGE_XY(a0, a1, 0x4220000041A00000ULL); a0 &= 0xC0;"),

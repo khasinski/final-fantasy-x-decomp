@@ -5,6 +5,7 @@
 #include "effect_camera.h"
 #include "common.h"
 #include "scene.h"
+#include "scene_scripts.h"
 
 extern u8 g_stream_oef2_data[];
 extern u8 g_work_mem[];
@@ -13,16 +14,12 @@ extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
 extern P8PppMgr g_particle_mgr;
-extern EffectScript g_scene_script;
-extern EffectScript g_camera_script;
 extern P8Motion g_caster_motion_seq;
 extern u32 g_effect_id;
 extern u32 g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern u32 g_caster_motion_seq_done;
 extern void *g_bahamut_mdc;
-extern void *g_shape_packet_buf;
-extern void *g_shape_packet_ptr;
 
 void op_oef2_set2(void *res);
 void particle_mgr_init(P8PppMgr *mgr, void *data, void *buf, int size);
@@ -37,8 +34,6 @@ P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void dark_bahamut_summon_script_task(P8Task *);
 void bahamut_summon_particles_task(P8Task *);
-void shape_draw_work_reset(void);
-int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void bahamut_summon_back_color_lerp_step(void *fade);
 void effect_camera_update_all(void);
@@ -102,10 +97,7 @@ void dark_bahamut_summon_script_task(P8Task *task)
     DarkBahamutWork *work = g_scene_work;
     int finished;
 
-    shape_draw_work_reset();
-    g_shape_packet_ptr = g_shape_packet_buf;
-    finished = effect_script_run(&g_scene_script);
-    effect_script_run(&g_camera_script);
+    finished = run_scene_scripts();
     if (finished == 0) {
         copy_vec(work->model[3], work->position);
         effect_motion_seq_update(&g_caster_motion_seq);

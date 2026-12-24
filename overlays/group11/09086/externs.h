@@ -14,13 +14,13 @@ extern void fn_01b12760(void *);
 extern void EgoChr_set_clip_thunk(void *);
 extern void func_01B0F5A0(void *);
 extern void func_01B11310(void *);
-extern unsigned char g_sym_0860[];
-extern unsigned char g_sym_0890[];
-extern unsigned char g_sym_08f0[];
+extern struct EgoVec g_sym_0860;
+extern struct EgoVec g_sym_0890;
+extern struct EgoStdMat g_sym_08f0;
 extern int g_sym_0b18;
-extern unsigned char g_sym_0b20[];
-extern unsigned char g_sym_0de0[];
-extern unsigned char g_sym_1fc0[];
-extern unsigned char g_sym_22f0[];
+extern struct EgoNode g_sym_0b20;
+extern struct EgoStdMat g_sym_0de0;
+extern struct EgoStdMat g_sym_1fc0;
+extern struct EgoVec g_sym_22f0;
 
 #endif /* OVL_09086_EXTERNS_H */

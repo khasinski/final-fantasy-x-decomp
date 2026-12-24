@@ -18,11 +18,11 @@ void MenuNameEntry_DrawEmptyPacket(void) {
 void MenuNameEntry_RegistNop(void) {
 }
 
-void TkMenuOpenNameEntry(int a, int b)
+void TkMenuOpenNameEntry(int unused, int chr)
 {
     char *name;
 
-    if (b == 11) {
+    if (chr == 11) {
         name = MsGetSaveChrName(11);
         if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             Atel_NameToLang1(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[11].id), name);
@@ -30,7 +30,7 @@ void TkMenuOpenNameEntry(int a, int b)
             strcpy(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[11].id));
         }
     }
-    TkMenuOpenNameEntryWindow(0, b);
+    TkMenuOpenNameEntryWindow(0, chr);
     TkMn2SeqStartScene(g_TkMenuNameEntrySeqScene0);
     TkMn2SeqStartScene(g_TkMenuNameEntrySeqScene22);
 }

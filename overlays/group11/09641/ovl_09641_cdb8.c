@@ -5,6 +5,7 @@
 #include "aerospark_uw_work.h"
 #include "debris_particle.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 extern void *g_packet_buf_start;
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
@@ -60,7 +61,7 @@ s32 aerospark_uw_init(int effect_id) {
 
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 9, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 0x3E8, 2);
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 2), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 2), 0, 2);
     MsSetChrVisibleAppear(g_caster_id, 1);
     MsSetChrVisible(g_caster_id, 0);
     ego_effect_start_task_reset_frame(&g_scene_task);

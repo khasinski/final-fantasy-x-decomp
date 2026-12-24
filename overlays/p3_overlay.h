@@ -54,36 +54,7 @@ typedef struct P3Obj300 {
     u8 pad58[8];
 } P3Obj300;
 
-/* Generated grid mesh (opus_screen_dome_draw): 32x16 textured quads over 33x17 vertices. */
-typedef struct P3MeshPrim {
-    u8 b0;
-    s8 type;            /* 6 = quad list, -1 = end */
-    u16 n;
-    u8 pad4[4];
-    u64 tag;            /* GIF tag */
-} P3MeshPrim;
-
-typedef struct P3MeshQuad {
-    u32 col[4];         /* 0x00 */
-    s16 vi[4];          /* 0x10 */
-    s16 uv[4][2];       /* 0x18 */
-} P3MeshQuad;
-
-typedef struct P3Mesh {
-    int w00;            /* 0x00 */
-    int ofs_prim;       /* 0x04 */
-    int ofs_vtx;        /* 0x08 */
-    int w0C;            /* 0x0C */
-    u16 nquad;          /* 0x10 */
-    s16 h12;            /* 0x12 */
-    s16 h14;            /* 0x14 */
-    s16 h16;            /* 0x16 */
-    u8 pad18[8];
-    P3MeshPrim prim;    /* 0x20 */
-    P3MeshQuad quad[16 * 32];   /* 0x30 */
-    u8 pad5030[0x10];
-    s16 vtx[17 * 33 * 3];       /* 0x5040 */
-} P3Mesh;
+#include "p3_dome.h"
 
 /* ScriptThread (include/ffx/types.h) with the draw request at 0x100 spelled out. */
 typedef struct P3Thread {
@@ -118,29 +89,7 @@ typedef struct P3PartList {
     P3PartEnt ent[1];   /* 0x10 */
 } P3PartList;
 
-/* Fade-out slot pool (opus_tri_fade_pool_size size, opus_tri_fade_pool_init init, opus_tri_fade_pool_update tick). */
-typedef struct P3FadeEnt {
-    float center[3];    /* 0x00: mean of the three transformed triangle positions */
-    s16 faceIndex;      /* 0x0C: index in the face map, -1 when the slot is free */
-    u8 age;
-    u8 pad0F[0x0D];
-    s16 h1C;
-    u8 pad1E[2];
-    float relativeVertices[3][4]; /* 0x20: each vertex relative to the triangle center */
-    u8 pad50[14];
-    u16 alpha;          /* 0x5E: 12 fractional bits, starts at 4096 */
-} P3FadeEnt;
-
-typedef struct P3FadePool {
-    u16 n;              /* 0x00 */
-    u16 nextSlot;       /* 0x02: ring index used by the producer */
-    s16 nmap;           /* 0x04 */
-    u8 pad06[6];
-    s16 *map;           /* 0x0C */
-    u8 x10[0x10];       /* 0x10 */
-    u8 x20[0x10];       /* 0x20 */
-    P3FadeEnt ent[1];   /* 0x30 */
-} P3FadePool;
+#include "p3_fade_pool.h"
 
 /* Screen-edge particle field (opus_screen_edge_init init, opus_screen_edge_draw packet build). */
 typedef struct P3EdgePart {

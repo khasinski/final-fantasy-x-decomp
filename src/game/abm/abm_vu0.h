@@ -14,8 +14,6 @@
 /*   VU0_ABM_LOAD_PRODUCT(m, a)             $vf28-$vf31 = m * a, the matrix of VU0_ABM_XFORM_XY4
  *   VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a)    dst = m * a, VU0_ABM_MUL_MATRIX in seven blocks: both loads, four rows, the store
  *   VU0_ABM_PERSP_DIV_TO(dst, src, w)      dst = (src.xyz / w, src.w), w a float or its raw bits
- *   VU0_ABM_PERSP_DIV_V1(p, w)             p.xyz /= w, w a float that passes through $v1
- *   VU0_ABM_PERSP_DIV_TMP(p, w, tmp)       the same through the u32 variable tmp
  *   VU0_ABM_PERSP_DIV_Q(p, w, q)           p.xyzw /= w and q = 1 / w, each a float or its raw bits
  *   VU0_ABM_FTOI4_XY(dst, src), _SRC_FIRST dst.xy = 28.4 fixed point of src.xy; dst.zw is left over and nobody reads it
  *   VU0_ABM_SCALE_ST(dst, src, k)          dst.xyz = src.xyz * k, dst.w = src.w, k a float or its raw bits */
@@ -86,28 +84,6 @@
         "vmulq.xyz $vf4, $vf4, Q\n" \
         "sqc2 $vf4, 0x0(%0)" \
         : : "r"(dst), "r"(src), "r"(w) : "memory")
-#define VU0_ABM_PERSP_DIV_V1(p, w) \
-    __asm__ volatile("mfc1     $3, %1\n" \
-                     "lqc2     $vf4, 0(%0)\n" \
-                     "qmtc2.ni $3, $vf5\n" \
-                     "vdiv     Q, $vf0w, $vf5x\n" \
-                     "vwaitq\n" \
-                     "vmulq.xyz $vf4, $vf4, Q\n" \
-                     "sqc2     $vf4, 0(%0)" \
-                     : \
-                     : "r"(p), "f"(w) \
-                     : "$3", "memory")
-#define VU0_ABM_PERSP_DIV_TMP(p, w, tmp) \
-    __asm__ volatile("mfc1     %0, %1\n" \
-                     "lqc2     $vf4, 0(%2)\n" \
-                     "qmtc2.ni %0, $vf5\n" \
-                     "vdiv     Q, $vf0w, $vf5x\n" \
-                     "vwaitq\n" \
-                     "vmulq.xyz $vf4, $vf4, Q\n" \
-                     "sqc2     $vf4, 0(%2)" \
-                     : "=&r"(tmp) \
-                     : "f"(w), "r"(p) \
-                     : "memory")
 #define VU0_ABM_PERSP_DIV_Q(p, w, q) \
     __asm__ volatile("lqc2     $vf4, 0x0(%1)\n" \
                      "qmtc2.ni %2, $vf5\n" \
@@ -143,8 +119,6 @@
 #define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define VU0_ABM_LOAD_PRODUCT(m, a) vu0m_mul_matrix(&vu0_regs.vf[28], m, a)
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) vu0m_scale(dst, src, vu0m_div(1.0f, VU0M_RAW(w)), 3)
-#define VU0_ABM_PERSP_DIV_V1(p, w) VU0_ABM_PERSP_DIV_TO(p, p, w)
-#define VU0_ABM_PERSP_DIV_TMP(p, w, tmp) VU0_ABM_PERSP_DIV_TO(p, p, w)
 #define VU0_ABM_PERSP_DIV_Q(p, w, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(w))), vu0m_scale(p, p, VU0M_RAW(q), 4))
 #define VU0_ABM_FTOI4_XY(dst, src) vu0m_store(dst, vu0m_ftoiv(vu0m_load(src), 4, 2))
 #define VU0_ABM_FTOI4_XY_SRC_FIRST(dst, src) VU0_ABM_FTOI4_XY(dst, src)
@@ -154,8 +128,9 @@
 /* ---- lengths ---- */
 
 /*   VU0_ABM_LENGTH_XYZ(len, v)             len = |v.xyz|, a float ($vf10)
- *   VU0_ABM_NORMALIZE_XYZ(len, v), _SPLIT  len = |v.xyz|, a float (or its bits in a u32), v.xyz /= len; v.w is left over
- *                                          ($vf8-$vf10). _SPLIT is the same in single statements
+ *   VU0_ABM_NORMALIZE_XYZ(len, v)          len = |v.xyz|, a float (or its bits in a u32), v.xyz /= len; v.w is left over
+ *                                          ($vf8-$vf10). v is one operand for the load and one for the store: the registers
+ *                                          that gcc takes behind the block depend on it
  *   VU0_ABM_SQRT_SPLIT(out, in)            out = square root of in, both floats, in two statements ($vf2) */
 #if VU0_ASM
 #define VU0_ABM_LENGTH_XYZ(len, v) \
@@ -182,25 +157,10 @@
                      "vdiv     Q, $vf0w, $vf10x\n" \
                      "vwaitq\n" \
                      "vmulq.xyz $vf9, $vf8, Q\n" \
-                     "sqc2     $vf9, 0(%1)" \
+                     "sqc2     $vf9, 0(%2)" \
                      : "=&r"(len) \
-                     : "r"(v) \
+                     : "r"(v), "r"(v) \
                      : "memory")
-#define VU0_ABM_NORMALIZE_XYZ_SPLIT(len, v) \
-    __asm__ volatile("lqc2 $vf10, 0(%0)" : : "r"(v) : "memory"); \
-    __asm__ volatile("vadd.xyz $vf8, $vf0, $vf10"); \
-    __asm__ volatile("vmul.xyz $vf10, $vf10, $vf10"); \
-    __asm__ volatile("vmove.xyz $vf9, $vf10"); \
-    __asm__ volatile("vaddx.y $vf9, $vf9, $vf9x"); \
-    __asm__ volatile("vaddy.z $vf9, $vf9, $vf9y"); \
-    __asm__ volatile("vsqrt Q, $vf9z"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vaddq.x $vf10, $vf0, Q"); \
-    __asm__ volatile("qmfc2.ni %0, $vf10" : "=r"(len)); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf10x"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyz $vf9, $vf8, Q"); \
-    __asm__ volatile("sqc2 $vf9, 0(%0)" : : "r"(v) : "memory")
 #define VU0_ABM_SQRT_SPLIT(out, in) \
     __asm__ volatile("qmtc2.ni %0, $vf2\n" \
                      "vsqrt    Q, $vf2x\n" \
@@ -213,7 +173,6 @@
 #else
 #define VU0_ABM_LENGTH_XYZ(len, v) VU0M_SET_RAW(len, vu0m_len3v(vu0m_load(v)))
 #define VU0_ABM_NORMALIZE_XYZ(len, v) (VU0_ABM_LENGTH_XYZ(len, v), vu0m_store(v, vu0m_normalizev(vu0m_load(v))))
-#define VU0_ABM_NORMALIZE_XYZ_SPLIT(len, v) VU0_ABM_NORMALIZE_XYZ(len, v)
 #define VU0_ABM_SQRT_SPLIT(out, in) ((out) = vu0m_sqrt(in))
 #endif
 

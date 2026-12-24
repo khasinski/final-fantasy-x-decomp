@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "scene.h"
 #include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -34,28 +35,7 @@ void reels_attack_aura_start(void) {
     w->rot.v.y = scene->yaw;
 }
 
-void reels_attack_hit_start_with_se(TrailFlight *ball, float *angles) {
-    P8PObj *w;
-    s32 idx;
-    s32 se;
-
-    idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
-    w = &ball->impact;
-    particle_mgr_start(&g_particle_mgr, w, g_attack_hit_particle_ids[idx], 0, 0, particle_apply_damage, g_attack_hit_scales[idx]);
-    MMI_COPY_VEC_A3(&w->trans, ball->end);
-    *w->rot.f = angles[0];
-    *(w->rot.f + 1) = angles[1];
-    w->param.chr = effect_target_get_chr_id(ball->target);
-
-    if (g_scene->bounce.mode == 0) {
-        se = 0xD;
-        effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
-    } else {
-        se = 0xB;
-        effect_vibrate_stream_play(g_effect_oef2_data, 1, 1);
-    }
-    effect_se_3d_play(g_tex_se_oef2_data, se, &w->trans, 0x100);
-}
+#include "../../reels_attack_hit_start.inc.c"
 
 #define REELS_REBOUND_TASK reels_attack_ball_rebound_task_ungated
 #define REELS_FRAME_RUNS 1

@@ -1,5 +1,6 @@
 #include "impact_particle.h"
 #include "vu0.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "../../types/Vec128.h"
@@ -20,21 +21,6 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 static inline void *call_2b49a0(void *resource, s32 table, s32 index)
 {
     return op_oef2_a_get(resource, table, index);
-}
-
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-static inline float wrap_angle(float angle)
-{
-    if (angle > 3.1415927410125732f) {
-        angle -= 6.2831854820251465f;
-    } else if (angle < -3.1415927410125732f) {
-        angle += 6.2831854820251465f;
-    }
-    return angle;
 }
 
 void stone_breath_emit_cloud_step(void)
@@ -69,8 +55,8 @@ void stone_breath_emit_cloud_step(void)
     yaw = effect_target_get_yaw(-1);
     pitch += op_random(0.15707963705062866f) + op_random_p(0.15707963705062866f);
     yaw += op_random(spread);
-    pitch = wrap_angle(pitch);
-    yaw = wrap_angle(yaw + 3.1415927410125732f);
+    pitch = wrapped_angle(pitch);
+    yaw = wrapped_angle(yaw + 3.1415927410125732f);
 
     sceVu0UnitMatrix(direction);
     sceVu0RotMatrixX(direction, direction, pitch);

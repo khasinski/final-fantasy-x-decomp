@@ -1,5 +1,5 @@
-/* Memory, tasks and scripts of Yojimbo's Zanmato (09478, short form 09654). The includer defines ZanmatoScene,
- * ZANMATO_SCENE_START, SCENE_SCRIPT and SCENE_SCRIPT_CODE; BLADE_MDC where the scene draws the blade from a copy. */
+/* Memory, tasks and scripts of Yojimbo's Zanmato (09478, short form 09654). The includer defines ZanmatoScene
+ * and ZANMATO_SCENE_START; BLADE_MDC where the scene draws the blade from a copy. */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "common.h"
@@ -17,8 +17,8 @@ extern ZanmatoScene *g_scene;
 extern P8PppMgr g_particle_mgr;
 extern u8 g_effect_oef2_data[];
 extern u8 g_particle_prop_ops[];
-extern EffectScript SCENE_SCRIPT;
-extern EffectScriptWord SCENE_SCRIPT_CODE[];
+extern EffectScript g_scene_event_script;   /* g_scene_script in the other files: with that name the compiler takes other registers */
+extern EffectScriptWord g_scene_script_code[];
 extern EffectScript g_camera_script;
 extern EffectScriptWord g_camera_script_code[];
 extern void zanmato_script_task(P8Task *);
@@ -64,7 +64,7 @@ s32 ZANMATO_SCENE_START(void)
     zanmato_init_state();
     particle_obj_pool_init(base + 0x228000, 100);
     zanmato_camera_init();
-    effect_script_start(&SCENE_SCRIPT, SCENE_SCRIPT_CODE);
+    effect_script_start(&g_scene_event_script, g_scene_script_code);
     effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
 

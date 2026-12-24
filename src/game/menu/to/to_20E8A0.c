@@ -27,19 +27,19 @@ void TODapsSetPos(int x, int y)
 
 void TODapsString(char *s)
 {
-    int n = strlen(s);
+    int length = strlen(s);
 
-    if (n != 0 && g_TODapsBufPos + n < 0x7C0) {
+    if (length != 0 && g_TODapsBufPos + length < 0x7C0) {
         strcpy(g_TODapsBuf + g_TODapsBufPos, s);
-        g_TODapsBufPos += n;
+        g_TODapsBufPos += length;
     }
 }
 
-void TODapsInteger(int a)
+void TODapsInteger(int value)
 {
     char buf[0x20];
 
-    sprintf(buf, g_TODapsIntegerFmt, a);
+    sprintf(buf, g_TODapsIntegerFmt, value);
     TODapsString(buf);
 }
 
@@ -58,7 +58,7 @@ void TODapsMakePkt(void)
     char ch;
     int x = g_TODapsPosX;
     int y = g_TODapsPosY;
-    s16 col = 0;
+    s16 column = 0;
     char *p;
 
     TOMkpSetEnvSubFont();
@@ -75,20 +75,20 @@ void TODapsMakePkt(void)
             g_TODapsPosX = *p++ * 100;
             g_TODapsPosX += *p++;
             x = g_TODapsPosX;
-            col = 0;
+            column = 0;
             g_TODapsPosY = *p++ * 100;
             g_TODapsPosY += *p++;
             y = g_TODapsPosY;
             break;
         case 9:
-            col = (col + 4) / 4 * 4;
-            x = g_TODapsPosX + col * 12;
+            column = (column + 4) / 4 * 4;
+            x = g_TODapsPosX + column * 12;
             p++;
             break;
         case 10:
             x = g_TODapsPosX;
             y += 14;
-            col = 0;
+            column = 0;
             p++;
             break;
         default:
@@ -101,7 +101,7 @@ void TODapsMakePkt(void)
                 TOMkpFontM_ASCII(&ch, x, y);
                 x += 12;
             }
-            col++;
+            column++;
             p++;
             break;
         }

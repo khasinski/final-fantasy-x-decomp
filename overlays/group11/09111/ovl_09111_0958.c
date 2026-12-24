@@ -1,20 +1,13 @@
-#include "p8_motion.h"
+#include "p8_character_path.h"
 #include "p8_particle_setup.h"
 #include "externs.h"
-
-typedef struct {
-    u8 pad00[0x14];
-    int f14;
-    u8 pad18[0x90];
-    int fa8;
-} Sub5610;
 
 extern u8 g_heap_buf[];
 extern void *g_particle_heap_buf;
 extern P8PppMgr g_particle_mgr;
 extern u8 g_particle_prop_ops[];
 extern int g_caster_path_delay_frames[];
-extern Sub5610 g_caster_path;
+extern P8CharacterPath g_caster_path;
 extern int g_target_motion_seq_done;
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_move_motion_cmds[];
@@ -23,7 +16,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float vec3_distance(void *, void *);
-extern void effect_chr_path_start(void *, int, void *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -61,8 +54,8 @@ int bribe_uw_scene_init(void)
         t = g_caster_path_delay_frames[idx];
     }
     effect_chr_path_start(&g_caster_path, -1, v1, dist, 0.2f, 1.1f, 1.0f);
-    g_caster_path.f14 = 1;
-    g_caster_path.fa8 = t;
+    g_caster_path.motion.done = 1;
+    g_caster_path.delay = t;
     d = dist + t - 7;
     g_approach_frames_left = d;
     if (d <= 0) {

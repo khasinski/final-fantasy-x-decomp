@@ -39,7 +39,7 @@ int TODVDFileReadPoll(void);
 void TODVDFileStartRead(int group, int id, void *buffer);
 Task *TOMenuOpenWorldMapWindow(void);
 int TkMenuWorldMapWindowWord64(void);
-void TkMenuWorldMapWindowSetWord68(int a);
+void TkMenuWorldMapWindowSetWord68(int step);
 void MenuWorldMap_CloseWindow(void);
 extern char g_TOMenuWorldMapSeqScene30[];
 
@@ -83,12 +83,12 @@ extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
 int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
-void TOMkpShapeXY(int a, int b, int c);
-int BtlEnd_GetApLeft(int a);
-void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
-int TOMkpValueFontMClutRight(int a, int b, int c, int d); /* no return value */
+void TOMkpShapeXY(int id, int x, int y);
+int BtlEnd_GetApLeft(int id);
+void TOMkpShapeXYWHC2(int id, int x, int y, int w, int h, int c0, int c1);
+int TOMkpValueFontMClutRight(int value, int x, int y, int clut); /* no return value */
 int BtlEnd_GetSP(int id);
-void TOMkpFont3d80StringColour(char *a, int b, int c, int d);
+void TOMkpFont3d80StringColour(char *text, int x, int y, int clut);
 
 #include "ffx/menu_sound.h"
 

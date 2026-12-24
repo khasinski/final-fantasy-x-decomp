@@ -1,31 +1,11 @@
-#include "rcef_overlay.h"
+#include "aqua_breath.h"
 
-extern float g_sweep_angles[3];
-extern float g_breath_distance;
-extern float g_breath_height_delta;
-extern int g_breath_frame;
 extern int D_01B01B18;
-extern int g_breath_travel_frames;
-extern int g_cast_done;
-extern float g_breath_alpha;
-extern int g_target_count;
-extern float g_target_ground_pos[16][4];
-extern int g_target_hit_flags[16];
 
-extern void aqua_breath_ready_seq(W3Task *);
-
-extern float rcefTargetGetDist(int);
-extern float rcefTargetGetOriginAngle(void);
-extern float rcefTargetGetAngle(int);
-extern float rcefTargetGetHeight(int);
-extern void rcefGetChrElemPos(int, int, float *, float *);
-extern void rcefGetChrPosOptY0(int, int, float *);
-extern float rcAngleDiff(float, float);
-
-void aqua_breath_init_bone4a_seq(W3Task *t)
+void aqua_breath_init_bone4a_seq(W3Task *task)
 {
-    float local_ofs[4];
-    float elem_pos[4];
+    float offset[4];
+    float mouth_pos[4];
     float max_ang;
     float base_ang;
     int i;
@@ -35,11 +15,11 @@ void aqua_breath_init_bone4a_seq(W3Task *t)
     g_target_count = g_RcefMainCtx.target_count;
     g_breath_distance = max_ang;
     base_ang = rcefTargetGetOriginAngle();
-    local_ofs[0] = -4.0f;
-    local_ofs[1] = max_ang;
-    local_ofs[2] = max_ang;
-    local_ofs[3] = max_ang;
-    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x4A, local_ofs, elem_pos);
+    offset[0] = -4.0f;
+    offset[1] = max_ang;
+    offset[2] = max_ang;
+    offset[3] = max_ang;
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x4A, offset, mouth_pos);
     for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;
@@ -65,6 +45,6 @@ void aqua_breath_init_bone4a_seq(W3Task *t)
     D_01B01B18 = 0;
     g_cast_done = 0;
     memset(g_target_hit_flags, 0, 0x40);
-    rcefTaskSetSeq(t, aqua_breath_ready_seq);
-    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
+    rcefTaskSetSeq(task, aqua_breath_ready_seq);
+    rcefTaskCallSeq(task, rcefTaskWaitCueIdleSeq);
 }

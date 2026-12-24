@@ -1,32 +1,41 @@
-#include "common.h"
+#include "externs.h"
 
-typedef struct Ovl09196Work32C0 {
-    u8 pad00[0x2A00];
-    u8 f2A00[0x18];
-    s32 w2A18;
-    float f2A1C;
-    float f2A20;
-} Ovl09196Work32C0;
+/* Task and clocks at the end of Scene in update_ribbon_battle_scene.inc.c. */
+typedef struct {
+    u8 objects[0x2A00];
+    EgoTask task;
+    u32 state;
+    float elapsed;
+    float phaseTime;
+} AnimaScenePrefix;
 
-extern u8 g_task_tag[];
-extern u8 anima_summon_scene_task[];
+#if defined(__R5900__)
+typedef char AnimaScenePrefixLayout[
+    offsetof(AnimaScenePrefix, task) == 0x2A00 &&
+    offsetof(AnimaScenePrefix, state) == 0x2A18 &&
+    offsetof(AnimaScenePrefix, phaseTime) == 0x2A20 ? 1 : -1];
+#endif
 
+void anima_summon_scene_task(EgoTaskCall *);
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
 
-void anima_summon_scene_start(Ovl09196Work32C0 *a0)
+void anima_summon_scene_start(AnimaScenePrefix *scene)
 {
-    void *args[3];
+    union {
+        EgoTaskInit init;
+        EgoTaskArg queue;
+    } m;
 
-    args[0] = a0->f2A00;
-    args[1] = anima_summon_scene_task;
-    args[2] = a0;
-    EgoTask_init(args);
+    m.init.obj = &scene->task;
+    m.init.func = anima_summon_scene_task;
+    m.init.context = scene;
+    EgoTask_init(&m.init);
 
-    args[0] = g_task_tag;
-    args[1] = a0->f2A00;
-    EgoTaskTag_push_back(args);
+    m.queue.task = &g_task_tag;
+    m.queue.link = &scene->task.link;
+    EgoTaskTag_push_back(&m.queue);
 
-    a0->w2A18 = 0;
-    a0->f2A1C = a0->f2A20 = 0.0f;
+    scene->state = 0;
+    scene->elapsed = scene->phaseTime = 0.0f;
 }

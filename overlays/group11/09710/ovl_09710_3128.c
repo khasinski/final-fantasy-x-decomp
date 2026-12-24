@@ -1,17 +1,8 @@
-#include "p8_particle_setup.h"
-#include "particle_runtime.h"
+#include "particle_scene_setup.h"
 
-#include "ovl_resident.h"
-extern T6_PrOps g_particle_prop_ops;
 extern u8 g_s1_effect_timeline;
 extern u8 g_s2_effect_timeline;
 extern u8 g_s3_effect_timeline;
-extern u8 *g_particle_heap_buf;
-extern void *g_ppp_packet_buf;
-extern int g_effect_id;
-extern void *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern void *g_tidus_chr;
 extern void *g_yuna_chr;
 extern u8 g_s1_tt_scene;
@@ -20,8 +11,6 @@ extern u8 g_s3_tt_scene;
 extern char g_msg_op_effect_init[];
 extern char g_msg_pc_tidus[];
 extern char g_msg_pc_yuna[];
-extern u8 g_effect_oef2_data;
-extern u8 g_work_mem;
 
 extern int effect_debug_log(char *, ...);
 extern void effect_debug_error(char *);
@@ -31,16 +20,7 @@ extern void *AtelGetCharHandleFromBindPC2(int);
 int macalania_spring3_effect_init(int effectId)
 {
     effect_debug_log(g_msg_op_effect_init);
-    g_particle_heap_buf = &g_work_mem;
-    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
-    g_effect_id = effectId;
-    g_effect_oef2 = &g_effect_oef2_data;
-    op_oef2_set2(g_effect_oef2);
-    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
-    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
-    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    SetupSceneParticles(effectId);
     timed_effect_ring_init(&g_s1_tt_scene, &g_s1_effect_timeline, 9);
     timed_effect_ring_init(&g_s2_tt_scene, &g_s2_effect_timeline, 14);
     timed_effect_ring_init(&g_s3_tt_scene, &g_s3_effect_timeline, 3);

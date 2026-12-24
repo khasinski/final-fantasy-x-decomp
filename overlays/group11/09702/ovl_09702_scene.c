@@ -1,8 +1,7 @@
-#include "ffx/particle_step.h"
 /* Overlay 09702: scene; byte-exact C. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
 #include "ovl_resident.h"
 extern int g_cue_done;
@@ -12,8 +11,6 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_genko_init[];
 extern int g_effect_frame;
 extern TtRing g_tt_scene;
@@ -25,11 +22,6 @@ extern char g_msg_s1_genko_close[];
 extern char g_msg_op_effect_init[];
 extern char g_msg_effect_terminate_time[];
 
-extern u8 g_pppWorldMatrix[];
-extern u8 g_pppCameraMatrix[];
-extern u8 g_pppWorldViewMatrix[];
-extern u8 g_pppScreenMatrix[];
-extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
 int effect_debug_log(char *fmt, ...);
@@ -42,36 +34,21 @@ int sin_pyrefly_init(Slot80 *p)
     effect_debug_log(g_msg_s1_genko_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = 0.0f;
-    p->pose.position.y = -2.0f;
-    p->pose.position.z = -30.59998893737793f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.208064004778862f;
-    p->pose.scale[1] = 0.208064004778862f;
-    p->pose.scale[2] = 0.208064004778862f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, 0.0f, -2.0f, -30.59998893737793f);
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.208064004778862f);
     return 1;
 }
 
 int sin_pyrefly_update(Slot80 *p)
 {
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(p);
 }
 
 int sin_pyrefly_close(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_genko_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 #define SHARED_FN timed_effect_single_ring_init

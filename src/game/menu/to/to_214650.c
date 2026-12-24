@@ -8,6 +8,8 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 #include "ffx/globals.h"
+#include "ffx/battle_party_stats.h"
+#include "ffx/battle_tables.h"
 #include "ffx/op_pad.h"
 
 extern char g_TOBtlWindowSeqDumm79[];

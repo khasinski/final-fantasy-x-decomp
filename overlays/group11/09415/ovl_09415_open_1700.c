@@ -1,18 +1,20 @@
+/* 09415: the sahagins dive. Start of the effect. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 #include "animated_particle.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 extern T6_PrOps g_particle_prop_ops;
-extern u8 g_effect_timeline;
-extern void *g_effect_id;
+extern TtEnt g_effect_timeline[];
+extern int g_effect_id;
 extern struct Chr *g_tidus_chr;
 extern void *g_particle_heap_buf;
 extern void *g_bubble_particle_mem;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
-extern u8 g_tt_scene;
+extern TtRing g_tt_scene;
 extern ShapeDrawWork g_bubble_draw_work;
 extern char g_msg_effect_init[];
 extern char g_msg_tidus[];
@@ -25,11 +27,10 @@ extern u8 g_work_mem;
 
 extern int effect_debug_log(char *, ...);
 extern void effect_debug_error(char *, ...);
-extern void timed_effect_ring_init(void *, void *, int);
-struct Chr;
+extern void timed_effect_ring_init(TtRing *, TtEnt *, int);
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int sahagin_dive_effect_init(void *effect_id)
+int sahagin_dive_effect_init(int effect_id)
 {
     effect_debug_log(g_msg_effect_init, g_effect_frame);
     g_effect_id = effect_id;
@@ -45,24 +46,24 @@ int sahagin_dive_effect_init(void *effect_id)
     _pppInitData(g_particle_cfg, &g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
     BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
-    timed_effect_ring_init(&g_tt_scene, &g_effect_timeline, 10);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 10);
     g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
     if (g_tidus_chr == 0) {
         effect_debug_log(g_msg_tidus);
     }
-    g_monster_chrs[0] = AtelGetCharHandleFromBindPC2(0x14);
+    g_monster_chrs[0] = AtelGetCharHandleFromBindPC2(20);
     if (g_monster_chrs[0] == 0) {
         effect_debug_error(g_msg_monster1);
     }
-    g_monster_chrs[1] = AtelGetCharHandleFromBindPC2(0x15);
+    g_monster_chrs[1] = AtelGetCharHandleFromBindPC2(21);
     if (g_monster_chrs[1] == 0) {
         effect_debug_error(g_msg_monster2);
     }
-    g_monster_chrs[2] = AtelGetCharHandleFromBindPC2(0x16);
+    g_monster_chrs[2] = AtelGetCharHandleFromBindPC2(22);
     if (g_monster_chrs[2] == 0) {
         effect_debug_error(g_msg_monster3);
     }
-    memset(&g_bubble_draw_work, 0, 0x30);
+    memset(&g_bubble_draw_work, 0, sizeof(g_bubble_draw_work));
     g_bubble_draw_work.draw.flags = 0x80;
     return 1;
 }

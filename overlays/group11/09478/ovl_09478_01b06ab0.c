@@ -12,8 +12,8 @@ void zanmato_slash_wave_start(void)
     Scene9478 *work = g_scene;
     P8PObj *wave = &work->scene.particles.objects[0];
 
-    particle_mgr_free(D_01B101A8, &work->scene.particles.objects[8]);
-    particle_mgr_start(D_01B101A8, wave, 0, 0, 0, 0, 0.009f);
+    particle_mgr_free(g_particle_mgr, &work->scene.particles.objects[8]);
+    particle_mgr_start(g_particle_mgr, wave, 0, 0, 0, 0, 0.009f);
     wave->rot.f[1] = work->scene.heading;
     MMI_COPY_VEC_A3(&wave->trans, &work->scene.origin);
     wave->offset.f[0] = 2.0f;

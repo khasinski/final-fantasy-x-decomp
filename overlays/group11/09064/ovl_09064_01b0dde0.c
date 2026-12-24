@@ -2,79 +2,48 @@
 #include "ffx/dma_channel.h"
 
 #include "ovl_resident.h"
-typedef unsigned long u64;
-typedef unsigned int u128 __attribute__((mode(TI)));
+#include "scan_packet.h"
 
-typedef union DmaTagDDE0 {
-    u128 q;
-    u32 u[4];
-} DmaTagDDE0;
+extern u_long128 g_GsEnvInitPacket[];
 
-typedef struct PktDDE0 {
-    DmaTagDDE0 q00;           /* 0x00 */
-    u64 d10[2];               /* 0x10 */
-    u64 d20[2];               /* 0x20 */
-    u64 d30[2];               /* 0x30 */
-    u64 d40[2];               /* 0x40 */
-    u64 d50[2];               /* 0x50 */
-    u64 d60[2];               /* 0x60 */
-    u64 d70[2];               /* 0x70 */
-    u64 d80[2];               /* 0x80 */
-    u64 d90[2];               /* 0x90 */
-    u64 dA0[2];               /* 0xA0 */
-    float s0, t0, q0;         /* 0xB0 */
-    u32 padBC;                /* 0xBC */
-    u32 r, g, b, a;           /* 0xC0 */
-    u32 x0, y0, z0, padDC;    /* 0xD0 */
-    float s1, t1, q1;         /* 0xE0 */
-    u32 padEC;                /* 0xEC */
-    u32 x1, y1, z1, padFC;    /* 0xF0 */
-    u64 d100[2];              /* 0x100 */
-    u128 q110;                /* 0x110 */
-    u128 q120;                /* 0x120 */
-    u128 q130;                /* 0x130 */
-} PktDDE0;
-
-extern u128 g_GsEnvInitPacket[];
-
-void scan_dma_draw_tint_rect(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0, float y0, float x1, float y1)
+void scan_dma_draw_tint_rect(ScanBlitPacket *pkt, u32 r, u32 g, u32 b, u32 a, float x0, float y0, float x1, float y1)
 {
     s32 idx;
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);
     u8 *env;
     DmaChannel *ch;
-    u128 *tbl = g_GsEnvInitPacket;
+    u_long128 *tbl = g_GsEnvInitPacket;
 
-    pkt->d10[0] = 0x8000000000000001ULL;
-    pkt->d10[1] = 0x000000EEEEEEEEEEULL;
+    pkt->setupTag[0] = 0x8000000000000001ULL;
+    pkt->setupTag[1] = 0x000000EEEEEEEEEEULL;
 
-    pkt->d40[0] = 5;
-    pkt->d40[1] = 8;
+    pkt->clamp[0] = 5;
+    pkt->clamp[1] = 8;
 
-    pkt->d20[0] = 0x00030003ULL;
-    pkt->d20[1] = 71;
+    pkt->test[0] = 0x00030003ULL;
+    pkt->test[1] = 71;
 
-    pkt->d30[0] = 0x0000008000000080ULL;
-    pkt->d30[1] = 59;
+    pkt->texa[0] = 0x0000008000000080ULL;
+    pkt->texa[1] = 59;
 
-    pkt->d80[0] = 68;
-    pkt->d80[1] = 66;
+    pkt->alpha[0] = 68;
+    pkt->alpha[1] = 66;
 
     env = (idx & 1) ? (db + 0x1D0) : (db + 0x60);
-    pkt->d50[0] = ((u64)(s32)((*(u64 *)env & 0x1FF) << 5) | 0x24120000ULL) | 0x0000000240000000ULL;
-    pkt->d50[1] = 6;
+    pkt->tex0[0] = ((u64)(s32)((*(u64 *)env & 0x1FF) << 5) | 0x24120000ULL) | 0x0000000240000000ULL;
+    pkt->tex0[1] = 6;
 
-    pkt->d70[0] = 97;
-    pkt->d70[1] = 20;
+    pkt->tex1[0] = 97;
+    pkt->tex1[1] = 20;
 
-    pkt->d60[0] = ((u64)(s32)(*(u64 *)env & 0x1FF) | 0x01080000ULL) | 0x0000000100000000ULL;
-    pkt->d60[1] = 76;
+    pkt->frame[0] = ((u64)(s32)(*(u64 *)env & 0x1FF) | 0x01080000ULL) | 0x0000000100000000ULL;
+    pkt->frame[1] = 76;
 
-    pkt->d90[0] = *(u64 *)(env + 0x20);
-    pkt->d90[1] = 24;
+    pkt->xyOffset[0] = *(u64 *)(env + 0x20);
+    pkt->xyOffset[1] = 24;
 
-    pkt->dA0[0] = 0x5023400000000001ULL;
-    pkt->dA0[1] = 0x00042412ULL;
+    pkt->spriteTag[0] = 0x5023400000000001ULL;
+    pkt->spriteTag[1] = 0x00042412ULL;
 
     pkt->s0 = x0 * 0.5f + 0.5f;
     pkt->t0 = (y0 * 0.5f + 0.5f) * 0.8125f;
@@ -99,14 +68,14 @@ void scan_dma_draw_tint_rect(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0,
     pkt->z1 = 1;
     pkt->padEC = 0;
 
-    pkt->q120 = tbl[2];
-    pkt->d100[0] = 0x3000000000008001ULL;
-    pkt->d100[1] = 0x000000EEEEEEEEEEULL;
-    pkt->q110 = tbl[6];
-    pkt->q130 = tbl[7];
+    pkt->restore[1] = tbl[2];
+    pkt->restoreTag[0] = 0x3000000000008001ULL;
+    pkt->restoreTag[1] = 0x000000EEEEEEEEEEULL;
+    pkt->restore[0] = tbl[6];
+    pkt->restore[2] = tbl[7];
 
-    pkt->q00.q = 0;
-    pkt->q00.u[0] = 0x70000013;
+    pkt->dma.q = 0;
+    pkt->dma.words[0] = 0x70000013;
 
     ch = sceDmaGetChan(2);
     ch->chcr.word |= 0x40;

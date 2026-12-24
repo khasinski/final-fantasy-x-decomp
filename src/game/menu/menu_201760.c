@@ -8,92 +8,92 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 
-void *TOAdpMenuSheetCell(void *list, int idx, int x, int y, u32 col)
+void *TOAdpMenuSheetCell(void *list, int cell, int x, int y, u32 color)
 {
-    Qword *p = (Qword *)list;
-    Quad32 *q;
+    Qword *packet = (Qword *)list;
+    Quad32 *cur;
 
-    p[0].ul64[0] = 0x90AB400000008001UL;
-    p[0].ul64[1] = 0x43431EEEEUL;
-    p[1].ul64[0] = 0x8000000044UL;
-    p[1].ul64[1] = 0x42;
-    p[2].ul64[0] = 0x3000F;
-    p[2].ul64[1] = 0x47;
-    p[3].ul64[0] = 0x2005D985E5323F00UL;
-    p[3].ul64[1] = 6;
-    p[4].ul64[0] = 0x0705D985E5423F00UL;
-    p[4].ul64[1] = 6;
-    q = TOAdpWords4((Quad32 *)&p[5], 0x80, 0x80, 0x80, col >> 24);
-    q = TOAdpXY2(q, (idx / 9) * 0xAA, (idx % 9) * 0xE);
-    q = TOAdpXYZ2Offset(q, x, y);
-    q = TOAdpXY2(q, (idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
-    return TOAdpXYZ2Offset(q, x + 0xAA, y + 0xE);
+    packet[0].ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x156, 0, 9);
+    packet[0].ul64[1] = 0x43431EEEEUL;
+    packet[1].ul64[0] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
+    packet[1].ul64[1] = GS_REG_ALPHA_1;
+    packet[2].ul64[0] = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1);
+    packet[2].ul64[1] = GS_REG_TEST_1;
+    packet[3].ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x13, 9, 7, 1, 0, 0x2ECC, 0, 0, 0, 1);
+    packet[3].ul64[1] = GS_REG_TEX0_1;
+    packet[4].ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x14, 9, 7, 1, 0, 0x2ECC, 0, 0, 7, 0);
+    packet[4].ul64[1] = GS_REG_TEX0_1;
+    cur = TOAdpWords4((Quad32 *)&packet[5], 0x80, 0x80, 0x80, color >> 24);
+    cur = TOAdpXY2(cur, (cell / 9) * 0xAA, (cell % 9) * 0xE);
+    cur = TOAdpXYZ2Offset(cur, x, y);
+    cur = TOAdpXY2(cur, (cell / 9) * 0xAA + 0xAA, (cell % 9) * 0xE + 0xE);
+    return TOAdpXYZ2Offset(cur, x + 0xAA, y + 0xE);
 }
 
-void TOMkpMenuSheetCell(int idx, int x, int y)
+void TOMkpMenuSheetCell(int cell, int x, int y)
 {
-    GIF_CUR()->ul64[0] = 0x90AB400000008001UL;
+    GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x156, 0, 9);
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
     GIF_NEXT();
-    GIF_CUR()->ul64[0] = 0x8000000044UL;
-    GIF_CUR()->ul64[1] = 0x42;
+    GIF_CUR()->ul64[0] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
+    GIF_CUR()->ul64[1] = GS_REG_ALPHA_1;
     GIF_NEXT();
-    GIF_CUR()->ul64[0] = 0x3000F;
-    GIF_CUR()->ul64[1] = 0x47;
+    GIF_CUR()->ul64[0] = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1);
+    GIF_CUR()->ul64[1] = GS_REG_TEST_1;
     GIF_NEXT();
-    GIF_CUR()->ul64[0] = 0x2005D985E5323F00UL;
-    GIF_CUR()->ul64[1] = 6;
+    GIF_CUR()->ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x13, 9, 7, 1, 0, 0x2ECC, 0, 0, 0, 1);
+    GIF_CUR()->ul64[1] = GS_REG_TEX0_1;
     GIF_NEXT();
-    GIF_CUR()->ul64[0] = 0x0705D985E5423F00UL;
-    GIF_CUR()->ul64[1] = 6;
+    GIF_CUR()->ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x14, 9, 7, 1, 0, 0x2ECC, 0, 0, 7, 0);
+    GIF_CUR()->ul64[1] = GS_REG_TEX0_1;
     GIF_NEXT();
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
-    TOGsXY2((idx / 9) * 0xAA, (idx % 9) * 0xE);
+    TOGsXY2((cell / 9) * 0xAA, (cell % 9) * 0xE);
     TOGsXYZ2Offset(x, y);
-    TOGsXY2((idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
+    TOGsXY2((cell / 9) * 0xAA + 0xAA, (cell % 9) * 0xE + 0xE);
     TOGsXYZ2Offset(x + 0xAA, y + 0xE);
     TOCtrlPkt();
 }
 
-void *TOAddPktSheetCellPlate(void *list, int a, int x, int y)
+void *TOAddPktSheetCellPlate(void *list, int cell, int x, int y)
 {
     list = TOAdpShapePair(list, 0xDA, 0xDB, x, y, 0xD5, 0x80000000, 0x80000000);
-    return TOAdpMenuSheetCell(list, a, x + 0x15, y + 5, 0x80808080);
+    return TOAdpMenuSheetCell(list, cell, x + 0x15, y + 5, 0x80808080);
 }
 
-void *TOAddPktSheetCellPlateRGBA(void *list, int a, int x, int y, u32 c0, u32 c1)
+void *TOAddPktSheetCellPlateRGBA(void *list, int cell, int x, int y, u32 color0, u32 color1)
 {
-    list = TOAdpShapePair(list, 0xDA, 0xDB, x, y, 0xD5, c0 & 0xFF000000, c1 & 0xFF000000);
-    return TOAdpMenuSheetCell(list, a, x + 0x15, y + 5, c0 & 0xFF000000);
+    list = TOAdpShapePair(list, 0xDA, 0xDB, x, y, 0xD5, color0 & 0xFF000000, color1 & 0xFF000000);
+    return TOAdpMenuSheetCell(list, cell, x + 0x15, y + 5, color0 & 0xFF000000);
 }
 
 void TOMkpShapeThreePartBar(int x, int y, int w)
 {
-    int y1 = y - 4;
+    int top = y - 4;
 
-    TOMkpShapeXY(0x1F4, x - 7, y1);
-    TOMkpShapeXY(0x1F6, x + w - 8, y1);
-    TOMkpShapeXYWHC2(0x1F5, x, y1, w, 0, 0x80808080, 0x80808080);
+    TOMkpShapeXY(0x1F4, x - 7, top);
+    TOMkpShapeXY(0x1F6, x + w - 8, top);
+    TOMkpShapeXYWHC2(0x1F5, x, top, w, 0, 0x80808080, 0x80808080);
 }
 
-float TOEaseOutSquare(int a, int b)
+float TOEaseOutSquare(int step, int count)
 {
-    float r = 1.0f - (float)a / (float)b;
+    float rest = 1.0f - (float)step / (float)count;
 
-    return 1.0f - r * r;
+    return 1.0f - rest * rest;
 }
 
-float RatioSquared(s32 a, s32 b)
+float RatioSquared(s32 step, s32 count)
 {
-    float r = (float)a / (float)b;
-    return r * r;
+    float ratio = (float)step / (float)count;
+    return ratio * ratio;
 }
 
-float TOEaseCosine(s32 arg0, s32 arg1)
+float TOEaseCosine(s32 step, s32 count)
 {
     float angle;
 
-    angle = (float)arg0 / (float)arg1;
+    angle = (float)step / (float)count;
     angle = 1.0f - angle;
     angle *= 3.1415927f;
     if (angle > 3.1415927f)
@@ -118,101 +118,99 @@ void TOClearAllEntries(void)
     }
 }
 
-void TOMenuSet(int i, int v)
+void TOMenuSet(int entry, int keepWidth)
 {
-    if (i < 0x10) {
-        g_TOWindowEntries[i].keepWidth = v;
+    if (entry < 0x10) {
+        g_TOWindowEntries[entry].keepWidth = keepWidth;
     }
 }
 
-void TOMoveEntry(int i, int x, int y, int v)
+void TOMoveEntry(int entry, int x, int y, int width)
 {
-    if (i < 16) {
-        if (x == g_TOWindowEntries[i].x && y == g_TOWindowEntries[i].y) {
+    if (entry < 16) {
+        if (x == g_TOWindowEntries[entry].x && y == g_TOWindowEntries[entry].y) {
             return;
         }
-        g_TOWindowEntries[i].active = 1;
-        g_TOWindowEntries[i].x = x;
-        g_TOWindowEntries[i].y = y;
-        if (g_TOWindowEntries[i].keepWidth != 1) {
-            g_TOWindowEntries[i].width = v;
-            g_TOWindowEntries[i].drawWidth = 0;
-            g_TOWindowEntries[i].frameCount = v / 14 + 2;
-            g_TOWindowEntries[i].frame = 0;
+        g_TOWindowEntries[entry].active = 1;
+        g_TOWindowEntries[entry].x = x;
+        g_TOWindowEntries[entry].y = y;
+        if (g_TOWindowEntries[entry].keepWidth != 1) {
+            g_TOWindowEntries[entry].width = width;
+            g_TOWindowEntries[entry].drawWidth = 0;
+            g_TOWindowEntries[entry].frameCount = width / 14 + 2;
+            g_TOWindowEntries[entry].frame = 0;
         }
     }
 }
 
-void TOMoveWindowEntry(int i, int x, int y, int v)
+void TOMoveWindowEntry(int entry, int x, int y, int width)
 {
-    if (i < 16) {
-        if (x == g_TOWindowEntries[i].x && y == g_TOWindowEntries[i].y) {
+    if (entry < 16) {
+        if (x == g_TOWindowEntries[entry].x && y == g_TOWindowEntries[entry].y) {
             return;
         }
-        g_TOWindowEntries[i].active = 1;
-        g_TOWindowEntries[i].x = x;
-        g_TOWindowEntries[i].y = y;
-        if (g_TOWindowEntries[i].keepWidth != 1) {
-            g_TOWindowEntries[i].width = v;
-            g_TOWindowEntries[i].drawWidth = v;
-            g_TOWindowEntries[i].frameCount = 10;
-            g_TOWindowEntries[i].frame = 10;
+        g_TOWindowEntries[entry].active = 1;
+        g_TOWindowEntries[entry].x = x;
+        g_TOWindowEntries[entry].y = y;
+        if (g_TOWindowEntries[entry].keepWidth != 1) {
+            g_TOWindowEntries[entry].width = width;
+            g_TOWindowEntries[entry].drawWidth = width;
+            g_TOWindowEntries[entry].frameCount = 10;
+            g_TOWindowEntries[entry].frame = 10;
         }
     }
 }
 
-void TOStartWindowEntry(int i, int x, int y, int v)
+void TOStartWindowEntry(int entry, int x, int y, int width)
 {
-    if (i < 16) {
-        if (x == g_TOWindowEntries[i].x && y == g_TOWindowEntries[i].y) {
+    if (entry < 16) {
+        if (x == g_TOWindowEntries[entry].x && y == g_TOWindowEntries[entry].y) {
             return;
         }
-        g_TOWindowEntries[i].active = 1;
-        g_TOWindowEntries[i].x = x;
-        g_TOWindowEntries[i].y = y;
-        if (g_TOWindowEntries[i].keepWidth == 0) {
-            g_TOWindowEntries[i].width = v;
-            g_TOWindowEntries[i].drawWidth = 0;
-            g_TOWindowEntries[i].frameCount = v / 14 + 2;
-            g_TOWindowEntries[i].frame = 0;
-            g_TOWindowEntries[i].keepWidth = 1;
+        g_TOWindowEntries[entry].active = 1;
+        g_TOWindowEntries[entry].x = x;
+        g_TOWindowEntries[entry].y = y;
+        if (g_TOWindowEntries[entry].keepWidth == 0) {
+            g_TOWindowEntries[entry].width = width;
+            g_TOWindowEntries[entry].drawWidth = 0;
+            g_TOWindowEntries[entry].frameCount = width / 14 + 2;
+            g_TOWindowEntries[entry].frame = 0;
+            g_TOWindowEntries[entry].keepWidth = 1;
         }
     }
 }
 
-void TOClearEntry(int i)
+void TOClearEntry(int entry)
 {
-    if (i < 16) {
-        memset(&g_TOWindowEntries[i], 0, 0x10);
+    if (entry < 16) {
+        memset(&g_TOWindowEntries[entry], 0, 0x10);
     }
 }
 
-void *TOAddPktWindowEntryBar(int i, void *list)
+void *TOAddPktWindowEntryBar(int entry, void *list)
 {
-    if (g_TOWindowEntries[i].active == 0) return list;
-    {
-        if (g_TOWindowEntries[i].frame < g_TOWindowEntries[i].frameCount) {
-            g_TOWindowEntries[i].frame++;
-        }
-        g_TOWindowEntries[i].drawWidth = g_TOWindowEntries[i].width * RatioSquared(g_TOWindowEntries[i].frame, g_TOWindowEntries[i].frameCount);
-        list = TOAddPktShapeXY(list, 0xE2, g_TOWindowEntries[i].x - 5, g_TOWindowEntries[i].y);
-        list = TOAddPktShapeXYWHC2(list, 0xE3, g_TOWindowEntries[i].x + 11, g_TOWindowEntries[i].y, g_TOWindowEntries[i].drawWidth - 11, 0, 0x80808080, 0x80808080);
-        list = TOAddPktShapeXY(list, 0xE4, g_TOWindowEntries[i].x + g_TOWindowEntries[i].drawWidth, g_TOWindowEntries[i].y);
+    if (g_TOWindowEntries[entry].active == 0) {
+        return list;
     }
+    if (g_TOWindowEntries[entry].frame < g_TOWindowEntries[entry].frameCount) {
+        g_TOWindowEntries[entry].frame++;
+    }
+    g_TOWindowEntries[entry].drawWidth = g_TOWindowEntries[entry].width * RatioSquared(g_TOWindowEntries[entry].frame, g_TOWindowEntries[entry].frameCount);
+    list = TOAddPktShapeXY(list, 0xE2, g_TOWindowEntries[entry].x - 5, g_TOWindowEntries[entry].y);
+    list = TOAddPktShapeXYWHC2(list, 0xE3, g_TOWindowEntries[entry].x + 11, g_TOWindowEntries[entry].y, g_TOWindowEntries[entry].drawWidth - 11, 0, 0x80808080, 0x80808080);
+    list = TOAddPktShapeXY(list, 0xE4, g_TOWindowEntries[entry].x + g_TOWindowEntries[entry].drawWidth, g_TOWindowEntries[entry].y);
     return list;
 }
 
-/* Text window measuring helpers (TextWin). Module guess: meswin.c-like. */
-
-void TOMkpWindowEntryBar(int i)
+void TOMkpWindowEntryBar(int entry)
 {
-    if (g_TOWindowEntries[i].active != 0) {
-        if (g_TOWindowEntries[i].frame < g_TOWindowEntries[i].frameCount) {
-            g_TOWindowEntries[i].frame++;
+    if (g_TOWindowEntries[entry].active != 0) {
+        if (g_TOWindowEntries[entry].frame < g_TOWindowEntries[entry].frameCount) {
+            g_TOWindowEntries[entry].frame++;
         }
-        g_TOWindowEntries[i].drawWidth = g_TOWindowEntries[i].width * RatioSquared(g_TOWindowEntries[i].frame, g_TOWindowEntries[i].frameCount);
-        TOMkpShapeXY(0xE2, g_TOWindowEntries[i].x - 5, g_TOWindowEntries[i].y);
-        TOMkpShapeXYWHC2(0xE3, g_TOWindowEntries[i].x + 11, g_TOWindowEntries[i].y, g_TOWindowEntries[i].drawWidth - 11, 0, 0x80808080, 0x80808080);
-        TOMkpShapeXY(0xE4, g_TOWindowEntries[i].x + g_TOWindowEntries[i].drawWidth, g_TOWindowEntries[i].y);
+        g_TOWindowEntries[entry].drawWidth = g_TOWindowEntries[entry].width * RatioSquared(g_TOWindowEntries[entry].frame, g_TOWindowEntries[entry].frameCount);
+        TOMkpShapeXY(0xE2, g_TOWindowEntries[entry].x - 5, g_TOWindowEntries[entry].y);
+        TOMkpShapeXYWHC2(0xE3, g_TOWindowEntries[entry].x + 11, g_TOWindowEntries[entry].y, g_TOWindowEntries[entry].drawWidth - 11, 0, 0x80808080, 0x80808080);
+        TOMkpShapeXY(0xE4, g_TOWindowEntries[entry].x + g_TOWindowEntries[entry].drawWidth, g_TOWindowEntries[entry].y);
     }
 }

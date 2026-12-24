@@ -2,6 +2,7 @@
 #include "ffx/oef2.h"
 #include "p6_character_group.h"
 #include "ego_init.h"
+#include "ego_th.h"
 #include "ovl_resident.h"
 
 typedef struct {
@@ -31,22 +32,6 @@ typedef struct {
 } ChrPos80A0;
 
 typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x14];
-} ThTgt7A30;
-
-typedef struct {
-    u8 pad00[0x34];
-    u8 b34;
-    u8 pad35[0x1F];
-    u8 b54;
-    u8 pad55[0xB];
-} ThCst7910;
-
-typedef struct {
     u8 pad00[3];
     u8 b03;
     u8 pad04[3];
@@ -65,8 +50,8 @@ extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern u8 D_01B00B20[];
-extern ThCst7910 g_breath_paths[8];
-extern ThTgt7A30 D_01B07A30[8];
+extern EgoThCst g_breath_paths[8];
+extern EgoThTgt D_01B07A30[8];
 extern EgoTgts g_target_group;
 extern EgoChrAng g_caster_ang;
 extern ChrPos80A0 g_target_positions[8];
@@ -119,9 +104,9 @@ static __inline__ void call_chr_pos_init(ChrPos80A0 *pos, EgoNode *parent, EgoCh
     EgoChrPos2_init(&m);
 }
 
-static __inline__ void call_th_tgt_init_mode3(ThTgt7A30 *tgt, EgoNode *parent, ChrPos80A0 *pos, int aux)
+static __inline__ void call_th_tgt_init_mode3(EgoThTgt *tgt, EgoNode *parent, ChrPos80A0 *pos, int aux)
 {
-    struct { ThTgt7A30 *tgt; EgoNode *parent; ChrPos80A0 *pos; int aux; } m;
+    struct { EgoThTgt *tgt; EgoNode *parent; ChrPos80A0 *pos; int aux; } m;
     m.tgt = tgt;
     pos->mode = 3;
     m.pos = pos;
@@ -130,13 +115,13 @@ static __inline__ void call_th_tgt_init_mode3(ThTgt7A30 *tgt, EgoNode *parent, C
     EgoThTgt_init_with_aux(&m);
 }
 
-static __inline__ void call_th_cst_init(ThCst7910 *cst, EgoNode *parent, ThTgt7A30 *tgt,
+static __inline__ void call_th_cst_init(EgoThCst *cst, EgoNode *parent, EgoThTgt *tgt,
                                         BonePos8190 *src, void *resHd, Data6A0 *param, EgoChrAng *ang)
 {
     struct {
-        ThCst7910 *cst;
+        EgoThCst *cst;
         EgoNode *parent;
-        ThTgt7A30 *tgt;
+        EgoThTgt *tgt;
         BonePos8190 *src;
         void *resHd;
         Data6A0 *param;
@@ -213,8 +198,8 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
     case 20:
         if (obj->timer >= 20) {
             void *p0b20 = D_01B00B20;
-            ThCst7910 *cst = g_breath_paths;
-            ThTgt7A30 *tgt = D_01B07A30;
+            EgoThCst *cst = g_breath_paths;
+            EgoThTgt *tgt = D_01B07A30;
             EgoTgts *list = &g_target_group;
             ChrPos80A0 *pos = g_target_positions;
             BonePos8190 *p8190 = &g_breath_origin_pos;
@@ -227,13 +212,13 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
                 call_chr_pos_init(pos, &g_scene_root, &list->slots[i].character);
                 call_th_tgt_init_mode3(tgt, &g_scene_root, pos, 0);
                 pos++;
-                tgt->f30 = 15.0f;
-                tgt->f34 = 1.0f;
-                tgt->f38 = 6.0f;
+                tgt->homingRadius = 15.0f;
+                tgt->homingGain = 1.0f;
+                tgt->arrivalRadius = 6.0f;
                 call_th_cst_init(cst, &g_scene_root, tgt, p8190, p0b20, p6a0, p8060);
                 tgt++;
-                cst->b34 |= 0x10;
-                cst->b54 |= 0x01;
+                cst->paths.flags |= 0x10;
+                cst->flags |= 0x01;
                 cst++;
             }
             ego_se_init(&g_breath_ses[1], &g_scene_root, &g_root_mat, &p8190->base, g_effect_oef2, 1);
@@ -272,7 +257,7 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
             __asm__("" : : "r"(j)); /* DEBT(ORDER): keep move s4,zero in blez delay slot */
             do {
                 if (*flag == 0) {
-                    struct { ThCst7910 *cst; u32 out; } m0;
+                    struct { EgoThCst *cst; u32 out; } m0;
                     m0.cst = &g_breath_paths[j];
                     EgoThCst_get_flag_800(&m0);
                     if (m0.out != 0) {

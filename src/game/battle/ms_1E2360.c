@@ -451,8 +451,9 @@ int MsEffectLimitStart(int a, int b) { /* b: unused; callers pass 0 */
     return 0;
 }
 
-int MsEffectLimitSync(u8 id)
+int MsEffectLimitSync(int arg)
 {
+    u8 id = arg;
     int r = -1;
 
     if (MsGetChr(id)->limitSetPending == 0) {

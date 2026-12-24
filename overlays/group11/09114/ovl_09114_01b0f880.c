@@ -14,8 +14,10 @@ void EgoChrDraw_append_child(EgoAppendChildArg *arg)
     EgoAppendChild(arg);
 }
 
-void EgoChrDraw_detach(EgoNode **node)
+void EgoChrDraw_detach(void *message)
 {
+    EgoNode **node = message;
+
     EgoDetachChild(*node);
 }
 

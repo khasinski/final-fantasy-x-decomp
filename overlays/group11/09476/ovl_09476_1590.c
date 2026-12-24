@@ -1,4 +1,5 @@
 #include "vector_ops.h"
+#include "p8_math.h"
 #include "wakizashi.h"
 
 extern void wakizashi_blade_ribbon_task(P8Task *);
@@ -13,18 +14,11 @@ void wakizashi_slash_start(void)
 {
     WakizashiScene *scene = g_scene;
     P8PObj *slash = &scene->slash;
-    float yaw;
 
     particle_mgr_start(g_particle_mgr, slash, 3, 4, 0.025f, 0, 0);
     copy_vec(&slash->trans, &scene->casterPosition);
     slash->rot.v.x = -0.174532935f;
-    yaw = scene->casterYaw + 3.45575213f;
-    if (yaw > 3.1415927f) {
-        yaw -= 6.2831855f;
-    } else if (yaw < -3.1415927f) {
-        yaw += 6.2831855f;
-    }
-    slash->rot.v.y = yaw;
+    slash->rot.v.y = wrapped_angle(scene->casterYaw + 3.45575213f);
     slash->rot.v.z = -0.628318548f;
     slash->trans.v.y -= 22.0f;
     slash->offset.v.x = 5.0f;

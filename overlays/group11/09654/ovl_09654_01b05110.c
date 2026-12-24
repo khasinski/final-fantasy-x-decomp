@@ -1,11 +1,12 @@
 #include "common.h"
 #include "externs.h"
 
+extern PairedScene *g_scene;
 extern void zanmato_screen_slash_diag_sync_cam(P8PObj *);
 
 void zanmato_slash_flash_start(void)
 {
-    PairedScene *scene = g_state_db20;
+    PairedScene *scene = g_scene;
     P8PObj *slash = &scene->particles.objects[6];
     ColorTrack *flash;
     float scale = effect_camera_get_depth_scale() * 0.0018f;

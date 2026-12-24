@@ -33,7 +33,7 @@ extern void *op_shape_draw(void *, void *);
 void razzia_lance_trail_task(EgoTaskCall *call)
 {
     struct {
-        u8 pad00[0x80];
+        u8 pad00[0x80]; /* DEBT(PADDING): use unknown */
         Vector basis[4], matrix[4], current, previous, difference, next, color, colorStep, rotation;
         TrailDraw draw;
         EgoShortVisit visit;

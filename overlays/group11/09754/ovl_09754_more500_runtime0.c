@@ -1,14 +1,14 @@
-#define V6_RT0_PR_OPS D_01B00620
+#define V6_RT0_PR_OPS g_particle_prop_ops
 #define V6_RT0_PART_PTRS g_part_pointers
-#define V6_RT0_ERR_MEM D_01B0A538
-#define V6_RT0_ERR_SLOT D_01B0A568
+#define V6_RT0_ERR_MEM g_packet_overflow_text
+#define V6_RT0_ERR_SLOT g_no_free_slot_text
 #define V6_RT0_CFGS g_particle_cfgs
-#define V6_RT0_SAVED_CFGS D_01B0A680
+#define V6_RT0_SAVED_CFGS g_saved_particle_cfgs
 #define V6_RT0_KEYS g_particle_slot_keys
 #define V6_RT0_SLOTS g_particle_slots
 #define V6_RT0_HEAP g_particle_heap_mgr
-#define V6_RT0_OEF2_HDR D_01B0CF30
-#define V6_RT0_OEF2_END D_01B54D10
+#define V6_RT0_OEF2_HDR g_effect_oef2_data
+#define V6_RT0_OEF2_END g_opus_pool_mem
 
 #define V6_RT0_FN_INIT_DECL opus_ovl_init_no_vram_clear
 #define V6_RT0_FN_SHUTDOWN opus_ovl_shutdown

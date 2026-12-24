@@ -42,8 +42,8 @@ void reels_slot_draw(void *unused1, void *unused2) {
     s32 i, j;
 
     for (i = 0xC; i < 0x17; i++) {
-        op_oef2_texture_load(op_oef2_a_get(&g_tex_se_oef2_data, 2, i), 0);
-        op_oef2_clut_load(op_oef2_a_get(&g_tex_se_oef2_data, 3, i), 0);
+        op_oef2_texture_load(op_oef2_a_get(&g_tex_se_oef2_data, OEF2_TABLE_TEXTURES, i), 0);
+        op_oef2_clut_load(op_oef2_a_get(&g_tex_se_oef2_data, OEF2_TABLE_CLUTS, i), 0);
     }
 
     effect_gs_set_test_always();

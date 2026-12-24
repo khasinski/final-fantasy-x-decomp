@@ -455,7 +455,7 @@ void MovieEndMessageAndCamera(void)
     }
     if (g_MovieCameraMatrixActive != 0) {
         /* DEBT(TYPE): this reset and the next clear six GPRs and set no f12, the disabled camera ignores it. */
-        EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0);
+        EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0); /* called without a prototype: the first 0 is an int, the callee reads a float */
         g_MovieCameraMatrixActive = 0;
     }
 }
@@ -466,7 +466,7 @@ void MovieResetCameraMatrix(void)
         if (g_MovieWork != 0) {
             g_MovieWork->b5076D = 0;
         }
-        EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0);
+        EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0); /* called without a prototype: the first 0 is an int, the callee reads a float */
         g_MovieCameraMatrixActive = 0;
     }
 }
@@ -661,7 +661,7 @@ int Native_b004_MovieClose_Poll(void)
                 /* fallthrough */
             case 100:
             }
-            EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&dc);
+            EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&dc); /* no result is reserved here, other callers use it */
             if (!(dc & 1)) {
                 break;
             }

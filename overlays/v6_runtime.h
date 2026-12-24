@@ -6,24 +6,6 @@
 
 #include "particle_runtime.h"
 
-/* A controller looks up its particle slot by a 24-bit key and selects
- * a part from the active configuration at start time. */
-typedef struct V6HeapOwner {
-    u8 pad00[0x1A];
-    u16 keyLow;
-    u8 pad1C[2];
-    u8 keyHigh;
-    u8 pad1F[0x9C];
-    u8 state;
-    Slot80 *slot;
-    u8 padC0[0x10];
-    /* DEBT(ORDER): The union keeps the configuration reload after heap setup. */
-    union {
-        HeapCfg *cfg;
-    } u;
-    u8 partIndex;
-} V6HeapOwner;
-
 typedef OpRuntimeState V6MirrorState;
 
 /* The effect pool, the test controls and the packet cursor. A file that defines V6_SHARED_POOL sees them with the types of the

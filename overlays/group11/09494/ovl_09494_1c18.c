@@ -29,7 +29,7 @@ void blitz_ace_uw_cleanup(void);
 
 void blitz_ace_script_task(void *task)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     int r;
 
     shape_draw_work_reset();
@@ -51,7 +51,7 @@ void blitz_ace_script_task(void *task)
 
 void blitz_ace_uw_particle_task(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     int r;
 
     if (Sg_GetPause() == 0) {
@@ -67,7 +67,7 @@ void blitz_ace_uw_particle_task(void)
 
 void blitz_ace_uw_init_state(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     effect_target_get_pos(-1, &w->origin, 0);
     w->yaw = effect_target_get_yaw(-1);
@@ -81,7 +81,7 @@ void blitz_ace_uw_init_state(void)
 
 void blitz_ace_uw_cleanup(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     Sg_SetPause(0);
     Ch_Dispose(effect_target_get_handle(1));
@@ -92,7 +92,7 @@ void blitz_ace_uw_cleanup(void)
 
 void blitz_ace_load_extra_chrs(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     effect_chr_load_start(0x4029);
     if (w->partnerModel != -1) {

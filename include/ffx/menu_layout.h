@@ -29,12 +29,12 @@ void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 
 struct TOMsgWindow;
-s32 _TOWaitMessageWaitNormal(struct TOMsgWindow *m);
+s32 _TOWaitMessageWaitNormal(struct TOMsgWindow *win);
 void TOTextScrollTick(struct TOMsgWindow *m);
 
 int AtelGetHyoukaMenuEnable(void);
 void TOTransTextureMenu(void);
-void TOSeqBuffFlashScene(int i);
+void TOSeqBuffFlashScene(int bank);
 void TkMenuStart(int request);
 void TOSwapInternationalMessageWindow(void);
 extern s32 g_TOMenuOpenEnglish;
@@ -55,7 +55,7 @@ typedef struct V4MenuDef {
 } V4MenuDef;
 extern const V4MenuDef g_TOMessageCallbackTable[];
 s32 TOGetMessageWindowMode(void);
-s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *m);
+s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *win);
 
 extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of g_TOBtlHelpMesText */
 extern s16 g_TOBtlHelpMesHeight; /* height half of the pair above (passed separately to _TOGetMessageWH) */
@@ -114,7 +114,7 @@ extern s32 g_TOMovieMsgPktBufSize;
 extern s16 g_TOMovieMessageX;
 extern s16 g_TOMovieMessageY;
 
-void TOApplyMacroCommandBaseType(int i);
+void TOApplyMacroCommandBaseType(int id);
 void TOSetMacroCommandBaseType(int id, int index, int type);
 void TOSetMacroCommandNumber(int id, int index, MenuMacroValue value);
 extern u8 *g_BtlEndLegendText;
@@ -125,7 +125,7 @@ extern V4Rect4 g_TOBtlElementLampOffShapeIds;
 
 extern char g_MsSePlayDebugFmt[];
 
-void *TOAddPktShapeXYWHC2(void *list, int b, int c, int d, int e, int f, u32 g, u32 h); /* as defined in c_1FDD78.c */
+void *TOAddPktShapeXYWHC2(void *list, int id, int x, int y, int w, int h, u32 c0, u32 c1); /* as defined in c_1FDD78.c */
 
 void TOFuncPadMessageInputValue(int id);
 
@@ -140,6 +140,19 @@ void TOBtlMakeTargetCommandBit(void);
 int TOBtlMakeTargetTargetBit(void); /* no return value */
 extern s32 g_TOBtlTwoSelectMode;
 
+/* Shapes of the pad buttons for the TOMkpShape... functions. A direction is always drawn, ..._ON when it is pressed. */
+enum {
+    MENU_SHAPE_PAD_UP = 0x258, MENU_SHAPE_PAD_UP_ON = 0x259,
+    MENU_SHAPE_PAD_RIGHT = 0x25A, MENU_SHAPE_PAD_RIGHT_ON = 0x25B,
+    MENU_SHAPE_PAD_DOWN = 0x25C, MENU_SHAPE_PAD_DOWN_ON = 0x25D,
+    MENU_SHAPE_PAD_LEFT = 0x25E, MENU_SHAPE_PAD_LEFT_ON = 0x25F,
+    MENU_SHAPE_PAD_TRIANGLE = 0x260, MENU_SHAPE_PAD_CIRCLE = 0x261,
+    MENU_SHAPE_PAD_CROSS = 0x262, MENU_SHAPE_PAD_SQUARE = 0x263,
+    MENU_SHAPE_PAD_L1 = 0x264, MENU_SHAPE_PAD_R1 = 0x265,
+    MENU_SHAPE_PAD_L2 = 0x266, MENU_SHAPE_PAD_R2 = 0x267,
+    MENU_SHAPE_PAD_START = 0x268, MENU_SHAPE_PAD_SELECT = 0x269
+};
+
 /* icon id tables copied to the stack by TOMkpPadShapeByIndex */
 typedef struct V4IconTbl {
     s16 id[9][4];
@@ -149,5 +162,11 @@ typedef struct V4IconTbl2 {
 } V4IconTbl2;
 extern V4IconTbl g_TOPadDpadShapeIds;
 extern V4IconTbl2 g_TOPadButtonShapeIds;
+
+int TOSwapRenewMessage(TOMsgWindow *window);
+void TOMkpBaseMesFontLClut(int id, void *text, int x, int y, int clut);
+void TOSeqSetScenePosByName(int bank, const char *name, int x, int y);
+void TOMkpUIPicture(int x, int y, int c0, int c1);
+void TOBtlSetInfoWinParam(int chr);
 
 #endif

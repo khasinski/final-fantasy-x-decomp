@@ -8,7 +8,7 @@ void blitz_ace_ball_toss_init(void)
     float position[4];
     float rotation[4];
     float offset[4];
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     float a;
 
     copy_vec(position, &w->origin);

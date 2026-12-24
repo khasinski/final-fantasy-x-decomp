@@ -1,35 +1,31 @@
+#include "ego_targets_init.h"
+#include "particle_runtime.h"
+#include "ffx/oef2_sound.h"
 #include "energy_ray.h"
-#include "ego_init.h"
-#include "scene_translation.h"
+#include "ego_objects.h"
 #include "vector_ops.h"
 
-typedef struct RayVisit {
-    void *node;
-    u8 b4;
-    u8 b5;
-} RayVisit;
-
 extern void *g_packet_buf_start;
-extern u8 g_particle_prop_ops[];
+extern T6_PrOps g_particle_prop_ops;
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
 extern s32 g_target_count;
 extern float g_caster_ground_y;
 extern u8 g_target_ids[];
-extern u8 g_root_pos[];
-extern u8 g_ego_unit_scale[];
-extern u8 g_root_rot[];
-extern u8 g_root_mat[];
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
 extern void *g_target_mdc;
 extern EgoTaskTag g_precam_task_tag;
 extern EgoTaskTag g_task_tag;
 extern u8 g_ego_visit_mark;
 extern EgoNode g_scene_root;
 extern EgoNode g_precam_scene_root;
-extern u8 g_effect_root[];
-extern u8 g_precam_effect_root[];
-extern VecNode5008 g_caster_pos;
-extern VecNode5008 g_caster_rot;
+extern EgoNode g_effect_root;
+extern EgoNode g_precam_effect_root;
+extern EgoVec g_caster_pos;
+extern EgoIVec g_caster_rot;
 extern EgoStdMat g_caster_mat;
 extern VecNode5008 g_target_center;
 extern VecNode5008 g_caster_ground_pos;
@@ -43,10 +39,10 @@ extern EgoBoneMat g_caster_bone_mat;
 extern VecNode5008 g_beam_aim_pos;
 extern s32 g_target_model_kind;
 extern s32 g_target_model_id;
-extern VecNode5008 g_caster_scale;
+extern EgoVec g_caster_scale;
 extern EnergyRayScene g_scene_work_data;
-extern u8 g_particle_heap_mgr[];
-extern void *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_mdc_and_packet_buf[];
 
@@ -61,45 +57,94 @@ int MsGetChrPos(s32, float *);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
 s8 MsEffectGetTargetFlag(u8);
-void _pppInitData(void *, void *);
-void pppInitEnv(void *, void *, void *, s32);
-int op_oef2_stream_cue(void *, s32, s32);
 extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, u16, u16, int);
-void op_oef2_set2(struct Oef2Hdr *);
+void op_oef2_set2(void *);
 void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
 void sceVu0Normalize(float *, float *);
 void sceVu0AddVector(float *, float *, float *);
 void sceVu0SubVector(float *, float *, float *);
 
-void ego_targets_init_battle(void);
 void energy_ray_camera_start(void);
 void func_01B0BAC0(void *);
 void func_01B10348(void *);
-void EgoRtPos2_init(void *);
 void func_01B10EB0(void *);
 void EgoChrMat_init(void *);
 void EgoChrMat_visit_thunk(void *);
 void func_01B13FF8(void *);
 
-typedef struct { void *obj; s32 arg; } RayNodeInit;
-typedef struct { void *obj; EgoNode *grp; } RayAttach;
-typedef struct { SceneTranslation *obj; EgoNode *grp; EgoBoneMat *link; } RayTranslationInit;
-typedef struct { EgoBoneMat *obj; EgoNode *grp; void *a; void *b; void *c; } RayBoneInit;
-typedef struct { EgoStdMat *obj; EgoNode *grp; void *res; VecNode5008 *pos; VecNode5008 *rot; VecNode5008 *scale; } RayMatrixInit;
-
-static __inline__ void call_func_01B0BAC0(void *a, s32 b) { RayNodeInit m; m.obj = a; m.arg = b; func_01B0BAC0(&m); }
-static __inline__ void call_func_01B10348(void *a, EgoNode *b) { RayAttach m; m.obj = a; m.grp = b; func_01B10348(&m); }
-static __inline__ void call_func_01B10EB0(void *a, EgoNode *b) { RayAttach m; m.obj = a; m.grp = b; func_01B10EB0(&m); }
-static __inline__ void call_func_01B10818(SceneTranslation *a, EgoNode *b, EgoBoneMat *c) { RayTranslationInit m; m.obj = a; m.grp = b; m.link = c; EgoRtPos2_init(&m); }
-static __inline__ void call_func_01B13FF8(EgoBoneMat *a, EgoNode *b, void *c, void *d, void *e) { RayBoneInit m; m.obj = a; m.grp = b; m.a = c; m.b = d; m.c = e; func_01B13FF8(&m); }
-static __inline__ void call_func_01B11A28(EgoStdMat *a, EgoNode *b, void *c, VecNode5008 *d, VecNode5008 *e, VecNode5008 *f) { RayMatrixInit m; m.obj = a; m.grp = b; m.res = c; m.pos = d; m.rot = e; m.scale = f; EgoChrMat_init(&m); }
-
-static __inline__ void call_func_01B11AB0(void *node, u8 b)
+static __inline__ void call_func_01B0BAC0(EgoNode *node, EgoNode *parent)
 {
-    RayVisit m;
+    EgoAttachArg m;
     m.node = node;
-    m.b5 = b;
+    m.parent = parent;
+    func_01B0BAC0(&m);
+}
+
+/* Both vector constructors take the address of the whole object. */
+typedef struct {
+    void *obj;
+    EgoNode *parent;
+} RayAttach;
+
+static __inline__ void call_func_01B10348(void *node, EgoNode *parent)
+{
+    RayAttach m;
+    m.obj = node;
+    m.parent = parent;
+    func_01B10348(&m);
+}
+
+static __inline__ void call_func_01B10EB0(EgoIVec *rotation, EgoNode *parent)
+{
+    RayAttach m;
+    m.obj = rotation;
+    m.parent = parent;
+    func_01B10EB0(&m);
+}
+
+static __inline__ void call_func_01B13FF8(EgoBoneMat *mat, EgoNode *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
+{
+    struct {
+        EgoBoneMat *object;
+        EgoNode *parent;
+        void *position;
+        void *rotation;
+        void *scale;
+    } m;
+    m.object = mat;
+    m.parent = parent;
+    m.position = pos;
+    m.rotation = rot;
+    m.scale = scale;
+    func_01B13FF8(&m);
+}
+
+static __inline__ void call_func_01B11A28(EgoStdMat *mat, EgoNode *parent, EgoStdMat *base,
+                                         EgoVec *pos, EgoIVec *rot, EgoVec *scale)
+{
+    struct {
+        EgoStdMat *obj;
+        EgoNode *ringParent;
+        void *parent;
+        EgoVec *n0;
+        EgoIVec *n1;
+        EgoVec *n2;
+    } m;
+    m.obj = mat;
+    m.ringParent = parent;
+    m.parent = base;
+    m.n0 = pos;
+    m.n1 = rot;
+    m.n2 = scale;
+    EgoChrMat_init(&m);
+}
+
+static __inline__ void call_func_01B11AB0(EgoStdMat *node, u8 mark)
+{
+    EgoChrMatVisit m;
+    m.node = node;
+    m.mark = mark;
     EgoChrMat_visit_thunk(&m);
 }
 
@@ -107,17 +152,13 @@ static __inline__ void call_func_01B11AB0(void *node, u8 b)
 #include "shared/calc_center_09194.inc.c"
 #undef SHARED_FN
 
-s32 energy_ray_init(void)
+s32 energy_ray_init(int id)
 {
     float dir[4];
     float ofs[4];
     float angle;
 
-    /* DEBT(FAKE): an empty asm that claims to write dir[0]. It emits nothing, but the call
-       below must wait for it, which delays that call one issue slot in the first scheduling
-       pass and gives retail's order for the setup that follows it. */
-    __asm__("" : "=m"(dir[0]));
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     {
         u8 *base = g_mdc_and_packet_buf;
         g_target_mdc = base;
@@ -134,9 +175,9 @@ s32 energy_ray_init(void)
     call_func_01B0BAC0(&g_precam_scene_root, 0);
     g_precam_scene_root.b1B = 1;
 
-    call_func_01B0BAC0(g_effect_root, 0);
+    call_func_01B0BAC0(&g_effect_root, 0);
 
-    call_func_01B0BAC0(g_precam_effect_root, 0);
+    call_func_01B0BAC0(&g_precam_effect_root, 0);
 
     MsGetChrPos(g_caster_id, g_caster_start_pos);
     g_caster_start_pos[3] = 1.0f;
@@ -153,33 +194,33 @@ s32 energy_ray_init(void)
     calc_center(g_target_center.vec20);
 
     call_func_01B10EB0(&g_caster_rot, &g_scene_root);
-    *(s32 *)&g_caster_rot.vec20[0] = 0;
+    g_caster_rot.v.x = 0;
 
     MsGetChrDir(g_caster_id, &angle);
-    *(s32 *)&g_caster_rot.vec20[2] = 0;
-    *(s32 *)&g_caster_rot.vec20[1] = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
+    g_caster_rot.v.z = 0;
+    g_caster_rot.v.y = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
 
     call_func_01B10348(&g_caster_pos, &g_scene_root);
 
-    Ch_GetPos(g_caster_chr, &g_caster_pos.vec20[0], &g_caster_pos.vec20[1], &g_caster_pos.vec20[2]);
-    g_caster_pos.vec20[3] = 1.0f;
+    Ch_GetPos(g_caster_chr, &g_caster_pos.v.x, &g_caster_pos.v.y, &g_caster_pos.v.z);
+    g_caster_pos.v.w = 1.0f;
 
     call_func_01B10348(&g_caster_scale, &g_scene_root);
-    g_caster_scale.vec20[0] = Ch_GetScaleX(g_caster_chr);
-    g_caster_scale.vec20[1] = Ch_GetScaleY(g_caster_chr);
-    g_caster_scale.vec20[2] = Ch_GetScaleZ(g_caster_chr);
-    g_caster_scale.vec20[3] = Ch_GetDataScale(g_caster_chr);
+    g_caster_scale.v.x = Ch_GetScaleX(g_caster_chr);
+    g_caster_scale.v.y = Ch_GetScaleY(g_caster_chr);
+    g_caster_scale.v.z = Ch_GetScaleZ(g_caster_chr);
+    g_caster_scale.v.w = Ch_GetDataScale(g_caster_chr);
 
-    call_func_01B11A28(&g_caster_mat, &g_scene_root, g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
+    call_func_01B11A28(&g_caster_mat, &g_scene_root, &g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
     g_caster_mat.order = 1;
 
     call_func_01B11AB0(&g_caster_mat, g_ego_visit_mark);
 
-    call_func_01B13FF8(&g_caster_bone_mat, &g_scene_root, g_root_pos, g_root_rot, g_ego_unit_scale);
+    call_func_01B13FF8(&g_caster_bone_mat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
     g_caster_bone_mat.bone = 0x10;
     g_caster_bone_mat.chr = g_caster_chr;
 
-    call_func_01B10818(&g_beam_origin, &g_scene_root, &g_caster_bone_mat);
+    ego_rt_pos2_init(&g_beam_origin, &g_scene_root, &g_caster_bone_mat.base);
     g_beam_origin.translation[0] = -0.3f;
     g_beam_origin.translation[1] = -0.2f;
     g_beam_origin.translation[2] = 0.0f;
@@ -263,9 +304,9 @@ s32 energy_ray_init(void)
     op_oef2_set2(g_effect_oef2);
     g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
 
-    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
 
-    pppInitEnv(g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
 
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
 

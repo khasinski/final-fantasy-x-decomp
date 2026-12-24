@@ -31,7 +31,7 @@ int effect_motion_seq_update(P8Motion *m)
             ready = MsEffectCheckMotion(m->slot);
         } else {
             int r = 1;
-            if (Ch_GetWaitMotion(m->handle.chr) != 0) {
+            if (Ch_GetWaitMotion((void *)m->handle) != 0) {
                 r = 0;
             }
             ready = r;
@@ -50,7 +50,7 @@ int effect_motion_seq_update(P8Motion *m)
             effect_motion_seq_set_speed(m, c->arg);
             continue;
         case -3:
-            Ch_MotionSetNextHokan(m->handle.chr, 0);
+            Ch_MotionSetNextHokan((void *)m->handle, 0);
             continue;
         case -4:
             effect_target_cloth_reset(m->id);
@@ -68,14 +68,14 @@ int effect_motion_seq_update(P8Motion *m)
                 wait_val = MsEffectSetMotion(m->slot, c->cmd);
                 break;
             case 1:
-                Ch_ResetMotion(m->handle.chr);
-                Ch_SetSequence(m->handle.chr, c->cmd);
-                wait_val = Ch_GetSeqFrame(m->handle.chr);
+                Ch_ResetMotion((void *)m->handle);
+                Ch_SetSequence((void *)m->handle, c->cmd);
+                wait_val = Ch_GetSeqFrame((void *)m->handle);
                 break;
             case 2:
-                Ch_ResetMotion(m->handle.chr);
-                Ch_SetSysMotion(m->handle.chr, 1, c->cmd);
-                wait_val = Ch_GetSeqFrame(m->handle.chr);
+                Ch_ResetMotion((void *)m->handle);
+                Ch_SetSysMotion((void *)m->handle, 1, c->cmd);
+                wait_val = Ch_GetSeqFrame((void *)m->handle);
                 break;
             default:
                 wait_val = 1;
