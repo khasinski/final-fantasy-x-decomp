@@ -96,7 +96,6 @@ game/op/opp_2AF1D0 -Btools/cc/ee-as-delay-r5900/
 # The original assembler schedules the status return value in the jr delay slot.
 sdk/libkernl/iopreset -Btools/cc/ee-as-delay/
 # Packed normal runs align their inner loops to one instruction.
-game/chr/chr_124058 -malign-functions=2 -malign-loops=2
 game/op/opp_2AE320 -malign-loops=2
 # newlib, as its configure.host and makefiles set them for the R5900. fabs, memcpy and the like are real calls.
 sdk/newlib/ -fno-builtin -DMALLOC_ALIGNMENT=16 -DMISSING_SYSCALL_NAMES -Isrc/sdk/newlib/compiler -Isrc/sdk/newlib/libc/include -Isrc/sdk/newlib/libm/common
