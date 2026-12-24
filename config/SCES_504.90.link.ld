@@ -995,7 +995,11 @@ SECTIONS
         . = 0x56f770 - 0x568f00;
         build/src/game/battle/ms_1DBB50.c.o(.rodata.cjt1)
         . = 0x56f7b8 - 0x568f00;
-        build/asm/data/rodata/piece_0056F7B8.s.o(.rodata)
+        build/build/cut/piece_0056F7B8_0056F7B8.s.o(.rodata)
+        . = 0x56f7e8 - 0x568f00;
+        build/src/game/battle/ms_1DFC50.c.o(.rodata)
+        . = 0x56f7f8 - 0x568f00;
+        build/build/cut/piece_0056F7B8_0056F7F8.s.o(.rodata)
         . = 0x56f810 - 0x568f00;
         build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt0)
         . = 0x56f840 - 0x568f00;
@@ -1005,7 +1009,9 @@ SECTIONS
         . = 0x56f8b0 - 0x568f00;
         build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt3)
         . = 0x56f8d0 - 0x568f00;
-        build/asm/data/rodata/piece_0056F8D0.s.o(.rodata)
+        build/build/cut/piece_0056F8D0_0056F8D0.s.o(.rodata)
+        . = 0x56f8d8 - 0x568f00;
+        build/src/game/battle/ms_1E2360.c.o(.rodata)
         . = 0x56f8e0 - 0x568f00;
         build/src/game/battle/ms_1E2360.c.o(.rodata.cjt0)
         . = 0x56f9b0 - 0x568f00;
@@ -1639,3 +1645,6 @@ D_0056DA40 = 0x56da40;
 D_0056C320 = 0x56c320;
 D_0056C330 = 0x56c330;
 D_0056C334 = 0x56c334;
+D_0056F7E8 = 0x56f7e8;
+D_0056F7F0 = 0x56f7f0;
+D_0056F8D8 = 0x56f8d8;
