@@ -5,9 +5,7 @@ extern char D_01B011F0[];
 extern char D_01B01200[];
 
 void *memset(void *p, int v, int n);
-double fptodp(float f);
 double sqrt(double d);
-float dptofp(double d);
 
 #define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"

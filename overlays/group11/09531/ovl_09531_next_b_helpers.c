@@ -2,9 +2,7 @@
 #include "timed_effect.h"
 
 void *memset(void *, int, int);
-double fptodp(float);
 double sqrt(double);
-float dptofp(double);
 extern char D_01B015C0[];
 extern char D_01B015D0[];
 #define SHARED_FN vec3_normalize_len

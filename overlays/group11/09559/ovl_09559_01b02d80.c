@@ -40,7 +40,6 @@ void effect_get_map_center(float *);
 float vec3_distance(float *, float *);
 
 void op_num(const char *, ...);
-double fptodp(float);
 void Cam_GetPos(int, int, float *, float *, float *);
 
 static inline void wrap_add(float *p, float d)

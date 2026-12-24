@@ -36,7 +36,6 @@ void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void effect_camera_track_set_table(SceneCamera *, int, Vec3 *, int, int);
 void effect_camera_roll_set_table(SceneCamera *, float *, int, int);
 void effect_camera_depth_set_table(SceneCamera *, float *, int, int);
-double fptodp(float);
 void effect_get_map_center(float *);
 void Cam_GetPos(int, int, float *, float *, float *);
 float vec3_distance(float *, float *);

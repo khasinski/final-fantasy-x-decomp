@@ -5,9 +5,7 @@ extern char D_01B01458[];
 extern char D_01B01468[];
 
 void *memset(void *p, int v, int n);
-double fptodp(float f);
 double sqrt(double d);
-float dptofp(double d);
 
 int effect_callback3c_stub(void)
 {
