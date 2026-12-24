@@ -122,7 +122,7 @@ int Native_c034_EnableSetTexture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 sptr Native_c035_GetBindPcChr(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return (sptr)AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)); /* DEBT(CAST): returns Chr * as the opcode result, same code without the cast */
+    return (sptr)AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)); /* the opcode result is the address */
 }
 
 int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

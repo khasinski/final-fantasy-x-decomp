@@ -4,7 +4,7 @@
 extern void ego_death_burst_start(DeathBurst *, void *, float);
 
 void ego_death_burst_spawner_task(EgoTaskCall *call) {
-    u8 pad[0x60];
+    u8 pad[0x60]; /* DEBT(PADDING): not used, stack space of the original */
     DeathBurstSpawner *spawner = call->context;
 
     switch (spawner->state) {

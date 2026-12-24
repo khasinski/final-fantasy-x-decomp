@@ -21,9 +21,9 @@ u32 TkMn2GetDrawUsedMax(void)
     return g_TkMn2DrawUsedMax;
 }
 
-int Menu_RowSlideOffset(int a0, int a1) { return ((a0 << 1) * (a1 + 2)) / 4; }
+int Menu_RowSlideOffset(int slide, int row) { return ((slide << 1) * (row + 2)) / 4; }
 
-int Menu_Scale32(int a0, int a1) { return a0 + a0 * a1 / 32; }
+int Menu_Scale32(int value, int amount) { return value + value * amount / 32; }
 
 s32 TkMn2GetListMax(void)
 {
@@ -59,73 +59,65 @@ int TkMenuGetCurrentSummon(void);
 int MsGetSaveCommandMenuPanel(int id);
 int MsImportantGet(int id);
 
-void TkMn2BuildItemList(int mode, sptr arg1)
+void TkMn2BuildItemList(int mode, sptr arg)
 {
     int groups[4];
     u32 ranks[4];
     int variants[4];
-    u8 *buf30;
-    s32 n34;
-    u8 *buf38;
-    s32 n3C;
-    u8 *buf40;
-    s32 n44;
-    u8 *buf48;
-    s32 n4C;
-    u8 *buf50;
-    u8 *buf54;
-    u8 *buf58;
+    u8 *commandText;
     int i;
-    MenuListRow *p;
+    MenuListRow *row;
     MenuListRow *end;
-    u16 *p2;
-    MenuCommandEntry *statusTbl;
+    u16 *itemCount;
+    MenuCommandEntry *commandTable;
     int chr;
-    int flag;
+    int hideUnlearned;
 
-    p = SYS_TBL;
-    p2 = SYS_TBL2;
-    statusTbl = MsMenuStatusNum(0, &buf30);
+    row = SYS_TBL;
+    itemCount = SYS_TBL2;
+    commandTable = MsMenuStatusNum(0, &commandText);
     chr = TkMenuGetCurrentPlayer();
-    for (i = 0; i < 512; i++, p++, p2++) {
-        p->id = 0;
-        p->b2 = 0;
-        p->b3 = 0;
-        *p2 = 0;
+    for (i = 0; i < 512; i++, row++, itemCount++) {
+        row->id = 0;
+        row->b2 = 0;
+        row->b3 = 0;
+        *itemCount = 0;
     }
-    p = SYS_TBL;
+    row = SYS_TBL;
     g_TkMn2ListMax = 0;
-    flag = 0;
+    hideUnlearned = 0;
     end = SYS_TBL;
 
     switch (mode) {
     case 21: {
-        u16 *list = MsGetSaveWeaponList(-1, -1, 0, &n34);
+        s32 count;
+        u8 *name;
+        u16 *list = MsGetSaveWeaponList(-1, -1, 0, &count);
 
-        for (i = 0; i < n34; i++, p++) {
+        for (i = 0; i < count; i++, row++) {
             u16 id = list[i];
-            SaveEquipment *w = MsGetSaveWeapon(id, &buf38);
+            SaveEquipment *weapon = MsGetSaveWeapon(id, &name);
 
             if (id != 0) {
-                if (w->occupied == 0 || ((w->flags >> 1) & 1)) {
-                    p->id = id;
-                    p->b3 = 0;
-                    p->b2 = 0;
+                if (weapon->occupied == 0 || ((weapon->flags >> 1) & 1)) {
+                    row->id = id;
+                    row->b3 = 0;
+                    row->b2 = 0;
                 } else {
-                    p->id = id;
-                    if (((w->flags >> 2) & 1) || ((w->flags >> 3) & 1) || (w->flags & 1)) {
-                        p->b3 = 0;
-                    } else if (w->equippedBy != 0xFF) {
-                        p->b3 = 0;
+                    row->id = id;
+                    if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
+                        row->b3 = 0;
+                    } else if (weapon->equippedBy != 0xFF) {
+                        row->b3 = 0;
                     } else {
-                        p->b3 = 1;
+                        row->b3 = 1;
                     }
-                    p->b2 = 1;
+                    row->b2 = 1;
                 }
             }
         }
-        for (i = n34 - 1; i >= 0; i--) {
-            if (MsGetSaveWeapon(list[i], &buf38)->occupied != 0) {
+        for (i = count - 1; i >= 0; i--) {
+            if (MsGetSaveWeapon(list[i], &name)->occupied != 0) {
                 i++;
                 break;
             }
@@ -140,32 +132,34 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         break;
     }
     case 19: {
-        u16 *list = MsGetSaveWeaponList(-1, -1, 0, &n3C);
+        s32 count;
+        u8 *name;
+        u16 *list = MsGetSaveWeaponList(-1, -1, 0, &count);
 
-        for (i = 0; i < n3C; i++, p++) {
+        for (i = 0; i < count; i++, row++) {
             u16 id = list[i];
-            SaveEquipment *w = MsGetSaveWeapon(id, &buf40);
+            SaveEquipment *weapon = MsGetSaveWeapon(id, &name);
 
             if (id != 0) {
-                if (w->occupied == 0 || ((w->flags >> 1) & 1)) {
-                    p->id = 0;
-                    p->b3 = 0;
-                    p->b2 = 0;
+                if (weapon->occupied == 0 || ((weapon->flags >> 1) & 1)) {
+                    row->id = 0;
+                    row->b3 = 0;
+                    row->b2 = 0;
                 } else {
-                    p->id = id;
-                    if (((w->flags >> 2) & 1) || ((w->flags >> 3) & 1) || (w->flags & 1)) {
-                        p->b3 = 0;
-                    } else if (w->equippedBy != 0xFF) {
-                        p->b3 = 0;
+                    row->id = id;
+                    if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
+                        row->b3 = 0;
+                    } else if (weapon->equippedBy != 0xFF) {
+                        row->b3 = 0;
                     } else {
-                        p->b3 = 1;
+                        row->b3 = 1;
                     }
-                    p->b2 = 1;
+                    row->b2 = 1;
                 }
             }
         }
-        for (i = n3C - 1; i >= 0; i--) {
-            if (MsGetSaveWeapon(list[i], &buf40)->occupied != 0) {
+        for (i = count - 1; i >= 0; i--) {
+            if (MsGetSaveWeapon(list[i], &name)->occupied != 0) {
                 i++;
                 break;
             }
@@ -181,13 +175,15 @@ void TkMn2BuildItemList(int mode, sptr arg1)
     }
     case 6:
     case 7: {
-        u16 *types = MsSaveItemTypeBuffer(&n44);
-        u8 *nums = MsSaveItemNumBuffer(&n44);
+        s32 count;
+        u8 *text;
+        u16 *types = MsSaveItemTypeBuffer(&count);
+        u8 *nums = MsSaveItemNumBuffer(&count);
 
-        for (i = 0; i < n44; i++, p++) {
+        for (i = 0; i < count; i++, row++) {
             u16 id = *types++;
             u8 num = *nums++;
-            BattleItemData *item = TkMsGetRomItem(id, &buf48);
+            BattleItemData *item = TkMsGetRomItem(id, &text);
 
             if (num != 0) {
                 int ok;
@@ -207,20 +203,20 @@ void TkMn2BuildItemList(int mode, sptr arg1)
                 if (num == 0) {
                     ok = 0;
                 }
-                p->id = id;
-                p->b2 = 0x12;
-                p->b3 = ok;
+                row->id = id;
+                row->b2 = 0x12;
+                row->b3 = ok;
             }
         }
-        end = p;
+        end = row;
         break;
     }
     case 2:
-        flag = 1;
+        hideUnlearned = 1;
         chr = TkMenuGetCurrentSummon();
     case 0: {
-        int max;
-        int ofs;
+        int count;
+        int offset;
 
         switch (chr) {
         case 1: {
@@ -228,10 +224,10 @@ void TkMn2BuildItemList(int mode, sptr arg1)
 
             for (i = 8; i < 16; i++) {
                 if ((mask >> i) & 1) {
-                    p->id = i;
-                    p->b2 = 2;
-                    p->b3 = 1;
-                    p++;
+                    row->id = i;
+                    row->b2 = 2;
+                    row->b3 = 1;
+                    row++;
                 }
             }
             break;
@@ -239,68 +235,68 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         case 0:
         case 2:
         case 4:
-            flag = 1;
+            hideUnlearned = 1;
         default:
             TOGetSaveGilAddress();
-            max = TkMenuGetCommandMax(statusTbl, 5, chr, 0);
-            ofs = TkMenuGetCommandOffset(statusTbl, 5, chr, 0);
-            for (i = 0; i < max; i++, p++) {
-                u16 cmd = (statusTbl + ofs)[i].id;
+            count = TkMenuGetCommandMax(commandTable, 5, chr, 0);
+            offset = TkMenuGetCommandOffset(commandTable, 5, chr, 0);
+            for (i = 0; i < count; i++, row++) {
+                u16 command = (commandTable + offset)[i].id;
 
-                if (MsGetSaveCommand(chr, cmd) != 0) {
-                    p->id = cmd;
-                    p->b2 = 1;
-                    p->b3 = 1;
-                } else if (flag != 0) {
-                    p--;
-                } else if (MsGetSaveCommandMenuPanel(cmd) == 0) {
-                    p--;
+                if (MsGetSaveCommand(chr, command) != 0) {
+                    row->id = command;
+                    row->b2 = 1;
+                    row->b3 = 1;
+                } else if (hideUnlearned != 0) {
+                    row--;
+                } else if (MsGetSaveCommandMenuPanel(command) == 0) {
+                    row--;
                 }
             }
             break;
         }
-        end = p;
+        end = row;
         break;
     }
     case 3: {
-        int imp = MsImportantGet(0xA022);
-        int max;
-        BattleUpgrade *g;
+        int hasKeyItem = MsImportantGet(0xA022);
+        int count;
+        BattleUpgrade *upgrade;
 
         chr = TkMenuGetCurrentSummon();
-        max = TkMn2GetSummonGrowMax();
-        g = TkMn2GetSummonGrow();
-        for (i = 0; i < max; i++, p++, g++) {
-            u16 cmd = g->resultId;
+        count = TkMn2GetSummonGrowMax();
+        upgrade = TkMn2GetSummonGrow();
+        for (i = 0; i < count; i++, row++, upgrade++) {
+            u16 command = upgrade->resultId;
 
-            p->b3 = 0xFF;
-            if (MsGetSaveCommand(chr, cmd) != 0) {
-                p->id = cmd;
-                p->b2 = 5;
-                p->b3 = i;
+            row->b3 = 0xFF;
+            if (MsGetSaveCommand(chr, command) != 0) {
+                row->id = command;
+                row->b2 = 5;
+                row->b3 = i;
             } else {
-                int have = MsGetSaveItemNum(g->materialId);
+                int have = MsGetSaveItemNum(upgrade->materialId);
 
                 if (have != 0) {
-                    p->id = cmd;
-                    if (have >= g->amount) {
-                        if ((((g->targetMask >> (chr - 8)) & 1) == 0) && imp == 0) {
-                            p->b3 = i;
-                            p->b2 = 6;
+                    row->id = command;
+                    if (have >= upgrade->amount) {
+                        if ((((upgrade->targetMask >> (chr - 8)) & 1) == 0) && hasKeyItem == 0) {
+                            row->b3 = i;
+                            row->b2 = 6;
                         } else {
-                            p->b3 = i;
-                            p->b2 = 4;
+                            row->b3 = i;
+                            row->b2 = 4;
                         }
                     } else {
-                        p->b2 = 7;
-                        p->b3 = i;
+                        row->b2 = 7;
+                        row->b3 = i;
                     }
                 } else {
-                    p--;
+                    row--;
                 }
             }
         }
-        end = p;
+        end = row;
         break;
     }
     case 1: {
@@ -310,138 +306,142 @@ void TkMn2BuildItemList(int mode, sptr arg1)
             chr = g_TkMn2OverDriveTypeOrder[i];
 
             if ((mask >> chr) & 1) {
-                p->id = chr;
-                p->b2 = 3;
-                p->b3 = 1;
-                p++;
+                row->id = chr;
+                row->b2 = 3;
+                row->b3 = 1;
+                row++;
             }
         }
-        end = p;
+        end = row;
         break;
     }
     case 20: {
-        int k;
-        u16 *list = MsGetSaveWeaponList(TkMenuGetCurrentPlayer(), arg1, 0, &n4C);
+        int index;
+        s32 count;
+        u8 *name;
+        u16 *list = MsGetSaveWeaponList(TkMenuGetCurrentPlayer(), arg, 0, &count);
 
-        for (k = 0; k < n4C; k++) {
-            u16 id = list[k];
+        for (index = 0; index < count; index++) {
+            u16 id = list[index];
 
-            if (MsGetSaveWeapon(id, &buf50)->occupied != 0) {
-                p->id = id;
-                p->b3 = 1;
-                p->b2 = 1;
-                p++;
+            if (MsGetSaveWeapon(id, &name)->occupied != 0) {
+                row->id = id;
+                row->b3 = 1;
+                row->b2 = 1;
+                row++;
             }
         }
-        if (arg1 == 1) {
-            p->b3 = 1;
-            p->id = 0;
-            p->b2 = 0;
-            p++;
+        if (arg == 1) {
+            row->b3 = 1;
+            row->id = 0;
+            row->b2 = 0;
+            row++;
         }
-        end = p;
+        end = row;
         break;
     }
     case 5: {
-        BattleUpgrade *g = TkMn2GetKaizou();
-        int max = TkMn2GetKaizouMax();
-        int nslot;
-        int mask = 1;
-        int hasVariantFF = 0;
+        BattleUpgrade *upgrade = TkMn2GetKaizou();
+        int count = TkMn2GetKaizouMax();
+        int slotCount;
+        int kindMask = 1;
+        int hasFinalVariant = 0;
         int hidden;
-        SaveEquipment *equipment = (SaveEquipment *)arg1;
+        SaveEquipment *equipment = (SaveEquipment *)arg;
         u16 *slots = equipment->abilities;
         int j;
 
         if (equipment->kind != 0) {
-            mask = 2;
+            kindMask = 2;
         }
         for (i = 0; i < 4; i++) {
             groups[i] = 0;
             ranks[i] = 0xFFFFFFFFU;
         }
-        nslot = 0;
+        slotCount = 0;
         for (i = 0; i < 4; i++) {
-            u16 ab = slots[i];
+            u16 ability = slots[i];
 
-            if (ab != 0 && ab != 0xFF) {
-                BattleAutoAbility *rom = MsGetRomAbility(ab, &buf54);
+            if (ability != 0 && ability != 0xFF) {
+                u8 *text;
+                BattleAutoAbility *data = MsGetRomAbility(ability, &text);
 
-                groups[nslot] = rom->group;
-                ranks[nslot] = rom->rank;
-                variants[nslot] = rom->variant;
-                nslot++;
-                if (rom->variant == 0xFF) {
-                    hasVariantFF = 1;
+                groups[slotCount] = data->group;
+                ranks[slotCount] = data->rank;
+                variants[slotCount] = data->variant;
+                slotCount++;
+                if (data->variant == 0xFF) {
+                    hasFinalVariant = 1;
                 }
             }
         }
         hidden = 0;
-        for (i = 0; i < max; i++, g++) {
-            if (g->targetMask & mask) {
-                u16 ab = g->resultId;
-                BattleAutoAbility *rom = MsGetRomAbility(ab, &buf58);
-                int have = MsGetSaveItemNum(g->materialId);
+        for (i = 0; i < count; i++, upgrade++) {
+            if (upgrade->targetMask & kindMask) {
+                u16 ability = upgrade->resultId;
+                u8 *text;
+                BattleAutoAbility *data = MsGetRomAbility(ability, &text);
+                int have = MsGetSaveItemNum(upgrade->materialId);
 
                 if (have != 0) {
-                    int st = 0xB;
+                    int state = 0xB;
 
-                    for (j = 0; j < nslot; j++) {
-                        if (groups[j] == rom->group) {
-                            if ((u32)rom->rank < (u32)ranks[j]) {
-                                st = 0xF;
+                    for (j = 0; j < slotCount; j++) {
+                        if (groups[j] == data->group) {
+                            if ((u32)data->rank < (u32)ranks[j]) {
+                                state = 0xF;
                             }
-                            if (ranks[j] == rom->rank) {
-                                st = (variants[j] == rom->variant) ? 0xC : 0xF;
+                            if (ranks[j] == data->rank) {
+                                state = (variants[j] == data->variant) ? 0xC : 0xF;
                             }
                         }
-                        if (hasVariantFF != 0 && rom->variant == 0xFE) {
-                            st = 0xF;
+                        if (hasFinalVariant != 0 && data->variant == 0xFE) {
+                            state = 0xF;
                         }
                     }
-                    if (st == 0xB && have < g->amount) {
-                        st = 0xE;
+                    if (state == 0xB && have < upgrade->amount) {
+                        state = 0xE;
                     }
                     if (TkMn2IsLastAbilitySlotFree(equipment) == 0) {
-                        st = 0x10;
+                        state = 0x10;
                     }
-                    p->id = ab;
-                    p->b3 = i;
-                    p->b2 = st;
-                    p++;
+                    row->id = ability;
+                    row->b3 = i;
+                    row->b2 = state;
+                    row++;
                 } else {
                     hidden++;
                 }
             }
         }
-        end = p;
+        end = row;
         while (hidden > 0) {
-            p->id = 0;
-            p->b3 = 0xFF;
-            p->b2 = 0x11;
-            p++;
+            row->id = 0;
+            row->b3 = 0xFF;
+            row->b2 = 0x11;
+            row++;
             hidden--;
         }
         break;
     }
     }
-    g_TkMn2ListMax = ((uptr)p - (uptr)SYS_TBL) >> 2;
+    g_TkMn2ListMax = ((uptr)row - (uptr)SYS_TBL) >> 2;
     g_TkMn2ListCount = ((uptr)end - (uptr)SYS_TBL) >> 2;
     if (g_TkMn2ListCount == 0) {
         g_TkMn2ListCount = 1;
     }
 }
 
-void TkMn2RefreshList(int a0) { TkMn2BuildItemList(a0, 0); }
+void TkMn2RefreshList(int mode) { TkMn2BuildItemList(mode, 0); }
 
-void TkMn2BuildItemList_thunk(int a0, sptr a1) { TkMn2BuildItemList(a0, a1); }
+void TkMn2BuildItemList_thunk(int mode, sptr arg) { TkMn2BuildItemList(mode, arg); }
 
-int TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d)
+int TkMn2SetFontShade(s32 red, s32 green, s32 blue, s32 alpha)
 {
-    g_TkMn2FontShade0[0] = a;
-    g_TkMn2FontShade1[0] = b;
-    g_TkMn2FontShade2[0] = c;
-    g_TkMn2FontShade3[0] = d;
+    g_TkMn2FontShade0[0] = red;
+    g_TkMn2FontShade1[0] = green;
+    g_TkMn2FontShade2[0] = blue;
+    g_TkMn2FontShade3[0] = alpha;
     NO_RESULT;
 }
 
@@ -469,54 +469,54 @@ void TkMn2RestoreFontShade(void)
     }
 }
 
-void Menu_CursorEase(int a, s32 *b, s32 *c, s32 *d, s32 *e)
+void Menu_CursorEase(int summon, s32 *ratio, s32 *from, s32 *to, s32 *current)
 {
     int pos;
     int old;
 
-    if (a == 1) {
+    if (summon == 1) {
         pos = TkMenuGetCurrentSummonPos();
     } else {
         pos = TkMenuGetCurrentPlayerPos();
     }
-    old = *e;
-    if (*b > 0) {
-        *b -= 0x199;
-        if (*b <= 0) {
-            *b = 0;
-            *c = pos;
-            *d = pos;
+    old = *current;
+    if (*ratio > 0) {
+        *ratio -= 0x199;
+        if (*ratio <= 0) {
+            *ratio = 0;
+            *from = pos;
+            *to = pos;
         }
-    } else if (*b != 0) {
-        *b += 0x199;
-        if (*b >= 0) {
-            *b = 0;
-            *c = pos;
-            *d = pos;
+    } else if (*ratio != 0) {
+        *ratio += 0x199;
+        if (*ratio >= 0) {
+            *ratio = 0;
+            *from = pos;
+            *to = pos;
         }
     }
     if (old != pos) {
-        int v;
+        int step;
 
-        if (a == 1) {
-            v = TkMenuGetSummonStep() << 12;
+        if (summon == 1) {
+            step = TkMenuGetSummonStep() << 12;
         } else {
-            v = TkMenuGetPlayerStep() << 12;
+            step = TkMenuGetPlayerStep() << 12;
         }
-        *b = v;
-        *c = old;
-        *d = pos;
-        *e = pos;
+        *ratio = step;
+        *from = old;
+        *to = pos;
+        *current = pos;
     }
 }
 
-u8 TkMn2GetOverDriveId(int idx) { return MsGetSavePlayerPtr(idx)->overdriveMode; }
+u8 TkMn2GetOverDriveId(int chr) { return MsGetSavePlayerPtr(chr)->overdriveMode; }
 
-void TkMn2SetOverDriveId(int idx, int v) { MsGetSavePlayerPtr(idx)->overdriveMode = v; }
+void TkMn2SetOverDriveId(int chr, int mode) { MsGetSavePlayerPtr(chr)->overdriveMode = mode; }
 
-s32 TkMn2GetOverDriveType(int idx) { return MsGetSavePlayerPtr(idx)->learnedModeMask; }
+s32 TkMn2GetOverDriveType(int chr) { return MsGetSavePlayerPtr(chr)->learnedModeMask; }
 
-void TkMn2DrawHLine(int x, int y, int w, u32 c0, u32 c1)
+void TkMn2DrawHLine(int x, int y, int w, u32 color0, u32 color1)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
     GsAdPacket *q = packet + 1;
@@ -527,9 +527,9 @@ void TkMn2DrawHLine(int x, int y, int w, u32 c0, u32 c1)
     q[0].data = 0x6400000000008001UL;
     q[0].reg = 0xF51510UL;
     q[1].data = 0x1C9;
-    q[1].reg = c0;
+    q[1].reg = color0;
     q[2].data = x0 | ((u64)y0 << 16);
-    q[2].reg = c1;
+    q[2].reg = color1;
     q[3].data = x1 | ((u64)y0 << 16);
     q[3].reg = 0;
     q += 4;
@@ -537,7 +537,7 @@ void TkMn2DrawHLine(int x, int y, int w, u32 c0, u32 c1)
     g_TkMn2DrawCursor = q;
 }
 
-void TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1)
+void TkMn2DrawRect(int x, int y, int w, int h, int color0, int color1)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
     GsAdPacket *q = packet + 1;
@@ -549,13 +549,13 @@ void TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1)
     q[0].data = 0xA400000000008001UL;
     q[0].reg = 0xF515151510UL;
     q[1].data = 0x14C;
-    q[1].reg = (u32)c0;
+    q[1].reg = (u32)color0;
     q[2].data = x0 | ((u64)y0 << 16);
-    q[2].reg = (u32)c1;
+    q[2].reg = (u32)color1;
     q[3].data = x1 | ((u64)y0 << 16);
-    q[3].reg = (u32)c0;
+    q[3].reg = (u32)color0;
     q[4].data = x0 | ((u64)y1 << 16);
-    q[4].reg = (u32)c1;
+    q[4].reg = (u32)color1;
     q[5].data = x1 | ((u64)y1 << 16);
     q[5].reg = 0;
     q += 6;
@@ -567,18 +567,18 @@ void TkMn2DrawScissorRect(int x, int y, int w, int h)
 {
     GsAdPacket *packet;
     GsAdPacket *q;
-    int dx, dy;
+    int right, bottom;
     int x0, x1, y0, y1;
 
-    dx = w + x;
-    dy = h + y;
+    right = w + x;
+    bottom = h + y;
     if (x >= 0) {
         x0 = x < 0x200 ? x : 0x1FF;
     } else {
         x0 = 0;
     }
-    if (dx >= 0) {
-        x1 = dx < 0x200 ? dx : 0x1FF;
+    if (right >= 0) {
+        x1 = right < 0x200 ? right : 0x1FF;
     } else {
         x1 = 0;
     }
@@ -587,11 +587,11 @@ void TkMn2DrawScissorRect(int x, int y, int w, int h)
     } else {
         y0 = 0;
     }
-    if (dy >= 0) {
-        if (dy >= 0x1A0) {
+    if (bottom >= 0) {
+        if (bottom >= 0x1A0) {
             y1 = 0x19F;
         } else {
-            y1 = dy;
+            y1 = bottom;
         }
     } else {
         y1 = 0;
@@ -642,16 +642,16 @@ void TkMn2DrawEndTag(void)
 }
 
 void TkMn2SendDmaVif1(const void *chain) {
-    DmaChannel *p = sceDmaGetChan(1);
+    DmaChannel *channel = sceDmaGetChan(1);
 
-    DMA_ENABLE_TAG_TRANSFER(p);
+    DMA_ENABLE_TAG_TRANSFER(channel);
     FlushCache(0);
-    sceDmaSend(p, chain);
+    sceDmaSend(channel, chain);
 }
 
 void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
-void TkMn2DrawKickPacketBody(int a)
+void TkMn2DrawKickPacketBody(int clearScissor)
 {
     u32 used = (u8 *)g_TkMn2DrawCursor - (u8 *)g_TkMn2DrawBase;
 
@@ -661,7 +661,7 @@ void TkMn2DrawKickPacketBody(int a)
     if (g_TkMn2DrawEndMax < g_TkMn2DrawCursor) {
         g_TkMn2DrawEndMax = g_TkMn2DrawCursor;
     }
-    if (a != 0) {
+    if (clearScissor != 0) {
         TkMn2DrawScissorClear();
     }
     TkMn2DrawEndTag();
@@ -687,59 +687,44 @@ int TkMn2DrawKickSyncPacket2(void) {
     NO_RESULT;
 }
 
-void TkMn2DrawCharFace(int a, int b, int c)
+void TkMn2DrawCharFace(int x, int y, int chr)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpFacePlySmnSprite(packet + 1, c, a, b, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = TOAdpFacePlySmnSprite(packet + 1, chr, x, y, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawEntryBar(int a, int x, int y, int v)
+void TkMn2DrawEntryBar(int entry, int x, int y, int width)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    TOMoveEntry(a, x, y, v);
+    TOMoveEntry(entry, x, y, width);
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktWindowEntryBar(a, packet + 1);
+    g_TkMn2DrawCursor = TOAddPktWindowEntryBar(entry, packet + 1);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawWindowEntryBar(int a, int x, int y, int v)
+void TkMn2DrawWindowEntryBar(int entry, int x, int y, int width)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
-    TOMoveWindowEntry(a, x, y, v);
+    TOMoveWindowEntry(entry, x, y, width);
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktWindowEntryBar(a, packet + 1);
+    g_TkMn2DrawCursor = TOAddPktWindowEntryBar(entry, packet + 1);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
-}
-
-static inline GsAdPacket *_tk_PutTexAlpha(GsAdPacket *cur, u64 tex, u32 col)
-{
-    cur[0].data = 0x1000000000000001UL;
-    cur[0].reg = 0xE;
-    cur[1].data = 1;
-    cur[1].reg = 0x14;
-    cur += 2;
-    cur[0].data = 0x2400000000008001UL;
-    cur[0].reg = 0x16;
-    cur[1].data = tex;
-    cur[1].reg = col;
-    cur += 2;
-    return cur;
 }
 
 GsAdPacket *TkMn2AddPktScreenStrip(GsAdPacket *cur, int x, int y, int alpha, int gray)
 {
-    u32 col;
+    u32 color;
 
     gray |= (gray << 16) | (gray << 8);
-    col = gray | (alpha << 24);
+    color = gray | (alpha << 24);
     x += 0x7000;
     y += 0x7300;
-    cur = _tk_PutTexAlpha(cur, 0x1E4901A00UL, col);
+    cur = tkPutTex0(cur, 0x1E4901A00UL, color);
     cur[0].data = 0x6400000000008001UL;
     cur[0].reg = 0xF53530UL;
     cur[1].data = 0x156;
@@ -750,17 +735,17 @@ GsAdPacket *TkMn2AddPktScreenStrip(GsAdPacket *cur, int x, int y, int alpha, int
     return cur + 4;
 }
 
-void TkMn2DrawScreenStrip(int a, int b, int c, int d)
+void TkMn2DrawScreenStrip(int x, int y, int alpha, int gray)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TkMn2AddPktScreenStrip(packet + 1, a, b, c, d);
+    g_TkMn2DrawCursor = TkMn2AddPktScreenStrip(packet + 1, x, y, alpha, gray);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-int TkMn2TransFaceTex(int a0) {
-    if (a0 != 0) {
+int TkMn2TransFaceTex(int summon) {
+    if (summon != 0) {
         TOMenuTransFaceSmnTex();
     } else {
         TOMenuTransFacePlyTex();
@@ -782,182 +767,182 @@ void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int coun
     }
 }
 
-void TkMn2DrawChrStatusPlate(int x, int y, int k)
+void TkMn2DrawChrStatusPlate(int x, int y, int chr)
 {
     GsAdPacket *packet;
 
-    if ((TkMenuGetPartyBits() >> k) & 1) {
+    if ((TkMenuGetPartyBits() >> chr) & 1) {
         TkMn2DrawRect(x + g_TkMn2MainPlatePos.x, y + g_TkMn2MainPlatePos.y,
                       0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
     packet = g_TkMn2DrawCursor;
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOMenuDrawChrStatusPlate(packet + 1, k, x, y);
+    g_TkMn2DrawCursor = TOMenuDrawChrStatusPlate(packet + 1, chr, x, y);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-int TkMn2DrawChrSmallPlate(int x, int y, int k)
+int TkMn2DrawChrSmallPlate(int x, int y, int chr)
 {
     GsAdPacket *packet;
 
-    if ((TkMenuGetPartyBits() >> k) & 1) {
+    if ((TkMenuGetPartyBits() >> chr) & 1) {
         TkMn2DrawRect(x + g_TkMn2MainPlatePos.x, y + g_TkMn2MainPlatePos.y,
                       0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
     packet = g_TkMn2DrawCursor;
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOMenuDrawChrSmallPlate(packet + 1, k, x, y);
+    g_TkMn2DrawCursor = TOMenuDrawChrSmallPlate(packet + 1, chr, x, y);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
     NO_RESULT;
 }
 
-void TkMn2DrawChrHpMpPlate(int a, int b, int c, int d)
+void TkMn2DrawChrHpMpPlate(int x, int y, int chr, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOMenuDrawChrHpMpPlate(packet + 1, c, a, b, d);
+    g_TkMn2DrawCursor = TOMenuDrawChrHpMpPlate(packet + 1, chr, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawChrNamePlate(int a, int b, int c, int d)
+void TkMn2DrawChrNamePlate(int x, int y, int chr, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOMenuDrawChrNamePlate(packet + 1, c, a, b, d);
+    g_TkMn2DrawCursor = TOMenuDrawChrNamePlate(packet + 1, chr, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawSheetCellPlate(int a, int b, int c)
+void TkMn2DrawSheetCellPlate(int x, int y, int cell)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktSheetCellPlate(packet + 1, c, a, b);
+    g_TkMn2DrawCursor = TOAddPktSheetCellPlate(packet + 1, cell, x, y);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-int TkMn2DrawSheetCellPlateShade(int a, int b, int c)
+int TkMn2DrawSheetCellPlateShade(int x, int y, int cell)
 {
     GsAdPacket *packet;
-    u32 col = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);
+    u32 color = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);
 
     packet = g_TkMn2DrawCursor;
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktSheetCellPlateRGBA(packet + 1, c, a, b, col, col);
+    g_TkMn2DrawCursor = TOAddPktSheetCellPlateRGBA(packet + 1, cell, x, y, color, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
     NO_RESULT;
 }
 
-void TkMn2DrawMesL(int a, int b, u8 *c, int d)
+void TkMn2DrawMesL(int x, int y, u8 *text, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(packet + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(packet + 1, text, x, y, color, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawMesExtL(int a, int b, u8 *c, int d)
+void TkMn2DrawMesExtL(int x, int y, u8 *text, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktBaseMesFontLClutRGBA(packet + 1, 0, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = TOAddPktBaseMesFontLClutRGBA(packet + 1, 0, text, x, y, color, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-int TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2) {
-    TOMenuSetMacroCommandType(0, a0, a1);
-    TOMenuSetMacroCommandValue(0, a0, a2);
+int TkMn2SetMacroParam(int slot, int type, MenuMacroValue value) {
+    TOMenuSetMacroCommandType(0, slot, type);
+    TOMenuSetMacroCommandValue(0, slot, value);
     NO_RESULT;
 }
 
-void TkMn2DrawMesM(int a, int b, u8 *c, int d)
+void TkMn2DrawMesM(int x, int y, u8 *text, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpStrFontMCode(packet + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = TOAdpStrFontMCode(packet + 1, text, x, y, color, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawMesMR(int x, int y, u8 *text, int d)
+void TkMn2DrawMesMR(int x, int y, u8 *text, int color)
 {
-    int w = TOTextWidth12(text);
+    int width = TOTextWidth12(text);
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpStrFontMCode(packet + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = TOAdpStrFontMCode(packet + 1, text, x - width, y, color, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void MenuDrawChrNameOrCommand(int id, int x, int y, int z)
+void MenuDrawChrNameOrCommand(int id, int x, int y, int color)
 {
     GsAdPacket *packet;
 
     if (id == 100) {
-        TkMn2DrawMesL(x, y, TkMn2GetCommandName(0x30FF), z);
+        TkMn2DrawMesL(x, y, TkMn2GetCommandName(0x30FF), color);
         return;
     }
     packet = g_TkMn2DrawCursor;
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktChrNameIcon(packet + 1, id, x, y, z);
+    g_TkMn2DrawCursor = TOAddPktChrNameIcon(packet + 1, id, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMenuDrawMenuCommand(int a, int b, int c, int d)
+void TkMenuDrawMenuCommand(int id, int x, int y, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktCommandIconName(packet + 1, a, b, c, d);
+    g_TkMn2DrawCursor = TOAddPktCommandIconName(packet + 1, id, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMenuDrawMenuAbility(int a, int b, int c, int d)
+void TkMenuDrawMenuAbility(int id, int x, int y, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpMenuIconAbilityName(packet + 1, a, b, c, d);
+    g_TkMn2DrawCursor = TOAdpMenuIconAbilityName(packet + 1, id, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawMenuItem(int a, int b, int c, int d)
+void TkMn2DrawMenuItem(int id, int x, int y, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpMenuIconItemAbmap(packet + 1, a, b, c, d);
+    g_TkMn2DrawCursor = TOAdpMenuIconItemAbmap(packet + 1, id, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawMenuImportant(int a, int b, int c, int d)
+void TkMn2DrawMenuImportant(int id, int x, int y, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpMenuIconImportantName(packet + 1, a, b, c, d);
+    g_TkMn2DrawCursor = TOAdpMenuIconImportantName(packet + 1, id, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawMenuWeapon(int a, int b, int c, int d)
+void TkMn2DrawMenuWeapon(int id, int x, int y, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName(packet + 1, a, b, c, d);
+    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName(packet + 1, id, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int b, int c, int d)
+void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int x, int y, int color)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName2(packet + 1, equipment, b, c, d);
+    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName2(packet + 1, equipment, x, y, color);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
@@ -965,12 +950,12 @@ u16 TkMn2StringWidth(u8 *text) { return TOGetMessageSizePacked(text); }
 
 int TkMn2StringWidthHeight(u8 *text) { return TOGetMessageSizePacked(text); }
 
-void TkMn2DrawMesLR(int x, int y, u8 *text, int d)
+void TkMn2DrawMesLR(int x, int y, u8 *text, int color)
 {
-    int w = TkMn2StringWidth(text);
+    int width = TkMn2StringWidth(text);
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(packet + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(packet + 1, text, x - width, y, color, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }

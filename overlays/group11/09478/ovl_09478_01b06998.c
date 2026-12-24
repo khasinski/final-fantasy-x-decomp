@@ -12,9 +12,9 @@ void zanmato_draw_flash_start(void)
     Scene9478 *base = g_state_ptr;
     P8PObj *particle = &base->scene.particles.objects[8];
     ScreenProjection *zoom_blur;
-    float s = effect_camera_get_depth_scale() * 0.0022f;
+    float scale = effect_camera_get_depth_scale() * 0.0022f;
 
-    particle_mgr_start(g_sym_1a8, particle, 8, 0, 0, 0, s);
+    particle_mgr_start(g_sym_1a8, particle, 8, 0, 0, 0, scale);
     particle->mode = 2;
     particle->on_tick = zanmato_screen_overlay_sync_cam;
 

@@ -327,8 +327,6 @@ segments:
       - [0x161a70, c, game/abm/ei_260A70]
       - [0x166f78, c, game/abm/abm_265F78]
       - [0x167a48, c, game/particle/particle_266A48]
-      - [0x167eb8, c, game/particle/particle_266A48_266EB8]
-      - [0x167ee8, c, game/particle/particle_266A48_266EE8]
       - [0x167f10, c, game/particle/eiProg/ppp_266F10]
       - [0x169680, c, game/particle/eiProg/ppp_268680]
       - [0x16b9a8, c, game/particle/eiProg/ppp_26A9A8]

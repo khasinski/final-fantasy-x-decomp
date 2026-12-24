@@ -8,30 +8,30 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void TkMenuSetDummyControlerFlag(int a);
+void TkMenuSetDummyControlerFlag(int flag);
 
 void MenuTuto_RestoreNames(void)
 {
-    SaveData *rec = TkGetSaveEventAddress();
-    SaveData *bak = g_MenuTutoSaveBackupPtr;
+    SaveData *save = TkGetSaveEventAddress();
+    SaveData *backup = g_MenuTutoSaveBackupPtr;
     char *name;
-    int ofs;
-    int i;
+    int offset;
+    int chr;
 
-    for (i = 0; i < 18; i++) {
-        name = MsGetSaveChrName(i);
-        ofs = name - (char *)&g_SaveData;
-        strcpy(name, (char *)g_MenuTutoSaveBackupPtr + ofs); /* DEBT(CAST): the same bytes in the backup copy of g_SaveData */
+    for (chr = 0; chr < 18; chr++) {
+        name = MsGetSaveChrName(chr);
+        offset = name - (char *)&g_SaveData;
+        strcpy(name, (char *)g_MenuTutoSaveBackupPtr + offset); /* DEBT(CAST): the same bytes in the backup copy of g_SaveData */
     }
-    rec->alternatePortrait = bak->alternatePortrait;
+    save->alternatePortrait = backup->alternatePortrait;
 }
 
 
 typedef struct TutoEntry {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-    s32 wC;
+    s32 menu;
+    s32 request; /* sent to the script when the menu opens */
+    s32 readGroup; /* save data of the tutorial */
+    s32 readIndex;
 } TutoEntry;
 
 extern SaveFile *g_TkMenuTutoBuffer;
@@ -60,65 +60,65 @@ int TkMenuGetPlayerListMax(void);
 int TkMenuGetSummonListMax(void);
 void SndSepLock(int a);
 
-void TkMenuCtrlTuto(Task *o)
+void TkMenuCtrlTuto(Task *task)
 {
     int i;
-    s32 *st;
+    s32 *state;
 
     i = TkGetLastSyncVCounter() - 1;
     for (i = -i; i <= 0; i++) {
         TkGetControlerTrigHist(0, 0, i);
     }
-    st = &o->control.step;
-    switch (o->control.step) {
+    state = &task->control.step;
+    switch (task->control.step) {
     case 0:
         TkMenuSetDummyControlerFlag(1);
-        *st = 1;
+        *state = 1;
         break;
     case 1:
-        *st = 2;
+        *state = 2;
         break;
     case 2:
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            *st = 3;
+            *state = 3;
         }
         break;
     case 3:
         g_TkMenuTutoBuffer = TOMenuGetAbilitymapWorkAdrs_thunk();
         g_MenuTutoSaveBackupPtr = &g_TkMenuTutoSaveDataBackup.data;
         g_TkMenuTutoSaveDataBackup = *(AlignedSaveData *)&g_SaveData; /* DEBT(CAST): preserve aligned doubleword backup transfers. */
-        MENU_READ_AND_SET_STATE(g_TkMenuTutoTable[g_TkMenuTutoIndex].w8, g_TkMenuTutoTable[g_TkMenuTutoIndex].wC, g_TkMenuTutoBuffer, st, 4);
+        MENU_READ_AND_SET_STATE(g_TkMenuTutoTable[g_TkMenuTutoIndex].readGroup, g_TkMenuTutoTable[g_TkMenuTutoIndex].readIndex, g_TkMenuTutoBuffer, state, 4);
         break;
     case 4:
         {
-            int cfg = MsGetSaveConfigEnglish();
+            int english = MsGetSaveConfigEnglish();
             if (TkCdReadSync(1) != 0) {
                 break;
             }
             printf(g_TkMenuTutoSaveReadDoneMsg);
             __builtin_memcpy(&g_SaveData, &g_TkMenuTutoBuffer->body, sizeof(SaveData));
-            MsSetSaveConfigEnglish(cfg);
+            MsSetSaveConfigEnglish(english);
             MenuTuto_RestoreNames();
             TkMenuRefreshPartyList();
             TkMenuUpdateAllPara();
             TkMsSetSaveParamAll();
-            *st = 5;
+            *state = 5;
         }
         break;
     case 5:
-        TOMenuAtelReq(1, 0, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
-        printf(g_TkMenuTutoRequestFmt, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
+        TOMenuAtelReq(1, 0, g_TkMenuTutoTable[g_TkMenuTutoIndex].request);
+        printf(g_TkMenuTutoRequestFmt, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].request);
         TkMn2SetMainFrameRatioDiff(-16);
-        TkMenuMainActiveMenu(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
-        printf(g_TkMenuTutoOpenMenuFmt, g_TkMenuTutoTable[g_TkMenuTutoIndex].w0);
+        TkMenuMainActiveMenu(g_TkMenuTutoTable[g_TkMenuTutoIndex].menu, 0);
+        printf(g_TkMenuTutoOpenMenuFmt, g_TkMenuTutoTable[g_TkMenuTutoIndex].menu);
         printf(g_TkMenuTutoPlayerCountFmt, TkMenuGetPlayerListMax());
         printf(g_TkMenuTutoSummonCountFmt, TkMenuGetSummonListMax());
-        *st = 6;
+        *state = 6;
         break;
     case 6:
     case 7:
-        if (((TkMenuMainGetMenuActiveMask() >> g_TkMenuTutoTable[g_TkMenuTutoIndex].w0) & 1) == 0) {
-            *st = 8;
+        if (((TkMenuMainGetMenuActiveMask() >> g_TkMenuTutoTable[g_TkMenuTutoIndex].menu) & 1) == 0) {
+            *state = 8;
         }
         break;
     case 8:
@@ -129,11 +129,11 @@ void TkMenuCtrlTuto(Task *o)
             mask = TkMenuMainGetMenuActiveMask();
             printf(g_TkMenuTutoTermMsg);
             printf(g_TkMenuTutoMaskFmt, mask);
-            *st = 9;
+            *state = 9;
         }
         break;
     case 9:
-        *st = 10;
+        *state = 10;
     case 10:
         TkMenuSetDummyControlerFlag(0);
         *(AlignedSaveData *)&g_SaveData = *(AlignedSaveData *)g_MenuTutoSaveBackupPtr; /* DEBT(CAST): preserve aligned doubleword restore transfers. */
@@ -148,11 +148,11 @@ void TkMenuCtrlTuto(Task *o)
 void MenuTuto_DrawNop(void) {
 }
 
-void MenuTuto_ResetStep(Task *o) { o->control.step = 0; }
+void MenuTuto_ResetStep(Task *task) { task->control.step = 0; }
 
-void MenuTuto_SetChoice(int a, int b) {
+void MenuTuto_SetChoice(int unused, int index) {
     g_TkMenuTutoActive = 1;
-    g_TkMenuTutoIndex = b;
+    g_TkMenuTutoIndex = index;
 }
 
 void MenuTuto_SleepNop(void) {

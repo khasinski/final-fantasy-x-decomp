@@ -76,9 +76,9 @@
     "discovered_code_bytes": 704,
     "syms": {
       "effect_debug_log": "0x01B02BC0",
-      "D_01B03988": "0x01B03988",
+      "g_msg_tt_scene_end": "0x01B03988",
       "effect_debug_error": "0x01B02BF0",
-      "D_01B03978": "0x01B03978"
+      "g_msg_tt_scene_init": "0x01B03978"
     }
   },
   {

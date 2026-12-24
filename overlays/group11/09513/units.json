@@ -72,7 +72,7 @@
       "effect_task_enqueue": "0x01B037D8",
       "particle_mgr_init": "0x01B03898",
       "particle_mgr_start": "0x01B03970",
-      "g_ovl_buf": "0x01B72800",
+      "g_work_mem": "0x01B72800",
       "g_caster_particles": "0x01B044D0",
       "g_particle_prop_ops": "0x01B00040",
       "g_damage_particle_sound_cmds": "0x01B005B8",
@@ -80,10 +80,10 @@
       "g_caster_motion_cmds": "0x01B005E8",
       "effect_apply_damage_all": "0x01B03F10",
       "g_caster_motion_seq": "0x01B04468",
-      "g_ovl_mgr": "0x01B04488",
+      "g_particle_mgr": "0x01B04488",
       "g_particle_heap_buf": "0x01B04730",
       "g_ppp_packet_buf": "0x01B04734",
-      "g_ovl_res": "0x01B09A60"
+      "g_effect_oef2_data": "0x01B09A60"
     },
     "cflags": [
       "-O2"
@@ -104,7 +104,7 @@
           "effect_task_enqueue": "0x01B037D8",
           "particle_mgr_init": "0x01B03898",
           "particle_mgr_start": "0x01B03970",
-          "g_ovl_buf": "0x01B72800",
+          "g_work_mem": "0x01B72800",
           "g_caster_particles": "0x01B044D0",
           "g_particle_prop_ops": "0x01B00040",
           "g_damage_particle_sound_cmds": "0x01B005B8",
@@ -112,10 +112,10 @@
           "g_caster_motion_cmds": "0x01B005E8",
           "effect_apply_damage_all": "0x01B03F10",
           "g_caster_motion_seq": "0x01B04468",
-          "g_ovl_mgr": "0x01B04488",
+          "g_particle_mgr": "0x01B04488",
           "g_particle_heap_buf": "0x01B04730",
           "g_ppp_packet_buf": "0x01B04734",
-          "g_ovl_res": "0x01B09A60"
+          "g_effect_oef2_data": "0x01B09A60"
         }
       }
     ]

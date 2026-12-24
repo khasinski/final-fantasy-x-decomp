@@ -8,80 +8,80 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/status_history.h"
 
-u8 *TkMenuMainMes(int a0) { return MsMenuGetText(9, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMainMes(int id) { return MsMenuGetText(9, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuMenu1Mes(int a0) { return MsMenuGetText(1, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMenu1Mes(int id) { return MsMenuGetText(1, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuMenu2Mes(int a0) { return MsMenuGetText(2, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMenu2Mes(int id) { return MsMenuGetText(2, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuSaveMes(int a0) { return MsMenuGetText(3, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSaveMes(int id) { return MsMenuGetText(3, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuBuildMes(int a0) { return MsMenuGetText(6, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuBuildMes(int id) { return MsMenuGetText(6, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuConfigMes(int a0) { return MsMenuGetText(7, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuConfigMes(int id) { return MsMenuGetText(7, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuItemMes(int a0) { return MsMenuGetText(8, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuItemMes(int id) { return MsMenuGetText(8, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuNameMes(int a0) { return MsMenuGetText(10, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuNameMes(int id) { return MsMenuGetText(10, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuStatusMes(int a0) { return MsMenuGetText(11, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuStatusMes(int id) { return MsMenuGetText(11, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuSummonMes(int a0) { return MsMenuGetText(12, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSummonMes(int id) { return MsMenuGetText(12, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuArmsMes(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuArmsMes(int id) { return MsMenuGetText(5, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuMainHelp(int a0) { return MsMenuGetHelp(9, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMainHelp(int id) { return MsMenuGetHelp(9, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuMenu1Help(int a0) { return MsMenuGetHelp(1, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMenu1Help(int id) { return MsMenuGetHelp(1, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuMenu2Help(int a0) { return MsMenuGetHelp(2, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMenu2Help(int id) { return MsMenuGetHelp(2, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuSaveHelp(int a0) { return MsMenuGetHelp(3, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSaveHelp(int id) { return MsMenuGetHelp(3, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuBuildHelp(int a0) { return MsMenuGetHelp(6, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuBuildHelp(int id) { return MsMenuGetHelp(6, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuConfigHelp(int a0) {
-    int v = MsGetSaveConfigHiragana();
+u8 *TkMenuConfigHelp(int id) {
+    int hiragana = MsGetSaveConfigHiragana();
 
     if (MsGetSaveConfigEnglish() == 0) {
-        return MsMenuGetHelp(7, a0, v);
+        return MsMenuGetHelp(7, id, hiragana);
     }
-    return MsMenuGetHelp(0xE, a0, v);
+    return MsMenuGetHelp(0xE, id, hiragana);
 }
 
-u8 *TkMenuItemHelp(int a0) { return MsMenuGetHelp(8, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuItemHelp(int id) { return MsMenuGetHelp(8, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuNameHelp(int a0) { return MsMenuGetHelp(10, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuNameHelp(int id) { return MsMenuGetHelp(10, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuStatusHelp(int a0) { return MsMenuGetHelp(11, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuStatusHelp(int id) { return MsMenuGetHelp(11, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuSummonHelp(int a0) { return MsMenuGetHelp(12, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSummonHelp(int id) { return MsMenuGetHelp(12, id, MsGetSaveConfigHiragana()); }
 
-u8 *TkMenuArmsHelp(int a0) { return MsMenuGetHelp(5, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuArmsHelp(int id) { return MsMenuGetHelp(5, id, MsGetSaveConfigHiragana()); }
 
 u8 *TkMenuGetImportantHelp(int id) {
     u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    KeyItemData *t = MsImportantPtr(id, &pos);
+    int hiragana = AtelGetSaveConfigHiragana() != 0;
+    KeyItemData *item = MsImportantPtr(id, &pos);
 
-    pos += t->help.parts[sel].offset;
+    pos += item->help.parts[hiragana].offset;
     return pos;
 }
 
 u8 *TkMenuGetImportantName(int id) {
     u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    KeyItemData *t = MsImportantPtr(id, &pos);
+    int hiragana = AtelGetSaveConfigHiragana() != 0;
+    KeyItemData *item = MsImportantPtr(id, &pos);
 
-    pos += t->name.parts[sel].offset;
+    pos += item->name.parts[hiragana].offset;
     return pos;
 }
 
 u8 *TkMenuGetCommandName(int id) {
     u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
+    int hiragana = AtelGetSaveConfigHiragana() != 0;
+    PlayerCommandData *command = MsGetRomPlyCommand(id, &pos);
 
-    pos += t->action.name.parts[sel].offset;
+    pos += command->action.name.parts[hiragana].offset;
     return pos;
 }

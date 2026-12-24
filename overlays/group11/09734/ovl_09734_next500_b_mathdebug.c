@@ -3,7 +3,7 @@
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
-extern float D_01B039E0[4];
+extern float g_look_at_up[4];
 #include "../../types/TtVec.h"
 
 void mtx_normalize_3x3(float *m)
@@ -45,13 +45,13 @@ void vec4_swap(float *a, float *b)
 }
 
 #define SHARED_FN mtx_look_dir
-#define SHARED_S1 D_01B039E0
+#define SHARED_S1 g_look_at_up
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
 #define SHARED_FN mtx_look_at
-#define SHARED_S1 D_01B039E0
+#define SHARED_S1 g_look_at_up
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

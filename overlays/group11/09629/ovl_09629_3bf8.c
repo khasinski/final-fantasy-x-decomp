@@ -44,7 +44,7 @@ extern u8 *MsGetBattleList(int list, int *count);
 extern struct Chr *MsGetChrHandle(int id);
 extern int MsSetChrVisible(int id, int visible);
 
-extern void draws_sword_chr_glow_start(void *work, EgoChr *caster, EgoStdMat *mat, void *a3, int a4);
+extern void draws_sword_chr_glow_start(void *work, EgoChr *caster, EgoStdMat *mat, void *buffer, int size);
 
 void draws_sword_scene_task(EgoTaskCall *call)
 {

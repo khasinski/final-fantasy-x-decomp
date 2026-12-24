@@ -27,36 +27,36 @@ extern u8 g_particle_heap_mem[];
 extern u8 g_tex_oef2_data[];
 extern u8 g_ppp_packet_mem[];
 
-void particle_slot_start_transform(Slot80 *o, int id,
+void particle_slot_start_transform(Slot80 *part, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    o->pose.angles[0] = (int)rx;
-    o->pose.angles[1] = (int)ry;
-    o->pose.position.x = x;
-    o->pose.angles[2] = (int)rz;
-    o->pose.position.y = y;
-    o->pose.position.z = z;
-    o->pose.scale[0] = sx;
-    o->pose.scale[1] = sy;
-    o->pose.scale[2] = sz;
-    o->pose.position.w = 1.0f;
-    o->slotIndex = 1;
-    o->pose.angles[3] = 1;
-    o->pose.scale[3] = 1.0f;
+    _pppStartPart(part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
+    part->pose.angles[0] = (int)rx;
+    part->pose.angles[1] = (int)ry;
+    part->pose.position.x = x;
+    part->pose.angles[2] = (int)rz;
+    part->pose.position.y = y;
+    part->pose.position.z = z;
+    part->pose.scale[0] = sx;
+    part->pose.scale[1] = sy;
+    part->pose.scale[2] = sz;
+    part->pose.position.w = 1.0f;
+    part->slotIndex = 1;
+    part->pose.angles[3] = 1;
+    part->pose.scale[3] = 1.0f;
 }
 
-void particle_slot_update_active(Slot80 *o)
+void particle_slot_update_active(Slot80 *part)
 {
-    if (o->slotIndex != 0) {
-        pppSetMatrix(o);
+    if (part->slotIndex != 0) {
+        pppSetMatrix(part);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
-            o->slotIndex = 0;
+        if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
+            part->slotIndex = 0;
         }
     }
 }
@@ -81,7 +81,7 @@ void luca_machina_group_update(OefChrPartGroup *grp)
 {
     float elem_mtx[4][4];
     float rot_x_mtx[4][4];
-    float unused[4];
+    float unused[4]; /* DEBT(PADDING): stack space of the original */
     Slot80 *part;
     HeapMgr *heap;
     int i;
@@ -137,7 +137,7 @@ int effect_callback08_stub(void)
 
 int luca_machina_ready_and_trigger_step(void)
 {
-    float unused[20];
+    float unused[20]; /* DEBT(PADDING): stack space of the original */
     OefChrPartGroup *grp;
     int i;
 

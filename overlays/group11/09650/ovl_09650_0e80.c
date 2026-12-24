@@ -8,13 +8,13 @@ typedef unsigned long u64;
 extern void effect_get_fog_params(s32 *, s32 *);
 
 void effect_gs_setup_shards_fog(void) {
-    s32 a[4];
-    s32 b[4];
+    s32 fogParams[4];
+    s32 fogColor[4];
     DmaChannel *ch;
     Qword *p;
 
     sceGsSyncPath(0, 0);
-    effect_get_fog_params(a, b);
+    effect_get_fog_params(fogParams, fogColor);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -43,7 +43,7 @@ void effect_gs_setup_shards_fog(void) {
     p->d[1] = 0x08ULL;
     p++;
 
-    p->d[0] = (u64)b[0] | ((u64)b[1] << 8) | ((u64)b[2] << 16);
+    p->d[0] = (u64)fogColor[0] | ((u64)fogColor[1] << 8) | ((u64)fogColor[2] << 16);
     p->d[1] = 0x3DULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);

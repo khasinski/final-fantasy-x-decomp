@@ -9,8 +9,8 @@
     "functions": 9,
     "discovered_code_bytes": 1044,
     "syms": {
-      "D_01B05BC0": "0x01B05BC0",
-      "D_01B05BD0": "0x01B05BD0"
+      "g_look_dir_up": "0x01B05BC0",
+      "g_look_at_up": "0x01B05BD0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -157,11 +157,11 @@
     "discovered_code_bytes": 376,
     "syms": {
       "g_reaper_chr": "0x01B00658",
-      "D_01B00708": "0x01B00708",
+      "g_reaper_motion_cmds": "0x01B00708",
       "g_reaper_scale": "0x01B00748",
       "g_particle_heap_mgr": "0x01B007B8",
-      "D_01B00A10": "0x01B00A10",
-      "D_01B00A20": "0x01B00A20",
+      "g_reaper_rot": "0x01B00A10",
+      "g_reaper_scale_vec": "0x01B00A20",
       "g_reaper_anchor_mtx": "0x01B00A30",
       "g_reaper_fade_done": "0x01B00AA8",
       "g_reaper_motion_seq": "0x01B033D8",
@@ -212,13 +212,13 @@
       "g_cue_done": "0x01B00784",
       "g_ready_sent": "0x01B00788",
       "g_motion_ready": "0x01B0078C",
-      "D_01B00794": "0x01B00794",
+      "arena_second": "0x01B00794",
       "g_effect_id": "0x01B007A0",
-      "D_01B007A8": "0x01B007A8",
+      "sound_resource_0": "0x01B007A8",
       "g_particle_heap_mgr": "0x01B007B8",
-      "D_01B009F0": "0x01B009F0",
+      "g_effect_frame": "0x01B009F0",
       "g_reaper_anchor_pos": "0x01B00A00",
-      "D_01B032C8": "0x01B032C8",
+      "effect_group": "0x01B032C8",
       "timed_effect_ring_update": "0x01B05220"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -307,7 +307,7 @@
     "discovered_code_bytes": 248,
     "syms": {
       "g_reaper_chr": "0x01B00658",
-      "D_01B00754": "0x01B00754",
+      "g_reaper_fade_frames": "0x01B00754",
       "g_reaper_alpha": "0x01B00AA0",
       "g_hits_done": "0x01B00AA4",
       "g_reaper_fade_done": "0x01B00AA8",
@@ -373,7 +373,7 @@
     "discovered_code_bytes": 388,
     "syms": {
       "g_effect_id": "0x01B007A0",
-      "D_01B007AC": "0x01B007AC",
+      "sound_resource_1": "0x01B007AC",
       "g_hits_done": "0x01B00AA4",
       "g_hit_target_count": "0x01B032C0",
       "g_hit_started_count": "0x01B032C4",

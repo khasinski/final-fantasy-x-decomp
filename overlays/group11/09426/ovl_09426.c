@@ -22,8 +22,8 @@ extern s32 g_RcefMainCaster;
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 #define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
-void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
-void rcefGetChrPosOpt(int chr, int a1, float out[4]);
+void rcefGetChrElemPos(int chr, int bone, float offset[4], float pos[4]);
+void rcefGetChrPosOpt(int chr, int point, float out[4]);
 void rcVec3fMul(float *out, float *a, float *b);
 float rcVec3fLength(Vec4 *v);
 void rcVec3fNormalize(Vec4 *v);

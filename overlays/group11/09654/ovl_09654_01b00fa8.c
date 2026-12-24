@@ -5,34 +5,15 @@
 
 #include "ovl_resident.h"
 #include "p1_overlay.h"
-typedef struct {
-    u8 pad00[4];
-    u32 offset;
-    u8 pad08[8];
-    s16 num_tris;
-    u8 pad12[14];
-} PartHdr;
+#include "../../textured_mesh_geometry.h"
 
-typedef struct {
-    u8 f00;
-    s8 f01;
-    s16 count;
-    u8 pad04[0x1C];
-} PrimHdr;
-
-typedef struct {
-    u16 idx[3];
-    u16 pad06;
-    u16 uv[3][2];
-    u8 pad14[8];
-} TriSrc;
-
+/* A triangle of the halves: three colors, then the first 20 bytes of a Triangle */
 typedef struct {
     u32 col[3];
-    u16 idx[3];
-    u16 pad12;
+    u16 vertex[3];
+    u16 unused12;
     u32 uv[3];
-} TriDst;
+} CutTriangle;
 
 struct Chr;
 extern s32 mesh_light_project_bounds(MdcHdr *, void *, void *, float *, float *, void *, void *);
@@ -43,15 +24,15 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-static inline u8 *copy_words(u8 *dst, void *src, s32 n)
+static inline u8 *copy_words(u8 *dst, void *src, s32 count)
 {
-    u32 *d = (u32 *)dst;
-    u32 *s = (u32 *)src;
+    u32 *to = (u32 *)dst;
+    u32 *from = (u32 *)src;
     s32 i;
-    for (i = 0; i < n; i++) {
-        *d++ = *s++;
+    for (i = 0; i < count; i++) {
+        *to++ = *from++;
     }
-    return (u8 *)d;
+    return (u8 *)to;
 }
 
 static inline double my_fabs(double x)
@@ -159,13 +140,13 @@ static inline s32 blend(s32 a, s32 b, s32 weight, s32 whole)
 }
 
 void *zanmato_slice_target_mesh(
-    void *a0,
-    void *a1,
-    void *a2,
-    PartHdr *a3,
+    void *chr,
+    void *matrix,
+    void *lightMatrix,
+    Submesh *outMesh,
     float **p_vtx_io,
-    PartHdr **p_out_upper,
-    PartHdr **p_out_lower,
+    Submesh **p_out_upper,
+    Submesh **p_out_lower,
     float *p_out_y1,
     float *p_out_y2)
 {
@@ -209,20 +190,20 @@ void *zanmato_slice_target_mesh(
     float half_h, r, mid_y, y_lo, y_hi;
     s32 i_mesh;
 
-    up_hdr = (u8 *)a3 + 0x20;
+    up_hdr = (u8 *)outMesh + 0x20;
     pkt = Sg_PacketGetPtr();
-    Ch_TextureSetImageBase(a0, -1, 0x3C00);
+    Ch_TextureSetImageBase(chr, -1, 0x3C00);
     tot_up = 0;
     in0 = 1;
-    Ch_TextureSetClutBase(a0, -1, 0x2EE0);
+    Ch_TextureSetClutBase(chr, -1, 0x2EE0);
     in1 = 1;
-    op_mdc_all_make_delhide(pkt, a0, 1, 0);
+    op_mdc_all_make_delhide(pkt, chr, 1, 0);
     in2 = 1;
 
     vtx_base = *p_vtx_io;
     lo_buf = (u8 *)pkt + 0x50000;
     col_src = (u8 *)pkt + 0xA0000;
-    num_vtx = mesh_light_project_bounds(pkt, a1, vtx_base, minV, maxV, a2, col_src);
+    num_vtx = mesh_light_project_bounds(pkt, matrix, vtx_base, minV, maxV, lightMatrix, col_src);
 
     half_h = (maxV[1] - minV[1]) * 0.5f;
     vtx_cur = vtx_base + num_vtx * 4;
@@ -247,26 +228,26 @@ void *zanmato_slice_target_mesh(
 
     ent = pkt->entries;
     for (i_mesh = 0; i_mesh < (s32)pkt->count; ent++, i_mesh++) {
-        PartHdr *part = (PartHdr *)ent->pkt;
-        cur_in = (u8 *)part + part->offset;
-        rem_tris = part->num_tris;
+        Submesh *part = (Submesh *)ent->pkt;
+        cur_in = (u8 *)part + part->group_offset;
+        rem_tris = part->faces;
 
         while (rem_tris > 0) {
             u8 *up_ptr;
-            TriSrc *tri_src;
+            Triangle *tri_src;
 
             up_ptr = copy_words(up_hdr, cur_in, 8);
             lo_ptr = copy_words(lo_hdr, cur_in, 8);
 
-            tri_src = (TriSrc *)(cur_in + 0x20);
+            tri_src = (Triangle *)(cur_in + 0x20);
             cnt_up = 0;
             cnt_lo = 0;
-            if (((PrimHdr *)cur_in)->f01 == 0x10) {
-                for (i_tri = 0; i_tri < ((PrimHdr *)cur_in)->count; i_tri++) {
+            if (((Group *)cur_in)->kind == 0x10) {
+                for (i_tri = 0; i_tri < ((Group *)cur_in)->count; i_tri++) {
                     s32 denom = 1024;
-                    float *v0 = vtx_base + tri_src->idx[0] * 4;
-                    float *v1 = vtx_base + tri_src->idx[1] * 4;
-                    float *v2 = vtx_base + tri_src->idx[2] * 4;
+                    float *v0 = vtx_base + tri_src->vertex[0] * 4;
+                    float *v1 = vtx_base + tri_src->vertex[1] * 4;
+                    float *v2 = vtx_base + tri_src->vertex[2] * 4;
                     s32 le0 = (v0[1] <= y_lo);
                     s32 le1 = (v1[1] <= y_lo);
                     s32 le2 = (v2[1] <= y_lo);
@@ -313,7 +294,7 @@ void *zanmato_slice_target_mesh(
                     case 0:
                     {
                         s32 w0, w1, w2;
-                        TriDst *t0, *t1, *t2;
+                        CutTriangle *t0, *t1, *t2;
                         hit[0] = intersect_edge(v0, v1, triB, triC, iv0, &t0_val);
                         hit[1] = intersect_edge(v1, v2, triB, triC, iv1, &t1_val);
                         hit[2] = intersect_edge(v2, v0, triB, triC, iv2, &t2_val);
@@ -340,30 +321,30 @@ void *zanmato_slice_target_mesh(
                             copy_vec(vtx_cur + 4, iv2);
 
                             if (in0 == 1) {
-                                t0 = (TriDst *)up_ptr;
+                                t0 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
-                                t1 = (TriDst *)up_ptr;
+                                t1 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
-                                t2 = (TriDst *)lo_ptr;
+                                t2 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
                                 cnt_up += 2;
                                 cnt_lo += 1;
                             } else {
-                                t0 = (TriDst *)lo_ptr;
+                                t0 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
-                                t1 = (TriDst *)lo_ptr;
+                                t1 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
-                                t2 = (TriDst *)up_ptr;
+                                t2 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
@@ -371,17 +352,17 @@ void *zanmato_slice_target_mesh(
                                 cnt_lo += 2;
                             }
                             vtx_cur += 8;
-                            t0->idx[2] = num_vtx;
+                            t0->vertex[2] = num_vtx;
                             t0->uv[2] = *(u32 *)uv1;
                             t0->col[2] = *(u32 *)col1;
-                            t1->idx[1] = num_vtx;
-                            t1->idx[2] = num_vtx + 1;
+                            t1->vertex[1] = num_vtx;
+                            t1->vertex[2] = num_vtx + 1;
                             t1->uv[1] = *(u32 *)uv1;
                             t1->uv[2] = *(u32 *)uv2;
                             t1->col[1] = *(u32 *)col1;
                             t1->col[2] = *(u32 *)col2;
-                            t2->idx[1] = num_vtx;
-                            t2->idx[0] = num_vtx + 1;
+                            t2->vertex[1] = num_vtx;
+                            t2->vertex[0] = num_vtx + 1;
                             t2->uv[0] = *(u32 *)uv2;
                             t2->uv[1] = *(u32 *)uv1;
                             t2->col[0] = *(u32 *)col2;
@@ -406,30 +387,30 @@ void *zanmato_slice_target_mesh(
                             copy_vec(vtx_cur + 4, iv0);
 
                             if (in1 == 1) {
-                                t0 = (TriDst *)up_ptr;
+                                t0 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
-                                t1 = (TriDst *)up_ptr;
+                                t1 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
-                                t2 = (TriDst *)lo_ptr;
+                                t2 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
                                 cnt_up += 2;
                                 cnt_lo += 1;
                             } else {
-                                t0 = (TriDst *)lo_ptr;
+                                t0 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
-                                t1 = (TriDst *)lo_ptr;
+                                t1 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
-                                t2 = (TriDst *)up_ptr;
+                                t2 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
@@ -437,17 +418,17 @@ void *zanmato_slice_target_mesh(
                                 cnt_lo += 2;
                             }
                             vtx_cur += 8;
-                            t0->idx[0] = num_vtx;
+                            t0->vertex[0] = num_vtx;
                             t0->uv[0] = *(u32 *)uv2;
                             t0->col[0] = *(u32 *)col2;
-                            t1->idx[2] = num_vtx;
-                            t1->idx[0] = num_vtx + 1;
+                            t1->vertex[2] = num_vtx;
+                            t1->vertex[0] = num_vtx + 1;
                             t1->uv[0] = *(u32 *)uv0;
                             t1->uv[2] = *(u32 *)uv2;
                             t1->col[0] = *(u32 *)col0;
                             t1->col[2] = *(u32 *)col2;
-                            t2->idx[2] = num_vtx;
-                            t2->idx[1] = num_vtx + 1;
+                            t2->vertex[2] = num_vtx;
+                            t2->vertex[1] = num_vtx + 1;
                             t2->uv[1] = *(u32 *)uv0;
                             t2->uv[2] = *(u32 *)uv2;
                             t2->col[1] = *(u32 *)col0;
@@ -472,30 +453,30 @@ void *zanmato_slice_target_mesh(
                             copy_vec(vtx_cur + 4, iv1);
 
                             if (in2 == 1) {
-                                t0 = (TriDst *)up_ptr;
+                                t0 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
-                                t1 = (TriDst *)up_ptr;
+                                t1 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
-                                t2 = (TriDst *)lo_ptr;
+                                t2 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
                                 cnt_up += 2;
                                 cnt_lo += 1;
                             } else {
-                                t0 = (TriDst *)lo_ptr;
+                                t0 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
-                                t1 = (TriDst *)lo_ptr;
+                                t1 = (CutTriangle *)lo_ptr;
                                 lo_ptr = copy_words(lo_ptr, col_src, 3);
                                 lo_ptr = copy_words(lo_ptr, tri_src, 5);
 
-                                t2 = (TriDst *)up_ptr;
+                                t2 = (CutTriangle *)up_ptr;
                                 up_ptr = copy_words(up_ptr, col_src, 3);
                                 up_ptr = copy_words(up_ptr, tri_src, 5);
 
@@ -503,17 +484,17 @@ void *zanmato_slice_target_mesh(
                                 cnt_lo += 2;
                             }
                             vtx_cur += 8;
-                            t0->idx[1] = num_vtx;
+                            t0->vertex[1] = num_vtx;
                             t0->uv[1] = *(u32 *)uv0;
                             t0->col[1] = *(u32 *)col0;
-                            t1->idx[0] = num_vtx;
-                            t1->idx[1] = num_vtx + 1;
+                            t1->vertex[0] = num_vtx;
+                            t1->vertex[1] = num_vtx + 1;
                             t1->uv[0] = *(u32 *)uv0;
                             t1->uv[1] = *(u32 *)uv1;
                             t1->col[0] = *(u32 *)col0;
                             t1->col[1] = *(u32 *)col1;
-                            t2->idx[0] = num_vtx;
-                            t2->idx[2] = num_vtx + 1;
+                            t2->vertex[0] = num_vtx;
+                            t2->vertex[2] = num_vtx + 1;
                             t2->uv[0] = *(u32 *)uv0;
                             t2->uv[2] = *(u32 *)uv1;
                             t2->col[0] = *(u32 *)col0;
@@ -541,13 +522,13 @@ void *zanmato_slice_target_mesh(
                 }
             }
 
-            ((PrimHdr *)up_hdr)->count = cnt_up;
+            ((Group *)up_hdr)->count = cnt_up;
             tot_up += cnt_up;
-            ((PrimHdr *)lo_hdr)->count = cnt_lo;
+            ((Group *)lo_hdr)->count = cnt_lo;
             up_hdr = up_ptr;
             tot_lo += cnt_lo;
             lo_hdr = lo_ptr;
-            rem_tris -= ((PrimHdr *)cur_in)->count;
+            rem_tris -= ((Group *)cur_in)->count;
             cur_in = (u8 *)tri_src;
         }
     }
@@ -558,23 +539,23 @@ void *zanmato_slice_target_mesh(
         u32 *src;
         s32 k;
 
-        a3->num_tris = tot_up;
-        a3->offset = 0x20;
-        *p_out_upper = a3;
+        outMesh->faces = tot_up;
+        outMesh->group_offset = 0x20;
+        *p_out_upper = outMesh;
 
-        ((PartHdr *)up_hdr)->offset = 0x20;
-        ((PartHdr *)up_hdr)->num_tris = tot_lo;
+        ((Submesh *)up_hdr)->group_offset = 0x20;
+        ((Submesh *)up_hdr)->faces = tot_lo;
         dst = (u32 *)(up_hdr + 0x20);
         src = (u32 *)lo_buf;
         for (k = 0; k < lo_words; k++) {
             *dst++ = *src++;
         }
-        *p_out_lower = (PartHdr *)up_hdr;
+        *p_out_lower = (Submesh *)up_hdr;
         lo_buf = (u8 *)dst;
     }
 
     *p_vtx_io = vtx_cur;
-    sceVu0InversMatrix(a1, a1);
-    vu0_transform_points(a1, vtx_base, num_vtx);
+    sceVu0InversMatrix(matrix, matrix);
+    vu0_transform_points(matrix, vtx_base, num_vtx);
     return lo_buf;
 }

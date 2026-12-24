@@ -121,9 +121,9 @@ int sahagin_eaten_smoke_init(void)
     effect_debug_log(g_msg_smoke_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(&g_smoke_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
-    g_smoke_part.pose.position.x = 68.4491501f;
-    g_smoke_part.pose.position.y = -29.7276402f;
-    g_smoke_part.pose.position.z = -169.938049f;
+    g_smoke_part.pose.position.x = 68.44915f;
+    g_smoke_part.pose.position.y = -29.72764f;
+    g_smoke_part.pose.position.z = -169.93805f;
     g_smoke_part.pose.position.w = 0.0f;
     g_smoke_part.pose.angles[0] = 0;
     g_smoke_part.pose.angles[1] = 0x8000;

@@ -13,9 +13,9 @@ extern void effect_sound_cue_range(void *, s32, s32);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-s32 reels_ovl_init(s32 arg0) {
-    g_effect_id = arg0;
-    effect_targets_init_battle_no_arg(arg0);
+s32 reels_ovl_init(s32 effectKey) {
+    g_effect_id = effectKey;
+    effect_targets_init_battle_no_arg(effectKey);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

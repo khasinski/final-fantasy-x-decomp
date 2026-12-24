@@ -28,270 +28,270 @@ void MenuConfig_LoadLayout(void)
     g_TkMenuConfigPlateColorB = TkMn2SeqGetColor(g_TkMenuConfigSeqColHelpplt1);
 }
 
-void MenuConfig_GetSoundMode(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetSoundMode(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    o->enabled = 1;
-    if (p->options.flags & 1) {
-        o->selection = 0;
+    item->enabled = 1;
+    if (save->options.flags & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
     }
     TkRefreshSoundMode();
 }
 
-void MenuConfig_SetSoundMode(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetSoundMode(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    switch (o->selection) {
+    switch (item->selection) {
     case 1:
-        p->options.flags &= 0xFFFFFF7F;
-        p->options.flags &= 0xFFFFFFFE;
+        save->options.flags &= 0xFFFFFF7F;
+        save->options.flags &= 0xFFFFFFFE;
         break;
     case 0:
     default:
-        p->options.flags &= 0xFFFFFF7F;
-        p->options.flags |= 1;
+        save->options.flags &= 0xFFFFFF7F;
+        save->options.flags |= 1;
         break;
     }
     TkRefreshSoundMode();
 }
 
-void MenuConfig_GetBit8(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit8(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    o->enabled = 1;
-    if ((p->options.flags >> 8) & 1) {
-        o->selection = 0;
+    item->enabled = 1;
+    if ((save->options.flags >> 8) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
     }
 }
 
-void MenuConfig_SetOption1(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
-    MenuConfigItem *q = MenuConfig_GetRow(1);
+void MenuConfig_SetOption1(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
+    MenuConfigItem *dependent = MenuConfig_GetRow(1);
 
-    if (o->selection == 0) {
-        p->options.flags |= 0x100;
-        q->enabled = 1;
+    if (item->selection == 0) {
+        save->options.flags |= 0x100;
+        dependent->enabled = 1;
     } else {
-        p->options.flags &= 0xFFFFFEFF;
-        q->enabled = 0;
+        save->options.flags &= 0xFFFFFEFF;
+        dependent->enabled = 0;
     }
 }
 
-void MenuConfig_GetBit9(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit9(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 8) & 1) {
-        o->enabled = 1;
+    if ((save->options.flags >> 8) & 1) {
+        item->enabled = 1;
     } else {
-        o->enabled = 0;
+        item->enabled = 0;
     }
-    if ((p->options.flags >> 9) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 9) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
-    }
-}
-
-void MenuConfig_SetBit9(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
-
-    if ((p->options.flags >> 8) & 1) {
-        o->enabled = 1;
-    } else {
-        o->enabled = 0;
-    }
-    if (o->selection == 0) {
-        p->options.flags |= 0x200;
-    } else {
-        p->options.flags &= 0xFFFFFDFF;
+        item->selection = 1;
     }
 }
 
-void MenuConfig_GetBit5(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetBit9(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 5) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 8) & 1) {
+        item->enabled = 1;
     } else {
-        o->selection = 1;
+        item->enabled = 0;
     }
-    o->enabled = 1;
-    if (((p->options.flags >> 8) & 1) == 0) {
-        o->enabled = 0;
-    }
-}
-
-void MenuConfig_SetBit5(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
-
-    if (o->selection == 0) {
-        p->options.flags |= 0x20;
+    if (item->selection == 0) {
+        save->options.flags |= 0x200;
     } else {
-        p->options.flags &= 0xFFFFFFDF;
+        save->options.flags &= 0xFFFFFDFF;
     }
 }
 
-void MenuConfig_GetBit1(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit5(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 1) & 1) {
-        o->selection = 1;
+    if ((save->options.flags >> 5) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 0;
+        item->selection = 1;
+    }
+    item->enabled = 1;
+    if (((save->options.flags >> 8) & 1) == 0) {
+        item->enabled = 0;
     }
 }
 
-void MenuConfig_SetBit1(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetBit5(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if (o->selection == 0) {
-        p->options.flags &= 0xFFFFFFFD;
+    if (item->selection == 0) {
+        save->options.flags |= 0x20;
     } else {
-        p->options.flags |= 2;
+        save->options.flags &= 0xFFFFFFDF;
     }
 }
 
-void MenuConfig_GetBit10(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit1(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 10) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 1) & 1) {
+        item->selection = 1;
     } else {
-        o->selection = 1;
+        item->selection = 0;
     }
 }
 
-void MenuConfig_SetBit10(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetBit1(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if (o->selection == 0) {
-        p->options.flags |= 0x400;
+    if (item->selection == 0) {
+        save->options.flags &= 0xFFFFFFFD;
     } else {
-        p->options.flags &= 0xFFFFFBFF;
+        save->options.flags |= 2;
     }
 }
 
-void MenuConfig_GetBit11(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit10(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 11) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 10) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
     }
 }
 
-void MenuConfig_SetBit11(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetBit10(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if (o->selection == 0) {
-        p->options.flags |= 0x800;
+    if (item->selection == 0) {
+        save->options.flags |= 0x400;
     } else {
-        p->options.flags &= 0xFFFFF7FF;
+        save->options.flags &= 0xFFFFFBFF;
     }
 }
 
-void MenuConfig_GetBit6(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit11(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 6) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 11) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
     }
 }
 
-void MenuConfig_SetBit6(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetBit11(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if (o->selection == 0) {
-        p->options.flags |= 0x40;
+    if (item->selection == 0) {
+        save->options.flags |= 0x800;
     } else {
-        p->options.flags &= 0xFFFFFFBF;
+        save->options.flags &= 0xFFFFF7FF;
     }
 }
 
-void MenuConfig_GetVibration(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetBit6(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 4) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 6) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
+    }
+}
+
+void MenuConfig_SetBit6(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
+
+    if (item->selection == 0) {
+        save->options.flags |= 0x40;
+    } else {
+        save->options.flags &= 0xFFFFFFBF;
+    }
+}
+
+void MenuConfig_GetVibration(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
+
+    if ((save->options.flags >> 4) & 1) {
+        item->selection = 0;
+    } else {
+        item->selection = 1;
     }
     TkSetControlerActuatorMode();
     if (TkGetControlerActuatorCount(0, 0) == 0) {
-        o->enabled = 0;
+        item->enabled = 0;
     } else {
-        o->enabled = 1;
+        item->enabled = 1;
     }
 }
 
-void MenuConfig_SetVibration(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_SetVibration(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if (o->selection == 0) {
-        p->options.flags |= 0x10;
+    if (item->selection == 0) {
+        save->options.flags |= 0x10;
     } else {
-        p->options.flags &= 0xFFFFFFEF;
+        save->options.flags &= 0xFFFFFFEF;
     }
     TkSetControlerActuatorMode();
 }
 
-void MenuConfig_GetEnglish(MenuConfigItem *o) {
+void MenuConfig_GetEnglish(MenuConfigItem *item) {
     if (MsGetSaveConfigEnglish() == 1) {
-        o->selection = 0;
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
     }
 }
 
-void MenuConfig_SetEnglish(MenuConfigItem *o) {
-    if (o->selection == 0) {
+void MenuConfig_SetEnglish(MenuConfigItem *item) {
+    if (item->selection == 0) {
         MsSetSaveConfigEnglish(1);
     } else {
         MsSetSaveConfigEnglish(0);
     }
 }
 
-void MenuConfig_GetHdd(MenuConfigItem *o) {
-    SaveMenu *p = MsGetSaveMenu();
+void MenuConfig_GetHdd(MenuConfigItem *item) {
+    SaveMenu *save = MsGetSaveMenu();
 
-    if ((p->options.flags >> 13) & 1) {
-        o->selection = 0;
+    if ((save->options.flags >> 13) & 1) {
+        item->selection = 0;
     } else {
-        o->selection = 1;
+        item->selection = 1;
     }
     if (hdd_install_error_get() == 3) {
-        o->enabled = 0;
+        item->enabled = 0;
     } else {
-        int r = get_hdd_inst_info();
+        int installed = get_hdd_inst_info();
 
-        if (r == 1) {
-            o->enabled = r;
+        if (installed == 1) {
+            item->enabled = installed;
         } else {
-            o->enabled = 0;
+            item->enabled = 0;
         }
     }
 }
 
-void MenuConfig_SetHdd(MenuConfigItem *o)
+void MenuConfig_SetHdd(MenuConfigItem *item)
 {
-    SaveMenu *p = MsGetSaveMenu();
-    int f;
+    SaveMenu *save = MsGetSaveMenu();
+    int enabled;
 
     TkGetFFXCofingAdrs();
-    f = o->selection == 0;
-    p->options.flags = (p->options.flags & 0xFFFFDFFF) | (f << 13);
+    enabled = item->selection == 0;
+    save->options.flags = (save->options.flags & 0xFFFFDFFF) | (enabled << 13);
     TkRefreshHDD();
 }
 
-MenuConfigItem *MenuConfig_GetRow(int i) {
-    return g_TkMenuConfigRowList[i];
+MenuConfigItem *MenuConfig_GetRow(int row) {
+    return g_TkMenuConfigRowList[row];
 }
 
 void MenuConfig_CursorPrev(void)
@@ -324,10 +324,10 @@ void TOSwapInternationalEnvInit(int a);
 int TOSwapInternationalEnvExecNonBlock(void);
 void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
-void TkMenuMainSleepMenu(int a);
+void TkMenuMainSleepMenu(int menu);
 void TOClearAllEntries(void);
 
-void TkMenuCtrlConfig(Task *t)
+void TkMenuCtrlConfig(Task *task)
 {
     u32 rep;
     u32 trg;
@@ -343,7 +343,7 @@ void TkMenuCtrlConfig(Task *t)
         g_TkMenuConfigVibrationItemEnabled = 1;
     }
     {
-        s32 *step = &t->control.step;
+        s32 *step = &task->control.step;
         switch (*step) {
         case 0:
             *step = 1;
@@ -363,22 +363,22 @@ void TkMenuCtrlConfig(Task *t)
                 MenuConfig_CursorNext();
             } else {
                 if (trg & 0x8000) {
-                    MenuConfigItem *r;
+                    MenuConfigItem *item;
                     SndSepPlaySimple(0x80000001);
-                    r = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
-                    if (--r->selection < 0) {
-                        r->selection = r->count - 1;
+                    item = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
+                    if (--item->selection < 0) {
+                        item->selection = item->count - 1;
                     }
-                    r->apply(r);
+                    item->apply(item);
                 }
                 if (trg & 0x2000) {
-                    MenuConfigItem *r;
+                    MenuConfigItem *item;
                     SndSepPlaySimple(0x80000001);
-                    r = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
-                    if (++r->selection >= r->count) {
-                        r->selection = 0;
+                    item = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
+                    if (++item->selection >= item->count) {
+                        item->selection = 0;
                     }
-                    r->apply(r);
+                    item->apply(item);
                 }
                 if (trg & 0x40) {
                     *step = 4;
@@ -397,8 +397,8 @@ void TkMenuCtrlConfig(Task *t)
             *step = 11;
             break;
         case 6: {
-            Task **p = &g_TkMenuConfigWindows;
-            *p = MenuSubCmd_OpenC(TkMenuConfigMes(0x22), 0, 0);
+            Task **window = &g_TkMenuConfigWindows;
+            *window = MenuSubCmd_OpenC(TkMenuConfigMes(0x22), 0, 0);
             TOSwapInternationalEnvInit(MsGetSaveConfigEnglish());
             *step = 7;
             break;
@@ -430,55 +430,55 @@ void TkMenuCtrlConfig(Task *t)
     }
 }
 
-void MenuConfig_DrawCursor(int a, int b, int c) { TkMn2DrawHandCursor(a, b, c); }
+void MenuConfig_DrawCursor(int x, int y, int blink) { TkMn2DrawHandCursor(x, y, blink); }
 
-void MenuConfig_DrawOptionRow(int x, int y, int idx)
+void MenuConfig_DrawOptionRow(int x, int y, int row)
 {
-    FlagRec box;
-    MenuConfigItem *cfg;
-    int sx;
-    int sy;
+    FlagRec plate;
+    MenuConfigItem *item;
+    int textX;
+    int textY;
     int dim;
     int i;
 
-    cfg = MenuConfig_GetRow(idx);
-    box = g_TkMenuConfigRowPlate;
-    box.rect[1] += y;
-    box.rect[0] += x;
-    box.rect[1] += idx * (g_TkMenuConfigRowStepY - 5);
-    TkMn2DrawCommonPlateR(&box);
-    sx = box.rect[0] + g_TkMenuConfigOptionPos[0];
-    sy = box.rect[1] + g_TkMenuConfigOptionPos[1];
-    TkMn2DrawMesL(sx, sy, TkMenuConfigMes(cfg->title), 0);
-    if (idx == (s8)g_TkMenuConfigCursor) {
-        MenuConfig_DrawCursor(sx, sy, 0);
+    item = MenuConfig_GetRow(row);
+    plate = g_TkMenuConfigRowPlate;
+    plate.rect[1] += y;
+    plate.rect[0] += x;
+    plate.rect[1] += row * (g_TkMenuConfigRowStepY - 5);
+    TkMn2DrawCommonPlateR(&plate);
+    textX = plate.rect[0] + g_TkMenuConfigOptionPos[0];
+    textY = plate.rect[1] + g_TkMenuConfigOptionPos[1];
+    TkMn2DrawMesL(textX, textY, TkMenuConfigMes(item->title), 0);
+    if (row == (s8)g_TkMenuConfigCursor) {
+        MenuConfig_DrawCursor(textX, textY, 0);
     }
-    box.rect[0] += g_TkMenuConfigRowPos[0];
-    box.rect[1] += g_TkMenuConfigRowPos[1];
-    box.rect[2] = g_TkMenuConfigRowRect[2];
-    box.rect[3] = g_TkMenuConfigRowRect[3];
-    box.color0 = g_TkMenuConfigPlateColorA;
-    box.color1 = g_TkMenuConfigPlateColorB;
-    box.shapeLeft = 0xD8;
-    box.shapeRight = 0xD9;
-    TkMn2DrawCommonWindow(&box);
-    dim = cfg->enabled == 0;
-    for (i = 0; i < cfg->count; i++) {
-        u16 msg = cfg->options[i].msg;
-        void *str;
-        int w;
+    plate.rect[0] += g_TkMenuConfigRowPos[0];
+    plate.rect[1] += g_TkMenuConfigRowPos[1];
+    plate.rect[2] = g_TkMenuConfigRowRect[2];
+    plate.rect[3] = g_TkMenuConfigRowRect[3];
+    plate.color0 = g_TkMenuConfigPlateColorA;
+    plate.color1 = g_TkMenuConfigPlateColorB;
+    plate.shapeLeft = 0xD8;
+    plate.shapeRight = 0xD9;
+    TkMn2DrawCommonWindow(&plate);
+    dim = item->enabled == 0;
+    for (i = 0; i < item->count; i++) {
+        u16 message = item->options[i].msg;
+        void *text;
+        int width;
 
-        sx = box.rect[0] + (i + 1) * g_TkMenuConfigRowRect[2] / (cfg->count + 1);
-        sy = box.rect[1] + g_TkMenuConfigRowPos[1];
-        str = TkMenuConfigMes(msg);
-        w = TkMn2StringWidth(str);
-        sx -= w / 2;
-        TkMn2DrawMesL(sx, sy, str, dim);
-        if (i == cfg->selection && cfg->enabled != 0) {
-            TkMn2DrawEntryBar(idx, sx, sy, w);
+        textX = plate.rect[0] + (i + 1) * g_TkMenuConfigRowRect[2] / (item->count + 1);
+        textY = plate.rect[1] + g_TkMenuConfigRowPos[1];
+        text = TkMenuConfigMes(message);
+        width = TkMn2StringWidth(text);
+        textX -= width / 2;
+        TkMn2DrawMesL(textX, textY, text, dim);
+        if (i == item->selection && item->enabled != 0) {
+            TkMn2DrawEntryBar(row, textX, textY, width);
         }
-        if (idx == (s8)g_TkMenuConfigCursor && i == cfg->selection) {
-            TkMenuSetHelpMessage(TkMenuConfigHelp(msg));
+        if (row == (s8)g_TkMenuConfigCursor && i == item->selection) {
+            TkMenuSetHelpMessage(TkMenuConfigHelp(message));
         }
     }
 }
@@ -493,12 +493,12 @@ void MenuConfig_DrawRows(int unused)
     }
 }
 
-void MenuConfig_Draw(int a0) {
+void MenuConfig_Draw(int unused) {
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    MenuConfig_DrawRows(a0);
+    MenuConfig_DrawRows(unused);
     TkMn2DrawKickSyncPacket();
 }
 
@@ -524,14 +524,14 @@ void MenuConfig_SelectRowList(void) {
 }
 
 void MenuConfig_Open(Task *task) {
-    int i = 0;
+    int row = 0;
 
     g_TkMenuConfigEnglish = MsGetSaveConfigEnglish();
     task->control.step = 0;
     g_TkMenuConfigCursor = 0;
-    for (; i < g_TkMenuConfigRows; i++) {
-        MenuConfigItem *record = g_TkMenuConfigRowList[i];
-        record->initialize(record);
+    for (; row < g_TkMenuConfigRows; row++) {
+        MenuConfigItem *item = g_TkMenuConfigRowList[row];
+        item->initialize(item);
     }
     TkMn2SeqStartScene("scene4");
     TkMn2SeqStartScene("scene17");
