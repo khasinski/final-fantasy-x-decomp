@@ -75,7 +75,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     u32 tag;
     Qword *bank;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000002;
@@ -129,7 +129,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
         ((Qword *)0x70000020)->d[1] = 6;
         ((Qword *)0x70000020)->d[0] = tex;
         tri = (Triangle *)(grp + 1);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceDmaSend(ch, (void *)0xF0000000U);
         if (grp->type == 2) {
             for (i = 0; i < grp->count; i++, tri++, part++) {
@@ -168,7 +168,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
                 if (++cnt < 20) {
                     continue;
                 }
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? bank : (Qword *)0x70002100;
@@ -187,7 +187,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
             drawn += cnt;
             p = info == 0 ? bank : (Qword *)0x70002100;
             cnt = 0;
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             pkt = p;
             p->q = 0;
@@ -195,6 +195,6 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
             p++;
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     return drawn;
 }

@@ -935,11 +935,11 @@ void HddKabe_LoadImage(s32 *a0, s32 *a1, s32 *a2)
     v += 4;
     FlushCache(0);
     sceGsExecLoadImage(sp, a0 + 4);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefLoadImage(sp, v, a0[0] / 64, 0x13, 0, 0, a0[0], a0[1]);
     FlushCache(0);
     sceGsExecLoadImage(sp, a0 + 0x104);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 typedef struct {
@@ -1051,7 +1051,7 @@ typedef union {
     ((ToDmaQword *)(pkt))->w[0] = ((qwc) - 1) | 0x10000000; \
     FlushCache(0); \
     sceDmaSend(ch, pkt); \
-    func_002DA610(0, 0); \
+    sceGsSyncPath(0, 0); \
 }
 
 void menu_list_draw(void)
@@ -1073,7 +1073,7 @@ void menu_list_draw(void)
     if (g_SaMenuLists != 0) {
         ent = (To16AC00Ent *)(g_SaMenuData + g_SaMenuLists[g_SaMenuCurList].off);
         count = g_SaMenuLists[g_SaMenuCurList].cnt;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         ch = sceDmaGetChan(2);
         for (i = 0; i < count; i++, ent++) {
             int textIndex;
@@ -1174,7 +1174,7 @@ void menu_list_draw(void)
                             HddKabe_FramePacket(pkt, x, y, mw, mh);
                             FlushCache(0);
                             sceDmaSend(ch, pkt);
-                            func_002DA610(0, 0);
+                            sceGsSyncPath(0, 0);
                         }
                         end = TOAddPktBaseMesFontLClutRGBA(pkt + 0x10, 7, g_MsgExpandBuf, x, y, 0, 0x80, 0x80, 0x80, 0x80);
                         SEND_MENU_PACKET(ch, pkt, end, qwc);
@@ -1201,7 +1201,7 @@ void menu_list_draw(void)
                     menu_list_drawShape(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                 }
                 break;
             case 1:
@@ -1209,7 +1209,7 @@ void menu_list_draw(void)
                     menu_list_drawShape(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                 }
                 break;
             case 3:
@@ -1249,14 +1249,14 @@ void menu_list_draw(void)
                 if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     switch (ent->b2A) {
                     case 0:
-                        if (D_0078E498.f8(1) != 0) {
+                        if (g_CdSys.f8(1) != 0) {
                             break;
                         }
-                        D_0078E498.f10(ent->h14);
-                        D_0078E498.readFile(ent->h16 + textIndex, g_HelpPictureBuf, 0, 0);
+                        g_CdSys.f10(ent->h14);
+                        g_CdSys.readFile(ent->h16 + textIndex, g_HelpPictureBuf, 0, 0);
                         ent->b2A = 1;
                     case 1:
-                        if (D_0078E498.f8(1) != 0) {
+                        if (g_CdSys.f8(1) != 0) {
                             break;
                         }
                         HddKabe_LoadImage((s32 *)g_HelpPictureBuf, &w, &h);
@@ -1267,7 +1267,7 @@ void menu_list_draw(void)
                         GsPkt_TexturedSprite(pkt, g_HddMenuTexVramBase + 4, g_HddMenuTexVramBase, x, y, ent->h08, ent->h0A);
                         FlushCache(0);
                         sceDmaSend(ch, pkt);
-                        func_002DA610(0, 0);
+                        sceGsSyncPath(0, 0);
                         break;
                     }
                 }
@@ -1345,7 +1345,7 @@ int SaMenu_loadSbinTextures(sptr arg0)
     int vram = g_SaMenuVramBase;
     int i;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     e = ents;
     for (i = 0; i < *(s32 *)(base + 4); i++, e++) {
         g_SaMenuTextures[i].s.w = e->s.w;
@@ -1355,7 +1355,7 @@ int SaMenu_loadSbinTextures(sptr arg0)
         vram += 4;
         FlushCache(0);
         sceGsExecLoadImage(sp, base + e->s.clutOff);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
     }
     e = ents;
     for (i = 0; i < *(s32 *)(base + 4); i++, e++) {
@@ -1387,7 +1387,7 @@ int SaMenu_loadSbinTextures(sptr arg0)
         sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
         FlushCache(0);
         sceGsExecLoadImage(sp, base + e->s.imgOff);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         vram += (s32)(w * h * e->s.bpp) / 2048;
     }
     return vram;
@@ -1559,8 +1559,8 @@ extern void (*g_SaMenuSetFuncTable[])(int, int);
 extern void (*g_SaMenuActionFuncTable[])(int);
 extern s32 g_SaMenuTextureHandle;
 extern u8 *dvd_hdd_copy_system_cnf_buff;
-extern s32 D_0057CB88;
-extern s32 D_0057CB8C;
+extern s32 g_HddWallNextProgress;
+extern s32 g_HddWallFrameIndex;
 extern s32 g_HddProgressFrame;
 void TOMenuClearControlPadBuff(void);
 struct FtcHdr;
@@ -1636,18 +1636,18 @@ void sa_menu_start(u32 arg0)
     } else {
         _to_g_HddMenuEnterFunc.w1C = 3;
     }
-    D_0078E498.f10(_to_g_HddMenuEnterFunc.w1C);
-    size = D_0078E498.f14(_to_g_HddMenuEnterFunc.w18);
+    g_CdSys.f10(_to_g_HddMenuEnterFunc.w1C);
+    size = g_CdSys.f14(_to_g_HddMenuEnterFunc.w18);
     g_SaMenuTexBuf = HelpMem_Get(0, size);
-    D_0078E498.readFile(_to_g_HddMenuEnterFunc.w18, (void *)g_SaMenuTexBuf, 0, 0);
-    D_0078E498.f8(0);
+    g_CdSys.readFile(_to_g_HddMenuEnterFunc.w18, (void *)g_SaMenuTexBuf, 0, 0);
+    g_CdSys.f8(0);
     _to_g_HddMenuEnterFunc.w24 = g_SaMenuTextureHandle = SaMenu_loadSbinTextures(g_SaMenuTexBuf);
     HelpMem_Free(size);
     g_SaMenuTexBuf = 0;
 
-    g_SaMenuFtcBuf = HelpMem_Get(1, D_0078E498.f14(0x12));
-    D_0078E498.readFile(0x12, (void *)g_SaMenuFtcBuf, 0, 0);
-    D_0078E498.f8(0);
+    g_SaMenuFtcBuf = HelpMem_Get(1, g_CdSys.f14(0x12));
+    g_CdSys.readFile(0x12, (void *)g_SaMenuFtcBuf, 0, 0);
+    g_CdSys.f8(0);
     TOFTCTransfer((struct FtcHdr *)g_SaMenuFtcBuf);
 
     {
@@ -1670,43 +1670,43 @@ void sa_menu_start(u32 arg0)
     g_HddSystemCnfSize = 0;
     if (arg0 == 4) {
         g_HddProgressFrame = -1;
-        D_0057CB88 = 0;
-        D_0057CB8C = 0;
-        size = ((int (*)(int))((sptr *)&D_0078E498)[5])(0xF);
+        g_HddWallNextProgress = 0;
+        g_HddWallFrameIndex = 0;
+        size = ((int (*)(int))((sptr *)&g_CdSys)[5])(0xF);
         g_HddResourceSize = size;
         g_HddResourceData = (void *)HelpMem_Get(1, size);
-        D_0078E498.readFile(0xF, g_HddResourceData, 0, 0);
-        D_0078E498.f8(0);
+        g_CdSys.readFile(0xF, g_HddResourceData, 0, 0);
+        g_CdSys.f8(0);
 
-        g_HddProgressPicData = (u8 *)HelpMem_Get(1, D_0078E498.f14(0x10));
-        D_0078E498.readFile(0x10, g_HddProgressPicData, 0, 0);
-        D_0078E498.f8(0);
+        g_HddProgressPicData = (u8 *)HelpMem_Get(1, g_CdSys.f14(0x10));
+        g_CdSys.readFile(0x10, g_HddProgressPicData, 0, 0);
+        g_CdSys.f8(0);
 
-        g_HddWallPicData = (u8 *)HelpMem_Get(1, D_0078E498.f14(0x11));
-        D_0078E498.readFile(0x11, g_HddWallPicData, 0, 0);
-        D_0078E498.f8(0);
+        g_HddWallPicData = (u8 *)HelpMem_Get(1, g_CdSys.f14(0x11));
+        g_CdSys.readFile(0x11, g_HddWallPicData, 0, 0);
+        g_CdSys.f8(0);
 
-        D_0078E498.f10(1);
-        size = D_0078E498.f14(0xD);
+        g_CdSys.f10(1);
+        size = g_CdSys.f14(0xD);
         dvd_hdd_copy_system_cnf_buff = (u8 *)HelpMem_Get(1, size + 4);
         g_HddSystemCnfSize = size;
         dvd_hdd_copy_system_cnf_buff[0] = 0;
-        D_0078E498.readFile(0xD, dvd_hdd_copy_system_cnf_buff, 0, 0);
-        D_0078E498.f8(0);
+        g_CdSys.readFile(0xD, dvd_hdd_copy_system_cnf_buff, 0, 0);
+        g_CdSys.f8(0);
         dvd_hdd_copy_system_cnf_buff[g_HddSystemCnfSize] = 0;
-        D_0078E498.f10(_to_g_HddMenuEnterFunc.w1C);
+        g_CdSys.f10(_to_g_HddMenuEnterFunc.w1C);
     } else {
-        g_KernelSlotRecords = (KernelSlotRecord *)HelpMem_Get(1, D_0078E498.f14(0));
-        D_0078E498.readFile(0, g_KernelSlotRecords, 0, 0);
-        D_0078E498.f8(0);
+        g_KernelSlotRecords = (KernelSlotRecord *)HelpMem_Get(1, g_CdSys.f14(0));
+        g_CdSys.readFile(0, g_KernelSlotRecords, 0, 0);
+        g_CdSys.f8(0);
     }
     {
-        sptr p = HelpMem_Get(1, D_0078E498.f14(_to_g_HddMenuEnterFunc.w14));
+        sptr p = HelpMem_Get(1, g_CdSys.f14(_to_g_HddMenuEnterFunc.w14));
         int id = _to_g_HddMenuEnterFunc.w14;
         g_SaMenuData = p;
-        D_0078E498.readFile(id, (void *)p, 0, 0);
+        g_CdSys.readFile(id, (void *)p, 0, 0);
     }
-    D_0078E498.f8(0);
+    g_CdSys.f8(0);
     g_HelpPictureBuf = (u8 *)HelpMem_Get(1, 0x42000);
     SetFileTables();
     if (arg0 == 4) {

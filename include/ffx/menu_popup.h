@@ -21,8 +21,8 @@ void TOMenuExecLayerHandle(int a, int b, int c);
 
 /* ASCII 0x20..0x7A -> 2-byte game charset table at 0x003248C0 ({prefix, code}; prefix 0 = one byte).
  * splat split the data at 0x003248C1, so the table is reached through that label. DEBT(CAST) */
-extern u8 D_003248C1[];
-#define U3_CHARMAP ((u8 (*)[2])(D_003248C1 - 1))
+extern u8 g_TOAsciiFontCodeTableByte1[];
+#define U3_CHARMAP ((u8 (*)[2])(g_TOAsciiFontCodeTableByte1 - 1))
 
 extern BattleCommand g_TOBtlPendingCommand;
 extern s16 g_TOBtlActiveChrIdx;

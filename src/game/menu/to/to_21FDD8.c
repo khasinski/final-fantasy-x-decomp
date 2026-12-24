@@ -9,10 +9,10 @@
 void TOMenuInit(void)
 {
     g_TOMenuOpenFlag = 0;
-    D_00323954 = 0;
+    g_TkMenuTutoActive = 0;
     g_TOMenuOpenParam = 0;
-    D_00692C00.count = 0;
-    D_00692C20.count = 0;
+    g_TOMenuQueueA.count = 0;
+    g_TOMenuQueueB.count = 0;
     TOMenuClearControlPadBuff();
 }
 
@@ -54,7 +54,7 @@ void TODrawMenu(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOClosePktbuff();
     TODrawKick();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     TOInitAddPkt();
 }
 
@@ -65,7 +65,7 @@ void TOInitMenuGraph(void) {
 
 void TOSwapMenuDrawBuff(void)
 {
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     TkSyncV(0);
     FlushCache(0);
     sceGsSwapDBuffDc(g_TOMenuDBuffDc, g_TOMenuDrawBuffIdx);
@@ -74,72 +74,72 @@ void TOSwapMenuDrawBuff(void)
 
 void TOMenuGetPadStatus(void)
 {
-    u16 prev = D_003238D0.stickHold;
+    u16 prev = toPad.stickHold;
     int i;
 
-    D_003238D0.hold = 0;
-    D_003238D0.trigger = 0;
-    D_003238D0.repeat = 0;
-    D_003238D0.stickHold = 0;
-    D_003238D0.stickTrigger = 0;
-    D_003238D0.stickRepeat = 0;
+    toPad.hold = 0;
+    toPad.trigger = 0;
+    toPad.repeat = 0;
+    toPad.stickHold = 0;
+    toPad.stickTrigger = 0;
+    toPad.stickRepeat = 0;
     if (TkMenuGetDummyControlerFlag() == 1) {
         TkMenuFlushDummyControler();
     }
     if (TkMenuGetDummyControlerFlag() == 1) {
-        D_003238D0.hold = TkMenuGetDummyControler();
-        D_003238D0.hold2 = TkMenuGetDummyControler();
-        D_003238D0.trigger = TkMenuGetDummyControlerT();
-        D_003238D0.trigger2 = TkMenuGetDummyControlerT();
-        D_003238D0.repeat = TkMenuGetDummyControlerR();
-        D_003238D0.repeat2 = TkMenuGetDummyControlerR();
-        D_003238D0.leftX = TOMenuGetDummyAnalogControler(2);
-        D_003238D0.leftY = TOMenuGetDummyAnalogControler(3);
+        toPad.hold = TkMenuGetDummyControler();
+        toPad.hold2 = TkMenuGetDummyControler();
+        toPad.trigger = TkMenuGetDummyControlerT();
+        toPad.trigger2 = TkMenuGetDummyControlerT();
+        toPad.repeat = TkMenuGetDummyControlerR();
+        toPad.repeat2 = TkMenuGetDummyControlerR();
+        toPad.leftX = TOMenuGetDummyAnalogControler(2);
+        toPad.leftY = TOMenuGetDummyAnalogControler(3);
     } else {
-        D_003238D0.hold = TkGetControlerHist(0, 0, 0);
-        D_003238D0.trigger = TkGetControlerTrigHist(0, 0, 0);
-        D_003238D0.repeat = TkGetControlerReptHist(0, 0, 0);
-        D_003238D0.hold2 = TkGetControlerHist(0, 0, 0);
-        D_003238D0.hold2 |= TkGetControlerHist(0, 0, -1);
-        D_003238D0.trigger2 = TkGetControlerTrigHist(0, 0, 0);
-        D_003238D0.trigger2 |= TkGetControlerTrigHist(0, 0, -1);
-        D_003238D0.repeat2 = TkGetControlerReptHist(0, 0, 0);
-        D_003238D0.repeat2 |= TkGetControlerReptHist(0, 0, -1);
-        D_003238D0.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
-        D_003238D0.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
-        D_003238D0.stickHold = D_003238D0.hold & 0xFFF;
-        if (D_003238D0.leftY < 0x18) {
-            D_003238D0.stickHold |= 0x1000;
+        toPad.hold = TkGetControlerHist(0, 0, 0);
+        toPad.trigger = TkGetControlerTrigHist(0, 0, 0);
+        toPad.repeat = TkGetControlerReptHist(0, 0, 0);
+        toPad.hold2 = TkGetControlerHist(0, 0, 0);
+        toPad.hold2 |= TkGetControlerHist(0, 0, -1);
+        toPad.trigger2 = TkGetControlerTrigHist(0, 0, 0);
+        toPad.trigger2 |= TkGetControlerTrigHist(0, 0, -1);
+        toPad.repeat2 = TkGetControlerReptHist(0, 0, 0);
+        toPad.repeat2 |= TkGetControlerReptHist(0, 0, -1);
+        toPad.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
+        toPad.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
+        toPad.stickHold = toPad.hold & 0xFFF;
+        if (toPad.leftY < 0x18) {
+            toPad.stickHold |= 0x1000;
         }
-        if (D_003238D0.leftY >= 0xE9) {
-            D_003238D0.stickHold |= 0x4000;
+        if (toPad.leftY >= 0xE9) {
+            toPad.stickHold |= 0x4000;
         }
-        if (D_003238D0.leftX < 0x18) {
-            D_003238D0.stickHold |= 0x8000;
+        if (toPad.leftX < 0x18) {
+            toPad.stickHold |= 0x8000;
         }
-        if (D_003238D0.leftX >= 0xE9) {
-            D_003238D0.stickHold |= 0x2000;
+        if (toPad.leftX >= 0xE9) {
+            toPad.stickHold |= 0x2000;
         }
-        D_003238D0.stickTrigger = D_003238D0.stickHold & (prev ^ D_003238D0.stickHold);
+        toPad.stickTrigger = toPad.stickHold & (prev ^ toPad.stickHold);
         for (i = 0; i < 16; i++) {
             u16 bit = 1 << i;
 
             if (bit == 0x800 || bit == 0x100) {
                 continue;
             }
-            if (D_003238D0.stickTrigger & bit) {
-                if (D_003238D0.repeatTimer[i] == 0) {
-                    D_003238D0.stickRepeat |= bit;
+            if (toPad.stickTrigger & bit) {
+                if (toPad.repeatTimer[i] == 0) {
+                    toPad.stickRepeat |= bit;
                 }
             } else {
-                D_003238D0.repeatTimer[i]++;
+                toPad.repeatTimer[i]++;
             }
-            if ((D_003238D0.stickHold & bit) == 0) {
-                D_003238D0.repeatTimer[i] = 0;
+            if ((toPad.stickHold & bit) == 0) {
+                toPad.repeatTimer[i] = 0;
             }
-            if (D_003238D0.repeatTimer[i] == 14) {
-                D_003238D0.stickRepeat |= bit;
-                D_003238D0.repeatTimer[i] = 9;
+            if (toPad.repeatTimer[i] == 14) {
+                toPad.stickRepeat |= bit;
+                toPad.repeatTimer[i] = 9;
             }
         }
     }
@@ -147,11 +147,11 @@ void TOMenuGetPadStatus(void)
 
 void TOMenuClearControlPadBuff(void)
 {
-    memset(&D_003238D0, 0, 0x40);
-    D_003238D0.leftX = 0x80;
-    D_003238D0.leftY = 0x80;
-    D_003238D0.b20 = 0x80;
-    D_003238D0.b21 = 0x80;
+    memset(&toPad, 0, 0x40);
+    toPad.leftX = 0x80;
+    toPad.leftY = 0x80;
+    toPad.b20 = 0x80;
+    toPad.b21 = 0x80;
 }
 
 u16 TOMenuGetControlPad(void)
@@ -159,10 +159,10 @@ u16 TOMenuGetControlPad(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadHold;
     }
-    if (D_003238D0.hold & 0xF000) {
-        return D_003238D0.hold;
+    if (toPad.hold & 0xF000) {
+        return toPad.hold;
     }
-    return D_003238D0.stickHold;
+    return toPad.stickHold;
 }
 
 u16 TOMenuGetControlPadTrg(void)
@@ -170,10 +170,10 @@ u16 TOMenuGetControlPadTrg(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadTrigger;
     }
-    if (D_003238D0.hold & 0xF000) {
-        return D_003238D0.trigger;
+    if (toPad.hold & 0xF000) {
+        return toPad.trigger;
     }
-    return D_003238D0.stickTrigger;
+    return toPad.stickTrigger;
 }
 
 u16 TOMenuGetControlPadRep(void)
@@ -181,10 +181,10 @@ u16 TOMenuGetControlPadRep(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadRepeat;
     }
-    if (D_003238D0.hold & 0xF000) {
-        return D_003238D0.repeat;
+    if (toPad.hold & 0xF000) {
+        return toPad.repeat;
     }
-    return D_003238D0.stickRepeat;
+    return toPad.stickRepeat;
 }
 
 u16 TOMenuGetSimpleControlPad(void)
@@ -234,11 +234,11 @@ void TODrawMenuEnvOnly(void)
 
 void TOGetMainMenuDataP(void)
 {
-    if (D_003238D0.trigger & 0x40) {
+    if (toPad.trigger & 0x40) {
         g_TOMenuOpenParam = 0;
         SndPlayClick(4);
     }
-    if (D_003238D0.trigger & 1) {
+    if (toPad.trigger & 1) {
         SndPlayClick(1);
         D_00692C3C = 1;
         TOInitMessageWindow(7);
@@ -259,7 +259,7 @@ void TODrawMenuBack(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOClosePktbuff();
     TODrawKick();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void TODrawMenuMode6Nop(void) {
@@ -311,22 +311,22 @@ void TOMenuToggleOpenParamHigh(s32 v)
 
 int TOMenuQueuePushA(int a, int b)
 {
-    if (D_00692C00.count >= 4) {
+    if (g_TOMenuQueueA.count >= 4) {
         return 0;
     }
-    D_00692C00.h[D_00692C00.count] = b;
-    D_00692C00.w[D_00692C00.count] = a;
-    D_00692C00.count++;
+    g_TOMenuQueueA.h[g_TOMenuQueueA.count] = b;
+    g_TOMenuQueueA.w[g_TOMenuQueueA.count] = a;
+    g_TOMenuQueueA.count++;
     return 1;
 }
 
 int TOMenuQueuePushB(int a, int b)
 {
-    if (D_00692C20.count >= 4) {
+    if (g_TOMenuQueueB.count >= 4) {
         return 0;
     }
-    D_00692C20.h[D_00692C20.count] = b;
-    D_00692C20.w[D_00692C20.count] = a;
-    D_00692C20.count++;
+    g_TOMenuQueueB.h[g_TOMenuQueueB.count] = b;
+    g_TOMenuQueueB.w[g_TOMenuQueueB.count] = a;
+    g_TOMenuQueueB.count++;
     return 1;
 }

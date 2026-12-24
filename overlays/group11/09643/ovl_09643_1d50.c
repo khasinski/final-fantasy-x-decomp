@@ -15,7 +15,7 @@ void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void model_trail_draw(void *a0, void *a1, void *a2);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
-void func_0029A878(void);
+void op_et_notice3_origin_off(void);
 void effect_color_flash_start(void *a0, int a1);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
@@ -57,7 +57,7 @@ void bahamut_summon_pause_chr_effects(void)
 {
     op_et_tex_load_triger(0);
     MsPauseChrEffectAll(0);
-    func_0029A878();
+    op_et_notice3_origin_off();
 }
 
 void bahamut_summon_short_intro_trails_start(void)

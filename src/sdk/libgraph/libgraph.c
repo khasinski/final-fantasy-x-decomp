@@ -431,7 +431,7 @@ static inline int gs_sync_path_timeout(char *msg)
 }
 
 /* sceGsSyncPath: wait for (mode 0) or report (mode != 0) the PATH1/2/3 transfers */
-int func_002DA610(int mode, int timeout)
+int sceGsSyncPath(int mode, int timeout)
 {
     u32 cnt = 0;
     u32 st;

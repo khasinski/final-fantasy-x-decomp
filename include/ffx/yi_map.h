@@ -15,7 +15,7 @@ extern sceCdRMode g_MovieCdModeTable; /* read mode of the movie stream */
 
 extern struct MovWork *g_MovieDecodeWork;
 
-extern u8 D_0030DE25;
+extern u8 g_CdDiskOpenCheck;
 
 extern u8 *g_CdReadBuffer;
 
@@ -23,11 +23,11 @@ extern s8 g_CdReadErrDisp;
 
 extern char g_CdMediaNameDvdFile[]; /* "DVD FILE" */
 
-extern u8 D_0030DE41;
+extern u8 g_CdHddAvailable;
 
-extern int D_0030DE44;
+extern int g_CdInitStandbyFlag;
 
-extern s8 D_0030DE50;
+extern s8 g_HddErr;
 
 extern s8 g_HddMounted;
 
@@ -354,7 +354,7 @@ extern int g_MsCameraPriorityMask;
 
 extern sptr g_MovieWorkBase;
 
-extern int D_00307F2C;
+extern int g_SgFrameCount;
 
 extern float g_RcbgWorldMatrix[16];
 
@@ -382,9 +382,9 @@ extern char g_CdAssertDvdModeOnlyPcLoad[]; /* assert text "PCload  DVD MODE ONLY
 
 extern u8 g_SaReadBuf[0x4000]; /* stack for the completion callback, see sa_read_callback */
 
-extern int D_0030D414;
+extern int g_MovieDebugUpdateMode;
 
-extern u8 *D_0030DDF0;
+extern u8 *g_MovieStrWork;
 
 extern int g_HddInstallBusy;
 
@@ -422,9 +422,9 @@ typedef struct HddHead {
     u8 pad_11[7];
 } HddHead;
 
-extern TexAnimSlot D_0078D898[64];
+extern TexAnimSlot g_TexAnimSlots[64];
 
-extern HddHead D_00597490[];
+extern HddHead g_HddHeads[];
 
 extern s8 g_HddInstallInfo;
 
@@ -462,7 +462,7 @@ extern s8 g_SaMenuMoveAllowed;
 
 extern u16 g_SaMenuPadRep;
 
-extern u8 D_005661F4;
+extern u8 g_HddMode;
 
 void yiRender_destroy(YiRenderWork *s);
 
@@ -473,7 +473,7 @@ void yiRender_resetobj(YiRenderWork *s);
 extern u8 g_YiImageEmptyName;
 
 
-/* The work of the movie player in movie_str.c: g_MovieWork, D_0030DDF0. Not all members are known. (MovieWork belongs
+/* The work of the movie player in movie_str.c: g_MovieWork, g_MovieStrWork. Not all members are known. (MovieWork belongs
  * to the movies played from memory.) */
 typedef struct MovieStrWork {
     u8 pad_00000[0x10100];

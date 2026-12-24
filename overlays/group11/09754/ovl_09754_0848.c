@@ -12,7 +12,7 @@ void opus_ovl_init_no_vram_clear(OvlR6Obj *o)
     int i;
 
     if (g_OpDebugMode != 0) {
-        V6DebugState *hw = &D_2008250;
+        V6DebugState *hw = &g_OpDebugControls;
 
         if (hw->h40 & 0x10) {
             s16 saved = hw->h40;

@@ -75,7 +75,7 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
     p->d[1] = 6;
     p++;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
@@ -152,7 +152,7 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
                     if (++cnt >= 20) {
-                        func_002DA610(0, 0);
+                        sceGsSyncPath(0, 0);
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
@@ -168,7 +168,7 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
                 pkt->q = 0;
                 pkt->w[0] = (cnt * 10) | 0x70000000;
                 cnt = 0;
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
@@ -179,5 +179,5 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
             }
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

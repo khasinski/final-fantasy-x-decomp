@@ -26,7 +26,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     }
 
     effect_framebuffer_restore();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -48,7 +48,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     {
         s32 d = 10;
@@ -90,7 +90,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     }
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     {
         s32 d = 10;
@@ -209,7 +209,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     }
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -226,10 +226,10 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     if (g_limit_window_visible == 1) {
         TOBtlDrawWakkaLimitWindow();
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
     }
 }

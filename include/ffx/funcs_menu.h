@@ -409,7 +409,7 @@ int TOBtlOpenSimpleHelpMes(int index, u8 *text);
 void _TOBtlGetTargetPad(BattleMenuWindow *arg);
 int TkMenuGetDummyControlerFlag(void);
 int TOMenuGetDummyAnalogControler(int a);
-int func_002DA610(int mode, int timeout); /* sceGsSyncPath, src/sdk/libgraph/libgraph.c */
+int sceGsSyncPath(int mode, int timeout); /* sceGsSyncPath, src/sdk/libgraph/libgraph.c */
 
 /* ---- functions of the w7 chunks, 0x223DC0-0x24DA50 ---- */
 int BtlEnd_InParty(int v);
@@ -429,7 +429,7 @@ int Menu_RowSlideOffset(int a0, int a1);
 int Menu_Scale32(int a0, int a1);
 void TkMn2RefreshList(int a0);
 void TkMn2BuildItemList_thunk(int a0, sptr a1);
-int func_002429E0(int unused); /* no return value */
+int TkMenuSetPlayerSwitchEnabled(int unused); /* no return value */
 int TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d); /* no return value */
 u8 TkMn2GetOverDriveId(int idx);
 void TkMn2SetOverDriveId(int idx, int v);
@@ -702,12 +702,12 @@ void MenuMain_SaveVram7Blocks(void);
 void MenuMain_RestoreVram(void);
 void MenuMain_RestoreVram7Blocks(void);
 void TkMenuRefreshPartyList(void);
-void func_00245450(void);
+void AtelInitTotalMenuHookStub(void);
 u32 func_00245458(void);
 u32 func_00245468(void);
 SgDBuffDc *TOMenuGetDBuffDC(int *p);
 int TOMenuGetFirstReadEndFlag(void);
-u32 func_002454C0(void);
+u32 TkMenuGetSaveFileBuffer(void);
 void TODrawPlainTextDefault(u8 *name, int x, int y);
 int TkMenuDraw1612Width(u8 *s);
 int TkMenuDraw1208Width(u8 *s);
@@ -715,7 +715,7 @@ int TkMenuDraw1612WidthHeight(u8 *text, int font);
 void TkMenuDrawScissorClear(void);
 void func_00245CF8(void);
 void TkMenuDrawBarCaps_thunk(int a0, int a1, int a2);
-void func_00246218(int a0, int a1, int a2);
+void TkMenuDrawBarCaps_thunk2(int a0, int a1, int a2);
 void TkMenuDrawSp30(int a0, int a1, int a2);
 void func_00246228(void);
 void TkMenuDrawSp3R0(int a0, int a1, int a2); /* ignores a2, like TkMenuDrawSp30 */

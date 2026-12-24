@@ -139,7 +139,7 @@ void Sg_MemClearStr(void *p);
 void Sg_MemErrMCB(R0Blk *blk, char *msg, int c);
 
 /* c_101B70: character pool setup */
-ChrSlotData *func_00100178(int i, int a, int b);
+ChrSlotData *Ch_ModelGetData(int i, int a, int b);
 extern u8 g_ChrWorkLabel[];
 void Ch_Allocate_InitAll(int n);
 void ChN_DisposeSystemMGRP(int, int);

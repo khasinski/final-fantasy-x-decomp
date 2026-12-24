@@ -6,7 +6,7 @@ void SHARED_FN(OvlR6Obj *o)
 
     op_vram_clear(0x3400, 0x800);
     if (g_OpDebugMode != 0) {
-        V6DebugState *hw = &D_2008250;
+        V6DebugState *hw = &g_OpDebugControls;
 
         if (hw->h40 & 0x10) {
             s16 saved = hw->h40;

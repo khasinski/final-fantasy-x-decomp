@@ -1,5 +1,5 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
-#define D_005661F4 _hdr_D_005661F4
+#define g_HddMode _hdr_D_005661F4
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
@@ -11,12 +11,12 @@
 #include "ffx/chr_menu_ext.h"
 #include "ffx/globals.h"
 #include "vu0.h"
-#undef D_005661F4
+#undef g_HddMode
 
 extern s8 g_CdBGRequest; /* DEBT(TYPE): HDD polling uses a signed, nonvolatile view of the decode flag. */
 int hdd_ReadModuleFiles(void);
 
-extern s8 D_005661F4;
+extern s8 g_HddMode;
 extern s8 g_CdFatLoadedFromHdd;
 extern u8 *g_HddCopyBuf0;
 extern int g_HddFreeSpaceError;
@@ -38,9 +38,9 @@ extern s32 g_CdReadFuncsMode;
 extern char g_HddProductPassPathFmt[];
 extern char g_HddFileCheckInMsg[];
 extern char g_HddFileCheckOutMsg[];
-extern s32 *D_0057CB84 __asm__("g_CdDecodeWork+4");
-extern s32 D_0057CB88 __asm__("g_CdDecodeWork+8");
-extern s32 D_0057CB8C __asm__("g_CdDecodeWork+12");
+extern s32 *g_HddModuleSectorCounts __asm__("g_CdDecodeWork+4");
+extern s32 g_HddWallNextProgress __asm__("g_CdDecodeWork+8");
+extern s32 g_HddWallFrameIndex __asm__("g_CdDecodeWork+12");
 extern int g_HddProgressFrame;
 s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
 int hdd_ins_check(HddInstallEntry *out);
@@ -58,38 +58,38 @@ void TkyiAssert(const char *msg)
 }
 
 int get_hdd_err(void) {
-    return D_0030DE50;
+    return g_HddErr;
 }
 
 void set_hdd_err(s8 v) {
-    D_0030DE50 = v;
+    g_HddErr = v;
 }
 
 void hdd_head_reset(void) {
     int i;
 
     for (i = 0; i < 51; i++) {
-        D_00597490[i].lba = 0;
-        D_00597490[i].size = 0;
-        D_00597490[i].rmode = 1;
+        g_HddHeads[i].lba = 0;
+        g_HddHeads[i].size = 0;
+        g_HddHeads[i].rmode = 1;
     }
 }
 
 void hdd_rmode_set(int i, int v) {
-    HddHead *r = &D_00597490[i];
+    HddHead *r = &g_HddHeads[i];
 
     r->rmode = v;
 }
 
 int hdd_rmode_get(int i) {
-    HddHead *r = &D_00597490[i];
+    HddHead *r = &g_HddHeads[i];
 
     return r->rmode;
 }
 
 s64 hdd_head_sectors(s32 arg0) {
     s64 m1 = -1;
-    s64 v = D_00597490[arg0].size;
+    s64 v = g_HddHeads[arg0].size;
     s64 v2 = v + 0x7FF;
     if (m1 < v) {
         v2 = v;
@@ -101,14 +101,14 @@ int hdd_head_init(void)
 {
     int i;
     u8 *cfg = TkGetFFXCofingAdrs() + 0x11;
-    HddHead *r = D_00597490;
+    HddHead *r = g_HddHeads;
 
     for (i = 0; i < 50; i++, r++) {
         int bit = cfg[i / 8] & (1 << (i & 7));
         hdd_rmode_set(i, bit == 0);
-        r->size = (s64)D_0057CB84[i] << 11;
-        D_0078E498.f10(i);
-        r->lba = (u32)D_0078E498.f04(0);
+        r->size = (s64)g_HddModuleSectorCounts[i] << 11;
+        g_CdSys.f10(i);
+        r->lba = (u32)g_CdSys.f04(0);
     }
     g_HddHeadCount = 50;
     return 0;
@@ -118,7 +118,7 @@ void Thunk_hdd_ReadModuleFiles(void) {
     hdd_ReadModuleFiles();
 }
 
-void func_001660B8(void) {
+void hdd_IopInitHookStub(void) {
 }
 
 void hdd_set_pass_names_x(void)
@@ -176,7 +176,7 @@ char *get_hdd_name(int a) {
 
 int hdd_module_file_sector_rel(int i, int offset)
 {
-    return cd_module_file_sector(i, offset) - (int)D_00597490[i].lba;
+    return cd_module_file_sector(i, offset) - (int)g_HddHeads[i].lba;
 }
 
 void hdd_ModeToString(int v)
@@ -265,13 +265,13 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     int fd;
     s64 r;
 
-    if (D_00597490[i].size == 0) {
+    if (g_HddHeads[i].size == 0) {
         return 0;
     }
     path = get_hdd_name(i);
-    offset = ((u64)sector - D_00597490[i].lba) << 11;
+    offset = ((u64)sector - g_HddHeads[i].lba) << 11;
     fd = sceOpen(path, 0x8001);
-    D_0078E498.fd5C = fd;
+    g_CdSys.fd5C = fd;
     if (fd < 0) {
         BREAK();
     }
@@ -285,17 +285,17 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     if (r < 0) {
         BREAK();
     }
-    while (sceIoctl(D_0078E498.fd5C, 1, &busy), busy != 0) {
+    while (sceIoctl(g_CdSys.fd5C, 1, &busy), busy != 0) {
         task_wait(1);
     }
-    if (sceRead(D_0078E498.fd5C, (char *)buf, size) < 0) {
-        D_0030DE50 = 1;
+    if (sceRead(g_CdSys.fd5C, (char *)buf, size) < 0) {
+        g_HddErr = 1;
     }
-    while (sceIoctl(D_0078E498.fd5C, 1, &busy), busy != 0) {
+    while (sceIoctl(g_CdSys.fd5C, 1, &busy), busy != 0) {
         task_wait(1);
     }
-    sceClose(D_0078E498.fd5C);
-    D_0078E498.fd5C = -1;
+    sceClose(g_CdSys.fd5C);
+    g_CdSys.fd5C = -1;
     return 0;
 }
 
@@ -304,11 +304,11 @@ int hd_file_read_th(u32 sector, u8 *buf, int size, int i)
     int j;
     char *path;
 
-    if (D_00597490[i].size == 0) {
+    if (g_HddHeads[i].size == 0) {
         return 0;
     }
     path = get_hdd_name(i);
-    g_HddReadReqOffset = (sector - D_00597490[i].lba) << 11;
+    g_HddReadReqOffset = (sector - g_HddHeads[i].lba) << 11;
     j = 0;
     g_HddReadReqPath[0] = path[0];
     while (path[j] != 0) {
@@ -360,9 +360,9 @@ void hd_file_read_th_main(void)
     s64 r;
 
     fd = sceOpen(path, 1);
-    D_0078E498.fd5C = fd;
+    g_CdSys.fd5C = fd;
     if (fd < 0) {
-        D_0030DE50 = 1;
+        g_HddErr = 1;
         return;
     }
     if (offset > 0x7FFFFFFF) {
@@ -372,16 +372,16 @@ void hd_file_read_th_main(void)
     } else {
         r = sceLseek(fd, offset, 0);
     }
-    if (r < 0 || sceRead(D_0078E498.fd5C, (char *)buf, size) < 0) {
-        D_0030DE50 = 1;
+    if (r < 0 || sceRead(g_CdSys.fd5C, (char *)buf, size) < 0) {
+        g_HddErr = 1;
     }
-    sceClose(D_0078E498.fd5C);
-    D_0078E498.fd5C = -1;
+    sceClose(g_CdSys.fd5C);
+    g_CdSys.fd5C = -1;
 }
 
 int hd_file_read_no_wait(int unused, char *buf, int size, int i, int fd)
 {
-    if (D_00597490[i].size == 0) {
+    if (g_HddHeads[i].size == 0) {
         return 0;
     }
     sceRead(fd, buf, size);
@@ -394,11 +394,11 @@ int movie_hdd_file_open(int i, u64 sector) {
     char *path;
     s64 offset;
 
-    if (D_00597490[i].size == 0) {
+    if (g_HddHeads[i].size == 0) {
         return -1;
     }
     path = get_hdd_name(i);
-    offset = (sector - D_00597490[i].lba) << 11;
+    offset = (sector - g_HddHeads[i].lba) << 11;
     fd = sceOpen(path, 0x8001);
     if (fd < 0) {
         BREAK();
@@ -651,7 +651,7 @@ char *GetSaveProductCode(void)
 
 void hdd_DvdReadThreadMain(void)
 {
-    SysVt *ops = &D_0078E498;
+    SysVt *ops = &g_CdSys;
 
     while (1) {
         while (g_HddDvdReadCmd == 0) {
@@ -660,13 +660,13 @@ void hdd_DvdReadThreadMain(void)
         switch (g_HddDvdReadCmd) {
         case 1:
             ops->readSectors(g_HddCopyLsn, g_HddCopyBuf0, g_HddCopySectors, 0, 0);
-            while (D_0078E498.f8(1) != 0) {
+            while (g_CdSys.f8(1) != 0) {
                 task_wait(1);
             }
             break;
         case 2:
             ops->readSectors(ops->groupSectorOf(1, 1), g_HddCopyBuf0, 0x800, 0, 0);
-            while (D_0078E498.f8(1) != 0) {
+            while (g_CdSys.f8(1) != 0) {
                 task_wait(1);
             }
             break;
@@ -678,7 +678,7 @@ void hdd_DvdReadThreadMain(void)
 
 extern u8 *g_HddCopyBuf1;
 extern void *dvd_hdd_copy_system_cnf_buff;
-extern HddHead _D_00597498[] __asm__("D_00597490+8");
+extern HddHead _D_00597498[] __asm__("g_HddHeads+8");
 
 int hdd_CopyDvdFiles(void)
 {
@@ -708,7 +708,7 @@ int hdd_CopyDvdFiles(void)
     n = g_HddHeadCount;
     for (i = 0; i < n; i++) {
         if (hdd_rmode_get(i) != 0) {
-            g_HddInstallTotal += D_00597490[i].size;
+            g_HddInstallTotal += g_HddHeads[i].size;
         }
     }
     if (0) {
@@ -903,7 +903,7 @@ int hdd_CopyDvdFiles(void)
         {
             int k24 = stride;
             off = i * k24;
-            rec_base = D_00597490;
+            rec_base = g_HddHeads;
             rem = *(s64 *)((u8 *)_D_00597498 + off);
         }
         if (rem == 0 || hdd_rmode_get(i) == 0) {
@@ -925,7 +925,7 @@ int hdd_InstalledMb(int unused)
 
     for (i = 0; i < n; i++) {
         if (hdd_rmode_get(i)) {
-            total += (u32)D_00597490[i].size;
+            total += (u32)g_HddHeads[i].size;
         }
     }
     return ((total >> 20) + 0xFF & 0x1F80) + 0x80;
@@ -939,7 +939,7 @@ int hdd_InstalledMb2(void)
 
     for (i = 0; i < n; i++) {
         if (hdd_rmode_get(i)) {
-            total += (u32)D_00597490[i].size;
+            total += (u32)g_HddHeads[i].size;
         }
     }
     return ((total >> 20) + 0xFF & 0x1F80) + 0x100;
@@ -1028,11 +1028,11 @@ void hdd_install_init(int unused)
 {
     int r;
 
-    g_HddInstallSavedHddMode = D_005661F4;
+    g_HddInstallSavedHddMode = g_HddMode;
     g_HddInstallState = 0;
     g_HddInstallTotal = 0;
     g_HddInstallDone = 0;
-    D_005661F4 = 0;
+    g_HddMode = 0;
     g_HddInstallError = 0;
     r = hdd_format_check();
     switch (((r < 0) ? -r : r) & 0xF) {
@@ -1051,7 +1051,7 @@ void hdd_install_init(int unused)
         g_HddInstallError = 3;
         break;
     }
-    D_005661F4 = g_HddInstallSavedHddMode;
+    g_HddMode = g_HddInstallSavedHddMode;
 }
 
 int hdd_install_error_get(void) {
@@ -1098,7 +1098,7 @@ int hdd_VerifyFiles(void)
 
     TkyiAssert(g_HddFileCheckInMsg);
     for (i = 0; i < g_HddHeadCount; i++) {
-        size = D_00597490[i].size;
+        size = g_HddHeads[i].size;
         if (size != 0 && hdd_rmode_get(i) != 0) {
             fd = sceOpen(get_hdd_name(i), 1);
             if (fd < 0) {
@@ -1117,7 +1117,7 @@ int hdd_VerifyFiles(void)
 }
 
 int get_hdd_inst_info(void) {
-    if (D_0030DE50 != 0) {
+    if (g_HddErr != 0) {
         return 2;
     }
     return g_HddInstallInfo;
@@ -1136,29 +1136,29 @@ int hdd_install_check(HddInstallEntry *a)
     switch (r) {
     case 0:
         if (hdd_mount_dev() != 0) {
-            D_005661F4 = 0;
+            g_HddMode = 0;
         } else if (hdd_VerifyFiles() != 0) {
             g_HddInstallInfo = 2;
-            D_005661F4 = 0;
+            g_HddMode = 0;
             hdd_unmount_dev();
         } else {
             ret = hdd_ins_check(a);
             g_HddInstallInfo = 1;
             if (g_CdFatLoadedFromHdd != 0 && g_CdReadFuncsMode == 1) {
-                D_005661F4 = 1;
+                g_HddMode = 1;
                 TkRefreshHDDMode();
             }
         }
         if (g_HddHeadCount == 0) {
             ret = 0;
             hdd_unmount_dev();
-            D_005661F4 = 0;
+            g_HddMode = 0;
         }
         break;
     case 1:
     case 2:
     case 3:
-        D_005661F4 = 0;
+        g_HddMode = 0;
         break;
     }
     return ret;
@@ -1275,9 +1275,9 @@ void hdd_thread_main(void)
     g_HddInstallBusy = 1;
     ret = hdd_init_sub();
     if (ret == 0) {
-        int saved = D_0078E498.mode;
+        int saved = g_CdSys.mode;
 
-        D_0078E498.setMode(1);
+        g_CdSys.setMode(1);
         hdd_mount_dev();
         ret = hdd_CopyDvdFiles();
         if (ret == 0) {
@@ -1294,7 +1294,7 @@ void hdd_thread_main(void)
             }
             hdd_mount_dev();
         }
-        D_0078E498.setMode(saved);
+        g_CdSys.setMode(saved);
     }
     if (g_HddCopyBuf0 != 0) {
         user_free(g_HddCopyBuf0, 10);
@@ -1329,7 +1329,7 @@ void hdd_inst_start_sub(void)
     if (g_HddInstallState != 0) {
         return;
     }
-    D_0030DE50 = 0;
+    g_HddErr = 0;
     g_HddInstallDone = 0;
     g_HddInstallTotal = 0;
     g_HddDvdReadCmd = 0;
@@ -1373,11 +1373,11 @@ void hdd_HelpPicture(int idx, int tbp)
     sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecLoadImage(buf, pal);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefLoadImage(buf, tbp + 4, 2, 0x13, 0, 0, 0x80, 0x80);
     FlushCache(0);
     sceGsExecLoadImage(buf, g_HelpPictureBuf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 extern s16 g_HddWallFrameW[];
@@ -1410,11 +1410,11 @@ void hdd_WallFrame(int idx, int tbp)
     sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecLoadImage(buf, pal);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefLoadImage(buf, tbp + 4, 8, 0x13, 0, 0, 0x200, 0x200);
     FlushCache(0);
     sceGsExecLoadImage(buf, g_HelpPictureBuf);
-    func_002DA610(i, 0);
+    sceGsSyncPath(i, 0);
 }
 
 void hdd_DrawProgress(void)
@@ -1442,12 +1442,12 @@ void hdd_kabe_disp(void)
     } else {
         pct = __divdi3(g_HddInstallDone << 6, g_HddInstallTotal);
     }
-    if (D_0057CB88 == pct) {
-        D_0057CB88 += 14;
-        hdd_WallFrame(D_0057CB8C, g_HddMenuTexVramBase + 0x44);
-        D_0057CB8C++;
-        if (D_0057CB8C >= 5) {
-            D_0057CB88 = 9999;
+    if (g_HddWallNextProgress == pct) {
+        g_HddWallNextProgress += 14;
+        hdd_WallFrame(g_HddWallFrameIndex, g_HddMenuTexVramBase + 0x44);
+        g_HddWallFrameIndex++;
+        if (g_HddWallFrameIndex >= 5) {
+            g_HddWallNextProgress = 9999;
         }
     }
     hdd_DrawWallSprite();
@@ -1471,7 +1471,7 @@ void hdd_VerifyDispThreadMain(void)
         HddKabe_FramePacket(pkt, 0, 0, 0x200, 0x1A0);
         FlushCache(0);
         sceDmaSend(ch, pkt);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         i = 0;
         if (cnt > 0) {
             do {
@@ -1535,14 +1535,14 @@ int hdd_ReadModuleFiles(void)
         *g_HddVerifyMarks = 0;
         g_HddVerifyMarkLine = 0;
         pos = 0;
-        rem = D_00597490[i].size;
+        rem = g_HddHeads[i].size;
         if (rem == 0) {
             continue;
         }
         if (hdd_rmode_get(i) == 0) {
             continue;
         }
-        lba = D_00597490[i].lba;
+        lba = g_HddHeads[i].lba;
         fd = sceOpen(get_hdd_name(i), 1);
         fsize = sceLseek64(fd, 0, 2);
         sceLseek(fd, 0, 0);
@@ -1566,9 +1566,9 @@ int hdd_ReadModuleFiles(void)
                 {
                     register s32 lba_cur_s __asm__("$18") = (s32)lba; /* DEBT(REG): keep the final sector in s2 until the mismatch report */
                     {
-                        D_0078E498.readSectors(lba_cur_s, buf_dvd, chunk, 0, 0);
+                        g_CdSys.readSectors(lba_cur_s, buf_dvd, chunk, 0, 0);
                     }
-                    while (D_0078E498.f8(1) != 0) {
+                    while (g_CdSys.f8(1) != 0) {
                         task_wait(1);
                     }
                     FlushCache(0);
@@ -1612,13 +1612,13 @@ int hdd_ReadModuleFiles(void)
                 }
                 lba_cur = (s32)lba;
                 {
-                    SysVt *ops1 = &D_0078E498;
+                    SysVt *ops1 = &g_CdSys;
                     int dummy_ret = ops1->readSectors(lba_cur, buf_dvd, 0x100000, 0, 0);
                     __asm__("" :  : "r"(lba)); /* DEBT(ORDER): advance the sector after submitting the DVD read */
                 }
                 lba += 0x200;
                 while (({
-                    SysVt *ops2 = &D_0078E498;
+                    SysVt *ops2 = &g_CdSys;
                     __asm__ volatile("" : "+r"(ops2)); /* DEBT(ORDER): materialize the callback table on each busy poll */
                     ops2->f8(1);
                 }) != 0) {

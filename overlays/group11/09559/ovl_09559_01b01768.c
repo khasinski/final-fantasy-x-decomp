@@ -42,7 +42,7 @@ void effect_debug_error_screen(int a0, int a1, int a2) {
     db.clear0 = 0x3F80000080000000ULL;
 
     while (1) {
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         TkSyncV(1);
         FlushCache(0);
         sceGsSwapDBuff(&db, frame);

@@ -26,7 +26,7 @@ void effect_limit_overlay_draw(void) {
     }
 
     effect_framebuffer_restore();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -48,7 +48,7 @@ void effect_limit_overlay_draw(void) {
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     {
         s32 d = 10;
@@ -90,7 +90,7 @@ void effect_limit_overlay_draw(void) {
     }
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     {
         s32 d = 10;
@@ -209,7 +209,7 @@ void effect_limit_overlay_draw(void) {
     }
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -226,5 +226,5 @@ void effect_limit_overlay_draw(void) {
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

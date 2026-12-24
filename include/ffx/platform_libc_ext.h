@@ -31,7 +31,7 @@ extern int g_SceDmaChannelEnableTable[10]; /* nonzero: channel present */
 int sceDmaPutEnv(void *env);
 
 /* libgcc soft-double helpers (dpmul = __muldf3, dpsub = __subdf3, dpcmp = __cmpdf2, ...) */
-unsigned long func_003003B0(double a); /* __fixunsdfdi */
+unsigned long __fixunsdfdi(double a); /* __fixunsdfdi */
 double dpmul(double a, double b);
 
 int sceTtyInit(void);
@@ -54,7 +54,7 @@ int DisableDmac(int irq);
 int RemoveDmacHandler(int irq, int id);
 extern int g_SifDmacHandlerId;
 extern int g_SceSifCmdInitFlag;
-int func_002F9EE0(const char *fmt, va_list ap);
+int _printf(const char *fmt, va_list ap);
 extern void (*g_SceTtyPutcharFunc)(int c);
 void deci2Putchar(int c);
 extern int g_SceLoadFileBindState;

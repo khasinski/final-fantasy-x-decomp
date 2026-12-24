@@ -14,7 +14,7 @@ typedef union {
 #include "textured_mesh_geometry.h"
 #include "p1_overlay.h"
 
-extern int func_002DA610(int, int);
+extern int sceGsSyncPath(int, int);
 extern void DEPTH_PARAMS(Vec, int *);
 extern void PROJECT_MATRICES(Matrix, Matrix);
 extern void LIGHT_MATRIX(Matrix);
@@ -32,7 +32,7 @@ static inline Word *bank(int n) { return n ? (Word *)0x70002100 : (Word *)0x7000
     }
 #define kick(ch, w)                                                                                                    \
     {                                                                                                                  \
-        func_002DA610(0, 0);                                                                                           \
+        sceGsSyncPath(0, 0);                                                                                           \
         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(w));                                                                      \
     }
 /* blend the neutral (vf5) and target (vf6) colors by weight into output */
@@ -91,10 +91,10 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     Word *out, *base;
     MdcModelEntry *entries = mesh->entries;
     int k;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     Ch_TextureLoadImage(character, -1);
     Ch_TextureLoadClut(character, -1);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     DEPTH_PARAMS(depth, fogColor);
     ch = sceDmaGetChan(2);
     out = BASE;
@@ -120,7 +120,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     out->d[0] = (long)fogColor[0] | ((unsigned long)(long)fogColor[1] << 8) | ((unsigned long)(long)fogColor[2] << 16);
     out->d[1] = 61;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     out = BASE;
     out->q = 0;
     out->w[0] = 0x70000003;
@@ -239,5 +239,5 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
         }
     }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

@@ -117,7 +117,7 @@ void luca_machina_group_update(OefChrPartGroup *grp)
 int luca_machina_init(int eff_id)
 {
     g_effect_id = eff_id;
-    func_00266F40();
+    pppEffectInitStub();
     luca_machina_group_init(&g_machina_groups[0], 20);
     luca_machina_group_init(&g_machina_groups[1], 21);
     luca_machina_load_resources(g_tex_oef2_data);

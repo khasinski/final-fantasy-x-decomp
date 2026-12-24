@@ -151,7 +151,7 @@ void MenuTuto_DrawNop(void) {
 void MenuTuto_ResetStep(Task *o) { o->control.step = 0; }
 
 void MenuTuto_SetChoice(int a, int b) {
-    D_00323954 = 1;
+    g_TkMenuTutoActive = 1;
     g_TkMenuTutoIndex = b;
 }
 
@@ -159,5 +159,5 @@ void MenuTuto_SleepNop(void) {
 }
 
 void MenuTuto_ClearChosen(void) {
-    D_00323954 = 0;
+    g_TkMenuTutoActive = 0;
 }

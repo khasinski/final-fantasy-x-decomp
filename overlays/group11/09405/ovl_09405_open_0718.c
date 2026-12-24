@@ -10,8 +10,8 @@ extern void munch_swallow_motion_seq(W3Task *t);
 
 void munch_approach_target_seq(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
-    int target = D_00313CB0.targets[0];
+    int caster = g_RcefMainCtx.caster;
+    int target = g_RcefMainCtx.targets[0];
     float dist;
 
     rcefSetMotion(caster, 16);

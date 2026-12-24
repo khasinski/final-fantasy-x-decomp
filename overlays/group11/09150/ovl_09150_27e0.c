@@ -55,6 +55,6 @@ int ultima_init(void)
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 3), 0, 2);
     ego_effect_start_task(g_scene_task);
-    func_0029A878();
+    op_et_notice3_origin_off();
     return 0;
 }

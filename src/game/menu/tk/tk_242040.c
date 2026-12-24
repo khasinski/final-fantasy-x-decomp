@@ -26,45 +26,45 @@ void MenuMain_StoreVramBlock(void *n, int y, int h)
 {
     sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&g_TkMenuStoreImage, n);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void MenuMain_LoadVramBlock(void *n, int y, int h)
 {
     sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, n);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void MenuMain_StoreFrameBlock(void *n, int y, int size)
 {
     sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&g_TkMenuStoreImage, n);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void MenuMain_LoadFrameBlock(void *n, int y, int size)
 {
     sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, n);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void MenuMain_LoadPsmt8Image256(void *n, int y)
 {
     sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 4, 0x13, 0, 0, 0x100, 0x100);
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, n);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 int TkMenuGetPlayerListMask(void) {
@@ -232,7 +232,7 @@ int TkMenuGetPlayerSwitchEnabled(void) {
     return g_TkMenuPlayerSwitchEnabled;
 }
 
-int func_002429E0(int unused) /* callers pass 0 or 1; the flag is always set */
+int TkMenuSetPlayerSwitchEnabled(int unused) /* callers pass 0 or 1; the flag is always set */
 {
     g_TkMenuPlayerSwitchEnabled = 1;
     NO_RESULT;
@@ -810,7 +810,7 @@ void TOMenuFirstReadProc(Task *o)
         }
         break;
     case 24:
-        D_00326439 = 1;
+        g_TOMenuFirstReadEndFlag = 1;
         break;
     }
 }
@@ -986,7 +986,7 @@ void MenuMain_Reset(int a0, int a1)
     g_TkMenuDrawSkipMask = 0;
     g_TkMenuMainDBuffIndex = 0;
     MenuMain_ResetAllWindows();
-    func_002429E0(1);
+    TkMenuSetPlayerSwitchEnabled(1);
 }
 
 u32 MenuMain_BusyMask(void) {
@@ -1152,19 +1152,19 @@ void TkMn2DrawScreenStrips(int a0, int a1, int a2, int a3)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     for (i = 0; i < 13; i++) {
         sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(0x68000 / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
         FlushCache(0);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceGsExecLoadImage(&g_TkMenuLoadImage, src);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         src += 0xC000;
         TkMn2DrawScreenStrip(a2, y, a0, a1);
         y += 0x200;
         TkMn2DrawKickSyncPacket();
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 void MenuMain_RestoreVram(void) {
@@ -1218,7 +1218,7 @@ void TkMenuSwapDBuffDc(SgDBuffDc *env, int i)
     GS_DISPLAY2 = disp;
     disp -= 0x1000;
     GS_DISPLAY1 = disp;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 extern void TOInitMenuGraph(void);
@@ -1265,7 +1265,7 @@ void TkMenuMainLoop(int mode)
         g_TkMenuDrawSkipMask = 0;
         g_TkMenuFrameCount++;
         g_TkMenuDBuffFrameCount++;
-        if (D_00326438 == 0) {
+        if (g_TkMenuAbmActive == 0) {
             TkSyncV(0);
             AtelExecVibrate(g_TkMenuFrameCount);
         } else {
@@ -1286,7 +1286,7 @@ void TkMenuMainLoop(int mode)
         if (g_TkMenuDrawShadeRatio > 0x80) {
             g_TkMenuDrawShadeRatio = 0x80;
         }
-        if (D_00326438 == 0) {
+        if (g_TkMenuAbmActive == 0) {
             if (g_TkMenuFrameCount & 1) {
                 TOControlMessageWindowForMenu();
             }
@@ -1313,9 +1313,9 @@ void TkMenuMainLoop(int mode)
         TkMenuDrawKick();
         TkMenuDrawKick();
         if (g_TkMn2MainFrameRatio != 0 && hi != 0x10000) {
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             TkMn2DrawScreenStrips(g_TkMn2MainFrameRatio, 0x80, 0, 0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
         }
         g_TkMn2MainFrameRatio += g_TkMn2MainFrameRatioDiff;
         if (g_TkMn2MainFrameRatio < 0) {
@@ -1331,10 +1331,10 @@ void TkMenuMainLoop(int mode)
     TOMenuAtelFree();
     AtelRecoverFromMenuCallback();
     TkMenuDrawKick();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     if (hi != 0x10000) {
         SgDBuffDc *db;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         MenuMain_RestoreVram();
         TkMn2DrawScreenStrips(0x80, 0x80, 0, 0);
         db = Sg_GetDBuffDC(dc);
@@ -1354,7 +1354,7 @@ void TkMenuMainLoop(int mode)
         TkMn2DrawScreenStrips(0x80, 0x80, 0, 0);
     }
     TkMenuDrawKick();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     TkSyncV(0);
 }
 
@@ -1387,7 +1387,7 @@ void TkMenuPause(int flag)
         step = -4;
         g_TkMenuFrameCount = ((u8)dc ^ 1) & 1;
         TkMenuSwapDBuffDc(db, g_TkMenuFrameCount);
-        func_002D8870(6, 1);
+        SndSoundMuteSet(6, 1);
         MenuMain_SaveFrameBuffer();
         MenuMain_SaveVram7Blocks();
         TkSyncV(0);
@@ -1466,7 +1466,7 @@ void TkMenuPause(int flag)
         TkMn2DrawScreenStrips(0x80, 0x80, 0, 0);
         MenuMain_RestoreVram7Blocks();
         TkSyncV(0);
-        func_002D8870(6, 0);
+        SndSoundMuteSet(6, 0);
         TkSndUpdate();
         TkSyncV(0);
         TkSetVibrateOff(0);
@@ -1477,7 +1477,7 @@ void TkMenuPause(int flag)
 extern char g_TkMenuSaTaskOverflowMsg[];
 extern char g_TkMenuStartAssertEmptyMsg[];
 extern int g_TkMenuCdGroup25File0Size;
-extern int D_0032648C;
+extern int g_TkMenuSaveIconSize;
 extern void TkMenuPause(int);
 extern void TkMn2InitWork(void);
 extern void TkMn2GetMainPos(void);
@@ -1514,11 +1514,11 @@ void TkMenuStart(int a)
     Sg_GetDBuffDC(&sp);
     g_TkMenuFrameCount = (sp ^ 1) & 1;
     g_TkMenuDBuffFrameCount = (sp ^ 1) & 1;
-    D_00326439 = 0;
+    g_TOMenuFirstReadEndFlag = 0;
     Sg_SetTkAntiXYB(0, 0, 0x80);
     Sg_SetTkAntiEnable(0);
     g_TkMenuCdGroup25File0Size = TkCdSize(0x25, 0);
-    D_0032648C = TkCdSize(0x2A, 0);
+    g_TkMenuSaveIconSize = TkCdSize(0x2A, 0);
     TkCalcImportantListMax();
     TkMenuMainSetIgnoreJoinFlag(0);
     TkMenuMainLoop(mode);
@@ -1530,7 +1530,7 @@ void TkMenuStart(int a)
     g_TkMenuMainSaTask = 0;
 }
 
-void func_00245450(void) {
+void AtelInitTotalMenuHookStub(void) {
 }
 
 u32 func_00245458(void) { return 0x1D4EB00; }
@@ -1547,5 +1547,5 @@ SgDBuffDc *TOMenuGetDBuffDC(int *p) {
 }
 
 int TOMenuGetFirstReadEndFlag(void) {
-    return D_00326439;
+    return g_TOMenuFirstReadEndFlag;
 }

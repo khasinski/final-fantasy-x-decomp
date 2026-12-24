@@ -143,7 +143,7 @@ void zanmato_blade_draw_task(void)
     Ch_TextureSetClutBase(s8, -1, 12000);
     Ch_TextureLoadImage(s8, -1);
     Ch_TextureLoadClut(s8, -1);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     effect_gs_set_test_gequal_zbuf_clamp();
 
     g->scene.offsetY -= 0.08f;

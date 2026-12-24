@@ -1,7 +1,7 @@
 /* One function shared by containers 09356, 09554: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
 void SHARED_FN(W3Task *t)
 {
-    int tgt = D_00313CB0.targets[0];
+    int tgt = g_RcefMainCtx.targets[0];
     int hnd;
     float ang;
     float p[4];
@@ -23,7 +23,7 @@ void SHARED_FN(W3Task *t)
     rcefSetChrBaseMatrix(tgt, (float *)SHARED_S2, 0);
     SHARED_S1++;
     if (SHARED_S1 >= 21) {
-        int caster = D_00313CB0.caster;
+        int caster = g_RcefMainCtx.caster;
         int ki;
         float k;
 
