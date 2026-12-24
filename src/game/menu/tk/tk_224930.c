@@ -4,6 +4,7 @@
  * state. The other part writes the draw packet of these screens, double-buffered and sent by DMA: rectangles,
  * clipping, faces, character plates, scroll bars, texts and names with icon. Most menu screens of tk/ draw with it. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/menu_packet.h"
 #include "ffx/dma_channel.h"
 #include "ffx/menu_aeon.h"
@@ -604,9 +605,9 @@ void TkMn2DrawScissorRect(int x, int y, int w, int h)
     q[0].data = 0x2000000000008001UL;
     q[0].reg = 0xEE;
     q[1].data = ((u64)x0) | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
-    q[1].reg = 0x40;
+    q[1].reg = GS_REG_SCISSOR_1;
     q[2].data = 0x3000C;
-    q[2].reg = 0x47;
+    q[2].reg = GS_REG_TEST_1;
     q += 3;
     tkFinishPacket(packet, q);
     g_TkMn2DrawCursor = q;

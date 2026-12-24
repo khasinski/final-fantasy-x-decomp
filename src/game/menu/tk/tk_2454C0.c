@@ -4,6 +4,7 @@
  * scissor areas. TkMenuDrawKick closes the packet, sends it by DMA to VIF1 and starts the next one. Text and most
  * icons are built by the TO packet functions. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/menu_packet.h"
 #include "ffx/dma_channel.h"
 #include "ffx/model_work.h"
@@ -62,13 +63,13 @@ void TkMenuDrawEnv(void)
     q[0].data = 0x1000000000008004UL;
     q[0].reg = 0xE;
     q[1].data = 5;
-    q[1].reg = 8;
+    q[1].reg = GS_REG_CLAMP_1;
     q[2].data = 0x3000D;
-    q[2].reg = 0x47;
+    q[2].reg = GS_REG_TEST_1;
     q[3].data = 0x44;
-    q[3].reg = 0x42;
+    q[3].reg = GS_REG_ALPHA_1;
     q[4].data = 0;
-    q[4].reg = 0x49;
+    q[4].reg = GS_REG_PABE;
     q += 5;
     tkFinishPacket(packet, q);
     g_TkMenuPacketPtr = q;
@@ -156,9 +157,9 @@ void TkMenuDrawScissorRect(int x, int y, int w, int h)
     q[0].data = 0x2000000000008001UL;
     q[0].reg = 0xEE;
     q[1].data = ((u64)x0) | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
-    q[1].reg = 0x40;
+    q[1].reg = GS_REG_SCISSOR_1;
     q[2].data = 0x3000C;
-    q[2].reg = 0x47;
+    q[2].reg = GS_REG_TEST_1;
     q += 3;
     tkFinishPacket(packet, q);
     g_TkMenuPacketPtr = q;
@@ -841,7 +842,7 @@ static __inline__ void spriteTexture(GsAdPacket *q, u64 tex, u32 alpha)
         q[0].reg = adReg;
     }
     q[1].data = 1;
-    q[1].reg = 0x14;
+    q[1].reg = GS_REG_TEX1_1;
     q[2].data = 0x2400000000008001UL;
     p2 = q + 2;
     p2[0].reg = 0x16;
@@ -1134,7 +1135,7 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *q, int x, int y, int id, int w, int
         cur[0].data = 0x1000000000000001UL;
         cur[0].reg = 0xE;
         cur[1].data = 1;
-        cur[1].reg = 0x14;
+        cur[1].reg = GS_REG_TEX1_1;
         cur[2].data = 0x2400000000008001UL;
         {
             GsAdPacket *texPacket = cur + 2;
@@ -1209,7 +1210,7 @@ GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *q, int x, int y, int id, int w, int
         cur[0].data = 0x1000000000000001UL;
         cur[0].reg = 0xE;
         cur[1].data = 1;
-        cur[1].reg = 0x14;
+        cur[1].reg = GS_REG_TEX1_1;
         cur[2].data = 0x2400000000008001UL;
         {
             GsAdPacket *texPacket = cur + 2;
@@ -1358,7 +1359,7 @@ GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w
     q[0].data = 0x1000000000000001UL;
     q[0].reg = 0xE;
     q[1].data = 1;
-    q[1].reg = 0x14;
+    q[1].reg = GS_REG_TEX1_1;
     q[2].data = 0x2400000000008001UL;
     texPacket = q + 2;
     q += 4;

@@ -476,7 +476,7 @@ int Native_015b_GiveEventReward_Poll(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     switch (op->reward.phase) {
     case 0:
-        if (bits & 1) {
+        if (bits & ATEL_POLL_DONE) {
             op->reward.phase = 1;
         }
         break;
@@ -656,7 +656,7 @@ void Native_0179_WaitEffectFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_0179_WaitEffectFlag_Poll(Actor *a, AtelOpState *op) {
-    return AtelGetEffectFlag(op->args.v0) ? 5 : 0;
+    return AtelGetEffectFlag(op->args.v0) ? ATEL_POLL_DONE | ATEL_POLL_CONTINUE : 0;
 }
 
 int Native_017a_SetEffectFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -818,7 +818,7 @@ void Native_0189_SetMapIdPage(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_0189_SetMapIdPage_Poll(void) {
-    return 1;
+    return ATEL_POLL_DONE;
 }
 
 int Native_018a_SetEffectFlags2Bit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -902,7 +902,7 @@ int Native_0194_SetAlternatePortrait(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
 }
 
 int Native_0195_WaitEffectStateZero_Poll(void) {
-    return AtelGetEffectState() ? 0 : 5;
+    return AtelGetEffectState() ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_0196_FpBindAttached(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -1121,7 +1121,7 @@ int Native_01a7_BtlGet_Poll(Actor *a, AtelOpState *op) {
     u16 st = op->reward.phase;
 
     if (op->reward.inventoryFull == 0) {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     } else {
         switch (st) {
         case 0:
@@ -1655,7 +1655,7 @@ again:
         break;
     }
     case 0x12:
-        ret = 5;
+        ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
     return ret;
@@ -1813,10 +1813,10 @@ void Native_01d1_WaitFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_01d1_WaitFrames_Poll(Actor *a, AtelOpState *op) {
     if (g_FFXPcFlag == 0) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     if (g_HddMode != 0) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     op->args.v0 -= 1;
     return op->args.v0 < 1;
@@ -1968,7 +1968,7 @@ void Native_01dd_VibrateWait3Arg(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_01dd_VibrateWait3Arg_Poll(Actor *a, AtelOpState *op) {
-    return TkGetVibrateOn(op->args.v0) ? 0 : 5;
+    return TkGetVibrateOn(op->args.v0) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 void Native_01de_VibrateWait3(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -2224,7 +2224,7 @@ int Native_0232_PulseDummyCtrlPending_Poll(Actor *a, AtelOpState *op) {
     int r;
 
     op->args.v1 -= 1;
-    r = op->args.v1 > 0 ? 0 : 5;
+    r = op->args.v1 > 0 ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     TkMenuSetDummyControlerPending(h);
     return r;
 }
@@ -2317,7 +2317,7 @@ int Native_0216_LearnCommandMsg_Poll(Actor *a, AtelOpState *op) {
 
     switch (op->learn.phase) {
     case 0:
-        if (bits & 1) {
+        if (bits & ATEL_POLL_DONE) {
             op->learn.phase = 1;
         }
         break;
@@ -2325,7 +2325,7 @@ int Native_0216_LearnCommandMsg_Poll(Actor *a, AtelOpState *op) {
         op->learn.phase = 2;
         break;
     case 2:
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
     return r;
@@ -2607,7 +2607,7 @@ s32 Native_022b_WaitAbilityMapStart_Poll(s32 arg0, AtelOpState *arg1) {
         }
         break;
     case 1:
-        var_3 = (AbmapIsRunning() == 0) ? 0 : 5;
+        var_3 = (AbmapIsRunning() == 0) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
     arg1->args.v0 = var_17;
@@ -2629,7 +2629,7 @@ void Native_022d_WaitPadButton(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_022d_WaitPadButton_Poll(Actor *a, AtelOpState *op) {
     int mask = op->args.v0;
 
-    return (TkGetControlerBind(0, 0, AtelGetControler()) & mask) ? 5 : 0;
+    return (TkGetControlerBind(0, 0, AtelGetControler()) & mask) ? ATEL_POLL_DONE | ATEL_POLL_CONTINUE : 0;
 }
 
 int Native_022e_SetMcfpInWater(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

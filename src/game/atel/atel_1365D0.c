@@ -345,5 +345,5 @@ void Native_c024_BtlEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_c024_BtlEnd_Poll(void) {
-    return 1;
+    return ATEL_POLL_DONE;
 }

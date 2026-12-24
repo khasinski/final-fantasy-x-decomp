@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/model_draw.h"
 #include "p1_md_vu0.h"
 
@@ -77,7 +78,7 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     spr->dma_pad = 0UL;
     spr->state_tag = 0x4000000000008001UL;
     spr->state_regs = 0xEEEEEEEEUL;
-    spr->tex0_reg = 6UL;
+    spr->tex0_reg = GS_REG_TEX0_1;
 
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
     vtx_buf = spr->vtx_buf;
@@ -91,9 +92,9 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     }
     {
         u_long128 q30 = env->q30;
-        unsigned long r42 = 0x42UL;
+        unsigned long r42 = GS_REG_ALPHA_1;
         unsigned long r5 = 5UL;
-        unsigned long r8 = 8UL;
+        unsigned long r8 = GS_REG_CLAMP_1;
         spr->alpha_reg = r42;
         spr->env_q30 = q30;
         spr->clamp_val = r5;
@@ -103,7 +104,7 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
-    case 0x10:
+    case MDC_TRIANGLE_GROUP:
 #ifdef P1_MD_3078_UNPACK_PRIM_COLOR
         {
             unsigned long reglist = 0x0000000412412412UL;

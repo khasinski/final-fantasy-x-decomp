@@ -99,7 +99,7 @@ void pppDrawShapeCameraDisPosDraw(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (g_pppUpdatePaused == 0) {
-        if (ppvMng->stopMode == 0) {
+        if (ppvMng->stopMode == PPP_STOP_NONE) {
             pppShapeCameraDisPosEmit(o, k, ctx);
         }
         pppDrawShapeCameraDisPosRender(o, k, ctx, s);

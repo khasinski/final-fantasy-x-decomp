@@ -139,7 +139,7 @@ s8 Native_710a_btlSetSummonTiming(void) {
 }
 
 int Native_710b_btlWaitSummonTiming(Actor *a) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     AtelGetBattleIdAdrs2(a);
     if (g_BtlChrMotionOutStarted == 0) {
         r = 0;
@@ -1295,7 +1295,7 @@ void Native_7064_btlVoiceStandby(Actor *ctx, int *out, ScriptCtx *arg)
 }
 
 int Native_7064_btlVoiceStandby_Poll(void) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     GetCD();
     if (MsBattleStatusMenuless() != 0) {
         if (msVoiceCheckStanby(1) != 0) {
@@ -1315,7 +1315,7 @@ int Native_7064_btlVoiceStandby_Result(Actor *a, int *p) {
 }
 
 int Native_7065_btlVoiceStart_Poll(void) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     GetCD();
     if (MsBattleStatusMenuless() != 0) {
         if (msVoiceCheckStanby(0) != 0) {
@@ -1391,7 +1391,7 @@ int Native_706d_btlSoundStreamNormal(Actor *a, int *out, ScriptCtx *c) {
 int Native_706d_btlSoundStreamNormal_Poll(void) {
     int r = 0;
     if (SndSyncMusicStandby(0) == 0 || g_BtlUnderwater != 0) {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }
@@ -1431,7 +1431,7 @@ int Native_706e_btlReqVoice_Poll(int unused, int *p) {
 }
 
 int Native_707c_btlWaitSound(Actor *a) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     u8 id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c;
     if (id != 0xFF) {

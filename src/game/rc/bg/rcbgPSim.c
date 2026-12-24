@@ -93,7 +93,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
 
     p = rcbgModelGetPrimHeader(model, 0);
     while (p->type != -1) {
-        if (p->type < 4) {
+        if (p->type < OMD_G4) {
             n_edges += p->count * 3;
         } else {
             n_edges += p->count * 4;
@@ -106,7 +106,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
     p = rcbgModelGetPrimHeader(model, 0);
     while (p->type != -1) {
         u8 *q = (u8 *)(p + 1);
-        if (p->type < 4) {
+        if (p->type < OMD_G4) {
             for (i = 0; i < p->count; i++) {
                 GuidePoly *poly = (GuidePoly *)q;
                 dst->a = poly->v[0];

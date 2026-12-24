@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 
@@ -61,7 +62,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     p->halves[1] = 14;
     p++;
     p->halves[0] = 0x8000000048ULL;
-    p->halves[1] = 0x42;
+    p->halves[1] = GS_REG_ALPHA_1;
     sceDmaSend(dma, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
     copyQuad(&r->left[r->next], left);

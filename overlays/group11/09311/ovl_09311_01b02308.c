@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 
 #include "ovl_qword.h"
@@ -26,11 +27,11 @@ void effect_gs_restore_test_zbuf(void)
 
     spad = (Qword *)0x70000020;
     spad->d[0] = g_GsEnvInitPacket[12];
-    spad->d[1] = 71;
+    spad->d[1] = GS_REG_TEST_1;
 
     spad = (Qword *)0x70000030;
     spad->d[0] = g_GsEnvInitPacket[6];
-    spad->d[1] = 78;
+    spad->d[1] = GS_REG_ZBUF_1;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);

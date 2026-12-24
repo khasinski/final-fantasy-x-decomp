@@ -124,7 +124,7 @@ int Native_013d_SndTransSepGroup_Poll(Actor *a, AtelOpState *op)
         break;
     case 3:
         if (--op->sound.delay <= -1) {
-            ret = 1;
+            ret = ATEL_POLL_DONE;
         }
         break;
     }

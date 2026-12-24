@@ -64,7 +64,7 @@ int Native_00ec_PartyGetSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[3];
     int i;
 
-    if (id == 0xFFFFFFFF) {
+    if (id == ATEL_PC_NONE) {
         return -1;
     }
     MsGetSavePartyMember(&v[0], &v[1], &v[2]);
@@ -132,11 +132,11 @@ int Native_00f6_WaitWorkerSignal_Poll(Actor *a, AtelOpState *op)
     int r;
 
     if (x < 0) {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     } else if (Atel_HasSignalFromLevel(x, y) != 0) {
         r = 0;
     } else {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }
@@ -203,7 +203,7 @@ int Native_0102_MusicLoad_Poll(void) {
 
     if (TkSndReportStatus() == 0) {
         if (vt->f8(1) == 0) {
-            r = 5;
+            r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
     }
     return r;

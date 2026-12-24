@@ -266,7 +266,7 @@ int Native_5062_ChrSyncSystemMgrp_Poll(int a, int *p)
     } else if (ChN_ReadSystemMGRPsync(p[0], p[1]) != 0) {
         return 0;
     }
-    return 5;
+    return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 s32 Native_5062_ChrSyncSystemMgrp_Result(int a, s32 *b)
@@ -286,7 +286,7 @@ int Native_5063_ChrSyncSystemMgrp_Poll(int a, int *p)
 {
     if (p[2]) {
         p[3] = ChN_ReadSystemMGRPsync(p[0], p[1]);
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return ChN_ReadSystemMGRPsync(p[0], p[1]) == 0;
 }
@@ -300,7 +300,7 @@ int Atel_ChrDataReadSyncPoll(int *p)
 {
     if (p[2]) {
         p[3] = Ch_DataReadSync(p[0]);
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return Ch_DataReadSync(p[0]) == 0;
 }

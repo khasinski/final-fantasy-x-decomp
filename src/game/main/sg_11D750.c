@@ -3,7 +3,9 @@
  * buffer, scissor, offset, test, blending, vertex) and sends it to the GIF by DMA at the end. The screen filters in
  * sg_117D78.c, the clear in ch_10D0A0.c and the debug lines in sg_11E2C8.c use it. Texture coordinates and texture
  * flush are in sg_11E2C8.c. */
+#include "ffx/gs_regs.h"
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -12,7 +14,6 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/chr_gs_packet.h"
 
-#define GS_REG_XYOFFSET_2 0x19
 #define GS_REG_SCISSOR_2  0x41
 #define GS_REG_FRAME_2    0x4D
 
@@ -128,7 +129,7 @@ void Sg_GsFRAME(int a, int b)
     g_SgGsPacket[i].data.ul64[0] = 0;
     p->f.FBP = a;
     p->f.FBW = g_SgScreenWidth / 64;
-    p->f.PSM = 1;
+    p->f.PSM = SCE_GS_PSMCT24;
     p->id.d = GS_REG_FRAME_1;
     p->f.FBMSK = b;
     g_SgGsPacketIndex = i + 1;
@@ -142,7 +143,7 @@ void Sg_GsFRAME2(int a, int b)
     g_SgGsPacket[i].data.ul64[0] = 0;
     p->f.FBP = a;
     p->f.FBW = g_SgScreenWidth / 64;
-    p->f.PSM = 1;
+    p->f.PSM = SCE_GS_PSMCT24;
     p->id.d = GS_REG_FRAME_2;
     p->f.FBMSK = b;
     g_SgGsPacketIndex = i + 1;
@@ -156,7 +157,7 @@ int Sg_GsFRAME_16(int a, int b)
     g_SgGsPacket[i].data.ul64[0] = 0;
     p->f.FBP = a;
     p->f.FBW = 8;
-    p->f.PSM = 10;
+    p->f.PSM = SCE_GS_PSMCT16S;
     p->id.d = GS_REG_FRAME_1;
     p->f.FBMSK = b;
     g_SgGsPacketIndex = i + 1;
@@ -171,7 +172,7 @@ void Sg_GsFRAME2_16(int a, int b)
     g_SgGsPacket[i].data.ul64[0] = 0;
     p->f.FBP = a;
     p->f.FBW = 8;
-    p->f.PSM = 10;
+    p->f.PSM = SCE_GS_PSMCT16S;
     p->id.d = GS_REG_FRAME_2;
     p->f.FBMSK = b;
     g_SgGsPacketIndex = i + 1;

@@ -3,6 +3,7 @@
  * movie frame as 16x16 tiles, others write single DMA tags and GS transfer registers, start the GIF channel or cut a
  * data block into DMA tags. Used by the movie player in movie_str.c and by the texture animation in tex_anim.c. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
@@ -49,12 +50,12 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
     }
     if (psm_mode == 0) {
         if (flag == 0) {
-            psm = 1;
+            psm = SCE_GS_PSMCT24;
         } else {
-            psm = 0;
+            psm = SCE_GS_PSMCT32;
         }
     } else {
-        psm = 2;
+        psm = SCE_GS_PSMCT16;
     }
     p = (u8 *)(tag | 0x20000000);
     TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 1, 0, 3);
@@ -186,7 +187,7 @@ void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int 
 
     FlushCache(0);
     qwc = 0x20;
-    if (psm == 0) {
+    if (psm == SCE_GS_PSMCT32) {
         qwc = 0x40;
     }
     tbw = (w + 0x3F) / 64;
@@ -265,7 +266,7 @@ u32 *setLoadImageTagsTexAnim(u32 *tag, u32 *data, u32 x, u32 y, int w, int h, in
     tag[6] = 0;
     tag[7] = 0x50000005;
     TexAnim_SetGifTag(tag + 8, 0xE, 1, 0, 0, 0, 1, 4);
-    TexAnim_setTag((int *)(tag + 12), tbp, tbw, 0x13, 0);
+    TexAnim_setTag((int *)(tag + 12), tbp, tbw, SCE_GS_PSMT8, 0);
     TexAnim_SetTrxReg((int *)(tag + 16), w, h);
     TexAnim_SetTrxPos((int *)(tag + 20), 0, x, y);
     TexAnim_SetTrxDir((int *)(tag + 24), 0);

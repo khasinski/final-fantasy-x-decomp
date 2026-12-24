@@ -86,7 +86,7 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
 next_prim:
     switch (prim->type) {
     register u32 c_2_0 __asm__("$2");
-    case 0x10:
+    case MDC_TRIANGLE_GROUP:
 #ifdef P1_MD_5F98_HAS_FOG
         {
             u32 c128 = 0x43000000;

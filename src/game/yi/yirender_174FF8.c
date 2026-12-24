@@ -4,6 +4,7 @@
  * near. A pass is a DMA chain with the VU1 program, palettes and object packets, sent through the MFIFO of Sg. yiDisp
  * and yiDisp2 call it for one pass each. The palette setters at the top serve the opu and Atel scripts. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
@@ -357,7 +358,7 @@ void yiRender_init(YiRenderWork *s, int a1, int a2, int a3)
     yiScreff_init(s);
     yiRender_initfog(s);
     yiClutAlloc_init(s->mode);
-    yiClutAlloc_makepacket(s, 0, 0x48, s->mode);
+    yiClutAlloc_makepacket(s, 0, YI_PALETTE_COUNT, s->mode);
 }
 
 void yiPkUnpackMatrix(YiMatrix *src, R2Qw *p, int addr);
@@ -1119,12 +1120,12 @@ void yiRender_setupparamGS(YiRenderWork *s)
     p->w[2] = 0xE;
     p->w[3] = 0;
     p++;
-    yi_set_gs_reg(p++, 0, 0x3F);
+    yi_set_gs_reg(p++, 0, GS_REG_TEXFLUSH);
     yi_set_gs_reg(p++, 0x7000D, 0x48);
     yi_set_gs_reg(p++, 0x60, 0x15);
     yi_set_gs_reg(p++, 0x44, 0x43);
     yi_set_gs_reg(p++, 0, 0x4B);
-    yi_set_gs_reg(p++, 0x2000000000000000ULL, 0xA);
+    yi_set_gs_reg(p++, 0x2000000000000000ULL, GS_REG_FOG);
     if (s->w67F20 & 4) {
         col[0] = (float)s->fogColor.c[0];
         col[1] = (float)s->fogColor.c[1];
@@ -1139,7 +1140,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
                 col[i] = 255.0f;
             }
         }
-        yi_set_gs_reg(p++, (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16), 0x3D);
+        yi_set_gs_reg(p++, (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16), GS_REG_FOGCOL);
     } else {
         yi_set_gs_reg(p++, (u64)s->fogColor.c[0] | ((u64)s->fogColor.c[1] << 8) | ((u64)s->fogColor.c[2] << 16), 0x3D);
     }
@@ -1170,12 +1171,12 @@ void yiRender_setupparamGS(YiRenderWork *s)
     p->w[2] = 0xE;
     p->w[3] = 0;
     p++;
-    yi_set_gs_reg(p++, 0, 0x3F);
+    yi_set_gs_reg(p++, 0, GS_REG_TEXFLUSH);
     yi_set_gs_reg(p++, 0x5000D, 0x48);
     yi_set_gs_reg(p++, 0x60, 0x15);
     yi_set_gs_reg(p++, 0x44, 0x43);
     yi_set_gs_reg(p++, 0, 0x4B);
-    yi_set_gs_reg(p++, 0x2000000000000000ULL, 0xA);
+    yi_set_gs_reg(p++, 0x2000000000000000ULL, GS_REG_FOG);
     if (s->w67F20 & 4) {
         col[0] = (float)s->fogColor.c[0];
         col[1] = (float)s->fogColor.c[1];
@@ -1190,7 +1191,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
                 col[i] = 255.0f;
             }
         }
-        yi_set_gs_reg(p++, (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16), 0x3D);
+        yi_set_gs_reg(p++, (u64)col[0] | ((u64)col[1] << 8) | ((u64)col[2] << 16), GS_REG_FOGCOL);
     } else {
         yi_set_gs_reg(p++, (u64)s->fogColor.c[0] | ((u64)s->fogColor.c[1] << 8) | ((u64)s->fogColor.c[2] << 16), 0x3D);
     }

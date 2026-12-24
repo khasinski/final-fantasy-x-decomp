@@ -1108,7 +1108,7 @@ int Atel_EffectCallback(int *state)
         }
         break;
     case 1:
-        if (AtelCheckEventEffectStart(g_AtelEffectStartArg) & 1) {
+        if (AtelCheckEventEffectStart(g_AtelEffectStartArg) & ATEL_POLL_DONE) {
             r = 1;
         }
         break;
@@ -1131,7 +1131,7 @@ int Atel_EffectDoneCallback(int *st)
     if (*st == 0) {
         *st = 1;
     }
-    return r & 1;
+    return r & ATEL_POLL_DONE;
 }
 
 void AtelRegistBattleEndEffectDone(void)

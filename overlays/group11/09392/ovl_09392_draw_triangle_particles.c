@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
@@ -117,7 +118,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
         bank = (Qword *)0x70000100;
         tag = 0x700000C8;
         tex = ((unsigned long)grp->tex0[1] << 32) | grp->tex0[0];
-        ((Qword *)0x70000020)->d[1] = 6;
+        ((Qword *)0x70000020)->d[1] = GS_REG_TEX0_1;
         ((Qword *)0x70000020)->d[0] = tex;
         tri = (Triangle *)(grp + 1);
         sceGsSyncPath(0, 0);

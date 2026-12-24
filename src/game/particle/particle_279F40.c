@@ -378,7 +378,7 @@ void pppDrawShapeFieldRevDraw(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == PPP_STOP_NONE) {
         pppDrawShapeFieldRevEmit(o, k, ctx);
     }
     pppDrawShapeFieldRevRender(o, k, ctx, s);

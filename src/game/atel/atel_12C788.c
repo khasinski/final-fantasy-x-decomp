@@ -116,7 +116,7 @@ int Native_00d5_VoiceStandby_Poll(void) {
 
     if (GetCD()->f8(1) == 0 && TkSndReportStatus() == 0) {
         if (MovieIsActive() == 0) {
-            r = 5;
+            r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
     }
     if (AtelGetBindMaskStatus()) {
@@ -170,7 +170,7 @@ int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
             op->args.v1 = 1;
         case 1:
             if (op->args.v0 <= 0) {
-                r = 5;
+                r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
             } else {
                 op->args.v0--;
             }

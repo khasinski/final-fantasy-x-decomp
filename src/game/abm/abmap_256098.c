@@ -4,6 +4,8 @@
  * plus the pad reader, and the test which nodes a sphere item can be used on. It also starts the particle effects
  * shown on a node. */
 #include "common.h"
+#include "ffx/particle_step.h"
+#include "ffx/gs_regs.h"
 #include "ffx/particle_slot.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
@@ -63,7 +65,7 @@ void abmap_run_effect_part(Slot80 *o)
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = g_AbmapHeapMgr;
-        if (_pppRunPart(o, 0x30) != 0) {
+        if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->slotIndex = 0;
         }
     }
@@ -128,7 +130,7 @@ void abmap_clear_lights(void)
 
 int abmap_get_node_cell(AbmNode *e)
 {
-    return (e->x + 0xA00) / 256 + (e->y + 0x920) / 256 * 20;
+    return (e->x + 0xA00) / 256 + (e->y + 0x920) / 256 * ABM_GRID_COLS;
 }
 
 void abmap_set_node_cell(AbmNode *e)
@@ -215,7 +217,7 @@ void abmap_draw_rect_outline(int x0, int y0, int x1, int y1, s64 color)
     q[2] = 0x7021400000008001;
     q[3] = 0x55555EE;
     q[4] = 0x44;
-    q[5] = 0x42;
+    q[5] = GS_REG_ALPHA_1;
     q[6] = color;
     q[7] = 1;
     w[32] = w[16] = (x0 << 4) + 0x7000;
@@ -240,7 +242,7 @@ void abmap_draw_filled_rect(int x0, int y0, int x1, int y1, s64 color)
     q[2] = 0x4023400000008001;
     q[3] = 0x55EE;
     q[4] = 0x44;
-    q[5] = 0x42;
+    q[5] = GS_REG_ALPHA_1;
     q[6] = color;
     q[7] = 1;
     w[16] = (x0 << 4) + 0x7000;

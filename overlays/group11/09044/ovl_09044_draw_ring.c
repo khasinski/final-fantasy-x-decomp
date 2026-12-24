@@ -1,5 +1,6 @@
 /* EE GCC 2.9, -O2 -malign-loops=2 (four-byte loop alignment). */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
@@ -208,7 +209,7 @@ void opus_dissolve_sparks_draw(DissolveSparkRing *ring, float matrix[4][4])
     setup[1].d[1] = 0xEEEEEEEEULL;
     setup[2].w[0] = 0x48;
     setup[2].w[1] = 0;
-    setup[2].d[1] = 0x42;
+    setup[2].d[1] = GS_REG_ALPHA_1;
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)setup | 0x80000000));
 

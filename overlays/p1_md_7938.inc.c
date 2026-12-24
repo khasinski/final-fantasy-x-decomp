@@ -54,7 +54,7 @@ s32 P1_MD_7938_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3, void *ar
     P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
-    case 0x10:
+    case MDC_TRIANGLE_GROUP:
         {
             unsigned long reglist = 0x0000000412412412UL;
             u32 off0 = req->tex_off_lo;

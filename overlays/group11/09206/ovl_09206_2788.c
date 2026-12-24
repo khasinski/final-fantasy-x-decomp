@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 
 #include "ovl_qword.h"
@@ -31,11 +32,11 @@ void effect_gs_copy_fb_to_vram_d00(void) {
         p++;
 
         p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
+        p->d[1] = GS_REG_FRAME_1;
         p++;
 
         p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
+        p->d[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -74,15 +75,15 @@ void effect_gs_copy_fb_to_vram_d00(void) {
     p++;
 
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->d[1] = GS_REG_TEXFLUSH;
     p++;
 
     p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
+    p->d[1] = GS_REG_FRAME_1;
     p++;
 
     p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);

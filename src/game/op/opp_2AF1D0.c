@@ -5,6 +5,7 @@
  * lines and a circle test. Effect overlays use the model and light setup too. */
 /* DEBT(NAME): module and names guessed: animation data readers (see w10.h). */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
 #include "ffx/model_draw.h"
@@ -114,9 +115,9 @@ void opp_dbg_draw_texture(ScriptThread *th, OpusPool *pool)
     packet->header.tex0[1] = tex0[1];
     packet->header.tex0[2] = tex0[2];
     packet->header.tex0[3] = tex0[3];
-    packet->header.tex0Reg = 6ULL;
+    packet->header.tex0Reg = GS_REG_TEX0_1;
     packet->header.tex1 = 1ULL;
-    packet->header.tex1Reg = 0x14ULL;
+    packet->header.tex1Reg = GS_REG_TEX1_1;
     packet->sprite.st0 = U128(000000003F800000, 0000000000000000);
     packet->sprite.rgba = U128(0000008000000080, 0000008000000080);
     packet->sprite.xyz0 = U128(00000000FFFFFFFE, 0000780000007200);
@@ -142,12 +143,12 @@ void opp_dbg_draw_texture_direct(u16 *tex0)
     packet->header.tex0[1] = tex0[1];
     packet->header.tex0[2] = tex0[2];
     packet->header.tex0[3] = tex0[3];
-    packet->header.tex0Reg = 6ULL;
+    packet->header.tex0Reg = GS_REG_TEX0_1;
     packet->header.tex1 = 1ULL;
-    packet->header.tex1Reg = 0x14ULL;
+    packet->header.tex1Reg = GS_REG_TEX1_1;
     packet->alphaLow = 0xC8;
     packet->alphaHigh = 0x80;
-    packet->alphaReg = 0x42ULL;
+    packet->alphaReg = GS_REG_ALPHA_1;
     packet->sprite.st0 = U128(000000003F800000, 0000000000000000);
     packet->sprite.rgba = U128(0000008000000080, 0000008000000080);
     packet->sprite.xyz0 = U128(00000000FFFFFFFE, 0000780000007200);
@@ -210,7 +211,7 @@ static inline void oppInitDebugLine(OppLinePacket *line)
     line->tag = 0x5024C00000008001ULL;
     line->regs = 0x4141EULL;
     line->alpha.signedByte[0] = -0x78;
-    line->alphaReg.q = 0x42ULL;
+    line->alphaReg.q = GS_REG_ALPHA_1;
     line->color0.bytes[4] = 0;
 }
 
@@ -623,7 +624,7 @@ void opp_gline(ScriptThread *arg0, OpusPool *pool)
     line->alpha.b[0] = sub->data.draw.mode.alpha.low;
     {
         u8 fix = sub->data.draw.mode.alpha.high;
-        line->alphaReg.q = 0x42ULL;
+        line->alphaReg.q = GS_REG_ALPHA_1;
         line->color0.bytes[4] = fix;
     }
     op_store_rgba_words(&line->color0.packed, sub->data.draw.color.word);

@@ -346,7 +346,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         wk->work.sep = sep;
         wk->work.source.actorId = slot;
         wk->work.param = &wk->params;
-        wk->params.flags = (wk->params.flags | 2) & ~1;
+        wk->params.flags = (wk->params.flags | ATEL_SOUND_ACTOR) & ~ATEL_SOUND_SEGMENT;
         g_TkSndKickFlag = 1;
         g_TkSndLastKickId = pan;
         Snd3dFootRequest(&wk->work, 1, 0x100);

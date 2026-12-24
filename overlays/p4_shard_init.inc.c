@@ -82,13 +82,13 @@ void P4_SHARD_INIT_FUNC(P4SrcModel *src, P4Shards *dst, P4Param *prm)
         e->racc[2] = f + op_random(prm->racc_rnd[2]);
         e->life = prm->life;
         e->wait = op_irandom(prm->wait_rnd) + prm->wait;
-        if (dst->mode == 1) {
+        if (dst->mode == P4_SHARD_CYLINDRICAL) {
             e->pos[2] = op_deg_get_5(0.0f, 0.0f, cx, cz, &dist);
             e->pos[0] = dist;
         }
         scale = prm->scale;
         scale *= 1.0f / 4096;
-        if (dst->mode == 0) {
+        if (dst->mode == P4_SHARD_CARTESIAN) {
             e->vel[0] *= scale;
             e->vel[1] *= scale;
             e->vel[2] *= scale;
@@ -96,7 +96,7 @@ void P4_SHARD_INIT_FUNC(P4SrcModel *src, P4Shards *dst, P4Param *prm)
             e->acc[1] *= scale;
             e->acc[2] *= scale;
         }
-        if (dst->mode == 1) {
+        if (dst->mode == P4_SHARD_CYLINDRICAL) {
             e->vel[0] *= scale;
             e->vel[1] *= scale;
             e->acc[0] *= scale;

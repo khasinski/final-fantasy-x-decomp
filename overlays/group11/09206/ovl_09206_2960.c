@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 
 #include "ovl_qword.h"
@@ -23,19 +24,19 @@ void effect_gs_set_test_tex1_zbuf_clamp(void) {
     p++;
 
     p->d[0] = 0x0005000DULL;
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
     p++;
 
     p->d[0] = 0x21ULL;
-    p->d[1] = 0x14ULL;
+    p->d[1] = GS_REG_TEX1_1;
     p++;
 
     p->d[0] = 0x31000108ULL;
-    p->d[1] = 0x4EULL;
+    p->d[1] = GS_REG_ZBUF_1;
     p++;
 
     p->d[0] = 0x5ULL;
-    p->d[1] = 0x8ULL;
+    p->d[1] = GS_REG_CLAMP_1;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);

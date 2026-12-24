@@ -564,13 +564,13 @@ int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
             continue;
         }
         switch (ctx->images[i].psm) {
-        case 0x14:
-        case 0x24:
-        case 0x2C:
+        case SCE_GS_PSMT4:
+        case SCE_GS_PSMT4HL:
+        case SCE_GS_PSMT4HH:
             cnt = 0x10;
             break;
-        case 0x13:
-        case 0x1B:
+        case SCE_GS_PSMT8:
+        case SCE_GS_PSMT8H:
             cnt = 0x100;
             break;
         default:
@@ -581,13 +581,13 @@ int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
             a[0] = ctx->ent[ctx->images[i].fadeIndex].fadeScale;
             yiColor_ScaleContrast(buf, ctx->images[i].clutData, cnt, a[0]);
             switch (ctx->images[i].psm) {
-            case 0x14:
-            case 0x24:
-            case 0x2C:
+            case SCE_GS_PSMT4:
+            case SCE_GS_PSMT4HL:
+            case SCE_GS_PSMT4HH:
                 yiClutAlloc_copy16(ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex, ctx->images[i].csa);
                 break;
-            case 0x13:
-            case 0x1B:
+            case SCE_GS_PSMT8:
+            case SCE_GS_PSMT8H:
                 yiClutAlloc_copy256(ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex);
                 break;
             }

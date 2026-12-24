@@ -32,14 +32,14 @@ s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     temp_20 = AtelPopStackInteger(a, ctx);
     temp_3 = a->bindingType;
     switch (temp_3) {
-    case 0:
+    case ATEL_BIND_NONE:
     case 3:
         break;
-    case 4:
-    case 5:
+    case ATEL_BIND_GROUP:
+    case ATEL_BIND_DOBJ:
         AtelSetBindObject(a);
         break;
-    case 1:
+    case ATEL_BIND_CHARACTER:
         if (a->character != 0) {
             for (var_17 = 0; var_17 < 2; var_17++) {
                 AtelPushStackInteger(a, ctx, var_17);
@@ -55,7 +55,7 @@ s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
             a->character = 0;
         }
         break;
-    case 2:
+    case ATEL_BIND_CAMERA:
         MsBindOffCamera(a);
         break;
     }
@@ -160,7 +160,7 @@ s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
         Ch_DataRead(chr);
         state = 4;
     case 4:
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         if (Ch_DataReadSync(chr) == 1) {
             r = 0;
         }

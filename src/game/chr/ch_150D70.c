@@ -133,7 +133,7 @@ int Native_501e_ChrWaitMotion_Poll(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.waitMotion ? 0 : 5;
+    return c->vm.waitMotion ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_501f_ChrMotionActive(Actor *a)
@@ -735,5 +735,5 @@ int Native_5049_ChrWaitMotionOf_Poll(Actor *a, Chr **work)
     if (c == 0) {
         return 0;
     }
-    return c->vm.waitMotion ? 0 : 5;
+    return c->vm.waitMotion ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }

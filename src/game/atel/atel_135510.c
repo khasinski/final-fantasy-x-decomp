@@ -179,11 +179,11 @@ int Native_0258_SetEnglishMode_Poll(Actor *a, AtelOpState *op) {
 
     if (op->args.v0 == 0) {
         if (TOSwapInternationalEnvExec()) {
-            r = 5;
+            r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
             op->args.v0 = -1;
         }
     } else {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }

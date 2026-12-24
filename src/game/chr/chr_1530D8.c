@@ -19,7 +19,7 @@ int Native_5010_ChrLoadSystemMgrp(Actor *a, int *p, ScriptCtx *ctx)
 }
 
 int Native_5010_ChrLoadSystemMgrp_Poll(void) {
-    return 5;
+    return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_5010_ChrLoadSystemMgrp_Result(Actor *a, int *p, ScriptCtx *ctx)
@@ -34,7 +34,7 @@ int Native_5001_ChrLoadMotionGroup(Actor *a, int *p, ScriptCtx *ctx)
 }
 
 int Native_5001_ChrLoadMotionGroup_Poll(void) {
-    return 5;
+    return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_5001_ChrLoadMotionGroup_Result(Actor *a, int *p, ScriptCtx *ctx)

@@ -6,6 +6,7 @@
 #include "ffx/model_draw.h"
 #include "ffx/dma_channel.h"
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/particle_sim.h"
 #include "vu0.h"
 #include "ffx/particle_vector.h"
@@ -290,7 +291,7 @@ void pppDrawShapeFieldDraw(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == PPP_STOP_NONE) {
         pppDrawShapeFieldEmit(o, k, ctx);
     }
     pppDrawShapeFieldRender(o, k, ctx, s);
@@ -1626,7 +1627,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     q->ul64[1] = 0xE;
     q++;
     q->ul64[0] = 0x44;
-    q->ul64[1] = 0x42;
+    q->ul64[1] = GS_REG_ALPHA_1;
     q++;
     for (i = 0; i < k->count; i++, p++) {
         float *ofs;
@@ -2002,7 +2003,7 @@ void pppDrawShapeFieldCameraDraw(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (g_pppUpdatePaused == 0) {
-        if (ppvMng->stopMode == 0) {
+        if (ppvMng->stopMode == PPP_STOP_NONE) {
             pppDrawShapeFieldCameraEmit(o, k, ctx);
         }
         pppDrawShapeFieldCameraRender(o, k, ctx, s);

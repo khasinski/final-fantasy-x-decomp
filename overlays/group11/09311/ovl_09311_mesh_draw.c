@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/types.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
@@ -97,11 +98,11 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
         p++;
 
         p->ul64[0] = 0x0A0800D0ULL;
-        p->ul64[1] = 0x4CULL;
+        p->ul64[1] = GS_REG_FRAME_1;
         p++;
 
         p->ul64[0] = 0x0003000DULL;
-        p->ul64[1] = 0x47ULL;
+        p->ul64[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -140,15 +141,15 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     p++;
 
     p->ul64[0] = 0;
-    p->ul64[1] = 0x3FULL;
+    p->ul64[1] = GS_REG_TEXFLUSH;
     p++;
 
     p->ul64[0] = g_GsEnvInitPacket[4];
-    p->ul64[1] = 0x4CULL;
+    p->ul64[1] = GS_REG_FRAME_1;
     p++;
 
     p->ul64[0] = g_GsEnvInitPacket[12];
-    p->ul64[1] = 0x47ULL;
+    p->ul64[1] = GS_REG_TEST_1;
     p++;
 
     p->ul128 = 0;
@@ -156,16 +157,16 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
     p->ul64[1] = 0xE;
     p++;
     p->ul64[0] = 0x50000;
-    p->ul64[1] = 0x47;
+    p->ul64[1] = GS_REG_TEST_1;
     p++;
     p->ul64[0] = 0x21;
-    p->ul64[1] = 0x14;
+    p->ul64[1] = GS_REG_TEX1_1;
     p++;
     p->ul64[0] = 0x31000108;
-    p->ul64[1] = 0x4E;
+    p->ul64[1] = GS_REG_ZBUF_1;
     p++;
     p->ul64[0] = 0x067C007FC00AULL;
-    p->ul64[1] = 8;
+    p->ul64[1] = GS_REG_CLAMP_1;
     p++;
     p->ul64[0] = 0x8000008080ULL;
     p->ul64[1] = 0x3B;
@@ -190,7 +191,7 @@ void mesh_draw_lit_dual_mode(OmdH *mesh, float *view, float *light, u32 fix, int
         for (j = 0; j >= 0; j--) {
             u64 giftag = 0xB02DC00000008001ULL;
             u64 regs = 0x05125125126EULL;
-            u64 alphareg = 0x42;
+            u64 alphareg = GS_REG_ALPHA_1;
             u64 rgbaq = 0x664A21A00ULL;
             u32 *c = color;
 

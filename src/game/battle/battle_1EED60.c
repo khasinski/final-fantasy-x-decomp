@@ -196,7 +196,7 @@ int Native_7041_btlMagicEnd(Actor *a)
 
 int Native_7051_btlWaitNormalEffect(Actor *ctx)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->normalEffectCount != 0) {
         r = 0;

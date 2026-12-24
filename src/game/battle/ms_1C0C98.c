@@ -27,14 +27,14 @@ void SetUpDamageInfo(BtlDamageEntry *dst, BtlDamageEntry *src, BtlChr *c) {
     int i;
     if (src != 0) {
         dst->statusFlags = src->statusFlags;
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++) {
             dst->statusTurns[i] = src->statusTurns[i];
         }
         dst->statusFlags2 = src->statusFlags2;
         dst->specialBuffs = src->specialBuffs;
     } else {
         dst->statusFlags = c->params.statusFlags;
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++) {
             dst->statusTurns[i] = c->params.statusTurns[i];
         }
         dst->statusFlags2 = c->params.statusFlags2;
@@ -463,7 +463,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
         param_d4 = cmd->elements | caster->params.attackElements;
         param_d0 = caster->params.attackPower;
         w_stat = caster->params.attackStatusFlags;
-        if (((tmp_mask >> 1) & 1) || ((tmp_mask >> 2) & 1) || ((tmp_mask >> 3) & 1) || ((tmp_mask >> 4) & 1) || ((tmp_mask >> 5) & 1)) {
+        if (((tmp_mask >> BTL_ST2_DISTILL_POWER) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_MANA) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_SPEED) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_MOVE) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_ABILITY) & 1)) {
             w_stat &= ~2U;
             w_stat &= ~4U;
             w_stat &= ~8U;
@@ -720,12 +720,12 @@ void MsUseChrMpLimit(int id) {
 
 int DmgCalc_ShieldBoost(BtlChr *c, u32 *flags, int dmg) {
     u16 f = c->params.statusFlags2;
-    if ((f >> 6) & 1) {
+    if ((f >> BTL_ST2_SHIELD) & 1) {
         c->params.blockedHit = 1;
         dmg /= 4;
         *flags |= 0x8000;
     }
-    if ((f >> 7) & 1) {
+    if ((f >> BTL_ST2_BOOST) & 1) {
         dmg = dmg * 3 / 2;
     }
     return dmg;
@@ -930,7 +930,7 @@ s32 MsGetComInfo(s32 id, s32 a, s32 b) {
             var_17 = ((s32) var_5 >> 1) & 1;
             break;
         case 9:
-            var_17 = var_5 & 1;
+            var_17 = var_5 & BTL_ELEM_FIRE;
             break;
         }
     }
@@ -993,10 +993,10 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         break;
     }
     if (cmd != 0 && (cmd->damageFlags & 1)) {
-        if ((flags >> 6) & 1) {
+        if ((flags >> BTL_ST_ARMOR_BREAK) & 1) {
             def = 0;
         }
-        if ((flags >> 7) & 1) {
+        if ((flags >> BTL_ST_MENTAL_BREAK) & 1) {
             mdef = 0;
         }
     }
@@ -1126,7 +1126,7 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         break;
     }
     if (cmd != 0 && ((cmd->attackFlags >> 4) & 1)) {
-        if (!((flags >> 1) & 1)) {
+        if (!((flags >> BTL_ST_ZOMBIE) & 1)) {
             ret = -ret;
         }
     }
@@ -1148,7 +1148,7 @@ int DmgCalc_CheckNuls(BattleActionData *command, int mask, BtlDamageEntry *f) {
     int have = 0;
     int need = 0;
 
-    if (mask & 1) {
+    if (mask & BTL_ELEM_FIRE) {
         need++;
         if (f->statusTurns[BTL_NUL_BLAZE] != 0) {
             e = f->statusTurns[BTL_NUL_BLAZE];
@@ -1244,7 +1244,7 @@ int MsCounterCommandProcess(int id, BtlChr *c, int x, BtlChr *c2) {
 
 void DmgCalc_QueueRemoveStatusOnHit(int unused, BtlChr *c, BattleActionData *act, BattleEffectCounts *unused2, BattleEffectCounts *cnt, BtlDamageEntry *b) {
     if ((act->attackFlags & 3) == 1) {
-        if (((b->statusFlags >> BTL_ST_CONFUSE) & 1) && !((c->params.autoStatus.flags >> 8) & 1)) {
+        if (((b->statusFlags >> BTL_ST_CONFUSE) & 1) && !((c->params.autoStatus.flags >> BTL_ST_CONFUSE) & 1)) {
             b->statusFlags &= ~0x100;
             cnt->withFlag40++;
         }
@@ -1446,7 +1446,7 @@ int DmgCalc_ReelBonus(BtlChr *c, int v) {
 
 void DmgCalc_ShatterFail(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffectCounts *cnt, int *arr) {
     int i;
-    if (((a->statusFlags >> BTL_ST_STONE) & 1) != 0 && ((b >> 2) & 1) != 0 && ((a->statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) {
+    if (((a->statusFlags >> BTL_ST_STONE) & 1) != 0 && ((b >> BTL_ST_STONE) & 1) != 0 && ((a->statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) {
         *p = 0;
         for (i = 2; i >= 0; i--) {
             arr[i] = 0;
@@ -1628,7 +1628,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
             hit = 0;
             resist = target->params.statusResist[i];
             if (!((cmd->attackFlags >> 5) & 1)) {
-                if (j < 0 && (((1 << i) >> 11) & 1)) {
+                if (j < 0 && (((1 << i) >> BTL_ST_THREATEN) & 1)) {
                     int r = brnd(MsGetRndChr(a0, 2)) % 100;
                     if (r < resist) {
                         hit = 1;
@@ -1637,7 +1637,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     }
                 } else {
                     int r = brnd(MsGetRndChr(a0, 2)) % 101;
-                    if (i == 0) {
+                    if (i == BTL_ST_DEATH) {
                         if ((res->statusFlags >> BTL_ST_ZOMBIE) & 1) {
                             resist = 0xFE;
                         }
@@ -1661,8 +1661,8 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     bit = 1 << i;
                     st = MsCheckStat(i);
                     if ((cmd->attackFlags >> 5) & 1) {
-                        if (((res->statusFlags >> BTL_ST_STONE) & 1) && !((bit >> 2) & 1)) {
-                        } else if (i == 0 && ((res->statusFlags >> BTL_ST_ZOMBIE) & 1)) {
+                        if (((res->statusFlags >> BTL_ST_STONE) & 1) && !((bit >> BTL_ST_STONE) & 1)) {
+                        } else if (i == BTL_ST_DEATH && ((res->statusFlags >> BTL_ST_ZOMBIE) & 1)) {
                             if ((target->params.specialFlags >> 2) & 1) {
                                 immune++;
                             } else {
@@ -1684,7 +1684,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                         } else {
                             int ok;
                             u16 e = target->params.autoStatus.flags;
-                            if (((e >> 8) & 1) || ((e >> 10) & 1) || ((e >> 11) & 1) || ((e >> 9) & 1)) {
+                            if (((e >> BTL_ST_CONFUSE) & 1) || ((e >> BTL_ST_PROVOKE) & 1) || ((e >> BTL_ST_THREATEN) & 1) || ((e >> BTL_ST_BERSERK) & 1)) {
                                 ok = 0;
                             } else {
                                 ok = 1;
@@ -1705,14 +1705,14 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                     res->statusFlags = (res->statusFlags | bit) & 0xF1FF;
                                     did++;
                                 }
-                            } else if ((bit >> 10) & 1) {
+                            } else if ((bit >> BTL_ST_PROVOKE) & 1) {
                                 if (ok) {
                                     res->statusFlags |= bit;
                                     did++;
                                     target->params.provokerId = a0;
                                     res->statusFlags &= 0xF4FF;
                                 }
-                            } else if ((bit >> 11) & 1) {
+                            } else if ((bit >> BTL_ST_THREATEN) & 1) {
                                 if (res->statusTurns[BTL_HASTE] == 0xFF || res->statusTurns[BTL_SLOW] == 0xFF) {
                                     f = 0;
                                 } else {
@@ -1747,7 +1747,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 int k;
                                 res->statusFlags = bit;
                                 did++;
-                                for (k = 0; k < 13; k++) {
+                                for (k = 0; k < BTL_TIMED_COUNT; k++) {
                                     *(res->statusTurns + k) = 0;
                                 }
                                 res->statusFlags2 &= 0x813F;
@@ -1801,7 +1801,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 res_t[j] = dur;
                                 did++;
                                 res->statusFlags2 &= 0xF7FF;
-                            } else if ((bit >> 11) & 1) {
+                            } else if ((bit >> BTL_HASTE) & 1) {
                                 if (f) {
                                     res_t[j] = dur;
                                     did++;
@@ -1810,7 +1810,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 } else {
                                     mask = bit;
                                 }
-                            } else if ((bit >> 12) & 1) {
+                            } else if ((bit >> BTL_SLOW) & 1) {
                                 if (f) {
                                     res_t[j] = dur;
                                     did++;
@@ -1834,7 +1834,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     immune++;
                     if (j < 0) {
                         bit = 1 << i;
-                        if ((bit >> 2) & 1) {
+                        if ((bit >> BTL_ST_STONE) & 1) {
                             flags |= 0x4000;
                         }
                         if ((bit >> 1) & 1) {
@@ -1848,7 +1848,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                         if ((bit >> 1) & 1) {
                             flags |= 0x400;
                         }
-                        if ((bit >> 2) & 1) {
+                        if ((bit >> BTL_DARKNESS) & 1) {
                             flags |= 0x800;
                         }
                     }
@@ -1878,7 +1878,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                 applied->withFlag80 += did;
                 removed->withFlag80 += undid;
             }
-            if (((mask >> 11) & 1) || ((mask >> 12) & 1)) {
+            if (((mask >> BTL_HASTE) & 1) || ((mask >> BTL_SLOW) & 1)) {
                 p_dmg[2] = 0;
             }
         }
@@ -1888,7 +1888,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
 
 
 int DmgCalc_IsDistill(int x) {
-    if (((x >> 1) & 1) || ((x >> 2) & 1) || ((x >> 3) & 1) || ((x >> 4) & 1) || ((x >> 5) & 1)) {
+    if (((x >> BTL_ST2_DISTILL_POWER) & 1) || ((x >> BTL_ST2_DISTILL_MANA) & 1) || ((x >> BTL_ST2_DISTILL_SPEED) & 1) || ((x >> BTL_ST2_DISTILL_MOVE) & 1) || ((x >> BTL_ST2_DISTILL_ABILITY) & 1)) {
         return -1;
     }
     return 0;

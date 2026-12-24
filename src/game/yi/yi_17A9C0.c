@@ -4,6 +4,8 @@
  * texture swap frames. Texture pixels go to the GS, or, from GS block 0x3C00 on, into a buffer in main memory, where
  * 8-bit images are reordered. The two writers, which save the same chunks to a file, have no caller. */
 #include "common.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
@@ -429,7 +431,7 @@ void yiSendFrameRegsPacket(void) {
     g_YiFrameGifPacket[3] = 0;
     temp_3[0] = 0x01000000;
     temp_3[1] = 1;
-    temp_3[2] = 0x4C;
+    temp_3[2] = GS_REG_FRAME_1;
     temp_3[3] = 0;
     temp_2 = &g_YiFrameGifPacket[8];
     temp_2[0] = 0x01000000;
@@ -536,13 +538,13 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             data += 0x40;
             Sg_MFIFOSync();
             sceGsSyncPath(0, 0);
-            if (tex->psm == 0x14) {
-                sceGsSetDefLoadImage(&gs_ctx, (s16)tex->bp, (s16)(tex->tbw >> 1), 0, 0, 0, (s16)(tex->w >> 1), (s16)(tex->h >> 2));
+            if (tex->psm == SCE_GS_PSMT4) {
+                sceGsSetDefLoadImage(&gs_ctx, (s16)tex->bp, (s16)(tex->tbw >> 1), SCE_GS_PSMCT32, 0, 0, (s16)(tex->w >> 1), (s16)(tex->h >> 2));
                 info[2] = tex->tbw >> 1;
                 info[3] = tex->w >> 1;
                 info[4] = tex->h >> 1;
                 info[0] = tex->bp;
-                info[1] = 0;
+                info[1] = SCE_GS_PSMCT32;
             } else {
                 u32 w04, w08, psm, w, h;
                 sceGsSetDefLoadImage(&gs_ctx, (s16)tex->bp, (s16)tex->tbw, (s16)tex->psm, 0, 0, (s16)tex->w, (s16)tex->h);
@@ -577,15 +579,15 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
                 break;
             case 2:
                 ctx->mode = m;
-                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, YI_PALETTE_COUNT, m);
                 break;
             case 3:
                 ctx->mode = m;
-                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, YI_PALETTE_COUNT, m);
                 break;
             case 4:
                 ctx->mode = m;
-                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, 0x48, m);
+                yiClutAlloc_makepacket(ctx, (const R2Quad *)data, YI_PALETTE_COUNT, m);
                 break;
             case -1: /* DEBT(FAKE): guessed value. The order of the tests needs one more label; 61 and everything above fits.
                       * The same function in FFX.exe, at 0x90F900, could settle it. */
@@ -1027,9 +1029,9 @@ void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     DmaChannel *ch;
 
     switch (a1->psm) {
-    case 0x14:
-    case 0x24:
-    case 0x2C:
+    case SCE_GS_PSMT4:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
         size >>= 1;
         break;
     case 2:
@@ -1130,9 +1132,9 @@ wait_finish:
     size = (s32)packet->gif.trxreg.size.height * (s32)packet->gif.trxreg.size.width;
     psm = (s32)packet->gif.bitbltbuf.source.format;
     switch (psm) {
-    case 0x14:
-    case 0x24:
-    case 0x2C:
+    case SCE_GS_PSMT4:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
         size >>= 1;
         break;
     case 2:
@@ -1182,7 +1184,7 @@ wait_finish:
 
 void yiStoreVramToTextureData(YiRenderWork *ctx) {
     GsStoreImage sp;
-    sceGsSetDefStoreImage(&sp, 0x3C00, 1, 0, 0, 0, 0x40, 0x400);
+    sceGsSetDefStoreImage(&sp, 0x3C00, 1, SCE_GS_PSMCT32, 0, 0, 0x40, 0x400);
     yiExecStoreImage(&sp, ctx->textureData);
 }
 
@@ -1229,13 +1231,13 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
         size = ctx->res[i].w * ctx->res[i].h;
 
         switch (ctx->res[i].psm) {
-        case 0x14:
+        case SCE_GS_PSMT4:
             size /= 2;
             break;
-        case 0x24:
+        case SCE_GS_PSMT4HL:
             size /= 2;
             break;
-        case 0x2C:
+        case SCE_GS_PSMT4HH:
             size /= 2;
             break;
         case 2:
@@ -1250,17 +1252,17 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
         }
 
         switch (ctx->res[i].psm) {
-        case 0x14:
+        case SCE_GS_PSMT4:
             buf = (u8 *)yiMalloc(size << 1);
-            sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)(ctx->res[i].tbw >> 1), 0, 0, 0, (s16)(ctx->res[i].w >> 1), (s16)(ctx->res[i].h >> 2));
+            sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)(ctx->res[i].tbw >> 1), SCE_GS_PSMCT32, 0, 0, (s16)(ctx->res[i].w >> 1), (s16)(ctx->res[i].h >> 2));
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
             FlushCache(0);
             break;
-        case 0x2C: {
+        case SCE_GS_PSMT4HH: {
             buf = (u8 *)yiMalloc(size << 3);
-            sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
+            sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, SCE_GS_PSMCT32, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
@@ -1274,9 +1276,9 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             FlushCache(0);
             break;
         }
-        case 0x24: {
+        case SCE_GS_PSMT4HL: {
             buf = (u8 *)yiMalloc(size << 3);
-            sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
+            sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, SCE_GS_PSMCT32, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
@@ -1287,7 +1289,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             FlushCache(0);
             break;
         }
-        case 0x1B:
+        case SCE_GS_PSMT8H:
         default:
             buf = (u8 *)yiMalloc(size);
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, (s16)ctx->res[i].psm, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
@@ -1316,12 +1318,12 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     buf = (u8 *)yiMalloc(size);
     switch (ctx->mode) {
     case 0:
-        sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 4, 0, 0, 0, 0x100, 0x48);
+        sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 4, SCE_GS_PSMCT32, 0, 0, 0x100, 0x48);
         FlushCache(0);
         sceGsExecStoreImage(&gs_ctx, buf);
         break;
     case 1:
-        sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 1, 0, 0, 0, 0x40, 0x120);
+        sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 1, SCE_GS_PSMCT32, 0, 0, 0x40, 0x120);
         FlushCache(0);
         sceGsExecStoreImage(&gs_ctx, buf);
         break;
@@ -1329,7 +1331,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     case 3:
     case 4: {
         u32 *dst = (u32 *)buf;
-        for (j = 0; j < 0x48; j++) {
+        for (j = 0; j < YI_PALETTE_COUNT; j++) {
             u32 *src = ctx->source[j].colors;
             for (k = 63; k >= 0; k--) {
                 dst[0] = src[0];

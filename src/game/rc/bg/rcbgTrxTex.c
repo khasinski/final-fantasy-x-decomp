@@ -4,6 +4,7 @@
  * together. rcbgLoadBin in rcbgMain.c loads these from the map data, and the field particles choose their frame and
  * GS address through rc_19CFE0.c. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -166,8 +167,8 @@ void rcbgTrxTexSetAddr(RcbgTrxTex *o, V2Tex0 tex)
     int cbp = tex.cbp;
 
     o->tex0.fields = tex;
-    rcbgTrxSetRegs(&o->image, tbp, tbw, 0x13, 0, 0, o->width, o->height);
-    rcbgTrxSetRegs(&o->palette, cbp, 1, 0, 0, 0, 0x10, 0x10);
+    rcbgTrxSetRegs(&o->image, tbp, tbw, SCE_GS_PSMT8, 0, 0, o->width, o->height);
+    rcbgTrxSetRegs(&o->palette, cbp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
 }
 
 void rcbgTrxTexDraw(RcbgTrxTex *o)

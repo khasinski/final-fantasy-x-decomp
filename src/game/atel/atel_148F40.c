@@ -659,7 +659,7 @@ s32 AtelCheckEventEffectStart(s32 id)
         break;
     case 5:
         AtelSetEffectState(0);
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
     return r;
@@ -672,7 +672,7 @@ int Atel_EffectEndPoll(int id)
     switch (MsEventEffectGetStat()) {
     case 0:
     case 6:
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         AtelSetOverlayStatus(4);
         break;
     case 1:

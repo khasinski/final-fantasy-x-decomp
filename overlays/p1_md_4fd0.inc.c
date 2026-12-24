@@ -52,7 +52,7 @@ void P1_MD_4FD0_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1M
     P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
-    case 0x10:
+    case MDC_TRIANGLE_GROUP:
         {
             unsigned long tag0 = 0x902DC00000008001UL;
             unsigned long reglist = 0x0000000412412412UL;

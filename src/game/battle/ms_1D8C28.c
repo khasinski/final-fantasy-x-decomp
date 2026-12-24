@@ -944,7 +944,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         }
         st = c->params.statusTurns;
         e = g_BtlEffectTables.timed;
-        for (i = 0; i < 13; i++, e++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             u8 v = st[i];
             if ((u32)(v - 1) < 0xFD && (e->flags & BTL_TICK_ROUND)) {
                 st[i] = v - 1;
@@ -955,22 +955,22 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         }
     }
 
-    if (((c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1) && !((c->params.autoStatus.flags2 >> 11) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_DEFEND) & 1)) {
         c->params.statusFlags2 &= ~0x800;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) && !((c->params.autoStatus.flags2 >> 12) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_GUARD) & 1)) {
         c->params.statusFlags2 &= ~0x1000;
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) && !((c->params.autoStatus.flags2 >> 13) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_SENTINEL) & 1)) {
         c->params.statusFlags2 &= ~0x2000;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) && !((c->params.autoStatus.flags2 >> 6) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_SHIELD) & 1)) {
         c->params.statusFlags2 &= ~0x40;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_BOOST) & 1) && !((c->params.autoStatus.flags2 >> 7) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_BOOST) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_BOOST) & 1)) {
         c->params.statusFlags2 &= ~0x80;
     }
 
@@ -1010,7 +1010,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
         BattleStatusEffect *e = g_BtlEffectTables.timed;
         int i;
 
-        for (i = 0; i < 13; i++, e++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             int v = p[i];
             if (v > 0 && v < 0xFE) {
                 if ((e->flags & BTL_TICK_TURN) != 0) {

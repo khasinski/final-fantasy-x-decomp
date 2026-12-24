@@ -4,6 +4,7 @@
  * specular data, and for each part of the model its material, texture and vertices, and goes out through the MFIFO.
  * The character renderer in ch_10AD70.c sets the options and calls the builder once per visible model. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -173,31 +174,31 @@ void *Ch_PacketBuildDrawSetup(QwPkt *pkt)
     pkt++;
 
     pkt->d[0] = 0x5000F;
-    pkt->d[1] = 0x47;
+    pkt->d[1] = GS_REG_TEST_1;
     pkt++;
 
     pkt->d[0] = 0x0000008000000068ULL;
-    pkt->d[1] = 0x42;
+    pkt->d[1] = GS_REG_ALPHA_1;
     pkt++;
 
     pkt->d[0] = 0;
-    pkt->d[1] = 0x49;
+    pkt->d[1] = GS_REG_PABE;
     pkt++;
 
     pkt->d[0] = 5;
-    pkt->d[1] = 0x14;
+    pkt->d[1] = GS_REG_TEX1_1;
     pkt++;
 
-    pkt->d[1] = 0x3F;
+    pkt->d[1] = GS_REG_TEXFLUSH;
     pkt++;
 
     pkt->d[0] = 5;
-    pkt->d[1] = 0x8;
+    pkt->d[1] = GS_REG_CLAMP_1;
     p = Sg_TextureGetSpecular();
     pkt++;
 
     pkt->d[0] = p->tex0.value;
-    pkt->d[1] = 6;
+    pkt->d[1] = GS_REG_TEX0_1;
     g_ChrPacketGifTag[0] = 0x1000000000000001ULL;
     g_ChrPacketGifTag[1] = (g_ChrPacketTexture != 0) ? 0xE : 0xF;
     pkt++;
@@ -296,13 +297,13 @@ void *Ch_EffectPacketBuildSetup(QwPkt *pkt)
     pkt->d[1] = 0x0EEEEEEE;
     pkt++;
     pkt->d[0] = 0x7000F;
-    pkt->d[1] = 0x48;
+    pkt->d[1] = GS_REG_TEST_2;
     pkt++;
     pkt->d[0] = 0x44;
-    pkt->d[1] = 0x43;
+    pkt->d[1] = GS_REG_ALPHA_2;
     pkt++;
     pkt->d[0] = 0;
-    pkt->d[1] = 0x49;
+    pkt->d[1] = GS_REG_PABE;
     pkt++;
     if (g_ChrEffectTexLinear) {
         pkt->d[0] = 0x25;
@@ -315,7 +316,7 @@ void *Ch_EffectPacketBuildSetup(QwPkt *pkt)
     pkt->d[1] = 0x9;
     pkt++;
     pkt->d[0] = 0x1;
-    pkt->d[1] = 0x46;
+    pkt->d[1] = GS_REG_COLCLAMP;
     return pkt + 1;
 }
 
@@ -383,14 +384,14 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
     pkt->d[0] = 0x3000000000008001ULL;
     pkt->d[1] = 0xEEE;
     pkt++;
-    pkt->d[1] = 0x3F;
+    pkt->d[1] = GS_REG_TEXFLUSH;
     pkt++;
     pkt->d[0] = tex->tex0.value;
     pkt->d[1] = 7;
     pkt++;
     pkt->w[0] = tex->alphaMode;
     pkt->w[1] = tex->alphaFix;
-    pkt->d[1] = 0x43;
+    pkt->d[1] = GS_REG_ALPHA_2;
     pkt++;
     if (g_ChrPacketTexMode == 2) {
         pkt->q = 0;

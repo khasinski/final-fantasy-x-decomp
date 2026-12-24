@@ -230,7 +230,7 @@ int MsWaitMotionPick(Chr *w, BtlChr *c, int r) {
 
 int Native_7008_btlWaitMotion(Actor *ctx)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
     BtlChr *c;
     Chr *w;
@@ -241,14 +241,14 @@ int Native_7008_btlWaitMotion(Actor *ctx)
         if (c->motionDisabled != 0) {
             r = 0;
         } else if (w != 0) {
-            r = MsWaitMotionPick(w, c, 5);
+            r = MsWaitMotionPick(w, c, ATEL_POLL_DONE | ATEL_POLL_CONTINUE);
         }
     }
     return r;
 }
 
 int Native_709d_btlWaitMotion_avoid(Actor *a) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     int id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         if (MsGetChr(id)->avoidFlag != 0) {
@@ -821,7 +821,7 @@ void Native_704c_btlWaitReqMotion(Actor *ctx, int *out, ScriptCtx *arg)
 
 int Native_704c_btlWaitReqMotion_Poll(Actor *ctx, int *p)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsAnyChrMotion(*p)) {
         r = 0;

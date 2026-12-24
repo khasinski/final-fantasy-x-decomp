@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u64;
@@ -92,13 +93,13 @@ void effect_zoom_blur_task(TaskObj *t)
     s1->q[0].d[0] = 0x1000000000008005ULL;
     s1->q[0].d[1] = 0xEULL;
     s1->q[1].d[0] = 0x3000DULL;
-    s1->q[1].d[1] = 0x47ULL;
+    s1->q[1].d[1] = GS_REG_TEST_1;
     s1->q[2].d[0] = alpha;
-    s1->q[2].d[1] = 0x42ULL;
+    s1->q[2].d[1] = GS_REG_ALPHA_1;
     s1->q[3].d[0] = 0x067C007FC00AULL;
-    s1->q[3].d[1] = 0x8ULL;
+    s1->q[3].d[1] = GS_REG_CLAMP_1;
     s1->q[4].d[0] = tex0;
-    s1->q[4].d[1] = 0x6ULL;
+    s1->q[4].d[1] = GS_REG_TEX0_1;
     s1->q[5].d[0] = 0x0000008000008080ULL;
     s1->q[5].d[1] = 0x3BULL;
     effect_project_target_to_screen(s1);
@@ -144,7 +145,7 @@ void effect_zoom_blur_task(TaskObj *t)
     p->s[3] = 0;
 
     s1->q[12].d[0] = g_GsEnvTestEntry.d[0];
-    s1->q[12].d[1] = 0x47ULL;
+    s1->q[12].d[1] = GS_REG_TEST_1;
     op_packet_add_ot_after_ppp(s1, 14, 4, 0);
 
     if (s1->w108 <= 0) {

@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
+#include "ffx/omd_type.h"
 
 extern void tri_calc_normal(float *, float *, float *, float *);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
@@ -59,7 +60,7 @@ void mesh_calc_bounds_center(MeshHeader *mesh, float *min, float *max, float *ce
     count = mesh->primCount;
     while (count > 0) {
         TriangleRecord *triangle = (TriangleRecord *)(batch + 1);
-        if (batch->type == 3) {
+        if (batch->type == OMD_GT3L) {
             for (i = 0; i < batch->face_count; i++, triangle++) {
                 a[0] = verts[triangle->vertex_index[0]].x;
                 a[1] = verts[triangle->vertex_index[0]].y;

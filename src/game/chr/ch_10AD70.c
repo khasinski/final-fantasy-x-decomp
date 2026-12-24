@@ -1011,7 +1011,7 @@ void Ch_DrawShadow(s32 use_spad)
             base->q.q8 = 0x43;
             base++;
             base->q.q0 = 0x51001;
-            base->q.q8 = 0x48;
+            base->q.q8 = GS_REG_TEST_2;
             SendSpadToMFIFO(pkt);
         }
     } else {
@@ -1026,7 +1026,7 @@ void Ch_DrawShadow(s32 use_spad)
             base->q.q8 = 0x43;
             base++;
             base->q.q0 = 0x51001;
-            base->q.q8 = 0x48;
+            base->q.q8 = GS_REG_TEST_2;
             base++;
             FlushCache(0);
             sceDmaSync(dmaGif, 0, 0);

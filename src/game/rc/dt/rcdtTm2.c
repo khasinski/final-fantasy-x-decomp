@@ -152,7 +152,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
     Tim2Pic *pic = &t->pic;
 
     if (pic->clutColors == 0x100) {
-        sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, pic->clutColors / 16);
+        sceGsSetDefLoadImage(li, (short)bp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, pic->clutColors / 16);
         FlushCache(0);
         sceGsExecLoadImage(li, t->clut);
         sceGsSyncPath(0, 0);
@@ -160,7 +160,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
         memset(buf, 0, 0x400);
         *(Tim2Clut8 *)&buf[0] = ((Tim2Clut8 *)t->clut)[0];
         *(Tim2Clut8 *)&buf[0x40] = ((Tim2Clut8 *)t->clut)[1];
-        sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(li, (short)bp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
         FlushCache(0);
         sceGsExecLoadImage(li, buf);
         sceGsSyncPath(0, 0);

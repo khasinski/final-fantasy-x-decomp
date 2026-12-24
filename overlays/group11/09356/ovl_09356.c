@@ -89,7 +89,7 @@ void thrust_kick_seq_approach_kick_motion(W3Task *t)
 
     rcefPlaySe(0);
     MsGetDamageStatus(g_RcefMainCtx.eff_id, tgt, 0, 0, &v, 0, 0, 0);
-    if ((v >> 8) & 1) {
+    if ((v >> BTL_ST2_EJECT) & 1) {
         rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_eject_setup_delay18);
     } else {
         rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_stagger_setup_delay18);

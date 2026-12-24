@@ -1,5 +1,6 @@
 /* Shared 09128-family VU0 triangle/env-map renderer (1932 B, 10 containers). */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ovl_qword.h"
 #include "ovl_vec.h"
 #include "vu0.h"
@@ -78,7 +79,7 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
             s2->d[1] = 0x41241241268EULL;
             s2++;
             s2->d[0] = 0x8000000044ULL;
-            s2->d[1] = 0x42ULL;
+            s2->d[1] = GS_REG_ALPHA_1;
             s2++;
             s5 = 0;
             s2->d[0] = tex_mode;
@@ -91,7 +92,7 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
             t3->d[1] = 0x04124124126EULL;
             t3++;
             t3->d[0] = 0x8000000048ULL;
-            t3->d[1] = 0x42ULL;
+            t3->d[1] = GS_REG_ALPHA_1;
             t3++;
             t3->d[0] = arg2;
             t3++;

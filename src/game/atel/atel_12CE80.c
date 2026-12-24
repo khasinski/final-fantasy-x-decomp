@@ -25,7 +25,7 @@ s32 Native_00db_EventEffectRead_Poll(Actor *a, s32 *op, ScriptCtx *ctx)
     AtelEventEffectRead(op[0]);
     if (MsEventEffectGetStat() == 1) {
         AtelGetCurCtrlWork();
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }
@@ -37,7 +37,7 @@ s32 Native_00dc_EventEffectStart_Poll(Actor *a)
 {
     s32 v = AtelCheckEventEffectStart(a->id);
 
-    if (v & 1) {
+    if (v & ATEL_POLL_DONE) {
         AtelGetCurCtrlWork();
     }
     return v;

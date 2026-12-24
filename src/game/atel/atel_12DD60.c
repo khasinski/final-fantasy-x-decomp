@@ -21,7 +21,7 @@ int Native_0105_MusicWaitLoaded_Poll(void)
     if (r != 0) {
         r = 0;
     } else {
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }

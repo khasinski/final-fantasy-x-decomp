@@ -26,7 +26,7 @@ void rcbgPalFini(RcPaletteAnimation *p)
 void rcbgPalAlloc(RcPaletteAnimation *b, int n)
 {
     b->img = rcbgTrxNew();
-    rcbgTrxSetRegsAlloc(b->img, 0x2E00, 1, 0, 0, 0, 0x10, 0x10, n + 1);
+    rcbgTrxSetRegsAlloc(b->img, 0x2E00, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10, n + 1);
 }
 
 u8 *rcbgPalGetEntryData(RcPaletteAnimation *b, int n) {

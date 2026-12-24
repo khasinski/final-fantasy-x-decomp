@@ -1,5 +1,6 @@
 #include "ffx/model_work.h"
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "textured_mesh_matrix.h"
 #include "vu0.h"
@@ -99,19 +100,19 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     out->d[1] = 14;
     out++;
     out->d[0] = 0x7000d;
-    out->d[1] = 71;
+    out->d[1] = GS_REG_TEST_1;
     out++;
     out->d[0] = 33;
-    out->d[1] = 20;
+    out->d[1] = GS_REG_TEX1_1;
     out++;
     out->d[0] = 0x31000108;
-    out->d[1] = 78;
+    out->d[1] = GS_REG_ZBUF_1;
     out++;
     out->d[0] = 5;
-    out->d[1] = 8;
+    out->d[1] = GS_REG_CLAMP_1;
     out++;
     out->d[0] = (long)fogColor[0] | ((unsigned long)(long)fogColor[1] << 8) | ((unsigned long)(long)fogColor[2] << 16);
-    out->d[1] = 61;
+    out->d[1] = GS_REG_FOGCOL;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
     out = BASE;
@@ -185,10 +186,10 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
 
             /* TEX0 and ALPHA of the group */
             header->d[0] = ((unsigned long)group->tex0[1] << 32) | group->tex0[0];
-            header->d[1] = 6;
+            header->d[1] = GS_REG_TEX0_1;
             header++;
             header->d[0] = ((unsigned long)group->alpha[1] << 32) | group->alpha[0];
-            header->d[1] = 66;
+            header->d[1] = GS_REG_ALPHA_1;
             face = (Triangle *)(group + 1);
             {
                 Word *packet = BASE;

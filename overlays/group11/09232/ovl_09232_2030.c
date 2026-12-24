@@ -87,7 +87,7 @@ int doom_effect_setup(int a0)
     doom_compute_anchor_pos(g_reaper_pos, g_target_chr);
     MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &sp44, 0, 0, 0);
     {
-        s32 f = (sp44 >> 14) & 1;
+        s32 f = (sp44 >> BTL_ST2_DOOM) & 1;
         g_doom_inflicted = f;
     }
     timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, 7);

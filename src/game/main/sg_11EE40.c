@@ -4,6 +4,7 @@
  * in chr_119F30.c use them. The capture reads the frame buffer back from the GS and writes it as a BMP of 512x416; a
  * second version, without a caller, writes the Z buffer. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -195,8 +196,8 @@ void Sg_CaptureToFile(char *name)
     buf1 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x103);
     buf2 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x104);
     out = (u8 *)user_mallocD(0x138000, 6, g_SgEmptyStr, 0x105);
-    sceGsSetDefStoreImage(&g_SgCaptureStoreImages[0], tbp1, 8, 0, 0, 0, 0x200, 0x1A0);
-    sceGsSetDefStoreImage(&g_SgCaptureStoreImages[1], tbp2, 8, 0, 0, 0, 0x200, 0x1A0);
+    sceGsSetDefStoreImage(&g_SgCaptureStoreImages[0], tbp1, 8, SCE_GS_PSMCT32, 0, 0, 0x200, 0x1A0);
+    sceGsSetDefStoreImage(&g_SgCaptureStoreImages[1], tbp2, 8, SCE_GS_PSMCT32, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecStoreImage(&g_SgCaptureStoreImages[0], buf1);
     sceGsExecStoreImage(&g_SgCaptureStoreImages[1], buf2);

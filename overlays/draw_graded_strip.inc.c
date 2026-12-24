@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "trail_effect.h"
 #include "vu0_overlay.h"
+#include "ffx/omd_type.h"
 
 typedef float Matrix[4][4];
 typedef struct {
@@ -106,7 +107,7 @@ static inline void build_strip(Strip *s) {
     sceVu0ScaleVector(&center, &delta, t);
     sceVu0AddVector(&center, &center, &start);
     primitive->flag = 0;
-    primitive->ptype = 4;
+    primitive->ptype = OMD_G4;
     primitive->pc = 4;
     primitive->tex0 = 0;
     c0 = (channels[0][0] & 255) | ((channels[0][1] & 255) << 8) | ((channels[0][2] & 255) << 16) | ((channels[0][3] & 255) << 24);

@@ -19,7 +19,7 @@ int Native_70bc_btlWaitNomEff(Actor *a, int *p, ScriptCtx *ctx)
 
 int Native_70bc_btlWaitNomEff_Poll(Actor *ctx, int *p)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsGetChr(*p)->normalEffectCount != 0) {
         r = 0;
@@ -36,7 +36,7 @@ int Native_70d1_btlGetNomEff(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_7063_btlWaitHitEffect(Actor *ctx)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->hitEffectCount != 0) {
         r = 0;
@@ -53,7 +53,7 @@ int Native_70bd_btlWaitHitEff(Actor *a, int *p, ScriptCtx *ctx)
 
 int Native_70bd_btlWaitHitEff_Poll(Actor *ctx, int *p)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsGetChr(*p)->hitEffectCount != 0) {
         r = 0;
@@ -107,7 +107,7 @@ int Native_7104_btlSetCommandEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_7105_btlWaitStone(Actor *ctx)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->stoneEffectDone == 0) {
         r = 0;

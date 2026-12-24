@@ -2,6 +2,7 @@
  * .text: 2 functions (836 bytes)
  */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 
 typedef unsigned long u64;
@@ -42,7 +43,7 @@ void mind_blast_upload_capture_cb(u8 *a0)
     p->d[1] = 0x0EULL;
     p++;
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->d[1] = GS_REG_TEXFLUSH;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 }
@@ -74,13 +75,13 @@ void mind_blast_white_fade_task(void *a0)
     p->d[1] = 0x0EULL;
     p++;
     p->d[0] = 0x0005000DULL;
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
     p++;
     p->d[0] = 0x31000108ULL;
-    p->d[1] = 0x4EULL;
+    p->d[1] = GS_REG_ZBUF_1;
     p++;
     p->d[0] = 0x0000008000000048ULL;
-    p->d[1] = 0x42ULL;
+    p->d[1] = GS_REG_ALPHA_1;
     p++;
     p->q = 0;
     p->d[0] = 0x5022400000008001ULL;
@@ -108,10 +109,10 @@ void mind_blast_white_fade_task(void *a0)
     p->d[1] = 0x0EULL;
     p++;
     p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
     p++;
     p->d[0] = g_GsEnvInitPacket[6];
-    p->d[1] = 0x4EULL;
+    p->d[1] = GS_REG_ZBUF_1;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 }

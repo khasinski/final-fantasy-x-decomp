@@ -4,6 +4,7 @@
  * in a ring of points and draws copies of an animated 2D shape along that path, with color and size changing from the
  * first copy to the last. The second trail kind takes both colors and an alpha fade. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 #include "ffx/particle_tables.h"
@@ -48,16 +49,16 @@ void pppFrameSpriteSend(void *arg0, u8 *arg1)
     p64[2] = 0x020800D0ULL;
     p64[0] = 0xA08B400000008001ULL;
     p64[1] = 0x000000EE43431EEEULL;
-    p64[3] = 0x4CULL;
+    p64[3] = GS_REG_FRAME_1;
 
     f = env->ad.frame.data;
     tex0 = ((f & 0xFF) << 5) | (10ULL << 30);
     tex0 |= (((f >> 24) & 0x3F) << 20) | (((f >> 16) & 0x3F) << 14);
     tex0 |= (10 << 26);
     p64[4] = tex0;
-    p64[5] = 6ULL;
+    p64[5] = GS_REG_TEX0_1;
     p64[6] = 0;
-    p64[7] = 0x14ULL;
+    p64[7] = GS_REG_TEX1_1;
 
     xy = &env->bits.xyoffset;
     p32[19] = 0x80;
@@ -123,16 +124,16 @@ void pppFrameSpriteQueue(void)
     p64[2] = 0x020800D0ULL;
     p64[0] = 0xA08B400000008001ULL;
     p64[1] = 0x000000EE43431EEEULL;
-    p64[3] = 0x4CULL;
+    p64[3] = GS_REG_FRAME_1;
 
     f = env->ad.frame.data;
     tex0 = ((f & 0xFF) << 5) | (10ULL << 30);
     tex0 |= (((f >> 24) & 0x3F) << 20) | (((f >> 16) & 0x3F) << 14);
     tex0 |= (10 << 26);
     p64[4] = tex0;
-    p64[5] = 6ULL;
+    p64[5] = GS_REG_TEX0_1;
     p64[6] = 0;
-    p64[7] = 0x14ULL;
+    p64[7] = GS_REG_TEX1_1;
 
     xy = &env->bits.xyoffset;
     p32[19] = 0x80;

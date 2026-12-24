@@ -107,12 +107,12 @@ int Native_01e9_MsgCloseWait_Poll(Actor *a, AtelOpState *op) {
     int ret = 0;
 
     if (op->args.v1 == 0) {
-        ret = 5;
+        ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     } else {
         switch (kind) {
         case 0:
         case 4:
-            ret = 5;
+            ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
             break;
         case 3:
             ret = 0;
@@ -164,14 +164,14 @@ int Native_007d_MsgSelect_Poll(Actor *a, AtelOpState *op)
                 h = *p;
             }
             op->message.selection = h;
-            r = 1;
+            r = ATEL_POLL_DONE;
         }
         break;
     case 0:
     case 3:
     case 4:
         op->message.selection = h;
-        r = 1;
+        r = ATEL_POLL_DONE;
         break;
     }
     return r;
@@ -224,7 +224,7 @@ int Native_0084_MsgWaitEx_Poll(Actor *a, AtelOpState *op)
         break;
     case 0:
     case 4:
-        r = 1;
+        r = ATEL_POLL_DONE;
         break;
     }
     return r;

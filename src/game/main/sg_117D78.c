@@ -8,6 +8,7 @@
 #define g_SgAccClearG _hdr_g_SgAccClearG
 #define g_SgAccClearB _hdr_g_SgAccClearB
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -261,7 +262,7 @@ void Sg_DrawFilterDispQuad(int a)
     p->q = 0;
     p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDisp >> 6;
     p->s.u.tex0.tbw = 8;
-    p->s.u.tex0.psm = 1;
+    p->s.u.tex0.psm = SCE_GS_PSMCT24;
     p->s.u.tex0.tw = 9;
     p->s.u.tex0.th = 9;
     p->s.u.tex0.tcc = 0;
@@ -285,7 +286,7 @@ void Sg_DrawFilterQuad(int a)
     p = (GsTex0Pkt *)Sg_GsGet();
     p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDraw >> 6;
     p->s.u.tex0.tbw = 8;
-    p->s.u.tex0.psm = 1;
+    p->s.u.tex0.psm = SCE_GS_PSMCT24;
     p->s.u.tex0.tw = 9;
     p->s.u.tex0.th = 9;
     p->s.u.tex0.tcc = 0;
@@ -471,7 +472,7 @@ void Sg_AccDrawAlphaQuad(int a)
     p = (GsTex0Pkt *)Sg_GsGet();
     p->s.u.tex0.tbp0 = 0x1A00;
     p->s.u.tex0.tbw = 8;
-    p->s.u.tex0.psm = 0xA;
+    p->s.u.tex0.psm = SCE_GS_PSMCT16S;
     p->s.u.tex0.tw = 9;
     p->s.u.tex0.th = 9;
     p->s.u.tex0.tcc = 0;
@@ -500,7 +501,7 @@ int sg_AccSetCurrent(void)
         p->s.u.raw = 0;
         p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDraw >> 6;
         p->s.u.tex0.tbw = 8;
-        p->s.u.tex0.psm = 1;
+        p->s.u.tex0.psm = SCE_GS_PSMCT24;
         p->s.u.tex0.tw = 9;
         p->s.u.tex0.th = 9;
         p->s.u.tex0.tcc = 0;

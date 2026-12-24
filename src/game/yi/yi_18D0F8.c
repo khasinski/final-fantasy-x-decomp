@@ -104,7 +104,7 @@ void Native_8006_MapJumpToEntrance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8006_MapJumpToEntrance_Poll(Actor *a, AtelOpState *op) {
-    return 1;
+    return ATEL_POLL_DONE;
 }
 
 int Native_8007_FpRunAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

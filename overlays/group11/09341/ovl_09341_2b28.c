@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "p6_short_visit.h"
 #include "chr_vu0.h"
 #include "p1_overlay.h"
@@ -267,14 +268,14 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
                 void *mtx;
                 void *col;
                 void *scl;
-                spr->tex0_reg = 6UL;
+                spr->tex0_reg = GS_REG_TEX0_1;
                 spr->buf_toggle = 0;
                 spr->buf_start = spr->dma_buf[0];
                 spr->buf_end = spr->dma_buf[1];
                 spr->cur = spr->dma_buf[0];
                 spr->gif_tag = g_chr_ovr_gif_consts[0];
                 spr->fog_tex0 = frame.ctx.q08;
-                spr->fog_reg = 6UL;
+                spr->fog_reg = GS_REG_TEX0_1;
                 tbl = g_chr_ovr_gif_consts - 1;
                 mtx = frame.ctx.matrix;
                 col = frame.ctx.vector30;

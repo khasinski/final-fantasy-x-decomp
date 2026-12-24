@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "scene.h"
 #include "ovl_qword.h"
@@ -63,12 +64,12 @@ void mind_blast_shatter_screen_start(void)
         p++;
 
         p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
+        p->d[1] = GS_REG_FRAME_1;
         p++;
 
         tbp = (d & 1) ? 0xD00 : 0;
         p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
+        p->d[1] = GS_REG_TEST_1;
         p++;
 
         {
@@ -106,15 +107,15 @@ void mind_blast_shatter_screen_start(void)
     p++;
 
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->d[1] = GS_REG_TEXFLUSH;
     p++;
 
     p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
+    p->d[1] = GS_REG_FRAME_1;
     p++;
 
     p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);

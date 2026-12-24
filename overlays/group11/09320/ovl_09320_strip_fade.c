@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/funcs.h"
 
@@ -52,11 +53,11 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
         p++;
 
         p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
+        p->d[1] = GS_REG_FRAME_1;
         p++;
 
         p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
+        p->d[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -95,16 +96,16 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     p++;
 
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->d[1] = GS_REG_TEXFLUSH;
     p++;
 
     p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
+    p->d[1] = GS_REG_FRAME_1;
     p++;
 
     restoredTest = g_GsEnvInitPacket[12];
     p->d[0] = restoredTest;
-    p->d[1] = 0x47ULL;
+    p->d[1] = GS_REG_TEST_1;
 
     p++;
     p->q = 0;
@@ -112,22 +113,22 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     p->d[1] = 0xE;
     p++;
     p->d[0] = 0x3000D;
-    p->d[1] = 0x47;
+    p->d[1] = GS_REG_TEST_1;
     p++;
     p->d[0] = ((u64)alpha << 32) | 0x64;
-    p->d[1] = 0x42;
+    p->d[1] = GS_REG_ALPHA_1;
     p++;
     p->d[0] = 0x664A21A00ULL;
-    p->d[1] = 6;
+    p->d[1] = GS_REG_TEX0_1;
     p++;
     p->d[0] = 0x067C007FC00AULL;
-    p->d[1] = 8;
+    p->d[1] = GS_REG_CLAMP_1;
     p++;
     p->d[0] = 0x8000008080ULL;
-    p->d[1] = 0x3B;
+    p->d[1] = GS_REG_TEXA;
     p++;
     p->d[0] = 1;
-    p->d[1] = 0x45;
+    p->d[1] = GS_REG_DTHE;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 
@@ -264,10 +265,10 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
     setWords(p, right, bottomEdge, 0, 0);
     p++;
     p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47;
+    p->d[1] = GS_REG_TEST_1;
     p++;
     p->d[0] = 0;
-    p->d[1] = 0x45;
+    p->d[1] = GS_REG_DTHE;
     sceDmaSend(ch, (void *)0xF0000000U);
     sceGsSyncPath(0, 0);
 }

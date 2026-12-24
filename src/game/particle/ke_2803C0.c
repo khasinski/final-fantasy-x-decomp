@@ -4,6 +4,7 @@
  * particles at the points of a model and give them a direction. In between are helpers for other particle files:
  * vectors, random numbers, the two-color palette, model drawing and the haze sprite. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/haze.h"
 #include "ffx/model_draw.h"
@@ -186,10 +187,10 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     *st->pkt = g_KeThGifTagTable[0];
     st->pkt++;
     st->pkt->d[0] = a->test1;
-    st->pkt->d[1] = 0x47;
+    st->pkt->d[1] = GS_REG_TEST_1;
     st->pkt++;
     st->pkt->d[0] = a->alpha1;
-    st->pkt->d[1] = 0x42;
+    st->pkt->d[1] = GS_REG_ALPHA_1;
     st->pkt++;
     if (st->count0 != 0) {
         st->left = st->count0;
@@ -1214,24 +1215,24 @@ void KeHaze_InitDrawRegs(KeHazeArg *a)
     buf->setupTag[0] = 0x4000000000000001;
     buf->setupTag[1] = 0xEEEE;
     buf->tex0.data = (a->tex0 & ~(0xFFULL << 26)) | (0xAAULL << 26);
-    buf->tex0.reg = 6;
+    buf->tex0.reg = GS_REG_TEX0_1;
     if (*(s32 *)&a->offset[3] & 4) { /* DEBT(CAST): read packed flags directly from the fourth VU lane before the TEX0 store. */
         buf->test.data = 0x31001;
     } else {
         buf->test.data = 0x71001;
     }
-    buf->test.reg = 0x47;
+    buf->test.reg = GS_REG_TEST_1;
     buf->alpha.data = 0x44;
-    buf->alpha.reg = 0x42;
+    buf->alpha.reg = GS_REG_ALPHA_1;
     sc = a->scissor;
     buf->clamp.data = 0xA | ((sc & 0x7FF) << 4) | ((((sc >> 16) & 0x7FF) - 1) << 14) | (((sc >> 32) & 0x7FF) << 24)
              | ((((sc >> 48) & 0x7FF) - 1) << 34);
-    buf->clamp.reg = 8;
+    buf->clamp.reg = GS_REG_CLAMP_1;
     buf->spriteTag[0] = 0x302EC0000000000A;
     buf->spriteTag[1] = 0x412;
     buf->restoreTag[0] = 0x1000000000008001;
     buf->restoreTag[1] = 0xE;
-    buf->restoreTest.reg = 0x47;
+    buf->restoreTest.reg = GS_REG_TEST_1;
     ofs = a->xyoffset;
     {
         KeTestPacket *test = &g_GsEnvTestEntry.test;

@@ -4,6 +4,7 @@
  * The second part, KeBornPtBurst, picks points of a vertex group in order or at random and calls a birth function for
  * each; the point emitters in ke_2803C0.c and ppp_2856F0.c use it. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "vu0.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/particle_vector.h"
@@ -104,25 +105,25 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     q->d[0] = 0x1000000000000006ULL;
     q->d[1] = 0xE;
     q++;
-    q->d[0] = SCE_GS_SET_TEX0(k->tbp0, tbw, 0x13, tw, th, 1, 0, k->cbp, 0, 0, 0, 1);
-    q->d[1] = 6;
+    q->d[0] = SCE_GS_SET_TEX0(k->tbp0, tbw, SCE_GS_PSMT8, tw, th, 1, 0, k->cbp, SCE_GS_PSMCT32, 0, 0, 1);
+    q->d[1] = GS_REG_TEX0_1;
     q++;
     q->w[0] = k->alpha;
     q->w[1] = k->fix;
-    q->d[1] = 0x42;
+    q->d[1] = GS_REG_ALPHA_1;
     q++;
     q->w[0] = col.w;
     q->d[1] = 1;
     q->w[1] = 0;
     q++;
     q->d[0] = 0;
-    q->d[1] = 8;
+    q->d[1] = GS_REG_CLAMP_1;
     q++;
     q->d[0] = 0x3000F;
-    q->d[1] = 0x47;
+    q->d[1] = GS_REG_TEST_1;
     q++;
     q->d[0] = 0x131000108ULL;
-    q->d[1] = 0x4E;
+    q->d[1] = GS_REG_ZBUF_1;
     q++;
     {
         int x = p->x >> 4;
@@ -154,7 +155,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     q->d[1] = 0xE;
     q++;
     q->d[0] = 0x31000108;
-    q->d[1] = 0x4E;
+    q->d[1] = GS_REG_ZBUF_1;
     q++;
     pkt.ptr = q;
     prcPacketDataClose(&pkt);

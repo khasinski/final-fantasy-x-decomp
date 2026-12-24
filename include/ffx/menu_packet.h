@@ -1,6 +1,7 @@
 #ifndef FFX_MENU_PACKET_H
 #define FFX_MENU_PACKET_H
 
+#include "ffx/gs_regs.h"
 #include "common.h"
 #include "ffx/types.h"
 
@@ -35,7 +36,7 @@ static inline GsAdPacket *tkPutTex0(GsAdPacket *cur, u64 tex, u32 color)
     cur[0].data = 0x1000000000000001UL;
     cur[0].reg = 0xE;
     cur[1].data = 1;
-    cur[1].reg = 0x14;
+    cur[1].reg = GS_REG_TEX1_1;
     cur += 2;
     cur[0].data = 0x2400000000008001UL;
     cur[0].reg = 0x16;

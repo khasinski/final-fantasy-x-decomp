@@ -5,6 +5,7 @@
  * screen size and double buffer, and the time counters of the frame. */
 #define g_SgEffectMatrix _hdr_g_SgEffectMatrix
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/effect_overlay.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"
@@ -102,12 +103,12 @@ void Sg_SetDBuffDc(int side)
   odd = side & 1;
   if (odd)
   {
-    sceGsSetDefDispEnv(&g_SgDBuffDc.disp[0], 1, w, h, 0, dy);
+    sceGsSetDefDispEnv(&g_SgDBuffDc.disp[0], SCE_GS_PSMCT24, w, h, 0, dy);
     g_SgDBuffDc.disp[0].dispfb.bits.FBP = fbp0;
   }
   else
   {
-    sceGsSetDefDispEnv(&g_SgDBuffDc.disp[1], 1, w, h, 0, dy);
+    sceGsSetDefDispEnv(&g_SgDBuffDc.disp[1], SCE_GS_PSMCT24, w, h, 0, dy);
     g_SgDBuffDc.disp[1].dispfb.bits.FBP = fbp;
   }
   if (!odd)
@@ -117,8 +118,8 @@ void Sg_SetDBuffDc(int side)
     g_SgDBuffDc.page[0].tag.NREG = 1;
     g_SgDBuffDc.page[0].tag.PRE = 0;
     g_SgDBuffDc.page[0].tag.REGS0 = 0xE;
-    sceGsSetDefDrawEnv(&g_SgDBuffDc.page[0].draw[0], 1, w, h, ztest, 0x31);
-    sceGsSetDefDrawEnv2(&g_SgDBuffDc.page[0].draw[1], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv(&g_SgDBuffDc.page[0].draw[0], SCE_GS_PSMCT24, w, h, ztest, SCE_GS_PSMZ24);
+    sceGsSetDefDrawEnv2(&g_SgDBuffDc.page[0].draw[1], SCE_GS_PSMCT24, w, h, ztest, SCE_GS_PSMZ24);
     g_SgDBuffDc.page[0].draw[1].bits.frame.FBP = fbp;
     g_SgDBuffDc.page[0].draw[0].bits.frame.FBP = fbp;
     zbp = Sg_VramGetAddrZ() / 2048;
@@ -132,8 +133,8 @@ void Sg_SetDBuffDc(int side)
     g_SgDBuffDc.page[1].tag.NREG = 1;
     g_SgDBuffDc.page[1].tag.PRE = 0;
     g_SgDBuffDc.page[1].tag.REGS0 = 0xE;
-    sceGsSetDefDrawEnv(&g_SgDBuffDc.page[1].draw[0], 1, w, h, ztest, 0x31);
-    sceGsSetDefDrawEnv2(&g_SgDBuffDc.page[1].draw[1], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv(&g_SgDBuffDc.page[1].draw[0], SCE_GS_PSMCT24, w, h, ztest, SCE_GS_PSMZ24);
+    sceGsSetDefDrawEnv2(&g_SgDBuffDc.page[1].draw[1], SCE_GS_PSMCT24, w, h, ztest, SCE_GS_PSMZ24);
     g_SgDBuffDc.page[1].draw[1].bits.frame.FBP = 0;
     g_SgDBuffDc.page[1].draw[0].bits.frame.FBP = 0;
     zbp = Sg_VramGetAddrZ() / 2048;

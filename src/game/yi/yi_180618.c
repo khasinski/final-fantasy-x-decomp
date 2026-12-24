@@ -33,10 +33,10 @@ int yiImage_ClampClutAlpha(YiRenderWork *s)
 
     for (i = 0; i < s->imageCount; i++) {
         switch (s->images[i].psm) {
-        case 0x14:
+        case SCE_GS_PSMT4:
             n = 0x10;
             break;
-        case 0x13:
+        case SCE_GS_PSMT8:
             n = 0x100;
             break;
         default:

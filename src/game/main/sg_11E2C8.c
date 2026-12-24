@@ -4,6 +4,7 @@
  * and collision radius of a character. The file starts with the last GS packet helpers of sg_11D750.c and ends with a
  * test function that a script can call. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/chr_fx_slot.h"
@@ -36,7 +37,7 @@ void Sg_GsTEXFLUSH(void)
 {
     s32 i = g_SgGsPacketIndex;
 
-    g_SgGsPacket[i].cmd.reg.d = 0x3F;
+    g_SgGsPacket[i].cmd.reg.d = GS_REG_TEXFLUSH;
     g_SgGsPacketIndex = i + 1;
 }
 

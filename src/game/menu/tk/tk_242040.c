@@ -4,6 +4,7 @@
  * battle result, it saves the VRAM first and restores the picture at the end. The file also holds the pause screen,
  * the first read of the menu files, the help bar, the player and aeon lists and access to the save data. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
 #include "ffx/menu_transition.h"
 #include "ffx/menu_tk_ui_ext.h"
@@ -29,7 +30,7 @@ void func_00242058(void) {
 
 void MenuMain_StoreVramBlock(void *buffer, int y, int h)
 {
-    sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
+    sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(y / 64), 8, SCE_GS_PSMCT32, 0, 0, 0x200, (s16)(h / 2048));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&g_TkMenuStoreImage, buffer);
@@ -38,7 +39,7 @@ void MenuMain_StoreVramBlock(void *buffer, int y, int h)
 
 void MenuMain_LoadVramBlock(void *buffer, int y, int h)
 {
-    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
+    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 8, SCE_GS_PSMCT32, 0, 0, 0x200, (s16)(h / 2048));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, buffer);
@@ -47,7 +48,7 @@ void MenuMain_LoadVramBlock(void *buffer, int y, int h)
 
 void MenuMain_StoreFrameBlock(void *buffer, int y, int size)
 {
-    sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
+    sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(y / 64), 8, SCE_GS_PSMCT24, 0, 0, 0x200, (s16)(size / 0x600));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&g_TkMenuStoreImage, buffer);
@@ -56,7 +57,7 @@ void MenuMain_StoreFrameBlock(void *buffer, int y, int size)
 
 void MenuMain_LoadFrameBlock(void *buffer, int y, int size)
 {
-    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
+    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 8, SCE_GS_PSMCT24, 0, 0, 0x200, (s16)(size / 0x600));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, buffer);
@@ -65,7 +66,7 @@ void MenuMain_LoadFrameBlock(void *buffer, int y, int size)
 
 void MenuMain_LoadPsmt8Image256(void *buffer, int y)
 {
-    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 4, 0x13, 0, 0, 0x100, 0x100);
+    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(y / 64), 4, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, buffer);
@@ -1159,7 +1160,7 @@ void TkMn2DrawScreenStrips(int alpha, int gray, int pos, int unused)
     TkMn2DrawInitPacket();
     sceGsSyncPath(0, 0);
     for (i = 0; i < 13; i++) {
-        sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(0x68000 / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
+        sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(0x68000 / 64), 8, SCE_GS_PSMCT24, 0, 0, 0x200, (s16)(size / 0x600));
         FlushCache(0);
         sceGsSyncPath(0, 0);
         sceGsExecLoadImage(&g_TkMenuLoadImage, src);

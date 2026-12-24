@@ -150,11 +150,11 @@ int Native_0019_TurnStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_001a_MoveWait(Actor *a) {
-    return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) ? 0 : 5;
+    return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_001b_TurnWait(Actor *a) {
-    return (AtelGetSlotBind(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : 5;
+    return (AtelGetSlotBind(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 float Native_0016_MoveSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

@@ -697,7 +697,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (s8)c->sleepRecoverFlag;
                 break;
             case 98:
-                sum += c->params.elementAbsorb & 0x1;
+                sum += c->params.elementAbsorb & BTL_ELEM_FIRE;
                 break;
             case 99:
                 sum += (c->params.elementAbsorb >> 1) & 1;
@@ -712,7 +712,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.elementAbsorb >> 4) & 1;
                 break;
             case 103:
-                sum += c->params.elementNull & 0x1;
+                sum += c->params.elementNull & BTL_ELEM_FIRE;
                 break;
             case 104:
                 sum += (c->params.elementNull >> 1) & 1;
@@ -727,7 +727,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.elementNull >> 4) & 1;
                 break;
             case 108:
-                sum += c->params.elementResist & 0x1;
+                sum += c->params.elementResist & BTL_ELEM_FIRE;
                 break;
             case 109:
                 sum += (c->params.elementResist >> 1) & 1;
@@ -742,7 +742,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.elementResist >> 4) & 1;
                 break;
             case 113:
-                sum += c->params.elementWeak & 0x1;
+                sum += c->params.elementWeak & BTL_ELEM_FIRE;
                 break;
             case 114:
                 sum += (c->params.elementWeak >> 1) & 1;
@@ -928,40 +928,40 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (s8)((u8)c->visible[1] ^ 1);
                 break;
             case 175:
-                sum += c->params.statusResist[0];
+                sum += c->params.statusResist[BTL_ST_DEATH];
                 break;
             case 178:
-                sum += c->params.statusResist[3];
+                sum += c->params.statusResist[BTL_ST_POISON];
                 break;
             case 177:
-                sum += c->params.statusResist[2];
+                sum += c->params.statusResist[BTL_ST_STONE];
                 break;
             case 176:
-                sum += c->params.statusResist[1];
+                sum += c->params.statusResist[BTL_ST_ZOMBIE];
                 break;
             case 179:
-                sum += c->params.statusResist[4];
+                sum += c->params.statusResist[BTL_ST_POWER_BREAK];
                 break;
             case 180:
-                sum += c->params.statusResist[5];
+                sum += c->params.statusResist[BTL_ST_MAGIC_BREAK];
                 break;
             case 181:
-                sum += c->params.statusResist[6];
+                sum += c->params.statusResist[BTL_ST_ARMOR_BREAK];
                 break;
             case 182:
-                sum += c->params.statusResist[7];
+                sum += c->params.statusResist[BTL_ST_MENTAL_BREAK];
                 break;
             case 183:
-                sum += c->params.statusResist[8];
+                sum += c->params.statusResist[BTL_ST_CONFUSE];
                 break;
             case 184:
-                sum += c->params.statusResist[9];
+                sum += c->params.statusResist[BTL_ST_BERSERK];
                 break;
             case 185:
-                sum += c->params.statusResist[10];
+                sum += c->params.statusResist[BTL_ST_PROVOKE];
                 break;
             case 186:
-                sum += c->params.statusResist[11];
+                sum += c->params.statusResist[BTL_ST_THREATEN];
                 break;
             case 187:
                 sum += c->params.statusResist[12];
@@ -1006,46 +1006,46 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.extraStatusResist & 1;
                 break;
             case 201:
-                sum += (c->params.extraStatusResist >> 1) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DISTILL_POWER) & 1;
                 break;
             case 202:
-                sum += (c->params.extraStatusResist >> 2) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DISTILL_MANA) & 1;
                 break;
             case 203:
-                sum += (c->params.extraStatusResist >> 3) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DISTILL_SPEED) & 1;
                 break;
             case 204:
-                sum += (c->params.extraStatusResist >> 4) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DISTILL_MOVE) & 1;
                 break;
             case 205:
-                sum += (c->params.extraStatusResist >> 5) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DISTILL_ABILITY) & 1;
                 break;
             case 206:
-                sum += (c->params.extraStatusResist >> 6) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_SHIELD) & 1;
                 break;
             case 207:
-                sum += (c->params.extraStatusResist >> 7) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_BOOST) & 1;
                 break;
             case 208:
-                sum += (c->params.extraStatusResist >> 9) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_AUTO_LIFE) & 1;
                 break;
             case 209:
-                sum += (c->params.extraStatusResist >> 8) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_EJECT) & 1;
                 break;
             case 210:
-                sum += (c->params.extraStatusResist >> 10) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_CURSE) & 1;
                 break;
             case 211:
-                sum += (c->params.extraStatusResist >> 11) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DEFEND) & 1;
                 break;
             case 212:
-                sum += (c->params.extraStatusResist >> 12) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_GUARD) & 1;
                 break;
             case 213:
-                sum += (c->params.extraStatusResist >> 13) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_SENTINEL) & 1;
                 break;
             case 214:
-                sum += (c->params.extraStatusResist >> 14) & 1;
+                sum += (c->params.extraStatusResist >> BTL_ST2_DOOM) & 1;
                 break;
             case 215:
                 sum += c->hpListOn;
@@ -1593,28 +1593,28 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.specialFlags = (c->params.specialFlags & ~(1 << 4)) | (bit << 4);
                 break;
             case 37:
-                c->params.statusFlags = (c->params.statusFlags & ~(1 << 4)) | (bit << 4);
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_POWER_BREAK)) | (bit << BTL_ST_POWER_BREAK);
                 break;
             case 38:
-                c->params.statusFlags = (c->params.statusFlags & ~(1 << 5)) | (bit << 5);
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_MAGIC_BREAK)) | (bit << BTL_ST_MAGIC_BREAK);
                 break;
             case 39:
-                c->params.statusFlags = (c->params.statusFlags & ~(1 << 6)) | (bit << 6);
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_ARMOR_BREAK)) | (bit << BTL_ST_ARMOR_BREAK);
                 break;
             case 40:
-                c->params.statusFlags = (c->params.statusFlags & ~(1 << 7)) | (bit << 7);
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_MENTAL_BREAK)) | (bit << BTL_ST_MENTAL_BREAK);
                 break;
             case 41:
-                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << 8)) | (bit << 8);
+                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_CONFUSE)) | (bit << BTL_ST_CONFUSE);
                 break;
             case 42:
-                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << 9)) | (bit << 9);
+                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_BERSERK)) | (bit << BTL_ST_BERSERK);
                 break;
             case 43:
-                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << 10)) | (bit << 10);
+                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_PROVOKE)) | (bit << BTL_ST_PROVOKE);
                 break;
             case 44:
-                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << 11)) | (bit << 11);
+                eff = 1; c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_THREATEN)) | (bit << BTL_ST_THREATEN);
                 break;
             case 45:
                 eff = 1; c->params.statusTurns[BTL_SLEEP] = val;
@@ -1659,49 +1659,49 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~1) | bit;
                 break;
             case 59:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 1)) | (bit << 1);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_FIRST_STRIKE)) | (bit << BTL_AB0_FIRST_STRIKE);
                 break;
             case 60:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 2)) | (bit << 2);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_INITIATIVE)) | (bit << BTL_AB0_INITIATIVE);
                 break;
             case 61:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 3)) | (bit << 3);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_COUNTER)) | (bit << BTL_AB0_COUNTER);
                 break;
             case 62:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 4)) | (bit << 4);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_EVADE_COUNTER)) | (bit << BTL_AB0_EVADE_COUNTER);
                 break;
             case 63:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 7)) | (bit << 7);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_DARK)) | (bit << BTL_AB0_DARK);
                 break;
             case 66:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 6)) | (bit << 6);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_MAGIC_BOOSTER)) | (bit << BTL_AB0_MAGIC_BOOSTER);
                 break;
             case 67:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 5)) | (bit << 5);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_MAGIC_COUNTER)) | (bit << BTL_AB0_MAGIC_COUNTER);
                 break;
             case 68:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 9)) | (bit << 9);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_ALCHEMY)) | (bit << BTL_AB0_ALCHEMY);
                 break;
             case 69:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 10)) | (bit << 10);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_AUTO_POTION)) | (bit << BTL_AB0_AUTO_POTION);
                 break;
             case 70:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 11)) | (bit << 11);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_AUTO_MED)) | (bit << BTL_AB0_AUTO_MED);
                 break;
             case 71:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 12)) | (bit << 12);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_AUTO_PHOENIX)) | (bit << BTL_AB0_AUTO_PHOENIX);
                 break;
             case 74:
-                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << 13)) | (bit << 13);
+                c->params.abilityFlags[0] = (c->params.abilityFlags[0] & ~(1 << BTL_AB0_PIERCING)) | (bit << BTL_AB0_PIERCING);
                 break;
             case 76:
-                c->params.abilityFlags[1] = (c->params.abilityFlags[1] & ~(1 << 15)) | (bit << 15);
+                c->params.abilityFlags[1] = (c->params.abilityFlags[1] & ~(1 << BTL_AB1_HP_STROLL)) | (bit << BTL_AB1_HP_STROLL);
                 break;
             case 77:
                 c->params.abilityFlags[2] = (c->params.abilityFlags[2] & ~1) | bit;
                 break;
             case 78:
-                c->params.abilityFlags[2] = (c->params.abilityFlags[2] & ~(1 << 1)) | (bit << 1);
+                c->params.abilityFlags[2] = (c->params.abilityFlags[2] & ~(1 << BTL_AB2_NO_ENCOUNTERS)) | (bit << BTL_AB2_NO_ENCOUNTERS);
                 break;
             case 79:
                 c->deathPattern = val; c->defaultDeathPattern = val;
@@ -1758,7 +1758,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->sleepRecoverFlag = bit; c->sleepRecoverNext = 0;
                 break;
             case 98:
-                c->params.elementAbsorb = (c->params.elementAbsorb & ~1) | bit;
+                c->params.elementAbsorb = (c->params.elementAbsorb & ~BTL_ELEM_FIRE) | bit;
                 break;
             case 99:
                 c->params.elementAbsorb = (c->params.elementAbsorb & ~(1 << 1)) | (bit << 1);
@@ -1773,7 +1773,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.elementAbsorb = (c->params.elementAbsorb & ~(1 << 4)) | (bit << 4);
                 break;
             case 103:
-                c->params.elementNull = (c->params.elementNull & ~1) | bit;
+                c->params.elementNull = (c->params.elementNull & ~BTL_ELEM_FIRE) | bit;
                 break;
             case 104:
                 c->params.elementNull = (c->params.elementNull & ~(1 << 1)) | (bit << 1);
@@ -1788,7 +1788,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.elementNull = (c->params.elementNull & ~(1 << 4)) | (bit << 4);
                 break;
             case 108:
-                c->params.elementResist = (c->params.elementResist & ~1) | bit;
+                c->params.elementResist = (c->params.elementResist & ~BTL_ELEM_FIRE) | bit;
                 break;
             case 109:
                 c->params.elementResist = (c->params.elementResist & ~(1 << 1)) | (bit << 1);
@@ -1803,7 +1803,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.elementResist = (c->params.elementResist & ~(1 << 4)) | (bit << 4);
                 break;
             case 113:
-                c->params.elementWeak = (c->params.elementWeak & ~1) | bit;
+                c->params.elementWeak = (c->params.elementWeak & ~BTL_ELEM_FIRE) | bit;
                 break;
             case 114:
                 c->params.elementWeak = (c->params.elementWeak & ~(1 << 1)) | (bit << 1);
@@ -1896,46 +1896,46 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.statusFlags2 = (c->params.statusFlags2 & ~1) | bit;
                 break;
             case 144:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 1)) | (bit << 1);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DISTILL_POWER)) | (bit << BTL_ST2_DISTILL_POWER);
                 break;
             case 145:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 2)) | (bit << 2);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DISTILL_MANA)) | (bit << BTL_ST2_DISTILL_MANA);
                 break;
             case 146:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 3)) | (bit << 3);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DISTILL_SPEED)) | (bit << BTL_ST2_DISTILL_SPEED);
                 break;
             case 147:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 4)) | (bit << 4);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DISTILL_MOVE)) | (bit << BTL_ST2_DISTILL_MOVE);
                 break;
             case 148:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 5)) | (bit << 5);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DISTILL_ABILITY)) | (bit << BTL_ST2_DISTILL_ABILITY);
                 break;
             case 149:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 6)) | (bit << 6);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_SHIELD)) | (bit << BTL_ST2_SHIELD);
                 break;
             case 150:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 7)) | (bit << 7);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_BOOST)) | (bit << BTL_ST2_BOOST);
                 break;
             case 151:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 8)) | (bit << 8); MsBlowProcess(i, c);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_EJECT)) | (bit << BTL_ST2_EJECT); MsBlowProcess(i, c);
                 break;
             case 152:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 9)) | (bit << 9);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_AUTO_LIFE)) | (bit << BTL_ST2_AUTO_LIFE);
                 break;
             case 153:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 10)) | (bit << 10);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_CURSE)) | (bit << BTL_ST2_CURSE);
                 break;
             case 154:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 11)) | (bit << 11);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DEFEND)) | (bit << BTL_ST2_DEFEND);
                 break;
             case 155:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 12)) | (bit << 12);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_GUARD)) | (bit << BTL_ST2_GUARD);
                 break;
             case 156:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 13)) | (bit << 13);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_SENTINEL)) | (bit << BTL_ST2_SENTINEL);
                 break;
             case 157:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << 14)) | (bit << 14);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_DOOM)) | (bit << BTL_ST2_DOOM);
                 break;
             case 158:
                 c->flags = val;
@@ -1989,40 +1989,40 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 MsSetChrVisibleAppear(i, bit ^ 1);
                 break;
             case 175:
-                c->params.statusResist[0] = val;
+                c->params.statusResist[BTL_ST_DEATH] = val;
                 break;
             case 178:
-                c->params.statusResist[3] = val;
+                c->params.statusResist[BTL_ST_POISON] = val;
                 break;
             case 177:
-                c->params.statusResist[2] = val;
+                c->params.statusResist[BTL_ST_STONE] = val;
                 break;
             case 176:
-                c->params.statusResist[1] = val;
+                c->params.statusResist[BTL_ST_ZOMBIE] = val;
                 break;
             case 179:
-                c->params.statusResist[4] = val;
+                c->params.statusResist[BTL_ST_POWER_BREAK] = val;
                 break;
             case 180:
-                c->params.statusResist[5] = val;
+                c->params.statusResist[BTL_ST_MAGIC_BREAK] = val;
                 break;
             case 181:
-                c->params.statusResist[6] = val;
+                c->params.statusResist[BTL_ST_ARMOR_BREAK] = val;
                 break;
             case 182:
-                c->params.statusResist[7] = val;
+                c->params.statusResist[BTL_ST_MENTAL_BREAK] = val;
                 break;
             case 183:
-                c->params.statusResist[8] = val;
+                c->params.statusResist[BTL_ST_CONFUSE] = val;
                 break;
             case 184:
-                c->params.statusResist[9] = val;
+                c->params.statusResist[BTL_ST_BERSERK] = val;
                 break;
             case 185:
-                c->params.statusResist[10] = val;
+                c->params.statusResist[BTL_ST_PROVOKE] = val;
                 break;
             case 186:
-                c->params.statusResist[11] = val;
+                c->params.statusResist[BTL_ST_THREATEN] = val;
                 break;
             case 187:
                 c->params.statusResist[12] = val;
@@ -2067,46 +2067,46 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.extraStatusResist = (c->params.extraStatusResist & ~1) | bit;
                 break;
             case 201:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 1)) | (bit << 1);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DISTILL_POWER)) | (bit << BTL_ST2_DISTILL_POWER);
                 break;
             case 202:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 2)) | (bit << 2);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DISTILL_MANA)) | (bit << BTL_ST2_DISTILL_MANA);
                 break;
             case 203:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 3)) | (bit << 3);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DISTILL_SPEED)) | (bit << BTL_ST2_DISTILL_SPEED);
                 break;
             case 204:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 4)) | (bit << 4);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DISTILL_MOVE)) | (bit << BTL_ST2_DISTILL_MOVE);
                 break;
             case 205:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 5)) | (bit << 5);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DISTILL_ABILITY)) | (bit << BTL_ST2_DISTILL_ABILITY);
                 break;
             case 206:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 6)) | (bit << 6);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_SHIELD)) | (bit << BTL_ST2_SHIELD);
                 break;
             case 207:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 7)) | (bit << 7);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_BOOST)) | (bit << BTL_ST2_BOOST);
                 break;
             case 208:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 9)) | (bit << 9);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_AUTO_LIFE)) | (bit << BTL_ST2_AUTO_LIFE);
                 break;
             case 209:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 8)) | (bit << 8);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_EJECT)) | (bit << BTL_ST2_EJECT);
                 break;
             case 210:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 10)) | (bit << 10);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_CURSE)) | (bit << BTL_ST2_CURSE);
                 break;
             case 211:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 11)) | (bit << 11);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DEFEND)) | (bit << BTL_ST2_DEFEND);
                 break;
             case 212:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 12)) | (bit << 12);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_GUARD)) | (bit << BTL_ST2_GUARD);
                 break;
             case 213:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 13)) | (bit << 13);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_SENTINEL)) | (bit << BTL_ST2_SENTINEL);
                 break;
             case 214:
-                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 14)) | (bit << 14);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << BTL_ST2_DOOM)) | (bit << BTL_ST2_DOOM);
                 break;
             case 215:
                 c->hpListOn = bit;

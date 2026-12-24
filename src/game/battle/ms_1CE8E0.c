@@ -247,7 +247,7 @@ void MsStatusEffectCheck(int id) {
             MsStatusEffect(id, c, &g_StatusTable[i], (c->params.statusFlags >> i) & 1, c->statusEffects);
         }
         b = c->params.statusTurns;
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++) {
             MsStatusEffect(id, c, &g_BtlEffectTables.timed[i], b[i], c->statusEffects);
         }
         for (i = 0; i < 16; i++) {
@@ -487,7 +487,7 @@ int MsCheckWrongStatus(BattleActionData *p) {
         }
         e = g_BtlEffectTables.timed;
         b1 = p->status.rate + 12;
-        for (i = 0; i < 13; i++, e++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             v1 = b1[i];
             v2 = p->status.turns[i];
             if (v1 > 0 && v2 > 0 && (e->flags & BTL_STATUS_GROUP_80)) {
@@ -627,7 +627,7 @@ int MsSetWeaponEffectAttribute(int id, BtlChr *c) {
             int eff_type = 0;
             switch (i) {
             case 0:
-                on = attr & 1;
+                on = attr & BTL_ELEM_FIRE;
                 eff_type = 0x3C;
                 break;
             case 1:

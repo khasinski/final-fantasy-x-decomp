@@ -300,7 +300,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         i = opus_get_eff_status_index(effectKey, resourceIndex & 0xFF, 1);
         sub->effectIndex = i;
         status = &owu_eff_status[i];
-        noCharacter = 0xFF;
+        noCharacter = OP_SCRIPT_NO_CHARACTER;
         characterId = status->targets[0];
         status->sub = sub;
         if (characterId == noCharacter) {
@@ -348,7 +348,7 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
         sub->flags.drawOffMask = 0x7F;
     }
     b = st->targets[0];
-    if (b == 0xFF) {
+    if (b == OP_SCRIPT_NO_CHARACTER) {
         b = st->sources[0];
     }
     sub->characterId = b;

@@ -4,6 +4,8 @@
  * HDD, memory, character, menu and image code call it. Its text uses the 8x16 font of yi_184EA0.c. An 8x8 text
  * printer, a three-part meter and a matrix dump have no caller. */
 #include "common.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
@@ -120,8 +122,8 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
                     fbw = (int)(d >> 9) & 0x3F;
                     psm = (int)(d >> 15) & 0x1F;
                 }
-                if (psm == 1) {
-                    psm = 0;
+                if (psm == SCE_GS_PSMCT24) {
+                    psm = SCE_GS_PSMCT32;
                 }
 
                 yi_set_gs_reg(p++, ((u64)fbp << 37) | ((u64)fbw << 48) | ((u64)psm << 56), 0x50);
@@ -238,8 +240,8 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
                     fbw = (int)(d >> 9) & 0x3F;
                     psm = (int)(d >> 15) & 0x1F;
                 }
-                if (psm == 1) {
-                    psm = 0;
+                if (psm == SCE_GS_PSMCT24) {
+                    psm = SCE_GS_PSMCT32;
                 }
 
                 yi_set_gs_reg(p++, ((u64)fbp << 37) | ((u64)fbw << 48) | ((u64)psm << 56), 0x50);
@@ -429,8 +431,8 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   cy = (((int) (g_YiGsPrintDbuff->disp[0].display >> 44)) & 0x7FF) >> 1;
   y0 = cy - 0xC0;
   x0 = cx - 0xC0;
-  yi_set_gs_reg(p++, (((u64) fbp) | (((u64) fbw) << 16)) | (((u64) psm) << 24), 0x4C);
-  yi_set_gs_reg(p++, 0, 0x18);
+  yi_set_gs_reg(p++, (((u64) fbp) | (((u64) fbw) << 16)) | (((u64) psm) << 24), GS_REG_FRAME_1);
+  yi_set_gs_reg(p++, 0, GS_REG_XYOFFSET_1);
   yi_set_gs_reg(p++, 0x20000, 0x47);
   yi_set_gs_reg(p++, 6, 0);
   yi_set_gs_rgbaq(p++, &frame, 1);

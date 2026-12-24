@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/types.h"
 #include "ovl_resident.h"
 
@@ -42,15 +43,15 @@ void event_scene_draw_fb_fade_quad(u32 alpha)
     g_fb_fade_packet.giftag[0] = 0xE02A400000008001ULL;
     g_fb_fade_packet.giftag[1] = 0x005252525216EEEEULL;
     g_fb_fade_packet.texa.data = 0x0000008000000080ULL;
-    g_fb_fade_packet.texa.reg = 0x3B;
+    g_fb_fade_packet.texa.reg = GS_REG_TEXA;
     g_fb_fade_packet.alpha.data = 0x44;
-    g_fb_fade_packet.alpha.reg = 0x42;
+    g_fb_fade_packet.alpha.reg = GS_REG_ALPHA_1;
 
     other = ((idx & 1) == 0) ? &dbuff->page[1].draw[0] : &dbuff->page[0].draw[0];
     g_fb_fade_packet.xyoffset.data = other->ad.xyoffset.data;
-    g_fb_fade_packet.xyoffset.reg = 0x18;
+    g_fb_fade_packet.xyoffset.reg = GS_REG_XYOFFSET_1;
     g_fb_fade_packet.clamp.data = 0x067C007FC00AULL;
-    g_fb_fade_packet.clamp.reg = 8;
+    g_fb_fade_packet.clamp.reg = GS_REG_CLAMP_1;
 
     frame = other->ad.frame.data;
     g_fb_fade_packet.tex0[0] = (u64)(((s32)(frame & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;

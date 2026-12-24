@@ -4,6 +4,7 @@
  * and applies the camera data stored in the stream. Two shorter loops play a movie held in memory and the movie
  * texture of a character. The end of the file manages the 64 slots for character texture animations. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
@@ -1499,12 +1500,12 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
 
     buf_idx = 0;
     if (arg->output16 == 0) {
-        fmt = 0;
+        fmt = SCE_GS_PSMCT32;
         psm = 0x400;
         dither = 0;
     } else {
         dither = arg->dither;
-        fmt = 2;
+        fmt = SCE_GS_PSMCT16;
         psm = 0x200;
     }
     arg->width = w;
@@ -1601,7 +1602,7 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
     ipu_ctrl = hdr->ipuControl;
     sceIpuInit();
     movieHardWareInit();
-    MovieViewer_TiledUpload((uptr)arg->state.displayTags, (uptr)arg, 0x400, w, h, 0x3400, 0, 0);
+    MovieViewer_TiledUpload((uptr)arg->state.displayTags, (uptr)arg, 0x400, w, h, 0x3400, SCE_GS_PSMCT32, 0);
     MovReorderQuantMatrix(g_MovClutBufA, g_MovIntraQuantMatrix, 0);
     MovReorderQuantMatrix(g_MovClutBufB, g_MovNonIntraQuantMatrix, 0);
     FlushCache(0);

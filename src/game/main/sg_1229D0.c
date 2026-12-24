@@ -4,6 +4,7 @@
  * modes 1 to 3 it draws the mesh over the picture for debugging, colored by triangle, surface or shade. It also loads
  * a map from the host PC by directory and map name, for the test function in sg_11E2C8.c. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/id_map.h"
 #include "ffx/chr_cmd.h"
@@ -304,7 +305,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], GsAdEn
     g_SgIdPacketIndex++;
     *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
     g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x00000000000707FAULL;
-    g_SgIdPacket[g_SgIdPacketIndex].reg.d = 0x0000000000000047ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].reg.d = GS_REG_TEST_1;
     g_SgIdPacketIndex++;
     giftag = &g_SgIdPacket[g_SgIdPacketIndex];
     g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x6005C00000008000ULL;
@@ -406,7 +407,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], GsAdEntry 
     g_SgIdPacketIndex++;
     *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
     g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x00000000000707FAULL;
-    g_SgIdPacket[g_SgIdPacketIndex].reg.d = 0x0000000000000047ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].reg.d = GS_REG_TEST_1;
     g_SgIdPacketIndex++;
     giftag = &g_SgIdPacket[g_SgIdPacketIndex];
     g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x4001C00000008000ULL;

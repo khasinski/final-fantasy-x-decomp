@@ -15,6 +15,8 @@
 #define GS_REG_TEXFLUSH   0x3F
 #define GS_REG_SCISSOR_1  0x40
 #define GS_REG_ALPHA_1    0x42
+#define GS_REG_ALPHA_2    0x43
+#define GS_REG_DTHE       0x45
 #define GS_REG_COLCLAMP   0x46
 #define GS_REG_TEST_1     0x47
 #define GS_REG_TEST_2     0x48

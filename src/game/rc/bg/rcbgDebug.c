@@ -479,25 +479,25 @@ void rcbgDebugDrawLayerTex(int idx)
     q->d.lo = 7 | ((u64)1 << 60);
     q->d.hi = 0xE;
     q++;
-    q->d.hi = 0x3F;
+    q->d.hi = GS_REG_TEXFLUSH;
     q++;
-    q->d.lo = SCE_GS_SET_TEX0(0x3C00, tbw, 0x13, tw, th, 1, 0, 0x2E00, 0, 0, 0, 1);
-    q->d.hi = 0x6;
+    q->d.lo = SCE_GS_SET_TEX0(0x3C00, tbw, SCE_GS_PSMT8, tw, th, 1, 0, 0x2E00, SCE_GS_PSMCT32, 0, 0, 1);
+    q->d.hi = GS_REG_TEX0_1;
     q++;
     q->d.lo = v->d38;
-    q->d.hi = 0x42;
+    q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
     q->d.hi = 0x1;
     q++;
     q->d.lo = SCE_GS_SET_CLAMP(2, 2, v->i24, v->i24 + v->i04 - 1, v->i28, v->i28 + v->i08 - 1);
-    q->d.hi = 0x8;
+    q->d.hi = GS_REG_CLAMP_1;
     q++;
     q->d.lo = 0x60;
-    q->d.hi = 0x14;
+    q->d.hi = GS_REG_TEX1_1;
     q++;
     q->d.lo = 0x30000;
-    q->d.hi = 0x47;
+    q->d.hi = GS_REG_TEST_1;
     q++;
     {
         int w = v->i04;
@@ -552,7 +552,7 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     q->d.lo = 5 | ((u64)1 << 60);
     q->d.hi = 0xE;
     q++;
-    q->d.hi = 0x3F;
+    q->d.hi = GS_REG_TEXFLUSH;
     q++;
     q->d.lo = SCE_GS_SET_TEX0(
         dbg->wAF0,
@@ -563,16 +563,16 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
         1, 0,
         dbg->wB04,
         0, 0, 0, 1);
-    q->d.hi = 0x6;
+    q->d.hi = GS_REG_TEX0_1;
     q++;
     q->d.lo = 0x44;
-    q->d.hi = 0x42;
+    q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = 0x80808080;
     q->d.hi = 0x1;
     q++;
     q->d.lo = 0x30003;
-    q->d.hi = 0x47;
+    q->d.hi = GS_REG_TEST_1;
     q++;
     sh = 0;
     sw = 0;
@@ -1021,7 +1021,7 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
     b5 &= 1;
     img1->bitbltbuf = 0x13003C0000000000ULL | ((u64)tbw << 48);
     img2->bitbltbuf = 0x00012E0000000000ULL;
-    tex0 = SCE_GS_SET_TEX0(0x3C00, tbw, 0x13, tw, th, 1, 0, 0x2E00, 0, 0, 0, 1);
+    tex0 = SCE_GS_SET_TEX0(0x3C00, tbw, SCE_GS_PSMT8, tw, th, 1, 0, 0x2E00, SCE_GS_PSMCT32, 0, 0, 1);
     b2 &= 1;
     base = rcbgTrxPacketMake(img1, pool->pktCur);
     base = rcbgTrxPacketMake(img2, base);
@@ -1031,10 +1031,10 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
     q->d.lo = 6 | ((u64)1 << 60);
     q->d.hi = 0xE;
     q++;
-    q->d.hi = 0x3F;
+    q->d.hi = GS_REG_TEXFLUSH;
     q++;
     q->d.lo = tex0;
-    q->d.hi = 6;
+    q->d.hi = GS_REG_TEX0_1;
     q++;
     if (minu < 0) {
         minu = 0;
@@ -1043,7 +1043,7 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
         minv = 0;
     }
     q->d.lo = v->d38;
-    q->d.hi = 0x42;
+    q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
     q->d.hi = 1;
@@ -1062,14 +1062,14 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
         clamp |= (u64)minv << 24;
     }
     {
-        u64 r8 = 8;
+        u64 r8 = GS_REG_CLAMP_1;
         u64 b5s;
         q->d.lo = clamp;
         b5s = (u64)b5 << 32;
         q->d.hi = r8;
         q++;
         q->d.lo = 0x31000108ULL | b5s;
-        q->d.hi = 0x4E;
+        q->d.hi = GS_REG_ZBUF_1;
         q++;
     }
     if (b2 == 0) {
@@ -1111,7 +1111,7 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     b5 &= 1;
     tex0 = (u64)v->tbp0
         | ((u64)tbw << 14)
-        | (0x1BULL << 20)
+        | (SCE_GS_PSMT8H << 20)
         | ((u64)tw << 26)
         | ((u64)th << 30)
         | (1ULL << 34)
@@ -1123,26 +1123,26 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     q->d.hi = 0xE;
     q++;
     q->d.lo = tex0;
-    q->d.hi = 6;
+    q->d.hi = GS_REG_TEX0_1;
     q++;
     b2 &= 1;
     q->d.lo = v->d38;
-    q->d.hi = 0x42;
+    q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
     q->d.hi = 1;
     q++;
     q->d.lo = SCE_GS_SET_CLAMP(2, 2, rect[4], rect[4] + rect[2] - 1.0f, rect[5], rect[5] + rect[3] - 1.0f);
-    q->d.hi = 8;
+    q->d.hi = GS_REG_CLAMP_1;
     q++;
     q->d.lo = 0x31000108ULL | ((u64)b5 << 32);
-    q->d.hi = 0x4E;
+    q->d.hi = GS_REG_ZBUF_1;
     q++;
     q->d.lo = 0x60;
-    q->d.hi = 0x14;
+    q->d.hi = GS_REG_TEX1_1;
     q++;
     q->d.lo = 0x5000F;
-    q->d.hi = 0x47;
+    q->d.hi = GS_REG_TEST_1;
     q++;
     if (b2 == 0) {
         q = rcbgLayerPackQuad(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
