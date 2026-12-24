@@ -188,10 +188,10 @@ typedef struct BattleReadCue {
    About a hundred named globals between 0x3172F0 and 0x319438 (g_BtlCameraState, g_BtlDebugCameraSleepOn, ...) are
    members of it, and those members have their names.
    DEBT(NAME): the meaning of the members named by letter and offset is unknown: f25, f37 and f4F are never written,
-   f58, f5B, f151C, f151D and f212D are only cleared, p6C is only freed, f2103 and f2104 count two unknown kinds of
+   f58, f5B, f151C and f151D are only cleared, p6C is only freed, f2103 and f2104 count two unknown kinds of
    numbers, and f2109 is the unexplained first argument of MsBattleExe. The other names follow the use. */
 typedef struct GameState {
-    u8 pad0[0x10];
+    float mapCenter[4]; /* set by a script (Native_70a5), used instead of yiGetBattleCenter while mapCenterOn is set */
     s8 battlePhase;
     u8 pad11[0x1];
     s8 encountRequest;
@@ -407,7 +407,7 @@ typedef struct GameState {
     s8 reflected;
     s8 defenseState;
     s8 summonCameraOn;
-    s8 f212D;
+    s8 mapCenterOn;
     s8 cameraVisibleChanged;
     s8 escapeRule;
     s8 menuSkipOn;

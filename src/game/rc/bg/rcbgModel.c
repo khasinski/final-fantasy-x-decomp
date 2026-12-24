@@ -45,120 +45,81 @@ void rcbgModelFini(void *p) {
 }
 
 void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
-    s32 i;
-    s32 total_prims = 0;
-    s32 prim_size = 0;
-    s32 vtx_size;
-    s32 nrm_size;
-    s32 total_size;
+    RcDrawSetup *ds;
     RcModelHdr *hdr;
-    u8 *ptr;
-    RcDrawSetup *sub;
-    register uptr v0_tmp __asm__("$2");
+    RcModelPartHdr *part;
+    RcModelPartDesc *src;
+    u8 *p;
+    int nprim = 0;
+    int psize = 0;
+    int vsize;
+    int nsize;
+    int size;
+    int i;
 
     for (i = 0; i < desc->num_parts; i++) {
-        s32 off;
-        u8 *tbl;
-        register uptr a0_tmp __asm__("$4"); /* DEBT(REG): load the descriptor through a0 before reusing it for the count */
-        s32 type;
-        v0_tmp = sizeof(RcModelPartDesc);
-        off = i * (s32)v0_tmp;
-        tbl = g_rcbgPrimSizeTable;
-        a0_tmp = (uptr)off + (uptr)desc->parts;
-        __asm__("" : "+r"(a0_tmp)); /* DEBT(ORDER): keep the address calculation ahead of the type and count loads */
-        type = ((RcModelPartDesc *)a0_tmp)->type;
-        a0_tmp = ((RcModelPartDesc *)a0_tmp)->count;
-        prim_size += *(u8 *)((uptr)type + (uptr)tbl) * (s32)a0_tmp + 0x10;
-        total_prims += (s32)a0_tmp;
+        src = &desc->parts[i];
+        nprim += src->count;
+        psize += sizeof(RcModelPartHdr) + g_rcbgPrimSizeTable[src->type] * src->count;
     }
-    prim_size += 0x10;
-    if (prim_size & 0xF) {
-        prim_size = (prim_size & ~0xF) + 0x10;
+    psize += sizeof(RcModelPartHdr);
+    if (psize & 0xF) {
+        psize = (psize & ~0xF) + 0x10;
     }
-    vtx_size = desc->num_vtx * 6;
-    if (vtx_size & 0xF) {
-        vtx_size = (vtx_size & ~0xF) + 0x10;
+    vsize = desc->num_vtx * 6;
+    if (vsize & 0xF) {
+        vsize = (vsize & ~0xF) + 0x10;
     }
-    nrm_size = desc->num_nrm * 6;
-    if (nrm_size & 0xF) {
-        nrm_size = (nrm_size & ~0xF) + 0x10;
+    nsize = desc->num_nrm * 6;
+    if (nsize & 0xF) {
+        nsize = (nsize & ~0xF) + 0x10;
     }
-    {
-        s32 v = vtx_size + 0x20;
-        total_size = prim_size + nrm_size + v;
-    }
-    ptr = _rcAlloc(total_size, g_RcbgModelSrcFileName, 0x63);
-    memset(ptr, 0, total_size);
-
-    hdr = (RcModelHdr *)ptr;
-    {
-        s32 ofs = prim_size + 0x20;
-        hdr->w00 = 0;
-        hdr->partsOffset = 0x20;
-        hdr->verticesOffset = ofs;
-        hdr->normalsOffset = ofs + vtx_size;
-    }
-    hdr->primitiveCount = total_prims;
+    size = sizeof(RcModelHdr) + psize + vsize + nsize;
+    p = _rcAlloc(size, g_RcbgModelSrcFileName, 99);
+    memset(p, 0, size);
+    hdr = (RcModelHdr *)p;
+    p += sizeof(RcModelHdr);
+    hdr->w00 = 0;
+    hdr->partsOffset = sizeof(RcModelHdr);
+    hdr->verticesOffset = sizeof(RcModelHdr) + psize;
+    hdr->normalsOffset = hdr->verticesOffset + vsize;
+    hdr->primitiveCount = nprim;
     hdr->vertexCount = desc->num_vtx;
     hdr->normalCount = desc->num_nrm;
-    hdr->b16 = 0x44;
+    hdr->b16 = 68;
     hdr->b17 = 0;
     hdr->h18 = 0;
     hdr->h1A = 0;
     hdr->w1C = 0;
-
-    ptr += 0x20;
-    {
-        RcModelPartHdr *ph;
-        for (i = 0; i < desc->num_parts; i++) {
-            RcModelPartDesc *p = &desc->parts[i];
-            ph = (RcModelPartHdr *)ptr;
-            ph->b00 = 0;
-            ph->type = p->type;
-            ph->count = p->count;
-            ph->flags = p->flags;
-            ph->b05 = 0;
-            ph->b06 = 0;
-            ph->b07 = 0;
-            ph->d08 = 0;
-            ptr = (u8 *)ph + (g_rcbgPrimSizeTable[p->type] * p->count + 0x10);
-        }
-        ph = (RcModelPartHdr *)ptr;
-        {
-            s8 neg1 = -1;
-            s32 c1c;
-            void *p30;
-            void *p20;
-            register sptr p04 __asm__("$5"); /* DEBT(REG): keep the packet address in a1 through the color setup */
-            u8 c44;
-            u8 c80;
-            ph->b00 = neg1;
-            c1c = 0x1C;
-            __asm__("" :  : "r"(c1c)); /* DEBT(ORDER): materialize the flags between the two sentinel stores */
-            ph->type = neg1;
-            sub = &o->drawState.setup;
-            sub->w00 = c1c;
-            p20 = g_RcbgScreenWorldMatrix;
-            p04 = (sptr)g_SgPacketPtr;
-            p30 = g_RcbgViewWorldMatrix;
-            c44 = 0x44;
-            o->data = hdr;
-            c80 = 0x80;
-            __asm__ volatile("" : "+r"(c44), "+r"(c80)); /* DEBT(ORDER): keep the packet and draw ID live across model publication */
-            sub->p30 = p30;
-            sub->p04 = p04;
-            sub->b08 = c44;
-            sub->b09 = 0;
-            sub->b0A = 0;
-            sub->h0C = 0;
-            sub->h0E = 0;
-            sub->w10 = 0;
-            sub->w14 = 0;
-            sub->c18[0] = sub->c18[1] = sub->c18[2] = sub->c18[3] = c80;
-            sub->p20 = p20;
-        }
+    for (i = 0; i < desc->num_parts; i++) {
+        src = &desc->parts[i];
+        part = (RcModelPartHdr *)p;
+        part->b00 = 0;
+        part->type = src->type;
+        part->count = src->count;
+        part->flags = src->flags;
+        part->b05 = 0;
+        part->b06 = 0;
+        part->b07 = 0;
+        part->d08 = 0;
+        p += sizeof(RcModelPartHdr) + g_rcbgPrimSizeTable[src->type] * src->count;
     }
-    sub->c1C[0] = sub->c1C[1] = sub->c1C[2] = sub->c1C[3] = 0;
-    __asm__(""); /* DEBT(ORDER): finish clearing the four bytes before clearing the pointer */
-    sub->w44 = 0;
+    part = (RcModelPartHdr *)p;
+    part->b00 = part->type = -1;
+    o->data = hdr;
+    ds = &o->drawState.setup;
+    ds->w00 = 28;
+    ds->p04 = (sptr)g_SgPacketPtr;
+    ds->b08 = 68;
+    ds->b09 = 0;
+    ds->b0A = 0;
+    ds->h0C = 0;
+    ds->h0E = 0;
+    ds->w10 = 0;
+    ds->w14 = 0;
+    ds->c18[0] = ds->c18[1] = ds->c18[2] = ds->c18[3] = 0x80;
+    ds->c1C[0] = ds->c1C[1] = ds->c1C[2] = ds->c1C[3] = 0;
+    ds->w44 = 0;
+    ds->p20 = g_RcbgScreenWorldMatrix;
+    ds->p30 = g_RcbgViewWorldMatrix;
 }

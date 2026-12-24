@@ -131,7 +131,8 @@ typedef struct ChrTextureInfo {
     u16 h4, h6;
     u16 width, height;         /* power-of-two dimensions for texture coordinates */
     u16 imageWidth, imageHeight;
-    u8 b10, alphaMode, alphaFix; /* both halves of the GS ALPHA register */
+    u8 b10;
+    s8 alphaMode, alphaFix; /* both halves of the GS ALPHA register */
     u8 pad13[5];
     union { ChrTex0Bits bits; u32 words[2]; u64 value; } tex0;
 } ChrTextureInfo;
@@ -193,7 +194,8 @@ typedef struct ChrParamSub {
 #define CHR_TEX_IMAGES(s) DISC_GET(ChrTextureImage, (s)->images)
 
 typedef struct ChrBoneRemap {
-    u16 group, count;
+    s16 group;
+    u16 count;
     u8 pad04[4];
     u16 indices[1];
 } ChrBoneRemap;
@@ -288,6 +290,12 @@ typedef union ChrFlagWord {
         u32 pad16 : 14;
         u32 b30 : 1;
     } collision;
+    struct { /* the same word written as 64-bit fields (Ch_CalcMain) */
+        unsigned long pad0 : 17;
+        unsigned long running : 1;    /* speed above runSpeed */
+        unsigned long pad18 : 11;
+        unsigned long underWater : 1; /* 8.5 units below the water surface */
+    } motion;
 } ChrFlagWord;
 
 enum {

@@ -721,10 +721,6 @@ extern SifCmdSlot g_SifCmdSystemTable[]; /* system handler table */
 void sceSifSetDChain(void);
 int AddDmacHandler(int ch, void *handler, int next);
 int EnableDmac(int ch);
-/* DEBT(TYPE): declared here with the SDK routine's return value; other units declare it void. The return value is
- * not used, but the declaration matters: a call that returns a value sets $v0, and the compiler then keeps the next
- * temporary out of $v0. Declared void, $v0 and $v1 come out exchanged after the second call. */
-int sceSifSetReg(u32 reg, u32 val);
 int _sceSifCmdIntrHdlr(void);
 int sceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 

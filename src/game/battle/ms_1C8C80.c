@@ -17,7 +17,6 @@ int MsInsertCommandCue(int id, BattleCommand *e, int n, int a, int b, int c, int
 int MsGetChrCursorFlag(int id);
 int MsGetChrDist(int id);
 
-extern const s8 _d_00576479 __asm__("g_FFXPcFlag");
 extern void MsBtlReadManage(void);
 extern int MsSEP3Dprocess(void);
 extern int MsResetNormalCalc(void);
@@ -50,7 +49,7 @@ void MsBattleProcess(void)
     int dbg;
 
     MsBtlReadManage();
-    dbg = _d_00576479;
+    dbg = g_FFXPcFlag;
     if (dbg == 1) {
         MsDebugCameraSleep((s8)btl.debugCameraSleepOn);
     }
@@ -114,7 +113,7 @@ void MsBattleProcess(void)
         if (TkCheckSoftWareReset() != 0 && MsCheckSoftResetOk() != 0) {
             btl.battleResult = 6;
         }
-        if (_d_00576479 == 1) {
+        if (g_FFXPcFlag == 1) {
             if ((pad & 0x800) && MsCheckSoftResetOk() != 0) {
                 btl.battlePhase = 1;
                 btl.battleResult = 5;
@@ -360,7 +359,7 @@ extern void Sg_FadeOut(int);
 
 void MsBattleProcess_Status(void)
 {
-    register BtlChr *r_16_1 __asm__("$16");
+    BtlChr *c;
     int st = btl.battlePhase;
     switch (st) {
     case 1:
@@ -373,7 +372,6 @@ void MsBattleProcess_Status(void)
             int st2 = MsGetEndBattleStatus(0);
             int f2118 = btl.summoner;
             if (f2118 != 0 && btl.noSummonReturn == 0 && (st2 == 1 || st2 == 3)) {
-                BtlChr *c;
                 st = MsCheckMegas(f2118);
                 c = MsGetChr(st);
                 MsSetPartyRelifeTime();
@@ -414,32 +412,23 @@ void MsBattleProcess_Status(void)
         TOAllCloseMessageWindow();
         {
             int wait = 0;
-            int fade;
-            int bgm;
             st = 0x1B;
             switch (g->ending.bytes.result) {
-            case 2: {
-                int ff = AtelGetPlayStatusFanfare();
-                if (ff == 1) {
-                    fade = 0xC;
-                    bgm = 0x8A;
-                    __asm__(""); /* DEBT(ORDER): load both fanfare constants before setting the flag. */
-                    g->ending.bytes.fanfare = ff;
+            case 2:
+                if (AtelGetPlayStatusFanfare() == 1) {
+                    g->musicFadeFrames = 0xC;
+                    g->endMusic = 0x8A;
+                    g->ending.bytes.fanfare = 1;
                     wait = 0xA;
-                    goto set_bgm; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    st = 0x19;
                 }
                 break;
-            }
             case 1:
                 if (AtelGetPlayStatusGameOver() != 0) {
-                    fade = 0x14;
-                    bgm = 0x8C;
-                    __asm__("" : "+r"(fade), "+r"(bgm)); /* DEBT(ORDER): load both game over constants before setting the flag. */
+                    g->musicFadeFrames = 0x14;
+                    g->endMusic = 0x8C;
                     g->ending.bytes.gameOver = 1;
                     wait = 0x1E;
-                set_bgm:
-                    g->endMusic = bgm;
-                    g->musicFadeFrames = fade;
                     st = 0x19;
                 }
                 break;
@@ -476,7 +465,7 @@ void MsBattleProcess_Status(void)
         int busy = 0;
         int i;
         for (i = 0; i < 31; i++) {
-            BtlChr *c = MsGetChr(i);
+            c = MsGetChr(i);
             if (MsCheckRestMotion(i, c) != 0) {
                 MsSetMotion(i, 0, 0, 0, 1, 0, 0);
             }
@@ -558,9 +547,8 @@ void MsBattleProcess_Status(void)
         if (btl.ending.bytes.waitForEffects != 0) {
             int i;
             for (i = 0; i < 31; i++) {
-                r_16_1 = MsGetChr(i);
-                __asm__("" : "+r"(r_16_1)); /* DEBT(ORDER): move the returned character before testing effect flags. */
-                if (r_16_1->motionPlaying != 0 || r_16_1->dying != 0) {
+                c = MsGetChr(i);
+                if (c->motionPlaying != 0 || c->dying != 0) {
                     break;
                 }
             }
@@ -571,10 +559,9 @@ void MsBattleProcess_Status(void)
         if (btl.battleResult == 2 && btl.ending.bytes.fanfare != 0) {
             int i;
             for (i = 0; i < 18; i++) {
-                r_16_1 = MsGetChr(i);
-                __asm__("" : "+r"(r_16_1)); /* DEBT(ORDER): move the returned character before testing motion flags. */
-                if (r_16_1->participation.bytes.active != 0 && r_16_1->existFlag != 0 && r_16_1->winPose != 0 && r_16_1->victoryMotionStarted == 0 && r_16_1->condition.bytes.stone == 0 && r_16_1->params.statusTurns[BTL_SLEEP] == 0 && r_16_1->condition.bytes.death == 0) {
-                    r_16_1->victoryMotionStarted = 1;
+                c = MsGetChr(i);
+                if (c->participation.bytes.active != 0 && c->existFlag != 0 && c->winPose != 0 && c->victoryMotionStarted == 0 && c->condition.bytes.stone == 0 && c->params.statusTurns[BTL_SLEEP] == 0 && c->condition.bytes.death == 0) {
+                    c->victoryMotionStarted = 1;
                     MsSetMotion(i, 0x2D, 0, 0, 1, 0, 0);
                 }
             }
@@ -654,6 +641,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c);
 int MsBattleProcess_Order(void) {
     int count;
     u8 *order;
+    BtlChr *c;
     int i;
 
     if ((s8)btl.pad11[0] != 0 || btl.commandQueue.inputCount != 0) {
@@ -661,8 +649,7 @@ int MsBattleProcess_Order(void) {
     }
     MsOrderInit();
     for (i = 0; i < 31; i++) {
-        register BtlChr *c __asm__("$4") = MsGetChr(i);
-        __asm__("" : "+r"(c));
+        c = MsGetChr(i);
         if (c->inputCueCount == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
             MsOrderRegist(i);
         }
@@ -670,7 +657,7 @@ int MsBattleProcess_Order(void) {
     order = MsOrderCalc(&count);
     if (count > 0) {
         if (MsRegistInputCue(*order, 0, 1, 0) != 0) {
-            BtlChr *c = MsGetChr(*order);
+            c = MsGetChr(*order);
             MsLimitTypeTurnCheck(*order, c);
         }
     } else {
@@ -678,7 +665,7 @@ int MsBattleProcess_Order(void) {
         if ((s8)btl.commandQueue.ctbTicks >= (s8)btl.commandQueue.ctbInterval) {
             btl.commandQueue.ctbTicks = 0;
             for (i = 0; i < 31; i++) {
-                BtlChr *c = MsGetChr(i);
+                c = MsGetChr(i);
                 if (c->inputCueCount == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
                     int next_ctb;
                     if (c->params.regenCounter < 0xFF) {
@@ -1614,26 +1601,12 @@ int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
     }
     if (flag < 0) {
         *ent = btl.mimicCommand;
-        {
-            register int one __asm__("$16") = 1; /* DEBT(REG): keep the failure code in s0 across MsUseItem */
-            int a0_id;
-            BattleCommand *a1_ent;
-            int a2_m1;
-            int actionCount;
-            __asm__("" : "+r"(one) : "m"(*ent)); /* DEBT(ORDER): finish copying the command before setting the failure code */
-            ret = one;
-            __asm__ volatile("" : "+r"(ret) :  : "memory"); /* DEBT(ORDER): initialize the return value before reading the copied count */
-            actionCount = ent->actionCount;
-            a0_id = id;
-            ent->id = id;
-            a1_ent = ent;
-            if (actionCount != 0) {
-                ret = 0;
-            }
-            a2_m1 = -1;
-            if (MsUseItem(a0_id, a1_ent, a2_m1) != 0) {
-                ret = one;
-            }
+        ent->id = id;
+        if (ent->actionCount == 0) {
+            ret = 1;
+        }
+        if (MsUseItem(id, ent, -1) != 0) {
+            ret = 1;
         }
         if (ret == 0) {
             for (i = 0; i < ent->actionCount; i++) {

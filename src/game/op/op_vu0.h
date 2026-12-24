@@ -199,13 +199,43 @@ static inline void op_light_blend_color(void *light, const void *base, u32 limit
 #endif
 }
 
+/* ---- whole structs of the effect runtime ----
+ * The block has the size of the struct on the EE. With 64-bit pointers the structs are larger, so the C versions take the
+ * size from the type of the argument.
+ *   OPUS_POOL_COPY(d, s)        *d = *s, two OpusPool *. The EE copies the whole 0x100-byte header. $2..$5 are scratch, the
+ *                               original keeps all addresses out of them
+ *   OPUS_SLOT_CLEAR(sub)        clears a ScriptSub
+ *   OPUS_RESET_TASKS(sub)       clears the tasks and waitTicks of a ScriptSub
+ *   OP_CHR_STATUS_CLEAR(status) clears an OpCharacterStatus */
+#if VU0_ASM
+#define OPUS_POOL_COPY(d, s) \
+    __asm__ volatile("lq $2, 0x00(%1)\n\tlq $3, 0x10(%1)\n\tlq $4, 0x20(%1)\n\tlq $5, 0x30(%1)\n\t" \
+                     "sq $2, 0x00(%0)\n\tsq $3, 0x10(%0)\n\tsq $4, 0x20(%0)\n\tsq $5, 0x30(%0)\n\t" \
+                     "lq $2, 0x40(%1)\n\tlq $3, 0x50(%1)\n\tlq $4, 0x60(%1)\n\tlq $5, 0x70(%1)\n\t" \
+                     "sq $2, 0x40(%0)\n\tsq $3, 0x50(%0)\n\tsq $4, 0x60(%0)\n\tsq $5, 0x70(%0)\n\t" \
+                     "lq $2, 0x80(%1)\n\tlq $3, 0x90(%1)\n\tlq $4, 0xA0(%1)\n\tlq $5, 0xB0(%1)\n\t" \
+                     "sq $2, 0x80(%0)\n\tsq $3, 0x90(%0)\n\tsq $4, 0xA0(%0)\n\tsq $5, 0xB0(%0)\n\t" \
+                     "lq $2, 0xC0(%1)\n\tlq $3, 0xD0(%1)\n\tlq $4, 0xE0(%1)\n\tlq $5, 0xF0(%1)\n\t" \
+                     "sq $2, 0xC0(%0)\n\tsq $3, 0xD0(%0)\n\tsq $4, 0xE0(%0)\n\tsq $5, 0xF0(%0)" \
+                     : : "r"(d), "r"(s) : "$2", "$3", "$4", "$5", "memory")
+#define OPUS_SLOT_CLEAR(sub) MMI_ZERO_256(sub)
+#define OPUS_RESET_TASKS(sub) MMI_ZERO_20(sub)
+#define OP_CHR_STATUS_CLEAR(status) MMI_ZERO_32(status)
+#else
+#define OPUS_POOL_COPY(d, s) __builtin_memcpy(d, s, sizeof(*(d)))
+#define OPUS_SLOT_CLEAR(sub) vu0m_zero(sub, sizeof(*(sub)))
+#define OPUS_RESET_TASKS(sub) (vu0m_zero((sub)->tasks, sizeof((sub)->tasks)), vu0m_zero((sub)->waitTicks, sizeof((sub)->waitTicks)))
+#define OP_CHR_STATUS_CLEAR(status) vu0m_zero(status, sizeof(*(status)))
+#endif
+
 /* ---- command slots (opus_294CD8.c) ----
  * p points at six vectors: position[2], velocity[2], acceleration[2] of a ScriptSub, followed by its pos.
- * $vf20/$vf21 = position, $vf22/$vf23 = velocity, $vf26x = scale of the final position. */
+ * $vf20/$vf21 = position, $vf22/$vf23 = velocity, $vf26x = scale of the final position.
+ * No "memory" clobber: opu_main_host does not reload ScriptThread.secondPass after them. */
 #if VU0_ASM
-#define OPUS_MOTION_LOAD_POSITION(p) __asm__ volatile("lqc2 $vf20, 0x0(%0)\n\tlqc2 $vf21, 0x10(%0)" : : "r"(p) : "memory")
+#define OPUS_MOTION_LOAD_POSITION(p) __asm__ volatile("lqc2 $vf20, 0x0(%0)\n\tlqc2 $vf21, 0x10(%0)" : : "r"(p))
 #define OPUS_MOTION_SET_SCALE(bits) __asm__ volatile("qmtc2.ni %0, $vf26" : : "r"(bits))
-#define OPUS_MOTION_LOAD_VELOCITY(p) __asm__ volatile("lqc2 $vf22, 0x20(%0)" : : "r"(p) : "memory")
+#define OPUS_MOTION_LOAD_VELOCITY(p) __asm__ volatile("lqc2 $vf22, 0x20(%0)" : : "r"(p))
 /* velocity += acceleration, position += velocity, both stored */
 #define OPUS_MOTION_INTEGRATE(p) \
     __asm__ volatile("lqc2 $vf23, 0x30(%0)\n\tlqc2 $vf24, 0x40(%0)\n\tlqc2 $vf25, 0x50(%0)\n\t" \
@@ -213,10 +243,10 @@ static inline void op_light_blend_color(void *light, const void *base, u32 limit
                      "sqc2 $vf22, 0x20(%0)\n\tsqc2 $vf23, 0x30(%0)\n\t" \
                      "vadd.xyzw $vf20, $vf22, $vf20\n\tvadd.xyzw $vf21, $vf23, $vf21\n\t" \
                      "sqc2 $vf20, 0x0(%0)\n\tsqc2 $vf21, 0x10(%0)" \
-                     : : "r"(p) : "memory")
+                     : : "r"(p))
 /* pos = position[1] * scale */
 #define OPUS_MOTION_STORE_POS(p) \
-    __asm__ volatile("vmulx.xyzw $vf21, $vf21, $vf26x\n\tsqc2 $vf21, 0x60(%0)" : : "r"(p) : "memory")
+    __asm__ volatile("vmulx.xyzw $vf21, $vf21, $vf26x\n\tsqc2 $vf21, 0x60(%0)" : : "r"(p))
 #else
 #define OPUS_MOTION_LOAD_POSITION(p) \
     (vu0_regs.vf[20] = vu0m_load(p), vu0_regs.vf[21] = vu0m_load((const Vu0Vec *)(p) + 1))

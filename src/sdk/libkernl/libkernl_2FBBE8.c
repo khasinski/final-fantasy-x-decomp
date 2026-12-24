@@ -694,6 +694,7 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
     s32 temp_16_3;
     s32 temp_20;
     s32 flags;
+    s32 mode;
     s32 var_5;
     s32 pendingIndex;
     s32 tmp;
@@ -718,9 +719,10 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
     sp10.option = 0;
     temp_20 = CreateSema(&sp10);
     pkt->header.sema = temp_20;
+    mode = flags;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
-    if (flags & FIO_ASYNC) {
+    if (mode & FIO_ASYNC) {
         FIO_TRACK_ASYNC(pkt->header, pendingIndex);
     }
     if (((u32)buf & 0xF) == 0) {
@@ -732,8 +734,7 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
         temp_16_2 = sh - tmp;
     }
     temp_16_2 = (size < temp_16_2) ? size : temp_16_2;
-    if (!(flags & FIO_SKIP_CACHE_SYNC)) {
-        __asm__("" : "+r"(flags) : "r"(size)); /* DEBT(ORDER): keep the length live until the cache sync. */
+    if (!(mode & FIO_SKIP_CACHE_SYNC)) {
         sceSifWriteBackDCache(buf, size);
     }
     buf = UNCACHED(buf);
@@ -752,7 +753,7 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
         DeleteSema(temp_20);
         return -0xB;
     }
-    if (flags & FIO_ASYNC) {
+    if (mode & FIO_ASYNC) {
         DeleteSema(temp_20);
         return 0;
     }

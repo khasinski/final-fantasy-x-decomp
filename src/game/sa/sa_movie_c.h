@@ -126,4 +126,39 @@ void SaMovClearMacroblock(void *buffer)
     __builtin_memset(buffer, 0, sizeof(SaMacroblock));
 }
 
+/* Eight pairs of 64-byte rows: one of the first field, then one of the second */
+static inline u8 *saInterleaveRows(u8 *dst, const u8 *first, const u8 *second)
+{
+    int row;
+
+    for (row = 0; row < 8; row++) {
+        __builtin_memcpy(dst, first, 64);
+        __builtin_memcpy(dst + 64, second, 64);
+        dst += 2 * 64;
+        first += 64;
+        second += 64;
+    }
+    return dst;
+}
+
+/* Expands two fields into full frames. Of the 16 rows of a group, the first eight go to the upper half of the output and the
+ * other eight to the lower half, which begins behind the upper rows of all groups. */
+void SaExpandFieldsTwoSources(u8 *dst, const u8 *first, u64 groups, const u8 *second)
+{
+    u8 *lower = dst + groups * 1024;
+
+    do {
+        dst = saInterleaveRows(dst, first, second);
+        lower = saInterleaveRows(lower, first + 8 * 64, second + 8 * 64);
+        first += 16 * 64;
+        second += 16 * 64;
+    } while (--groups != 0);
+}
+
+/* The same with every row doubled */
+void SaExpandFieldsOneSource(u8 *dst, const u8 *src, u64 groups)
+{
+    SaExpandFieldsTwoSources(dst, src, groups, src);
+}
+
 #endif
