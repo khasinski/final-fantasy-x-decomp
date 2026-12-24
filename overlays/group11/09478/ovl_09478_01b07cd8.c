@@ -1,14 +1,10 @@
+#include "effect_target_table.h"
 #include "paired_scene.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 #include "p1_overlay.h"
-typedef struct {
-    u32 w00;
-    int w04;
-} Ovl9478Global;
-
-extern Ovl9478Global g_targets;
+extern EffectTargetTable g_targets;
 extern Scene9478 *g_scene;
 
 extern void effect_gs_restore_zbuf_clamp_fog(P8Task *arg0);
@@ -50,7 +46,7 @@ void zanmato_sliced_targets_task(P8Task *task) {
     work = g_scene;
     item = work->scene.effects.items;
 
-    for (i = 1; i < g_targets.w04; i++, item++) {
+    for (i = 1; i < g_targets.count; i++, item++) {
         if (item->mode == 0) {
             if (item->delay > 0) {
                 item->delay--;
@@ -78,7 +74,7 @@ void zanmato_sliced_targets_task(P8Task *task) {
                 if (item->fadeFrames > 0) {
                     item->fadeFrames--;
                     if (item->fadeFrames == 0) {
-                        for (i = 1; i < g_targets.w04; i++) {
+                        for (i = 1; i < g_targets.count; i++) {
                             effect_target_set_motion_speed(i, -1);
                         }
                         work->scene.reflectionTask = 0;

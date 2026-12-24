@@ -1,13 +1,9 @@
+#include "effect_target_table.h"
 #include "paired_scene.h"
 #include "ovl_resident.h"
 
-typedef struct Tbl0EE8_5A38 {
-    s32 w00;
-    s32 count;
-} Tbl0EE8_5A38;
-
 extern u8 g_work_mem[];
-extern Tbl0EE8_5A38 g_targets;
+extern EffectTargetTable g_targets;
 extern Scene9478 *g_scene;
 
 extern s32 effect_target_get_model_id(s32 a0);

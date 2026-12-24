@@ -1,13 +1,9 @@
+#include "effect_target_table.h"
 #include "paired_scene.h"
 #include "ovl_resident.h"
 
-typedef struct Tbl0AA8_3D50 {
-    s32 w00;
-    s32 count;
-} Tbl0AA8_3D50;
-
 extern u8 g_work_mem[];
-extern Tbl0AA8_3D50 g_targets;
+extern EffectTargetTable g_targets;
 extern Scene9654 *g_scene;
 
 extern void effect_chr_load_start(s32 a0);
