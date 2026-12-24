@@ -272,7 +272,7 @@ void penance_death_draw_morphed_mdc(MdcHdr *model, OpMdDrawReq *request, Vec4 *v
     for (i--; i != -1; i--) {
         OmdH *part = mdcModel(entry);
 
-        request->geometry.vectors.points = vertices;
+        request->geometry.points = vertices;
         entry++;
         vertices += part->vc;
         op_md_chara_path3(part, request);
@@ -495,8 +495,8 @@ int penance_death_draw(void)
     draw.request.specular = 0x808080;
     draw.request.workBuffer = g_SgPacketPtr;
     draw.request.x0A = 0;
-    draw.request.geometry.tables.normals = 0;
-    draw.request.geometry.tables.points = 0;
+    draw.request.geometry.normals = 0;
+    draw.request.geometry.points = 0;
     draw.request.textureOffsets.packed = 0;
     draw.request.uv.packed = 0;
     draw.request.x40 = 0;
@@ -530,8 +530,8 @@ int penance_death_draw(void)
         }
         draw.request.workBuffer = g_SgPacketPtr;
         draw.request.matrix = mv;
-        draw.request.geometry.tables.normals = 0;
-        draw.request.geometry.tables.points = 0;
+        draw.request.geometry.normals = 0;
+        draw.request.geometry.points = 0;
         op1_mdc_ref_nolight(g_caster_actor.model, &draw.request, mi, g_pppCameraMatrix, g_pppScreenMatrix, s2, 0.0f, mr);
     }
 skip:

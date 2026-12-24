@@ -1,5 +1,4 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
-#define g_HddMode _hdr_D_005661F4
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
@@ -11,12 +10,10 @@
 #include "ffx/chr_menu_ext.h"
 #include "ffx/globals.h"
 #include "vu0.h"
-#undef g_HddMode
 
-extern s8 g_CdBGRequest; /* DEBT(TYPE): HDD polling uses a signed, nonvolatile view of the decode flag. */
+extern s8 g_CdBGRequest; /* DEBT(TYPE): the HDD functions read this flag without volatile, the header has it volatile. */
 int hdd_ReadModuleFiles(void);
 
-extern s8 g_HddMode;
 extern s8 g_CdFatLoadedFromHdd;
 extern u8 *g_HddCopyBuf0;
 extern int g_HddFreeSpaceError;
@@ -38,9 +35,9 @@ extern s32 g_CdReadFuncsMode;
 extern char g_HddProductPassPathFmt[];
 extern char g_HddFileCheckInMsg[];
 extern char g_HddFileCheckOutMsg[];
-extern s32 *g_HddModuleSectorCounts __asm__("g_CdDecodeWork+4");
-extern s32 g_HddWallNextProgress __asm__("g_CdDecodeWork+8");
-extern s32 g_HddWallFrameIndex __asm__("g_CdDecodeWork+12");
+extern s32 *g_HddModuleSectorCounts __asm__("g_CdDecodeWork+4"); /* DEBT(TYPE): a variable of its own without a symbol; as a member of g_CdDecodeWork hdd_head_init is 6 off */
+extern s32 g_HddWallNextProgress;
+extern s32 g_HddWallFrameIndex;
 extern int g_HddProgressFrame;
 s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
 int hdd_ins_check(HddInstallEntry *out);
@@ -277,7 +274,7 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     }
     if (offset > 0x7FFFFFFF) {
         r = sceLseek64(fd, offset, 0) << 32;
-        __asm__("" :  : "r"(r));
+        __asm__("" :  : "r"(r)); /* DEBT(ORDER): keeps the shifts apart, the second fills the delay slot; a plain (int) conversion is 2 off */
         r >>= 32;
     } else {
         r = sceLseek(fd, offset, 0);
@@ -367,7 +364,7 @@ void hd_file_read_th_main(void)
     }
     if (offset > 0x7FFFFFFF) {
         r = sceLseek64(fd, offset, 0) << 32;
-        __asm__("" :  : "r"(r));
+        __asm__("" :  : "r"(r)); /* DEBT(ORDER): keeps the shifts apart, the second fills the delay slot; a plain (int) conversion is 2 off */
         r >>= 32;
     } else {
         r = sceLseek(fd, offset, 0);

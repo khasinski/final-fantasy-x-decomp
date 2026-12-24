@@ -34,8 +34,8 @@ void scene_draw_formation_ground_model(void)
     request.x0A = 0;
     request.specular = 0;
     request.matrix = mtx;
-    request.geometry.tables.normals = 0;
-    request.geometry.tables.points = 0;
+    request.geometry.normals = 0;
+    request.geometry.points = 0;
     request.textureOffsets.packed = 0;
     request.uv.packed = 0;
     request.x40 = 0;

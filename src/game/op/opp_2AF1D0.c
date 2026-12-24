@@ -593,7 +593,7 @@ void opp_md(ScriptThread *o, OpusPool *b)
     req->matrix = pC0;
     req->viewMatrix = p80;
     req->packet = b->packetCursor;
-    req->geometry.packed = 0;
+    __builtin_memset(&req->geometry, 0, sizeof(ModelGeometry));
     req->secondMatrix = 0;
     b->packetCursor = op1_md_draw((OmdH *)sub->data.draw.playback.resource, req);
 }
@@ -638,7 +638,7 @@ static inline void opMdClearPair(unsigned long *pair)
 }
 
 /* The model draws from its own vertex and normal tables. */
-#define OP_MD_OWN_TABLES(req) do { opMdClearPair(&(req)->geometry.packed); } while (0)
+#define OP_MD_OWN_TABLES(req) do { __builtin_memset(&(req)->geometry, 0, sizeof(ModelGeometry)); } while (0)
 
 void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
@@ -872,8 +872,8 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
     req->localMatrix = p80;
     req->matrix = pC0;
     req->secondMatrix = 0;
-    opMdClearPair(&req->geometry.packed);
-    __asm__("" : "+r"(req)); /* DEBT(ORDER): clear point data before light colours */
+    __asm__("" : "+r"(req)); /* DEBT(ORDER): clear point data after the stores above and before light colours */
+    __builtin_memset(&req->geometry, 0, sizeof(ModelGeometry));
     req->lightColors = thread->result.vectors;
     chr = owu_chr_hd[sub->characterId];
     Ch_TextureLoadImage(chr, -1);

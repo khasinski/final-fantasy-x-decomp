@@ -566,7 +566,7 @@ static void p1_test_transform(u8 *req, u8 *b, u8 *matrix, u8 *local, u8 *points,
 {
     OpMdDrawReq r;
 
-    r.matrix = matrix, r.localMatrix = local, r.geometry.tables.points = (void *)points;
+    r.matrix = matrix, r.localMatrix = local, r.geometry.points = (void *)points;
     p1MdTransformFaded((P1MdOmd *)omd, &r, out, (Vu0Vec *)weights, (u16 *)(b + 0x430), T_F(b, 0x414), T_F(b, 0x418), T_F(b, 0x424), T_F(b, 0x428), 0);
     T_U(req, 0x44) = T_U(req, 0x20);
 }
