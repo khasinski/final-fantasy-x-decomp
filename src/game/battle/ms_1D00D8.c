@@ -9,7 +9,6 @@
 int MsInsertChrCommand(int id, int target, int mode);
 void MsExchangeParty(void);
 float MsPointLen2D(float *a, float *b);
-extern u64 _u64_g_BtlNoEffectLoad __asm__("g_BtlNoEffectLoad");
 
 extern int MsCheckCommand3029(u16 *);
 extern int MsSetSaveCommandUse(int, int, int);
@@ -792,76 +791,55 @@ int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
 
 int MsInsertChrCommand(int id, int target, int mode) {
     BattleCommand e;
-    int val_a;
-    int val_b;
-    BtlChr *c;
-    int ret;
-    PlayerCommandData *cmd;
-    /* DEBT(REG): keep the cue flags in s6 across calls. */
-    register int flag __asm__("$22");
+    int kind;
+    int lower;
+    BtlChr *chr = MsGetChr(id);
+    int flag;
+    int effect;
+    BattleActionData *cmd;
+    int command = 0x3100;
 
-    c = MsGetChr(id);
-    ret = MsGetSummonMagicEffect(id, 0x3100, mode, &val_a, &val_b);
+    effect = MsGetSummonMagicEffect(id, command, mode, &kind, &lower);
     if (mode == 0) {
-        if ((_u64_g_BtlNoEffectLoad & 0x000000FF000000FFULL) != 0 || ret == 0) {
-            ret = 0;
-            c->bindEffectPending = 1;
+        if (btl.noEffectLoad != 0 || btl.f34 != 0 || effect == 0) {
+            effect = 0;
+            chr->bindEffectPending = 1;
         }
     }
-    c->fAB2 = 0;
+    chr->fAB2 = 0;
     e.actionCount = 1;
-    /* DEBT(ORDER): store the entry count before forming the target mask. */
-    __asm__("");
-    {
-        int v1_mask = 1 << target;
-        int v0_cmd;
-        int a0_cmd;
-        u8 **a1_zero;
-        /* DEBT(ORDER): compute the target mask before loading command IDs. */
-        __asm__("");
-        a0_cmd = 0x3100;
-        v0_cmd = 0x3100;
-        /* DEBT(ORDER): prepare the lookup argument before writing the command. */
-        __asm__ volatile("" : "+r"(a0_cmd));
-        e.actions[0].commandIds[0] = v0_cmd;
-        a1_zero = 0;
-        e.actions[0].targets = v1_mask;
-        /* DEBT(ORDER): finish the entry index store before clearing flags. */
-        __asm__ volatile("" : "+r"(a1_zero));
-        flag = 0;
-        e.actionIndex = 0;
-        e.actions[0].commandIds[1] = 0;
-        cmd = MsGetRomPlyCommand(a0_cmd, a1_zero);
-    }
-    cmd->action.flags = (cmd->action.flags & ~0x40000000U) | ((val_b & 1) << 30);
-    cmd->action.flags = (cmd->action.flags & ~0x08000000U) | 0x08000000U;
-    cmd->action.targeting |= 0x40;
-    cmd->action.magicEffect[0] = ret;
-    cmd->action.magicEffect[1] = ret;
+    e.actions[0].commandIds[0] = command;
+    e.actions[0].targets = 1 << target;
+    e.actionIndex = 0;
+    e.actions[0].commandIds[1] = 0;
+    flag = 0;
+    cmd = &MsGetRomPlyCommand(command, 0)->action;
+    cmd->flags = (cmd->flags & ~0x40000000) | ((lower & 1) << 30);
+    cmd->flags = (cmd->flags & ~0x08000000) | 0x08000000;
+    cmd->targeting |= 0x40;
+    cmd->magicEffect[0] = effect;
+    cmd->magicEffect[1] = effect;
     switch (mode) {
     case 1:
-        cmd->action.motionType = 2;
+        cmd->motionType = 2;
         break;
-    case 2: {
-        /* DEBT(REG): materialize the mode 2 command byte in v1. */
-        register int v16 __asm__("$3") = 0x16;
-        cmd->action.motionType = v16;
+    case 2:
+        cmd->motionType = 0x16;
         flag = 0x40;
-        if (c->deathReturn == 0) {
+        if (chr->deathReturn == 0) {
             flag = 0;
         }
         break;
-    }
     case 0:
         MsExchangeParty();
         /* fallthrough */
     default:
-        cmd->action.motionType = 0x11;
+        cmd->motionType = 0x11;
         break;
     }
     MsInsertInputCue(id, flag, 0, 1, target, 1);
-    MsInsertCommandCue(id, &e, val_a, flag, 1, 0, target);
-    return ret;
+    MsInsertCommandCue(id, &e, kind, flag, 1, 0, target);
+    return effect;
 }
 
 void MsFreePlayer(int id);
