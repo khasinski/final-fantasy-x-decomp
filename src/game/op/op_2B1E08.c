@@ -309,14 +309,6 @@ void op_vram_clear(s32 block, s32 blockCount)
     op_spr_free(FILL_SCRATCH_SIZE);
 }
 
-/* DMA tag word of a packet: clears its quadword, then stores the word. The word goes through a variable of the caller. */
-#define OP_PACKET_TAG(packet, offset, member, tag, value) \
-    do { \
-        MMI_SQ_ZERO(offset, packet); \
-        (tag) = (value); \
-        (packet)->member.tag = (tag); \
-    } while (0)
-
 /* Head of an image upload: CNT tag, the GIF tag of the setup packet and the A+D address of BITBLTBUF. */
 /* DEBT(ORDER): a macro with one use; the notes of do { } while (0) keep the order of the stores */
 #define OP_IMAGE_HEAD(packet, setup, tag) \
@@ -384,12 +376,12 @@ void op_vram_fill_rgb(s32 block, s32 blockCount, s32 color, s32 format)
             packet->direction = setup[4].ul128;
             packet->buffer.bitblt.destination = block;
             packet->imageTag = setup[5].ul128;
-            OP_PACKET_TAG(packet, 0x50, reference, tag, DMA_TAG_REF(FILL_PIXEL_BYTES * 3 / 4 / 16)); /* three bytes a pixel */
+            DMA_PACKET_TAG(packet, 0x50, reference, tag, DMA_TAG_REF(FILL_PIXEL_BYTES * 3 / 4 / 16)); /* three bytes a pixel */
             packet->reference.address = (u32)(uptr)pixels;
             block += 4;
             packet++;
         }
-        OP_PACKET_TAG(packet, 0, count, tag, DMA_TAG_END(0));
+        DMA_PACKET_TAG(packet, 0, count, tag, DMA_TAG_END(0));
         OP_GIF_DMA_KICK(setup);
     }
     sceGsSyncPath(0, 0);

@@ -9,6 +9,8 @@
 #include "ffx/menu_aeon.h"
 #include "ffx/particle_tables.h"
 
+enum { GIL_MAX = 999999999 };
+
 void TkMn2DrawGillPlate(int x, int y, int gil)
 {
     s32 step[2];
@@ -256,7 +258,7 @@ void TkMn2BuySellWindow(int x, int y, int item, int count, int maxCount, int pri
     TkMn2DrawValueSR(
         x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs2[0] + g_TkMn2IShopBuySellRemainGilOfs[0],
         y + g_TkMn2IShopBuySellGilPlateRect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellGilShapeOfs2[1] + g_TkMn2IShopBuySellRemainGilOfs[1],
-        remaining > 999999999 ? 999999999 : remaining,
+        remaining > GIL_MAX ? GIL_MAX : remaining,
         0x25);
 }
 
@@ -304,7 +306,7 @@ void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil)
     TkMn2DrawValueSR(
         x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs2[0] + g_TkMn2WShopBuySellRemainGilOfs[0],
         y + g_TkMn2WShopBuySellGilPlateRect[1] - g_TkMn2WShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellGilShapeOfs2[1] + g_TkMn2WShopBuySellRemainGilOfs[1],
-        remaining > 999999999 ? 999999999 : remaining,
+        remaining > GIL_MAX ? GIL_MAX : remaining,
         0x25);
 }
 

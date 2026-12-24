@@ -623,7 +623,7 @@ void opus_osu_init_group(u16 kind, u16 count) {
     }
 }
 
-/* Clears a slot. DEBT(ORDER): direct sq stores avoid materializing a zero quadword in v0. */
+/* Clears a slot. The quadword stores take $zero itself, an instruction that gcc never writes (docs/ASM_POLICY.md, sq-zero). */
 int opus_osu_init(ScriptSub *sub) {
     OPUS_SLOT_CLEAR(sub);
     sub->data.draw.color.word = 0x80808080;
