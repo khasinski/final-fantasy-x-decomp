@@ -37,7 +37,7 @@ int dark_yojimbo_summon_scene_start(void) {
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
     g_scene_work = base + 0x1D1400;
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
     dark_yojimbo_summon_init_state();
     yojimbo_summon_camera_init();

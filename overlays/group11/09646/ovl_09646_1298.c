@@ -31,7 +31,6 @@ extern s32 g_center_sister_motion_seq_done;
 extern P8Motion g_right_sister_motion_seq;
 extern s32 g_right_sister_motion_seq_done;
 extern MagusSummonWork *g_scene_work;
-extern u8 *g_shape_packet_buf;
 
 extern void effect_chr_load_start(s32);
 extern s32 effect_chr_load_poll(s32);

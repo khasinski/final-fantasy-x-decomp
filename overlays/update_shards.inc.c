@@ -4,6 +4,7 @@
 #include "ffx/types.h"
 #include "vu0.h"
 #include "p8_math.h"
+#include "ffx/oef2.h"
 #ifndef SHARD_WORK_TYPE
 #include "p8_types.h"
 typedef struct {
@@ -71,8 +72,8 @@ void UPDATE_SHARDS(void)
     if (w->damageDelay > 0 && --w->damageDelay == 0)
         SET_TIMER(-5, 0);
     BEGIN_SHARDS();
-    tag0 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 7);
-    tag1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 6);
+    tag0 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 7);
+    tag1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 6);
     sceVu0UnitMatrix(identity);
     world[3][3] = 1.f;
     s = w->shards;
@@ -123,16 +124,16 @@ void UPDATE_SHARDS(void)
         switch (s->material) {
         case 0:
         default:
-            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 1);
-            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 1);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 1);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 1);
             break;
         case 1:
-            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 2);
-            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 3);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 2);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 3);
             break;
         case 2:
-            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 4);
-            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 5);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 4);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 5);
             break;
         }
         wrapUV(&s->uv[0], s->uvStep[0], 2.f);

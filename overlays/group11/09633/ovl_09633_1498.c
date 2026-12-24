@@ -30,7 +30,6 @@ extern s32 g_center_sister_motion_seq_done;
 extern P8Motion g_right_sister_motion_seq;
 extern s32 g_right_sister_motion_seq_done;
 extern MagusSummonWork *g_scene_work;
-extern u8 *g_shape_packet_buf;
 
 extern s32 effect_target_get_chr_id(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);

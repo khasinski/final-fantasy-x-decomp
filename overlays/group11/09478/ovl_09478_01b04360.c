@@ -18,6 +18,7 @@ extern void vu0_project_points(Vec *, Vec *, int);
 #include "../../textured_mesh_matrix.h"
 #include "gs_packet.h"
 
+#include "ffx/oef2.h"
 
 #define WRITE_VERTEX(vf, k) \
     VU0_LQC2(18, 0, normals[tri->normal[k]]); \
@@ -65,7 +66,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(alpha << 7) / (int)color[2];
-    tex = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
+    tex = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 5);
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */
     for (; bank < 2; bank = next) {

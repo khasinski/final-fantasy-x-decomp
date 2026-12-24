@@ -4,6 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "random_unit.h"
+#include "ffx/oef2.h"
 
 #define SMOKE_LIFE 32
 
@@ -61,7 +62,7 @@ AnimatedParticle *geosgano_spawn_smoke_particle(AnimatedParticlePool *pool, Shap
 int geosgano_s3_smoke_init(void)
 {
     effect_debug_log(g_msg_s3_smoke_init);
-    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     anim_particle_pool_init(&g_s3_smoke_pool, g_smoke_particle_bufs[1], 100);
     anim_particle_pool_set_forces(&g_s3_smoke_pool, 0.0f, 0.0f, 0);
     return 1;
@@ -104,7 +105,7 @@ int geosgano_s3_smoke_update(AnimatedParticlePool *pool)
 int geosgano_s0_smoke_init(void)
 {
     effect_debug_log(g_msg_s0_smoke_init);
-    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_smoke_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     anim_particle_pool_init(&g_s0_smoke_pool, g_smoke_particle_bufs[0], 100);
     anim_particle_pool_set_forces(&g_s0_smoke_pool, 0.0f, 0.0f, 0);
     return 1;

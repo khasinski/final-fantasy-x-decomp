@@ -62,7 +62,7 @@ int rock_swirl_scene_init(void)
     g_particle_heap_buf = 0;
     g_shape_packet_buf = heap + 0x160000;
     g_scene_work = (RockSwirlScene *)(heap + 0x1C0000);
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, heap + 0x60000, 0x20000);
     rock_swirl_setup_anchors();
     rock_swirl_camera_init();

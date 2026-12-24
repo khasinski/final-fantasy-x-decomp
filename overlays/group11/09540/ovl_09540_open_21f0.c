@@ -1,8 +1,6 @@
 /* Battle-effect overlay 09540: 0x01B021F0..0x01B0232C */
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_ripple_parts[];
 extern float g_ripple_pos_table[][4];
 extern int g_effect_frame;
@@ -43,9 +41,6 @@ int kilika_port_ripple_init(Slot80 *p)
     p->pose.position.y = g_ripple_pos_table[idx][1];
     p->pose.position.z = g_ripple_pos_table[idx][2];
     p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
+    SetPartAngles(p, 0, 0, 0);
     return 1;
 }

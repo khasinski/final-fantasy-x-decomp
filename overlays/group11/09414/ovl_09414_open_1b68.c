@@ -1,13 +1,15 @@
+/* 09414: a sahagin is eaten. One step of the effect: three scenes by the effect flags 0 to 2, flag 3 ends it. */
 #include "common.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 extern int g_effect_id;
 extern void *g_ppp_packet_buf;
 extern void *g_shape_packet_buf;
-extern int g_s1_tt_scene;
-extern int g_s2_tt_scene;
-extern int g_s3_tt_scene;
+extern TtRing g_s1_tt_scene;
+extern TtRing g_s2_tt_scene;
+extern TtRing g_s3_tt_scene;
 extern char g_msg_s1_time[];
 extern char g_msg_s2_time[];
 extern char g_msg_s3_time[];
@@ -18,8 +20,8 @@ extern void *g_pppPacketPtr;
 extern int effect_debug_log(char *, ...);
 extern void effect_debug_screen_print(char *, ...);
 extern void effect_debug_screen_locate(int, int);
-extern void timed_effect_ring_update(void *);
-extern int timed_effect_ring_end(void *);
+extern int timed_effect_ring_update(TtRing *);
+extern int timed_effect_ring_end(TtRing *);
 
 int sahagin_eaten_effect_update(void)
 {
@@ -29,18 +31,18 @@ int sahagin_eaten_effect_update(void)
     g_pppPacketPtr = g_ppp_packet_buf;
     g_shape_packet_ptr = g_shape_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        effect_debug_screen_locate(0x20, 0x1A);
-        effect_debug_screen_print(g_msg_s1_time, g_s1_tt_scene);
+        effect_debug_screen_locate(32, 26);
+        effect_debug_screen_print(g_msg_s1_time, g_s1_tt_scene.frame);
         timed_effect_ring_update(&g_s1_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        effect_debug_screen_locate(0x20, 0x1B);
-        effect_debug_screen_print(g_msg_s2_time, g_s2_tt_scene);
+        effect_debug_screen_locate(32, 27);
+        effect_debug_screen_print(g_msg_s2_time, g_s2_tt_scene.frame);
         timed_effect_ring_update(&g_s2_tt_scene);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        effect_debug_screen_locate(0x20, 0x1C);
-        effect_debug_screen_print(g_msg_s3_time, g_s3_tt_scene);
+        effect_debug_screen_locate(32, 28);
+        effect_debug_screen_print(g_msg_s3_time, g_s3_tt_scene.frame);
         timed_effect_ring_update(&g_s3_tt_scene);
     }
     if (AtelGetEffectFlag(3) != 0) {
