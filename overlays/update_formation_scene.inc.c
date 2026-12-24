@@ -10,7 +10,7 @@ extern u32 g_resource_ready, g_ready_sent, g_motion_ready, g_particles_ready, g_
     g_pppUpdatePaused, g_camera_keyframe;
 extern s32 g_effect_id, g_target_count, g_after_ot3d_handle;
 extern Slot80 g_opening_part, g_opening_ground_part, g_map_hidden_part, g_gather_shrink_part, g_world_origin_part,
-    g_ascent_flash_part, g_projectile_target_part, g_burst_part, g_scene_center_part, g_after_ot3d_part,
+    g_projectile_part, g_projectile_target_part, g_impact_part, g_scene_center_part, g_after_ot3d_part,
     g_finale_party0_part, g_finale_party2_part;
 extern Slot80 g_party_parts[3], g_curve_endpoint_parts[3];
 extern s16 g_opening_wait_frame, g_party_rays_frame;
@@ -40,22 +40,23 @@ typedef union {
 extern SceneVector g_scene_center;
 #define formationCenter g_scene_center.coordinates
 extern int g_stage_texture_oef2, g_party_curve_styles[3], g_party_curve_colors[3];
-extern u8 g_formation_script[], g_formation_texture[];
+extern u8 g_party_rays_camera_script[], g_curve_texture[];
 extern SceneCurve g_curve_pool[];
-extern Marker g_formation_markers[];
+extern Marker g_party_ray_paths[];
 extern void scene_camera_set_yaw_pos(float *, int);
 extern int op_oef2_tex_clut_cue_multi(int, int, int, int);
 extern int scene_actor_set_motion(SceneActor *, int);
 extern void scene_curve_pool_init(void), scene_actors_place_in_circle(SceneActor *, int, float *, u16, u16, float);
 extern void scene_camera_start_script(void *);
-/* The three floats have to stand before the colour: behind it the two calls with a constant colour load it too early. */
+/* The three floats stand before the colour, as in the definition (09711): behind it the two calls with a constant colour
+ * would load it too early. */
 extern void scene_curve_init(SceneCurve *sprite, void *path, int points, int life, int a, int b, void *texture,
                                float size, float speed, float accel, int color, int flags, int count);
 extern void scene_ppp_start_part(Slot80 *, int, float, float, float, float, float, float, float, float, float);
 
 extern s16 g_climb_started;
 extern s16 g_climb_frame;
-extern u8 g_climb_script[], g_climb_path0[], g_climb_path1[], g_climb_path2[];
+extern u8 g_climb_camera_script[], g_party0_sprites[], g_party1_sprites[], g_party2_sprites[];
 extern int g_climb_sound;
 extern void scene_slot80_pool_clear(void), scene_targets_set_visible(int), scene_actor_set_pos(SceneActor *, float, float, float);
 extern void scene_sprite_pool_spawn_on_bones(SceneActor *, void *, int, float);
@@ -89,7 +90,7 @@ extern float *scene_camera_get_slot(int);
 extern int g_vibrate_bank;
 extern s16 g_finale_started;
 extern s16 g_finale_frame, g_finale_shake_frame;
-extern u8 g_finale_script[];
+extern u8 g_finale_camera_script[];
 extern int SCENE_FINALE_SOUND;
 extern float g_initial_scene_center[4];
 extern void sceVu0CopyVector(float *, float *), pppGetRotMatrixY(float (*)[4], int),
@@ -98,8 +99,8 @@ extern void sceVu0CopyVector(float *, float *), pppGetRotMatrixY(float (*)[4], i
 extern s16 g_burst_frame, g_burst_hits_left, g_burst_hit_delay_frames;
 extern s16 g_burst_started;
 extern int SCENE_BURST_SOUND;
-extern u8 g_burst_script[], g_burst_texture[];
-extern float g_burst_positions[2][4];
+extern u8 g_burst_camera_script[], g_beam_texture[];
+extern float g_burst_path[2][4];
 extern void SCENE_TARGET_CIRCLE(SceneActor *, int, float *, u16, u16, float), scene_actors_apply_org_matrices(SceneActor *, int);
 extern int FFXGetLang(void), MsSetDamage(int, int, int);
 extern float frnd(void);
@@ -131,10 +132,10 @@ extern float frnd(void);
 extern s16 g_ascent_frame;
 extern s16 g_ascent_started;
 extern int g_ascent_sound;
-extern u8 g_ascent_script[];
+extern u8 g_ascent_camera_script[];
 extern float eff_sin_t[4096];
 static inline float sampleAngle(u32 angle) { return eff_sin_t[(angle >> 4) & 4095]; }
-extern u8 g_climb_path0[], g_climb_path1[], g_climb_path2[];
+extern u8 g_party0_sprites[], g_party1_sprites[], g_party2_sprites[];
 extern void scene_sprite_pool_spawn_on_bones(SceneActor *, void *, int, float);
 static inline void descendActor(SceneActor *a, void *path, float drop)
 {
@@ -172,10 +173,10 @@ static inline void descendActor(SceneActor *a, void *path, float drop)
 
 extern s16 g_projectile_started;
 extern s16 g_projectile_frame;
-extern u8 g_projectile_script[], g_projectile_spline[];
-extern float g_projectile_paths[][3][4];
+extern u8 g_projectile_camera_script[], g_projectile_spline[];
+extern float g_projectile_curve_paths[][3][4];
 extern float g_projectile_points[3][4];
-extern int g_projectile_armed, g_projectile_step, g_projectile_elapsed, g_projectile_sound,
+extern int g_projectile_launched, g_projectile_step, g_projectile_elapsed, g_projectile_sound,
     g_impact_sound;
 extern void op_spline_xyz_table(void *, void *, int), op_spline_xyz(void *, float, void *, void *, int);
 
@@ -185,8 +186,8 @@ extern s16 g_gather_frame;
 #define SQRT_FLOAT(r, x) \
     OVL_SQRT_ORDERED(r, x)
 extern s16 g_gather_started;
-extern int g_gather_sound, g_gather_effects[3];
-extern u8 g_gather_script[];
+extern int g_gather_sound, g_party_part_effects[3];
+extern u8 g_gather_camera_script[];
 extern float ratio_clamped_inv(int, int);
 extern void vec3_from_yaw_len(float *, int, float), scene_actors_hide_shadows(void);
 
@@ -204,7 +205,7 @@ extern s16 g_sparks_started;
 #ifdef SCENE_MODEL_PARTS
 extern int g_is_battle_583_0, g_is_battle_586_0, g_is_battle_395_70;
 #endif
-extern u8 g_ending_scripts[][0x48], g_spark_texture[];
+extern u8 g_ending_camera_scripts[][0x48], g_spark_texture[];
 extern void scene_actors_restore_shadows(void), scene_actors_bindeff_draw_on(SceneActor *, int), MsGetChrScale(int, float *),
     Ch_SetOrgMatrix(struct Chr *, void *), scene_sprite_step_motion(void *);
 extern float Ch_GetDataScale(struct Chr *), MsGetChrGround(int);
@@ -213,10 +214,10 @@ extern Spark *scene_slot80_pool_alloc(void);
 typedef float Position[4];
 extern s16 g_beam_triangle_started;
 extern s16 g_beam_triangle_frame;
-extern u8 g_beam_triangle_script[];
+extern u8 g_beam_triangle_camera_script[];
 extern int g_beam_triangle_sound, g_line_trail_wrap_index;
-extern Position g_beam_triangle_dirs[3], g_beam_triangle_paths[3][3], g_beam_finish_path[2];
-extern float g_beam_triangle_matrices[3][4][4], g_beam_camera_keys[6], g_beam_camera_target[6];
+extern Position g_beam_triangle_sides[3], g_beam_triangle_paths[3][3], g_finish_path[2];
+extern float g_beam_triangle_matrices[3][4][4], g_beam_triangle_eye_keys[6], g_beam_triangle_target_keys[6];
 extern LineTrail g_line_trail_pool[512];
 extern void sceVu0Normalize(Position, Position), sceVu0ScaleVector(Position, Position, float),
     sceVu0AddVector(Position, Position, Position), sceVu0SubVector(Position, Position, Position);
@@ -377,7 +378,7 @@ int UPDATE_FORMATION_SCENE(void)
             op_oef2_tex_clut_cue_multi(g_stage_texture_oef2, 0, 3, 256);
             formationCenter[0] = formationCenter[1] = formationCenter[2] = 0;
             scene_camera_set_yaw_pos(formationCenter, 0);
-            scene_camera_start_script(g_gather_script);
+            scene_camera_start_script(g_gather_camera_script);
             scene_actor_set_draw_situation(g_caster_actors, 0);
             yiRenderDisable(1);
             yiRenderDisable(4);
@@ -414,7 +415,7 @@ int UPDATE_FORMATION_SCENE(void)
                     pos[0] += a->position.pos[0];
                     pos[1] = a->position.pos[1] - a->height * 0.25f;
                     pos[2] += a->position.pos[2];
-                    scene_ppp_start_part(&g_party_parts[i], g_gather_effects[i], pos[0], pos[1], pos[2],
+                    scene_ppp_start_part(&g_party_parts[i], g_party_part_effects[i], pos[0], pos[1], pos[2],
                                        0, -a->yaw - 0x4000, 0, 0.5f, 0.5f, 0.5f);
                 }
             } else if (frame == 110) {
@@ -441,7 +442,7 @@ int UPDATE_FORMATION_SCENE(void)
                                 scene_actor_set_motion(a, 196);
                         } else if (a->motion != 196)
                             break;
-                        scene_sprite_pool_spawn_on_bones(a, g_climb_path0, 4, 0.06f);
+                        scene_sprite_pool_spawn_on_bones(a, g_party0_sprites, 4, 0.06f);
                         a->position.pos[1] -= 1.5f;
                         break;
                     case 1:
@@ -452,7 +453,7 @@ int UPDATE_FORMATION_SCENE(void)
                                 scene_actor_set_motion(a, 194);
                         } else if (a->motion != 194)
                             break;
-                        scene_sprite_pool_spawn_on_bones(a, g_climb_path1, 4, 0.06f);
+                        scene_sprite_pool_spawn_on_bones(a, g_party1_sprites, 4, 0.06f);
                         a->position.pos[1] -= 5.0f;
                         break;
                     case 2:
@@ -463,7 +464,7 @@ int UPDATE_FORMATION_SCENE(void)
                                 scene_actor_set_motion(a, 194);
                         } else if (a->motion != 194)
                             break;
-                        scene_sprite_pool_spawn_on_bones(a, g_climb_path2, 4, 0.06f);
+                        scene_sprite_pool_spawn_on_bones(a, g_party2_sprites, 4, 0.06f);
                         a->position.pos[1] -= 5.0f;
                         break;
                     }
@@ -509,7 +510,7 @@ int UPDATE_FORMATION_SCENE(void)
                 center[1] = -400.0f;
                 scene_camera_set_yaw_pos(center, 0);
             }
-            scene_camera_start_script(g_climb_script);
+            scene_camera_start_script(g_climb_camera_script);
             scene_slot80_pool_clear();
             scene_targets_set_visible(0);
             scene_actor_set_pos(&g_caster_actors[0], 0, -390, 0);
@@ -533,13 +534,13 @@ int UPDATE_FORMATION_SCENE(void)
             for (i = 0; i < 3; i++, a++) {
                 switch (i) {
                 case 0:
-                    descendActor(a, g_climb_path0, 1.5f);
+                    descendActor(a, g_party0_sprites, 1.5f);
                     break;
                 case 1:
-                    descendActor(a, g_climb_path1, 5.0f);
+                    descendActor(a, g_party1_sprites, 5.0f);
                     break;
                 case 2:
-                    descendActor(a, g_climb_path2, 5.0f);
+                    descendActor(a, g_party2_sprites, 5.0f);
                     break;
                 }
             }
@@ -554,7 +555,7 @@ int UPDATE_FORMATION_SCENE(void)
         SceneActor *a;
         if (!g_ascent_started) {
             g_ascent_started = 1;
-            scene_camera_start_script(g_ascent_script);
+            scene_camera_start_script(g_ascent_camera_script);
             scene_slot80_pool_clear();
             {
                 int n;
@@ -572,13 +573,13 @@ int UPDATE_FORMATION_SCENE(void)
             for (i = 0; i < 3; i++, a++) {
                 switch (i) {
                 case 0:
-                    ASCEND_ACTOR(a, 196, 50, 44, g_climb_path0, rise0, ;);
+                    ASCEND_ACTOR(a, 196, 50, 44, g_party0_sprites, rise0, ;);
                     break;
                 case 1:
-                    ASCEND_ACTOR(a, 194, 20, 30, g_climb_path1, rise1, ;);
+                    ASCEND_ACTOR(a, 194, 20, 30, g_party1_sprites, rise1, ;);
                     break;
                 case 2:
-                    ASCEND_ACTOR(a, 194, 20, 30, g_climb_path2, rise2,
+                    ASCEND_ACTOR(a, 194, 20, 30, g_party2_sprites, rise2,
                                  if (a->motion == 197 && (s32)a->frame >= a->endFrame) scene_actor_set_motion(a, 198););
                     break;
                 }
@@ -589,7 +590,7 @@ int UPDATE_FORMATION_SCENE(void)
                 TkSetVibrateStream(7, 1, g_vibrate_bank);
                 scene_actor_set_motion(&g_caster_actors[2], 197);
             } else if (frame == 125) {
-                scene_ppp_start_part(&g_ascent_flash_part, 13, g_caster_actors[2].position.pos[0],
+                scene_ppp_start_part(&g_projectile_part, 13, g_caster_actors[2].position.pos[0],
                                    g_caster_actors[2].position.pos[1] + 8,
                                    g_caster_actors[2].position.pos[2], 0, 0, 0, 0.05f, 0.05f, 0.05f);
             } else if (frame == 165) {
@@ -616,11 +617,11 @@ int UPDATE_FORMATION_SCENE(void)
         if (!g_projectile_started) {
             g_projectile_started = 1;
             resetParticle(&g_world_origin_part);
-            scene_camera_start_script(g_projectile_script);
+            scene_camera_start_script(g_projectile_camera_script);
             scene_ppp_start_part(&g_projectile_target_part, 5, 0, ground, 0, 0, 0, 0, 0.195998f, 0.195998f,
                                0.195998f);
             scene_actor_set_motion(&g_caster_actors[1], 197);
-            g_projectile_armed = g_projectile_step = 0;
+            g_projectile_launched = g_projectile_step = 0;
             g_projectile_elapsed = -1;
         }
         if (!g_pppUpdatePaused) {
@@ -629,14 +630,14 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(g_projectile_sound, 64, 256);
             if (a->motion == 197) {
                 if (a->frame == (u32)a->endFrame - 10) {
-                    scene_ppp_start_part(&g_ascent_flash_part, 7, 0, 0, 0, 0, 0, 0, 0.05f, 0.05f, 0.05f);
+                    scene_ppp_start_part(&g_projectile_part, 7, 0, 0, 0, 0, 0, 0, 0.05f, 0.05f, 0.05f);
                 } else if ((s32)a->frame >= a->endFrame)
                     scene_actor_set_motion(a, 198);
             } else if (a->motion == 198) {
                 if ((s32)a->frame >= 28)
                     scene_actor_set_motion(a, 199);
             } else if (a->motion == 199) {
-                if ((s32)a->frame >= 23 && !g_projectile_armed) {
+                if ((s32)a->frame >= 23 && !g_projectile_launched) {
                     Ch_ElemGetPos(a->handle, 123, 0, g_projectile_points[0]);
                     g_projectile_points[0][3] = g_projectile_points[1][3] = g_projectile_points[2][3] = 1;
                     g_projectile_points[2][0] = g_projectile_points[2][2] = 0;
@@ -646,12 +647,12 @@ int UPDATE_FORMATION_SCENE(void)
                     g_projectile_points[1][2] = g_projectile_points[0][2] * 0.7 + g_projectile_points[2][2] * 0.3;
                     op_spline_xyz_table(g_projectile_spline, g_projectile_points, 3);
                     g_projectile_elapsed = 0;
-                    g_projectile_armed = 1;
+                    g_projectile_launched = 1;
                 }
             }
-            flash = &g_ascent_flash_part;
+            flash = &g_projectile_part;
             if (flash->slotIndex) {
-                if (!g_projectile_armed)
+                if (!g_projectile_launched)
                     Ch_ElemGetPos(g_caster_actors[1].handle, 123, 0, &flash->pose.position.x);
                 else if (g_projectile_step >= 51) {
                     resetParticle(flash);
@@ -659,13 +660,13 @@ int UPDATE_FORMATION_SCENE(void)
                     op_spline_xyz(&flash->pose.position, g_projectile_step++ / 50.0f,
                                   g_projectile_points, g_projectile_spline, 3);
                 {
-                    Slot80 *g = &g_ascent_flash_part;
+                    Slot80 *g = &g_projectile_part;
                     g->pose.position.w = 1;
                 }
             }
             if (g_projectile_frame == 131) {
                 op_oef2_se_on(g_impact_sound, 64, 256);
-                scene_ppp_start_part(&g_burst_part, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
+                scene_ppp_start_part(&g_impact_part, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
             } else if (g_projectile_frame == 151) {
                 /* DEBT(REG): Reserve a1 while the flight object and style bases are formed. */
                 register int guard __asm__("$5");
@@ -684,9 +685,9 @@ int UPDATE_FORMATION_SCENE(void)
                 for (i = 0; i < 3; i++) {
                     float zero = 0;
                     Slot80 *obj = &g_curve_endpoint_parts[i];
-                    float *p = g_projectile_paths[i][0];
+                    float *p = g_projectile_curve_paths[i][0];
                     scene_ppp_start_part(obj, 3, p[0], p[1], p[2], zero, zero, zero, 1.2f, 1.2f, 1.2f);
-                    scene_curve_init(&g_curve_pool[i], p, 3, 76, 0, 0, g_formation_texture, 2, -0.2f, 0.04f,
+                    scene_curve_init(&g_curve_pool[i], p, 3, 76, 0, 0, g_curve_texture, 2, -0.2f, 0.04f,
                                 g_party_curve_styles[i], g_party_curve_colors[i], 4);
                 }
             }
@@ -713,7 +714,7 @@ int UPDATE_FORMATION_SCENE(void)
             g_PppCurrentHeapMgr = &g_particle_heap_mgr;
             _pppAllFreePObject(&g_projectile_target_part);
             g_projectile_target_part.slotIndex = 0;
-            scene_camera_start_script(g_formation_script);
+            scene_camera_start_script(g_party_rays_camera_script);
             /* DEBT(FAKE): Model a style-table write to reuse t3 for its high half.
              * No store is emitted here or in the corresponding storm setup. */
             __asm__("" : "=m"(g_party_curve_styles[0]) : : "$4", "$5", "$6", "$7", "$8", "$9", "$10");
@@ -721,9 +722,9 @@ int UPDATE_FORMATION_SCENE(void)
                 SceneActor *party = g_caster_actors;
                 for (i = 0; i < 3; i++) {
                     u_long128 p = party[i].position.quad;
-                    u_long128 *mp = &g_formation_markers[i].position;
+                    u_long128 *mp = &g_party_ray_paths[i].position;
                     partPosition(&g_party_parts[i]) = *mp = p;
-                    scene_curve_init(&g_curve_pool[i], &g_formation_markers[i], 4, 64, 0, 0, g_formation_texture, 2.0f,
+                    scene_curve_init(&g_curve_pool[i], &g_party_ray_paths[i], 4, 64, 0, 0, g_curve_texture, 2.0f,
                                 -0.2f, 0.04f, g_party_curve_styles[i], g_party_curve_colors[i], 2);
                 }
             }
@@ -748,12 +749,12 @@ int UPDATE_FORMATION_SCENE(void)
             scene_actors_place_in_circle(g_caster_actors, 3, formationCenter, 0, 0x8000, 112.32f);
             resetParticle(&g_world_origin_part);
             resetParticle(&g_projectile_target_part);
-            scene_camera_start_script(g_beam_triangle_script);
+            scene_camera_start_script(g_beam_triangle_camera_script);
             /* DEBT(FAKE): Keep the style and direction addresses in t3 and a0.
              * Only the subsequent loop actually writes the directions. */
-            __asm__("" : "=m"(g_party_curve_styles[0]), "+m"(g_beam_triangle_dirs[0][0])
+            __asm__("" : "=m"(g_party_curve_styles[0]), "+m"(g_beam_triangle_sides[0][0])
                     : : "$5", "$6", "$7", "$8", "$9", "$10");
-            for (i = 0, paths = g_beam_triangle_paths, to = &g_party_parts[0].pose.position, n = g_beam_triangle_dirs[0]; i < 3;
+            for (i = 0, paths = g_beam_triangle_paths, to = &g_party_parts[0].pose.position, n = g_beam_triangle_sides[0]; i < 3;
                  to += sizeof(Slot80) / sizeof(*to), n += 4, i++) {
                 Position *path;
                 SceneActor *a = &g_caster_actors[i];
@@ -779,7 +780,7 @@ int UPDATE_FORMATION_SCENE(void)
                 path[2][0] = x + n[0] * 10;
                 path[2][1] = y;
                 path[2][2] = z + n[2] * 10;
-                scene_curve_init(&g_curve_pool[i], path, 3, 20, 0, 0, g_formation_texture, 2, -0.2f, 0.04f,
+                scene_curve_init(&g_curve_pool[i], path, 3, 20, 0, 0, g_curve_texture, 2, -0.2f, 0.04f,
                             g_party_curve_styles[i], g_party_curve_colors[i], 8);
             }
             for (i = 0; i < 3; i++)
@@ -794,7 +795,7 @@ int UPDATE_FORMATION_SCENE(void)
                 __asm__("" : "=m"(*(u8 *)&g_curve_endpoint_parts[0]) : : "$3");
                 {
                     SceneActor *a = g_caster_actors;
-                    float *n = g_beam_triangle_dirs[0];
+                    float *n = g_beam_triangle_sides[0];
                     int i;
                     for (i = 0; i < 3; n += 4, i++, a++) {
                         Position pos, delta;
@@ -813,7 +814,7 @@ int UPDATE_FORMATION_SCENE(void)
                                 b = &g_caster_actors[i + 1];
                             sceVu0SubVector(delta, b->position.pos, a->position.pos);
                             mtx_look_dir(g_beam_triangle_matrices[i], delta);
-                            scene_line_trail_pool_add(a->position.pos, b->position.pos, 10, g_burst_texture, 0, 1, 5);
+                            scene_line_trail_pool_add(a->position.pos, b->position.pos, 10, g_beam_texture, 0, 1, 5);
                         }
                     }
                     g_line_trail_wrap_index = 3;
@@ -941,12 +942,12 @@ int UPDATE_FORMATION_SCENE(void)
                     SceneActor *a = g_caster_actors;
                     float *layer = scene_camera_get_slot(0);
                     int i;
-                    g_beam_camera_keys[0] = layer[36];
-                    g_beam_camera_keys[1] = layer[37];
-                    g_beam_camera_keys[2] = layer[38];
-                    g_beam_camera_target[0] = layer[40];
-                    g_beam_camera_target[1] = layer[41];
-                    g_beam_camera_target[2] = layer[42];
+                    g_beam_triangle_eye_keys[0] = layer[36];
+                    g_beam_triangle_eye_keys[1] = layer[37];
+                    g_beam_triangle_eye_keys[2] = layer[38];
+                    g_beam_triangle_target_keys[0] = layer[40];
+                    g_beam_triangle_target_keys[1] = layer[41];
+                    g_beam_triangle_target_keys[2] = layer[42];
                     op_oef2_tex_clut_cue_multi(g_stage_texture_oef2, 20, 24, 256);
                     for (i = 0; i < 3; i++, a++)
                         scene_actor_set_visible(a, 0);
@@ -1014,12 +1015,12 @@ int UPDATE_FORMATION_SCENE(void)
                         freeParticle(&g_party_parts[i]);
                     scene_curve_pool_init();
                 } else if (g_beam_triangle_frame == 274) {
-                    sceVu0CopyVector(g_beam_finish_path[0], formationCenter);
-                    sceVu0CopyVector(g_beam_finish_path[1], formationCenter);
-                    g_beam_finish_path[1][1] += 2000;
-                    scene_curve_init(g_curve_pool, g_beam_finish_path, 2, 60, 0, 0, g_burst_texture, 4, -0.4f, 0.08f,
+                    sceVu0CopyVector(g_finish_path[0], formationCenter);
+                    sceVu0CopyVector(g_finish_path[1], formationCenter);
+                    g_finish_path[1][1] += 2000;
+                    scene_curve_init(g_curve_pool, g_finish_path, 2, 60, 0, 0, g_beam_texture, 4, -0.4f, 0.08f,
                                 0x10808ca0, 0, 8);
-                    scene_ppp_start_part(&g_burst_part, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
+                    scene_ppp_start_part(&g_impact_part, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
                 }
             }
             if (++g_beam_triangle_frame >= 304)
@@ -1060,11 +1061,11 @@ int UPDATE_FORMATION_SCENE(void)
                                0.051f, 0.051f, 0.051f);
 #else
             do {} while (0); /* DEBT(FAKE): another empty debug-macro loop; keeps the particle-env high part after the centre call */
-            resetParticle(&g_burst_part);
+            resetParticle(&g_impact_part);
             resetParticle(&g_scene_center_part);
             resetParticle(&g_projectile_target_part);
 #endif
-            scene_camera_start_script(g_burst_script);
+            scene_camera_start_script(g_burst_camera_script);
             centerEffect(&g_world_origin_part, 21, 0.5f);
             scene_targets_set_visible(1);
             SCENE_TARGET_CIRCLE(g_target_actors, g_target_count, formationCenter, 0, 0, 10.0f);
@@ -1082,10 +1083,10 @@ int UPDATE_FORMATION_SCENE(void)
     #endif
             burstFrame = g_burst_frame;
             if (burstFrame == delay) {
-                sceVu0CopyVector(g_burst_positions[0], formationCenter);
-                sceVu0CopyVector(g_burst_positions[1], formationCenter);
-                g_burst_positions[0][1] -= 2000;
-                scene_curve_init(g_curve_pool, g_burst_positions, 2, 15, 0, 0, g_burst_texture, 5.6f, -0.4f, 0.08f,
+                sceVu0CopyVector(g_burst_path[0], formationCenter);
+                sceVu0CopyVector(g_burst_path[1], formationCenter);
+                g_burst_path[0][1] -= 2000;
+                scene_curve_init(g_curve_pool, g_burst_path, 2, 15, 0, 0, g_beam_texture, 5.6f, -0.4f, 0.08f,
                             0x40808ca0, 0x02000000, 4);
             }
             frame = g_burst_frame;
@@ -1126,7 +1127,7 @@ int UPDATE_FORMATION_SCENE(void)
                 effect_camera_shake_stop(scene_camera_get_slot(0));
             if ((s16)g_burst_frame == delay + 15) {
                 centerEffect(&g_after_ot3d_part, 8, 2);
-                centerEffect(&g_burst_part, 23, 2);
+                centerEffect(&g_impact_part, 23, 2);
             } else if ((s16)g_burst_frame == delay + 55)
                 centerEffect(&g_scene_center_part, 1, 2);
             if ((s16)g_burst_frame == delay + 61) {
@@ -1156,7 +1157,7 @@ int UPDATE_FORMATION_SCENE(void)
             minX = minZ;
             resetParticle(&g_world_origin_part);
             maxX = maxZ;
-            resetParticle(&g_burst_part);
+            resetParticle(&g_impact_part);
             resetParticle(&g_scene_center_part);
             yiRenderEnable(1);
             yiRenderEnable(4);
@@ -1189,22 +1190,22 @@ int UPDATE_FORMATION_SCENE(void)
             if (g_is_battle_565_0) {
                 SET_MODEL_PARTS(0);
                 Ch_SetOrgMatrix(g_target_actors[0].handle, 0);
-                scene_camera_start_script(g_ending_scripts[1]);
+                scene_camera_start_script(g_ending_camera_scripts[1]);
             } else if (g_is_battle_566_0) {
                 SET_MODEL_PARTS(0);
                 Ch_SetOrgMatrix(g_target_actors[0].handle, 0);
-                scene_camera_start_script(g_ending_scripts[2]);
+                scene_camera_start_script(g_ending_camera_scripts[2]);
             } else if (g_is_battle_583_0) {
                 scene_actors_set_visible(g_other_actors, g_other_actor_count, 1);
-                scene_camera_start_script(g_ending_scripts[3]);
+                scene_camera_start_script(g_ending_camera_scripts[3]);
             } else if (g_is_battle_586_0) {
                 scene_actors_set_visible(g_other_actors, g_other_actor_count, 1);
-                scene_camera_start_script(g_ending_scripts[4]);
+                scene_camera_start_script(g_ending_camera_scripts[4]);
             } else if (g_is_battle_395_70)
-                scene_camera_start_script(g_ending_scripts[5]);
+                scene_camera_start_script(g_ending_camera_scripts[5]);
             else
     #endif
-                scene_camera_start_script(g_ending_scripts[0]);
+                scene_camera_start_script(g_ending_camera_scripts[0]);
         }
         if (!g_pppUpdatePaused) {
             if ((s16)g_sparks_frame < 60) {
@@ -1269,7 +1270,7 @@ int UPDATE_FORMATION_SCENE(void)
             scene_actor_set_visible(&g_caster_actors[1], 1);
             scene_actor_set_motion(&g_caster_actors[1], 200);
             scene_camera_set_yaw_pos(formationCenter, g_caster_actors[0].yaw);
-            scene_camera_start_script(g_finale_script);
+            scene_camera_start_script(g_finale_camera_script);
         }
         if (!g_pppUpdatePaused) {
             if (g_finale_frame == 0) {
