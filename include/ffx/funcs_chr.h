@@ -349,7 +349,7 @@ void Sg_PlayerSetDirFix(int enabled, float degrees);
 void Sg_PlayerSetDiving(int v);
 void Sg_PlayerInitDefault(void);
 void Sg_ControlPlayer(void);
-void Sg_GsloadSetBase(struct ChrTextureUpload *t);
+s32 Sg_GsloadSetBase(struct ChrTextureUpload *t);
 struct ChrTextureUpload *Ch_TextureGetClutUploads(void);
 s32 func_00117340(void);
 struct ChrTextureUpload *Ch_TextureGetImageUploads(void);
