@@ -26,14 +26,6 @@ void op_mul_m(void *dst, void *a, void *b);
 void op_gs1_transfer(void);
 void op_spr_free(s32 size);
 
-static inline void d2_wait(void)
-{
-wait:
-    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-        goto wait; /* DEBT(GOTO): DMA polling loop; while loop likely original */
-    }
-}
-
 /* Closes the packet between buf->pkt_start and buf->pkt_cur and starts its DMA transfer. */
 #define FLUSH_TRIANGLES() { \
     p = (u8 *)buf->last_giftag; \
@@ -44,7 +36,7 @@ wait:
     MMI_SQ_ZERO(0, p); \
     diff = (diff / 16) + 0x70000000; \
     *(u32 *)p = diff; \
-    d2_wait(); \
+    dmaWaitGif(); \
     OVL_GIF_DMA_KICK(p); \
 }
 
@@ -189,7 +181,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
         g_OpDrawStats[4] += buf->total_verts;
     }
 
-    d2_wait();
+    dmaWaitGif();
     op_gs1_transfer();
     op_spr_free(0x1300);
 }

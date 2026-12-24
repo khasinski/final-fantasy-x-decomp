@@ -91,6 +91,16 @@ typedef struct DmaRegisterMap {
 #define DMA_GIF_COMPLETE 4U
 #define DMA_GIF_CHANNEL ((DmaChannel *)0x1000A000)
 #define DMA_FROM_SPR_CHANNEL ((DmaChannel *)0x1000D000) /* scratchpad to memory; sadr is the scratchpad address */
+
+/* Waits for the end of the last GIF DMA transfer (D2_CHCR, bit 8 = STR). */
+static inline void dmaWaitGif(void)
+{
+wait:
+    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+        goto wait; /* DEBT(GOTO): the original builds the address again in every round; gcc moves it out of a while or do loop */
+    }
+}
+
 extern DmaChannel *g_OpDmaGif; /* GIF channel cached by the effect renderer */
 
 DmaChannel *sceDmaGetChan(int id);

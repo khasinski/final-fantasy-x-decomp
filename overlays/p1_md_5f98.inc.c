@@ -98,7 +98,7 @@ next_prim:
     default:
         break;
     }
-    p1MdWaitGif();
+    dmaWaitGif();
     op_spr_free(0x1800);
     return spr->h430;
 }

@@ -58,6 +58,6 @@ next_prim:
         break;
     }
     g_OpDrawStats.drawnTriangles += spr->tri_stat;
-    p1MdWaitGif();
+    dmaWaitGif();
     op_spr_free(0x1800);
 }

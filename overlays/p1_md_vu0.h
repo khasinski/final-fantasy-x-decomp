@@ -1,6 +1,7 @@
 #ifndef FFX_OVL_P1_MD_VU0_H
 #define FFX_OVL_P1_MD_VU0_H
 
+#include "ffx/dma_channel.h"
 #include "vu0.h"
 
 /* Reconstructed VU0/MMI & GIF-DMA macros for the shared p1 battle-effect model renderers.
@@ -194,15 +195,6 @@ typedef struct {
  *   P1_MD_TRANSFORM_VERTS_5E50   projects the vertices, their weights go down with the height and the distance
  *   P1_MD_TRANSFORM_VERTS_5F98   and with fog */
 #if VU0_ASM
-
-/* Waits for the end of the last GIF DMA transfer (D2_CHCR, bit 8 = STR). */
-static inline void p1MdWaitGif(void)
-{
-wait:
-    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-        goto wait; /* DEBT(GOTO): the original builds the address again in every round; gcc moves it out of a while or do loop */
-    }
-}
 
 /* INLINE_ASM: Unpack an RGBA8 colour into a float vector ($vf31) and store it at spr+0x350. Evidence: COP2 macro-mode
  * instructions, which ee-gcc never emits; MMI/128-bit instructions.
@@ -2878,7 +2870,7 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
 }
 
 #define P1_MD_STORE_COLOR(color, spr) (OP_MD_UNPACK_COLOR(color), OP_MD_STORE_COLOR(spr))
-#define p1MdWaitGif() OP_MD_WAIT_GIF_DMA()
+#define dmaWaitGif() OP_MD_WAIT_GIF_DMA()
 #define P1_MD_INIT_FOG_SPECULAR(spec_ptr, alpha, fog_val, spr) OP_MD_INIT_FOG_SPECULAR(spec_ptr, alpha, fog_val, spr)
 #define P1_MD_LOAD_CLIP_BOUNDS(clip_tab) OP_MD_LOAD_CLIP_BOUNDS(clip_tab)
 #define P1_MD_UNPACK_PRIM_COLOR(prim, spr) OP_MD_UNPACK_PRIM_COLOR(prim, spr)
