@@ -56,7 +56,7 @@ extern int g_MenuWShopHasEmptyWeapon;
 extern s16 g_TkMn2StatusBGDiff;
 extern s16 g_TkMn2StatusBGValue;
 extern s16 g_TkMenuMainFade;
-int MenuShop_WeaponPrice(SaveEquipment *w);
+int MenuShop_WeaponPrice(SaveEquipment *weapon);
 void TODapsPrintf(char *fmt, ...);
 s32 Get_g_AtelShopRatio(void);
 
