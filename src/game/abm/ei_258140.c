@@ -613,9 +613,9 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
     p->w = 1.0f;
     p->radius = AbmapNodeRadius(idx);
     p->f40 = f;
-    p->w20 = a2;
-    p->w24 = a3;
-    p->w28 = a4;
+    p->initialColors[0] = a2;
+    p->initialColors[1] = a3;
+    p->initialColors[2] = a4;
     p->placement = 0;
     if (i < 7) {
         if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {

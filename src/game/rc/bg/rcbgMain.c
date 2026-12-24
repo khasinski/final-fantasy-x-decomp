@@ -51,9 +51,9 @@ void rcbgFini(void) {
             rcdtChunkDelete(g_pMainWork->chunkGuide);
             g_pMainWork->chunkGuide = 0;
         }
-        if (g_pMainWork->buf18 != 0) {
-            rcdtChunkDelete(g_pMainWork->buf18);
-            g_pMainWork->buf18 = 0;
+        if (g_pMainWork->extraChunk != 0) {
+            rcdtChunkDelete(g_pMainWork->extraChunk);
+            g_pMainWork->extraChunk = 0;
         }
         if (g_pMainWork != 0) {
             _rcFree(g_pMainWork);
