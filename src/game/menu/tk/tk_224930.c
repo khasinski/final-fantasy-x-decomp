@@ -1,6 +1,9 @@
 /* tu_250 0x224930-0x226bf0: low; ~Tk (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/menu_packet.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
+#include "ffx/menu_vram.h"
 #include "ffx/dma_channel.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"
@@ -10,6 +13,7 @@
 #include "ffx/battle_menu_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/menu_draw.h"
+#include "ffx/menu_screens.h"
 
 void *TkMn2GetDrawEndMax(void)
 {
@@ -88,7 +92,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
     end = SYS_TBL;
 
     switch (mode) {
-    case 21: {
+    case TK_LIST_WEAPON_SELL_2: {
         s32 count;
         u8 *name;
         u16 *list = MsGetSaveWeaponList(-1, -1, 0, &count);
@@ -101,7 +105,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
                 if (weapon->occupied == 0 || ((weapon->flags >> 1) & 1)) {
                     row->id = id;
                     row->b3 = 0;
-                    row->b2 = 0;
+                    row->b2 = TK_ROW_EMPTY;
                 } else {
                     row->id = id;
                     if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
@@ -111,7 +115,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
                     } else {
                         row->b3 = 1;
                     }
-                    row->b2 = 1;
+                    row->b2 = TK_ROW_NORMAL;
                 }
             }
         }
@@ -125,12 +129,12 @@ void TkMn2BuildItemList(int mode, sptr arg)
             i = 1;
             SYS_TBL[0].id = 0;
             SYS_TBL[0].b3 = 0;
-            SYS_TBL[0].b2 = 0;
+            SYS_TBL[0].b2 = TK_ROW_EMPTY;
         }
         end = &SYS_TBL[i];
         break;
     }
-    case 19: {
+    case TK_LIST_WEAPON_SELL: {
         s32 count;
         u8 *name;
         u16 *list = MsGetSaveWeaponList(-1, -1, 0, &count);
@@ -143,7 +147,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
                 if (weapon->occupied == 0 || ((weapon->flags >> 1) & 1)) {
                     row->id = 0;
                     row->b3 = 0;
-                    row->b2 = 0;
+                    row->b2 = TK_ROW_EMPTY;
                 } else {
                     row->id = id;
                     if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
@@ -153,7 +157,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
                     } else {
                         row->b3 = 1;
                     }
-                    row->b2 = 1;
+                    row->b2 = TK_ROW_NORMAL;
                 }
             }
         }
@@ -167,13 +171,13 @@ void TkMn2BuildItemList(int mode, sptr arg)
             i = 1;
             SYS_TBL[0].id = 0;
             SYS_TBL[0].b3 = 0;
-            SYS_TBL[0].b2 = 0;
+            SYS_TBL[0].b2 = TK_ROW_EMPTY;
         }
         end = &SYS_TBL[i];
         break;
     }
-    case 6:
-    case 7: {
+    case TK_LIST_ITEM:
+    case TK_LIST_ITEM_SELL: {
         s32 count;
         u8 *text;
         u16 *types = MsSaveItemTypeBuffer(&count);
@@ -196,24 +200,24 @@ void TkMn2BuildItemList(int mode, sptr arg)
                 } else {
                     ok = 0;
                 }
-                if (mode == 7) {
+                if (mode == TK_LIST_ITEM_SELL) {
                     ok = 1;
                 }
                 if (num == 0) {
                     ok = 0;
                 }
                 row->id = id;
-                row->b2 = 0x12;
+                row->b2 = TK_ROW_ITEM;
                 row->b3 = ok;
             }
         }
         end = row;
         break;
     }
-    case 2:
+    case TK_LIST_SUMMON_COMMAND:
         hideUnlearned = 1;
         chr = TkMenuGetCurrentSummon();
-    case 0: {
+    case TK_LIST_COMMAND: {
         int count;
         int offset;
 
@@ -224,7 +228,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
             for (i = 8; i < 16; i++) {
                 if ((mask >> i) & 1) {
                     row->id = i;
-                    row->b2 = 2;
+                    row->b2 = TK_ROW_SUMMON;
                     row->b3 = 1;
                     row++;
                 }
@@ -244,7 +248,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
 
                 if (MsGetSaveCommand(chr, command) != 0) {
                     row->id = command;
-                    row->b2 = 1;
+                    row->b2 = TK_ROW_NORMAL;
                     row->b3 = 1;
                 } else if (hideUnlearned != 0) {
                     row--;
@@ -257,7 +261,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
         end = row;
         break;
     }
-    case 3: {
+    case TK_LIST_SUMMON_GROW: {
         int hasKeyItem = MsImportantGet(0xA022);
         int count;
         BattleUpgrade *upgrade;
@@ -271,7 +275,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
             row->b3 = 0xFF;
             if (MsGetSaveCommand(chr, command) != 0) {
                 row->id = command;
-                row->b2 = 5;
+                row->b2 = TK_ROW_GROW_LEARNED;
                 row->b3 = i;
             } else {
                 int have = MsGetSaveItemNum(upgrade->materialId);
@@ -281,13 +285,13 @@ void TkMn2BuildItemList(int mode, sptr arg)
                     if (have >= upgrade->amount) {
                         if ((((upgrade->targetMask >> (chr - 8)) & 1) == 0) && hasKeyItem == 0) {
                             row->b3 = i;
-                            row->b2 = 6;
+                            row->b2 = TK_ROW_GROW_LOCKED;
                         } else {
                             row->b3 = i;
-                            row->b2 = 4;
+                            row->b2 = TK_ROW_GROW;
                         }
                     } else {
-                        row->b2 = 7;
+                        row->b2 = TK_ROW_GROW_TOO_FEW;
                         row->b3 = i;
                     }
                 } else {
@@ -298,7 +302,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
         end = row;
         break;
     }
-    case 1: {
+    case TK_LIST_OVERDRIVE_MODE: {
         int mask = TkMn2GetOverDriveType(chr);
 
         for (i = 0; i < 20; i++) {
@@ -306,7 +310,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
 
             if ((mask >> chr) & 1) {
                 row->id = chr;
-                row->b2 = 3;
+                row->b2 = TK_ROW_OVERDRIVE_MODE;
                 row->b3 = 1;
                 row++;
             }
@@ -314,7 +318,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
         end = row;
         break;
     }
-    case 20: {
+    case TK_LIST_EQUIP: {
         int index;
         s32 count;
         u8 *name;
@@ -326,20 +330,20 @@ void TkMn2BuildItemList(int mode, sptr arg)
             if (MsGetSaveWeapon(id, &name)->occupied != 0) {
                 row->id = id;
                 row->b3 = 1;
-                row->b2 = 1;
+                row->b2 = TK_ROW_NORMAL;
                 row++;
             }
         }
         if (arg == 1) {
             row->b3 = 1;
             row->id = 0;
-            row->b2 = 0;
+            row->b2 = TK_ROW_EMPTY;
             row++;
         }
         end = row;
         break;
     }
-    case 5: {
+    case TK_LIST_KAIZOU: {
         BattleUpgrade *upgrade = TkMn2GetKaizou();
         int count = TkMn2GetKaizouMax();
         int slotCount;
@@ -383,26 +387,26 @@ void TkMn2BuildItemList(int mode, sptr arg)
                 int have = MsGetSaveItemNum(upgrade->materialId);
 
                 if (have != 0) {
-                    int state = 0xB;
+                    int state = TK_ROW_KAIZOU;
 
                     for (j = 0; j < slotCount; j++) {
                         if (groups[j] == data->group) {
                             if ((u32)data->rank < (u32)ranks[j]) {
-                                state = 0xF;
+                                state = TK_ROW_KAIZOU_WEAKER;
                             }
                             if (ranks[j] == data->rank) {
-                                state = (variants[j] == data->variant) ? 0xC : 0xF;
+                                state = (variants[j] == data->variant) ? TK_ROW_KAIZOU_PRESENT : TK_ROW_KAIZOU_WEAKER;
                             }
                         }
                         if (hasFinalVariant != 0 && data->variant == 0xFE) {
-                            state = 0xF;
+                            state = TK_ROW_KAIZOU_WEAKER;
                         }
                     }
-                    if (state == 0xB && have < upgrade->amount) {
-                        state = 0xE;
+                    if (state == TK_ROW_KAIZOU && have < upgrade->amount) {
+                        state = TK_ROW_KAIZOU_TOO_FEW;
                     }
                     if (TkMn2IsLastAbilitySlotFree(equipment) == 0) {
-                        state = 0x10;
+                        state = TK_ROW_KAIZOU_NO_SLOT;
                     }
                     row->id = ability;
                     row->b3 = i;
@@ -417,7 +421,7 @@ void TkMn2BuildItemList(int mode, sptr arg)
         while (hidden > 0) {
             row->id = 0;
             row->b3 = 0xFF;
-            row->b2 = 0x11;
+            row->b2 = TK_ROW_KAIZOU_UNKNOWN;
             row++;
             hidden--;
         }
@@ -515,80 +519,80 @@ void TkMn2SetOverDriveId(int chr, int mode) { MsGetSavePlayerPtr(chr)->overdrive
 
 s32 TkMn2GetOverDriveType(int chr) { return MsGetSavePlayerPtr(chr)->learnedModeMask; }
 
-void TkMn2DrawHLine(int x, int y, int w, u32 color0, u32 color1)
+void TkMn2DrawHLine(int x, int y, int w, u32 colorLeft, u32 colorRight)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
-    GsAdPacket *q = packet + 1;
-    int x0 = (x << 4) + 0x7000;
-    int y0 = (y << 4) + 0x7300;
+    GsAdPacket *cur = packet + 1;
+    int x0 = (x << 4) + MENU_ORIGIN_X * 16;
+    int y0 = (y << 4) + MENU_ORIGIN_Y * 16;
     int x1 = x0 + (w << 4);
 
-    q[0].data = 0x6400000000008001UL;
-    q[0].reg = 0xF51510UL;
-    q[1].data = 0x1C9;
-    q[1].reg = color0;
-    q[2].data = x0 | ((u64)y0 << 16);
-    q[2].reg = color1;
-    q[3].data = x1 | ((u64)y0 << 16);
-    q[3].reg = 0;
-    q += 4;
-    tkFinishPacket(packet, q);
-    g_TkMn2DrawCursor = q;
+    cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
+    cur[0].reg = 0xF51510UL;
+    cur[1].data = GS_PRIM_LINE | GS_PRIM_GOURAUD | GS_PRIM_BLEND | 0x80 | GS_PRIM_UV; /* 0x80: antialiased */
+    cur[1].reg = colorLeft;
+    cur[2].data = x0 | ((u64)y0 << 16);
+    cur[2].reg = colorRight;
+    cur[3].data = x1 | ((u64)y0 << 16);
+    cur[3].reg = 0;
+    cur += 4;
+    tkFinishPacket(packet, cur);
+    g_TkMn2DrawCursor = cur;
 }
 
-void TkMn2DrawRect(int x, int y, int w, int h, int color0, int color1)
+void TkMn2DrawRect(int x, int y, int w, int h, int colorLeft, int colorRight)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
-    GsAdPacket *q = packet + 1;
-    int x0 = (x + 0x700) << 4;
-    int y0 = (y + 0x730) << 4;
-    int x1 = (x + w + 0x700) << 4;
-    int y1 = (y + h + 0x730) << 4;
+    GsAdPacket *cur = packet + 1;
+    int x0 = (x + MENU_ORIGIN_X) << 4;
+    int y0 = (y + MENU_ORIGIN_Y) << 4;
+    int x1 = (x + w + MENU_ORIGIN_X) << 4;
+    int y1 = (y + h + MENU_ORIGIN_Y) << 4;
 
-    q[0].data = 0xA400000000008001UL;
-    q[0].reg = 0xF515151510UL;
-    q[1].data = 0x14C;
-    q[1].reg = (u32)color0;
-    q[2].data = x0 | ((u64)y0 << 16);
-    q[2].reg = (u32)color1;
-    q[3].data = x1 | ((u64)y0 << 16);
-    q[3].reg = (u32)color0;
-    q[4].data = x0 | ((u64)y1 << 16);
-    q[4].reg = (u32)color1;
-    q[5].data = x1 | ((u64)y1 << 16);
-    q[5].reg = 0;
-    q += 6;
-    tkFinishPacket(packet, q);
-    g_TkMn2DrawCursor = q;
+    cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 10);
+    cur[0].reg = 0xF515151510UL;
+    cur[1].data = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_UV;
+    cur[1].reg = (u32)colorLeft;
+    cur[2].data = x0 | ((u64)y0 << 16);
+    cur[2].reg = (u32)colorRight;
+    cur[3].data = x1 | ((u64)y0 << 16);
+    cur[3].reg = (u32)colorLeft;
+    cur[4].data = x0 | ((u64)y1 << 16);
+    cur[4].reg = (u32)colorRight;
+    cur[5].data = x1 | ((u64)y1 << 16);
+    cur[5].reg = 0;
+    cur += 6;
+    tkFinishPacket(packet, cur);
+    g_TkMn2DrawCursor = cur;
 }
 
 void TkMn2DrawScissorRect(int x, int y, int w, int h)
 {
     GsAdPacket *packet;
-    GsAdPacket *q;
+    GsAdPacket *cur;
     int right, bottom;
     int x0, x1, y0, y1;
 
     right = w + x;
     bottom = h + y;
     if (x >= 0) {
-        x0 = x < 0x200 ? x : 0x1FF;
+        x0 = x < MENU_SCREEN_W ? x : MENU_SCREEN_W - 1;
     } else {
         x0 = 0;
     }
     if (right >= 0) {
-        x1 = right < 0x200 ? right : 0x1FF;
+        x1 = right < MENU_SCREEN_W ? right : MENU_SCREEN_W - 1;
     } else {
         x1 = 0;
     }
     if (y >= 0) {
-        y0 = y < 0x1A0 ? y : 0x19F;
+        y0 = y < MENU_SCREEN_H ? y : MENU_SCREEN_H - 1;
     } else {
         y0 = 0;
     }
     if (bottom >= 0) {
-        if (bottom >= 0x1A0) {
-            y1 = 0x19F;
+        if (bottom >= MENU_SCREEN_H) {
+            y1 = MENU_SCREEN_H - 1;
         } else {
             y1 = bottom;
         }
@@ -596,19 +600,19 @@ void TkMn2DrawScissorRect(int x, int y, int w, int h)
         y1 = 0;
     }
     packet = g_TkMn2DrawCursor;
-    q = packet + 1;
-    q[0].data = 0x2000000000008001UL;
-    q[0].reg = 0xEE;
-    q[1].data = ((u64)x0) | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
-    q[1].reg = 0x40;
-    q[2].data = 0x3000C;
-    q[2].reg = 0x47;
-    q += 3;
-    tkFinishPacket(packet, q);
-    g_TkMn2DrawCursor = q;
+    cur = packet + 1;
+    cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 2);
+    cur[0].reg = 0xEE;
+    cur[1].data = SCE_GS_SET_SCISSOR(x0, x1, y0, y1);
+    cur[1].reg = GS_REG_SCISSOR_1;
+    cur[2].data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 1);
+    cur[2].reg = GS_REG_TEST_1;
+    cur += 3;
+    tkFinishPacket(packet, cur);
+    g_TkMn2DrawCursor = cur;
 }
 
-void TkMn2DrawScissorClear(void) { TkMn2DrawScissorRect(0, 0, 0x1FF, 0x19F); }
+void TkMn2DrawScissorClear(void) { TkMn2DrawScissorRect(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1); }
 
 void TkMn2DrawInitPacket(void)
 {
@@ -721,12 +725,13 @@ GsAdPacket *TkMn2AddPktScreenStrip(GsAdPacket *cur, int x, int y, int alpha, int
 
     gray |= (gray << 16) | (gray << 8);
     color = gray | (alpha << 24);
-    x += 0x7000;
-    y += 0x7300;
-    cur = tkPutTex0(cur, 0x1E4901A00UL, color);
-    cur[0].data = 0x6400000000008001UL;
+    x += MENU_ORIGIN_X * 16;
+    y += MENU_ORIGIN_Y * 16;
+    /* 0x1A00: where TkMn2DrawScreenStrips puts the strip. Width 0 and format 9 as in the original. */
+    cur = tkPutTex0(cur, SCE_GS_SET_TEX0(0x1A00, 0, 9, 9, 7, 0, 0, 0, 0, 0, 0, 0), color);
+    cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
     cur[0].reg = 0xF53530UL;
-    cur[1].data = 0x156;
+    cur[1].data = MENU_PRIM_SPRITE;
     cur[1].reg = 0;
     cur[2].data = x | ((u64)y << 16);
     cur[2].reg = 0x2002000;

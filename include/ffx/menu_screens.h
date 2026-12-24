@@ -1,0 +1,80 @@
+#ifndef FFX_MENU_SCREENS_H
+#define FFX_MENU_SCREENS_H
+
+/* The screens of the main menu: index of g_TkMenuMainMenus, bit of g_TkMenuMainActiveMask, argument of TkMenuMainActiveMenu */
+enum {
+    TK_MENU_FIRST_READ = 0, /* reads the files of the menu */
+    TK_MENU_MAIN = 1,
+    TK_MENU_ABILITY = 2,
+    TK_MENU_ITEM = 3,
+    TK_MENU_EQUIP = 4,
+    TK_MENU_STATUS = 6,
+    TK_MENU_SUMMON = 7,
+    TK_MENU_KAIZOU = 9, /* customize */
+    TK_MENU_CONFIG = 10,
+    TK_MENU_HELP = 11,
+    TK_MENU_WEAPON_SHOP = 12,
+    TK_MENU_ITEM_SHOP = 13,
+    TK_MENU_NAME_ENTRY = 14,
+    TK_MENU_LOAD = 15,
+    TK_MENU_SAVE = 16,
+    TK_MENU_BTL_END = 17,
+    TK_MENU_ABILITY_MAP = 19,
+    TK_MENU_HDD = 20,
+    TK_MENU_LIMIT = 21, /* overdrive */
+    TK_MENU_TUTO = 22, /* tutorial */
+    TK_MENU_WORLD_MAP = 23,
+    TK_MENU_MAX = 25
+};
+
+/* TkMenuStart: what to open, with an argument in the lower half. 0 opens the main menu. */
+enum {
+    TK_MENU_MODE_BTL_END = 0x10000,
+    TK_MENU_MODE_ITEM_SHOP = 0x20000,
+    TK_MENU_MODE_WEAPON_SHOP = 0x40000,
+    TK_MENU_MODE_NAME_ENTRY = 0x80000,
+    TK_MENU_MODE_SAVE = 0x100000,
+    TK_MENU_MODE_LOAD = 0x200000,
+    TK_MENU_MODE_HELP = 0x400000,
+    TK_MENU_MODE_TUTO = 0x800000,
+    TK_MENU_MODE_PAUSE = 0x1000000 /* argument not 0: a message in place of the pause sign, any button ends it */
+};
+#define TK_MENU_MODE_MASK 0xFFFF0000
+
+/* Lists of TkMn2BuildItemList */
+enum {
+    TK_LIST_COMMAND = 0, /* of the character; Yuna: her aeons */
+    TK_LIST_OVERDRIVE_MODE = 1,
+    TK_LIST_SUMMON_COMMAND = 2,
+    TK_LIST_SUMMON_GROW = 3, /* what an aeon can learn from the items at hand */
+    TK_LIST_KAIZOU = 5,      /* abilities for a piece of equipment; the argument is its SaveEquipment * */
+    TK_LIST_ITEM = 6,        /* only those for the menu can be chosen */
+    TK_LIST_ITEM_SELL = 7,
+    TK_LIST_WEAPON_SELL = 19,
+    TK_LIST_EQUIP = 20, /* of the character; the argument is 0 for weapons, 1 for armor */
+    TK_LIST_WEAPON_SELL_2 = 21
+};
+
+/* MenuListRow.b2 in these lists, except the item lists of tk_24B828.c */
+enum {
+    TK_ROW_EMPTY = 0,
+    TK_ROW_NORMAL = 1, /* command or equipment */
+    TK_ROW_SUMMON = 2,
+    TK_ROW_OVERDRIVE_MODE = 3,
+    TK_ROW_GROW = 4,
+    TK_ROW_GROW_LEARNED = 5,
+    TK_ROW_GROW_LOCKED = 6, /* not for this aeon without the key item */
+    TK_ROW_GROW_TOO_FEW = 7,
+    TK_ROW_KAIZOU = 11,
+    TK_ROW_KAIZOU_PRESENT = 12, /* the piece has this ability */
+    TK_ROW_KAIZOU_TOO_FEW = 14,
+    TK_ROW_KAIZOU_WEAKER = 15, /* the piece has a better or other one of the group */
+    TK_ROW_KAIZOU_NO_SLOT = 16,
+    TK_ROW_KAIZOU_UNKNOWN = 17, /* none of the items at hand */
+    TK_ROW_ITEM = 18
+};
+
+/* The picture, in pixels, and where its corner lies in the coordinates of the primitives (XYOFFSET, which counts 1/16 pixels) */
+enum { MENU_SCREEN_W = 512, MENU_SCREEN_H = 416, MENU_ORIGIN_X = 0x700, MENU_ORIGIN_Y = 0x730 };
+
+#endif
