@@ -22,6 +22,7 @@
 | `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSaveLoad` | 65 | label at 0x0023F2DC (mod 8 = 4); self call 1613 off, arrays on the stack keep the self call real |
 | `menu/tk/tk_249928.c` | `TkMenuCtrlMain` | 2 | label at 0x00249BD8 (aligned); forms A=204 B=204 C=204 instructions off: the seven tail calls (SndSepPlaySimple, TkMenuSetHelpMessage and others) are `jal` in the loop, `j` in the original; self call 203 off, the same seven are `jal` |
 | `menu/tk/tk_249928.c` | `TkMenuCtrlAbilityMap2` | 1 | label at 0x0024B688 (aligned); forms A=37 B=45 C=37 instructions off; first difference: larger frame (48 -> 64), the constant 1 moved out of the loop; self call 8 off, the tail call eiAbmCalc becomes `jal` |
+| `menu/tk/tk_24B828.c` | `TkMenuCtrlItem` | 12 | forms A=133 B=360 C=133 instructions off: in a loop the branches to the exit count as unlikely and three `bne` lose `ld $31` from their slots; self call 414 off, `labels` and `help` are arrays on its stack |
 | `menu/to/to_2362B8.c` | `MenuSubCmd_FlipWindowCtrl` | 1 | label at 0x00236A98 (aligned); forms A=111 B=111 C=111 instructions off: the seven tail calls (TkMenuSetPrevPlayer and others) are `jal` in the loop, `j` in the original; self call 514 off, a step with tail calls is not inlined |
 | `op/op_2B6B50.c` | `op_md_prim_ot` | 8 | All eight branches target the type switch at 0x2b8614 (4 mod 8). A/B/C add .align 3 and differ by 148/111/111 lines. |
 | `op/op_2B6B50.c` | `op_md_prim_ot_fog` | 4 | Target 0x2bb3f8. A/B/C differ by 132/161/19 lines. A hoists DMA address 0x1000d000 into $fp. B hoists the high half of g_OpScratchStackIdx (loop dump insn 1025), merging the earlier address loads into $6. C first adds .align 3. |
@@ -33,7 +34,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 176 in 23 functions.
+Total: 188 in 24 functions.
 
 ## Overlays
 
@@ -110,6 +111,8 @@ Total: 176 in 23 functions.
 | `group11/09621/ovl_09621_6fb8.c` | `jecht_shot_caster_motion_task` | 3 | forms A=286 B=284 C=284 lines off; first difference: larger frame (96 -> 160) for the constants that the loop moves out |
 | `group11/09621/ovl_09621_89b8.c` | `jecht_shot_scene_task` | 6 | label at 0x01B089F4 (mod 8 = 4) |
 | `group11/09621/ovl_09621_scene.c` | `jecht_shot_meteor_task` | 6 | forms A=1415 B=1389 C=1480 lines off; first difference: larger frame (352 -> 416) for the constants that the loop moves out |
+| `group11/09622/ovl_09622_01b0ae48.c` | `power_wave_caster_motion_task` | 2 | loop forms 23 off (for with break and do while); first difference: other float registers for the constants of case 1; self call 85 off and stays a call, an inlined helper has its arguments on the stack |
+| `group11/09622/ovl_09622_01b0bda8.c` | `power_wave_chr_glow_task` | 1 | loop forms 12 off (for with break and do while); first difference: `bgtzl` with the load of the target in its slot becomes `bgtz`; self call 48 off and stays a call, an inlined helper has its arguments on the stack |
 | `group11/09622/ovl_09622_01b0c0b8.c` | `power_wave_scene_task` | 2 | forms A=613 B=605 C=827 lines off; first difference: larger frame (416 -> 432) for the constants that the loop moves out |
 | `group11/09629/ovl_09629_01b036e0.c` | `draws_sword_light_pulse_task` | 3 | forms A=210 B=210 C=210 lines off; first difference: constant moved in front of the loop: mtc1 $0,$f4 |
 | `group11/09629/ovl_09629_3bf8.c` | `draws_sword_scene_task` | 3 | forms A=984 B=1015 C=1095 lines off; first difference: larger frame (304 -> 320) for the constants that the loop moves out |
@@ -125,6 +128,7 @@ Total: 176 in 23 functions.
 | `group11/09689/ovl_09689_7788.c` | `ego_death_sprite_batch_task` | 2 | forms A=113 B=108 C=108 lines off; first difference: constant moved in front of the loop: addu $3,$sp,288 |
 | `group11/09689/ovl_09689_8a20.c` | `ego_death_scene_task` | 3 | forms A=582 B=580 C=558 lines off; first difference: larger frame (336 -> 368) for the constants that the loop moves out |
 | `group11/09693/ovl_09693_b768.c` | `power_wave_side_beam_task` | 4 | label at 0x01B0B784 (mod 8 = 4) |
+| `group11/09693/ovl_09693_bd88.c` | `power_wave_chr_glow_task` | 1 | loop forms 12 off (for with break and do while); first difference: `bgtzl` with the load of the target in its slot becomes `bgtz`; self call 48 off and stays a call, an inlined helper has its arguments on the stack |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 223 in 87 functions.
+Total: 227 in 90 functions.

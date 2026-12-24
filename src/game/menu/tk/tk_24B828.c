@@ -1385,6 +1385,30 @@ void MenuItem_RefreshHelp(Task *window)
 }
 
 
+/* The list has arrived at targetRow: the cursor keeps its place in the window. */
+static inline void endScrollUp(Task *window, s32 *state)
+{
+    window->transition = 0;
+    window->selection -= window->firstRow - window->targetRow;
+    window->firstRow = window->targetRow;
+    MenuItem_RefreshHelp(window);
+    TkMenuSetPlayerSwitchEnabled(1);
+    *state = 2;
+}
+
+static inline void endScrollDown(Task *window, s32 *state)
+{
+    window->transition = 0;
+    window->selection += window->targetRow - window->firstRow;
+    window->firstRow = window->targetRow;
+    if (window->selection * 2 + MENU_GRID(window)->positions[window->selectionStep] >= MENU_GRID(window)->count) {
+        MENU_GRID(window)->positions[window->selectionStep] = 0;
+    }
+    MenuItem_RefreshHelp(window);
+    TkMenuSetPlayerSwitchEnabled(1);
+    *state = 2;
+}
+
 void MenuItem_ListWindowCtrl(Task *window)
 {
     u16 pad;
@@ -1530,13 +1554,8 @@ loop:
     case 11:
         window->transition -= 0x333;
         if (window->transition <= 0 || (trg & OP_PAD_UP)) {
+            endScrollUp(window, state);
             trg = 0;
-            window->transition = 0;
-            window->selection -= window->firstRow - window->targetRow;
-            window->firstRow = window->targetRow;
-            MenuItem_RefreshHelp(window);
-            TkMenuSetPlayerSwitchEnabled(1);
-            *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -1544,13 +1563,8 @@ loop:
     case 12:
         window->transition -= 0x111;
         if (window->transition <= 0) {
+            endScrollUp(window, state);
             trg = 0;
-            window->transition = 0;
-            window->selection -= window->firstRow - window->targetRow;
-            window->firstRow = window->targetRow;
-            MenuItem_RefreshHelp(window);
-            TkMenuSetPlayerSwitchEnabled(1);
-            *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -1573,16 +1587,8 @@ loop:
     case 15:
         window->transition += 0x333;
         if (window->transition >= 0 || (trg & OP_PAD_DOWN)) {
-            window->transition = 0;
-            window->selection += window->targetRow - window->firstRow;
-            window->firstRow = window->targetRow;
-            if (window->selection * 2 + MENU_GRID(window)->positions[window->selectionStep] >= MENU_GRID(window)->count) {
-                MENU_GRID(window)->positions[window->selectionStep] = 0;
-            }
+            endScrollDown(window, state);
             trg = 0;
-            MenuItem_RefreshHelp(window);
-            TkMenuSetPlayerSwitchEnabled(1);
-            *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -1590,16 +1596,8 @@ loop:
     case 16:
         window->transition += 0x111;
         if (window->transition >= 0) {
-            window->transition = 0;
-            window->selection += window->targetRow - window->firstRow;
-            window->firstRow = window->targetRow;
-            if (window->selection * 2 + MENU_GRID(window)->positions[window->selectionStep] >= MENU_GRID(window)->count) {
-                MENU_GRID(window)->positions[window->selectionStep] = 0;
-            }
+            endScrollDown(window, state);
             trg = 0;
-            MenuItem_RefreshHelp(window);
-            TkMenuSetPlayerSwitchEnabled(1);
-            *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -1989,7 +1987,7 @@ loop:
         if (g_TkMenuItemListWindow->selectionStep > 0) {
             *state = 11;
             st = 11;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 7:
@@ -2016,7 +2014,7 @@ loop:
         if (MsGetRomItem(e->id, &buf)->action.menuTargetFlags & 8) {
             g_TkMenuItemCursorMode = 1;
             st = 7;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         } else {
             int side = 2;
             int kind = MenuItem_ItemTargetMask(e->id);
@@ -2039,7 +2037,7 @@ loop:
         if (MsGetRomItem(e->id, &buf)->action.menuTargetFlags & 8) {
             g_TkMenuItemCursorMode = 1;
             st = 7;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         MenuItem_ItemTargetMask(e->id);
         *state = 13;
@@ -2058,7 +2056,7 @@ loop:
         break;
     case 14:
         st = MenuItem_UseSelected(state);
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 15: {
         MenuListRow *e;
 
@@ -2085,7 +2083,7 @@ loop:
         TkMenuItemRefresh(4);
         *state = 52;
         st = 52;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 17: {
         Task **p = &g_TkMenuItemNameEntryWindow;
 
@@ -2139,7 +2137,7 @@ loop:
             default:
                 return;
             }
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 26:
@@ -2172,7 +2170,7 @@ loop:
             TkMenuItemRefresh(4);
             MENU_GRID(g_TkMenuItemListWindow)->positions[0] = MENU_GRID(g_TkMenuItemListWindow)->positions[1];
             st = 26;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 28:
@@ -2182,7 +2180,7 @@ loop:
     case 29:
         *state = 24;
         st = 24;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 52:
         TkMenuRestartSubCmdWindow2();
         MenuSubCmd_SetValue(0x199);
@@ -2276,7 +2274,7 @@ loop:
             default:
                 return;
             }
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 35:
@@ -2297,7 +2295,7 @@ loop:
             MenuItem_SortAllGear();
         }
         st = 33;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 38:
         g_TkMenuItemGearMode = 1;
         g_TkMenuItemGearWindow->selectionStep = 0;
@@ -2311,7 +2309,7 @@ loop:
         }
         if (g_TkMenuItemGearWindow->selectionStep >= 2) {
             st = 42;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40:
@@ -2340,7 +2338,7 @@ loop:
     }
     case 43:
         st = 38;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 44:
         g_TkMenuItemImportantWindow->selectionStep = 0;
         *state = 45;
