@@ -542,7 +542,7 @@ loop:
                 if (next != t->firstRow) {
                     t->targetRow = next;
                     st = 8;
-                    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
             if ((rep & 2) && pad == 2 && t->selection < (u16)t->itemCount - 1) {
@@ -565,7 +565,7 @@ loop:
                 break;
             }
         }
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 3:
     case 4:
     case 5:
@@ -581,14 +581,14 @@ loop:
         t->targetRow = t->firstRow;
         *state = 9;
         st = 9;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 8:
         trg = 0;
         PLAY_SE(0x80000001);
         t->transition = 0x1000;
         *state = 0xA;
         st = 0xA;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 9:
         t->transition -= 0x199;
         if (t->transition <= 0 || (trg & 0x1000)) {
@@ -598,7 +598,7 @@ loop:
             t->transition = 0;
             *state = 2;
             st = 2;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0xA:
@@ -609,7 +609,7 @@ loop:
             t->transition = 0;
             *state = 2;
             st = 2;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0xB:
@@ -620,14 +620,14 @@ loop:
         t->targetRow = t->firstRow;
         *state = 0xD;
         st = 0xD;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0xC:
         trg = 0;
         PLAY_SE(0x80000001);
         t->transition = -0x1000;
         *state = 0xE;
         st = 0xE;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0xD:
         t->transition += 0x199;
         if (t->transition >= 0 || (trg & 0x4000)) {
@@ -637,7 +637,7 @@ loop:
             t->transition = 0;
             *state = 2;
             st = 2;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0xE:
@@ -648,7 +648,7 @@ loop:
             t->transition = 0;
             *state = 2;
             st = 2;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0xF:
@@ -660,7 +660,7 @@ loop:
         }
         *state = 0x10;
         st = 0x10;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x11:
         t->selectionStep--;
         if (t->selectionStep >= 0) {
@@ -669,7 +669,7 @@ loop:
         }
         *state = 0x12;
         st = 0x12;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 }
 

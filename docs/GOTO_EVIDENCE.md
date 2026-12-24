@@ -18,8 +18,9 @@
 | `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 8 | label at 0x0022E934 (mod 8 = 4) |
 | `menu/tk/tk_22FB30.c` | `TkMn2CtrlSelItemsWindow` | 8 | label at 0x0022FD24 (mod 8 = 4) |
 | `menu/tk/tk_237888.c` | `MenuWShop_BuyConfirmCtrl` | 3 | label at 0x00238F0C (mod 8 = 4) |
-| `menu/tk/tk_23CBD0.c` | `MenuSaveLoad_ScanSlots` | 4 | label at 0x0023EDD4 (mod 8 = 4) |
-| `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSaveLoad` | 65 | label at 0x0023F2DC (mod 8 = 4) |
+| `menu/tk/tk_23CBD0.c` | `MenuSaveLoad_ScanSlots` | 4 | label at 0x0023EDD4 (mod 8 = 4). A step function that calls itself differs by 32 lines with `path` handed in and by 69 with `path` in the step: in the original the address of `path` is always `$sp`, the step keeps it in a register |
+| `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSelFileWindow` | 12 | label at 0x0023DE48 (aligned). Case 2 ends in a tail call, `j SndSepPlaySimple`. Four loop forms (`for`, `while`, `do`) differ by 49 lines each: first difference, the tail call becomes `jal`. A step function that calls itself cannot hold the tail call: it is not inlined and differs by 612 lines. With a constant returned behind the call it is inlined and differs by 35: the tail call becomes `jal` and a branch to the end, and nothing else is left. With the last sound moved to the caller 54 |
+| `menu/tk/tk_23CBD0.c` | `TkMenuCtrlSaveLoad` | 57 | label at 0x0023F2DC (mod 8 = 4). A step function that calls itself differs by 1613 lines (measured by the text of the compiler, not by bytes): its cases declare `char buf[0x80]` seven times, and with an array on its stack the self call stays a real call |
 | `menu/tk/tk_249928.c` | `TkMenuCtrlAbilityMap2` | 1 | label at 0x0024B688 (aligned); forms A=37 B=45 C=37 instructions off; first difference: larger frame (48 -> 64), the constant 1 moved out of the loop |
 | `op/op_2B6B50.c` | `op_md_prim_ot` | 8 | All eight branches target the type switch at 0x2b8614 (4 mod 8). A/B/C add .align 3 and differ by 148/111/111 lines. |
 | `op/op_2B6B50.c` | `op_md_prim_ot_fog` | 4 | Target 0x2bb3f8. A/B/C differ by 132/161/19 lines. A hoists DMA address 0x1000d000 into $fp. B hoists the high half of g_OpScratchStackIdx (loop dump insn 1025), merging the earlier address loads into $6. C first adds .align 3. |
@@ -31,7 +32,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 191 in 23 functions.
+Total: 195 in 24 functions.
 
 ## Overlays
 
