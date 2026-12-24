@@ -1,19 +1,16 @@
 #include "common.h"
+#include "ovl_vec.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    float x, y, z;
-} Vec3_4798;
+extern Vec3 g_shatter_camera_pos_end;
+extern Vec3 g_shatter_camera_target_end;
 
-extern Vec3_4798 g_shatter_camera_pos_end;
-extern Vec3_4798 g_shatter_camera_target_end;
-
-extern void diamond_dust_focus_to_cam_local(Vec3_4798 *out);
+extern void diamond_dust_focus_to_cam_local(Vec3 *out);
 
 void diamond_dust_set_cam_shatter_view(void)
 {
-    Vec3_4798 v;
-    Vec3_4798 *p;
+    Vec3 v;
+    Vec3 *p;
 
     diamond_dust_focus_to_cam_local(&v);
     p = &g_shatter_camera_pos_end;
