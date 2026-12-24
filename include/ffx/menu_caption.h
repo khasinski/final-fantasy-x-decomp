@@ -40,15 +40,19 @@ typedef struct MenuTrack {
     u8 pad12[2];
 } MenuTrack;
 
-typedef struct R4Pmode {
-    u64 en1 : 1;
-    u64 en2 : 1;
-    u64 crtmd : 3;
-    u64 mmod : 1;
-    u64 amod : 1;
-    u64 slbg : 1;
-    u64 alp : 8;
-    u64 pad : 48;
+/* GS register PMODE as a whole and by fields */
+typedef union R4Pmode {
+    u64 word;
+    struct {
+        u8 en1 : 1;
+        u8 en2 : 1;
+        u8 crtmd : 3;
+        u8 mmod : 1;
+        u8 amod : 1;
+        u8 slbg : 1;
+        u8 alp;
+        u8 pad[6];
+    } bits;
 } R4Pmode;
 
 #define GS_PMODE (*(volatile u64 *)0x12000000) /* volatile: GS PMODE (HW MMIO) */

@@ -13,9 +13,9 @@ void TOSetEnvMovieMessage(void)
     R4Pmode v;
 
     if (Sg_GetDispMode()) {
-        *(u64 *)&v = 0x42; /* DEBT(CAST): whole-register init of the bit-field view */
-        v.alp = 0;
-        GS_PMODE = *(u64 *)&v;
+        v.word = 0x42; /* en2 and amod */
+        v.bits.alp = 0;
+        GS_PMODE = v.word;
     }
 }
 
