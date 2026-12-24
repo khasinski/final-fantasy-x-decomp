@@ -24,6 +24,15 @@ typedef struct V6HeapOwner {
     u8 partIndex;
 } V6HeapOwner;
 
+typedef OpRuntimeState V6MirrorState;
+
+/* The effect pool, the test controls and the packet cursor. A file that defines V6_SHARED_POOL sees them with the types of the
+ * main program (ffx/types_op.h). The others still have a view of their own, OvlR6Obj is OpusPool and V6DebugState is HwRegs2008250. */
+#ifdef V6_SHARED_POOL
+extern u8 *g_OpEffectPacketCursor;
+extern OpusPool *g_OpusPools[];
+extern HwRegs2008250 g_OpDebugControls;
+#else
 typedef struct OvlR6Obj {
     u8 pad00[0x0C];
     void *p0C;
@@ -39,8 +48,6 @@ typedef struct OvlR6Obj {
     int wB0;
 } OvlR6Obj;
 
-typedef OpRuntimeState V6MirrorState;
-
 typedef struct V6DebugState {
     u8 pad00[0x40];
     u16 h40;
@@ -50,13 +57,15 @@ typedef struct V6DebugState {
 
 extern int g_OpEffectPacketCursor;
 extern OvlR6Obj *g_OpusPools[];
+extern V6DebugState g_OpDebugControls;
+#endif
+
 extern u16 g_OpEffectRunBeforeTime;
 extern u16 g_OpEffectRunAfterTime;
 extern u8 g_OpCameraMatrix[];
 extern u8 g_OpScreenMatrix[];
 extern HandlePool g_OpusHandlePool;
 extern s8 g_OpDebugMode;
-extern V6DebugState g_OpDebugControls;
 
 void DebugPrintf(char *fmt, ...);
 void MsCopyCameraMatrix(void *a);

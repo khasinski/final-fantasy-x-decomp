@@ -4,26 +4,26 @@
 #include "ovl_resident.h"
 void mtx_scale_3x3(void *, void *, float);
 
-void scene_actor_build_matrix(SceneActor *a0) {
+void scene_actor_build_matrix(SceneActor *actor) {
     u_long128 m[4];
-    pppGetRotMatrixY(m, -a0->rotY - 0x4000);
-    mtx_scale_3x3(a0->mat, m, a0->scale);
-    a0->mat[3] = a0->position.quad;
+    pppGetRotMatrixY(m, -actor->yaw - 0x4000);
+    mtx_scale_3x3(actor->mtx.q, m, actor->scale);
+    actor->mtx.q[3] = actor->position.quad;
 }
 
-void scene_actors_build_matrices(SceneActor *a0, int a1) {
-    while (a1-- != 0) {
-        scene_actor_build_matrix(a0);
-        a0++;
+void scene_actors_build_matrices(SceneActor *actor, int count) {
+    while (count-- != 0) {
+        scene_actor_build_matrix(actor);
+        actor++;
     }
 }
 
-void scene_actors_apply_org_matrices(SceneActor *a0, int a1) {
-    while (a1-- != 0) {
-        if (a0->id != 0xFF) {
-            scene_actor_build_matrix(a0);
-            Ch_SetOrgMatrix(a0->handle, a0->mat);
+void scene_actors_apply_org_matrices(SceneActor *actor, int count) {
+    while (count-- != 0) {
+        if (actor->id != 0xFF) {
+            scene_actor_build_matrix(actor);
+            Ch_SetOrgMatrix(actor->handle, actor->mtx.q);
         }
-        a0++;
+        actor++;
     }
 }

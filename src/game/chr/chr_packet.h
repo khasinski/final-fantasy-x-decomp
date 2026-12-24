@@ -4,13 +4,6 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/chr_gs_packet.h"
 
-/* One matrix row or vector: computed as floats, copied into a packet as a quadword. */
-typedef union QwVec4 {
-    float f[4];
-    u64 d[2];
-    u_long128 q;
-} QwVec4;
-
 /* The first word of a GIF tag alone: Ch_CreateVu1Packet edits it as one 64-bit value. */
 typedef struct {
     u64 NLOOP : 15;
@@ -35,11 +28,11 @@ typedef union {
 } QwPkt;
 
 /* The matrices of the part that is drawn: Ch_DrawSetPacketParams calculates, Ch_CreateVu1Packet copies them. */
-extern QwVec4 g_ChrPacketLocalLightMatrix[4];
-extern QwVec4 g_ChrPacketLocalScreenMatrix[4];
-extern QwVec4 g_ChrPacketLocalClipMatrix[4];
-extern QwVec4 g_ChrPacketShadowClipMatrix[4];
-extern QwVec4 g_ChrPacketShadowScreenMatrix[4];
+extern V2Vec4 g_ChrPacketLocalLightMatrix[4];
+extern V2Vec4 g_ChrPacketLocalScreenMatrix[4];
+extern V2Vec4 g_ChrPacketLocalClipMatrix[4];
+extern V2Vec4 g_ChrPacketShadowClipMatrix[4];
+extern V2Vec4 g_ChrPacketShadowScreenMatrix[4];
 
 QwPkt *Ch_CreateVu1Packet(ChrEnt *arg);
 QwPkt *Ch_PacketAppendFlush(QwPkt *pkt);

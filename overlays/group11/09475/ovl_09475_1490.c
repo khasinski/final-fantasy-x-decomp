@@ -20,7 +20,7 @@ extern void animated_particle_pool_init(void *, s32);
 s32 kozuka_scene_start(void) {
     u8 *base = g_work_mem;
     P8PppMgr *t;
-    SceneTask *p;
+    P8Task *p;
 
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
@@ -39,13 +39,13 @@ s32 kozuka_scene_start(void) {
     effect_set_map_color_mod(1);
 
     p = effect_task_alloc(kozuka_script_task);
-    p->unk18 = 1;
+    p->group = 1;
     effect_task_enqueue(p);
 
     animated_particle_pool_init(base + 0x1F0000, 0x400);
 
     p = effect_task_alloc(kozuka_particle_task);
-    p->unk18 = 2;
+    p->group = 2;
     effect_task_enqueue(p);
 
     return 0;

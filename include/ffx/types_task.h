@@ -301,10 +301,11 @@ typedef struct RcbgMainWork {
     int battleNum; /* MsBattleGetNum of the first battle, Yn_BattleCaptureNum */
     RcdtChunk *chunkFp; /* file of rcbgFpLoadSub */
     RcdtChunk *chunkGuide; /* file of rcReloadMapObjects. The assert there has the name m_chunkGuide. */
-    RcdtChunk *buf18; /* DEBT(NAME): a third chunk that only rcbgFini releases */
+    RcdtChunk *extraChunk; /* Zeroed at startup. Only rcbgFini tests, deletes and clears it. */
 } RcbgMainWork; /* 0x1C bytes, allocated by rcbgInit */
 
-/* Cooperative task (script-thread like) with a small stack of handler functions. DEBT(NAME): guess. */
+/* rcefTaskCallSeq pushes a handler, rcefTaskRetSeqCont pops it and
+ * rcefTaskProc runs fn[sp] again while the handler requests continuation. */
 struct W3Task;
 
 typedef void (*W3TaskFn)();
@@ -331,7 +332,7 @@ typedef struct W3Task {
 typedef struct RcefTaskCtrl {
     W3Task head;
     W3Task tail;             /* sentinel, prio 0xFFFF */
-    int i178;
+    int i178; /* Cleared by rcefTaskCtrlInit, never read. */
 } RcefTaskCtrl;
 
 #endif /* FFX_TYPES_TASK_H */

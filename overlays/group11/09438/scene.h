@@ -7,7 +7,7 @@
 
 typedef struct {
     u8 pad00[0x54];
-    int word54;
+    int target;
     u8 pad58[8];
 } SceneEffect;
 

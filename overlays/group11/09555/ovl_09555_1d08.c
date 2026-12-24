@@ -25,8 +25,8 @@ extern void effect_camera_free(void);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void magus_summon_clear_zbuf_cb(MagusParticle *o);
-void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2);
-void magus_summon_get_staff_tip_pos(float *a0);
+void magus_summon_set_back_color(s32 r, s32 g, s32 b);
+void magus_summon_get_staff_tip_pos(float *pos);
 void magus_summon_follow_staff_tip_cb(MagusParticle *o);
 void magus_summon_staff_trail_task(P8Task *task);
 
@@ -207,12 +207,12 @@ void magus_summon_flash_white_short(void)
     effect_color_flash_start(flash, 0x1E);
 }
 
-void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2)
+void magus_summon_set_back_color(s32 r, s32 g, s32 b)
 {
     s32 col[4];
-    col[0] = a0;
-    col[1] = a1;
-    col[2] = a2;
+    col[0] = r;
+    col[1] = g;
+    col[2] = b;
     col[3] = 0x80;
     yiSetBackColor(col);
 }
@@ -379,9 +379,9 @@ void magus_summon_start_sister_auras(void)
     s->trans[1] -= 0.5f;
 }
 
-void magus_summon_get_staff_tip_pos(float *a0)
+void magus_summon_get_staff_tip_pos(float *pos)
 {
-    Ch_OptposGet(effect_target_get_weapon_handle(0, 0), 0xE, a0);
+    Ch_OptposGet(effect_target_get_weapon_handle(0, 0), 0xE, pos);
 }
 
 void magus_summon_follow_staff_tip_cb(MagusParticle *o)

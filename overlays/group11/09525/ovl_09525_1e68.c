@@ -15,19 +15,19 @@ void oef2_cue_tex_and_sound_100(void *res)
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
 }
 
-void debug_mem_snapshot_save(u32 *a0, u32 *a1, u32 *a2)
+void debug_mem_snapshot_save(u32 *src, u32 *end, u32 *dst)
 {
     int cond;
 
-    g_mem_snapshot_top = a0;
-    g_mem_snapshot_end = a1;
-    g_mem_snapshot_wk = a2;
-    printf(g_msg_top_end_wk, a0, a1, a2);
-    cond = (a0 < a1);
+    g_mem_snapshot_top = src;
+    g_mem_snapshot_end = end;
+    g_mem_snapshot_wk = dst;
+    printf(g_msg_top_end_wk, src, end, dst);
+    cond = (src < end);
     if (cond) {
         do {
-            *a2++ = *a0++;
-        } while (a0 < a1);
+            *dst++ = *src++;
+        } while (src < end);
     }
 }
 

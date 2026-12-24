@@ -301,16 +301,16 @@ void TkMenuDrawSp3ThreeSegmentBar(int a, int b, int c, int d)
     tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
-void TkMenuDrawBarCaps_thunk(int a0, int a1, int a2) { TkMenuDrawBarCaps(a0, a1, a2); }
+void TkMenuDrawBarCaps_thunk(int x, int y, int w) { TkMenuDrawBarCaps(x, y, w); }
 
-void TkMenuDrawBarCaps_thunk2(int a0, int a1, int a2) { TkMenuDrawBarCaps(a0, a1, a2); }
+void TkMenuDrawBarCaps_thunk2(int x, int y, int w) { TkMenuDrawBarCaps(x, y, w); }
 
-void TkMenuDrawSp30(int a0, int a1, int a2) { TkMenuDrawSp3(a0, a1, 0); }
+void TkMenuDrawSp30(int x, int y, int unused) { TkMenuDrawSp3(x, y, 0); }
 
 void func_00246228(void) {
 }
 
-void TkMenuDrawSp3R0(int a0, int a1, int a2) { TkMenuDrawSp3R(a0, a1, 0); }
+void TkMenuDrawSp3R0(int x, int y, int unused) { TkMenuDrawSp3R(x, y, 0); }
 
 void TkMenuDrawEasyMes1612(u8 *a, int b, int c)
 {
@@ -566,15 +566,15 @@ void TkMenuDrawCurvedBox(int a, struct TkBoxParam *b) {
 
 void TkMenuDrawScissorWipeY(MenuClipBounds *o, int mode, int v)
 {
-    int y, h, d, t1, t2;
+    int y, h, hidden, offset, hiddenOffset;
 
     switch (mode) {
     case 1:
         y = o->height;
         h = (y * (v < 0 ? -v : v)) / 4096;
         if (v >= 0) {
-            t1 = y - h + 3;
-            y = o->y + t1;
+            offset = y - h + 3;
+            y = o->y + offset;
         } else {
             y = o->y;
         }
@@ -585,14 +585,14 @@ void TkMenuDrawScissorWipeY(MenuClipBounds *o, int mode, int v)
         break;
     case 2:
         h = o->height;
-        d = (h * (v < 0 ? -v : v)) / 4096;
+        hidden = (h * (v < 0 ? -v : v)) / 4096;
         if (v >= 0) {
             y = o->y + 3;
         } else {
-            t2 = d + 3;
-            y = o->y + t2;
+            hiddenOffset = hidden + 3;
+            y = o->y + hiddenOffset;
         }
-        h = h - d - 6;
+        h = h - hidden - 6;
         if (h < 0) {
             h = 0;
         }
@@ -851,8 +851,8 @@ static __inline__ void spriteTexture(GsAdPacket *q, u64 tex, u32 alpha)
 
     q[0].data = 0x1000000000000001UL;
     {
-        register u64 r14 __asm__("$3") = 0xE; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
-        q[0].reg = r14;
+        register u64 adReg __asm__("$3") = 0xE; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
+        q[0].reg = adReg;
     }
     q[1].data = 1;
     q[1].reg = 0x14;
@@ -1360,13 +1360,13 @@ GsAdPacket *MenuDraw_Bar2(GsAdPacket *q, int n1, int n, TkSpr *src, int x, int y
 
 GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w2)
 {
-    TkSpr *s1 = TkMenuGetTableEntry(0x29, &g_TkMenuSpriteTable);
-    TkSpr *s2;
+    TkSpr *leftBar = TkMenuGetTableEntry(0x29, &g_TkMenuSpriteTable);
+    TkSpr *rightBar;
     u64 tex;
     GsAdPacket *p2;
 
     w1 -= 0x10;
-    s2 = TkMenuGetTableEntry(0x2A, &g_TkMenuSpriteTable);
+    rightBar = TkMenuGetTableEntry(0x2A, &g_TkMenuSpriteTable);
     w2 -= 0x10;
     tex = TOGetGsRegWord();
     q[0].data = 0x1000000000000001UL;
@@ -1380,13 +1380,13 @@ GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w
     p2[1].data = tex;
     p2[1].reg = 0x80808080UL;
     q = MenuDraw_SpriteP(q, x, y, 0x29);
-    q = MenuDraw_BarV(q, w1, s1, x + s1->parts[0].w, y);
+    q = MenuDraw_BarV(q, w1, leftBar, x + leftBar->parts[0].w, y);
     x += 0x10 + w1;
     q = MenuDraw_SpriteP(q, x, y, 0x2A);
-    q = MenuDraw_BarV(q, w2, s2, x + s2->parts[0].w, y);
+    q = MenuDraw_BarV(q, w2, rightBar, x + rightBar->parts[0].w, y);
     {
-        int t2 = x + 0x10;
-        return MenuDraw_SpriteP(q, t2 + w2, y, 0x2B);
+        int end = x + 0x10;
+        return MenuDraw_SpriteP(q, end + w2, y, 0x2B);
     }
 }
 
@@ -1411,35 +1411,36 @@ void TkMenuDrawTriangle(int x0, int y0, int x1, int y1, int x2, int y2)
     g_TkMenuPacketPtr = q;
 }
 
-void TkMenuDrawScrollListRows(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 (*arg6)(s32, s32, s32)) {
-    s32 temp_3;
-    s32 temp_4;
-    s32 temp_6;
-    s32 var_16;
-    s32 var_17;
-    s32 var_18;
-    s32 var_2;
-    s32 var_7;
+/* scroll: distance from firstRow in 1/4096 of a row; while it is not 0, the hidden rows on both sides are drawn too. */
+void TkMenuDrawScrollListRows(s32 x, s32 y, s32 rowHeight, s32 rows, s32 firstRow, s32 scroll, s32 (*drawRow)(s32 row, s32 x, s32 y)) {
+    s32 shift;
+    s32 hiddenRows;
+    s32 rounded;
+    s32 left;
+    s32 rowY;
+    s32 row;
+    s32 distance;
+    s32 count;
 
-    var_7 = arg3;
-    var_2 = (arg5 < 0) ? -arg5 : arg5;
-    temp_6 = var_2 + 0xFFF;
-    temp_4 = ((s32)temp_6 / 4096);
-    var_18 = arg4 - temp_4;
-    var_17 = arg1 - (temp_4 * arg2);
-    if (arg5 != 0) {
-        temp_3 = arg2 * arg5;
-        var_7 += temp_4 * 2;
-        var_17 += ((s32)temp_3 / 4096);
+    count = rows;
+    distance = (scroll < 0) ? -scroll : scroll;
+    rounded = distance + 0xFFF;
+    hiddenRows = ((s32)rounded / 4096);
+    row = firstRow - hiddenRows;
+    rowY = y - (hiddenRows * rowHeight);
+    if (scroll != 0) {
+        shift = rowHeight * scroll;
+        count += hiddenRows * 2;
+        rowY += ((s32)shift / 4096);
     }
-    if (var_7 > 0) {
-        var_16 = var_7;
+    if (count > 0) {
+        left = count;
         do {
-            var_16 -= 1;
-            arg6(var_18, arg0, var_17);
-            var_17 += arg2;
-            var_18 += 1;
-        } while (var_16 != 0);
+            left -= 1;
+            drawRow(row, x, rowY);
+            rowY += rowHeight;
+            row += 1;
+        } while (left != 0);
     }
 }
 

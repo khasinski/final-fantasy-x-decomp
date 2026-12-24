@@ -16,8 +16,8 @@ static __inline__ void copy_vec4_a3(void *dst, void *src)
 
 void effect_light_mgr_init(LightMgr *m)
 {
-    float v0[4];
-    float v10[4];
+    float origin[4];
+    float pitch_yaw[4];
     s32 i;
     LightFade *dir;
     LightFade *col;
@@ -29,21 +29,21 @@ void effect_light_mgr_init(LightMgr *m)
     }
     Sg_LightGetColor(i, m->originalColor[i]);
 
-    v0[0] = 0.0f;
-    v0[3] = 1.0f;
-    v0[1] = 0.0f;
-    v0[2] = 0.0f;
+    origin[0] = 0.0f;
+    origin[3] = 1.0f;
+    origin[1] = 0.0f;
+    origin[2] = 0.0f;
 
     dir = m->dir;
     col = m->color;
     for (i = 0; i < 3; i++, col++) {
-        vec3_dir_to_pitch_yaw(v10, m->originalDir[i], v0);
-        v10[2] = 0.0f;
-        v10[3] = 0.0f;
-        copy_vec4_a3(dir->cur, v10);
-        copy_vec4_a3(dir->start, v10);
-        copy_vec4_a3(dir->end, v10);
-        copy_vec4_a3(m->originalAngles[i], v10);
+        vec3_dir_to_pitch_yaw(pitch_yaw, m->originalDir[i], origin);
+        pitch_yaw[2] = 0.0f;
+        pitch_yaw[3] = 0.0f;
+        copy_vec4_a3(dir->cur, pitch_yaw);
+        copy_vec4_a3(dir->start, pitch_yaw);
+        copy_vec4_a3(dir->end, pitch_yaw);
+        copy_vec4_a3(m->originalAngles[i], pitch_yaw);
         dir->timer = 0;
         dir->duration = 1;
         dir++;

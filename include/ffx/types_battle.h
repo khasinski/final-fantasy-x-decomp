@@ -888,7 +888,25 @@ typedef struct BtlChr {
     MsAtelRequestTable *requests;
     MonsterData *monsterData[2];
     BtlItemSlot *items;
-    BattleEffectOverlay *effectOverlay;
+    /* Address of the BattleEffectOverlay. An integer in the original: in MsEffectRead retail stores effectOverlay before
+       readPending, which gcc does only when the store of the address may alias the following int store of req.key. With any
+       pointer type the two stores change places (distance 2, every order of the statements measured). */
+    sptr effectOverlay;
 } BtlChr;
+
+/* Record of a held weapon. Laid out like the first 0x50 bytes of BtlChr: MsGetChr and MsGetWeapon return it as a BtlChr, and
+   functions like msSetChrShadowReq take both. */
+typedef struct BtlWeapon {
+    Chr *chr;
+    s32 modelId;
+    s32 motionGroupId;
+    u8 pad0C[0x50 - 0x0C];
+} BtlWeapon;
+
+enum {
+    BTL_CHR_MAX = 31,
+    BTL_MON_TOP = 20, /* first monster among the characters */
+    BTL_WEAPON_MAX = 2 * BTL_CHR_MAX /* all first weapons, then all second weapons */
+};
 
 #endif /* FFX_TYPES_BATTLE_H */

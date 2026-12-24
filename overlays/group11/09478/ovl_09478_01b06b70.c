@@ -96,32 +96,32 @@ void zanmato_blade_sparks_cb(Emitter6B70 *em)
 void zanmato_slash_flash_start(void)
 {
     Scene9478 *g = g_scene;
-    ParticlePoseView *s2 = &g->scene.particles.poses[5];
-    ColorTrack *v0;
+    ParticlePoseView *particle = &g->scene.particles.poses[5];
+    ColorTrack *color_flash;
 
-    particle_mgr_start(g_particle_mgr, s2, 5, 0, 0, 0, 0.006f);
-    s2->rotation[1] = g->scene.heading;
-    effect_target_get_bone_pos(-1, 76, 0, s2->translation);
+    particle_mgr_start(g_particle_mgr, particle, 5, 0, 0, 0, 0.006f);
+    particle->rotation[1] = g->scene.heading;
+    effect_target_get_bone_pos(-1, 76, 0, particle->translation);
 
-    s2 = &g->scene.particles.poses[9];
-    particle_mgr_start(g_particle_mgr, s2, 9, 60, 0, 0, 0.03f);
-    COPY_VEC(s2->translation, g->scene.origin.f);
-    s2->translation[1] -= 0.5f;
-    s2->rotation[1] = g->scene.heading;
+    particle = &g->scene.particles.poses[9];
+    particle_mgr_start(g_particle_mgr, particle, 9, 60, 0, 0, 0.03f);
+    COPY_VEC(particle->translation, g->scene.origin.f);
+    particle->translation[1] -= 0.5f;
+    particle->rotation[1] = g->scene.heading;
 
-    v0 = &g->scene.effects.screen.flashes[0];
-    v0->start[3] = 128;
-    v0->start[2] = 128;
-    v0->start[1] = 128;
-    v0->start[0] = 128;
-    v0->end[0] = 128;
-    v0->end[1] = 128;
-    v0->end[2] = 128;
-    v0->end[3] = 0;
-    v0->delay = 0;
-    v0->blend = 72;
-    v0->fix = 0;
-    effect_color_flash_start(v0, 20);
+    color_flash = &g->scene.effects.screen.flashes[0];
+    color_flash->start[3] = 128;
+    color_flash->start[2] = 128;
+    color_flash->start[1] = 128;
+    color_flash->start[0] = 128;
+    color_flash->end[0] = 128;
+    color_flash->end[1] = 128;
+    color_flash->end[2] = 128;
+    color_flash->end[3] = 0;
+    color_flash->delay = 0;
+    color_flash->blend = 72;
+    color_flash->fix = 0;
+    effect_color_flash_start(color_flash, 20);
     effect_screen_fade_gray_start(&g->scene.effects.screen.fades[1], 30, 0, 0.7f, 0.5f);
 }
 
@@ -135,14 +135,14 @@ void zanmato_blade_draw_task(void)
     u8 st140[0x40];           /* sp+0x140 */
     float v180[4];            /* sp+0x180 */
     Scene9478 *g = g_scene;
-    void *s8 = effect_target_get_handle(0);
+    void *chr_handle = effect_target_get_handle(0);
     Res300 *res;
     u64 *tex;
 
-    Ch_TextureSetImageBase(s8, -1, 15360);
-    Ch_TextureSetClutBase(s8, -1, 12000);
-    Ch_TextureLoadImage(s8, -1);
-    Ch_TextureLoadClut(s8, -1);
+    Ch_TextureSetImageBase(chr_handle, -1, 15360);
+    Ch_TextureSetClutBase(chr_handle, -1, 12000);
+    Ch_TextureLoadImage(chr_handle, -1);
+    Ch_TextureLoadClut(chr_handle, -1);
     sceGsSyncPath(0, 0);
     effect_gs_set_test_gequal_zbuf_clamp();
 
@@ -185,9 +185,9 @@ void zanmato_blade_draw_task(void)
         sceVu0UnitMatrix(m100);
         mtx_rot_zxy(m100, g->scene.poses[0].rotation.f);
 
-        mesh_draw_lit_entry(s8, sub10, g->scene.transforms[1].m, m100, st140, 128);
-        mesh_draw_lit_entry(s8, res->sub20, m00, m100, st140, 128);
-        mesh_draw_lit_entry(s8, res->sub30, m00, m100, st140, 128);
+        mesh_draw_lit_entry(chr_handle, sub10, g->scene.transforms[1].m, m100, st140, 128);
+        mesh_draw_lit_entry(chr_handle, res->sub20, m00, m100, st140, 128);
+        mesh_draw_lit_entry(chr_handle, res->sub30, m00, m100, st140, 128);
     }
     effect_gs_restore_test_zbuf_nowait();
     effect_gs_set_overlay_blend_state();
@@ -207,10 +207,10 @@ void zanmato_blade_draw_task(void)
     {
         Res300 *res2 = g_blade_mdc;
         tex = (u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 11);
-        zanmato_draw_blade_reflection(s8, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
+        zanmato_draw_blade_reflection(chr_handle, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
     }
     effect_gs_restore_test_zbuf();
 
-    Ch_TextureSetImageBase(s8, -1, -1);
-    Ch_TextureSetClutBase(s8, -1, -1);
+    Ch_TextureSetImageBase(chr_handle, -1, -1);
+    Ch_TextureSetClutBase(chr_handle, -1, -1);
 }

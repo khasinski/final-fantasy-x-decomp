@@ -16,30 +16,30 @@ extern void effect_target_set_visible_appear(s32, s32);
 extern void effect_target_set_visible(s32, s32);
 
 void yojimbo_summon_init_state(void) {
-    float v0[4];
-    float v1[4];
+    float pos[4];
+    float rot[4];
     YojimboWork *w;
     float *rotation;
 
     w = g_scene;
-    effect_target_get_pos(0, v0, 0);
-    copy_vec(&w->origin, v0);
-    v1[0] = 0.0f;
-    v1[1] = effect_target_get_yaw(0);
+    effect_target_get_pos(0, pos, 0);
+    copy_vec(&w->origin, pos);
+    rot[0] = 0.0f;
+    rot[1] = effect_target_get_yaw(0);
     {
         P8Vec *yunaRotation = &w->yunaRotation;
-        v1[2] = 0.0f;
-        rotation = v1;
-        v1[3] = 0.0f;
+        rot[2] = 0.0f;
+        rotation = rot;
+        rot[3] = 0.0f;
         copy_vec(yunaRotation, rotation);
     }
-    copy_vec(&w->yunaPosition, v0);
+    copy_vec(&w->yunaPosition, pos);
     effect_target_set_org_mtx(0, &w->yunaMatrix);
     effect_target_make_scale_rot_mtx(0, &w->yunaMatrix, rotation);
     copy_vec(&w->yunaMatrix.r[3], &w->yunaPosition);
 
     copy_vec(&w->casterRotation, rotation);
-    copy_vec(&w->casterPosition, v0);
+    copy_vec(&w->casterPosition, pos);
     effect_target_set_org_mtx(-1, &w->casterMatrix);
     effect_target_make_scale_rot_mtx(-1, &w->casterMatrix, rotation);
     copy_vec(&w->casterMatrix.r[3], &w->casterPosition);
@@ -49,7 +49,7 @@ void yojimbo_summon_init_state(void) {
     op_et_notice3_origin_off();
 
     w->finished = 0;
-    w->yaw = v1[1];
+    w->yaw = rot[1];
     w->yunaMdcTask = 0;
     {
         s32 one = 1;

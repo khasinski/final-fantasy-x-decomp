@@ -60,7 +60,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
         if (o->flags & 0x200) {
             float (*matrix)[4] = t->data.localMatrix;
             op_mul_m33(matrix, o->localMatrix, o);
-            *(volatile u_long128 *)matrix[3] = *(u_long128 *)(o->translation);
+            *(volatile u_long128 *)matrix[3] = *(u_long128 *)(o->translation); /* DEBT(FAKE): the plain copy gives other code */
         } else {
             op_m_copy(t->data.localMatrix, o);
         }
