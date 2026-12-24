@@ -78,7 +78,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     out->primitiveOffset = 0x20;
     out->vertexOffset = 0xc040;
     out->normalOffset = 0x10450;
-    hdr->type = 7;
+    hdr->type = OMD_GT4L;
     mesh = out;
     {
         u64 tex0 = tex->tex0;

@@ -1,3 +1,7 @@
+/* Effect 09086: event version of the summoning of Anima. This init takes Anima from the actors that the event script
+ * has placed, and starts the two tasks of the scene. The scene task drops the second model (0x300F, also used by the
+ * battle version in 09577), then shows Anima and plays her motions; the camera task changes shots, map light and
+ * screen blur on its orders. */
 #include "ego_targets_init.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"

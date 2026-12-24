@@ -1,4 +1,8 @@
 /* tu_189 0x1bb380-0x1bc440: low; ~Ms (config/tu_map.tsv) */
+/* Three groups of battle helpers. The first reads the calculated results of the current action for one target (HP, MP
+ * and CTB damage, status changes, hit result); effect overlays use it, for example to see which targets will die. The
+ * second applies the automatic states of a character and restores the earlier ones. The third finds records of the
+ * data tables by id: commands, monster commands, items, abilities and the CTB table. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
@@ -197,7 +201,7 @@ int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4,
                             }
                         }
                     }
-                    for (j = 0; j < 13; j++) {
+                    for (j = 0; j < BTL_TIMED_COUNT; j++) {
                         u8 *p = chr->params.statusTurns;
                         u8 *q = e->statusTurns;
                         if (p[j] != q[j]) {
@@ -381,7 +385,7 @@ void MsSetAutoStatus(BtlChr *c) {
     }
     c->params.statusFlags = v;
     c->params.savedStatusFlags = dst;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
         if ((m1 >> i) & 1) {
             c->params.savedStatusTurns[i] = c->params.statusTurns[i];
             c->params.statusTurns[i] = 0xFF;
@@ -418,7 +422,7 @@ void MsResetAutoStatus(BtlChr *c) {
         }
     }
     c->params.statusFlags = v;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
         if ((m1 >> i) & 1) {
             c->params.statusTurns[i] = c->params.savedStatusTurns[i];
         }
@@ -437,7 +441,7 @@ void MsResetAutoStatus(BtlChr *c) {
 void MsClearAutoStatus(BtlChr *p) {
     int i;
     p->params.savedStatusFlags = 0;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
         p->params.savedStatusTurns[i] = 0;
     }
     p->params.savedStatusFlags2 = 0;

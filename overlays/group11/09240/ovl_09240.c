@@ -1,3 +1,7 @@
+/* Effect 09240 (Berserk): The whole scene, a chain of steps run by the rcef task system. The screen darkens, one
+ * particle with a sound plays on the first target, and after 30 frames the result is applied; when the particle has
+ * ended the screen gets its normal colour back. 09240 is the underwater version; the same code is also used by 09378,
+ * the normal version. */
 /* EE Battle-Effect Overlay: group 0x11, file 09240 (group_index 196) & file 09378 (group_index 334)
  * Load base: 0x01B00000, .text: 0x01B005D0..0x01B00968 (920 bytes, 17 functions)
  */

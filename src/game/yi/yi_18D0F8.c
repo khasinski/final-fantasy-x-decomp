@@ -1,4 +1,8 @@
 /* tu_138 0x18d0f8-0x18d7f8: medium; unk_18D0F8 (config/tu_map.tsv) */
+/* Atel script functions 8000 to 8015 of native table 8, which works on the map. Most control field particle effects:
+ * start, stop, show, hide or wait for one by its id, start, hide or free all, and bind one to the character or map
+ * object of the calling worker, or to a position. The others switch the drawing of map groups, choose the background
+ * page, and handle the 2D background layers (map parts): show, hide, screen offset and depth. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/field_particle.h"
@@ -100,7 +104,7 @@ void Native_8006_MapJumpToEntrance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8006_MapJumpToEntrance_Poll(Actor *a, AtelOpState *op) {
-    return 1;
+    return ATEL_POLL_DONE;
 }
 
 int Native_8007_FpRunAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

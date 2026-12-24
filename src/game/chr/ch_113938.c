@@ -1,4 +1,8 @@
 /* tu_020 0x113938-0x113ff8: low; ~Ch (config/tu_map.tsv) */
+/* Builds the effect packet of a character model: a list of its triangles with vertex and normal numbers and texture
+ * coordinates, grouped by texture and material, for the particle effects in opu_2A6FE8.c. The build runs twice,
+ * started in ch_10AD70.c: first without a buffer, to count the size and the polygons, then with a buffer, to write
+ * the data. Ch_EffectPacketStoreStrip in sg_10DE98.c feeds it triangles from strips. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

@@ -1,7 +1,11 @@
 /* tu_250 0x224930-0x226bf0: low; ~Tk (config/tu_map.tsv) */
+/* Base of the TkMn2 menu screens. One part builds the list a screen shows, by a mode number: items, commands,
+ * overdrive modes, equipment, the abilities an aeon can learn or the abilities for Customize, each row with its
+ * state. The other part writes the draw packet of these screens, double-buffered and sent by DMA: rectangles,
+ * clipping, faces, character plates, scroll bars, texts and names with icon. Most menu screens of tk/ draw with it. */
 #include "common.h"
-#include "ffx/menu_packet.h"
 #include "ffx/gs_regs.h"
+#include "ffx/menu_packet.h"
 #include "ffx/gs_values.h"
 #include "ffx/menu_vram.h"
 #include "ffx/dma_channel.h"

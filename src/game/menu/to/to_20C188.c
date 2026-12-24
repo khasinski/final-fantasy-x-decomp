@@ -1,4 +1,8 @@
 /* tu_231 0x209460-0x20cc98: low; ~TOSetExeWindowArea (config/tu_map.tsv) */
+/* Fonts and textures of the TO text and menu code. It registers a font file with its pixels and letter widths, and
+ * copies images by DMA from main memory to GS memory, back, or inside GS memory. Two functions upload the whole set
+ * of fonts, icons, window textures and palettes, one for the message and battle windows, one for the menu. Also here:
+ * the name of a character for display, the reset of the pad data, and a blocking file read from disc. */
 #include "common.h"
 #include "ffx/menu_vram.h"
 #include "ffx/gs_image.h"

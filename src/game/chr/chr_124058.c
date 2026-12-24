@@ -1,4 +1,8 @@
 /* tu_042 0x124058-0x124440: medium; unk_124058 (config/tu_map.tsv) */
+/* Skinning of the normals of a character model on VU0. The two envelope functions rotate normals by a bone matrix and
+ * add them up by weight; one reads records with 8-bit weights, the other with 16-bit weights. The last function
+ * brings the sums back to length 1. The envelope code in ch_1074A8.c calls them after it has blended the vertices,
+ * only when the normals have to be recalculated. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/chr_cmd.h"

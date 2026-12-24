@@ -1,4 +1,8 @@
 /* tu_292 0x26bde0-0x26cce0: low; ~ppp (config/tu_map.tsv) */
+/* Matrix programs of the ppp particle system. The first functions build rotation matrices around X, Y and Z from a
+ * sine table and combine them in all six orders; other ppp and abmap code uses them too. The callbacks below build
+ * the local matrix of a particle object from the translation, angles and scale in its data slots. The "Front" variant
+ * writes the screen matrix instead, without the rotation of the view, so the object keeps facing the screen. */
 #include "common.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_vector.h"

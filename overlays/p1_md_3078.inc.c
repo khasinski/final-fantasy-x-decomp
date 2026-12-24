@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/model_draw.h"
 #include "p1_md_vu0.h"
 
@@ -18,7 +19,8 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     P1MdReq *req;
     void *nrm_buf;
     P1MdPrim *prim;
-    register void *vtx_buf __asm__("$25");
+    s32 count;
+    void *vtx_buf;
     s32 fog;
     P1MdEnv *env;
 
@@ -41,10 +43,8 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
         float f2 = f0 * arg3->range44.a;
         float f3 = 0.05f;
         float f4 = 0.00390625f;
-        s32 off8 = omd->vtx_off;
-        s32 offc = omd->nrm_off;
-        req->vtx_src = (u8 *)omd + off8;
-        req->nrm_src = (u8 *)omd + offc;
+        req->vtx_src = (u8 *)omd + omd->vtx_off;
+        req->nrm_src = (u8 *)omd + omd->nrm_off;
         f0 *= f3;
         f2 *= f4;
         spr->f428 = f0;
@@ -55,11 +55,7 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
         spr->f418 = f1 + f0;
     }
 
-    {
-        register u32 col __asm__("$6") = req->color;
-        P1_MD_UNPACK_COLOR(col);
-    }
-    P1_MD_SQC2_VF31(0x350, spr);
+    P1_MD_STORE_COLOR(req->color, spr);
     fog = op_ffxambient_to_omdambient();
     P1_MD_INIT_FOG_SPECULAR(spr->req.ambient, req->fog_alpha, fog, spr);
     {
@@ -77,7 +73,7 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     spr->dma_pad = 0UL;
     spr->state_tag = 0x4000000000008001UL;
     spr->state_regs = 0xEEEEEEEEUL;
-    spr->tex0_reg = 6UL;
+    spr->tex0_reg = GS_REG_TEX0_1;
 
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
     vtx_buf = spr->vtx_buf;
@@ -89,77 +85,45 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
         spr->alpha_lo = omd->alpha_lo;
         spr->alpha_hi = omd->alpha_hi;
     }
-    {
-        u_long128 q30 = env->q30;
-        unsigned long r42 = 0x42UL;
-        unsigned long r5 = 5UL;
-        unsigned long r8 = 8UL;
-        spr->alpha_reg = r42;
-        spr->env_q30 = q30;
-        spr->clamp_val = r5;
-        spr->clamp_reg = r8;
-    }
+    spr->alpha_reg = 0x42UL;
+    spr->env_q30 = env->q30;
+    spr->clamp_val = 5UL;
+    spr->clamp_reg = 8UL;
 
     P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
-    case 0x10:
+    case MDC_TRIANGLE_GROUP:
 #ifdef P1_MD_3078_UNPACK_PRIM_COLOR
-        {
-            unsigned long reglist = 0x0000000412412412UL;
-            unsigned long tag0 = 0x903DC00000008001UL;
-            unsigned long tag1 = 0x9035C00000008001UL;
-            spr->tag0 = tag0;
-            spr->tag1 = tag1;
-            spr->reglist0 = reglist;
-            spr->reglist1 = reglist;
-        }
+        spr->tag0 = 0x903DC00000008001UL;
+        spr->tag1 = 0x9035C00000008001UL;
+        spr->reglist0 = 0x0000000412412412UL;
+        spr->reglist1 = 0x0000000412412412UL;
         P1_MD_UNPACK_PRIM_COLOR(prim, spr);
         spr->tex0_lo = prim->tex0_lo + req->tex_off_lo;
         spr->tex0_hi = prim->tex0_hi + (req->tex_off_hi << 5);
 #else
-        {
-            unsigned long reglist = 0x0000000412412412UL;
-            unsigned long tag0 = 0x902DC00000008001UL;
-            unsigned long tag1 = 0x9025C00000008001UL;
-            spr->tag0 = tag0;
-            spr->tag1 = tag1;
-            spr->reglist0 = reglist;
-            spr->reglist1 = reglist;
-            spr->tex0_lo = prim->tex0_lo + req->tex_off_lo;
-            spr->tex0_hi = prim->tex0_hi + (req->tex_off_hi << 5);
-        }
+        spr->tag0 = 0x902DC00000008001UL;
+        spr->tag1 = 0x9025C00000008001UL;
+        spr->reglist0 = 0x0000000412412412UL;
+        spr->reglist1 = 0x0000000412412412UL;
+        spr->tex0_lo = prim->tex0_lo + req->tex_off_lo;
+        spr->tex0_hi = prim->tex0_hi + (req->tex_off_hi << 5);
 #endif
-        {
-            /* DEBT(TYPE): pinned $19/$8 hold both table pointers and s32 UV/tri_cnt values across asm blocks. */
-            typedef union { u32 *p; s32 i; } Reg3078S3;
-            typedef union { s32 *p; s32 i; } Reg3078T0;
-            register Reg3078S3 s3_tmp __asm__("$19");
-            register s32 uv_u __asm__("$9") = req->uv_u;
-            register Reg3078T0 t0_tmp __asm__("$8");
-            register s32 prev __asm__("$2");
-            s3_tmp.p = g_OpTexSizeTable;
-            t0_tmp.i = req->uv_v;
-            P1_MD_UV_SCROLL_AND_KICK_STATE(spr, s3_tmp.p, uv_u, t0_tmp.i);
-            s3_tmp.i = prim->tri_cnt;
-            t0_tmp.p = &g_OpDrawStats.submittedQuads;
-            prim++;
-            prev = t0_tmp.p[1];
-            t0_tmp.p[1] = prev + s3_tmp.i;
+        P1_MD_UV_SCROLL_AND_KICK_STATE(spr, g_OpTexSizeTable, req->uv_u, req->uv_v);
+        count = prim->tri_cnt;
+        g_OpDrawStats.submittedTriangles += count;
+        prim++;
 #ifdef P1_MD_3078_UNPACK_PRIM_COLOR
-            P1_MD_DRAW_TRIS_3078(prim, s3_tmp.i, vtx_buf, nrm_buf, spr);
+        P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr);
 #else
-            P1_MD_DRAW_TRIS_2FE0(prim, s3_tmp.i, vtx_buf, nrm_buf, spr);
+        P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr);
 #endif
-        }
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* DEBT(GOTO): five loop forms are 4 to 28 bytes longer, a step that calls itself is not measured */
     default:
         break;
     }
-wait_dma:
-    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: GIF DMA D2_CHCR, bit 8 = STR (HW MMIO) */
-        goto wait_dma; /* DEBT(GOTO): DMA polling loop; while loop likely original */
-    }
+    p1MdWaitGif();
     op_spr_free(0x1800);
     (void)stack_pad;
 }

@@ -257,7 +257,7 @@ CASES.update({
                      "T_SEL(CHR_VU0_DRAW_TRI(a0, a5, a6), chr_test(a0, a1, a2, a3, a4, a5, a6, a7));"),
     "p1 reflection": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4818(prim, a8, a2, a3, a0, \"4\"), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_ENV));"),
-    "p1 reflection unlit": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4FD0(prim, a8, a2, a0, \"5\"), "
+    "p1 reflection unlit": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4FD0(prim, a8, a2, a3, a0, \"5\"), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_ENV));"),
     "p1 fade": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_2FE0(prim, a8, a2, a3, a0), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_FADE));"),

@@ -1,6 +1,11 @@
 /* tu_322 0x2a6fe8-0x2ac750: low; ~op_mdc_size_get_main (config/tu_map.tsv) */
+/* Commands of the effect script VM in opus_294CD8.c: sound, rumble, weapon trails, bound effects, character data
+ * reads, battle encounter effects and the "mimic" (models of one character on the bones of another). The first part
+ * builds draw packets from character models (MDC) and breaks them into triangles for a command in opu_2A43D8.c. The
+ * encounter code draws a grid of one model, models that fly off, a lit surface and rays from the screen center. */
 /* DEBT(NAME): module and names guessed: script call wrappers (see w10.h). */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
@@ -480,11 +485,11 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         spr->setup.gif[1] = 0x0EEEEEEEULL;
         spr->setup.alpha.value = 0x44;
         spr->setup.alpha.high = 0;
-        spr->setup.alpha.reg = 0x42ULL;
+        spr->setup.alpha.reg = GS_REG_ALPHA_1;
         spr->setup.test = gsEnvQuad(&env->test);
         spr->setup.zbuf = gsEnvQuad(&env->zbuf);
         spr->setup.clamp.data = 0ULL;
-        spr->setup.clamp.reg = 8ULL;
+        spr->setup.clamp.reg = GS_REG_CLAMP_1;
         sceGsSyncPath(0, 0);
         packet = &spr->setup;
         sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
@@ -826,7 +831,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
         hdr->q18 = 0xE;
         half[0x10] = alpha_mode;
         half[0x1A] = alpha_mode >> 8; /* game bug: FIX of ALPHA_1 is halfword 0x12; the tag below overwrites this one */
-        hdr->q28 = 0x42;
+        hdr->q28 = GS_REG_ALPHA_1;
         hdr->q30 = tag;
         hdr->q38 = 0x41;
     }
@@ -1564,8 +1569,9 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
     {
         float unit;
         uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
-        u32 word; /* the draw flags, then the draw parameters */
-        u32 offsets;
+        u32 word; /* the texture offsets, then the draw parameters */
+        u32 flags;
+        const s32 *params = &sub->data.draw.params.word;
         ctx->color.packed = 0x80808080;
         mC0 = th->drawMatrix;
         m40 = th->workMatrix.values;
@@ -1575,18 +1581,17 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         f = sub->params[0].w;
         unit = f * (1.0f / 2097152.0f);
         rz = sub->velocity[0].xyz[2];
-        word = sub->data.draw.flags;
-        th->scratch.draw.flags = word;
+        flags = sub->data.draw.flags;
+        th->scratch.draw.flags = flags;
         value = (uptr)pool->slots.workBuffer;
-        offsets = sub->data.draw.textureOffsets.packed;
-        *(volatile u32 *)&ctx->specular = 0; /* DEBT(FAKE): the plain store gives other code */
-        ctx->textureOffsets.packed = offsets;
-        __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
-        *(volatile u32 *)&ctx->secondMatrix = 0; /* DEBT(FAKE): the plain store gives other code */
-        word = sub->data.draw.params.word;
+        word = sub->data.draw.textureOffsets.packed;
+        ctx->specular = 0;
+        ctx->textureOffsets.packed = word;
+        MODEL_GEOMETRY_CLEAR(&ctx->geometry);
+        ctx->secondMatrix = 0;
+        word = *params;
         ctx->x40 = word;
         ctx->matrix = mC0;
-        __asm__("" : "+r"(word), "+r"(value)); /* DEBT(ORDER): load parameters before writing the matrix */
         ctx->workBuffer = (u8 *)value;
         op_unit_m_scale(m40, unit);
     }
@@ -2414,14 +2419,14 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     pkt->texa = source->data.draw.color.channel[3];
     pkt->texaReg = 0x3BULL;
     pkt->clamp = 0x5ULL;
-    pkt->clampReg = 0x8ULL;
+    pkt->clampReg = GS_REG_CLAMP_1;
     pkt->test = 0x7000DULL;
-    pkt->testReg = 0x47ULL;
+    pkt->testReg = GS_REG_TEST_1;
     pkt->alphaLow = source->data.draw.mode.alpha.low;
     pkt->alphaHigh = source->data.draw.mode.alpha.high;
-    pkt->alphaReg = 0x42;
+    pkt->alphaReg = GS_REG_ALPHA_1;
     pkt->tex0 = 0x264A21A00ULL;
-    pkt->tex0Reg = 0x6ULL;
+    pkt->tex0Reg = GS_REG_TEX0_1;
 
     centerAlpha = (s32)source->params[1].xyz[2];
     edgeAlpha = (s32)source->params[1].w;

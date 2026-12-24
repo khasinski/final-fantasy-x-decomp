@@ -2,6 +2,7 @@
 #define OVL_09577_BATTLE_EFFECT_INIT_H
 
 #include "ego_cam_mat.h"
+#include "p6_attach.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
@@ -13,98 +14,51 @@ extern void MsCameraResetMove(int, int);
 
 typedef EgoCamMatInit ArgB708; /* the name that 09196 uses */
 
+static __inline__ void append_child(EgoNode *parent, EgoNode *child)
+{
+    struct { EgoNode *parent, *child; } m;
+    m.parent = parent;
+    m.child = child;
+    EgoNode_append_child(&m);
+}
+
+/* The base matrix of the camera, with the three nodes that the object owns. */
+static __inline__ void init_cam_mat_base(EgoCamMatInit *init)
+{
+    EgoCamMat *cam = init->cam;
+
+    init->position = &cam->position;
+    init->rotation = &cam->rotation;
+    init->scale = &cam->scale;
+
+    EgoLinkChild(&cam->base.node, init->parent);
+    cam->base.n0 = init->position;
+    cam->base.n1 = init->rotation;
+    cam->base.n2 = init->scale;
+    cam->base.parent = init->parentMat;
+    cam->base.order = 0;
+}
+
+/* The constructor of 09196. 09577 has the same with a pause of the battle camera and writes it out: with `prepare` 1 the
+ * folded test takes a place in the compiler's schedule and two registers change. */
 static __inline__ void init_battle_effect(EgoCamMatInit *init, int prepare)
 {
-    void *m[2];
     EgoCamMat *cam = init->cam;
-    EgoIVec *camRotation = &cam->rotation;
-    EgoVec *camScale = &cam->scale;
-    EgoVec *camPosition = &cam->position;
-    EgoNode *parent;
 
-    m[0] = camRotation;
-    m[1] = 0;
-    EgoIVec_init(m);
-
-    m[0] = camScale;
-    m[1] = 0;
-    EgoVec_init(m);
-
-    m[0] = camPosition;
-    m[1] = 0;
-    EgoVec_init(m);
-
-    {
-        EgoCamMat *mat = init->cam;
-        parent = init->parent;
-        init->position = &mat->position;
-        init->rotation = &mat->rotation;
-        init->scale = &mat->scale;
-        mat->base.node.mark = 0xFF;
-        mat->base.node.last = &mat->base.node;
-        mat->base.node.first = &mat->base.node;
-        mat->base.node.parent = parent;
-        mat->base.node.b1B = 0;
-        if (parent != 0) {
-            mat->base.node.next = parent;
-            mat->base.node.prev = parent->last;
-            if (parent->last == parent) {
-                parent->first = &mat->base.node;
-            } else {
-                parent->last->next = &mat->base.node;
-            }
-            parent->last = &mat->base.node;
-            parent->count++;
-        }
-
-        {
-            EgoVec *position = init->position;
-            void **message = m;
-            EgoIVec *rotation = init->rotation;
-            EgoStdMat *parentMat;
-            EgoVec *scale;
-            mat->base.n0 = position;
-            parentMat = init->parentMat;
-            /* DEBT(ORDER): Keep parentMat, message live across this point. */
-            __asm__("" : "+r"(message));
-            scale = init->scale;
-            mat->base.order = 0;
-            /* DEBT(ORDER): Keep rotation, scale, parentMat live across this point with mat->base.order available. */
-            __asm__("" :  : "m"(mat->base.order));
-            mat->base.n1 = rotation;
-            mat->base.n2 = scale;
-            /* DEBT(ORDER): Keep parentMat live across this point with mat->base.n2 available. */
-            __asm__("");
-            mat->base.parent = parentMat;
-            m[0] = cam;
-            m[1] = camRotation;
-            EgoNode_append_child(message);
-        }
-    }
-
-    m[0] = cam;
-    m[1] = camScale;
-    EgoNode_append_child(m);
-
-    m[0] = cam;
-    m[1] = camPosition;
-    EgoNode_append_child(m);
-
+    ego_ivec_init(&cam->rotation, 0);
+    ego_vec_init(&cam->scale, 0);
+    ego_vec_init(&cam->position, 0);
+    init_cam_mat_base(init);
+    append_child(&cam->base.node, &cam->rotation.node);
+    append_child(&cam->base.node, &cam->scale.node);
+    append_child(&cam->base.node, &cam->position.node);
     OVL_STORE_UNIT_W_ONE(&cam->rotation.v, &cam->scale.v, &cam->position.v);
 
     cam->flags = 0;
-    {
-        EgoStdMat *target = init->target;
-        EgoVec *targetOffset = init->targetOffset;
-        cam->target = target;
-        cam->targetOffset = targetOffset;
-    }
-    {
-        EgoStdMat *eye = init->eye;
-        EgoVec *eyeOffset = init->eyeOffset;
-        cam->eye = eye;
-        cam->eyeOffset = eyeOffset;
-    }
+    cam->target = init->target;
+    cam->targetOffset = init->targetOffset;
+    cam->eye = init->eye;
+    cam->eyeOffset = init->eyeOffset;
     if (prepare) {
         MsBattleSpecialCameraPause(1);
     }

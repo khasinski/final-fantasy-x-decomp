@@ -1,4 +1,7 @@
 /* tu_066 0x137a00-0x138220: low; unk_137A00 (config/tu_map.tsv) */
+/* Atel script functions of table 12, which the script interpreter calls by opcode. They read and write any value in
+ * the save event data by its offset, copy a loaded save file over the current save data, allocate and free memory,
+ * read a file from CD, stop a movie, print a number as debug text, and set the language. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

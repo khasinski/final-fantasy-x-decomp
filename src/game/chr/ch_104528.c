@@ -1,4 +1,8 @@
 /* tu_003 0x104528-0x104718: low; ~ch (config/tu_map.tsv) */
+/* Small helpers for character files. One corrects the addresses inside a motion resource when its block is registered
+ * or has moved in memory; ch_104718.c calls it for every resource of a motion group. The others build the name of a
+ * character from its id: the top 4 bits choose the group and its letter, the lower 12 bits are the number. The names
+ * label memory blocks and appear in error messages. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

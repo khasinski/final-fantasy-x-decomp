@@ -1,3 +1,7 @@
+/* Effect 09491 (Spiral Cut, underwater): the two tasks and the start state of the scene. The effect script moves the
+ * caster in 30 frames to a place in front of the first target, where a particle starts, the damage of all targets is
+ * applied and the screen flashes. After 20 frames the caster moves back in 30 frames. These steps are in
+ * ovl_09491_0ed8.c. 09434 is the version above water and uses the same init. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "common.h"

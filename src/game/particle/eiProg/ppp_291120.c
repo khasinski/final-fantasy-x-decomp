@@ -1,5 +1,8 @@
 /* tu_313 0x291120-0x2931b0: medium; ~ppp (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle programs for models that turn around their own center and for point lights. The first group finds the
+ * center of a model and rotates and scales around it. The light programs keep position, color and radius of a light
+ * and two light levels that change over time; models and shapes are then drawn with up to four of these lights, or
+ * the lights are written out in world space. Also sets up the callback list of the lens flares. */
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"

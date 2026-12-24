@@ -1,3 +1,7 @@
+/* Effect 09244 (Blades, Blade Shower): the caster runs up to the first target and hits it four times. This start
+ * function starts the run and four hit particles with random angles and offsets around the target; the first three
+ * only play the hit motion, the fourth deals the damage. The main task then sends the caster back to its battle
+ * position and ends the effect. */
 #include "p8_character_path.h"
 #include "ffx/oef2.h"
 #include "p8_effects.h"

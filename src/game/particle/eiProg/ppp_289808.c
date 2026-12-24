@@ -1,5 +1,8 @@
 /* tu_309 0x289808-0x28b480: low; ~ppp (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle programs for tails and heat haze. A tail remembers the last 28 positions of its object and draws copies of
+ * one animated shape along them, with fading color and size and an optional random roll. The second tail (27
+ * positions) also draws a haze sprite with each copy, and the last program draws one such sprite alone. A haze sprite
+ * uses the picture in the frame buffer, moved by an offset, as its texture. */
 #include "common.h"
 #include "ffx/haze.h"
 #include "vu0.h"

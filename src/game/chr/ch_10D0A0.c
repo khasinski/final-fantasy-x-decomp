@@ -1,5 +1,10 @@
 /* tu_010 0x10d0a0-0x10d6d0: low; ~Ch (config/tu_map.tsv) */
+/* Texture upload of characters into GS memory. It sets the GS base address of a character's images and palettes
+ * (CLUTs), sends them over the GIF DMA channel, and sends the current pictures of an animated texture over VIF1.
+ * Particle effects and ATEL scripts call the upload directly. The rest is loose helpers: the VIF1 interrupt that
+ * counts finished chains, a GS screen clear, and the save flag that forces projected shadows in battle. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -96,7 +101,7 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
         pkt[0] = 0x70000002;
         pkt[2] = 0x1000000000008001L;
         pkt[3] = 0xE;
-        pkt[5] = 0x3F;
+        pkt[5] = GS_REG_TEXFLUSH;
         pkt[1] = 0;
         FlushCache(0);
         sceDmaSend(dmaGif, pkt);
@@ -193,14 +198,14 @@ void Sg_GsClear(int fbp, int fbw, int h, int rgba)
     Sg_GsStart();
     p = Sg_GsGet();
     p->data.raw = ((fbp / 0x800) & 0x1FF) | ((s64)((fbw / 0x40) & 0x3F) << 16);
-    p->reg.d = 0x4C;
+    p->reg.d = GS_REG_FRAME_1;
     p->data.xyz.z = 0;
     p++;
-    p->reg.d = 0x18;
+    p->reg.d = GS_REG_XYOFFSET_1;
     p->data.raw = 0;
     p++;
     p->data.raw = ((s64)(fbw - 1) << 16) | ((s64)(h - 1) << 48);
-    p->reg.d = 0x40;
+    p->reg.d = GS_REG_SCISSOR_1;
     Sg_GsInc();
     Sg_GsInc();
     Sg_GsInc();

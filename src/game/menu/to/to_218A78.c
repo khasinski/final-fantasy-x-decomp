@@ -1,4 +1,8 @@
 /* tu_243 0x218a78-0x21d048: low; ~TOBtlDrawInfoWin (config/tu_map.tsv) */
+/* The information and Overdrive windows of the battle screen, updated and drawn every frame by the battle window code
+ * in to_214650.c. They are the target info window with its scrolling text, the Libra window, the limit timer, and the
+ * button, timing and stick input for the Overdrives of Auron, Tidus and Lulu, whose result goes to the battle code.
+ * The Wakka window is driven by overlay 09609. The end draws HP, MP and Overdrive of the party. */
 #include "common.h"
 #include "ffx/menu_work_addr.h"
 #include "ffx/battle_menu_ext.h"

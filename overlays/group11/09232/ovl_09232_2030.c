@@ -1,3 +1,7 @@
+/* Effect 09232 (Doom): Init of the scene. It loads the character model 0x3015, which Death (09142) also uses, picks
+ * the first target and finds out whether the Doom status will hit it. The scene is a list of seven timed entries:
+ * darker screen, two particles, the model near the target, its fading out, and a particle on the target that is drawn
+ * only if the status hits. If it misses, the result is applied at frame 0x8A. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 
@@ -83,7 +87,7 @@ int doom_effect_setup(int a0)
     doom_compute_anchor_pos(g_reaper_pos, g_target_chr);
     MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &sp44, 0, 0, 0);
     {
-        s32 f = (sp44 >> 14) & 1;
+        s32 f = (sp44 >> BTL_ST2_DOOM) & 1;
         g_doom_inflicted = f;
     }
     timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, 7);

@@ -1,4 +1,8 @@
 /* tu_184 0x1b5298-0x1b63b8: low; ~Ms (config/tu_map.tsv) */
+/* Setters and getters by character id. The larger part sets how a character is shown: visibility, transparency,
+ * specular light, shadow and body collision. All but the last also act on its weapons and on characters linked to it.
+ * Visibility, shadow and collision keep several requests per character; a character is visible only if all four of
+ * its requests allow it. Used by the battle code and by many effect overlays. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

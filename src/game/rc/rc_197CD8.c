@@ -1,4 +1,5 @@
 /* tu_153 0x197cd8-0x197cf8: low; unk_197CD8 (config/tu_map.tsv) */
+/* Saves the view height limit of the minimap when a battle begins and puts it back when the battle ends. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

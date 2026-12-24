@@ -1,3 +1,7 @@
+/* Effect 09242 (Self-Destruct): the caster rushes into the first target and blows up. The step function moves the
+ * caster there along a sine curve, freezes it and tints it red, then hides it, plays the explosion sound and deals
+ * the damage of the command. The update function draws the explosion particles and a screen flash, and ends the
+ * effect when the particles are finished. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09242

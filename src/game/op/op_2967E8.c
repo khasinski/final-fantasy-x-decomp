@@ -1,5 +1,8 @@
 /* tu_316 0x2967e8-0x29a8a8: medium; ~op (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Bookkeeping of running effect scripts (Opus): it creates the script pool, starts a script from an OEF2 effect
+ * resource, signals it and frees it. Tables link each effect with its source and targets and each character with its
+ * handle, effect resource and draw-off flags. Battle, field and character code uses it for battle, monster, weapon
+ * and status effects and effects bound to a character. It also resets state when an overlay effect starts or ends. */
 #include "common.h"
 #include "ffx/mdc_model.h"
 #include "ffx/particle_prog_ext.h"
@@ -297,7 +300,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         i = opus_get_eff_status_index(effectKey, resourceIndex & 0xFF, 1);
         sub->effectIndex = i;
         status = &owu_eff_status[i];
-        noCharacter = 0xFF;
+        noCharacter = OP_SCRIPT_NO_CHARACTER;
         characterId = status->targets[0];
         status->sub = sub;
         if (characterId == noCharacter) {
@@ -345,7 +348,7 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
         sub->flags.drawOffMask = 0x7F;
     }
     b = st->targets[0];
-    if (b == 0xFF) {
+    if (b == OP_SCRIPT_NO_CHARACTER) {
         b = st->sources[0];
     }
     sub->characterId = b;

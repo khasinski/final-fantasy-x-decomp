@@ -1,6 +1,9 @@
+/* Effect 09421 (Pollen, Goodnight): the caster gives off yellow spores for 27 frames. Later a cloud of the same
+ * spores forms above every target. Then a hit effect starts on each target, at slightly different times, and deals
+ * the damage. This file sets the scene up, and pollen_main_task ends it when motion, particles and spores are
+ * finished. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-/* 09421 effect init (744 B). */
 
 #include "vu0.h"
 #include "pollen.h"

@@ -17,6 +17,11 @@ typedef struct __attribute__((aligned(8))) ModelGeometry {
     void *normals;
 } ModelGeometry;
 
+/* Selects the tables of the model: both pointers are 0. The original clears the pair with one 64-bit store, which is as wide as
+ * the two pointers on the EE only. */
+#define MODEL_GEOMETRY_CLEAR(geometry) \
+    (EE_ONLY(*(unsigned long *)(geometry) = 0) HOST_ONLY(__builtin_memset((geometry), 0, sizeof(ModelGeometry))))
+
 /* Model draw parameters shared by particle callbacks and the OP renderer. */
 typedef struct OpMdDrawReq {
     s32 flags;

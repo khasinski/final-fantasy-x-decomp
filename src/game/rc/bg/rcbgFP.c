@@ -1,4 +1,8 @@
 /* tu_160 0x19a708-0x19bad8: low; rcbgFP (config/tu_map.tsv) */
+/* Runs the field particles of four maps. For maps 97, 565 and 566 it starts a table of particles and keeps them on
+ * the moving sea: on 97 also at bones of characters, with two spray effects switched by the roll of the sea. For map
+ * 173 it plays four timed particle sequences on an event character, started by a script command. rcbgMain.c adds the
+ * object of the map to the scene. Also here: the world, clip and screen matrices for the background models. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

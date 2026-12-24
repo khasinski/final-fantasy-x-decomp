@@ -1,3 +1,7 @@
+/* Effect 09583: particle effects of an event scene at two fixed points of the map, driven by the effect flags of the
+ * event script. While flag 0 is set, the part "s1_genko" plays at the first point, a second copy from frame 200 on.
+ * Flag 1 starts the second timeline: at its frame 31 the genko parts stop, and at frame 32 "s2_storm" starts at the
+ * other point with its own resource file. Flag 2 ends the effect. The parts are in ovl_09583_main.c. */
 /* EE Battle-Effect Overlay: group 0x11, file 09337
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B00EB4
  *

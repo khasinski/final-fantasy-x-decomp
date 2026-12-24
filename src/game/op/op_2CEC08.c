@@ -160,26 +160,26 @@ int op_shape_packet_size(OpShapePacket *packet)
  * from the resource. An entry without an animation gives 0. */
 void *op_shape_entry_link(HeapCfg *resource, int index)
 {
-    uptr entryAddress;
-    u32 value;
+    DISC_WORD(ShapeAnimation) *entry = DISC_PTR(DISC_WORD(ShapeAnimation), resource->tbl);
+    ShapeAnimation *animation;
 
-    entryAddress = DISC_ADDR(resource->tbl);
-    if (entryAddress > 0xFFFFF) {
-        entryAddress += index * 4;
-        value = *DISC_PTR(u32, entryAddress);
-        if (value == DISC_ADDR(resource)) {
-            value = 0;
+    if (DISC_ADDR(entry) > 0xFFFFF) {
+        entry += index;
+        animation = DISC_PTR(ShapeAnimation, *entry);
+        if ((void *)animation == (void *)resource) {
+            animation = 0;
         }
-        return DISC_PTR(void, value);
+        return animation;
     }
 
-    entryAddress += index * 4;
-    entryAddress += (uptr)resource;
-    value = *(u32 *)entryAddress;
-    if (value == 0) {
+    /* not relocated: both words are offsets from the resource */
+    entry += index;
+    entry = (DISC_WORD(ShapeAnimation) *)((u8 *)entry + (uptr)resource);
+    animation = DISC_PTR(ShapeAnimation, *entry);
+    if (animation == 0) {
         return 0;
     }
-    return (void *)((s32)value + (sptr)resource);
+    return (u8 *)animation + (uptr)resource;
 }
 
 void op_shape_draw_dual(void *data, void *draw)

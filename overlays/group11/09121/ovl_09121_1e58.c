@@ -1,3 +1,6 @@
+/* Effect 09121 (Fire, underwater): the same scene as 09120 with other data. This init loads the particle, texture and
+ * sound data, with particle set 1 of its data file and a particle memory twice as large, and starts the four bursts
+ * of fire_burst_task (ovl_09120_19f8.c), of which the third and fourth deal the damage. */
 #include "ego_targets_init.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"

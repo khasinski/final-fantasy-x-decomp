@@ -1,4 +1,8 @@
 /* tu_287 0x266f10-0x268680: low; ~ppp (config/tu_map.tsv) */
+/* Core of the ppp particle system. It turns the offsets of a loaded particle file into pointers, starts a part of it
+ * in a manager slot, creates and deletes the particle objects, and each frame runs the property callbacks of every
+ * live object and advances its key events and time. The field particles (ppp_268680.c), the op effect scripts
+ * (op_2B1720.c), the abmap effects (abmap_256098.c) and rcef_19FC00.c all run their parts through it. */
 #include "common.h"
 #include "ffx/particle_step.h"
 #include "vu0.h"

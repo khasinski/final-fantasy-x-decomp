@@ -1,3 +1,7 @@
+/* Effect 09115 (Aerospark): the task that directs the scene. It darkens the background, puts particles and a sound on
+ * the caster and starts the first of four caster motions. 20 frames later a flash follows, the background brightens
+ * again, and aerospark_orbit_streams_task (ovl_09115_01b05698.c) sends two mirrored groups of four particle streams
+ * along a curve to the target and deals the damage there. The second motion comes with a burst of sprites. */
 /* PAL 0x01B06060 (1880 B): effect script state machine. */
 #include "ffx/oef2.h"
 #include "color_transition.h"

@@ -1,3 +1,7 @@
+/* Effect 09383 (Silence): whole scene as steps of the resident RCEF task system. When textures and sounds are loaded
+ * and the caster's motion is ready, the picture is darkened and one particle with a sound starts on the first target.
+ * After 30 frames the result of the command is applied to that target; when the particle has ended, the picture gets
+ * bright again. Also used by 09410, the version under water. */
 /* EE Battle-Effect Overlay: group 0x11, file 09383 (group_index 339) & file 09410 (group_index 366)
  * Load base: 0x01B00000, .text: 0x01B004E0..0x01B00868 (904 bytes, 17 functions)
  */

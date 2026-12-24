@@ -1,6 +1,9 @@
+/* Effect 09152 (Cure; also Pray and Potion): starts the scene once the battle code lets the effect begin. Every
+ * target gets a particle part and a sound list, each target 15 frames after the one before, and its own result at
+ * particle frame 10. The map is not dimmed, unlike in Cura (09154) and Curaga (09156). The effect ends when all
+ * particles are finished. */
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09152 effect initializer (408 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

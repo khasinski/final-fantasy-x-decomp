@@ -1,3 +1,7 @@
+/* Effect 09226 (Sonic Boom): Init of the scene, the only code of its own; everything else is the shared particle,
+ * motion and sound code of 09053 and others. It places one particle by the centre of all targets, turned along the
+ * line between the caster and that centre, and starts one motion of the caster. The damage to all targets is applied
+ * when the particle starts, after 20 frames. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"

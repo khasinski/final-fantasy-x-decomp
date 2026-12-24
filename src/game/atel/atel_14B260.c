@@ -1,4 +1,8 @@
 /* tu_081 0x14b260-0x14c3a8: low; ~Atel (config/tu_map.tsv) */
+/* Setup of Atel script controllers and dispatch of native functions. It creates the controller and actor work for an
+ * event map, a menu script or the battle scripts. The script interpreter calls every native through this file: the
+ * top 4 bits of the opcode choose one of 16 tables, the rest the entry. It also sends system events, such as a
+ * collision, to an actor as signals; a few sound and HDD option helpers stand at the start. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"

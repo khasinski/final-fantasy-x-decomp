@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/types.h"
 #include "opus_subdiv.h"
@@ -53,7 +54,7 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
         setup->base.alpha_reg = 0x42ULL;
         setup->reg30 = g_GsEnvInitPacket[3];
         setup->test_val = 0x3000DULL;
-        setup->test_reg = 0x47ULL;
+        setup->test_reg = GS_REG_TEST_1;
     }
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));

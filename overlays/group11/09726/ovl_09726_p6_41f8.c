@@ -1,3 +1,7 @@
+/* Effect 09726 (Rolling Thunder, Lightning Bolt, Thunderblast, Lightning Gem): Scene task. It dims the map light to
+ * 0.3, reads how many hits each target takes, and starts the hits one after another, at least 29 frames apart, on
+ * targets picked at random by their remaining hits. Each hit shows a first particle and after 1 second a second one
+ * together with the damage. At the end the light comes back. Also used by 09727 (underwater). */
 #include "multi_hit_burst.h"
 
 #define DIRECTOR_TASK ovl_09726_p6_41f8

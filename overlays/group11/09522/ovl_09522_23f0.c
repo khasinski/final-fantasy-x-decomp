@@ -1,4 +1,7 @@
-/* 09522: Jecht Bomber, scene task. */
+/* Effect 09522 (Jecht Bomber): the scene task, run every tick by the Ego task queue. It dims the map and starts a
+ * particle and a sound at the first target. For 45 ticks it waits, then brings the light back. Meanwhile the task in
+ * ovl_09522_1f48.c moves that target: it trembles, rises by about half its height, trembles there and falls back; the
+ * damage is applied when the fall begins. */
 #include "scene.h"
 #include "ovl_resident.h"
 

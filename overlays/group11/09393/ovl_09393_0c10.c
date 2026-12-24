@@ -1,3 +1,7 @@
+/* Effect 09393 (Hellbiter): loads model 0x10AF and gives each target (three at most) its own copy of it. The scene
+ * script then starts two strikes per target, about 30 frames apart: the copy appears at the target and plays its
+ * motion; the first strike only shows a hit motion, the second applies the damage. The effect ends when the script,
+ * the motion of the caster and the particles are done. Also used by 09635. */
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B00C10..0x01B00DB4, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B00C10..0x01B00DB4 (3 functions)
  */

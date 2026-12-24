@@ -1,9 +1,14 @@
 /* tu_025 0x117d78-0x1194e0: low; ~Sg (config/tu_map.tsv) */
+/* Full-screen effects and frame setup of the main loop (sg_11A538.c). Sg_DrawFilter draws the active effects: flash,
+ * fade to or from black or white, a color blended over the picture or subtracted from it, blur with the last picture,
+ * and a blur behind a chosen depth. The Acc functions keep a copy of the picture in a second buffer and blend it in.
+ * The rest sets the GS frame, scissor and clear at the start of each frame and for each screen. */
 #define g_SgAccClearMode _hdr_g_SgAccClearMode
 #define g_SgAccClearR _hdr_g_SgAccClearR
 #define g_SgAccClearG _hdr_g_SgAccClearG
 #define g_SgAccClearB _hdr_g_SgAccClearB
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -257,7 +262,7 @@ void Sg_DrawFilterDispQuad(int a)
     p->q = 0;
     p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDisp >> 6;
     p->s.u.tex0.tbw = 8;
-    p->s.u.tex0.psm = 1;
+    p->s.u.tex0.psm = SCE_GS_PSMCT24;
     p->s.u.tex0.tw = 9;
     p->s.u.tex0.th = 9;
     p->s.u.tex0.tcc = 0;
@@ -281,7 +286,7 @@ void Sg_DrawFilterQuad(int a)
     p = (GsTex0Pkt *)Sg_GsGet();
     p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDraw >> 6;
     p->s.u.tex0.tbw = 8;
-    p->s.u.tex0.psm = 1;
+    p->s.u.tex0.psm = SCE_GS_PSMCT24;
     p->s.u.tex0.tw = 9;
     p->s.u.tex0.th = 9;
     p->s.u.tex0.tcc = 0;
@@ -467,7 +472,7 @@ void Sg_AccDrawAlphaQuad(int a)
     p = (GsTex0Pkt *)Sg_GsGet();
     p->s.u.tex0.tbp0 = 0x1A00;
     p->s.u.tex0.tbw = 8;
-    p->s.u.tex0.psm = 0xA;
+    p->s.u.tex0.psm = SCE_GS_PSMCT16S;
     p->s.u.tex0.tw = 9;
     p->s.u.tex0.th = 9;
     p->s.u.tex0.tcc = 0;
@@ -496,7 +501,7 @@ int sg_AccSetCurrent(void)
         p->s.u.raw = 0;
         p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDraw >> 6;
         p->s.u.tex0.tbw = 8;
-        p->s.u.tex0.psm = 1;
+        p->s.u.tex0.psm = SCE_GS_PSMCT24;
         p->s.u.tex0.tw = 9;
         p->s.u.tex0.th = 9;
         p->s.u.tex0.tcc = 0;

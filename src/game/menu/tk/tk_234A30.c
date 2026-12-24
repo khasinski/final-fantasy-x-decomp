@@ -1,4 +1,8 @@
 /* tu_260 0x234a30-0x235c38: low; ~Tk (config/tu_map.tsv) */
+/* Config screen of the main menu. Each row has a pair of functions that read and write one option in the save data:
+ * sound mode, voice, subtitles, cursor memory, guide map, vibration, hard disk use, English text and others. Which
+ * rows are shown depends on the language version and on the hard disk. If the English setting was changed, the screen
+ * loads the data of the other language before it closes. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

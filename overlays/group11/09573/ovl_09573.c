@@ -1,3 +1,7 @@
+/* Effect 09573 (Death): the caster itself dies and fades away. RCEF tasks play its last motions, darken the screen
+ * and draw a copy of its model, while particles appear around it more and more often. After 150 frames a burst starts
+ * at its feet, then the copy fades out within 130 frames. At the end the damage of the command is applied to the
+ * caster and it stays invisible. */
 /* Overlay 09573, death of a boss: the model gives off sparks, turns transparent and disappears. */
 #include "rcef_overlay.h"
 #include "rcef_pose.h"

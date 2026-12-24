@@ -1,5 +1,10 @@
 /* tu_001 0x103c28-0x1041c8: low; unk_103C28 (config/tu_map.tsv) */
+/* Turns a TIM image with 4-bit or 8-bit pixels and a palette into a texture for the GS. It rounds width and height up
+ * to powers of two, converts the 15-bit colors to 32 bits in GS palette order, assigns the next free place in video
+ * memory and builds the two load packets; a second function sends image and palette. No C code in the game calls
+ * these functions. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -88,19 +93,19 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
 
     Ch_TimSetSource(tim_addr);
     Ch_TimGetView(&rp);
-    psm = 0;
+    psm = SCE_GS_PSMCT32;
     switch (rp.flags & 7) {
     case 0: {
         s32 w = rp.image->widthWords * 4;
         tex->bpp = 4;
-        psm = 0x14;
+        psm = SCE_GS_PSMT4;
         tex->src_w = w;
         break;
     }
     case 1: {
         s32 w = rp.image->widthWords * 2;
         tex->bpp = 8;
-        psm = 0x13;
+        psm = SCE_GS_PSMT8;
         tex->src_w = w;
         break;
     }
@@ -181,7 +186,7 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
     }
     tex->clut_buf[3] = 0;
     sceGsSetDefLoadImage(&tex->img_dma, (s16)tex->tbp, tex->stride >> 6, (s16)psm, 0, 0, (s16)tex->tex_w, (s16)tex->tex_h);
-    sceGsSetDefLoadImage(&tex->clut_dma, (s16)tex->cbp, 1, 0, 0, 0, 0x10, tex->clut_h);
+    sceGsSetDefLoadImage(&tex->clut_dma, (s16)tex->cbp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, tex->clut_h);
 }
 
 void Ch_TexSendToGs(ChrTexture *p)

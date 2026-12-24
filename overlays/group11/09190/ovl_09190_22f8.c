@@ -1,3 +1,7 @@
+/* Effect 09190 (Holy, Blessed Gem): task that drives the scene. It dims the map, fades out all characters who are not
+ * targets and plays three particle parts; with the third the map turns black. Then it starts eight bolts one by one,
+ * which come down from high above the target (ovl_09190_1ee8.c, the eighth hit applies the damage). At the end the
+ * hidden characters and the map light return. */
 #include "ovl_resident.h"
 #include "externs.h"
 #include "scene.h"

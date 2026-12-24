@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "p6_overlay.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
@@ -144,15 +145,15 @@ void DRAW_FAN(EgoIter *it)
                 p.packet = (u8 *)tag;
                 tag[1] = 14;
                 tag[2] = p.texture;
-                tag[3] = 6;
+                tag[3] = GS_REG_TEX0_1;
                 tag[4] = 0x71001;
-                tag[5] = 71;
+                tag[5] = GS_REG_TEST_1;
                 tag[6] = 68;
-                tag[7] = 66;
+                tag[7] = GS_REG_ALPHA_1;
                 tag[8] = 0x067c017fc01aUL;
-                tag[9] = 8;
+                tag[9] = GS_REG_CLAMP_1;
                 tag[10] = 97;
-                tag[11] = 20;
+                tag[11] = GS_REG_TEX1_1;
                 op_packet_add_ot_model(start, (u32)(end - (u8 *)start) >> 4, p.depth / 12288, 0);
             }
         }

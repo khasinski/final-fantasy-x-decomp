@@ -1,5 +1,8 @@
 /* tu_056 0x12ce80-0x12d498: low; unk_12CE80 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. The first ones load an event
+ * effect, start it and wait for its end, with the event effect code of the battle module. The others play, stop, fade
+ * and pan sound effects (sep); two of them do not start a sound again that is already playing, but can slide its
+ * volume to the new value. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"
@@ -22,7 +25,7 @@ s32 Native_00db_EventEffectRead_Poll(Actor *a, s32 *op, ScriptCtx *ctx)
     AtelEventEffectRead(op[0]);
     if (MsEventEffectGetStat() == 1) {
         AtelGetCurCtrlWork();
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return r;
 }
@@ -34,7 +37,7 @@ s32 Native_00dc_EventEffectStart_Poll(Actor *a)
 {
     s32 v = AtelCheckEventEffectStart(a->id);
 
-    if (v & 1) {
+    if (v & ATEL_POLL_DONE) {
         AtelGetCurCtrlWork();
     }
     return v;

@@ -1,3 +1,7 @@
+/* Effect 09485 (Waterga Fury): scene task that strikes once for every hit of the command. It darkens the map, then
+ * starts one water strike about every 28 frames at a target picked at random, weighted by the hits that target still
+ * has to take. Each strike, set up in ovl_09485_2ab8.c, is a particle with sound that applies the damage of its hit.
+ * After the last one the caster plays its end motion and the light returns. */
 #define DIRECTOR_TASK ovl_09485_p6_2d78
 #define STRIKE_TYPE MultiHitStrike
 #define START_STRIKE water_fury_ego_scene_init

@@ -1,3 +1,7 @@
+/* Effect 09630 (Summon): this task runs two scripts every frame, one for the characters and effects, one for camera
+ * and sound, and then updates motions and cameras. The picture darkens, and the caster, hidden at first, comes down
+ * together with a prop model. A crystal of 20 parts is drawn at its place, then a flash and a particle burst follow
+ * and a second prop appears. Effect 09206 is a longer version, in which the first target plays motions too. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "three_pass_mesh_state.h"

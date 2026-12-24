@@ -1,4 +1,8 @@
 /* tu_246 0x21fdd8-0x2207e8: low; ~TOMenuInit (config/tu_map.tsv) */
+/* Opens the menu for the main loop and reads the pad for all menu screens. Opening loads the menu textures and runs
+ * the TK menu until it closes, then swaps the message windows if the English setting has changed. The pad part gives
+ * held, new and repeated buttons, uses the left stick as direction keys and can take the dummy pad input of the menu
+ * code instead of the real pad. The end starts and stops the event script of the menu. */
 #include "common.h"
 #include "ffx/menu_work_addr.h"
 #include "ffx/menu_aeon.h"

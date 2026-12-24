@@ -1,3 +1,7 @@
+/* Effect 09218 (Breath, Nothing): the whole scene of a breath that sweeps over the targets. One particle effect
+ * follows bone 21 of the caster, a second one lies on the ground below it. When the direction of that bone passes
+ * over a target, the target gets hit particles and damage and is darkened for 40 frames. The effect ends when the
+ * caster's motion and the particles are finished. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"

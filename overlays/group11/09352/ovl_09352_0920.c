@@ -1,3 +1,6 @@
+/* Effect 09352: makes the caster disappear. It plays motion 0x98 of the caster, starts one particle part with sound
+ * at its position after 27 frames and hides it after 45 frames. The task that counts down, hides the caster and ends
+ * the effect is shared with 09210, whose init differs only in timing and size. No command record names this effect. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"

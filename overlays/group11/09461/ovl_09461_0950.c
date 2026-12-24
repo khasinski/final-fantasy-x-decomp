@@ -1,3 +1,7 @@
+/* Effect 09461 (Stone Breath): sets up the scene. The caster breathes for 89 frames: ovl_09461_0e18.c emits clouds at
+ * bone 11 in a fan that gets wider, and they fly as far as the most distant target. Then every target gets a particle
+ * that applies its damage, at slightly different times. The map is darkened meanwhile; ovl_09461_0d78.c ends the
+ * effect when motion and particles are done. */
 #include "p8_motion.h"
 #include "p8_hit_effect.h"
 #include "impact_particle.h"

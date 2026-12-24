@@ -1,3 +1,6 @@
+/* Effect 09570 (Slime): the caster shoots at every target, one after the other. For each target a chain of RCEF tasks
+ * turns the caster, starts a particle at its bone 49 and sends a second particle from there, which reaches the target
+ * after 8 frames. Then a third particle and the damage follow. After the last shot the caster plays its end motion. */
 /* Overlay 09570: the caster spits slime at one target after the other. */
 #include "rcef_overlay.h"
 #include "vu0.h"

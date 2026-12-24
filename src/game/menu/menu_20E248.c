@@ -1,5 +1,10 @@
 /* tu_235 0x20e248-0x20e8a0: low; unk_20E248 (config/tu_map.tsv) */
+/* Text helpers of the menu code. The main group belongs to the small 8 pixel high font: it converts ASCII text and
+ * numbers to the codes of this font, finds the texture rectangle of a character and draws or measures a string;
+ * to_1F5060.c draws its small-font strings with it. The others give the width of texts with fixed 12 or 10 pixel
+ * characters. A queue of numbers is drawn and emptied each time the message windows are drawn. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
@@ -89,7 +94,7 @@ u8 *TOFontGlyphSprite(u8 *text, TOGlyphInfo *out)
     } else {
         glyph = text[0] - 0x30;
     }
-    out->psm = 0x14;
+    out->psm = SCE_GS_PSMT4;
     width = g_TOFontGlyphTable[glyph][3];
     out->height = 8;
     out->width = width;

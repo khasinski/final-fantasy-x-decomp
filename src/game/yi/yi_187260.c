@@ -1,4 +1,8 @@
 /* tu_134 0x187260-0x188d98: low; ~yiAnimInfo_init (config/tu_map.tsv) */
+/* Animation of the map objects. Up to 64 running animations move or turn a map object by key frames, set its morph
+ * weight or texture offset, fix it to a bone of a character, or pick the frame of a texture animation. The default
+ * animations of a map are attached after it is loaded, others by the Atel script. The main loop updates all of them
+ * once per frame; the time comes from the frame or the vblank counter. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

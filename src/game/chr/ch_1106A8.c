@@ -1,4 +1,8 @@
 /* tu_015 0x1106a8-0x110910: low; ~Ch (config/tu_map.tsv) */
+/* Small set and get functions for the fields of a character object (Chr), next part after ch_110158.c. The hide
+ * functions keep separate bits for the event, the effect and the battle, so a character shows only when no side hides
+ * it. The others set scale, offset, gravity mode, motion speed, an extra matrix, the motion numbers for automatic
+ * movement, the speed at which it runs, shadow mode, push weight and clip distance. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

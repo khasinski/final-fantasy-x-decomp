@@ -1,4 +1,8 @@
 /* tu_088 0x150200-0x150550: medium; unk_150200 (config/tu_map.tsv) */
+/* Script functions 402e to 4039 of the Atel scripts: settings of the scene. They set and read the light and
+ * attenuation of the point lights, the camera follow flag, the fast map alpha flag and the global wind, and set the
+ * clear color of the accumulation effect. 4038 runs the memory dump, which has no output left. The arguments come
+ * from the script stack. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

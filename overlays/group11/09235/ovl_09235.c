@@ -1,3 +1,6 @@
+/* Effect 09235 (Flame Ball, Salvo): The whole scene, a chain of steps run by the rcef task system. For each target in
+ * turn the caster turns to it and fires a particle that flies in a straight line and leaves a trail of fading puffs.
+ * On arrival the hit particle starts on the target and the damage is applied. */
 /* EE Battle-Effect Overlay: group 0x11, file 09235
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B01150 (26 functions)
  */

@@ -1,3 +1,6 @@
+/* Effect 09169 (Dispel and Purifying Salt under water, Mimic3): the image is byte for byte the same as 09168, the
+ * version on land. The scene is an Opus program in the embedded OEF2 archive; this file starts it in the overlay's
+ * own pool, runs it in three phases per frame and manages up to 64 particle parts for it. */
 #include "ffx/particle_step.h"
 #include "particle_bindings.h"
 #include "v6_runtime.h"

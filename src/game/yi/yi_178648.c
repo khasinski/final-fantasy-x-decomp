@@ -1,5 +1,9 @@
 /* tu_125 0x178648-0x1787e8: low; unk_178648 (config/tu_map.tsv) */
+/* Sends the map textures that are kept in main memory (those from GS block 0x3C00 on) and the color palettes of the
+ * map renderer to the GS by GIF DMA, each followed by a texture flush. Both lie as ready packets in the work of the
+ * map renderer. Used by yi_184EA0.c just before it draws a piece of the map into a texture. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
@@ -48,7 +52,7 @@ void yiSendTexFlush(sptr a) {
     req.tag.wC = 0;
     q = &req.reg;
     q->w0 = 0;
-    q->w8 = 0x3F;
+    q->w8 = GS_REG_TEXFLUSH;
     q->w4 = 0;
     q->wC = 0;
     req.tag.w0 = 0x8001;

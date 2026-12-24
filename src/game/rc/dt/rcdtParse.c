@@ -1,4 +1,6 @@
 /* tu_166 0x19d608-0x19d688: medium; rcdtParse (config/tu_map.tsv) */
+/* Two small pieces of the rc data loaders: the end, size and empty test of a data block (the rest is in rcdtChunk.c),
+ * and the creation of the parser that reads such a block (its functions are in rcdtRsd2.c). */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

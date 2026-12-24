@@ -1,4 +1,8 @@
 /* tu_037 0x11fc58-0x1201b0: low; ~Sg (config/tu_map.tsv) */
+/* Three groups of helpers. The first sets the display registers of the GS so that both read circuits show the same
+ * picture, one line apart and blended; the main loop calls it at each buffer swap. The second converts Shift-JIS text
+ * to EUC. The third is debug output: printing, and assert messages with file, line and the names of the calling
+ * functions. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/chr_cmd.h"

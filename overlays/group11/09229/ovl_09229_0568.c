@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "frame_blend_packet.h"
 #include "ovl_resident.h"
 
@@ -17,13 +18,13 @@ void earthquake_draw_screen_blur(u32 alpha)
     g_screen_blur_packet.texa = 0x0000008000000080ULL;
     g_screen_blur_packet.texaReg = 0x3B;
     g_screen_blur_packet.alpha = 0x44;
-    g_screen_blur_packet.alphaReg = 0x42;
+    g_screen_blur_packet.alphaReg = GS_REG_ALPHA_1;
 
     buf = ((idx & 1) == 0) ? (p + 0x1D0) : (p + 0x60);
     g_screen_blur_packet.xyOffset = *(unsigned long *)(buf + 0x20);
-    g_screen_blur_packet.xyOffsetReg = 0x18;
+    g_screen_blur_packet.xyOffsetReg = GS_REG_XYOFFSET_1;
     g_screen_blur_packet.clamp = 0x067C007FC00AULL;
-    g_screen_blur_packet.clampReg = 8;
+    g_screen_blur_packet.clampReg = GS_REG_CLAMP_1;
 
     tex = *(unsigned long *)buf;
     g_screen_blur_packet.tex0 = (unsigned long)(((s32)(tex & 0x1FF) << 5) | 0x24020000) | 0x0000000240000000ULL;

@@ -1,4 +1,8 @@
 /* tu_009 0x10ad70-0x10d0a0: low; ~Ch (config/tu_map.tsv) */
+/* Drawing of all characters. Ch_DrawMain, called by Sg_MainLoop, tests each character against the screen, computes
+ * skin, cloth and light, and sorts the visible ones by depth. For each it then sends the textures and palettes and
+ * builds the VU1 packets of its models with color, specular, light and shadow settings. The simple round shadow is a
+ * dark circle at ground height; the other shadow is the model projected flat. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"
@@ -1007,7 +1011,7 @@ void Ch_DrawShadow(s32 use_spad)
             base->q.q8 = 0x43;
             base++;
             base->q.q0 = 0x51001;
-            base->q.q8 = 0x48;
+            base->q.q8 = GS_REG_TEST_2;
             SendSpadToMFIFO(pkt);
         }
     } else {
@@ -1022,7 +1026,7 @@ void Ch_DrawShadow(s32 use_spad)
             base->q.q8 = 0x43;
             base++;
             base->q.q0 = 0x51001;
-            base->q.q8 = 0x48;
+            base->q.q8 = GS_REG_TEST_2;
             base++;
             FlushCache(0);
             sceDmaSync(dmaGif, 0, 0);

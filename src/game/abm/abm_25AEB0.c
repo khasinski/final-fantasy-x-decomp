@@ -1,5 +1,10 @@
 /* tu_283 0x25aeb0-0x260a70: low; unk_25AEB0 (config/tu_map.tsv) */
+/* Windows and drawing of the Sphere Grid screen. The first part keeps the screen's 12 menu windows: cursor and
+ * scrolling from the pad, lists and help lines. The rest draws one frame for eiAbmDraw in ei_260A70.c: background
+ * grid, map markers, nodes, board model, links, node halos, the pulsing ring at the current character, fade,
+ * character panel, rings and name labels, then the windows on top. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/menu_sound.h"
 #include "ffx/dma_channel.h"
 #include "ffx/oef2_range.h"
@@ -96,7 +101,7 @@ AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg)
     AbmMenuEntry *e;
 
     if (w->entryCount >= ABM_MENU_CAPACITY) {
-        printf(g_AbmapMenuPrimOverErrMsg, 64);
+        printf(g_AbmapMenuPrimOverErrMsg, ABM_MENU_CAPACITY);
         func_002EA328(0);
     } else {
         e = &w->entries[w->entryCount++];
@@ -327,7 +332,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-        abmap_packet_add_gs_reg(sc, 0x40);
+        abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         curY += (w->scrollProgress >> 3) - 20;
         for (i = 0; i < (s16)w->rows + 1; i++, curY += 20, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
@@ -345,7 +350,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-        abmap_packet_add_gs_reg(sc, 0x40);
+        abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         curY -= (w->scrollProgress >> 3);
         for (i = 0; i < (s16)w->rows + 1; i++, curY += 20, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
@@ -370,7 +375,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)(w->bounds.y + dy) << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-            abmap_packet_add_gs_reg(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
             for (i = 0; i < total; i++, idx++, sub++) {
                 w->drawEntry(w, sub, idx, baseX, curY);
                 curY += 20;
@@ -380,7 +385,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-            abmap_packet_add_gs_reg(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         }
         idx = top;
         sub = &w->entries[idx];
@@ -405,7 +410,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + dy - 1) << 48);
 
-            abmap_packet_add_gs_reg(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
             for (i = 0; i < total; i++, idx++, sub++) {
                 w->drawEntry(w, sub, idx, baseX, curY);
                 curY += 20;
@@ -415,7 +420,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-            abmap_packet_add_gs_reg(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         }
         idx = top;
         sub = &w->entries[idx];
@@ -631,9 +636,9 @@ void AbmapDrawMap(void)
     lo[0] = 1728.0f; lo[1] = 1792.0f; lo[2] = lo[3] = z;
     hi[0] = 2368.0f; hi[1] = 2304.0f; hi[2] = hi[3] = z;
     abmap_alloc_gif_buffers();
-    abmap_send_gs_reg(0x31000108, 0x4E);
-    abmap_send_gs_reg(0x3000D, 0x47);
-    abmap_send_gs_reg(0x8000000044, 0x42);
+    abmap_send_gs_reg(0x31000108, GS_REG_ZBUF_1);
+    abmap_send_gs_reg(0x3000D, GS_REG_TEST_1);
+    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
     for (; n-- != 0; ent++) {
         tex = g_AbmapMapTexTable[ent->sizeIndex];
         shape = tex + *(s16 *)(tex + 0x10);
@@ -711,7 +716,7 @@ void AbmapDrawMap(void)
         uv[2][0] = uv[0][0];
         uv[2][1] = uv[3][1];
         pkt->tex0 = *(s64 *)(shape + 0x10);
-        pkt->tex0Reg = 6;
+        pkt->tex0Reg = GS_REG_TEX0_1;
         VU0_ABM_FTOI4_XY_SRC_FIRST(&pkt->v[0].x, v[0]);
         pkt->v[0].z = 0x3000;
         pkt->v[0].f = 0x8000;
@@ -1492,9 +1497,9 @@ void AbmapDrawLinks(void)
     ent = base->links;
     MMI_ABM_SPLAT_V(fac, t);
     w->lit.outerZ = 0x3000;
-    abmap_send_gs_reg(0x31000108, 0x4E);
-    abmap_send_gs_reg(0x30000, 0x47);
-    abmap_send_gs_reg(0x8000000044, 0x42);
+    abmap_send_gs_reg(0x31000108, GS_REG_ZBUF_1);
+    abmap_send_gs_reg(0x30000, GS_REG_TEST_1);
+    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
     w->lit.unvisited[0].w[0] = w->lit.unvisited[0].w[1] = 0x80131313;
     w->lit.unvisited[0].w[2] = w->lit.unvisited[0].w[3] = 0x80181818;
     w->lit.unvisited[1].w[0] = 0x80090909;
@@ -1643,10 +1648,10 @@ void AbmapDrawGridCells(void)
     tex += *(s16 *)(tex + 0x10);
     col[0] = col[1] = col[2] = col[3] = 0x40;
     abmap_alloc_gif_buffers();
-    abmap_send_gs_reg(0x31000108, 0x4E);
-    abmap_send_gs_reg(0x70000, 0x47);
-    abmap_send_gs_reg(0x8000000044, 0x42);
-    abmap_send_gs_reg(*(s64 *)(tex + 0x10), 6);
+    abmap_send_gs_reg(0x31000108, GS_REG_ZBUF_1);
+    abmap_send_gs_reg(0x70000, GS_REG_TEST_1);
+    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
+    abmap_send_gs_reg(*(s64 *)(tex + 0x10), GS_REG_TEX0_1);
     row = lpamng->gridVertices;
     for (i = 0; i < 17; i++, row += 21) {
         v = row;
@@ -1743,10 +1748,10 @@ void AbmapDrawGridMarks(void)
     st[4][2] = st[5][2] = st[6][2] = st[7][2] = 1.0f;
     st[4][3] = st[5][3] = st[6][3] = st[7][3] = 0.0f;
     abmap_alloc_gif_buffers();
-    abmap_send_gs_reg(0x131000108, 0x4E);
-    abmap_send_gs_reg(0x70000, 0x47);
-    abmap_send_gs_reg(0x8000000068, 0x42);
-    abmap_send_gs_reg(*(s64 *)(tex + 0x10), 6);
+    abmap_send_gs_reg(0x131000108, GS_REG_ZBUF_1);
+    abmap_send_gs_reg(0x70000, GS_REG_TEST_1);
+    abmap_send_gs_reg(0x8000000068, GS_REG_ALPHA_1);
+    abmap_send_gs_reg(*(s64 *)(tex + 0x10), GS_REG_TEX0_1);
     row = lpamng->gridVertices;
     for (i = 0; i < 17; i++, row += 21) {
         v = row;
@@ -1969,7 +1974,7 @@ void abmap_draw_chr_rings_and_labels(void)
     pp = pos;
     n = 7;
     i = 0;
-    abmap_send_gs_reg(0x8000000044, 0x42);
+    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
     for (; n != 0; pp++, e++, i++, n--) {
         if (e->radius > 0.0f && pp->valid != 0) {
             Pkt25F898 *p;
@@ -2075,7 +2080,7 @@ void AbmapDrawChrFace(int x, int y)
     int off;
     u8 *p;
 
-    abmap_packet_add_gs_reg(0x44, 0x42);
+    abmap_packet_add_gs_reg(0x44, GS_REG_ALPHA_1);
     mode = lpamng->portraitSlideMode;
     if (mode == 1) {
         off = (lpamng->portraitSlideStep * 0x5B) / 4 - 0x50;
@@ -2087,14 +2092,14 @@ void AbmapDrawChrFace(int x, int y)
             int x1 = (x + 0x5C < 0x200) ? (x + 0x5C) : 0x1FF;
             u64 sc = (u64)x0 | ((u64)x1 << 16) | ((u64)y << 32) | ((u64)(y + 0x61) << 48);
 
-            abmap_packet_add_gs_reg(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
             p = g_pppPacketPtr;
             g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
             op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
             p = g_pppPacketPtr;
             g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
             op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
-            abmap_packet_add_gs_reg(g_GsEnvScissorEntry, 0x40);
+            abmap_packet_add_gs_reg(g_GsEnvScissorEntry, GS_REG_SCISSOR_1);
             return;
         }
     } else if (mode == 2) {
@@ -2189,9 +2194,9 @@ void abmap_send_zbuf_packet(void)
     p->giftag = 0x2000000000008001UL;
     p->regs = 0xEE;
     p->zbuf_data = 0x131000108UL;
-    p->zbuf_reg = 0x4E;
+    p->zbuf_reg = GS_REG_ZBUF_1;
     p->test_data = 0;
-    p->test_reg = 0x47;
+    p->test_reg = GS_REG_TEST_1;
     op_packet_add_wot((OpChain10 *)p, 4, 1, 0);
 }
 
@@ -2213,9 +2218,9 @@ void abmap_push_zbuf_packet(void)
     p->giftag = 0x2000000000008001UL;
     p->regs = 0xEE;
     p->zbuf_data = 0x131000108UL;
-    p->zbuf_reg = 0x4E;
+    p->zbuf_reg = GS_REG_ZBUF_1;
     p->test_data = 0x30000;
-    p->test_reg = 0x47;
+    p->test_reg = GS_REG_TEST_1;
     op_packet_add_ot_after_ppp(p, 4, 1, 0);
 }
 
@@ -2232,11 +2237,11 @@ void AbmapDrawGridTexture(int a, int b)
     p[0] = 0x6023400000008001;
     p[1] = 0x55EEEE;
     p[2] = 0x31000108;
-    p[3] = 0x4E;
+    p[3] = GS_REG_ZBUF_1;
     p[4] = 0x30000;
-    p[5] = 0x47;
+    p[5] = GS_REG_TEST_1;
     p[6] = 0x44;
-    p[7] = 0x42;
+    p[7] = GS_REG_ALPHA_1;
     p[8] = (s64)a << 24;
     p[9] = 1;
     w[20] = 0x7000;

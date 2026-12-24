@@ -1,4 +1,8 @@
 /* tu_154 0x197cf8-0x198860: low; rcbgPSim (config/tu_map.tsv) */
+/* Mass-spring simulation of a model: every vertex is a particle and every edge a spring. Groups of vertices can be
+ * nailed to up to two movable anchors; damping, gravity and wind are optional. Each step writes the particle
+ * positions back into the model. The particle program pppDrawMdlPSim in pppYanagi.c creates and steps it, and
+ * ms_1D8C28.c moves the two anchors in a battle. The gravity passed in is replaced by a fixed vector. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -89,7 +93,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
 
     p = rcbgModelGetPrimHeader(model, 0);
     while (p->type != -1) {
-        if (p->type < 4) {
+        if (p->type < OMD_G4) {
             n_edges += p->count * 3;
         } else {
             n_edges += p->count * 4;
@@ -102,7 +106,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
     p = rcbgModelGetPrimHeader(model, 0);
     while (p->type != -1) {
         u8 *q = (u8 *)(p + 1);
-        if (p->type < 4) {
+        if (p->type < OMD_G4) {
             for (i = 0; i < p->count; i++) {
                 GuidePoly *poly = (GuidePoly *)q;
                 dst->a = poly->v[0];

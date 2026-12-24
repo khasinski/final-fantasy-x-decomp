@@ -1,3 +1,7 @@
+/* Effect 09291 (Hundred Thorns, Staccato): Six hit particles strike every target at random points around it, 8 to 11
+ * frames apart; each one only plays the hit motion. They start 92 frames after the start of the effect, or 84 for
+ * targets farther than 100 units from the caster. The damage of all targets is applied once, when all particles are
+ * over. Also used by 09703 (Thrashing). */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"

@@ -1,5 +1,10 @@
 /* tu_101 0x157798-0x15a560: low; ~movie (config/tu_map.tsv) */
+/* Control of movie playback. It starts a movie by number, by file name or from memory, and handles the end, the stop
+ * and the release of its work area. One update per frame, called from the main loop, runs the playback task; a second
+ * call draws the picture of a movie decoded in memory. The numbered native functions are the movie commands of the
+ * event scripts: start, wait, frame number, close and sound mode. */
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"
@@ -306,12 +311,12 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
         p[0].q = 0;
         p[0].w.w0 = 0x1000000E;
         SET_AD(p[1], 0x1000000000000006UL, 0xE);
-        SET_AD(p[2], 0, 0x3F);
-        SET_AD(p[3], tex0, 6);
-        SET_AD(p[4], ((u64)g_MovieDebugDrawAlphaFix << 32) | 0x64, 0x42);
-        SET_AD(p[5], 0x20403, 0x47);
+        SET_AD(p[2], 0, GS_REG_TEXFLUSH);
+        SET_AD(p[3], tex0, GS_REG_TEX0_1);
+        SET_AD(p[4], ((u64)g_MovieDebugDrawAlphaFix << 32) | 0x64, GS_REG_ALPHA_1);
+        SET_AD(p[5], 0x20403, GS_REG_TEST_1);
         SET_AD(p[6], 1, 0x49);
-        SET_AD(p[7], 0x60, 0x14);
+        SET_AD(p[7], 0x60, GS_REG_TEX1_1);
         SET_AD(p[8], 0x60AB400000008001UL, 0x413413);
         SET_UV(p[9], 1, 1);
         SET_W4(p[10], 0x80, 0x80, 0x80, 0x80);
@@ -333,9 +338,9 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
         p[0].q = 0;
         p[0].w.w0 = 0x1000000B;
         SET_AD(p[1], 0x1000000000000003UL, 0xE);
-        SET_AD(p[2], 0, 0x3F);
-        SET_AD(p[3], SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0), 6);
-        SET_AD(p[4], 0x60, 0x14);
+        SET_AD(p[2], 0, GS_REG_TEXFLUSH);
+        SET_AD(p[3], SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0), GS_REG_TEX0_1);
+        SET_AD(p[4], 0x60, GS_REG_TEX1_1);
         SET_AD(p[5], 0x608B400000008001UL, 0x413413);
         SET_UV(p[6], 1, 1);
         SET_W4(p[7], 0x80, 0x80, 0x80, 0x80);
@@ -362,9 +367,9 @@ void MovieBuildFramePacket(MovGifQword *p, u32 tbp0, int x, int y, int w, int h,
     p[0].q = 0;
     p[0].w.w0 = 0x1000000B;
     SET_AD(p[1], 0x1000000000000003UL, 0xE);
-    SET_AD(p[2], 0, 0x3F);
-    SET_AD(p[3], SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0), 6);
-    SET_AD(p[4], 0x60, 0x14);
+    SET_AD(p[2], 0, GS_REG_TEXFLUSH);
+    SET_AD(p[3], SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0), GS_REG_TEX0_1);
+    SET_AD(p[4], 0x60, GS_REG_TEX1_1);
     SET_AD(p[5], 0x608B400000008001UL, 0x413413);
 
     x += 0x800;
@@ -674,20 +679,20 @@ int Native_b004_MovieClose_Poll(void)
             if (g_MovieSavedRenderStatus & 0x1000000) {
                 yiRenderEnable(0x1000000);
             }
-            return 1;
+            return ATEL_POLL_DONE;
         }
         return 0;
     case 2:
         if (g_MovieMemWorkAlloc == 0) {
-            return 1;
+            return ATEL_POLL_DONE;
         }
         if (g_MovieMemDataAlloc == 0) {
-            return 1;
+            return ATEL_POLL_DONE;
         }
         MovieStopMemMovie();
         break;
     }
-    return 1;
+    return ATEL_POLL_DONE;
 }
 
 void mpegstrendsub(void *, int);
@@ -786,7 +791,7 @@ void Native_b008_DebugPrint(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_b008_DebugPrint_Poll(Actor *a, AtelOpState *op) {
-    return TkSndIsRead_thunk() ? 0 : 5;
+    return TkSndIsRead_thunk() ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 extern char g_MovieAssertPictureFlgZero[];
@@ -1053,7 +1058,7 @@ void Native_b000_MovieStart(Actor *a, int *out, ScriptCtx *ctx)
 }
 
 int Native_b000_MovieStart_Poll(void) {
-    return TkSndIsRead_thunk() ? 0 : 5;
+    return TkSndIsRead_thunk() ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_b000_MovieStart_Result(int a, int *b) {
@@ -1069,14 +1074,14 @@ int Native_b009_MovieCameraWait_Poll(void)
     u32 f;
 
     if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     f = g_MovieWork->w505C0;
     if (f & 0x8000) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     if (!(f & 0x100)) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     if (f & 0x200) {
         MovieClearFlags(0x100);
@@ -1280,9 +1285,9 @@ void Native_b00b_MovieDestroyWait(void) {
 
 int Native_b00b_MovieDestroyWait_Poll(void) {
     if (g_MovieWorkBase == 0) {
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
-    return (g_MovieWork->w505C0 & 0x1000) ? 5 : 0;
+    return (g_MovieWork->w505C0 & 0x1000) ? ATEL_POLL_DONE | ATEL_POLL_CONTINUE : 0;
 }
 
 int Native_b00b_MovieDestroyWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
@@ -1301,7 +1306,7 @@ int Native_b001_MovieWait_Poll(int a, int *p)
     switch (g_MovieMode) {
     case 1:
         if (g_MovieWorkBase == 0) {
-            return 5;
+            return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
         if (*p == 0) {
             if (g_MovieWork->w505C0 & 0x8000) {
@@ -1318,10 +1323,10 @@ int Native_b001_MovieWait_Poll(int a, int *p)
         if (g_MovieSavedRenderStatus & 0x1000000) {
             yiRenderEnable(0x1000000);
         }
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     case 2:
         if (g_MovieMemWorkAlloc == 0) {
-            return 5;
+            return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
         f = ((MovieWork *)g_MovieMemWork)->flags;
         if (f & 0x80) {
@@ -1329,11 +1334,11 @@ int Native_b001_MovieWait_Poll(int a, int *p)
         }
         if (f & 0x2000) {
             MovieStopMemMovie();
-            return 5;
+            return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
         return 0;
     }
-    return 5;
+    return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_b001_MovieWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)

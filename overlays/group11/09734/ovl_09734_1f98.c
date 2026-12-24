@@ -1,3 +1,7 @@
+/* Effect 09734 (Candle of Life): init of the scene. It loads the character model 0x3015, which Doom (09232) also
+ * uses, picks the first target and finds out whether the Doom status will hit it. A list of seven timed entries
+ * follows: darker screen, two particle parts, the model near the target and its fade out, and a particle on the
+ * target if Doom hits. If it misses, the result is applied at frame 138. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 
@@ -76,7 +80,7 @@ int candle_effect_setup(int effect_id)
     doom_compute_anchor_pos(g_reaper_pos, g_target_chr);
     MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &added_status2, 0, 0, 0);
     {
-        int f = (added_status2 >> 14) & 1;
+        int f = (added_status2 >> BTL_ST2_DOOM) & 1;
         g_doom_inflicted = f;
     }
     timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, 7);

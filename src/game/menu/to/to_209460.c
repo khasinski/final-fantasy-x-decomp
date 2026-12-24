@@ -1,4 +1,8 @@
 /* tu_231 0x209460-0x20cc98: low; ~TOSetExeWindowArea (config/tu_map.tsv) */
+/* Core of the TO message and window system. It loads the fonts, textures, tables and layout data at boot and sets the
+ * language. Eight message windows, each a frame with a text and a choice or number input, are updated and drawn from
+ * the main loop and, by separate functions, from the menu; the main loop version also draws the battle windows. The
+ * last part reloads the language files from disc when the text switches between Japanese and English. */
 #include "common.h"
 #include "ffx/menu_work_addr.h"
 #include "ffx/menu_queue.h"

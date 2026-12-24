@@ -1,3 +1,7 @@
+/* Effect 09089: tear and water ripples of an event scene with Tidus and Yuna; its log strings call them s1_tear and
+ * s1_hamon. This init loads the particles and sets up four timed lists: two tears on a bone of Yuna, one ripple at a
+ * fixed place, and ripples under both characters. spring_effect_draw starts and stops the lists by the effect flags 0
+ * to 4 of the event script; flag 3 ends the effect. */
 #include "p8_particle_setup.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09089
  * .text: 0x01B01858..0x01B019F4 (1 function).

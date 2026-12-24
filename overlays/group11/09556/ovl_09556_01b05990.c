@@ -1,3 +1,7 @@
+/* Effect 09556 (Razzia): the scene task, run every tick by the Ego task queue. The background darkens while the
+ * caster plays the attack motions; two bones of the caster glow. Then the bones leave trails of sprites, a ring
+ * appears around the caster and two slash arcs run to the first target, where a hit particle and a sound start and
+ * the damage is applied. A flying target also gets an arc and a hit on the ground below. */
 #include "razzia.h"
 #include "ego_objects.h"
 #include "p8_particle_setup.h"

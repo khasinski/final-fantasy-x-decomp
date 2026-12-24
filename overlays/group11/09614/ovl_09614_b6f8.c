@@ -49,11 +49,9 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
     EgoVec *eye = &g_scene_vecs_tail[9];
     EgoChr *caster = &g_target_ego_chr;
     ColorTransition *flash = &g_camera_flash;
-    SceneTranslation *eyePoint = &g_offset_positions[2];
     EgoStdMat *eyeMat = &g_scene_mats[7];
     SceneTranslation *blurPoint = &g_offset_positions[1];
-    /* DEBT(REG): without the pin the address of the message blocks gets $23 and work $fp, nothing else changes. */
-    register CameraWork *work __asm__("$23") = call->context;
+    CameraWork *work = call->context;
     EgoCam *cam = &g_ego_cam;
     BlurNode *blur = &g_camera_blur;
     EgoStdMat *casterMat = &g_scene_mats[3];
@@ -67,6 +65,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
     case 150: {
         EgoVec *casterPosition = &g_scene_vecs_tail[0];
         EgoIVec *casterAngles = &g_scene_rots[0];
+        SceneTranslation *eyePoint = &g_offset_positions[2];
         s32 count;
         s32 i;
         u8 *id;

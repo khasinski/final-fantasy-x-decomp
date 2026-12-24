@@ -1,4 +1,6 @@
-/* Electrocute, effect 0x4029. */
+/* Effect 09251 (Electrocute): the caster moves up to the target and shocks it. The scene task attaches particles to
+ * two bones of the caster, darkens the scene, plays the particles at the target and deals the damage to all targets.
+ * After that it restores the light, moves the caster back to its battle position and ends itself. */
 #include "electrocute.h"
 #include "../transform_copy.h"
 #include "ovl_resident.h"

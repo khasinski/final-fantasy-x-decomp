@@ -1,3 +1,4 @@
+#include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "p3_overlay.h"
 #include "opus_draw_packet.h"
@@ -47,9 +48,9 @@ void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *
     pkt->d30 = sub->data.draw.color.channel[3];
     pkt->d38 = 0x3B;
     pkt->d40 = 5;
-    pkt->d48 = 8;
+    pkt->d48 = GS_REG_CLAMP_1;
     pkt->d20 = 0x7000D;
-    pkt->d28 = 0x47;
+    pkt->d28 = GS_REG_TEST_1;
     p = ed->part;
     q = pkt->quad;
     zval = 0xFFFFFF;
@@ -66,9 +67,9 @@ void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *
     px = pos[0];
     py = pos[1];
     pkt->w64 = sub->data.draw.mode.alpha.high;
-    pkt->w68 = 0x42;
+    pkt->w68 = GS_REG_ALPHA_1;
     pkt->d50 = 0x264A21A00LL;
-    pkt->d58 = 6;
+    pkt->d58 = GS_REG_TEX0_1;
     {
         int i = 0x73F;
         int paused = th->updatesPaused;

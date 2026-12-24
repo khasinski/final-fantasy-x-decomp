@@ -1,3 +1,6 @@
+/* Effect 09572 (Broken shell.): the caster loses its shell, which is part 1 of its model. While the caster plays its
+ * motion, particles appear around its bone 235, more and more often. At frame 100 a larger burst starts there and the
+ * shell fades out within 20 frames and is then hidden. A chain of RCEF tasks without damage; no target is touched. */
 /* EE Battle-Effect Overlay: group 0x11, file 09572 (group_index 528)
  * Load base: 0x01B00000, .text: 0x01B00580..0x01B00CB8
  *

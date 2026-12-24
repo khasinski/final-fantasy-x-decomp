@@ -1,4 +1,8 @@
 /* tu_096 0x153ea0-0x1543e0: low; ~Ms (config/tu_map.tsv) */
+/* Hands out cameras to ATEL scripts. It keeps one camera handle for each of four kinds and three cameras, asks
+ * ms_1A56F8.c for it on first use and stores it in the work area of the script actor. Kinds 2 and 3 are the battle
+ * cameras; one call frees them all. The camera script functions in battle_1543E0.c, battle_155930.c, battle_1561A0.c
+ * and ms_1570A0.c use it to find their camera. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

@@ -1,3 +1,7 @@
+/* Effect 09336: one particle at a fixed place of the map, not tied to a character; its log texts call it s1_elec. No
+ * battle command uses it, the event script controls it with two flags: while flag 0 is set the timeline runs, which
+ * starts the particle at frame 200 and restarts it whenever it is over, and flag 1 closes the timeline and ends the
+ * effect. */
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09336
  * Load base: 0x01B00000, .text: 0x01B007D8..0x01B01154

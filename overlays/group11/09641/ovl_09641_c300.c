@@ -1,4 +1,7 @@
-/* Group 11 effect 09641 (Aerospark under water): the target, the hits of the sparks, their light and sound. */
+/* Effect 09641 (Aerospark under water): the task that directs the scene. The caster, hidden at first, comes to the
+ * first target, plays two motions and gets particles and sounds on its bones. Then the picture blurs and the dark
+ * background turns normal again; at the end both characters are restored. Beware: here and in the camera task of
+ * ovl_09641_b828.c, "target" is the caster and "caster" is the first target. */
 #include "../../ego_scene_calls.h"
 #include "aerospark_uw_work.h"
 #include "ovl_resident.h"

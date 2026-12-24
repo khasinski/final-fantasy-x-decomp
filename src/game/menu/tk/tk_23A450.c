@@ -1,4 +1,8 @@
 /* tu_264 0x23a450-0x23c658: medium; ~Tk (config/tu_map.tsv) */
+/* Item shop screen (menu 0xD, opened in menu mode 0x20000 with the shop number). A state machine reads the price and
+ * stock tables from the disc, runs the buy / sell / exit choice, the two item lists and the quantity window, and then
+ * moves the items and the gil in the save data. A purchase stops at 99 of an item or when the gil runs out. The
+ * layout positions and colours come from the TkMn2 sequence data. */
 #include "common.h"
 #include "ffx/menu_transition.h"
 #include "ffx/menu_aeon.h"

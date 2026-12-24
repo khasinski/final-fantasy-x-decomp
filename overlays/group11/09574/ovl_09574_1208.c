@@ -1,3 +1,7 @@
+/* Effect 09574 (Blaster, the version that can petrify): init of the scene. It loads the particles and picks one of
+ * two equal timelines by the motion of the caster. At frame 22 a particle and a sound start at the caster; at frame
+ * 52 the damage is applied to the first target, and a hit particle appears there only if the attack turns it to
+ * stone. 09575 is the twin for instant death and shares most of the code. */
 #include "ffx/oef2.h"
 #include "particle_runtime.h"
 

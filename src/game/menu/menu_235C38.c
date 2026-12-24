@@ -1,4 +1,8 @@
 /* tu_261 0x235c38-0x2362b8: low; unk_235C38 (config/tu_map.tsv) */
+/* Control of the question windows of the menu: a message with two answers. Up and down switch the answer, confirm
+ * takes it, cancel refuses, and it starts on the second answer; without answers it only waits for a button or is done
+ * at once. The file has two versions: a complete window (open, control, draw, close) that no other source file opens,
+ * and the control function of the yes/no window of to_2362B8.c, used by shops and other screens. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"
@@ -7,6 +11,22 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/op_pad.h"
+#include "ffx/menu_sound.h"
+
+/* Task.state of the two yes/no windows */
+enum {
+    YES_NO_OPEN = 0,
+    YES_NO_CHOOSE = 1,
+    YES_NO_WAIT_BUTTON = 2, /* a message without a question */
+    YES_NO_NO_WAIT = 3, /* the same, nobody has to press a button */
+    YES_NO_ANSWER = 4,
+    YES_NO_ANSWERED = 5,
+    YES_NO_CANCEL = 6, /* counts as no */
+    YES_NO_CANCELLED = 7
+};
+
+/* Task.selection of the yes/no windows */
+enum { ANSWER_YES = 0, ANSWER_NO = 1 };
 
 /* One step of the window. A step that goes on at once calls the function again; the compiler makes a jump of it. */
 static inline void MenuAskYesNo_Step(Task *window, int step, int trig, int held)
@@ -14,57 +34,57 @@ static inline void MenuAskYesNo_Step(Task *window, int step, int trig, int held)
     s32 *state = &window->state;
 
     switch (step) {
-    case 0:
-        window->selection = 1;
+    case YES_NO_OPEN:
+        window->selection = ANSWER_NO;
         window->selectionStep = 0;
         if (window->data.prompt.first != 0) {
-            *state = 1;
+            *state = YES_NO_CHOOSE;
         } else if (window->data.prompt.waitForInput == 1) {
-            *state = 2;
+            *state = YES_NO_WAIT_BUTTON;
         } else {
-            *state = 3;
+            *state = YES_NO_NO_WAIT;
         }
         return;
-    case 1:
+    case YES_NO_CHOOSE:
         if (trig & OP_PAD_CIRCLE) {
-            PLAY_SE(0x80000001);
-            MenuAskYesNo_Step(window, 4, trig, held);
+            PLAY_SE(MENU_SE_CURSOR);
+            MenuAskYesNo_Step(window, YES_NO_ANSWER, trig, held);
             return;
         }
         if (trig & OP_PAD_CROSS) {
-            PLAY_SE(0x80000004);
-            MenuAskYesNo_Step(window, 6, trig, held);
+            PLAY_SE(MENU_SE_CANCEL);
+            MenuAskYesNo_Step(window, YES_NO_CANCEL, trig, held);
             return;
         }
         if (held & (OP_PAD_UP | OP_PAD_DOWN)) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
             window->selection = window->selection == 0;
         }
         return;
-    case 2:
+    case YES_NO_WAIT_BUTTON:
         if (trig == 0) {
             return;
         }
         if (window->playSound != 0) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
         }
-    case 3:
-        *state = 4;
+    case YES_NO_NO_WAIT:
+        *state = YES_NO_ANSWER;
         return;
-    case 4:
+    case YES_NO_ANSWER:
         window->selectionStep = 1;
         window->results[0] = window->selection;
-        *state = 5;
-        MenuAskYesNo_Step(window, 5, trig, held);
+        *state = YES_NO_ANSWERED;
+        MenuAskYesNo_Step(window, YES_NO_ANSWERED, trig, held);
         return;
-    case 6:
+    case YES_NO_CANCEL:
         window->results[0] = (window->selectionStep = 1);
-        window->selection = 1;
-        *state = 7;
-        MenuAskYesNo_Step(window, 7, trig, held);
+        window->selection = ANSWER_NO;
+        *state = YES_NO_CANCELLED;
+        MenuAskYesNo_Step(window, YES_NO_CANCELLED, trig, held);
         return;
-    case 5:
-    case 7:
+    case YES_NO_ANSWERED:
+    case YES_NO_CANCELLED:
     default:
         return;
     }
@@ -119,12 +139,12 @@ void TkMenuDrawAskYesNoWindow(Task *window)
             s32 choiceY = textBottom + 8;
 
             TkMenuDrawEasyMes1612(window->data.prompt.first, choiceX, choiceY);
-            if (window->selection == 0) {
+            if (window->selection == ANSWER_YES) {
                 TkMenuDrawSp30(choiceX, choiceY, choiceWidth);
             }
             choiceY = textBottom + 0x17;
             TkMenuDrawEasyMes1612(window->data.prompt.second, choiceX, choiceY);
-            if (window->selection != 0) {
+            if (window->selection != ANSWER_YES) {
                 TkMenuDrawSp30(choiceX, choiceY, choiceWidth);
             }
         }
@@ -182,59 +202,59 @@ static inline void MenuYesNo_Step(Task *window, int step, int trig, int held)
     s32 *state = &window->state;
 
     switch (step) {
-    case 0:
-        window->selection = 1;
+    case YES_NO_OPEN:
+        window->selection = ANSWER_NO;
         window->selectionStep = 0;
         if (window->data.prompt.first != 0) {
-            *state = 1;
+            *state = YES_NO_CHOOSE;
         } else if (window->data.prompt.waitForInput == 1) {
-            *state = 2;
+            *state = YES_NO_WAIT_BUTTON;
         } else {
-            *state = 3;
+            *state = YES_NO_NO_WAIT;
         }
         return;
-    case 1:
+    case YES_NO_CHOOSE:
         if (trig & OP_PAD_CIRCLE) {
             if (window->playSound != 0) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
             }
-            MenuYesNo_Step(window, 4, trig, held);
+            MenuYesNo_Step(window, YES_NO_ANSWER, trig, held);
             return;
         }
         if (trig & OP_PAD_CROSS) {
-            PLAY_SE(0x80000004);
-            MenuYesNo_Step(window, 6, trig, held);
+            PLAY_SE(MENU_SE_CANCEL);
+            MenuYesNo_Step(window, YES_NO_CANCEL, trig, held);
             return;
         }
         if (held & (OP_PAD_UP | OP_PAD_DOWN)) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
             window->selection = window->selection == 0;
         }
         return;
-    case 2:
+    case YES_NO_WAIT_BUTTON:
         if (trig == 0) {
             return;
         }
-        PLAY_SE(0x80000001);
-        *state = 4;
+        PLAY_SE(MENU_SE_CURSOR);
+        *state = YES_NO_ANSWER;
         return;
-    case 3:
-        *state = 4;
+    case YES_NO_NO_WAIT:
+        *state = YES_NO_ANSWER;
         return;
-    case 4:
+    case YES_NO_ANSWER:
         window->selectionStep = 1;
         window->results[0] = window->selection;
-        *state = 5;
-        MenuYesNo_Step(window, 5, trig, held);
+        *state = YES_NO_ANSWERED;
+        MenuYesNo_Step(window, YES_NO_ANSWERED, trig, held);
         return;
-    case 6:
-        window->results[0] = 1;
+    case YES_NO_CANCEL:
+        window->results[0] = ANSWER_NO;
         window->selectionStep = -1;
-        *state = 7;
-        MenuYesNo_Step(window, 7, trig, held);
+        *state = YES_NO_CANCELLED;
+        MenuYesNo_Step(window, YES_NO_CANCELLED, trig, held);
         return;
-    case 5:
-    case 7:
+    case YES_NO_ANSWERED:
+    case YES_NO_CANCELLED:
     default:
         return;
     }

@@ -1,5 +1,8 @@
 /* tu_303 0x27bc40-0x27ed88: low; unk_27BC40 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Three groups of particle callbacks. Two draw a model with a scrolling texture; when the object loops, the texture
+ * keeps its position and only its speed is cleared. One builds a scaled and shifted screen matrix. Two are emitters
+ * of animated 2D shapes: FieldSpd moves all particles of the same age with the speed recorded from the key, while
+ * FieldGlobal gives its particles a world position and direction at birth: they no longer follow the effect. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/model_draw.h"
@@ -379,7 +382,7 @@ void pppDrawShapeFieldSpdDraw(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == PPP_STOP_NONE) {
         pppDrawShapeFieldSpdEmit(o, k, ctx);
     }
     pppDrawShapeFieldSpdRender(o, k, ctx, s);
@@ -739,7 +742,7 @@ void pppDrawShapeFieldGlobalDraw(ScriptWork *o, ParticleAccelKey *k, T6_PrEnt *c
         }
         s->done = 1;
     }
-    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == PPP_STOP_NONE) {
         pppDrawShapeFieldGlobalEmit(o, k, ctx);
     }
     pppDrawShapeFieldGlobalRender(o, k, ctx, s);

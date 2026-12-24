@@ -1,3 +1,7 @@
+/* Effect 09229 (Earthquake): Per-frame update that draws and ends the scene. First it draws the debris that
+ * ovl_09229_0f70.c emits at a bone of the caster. Then three particles start, the screen shakes and blurs, and all
+ * targets are thrown up and down; when they are set back, the damage is applied. ovl_09229_0f70.c also plays the
+ * caster's three motions. */
 #include "ffx/particle_step.h"
 #include "scene.h"
 

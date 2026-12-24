@@ -1,3 +1,7 @@
+/* Effect 09108 (Threaten, underwater): start of the scene; the caster's motion begins here. If the command will give
+ * the target the Threaten status, threaten_uw_main_task draws the target with a blue glow, shakes it from side to
+ * side and applies the result; otherwise only the result is applied. Same scene as 09096, whose glow and shake code
+ * it uses, but without the voice line. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "externs.h"

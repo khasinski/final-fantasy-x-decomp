@@ -1,3 +1,7 @@
+/* Effect 09387 (Death 6067): the scene task, run once per frame, in which the dying caster disappears. The map is
+ * dimmed; two particles with sounds start one after the other at bone 1 of the caster, each with its own motion of
+ * the caster. Then the caster sinks, a third particle starts on the ground, the map gets bright again and the caster
+ * fades to transparent. */
 #include "ego_objects.h"
 #include "ego_tgts.h"
 

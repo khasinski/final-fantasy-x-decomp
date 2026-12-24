@@ -1,3 +1,7 @@
+/* Effect 09706: draws the title logo of the game as a particle that always faces the camera; its textures hold the
+ * logo drawing and the lettering INTERNATIONAL. Atel effect flag 0 installs the draw callback, flag 1 removes it and
+ * ends the effect. The callback saves two areas of video memory, loads the logo textures, draws and puts the saved
+ * areas back. No battle command uses this effect. */
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "ovl_resident.h"

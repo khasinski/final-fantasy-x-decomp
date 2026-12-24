@@ -1,4 +1,8 @@
 /* tu_271 0x249328-0x249928: low; ~Tk (config/tu_map.tsv) */
+/* Text access for the menu screens. Each text table (main, item, save, equipment, config, status, aeon and others)
+ * has one small function for its labels and one for its help lines, through MsMenuGetText and MsMenuGetHelp. The
+ * hiragana setting of the save data selects the text variant. The last three functions return the help and name of a
+ * key item and the name of a player command. */
 #include "common.h"
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/particle_entry.h"

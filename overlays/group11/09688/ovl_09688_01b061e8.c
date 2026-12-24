@@ -1,3 +1,7 @@
+/* Effect 09688 (Element, Attack, Status and Aurochs Reels, underwater): the scene task of the overdrive. It runs the
+ * reel window script, asks the battle code for the target groups of the result, and plays one attack script per
+ * group. In these the thrown ball is drawn from the model of the caster's weapon. Also used by 09736, 09738, 09740
+ * and 09742, the versions for other languages. */
 #include "p8_motion.h"
 #include "scene.h"
 

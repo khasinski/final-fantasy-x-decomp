@@ -1,3 +1,7 @@
+/* Effect 09549: event scene with a spinning ball; its log strings name the parts spinball, ballup and bubble. This
+ * init loads the particles and sets up two timed lists. Effect flag 0 of the event script runs the spinball
+ * particles, flag 1 the ballup particles and bubbles, six new ones per frame around the actor bound to id 20. Flag 2
+ * ends both lists, loads other textures and ends the effect. */
 /* 09549: start of a blitzball match. Start of the effect and the bubbles around the first monster. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"

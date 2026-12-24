@@ -1,4 +1,8 @@
 /* tu_195 0x1c8c80-0x1ccc10: low; ~Ms (config/tu_map.tsv) */
+/* Main loop of the battle. MsBattleProcess, called by the main loop in sg_11A538.c for every game frame, counts CTB
+ * down, gives the next character its turn, starts queued commands, ends finished ones and leads through victory,
+ * defeat or escape to the end of the battle. The rest chooses targets for commands, builds the forced commands of
+ * Berserk, Confuse, Provoke and Doom, and handles Mimic; memory clear and fill helpers are at the end. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

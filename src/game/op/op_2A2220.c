@@ -1,5 +1,9 @@
 /* tu_320 0x2a2220-0x2a43d8: medium; ~opu_rgba_en (config/tu_map.tsv) */
-/* OP character shading, texture transfers and palette animation. */
+/* Commands of the effect script interpreter (Opus) for color, light, textures and the screen. They set the shade
+ * color and alpha of a character and its weapons, change and restore the scene lights, load textures and palettes,
+ * start a blur, copy the frame buffer and fill the Z buffer. The HSV functions shift the hue, saturation and value of
+ * a character's palettes; yi_18B680.c uses them for map palettes too. */
+#include "ffx/gs_regs.h"
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/opus_operand.h"
@@ -736,23 +740,23 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     h *= 13;
     p->setupTag.ul64[0] = 0x9000000000000001UL;
     p->texflush.data = 0;
-    p->texflush.reg = 0x3F;
+    p->texflush.reg = GS_REG_TEXFLUSH;
     p->setupTag.ul64[1] = 0xEEEEEEEEEEUL;
     p->clamp.data = 5;
-    p->clamp.reg = 8;
+    p->clamp.reg = GS_REG_CLAMP_1;
     p->test.data = 0x30003;
-    p->test.reg = 0x47;
+    p->test.reg = GS_REG_TEST_1;
     p->frame.data = 0xA0800D0;
-    p->frame.reg = 0x4C;
+    p->frame.reg = GS_REG_FRAME_1;
     p->tex0.data = 0x264020000UL | fba;
-    p->tex0.reg = 6;
+    p->tex0.reg = GS_REG_TEX0_1;
     p->texa.data = sub->data.draw.color.channel[3];
-    p->texa.reg = 0x3B;
+    p->texa.reg = GS_REG_TEXA;
     p->alpha.abcd = sub->data.draw.mode.alpha.low;
     p->alpha.fix = sub->data.draw.mode.alpha.high;
-    p->alpha.reg = 0x42;
+    p->alpha.reg = GS_REG_ALPHA_1;
     p->tex1.data = 1;
-    p->tex1.reg = 0x14;
+    p->tex1.reg = GS_REG_TEX1_1;
     p->scissor.data = 0x019F000001FF0000UL;
     p->scissor.reg = 0x40;
     p->spriteTag.ul64[0] = 0x502B400000000001UL;

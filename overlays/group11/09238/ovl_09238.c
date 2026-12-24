@@ -1,3 +1,7 @@
+/* Effect 09238 (Gastric Juice, Mega Gastric Juice): The whole scene, a chain of steps run by the rcef task system. 43
+ * frames into its motion the caster fires: one particle at its joint 140, and a stretched one that flies to the first
+ * target in 10 frames. Then the hit particle starts on the target and two frames later the damage is applied. Full-
+ * Auto (09239) uses the same shot fourteen times. */
 /* EE Battle-Effect Overlay: group 0x11, file 09238
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B00C70 (23 functions)
  */

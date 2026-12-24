@@ -1,3 +1,7 @@
+/* Effect 09565 (Bingo!): a chain of steps run by the resident RCEF task system. The caster plays its motion; 70
+ * frames later a particle starts at bone 35 of the caster, then the sound, and 54 frames after the sound a second
+ * particle. When all tasks are over the caster's motion is ended. The overlay touches neither the targets nor the
+ * damage. */
 /* EE Battle-Effect Overlay: group 0x11, file 09565
  * Load base: 0x01B00000, .text: 0x01B00558..0x01B00A88 (1328 bytes, 21 functions)
  */

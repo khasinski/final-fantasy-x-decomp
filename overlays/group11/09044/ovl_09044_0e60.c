@@ -1,3 +1,7 @@
+/* Effect 09044: starts an Opus effect script; no battle command uses this effect. Its built-in resource holds one
+ * script and no textures, models, sounds or particles. In debug mode it runs an effect read from test files instead.
+ * Most of the other files in this directory are the command library that some 130 Opus effects share: shards, arcs,
+ * ring waves, screen dome, dissolving models. */
 #include "v6_runtime.h"
 
 extern T6_PrOps *g_particle_prop_ops_tbl[];

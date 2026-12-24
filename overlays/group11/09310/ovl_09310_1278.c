@@ -1,3 +1,7 @@
+/* Effect 09310 (Blender): The caster model gets a moving texture layer for 96 frames, and sparks fly from its node
+ * 62. After 118 frames a particle effect starts near the caster and the screen blurs. 37 frames later all targets
+ * take the damage and are whirled around for 70 frames along a slanted axis. blender_main_task draws the layer and
+ * moves the targets every frame; the sparks and the blur have tasks of their own. */
 #include "p8_motion.h"
 #include "blur_track.h"
 #include "p8_particle_setup.h"

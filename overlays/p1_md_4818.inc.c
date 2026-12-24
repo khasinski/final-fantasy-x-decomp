@@ -13,13 +13,12 @@ extern u32 g_OpTexSizeTable[];
 
 void P1_MD_4818_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1MdArg4Tex *arg4)
 {
-    register s32 count __asm__("$19"); /* DEBT(REG): keep count in $s3 across UV scroll and draw asm */
+    s32 count;
     P1MdSprTex *spr;
     register void *nrm_buf __asm__("$22"); /* DEBT(REG): keep nrm_buf in $s6 across prim loop */
     P1MdPrim *prim;
     void *vtx_buf;
     s32 fog;
-    register s32 prev __asm__("$2"); /* DEBT(REG): match $v0 stat-add allocation */
 
     (void)arg3;
     __asm__(""); /* DEBT(ORDER): place sd ra after move s0, a0 and before sd s8..s2 */
@@ -27,11 +26,7 @@ void P1_MD_4818_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1M
     spr = op_spr_alloc(0x1800);
     omd->flags |= 4;
     req = op_md_spr_init(omd, req, spr);
-    {
-        register u32 col __asm__("$6") = req->color; /* DEBT(REG): pass color in $a2 */
-        P1_MD_UNPACK_COLOR(col);
-    }
-    P1_MD_SQC2_VF31(0x350, spr);
+    P1_MD_STORE_COLOR(req->color, spr);
     fog = op_ffxambient_to_omdambient();
     P1_MD_INIT_FOG_SPECULAR(req->ambient, req->fog_alpha, fog, spr);
 #ifdef P1_MD_4818_INIT_BUFS
@@ -60,45 +55,22 @@ void P1_MD_4818_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1M
 next_prim:
     switch (prim->type) {
     case 0x10:
-        {
-            unsigned long tag0 = 0x902DC00000008001UL;
-            unsigned long reglist = 0x0000000412412412UL;
-#ifdef P1_MD_4818_UNPACK_PRIM_COLOR
-            register unsigned long tex0 __asm__("$4"); /* DEBT(REG): match tex0 register ($a0) */
-#else
-            register unsigned long tex0 __asm__("$6"); /* DEBT(REG): match tex0 register ($a2) */
-#endif
-            spr->tag0 = tag0;
-            spr->reglist0 = reglist;
-            tex0 = arg4->tex0;
-            spr->tex0 = tex0;
-        }
+        spr->tag0 = 0x902DC00000008001UL;
+        spr->reglist0 = 0x0000000412412412UL;
+        spr->tex0 = arg4->tex0;
 #ifdef P1_MD_4818_UNPACK_PRIM_COLOR
         P1_MD_UNPACK_PRIM_COLOR(prim, spr);
 #endif
-        {
-            register s32 *r8 __asm__("$8") = (s32 *)g_OpTexSizeTable; /* DEBT(REG): pass uv_tab in $t0 */
-            register s32 uv_v __asm__("$9"); /* DEBT(REG): pass uv_v in $t1 */
-            count = req->uv_u;
-            uv_v = req->uv_v;
-            P1_MD_UV_SCROLL_AND_KICK_STATE(spr, r8, count, uv_v);
-            r8 = &g_OpDrawStats.submittedQuads;
-            count = prim->tri_cnt;
-            prev = r8[1];
-            r8[1] = prev + count;
-        }
+        P1_MD_UV_SCROLL_AND_KICK_STATE(spr, g_OpTexSizeTable, req->uv_u, req->uv_v);
+        count = prim->tri_cnt;
+        g_OpDrawStats.submittedTriangles += count;
         prim++;
         P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, P1_MD_4818_VTX_SHIFT);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* DEBT(GOTO): five loop forms are 4 to 28 bytes longer, a step that calls itself is not measured */
     default:
         break;
     }
-    {
-        s32 *st = &g_OpDrawStats.submittedQuads;
-        s32 n = spr->tri_stat;
-        prev = st[4];
-        st[4] = prev + n;
-    }
-    P1_MD_WAIT_DMA_END();
+    g_OpDrawStats.drawnTriangles += spr->tri_stat;
+    p1MdWaitGif();
     op_spr_free(0x1800);
 }

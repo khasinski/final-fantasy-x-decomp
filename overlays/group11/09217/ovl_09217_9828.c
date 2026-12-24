@@ -1,4 +1,7 @@
-/* PAL 0x01B09828, container 09217. Breath effect dispatcher. */
+/* Effect 09217 (Breath): the task that runs the scene. The caster plays its motion and gets a particle effect and a
+ * sound at bone 0x16. After 20 frames a strand shoots out to every target; when a strand reaches its target, hit
+ * particles start there and the damage is applied. Then the strands fade out and the task waits for the end of the
+ * caster's motion. */
 #include "ffx/oef2.h"
 #include "p6_character_group.h"
 #include "ego_init.h"

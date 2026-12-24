@@ -1,3 +1,7 @@
+/* Effect 09088: plays one particle part (number 0 of the effect's archive) at the first target, at the height of the
+ * target's attach point 6, and ends when the particles are finished. effect_simple_ovl_ready_poll calls this start
+ * function once the textures are loaded and the battle code lets the effect begin. No command record names this
+ * effect. */
 #include "p8_particle_setup.h"
 #include "scene.h"
 

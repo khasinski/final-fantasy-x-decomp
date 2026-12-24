@@ -1,4 +1,8 @@
 /* tu_278 0x254a38-0x255a08: low; read_debug (config/tu_map.tsv) */
+/* File access for the development (PC) mode of the CD module: files are opened by name with sceOpen instead of by
+ * disc sector. It installs itself in the function table of libmscd.c, loads the file index and file name tables for
+ * the language, and turns a file number into a name. Its read loop serves the read queue: first from files installed
+ * on the hard disk, then through the CD and HDD reader or from the named file. */
 #include "common.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"

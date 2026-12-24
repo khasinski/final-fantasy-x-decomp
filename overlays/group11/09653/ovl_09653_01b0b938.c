@@ -1,3 +1,7 @@
+/* Effect 09653 (Thor's Hammer, short version of 09199): scene task that steers the other tasks of the effect: caster
+ * motions, camera, lightning arcs and hits. A charge builds up at bone 114 of the caster, then arcs run from there to
+ * the middle of the targets, and a strike, a blur and a white flash follow. At the end the targets fall; each takes
+ * its damage when it first hits the ground, in 09199/ovl_09199_01b0e6b8.c. */
 #include "ffx/oef2.h"
 #include "thors_hammer.h"
 #include "ovl_resident.h"

@@ -1,3 +1,7 @@
+/* Effect 09693 (Power Wave): the scene task, run every tick by the Ego task queue. Two characters, models 0x10AD and
+ * 0x10AE, act together: one is the caster, the other is found in the battle by its model. Both play their cast
+ * motions and charge particles, then a beam joins each of them to the first target. The target glows violet at the
+ * end. */
 #include "paired_effect.h"
 #include "p6_beam.h"
 #include "ovl_resident.h"

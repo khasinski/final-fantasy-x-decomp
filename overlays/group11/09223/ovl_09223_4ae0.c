@@ -1,3 +1,7 @@
+/* Effect 09223 (Seed Burst): Task that runs the scene, started by the container's init. It plays the caster's motions
+ * and after 0.75 seconds starts a volley of eight seeds at the first target, one every 0.2 seconds. Normally each
+ * seed shows the hit particle, the last one applies the damage and the others make the target play a hit motion. If
+ * MsGetDamageResult gives 1, the first seed applies the damage and there is no hit particle. */
 #include "common.h"
 #include "externs.h"
 #include "ovl_resident.h"

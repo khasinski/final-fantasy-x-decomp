@@ -1,3 +1,7 @@
+/* Effect 09729 (Flash Flood, Tidal Wave, Dark Rain and Water Gem under water): starts one hit of the scene. It places
+ * a particle effect and a sound near a target, at a slightly random spot and size, and queues the task that deals the
+ * damage of the hit after 0.9 seconds. The director in 09728/ovl_09728_p6_2d78.c calls it once per hit with a random
+ * target and dims the battle map to 0.3 meanwhile. 09728 is the version on land. */
 #include "ego_init.h"
 #include "multi_hit.h"
 #include "ovl_resident.h"

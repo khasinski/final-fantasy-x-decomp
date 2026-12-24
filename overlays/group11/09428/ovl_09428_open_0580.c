@@ -1,3 +1,7 @@
+/* Effect 09428 (Aqua Breath): start of the scene, created as the first task by rcef_ovl_init. It takes the directions
+ * of all targets, seen from the caster, and sets the angles between which the spray turns. The later steps play the
+ * caster's motions and send the spray three times from side to side; on the last pass every target that it touches
+ * gets its damage and a splash. The version of the other Aqua Breath command is 09579. */
 #include "aqua_breath.h"
 
 extern int D_01B01B18;

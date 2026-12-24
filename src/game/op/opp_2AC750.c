@@ -1,4 +1,8 @@
 /* tu_323 0x2ac750-0x2ae320: low; ~opp (config/tu_map.tsv) */
+/* Draw pass of the effect scripts. It goes through the draw list of a script pool and calls the draw function of each
+ * slot. Here are the functions for a shape animation, two kinds of trail (one along the path of a slot, one like a
+ * hanging rope that stops at the ground), a color flash, a haze that distorts the picture, and a list of shapes that
+ * each run a small script. Called from op_2B1720.c for the resident pool, by overlays for theirs. */
 #include "common.h"
 #include "ffx/haze.h"
 #include "ffx/gs_env.h"
@@ -294,7 +298,11 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     *(s32 *)&draw->params.p0 = 0;
     draw->flags = 0x80;
     draw->matrix = th->modelMatrix;
-    *(u32 *)&draw->params.otIndex = *(u32 *)&sub->data.draw.params; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
+    {
+        const s32 *params = &sub->data.draw.params.word;
+
+        *(s32 *)&draw->params.otIndex = *params;
+    }
     draw->field18 = 0;
     index = fifo->head;
     packet = pool->packetCursor;
@@ -725,7 +733,11 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
     op_m_copy(th->workMatrix.values, local);
     draw = &th->result.shape;
     th->result.words[2] = 0;
-    th->result.words[3] = *(u32 *)&list->drawParams; /* DEBT(CAST): read as a plain word; through the union gcc orders the load behind every store */
+    {
+        const u32 *params = &list->drawParams.word;
+
+        th->result.words[3] = *params;
+    }
     draw->flags = 0x80;
     draw->field18 = 0;
     draw->secondMatrix = *(void **)&draw->matrix = th->modelMatrix;

@@ -1,3 +1,7 @@
+/* Effect 09230 (Blast Punch): Task that runs the scene, started by the container's init. 24 frames after the start it
+ * takes over one bone of the caster (0x63), and that part of the model flies spinning to the target. On arrival it
+ * starts the hit particle and applies the damage. When the caster's motion is over, the part spins back into its
+ * place on the caster. The flight and the bone override are the Ego nodes in the other files. */
 #include "ffx/oef2.h"
 #include "ego_init.h"
 #include "ego_objects.h"

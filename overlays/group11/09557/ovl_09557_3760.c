@@ -1,3 +1,7 @@
+/* Effect 09557 (Camisade): the scene task, run every tick by the Ego task queue. The background darkens and particle
+ * bursts start at the caster, who then leaps up and comes down in front of the first target. The landing shakes the
+ * screen and starts another burst; three ticks later the hit particle appears on the target and the damage is
+ * applied. The caster then returns to the start position. */
 #include "camisade.h"
 #include "ovl_resident.h"
 

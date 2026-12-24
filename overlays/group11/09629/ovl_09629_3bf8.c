@@ -1,4 +1,7 @@
-/* Group 11 effect 09629 (overdrive Draws Sword of Auron): the scene. */
+/* Effect 09629 (Draws sword.): the task that directs the scene. It switches on eight particle parts one after the
+ * other, 30 frames apart, then hides the party and lets the caster play its motion with a glow over the model, three
+ * pulses of the scene light and a trail of sprites that starts at bone 250. When the motion is over, the party is
+ * shown again and the task ends. The scene deals no damage. */
 #include "draws_sword_tasks.h"
 #include "light_pulse.h"
 #include "ovl_resident.h"

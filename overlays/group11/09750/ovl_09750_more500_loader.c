@@ -1,3 +1,7 @@
+/* Effect 09750 (Judgment Day): start of the effect. The scene is no C code but an Opus program in the effect's OEF2
+ * archive, with 48 textures, four sounds and one particle file. This function joins the archive header with its
+ * separate data block and hands the program to the Opus interpreter of the main program. ovl_09750_more500_runtime0.c
+ * has the callbacks for each frame and for up to 64 particle parts. */
 #include "v6_runtime.h"
 
 extern Oef2Hdr g_effect_oef2_data;

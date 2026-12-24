@@ -1,4 +1,7 @@
-/* Overlay 09299: scene lifecycle. */
+/* Effect 09299: Particle effect of an event with a monster, driven by the effect flags of the event script. While
+ * flag 0 is set, a timeline runs: from frame 35 the part "s1_blur" follows node 0x20 of the monster, from frame 290
+ * the part "s1_genko" plays at a fixed point, which flag 2 changes. Flag 1 ends the effect. The parts themselves are
+ * in ovl_09299_scene_a.c. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
 #include "particle_runtime.h"

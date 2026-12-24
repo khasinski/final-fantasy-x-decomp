@@ -1,4 +1,7 @@
 /* tu_212 0x1e4c30-0x1e4cd0: medium; unk_1E4C30 (config/tu_map.tsv) */
+/* Two small mailboxes of 16 floats and 16 integers between magic effects and camera scripts. Effect overlays write
+ * values such as positions here, and battle scripts read them through the camera buffer functions at the end of
+ * battle_1EA000.c. An index above 15 is ignored on writing and gives 0 on reading. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"

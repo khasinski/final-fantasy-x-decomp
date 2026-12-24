@@ -1,4 +1,8 @@
 /* tu_188 0x1ba7d0-0x1bb380: low; ~Ms (config/tu_map.tsv) */
+/* Computes the battle values of a party member or aeon: saved stats plus bonuses, then the elements, status attacks,
+ * resistances and automatic states of the abilities on the weapon and armor. It also predicts the next 32 turns from
+ * the CTB counters, Haste and Slow and the command being chosen, for the turn order window in to_212EA8.c. The rest
+ * are getters for name, HP, MP, stats and type (aeon, monster). */
 #include "common.h"
 #include "ffx/battle_misc_ext.h"
 #include "ffx/yi_snd_req.h"
@@ -46,7 +50,7 @@ void MsSetRamChrParam(int chr_id)
     for (i = 0; i < 0x19; i++) {
         sub->attackStatus.rate[i] = 0;
     }
-    for (i = 0; i < 0xD; i++) {
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
         sub->attackStatus.turns[i] = 0;
     }
     sub->attackStatusFlags = 0;
@@ -87,7 +91,7 @@ void MsSetRamChrParam(int chr_id)
                     for (k = 0; k < 0x19; k++) {
                         sub->attackStatus.rate[k] = MsCheckRange(sub->attackStatus.rate[k] + a->attackStatus.rate[k], 0, 0xFE);
                     }
-                    for (k = 0; k < 0xD; k++) {
+                    for (k = 0; k < BTL_TIMED_COUNT; k++) {
                         sub->attackStatus.turns[k] = MsCheckRange(sub->attackStatus.turns[k] + a->attackStatus.turns[k], 0, 0xFE);
                     }
                     sub->attackStatusFlags |= a->attackStatusFlags;

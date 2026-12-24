@@ -1,3 +1,7 @@
+/* Effect 09245 (Heave, Pop Fly): the caster runs to the target, strikes it and throws it into the air. This scene
+ * task drives the caster and starts the launch task, which turns the target upside down, spins it, lets it crash to
+ * the ground with a screen shake and then deals the damage. A target that must not jump stays on the ground and only
+ * takes the damage. */
 struct Oef2Hdr;
 #include "scene.h"
 #include "ovl_resident.h"

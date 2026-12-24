@@ -1,4 +1,7 @@
 /* tu_349 0x2dc110-0x2dc580: medium; unk_2DC110 (config/tu_map.tsv) */
+/* Pauses and continues a VU0 microprogram, by the state that sceDevVu0Sync in platform_2DC2B0.c reports. Pause sends
+ * a force break to a running program; continue restarts a stopped program at its saved program counter. The twin for
+ * VU1 is ffx_2DC650.c. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

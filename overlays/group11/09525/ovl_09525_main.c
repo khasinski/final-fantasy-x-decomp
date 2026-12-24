@@ -1,3 +1,7 @@
+/* Effect 09525: the per-frame update of an event effect that no battle command uses. The event script picks the scene
+ * with effect flags 0 to 7, 10 and 11; only one scene runs at a time, and flag 15 ends the effect. Flags 1 to 3 send
+ * particle parts along spline paths, flags 6 and 7 also throw small shapes off the body of Tidus, and the others play
+ * particle parts at fixed places. */
 #include "particle_runtime.h"
 #include "looping_particle.h"
 #include "debris.h"

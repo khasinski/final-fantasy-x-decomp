@@ -1,3 +1,7 @@
+/* Effect 09294 (Thwack): The caster rushes to the middle of the targets with dust and debris on its way, then goes
+ * back to its battle position. All targets take the damage and change their place: the battle formation number of
+ * characters 0 to 17 is lowered by one, and each target moves to its position in that formation. P8CharacterPath
+ * moves the caster and the targets. */
 #include "bounce_particle.h"
 #include "p8_character_path.h"
 #include "p8_effects.h"

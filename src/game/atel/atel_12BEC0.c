@@ -1,5 +1,7 @@
 /* tu_053 0x12bec0-0x12c2d0: low; unk_12BEC0 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. They set and read the TkAnti
+ * display mode (on or off, X and Y shift, blend value), set the type and length of the map change fade, and allow or
+ * forbid map jumps. The last four return position and yaw of an entrance of the event by its number. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

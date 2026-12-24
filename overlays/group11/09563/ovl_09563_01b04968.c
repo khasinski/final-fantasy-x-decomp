@@ -1,3 +1,8 @@
+/* Effect 09563: effect of an event; no battle command uses it. The event script steers this per-frame update with
+ * effect flags 0 to 7: they advance frame counters that start particles at fixed places or on nodes of two
+ * characters, a screen flash and a frame buffer copy blended over the picture. From flag 3 to flag 4 all characters
+ * and the map are hidden and the effect moves its own camera over a black background. Flag 7 ends the effect after
+ * 300 frames. */
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"

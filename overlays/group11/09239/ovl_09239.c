@@ -1,3 +1,7 @@
+/* Effect 09239 (Full-Auto, Gastric Juice Blast): The whole scene, a chain of steps run by the rcef task system. The
+ * caster fires two volleys of seven shots, each shot from another joint. Every target gets one shot of the volley, in
+ * random order; the other shots go to random points near a target and do no damage. Both volleys apply damage, the
+ * first with flag 8 of MsSetDamage. */
 /* EE Battle-Effect Overlay: group 0x11, file 09239
  * Load base: 0x01B00000, .text: 0x01B004D0..0x01B01050 (24 functions)
  *

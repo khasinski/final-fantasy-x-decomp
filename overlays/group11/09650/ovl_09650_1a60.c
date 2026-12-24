@@ -1,3 +1,7 @@
+/* Effect 09650 (Diamond Dust): starts the scene of the short version; 09209 is the full one. It starts two effect
+ * scripts, one for the action, one for camera and sound, and one task runs both every frame. The targets are tinted
+ * blue and stand still at once. After 70 frames a spark appears at a bone of the caster, then the ice shatters into
+ * 100 shards with a flash and blur, and all targets take damage 12 frames later. */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "common.h"

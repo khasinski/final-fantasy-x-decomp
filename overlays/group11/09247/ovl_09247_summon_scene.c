@@ -1,3 +1,7 @@
+/* Effect 09247 (Meteor): twelve single rocks fall around the middle of the targets, then the main impact strikes the
+ * whole group. This scene task darkens the map to a red tint, starts the rocks one by one and sets off the impact,
+ * which deals the damage with a screen flash, a shake and a mark on the ground. The rocks only shake the screen and
+ * play hit motions. */
 /* Summon scene controller. It selects affected actors, spawns twelve child effects,
  * applies their motions, and releases the scene after the final particle finishes. */
 #include "scene.h"

@@ -1,4 +1,8 @@
 /* tu_259 0x234910-0x234a30: low; unk_234910 (config/tu_map.tsv) */
+/* Entry points of the name entry screen, menu number 14 in the process table of the menu (tk_242040.c). Opening
+ * starts the two layout scenes and the input window, which is in tk_232C88.c; closing stops the scenes. For character
+ * 11 (an aeon) the saved name is first set back to the default name of the game language. The draw callback only
+ * sends an empty packet. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

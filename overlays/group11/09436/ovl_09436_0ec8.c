@@ -1,3 +1,7 @@
+/* Effect 09436 (Energy Rain): start of the scene. The effect script then drives the caster: a dash to the nearest
+ * target, a leap onto it and a jump back into the air, where a particle orb is charged at the tip of the weapon. 16
+ * beams fall from there around the center of the targets, and an explosion throws up every target that can jump.
+ * These get their damage at the end of the flight, the others after 4 frames. The underwater version is 09493. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 

@@ -1,3 +1,5 @@
+/* Effect 09534: a small event effect that no battle command uses. It plays one splash of particles at a fixed place
+ * on the map, 40 frames after the event script sets effect flag 0. Flag 1 ends the effect. */
 /* EE Battle-Effect Overlay: group 0x11, file 09534
  * Load base: 0x01B00000, .text: 0x01B00598..0x01B00E4C
  *

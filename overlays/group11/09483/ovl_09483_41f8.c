@@ -1,3 +1,7 @@
+/* Effect 09483 (Thundaga Fury): scene task that strikes once for every hit of the command. It darkens the map, then
+ * starts a lightning burst about every 29 frames at a target picked at random, weighted by the hits that target still
+ * has to take. Each burst applies the damage of its hit. After the last one the caster plays its end motion and the
+ * light returns. The burst itself is the one of Rolling Thunder, in ovl_09726_3eb8.c and ovl_09726_3bd8.c. */
 /* Thundaga Fury: the director shares the hits out among the targets and starts them one after another. */
 #include "../09726/multi_hit_burst.h"
 #include "ego_objects.h"

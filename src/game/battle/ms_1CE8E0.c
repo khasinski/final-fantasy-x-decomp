@@ -1,4 +1,8 @@
 /* tu_197 0x1ce8e0-0x1d00d8: low; ~Ms (config/tu_map.tsv) */
+/* Common battle effects, those that need no overlay of their own. It loads the resident effect data file and starts
+ * effects from it: status effects, Reflect, critical hit, steal, casting, guard, death, and the elements of a weapon.
+ * MsStatusEffectCheck compares the statuses of a character with the running effects, switches effects on or off, and
+ * sets the status color of the model. A small first part serves the overlays with target flags and cameras. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -243,7 +247,7 @@ void MsStatusEffectCheck(int id) {
             MsStatusEffect(id, c, &g_StatusTable[i], (c->params.statusFlags >> i) & 1, c->statusEffects);
         }
         b = c->params.statusTurns;
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++) {
             MsStatusEffect(id, c, &g_BtlEffectTables.timed[i], b[i], c->statusEffects);
         }
         for (i = 0; i < 16; i++) {
@@ -483,7 +487,7 @@ int MsCheckWrongStatus(BattleActionData *p) {
         }
         e = g_BtlEffectTables.timed;
         b1 = p->status.rate + 12;
-        for (i = 0; i < 13; i++, e++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             v1 = b1[i];
             v2 = p->status.turns[i];
             if (v1 > 0 && v2 > 0 && (e->flags & BTL_STATUS_GROUP_80)) {
@@ -623,7 +627,7 @@ int MsSetWeaponEffectAttribute(int id, BtlChr *c) {
             int eff_type = 0;
             switch (i) {
             case 0:
-                on = attr & 1;
+                on = attr & BTL_ELEM_FIRE;
                 eff_type = 0x3C;
                 break;
             case 1:

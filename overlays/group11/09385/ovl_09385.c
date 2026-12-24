@@ -1,3 +1,7 @@
+/* Effect 09385: particles for a scene with character 7 and the first monster (character 20); no command uses it. The
+ * event script switches between four stages with the Atel effect flags 1 to 4: a particle at a fixed place, particles
+ * at the body of character 7, one between character 7 and two bones of the monster, and one on the monster. The
+ * effect ends itself 50 frames into the last stage. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 #include "ffx/types.h"

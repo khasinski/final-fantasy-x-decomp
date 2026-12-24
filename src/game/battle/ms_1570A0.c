@@ -1,4 +1,8 @@
 /* tu_100 0x1570a0-0x157798: low; ~Ms (config/tu_map.tsv) */
+/* ATEL script functions of the camera group (0x60xx) for ending shakes and for camera paths. They stop a shake or
+ * wait for its end, and move the camera position or the look-at point (ref) along a spline. The spline comes from the
+ * script data or from one of two buffers of up to 32 points, which scripts fill with the current camera or look-at
+ * position; a buffer needs at least 3 points. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

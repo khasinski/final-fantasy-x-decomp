@@ -1,3 +1,7 @@
+/* Effect 09633 (Summon): starts and runs the scene for three characters at once, the caster and the two with the
+ * character numbers just below it. The first shot hides the map and shows a particle effect on a plain background.
+ * Then three prop models (0x301A to 0x301C) grow on the map among particles. One after the other they are replaced by
+ * the real characters, each with a flash; the three then line up and glide to their places. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"

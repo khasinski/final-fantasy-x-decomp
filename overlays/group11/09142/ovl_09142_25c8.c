@@ -1,3 +1,7 @@
+/* Effect 09142 (Death; also Farplane Shadow): setup. It loads character model 0x3015, called the reaper in this code,
+ * places it close to the first target and hands its position to the battle camera. If the command will inflict Death
+ * on the target, a timeline of 8 steps runs, else one of 6: a particle part, then the model on a darkened map,
+ * particles on one of its bones, the damage and the fade of the model. The long one adds two particle parts. */
 #include "ffx/oef2.h"
 #include "particle_runtime.h"
 

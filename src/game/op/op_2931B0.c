@@ -1,5 +1,8 @@
 /* tu_314 0x2931b0-0x294cd8: medium; ~op (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Start, frame hooks and sound of the op effect system. The main loop (sg_11A538.c) and the Sphere Grid call the
+ * frame hooks, which set up the GS state, pads, random seed and packet buffers. The sound part queues the sound and
+ * stream cues of an OEF2 effect resource, moves them to sound memory step by step and plays them with volume and pan
+ * from the 3D position. Also here: the heap of the effect scripts and the fog values. */
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/oef2_sound.h"

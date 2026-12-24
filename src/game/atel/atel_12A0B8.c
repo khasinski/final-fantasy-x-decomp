@@ -1,5 +1,8 @@
 /* tu_049 0x12a0b8-0x12af80: low; unk_12A0B8 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. The first half sets the size of a
+ * message window, opens and closes it, and waits for the text or for the choice of the player; the text itself is
+ * drawn by the TO message windows. The rest sets frame limits for moves and turns, lengthens line triggers, tells on
+ * which side of a line an actor is, and returns the map entrance and the last map jumps. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"
@@ -104,12 +107,12 @@ int Native_01e9_MsgCloseWait_Poll(Actor *a, AtelOpState *op) {
     int ret = 0;
 
     if (op->args.v1 == 0) {
-        ret = 5;
+        ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     } else {
         switch (kind) {
         case 0:
         case 4:
-            ret = 5;
+            ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
             break;
         case 3:
             ret = 0;
@@ -161,14 +164,14 @@ int Native_007d_MsgSelect_Poll(Actor *a, AtelOpState *op)
                 h = *p;
             }
             op->message.selection = h;
-            r = 1;
+            r = ATEL_POLL_DONE;
         }
         break;
     case 0:
     case 3:
     case 4:
         op->message.selection = h;
-        r = 1;
+        r = ATEL_POLL_DONE;
         break;
     }
     return r;
@@ -221,7 +224,7 @@ int Native_0084_MsgWaitEx_Poll(Actor *a, AtelOpState *op)
         break;
     case 0:
     case 4:
-        r = 1;
+        r = ATEL_POLL_DONE;
         break;
     }
     return r;

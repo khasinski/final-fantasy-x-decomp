@@ -1,4 +1,8 @@
 /* tu_254 0x22b9f8-0x22ce70: high; ~Tk (config/tu_map.tsv) */
+/* Equip screen of the main menu. It shows the weapon or the armor of the current character with its abilities, and
+ * lists the gear that can replace it. When the change lowers the current HP or MP, the player must confirm it first.
+ * The file also holds the background job that loads new weapon and armor models onto the characters in the field;
+ * this screen, the customize screen and the weapon shop queue it when they close. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

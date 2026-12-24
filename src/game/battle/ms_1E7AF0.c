@@ -1,4 +1,8 @@
 /* tu_214 0x1e7af0-0x1ea000: low; ~Ms (config/tu_map.tsv) */
+/* Script functions 0x70xx and 0x71xx that battle scripts use to steer a character: play motions and wait for them,
+ * turn it, measure distance and direction to its target, set scale, transparency and speed, link it to another
+ * character, attach or detach its weapon, apply its damage to the targets and read the result. ms_motion_trans turns
+ * general motion numbers into motion ids by the character's idle motion and attack type; ms_1CCC10.c uses it too. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_core_ext.h"
@@ -226,7 +230,7 @@ int MsWaitMotionPick(Chr *w, BtlChr *c, int r) {
 
 int Native_7008_btlWaitMotion(Actor *ctx)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
     BtlChr *c;
     Chr *w;
@@ -237,14 +241,14 @@ int Native_7008_btlWaitMotion(Actor *ctx)
         if (c->motionDisabled != 0) {
             r = 0;
         } else if (w != 0) {
-            r = MsWaitMotionPick(w, c, 5);
+            r = MsWaitMotionPick(w, c, ATEL_POLL_DONE | ATEL_POLL_CONTINUE);
         }
     }
     return r;
 }
 
 int Native_709d_btlWaitMotion_avoid(Actor *a) {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     int id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         if (MsGetChr(id)->avoidFlag != 0) {
@@ -817,7 +821,7 @@ void Native_704c_btlWaitReqMotion(Actor *ctx, int *out, ScriptCtx *arg)
 
 int Native_704c_btlWaitReqMotion_Poll(Actor *ctx, int *p)
 {
-    int r = 5;
+    int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     if (MsAnyChrMotion(*p)) {
         r = 0;

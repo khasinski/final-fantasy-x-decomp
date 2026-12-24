@@ -1,3 +1,6 @@
+/* Effect 09571: one particle effect that follows a node of Tidus in an event; the log strings call it s1_elec. No
+ * battle command uses it. The event script drives it: while effect flag 0 is set its timeline runs and starts the
+ * particle at frame 62, flag 1 ends the effect. The start function is in ovl_09571_init.c. */
 #include "particle_step.h"
 #include "p8_particle_setup.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09571

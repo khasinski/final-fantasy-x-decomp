@@ -1,3 +1,7 @@
+/* Effect 09134 (Firaga; also Bomb Core): starts the scene, called at the end of firaga_init. One particle part starts
+ * at the point of the first target that is aimed at, and the map is dimmed, less in the red. firaga_task then plays
+ * the second sound at 0.1 seconds, applies the damage at 0.8 and brings the map light back at 2 seconds. The
+ * underwater version is 09135. */
 #include "ego_objects.h"
 #include "ovl_9141_types.h"
 

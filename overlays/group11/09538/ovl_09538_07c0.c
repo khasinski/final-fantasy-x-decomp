@@ -1,8 +1,10 @@
+/* Effect 09538 (Blizzard Fury): sets up the scene. The hits are dealt out to the targets at random and follow each
+ * other every 15 frames. Each hit starts one particle effect of random size with its sound at the target and applies
+ * the damage 18 frames later. The caster gets its motion here too. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_hit_effect.h"
 #include "ovl_resident.h"
-/* 09538 effect initializer (472 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

@@ -1,3 +1,7 @@
+/* Effect 09293 (Death): The dying caster dissolves. The scene draws a copy of its model that is transparent inside
+ * six spheres; these pulse at first and then grow. Before that, particles and sparks appear around it, some at its
+ * node 0x45. The map is dimmed for most of the scene. death_effect_update_task draws the copy and updates the motion
+ * and the particles every frame. */
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_effects.h"

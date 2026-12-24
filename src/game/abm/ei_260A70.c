@@ -1,5 +1,10 @@
 /* tu_284 0x260a70-0x265f78: low; ~ei (config/tu_map.tsv) */
+/* Main file of the Sphere Grid screen: start, per-frame update and draw, called by the ability map task of the menu
+ * (tk_249928.c). The update runs the current state: free cursor, choosing a move or sphere target, moving, warping,
+ * changing a node; plus zoom, tilt and the command, item and quit menus. It also builds the grid of a new save, and
+ * ends with small functions that read the overdrive tables of Auron and Tidus. */
 #include "common.h"
+#include "ffx/particle_step.h"
 #include "ffx/menu_sound.h"
 #include "ffx/particle_slot.h"
 #include "abm_vu0.h"
@@ -40,7 +45,7 @@ void AbmapRunPart(Slot80 *arg0) {
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, screen, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = g_AbmapHeapMgr;
-        if (_pppRunPart(arg0, 0x30) != 0) {
+        if (_pppRunPart(arg0, PARTICLE_STEP_CALLBACKS) != 0) {
             arg0->slotIndex = 0U;
         }
     }
@@ -1097,7 +1102,7 @@ void AbmapPadActivateHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int
         AbmapResetCursorCamera();
         AbmapTransitionToHoming(p->nodeIndex, 0.5f);
     }
-    abmap_mask_link_flags(0xF0);
+    abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE | ABM_LINK_PENDING));
     abmap_menu_hide_window(9);
     abmap_restore_window_rect(7);
     lpamng->moveCost = 0;
@@ -1145,11 +1150,11 @@ void abmap_state_choosing_move_target(void)
     w->moveCost = (w->nodes[w->points[7].nodeIndex].quarterCost + 3) >> 2;
     f = w->input.pressed;
     if (f & 0x20) {
-        abmap_mask_link_flags(0xF8);
+        abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE));
         abmap_enter_activate_state();
         AbmapInitMovingToTarget(lpamng->currentPlayer, lpamng->points[7].nodeIndex);
     } else if (f & 0x40) {
-        abmap_mask_link_flags(0xF0);
+        abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE | ABM_LINK_PENDING));
         PLAY_SE(0x80000004);
         lpamng->nodeHighlightShown = 0;
         lpamng->moveCost = 0;

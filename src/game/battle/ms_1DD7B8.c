@@ -1,4 +1,8 @@
 /* tu_206 0x1dd7b8-0x1df1c0: low; ~Ms (config/tu_map.tsv) */
+/* Key items and the names of weapons and armor. The first part loads the key item texts and reads, sets and clears
+ * the key item bits in the save. The rest picks the name of a piece of equipment: a fixed priority list tests its
+ * flags, abilities and slots and gives a name number, and the name table holds a name and a model for each owner.
+ * Used for won and found equipment in ms_1DC7A0.c and for the starting equipment in ms_1BC440.c. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

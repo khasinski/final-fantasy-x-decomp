@@ -1,5 +1,8 @@
 /* tu_047 0x127970-0x128a58: low; unk_127970 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Native functions of the Atel event script, reached through native table 0, that move and turn a worker: they set
+ * speed, step and duration of a move or turn and the target angles of a turn, start it and wait for its end, or set
+ * the rotation at once. A few others jump to another map, return the current or last map jump, and compute the yaw or
+ * pitch from a worker to a point. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"
@@ -147,11 +150,11 @@ int Native_0019_TurnStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_001a_MoveWait(Actor *a) {
-    return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) ? 0 : 5;
+    return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 int Native_001b_TurnWait(Actor *a) {
-    return (AtelGetSlotBind(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : 5;
+    return (AtelGetSlotBind(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 float Native_0016_MoveSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

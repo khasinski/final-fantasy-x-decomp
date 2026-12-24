@@ -1,3 +1,7 @@
+/* Effect 09434 (Spiral Cut): preparation of the scene and its two tasks, for the start function in ovl_09491_0c48.c.
+ * The script task runs the effect script: the caster gets a weapon afterimage and moves in 50 frames to the near side
+ * of the first target, where the hit effect applies the damage to all targets. Its look depends on the result of the
+ * overdrive. The particle task ends the effect. The underwater version is 09491. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "scene.h"

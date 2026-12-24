@@ -1,4 +1,8 @@
 /* tu_007 0x106dc8-0x1074a8: low; ~Ch (config/tu_map.tsv) */
+/* Two groups of character helpers. The first plays the sound of a motion event: footsteps, with the step effect
+ * placed at the lower foot, and other motion and event sounds through SndKickFoot, or a sound effect of the battle
+ * character. The second binds a character to a bone of another one, with offset and scale, and returns the matrix,
+ * position or parent of a bone. The binding is applied by Ch_CalcElement in ch_1074A8.c. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

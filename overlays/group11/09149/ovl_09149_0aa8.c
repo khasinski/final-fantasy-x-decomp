@@ -1,6 +1,8 @@
+/* Effect 09149 (Flare, underwater; also Shining Gem): starts the scene once the battle code lets the effect begin.
+ * One particle part with its sounds starts at the first target. The damage comes at particle frame 30, while the map
+ * is dimmed with a red tint; the effect ends when the particles are finished. The version for dry land is 09148. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09149 effect initializer (396 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

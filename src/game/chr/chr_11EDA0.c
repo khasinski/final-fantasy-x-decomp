@@ -1,4 +1,7 @@
 /* tu_034 0x11eda0-0x11ee40: low; unk_11EDA0 (config/tu_map.tsv) */
+/* Debug leftovers without any effect: one function is empty, three only count down the size they are given, and one
+ * calls another of them. One is still called in ch_10D0A0.c with the address and size of the VU1 data memory, just
+ * before a break into the debugger. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

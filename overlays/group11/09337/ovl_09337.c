@@ -1,3 +1,6 @@
+/* Effect 09337: smoke at one fixed place of the map, for an event scene; the log string calls it s1_smoke. It is a
+ * timed list with one entry: from frame 5 on particle part 0 is drawn until it ends. The event script controls it
+ * with two effect flags: flag 0 lets the list run, flag 1 stops it and ends the effect. */
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09337
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B00EB4

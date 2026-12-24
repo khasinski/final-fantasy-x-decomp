@@ -1,4 +1,8 @@
 /* tu_299 0x276e00-0x2781c8: medium; unk_276E00 (config/tu_map.tsv) */
+/* Particle emitter whose particles are born around the camera. At each interval it starts a burst of particles near
+ * the camera position with random speed, size and roll, moves them with acceleration and draws them as animated 2D
+ * shapes that face the camera. The color of the emitter is recorded for each frame of its life and used again by
+ * particle age, and the emitter stays alive until its last particle is gone. */
 #include "common.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
@@ -95,7 +99,7 @@ void pppDrawShapeCameraDisPosDraw(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (g_pppUpdatePaused == 0) {
-        if (ppvMng->stopMode == 0) {
+        if (ppvMng->stopMode == PPP_STOP_NONE) {
             pppShapeCameraDisPosEmit(o, k, ctx);
         }
         pppDrawShapeCameraDisPosRender(o, k, ctx, s);

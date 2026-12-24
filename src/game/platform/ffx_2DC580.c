@@ -1,4 +1,7 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
+/* Device library of the vector units: a test whether VU0 or VU1 is running, and the read and write of one quadword of
+ * VU0 data memory. Both transfers save and restore the two VU0 registers they use. ffx_2DC7D8.c reads and writes the
+ * VU1 registers through them. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

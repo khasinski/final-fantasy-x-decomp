@@ -1,4 +1,8 @@
 /* tu_203 0x1d8c28-0x1dbb50: low; ~Ms (config/tu_map.tsv) */
+/* The two battle queues and the turn rules around them: the command queue (chosen actions waiting to run) and the
+ * input queue (characters waiting for a command), both worked off by ms_1C8C80.c. It also applies Regen, Poison and
+ * status countdowns around a turn and moves a guarding character between attacker and target. A separate part runs
+ * the special battles that a script switches on, where the sea tilts under the fight and the camera follows. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
@@ -940,7 +944,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         }
         st = c->params.statusTurns;
         e = g_BtlEffectTables.timed;
-        for (i = 0; i < 13; i++, e++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             u8 v = st[i];
             if ((u32)(v - 1) < 0xFD && (e->flags & BTL_TICK_ROUND)) {
                 st[i] = v - 1;
@@ -951,22 +955,22 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         }
     }
 
-    if (((c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1) && !((c->params.autoStatus.flags2 >> 11) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_DEFEND) & 1)) {
         c->params.statusFlags2 &= ~0x800;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) && !((c->params.autoStatus.flags2 >> 12) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_GUARD) & 1)) {
         c->params.statusFlags2 &= ~0x1000;
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) && !((c->params.autoStatus.flags2 >> 13) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_SENTINEL) & 1)) {
         c->params.statusFlags2 &= ~0x2000;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) && !((c->params.autoStatus.flags2 >> 6) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_SHIELD) & 1)) {
         c->params.statusFlags2 &= ~0x40;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> BTL_ST2_BOOST) & 1) && !((c->params.autoStatus.flags2 >> 7) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_BOOST) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_BOOST) & 1)) {
         c->params.statusFlags2 &= ~0x80;
     }
 
@@ -1006,7 +1010,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
         BattleStatusEffect *e = g_BtlEffectTables.timed;
         int i;
 
-        for (i = 0; i < 13; i++, e++) {
+        for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             int v = p[i];
             if (v > 0 && v < 0xFE) {
                 if ((e->flags & BTL_TICK_TURN) != 0) {

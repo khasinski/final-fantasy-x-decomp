@@ -1,4 +1,8 @@
 /* tu_026 0x1194e0-0x119f30: low; ~Sg (config/tu_map.tsv) */
+/* Free camera that circles around the player: the right stick turns it and a button steps through six distances. The
+ * main loop in sg_11A538.c calls Sg_CameraSetPlayer after the characters are calculated; it computes the position and
+ * passes it to the camera module (MsCameraSetRect in ms_1A56F8.c), which uses it only while no other camera is
+ * registered there. Also here: the settings of the screen matrix, and the clip matrix for character drawing. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

@@ -1,7 +1,10 @@
+/* Effect 09719 (Snow Flurry, Black Ice): Init of the scene. It starts one particle with sound per hit, 20 frames
+ * apart, each on the target of that hit; the particle deals the damage itself. Flying targets get a different
+ * particle than those on the ground. The scene is darkened to half until the last hit, and the shared task of 09128
+ * updates the particles every frame and ends the effect. */
 #include "ffx/oef2.h"
 #include "p8_hit_effect.h"
 #include "ovl_resident.h"
-/* 09719 unique init function (708 B). */
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

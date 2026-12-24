@@ -1,3 +1,7 @@
+/* Effect 09713: Light effect of an event scene: a light flies along two splines and leaves a trail of small
+ * particles, some of them red; a flash follows at the end point of the second spline. The init here loads the
+ * particles and sets up the timeline of the five parts. The ATEL script starts it with effect flag 0 and ends it with
+ * flag 1. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 

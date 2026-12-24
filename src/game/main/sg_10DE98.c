@@ -1,4 +1,8 @@
 /* tu_012 0x10de98-0x10ea50: low; ~Sg (config/tu_map.tsv) */
+/* Two unrelated parts. The first sends GS drawing packets: code builds them in one half of the scratchpad, and
+ * SendSpadToMFIFO copies them by DMA into a 2 MB ring buffer that VIF1 reads, then switches to the other half; the
+ * map and character drawing uses it. The second, Ch_EffectPacketCreateMain, goes through the parts of a character
+ * model and stores its materials, textures and triangles as a packet for effects. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

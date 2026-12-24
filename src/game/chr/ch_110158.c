@@ -1,4 +1,8 @@
 /* tu_014 0x110158-0x1106a8: medium; ~Ch (config/tu_map.tsv) */
+/* Small set and get functions for the fields of a character object (Chr): position, speed, facing and move direction,
+ * falling speed and ground height, plus switches for map collision, body collision and clipping. A second group sets
+ * the values that fade over some frames: shade, shade color, transparency and specular strength. Setting a position
+ * makes the map collision look up the floor triangle again. Battle code, ATEL and chr.c use them. */
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "ffx/chr_cmd.h"

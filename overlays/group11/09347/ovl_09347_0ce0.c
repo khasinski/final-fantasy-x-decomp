@@ -1,3 +1,7 @@
+/* Effect 09347: an actor of an event scene (actor 20 of the field script) disappears. A script lifts the actor
+ * slowly, lets it sink faster and faster, then starts a particle burst in which it fades out; a second script moves
+ * the camera and sets the screen blur. This init starts both scripts; the task in ovl_09347_0f38.c runs them, hides
+ * the actor and ends the effect. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "effect_camera.h"

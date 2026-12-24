@@ -1,4 +1,8 @@
 /* tu_039 0x120cf8-0x1229d0: low; ~Ch (config/tu_map.tsv) */
+/* Walking and collision of characters. The first part works on the floor triangles of the map: it finds the triangle
+ * under a character, stops it at closed edges, slides it along them and sets the ground height. The triangle also
+ * tells the step sound, encounter group, water and shade. Sg_ChrMovePushApart, called every frame by Ch_CalcMain,
+ * moves the characters, pushes overlapping ones apart by weight and tells ATEL whom a walking player touches. */
 #include "common.h"
 #include "ffx/id_map.h"
 #include "ffx/chr_cmd.h"

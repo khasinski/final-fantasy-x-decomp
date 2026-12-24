@@ -1,3 +1,7 @@
+/* Effect 09475 (Kozuka): starts the effect script of the scene, whose steps are the other files here. The caster
+ * throws three knives: ovl_09475_choose_triangles.c chooses three triangles on the mesh of the first target,
+ * ovl_09475_3200.c starts a hit particle on each and applies the damage, and ovl_09475_2c60.c draws the knives stuck
+ * in these triangles, so that they follow the target, until they fade out. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 #include "triangle_scene.h"

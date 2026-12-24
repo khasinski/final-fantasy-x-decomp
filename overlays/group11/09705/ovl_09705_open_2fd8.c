@@ -1,4 +1,7 @@
-/* Battle-effect overlay 09705: 0x01B02FD8..0x01B032A0 */
+/* Effect 09705: a light show for 14 weapon numbers, one timeline each. Atel effect flag 2n starts the timeline of
+ * weapon n and flag 2n+1 ends it; flag 28 ends the effect. A timeline plays a light, a flash and one or two sparkles
+ * at the place stored for the weapon, and all but the last two also flash the whole screen. Odd weapon numbers use a
+ * second set of particles. No battle command uses this effect. */
 #include "particle_scene_setup.h"
 #include "timed_effect.h"
 

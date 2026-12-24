@@ -1,7 +1,10 @@
+/* Effect 09170 (Shell, Lunar Curtain, Mimic4): init of the scene. It starts one particle part with its sounds on
+ * every target, 15 frames apart, scaled to the target's height; flying targets get a different part. Each part
+ * applies the command's result to its target through a callback after 20 frames. The map is dimmed to half brightness
+ * until the last target has its result. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09170 effect initializer (696 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

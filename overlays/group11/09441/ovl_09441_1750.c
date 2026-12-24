@@ -1,3 +1,7 @@
+/* Effect 09441 (Tornado): the init starts the scene script and the particle task. A whirlwind starts at the caster
+ * and moves to the middle of the enemies, where the targets are lifted and circle in it. Then the script waits for
+ * the overdrive input: if it is good, a burst applies damage to all targets. In both cases the targets then drop from
+ * above and take damage when they land; those that cannot be lifted take it where they stand. */
 #include "effect_script.h"
 #include "ffx/oef2.h"
 #include "scene.h"

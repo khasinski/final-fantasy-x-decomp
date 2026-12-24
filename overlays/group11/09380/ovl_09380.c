@@ -1,8 +1,11 @@
+/* Effect 09380 (Blind): whole scene as steps of the resident RCEF task system. When textures and sounds are loaded
+ * and the caster's motion is ready, one particle with a sound starts on the first target. After 30 frames the result
+ * of the command is applied to that target, and the scene ends with the particle. Also used by 09407, the version
+ * under water. */
 /* EE Battle-Effect Overlay: group 0x11, file 09380 (group_index 336)
  * Load base: 0x01B00000, .text: 0x01B00468..0x01B007B0
  *
- * Small effect scene: falling mote on the first target.
- */
+ *  */
 #include "rcef_overlay.h"
 #include "rcef_seq.h"
 

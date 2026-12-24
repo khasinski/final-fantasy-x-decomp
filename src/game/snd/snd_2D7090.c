@@ -1,4 +1,8 @@
 /* tu_341 0x2d7090-0x2d7c20: low; ~Snd (config/tu_map.tsv) */
+/* Voice streams and sound effects on top of the sqs driver interface. It turns a voice id into a file name or a
+ * position on the disc, prepares and starts the stream, and does the same for the shout and battle streams from
+ * memory. The second part plays and stops sound effects and changes their volume and pan by a handle, whose highest
+ * bit is clear for separately loaded effects. */
 /* DEBT(NAME): module and names guessed: pad/event glue (see w10.h). */
 #include "common.h"
 #include "ffx/platform_cd.h"

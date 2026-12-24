@@ -1,3 +1,7 @@
+/* Effect 09751 (Separation): the whole scene. The caster plays three motions while, for 300 frames, a particle starts
+ * every eight frames at a random offset from one bone of its model and moves with that bone; up to 16 run at a time.
+ * The effect shows a part of the model at the start and hides it at the end. It ends with the last motion and applies
+ * no damage itself. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 #include "penance_actor.h"

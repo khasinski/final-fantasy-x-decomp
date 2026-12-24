@@ -1,3 +1,6 @@
+/* Effect 09127 (Fira and Bomb Fragment, underwater): starts the scene. One particle effect appears at the point where
+ * the first target is aimed at, with two sounds, and the background darkens to half. The task in ovl_09127_1668.c
+ * deals the damage after 0.25 seconds and brings the background back after 1 second. The land version is 09126. */
 /* EE Battle-Effect Overlay: group 0x11, file 09127 (shared by 9127, 9130, 9131)
  * .text: 0x01B01770..0x01B019E4 (1 function, 628B).
  */

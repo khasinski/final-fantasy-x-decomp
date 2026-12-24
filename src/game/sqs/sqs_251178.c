@@ -1,4 +1,8 @@
 /* tu_276 0x251178-0x254028: medium; ~Sqs (config/tu_map.tsv) */
+/* EE side of the sound driver: sends commands to the IOP module IOPSOUND.IRX over two SIF RPC channels. Most calls
+ * only append a packet; the queue is sent in one RPC, and the answer updates the play status of music and sound
+ * effects. Groups: music, sound effects, voice, wave memory and reverb; streaming for movies, battle effects and
+ * shouts, with an ADPCM decoder; SPU and memory reports. The game reaches most of it through snd/. */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"
@@ -182,6 +186,7 @@ void SqsReportStandbyEndFunc(volatile void *unused) /* volatile: SIF RPC async c
     g_SqsBattleWaveSendFlags &= ~1;
 }
 
+/* Returns 1 while the data is still being sent and 0 when the transfer is complete, the opposite of the name. */
 int SqsDataSendingCompleted(int a)
 {
     int r = SqsSifDmaState(1, a);

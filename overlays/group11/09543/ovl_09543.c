@@ -1,3 +1,7 @@
+/* Effect 09543: particles on two actors of an event scene, the ones bound to the ids 20 and 21. When the event script
+ * sets effect flag 0, a frame count starts. At frame 1 three particle effects start on three model elements of each
+ * actor, at frame 30 two smaller ones follow on two of these elements, and at frame 100 the effect ends. All of them
+ * follow the elements. */
 #include "particle_runtime.h"
 #include "particle_slot_pose.h"
 #include "ffx/particle_step.h"

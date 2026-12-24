@@ -1,4 +1,7 @@
 /* tu_176 0x1a55a8-0x1a56f8: medium; rcfxDamp (config/tu_map.tsv) */
+/* Two forces of the particle simulation in rcfxParticle.c. The gravity force adds mass times acceleration to every
+ * particle (the object is set up in rcfxGravity.c); the damping force is complete here and pulls against each
+ * particle's velocity. rcbgPSim.c adds both to a simulated model when the particle data asks for them. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

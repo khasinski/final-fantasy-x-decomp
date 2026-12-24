@@ -1,4 +1,8 @@
 /* tu_008 0x1074a8-0x10ad70: low; ~Ch (config/tu_map.tsv) */
+/* Per-frame calculation of all characters. Ch_CalcMain, called by Sg_MainLoop, picks walk, run or water motions,
+ * turns and moves the characters, handles gravity and water and advances the animation. ch_neck.c then calls the
+ * other parts: mouth, bone matrices, positions of body points and motion events (sounds, battle signals, texture
+ * changes). Apply_Envelope skins the vertices and normals for Ch_DrawMain. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

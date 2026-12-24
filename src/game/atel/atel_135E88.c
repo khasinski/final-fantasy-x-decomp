@@ -1,4 +1,8 @@
 /* tu_063 0x135e88-0x1365d0: low; ~Atel (config/tu_map.tsv) */
+/* 3D sound of the Atel module: 16 slots, each a sound effect with a source that is a point, a line or an actor. For
+ * every slot it computes volume and pan from the distance and the angle to the camera or to the controlled actor, and
+ * sends them to the sound driver. AtelExecSound updates all slots and also fades the total volume; scripts fill the
+ * slots with the functions in atel_12DD60.c. */
 #include "common.h"
 #include "atel_vu0.h"
 #include "ffx/atel_expansion.h"

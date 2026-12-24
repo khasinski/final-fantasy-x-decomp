@@ -1,4 +1,8 @@
 /* tu_210 0x1e1f40-0x1e2360: low; ~Ms (config/tu_map.tsv) */
+/* Positional sound effects of the battle. Up to 16 playing sounds are kept in a list; the battle main loop calls the
+ * update every frame, which sets volume and pan of each sound from its position, runs fade-outs and drops sounds that
+ * have ended. The position is the center of the character at the start of the sound; following the character is
+ * possible, but no caller uses it. New sounds come mostly from the character sound functions in ms_1DFC50.c. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"

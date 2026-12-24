@@ -1,7 +1,12 @@
 /* tu_298 0x270bb8-0x276e00: medium; pppYanagi (config/tu_map.tsv) */
+/* Draw programs for ppp particle objects: emitters of animated shape sprites (around the object or the camera), a
+ * model with a sine wave on its vertices, a model repeated over a grid, a model simulated with nails, wind and
+ * gravity, rain lines that respawn around the camera, and a model placed at the camera. Their work lives in the data
+ * slots of the object. The start of the file holds GS packet, clipping, random vector and debug print helpers. */
 #include "ffx/model_draw.h"
 #include "ffx/dma_channel.h"
 #include "common.h"
+#include "ffx/gs_regs.h"
 #include "ffx/particle_sim.h"
 #include "vu0.h"
 #include "ffx/particle_vector.h"
@@ -286,7 +291,7 @@ void pppDrawShapeFieldDraw(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == PPP_STOP_NONE) {
         pppDrawShapeFieldEmit(o, k, ctx);
     }
     pppDrawShapeFieldRender(o, k, ctx, s);
@@ -1622,7 +1627,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     q->ul64[1] = 0xE;
     q++;
     q->ul64[0] = 0x44;
-    q->ul64[1] = 0x42;
+    q->ul64[1] = GS_REG_ALPHA_1;
     q++;
     for (i = 0; i < k->count; i++, p++) {
         float *ofs;
@@ -1998,7 +2003,7 @@ void pppDrawShapeFieldCameraDraw(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (g_pppUpdatePaused == 0) {
-        if (ppvMng->stopMode == 0) {
+        if (ppvMng->stopMode == PPP_STOP_NONE) {
             pppDrawShapeFieldCameraEmit(o, k, ctx);
         }
         pppDrawShapeFieldCameraRender(o, k, ctx, s);

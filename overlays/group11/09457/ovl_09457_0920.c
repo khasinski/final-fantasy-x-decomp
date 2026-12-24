@@ -1,8 +1,11 @@
+/* Effect 09457 (Blizzara Fury): init and main task of the whole attack. The init darkens the battle map and starts
+ * one particle per hit, 20 frames apart; the target of each hit is random, weighted by the hits it takes. Flying
+ * targets get another particle than those on the ground, and each particle applies the damage to its own target. The
+ * main task ends the effect when the particles, the caster's motion and the brightening of the map are done. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_hit_effect.h"
 #include "ovl_resident.h"
-/* 09457 effect init + main update (924 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

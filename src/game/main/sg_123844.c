@@ -1,4 +1,7 @@
 /* tu_041 0x123844-0x124058: high; ~sg (config/tu_map.tsv) */
+/* Sets the tables of positions and normals that the indexed vertex code of sg_1238B0.c reads. The packet builders for
+ * character models in sg_10DE98.c, chr_10EA50.c and ch_10AD70.c call this first. A second function, which loads
+ * matrices into VU0 registers, is not called. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/chr_cmd.h"

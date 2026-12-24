@@ -1,3 +1,7 @@
+/* Effect 09552 (Jump): start and main task of the scene. The caster moves to a point in front of the first target,
+ * with an afterimage on the weapon. About 80 frames after the start, particles, a flash and a screen shake appear and
+ * the damage is applied; a flying target gets its particles at body height and more on the ground. Later the caster
+ * moves back to the battle position, and the main task ends the effect. */
 /* 09552, Jump: the caster moves to the target (frames 56 to 83), hits it, and goes back from frame 120. A flying target gets another blast. */
 #include "p8_motion.h"
 #include "particle_shake.h"

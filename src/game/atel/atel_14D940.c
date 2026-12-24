@@ -1,4 +1,8 @@
 /* tu_085 0x14d940-0x14f3e0: low; ~Atel (config/tu_map.tsv) */
+/* Life cycle of an event: loads the event file with its script, texts and sounds, then the music and the map, runs it
+ * every frame, and removes it again when the scene changes. The frame function also steps sprites, sound and rumble
+ * and checks for pause and soft reset. The file manages the movie that an event keeps in memory, and the event and
+ * movie fields of the save data. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"

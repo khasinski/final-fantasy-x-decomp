@@ -1,3 +1,7 @@
+/* Effect 09221 (Ultrasonics, Shockwave): starts the scene. After 20 frames a particle effect starts in front of the
+ * caster, after 35 frames two more start at every target, one of them turned along the line between caster and
+ * target. The damage is applied when they start. The caster's motion and a sound sequence run with it, and a shared
+ * task waits for motion and particles to end. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"

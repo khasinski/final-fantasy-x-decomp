@@ -1,3 +1,7 @@
+/* Effect 09524: init, main task and flash of a scene without a battle command. After 35 frames its effect script
+ * starts five flashes, 30 frames apart: each is a particle at the caster together with a short light. At the end two
+ * lights flash once at double strength (ovl_09524_0ba0.c). Then the original lights are restored. No damage is
+ * applied. The light manager in ovl_09524_6990.c and ovl_09524_6b38.c is also used by Giga-Graviton (09517). */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 #include "light_mgr.h"

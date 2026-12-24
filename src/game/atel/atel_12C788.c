@@ -1,5 +1,7 @@
 /* tu_055 0x12c788-0x12ce80: low; unk_12C788 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. They add and remove party members
+ * in the save data, stop the moves and turns of the own worker, and play the voice stream. Standby and start of a
+ * voice first wait until the CD, the sound system and the movie player are free. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"
@@ -114,7 +116,7 @@ int Native_00d5_VoiceStandby_Poll(void) {
 
     if (GetCD()->f8(1) == 0 && TkSndReportStatus() == 0) {
         if (MovieIsActive() == 0) {
-            r = 5;
+            r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
     }
     if (AtelGetBindMaskStatus()) {
@@ -168,7 +170,7 @@ int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
             op->args.v1 = 1;
         case 1:
             if (op->args.v0 <= 0) {
-                r = 5;
+                r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
             } else {
                 op->args.v0--;
             }

@@ -1,4 +1,7 @@
 /* tu_349 0x2dc110-0x2dc580: medium; unk_2DC110 (config/tu_map.tsv) */
+/* Three small device functions: pause a DMA channel, which clears its start bit while DMA is suspended and returns
+ * the old control word, restart a channel with a given control word, and test whether VU0 runs a microprogram.
+ * platform_2DC2B0.c uses the VU0 test before it saves or restores the VU0 registers. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

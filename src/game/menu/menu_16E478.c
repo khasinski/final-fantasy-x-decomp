@@ -1,4 +1,7 @@
 /* tu_114 0x16e478-0x16e8c8: low; unk_16E478 (config/tu_map.tsv) */
+/* Getters of the help menu (to_1691C8.c), which calls them through its table of condition functions to test values
+ * and fill in texts. All but two tell whether a character has learned one fixed command; the ids here go from 0x30CC
+ * to 0x30EA. The last two return the gil cost of a record of the menu and the gil that is left after paying it. */
 #include "common.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"

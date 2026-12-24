@@ -1,3 +1,7 @@
+/* Effect 09554 (Thrust Kick): whole scene as steps of the resident RCEF task system. The caster approaches the first
+ * target, kicks and moves back, with three particle effects in front of the caster. If the damage data gives the
+ * target the Eject status, the target turns over while it rises and then flies away from the caster; otherwise it
+ * only plays a damage motion. Both ways apply the damage. 09356 belongs to another command of that name. */
 /* EE Battle-Effect Overlay: group 0x11, file 09554
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B01410 (27 functions)
  *

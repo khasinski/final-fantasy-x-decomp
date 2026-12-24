@@ -1,3 +1,7 @@
+/* Effect 09657 (Thor's Hammer, second version of 09208): scene task that steers the tasks for the caster motions, the
+ * camera and the lightning arcs. A charge builds up at bone 114 of the caster, then arcs run from there to the middle
+ * of the targets, and a strike, a blur and a white flash follow. After the flash all targets take the damage at once.
+ * In one battle scene a character is moved 80 units away during the attack. */
 #include "ffx/oef2.h"
 #include "controller.h"
 #include "ego_objects.h"

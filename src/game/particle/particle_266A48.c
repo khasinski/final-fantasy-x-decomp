@@ -1,4 +1,8 @@
 /* tu_286 0x266a48-0x266f10: low; unk_266A48 (config/tu_map.tsv) */
+/* Two unrelated parts. The first is game balance: the growth of eight stats of an aeon, Strength to Luck (half the
+ * given value, at least 1; HP and MP are in abm_265F78.c; no C code calls these functions), and the shop's selling
+ * price of equipment and items (a quarter of the value, at least 1). The second sets up and runs a callback list of
+ * the particle system; op_ot_draw runs it after the 3D packets, and the lens flares draw from it. */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"

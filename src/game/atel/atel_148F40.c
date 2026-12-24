@@ -1,4 +1,8 @@
 /* tu_080 0x148f40-0x14b260: low; ~Atel (config/tu_map.tsv) */
+/* Loose helpers of the Atel event system between scripts, sound and save data. Main groups: loading the sound
+ * effects, footstep sounds and music of an event; the per-frame 3D sounds of the map; the actor list and draw flags
+ * of the guide map; attaching field particles, weapons and armor to actors. The rest are small get and set functions,
+ * for example party backup, shop price ratio, Al Bhed primers and help flags. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"
@@ -655,7 +659,7 @@ s32 AtelCheckEventEffectStart(s32 id)
         break;
     case 5:
         AtelSetEffectState(0);
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
     return r;
@@ -668,7 +672,7 @@ int Atel_EffectEndPoll(int id)
     switch (MsEventEffectGetStat()) {
     case 0:
     case 6:
-        r = 5;
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         AtelSetOverlayStatus(4);
         break;
     case 1:

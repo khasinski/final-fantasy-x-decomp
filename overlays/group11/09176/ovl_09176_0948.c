@@ -1,7 +1,10 @@
+/* Effect 09176 (Drain, Stamina Spring, Absorb, Mortibsorption): init of the scene. It reads how much HP the caster
+ * absorbs, which decides the size of the final burst, dims the map to half brightness for a while and starts the task
+ * that sends a trail from the target to the caster. Also used by 09177 (Drain under water) and by 09178 and 09179
+ * (Osmose, Mana Spring). */
 #include "beam_projectile.h"
 #include "ovl_resident.h"
 #include "externs.h"
-/* Shared 09176/09178/09177/09179 effect init (476 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_particle_prop_ops[];

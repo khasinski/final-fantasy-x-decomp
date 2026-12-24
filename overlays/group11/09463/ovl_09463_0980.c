@@ -1,3 +1,7 @@
+/* Effect 09463 (Self-Destruct): sets up the scene. The caster glows red, loses embers from random bones
+ * (ovl_09463_0e20.c) and moves up to the first target. There an explosion particle starts, which applies the damage
+ * to all targets; a color flash covers the moment and ovl_09463_0d58.c hides the caster. The map is darkened during
+ * the run. */
 #include "p8_character_path.h"
 #include "color_track.h"
 #include "p8_particle_setup.h"

@@ -1,6 +1,8 @@
+/* Effect 09523: init of a small scene without a battle command. Its effect script starts the same particle four times
+ * at a fixed place of the map: it is stopped after 15, 40 and 16 frames and started again, and the fourth one plays
+ * to its end. The start and stop callbacks are in ovl_09523_0bd0.c. No characters are moved and no damage is applied. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
-/* 09523 effect initializer (168 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

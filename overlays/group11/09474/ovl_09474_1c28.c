@@ -1,3 +1,7 @@
+/* Effect 09474: the scene in which Yojimbo appears. This file starts two effect scripts, one for the scene and one
+ * for cameras and sounds. First particles start at the weapon of the first target and a warp grid covers the screen;
+ * then the scene shows battle character 0x1E, which belongs to Yojimbo, a loaded prop model, and at last the caster,
+ * hidden until then. The other files are the steps that the scene script calls. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"

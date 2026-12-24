@@ -1,5 +1,10 @@
 /* tu_023 0x116cb8-0x117d38: medium; ~Ch (config/tu_map.tsv) */
+/* Texture and palette tables of characters. It turns the texture block of a loaded model into upload records for
+ * images and palettes (CLUTs) and GS TEX0 settings, and prepares the shared specular texture, which Ch_DrawMain sends
+ * when needed. It also makes a private copy of a character's palettes, so that effects can recolor it; op_2A2220.c
+ * changes hue, saturation and value of the copy. A petrified character gets no new copy. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -106,7 +111,7 @@ void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t)
     }
     t->data = in->data;
     t->blocks = t->clutBlocks;
-    Sg_GsloadInitPacket(&t->pk, 1, 0, 0, 0, 16, rrh);
+    Sg_GsloadInitPacket(&t->pk, 1, SCE_GS_PSMCT32, 0, 0, 16, rrh);
 }
 
 void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
@@ -136,7 +141,7 @@ void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
     dst->tex0.bits.PSM = src->format;
     dst->tex0.bits.TCC = 1;
     dst->tex0.bits.TFX = 0;
-    dst->tex0.bits.CPSM = 0;
+    dst->tex0.bits.CPSM = SCE_GS_PSMCT32;
     dst->tex0.bits.CSM = 0;
     dst->tex0.bits.CSA = 0;
     dst->tex0.bits.CLD = 1;

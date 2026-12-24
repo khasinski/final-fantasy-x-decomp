@@ -1,3 +1,7 @@
+/* Effect 09473 (Death): loads the resources of the effect and sets up a timeline with two entries for the first
+ * target. One applies the damage in the first frame; the other starts a particle with a 3D sound at the target
+ * (ovl_09473_08b8.c) and runs until the particle is done. ovl_09473_0d18.c steps the timeline every frame and then
+ * ends the effect. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 

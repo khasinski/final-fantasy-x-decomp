@@ -1375,6 +1375,7 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
     u8 *normalDst;
     s32 count;
     OmdPrimH *prim;
+    s32 groupType;
     u8 *spr2;
     u8 *vtxBuf;
     u8 *spr;
@@ -1478,170 +1479,173 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
         OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
     }
 
-next_prim:
-    switch (prim->ptype) {
-    case OMD_G3:
-    case OMD_G3L:
-        MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 6);
-        MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TRI;
-        OP_MD_KICK_STATE(spr2);
-        {
-            s32 type;
-            count = omdPrimCount(prim);
-            g_OpDrawStats.submittedTriangles += count;
-            type = prim->ptype;
-            prim++;
-            if (type == OMD_G3L) {
-                goto lit_tri_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-        }
-        OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_GT3:
-    case OMD_GT3L:
-        {
-            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
-            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
-        }
-        {
-            s32 type;
-            count = omdPrimCount(prim);
-            g_OpDrawStats.submittedTriangles += count;
-            type = prim->ptype;
-            prim++;
-            if (type == OMD_GT3L) {
-                goto lit_tri_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-        }
-        OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_G4:
-    case OMD_G4L:
-        MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD, 8);
-        MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_QUAD;
-        OP_MD_KICK_STATE(spr2);
-        count = omdPrimCount(prim);
-        g_OpDrawStats.submittedQuads += count;
-        {
-            s32 type = prim->ptype;
-            prim++;
-            if (type == OMD_G4L) {
-                goto lit_quad_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-        }
-        OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_GT4:
-    case OMD_GT4L:
-        {
-            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
-            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
-        }
-        count = omdPrimCount(prim);
-        g_OpDrawStats.submittedQuads += count;
-        {
-            s32 type = prim->ptype;
-            prim++;
-            if (type == OMD_GT4L) {
-                goto lit_quad_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-        }
-        OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_EXTENDED_G3:
-        {
-            s32 records = prim->pc;
-            if (records == 0) {
-                prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-                goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
+    /* One pass per group of primitives. The type is read once in front of the loop and once at the end of each pass; the end
+     * mark goes to default, which closes the model. */
+    groupType = prim->ptype;
+    for (;;) {
+        switch (groupType) {
+        case OMD_G3:
+        case OMD_G3L:
             MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 6);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TRI;
             OP_MD_KICK_STATE(spr2);
             {
-                count = records;
+                s32 type;
+                count = omdPrimCount(prim);
+                g_OpDrawStats.submittedTriangles += count;
+                type = prim->ptype;
+                prim++;
+                if (type == OMD_G3L) {
+                    goto lit_tri_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                }
+            }
+            OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr2, vtxBuf);
+            break;
+
+        case OMD_GT3:
+        case OMD_GT3L:
+            {
+                MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
+                MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+                MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
+                MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
+                OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
+            }
+            {
+                s32 type;
+                count = omdPrimCount(prim);
+                g_OpDrawStats.submittedTriangles += count;
+                type = prim->ptype;
+                prim++;
+                if (type == OMD_GT3L) {
+                    goto lit_tri_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                }
+            }
+            OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr2, vtxBuf);
+            break;
+
+        case OMD_G4:
+        case OMD_G4L:
+            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD, 8);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_QUAD;
+            OP_MD_KICK_STATE(spr2);
+            count = omdPrimCount(prim);
+            g_OpDrawStats.submittedQuads += count;
+            {
+                s32 type = prim->ptype;
+                prim++;
+                if (type == OMD_G4L) {
+                    goto lit_quad_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                }
+            }
+            OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr2, vtxBuf);
+            break;
+
+        case OMD_GT4:
+        case OMD_GT4L:
+            {
+                MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
+                MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+                MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
+                MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
+                OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
+            }
+            count = omdPrimCount(prim);
+            g_OpDrawStats.submittedQuads += count;
+            {
+                s32 type = prim->ptype;
+                prim++;
+                if (type == OMD_GT4L) {
+                    goto lit_quad_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                }
+            }
+            OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf);
+            break;
+
+        case OMD_EXTENDED_G3:
+            {
+                s32 records = prim->pc;
+                if (records == 0) {
+                    prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
+                    break;
+                }
+                MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 6);
+                MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TRI;
+                OP_MD_KICK_STATE(spr2);
+                {
+                    count = records;
+                    prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
+                    g_OpDrawStats.submittedTriangles += count;
+                }
+            }
+            OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr2, vtxBuf);
+            break;
+
+        case OMD_EXTENDED_GT3:
+            if (prim->pc == 0) {
+                prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
+                break;
+            }
+            {
+                MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
+                MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+                MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
+                MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
+            }
+            OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
+            {
+                u64 secondTex0;
+                MODEL_DRAW(spr)->dma[0] = DMA_TAG_END(6);
+                MODEL_DRAW(spr)->gif[0] = MODEL_AD_TAG(5);
+                MODEL_EXTRA(spr)->primitive.data = ((OmdExtendedGroup *)prim)->primitive;
+                secondTex0 = ((OmdExtendedGroup *)prim)->tex0;
+                if (secondTex0 == 0) {
+                    secondTex0 = ((ModelPackedTex *)spr)->tex0.data;
+                }
+                MODEL_EXTRA(spr)->tex0.data = secondTex0;
+                MODEL_EXTRA(spr)->tex0.reg = GS_REG_TEX0_1;
+            }
+            {
+                /* Saves the EE register over the call below. */
+                EE_ONLY(register u_long128 normBufQuad __asm__("$25");) /* DEBT(REG): pin to match ee-gcc register allocation */
+                EE_ONLY(savedNormBuf = normBufQuad;)
+            }
+            func_002B37A0();
+            OP_MD_KICK_STATE(spr2);
+            {
+                count = omdPrimCount(prim);
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
                 g_OpDrawStats.submittedTriangles += count;
             }
-        }
-        OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr2, vtxBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf, normBuf, savedNormBuf);
+            break;
 
-    case OMD_EXTENDED_GT3:
-        if (prim->pc == 0) {
-            prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        {
-            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
-            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
-        }
-        OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
-        {
-            u64 secondTex0;
-            MODEL_DRAW(spr)->dma[0] = DMA_TAG_END(6);
-            MODEL_DRAW(spr)->gif[0] = MODEL_AD_TAG(5);
-            MODEL_EXTRA(spr)->primitive.data = ((OmdExtendedGroup *)prim)->primitive;
-            secondTex0 = ((OmdExtendedGroup *)prim)->tex0;
-            if (secondTex0 == 0) {
-                secondTex0 = ((ModelPackedTex *)spr)->tex0.data;
-            }
-            MODEL_EXTRA(spr)->tex0.data = secondTex0;
-            MODEL_EXTRA(spr)->tex0.reg = GS_REG_TEX0_1;
-        }
-        {
-            /* Saves the EE register over the call below. */
-            EE_ONLY(register u_long128 normBufQuad __asm__("$25");) /* DEBT(REG): pin to match ee-gcc register allocation */
-            EE_ONLY(savedNormBuf = normBufQuad;)
-        }
-        func_002B37A0();
-        OP_MD_KICK_STATE(spr2);
-        {
-            count = omdPrimCount(prim);
-            prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-            g_OpDrawStats.submittedTriangles += count;
-        }
-        OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf, normBuf, savedNormBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        lit_tri_untex:
+            OP_MD_DRAW_DIRECT_TRI_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
+            break;
 
-    lit_tri_untex:
-        OP_MD_DRAW_DIRECT_TRI_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        lit_tri_tex:
+            OP_MD_DRAW_DIRECT_TRI_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
+            break;
 
-    lit_tri_tex:
-        OP_MD_DRAW_DIRECT_TRI_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        lit_quad_untex:
+            OP_MD_DRAW_DIRECT_QUAD_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
+            break;
 
-    lit_quad_untex:
-        OP_MD_DRAW_DIRECT_QUAD_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        lit_quad_tex:
+            OP_MD_DRAW_DIRECT_QUAD_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
+            break;
 
-    lit_quad_tex:
-        OP_MD_DRAW_DIRECT_QUAD_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    default:
-        break;
+        default:
+            g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
+            g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
+            OP_MD_WAIT_GIF_DMA();
+            index = g_OpScratchStackIdx;
+            g_OpScratchStackIdx = index - 1;
+            return MODEL_RENDER(spr)->state.request.packet;
+        }
+        groupType = prim->ptype;
     }
-
-    g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
-    g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
-    OP_MD_WAIT_GIF_DMA();
-    index = g_OpScratchStackIdx;
-    g_OpScratchStackIdx = index - 1;
-    return MODEL_RENDER(spr)->state.request.packet;
 }
 
 /* op_md_path3 with the fog of op_md_prim_ot_fog: only the four types without light, and no extended groups. */
@@ -2082,6 +2086,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
     u8 *normBuf;
     s32 count;
     OmdPrimH *prim;
+    s32 groupType;
     GsEnvPacket *initEnv;
     GsEnvPacket *packetEnv;
 
@@ -2192,81 +2197,83 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
 
     OP_MD_INIT_ONE8_OT(spr2);
 
-next_prim:
-    switch (prim->ptype) {
-    case OMD_G3:
-    case OMD_G3L:
-        MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 6);
-        MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TRI;
-        count = omdPrimCount(prim);
-        g_OpDrawStats.submittedTriangles += count;
-        if (prim->ptype == OMD_G3L) {
-            goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
-        }
-        prim++;
-        OP_MD_DRAW_ONE8_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_GT3:
-    case OMD_GT3L:
-        MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
-        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
-        MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
-        OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
-        count = omdPrimCount(prim);
-        g_OpDrawStats.submittedTriangles += count;
-        if (prim->ptype == OMD_GT3L) {
-            goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
-        }
-        prim++;
-        OP_MD_DRAW_ONE8_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_G4:
-    case OMD_G4L:
-        MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD, 8);
-        MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_QUAD;
-        count = omdPrimCount(prim);
-        g_OpDrawStats.submittedQuads += count;
-        if (prim->ptype == OMD_G4L) {
-            goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
-        }
-        prim++;
-        OP_MD_DRAW_ONE8_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case OMD_GT4:
-    case OMD_GT4L:
-        MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
-        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
-        MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
-        OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
-        count = omdPrimCount(prim);
-        g_OpDrawStats.submittedQuads += count;
-        if (prim->ptype != OMD_GT4L) {
+    /* One pass per group of primitives. The type is read once in front of the loop and once at the end of each pass; the end
+     * mark goes to default, which closes the model. */
+    groupType = prim->ptype;
+    for (;;) {
+        switch (groupType) {
+        case OMD_G3:
+        case OMD_G3L:
+            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE, 6);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TRI;
+            count = omdPrimCount(prim);
+            g_OpDrawStats.submittedTriangles += count;
+            if (prim->ptype == OMD_G3L) {
+                goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
+            }
             prim++;
-            OP_MD_DRAW_ONE8_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
-            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            OP_MD_DRAW_ONE8_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
+            break;
+
+        case OMD_GT3:
+        case OMD_GT3L:
+            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
+            OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
+            count = omdPrimCount(prim);
+            g_OpDrawStats.submittedTriangles += count;
+            if (prim->ptype == OMD_GT3L) {
+                goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
+            }
+            prim++;
+            OP_MD_DRAW_ONE8_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
+            break;
+
+        case OMD_G4:
+        case OMD_G4L:
+            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD, 8);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_QUAD;
+            count = omdPrimCount(prim);
+            g_OpDrawStats.submittedQuads += count;
+            if (prim->ptype == OMD_G4L) {
+                goto prim_err; /* DEBT(GOTO): the error call is shared by four cases; written out in each case gcc does not merge them */
+            }
+            prim++;
+            OP_MD_DRAW_ONE8_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
+            break;
+
+        case OMD_GT4:
+        case OMD_GT4L:
+            MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
+            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_LOW(prim, reqBuf);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
+            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_HIGH(prim, reqBuf);
+            OP_MD_OT_UV_SCROLL(spr2, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
+            count = omdPrimCount(prim);
+            g_OpDrawStats.submittedQuads += count;
+            if (prim->ptype != OMD_GT4L) {
+                prim++;
+                OP_MD_DRAW_ONE8_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
+                break;
+            }
+        prim_err:
+            DebugPrintf(g_OpMdOne8LightErrMsg);
+            func_002EA328(1); /* does not return */
+
+        default:
+            g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
+            g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
+            OP_MD_FLUSH_ONE8_OT(spr2);
+            {
+                s32 idx = g_OpScratchStackIdx;
+                g_OpScratchStackIdx = idx - 1;
+            }
+            return MODEL_RENDER(spr)->state.request.packet + 0x40;
         }
-    prim_err:
-        DebugPrintf(g_OpMdOne8LightErrMsg);
-        func_002EA328(1);
-        break;
-
-    default:
-        break;
+        groupType = prim->ptype;
     }
-
-    g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
-    g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
-    OP_MD_FLUSH_ONE8_OT(spr2);
-    {
-        s32 idx = g_OpScratchStackIdx;
-        g_OpScratchStackIdx = idx - 1;
-    }
-    return MODEL_RENDER(spr)->state.request.packet + 0x40;
 }
 
 /* op_md_one8 with the fog of op_md_prim_ot_fog, and without the lighting of normals. */

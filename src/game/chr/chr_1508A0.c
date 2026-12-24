@@ -1,4 +1,8 @@
 /* tu_090 0x1508a0-0x150d70: low; unk_1508A0 (config/tu_map.tsv) */
+/* Script functions 5004 to 500f and 5011 of the Atel scripts, which work on the character of the calling actor. They
+ * test and release its motion and set its scale, visibility, weight, ground height and body collision; 500c does
+ * nothing, and the last one frees a motion group of its model. If the actor has no character, they change nothing and
+ * return 0. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

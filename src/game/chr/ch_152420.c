@@ -1,4 +1,8 @@
 /* tu_093 0x152420-0x1530d8: low; ~Ch (config/tu_map.tsv) */
+/* ATEL script functions of the character group (0x504e to 0x506c), continuing ch_150D70.c. One part starts reads of
+ * character data and motion groups and waits until they are loaded. The other sets or reads details of a character:
+ * hidden model parts, texture and palette base in GS memory, motion blend and loop count, map shade, culling and
+ * point lights. The work is done by the Ch_ and ChN_ functions of chr/. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"
@@ -262,7 +266,7 @@ int Native_5062_ChrSyncSystemMgrp_Poll(int a, int *p)
     } else if (ChN_ReadSystemMGRPsync(p[0], p[1]) != 0) {
         return 0;
     }
-    return 5;
+    return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 s32 Native_5062_ChrSyncSystemMgrp_Result(int a, s32 *b)
@@ -282,7 +286,7 @@ int Native_5063_ChrSyncSystemMgrp_Poll(int a, int *p)
 {
     if (p[2]) {
         p[3] = ChN_ReadSystemMGRPsync(p[0], p[1]);
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return ChN_ReadSystemMGRPsync(p[0], p[1]) == 0;
 }
@@ -296,7 +300,7 @@ int Atel_ChrDataReadSyncPoll(int *p)
 {
     if (p[2]) {
         p[3] = Ch_DataReadSync(p[0]);
-        return 5;
+        return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
     return Ch_DataReadSync(p[0]) == 0;
 }

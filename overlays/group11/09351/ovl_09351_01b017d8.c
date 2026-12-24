@@ -1,3 +1,7 @@
+/* Effect 09351 (Hellfire): the caster leaps, dives and sends two beams into the ground, and a burst lifts all targets
+ * into the air. It then shoots a fireball at them, tears a slab out of the map floor and throws it, so that it breaks
+ * into 18 pieces. The targets fall down, and each takes its damage on landing. This init starts the script that
+ * drives the scene and the two tasks that run it. */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "model_particle_scene.h"

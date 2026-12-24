@@ -1,4 +1,8 @@
 /* tu_170 0x1a21e0-0x1a43b0: low; ~rcef (config/tu_map.tsv) */
+/* Helper functions for the battle effects built on the rcef module; many effect overlays call them. They find
+ * characters and read their position, direction and element matrices, list the targets of an effect, change palettes,
+ * and start screen color, shake and blur. They also play the sounds and vibration of the effect's resource file. The
+ * first functions are waiting steps for rcef tasks. */
 #include "common.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/model_draw.h"

@@ -1,8 +1,11 @@
+/* Effect 09608: three members of one side disappear from the battle: the caster and the two characters next to it in
+ * number. Each one who is alive plays motion 0x98 with particles at its place and becomes invisible after 30 to 58
+ * frames; one who is dead fades out in 30 frames. This init starts everything together with one sound; the task in
+ * ovl_09608_0c60.c hides them and ends the effect. No named command uses this effect. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"
 #include "effect_target_table.h"
-/* Battle-effect overlay 09608: 0x01B008D8..0x01B00C60 */
 
 extern s32 g_withdraw_target_ids[];
 extern u8 g_particle_prop_ops[];

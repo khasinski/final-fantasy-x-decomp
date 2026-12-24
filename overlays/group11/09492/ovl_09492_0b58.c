@@ -1,3 +1,7 @@
+/* Effect 09492 (Slice & Dice, underwater): init and the two tasks of the scene. The caster dashes past the targets
+ * and hits one of them on each pass; the order of the hits is random, their number per target is fixed before.
+ * ovl_09492_23e8.c is the state machine of the dashes, ovl_09492_1610.c finds the way past the target. In three
+ * battle scenes and against one model fixed way points replace it. 09435 is the version above water. */
 #include "scene.h"
 #include "p8_particle_setup.h"
 

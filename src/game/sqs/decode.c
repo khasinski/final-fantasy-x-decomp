@@ -1,4 +1,8 @@
 /* tu_277 0x254028-0x254a38: medium; decode (config/tu_map.tsv) */
+/* Three unrelated parts. The spline functions find the point of a curve that is nearest to a given position; the
+ * battle camera uses them to stay near its path. The movie functions turn the camera data in a movie stream into view
+ * and screen matrices for the 3D scene. The last ones unpack compressed data by the method in its first byte, for the
+ * CD reader and the movie sound. */
 #include "common.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_map.h"

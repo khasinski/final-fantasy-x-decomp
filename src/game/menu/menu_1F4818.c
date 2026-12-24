@@ -1,4 +1,8 @@
 /* tu_220 0x1f4818-0x1f5060: low; unk_1F4818 (config/tu_map.tsv) */
+/* Draws the plate behind one row of a menu list: a left end, a bar that fills the width, and for some kinds a small
+ * icon on it. A kind number chooses one of four color pairs and the icon. One set of functions adds to a given
+ * packet, for the lists of the main menu and the shops (through tk_226BF0.c); the other adds to the common menu
+ * packet, for the item, weapon and ability lists of the battle result screen (tk_220F30.c). */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_caption.h"

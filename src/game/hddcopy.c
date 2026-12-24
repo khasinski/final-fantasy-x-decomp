@@ -1,5 +1,10 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
+/* Installs the game's disc files on the PS2 hard disk. A background thread creates the partition, copies each file
+ * from the DVD with a compare after every write, and writes the browser icon data. libmscd.c uses the other parts:
+ * mounting, the check of an existing install, and reads from the installed files. Also here: the two pictures the
+ * menu (to_1691C8.c) draws while installing, and a test that compares the installed files with the DVD. */
 #include "common.h"
+#include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
@@ -1275,11 +1280,11 @@ void hdd_HelpPicture(int idx, int tbp)
             g_HelpPictureBuf[(y << 7) + x] = *src++;
         }
     }
-    sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(buf, tbp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecLoadImage(buf, pal);
     sceGsSyncPath(0, 0);
-    sceGsSetDefLoadImage(buf, tbp + 4, 2, 0x13, 0, 0, 0x80, 0x80);
+    sceGsSetDefLoadImage(buf, tbp + 4, 2, SCE_GS_PSMT8, 0, 0, 0x80, 0x80);
     FlushCache(0);
     sceGsExecLoadImage(buf, g_HelpPictureBuf);
     sceGsSyncPath(0, 0);
@@ -1312,11 +1317,11 @@ void hdd_WallFrame(int idx, int tbp)
             g_HelpPictureBuf[(y << 9) + x] = *src++;
         }
     }
-    sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(buf, tbp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
     FlushCache(0);
     sceGsExecLoadImage(buf, pal);
     sceGsSyncPath(0, 0);
-    sceGsSetDefLoadImage(buf, tbp + 4, 8, 0x13, 0, 0, 0x200, 0x200);
+    sceGsSetDefLoadImage(buf, tbp + 4, 8, SCE_GS_PSMT8, 0, 0, 0x200, 0x200);
     FlushCache(0);
     sceGsExecLoadImage(buf, g_HelpPictureBuf);
     sceGsSyncPath(i, 0);

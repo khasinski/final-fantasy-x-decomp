@@ -1,4 +1,8 @@
 /* tu_122 0x171ce8-0x171ef0: low; unk_171CE8 (config/tu_map.tsv) */
+/* Constants of the disc layout for libmscd.c: number of the size table and module size files, and sector and size of
+ * the file index tables. There is one set for each of the seven languages, but all sets hold the same values. For
+ * each constant libmscd.c has a function that chooses the set by the language and the English setting of the save
+ * data. The last function returns the build date string. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

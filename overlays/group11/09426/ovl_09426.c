@@ -1,3 +1,6 @@
+/* Effect 09426 (Megiddo Flame): a ball grows at the caster, then flies in a curve to the first target. Red embers
+ * trail behind it, and a flat sprite on the ground follows below it. The impact plays a sound, starts a burst at the
+ * target and deals the damage. The steps are task callbacks of the resident rcef effect runtime. */
 /* EE Battle-Effect Overlay: group 0x11, file 09426
  * Load base: 0x01B00000, .text: 0x01B00760..0x01B01738 (32 functions)
  */
