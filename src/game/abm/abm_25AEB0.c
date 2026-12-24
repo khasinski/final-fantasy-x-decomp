@@ -850,10 +850,10 @@ void AbmapDrawNodesEamap(void)
                 VU0_ABM_MUL_MATRIX_SRC_FIRST(viewMatrix, mat, modelMatrix);
                 e = &tbl[ent->parameterId];
                 if (ent->flags & mask) {
-                    shapeWork.draw.color.word = 0x80606060;
+                    shapeWork.draw.color = 0x80606060;
                     a0 = e->active;
                 } else {
-                    shapeWork.draw.color.word = 0x80252424;
+                    shapeWork.draw.color = 0x80252424;
                     a0 = e->inactive;
                 }
                 op_shape_draw(a0, &shapeWork.draw);
