@@ -11,9 +11,9 @@ void effect_targets_init_battle(void);
 void effect_save_screen_color(void);
 void effect_task_pool_init(void);
 void effect_list_pool_init(void);
-void effect_tex_clut_cue_range(void *a0, int a1, int a2);
-void effect_sound_cue_range(void *a0, int a1, int a2);
-void effect_sound_stream_cue(void *a0, int a1, int a2);
+void effect_tex_clut_cue_range(void *resource, int first, int last);
+void effect_sound_cue_range(void *resource, int first, int last);
+void effect_sound_stream_cue(void *resource, int sound, int stream);
 
 int banishing_blade_effect_init(int effectKey)
 {

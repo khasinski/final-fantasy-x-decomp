@@ -7,15 +7,15 @@
 extern s32 g_elem_throw_flash_particle_ids[];
 
 extern void sceVu0UnitMatrix(float (*m)[4]);
-extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
-extern void seeded_trail_init(SeededTrail *a0, ShapeAnimation *tex);
+extern void seeded_trail_draw_zbias(SeededTrail *trail, float (*m)[4], float *v);
+extern void seeded_trail_init(SeededTrail *trail, ShapeAnimation *tex);
 
-void reels_elem_charge_trail_task(P8Task *a0)
+void reels_elem_charge_trail_task(P8Task *task)
 {
     float basis[4][4];
     float pos[4];
-    Scene9688 *g = g_scene;
-    TrailGroup *group = &g->elem;
+    Scene9688 *scene = g_scene;
+    TrailGroup *group = &scene->elem;
     SeededTrail *trail;
 
     if (group->remaining > 0) {
@@ -28,7 +28,7 @@ void reels_elem_charge_trail_task(P8Task *a0)
             trail->steps--;
             COPY_VEC(pos, group->lastPosition);
         } else {
-            effect_task_free(a0);
+            effect_task_free(task);
             return;
         }
     } else {
@@ -47,8 +47,8 @@ void reels_elem_charge_trail_task(P8Task *a0)
 
 void reels_elem_fire_trail_init(SeededTrail *trail)
 {
-    ShapeAnimation *tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 11);
-    seeded_trail_init(trail, tex);
+    ShapeAnimation *animation = *particle_mgr_get_shape_anim(&g_particle_mgr, 11);
+    seeded_trail_init(trail, animation);
     trail->steps = 0x10;
     trail->spacing = 1.0f;
     trail->endScale = 0.5f;
@@ -57,8 +57,8 @@ void reels_elem_fire_trail_init(SeededTrail *trail)
 
 void reels_elem_charge_trail_start(void)
 {
-    Scene9688 *g = g_scene;
-    TrailGroup *group = &g->elem;
+    Scene9688 *scene = g_scene;
+    TrailGroup *group = &scene->elem;
 
     if (group->mode == 0) {
         reels_elem_fire_trail_init(&group->trail);
@@ -71,18 +71,17 @@ void reels_elem_charge_trail_start(void)
 
 void reels_elem_throw_flash_start_free_all(void)
 {
-    Scene9688 *g = g_scene;
-    TrailGroup *group = &g->elem;
-    s32 idx;
-    P8PObj *it;
-    float f;
+    Scene9688 *scene = g_scene;
+    TrailGroup *group = &scene->elem;
+    s32 id;
+    P8PObj *object;
 
     particle_mgr_free(&g_particle_mgr, group->source);
-    idx = g_elem_throw_flash_particle_ids[group->mode];
-    it = &g->items[idx];
-    particle_mgr_start(&g_particle_mgr, it, idx, 0, 0, 0, 0.2f);
-    effect_caster_weapon_get_pos(it->trans.f);
-    it->rot.v.y = g->heading;
-    it->offset.v.y = 3.0f;
-    it->offset.v.z = -3.0f;
+    id = g_elem_throw_flash_particle_ids[group->mode];
+    object = &scene->items[id];
+    particle_mgr_start(&g_particle_mgr, object, id, 0, 0, 0, 0.2f);
+    effect_caster_weapon_get_pos(object->trans.f);
+    object->rot.v.y = scene->heading;
+    object->offset.v.y = 3.0f;
+    object->offset.v.z = -3.0f;
 }

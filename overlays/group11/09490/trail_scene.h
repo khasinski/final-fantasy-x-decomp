@@ -36,7 +36,7 @@ void effect_caster_weapon_show(void);
 void seeded_trail_init(SeededTrail *, ShapeAnimation *);
 void seeded_trail_draw_zbias_gated(SeededTrail *, EffectVec *basis, float *position);
 void blitz_weapon_draw_mdc(float *angles, float *position, int alpha);
-void func_01B046A8(P8PObj *);
+void effect_caster_weapon_sync_pobj_pos(P8PObj *);
 int effect_target_get_chr_id(int);
 void effect_target_get_pos(int, float *position, int);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);

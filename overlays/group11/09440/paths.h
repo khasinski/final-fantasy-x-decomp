@@ -3,6 +3,7 @@
 
 #include "vu0.h"
 #include "p8_types.h"
+#include "p8_effects.h"
 #include "color_track.h"
 #include "vu0_overlay.h"
 
@@ -65,7 +66,7 @@ typedef struct {
     u8 padBF0[0x10];
     ColorTrack flash;           /* 0xC00 */
     u8 padCA0[0x180];
-    P8EffectTrack tracks[3];
+    P8Fade tracks[3];
     u8 padEE0[0x60];
     u8 attachment[0x40];
     CurvedPath paths[4];
@@ -82,7 +83,7 @@ typedef struct {
 extern EffectWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void effect_screen_fade_gray_start(P8EffectTrack *, float, float, int, int);
+void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 void banishing_blade_path_task(PathTask *);
 extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *), effect_target_get_pos(int, void *, int);

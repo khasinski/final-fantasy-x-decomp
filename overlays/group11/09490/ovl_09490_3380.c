@@ -19,7 +19,7 @@ void reels_aurochs_charge_start(void) {
     w = &s->objects[34];
     particle_mgr_start(d, w, 0x22, 0, 0, 0, 0.08f);
     w->rot.v.y = s->yaw;
-    w->on_tick = func_01B046A8;
+    w->on_tick = effect_caster_weapon_sync_pobj_pos;
 }
 
 void reels_aurochs_ground_aura_start(void) {
