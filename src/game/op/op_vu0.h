@@ -321,10 +321,13 @@ static inline void OPUS_MOTION_INTEGRATE(void *p)
         __asm__ volatile(OP_RAND_UNSIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$5"); \
         __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
     }
+/* The two shifts widen the 32-bit result to the whole register.
+ * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (op_irandom) */
 #define OP_RAND_INT(out, range) \
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
-                     : "=r"(out) : "r"(range) : "$3", "$4", "$5")
-/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq) */
+                     "\n\tdsll32   %0, %0, 0\n\tdsra32   %0, %0, 0" \
+                     : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
+/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq, op_irandom_p) */
 #define OP_RAND_INT_POSITIVE(out, range) \
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_UNSIGNED_INSNS("vitof0.x $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
                      : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")

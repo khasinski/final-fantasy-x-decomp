@@ -508,7 +508,8 @@ CASES.update({
                        "atel_snd_distance_xyz(); atel_snd_store_distance(a3);"),
     "OPF_POS_FROM_PARAM": ("p", "T_SEL(int r; OPF_POS_FROM_PARAM(r, a0, a0), ScriptSub s; u8 *r; __builtin_memcpy(&s.params[1], a0 + 0x10, 16); "
                            "OPF_POS_FROM_PARAM(r, &s, a0); __builtin_memcpy(r + 0x60, s.pos, 16));"),
-    "opf_lerp": ("Xpppp", "u_long128 q; q = opf_lerp(a2, a3, a4); OPF_STORE_XY(a1, 16, q); OPF_GET_Z(a0, q);"),
+    "OPF_LERP_POS": ("ppppp", "OPF_LERP_POS((float *)a0, (float *)a2, (float *)a3, (float *)a4);"),
+    "OPF_GET_Z": ("Xpp", "u_long128 q; MMI_LQV(q, 0, a2); OPF_STORE_XY(a1, 16, q); OPF_GET_Z(a0, q);"),
     "OPF_GET_Z_APART": ("Xp", "u_long128 q; MMI_LQV(q, 0, a1); OPF_GET_Z_APART(a0, q);"),
     "OP_LIGHT_COLOR": ("XXp", "OP_LIGHT_COLOR_RGBA(a0, a2); OP_LIGHT_COLOR_RGB(a1, a2);"),
 })
