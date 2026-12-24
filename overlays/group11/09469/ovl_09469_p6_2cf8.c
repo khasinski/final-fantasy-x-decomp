@@ -1,150 +1,97 @@
-#include "ovl_9664_types.h"
+#include "../09456/fury_scene.h"
+#include "ovl_resident.h"
 
-extern u8 g_target_group[];
-extern u8 g_bg_light[];
-extern u8 g_scene_root[];
-extern u8 g_effect_root[];
-extern void *g_ovl_ptr_630;
-extern void *g_ovl_ptr_634;
-extern void *g_ovl_ptr_65c;
-extern void *g_ovl_ptr_658;
+extern void firaga_fury_hit_start(FuryHit *hit, EgoChr *target, float volume);   /* the last parameter is guessed */
 
-extern void EgoTgts_init(void *msg);
-extern void EgoBgVal_init(void *msg);
-extern void EgoBgVal_start_fade(void *msg);
-extern void EgoBgVal_start_fade_with_threshold(void *msg);
-extern void EgoListItm_unlink(void *msg);
-extern int fn_sys_1bb3f0(void *a0, void *a1, int *a2, int *a3, int *a4);
-extern float fn_sys_1aced8(void);
-extern void firaga_fury_hit_start(void *a0, void *a1, float farg);
-extern int fn_sys_1ce1a8(void *a0);
-extern void fn_sys_1ce2f0(void *a0, int a1);
-extern void fn_sys_1cdd38(void *a0);
-
-static __inline__ void call_3550(void *a, void *b, void *c, void *d, u8 e) {
-    Msg3550 m;
-    m.a = a;
-    m.b = b;
-    m.c = c;
-    m.d = d;
-    m.e = e;
-    EgoTgts_init(&m);
-}
-
-static __inline__ void call_78a0(void *a, void *b) {
-    void *m[2];
-    m[0] = a;
-    m[1] = b;
-    EgoBgVal_init(m);
-}
-
-static __inline__ void call_79d0(void *a, void *b, float c) {
-    Msg79d0 m;
-    m.a = a;
-    m.b = b;
-    m.c = c;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void call_7ab0(void *a, void *b, float c, float d) {
-    Msg7ab0 m;
-    m.a = a;
-    m.b = b;
-    m.c = c;
-    m.d = d;
-    EgoBgVal_start_fade_with_threshold(&m);
-}
-
-void ovl_09469_p6_2cf8(void **arg) {
-    Ovl9664Ctx *ctx = (Ovl9664Ctx *)arg[1];
-    Ovl9664B10 *b10 = (Ovl9664B10 *)g_target_group;
-    u8 *a50 = g_bg_light;
+void ovl_09469_p6_2cf8(EgoTaskCall *call) {
+    FuryScene *scene = call->context;
+    EgoTgts *targets = &g_target_group;
+    ModelLight *light = &g_bg_light;
     int i;
     int dummy;
-    void *m_end;
 
-    switch (ctx->state) {
+    switch (scene->state) {
     case 0:
-        call_3550(b10, g_scene_root, g_ovl_ptr_630, 0, 1);
-        call_78a0(a50, g_effect_root);
-        *(float *)(a50 + 108) = 0.3f;
-        *(float *)(a50 + 104) = 0.3f;
-        *(float *)(a50 + 100) = 0.3f;
-        *(float *)(a50 + 96) = 0.3f;
-        *(float *)(a50 + 56) = 0.3f;
-        *(float *)(a50 + 52) = 0.3f;
-        *(float *)(a50 + 48) = 0.3f;
-        call_79d0(a50, 0, 0.1f);
-        ctx->state = 10;
+        ego_tgts_init(targets, &g_scene_root, g_effect_id, 0, 1);
+        ego_bg_val_init(light, &g_effect_root);
+        light->factors[3] = 0.3f;
+        light->factors[2] = 0.3f;
+        light->factors[1] = 0.3f;
+        light->factors[0] = 0.3f;
+        light->color[2] = 0.3f;
+        light->color[1] = 0.3f;
+        light->color[0] = 0.3f;
+        ego_bg_val_start_fade(light, 0, 0.1f);
+        scene->state = 10;
     case 10:
-        ctx->total = 0;
-        for (i = 0; i < b10->count; i++) {
-            int n = fn_sys_1bb3f0(g_ovl_ptr_634, *(void **)(b10->items[i] + 84), &dummy, &dummy, &dummy);
-            ctx->counts[i] = n;
-            ctx->total += n;
+        scene->total = 0;
+        for (i = 0; i < targets->count; i++) {
+            int n = MsGetDamageInfo(g_caster_id, targets->chrs[i].id, &dummy, &dummy, &dummy);
+            scene->counts[i] = n;
+            scene->total += n;
         }
         {
-            float total = (float)ctx->total;
-            for (i = 0; i < b10->count; i++) {
-                ctx->probs[i] = (float)ctx->counts[i] / total;
+            float total = (float)scene->total;
+            for (i = 0; i < targets->count; i++) {
+                scene->chances[i] = (float)scene->counts[i] / total;
             }
         }
         for (i = 0; i < 6; i++) {
-            *(int *)(ctx->slots[i] + 732) = 255;
+            FuryHit *hit = &scene->hits[i];
+            hit->state = FURY_HIT_FREE;
         }
-        ctx->timer = 0;
-        ctx->state += 1;
+        scene->timer = 0;
+        scene->state += 1;
     case 11:
-        if (ctx->timer-- > 0) {
+        if (scene->timer-- > 0) {
             break;
         }
-        i = ctx->total % 5;
-        if (*(int *)(ctx->slots[i] + 732) != 255) {
+        i = scene->total % 5;
+        if (scene->hits[i].state != FURY_HIT_FREE) {
             break;
         }
         {
-            float r = fn_sys_1aced8() - 0.99f;
-            for (dummy = 0; dummy < b10->count - 1; dummy++) {
-                if (r < ctx->probs[dummy]) break;
-                r -= ctx->probs[dummy];
+            float r = frnd() - 0.99f;
+            for (dummy = 0; dummy < targets->count - 1; dummy++) {
+                if (r < scene->chances[dummy]) break;
+                r -= scene->chances[dummy];
             }
-            firaga_fury_hit_start(ctx->slots[i], b10->items[dummy],
-                        (fn_sys_1aced8() - 0.99f) * 0.4f + 0.8f);
-            ctx->total -= 1;
-            if (ctx->total == 0) {
-                fn_sys_1cdd38(g_ovl_ptr_658);
-                ctx->frame = 0;
-                ctx->state += 1;
+            firaga_fury_hit_start(&scene->hits[i], &targets->chrs[dummy],
+                        (frnd() - 0.99f) * 0.4f + 0.8f);
+            scene->total -= 1;
+            if (scene->total == 0) {
+                MsEffectPlayEndMotion(g_effect_id);
+                scene->frame = 0;
+                scene->state += 1;
                 break;
             }
-            ctx->counts[dummy] -= 1;
-            ctx->timer = 28;
-            for (i = 0; i < b10->count; i++) {
-                ctx->probs[i] = (float)ctx->counts[i] / (float)ctx->total;
+            scene->counts[dummy] -= 1;
+            scene->timer = 28;
+            for (i = 0; i < targets->count; i++) {
+                scene->chances[i] = (float)scene->counts[i] / (float)scene->total;
             }
         }
         break;
     case 12:
-        if (ctx->frame < 60) {
+        if (scene->frame < 60) {
             break;
         }
-        *(float *)(a50 + 108) = 1.0f;
-        *(float *)(a50 + 104) = 1.0f;
-        *(float *)(a50 + 100) = 1.0f;
-        *(float *)(a50 + 96) = 1.0f;
-        *(float *)(a50 + 56) = 1.0f;
-        *(float *)(a50 + 52) = 1.0f;
-        *(float *)(a50 + 48) = 1.0f;
-        call_7ab0(a50, 0, 0.05f, 1.0f);
-        ctx->state = 10000;
+        light->factors[3] = 1.0f;
+        light->factors[2] = 1.0f;
+        light->factors[1] = 1.0f;
+        light->factors[0] = 1.0f;
+        light->color[2] = 1.0f;
+        light->color[1] = 1.0f;
+        light->color[0] = 1.0f;
+        ego_bg_val_start_fade_with_threshold(light, 0, 0.05f, 1.0f);
+        scene->state = 10000;
         break;
     case 10000:
-        if (fn_sys_1ce1a8(g_ovl_ptr_65c) != 0) {
-            fn_sys_1ce2f0(g_ovl_ptr_65c, 0);
-            m_end = arg[0];
-            EgoListItm_unlink(&m_end);
+        if (MsEffectCheckMotion(g_caster_id) != 0) {
+            MsEffectEndMotion(g_caster_id, 0);
+            ego_task_unlink(call->task);
         }
         break;
     }
-    ctx->frame += 1;
+    scene->frame += 1;
 }

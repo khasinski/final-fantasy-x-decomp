@@ -1,6 +1,6 @@
 #include "effect_script.h"
 #include "ffx/oef2.h"
-#include "p8_types.h"
+#include "yojimbo_scene.h"
 
 typedef struct {
     u8 pad00[0x4];
@@ -16,12 +16,10 @@ extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
 extern WorkA90 g_targets;
-extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern EffectScript g_camera_script;
-extern void *g_scene;
 extern void *g_shape_packet_buf;
 extern Oef2Hdr g_effect_oef2_data;
 
@@ -47,7 +45,7 @@ int yojimbo_summon_short_scene_start(void)
     g_particle_heap_buf = 0;
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x140000;
-    g_scene = base + 0x1D1400;
+    g_scene = (YojimboWork *)(base + 0x1D1400);
 
     g_targets.b15 = 0x1E;
     {
