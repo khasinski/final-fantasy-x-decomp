@@ -1,5 +1,6 @@
 #include "model_particle_scene.h"
 #include "vector_ops.h"
+#include "p8_math.h"
 
 extern ParticleScene9607 *g_scene_work;
 
@@ -14,12 +15,7 @@ void dark_hellfire_short_rear_stance_start(void) {
     float heading;
 
     scene->facing[0] = 0.0f;
-    heading = scene->heading - 0.52359879f;
-    if (heading > 3.1415927f) {
-        heading -= 6.2831855f;
-    } else if (heading < -3.1415927f) {
-        heading += 6.2831855f;
-    }
+    heading = wrapped_angle(scene->heading - 0.52359879f);
     scene->facing[2] = 0.0f;
     scene->facing[1] = heading;
     effect_target_make_scale_rot_mtx(-1, scene->transform, &scene->facing[0]);

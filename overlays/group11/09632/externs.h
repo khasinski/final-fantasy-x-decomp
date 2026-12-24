@@ -5,7 +5,7 @@
 extern int g_effect_id;
 extern unsigned char g_particle_mgr[];
 extern void *g_ppp_packet_buf;
-extern void *g_shape_packet_buf;
+extern unsigned char *g_shape_packet_buf;
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_visible(int, int);
 extern void effect_target_set_hide_effect(int, int);

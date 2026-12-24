@@ -7,6 +7,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -18,12 +19,9 @@ extern float g_sister_glide_frames[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
 extern EffectTargetTable g_targets;
-extern u8 *g_shape_packet_ptr;
 extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
-extern EffectScript g_scene_script;
-extern EffectScript g_camera_script;
 extern P8Motion g_summoner_motion_seq;
 extern s32 g_summoner_motion_seq_done;
 extern P8Motion g_left_sister_motion_seq;
@@ -44,8 +42,6 @@ extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void animated_particle_pool_init(void *, s32);
-extern void shape_draw_work_reset(void);
-extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
 extern void effect_task_free(void *);
@@ -152,10 +148,7 @@ void magus_summon_script_task(P8Task *task)
     MagusSummonWork *work = g_scene_work;
     s32 finished;
 
-    shape_draw_work_reset();
-    g_shape_packet_ptr = g_shape_packet_buf;
-    finished = effect_script_run(&g_scene_script);
-    effect_script_run(&g_camera_script);
+    finished = run_scene_scripts();
     if (finished == 0) {
         copy_vec(work->chrMatrices[0].r[3].f, work->poses[0].position.f);
         copy_vec(work->chrMatrices[1].r[3].f, work->poses[1].position.f);

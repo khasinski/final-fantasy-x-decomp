@@ -1,16 +1,15 @@
 /* One function shared by containers 09194, 09647: the includer defines SHARED_FN and declares the globals. */
 #include "energy_ray_beam.h"
 
-#ifdef ENERGY_RAY_SHORT /* defined by 09647 */
-typedef EnergyRayShortBeam DamageBeam;
-#else
-typedef EnergyRayLongBeam DamageBeam;
+/* The type of the beam; 09647 names the short one. */
+#ifndef SHARED_BEAM
+#define SHARED_BEAM EnergyRayLongBeam
 #endif
 
 /* Every 0.1 s one hit: particles where the ray touched something, and the damage number after the fifth. */
 void SHARED_FN(EgoTaskCall *call)
 {
-    DamageBeam *beam = call->context;
+    SHARED_BEAM *beam = call->context;
 
     if (g_update_paused != 0) {
         return;

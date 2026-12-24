@@ -17,6 +17,12 @@ typedef struct {
     u8 pad44[0x0C];
 } SceneTranslation;
 
+/* The point moves with `mat` from now on. */
+static __inline__ void scene_translation_set_source(SceneTranslation *point, EgoStdMat *mat)
+{
+    point->source = (ComponentTransformNode *)mat;
+}
+
 typedef struct {
     SceneTranslation *object;
     EgoNode *parent;
