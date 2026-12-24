@@ -217,7 +217,6 @@ typedef struct YiMatrix {
     float m[4][4];
 } __attribute__((aligned(8))) YiMatrix;
 
-/* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
 /* What yiPushRenderState keeps of a YiDObj */
 typedef struct YiSavedDObj {
     float f98;
@@ -241,18 +240,41 @@ typedef struct YiSavedState {
     YiSavedDObj ent[128];
 } YiSavedState;
 
+/* A matrix as yiRender_draw sends it to VU1: one quadword of tag and VIF codes in front (yiPkUnpackMatrixDma) */
+typedef struct YiMatrixPacket {
+    u32 head[4];
+    float m[4][4];
+    u8 pad_50[0x10];
+} YiMatrixPacket;
+
+/* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
 typedef struct YiRenderWork {
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
     s32 clutPacketQwc; /* length of the CLUT upload packet including the quadword before source */
-    u8 pad_13B14[0x1C];
+    u8 pad_13B14[0xC];
+    u32 outputHead[4]; /* sent together with output, like the quadword before source */
     YiPaletteRow output[YI_PALETTE_COUNT];
-    u8 pad_27630[0x80];
+    u8 textureHead[0x80]; /* sent together with textureData */
     u8 textureData[0x40000]; /* copy of the texture memory from block 0x3C00 on (yiStoreVramToTextureData) */
-    u8 pad_676B0[0x67F20 - 0x676B0];
+    u8 pad_676B0[0x10];
+    u32 pkt676C0[16][4];
+    u32 pkt677C0[4][16][4]; /* one for each value of the second argument of yiRender_draw */
+    YiMatrixPacket screenPacket;
+    YiMatrixPacket cameraPacket;
+    YiMatrixPacket cameraRotPacket;
+    YiMatrixPacket cameraAltPacket;
+    YiMatrixPacket pkt67D40;
+    YiMatrixPacket pkt67DA0;
+    YiMatrixPacket lightPacket;
+    YiMatrixPacket lightColorPacket;
+    YiMatrixPacket pkt67EC0; /* of m68090 */
     s32 w67F20;
-    u32 w67F24;
-    u8 pad_67F28[0x10];
+    u32 w67F24; /* bit mask of the h84 of the objects to draw (yiSetDrawMask) */
+    u8 pad_67F28[4];
+    u32 w67F2C;
+    u32 w67F30;
+    u8 pad_67F34[4];
     u32 mode;
     u8 pad_67F3C[4];
     s32 w67F40;
@@ -288,7 +310,8 @@ typedef struct YiRenderWork {
     u8 pad_68394[4];
     float f68398;
     float f6839C;
-    u8 pad_683A0[8];
+    float f683A0;
+    u8 pad_683A4[4];
     YiRgba backColor[3]; /* only the first one is used by yiSetBackColor */
     u32 objectCount;
     struct YiObj180618 *objects[256];
@@ -319,7 +342,13 @@ typedef struct YiRenderWork {
     u32 wBCB1C; /* capacity of the wBCB10 buffer in 16-byte units */
     void *wBCB20;
     void *wBCB24;
-    u8 pad_BCB28[0x1C];
+    void *wBCB28;
+    u32 wBCB2C;
+    u_long128 *chain; /* DMA tags of the frame */
+    u_long128 *chainEnd;
+    u8 pad_BCB38[4];
+    u32 chainCount;
+    u32 chainCapacity;
     float angleX; /* degrees */
     float angleY;
     YiPaletteTransform palette;
