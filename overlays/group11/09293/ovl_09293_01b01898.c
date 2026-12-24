@@ -31,7 +31,7 @@ extern u8 g_work_mem[];
 void death_aura_nodes_init(void);
 void death_target_apply_tex_and_mdc(void);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
-void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
+void effect_screen_fade_gray_start(void *a0, float a3, float a4, int a1, int a2);
 
 int dissolve_death_scene_init(void)
 {
@@ -118,9 +118,9 @@ int dissolve_death_scene_init(void)
     g_screen_flash.fix = 0;
     effect_color_flash_start(&g_screen_flash, 0x18);
 
-    effect_screen_fade_gray_start(&g_screen_fades[0], 0x5A, 0, 1.0f, 0.45f);
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.45f, 0x5A, 0);
     g_screen_fades[0].end[1] = 0.5f;
-    effect_screen_fade_gray_start(&g_screen_fades[1], 0x5A, 0x15E, 0.45f, 1.0f);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.45f, 1.0f, 0x5A, 0x15E);
     g_screen_fades[1].start[1] = 0.5f;
 
     effect_set_map_color_mod(1);

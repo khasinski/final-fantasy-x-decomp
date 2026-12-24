@@ -213,7 +213,7 @@ void dissolve_death_restore_lights_start(void)
     effect_light_mgr_set_color(s0, 1, s0->sub230, 30);
     effect_light_mgr_set_color(s0, 2, s0->sub240, 30);
     effect_light_mgr_set_color(s0, 3, s0->sub250, 30);
-    effect_screen_fade_gray_start(&s1->sub1150, 30, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&s1->sub1150, 0.5f, 1.0f, 30, 0);
     s1->sub1150.f00 = 0.65f;
 }
 

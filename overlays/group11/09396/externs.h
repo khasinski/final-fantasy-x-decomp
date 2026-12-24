@@ -6,7 +6,7 @@
 /* Shared extern declarations for overlay container 09396. */
 extern unsigned long g_GsEnvInitPacket[];
 extern unsigned char g_particle_mgr[];
-extern void mind_blast_follow_camera_cb(void);
+extern void mind_blast_follow_camera_cb(unsigned char *);
 extern float effect_camera_get_depth_scale(void);
 extern void mind_blast_calc_camera_front_pose(void *a0, float *a1);
 

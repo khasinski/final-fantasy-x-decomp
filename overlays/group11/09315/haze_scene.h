@@ -32,7 +32,7 @@ P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float)
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void effect_task_free(P8Task *);
-void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 void karma_trail_anchor_bone24_cb(HazeParticle *);
 
 #endif

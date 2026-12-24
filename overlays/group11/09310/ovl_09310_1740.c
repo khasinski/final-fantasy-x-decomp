@@ -13,7 +13,7 @@ extern void *g_ppp_packet_buf;
 extern int blender_spin_targets_step(void);
 extern void blender_draw_uv_overlay(void);
 
-void blender_main_task(void)
+void blender_main_task(P8Task *task)
 {
     float pos[4];
     int r0, r1, r2, r3;

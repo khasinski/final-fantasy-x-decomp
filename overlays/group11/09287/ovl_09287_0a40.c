@@ -21,9 +21,9 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void MsMoveSplineSet(s32);
-extern void MsMoveSplineRegist(s32, s32, s32, void *);
-extern void MsMoveSpline(s32, s32, s32, s32, float);
+extern void MsMoveSplineSet(u32);
+extern void MsMoveSplineRegist(u32, s32, s32, void *);
+extern void MsMoveSpline(s32, s32, s32, float, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void bash_charge_main_task(P8Task *);
 extern void bash_charge_emit_dust_task(P8Task *);
@@ -66,7 +66,7 @@ s32 bash_charge_scene_init(void)
     }
     MsMoveSplineRegist(0, s2, 1, 0);
     MsMoveSplineRegist(0, s2, 1, 0);
-    MsMoveSpline(0, s2, 0x80, 0, 0.5f);
+    MsMoveSpline(0, s2, 0x80, 0.5f, 0);
 
     {
         P8SoundFollower *o = &g_caster_sound_follower;

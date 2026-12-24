@@ -1,7 +1,7 @@
 #include "externs.h"
 typedef unsigned char u8;
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void EgoTaskTag_init(void *msg);
 extern void EgoCtrl_init(void *msg);
 extern void fn_sys_2b4980(void *a0);
@@ -24,11 +24,11 @@ static __inline__ void call_39eb8(void *a0) {
     EgoTaskTag_init(m);
 }
 
-int boss_fire_init(void) {
+int boss_fire_init(int id) {
     void *m0[2];
     void *p;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
 
     call_39eb8(g_task_tag);

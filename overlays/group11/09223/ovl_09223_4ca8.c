@@ -4,7 +4,7 @@
 
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(void *);
 extern void EgoChrPos_init(void *);
@@ -16,7 +16,7 @@ extern void EgoIVec_init(void *);
 extern float ego_vec_angle_xz(void *);
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
-extern s32 MsGetDamageResult(s32, u8, void *, void *, void *);
+extern s32 MsGetDamageResult(s32, s32, void *, void *, void *);
 extern void ego_effect_start_task_clear_frame(void);
 
 extern void *g_packet_buf_start;
@@ -48,7 +48,7 @@ extern HeapCfg *g_particle_cfg;
 extern u8 g_packet_buf[];
 extern u8 g_work_mem[];
 
-s32 seed_burst_init(void) {
+s32 seed_burst_init(int id) {
     union {
         Args6 p;
         struct {
@@ -62,7 +62,7 @@ s32 seed_burst_init(void) {
     void *p0;
     s32 tmp;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
     p0 = g_task_tag;
     EgoTaskTag_init(&p0);

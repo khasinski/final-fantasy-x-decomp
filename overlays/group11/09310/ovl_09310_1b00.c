@@ -9,7 +9,7 @@ extern P8PppMgr g_particle_mgr;
 
 extern ShapeParticle *simple_particle_pool_alloc(void);
 
-void blender_emit_sparks_step(void)
+void blender_emit_sparks_step(P8Task *task)
 {
     float v0[4];
     float v1[4];

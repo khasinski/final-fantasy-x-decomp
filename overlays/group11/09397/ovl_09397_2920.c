@@ -75,7 +75,7 @@ void dissolve_death_intro_flashes_start(void)
         effect_color_flash_start(s0, g_flash_duration_frames[i]);
     }
 
-    effect_screen_fade_gray_start(s6, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s6, 1.0f, 0.5f, 30, 0);
     s6->f10 = 0.65f;
 
     v3[0] = 0.0f;

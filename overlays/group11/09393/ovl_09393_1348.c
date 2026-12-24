@@ -22,7 +22,7 @@ extern HellbiterWork *g_scene_work;
 extern u8 g_effect_oef2_data[];
 
 extern void hellbiter_snap_par_to_head_cb(P8PObj *);
-extern void hellbiter_trigger_hit_motion_cb(void);
+extern void hellbiter_trigger_hit_motion_cb(P8PObj *);
 
 void particle_mgr_start(void *, void *, int, int, float, int, void *);
 

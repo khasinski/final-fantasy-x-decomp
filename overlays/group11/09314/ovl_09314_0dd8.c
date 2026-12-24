@@ -24,7 +24,7 @@ extern void mana_beam_main_task(P8Task *);
 
 extern void effect_targets_sort_list(s32, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
+extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern void mana_beam_select_script(void);
 
 s32 mana_beam_scene_init(void)
@@ -91,8 +91,8 @@ s32 mana_beam_scene_init(void)
     effect_color_flash_start(v0, 16);
 
     s0 = g_screen_fades;
-    effect_screen_fade_gray_start(&s0[0], 32, 32, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(&s0[1], 16, 220, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&s0[0], 1.0f, 0.5f, 32, 32);
+    effect_screen_fade_gray_start(&s0[1], 0.5f, 1.0f, 16, 220);
     effect_set_map_color_mod(1);
     effect_caster_face_target(0, 2, 12);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);

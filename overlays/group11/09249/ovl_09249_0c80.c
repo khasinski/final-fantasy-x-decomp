@@ -34,7 +34,7 @@ typedef struct {
 extern Work62B0_09249 *g_scene_work;
 extern u8 g_spawn_sound_cmds[];
 extern u8 g_arrival_sound_cmds[];
-extern u8 effect_apply_damage_all[];
+extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_impact_sound_cmds[];
 extern P8Motion g_actor_motion_seq;
 
@@ -43,7 +43,7 @@ extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void rising_actor_emit_particles(void);
 
-void rising_actor_main_task(void)
+void rising_actor_main_task(P8Task *task)
 {
     Work62B0_09249 *s4 = g_scene_work;
     s32 st;

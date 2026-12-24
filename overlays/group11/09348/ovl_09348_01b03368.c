@@ -7,7 +7,7 @@ extern PartScene9348 *g_scene_work;
 
 extern void Ch_Vu1SetClipmode(void *, int);
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void ifrit_summon_drop_prepare(void) {
     PartScene9348 *s = g_scene_work;
@@ -76,7 +76,7 @@ void ifrit_summon_landing_impact_start(void) {
     *(float *)(p + 0x100) = 0.0f;
     effect_zoom_blur_start(p, 48);
 
-    effect_screen_fade_gray_start(s->buf1630, 16, 180, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s->buf1630, 0.5f, 1.0f, 16, 180);
 }
 
 void ifrit_summon_yuna_ground_snap(void) {

@@ -25,7 +25,7 @@ extern HellbiterWork *g_scene_work;
 
 
 
-void hellbiter_particles_task(void)
+void hellbiter_particles_task(P8Task *task)
 {
     HellbiterWork *w = g_scene_work;
 

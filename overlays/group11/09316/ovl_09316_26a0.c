@@ -32,7 +32,7 @@ extern void EgoChrDraw_init(void *);
 extern void EgoChrPos2_init(void *);
 extern void EgoChrPos2_visit_thunk(void *);
 
-extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, float);
+extern void MsSetMove(int, int, int, float, int, int, int, float, float, float, float);
 
 struct Oef2Hdr;
 extern struct Oef2Hdr *g_effect_oef2;
@@ -192,7 +192,7 @@ again:
             int r = MsEffectSetMotion(g_caster_id, 0xB9);
             float f1 = 1.0f;
             MsSetMove(g_caster_id, 2, st->node->id,
-                      r, 0, 0, 0.0f, 0.0f, f1, 0.0f, 0.0f);
+                      0.0f, r, 0, 0, 0.0f, f1, 0.0f, 0.0f);
             p14e0 = p1510 - 0x30;
             p908 = g_scene_root;
             call_vec_init(p1510, p908);
@@ -258,7 +258,7 @@ again:
         {
             int r = MsEffectSetMotion(g_caster_id, 0xBB);
             MsSetMove(g_caster_id, 1, st->node->id,
-                      r, 0, 0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f);
+                      0.0f, r, 0, 0, 0.0f, 1.0f, 0.0f, 0.0f);
         }
         st->state++;
         break;

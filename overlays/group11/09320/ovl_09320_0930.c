@@ -43,7 +43,7 @@ extern void *g_ppp_packet_buf;
 
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_motion_particles_done_task(P8Task *);
-extern void sonic_tail_attach_bone77_cb(void);
+extern void sonic_tail_attach_bone77_cb(u8 *);
 extern void sonic_tail_strip_fade_task(P8Task *);
 
 int sonic_tail_scene_init(void)

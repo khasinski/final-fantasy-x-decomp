@@ -11,7 +11,7 @@ extern int g_active_particle_count;
 
 void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
 
-void simple_particle_pool_update(void)
+void simple_particle_pool_update(P8Task *task)
 {
     float m0[4][4];
     float m1[4][4];

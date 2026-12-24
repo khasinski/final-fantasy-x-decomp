@@ -16,12 +16,12 @@ extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern void *g_ground_omd;
 
-void ego_targets_init_battle(void);
+void ego_targets_init_battle(int);
 void EgoTaskTag_init(void *);
 void EgoCtrl_init(void *);
 void ego_effect_start_task(void *);
 
-int heave_init(void)
+int heave_init(int id)
 {
     struct {
         void *a;
@@ -32,7 +32,7 @@ int heave_init(void)
 
     u8 *base;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     base = g_ground_omd_buf;
     g_ground_omd = base;
     g_packet_buf_start = base + 0x40000;

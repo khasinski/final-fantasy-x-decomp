@@ -1,9 +1,10 @@
 #include "scene.h"
+#include "p8_types.h"
 
 extern BahamutSummonWork *g_scene_work;
 void bahamut_summon_draw_fading_model(void);
 
-void bahamut_summon_fading_model_task(void)
+void bahamut_summon_fading_model_task(P8Task *task)
 {
     BahamutSummonWork *w = g_scene_work;
 

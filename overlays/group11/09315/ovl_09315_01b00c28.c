@@ -112,7 +112,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
         s0->rot.v.y = w->yaw;
         effect_sound_seq_init(b1f00, &g_effect_oef2_data, g_hit_sound_cmds);
         s0->attachment = b1f00;
-        effect_screen_fade_gray_start(&w->fades[1], 16, 60, 0.5f, 1.0f);
+        effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 16, 60);
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;
         v[2] = 0.7f;

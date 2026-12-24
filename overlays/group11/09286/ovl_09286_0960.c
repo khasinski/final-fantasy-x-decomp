@@ -33,7 +33,7 @@ extern void *g_ppp_packet_buf;
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void thrown_item_arc_spark_task(P8Task *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void effect_apply_damage_all(void);
+extern void effect_apply_damage_all(P8PObj *);
 
 int thrown_item_arc_spark_scene_init(void)
 {

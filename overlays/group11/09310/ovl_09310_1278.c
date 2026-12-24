@@ -28,7 +28,7 @@ extern void blender_main_task(P8Task *);
 extern void blender_emit_sparks_step(P8Task *);
 extern void blender_build_caster_mdc(void);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void effect_apply_damage_all(void);
+extern void effect_apply_damage_all(P8PObj *);
 
 static inline float wrap_angle(float v)
 {

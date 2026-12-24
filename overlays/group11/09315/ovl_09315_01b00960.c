@@ -53,7 +53,7 @@ int karma_scene_init(void)
     scene->pending = 8;
     scene->finished = 0;
 
-    effect_screen_fade_gray_start(fade, 0x3C, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(fade, 1.0f, 0.5f, 0x3C, 0);
     fade->end[0] = 0.7f;
     fade->end[2] = 0.7f;
     effect_set_map_color_mod(1);

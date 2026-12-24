@@ -83,7 +83,7 @@ extern struct Oef2Hdr g_effect_oef2_data;
 
 struct Chr;
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void mesh_draw_animated_uv(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
 extern void triangle_particles_gs_setup(void);
 extern int triangle_particles_update_draw(void *, void *, void *, int);
@@ -199,7 +199,7 @@ void metamorphosis1_intro_aura_start(void)
     v3[1] = zero;
     v3[0] = zero;
     effect_light_mgr_set_color(&s0->subD590, 3, v3, 30);
-    effect_screen_fade_gray_start(s0->subD510, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s0->subD510, 1.0f, 0.5f, 30, 0);
 }
 
 void metamorphosis1_quake_start(void)
@@ -374,6 +374,6 @@ void metamorphosis1_finale_restore_start(void)
     effect_light_mgr_set_color(s0, 1, s0->sub230, 80);
     effect_light_mgr_set_color(s0, 2, s0->sub240, 80);
     effect_light_mgr_set_color(s0, 3, s0->sub250, 80);
-    effect_screen_fade_gray_start(s2->subD550, 80, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s2->subD550, 0.5f, 1.0f, 80, 0);
     effect_target_set_effect_level(-1, 2);
 }

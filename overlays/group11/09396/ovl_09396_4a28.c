@@ -5,7 +5,7 @@
 #include "p8_api.h"
 
 
-void effect_apply_damage_all(void)
+void effect_apply_damage_all(P8PObj *obj)
 {
     effect_apply_damage(-5, 0);
 }

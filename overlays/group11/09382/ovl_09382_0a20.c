@@ -7,7 +7,7 @@ extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_particle_prop_ops[];
 extern PartCallback g_droplet_part_callbacks[];
 extern unsigned char g_sound_cmds[];
-extern unsigned char effect_apply_damage_all[];
+extern void effect_apply_damage_all(P8PObj *);
 extern float g_target_ground_y;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];

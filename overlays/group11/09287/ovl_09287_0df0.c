@@ -10,7 +10,7 @@ extern u8 g_particle_mgr[];
 
 extern ShapeParticle *simple_particle_pool_alloc(void);
 
-void bash_charge_emit_dust_task(void)
+void bash_charge_emit_dust_task(P8Task *task)
 {
     Vec4 v00;
     Vec4 v10;

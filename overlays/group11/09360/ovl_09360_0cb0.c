@@ -24,10 +24,10 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void effect_screen_fade_gray_start(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void spark_death_ambient_sparks_task(P8Task *);
 extern void spark_death_brighten_target(void);
-extern void spark_death_fade_out_cb(void);
+extern void spark_death_fade_out_cb(P8PObj *);
 
 void spark_death_script_task(P8Task *);
 void spark_death_particles_task(P8Task *a0);
@@ -83,8 +83,8 @@ int spark_death_scene_init(void)
 
     obj = (SparkDeathWork *)(s4 + 0x180000);
     g_scene_work = obj;
-    effect_screen_fade_gray_start(&obj->fades[0], 0x40, 0, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(&obj->fades[1], 0x34, 0x1C7, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&obj->fades[0], 1.0f, 0.5f, 0x40, 0);
+    effect_screen_fade_gray_start(&obj->fades[1], 0.5f, 1.0f, 0x34, 0x1C7);
     effect_set_map_color_mod(1);
     effect_se_play(g_effect_oef2_data, 0, 0x40, 0x100);
     effect_se_play(g_effect_oef2_data, 1, 0x40, 0x100);

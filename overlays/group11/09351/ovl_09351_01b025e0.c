@@ -8,7 +8,7 @@ extern ParticleModel g_front_flame_model;
 extern ParticleScene9351 *g_scene_work;
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void effect_screen_fade_gray_start(ParticleTransition *, int, int, float, float);
+extern void effect_screen_fade_gray_start(ParticleTransition *, float, float, int, int);
 
 void hellfire_camera_free(void)
 {
@@ -19,7 +19,7 @@ void hellfire_darken_focus_start(void)
 {
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    effect_screen_fade_gray_start(&g_scene_work->transitions[0], 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&g_scene_work->transitions[0], 1.0f, 0.5f, 30, 0);
 }
 
 void hellfire_ifrit_leap_init(void)

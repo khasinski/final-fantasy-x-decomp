@@ -57,5 +57,5 @@ void metamorphosis2_restore_lights_start(void)
     effect_light_mgr_set_color(s0, 1, s1->subE60, 30);
     effect_light_mgr_set_color(s0, 2, s1->subE70, 30);
     effect_light_mgr_set_color(s0, 3, s1->subE80, 30);
-    effect_screen_fade_gray_start(s1->subBF0, 30, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s1->subBF0, 0.5f, 1.0f, 30, 0);
 }

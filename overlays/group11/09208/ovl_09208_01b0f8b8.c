@@ -18,7 +18,7 @@ extern P8PppCfg *g_particle_cfg;
 extern u8 g_buf_start[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(void *);
 extern void ego_effect_start_task_reset_frame(void *);
@@ -27,13 +27,13 @@ extern void thors_hammer_camera_start(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
-int ego_effect_init_1m(void)
+int ego_effect_init_1m(int id)
 {
     void *m[4];
     void *p1;
     void *p2;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
     p1 = g_precam_task_tag;
     EgoTaskTag_init(&p1);

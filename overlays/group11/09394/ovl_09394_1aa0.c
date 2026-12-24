@@ -51,7 +51,7 @@ void metamorphosis2_intro_quake_start(void)
     s1->trans.v.y -= 0.5f;
     s3 = &s0->subB18[0];
     s2 = &s0->subC30;
-    effect_screen_fade_gray_start(s0->subBB0, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s0->subBB0, 1.0f, 0.5f, 30, 0);
 
     effect_screen_shake_start(s3, 150);
     s3->curve[0][0] = 0.0f;

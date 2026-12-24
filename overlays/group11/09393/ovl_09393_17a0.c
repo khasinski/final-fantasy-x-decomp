@@ -11,7 +11,7 @@ extern u8 g_particle_mgr[];
 extern HellbiterWork *g_scene_work;
 
 void particle_mgr_start(void *a0, P8PObj *a1, int a2, int a3, float f0, int t0, void *t1);
-void effect_screen_fade_gray_start(P8Fade *a0, int a1, int a2, float f0, float f1);
+void effect_screen_fade_gray_start(P8Fade *a0, float f0, float f1, int a1, int a2);
 
 void hellbiter_boss_finish_cb(void)
 {
@@ -34,6 +34,6 @@ void hellbiter_boss_finish_cb(void)
         p++;
     }
 
-    effect_screen_fade_gray_start(q, 0x1E, 0x28, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(q, 0.5f, 1.0f, 0x1E, 0x28);
     q->start[1] = 0.65f;
 }
