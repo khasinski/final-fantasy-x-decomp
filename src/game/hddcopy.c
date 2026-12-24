@@ -678,14 +678,13 @@ void hdd_DvdReadThreadMain(void)
 
 extern u8 *g_HddCopyBuf1;
 extern void *dvd_hdd_copy_system_cnf_buff;
-extern HddHead _D_00597498[] __asm__("g_HddHeads+8");
 
 int hdd_CopyDvdFiles(void)
 {
     char path[0x40];
     char *fname;
-    void *buf1;
-    void *buf2;
+    u8 *buf;
+    u8 *check;
     int n;
     int file_retry;
     int write_retry;
@@ -693,16 +692,9 @@ int hdd_CopyDvdFiles(void)
     int j;
     int fd;
     int ret;
+    int prog;
     s64 rem;
     s64 lba;
-    register s32 lba32 __asm__("$19");
-    HddHead *rec_base;
-    s32 prog;
-    register s32 chunk __asm__("$20");
-    register s32 chunk2 __asm__("$21");
-    s64 max_chunk;
-    register int off __asm__("$17");
-    s32 stride = 24;
 
     sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
     n = g_HddHeadCount;
@@ -711,207 +703,141 @@ int hdd_CopyDvdFiles(void)
             g_HddInstallTotal += g_HddHeads[i].size;
         }
     }
-    if (0) {
-    err_break:
-        BREAK();
-        return 0;
-    }
-    {
-        void *b2 = g_HddCopyBuf1;
-        buf2 = b2;
-        buf1 = g_HddCopyBuf0;
-    }
-
-    i = 0;
-    goto loop_test; /* DEBT(GOTO): preserve ee-gcc CFG */
-
-    do {
-        {
-            s32 d2;
-            if (memcmp(g_HddCopyBuf0, dvd_hdd_copy_system_cnf_buff, 0x20) != 0) {
-                i = 0;
-                goto restart_file; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-        }
-        {
-            char *fn = get_hdd_name(i);
-            fname = fn;
-            fd = sceOpen(fn, 0x603, 0x1FF);
-        }
-        if (fd < 0) {
-            goto err_break; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        {
-            HddHead *rp = (HddHead *)(off + (uptr)rec_base);
-            lba = rp->lba;
-            __asm__("" : "+r"(fd) : "r"(off), "r"(lba));
-        }
-        prog = 0;
-        write_retry = 0;
-        {
-            u8 *base = (u8 *)_D_00597498;
-            for (j = 0; j < i; j++) {
-                s64 sz = *(s64 *)(base + j * stride);
-                if (sz != 0 && hdd_rmode_get(j) != 0) {
-                    prog += (s32)sz;
-                }
-            }
-        }
-        lba32 = (s32)lba;
-        max_chunk = 0x100000;
-        goto chunk_check; /* DEBT(GOTO): preserve ee-gcc CFG */
-
-        do {
-            {
-                s32 neg_c2 = -chunk2;
-                ret = sceLseek(fd, neg_c2, 1);
-                if (ret < 0) {
-                    continue;
-                }
-                ret = sceRead(fd, buf2, chunk2);
-                if (ret != rem) {
-                    break;
-                }
-                if (memcmp(buf1, buf2, chunk2) == 0) {
-                    break;
-                }
-                ret = sceLseek(fd, neg_c2, 1);
-                if (ret < 0) {
-                    continue;
-                }
-            }
-            {
-                int wr = write_retry + 1;
-                write_retry = wr;
-                if (wr < 4) {
-                    goto small_chunk_write; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            sceClose(fd);
-            __asm__("");
-            goto unlink_and_retry; /* DEBT(GOTO): preserve ee-gcc CFG */
-
-        big_chunk:
-            prog += 0x100000;
-            if (g_HddInstallDone < prog) {
-                g_HddInstallDone += max_chunk;
-            }
-            *(volatile s32 *)&g_HddCopyLsn = lba32;
-            *(s32 *)&g_HddCopySectors = 0x100000;
-            {
-                register s32 one __asm__("$3");
-                __asm__("" : "=r"(one) : "m"(*(volatile s32 *)&g_HddCopySectors)); /* DEBT(FAKE): memory operand that orders the reload */
-                one = 1;
-                g_HddDvdReadCmd = one;
-            }
-            TkWaitSemaBGThread();
-        big_chunk_write:
-            ret = sceWrite(fd, buf1, 0x100000);
-            if (ret < 0) {
-                continue;
-            }
-            ret = sceLseek(fd, -0x100000, 1);
-            if (ret < 0) {
-                continue;
-            }
-            ret = sceRead(fd, buf2, 0x100000);
-            if (ret != max_chunk) {
-                break;
-            }
-            if (memcmp(buf1, buf2, 0x100000) != 0) {
-                ret = sceLseek(fd, -0x100000, 1);
-                if (ret < 0) {
-                    continue;
-                }
-                {
-                    register int wr __asm__("$2") = write_retry;
-                    __asm__("" :  : "r"(chunk2));
-                    wr = wr + 1;
-                    write_retry = wr;
-                    if (wr < 4) {
-                        goto big_chunk_write; /* goto: retry a short write */
-                    }
-                }
-                sceClose(fd);
-                goto unlink_and_retry; /* goto: shared cleanup: unlink the partial file and retry */
-
-            }
-            rem -= 0x100000;
-            lba += 0x200;
-            if (rem <= 0) {
-                break;
-            }
-            lba32 = (s32)lba;
-
-        chunk_check:
-            if (rem > max_chunk) {
-                goto big_chunk; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            chunk = (s32)rem;
-            chunk2 = chunk;
-            if (g_HddInstallDone < prog + chunk) {
-                g_HddInstallDone += rem;
-            }
-            *(volatile s32 *)&g_HddCopyLsn = lba32;
-            *(volatile s8 *)&g_HddDvdReadCmd = 1;
-            {
-                register s32 d2 __asm__("$2");
-                __asm__("" : "=r"(d2) : "m"(*(s8 *)&g_HddDvdReadCmd));
-                g_HddCopySectors = chunk;
-                __asm__("" : "+r"(fd) : "r"(d2));
-            }
-            TkWaitSemaBGThread();
-        small_chunk_write:
-            ret = sceWrite(fd, buf1, chunk);
-        } while (ret >= 0);
-
-        sceClose(fd);
-        sceSync(path, 0);
-        if (ret == 0) {
-            goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (ret >= 0) {
-            goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        {
-            int fr = file_retry + 1;
-            file_retry = fr;
-            fr = (fr < 3);
-            if (!fr) {
-                return 1;
-            }
-        }
-    unlink_and_retry:
-        if (sceRemove(fname) != 0) {
-            return 1;
-        }
-        goto retry_file; /* DEBT(GOTO): preserve ee-gcc CFG */
-
-    next_file:
-        i++;
-    loop_test:
-        {
-            int nv = n;
-            int c = (i < nv);
-            if (!c) {
-                return 0;
-            }
+    buf = g_HddCopyBuf0;
+    check = g_HddCopyBuf1;
+    for (i = 0;; i++) {
+        if (i >= n) {
+            return 0;
         }
     restart_file:
         file_retry = 0;
     retry_file:
-        {
-            int k24 = stride;
-            off = i * k24;
-            rec_base = g_HddHeads;
-            rem = *(s64 *)((u8 *)_D_00597498 + off);
-        }
+        rem = g_HddHeads[i].size;
         if (rem == 0 || hdd_rmode_get(i) == 0) {
-            goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
+            continue;
         }
         g_HddDvdReadCmd = 2;
         TkWaitSemaBGThread();
-    } while (dvd_hdd_copy_system_cnf_buff != 0);
+        if (dvd_hdd_copy_system_cnf_buff == 0) {
+            break;
+        }
+        if (memcmp(g_HddCopyBuf0, dvd_hdd_copy_system_cnf_buff, 0x20) != 0) {
+            i = 0;
+            goto restart_file; /* DEBT(GOTO): another disc, start again with the first file */
+        }
+        fname = get_hdd_name(i);
+        fd = sceOpen(fname, 0x603, 0x1FF);
+        if (fd < 0) {
+            BREAK();
+            return 0;
+        }
+        lba = g_HddHeads[i].lba;
+        prog = 0;
+        write_retry = 0;
+        for (j = 0; j < i; j++) {
+            s64 size = g_HddHeads[j].size;
+
+            if (size != 0 && hdd_rmode_get(j) != 0) {
+                prog += size;
+            }
+        }
+        for (;;) {
+            if (rem <= 0x100000) {
+                if (g_HddInstallDone < prog + (int)rem) {
+                    g_HddInstallDone += rem;
+                }
+                g_HddCopyLsn = lba;
+                g_HddCopySectors = rem;
+                g_HddDvdReadCmd = 1;
+                TkWaitSemaBGThread();
+            small_chunk_write:
+                ret = sceWrite(fd, buf, rem);
+                if (ret < 0) {
+                    break;
+                }
+                ret = sceLseek(fd, -(int)rem, 1);
+                if (ret < 0) {
+                    break;
+                }
+                ret = sceRead(fd, check, rem);
+                if (ret != rem) {
+                    break;
+                }
+                if (memcmp(buf, check, rem) == 0) {
+                    break;
+                }
+                ret = sceLseek(fd, -(int)rem, 1);
+                if (ret < 0) {
+                    break;
+                }
+                if (++write_retry < 4) {
+                    goto small_chunk_write; /* DEBT(GOTO): write the chunk again; a loop here changes the code */
+                }
+                sceClose(fd);
+                if (sceRemove(fname) != 0) {
+                    return 1;
+                }
+                goto retry_file; /* DEBT(GOTO): copy the file again */
+            } else {
+                prog += 0x100000;
+                if (g_HddInstallDone < prog) {
+                    g_HddInstallDone += 0x100000;
+                }
+                g_HddCopyLsn = lba;
+                g_HddCopySectors = 0x100000;
+                g_HddDvdReadCmd = 1;
+                TkWaitSemaBGThread();
+            big_chunk_write:
+                ret = sceWrite(fd, buf, 0x100000);
+                if (ret < 0) {
+                    break;
+                }
+                ret = sceLseek(fd, -0x100000, 1);
+                if (ret < 0) {
+                    break;
+                }
+                ret = sceRead(fd, check, 0x100000);
+                if (ret != 0x100000) {
+                    break;
+                }
+                if (memcmp(buf, check, 0x100000) != 0) {
+                    ret = sceLseek(fd, -0x100000, 1);
+                    if (ret < 0) {
+                        break;
+                    }
+                    if (++write_retry < 4) {
+                        goto big_chunk_write; /* DEBT(GOTO): write the chunk again */
+                    }
+                    sceClose(fd);
+                    if (sceRemove(fname) != 0) {
+                        return 1;
+                    }
+                    goto retry_file; /* DEBT(GOTO): copy the file again */
+                }
+                rem -= 0x100000;
+                lba += 0x200;
+                if (rem <= 0) {
+                    break;
+                }
+            }
+        }
+        sceClose(fd);
+        sceSync(path, 0);
+        /* The original has both tests. */
+        if (ret == 0) {
+            continue;
+        }
+        if (ret >= 0) {
+            continue;
+        }
+        if (++file_retry >= 3) {
+            return 1;
+        }
+        if (sceRemove(fname) != 0) {
+            return 1;
+        }
+        goto retry_file; /* DEBT(GOTO): copy the file again */
+    }
     BREAK();
     return 0;
 }
@@ -1186,8 +1112,11 @@ extern HddPatch31 g_HddResourcePatch31;
 extern void *g_HddResourceData;
 int sceLseek(int, int, int);
 
-/* DEBT(TYPE): memcpy as an ordinary call; the compiler's own memcpy gives other registers here */
-#define CALL_memcpy_INT EE_PROTO(void *(*)(void *, const void *, int), memcpy)
+/* Overwrites 31 bytes of the icon text, from byte 14 on. */
+static inline void hdd_PatchIconText(u8 *text, const HddPatch31 *patch)
+{
+    *(HddPatch31 *)(text + 0xE) = *patch;
+}
 
 int HddResourceWrite(int fd)
 {
@@ -1224,34 +1153,17 @@ int HddResourceWrite(int fd)
         len = (sz + 0x1FF) / 0x200 * 0x200;
 
         memset(buf, 0, len);
-        {
-            register int one __asm__("$2") = 1;
-            if (i == one) {
-                goto case1; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (i < 2) {
-                if (i == 0) {
-                    goto case0; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (i == 2) {
-                goto case2; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
-        case0:
+        switch (i) {
+        case 0:
             memcpy(buf, dvd_hdd_copy_system_cnf_buff, sz);
-            goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
-        case1:
-            {
-                void *r = (void *)CALL_memcpy_INT(buf, g_HddIconSysText, sz);
-                *(HddPatch31 *)(buf + 0xE) = g_HddResourcePatch31;
-                __asm__("" : : "r"(r));
-                goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-        case2:
+            break;
+        case 1:
+            memcpy(buf, g_HddIconSysText, sz);
+            hdd_PatchIconText(buf, &g_HddResourcePatch31);
+            break;
+        case 2:
             memcpy(buf, g_HddResourceData, sz);
-        sw_done:;
+            break;
         }
         ret = sceLseek(fd, off, 0);
         if (ret < 0) {
@@ -1550,85 +1462,84 @@ int hdd_ReadModuleFiles(void)
             g_HddVerifyResults[i].failed = 1;
             g_HddVerifyResults[i].sizeMismatch = 1;
         }
-        while (1) {
-            s32 r;
-            register s32 lba_cur __asm__("$19"); /* DEBT(REG): keep the full chunk sector in s3 across the comparison */
+        for (;;) {
+            int r;
+
             err = 0;
             if (rem <= 0x100000) {
-                s32 chunk = (s32)rem;
+                int chunk = rem;
+                int sector;
+
                 r = sceRead(fd, buf_hdd, chunk);
-                if (r == 0 || ({  r < 0; })) {
-                    if (r == 0) {
-                        break;
-                    }
-                    goto read_err; /* DEBT(GOTO): preserve ee-gcc CFG */
+                if (r == 0) {
+                    goto done; /* DEBT(GOTO): a break here makes the compiler turn the loop round at this test */
                 }
-                {
-                    register s32 lba_cur_s __asm__("$18") = (s32)lba; /* DEBT(REG): keep the final sector in s2 until the mismatch report */
-                    {
-                        g_CdSys.readSectors(lba_cur_s, buf_dvd, chunk, 0, 0);
-                    }
-                    while (g_CdSys.f8(1) != 0) {
-                        task_wait(1);
-                    }
-                    FlushCache(0);
-                    if (memcmp(buf_dvd, buf_hdd, chunk) != 0) {
-                        g_HddVerifyResults[i].failed = 1;
-                        g_HddVerifyResults[i].mismatch = 1;
-                        g_HddVerifyResults[i].mismatchLba = lba_cur_s;
-                        err = 1;
-                        g_HddVerifyMarks[pos] = 'c';
+                if (r < 0) {
+                    g_HddVerifyResults[i].failed = 1;
+                    g_HddVerifyResults[i].readError = 1;
+                    g_HddVerifyResults[i].readErrorLba = lba;
+                    break;
+                }
+                sector = lba;
+                g_CdSys.readSectors(sector, buf_dvd, chunk, 0, 0);
+                while (g_CdSys.f8(1) != 0) {
+                    task_wait(1);
+                }
+                FlushCache(0);
+                if (memcmp(buf_dvd, buf_hdd, chunk) != 0) {
+                    g_HddVerifyResults[i].failed = 1;
+                    g_HddVerifyResults[i].mismatch = 1;
+                    g_HddVerifyResults[i].mismatchLba = sector;
+                    err = 1;
+                    g_HddVerifyMarks[pos] = 'c';
+                    g_HddVerifyMarks[pos + 1] = 0;
+                    pos++;
+                    col++;
+                    if (col >= 41) {
+                        col = 0;
+                        g_HddVerifyMarks[pos] = 0;
                         g_HddVerifyMarks[pos + 1] = 0;
                         pos++;
-                        col++;
-                        if (col >= 41) {
-                            col = 0;
-                            g_HddVerifyMarks[pos] = 0;
-                            g_HddVerifyMarks[pos + 1] = 0;
-                            pos++;
-                            g_HddVerifyMarkLine++;
-                        }
+                        g_HddVerifyMarkLine++;
                     }
-                    if (err == 0) {
-                        g_HddVerifyMarks[pos] = 'o';
+                }
+                if (err == 0) {
+                    g_HddVerifyMarks[pos] = 'o';
+                    g_HddVerifyMarks[pos + 1] = 0;
+                    pos++;
+                    col++;
+                    if (col >= 41) {
+                        col = 0;
+                        g_HddVerifyMarks[pos] = 0;
                         g_HddVerifyMarks[pos + 1] = 0;
                         pos++;
-                        col++;
-                        if (col >= 41) {
-                            g_HddVerifyMarks[pos] = 0;
-                            g_HddVerifyMarks[pos + 1] = 0;
-                            g_HddVerifyMarkLine++;
-                        }
+                        g_HddVerifyMarkLine++;
                     }
                 }
                 break;
             } else {
+                int sector;
+
                 r = sceRead(fd, buf_hdd, 0x100000);
                 if (r == 0) {
                     break;
                 }
                 if (r < 0) {
-                    goto read_err; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    g_HddVerifyResults[i].failed = 1;
+                    g_HddVerifyResults[i].readError = 1;
+                    g_HddVerifyResults[i].readErrorLba = lba;
+                    break;
                 }
-                lba_cur = (s32)lba;
-                {
-                    SysVt *ops1 = &g_CdSys;
-                    int dummy_ret = ops1->readSectors(lba_cur, buf_dvd, 0x100000, 0, 0);
-                    __asm__("" :  : "r"(lba)); /* DEBT(ORDER): advance the sector after submitting the DVD read */
-                }
-                lba += 0x200;
-                while (({
-                    SysVt *ops2 = &g_CdSys;
-                    __asm__ volatile("" : "+r"(ops2)); /* DEBT(ORDER): materialize the callback table on each busy poll */
-                    ops2->f8(1);
-                }) != 0) {
+                sector = lba;
+                g_CdSys.readSectors(sector, buf_dvd, 0x100000, 0, 0);
+                while (g_CdSys.f8(1) != 0) {
                     task_wait(1);
                 }
                 FlushCache(0);
                 if (memcmp(buf_dvd, buf_hdd, 0x100000) != 0) {
                     g_HddVerifyResults[i].failed = 1;
                     g_HddVerifyResults[i].mismatch = 1;
-                    g_HddVerifyResults[i].mismatchLba = lba_cur;
+                    g_HddVerifyResults[i].mismatchLba = sector;
                     err = 1;
                     g_HddVerifyMarks[pos] = 'c';
                     g_HddVerifyMarks[pos + 1] = 0;
@@ -1656,17 +1567,10 @@ int hdd_ReadModuleFiles(void)
                         g_HddVerifyMarkLine++;
                     }
                 }
+                lba += 0x200;
             }
         }
-        if (0) {
-        read_err:
-            {
-                s32 lba32 = (s32)lba;
-                g_HddVerifyResults[i].failed = 1;
-                g_HddVerifyResults[i].readError = 1;
-                g_HddVerifyResults[i].readErrorLba = lba32;
-            }
-        }
+    done:
         sceClose(fd);
         g_HddVerifyResults[i].complete = 1;
         task_wait(1);

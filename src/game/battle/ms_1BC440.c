@@ -566,18 +566,16 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 11: {
-        register u32 mask __asm__("$20"); /* DEBT(REG): keep the participation mask in s4 across monster lookups. */
         res = btl.selection.monsters;
         cnt = 8;
         id = 0;
         n = 0;
-        mask = BATTLE_ACTIVE_OR_SCRIPT_MASK;
         for (; id < 8; id++) {
             BtlChr *c = MsGetMon(id);
             if (c->inUse == 0) continue;
             if (c->condition.bytes.escaped != 0) continue;
-            if ((c->participation.packed & mask) == 0) continue;
-            res[n++] = id + 0x14;
+            if ((c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) == 0) continue;
+            btl.selection.monsters[n++] = id + 0x14;
         }
         for (; n < 8; n++) {
             btl.selection.monsters[n] = 0xFF;
@@ -803,7 +801,7 @@ void MsSetSaveParty(void) {
 
 void MsSetSaveOutParty(void) {
     SaveData *s = &g_SaveData;
-    u8 *d = s->party.reserve;
+    u8 *d = &s->party.members[3];
     int i;
 
     for (i = 0; i < 17; i++) {
@@ -1314,42 +1312,30 @@ int MsGetSaveCommand(int id, int cmd) {
     return r;
 }
 
-typedef struct {
-    u8 pad0[0x50];
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 pad60[0x34];
-} PartySlotInfo;
-
-typedef struct {
-    u8 pad0[0x55CC];
-    PartySlotInfo slot[18];
-} SaveDataInfoView;
-
-extern SaveDataInfoView _sd_info_view __asm__("g_SaveData");
-
 int MsSaveAddInfoData(int id, int kind) {
-    register int ret __asm__("$4") = 0;
+    int ret = 0;
 
     if (id < 0x12 && (u8)g_BtlBattleType != 2) {
         switch (kind) {
         case 0:
-            ret = MsCheckRange(_sd_info_view.slot[id].f50 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f50 = ret;
+            ret = g_SaveData.slot[id].battles;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].battles = ret;
             break;
         case 1:
-            ret = MsCheckRange(_sd_info_view.slot[id].f54 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f54 = ret;
+            ret = g_SaveData.slot[id].kills;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].kills = ret;
             break;
         case 2:
-            ret = MsCheckRange(_sd_info_view.slot[id].f58 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f58 = ret;
+            ret = g_SaveData.slot[id].knockouts;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].knockouts = ret;
             break;
         case 3:
-            ret = MsCheckRange(_sd_info_view.slot[id].f5C + 1, 0, 999999999);
-            _sd_info_view.slot[id].f5C = ret;
+            ret = g_SaveData.slot[id].overdriveFills;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].overdriveFills = ret;
             break;
         }
     }

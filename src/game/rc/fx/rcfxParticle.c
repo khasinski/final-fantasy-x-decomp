@@ -145,27 +145,20 @@ void rcfxParticleCalcForce(R2Obj1A44 *o)
     for (i = 0; i < n; i++) {
         force[i].x = force[i].y = force[i].z = force[i].w = 0.0f;
     }
-    dt_mass = dt / mass;
     for (i = 0; i < o->forceCount; i++) {
         RcfxForce *f = o->forces[i];
         if (f->apply != 0) {
             f->apply(f, o);
         }
     }
-    {
-        int k_dm;
-        /* DEBT(FAKE): Explicit MIPS_MFC1 hoists dt_mass float->GPR conversion once before the loop (direct float "r" repeats mfc1 inside loop). */
-        MIPS_MFC1(k_dm, dt_mass);
-        for (i = 0; i < n; i++) {
-            float *t = tmp;
-            VU0_SCALE_XYZ_VF31(t, &force[i], k_dm);
+    dt_mass = dt / mass;
+    for (i = 0; i < n; i++) {
+        float *t = tmp;
 
-            VU0_ADD_XYZ_VF31_INPLACE(&vel[i], t);
-
-            VU0_SCALE_XYZ_VF31(t, &vel[i], dt);
-
-            RC_VEC3_ADD(&pos[i], &pos[i], t);
-        }
+        VU0_SCALE_XYZ_VF31(t, &force[i], dt_mass);
+        VU0_ADD_XYZ_VF31_INPLACE(&vel[i], t);
+        VU0_SCALE_XYZ_VF31(t, &vel[i], dt);
+        RC_VEC3_ADD(&pos[i], &pos[i], t);
     }
     o->step = dt;
 }

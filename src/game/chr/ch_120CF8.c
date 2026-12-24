@@ -486,8 +486,8 @@ void Sg_IdChrMove(Chr *chr)
 {
     float pos[4];
     float scale;
-    s32 flag;
-    s16 saved_idx;
+    s32 ignore;
+    s32 tri;
     s32 i;
 
     if (g_SgIdTriangles == 0) {
@@ -501,33 +501,24 @@ void Sg_IdChrMove(Chr *chr)
         return;
     }
     scale = g_SgIdScale;
-    flag = 0;
-    {
-        float x = chr->position.x * scale;
-        register float y __asm__("$f2") = chr->position.y * scale; /* DEBT(REG): keep scaled Y in f2 through the position stores */
-        pos[0] = x;
-        pos[1] = y;
-        pos[2] = chr->position.z * scale;
-        g_SgIdStepHeight = g_SgIdMaxStepHeight * scale;
-        chr->mapPosition[0] = x;
-        chr->mapPosition[1] = y;
-        /* DEBT(ORDER): keep the three scaled coordinates live before storing Z. */
-        __asm__("" : : "f"(x), "f"(y), "f"(pos[2]));
-        chr->mapPosition[2] = pos[2];
-    }
+    g_SgIdStepHeight = g_SgIdMaxStepHeight * scale;
+    pos[0] = chr->mapPosition[0] = chr->position.x * scale;
+    pos[1] = chr->mapPosition[1] = chr->position.y * scale;
+    pos[2] = chr->mapPosition[2] = chr->position.z * scale;
+    ignore = 0;
     if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
-        flag = 1;
+        ignore = 1;
         chr->u828.s.triangleIndex = -1;
     }
     if (chr->u828.s.triangleIndex == -1) {
         chr->u828.s.triangleIndex = Sg_IdFindTriangle(pos);
     }
-    saved_idx = chr->u828.s.triangleIndex;
+    tri = chr->u828.s.triangleIndex;
     pos[0] += chr->displacement[0] * scale;
     pos[1] = 0.0f;
     pos[2] += chr->displacement[2] * scale;
-    if (saved_idx == -1) {
-        if (flag != 0) {
+    if (tri == -1) {
+        if (ignore != 0) {
             chr->position.x += chr->displacement[0];
             chr->position.z += chr->displacement[2];
         } else {
@@ -536,25 +527,24 @@ void Sg_IdChrMove(Chr *chr)
         }
         return;
     }
-    if (flag == 0) {
-        for (i = 0; ; i++) {
+    if (ignore == 0) {
+        i = 0;
+        while (1) {
             if (i >= 4) {
                 return;
             }
             g_SgIdWalkDepth = 0;
-            if (Sg_IdWalk(chr, pos, chr->u828.s.triangleIndex) == 0) {
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (Sg_IdWalk(chr, pos, chr->u828.s.triangleIndex) != 0 && !(Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0)) {
+                if (chr->u828.s.triangleIndex != -1) {
+                    Sg_IdSlideEdge(chr->mapPosition, pos);
+                }
+                chr->u828.s.triangleIndex = tri;
+                i++;
+            } else {
+                break;
             }
-            if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (chr->u828.s.triangleIndex != -1) {
-                Sg_IdSlideEdge(chr->mapPosition, pos);
-            }
-            chr->u828.s.triangleIndex = saved_idx;
         }
     }
-done:
     if (chr->u828.s.triangleIndex != -1 && g_SgIdTriangles != 0) {
         chr->surface = g_SgIdTriangles[chr->u828.s.triangleIndex].surface;
     } else {
@@ -577,74 +567,72 @@ float Sg_VectorGetLengthXZ(float *a, float *b)
 
 s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
 {
-    s32 mode = 0;
-    float w1 = 1.0f;
-    float w0 = 1.0f;
     float pad00[4]; /* DEBT(PADDING): unused 16-byte frame slot in the original */
-    float diff[4];
-    register float p1 __asm__("$f12"); /* DEBT(REG): normalize both collision weights against the maximum in f12 */
+    float dir[4];
+    float wb = 1.0f;
+    float wa = 1.0f;
+    float other; /* the larger weight first, later the share of the second character */
+    float depth;
+    s32 both = 0;
 
     if (b->weight < 0.0f) {
-        w0 = 0.0f;
+        wa = 0.0f;
         if (a->weight < 0.0f) {
-            w0 = Sg_VectorGetLengthXZ(&a->previousPosition.x, &a->position.x);
-            mode = 1;
-            w1 = Sg_VectorGetLengthXZ(&b->previousPosition.x, &b->position.x);
-            if (w0 == w1) {
+            both = 1;
+            wa = Sg_VectorGetLengthXZ(&a->previousPosition.x, &a->position.x);
+            wb = Sg_VectorGetLengthXZ(&b->previousPosition.x, &b->position.x);
+            if (wa == wb) {
                 return 0;
             }
-            p1 = (w0 < w1) ? w1 : w0;
-            w0 /= p1;
-            w1 /= p1;
+            other = wa < wb ? wb : wa;
+            wa /= other;
+            wb /= other;
         }
+    } else if (a->weight < 0.0f) {
+        wb = 0.0f;
     } else {
-        if (a->weight < 0.0f) {
-            w1 = 0.0f;
-        } else {
-            w0 = a->weight;
-            w1 = b->weight;
-            if (w0 == 0.0f && w1 == 0.0f) {
-                w1 = 1.0f;
-                w0 = 1.0f;
-            }
+        wa = a->weight;
+        wb = b->weight;
+        if (wa == 0.0f && wb == 0.0f) {
+            wa = wb = 1.0f;
         }
     }
-    r -= d;
-    diff[0] = a->position.x - b->position.x;
-    diff[1] = 0.0f;
-    diff[2] = a->position.z - b->position.z;
-    sceVu0Normalize(diff, diff);
-    d = (w0 * r) / (w0 + w1);
+    depth = r - d;
+    dir[0] = a->position.x - b->position.x;
+    dir[1] = 0.0f;
+    dir[2] = a->position.z - b->position.z;
+    sceVu0Normalize(dir, dir);
+    d = wa * depth / (wa + wb); /* the distance is not needed any more: now the share of the first character */
     if (d < 0.0f) {
         return 0;
     }
-    p1 = r - d;
-    if (mode != 0) {
+    other = depth - d;
+    if (both != 0) {
         if (d != 0.0f) {
-            a->displacement[0] += diff[0] * d;
-            a->displacement[2] += diff[2] * d;
+            a->displacement[0] += dir[0] * d;
+            a->displacement[2] += dir[2] * d;
             if (a->displacement[0] != 0.0f || a->displacement[2] != 0.0f) {
                 a->flags.raw |= 0x20;
             }
         }
-        if (p1 != 0.0f) {
-            b->displacement[0] -= diff[0] * p1;
-            b->displacement[2] -= diff[2] * p1;
+        if (other != 0.0f) {
+            b->displacement[0] -= dir[0] * other;
+            b->displacement[2] -= dir[2] * other;
             if (b->displacement[0] != 0.0f || b->displacement[2] != 0.0f) {
                 b->flags.raw |= 0x20;
             }
         }
     } else {
-        if (p1 != 0.0f) {
-            a->displacement[0] += diff[0] * p1;
-            a->displacement[2] += diff[2] * p1;
+        if (other != 0.0f) {
+            a->displacement[0] += dir[0] * other;
+            a->displacement[2] += dir[2] * other;
             if (a->displacement[0] != 0.0f || a->displacement[2] != 0.0f) {
                 a->flags.raw |= 0x20;
             }
         }
         if (d != 0.0f) {
-            b->displacement[0] -= diff[0] * d;
-            b->displacement[2] -= diff[2] * d;
+            b->displacement[0] -= dir[0] * d;
+            b->displacement[2] -= dir[2] * d;
             if (b->displacement[0] != 0.0f || b->displacement[2] != 0.0f) {
                 b->flags.raw |= 0x20;
             }
@@ -652,7 +640,6 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
     }
     return a->flags.collision.b5 | b->flags.collision.b5;
 }
-
 extern Chr *g_SgPushChrs[];
 
 void Sg_ChrSortByZ(s32 n)

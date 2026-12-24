@@ -6,7 +6,6 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_ui_ext.h"
-#include "vu0.h"
 
 
 int MsCountChrActing(void) {
@@ -140,13 +139,9 @@ int MsLimitUp(int a, BtlChr *c, int b) {
         }
         b <<= (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
         if ((c->params.abilityFlags[1] >> BTL_AB1_OVERDRIVE_TO_AP) & 1) {
-            double v;
-            double k;
             MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
             b = 0;
-            v = c->params.apMultiplier;
-            MIPS_LD_CONST_VALUE(k, g_MsLimitApMultiplierDecay, 0.9);
-            c->params.apMultiplier = v * k;
+            c->params.apMultiplier *= 0.9;
         }
         old = c->params.overdrive;
         val = MsCheckRange(old + b, 0, c->params.maxOverdrive);
@@ -865,15 +860,16 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
                 MixCommandRow *row;
                 int x = items[0];
                 int y = items[1];
+
                 if (x > y) {
-                    /* DEBT(REG): keep the larger item ID in v0 during the swap. */
-                    register int tmp __asm__("$2") = x;
-                    items[0] = y;
-                    items[1] = tmp;
-                    /* DEBT(ORDER): reload the row ID after writing both sorted items. */
-                    y = *(volatile int *)&items[1];
+                    int tmp = x;
+
+                    x = y;
+                    y = tmp;
+                    items[0] = x;
+                    items[1] = y;
                 }
-                row = MsGetExcelData(y, (ExcelTable *)0x1EF0000, 0);
+                row = MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0);
                 cmd = row->commandIds[items[0]];
             }
         }

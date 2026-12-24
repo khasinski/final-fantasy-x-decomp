@@ -30,57 +30,68 @@ extern s32 g_SndFootSepKind12[16];
 
 s32 *SndGetFootSepWork(s32 a, s32 b, s32 c)
 {
-    register s32 *base __asm__("$2");
+    s32 *r;
 
     b = (b < 0) ? 0 : (b > 15 ? 15 : b);
 
     switch (a) {
     case 10:
-        return &g_SndFootSepKind10[b];
+        r = &g_SndFootSepKind10[b];
+        break;
     case 11:
-        return &g_SndFootSepKind11[b];
+        r = &g_SndFootSepKind11[b];
+        break;
     case 12:
-        return &g_SndFootSepKind12[b];
+        r = &g_SndFootSepKind12[b];
+        break;
     case 14:
-        return &g_SndFootSepKind14[b];
+        r = &g_SndFootSepKind14[b];
+        break;
     case 15:
-        return &g_SndFootSepKind15[b];
+        r = &g_SndFootSepKind15[b];
+        break;
     case 13:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = g_SndFootSepKind13[0];
-        return (s32 *)((b << 4) + (uptr)(base + c));
+        r = &g_SndFootSepKind13[b][c];
+        break;
     case 9:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = g_SndFootSepKind9[0];
-        return (s32 *)((b << 4) + (uptr)(base + c));
+        r = &g_SndFootSepKind9[b][c];
+        break;
     case 8:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = g_SndFootSepKind8[0];
-        return (s32 *)((b << 4) + (uptr)(base + c));
+        r = &g_SndFootSepKind8[b][c];
+        break;
     case 2:
-        return &g_SndFootSepKind2[b];
+        r = &g_SndFootSepKind2[b];
+        break;
     case 3:
-        return &g_SndFootSepKind3[b];
+        r = &g_SndFootSepKind3[b];
+        break;
     case 4:
-        return &g_SndFootSepKind4[b];
+        r = &g_SndFootSepKind4[b];
+        break;
     case 6:
-        return &g_SndFootSepKind6[b];
+        r = &g_SndFootSepKind6[b];
+        break;
     case 7:
-        return &g_SndFootSepKind7[b];
+        r = &g_SndFootSepKind7[b];
+        break;
     case 5:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = g_SndFootSepKind5[0];
-        return (s32 *)((b << 4) + (uptr)(base + c));
+        r = &g_SndFootSepKind5[b][c];
+        break;
     case 1:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = g_SndFootSepKind1[0];
-        return (s32 *)((b << 4) + (uptr)(base + c));
+        r = &g_SndFootSepKind1[b][c];
+        break;
     case 0:
     default:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = g_SndFootSepWork[0];
-        return (s32 *)((b << 4) + (uptr)(base + c));
+        r = &g_SndFootSepWork[b][c];
+        break;
     }
+    return r;
 }
 
 void SndClearFootSepWork(s32 unused)

@@ -7,9 +7,7 @@
 #include "ovl_resident.h"
 static inline void copy_vec(void *dst, void *src)
 {
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps the 240-byte frame and $f20-$f23 saves (merging shifts to $f21-$f24 and a 256B frame). */
-    MMI_COPY_LQ_A3(src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 struct Oef2Hdr;
@@ -29,7 +27,6 @@ void thwack_path_debris_cb(P8CharacterPath *arg)
     float v30[4];
     s32 i;
     float ang;
-    float f10;
 
     if (arg->remaining >= 19) {
         return;
@@ -74,92 +71,61 @@ void thwack_path_debris_cb(P8CharacterPath *arg)
         p->endColor.rgba[3] = 0;
     }
 
-    {
-        float f1 = 1.0f;
-        float f2;
-        /* DEBT(REG): Keep the frame count in s5 across allocator calls. */
-        register s32 six __asm__("$21");
-        i = 0;
-        f2 = 2.0f;
-        /* DEBT(ORDER): Keep floating constants live across the burst loop. */
-        __asm__ volatile("" : "+f"(f2));
-        six = 6;
-        do {
-            BounceParticle *p = bounce_particle_pool_alloc();
-            if (p == 0) {
-                return;
-            }
-            f10 = 10.0f;
-            v20[0] = op_random(20.0f);
-            v20[1] = 0.0f;
-            v20[2] = op_random(5.0f) - f10;
-            copy_vec(v10, v00);
-            vec3_add_rotated_offset(v30, v10, v20);
-            i++;
-            shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
-            p->pos.x = v10[0];
-            p->update = 0;
-            p->pos.y = v00[1] - 4.0f;
-            p->pos.z = v10[2];
-            p->pos.w = f1;
-            p->vx = op_random(f2);
-            p->vy = -5.0f;
-            p->vz = op_random(f2);
-            p->fallSpeed = 0.0f;
-            p->gravity = f1;
-            p->gravityFactor = f1;
-            p->floorY = v00[1];
-            p->angle = op_random(3.1415927f);
-            p->angularVelocity = 0.0f;
-            p->scale = (op_random_p(0.4f) + f1) * 0.006f;
-            p->life = six;
-            p->colorDuration = six;
-            p->colorFrame = 0;
-            p->endColor.rgba[3] = 0;
-        } while (i < 4);
-
-        {
-            float f2_b = f2;
-            float f1_b = 1.0f;
-            /* DEBT(REG): Preserve the loop constant across random number calls. */
-            register float f10_b __asm__("$f21") = f10;
-            /* DEBT(REG): Keep the frame count in s5 across allocator calls. */
-            /* DEBT(ORDER): Keep floating constants live across the burst loop. */
-            __asm__("" : "+f"(f2_b), "+r"(i) : "f"(f1_b));
-            i = 0;
-            six = 6;
-            do {
-                ShapeParticle *p = simple_particle_pool_alloc();
-                if (p == 0) {
-                    return;
-                }
-                v20[0] = op_random(20.0f);
-                v20[1] = 0.0f;
-                v20[2] = op_random(5.0f) - f10_b;
-                copy_vec(v10, v00);
-                vec3_add_rotated_offset(v30, v10, v20);
-                i++;
-                shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 2));
-                {
-                    float x10 = v10[0];
-                    float f4 = 4.0f;
-                    /* DEBT(ORDER): Delay the constant until the particle allocation. */
-                    __asm__("" : "+f"(f4), "+f"(x10) : "f"(f10));
-                    p->position[0] = x10;
-                    p->position[1] = v00[1] - f4;
-                }
-                p->position[2] = v10[2];
-                p->position[3] = f1_b;
-                p->velocity[0] = op_random(f2_b);
-                p->velocity[1] = -2.0f;
-                p->velocity[2] = op_random(f2_b);
-                p->angle = op_random(3.1415927f);
-                p->scale = (op_random_p(0.4f) + f1_b) * 0.05f;
-                p->life = six;
-                p->colorDuration = six;
-                p->colorFrame = 0;
-                p->endColor.rgba[3] = 0;
-            } while (i < 3);
+    for (i = 0; i < 4; i++) {
+        BounceParticle *p = bounce_particle_pool_alloc();
+        if (p == 0) {
+            return;
         }
+        v20[0] = op_random(20.0f);
+        v20[1] = 0.0f;
+        v20[2] = op_random(5.0f) - 10.0f;
+        copy_vec(v10, v00);
+        vec3_add_rotated_offset(v30, v10, v20);
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
+        p->pos.x = v10[0];
+        p->update = 0;
+        p->pos.y = v00[1] - 4.0f;
+        p->pos.z = v10[2];
+        p->pos.w = 1.0f;
+        p->vx = op_random(2.0f);
+        p->vy = -5.0f;
+        p->vz = op_random(2.0f);
+        p->fallSpeed = 0.0f;
+        p->gravity = 1.0f;
+        p->gravityFactor = 1.0f;
+        p->floorY = v00[1];
+        p->angle = op_random(3.1415927f);
+        p->angularVelocity = 0.0f;
+        p->scale = (op_random_p(0.4f) + 1.0f) * 0.006f;
+        p->life = 6;
+        p->colorDuration = 6;
+        p->colorFrame = 0;
+        p->endColor.rgba[3] = 0;
+    }
+
+    for (i = 0; i < 3; i++) {
+        ShapeParticle *p = simple_particle_pool_alloc();
+        if (p == 0) {
+            return;
+        }
+        v20[0] = op_random(20.0f);
+        v20[1] = 0.0f;
+        v20[2] = op_random(5.0f) - 10.0f;
+        copy_vec(v10, v00);
+        vec3_add_rotated_offset(v30, v10, v20);
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 2));
+        p->position[0] = v10[0];
+        p->position[1] = v00[1] - 4.0f;
+        p->position[2] = v10[2];
+        p->position[3] = 1.0f;
+        p->velocity[0] = op_random(2.0f);
+        p->velocity[1] = -2.0f;
+        p->velocity[2] = op_random(2.0f);
+        p->angle = op_random(3.1415927f);
+        p->scale = (op_random_p(0.4f) + 1.0f) * 0.05f;
+        p->life = 6;
+        p->colorDuration = 6;
+        p->colorFrame = 0;
+        p->endColor.rgba[3] = 0;
     }
 }

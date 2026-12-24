@@ -33,12 +33,6 @@ static inline void copy_qword(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-/* Normal of the projected triangle, whose corners stay in vf22-vf24. */
-static inline void face_normal(float *normal, float *a, float *b, float *c)
-{
-    OVL_FACE_NORMAL(normal, a, b, c);
-}
-
 void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix texture, u64 tex0, int alpha)
 {
     Matrix screen, camera, transform;
@@ -135,7 +129,7 @@ void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-                    face_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
+                    ovl_triangle_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
                     if (normal[2] > 0.0f) {
                         continue;
                     }

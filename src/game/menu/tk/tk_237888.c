@@ -594,17 +594,16 @@ again:
             if (cur->selectionStep < 0) {
                 TOMenuCloseYesNoWindow();
                 st = 6;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (cur->selectionStep == 0) {
+            } else if (cur->selectionStep == 0) {
                 return;
-            }
-            shown = cur->selection;
-            TOMenuCloseYesNoWindow();
-            st = 4;
-            if (shown != 0) {
-                SndSepPlaySimple(0x80000001);
-                st = 6;
+            } else {
+                shown = cur->selection;
+                TOMenuCloseYesNoWindow();
+                st = 4;
+                if (shown != 0) {
+                    SndSepPlaySimple(0x80000001);
+                    st = 6;
+                }
             }
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 4:
@@ -1008,26 +1007,26 @@ again:
             if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
                 *st_p = 0x22;
                 st = 0x22;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (g_TkMenuSubCmdWindow0->selectionStep != 0) {
+            } else if (g_TkMenuSubCmdWindow0->selectionStep != 0) {
                 switch (g_TkMenuSubCmdWindow0->selection) {
                 case 0:
                     *st_p = 0xA;
-                    break;
+                    return;
                 case 1:
                     *st_p = 0x17;
-                    break;
+                    return;
                 case 2:
                     *st_p = 0x22;
                     st = 0x22;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    break;
                 default:
                     *st_p = 8;
-                    break;
+                    return;
                 }
+            } else {
+                return;
             }
-            return;
+            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 0xA:
         case 0xB:
             MenuWShop_RestartListWindow();
@@ -1073,13 +1072,12 @@ again:
         case 0x12:
             if (g_MenuWShopBuyWindow->selectionStep < 0) {
                 st = 0x14;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (g_MenuWShopBuyWindow->selectionStep != 0) {
+            } else if (g_MenuWShopBuyWindow->selectionStep != 0) {
                 st = 0x13;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                return;
             }
-            return;
+            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 0x13:
             MenuWShop_CloseSubWindow2();
             MenuWShop_InitList();
@@ -1212,13 +1210,12 @@ again:
         case 0x1F:
             if (g_MenuWShopSellWindow->selectionStep < 0) {
                 st = 0x21;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (g_MenuWShopSellWindow->selectionStep != 0) {
+            } else if (g_MenuWShopSellWindow->selectionStep != 0) {
                 st = 0x20;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                return;
             }
-            return;
+            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 0x20: {
             u8 *buf;
             u16 id;

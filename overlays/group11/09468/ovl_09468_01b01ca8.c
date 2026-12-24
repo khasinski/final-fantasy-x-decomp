@@ -159,11 +159,26 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
+/* Hides a battle character that is not a target, and remembers it for the end of the scene. */
+static __inline__ void hide_other(Scene_09468_01b01ca8 *scene, TargetGroup_09468_01b01ca8 *group, Target *targets, u8 *id)
+{
+    int j;
+
+    for (j = 0; j < group->count; j++) {
+        if (targets[j].actor == *id) {
+            return;
+        }
+    }
+    MsSetChrTransparent(*id, 0.0f, 25);
+    scene->hidden[scene->hiddenCount] = *id;
+    scene->hiddenCount++;
+}
+
 void sunburst_scene_task(Task_09468_01b01ca8 *task)
 {
     TargetGroup_09468_01b01ca8 *group = &g_target_group;
     Scene_09468_01b01ca8 *scene = task->scene;
-    int i, j;
+    int i;
 dispatch:
     switch (scene->state) {
     case 0: {
@@ -221,13 +236,7 @@ dispatch:
             list = MsGetBattleList(16, &listCount);
             targets = group->targets;
             for (k = 0; k < listCount; k++, list++) {
-                for (j = 0; j < group->count; j++)
-                    if (targets[j].actor == *list)
-                        goto nextActor; /* DEBT(GOTO): preserve ee-gcc CFG */
-                MsSetChrTransparent(*list, 0.0f, 25);
-                scene->hidden[scene->hiddenCount] = *list;
-                scene->hiddenCount++;
-nextActor:;
+                hide_other(scene, group, targets, list);
             }
             scene->state++;
             scene->frame = 0;
@@ -236,7 +245,7 @@ nextActor:;
     case 72:
         if (scene->frame >= 4) {
             scene->state = 80;
-            goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 80:
@@ -248,7 +257,7 @@ nextActor:;
             call_EgoSe_init(scene->second, g_scene_root, g_root_mat, g_center_pos_scale_vecs, g_effect_oef2, (void *)1);
             call_EgoSe_start_thunk(scene->second, 0);
             scene->state = 60;
-            goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 60:
@@ -268,7 +277,7 @@ nextActor:;
         if (scene->frame >= 15) {
             fade_out(&g_bg_light, 0.05f, 1);
             scene->state = 10000;
-            goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

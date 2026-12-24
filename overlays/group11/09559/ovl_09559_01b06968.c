@@ -10,9 +10,9 @@ extern int g_camera_keyframe_frames;
 extern int g_camera_keyframe_index;
 
 int scene_camera_frame_inc(void);
-void scene_camera_apply_keyframe(CamSeq *);
+int scene_camera_apply_keyframe(CamSeq *);
 
-void scene_camera_seq_step(void)
+int scene_camera_seq_step(void)
 {
     int cur = scene_camera_frame_inc();
     CamSeq *p = g_camera_keyframe;
@@ -23,8 +23,7 @@ void scene_camera_seq_step(void)
             g_camera_keyframe = p + 1;
             g_camera_keyframe_frames = 0;
             g_camera_keyframe_index++;
-            scene_camera_apply_keyframe(p + 1);
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            return scene_camera_apply_keyframe(p + 1);
         }
     }
 }
