@@ -32,13 +32,8 @@ void shape_draw_object_list(EffectMotObj *obj, float mtx[4][4], int count)
         ShapeAnimation *data;
         ShapeFrame *key;
 
-        {
-            int col = obj->col;
-            float s = obj->scale; /* DEBT(ORDER): loads hoisted above the colour store */
-
-            ctx->color = col;
-            sceVu0ScaleVectorXYZ(m[0], mtx[0], s);
-        }
+        ctx->color = obj->col;
+        sceVu0ScaleVectorXYZ(m[0], mtx[0], obj->scale);
         sceVu0ScaleVectorXYZ(m[1], mtx[1], obj->scale);
         sceVu0ScaleVectorXYZ(m[2], mtx[2], obj->scale);
         sceVu0ApplyMatrix(m[3], wld, &obj->pos.x);
