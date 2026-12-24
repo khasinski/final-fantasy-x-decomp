@@ -1,5 +1,6 @@
 /* 09415: the sahagins dive. Bubbles around them and the splashes on the water. */
 #include "particle_runtime.h"
+#include "random_unit.h"
 #include "animated_particle.h"
 
 #include "ovl_resident.h"
@@ -24,17 +25,6 @@ extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float gravity,
 
 #define BUBBLE_LIFE 32
 
-/* A random number from 0 to 1, and one from -1 to 1. */
-static __inline__ float random_unit(void)
-{
-    return (float)(rand() & 0x7FFF) / 32767.0f;
-}
-
-static __inline__ float random_signed(void)
-{
-    return (random_unit() - 0.5f) * 2.0f;
-}
-
 void sahagin_dive_spawn_bubble(AnimatedParticlePool *pool, ShapeAnimation *shape_anim, struct Vec4 *center)
 {
     AnimatedParticle *p;
@@ -45,14 +35,14 @@ void sahagin_dive_spawn_bubble(AnimatedParticlePool *pool, ShapeAnimation *shape
         return;
     }
     p->remaining = BUBBLE_LIFE;
-    p->pos[0] = center->x + random_signed() * 7.0f;
-    p->pos[1] = center->y + random_signed() * 7.0f;
-    p->pos[2] = center->z + random_signed() * 7.0f;
-    p->velocity[0] = random_signed() * 0.5f;
-    p->velocity[1] = random_signed() * 0.5f;
-    p->velocity[2] = random_signed() * 0.5f;
-    p->anim.rotation = TkDegtoRad(random_unit() * 360.0f);
-    p->anim.scale = random_unit() * 0.015;
+    p->pos[0] = center->x + RANDOM_SIGNED() * 7.0f;
+    p->pos[1] = center->y + RANDOM_SIGNED() * 7.0f;
+    p->pos[2] = center->z + RANDOM_SIGNED() * 7.0f;
+    p->velocity[0] = RANDOM_SIGNED() * 0.5f;
+    p->velocity[1] = RANDOM_SIGNED() * 0.5f;
+    p->velocity[2] = RANDOM_SIGNED() * 0.5f;
+    p->anim.rotation = TkDegtoRad(RANDOM_UNIT() * 360.0f);
+    p->anim.scale = RANDOM_UNIT() * 0.015;
 }
 
 int sahagin_dive_emit_bubbles(int idx)

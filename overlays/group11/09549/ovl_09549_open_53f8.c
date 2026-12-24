@@ -1,6 +1,7 @@
 /* 09549: start of a blitzball match. The bubbles and the ball that spins in the middle. */
 #include "particle_step.h"
 #include "particle_runtime.h"
+#include "random_unit.h"
 #include "animated_particle.h"
 
 #include "ovl_resident.h"
@@ -25,17 +26,6 @@ int effect_unused_stub_return_1(void)
     return 1;
 }
 
-/* A random number from 0 to 1, and one from -1 to 1. */
-static __inline__ float random_unit(void)
-{
-    return (float)(rand() & 0x7FFF) / 32767.0f;
-}
-
-static __inline__ float random_signed(void)
-{
-    return (random_unit() - 0.5f) * 2.0f;
-}
-
 void blitzoff_spawn_bubble(AnimatedParticlePool *pool, ShapeAnimation *shape_anim, struct Vec4 *center)
 {
     AnimatedParticle *p;
@@ -47,11 +37,11 @@ void blitzoff_spawn_bubble(AnimatedParticlePool *pool, ShapeAnimation *shape_ani
     p->remaining = 20;
     p->life = 20;
     p->flags = 2;
-    p->pos[0] = center->x + random_signed() * 1.7f;
-    p->pos[1] = center->y + random_signed() * 1.7f;
-    p->pos[2] = center->z + random_signed() * 1.7f;
-    p->anim.rotation = TkDegtoRad(random_unit() * 360.0f);
-    p->anim.scale = random_unit() * 0.0625f * 0.1f;
+    p->pos[0] = center->x + RANDOM_SIGNED() * 1.7f;
+    p->pos[1] = center->y + RANDOM_SIGNED() * 1.7f;
+    p->pos[2] = center->z + RANDOM_SIGNED() * 1.7f;
+    p->anim.rotation = TkDegtoRad(RANDOM_UNIT() * 360.0f);
+    p->anim.scale = RANDOM_UNIT() * 0.0625f * 0.1f;
 }
 
 void blitzoff_spinball_init(void)

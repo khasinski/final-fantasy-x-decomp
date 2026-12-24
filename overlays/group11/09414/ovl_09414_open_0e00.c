@@ -1,6 +1,7 @@
 /* 09414: a sahagin is eaten. Clouds of blood from the first monster and the smoke. */
 #include "particle_step.h"
 #include "particle_runtime.h"
+#include "random_unit.h"
 #include "animated_particle.h"
 
 #include "ovl_resident.h"
@@ -27,17 +28,6 @@ extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *, ShapeA
 extern void *anim_particle_pool_draw(AnimatedParticlePool *, ShapeDrawParams *, void *, float);
 extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float gravity, float drag, float *matrix);
 
-/* A random number from 0 to 1, and one from -1 to 1. */
-static __inline__ float random_unit(void)
-{
-    return (float)(rand() & 0x7FFF) / 32767.0f;
-}
-
-static __inline__ float random_signed(void)
-{
-    return (random_unit() - 0.5f) * 2.0f;
-}
-
 /* One drop with a random direction, speed and rotation. */
 void sahagin_eaten_spawn_blood_particle(AnimatedParticlePool *pool, ShapeAnimation *shape_anim, struct Vec4 *center, int variant)
 {
@@ -53,10 +43,10 @@ void sahagin_eaten_spawn_blood_particle(AnimatedParticlePool *pool, ShapeAnimati
     p->pos[0] = center->x;
     p->pos[1] = center->y;
     p->pos[2] = center->z;
-    p->velocity[0] = random_signed() * 0.75f;
-    p->velocity[1] = random_signed() * 0.75f;
-    p->velocity[2] = random_signed() * 0.75f;
-    p->anim.rotation = TkDegtoRad(random_unit() * 360.0f);
+    p->velocity[0] = RANDOM_SIGNED() * 0.75f;
+    p->velocity[1] = RANDOM_SIGNED() * 0.75f;
+    p->velocity[2] = RANDOM_SIGNED() * 0.75f;
+    p->anim.rotation = TkDegtoRad(RANDOM_UNIT() * 360.0f);
     p->anim.scale = 0.1875f;
     if (variant == 0) {
         p->anim.r = 24;
@@ -101,12 +91,12 @@ int sahagin_eaten_blood_update(void)
     int i;
 
     Ch_ElemGetPos(g_monster1_chr, 60, 0, &pos);
-    if (random_signed() > 0.0f) {
+    if (RANDOM_SIGNED() > 0.0f) {
         for (i = 0; i < 1; i++) {
             sahagin_eaten_spawn_blood_particle(&g_blood_pools[0], g_blood_shape_anims[0], &pos, 0);
         }
     }
-    if (random_unit() < 0.25f) {
+    if (RANDOM_UNIT() < 0.25f) {
         for (i = 0; i < 1; i++) {
             sahagin_eaten_spawn_blood_particle(&g_blood_pools[1], g_blood_shape_anims[1], &pos, 1);
         }
