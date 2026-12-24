@@ -5,25 +5,25 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern int D_01B00620;
-extern int D_01B00624;
-extern int D_01B00628;
-extern u8 *D_01B0062C;
-extern u8 *D_01B00630;
-extern int D_01B00634;
-extern Oef2Hdr *D_01B00638;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_genko_init[];
 extern int g_effect_frame;
-extern TtRing D_01B006F8;
-extern TtEnt D_01B00608[];
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
 extern T6_PrOps g_particle_prop_ops[];
-extern u8 D_01B01550[];
-extern u8 D_01B38840[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 extern char g_msg_s1_genko_close[];
-extern char D_01B014D8[];
-extern char D_01B014E8[];
+extern char g_msg_op_effect_init[];
+extern char g_msg_effect_terminate_time[];
 
 extern u8 g_pppWorldMatrix[];
 extern u8 g_pppCameraMatrix[];
@@ -76,18 +76,18 @@ int sin_pyrefly_close(Slot80 *p)
 
 #define SHARED_FN timed_effect_single_ring_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B014D8
-#define SHARED_S3 D_01B38840
-#define SHARED_S4 D_01B0062C
-#define SHARED_S5 D_01B00630
-#define SHARED_S6 D_01B00634
-#define SHARED_S7 D_01B00638
-#define SHARED_S8 D_01B01550
+#define SHARED_S2 g_msg_op_effect_init
+#define SHARED_S3 g_work_mem
+#define SHARED_S4 g_particle_heap_buf
+#define SHARED_S5 g_ppp_packet_buf
+#define SHARED_S6 g_effect_id
+#define SHARED_S7 g_effect_oef2
+#define SHARED_S8 g_effect_oef2_data
 #define SHARED_S9 g_particle_cfg
 #define SHARED_S10 g_particle_heap_mgr
 #define SHARED_S11 timed_effect_ring_init
-#define SHARED_S12 D_01B006F8
-#define SHARED_S13 D_01B00608
+#define SHARED_S12 g_tt_scene
+#define SHARED_S13 g_effect_timeline
 #include "shared/func_01B007B0_09337.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -115,10 +115,10 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B00620
-#define SHARED_S2 D_01B00624
-#define SHARED_S3 D_01B00634
-#define SHARED_S4 D_01B00628
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B010A0_09299.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -127,16 +127,16 @@ int effect_callback08_stub(void)
 #undef SHARED_S4
 
 #define SHARED_FN sins0300_pyreflies_update
-#define SHARED_S1 D_01B00628
+#define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
-#define SHARED_S3 D_01B00630
+#define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 timed_effect_ring_update
-#define SHARED_S5 D_01B006F8
+#define SHARED_S5 g_tt_scene
 #define SHARED_S6 timed_effect_ring_end
 #define SHARED_S7 effect_debug_log
-#define SHARED_S8 D_01B014E8
+#define SHARED_S8 g_msg_effect_terminate_time
 #define SHARED_S9 g_effect_frame
-#define SHARED_S10 D_01B00634
+#define SHARED_S10 g_effect_id
 #include "shared/func_01B01158_09299.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
