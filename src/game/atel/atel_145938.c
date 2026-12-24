@@ -813,14 +813,11 @@ extern Chr *TkCh_Allocate2(int, int);
 extern Chr *TkCh_Allocate(int);
 extern void TkCh_BindToElem(int, Chr *, Chr *, int, int);
 
-int Atel_ChrRegCallback(s32 *st)
+/* One step of the registration of the characters and their attached models; *st is where the next call goes on. A step that
+ * needs no wait continues with the next one at once. ret becomes 1 in step 0 if the control work is not active, and at the end. */
+static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
 {
-    int ret = 0;
-    EvGameState *saved = AtelChangeCurrentCtrl(0);
-    int s = *st;
-
-again:
-    switch (s) {
+    switch (step) {
     case 0:
         g_AtelChrRegIndex = 0;
         g_AtelChrRegTotal = AtelGetCtrlworkActorTotal(AtelGetCurCtrlWork());
@@ -831,30 +828,25 @@ again:
     case 1: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->bindingType == ATEL_BIND_CHARACTER) {
-            s = 2;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 2, ret);
         }
         AtelRecoverFPFromBattle(a);
-        s = 14;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 14, ret);
     }
     case 2: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->character != 0 && !(a->eventLinkFlags & ATEL_LINK_RELOAD_CHARACTER)) {
-            s = 4;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 4, ret);
         }
         Ch_DataRead(a->bindingId);
         *st = 3;
-        s = 3;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 3, ret);
     }
     case 3:
         if (Ch_DataReadSync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId) == 1) {
             break;
         }
-        s = 4;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 4, ret);
     case 4: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->flags38.raw & 0x200) {
@@ -862,20 +854,17 @@ again:
             a->flags38.raw &= ~0x200;
         }
         if (a->attachments.bindings.parts.characters[0] != 0 || !(a->attachmentMask & 1)) {
-            s = 6;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 6, ret);
         }
         Ch_DataRead(a->attachments.modelIds[0]);
         *st = 5;
-        s = 5;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 5, ret);
     }
     case 5:
         if (Ch_DataReadSync(AtelGetBasicWork(g_AtelChrRegIndex)->attachments.modelIds[0]) == 1) {
             break;
         }
-        s = 6;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 6, ret);
     case 6: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->flags38.raw & 0x400) {
@@ -885,45 +874,37 @@ again:
         if (a->attachments.bindings.parts.characters[1] == 0 && (a->attachmentMask & 2) && a->attachments.modelIds[1] != 0) {
             Ch_DataRead(a->attachments.modelIds[1]);
             *st = 7;
-            s = 7;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 7, ret);
         }
-        s = 8;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 8, ret);
     }
     case 7:
         if (Ch_DataReadSync(AtelGetBasicWork(g_AtelChrRegIndex)->attachments.modelIds[1]) == 1) {
             break;
         }
-        s = 8;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 8, ret);
     case 8: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (!(a->flags34.b.savedMotionGroups & ATEL_SAVED_MGRP_0)) {
-            s = 10;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 10, ret);
         }
         ChN_ReadSystemMGRPstart(a->bindingId, 0);
         *st = 9;
-        s = 9;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 9, ret);
     }
     case 9:
         if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, 0) == 1) {
             break;
         }
-        s = 10;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 10, ret);
     case 10: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (!(a->flags34.b.savedMotionGroups & ATEL_SAVED_MGRP_2)) {
-            s = 12;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 12, ret);
         }
         ChN_ReadSystemMGRPstart(a->bindingId, 2);
         *st = 11;
-        s = 11;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 11, ret);
     }
     case 11:
         if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, 2) == 1) {
@@ -978,12 +959,10 @@ again:
         g_AtelChrRegIndex++;
         if (g_AtelChrRegIndex >= g_AtelChrRegTotal) {
             *st = 15;
-            s = 15;
-            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_ChrRegStep(st, 15, ret);
         }
         *st = 1;
-        s = 1;
-        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        return Atel_ChrRegStep(st, 1, ret);
     case 15: {
         int i;
         for (i = 0; i < g_AtelChrRegTotal; i++) {
@@ -995,6 +974,15 @@ again:
         break;
     }
     }
+    return ret;
+}
+
+int Atel_ChrRegCallback(s32 *st)
+{
+    int ret;
+    EvGameState *saved = AtelChangeCurrentCtrl(0);
+
+    ret = Atel_ChrRegStep(st, *st, 0);
     AtelSetCurrentCtrl(saved);
     return ret;
 }
