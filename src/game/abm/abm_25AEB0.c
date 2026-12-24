@@ -796,7 +796,7 @@ void AbmapDrawNodesEamap(void)
     float viewMatrix[16] __attribute__((aligned(16)));
     float placementMatrix[16] __attribute__((aligned(16)));
     ShapeDrawWork shapeWork;
-    u8 *base = (u8 *)lpamng;
+    AbmWork *w = lpamng;
     int mask;
     int flag;
     u8 *vis;
@@ -810,16 +810,16 @@ void AbmapDrawNodesEamap(void)
     AbmNode *ent;
     int ang;
 
-    ang = ((AbmWork *)base)->pulseFrame << 11;
-    sel = ((AbmWork *)base)->currentPlayer;
-    flag = *(u8 *)(base + 0x11573) == 1;
-    cnt = ((AbmWork *)base)->fadeFrame;
+    ang = w->pulseFrame << 11;
+    sel = w->currentPlayer;
+    flag = w->nodeHighlightShown == 1;
+    cnt = w->fadeFrame;
     mask = (1 << sel) & 0xFF;
-    vis = ((AbmWork *)base)->visibleCells;
-    ent = ((AbmWork *)base)->nodes;
-    tbl = ((AbmWork *)base)->icons;
+    vis = w->visibleCells;
+    ent = w->nodes;
+    tbl = w->icons;
     col = (eff_sin_t[((ang - 0x4000) & 0xFFFF) >> 4] + 1.0f) * 24.0f + 128.0f;
-    n = *(s16 *)(base + 2);
+    n = w->nodeCount;
     if (cnt < 16) {
         col = col * cnt / 16;
     }

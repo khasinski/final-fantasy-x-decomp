@@ -274,7 +274,7 @@ typedef struct AbmCallbacks {
 } AbmCallbacks;
 
 /* Work area of the sphere grid screen (lpamng).
-   DEBT(NAME): f11573, f1159C and f115A0 are written and never read. */
+   DEBT(NAME): f1159C and f115A0 are written and never read. */
 typedef struct AbmWork {
     s16 markerCount;          /* entries starting at offset 8, drawn by AbmapDrawMap */
     s16 nodeCount;
@@ -320,7 +320,7 @@ typedef struct AbmWork {
     u8 windowSide;           /* selected from the camera bounds in eiAbmCalc */
     u8 windowSlideStep;
     u8 windowSliding;
-    u8 f11573;
+    u8 nodeHighlightShown;   /* 1 while a target is chosen: AbmapDrawNodesEamap highlights the selected nodes */
     u8 cursorWindowShown;
     u8 pulseLevel;
     u8 pulseScale;
