@@ -71,17 +71,17 @@ typedef struct YiPacketNode {
     float v20[4];
     u16 h30;
     u16 h32;
-    s16 dobj;       /* index of the object */
+    u16 dobj;       /* index of the object */
     u16 h36;
     float f38;
-    float f3C;
-    u8 pad_40[4];
+    float f3C;      /* depth, set and sorted by yiRender_draw */
+    u32 w40;        /* yiRender_draw adds it up in w67F2C of the work area */
     void *packet;
     u32 qwc;        /* length of the packet in quadwords */
     struct YiPacketNode *next;
     struct YiPacketNode *prev;
-    struct YiPacketNode *link;
-    void *w58;
+    struct YiPacketNode *link;      /* next node to draw */
+    struct YiPacketNode *prevDrawn; /* the node before it in the same draw list or depth bucket */
     u8 pad_5C[4];
 } YiPacketNode;
 
@@ -218,6 +218,29 @@ typedef struct YiMatrix {
 } __attribute__((aligned(8))) YiMatrix;
 
 /* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
+/* What yiPushRenderState keeps of a YiDObj */
+typedef struct YiSavedDObj {
+    float f98;
+    u8 pad_04[0xC];
+    float v50[4];
+    float v60[4];
+    Blk64 m10[1];
+} YiSavedDObj;
+
+/* The copy that yiPushRenderState makes and yiPopRenderState puts back */
+typedef struct YiSavedState {
+    s32 w67F20;
+    u8 pad_04[0xC];
+    float f68230[4];
+    float f68240[4];
+    YiRgba fogColor;
+    float f68374;
+    float fogNear;
+    float fogFar;
+    float f68380[4];
+    YiSavedDObj ent[128];
+} YiSavedState;
+
 typedef struct YiRenderWork {
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
@@ -300,7 +323,9 @@ typedef struct YiRenderWork {
     float angleX; /* degrees */
     float angleY;
     YiPaletteTransform palette;
-    u8 pad_BCB74[0x426C];
+    u8 pad_BCB74[0xC];
+    YiSavedState saved;
+    u8 pad_C03D0[0xA10];
     u32 wC0DE0;
     float fC0DE4;
     float fC0DE8;
@@ -338,6 +363,23 @@ typedef struct YiVectorChunk {
 } YiVectorChunk;
 
 extern YiRenderWork g_YiRenderWork;
+
+/* prebuilt packets: a DMA tag with the length, then VIF codes */
+extern u32 g_YiVifBaseOffsetPacket[];
+extern u32 g_YiVifFlushPacket[];
+extern u32 g_YiVifFlushEndPacket[];
+extern u32 g_YiRenderVu1ProgramPacket[];
+extern u32 g_YiEmptyGifTag[4];
+
+extern YiPacketNode *g_YiRenderSortBuckets[0x200]; /* by depth */
+
+/* view frustum, set by yiRender_setfrustum */
+extern float g_YiFrustumRatioX;
+extern float g_YiFrustumRatioY;
+extern float g_YiFrustumCosX;
+extern float g_YiFrustumCosY;
+extern float g_YiFrustumNegCosX;
+extern float g_YiFrustumNegCosY;
 
 void yiCopyRecordFourVec4(YiAnimInterpKey *d, YiAnimInterpKey *s);
 
