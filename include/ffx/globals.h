@@ -368,9 +368,10 @@ extern s32 g_MsAtelRequestCount;
 extern s8 g_MsAtelCamActive;
 extern void *g_MsAtelCamScript;
 extern MsAtelRequestTable *g_MsAtelCamRequestTable;
-extern u8 *g_MsBtlChrMemBase; /* 31 BtlChr records (0xC50 each), allocated by MsBtlChrGetMem */
+extern BtlChr *g_MsBtlChrMemBase; /* BTL_CHR_MAX records, allocated by MsBtlChrGetMem */
 extern BtlChr *g_MsBtlMonTable;
-extern u8 *g_MsBtlChrWeaponMem; /* 0x50-byte weapon records (MsGetWeapon) */
+extern BtlWeapon *g_MsBtlChrWeaponMem; /* BTL_WEAPON_MAX records (MsGetWeapon) */
+extern BtlChr g_MsBtlDummyChr; /* returned by MsGetChr for ids without a record */
 extern BtlItemSlot *g_BtlItemMem;
 extern s32 g_BtlOrderCount;
 extern u8 g_BtlOrders[];
