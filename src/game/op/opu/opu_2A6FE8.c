@@ -18,6 +18,7 @@
 
 VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
 VU0_CHECK_OFFSET(MdcBreakWork, center, 0x10);
+VU0_CHECK_OFFSET(ScriptThread, m80, 0x80);
 VU0_CHECK_OFFSET(MdcBreakPiece, uv0, 0x30);
 VU0_CHECK_OFFSET(MdcBreakPiece, centroid, 0x60);
 VU0_CHECK_OFFSET(MdcBreakPiece, direction, 0x70);
@@ -1647,60 +1648,44 @@ typedef struct EncSurface {
 void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
 void op_zbuf_fill(s32);
 
+/* The last lane of a parameter vector is a float here and a packed word elsewhere (opp_2AF1D0.c reads it as u32). */
+typedef union OpusParameterWord {
+    float value;
+    u32 word;
+} OpusParameterWord;
+
 void op_ota_encount1_draw(void *arg0, void *slot)
 {
     EncWork *w = (EncWork *)arg0;
     Oef2TextureCopy buf;
     EncSurface *surface;
-    register ScriptThread *mem __asm__("$19") = op_spr_alloc(0x400); /* DEBT(REG): retain the temporary thread in s3 across setup calls */
-    register EncSurfaceCommand *command __asm__("$22") = w->command; /* DEBT(REG): keep the command stream in s6 across resource lookup */
+    ScriptThread *mem = op_spr_alloc(0x400);
+    EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
-    register void *scaleMatrix __asm__("$23") = mem->m80; /* DEBT(REG): reserve s7 for the scale matrix */
+    void *scaleMatrix = mem->m80;
     OpusPool *pool = w->pool;
     void *projected = mem->mC0;
-    register ScriptSub *target __asm__("$16") = w->target; /* DEBT(REG): preserve the target script in s0 across resource lookup */
+    ScriptSub *target = w->target;
+    float light;
 
     op_oef2_tex0_get(w->resource, command->texture, &buf);
     surface = pool->slots.workBuffer;
-    {
-        ScriptSub *_a1 = target;
-        ScriptSub *_a0 = source;
-        EncWork *_t0 = w;
-        Oef2TextureHeader *_a2 = &buf.packed;
-        EncSurface *m = surface;
-        __asm__("" : "+r"(_a1) : "r"(surface)); /* DEBT(ORDER): prepare the target after loading the model */
-        __asm__("" : "+r"(_a0) : "r"(_a1)); /* DEBT(ORDER): prepare the source script after the target */
-        __asm__("" : "+r"(_t0) : "r"(_a0)); /* DEBT(ORDER): pass the work record after the source */
-        __asm__("" : "+r"(_a2), "+r"(m) : "r"(_t0)); /* DEBT(ORDER): set the texture descriptor after the work record */
-        op_ota_encount1_surface_make(_a0, _a1, _a2, m, _t0);
-    }
+    op_ota_encount1_surface_make(source, target, &buf.packed, surface, w);
     opps_md_init_notc(request, mem, pool, source, -1);
-    {
-        u32 c44c = 0x44C;
-        u32 c1f8 = 0x01F80000;
-        __asm__("" :  : "r"(pool), "r"(pool), "r"(pool), "r"(projected), "r"(projected)); /* DEBT(ORDER): keep pool, request and transform pointers live across setup */
-        mem->scratch.draw.flags = c44c;
-        *(volatile u32 *)&request->specular = 0;
-        *(u8 *volatile *)&request->workBuffer = (u8 *)(uptr)c1f8;
-        __asm__("" : "+r"(mem) : "r"(w), "r"(w), "r"(w), "m"(request->workBuffer)); /* DEBT(ORDER): finish request stores before reusing the thread pointer */
-        __asm__("" : "+r"(source) : "r"(mem)); /* DEBT(ORDER): prepare the script slot after the thread */
-        opps_md_point4_init(request, mem, pool, source, command->lights);
-    }
-    {
-        s16 c511 = 0x1FF;
-        register s16 c1 __asm__("$6") = 1; /* DEBT(REG): reuse a2 for the minimum X and Y coordinates */
-        float f4C;
-        request->baseLevel = (s32)(source->params[0].w * 0.5f);
-        f4C = *(volatile float *)&source->params[1].w; /* DEBT(FAKE): keeps the load in place */
-        *(volatile s16 *)&request->right = c511;
-        f4C *= 0.5f;
-        *(volatile s16 *)&request->top = c1;
-        *(volatile s16 *)&request->bottom = 0x19F;
-        *(volatile s16 *)&request->left = c1;
-        request->lightLevel = (s32)f4C;
-    }
+    mem->scratch.draw.flags = 0x44C;
+    request->specular = 0;
+    request->workBuffer = (void *)(uptr)0x01F80000;
+    opps_md_point4_init(request, mem, pool, source, command->lights);
+    request->baseLevel = (s32)(source->params[0].w * 0.5f);
+    light = ((OpusParameterWord *)&source->params[1].w)->value; /* DEBT(TYPE): through the union, so that the stores below stay behind it */
+    request->left = 1;
+    request->right = 0x1FF;
+    request->top = 1;
+    request->bottom = 0x19F;
+    request->lightLevel = (s32)(light * 0.5f);
     op_m_copy(scaleMatrix, w->scale);
+    __asm__("" : "=m"(mem->yieldTicks)); /* DEBT(ORDER): the original still uses the temporary thread here; it orders the arguments and gives mem $s3 */
     op_mul_m(projected, w->local, scaleMatrix);
     op_mul_m(projected, w->projection, projected);
     op_zbuf_fill(0);
@@ -2766,11 +2751,11 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     MdcModelEntry *entry;
     MimicPart *p;
     ScriptSub *partSub;
-    int i;
+    int i; /* the slot, in between the number of models */
     int k;
     u32 color;
-    int nb;
-    register MdcHdr *header __asm__("$7"); /* DEBT(REG): keeps the address of the entries behind the loop over the lights */
+    MdcHdr *header;
+    u_long128 translation; /* the row that op_unit_m clears */
 
     sub = thread->sub;
     pool = &thread->pool;
@@ -2797,8 +2782,8 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         opus_get_bone_matrix(m80, w->srcEntry->chr, p->boneIdx);
         OPU_COPY_QUAD(thread->m40[3], thread->m80[3]);
         op_unit_m((float *)m80);
-        *(u_long128 *)thread->m80[3] = *(const u_long128 *)thread->m40[3];
-        __asm__("" : : "r"(i)); /* DEBT(ORDER): restore the translation before the scale is set up */
+        translation = *(const u_long128 *)thread->m40[3];
+        MMI_SQV(translation, 0xB0, thread); /* m80[3] */
         op_xyz_scale(thread->m40[0], p->pos, p->pos[3]);
         MMI_SQ_ZERO(0x50, thread);
         op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
@@ -2832,10 +2817,10 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     for (k = 0; k < 16; k++) {
         lights[k] = 0;
     }
-    header = mdc;
+    header = w->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
     entry = header->entries;
-    nb = Ch_GetNbModel(chr2);
-    for (k = 0; k < nb; k++, entry++) {
+    i = Ch_GetNbModel(chr2);
+    for (k = 0; k < i; k++, entry++) {
         OmdH *model = mdcModel(entry);
 
         model->va = Ch_ModelGetVtexPtr(chr2, k) - (sptr)model;
