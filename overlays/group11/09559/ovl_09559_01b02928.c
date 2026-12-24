@@ -4,104 +4,104 @@
 CameraTrack *effect_camera_get_track(SceneCamera *, int);
 float angle_unwrap_signed(float, float);
 
-void effect_camera_track_set_table(SceneCamera *a0, int a1, CameraPoint *a2, int a3, int a4) {
-    CameraTrack *t = effect_camera_get_track(a0, a1);
-    t->points = a2;
-    t->remaining = a4;
-    t->count = a3;
+void effect_camera_track_set_table(SceneCamera *camera, int trackIndex, CameraPoint *pointTable, int pointCount, int frames) {
+    CameraTrack *t = effect_camera_get_track(camera, trackIndex);
+    t->points = pointTable;
+    t->remaining = frames;
+    t->count = pointCount;
     t->mode = 3;
     t->phase = 0.0f;
-    t->step = 1.0f / ((float)a4 / (float)a3);
+    t->step = 1.0f / ((float)frames / (float)pointCount);
 }
 
-void effect_camera_track_set_table_eased(SceneCamera *a0, int a1, CameraPoint *a2, float *a3, int a4, int a5) {
-    CameraTrack *t = effect_camera_get_track(a0, a1);
-    t->points = a2;
-    t->curve = a3;
-    t->step = 1.0f / (float)a5;
-    t->remaining = a5;
-    t->count = a4;
+void effect_camera_track_set_table_eased(SceneCamera *camera, int trackIndex, CameraPoint *pointTable, float *easeCurve, int pointCount, int frames) {
+    CameraTrack *t = effect_camera_get_track(camera, trackIndex);
+    t->points = pointTable;
+    t->curve = easeCurve;
+    t->step = 1.0f / (float)frames;
+    t->remaining = frames;
+    t->count = pointCount;
     t->mode = 4;
     t->phase = 0.0f;
 }
 
-void effect_camera_track_set_orbit(SceneCamera *a0, int a1, CameraPoint *a2, int a3, int a4) {
-    CameraTrack *t = effect_camera_get_track(a0, a1);
-    if (a1 == 0) {
-        t->otherEndpoint = a0->ref;
+void effect_camera_track_set_orbit(SceneCamera *camera, int trackIndex, CameraPoint *pointTable, int pointCount, int framesPerPoint) {
+    CameraTrack *t = effect_camera_get_track(camera, trackIndex);
+    if (trackIndex == 0) {
+        t->otherEndpoint = camera->ref;
     } else {
-        t->otherEndpoint = a0->eye;
+        t->otherEndpoint = camera->eye;
     }
-    t->points = a2;
-    t->count = a3;
+    t->points = pointTable;
+    t->count = pointCount;
     t->mode = 5;
-    t->remaining = a4 * a3;
+    t->remaining = framesPerPoint * pointCount;
     t->phase = 0.0f;
-    t->step = 1.0f / (float)a4;
+    t->step = 1.0f / (float)framesPerPoint;
 }
 
-void effect_camera_track_set_orbit_eased(SceneCamera *a0, int a1, CameraPoint *a2, float *a3, int a4, int a5) {
-    CameraTrack *t = effect_camera_get_track(a0, a1);
-    if (a1 == 0) {
-        t->otherEndpoint = a0->ref;
+void effect_camera_track_set_orbit_eased(SceneCamera *camera, int trackIndex, CameraPoint *pointTable, float *easeCurve, int pointCount, int framesPerPoint) {
+    CameraTrack *t = effect_camera_get_track(camera, trackIndex);
+    if (trackIndex == 0) {
+        t->otherEndpoint = camera->ref;
     } else {
-        t->otherEndpoint = a0->eye;
+        t->otherEndpoint = camera->eye;
     }
-    t->points = a2;
-    t->curve = a3;
-    t->count = a4;
+    t->points = pointTable;
+    t->curve = easeCurve;
+    t->count = pointCount;
     t->mode = 6;
-    t->remaining = a5 * a4;
+    t->remaining = framesPerPoint * pointCount;
     t->phase = 0.0f;
-    t->step = 1.0f / (float)(a5 * a4);
+    t->step = 1.0f / (float)(framesPerPoint * pointCount);
 }
 
-void effect_camera_roll_set_lerp(SceneCamera *a0, float a1, float a2, int a3) {
-    CameraRoll *s = &a0->rollTrack;
-    s->phase = angle_unwrap_signed(a1, a2);
-    s->step = a1;
-    s->end = a2;
-    s->count = a3;
-    s->remaining = a3;
+void effect_camera_roll_set_lerp(SceneCamera *camera, float startRoll, float endRoll, int frames) {
+    CameraRoll *s = &camera->rollTrack;
+    s->phase = angle_unwrap_signed(startRoll, endRoll);
+    s->step = startRoll;
+    s->end = endRoll;
+    s->count = frames;
+    s->remaining = frames;
     s->mode = 1;
 }
 
-void effect_camera_roll_set_table(SceneCamera *a0, float *a1, int a2, int a3) {
-    CameraRoll *s = &a0->rollTrack;
-    s->values = a1;
+void effect_camera_roll_set_table(SceneCamera *camera, float *rollTable, int valueCount, int framesPerValue) {
+    CameraRoll *s = &camera->rollTrack;
+    s->values = rollTable;
     s->mode = 2;
-    s->count = a2;
-    s->remaining = a3 * a2;
+    s->count = valueCount;
+    s->remaining = framesPerValue * valueCount;
     s->phase = 0.0f;
-    s->step = 1.0f / (float)a3;
+    s->step = 1.0f / (float)framesPerValue;
 }
 
-void effect_camera_depth_set_lerp(SceneCamera *a0, float a1, float a2, int a3) {
-    CameraDepth *r = &a0->depthTrack;
+void effect_camera_depth_set_lerp(SceneCamera *camera, float startDepth, float endDepth, int frames) {
+    CameraDepth *r = &camera->depthTrack;
     r->mode = 1;
-    r->remaining = a3;
-    r->phase = a1;
+    r->remaining = frames;
+    r->phase = startDepth;
     r->count = 0;
-    r->step = (a2 - a1) / (float)a3;
+    r->step = (endDepth - startDepth) / (float)frames;
 }
 
-void effect_camera_depth_set_table(SceneCamera *a0, float *a1, int a2, int a3) {
-    CameraDepth *r = &a0->depthTrack;
-    r->values = a1;
+void effect_camera_depth_set_table(SceneCamera *camera, float *depthTable, int valueCount, int framesPerValue) {
+    CameraDepth *r = &camera->depthTrack;
+    r->values = depthTable;
     r->mode = 2;
-    r->count = a2;
-    r->remaining = a3 * a2;
+    r->count = valueCount;
+    r->remaining = framesPerValue * valueCount;
     r->phase = 0.0f;
-    r->step = 1.0f / (float)a3;
+    r->step = 1.0f / (float)framesPerValue;
 }
 
-void effect_camera_depth_set_table_eased(SceneCamera *a0, float *a1, float *a2, int a3, int a4) {
-    CameraDepth *r = &a0->depthTrack;
-    r->values = a1;
+void effect_camera_depth_set_table_eased(SceneCamera *camera, float *depthTable, float *easeCurve, int valueCount, int framesPerValue) {
+    CameraDepth *r = &camera->depthTrack;
+    r->values = depthTable;
     r->mode = 3;
-    r->curve = a2;
-    r->remaining = a4 * a3;
-    r->count = a3;
+    r->curve = easeCurve;
+    r->remaining = framesPerValue * valueCount;
+    r->count = valueCount;
     r->phase = 0.0f;
-    r->step = 1.0f / (float)a4;
+    r->step = 1.0f / (float)framesPerValue;
 }

@@ -11,7 +11,8 @@ extern float eff_sin_t[];
 void EgoIVec_visit_thunk(void *m);
 void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
 
-void ego_ivec_visit(register void *a0, register unsigned char a1)
+/* Built without optimization: `register` keeps the parameters out of the stack, so it stands in the original. */
+void ego_ivec_visit(register void *node, register unsigned char mark)
 {
     struct {
         void *p;
@@ -19,8 +20,8 @@ void ego_ivec_visit(register void *a0, register unsigned char a1)
         unsigned char f5;
     } m;
 
-    m.p = a0;
-    m.f5 = a1;
+    m.p = node;
+    m.f5 = mark;
     EgoIVec_visit_thunk(&m);
 }
 

@@ -117,8 +117,8 @@ void shooting_star_return_step(EffectScript *command)
 {
     float pos[4];
     SceneWork_09438 *w = g_scene_work;
-    float *p1;
-    float *p0;
+    float *endPos;
+    float *startPos;
     float t;
     int i;
 
@@ -126,11 +126,11 @@ void shooting_star_return_step(EffectScript *command)
         w->moveFrames--;
     }
     t = (float)w->moveFrames / 14.0f;
-    p1 = w->returnPoint;
-    p0 = w->target;
+    endPos = w->returnPoint;
+    startPos = w->target;
     for (i = 0; i < 3; i++) {
-        float d = p1[i] - p0[i];
-        pos[i] = p0[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
+        float d = endPos[i] - startPos[i];
+        pos[i] = startPos[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
     }
     effect_target_set_pos(-1, pos);
     if (w->moveFrames <= 0) {

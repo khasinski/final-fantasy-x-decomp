@@ -1,4 +1,4 @@
-#include "shape_draw.h"
+#include "sprite_animation.h"
 #include "transform_point.h"
 #include "scene.h"
 #include "vu0.h"
@@ -7,7 +7,6 @@
 
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern void op_spline_xyz(float *dst, float t, void *pts, void *tbl, int n);
-extern void *op_shape_draw(void *, ShapeDraw *);
 
 /* Draw the shape at the point t of the curve, unless t is at or past the end (1.0). */
 #define DRAW_POINT()                                                            \
@@ -24,14 +23,14 @@ extern void *op_shape_draw(void *, ShapeDraw *);
 
 void scene_curve_pool_draw(void)
 {
-    ShapeDraw draw;
+    SpriteDraw draw;
     float model[4][4], projected[4][4], point[4];
     int i;
 
-    draw.flags08 = 0;
+    draw.packedParams = 0;
     draw.flags = 4;
-    draw.flags18 = 0;
-    draw.matrix = draw.matrix1C = projected;
+    draw.field18 = 0;
+    draw.matrix = draw.secondMatrix = projected;
     sceVu0UnitMatrix(model);
     for (i = 0; i < 32; i++) {
         SceneCurve *curve = &g_curve_pool[i];

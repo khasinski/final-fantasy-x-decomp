@@ -15,14 +15,14 @@ static inline void add_angle(float *dst, float delta) {
 
 void tornado_targets_drop_task(P8Task *task) {
     float mat[4][4];
-    float v0[4];
-    float v1[4];
+    float offset[4];
+    float rotated[4];
     TargetMotion_09441 *p = g_scene->motion;
     s32 i;
 
-    v0[0] = 0.0f;
-    v0[1] = 0.0f;
-    v0[3] = 0.0f;
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[3] = 0.0f;
 
     for (i = 0; i < g_targets.count; i++, p++) {
         float ratio;
@@ -56,10 +56,10 @@ void tornado_targets_drop_task(P8Task *task) {
         add_angle(&p->rotation[0], 0.31415927f);
         add_angle(&p->rotation[1], -0.31415927f);
 
-        v0[2] = -r;
+        offset[2] = -r;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, p->angle);
-        sceVu0ApplyMatrix(v1, mat, v0);
+        sceVu0ApplyMatrix(rotated, mat, offset);
         effect_target_make_scale_rot_mtx(i, p->matrix, p->rotation);
         sceVu0ScaleVectorXYZ(p->matrix[0], p->matrix[0], p->scale[0]);
         sceVu0ScaleVectorXYZ(p->matrix[1], p->matrix[1], p->scale[1]);

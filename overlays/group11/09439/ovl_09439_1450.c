@@ -25,7 +25,7 @@ void effect_limit_overlay_init(void)
     g_limit_draw_hook_id = op_func_after_ot3d_set(effect_limit_overlay_draw, 0, 0, 0);
 }
 
-void effect_limit_overlay_step(EffectScript *a0)
+void effect_limit_overlay_step(EffectScript *vm)
 {
     int ch = effect_target_get_chr_id(-1);
 
@@ -45,7 +45,7 @@ void effect_limit_overlay_step(EffectScript *a0)
     case 2:
         if (++g_limit_fade_timer >= 10) {
             g_limit_stage = 3;
-            a0->state = EFFECT_SCRIPT_RUNNING;
+            vm->state = EFFECT_SCRIPT_RUNNING;
         }
         break;
     }

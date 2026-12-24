@@ -55,20 +55,20 @@ static __inline__ void load_se(void **dst, void *res, int idx)
     *dst = op_oef2_a_get(res, 6, idx);
 }
 
-static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena, int *id_slot, u8 **end, u8 **last)
+static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena, void **set, int *id_slot, u8 **end, u8 **last)
 {
     *work = arena;
     *middle = arena + 0x80000;
     *end = arena + 0x100000;
     *last = arena + 0x180000;
-    *(void *volatile *)&effect_set = effect_set_data;
+    *set = effect_set_data;
     *id_slot = id;
 }
 
 int EFFECT_SETUP(int id)
 {
     int n;
-    init_resources(&arena_start, id, &arena_second, arena_base, &effect_id, &arena_third, &arena_fourth);
+    init_resources(&arena_start, id, &arena_second, arena_base, &effect_set, &effect_id, &arena_third, &arena_fourth);
     op_oef2_set2((char *)effect_set_data);
     op_oef2_tex_clut_cue_multi(effect_set, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(effect_set, 0, 1000, 0x2000);

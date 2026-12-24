@@ -89,8 +89,8 @@ void baaj_spark_main_task(P8Task *task)
 
 void baaj_spark_flash_cb(SparkScript *script)
 {
-    float v0[4];
-    float v1[4];
+    float pitch_yaw[4];
+    float color[4];
     SparkParticle *obj = &g_spark_particles[script->sparkIndex];
     float zero = 0.0f;
 
@@ -101,13 +101,13 @@ void baaj_spark_flash_cb(SparkScript *script)
     obj->rotation[1] = effect_target_get_yaw(-1);
     script->sparkIndex++;
 
-    v0[0] = 1.3962631f;
-    v0[1] = zero;
-    effect_light_mgr_set_dir(&g_light_mgr, 2, v0, 1);
+    pitch_yaw[0] = 1.3962631f;
+    pitch_yaw[1] = zero;
+    effect_light_mgr_set_dir(&g_light_mgr, 2, pitch_yaw, 1);
 
     set_light_col(&g_light_mgr, 2, 0.8f, 0.7f, 0.7f);
-    v1[0] = zero;
-    v1[1] = zero;
-    v1[2] = zero;
-    effect_light_mgr_set_color(&g_light_mgr, 2, v1, 5);
+    color[0] = zero;
+    color[1] = zero;
+    color[2] = zero;
+    effect_light_mgr_set_color(&g_light_mgr, 2, color, 5);
 }

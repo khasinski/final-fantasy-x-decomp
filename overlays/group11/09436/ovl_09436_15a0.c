@@ -42,7 +42,7 @@ void energy_rain_dash_start(void)
     effect_target_set_org_mtx(-1, matrix);
 }
 
-void energy_rain_approach_step(EffectScript *a0)
+void energy_rain_approach_step(EffectScript *vm)
 {
     EnergyRainWork *w = g_scene_work;
     float t;
@@ -59,6 +59,6 @@ void energy_rain_approach_step(EffectScript *a0)
         effect_motion_seq_init(-1, &g_caster_motion_seq, g_vault_motion_cmds);
     }
     if (w->approachFrames <= 0) {
-        a0->state = EFFECT_SCRIPT_RUNNING;
+        vm->state = EFFECT_SCRIPT_RUNNING;
     }
 }

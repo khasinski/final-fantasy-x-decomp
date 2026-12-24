@@ -37,8 +37,8 @@ extern void effect_task_enqueue(P8Task *);
 
 s32 demi_fury_scene_init(void)
 {
-    P8Vec v0;
-    P8Vec v1;
+    P8Vec base_pos;
+    P8Vec spawn_pos;
     u8 *p = g_work_mem;
     P8PppMgr *mgr = &g_particle_mgr;
     P8PObj *ctx;
@@ -56,7 +56,7 @@ s32 demi_fury_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    effect_targets_get_center_pos(&v0);
+    effect_targets_get_center_pos(&base_pos);
     id = effect_target_get_model_id(0);
     tbl = g_optpos17_target_models;
     found = 0;
@@ -67,15 +67,15 @@ s32 demi_fury_scene_init(void)
         }
     }
     if (!found) {
-        v0.v.y = effect_target_get_ground_y(0) - 40.0f;
+        base_pos.v.y = effect_target_get_ground_y(0) - 40.0f;
     } else {
-        effect_target_get_pos(0, &v0, 5);
+        effect_target_get_pos(0, &base_pos, 5);
     }
 
     ang = effect_target_get_yaw(-1);
     ctx = g_hit_particles;
     delay = 0;
-    MMI_COPY_VEC_A3(&v1, &v0);
+    MMI_COPY_VEC_A3(&spawn_pos, &base_pos);
     n = g_target_damage.amount;
     for (i = 0; i < n; i++) {
         float s;
@@ -84,7 +84,7 @@ s32 demi_fury_scene_init(void)
 
         s = (op_random_p(0.2f) + 1.0f) * 0.27f;
         particle_mgr_start(mgr, ctx, 0, delay, s, 30, effect_apply_damage_all);
-        MMI_COPY_VEC_A3(&ctx->trans, &v1);
+        MMI_COPY_VEC_A3(&ctx->trans, &spawn_pos);
         ctx->rot.v.y = ang;
         off = (i << 6) + 0x140000;
         q = p + off;
@@ -93,14 +93,14 @@ s32 demi_fury_scene_init(void)
         ctx++;
 
         particle_mgr_start(mgr, ctx, 1, delay, s, 0, 0);
-        MMI_COPY_VEC_A3(&ctx->trans, &v1);
+        MMI_COPY_VEC_A3(&ctx->trans, &spawn_pos);
         ctx->rot.v.y = ang;
         delay += 75;
         ctx++;
 
-        v1.v.x = v0.v.x + op_random(10.0f);
-        v1.v.y = v0.v.y - op_random_p(10.0f);
-        v1.v.z = v0.v.z + op_random(10.0f);
+        spawn_pos.v.x = base_pos.v.x + op_random(10.0f);
+        spawn_pos.v.y = base_pos.v.y - op_random_p(10.0f);
+        spawn_pos.v.z = base_pos.v.z + op_random(10.0f);
     }
 
     d = delay - 75;

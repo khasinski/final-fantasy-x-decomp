@@ -41,17 +41,17 @@ void effect_screen_shake_start(TargetTrack *a0, int a1);
 
 void effect_clear_pause(void);
 
-void dragon_fang_script_task(P8Task *a0)
+void dragon_fang_script_task(P8Task *task)
 {
     SceneWork_09439 *w = g_scene_work;
     int r = effect_script_run(&g_scene_script);
 
     if (Sg_GetPause() == 0) {
-        int r2 = effect_motion_seq_update(&g_caster_motion_seq);
-        if (r != 0 && r2 != 0) {
+        int motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+        if (r != 0 && motionDone != 0) {
             w->ready = 1;
             effect_clear_pause();
-            effect_task_free(a0);
+            effect_task_free(task);
         }
     }
 }
@@ -164,16 +164,16 @@ void dragon_fang_target_bursts_start(void)
         u8 id = buf[i];
         u8 *attachment;
         if (effect_target_is_flying(id) == 0) {
-            int a2;
-            float f0;
+            int effectId;
+            float scale;
             if (g_limit_mode != 0) {
-                a2 = 2;
-                f0 = 0.14f;
+                effectId = 2;
+                scale = 0.14f;
             } else {
-                a2 = 3;
-                f0 = 0.09f;
+                effectId = 3;
+                scale = 0.09f;
             }
-            particle_mgr_start(&g_particle_mgr, object, a2, delay, 0, particle_apply_damage, f0);
+            particle_mgr_start(&g_particle_mgr, object, effectId, delay, 0, particle_apply_damage, scale);
             effect_target_get_pos(id, object->trans.f, 6);
             object->trans.v.y -= 0.5f;
         } else {
