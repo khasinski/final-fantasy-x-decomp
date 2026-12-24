@@ -5,20 +5,22 @@
 
 /* ======== types from the 0x24DCD0-0x276C38 (w8) ======== */
 
-/* The sentinel holds the count and frame in place of the callback context. */
 typedef void (*ListCallback)(void *context, int index, int frame);
 typedef struct ListNode {
     struct ListNode *prev;
     struct ListNode *next;
     ListCallback callback;
-    union {
-        void *context;
-        struct {
-            u16 count;
-            u16 frame;
-        } head;
-    } u;
+    void *context;
 } ListNode;
+
+/* Head of a circular list: the links of a node, then the count and the frame number. */
+typedef struct ObjTable {
+    ListNode *prev;
+    ListNode *next;
+    ListCallback callback;
+    u16 count;
+    u16 frame;
+} ObjTable;
 
 /* Macro type 0 stores the address of a text. Numeric types carry a value or lookup key. */
 typedef sptr MenuMacroValue;

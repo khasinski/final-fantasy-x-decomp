@@ -4,8 +4,6 @@ game/platform/ffx_2DC580 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DCE38 -Btools/cc/ee-as-delay/ -Wa,-mips4 -malign-loops=2
 # Assemble compiler-emitted angle conversions without extra coprocessor move delays.
 game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-as-delay/ -Wa,-mips4
-# Preserve the cached count and link writes in the list insertion entry.
-game/particle/particle_266A48_266EB8 -fno-schedule-insns -fno-schedule-insns2
 # Period assembler: fills the jr $ra delay slot of whole-function VU0/MMI inline-asm blocks (tools/vu0lift.py).
 game/rc/rcef_19FC00 -Btools/cc/ee-as-delay-r5900/
 game/op/opf_2B0FC0 -Btools/cc/ee-as-delay/
