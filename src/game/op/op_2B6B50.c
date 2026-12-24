@@ -1491,14 +1491,23 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                                 normalSrc += 6;
                                 count--;
                             } while (count > 0);
-                            __asm__("" : "+r"(value)); /* DEBT(ORDER): lw normalRows before lui $t2 and lw vertexRows */
-                            prim = (OmdPrimH *)((u8 *)omd + value);
-                            goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                            __asm__("" : "+r"(value)); /* DEBT(ORDER): without it gcc adds the offset to omd before the loop */
+                        } else {
+                            normalRows = MODEL_RENDER(spr)->normals;
+                            vertexRows = MODEL_RENDER(spr)->vertices;
+                            value = omd->pa;
                         }
                     }
                 } else {
                     op_md_white_vectors(omd, (sptr)reqBuf, MODEL_RENDER(spr));
+                    normalRows = MODEL_RENDER(spr)->normals;
+                    vertexRows = MODEL_RENDER(spr)->vertices;
+                    value = omd->pa;
                 }
+            } else {
+                normalRows = MODEL_RENDER(spr)->normals;
+                vertexRows = MODEL_RENDER(spr)->vertices;
+                value = omd->pa;
             }
         } else {
             /* four point lights: the light depends on the position, so vertices and normals go together */
@@ -1511,24 +1520,22 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                     __asm__("" : "+r"(normalDst)); /* DEBT(ORDER): prevent gcse copy-prop of nb across skin asm */
                     normalRows = normalDst;
                     vertexRows = vertices;
-                    __asm__(""); /* DEBT(ORDER): move a0 second */
                     value = omd->pa;
-                    prim = (OmdPrimH *)((u8 *)omd + value);
-                    goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                } else {
+                    op_md_vertex_point4_float(omd, reqBuf, spr);
+                    normalRows = MODEL_RENDER(spr)->normals;
+                    vertexRows = MODEL_RENDER(spr)->vertices;
+                    value = omd->pa;
                 }
-                op_md_vertex_point4_float(omd, reqBuf, spr);
             } else {
                 op_md_vertex_point4_s16(omd, reqBuf, spr);
+                normalRows = MODEL_RENDER(spr)->normals;
+                vertexRows = MODEL_RENDER(spr)->vertices;
+                value = omd->pa;
             }
         }
 
-        normalRows = MODEL_RENDER(spr)->normals;
-        vertexRows = MODEL_RENDER(spr)->vertices;
-        __asm__("" : "+r"(omd) : "r"(normalRows)); /* DEBT(ORDER): lw normalRows before lui $t2 and lw vertexRows */
-        value = omd->pa;
         prim = (OmdPrimH *)((u8 *)omd + value);
-
-    after_prim:
         vtxBuf = vertexRows;
         normBuf = normalRows;
         OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
@@ -1707,7 +1714,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
     s32 count;
     register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
-    register u8 *spr2 __asm__("$25"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr2;
     u8 *spr;
     s32 index; /* table offset, later the scratch stack index */
     OpMdDrawReq *reqBuf;
@@ -1866,7 +1873,7 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     float *clipMtx;
     u8 *vertSrc;
     s32 count;
-    register u8 *spr2 __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr2;
     u8 *spr;
     OpMdDrawReq *reqBuf;
     register u32 reserved __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -2131,7 +2138,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x140 stack frame */
     u8 mtxBuf[0x80];
-    register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr2;
     register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): the drawing blocks read it once each, too little weight for this register */
     u8 *spr;
     OpMdDrawReq *reqBuf;
@@ -2331,7 +2338,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
     u32 stackPad[32]; /* DEBT(PADDING): preserve original 0x120 stack frame */
     register OmdPrimH *prim __asm__("$19"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $19. */
     register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 *spr2 __asm__("$25"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr2;
     GsEnvPacket *initEnv;
     GsEnvPacket *packetEnv;
     u8 *fogBuf;
@@ -2496,7 +2503,7 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
     u8 *reqPtr = (u8 *)reqArg; /* the request as given, then its copy in the scratchpad */
     u8 *spr2;
     u8 *spr;
-    register OpMdDrawReq *reqBuf __asm__("$22"); /* DEBT(REG): without the pin it swaps with spr2 */
+    OpMdDrawReq *reqBuf;
     u8 *vtxBuf;
     u8 *normBuf;
     int value; /* the unlit flag, then the depth of the scratch stack */
@@ -2739,7 +2746,7 @@ typedef struct {
  * sets TEST, FRAME (with frameMask as write mask) and ZBUF, one behind it restores them. Only the types without light. */
 u8 *op_md_draw_zbuf(OmdH *omd, OpMdDrawReq *reqBuf, s32 zValue, u32 frameMask)
 {
-    register u8 *spr2 __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr2;
     u8 *spr;
     u8 *vtxBuf;
     register u8 *normBuf __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
