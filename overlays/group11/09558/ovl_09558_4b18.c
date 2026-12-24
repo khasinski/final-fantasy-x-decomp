@@ -1,12 +1,10 @@
 #include "scene.h"
 
-void passado_volley_task(EgoTaskCall *call)
+/* A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void passado_volley_step(EgoTaskCall *call, EffectBatch *s)
 {
-    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-    EffectBatch *s = call->context;
     s32 i, n;
 
-loop:
     switch (s->state) {
     case 0:
         s->timer = 40;
@@ -19,7 +17,8 @@ loop:
         s->count = 16;
         s->timer = 0;
         s->state++;
-        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        passado_volley_step(call, s);
+        return;
     case 2:
         if (s->timer > 0) {
             break;
@@ -33,7 +32,8 @@ loop:
             } else {
                 passado_needle_hit_start(&s->secondary[n], s->target, s->targetChr, s->rotation, 1);
                 s->state = 10000;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                passado_volley_step(call, s);
+                return;
             }
         }
         break;
@@ -58,4 +58,11 @@ loop:
         break;
     }
     s->timer--;
+}
+
+void passado_volley_task(EgoTaskCall *call)
+{
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+
+    passado_volley_step(call, call->context);
 }

@@ -2,6 +2,7 @@
 #include "../../three_pass_mesh_state.h"
 #include "p8_math.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 extern MeshEffect09206 *g_scene_work;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
@@ -31,6 +32,6 @@ void shiva_summon_crystal_draw_task(P8Task *task)
     sceVu0MulMatrix(m0, m2, m0);
     sceVu0MulMatrix(m0, m1, m0);
     for (i = 0; i < 20; i++) {
-        mesh_draw_three_pass(op_oef2_a_get(&g_effect_oef2_data, 4, i), m0, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
+        mesh_draw_three_pass(op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, i), m0, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }

@@ -13,7 +13,7 @@ extern void shooting_star_eject_flight_task(P8Task *);
 
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *g, void *resource, void *commands);
-void effect_apply_damage(int, int);
+int effect_apply_damage(int, int);
 void effect_target_set_visible_appear(int, int);
 void effect_target_set_org_mtx(int idx, void *m);
 float effect_target_get_yaw(int idx);

@@ -211,7 +211,7 @@ dispatch:
 
     case 10:
         if (object->stateFrames >= 15) {
-            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
             object->state++;
         }
         break;
@@ -402,7 +402,7 @@ dispatch:
         object->state = 51;
         /* fallthrough */
     case 51:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         g_camera_task.state = 410;
         scaleNode0->v.x = 1.0f;
         scaleNode0->v.y = 1.0f;

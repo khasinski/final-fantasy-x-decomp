@@ -1,30 +1,31 @@
-/* One function shared by containers 09541, 09734: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
+/* The same in front of everything. One function of 09541 and 09734; the includer defines DEBUG_LINE_FN and includes debug_line_packet.h. */
+void DEBUG_LINE_FN(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {
-    DbgPkt *pkt;
+    DebugLinePacket *packet;
+    const GsEnvPacket *env = &g_GsEnvInitPacket;
 
-    SHARED_S1 ^= 1;
-    pkt = SHARED_S2[SHARED_S1];
-    pkt->dma = (u_long128)0x70000008ULL;
-    pkt->q10 = 0x1000000000000002ULL;
-    pkt->q18 = 0xEULL;
-    pkt->q20 = rgba;
-    pkt->q28 = 0x1ULL;
-    pkt->q30 = 0x31000108ULL;
-    pkt->q38 = 0x4EULL;
-    pkt->q40 = 0x2000C00000000001ULL;
-    pkt->q48 = 0x55ULL;
-    pkt->w50 = x0;
-    pkt->w54 = y0;
-    pkt->w58 = 0xFFFF00;
-    pkt->w5c = 0;
-    pkt->w60 = x1;
-    pkt->w64 = y1;
-    pkt->w68 = 0xFFFF00;
-    pkt->w6c = 0;
-    pkt->q70 = 0x1000000000008001ULL;
-    pkt->q78 = 0xEULL;
-    pkt->q80 = g_GsEnvInitPacket[6];
-    pkt->q88 = g_GsEnvInitPacket[7];
-    SHARED_S3(pkt);
+    g_debug_line_pkt_index ^= 1;
+    packet = g_debug_line_pkts[g_debug_line_pkt_index];
+    packet->dmaTag = (u_long128)0x70000008ULL;
+    packet->setup.tag = SCE_GIF_SET_TAG(2, 0, 0, 0, 0, 1);
+    packet->setup.registers = 0xE; /* address and data */
+    packet->color.value = rgba;
+    packet->color.address = GS_REG_RGBAQ;
+    packet->zbuf.value = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0);
+    packet->zbuf.address = GS_REG_ZBUF_1;
+    packet->line.tag = SCE_GIF_SET_TAG(1, 0, 1, 1, 0, 2); /* a line, point and point */
+    packet->line.registers = 0x55;
+    packet->from.x = x0;
+    packet->from.y = y0;
+    packet->from.z = 0xFFFF00;
+    packet->from.w = 0;
+    packet->to.x = x1;
+    packet->to.y = y1;
+    packet->to.z = 0xFFFF00;
+    packet->to.w = 0;
+    packet->restore.tag = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    packet->restore.registers = 0xE;
+    packet->sceneZbuf.value = gsEnvData(&env->zbuf);
+    packet->sceneZbuf.address = gsEnvRegister(&env->zbuf);
+    effect_gif_dma_send_scratchpad(packet);
 }

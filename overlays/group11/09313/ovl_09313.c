@@ -240,7 +240,7 @@ void gatling_gun_shell_draw(void *a0, u8 a1)
     float m0[16];
     float m1[16];
     float m2[16];
-    OmdH *h = op_oef2_a_get(&g_effect_oef2_data, 4, 0);
+    OmdH *h = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
     OpMdDrawReq *p;
 
     effect_copy_screen_camera_mtx(m1, m2);

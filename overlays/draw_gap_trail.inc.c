@@ -2,31 +2,13 @@
 #include "vu0.h"
 #include "ffx/yi_image.h"
 #include "trail_effect.h"
-#include "vu0_overlay.h"
+#include "trail_sections.h"
 
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-typedef Vec Matrix[4];
-/* Each connected pair of samples emits two adjacent quads sharing the center edge. */
-typedef struct {
-    u32 colors[4];
-    u16 index[4];
-    u32 secondColors[4];
-    u16 secondIndex[4];
-} QuadPair;
 extern u8 GAP_TRAIL_HEADER[];
 extern void *g_ego_packet_ptr;
 extern Matrix g_ego_camera_mtx, g_ego_world_screen_mtx, g_ego_screen_mtx;
 extern void QUERY_TRAIL(TrailQuery *);
 extern void *op1_md_draw(OmdH *, TrailDraw *);
-
-/* Half-width direction perpendicular to the XZ tangent from prev to next. */
-static inline void section_side(Vec *side, Vec *delta, const Vec *next, const Vec *prev)
-{
-    u32 half;
-    OVL_TRAIL_SIDE(side, delta, prev, next, half);
-}
 
 /* Center of the cross-section at `sample`, a little above the ground. */
 static inline void section_center(Vec *center, const Vec *sample)
@@ -54,21 +36,6 @@ static inline void section_right_edge(Vec *edge, const Vec *center, const Vec *s
     edge->z = center->z;
     edge->x -= side->x * 4.0f * (1.0f - sample->w);
     edge->z -= side->z * 4.0f * (1.0f - sample->w);
-}
-
-/* Two quads between the cross-section at `vertex` and the one before it (vertex - 3): center to left, center to right. */
-static inline void connect_sections(QuadPair *faces, int vertex, u32 centerColor, u32 edgeColor)
-{
-    faces->index[0] = vertex - 3;
-    faces->index[1] = vertex - 2;
-    faces->index[2] = vertex;
-    faces->index[3] = vertex + 1;
-    faces->secondIndex[0] = vertex - 3;
-    faces->secondIndex[1] = vertex - 1;
-    faces->secondIndex[2] = vertex;
-    faces->secondIndex[3] = vertex + 2;
-    faces->colors[0] = faces->colors[2] = faces->secondColors[0] = faces->secondColors[2] = centerColor;
-    faces->colors[1] = faces->colors[3] = faces->secondColors[1] = faces->secondColors[3] = edgeColor;
 }
 
 /* The steps for one sample. They work on the locals of the function below; gcc 2.9 does not inline a function that ends in a call. */

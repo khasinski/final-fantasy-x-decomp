@@ -26,7 +26,7 @@ extern EgoIVec g_caster_rot;
 extern float g_caster_local_mtx[16];
 extern EgoVec g_caster_bone_pos;
 extern EgoVec g_target_pos;
-extern u8 g_target_ego_chr[];
+extern EgoChr g_target_ego_chr;               /* Anima */
 extern EgoSe g_scene_ses[];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
@@ -39,8 +39,6 @@ extern void Ch_MotionSetHokan(void *, s32);
 extern void op_et_bindeff(void *);
 
 extern void EgoAddVec_init(void *);
-extern void func_01B0A900(void *);
-extern void func_01B0A7F8(void *);
 
 static __inline__ void vec_add_init(EgoVec *add, EgoVec *vec)
 {
@@ -48,18 +46,6 @@ static __inline__ void vec_add_init(EgoVec *add, EgoVec *vec)
     m.add = add;
     m.vec = vec;
     EgoAddVec_init(&m);
-}
-
-static __inline__ void node_a900(void *node)
-{
-    void *m = node;
-    func_01B0A900(&m);
-}
-
-static __inline__ void node_a7f8(void *node)
-{
-    void *m = node;
-    func_01B0A7F8(&m);
 }
 
 static __inline__ void scene_se_start(EgoSe *se, EgoStdMat *frame, int index)
@@ -72,7 +58,7 @@ static __inline__ void scene_se_start(EgoSe *se, EgoStdMat *frame, int index)
 void unused_anima_summon_scene_task(EgoTaskCall *call)
 {
     AnimaScene *scene = call->context;
-    u8 *light = g_target_ego_chr;
+    EgoChr *anima = &g_target_ego_chr;
 
     scene->time += 1.0f / 30.0f;
     scene->phaseTime += 1.0f / 30.0f;
@@ -185,8 +171,8 @@ again:
         scene->state++;
     case 0x2711:
         Ch_ResetMotion(g_caster_chr);
-        node_a900(light);
-        node_a7f8(light);
+        ego_chr_detach(anima);
+        ego_chr_restore(anima);
         ego_task_unlink(call->task);
         break;
     }

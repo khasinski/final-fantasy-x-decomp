@@ -101,7 +101,6 @@ typedef struct OpFlashPath3Packet {
 void *op_flash_ot(u8 *buffer, u32 color, u8 blend, u8 fix)
 {
     OpFlashPacket *packet = (OpFlashPacket *)buffer;
-    u_long128 rgba;
     u64 tag = SCE_GIF_SET_TAG(1, 1, 1, FLASH_PRIM, 0, 4);
     register u64 registers __asm__("$2") = 0x441EULL; /* A+D, RGBAQ, XYZF2, XYZF2; DEBT(REG): without the pin the two constants swap $2 and $3 */
     u_long128 corner0, corner1;
@@ -112,8 +111,7 @@ void *op_flash_ot(u8 *buffer, u32 color, u8 blend, u8 fix)
     packet->alpha.blend = blend;
     packet->alpha.fix = fix;
     packet->alpha.reg = GS_REG_ALPHA_1;
-    MMI_EXPAND_U8X4(rgba, color);
-    packet->rgba = rgba;
+    op_store_rgba_words(&packet->rgba, color);
     OP_XYZ2_FAR_7000(corner0);
     OP_XYZ2_FAR_9000(corner1);
     packet->xyz0 = corner0;

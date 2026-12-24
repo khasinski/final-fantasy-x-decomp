@@ -9,7 +9,7 @@ extern EgoFloat4 g_ego_camera_mtx[4];
 extern EgoFloat4 g_ego_screen_mtx[4];
 
 extern void EgoLzrMv_visit(EgoIter *);
-extern void trail_draw_three_vertex_ribbon(EgoLzr *, int);
+extern void trail_draw_three_vertex_ribbon(void *, int);
 extern void EgoRing_get_spans(PointSpans *);
 
 /* In every frame a sprite moves along the beam, and the point of the beam below it loses some of its w. */

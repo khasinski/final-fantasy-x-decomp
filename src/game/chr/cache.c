@@ -322,7 +322,6 @@ void Cache_Entry(s32 a, s32 b, void *c)
     s32 i;
     CacheEntry *h;
 
-retry:
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
         if (h->payload == 0) {
@@ -338,9 +337,10 @@ retry:
             return;
         }
     }
-    if (Cache_OverFlow() == 0) {
-        goto retry; /* DEBT(GOTO): distance 23 as a loop, 28 as a recursion */
+    if (Cache_OverFlow() != 0) {
+        return;
     }
+    Cache_Entry(a, b, c);
 }
 
 void Cache_Init(void)

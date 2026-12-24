@@ -2,6 +2,7 @@
 #include "anchor_emitter.h"
 
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 typedef struct {
     u8 pad00[0x18];
     u32 state;
@@ -178,7 +179,7 @@ void pain_scene_task(Arg9308 *arg)
 
     switch (ctx->state) {
     case 0:
-        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
         call_dc00(&g_target_pos, &g_scene_root);
 
@@ -322,7 +323,7 @@ void pain_scene_task(Arg9308 *arg)
 
         ego_part_init(&g_target_part, &g_effect_root, &g_target_part_mat, g_particle_cfg, &g_particle_heap_mgr, 1);
 
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
         ego_se_init(&g_hit_se, &g_scene_root, &g_target_part_mat, &g_root_pos, g_effect_oef2, 1);
         ego_se_start(&g_hit_se, 0);

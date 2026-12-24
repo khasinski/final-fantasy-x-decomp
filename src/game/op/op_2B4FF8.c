@@ -517,21 +517,16 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
     }
 }
 
-extern double g_RcAngle2DHalfPi;
-extern double g_RcAngle2DQuadrantAngle;
 double atan(double);
 double fabs(double);
 
-/* The angle of the line from (x0, y0) to (x1, y1), in radians from 0 to 2 pi.
- * DEBT(FAKE): MIPS_LD_CONST stands for a double literal in the expression (pi / 2, in the ROM with a zero low word). With a
- * literal the code is the same, but the unit would have to own its .rodata. */
+/* The angle of the line from (x0, y0) to (x1, y1), in radians from 0 to 2 pi. */
 float rcAngle2D(float x0, float y0, float x1, float y1)
 {
     float dx = x1 - x0;
     float dy = y1 - y0;
     int quadrant;
     float angle;
-    double halfPi;
 
     if (dx >= 0.0) {
         quadrant = 0;
@@ -552,20 +547,11 @@ float rcAngle2D(float x0, float y0, float x1, float y1)
         dy = -dy;
     }
     if (dx < dy) {
-        double rest = atan(dx / dy);
-
-        MIPS_LD_CONST(halfPi, g_RcAngle2DHalfPi);
-        angle = halfPi - rest;
+        angle = 3.141592f / 2.0 - atan(dx / dy);
     } else {
         angle = atan(dy / dx);
     }
-    {
-        double base = angle;
-        double turns = quadrant;
-
-        MIPS_LD_CONST(halfPi, g_RcAngle2DQuadrantAngle);
-        return base + turns * halfPi;
-    }
+    return angle + quadrant * (3.141592f / 2.0);
 }
 
 

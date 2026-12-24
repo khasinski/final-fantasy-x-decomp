@@ -6,7 +6,7 @@
 
 /* Subtract the interpolated position from the spline endpoint. */
 #define ENDPOINT_DELTA(end, delta)                                                                 \
-    OVL_SUB_XYZ_FROM(delta, end)
+    OVL_SUB_XYZ_SRC_FIRST(delta, end, delta)
 
 extern void mtx_scale_xyz(void *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);

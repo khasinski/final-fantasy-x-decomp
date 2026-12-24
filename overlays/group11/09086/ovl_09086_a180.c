@@ -53,22 +53,20 @@ void EgoCamMat_init(EgoCamMatInit *a0)
         }
 
         {
-            void *p0C = a0->position;
-            void **mp = m;
-            void *p10 = a0->rotation;
-            void *p08;
-            void *p14;
-            a2->base.n0 = p0C;
-            p08 = a0->parentMat;
-            p14 = a0->scale;
+            EgoVec *position = a0->position;
+            EgoIVec *rotation = a0->rotation;
+            EgoStdMat *parentMat;
+            EgoVec *scale;
+            a2->base.n0 = position;
+            parentMat = a0->parentMat;
+            scale = a0->scale;
             a2->base.order = 0;
-            __asm__ volatile("" : "+r"(mp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a2->base.n2 = p14;
-            a2->base.parent = p08;
-            a2->base.n1 = p10;
+            a2->base.n2 = scale;
+            a2->base.parent = parentMat;
+            a2->base.n1 = rotation;
             m[0] = s0;
             m[1] = s2;
-            EgoNode_append_child(mp);
+            EgoNode_append_child(m);
         }
     }
 

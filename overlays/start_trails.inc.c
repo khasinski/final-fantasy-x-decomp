@@ -63,7 +63,7 @@ void START_TRAILS(void)
     offset[2] = -1200.0f;
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(state->velocity, matrix, offset);
-    OVL_ADD_XYZ_DST_SECOND(state->position, state->origin, state->velocity);
+    VU0_ADD_XYZ_SRC_FIRST(state->position, state->origin, state->velocity);
     state->target[0] = state->position[0];
     state->target[2] = state->position[2];
     offset[0] = 10.0f;

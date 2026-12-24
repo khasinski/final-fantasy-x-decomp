@@ -100,6 +100,7 @@ static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
         MenuKaizou_Step(window, state, 2);
         return;
     case 2:
+        /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(window);
         if (window->selectionStep > 0) {
             u8 *message;

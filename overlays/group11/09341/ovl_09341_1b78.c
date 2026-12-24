@@ -194,8 +194,8 @@ again:
         call_chr_mat2_init(p1300, p9b8, pA60);
         call_chr_ovr_init(p1240, &g_effect_root, pA60, p1300);
         call_chr_ovr_build_mdc(p1240, g_monster_mdc, 0x000F0000, 0x000BB800, 1, 0, 1);
-        call_chr_ovr_set_tex_mode(p1240, 2, op_oef2_a_get(g_effect_oef2, 2, 6));
-        call_chr_ovr_set_blend_params(p1240, op_oef2_a_get(g_effect_oef2, 3, 6));
+        call_chr_ovr_set_tex_mode(p1240, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 6));
+        call_chr_ovr_set_blend_params(p1240, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_CLUTS, 6));
         call_chr_ovr_enable(p1240);
 
         call_flash_init(&g_screen_flash, &g_effect_root);

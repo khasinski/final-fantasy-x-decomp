@@ -83,4 +83,23 @@ static __inline__ void ego_chr_visit(EgoChr *chr, u8 mark)
     EgoChr_visit(&m);
 }
 
+/* A position at the origin. */
+static __inline__ void ego_vec_init_origin(EgoVec *position, EgoNode *parent)
+{
+    ego_vec_init(position, parent);
+    position->v.x = 0.0f;
+    position->v.y = 0.0f;
+    position->v.z = 0.0f;
+    position->v.w = 1.0f;
+}
+
+/* A rotation of zero. */
+static __inline__ void ego_ivec_init_zero(EgoIVec *angles, EgoNode *parent)
+{
+    ego_ivec_init(angles, parent);
+    angles->v.x = 0;
+    angles->v.y = 0;
+    angles->v.z = 0;
+}
+
 #endif

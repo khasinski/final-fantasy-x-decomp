@@ -11,7 +11,7 @@ extern P8Targets g_targets;
 
 extern void effect_target_set_org_mtx(s32, void *);
 extern s32 effect_target_get_chr_id(s32);
-extern void effect_apply_damage(s32, s32);
+extern s32 effect_apply_damage(s32, s32);
 
 extern void effect_target_set_pos(int, void *);
 
