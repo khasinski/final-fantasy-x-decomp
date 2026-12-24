@@ -464,12 +464,9 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
     float dist1;
     float dist2;
     int n;
-    register Vec4 *pp0 __asm__("$4"); /* DEBT(REG): keep &p0 in $a0 across sq/lq */
 
     n = op_circle_cross(rx, ry, cx, cy, r, x0, y0, x1, y1);
-    pp0 = &p0;
-    MMI_SQ_ZERO(0, pp0);
-    __asm__("" : "+r"(pp0)); /* DEBT(ORDER): keep pp0 ($a0) for lq 0($a0) */
+    MMI_SQ_ZERO(0, &p0);
     MMI_SQ_ZERO(0, &p1);
     p0.x = rx[0];
     p0.z = ry[0];
@@ -479,8 +476,7 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
         return 0;
     }
     if (n == 1) {
-        register u_long128 q __asm__("$2") = *(u_long128 *)pp0; /* DEBT(REG): copy p0 through v0 */
-        *(u_long128 *)out0 = q;
+        MMI_COPY_VEC_V0(out0, &p0);
         return 1;
     } else {
         float deg0;

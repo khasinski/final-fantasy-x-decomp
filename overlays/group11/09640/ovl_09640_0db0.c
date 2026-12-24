@@ -14,7 +14,7 @@ static inline void copy_vec(void *dst, void *src)
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern void *g_shape_packet_ptr;
+extern u8 *g_shape_packet_ptr;
 extern int g_effect_id;
 extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
