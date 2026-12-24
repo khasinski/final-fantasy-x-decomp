@@ -628,16 +628,19 @@ s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 ban
     s8 *p = &g_OpTimedActiveIds[bank];
     s8 *end = p + OP_TIMED_BANK_SIZE;
     OpTimedCallback *e;
+    s8 active;
     s8 id;
 
     do {
-        if (*p < 0) {
-            goto search; /* DEBT(GOTO): preserve ee-gcc CFG */
+        active = *p;
+        if (active < 0) {
+            break;
         }
         p++;
     } while ((sptr)p < (sptr)end);
-    return -1;
-search:
+    if (active >= 0) {
+        return -1;
+    }
     e = &g_OpTimedCallbacks[bank];
     for (id = 0; id < OP_TIMED_BANK_SIZE; id++, e++) {
         if (e->fn == 0) {
