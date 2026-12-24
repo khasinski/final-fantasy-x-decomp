@@ -13,6 +13,7 @@
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
 #include "ffx/op_trail.h"
+#include "ffx/op_pad.h"
 
 int op_file_read(const char *path, void *buffer);
 
@@ -104,15 +105,6 @@ typedef struct {
     s8 targetDrawIndex;
 } OpDbg;
 #define DBG (*(OpDbg *)&g_OpRuntimeState)
-
-/* The words of g_OpPad1State (OpPadState in op_2B33F8.c) and the buttons in them */
-enum { OP_PAD_HELD = 0, OP_PAD_PRESSED = 2, OP_PAD_REPEATED = 3 };
-enum {
-    OP_PAD_L2 = 0x1, OP_PAD_R2 = 0x2, OP_PAD_L1 = 0x4, OP_PAD_R1 = 0x8,
-    OP_PAD_TRIANGLE = 0x10, OP_PAD_CIRCLE = 0x20, OP_PAD_CROSS = 0x40, OP_PAD_SQUARE = 0x80,
-    OP_PAD_SELECT = 0x100, OP_PAD_START = 0x800,
-    OP_PAD_UP = 0x1000, OP_PAD_RIGHT = 0x2000, OP_PAD_DOWN = 0x4000, OP_PAD_LEFT = 0x8000
-};
 
 static inline u32 opuPadRepeated(u32 *pad, u32 mask)
 {
@@ -1745,9 +1737,9 @@ typedef struct {
     u16 tex0[4];
     u64 tex0Reg;
     GsAdPacket tex1;
-    u_long128 st0;
+    u_long128 st0; /* floats s, t, q; written as one quadword, like the next four */
     u_long128 rgbaq;
-    u_long128 xyz0;
+    u_long128 xyz0; /* x and y in sixteenths of a pixel, z, fog */
     u_long128 st1;
     u_long128 xyz1;
     u_long128 restoreTex1;
