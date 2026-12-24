@@ -9,7 +9,7 @@
 /* ---- #82 c_257810 ---- */
 
 /* ---- #83 c_25A8D0 ---- */
-u8 *TOAdpShapeCursorId8Id9(void *a, int b, int c, int d);
+u8 *TOAdpShapeCursorId8Id9(void *p, int mode, int x, int y);
 
 /* ---- #84, #85 c_27EBD8 ---- */
 

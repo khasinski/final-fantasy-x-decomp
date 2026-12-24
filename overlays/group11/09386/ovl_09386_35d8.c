@@ -1,11 +1,6 @@
 #include "ego_init.h"
 
 typedef struct {
-    EgoTask *p00;
-    void *p04;
-} Task09386;
-
-typedef struct {
     u8 pad00[0x18];
     unsigned int state;
     u8 pad1C[0x10];
@@ -42,8 +37,8 @@ static __inline__ void set_chr_color(EgoChr *obj, float r, float g, float b, int
     EgoChr_set_shade_color_thunk(&m);
 }
 
-void elemental_shift_scene_task(Task09386 *a0) {
-    St09386 *st = (St09386 *)a0->p04;
+void elemental_shift_scene_task(EgoTaskCall *a0) {
+    St09386 *st = (St09386 *)a0->context;
 
 again:
     switch (st->state) {
@@ -126,7 +121,7 @@ again:
     case 10000:
         ego_chr_detach(&g_caster_ego_chr);
         ego_chr_restore(&g_caster_ego_chr);
-        ego_task_unlink(a0->p00);
+        ego_task_unlink(a0->task);
         break;
     }
 

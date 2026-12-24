@@ -1,20 +1,10 @@
 #include "p8_motion.h"
 #include "effect_script.h"
+#include "effect_camera.h"
 #include "p8_types.h"
 #include "blur_track.h"
 #include "common.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    u8 pad00[0x50];
-    float f50;
-    float f54;
-    float f58;
-    u8 pad5C[0x8];
-    float f64;
-    u8 pad68[0x44];
-    s32 wAC;
-} CamObj_09347;
 
 extern P8Motion g_caster_motion_seq;
 extern EffectScript g_scene_script;
@@ -39,7 +29,7 @@ extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_set_pos(s32, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern CamObj_09347 *effect_camera_get_slot(s32);
+extern EffectCamera *effect_camera_get_slot(s32);
 extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
 extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 
@@ -108,32 +98,32 @@ void float_death_burst_start(void)
 
 void float_death_cam_track1_start(void)
 {
-    CamObj_09347 *cam = effect_camera_get_slot(0);
+    EffectCamera *cam = effect_camera_get_slot(0);
     effect_camera_track_set_table(cam, 0, g_camera_position_keys_1, 5, 24);
 }
 
 void float_death_cam_track2_start(void)
 {
-    CamObj_09347 *cam = effect_camera_get_slot(0);
+    EffectCamera *cam = effect_camera_get_slot(0);
     effect_camera_track_set_table(cam, 0, g_camera_position_keys_2, 4, 30);
 }
 
 void float_death_cam_snap_behind(void)
 {
-    CamObj_09347 *cam = effect_camera_get_slot(0);
+    EffectCamera *cam = effect_camera_get_slot(0);
 
-    cam->f64 += 4.0f;
-    cam->f50 = -0.0727f;
-    cam->f54 = 14.0f;
-    cam->f58 = -97.9727f;
-    cam->wAC = 0;
+    cam->target.y += 4.0f;
+    cam->position.x = -0.0727f;
+    cam->position.y = 14.0f;
+    cam->position.z = -97.9727f;
+    cam->track[0].type = 0;
 }
 
 void float_death_cam_ref_rise_start(void)
 {
     float a[4];
     float b[4];
-    CamObj_09347 *cam = effect_camera_get_slot(0);
+    EffectCamera *cam = effect_camera_get_slot(0);
 
     a[0] = 0.0f;
     a[1] = -0.36f;

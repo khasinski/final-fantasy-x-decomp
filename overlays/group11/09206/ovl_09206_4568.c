@@ -1,7 +1,6 @@
 #include "common.h"
 #include "../../three_pass_mesh_state.h"
-
-#include "vector_ops.h"
+#include "p8_math.h"
 #include "ovl_resident.h"
 extern MeshEffect09206 *g_scene_work;
 struct Oef2Hdr;
@@ -11,16 +10,6 @@ extern void sceVu0RotMatrix(void *, void *, float *);
 extern void mesh_draw_three_pass(void *, void *, void *, s32, s32, s32);
 extern void effect_gs_copy_fb_to_vram_d00(void);
 extern void effect_copy_screen_camera_mtx(void *, void *);
-
-static inline void wrap_angle(float *p, float d) {
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
-}
 
 void shiva_summon_crystal_draw_task(P8Task *task)
 {

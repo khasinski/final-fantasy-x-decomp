@@ -3,55 +3,33 @@
  */
 #include "p4_overlay.h"
 #include "vu0.h"
+#include "dissolve_sparks.h"
 
-typedef struct {
-    float pos[3];       /* 0x00 */
-    union {
-        u32 rgba;
-        u8 b[4];
-    } col;              /* 0x0C */
-    union {
-        u_long128 q;
-        struct {
-            u8 pad00[0x0C];
-            s16 h0C;
-            s16 pad0E;
-        } s;
-    } v;                /* 0x10 */
-} Ovl7030Item;
-
-typedef struct {
-    u32 count;          /* 0x00 */
-    u32 cursor;         /* 0x04 */
-    u32 pad08[2];       /* 0x08 */
-    Ovl7030Item items[1]; /* 0x10 */
-} Ovl7030Pool;
-
-void opus_dissolve_sparks_init(Ovl7030Pool *pool, u32 count)
+void opus_dissolve_sparks_init(DissolveSparkRing *pool, u32 count)
 {
     u32 i;
-    Ovl7030Item *it;
+    DissolveSpark *it;
 
     pool->count = count;
     pool->cursor = 0;
-    it = pool->items;
+    it = pool->particles;
     for (i = 0; i < pool->count; i++, it++) {
         MMI_ZERO_32(it);
-        it->v.s.h0C = 32;
-        it->col.rgba = 0x80008080;
-        it->col.b[2] = op_irandom(64) + 64;
+        it->velocity.frame = 32;
+        it->position.color.word = 0x80008080;
+        it->position.color.channel[2] = op_irandom(64) + 64;
     }
 }
 
-void opus_dissolve_sparks_emit(Ovl7030Pool *pool, float *src, u_long128 *vel)
+void opus_dissolve_sparks_emit(DissolveSparkRing *pool, float *src, u_long128 *vel)
 {
-    Ovl7030Item *it;
+    DissolveSpark *it;
     u32 c;
 
-    it = &pool->items[pool->cursor % pool->count];
-    op_xyz_scale(it->pos, src, 16.0f);
-    MMI_COPY_VEC_V0_MEM(&it->v, vel);
+    it = &pool->particles[pool->cursor % pool->count];
+    op_xyz_scale(it->position.xyz, src, 16.0f);
+    MMI_COPY_VEC_V0_MEM(&it->velocity, vel);
     c = pool->cursor;
-    it->v.s.h0C = 0;
+    it->velocity.frame = 0;
     pool->cursor = c + 1;
 }

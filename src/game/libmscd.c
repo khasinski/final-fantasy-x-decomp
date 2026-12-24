@@ -250,8 +250,9 @@ void Cd_ProcessBGRequest(void) {
     g_CdBGRequest = 0;
 }
 
-void read_thread_init(void) {
+int read_thread_init(void) {
     TkRegistBGThreadFunc(Cd_ProcessBGRequest);
+    NO_RESULT;
 }
 
 SysVt *GetCD(void) {
@@ -1154,9 +1155,10 @@ void cd_read_thread_loop(void)
     }
 }
 
-void CdSetHddAvailable(int vArg) {
+int CdSetHddAvailable(int vArg) {
     u8 v = vArg;
     g_CdHddAvailable = v;
+    NO_RESULT;
 }
 
 void CdSetInitStandbyFlag(int v) {

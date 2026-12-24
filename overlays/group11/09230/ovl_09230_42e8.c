@@ -1,43 +1,11 @@
 /* PAL 0x01B042E8: motion node update. */
-#include "p6_node.h"
-
+#include "ego_ovr_mat.h"
 #include "ovl_resident.h"
+
 typedef float Vector[4];
 typedef Vector Matrix[4];
-typedef struct Node_09230_42e8 Node_09230_42e8;
-typedef struct Update_09230_42e8 Update_09230_42e8;
-struct Node_09230_42e8 {
-    EgoClass *klass;
-    Node_09230_42e8 *prev, *next, *tail, *head, *parent;
-    u16 count;
-    u8 stamp, flags;
-    u32 pad1C;
-    Vector pos;
-};
-struct Update_09230_42e8 {
-    Node_09230_42e8 *node;
-    u8 dirty, stamp;
-    u8 pad06[10];
-};
-struct Chr;
-typedef struct {
-    Node_09230_42e8 base;
-    u8 pad30[0x30];
-    Matrix orientation, transform;
-    Vector unit[3];
-    int pad110[8];
-    Vector scale;
-    Node_09230_42e8 *position, *scaling, *rotation;
-    u8 rotation_type;
-    u8 pad14D[3];
-    Matrix local, world;
-    Vector origin;
-    float from, delta, value;
-    struct Chr *actor;
-    int element, relative, channel, animating, elapsed, duration;
-} EgoOvrMat;
 
-extern void (*g_ego_rot_mtx_funcs[])(Matrix, Vector);
+extern void (*g_ego_rot_mtx_funcs[])(void *, void *);
 extern void Ch_ModelSetAlpha(struct Chr *chr, s32 i, float v);
 extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 i, void *v);
@@ -59,75 +27,76 @@ static __inline__ void *norm_ret(void *dst, void *src)
     sceVu0Normalize(dst, src);
     return src;
 }
-void EgoOvrMat_visit(Update_09230_42e8 *ctx)
+
+void EgoOvrMat_visit(EgoIter *ctx)
 {
     Vector mats[8];
     Vector scale;
-    Update_09230_42e8 pos, rotation, scaling;
-    Node_09230_42e8 *self = ctx->node;
-    if (self->stamp == ctx->stamp) {
-        ctx->dirty = 0;
+    EgoIter pos, rotation, scaling;
+    EgoNode *self = ctx->cur;
+    if (self->mark == ctx->mark) {
+        ctx->done = 0;
     } else {
-        Node_09230_42e8 *child = self->head;
+        EgoNode *child = self->last;
         while (child != self) {
-            ctx->node = child;
-            child = child->next;
-            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
+            ctx->cur = child;
+            child = child->prev;
+            ctx->cur->klass->methods[EGO_NODE_VISIT].visit(ctx);
         }
-        ctx->node = self;
-        self->stamp = ctx->stamp;
-        ctx->dirty = 1;
+        ctx->cur = self;
+        self->mark = ctx->mark;
+        ctx->done = 1;
     }
 
-    if (ctx->dirty & 1) {
-        EgoOvrMat *m = (EgoOvrMat *)ctx->node;
-        pos.node = m->position;
-        pos.stamp = ctx->stamp;
-        pos.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&pos);
-        rotation.node = m->rotation;
-        rotation.stamp = ctx->stamp;
-        rotation.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&rotation);
-        scaling.node = m->scaling;
-        scaling.stamp = ctx->stamp;
-        scaling.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&scaling);
-        if (m->animating) {
-            int elapsed = m->elapsed;
-            m->elapsed = elapsed + 1;
-            m->value = m->from + m->delta * elapsed / m->duration;
-            if (elapsed >= m->duration) {
-                m->animating = 0;
-                m->value = m->from + m->delta;
+    if (ctx->done & 1) {
+        EgoOvrMat *m = (EgoOvrMat *)ctx->cur;
+        pos.cur = &m->base.n0->node;
+        pos.mark = ctx->mark;
+        pos.cur->klass->methods[EGO_NODE_VISIT].visit(&pos);
+        rotation.cur = &m->base.n1->node;
+        rotation.mark = ctx->mark;
+        rotation.cur->klass->methods[EGO_NODE_VISIT].visit(&rotation);
+        scaling.cur = &m->base.n2->node;
+        scaling.mark = ctx->mark;
+        scaling.cur->klass->methods[EGO_NODE_VISIT].visit(&scaling);
+        if (m->fading) {
+            int elapsed = m->fadeFrame;
+            m->fadeFrame = elapsed + 1;
+            m->alpha = m->alphaFrom + m->alphaDelta * elapsed / m->fadeFrames;
+            if (elapsed >= m->fadeFrames) {
+                m->fading = 0;
+                m->alpha = m->alphaFrom + m->alphaDelta;
             }
-            Ch_ModelSetAlpha(m->actor, m->channel, m->value);
+            Ch_ModelSetAlpha(m->chr, m->modelPart, m->alpha);
         }
-        g_ego_rot_mtx_funcs[m->rotation_type](m->orientation, m->rotation->pos);
-        sceVu0CopyVector(m->scale, m->scaling->pos);
+        g_ego_rot_mtx_funcs[m->base.order](m->base.m60, &m->base.n1->v);
+        sceVu0CopyVector(&m->base.scale, &m->base.n2->v);
         if (m->relative) {
-            sceVu0CopyVector(m->local[3], m->origin);
-            scale_tenth(mats[0], m->local[0]);
-            scale_tenth(mats[1], m->local[1]);
-            scale_tenth(mats[2], m->local[2]);
-            sceVu0CopyVector(mats[3], m->local[3]);
-            sceVu0ApplyMatrix(m->local[3], mats, m->position->pos);
+            sceVu0CopyVector(&m->boneMtx[3], &m->boneOrigin);
+            scale_tenth(mats[0], &m->boneMtx[0]);
+            scale_tenth(mats[1], &m->boneMtx[1]);
+            scale_tenth(mats[2], &m->boneMtx[2]);
+            sceVu0CopyVector(mats[3], &m->boneMtx[3]);
+            sceVu0ApplyMatrix(&m->boneMtx[3], mats, &m->base.n0->v);
         } else {
-            m->local[3][0] = m->position->pos[0];
-            m->local[3][1] = m->position->pos[1];
-            m->local[3][2] = m->position->pos[2];
+            m->boneMtx[3].x = m->base.n0->v.x;
+            m->boneMtx[3].y = m->base.n0->v.y;
+            m->boneMtx[3].z = m->base.n0->v.z;
         }
-        mul_mtx_ret(mats[4], m->local, m->orientation);
-        sceVu0ScaleVector(scale, m->scaling->pos, m->scaling->pos[3]);
-        norm_ret(m->unit[0], mats[4]);
-        sceVu0ScaleVector(m->transform[0], m->unit[0], scale[0]);
-        sceVu0Normalize(m->unit[1], mats[5]);
-        sceVu0ScaleVector(m->transform[1], m->unit[1], scale[1]);
-        sceVu0Normalize(m->unit[2], mats[6]);
-        sceVu0ScaleVector(m->transform[2], m->unit[2], scale[2]);
-        sceVu0CopyVector(m->transform[3], mats[7]);
-        sceVu0InversMatrix(mats, Ch_GetRootGlobalMatrix(m->actor, 0));
-        sceVu0MulMatrix(m->world, mats, mats[4]);
-        m->world[3][0] *= 1000000.0f;
-        m->world[3][1] *= 1000000.0f;
-        m->world[3][2] *= 1000000.0f;
-        Ch_ElemSetReplaceMatrix(m->actor, m->element, m->world);
+        mul_mtx_ret(mats[4], m->boneMtx, m->base.m60);
+        sceVu0ScaleVector(scale, &m->base.n2->v, m->base.n2->v.w);
+        norm_ret(&m->base.mE0[0], mats[4]);
+        sceVu0ScaleVector(&m->base.mA0[0], &m->base.mE0[0], scale[0]);
+        sceVu0Normalize(&m->base.mE0[1], mats[5]);
+        sceVu0ScaleVector(&m->base.mA0[1], &m->base.mE0[1], scale[1]);
+        sceVu0Normalize(&m->base.mE0[2], mats[6]);
+        sceVu0ScaleVector(&m->base.mA0[2], &m->base.mE0[2], scale[2]);
+        sceVu0CopyVector(&m->base.mA0[3], mats[7]);
+        sceVu0InversMatrix(mats, Ch_GetRootGlobalMatrix(m->chr, 0));
+        sceVu0MulMatrix(m->replaceMtx, mats, mats[4]);
+        m->replaceMtx[3].x *= 1000000.0f;
+        m->replaceMtx[3].y *= 1000000.0f;
+        m->replaceMtx[3].z *= 1000000.0f;
+        Ch_ElemSetReplaceMatrix(m->chr, m->bone, m->replaceMtx);
     }
 }

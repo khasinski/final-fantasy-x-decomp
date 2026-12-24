@@ -1,22 +1,11 @@
 /* Electrocute, effect 0x4029. */
 #include "electrocute.h"
+#include "ego_se.h"
 #include "../transform_copy.h"
 #include "ovl_resident.h"
+#include "character_node_init.h"
 
-typedef struct {
-    EgoTgts *obj;
-    EgoNode *parent;
-    s32 context;
-    void *data;
-    u8 flags;
-} ElectrocuteTargets;
-
-typedef struct {
-    EgoChr *node;
-    EgoNode *parent;
-    s32 actor;
-    u8 flags;
-} ElectrocuteCharacter;
+extern void EgoTgts_init(void *);
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_effect_id;
@@ -69,16 +58,9 @@ void electrocute_scene_task(EgoTaskCall *call)
     register u8 *hv1_1 __asm__("$3");     /* DEBT(REG): pin $v1 across cases 20/22 address setups to match ee-gcc register selection */
     register union { u8 *p; s32 i; } r_5_1 __asm__("$5"); /* DEBT(TYPE): unpinned int/ptr causes GCSE hoist (-8B) on pinned $a1 */
     union {
-        struct { EgoChrPos2 *obj; EgoNode *parent; EgoChr *chr; } position;
-        struct {
-            EgoSe *obj;
-            EgoNode *parent;
-            EgoStdMat *frame;
-            EgoVec *pos;
-            struct Oef2Hdr *res;
-            int index;
-        } sound;
-        struct { EgoSe *obj; int delay; } start;
+        EgoChrPos2Init position;
+        EgoSeInit sound;
+        EgoSeStart start;
         struct { EgoChrAng *obj; EgoNode *parent; } facing;
         struct { EgoIVec *obj; EgoNode *parent; } rotation;
         struct { EgoVec *obj; EgoNode *parent; } vector;
@@ -86,8 +68,8 @@ void electrocute_scene_task(EgoTaskCall *call)
         LightFadeSetup fade;
         LightFadeWithThreshold restore;
         EgoStdMatInit matrix;
-        ElectrocuteTargets targets;
-        ElectrocuteCharacter character;
+        EgoTgtsInit targets;
+        CharacterNodeInit character;
         TransformCopy copy;
         EgoPartArg part;
         struct {
@@ -108,22 +90,22 @@ retry:
         EgoChrPos2 *position = &g_target_pos;
         s32 one = 1;
 
-        msg.targets.obj = targets;
+        msg.targets.group = targets;
         msg.targets.parent = parent;
-        msg.targets.context = g_effect_id;
-        msg.targets.data = 0;
+        msg.targets.sourceId = g_effect_id;
+        msg.targets.context = 0;
         msg.targets.flags = one;
         EgoTgts_init(&msg);
 
-        msg.character.node = &g_caster_ego_chr;
+        msg.character.object = &g_caster_ego_chr;
         msg.character.parent = parent;
-        msg.character.actor = D_01B00580;
+        msg.character.characterId = D_01B00580;
         msg.character.flags = 0;
         EgoChr_init(&msg);
 
         msg.position.obj = position;
         msg.position.parent = parent;
-        msg.position.chr = &targets->chrs[0];
+        msg.position.chr = &targets->slots[0].character;
         EgoChrPos2_init(&msg);
 
         msg.light.object = &g_bg_light;
@@ -163,7 +145,7 @@ retry:
     case 10: {
         EgoTgts *targets = &g_target_group;
         s32 frames = MsEffectSetMotion(D_01B00580, 0xB2);
-        MsSetMove(D_01B00580, 2, targets->chrs[0].id, 0.0f, frames, 0, 0, 10.0f, 1.0f, 0.0f, 0.0f);
+        MsSetMove(D_01B00580, 2, targets->slots[0].character.id, 0.0f, frames, 0, 0, 10.0f, 1.0f, 0.0f, 0.0f);
         task->state++;
     } break;
 
@@ -715,7 +697,7 @@ retry:
     case 30: {
         EgoTgts *targets = &g_target_group;
         s32 frames = MsEffectSetMotion(D_01B00580, 0xB6);
-        MsSetMove(D_01B00580, 1, targets->chrs[0].id, 0.0f, frames, 0, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+        MsSetMove(D_01B00580, 1, targets->slots[0].character.id, 0.0f, frames, 0, 0, 0.0f, 1.0f, 0.0f, 0.0f);
         task->state++;
     } break;
 

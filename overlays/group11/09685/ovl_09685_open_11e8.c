@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern u8 *g_anim_particle_packet_buf;
 extern u8 *g_anim_particle_packet_ptr;
 extern void *g_trail_shape_anim;
@@ -81,7 +82,7 @@ int jecht_shot_trail_init(void)
     if (g_ball_chr == 0) {
         effect_debug_error(g_msg_ball_hd);
     }
-    g_trail_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    g_trail_shape_anim = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
     memset(&g_shape_draw_work, 0, 0x30);
     g_shape_draw_work.draw.flags = 0x80;
     g_shape_draw_work.draw.color = 0x80808080;

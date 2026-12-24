@@ -1,12 +1,8 @@
 #include "vu0.h"
+#include "vector_ops.h"
 #include "ffx/oef2.h"
 #include "p8_effects.h"
 /* 09136 unique init function (736 B). */
-
-static inline void copy_vec(P8Vec *dst, P8Vec *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

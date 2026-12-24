@@ -1,46 +1,18 @@
 #include "ovl_resident.h"
 #include "externs.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "scene.h"
+#include "model_light_fade.h"
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     unsigned int state;
     u8 pad1C[0xC];
-    int w28;
+    int boltDelay;
     int frame;
-    int w30;
-    u16 arr34[32];
-    u16 h74;
-} Ovl22f8State;
-
-typedef struct {
-    int w00;
-    void *p04;
-} OvlTask_09190_22f8;
-
-typedef struct {
-    u8 pad00[0x20];
-    struct {
-        u8 pad00[0x54];
-        int w54;
-        u8 pad58[0x48];
-    } arr20[8];
-    u8 pad520[4];
-    int w524;
-} OvlNode2eb0;
-
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} Ovl1060;
+    int boltIndex;
+    u16 hidden[32];
+    u16 hiddenCount;
+} HolyScene;
 
 typedef struct {
     void *p00;
@@ -67,16 +39,19 @@ typedef struct {
 } OvlArgs24;
 
 typedef struct {
-    OvlArgs24 args;
+    union {
+        OvlArgs24 args;
+        HolyTargetsInit targets;
+    } message;
     int pad18[2];
     int count;
-    int sp24;
+    EgoTask *task;
 } OvlStack;
 
 extern int g_effect_oef2;
 extern u8 g_effect_root[];
-extern OvlNode2eb0 g_target_group;
-extern Ovl1060 g_bg_light;
+extern HolyTargets g_target_group;
+extern ModelLight g_bg_light;
 extern u8 g_intro_part_scale[];
 extern u8 g_blackout_part_scale[];
 extern u8 g_intro_part_mat[];
@@ -86,13 +61,12 @@ extern u8 g_intro_part[];
 extern u8 g_intro_world_part[];
 extern u8 g_intro_sound[];
 extern u8 g_bolts_sound[];
-extern u8 g_bolt_tasks[];
+extern HolyBolt g_bolt_tasks[8];
 
 extern int MsGetChrModelID(int);
-extern int MsSetChrTransparent(int, int, float);
+extern int MsSetChrTransparent(int, float, int);
 extern int MsSetChrShadow(int, int);
 extern void ego_effect_start_task(void *);
-extern void EgoTgts_init_link_list(void *);
 extern void EgoChr_get_optpos17_thunk(void *);
 extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
@@ -101,76 +75,76 @@ extern void EgoOfsVec_init(void *);
 extern void EgoSe_start_thunk(void *);
 extern void EgoSe_init(void *);
 
-static inline void hide_bystander(Ovl22f8State *st, OvlNode2eb0 *node, u8 *p)
+static inline void hide_bystander(HolyScene *st, HolyTargets *node, u8 *p)
 {
     int j;
 
-    for (j = 0; j < node->w524; j++) {
-        if (*(int *)((u8 *)node + j * 0xA0 + 0x74) == *p) {
+    for (j = 0; j < node->count; j++) {
+        if (node->slots[j].character.id == *p) {
             return;
         }
     }
-    MsSetChrTransparent(*p, 10, 0.0f);
-    st->arr34[st->h74] = *p;
-    st->h74++;
+    MsSetChrTransparent(*p, 0.0f, 10);
+    st->hidden[st->hiddenCount] = *p;
+    st->hiddenCount++;
 }
 
-void holy_scene_task(OvlTask_09190_22f8 *task)
+void holy_scene_task(EgoTaskCall *task)
 {
     OvlStack sk;
-    Ovl22f8State *st = (Ovl22f8State *)task->p04;
+    HolyScene *st = task->context;
 
 retry:
     switch (st->state) {
     case 0:
-        sk.args.p00 = &g_target_group;
-        sk.args.p04 = g_scene_root;
-        sk.args.u08.w = g_effect_id;
-        sk.args.u0C.w = 0;
-        sk.args.u10.b = 1;
-        EgoTgts_init_link_list(&sk.args);
+        sk.message.targets.group = &g_target_group;
+        sk.message.targets.parent = &g_scene_root;
+        sk.message.targets.sourceId = g_effect_id;
+        sk.message.targets.context = 0;
+        sk.message.targets.flags = 1;
+        EgoTgts_init_link_list(&sk.message.targets);
 
-        sk.args.p00 = g_target_pos;
-        sk.args.p04 = g_scene_root;
-        EgoVec_init(&sk.args);
+        sk.message.args.p00 = g_target_pos;
+        sk.message.args.p04 = &g_scene_root;
+        EgoVec_init(&sk.message.args);
 
-        sk.args.p00 = g_target_group.arr20;
-        sk.args.p04 = g_target_pos + 0x20;
-        EgoChr_get_optpos17_thunk(&sk.args);
+        sk.message.args.p00 = g_target_group.slots;
+        sk.message.args.p04 = g_target_pos + 0x20;
+        EgoChr_get_optpos17_thunk(&sk.message.args);
 
         *(float *)(g_target_pos + 0x2C) = 1.0f;
-        sk.args.p00 = g_intro_sound;
-        sk.args.p04 = g_scene_root;
-        sk.args.u08.p = g_root_mat;
-        sk.args.u0C.p = g_target_pos;
-        sk.args.u10.w = g_effect_oef2;
-        sk.args.u14.w = 0;
-        EgoSe_init(&sk.args);
+        sk.message.args.p00 = g_intro_sound;
+        sk.message.args.p04 = &g_scene_root;
+        sk.message.args.u08.p = g_root_mat;
+        sk.message.args.u0C.p = g_target_pos;
+        sk.message.args.u10.w = g_effect_oef2;
+        sk.message.args.u14.w = 0;
+        EgoSe_init(&sk.message.args);
 
-        sk.args.p00 = g_intro_sound;
-        sk.args.p04 = 0;
-        EgoSe_start_thunk(&sk.args);
+        sk.message.args.p00 = g_intro_sound;
+        sk.message.args.p04 = 0;
+        EgoSe_start_thunk(&sk.message.args);
 
-        sk.args.p00 = &g_bg_light;
-        sk.args.p04 = g_effect_root;
-        EgoBgVal_init(&sk.args);
+        sk.message.args.p00 = &g_bg_light;
+        sk.message.args.p04 = g_effect_root;
+        EgoBgVal_init(&sk.message.args);
 
         st->state = 10;
         /* fallthrough */
     case 10:
         {
-            OvlNode2eb0 *node = &g_target_group;
+            HolyTargets *node = &g_target_group;
             u8 *p;
             int i;
 
-            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 =
-                g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 0.5f;
-            sk.args.p00 = &g_bg_light;
-            sk.args.u08.f = 0.05f;
-            sk.args.p04 = 0;
-            EgoBgVal_start_fade(&sk.args);
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] =
+                g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 0.5f;
+            sk.message.args.p00 = &g_bg_light;
+            sk.message.args.u08.f = 0.05f;
+            sk.message.args.p04 = 0;
+            EgoBgVal_start_fade(&sk.message.args);
 
-            st->h74 = 0;
+            st->hiddenCount = 0;
             p = MsGetBattleList(16, &sk.count);
             for (i = 0; i < sk.count; i++, p++) {
                 hide_bystander(st, node, p);
@@ -185,33 +159,33 @@ retry:
     case 21:
         if (st->frame >= 15) {
             u8 *p1120 = g_intro_part_scale;
-            u8 *pa98 = g_scene_root;
+            EgoNode *pa98 = &g_scene_root;
             u8 *p11b0 = g_intro_part_mat;
             u8 *p1550 = g_intro_part;
 
-            sk.args.p00 = p1120;
-            sk.args.p04 = pa98;
-            EgoVec_init(&sk.args);
+            sk.message.args.p00 = p1120;
+            sk.message.args.p04 = pa98;
+            EgoVec_init(&sk.message.args);
 
             *(float *)(p1120 + 0x20) = 1.0f;
             *(float *)(p1120 + 0x24) = 1.0f;
             *(float *)(p1120 + 0x28) = 1.0f;
             *(float *)(p1120 + 0x2C) = 0.7f;
-            sk.args.p00 = p11b0;
-            sk.args.p04 = pa98;
-            sk.args.u08.p = g_root_mat;
-            sk.args.u0C.p = p1120 + 0x60;
-            sk.args.u10.p = g_root_rot;
-            sk.args.u14.p = p1120;
-            EgoStdMat_init(&sk.args);
+            sk.message.args.p00 = p11b0;
+            sk.message.args.p04 = pa98;
+            sk.message.args.u08.p = g_root_mat;
+            sk.message.args.u0C.p = p1120 + 0x60;
+            sk.message.args.u10.p = g_root_rot;
+            sk.message.args.u14.p = p1120;
+            EgoStdMat_init(&sk.message.args);
 
-            sk.args.p00 = p1550;
-            sk.args.p04 = g_effect_root;
-            sk.args.u08.p = p11b0;
-            sk.args.u0C.p = g_particle_cfg;
-            sk.args.u10.p = g_particle_heap_mgr;
-            sk.args.u14.w = 1;
-            EgoNdPart_init(&sk.args);
+            sk.message.args.p00 = p1550;
+            sk.message.args.p04 = g_effect_root;
+            sk.message.args.u08.p = p11b0;
+            sk.message.args.u0C.p = g_particle_cfg;
+            sk.message.args.u10.p = g_particle_heap_mgr;
+            sk.message.args.u14.w = 1;
+            EgoNdPart_init(&sk.message.args);
 
             st->state = 40;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -223,13 +197,13 @@ retry:
         break;
     case 41:
         if (st->frame >= 30) {
-            sk.args.p00 = g_intro_world_part;
-            sk.args.p04 = g_effect_root;
-            sk.args.u08.p = g_root_mat;
-            sk.args.u0C.p = g_particle_cfg;
-            sk.args.u10.p = g_particle_heap_mgr;
-            sk.args.u14.w = 3;
-            EgoNdPart_init(&sk.args);
+            sk.message.args.p00 = g_intro_world_part;
+            sk.message.args.p04 = g_effect_root;
+            sk.message.args.u08.p = g_root_mat;
+            sk.message.args.u0C.p = g_particle_cfg;
+            sk.message.args.u10.p = g_particle_heap_mgr;
+            sk.message.args.u14.w = 3;
+            EgoNdPart_init(&sk.message.args);
 
             st->frame = 0;
             st->state++;
@@ -239,12 +213,12 @@ retry:
         if (st->frame >= 5) {
             int m;
 
-            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 =
-                g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 0.0f;
-            sk.args.p00 = &g_bg_light;
-            sk.args.p04 = 0;
-            sk.args.u08.f = 1.0f;
-            EgoBgVal_start_fade(&sk.args);
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] =
+                g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 0.0f;
+            sk.message.args.p00 = &g_bg_light;
+            sk.message.args.p04 = 0;
+            sk.message.args.u08.f = 1.0f;
+            EgoBgVal_start_fade(&sk.message.args);
 
             {
                 u8 *p1150 = g_blackout_part_scale;
@@ -252,9 +226,9 @@ retry:
                 u8 *p1450 = g_blackout_part;
                 int c;
 
-                sk.args.p04 = g_scene_root;
-                sk.args.p00 = p1150;
-                EgoVec_init(&sk.args);
+                sk.message.args.p04 = &g_scene_root;
+                sk.message.args.p00 = p1150;
+                EgoVec_init(&sk.message.args);
 
                 c = g_target_ids;
                 *(float *)(p1150 + 0x20) = 1.0f;
@@ -275,21 +249,21 @@ retry:
                     break;
                 }
 
-                sk.args.p00 = p1300;
-                sk.args.p04 = g_scene_root;
-                sk.args.u08.p = g_root_mat;
-                sk.args.u0C.p = g_target_pos;
-                sk.args.u10.p = g_root_rot;
-                sk.args.u14.p = p1150;
-                EgoStdMat_init(&sk.args);
+                sk.message.args.p00 = p1300;
+                sk.message.args.p04 = &g_scene_root;
+                sk.message.args.u08.p = g_root_mat;
+                sk.message.args.u0C.p = g_target_pos;
+                sk.message.args.u10.p = g_root_rot;
+                sk.message.args.u14.p = p1150;
+                EgoStdMat_init(&sk.message.args);
 
-                sk.args.p00 = p1450;
-                sk.args.p04 = g_effect_root;
-                sk.args.u08.p = p1300;
-                sk.args.u0C.p = g_particle_cfg;
-                sk.args.u10.p = g_particle_heap_mgr;
-                sk.args.u14.w = 0;
-                EgoNdPart_init(&sk.args);
+                sk.message.args.p00 = p1450;
+                sk.message.args.p04 = g_effect_root;
+                sk.message.args.u08.p = p1300;
+                sk.message.args.u0C.p = g_particle_cfg;
+                sk.message.args.u10.p = g_particle_heap_mgr;
+                sk.message.args.u14.w = 0;
+                EgoNdPart_init(&sk.message.args);
             }
 
             MsSetChrShadow(g_target_ids, 0);
@@ -304,44 +278,44 @@ retry:
         }
         break;
     case 30:
-        sk.args.p00 = g_bolt_origin_pos;
-        sk.args.p04 = g_scene_root;
-        sk.args.u08.p = g_target_pos;
-        EgoOfsVec_init(&sk.args);
+        sk.message.args.p00 = &g_bolt_origin_pos;
+        sk.message.args.p04 = &g_scene_root;
+        sk.message.args.u08.p = g_target_pos;
+        EgoOfsVec_init(&sk.message.args);
 
-        *(float *)(g_bolt_origin_pos + 0x34) = -300.0f;
-        sk.args.p00 = g_bolts_sound;
-        sk.args.p04 = g_scene_root;
-        sk.args.u08.p = g_root_mat;
-        sk.args.u0C.p = g_target_pos;
-        sk.args.u10.w = g_effect_oef2;
-        sk.args.u14.w = 1;
-        EgoSe_init(&sk.args);
+        g_bolt_origin_pos.offset[1] = -300.0f;
+        sk.message.args.p00 = g_bolts_sound;
+        sk.message.args.p04 = &g_scene_root;
+        sk.message.args.u08.p = g_root_mat;
+        sk.message.args.u0C.p = g_target_pos;
+        sk.message.args.u10.w = g_effect_oef2;
+        sk.message.args.u14.w = 1;
+        EgoSe_init(&sk.message.args);
 
-        sk.args.p00 = g_bolts_sound;
-        sk.args.p04 = 0;
-        EgoSe_start_thunk(&sk.args);
+        sk.message.args.p00 = g_bolts_sound;
+        sk.message.args.p04 = 0;
+        EgoSe_start_thunk(&sk.message.args);
 
-        st->w28 = 0;
-        st->w30 = 0;
+        st->boltDelay = 0;
+        st->boltIndex = 0;
         st->state++;
         break;
     case 31:
         {
-            int t = st->w28;
+            int t = st->boltDelay;
             int prev = t;
             t = t - 1;
-            st->w28 = t;
+            st->boltDelay = t;
             if (prev != 0) {
                 break;
             }
         }
-        ego_effect_start_task(g_bolt_tasks + st->w30 * 0x1020);
-        if (++st->w30 >= 8) {
+        ego_effect_start_task(&g_bolt_tasks[st->boltIndex]);
+        if (++st->boltIndex >= 8) {
             st->state = 50;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        st->w28 = (MsRnd() & 3) + 2;
+        st->boltDelay = (MsRnd() & 3) + 2;
         break;
     case 50:
         st->frame = 0;
@@ -350,9 +324,9 @@ retry:
     case 51:
         if (st->frame >= 25) {
             int i;
-            for (i = 0; i < st->h74; i++) {
-                MsSetChrVisible(st->arr34[i], 1);
-                MsSetChrTransparent(st->arr34[i], 15, 1.0f);
+            for (i = 0; i < st->hiddenCount; i++) {
+                MsSetChrVisible(st->hidden[i], 1);
+                MsSetChrTransparent(st->hidden[i], 1.0f, 15);
             }
             st->state++;
             st->frame = 0;
@@ -360,21 +334,21 @@ retry:
         break;
     case 52:
         if (st->frame >= 15) {
-            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 =
-                g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 1.0f;
-            sk.args.p00 = &g_bg_light;
-            sk.args.u08.f = 0.05f;
-            sk.args.u0C.f = 1.0f;
-            sk.args.p04 = 0;
-            EgoBgVal_start_fade_with_threshold(&sk.args);
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] =
+                g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
+            sk.message.args.p00 = &g_bg_light;
+            sk.message.args.u08.f = 0.05f;
+            sk.message.args.u0C.f = 1.0f;
+            sk.message.args.p04 = 0;
+            EgoBgVal_start_fade_with_threshold(&sk.message.args);
 
             st->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:
-        sk.sp24 = task->w00;
-        EgoListItm_unlink(&sk.sp24);
+        sk.task = task->task;
+        EgoListItm_unlink(&sk.task);
         break;
     }
 

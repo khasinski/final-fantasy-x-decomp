@@ -1,3 +1,4 @@
+#include "ego_vector_copy.h"
 #include "p6_overlay.h"
 
 /* F2 TU rank 31: EgoStdMat transform update (node visit). Compiled with -O0. */
@@ -43,7 +44,11 @@ void EgoStdMat_visit(register EgoIter *it)
     sceVu0CopyVector(&obj->m20[3], &obj->n0->v);
     if (parent == 0) {
         /* DEBT(CAST): 128-bit copy (lq/sq); a struct assignment gives ld/sd pairs */
+#if defined(_R5900) || defined(__R5900__)
         *(u_long128 *)&obj->rot = *(u_long128 *)&obj->n1->v;
+#else
+        ego_root_rotation(obj);
+#endif
         sceVu0CopyVector(&obj->scale, &obj->n2->v);
         sceVu0CopyMatrix(obj->mE0, obj->m60);
         sceVu0CopyMatrix(obj->mA0, obj->m20);

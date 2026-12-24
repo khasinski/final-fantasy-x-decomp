@@ -107,7 +107,7 @@ void MovieDebug_DrawChar(s32 x, s32 y, s32 c, sptr a3, s32 a4)
     tbl[0] = 0x1A0;
     tbl[1] = 0;
     if (a4 == 0) {
-        EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&idx);
+        EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&idx); /* no result is reserved here, other callers use it */
         idx &= 1;
         MovieDebug_ExpandFontChar((u8 *)a3, c);
         IpuBuildUploadChain(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);

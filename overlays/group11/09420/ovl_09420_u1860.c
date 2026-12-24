@@ -1,12 +1,7 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-#include "ovl_resident.h"
-#include "ovl_globals.h"
 
 extern float g_swimsplash_paths[2][2][4];
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_swimsplash_parts[];
 extern int g_effect_frame;
 extern int g_s3_tt_scene;
@@ -62,9 +57,5 @@ int geosgano_swimsplash_update(Slot80 *p)
         sceVu0ScaleVectorXYZ(scaled, diff, t);
         sceVu0AddVector(&p->pose.position.x, g_swimsplash_paths[1][0], scaled);
     }
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(p);
 }

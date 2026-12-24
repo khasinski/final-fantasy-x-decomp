@@ -3,13 +3,10 @@
 #include "scene.h"
 
 #include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern u8 g_pppChrScale[];
 extern void *g_pppPacketPtr;

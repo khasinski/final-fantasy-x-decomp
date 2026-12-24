@@ -1,33 +1,18 @@
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_particle_setup.h"
+#include "caster_shrink.h"
 #include "ffx/op_timed.h"
 #include "vu0.h"
 #include "externs.h"
-
-typedef struct {
-    int w00;
-    int w04;
-} Work7F0;
-
-typedef struct {
-    u8 pad00[0x40];
-    float f40[4];
-    float f50[4];
-    int w60;
-    float f64;
-    float f68;
-    int w6C;
-} OvlWork65C0;
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern Work7F0 g_targets;
+extern P8Targets g_targets;
 extern int g_effect_id;
 extern P8Motion g_caster_motion_seq;
-extern OvlWork65C0 g_caster_shrink;
 extern ColorTrack g_screen_flash;
 extern int g_orb_normal_rot_x;
 extern int g_orb_normal_rot_y;
@@ -58,13 +43,13 @@ int orb_death_scene_init(void)
     P8PObj *ctx;
     float (*trans)[4];
     float *d0;
-    OvlWork65C0 *w;
+    CasterShrink_09311 *w;
     P8Task *t;
 
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
-    g_targets.w00 = 0x14;
-    g_targets.w04 = 0;
+    g_targets.chr = 0x14;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
     res = &g_effect_oef2_data;
@@ -92,12 +77,12 @@ int orb_death_scene_init(void)
     MMI_COPY_VEC_A3(d0, &vec);
 
     w = &g_caster_shrink;
-    effect_target_set_org_mtx(-1, w);
-    w->f40[0] = 0.0f;
-    w->f40[1] = ctx->rot.v.y;
-    w->f40[2] = 0.0f;
-    w->f40[3] = 0.0f;
-    effect_target_get_pos(-1, w->f50, 0);
+    effect_target_set_org_mtx(-1, w->mtx);
+    w->rot[0] = 0.0f;
+    w->rot[1] = ctx->rot.v.y;
+    w->rot[2] = 0.0f;
+    w->rot[3] = 0.0f;
+    effect_target_get_pos(-1, w->pos, 0);
     {
         float f64 = 1.0f;
         int w6c = 0x70;
@@ -106,9 +91,9 @@ int orb_death_scene_init(void)
         /* DEBT(REG): Keep cf0 in $7 to avoid an extra move. */
         register int cf0 __asm__("$7");
 
-        w->f64 = f64;
-        w->w6C = w6c;
-        w->f68 = -1.0f / 90.0f;
+        w->scale = f64;
+        w->delay = w6c;
+        w->scaleStep = -1.0f / 90.0f;
         g_screen_flash.start[2] = 0xFF;
         g_screen_flash.start[1] = 0xFF;
         g_screen_flash.start[0] = 0xFF;
@@ -120,7 +105,7 @@ int orb_death_scene_init(void)
         g_screen_flash.end[0] = 0;
         c48 = 0x48;
         g_screen_flash.blend = c48;
-        w->w60 = 0;
+        w->spinStep = 0.0f;
         cf0 = 0xF0;
         g_screen_flash.delay = cf0;
         g_screen_flash.fix = 0;

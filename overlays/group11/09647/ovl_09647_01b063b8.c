@@ -24,7 +24,7 @@ void energy_ray_short_scene_task(EgoTaskCall *call)
     scene->time += 1.0f / 30.0f;
     switch (scene->state) {
     case 0:
-        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         scene->time = 0.0f;
         scene->state = 1;
         /* fallthrough */

@@ -1,39 +1,12 @@
 #include "p1_overlay.h"
+#include "p3_dome.h"
+#include "ffx/model_draw_types.h"
 
 double sqrt(double x);
 void op_unit_m_scale(void *m, float s);
-struct OpMdDrawReq;
-int op1_md_draw(void *a, struct OpMdDrawReq *req);
+u8 *op1_md_draw(void *a, struct OpMdDrawReq *req);
 
-typedef struct DomeMdHdr {
-    u32 flags;
-    u32 prim_off;
-    u32 vtx_off;
-    u32 norm_off;
-    s16 nprim;
-    s16 nvtx;
-    s16 nnorm;
-    s16 h16;
-    u8 pad18[8];
-} DomeMdHdr;
-
-typedef struct DomePrimHdr {
-    u8 b0;
-    s8 b1;
-    u16 nprim;
-    u32 w4;
-    unsigned long tex0;
-} DomePrimHdr;
-
-typedef struct DomeQuad {
-    u32 rgba[4];
-    s16 idx[4];
-    s16 u0, v0;
-    s16 u1, v1;
-    s16 u2, v2;
-    s16 u3, v3;
-} DomeQuad;
-
+/* The renderer writes both geometry pointers with a single packed store. */
 typedef struct DomeReq {
     u32 w0;
     void *p4;
@@ -48,89 +21,80 @@ typedef struct DomeReq {
     void *p28;
     void *p2C;
     u32 w30;
-    u32 w34;
+    u8 *packet;
     unsigned long q38;
     u32 w40;
     void *w44;
 } DomeReq;
-
-typedef struct DomeModel {
-    DomeMdHdr hdr;
-    DomePrimHdr prim;
-    DomeQuad quads[0x200];
-    DomePrimHdr end_prim;
-    s16 vtx[0x4000];
-} DomeModel;
-
-typedef struct DomeSub {
-    u8 pad00[0xC2];
-    u16 hC2;
-    u32 wC4;
-} DomeSub;
-
-typedef struct DomeObj300 {
-    u8 pad00[0x54];
-    u32 w54;
-} DomeObj300;
 
 typedef struct DomeTh {
     u8 pad00[0x100];
     DomeReq req;
 } DomeTh;
 
+#if defined(__R5900__)
+typedef char DomeRequestLayout[
+    sizeof(DomeReq) == 0x48 && offsetof(DomeTh, req) == offsetof(P1Th, pad100) &&
+    offsetof(DomeReq, h8) == offsetof(OpMdDrawReq, drawId) &&
+    offsetof(DomeReq, q10) == offsetof(OpMdDrawReq, uv) &&
+    offsetof(DomeReq, w18) == offsetof(OpMdDrawReq, color) &&
+    offsetof(DomeReq, packet) == offsetof(OpMdDrawReq, packet) &&
+    offsetof(DomeReq, q38) == offsetof(OpMdDrawReq, geometry) &&
+    offsetof(DomeReq, w44) == offsetof(OpMdDrawReq, secondMatrix) ? 1 : -1];
+#endif
+
 void opus_screen_dome_draw(P1Th *th, P1Sub *sub)
 {
     void *vtx_end;
     P1Obj300 *obj300 = &th->obj300;
     u8 *md = obj300->model;
-    DomeModel *model = (DomeModel *)md;
-    DomeMdHdr *mh = &model->hdr;
-    DomePrimHdr *ph = &model->prim;
-    DomeQuad *q = model->quads;
+    P3Mesh *model = (P3Mesh *)md;
+    P3MeshPrim *ph = &model->prim;
+    P3MeshQuad *q = model->quad;
     s16 *vtx = model->vtx;
     DomeReq *req = (DomeReq *)th->pad100;
     int y, x;
     float z0, z0sq, scale;
 
     vtx_end = vtx + 0x4000;
-    mh->prim_off = (u8 *)ph - md;
-    mh->vtx_off = (u8 *)vtx - md;
-    mh->nprim = 0x200;
-    mh->nvtx = 0x800;
-    mh->h16 = 0x88;
-    mh->nnorm = 0;
-    mh->flags = 0;
-    mh->norm_off = 0;
+    model->ofs_prim = (u8 *)ph - md;
+    model->ofs_vtx = (u8 *)vtx - md;
+    model->nquad = 0x200;
+    model->vertexCount = 0x800;
+    model->drawId = 0x88;
+    model->normalCount = 0;
+    model->flags = 0;
+    model->ofs_normals = 0;
 
-    ph->b0 = 0;
-    ph->b1 = 6;
+    ph->flags = 0;
+    ph->type = 6;
     ph->tex0 = 0x4000000664A21A00ULL;
-    ph->nprim = mh->nprim;
+    ph->n = model->nquad;
 
     for (y = 0; y < 16; y++) {
         int v0 = y * 208;
         int v1 = v0 + 208;
 
         for (x = 0; x < 32; x++, q++) {
-            q->idx[0] = y * 33 + x;
-            q->idx[1] = y * 33 + x + 1;
-            q->idx[2] = (y + 1) * 33 + x;
-            q->idx[3] = (y + 1) * 33 + x + 1;
-            q->u0 = x * 128;
-            q->v0 = v0;
-            q->u1 = (x + 1) * 128;
-            q->v1 = v0;
-            q->u2 = x * 128;
-            q->v2 = v1;
-            q->u3 = (x + 1) * 128;
-            q->v3 = v1;
-            q->rgba[0] = 0x80808080;
-            q->rgba[1] = 0x80808080;
-            q->rgba[2] = 0x80808080;
-            q->rgba[3] = 0x80808080;
+            q->vi[0] = y * 33 + x;
+            q->vi[1] = y * 33 + x + 1;
+            q->vi[2] = (y + 1) * 33 + x;
+            q->vi[3] = (y + 1) * 33 + x + 1;
+            q->uv[0][0] = x * 128;
+            q->uv[0][1] = v0;
+            q->uv[1][0] = (x + 1) * 128;
+            q->uv[1][1] = v0;
+            q->uv[2][0] = x * 128;
+            q->uv[2][1] = v1;
+            q->uv[3][0] = (x + 1) * 128;
+            q->uv[3][1] = v1;
+            q->col[0] = 0x80808080;
+            q->col[1] = 0x80808080;
+            q->col[2] = 0x80808080;
+            q->col[3] = 0x80808080;
         }
     }
-    ((DomePrimHdr *)q)->b1 = -1;
+    ((P3MeshPrim *)q)->type = -1;
 
     z0 = sub->pos[0];
     z0sq = z0 * z0;
@@ -158,14 +122,14 @@ void opus_screen_dome_draw(P1Th *th, P1Sub *sub)
     req->p4 = vtx_end;
     req->q38 = 0;
     req->p20 = th->mC0;
-    req->h8 = ((DomeSub *)sub)->hC2;
+    req->h8 = sub->drawId;
     req->w44 = 0;
-    req->w40 = ((DomeSub *)sub)->wC4;
+    req->w40 = sub->drawParams;
 
     op_unit_m_scale(th->m80, sub->f3C * (1.0f / 2097152.0f));
     op_trans_m(th->m80, th->m80, sub->rot);
     op_mul_m(th->m80, opus_local_get(th, sub), th->m80);
     op_mul_m(th->mC0, th->m2C0, th->m80);
-    req->w34 = ((DomeObj300 *)obj300)->w54;
-    ((DomeObj300 *)obj300)->w54 = op1_md_draw(md, (struct OpMdDrawReq *)req);
+    req->packet = obj300->packetCursor;
+    obj300->packetCursor = op1_md_draw(md, (struct OpMdDrawReq *)req);
 }

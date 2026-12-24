@@ -1,19 +1,10 @@
 #include "p6_short_visit.h"
+#include "scene.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    EgoNode node;
-    void *p1C;
-    void *p20;
-    int p24;
-    int flags;
-} Obj4DB0_09247_4e40;
 
 extern void EgoChrs_cleanup(void **);
 extern void EgoChrs_detach(void **);
 extern void EgoChrDraw_detach(void **);
-extern void EgoChr_restore_thunk(void **);
-extern void EgoChr_detach_thunk(void **);
 
 void EgoChrDraw_free(void **a)
 {
@@ -39,21 +30,21 @@ void EgoChrDraw_visit(EgoShortVisit *a)
     }
 
     if (a->done & 1) {
-        Obj4DB0_09247_4e40 *obj = (Obj4DB0_09247_4e40 *)a->cur;
-        Ch_DrawMainSituation(obj->p24);
+        EgoChrDrawNode *obj = (EgoChrDrawNode *)a->cur;
+        Ch_DrawMainSituation(obj->situation);
         if (obj->flags & 1) {
-            void *t0 = obj->p1C;
+            void *t0 = obj->caster;
             void *t1;
             void *t2;
             void *t3;
             void *t4;
             void *t5;
             EgoChr_detach_thunk(&t0);
-            t1 = obj->p1C;
+            t1 = obj->caster;
             EgoChr_restore_thunk(&t1);
-            t2 = obj->p20;
+            t2 = obj->group;
             EgoChrs_detach(&t2);
-            t3 = obj->p20;
+            t3 = obj->group;
             EgoChrs_cleanup(&t3);
             t4 = obj;
             EgoChrDraw_detach(&t4);

@@ -1,18 +1,8 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-#include "ovl_resident.h"
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_ballup_part;
 extern float g_ballup_pos[4];
 extern char g_msg_scene_ballup_init[];
-
-extern u8 g_pppWorldMatrix;
-extern u8 g_pppCameraMatrix;
-extern u8 g_pppWorldViewMatrix;
-extern u8 g_pppScreenMatrix;
-extern u8 g_pppWorldScreenMatrix;
 
 extern int effect_debug_log(char *, ...);
 
@@ -25,10 +15,7 @@ void blitzoff_ballup_init(void)
     g_ballup_part.pose.position.y = 0.0f;
     g_ballup_part.pose.position.z = 0.0f;
     g_ballup_part.pose.position.w = 1.0f;
-    g_ballup_part.pose.angles[0] = 0;
-    g_ballup_part.pose.angles[1] = 0;
-    g_ballup_part.pose.angles[2] = 0;
-    g_ballup_part.pose.angles[3] = 1;
+    SetPartAngles(&g_ballup_part, 0, 0, 0);
     g_ballup_part.pose.scale[0] = 0.03125f;
     g_ballup_part.pose.scale[1] = 0.0375f;
     g_ballup_part.pose.scale[2] = 0.03125f;

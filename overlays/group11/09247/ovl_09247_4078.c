@@ -1,31 +1,10 @@
 #include "particle_node.h"
 #include "particle_runtime.h"
-#include "particle_node_config.h"
 #include "ovl_resident.h"
 
 extern EgoClass g_ego_nd_part_l_class; /* EgoNdPartL */
 
-typedef struct {
-    EffectNode *node;
-    void *vec;
-    u16 frames;
-} Arg4078;
-
-typedef struct {
-    EffectNode *node;
-    EffectNode *parent;
-    Transform *owner;
-    ParticleNodeConfig *cfg;
-    HeapMgr *mgr;
-    s32 idx;
-    EffectNode *modulator;
-} Arg4128;
-
-typedef struct {
-    EffectNode *node;
-} Arg4240;
-
-void EgoNdPartL_start_scale_lerp(Arg4078 *arg) {
+void EgoNdPartL_start_scale_lerp(EffectNodeScaleLerp *arg) {
     EffectNode *o = arg->node;
     u16 v;
 
@@ -43,7 +22,7 @@ void EgoNdPartL_start_scale_lerp(Arg4078 *arg) {
 void EgoNdPartL_stub(void) {
 }
 
-void EgoNdPartL_init(Arg4128 *arg) {
+void EgoNdPartL_init(EffectNodeInit *arg) {
     EffectNode *node = arg->node;
     EffectNode *parent = arg->parent;
 
@@ -96,8 +75,8 @@ static __inline__ void *free_particle_slot(void *p) {
     return p;
 }
 
-void EgoNdPartL_cleanup(Arg4240 *arg) {
-    EffectNode *o = arg->node;
+void EgoNdPartL_cleanup(EffectNode **arg) {
+    EffectNode *o = *arg;
     if (!(o->flags & 4)) {
         g_PppCurrentHeapMgr = o->mgr;
         free_particle_slot(&o->particle);

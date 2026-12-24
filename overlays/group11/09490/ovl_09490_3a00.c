@@ -46,7 +46,7 @@ s32 reels_scene_init(void) {
     g_scene = (TrailScene *)(base + 0x1D8000);
 
     st = &g_particle_mgr;
-    st->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    st->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(st, g_particle_prop_ops, base, 0x40000);
     blitz_weapon_build_mdc();
     reels_scene_state_reset();

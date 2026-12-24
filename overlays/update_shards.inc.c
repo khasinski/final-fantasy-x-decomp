@@ -3,6 +3,8 @@
 #include "ice_shard.h"
 #include "ffx/types.h"
 #include "vu0.h"
+#include "p8_math.h"
+#include "ffx/oef2.h"
 #ifndef SHARD_WORK_TYPE
 #include "p8_types.h"
 typedef struct {
@@ -42,18 +44,6 @@ static inline float wrap(float f)
         f += 6.2831855f;
     return f;
 }
-/* Wraps in place rather than through wrap(): the extra inline return copy would grow the
- * pre-GCSE insn count, and with it the expression hash table, which reorders the spill
- * slots of the loop's hoisted addresses. */
-static inline void wrapStep(float *a, float d)
-{
-    float f = *a + d;
-    if (f > 3.1415927f)
-        f -= 6.2831855f;
-    else if (f < -3.1415927f)
-        f += 6.2831855f;
-    *a = f;
-}
 static inline void wrapUV(float *a, float d, float hi)
 {
     *a += d;
@@ -82,8 +72,8 @@ void UPDATE_SHARDS(void)
     if (w->damageDelay > 0 && --w->damageDelay == 0)
         SET_TIMER(-5, 0);
     BEGIN_SHARDS();
-    tag0 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 7);
-    tag1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 6);
+    tag0 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 7);
+    tag1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 6);
     sceVu0UnitMatrix(identity);
     world[3][3] = 1.f;
     s = w->shards;
@@ -125,25 +115,25 @@ void UPDATE_SHARDS(void)
         sceVu0RotMatrixX(world, world, s->angles[0]);
         sceVu0RotMatrixY(world, world, s->angles[1]);
         add(world[3], w->focus.f, s->pos);
-        wrapStep(&s->lightAngles[0], s->lightStep[0]);
-        wrapStep(&s->lightAngles[1], s->lightStep[1]);
-        wrapStep(&s->lightAngles[2], s->lightStep[2]);
+        wrap_angle(&s->lightAngles[0], s->lightStep[0]);
+        wrap_angle(&s->lightAngles[1], s->lightStep[1]);
+        wrap_angle(&s->lightAngles[2], s->lightStep[2]);
         sceVu0RotMatrixZ(light, identity, s->lightAngles[2]);
         sceVu0RotMatrixX(light, light, s->lightAngles[0]);
         sceVu0RotMatrixY(light, light, s->lightAngles[1]);
         switch (s->material) {
         case 0:
         default:
-            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 1);
-            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 1);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 1);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 1);
             break;
         case 1:
-            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 2);
-            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 3);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 2);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 3);
             break;
         case 2:
-            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 4);
-            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 5);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 4);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_MODELS, 5);
             break;
         }
         wrapUV(&s->uv[0], s->uvStep[0], 2.f);

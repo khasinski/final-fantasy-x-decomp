@@ -644,7 +644,7 @@ void _Sg_MemDump(void *heap)
     }
 }
 
-void Sg_MemDump(int a)
+int Sg_MemDump(int a)
 {
     switch (a) {
     case 1:
@@ -658,6 +658,7 @@ void Sg_MemDump(int a)
         break;
     }
     Cache_Dump(g_SgMemCacheDumpTitle);
+    NO_RESULT;
 }
 
 void *Sg_MemCache_SerchFree(void *mem)

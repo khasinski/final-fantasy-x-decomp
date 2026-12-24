@@ -14,47 +14,8 @@ extern void reels_elem_fire_trail_init(SeededTrail *trail);
 extern void reels_elem_ball_aura_start(TrailFlight *item, s32 mode);
 extern void effect_caster_weapon_hide(void);
 
-void reels_elem_throw_selected_targets(void *unused)
-{
-    float start_pos[4];
-    ReelsScene *scene = g_scene;
-    TrailGroup *group = &scene->group;
-    TrailFlight *item = group->items;
-    s32 count = scene->current->count;
-    s32 i;
-
-    effect_caster_weapon_get_pos(start_pos);
-    for (i = 0; i < count; i++, item++) {
-        s32 target = scene->current->targets[i];
-        s32 frames;
-        P8Task *task;
-
-        copy_vec(item->start, start_pos);
-        effect_target_get_pos(target, item->end, 4);
-        vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
-        frames = (s32)(vec3_distance(item->start, item->end) / 6.0f);
-        item->remaining = frames;
-        if (frames < 0) {
-            item->remaining = 1;
-        }
-        item->duration = item->remaining;
-        if (group->mode == 0) {
-            reels_elem_fire_trail_init(&item->trail);
-        }
-        reels_elem_ball_aura_start(item, group->mode);
-        copy_vec(item->moving.rot.f, item->angles);
-        item->index = i;
-        item->target = target;
-        task = effect_task_alloc(reels_elem_ball_flight_task_underwater);
-        task->arg.work = item;
-        effect_task_enqueue(task);
-    }
-
-    group->count = count;
-    group->completed = 0;
-    effect_caster_weapon_hide();
-    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
-}
+#define REELS_ELEM_FLIGHT_TASK reels_elem_ball_flight_task_underwater
+#include "../../reels_elem_throw_targets.inc.c"
 
 void reels_elem_wait_done(EffectScript *script)
 {
