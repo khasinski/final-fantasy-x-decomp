@@ -108,17 +108,12 @@ void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
     return packet + 1;
 }
 
-void op_flash_path3(s32 col, s32 a1, s32 a2)
+/* Everything op_flash_path3 sends. blend and fix are s16: with int parameters gcc gives op_flash_path3 other registers. */
+static inline void opFlashFillPacket(OpFlashPath3Packet *packet, s32 color, s16 blend, s16 fix)
 {
-    /* DEBT(REG): without the pins col takes $17, b1 and b2 take $18 and $19 */
-    register u32 b2 __asm__("$18") = a2 & 0xFF;
-    register u32 b1 __asm__("$17") = a1 & 0xFF; /* DEBT(REG): see b2 */
-    OpFlashPath3Packet *packet;
+    GsEnvPacket *gs = &g_GsEnvInitPacket;
     u_long128 v0, v1;
-    GsEnvPacket *gs;
 
-    packet = (OpFlashPath3Packet *)op_spr_alloc(0x100);
-    gs = &g_GsEnvInitPacket;
     packet->dmaTag = 0x70000007ULL;
     packet->gif.tag = 0x60A3400000008001ULL;
     packet->gif.registers = 0xE441EEULL;
@@ -126,14 +121,23 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
     packet->alpha.reg = 0x42ULL;
     packet->test.data = 0x3000DULL;
     packet->test.reg = 0x47ULL;
-    packet->alpha.blend = b1;
-    packet->alpha.fix = b2;
-    MMI_EXPAND_U8X4_SQ(packet, 0x40, col); /* rgba */
+    packet->alpha.blend = blend;
+    packet->alpha.fix = fix;
+    MMI_EXPAND_U8X4_SQ(packet, 0x40, color); /* rgba */
     OP_XYZ2_FAR_7000(v0);
     OP_XYZ2_FAR_9000(v1);
     packet->xyz0 = v0;
     packet->xyz1 = v1;
     packet->restoreTest = gs->test.quad;
+}
+
+void op_flash_path3(s32 col, s32 a1, s32 a2)
+{
+    u8 blend = a1;
+    u8 fix = a2;
+    OpFlashPath3Packet *packet = (OpFlashPath3Packet *)op_spr_alloc(0x100);
+
+    opFlashFillPacket(packet, col, blend, fix);
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
     sceGsSyncPath(0, 0);
