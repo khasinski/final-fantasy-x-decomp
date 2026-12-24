@@ -32,7 +32,8 @@ typedef struct {
     u32 state;
     EgoChr *chr;
     u8 pad20[0x0C];
-    int stateFrames;
+    int stateFrames;            /* 0x2C */
+    int frames;                 /* 0x30 */
 } ShortCaster;
 
 typedef struct {
@@ -46,6 +47,17 @@ typedef struct {
     EgoSe sounds[8];
 } ShortHits;
 
+extern void EgoChr_play_motion_thunk(void *);
+
+static __inline__ void ego_chr_play_motion_thunk(EgoChr *chr, int motion)
+{
+    struct { EgoChr *chr; int motion; } m;
+    m.chr = chr;
+    m.motion = motion;
+    EgoChr_play_motion_thunk(&m);
+}
+
+extern EgoTaskTag g_task_tag;
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_part_bones[2];               /* bones of the hands */
 extern ParticlePathTiming g_main_arc_path_params;

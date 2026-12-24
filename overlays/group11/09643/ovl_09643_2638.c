@@ -1,5 +1,6 @@
 #include "blur_track.h"
 #include "particle_shake.h"
+#include "model_trail.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09643 (0x01B02638..0x01B02830)
  * .text: 1 function (504 bytes)
  */

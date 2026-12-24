@@ -1,6 +1,7 @@
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "common.h"
+#include "scene.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -11,7 +12,6 @@ extern s32 g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern EffectScript g_camera_script;
-extern u8 *g_scene_work;
 extern u8 *g_shiva_mdc;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
@@ -36,7 +36,7 @@ s32 diamond_dust_short_scene_start(void) {
     g_ppp_packet_buf = s1 + 0x40000;
     g_shape_packet_buf = s1 + 0x1C0000;
     g_shiva_mdc = s1 + 0x1E0000;
-    g_scene_work = s1 + 0x230000;
+    g_scene_work = (DiamondDustWork *)(s1 + 0x230000);
     s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
     diamond_dust_short_init_state();
