@@ -7,7 +7,6 @@ extern char g_msg_tt_scene_close[];
 void *memset(void *p, int v, __SIZE_TYPE__ n);
 double fptodp(float f);
 double sqrt(double d);
-float dptofp(double d);
 
 int effect_callback3c_stub(void)
 {

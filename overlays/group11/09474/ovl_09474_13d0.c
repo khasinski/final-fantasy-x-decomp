@@ -10,48 +10,48 @@ static inline float lerp(float a, float b, float t)
 void warp_grid_build_uvs(float *out, float phase)
 {
     float y = 0.0f;
-    float s_arg = sinf(phase);
-    int i;
+    float strength = sinf(phase);
+    int row;
 
-    for (i = 0; i < 33; i++) {
-        float sy = sinf((float)i * 0.03125f * 3.1415927410125732f);
+    for (row = 0; row < 33; row++) {
+        float bendY = sinf((float)row / 32.0f * 3.1415927f);
         float x = 0.0f;
-        float b = lerp(0.0f, 25.132741928100586f, sy);
-        float a = lerp(1.5707963705062866f, 0.7853981852531433f, sy);
-        int j;
+        float waveU = lerp(0.0f, 25.132742f, bendY);
+        float waveV = lerp(1.5707964f, 0.7853982f, bendY);
+        int column;
 
-        for (j = 0; j < 33; j++) {
-            float sx = sinf(x * 3.1415927410125732f);
-            float t1 = lerp(0.0f, 0.7853981852531433f, sx);
-            float w;
+        for (column = 0; column < 33; column++) {
+            float bendX = sinf(x * 3.1415927f);
+            float u = lerp(0.0f, 0.7853982f, bendX);
+            float v;
 
-            t1 = t1 * sinf(t1) * s_arg;
-            w = b * sinf(t1) * s_arg;
-            t1 = sinf(sinf(t1) * sinf(w)) * 0.4000000059604645f * sx + x;
-            if (t1 < 0.0f) {
-                t1 = 0.0f;
-            } else if (t1 > 1.0f) {
-                t1 = 1.0f;
+            u = u * sinf(u) * strength;
+            v = waveU * sinf(u) * strength;
+            u = sinf(sinf(u) * sinf(v)) * 0.4f * bendX + x;
+            if (u < 0.0f) {
+                u = 0.0f;
+            } else if (u > 1.0f) {
+                u = 1.0f;
             }
-            out[0] = t1;
+            out[0] = u;
 
-            w = lerp(-12.566370964050293f, 12.566370964050293f, sinf(x));
-            t1 = a * sinf(a) * s_arg;
-            w = w * sinf(t1) * s_arg;
-            w = sinf(sinf(t1) * sinf(w)) * 0.30000001192092896f * sy + y;
-            if (w < 0.01f) {
-                w = 0.01f;
+            v = lerp(-12.566371f, 12.566371f, sinf(x));
+            u = waveV * sinf(waveV) * strength;
+            v = v * sinf(u) * strength;
+            v = sinf(sinf(u) * sinf(v)) * 0.3f * bendY + y;
+            if (v < 0.01f) {
+                v = 0.01f;
             }
-            if (w < 0.0f) {
-                w = 0.0f;
-            } else if (w > 0.8125f) {
-                w = 0.8125f;
+            if (v < 0.0f) {
+                v = 0.0f;
+            } else if (v > 0.8125f) {
+                v = 0.8125f;
             }
-            out[1] = w;
+            out[1] = v;
 
-            x += 0.03125f;
+            x += 1.0f / 32.0f;
             out += 2;
         }
-        y += 0.025390625f;
+        y += 0.8125f / 32.0f;
     }
 }

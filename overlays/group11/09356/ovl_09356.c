@@ -25,7 +25,6 @@ extern s32 g_RcefMainCaster;
 #define VEC3_SCALEF(d, a, kf, tmp) \
     OVL_VEC3_SCALE_F(d, a, kf, tmp)
 
-int func_001BB930_x(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) __asm__("MsGetDamageStatus");
 void rcefPlaySe(int se_id);
 void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
 void rcefSetMotion(int chr_id, int motion_id);
@@ -88,7 +87,7 @@ void thrust_kick_seq_approach_kick_motion(W3Task *t)
     float z;
 
     rcefPlaySe(0);
-    func_001BB930_x(g_RcefMainCtx.eff_id, tgt, 0, 0, &v, 0, 0, 0);
+    MsGetDamageStatus(g_RcefMainCtx.eff_id, tgt, 0, 0, &v, 0, 0, 0);
     if ((v >> 8) & 1) {
         rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_eject_setup_delay18);
     } else {

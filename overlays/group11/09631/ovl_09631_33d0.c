@@ -3,12 +3,12 @@
 #include "ovl_resident.h"
 #include "scene.h"
 
-void particle_mgr_free(void *a0, void *a1);
-void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
-int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void effect_screen_blur_start(BlurTrack *a0, int a1);
-void effect_screen_shake_start(ParticleShake *a0, int a1);
-void effect_set_map_draw_group2(int a0);
+void particle_mgr_free(void *mgr, void *particle);
+void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
+int particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void effect_screen_blur_start(BlurTrack *track, int frames);
+void effect_screen_shake_start(ParticleShake *track, int frames);
+void effect_set_map_draw_group2(int on);
 
 static inline void copy_vec(void *dst, void *src)
 {

@@ -43,7 +43,7 @@ void zanmato_blade_ribbon_start(void)
     effect_task_enqueue(effect_task_alloc(zanmato_blade_ribbon_task));
 }
 
-void zanmato_footstep_dust_cb(void *a0, int foot)
+void zanmato_footstep_dust_cb(void *unused, int foot)
 {
     if (foot < 2) {
         PairedScene *scene = g_state_db20;

@@ -4,11 +4,6 @@
 #include "trail_flight.h"
 #include "effect_script.h"
 
-typedef struct {
-    BounceFlight items[4];
-    int count, completed, finished;
-} FinalVolley;
-
 /* Like TrailScene through yaw, followed by a script queue in this variant. */
 typedef struct {
     P8PObj objects[40];
@@ -18,14 +13,14 @@ typedef struct {
     TrailGroup group;         /* 0x30B0 */
     TrailVolley volley;       /* 0x5C30 */
     BounceGroup bounce;       /* 0x8550 */
-    FinalVolley burst;        /* 0xD770 */
+    TrailBurst burst;         /* 0xD770 */
     float yaw;                /* 0xEC00 */
     FlightSlot slots[4];
     FlightSlot *current;
     s32 count, next, state, done;
-} FlightScene;
+} ReelsScene;
 
-extern FlightScene *g_scene;
+extern ReelsScene *g_scene;
 extern P8PppMgr g_particle_mgr;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);

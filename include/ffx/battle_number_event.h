@@ -94,7 +94,7 @@ int MsSetChrPos(int id, float *pos);
 
 extern char g_MsEtEffectMemOverErrMsg[];
 extern char g_MsEtEffectDataMemLabel[];
-void op_et_battle_init(struct Oef2Hdr *h);
+void op_et_battle_init(struct Oef2Hdr *effect);
 int MsExchangeChr(int a, int b, int c, int d);
 extern s8 g_BtlLimitFade;
 int MsEffectLimitStart(int a, int b);

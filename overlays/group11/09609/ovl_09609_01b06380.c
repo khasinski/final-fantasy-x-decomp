@@ -33,7 +33,7 @@ s32 reels_overdrive_scene_init(void) {
     g_ppp_packet_buf = base + 0x40000;
     g_shape_packet_buf = base + 0x180000;
     g_weapon_mdc = base + 0x1C0000;
-    g_scene = (FlightScene *)(base + 0x1D8000);
+    g_scene = (ReelsScene *)(base + 0x1D8000);
     g_framebuffer_save_buf = base + 0x40000;
     st = &g_particle_mgr;
     st->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);

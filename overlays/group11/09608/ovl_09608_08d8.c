@@ -42,7 +42,7 @@ int party_withdraw_scene_init(void)
     P8PppMgr *mgr;
     s32 idx;
     int i;
-    P8PObj *s;
+    P8PObj *particle;
 
     base = g_work_mem;
     g_particle_heap_buf = base;
@@ -78,30 +78,30 @@ int party_withdraw_scene_init(void)
             effect_motion_seq_init(idx, &g_motion_seqs[i], g_withdraw_motion_cmds);
             switch (idx) {
             case -1:
-                s = g_caster_particles;
-                particle_mgr_start(mgr, s, 1, 0.3f, 0xB, 0, 0);
-                effect_target_get_pos(-1, s->trans.f, 3);
-                s->rot.v.y = effect_target_get_yaw(-1);
-                s->trans.f[1] -= 0.5f;
-                s++;
-                particle_mgr_start(mgr, s, 2, 0.3f, 0x27, 0, 0);
-                effect_target_get_pos(-1, s->trans.f, 3);
-                s->rot.v.y = effect_target_get_yaw(-1);
-                s->trans.f[1] -= 0.5f;
+                particle = g_caster_particles;
+                particle_mgr_start(mgr, particle, 1, 0.3f, 0xB, 0, 0);
+                effect_target_get_pos(-1, particle->trans.f, 3);
+                particle->rot.v.y = effect_target_get_yaw(-1);
+                particle->trans.f[1] -= 0.5f;
+                particle++;
+                particle_mgr_start(mgr, particle, 2, 0.3f, 0x27, 0, 0);
+                effect_target_get_pos(-1, particle->trans.f, 3);
+                particle->rot.v.y = effect_target_get_yaw(-1);
+                particle->trans.f[1] -= 0.5f;
                 break;
             case 0:
-                s = g_target0_particle;
-                particle_mgr_start(mgr, s, 0, 0.3f, 8, 0, 0);
-                effect_target_get_pos(0, s->trans.f, 3);
-                s->rot.v.y = effect_target_get_yaw(0);
-                s->trans.f[1] -= 0.5f;
+                particle = g_target0_particle;
+                particle_mgr_start(mgr, particle, 0, 0.3f, 8, 0, 0);
+                effect_target_get_pos(0, particle->trans.f, 3);
+                particle->rot.v.y = effect_target_get_yaw(0);
+                particle->trans.f[1] -= 0.5f;
                 break;
             case 1:
-                s = g_target1_particle;
-                particle_mgr_start(mgr, s, 3, 0.3f, 8, 0, 0);
-                effect_target_get_pos(1, s->trans.f, 3);
-                s->rot.v.y = effect_target_get_yaw(1);
-                s->trans.f[1] -= 0.5f;
+                particle = g_target1_particle;
+                particle_mgr_start(mgr, particle, 3, 0.3f, 8, 0, 0);
+                effect_target_get_pos(1, particle->trans.f, 3);
+                particle->rot.v.y = effect_target_get_yaw(1);
+                particle->trans.f[1] -= 0.5f;
                 break;
             }
         } else {

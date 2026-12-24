@@ -6,13 +6,13 @@ extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void yojimbo_summon_short_fade_flash_in(void)
 {
-    YojimboWork *w = g_scene;
+    YojimboWork *work = g_scene;
     ColorTrack *flash;
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    effect_screen_fade_gray_start(&w->fade, 1, 0, 1.0f, 0.3f);
-    flash = &w->flash;
+    effect_screen_fade_gray_start(&work->fade, 1, 0, 1.0f, 0.3f);
+    flash = &work->flash;
     flash->start[3] = 0x80;
     flash->start[2] = 0xFF;
     flash->start[1] = 0xFF;

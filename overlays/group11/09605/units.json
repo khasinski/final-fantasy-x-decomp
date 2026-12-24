@@ -40,9 +40,9 @@
     "functions": 17,
     "discovered_code_bytes": 1392,
     "syms": {
-      "D_01B01480": "0x01B01480",
-      "D_01B01490": "0x01B01490",
-      "D_01B014A0": "0x01B014A0"
+      "g_look_at_up": "0x01B01480",
+      "g_msg_tt_scene_init": "0x01B01490",
+      "g_msg_tt_scene_close": "0x01B014A0"
     }
   },
   {
@@ -55,9 +55,9 @@
     "functions": 5,
     "discovered_code_bytes": 444,
     "syms": {
-      "D_01B00478": "0x01B00478",
-      "D_01B0047C": "0x01B0047C",
-      "D_01B00480": "0x01B00480",
+      "g_cue_done": "0x01B00478",
+      "g_ready_sent": "0x01B0047C",
+      "g_motion_ready": "0x01B00480",
       "D_01B005BC": "0x01B005BC",
       "g_ppp_packet_buf": "0x01B00488",
       "g_effect_id": "0x01B0048C",

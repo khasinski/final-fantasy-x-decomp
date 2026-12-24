@@ -48,7 +48,7 @@
     "functions": 1,
     "discovered_code_bytes": 124,
     "syms": {
-      "D_ovl_buf": "0x01B087B4",
+      "g_caster_mdc": "0x01B087B4",
       "effect_target_get_handle": "0x01B02238"
     },
     "container_layouts": [
@@ -57,7 +57,7 @@
         "text_start": "0x01B018A0",
         "text_end": "0x01B0191C",
         "syms": {
-          "D_ovl_buf": "0x01B087B4",
+          "g_caster_mdc": "0x01B087B4",
           "effect_target_get_handle": "0x01B02238"
         }
       },
@@ -66,7 +66,7 @@
         "text_start": "0x01B018A8",
         "text_end": "0x01B01924",
         "syms": {
-          "D_ovl_buf": "0x01B097AC",
+          "g_caster_mdc": "0x01B097AC",
           "effect_target_get_handle": "0x01B024C0"
         }
       }
@@ -130,7 +130,7 @@
       "g_scene_work": "0x01B087B0",
       "g_caster_mdc": "0x01B087B4",
       "g_effect_oef2_data": "0x01B0DF20",
-      "effect_gs_set_test_tex1_zbuf_texa": "0x01B00B78",
+      "effect_gs_set_test_tex1_zbuf_clamp_repeat": "0x01B00B78",
       "effect_gs_restore_test_zbuf": "0x01B00C48",
       "mesh_draw_dual_scrolling_uv": "0x01B00D40",
       "effect_target_get_handle": "0x01B02238",

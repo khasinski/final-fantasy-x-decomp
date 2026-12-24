@@ -136,8 +136,8 @@ void AbmapRectTweenIn(AbmMenuWindow *w); /* window resize callback */
 
 Task *TkMenuMainAllocWindow(void);
 int TkMn2ArmsRefreshArms(s32 *p);
-void MenuNameEntry_DrawSideNames(Task *a);
-int MenuNameEntry_SideSelectionCheck(Task *window, int a1, int action);
+void MenuNameEntry_DrawSideNames(Task *window);
+int MenuNameEntry_SideSelectionCheck(Task *window, int index, int action);
 void MenuWShop_SubWindow4Draw(Task *window);
 extern char g_TkMenuKaizouModelQueueName[];
 extern u8 g_TkMenuKaizouSeqScene0[];

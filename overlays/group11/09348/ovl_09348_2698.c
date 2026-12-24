@@ -40,16 +40,14 @@ void ifrit_summon_platform_rise_step(void) {
     s->vec14E0[1] = height;
     phase = phase + step;
     s->vec1540[1] = height;
-    /* DEBT(ORDER): Finish the second height store before adjusting the center. */
-    __asm__("" : "+f"(phase), "+f"(height), "+f"(base) : "m"(s->vec14E0[1]), "m"(s->vec1540[1]) : "$f6");
+    /* DEBT(ORDER): Finish the second height store before adjusting the center and second side. */
+    __asm__("" : "+f"(phase), "+f"(height), "+f"(base), "+f"(second) : "m"(s->vec14E0[1]), "m"(s->vec1540[1]) : "$f6");
     base = base + f;
-    /* DEBT(ORDER): Adjust the center before the second side. */
-    __asm__("" : "+f"(second) : "f"(base));
     second = second + f;
     /* DEBT(ORDER): Finish both side heights before writing positions. */
-    __asm__("" : "+f"(first) : "f"(second));
-    *(volatile float *)&s->parts.objects[3].trans.v.y = first;
-    *(volatile float *)&s->phase = phase;
-    *(volatile float *)&s->vec1560[1] = base;
-    *(volatile float *)&s->parts.objects[5].trans.v.y = second;
+    __asm__("" : "+f"(first), "+f"(phase), "+f"(second) : "f"(base));
+    s->phase = phase;
+    s->vec1560[1] = base;
+    s->parts.objects[5].trans.v.y = second;
+    s->parts.objects[3].trans.v.y = first;
 }

@@ -10,23 +10,23 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void yojimbo_summon_draw_yuna_mdc_task(void) {
     OverlayDraw draw;
-    float m0[16];
-    float m1[16];
-    float m2[16];
+    float model_screen_mtx[16];
+    float screen_mtx[16];
+    float camera_mtx[16];
     YojimboWork *w = g_scene;
-    void *h;
-    float (*mat_ptr)[4];
+    void *chr;
+    float (*model)[4];
 
     effect_target_set_texture_base(0, 0x3C00, 0x2EE0);
-    h = effect_target_get_handle(0);
-    Ch_TextureLoadImage(h, -1);
-    Ch_TextureLoadClut(h, -1);
+    chr = effect_target_get_handle(0);
+    Ch_TextureLoadImage(chr, -1);
+    Ch_TextureLoadClut(chr, -1);
 
     if (w->yunaFadeFrames > 0) {
         w->yunaFadeFrames -= 1;
     }
 
-    mat_ptr = &w->yunaMatrix.r[0].f;
+    model = &w->yunaMatrix.r[0].f;
     draw.flags = 0x5C;
     draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 0x44;
@@ -52,21 +52,21 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     draw.clear44 = 0.0f;
     draw.clear48 = 0.0f;
     {
-        int d = 100;
-        draw.baseLevel = (w->yunaFadeFrames * 64 + (d - w->yunaFadeFrames) * 128) / d;
+        int duration = 100;
+        draw.baseLevel = (w->yunaFadeFrames * 64 + (duration - w->yunaFadeFrames) * 128) / duration;
         draw.lightLevel = (w->yunaFadeFrames * 64) / 100;
     }
 
-    effect_copy_screen_camera_mtx(m1, m2);
-    sceVu0MulMatrix(m0, m2, mat_ptr);
-    sceVu0MulMatrix(m0, m1, m0);
+    effect_copy_screen_camera_mtx(screen_mtx, camera_mtx);
+    sceVu0MulMatrix(model_screen_mtx, camera_mtx, model);
+    sceVu0MulMatrix(model_screen_mtx, screen_mtx, model_screen_mtx);
 
-    draw.matrix = m0;
+    draw.matrix = model_screen_mtx;
     draw.lightColors = w->lightColors;
     draw.lightPositions = w->lightPositions;
-    draw.localMatrix = mat_ptr;
+    draw.localMatrix = model;
 
-    op1_mdc_draw(g_yuna_mdc, mdcRequest(&draw), mat_ptr, m2, m1);
+    op1_mdc_draw(g_yuna_mdc, mdcRequest(&draw), model, camera_mtx, screen_mtx);
     sceGsSyncPath(0, 0);
     effect_target_set_texture_base(0, -1, -1);
 }

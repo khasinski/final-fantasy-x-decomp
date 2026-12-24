@@ -4,7 +4,7 @@
 #include "color_track.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 extern u8 g_particle_prop_ops[];
@@ -53,30 +53,25 @@ extern void effect_color_flash_start(void *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-void jump_main_task(P8Task *a0);
-void jump_snap_target_y_cb(P8PObj *a0);
-
-static inline void copy_vec(P8Point *dst, P8Point *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
+void jump_main_task(P8Task *task);
+void jump_snap_target_y_cb(P8PObj *particle);
 
 int jump_scene_init(void)
 {
-    u8 *p = g_work_mem;
+    u8 *mem = g_work_mem;
     u8 *res;
     P8PppMgr *mgr;
-    P8PObj *ctx;
+    P8PObj *particle;
     P8Point dest_pos;
     P8Point caster_rot;
     P8Point local_offset;
-    P8Task *t;
+    P8Task *task;
     int delay;
 
     {
-        u8 *p4 = p + 0x40000;
-        g_particle_heap_buf = p;
-        g_ppp_packet_buf = p4;
+        u8 *packets = mem + 0x40000;
+        g_particle_heap_buf = mem;
+        g_ppp_packet_buf = packets;
     }
     res = g_effect_oef2_data;
     mgr = &g_particle_mgr;
@@ -87,12 +82,12 @@ int jump_scene_init(void)
     caster_rot.y = effect_target_get_yaw(-1);
     caster_rot.z = 0.0f;
 
-    ctx = &g_particles[3];
-    particle_mgr_start(mgr, ctx, 0.01f, 3, 53, 0, 0);
-    effect_target_get_pos(-1, &ctx->trans.v, 0);
-    ctx->rot.v.y = caster_rot.y;
-    ctx->trans.v.y -= 0.5f;
-    ctx->offset.v.z = -4.0f;
+    particle = &g_particles[3];
+    particle_mgr_start(mgr, particle, 0.01f, 3, 53, 0, 0);
+    effect_target_get_pos(-1, &particle->trans.v, 0);
+    particle->rot.v.y = caster_rot.y;
+    particle->trans.v.y -= 0.5f;
+    particle->offset.v.z = -4.0f;
 
     effect_target_get_pos(0, &dest_pos, 3);
     local_offset.x = 0.0f;
@@ -107,40 +102,40 @@ int jump_scene_init(void)
     g_caster_paths[1].flags = 0;
 
     if (effect_target_is_flying(0, 1, 56) == 0) {
-        u8 *buf;
-        ctx = &g_particles[1];
-        particle_mgr_start(mgr, ctx, 0.015f, 1, 83, 0, effect_apply_damage_all);
-        effect_target_get_pos(0, &ctx->trans.v, 3);
-        copy_vec(&ctx->trans.v, &dest_pos);
-        ctx->rot.v.y = caster_rot.y;
-        ctx->trans.v.y -= 0.5f;
-        ctx->offset.v.z = -35.0f;
-        buf = p + 0x140000;
-        effect_sound_seq_init(buf, res, g_hit_sound_cmds);
-        ctx->attachment = buf;
+        u8 *sound_seq;
+        particle = &g_particles[1];
+        particle_mgr_start(mgr, particle, 0.015f, 1, 83, 0, effect_apply_damage_all);
+        effect_target_get_pos(0, &particle->trans.v, 3);
+        copy_vec(&particle->trans.v, &dest_pos);
+        particle->rot.v.y = caster_rot.y;
+        particle->trans.v.y -= 0.5f;
+        particle->offset.v.z = -35.0f;
+        sound_seq = mem + 0x140000;
+        effect_sound_seq_init(sound_seq, res, g_hit_sound_cmds);
+        particle->attachment = sound_seq;
         delay = 83;
     } else {
-        u8 *buf;
-        ctx = &g_particles[0];
-        particle_mgr_start(mgr, ctx, 0.015f, 0, 80, 0, effect_apply_damage_all);
-        effect_target_get_pos(0, &ctx->trans.v, 4);
+        u8 *sound_seq;
+        particle = &g_particles[0];
+        particle_mgr_start(mgr, particle, 0.015f, 0, 80, 0, effect_apply_damage_all);
+        effect_target_get_pos(0, &particle->trans.v, 4);
         delay = 80;
-        ctx->rot.v.y = caster_rot.y;
-        ctx->on_tick = jump_snap_target_y_cb;
-        ctx->trans.v.x = dest_pos.x;
-        ctx->trans.v.z = dest_pos.z;
-        ctx->offset.v.z = -35.0f;
-        buf = p + 0x140000;
-        effect_sound_seq_init(buf, res, g_hit_sound_cmds);
-        ctx->attachment = buf;
+        particle->rot.v.y = caster_rot.y;
+        particle->on_tick = jump_snap_target_y_cb;
+        particle->trans.v.x = dest_pos.x;
+        particle->trans.v.z = dest_pos.z;
+        particle->offset.v.z = -35.0f;
+        sound_seq = mem + 0x140000;
+        effect_sound_seq_init(sound_seq, res, g_hit_sound_cmds);
+        particle->attachment = sound_seq;
 
-        ctx = &g_particles[2];
-        particle_mgr_start(mgr, ctx, 0.015f, 2, 83, 0, 0);
-        effect_target_get_pos(-1, &ctx->trans.v, 3);
-        ctx->rot.v.y = caster_rot.y;
-        copy_vec(&ctx->trans.v, &dest_pos);
-        ctx->trans.v.y -= 0.5f;
-        ctx->offset.v.z = -32.0f;
+        particle = &g_particles[2];
+        particle_mgr_start(mgr, particle, 0.015f, 2, 83, 0, 0);
+        effect_target_get_pos(-1, &particle->trans.v, 3);
+        particle->rot.v.y = caster_rot.y;
+        copy_vec(&particle->trans.v, &dest_pos);
+        particle->trans.v.y -= 0.5f;
+        particle->offset.v.z = -32.0f;
     }
 
     {
@@ -177,16 +172,16 @@ int jump_scene_init(void)
         }
     }
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
-    t = effect_task_alloc(jump_main_task);
-    t->group = 2;
-    effect_task_enqueue(t);
+    task = effect_task_alloc(jump_main_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }
 
 void jump_main_task(P8Task *task)
 {
     P8Point btl_pos;
-    int r;
+    int motion_done;
 
     if (g_return_delay_frames_left > 0) {
         if (--g_return_delay_frames_left == 0) {
@@ -200,8 +195,8 @@ void jump_main_task(P8Task *task)
             op_et_weapon_afterimage_fade(g_weapon_afterimage_id);
         }
     }
-    r = effect_motion_seq_update(&g_caster_motion_seq);
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1 && g_afterimage_frames_left == 0 && (g_caster_paths[1].flags & P8_PATH_COMPLETE)) {
+    motion_done = effect_motion_seq_update(&g_caster_motion_seq);
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && motion_done == 1 && g_afterimage_frames_left == 0 && (g_caster_paths[1].flags & P8_PATH_COMPLETE)) {
         effect_motion_seq_end(&g_caster_motion_seq, 0);
         task->arg.value = 3;
         task->top->fn = effect_task_terminate_after_delay;

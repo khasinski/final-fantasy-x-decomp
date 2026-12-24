@@ -6,6 +6,7 @@
  * PROJECT_VERTICES. */
 #include "vu0.h"
 #include "vu0_overlay.h"
+#include "color_modulate.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -69,7 +70,6 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     Qword *q;
     Qword *pkt;
     u64 tex;
-    int full;
     int i, j, k, info, cnt, left;
     Submesh *sub;
     Group *grp;
@@ -114,9 +114,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     cnt = 0;
     GET_PROJECTION_MATRICES(screen, camera);
     LIGHT_MATRIX(lighting);
-    full = 128;
-    /* DEBT(TYPE): the narrowing cast gives the divide-by-zero trap its own copy of 128, as in retail. */
-    litAlpha = (int)(litAlpha << 7) / (int)(short)full;
+    litAlpha = modulate(128, litAlpha, 128);
     bias[0] = 1.0f;
     bias[1] = 1.0f;
     bias[2] = 1.0f;

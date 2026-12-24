@@ -3614,7 +3614,7 @@ D_0069330E	g_TkBtlEndFadeNoticeStep	ps2	agent-descr	high	added to g_BtlEndFadeNo
 D_00693310	g_BtlEndFadeTicker	ffxsym	agent-pc	high	pc@0x186a178 0x1000 when message pair equal
 D_00693314	g_BtlEndTextFrames	ffxsym	agent-pc	high	pc@0x186a17c frame counter that moves on at >= 7
 D_0069331C	g_BtlEndEquipOverflow	ps2	agent-review	high	1 when free equipment slots < dropped equipment; keeps the swap screen open
-D_00693320	g_BtlEndSpoilWeaponCount	ffxsym	agent-pc	high	pc@0x186a188 weapon spoil count
+D_00693320	g_BtlEndSaveWeaponCount	ffxsym	agent-pc	high	pc@0x186a188 weapon spoil count
 D_00693324	g_BtlEndSpoilWeaponScroll	ps2	agent-review	high	not a row count: scroll animation offset, set to +-0x1000 and stepped to 0 by D_00693330; used as y offset (*0xC0/0x1000)
 D_00693328	g_BtlEndSpoilWeaponTop	ffxsym	agent-pc	high	pc@0x186a190 first shown row
 D_0069332C	g_BtlEndSpoilWeaponTarget	ffxsym	agent-pc	high	pc@0x186a194 row scrolled to

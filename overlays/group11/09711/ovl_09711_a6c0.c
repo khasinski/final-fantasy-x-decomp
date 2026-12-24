@@ -85,9 +85,9 @@ int delta_attack_formation_draw(void)
     case 21:
         scene_screen_flash_draw(g_burst_frame, 55, 4, 15, 255, 255, 255, 68);
         if (g_burst_frame > 145) {
-            int t = g_burst_frame - 145;
-            if (t <= 60) {
-                scene_screen_fade_in_draw(t, 0, 60, 255, 255, 255);
+            int frame = g_burst_frame - 145;
+            if (frame <= 60) {
+                scene_screen_fade_in_draw(frame, 0, 60, 255, 255, 255);
             }
         }
         break;

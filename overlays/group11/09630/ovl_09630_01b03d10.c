@@ -8,7 +8,7 @@ extern MeshEffect09630 *g_scene_work;
 extern void *g_shiva_mdc;
 extern void *g_prop_mdc;
 
-void effect_camera_get_slot(s32);
+void *effect_camera_get_slot(s32);
 void mtx_rot_zxy(void *, void *);
 void effect_copy_screen_camera_mtx(void *, void *);
 void effect_get_light_color_mtx(void *);
@@ -27,12 +27,12 @@ static inline void add_angle(float *p, float d) {
     *p = f;
 }
 
-void dark_shiva_summon_blend_draw_task(void) {
-    float m_10[4][4] __attribute__((aligned(16)));
-    float m_50[4][4] __attribute__((aligned(16)));
-    float m_90[4][4] __attribute__((aligned(16)));
-    float m_D0[4][4] __attribute__((aligned(16)));
-    float m_110[4][4] __attribute__((aligned(16)));
+void dark_shiva_summon_blend_draw_task(P8Task *task) {
+    float screenMatrix[4][4] __attribute__((aligned(16)));
+    float cameraMatrix[4][4] __attribute__((aligned(16)));
+    float normalMatrix[4][4] __attribute__((aligned(16)));
+    float lightColors[4][4] __attribute__((aligned(16)));
+    float overlayMatrix[4][4] __attribute__((aligned(16)));
     MeshEffect09630 *work = g_scene_work;
     s32 finalWeight;
     s32 overlayWeight;
@@ -41,14 +41,14 @@ void dark_shiva_summon_blend_draw_task(void) {
     add_angle(&work->mesh.rotation.vectors.overlay[1], 0.062831856f);
 
     effect_camera_get_slot(0);
-    sceVu0UnitMatrix(m_110);
-    mtx_rot_zxy(m_110, work->mesh.rotation.vectors.overlay);
-    effect_copy_screen_camera_mtx(m_10, m_50);
+    sceVu0UnitMatrix(overlayMatrix);
+    mtx_rot_zxy(overlayMatrix, work->mesh.rotation.vectors.overlay);
+    effect_copy_screen_camera_mtx(screenMatrix, cameraMatrix);
 
     advance_mesh_blend(work);
     finalWeight = work->blend.finalWeight;
     overlayWeight = work->blend.overlayWeight;
-    effect_get_light_color_mtx(m_D0);
+    effect_get_light_color_mtx(lightColors);
     effect_gs_set_test_tex1_zbuf_clamp();
 
     chr = effect_target_get_handle(-1);
@@ -56,18 +56,18 @@ void dark_shiva_summon_blend_draw_task(void) {
     Ch_TextureSetClutBase(chr, -1, 12000);
     Ch_TextureLoadImage(chr, -1);
     Ch_TextureLoadClut(chr, -1);
-    sceVu0UnitMatrix(m_90);
-    mtx_rot_zxy(m_90, work->poses[0].rotation.f);
-    mesh_draw_two_pass(chr, g_shiva_mdc, work->transforms[0].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
+    sceVu0UnitMatrix(normalMatrix);
+    mtx_rot_zxy(normalMatrix, work->poses[0].rotation.f);
+    mesh_draw_two_pass(chr, g_shiva_mdc, work->transforms[0].r, normalMatrix, lightColors, overlayMatrix, finalWeight, overlayWeight, 1);
 
     chr = effect_target_get_handle(1);
     Ch_TextureSetImageBase(chr, -1, 15360);
     Ch_TextureSetClutBase(chr, -1, 12000);
     Ch_TextureLoadImage(chr, -1);
     Ch_TextureLoadClut(chr, -1);
-    sceVu0UnitMatrix(m_90);
-    mtx_rot_zxy(m_90, work->poses[1].rotation.f);
-    mesh_draw_two_pass(chr, g_prop_mdc, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
-    mesh_draw_two_pass(chr, g_prop_mdc, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
+    sceVu0UnitMatrix(normalMatrix);
+    mtx_rot_zxy(normalMatrix, work->poses[1].rotation.f);
+    mesh_draw_two_pass(chr, g_prop_mdc, work->transforms[1].r, normalMatrix, lightColors, overlayMatrix, finalWeight, overlayWeight, 0);
+    mesh_draw_two_pass(chr, g_prop_mdc, work->transforms[1].r, normalMatrix, lightColors, overlayMatrix, finalWeight, overlayWeight, 1);
     effect_gs_restore_test_zbuf();
 }

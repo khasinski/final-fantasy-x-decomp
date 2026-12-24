@@ -19,26 +19,26 @@ void mat4_copy_row2(float *dst, float *src)
     sceVu0CopyVector(dst, src + 8);
 }
 
-void vec3_random_unit(float *v)
+void vec3_random_unit(float *out)
 {
-    OVL_VEC3_RANDOM_UNIT_BODY(v);
+    OVL_VEC3_RANDOM_UNIT_BODY(out);
 }
 
-void mtx_make_scale_uniform(float *m, float scale)
+void mtx_make_scale_uniform(float *matrix, float scale)
 {
-    sceVu0UnitMatrix(m);
-    m[10] = scale;
-    m[5] = scale;
-    m[0] = scale;
+    sceVu0UnitMatrix(matrix);
+    matrix[10] = scale;
+    matrix[5] = scale;
+    matrix[0] = scale;
 }
 
 void vec4_swap(float *a, float *b)
 {
-    float tmp[4];
+    float saved[4];
 
-    sceVu0CopyVector(tmp, a);
+    sceVu0CopyVector(saved, a);
     sceVu0CopyVector(a, b);
-    sceVu0CopyVector(b, tmp);
+    sceVu0CopyVector(b, saved);
 }
 
 #define SHARED_FN mtx_look_dir
@@ -53,9 +53,9 @@ void vec4_swap(float *a, float *b)
 #undef SHARED_FN
 #undef SHARED_S1
 
-float vec3_normalize_len(float *v)
+float vec3_normalize_len(float *vec)
 {
-    OVL_VEC3_NORMALIZE_LEN_BODY(v);
+    OVL_VEC3_NORMALIZE_LEN_BODY(vec);
 }
 
 int effect_debug_log(char *fmt, ...)
@@ -96,16 +96,16 @@ void func_01B01280(void)
 {
 }
 
-void timed_effect_ring_init_quiet(TtRing *r, TtEnt *tbl, int n)
+void timed_effect_ring_init_quiet(TtRing *ring, TtEnt *entries, int count)
 {
     int i;
 
-    memset(r, 0, sizeof(*r));
-    r->entries = tbl;
-    r->count = n;
-    r->active = n;
-    for (i = 0; i < n; i++) {
-        r->slot[i].enabled = 1;
+    memset(ring, 0, sizeof(*ring));
+    ring->entries = entries;
+    ring->count = count;
+    ring->active = count;
+    for (i = 0; i < count; i++) {
+        ring->slot[i].enabled = 1;
     }
 }
 

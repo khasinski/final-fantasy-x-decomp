@@ -321,10 +321,13 @@ static inline void OPUS_MOTION_INTEGRATE(void *p)
         __asm__ volatile(OP_RAND_UNSIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$5"); \
         __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
     }
+/* The two shifts widen the 32-bit result to the whole register.
+ * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (op_irandom) */
 #define OP_RAND_INT(out, range) \
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
-                     : "=r"(out) : "r"(range) : "$3", "$4", "$5")
-/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq) */
+                     "\n\tdsll32   %0, %0, 0\n\tdsra32   %0, %0, 0" \
+                     : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
+/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq, op_irandom_p) */
 #define OP_RAND_INT_POSITIVE(out, range) \
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_UNSIGNED_INSNS("vitof0.x $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
                      : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
@@ -479,6 +482,30 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
     __asm__ volatile("andi %0,%2,0x3fff\n\tdsrl32 %1,%2,5\n\tandi %1,%1,0x3fff" : "=&r"(tbp), "=&r"(cbp) : "r"(tex0))
 #else
 #define OP_TEX0_BASES(tbp, cbp, tex0) ((tbp) = (int)((tex0) & 0x3FFF), (cbp) = (int)((tex0) >> 37 & 0x3FFF))
+#endif
+
+/* tex0 (a u64 variable): its texture and palette base address replaced by the low 14 bits of tbp and cbp. The original wrote this as asm although
+ * it is plain integer work: it makes the all-ones word with the trapping `addi`, which gcc never emits (it uses addiu), and builds
+ * the constant mask at run time. Only for op_shape_tex0_set_uv_range. */
+#if VU0_ASM
+#define OP_TEX0_SET_BASES(tex0, tbp, cbp) \
+    __asm__ volatile("addi   $2, $0, -1\n\t" \
+                     "li     $3, 0x3fff\n\t" \
+                     "dsll32 $3, $3, 5\n\t" \
+                     "ori    $3, $3, 0x3fff\n\t" \
+                     "xor    $3, $3, $2\n\t" \
+                     "and    %0, %0, $3\n\t" \
+                     "andi   $2, %1, 0x3fff\n\t" \
+                     "andi   $3, %2, 0x3fff\n\t" \
+                     "dsll32 $3, $3, 5\n\t" \
+                     "or     $2, $2, $3\n\t" \
+                     "or     %0, %0, $2" \
+                     : "+&r"(tex0) \
+                     : "r"(tbp), "r"(cbp) \
+                     : "$2", "$3")
+#else
+#define OP_TEX0_SET_BASES(tex0, tbp, cbp) \
+    ((tex0) = ((tex0) & ~(0x3FFFULL << 37 | 0x3FFF)) | ((u64)(tbp) & 0x3FFF) | ((u64)(cbp) & 0x3FFF) << 37)
 #endif
 
 /* group->tex0 = the 64-bit value v, stored as two words. hi is a scratch variable. */

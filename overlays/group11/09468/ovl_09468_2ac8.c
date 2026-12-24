@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 extern EgoClass g_ego_wot_part_class; /* EgoWotPart */
-extern void EgoWotPart_draw_cb(void *arg0, void *arg1);
+extern void EgoWotPart_draw_cb(void *part, void *context);
 
 void EgoWotPart_init(EgoWotPartInit *m) {
     EgoWotPart *o = m->part;

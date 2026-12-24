@@ -17,7 +17,7 @@ static __inline__ void unlink_task(EgoTask *task)
 
 void draws_sword_light_pulse_task(EgoTaskCall *call)
 {
-    float tmp[4];
+    float value[4];
     LightPulse *pulse = call->context;
 
 retry:
@@ -48,9 +48,9 @@ retry:
         pulse->state = 51;
     case 51:
         {
-            float d = 0.02f;
-            pulse->lightBlend += d;
-            pulse->ambientBlend += d;
+            float step = 0.02f;
+            pulse->lightBlend += step;
+            pulse->ambientBlend += step;
             if (pulse->lightBlend >= 1.0f) {
                 pulse->ambientBlend = 1.0f;
                 pulse->lightBlend = 1.0f;
@@ -70,9 +70,9 @@ retry:
         break;
     case 10000:
         {
-            float d = 0.02f;
-            pulse->lightBlend -= d;
-            pulse->ambientBlend -= d;
+            float step = 0.02f;
+            pulse->lightBlend -= step;
+            pulse->ambientBlend -= step;
             if (pulse->lightBlend <= 0.0f) {
                 pulse->lightBlend = pulse->ambientBlend = 0.0f;
                 unlink_task(call->task);
@@ -82,25 +82,25 @@ retry:
         break;
     }
 
-    sceVu0ScaleVector(tmp, pulse->ambientDelta, pulse->ambientBlend);
-    sceVu0AddVector(tmp, pulse->ambientColor, tmp);
-    Sg_LightSetColor(3, tmp);
+    sceVu0ScaleVector(value, pulse->ambientDelta, pulse->ambientBlend);
+    sceVu0AddVector(value, pulse->ambientColor, value);
+    Sg_LightSetColor(3, value);
 
-    sceVu0ScaleVector(tmp, pulse->light2Delta, pulse->lightBlend);
-    sceVu0AddVector(tmp, pulse->light2Color, tmp);
-    Sg_LightSetColor(2, tmp);
+    sceVu0ScaleVector(value, pulse->light2Delta, pulse->lightBlend);
+    sceVu0AddVector(value, pulse->light2Color, value);
+    Sg_LightSetColor(2, value);
 
-    sceVu0ScaleVector(tmp, pulse->light1Delta, pulse->lightBlend);
-    sceVu0AddVector(tmp, pulse->light1Color, tmp);
-    Sg_LightSetColor(1, tmp);
+    sceVu0ScaleVector(value, pulse->light1Delta, pulse->lightBlend);
+    sceVu0AddVector(value, pulse->light1Color, value);
+    Sg_LightSetColor(1, value);
 
-    sceVu0ScaleVector(tmp, pulse->light0Delta, pulse->lightBlend);
-    sceVu0AddVector(tmp, pulse->light0Color, tmp);
-    Sg_LightSetColor(0, tmp);
+    sceVu0ScaleVector(value, pulse->light0Delta, pulse->lightBlend);
+    sceVu0AddVector(value, pulse->light0Color, value);
+    Sg_LightSetColor(0, value);
 
-    sceVu0InterVector(tmp, pulse->light2EndDir, pulse->light2StartDir, pulse->lightBlend);
-    sceVu0Normalize(tmp, tmp);
-    Sg_LightSetDir(2, tmp);
+    sceVu0InterVector(value, pulse->light2EndDir, pulse->light2StartDir, pulse->lightBlend);
+    sceVu0Normalize(value, value);
+    Sg_LightSetDir(2, value);
 
     pulse->timer--;
 }
