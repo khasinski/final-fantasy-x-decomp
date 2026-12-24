@@ -1,8 +1,11 @@
+/* Effect 09285 (Grenade, Frag Grenade, Pineapple and more thrown items): the caster throws the item in an arc to the
+ * middle of the targets, or to a target with model 4198, where it bursts and deals the damage. This start function
+ * sets the moment of the throw for each caster; the arc task moves the item in 20 frames. Also used by 09694, 09696,
+ * 09697 and 09700 (Sleeping and Dream Powder, Silence Grenade, Smoke Bomb, Petrify Grenade). */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
 #include "vu0.h"
-/* Shared 09285-family effect initializer (732 B, 5 containers). */
 
 typedef unsigned int u128 __attribute__((mode(TI)));
 

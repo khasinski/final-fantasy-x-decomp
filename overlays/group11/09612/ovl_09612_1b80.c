@@ -1,3 +1,7 @@
+/* Effect 09612 (Summon): init of the scene in which the caster of a Summon command appears. It loads three particle
+ * sets and starts two effect scripts, one for the scene and one for the camera. The script lifts the caster from
+ * below the ground on two particle objects, breaks these into pieces, lets the caster go up and then drop to the
+ * ground with a shake and blur. Part of its data is the same as in Hellfire (09607, 09351). */
 #include "effect_script.h"
 #include "particle_part_scene.h"
 #include "p8_particle_setup.h"

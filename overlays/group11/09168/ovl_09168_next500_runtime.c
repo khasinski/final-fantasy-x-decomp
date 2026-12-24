@@ -1,3 +1,7 @@
+/* Effect 09168 (Dispel, Purifying Salt, Mimic2): runs the scene, which is not C code but an Opus program in the
+ * embedded OEF2 archive. The boot function starts the program in the overlay's own pool; the frame callbacks run it
+ * in three phases per frame. The other functions start, run and free the program's particle parts, up to 64 at a
+ * time. */
 #include "ffx/particle_step.h"
 #include "v6_runtime.h"
 #include "part_bindings.h"

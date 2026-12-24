@@ -1,3 +1,7 @@
+/* Effect 09469 (Firaga Fury): the task that drives the scene. It darkens the map, counts how many hits each target
+ * gets and starts them one after the other; each time it chooses a target at random, weighted by the hits still open.
+ * ../09722/ovl_09722_p6_2a88.c starts the particles and sound of a hit with a random size, and
+ * ../09722/ovl_09722_p6_2938.c applies the damage 0.7 seconds later. */
 #define DIRECTOR_TASK ovl_09469_p6_2cf8
 #define STRIKE_TYPE MultiHitStrike
 #define START_STRIKE firaga_fury_hit_start

@@ -1,3 +1,7 @@
+/* Effect 09431 (Total Annihilation): main task of the scene. It halves the light of the battle map, starts the
+ * caster's motions and then three attacks by frame number: lightning bolts from both sides of the caster (40), homing
+ * missiles (102) and two lasers that sweep the ground at the center of the targets (298). Hits are applied by the
+ * last bolt, during the missiles and after the lasers' explosions. It ends with the caster's last motion. */
 /* The sequence starts the child effects, waits for their frame thresholds, fires the lasers at the
  * mean position of the selected targets and ends when the caster has finished its last motion.
  */

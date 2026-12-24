@@ -1,4 +1,8 @@
 /* tu_040 0x1229d0-0x123844: low; ~Sg (config/tu_map.tsv) */
+/* The id map, the triangle mesh of a map with a surface number for each triangle. The file fixes the addresses in a
+ * loaded mesh and makes it the current one; the map loader yi_171EF0.c calls this for each new map. In the drawing
+ * modes 1 to 3 it draws the mesh over the picture for debugging, colored by triangle, surface or shade. It also loads
+ * a map from the host PC by directory and map name, for the test function in sg_11E2C8.c. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/id_map.h"

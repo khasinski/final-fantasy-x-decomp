@@ -1,4 +1,8 @@
 /* tu_298 0x270bb8-0x276e00: medium; pppYanagi (config/tu_map.tsv) */
+/* Draw programs for ppp particle objects: emitters of animated shape sprites (around the object or the camera), a
+ * model with a sine wave on its vertices, a model repeated over a grid, a model simulated with nails, wind and
+ * gravity, rain lines that respawn around the camera, and a model placed at the camera. Their work lives in the data
+ * slots of the object. The start of the file holds GS packet, clipping, random vector and debug print helpers. */
 #include "ffx/model_draw.h"
 #include "ffx/dma_channel.h"
 #include "common.h"

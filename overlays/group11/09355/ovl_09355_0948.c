@@ -1,3 +1,7 @@
+/* Effect 09355 (Self-Destruct): init and main task of the scene. The caster moves along a path to a point 10 units in
+ * front of the first target. There the explosion particle starts and applies the damage; a white flash fills the
+ * screen and the caster is made invisible. The map is dimmed to half brightness meanwhile. The movement along the
+ * path is in ovl_09355_4cf0.c. */
 #include "p8_character_path.h"
 #include "color_track.h"
 #include "p8_effects.h"

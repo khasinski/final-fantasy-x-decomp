@@ -1,3 +1,7 @@
+/* Effect 09140 (Waterga; also Dragon Scale): starts the scene. One particle part and two sounds start at the first
+ * target: part 0 at ground height, or part 1 at the point that is aimed at if the target flies. The map is dimmed to
+ * a third. The task, shared with the underwater version 09141, applies the damage at 0.95 seconds and brings the map
+ * light back at 2 seconds. */
 #include "ego_objects.h"
 #include "ovl_9141_types.h"
 

@@ -1,4 +1,8 @@
 /* tu_213 0x1e4cd0-0x1e7af0: low; ~Ms (config/tu_map.tsv) */
+/* Two groups of battle code. The first is helpers: target lists of a command (linked, per hit, sorted by side), the
+ * queue of death effects for petrified characters, characters leaving and returning for an effect, and the special
+ * actions of Yojimbo and the Magus Sisters. The second is script functions 0x70xx and 0x71xx of battle scripts:
+ * messages, camera requests, waiting, battle rules, and ending a character's action, effect or motion. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"

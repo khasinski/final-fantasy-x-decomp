@@ -1,4 +1,7 @@
 /* tu_162 0x19cfe0-0x19d040: low; unk_19CFE0 (config/tu_map.tsv) */
+/* Short access functions through which the field particles use the animated textures of the background
+ * (rcbgTrxTex.c): find one by number, select its frame, get the frame count, set its GS address. The last function
+ * calls the debug listing of the field particles for the script command FpDispDebug. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

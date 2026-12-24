@@ -1,3 +1,7 @@
+/* Effect 09096 (Threaten): start of the scene; the caster's motion and voice line begin here. If the command will
+ * give the target the Threaten status, a sound plays and threaten_main_task draws the target with a blue glow, shakes
+ * it from side to side and applies the result; otherwise only the result is applied. The wait before the hit depends
+ * on the caster. The underwater version is 09108. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "externs.h"

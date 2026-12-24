@@ -1,4 +1,8 @@
 /* tu_017 0x110cd8-0x111b50: medium; cache (config/tu_map.tsv) */
+/* Cache of loaded character files, up to 100 entries: kind 1 is character data, kind 2 is a motion group. ch_1132B8.c
+ * enters a file when its read starts; entries in use are kept, and when memory runs out mem.c frees the unused entry
+ * with the lowest age. Cache_SweepBG, called every frame by Sg_MainLoop, moves one block at a time to close gaps and
+ * has the characters' pointers corrected. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

@@ -1,3 +1,6 @@
+/* Switches the open message windows to the other language after the English setting was changed in the menu. For each
+ * of the eight windows it picks the native or the international text, measures it again and corrects the window
+ * position and size. Called by TOMenuOpen when the menu closes. */
 /* Switches the open message windows between the native text and the English one. */
 #include "common.h"
 #include "ffx/menu_queue.h"

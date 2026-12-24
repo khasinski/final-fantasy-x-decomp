@@ -1,3 +1,7 @@
+/* Effect 09327 (Nova, Armageddon): has no scene code of its own in C. The scene is an Opus program inside the
+ * effect's OEF2 archive; this boot function resolves the archive, adds a second block of resource data to it and
+ * gives the program to the Opus interpreter with room for 512 units. The other two files are the usual Opus runtime
+ * for overlays: the per-frame calls and 64 particle slots that the program can use. */
 #include "v6_runtime.h"
 
 extern Oef2Hdr D_01B0D5E0;

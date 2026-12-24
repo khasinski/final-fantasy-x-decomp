@@ -1,6 +1,8 @@
+/* Effect 09296 (Death): The dying caster fades out. After 30 frames a particle effect with sound starts at its
+ * position; at the same moment the caster begins to turn transparent and the effect bound to its model is switched
+ * off. When motion and particles are done, the caster is hidden. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-/* 09296 effect initializer (312 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

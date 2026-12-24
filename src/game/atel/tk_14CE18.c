@@ -1,4 +1,8 @@
 /* tu_083 0x14ce18-0x14d610: low; ~Tk (config/tu_map.tsv) */
+/* Rumble (vibration) player with 8 slots and two motor channels per slot. A slot plays either an effect from a rumble
+ * bank, as a list of strengths and times, or a single ramp from one strength to another. Every frame the strongest
+ * value of all enabled slots is stored for each motor, and the event frame sends it to the pad. Event scripts and
+ * battle effects start the rumble. */
 #include "common.h"
 #include "ffx/chr_motion_names.h"
 #include "ffx/atel_rumble.h"

@@ -1,3 +1,7 @@
+/* Effect 09466 (Nova): has no scene code of its own in C. The scene is an Opus program inside the effect's OEF2
+ * archive; this boot function adds a second block of resource data to the archive and starts the program on the Opus
+ * interpreter of the main program. The two runtime files next to it hold the calls for each frame and 64 particle
+ * slots that the program can use. */
 #include "v6_runtime.h"
 
 extern Oef2Hdr g_effect_oef2;

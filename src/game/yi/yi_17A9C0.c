@@ -1,4 +1,8 @@
 /* tu_128 0x17a9c0-0x17db20: low; unk_17A9C0 (config/tu_map.tsv) */
+/* Reads and writes the chunk file format of the maps (version 0x110). The reader is called by the map loader in
+ * yi_171EF0.c and fills the map work with objects, their draw packets, textures, palettes, fog, animations and
+ * texture swap frames. Texture pixels go to the GS, or, from GS block 0x3C00 on, into a buffer in main memory, where
+ * 8-bit images are reordered. The two writers, which save the same chunks to a file, have no caller. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/dma_channel.h"

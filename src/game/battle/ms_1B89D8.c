@@ -1,4 +1,8 @@
 /* tu_187 0x1b89d8-0x1ba7d0: low; ~Ms (config/tu_map.tsv) */
+/* Fills the battle records of all characters when a battle is loaded. Party members and aeons get their values from
+ * the save data, monsters from their monster file. For each of them it also builds the lists of commands, and for the
+ * party the lists of weapons and armor. Other functions read and set the known and disabled commands of a character.
+ * The record lookup by id for the data tables is here too; battle and menu code use it. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

@@ -1,4 +1,8 @@
 /* tu_044 0x126108-0x126768: medium; unk_126108 (config/tu_map.tsv) */
+/* Native functions of the event scripts, table 1 (numbers 0x1000 to 0x1014): thin wrappers that take their arguments
+ * from the script stack and mostly call the math helpers of tk_2D41A8.c. They cover trigonometry, square roots,
+ * conversion between radians and 15-bit or 12-bit angles, and yaw and pitch between two points. The rest of the table
+ * is in tk_126768.c. Native 0x1000 is no math: it fills one of 32 entries of the current script controller. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

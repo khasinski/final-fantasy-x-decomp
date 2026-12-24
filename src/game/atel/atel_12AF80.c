@@ -1,5 +1,8 @@
 /* tu_050 0x12af80-0x12b4f0: low; unk_12AF80 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. They read the yaw, pitch and roll
+ * of an actor or of another worker, and set them after stopping a turn that is running. A new yaw goes to the bound
+ * chr character at once; all three angles also go to a bound map group or map object. The others set the move
+ * acceleration and the interaction half height, and tell whether a message window has shown its text or is closed. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

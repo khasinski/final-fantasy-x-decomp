@@ -1,4 +1,7 @@
 /* tu_104 0x15bbf8-0x15c5a8: low; ~set (config/tu_map.tsv) */
+/* Builds the DMA and GIF packets that upload pictures to GS memory. Two functions make a chain that sends a decoded
+ * movie frame as 16x16 tiles, others write single DMA tags and GS transfer registers, start the GIF channel or cut a
+ * data block into DMA tags. Used by the movie player in movie_str.c and by the texture animation in tex_anim.c. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

@@ -1,3 +1,6 @@
+/* Effect 09231 (Rifle): The whole scene, a chain of steps run by the rcef task system. The caster starts a motion and
+ * fires 20 frames later; the flash at the caster, the hit particle on the first target and the damage come in the
+ * same moment. Then it plays one more motion and returns to its normal one. */
 /* EE Battle-Effect Overlay: group 0x11, file 09231
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B009D8 (1312 bytes, 18 functions)
  */

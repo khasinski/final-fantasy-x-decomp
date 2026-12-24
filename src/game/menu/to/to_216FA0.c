@@ -1,4 +1,8 @@
 /* tu_241 0x216fa0-0x2180a0: low; ~inputSetInputInfoToCurrentFrame (config/tu_map.tsv) */
+/* Message bars and small drawing helpers of the battle screen. The bar at the top shows the name of an action and
+ * system messages: stolen items or gil, first strike, captured monster, learned Overdrive command or mode;
+ * ms_1E08F0.c opens most of them from its message queue. Other functions open message windows for the texts of battle
+ * scripts, collect the digits of damage numbers for to_21D048.c, and draw the Overdrive gauge of a character. */
 #include "common.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"

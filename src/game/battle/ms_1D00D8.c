@@ -1,4 +1,8 @@
 /* tu_198 0x1d00d8-0x1d2170: low; ~Ms (config/tu_map.tsv) */
+/* Carries out a battle command when its turn comes. MsParseCommand, called by MsCommandCueProcess, picks its motions,
+ * camera and effect number and handles escape, party switch, weapon and armor change, summon and dismissal. The rest
+ * exchanges party members, brings in an aeon and later restores the party. It also chooses between the full and the
+ * short aeon effect, the underwater effect and the language versions, and sorts the command menus. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

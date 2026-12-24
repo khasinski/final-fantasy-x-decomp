@@ -1,4 +1,8 @@
 /* tu_223 0x1fa0e8-0x2004d0: low; ~locNameTmpSetLanguage (config/tu_map.tsv) */
+/* Drawing layer of the TO menus and battle windows. It has packers for GS registers and vertices, and draws shapes:
+ * sprites made of several parts, looked up by id in three shape banks. From the shapes it builds window frames,
+ * plates, cursors, pad button displays and the numbers of the overdrive timer and counter. The rest draws scroll
+ * bars, sequencer primitives and the face pictures of characters and aeons. */
 #include "common.h"
 #include "ffx/menu_vram.h"
 #include "ffx/gs_regs.h"

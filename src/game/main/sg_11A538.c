@@ -1,4 +1,8 @@
 /* tu_029 0x11a538-0x11ba20: low; ~Sg (config/tu_map.tsv) */
+/* Start and main loop of the game: Sg_Main sets up the hardware and all modules, then runs one frame after the other.
+ * A frame reads the pads, runs battle, menu, camera, characters and effects, draws map, characters, effects and
+ * menus, and swaps the screen buffers. The file also holds the switches that turn parts of this on and off, the
+ * screen size and double buffer, and the time counters of the frame. */
 #define g_SgEffectMatrix _hdr_g_SgEffectMatrix
 #include "common.h"
 #include "ffx/effect_overlay.h"

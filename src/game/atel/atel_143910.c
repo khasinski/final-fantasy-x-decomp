@@ -1,4 +1,8 @@
 /* tu_076 0x143910-0x143bd0: low; unk_143910 (config/tu_map.tsv) */
+/* Script debugger support: up to four breakpoints per script controller. Setting one saves the opcode at that address
+ * and writes opcode 0x40 there; clearing it writes the saved opcode back. On opcode 0x40 the script interpreter stops
+ * the actor, and for event and menu scripts the whole controller stops running. Nothing outside this file calls these
+ * functions. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"

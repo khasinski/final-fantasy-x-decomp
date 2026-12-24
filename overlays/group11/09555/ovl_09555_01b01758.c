@@ -1,3 +1,7 @@
+/* Effect 09555: summoning scene of the three Magus Sisters. The effect belongs to one of them, the next two character
+ * ids are the others; all start hidden. One script runs the characters and effects, a second one the camera and
+ * sounds. Three models grow at three places, then a glow and a trail follow the weapon of the first target. Then the
+ * sisters replace the models one by one, each with a flash and blur. Effect 09646 uses the same models. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"

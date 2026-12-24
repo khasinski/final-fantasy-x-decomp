@@ -1,7 +1,10 @@
+/* Effect 09161 (Full-Life, underwater; also Mega Phoenix and Final Phoenix): starts the scene once the battle code
+ * lets the effect begin. Every target gets two particle parts: one 90 units above it with the sounds, and 22 frames
+ * later one at the target, which applies the result on its first frame. The next target follows 15 frames later. A
+ * single target has its own sound list, and the map is dimmed to a third. The version for dry land is 09160. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09161 effect initializer (672 B). */
 
 #include "../../types/Ovl09158Obj.h"
 

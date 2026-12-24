@@ -1,3 +1,7 @@
+/* Effect 09396 (Mind Blast): start of the scene, which breaks the picture on the screen into pieces. The scene script
+ * starts particles at two bones of the caster, then copies the shown frame into memory and uses it as the texture of
+ * particle models that are placed in front of the camera, with a white flash and a zoom blur. 40 frames later the
+ * result is applied to all targets. */
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B00B50..0x01B00C58)
  * Load base: 0x01B00000, .text: 0x01B00B50..0x01B00C58 (1 function)
  */

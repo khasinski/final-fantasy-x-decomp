@@ -1,3 +1,8 @@
+/* Effect 09196 (Anima's summoning): task that drives the scene; the code is in
+ * overlays/update_ribbon_battle_scene.inc.c, shared with 09577 (Summon Anima). A model falls from above and rises
+ * again, two copies of a second model appear, then Anima, the caster, becomes visible and the first model hangs on
+ * her. It also sets the state of the camera task. If MsGetAnimaChainOff is set, the motions of the two copies are
+ * skipped. */
 #define UPDATE_SCENE anima_summon_scene_task
 #define SCENE_09196
 #define SYM_actors "g_prop_pair_chrs"

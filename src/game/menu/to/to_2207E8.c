@@ -1,4 +1,8 @@
 /* tu_247 0x2207e8-0x220f30: medium; ~TOMenuOpenPktBuffTmp (config/tu_map.tsv) */
+/* Small access functions for the menu code. One group returns the fixed addresses and sizes of the menu work, packet
+ * and face texture buffers and opens the temporary packet buffer for drawing. The other returns names and help texts
+ * from the text files of the single menu screens, such as items, equipment, status, aeons, config and name entry, and
+ * of key items and commands, in the kana or the kanji version set in the config. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

@@ -1,6 +1,9 @@
+/* Effect 09129 (Blizzara and Antarctic Wind, underwater): sets up the scene. One particle effect appears at the point
+ * where the first target is aimed at, and one of its models is drawn with a turning reflection map by
+ * vu0_env_tri_draw. Frame 20 deals the damage. The picture darkens to half and brightens again after 40 frames. The
+ * land version is 09128. */
 #include "ffx/oef2.h"
 #include "p8_effects.h"
-/* 09129 unique init function (428 B). */
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

@@ -1,3 +1,7 @@
+/* Effect 09392 (Metamorphosis): the whole scene around the caster, driven by an effect script. The party is hidden
+ * and the map dimmed; with a white flash the triangles of a mesh from the effect's archive rise, spin and fade, while
+ * a moving texture covers the caster and slowly disappears. Particles on five bones, an earthquake and changing light
+ * follow. At the end light, map and party are restored. */
 #include "ffx/model_work.h"
 #include "ffx/oef2.h"
 #include "p8_particle_setup.h"

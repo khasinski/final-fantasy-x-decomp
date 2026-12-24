@@ -1,3 +1,7 @@
+/* Effect 09361 (Cross Cleave): the scene task, a state machine run once per frame. It dims the map and plays the
+ * attack motion of the caster, then starts two crossed slash particles with sounds. A direction then turns around the
+ * caster; each target it reaches gets a hit particle and its damage. When all are hit, or after 30 frames, the map
+ * becomes bright again and the scene waits for the motion to end. */
 /* EE Battle-Effect Overlay: group 0x11, file 09361
  * .text: 0x01B02908..0x01B03378 (1 function, 2668B).
  */

@@ -1,6 +1,8 @@
+/* Effect 09220 (Gaze, Black Stare): starts the scene. One particle effect stays on bone 52 of the caster, tilted
+ * toward the first target; 23 frames later a second one starts at that target and applies the damage of all targets.
+ * The caster's motion and a sound sequence start with it, and a shared task waits for motion and particles to end. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-/* 09220 effect initializer (560 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

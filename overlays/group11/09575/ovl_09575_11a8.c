@@ -1,3 +1,7 @@
+/* Effect 09575 (Blaster, Hyper Blaster, the version that can kill at once): init of the scene. It loads the particles
+ * and picks one of two equal timelines by the motion of the caster. At frame 22 a particle and a sound start at the
+ * caster; at frame 32 the damage is applied to the first target, and a hit particle appears there only if the attack
+ * inflicts death. 09574 is the twin for petrification. */
 #include "ffx/oef2.h"
 #include "particle_runtime.h"
 

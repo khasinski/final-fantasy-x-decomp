@@ -1,4 +1,8 @@
 /* tu_154 0x197cf8-0x198860: low; rcbgPSim (config/tu_map.tsv) */
+/* Mass-spring simulation of a model: every vertex is a particle and every edge a spring. Groups of vertices can be
+ * nailed to up to two movable anchors; damping, gravity and wind are optional. Each step writes the particle
+ * positions back into the model. The particle program pppDrawMdlPSim in pppYanagi.c creates and steps it, and
+ * ms_1D8C28.c moves the two anchors in a battle. The gravity passed in is replaced by a fixed vector. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

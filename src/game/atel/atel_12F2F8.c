@@ -1,4 +1,8 @@
 /* tu_059 0x12f2f8-0x12f740: low; unk_12F2F8 (config/tu_map.tsv) */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. Two of them do a whole choice
+ * window in one call: place, text, first and cancel choice, open, wait and return the choice of the player; the Ex
+ * version also applies the window size that was set before. The last one loads a group of the sound effects of the
+ * event and waits until the transfer is done. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

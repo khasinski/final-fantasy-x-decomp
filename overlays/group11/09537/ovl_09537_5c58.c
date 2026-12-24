@@ -1,3 +1,7 @@
+/* Effect 09537 (Fire Fury): the scene task, run every frame by the Ego task queue. It deals the hits out to the
+ * targets at random, weighted by the hits each one takes, and starts them one after the other. Every hit is a series
+ * of four fire bursts around the target within half a second (ovl_09537_57d8.c); the third one applies the damage.
+ * With the last hit the caster plays its end motion. */
 #include "fire_fury.h"
 #include "ego_tgts.h"
 #include "ovl_resident.h"

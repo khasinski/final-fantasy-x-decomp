@@ -1,4 +1,8 @@
 /* tu_152 0x195378-0x197cd8: medium; rcbgGuide (config/tu_map.tsv) */
+/* The guide map drawn over the field. Its model comes from the map data or is built from the triangles of the map's
+ * ID data; each frame it draws grid, model, actor markers and the player's arrow, and fades in and out. On some maps
+ * it shows only the cells of a 64 x 64 grid, kept in the save data, that the player has been near. The first part
+ * holds functions of the background models: build, scale, alpha and draw. */
 #include "ffx/model_draw.h"
 #include "ffx/guide_actor.h"
 #include "common.h"
@@ -317,6 +321,7 @@ void rcbgGuideFini(void *p) {
 void func_00195BE8(void) {
 }
 
+/* Uses the model that is passed in; only without one the guide makes its model from an id. */
 void rcbgGuideSetModelFromIdMap(struct RcbgGuide *g, void *item) {
     if (g->model != 0) {
         rcbgModelDelete(g->model);

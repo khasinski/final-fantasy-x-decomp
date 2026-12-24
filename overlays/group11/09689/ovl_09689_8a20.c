@@ -1,3 +1,7 @@
+/* Effect 09689 (Death): the scene task of a monster's death, run every tick by the Ego task queue. The monster is
+ * five characters: the first plays its last motions while particle bursts go off at it; the other four shake, throw
+ * out sprites, sink together and fade away. The scene opens with a white flash and a sound, and ends with a blast
+ * particle and a fade-out of the screen. */
 #include "death_scene.h"
 
 #include "ovl_resident.h"

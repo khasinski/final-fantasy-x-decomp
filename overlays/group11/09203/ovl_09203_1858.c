@@ -1,3 +1,7 @@
+/* Effect 09203: The user of the effect disappears. It starts a motion; after 15 frames a particle effect and a sound
+ * begin at its body and it starts to move steadily along its own direction, and 5 frames later it fades to
+ * transparent. When the motion is over the character is hidden and the effect ends. No named command uses this
+ * effect. */
 #include "ego_init.h"
 #include "ovl_resident.h"
 

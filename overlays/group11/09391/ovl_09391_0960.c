@@ -1,8 +1,11 @@
+/* Effect 09391 (Drain Fury): init of the scene. For every hit in the random target list of the command it starts one
+ * beam that flies from that target to the caster, 25 frames after the previous one; the flight itself is the code of
+ * Drain in 09176. The caster's motion waits for the last beam and the map is dimmed until the beams are done. Also
+ * used by 09535 (Osmose Fury). */
 #include "beam_projectile.h"
 #include "p8_effects.h"
 #include "p8_motion.h"
 #include "externs.h"
-/* Shared 09391/09535 effect init (564 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

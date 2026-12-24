@@ -1,3 +1,7 @@
+/* Effect 09216 (Breath): the whole scene of a breath that sweeps over the targets. A particle stream follows bone 21
+ * of the caster for 80 frames. A target gets its hit particles and its damage when the direction of that bone passes
+ * over it, so the targets are hit one after the other. The effect ends when the caster's motion and the particles are
+ * finished. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"

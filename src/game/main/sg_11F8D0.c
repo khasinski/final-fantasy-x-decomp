@@ -1,4 +1,8 @@
 /* tu_036 0x11f8d0-0x11fc58: low; ~Sg (config/tu_map.tsv) */
+/* Control of the screen captures in debug mode. A capture is requested by a pad button in sg_1194E0.c, or by the
+ * debug script functions c004 and c005; the latter captures every frame. Sg_Capture, called at the end of each frame
+ * by the main loop, builds the file name from user name, capture number and time and lets sg_11EE40.c write the
+ * picture. The debug display can be hidden for it. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

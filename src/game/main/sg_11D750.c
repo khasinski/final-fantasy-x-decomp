@@ -1,4 +1,8 @@
 /* tu_032 0x11d750-0x11e2c8: low; ~Sg (config/tu_map.tsv) */
+/* Builds GS packets for simple drawing: one starts a packet, adds registers one by one (primitive, color, frame, Z
+ * buffer, scissor, offset, test, blending, vertex) and sends it to the GIF by DMA at the end. The screen filters in
+ * sg_117D78.c, the clear in ch_10D0A0.c and the debug lines in sg_11E2C8.c use it. Texture coordinates and texture
+ * flush are in sg_11E2C8.c. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"

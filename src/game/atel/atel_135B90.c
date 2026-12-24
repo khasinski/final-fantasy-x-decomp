@@ -1,4 +1,8 @@
 /* tu_062 0x135b90-0x135e88: low; ~Atel (config/tu_map.tsv) */
+/* Callback queues of the Atel module: two queues with room for 15 named steps each. A step runs once per call until
+ * it returns nonzero, then the next one moves to the front. The end of a battle puts its steps for music, sounds, map
+ * and characters into queue 0, and equipment menus use it to refresh the equipment; AtelExecCtrlEvent and
+ * AtelExecMenuCtrl run it. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

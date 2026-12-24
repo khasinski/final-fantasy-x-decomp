@@ -1,4 +1,8 @@
 /* tu_337 0x2d3d68-0x2d41a8: low; ~Tk (config/tu_map.tsv) */
+/* Frame timing. VsyncHandler, the vertical blank interrupt handler, counts the blanks and wakes the three threads of
+ * tk_2D1D68.c; the first one reads the pads. TkSyncV waits until a given number of blanks has passed since its last
+ * call, then resets the counter and sets the flags that let the sound updates run once more. Sg_MainLoop calls it
+ * with 2 at the end of each frame. */
 /* DEBT(NAME): module and names guessed: pad module (ports/slots) (see w10.h). */
 #include "common.h"
 #include "ffx/op_trail.h"

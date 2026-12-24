@@ -1,3 +1,6 @@
+/* Effect 09376 (Thunder 603B): the scene task, run once per frame. It takes the hits of the command in random order
+ * and handles them one after another: apply the damage, start one lightning particle at the target and play the
+ * sound. After the last hit the task ends. */
 /* EE Battle-Effect Overlay: group 0x11, file 09376
  * .text: 0x01B0F228..0x01B0F558 (1 function).
  */

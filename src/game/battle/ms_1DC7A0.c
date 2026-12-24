@@ -1,4 +1,8 @@
 /* tu_205 0x1dc7a0-0x1dd7b8: low; ~Ms (config/tu_map.tsv) */
+/* Rewards of a battle and contents of treasure boxes, both collected in btlgetdata. For a defeated enemy it adds AP,
+ * gil and item drops, or the bribe item, and rolls a new weapon or armor with random owner, slots and abilities. For
+ * the field it reads the treasure table from disc and turns an entry into gil, an item, a key item or a piece of
+ * equipment. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

@@ -1,4 +1,8 @@
 /* tu_137 0x18b680-0x18d0f8: low; unk_18B680 (config/tu_map.tsv) */
+/* Color changes of the 72 map palettes. While the palette flag is set, yiRender_draw calls this file in every pass to
+ * make changed copies of the palettes: mode 4 shifts them in HSV, mode 8 multiplies and adds in YIQ. Another function
+ * changes the original palettes for good, for the opu script command that colors the map. The rest are helpers on VU0
+ * or in C (RGB to HSL and HSV, HSV to RGB, gamma, contrast, blue tint) that no running code uses. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

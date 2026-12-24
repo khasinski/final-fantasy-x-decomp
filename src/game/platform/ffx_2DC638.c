@@ -1,4 +1,6 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
+/* Resets VU1 through the VU0 control register FBRST. Sg_MainInit calls it once at program start, after the resets of
+ * VIF0 and VU0. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

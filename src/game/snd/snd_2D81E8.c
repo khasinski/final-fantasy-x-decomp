@@ -1,4 +1,8 @@
 /* tu_343 0x2d81e8-0x2d8780: low; ~Snd (config/tu_map.tsv) */
+/* Music control of the game, on top of the music functions of the sqs driver interface: start, crossfade, fade out,
+ * stop, volume, tempo and pitch. Starting a song first waits until its data is loaded and registers it as the current
+ * music. More functions set volume and pan of the voice stream and the pitch of sound effects. Event scripts, menus
+ * and the battle call them. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

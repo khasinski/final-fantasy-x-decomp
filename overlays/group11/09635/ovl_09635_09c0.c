@@ -1,3 +1,7 @@
+/* Effect 09635 (Hellbiter): waits until the effect data and the extra model 0x10AF are loaded, then starts the scene.
+ * The scene is shared with 09393, the other Hellbiter: up to three copies of the model, one for each target, strike
+ * their target twice, first only with a hit motion, then with the damage. This version darkens the screen before the
+ * strikes and brightens it again, but has no caster motion and no shake. */
 /* EE Battle-Effect Overlay: group 0x11, file 09635 (unique 0x01B009C0)
  * Load base: 0x01B00000, .text: 0x01B009C0..0x01B00A70 (1 function)
  */

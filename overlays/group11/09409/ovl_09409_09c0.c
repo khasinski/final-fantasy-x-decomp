@@ -1,5 +1,7 @@
+/* Effect 09409 (Pharaoh's Curse, Calamity and Curse under water): starts one particle effect with its sound at the
+ * first target, a little above its attach point 6 and turned as the target is. The result of the command is applied
+ * to all targets on frame 40, and the effect ends when the particles are finished. On land these commands use 09382. */
 #include "p8_particle_setup.h"
-/* Overlay 09409 effect initializer (300 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

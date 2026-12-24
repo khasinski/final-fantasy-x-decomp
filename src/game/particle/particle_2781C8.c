@@ -1,5 +1,8 @@
 /* tu_300 0x2781c8-0x278c40: medium; unk_2781C8 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle callbacks that place point lights in the scene. The light is put at the position of the particle, at every
+ * vertex of a model, or at every vertex of a vertex group; two variants also scale the vertices. Color comes from the
+ * particle, radius and attenuation from the key. pppFpLoop resets the light count before the field particles run, and
+ * pppFpPointLightProc then makes room for more lights and switches off the unused ones. */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_prog_ext.h"

@@ -1,3 +1,7 @@
+/* Effect 09227 (Swallow): Per-frame update of the scene. It draws two particles between two bones of the caster,
+ * plays the sounds and ends the effect at frame 0x183. Meanwhile ovl_09227_09a8.c pulls the first target to the
+ * caster, spinning faster and faster, and then makes it invisible. The counterpart is Regurgitate (09228), which uses
+ * the same two bones and shows the target again. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09227

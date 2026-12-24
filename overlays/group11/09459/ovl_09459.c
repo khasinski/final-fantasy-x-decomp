@@ -1,3 +1,7 @@
+/* Effect 09459 (Fire Breath): the whole scene, a chain of tasks on the rcef system of the main program. The caster
+ * breathes in and out, then a stream of fire flies from bone 11 of the caster to each target in turn, starting with
+ * the last one of the target list, and leaves smoke and ember puffs behind. When a stream arrives, it plays the hit
+ * sound, applies the damage to that target and starts the hit particles. */
 /* EE Battle-Effect Overlay: group 0x11, file 09459
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B011A8 (26 functions)
  */

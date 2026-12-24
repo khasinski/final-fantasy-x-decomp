@@ -1,4 +1,8 @@
 /* tu_185 0x1b63b8-0x1b72f0: low; ~Ms (config/tu_map.tsv) */
+/* Size, position and direction of a battle character by its id. It returns height and width, the points at the feet,
+ * centre and top of the model (with a shift for flying or underwater characters), and sets position, gravity,
+ * direction and the turn towards a target. It also answers whether a character is dead, poisoned, petrified or a
+ * zombie, and projects the place of the enemy overdrive bar for to_21D048.c. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"

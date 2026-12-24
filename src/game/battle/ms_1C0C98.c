@@ -1,4 +1,8 @@
 /* tu_193 0x1c0c98-0x1c5e90: low; ~Ms (config/tu_map.tsv) */
+/* Damage calculation of the battle. When a command starts, MsCommandCueProcess calls this file to check MP and
+ * overdrive cost, settle the real targets (guards, Reflect, random hits) and compute every hit in advance: damage
+ * formula, elements, critical hits, status changes, steal, bribe and drain. The results wait in the damage slots of
+ * each target until ms_1C5E90.c applies them. It also looks up command data and starts counterattacks. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

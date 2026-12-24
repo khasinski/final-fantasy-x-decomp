@@ -1,3 +1,7 @@
+/* Effect 09381 (Confuse, Chaos, Shremedy): whole scene as steps of the resident RCEF task system. When textures and
+ * sounds are loaded and the caster's motion is ready, the picture is darkened and one particle with a sound starts on
+ * the first target. After 30 frames the result of the command is applied to that target; when the particle has ended,
+ * the picture gets bright again. Also used by 09408, the version under water. */
 /* EE Battle-Effect Overlay: group 0x11, file 09381 (group_index 337) & file 09408 (group_index 364)
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B00858 (928 bytes, 17 functions)
  */

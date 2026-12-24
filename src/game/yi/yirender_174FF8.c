@@ -1,4 +1,8 @@
 /* tu_124 0x174ff8-0x178648: low; ~yiRender (config/tu_map.tsv) */
+/* Renderer of the 3D map. It keeps the work area of the map, sets up its fog, matrix and GS packets, and draws it in
+ * two passes, each with the unsorted objects of type 1 first, then the others, frustum culled and sorted from far to
+ * near. A pass is a DMA chain with the VU1 program, palettes and object packets, sent through the MFIFO of Sg. yiDisp
+ * and yiDisp2 call it for one pass each. The palette setters at the top serve the opu and Atel scripts. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

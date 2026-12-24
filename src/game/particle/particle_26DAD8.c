@@ -1,4 +1,8 @@
 /* tu_294 0x26dad8-0x26f218: low; unk_26DAD8 (config/tu_map.tsv) */
+/* Particle callbacks that copy a vector from another object, create child objects or add random values. A child is
+ * created at a set interval, at the position of the object or at a random point of a sphere around it, moving
+ * outward. The random callbacks add a part of the key value to a field: Rand between minus and plus the value, RandUp
+ * from zero up, RandDown from zero down. They exist for one float, byte, short or int and for three floats or ints. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_abm_ext.h"

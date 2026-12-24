@@ -1,3 +1,7 @@
+/* Effect 09573 (Death): the caster itself dies and fades away. RCEF tasks play its last motions, darken the screen
+ * and draw a copy of its model, while particles appear around it more and more often. After 150 frames a burst starts
+ * at its feet, then the copy fades out within 130 frames. At the end the damage of the command is applied to the
+ * caster and it stays invisible. */
 /* EE Battle-Effect Overlay: group 0x11, file 09573
  * Load base: 0x01B00000, .text: 0x01B006C0..0x01B01130 (25 functions)
  */

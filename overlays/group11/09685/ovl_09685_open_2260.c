@@ -1,3 +1,7 @@
+/* Effect 09685: windows and a ball trail for a ball minigame, driven by Atel effect flags. While flag 9 is set, flags
+ * 0 to 8 open and close nine window particles that stay fixed in front of the camera; a window that closes plays a
+ * closing particle, but not when flag 10 closes all of them. While flag 11 is set, a particle trail follows the ball.
+ * Flag 12 ends the effect, flag 13 ends it when the minigame is failed. No battle command uses this effect. */
 /* EE Battle-Effect Overlay: group 0x11, file 09685
  * .text: 0x01B02260..0x01B02458 (2 functions).
  */

@@ -1,5 +1,8 @@
 /* tu_311 0x28d740-0x28fdd8: low; unk_28D740 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Extended versions of the particle draw callbacks in particle_26CCE0.c. One group builds the matrices, some with an
+ * extra matrix that moves only the depth. The next draws models with more flags, a scrolling texture, or a palette
+ * that fades between two colors. The last draws animated 2D shapes, one per object or as a trail of copies along the
+ * recorded path. Called by the particle runner through the program tables of the effects. */
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"

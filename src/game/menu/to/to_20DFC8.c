@@ -1,4 +1,7 @@
 /* tu_234 0x20dfc8-0x20e248: low; ~TOSeqGetRect (config/tu_map.tsv) */
+/* Reads layout values by name from the scene data of the menu and battle windows: a rectangle, a point, a color or a
+ * single number. A name that is not found gives zeros. The TO code fills its layout variables with them at boot and
+ * after a language change, and the TK menus read positions with them while they draw. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

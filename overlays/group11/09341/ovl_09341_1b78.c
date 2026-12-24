@@ -1,4 +1,7 @@
-/* PAL 0x01B01B78, container 09341. Effect state dispatcher. */
+/* Effect 09341: an actor of an event scene (actor 0x14 of the field script) dissolves. This task hides its model and
+ * draws a lit copy in its place, flashes the screen white and plays the actor's motions. Two particle parts start one
+ * after the other, and with the second one the copy fades out over 120 frames. The copy is the class EgoChrOvr, drawn
+ * in ovl_09341_2b28.c. */
 #include "ego_chr_ovr.h"
 #include "ego_chr_mat2.h"
 #include "ego_init.h"

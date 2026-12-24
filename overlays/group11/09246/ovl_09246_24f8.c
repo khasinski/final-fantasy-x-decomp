@@ -1,4 +1,7 @@
-/* PAL 0x01B024F8. Seven-state target effect, including per-target direction tests and instance creation. */
+/* Effect 09246 (Tail): a sweeping attack all around the caster. The scene task plays the attack motion and its
+ * particles, then turns a direction around the caster by 22.5 degrees per frame. Each target gets its impact
+ * particles and its damage when this direction passes it, so the order of the hits depends on where the targets
+ * stand. When all are hit and the motion is over, the task ends itself. */
 #include "ffx/oef2.h"
 #include "ego_tgts.h"
 #include "ovl_resident.h"

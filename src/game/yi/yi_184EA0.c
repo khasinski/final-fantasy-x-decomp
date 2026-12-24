@@ -1,4 +1,8 @@
 /* tu_133 0x184ea0-0x187260: low; ~yiPacketConvToOMD (config/tu_map.tsv) */
+/* Gives an OMD piece of the map, made by yi_180B70.c, a texture of its own: it draws the piece from above into a
+ * frame buffer area and then maps that picture onto the piece by its X and Z positions, with all vertex colors set to
+ * 0x80. Earthquake (09342), for example, uses it. The file also holds the debug window for fog color, limit, near and
+ * far, and the 8x16 font of the debug text and the movie code. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/model_work.h"

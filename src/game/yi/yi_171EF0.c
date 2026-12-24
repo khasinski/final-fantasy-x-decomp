@@ -1,4 +1,8 @@
 /* tu_123 0x171ef0-0x174ff8: low; ~yi (config/tu_map.tsv) */
+/* The interface of the map renderer to the other modules, all on the one work g_YiRenderWork. It reads the texture
+ * and object files of a field or battle map from CD, at once or in the background, and hands their sections to the
+ * map, guide map and particle code. The main loop calls it every frame to animate and draw the map. The rest gets and
+ * sets fog, colors, matrices, objects and the ripple screen effect for scripts and effects. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

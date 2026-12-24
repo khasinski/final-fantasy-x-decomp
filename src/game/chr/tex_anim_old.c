@@ -1,4 +1,8 @@
 /* tu_107 0x161aa0-0x162618: high; tex_anim_old (config/tu_map.tsv) */
+/* Texture animation of characters for files of version 0; tex_anim.c calls these functions and has the newer variant.
+ * Each channel shows one image on a part of the character's texture: keys with a duration, a fixed key, keys played
+ * after a random pause, or a scrolling image. Scrolled images are copied into the texture in memory, all others are
+ * added to the upload packet. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"

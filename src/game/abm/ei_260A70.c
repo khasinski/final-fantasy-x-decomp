@@ -1,4 +1,8 @@
 /* tu_284 0x260a70-0x265f78: low; ~ei (config/tu_map.tsv) */
+/* Main file of the Sphere Grid screen: start, per-frame update and draw, called by the ability map task of the menu
+ * (tk_249928.c). The update runs the current state: free cursor, choosing a move or sphere target, moving, warping,
+ * changing a node; plus zoom, tilt and the command, item and quit menus. It also builds the grid of a new save, and
+ * ends with small functions that read the overdrive tables of Auron and Tidus. */
 #include "common.h"
 #include "ffx/menu_sound.h"
 #include "ffx/particle_slot.h"

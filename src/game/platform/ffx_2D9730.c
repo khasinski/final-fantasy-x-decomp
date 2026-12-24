@@ -1,4 +1,8 @@
 /* tu_347 0x2d9730-0x2dba00: low; libgraph (config/tu_map.tsv) */
+/* Global settings of the program: debug mode, language, video mode and the Asia flag, each with get and set
+ * functions, the PC flag, which can only be read here, and a fixed default event mode. Debug mode can be changed only
+ * while the PC flag is set. Setting the video mode also sets the cycle mode of the sound driver, and Sg_MainInit
+ * picks the display mode from it. The atel, battle, movie, sound and tk modules read these settings. */
 #include "common.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"

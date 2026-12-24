@@ -1,3 +1,7 @@
+/* Effect 09139 (Thundaga, underwater; also Lightning Marble and Thundaja): start function and task of the scene. The
+ * first particle part and two sounds start at the first target and the map is dimmed to a third. At 1.35 seconds the
+ * task starts a second part together with the damage, at 1.9 a third part 50 units above the target, and at 2 seconds
+ * it brings the map light back. The version for dry land is 09138. */
 #include "ego_init.h"
 
 #include "ovl_resident.h"

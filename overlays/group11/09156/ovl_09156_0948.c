@@ -1,7 +1,10 @@
+/* Effect 09156 (Curaga; also X-Potion, Mega-Potion, Ultra Potion, Al Bhed Potion and Healing Water): starts the scene
+ * once the battle code lets the effect begin. Every target gets a particle part and a sound list, each target 15
+ * frames after the one before, and its own result at particle frame 18. The map is dimmed to a third and comes back
+ * after the last target has started. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09156 effect initializer (520 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

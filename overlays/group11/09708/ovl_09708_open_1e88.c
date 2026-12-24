@@ -1,3 +1,6 @@
+/* Effect 09708: water effects around Tidus and Yuna, at the fixed height of the water surface. While Atel effect flag
+ * 0 is set, a timeline draws ripples around Yuna, then effects at the legs of Tidus, and then lights and ripples
+ * around both. Flag 2 plays the dive effect at Tidus, flag 1 ends everything. No battle command uses this effect. */
 #include "common.h"
 
 #include "ovl_resident.h"

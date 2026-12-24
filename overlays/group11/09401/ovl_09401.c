@@ -1,3 +1,7 @@
+/* Effect 09401 (10000 Needles 4032, and 99999 Needles): the stronger version of 09400. After a particle effect on the
+ * caster, needles fly to the first target, four per frame for 180 frames; about half of them end there with a hit
+ * animation, the others fly on. The target plays its hit motion nine times, 20 frames apart, before the damage is
+ * applied. rcef_ovl_init starts it as a sequence of rcef tasks. */
 /* EE Battle-Effect Overlay: group 0x11, file 09401
  * Load base: 0x01B00000, .text: 0x01B00418..0x01B00E30 (24 functions)
  *

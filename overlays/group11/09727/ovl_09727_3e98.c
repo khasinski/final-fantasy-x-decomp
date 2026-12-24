@@ -1,3 +1,6 @@
+/* Effect 09727 (Rolling Thunder, Lightning Bolt, Thunderblast, Lightning Gem, underwater): Starts one hit on a
+ * target: a particle at a slightly random position, its sound, and a task that adds a second particle and deals the
+ * damage after 1 second. Unlike 09726 it treats all targets as flying. The scene task in 09726 calls it once per hit. */
 #include "../09726/multi_hit_burst.h"
 #include "ovl_resident.h"
 

@@ -1,3 +1,7 @@
+/* Effect 09605: one looping particle part at a fixed point of the map, for an event scene; the log strings call it
+ * "s1_flash". It gets a fixed color every frame and starts again whenever it ends. The event script drives it with
+ * two effect flags: flag 0 shows the part, flag 1 removes it and ends the effect. The update function that reads the
+ * flags is in ovl_09605_scene_b.c. */
 #include "ffx/particle_step.h"
 /* EE battle-effect overlay 09605: byte-exact C.
  * .text 0x01B006F0..0x01B00A70.

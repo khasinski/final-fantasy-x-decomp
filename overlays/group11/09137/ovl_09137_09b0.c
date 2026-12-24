@@ -1,6 +1,9 @@
+/* Effect 09137 (Blizzaga, underwater; also Arctic Wind): starts the scene once the battle code lets the effect begin.
+ * One particle part starts at the first target, with its sounds; its ice model is drawn with an environment map by
+ * vu0_env_tri_draw. The damage comes at particle frame 18, while the map is dimmed with a blue tint. The version for
+ * dry land, 09136, has separate parts for targets on the ground and in the air. */
 #include "ffx/oef2.h"
 #include "p8_effects.h"
-/* 09137 unique init function (448 B). */
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

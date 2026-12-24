@@ -1,4 +1,8 @@
 /* tu_216 0x1ef4e8-0x1ef910: low; unk_1EF4E8 (config/tu_map.tsv) */
+/* ATEL script functions of the battle group (0x70xx and 0x71xx) that wait for the normal, hit and petrification
+ * effects of a character, or return how many normal or hit effects are running; ms_1CCC10.c counts these down. Others
+ * update or clear the visible status effects, send a signal to an effect, show the Shield or Sentinel effect, and set
+ * other magic effects for a command. At the end are a debug print and the build date string. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/battle_ui_ext.h"

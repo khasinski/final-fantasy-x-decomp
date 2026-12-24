@@ -1,3 +1,7 @@
+/* Effect 09141 (Waterga, underwater; also Dragon Scale): starts the scene, called at the end of the init function.
+ * One particle part and two sounds start at the point of the first target that is aimed at, and the map is dimmed to
+ * a third. The task, shared with the dry land version 09140, applies the damage at 0.95 seconds and brings the map
+ * light back at 2 seconds. */
 /* EE Battle-Effect Overlay: group 0x11, file 09141
  * .text: 0x01B01778..0x01B019E4 (1 function, 620B).
  */

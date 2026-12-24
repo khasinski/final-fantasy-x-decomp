@@ -1,7 +1,10 @@
+/* Effect 09725 (Icefall, Winter Storm, Krysta, Ice Gem, underwater): Init of the scene. It starts one particle with
+ * sound per hit, 45 frames apart, on the target of that hit; the particle deals the damage itself. Unlike 09724 it
+ * uses the same particle for all targets. The scene turns dark and bluish until the last hit, and a task shared with
+ * 09136 updates the particles every frame. */
 #include "ffx/oef2.h"
 #include "p8_hit_effect.h"
 #include "ovl_resident.h"
-/* 09725 unique init function (632 B). */
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

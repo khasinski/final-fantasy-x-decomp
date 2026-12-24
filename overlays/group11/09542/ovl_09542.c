@@ -1,3 +1,6 @@
+/* Effect 09542: two particle effects of an event scene, at two fixed places close to each other. The log strings call
+ * them s1_hamon (ripple) and s1_nokezori (bending backwards). Both start at frame 60 of a timed list. The list runs
+ * while effect flag 0 of the event script is set; flag 1 ends the effect. */
 /* EE Battle-Effect Overlay: group 0x11, file 09542
  * Load base: 0x01B00000, .text: 0x01B008D0..0x01B016B4
  *

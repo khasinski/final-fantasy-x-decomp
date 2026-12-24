@@ -1,4 +1,8 @@
 /* tu_127 0x17a1b8-0x17a9c0: low; unk_17A1B8 (config/tu_map.tsv) */
+/* Small helpers of the map code: string functions, an 8x8 ASCII font for the debug text printer of yi_1787E8.c, and
+ * debug functions. The path splitter is used when a map is loaded from files by name, the lower case function by the
+ * RSD model reader. The debug functions, which dump the VU1 data and program memory to the console and draw a 512x416
+ * picture as a small sprite, have no caller. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"

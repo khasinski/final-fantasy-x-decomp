@@ -1,4 +1,8 @@
 /* tu_131 0x180618-0x180b70: low; unk_180618 (config/tu_map.tsv) */
+/* Reads map files from the host PC (host0:) instead of the CD, for development. An index file, one for each of two
+ * groups, gives the name of a map file by its number, and that file is then read whole into memory. Its only user, a
+ * loader in yi_171EF0.c, has no caller. Two unused image helpers at the start count the references to each image and
+ * limit the palette alpha to 0x7F. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

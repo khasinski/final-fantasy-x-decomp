@@ -1,3 +1,7 @@
+/* Effect 09656 (Hellfire, second version of 09607): init that loads textures and sounds. The scene is started by
+ * overlays/particle_scene_start.inc.c and runs on two scripts. The picture gets darker; a piece of the battle ground
+ * is made into a slab that follows bone 17 of the caster, flies to a point above the targets and breaks into 18
+ * parts. A white flash follows, then three bursts appear on each target, and the last one deals the damage. */
 #include "common.h"
 
 #include "ovl_resident.h"

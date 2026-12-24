@@ -1,6 +1,9 @@
+/* Effect 09616 (Mighty Guard): init of the scene, also used by Mighty Wall and the Mighty G commands. For each
+ * target, 15 frames after the one before, it starts one particle effect with a sound; after 20 frames the particle
+ * applies the result of the command to that target. If the caster is in the party, every particle also makes the pad
+ * vibrate. The effect ends when all particles are done. */
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* 09616 effect initializer (464 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

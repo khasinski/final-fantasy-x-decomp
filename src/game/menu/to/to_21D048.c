@@ -1,4 +1,8 @@
 /* tu_244 0x21d048-0x21f9a8: low; ~TOBtlMakeStatusBuff (config/tu_map.tsv) */
+/* Target selection of the battle menu, with some gauges and values. From the targeting flags of the command and the
+ * state of each character it builds the groups that can be chosen and moves the target cursor with the pad; on a
+ * change of side it picks the target by direction and distance. It also saves and restores the menu cursor positions
+ * per character, and draws the enemy Overdrive gauges, the damage numbers and the HP, MP and Overdrive plate. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

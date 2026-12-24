@@ -1,4 +1,8 @@
 /* tu_282 0x258140-0x25aeb0: low; ~ei (config/tu_map.tsv) */
+/* Data side of the Sphere Grid screen. It loads the map of nodes and links and the textures for the grid type in the
+ * save, and copies activated nodes, links and positions from and to the save. It finds the S.Lv cost of the nodes a
+ * character can reach and the path to one, uses a sphere on a node, and builds the curves of the links and the places
+ * of the name tags. It also sums the activated nodes into each character's stat bonuses and commands. */
 #include "common.h"
 #include "ffx/oef2_range.h"
 #include "abm_vu0.h"

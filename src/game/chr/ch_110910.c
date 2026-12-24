@@ -1,4 +1,8 @@
 /* tu_016 0x110910-0x110cd8: low; ~Ch (config/tu_map.tsv) */
+/* Small set and get functions for the fields of a character object (Chr), last part after ch_1106A8.c. Body radius,
+ * battle camera radius, camera height and fixed height fall back to the value of the model data when the argument is
+ * negative. Others set motion blend frames, battle number, effect level and switches such as cloth and calculate-
+ * while-hidden, or hide, fade and give the vertex and normal data of a single model part. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

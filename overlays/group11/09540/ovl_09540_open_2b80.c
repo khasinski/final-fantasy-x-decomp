@@ -1,5 +1,8 @@
+/* Effect 09540 (the port of Kilika): sets up and updates an event effect that no battle command uses. Three timelines run together at
+ * fixed places: 23 puffs of smoke (smk_vib in the log texts), one large and eight falling clouds of smoke, and last
+ * five splashes and two water ripples. The event script starts them with effect flag 0 and ends them with flag 1. The
+ * callbacks of the parts are in the other files of this directory. */
 #include "p8_particle_setup.h"
-/* 09540: the port of Kilika. Start and one step of the effect: three scenes run while effect flag 0 is set, flag 1 ends it. */
 #include "particle_runtime.h"
 #include "timed_effect.h"
 

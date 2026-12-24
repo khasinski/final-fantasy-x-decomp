@@ -1,6 +1,8 @@
+/* Effect 09427: starts a single particle effect at the world origin and ends when it is over. The scene script has
+ * only two instructions, a call of ice_crack_start_cb and a stop. The camera, target and sound instructions in the
+ * other files of this directory belong to the shared effect script interpreter. No battle command uses it. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
-/* 09427 effect initializer (176 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

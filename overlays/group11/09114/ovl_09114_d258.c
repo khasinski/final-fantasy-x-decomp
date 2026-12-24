@@ -1,3 +1,7 @@
+/* Effect 09114: the task that directs a summon scene, started by ixion_summon_init and run every frame by
+ * ixion_summon_update. It plays the motions of the first target and of the caster, who is hidden at the start, and
+ * adds particles, sounds, flashes, blur, pad vibration and an arc at the target's weapon. After the opening shot it
+ * switches the camera by writing the state of the camera task in ovl_09114_b778.c. The scene deals no damage. */
 #include "ffx/oef2.h"
 #include "vu0.h"
 #include "../../directional_sprite_emitter.h"

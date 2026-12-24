@@ -1,4 +1,8 @@
 /* tu_035 0x11ee40-0x11f8d0: low; ~Sg (config/tu_map.tsv) */
+/* Files on the host PC and screen captures, both for development. The read functions load a whole file into new
+ * memory or a part of it into a buffer; the character debug code, the map loader of sg_1229D0.c and the symbol loader
+ * in chr_119F30.c use them. The capture reads the frame buffer back from the GS and writes it as a BMP of 512x416; a
+ * second version, without a caller, writes the Z buffer. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"

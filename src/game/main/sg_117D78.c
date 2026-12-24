@@ -1,4 +1,8 @@
 /* tu_025 0x117d78-0x1194e0: low; ~Sg (config/tu_map.tsv) */
+/* Full-screen effects and frame setup of the main loop (sg_11A538.c). Sg_DrawFilter draws the active effects: flash,
+ * fade to or from black or white, a color blended over the picture or subtracted from it, blur with the last picture,
+ * and a blur behind a chosen depth. The Acc functions keep a copy of the picture in a second buffer and blend it in.
+ * The rest sets the GS frame, scissor and clear at the start of each frame and for each screen. */
 #define g_SgAccClearMode _hdr_g_SgAccClearMode
 #define g_SgAccClearR _hdr_g_SgAccClearR
 #define g_SgAccClearG _hdr_g_SgAccClearG

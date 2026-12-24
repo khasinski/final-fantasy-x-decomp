@@ -1,3 +1,7 @@
+/* Effect 09349 (Meteor Strike): a particle part follows bone 92 of the caster, then a projectile flies from the
+ * caster to the first target and leaves a trail of sparks. Two impact parts start when it arrives, and the first of
+ * them applies the damage to all targets. This init places every part and computes the arrival time from the
+ * distance; the frame task and the callbacks are in ovl_09349_10a0.c and ovl_09349_11a0.c. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "particle_projectile.h"

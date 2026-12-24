@@ -1,4 +1,8 @@
 /* tu_060 0x12f740-0x135510: low; unk_12F740 (config/tu_map.tsv) */
+/* The largest block of Atel script functions of table 0, which the script interpreter calls by opcode. It covers
+ * minimap, foot sounds, music and voice, map objects, movies, rumble, captured monsters, learned commands and
+ * settings for the end of a battle. Longer ones give a field reward (item, key item, equipment, gil) with its
+ * message, build choice texts, and read the Al Bhed primer letters from all saves on a memory card. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

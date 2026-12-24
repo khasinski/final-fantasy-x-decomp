@@ -1,4 +1,8 @@
 /* tu_239 0x212ea8-0x214650: low; ~TOBtlInitCtbWindow (config/tu_map.tsv) */
+/* Parts of the battle menu. The main one is the turn order window (CTB list): it takes the 16 next turns from
+ * MsGetCTBlist, slides the entries when the order changes, scrolls with the pad and draws a bar and an icon each. The
+ * others are the window for changing a party member, the opening of the main window when the left list has a usable
+ * command, such as a ready Overdrive, and callbacks for the target choice, whose pad code is in to_21D048.c. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_queue.h"

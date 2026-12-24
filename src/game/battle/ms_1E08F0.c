@@ -1,4 +1,8 @@
 /* tu_209 0x1e08f0-0x1e1f40: low; ~Ms (config/tu_map.tsv) */
+/* A collection of battle services. The largest parts are: changing a weapon or armor during battle (free the old
+ * model, load the new one), the reaction to signals in an attack motion (hit sound, hit effect, damage, miss), and
+ * the queue of message windows such as stolen item, capture or learned command. Smaller ones count captured monsters,
+ * keep the battle memory reserve, load the common motions and start voice streams. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

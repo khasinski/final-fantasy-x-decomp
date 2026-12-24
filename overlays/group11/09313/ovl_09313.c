@@ -1,3 +1,7 @@
+/* Effect 09313 (Gatling Gun): the caster fires at its targets while the screen is darker than normal. The firing
+ * starts after 85 frames with particles in front of the caster, and one small shell model per frame flies out
+ * sideways, bounces on the ground and fades. Eight hits follow at random intervals of 8 to 14 frames, each on the
+ * next entry of a weighted random target list; each hit applies damage to that one target. */
 #include "p8_math.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"

@@ -1,3 +1,7 @@
+/* Effect 09749 (Obliteration): the whole scene. The caster plays five motions while the map darkens and twelve
+ * particles appear one by one on a bone of its model. Then two particle parts start in front of the caster. 80 frames
+ * after the second one come a white flash, a sound and 16 particles at random points on the ground around the middle
+ * of all targets, and 30 frames later the damage. The effect ends when these 16 are gone. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09749

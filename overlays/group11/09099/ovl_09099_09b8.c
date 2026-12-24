@@ -1,3 +1,7 @@
+/* Effect 09099 (Bribe): start of the scene; the caster moves up to the first target. bribe_main_task then plays the
+ * caster's motion with particles on one of the caster's bones. If the command ejects the target, bribe_flee_start
+ * makes it run away and fade out, and the result is applied at the end; otherwise it is applied at once. The
+ * underwater version is 09111. */
 #include "p8_character_path.h"
 #include "p8_particle_setup.h"
 #include "externs.h"

@@ -1,4 +1,7 @@
 /* tu_077 0x143bd0-0x145938: low; ~Atel (config/tu_map.tsv) */
+/* Sets up and runs the script controllers. It fills the controller and actor work with default values when an event,
+ * battle or menu script starts, and runs the active controllers: 0 to 5 for event and battle from the event frame, 6
+ * from the menu. It also tracks the message windows, and switches the player's control of the character on and off. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"

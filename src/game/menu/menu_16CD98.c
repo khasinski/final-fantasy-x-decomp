@@ -1,4 +1,7 @@
 /* tu_111 0x16cd98-0x16dc58: low; unk_16CD98 (config/tu_map.tsv) */
+/* Getters of the help menu (to_1691C8.c), which calls them through its table of condition functions to test values
+ * and fill in texts. Each one tells whether a character has learned one fixed command; the ids here are, with gaps,
+ * from 0x3000 to 0x3077. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

@@ -1,6 +1,9 @@
+/* Effect 09286 (Grenade, Frag Grenade, Pineapple and more thrown items, underwater): the twin of 09285 for battles
+ * under water. The caster throws the item in an arc to the middle of the targets, where it bursts and deals the
+ * damage; the arc task also leaves a trail of four small sprites per frame. Also used by 09695, 09698, 09699 and
+ * 09701, the underwater twins of 09694, 09696, 09697 and 09700. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-/* Shared 09286/09695/09698/09699/09701 effect init (612 B). */
 
 #include "vu0.h"
 

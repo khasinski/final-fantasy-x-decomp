@@ -1,3 +1,7 @@
+/* Effect 09652 (Oblivion): the start entry of the short version; 09198 is the full one. It links the effect archive
+ * of the overlay with a second data block and hands the scene program stored in it to the resident Opus interpreter.
+ * The archive holds one program, 24 textures, two models, one vibration pattern, sounds and one particle set. The
+ * callbacks for the particles are in the two runtime files next to this one. */
 #include "v6_runtime.h"
 
 extern Oef2Hdr g_effect_oef2;

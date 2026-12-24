@@ -1,4 +1,8 @@
 /* tu_201 0x1d48d0-0x1d8078: low; ~Ms (config/tu_map.tsv) */
+/* Link between the battle scripts and the character data. MsActionRequest runs a character's script for an event such
+ * as its turn, and queues the commands the script chose. The two large functions read and write a character property
+ * by number (HP, statuses, stats, drops, ...); the script natives in battle_1EA000.c call them. Target search picks
+ * the characters whose property is set, lowest or highest. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

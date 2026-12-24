@@ -1,4 +1,8 @@
 /* tu_087 0x14f708-0x150200: medium; ~Sg (config/tu_map.tsv) */
+/* Script functions 400e to 402d of the event scripts, native table 4. They switch the drawing of map and characters,
+ * set the scene lights and the point lights, control the focus filter, the player speed, the map table of surface
+ * ids, the accumulation effect and the character cache, and open a menu. The arguments come from the script stack;
+ * the work is done by the Sg functions of the graphics code. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

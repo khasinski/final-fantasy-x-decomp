@@ -1,6 +1,8 @@
+/* Effect 09358 (Convergence, Mana Breath): init of the scene. One particle with the sound starts 70 units away from
+ * the caster, and six more follow bone 11 of the caster, each with its own offset. After 66 frames a particle starts
+ * at the first target and applies the damage. The caster's motions play from a command list. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-/* 09358 effect initializer (612 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

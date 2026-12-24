@@ -1,4 +1,8 @@
 /* tu_269 0x242040-0x2454c0: low; ~Tk (config/tu_map.tsv) */
+/* Core of the main menu system. TkMenuStart runs its own frame loop until no menu is active: it opens the menus that
+ * belong to the mode, then updates and draws the 25 menu slots and their windows in layers each frame. Except for the
+ * battle result, it saves the VRAM first and restores the picture at the end. The file also holds the pause screen,
+ * the first read of the menu files, the help bar, the player and aeon lists and access to the save data. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/menu_transition.h"

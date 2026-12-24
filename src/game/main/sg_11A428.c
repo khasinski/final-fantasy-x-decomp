@@ -1,4 +1,8 @@
 /* tu_028 0x11a428-0x11a538: low; ~Sg (config/tu_map.tsv) */
+/* Start arguments of the debug build. In debug mode the first argument of the program is kept as the user name; the
+ * start also clears the viewer mode and the flag for the effect matrices. The user name goes into the paths of the
+ * screen captures (sg_11F8D0.c), and read_debug.c puts it, or a fixed name in viewer mode, in place of $USER$ in file
+ * names. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

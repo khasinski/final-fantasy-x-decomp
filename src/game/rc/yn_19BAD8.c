@@ -1,4 +1,8 @@
 /* tu_161 0x19bad8-0x19cfe0: low; ~Yn (config/tu_map.tsv) */
+/* Entry points of the rcbg background module for the rest of the game; without its main work they do nothing. The
+ * main loop in sg_11A538.c calls them to update and draw the scene. Event script commands in yi/ use them for the
+ * layers (show, size, scale, alpha, frame animation) and for scrolling, tilting or shaking the whole picture. The
+ * last part controls the guide map in the same way. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

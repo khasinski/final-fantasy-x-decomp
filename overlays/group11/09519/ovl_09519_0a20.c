@@ -1,7 +1,10 @@
+/* Effect 09519 (Gravija): init of the scene, for two enemy commands of this name; 09513 and 09595 are other effects
+ * with the same name. The map gets darker, and after 60 frames one particle starts at a fixed place, turned like the
+ * caster. The damage of all targets is applied 130 frames later. The caster plays three motions and a sound follows
+ * it. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09519 effect initializer (396 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

@@ -1,4 +1,8 @@
 /* tu_151 0x194f80-0x195378: high; rcbgModel (config/tu_map.tsv) */
+/* The model object of the map background module: create, delete, set up its default matrices and callbacks, and build
+ * an empty model with room for given numbers of primitives, vertices and normals. rcbgLoad.c loads such models from
+ * the map data; the guide map and the particle simulation of rcbgPSim.c use them too. The functions that draw them
+ * are in rcbgGuide.c. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

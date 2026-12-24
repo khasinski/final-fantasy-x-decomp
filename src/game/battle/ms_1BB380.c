@@ -1,4 +1,8 @@
 /* tu_189 0x1bb380-0x1bc440: low; ~Ms (config/tu_map.tsv) */
+/* Three groups of battle helpers. The first reads the calculated results of the current action for one target (HP, MP
+ * and CTB damage, status changes, hit result); effect overlays use it, for example to see which targets will die. The
+ * second applies the automatic states of a character and restores the earlier ones. The third finds records of the
+ * data tables by id: commands, monster commands, items, abilities and the CTB table. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

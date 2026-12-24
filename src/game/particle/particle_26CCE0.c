@@ -1,4 +1,8 @@
 /* tu_293 0x26cce0-0x26dad8: low; unk_26CCE0 (config/tu_map.tsv) */
+/* Matrix and draw callbacks of particle objects, called by the particle runner in ppp_266F10.c through the program
+ * tables of the effects. The matrix part builds the object matrix from position and scale, can multiply it by the
+ * scale that the RCEF code sets, and turns it into a screen matrix. The draw part draws a model, a model with a
+ * scrolling texture, or an animated 2D shape in the color of the object. */
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"

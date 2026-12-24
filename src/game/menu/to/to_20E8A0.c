@@ -1,4 +1,7 @@
 /* tu_236 0x20e8a0-0x20ec90: medium; ~TODapsInit (config/tu_map.tsv) */
+/* Text buffer for debug output on the screen. The battle debug status, the shop debug page and the language reload
+ * write positions, strings and formatted text into it. The function that would draw the buffer is not called; the
+ * frame function TODapsDraw only empties it. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

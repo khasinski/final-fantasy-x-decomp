@@ -1,3 +1,7 @@
+/* Effect 09249: an extra character model (12308) floats down above the first target with small sprites around it,
+ * then all targets take the damage. The first two functions load the model; the start function sets up the particles
+ * and the tasks. The main task darkens the scene, lowers the model by 50 units, fades it out and frees it. No command
+ * record names this effect. */
 #include "p8_particle_setup.h"
 
 extern u8 g_work_mem[];

@@ -1,3 +1,7 @@
+/* Effect 09732: scene at a fixed place of a map; no battle command uses it. The init starts a short effect script and
+ * the particle task. The script starts one particle part at a position from a table and then, for 150 frames, one
+ * flying sprite per frame from one of five bones of the acting character, picked at random (ovl_09732_0c90.c). The
+ * effect ends when the script and the particle part are finished; it does not wait for the sprites. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 #include "particle_spawn.h"

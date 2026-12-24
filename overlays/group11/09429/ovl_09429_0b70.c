@@ -1,3 +1,7 @@
+/* Effect 09429 (Rainbow, Photon Wings): start of the scene. Particles and glow sprites appear one after another on 22
+ * bones of the caster, who is drawn brighter. After 140 frames particles burst around the center of the targets, with
+ * screen blur and shake; each target gets three bursts, the first two with only the hit motion, the third with the
+ * damage. rainbow_main_task ends the effect when motion, particles, blur and shake are done. */
 #include "p8_motion.h"
 #include "blur_track.h"
 #include "particle_shake.h"

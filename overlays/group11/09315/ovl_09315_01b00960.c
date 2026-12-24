@@ -1,3 +1,7 @@
+/* Effect 09315 (Karma): eight trails fly from the caster to the first target while the screen turns darker. From
+ * frame 50 they start one after the other at bone 24 of the caster, follow random Bezier curves for 30 frames and
+ * leave a particle where they arrive; each trail is drawn as animated sprites with a haze that distorts the screen
+ * behind them. The hit particle starts 35 frames after the last trail and applies the damage to all targets. */
 #include "p8_motion.h"
 #include "haze_scene.h"
 #include "p8_particle_setup.h"

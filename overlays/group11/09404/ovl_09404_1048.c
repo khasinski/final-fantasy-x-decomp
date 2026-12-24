@@ -1,3 +1,7 @@
+/* Effect 09404 (Mortar): the caster charges at its attach point 6 while the screen darkens, then fires a shell that
+ * flies in an arc to the middle of all targets and leaves a trail of smoke. A white flash, an explosion on the ground
+ * and the damage to all targets follow. This file has the smoke, the explosion and rcef_ovl_init, which starts the
+ * sequence of rcef tasks in ovl_09404_0738.c. */
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 2: 0x01B01048..0x01B012A8, 4 functions) */
 #include "rcef_overlay.h"
 #include "rcef_pose.h"

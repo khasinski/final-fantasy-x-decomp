@@ -1,4 +1,7 @@
-/* Battle-effect overlay 09301: 0x01B01DD8..0x01B02234 */
+/* Effect 09301 (Death): The dying caster plays motion 74 while a particle effect and a sound start at its centre.
+ * After 170 frames it fades out and a second particle effect starts there; 200 frames later the scene ends.
+ * ego_death_scene_task runs this as a state machine once per frame with the Ego objects (EgoChr, EgoStdMat,
+ * EgoNdPart, EgoSe). */
 #include "ego_tgts.h"
 
 struct Oef2Hdr;

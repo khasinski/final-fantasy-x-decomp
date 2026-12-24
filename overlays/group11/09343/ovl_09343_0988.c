@@ -1,8 +1,11 @@
+/* Effect 09343 (Ochu Dance): the caster plays its motions with particles and sound while the map darkens and the
+ * screen blurs. Every target gets its own particle part, turned towards the caster, which starts later the farther
+ * away the target is and applies the damage to it. This init sets up everything; the effect ends when the motions and
+ * all particles are finished. */
 #include "p8_motion.h"
 #include "blur_track.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09343 effect init (916 B). */
 
 #include "vu0.h"
 

@@ -1,8 +1,11 @@
+/* Effect 09342 (Earthquake): the caster plays its motions with one particle part and sound; after 76 frames the
+ * screen shakes and every target is thrown into the air for 20 frames. Each target has its own task, which moves it
+ * and applies the damage when its hit motions are done. This init also copies the ground around the caster into a
+ * model with its own texture. The tasks are in ovl_09342_0ed0.c. */
 #include "target_motion.h"
 #include "blur_track.h"
 #include "particle_shake.h"
 #include "p8_particle_setup.h"
-/* 09342 effect init + shadow setup (1344 B, 2 funcs). */
 
 #include "vu0.h"
 

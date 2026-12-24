@@ -1,4 +1,8 @@
 /* tu_179 0x1acfd8-0x1af9e8: low; ~Ms (config/tu_map.tsv) */
+/* Start, loading and end of a battle. It loads the battle tables at boot, rolls random encounters from the distance
+ * walked, resets the battle state and starts reading the scene, and frees everything afterwards. On the way in and
+ * out it passes the character models between the event scripts and the battle. It also gives HP and MP for the
+ * abilities that heal while walking. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"

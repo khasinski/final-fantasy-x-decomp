@@ -1,5 +1,8 @@
 /* tu_316 0x2967e8-0x29a8a8: medium; ~op (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Bookkeeping of running effect scripts (Opus): it creates the script pool, starts a script from an OEF2 effect
+ * resource, signals it and frees it. Tables link each effect with its source and targets and each character with its
+ * handle, effect resource and draw-off flags. Battle, field and character code uses it for battle, monster, weapon
+ * and status effects and effects bound to a character. It also resets state when an overlay effect starts or ends. */
 #include "common.h"
 #include "ffx/mdc_model.h"
 #include "ffx/particle_prog_ext.h"

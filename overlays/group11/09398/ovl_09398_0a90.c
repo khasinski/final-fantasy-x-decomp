@@ -1,3 +1,7 @@
+/* Effect 09398 (Bulldoze): the impact at the first target and the way back of the caster. This init starts the hit
+ * particles, which apply the result to all targets after 10 frames, and moves the caster from where it stands to its
+ * own battle position; two dust particles are left behind on each frame of the way. bulldoze_main_task turns the
+ * caster to the target shortly before it arrives and ends the effect. */
 #include "vu0.h"
 #include "p8_character_path.h"
 #include "ffx/oef2.h"

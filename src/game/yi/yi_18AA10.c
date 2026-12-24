@@ -1,4 +1,8 @@
 /* tu_136 0x18aa10-0x18b680: low; ~yiClutAlloc (config/tu_map.tsv) */
+/* Palettes (CLUTs) of the map textures: up to 72 blocks of 256 colors, each with a fixed place in GS memory for each
+ * layout mode. The map loader gives the palettes of a map file to this file, which builds the GIF packet that
+ * yiRender_draw sends in every pass. Two copy functions replace one 256 or 16 color palette inside that packet; the
+ * texture animation uses them. The functions that read back or upload all palettes directly are not called. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/yi_scene_ext.h"

@@ -1,4 +1,8 @@
 /* tu_169 0x19fc00-0x1a21e0: low; ~rcef (config/tu_map.tsv) */
+/* Core of RCEF, the framework that a group of effect overlays is built on. The overlay starts it with its OEF2
+ * archive and particle tables and runs it every frame; when no task is left, the effect is ended. It has a task list
+ * with waiting steps, and objects that move, follow a character or map object and draw a particle, a sprite animation
+ * or a model. Also here: screen color fade, screen shake and blur. */
 #include "ffx/model_draw.h"
 #include "ffx/dma_channel.h"
 #include "common.h"

@@ -1,4 +1,8 @@
 /* tu_101 0x157798-0x15a560: low; ~movie (config/tu_map.tsv) */
+/* Control of movie playback. It starts a movie by number, by file name or from memory, and handles the end, the stop
+ * and the release of its work area. One update per frame, called from the main loop, runs the playback task; a second
+ * call draws the picture of a movie decoded in memory. The numbered native functions are the movie commands of the
+ * event scripts: start, wait, frame number, close and sound mode. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/atel_rumble.h"

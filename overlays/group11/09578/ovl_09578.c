@@ -1,3 +1,7 @@
+/* Effect 09578 (Fire Breath): the whole scene, a chain of steps run by the rcef task system. The caster plays its
+ * motions while a stream of smoke and ember sprites flies from its joint 0x48 to the target. With several targets it
+ * fires at one after the other, 15 frames apart. When a stream arrives, the hit particle starts on that target and
+ * the damage is applied. */
 /* EE Battle-Effect Overlay: group 0x11, file 09578
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B01200 (27 functions)
  */

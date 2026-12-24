@@ -1,3 +1,6 @@
+/* Effect 09377 (Water 603C): the scene task, run once per frame. It takes the hits of the command in random order and
+ * handles them one after another: start a particle and a sound at the target, wait a moment, apply the damage. Flying
+ * targets get a different particle at their own height; for the others it stands on the ground. */
 /* EE Battle-Effect Overlay: group 0x11, file 09377
  * .text: 0x01B0F158..0x01B0F550 (1 function).
  */

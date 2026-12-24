@@ -1,3 +1,7 @@
+/* Effect 09617 (Triumphant Grasp): the task that directs the attack on one target. It starts the motions of the
+ * caster and a second task that binds the target to a bone of the caster, then throws it to its battle position. This
+ * task adds the particles at the head and at that bone. MsSetDamage is called at the last burst at the bone and again
+ * when the target lands. */
 #include "triumphant_grasp.h"
 #include "ovl_resident.h"
 #include "externs.h"

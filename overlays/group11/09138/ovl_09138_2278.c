@@ -1,4 +1,7 @@
-/* 09138 effect init (828 B). */
+/* Effect 09138 (Thundaga; also Lightning Marble and Thundaja): starts the scene. The first particle part starts on
+ * the ground below the first target, or a different one at its body if it flies, and the map is dimmed to a third.
+ * thundaga_task starts a second part together with the damage, after 1 second (1.3 if it flies), at 1.9 a third part
+ * 50 units above the first one, and at 2 seconds brings the map light back. The underwater version is 09139. */
 
 #include "ego_init.h"
 #include "externs.h"

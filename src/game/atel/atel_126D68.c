@@ -1,4 +1,8 @@
 /* tu_046 0x126d68-0x127970: low; ~Atel (config/tu_map.tsv) */
+/* Native functions of the Atel event script (many of 0001 to 0017 and some later ones), reached through native table
+ * 0. They bind a worker to a character model, a camera or another object and release it again, attach extra models to
+ * a character, and load a model from disc over several frames. Others return the binding of a worker, set its
+ * position, and set the target of its next move or turn. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

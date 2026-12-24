@@ -1,3 +1,6 @@
+/* Effect 09479: the first target runs away. It turns and moves along a smooth path of four points for 40 frames and
+ * fades out during the last 10. Meanwhile the caster plays a motion with a particle at its place and becomes
+ * invisible after 50 frames. The scene applies no damage and ends when the path and the particle are done. */
 #include "p8_motion.h"
 #include "p8_types.h"
 #include "p8_particle_setup.h"

@@ -1,3 +1,7 @@
+/* Effect 09233 (Sonic Wave): Init of the scene, the only code of its own; everything else is the shared particle,
+ * motion and sound code of 09053 and others. It starts one particle at the caster after 4 frames and one on every
+ * target after 19 frames, turned along the line to the caster. The damage is applied when the target particles start.
+ * The caster plays three motions in a row. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 

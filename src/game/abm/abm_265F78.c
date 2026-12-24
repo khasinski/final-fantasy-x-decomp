@@ -1,4 +1,8 @@
 /* tu_285 0x265f78-0x266a48: medium; ~Nkz (config/tu_map.tsv) */
+/* Game balance values and rules of several systems. Tidus and Lulu overdrive: cursor speed, target width, time limit
+ * and the step tables for to_218A78.c. Shops: the price of a weapon or armor from its abilities and slots. Sphere
+ * Grid: which node a special sphere may be used on, and what it does there (change the node, clear it, activate it,
+ * warp the character). Also two formulas for the HP and MP gain of an aeon. */
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"

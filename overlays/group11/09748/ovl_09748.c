@@ -1,3 +1,7 @@
+/* Effect 09748 (Immolation): the whole scene. The caster and the characters with the next two ids play the same three
+ * motions one after the other. During the second motion a particle part starts in front of the caster and the screen
+ * darkens; 80 frames later a flash, a sound and a second part at the first target follow, and 15 frames after that
+ * the damage. The effect ends with the last motion of the caster. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 #include "penance_actor.h"

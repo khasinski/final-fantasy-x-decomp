@@ -1,4 +1,8 @@
 /* tu_102 0x15a560-0x15b340: low; ~audio (config/tu_map.tsv) */
+/* Sound of the movie player. movie_str.c passes the audio blocks of the movie file here; it is decoded from ADPCM or
+ * delta-coded data, or taken as plain samples, and sent to the straight stream of the sound driver, together with AC3
+ * data when Dolby sound is on. If the driver is not ready, up to two blocks wait in the work area. One unrelated
+ * function expands a character of the 8x16 debug font to pixels. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"

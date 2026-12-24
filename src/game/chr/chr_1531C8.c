@@ -1,4 +1,8 @@
 /* tu_095 0x1531c8-0x153ea0: low; unk_1531C8 (config/tu_map.tsv) */
+/* Script functions 506d to 508e of the Atel scripts, which work on the character of the calling actor or, in some of
+ * them, of another actor given by number; 5087 works on all characters. They control the neck and its target,
+ * automatic mouth movement, texture animation, cloth, model alpha, shading, shadow height, collision and clipping,
+ * and start motions. Angles come from the script in degrees and are turned into radians here. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

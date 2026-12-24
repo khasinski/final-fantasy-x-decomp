@@ -1,3 +1,7 @@
+/* Effect 09536 (Bio Fury): sets up the scene. The hits are dealt out to the targets at random and follow each other
+ * every 60 frames. Each hit starts a particle effect with sound that applies its damage, one kind for targets on the
+ * ground and another for flying ones, and tints the target green for a while. The map is darkened until the last hit
+ * is over. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_types.h"

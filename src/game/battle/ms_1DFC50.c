@@ -1,4 +1,8 @@
 /* tu_208 0x1dfc50-0x1e08f0: low; ~Ms (config/tu_map.tsv) */
+/* Playing of character sounds in battle: a table per kind of character maps a sound number to a sound of the
+ * character's own data or a common one, partly with variants for underwater, and it is played at the character's
+ * position. Three small groups stand beside it: stopping the music and starting that of the battle end, the Sphere
+ * Grid stat bonuses and commands of each character, and the flight path of a thrown ball to its target and back. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

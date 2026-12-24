@@ -1,3 +1,7 @@
+/* Effect 09640: a scene between the caster and the first target; no battle command uses it. It places the hidden
+ * caster where the first target stands. Then the caster is shown and both play a motion in a burst of particles, with
+ * blur, a shake and a darkened picture. After 83 frames the target disappears and the caster stays. The scene deals
+ * no damage. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "effect_camera.h"

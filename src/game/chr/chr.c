@@ -1,7 +1,8 @@
 /* tu_000 0x1008d8-0x103c28: low; chr (config/tu_map.tsv) */
-/* Module guess: src/chr/chr.c (character/entity object code; the 0x840-byte Chr pool
- * g_ChrPool/g_ChrPoolCount, 64-bit flag word at +0x1A0). Chunks up to c_126830 are mostly
- * its accessors, the resource cache table (g_CacheHandleList) and a small command stream. */
+/* Creates, keeps and frees the characters: field, battle and menu code allocate them here. Each one takes a free
+ * place in the character pool and shares the model data of its id, held in a table of 40 blocks loaded through the
+ * cache. When something was freed, the memory move at the end of the main loop pass closes the gaps in the heap. The
+ * file also sets up character drawing at boot and resets it when an event is loaded or removed. */
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"

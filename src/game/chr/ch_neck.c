@@ -1,3 +1,7 @@
+/* Turns the neck of a character towards another character, a point or the camera, with limits to both sides, or to a
+ * fixed angle, with a smooth start and end. ATEL scripts and battle code choose the target. The file also holds
+ * Ch_CalcMiddle_Batch, called by Sg_MainLoop after the camera: it runs mouth, neck, bone matrices, map shade, motion
+ * events and texture animation, first for the free characters, then for those attached to another one. */
 #include "common.h"
 #include "ffx/chr_misc_ext.h"
 

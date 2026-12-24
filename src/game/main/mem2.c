@@ -1,4 +1,7 @@
 /* tu_031 0x11d598-0x11d750: medium; mem2 (config/tu_map.tsv) */
+/* Short wrappers around the memory manager in mem.c that fill in a fixed owner number: general blocks, blocks in the
+ * debug heap, temporary blocks, and copies of strings. Sg_GsGetPacket at the end has nothing to do with memory
+ * blocks: it returns the current GS packet pointer. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/chr_cmd.h"

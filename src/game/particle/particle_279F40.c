@@ -1,5 +1,8 @@
 /* tu_302 0x279f40-0x27bc40: medium; unk_279F40 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle callbacks that draw with random mirroring, so that copies of the same model or shape look different. Each
+ * object, or each particle of the emitter, is flipped at random on the axes that the key allows. There are three
+ * kinds: a model, an animated 2D shape, and an emitter that starts bursts of shapes, moves them with acceleration and
+ * draws them facing the camera. */
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"

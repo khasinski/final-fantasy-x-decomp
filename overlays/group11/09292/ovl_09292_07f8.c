@@ -1,3 +1,6 @@
+/* Effect 09292 (Transform): Four particle effects start one after the other at the position of the caster, after 10,
+ * 40, 55 and 95 frames, while it plays its motions. The scene changes nothing on the targets and applies no damage.
+ * It ends when the motions and the particles are done. Also used by 09704 (Exits shell.). */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 

@@ -1,3 +1,7 @@
+/* Effect 09395 (Mega Death): loads model 0x3015, asks for each target whether the command will give it the Death
+ * status, and starts the timed list that mega_death_main_update runs. From each target that dies, particles fly along
+ * a curved path to a point near the model; when they arrive, a flash follows, the results are applied and the model
+ * fades out. Targets that survive get their result as soon as their turn comes. */
 #include "common.h"
 #include "ffx/oef2.h"
 #include "particle_runtime.h"

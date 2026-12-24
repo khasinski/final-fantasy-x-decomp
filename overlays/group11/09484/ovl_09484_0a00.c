@@ -1,7 +1,10 @@
+/* Effect 09484 (Blizzaga Fury): init of the scene, which sets up all hits of the command at once. The hits come 45
+ * frames apart, each at a target picked at random, weighted by the number of hits it takes; each one is a particle
+ * with sound that applies the damage after 18 frames. Targets on the ground also get a second particle on the ground,
+ * flying ones get a different particle. The screen is dark blue meanwhile. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_hit_effect.h"
-/* 09484 effect init (960 B). */
 
 #include "vector_ops.h"
 

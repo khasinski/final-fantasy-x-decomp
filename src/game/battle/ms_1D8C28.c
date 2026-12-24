@@ -1,4 +1,8 @@
 /* tu_203 0x1d8c28-0x1dbb50: low; ~Ms (config/tu_map.tsv) */
+/* The two battle queues and the turn rules around them: the command queue (chosen actions waiting to run) and the
+ * input queue (characters waiting for a command), both worked off by ms_1C8C80.c. It also applies Regen, Poison and
+ * status countdowns around a turn and moves a guarding character between attacker and target. A separate part runs
+ * the special battles that a script switches on, where the sea tilts under the fight and the camera follows. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

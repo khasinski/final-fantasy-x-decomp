@@ -1,4 +1,8 @@
 /* tu_163 0x19d040-0x19d3c0: low; ~Yn (config/tu_map.tsv) */
+/* Access to special objects of the field and battle background. The main part sets position, angle, matrix and
+ * texture speed of the sea particle effect; the special battle scenes in ms_1D8C28.c use it to turn the sea with an
+ * enemy. The rest places the two ends of a particle simulation object, starts and ends one special field effect for
+ * event scripts, and saves the guide map limit before a battle and restores it after. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -184,6 +188,7 @@ void Yn_BattleBegin(void)
     }
 }
 
+/* Not a dummy: ends the battle state of the guide that Yn_BattleBegin started. */
 void Yn_Dummy(void)
 {
     if (g_pMainWork != 0) {

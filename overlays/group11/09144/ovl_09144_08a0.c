@@ -1,6 +1,9 @@
+/* Effect 09144 (Bio; also Poison Fang and Biora): starts the scene once the battle code lets the effect begin. The
+ * particles start at the ground below the first target, or at its body if it flies, and the damage comes at particle
+ * frame 30. The target is shaded green for a while and the map is dimmed with a green tint. bio_main_task ends the
+ * effect when the particles, the map fade and the shading are finished. The underwater version is 09145. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09144 effect initializer (584 B). */
 
 typedef struct {
     float r0, g0, b0;

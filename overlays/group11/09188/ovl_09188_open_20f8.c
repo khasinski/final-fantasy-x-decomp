@@ -1,3 +1,7 @@
+/* Effect 09188 (Auto-Life): task that drives the whole scene for one target. It dims the map light to a third and
+ * plays the sound, then starts four particle parts one after the other: above the target, at its top, at its center
+ * and at its top again. After the last one the light returns and the task ends. The group start code shared with
+ * 09047 starts the task. */
 /* EE Battle-Effect Overlay: group 0x11, file 09188
  * .text: 0x01B020F8..0x01B02818 (1 function).
  */

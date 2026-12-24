@@ -1,3 +1,7 @@
+/* Effect 09643: init of a short scene in which the summoned caster arrives; it cues the textures and sounds. The
+ * scene is a short form of 09212 and uses much of its code. With the map hidden for the first 80 frames, the caster
+ * turns and comes down from high above with four trails on its bones. When it lands, the first target appears, and
+ * particles, blur and a screen shake follow. The scene deals no damage. */
 /* EE Battle-Effect Overlay: group 0x11, file 09643 (0x01B00EE0..0x01B00F80)
  * .text: 1 function (160 bytes)
  */

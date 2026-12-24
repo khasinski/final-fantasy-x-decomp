@@ -1,4 +1,8 @@
 /* tu_215 0x1ea000-0x1ef4e8: low; unk_1EA000 (config/tu_map.tsv) */
+/* ATEL script functions of the battle group (0x70xx and 0x71xx), used by battle scripts. They give commands and
+ * search targets, read and set character properties, move characters straight or along splines, and play voices and
+ * sounds. Others set and read the debug switches, or return angles and sizes for the camera. Most act on the
+ * character of the calling script or on characters it selects. */
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "ffx/battle_excel.h"

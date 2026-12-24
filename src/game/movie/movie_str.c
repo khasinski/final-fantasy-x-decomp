@@ -1,4 +1,8 @@
 /* tu_105 0x15c5a8-0x160780: low; movie_str (config/tu_map.tsv) */
+/* Plays FMV movies. The play loop, started as a task by movie_157798.c, reads the stream in chunks from disc, hard
+ * disk or a file, decodes each picture on the IPU, uploads it to the GS, feeds the sound decoders of audio_15A560.c
+ * and applies the camera data stored in the stream. Two shorter loops play a movie held in memory and the movie
+ * texture of a character. The end of the file manages the 64 slots for character texture animations. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
@@ -683,6 +687,7 @@ void print_sound_debug_info(void)
     MovieDebug_PrintStub(0x20, 0x96, buf);
 }
 
+/* Prints the frame number and the Fuka total of the movie as debug text; despite its name it converts no colors. */
 void movie_csc(void)
 {
     char buf[0x80];

@@ -1,5 +1,7 @@
+/* Effect 09413: one particle effect on the ground under an actor of an event scene, turned as the actor is; no
+ * command uses this effect. This init takes the actor that the event script has bound and starts a scene script whose
+ * only step is field_aura_start_cb, which starts the particles. The effect ends when they are finished. */
 #include "p8_particle_setup.h"
-/* 09413 init (200 B). */
 
 #include "effect_script.h"
 #include "common.h"

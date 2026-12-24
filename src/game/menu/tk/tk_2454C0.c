@@ -1,4 +1,8 @@
 /* tu_270 0x2454c0-0x249328: low; ~Tk (config/tu_map.tsv) */
+/* Draw layer of the menu screens. Most functions append an element to the current GS packet: sprites and stretched
+ * bars from the menu sprite table, text and values, names with icons, window frames, scroll bars, rectangles and
+ * scissor areas. TkMenuDrawKick closes the packet, sends it by DMA to VIF1 and starts the next one. Text and most
+ * icons are built by the TO packet functions. */
 #include "common.h"
 #include "ffx/menu_packet.h"
 #include "ffx/dma_channel.h"

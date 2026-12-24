@@ -1,4 +1,7 @@
-/* Heat Blaster, scene task (shared by 09662 and 09718). */
+/* Effect 09662: scene task that throws the hits of the attack 23 frames or more apart; also used by 09718 (Heat
+ * Blaster, Brimstone). The number of hits comes from the damage records of the targets, and each hit picks its target
+ * at random, weighted by the hits still left for it. A helper of the container starts the burst of a hit, whose
+ * damage follows a quarter of a second later. The battle map stays at half light until 40 frames after the last hit. */
 #include "../09726/multi_hit_burst.h"
 
 #define DIRECTOR_TASK heat_blaster_scene_task

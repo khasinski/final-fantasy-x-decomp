@@ -1,4 +1,8 @@
 /* tu_168 0x19f190-0x19fc00: medium; rcdtTm2 (config/tu_map.tsv) */
+/* Loader for TIM2 pictures with 4-bit or 8-bit pixels: reads the file, converts the palette's alpha to the PS2 range,
+ * and sends the picture, a part of it or the palette to GS memory. Two more functions find the rectangle that holds
+ * the pixels of black palette colors or the visible pixels. The game does not use it: only rcDummyLinkRefs in
+ * rc_19D3C0.c refers to it. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

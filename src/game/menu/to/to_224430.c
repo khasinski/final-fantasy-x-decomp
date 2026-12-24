@@ -1,4 +1,7 @@
 /* tu_249 0x224430-0x224930: medium; ~TkMenuCtrlWorldMap (config/tu_map.tsv) */
+/* The world map screen of the menu, registered as menu 0x17. It reads the map picture from disc, fades it in, and
+ * shows it until the player presses cancel, then fades it out. On the picture it draws a marker at the map position
+ * given by the event system and the name of the current place. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

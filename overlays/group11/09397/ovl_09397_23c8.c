@@ -1,3 +1,7 @@
+/* Effect 09397: an actor of an event scene dissolves; no command uses this effect. The init takes the actor that the
+ * event script has bound, and the scene script then shows white flashes, sparks and a scrolling texture on the actor,
+ * a burst of particles and a loss of colour. At the end a growing sphere makes the part of the model inside it
+ * invisible, the lights come back and the actor is hidden. */
 #include "ffx/model_work.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"

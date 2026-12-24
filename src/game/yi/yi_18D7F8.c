@@ -1,4 +1,8 @@
 /* tu_139 0x18d7f8-0x18dbb0: low; unk_18D7F8 (config/tu_map.tsv) */
+/* Atel script functions 8016 to 8025 of native table 8. They set and read the texture position and size of a 2D
+ * background layer of the map (map part), read the number of frames of its animation, and set its current frame,
+ * pause, reverse play and what happens at the last frame. The last three set and read the screen offset of the whole
+ * background scene. */
 #include "common.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"

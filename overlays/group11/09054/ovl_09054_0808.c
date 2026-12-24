@@ -1,5 +1,8 @@
+/* Effect 09054 (Haste): also Hastega, Chocobo Feather and Chocobo Wing. Starts one particle part with its own sound
+ * for every hit in the target list, each 15 frames after the one before; 20 frames into a part its target gets the
+ * hit result. The effect ends when all particles are done. Also used by 09058 (Slow, Slowga, Silver and Gold
+ * Hourglass), which has its own particle data. */
 #include "p8_particle_setup.h"
-/* Shared 09054/09058 effect initializer (452 B, 2 containers). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

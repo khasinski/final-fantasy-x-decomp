@@ -1,3 +1,6 @@
+/* Effect 09551: an effect that shows nothing of its own; no battle command uses it. It is a short sequence of steps
+ * of the resident RCEF task system: wait until the resource loading is idle, report the effect as ready, wait for its
+ * motion level, end the motion of the caster and finish. It starts no particles, sounds or damage. */
 /* EE Battle-Effect Overlay: group 0x11, file 09551 (group_index 507)
  * Load base: 0x01B00000, .text: 0x01B00530..0x01B00720
  *

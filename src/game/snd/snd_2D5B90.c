@@ -1,4 +1,8 @@
 /* tu_339 0x2d5b90-0x2d6808: low; ~Snd (config/tu_map.tsv) */
+/* Central state of the game's sound layer. Once per V sync it sends the queued commands to the sound driver on the
+ * IOP and refreshes the busy flags of the voice, shout and data transfers, which other code polls before it goes on.
+ * It also remembers the current music and the sound mode and type settings, and has a queue that clears music or
+ * stops a sound effect after a number of frames. */
 /* DEBT(NAME): module and names guessed: event flag pairs (cur,pend) (see w10.h). */
 #include "common.h"
 #include "ffx/platform_cd.h"

@@ -1,3 +1,6 @@
+/* Effect 09412: bubbles at a fixed place of an event scene; the log text of its end function calls them s1_bubble,
+ * and no command uses this effect. It is one particle part in a timed list with a single entry. The event script
+ * controls it by effect flags: the particles run while flag 0 is set, and flag 1 closes the list and ends the effect. */
 /* EE Battle-Effect Overlay: group 0x11, file 09412
  * Load base: 0x01B00000, .text: 0x01B005C0..0x01B00E5C
  *

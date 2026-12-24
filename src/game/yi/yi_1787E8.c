@@ -1,4 +1,8 @@
 /* tu_126 0x1787e8-0x17a1b8: low; ~yi (config/tu_map.tsv) */
+/* Debug output that writes straight into the displayed frame buffer. The assert function prints file and message to
+ * the console, shows them in a box on the screen, and then either ends the program or waits for a pad button; the CD,
+ * HDD, memory, character, menu and image code call it. Its text uses the 8x16 font of yi_184EA0.c. An 8x8 text
+ * printer, a three-part meter and a matrix dump have no caller. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"

@@ -1,4 +1,8 @@
 /* tu_196 0x1ccc10-0x1ce8e0: low; ~Ms (config/tu_map.tsv) */
+/* Loads and runs the magic effect overlays in battle. A command loads the effect file to the fixed overlay address;
+ * MsEffectStart, called every frame by MsBattleProcess, then starts the motion, the camera and the overlay, and
+ * handles Reflect. The effect reports its end, and MsEffectFree releases it. MsEffectProcess calls its two frame
+ * callbacks from the main loop. A second state machine runs effects for event scripts and the game over scene. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

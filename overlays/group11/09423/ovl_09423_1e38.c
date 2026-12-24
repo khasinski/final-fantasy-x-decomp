@@ -1,3 +1,7 @@
+/* Effect 09423 (Banish): one task that runs the whole scene on the first target. It dims the light of the battle map
+ * and starts a first particle effect with sound at the target, waits for the motions of the target, then starts the
+ * second effect with sound and brings the light back. At the end the target fades out until it is invisible.
+ * banish_init in ovl_09423_2438.c starts the task. */
 #include "ego_objects.h"
 #include "ego_tgts.h"
 #include "ovl_resident.h"

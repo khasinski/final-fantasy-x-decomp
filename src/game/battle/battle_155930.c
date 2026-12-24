@@ -1,4 +1,8 @@
 /* tu_098 0x155930-0x1561a0: low; unk_155930 (config/tu_map.tsv) */
+/* Second part of the camera natives of the Atel scripts, after battle_1543E0.c. Besides the last natives for the
+ * look-at point (ref) it has natives that compute the camera position (cam) from a table of data points, weighted by
+ * distance, and natives that place either point relative to one or two battle characters. The settings go to the
+ * battle camera module ms_1A56F8.c. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"

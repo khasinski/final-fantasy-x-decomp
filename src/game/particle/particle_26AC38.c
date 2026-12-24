@@ -1,4 +1,7 @@
 /* tu_290 0x26ac38-0x26b218: low; unk_26AC38 (config/tu_map.tsv) */
+/* Particle programs that animate a value of four numbers in the work area of an object, as floats, 32-bit or 16-bit
+ * integers. When the time of an event comes, its numbers are added to the value, or to a rate that is added to the
+ * value every frame. The matching clear functions reset the value or the rate. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_vector.h"

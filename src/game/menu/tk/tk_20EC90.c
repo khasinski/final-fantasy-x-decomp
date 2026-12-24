@@ -1,4 +1,8 @@
 /* tu_237 0x20ec90-0x210340: medium; ~Tk (config/tu_map.tsv) */
+/* Player for the 2D layout scenes of the menus. A scene is a group of tracks with small command lists: wait, loop and
+ * draw a rectangle, line, shape or animation, blended between two keys in place, size and colour. There are 3 data
+ * banks (system, menu, battle), loaded by to_209460.c. to_20D058.c starts, stops and draws the scenes by name;
+ * to_20DFC8.c reads named layout values (positions, rectangles, colours) from the same banks. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

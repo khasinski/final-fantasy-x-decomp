@@ -1,3 +1,6 @@
+/* Effect 09414: event scene effect with three timelines that start on effect flags 0 to 2 of the event script; flag 3
+ * ends it. The first shows smoke, the second a pole and two rocks. The third attaches a particle effect to a bone of
+ * monster 4 and lets blood sprites fly from a bone of monster 1. No battle command uses it. */
 /* 09414: a sahagin is eaten. One step of the effect: three scenes by the effect flags 0 to 2, flag 3 ends it. */
 #include "common.h"
 #include "timed_effect.h"

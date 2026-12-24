@@ -1,4 +1,7 @@
-/* Overlay 09528: particle scene and timed callback helpers. */
+/* Effect 09528: an event effect that no battle command uses. A particle light with a real point light sits at a bone
+ * of Lulu, and the reach of the light grows; then it leaves her and rises. From its last place a flash starts,
+ * together with a colour filter over the screen that fades out. The event script starts the scene with effect flag 0
+ * and ends it with flag 2. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
 #include "particle_runtime.h"

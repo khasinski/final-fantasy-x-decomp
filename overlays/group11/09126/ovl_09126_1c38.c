@@ -1,3 +1,7 @@
+/* Effect 09126 (Fira, Bomb Fragment, Multi-Fira): starts the scene on the first target, with two sounds and a darker
+ * background. A flying target gets one particle effect; a target on the ground gets a different one and, 0.25 seconds
+ * later, a second one on the ground. In both cases the damage comes after 0.25 seconds and the background brightens
+ * again after 1 second. The underwater version is 09127. */
 #include "externs.h"
 
 extern struct Oef2Hdr *g_effect_oef2;

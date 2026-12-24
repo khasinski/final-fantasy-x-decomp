@@ -1,4 +1,8 @@
 /* tu_346 0x2d9188-0x2d9730: low; ~FFXGetHddEnable (config/tu_map.tsv) */
+/* Start of the I/O processor and helpers for save file paths. TkSg_IOPInit, called by Sg_MainInit, can reboot the IOP
+ * and loads its driver modules from a list, from the disc or in development from the host PC; it skips the hard disk
+ * modules when the hard disk is not enabled, and keeps a mask of the loaded ones. The path helpers build the
+ * directory and file name of a save on the memory card and read the slot number from its last two digits. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

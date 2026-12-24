@@ -1,3 +1,7 @@
+/* Effect 09581: particle effect of an event scene at two fixed points of the map; the log strings call the part
+ * "s1_shitai". The first copy starts at frame 65, the second at frame 120, each with a random size, and a copy that
+ * ends starts again. The event script drives it: effect flag 0 lets the timeline run, flag 1 stops both copies and
+ * ends the effect. The callbacks of the part are in ovl_09581_scene_a.c. */
 /* EE Battle-Effect Overlay: group 0x11, file 09337
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B00EB4
  *

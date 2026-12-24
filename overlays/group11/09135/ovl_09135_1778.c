@@ -1,3 +1,7 @@
+/* Effect 09135 (Firaga, underwater; also Bomb Core): starts the scene, called at the end of firaga_uw_init. One
+ * particle part and two sounds start at the point of the first target that is aimed at, and the map is dimmed, less
+ * in the red. firaga_uw_task then applies the damage at 0.8 seconds and brings the map light back at 2 seconds. The
+ * version for dry land is 09134. */
 #include "ego_objects.h"
 #include "ovl_9141_types.h"
 #include "externs.h"

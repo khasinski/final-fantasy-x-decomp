@@ -1,4 +1,7 @@
 /* tu_156 0x198cd8-0x198f10: medium; rcbgPre (config/tu_map.tsv) */
+/* Creates and frees the root record of the map background, with its scenes and a 64 KB buffer for the draw packets of
+ * the layers, which rcbgScene.c selects and the layer drawing in rcbgDebug.c fills. When a map has no background
+ * data, it makes one empty scene instead, so that rcbgMain.c has a place for its objects. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

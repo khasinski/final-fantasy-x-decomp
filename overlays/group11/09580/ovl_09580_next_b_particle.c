@@ -1,4 +1,7 @@
-/* Battle-effect overlay 09580: byte-exact C helpers and callbacks. */
+/* Effect 09580: particle effect of an event with a monster, which slowly appears. From the start the part "spinball"
+ * plays at a fixed point; from frame 80 on the monster fades in within 120 frames, and from frame 200 five small
+ * "minigenko" parts start one by one at random places of its body. The event script drives it: effect flag 0 lets the
+ * timeline run, flag 1 ends the effect (ovl_09580_next_b_scene_b.c). */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
 #include "looping_particle.h"

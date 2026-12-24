@@ -1,3 +1,7 @@
+/* Effect 09645: scene task of a shorter version of 09577 (Summon Anima); no command uses it. Anima, the caster, is
+ * shown and plays two motions. An extra model (0x300F) hangs on one of her bones from the start and moves away after
+ * 4.45 seconds. The task gives the orders to the camera task in ovl_09645_01b06780.c by setting its state. The scene
+ * deals no damage. */
 #include "anima_summon.h"
 
 #include "ovl_resident.h"

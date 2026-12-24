@@ -1,3 +1,7 @@
+/* Effect 09647 (Energy Ray): scene task of the short version, which is also the underwater version; 09194 is the full
+ * one. The caster is put 76 units higher at once and fires the beam right away, without the rise and the charge of
+ * 09194. The beam sweeps along a line across the targets; up to ten hit particles follow it, and from the sixth step
+ * on the damage is applied. The camera has its own task in ovl_09647_01b057a0.c. */
 #include "energy_ray_short.h"
 #include "scene_translation.h"
 #include "ffx/oef2.h"

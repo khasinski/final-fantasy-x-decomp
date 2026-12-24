@@ -1,4 +1,8 @@
 /* tu_135 0x188d98-0x18aa10: medium; unk_188D98 (config/tu_map.tsv) */
+/* Ripple effect over the whole screen (Hamon in the Atel script, which switches it on and sets its wave, color and
+ * fade line). The frame is copied to texture memory and drawn again as a grid of 8 by 8 cells whose texture
+ * coordinates swing with two sine waves. It runs at the end of the frame, after the movie frame, and only in the
+ * normal display mode. Two more functions, a frame capture and an unsent clear packet, are not called. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_scene_ext.h"

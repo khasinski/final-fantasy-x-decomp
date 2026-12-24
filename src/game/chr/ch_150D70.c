@@ -1,4 +1,8 @@
 /* tu_091 0x150d70-0x152308: low; ~Ch (config/tu_map.tsv) */
+/* ATEL script functions of the character group (0x5013 to 0x5049). They play motions and sequences and wait for their
+ * end, set shade, transparency, offset, gravity mode, shadow and motion speed, attach a character to a bone of
+ * another one, and return bone positions and the map surface below. Most act on the character of the calling script,
+ * some on an actor given by its id. Four of them free motion groups and character data. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

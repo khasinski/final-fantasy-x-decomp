@@ -1,4 +1,8 @@
 /* tu_155 0x198860-0x198cd8: medium; unk_198860 (config/tu_map.tsv) */
+/* Palette animation of the background layers, run every frame for each layer by rcbgLayerProc in rcbgDebug.c. It
+ * writes the palette into the last frame of the layer's palette picture and selects that frame for sending: a plain
+ * copy, all white with the old alpha, colors rotating, or colors shifting out with zeros behind them. The first
+ * function gives the particle drawing in pppYanagi.c the draw request of a simulated model. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

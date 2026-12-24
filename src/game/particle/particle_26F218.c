@@ -1,4 +1,8 @@
 /* tu_295 0x26f218-0x26fbf8: low; unk_26F218 (config/tu_map.tsv) */
+/* Random callbacks of particle objects, for vectors of four bytes (CV), four shorts (HCV) and, at the end of the
+ * file, three floats. At the time of the key they add a random part of the key values to a field of the object, the
+ * float kind also in the first frame of the object. Rand goes from minus to plus the value, RandUp from zero up,
+ * RandDown from zero down. Rand uses one factor for the whole vector, SRand one for each component. */
 #include "common.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"

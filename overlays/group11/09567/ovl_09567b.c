@@ -1,3 +1,7 @@
+/* Effect 09567: effect of an event with two monsters; no battle command uses it. The event script drives it: while
+ * effect flag 0 is set a timeline runs, flag 1 ends the effect. From frame 20 on, eleven hit particles start 5 frames
+ * apart on nodes of the first monster, and a flash particle repeats at a fixed point together with a flickering point
+ * light, which is enabled for the second monster. The hit particles are in ovl_09567a.c. */
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09567
  * Load base: 0x01B00000, .text: 0x01B01148..0x01B01D04

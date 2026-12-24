@@ -1,3 +1,7 @@
+/* Effect 09047 (Cheer): the scene task, run every tick by the Ego task queue. It takes the target list of the effect
+ * and, one target after the other, 23 ticks apart, starts a particle effect and a positional sound at a fixed height
+ * offset from an attach point of the character. The size follows the width of the target. After the last target the
+ * task removes itself. */
 /* EE Battle-Effect Overlay: group 0x11, file 09047
  * .text: 0x01B02BE8..0x01B02F34 (1 function).
  */

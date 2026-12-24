@@ -1,3 +1,7 @@
+/* Effect 09335: no battle command uses it. It is an Opus effect: this boot function gives the program inside the
+ * effect's OEF2 archive to the Opus interpreter, and the scene itself is that program, not C code. The other files of
+ * the directory are the runtime with 64 particle slots and this container's own versions of drawing commands for the
+ * program: ring waves, arcs, and models with a light band, a reflection or dissolving triangles. */
 #include "v6_runtime.h"
 
 extern T6_PrOps *g_particle_prop_ops_tbl[];

@@ -1,3 +1,6 @@
+/* Effect 09049 (Reflex): the scene task, run every tick by the Ego task queue. For each target of the effect, 16
+ * ticks apart, it starts a particle effect and a positional sound that follow the centre of the character. The size
+ * follows the width of the target. The scene is built like Focus (09048), with a longer gap between the targets. */
 /* EE Battle-Effect Overlay: group 0x11, file 09049
  * .text: 0x01B02DA8..0x01B030F8 (1 function).
  */

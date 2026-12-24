@@ -1,4 +1,8 @@
 /* tu_252 0x227c88-0x228b08: low; ~Tk (config/tu_map.tsv) */
+/* Helpers for several menu screens. For the shops it draws the gil plate and the buy or sell panels with price and
+ * remaining gil. It recalculates the stats of a character and cuts HP and MP to the new maximum, and gives access to
+ * the tables for aeon abilities and Customize. It also finds the celestial weapon (legend weapon) of a character and
+ * writes its four abilities for level 1 or 2; event scripts call this. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/particle_entry.h"

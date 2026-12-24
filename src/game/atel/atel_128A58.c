@@ -1,5 +1,8 @@
 /* tu_048 0x128a58-0x12a0b8: low; unk_128A58 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. They stop moves and turns of a
+ * worker, read its position, bind it to a party character, read the pad, set the line and box triggers and the touch
+ * and talk ranges of an actor, and switch the player control on and off. The last ones fill a message window (text,
+ * place, style) that Native_006a_MsgOpen opens. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

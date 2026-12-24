@@ -1,5 +1,8 @@
 /* tu_047 0x127970-0x128a58: low; unk_127970 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Native functions of the Atel event script, reached through native table 0, that move and turn a worker: they set
+ * speed, step and duration of a move or turn and the target angles of a turn, start it and wait for its end, or set
+ * the rotation at once. A few others jump to another map, return the current or last map jump, and compute the yaw or
+ * pitch from a worker to a point. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

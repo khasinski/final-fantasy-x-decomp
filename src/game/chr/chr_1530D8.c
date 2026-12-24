@@ -1,4 +1,7 @@
 /* tu_094 0x1530d8-0x1531c8: low; unk_1530D8 (config/tu_map.tsv) */
+/* Script functions 5010 and 5001 of the Atel scripts: they load character motions. 5010 loads a system motion group
+ * for a given model, 5001 an event motion group by its number. Each has a start step that keeps the arguments in the
+ * state of the call, a poll step and a result step that does the loading through ch_104718.c. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

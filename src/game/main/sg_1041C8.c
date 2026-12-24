@@ -1,4 +1,7 @@
 /* tu_002 0x1041c8-0x104528: low; ~Sg (config/tu_map.tsv) */
+/* Small settings store of the debug tools: 20 values in a 1 KB block that is kept in video memory. Sg_InitAll reads
+ * the block back at start and creates an empty one if its two mark bytes are wrong. After a change, Sg_RegUpdate
+ * waits 30 calls and then writes the block again. sg_1229D0.c keeps the map names chosen in debug mode here. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"

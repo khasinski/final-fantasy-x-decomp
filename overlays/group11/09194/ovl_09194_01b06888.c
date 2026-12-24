@@ -1,3 +1,7 @@
+/* Effect 09194 (Energy Ray): task that drives the scene. The caster rises from the ground, charges at the beam origin
+ * after 1.75 seconds and fires after 4.5 seconds. The beam sweeps along a line across the targets; up to ten hit
+ * particles follow it (ovl_09194_01b05008.c), and from the sixth step on the damage is applied. The camera has its
+ * own task in ovl_09194_01b058f0.c. 09647 is the short version. */
 #include "ego_init.h"
 
 #include "ovl_resident.h"

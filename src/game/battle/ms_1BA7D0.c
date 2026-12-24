@@ -1,4 +1,8 @@
 /* tu_188 0x1ba7d0-0x1bb380: low; ~Ms (config/tu_map.tsv) */
+/* Computes the battle values of a party member or aeon: saved stats plus bonuses, then the elements, status attacks,
+ * resistances and automatic states of the abilities on the weapon and armor. It also predicts the next 32 turns from
+ * the CTB counters, Haste and Slow and the command being chosen, for the turn order window in to_212EA8.c. The rest
+ * are getters for name, HP, MP, stats and type (aeon, monster). */
 #include "common.h"
 #include "ffx/battle_misc_ext.h"
 #include "ffx/yi_snd_req.h"

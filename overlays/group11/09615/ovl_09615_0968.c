@@ -1,6 +1,9 @@
+/* Effect 09615 (Mighty Guard): init of the scene for two commands of that name (405B, 60A4). For each target, 15
+ * frames after the one before, it starts one particle effect with a sound, turned with the target. Each particle
+ * applies the result of the command to its own target after 20 frames, and the effect ends when all particles are
+ * done. 09616 is the version with smaller particles. */
 #include "p8_particle_setup.h"
 #include "ovl_msg_types.h"
-/* Overlay 09615 effect initializer (444 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

@@ -1,5 +1,8 @@
 /* tu_057 0x12d498-0x12dd60: low; unk_12D498 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. The main groups: party members and
+ * the party character of the own worker; flags and corner of the minimap; waiting until another worker or party
+ * character has no more signals of a given level or higher; and loading, starting and stopping music while the number
+ * of the current track is kept. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

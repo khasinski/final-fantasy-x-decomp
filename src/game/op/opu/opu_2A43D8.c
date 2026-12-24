@@ -1,4 +1,8 @@
 /* tu_321 0x2a43d8-0x2a6fe8: low; ~opu (config/tu_map.tsv) */
+/* Commands of the effect scripts, called through the command table by opu_main_host in opus_294CD8.c. They set the
+ * matrix of a unit, place a unit on a bone of a character, or give the character the matrix of the unit. Others run
+ * particle effects, play character motions and prepare models for drawing: effect models, copies of character models,
+ * and models that break into flying triangles. The bone and matrix helpers also serve the drawing files. */
 /* DEBT(NAME): module and names guessed: script/event flag helpers (see w10.h). */
 #include "common.h"
 #include "ffx/opus_operand.h"

@@ -1,4 +1,8 @@
 /* tu_022 0x115e70-0x116cb8: low; ~Sg (config/tu_map.tsv) */
+/* Field control of the player character. Sg_ControlMain reads the pad once per main loop, and in debug mode lets it
+ * change how many game steps run per picture. Sg_ControlPlayer, called for each step, turns the left stick or the
+ * direction buttons into a speed and a direction relative to the camera for the character set with Sg_SetPlayer. The
+ * small setters give scripts control over speed, fixed direction and diving. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

@@ -1,3 +1,7 @@
+/* Effect 09360: scene in which the caster vanishes; no command uses it. An effect script lets the colour of the
+ * caster flash, starts a white flash and then bursts of small animated particles beside the caster. Near the end the
+ * caster is brightened, fades to transparent and is made invisible. The map is dimmed to half brightness for the
+ * whole scene. The callbacks and particle functions are in the other two files. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"

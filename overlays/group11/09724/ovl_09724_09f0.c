@@ -1,6 +1,9 @@
+/* Effect 09724 (Icefall, Winter Storm, Krysta, Ice Gem): Init of the scene. It starts one particle with sound per
+ * hit, 45 frames apart, on the target of that hit; the particle deals the damage itself. A target on the ground gets
+ * a second particle on the ground, a flying one a different particle. The scene turns dark and bluish until the last
+ * hit. The main task updates the particles every frame and then ends the effect. */
 #include "p8_particle_setup.h"
 #include "p8_hit_effect.h"
-/* 09724 effect init (916 B). */
 
 #include "vu0.h"
 

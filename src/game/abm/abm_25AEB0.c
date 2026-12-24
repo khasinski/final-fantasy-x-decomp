@@ -1,4 +1,8 @@
 /* tu_283 0x25aeb0-0x260a70: low; unk_25AEB0 (config/tu_map.tsv) */
+/* Windows and drawing of the Sphere Grid screen. The first part keeps the screen's 12 menu windows: cursor and
+ * scrolling from the pad, lists and help lines. The rest draws one frame for eiAbmDraw in ei_260A70.c: background
+ * grid, map markers, nodes, board model, links, node halos, the pulsing ring at the current character, fade,
+ * character panel, rings and name labels, then the windows on top. */
 #include "common.h"
 #include "ffx/menu_sound.h"
 #include "ffx/dma_channel.h"

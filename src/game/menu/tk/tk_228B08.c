@@ -1,4 +1,8 @@
 /* tu_253 0x228b08-0x22b9f8: medium; ~Tk (config/tu_map.tsv) */
+/* The Status screen, menu number 6 in the process table of the menu (tk_242040.c). It shows face, stats, weapon,
+ * armor and overdrive gauge of a character; L1 and R1 change the character, confirm turns the pages with the
+ * abilities of the worn equipment and the learned commands. The aeon, Overdrive and Equip screens draw with parts of
+ * this file. It also reads the status layout and collects the commands of an aeon. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"

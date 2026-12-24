@@ -1,6 +1,9 @@
+/* Effect 09411: particles around one actor of an event scene; no command uses this effect. This init takes the actor
+ * that the event script has bound and starts a scene script: two particle groups on attach point 2 of the actor, then
+ * small particles from four other attach points at two moments of its motion, one group at the origin of the scene
+ * and one on the ground under the actor. It ends when the particles are done. */
 #include "effect_script.h"
 #include "p8_particle_setup.h"
-/* 09411 main init (276 B, 09411 @ 0x01B00B00). */
 
 extern u8 g_work_mem[];
 extern int g_effect_id;

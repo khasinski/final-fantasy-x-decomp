@@ -1,4 +1,8 @@
 /* tu_322 0x2a6fe8-0x2ac750: low; ~op_mdc_size_get_main (config/tu_map.tsv) */
+/* Commands of the effect script VM in opus_294CD8.c: sound, rumble, weapon trails, bound effects, character data
+ * reads, battle encounter effects and the "mimic" (models of one character on the bones of another). The first part
+ * builds draw packets from character models (MDC) and breaks them into triangles for a command in opu_2A43D8.c. The
+ * encounter code draws a grid of one model, models that fly off, a lit surface and rays from the screen center. */
 /* DEBT(NAME): module and names guessed: script call wrappers (see w10.h). */
 #include "common.h"
 #include "ffx/oef2_sound.h"

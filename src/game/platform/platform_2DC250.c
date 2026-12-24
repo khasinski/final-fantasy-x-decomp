@@ -1,4 +1,6 @@
 /* tu_349 0x2dc110-0x2dc580: medium; unk_2DC110 (config/tu_map.tsv) */
+/* Turns the D bit and T bit stops of VU0 on and off in its control register FBRST. platform_2DC2B0.c reads the two
+ * settings back. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

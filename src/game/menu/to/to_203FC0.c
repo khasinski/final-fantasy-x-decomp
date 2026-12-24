@@ -1,3 +1,6 @@
+/* Advances the reveal of a message window by one frame: it adds the text speed times the message speed that the
+ * scripts set per language, and shows one more character for every 30 units (25 in the 25 frames per second video
+ * mode). While the window has a wait count, it only counts that down. The scroll handlers in to_2021E8.c call it. */
 #include "common.h"
 #include "ffx/types.h"
 #include "ffx/funcs.h"

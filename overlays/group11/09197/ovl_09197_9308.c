@@ -1,3 +1,7 @@
+/* Effect 09197 (Pain): Main task of the scene, a state machine timed in seconds. The caster plays its motion with a
+ * screen blur in front of a slightly dimmed background; particles start at 2.2 seconds. After 5 seconds the
+ * background goes almost black and sprites fly out from the caster. At 5.2 seconds a second particle effect appears
+ * on the first target, damage goes to all targets and the background comes back. The task ends with the motion. */
 #include "ego_init.h"
 #include "anchor_emitter.h"
 

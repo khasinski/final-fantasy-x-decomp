@@ -1,3 +1,6 @@
+/* Effect 09570 (Slime): the caster shoots at every target, one after the other. For each target a chain of RCEF tasks
+ * turns the caster, starts a particle at its bone 49 and sends a second particle from there, which reaches the target
+ * after 8 frames. Then a third particle and the damage follow. After the last shot the caster plays its end motion. */
 /* EE Battle-Effect Overlay: group 0x11, file 09570
  * Load base: 0x01B00000, .text: 0x01B00580..0x01B00DD8 (24 functions)
  */

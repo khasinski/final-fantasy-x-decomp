@@ -1,4 +1,8 @@
 /* tu_043 0x124440-0x126108: medium; tklib (config/tu_map.tsv) */
+/* Game startup and event control of the Tk library. TkInit starts threads, pads, memory card, the event scripts and
+ * the sound data. TkCtrl, called for every game step by Sg_MainLoop, runs the event frame and, on request, changes
+ * the event; the present and previous event and map are kept in the save data. The file also reads files from the
+ * disc by group and number, clears the event part of a new save, and keeps small global flags. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"

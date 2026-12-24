@@ -1,3 +1,7 @@
+/* Effect 09422 (Break): it waits until the motion of the caster has ended or given its signal, then starts two
+ * particle effects on the first target, the second one 15 frames after the first and twice as large. Then it deals
+ * the damage and, when the particles are finished, resets the motion of the caster. The steps are task callbacks of
+ * the resident rcef effect runtime. */
 /* EE Battle-Effect Overlay: group 0x11, file 09422 (group_index 378)
  * Load base: 0x01B00000, .text: 0x01B00530..0x01B00930 (1024 bytes, 18 functions)
  */

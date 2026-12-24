@@ -1,3 +1,7 @@
+/* Effect 09541: a flash of light in an event scene with Seymour. This init loads the particles and sets up a timed
+ * list: from frame 185 three white point lights light Seymour for 30 frames, and from frame 186 one particle effect,
+ * called s1_flash in the log strings, plays at a fixed place. Effect flag 0 of the event script runs the list, flag 1
+ * ends the effect. */
 #include "p8_particle_setup.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09541
  * .text: 0x01B009A0..0x01B00AD4 (1 function).

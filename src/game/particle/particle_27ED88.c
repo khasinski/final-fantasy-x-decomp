@@ -1,5 +1,8 @@
 /* tu_304 0x27ed88-0x27f2e8: low; unk_27ED88 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Two parts. The filter callback draws one textured rectangle over the whole picture, with a color, a blend mode and
+ * a texture that scrolls and wraps; the packet is sent by the final draw callbacks, after the rest of the effects.
+ * The second part, KeBornPtBurst, picks points of a vertex group in order or at random and calls a birth function for
+ * each; the point emitters in ke_2803C0.c and ppp_2856F0.c use it. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/menu_to_ext.h"

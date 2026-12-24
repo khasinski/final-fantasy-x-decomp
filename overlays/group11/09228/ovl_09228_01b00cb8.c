@@ -1,3 +1,7 @@
+/* Effect 09228 (Regurgitate): Moves the characters, once per frame. The caster plays its motion, the first target
+ * becomes visible again at the midpoint of two bones of the caster, flies out tumbling and lands. Then it bounces
+ * back to its old place, throws up debris particles and takes the damage. ovl_09228_01b013d8.c draws the four
+ * particles of the scene and ends it. Counterpart of Swallow (09227). */
 #include "scene.h"
 
 s32 regurgitate_ready_and_motion_step(void)

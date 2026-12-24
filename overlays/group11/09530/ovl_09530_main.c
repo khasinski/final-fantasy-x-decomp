@@ -1,6 +1,8 @@
+/* Effect 09530: an event effect of bubbles and splashes at Tidus that no battle command uses. Effect flag 1 shows
+ * bubbles that follow one of his bones for 32 frames. Flag 2 plays a small splash and 28 frames later a second one,
+ * each at the place where he is when it starts, and flag 3 ends the effect. The flags are set by the event script. */
 #include "particle_step.h"
 #include "p8_particle_setup.h"
-/* Battle-effect overlay 09530: 0x01B00BB8..0x01B015E0 (17 functions) */
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"

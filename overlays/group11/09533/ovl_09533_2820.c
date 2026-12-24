@@ -1,3 +1,7 @@
+/* Effect 09533: the per-frame update of an event effect that no battle command uses. The event script starts its five
+ * scenes with effect flags 0 to 4: splashes at Tidus and at three fixed places, a trail of bubbles and smoke behind a
+ * moving monster model, hits on two monster models, dolphin effects that follow two others, and an effect of Sin.
+ * Flag 5 ends all of them. */
 #include "common.h"
 
 #include "ovl_resident.h"

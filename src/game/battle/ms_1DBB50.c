@@ -1,4 +1,8 @@
 /* tu_204 0x1dbb50-0x1dc7a0: low; ~Ms (config/tu_map.tsv) */
+/* Data access for the battle and main menus. It loads the 17 name and help text tables from disc and returns an entry
+ * in the normal or the hiragana form; three tables have an English copy. The other functions give the menu windows
+ * the state of a character: elements, statuses, whether an enemy's data may be shown, and whether an Overdrive is
+ * ready. It also opens and closes the window with the name of the action. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"

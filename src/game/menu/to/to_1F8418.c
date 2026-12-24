@@ -1,4 +1,8 @@
 /* tu_222 0x1f8418-0x1fa0e8: medium; ~TOAddPktMenuIcon (config/tu_map.tsv) */
+/* Adds small 2D pieces of the menus and battle windows to a GS packet list: the cursor, bars, a window frame, battle
+ * icons and damage digits, pad button icons and the menu icons. On top of these it draws an icon followed by the name
+ * of a command, item, weapon or armor, auto-ability, key item or character. Nearly all functions take the list and
+ * return its new end; most are called through the packet wrappers in tk_2454C0.c and to_1F1EB8.c. */
 #include "common.h"
 #include "ffx/menu_vram.h"
 #include "ffx/gs_regs.h"

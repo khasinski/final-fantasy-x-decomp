@@ -1,3 +1,7 @@
+/* Effect 09356 (Thrust Kick): whole scene as steps of the resident RCEF task system. The caster approaches the first
+ * target, kicks and moves back, with particles on caster and target. If the damage data says that the target gets the
+ * Eject status, the target is thrown up while it turns over and then shot away with a white flash; otherwise it only
+ * plays a damage motion on its place. Both ways apply the damage. */
 /* EE Battle-Effect Overlay: group 0x11, file 09356 (group_index 300)
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B013C0 (27 functions)
  */

@@ -1,3 +1,7 @@
+/* Effect 09558 (Passado): the scene task, run every tick by the Ego task queue. The background darkens and a glowing
+ * copy of the caster model is drawn over the caster. Then 16 shots follow one another: for each, a mesh flashes at
+ * the caster, a hit particle appears at a random place near the first target, and the damage call is made. The task
+ * ends when motion, glow, particles and shots are all finished. */
 #include "scene.h"
 #include "ovl_resident.h"
 

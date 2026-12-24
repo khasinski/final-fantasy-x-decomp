@@ -1,4 +1,7 @@
 /* tu_344 0x2d8780-0x2d89c8: low; ~Sqs (config/tu_map.tsv) */
+/* Two unrelated parts. The first asks the sound driver on the IOP for its status and errors; the error state is shown
+ * in the battle debug display, and an I/O error there makes the sound update turn off hard disk mode. The second part
+ * sends text to the development host over DECI2 and works only in debug mode. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

@@ -1,5 +1,8 @@
 /* tu_058 0x12dd60-0x12f2f8: low; unk_12DD60 (config/tu_map.tsv) */
-/* Field-script opcode handlers (module name unknown; no source-file string found). See ffx/w1.h. */
+/* Atel script functions of table 0, which the script interpreter calls by opcode. The main groups: 3D sounds at a
+ * point or at an actor (played by atel_135E88.c), 2D sprites made from event textures, the affection values and event
+ * bits in the save data, and gil. The last functions open a message window in which the player enters a number, and
+ * return that number. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_misc_ext.h"

@@ -1,3 +1,6 @@
+/* Effect 09288 (Appear): Shows two particle effects at one fixed point of the map, the second one 140 frames after
+ * the first and turned by 90 degrees. Each has its own particle manager and its own particle data from the archive of
+ * the overlay. The scene uses no position of the caster or the targets and ends when both managers are done. */
 #include "ffx/oef2.h"
 #include "p8_types.h"
 

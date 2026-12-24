@@ -1,8 +1,11 @@
+/* Effect 09379 (Sleep): whole scene as steps of the resident RCEF task system. When textures and sounds are loaded
+ * and the caster's motion is ready, the picture is tinted purple and one particle with a sound starts on the first
+ * target. After 30 frames the result of the command is applied to that target; when the particle has ended, the tint
+ * fades out. Also used by 09406, the version under water. */
 /* EE Battle-Effect Overlay: group 0x11, file 09379 (group_index 335)
  * Load base: 0x01B00000, .text: 0x01B00558..0x01B008E0
  *
- * Small effect scene: single target ring mote.
- */
+ *  */
 #include "rcef_overlay.h"
 
 extern u8 g_particle_prop_ops_tbl[8];

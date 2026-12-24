@@ -1,3 +1,7 @@
+/* Effect 09435 (Slice & Dice): start of the scene and its two tasks. The effect script calls slice_dice_combo_update
+ * every frame until all strikes are done: the caster runs to a target, strikes with particles and damage, slides on
+ * past it and turns to the next. The order of the targets is drawn at random from their numbers of hits; some battle
+ * maps and enemies have fixed ways for the run. The underwater version is 09492. */
 #include "motion.h"
 #include "p8_particle_setup.h"
 #include "effect_script.h"

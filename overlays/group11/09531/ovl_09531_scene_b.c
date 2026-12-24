@@ -1,3 +1,7 @@
+/* Effect 09531: sets up an event effect that no battle command uses, and holds its splash. The splash (effect flag 1)
+ * moves at a fixed height in one fixed direction and gets faster and larger every frame. Flag 0 plays a heading
+ * effect at a fixed place, and flag 2 ends the effect; ovl_09531_exec.c reads these flags every frame. The event
+ * script sets them. */
 #include "ffx/particle_step.h"
 /* EE battle-effect overlay 09531: byte-exact C.
  * .text 0x01B00A40..0x01B00E74 (4 functions).

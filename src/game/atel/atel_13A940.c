@@ -1,4 +1,8 @@
 /* tu_072 0x13a940-0x13ca30: low; ~Atel (config/tu_map.tsv) */
+/* Core access and control of the script actors: finds the work of an actor by id, resolves script variable addresses,
+ * and sets the position, movement and turning of an actor. It also collects the pad input for the scripts and runs
+ * all actors of a script controller: the init pass first, then the scripts, the talk request to the chosen actor and
+ * the waiting signals. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

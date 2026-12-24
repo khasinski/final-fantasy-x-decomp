@@ -1,4 +1,8 @@
 /* tu_159 0x19a1a0-0x19a708: medium; rcbgTrxTex (config/tu_map.tsv) */
+/* Sends a selected frame of a background picture (RcbgTrx) to GS memory, once after each selection or as part of a
+ * layer's packet. Also holds the animated texture RcbgTrxTex: an 8-bit picture and its palette whose frames change
+ * together. rcbgLoadBin in rcbgMain.c loads these from the map data, and the field particles choose their frame and
+ * GS address through rc_19CFE0.c. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_scene_ext.h"

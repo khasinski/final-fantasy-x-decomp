@@ -1,3 +1,7 @@
+/* Effect 09646: a summoning scene for three characters, the caster and the two with the character ids just above it.
+ * Two effect scripts drive it, one for the characters, one for camera and sound. One after the other the three are
+ * shown, each first as a prop model (0x301A to 0x301C), then as the real character, with a flash, zoom blur and
+ * particles. Then they stand by the first target and glide to their end places. The scene deals no damage. */
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "effect_camera.h"

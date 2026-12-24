@@ -1,3 +1,5 @@
+/* Effect 09702: plays one particle effect at a fixed place in the scene. The debug texts of the original call it
+ * "genko". Atel effect flag 0 runs it and flag 1 ends it. No battle command uses this effect. */
 /* Overlay 09702: scene; byte-exact C. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"

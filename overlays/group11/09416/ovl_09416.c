@@ -1,3 +1,6 @@
+/* Effect 09416: event scene effect that shows a ripple at the base position of Tidus and, 37 frames later, a water
+ * splash at a fixed place. Both are entries of one timeline, which starts on effect flag 0 of the event script and
+ * ends the effect when it has run out. No battle command uses it. */
 /* EE Battle-Effect Overlay: group 0x11, file 09416
  * Load base: 0x01B00000, .text: 0x01B00700..0x01B0114C
  *

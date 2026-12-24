@@ -1,4 +1,7 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
+/* Pauses and continues a VU1 microprogram, by the state that sceDevVu1Sync in ffx_2DC700.c reports. Pause sends a
+ * force break to a running program; continue restarts a stopped program at its saved program counter. The twin for
+ * VU0 is platform_2DC1A0.c. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

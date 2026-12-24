@@ -1,3 +1,7 @@
+/* Effect 09486 (Demi Fury): init of the scene, which sets up all hits of the command at once, 75 frames apart. Every
+ * hit is a pair of particles with sound high above the middle of the targets, or at the first target if its model is
+ * in a short list, and applies damage to all targets after 30 frames. From the second hit on the place moves a little
+ * at random. The screen is brighter than normal meanwhile. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"

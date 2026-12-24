@@ -1,4 +1,8 @@
 /* tu_021 0x113ff8-0x115e70: low; ~Ch (config/tu_map.tsv) */
+/* Cloth simulation of characters. Ch_DrawMain runs it for each drawn character: it moves the loose vertices of the
+ * cloth by gravity, wind and the motion of the body, keeps their distances with rods (longest, shortest or fixed
+ * length), and pushes them out of the body's collision shapes. Extra passes settle the cloth when the character jumps
+ * to another place; their number depends on the character. It also holds the global and per-character wind. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/vu0_lib.h"

@@ -1,3 +1,7 @@
+/* Effect 09532: sets up an event effect for five monster models that no battle command uses. Four of them get a
+ * particle effect that follows them for 20 frames, and from frame 20 on bubbles appear around all five for 60 frames.
+ * The callbacks of both are in ovl_09532_open_09b8.c. The event script starts the effect with effect flag 0 and ends
+ * it with flag 1. */
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 

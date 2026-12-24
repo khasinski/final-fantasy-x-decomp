@@ -1,4 +1,8 @@
 /* tu_281 0x256098-0x258140: low; ~abmap (config/tu_map.tsv) */
+/* Helpers of the Sphere Grid screen, used by the other files of abm/. Three groups: 2D drawing (GS registers,
+ * rectangles, window frames, text, icons, values and the notice line), access to the data of nodes, spheres and texts
+ * plus the pad reader, and the test which nodes a sphere item can be used on. It also starts the particle effects
+ * shown on a node. */
 #include "common.h"
 #include "ffx/particle_slot.h"
 #include "ffx/dma_channel.h"

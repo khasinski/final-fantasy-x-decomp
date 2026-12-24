@@ -1,4 +1,8 @@
 /* tu_064 0x1365d0-0x137250: low; ~Sqs (config/tu_map.tsv) */
+/* Atel script functions of table 12, which the script interpreter calls by opcode; some work only in the debug mode.
+ * They write the save event data to a file on the host PC and read it back, load maps, field particles and sound
+ * data, switch screen capture, and play foot sounds. The last one runs the start and the end code of a battle
+ * directly after each other. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

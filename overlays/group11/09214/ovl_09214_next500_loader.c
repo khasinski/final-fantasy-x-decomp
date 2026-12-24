@@ -1,3 +1,6 @@
+/* Effect 09214 (Mega Flare): the start entry of the overlay. It relocates the effect's resource file with the
+ * overlay's own data, then hands the scene program stored in it to the resident Opus interpreter (pool 1, capacity
+ * 0x200). The callbacks for the particles of that program are in the two runtime files next to this one. */
 #include "v6_runtime.h"
 
 extern Oef2Hdr D_01B0D960;

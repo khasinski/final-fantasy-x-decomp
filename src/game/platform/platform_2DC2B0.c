@@ -1,4 +1,8 @@
 /* tu_349 0x2dc110-0x2dc580: medium; unk_2DC110 (config/tu_map.tsv) */
+/* Control of VU0: reads the D bit and T bit settings, reports whether VU0 is idle, running or how it was stopped,
+ * starts a microprogram and reads its program counter. platform_2DC1A0.c uses this to pause and continue VU0. Two
+ * more functions, which give up while VU0 runs, copy the control and integer registers to a buffer and back; the
+ * second one also stores the float registers in the buffer instead of loading them. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

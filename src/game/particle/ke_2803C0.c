@@ -1,5 +1,8 @@
 /* tu_306 0x2803c0-0x2856f0: low; ~KeThBP_Update (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Jagged trails, and spawning at points. A trail runs with random kinks along a chain of path points, can branch, and
+ * is drawn as a strip with soft edges; battle effect overlays use these functions too. The spawn programs create
+ * particles at the points of a model and give them a direction. In between are helpers for other particle files:
+ * vectors, random numbers, the two-color palette, model drawing and the haze sprite. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/haze.h"

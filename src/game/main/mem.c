@@ -1,4 +1,8 @@
 /* tu_030 0x11ba20-0x11d598: medium; mem (config/tu_map.tsv) */
+/* The memory manager of the game: user_malloc, user_free and their variants. Heap 0 is the normal heap; heap 1 exists
+ * only in debug mode. A 16-byte header before each block holds its owner, the address of the caller and its links,
+ * and check functions test these headers. Blocks can be moved to close gaps: the character code (chr.c) and the cache
+ * (cache.c) use this, and an allocation that finds no space triggers it before it stops the game. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/chr_cmd.h"

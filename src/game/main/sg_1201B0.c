@@ -1,4 +1,8 @@
 /* tu_038 0x1201b0-0x120cf8: low; ~Sg (config/tu_map.tsv) */
+/* Rotation math of the characters: a direction vector from two angles in degrees, a matrix from a direction,
+ * conversion between matrix and quaternion, and blending of two quaternions (slerp). The head turning in ch_neck.c
+ * and the bone matrices in ch_1074A8.c blend with the quaternions; the wind in ch_113FF8.c and the shadows in
+ * ch_10AD70.c take their direction from the angles. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

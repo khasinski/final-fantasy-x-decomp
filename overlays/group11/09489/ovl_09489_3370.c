@@ -1,4 +1,7 @@
-/* Spawn one child per damage hit at the target center, then restore the other battle actors. */
+/* Effect 09489 (Ultima Fury): scene task of the spell. After a first particle the map fades to black and everybody
+ * except the targets disappears. Then one blast per hit goes off about every 86 frames with a screen flash, the first
+ * at the centre of the targets, the others at random places around it; each blast (ovl_09489_30f0.c) applies damage
+ * to all targets. At the end the hidden characters and the light come back. */
 #include "ultima_fury_blast.h"
 #include "ego_objects.h"
 #include "vector_ops.h"

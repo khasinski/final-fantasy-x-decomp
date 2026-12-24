@@ -1,8 +1,11 @@
+/* Effect 09136 (Blizzaga; also Arctic Wind): starts the scene once the battle code lets the effect begin. A target on
+ * the ground gets one particle part and, 20 frames later, a second one at ground height; a flying target gets a
+ * different single part. These last two draw a model with an environment map (vu0_env_tri_draw). The damage comes at
+ * particle frame 18, while the map is dimmed with a blue tint. The underwater version is 09137. */
 #include "vu0.h"
 #include "vector_ops.h"
 #include "ffx/oef2.h"
 #include "p8_effects.h"
-/* 09136 unique init function (736 B). */
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

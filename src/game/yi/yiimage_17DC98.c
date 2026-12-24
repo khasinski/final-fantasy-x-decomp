@@ -1,4 +1,8 @@
 /* tu_130 0x17dc98-0x180618: low; ~yiImage (config/tu_map.tsv) */
+/* Image manager of the map renderer: it reads TIM and TIM2 files, packs small pictures into 256 by 256 texture pages,
+ * gives them GS memory and palettes, and uploads them. In the game only its first function runs: yiRender_init calls
+ * it to set up the memory areas. Nothing calls the readers, the upload or the usage printout; the map loader takes
+ * textures from the map file with their addresses already fixed. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -824,6 +828,7 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
 extern char g_YiImageReadTim2AssertName[];
 extern char g_YiImageAllocErrorMsg[];
 
+/* Reads no file: uploads an image that is already in memory, and its CLUT, into a shared GS page. */
 int yiImage_readonlyTIM1(YiRenderWork *s, YiImage *img)
 {
     u8 buf[0x60];

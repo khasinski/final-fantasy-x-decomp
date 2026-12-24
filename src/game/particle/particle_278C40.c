@@ -1,5 +1,8 @@
 /* tu_301 0x278c40-0x279f40: medium; unk_278C40 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle callbacks for objects that repeat a part of their life. They draw a model with a scrolling texture, one of
+ * them optionally with texture animation and centered on the camera, and add keyed steps and speeds to position,
+ * angle and scale. When the object jumps back to its loop start, their loop handlers clear the speeds or take the
+ * first step back. The last callback creates child objects at the vertices of a vertex group. */
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"

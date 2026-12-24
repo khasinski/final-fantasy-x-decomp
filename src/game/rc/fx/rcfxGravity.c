@@ -1,4 +1,8 @@
 /* tu_175 0x1a5358-0x1a55a8: medium; rcfxGravity (config/tu_map.tsv) */
+/* Wind and gravity of the particle simulation in rcfxParticle.c. The wind force blows along a fixed direction plus a
+ * variation whose strength moves smoothly from one random value to the next; with normals only the part along each
+ * normal acts. Its set-up is in rcfxWind.c. The second half creates the gravity force, whose calculation is in
+ * rcfxDamp.c. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

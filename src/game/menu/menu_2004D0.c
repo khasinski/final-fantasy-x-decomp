@@ -1,4 +1,8 @@
 /* tu_224 0x2004d0-0x200c58: low; unk_2004D0 (config/tu_map.tsv) */
+/* Three kinds of 2D drawing for menus. TOMkpMovieMessageImage stretches the texture with the message text over a
+ * playing movie (called from to_20D058.c). The message box shows the messages of the save and load menu
+ * (tk_23CBD0.c), in a fixed width or fitted to the text. The scroll bar shows which part of a list is visible, in the
+ * main menu, the shops, the save and load menu and on the battle result screen. */
 #include "common.h"
 #include "ffx/gs_prim.h"
 #include "ffx/menu_queue.h"

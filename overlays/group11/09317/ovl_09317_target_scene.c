@@ -1,4 +1,7 @@
-/* Target scene callback registered by ego_effect_start_task. */
+/* Effect 09317 (Double Reaper): scene task of the attack that the first two monsters of the battle make together.
+ * This file drives monster 2: it moves to the centre of the targets, strikes with screen blur, screen shake, a
+ * particle and the hit motions of the targets, and moves back. At the start it also starts the slash task in
+ * ovl_09317_32e0.c, which drives monster 1 in the same way 30 frames later and applies the damage. */
 #include "scene.h"
 #include "../../vector_ops.h"
 /* DEBT(ORDER): Keep the camera initialization address independent of the

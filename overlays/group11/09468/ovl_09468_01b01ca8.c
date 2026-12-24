@@ -1,3 +1,7 @@
+/* Effect 09468 (Sunburst; also the item Dark Matter): the task that drives the scene. It gives the camera the center
+ * of the targets, fades the map to black, starts the particles there and makes every character that is not a target
+ * transparent. The damage comes near the end, together with the return of the hidden characters; then the map gets
+ * its light back. The other files are the particle node class EgoWotPart. */
 /* Scene task of Sunburst. It starts the target group, centres the
  * camera on the selected targets, darkens the map, hides every battle character that
  * is not a target, plays the second sound and brings the light of the map back.

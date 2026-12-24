@@ -1,5 +1,8 @@
 /* tu_308 0x288570-0x289808: low; unk_288570 (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Two parts of the particle programs. The first copies the current picture to a second buffer in GS memory, by direct
+ * DMA at once or as a packet in the effect draw chain. The second is a shape trail: it records the path of an object
+ * in a ring of points and draws copies of an animated 2D shape along that path, with color and size changing from the
+ * first copy to the last. The second trail kind takes both colors and an alpha fade. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"

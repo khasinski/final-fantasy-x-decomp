@@ -1,4 +1,7 @@
 /* tu_173 0x1a4dd8-0x1a4fc8: medium; rcfxNail (config/tu_map.tsv) */
+/* Creates and frees the nail of the particle simulation (rcfxParticle.c): a constraint that holds chosen particles at
+ * points of an anchor matrix. It runs after the other forces; its calculation is in rcfxWind.c. rcbgPSim.c uses it to
+ * fix groups of vertices of a simulated model. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"

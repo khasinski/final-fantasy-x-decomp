@@ -1,5 +1,8 @@
 /* tu_307 0x2856f0-0x288570: low; ~ppp (config/tu_map.tsv) */
-/* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
+/* Particle programs for spawning, palette fades and two special model draws. An object can spawn others at the points
+ * of a model or evenly spaced along its own path, and a direction can become rotation angles. The fade programs draw
+ * a model with a 256 color palette blended between two colors. The other two draw a model that refracts the picture
+ * in the frame buffer, and a bump-mapped model lit from one point. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/particle_prog_ext.h"

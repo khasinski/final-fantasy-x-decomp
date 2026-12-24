@@ -1,4 +1,8 @@
 /* tu_197 0x1ce8e0-0x1d00d8: low; ~Ms (config/tu_map.tsv) */
+/* Common battle effects, those that need no overlay of their own. It loads the resident effect data file and starts
+ * effects from it: status effects, Reflect, critical hit, steal, casting, guard, death, and the elements of a weapon.
+ * MsStatusEffectCheck compares the statuses of a character with the running effects, switches effects on or off, and
+ * sets the status color of the model. A small first part serves the overlays with target flags and cameras. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

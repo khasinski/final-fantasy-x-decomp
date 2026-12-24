@@ -1,7 +1,10 @@
+/* Effect 09344 (Single): a projectile fired at one target, built from chained tasks of the resident RCEF library. The
+ * caster plays motion 106, the projectile leaves bone 37 upwards with a second particle part, then falls on the first
+ * target from above, bursts there and applies the damage. Nothing uses the steps with motions 104 and 105 and the
+ * charge step. */
 /* EE Battle-Effect Overlay: group 0x11, file 09344 (group_index 300)
  * Load base: 0x01B00000, .text: 0x01B00648..0x01B00F48
  *
- * Effect scene: caster motions 104..106 sequence with motes and sparks.
  */
 #include "rcef_overlay.h"
 

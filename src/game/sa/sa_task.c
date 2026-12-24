@@ -1,4 +1,8 @@
 /* tu_121 0x171530-0x171ce8: low; sa_task (config/tu_map.tsv) */
+/* Cooperative tasks in up to eight groups; each group has its own memory, scheduler and task slots. The file creates
+ * a group, adds tasks to it, runs it once and frees it; the switching itself is in sa_170BC4.c. The CD reader in
+ * libmscd.c and the movie player run their tasks this way. It also holds the function that redirects printf and the
+ * one that packs movie pixels from 32 to 24 bits. */
 #include "common.h"
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"

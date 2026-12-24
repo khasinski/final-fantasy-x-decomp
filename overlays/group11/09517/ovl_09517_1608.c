@@ -1,3 +1,7 @@
+/* Effect 09517 (Giga-Graviton): init, the two tasks and the cleanup of the scene. The effect script starts a particle
+ * at the caster, fades out all lights but one and draws a shell over the caster: a copy of its model with two
+ * scrolling textures (ovl_09517_01b01920.c). After 150 frames the screen flashes, after 270 it fades to white, and at
+ * frame 370, behind the white, all targets take the damage. The steps are in ovl_09517_1e40.c. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"

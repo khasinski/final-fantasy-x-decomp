@@ -1,3 +1,7 @@
+/* Effect 09314 (Mana Beam): an attack on up to three targets. The init darkens the screen, turns the caster to the
+ * first target and starts three particles in front of it. One of four effect scripts, chosen by the number of targets
+ * and, for two, the angle between them, starts charge sparks around the caster and then hits the targets one by one
+ * with damage and sparks. With two or three targets the caster turns to the last one after the first hit. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_effects.h"

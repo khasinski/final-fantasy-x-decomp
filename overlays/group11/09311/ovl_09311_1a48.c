@@ -1,3 +1,7 @@
+/* Effect 09311 (Death): the caster itself disappears. After 112 frames the caster shrinks to nothing within 90 frames
+ * while it sinks, and an orb mesh at its place shrinks with it; the orb has the current screen picture as its
+ * texture. Two particles stand at the caster, and a white flash fades out when the second one starts. The effect ends
+ * when the caster's motions and the particles are done. */
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_particle_setup.h"

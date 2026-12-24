@@ -1,4 +1,8 @@
 /* tu_097 0x1543e0-0x155930: low; unk_1543E0 (config/tu_map.tsv) */
+/* Camera natives of the Atel scripts (function table 6). Most of them work on one of the two points of a script
+ * camera: cam is the camera position (index 1), ref the point it looks at (index 0). They set or read the point, move
+ * it over a number of frames, add filters or inertia, or wait for the end of the move. Others set the roll and screen
+ * depth or switch the camera off and on. The work is done by the battle camera module ms_1A56F8.c. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"

@@ -1,3 +1,7 @@
+/* Effect 09209 (Diamond Dust): starts the scene. It sets up the particle manager, the camera and a copy of the
+ * caster's model, then starts two effect scripts: one runs the ice blocks, blurs and the shatter, the other the
+ * camera and the sounds. One task runs both scripts every frame, a second one updates the particles and ends the
+ * effect. The targets turn blue and slow down, and take damage shortly after the shatter. */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "common.h"

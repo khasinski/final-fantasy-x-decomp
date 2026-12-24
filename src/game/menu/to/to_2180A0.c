@@ -1,4 +1,8 @@
 /* tu_242 0x2180a0-0x218a78: low; ~TOBtlCtrlHelpWin (config/tu_map.tsv) */
+/* The help line at the top of the battle menu. It shows the help text of the selected command, the name of the
+ * selected target, or the name of the party member or aeon to bring in; the select button switches it on and off in
+ * the options. The last functions open and close the window with the data of the targeted enemy, which to_218A78.c
+ * draws: it opens for a scanned enemy, or when a party member has Sensor and the enemy does not block it. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"

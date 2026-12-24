@@ -1,3 +1,7 @@
+/* Effect 09369 (Death 602C): init of the scene in which the dying caster disappears. It dims the map, and after 64
+ * frames the burst task starts: one particle at the caster, then six bursts at different places around it. After 180
+ * more frames a last particle starts, a white flash fills the screen and the caster is made invisible. The two tasks
+ * are in the other two files. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 

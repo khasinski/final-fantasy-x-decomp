@@ -1,4 +1,7 @@
 /* tu_149 0x193c80-0x1944c0: medium; rcbgLoad (config/tu_map.tsv) */
+/* Reads the map background data, chunk by chunk, for rcbgLoadBin in rcbgMain.c: the list of scenes, a scene with its
+ * layers, animations, palettes and camera, the models and the images. It also gives layers that stay in GS memory
+ * their texture and palette addresses and uploads them; rcbgScene.c repeats this when another scene is chosen. */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"

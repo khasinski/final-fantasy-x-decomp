@@ -1,4 +1,8 @@
 /* tu_191 0x1bf978-0x1c0720: low; ~Ms (config/tu_map.tsv) */
+/* Items and equipment in the save data. The item part adds and removes items, counts them and builds the item lists
+ * of the battle menu; the equipment part finds, lists, adds, removes, swaps and equips the 200 weapon and armor
+ * slots. It is used by battle, menus and event scripts. Two small groups at the start mark which commands a character
+ * has used and keep the affection values that change when Tidus heals, hurts or guards a party member. */
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"

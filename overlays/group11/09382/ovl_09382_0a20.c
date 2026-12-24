@@ -1,3 +1,7 @@
+/* Effect 09382 (Curse, Pharaoh's Curse, Calamity): init of the scene. Two particle objects start at the first target;
+ * one carries the sound and applies the result of the command. The other one lets drops fall: a callback in
+ * ovl_09382_0bf0.c removes each drop that reaches the ground below the target and starts a splash there, from a pool
+ * of 32 particle objects. */
 #include "p8_particle_setup.h"
 
 extern unsigned char g_ovl_buf[];

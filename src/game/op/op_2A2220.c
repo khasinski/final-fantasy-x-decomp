@@ -1,5 +1,8 @@
 /* tu_320 0x2a2220-0x2a43d8: medium; ~opu_rgba_en (config/tu_map.tsv) */
-/* OP character shading, texture transfers and palette animation. */
+/* Commands of the effect script interpreter (Opus) for color, light, textures and the screen. They set the shade
+ * color and alpha of a character and its weapons, change and restore the scene lights, load textures and palettes,
+ * start a blur, copy the frame buffer and fill the Z buffer. The HSV functions shift the hue, saturation and value of
+ * a character's palettes; yi_18B680.c uses them for map palettes too. */
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/opus_operand.h"

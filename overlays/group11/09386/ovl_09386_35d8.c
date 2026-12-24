@@ -1,3 +1,6 @@
+/* Effect 09386 (Elemental Shift): the scene task, run once per frame. It starts one particle with a sound at bone 1
+ * of the caster and lets the colour of the caster change every 15 frames: red, yellow, green, cyan, blue, magenta and
+ * back to normal. Init and per-frame update of the effect are in ovl_09386_3b00.c and ovl_09386_3d08.c. */
 #include "ego_init.h"
 
 typedef struct {

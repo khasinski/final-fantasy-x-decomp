@@ -1,4 +1,8 @@
 /* tu_324 0x2af1d0-0x2b0fc0: low; ~opp (config/tu_map.tsv) */
+/* Draw functions for the units of effect scripts; the draw loop in opp_2AC750.c picks one by the draw selector of the
+ * unit. They draw effect models and copies of character models, plain or with up to four parallel or point lights, a
+ * line between two units, and the trail of a weapon. A first group draws debug pictures: a spline, a texture, bone
+ * lines and a circle test. Effect overlays use the model and light setup too. */
 /* DEBT(NAME): module and names guessed: animation data readers (see w10.h). */
 #include "common.h"
 #include "ffx/dma_channel.h"

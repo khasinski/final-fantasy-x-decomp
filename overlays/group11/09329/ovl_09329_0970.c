@@ -1,3 +1,7 @@
+/* Effect 09329 (Doze Ball): the caster throws three balls, two frames apart. The first flies to the target and starts
+ * a particle there that applies the damage to all targets; the other two come down on the ground near the target. A
+ * ball bounces off after each impact. Blind Ball (09330) and Mute Ball (09331) compile this same source with other
+ * particle parts through their own small files in this directory. */
 #include "vu0.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"

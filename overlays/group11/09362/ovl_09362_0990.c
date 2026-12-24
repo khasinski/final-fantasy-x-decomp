@@ -1,7 +1,9 @@
+/* Effect 09362 (Death 6013): init of the scene in which the dying caster disappears. It starts the caster's motions,
+ * a sound that follows the caster and one particle; a second particle starts after 152 frames and its callback lets
+ * the caster fade to transparent. When motions and particles are done, the closing task makes the caster invisible. */
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-/* 09362 effect initializer (400 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

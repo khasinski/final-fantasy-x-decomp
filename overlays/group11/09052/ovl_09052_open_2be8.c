@@ -1,3 +1,7 @@
+/* Effect 09052 (Jinx): the scene task, run every tick by the Ego task queue. For each target of the effect, 16 ticks
+ * apart, it starts a particle effect and a positional sound at the top of the character. The size follows the width
+ * of the target within fixed limits, and five character models have their own position correction. After the last
+ * target the task removes itself. */
 /* EE Battle-Effect Overlay: group 0x11, file 09052
  * .text: 0x01B02BE8..0x01B030BC (1 function).
  */

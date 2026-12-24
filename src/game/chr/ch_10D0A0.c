@@ -1,4 +1,8 @@
 /* tu_010 0x10d0a0-0x10d6d0: low; ~Ch (config/tu_map.tsv) */
+/* Texture upload of characters into GS memory. It sets the GS base address of a character's images and palettes
+ * (CLUTs), sends them over the GIF DMA channel, and sends the current pictures of an animated texture over VIF1.
+ * Particle effects and ATEL scripts call the upload directly. The rest is loose helpers: the VIF1 interrupt that
+ * counts finished chains, a GS screen clear, and the save flag that forces projected shadows in battle. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"

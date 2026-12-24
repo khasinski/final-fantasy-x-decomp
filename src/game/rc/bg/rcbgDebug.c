@@ -1,4 +1,8 @@
 /* tu_148 0x190f20-0x193c80: medium; rcbgDebug (config/tu_map.tsv) */
+/* Despite its name, mostly the 2D layers of the map background. It steps the frame animation and the scaling of a
+ * layer and draws it as a textured quad or grid, for rcbgScene.c. It also holds shared helpers: view and projection
+ * matrices, depth values and packets that set or restore GS registers. The debug part, run by rcbgProc in debug mode,
+ * shows character circles, skeletons and points, a layer's texture and GS memory. */
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"

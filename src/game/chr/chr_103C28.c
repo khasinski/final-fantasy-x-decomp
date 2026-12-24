@@ -1,4 +1,8 @@
 /* tu_001 0x103c28-0x1041c8: low; unk_103C28 (config/tu_map.tsv) */
+/* Turns a TIM image with 4-bit or 8-bit pixels and a palette into a texture for the GS. It rounds width and height up
+ * to powers of two, converts the 15-bit colors to 32 bits in GS palette order, assigns the next free place in video
+ * memory and builds the two load packets; a second function sends image and palette. No C code in the game calls
+ * these functions. */
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"

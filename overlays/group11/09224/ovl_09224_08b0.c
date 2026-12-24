@@ -1,3 +1,7 @@
+/* Effect 09224 (Water Spurt): Init of the scene. It starts a particle and the motions of the caster, and after 28
+ * frames a shape with a trail flies from the caster to the first target. On its way it leaves small fading shapes
+ * behind; on arrival a particle starts at the target and the damage is applied (ovl_09224_0c48.c). The flight itself
+ * is in ovl_09224_01b05a10.c. */
 #include "p8_motion.h"
 #include "flight.h"
 #include "p8_particle_setup.h"

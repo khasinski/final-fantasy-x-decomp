@@ -1,3 +1,7 @@
+/* Effect 09649 (Hellfire): starts the scene of the short version; 09351 is the full one. It sets up particles, camera
+ * and the effect script, which a task runs every frame. The caster throws a slab of 18 pieces at the targets, which
+ * hang high above the ground and turn slowly; there the slab breaks apart. Then the targets fall one after the other,
+ * and each takes its damage when it hits the ground, with an impact effect and a screen shake. */
 #include "p8_particle_setup.h"
 #include "effect_script.h"
 #include "model_particle_scene.h"

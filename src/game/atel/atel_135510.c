@@ -1,4 +1,8 @@
 /* tu_061 0x135510-0x135b90: low; unk_135510 (config/tu_map.tsv) */
+/* The last Atel script functions of table 0, which the script interpreter calls by opcode; most change settings of
+ * the game. They allow or forbid pause and soft reset, read the hard disk state, set the kind of sphere grid in the
+ * save options and build the grid new, set the message speed, and switch the texts to English or back. One other
+ * resets the save data to the start of a new game and reads the battle data. */
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"

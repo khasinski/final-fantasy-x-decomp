@@ -1,4 +1,7 @@
-/* 09339 unique state machine (1612 B). */
+/* Effect 09339 (Contamination, Venom): the whole attack of the enemy in the first enemy slot (character 20), as one
+ * task that steps through its states. The enemy moves to the target and turns to it, plays motions 0xB0 to 0xB5,
+ * shows one particle part at its attach point 13 and one at the target, plays two sounds, applies the damage and then
+ * moves a second time. */
 #include "common.h"
 
 #include "ovl_resident.h"
