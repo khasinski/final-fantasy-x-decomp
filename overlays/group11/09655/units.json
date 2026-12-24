@@ -493,10 +493,10 @@
       9655
     ],
     "text_start": "0x01B072A8",
-    "text_end": "0x01B0AC0C",
+    "text_end": "0x01B0AFA0",
     "rodata_start": "0x01B0B640",
-    "functions": 1,
-    "discovered_code_bytes": 14692,
+    "functions": 2,
+    "discovered_code_bytes": 15604,
     "cflags": [
       "-O2",
       "-Btools/cc/ee-as-delay-r5900/"
@@ -545,7 +545,6 @@
       "g_opening_ground_part": "0x01B0C760",
       "g_map_hidden_part": "0x01B0C7E0",
       "g_party_parts": "0x01B0C860",
-      "g_party_part_positions": "0x01B0C8A0",
       "g_gather_shrink_part": "0x01B0C9E0",
       "g_world_origin_part": "0x01B0CA60",
       "g_projectile_part": "0x01B0CAE0",
@@ -651,7 +650,17 @@
       "scene_camera_start_script": "0x01B06918",
       "scene_camera_seq_stop": "0x01B06958",
       "scene_camera_seq_step": "0x01B06968",
-      "dptoli": "0x002EC2A0"
+      "dptoli": "0x002EC2A0",
+      "scene_draw_formation_ground_model": "0x01B07190",
+      "g_ppp_packet_mem": "0x01D98CD0",
+      "scene_ppp_step_part": "0x01B04720",
+      "g_opening_part": "0x01B0C6E0",
+      "g_draw_scene_state": "0x01B0D098",
+      "scene_screen_fade_in_draw": "0x01B047B8",
+      "scene_screen_flash_draw": "0x01B048A8",
+      "scene_sprite_pool_draw": "0x01B06038",
+      "g_draw_frame_count": "0x01B0D090",
+      "g_saved_ppp_packet_ptr": "0x01B1DA8C"
     }
   }
 ]
