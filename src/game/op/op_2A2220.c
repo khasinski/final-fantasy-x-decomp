@@ -718,7 +718,6 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     GsEnvPacket *g = &g_GsEnvInitPacket;
     u16 fba = g->frame.ad.data & 0x1FF;
     int x, y, w, h;
-    u32 rgba;
 
     if (flag == 0) {
         if (fba != 0) {
@@ -778,8 +777,7 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     p->xyz1.z = 1;
     p->xyz0.f = 0;
     p->xyz1.f = 0;
-    rgba = sub->data.draw.color.word;
-    MMI_EXPAND_U8X4_SQ(p, 0xD0, rgba);
+    op_store_rgba_words(&p->rgbaq.ul128, sub->data.draw.color.word);
     p->restoreFrame.ul128 = g->frame.quad;
     p->restoreTag.ul64[0] = 0x5000000000008001UL;
     p->dma.ul64[1] = 0;
