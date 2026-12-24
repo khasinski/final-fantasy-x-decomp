@@ -199,7 +199,7 @@ void MenuNameEntry_DrawKeys(Task *a);
 void MenuNameEntry_DrawKeyCursor(Task *a, int b, int c);
 
 int TkMenuMainGetIgnoreJoinFlag(void);
-extern int g_pppFpTexBuf;
+extern char *g_pppFpTexBuf;
 extern char g_pppFpTexAllocName[];
 
 void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock);
