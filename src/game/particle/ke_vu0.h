@@ -1507,6 +1507,7 @@ VU0_CHECK_OFFSET(HazeSetup, origin, 0x80);
                      : \
                      : "r"(buf), "r"(tbl), "r"(mtx), "r"(arg) \
                      : "$2", "memory")
+/* DEBT(REG): clobbers beyond the text: $3, proved by KeHaze_MkGifPk (52 off without it) */
 #define KE_HAZE_DRAW(clip, arg, out, pos) \
     __asm__ volatile("lqc2     $vf8, 0x0(%1)\n" \
                      "vmulax.xyzw ACC, $vf4, $vf8x\n" \
@@ -1639,7 +1640,7 @@ VU0_CHECK_OFFSET(HazeSetup, origin, 0x80);
                      "2:" \
                      : "=&r"(clip) \
                      : "r"(arg), "r"(out), "r"(pos) \
-                     : "$2", "memory")
+                     : "$2", "$3", "memory")
 #else
 typedef struct KeHazeRegs {
     HazeSetup setup;        /* $vf25, $vf27, $vf29, $vf21, $vf14, $vf20, $vf9, $vf3 */

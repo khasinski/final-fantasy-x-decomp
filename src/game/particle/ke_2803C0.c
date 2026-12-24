@@ -1254,12 +1254,10 @@ int KeHaze_MkGifPk(KeHazeArg *arg)
 {
     s32 pos[4];
     u8 *out = arg->out;
-    register s32 clip __asm__("$5"); /* DEBT(REG): return VU0 clip status in a1 */
-    register s32 rejected __asm__("$4"); /* DEBT(REG): compare clipped flag against 0x80 in a0 */
+    s32 clip;
 
     KE_HAZE_DRAW(clip, arg, out, pos);
-    MIPS_ADDIU0(rejected, 0x80);
-    if (clip != rejected) {
+    if (clip != 0x80) {
         arg->out = out + 0x260;
         arg->depth = pos[2];
         return 1;
