@@ -55,7 +55,7 @@ int snow_flurry_uw_scene_init(void)
 
     for (i = 0; i < g_targets.total; i++) {
         int slot = order[i];
-        float scale = op_random_p(0.2f) * 0.2f + 0.2f;
+        float scale = (op_random_p(0.2f) + 1.0f) * 0.2f;
         P8HitSound *hit;
 
         particle_mgr_start(mgr, obj, 0, delay, 0x14, particle_apply_damage, scale);

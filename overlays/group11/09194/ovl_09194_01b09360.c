@@ -228,7 +228,6 @@ void EgoLzr_draw_strip(TrailEffect *effect, void *unused)
       }
     }
 
-    goto finish; /* DEBT(GOTO): preserve ee-gcc CFG */
     while (i >= 0)
     {
       {
@@ -299,7 +298,6 @@ void EgoLzr_draw_strip(TrailEffect *effect, void *unused)
     }
 
   }
-  finish:
   {
     u32 v1_c = 0x80808080U;
     void *t0_3550;

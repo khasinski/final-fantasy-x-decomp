@@ -80,12 +80,12 @@ int luca_harbor_flash_close(Slot80 *p)
     return 1;
 }
 
-int luca_harbor_effect_init(int a0)
+int luca_harbor_effect_init(int effectId)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = g_work_mem;
     g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
-    g_effect_id = a0;
+    g_effect_id = effectId;
     g_effect_oef2 = g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);

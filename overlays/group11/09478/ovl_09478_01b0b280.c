@@ -25,25 +25,25 @@ s32 effect_task_run_group(u8 group) {
 }
 
 P8Task *effect_task_alloc(P8TaskFn fn) {
-    P8Task *n;
+    P8Task *task;
     if (g_task_free_count == 0) {
         return 0;
     }
-    n = g_task_free_ring;
-    n->prev->next = n->next;
-    n->next->prev = n->prev;
+    task = g_task_free_ring;
+    task->prev->next = task->next;
+    task->next->prev = task->prev;
     if (g_task_free_count >= 2) {
-        g_task_free_ring = n->next;
+        g_task_free_ring = task->next;
     } else {
         g_task_free_ring = 0;
     }
-    n->group = 0;
-    n->arg.value = 0;
+    task->group = 0;
+    task->arg.value = 0;
     g_task_free_count--;
-    n->fn = fn;
-    n->link = 0;
-    n->next = 0;
-    n->prev = 0;
-    n->top = n;
-    return n;
+    task->fn = fn;
+    task->link = 0;
+    task->next = 0;
+    task->prev = 0;
+    task->top = task;
+    return task;
 }

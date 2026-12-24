@@ -15,29 +15,29 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
 extern void Sg_FadeInW(int);
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
-extern void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1);
+extern void screen_overlay_draw_white_flash_cb(void *unused0, void *unused1);
 extern void particle_mgr_free_all(void *);
 
 void screen_overlay_sync_cam_cb(P8PObj *overlay)
 {
-    EffectVec mat0[4];
-    EffectVec mat1[4];
-    EffectVec v;
-    float s;
+    EffectVec screenMatrix[4];
+    EffectVec cameraMatrix[4];
+    EffectVec offset;
+    float scale;
 
-    effect_copy_screen_camera_mtx(mat0, mat1);
-    sceVu0InversMatrix(overlay->basis.matrix, mat1);
-    v.x = 0.0f;
-    v.y = 0.0f;
-    v.z = 5.0f;
-    v.w = 1.0f;
-    sceVu0ApplyMatrix(&overlay->trans, overlay->basis.matrix, &v);
+    effect_copy_screen_camera_mtx(screenMatrix, cameraMatrix);
+    sceVu0InversMatrix(overlay->basis.matrix, cameraMatrix);
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = 5.0f;
+    offset.w = 1.0f;
+    sceVu0ApplyMatrix(&overlay->trans, overlay->basis.matrix, &offset);
     overlay->trans.v.w = 1.0f;
-    s = effect_camera_get_depth_scale() * 0.003f;
-    overlay->scale.v.w = s;
-    overlay->scale.v.z = s;
-    overlay->scale.v.y = s;
-    overlay->scale.v.x = s;
+    scale = effect_camera_get_depth_scale() * 0.003f;
+    overlay->scale.v.w = scale;
+    overlay->scale.v.z = scale;
+    overlay->scale.v.y = scale;
+    overlay->scale.v.x = scale;
 }
 
 void screen_overlay_start_flash_cb(void)

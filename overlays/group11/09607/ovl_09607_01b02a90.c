@@ -21,14 +21,14 @@ static inline void copy_vec(void *dst, void *src)
 void dark_hellfire_origin_sparks_update(void)
 {
     float mat[16];
-    float v40[4];
-    float v50[4];
-    ParticleScene9607 *w = g_scene_work;
+    float spread[4];
+    float radius[4];
+    ParticleScene9607 *scene = g_scene_work;
     int i;
 
-    v50[0] = 0.0f;
-    v50[1] = 0.0f;
-    v50[3] = 1.0f;
+    radius[0] = 0.0f;
+    radius[1] = 0.0f;
+    radius[3] = 1.0f;
 
     for (i = 0; i < 8; i++) {
         AnimatedParticleSlot *p = animated_particle_pool_alloc();
@@ -36,17 +36,17 @@ void dark_hellfire_origin_sparks_update(void)
             break;
         }
         shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 5));
-        copy_vec(p->pos, w->origin);
+        copy_vec(p->pos, scene->origin);
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
-        v50[2] = op_random(80.0f);
-        sceVu0ApplyMatrix(v40, mat, v50);
-        p->pos[0] += v40[0];
+        radius[2] = op_random(80.0f);
+        sceVu0ApplyMatrix(spread, mat, radius);
+        p->pos[0] += spread[0];
         p->pos[1] += op_random(40.0f);
-        p->pos[2] += v40[2];
-        p->velocity[0] = v40[0] * (op_random_p(0.01f) + 0.03f);
+        p->pos[2] += spread[2];
+        p->velocity[0] = spread[0] * (op_random_p(0.01f) + 0.03f);
         p->velocity[1] = -op_random_p(5.0f);
-        p->velocity[2] = v40[2] * (op_random_p(0.01f) + 0.03f);
+        p->velocity[2] = spread[2] * (op_random_p(0.01f) + 0.03f);
         p->angle = op_random(3.1415927f);
         p->acceleration[0] = p->velocity[0] * -0.01f;
         p->acceleration[1] = 0.1f;
@@ -63,33 +63,33 @@ void dark_hellfire_origin_sparks_update(void)
     }
 }
 
-void hellfire_foot_sparks_task(P8Task *a0)
+void hellfire_foot_sparks_task(P8Task *task)
 {
-    float v[4][4];
-    float (*vp)[4];
-    float y;
+    float bonePos[4][4];
+    float (*pos)[4];
+    float groundY;
     int i;
 
-    if (a0->arg.half[0] > 0) {
-        a0->arg.half[0]--;
+    if (task->arg.half[0] > 0) {
+        task->arg.half[0]--;
         return;
     }
-    a0->arg.half[1]--;
-    if (a0->arg.half[1] <= 0) {
-        effect_task_free(a0);
+    task->arg.half[1]--;
+    if (task->arg.half[1] <= 0) {
+        effect_task_free(task);
         return;
     }
 
-    effect_target_get_bone_pos(-1, 0x11, 0, v[0]);
-    effect_target_get_bone_pos(-1, 0x37, 0, v[1]);
-    effect_target_get_bone_pos(-1, 0x92, 0, v[2]);
-    effect_target_get_bone_pos(-1, 0xA3, 0, v[3]);
+    effect_target_get_bone_pos(-1, 0x11, 0, bonePos[0]);
+    effect_target_get_bone_pos(-1, 0x37, 0, bonePos[1]);
+    effect_target_get_bone_pos(-1, 0x92, 0, bonePos[2]);
+    effect_target_get_bone_pos(-1, 0xA3, 0, bonePos[3]);
 
-    y = effect_target_get_ground_y(-1) - 2.0f;
-    vp = v;
-    for (i = 0; i < 2; vp++, i++) {
+    groundY = effect_target_get_ground_y(-1) - 2.0f;
+    pos = bonePos;
+    for (i = 0; i < 2; pos++, i++) {
         AnimatedParticleSlot *p;
-        if ((*vp)[1] < y) {
+        if ((*pos)[1] < groundY) {
             continue;
         }
         p = animated_particle_pool_alloc();
@@ -97,9 +97,9 @@ void hellfire_foot_sparks_task(P8Task *a0)
             break;
         }
         shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 9));
-        copy_vec(p->pos, *vp);
+        copy_vec(p->pos, *pos);
         p->pos[0] += op_random(1.0f);
-        p->pos[1] = y - 1.0f;
+        p->pos[1] = groundY - 1.0f;
         p->pos[2] += op_random(1.0f);
         p->velocity[0] = op_random(0.15f);
         p->velocity[1] = op_random(0.04f) + -0.08f;

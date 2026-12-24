@@ -1,7 +1,7 @@
 #include "trail_scene.h"
 #include "ovl_resident.h"
 
-extern void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3);
+extern void *op_flash_ot(u8 *p, u32 col, u8 alphaLow, u8 alphaHigh);
 
 void effect_color_flash_task_gated(P8Task *task) {
     ColorTrack *fade = task->arg.work;

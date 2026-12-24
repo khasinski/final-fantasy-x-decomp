@@ -331,7 +331,7 @@ again: /* DEBT(GOTO): restart the scan after each call */
         p = &g_ChrMotionGroups[i];
         if (p->data != 0 && p->kind != 2) {
             SG_DisposeMotionGroup(p->kind, p->id, p->sub);
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* DEBT(GOTO): distance 28 as a loop, 14 as a recursion */
         }
     }
 }

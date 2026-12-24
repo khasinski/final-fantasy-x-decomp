@@ -29,8 +29,8 @@ typedef struct {
 typedef struct {
     EgoVec base;
     EgoFloat4 offset;           /* 0x30 */
-    u8 pad40[4];
-    u8 b44;
+    int bone;                   /* 0x40 */
+    u8 mode;                    /* 0x44 */
     u8 pad45[11];
 } ChrFollowPos;
 
@@ -175,7 +175,7 @@ retry:
             ChrScale *chrScale = &g_chr_scale;
             EgoNdPart *part = &g_ground_part;
             chr_follow_pos_init(position, root, &targets->chrs[0]);
-            position->b44 = 6;
+            position->mode = 6;
             position->offset.y = -0.1f;
             mul_vec_init(scale, root, &chrScale->base);
             scale->factor.y = 1.2f;

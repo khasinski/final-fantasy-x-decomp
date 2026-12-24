@@ -21,9 +21,9 @@ int sahagin_eaten_pole_init(void)
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(&g_pole_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     /* The scheduler keeps the order of these stores where it can, so it is not free. */
-    x = 16.6666718f;
-    y = -40.2568626f;
-    z = -154.371979f;
+    x = 16.666672f;
+    y = -40.256863f;
+    z = -154.37198f;
     g_pole_part.pose.position.w = 1.0f;
     g_pole_part.pose.scale[0] = 0.3125f;
     g_pole_part.pose.scale[1] = 0.3125f;

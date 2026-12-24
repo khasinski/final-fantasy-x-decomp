@@ -9,9 +9,9 @@
     "functions": 17,
     "discovered_code_bytes": 1392,
     "syms": {
-      "D_01B015C0": "0x01B015C0",
-      "D_01B015D0": "0x01B015D0",
-      "D_01B015E0": "0x01B015E0"
+      "g_look_at_up": "0x01B015C0",
+      "g_msg_tt_scene_init": "0x01B015D0",
+      "g_msg_tt_scene_close": "0x01B015E0"
     }
   },
   {
@@ -24,9 +24,9 @@
     "functions": 4,
     "discovered_code_bytes": 780,
     "syms": {
-      "D_01B005B0": "0x01B005B0",
-      "D_01B005B4": "0x01B005B4",
-      "D_01B005B8": "0x01B005B8",
+      "g_cue_done": "0x01B005B0",
+      "g_ready_sent": "0x01B005B4",
+      "g_motion_ready": "0x01B005B8",
       "g_particle_heap_buf": "0x01B005BC",
       "g_ppp_packet_buf": "0x01B005C0",
       "g_effect_id": "0x01B005C4",
@@ -46,8 +46,8 @@
       "g_work_mem": "0x01B30F20",
       "g_msg_s1_dead_close": "0x01B01558",
       "g_msg_op_effect_init": "0x01B01570",
-      "D_01B01588": "0x01B01588",
-      "D_01B01598": "0x01B01598",
+      "g_msg_s0_time": "0x01B01588",
+      "g_msg_effect_terminate_time": "0x01B01598",
       "D_01B01400": "0x01B01400",
       "D_01B01410": "0x01B01410",
       "effect_debug_log": "0x01B011C0",
@@ -69,9 +69,9 @@
     "functions": 5,
     "discovered_code_bytes": 444,
     "syms": {
-      "D_01B005B0": "0x01B005B0",
-      "D_01B005B4": "0x01B005B4",
-      "D_01B005B8": "0x01B005B8",
+      "g_cue_done": "0x01B005B0",
+      "g_ready_sent": "0x01B005B4",
+      "g_motion_ready": "0x01B005B8",
       "D_01B005BC": "0x01B005BC",
       "g_ppp_packet_buf": "0x01B005C0",
       "g_effect_id": "0x01B005C4",
@@ -91,8 +91,8 @@
       "D_01B30F20": "0x01B30F20",
       "D_01B01558": "0x01B01558",
       "D_01B01570": "0x01B01570",
-      "D_01B01588": "0x01B01588",
-      "D_01B01598": "0x01B01598",
+      "g_msg_s0_time": "0x01B01588",
+      "g_msg_effect_terminate_time": "0x01B01598",
       "D_01B01400": "0x01B01400",
       "D_01B01410": "0x01B01410",
       "effect_debug_log": "0x01B011C0",

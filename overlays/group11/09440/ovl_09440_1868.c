@@ -21,24 +21,24 @@ extern void effect_apply_damage_all(P8PObj *);
 void shape_draw_work_reset(void);
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-void effect_task_free(void *a0);
-int particle_mgr_update(void *a0, void *a1);
-void effect_target_get_pos(int a0, void *a1, int a2);
-float effect_target_get_yaw(int a0);
+void effect_task_free(void *task);
+int particle_mgr_update(void *manager, void *packet);
+void effect_target_get_pos(int idx, void *pos, int mode);
+float effect_target_get_yaw(int idx);
 void effect_overdrive_slot_reset(void);
-void *effect_target_get_handle(int a0);
-void effect_vibrate_stream_play(void *a0, int a1, int a2);
-void effect_se_play(void *a0, int a1, int a2, int a3);
-void effect_sound_seq_init(void *a0, void *a1, void *a2);
-void *effect_target_get_weapon_handle(int a0, int a1);
-float Ch_GetDataScale(void *a0);
-void effect_color_flash_start(void *a0, int a1);
-float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
-float float_table_sample_smooth(float f0, void *a0, int a1, int a2);
-float vec3_distance(void *a0, void *a1);
-void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
-void animated_trail_draw(void *a0, void *a1, void *a2);
-void particle_mgr_free(void *a0, void *a1);
+void *effect_target_get_handle(int idx);
+void effect_vibrate_stream_play(void *resource, int entry, int vibration);
+void effect_se_play(void *resource, int sound, int pan, int volumeScale);
+void effect_sound_seq_init(void *sequence, void *resource, void *commands);
+void *effect_target_get_weapon_handle(int idx, int hand);
+float Ch_GetDataScale(void *chr);
+void effect_color_flash_start(void *flash, int duration);
+float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
+float float_table_sample_smooth(float t, void *table, int count, int stride);
+float vec3_distance(void *a, void *b);
+void vec3_dir_to_pitch_yaw(void *angles, void *from, void *to);
+void animated_trail_draw(void *trail, void *basis, void *position);
+void particle_mgr_free(void *manager, void *object);
 
 void effect_clear_pause(void);
 
@@ -140,7 +140,7 @@ void banishing_blade_sake_spray_start(void)
     if (g_limit_mode != 0) {
         P8PObj *object = &w->objects[6];
         float ang;
-        u8 *soundSeq;
+        P8SoundSequence *soundSeq;
 
         particle_mgr_start(&g_particle_mgr, object, 6, 0, 0, 0, 0.2f);
         {
@@ -159,7 +159,7 @@ void banishing_blade_sake_spray_start(void)
             ang += 6.2831855f;
         }
         object->rot.f[1] = ang;
-        soundSeq = w->attachment;
+        soundSeq = &w->sakeSound.sound;
         effect_sound_seq_init(soundSeq, g_effect_oef2_data, g_sake_spray_sound_cmds);
         object->attachment = soundSeq;
     }
@@ -261,17 +261,17 @@ void banishing_blade_slash_wave_start(void)
     flash->fix = 0;
     effect_color_flash_start(flash, 0x14);
     if (g_limit_mode != 0) {
-        P8EffectTrack *track = &w->tracks[1];
+        P8Fade *track = &w->tracks[1];
         effect_screen_fade_gray_start(track, 0.7f, 0.6f, 0x28, 0);
-        track->value10 = 0.7f;
+        track->end[0] = 0.7f;
     }
 }
 
-void banishing_blade_path_task(PathTask *task)
+void banishing_blade_path_task(P8Task *task)
 {
     float m[4][4];
     float pos[4];
-    CurvedPath *path = task->work;
+    CurvedPath *path = task->arg.work;
 
     if (path->spline.delay > 0) {
         path->spline.delay--;
@@ -292,17 +292,17 @@ void banishing_blade_path_task(PathTask *task)
         }
         MMI_COPY_VEC_A3(path->moving.trans.f, pos);
     } else {
-        if (path->intensity < 2) {
+        if (path->trail.steps < 2) {
             effect_task_free(task);
             return;
         }
-        path->intensity -= 2;
+        path->trail.steps -= 2;
         MMI_COPY_VEC_A3(pos, path->moving.trans.f);
     }
     if (path->spline.mode == 2) {
         sceVu0UnitMatrix(m);
         m[0][0] = m[1][1] = m[2][2] = 0.1f;
-        animated_trail_draw(path->sprite, m, pos);
+        animated_trail_draw(&path->trail, m, pos);
     }
     if (path->spline.frames == 0) {
         int effectId;

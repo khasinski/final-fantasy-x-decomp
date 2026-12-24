@@ -24,12 +24,30 @@ typedef struct {
     GsEnvEntry fogcol;
 } GsEnvPacket;
 
-/* Read a complete A+D pair through a quadword pointer to preserve the
- * load order relative to stores into the outgoing packet. */
+/* Reads of an A+D pair through a pointer of the type that is read: the whole pair, the register value, the register address, the low
+ * word of the value. As a member of the union the same read would be ordered behind every store before it. */
 static inline u_long128 gsEnvQuad(const GsEnvEntry *entry)
 {
     const u_long128 *quad = &entry->quad;
     return *quad;
+}
+
+static inline u64 gsEnvData(const GsEnvEntry *entry)
+{
+    const u64 *data = &entry->ad.data;
+    return *data;
+}
+
+static inline u64 gsEnvRegister(const GsEnvEntry *entry)
+{
+    const u64 *reg = &entry->ad.reg;
+    return *reg;
+}
+
+static inline u32 gsEnvLowWord(const GsEnvEntry *entry)
+{
+    const u32 *word = (const u32 *)entry->words;
+    return *word;
 }
 
 extern GsEnvPacket g_AbmapGsEnvPacket; /* Sphere Grid copy */
