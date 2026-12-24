@@ -8955,8 +8955,8 @@
 0x00266DE8	func_00266DE8	NkzGetItemSellPrice	func	game/particle/particle_266A48
 0x00266E08	func_00266E08	pppCallbackListRun	func	game/particle/particle_266A48
 0x00266EA0	func_00266EA0	pppCallbackListInit	func	game/particle/particle_266A48
-0x00266EB8	func_00266EB8	pppCallbackListAdd	func	game/particle/particle_266A48_266EB8
-0x00266EE8	func_00266EE8	pppCallbackListRemove	func	game/particle/particle_266A48_266EE8
+0x00266EB8	func_00266EB8	pppCallbackListAdd	func	game/particle/particle_266A48
+0x00266EE8	func_00266EE8	pppCallbackListRemove	func	game/particle/particle_266A48
 0x00266F10	func_00266F10	pppCopyPropOpsAndMatrixPtrs	func	game/particle/eiProg/ppp_266F10
 0x00266F40	func_00266F40	pppEffectInitStub	func	game/particle/eiProg/ppp_266F10
 0x00266F48	func_00266F48	dump_pobj	func	game/particle/eiProg/ppp_266F10
