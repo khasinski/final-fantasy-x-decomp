@@ -1,5 +1,7 @@
 /* tu_226 0x201760-0x2021e8: medium; unk_201760 (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_vram.h"
+#include "ffx/gs_psm.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
@@ -13,15 +15,15 @@ void *TOAdpMenuSheetCell(void *list, int cell, int x, int y, u32 color)
     Qword *packet = (Qword *)list;
     Quad32 *cur;
 
-    packet[0].ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x156, 0, 9);
+    packet[0].ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 9);
     packet[0].ul64[1] = 0x43431EEEEUL;
     packet[1].ul64[0] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
     packet[1].ul64[1] = GS_REG_ALPHA_1;
     packet[2].ul64[0] = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1);
     packet[2].ul64[1] = GS_REG_TEST_1;
-    packet[3].ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x13, 9, 7, 1, 0, 0x2ECC, 0, 0, 0, 1);
+    packet[3].ul64[0] = SCE_GS_SET_TEX0(TO_VRAM_STR, 8, SCE_GS_PSMT8, 9, 7, 1, 0, TO_CLUT_ICON, SCE_GS_PSMCT32, 0, 0, 1);
     packet[3].ul64[1] = GS_REG_TEX0_1;
-    packet[4].ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x14, 9, 7, 1, 0, 0x2ECC, 0, 0, 7, 0);
+    packet[4].ul64[0] = SCE_GS_SET_TEX0(TO_VRAM_STR, 8, SCE_GS_PSMT4, 9, 7, 1, 0, TO_CLUT_ICON, SCE_GS_PSMCT32, 0, 7, 0);
     packet[4].ul64[1] = GS_REG_TEX0_1;
     cur = TOAdpWords4((Quad32 *)&packet[5], 0x80, 0x80, 0x80, color >> 24);
     cur = TOAdpXY2(cur, (cell / 9) * 0xAA, (cell % 9) * 0xE);
@@ -32,7 +34,7 @@ void *TOAdpMenuSheetCell(void *list, int cell, int x, int y, u32 color)
 
 void TOMkpMenuSheetCell(int cell, int x, int y)
 {
-    GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x156, 0, 9);
+    GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 9);
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
     GIF_NEXT();
     GIF_CUR()->ul64[0] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
@@ -41,10 +43,10 @@ void TOMkpMenuSheetCell(int cell, int x, int y)
     GIF_CUR()->ul64[0] = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1);
     GIF_CUR()->ul64[1] = GS_REG_TEST_1;
     GIF_NEXT();
-    GIF_CUR()->ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x13, 9, 7, 1, 0, 0x2ECC, 0, 0, 0, 1);
+    GIF_CUR()->ul64[0] = SCE_GS_SET_TEX0(TO_VRAM_STR, 8, SCE_GS_PSMT8, 9, 7, 1, 0, TO_CLUT_ICON, SCE_GS_PSMCT32, 0, 0, 1);
     GIF_CUR()->ul64[1] = GS_REG_TEX0_1;
     GIF_NEXT();
-    GIF_CUR()->ul64[0] = SCE_GS_SET_TEX0(0x3F00, 8, 0x14, 9, 7, 1, 0, 0x2ECC, 0, 0, 7, 0);
+    GIF_CUR()->ul64[0] = SCE_GS_SET_TEX0(TO_VRAM_STR, 8, SCE_GS_PSMT4, 9, 7, 1, 0, TO_CLUT_ICON, SCE_GS_PSMCT32, 0, 7, 0);
     GIF_CUR()->ul64[1] = GS_REG_TEX0_1;
     GIF_NEXT();
     TOGsWords4(0x80, 0x80, 0x80, 0x80);

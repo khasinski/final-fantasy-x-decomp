@@ -126,7 +126,7 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int openRatio);
 s16 TkMn2GetStatusBG(void);
 int TkMn2DrawStatusBG(int ratio, int mode);
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
-void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
+void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int leftColor, int rightColor);
 extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;
 extern s32 g_TOMesBoxColor0;

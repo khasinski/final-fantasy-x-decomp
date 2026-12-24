@@ -30,7 +30,7 @@ void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 struct TOMsgWindow;
 s32 _TOWaitMessageWaitNormal(struct TOMsgWindow *win);
-void TOTextScrollTick(struct TOMsgWindow *m);
+void TOTextScrollTick(struct TOMsgWindow *window);
 
 int AtelGetHyoukaMenuEnable(void);
 void TOTransTextureMenu(void);
@@ -125,7 +125,7 @@ extern V4Rect4 g_TOBtlElementLampOffShapeIds;
 
 extern char g_MsSePlayDebugFmt[];
 
-void *TOAddPktShapeXYWHC2(void *list, int id, int x, int y, int w, int h, u32 c0, u32 c1); /* as defined in c_1FDD78.c */
+void *TOAddPktShapeXYWHC2(void *list, int id, int x, int y, int w, int h, u32 leftColor, u32 rightColor); /* as defined in c_1FDD78.c */
 
 void TOFuncPadMessageInputValue(int id);
 
@@ -139,6 +139,24 @@ void TOBtlMakeTargetChrStatusBit(void);
 void TOBtlMakeTargetCommandBit(void);
 int TOBtlMakeTargetTargetBit(void); /* no return value */
 extern s32 g_TOBtlTwoSelectMode;
+
+/* Shape numbers of the TOAdp... and TOMkpShape... functions. Below 0xC8 and from _A2 the shapes of g_TOShapeBank0, from _B those of
+ * g_TOShapeBank1, from _C those of g_TOShapeBank2, see TOGetEasyShapeAdrs. */
+enum {
+    MENU_SHAPE_SHEET_A2 = 0xC8, MENU_SHAPE_SHEET_B = 0x190, MENU_SHAPE_SHEET_C = 0x258,
+
+    /* window frame: the top left corner, and the parts that are stretched */
+    MENU_SHAPE_WINDOW_TOP_LEFT = 0xC8, MENU_SHAPE_WINDOW_TOP = 0xC9,
+    MENU_SHAPE_WINDOW_LEFT = 0xCA, MENU_SHAPE_WINDOW_BODY = 0xCB,
+
+    /* window frame of the battle, in order of the columns */
+    MENU_SHAPE_BTL_WINDOW_TOP_LEFT = 0x190, MENU_SHAPE_BTL_WINDOW_LEFT = 0x191, MENU_SHAPE_BTL_WINDOW_BOTTOM_LEFT = 0x192,
+    MENU_SHAPE_BTL_WINDOW_TOP = 0x193, MENU_SHAPE_BTL_WINDOW_BODY = 0x194, MENU_SHAPE_BTL_WINDOW_BOTTOM = 0x195,
+    MENU_SHAPE_BTL_WINDOW_TOP_RIGHT = 0x196, MENU_SHAPE_BTL_WINDOW_RIGHT = 0x197, MENU_SHAPE_BTL_WINDOW_BOTTOM_RIGHT = 0x198,
+
+    /* digits, ten in a row: TOMkpBtlRatioNumber and TOMkpBtlLimitLuluMidareCounter */
+    MENU_SHAPE_RATIO_POINT = 0x1DF, MENU_SHAPE_RATIO_0 = 0x1E0, MENU_SHAPE_COUNTER_0 = 0x1EA
+};
 
 /* Shapes of the pad buttons for the TOMkpShape... functions. A direction is always drawn, ..._ON when it is pressed. */
 enum {
@@ -166,7 +184,7 @@ extern V4IconTbl2 g_TOPadButtonShapeIds;
 int TOSwapRenewMessage(TOMsgWindow *window);
 void TOMkpBaseMesFontLClut(int id, void *text, int x, int y, int clut);
 void TOSeqSetScenePosByName(int bank, const char *name, int x, int y);
-void TOMkpUIPicture(int x, int y, int c0, int c1);
+void TOMkpUIPicture(int x, int y, int leftColor, int rightColor);
 void TOBtlSetInfoWinParam(int chr);
 
 #endif

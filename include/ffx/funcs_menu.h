@@ -11,8 +11,8 @@ void TOMakePktMovieFont1612(TextItem *it, struct TOGlyphInfo *ci);
 void TOMakePktFont1612(TextItem *it, struct TOGlyphInfo *ci);
 void TOMakePktFrame(int fbp, int fbw, int psm, int fbmsk);
 void TOMakePktXYOffset(int x, int y);
-void TOSetPolyG4A_RGBA(struct R4Quad *q, u32 i, u8 r, u8 g, u8 b, u8 a);
-void TODrawPolyG4A(struct R4Quad *q);
+void TOSetPolyG4A_RGBA(struct R4Quad *quad, u32 i, u8 r, u8 g, u8 b, u8 a);
+void TODrawPolyG4A(struct R4Quad *quad);
 void TOMkpSetEnvScreenScissor(void);
 void TOMkpValueFontLClutRightType(int digits, int value, int x, int y, int clut);
 int TOMkpBaseMesFontPlain(void *text, int x, int y); /* no return value */
@@ -21,7 +21,7 @@ void TOMkpBaseMesFontLClutTypeRGBA(int id, void *text, int x, int y, int clut, i
 int TOMkpShapeByKind(int x, int y, int kind); /* no return value */
 int TOMkpMenuIconItemName(int id, int x, int y, int clut); /* no return value */
 int TOMkpValueFontMClutRight(int value, int x, int y, int clut); /* no return value */
-void TOMkpWindowFrame(int x, int y, int w, int h, int c0, int c1);
+void TOMkpWindowFrame(int x, int y, int w, int h, int leftColor, int rightColor);
 void TOMkpSetEnvBtlWindow(void);
 void TOMakePktButtonIconBox(u8 kind, s16 x, s16 y);
 void TOMkpIconSprite(int x, int y, int idx);
@@ -36,7 +36,7 @@ void TOAdpTEX1_AtCursor(int lcm, int mxl, int mmag, int mmin, int mtba, int l, i
 void TOAdpCLAMP_AtCursor(int wms, int wmt, int minu, int maxu, int minv, int maxv);
 void TOAdpCOLCLAMP_AtCursor(u64 colclamp);
 void TOAdpXY2_AtCursor(s32 x, s32 y);
-void TOAdpWords4_AtCursor(s32 a, s32 b, s32 c, s32 d);
+void TOAdpWords4_AtCursor(s32 r, s32 g, s32 b, s32 a);
 void TOAdpGsDirectRGBA_AtCursor(u32 rgba);
 void TOAdpXYZ2Offset_AtCursor(s32 x, s32 y);
 void TOAdpXYZOffset_AtCursor(s32 x, s32 y, s32 z);
@@ -52,15 +52,15 @@ void TOGsTEX1(int lcm, int mxl, int mmag, int mmin, int mtba, int l, int k);
 void TOGsCLAMP(int wms, int wmt, int minu, int maxu, int minv, int maxv);
 void TOGsCOLCLAMP(u64 colclamp);
 void TOGsXY2(s32 x, s32 y);
-void TOGsXYFrac(s32 x, s32 xo, s32 y, s32 yo);
-void TOGsWords4(s32 a, s32 b, s32 c, s32 d);
+void TOGsXYFrac(s32 x, s32 xFrac, s32 y, s32 yFrac);
+void TOGsWords4(s32 r, s32 g, s32 b, s32 a);
 void TOGsDirectRGBA(u32 rgba);
 void TOGsDirectRGBA2(u32 rgba);
 void TOGsXYZ2Offset(s32 x, s32 y);
 void TOGsXYZOffset(s32 x, s32 y, s32 z);
 void TOGsXYZWOffset(s32 x, s32 y, s32 z, s32 w);
-void TOGsWords2Reg10(s32 a, s32 b);
-void TOGsWords3(s32 a, s32 b, s32 c);
+void TOGsWords2Reg10(s32 x, s32 y);
+void TOGsWords3(s32 x, s32 y, s32 z);
 void TOGsFBA(u64 fba);
 void TOGsZBUF(int zbp, int psm, int zmsk);
 void TOGsFOG(int fog);
@@ -77,11 +77,11 @@ GsAdPacket *TOAdpTEX1(GsAdPacket *p, int lcm, int mxl, int mmag, int mmin, int m
 GsAdPacket *TOAdpCLAMP(GsAdPacket *p, int wms, int wmt, int minu, int maxu, int minv, int maxv);
 GsAdPacket *TOAdpCOLCLAMP(GsAdPacket *p, u64 colclamp);
 Quad32 *TOAdpXY2(Quad32 *p, s32 x, s32 y);
-Quad32 *TOAdpXYFrac(Quad32 *p, s32 x, s32 xo, s32 y, s32 yo);
-Quad32 *TOAdpWords4(Quad32 *p, s32 a, s32 b, s32 c, s32 d);
+Quad32 *TOAdpXYFrac(Quad32 *p, s32 x, s32 xFrac, s32 y, s32 yFrac);
+Quad32 *TOAdpWords4(Quad32 *p, s32 r, s32 g, s32 b, s32 a);
 Quad32 *TOAdpGsDirectRGBA(Quad32 *p, u32 rgba);
-Quad32 *TOAdpWords2Reg10(Quad32 *p, s32 a, s32 b);
-Quad32 *TOAdpWords3(Quad32 *p, s32 a, s32 b, s32 c);
+Quad32 *TOAdpWords2Reg10(Quad32 *p, s32 x, s32 y);
+Quad32 *TOAdpWords3(Quad32 *p, s32 x, s32 y, s32 z);
 Quad32 *TOAdpXYZ2Offset(Quad32 *p, s32 x, s32 y);
 Quad32 *TOAdpXYZOffset(Quad32 *p, s32 x, s32 y, s32 z);
 Quad32 *TOAdpXYZWOffset(Quad32 *p, s32 x, s32 y, s32 z, s32 w);
@@ -96,9 +96,9 @@ GsAdPacket *TOAdpSetShapeSheetA(GsAdPacket *p);
 GsAdPacket *TOAdpSetShapeSheetB(GsAdPacket *p);
 GsAdPacket *TOAdpSetShapeSheetC(GsAdPacket *p);
 void *TOAddPktShapeXY(void *list, int id, int x, int y);
-void *TOAddPktShapeXYC2(void *list, int id, int x, int y, u32 c0, u32 c1);
+void *TOAddPktShapeXYC2(void *list, int id, int x, int y, u32 leftColor, u32 rightColor);
 void TOMakePktShapeCursor(int mode, int x, int y);
-int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int leftId, int rightId, int x, int y, int w, u32 leftColor, u32 rightColor);
 void TOMenuTransSmallFacePlyTex(void);
 void TOMenuTransFacePlyTex(void);
 void TOMenuTransFaceSmnTex(void);
@@ -365,8 +365,8 @@ void *TOAdpIconSprite(void *list, int x, int y, int idx);
 MenuShape *TOGetWindowLayoutBank0(u32 id);
 MenuShape *TOGetWindowLayoutBank1(u32 id);
 MenuShape *TOGetWindowLayoutBank2(u32 id);
-void *TOAdpEasyShapeXYWHC2(void *list, int id, int x, int y, int w, int h, u32 c0, u32 c1);
-u8 *TOSkipCode(u8 *s); /* next character of a text string (handles multibyte codes) */
+void *TOAdpEasyShapeXYWHC2(void *list, int id, int x, int y, int w, int h, u32 leftColor, u32 rightColor);
+u8 *TOSkipCode(u8 *text); /* next character of a text string (handles multibyte codes) */
 void TOCloseMessage(int id);
 int TOSetMessageType(int id, int flags);
 u8 *TOGetFontWidth(u8 *text, int flags, int *width, int dict); /* measures one glyph/cell, returns next char */
@@ -811,7 +811,7 @@ void MsEquipSaveWeapon(int a, int b, int c);
 KeyItemData *MsImportantPtr(int id, u8 **pos);
 void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 leftColor, u32 rightColor);
 void TODrawScissorXYWH(int x, int y, int w, int h);
-void TOMkpShapePair(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+void TOMkpShapePair(int leftId, int rightId, int x, int y, int w, u32 leftColor, u32 rightColor);
 void TOMkpMenuSheetCell(int cell, int x, int y);
 void TOMenuSet(int entry, int keepWidth);
 void TOMenuSetMacroCommandType(int id, int index, int type);
