@@ -1,5 +1,9 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09554
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B01410 (27 functions)
+ *
+ * Thrust Kick. The sequence tasks (_seq_) move the caster: run up, kick (motion 200), jump back (201), land (202). Three tasks
+ * (_par0_ to _par2_) start the particles of the kick. A target with the status "eject" turns and flies out of the battle, any
+ * other one only staggers.
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
@@ -9,6 +13,7 @@ extern int rcefGetChrElemNo(int, int);
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
+/* The target, moved by hand while it is hit. */
 extern int g_target_motion_frame;
 extern u8 g_target_base_mtx[];
 extern float g_target_offset[4];
@@ -283,7 +288,6 @@ void thrust_kick_eject_spin_phase2(W3Task *t)
 
 void thrust_kick_stagger_setup_delay18(W3Task *t)
 {
-
     g_target_velocity[1] = g_target_accel[1] = 0;
     rcefTaskSetSeq(t, thrust_kick_stagger_step_task);
     rcefTaskWait(t, 18);

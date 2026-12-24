@@ -1,3 +1,4 @@
+/* 09549: start of a blitzball match. The bubbles and the ball that spins in the middle. */
 #include "particle_step.h"
 #include "particle_runtime.h"
 #include "animated_particle.h"
@@ -17,14 +18,25 @@ extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
 extern int effect_debug_log(char *, ...);
-extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
+extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *, ShapeAnimation *);
 
 int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
-void blitzoff_spawn_bubble(void *pool, void *shape_anim, float *center)
+/* A random number from 0 to 1, and one from -1 to 1. */
+static __inline__ float random_unit(void)
+{
+    return (float)(rand() & 0x7FFF) / 32767.0f;
+}
+
+static __inline__ float random_signed(void)
+{
+    return (random_unit() - 0.5f) * 2.0f;
+}
+
+void blitzoff_spawn_bubble(AnimatedParticlePool *pool, ShapeAnimation *shape_anim, struct Vec4 *center)
 {
     AnimatedParticle *p;
 
@@ -32,14 +44,14 @@ void blitzoff_spawn_bubble(void *pool, void *shape_anim, float *center)
     if (p == 0) {
         return;
     }
-    p->remaining = 0x14;
-    p->life = 0x14;
+    p->remaining = 20;
+    p->life = 20;
     p->flags = 2;
-    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.7f;
-    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.7f;
-    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.7f;
-    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f * 0.1f;
+    p->pos[0] = center->x + random_signed() * 1.7f;
+    p->pos[1] = center->y + random_signed() * 1.7f;
+    p->pos[2] = center->z + random_signed() * 1.7f;
+    p->anim.rotation = TkDegtoRad(random_unit() * 360.0f);
+    p->anim.scale = random_unit() * 0.0625f * 0.1f;
 }
 
 void blitzoff_spinball_init(void)
