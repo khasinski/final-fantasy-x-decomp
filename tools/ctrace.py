@@ -7,6 +7,7 @@
     python3 -P tools/ctrace.py FILE.c FUNCTION --dump L      # the compiler's own dump of a pass instead of the trace:
                                  r rtl, j jump, s cse, G gcse, L loop, t cse2, f flow, c combine, S sched, l lreg, g greg, R sched2
     python3 -P tools/ctrace.py FILE.c FUNCTION --try variants.c    # compare many versions at once
+    python3 -P tools/ctrace.py FILE.c FUNCTION --try variants.c --show TITLE --context 3    # and the whole diff of some of them
 
 A variants file holds complete definitions of the function, each after a line "//// title". A variant may start with
 its own static inline helpers. Every one replaces the function in the working-tree file and is compiled there.
@@ -133,6 +134,10 @@ def try_variants(a, src, old, work):
             rows.append((n, title, " ; ".join(d[:8]) if d else "MATCH"))
         for n, title, note in sorted(rows, key=lambda r: r[0]):
             print(f"{n:5} {title}: {note}")
+        for (title, _), got in zip(tries[1:], asm[2:]):
+            if got is not None and a.show and a.show in title:
+                print(f"\n======== {title}")
+                print("\n".join(difflib.unified_diff(asm[0], got, "original", "variant", lineterm="", n=a.context)))
     finally:
         for f, o in files:
             (ROOT / f).unlink(missing_ok=True)
@@ -147,6 +152,8 @@ def main():
     ap.add_argument("--rev", default="HEAD", help="revision with the matching code")
     ap.add_argument("--all", action="store_true", help="trace both versions, not only the new one")
     ap.add_argument("--try", dest="variants", metavar="FILE", help="compile every variant in FILE and rank them")
+    ap.add_argument("--show", metavar="TITLE", help="with --try: print the whole diff of the variants with this text in the title")
+    ap.add_argument("--context", type=int, default=1, metavar="N", help="with --show: lines around each difference (default 1)")
     ap.add_argument("--dump", default="", metavar="LETTERS", help="print these compiler dumps (gcc -d) of the function")
     a = ap.parse_args()
     work = ROOT / "build/ctrace"
