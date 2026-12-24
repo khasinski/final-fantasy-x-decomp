@@ -50,7 +50,9 @@
 #define SCE_GS_PSMCT16S 0x0A
 #define SCE_GS_PSMZ24 0x31
 
-/* The registers that a GIF tag lists, the first in the lowest four bits. AD: value and register address. */
+/* The registers that a GIF tag lists, the first in the lowest four bits. AD: value and register address. NOP: skipped,
+ * fills the list up to whole quadwords. */
+#define GIF_REG_PRIM   0ULL
 #define GIF_REG_RGBAQ  1ULL
 #define GIF_REG_ST     2ULL
 #define GIF_REG_UV     3ULL
@@ -58,6 +60,7 @@
 #define GIF_REG_XYZ2   5ULL
 #define GIF_REG_TEX0_1 6ULL
 #define GIF_REG_AD     14ULL
+#define GIF_REG_NOP    15ULL
 #define GIF_REGS2(a, b) ((a) | ((b) << 4))
 #define GIF_REGS3(a, b, c) (GIF_REGS2(a, b) | ((c) << 8))
 #define GIF_REGS4(a, b, c, d) (GIF_REGS2(a, b) | (GIF_REGS2(c, d) << 8))

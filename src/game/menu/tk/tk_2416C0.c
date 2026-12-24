@@ -5,6 +5,7 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/menu_packet.h"
 #include "ffx/gs_values.h"
 #include "ffx/gs_prim.h"
 #include "ffx/menu_screens.h"
@@ -53,7 +54,7 @@ static inline u64 *draw_hline(u64 *packet, int x, int y, int w, u32 color0, u32 
 {
     int right = x + w;
     packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 6);
-    packet[1] = 0xF51510ULL;
+    packet[1] = MENU_REGS_LINE;
     packet[2] = PRIM_LINE_SMOOTH;
     packet[3] = color0;
     packet[4] = x | ((long)y << 16);
@@ -69,11 +70,11 @@ static inline u64 *draw_strip_r(u64 *packet, int x, int y, int rows, u16 *curve,
     int i;
 
     packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 2);
-    packet[1] = 0x10;
+    packet[1] = GIF_REGS2(GIF_REG_PRIM, GIF_REG_RGBAQ);
     packet[2] = PRIM_LINE_STRIP_SMOOTH;
     packet[3] = color;
     packet[4] = SCE_GIF_SET_TAG(0, 1, 0, 0, 1, 1) | rows;
-    packet[5] = 5;
+    packet[5] = GIF_REG_XYZ2;
     out = packet + 6;
     for (i = 0; i < rows; curve++, y += 16, i++) {
         *out++ = (x + *curve + offset) | ((long)y << 16);
@@ -90,11 +91,11 @@ static inline u64 *draw_strip_l(u64 *packet, int x, int y, int rows, u16 *curve,
     int i;
 
     packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 2);
-    packet[1] = 0x10;
+    packet[1] = GIF_REGS2(GIF_REG_PRIM, GIF_REG_RGBAQ);
     packet[2] = PRIM_LINE_STRIP_SMOOTH;
     packet[3] = color;
     packet[4] = SCE_GIF_SET_TAG(0, 1, 0, 0, 1, 1) | rows;
-    packet[5] = 5;
+    packet[5] = GIF_REG_XYZ2;
     out = packet + 6;
     for (i = 0; i < rows; curve++, y += 16, i++) {
         *out++ = (x - *curve + offset) | ((long)y << 16);
@@ -108,7 +109,7 @@ static inline u64 *draw_strip_l(u64 *packet, int x, int y, int rows, u16 *curve,
 static inline u64 *draw_box(u64 *packet, int x0, int y0, int x1, int y1, u32 colorLeft, u32 colorRight)
 {
     packet[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 1, 8);
-    packet[1] = 0xF5515510ULL;
+    packet[1] = MENU_REGS_BOX;
     packet[2] = PRIM_QUAD;
     packet[3] = colorLeft;
     packet[4] = x0 | ((long)y0 << 16);
@@ -187,7 +188,7 @@ u64 *MenuDraw_Line(u64 *packet, int x, int y, int w, u32 color0, u32 color1)
     right = x + w * 16;
     y = y * 16 + MENU_ORIGIN_Y * 16;
     packet[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
-    packet[1] = 0xF51510;
+    packet[1] = MENU_REGS_LINE;
     packet[2] = PRIM_LINE_SMOOTH;
     packet[3] = color0;
     packet[4] = x | ((long)y << 16);

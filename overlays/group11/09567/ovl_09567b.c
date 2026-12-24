@@ -1,10 +1,5 @@
 #include "ffx/particle_step.h"
-/* EE Battle-Effect Overlay: group 0x11, file 09567
- * Load base: 0x01B00000, .text: 0x01B01148..0x01B01D04
- *
- * Particle scene shell ("tt_scene"): ppp part start/run/free, a small timed-callback ring
- * (24-byte entries, 8-byte slots) and debug-print stubs.
- */
+/* Overlay 09567: start and frame of the scene outside of Home, and the flash that lights the second monster. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
 #include "particle_runtime.h"
@@ -48,6 +43,8 @@ extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
+#define PARTICLE_HEAP_SIZE 0x80000   /* the packets follow behind it */
+
 int effect_debug_log(char *fmt, ...);
 void effect_debug_error(char *fmt, ...);
 int effect_debug_screen_print(char *fmt, ...);
@@ -56,52 +53,54 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int home_outside_part1_update(Slot80 *p)
+int home_outside_part1_update(Slot80 *slot)
 {
-    float k = 0.1f;
-    Sg_PLightDefine(0, 19.899818420410156f, -12.199919700622559f, 49.399810791015625f, (float)(int)(g_flash_light_radius_curve[g_tt_scene.frame] * k), 200, 128, 128, 0);
+    float scale = 0.1f;
+
+    Sg_PLightDefine(0, 19.899818420410156f, -12.199919700622559f, 49.399810791015625f, (float)(int)(g_flash_light_radius_curve[g_tt_scene.frame] * scale), 200, 128, 128, 0);
     Ch_PLightSetEnable(g_monster2_chr, 1);
     effect_debug_screen_locate(32, 27);
-    effect_debug_screen_print(g_msg_rate, (int)(g_flash_light_radius_curve[g_tt_scene.frame] * k));
-    pppSetMatrix(p);
+    effect_debug_screen_print(g_msg_rate, (int)(g_flash_light_radius_curve[g_tt_scene.frame] * scale));
+    pppSetMatrix(slot);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(slot, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(p);
+        _pppAllFreePObject(slot);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
+        _pppStartPart(slot, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     }
     return 1;
 }
-int home_outside_part1_end(Slot80 *p)
+
+int home_outside_part1_end(Slot80 *slot)
 {
     effect_debug_log(g_msg_s1_flash_close, g_effect_frame);
     Sg_PLightDispose();
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
+    _pppAllFreePObject(slot);
     return 1;
 }
 
-int home_outside_init(int a)
+int home_outside_init(int id)
 {
     u8 *base;
-    HeapCfg *c;
+    HeapCfg *config;
 
     effect_debug_log(g_msg_op_effect_init);
     base = g_work_mem;
     g_particle_heap_buf = base;
-    g_ppp_packet_buf = base + 0x80000;
-    g_effect_id = a;
+    g_ppp_packet_buf = base + PARTICLE_HEAP_SIZE;
+    g_effect_id = id;
     g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    c = g_particle_cfg;
-    BindParticleResources(&g_particle_heap_mgr, c);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, PARTICLE_HEAP_SIZE);
+    config = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, config);
     timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 12);
     g_monster1_chr = AtelGetCharHandleFromBindPC2(20);
     if (g_monster1_chr == 0) {

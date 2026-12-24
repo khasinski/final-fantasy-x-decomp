@@ -1,10 +1,5 @@
 #include "ffx/particle_step.h"
-/* EE Battle-Effect Overlay: group 0x11, file 09660
- * Load base: 0x01B00000, .text: 0x01B00700..0x01B01364
- *
- * Particle scene shell ("tt_scene"): ppp part start/run/free, a small timed-callback ring
- * (24-byte entries, 8-byte slots) and debug-print stubs.
- */
+/* Overlay 09660: a dome and a column of light, one particle part that the list of timed effects starts, runs and closes. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
 #include "particle_slot_pose.h"
@@ -41,6 +36,8 @@ extern char g_msg_tt_scene_init[];
 extern char g_msg_tt_scene_close[];
 
 extern void *g_pppPacketPtr;
+
+#define PARTICLE_HEAP_SIZE 0x80000   /* the packets follow behind it */
 
 int effect_debug_log(char *fmt, ...);
 void effect_debug_error(char *fmt, ...);
@@ -83,14 +80,14 @@ int dome_column_effect_init(int id)
     effect_debug_log(g_msg_op_effect_init);
     base = g_work_mem;
     g_particle_heap_buf = base;
-    g_ppp_packet_buf = base + 0x80000;
+    g_ppp_packet_buf = base + PARTICLE_HEAP_SIZE;
     g_effect_id = id;
     g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, PARTICLE_HEAP_SIZE);
     config = g_particle_cfg;
     BindParticleResources(&g_particle_heap_mgr, config);
     timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 1);
@@ -135,7 +132,7 @@ int dome_column_effect_update(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(1) != 0) {
-        effect_debug_screen_locate(0x20, 0x1A);
+        effect_debug_screen_locate(32, 26);
         effect_debug_screen_print(g_msg_s0_time, g_tt_scene.frame);
         running = timed_effect_ring_update(&g_tt_scene);
     }
@@ -145,7 +142,7 @@ int dome_column_effect_update(void)
         MsEffectTerminate(g_effect_id);
         return 1;
     }
-    g_effect_frame = g_effect_frame + 1;
+    g_effect_frame++;
     return 1;
 }
 
