@@ -3,7 +3,7 @@
 #include "ultima_fury_blast.h"
 
 #include "ovl_resident.h"
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int);
 extern void ego_effect_start_task(UltimaFuryScene *);
 
 extern void *g_packet_buf_start;
@@ -20,13 +20,13 @@ extern HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
-int ultima_fury_init(void)
+int ultima_fury_init(int effect_id)
 {
     int out;
     HeapCfg *p;
     int r;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(effect_id);
     g_packet_buf_start = g_packet_buf;
     ego_task_tag_init(&g_task_tag);
     ego_ctrl_init(&g_scene_root, 0);
