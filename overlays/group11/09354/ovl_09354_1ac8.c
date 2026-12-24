@@ -10,8 +10,8 @@ typedef struct {
     s32 w28;            /* 0x28 */
 } Ovl9354Eff;
 
-extern u8 D_01B00790[];
-extern void func_01B01828(void *);
+extern u8 g_task_tag[];
+extern void ego_effect_scene_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
@@ -34,8 +34,8 @@ static __inline__ void call_a5f0(void *a0, void *a1)
 
 void ego_effect_start_task_reset_frame(Ovl9354Eff *eff)
 {
-    call_a1e8(eff, (void *)func_01B01828, eff);
-    call_a5f0(D_01B00790, eff);
+    call_a1e8(eff, (void *)ego_effect_scene_task, eff);
+    call_a5f0(g_task_tag, eff);
     eff->w28 = 0;
     eff->w18 = 0;
 }

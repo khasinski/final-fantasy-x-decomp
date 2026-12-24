@@ -125,7 +125,7 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
             q->d[1] = 0x42;
         }
         tri = (Triangle *)(grp + 1);
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         sceDmaSend(ch, (void *)0xF0000000U);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
@@ -148,7 +148,7 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
                 WRITE_VERTEX(23, 1);
                 WRITE_VERTEX(24, 2);
                 if (++cnt >= 20) {
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     cnt = 0;
                     info ^= 1;
@@ -164,7 +164,7 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
             pkt->q = 0;
             pkt->w[0] = (cnt * 10) | 0x70000000;
             cnt = 0;
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
             p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
@@ -174,5 +174,5 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
             p++;
         }
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

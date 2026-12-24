@@ -18,12 +18,12 @@ typedef struct {
     u8 b05;
     u8 pad06[2];
 } Ovl9423Call;
-extern void fn_ovl_9120(Ovl9423Msg_09423 *msg);
+extern void EgoVec_visit(Ovl9423Msg_09423 *msg);
 extern void fn_sys_2dd050(void *, void *, void *);
 void EgoMulVec_visit(Ovl9423Msg_09423 *msg) {
     EgoMulVec *obj;
     Ovl9423Call call;
-    fn_ovl_9120(msg);
+    EgoVec_visit(msg);
     if ((u8)(msg->b04 & 1) == 0) {
         return;
     }

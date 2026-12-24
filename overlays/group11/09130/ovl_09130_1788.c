@@ -5,8 +5,8 @@
 #include "ovl_9141_types.h"
 #include "ovl_resident.h"
 
-extern int D_01B004E0;
-extern Ovl9141ObjC30 D_01B00C30;
+extern int g_caster_id;
+extern Ovl9141ObjC30 g_bg_light;
 
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoListItm_unlink(void *);
@@ -40,16 +40,16 @@ void ego_multi_hit_strike_damage_fade_task_015s(Ovl9141Msg1668 *msg)
     case 0:
         if (t >= 0.15f) {
             u16 h;
-            MsSetDamage(D_01B004E0, -5, 0);
+            MsSetDamage(g_caster_id, -5, 0);
             h = eff->h2D4;
             eff->h2D4 = h + 1;
         }
         break;
     case 1:
         if (t >= 1.0f) {
-            D_01B00C30.f60 = D_01B00C30.f64 = D_01B00C30.f68 = D_01B00C30.f6C = 1.0f;
-            D_01B00C30.f30 = D_01B00C30.f34 = D_01B00C30.f38 = 1.0f;
-            call_60e8(&D_01B00C30, 0, 0.05f, 1.0f);
+            g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 1.0f;
+            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 = 1.0f;
+            call_60e8(&g_bg_light, 0, 0.05f, 1.0f);
             call_c4b8(msg->p00);
         }
         break;

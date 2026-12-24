@@ -3,7 +3,7 @@
 
 #include "ffx/types.h"
 
-extern ShapeDrawParams D_01B00F20;
+extern ShapeDrawParams g_shape_draw_work;
 void *op_shape_draw(void *, ShapeDrawParams *);
 
 #endif

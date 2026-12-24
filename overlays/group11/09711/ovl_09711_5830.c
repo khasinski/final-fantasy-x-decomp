@@ -12,16 +12,16 @@ typedef struct RingEnt_09711_5830 {
     u8 pad38[8];
 } RingEnt_09711_5830;             /* 0x40 */
 
-extern RingEnt_09711_5830 D_01B10490[512];
-extern int D_01B18490;
-extern int D_01B18494;
+extern RingEnt_09711_5830 g_line_trail_pool[512];
+extern int g_line_trail_next_index;
+extern int g_line_trail_wrap_index;
 
 static inline RingEnt_09711_5830 *alloc_ring(void)
 {
-    RingEnt_09711_5830 *e = &D_01B10490[D_01B18490];
-    D_01B18490++;
-    if (D_01B18490 >= 512) {
-        D_01B18490 = D_01B18494;
+    RingEnt_09711_5830 *e = &g_line_trail_pool[g_line_trail_next_index];
+    g_line_trail_next_index++;
+    if (g_line_trail_next_index >= 512) {
+        g_line_trail_next_index = g_line_trail_wrap_index;
     }
     return e;
 }

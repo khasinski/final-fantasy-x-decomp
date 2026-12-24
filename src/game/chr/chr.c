@@ -16,7 +16,7 @@ extern char g_ChrFmtElem[];
 extern char g_ChrFmtFcv[];
 extern char g_ChrFmtMdl[];
 extern char g_ChrFmtCollision[];
-void func_00100108(void *);
+void SG_InitBoneIdentity(void *);
 void *SgRealloc(void *a, s32 b);
 
 void SG_InitBones(Chr *chr)
@@ -52,9 +52,9 @@ void SG_InitBones(Chr *chr)
     }
 
     for (i = 0; i < hdr->boneCount; i++) {
-        func_00100108(&chr->slots[i]);
+        SG_InitBoneIdentity(&chr->slots[i]);
     }
-    func_00100108(&chr->rootBone);
+    SG_InitBoneIdentity(&chr->rootBone);
     chr->rootBone.index = -1;
 
     for (i = 0; i < hdr->boneCount; i++) {
@@ -109,7 +109,7 @@ void SG_InitBones(Chr *chr)
         ChrSlotData *res;
         s32 flag;
 
-        p->data = res = func_00100178(i, hdr->models, hdr->version);
+        p->data = res = Ch_ModelGetData(i, hdr->models, hdr->version);
         p->alpha = 1.0f;
         flag = FLAGS_BIT(chr, 21);
         if (res->h18 != 0) {
@@ -120,7 +120,7 @@ void SG_InitBones(Chr *chr)
     Ch_ModelCreatePacket(chr);
 }
 
-void func_001001B8(ChrHdr *hdr);
+void Ch_ModelDataMapping(ChrHdr *hdr);
 void Ch_RelElemMapping(ParamTblEntry *, u32);
 
 void Ch_ArcMapping(ParamTbl *arc)
@@ -135,7 +135,7 @@ void Ch_ArcMapping(ParamTbl *arc)
                 arc->entries[i].address += diff;
                 switch (i) {
                 case 0:
-                    func_001001B8(DISC_PTR(ChrHdr, arc->entries[0].address));
+                    Ch_ModelDataMapping(DISC_PTR(ChrHdr, arc->entries[0].address));
                     break;
                 case 4:
                     Ch_RelElemMapping(&arc->entries[4], diff);
@@ -315,7 +315,7 @@ ChrParam *Ch_BlkNew(s32 id, ChrHdr *hdr, ChrParamSub *tex)
     CALL_bzero_INT((u8 *)r, sizeof(ChrParam));
     r->id = id;
     r->hdr = hdr;
-    func_001001B8(hdr);
+    Ch_ModelDataMapping(hdr);
     r->textures = tex;
     r->dataScale = 1.0f;
     r->scale = 1.0f;
@@ -989,7 +989,7 @@ void Ch_CbMapping(Chr *chr, ChrParam *blk)
     chr->hdr = hdr;
     if (chr->ents != 0) {
         for (i = 0; i < hdr->modelCount; i++) {
-            chr->ents[i].data = func_00100178(i, hdr->models, hdr->version);
+            chr->ents[i].data = Ch_ModelGetData(i, hdr->models, hdr->version);
         }
     }
 }
@@ -1000,7 +1000,7 @@ typedef struct {
     float f8;
 } RecC_3005C8;
 
-extern s16 D_00300500[0x62];
+extern s16 g_ChrFlag2Ids[0x62];
 extern RecC_3005C8 g_ChrIdFloats[13];
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
 void Ch_SetShade(Chr *chr, float v, s32 frames);
@@ -1118,7 +1118,7 @@ Chr *Ch_Allocate(s32 id)
     Ch_ClothReset(chr);
     Ch_ClothSetFast(chr);
     {
-        s16 *p = D_00300500;
+        s16 *p = g_ChrFlag2Ids;
         u32 k;
         for (i = 0; (u32)i < 0x62; i++, p++) {
             if (chr->id == *p) {
@@ -1398,7 +1398,7 @@ void Ch_FunctionHistoryPush(s32 *a0)
     MIPS_STORE_RA_T7(&ra_save);
     strncpy((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].ra = ra_save;
-    g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].arg = D_00307F2C;
+    g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].arg = g_SgFrameCount;
     g_ChrFunctionHistoryIdx = (g_ChrFunctionHistoryIdx + 1) & 0x7F;
 }
 
@@ -1423,7 +1423,7 @@ void Sg_InitAll(void)
     }
     Sg_InitFilter();
     Sg_DbInitAll();
-    func_0011ECC8();
+    Sg_Dmy();
     Ch_SysSetKeepSpeed(1);
     Ch_FunctionHistoryInit();
     Ch_TextureSpecInitAll();

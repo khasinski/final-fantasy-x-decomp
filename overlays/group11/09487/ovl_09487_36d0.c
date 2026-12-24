@@ -1,19 +1,19 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern struct Chr *D_01B00658;
-extern float D_01B0074C;
-extern float D_01B00750;
-extern int D_01B00768;
-extern float D_01B00A00[4];
+extern struct Chr *g_reaper_chr;
+extern float g_reaper_anchor_back_dist;
+extern float g_reaper_anchor_offset_y;
+extern int g_reaper_mdc;
+extern float g_reaper_anchor_pos[4];
 
 struct Chr;
 extern float Ch_GetThicknessBtl(struct Chr *chr);
 
 void reaper_reset_calc_norm(void)
 {
-    Ch_SetCalcNorm(D_01B00658, 0);
-    D_01B00768 = 0;
+    Ch_SetCalcNorm(g_reaper_chr, 0);
+    g_reaper_mdc = 0;
 }
 
 #define SHARED_FN reaper_compute_anchor_mtx

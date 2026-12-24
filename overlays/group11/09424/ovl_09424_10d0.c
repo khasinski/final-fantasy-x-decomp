@@ -14,8 +14,8 @@ typedef struct {
     s32 w08;
 } Item81F0;
 
-extern Hdr628 D_01B00628;
-extern Item81F0 D_01B081F0[];
+extern Hdr628 g_targets;
+extern Item81F0 g_target_hit_states[];
 
 extern s32 effect_target_get_chr_id(s32);
 extern void effect_apply_damage(s32, s32);
@@ -26,10 +26,10 @@ s32 desperado_is_target_in_arc(s32 a0);
 
 void desperado_hit_scan_task(void)
 {
-    Item81F0 *s1 = D_01B081F0;
+    Item81F0 *s1 = g_target_hit_states;
     s32 i;
 
-    for (i = 0; i < D_01B00628.count; i++, s1++) {
+    for (i = 0; i < g_targets.count; i++, s1++) {
         if (s1->w00 > 0) {
             s1->w00--;
         } else if (s1->w08 == 0) {

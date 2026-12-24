@@ -2,7 +2,7 @@
 #include "color_track.h"
 #include "p8_types.h"
 
-extern u8 *D_01B0A478;
+extern u8 *g_scene_work;
 extern void diamond_dust_shards_update_task(P8Task *);
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
@@ -10,7 +10,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
 void diamond_dust_shatter_start(void) {
-    u8 *base = D_01B0A478;
+    u8 *base = g_scene_work;
     ColorTrack *p = (ColorTrack *)(base + 0x5BE0);
     BlurTrack *arr;
     P8Task *h;

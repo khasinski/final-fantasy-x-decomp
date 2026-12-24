@@ -13,30 +13,30 @@ extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B005B8[];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_timeline[];
 extern int D_01B005E8;
 extern int D_01B005EC;
-extern int D_01B005F0;
-extern int D_01B005F4;
-extern int D_01B005F8;
-extern void *D_01B005FC;
-extern u8 *D_01B00600;
-extern u8 *D_01B00604;
-extern HeapCfg *D_01B00608;
-extern HeapMgr D_01B00610;
-extern Slot80 D_01B00640;
-extern void *D_01B006C0;
-extern u8 D_01B006C8[];
-extern char D_01B011A0[];
-extern char D_01B011B8[];
-extern char D_01B011C8[];
-extern char D_01B011D8[];
-extern u8 D_01B01220[];
-extern u8 D_01B3C510[];
+extern int g_motion_ready;
+extern int g_effect_id;
+extern int g_effect_frame;
+extern void *g_effect_oef2;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_elec_part;
+extern void *g_tidus_chr;
+extern u8 g_tt_scene[];
+extern char g_msg_s1_elec_close[];
+extern char g_msg_op_effect_init[];
+extern char g_msg_pc_tidus[];
+extern char g_msg_effect_terminate[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
-extern int func_01B00E20(char *, ...);
-extern int func_01B00E50(char *, ...);
+extern int effect_debug_log(char *, ...);
+extern int effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void timed_effect_ring_update(void *);
 extern void timed_effect_ring_end_quiet(void *);
@@ -64,29 +64,29 @@ int celestial_sphere_part0_update(void)
 {
     float pos[4];
 
-    g_PppCurrentHeapMgr = &D_01B00610;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    Ch_ElemGetPos(D_01B006C0, 0x2B, 0, (struct Vec4 *)pos);
-    D_01B00640.pose.position.x = pos[0];
-    D_01B00640.pose.position.y = pos[1];
-    D_01B00640.pose.position.z = pos[2];
-    pppSetMatrix(&D_01B00640);
+    Ch_ElemGetPos(g_tidus_chr, 0x2B, 0, (struct Vec4 *)pos);
+    g_elec_part.pose.position.x = pos[0];
+    g_elec_part.pose.position.y = pos[1];
+    g_elec_part.pose.position.z = pos[2];
+    pppSetMatrix(&g_elec_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00610;
-    return _pppRunPart(&D_01B00640, PARTICLE_STEP_CALLBACKS) == 0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    return _pppRunPart(&g_elec_part, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int celestial_sphere_part0_end(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00610;
-    _pppAllFreePObject(&D_01B00640);
-    func_01B00E20(D_01B011A0, D_01B005F8);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_elec_part);
+    effect_debug_log(g_msg_s1_elec_close, g_effect_frame);
     return 1;
 }
 
-int func_01B00AA8(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
@@ -95,32 +95,32 @@ int celestial_sphere_init(int arg)
 {
     HeapCfg *c;
 
-    func_01B00E20(D_01B011B8);
-    D_01B005F4 = arg;
-    D_01B00600 = D_01B3C510;
-    D_01B00604 = D_01B00600 + 0x100000;
-    D_01B005FC = D_01B01220;
-    op_oef2_set2(D_01B005FC);
-    op_oef2_tex_clut_cue_multi(D_01B005FC, 0, 0x3E8, 0x2000);
-    D_01B00608 = P8ParticleConfig(D_01B005FC, 0);
-    _pppInitData(D_01B00608, D_01B00040);
-    pppInitEnv(&D_01B00610, D_01B00608, D_01B00600, 0x100000);
-    c = D_01B00608;
-    BindParticleResources(&D_01B00610, c);
-    timed_effect_ring_init(D_01B006C8, D_01B005B8, 1);
-    D_01B006C0 = AtelGetCharHandleFromBindPC2(0);
-    if (D_01B006C0 == 0) {
-        func_01B00E50(D_01B011C8);
+    effect_debug_log(g_msg_op_effect_init);
+    g_effect_id = arg;
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x100000;
+    g_effect_oef2 = g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x100000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(g_tt_scene, g_effect_timeline, 1);
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    if (g_tidus_chr == 0) {
+        effect_debug_error(g_msg_pc_tidus);
     }
     return 1;
 }
 
-int func_01B00BE0(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B00BE8(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -128,8 +128,8 @@ int func_01B00BE8(void)
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B005E8
 #define SHARED_S2 D_01B005EC
-#define SHARED_S3 D_01B005F4
-#define SHARED_S4 D_01B005F0
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -139,29 +139,29 @@ int func_01B00BE8(void)
 
 int celestial_sphere_update(void)
 {
-    if (Sg_GetCurExecFrames() == 0 || D_01B005F0 == 0) {
+    if (Sg_GetCurExecFrames() == 0 || g_motion_ready == 0) {
         return 0;
     }
-    g_pppPacketPtr = D_01B00604;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        timed_effect_ring_update(D_01B006C8);
+        timed_effect_ring_update(g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end_quiet(D_01B006C8);
-        func_01B00E20(D_01B011D8);
-        MsEffectTerminate(D_01B005F4);
+        timed_effect_ring_end_quiet(g_tt_scene);
+        effect_debug_log(g_msg_effect_terminate);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B005F8++;
+    g_effect_frame++;
     return 1;
 }
 
-int func_01B00D50(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B00D58(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }

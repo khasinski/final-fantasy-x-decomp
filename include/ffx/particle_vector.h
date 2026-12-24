@@ -12,7 +12,7 @@ extern char g_OpFpEffectFreeMsg[];
 extern char g_OpEtBattleEffectInitMsg[];
 extern char g_OpEtPrayEffSendReadThroughMsg[];
 extern u8 g_OpBattleEffect;
-extern OpusPool *D_0054D5E8[];
+extern OpusPool *g_OpusPools[];
 ScriptSub *opus_no_get(OpusPool *pool, ScriptSub *sub, s16 id);
 
 /* DEBT(CAST): direct indexing swaps the EE address registers in the removal loops. */

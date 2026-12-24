@@ -1,8 +1,8 @@
 #include "particle_part_scene.h"
 
 #include "vector_ops.h"
-extern u8 D_01B0A448;
-extern PartScene9612 *D_01B0A568;
+extern u8 g_particle_mgr_cfg2;
+extern PartScene9612 *g_scene_work;
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_screen_blur_start(BlurTrack *, int);
@@ -11,23 +11,23 @@ extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_zoom_blur_start(void *, int);
 
 void dark_ifrit_summon_drop_prepare(void) {
-    PartScene9612 *s = D_01B0A568;
+    PartScene9612 *s = g_scene_work;
     s->vec1500[1] = s->vec1510[1] - 120.0f;
 }
 
 void dark_ifrit_summon_drop_step(void) {
-    PartScene9612 *s = D_01B0A568;
+    PartScene9612 *s = g_scene_work;
     s->vec1500[1] += 1.5f;
 }
 
 void dark_ifrit_summon_landing_impact_start(void) {
-    PartScene9612 *s = D_01B0A568;
+    PartScene9612 *s = g_scene_work;
     P8PObj *obj = &s->parts.objects[7];
     BlurTrack *blur;
     ParticleShake *wave;
     u8 *p;
 
-    particle_mgr_start(&D_01B0A448, obj, 2, 21, 0, 0, 0.3f);
+    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 21, 0, 0, 0.3f);
     copy_vec(obj->trans.f, s->vec1510);
     *(obj->rot.f + 1) = s->f1800;
     *(obj->trans.f + 1) -= 2.0f;

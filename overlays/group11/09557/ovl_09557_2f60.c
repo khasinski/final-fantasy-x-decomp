@@ -16,9 +16,9 @@ loop:
         if (burst->timer > 0) {
             break;
         }
-        screen_shake_start(&D_01B00A68, 0.0f, 0.0f, 1.0f, 3.0f, 1.0f, 0.0f, 15.0f, 0);
-        ego_part_init(&burst->part, &D_01B00A48, &burst->mat, D_01B1055C, &D_01B10530, 3);
-        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00640, 5, 0));
+        screen_shake_start(&g_screen_shake, 0.0f, 0.0f, 1.0f, 3.0f, 1.0f, 0.0f, 15.0f, 0);
+        ego_part_init(&burst->part, &g_effect_root, &burst->mat, D_01B1055C, &g_particle_heap_mgr, 3);
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
         burst->state++;
         break;
     case 2:

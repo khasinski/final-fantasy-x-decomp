@@ -1,6 +1,6 @@
 #include "controller.h"
 
-extern void func_01B0AA28(ControllerTask *);
+extern void thors_hammer_camera_task(ControllerTask *);
 
 typedef struct {
     void *object;
@@ -8,7 +8,7 @@ typedef struct {
     SceneController *work;
 } Msg3_09657;
 
-extern u8 D_01B00CD0[];
+extern u8 g_precam_task_tag[];
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
@@ -16,10 +16,10 @@ void thors_hammer_short_camera_start(SceneController *o)
 {
     Msg3_09657 m;
     m.object = o;
-    m.arg.callback = func_01B0AA28;
+    m.arg.callback = thors_hammer_camera_task;
     m.work = o;
     EgoTask_init(&m);
-    m.object = D_01B00CD0;
+    m.object = g_precam_task_tag;
     m.arg.controller = o;
     EgoTaskTag_push_back(&m);
     o->totalFrames = 0;

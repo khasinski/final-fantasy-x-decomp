@@ -40,7 +40,7 @@ void TkPowerOffThread(void *arg)
     }
 }
 
-void D_002D1E68(int sid)
+void TkPowerOffCallback(int sid)
 {
     iSignalSema(sid);
 }
@@ -48,7 +48,7 @@ void D_002D1E68(int sid)
 extern u8 g_TkPowerOffThreadStack[];
 extern u8 g_GpValue[];
 void TkPowerOffThread(void *);
-void D_002D1E68(int);
+void TkPowerOffCallback(int);
 
 void TkInitPowerOffThread(void)
 {
@@ -67,7 +67,7 @@ void TkInitPowerOffThread(void)
     th.initPriority = 1;
     StartThread(CreateThread(&th), (void *)(sptr)sid);
     if (TkGetIopModLoadedMask() & 0x400) {
-        sceCdPOffCallback(D_002D1E68, sid);
+        sceCdPOffCallback(TkPowerOffCallback, sid);
     }
 }
 

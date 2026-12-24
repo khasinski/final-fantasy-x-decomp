@@ -15,7 +15,7 @@ typedef struct {
     u8 flag04;
 } Ovl09339Args;
 
-extern void fn_ovl_3840(Ovl09339Args *);
+extern void EgoVec_visit(Ovl09339Args *);
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
@@ -24,7 +24,7 @@ void EgoOptpos_visit(register Ovl09339Args *a0)
     Ovl09339Obj_36b8 *p;
     int dummy;
 
-    fn_ovl_3840(a0);
+    EgoVec_visit(a0);
     if (!(a0->flag04 & 1)) {
         return;
     }

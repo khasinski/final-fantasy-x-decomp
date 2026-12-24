@@ -14,8 +14,8 @@ retry:
     case 1:
         if (o->timer <= 0) {
             if (o->targetFlying != 0) {
-                ego_part_init(&o->arc, &D_01B00908, &o->span.base, D_01B11CDC, &D_01B11CB0, 4);
-                ego_part_init(&o->groundArc, &D_01B00908, &o->groundSpan.base, D_01B11CDC, &D_01B11CB0, 6);
+                ego_part_init(&o->arc, &g_effect_root, &o->span.base, g_particle_cfg, &g_particle_heap_mgr, 4);
+                ego_part_init(&o->groundArc, &g_effect_root, &o->groundSpan.base, g_particle_cfg, &g_particle_heap_mgr, 6);
                 ego_part_set_delay(&o->groundArc, 1);
 
                 color.w = 1.0f - o->height / -30.0f;
@@ -24,7 +24,7 @@ retry:
                 }
                 o->groundArc.particle.scale[3] = color.w * 4096.0f;
             } else {
-                ego_part_init(&o->arc, &D_01B00908, &o->span.base, D_01B11CDC, &D_01B11CB0, 3);
+                ego_part_init(&o->arc, &g_effect_root, &o->span.base, g_particle_cfg, &g_particle_heap_mgr, 3);
             }
             o->state++;
             o->timer = o->delay + 30;

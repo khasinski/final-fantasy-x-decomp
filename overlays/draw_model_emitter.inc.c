@@ -21,9 +21,9 @@ typedef struct {
     u32 field48;
     u8 field4C, field4D, reserved4E[26];
 } ModelDraw;
-extern Matrix D_01B00980, D_01B009C0, D_01B00A00;
-extern int D_01B00040;
-extern void *D_01B00048;
+extern Matrix g_ego_camera_mtx, g_ego_screen_mtx, g_ego_world_screen_mtx;
+extern int g_update_paused;
+extern void *g_ego_packet_ptr;
 extern u32 g_SgPacketPtr;
 extern void (*ROTATIONS[])(void *, u32 *);
 extern void VISIT_ATTACHMENT(EgoIter *), VISIT_TRAIL(EgoIter *);
@@ -84,7 +84,7 @@ static inline void draw_emitter(EgoIter *it)
     sceVu0CopyVector(&position, (EgoFloat4 *)query.points[1] + query.count[1] - 1);
     position.w = 1.0f;
     sceVu0CopyVector(&tip, e->tip->world[3]);
-    sceVu0MulMatrix(world, D_01B00A00, trailWorldMatrix(e));
+    sceVu0MulMatrix(world, g_ego_world_screen_mtx, trailWorldMatrix(e));
     if (trail->hit) {
         TrailModel *m;
         struct { Matrix effect; } matrices;
@@ -94,7 +94,7 @@ static inline void draw_emitter(EgoIter *it)
         sceVu0ScaleVector(matrices.effect[1], matrices.effect[1], 0.0004f);
         sceVu0ScaleVector(matrices.effect[2], matrices.effect[2], 0.0004f);
         sceVu0CopyVector(matrices.effect[3], &position);
-        sceVu0MulMatrix(matrices.effect, D_01B00A00, matrices.effect);
+        sceVu0MulMatrix(matrices.effect, g_ego_world_screen_mtx, matrices.effect);
         m = e->model;
         if (m->flags & 1)
             modelDraw.flags = 128;
@@ -117,8 +117,8 @@ static inline void draw_emitter(EgoIter *it)
         modelDraw.color.rgba = 0x80808080;
         modelDraw.color.channel[3] = (int)(opacity * 128.0f);
         modelDraw.matrix[3] = matrices.effect;
-        modelDraw.packet = D_01B00048;
-        D_01B00048 = op1_md_draw(m, &modelDraw);
+        modelDraw.packet = g_ego_packet_ptr;
+        g_ego_packet_ptr = op1_md_draw(m, &modelDraw);
     }
     UPDATE_EMITTER(e, 0);
     if (!trail->hit)
@@ -130,7 +130,7 @@ static inline void draw_emitter(EgoIter *it)
     animation = e->sprite;
     v = e->velocities;
     state = e->animation;
-    if (!D_01B00040)
+    if (!g_update_paused)
         e->cooldown--;
     if (e->cooldown <= 0) {
         count = (MsRnd() & 3) + 1;
@@ -155,7 +155,7 @@ static inline void draw_emitter(EgoIter *it)
             e->cursor++;
         }
     }
-    sceVu0MulMatrix(world, D_01B00980, trailWorldMatrix(e));
+    sceVu0MulMatrix(world, g_ego_camera_mtx, trailWorldMatrix(e));
     matrices.local[0][1] = 0;
     matrices.local[0][2] = 0;
     matrices.local[0][3] = 0;
@@ -171,7 +171,7 @@ static inline void draw_emitter(EgoIter *it)
     spriteDraw.matrix = matrices.projected;
     spriteDraw.field18 = 0;
     spriteDraw.flags = 128;
-    spriteDraw.packet = D_01B00048;
+    spriteDraw.packet = g_ego_packet_ptr;
     i = e->cursor;
     if (i > 64)
         i = 64;
@@ -181,9 +181,9 @@ static inline void draw_emitter(EgoIter *it)
             continue;
         matrices.local[0][0] = matrices.local[1][1] = matrices.local[2][2] = (1.0f - v->w) * 0.04f + 0.015f;
         sceVu0ApplyMatrix(matrices.local[3], world, p);
-        sceVu0MulMatrix(matrices.projected, D_01B009C0, matrices.local);
+        sceVu0MulMatrix(matrices.projected, g_ego_screen_mtx, matrices.local);
         step_sprite_animation(state, animation, &spriteDraw, 1);
-        if (!D_01B00040) {
+        if (!g_update_paused) {
             OVL_VEC3_ADD_SPLIT(p, p, v);
             if (e->projected) {
                 v->x = 0.85f;
@@ -193,7 +193,7 @@ static inline void draw_emitter(EgoIter *it)
             v->w *= 0.75f;
         }
     }
-    D_01B00048 = spriteDraw.packet;
+    g_ego_packet_ptr = spriteDraw.packet;
 }
 }
 

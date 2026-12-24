@@ -1,8 +1,8 @@
 #include "common.h"
 #include "p7_overlay.h"
 
-extern float D_01B00AA0;
-extern int D_01B00AC4;
+extern float g_screen_brightness;
+extern int g_hits_done;
 
 
 int death_fury_screen_darken_step(void)
@@ -11,17 +11,17 @@ int death_fury_screen_darken_step(void)
     int c[4];
     float a;
 
-    if (D_01B00AC4 != 0) {
-        D_01B00AA0 += 0.035000002f;
-        D_01B00AA0 = (D_01B00AA0 < 0.30000001192092896f) ? 0.30000001192092896f : ((D_01B00AA0 > 1.0f) ? 1.0f : D_01B00AA0);
-        if (D_01B00AA0 == 1.0f) {
+    if (g_hits_done != 0) {
+        g_screen_brightness += 0.035000002f;
+        g_screen_brightness = (g_screen_brightness < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_brightness > 1.0f) ? 1.0f : g_screen_brightness);
+        if (g_screen_brightness == 1.0f) {
             return 0;
         }
     } else {
-        D_01B00AA0 -= 0.046666666865348816f;
-        D_01B00AA0 = (D_01B00AA0 < 0.30000001192092896f) ? 0.30000001192092896f : ((D_01B00AA0 > 1.0f) ? 1.0f : D_01B00AA0);
+        g_screen_brightness -= 0.046666666865348816f;
+        g_screen_brightness = (g_screen_brightness < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_brightness > 1.0f) ? 1.0f : g_screen_brightness);
     }
-    a = D_01B00AA0;
+    a = g_screen_brightness;
     c[0] = 0x80;
     c[1] = 0x80;
     c[2] = 0x80;

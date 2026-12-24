@@ -1,7 +1,7 @@
 #include "effect_script.h"
 #include "ovl_resident.h"
 
-extern EffectScriptOpcode D_01B00F50[];
+extern EffectScriptOpcode g_effect_script_opcode_handlers[];
 
 
 s32 effect_script_run_gated(EffectScript *arg0) {
@@ -13,7 +13,7 @@ s32 effect_script_run_gated(EffectScript *arg0) {
 
     p = arg0->pc;
     while (arg0->state == EFFECT_SCRIPT_RUNNING) {
-        p = D_01B00F50[p->opcode](arg0, p);
+        p = g_effect_script_opcode_handlers[p->opcode](arg0, p);
     }
     arg0->pc = p;
 

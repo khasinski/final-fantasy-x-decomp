@@ -28,8 +28,8 @@ typedef struct {
     void *p08;
 } Arg2580;
 
-extern u32 D_01B00790;
-extern EgoClass D_01B01490; /* EgoChrMat2 */
+extern u32 g_root_mat;
+extern EgoClass g_ego_chr_mat2_class; /* EgoChrMat2 */
 
 void EgoChrMat2_init(Arg2580 *a)
 {
@@ -54,8 +54,8 @@ void EgoChrMat2_init(Arg2580 *a)
     }
     {
         void *p08 = a->p08;
-        u32 *r790 = &D_01B00790;
-        EgoClass *r1490 = &D_01B01490;
+        u32 *r790 = &g_root_mat;
+        EgoClass *r1490 = &g_ego_chr_mat2_class;
         a2->b14C = 0;
         __asm__("" : "+r"(r1490)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         a2->p12C = r790;

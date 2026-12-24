@@ -25,14 +25,14 @@ void tornado_targets_lift_task(P8Task *task) {
         return;
     }
 
-    base = D_01B093A8;
+    base = g_scene;
     p = base->motion;
     v0[0] = 0.0f;
     v0[1] = 0.0f;
     v0[3] = 0.0f;
 
     i = 0;
-    if (D_01B007C0.count > 0) {
+    if (g_targets.count > 0) {
         float *center = base->center;
         do {
             float r;
@@ -76,6 +76,6 @@ void tornado_targets_lift_task(P8Task *task) {
         }
             p++;
             i++;
-        } while (i < D_01B007C0.count);
+        } while (i < g_targets.count);
     }
 }

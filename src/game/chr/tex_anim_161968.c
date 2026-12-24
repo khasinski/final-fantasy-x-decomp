@@ -24,7 +24,7 @@ static inline void set_channel_value(TexAnimChannel *entry, int value)
 
 void TexAnim_ResetPos(int slot, int channel, int value)
 {
-    TexAnimSlot *r = &D_0078D898[slot];
+    TexAnimSlot *r = &g_TexAnimSlots[slot];
 
     if (r->header) {
         TexAnimChannels *work = r->work;
@@ -49,7 +49,7 @@ void TexAnim_ResetPos(int slot, int channel, int value)
 
 void tex_anim_no_set_new(int a0, int a1, int a2, int a3) {
     if (a1 == 4) {
-        TexAnimSlot *r = &D_0078D898[a0];
+        TexAnimSlot *r = &g_TexAnimSlots[a0];
 
         if (r->header != 0) {
             r->flags[a2] = a3;

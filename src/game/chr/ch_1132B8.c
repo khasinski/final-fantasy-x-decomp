@@ -23,19 +23,19 @@ void Ch_RomDataReadInit(void)
     int size;
     void *buf;
 
-    D_0078E498.f10(0x14);
+    g_CdSys.f10(0x14);
     i = 0;
     p = g_ChTableByKind;
     do {
-        size = D_0078E498.f14(i);
+        size = g_CdSys.f14(i);
         buf = user_malloc(size, 6, g_ChrRomReadSrcFileName, 0x19);
         *p = buf;
         Sg_MemSetStr(buf, g_ChrRomTableMemLabel, i);
-        D_0078E498.readFile(i, *p, 0, 0);
+        g_CdSys.readFile(i, *p, 0, 0);
         i++;
         p++;
     } while (i < 7);
-    D_0078E498.f8(0);
+    g_CdSys.f8(0);
 }
 
 extern int (*g_CdSetModuleFunc)(int);
@@ -101,7 +101,7 @@ s32 Ch_DataRead(s32 id)
         return 0;
     }
     idx = Ch_RomGetNum(id);
-    if (idx < 0 || (size = D_0078E498.f14(idx)) == 0) {
+    if (idx < 0 || (size = g_CdSys.f14(idx)) == 0) {
         return -1;
     }
     mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x60);
@@ -110,7 +110,7 @@ s32 Ch_DataRead(s32 id)
     req.kind = 1;
     req.key = id;
     req.value = (sptr)mem;
-    D_0078E498.readFile(idx, mem, Ch_RomReadChrCB, &req);
+    g_CdSys.readFile(idx, mem, Ch_RomReadChrCB, &req);
     Cache_Entry(1, id, mem);
     Cache_Entry_NotYet(1, id, 1);
     return 0;
@@ -145,7 +145,7 @@ s32 Ch_MgrpRead(int id, int grp)
         return -1;
     }
     idx = idx + grp + 1;
-    size = D_0078E498.f14(idx);
+    size = g_CdSys.f14(idx);
     if (size == 0) {
         return -1;
     }
@@ -159,7 +159,7 @@ s32 Ch_MgrpRead(int id, int grp)
     req.kind = 2;
     req.key = key;
     req.value = (sptr)mem;
-    D_0078E498.readFile(idx, mem, Ch_RomReadChrCB, &req);
+    g_CdSys.readFile(idx, mem, Ch_RomReadChrCB, &req);
     Cache_Entry(2, key, mem);
     Cache_Entry_NotYet(2, key, 1);
     return 0;
@@ -182,8 +182,8 @@ void *Ch_RomReadEventMGRP(int file, int x)
     int size;
     void *mem;
 
-    D_0078E498.f10(0xC);
-    size = D_0078E498.f14(file);
+    g_CdSys.f10(0xC);
+    size = g_CdSys.f14(file);
     if (size == 0) {
         return 0;
     }
@@ -197,6 +197,6 @@ void *Ch_RomReadEventMGRP(int file, int x)
     Sg_MemSetType(mem, 3);
     req.key = x;
     req.value = (sptr)mem;
-    D_0078E498.readFile(file, mem, Ch_RomReadEventMGRPcb, &req);
+    g_CdSys.readFile(file, mem, Ch_RomReadEventMGRPcb, &req);
     return mem;
 }

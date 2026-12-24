@@ -3,8 +3,8 @@
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
-extern ParticleScene9351 *D_01B0E828;
-extern s32 D_01B0E81C;
+extern ParticleScene9351 *g_scene_work;
+extern s32 g_caster_motion_seq_done;
 
 extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
 extern void effect_get_map_center(float *a0);
@@ -14,7 +14,7 @@ extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
 extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 extern float effect_target_get_ground_y(s32 a0);
 extern void hellfire_init_ground_slab_bounds(void);
-extern void func_01B01E68(void);
+extern void hellfire_slab_centroids_init(void);
 
 void hellfire_init_arena_layout(void)
 {
@@ -22,7 +22,7 @@ void hellfire_init_arena_layout(void)
     float v10[4];             /* sp+0x10 */
     float v20[4];             /* sp+0x20 */
     float v30[4];             /* sp+0x30 */
-    ParticleScene9351 *g = D_01B0E828;
+    ParticleScene9351 *g = g_scene_work;
 
     effect_target_get_pos(-1, v00, 0);
     effect_get_map_center(v10);
@@ -65,7 +65,7 @@ void hellfire_init_arena_layout(void)
     g->targetTask = 0;
     g->updateTask = 0;
     g->acknowledged = 0;
-    D_01B0E81C = 1;
+    g_caster_motion_seq_done = 1;
     hellfire_init_ground_slab_bounds();
-    func_01B01E68();
+    hellfire_slab_centroids_init();
 }

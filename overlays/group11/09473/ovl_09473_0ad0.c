@@ -2,21 +2,21 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern u8 D_01B6E300[];
-extern struct Oef2Hdr D_01B01CD0;
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B00658[];
-extern u8 D_01B00770[];
+extern u8 g_work_mem[];
+extern struct Oef2Hdr g_effect_oef2_data;
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_timeline[];
+extern u8 g_tt_scene[];
 
-extern u8 *D_01B00694;
-extern u8 *D_01B00698;
-extern int D_01B0069C;
-extern struct Oef2Hdr *D_01B006A0;
-extern void *D_01B006A4;
-extern HeapCfg *D_01B006AC;
-extern HeapMgr D_01B006B0;
-extern int D_01B00764;
-extern struct Chr *D_01B00760;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern struct Oef2Hdr *g_effect_oef2;
+extern void *g_sound_cue_0;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_target_id;
+extern struct Chr *g_target_chr;
 
 extern void timed_effect_ring_init_quiet(void *, void *, int);
 
@@ -28,7 +28,7 @@ static __inline__ void load_se(void **dst, void *res, int idx)
 static __inline__ void init_resources(u8 **work, int id, u8 **end, u8 *arena, int *id_slot)
 {
     *end = arena + 0x80000;
-    D_01B006A0 = &D_01B01CD0;
+    g_effect_oef2 = &g_effect_oef2_data;
     *work = arena;
     *id_slot = id;
 }
@@ -38,18 +38,18 @@ int instant_death_init(int a0)
     int target_count;
     u8 *targets;
 
-    init_resources(&D_01B00694, a0, &D_01B00698, D_01B6E300, &D_01B0069C);
-    op_oef2_set2((char *)D_01B006A0);
-    op_oef2_tex_clut_cue_multi(D_01B006A0, 0, 1000, 0x2000);
-    op_oef2_sound_cue_multi(D_01B006A0, 0, 1000, 0x2000);
-    load_se(&D_01B006A4, D_01B006A0, 0);
-    D_01B006AC = P8ParticleConfig(D_01B006A0, 0);
-    _pppInitData(D_01B006AC, D_01B00040);
-    pppInitEnv(&D_01B006B0, D_01B006AC, D_01B00694, 0x80000);
-    BindParticleResources(&D_01B006B0, D_01B006AC);
-    timed_effect_ring_init_quiet(D_01B00770, D_01B00658, 2);
-    targets = MsGetTargetList(D_01B0069C, &target_count);
-    D_01B00764 = *targets;
-    D_01B00760 = MsGetChrHandle(D_01B00764);
+    init_resources(&g_particle_heap_buf, a0, &g_ppp_packet_buf, g_work_mem, &g_effect_id);
+    op_oef2_set2((char *)g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    load_se(&g_sound_cue_0, g_effect_oef2, 0);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, 2);
+    targets = MsGetTargetList(g_effect_id, &target_count);
+    g_target_id = *targets;
+    g_target_chr = MsGetChrHandle(g_target_id);
     return 1;
 }

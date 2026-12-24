@@ -2,14 +2,14 @@
 #define OVL_09711_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09711. */
-extern char D_01B0AE20[];
-extern int D_01B0B41C;
-extern int D_01B0CAD0;
-extern int D_01B0CAD4;
-extern short D_01B0CB0C;
-extern short D_01B0CB16;
-extern short D_01B0CB18;
-extern short D_01B0CB1A;
-extern int D_01B0CB88;
+extern char g_msg_field_len[];
+extern int g_effect_camera_id;
+extern int g_draw_frame_count;
+extern int g_scene_state;
+extern short g_gather_frame;
+extern short g_beam_triangle_frame;
+extern short g_burst_frame;
+extern short g_sparks_frame;
+extern int g_particles_ready;
 
 #endif /* OVL_09711_EXTERNS_H */

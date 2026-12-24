@@ -9,13 +9,13 @@ typedef struct CollapseScene {
     u32 frames;                 /* 0x28 */
 } CollapseScene;
 
-extern int D_01B005F0[];            /* particle of each piece */
-extern u32 D_01B00610[];            /* frame of each piece */
-extern u_long128 D_01B00630[];      /* position of each piece */
-extern u_long128 D_01B006A0[];      /* rotation of each piece */
-extern u_long128 D_01B00710[];      /* scale of each piece */
-extern EgoNdPart D_01B00BA0;
-extern EgoStdMat D_01B01A80;
+extern int g_water_surface_part_indices[];            /* particle of each piece */
+extern u32 g_water_surface_start_frames[];            /* frame of each piece */
+extern u_long128 g_water_surface_pos_table[];      /* position of each piece */
+extern u_long128 g_water_surface_rot_table[];      /* rotation of each piece */
+extern u_long128 g_water_surface_scale_table[];      /* scale of each piece */
+extern EgoNdPart g_scene_start_part;
+extern EgoStdMat g_scene_start_mat;
 
 void geosgano_collapse_scene_task(EgoTaskCall *call)
 {
@@ -27,30 +27,30 @@ void geosgano_collapse_scene_task(EgoTaskCall *call)
     case 0:
         scene->state = 10;
     case 10:
-        ego_vec_init(&D_01B016F0[0], &D_01B00B58);
-        D_01B016F0[0].v.x = 1.0f;
-        D_01B016F0[0].v.y = 1.0f;
-        D_01B016F0[0].v.z = 1.0f;
-        D_01B016F0[0].v.w = 0.01f;
-        ego_std_mat_init(&D_01B01A80, &D_01B00B58, &D_01B00930, &D_01B008A0, &D_01B00900, &D_01B016F0[0]);
-        ego_part_init(&D_01B00BA0, &D_01B00B78, &D_01B01A80, D_01B0F4FC, &D_01B0F4D0, 3);
+        ego_vec_init(&g_part_transform_vecs[0], &g_scene_root);
+        g_part_transform_vecs[0].v.x = 1.0f;
+        g_part_transform_vecs[0].v.y = 1.0f;
+        g_part_transform_vecs[0].v.z = 1.0f;
+        g_part_transform_vecs[0].v.w = 0.01f;
+        ego_std_mat_init(&g_scene_start_mat, &g_scene_root, &g_root_mat, &g_root_pos, &g_root_rot, &g_part_transform_vecs[0]);
+        ego_part_init(&g_scene_start_part, &g_effect_root, &g_scene_start_mat, g_particle_cfg, &g_particle_heap_mgr, 3);
         scene->frames = 0;
         scene->state = 1000;
         scene->index = 0;
         break;
     case 1000:
-        if (scene->frames >= D_01B00610[scene->index]) {
-            ego_vec_init(&D_01B005DC[scene->index], &D_01B00B58);
-            *(u_long128 *)&D_01B005DC[scene->index].v = D_01B00710[scene->index];
-            ego_vec_init(&D_01B005D8[scene->index], &D_01B00B58);
-            *(u_long128 *)&D_01B005D8[scene->index].v = D_01B00630[scene->index];
-            D_01B005D8[scene->index].v.y = Sg_GetSuimen() - 0.1f;
-            ego_ivec_init(&D_01B005E0[scene->index], &D_01B00B58);
-            *(u_long128 *)&D_01B005E0[scene->index].v = D_01B006A0[scene->index];
-            ego_std_mat_init(&D_01B005E8[scene->index], &D_01B00B58, &D_01B00930, &D_01B005D8[scene->index],
-                             &D_01B005E0[scene->index], &D_01B005DC[scene->index]);
-            ego_part_init(&D_01B005E4[scene->index], &D_01B00B78, &D_01B005E8[scene->index], D_01B0F4FC, &D_01B0F4D0,
-                          D_01B005F0[scene->index]);
+        if (scene->frames >= g_water_surface_start_frames[scene->index]) {
+            ego_vec_init(&g_water_surface_scale_vecs[scene->index], &g_scene_root);
+            *(u_long128 *)&g_water_surface_scale_vecs[scene->index].v = g_water_surface_scale_table[scene->index];
+            ego_vec_init(&g_water_surface_pos_vecs[scene->index], &g_scene_root);
+            *(u_long128 *)&g_water_surface_pos_vecs[scene->index].v = g_water_surface_pos_table[scene->index];
+            g_water_surface_pos_vecs[scene->index].v.y = Sg_GetSuimen() - 0.1f;
+            ego_ivec_init(&g_water_surface_rot_vecs[scene->index], &g_scene_root);
+            *(u_long128 *)&g_water_surface_rot_vecs[scene->index].v = g_water_surface_rot_table[scene->index];
+            ego_std_mat_init(&g_water_surface_mats[scene->index], &g_scene_root, &g_root_mat, &g_water_surface_pos_vecs[scene->index],
+                             &g_water_surface_rot_vecs[scene->index], &g_water_surface_scale_vecs[scene->index]);
+            ego_part_init(&g_water_surface_parts[scene->index], &g_effect_root, &g_water_surface_mats[scene->index], g_particle_cfg, &g_particle_heap_mgr,
+                          g_water_surface_part_indices[scene->index]);
             scene->index++;
             if (scene->index >= 7) {
                 scene->state++;
@@ -59,8 +59,8 @@ void geosgano_collapse_scene_task(EgoTaskCall *call)
         break;
     case 1001:
         if ((int)scene->frames >= 35) {
-            ego_part_free(&D_01B00BA0);
-            ego_part_release(&D_01B00BA0);
+            ego_part_free(&g_scene_start_part);
+            ego_part_release(&g_scene_start_part);
             scene->state = 10000;
         }
         break;

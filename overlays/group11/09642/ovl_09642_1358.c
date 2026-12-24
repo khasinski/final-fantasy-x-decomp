@@ -3,14 +3,14 @@
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
-extern Scene9642 *D_01B09148;
+extern Scene9642 *g_scene_work;
 
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
 void shiva_summon_camera_init(void)
 {
-    Scene9642 *w = D_01B09148;
+    Scene9642 *w = g_scene_work;
     EffectCamera *o;
 
     effect_camera_init(0);

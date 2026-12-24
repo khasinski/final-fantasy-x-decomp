@@ -12,7 +12,7 @@
       "effect_task_terminate_after_delay": "0x01B00C40",
       "particle_mgr_update": "0x01B03C70",
       "g_ovl_mgr": "0x01B04688",
-      "g_ovl_ptr_4978": "0x01B04978"
+      "g_ppp_packet_bufs": "0x01B04978"
     },
     "cflags": [
       "-O2"
@@ -26,7 +26,7 @@
           "effect_task_terminate_after_delay": "0x01B00C40",
           "particle_mgr_update": "0x01B03C70",
           "g_ovl_mgr": "0x01B04688",
-          "g_ovl_ptr_4978": "0x01B04978"
+          "g_ppp_packet_bufs": "0x01B04978"
         }
       }
     ]
@@ -41,17 +41,17 @@
     "functions": 1,
     "discovered_code_bytes": 436,
     "syms": {
-      "D_01B00040": "0x01B00040",
-      "D_01B00428": "0x01B00428",
-      "D_01B04688": "0x01B04688",
-      "D_01B04710": "0x01B04710",
-      "D_01B04970": "0x01B04970",
-      "D_01B04978": "0x01B04978",
-      "D_01B09CA0": "0x01B09CA0",
-      "D_01B93CC0": "0x01B93CC0",
-      "D_01C13CC0": "0x01C13CC0",
-      "D_01C93CC0": "0x01C93CC0",
-      "D_01D13CC0": "0x01D13CC0",
+      "g_particle_prop_ops_cfg0": "0x01B00040",
+      "g_particle_prop_ops_cfg1": "0x01B00428",
+      "g_particle_mgrs": "0x01B04688",
+      "g_appear_particles": "0x01B04710",
+      "g_particle_heap_bufs": "0x01B04970",
+      "g_ppp_packet_bufs": "0x01B04978",
+      "g_effect_oef2_data": "0x01B09CA0",
+      "g_particle_heap_mem_cfg0": "0x01B93CC0",
+      "g_ppp_packet_mem_cfg0": "0x01C13CC0",
+      "g_particle_heap_mem_cfg1": "0x01C93CC0",
+      "g_ppp_packet_mem_cfg1": "0x01D13CC0",
       "boss_appear_main_task": "0x01B00E18",
       "effect_task_alloc": "0x01B03830",
       "effect_task_enqueue": "0x01B039F8",

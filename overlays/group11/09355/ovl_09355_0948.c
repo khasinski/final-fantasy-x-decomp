@@ -3,21 +3,21 @@
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
 
-extern u8 D_01B00040[];
-extern u8 D_01B004F0[];
-extern const P8MotCmd D_01B00508[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_explosion_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void effect_task_terminate_after_delay(P8Task *);
 extern void effect_apply_damage_all(P8PObj *);
-extern P8CharacterPath D_01B05420;
-extern ColorTrack D_01B054E0;
-extern P8Fade D_01B05580[];
-extern s32 D_01B05600;
-extern P8PppMgr D_01B05608;
-extern P8PObj D_01B05650;
-extern u8 *D_01B05780;
-extern u8 *D_01B05784;
-extern u8 D_01B0ACA0[];
-extern u8 D_01B67E00[];
+extern P8CharacterPath g_caster_path;
+extern ColorTrack g_explosion_flash;
+extern P8Fade g_screen_fades[];
+extern s32 g_detonation_timer;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_explosion_particle;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
@@ -40,8 +40,8 @@ void flan_self_destruct_main_task(P8Task *a0);
 
 int flan_self_destruct_scene_init(void)
 {
-    u8 *p = D_01B67E00;
-    u8 *res = D_01B0ACA0;
+    u8 *p = g_work_mem;
+    u8 *res = g_effect_oef2_data;
     P8PppMgr *mgr;
     P8PObj *ctx;
     P8Vec v00;
@@ -49,20 +49,20 @@ int flan_self_destruct_scene_init(void)
     P8Vec v20;
     P8Vec v30;
 
-    D_01B05780 = p;
-    D_01B05784 = p + 0x40000;
-    mgr = &D_01B05608;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    mgr = &g_particle_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B05780, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    ctx = &D_01B05650;
+    ctx = &g_explosion_particle;
     particle_mgr_start(mgr, ctx, 0.07f, 0, 30, 2, effect_apply_damage_all);
     effect_target_get_pos(-1, &ctx->trans, 3);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 20.0f;
 
     p += 0x140000;
-    effect_sound_seq_init(p, res, D_01B004F0);
+    effect_sound_seq_init(p, res, g_explosion_sound_cmds);
     ctx->attachment = p;
 
     effect_target_get_pos(-1, &v00, 0);
@@ -78,25 +78,25 @@ int flan_self_destruct_scene_init(void)
     ctx->trans.v.x = v10.v.x;
     ctx->trans.v.z = v10.v.z;
 
-    effect_chr_path_start(&D_01B05420, -1, &v10.v, 30, 0.5f, 1.2f, 0.99f);
-    effect_motion_seq_init(-1, &D_01B05420.motion, D_01B00508);
+    effect_chr_path_start(&g_caster_path, -1, &v10.v, 30, 0.5f, 1.2f, 0.99f);
+    effect_motion_seq_init(-1, &g_caster_path.motion, g_caster_motion_cmds);
 
-    D_01B054E0.start[2] = 255;
-    D_01B054E0.start[1] = 255;
-    D_01B054E0.start[0] = 255;
-    D_01B054E0.start[3] = 128;
-    D_01B054E0.end[3] = 0;
-    D_01B054E0.end[2] = 0;
-    D_01B054E0.end[1] = 0;
-    D_01B054E0.end[0] = 0;
-    D_01B054E0.delay = 32;
-    D_01B054E0.blend = 72;
-    D_01B054E0.fix = 0;
-    effect_color_flash_start(&D_01B054E0, 10);
+    g_explosion_flash.start[2] = 255;
+    g_explosion_flash.start[1] = 255;
+    g_explosion_flash.start[0] = 255;
+    g_explosion_flash.start[3] = 128;
+    g_explosion_flash.end[3] = 0;
+    g_explosion_flash.end[2] = 0;
+    g_explosion_flash.end[1] = 0;
+    g_explosion_flash.end[0] = 0;
+    g_explosion_flash.delay = 32;
+    g_explosion_flash.blend = 72;
+    g_explosion_flash.fix = 0;
+    effect_color_flash_start(&g_explosion_flash, 10);
 
-    D_01B05600 = D_01B054E0.delay;
-    effect_screen_fade_gray_start(&D_01B05580[0], 1.0f, 0.5f, 30, 0);
-    effect_screen_fade_gray_start(&D_01B05580[1], 0.5f, 1.0f, 16, 54);
+    g_detonation_timer = g_explosion_flash.delay;
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.5f, 30, 0);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 16, 54);
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(flan_self_destruct_main_task));
     return 0;
@@ -104,12 +104,12 @@ int flan_self_destruct_scene_init(void)
 
 void flan_self_destruct_main_task(P8Task *a0)
 {
-    if (D_01B05600 > 0) {
-        if (--D_01B05600 == 0) {
+    if (g_detonation_timer > 0) {
+        if (--g_detonation_timer == 0) {
             effect_target_set_visible(-1, 0);
         }
     }
-    if (particle_mgr_update(&D_01B05608, D_01B05784) == 1 && (D_01B05420.flags & P8_PATH_COMPLETE)) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && (g_caster_path.flags & P8_PATH_COMPLETE)) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }

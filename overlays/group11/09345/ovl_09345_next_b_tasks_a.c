@@ -25,7 +25,7 @@ void all_attack_prep_motion_seq(W3Task *t)
 
 void all_attack_face_first_target_seq(W3Task *t)
 {
-    rcefSetChrDirTarget2(D_00313CB0.caster,D_00313CB0.targets[0],2,2);
+    rcefSetChrDirTarget2(g_RcefMainCtx.caster,g_RcefMainCtx.targets[0],2,2);
     rcefTaskSetSeq(t,all_attack_first_volley_motion_seq);
     rcefTaskWait(t,6);
 }
@@ -38,8 +38,8 @@ void all_attack_first_volley_delay_seq(W3Task *t)
 
 void all_attack_first_volley_motion_seq(W3Task *t)
 {
-    rcefSetMotion(D_00313CB0.caster,0xb0);
-    rcefMainCreateTask(&D_00313CB0,all_attack_spawn_muzzle_pair_seq);
+    rcefSetMotion(g_RcefMainCtx.caster,0xb0);
+    rcefMainCreateTask(&g_RcefMainCtx,all_attack_spawn_muzzle_pair_seq);
     rcefTaskSetSeq(t,all_attack_first_volley_fire_seq);
     rcefTaskWait(t,3);
 }

@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern int D_01B1D370, D_01B1D374, D_01B1D378;
+extern int g_camera_keyframe, g_camera_keyframe_frames, g_camera_keyframe_index;
 void scene_camera_frame_reset(void);
 void scene_camera_apply_keyframe(int);
 
 void scene_camera_start_script(int a)
 {
-    D_01B1D370 = a;
+    g_camera_keyframe = a;
     scene_camera_frame_reset();
-    D_01B1D374 = 0;
-    D_01B1D378 = 0;
-    scene_camera_apply_keyframe(D_01B1D370);
+    g_camera_keyframe_frames = 0;
+    g_camera_keyframe_index = 0;
+    scene_camera_apply_keyframe(g_camera_keyframe);
 }

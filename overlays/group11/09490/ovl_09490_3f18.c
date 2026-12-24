@@ -25,7 +25,7 @@ void seeded_trail_draw_zbias_gated(SeededTrail *tr, EffectVec *basis, float *cur
     float acc;
 
     effect_copy_screen_camera_mtx(m1, m2);
-    draw = &D_01B00F20;
+    draw = &g_shape_draw_work;
     draw->matrix = mat0;
     draw->secondMatrix = mat3;
 

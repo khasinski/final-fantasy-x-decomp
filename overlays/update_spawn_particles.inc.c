@@ -3,9 +3,9 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-extern void *D_01B00048;
-extern float D_01B00E80[16];
-extern float D_01B00EC0[16];
+extern void *g_ego_packet_ptr;
+extern float g_ego_camera_mtx[16];
+extern float g_ego_screen_mtx[16];
 extern float eff_sin_t[4096];
 
 extern int MsRnd(void);
@@ -101,7 +101,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
     spr.secondMatrix = mtx;
     spr.packedParams = 0;
     {
-        void *tmp = D_01B00048;
+        void *tmp = g_ego_packet_ptr;
         st->live = 0;
         spr.packet = tmp;
     }
@@ -112,7 +112,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
-                sceVu0ApplyMatrix(mat[3], D_01B00E80, p->pos);
+                sceVu0ApplyMatrix(mat[3], g_ego_camera_mtx, p->pos);
                 rot = p->rot;
                 scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
@@ -126,7 +126,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
                      * register across the loop but rebuilds it from sp for this call. */
                     void *dst;
                     OVL_STACK_ADDRESS(dst, 64, mtx);
-                    sceVu0MulMatrix(dst, D_01B00EC0, mat);
+                    sceVu0MulMatrix(dst, g_ego_screen_mtx, mat);
                 }
                 __asm__("" :: "r"(mtx));
                 if (p->growth < 4.0f) {
@@ -149,6 +149,6 @@ void UPDATE_PARTICLES(EgoIter *arg)
         }
     }
 
-    D_01B00048 = spr.packet;
+    g_ego_packet_ptr = spr.packet;
     st->age += (1.0f / 30.0f);
 }

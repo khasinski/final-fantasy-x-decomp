@@ -4,7 +4,7 @@ extern float curve_blend_5pt(float, float, float, float, float, float);
 
 void tornado_vortex_advance_step(void) {
     float tmp[4];
-    SceneWork_09441 *s = D_01B093A8;
+    SceneWork_09441 *s = g_scene;
     s32 rem;
     float t;
     float *p0;

@@ -355,10 +355,10 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
 {
     ChrTextureInfo *tex;
 
-    if (D_003036A8 == 0) {
+    if (g_ChrCurTextureLinks == 0) {
         return pkt;
     }
-    tex = &D_003036A8[idx];
+    tex = &g_ChrCurTextureLinks[idx];
     g_ChrPacketTexEntry = tex;
     if (g_ChrPacketTexMode == 2) {
         pkt->q = 0x10000007;
@@ -694,8 +694,8 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     Vu1Tag *tag;
     s32 m;
 
-    func_00123878(arg->positions, arg->normals);
-    if (D_003036A8 == 0) {
+    sg_setvtex_and_normal(arg->positions, arg->normals);
+    if (g_ChrCurTextureLinks == 0) {
         g_ChrPacketTexture = 0;
         g_ChrPacketShadowTexture = 0;
     }

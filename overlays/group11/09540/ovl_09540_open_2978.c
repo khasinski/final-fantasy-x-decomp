@@ -1,14 +1,14 @@
 /* Battle-effect overlay 09540: 0x01B02978..0x01B02AA8 */
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00AF4;
-extern HeapMgr D_01B00AF8;
-extern Slot80 D_01B00B30[];
-extern float D_01B004D0[][4];
-extern int D_01B01EB4;
-extern char D_01B03410[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_smoke_vib_parts[];
+extern float g_smoke_vib_pos_table[][4];
+extern int g_effect_frame;
+extern char g_msg_s1_smk_vib_init[];
 
-int func_01B02FE0(char *, ...);
+int effect_debug_log(char *, ...);
 int rand(void);
 
 int kilika_port_smoke_vib_init(Slot80 *p)
@@ -16,13 +16,13 @@ int kilika_port_smoke_vib_init(Slot80 *p)
     int idx;
     float s;
 
-    func_01B02FE0(D_01B03410, D_01B01EB4);
-    g_PppCurrentHeapMgr = &D_01B00AF8;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00AF4->parts, 4), 1);
-    idx = p - D_01B00B30;
-    p->pose.position.x = D_01B004D0[idx][0];
-    p->pose.position.y = D_01B004D0[idx][1];
-    p->pose.position.z = D_01B004D0[idx][2];
+    effect_debug_log(g_msg_s1_smk_vib_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
+    idx = p - g_smoke_vib_parts;
+    p->pose.position.x = g_smoke_vib_pos_table[idx][0];
+    p->pose.position.y = g_smoke_vib_pos_table[idx][1];
+    p->pose.position.z = g_smoke_vib_pos_table[idx][2];
     p->pose.position.w = 1.0f;
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;

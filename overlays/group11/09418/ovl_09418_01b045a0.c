@@ -3,23 +3,23 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void *D_01B0004C;
-extern T6_PrOps D_01B00060;
-extern void *D_01B005C4;
-extern u8 D_01B00B40;
-extern u8 D_01B00B58[0x20];
-extern u8 D_01B00B78;
-extern u8 D_01B027A0;
-extern u8 D_01B028C0;
-extern HeapMgr D_01B0F4D0;
-extern HeapCfg *D_01B0F4FC;
-extern u8 D_01BC3480;
-extern u8 D_01CC3480;
+extern void *g_packet_buf_start;
+extern T6_PrOps g_particle_prop_ops;
+extern void *g_effect_oef2;
+extern u8 g_task_tag;
+extern u8 g_scene_root[0x20];
+extern u8 g_effect_root;
+extern u8 g_tidus_fall_task;
+extern u8 g_scene_task;
+extern HeapMgr g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
+extern u8 g_work_mem;
+extern u8 g_packet_buf;
 
 extern void ego_targets_init_simple(void);
 extern void geosgano_collapse_debris_start(void *);
 extern void geosgano_collapse_scene_task(void *);
-extern void func_01B04EE8(void *);
+extern void EgoCtrl_init(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_init(void *);
 extern void EgoTaskTag_push_back(void *);
@@ -45,7 +45,7 @@ void geosgano_collapse_scene_start(OvlB_09418_01b045a0 *a0) {
     arg0.p08 = a0;
     EgoTask_init(&arg0);
 
-    arg0.p00 = &D_01B00B40;
+    arg0.p00 = &g_task_tag;
     arg0.p04 = a0;
     EgoTaskTag_push_back(&arg0);
 
@@ -64,27 +64,27 @@ int geosgano_collapse_init(void) {
     void *tmp10;
 
     ego_targets_init_simple();
-    D_01B0004C = &D_01CC3480;
-    tmp10 = &D_01B00B40;
+    g_packet_buf_start = &g_packet_buf;
+    tmp10 = &g_task_tag;
     EgoTaskTag_init(&tmp10);
 
-    arg0.p00 = D_01B00B58;
+    arg0.p00 = g_scene_root;
     arg0.p04 = 0;
-    func_01B04EE8(&arg0);
+    EgoCtrl_init(&arg0);
 
-    D_01B00B58[0x1B] = 1;
+    g_scene_root[0x1B] = 1;
 
-    arg0.p00 = &D_01B00B78;
+    arg0.p00 = &g_effect_root;
     arg0.p04 = 0;
-    func_01B04EE8(&arg0);
+    EgoCtrl_init(&arg0);
 
-    op_oef2_set2(D_01B005C4);
-    D_01B0F4FC = P8ParticleConfig(D_01B005C4, 0);
-    _pppInitData(D_01B0F4FC, &D_01B00060);
-    pppInitEnv(&D_01B0F4D0, D_01B0F4FC, &D_01BC3480, 0x100000);
-    op_oef2_tex_clut_cue_multi(D_01B005C4, 0, 1000, 2);
-    op_oef2_sound_cue_multi(D_01B005C4, 0, 1000, 2);
-    geosgano_collapse_debris_start(&D_01B027A0);
-    geosgano_collapse_scene_start((OvlB_09418_01b045a0 *)&D_01B028C0);
+    op_oef2_set2(g_effect_oef2);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, &g_work_mem, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    geosgano_collapse_debris_start(&g_tidus_fall_task);
+    geosgano_collapse_scene_start((OvlB_09418_01b045a0 *)&g_scene_task);
     return 0;
 }

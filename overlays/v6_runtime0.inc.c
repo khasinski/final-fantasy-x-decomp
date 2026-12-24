@@ -37,7 +37,7 @@ void V6_RT0_FN_INIT(OvlR6Obj *o)
 
     op_vram_clear(0x3400, 0x800);
     if (g_OpDebugMode != 0) {
-        V6DebugState *hw = &D_2008250;
+        V6DebugState *hw = &g_OpDebugControls;
 
         if (hw->h40 & 0x10) {
             s16 saved = hw->h40;
@@ -70,12 +70,12 @@ void V6_RT0_FN_SHUTDOWN(void)
 {
     V6MirrorState *d = &g_OpRuntimeState;
 
-    D_0054D5E8[1] = 0;
+    g_OpusPools[1] = 0;
     d->b11 = 0;
     if (d->mirror != 0) {
-        func_206C3B8(1);
-        func_206C3B8(2);
-        func_206C3B8(0x8003);
+        opd_heap_display_set(1);
+        opd_heap_display_set(2);
+        opd_heap_display_set(0x8003);
     }
 }
 #endif
@@ -86,7 +86,7 @@ void V6_RT0_FN_NOOP1(void)
 
 void V6_RT0_FN_STEP(void)
 {
-    OvlR6Obj *o = D_0054D5E8[1];
+    OvlR6Obj *o = g_OpusPools[1];
     u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
     if (o->w58 != 0) {
@@ -106,7 +106,7 @@ void V6_RT0_FN_STEP(void)
 
 void V6_RT0_FN_DRAW(void)
 {
-    OvlR6Obj *o = D_0054D5E8[1];
+    OvlR6Obj *o = g_OpusPools[1];
     u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
     if (o->w58 != 0) {
@@ -124,8 +124,8 @@ void V6_RT0_FN_DRAW(void)
     if (g_OpDebugMode != 0) {
         g_OpEffectRunAfterTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
         if (o->heapBuffer != 0) {
-            func_206C3F8(o->w54 - o->w58, o->wB0, 1);
-            func_206C3F8(opd_heap_seg_size_sum(o->pA8), o->wAC, 2);
+            opd_heap_display_set_par(o->w54 - o->w58, o->wB0, 1);
+            opd_heap_display_set_par(opd_heap_seg_size_sum(o->pA8), o->wAC, 2);
         }
     }
 }
@@ -136,7 +136,7 @@ void V6_RT0_FN_NOOP2(void)
 
 void V6_RT0_FN_POST(void)
 {
-    OvlR6Obj *o = D_0054D5E8[1];
+    OvlR6Obj *o = g_OpusPools[1];
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
     if (o != 0) {
@@ -312,7 +312,7 @@ int V6_RT0_FN_FIND_CFG(void *target)
 #ifdef V6_RT0_FN_BOOT
 void V6_RT0_FN_BOOT(int a)
 {
-    V6DebugState *hw = &D_2008250;
+    V6DebugState *hw = &g_OpDebugControls;
     void *end = V6_RT0_OEF2_END;
     Oef2Hdr *h;
 

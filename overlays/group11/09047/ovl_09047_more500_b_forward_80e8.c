@@ -1,27 +1,27 @@
 #include "common.h"
 
 /* Scene-node forwarding methods, compiled with -O0. */
-void func_01B08208(void *);
-void func_01B08230(void *);
+void EgoMat_free(void *);
+void EgoMat_visit(void *);
 void EgoNode_append_child(void *);
-void func_01B08300(void *);
+void EgoMat_detach(void *);
 
-void func_01B080E8(void *arg)
+void EgoMat_free_thunk(void *arg)
 {
-    func_01B08208(arg);
+    EgoMat_free(arg);
 }
 
-void func_01B08120(void *arg)
+void EgoMat_visit_thunk(void *arg)
 {
-    func_01B08230(arg);
+    EgoMat_visit(arg);
 }
 
-void func_01B08158(void *arg)
+void EgoMat_append_child_thunk(void *arg)
 {
     EgoNode_append_child(arg);
 }
 
-void func_01B08190(void *arg)
+void EgoMat_detach_thunk(void *arg)
 {
-    func_01B08300(arg);
+    EgoMat_detach(arg);
 }

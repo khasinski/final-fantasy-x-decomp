@@ -19,17 +19,17 @@
       "particle_mgr_start": "0x01B03728",
       "effect_sound_follower_start": "0x01B04AB0",
       "g_ovl_buf": "0x01B7FB80",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0388": "0x01B00388",
-      "g_ovl_dat_03b0": "0x01B003B0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_caster_sound_cmds": "0x01B00388",
+      "g_caster_motion_cmds": "0x01B003B0",
       "effect_script_particles_poll": "0x01B009C8",
-      "g_ovl_dat_4c28": "0x01B04C28",
-      "g_ovl_dat_a5f0": "0x01B0A5F0",
-      "g_ovl_item3": "0x01B05020",
-      "g_ovl_items": "0x01B04C90",
+      "g_caster_motion_seq": "0x01B04C28",
+      "g_effect_oef2_data": "0x01B0A5F0",
+      "g_final_particle": "0x01B05020",
+      "g_caster_particles": "0x01B04C90",
       "g_ovl_mgr": "0x01B04C48",
-      "g_ovl_ptr_5150": "0x01B05150",
-      "g_ovl_ptr_5154": "0x01B05154"
+      "g_particle_heap_buf": "0x01B05150",
+      "g_ppp_packet_buf": "0x01B05154"
     },
     "cflags": [
       "-O2"
@@ -49,17 +49,17 @@
           "particle_mgr_start": "0x01B03728",
           "effect_sound_follower_start": "0x01B04AB0",
           "g_ovl_buf": "0x01B7FB80",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_0388": "0x01B00388",
-          "g_ovl_dat_03b0": "0x01B003B0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_caster_sound_cmds": "0x01B00388",
+          "g_caster_motion_cmds": "0x01B003B0",
           "effect_script_particles_poll": "0x01B009C8",
-          "g_ovl_dat_4c28": "0x01B04C28",
-          "g_ovl_dat_a5f0": "0x01B0A5F0",
-          "g_ovl_item3": "0x01B05020",
-          "g_ovl_items": "0x01B04C90",
+          "g_caster_motion_seq": "0x01B04C28",
+          "g_effect_oef2_data": "0x01B0A5F0",
+          "g_final_particle": "0x01B05020",
+          "g_caster_particles": "0x01B04C90",
           "g_ovl_mgr": "0x01B04C48",
-          "g_ovl_ptr_5150": "0x01B05150",
-          "g_ovl_ptr_5154": "0x01B05154"
+          "g_particle_heap_buf": "0x01B05150",
+          "g_ppp_packet_buf": "0x01B05154"
         }
       },
       {
@@ -76,17 +76,17 @@
           "particle_mgr_start": "0x01B03728",
           "effect_sound_follower_start": "0x01B04AB0",
           "g_ovl_buf": "0x01B5AF00",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_0388": "0x01B00388",
-          "g_ovl_dat_03b0": "0x01B003B0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_caster_sound_cmds": "0x01B00388",
+          "g_caster_motion_cmds": "0x01B003B0",
           "effect_script_particles_poll": "0x01B009C8",
-          "g_ovl_dat_4c28": "0x01B04C28",
-          "g_ovl_dat_a5f0": "0x01B0A470",
-          "g_ovl_item3": "0x01B05020",
-          "g_ovl_items": "0x01B04C90",
+          "g_caster_motion_seq": "0x01B04C28",
+          "g_effect_oef2_data": "0x01B0A470",
+          "g_final_particle": "0x01B05020",
+          "g_caster_particles": "0x01B04C90",
           "g_ovl_mgr": "0x01B04C48",
-          "g_ovl_ptr_5150": "0x01B05150",
-          "g_ovl_ptr_5154": "0x01B05154"
+          "g_particle_heap_buf": "0x01B05150",
+          "g_ppp_packet_buf": "0x01B05154"
         }
       }
     ]

@@ -2,17 +2,17 @@
 #include "task_transition.h"
 #include "externs.h"
 
-extern int g_57d8;
-extern int g_67c;
-extern P8Motion g_55c8;
-extern P8Motion g_55e8;
-extern const P8MotCmd g_518[];
-extern int g_420[];
-extern int g_440[];
-extern P8PppMgr g_57e8;
-extern P8PObj g_5830;
-extern u8 g_5730[];
-extern u8 g_460[];
+extern int g_result_frames_left;
+extern int g_target_new_status_flags2;
+extern P8Motion g_caster_motion_seq;
+extern P8Motion g_target_motion_seq;
+extern const P8MotCmd g_caster_arrival_motion_cmds[];
+extern int g_particle_delay_frames[];
+extern int g_result_delay_frames[];
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_bribe_particle;
+extern u8 g_particle_sound_seq[];
+extern u8 g_particle_sound_cmds[];
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -28,33 +28,33 @@ void bribe_main_task(P8Task *task)
     int a;
     int b;
 
-    if (g_57d4 > 0) {
-        if (--g_57d4 == 0) {
+    if (g_approach_frames_left > 0) {
+        if (--g_approach_frames_left == 0) {
             int idx;
-            effect_motion_seq_init(-1, &g_55c8, g_518);
-            idx = g_420[effect_get_caster_chr_id()];
-            particle_mgr_start(&g_57e8, &g_5830, 0, idx, 0, 0, 0.02f);
-            g_5830.rot.v.y = effect_target_get_yaw(-1);
-            g_5830.on_tick = bribe_attach_caster_bone_cb;
-            effect_sound_seq_init(g_5730, g_res_data, g_460);
-            g_5830.attachment = g_5730;
-            g_57d8 = g_440[effect_get_caster_chr_id()] + idx;
+            effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_arrival_motion_cmds);
+            idx = g_particle_delay_frames[effect_get_caster_chr_id()];
+            particle_mgr_start(&g_particle_mgr, &g_bribe_particle, 0, idx, 0, 0, 0.02f);
+            g_bribe_particle.rot.v.y = effect_target_get_yaw(-1);
+            g_bribe_particle.on_tick = bribe_attach_caster_bone_cb;
+            effect_sound_seq_init(g_particle_sound_seq, g_res_data, g_particle_sound_cmds);
+            g_bribe_particle.attachment = g_particle_sound_seq;
+            g_result_frames_left = g_result_delay_frames[effect_get_caster_chr_id()] + idx;
         }
-    } else if (g_57d8 > 0) {
-        if (--g_57d8 == 0) {
-            if ((g_67c >> 8) & 1) {
+    } else if (g_result_frames_left > 0) {
+        if (--g_result_frames_left == 0) {
+            if ((g_target_new_status_flags2 >> 8) & 1) {
                 ovl_0da0();
             } else {
                 effect_apply_damage(-5, 0);
-                g_57e0 = 1;
+                g_damage_applied = 1;
             }
         }
     }
 
-    a = effect_motion_seq_update(&g_55c8);
-    effect_motion_seq_update(&g_55e8);
-    b = particle_mgr_update(&g_57e8, g_5bc4);
-    if (b == 1 && g_57e0 == 1 && a == 1) {
+    a = effect_motion_seq_update(&g_caster_motion_seq);
+    effect_motion_seq_update(&g_target_motion_seq);
+    b = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
+    if (b == 1 && g_damage_applied == 1 && a == 1) {
         SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }

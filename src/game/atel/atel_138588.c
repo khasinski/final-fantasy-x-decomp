@@ -496,8 +496,8 @@ void AtelScanExtraKeyTable(int unused, int key, int key2) {
     if (MsBattleCheck_thunk() == 0) {
         tbl = 0;
         old = AtelChangeCurrentCtrl(0);
-        if (D_0058E3D8->script != 0) {
-            tbl = AtelGetBinHdrExtraKeyTable(D_0058E3D8->script);
+        if (g_AtelCurCtrlWork->script != 0) {
+            tbl = AtelGetBinHdrExtraKeyTable(g_AtelCurCtrlWork->script);
         }
         if (tbl != 0) {
             i = AtelGetMotionRequestResult(tbl, key, key2);
@@ -535,8 +535,8 @@ u16 *AtelGetEventExpandList(int dump) {
     u16 *tbl;
     int n;
 
-    if (D_0058E3D8->script != 0) {
-        tbl = (u16 *)AtelGetBinHdrExpandList(D_0058E3D8->script);
+    if (g_AtelCurCtrlWork->script != 0) {
+        tbl = (u16 *)AtelGetBinHdrExpandList(g_AtelCurCtrlWork->script);
     } else {
         tbl = (u16 *)g_AtelBinHdrExpandListEmpty;
     }
@@ -551,8 +551,8 @@ u16 *AtelGetEventExpandList(int dump) {
 void AtelEventRemoveGuideMap(void) {
     EvGameState *v = AtelChangeCurrentCtrl(0);
 
-    if (D_0058E3D8->flags.w & 0x8000) {
-        D_0058E3D8->flags.w &= ~0x8000;
+    if (g_AtelCurCtrlWork->flags.w & 0x8000) {
+        g_AtelCurCtrlWork->flags.w &= ~0x8000;
         Yn_GuideMapRemoveStub();
     }
     AtelSetCurrentCtrl(v);
@@ -561,8 +561,8 @@ void AtelEventRemoveGuideMap(void) {
 void AtelSetGuideMapFlag(void) {
     EvGameState *v = AtelChangeCurrentCtrl(0);
 
-    if ((D_0058E3D8->flags.w & 0x8000) == 0) {
-        D_0058E3D8->flags.w |= 0x8000;
+    if ((g_AtelCurCtrlWork->flags.w & 0x8000) == 0) {
+        g_AtelCurCtrlWork->flags.w |= 0x8000;
         Yn_GuideMapSetupStub();
     }
     AtelSetCurrentCtrl(v);
@@ -580,7 +580,7 @@ void Atel_AddLoveParam(int id, int b) {
     int i;
     int bit;
 
-    if (D_0058E3D8->flags.w & 0x400000) {
+    if (g_AtelCurCtrlWork->flags.w & 0x400000) {
         if (b != 0) {
             return;
         }
@@ -597,10 +597,10 @@ void Atel_AddLoveParam(int id, int b) {
         }
         add = 0;
         if (MsGetSaveChrFemale(id) == 1) {
-            add = D_0058E3D8->h4;
+            add = g_AtelCurCtrlWork->h4;
         }
         if (MsGetSaveChrMan(id) == 1) {
-            add = D_0058E3D8->h6;
+            add = g_AtelCurCtrlWork->h6;
         }
         v = AtelGetNowEventJumpId();
         bit = v % 32;
@@ -611,7 +611,7 @@ void Atel_AddLoveParam(int id, int b) {
             }
             r->loveEventBits[i] |= 1U << bit;
             r->loveParams[id] += add;
-            D_0058E3D8->lastLoveParamId = id;
+            g_AtelCurCtrlWork->lastLoveParamId = id;
         }
     }
 }
@@ -666,7 +666,7 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
     }
     n = 0;
     old = AtelChangeCurrentCtrl(0);
-    p48 = D_0058E3D8->script;
+    p48 = g_AtelCurCtrlWork->script;
     count = Atel_BinTableCount(p48);
     AtelClearSepLoadCount();
     for (i = 0; i < count; i++) {
@@ -725,7 +725,7 @@ void AtelEventSetUpSep(ScrBlobQ *a, AtelSepHeader *b, int c) {
     EvGameState *v = AtelChangeCurrentCtrl(0);
 
     if (c == 1) {
-        D_0058E3D8->sepHeader = b;
+        g_AtelCurCtrlWork->sepHeader = b;
     }
     Atel_TransSepGroup(a, b, c, -1, 0);
     SndSyncTrans(1);
@@ -739,8 +739,8 @@ void AtelEventRemoveSep(int a) {
 
     SndStopStream();
     v = AtelChangeCurrentCtrl(0);
-    if (D_0058E3D8->script != 0) {
-        AtelLoadEventSepsAllGroups(D_0058E3D8->script, a);
+    if (g_AtelCurCtrlWork->script != 0) {
+        AtelLoadEventSepsAllGroups(g_AtelCurCtrlWork->script, a);
         AtelSetCurrentCtrl(v);
     }
 }
@@ -838,9 +838,9 @@ void Atel_TranslateBGSeps(int a, int b, int c) {
     SaveData *r = TkGetSaveEventAddress();
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
-    if (D_0058E3D8->flags.w & 1) {
+    if (g_AtelCurCtrlWork->flags.w & 1) {
         int i = 0;
-        ScrBlobQ *p = D_0058E3D8->script;
+        ScrBlobQ *p = g_AtelCurCtrlWork->script;
         int n = Atel_BinTableCount(p);
 
         for (; i < n; i++) {
@@ -880,7 +880,7 @@ void AtelBGSepFade(int a, int b) {
 void AtelClearCtrlSepHeader(int id) {
     EvGameState *v = AtelChangeCurrentCtrl(id);
 
-    D_0058E3D8->sepHeader = 0;
+    g_AtelCurCtrlWork->sepHeader = 0;
     AtelSetCurrentCtrl(v);
 }
 
@@ -945,13 +945,13 @@ int AtelGetMapFadeType(void) {
 void AtelSetEventJump2(int a, int b, int c) {
     int s;
 
-    if (D_0058E3D8->flags.w & 0x80) {
+    if (g_AtelCurCtrlWork->flags.w & 0x80) {
         AtelUcOff();
         TkSetEventJump(a, b);
         AtelCallEventHookA();
         MsBattleExeClear();
-        D_0058E3D8->flags.w &= ~0x80;
-        D_0058E3D8->f210.w |= 2;
+        g_AtelCurCtrlWork->flags.w &= ~0x80;
+        g_AtelCurCtrlWork->f210.w |= 2;
         AtelSetSnd3dVolumeDiffRatio(-0.06666667f);
         if (c != 0) {
             s = AtelGetMapFadeFrames();
@@ -1119,7 +1119,7 @@ void AtelStrCpy(u8 *d, const u8 *s) {
 }
 
 EvGameState *AtelGetCurCtrlWork(void) {
-    return D_0058E3D8;
+    return g_AtelCurCtrlWork;
 }
 
 EvGameState *AtelGetCtrlWork(int i) {
@@ -1127,9 +1127,9 @@ EvGameState *AtelGetCtrlWork(int i) {
 }
 
 EvGameState *AtelSetCurrentCtrl(EvGameState *ctrl) {
-    EvGameState *old = D_0058E3D8;
+    EvGameState *old = g_AtelCurCtrlWork;
 
-    D_0058E3D8 = ctrl;
+    g_AtelCurCtrlWork = ctrl;
     return old;
 }
 

@@ -16,15 +16,15 @@ typedef struct {
     char *third;
 } ParticleEnvironment_09395;
 
-extern u8 D_01BCB380[], D_01B079B0[], D_01B00040[], D_01B00790[];
-extern u8 *D_01B009A0, *D_01B009A4, *D_01B009A8, *D_01B009AC, *D_01B009B0, *D_01B009B8;
-extern int D_01B009BC;
-extern void *D_01B009C0, *D_01B009CC, *D_01B009C8, *D_01B009C4, *D_01B00ED0;
-extern ParticleData_09395 *D_01B009D0;
-extern ParticleEnvironment_09395 D_01B009D8;
-extern u8 *D_01B00F54;
-extern int D_01B00F58, D_01B00F60[3], D_01B00F6C, D_01B011EC, D_01B011F8;
-extern float D_01B00F70[4];
+extern u8 g_work_mem[], g_effect_oef2_data[], g_particle_prop_ops[], g_effect_timeline[];
+extern u8 *g_particle_heap_buf, *g_ppp_packet_buf, *g_model_draw_work_buf, *g_reaper_mdc_buf, *g_anim_particle_packet_buf, *g_anim_particle_buf;
+extern int g_effect_id;
+extern void *g_effect_oef2, *g_sound_cue_0, *g_sound_cue_1, *g_sound_cue_2, *g_wisp_particles;
+extern ParticleData_09395 *g_particle_cfg;
+extern ParticleEnvironment_09395 g_particle_heap_mgr;
+extern u8 *g_target_chr_ids;
+extern int g_target_count, g_target_death_flags[3], g_no_target_dies, g_flash_frames, g_tt_scene;
+extern float g_reaper_pos[4];
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern int Ch_DataRead(int);
@@ -47,14 +47,14 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
     *fourth = arena + 0x180000;
     *fifth = arena + 0x200000;
     *last = arena + 0x280000;
-    *(void *volatile *)&D_01B009C0 = D_01B079B0;
+    *(void *volatile *)&g_effect_oef2 = g_effect_oef2_data;
 }
 
 static __inline__ void apply_resources(int first, void **slot, void **second, void *arena, char *third)
 {
-    D_01B009D8.first = first;
-    D_01B009D8.second = second;
-    D_01B009D8.third = third;
+    g_particle_heap_mgr.first = first;
+    g_particle_heap_mgr.second = second;
+    g_particle_heap_mgr.third = third;
     *slot = arena;
 }
 
@@ -63,44 +63,44 @@ int mega_death_effect_setup(int effect)
     int i;
     u32 hit;
 
-    init_resources(&D_01B009A0, effect, &D_01B009A4, D_01BCB380,
-                   &D_01B009BC, &D_01B009A8, &D_01B009B0, &D_01B009B8, &D_01B009AC);
-    op_oef2_set2((char *)D_01B079B0);
-    op_oef2_tex_clut_cue_multi(D_01B009C0, 0, 1000, 0x2000);
-    op_oef2_sound_cue_multi(D_01B009C0, 0, 1000, 0x2000);
-    load_se(&D_01B009CC, D_01B009C0, 0);
-    load_se(&D_01B009C8, D_01B009C0, 1);
-    load_se(&D_01B009C4, D_01B009C0, 2);
-    D_01B009D0 = op_oef2_a_get(D_01B009C0, 8, 0);
-    _pppInitData(D_01B009D0, D_01B00040);
-    pppInitEnv(&D_01B009D8, D_01B009D0, D_01B009A0, 0x80000);
-    apply_resources(D_01B009D0->first, &D_01B00ED0, D_01B009D0->second,
-                    D_01B009B8, D_01B009D0->third);
+    init_resources(&g_particle_heap_buf, effect, &g_ppp_packet_buf, g_work_mem,
+                   &g_effect_id, &g_model_draw_work_buf, &g_anim_particle_packet_buf, &g_anim_particle_buf, &g_reaper_mdc_buf);
+    op_oef2_set2((char *)g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    load_se(&g_sound_cue_0, g_effect_oef2, 0);
+    load_se(&g_sound_cue_1, g_effect_oef2, 1);
+    load_se(&g_sound_cue_2, g_effect_oef2, 2);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    apply_resources(g_particle_cfg->first, &g_wisp_particles, g_particle_cfg->second,
+                    g_anim_particle_buf, g_particle_cfg->third);
     Ch_DataRead(0x3015);
     ChN_ReadSystemMGRPstart(0x3015, 1);
-    D_01B00F54 = MsGetTargetSortList(D_01B009BC, &D_01B00F58, 0);
-    memset(D_01B00F60, 0, sizeof(D_01B00F60));
-    for (i = 0; i < D_01B00F58; i++) {
-        MsGetDamageStatus(D_01B009BC, D_01B00F54[i], &hit, 0, 0, 0, 0, 0);
-        D_01B00F60[i] = hit & 1;
+    g_target_chr_ids = MsGetTargetSortList(g_effect_id, &g_target_count, 0);
+    memset(g_target_death_flags, 0, sizeof(g_target_death_flags));
+    for (i = 0; i < g_target_count; i++) {
+        MsGetDamageStatus(g_effect_id, g_target_chr_ids[i], &hit, 0, 0, 0, 0, 0);
+        g_target_death_flags[i] = hit & 1;
     }
     /* The original performs a separate pass over the target count here. */
-    for (i = 0; i < D_01B00F58; i++) {
+    for (i = 0; i < g_target_count; i++) {
     }
-    D_01B00F6C = 1;
-    for (i = 0; i < D_01B00F58; i++) {
-        if (D_01B00F60[i]) {
-            D_01B00F6C = 0;
+    g_no_target_dies = 1;
+    for (i = 0; i < g_target_count; i++) {
+        if (g_target_death_flags[i]) {
+            g_no_target_dies = 0;
         }
     }
-    D_01B011EC = 0;
-    timed_effect_ring_init_quiet(&D_01B011F8, D_01B00790, 16);
-    D_01B00F70[0] = 0.0f;
-    D_01B00F70[1] = -30.0f;
-    D_01B00F70[2] = -54.0f;
-    D_01B00F70[3] = 0.0f;
-    MsEffectSetCameraBufFloat(0, D_01B00F70[0]);
-    MsEffectSetCameraBufFloat(1, D_01B00F70[1]);
-    MsEffectSetCameraBufFloat(2, D_01B00F70[2]);
+    g_flash_frames = 0;
+    timed_effect_ring_init_quiet(&g_tt_scene, g_effect_timeline, 16);
+    g_reaper_pos[0] = 0.0f;
+    g_reaper_pos[1] = -30.0f;
+    g_reaper_pos[2] = -54.0f;
+    g_reaper_pos[3] = 0.0f;
+    MsEffectSetCameraBufFloat(0, g_reaper_pos[0]);
+    MsEffectSetCameraBufFloat(1, g_reaper_pos[1]);
+    MsEffectSetCameraBufFloat(2, g_reaper_pos[2]);
     return 1;
 }

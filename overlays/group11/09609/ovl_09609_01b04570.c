@@ -11,7 +11,7 @@ void reels_elem_ball_flight_task_with_se(P8Task *task) {
     float mat[4][4];
     float pos[4];
     TrailFlight *item = task->arg.work;
-    TrailGroup *blk = &D_01B0DF78->group;
+    TrailGroup *blk = &g_scene->group;
     SeededTrail *sub = &item->trail;
 
     if (item->remaining > 0) {
@@ -34,7 +34,7 @@ void reels_elem_ball_flight_task_with_se(P8Task *task) {
         if (item->remaining == 0) {
             s32 mode;
             reels_elem_hit_start_with_se(item, p280, blk->mode);
-            particle_mgr_free(&D_01B0DEB0, &item->moving);
+            particle_mgr_free(&g_particle_mgr, &item->moving);
             mode = blk->mode;
             if (mode != 0) {
                 blk->completed++;

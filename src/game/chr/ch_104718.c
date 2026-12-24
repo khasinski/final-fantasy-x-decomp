@@ -89,8 +89,8 @@ sptr SG_FindMotionGroup(int a, int b, int c)
     s32 i;
 
     for (i = 0; i < 50; i++) {
-        if (D_0057E2B0[i].data != 0 && D_0057E2B0[i].kind == a && D_0057E2B0[i].id == b && D_0057E2B0[i].sub == c) {
-            return D_0057E2B0[i].data;
+        if (g_ChrMotionGroups[i].data != 0 && g_ChrMotionGroups[i].kind == a && g_ChrMotionGroups[i].id == b && g_ChrMotionGroups[i].sub == c) {
+            return g_ChrMotionGroups[i].data;
         }
     }
     return 0;
@@ -102,8 +102,8 @@ void SG_RemoveMotionGroup(sptr w)
 
     if (w != 0) {
         for (i = 0; i < 50; i++) {
-            if (D_0057E2B0[i].data == w) {
-                D_0057E2B0[i].data = 0;
+            if (g_ChrMotionGroups[i].data == w) {
+                g_ChrMotionGroups[i].data = 0;
                 break;
             }
         }
@@ -136,11 +136,11 @@ void SG_AddMotionGroup(sptr top, int kind, int id, int sub)
 
     if (p != 0) {
         for (i = 0; i < 50; i++) {
-            if (D_0057E2B0[i].data == 0) {
-                D_0057E2B0[i].sub = sub;
-                D_0057E2B0[i].kind = kind;
-                D_0057E2B0[i].id = id;
-                D_0057E2B0[i].data = (sptr)p;
+            if (g_ChrMotionGroups[i].data == 0) {
+                g_ChrMotionGroups[i].sub = sub;
+                g_ChrMotionGroups[i].kind = kind;
+                g_ChrMotionGroups[i].id = id;
+                g_ChrMotionGroups[i].data = (sptr)p;
                 break;
             }
         }
@@ -328,7 +328,7 @@ void Ch_DisposeAllMGRP(void)
 
 again: /* DEBT(GOTO): restart the scan after each call */
     for (i = 0; i < 50; i++) {
-        p = &D_0057E2B0[i];
+        p = &g_ChrMotionGroups[i];
         if (p->data != 0 && p->kind != 2) {
             SG_DisposeMotionGroup(p->kind, p->id, p->sub);
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -431,7 +431,7 @@ void Ch_MotionTablesClear(void)
     MotionNameCacheEntry *p;
 
     for (i = 49; i >= 0; i--) {
-        D_0057E2B0[i].data = 0;
+        g_ChrMotionGroups[i].data = 0;
     }
     for (i = 99; i >= 0; i--) {
         g_ChrSequences[i].res = 0;
@@ -984,8 +984,8 @@ void Ch_MgrpMove(sptr a, sptr b)
 
     SG_RelocateGroup(a);
     for (i = 0; i < 50; i++) {
-        if (D_0057E2B0[i].data == b) {
-            D_0057E2B0[i].data = a;
+        if (g_ChrMotionGroups[i].data == b) {
+            g_ChrMotionGroups[i].data = a;
             break;
         }
     }
@@ -1010,10 +1010,10 @@ s32 Ch_MemMoveEventMgrp(void)
     sptr p;
 
     for (i = 0; i < 50; i++) {
-        if (D_0057E2B0[i].data != 0 && D_0057E2B0[i].kind == 1) {
-            p = D_0057E2B0[i].data;
+        if (g_ChrMotionGroups[i].data != 0 && g_ChrMotionGroups[i].kind == 1) {
+            p = g_ChrMotionGroups[i].data;
             if (Sg_MemMoveWork(&p, 0) != 0) {
-                Ch_MgrpMove(p, D_0057E2B0[i].data);
+                Ch_MgrpMove(p, g_ChrMotionGroups[i].data);
                 return 1;
             }
         }

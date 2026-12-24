@@ -3,10 +3,10 @@
 
 #include "ovl_resident.h"
 extern void *g_SgPacketPtr;
-extern void *D_01B00048;
-extern u8 D_01B00980[];
-extern u8 D_01B00A00[];
-extern TrailHeader D_01B17B90;
+extern void *g_ego_packet_ptr;
+extern u8 g_ego_camera_mtx[];
+extern u8 g_ego_world_screen_mtx[];
+extern TrailHeader g_lzr_trail_model;
 extern u32 fptoui(float);
 extern void EgoRing_get_spans(TrailQuery *);
 
@@ -102,11 +102,11 @@ void EgoLzr_draw_strip(void *node, void *unused)
       }
     }
     world = worldMatrix;
-    sceVu0MulMatrix(world, D_01B00A00, trailWorldMatrix(effect));
+    sceVu0MulMatrix(world, g_ego_world_screen_mtx, trailWorldMatrix(effect));
     view = viewMatrix;
-    sceVu0MulMatrix(view, D_01B00980, trailWorldMatrix(effect));
+    sceVu0MulMatrix(view, g_ego_camera_mtx, trailWorldMatrix(effect));
   }
-  header = &D_01B17B90;
+  header = &g_lzr_trail_model;
   {
     /* DEBT(REG): Keep the aligned vertex base in fp across calls. */
     register float *vtx_tmp __asm__("$30");
@@ -150,7 +150,7 @@ void EgoLzr_draw_strip(void *node, void *unused)
     a0_vtx = *((float * volatile *) (&vtx_base));
     /* DEBT(ORDER): Reload the vertex pointer before clearing the model flags. */
     __asm__("" : "+r"(prim_v1));
-    ((volatile TrailHeader *)&D_01B17B90)->flag = 0;
+    ((volatile TrailHeader *)&g_lzr_trail_model)->flag = 0;
     {
       /* DEBT(REG): Reserve t0 during primitive offset calculation. */
       register u32 d8 __asm__("$8");
@@ -314,7 +314,7 @@ void EgoLzr_draw_strip(void *node, void *unused)
       register u32 d7 __asm__("$7");
       /* DEBT(FAKE): Occupy argument registers during packet cursor setup. */
       __asm__ volatile("" : "=r"(r2_4_1), "=r"(r2_5_1));
-      packet = D_01B00048;
+      packet = g_ego_packet_ptr;
       /* DEBT(FAKE): Tie the cursor load to the temporary argument registers. */
       __asm__ volatile("" : "+r"(packet) : "r"(r2_4_1), "r"(r2_5_1), "r"(d7));
     }
@@ -349,7 +349,7 @@ void EgoLzr_draw_strip(void *node, void *unused)
         draw.projection[2] = v1_m60;
         draw.projection[3] = v1_m60;
         draw.packet = packet;
-        D_01B00048 = op1_md_draw(a0_pkt, r2_5_1.p);
+        g_ego_packet_ptr = op1_md_draw(a0_pkt, r2_5_1.p);
       }
     }
   }

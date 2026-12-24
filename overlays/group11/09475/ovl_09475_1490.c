@@ -3,13 +3,13 @@
 #include "triangle_scene.h"
 #include "externs.h"
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00508[];
-extern s32 D_01B09F60;
-extern u8 *D_01B09F64;
-extern EffectScript D_01B09F68;
-extern u8 *D_01B0A06C;
-extern u8 D_01B91140[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern u8 *g_shape_packet_buf;
+extern u8 g_work_mem[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void kozuka_init_state(void);
@@ -18,24 +18,24 @@ extern void effect_set_map_color_mod(s32);
 extern void animated_particle_pool_init(void *, s32);
 
 s32 kozuka_scene_start(void) {
-    u8 *base = D_01B91140;
+    u8 *base = g_work_mem;
     P8PppMgr *t;
     SceneTask *p;
 
-    D_01B09F60 = 0;
-    D_01B09F64 = base + 0x40000;
-    D_01B0A06C = base + 0x140000;
-    D_01B0A070 = (MdcHdr *)(base + 0x180000);
-    D_01B0A074 = (MdcHdr *)(base + 0x1D0000);
-    D_01B0A078 = (MdcHdr *)(base + 0x1E0000);
-    D_01B0A068 = (TriangleScene *)(base + 0x210000);
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = base + 0x40000;
+    g_shape_packet_buf = base + 0x140000;
+    g_target_mdc = (MdcHdr *)(base + 0x180000);
+    g_caster_prop_mdc = (MdcHdr *)(base + 0x1D0000);
+    g_embedded_knife_mdc = (MdcHdr *)(base + 0x1E0000);
+    g_scene = (TriangleScene *)(base + 0x210000);
 
-    t = (P8PppMgr *)D_01B09F20;
-    t->cfg = P8ParticleConfig(&D_01B0FCB0, 0);
-    particle_mgr_init(t, D_01B00040, base, 0x40000);
+    t = (P8PppMgr *)g_particle_mgr;
+    t->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(t, g_particle_prop_ops, base, 0x40000);
 
     kozuka_init_state();
-    effect_script_start(&D_01B09F68, D_01B00508);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
 
     p = effect_task_alloc(kozuka_script_task);

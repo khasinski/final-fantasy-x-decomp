@@ -1,17 +1,17 @@
 #include "attached_particle.h"
-extern AttachedParticle *D_01B0B5FC;
-extern s32 D_01B0B600;
-extern s32 D_01B0B604;
+extern AttachedParticle *g_attached_particle_pool;
+extern s32 g_attached_particle_next_index;
+extern s32 g_attached_particle_pool_size;
 
 AttachedParticle *attached_particle_pool_alloc(void)
 {
     s32 i;
-    s32 idx = D_01B0B600;
+    s32 idx = g_attached_particle_next_index;
 
-    for (i = 0; i < D_01B0B604; i++) {
-        AttachedParticle *e = &D_01B0B5FC[idx];
+    for (i = 0; i < g_attached_particle_pool_size; i++) {
+        AttachedParticle *e = &g_attached_particle_pool[idx];
         idx++;
-        if (idx >= D_01B0B604) {
+        if (idx >= g_attached_particle_pool_size) {
             idx = 0;
         }
         if (e->active == 0) {
@@ -24,7 +24,7 @@ AttachedParticle *attached_particle_pool_alloc(void)
             e->flags = 0;
             e->angularVelocity = 0.0f;
             e->active = 1;
-            D_01B0B600 = idx;
+            g_attached_particle_next_index = idx;
             return e;
         }
     }

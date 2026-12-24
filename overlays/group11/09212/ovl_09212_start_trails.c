@@ -1,6 +1,6 @@
 #define START_TRAILS bahamut_summon_start_wing_trails
-#define WORK D_01B0A8E8
-#define MANAGER D_01B0A7A0
+#define WORK g_scene_work
+#define MANAGER g_particle_mgr
 #define START_EFFECT particle_mgr_start
 #define APPLY_ROTATION effect_target_make_scale_rot_mtx
 #define SET_SCALE effect_target_set_shade_color

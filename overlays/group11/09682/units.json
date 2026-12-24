@@ -9,7 +9,7 @@
     "functions": 4,
     "discovered_code_bytes": 448,
     "syms": {
-      "fn_ovl_0bd8": "0x01B00BD8",
+      "znkd_shatter_cleanup_stub": "0x01B00BD8",
       "effect_task_alloc": "0x01B035F0",
       "effect_task_free": "0x01B03670",
       "effect_task_enqueue": "0x01B037B8",
@@ -19,14 +19,14 @@
       "effect_script_run": "0x01B06850",
       "g_ovl_arg0": "0x01B06958",
       "g_ovl_buf": "0x01B7D540",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0510": "0x01B00510",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_scene_script_code": "0x01B00510",
       "g_ovl_mgr": "0x01B06960",
-      "g_ovl_ptr_69a0": "0x01B069A0",
-      "g_ovl_ptr_69a4": "0x01B069A4",
+      "g_particle_heap_buf": "0x01B069A0",
+      "g_ppp_packet_buf": "0x01B069A4",
       "g_ovl_res": "0x01B0C180",
-      "g_ovl_script": "0x01B069A8",
-      "g_ovl_work": "0x01B06A04"
+      "g_scene_script": "0x01B069A8",
+      "g_scene_work": "0x01B06A04"
     },
     "cflags": [
       "-O2"
@@ -44,8 +44,8 @@
     "syms": {
       "particle_mgr_start": "0x01B03950",
       "g_ovl_mgr": "0x01B06960",
-      "g_ovl_tbl": "0x01B004F0",
-      "g_ovl_work": "0x01B06A04"
+      "g_particle_spawn_table": "0x01B004F0",
+      "g_scene_work": "0x01B06A04"
     },
     "cflags": [
       "-O2"

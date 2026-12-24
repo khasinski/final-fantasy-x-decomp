@@ -58,8 +58,8 @@ typedef struct {
     s32 num_slots, slot_idx, state, done;
 } Scene9688;
 
-extern Scene9688 *D_01B0DCA8;
-extern P8PppMgr D_01B0DBE0;
+extern Scene9688 *g_scene;
+extern P8PppMgr g_particle_mgr;
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);

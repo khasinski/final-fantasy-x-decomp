@@ -15,8 +15,8 @@ INCLUDE_HASM("game/sa/sa_170BC4", SaMovPackDecodedToU8);
 void SaMovFillBlackMacroblock(void *buffer);
 INCLUDE_HASM("game/sa/sa_170BC4", SaMovFillBlackMacroblock);
 
-void func_00170E14(void *buffer);
-INCLUDE_HASM("game/sa/sa_170BC4", func_00170E14);
+void SaMovClearMacroblock(void *buffer);
+INCLUDE_HASM("game/sa/sa_170BC4", SaMovClearMacroblock);
 #else
 #include "sa_movie_c.h"
 #endif
@@ -111,7 +111,7 @@ void task_slot_free(void *task)
 #if VU0_ASM /* otherwise in sa_task_c.h */
 INCLUDE_HASM("game/sa/sa_170BC4", task_create_asm);
 
-INCLUDE_HASM("game/sa/sa_170BC4", func_00171090);
+INCLUDE_HASM("game/sa/sa_170BC4", task_entry_asm);
 
 INCLUDE_HASM("game/sa/sa_170BC4", task_run_asm);
 

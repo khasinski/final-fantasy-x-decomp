@@ -29,8 +29,8 @@ typedef struct {
     int w5C8;
 } Obj9716_2;
 
-extern Obj9716_2 *D_01B07ED0;
-extern void *D_01B07ED8;
+extern Obj9716_2 *g_scene_work;
+extern void *g_caster_hsv_palette;
 
 extern Part9716 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
@@ -53,7 +53,7 @@ static inline int lerp_int(int x, int t, int d)
 
 void boss_hsv_death_spawn_sparks1_step(Timer9716 *a0)
 {
-    Obj9716_2 *s1 = D_01B07ED0;
+    Obj9716_2 *s1 = g_scene_work;
 
     if (--a0->w2C <= 0) {
         Part9716 *p;
@@ -62,7 +62,7 @@ void boss_hsv_death_spawn_sparks1_step(Timer9716 *a0)
         p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
-            particle_mgr_start(D_01B07E08, p, 1, 0, 0, 0, (f + 1.0f) * 0.3f);
+            particle_mgr_start(g_particle_mgr, p, 1, 0, 0, 0, (f + 1.0f) * 0.3f);
             copy_vec(&p->qD0, &s1->q270);
             p->fC4 = s1->f264;
             p->fE0 = op_random(30.0f) + 30.0f;
@@ -74,7 +74,7 @@ void boss_hsv_death_spawn_sparks1_step(Timer9716 *a0)
 
 void boss_hsv_death_spawn_sparks0_step(Timer9716 *a0)
 {
-    Obj9716_2 *s1 = D_01B07ED0;
+    Obj9716_2 *s1 = g_scene_work;
 
     if (--a0->w2C <= 0) {
         Part9716 *p;
@@ -83,7 +83,7 @@ void boss_hsv_death_spawn_sparks0_step(Timer9716 *a0)
         p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
-            particle_mgr_start(D_01B07E08, p, 0, 0, 0, 0, (f + 1.0f) * 0.3f);
+            particle_mgr_start(g_particle_mgr, p, 0, 0, 0, 0, (f + 1.0f) * 0.3f);
             copy_vec(&p->qD0, &s1->q270);
             p->fC4 = s1->f264;
             p->fE0 = op_random(30.0f) + 30.0f;
@@ -95,7 +95,7 @@ void boss_hsv_death_spawn_sparks0_step(Timer9716 *a0)
 
 void boss_hsv_death_hsv_shift_task(void *a0)
 {
-    Obj9716_2 *s3 = D_01B07ED0;
+    Obj9716_2 *s3 = g_scene_work;
     int rem;
     int t;
     int s0;
@@ -116,7 +116,7 @@ void boss_hsv_death_hsv_shift_task(void *a0)
         s1 = lerp_int(-40, t, 80);
     }
 
-    op_chara_hsv(effect_target_get_handle(-1), D_01B07ED8, s0, s2, s1, 0);
+    op_chara_hsv(effect_target_get_handle(-1), g_caster_hsv_palette, s0, s2, s1, 0);
     if (s3->w5C8 <= 0) {
         effect_task_free(a0);
     }
@@ -124,7 +124,7 @@ void boss_hsv_death_hsv_shift_task(void *a0)
 
 void boss_hsv_death_flash_stop_tex_anim(void)
 {
-    ColorTrack *v0 = &D_01B07ED0->sub280;
+    ColorTrack *v0 = &g_scene_work->sub280;
 
     v0->start[2] = 0xFF;
     v0->start[1] = 0xFF;

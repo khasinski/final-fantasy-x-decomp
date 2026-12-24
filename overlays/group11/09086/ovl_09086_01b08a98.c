@@ -55,8 +55,8 @@ typedef struct {
     u8 pad42[0xE];
 } BlurParams3D; /* 0x50 */
 
-extern u8 *D_01B00048;
-extern float D_01B00AC0[4][4];
+extern u8 *g_ego_packet_ptr;
+extern float g_ego_world_screen_mtx[4][4];
 
 
 void EgdBlur2_visit(Ovl09086BCtx *arg0) {
@@ -103,13 +103,13 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
         float *pproj;
         s32 *pxy;
 
-        sceVu0MulMatrix(mat, D_01B00AC0, (float (*)[4])(s2->p74 + 0xA0));
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, (float (*)[4])(s2->p74 + 0xA0));
         v20 = s2->v20;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
         inv1024 = 1.0f / 1024.0f;
         p.frame = *(unsigned long *)(dbuf + ((dbIdx + arg0->cur->b78) & 1) * 40 + 16);
-        base = D_01B00048;
+        base = g_ego_packet_ptr;
         pos3d = (float *)(s2->p70 + 0x20);
         p.pos3d = pos3d;
         p.pkt = base + 0x10;
@@ -194,7 +194,7 @@ void EgdBlur2_visit(Ovl09086BCtx *arg0) {
 
         p.pkt += 0x100;
         op_packet_add_ot_after_ppp(base, (u32)(p.pkt - base) >> 4, 0, 0);
-        D_01B00048 = p.pkt;
+        g_ego_packet_ptr = p.pkt;
     }
 
     if (s2->flags & 2) {

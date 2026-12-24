@@ -130,7 +130,7 @@ int Native_c057_CopyToSaveRam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     printf(g_AtelMsgCopyToSaveRam);
     __builtin_memcpy(&g_SaveData, &src->body, sizeof(src->body));
-    func_002560C0();
+    abmap_copy_to_save_ram_hook_stub();
     return 1;
 }
 

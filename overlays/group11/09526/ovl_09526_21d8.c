@@ -50,18 +50,18 @@ typedef char JechtBeamSceneLayout[
     offsetof(JechtBeamScene, beam) == 0x8A0 && offsetof(JechtBeamScene, motion) == 0xDD0 ? 1 : -1];
 #endif
 
-extern struct Oef2Hdr *D_01B006B8;
-extern int D_01B006C0;          /* the caster */
-extern u8 D_01B006D0;           /* the target */
-extern EgoVec D_01B007E0;       /* default position */
-extern EgoVec D_01B00810;       /* default scale */
-extern EgoIVec D_01B00840;      /* default rotation */
-extern EgoStdMat D_01B00870;    /* world */
-extern EgoNode D_01B00A98;      /* parent of the transforms */
-extern EgoNode D_01B00AB8;      /* parent of the drawn objects */
-extern ModelLight D_01B00AE0;
-extern struct HeapMgr D_01B0EA10;
-extern EgoPartRes *D_01B0EA3C;
+extern struct Oef2Hdr *g_effect_oef2;
+extern int g_caster_id;          /* the caster */
+extern u8 g_target_ids;           /* the target */
+extern EgoVec g_root_pos;       /* default position */
+extern EgoVec g_ego_unit_scale;       /* default scale */
+extern EgoIVec g_root_rot;      /* default rotation */
+extern EgoStdMat g_root_mat;    /* world */
+extern EgoNode g_scene_root;      /* parent of the transforms */
+extern EgoNode g_effect_root;      /* parent of the drawn objects */
+extern ModelLight g_bg_light;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern int MsGetMotionNum(int);
 
@@ -113,15 +113,15 @@ void jecht_beam_scene_task(EgoTaskCall *call)
 top:
     switch (scene->state) {
     case 0:
-        ego_chr_init(&scene->caster, &D_01B00A98, D_01B006C0, 0);
-        ego_tgts_init(&scene->targets, &D_01B00A98, D_01B006C0, 0, 0);
-        ego_vec_init(&scene->targetPosition, &D_01B00A98);
+        ego_chr_init(&scene->caster, &g_scene_root, g_caster_id, 0);
+        ego_tgts_init(&scene->targets, &g_scene_root, g_caster_id, 0, 0);
+        ego_vec_init(&scene->targetPosition, &g_scene_root);
         ego_chr_get_optpos17(&scene->targets.slots[0].character, &scene->targetPosition.v);
-        ego_bone_mat_init(&scene->head, &D_01B00A98, &D_01B007E0, &D_01B00840, &D_01B00810);
+        ego_bone_mat_init(&scene->head, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
         scene->head.chr = scene->caster.chr;
         scene->head.bone = 12;
-        ego_rt_pos2_init(&scene->eyes, &D_01B00A98, &scene->head.base);
-        if (MsGetMotionNum(D_01B006C0) == 0x7A) {
+        ego_rt_pos2_init(&scene->eyes, &g_scene_root, &scene->head.base);
+        if (MsGetMotionNum(g_caster_id) == 0x7A) {
             scene->eyes.translation[0] = 1.0f;
             scene->eyes.translation[1] = -0.2f;
             scene->eyes.translation[2] = 1.0f;
@@ -130,16 +130,16 @@ top:
             scene->eyes.translation[1] = -0.2f;
             scene->eyes.translation[2] = -0.4f;
         }
-        ego_vec_init(&scene->scale, &D_01B00A98);
+        ego_vec_init(&scene->scale, &g_scene_root);
         scene->scale.v.z = scene->scale.v.y = scene->scale.v.x = 1.0f;
         scene->scale.v.w = 0.15f;
-        ego_mov_mat_init(&scene->beam, &D_01B00A98, &scene->eyes.node, &scene->scale, &scene->targetPosition);
-        ego_part_init(&scene->beamPart, &D_01B00AB8, &scene->beam.base, D_01B0EA3C, &D_01B0EA10, 1);
-        ego_bg_val_init(&D_01B00AE0, &D_01B00AB8);
-        D_01B00AE0.factors[0] = D_01B00AE0.factors[1] = D_01B00AE0.factors[2] = D_01B00AE0.factors[3] = 0.5f;
-        D_01B00AE0.color[0] = D_01B00AE0.color[1] = D_01B00AE0.color[2] = 0.5f;
-        ego_bg_val_start_fade(&D_01B00AE0, 0, 0.025f);
-        ego_se_init(&scene->beamSe, &D_01B00A98, &D_01B00870, &scene->eyes.node, D_01B006B8, 0);
+        ego_mov_mat_init(&scene->beam, &g_scene_root, &scene->eyes.node, &scene->scale, &scene->targetPosition);
+        ego_part_init(&scene->beamPart, &g_effect_root, &scene->beam.base, g_particle_cfg, &g_particle_heap_mgr, 1);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
+        g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 0.5f;
+        g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 0.5f;
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.025f);
+        ego_se_init(&scene->beamSe, &g_scene_root, &g_root_mat, &scene->eyes.node, g_effect_oef2, 0);
         ego_se_start(&scene->beamSe, 0);
         jecht_beam_motion_start(&scene->motion, &scene->caster);
         scene->state = 10;
@@ -151,20 +151,20 @@ top:
         if (scene->timer > 0) {
             break;
         }
-        ego_vec_init(&scene->hitScale, &D_01B00A98);
+        ego_vec_init(&scene->hitScale, &g_scene_root);
         scene->hitScale.v.z = scene->hitScale.v.y = scene->hitScale.v.x = 1.0f;
         scene->hitScale.v.w = 2.0400002f;
-        ego_mov_mat_init(&scene->hit, &D_01B00A98, &scene->targetPosition, &scene->hitScale, &scene->eyes.node);
-        ego_part_init(&scene->hitPart, &D_01B00AB8, &scene->hit.base, D_01B0EA3C, &D_01B0EA10, 0);
-        MsSetDamage(D_01B006C0, D_01B006D0, 0);
-        ego_se_init(&scene->hitSe, &D_01B00A98, &D_01B00870, &scene->targetPosition, D_01B006B8, 1);
+        ego_mov_mat_init(&scene->hit, &g_scene_root, &scene->targetPosition, &scene->hitScale, &scene->eyes.node);
+        ego_part_init(&scene->hitPart, &g_effect_root, &scene->hit.base, g_particle_cfg, &g_particle_heap_mgr, 0);
+        MsSetDamage(g_caster_id, g_target_ids, 0);
+        ego_se_init(&scene->hitSe, &g_scene_root, &g_root_mat, &scene->targetPosition, g_effect_oef2, 1);
         ego_se_start(&scene->hitSe, 0);
-        D_01B00AE0.currentAmbient[0] = D_01B00AE0.currentAmbient[1] = D_01B00AE0.currentAmbient[3] = 0.0f;
-        D_01B00AE0.currentColor[0] = D_01B00AE0.currentColor[1] = 0.0f;
-        D_01B00AE0.currentColor[2] = D_01B00AE0.currentAmbient[2] = 0.1f;
-        D_01B00AE0.factors[0] = D_01B00AE0.factors[1] = D_01B00AE0.factors[2] = D_01B00AE0.factors[3] = 1.0f;
-        D_01B00AE0.color[0] = D_01B00AE0.color[1] = D_01B00AE0.color[2] = 1.0f;
-        ego_bg_val_start_fade_with_threshold(&D_01B00AE0, 0, 0.015f, 1.0f);
+        g_bg_light.currentAmbient[0] = g_bg_light.currentAmbient[1] = g_bg_light.currentAmbient[3] = 0.0f;
+        g_bg_light.currentColor[0] = g_bg_light.currentColor[1] = 0.0f;
+        g_bg_light.currentColor[2] = g_bg_light.currentAmbient[2] = 0.1f;
+        g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
+        g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1.0f;
+        ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.015f, 1.0f);
         scene->state = 10000;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:

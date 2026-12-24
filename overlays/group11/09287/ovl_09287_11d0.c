@@ -17,8 +17,8 @@ typedef struct {
     u8 pad11C[0x14];
 } Obj130_09287_11d0;
 
-extern Hdr618 D_01B00618;
-extern Obj130_09287_11d0 D_01B06010[];
+extern Hdr618 g_targets;
+extern Obj130_09287_11d0 g_hit_particles[];
 
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_bone_pos(s32, s32, s32, void *);
@@ -26,9 +26,9 @@ extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 void bash_charge_orient_targets_cb(void)
 {
     s32 i;
-    Obj130_09287_11d0 *s1 = D_01B06010;
+    Obj130_09287_11d0 *s1 = g_hit_particles;
 
-    for (i = 0; i < D_01B00618.count; i++, s1++) {
+    for (i = 0; i < g_targets.count; i++, s1++) {
         float ang = effect_target_get_yaw(-1) + 3.1415927f;
         if (ang > 3.1415927f) {
             ang -= 6.2831855f;

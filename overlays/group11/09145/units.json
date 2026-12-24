@@ -183,15 +183,15 @@
       "effect_screen_fade_gray_start": "0x01B04280",
       "effect_target_shade_pulse_start": "0x01B044B8",
       "g_ovl_buf": "0x01B4F840",
-      "g_ovl_cfade": "0x01B04680",
-      "g_ovl_ctx": "0x01B04700",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_03d8": "0x01B003D8",
+      "g_target_shade_pulse": "0x01B04680",
+      "g_hit_particle": "0x01B04700",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_target_sound_cmds": "0x01B003D8",
       "effect_apply_damage_all": "0x01B03CF0",
-      "g_ovl_fade": "0x01B04600",
+      "g_screen_fades": "0x01B04600",
       "g_ovl_mgr": "0x01B046B8",
-      "g_ovl_ptr_4830": "0x01B04830",
-      "g_ovl_ptr_4834": "0x01B04834",
+      "g_particle_heap_buf": "0x01B04830",
+      "g_ppp_packet_buf": "0x01B04834",
       "g_ovl_res": "0x01B0ABB0"
     },
     "cflags": [
@@ -214,15 +214,15 @@
           "effect_screen_fade_gray_start": "0x01B04280",
           "effect_target_shade_pulse_start": "0x01B044B8",
           "g_ovl_buf": "0x01B4F840",
-          "g_ovl_cfade": "0x01B04680",
-          "g_ovl_ctx": "0x01B04700",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_03d8": "0x01B003D8",
+          "g_target_shade_pulse": "0x01B04680",
+          "g_hit_particle": "0x01B04700",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_target_sound_cmds": "0x01B003D8",
           "effect_apply_damage_all": "0x01B03CF0",
-          "g_ovl_fade": "0x01B04600",
+          "g_screen_fades": "0x01B04600",
           "g_ovl_mgr": "0x01B046B8",
-          "g_ovl_ptr_4830": "0x01B04830",
-          "g_ovl_ptr_4834": "0x01B04834",
+          "g_particle_heap_buf": "0x01B04830",
+          "g_ppp_packet_buf": "0x01B04834",
           "g_ovl_res": "0x01B0ABB0"
         }
       }
@@ -240,9 +240,9 @@
     "syms": {
       "effect_task_terminate_after_delay": "0x01B00808",
       "particle_mgr_update": "0x01B03830",
-      "g_ovl_cfade_flags": "0x01B046B0",
+      "g_target_shade_pulse_flags": "0x01B046B0",
       "g_ovl_mgr": "0x01B046B8",
-      "g_ovl_ptr_4834": "0x01B04834"
+      "g_ppp_packet_buf": "0x01B04834"
     },
     "cflags": [
       "-O2"
@@ -255,9 +255,9 @@
         "syms": {
           "effect_task_terminate_after_delay": "0x01B00808",
           "particle_mgr_update": "0x01B03830",
-          "g_ovl_cfade_flags": "0x01B046B0",
+          "g_target_shade_pulse_flags": "0x01B046B0",
           "g_ovl_mgr": "0x01B046B8",
-          "g_ovl_ptr_4834": "0x01B04834"
+          "g_ppp_packet_buf": "0x01B04834"
         }
       }
     ]

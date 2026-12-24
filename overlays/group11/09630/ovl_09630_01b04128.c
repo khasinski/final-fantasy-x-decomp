@@ -1,13 +1,13 @@
 #include "three_pass_mesh_state.h"
 #include "p1_overlay.h"
 
-extern MeshEffect09630 *D_01B0C0B0;
+extern MeshEffect09630 *g_scene_work;
 extern void effect_task_free(void *);
 extern void *effect_target_get_handle(int);
 
 void shiva_summon_blend_draw_stop(void)
 {
-    MeshEffect09630 *s0 = D_01B0C0B0;
+    MeshEffect09630 *s0 = g_scene_work;
     void *h;
 
     if (s0->drawTask != 0) {

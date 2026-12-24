@@ -4,30 +4,30 @@
 #include "p6_overlay.h"
 #include "ovl_resident.h"
 
-extern int D_01B00044;
-extern int D_01B00568;
+extern int g_start_state;
+extern int g_effect_id;
 
 extern int op_oef2_tex_clut_cue_check(int);
 int ego_effect_wait_ready_immediate(void)
 {
     for (;;) {
-        switch (D_01B00044) {
+        switch (g_start_state) {
         case 0:
             if (op_et_cue_busy_check(2) == 0) {
-                D_01B00044++;
+                g_start_state++;
                 continue;
             }
             return 0;
         case 1:
             if (op_oef2_tex_clut_cue_check(2) == 0) {
-                D_01B00044++;
+                g_start_state++;
                 continue;
             }
             return 0;
         case 2:
             if (op_oef2_sound_cue_check(2) == 0) {
-                MsEffectReady(D_01B00568, 0);
-                D_01B00044 = 4;
+                MsEffectReady(g_effect_id, 0);
+                g_start_state = 4;
             }
             return 0;
         default:

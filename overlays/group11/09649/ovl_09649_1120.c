@@ -2,11 +2,11 @@
 
 #include "vector_ops.h"
 #include "externs.h"
-extern s32 D_01B0B1EC;
-extern ParticleScene9649 *D_01B0B1F8;
+extern s32 g_caster_motion_seq_done;
+extern ParticleScene9649 *g_scene_work;
 
 extern void hellfire_init_ground_slab_bounds(void);
-extern void func_01B01568(void);
+extern void hellfire_slab_centroids_init(void);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
@@ -18,7 +18,7 @@ void hellfire_init_arena_layout(void)
     float v1[4];
     float v2[4];
     float v3[4];
-    ParticleScene9649 *scene = D_01B0B1F8;
+    ParticleScene9649 *scene = g_scene_work;
 
     effect_target_get_pos(-1, v0, 0);
     effect_get_map_center(v1);
@@ -61,7 +61,7 @@ void hellfire_init_arena_layout(void)
     scene->targetTask = 0;
     scene->updateTask = 0;
     scene->acknowledged = 0;
-    D_01B0B1EC = 1;
+    g_caster_motion_seq_done = 1;
     hellfire_init_ground_slab_bounds();
-    func_01B01568();
+    hellfire_slab_centroids_init();
 }
