@@ -15,7 +15,7 @@ extern const P8MotCmd g_caster_motion_cmds[];
 extern void effect_script_particles_poll(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_follower_start(void *, void *, void *, int);
@@ -41,7 +41,7 @@ int transform_scene_init(void) {
         /* DEBT(CAST): Advance the translation pointer so EE GCC uses a -12 displacement for yaw. */
         u8 *pd0 = (u8 *)&it0->trans;
         for (i = 0; i < 3; i++) {
-            particle_mgr_start(mgr, &it0[i], 0, delay, 0, 0, 0.4f);
+            particle_mgr_start(mgr, &it0[i], 0, 0.4f, delay, 0, 0);
             effect_target_get_pos(-1, pd0, 0);
             *(float *)(pd0 - 12) = effect_target_get_yaw(-1);
             if (i == 0) {
@@ -53,7 +53,7 @@ int transform_scene_init(void) {
         }
     }
 
-    particle_mgr_start(mgr, &g_final_particle, 1, 95, 0, 0, 0.5f);
+    particle_mgr_start(mgr, &g_final_particle, 1, 0.5f, 95, 0, 0);
     effect_target_get_pos(-1, g_final_particle.trans.f, 0);
     g_final_particle.rot.v.y = effect_target_get_yaw(-1);
 

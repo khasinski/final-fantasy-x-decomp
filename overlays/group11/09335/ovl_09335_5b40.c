@@ -3,6 +3,7 @@
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 ScriptSub *opus_no_get(void *a0, void *a1, s32 a2);
 MdcHdr *opps_mdc_init(void *a0, void *a1, void *a2, void *a3, s32 a4);
@@ -83,7 +84,7 @@ u8 *opus_cmd_md_band_spawn_nofog(ScriptThread *ctx, u8 *cmd)
                 u8 *data;
                 u8 *vert;
 
-                list = op_oef2_a_get(p0, 4, *(s16 *)(cmd + 4));
+                list = op_oef2_a_get(p0, OEF2_TABLE_MODELS, *(s16 *)(cmd + 4));
                 idx = sub->a8.operands[1];
                 ent = list->entries;
                 ent += idx;

@@ -24,7 +24,7 @@ float effect_target_get_yaw(int a0);
 void effect_target_get_pos(int a0, void *a1, int a2);
 u8 *particle_mgr_get_resource(void *a0, int a1);
 void op_md_tex0_reset(int a0, u64 a1);
-void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void particle_mgr_start(void *a0, void *a1, int a2, float f0, int a3, int a4, void *a5);
 void effect_target_get_bone_pos(int a0, int a1, void *a2, void *a3);
 float MsCameraGetScrDpt(void);
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
@@ -88,12 +88,12 @@ void mind_blast_hand_emitters_start(void)
     u8 *s0 = g_particle_mgr;
     u8 *s2 = w + 0x720;
 
-    particle_mgr_start(s0, s2, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(s0, s2, 0, 0.35f, 0, 0, 0);
     effect_target_get_bone_pos(-1, 0x17, 0, w + 0x7F0);
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 
     s2 = w + 0x850;
-    particle_mgr_start(s0, s2, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(s0, s2, 0, 0.35f, 0, 0, 0);
     effect_target_get_bone_pos(-1, 0x1A, 0, w + 0x920);
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 }

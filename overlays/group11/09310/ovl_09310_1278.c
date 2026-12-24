@@ -33,7 +33,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_apply_damage_all(void);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void *simple_particle_pool_init(void *, int);
@@ -71,7 +71,7 @@ int blender_scene_init(void)
     w7170->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
     particle_mgr_init(w7170, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     w = &g_caster_particle;
-    particle_mgr_start(w7170, w, 0, 0x76, 0x25, effect_apply_damage_all, 0.2f);
+    particle_mgr_start(w7170, w, 0, 0.2f, 0x76, 0x25, effect_apply_damage_all);
 
     effect_target_get_pos(-1, w->trans.f, 0);
     w->rot.f[0] = 0.5235988f;

@@ -2,13 +2,13 @@
 
 extern u8 g_platform_rise_y_offsets[];
 extern PartScene9612 *g_scene_work;
-extern float float_table_sample_smooth(void *, int, int, float);
+extern float float_table_sample_smooth(float, void *, int, int);
 
 /* Lifts the two sides of the platform (objects 3 and 5) and Ifrit himself along the height table. */
 void dark_ifrit_summon_platform_rise_step(void)
 {
     PartScene9612 *work = g_scene_work;
-    float rise = float_table_sample_smooth(g_platform_rise_y_offsets, 5, 1, work->phase);
+    float rise = float_table_sample_smooth(work->phase, g_platform_rise_y_offsets, 5, 1);
     float sideHeight3;
     /* DEBT(REG): Reuse step for the offset and phase increment. */
     register float step __asm__("$f2");

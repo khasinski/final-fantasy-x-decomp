@@ -66,7 +66,7 @@ void aerospark_scene_task(EgoTaskCall *task)
 again:
     switch (work->state) {
     case 0:
-        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         scratch.words[0].p = &g_ego_chrs[0];
         scratch.words[1].p = g_scene_root;
         scratch.words[2].i = g_caster_id;

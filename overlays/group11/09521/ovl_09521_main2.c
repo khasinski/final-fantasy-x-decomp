@@ -24,7 +24,7 @@ extern char g_msg_monster1[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-void effect_debug_error(char *);
+void effect_debug_error(char *, ...);
 void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -78,8 +78,8 @@ int besaid_splash_effect_init(int effect_id)
     g_shape_draw_work.draw.color = 0x80808080;
     for (i = 0; i < 2; i++) {
         anim_particle_pool_init(&g_splash_particle_pools[i], g_splash_particles[i], 250);
-        anim_particle_pool_set_forces(&g_splash_particle_pools[i], 0, 0.1f, 0.0f);
+        anim_particle_pool_set_forces(&g_splash_particle_pools[i], 0.1f, 0.0f, 0);
     }
-    anim_particle_pool_set_forces(&g_splash_particle_pools[1], 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&g_splash_particle_pools[1], 0.0f, 0.0f, 0);
     return 1;
 }

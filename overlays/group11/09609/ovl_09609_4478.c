@@ -13,7 +13,7 @@ void reels_elem_hit_start_with_se(TrailFlight *item, float *rot, s32 idx) {
     P8PObj *sub = &item->impact;
     void *dst;
 
-    particle_mgr_start(&g_particle_mgr, sub, g_elem_hit_particle_ids[idx], 0, 0, &particle_apply_damage, 0.2f);
+    particle_mgr_start(&g_particle_mgr, sub, g_elem_hit_particle_ids[idx], 0.2f, 0, 0, &particle_apply_damage);
     dst = &sub->trans;
     MMI_COPY_VEC_A3(dst, item->end);
     *sub->rot.f = rot[0];

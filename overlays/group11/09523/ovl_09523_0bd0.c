@@ -5,14 +5,14 @@
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_explosion_particles[];
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, P8PObjFn);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 void baaj_door_expl_start_cb(EffectScript *script)
 {
     P8PObj *ctx = &g_explosion_particles[script->reg[0].number];
 
-    particle_mgr_start(&g_ovl_mgr, ctx, 0, 0, 0.03f, 0, 0);
+    particle_mgr_start(&g_ovl_mgr, ctx, 0, 0.03f, 0, 0, 0);
     ctx->trans.v.z = -190.0f;
     ctx->rot.v.y = 3.1415927f;
     ctx->trans.v.y = 0.0f;

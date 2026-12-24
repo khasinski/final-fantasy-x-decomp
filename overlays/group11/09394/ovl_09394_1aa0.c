@@ -50,7 +50,7 @@ void metamorphosis2_intro_quake_start(void)
     ParticleShake *s3;
     SubC30_9394 *s2;
 
-    particle_mgr_start(g_particle_mgr, s1, 1, 0, 0, 0, 0.23f);
+    particle_mgr_start(g_particle_mgr, s1, 1, 0.23f, 0, 0, 0);
     MMI_COPY_VEC_A3((u8 *)s0 + 0x200, &s0->q990);
     s1->rot.v.y = s0->f984;
     s1->trans.v.y -= 0.5f;

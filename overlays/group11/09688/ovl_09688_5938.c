@@ -37,7 +37,7 @@ void reels_aurochs_charge_start(void)
     P8PObj *object = &scene->objects[5];
 
     manager = &g_particle_mgr;
-    particle_mgr_start(manager, object, 5, 0, 0, 0, 0.4f);
+    particle_mgr_start(manager, object, 5, 0.4f, 0, 0, 0);
     copy_vec(scene->objects[5].trans.f, scene->origin);
     {
         float offsetZ = -5.0f;
@@ -48,7 +48,7 @@ void reels_aurochs_charge_start(void)
         object->offset.v.z = offsetZ;
         object->rot.v.y = heading;
         object = &scene->objects[32];
-        particle_mgr_start(manager, object, 32, 0, 0, 0, scale);
+        particle_mgr_start(manager, object, 32, scale, 0, 0, 0);
     }
     object->rot.v.y = scene->yaw;
     object->on_tick = effect_caster_weapon_sync_pobj_pos;
@@ -59,7 +59,7 @@ void reels_aurochs_ground_aura_start_underwater(void)
     ReelsScene *scene = g_scene;
     P8PObj *object = &scene->objects[16];
 
-    particle_mgr_start(&g_particle_mgr, object, 16, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, object, 16, 0.2f, 0, 0, 0);
     copy_vec(scene->objects[16].trans.f, scene->origin);
     object->rot.v.y = scene->yaw;
     object->offset.v.z = -18.0f;
@@ -71,7 +71,7 @@ void reels_aurochs_throw_flash_start(void)
     ReelsScene *scene = g_scene;
     P8PObj *object = &scene->objects[2];
 
-    particle_mgr_start(&g_particle_mgr, object, 2, 0, 0, 0, 0.1f);
+    particle_mgr_start(&g_particle_mgr, object, 2, 0.1f, 0, 0, 0);
     effect_caster_weapon_get_pos(scene->objects[2].trans.f);
     object->rot.v.x = 0.031415928f;
     object->rot.v.y = scene->yaw;
@@ -119,7 +119,7 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
             effect_se_3d_play(g_tex_se_oef2_data, 18, item->end, 256);
         }
         object = &item->impact;
-        particle_mgr_start(&g_particle_mgr, object, 4, 0, 0, 0, 0.4f);
+        particle_mgr_start(&g_particle_mgr, object, 4, 0.4f, 0, 0, 0);
         MMI_COPY_VEC_A3(&object->trans.q, item->end);
         object->rot.v.y = scene->yaw;
         object->trans.v.y -= 0.5f;
@@ -181,7 +181,7 @@ void reels_aurochs_throw_triple_underwater(void)
             item->remaining += 2;
         }
         item->duration = item->remaining;
-        particle_mgr_start(&g_particle_mgr, &item->moving, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&g_particle_mgr, &item->moving, 3, 0.08f, 0, 0, 0);
         {
             void *dst = &item->moving.rot.q;
             MMI_COPY_VEC_A3(dst, item->angles);

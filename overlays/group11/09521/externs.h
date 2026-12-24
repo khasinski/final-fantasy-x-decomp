@@ -25,7 +25,7 @@ extern void anim_particle_pool_init(AnimatedParticlePool *, AnimatedParticle *, 
 extern void anim_particle_pool_update(AnimatedParticlePool *);
 extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *, ShapeAnimation *);
 extern void *anim_particle_pool_draw(AnimatedParticlePool *, ShapeDrawParams *, void *, float);
-extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float *matrix, float gravity, float drag);
+extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float gravity, float drag, float *matrix);
 extern void besaid_splash_spawn_droplet(AnimatedParticlePool *, ShapeAnimation *, float *);
 extern void besaid_splash_spawn_ball_spray(AnimatedParticlePool *, ShapeAnimation *, float *);
 

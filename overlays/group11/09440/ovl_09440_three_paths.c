@@ -23,7 +23,7 @@ void banishing_blade_three_paths_start(void)
     delay = 0;
     for (i = 0; i < 3; i++, path++, delay += 6) {
         copyPathPoint(point, work->origin);
-        particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0, 0, 0, 0.008f);
+        particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0.008f, 0, 0, 0);
         path->moving.rot.f[1] = work->angle;
         switch (i) {
         case 0:

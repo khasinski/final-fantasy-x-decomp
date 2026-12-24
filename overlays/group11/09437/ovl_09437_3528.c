@@ -23,11 +23,11 @@ void blitz_ace_backflip_return_update(void)
         if (w->flipFrames == 0) {
             effect_target_set_org_mtx(-1, 0);
             effect_motion_seq_init(-1, &g_caster_motion_seq, g_landing_motion_cmds);
-            particle_mgr_start(&g_particle_mgr, &w->particles[0], 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(&g_particle_mgr, &w->particles[0], 0, 0.02f, 0, 0, 0);
             copy_vec(&w->particles[0].trans, &w->origin);
             w->particles[0].rot.f[1] = w->yaw;
             w->particles[0].trans.f[1] -= 0.5f;
-            effect_screen_fade_gray_start(&w->fades[1], 30, 0, 0.5f, 1.0f);
+            effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 30, 0);
         }
     }
 }

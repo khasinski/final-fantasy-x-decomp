@@ -48,7 +48,7 @@ void magus_summon_start_dome_particle(void)
     MagusSummonWork *work = g_scene_work;
     MagusParticle *particle = &work->particles[12];
 
-    particle_mgr_start(&g_particle_mgr, particle, 0xC, 0, 0, 0, 0.0055f);
+    particle_mgr_start(&g_particle_mgr, particle, 0xC, 0.0055f, 0, 0, 0);
     copy_vec(particle->trans, &work->origin);
     particle->on_tick = magus_summon_clear_zbuf_cb;
     work->domeFrames = 40;
@@ -128,7 +128,7 @@ void magus_summon_start_staff_glow(void)
     MagusSummonWork *work = g_scene_work;
     MagusParticle *particle = &work->particles[5];
 
-    particle_mgr_start(&g_particle_mgr, particle, 5, 0, 0, 0, 0.007f);
+    particle_mgr_start(&g_particle_mgr, particle, 5, 0.007f, 0, 0, 0);
     particle->rot[1] = work->yaw;
     particle->on_tick = magus_summon_follow_staff_tip_cb;
 }

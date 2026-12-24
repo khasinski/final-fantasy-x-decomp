@@ -6,7 +6,7 @@
 
 /* Subtract the interpolated position from the spline endpoint. */
 #define ENDPOINT_DELTA(end, delta)                                                                 \
-    OVL_SUB_XYZ_FROM(delta, end)
+    OVL_SUB_XYZ_SRC_FIRST(delta, end, delta)
 
 extern void mtx_scale_xyz(void *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);
@@ -43,7 +43,7 @@ void energy_rain_uw_beams_task(void)
             if (beam->remaining == 0) {
                 P8PObj *burst = &beam->burst;
 
-                particle_mgr_start(&g_particle_mgr, burst, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(&g_particle_mgr, burst, 2, (op_random(0.5f) + 1.0f) * 0.3f, 0, 0, 0);
                 burst->rot.f[1] = w->swimRotation.f[1];
                 copy_vec(&burst->trans, &beam->points[3]);
                 copy_vec(&beam->position, &beam->points[3]);

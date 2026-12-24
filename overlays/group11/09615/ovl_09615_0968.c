@@ -14,7 +14,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void *particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_chr_id(int);
@@ -37,7 +37,7 @@ int enemy_mighty_guard_scene_init(void)
     for (i = 0; i < g_targets.count; i++) {
         P8PObj *ctx = &g_target_particles[i];
         u8 *q;
-        particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, 0.22f);
+        particle_mgr_start(mgr, ctx, 0, 0.22f, delay, 20, particle_apply_damage);
         delay += 15;
         effect_target_get_pos(i, &ctx->trans.v.x, 0);
         ctx->rot.v.y = effect_target_get_yaw(i);

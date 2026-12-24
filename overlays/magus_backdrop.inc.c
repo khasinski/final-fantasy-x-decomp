@@ -7,7 +7,7 @@ void magus_summon_prepare_sky_backdrop(void)
     MagusSummonWork *work = g_scene_work;
     MagusParticle *particle = &work->particles[11];
 
-    particle_mgr_start(&g_particle_mgr, particle, 0xB, 0, 0, 0, 0.01f);
+    particle_mgr_start(&g_particle_mgr, particle, 0xB, 0.01f, 0, 0, 0);
     copy_vec(particle->trans, work->origin.f);
     particle->trans[1] -= 5000.0f;
     particle->rot[1] = work->yaw;
@@ -29,7 +29,7 @@ void magus_summon_restore_battle_backdrop(void)
     int color[4];
 
     particle_mgr_free(&g_particle_mgr, &work->particles[11]);
-    particle_mgr_start(&g_particle_mgr, particle, 0xA, 0, 0, 0, 0.01f);
+    particle_mgr_start(&g_particle_mgr, particle, 0xA, 0.01f, 0, 0, 0);
     copy_vec(particle->trans, work->origin.f);
     particle->trans[1] -= 100.0f;
     particle->rot[1] = work->yaw;
@@ -44,7 +44,7 @@ void magus_summon_start_magic_circle(void)
     MagusParticle *particle = &work->particles[9];
 
     particle_mgr_free(&g_particle_mgr, &work->particles[10]);
-    particle_mgr_start(&g_particle_mgr, particle, 9, 0, 0, 0, 0.008f);
+    particle_mgr_start(&g_particle_mgr, particle, 9, 0.008f, 0, 0, 0);
     copy_vec(particle->trans, work->origin.f);
     particle->rot[1] = wrapped_angle(work->yaw + 3.1415927f);
     particle->offset[2] = -5.0f;
@@ -66,7 +66,7 @@ void magus_summon_start_sister_pillars(void)
     offset[3] = 1.0f;
 
     particle = &work->particles[8];
-    particle_mgr_start(&g_particle_mgr, particle, 8, 0, 0, 0, 0.013f);
+    particle_mgr_start(&g_particle_mgr, particle, 8, 0.013f, 0, 0, 0);
     copy_vec(particle->trans, work->origin.f);
     offset[0] = -16.5f;
     offset[2] = -0.8f;
@@ -76,7 +76,7 @@ void magus_summon_start_sister_pillars(void)
     particle->trans[1] -= 0.5f;
 
     particle = &work->particles[7];
-    particle_mgr_start(&g_particle_mgr, particle, 7, 0, 0, 0, 0.013f);
+    particle_mgr_start(&g_particle_mgr, particle, 7, 0.013f, 0, 0, 0);
     copy_vec(particle->trans, work->origin.f);
     offset[0] = 0.0f;
     offset[2] = 15.5f;
@@ -86,7 +86,7 @@ void magus_summon_start_sister_pillars(void)
     particle->trans[1] -= 0.5f;
 
     particle = &work->particles[6];
-    particle_mgr_start(&g_particle_mgr, particle, 6, 0, 0, 0, 0.013f);
+    particle_mgr_start(&g_particle_mgr, particle, 6, 0.013f, 0, 0, 0);
     copy_vec(particle->trans, work->origin.f);
     offset[0] = 16.5f;
     offset[2] = -0.8f;
@@ -126,19 +126,19 @@ void magus_summon_start_sister_auras(void)
     MagusParticle *particle;
 
     particle = &work->particles[14];
-    particle_mgr_start(&g_particle_mgr, particle, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(&g_particle_mgr, particle, 4, 0.007f, 0, 0, 0);
     copy_vec(particle->trans, work->poses[MAGUS_SISTERS].position.f);
     particle->rot[1] = work->yaw;
     particle->trans[1] -= 0.5f;
 
     particle = &work->particles[15];
-    particle_mgr_start(&g_particle_mgr, particle, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(&g_particle_mgr, particle, 4, 0.007f, 0, 0, 0);
     copy_vec(particle->trans, work->poses[MAGUS_SISTERS + 1].position.f);
     particle->rot[1] = work->yaw;
     particle->trans[1] -= 0.5f;
 
     particle = &work->particles[16];
-    particle_mgr_start(&g_particle_mgr, particle, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(&g_particle_mgr, particle, 4, 0.007f, 0, 0, 0);
     copy_vec(particle->trans, work->poses[MAGUS_SISTERS + 2].position.f);
     particle->rot[1] = work->yaw;
     particle->trans[1] -= 0.5f;

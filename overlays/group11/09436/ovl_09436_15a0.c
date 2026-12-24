@@ -27,7 +27,7 @@ void energy_rain_dash_start(void)
     P8Vec *origin = &w->origin;
     P8Mtx *matrix;
 
-    particle_mgr_start(&g_particle_mgr, dash, 7, 0, 0, 0, 0.15f);
+    particle_mgr_start(&g_particle_mgr, dash, 7, 0.15f, 0, 0, 0);
     copy_vec(&w->particles[7].trans, origin);
     matrix = &w->casterMatrix;
     dash->rot.f[1] = w->yaw;

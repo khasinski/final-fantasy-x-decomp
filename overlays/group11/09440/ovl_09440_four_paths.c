@@ -26,7 +26,7 @@ void banishing_blade_four_paths_start(void)
         switch (i) {
         case 0:
             /* High arc, bent slightly towards the +x side of the effect. */
-            particle_mgr_start(&g_particle_mgr, &path->moving, 1, 0, 0, 0, 0.012f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 1, 0.012f, 0, 0, 0);
             path->moving.rot.f[1] = work->angle;
             offset[0] = 0.0f;
             offset[2] = -20.0f;
@@ -62,7 +62,7 @@ void banishing_blade_four_paths_start(void)
             break;
         case 1:
             /* The same arc bent towards the -x side. */
-            particle_mgr_start(&g_particle_mgr, &path->moving, 2, 0, 0, 0, 0.012f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 2, 0.012f, 0, 0, 0);
             path->moving.rot.f[1] = work->angle;
             offset[0] = 0.0f;
             offset[2] = -20.0f;
@@ -98,7 +98,7 @@ void banishing_blade_four_paths_start(void)
             break;
         case 2:
             /* Low path: the bends swing out to the +x side. */
-            particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0, 0, 0, 0.008f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0.008f, 0, 0, 0);
             path->moving.rot.f[1] = work->angle;
             offset[0] = 2.0f;
             offset[2] = -18.0f;
@@ -134,7 +134,7 @@ void banishing_blade_four_paths_start(void)
             break;
         default:
             /* The same path on the -x side. */
-            particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0, 0, 0, 0.008f);
+            particle_mgr_start(&g_particle_mgr, &path->moving, 0, 0.008f, 0, 0, 0);
             path->moving.rot.f[1] = work->angle;
             offset[0] = -2.0f;
             offset[2] = -18.0f;

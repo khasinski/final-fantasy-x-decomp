@@ -7,14 +7,14 @@ extern ParticleSpawnScene3 *g_scene_work;
 extern P8PppMgr g_ovl_mgr;
 extern ParticleSpawn g_explosion_spawn_table[];
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, int);
 
 P8PObj *overpass_expl2_start_entry(int idx)
 {
     ParticleSpawn *e = &g_explosion_spawn_table[idx];
     P8PObj *ctx = &g_scene_work->particles[idx];
 
-    particle_mgr_start(&g_ovl_mgr, ctx, e->resource, 0, e->speed, 0, 0);
+    particle_mgr_start(&g_ovl_mgr, ctx, e->resource, e->speed, 0, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &e->position);
     ctx->rot.v.y = e->yaw;
     return ctx;

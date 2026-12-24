@@ -46,7 +46,7 @@ void reels_aurochs_ball_flight_task(P8Task *task) {
             cb = 0;
         }
         sub = &item->impact;
-        particle_mgr_start(&g_particle_mgr, sub, id, 0, 0, cb, 0.4f);
+        particle_mgr_start(&g_particle_mgr, sub, id, 0.4f, 0, 0, cb);
         MMI_COPY_VEC_A3(item->impact.trans.f, item->end);
         sub->rot.v.y = work->yaw;
         sub->trans.f[1] -= 0.5f;
@@ -110,7 +110,7 @@ void reels_aurochs_throw_triple(void) {
             item->remaining += 2;
         }
         item->duration = item->remaining;
-        particle_mgr_start(&g_particle_mgr, &item->moving, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&g_particle_mgr, &item->moving, 3, 0.08f, 0, 0, 0);
         {
             float *moving_rot = item->moving.rot.f;
             MMI_COPY_VEC_A3(moving_rot, item->angles);

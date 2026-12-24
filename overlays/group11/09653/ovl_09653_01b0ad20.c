@@ -1,15 +1,9 @@
 #include "thors_hammer.h"
 
-void thors_hammer_short_arcs_task(EgoTaskCall *call)
+/* A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void thors_hammer_short_arcs_step(EgoTaskCall *call, ShortArcs *arcs, LinkedEffectNode *firstTarget, LinkedEffectNode *lastTarget,
+                                                ParticleNode *arc, ParticleNode *thinArcs, ParticleTracker *tracker)
 {
-    ShortArcs *arcs = call->context;
-    LinkedEffectNode *firstTarget = arcs->firstTarget;
-    LinkedEffectNode *lastTarget = arcs->lastTarget;
-    ParticleNode *arc = arcs->arc;
-    ParticleNode *thinArcs = arcs->thinArcs;
-    ParticleTracker *tracker = arcs->tracker;
-
-retry:
     switch (arcs->state) {
     case 0:
         firstTarget->f30 = 30.0f;
@@ -36,7 +30,8 @@ retry:
     case 13:
         if (arcs->stateFrames >= 5) {
             arcs->state = 20;
-            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            thors_hammer_short_arcs_step(call, arcs, firstTarget, lastTarget, arc, thinArcs, tracker);
+            return;
         }
         break;
     case 20:
@@ -54,6 +49,18 @@ retry:
 
     arcs->stateFrames++;
     arcs->totalFrames++;
+}
+
+void thors_hammer_short_arcs_task(EgoTaskCall *call)
+{
+    ShortArcs *arcs = call->context;
+    LinkedEffectNode *firstTarget = arcs->firstTarget;
+    LinkedEffectNode *lastTarget = arcs->lastTarget;
+    ParticleNode *arc = arcs->arc;
+    ParticleNode *thinArcs = arcs->thinArcs;
+    ParticleTracker *tracker = arcs->tracker;
+
+    thors_hammer_short_arcs_step(call, arcs, firstTarget, lastTarget, arc, thinArcs, tracker);
 }
 
 void thors_hammer_short_arcs_start(ShortArcs *arcs, ParticleNode *arc, ParticleNode *thinArcs, LinkedEffectNode *firstTarget,

@@ -10,7 +10,7 @@ void blitz_ace_dash_start(void)
     P8Vec *origin;
     P8Mtx *matrix;
 
-    particle_mgr_start(&g_particle_mgr, dash, 10, 0, 0, 0, 0.015f);
+    particle_mgr_start(&g_particle_mgr, dash, 10, 0.015f, 0, 0, 0);
     origin = &w->origin;
     copy_vec(&w->particles[10].trans, origin);
     dash->rot.f[1] = w->yaw;
@@ -24,5 +24,5 @@ void blitz_ace_dash_start(void)
     copy_vec(&w->casterMatrix.r[3], origin);
     copy_vec(&w->casterPosition, origin);
     effect_target_set_org_mtx(-1, matrix);
-    effect_screen_fade_gray_start(&w->fades[0], 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fades[0], 1.0f, 0.5f, 30, 0);
 }

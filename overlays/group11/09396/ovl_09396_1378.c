@@ -22,7 +22,7 @@ void FlushCache(int);
 int sceGsExecStoreImage(void *, void *);
 void particle_mgr_free(void *, P8PObj *);
 float effect_camera_get_depth_scale(void);
-P8PObj *particle_mgr_start(void *, P8PObj *, int, int, float, int, void *);
+P8PObj *particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 void effect_color_flash_start(ColorTrack *, int);
 void effect_zoom_blur_start(ScreenProjection *, int);
 P8Task *effect_task_alloc(P8TaskFn);
@@ -131,20 +131,20 @@ void mind_blast_shatter_screen_start(void)
 
     sc = effect_camera_get_depth_scale() * 0.000157f;
     ctx = &w->shatter[4];
-    r = particle_mgr_start(mgr, ctx, 4, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 4, sc, 0, 0, 0);
     sc2 = sc * 0.9285714f;
     ctx->mode = 2;
     ctx->on_tick = mind_blast_upload_capture_cb;
     r->scale.v.y = sc2;
 
     ctx = &w->shatter[3];
-    r = particle_mgr_start(mgr, ctx, 3, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 3, sc, 0, 0, 0);
     ctx->mode = 2;
     r->scale.v.y = sc2;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
 
     ctx = &w->shatter[2];
-    r = particle_mgr_start(mgr, ctx, 2, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 2, sc, 0, 0, 0);
     ctx->mode = 2;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
     {
@@ -153,7 +153,7 @@ void mind_blast_shatter_screen_start(void)
     }
 
     ctx = &w->shatter[1];
-    r = particle_mgr_start(mgr, ctx, 1, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 1, sc, 0, 0, 0);
     ctx->mode = 2;
     r->scale.v.y = sc2;
     ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;

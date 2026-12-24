@@ -10,6 +10,7 @@ extern void func_01B0B2D8(void *);
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
 #include "externs.h"
+#include "ffx/oef2.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -33,7 +34,7 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
     float v1[4];
     u32 *tex;
 
-    tex = op_oef2_a_get(g_effect_oef2, 2, 5);
+    tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 5);
 
     ego_vec_init(&a0->pos, (EgoNode *)g_scene_root);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);

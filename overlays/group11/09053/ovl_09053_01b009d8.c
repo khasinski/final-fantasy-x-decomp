@@ -24,7 +24,7 @@ void effect_sound_seq_init(void *a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
+void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
 void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 
@@ -61,7 +61,7 @@ int lancet_scene_init(void)
     vec3_add_rotated_offset(v00, v20, v10);
 
     p = &g_target_particle;
-    particle_mgr_start(mgr, p, 1, 0, 0, particle_apply_damage, 0.07f);
+    particle_mgr_start(mgr, p, 1, 0.07f, 0, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(p->trans.f, v20);
     ang = v00[1] + 3.1415927f;
     if (ang > 3.1415927f) {
@@ -73,7 +73,7 @@ int lancet_scene_init(void)
     p->param.chr = effect_target_get_chr_id(0);
 
     p = &g_caster_particle;
-    particle_mgr_start(mgr, p, 0, 0x12, 0, particle_apply_damage, 0.06f);
+    particle_mgr_start(mgr, p, 0, 0.06f, 0x12, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(p->trans.f, v30);
     p->rot.v.y = v00[1];
     p->param.chr = effect_target_get_chr_id(-1);

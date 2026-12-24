@@ -42,10 +42,10 @@ void effect_set_map_color_mod(int a0);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
+void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
 void *simple_particle_pool_init(void *a0, int a1);
 void effect_color_flash_start(void *a0, int a1);
-void effect_screen_fade_gray_start(P8Fade *fade, int duration, int delay, float start, float end);
+void effect_screen_fade_gray_start(P8Fade *fade, float start, float end, int duration, int delay);
 void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
 
 int dissolve_death_alt_scene_init(void)
@@ -70,37 +70,37 @@ int dissolve_death_alt_scene_init(void)
     yaw = effect_target_get_yaw(-1);
 
     particle = &g_death_particles[0];
-    particle_mgr_start(&g_particle_mgr, particle, 3, 10, -1, 0, 0.06f);
+    particle_mgr_start(&g_particle_mgr, particle, 3, 0.06f, 10, -1, 0);
     MMI_COPY_VEC_A3(particle->trans.f, casterPos);
     particle->rot.v.y = yaw;
     particle->trans.f[1] -= 30.0;
 
     particle = &g_death_particles[1];
-    particle_mgr_start(&g_particle_mgr, particle, 3, 35, -1, 0, 0.06f);
+    particle_mgr_start(&g_particle_mgr, particle, 3, 0.06f, 35, -1, 0);
     MMI_COPY_VEC_A3(particle->trans.f, casterPos);
     particle->rot.v.y = yaw;
     particle->trans.f[1] -= 30.0;
 
     particle = &g_death_particles[2];
-    particle_mgr_start(&g_particle_mgr, particle, 1, 98, 0, death_sync_par_to_bone45_cb, 0.6f);
+    particle_mgr_start(&g_particle_mgr, particle, 1, 0.6f, 98, 0, death_sync_par_to_bone45_cb);
     particle->offset.v.x += 500.0f;
 
     particle = &g_death_particles[3];
-    particle_mgr_start(&g_particle_mgr, particle, 4, 118, -1, 0, 0.03f);
+    particle_mgr_start(&g_particle_mgr, particle, 4, 0.03f, 118, -1, 0);
     MMI_COPY_VEC_A3(particle->trans.f, casterPos);
     particle->rot.v.y = yaw;
     particle->trans.f[1] -= 10.0f;
     particle->offset.v.z -= 20.0f;
 
     particle = &g_death_particles[4];
-    particle_mgr_start(&g_particle_mgr, particle, 5, 168, -1, 0, 0.52f);
+    particle_mgr_start(&g_particle_mgr, particle, 5, 0.52f, 168, -1, 0);
     MMI_COPY_VEC_A3(particle->trans.f, casterPos);
     particle->rot.v.y = yaw;
     particle->trans.f[1] -= 20.0f;
     particle->offset.v.z -= 5.0f;
 
     particle = &g_death_particles[5];
-    particle_mgr_start(&g_particle_mgr, particle, 2, 208, 0, death_aura_activate_cb, 0.32f);
+    particle_mgr_start(&g_particle_mgr, particle, 2, 0.32f, 208, 0, death_aura_activate_cb);
     MMI_COPY_VEC_A3(particle->trans.f, casterPos);
     particle->rot.v.y = yaw;
     particle->trans.f[1] -= 12.0f;
@@ -129,9 +129,9 @@ int dissolve_death_alt_scene_init(void)
     g_screen_flash.fix = 0;
     effect_color_flash_start(&g_screen_flash, 0x18);
 
-    effect_screen_fade_gray_start(&g_screen_fades[0], 0x5A, 0, 1.0f, 0.45f);
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.45f, 0x5A, 0);
     g_screen_fades[0].end[1] = 0.5f;
-    effect_screen_fade_gray_start(&g_screen_fades[1], 0x5A, 0x15E, 0.45f, 1.0f);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.45f, 1.0f, 0x5A, 0x15E);
     g_screen_fades[1].start[1] = 0.5f;
 
     effect_set_map_color_mod(1);

@@ -27,7 +27,7 @@ void reels_attack_aura_start(void) {
     P8Vec *dst;
     P8Vec *src;
 
-    particle_mgr_start(&g_particle_mgr, w, 0xD, 0, 0, 0, 0.5f);
+    particle_mgr_start(&g_particle_mgr, w, 0xD, 0.5f, 0, 0, 0);
     dst = &w->trans;
     src = &scene->origin;
     MMI_COPY_VEC_A3(dst, src);

@@ -6,7 +6,7 @@
 extern void op_et_sword_attribute_origin_on(void);
 extern s32 particle_mgr_update(void *, void *);
 
-void blitz_ace_particle_task(void)
+void blitz_ace_particle_task(P8Task *task)
 {
     BlitzAceWork *w = g_scene_work;
     s32 r;

@@ -149,7 +149,7 @@
       "func_002DD0C0": "0x002DD0C0",
       "mtx_make_scale_uniform": "0x01B025A8",
       "effect_debug_log": "0x01B02910",
-      "func_01B04080": "0x01B04080"
+      "effect_debug_draw_matrix_axes": "0x01B04080"
     }
   },
   {

@@ -12,7 +12,7 @@ struct Oef2Hdr;
 extern struct Oef2Hdr g_res_data;
 extern int g_debris_bone_ids[];
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, float, int, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, int);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, void *, void *);
@@ -23,7 +23,7 @@ P8PObj *overpass_expl1_start_entry(int idx)
     P8PObj *ctx = &g_scene_work->particles[idx];
     P8Vec *dst;
 
-    particle_mgr_start(&g_particle_mgr, ctx, e->resource, 0, e->speed, 0, 0);
+    particle_mgr_start(&g_particle_mgr, ctx, e->resource, e->speed, 0, 0, 0);
     dst = &ctx->trans;
     MMI_COPY_VEC_A3(dst, &e->position);
     ctx->rot.v.y = e->yaw;

@@ -28,7 +28,7 @@ struct ParticleModel {
     float position[4];
     float scale[4];
     u8 padF0[0x10];
-    void (*onEvent)(void);
+    ParticleModelUpdate onEvent;
     ParticleModelUpdate update;
     u8 pad108[0x10];
     s32 frame;

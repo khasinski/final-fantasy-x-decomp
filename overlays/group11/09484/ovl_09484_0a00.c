@@ -37,7 +37,7 @@ extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 int blizzaga_fury_scene_init(void)
@@ -74,7 +74,7 @@ int blizzaga_fury_scene_init(void)
         if (effect_target_is_flying(id) == 0) {
             P8HitSound *hit;
 
-            particle_mgr_start(mgr, ctx, 1, delay, 18, particle_apply_damage, scale * 0.4f);
+            particle_mgr_start(mgr, ctx, 1, scale * 0.4f, delay, 18, particle_apply_damage);
             copy_vec(ctx->trans.f, pos);
             ctx->rot.v.y = ang;
             ctx->param.chr = effect_target_get_chr_id(id);
@@ -83,7 +83,7 @@ int blizzaga_fury_scene_init(void)
             ctx->attachment = &hit->sound;
 
             ctx++;
-            particle_mgr_start(mgr, ctx, 0, delay + 20, 0, 0, scale * 0.3f);
+            particle_mgr_start(mgr, ctx, 0, scale * 0.3f, delay + 20, 0, 0);
             copy_vec(ctx->trans.f, pos);
             ctx->trans.f[1] = effect_target_get_ground_y(id) - 0.5f;
             ctx->rot.v.y = ang;
@@ -92,7 +92,7 @@ int blizzaga_fury_scene_init(void)
         } else {
             P8HitSound *hit;
 
-            particle_mgr_start(mgr, ctx, 2, delay, 18, particle_apply_damage, scale * 0.3f);
+            particle_mgr_start(mgr, ctx, 2, scale * 0.3f, delay, 18, particle_apply_damage);
             copy_vec(ctx->trans.f, pos);
             ctx->rot.v.y = ang;
             ctx->param.chr = effect_target_get_chr_id(id);

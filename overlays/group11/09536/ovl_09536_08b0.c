@@ -30,7 +30,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern void effect_target_shade_pulse_start(TargetShadePulse *);
 
@@ -66,11 +66,11 @@ int bio_fury_scene_init(void) {
         void *slot;
 
         if (effect_target_is_flying(id) == 0) {
-            particle_mgr_start(mgr, obj, 0, delay, 30, particle_apply_damage, scale);
+            particle_mgr_start(mgr, obj, 0, scale, delay, 30, particle_apply_damage);
             effect_target_get_pos(id, &obj->trans, 7);
             obj->trans.v.y -= 0.5f;
         } else {
-            particle_mgr_start(mgr, obj, 1, delay, 30, particle_apply_damage, scale);
+            particle_mgr_start(mgr, obj, 1, scale, delay, 30, particle_apply_damage);
             effect_target_get_pos(id, &obj->trans, 5);
         }
 

@@ -6,7 +6,7 @@
 extern u8 g_particle_prop_ops;
 extern void reels_overdrive_script_task(P8Task *);
 extern void reels_overdrive_particles_task(P8Task *);
-extern s32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern void *g_weapon_mdc;
 extern void *g_framebuffer_save_buf;
 extern u8 g_effect_oef2_data;
@@ -26,7 +26,7 @@ void reels_overdrive_cue_extra_tex(void) {
 
 s32 reels_overdrive_scene_init(void) {
     P8Task *task;
-    P8PppMgr *st;
+    P8PppMgr *mgr;
     u8 *base = g_work_mem;
 
     g_particle_heap_buf = 0;
@@ -35,9 +35,9 @@ s32 reels_overdrive_scene_init(void) {
     g_weapon_mdc = base + 0x1C0000;
     g_scene = (ReelsScene *)(base + 0x1D8000);
     g_framebuffer_save_buf = base + 0x40000;
-    st = &g_particle_mgr;
-    st->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
-    particle_mgr_init(st, &g_particle_prop_ops, base, 0x40000);
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, &g_particle_prop_ops, base, 0x40000);
     blitz_weapon_build_mdc();
     reels_overdrive_state_reset();
     effect_set_map_color_mod(1);

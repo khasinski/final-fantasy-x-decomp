@@ -1,5 +1,6 @@
 #include "scene.h"
 
+/* A step that goes on at once calls the function again; the compiler makes a jump of it. */
 static inline void passado_volley_step(EgoTaskCall *call, EffectBatch *s)
 {
     s32 i, n;

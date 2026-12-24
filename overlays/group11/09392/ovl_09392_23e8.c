@@ -96,7 +96,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern void effect_light_mgr_restore(void *);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_light_mgr_set_color(void *, int, void *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_screen_shake_start(ParticleShake *, int);
@@ -213,7 +213,7 @@ void metamorphosis1_intro_aura_start(void)
     float zero;
     Obj9392 *s0 = g_scene_work;
 
-    particle_mgr_start(&g_particle_mgr, &s0->slots[0], 0, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, &s0->slots[0], 0, 0.12f, 0, 0, 0);
     P8CopyTaskVector(&s0->slots[0].pos, &s0->qD20);
     s0->slots[0].pos.v.y -= 1.5f;
     s0->slots[0].fC4 = s0->fD14;
@@ -232,7 +232,7 @@ void metamorphosis1_quake_start(void)
     ParticleShake *s0;
     float tmp;
 
-    particle_mgr_start(&g_particle_mgr, s2, 2, 0, 0, 0, 0.24f);
+    particle_mgr_start(&g_particle_mgr, s2, 2, 0.24f, 0, 0, 0);
     P8CopyTaskVector(&s2->pos, &s1->qD20);
     tmp = s2->pos.v.y - 0.2f;
     s2->fC4 = s1->fD14;
@@ -272,7 +272,7 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
 
     effect_gs_set_overlay_blend_state();
     s2 = effect_target_get_handle(-1);
-    s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, 2, 6))->header.tex0;
+    s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 6))->header.tex0;
     sceVu0UnitMatrix(mat2);
     effect_target_get_root_mtx(-1, mat1);
     mesh_draw_animated_uv(s2, g_caster_mdc, mat1, mat2, s1, 0.0f, s4, s3->fD800);
@@ -293,7 +293,7 @@ void metamorphosis1_shatter_draw_task(P8Task *a0)
     P8CopyTaskVector(mat[3], &s0->qD20);
     mat[3][1] -= 1.5f;
     triangle_particles_gs_setup();
-    p = op_oef2_a_get(&g_effect_oef2_data, 4, 0);
+    p = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
     r = triangle_particles_update_draw(p, s0->subD30, mat, 0x80);
     triangle_particles_gs_restore();
     if (r == 0) {
@@ -305,7 +305,7 @@ void metamorphosis1_shatter_init(void)
 {
     Obj9392 *s0 = g_scene_work;
 
-    triangle_particles_init_from_mesh(op_oef2_a_get(&g_effect_oef2_data, 4, 0), s0->subD30);
+    triangle_particles_init_from_mesh(op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0), s0->subD30);
 }
 
 void metamorphosis1_flash_shatter_start(void)
@@ -350,7 +350,7 @@ void metamorphosis1_bone_sparks_start(void)
     int i;
 
     for (i = 0; i < 5; i++, slot++) {
-        particle_mgr_start(&g_particle_mgr, slot, 4, g_spark_start_frames[i] - 45, 0, 0, 0.12f);
+        particle_mgr_start(&g_particle_mgr, slot, 4, 0.12f, g_spark_start_frames[i] - 45, 0, 0);
         slot->p104 = metamorphosis1_snap_bone_pos_cb;
         slot->w120 = g_spark_bone_ids[i];
         slot->fC4 = s2->fD14;
@@ -383,7 +383,7 @@ void metamorphosis1_finale_restore_start(void)
     SubD590_9392 *s0;
     float tmp;
 
-    particle_mgr_start(&g_particle_mgr, s1, 3, 0, 0, 0, 0.28f);
+    particle_mgr_start(&g_particle_mgr, s1, 3, 0.28f, 0, 0, 0);
     P8CopyTaskVector(&s1->pos, &s2->qD20);
     tmp = s1->pos.v.y - 1.0f;
     s1->fC4 = s2->fD14;

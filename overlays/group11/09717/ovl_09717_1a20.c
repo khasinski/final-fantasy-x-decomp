@@ -69,7 +69,7 @@ extern int particle_mgr_free_all(void *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, int, void *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, int, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, int);
 extern int particle_mgr_free(P8PppMgr *, P8PObj *);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
@@ -173,7 +173,7 @@ P8PObj *tanker_explosion_start_table_particle(int index)
     ParticleParams *params = &g_particle_params[index];
     P8PObj *obj = &g_scene_work->objects[index];
 
-    particle_mgr_start(&g_particle_mgr, obj, params->index, 0, 0, 0, params->scale);
+    particle_mgr_start(&g_particle_mgr, obj, params->index, params->scale, 0, 0, 0);
     MMI_COPY_VEC_A3(obj->trans.f, params->position);
     obj->rot.f[1] = params->heading;
     return obj;
@@ -371,11 +371,11 @@ void tanker_explosion_evt_spawn_burst_pair(EffectScript *script)
     obj = &g_scene_work->bursts[first];
     position = g_burst_positions[index];
     scale = (op_random(0.1f) + 1.0f) * 0.3f;
-    particle_mgr_start(&g_particle_mgr, obj, 5, 0, 0, 0, scale);
+    particle_mgr_start(&g_particle_mgr, obj, 5, scale, 0, 0, 0);
     MMI_COPY_VEC_A3(obj->trans.f, position);
     obj++;
     scale = (op_random(0.1f) + 1.0f) * 0.3f;
-    particle_mgr_start(&g_particle_mgr, obj, 7, 30, 0, 0, scale);
+    particle_mgr_start(&g_particle_mgr, obj, 7, scale, 30, 0, 0);
     MMI_COPY_VEC_A3(obj->trans.f, position);
     obj->on_tick = tanker_explosion_sync_scroll_fade_16f_cb;
     obj->param.countdown = 36;

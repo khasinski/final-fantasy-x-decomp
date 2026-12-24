@@ -26,7 +26,7 @@ extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern int effect_target_get_chr_id(int);
 extern void effect_color_flash_start(void *, int);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
 extern int effect_target_get_motion_level(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -85,8 +85,8 @@ int boss_gaze_scene_init(void)
         ctx->attachment = target_seq;
     }
     fade = g_screen_fades;
-    effect_screen_fade_gray_start(&fade[0], 30, 0, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(&fade[1], 30, 80, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&fade[0], 1.0f, 0.5f, 30, 0);
+    effect_screen_fade_gray_start(&fade[1], 0.5f, 1.0f, 30, 80);
     effect_set_map_color_mod(1);
     {
         int idx = effect_target_get_motion_level(-1);

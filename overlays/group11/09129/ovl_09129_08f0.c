@@ -18,7 +18,7 @@ extern void blizzara_uw_draw_ice_cb(struct ScriptWork *, int);
 extern void effect_apply_damage_all(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -42,11 +42,11 @@ int blizzara_uw_scene_init(void)
         g_env_tri_packet_buf = p2;
     }
     s1 = &g_particle_mgr;
-    s1->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+    s1->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     s0 = &g_hit_particle;
-    particle_mgr_start(s1, s0, 0, 0, 0x14, effect_apply_damage_all, 0.2f);
+    particle_mgr_start(s1, s0, 0, 0.2f, 0, 0x14, effect_apply_damage_all);
     effect_target_get_pos(0, &s0->trans, 5);
     s0->rot.v.y = effect_target_get_yaw(-1);
 

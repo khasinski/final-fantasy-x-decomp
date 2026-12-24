@@ -3,7 +3,7 @@
 
 #include "p8_types.h"
 
-extern void effect_task_free(void);
+extern void effect_task_free(P8Task *);
 extern void *op_flash_ot(u8 *p, unsigned int col, u8 a2, u8 a3);
 
 void effect_color_flash_task(P8Task *t)
@@ -18,7 +18,7 @@ void effect_color_flash_task(P8Task *t)
     }
     if (obj->remaining == 0) {
         if (obj->hold == 0) {
-            effect_task_free();
+            effect_task_free(t);
             return;
         }
         obj->hold--;

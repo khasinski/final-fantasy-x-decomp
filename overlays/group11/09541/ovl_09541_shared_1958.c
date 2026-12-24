@@ -6,15 +6,12 @@
 
 #include "ovl_resident.h"
 #include "clip_vert.h"
-#include "debug_gif_packet.h"
+#include "debug_line_packet.h"
 #include "vu0_overlay.h"
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
-extern u64 g_GsEnvInitPacket[];
-extern int g_debug_line_pkt_index;
 extern float g_debug_cursor_pos[3];
-extern DbgPkt *g_debug_line_pkts[2];
 
 extern void *op_spr_alloc(int);
 extern void op_spr_free(int);
@@ -29,35 +26,23 @@ void effect_gif_dma_send_scratchpad(void *p)
 
 void effect_debug_line_pkt_alloc(void)
 {
-    g_debug_line_pkts[0] = (DbgPkt *)op_spr_alloc(0x90);
-    g_debug_line_pkts[1] = (DbgPkt *)op_spr_alloc(0x90);
+    g_debug_line_pkts[0] = (DebugLinePacket *)op_spr_alloc(sizeof(DebugLinePacket));
+    g_debug_line_pkts[1] = (DebugLinePacket *)op_spr_alloc(sizeof(DebugLinePacket));
 }
 
 void effect_debug_line_pkt_free(void)
 {
-    op_spr_free(0x90);
-    op_spr_free(0x90);
+    op_spr_free(sizeof(DebugLinePacket));
+    op_spr_free(sizeof(DebugLinePacket));
 }
 
-#define SHARED_FN effect_debug_draw_line_3d_gs
-#define SHARED_S1 g_debug_line_pkt_index
-#define SHARED_S2 g_debug_line_pkts
-#define SHARED_S3 effect_gif_dma_send_scratchpad
+#define DEBUG_LINE_FN effect_debug_draw_line_3d_gs
 #include "shared/func_01B01A18_09541.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
+#undef DEBUG_LINE_FN
 
-#define SHARED_FN effect_debug_draw_line_2d_gs
-#define SHARED_S1 g_debug_line_pkt_index
-#define SHARED_S2 g_debug_line_pkts
-#define SHARED_S3 effect_gif_dma_send_scratchpad
+#define DEBUG_LINE_FN effect_debug_draw_line_2d_gs
 #include "shared/func_01B01B28_09541.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
+#undef DEBUG_LINE_FN
 
 void effect_debug_draw_line_2d(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {

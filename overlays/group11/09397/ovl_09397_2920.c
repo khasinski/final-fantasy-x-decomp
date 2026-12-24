@@ -52,7 +52,7 @@ extern void effect_light_mgr_set_dir(void *, int, float *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern Spawn9397 *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 
 void dissolve_death_intro_flashes_start(void)
 {
@@ -124,7 +124,7 @@ void dissolve_death_spawn_sparks_step(TaskArg9397 *a0)
     a0->w2C = (rand() % 11) + 10;
     s0 = particle_obj_pool_alloc();
     if (s0 != 0) {
-        particle_mgr_start(g_particle_mgr, s0, 1, 0, 0, 0, 0.2f);
+        particle_mgr_start(g_particle_mgr, s0, 1, 0.2f, 0, 0, 0);
         P8CopyTaskVector(&s0->qD0, &s1->qE50);
         s0->fC4 = s1->fE44;
         s0->fE0 = op_random(30.0f);

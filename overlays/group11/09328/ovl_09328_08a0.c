@@ -28,7 +28,7 @@ extern void particle_obj_pool_init(void *, s32);
 extern float effect_target_get_yaw(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern P8PObj *particle_obj_pool_alloc(void);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void shape_projectile_launch_trail(Flight *);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -103,7 +103,7 @@ s32 blitzball_rush_scene_init(void)
         if (s0 == 0) {
             break;
         }
-        particle_mgr_start(mgr, s0, 1, s3, 0, 0, 0.12f);
+        particle_mgr_start(mgr, s0, 1, 0.12f, s3, 0, 0);
         copy_vec(s0->trans.f, v90);
         s0->rot.v.y = fs0f;
         s0->trans.f[1] += g_launch_y_offsets[s4];

@@ -14,7 +14,7 @@ extern s32 effect_apply_damage(s32, s32);
 /* out.xyz = a.xyz + b.xyz */
 static __inline__ void vec_add(float *out, float *a, float *b)
 {
-    OVL_ADD_XYZ_DST_SECOND(out, a, b);
+    VU0_ADD_XYZ_SRC_FIRST(out, a, b);
 }
 
 /* out.xyz = v.xyz / divisor, given as the bits of a float */
@@ -48,7 +48,7 @@ void kozuka_impact_start(void) {
         vec_add(center, *selection->points[0], *selection->points[1]);
         vec_add(center, center, *selection->points[2]);
         vec_div(center, center, 0x40400000); /* 3.0f */
-        particle_mgr_start(g_particle_mgr, actor, 2, delay, 0, 0, (op_random_p(0.5f) + 0.8f) * 0.01f);
+        particle_mgr_start(g_particle_mgr, actor, 2, (op_random_p(0.5f) + 0.8f) * 0.01f, delay, 0, 0);
         actor->rot.f[1] = scene->yaw;
         actor->offset.f[2] = 5.0f;
         sceVu0ApplyMatrix(actor->trans.f, transform, center);

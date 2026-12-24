@@ -5,6 +5,7 @@
 extern char g_msg_named_vec4[];
 extern u8 g_debug_line_screen_mtx[];
 
+extern double fabs(double);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(s32 *, float *);
 extern int effect_debug_screen_print(char *, ...);
@@ -75,7 +76,6 @@ s32 effect_debug_line_draw_clip_log(float *from, float *to, unsigned long color)
         return 0;
     } else if (flag1 != 0) {
         float tmp;
-        double d;
         float d0[4];
 
         effect_debug_screen_print("out1");
@@ -84,17 +84,12 @@ s32 effect_debug_line_draw_clip_log(float *from, float *to, unsigned long color)
             tmp = pc0[2] - pc0[3];
             b = t1 - tmp;
         }
-        d = (double)(tmp / b);
-        if (d < 0.0) {
-            d = -d;
-        }
-        t = (float)d;
+        t = fabs(tmp / b);
         sceVu0SubVector(d0, pc1, pc0);
         sceVu0ScaleVector(d0, d0, t);
         sceVu0AddVector(pc1, d0, pc0);
     } else {
         float a;
-        double d;
         float d1[4];
         register const char *fmt __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
         const char *out;
@@ -109,11 +104,7 @@ s32 effect_debug_line_draw_clip_log(float *from, float *to, unsigned long color)
             a = pc1[2] - pc1[3];
             b = t0 - a;
         }
-        d = (double)(a / b);
-        if (d < 0.0) {
-            d = -d;
-        }
-        t = (float)d;
+        t = fabs(a / b);
         {
             vectors = &frame;
 

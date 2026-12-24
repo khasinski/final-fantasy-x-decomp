@@ -179,7 +179,7 @@ int func_002943E0(PtrHolderC *h);
 int func_00294618(void);
 void op_oef2_sound_cue_trans(int mask);
 int op_3d_vol_pan_get(const float *pos, int volumeScale, int *volume);
-void opus_osu_init(ScriptSub *sub);
+int opus_osu_init(ScriptSub *sub);
 void opus_copy_1k_save(u_long128 *source, u_long128 *saved);
 void opus_copy_1k_restore(u_long128 *target, u_long128 *saved);
 int opus_en_index(ScriptSub *sub);

@@ -1,6 +1,7 @@
 #include "ego_init.h"
 
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 extern void *g_effect_oef2;
 extern EgoVec g_ego_unit_scale;
 extern EgoStdMat g_root_mat;
@@ -33,7 +34,7 @@ void ego_build_ground_omd_256(GroundOmd_09316 *a0, EgoVec *a1, EgoIVec *a2) {
     float v1[4];
     u32 *tex;
 
-    tex = op_oef2_a_get(g_effect_oef2, 2, 0);
+    tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 0);
 
     ego_vec_init(&a0->pos, &g_scene_root);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);

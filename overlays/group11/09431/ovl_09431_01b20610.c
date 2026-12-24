@@ -84,6 +84,6 @@ void EgoMovMat_init(InitMsg20610 *msg)
     msg->node->klass = &g_ego_mov_mat_class;
 }
 
-void EgoMovMat_free(void)
+void EgoMovMat_free(void *msg)
 {
 }

@@ -26,7 +26,7 @@ extern u8 g_effect_oef2_data[];
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_yaw(int);
-extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
@@ -72,7 +72,7 @@ int spark_death_scene_init(void)
 
     fs0 = effect_target_get_yaw(-1);
     s3 = &g_particles[1];
-    particle_mgr_start(s1, s3, 0.3f, 1, 0xB9, 0x78, spark_death_brighten_target);
+    particle_mgr_start(s1, s3, 1, 0.3f, 0xB9, 0x78, spark_death_brighten_target);
     effect_target_get_pos(-1, &s3->trans.v.x, 3);
     s3->trans.v.y -= 0.5f;
     s3->rot.v.y = fs0;
@@ -81,7 +81,7 @@ int spark_death_scene_init(void)
     s3->attachment = p1;
 
     s3 = &g_particles[0];
-    particle_mgr_start(s1, s3, 0.5f, 0, 0x131, 0x3C, spark_death_fade_out_cb);
+    particle_mgr_start(s1, s3, 0, 0.5f, 0x131, 0x3C, spark_death_fade_out_cb);
     effect_target_get_pos(-1, &s3->trans.v.x, 0);
     {
         float f2 = fs0 + 3.1415927410125732f;

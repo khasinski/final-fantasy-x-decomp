@@ -21,7 +21,7 @@ typedef struct {
 
 extern P8PppMgr g_ovl_mgr;
 extern void particle_apply_damage(P8PObj *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern struct ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);

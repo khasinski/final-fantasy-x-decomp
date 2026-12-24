@@ -20,6 +20,6 @@ extern void anim_particle_pool_init(AnimatedParticlePool *, AnimatedParticle *, 
 extern void anim_particle_pool_update(AnimatedParticlePool *);
 extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *, ShapeAnimation *);
 extern void *anim_particle_pool_draw(AnimatedParticlePool *, ShapeDrawParams *, void *, float);
-extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float *, float, float);
+extern void anim_particle_pool_set_forces(AnimatedParticlePool *, float, float, float *);
 
 #endif /* OVL_09533_EXTERNS_H */

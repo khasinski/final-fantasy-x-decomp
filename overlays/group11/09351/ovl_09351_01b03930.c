@@ -7,7 +7,7 @@ extern ParticleScene9351 *g_scene_work;
 extern void hellfire_mouth_charge_update(ParticleModel *);
 extern void hellfire_fireball_launch_update(ParticleModel *);
 
-extern void particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 
 void hellfire_fireball_charge_start(void)
@@ -17,13 +17,13 @@ void hellfire_fireball_charge_start(void)
     ParticleModelMotion *motion;
     BlurTrack *blur;
 
-    particle_mgr_start(g_particle_mgr, model, 8, 0, 0, 0, 0.04f);
+    particle_mgr_start(g_particle_mgr, model, 8, 0.04f, 0, 0, 0);
     model->pitch = scene->facing[0];
     model->update = hellfire_mouth_charge_update;
     model->heading = scene->facing[1];
 
     model++;
-    particle_mgr_start(g_particle_mgr, model, 9, 0xF, 0, 0, 0.0f);
+    particle_mgr_start(g_particle_mgr, model, 9, 0.0f, 0xF, 0, 0);
     model->pitch = scene->facing[0];
     model->update = hellfire_fireball_launch_update;
     model->heading = scene->facing[1];
@@ -35,17 +35,13 @@ void hellfire_fireball_charge_start(void)
     motion->acceleration[3] = 0.0f;
     sceVu0ApplyMatrix(motion->acceleration, scene->transform, motion->acceleration);
 
-    /* DEBT(ORDER): Preserve the countdown and velocity store sequence before starting the blur. */
-    {
-        volatile ParticleModelMotion *state = motion;
-        state->remaining = 43;
-        state->velocity[3] = 0.0f;
-        state->velocity[0] = 0.0f;
-        state->velocity[1] = 0.0f;
-        state->velocity[2] = 0.0f;
-    }
+    motion->remaining = 43;
+    motion->velocity[0] = 0.0f;
+    motion->velocity[1] = 0.0f;
+    motion->velocity[2] = 0.0f;
+    motion->velocity[3] = 0.0f;
     blur = &scene->phaseBlur;
-    ClearBlurCallback(blur);
+    blur->onFinish = 0;
     {
         s32 end = 60;
         blur->start = 40;

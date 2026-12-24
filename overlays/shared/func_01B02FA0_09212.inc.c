@@ -22,13 +22,13 @@ void SHARED_FN(void)
     scene->set.enabled = 1;
     SHARED_S5(SHARED_S3, &scene->actors[1]);
     first = &scene->actors[6];
-    SHARED_S6(SHARED_S3, first, 6, 0, 0, 0, 0.3f);
+    SHARED_S6(SHARED_S3, first, 6, 0.3f, 0, 0, 0);
     MMI_COPY_VEC_A3(first->position, scene->origin);
     first->position[1] += -850.0f;
     first->rotation[1] = scene->set.yaw;
     first->scale[1] *= 1.5f;
     second = &scene->actors[7];
-    SHARED_S6(SHARED_S3, second, 7, 0, 0, 0, 0.075f);
+    SHARED_S6(SHARED_S3, second, 7, 0.075f, 0, 0, 0);
     MMI_COPY_VEC_A3(second->position, scene->origin);
     second->position[1] += -1070.0f;
     second->rotation[1] = scene->set.yaw;

@@ -69,7 +69,7 @@ void toxic_spray_arc_task(void *task)
         int i;
 
         ctx = &g_splash_particle;
-        particle_mgr_start(g_ovl_mgr, ctx, 0.23f, 2, 0, 0, 0);
+        particle_mgr_start(g_ovl_mgr, ctx, 2, 0.23f, 0, 0, 0);
         sceVu0CopyVector(ctx->pos, arc->p0);
         ctx->w10C = &g_splash_part_callbacks;
         g_splash_part_callbacks.w24 = (void *)fn_ovl_0ee8;
@@ -114,7 +114,7 @@ void toxic_spray_droplet_hit_cb(OvlPart_09290_0d48 *part)
     if (v[1] >= g_splash_floor_y) {
         ctx = toxic_spray_puddle_alloc();
         if (ctx != 0) {
-            particle_mgr_start(g_ovl_mgr, ctx, 0.3f, 3, 0, 0, 0);
+            particle_mgr_start(g_ovl_mgr, ctx, 3, 0.3f, 0, 0, 0);
             ctx->pos[0] = v[0];
             ctx->pos[1] = g_splash_floor_y - 2.0f;
             ctx->pos[2] = v[2];

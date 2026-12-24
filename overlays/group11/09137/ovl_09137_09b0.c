@@ -18,7 +18,7 @@ extern void blizzaga_uw_draw_ice_cb(struct ScriptWork *, int);
 extern void effect_apply_damage_all(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vu0_env_tri_set_rot(float, float);
@@ -37,11 +37,11 @@ int blizzaga_uw_scene_init(void)
     g_ppp_packet_buf = s0 + 0x40000;
     g_env_tri_packet_buf = s0 + 0xC0000;
     s2 = &g_particle_mgr;
-    s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+    s2->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(s2, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     s1 = &g_hit_particle;
-    particle_mgr_start(s2, s1, 0, 0, 0x12, effect_apply_damage_all, 0.3f);
+    particle_mgr_start(s2, s1, 0, 0.3f, 0, 0x12, effect_apply_damage_all);
     effect_target_get_pos(0, &s1->trans, 5);
 
     s0 = s0 + 0x140000;

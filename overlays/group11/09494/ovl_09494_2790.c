@@ -64,7 +64,7 @@ void blitz_ace_uw_kick_pose_start(void)
     }
     s = &w->particles[7];
     Ch_BindToElem(h, effect_target_get_handle(-1), 0x12);
-    particle_mgr_start(&g_particle_mgr, s, 7, 0, 0, 0, 0.001f);
+    particle_mgr_start(&g_particle_mgr, s, 7, 0.001f, 0, 0, 0);
     s->on_tick = blitz_ace_speedlines_update;
     s->mode = 2;
     s->param.countdown = 6;
@@ -86,7 +86,7 @@ void blitz_ace_kick_flash_start(void)
     BlitzAceWork *w = g_scene_work;
     P8PObj *s = &w->particles[5];
 
-    particle_mgr_start(&g_particle_mgr, s, 5, 12, 0, 0, 0.007f);
+    particle_mgr_start(&g_particle_mgr, s, 5, 0.007f, 12, 0, 0);
     s->rot.f[0] = 0.785398185f;
     s->on_tick = blitz_ace_track_ball_opt6_once;
     s->rot.f[1] = w->yaw;

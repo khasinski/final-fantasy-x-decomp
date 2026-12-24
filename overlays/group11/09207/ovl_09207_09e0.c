@@ -33,7 +33,7 @@ extern void effect_vibrate_stream_play(void *, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
@@ -73,7 +73,7 @@ int heavenly_strike_scene_init(void)
     }
 
     ctx = &g_particles[1];
-    particle_mgr_start(mgr, ctx, 0.08f, 1, 0, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.08f, 0, 0, 0);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
@@ -84,7 +84,7 @@ int heavenly_strike_scene_init(void)
     MMI_COPY_VEC_A3(pos1p, &ctx->trans);
 
     ctx = &g_particles[0];
-    particle_mgr_start(mgr, ctx, 0.06f, 0, 16, 0, effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 0, 0.06f, 16, 0, effect_apply_damage_all);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
@@ -96,13 +96,13 @@ int heavenly_strike_scene_init(void)
 
     if (effect_target_is_flying(0) == 0) {
         ctx = &g_particles[3];
-        particle_mgr_start(mgr, ctx, 0.06f, 3, 16, 0, 0);
+        particle_mgr_start(mgr, ctx, 3, 0.06f, 16, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 0.5f;
 
         ctx = &g_particles[4];
-        particle_mgr_start(mgr, ctx, 0.08f, 4, 14, 0, 0);
+        particle_mgr_start(mgr, ctx, 4, 0.08f, 14, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 14.0f;
@@ -114,7 +114,7 @@ int heavenly_strike_scene_init(void)
     for (i = 0; i < 3; i++, ctx++) {
         delay += 2;
         pos1.v.y += 18.75f;
-        particle_mgr_start(mgr, ctx, 0.08f, 2, delay, 0, 0);
+        particle_mgr_start(mgr, ctx, 2, 0.08f, delay, 0, 0);
         ctx->rot.v.y = rot;
         copy_vec(&ctx->trans, pos1p);
     }

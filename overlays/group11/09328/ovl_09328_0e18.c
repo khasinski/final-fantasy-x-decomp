@@ -16,7 +16,7 @@ extern void effect_vec_copy(void *, void *);
 extern s32 effect_sound_seq_update(void *);
 extern s32 particle_mgr_update(void *, void *);
 extern P8PObj *particle_obj_pool_alloc(void);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void shape_projectile_spawn_bounce_debris(Flight *);
 extern s32 effect_target_get_chr_id(s32);
 
@@ -57,7 +57,7 @@ void blitzball_rush_ground_hit_cb(Flight *s0)
             copyEffectVector(dst, src);
             obj = particle_obj_pool_alloc();
             if (obj != 0) {
-                particle_mgr_start(&g_particle_mgr, obj, 0, 0, 0, 0, 0.12f);
+                particle_mgr_start(&g_particle_mgr, obj, 0, 0.12f, 0, 0, 0);
                 MMI_COPY_VEC_A3(&obj->trans, dst);
             }
         }
@@ -71,7 +71,7 @@ void blitzball_rush_target_hit_cb(Flight *s1)
     P8PObj *s0 = particle_obj_pool_alloc();
 
     if (s0 != 0) {
-        particle_mgr_start(&g_particle_mgr, s0, 0, 0, 0, particle_apply_damage, 0.12f);
+        particle_mgr_start(&g_particle_mgr, s0, 0, 0.12f, 0, 0, particle_apply_damage);
         sceVu0CopyVector(&s0->trans, &s1->target);
         s0->param.chr = effect_target_get_chr_id(s1->index);
         shape_projectile_spawn_bounce_debris(s1);

@@ -14,7 +14,7 @@ extern u8 g_hit_sound_cmds[];
 extern void effect_poll_particles_and_terminate(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
+extern void particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern s32 effect_target_get_chr_id(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -42,7 +42,7 @@ s32 blizzard_scene_init(void)
     for (i = 0; i < g_targets.count; i++) {
         P8Dmg *e = &g_target_damage[i];
         for (j = 0; j < e->amount; j++) {
-            particle_mgr_start(m, ctx, 0, delay, 0.2f, 18, particle_apply_damage);
+            particle_mgr_start(m, ctx, 0, 0.2f, delay, 18, particle_apply_damage);
             delay += 15;
             effect_target_get_pos(i, ctx->trans.f, 5);
             ctx->param.chr = effect_target_get_chr_id(i);

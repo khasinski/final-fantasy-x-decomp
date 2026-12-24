@@ -5,7 +5,7 @@
 extern u8 g_particle_mgr[];
 
 int particle_mgr_free(void *mgr, void *particle);
-void *particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_set_transparent(int idx, int frames, float alpha);
 
 #define SHARED_FN bahamut_summon_fade_ascent_emitters_step
@@ -26,7 +26,7 @@ void bahamut_summon_start_descent(void)
     FadeActor *descent = &scene->actors[1];
     float ang;
 
-    particle_mgr_start(g_particle_mgr, descent, 1, 0, 0, 0, 0.25f);
+    particle_mgr_start(g_particle_mgr, descent, 1, 0.25f, 0, 0, 0);
     MMI_COPY_VEC_A3(descent->position, scene->origin);
     descent->rotation[1] = scene->set.yaw;
     descent->position[1] -= 200.0f;

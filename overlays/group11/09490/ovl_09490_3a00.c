@@ -10,7 +10,7 @@ extern u8 g_particle_prop_ops[];
 extern Oef2Hdr g_effect_oef2_data;
 extern EffectScriptWord **g_scene_script_tables[];
 extern void *g_shape_packet_ptr;
-extern s32 g_particle_heap_buf;
+extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern u8 *g_shape_packet_buf;
@@ -36,7 +36,7 @@ void reels_cue_extra_tex(void) {
 
 s32 reels_scene_init(void) {
     P8Task *task;
-    P8PppMgr *st;
+    P8PppMgr *mgr;
     u8 *base = g_work_mem;
 
     g_particle_heap_buf = 0;
@@ -45,9 +45,9 @@ s32 reels_scene_init(void) {
     g_weapon_mdc = (struct MdcHdr *)(base + 0x1C0000);
     g_scene = (TrailScene *)(base + 0x1D8000);
 
-    st = &g_particle_mgr;
-    st->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
-    particle_mgr_init(st, g_particle_prop_ops, base, 0x40000);
+    mgr = &g_particle_mgr;
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
     blitz_weapon_build_mdc();
     reels_scene_state_reset();
     effect_set_map_color_mod(1);

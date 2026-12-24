@@ -11,13 +11,13 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
 
     petals = particle_obj_pool_alloc();
     if (petals != 0) {
-        particle_mgr_start(&g_particle_mgr, petals, 1, 0, 0, 0, 0.01f);
+        particle_mgr_start(&g_particle_mgr, petals, 1, 0.01f, 0, 0, 0);
         copy_vec(&petals->trans, &work->origin);
         petals->rot.f[1] = work->yaw;
 
         petals = particle_obj_pool_alloc();
         if (petals != 0) {
-            particle_mgr_start(&g_particle_mgr, petals, 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(&g_particle_mgr, petals, 0, 0.02f, 0, 0, 0);
             copy_vec(&petals->trans, &work->origin);
             petals->rot.f[1] = work->yaw;
         }

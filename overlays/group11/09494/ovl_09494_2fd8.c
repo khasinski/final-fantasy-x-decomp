@@ -26,7 +26,7 @@ void blitz_ace_ball_shot_update(void)
         ColorTrack *flash;
 
         particle_mgr_free(&g_particle_mgr, &w->particles[1]);
-        particle_mgr_start(&g_particle_mgr, hit, 3, 0, 0, effect_apply_damage_all, 0.02f);
+        particle_mgr_start(&g_particle_mgr, hit, 3, 0.02f, 0, 0, effect_apply_damage_all);
         copy_vec(&hit->trans, &w->pathEnd);
         hit->rot.f[1] = w->yaw;
         flash = &w->flash;

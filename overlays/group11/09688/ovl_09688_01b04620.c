@@ -30,7 +30,7 @@ void reels_status_aura_start(void)
 {
     ReelsScene *scene = g_scene;
     P8PObj *object = &scene->objects[16];
-    particle_mgr_start(&g_particle_mgr, object, 16, 0, 0, 0, 0.1f);
+    particle_mgr_start(&g_particle_mgr, object, 16, 0.1f, 0, 0, 0);
     copy_vec(scene->objects[16].trans.f, scene->origin);
     object->rot.v.y = scene->yaw;
 }

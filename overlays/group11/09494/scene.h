@@ -39,7 +39,7 @@ typedef struct {
 extern BlitzAceWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern int particle_mgr_free(P8PppMgr *, P8PObj *);
 extern struct Chr *effect_target_get_handle(int);
 extern void effect_target_get_pos(int, void *, int);

@@ -153,7 +153,7 @@ void banishing_blade_sake_spray_start(void)
         P8PObj *object = &work->objects[PARTICLE_SAKE_SPRAY];
         P8SoundSequence *soundSeq;
 
-        particle_mgr_start(&g_particle_mgr, object, PARTICLE_SAKE_SPRAY, 0, 0, 0, 0.2f);
+        particle_mgr_start(&g_particle_mgr, object, PARTICLE_SAKE_SPRAY, 0.2f, 0, 0, 0);
         {
             float *dst = object->trans.f;
             float *src = work->origin;
@@ -224,7 +224,7 @@ void banishing_blade_sword_glow_start(void)
         idx = PARTICLE_SWORD_GLOW;
     }
     object = &work->objects[idx];
-    particle_mgr_start(&g_particle_mgr, object, idx, 0, 155, banishing_blade_sword_fade_start, 0.02f);
+    particle_mgr_start(&g_particle_mgr, object, idx, 0.02f, 0, 155, banishing_blade_sword_fade_start);
     object->rot.f[1] = work->angle;
     object->on_tick = banishing_blade_track_sword_bone1;
     object->mode = 2;
@@ -236,7 +236,7 @@ void banishing_blade_slash_wave_start(void)
     P8PObj *object = &work->objects[PARTICLE_SLASH_WAVE];
     ColorTrack *flash;
 
-    particle_mgr_start(&g_particle_mgr, object, PARTICLE_SLASH_WAVE, 0, 0, 0, 0.08f);
+    particle_mgr_start(&g_particle_mgr, object, PARTICLE_SLASH_WAVE, 0.08f, 0, 0, 0);
     {
         float *dst = object->trans.f;
         float *src = work->origin;
@@ -321,7 +321,7 @@ void banishing_blade_path_task(P8Task *task)
         }
         onHit = (path->spline.center == 1) ? effect_apply_damage_all : 0;
         impact = &path->impact;
-        particle_mgr_start(&g_particle_mgr, impact, particle, 0, 0, onHit, 0.05f);
+        particle_mgr_start(&g_particle_mgr, impact, particle, 0.05f, 0, 0, onHit);
         impact->rot.f[1] = path->moving.rot.f[1];
         {
             float *dst = path->impact.trans.f;

@@ -25,7 +25,7 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern float effect_target_get_yaw(int);
 extern int effect_target_is_flying(int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
@@ -63,12 +63,12 @@ int snow_flurry_scene_init(void)
         P8HitSound *hit;
 
         if (effect_target_is_flying(slot) == 0) {
-            particle_mgr_start(mgr, obj, 0, delay, 0x14, particle_apply_damage, scale);
+            particle_mgr_start(mgr, obj, 0, scale, delay, 0x14, particle_apply_damage);
             effect_target_get_pos(slot, obj->trans.f, 7);
             obj->slotCallbacks = g_ground_hit_slot_callbacks;
             obj->trans.v.y -= 0.5f;
         } else {
-            particle_mgr_start(mgr, obj, 1, delay, 0x14, particle_apply_damage, scale);
+            particle_mgr_start(mgr, obj, 1, scale, delay, 0x14, particle_apply_damage);
             effect_target_get_pos(slot, obj->trans.f, 5);
             obj->slotCallbacks = g_flying_hit_slot_callbacks;
         }

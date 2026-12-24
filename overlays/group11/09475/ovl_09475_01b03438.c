@@ -10,7 +10,7 @@ void kozuka_throw_particles_start(void) {
     P8PObj *trail = &work->actors[1];
     float angle;
 
-    particle_mgr_start(g_particle_mgr, trail, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, trail, 1, 0.01f, 0, 0, 0);
     trail->rot.f[1] = work->yaw;
     offset[0] = -30.0f;
     offset[1] = 0.0f;
@@ -18,7 +18,7 @@ void kozuka_throw_particles_start(void) {
     offset[3] = 1.0f;
     effect_target_get_bone_pos(-1, 0x73, offset, trail->trans.f);
 
-    particle_mgr_start(g_particle_mgr, &work->actors[0], 0, 0, 0, 0, 0.05f);
+    particle_mgr_start(g_particle_mgr, &work->actors[0], 0, 0.05f, 0, 0, 0);
     angle = work->yaw - 1.5707964f;
     if (angle > 3.1415927f) {
         angle -= 6.2831855f;

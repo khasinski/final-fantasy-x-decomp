@@ -8,7 +8,7 @@ void blitz_ace_ball_shot_sparks_emit(void)
         P8PObj *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float s = (op_random(0.2f) + 1.0f) * 0.02f;
-            particle_mgr_start(&g_particle_mgr, obj, 11, 0, 0, 0, s);
+            particle_mgr_start(&g_particle_mgr, obj, 11, s, 0, 0, 0);
             copy_vec(obj->trans.f, w->ballPosition.f);
             obj->rot.f[0] = w->shotRotation.f[0];
             obj->rot.f[1] = w->shotRotation.f[1];

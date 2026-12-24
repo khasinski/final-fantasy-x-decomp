@@ -13,7 +13,7 @@ extern P8Motion g_caster_motion_seq;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern ParticleModel *particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
+extern ParticleModel *particle_mgr_start(void *, ParticleModel *, s32, float, s32, s32, ParticleModelUpdate);
 extern void hellfire_target_impact_cb(ParticleModel *);
 extern void effect_screen_shake_start(void *, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
@@ -63,7 +63,7 @@ void hellfire_targets_fall_start(void) {
         target->mode = 0;
         target->finished = 0;
         target->remaining = 16;
-        particle_mgr_start(g_particle_mgr, model, 5, trigger, 0, hellfire_target_impact_cb, 0.1f);
+        particle_mgr_start(g_particle_mgr, model, 5, 0.1f, trigger, 0, hellfire_target_impact_cb);
 
         copy_vec(model->position, v);
         model->arg.value = i;

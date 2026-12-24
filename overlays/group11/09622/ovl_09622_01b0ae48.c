@@ -42,7 +42,7 @@ loop:
     case 2:
         if (w->common.timer <= 0) {
             w->common.state = 10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:
@@ -62,7 +62,7 @@ loop:
     case 11:
         if (w->common.timer <= 0) {
             w->common.state = 20;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:

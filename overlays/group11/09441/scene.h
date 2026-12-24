@@ -45,14 +45,14 @@ void tornado_targets_lift_task(P8Task *);
 void tornado_targets_drop_task(P8Task *);
 void tornado_target_track_pos(P8PObj *);
 void tornado_target_hit_cb(P8PObj *);
-P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 void effect_target_get_pos(int, float *, int);
 void effect_target_make_scale_rot_mtx(int, float (*)[4], float *);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void vec3_add_rotated_offset(float *, float *, float *);
-void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
+void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 void effect_color_flash_start(ColorTrack *, int);
 
 #endif

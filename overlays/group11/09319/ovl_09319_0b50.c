@@ -59,7 +59,7 @@ int voodoo_scene_init(void)
     g_clone_mdc = heap + 0x140000;
     g_clone_hsv_palette = heap + 0x190000;
     g_scene_work = (VoodooWork *)(heap + 0x194000);
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     w = g_scene_work;
     ang = effect_target_get_yaw(-1);

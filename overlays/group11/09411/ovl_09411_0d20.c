@@ -11,14 +11,14 @@ void klikk_appear_start_spray(void)
 {
     P8PObj *spray = &g_spray_parts[0];
 
-    particle_mgr_start(g_particle_mgr, spray, 2, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, spray, 2, 0.02f, 0, 0, 0);
     spray->on_tick = klikk_appear_attach_opt2_cb;
     spray->offset.v.x = 3000.0f;
     spray->offset.v.y = 100.0f;
     spray->offset.v.z = 650.0f;
 
     spray++;
-    particle_mgr_start(g_particle_mgr, spray, 2, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_particle_mgr, spray, 2, 0.02f, 0, 0, 0);
     spray->on_tick = klikk_appear_attach_opt2_cb;
     spray->offset.v.x = 3000.0f;
     spray->offset.v.y = 100.0f;

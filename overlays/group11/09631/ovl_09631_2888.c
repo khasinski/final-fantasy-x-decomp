@@ -3,11 +3,11 @@
 #include "scene.h"
 
 int particle_mgr_free(void *mgr, void *particle);
-void *particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 void **particle_mgr_get_shape_anim(void *mgr, int index);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
-void effect_target_set_shade_color(int idx, int frames, float red, float green, float blue);
+void effect_target_set_shade_color(int idx, float red, float green, float blue, int frames);
 void effect_screen_blur_start(BlurTrack *track, int frames);
 
 void bahamut_summon_start_ascent_burst(void)
@@ -20,7 +20,7 @@ void bahamut_summon_start_ascent_burst(void)
     int i;
 
     particle_mgr_free(g_particle_mgr, &scene->actors[5]);
-    particle_mgr_start(g_particle_mgr, burst, 3, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, burst, 3, 0.8f, 0, 0, 0);
     MMI_COPY_VEC_A3(burst->position, scene->origin);
     burst->rotation[1] = scene->set.yaw;
     scene->angles[0] = 0.0f;
@@ -41,7 +41,7 @@ void bahamut_summon_start_ascent_burst(void)
         trail++;
     }
     blur = &scene->blurs[0];
-    effect_target_set_shade_color(-1, 1, 1.0f, 1.0f, 1.0f);
+    effect_target_set_shade_color(-1, 1.0f, 1.0f, 1.0f, 1);
     blur->onFinish = 0;
     blur->start = 0x50;
     blur->end = 0;
