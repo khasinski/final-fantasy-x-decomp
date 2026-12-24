@@ -2,20 +2,20 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void *g_effect_id;
+extern int g_effect_id;
 extern s32 g_ready_sent;
 extern u8 g_effect_oef2_data;
 extern u8 g_tex_se_oef2_data;
 
 extern void reels_overdrive_cue_extra_tex(void);
-extern void effect_targets_init_battle(void);
+extern void effect_targets_init_battle(int effect_id);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-s32 reels_overdrive_ovl_init(void *effect_id) {
+s32 reels_overdrive_ovl_init(int effect_id) {
     g_effect_id = effect_id;
-    effect_targets_init_battle();
+    effect_targets_init_battle(effect_id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

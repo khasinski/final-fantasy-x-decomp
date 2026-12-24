@@ -12,7 +12,7 @@ extern T6_PrOps g_particle_prop_ops;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_scene_task[];
 
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int id);
 extern void EgoTaskTag_init(void *);
 extern void EgoCtrl_init(void *);
 extern void pppFpIDoff(int);
@@ -21,11 +21,11 @@ extern void ego_effect_start_task_clear_frame(void *);
 static __inline__ void task_tag_init(void *tag) { void *args[1]; args[0] = tag; EgoTaskTag_init(args); }
 static __inline__ void ctrl_init(void *node, void *parent) { void *args[2]; args[0] = node; args[1] = parent; EgoCtrl_init(args); }
 
-int draws_sword_init(void)
+int draws_sword_init(int effect_id)
 {
     HeapCfg *cfg;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(effect_id);
     g_packet_buf_start = g_packet_buf;
     task_tag_init(D_01B00A20);
     ctrl_init(D_01B00A38, 0);
