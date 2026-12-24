@@ -1093,8 +1093,8 @@ retry:
             (&command->joint)->scale = g_ego_unit_scale;
             (&command->joint)->parent = f70;
             EgoBoneMat_init(&command->joint);
-            ((JointAttachment *)r_18_p)->transform.joint = 0x72;
             ((JointAttachment *)r_18_p)->transform.character = p4b90->chr;
+            ((JointAttachment *)r_18_p)->transform.joint = 0x72;
             m60.translation.object = p4cd0;
             (&command->translation)->parent = f70;
             m60.translation.source = &((JointAttachment *)r_18_p)->transform.node;
