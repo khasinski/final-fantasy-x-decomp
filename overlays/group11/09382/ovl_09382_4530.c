@@ -7,15 +7,15 @@ typedef struct {
     unsigned char pad134[0x0C];
 } OvlPoolItem_09382_4530;
 
-extern OvlPoolItem_09382_4530 *g_ovl_pool;
+extern OvlPoolItem_09382_4530 *g_particle_obj_pool;
 
 void particle_obj_pool_init(OvlPoolItem_09382_4530 *pool, int count) {
     int i;
 
-    g_ovl_pool = pool;
+    g_particle_obj_pool = pool;
     for (i = 0; i < count; i++, pool++) {
         pool->used = 0;
     }
-    g_ovl_pool_idx = 0;
-    g_ovl_pool_max = count;
+    g_particle_obj_next_index = 0;
+    g_particle_obj_pool_size = count;
 }

@@ -49,9 +49,9 @@ typedef struct {
     Matrix *override;
     u8 reserved48[0x28]; /* the request block ends 0x70 bytes in: spills follow it at 0x1C0/0x1D0 */
 } Draw_09431_01b1f7d8;
-extern u8 D_01B2E100[];
-extern void *D_01B00048;
-extern Matrix D_01B00980, D_01B00AB0, D_01B00A30;
+extern u8 g_laser_ribbon_omd[];
+extern void *g_ego_packet_ptr;
+extern Matrix g_root_world_mtx, g_ego_world_screen_mtx, g_ego_camera_mtx;
 extern void EgoRing_get_spans(TrailQuery *);
 struct OpMdDrawReq;
 extern void *op1_md_draw(void *a, struct OpMdDrawReq *req);
@@ -118,16 +118,16 @@ void trail_draw_three_vertex_ribbon(void *arg)
     q.ring = trail;
     EgoRing_get_spans(&q);
     {
-        void *m980 = D_01B00980;
+        void *m980 = g_root_world_mtx;
         /* DEBT(ORDER): each matrix call needs a separate copy of m980
          * while the original pointer stays live across the first call. */
         {
             void *a2 = m980;
             __asm__("" : "+r"(a2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            sceVu0MulMatrix(world, D_01B00AB0, a2);
+            sceVu0MulMatrix(world, g_ego_world_screen_mtx, a2);
         }
         {
-            void *a1 = D_01B00A30;
+            void *a1 = g_ego_camera_mtx;
             void *a2 = m980;
             __asm__("" : "+r"(a2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             sceVu0MulMatrix(view, a1, a2);
@@ -135,10 +135,10 @@ void trail_draw_three_vertex_ribbon(void *arg)
     }
     {
         float f1_0;
-        OmdH *h0 = (OmdH *)D_01B2E100;
+        OmdH *h0 = (OmdH *)g_laser_ribbon_omd;
         u32 cnt = trail->count;
         OmdH *h2;
-        h = (OmdH *)D_01B2E100;
+        h = (OmdH *)g_laser_ribbon_omd;
         r3.up = ~(uptr)0xFFFFu;
         __asm__("" : "+r"(h0), "+r"(r3.up) : "r"(cnt)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         r5.s = cnt << 1;
@@ -152,27 +152,27 @@ void trail_draw_three_vertex_ribbon(void *arg)
         {
             s32 off = ((s32)(s16)r5.s) << 4;
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            ((OmdH *)D_01B2E100)->flag = 0;
+            ((OmdH *)g_laser_ribbon_omd)->flag = 0;
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             group = (Prim *)((u8 *)firstPoint + off);
             f1_0 = 1.0f;
             __asm__("" : : "f"(f1_0) : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         }
         {
-            OmdH *h1_loc = (OmdH *)D_01B2E100;
+            OmdH *h1_loc = (OmdH *)g_laser_ribbon_omd;
             OmdH *ha;
             u32 pa;
             r4.b = (u8 *)group;
             __asm__ volatile("" : "+r"(h1_loc), "+r"(r4.b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             va = (u32)((u8 *)firstPoint - (u8 *)h1_loc);
-            ha = (OmdH *)D_01B2E100;
+            ha = (OmdH *)g_laser_ribbon_omd;
             __asm__("" : : "r"(ha)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             pa = (u32)(r4.b - (u8 *)h1_loc);
             r2.s = 0x44;
             r4.s = 1;
             ha->blend.bytes.alpha = (u8)r2.s;
             __asm__("" : "+r"(pa) : "r"(r4.s)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            h2 = (OmdH *)D_01B2E100;
+            h2 = (OmdH *)g_laser_ribbon_omd;
             r7.s = 4;
             h2->pa = pa;
         }
@@ -494,7 +494,7 @@ last:
             r4.p = h;
             r3.p = &world;
             __asm__("" : "+r"(r3.p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            pkt = D_01B00048;
+            pkt = g_ego_packet_ptr;
             r6.p = verts;
             r7.p = &view;
             dp = drawPtr;
@@ -518,9 +518,9 @@ last:
             draw.projection[1] = (Matrix *)r3.p;
             {
                 r2.p = op1_md_draw(r4.p, (struct OpMdDrawReq *)dp);
-                __asm__("" : "=r"(r3.s), "=r"(r7.s), "+r"(r2.p)); /* DEBT(ORDER): pre-existing HEAD barrier for lui a0, %hi(D_01B00048) */
-                D_01B00048 = r2.p;
-                __asm__("" : : "r"(r3.s), "r"(r7.s)); /* DEBT(ORDER): pre-existing HEAD barrier for lui a0, %hi(D_01B00048) */
+                __asm__("" : "=r"(r3.s), "=r"(r7.s), "+r"(r2.p)); /* DEBT(ORDER): pre-existing HEAD barrier for lui a0, %hi(g_ego_packet_ptr) */
+                g_ego_packet_ptr = r2.p;
+                __asm__("" : : "r"(r3.s), "r"(r7.s)); /* DEBT(ORDER): pre-existing HEAD barrier for lui a0, %hi(g_ego_packet_ptr) */
             }
         }
     }

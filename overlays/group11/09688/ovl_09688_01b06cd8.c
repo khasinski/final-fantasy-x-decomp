@@ -7,7 +7,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern MdcHdr *D_01B0DCAC;
+extern MdcHdr *g_weapon_mdc;
 
 extern void *Sg_PacketGetPtr(void);
 extern void *effect_caster_weapon_get_handle(void);
@@ -83,7 +83,7 @@ void blitz_weapon_draw_mdc_underwater(void *a0, float *a1, s32 a2)
     Ch_TextureSetClutBase(chr, -1, 0x2EE0);
     Ch_TextureLoadImage(chr, -1);
     Ch_TextureLoadClut(chr, -1);
-    op1_mdc_draw(D_01B0DCAC, mdcRequest(&draw), m70, m130, mF0);
+    op1_mdc_draw(g_weapon_mdc, mdcRequest(&draw), m70, m130, mF0);
     Ch_TextureSetImageBase(chr, -1, -1);
     Ch_TextureSetClutBase(chr, -1, -1);
 }

@@ -1,6 +1,6 @@
 #include "p6_overlay.h"
 
-extern EgoClass g_vt_de30; /* EgoGrpPos */
+extern EgoClass g_ego_grp_pos_class; /* EgoGrpPos */
 
 typedef struct {
     EgoNode node;
@@ -36,5 +36,5 @@ void EgoGrpPos_init(ArgDE30 *a)
         p->count++;
     }
     a->obj->p30 = a->p08;
-    a->obj->node.klass = &g_vt_de30;
+    a->obj->node.klass = &g_ego_grp_pos_class;
 }

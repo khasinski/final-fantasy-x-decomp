@@ -24,28 +24,28 @@ typedef struct {
     float f2c;
 } Obj8A0;
 
-extern void *g_0410;
-extern int g_0418;
-extern u8 g_0428;
-extern u8 g_0540[];
-extern u8 g_05a0[];
-extern u8 g_05d0[];
-extern u8 g_07f8[];
-extern u8 g_0818[];
-extern u8 g_0840[];
-extern Obj8A0 g_08a0[3];
-extern u8 g_0930[];
-extern u8 *g_0a70;
-extern u8 g_0a80[];
-extern u8 g_0bd0[];
-extern u8 g_0bf0[];
-extern u8 g_0c10[];
-extern u8 g_0c50[];
-extern u8 g_0d50[];
-extern struct Chr *g_0e50;
-extern u8 g_0e58[];
-extern u8 g_7d60[];
-extern void *g_7d8c;
+extern void *g_effect_oef2;
+extern int g_caster_id;
+extern u8 g_target_ids;
+extern u8 g_root_pos[];
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern u8 g_unused_rot[];
+extern Obj8A0 g_scene_vecs[3];
+extern u8 g_caster_part_mat[];
+extern u8 *g_caster_part_mat_pos;
+extern u8 g_target_part_mat[];
+extern u8 g_caster_optpos[];
+extern u8 g_caster_optpos_vec[];
+extern u8 g_target_pos[];
+extern u8 g_caster_part[];
+extern u8 g_target_part[];
+extern struct Chr *g_caster_chr;
+extern u8 g_scene_ses[];
+extern u8 g_particle_heap_mgr[];
+extern void *g_particle_cfg;
 
 struct Chr;
 extern struct Chr *MsGetChrHandle(int arg);
@@ -53,15 +53,15 @@ extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, 
 extern int MsSetChrDirTarget(int, int, int, int, int, int);
 extern void MsEffectEndMotion(int, int);
 
-extern void fn_ovl_2d20(void *);
+extern void EgoChrPos_init(void *);
 extern void EgoOptpos_init(void *);
-extern void fn_ovl_3958(void *);
-extern void fn_ovl_2850(void *);
-extern void fn_ovl_4610(void *);
-extern void fn_ovl_6770(void *);
-extern void fn_ovl_5f00(void *);
-extern void fn_ovl_5ec8(void *);
-extern void fn_ovl_3450(void *);
+extern void EgoIVec_init(void *);
+extern void EgoVec_init(void *);
+extern void EgoStdMat_init(void *);
+extern void EgoNdPart_init(void *);
+extern void EgoSe_init(void *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoOptpos_free(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef union {
@@ -90,15 +90,15 @@ void contamination_scene_task(Ovl09339Ctx *a0)
 
     switch (st->state) {
     case 0:
-        buf0[0].p = g_0c10;
-        buf0[1].p = g_07f8;
-        fn_ovl_2d20(buf0);
-        g_0c10[0x30] = g_0428;
-        g_0c10[0x31] |= 1;
-        g_0e50 = MsGetChrHandle(20);
-        buf0[0].p = g_0bd0;
-        buf0[1].p = g_07f8;
-        buf0[2].p = g_0e50;
+        buf0[0].p = g_target_pos;
+        buf0[1].p = g_scene_root;
+        EgoChrPos_init(buf0);
+        g_target_pos[0x30] = g_target_ids;
+        g_target_pos[0x31] |= 1;
+        g_caster_chr = MsGetChrHandle(20);
+        buf0[0].p = g_caster_optpos;
+        buf0[1].p = g_scene_root;
+        buf0[2].p = g_caster_chr;
         buf0[3].u = 13;
         EgoOptpos_init(buf0);
         st->state = 10;
@@ -106,8 +106,8 @@ void contamination_scene_task(Ovl09339Ctx *a0)
 
     case 10:
         MsEffectSetMotion(20, 0xB0);
-        MsSetMove(20, 11, g_0428, 30, 64, 16, 0.0f, 70.0f, 1.0f, 0.0f, 0.0f);
-        MsSetChrDirTarget(20, 2, 0, g_0428, 5, 15);
+        MsSetMove(20, 11, g_target_ids, 30, 64, 16, 0.0f, 70.0f, 1.0f, 0.0f, 0.0f);
+        MsSetChrDirTarget(20, 2, 0, g_target_ids, 5, 15);
         st->state = 20;
         /* fallthrough */
 
@@ -124,54 +124,54 @@ void contamination_scene_task(Ovl09339Ctx *a0)
         if (st->t2 < 1.0f) {
             break;
         }
-        buf0[0].p = g_0840;
-        buf0[1].p = g_07f8;
-        fn_ovl_3958(buf0);
-        buf0[0].p = &g_08a0[0];
-        buf0[1].p = g_07f8;
-        fn_ovl_2850(buf0);
-        g_08a0[0].f20 = 1.1f;
-        g_08a0[0].f24 = 1.3f;
-        g_08a0[0].f28 = 1.1f;
-        g_08a0[0].f2c = 0.17f;
+        buf0[0].p = g_unused_rot;
+        buf0[1].p = g_scene_root;
+        EgoIVec_init(buf0);
+        buf0[0].p = &g_scene_vecs[0];
+        buf0[1].p = g_scene_root;
+        EgoVec_init(buf0);
+        g_scene_vecs[0].f20 = 1.1f;
+        g_scene_vecs[0].f24 = 1.3f;
+        g_scene_vecs[0].f28 = 1.1f;
+        g_scene_vecs[0].f2c = 0.17f;
         {
             void **p = buf1;
-            buf1[0] = g_0930;
-            p[1] = g_07f8;
-            p[2] = g_05d0;
-            p[3] = g_0bd0;
-            p[4] = g_05a0;
-            p[5] = &g_08a0[0];
-            fn_ovl_4610(p);
+            buf1[0] = g_caster_part_mat;
+            p[1] = g_scene_root;
+            p[2] = g_root_mat;
+            p[3] = g_caster_optpos;
+            p[4] = g_root_rot;
+            p[5] = &g_scene_vecs[0];
+            EgoStdMat_init(p);
         }
-        g_0930[0x14C] = 1;
-        buf0[0].p = g_0c50;
-        buf0[1].p = g_0818;
-        buf0[2].p = g_0930;
-        buf0[3].p = g_7d8c;
-        buf0[4].p = g_7d60;
+        g_caster_part_mat[0x14C] = 1;
+        buf0[0].p = g_caster_part;
+        buf0[1].p = g_effect_root;
+        buf0[2].p = g_caster_part_mat;
+        buf0[3].p = g_particle_cfg;
+        buf0[4].p = g_particle_heap_mgr;
         buf0[5].u = 1;
-        fn_ovl_6770(buf0);
-        buf0[0].p = g_0e58;
-        buf0[1].p = g_07f8;
-        buf0[2].p = g_0930;
-        buf0[3].p = g_0540;
-        buf0[4].p = g_0410;
+        EgoNdPart_init(buf0);
+        buf0[0].p = g_scene_ses;
+        buf0[1].p = g_scene_root;
+        buf0[2].p = g_caster_part_mat;
+        buf0[3].p = g_root_pos;
+        buf0[4].p = g_effect_oef2;
         buf0[5].u = 0;
-        fn_ovl_5f00(buf0);
-        buf0[0].p = g_0e58;
+        EgoSe_init(buf0);
+        buf0[0].p = g_scene_ses;
         buf0[1].u = 0;
-        fn_ovl_5ec8(buf0);
-        buf0[0].p = g_0e58 + 0x38;
-        buf0[1].p = g_07f8;
-        buf0[2].p = g_0930;
-        buf0[3].p = g_0540;
-        buf0[4].p = g_0410;
+        EgoSe_start_thunk(buf0);
+        buf0[0].p = g_scene_ses + 0x38;
+        buf0[1].p = g_scene_root;
+        buf0[2].p = g_caster_part_mat;
+        buf0[3].p = g_root_pos;
+        buf0[4].p = g_effect_oef2;
         buf0[5].u = 1;
-        fn_ovl_5f00(buf0);
-        buf0[0].p = g_0e58 + 0x38;
+        EgoSe_init(buf0);
+        buf0[0].p = g_scene_ses + 0x38;
         buf0[1].u = 0;
-        fn_ovl_5ec8(buf0);
+        EgoSe_start_thunk(buf0);
         st->t2 = 0.0f;
         st->state = 40;
         /* fallthrough */
@@ -181,13 +181,13 @@ void contamination_scene_task(Ovl09339Ctx *a0)
             break;
         }
         MsEffectSetMotion(20, 0xB2);
-        buf0[0].p = &g_08a0[2];
-        buf0[1].p = g_07f8;
-        fn_ovl_2850(buf0);
-        sceVu0CopyVector(&g_08a0[2].f20, g_0bf0);
-        g_0a70 = (u8 *)&g_08a0[2];
-        arg30 = g_0bf0 - 0x20;
-        fn_ovl_3450(&arg30);
+        buf0[0].p = &g_scene_vecs[2];
+        buf0[1].p = g_scene_root;
+        EgoVec_init(buf0);
+        sceVu0CopyVector(&g_scene_vecs[2].f20, g_caster_optpos_vec);
+        g_caster_part_mat_pos = (u8 *)&g_scene_vecs[2];
+        arg30 = g_caster_optpos_vec - 0x20;
+        EgoOptpos_free(&arg30);
         st->state = 50;
         /* fallthrough */
 
@@ -196,29 +196,29 @@ void contamination_scene_task(Ovl09339Ctx *a0)
         if (st->t2 < 0.4f) {
             break;
         }
-        buf0[0].p = &g_08a0[1];
-        buf0[1].p = g_07f8;
-        fn_ovl_2850(buf0);
-        g_08a0[1].f20 = 1.0f;
-        g_08a0[1].f24 = 1.0f;
-        g_08a0[1].f28 = 1.0f;
-        g_08a0[1].f2c = 0.16f;
-        buf0[0].p = g_0a80;
-        buf0[1].p = g_07f8;
-        buf0[2].p = g_05d0;
-        buf0[3].p = g_0c10;
-        buf0[4].p = g_05a0;
-        buf0[5].p = &g_08a0[1];
-        fn_ovl_4610(buf0);
-        g_0a80[0x14C] = 1;
-        buf0[0].p = g_0d50;
-        buf0[1].p = g_0818;
-        buf0[2].p = g_0a80;
-        buf0[3].p = g_7d8c;
-        buf0[4].p = g_7d60;
+        buf0[0].p = &g_scene_vecs[1];
+        buf0[1].p = g_scene_root;
+        EgoVec_init(buf0);
+        g_scene_vecs[1].f20 = 1.0f;
+        g_scene_vecs[1].f24 = 1.0f;
+        g_scene_vecs[1].f28 = 1.0f;
+        g_scene_vecs[1].f2c = 0.16f;
+        buf0[0].p = g_target_part_mat;
+        buf0[1].p = g_scene_root;
+        buf0[2].p = g_root_mat;
+        buf0[3].p = g_target_pos;
+        buf0[4].p = g_root_rot;
+        buf0[5].p = &g_scene_vecs[1];
+        EgoStdMat_init(buf0);
+        g_target_part_mat[0x14C] = 1;
+        buf0[0].p = g_target_part;
+        buf0[1].p = g_effect_root;
+        buf0[2].p = g_target_part_mat;
+        buf0[3].p = g_particle_cfg;
+        buf0[4].p = g_particle_heap_mgr;
         buf0[5].u = 0;
-        fn_ovl_6770(buf0);
-        MsSetDamage(g_0418, -5, 0);
+        EgoNdPart_init(buf0);
+        MsSetDamage(g_caster_id, -5, 0);
         st->t2 = 0.0f;
         st->state++;
         /* fallthrough */
@@ -236,7 +236,7 @@ void contamination_scene_task(Ovl09339Ctx *a0)
             break;
         }
         MsEffectSetMotion(20, 0xB4);
-        MsSetMove(20, 1, g_0428, 28, 64, 16, 0.0f, 0.0f, 0.7f, 0.0f, 0.0f);
+        MsSetMove(20, 1, g_target_ids, 28, 64, 16, 0.0f, 0.0f, 0.7f, 0.0f, 0.0f);
         st->state++;
         /* fallthrough */
 

@@ -18,7 +18,7 @@ struct Ctx85 {
     u8 pad06[0x0A];
 };
 
-extern void func_01B08800(Ctx85 *);
+extern void EgoVec_visit(Ctx85 *);
 
 void EgoOfsVec_visit(register Ctx85 *ctx)
 {
@@ -26,7 +26,7 @@ void EgoOfsVec_visit(register Ctx85 *ctx)
     Node85 *c;
     Ctx85 sub;
 
-    func_01B08800(ctx);
+    EgoVec_visit(ctx);
     if (!(ctx->flag04 & 1)) {
         return;
     }

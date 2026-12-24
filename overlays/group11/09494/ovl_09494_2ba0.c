@@ -30,8 +30,8 @@ typedef struct {
     int w1F24;
 } Work2BA0;
 
-extern Work2BA0 *D_01B0A310;
-extern u8 D_01B0A228[];
+extern Work2BA0 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 extern void blitz_ace_ball_trail_track(void);
 extern void effect_target_get_pos(int, void *, int);
@@ -52,8 +52,8 @@ void blitz_ace_ball_shot_init(void)
     float v00[4];
     float v10[4];
     float v20[4];
-    Work2BA0 *s0 = D_01B0A310;
-    u8 *s2 = D_01B0A228;
+    Work2BA0 *s0 = g_scene_work;
+    u8 *s2 = g_particle_mgr;
     float *s5;
     float *s4;
     Ctx2BA0 *ctx;

@@ -35,9 +35,9 @@ typedef struct {
     u16 state;          /* 0x838 */
 } Work9138_09138_1f18;
 
-extern s32 D_01B00828;
-extern ObjF80_09138_1f18 D_01B00F80;
-extern EgoPartRes *D_01B0E3FC;
+extern s32 g_caster_id;
+extern ObjF80_09138_1f18 g_bg_light;
+extern EgoPartRes *g_particle_cfg;
 
 extern int ego_chr_is_flying(u32);
 extern void EgoBgVal_start_fade_with_threshold(void *);
@@ -58,58 +58,58 @@ void thundaga_task(EgoTaskCall *a0)
     switch (w->state) {
     case 0:
         if (t >= w->f834) {
-            ego_vec_init(&w->pos350, (EgoNode *)D_01B00C08);
+            ego_vec_init(&w->pos350, (EgoNode *)g_scene_root);
 
             sceVu0CopyVector(&w->pos350.v, &w->pos380.v);
-            if (ego_chr_is_flying(D_01B00838) != 0) {
+            if (ego_chr_is_flying(g_target_ids) != 0) {
                 w->pos350.v.y += 20.0f;
             } else {
                 w->pos350.v.y += 4.0f;
             }
 
-            ego_vec_init(&w->scl3E0, (EgoNode *)D_01B00C08);
+            ego_vec_init(&w->scl3E0, (EgoNode *)g_scene_root);
             w->scl3E0.v.x = 1.0f;
             w->scl3E0.v.y = 1.0f;
             w->scl3E0.v.z = 1.0f;
             w->scl3E0.v.w = 0.8f * 0.36f;
-            ego_std_mat_init(&w->mat590, (EgoNode *)D_01B00C08, (EgoStdMat *)D_01B009E0, &w->pos350, (EgoIVec *)D_01B00C90, &w->scl3E0);
+            ego_std_mat_init(&w->mat590, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &w->pos350, (EgoIVec *)g_target_ang, &w->scl3E0);
 
-            ego_part_init(&w->part120, (EgoNode *)D_01B00C28, &w->mat590, D_01B0E3FC, (struct HeapMgr *)D_01B0E3D0, 2);
+            ego_part_init(&w->part120, (EgoNode *)g_effect_root, &w->mat590, g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 2);
 
-            MsSetDamage(D_01B00828, -5, 0);
+            MsSetDamage(g_caster_id, -5, 0);
             w->state = 1;
         }
         break;
     case 1:
         if (t >= 1.9f) {
-            ego_vec_init(&w->pos320, (EgoNode *)D_01B00C08);
+            ego_vec_init(&w->pos320, (EgoNode *)g_scene_root);
 
             sceVu0CopyVector(&w->pos320.v, &w->pos380.v);
             w->pos320.v.y -= 50.0f;
 
-            ego_vec_init(&w->scl410, (EgoNode *)D_01B00C08);
+            ego_vec_init(&w->scl410, (EgoNode *)g_scene_root);
             w->scl410.v.x = 1.0f;
             w->scl410.v.y = 1.0f;
             w->scl410.v.z = 1.0f;
             w->scl410.v.w = 0.8f * 0.2f;
-            ego_std_mat_init(&w->mat6E0, (EgoNode *)D_01B00C08, (EgoStdMat *)D_01B009E0, &w->pos320, (EgoIVec *)D_01B00C90, &w->scl410);
+            ego_std_mat_init(&w->mat6E0, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &w->pos320, (EgoIVec *)g_target_ang, &w->scl410);
 
-            ego_part_init(&w->part220, (EgoNode *)D_01B00C28, &w->mat6E0, D_01B0E3FC, (struct HeapMgr *)D_01B0E3D0, 1);
+            ego_part_init(&w->part220, (EgoNode *)g_effect_root, &w->mat6E0, g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 1);
 
             w->state++;
         }
         break;
     case 2:
         if (t >= 2.0f) {
-            D_01B00F80.f6C = 1.0f;
-            D_01B00F80.f68 = 1.0f;
-            D_01B00F80.f64 = 1.0f;
-            D_01B00F80.f60 = 1.0f;
-            D_01B00F80.f38 = 1.0f;
-            D_01B00F80.f34 = 1.0f;
-            D_01B00F80.f30 = 1.0f;
+            g_bg_light.f6C = 1.0f;
+            g_bg_light.f68 = 1.0f;
+            g_bg_light.f64 = 1.0f;
+            g_bg_light.f60 = 1.0f;
+            g_bg_light.f38 = 1.0f;
+            g_bg_light.f34 = 1.0f;
+            g_bg_light.f30 = 1.0f;
 
-            fade_bg_thresh(&D_01B00F80, 0, 0.05f, 1.0f);
+            fade_bg_thresh(&g_bg_light, 0, 0.05f, 1.0f);
             ego_task_unlink(a0->task);
         }
         break;

@@ -2051,12 +2051,12 @@ void *Sg_MemGetTmp(s32 size);
 void eiAbmLoad(void) {
     int w0, h0, w1, h1, h;
 
-    D_0078E498.f10(0xD);
-    w0 = D_0078E498.f14(0x12);
-    h0 = D_0078E498.f14(0x11);
-    D_0078E498.f10(7);
-    w1 = D_0078E498.f14(0x12);
-    h1 = D_0078E498.f14(0x11);
+    g_CdSys.f10(0xD);
+    w0 = g_CdSys.f14(0x12);
+    h0 = g_CdSys.f14(0x11);
+    g_CdSys.f10(7);
+    w1 = g_CdSys.f14(0x12);
+    h1 = g_CdSys.f14(0x11);
     h = h0 < h1 ? h1 : h0;
     g_AbmapSphereParams = Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
     g_AbmapExcelTable = Sg_MemGetTmp(h);

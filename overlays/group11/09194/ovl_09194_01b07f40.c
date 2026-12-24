@@ -2,7 +2,7 @@
 #include "p6_short_visit.h"
 #include "p6_attach.h"
 
-extern EgoClass g_vtbl_7f40; /* EgoRing */
+extern EgoClass g_ego_ring_class; /* EgoRing */
 
 void EgoRing_visit_children(EgoShortVisit *visit)
 {
@@ -36,7 +36,7 @@ typedef struct {
 
 void EgoRing_init(EgoRingViewInit *arg)
 {
-    EgoAttachNode(&arg->obj->node, arg->parent, &g_vtbl_7f40);
+    EgoAttachNode(&arg->obj->node, arg->parent, &g_ego_ring_class);
     arg->obj->capacity = arg->capacity;
     arg->obj->storage = arg->storage;
     arg->obj->stride = arg->stride;
@@ -45,5 +45,5 @@ void EgoRing_init(EgoRingViewInit *arg)
     arg->obj->writeIndex = 0;
 }
 
-void ovl_09194_01b08100(void) {
+void EgoRing_free(void) {
 }

@@ -2,15 +2,15 @@
 #include "vu0.h"
 
 void reels_attack_aura_free(void) {
-    particle_mgr_free(&D_01B0B2D0, &D_01B0B398->objects[16]);
+    particle_mgr_free(&g_particle_mgr, &g_scene->objects[16]);
 }
 
 void reels_aurochs_charge_start(void) {
     P8PppMgr *d;
-    TrailScene *s = D_01B0B398;
+    TrailScene *s = g_scene;
     P8PObj *w = &s->objects[6];
 
-    d = &D_01B0B2D0;
+    d = &g_particle_mgr;
     particle_mgr_start(d, w, 6, 0, 0, 0, 0.4f);
     MMI_COPY_VEC_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
@@ -23,10 +23,10 @@ void reels_aurochs_charge_start(void) {
 }
 
 void reels_aurochs_ground_aura_start(void) {
-    TrailScene *s = D_01B0B398;
+    TrailScene *s = g_scene;
     P8PObj *w = &s->objects[17];
 
-    particle_mgr_start(&D_01B0B2D0, w, 0x11, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, w, 0x11, 0, 0, 0, 0.2f);
     MMI_COPY_VEC_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
     w->offset.v.z = -17.0f;

@@ -31,7 +31,7 @@ void seed_burst_volley_task(Arg4768 *a0) {
 
     s0->unk18 += 1.0f / 30.0f;
     if (s0->unk18 >= s0->unk1C) {
-        ego_part_init(&s0->arr30[s0->unk20], (EgoNode *)D_01B008E8, &s0->unk890, (EgoPartRes *)D_01B0D1F4, (struct HeapMgr *)D_01B0D1C8, 1);
+        ego_part_init(&s0->arr30[s0->unk20], (EgoNode *)g_effect_root, &s0->unk890, (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 1);
 
         sceVu0CopyVector(vec, s0->unk9E0);
         vec[0] += (frnd() - 1.0f) * 4.0f - 2.0f;

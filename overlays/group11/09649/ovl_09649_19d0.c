@@ -2,13 +2,13 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
-extern ParticleScene9649 *D_01B0B1F8;
+extern ParticleScene9649 *g_scene_work;
 extern void effect_camera_init(int);
 extern ParticleMeshTransform *effect_camera_get_slot(int);
 
 void hellfire_camera_init(void)
 {
-    ParticleScene9649 *scene = D_01B0B1F8;
+    ParticleScene9649 *scene = g_scene_work;
     ParticleMeshTransform *obj;
 
     effect_camera_init(0);

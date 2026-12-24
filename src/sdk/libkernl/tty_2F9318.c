@@ -410,7 +410,7 @@ int ftoi(unsigned long x)
 extern char g_SceTtyFloatMantissaFmt[];
 extern char g_SceTtyFloatPosExpFmt[];
 extern char g_SceTtyFloatNegExpFmt[];
-unsigned long func_003003B0(double);
+unsigned long __fixunsdfdi(double);
 
 void printfloat(double x)
 {
@@ -432,7 +432,7 @@ void printfloat(double x)
             exp++;
         }
     }
-    d = ftoi(func_003003B0(x * 1000000.0));
+    d = ftoi(__fixunsdfdi(x * 1000000.0));
     kprintf(g_SceTtyFloatMantissaFmt, d);
     if (exp >= 0) {
         kprintf(g_SceTtyFloatPosExpFmt, exp);
@@ -445,7 +445,7 @@ long __moddi3(long, long);
 unsigned long __udivdi3(unsigned long, unsigned long);
 unsigned long __umoddi3(unsigned long, unsigned long);
 
-int func_002F9EE0(const char *fmt, va_list ap)
+int _printf(const char *fmt, va_list ap)
 {
     char buf[32];
     char *pad;
@@ -651,7 +651,7 @@ int kprintf(const char *fmt, ...)
     va_list ap;
 
     R7_VA_START(ap, fmt, 7);
-    return func_002F9EE0(fmt, ap);
+    return _printf(fmt, ap);
 }
 
 int scePrintf(const char *fmt, ...)
@@ -663,7 +663,7 @@ int scePrintf(const char *fmt, ...)
     R7_VA_START(ap, fmt, 7);
     old = g_SceTtyPutcharFunc;
     g_SceTtyPutcharFunc = deci2Putchar;
-    ret = func_002F9EE0(fmt, ap);
+    ret = _printf(fmt, ap);
     g_SceTtyPutcharFunc = old;
     return ret;
 }

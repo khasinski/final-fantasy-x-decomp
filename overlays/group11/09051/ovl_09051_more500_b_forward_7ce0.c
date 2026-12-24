@@ -1,27 +1,27 @@
 #include "common.h"
 
 /* Scene-node forwarding methods, compiled with -O0. */
-void func_01B07E00(void *);
-void func_01B07E28(void *);
+void EgoIVec_free(void *);
+void EgoIVec_visit(void *);
 void EgoNode_append_child(void *);
-void func_01B07EF8(void *);
+void EgoIVec_detach(void *);
 
-void func_01B07CE0(void *arg)
+void EgoIVec_free_thunk(void *arg)
 {
-    func_01B07E00(arg);
+    EgoIVec_free(arg);
 }
 
-void func_01B07D18(void *arg)
+void EgoIVec_visit_thunk(void *arg)
 {
-    func_01B07E28(arg);
+    EgoIVec_visit(arg);
 }
 
-void func_01B07D50(void *arg)
+void EgoIVec_append_child_thunk(void *arg)
 {
     EgoNode_append_child(arg);
 }
 
-void func_01B07D88(void *arg)
+void EgoIVec_detach_thunk(void *arg)
 {
-    func_01B07EF8(arg);
+    EgoIVec_detach(arg);
 }

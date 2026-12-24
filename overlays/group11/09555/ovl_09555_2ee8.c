@@ -21,8 +21,8 @@ typedef struct {
     s32 w22FC;
 } Work9555_09555;
 
-extern u8 D_01B0AA60[];
-extern Work9555_09555 *D_01B0ABE8;
+extern u8 g_particle_mgr[];
+extern Work9555_09555 *g_scene_work;
 
 extern void **particle_mgr_get_shape_anim(void *, s32);
 extern void magus_summon_get_staff_tip_pos(float *);
@@ -33,12 +33,12 @@ extern void effect_task_enqueue(P8Task *);
 
 void magus_summon_start_staff_trail(void)
 {
-    Work9555_09555 *w = D_01B0ABE8;
+    Work9555_09555 *w = g_scene_work;
     Obj20C0 *o = &w->obj;
     void *p;
     float vec[4];
 
-    p = *particle_mgr_get_shape_anim(D_01B0AA60, 10);
+    p = *particle_mgr_get_shape_anim(g_particle_mgr, 10);
     magus_summon_get_staff_tip_pos(vec);
     animated_trail_init(o, p, vec);
 

@@ -1,10 +1,10 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B09550;
-extern int D_01B09554;
-extern u8 D_01B0EDE0[];
-extern u8 D_01BDD340[];
+extern int g_effect_id;
+extern int g_ready_sent;
+extern u8 g_effect_oef2_data[];
+extern u8 g_sound_oef2_data[];
 
 extern void effect_targets_init_battle(void);
 extern void effect_tex_clut_cue_range(void *, int, int);
@@ -16,19 +16,19 @@ extern void effect_list_pool_init(void);
 
 int dark_yojimbo_summon_effect_init(int a0)
 {
-    D_01B09550 = a0;
+    g_effect_id = a0;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
-    op_oef2_set2(D_01B0EDE0);
-    effect_tex_clut_cue_range(D_01B0EDE0, 0, 0x12);
-    effect_sound_cue_range(D_01B0EDE0, 0, 1000);
-    op_oef2_set2(D_01BDD340);
-    effect_sound_cue_range(D_01BDD340, 0, 1000);
-    op_oef2_set2(D_01BDD340);
-    effect_sound_stream_cue(D_01BDD340, 2, 0);
-    D_01B09554 = 0;
+    op_oef2_set2(g_effect_oef2_data);
+    effect_tex_clut_cue_range(g_effect_oef2_data, 0, 0x12);
+    effect_sound_cue_range(g_effect_oef2_data, 0, 1000);
+    op_oef2_set2(g_sound_oef2_data);
+    effect_sound_cue_range(g_sound_oef2_data, 0, 1000);
+    op_oef2_set2(g_sound_oef2_data);
+    effect_sound_stream_cue(g_sound_oef2_data, 2, 0);
+    g_ready_sent = 0;
     return 0;
 }

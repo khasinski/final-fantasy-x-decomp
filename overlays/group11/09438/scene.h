@@ -24,9 +24,9 @@ typedef struct {
     int moveFrames, characterKey, flightFrames, ready;
 } SceneWork_09438;
 
-extern SceneWork_09438 *D_01B09058;
-extern P8PppMgr D_01B08F90;
-extern u8 *D_01B08FD4;
+extern SceneWork_09438 *g_scene_work;
+extern P8PppMgr g_particle_mgr;
+extern u8 *g_ppp_packet_buf;
 
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);

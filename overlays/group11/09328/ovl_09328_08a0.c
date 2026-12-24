@@ -11,17 +11,17 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern u8 D_01B71CC0[];
-extern u8 *D_01B06568;
-extern u8 *D_01B0656C;
-extern u8 *D_01B06520;
-extern P8PppMgr D_01B06528;
-extern u8 D_01B00040[];
-extern float D_01B003D8[];
-extern P8Targets D_01B00478;
-extern u8 D_01B003F0[];
-extern P8Motion D_01B064B8;
-extern const P8MotCmd D_01B00420[];
+extern u8 g_work_mem[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_shape_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern u8 g_particle_prop_ops[];
+extern float g_launch_y_offsets[];
+extern P8Targets g_targets;
+extern u8 g_caster_sound_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_caster_motion_cmds[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_obj_pool_init(void *, s32);
@@ -50,7 +50,7 @@ s32 blitzball_rush_scene_init(void)
     float vA0[4];
     float vB0[4];
     s8 arrC0[16];
-    u8 *p = D_01B71CC0;
+    u8 *p = g_work_mem;
     Flight *s1;
     float fs0f;
     float fs0;
@@ -61,12 +61,12 @@ s32 blitzball_rush_scene_init(void)
     P8Task *t;
     P8PppMgr *mgr;
 
-    D_01B06568 = p;
-    D_01B0656C = p + 0x40000;
-    D_01B06520 = p + 0x140000;
-    mgr = &D_01B06528;
-    mgr->cfg = P8ParticleConfig(D_01B0B8E0, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B06568, 0x40000);
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_shape_packet_buf = p + 0x140000;
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     particle_obj_pool_init(p + 0x164980, 0x80);
 
     s1 = (Flight *)(p + 0x160A80);
@@ -106,7 +106,7 @@ s32 blitzball_rush_scene_init(void)
         particle_mgr_start(mgr, s0, 1, s3, 0, 0, 0.12f);
         copy_vec(s0->trans.f, v90);
         s0->rot.v.y = fs0f;
-        s0->trans.f[1] += D_01B003D8[s4];
+        s0->trans.f[1] += g_launch_y_offsets[s4];
         copy_vec(&s1->pos, s0->trans.f);
         v80[1] = 60.0f - op_random_p(50.0f);
         ang = fs0 + op_random_p(1.5707964f);
@@ -133,10 +133,10 @@ s32 blitzball_rush_scene_init(void)
     effect_targets_pick_weighted_hits(arrC0);
     s3 = 23;
     s1 = (Flight *)(p + 0x162F40);
-    for (s2 = 0; s2 < D_01B00478.total; s2++) {
+    for (s2 = 0; s2 < g_targets.total; s2++) {
         s32 id = arrC0[s2];
         copy_vec(&s1->pos, v90);
-        s1->pos.y += D_01B003D8[rand() % 5];
+        s1->pos.y += g_launch_y_offsets[rand() % 5];
         effect_target_get_pos(id, &s1->target, 1);
         s1->target.x += op_random(1.0f);
         s1->target.y += op_random(4.0f);
@@ -150,8 +150,8 @@ s32 blitzball_rush_scene_init(void)
         s3 += 2 + rand() % 3;
     }
 
-    effect_sound_seq_init(D_01B064E0, D_01B0B8E0, D_01B003F0);
-    effect_motion_seq_init(-1, &D_01B064B8, D_01B00420);
+    effect_sound_seq_init(g_caster_sound_seq, g_effect_oef2_data, g_caster_sound_cmds);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);

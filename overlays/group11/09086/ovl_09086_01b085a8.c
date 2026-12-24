@@ -23,7 +23,7 @@ typedef struct Ovl09086Ctx_09086_01b085a8 {
     u8 b05;
 } Ovl09086Ctx_09086_01b085a8;
 
-extern u8 *D_01B00048;
+extern u8 *g_ego_packet_ptr;
 
 void *Sg_GetDBuffDC(s32 *p);
 void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
@@ -56,7 +56,7 @@ void EgdBlur_visit(Ovl09086Ctx_09086_01b085a8 *arg0) {
         EgdBlur *cur;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
         cur = arg0->cur;
-        base = D_01B00048;
+        base = g_ego_packet_ptr;
         p.frame = *(unsigned long *)(dbuf + ((dbIdx + cur->w24) & 1) * 40 + 16);
         p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
@@ -71,6 +71,6 @@ void EgdBlur_visit(Ovl09086Ctx_09086_01b085a8 *arg0) {
         p.zoom = cur->f20;
         build_blur_pkt(&p);
         op_packet_add_ot_model(base, (u32)(p.pkt - base) >> 4, 4096, 0);
-        D_01B00048 = p.pkt;
+        g_ego_packet_ptr = p.pkt;
     }
 }

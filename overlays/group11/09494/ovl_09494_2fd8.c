@@ -33,8 +33,8 @@ typedef struct {
 } ObjA310_09494_2fd8;
 
 extern u8 effect_apply_damage_all[];
-extern u8 D_01B0A228[];
-extern ObjA310_09494_2fd8 *D_01B0A310;
+extern u8 g_particle_mgr[];
+extern ObjA310_09494_2fd8 *g_scene_work;
 
 extern void blitz_ace_ball_shot_sparks_emit(void);
 extern void particle_mgr_free(void *, void *);
@@ -45,7 +45,7 @@ extern void effect_target_set_visible(int, int);
 void blitz_ace_ball_shot_update(void)
 {
     float tmp[4];
-    ObjA310_09494_2fd8 *s2 = D_01B0A310;
+    ObjA310_09494_2fd8 *s2 = g_scene_work;
     float f1;
     float f2;
     float *s3;
@@ -72,7 +72,7 @@ void blitz_ace_ball_shot_update(void)
 
     if (s2->w1F20 == 0) {
         Sub390 *f390 = &s2->f390;
-        u8 *a228 = D_01B0A228;
+        u8 *a228 = g_particle_mgr;
         particle_mgr_free(a228, s2->f130);
         particle_mgr_start(a228, f390, 0.02f, 3, 0, 0, effect_apply_damage_all);
         {

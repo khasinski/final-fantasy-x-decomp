@@ -178,18 +178,18 @@ void _InitSys(void)
 {
     supplement_crt0();
     InitAlarm();
-    func_002F9240();
+    InitThread();
 }
 
 long long func_00300350(double a)
 {
     if (dpcmp(a, 0) < 0) {
-        return -func_003003B0(dpsub(0, a));
+        return -__fixunsdfdi(dpsub(0, a));
     }
-    return func_003003B0(a);
+    return __fixunsdfdi(a);
 }
 
-unsigned long func_003003B0(double value)
+unsigned long __fixunsdfdi(double value)
 {
     unsigned long high;
 

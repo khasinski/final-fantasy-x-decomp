@@ -1,7 +1,7 @@
 #include "total_annihilation.h"
 #include "p6_attach.h"
 
-extern EgoClass D_01B19A00; /* EgoLzr */
+extern EgoClass g_ego_lzr_class; /* EgoLzr */
 
 void EgoLzr_init(EgoLzrInit *msg)
 {
@@ -16,5 +16,5 @@ void EgoLzr_init(EgoLzrInit *msg)
     beam->placedCount = 0;
     beam->spriteCount = 0;
     beam->sprite = msg->sprite;
-    msg->beam->node.klass = &D_01B19A00;
+    msg->beam->node.klass = &g_ego_lzr_class;
 }

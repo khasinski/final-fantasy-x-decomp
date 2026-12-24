@@ -5,7 +5,7 @@ static __inline__ void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern ParticleScene9649 *D_01B0B1F8;
+extern ParticleScene9649 *g_scene_work;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_screen_shake_start(void *, int);
@@ -22,7 +22,7 @@ static __inline__ void add_angle(float *p, float d) {
 }
 
 void hellfire_short_rear_stance_start(void) {
-    ParticleScene9649 *s = D_01B0B1F8;
+    ParticleScene9649 *s = g_scene_work;
     ParticleShake *shake;
     Burst *impact;
 

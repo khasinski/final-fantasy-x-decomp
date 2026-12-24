@@ -16,9 +16,9 @@ typedef struct {
     u8 pad88[0x38];
 } PtObj_09533;
 
-extern char D_01B037B0[];
+extern char g_msg_per_overflow[];
 
-extern int func_01B02BC0(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern PtObj_09533 *anim_particle_pool_alloc(void *, void *);
 
 void ss_liki_spawn_bubble_particle(void *pool, void *tex, float *pos, float *dir)
@@ -26,7 +26,7 @@ void ss_liki_spawn_bubble_particle(void *pool, void *tex, float *pos, float *dir
     float v[4];
     PtObj_09533 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
-        func_01B02BC0(D_01B037B0);
+        effect_debug_log(g_msg_per_overflow);
         return;
     }
     sceVu0ScaleVectorXYZ(v, dir, (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) + 1.902639031f);

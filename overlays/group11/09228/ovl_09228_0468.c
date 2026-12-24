@@ -1,12 +1,12 @@
 #include "../frame_particle.h"
 
-extern FrameParticle D_01D01BC0[64];
+extern FrameParticle g_debris_particles[64];
 
 void regurgitate_debris_clear(void)
 {
     int i;
 
     for (i = 0; i < 64; i++) {
-        D_01D01BC0[i].frame = -1;
+        g_debris_particles[i].frame = -1;
     }
 }

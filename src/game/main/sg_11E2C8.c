@@ -306,7 +306,7 @@ void Sg_DbDraw(void)
     }
 }
 
-void func_0011ECC8(void) {
+void Sg_Dmy(void) {
 }
 
 int Sg_Test(int cmd)

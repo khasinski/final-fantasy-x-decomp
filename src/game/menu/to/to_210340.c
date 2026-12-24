@@ -10,7 +10,7 @@
 
 void TOBtlInitAnm(void)
 {
-    D_00690298 = 1;
+    g_TOBtlMainWinFirstOpen = 1;
 }
 
 int func_00210350(void)
@@ -31,7 +31,7 @@ void TOBtlSetCallback(BattleMenuWindow *o)
 {
     switch (o->kind) {
     case 0:
-        if (MsCheckLeftWindow(o->owner) > 0 && D_00690298 == 1) {
+        if (MsCheckLeftWindow(o->owner) > 0 && g_TOBtlMainWinFirstOpen == 1) {
             o->open = TOOpenBtlLimitBreak;
         } else {
             o->open = TOOpenBtlWinMain;
@@ -119,7 +119,7 @@ void TOBtlSetCallback(BattleMenuWindow *o)
     }
 }
 
-extern int D_00307F2C;
+extern int g_SgFrameCount;
 int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 
 void TOBtlSetWindowLayout(BattleMenuWindow *o)
@@ -269,9 +269,9 @@ int TOOpenBtlWinMain(BattleMenuWindow *o)
 
 int TOWaitBtlWinMain(BattleMenuWindow *o)
 {
-    if (D_00690298 == 1) {
+    if (g_TOBtlMainWinFirstOpen == 1) {
         SndPlayClick(2);
-        D_00690298 = 0;
+        g_TOBtlMainWinFirstOpen = 0;
     }
     _TOBtlGetMainPad(o);
     return 1;
@@ -400,7 +400,7 @@ int TODrawWaitBtlWinLeft(BattleMenuWindow *o)
     TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
-            if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
+            if ((g_SgFrameCount & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
                 x = o->area[0];
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
@@ -427,7 +427,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
 {
     s16 prev;
 
-    if (D_003238D0.trigger & 0x20) {
+    if (toPad.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, o->selectedItems[o->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -447,7 +447,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (D_003238D0.trigger & 0x10) {
+    if (toPad.trigger & 0x10) {
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
@@ -468,7 +468,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         }
         SndPlayClick(3);
     }
-    if (D_003238D0.trigger & 4) {
+    if (toPad.trigger & 4) {
         if (MsGetSaveChrSummon(o->owner) == 0) {
             if (TOBtlSetNextAction(o->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -480,7 +480,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (D_003238D0.trigger & 0x2000) {
+    if (toPad.trigger & 0x2000) {
         if (o->selectionIndex > 0) {
             o->selectedItems[o->selectionIndex] = 0xFF;
             o->selectedRows[o->selectionIndex] = 0xFF;
@@ -499,10 +499,10 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         return;
     }
     prev = o->cursor;
-    if (D_003238D0.repeat & 0x1000) {
+    if (toPad.repeat & 0x1000) {
         o->cursor -= o->cols;
     }
-    if (D_003238D0.repeat & 0x4000) {
+    if (toPad.repeat & 0x4000) {
         o->cursor += o->cols;
     }
     if (o->cursor < 0) {
@@ -570,7 +570,7 @@ int TODrawWaitBtlWinRight(BattleMenuWindow *o)
     TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
-            if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
+            if ((g_SgFrameCount & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
                 x = o->area[0];
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
@@ -597,7 +597,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
 {
     s16 prev;
 
-    if (D_003238D0.trigger & 0x20) {
+    if (toPad.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, o->selectedItems[o->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -617,7 +617,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (D_003238D0.trigger & 0x10) {
+    if (toPad.trigger & 0x10) {
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
@@ -638,7 +638,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         }
         SndPlayClick(3);
     }
-    if (D_003238D0.trigger & 4) {
+    if (toPad.trigger & 4) {
         if (MsGetSaveChrSummon(o->owner) == 0) {
             if (TOBtlSetNextAction(o->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -650,7 +650,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (D_003238D0.trigger & 0x8000) {
+    if (toPad.trigger & 0x8000) {
         if (o->selectionIndex > 0) {
             o->selectedItems[o->selectionIndex] = 0xFF;
             o->selectedRows[o->selectionIndex] = 0xFF;
@@ -669,10 +669,10 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         return;
     }
     prev = o->cursor;
-    if (D_003238D0.repeat & 0x1000) {
+    if (toPad.repeat & 0x1000) {
         o->cursor -= o->cols;
     }
-    if (D_003238D0.repeat & 0x4000) {
+    if (toPad.repeat & 0x4000) {
         o->cursor += o->cols;
     }
     if (o->cursor < 0) {
@@ -750,7 +750,7 @@ int TODrawWaitBtlWinSub(BattleMenuWindow *o)
     TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
-            if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
+            if ((g_SgFrameCount & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
                 x = o->area[0];
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
@@ -1036,7 +1036,7 @@ int TODrawWaitBtlWinPrepare(BattleMenuWindow *o)
     TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
-            if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
+            if ((g_SgFrameCount & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
                 x = o->area[0] - 10;
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;

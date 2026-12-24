@@ -10,22 +10,22 @@ typedef struct {
 } PartPool70;
 
 struct Chr;
-extern struct Chr *D_01B00454;
-extern void *D_01B0045C;
-extern HeapCfg *D_01B00474;
-extern HeapMgr D_01B00478;
-extern Slot80 D_01B004B0;
-extern void *D_01B00A60[2];
-extern ShapeDrawWork D_01B00A70[2];
-extern void *D_01B00AD0[2];
-extern PartPool70 D_01B00AE0[2];
-extern char D_01B02AC8[];
-extern char D_01B02AD8[];
-extern char D_01B02AF0[];
-extern char D_01B02B08[];
+extern struct Chr *g_monster1_chr;
+extern void *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_smoke_part;
+extern void *g_blood_shape_anims[2];
+extern ShapeDrawWork g_blood_draw_works[2];
+extern void *g_blood_particles[2];
+extern PartPool70 g_blood_pools[2];
+extern char g_msg_particle_overflow[];
+extern char g_msg_blood_init[];
+extern char g_msg_blood_close[];
+extern char g_msg_smoke_init[];
 
 
-extern int func_01B01EB0(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
@@ -41,7 +41,7 @@ void sahagin_eaten_spawn_blood_particle(void *a0, void *a1, float *a2, int a3)
 
     p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
-        func_01B01EB0(D_01B02AC8);
+        effect_debug_log(g_msg_particle_overflow);
         return;
     }
     p->remaining = 0x10;
@@ -72,22 +72,22 @@ void sahagin_eaten_blood_init(void)
     int i;
     void *tex = 0;
 
-    func_01B01EB0(D_01B02AD8, D_01B00458);
+    effect_debug_log(g_msg_blood_init, g_effect_frame);
     for (i = 0; i < 2; i++) {
         ShapeDrawWork *sp;
         if (i == 0) {
-            tex = op_oef2_a_get(D_01B0045C, 4, 0);
+            tex = op_oef2_a_get(g_effect_oef2, 4, 0);
         } else if (i == 1) {
-            tex = op_oef2_a_get(D_01B0045C, 4, 1);
+            tex = op_oef2_a_get(g_effect_oef2, 4, 1);
         }
-        D_01B00A60[i] = tex;
-        sp = &D_01B00A70[i];
+        g_blood_shape_anims[i] = tex;
+        sp = &g_blood_draw_works[i];
         memset(sp, 0, 0x30);
         sp->draw.flags = 0x80;
     }
     for (i = 0; i < 2; i++) {
-        anim_particle_pool_init(&D_01B00AE0[i], D_01B00AD0[i], 500);
-        anim_particle_pool_set_forces(&D_01B00AE0[i], 0.0f, 0.0f, 0);
+        anim_particle_pool_init(&g_blood_pools[i], g_blood_particles[i], 500);
+        anim_particle_pool_set_forces(&g_blood_pools[i], 0.0f, 0.0f, 0);
     }
 }
 
@@ -96,65 +96,65 @@ int sahagin_eaten_blood_update(void)
     float pos[4];
     int i;
 
-    Ch_ElemGetPos(D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos(g_monster1_chr, 0x3C, 0, (struct Vec4 *)pos);
     if ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f > 0.0f) {
         for (i = 0; i < 1; i++) {
-            sahagin_eaten_spawn_blood_particle(&D_01B00AE0[0], D_01B00A60[0], pos, 0);
+            sahagin_eaten_spawn_blood_particle(&g_blood_pools[0], g_blood_shape_anims[0], pos, 0);
         }
     }
     if (((float)(rand() & 0x7FFF) / 32767.0f) < 0.25f) {
         for (i = 0; i < 1; i++) {
-            sahagin_eaten_spawn_blood_particle(&D_01B00AE0[1], D_01B00A60[1], pos, 1);
+            sahagin_eaten_spawn_blood_particle(&g_blood_pools[1], g_blood_shape_anims[1], pos, 1);
         }
     }
     for (i = 0; i < 2; i++) {
-        anim_particle_pool_update(&D_01B00AE0[i]);
-        D_01B0046C = anim_particle_pool_draw(&D_01B00AE0[i], &D_01B00A70[i], D_01B0046C, 0.0f);
+        anim_particle_pool_update(&g_blood_pools[i]);
+        g_shape_packet_ptr = anim_particle_pool_draw(&g_blood_pools[i], &g_blood_draw_works[i], g_shape_packet_ptr, 0.0f);
     }
     return 1;
 }
 
 int sahagin_eaten_blood_close(void)
 {
-    func_01B01EB0(D_01B02AF0, D_01B00458);
+    effect_debug_log(g_msg_blood_close, g_effect_frame);
     return 1;
 }
 
 int sahagin_eaten_smoke_init(void)
 {
-    func_01B01EB0(D_01B02B08, D_01B00458);
-    g_PppCurrentHeapMgr = &D_01B00478;
-    _pppStartPart(&D_01B004B0, 0x1000, PARTICLE_PART(D_01B00474->parts, 2), 1);
-    D_01B004B0.pose.position.x = 68.4491501f;
-    D_01B004B0.pose.position.y = -29.7276402f;
-    D_01B004B0.pose.position.z = -169.938049f;
-    D_01B004B0.pose.position.w = 0.0f;
-    D_01B004B0.pose.angles[0] = 0;
-    D_01B004B0.pose.angles[1] = 0x8000;
-    D_01B004B0.pose.angles[2] = 0;
-    D_01B004B0.pose.angles[3] = 0;
-    D_01B004B0.pose.scale[2] = D_01B004B0.pose.scale[1] = D_01B004B0.pose.scale[0] = 0.3125f;
-    D_01B004B0.pose.scale[3] = 1.0f;
+    effect_debug_log(g_msg_smoke_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_smoke_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
+    g_smoke_part.pose.position.x = 68.4491501f;
+    g_smoke_part.pose.position.y = -29.7276402f;
+    g_smoke_part.pose.position.z = -169.938049f;
+    g_smoke_part.pose.position.w = 0.0f;
+    g_smoke_part.pose.angles[0] = 0;
+    g_smoke_part.pose.angles[1] = 0x8000;
+    g_smoke_part.pose.angles[2] = 0;
+    g_smoke_part.pose.angles[3] = 0;
+    g_smoke_part.pose.scale[2] = g_smoke_part.pose.scale[1] = g_smoke_part.pose.scale[0] = 0.3125f;
+    g_smoke_part.pose.scale[3] = 1.0f;
     return 1;
 }
 
 int sahagin_eaten_smoke_update(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00478;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    pppSetMatrix(&D_01B004B0);
+    pppSetMatrix(&g_smoke_part);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00478;
-    if (_pppRunPart(&D_01B004B0, PARTICLE_STEP_CALLBACKS) != 0) {
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_smoke_part, PARTICLE_STEP_CALLBACKS) != 0) {
         if (AtelGetEffectFlag(1) != 0) {
             return 0;
         }
-        g_PppCurrentHeapMgr = &D_01B00478;
-        _pppAllFreePObject(&D_01B004B0);
-        g_PppCurrentHeapMgr = &D_01B00478;
-        _pppStartPart(&D_01B004B0, 0x1000, PARTICLE_PART(D_01B00474->parts, 2), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_smoke_part);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(&g_smoke_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
     }
     return 1;
 }

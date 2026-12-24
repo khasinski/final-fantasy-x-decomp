@@ -2,10 +2,10 @@
 #define OVL_09644_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09644. */
-extern int D_01B08940;
-extern unsigned char D_01B08948[];
-extern void *D_01B0898C;
-extern void *D_01B08A94;
+extern int g_effect_id;
+extern unsigned char g_particle_mgr[];
+extern void *g_ppp_packet_buf;
+extern void *g_shape_packet_buf;
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_visible(int, int);
 extern void effect_task_free(void *);

@@ -22,11 +22,11 @@ typedef struct {
     void *p20;
 } Ovl09432B;
 
-extern u8 D_01B00B50;
+extern u8 g_task_tag;
 
 extern void ego_spark_shower_task(void *);
-extern void func_01B06A58(void *);
-extern void func_01B06B38(void *);
+extern void EgoChr_check_motion_thunk(void *);
+extern void EgoChr_play_motion_thunk(void *);
 
 void ego_spark_shower_start(Ovl09432A *a0, void *a1) {
     struct {
@@ -41,7 +41,7 @@ void ego_spark_shower_start(Ovl09432A *a0, void *a1) {
     arg.p08 = a0;
     EgoTask_init(&arg);
 
-    arg.p00 = &D_01B00B50;
+    arg.p00 = &g_task_tag;
     arg.p04 = a0;
     EgoTaskTag_push_back(&arg);
 
@@ -74,12 +74,12 @@ void ego_actor_motion_wait_task(Ovl09432Ctx *a0) {
     switch (s->state18) {
     case 0:
         arg0.p00 = s->p20;
-        func_01B06A58(&arg0);
+        EgoChr_check_motion_thunk(&arg0);
         if (arg0.res != 0) {
             void **q = (void **)&arg10;
             arg10.p00 = s->p20;
             q[1] = (void *)0x108E101B;
-            func_01B06B38(q);
+            EgoChr_play_motion_thunk(q);
             s->timer1C = 240;
             s->state18 = 10;
         }
@@ -89,7 +89,7 @@ void ego_actor_motion_wait_task(Ovl09432Ctx *a0) {
             tmp20 = a0->p00;
             EgoListItm_unlink(&tmp20);
             tmp24 = a0->p00;
-            func_01B0E6E8(&tmp24);
+            EgoTask_free(&tmp24);
             s->state18 = 20000;
         }
         break;
@@ -109,13 +109,13 @@ void ego_actor_motion_start(Ovl09432B *a0, void *a1) {
     arg.p08 = a0;
     EgoTask_init(&arg);
 
-    arg.p00 = &D_01B00B50;
+    arg.p00 = &g_task_tag;
     arg.p04 = a0;
     EgoTaskTag_push_back(&arg);
 
     arg.p00 = a1;
     arg.p04 = (void *)0x108E101A;
-    func_01B06B38(&arg);
+    EgoChr_play_motion_thunk(&arg);
 
     a0->p20 = a1;
     a0->state18 = 0;

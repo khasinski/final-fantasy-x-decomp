@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern int D_01B0A608;
+extern int g_limit_mode;
 
 int blitz_ace_is_kick_timed_miss(void)
 {
-    return D_01B0A608 == 0;
+    return g_limit_mode == 0;
 }

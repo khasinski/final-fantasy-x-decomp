@@ -1,4 +1,4 @@
-int func_01B018E0(void)
+int effect_callback3c_stub(void)
 {
     return 0;
 }

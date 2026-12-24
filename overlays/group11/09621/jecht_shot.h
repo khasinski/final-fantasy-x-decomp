@@ -171,24 +171,24 @@ typedef char MeteorLayout[sizeof(DebrisPiece) == 0xF0 && offsetof(Meteor, pieces
 #endif
 
 extern struct Oef2Hdr *D_01B00708;
-extern struct Oef2Hdr *D_01B0070C;
+extern struct Oef2Hdr *g_tex_se_oef2;
 extern int D_01B007BC;
 extern int D_01B007C0;
 extern u8 D_01B007C8[];
 extern EgoFloat4 D_01B00900;
-extern EgoVec D_01B008E0;
+extern EgoVec g_root_pos;
 extern EgoVec D_01B00910;
 extern EgoIVec D_01B00940;
-extern EgoStdMat D_01B00970;
-extern EgoNode D_01B00BB0;
-extern EgoNode D_01B00BD0;
-extern EgoNode D_01B00BF0;
-extern BlurNode D_01B00C60;
-extern u8 D_01B00CE0;                   /* visit mark of this frame */
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_precam_scene_root;
+extern EgoNode g_effect_root;
+extern BlurNode g_screen_blur;
+extern u8 g_ego_visit_mark;                   /* visit mark of this frame */
 extern EgoFloat4 D_01B00CF0;
 extern EgoFloat4 D_01B00D10;             /* position of the camera */
-extern struct HeapMgr D_01B17E88;
-extern EgoPartRes *D_01B17EB4;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern void sceVu0AddVector(void *, void *, void *);
 extern void sceVu0SubVector(void *, void *, void *);

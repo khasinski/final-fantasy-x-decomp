@@ -3,27 +3,27 @@
 #include "ovl_resident.h"
 extern int D_01B00534;
 extern int D_01B00538;
-extern int D_01B0053C;
-extern void *D_01B00544;
-extern void *D_01B00548;
-extern void *D_01B0054C;
-extern int D_01B00554;
-extern u8 D_01B00560;
-extern int D_01B00850;
-extern u8 D_01B00878;
-extern char D_01B02BA8[];
+extern int g_motion_ready;
+extern void *g_ppp_packet_buf;
+extern void *g_anim_particle_packet_buf;
+extern void *g_anim_particle_packet_ptr;
+extern int g_effect_id;
+extern u8 g_particle_heap_mgr;
+extern int g_effect_frame;
+extern u8 g_tt_scene;
+extern char g_msg_effect_terminate_time[];
 
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
-extern int func_01B01E48(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00534
 #define SHARED_S2 D_01B00538
-#define SHARED_S3 D_01B00554
-#define SHARED_S4 D_01B0053C
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"
 #include "ovl_globals.h"
 #undef SHARED_FN
@@ -34,23 +34,23 @@ extern int timed_effect_ring_end(void *);
 
 int shield_break_effect_update(void)
 {
-    if (D_01B0053C == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = &D_01B00560;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00544;
-    D_01B0054C = D_01B00548;
+    g_pppPacketPtr = g_ppp_packet_buf;
+    g_anim_particle_packet_ptr = g_anim_particle_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        timed_effect_ring_update(&D_01B00878);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end(&D_01B00878);
-        func_01B01E48(D_01B02BA8, D_01B00850);
-        MsEffectTerminate(D_01B00554);
+        timed_effect_ring_end(&g_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B00850++;
+    g_effect_frame++;
     return 1;
 }

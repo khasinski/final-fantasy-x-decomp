@@ -3,7 +3,7 @@
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
-extern ShapeDrawParams D_01B01240;
+extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
@@ -26,7 +26,7 @@ void seeded_trail_draw(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
     float acc;
 
     effect_copy_screen_camera_mtx(m1, m2);
-    draw = &D_01B01240;
+    draw = &g_shape_draw_work;
     draw->matrix = mat0;
     draw->secondMatrix = 0;
 

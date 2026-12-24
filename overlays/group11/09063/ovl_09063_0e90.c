@@ -14,14 +14,14 @@ typedef struct {
     u8 pad4DC[0x14];
 } Ovl09063Obj;
 
-extern Ovl09063Obj *g_ptr_6008;
+extern Ovl09063Obj *g_coins;
 
 void particle_step_euler_angles_cb(Ovl09063Obj *obj)
 {
     Ovl09063Obj *p;
     float a;
 
-    p = &g_ptr_6008[obj->idx];
+    p = &g_coins[obj->idx];
     a = obj->fC0 + p->f4D0;
     if (a > 3.1415927f) {
         a -= 6.2831855f;

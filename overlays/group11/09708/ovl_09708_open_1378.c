@@ -2,13 +2,13 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern int D_01B00C30;
-extern int D_01B00C34;
-extern int D_01B00C38;
+extern int g_effect_frame;
+extern int g_tidus_chr;
+extern int g_yuna_chr;
 extern float D_01B0063C;
 extern float D_01B00640;
-extern HeapCfg *D_01B00670;
-extern HeapMgr D_01B00678;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
 extern Slot80 D_01B00930[];
 extern char D_01B02820[];
 
@@ -19,14 +19,14 @@ extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
 extern void lake_build_surface_mtx_bone3(void *, int, float, float);
-extern int func_01B02430(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 #define SHARED_FN lake_ripple_light_init
-#define SHARED_S1 func_01B02430
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B02820
-#define SHARED_S3 D_01B00C30
-#define SHARED_S4 D_01B00678
-#define SHARED_S5 D_01B00670
+#define SHARED_S3 g_effect_frame
+#define SHARED_S4 g_particle_heap_mgr
+#define SHARED_S5 g_particle_cfg
 #include "shared/func_01B01378_09708.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -38,12 +38,12 @@ extern int func_01B02430(char *, ...);
 #define SHARED_FN lake_ripple_light_update
 #define SHARED_S1 D_01B00930
 #define SHARED_S2 lake_build_surface_mtx_bone3
-#define SHARED_S3 D_01B00C34
+#define SHARED_S3 g_tidus_chr
 #define SHARED_S4 D_01B0063C
-#define SHARED_S5 D_01B00C38
+#define SHARED_S5 g_yuna_chr
 #define SHARED_S6 D_01B00640
-#define SHARED_S7 D_01B00678
-#define SHARED_S8 D_01B00670
+#define SHARED_S7 g_particle_heap_mgr
+#define SHARED_S8 g_particle_cfg
 #include "shared/func_01B01428_09708.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

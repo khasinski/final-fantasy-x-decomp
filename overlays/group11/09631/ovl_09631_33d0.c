@@ -28,19 +28,19 @@ void dark_bahamut_summon_landing_impact_start(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    s0 = D_01B0A1E0;
+    s0 = g_scene_work;
     s2 = s0 + 0x260;
     s3 = s0 + 0xA60;
-    particle_mgr_free(D_01B0A0B8, s0 + 0x720);
-    particle_mgr_free(D_01B0A0B8, s0 + 0x850);
+    particle_mgr_free(g_particle_mgr, s0 + 0x720);
+    particle_mgr_free(g_particle_mgr, s0 + 0x850);
     *(float *)(s0 + 0xA44) = *(float *)(s0 + 0x3148);
     *(float *)(s0 + 0xA54) = *(float *)(s0 + 0xA64);
     effect_target_make_scale_rot_mtx(-1, s0 + 0x980, s0 + 0xA40);
-    particle_mgr_start(D_01B0A0B8, s2, 2, 0x15, 0, 0, 0.15f);
+    particle_mgr_start(g_particle_mgr, s2, 2, 0x15, 0, 0, 0.15f);
     copy_vec(s0 + 0x330, s3);
     *(float *)(s2 + 0xC4) = *(float *)(s0 + 0x3148);
     *(float *)(s2 + 0xD4) = *(float *)(s0 + 0xA54) - 120.0f;
-    particle_mgr_start(D_01B0A0B8, s0, 0, 0x3A, 0, 0, 0.22500001f);
+    particle_mgr_start(g_particle_mgr, s0, 0, 0x3A, 0, 0, 0.22500001f);
     copy_vec(s0 + 0xD0, s3);
     *(float *)(s0 + 0xC4) = *(float *)(s0 + 0x3148);
     *(float *)(s0 + 0xD4) -= 1.0f;

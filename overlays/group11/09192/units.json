@@ -17,7 +17,7 @@
       "D_01B0A648": "0x01B0A648",
       "D_01B0A678": "0x01B0A678",
       "D_01B0A790": "0x01B0A790",
-      "D_01B00740": "0x01B00740",
+      "g_part_pointers": "0x01B00740",
       "D_01C09430": "0x01C09430",
       "D_01B0D040": "0x01B0D040",
       "D_01B006E8": "0x01B006E8"
@@ -35,7 +35,7 @@
     "discovered_code_bytes": 124,
     "syms": {
       "D_00704014": "0x00704014",
-      "D_0054D5EC": "0x0054D5EC",
+      "g_OpusOverlayPool": "0x0054D5EC",
       "D_00764990": "0x00764990",
       "MsGetEff2Chr": "0x001CE048",
       "MsGetChrBtlDir": "0x001B6EA8",

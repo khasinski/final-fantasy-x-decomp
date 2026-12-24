@@ -13,7 +13,7 @@ void sceCdDelayThread(u16 ms)
     sema.initCount = 0;
     sema.option = 0;
     id = CreateSema(&sema);
-    SetAlarm(ms, func_002E06A8, id);
+    SetAlarm(ms, cdDelayThreadAlarm, id);
     WaitSema(id);
     DeleteSema(id);
 }

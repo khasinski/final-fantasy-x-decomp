@@ -9,12 +9,12 @@ double fptodp(float f);
 double sqrt(double d);
 float dptofp(double d);
 
-int func_01B00EB8(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B00EC0(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }
@@ -23,16 +23,16 @@ int func_01B00EC0(void)
 #include "shared/func_01B00F60_09528.inc.c"
 #undef SHARED_FN
 
-int func_01B00F88(char *fmt, ...)
+int effect_debug_log(char *fmt, ...)
 {
     return 0;
 }
 
-void func_01B00FB8(char *fmt, ...)
+void effect_debug_error(char *fmt, ...)
 {
 }
 
-int func_01B00FE0(char *fmt, ...)
+int effect_debug_screen_print(char *fmt, ...)
 {
     return 0;
 }
@@ -45,14 +45,14 @@ void func_01B01018(void)
 {
 }
 
-void func_01B01020(int a, int b)
+void effect_debug_screen_locate(int a, int b)
 {
 }
 
 #define SHARED_FN timed_effect_ring_init
-#define SHARED_S1 func_01B00F88
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B01360
-#define SHARED_S3 func_01B00FB8
+#define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -65,7 +65,7 @@ int timed_effect_ring_update(TtRing *r)
 }
 
 #define SHARED_FN timed_effect_ring_end_quiet
-#define SHARED_S1 func_01B00FB8
+#define SHARED_S1 effect_debug_error
 #define SHARED_S2 D_01B01370
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN

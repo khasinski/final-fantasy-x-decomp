@@ -10,8 +10,8 @@ typedef struct {
 
 #include "../../types/Ovl09494Work_09437.h"
 
-extern u8 D_01B0A228[];
-extern Ovl09494Work_09437 *D_01B0A310;
+extern u8 g_particle_mgr[];
+extern Ovl09494Work_09437 *g_scene_work;
 
 extern void *effect_target_get_handle(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -24,23 +24,23 @@ extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void blitz_ace_afterimage_start(void)
 {
-    Ovl09494Work_09437 *w = D_01B0A310;
+    Ovl09494Work_09437 *w = g_scene_work;
     w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void blitz_ace_afterimage_fade(void)
 {
-    Ovl09494Work_09437 *w = D_01B0A310;
+    Ovl09494Work_09437 *w = g_scene_work;
     op_et_weapon_afterimage_fade(w->w1F14);
     w->w1F14 = -1;
 }
 
 void blitz_ace_uw_dash_start(void)
 {
-    Ovl09494Work_09437 *w = D_01B0A310;
+    Ovl09494Work_09437 *w = g_scene_work;
     Sub260 *s = &w->s260;
 
-    particle_mgr_start(D_01B0A228, s, 2, 0, 0, 0, 0.0149999997f);
+    particle_mgr_start(g_particle_mgr, s, 2, 0, 0, 0, 0.0149999997f);
     copy_vec(&s->vD0, &w->v1C10);
     s->fC4 = w->f1F10;
     s->vD0.y -= 0.5f;
@@ -57,7 +57,7 @@ void blitz_ace_uw_dash_start(void)
 
 void blitz_ace_uw_approach_target(void)
 {
-    Ovl09494Work_09437 *w = D_01B0A310;
+    Ovl09494Work_09437 *w = g_scene_work;
     Vec4 rot;
     Vec4 off;
 

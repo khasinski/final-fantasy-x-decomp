@@ -2,10 +2,10 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern u32 g_tbl_0770[];
+extern u32 g_footstep_bones[];
 
 extern void ribbon_trail_draw(Ribbon *, RibbonVector *, RibbonVector *);
-extern void g_fn_4398(DelayedRibbon *);
+extern void zanmato_ribbon_init(DelayedRibbon *);
 extern void *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 extern u8 *particle_obj_pool_alloc(void);
@@ -39,7 +39,7 @@ void zanmato_blade_ribbon_task(void *a0)
 
 void zanmato_blade_ribbon_start(void)
 {
-    g_fn_4398((DelayedRibbon *)(g_state_db20 + 0x1350));
+    zanmato_ribbon_init((DelayedRibbon *)(g_state_db20 + 0x1350));
     effect_task_enqueue(effect_task_alloc(zanmato_blade_ribbon_task));
 }
 
@@ -50,8 +50,8 @@ void zanmato_footstep_dust_cb(void *a0, int a1)
         u8 *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
-            particle_mgr_start(g_sym_d9d8, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
-            effect_target_get_bone_pos(-1, g_tbl_0770[a1], 0, obj + 0xD0);
+            particle_mgr_start(g_particle_mgr, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
+            effect_target_get_bone_pos(-1, g_footstep_bones[a1], 0, obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
             *(float *)(obj + 0xD4) = effect_target_get_ground_y(-1);
         }
@@ -77,7 +77,7 @@ void zanmato_blade_drag_spark_cb(u8 *a0)
         u8 *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
-            particle_mgr_start(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
+            particle_mgr_start(g_particle_mgr, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
             zanmato_get_blade_tip_pos(obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
             *(float *)(obj + 0xD4) = effect_target_get_ground_y(-1);

@@ -26,7 +26,7 @@ typedef struct {
     u8 b126;
 } Ovl09715Ctx;
 
-extern Ovl09715Ctx g_ovl_ctx;
+extern Ovl09715Ctx g_screen_overlay_particle;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
@@ -62,19 +62,19 @@ void screen_overlay_start_flash_cb(void)
     Ovl09715Ctx *ctx;
 
     Sg_FadeInW(1);
-    ctx = &g_ovl_ctx;
+    ctx = &g_screen_overlay_particle;
     particle_mgr_start(g_ovl_mgr, ctx, 0, 30, 0.003f, 0, 0);
     ctx->fn104 = (void *)screen_overlay_sync_cam_cb;
     ctx->b126 = 2;
-    g_ovl_w6a14 = op_func_after_ot3d_set(screen_overlay_draw_white_flash_cb, 0, 0, 0);
+    g_white_flash_draw_hook_id = op_func_after_ot3d_set(screen_overlay_draw_white_flash_cb, 0, 0, 0);
 }
 
 void screen_overlay_wait_end_cb(EffectScript *scr)
 {
-    if (g_ovl_w6a18 == 1) {
+    if (g_end_requested == 1) {
         particle_mgr_free_all(g_ovl_mgr);
-        op_func_after_ot3d_free(g_ovl_w6a14);
-        g_ovl_w6a14 = -1;
+        op_func_after_ot3d_free(g_white_flash_draw_hook_id);
+        g_white_flash_draw_hook_id = -1;
         scr->state = EFFECT_SCRIPT_RUNNING;
     }
 }

@@ -23,7 +23,7 @@ typedef struct {
     s8 unk146;
 } Unk9008;
 
-extern s32 D_01B10074;
+extern s32 g_effect_camera_id;
 
 extern void MsCameraSetRect(s32, s32, void *);
 extern void MsCameraSetRoll(s32, float);
@@ -59,7 +59,7 @@ void effect_camera_update_gated(Unk9008 *arg0) {
             sceVu0ApplyMatrix(&v0, arg0, &arg0->unk50);
             sceVu0ApplyMatrix(&v1, arg0, &arg0->unk60);
         }
-        p = D_01B10074;
+        p = g_effect_camera_id;
         MsCameraSetRect(p, 1, &v0);
         MsCameraSetRect(p, 0, &v1);
         MsCameraSetRoll(p, arg0->unk48);

@@ -9,8 +9,8 @@ extern float vec3_distance(float *, void *);
 void tornado_targets_lift_start(void) {
     float v0[4];
     float v1[4];
-    SceneWork_09441 *base = D_01B093A8;
-    s32 count = D_01B007C4;
+    SceneWork_09441 *base = g_scene;
+    s32 count = g_target_count;
     TargetMotion_09441 *p = base->motion;
     s32 i;
     P8Task *t;
