@@ -21,7 +21,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
     float yaw_rot[4];
     float offset[4];
     Scene9688 *g = g_scene;
-    BurstGroup *group = &g->attack;
+    BounceGroup *group = &g->attack;
     TrailFlight *ent;
     s32 target;
     s32 frames;
@@ -86,7 +86,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
 
 void reels_attack_wait_done(EffectScript *script)
 {
-    BurstGroup *group = &g_scene->attack;
+    BounceGroup *group = &g_scene->attack;
     if (group->count == group->completed) {
         group->finished = 1;
         script->state = EFFECT_SCRIPT_RUNNING;

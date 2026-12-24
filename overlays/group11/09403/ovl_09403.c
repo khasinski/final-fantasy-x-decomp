@@ -14,8 +14,8 @@ extern u8 g_effect_oef2_packet[8];
 extern int g_emit_steps_left; /* remaining ring steps */
 extern int g_emit_steps_total; /* ring step total */
 
-void rcefScreenShakeStart(int a0, int a1, int a2, int a3, float f12);
-void rcefBlurStart(int a0, int a1, int a2);
+void rcefScreenShakeStart(int mode, int duration, int amplitude, int randomRange, float phaseStep);
+void rcefBlurStart(int mode, int intensity, int duration);
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void body_splash_seq_leap_start(W3Task *t);

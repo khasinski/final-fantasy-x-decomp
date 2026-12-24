@@ -136,7 +136,7 @@ void reels_attack_ball_drift_task_underwater(P8Task *task)
 {
     float previous[4];
     TrailFlight *item = task->arg.work;
-    BurstGroup *group = &g_scene->attack;
+    BounceGroup *group = &g_scene->attack;
     s32 alpha;
 
     if (item->remaining > 0) {
@@ -169,7 +169,7 @@ void reels_attack_ball_return_task_underwater(P8Task *task)
 {
     float position[4];
     TrailFlight *item = task->arg.work;
-    BurstGroup *group = &g_scene->attack;
+    BounceGroup *group = &g_scene->attack;
     float t;
     float passed;
     s32 i;
@@ -213,7 +213,7 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
     float origin[4];
     TrailFlight *item = task->arg.work;
     Scene9688 *scene = g_scene;
-    BurstGroup *group = &scene->attack;
+    BounceGroup *group = &scene->attack;
     float t;
     float passed;
     s32 i;
@@ -287,7 +287,7 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
 void reels_attack_volley_init_selected(void)
 {
     Scene9688 *scene = g_scene;
-    BurstGroup *group = &scene->attack;
+    BounceGroup *group = &scene->attack;
 
     if (group->mode == 1) {
         effect_caster_weapon_hide();

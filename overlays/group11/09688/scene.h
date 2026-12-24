@@ -7,18 +7,13 @@
 #include "trail_flight.h"
 
 typedef struct {
-    TrailFlight items[16];
-    s32 delay, next, mode, count, completed, finished;
-} BurstGroup;
-
-typedef struct {
     P8PObj items[39];
     float origin[4];
     ColorTrack flash;
     u8 pad2F00[0x80];
     TrailGroup elem;     /* 0x2F80 */
     TrailVolley status;  /* 0x5B00 */
-    BurstGroup attack;   /* 0x8420 */
+    BounceGroup attack;  /* 0x8420 */
     TrailBurst aurochs;  /* 0xD640 */
     float heading;     /* 0xEAD0 */
     FlightSlot slots[4];
