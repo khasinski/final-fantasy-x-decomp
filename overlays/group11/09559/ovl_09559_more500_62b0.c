@@ -1,6 +1,4 @@
-#include "scene_objects.h"
-
-extern SceneSlot80 g_sprite_pool[256];
+#include "scene.h"
 
 SceneSlot80 *scene_slot80_pool_alloc(void)
 {

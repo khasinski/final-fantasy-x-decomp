@@ -1,20 +1,10 @@
 #include "shape_draw.h"
 #include "transform_point.h"
+#include "scene.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    float points[4][4];
-    float tangents[4][4];
-    void *shape;
-    u8 segments, samples, mode, pad87;
-    s16 frame, duration;
-    u32 color, colorStep;
-    float scale, scaleStep, scaleAccel, spacing;
-    u8 padA4[12];
-} Curve;
 
-extern Curve g_curve_pool[32];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern void op_spline_xyz(void *dst, float t, void *points, void *tangents, int count);
 extern void *op_shape_draw(void *, ShapeDraw *);
@@ -32,7 +22,7 @@ void scene_curve_pool_draw(void)
     sceVu0UnitMatrix(model);
 
     for (i = 0; i < 32; i++) {
-        Curve *curve = &g_curve_pool[i];
+        SceneCurve *curve = &g_curve_pool[i];
 
         if (curve->shape) {
             float t, scale, step, accel;

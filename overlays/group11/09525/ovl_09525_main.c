@@ -1,4 +1,6 @@
+#include "ffx/types.h"
 #include "oef_overlay.h"
+#include "debris.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
@@ -26,17 +28,10 @@ extern OefPartObj g_flag7_part11;
 extern OefPartObj g_flag10_part;
 extern OefPartObj g_flag11_part;
 extern struct HeapMgr g_particle_heap_mgr;
-/* DEBT(TYPE): this controller still reads the part table as raw words. */
-typedef struct {
-    u8 pad00[0x10];
-    u32 **pdt;
-    u8 pad14[0xC];
-} Scene9525Config;
-extern Scene9525Config g_particle_cfg_data;
-struct PppMngFull;
-void _pppStartPart(struct PppMngFull *slot, int mode, u32 *part, int flags);
-void _pppInitData(Scene9525Config *cfg, void *ops);
-void pppInitEnv(struct HeapMgr *heap, Scene9525Config *cfg, void *buf, int size);
+extern HeapCfg g_particle_cfg_data;
+void _pppStartPart(OefPartObj *slot, int mode, struct PppPdt *part, int flags);
+void _pppInitData(HeapCfg *cfg, void *ops);
+void pppInitEnv(struct HeapMgr *heap, HeapCfg *cfg, void *buf, int size);
 extern u8 g_particle_heap_mem[];
 extern u8 g_ppp_packet_mem[];
 
@@ -44,11 +39,7 @@ void _pppAllFreePObject(void *part);
 void yiRenderEnable(int flags);
 void yiRenderDisable(int flags);
 void op_spline_xyz_table(float *curve, float *points, int count);
-/* DEBT(ORDER): t travels in $f12 wherever it sits in the list; declaring it second gives
-   the original argument evaluation order (mov.s before the pointer setup). */
 void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
-void salvage_sin_debris_emit(void *model, int count, float bias, float scale);
-void salvage_sin_debris_update_draw(void);
 void particle_slot_start_transform(OefPartObj *o, int id, float x, float y, float z, float rx, float ry, float rz,
                    float sx, float sy, float sz);
 void particle_slot_update_active(OefPartObj *o);
@@ -84,7 +75,7 @@ int salvage_sin_update(void)
         g_pppUpdatePaused = 0;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    EE_PROTO(int (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_mem;
 
     if (AtelGetEffectFlag(10) != 0) {
@@ -223,7 +214,7 @@ int salvage_sin_update(void)
             }
             op_spline_xyz_table(g_flag3_path_table, g_flag3_path_points, 4);
             g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppStartPart((struct PppMngFull *)&g_flag3_path_part, 0x1000, (u32 *)g_particle_cfg_data.pdt[14], 1);
+            _pppStartPart(&g_flag3_path_part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 14), 1);
             g_flag3_path_part.enabled = 1;
             g_flag3_started = 1;
             g_flag3_path_part.scale[2] = 0.360000014f;
@@ -305,7 +296,7 @@ int salvage_sin_update(void)
             g_flag1_started = 1;
             op_spline_xyz_table(g_flag1_path_table, g_flag1_path_points, 4);
             g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-            _pppStartPart((struct PppMngFull *)&g_flag1_path_part, 0x1000, (u32 *)g_particle_cfg_data.pdt[14], 1);
+            _pppStartPart(&g_flag1_path_part, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, 14), 1);
             g_flag1_path_part.enabled = 1;
             g_flag1_path_part.scale[2] = 0.540000021f;
             g_flag1_path_part.scale[1] = 0.540000021f;
