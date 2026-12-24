@@ -1,32 +1,11 @@
-#include "p6_overlay.h"
+#include "energy_ray_short.h"
 
 extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
 
-typedef struct {
-    EgoNode node;
-    u8 pad1C[0x14];
-    void *p30;
-    void *p34;
-    int w38;
-    int w3C;
-    int w40;
-    u8 pad44[0x0C];
-    u8 b50;
-    u8 b51;
-    u8 b52;
-} Obj8028;
-
-typedef struct {
-    Obj8028 *obj;
-    EgoNode *parent;
-    void *p08;
-    void *p0C;
-} Arg8028;
-
-void EgoLookAng_init(Arg8028 *a)
+void EgoLookAng_init(EgoLookAngInit *a)
 {
-    Obj8028 *o = a->obj;
-    EgoNode *p = a->parent;
+    EgoLookAng *o = a->look;
+    EgoNode *p = &a->rotation->node;
 
     o->node.mark = 0xFF;
     o->node.last = &o->node;
@@ -44,13 +23,13 @@ void EgoLookAng_init(Arg8028 *a)
         p->last = &o->node;
         p->count++;
     }
-    o->p30 = a->p08;
-    o->w3C = 0;
-    o->w40 = 0;
-    o->p34 = a->p0C;
-    o->b52 = 0;
-    o->b50 = 0;
-    o->b51 = 0;
-    o->w38 = 0;
-    a->obj->node.klass = &g_ego_look_ang_class;
+    o->to = a->to;
+    o->offset[1] = 0;
+    o->offset[2] = 0;
+    o->from = a->from;
+    o->flags[2] = 0;
+    o->flags[0] = 0;
+    o->flags[1] = 0;
+    o->offset[0] = 0;
+    a->look->node.klass = &g_ego_look_ang_class;
 }
