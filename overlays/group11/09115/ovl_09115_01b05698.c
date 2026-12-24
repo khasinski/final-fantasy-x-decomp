@@ -251,6 +251,7 @@ again:
         /* fall through */
     case 10: /* Spawn three more follower pairs as the lead follower advances. */
         if (g_orbit_stream_positions[0][0].progress - work->previousProgress >= work->scale * 0.05f) {
+            OrbitNode *orbit = &g_orbit_circle;
             /* DEBT(REG): keep g_effect_root in $18 (s2) across both p6_11798 calls in case 10. */
             register void *pAA8 __asm__("$18");
             work->scale *= 0.9f;
@@ -279,11 +280,7 @@ again:
                 o30->v.z = 1.0f;
                 o30->v.w = work->scale * 0.12f;
 
-                {
-                    /* DEBT(REG): keep &g_orbit_circle in $5 (a1) for pair 1 attach without shifting o40/oE7 regs. */
-                    register OrbitNode *b1 __asm__("$5") = &g_orbit_circle;
-                    p6_7fb0(o40, &g_scene_root, b1);
-                }
+                p6_7fb0(o40, &g_scene_root, orbit);
                 o40->step = g_orbit_stream_positions[0][0].step;
                 o40->multiplier = g_orbit_stream_positions[0][0].multiplier;
 
@@ -306,7 +303,7 @@ again:
                 o30->v.z = 1.0f;
                 o30->v.w = work->scale * 0.12f;
 
-                p6_7fb0(o40, &g_scene_root, &g_orbit_circle);
+                p6_7fb0(o40, &g_scene_root, orbit);
                 o40->step = f1->step;
                 o40->multiplier = f1->multiplier;
 
