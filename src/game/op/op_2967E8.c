@@ -2188,15 +2188,7 @@ found:
     if (key >= 0x1B00000 && key <= 0x1F00000) {
         int h = e->key;
         opus_free_eff_status(h);
-        {
-            /* DEBT(ORDER)/DEBT(FAKE): the original loads the arguments as `lui a0; move a2; move a1; jal; addiu a0,%lo`
-             * (the %lo add in the delay slot).  The empty asm statement emits no instruction: it ties the third
-             * argument to a 64-bit copy of `e` and names the format string as a memory operand, which only changes
-             * the scheduler's ranking of the argument moves against the %lo add. */
-            long e2 = (sptr)e;
-            __asm__("" : "+r"(e2) : "m"(_oeas_g_OpuEndAllOvlTerminateFmt[0]));
-            DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e2);
-        }
+        DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e);
         MsEffectTerminate(h);
     }
 }

@@ -427,14 +427,12 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
     int h = bh << 4;
     int x = env->xyoffset.words[0];
     int y = env->xyoffset.words[1];
-    u_long128 texel;
     u_long128 stq;
 
     test = (u16)test;
-    texel = op_tex0_texel_to_stq(tex->header.tex0, texelX, texelY);
+    stq = op_tex0_texel_to_stq(tex->header.tex0, texelX, texelY);
     p->gif.tag = 0xC02B400000000001;
     p->gif.registers = 0x42412EEEEEEE;
-    stq = texel;
     p->frame.data = (u64)(base / 32) | ((u64)(w / 64) << 16);
     p->frame.reg = 0x4C;
     p->scissor.data = ((u64)(w - 1) << 16) | ((u64)(h - 1) << 48);
@@ -457,16 +455,11 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
         p->tex0.data = tex0;
     }
     {
-        u_long128 rgba;
         /* DEBT(REG): Expand the color in v0 before packing it. */
-        register int ci __asm__("$2");
+        register int ci __asm__("$2") = color;
 
-        ci = color;
-        MMI_EXPAND_U8X4(rgba, ci);
-        p->rgba = rgba;
+        MMI_EXPAND_U8X4_SQ(p, 0xA0, ci);
     }
-    /* DEBT(ORDER): Store the color before the coordinates. */
-    __asm__("");
     p->xyz0.x = x;
     p->xyz0.y = y;
     p->xyz0.z = 0xFFFFFFFE;
