@@ -12,10 +12,10 @@
 #define OPEN_RING_BONE 0x4A
 #define OPEN_RING_USE_POS_P
 #define OPEN_RING_CUSTOM_STEP
-#define OPEN_RING_EXTRA_DECL void aqua_breath_sweep_back_seq(W3Task *t);
+#define OPEN_RING_EXTRA_DECL void aqua_breath_sweep_back_seq(W3Task *task);
 #include "../../open_ring_spawn.inc.c"
 
-void aqua_breath_sweep_out_seq(W3Task *t)
+void aqua_breath_sweep_out_seq(W3Task *task)
 {
     float pos[4];
     float vel[4];
@@ -50,11 +50,11 @@ void aqua_breath_sweep_out_seq(W3Task *t)
     g_breath_frame++;
     if (g_breath_frame >= 26) {
         g_breath_frame = 0;
-        rcefTaskSetSeq(t, aqua_breath_sweep_back_seq);
+        rcefTaskSetSeq(task, aqua_breath_sweep_back_seq);
     }
 }
 
-void aqua_breath_sweep_back_seq(W3Task *t)
+void aqua_breath_sweep_back_seq(W3Task *task)
 {
     float pos[4];
     float vel[4];
@@ -89,6 +89,6 @@ void aqua_breath_sweep_back_seq(W3Task *t)
     }
     g_breath_frame++;
     if (g_breath_frame >= 51) {
-        t->flags |= 4;
+        task->flags |= RCEF_TASK_END;
     }
 }

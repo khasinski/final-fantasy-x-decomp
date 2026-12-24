@@ -9,24 +9,24 @@ extern RcefObj *g_shell_obj;
 extern s32 g_smoke_trail_frames_left;
 extern u8 g_effect_oef2_packet[];
 
-void rcefTaskWaitAnimeEndSeq(W3Task *t);
+void rcefTaskWaitAnimeEndSeq(W3Task *task);
 
-extern void mortar_seq_init_wait_cue(W3Task *t);
-extern void rcef_seq_task_finish(W3Task *t);
-void mortar_smoke_puff_anime_task(W3Task *t);
+extern void mortar_seq_init_wait_cue(W3Task *task);
+extern void rcef_seq_task_finish(W3Task *task);
+void mortar_smoke_puff_anime_task(W3Task *task);
 
-void mortar_smoke_trail_emitter_task(W3Task *t)
+void mortar_smoke_trail_emitter_task(W3Task *task)
 {
     if (--g_smoke_trail_frames_left >= 0) {
         rcefMainCreateTask(&g_RcefMainCtx, mortar_smoke_puff_anime_task);
     } else {
-        rcefTaskSetSeq(t, rcef_seq_task_finish);
+        rcefTaskSetSeq(task, rcef_seq_task_finish);
     }
 }
 
-void mortar_smoke_puff_anime_task(W3Task *t)
+void mortar_smoke_puff_anime_task(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
     float pos[4];
     float rz;
     float sc;
@@ -34,31 +34,31 @@ void mortar_smoke_puff_anime_task(W3Task *t)
     rz = (float)rand() * (1.0f / 2147483648.0f) * 360.0f;
     sc = (float)rand() * (1.0f / 2147483648.0f) * 0.2f + 0.2f;
     VU0_COPY_VEC_VF31(pos, g_shell_obj->pos);
-    o->pos[0] = pos[0];
-    o->pos[1] = pos[1];
-    o->pos[2] = pos[2];
-    o->pos[3] = 0;
-    rcef_obj_set_rot(o, 0.0f, 0.0f, rz);
-    o->scale[2] = o->scale[1] = o->scale[0] = sc;
-    o->scale[3] = 0;
-    o->rgba[2] = o->rgba[1] = o->rgba[0] = 1.0f;
-    o->rgba[3] = 0.3f;
-    o->flagsBC |= 0x4000;
-    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
-    rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
+    obj->pos[0] = pos[0];
+    obj->pos[1] = pos[1];
+    obj->pos[2] = pos[2];
+    obj->pos[3] = 0;
+    rcef_obj_set_rot(obj, 0.0f, 0.0f, rz);
+    obj->scale[2] = obj->scale[1] = obj->scale[0] = sc;
+    obj->scale[3] = 0;
+    obj->rgba[2] = obj->rgba[1] = obj->rgba[0] = 1.0f;
+    obj->rgba[3] = 0.3f;
+    obj->flagsBC |= RCEF_OBJ_BILLBOARD;
+    rcefObjAnimeStart(&g_RcefMainCtx, obj, 0);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
+    rcefTaskCallSeq(task, rcefTaskWaitAnimeEndSeq);
 }
 
-void mortar_ground_blast_par_task(W3Task *t)
+void mortar_ground_blast_par_task(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
 
-    rcef_obj_set_pos(o, 0.0f, -0.1f, 0.0f);
-    o->scale[2] = o->scale[1] = o->scale[0] = 0.5f;
-    o->scale[3] = 0;
-    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
-    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
+    rcef_obj_set_pos(obj, 0.0f, -0.1f, 0.0f);
+    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.5f;
+    obj->scale[3] = 0;
+    rcefMainKickPar(&g_RcefMainCtx, obj, 0, 0);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
+    rcefTaskCallSeq(task, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)

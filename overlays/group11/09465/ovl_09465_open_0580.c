@@ -21,7 +21,7 @@ extern float rcefTargetGetHeight(int);
 extern void rcefGetChrElemPos(int, int, float *, float *);
 extern void rcefGetChrPosOptY0(int, int, float *);
 
-void aqua_breath_init_bone0b_seq(W3Task *t)
+void aqua_breath_init_bone0b_seq(W3Task *task)
 {
     float offset[4];
     float bone_pos[4];
@@ -67,6 +67,6 @@ void aqua_breath_init_bone0b_seq(W3Task *t)
     g_breath_frame = 0;
     g_cast_done = 0;
     memset(g_target_hit_flags, 0, 0x40);
-    rcefTaskSetSeq(t, aqua_breath_ready_seq);
-    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
+    rcefTaskSetSeq(task, aqua_breath_ready_seq);
+    rcefTaskCallSeq(task, rcefTaskWaitCueIdleSeq);
 }

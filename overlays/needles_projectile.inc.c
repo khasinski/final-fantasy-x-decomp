@@ -3,9 +3,9 @@
  *   NEEDLES_PROJECTILE_TASK, NEEDLES_HIT_TASK   the two tasks
  *   NEEDLES_PROJECTILE_HITS(r)                  whether the needle with the random number r hits
  *   NEEDLES_HIT_SIZE                            smallest scale of the hit; the largest is twice as much */
-void NEEDLES_PROJECTILE_TASK(W3Task *t)
+void NEEDLES_PROJECTILE_TASK(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
     float caster_mtx[16];
     float target_mtx[16];
     float start[4];
@@ -18,8 +18,8 @@ void NEEDLES_PROJECTILE_TASK(W3Task *t)
     int flags;
     int random;
 
-    randomX = (float)rand() * 4.656612873077393e-10f;
-    randomHeight = (float)rand() * 4.656612873077393e-10f;
+    randomX = RCEF_RANDOM();
+    randomHeight = RCEF_RANDOM();
     rcefGetChrMatrixOpt(caster, 0, caster_mtx);
     rcefGetChrMatrixOpt(target, 0, target_mtx);
     casterEyeHeight = rcefGetChrEyeHeight(caster);
@@ -40,39 +40,39 @@ void NEEDLES_PROJECTILE_TASK(W3Task *t)
     VEC3_SUB(step, end, start);
     rate = 0.06666667f;
     VEC3_SCALE(step, step, rate);
-    flags = o->flagsBC | 0x2000;
-    o->flagsBC = flags;
-    o->pos[0] = start[0];
-    o->pos[1] = start[1];
-    o->pos[2] = start[2];
-    o->vel[0] = step[0];
-    o->vel[1] = step[1];
-    o->vel[2] = step[2];
-    o->pos[3] = 0;
-    o->vel[3] = 0;
-    o->scale[3] = 0;
-    o->scale[2] = o->scale[1] = o->scale[0] = 0.01f;
-    rcefObjSetupDraw(&g_RcefMainCtx, o, 1);
-    *(u8 *)&o->draw.draw.request.drawId = 66; /* low byte only */
+    flags = obj->flagsBC | RCEF_OBJ_FACE_VELOCITY;
+    obj->flagsBC = flags;
+    obj->pos[0] = start[0];
+    obj->pos[1] = start[1];
+    obj->pos[2] = start[2];
+    obj->vel[0] = step[0];
+    obj->vel[1] = step[1];
+    obj->vel[2] = step[2];
+    obj->pos[3] = 0;
+    obj->vel[3] = 0;
+    obj->scale[3] = 0;
+    obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.01f;
+    rcefObjSetupDraw(&g_RcefMainCtx, obj, 1);
+    *(u8 *)&obj->draw.draw.request.drawId = 66; /* low byte only */
     random = rand();
     if (NEEDLES_PROJECTILE_HITS(random)) {
-        rcefTaskSetSeq(t, needles_spawn_hit_anime);
-        rcefTaskWait(t, 15);
+        rcefTaskSetSeq(task, needles_spawn_hit_anime);
+        rcefTaskWait(task, 15);
     } else {
-        rcefTaskSetSeq(t, rcef_seq_task_finish);
-        rcefTaskWait(t, 30);
+        rcefTaskSetSeq(task, rcef_seq_task_finish);
+        rcefTaskWait(task, 30);
     }
 }
 
-void needles_spawn_hit_anime(W3Task *t)
+void needles_spawn_hit_anime(W3Task *task)
 {
     rcefMainCreateTask(&g_RcefMainCtx, NEEDLES_HIT_TASK);
-    t->flags |= 4;
+    task->flags |= RCEF_TASK_END;
 }
 
-void NEEDLES_HIT_TASK(W3Task *t)
+void NEEDLES_HIT_TASK(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
     float target_mtx[16];
     float pos[4];
     int target = g_RcefMainCtx.targets[0];
@@ -81,30 +81,30 @@ void NEEDLES_HIT_TASK(W3Task *t)
     rcefGetChrMatrixOpt(target, 0, target_mtx);
     eyeHeight = rcefGetChrEyeHeight(target);
     width = rcefGetChrWidth(target);
-    offsetX = (float)rand() * 4.656612873077393e-10f;
+    offsetX = RCEF_RANDOM();
     offsetX = offsetX * width;
     offsetX = offsetX + offsetX;
     pos[0] = offsetX - width;
-    randomHeight = (float)rand() * 4.656612873077393e-10f;
+    randomHeight = RCEF_RANDOM();
     pos[3] = 1.0f;
     pos[2] = -width * 0.5f;
     pos[1] = randomHeight * -eyeHeight;
     sceVu0ApplyMatrix(pos, target_mtx, pos);
-    angle = (float)rand() * 4.656612873077393e-10f * 360.0f;
-    scale = (float)rand() * 4.656612873077393e-10f * NEEDLES_HIT_SIZE + NEEDLES_HIT_SIZE;
-    o->rot[2] = angle;
-    o->flagsBC |= 0x4000;
-    o->pos[3] = 0;
-    o->rot[0] = 0;
-    o->rot[1] = 0;
-    o->rot[3] = 0;
-    o->scale[3] = 0;
-    o->pos[0] = pos[0];
-    o->pos[1] = pos[1];
-    o->pos[2] = pos[2];
-    o->scale[2] = o->scale[1] = o->scale[0] = scale;
-    rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
-    rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
+    angle = RCEF_RANDOM() * 360.0f;
+    scale = RCEF_RANDOM() * NEEDLES_HIT_SIZE + NEEDLES_HIT_SIZE;
+    obj->rot[2] = angle;
+    obj->flagsBC |= RCEF_OBJ_BILLBOARD;
+    obj->pos[3] = 0;
+    obj->rot[0] = 0;
+    obj->rot[1] = 0;
+    obj->rot[3] = 0;
+    obj->scale[3] = 0;
+    obj->pos[0] = pos[0];
+    obj->pos[1] = pos[1];
+    obj->pos[2] = pos[2];
+    obj->scale[2] = obj->scale[1] = obj->scale[0] = scale;
+    rcefObjAnimeStart(&g_RcefMainCtx, obj, 0);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
+    rcefTaskCallSeq(task, rcefTaskWaitAnimeEndSeq);
 }
 
