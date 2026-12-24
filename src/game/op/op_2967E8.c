@@ -1234,12 +1234,7 @@ found:
     {
         OpCharacterStatus *e = &owu_chr_status[i];
         owu_chr_hd[j] = chr;
-        /* DEBT(CAST): the pointer-typed store keeps the original store order. The field is 32 bits wide, so a host stores it as is. */
-#if defined(_R5900) || defined(__R5900__)
-        *(Chr **)&e->key = (Chr *)key;
-#else
         e->key = key;
-#endif
         e->flags = 0;
         e->characterIndex = j;
         owu_chr_drawoff_back[j] = 0;

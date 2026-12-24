@@ -425,31 +425,26 @@ u32 op_ffxambient_to_omdambient(void)
  * offsets from its start. */
 void *op_oef2_entry_link(HeapCfg *resource, int index)
 {
-    uptr entryAddress;
-    u32 value;
+    T6_LtRes *entry = DISC_PTR(T6_LtRes, resource->res);
+    OmdH *shape;
 
-    entryAddress = resource->res;
-    if (entryAddress > 0xFFFFF)
-    {
-        entryAddress += index * sizeof(T6_LtRes);
-        /* DEBT(CAST): packed resources store target addresses as 32-bit words. */
-        value = DISC_PTR(T6_LtRes, entryAddress)->shape;
-        if (value == DISC_ADDR(resource))
-        {
-            value = 0;
+    if (DISC_ADDR(entry) > 0xFFFFF) {
+        entry += index;
+        shape = DISC_PTR(OmdH, entry->shape);
+        if ((void *)shape == (void *)resource) {
+            shape = 0;
         }
-        return DISC_PTR(void, value);
+        return shape;
     }
 
-    entryAddress += index * sizeof(T6_LtRes);
-    /* DEBT(CAST): unresolved table and target words are relative to this resource. */
-    entryAddress += (uptr)resource;
-    value = ((T6_LtRes *)entryAddress)->shape;
-    if (value == 0)
-    {
+    /* not relocated: both words are offsets from the resource */
+    entry += index;
+    entry = (T6_LtRes *)((u8 *)entry + (uptr)resource);
+    shape = DISC_PTR(OmdH, entry->shape);
+    if (shape == 0) {
         return 0;
     }
-    return (void *)((s32)value + (sptr)resource);
+    return (u8 *)shape + (uptr)resource;
 }
 
 #if VU0_ASM
@@ -1370,7 +1365,6 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x150 stack frame */
     u8 mtxBuf[0x80]; /* the lights relative to the model */
-    u_long128 savedNormBuf; /* normBuf during func_002B37A0; OP_MD_DRAW_DIRECT_TRI_TEX_22 loads it again */
     uptr vertexCount;
     u8 *normalDst;
     s32 count;
@@ -1379,7 +1373,7 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
     u8 *spr2;
     u8 *vtxBuf;
     u8 *spr;
-    register u8 *normBuf __asm__("$25"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *normBuf;
     s32 index; /* vertex count, later the scratch stack index */
     int spIdx;
 
@@ -1405,8 +1399,6 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
         u8 *vertices = reqBuf->workBuffer;
         u8 *normals;
         u32 flags;
-        register u8 *normalRows __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        u8 *vertexRows;
         index = omd->vc;
         vertexCount = (u16)omd->vc;
         normals = vertices + (index << 4);
@@ -1426,29 +1418,15 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                     OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                     {
                         u8 *normalSrc = reqBuf->geometry.normals;
-                        count = omd->nc;
-                        if (count > 0) {
-                            normalRows = MODEL_RENDER(spr)->normals;
-                            vertexRows = MODEL_RENDER(spr)->vertices;
-                            do {
-                                OP_MD_LIGHT_NORMAL_S16(normalSrc, normalDst);
-                                normalDst += 0x10;
-                                normalSrc += 6;
-                                count--;
-                            } while (count > 0);
-                        } else {
-                            normalRows = MODEL_RENDER(spr)->normals;
-                            vertexRows = MODEL_RENDER(spr)->vertices;
+                        for (count = omd->nc; count > 0; count--) {
+                            OP_MD_LIGHT_NORMAL_S16(normalSrc, normalDst);
+                            normalDst += 0x10;
+                            normalSrc += 6;
                         }
                     }
                 } else {
                     op_md_white_vectors(omd, (sptr)reqBuf, MODEL_RENDER(spr));
-                    normalRows = MODEL_RENDER(spr)->normals;
-                    vertexRows = MODEL_RENDER(spr)->vertices;
                 }
-            } else {
-                normalRows = MODEL_RENDER(spr)->normals;
-                vertexRows = MODEL_RENDER(spr)->vertices;
             }
         } else {
             /* four point lights: the light depends on the position, so vertices and normals go together */
@@ -1458,24 +1436,17 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
             if ((flags | modelFlags) & MODEL_REQ_FLOAT_VERTICES) {
                 if (modelFlags & OMD_NORMAL_INDEX) {
                     OP_MD_SKIN_TRANSFORM_AND_LIGHT(reqBuf, omd, vertexCount, normalDst, vertexDst);
-                    __asm__("" : "+r"(normalDst)); /* DEBT(ORDER): prevent gcse copy-prop of nb across skin asm */
-                    normalRows = normalDst;
-                    vertexRows = vertices;
                 } else {
                     op_md_vertex_point4_float(omd, reqBuf, spr);
-                    normalRows = MODEL_RENDER(spr)->normals;
-                    vertexRows = MODEL_RENDER(spr)->vertices;
                 }
             } else {
                 op_md_vertex_point4_s16(omd, reqBuf, spr);
-                normalRows = MODEL_RENDER(spr)->normals;
-                vertexRows = MODEL_RENDER(spr)->vertices;
             }
         }
 
+        vtxBuf = MODEL_RENDER(spr)->vertices;
+        normBuf = MODEL_RENDER(spr)->normals;
         prim = omdPrimitives(omd);
-        vtxBuf = vertexRows;
-        normBuf = normalRows;
         OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
     }
 
@@ -1605,11 +1576,6 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                 MODEL_EXTRA(spr)->tex0.data = secondTex0;
                 MODEL_EXTRA(spr)->tex0.reg = GS_REG_TEX0_1;
             }
-            {
-                /* Saves the EE register over the call below. */
-                EE_ONLY(register u_long128 normBufQuad __asm__("$25");) /* DEBT(REG): pin to match ee-gcc register allocation */
-                EE_ONLY(savedNormBuf = normBufQuad;)
-            }
             func_002B37A0();
             OP_MD_KICK_STATE(spr2);
             {
@@ -1617,7 +1583,7 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
                 g_OpDrawStats.submittedTriangles += count;
             }
-            OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf, normBuf, savedNormBuf);
+            OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf, normBuf);
             break;
 
         lit_tri_untex:

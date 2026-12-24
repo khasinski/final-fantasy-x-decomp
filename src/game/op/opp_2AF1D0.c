@@ -494,15 +494,15 @@ static inline void opMdClearPair(unsigned long *pair)
     *pair = 0;
 }
 
-/* The model draws from its own vertex and normal tables. */
-#define OP_MD_OWN_TABLES(req) do { __builtin_memset(&(req)->geometry, 0, sizeof(ModelGeometry)); } while (0)
+/* Selects the tables of the model: both pointers are 0. The original clears the pair with one 64-bit store, which is as wide as
+ * the two pointers on the EE only. */
+#define MODEL_GEOMETRY_CLEAR(geometry) \
+    (EE_ONLY(*(unsigned long *)(geometry) = 0) HOST_ONLY(__builtin_memset((geometry), 0, sizeof(ModelGeometry))))
 
 /* Fills a draw request from the unit; returns the model with that index, or NULL for a negative one */
 void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    void *pC0 = thread->drawMatrix;
-    void *p40 = thread->workMatrix.values;
-    void *p80 = thread->modelMatrix;
+    u32 *textureOffsets = &req->textureOffsets.packed;
     const u16 *drawId = &sub->data.draw.mode.drawId;
 
     req->color.packed = sub->data.draw.color.word;
@@ -512,16 +512,16 @@ void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, 
     req->workBuffer = pool->slots.workBuffer;
     req->baseLevel = 0x80;
     req->lightLevel = 0x80;
-    req->packet = pool->packetCursor;
-    req->drawId = *drawId;
-    req->lightPositions = (Vec4 *)p40;
-    req->localMatrix = p80;
-    req->matrix = pC0;
     req->secondMatrix = 0;
-    req->textureOffsets.packed = 0;
+    *textureOffsets = 0;
     req->x40 = 0;
-    OP_MD_OWN_TABLES(req);
+    MODEL_GEOMETRY_CLEAR(&req->geometry);
     req->lightColors = thread->result.vectors;
+    req->packet = pool->packetCursor;
+    req->lightPositions = (Vec4 *)thread->workMatrix.values;
+    req->localMatrix = thread->modelMatrix;
+    req->matrix = thread->drawMatrix;
+    req->drawId = *drawId;
     if (index >= 0) {
         return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, 4, index);
     }
@@ -710,9 +710,6 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
 /* Like opps_md_init_notc for a model copy (-1: none), and loads the textures of the character */
 void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    void *pC0 = thread->drawMatrix;
-    void *p40 = thread->workMatrix.values;
-    void *p80 = thread->modelMatrix;
     const u16 *drawId = &sub->data.draw.mode.drawId;
     Chr *chr;
 
@@ -720,22 +717,21 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
     req->color.packed = 0x808080;
     ((u8 *)&req->specular)[3] = 0;
     req->color.channel[3] = sub->data.draw.color.channel[3];
-    opMdClearPair(&req->uv.packed);
+    req->uv.packed = 0;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = 0;
     req->x40 = sub->data.draw.params.word;
     req->workBuffer = pool->slots.workBuffer;
     req->baseLevel = 0x80;
     req->lightLevel = 0x80;
-    req->packet = pool->packetCursor;
-    req->drawId = *drawId;
-    req->lightPositions = (Vec4 *)p40;
-    req->localMatrix = p80;
-    req->matrix = pC0;
     req->secondMatrix = 0;
-    __asm__("" : "+r"(req)); /* DEBT(ORDER): clear point data after the stores above and before light colours */
-    __builtin_memset(&req->geometry, 0, sizeof(ModelGeometry));
+    MODEL_GEOMETRY_CLEAR(&req->geometry);
     req->lightColors = thread->result.vectors;
+    req->packet = pool->packetCursor;
+    req->lightPositions = (Vec4 *)thread->workMatrix.values;
+    req->localMatrix = thread->modelMatrix;
+    req->matrix = thread->drawMatrix;
+    req->drawId = *drawId;
     chr = owu_chr_hd[sub->characterId];
     Ch_TextureLoadImage(chr, -1);
     EE_PROTO(int (*)(Chr *, int), Ch_TextureLoadClut)(chr, -1);
@@ -748,9 +744,6 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
 /* The same without loading the textures */
 void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    void *pC0 = thread->drawMatrix;
-    void *p40 = thread->workMatrix.values;
-    void *p80 = thread->modelMatrix;
     const u16 *drawId = &sub->data.draw.mode.drawId;
     s32 none = -1;
 
@@ -758,21 +751,21 @@ void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     req->color.packed = 0x808080;
     ((u8 *)&req->specular)[3] = 0;
     req->color.channel[3] = sub->data.draw.color.channel[3];
-    opMdClearPair(&req->uv.packed);
+    req->uv.packed = 0;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = 0;
     req->x40 = sub->data.draw.params.word;
     req->workBuffer = pool->slots.workBuffer;
     req->baseLevel = 0x80;
     req->lightLevel = 0x80;
-    req->packet = pool->packetCursor;
-    req->drawId = *drawId;
-    req->lightPositions = (Vec4 *)p40;
-    req->localMatrix = p80;
-    req->matrix = pC0;
     req->secondMatrix = 0;
-    OP_MD_OWN_TABLES(req);
+    MODEL_GEOMETRY_CLEAR(&req->geometry);
     req->lightColors = thread->result.vectors;
+    req->packet = pool->packetCursor;
+    req->lightPositions = (Vec4 *)thread->workMatrix.values;
+    req->localMatrix = thread->modelMatrix;
+    req->matrix = thread->drawMatrix;
+    req->drawId = *drawId;
     if (index != none) {
         return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, 4, index);
     }

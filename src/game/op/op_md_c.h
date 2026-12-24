@@ -702,8 +702,7 @@ static inline const u8 *opMdDrawClipped(const void *prim, s32 count, void *spr, 
 #define OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_QUAD)
 #define OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_QUAD | MD_TEX)
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_FACE20)
-#define OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr, vtx, rows, savedRows) \
-    OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_TEX)
+#define OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr, vtx, rows) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_TEX)
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX_LIT(prim, count, spr, vtx, rows) OP_MD_DIRECT(prim, count, spr, vtx, rows, MD_LIT)
 #define OP_MD_DRAW_DIRECT_TRI_TEX_LIT(prim, count, spr, vtx, rows) OP_MD_DIRECT(prim, count, spr, vtx, rows, MD_LIT | MD_TEX)
 #define OP_MD_DRAW_DIRECT_QUAD_UNTEX_LIT(prim, count, spr, vtx, rows) \
