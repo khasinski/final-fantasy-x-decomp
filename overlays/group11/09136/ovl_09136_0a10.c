@@ -47,7 +47,7 @@ int blizzaga_scene_init(void)
     g_ppp_packet_buf = s3 + 0x40000;
     g_env_tri_packet_buf = s3 + 0xC0000;
     s2 = &g_particle_mgr;
-    s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+    s2->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(s2, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     f20 = effect_target_get_yaw(-1);
     effect_target_get_pos(0, &pos, 5);

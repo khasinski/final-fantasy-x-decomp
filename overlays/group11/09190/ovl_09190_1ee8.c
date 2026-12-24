@@ -49,7 +49,7 @@ void holy_bolt_task(EgoTaskCall *task)
                 EgoIVec *rotation = &st->rotation;
                 EgoNode *pa98 = &g_scene_root;
                 PairOrigin *target = &st->target;
-                ParticleNode *sFC0 = &st->emitter;
+                ParticleNode *emitter = &st->emitter;
                 OvlArgs28 *a;
 
                 msg.args[0] = rotation;
@@ -77,11 +77,11 @@ void holy_bolt_task(EgoTaskCall *task)
                 args.p10 = pool;
                 args.p14 = p600;
                 args.p18 = rotation;
-                args.p00 = sFC0;
+                args.p00 = emitter;
                 EgoThCst_init(a);
 
-                sFC0->pathState.flag |= 0x2C;
-                sFC0->flag54 |= 1;
+                emitter->pathState.flag |= 0x2C;
+                emitter->flag54 |= 1;
                 st->frame = 0;
                 st->state++;
             }
@@ -89,9 +89,9 @@ void holy_bolt_task(EgoTaskCall *task)
         break;
     case 1:
         {
-            register ParticleNode *sFC0 __asm__("$18") = &st->emitter; /* DEBT(REG): pin to match ee-gcc register allocation */
-            __asm__("" : "+r"(sFC0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            msg.query.emitter = sFC0;
+            ParticleNode *emitter;
+            msg.query.emitter = &st->emitter;
+            emitter = msg.query.emitter;
             EgoThCst_get_flag_2000(&msg.query);
             if (msg.query.result != 0) {
                 ParticlePath *path = msg.query.emitter->pathState.path;
@@ -99,7 +99,7 @@ void holy_bolt_task(EgoTaskCall *task)
                 EgoNode *pa98 = &g_scene_root;
                 OvlArgs28 *a = &args;
 
-                sFC0->p40 = &g_bolt_hit_path_params;
+                emitter->p40 = &g_bolt_hit_path_params;
 
                 args.p00 = hitPosition;
                 *(volatile void **)&a->p04 = pa98;
