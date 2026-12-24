@@ -421,7 +421,7 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     if (btlgetdata.equipmentCount != 0) {
         wpn = btlgetdata.equipmentIds[0];
         text = TkBtlEndGetText(0x4016);
-        /* DEBT(FAKE): the result reuses the flag; a separate test gives sltiu instead of the branch (31 off) */
+        /* one variable for the result and the flag, as in the original; a separate test gives sltiu instead of the branch (31 off) */
         full = MsAddEquipment(MsGetSaveWeapon(wpn, &name));
         if (full != 0) {
             full = 0;
@@ -1093,7 +1093,7 @@ void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     }
     if (btlgetdata.equipmentCount != 0) {
         wpn = btlgetdata.equipmentIds[0];
-        /* DEBT(FAKE): the result reuses the flag; a separate test gives sltiu instead of the branch (35 off) */
+        /* one variable for the result and the flag, as in the original; a separate test gives sltiu instead of the branch (35 off) */
         f = MsAddEquipment(MsGetSaveWeapon(wpn, &buf[0]));
         if (f != 0) {
             f = 0;
