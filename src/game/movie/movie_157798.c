@@ -1169,7 +1169,7 @@ void MovieGetCdFileInfo(int c, int *a, int *b)
 
 int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptCtx *a2)
 {
-    register MovieWork *work __asm__("$3");
+    register MovieWork *work __asm__("$3"); /* DEBT(REG): work pointer in v1, stored before the member address is formed; natural form 2 */
     int group;
     int source;
     int flags;

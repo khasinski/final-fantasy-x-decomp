@@ -26,7 +26,7 @@ extern s32 g_RcefMainCaster;
 #define VEC3_SCALEF(d, a, kf, tmp) \
     OVL_VEC3_SCALE_F(d, a, kf, tmp)
 
-int func_001BB930_x(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) __asm__("MsGetDamageStatus");
+int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5);
 void MsEffectSetCameraBuf(int a0, int a1);
 void rcefPlaySe(int se_id);
 void rcefSetVibrate(int a0, int a1);
@@ -70,7 +70,7 @@ void thrust_kick_kimahri_seq_init_wait_cue(W3Task *t)
     g_target_velocity[0] = g_target_velocity[1] = g_target_velocity[2] = g_target_velocity[3] = 0;
     g_target_accel[0] = g_target_accel[1] = g_target_accel[2] = g_target_accel[3] = 0;
     c = g_RcefMainCtx.targets[0];
-    func_001BB930_x(g_RcefMainCtx.eff_id, c, 0, 0, &v, 0, 0, 0);
+    MsGetDamageStatus(g_RcefMainCtx.eff_id, c, 0, 0, &v, 0, 0, 0);
     f = (v >> 8) & 1;
     g_target_ejected = f;
     MsEffectSetCameraBuf(0, f);

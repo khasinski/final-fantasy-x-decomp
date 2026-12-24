@@ -86,8 +86,10 @@ void MsMiddlePoint(float *dst, float *a, float *b, float weightA, float weightB)
 }
 
 /* Length of the displacement in vf4. Planar distances omit the Y component.
-   The original stores the length on the stack, loads it twice and ignores the first copy. gcc keeps such a load only for a
-   volatile variable, and makes both loads for one that is the value of a statement expression. */
+   DEBT(FAKE): the volatile is not proved to be original. The original stores the length on the stack, loads it twice and
+   ignores the first copy. Of 21 forms of MsVectorLen only a volatile gives that: as the value of a statement expression
+   without a further read; with one ordinary read a load is missing (distance 1). An ordinary float gives no stack slot in the
+   statement expression or in an inline function (9), an ordinary array there a store and no load (4). */
 #define VECTOR_LENGTH(length) ({ volatile float len = (length); len; })
 
 float MsVectorLen(float *v)

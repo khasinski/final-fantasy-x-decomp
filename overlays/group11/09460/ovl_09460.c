@@ -212,27 +212,16 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
     float p[4];
     float tmp[4];
     float x;
-    float h;
-    float r;
     float y;
     float d;
-    float e;
-    /* DEBT(REG): Keep k in $f1 to avoid a register copy during setup. */
-    register float k __asm__("$f1");
-    /* DEBT(REG): Keep g in $f2 to avoid a register copy during setup. */
-    register float g __asm__("$f2");
-    float dy;
-    float old;
+    float value; /* the side acceleration first, the previous wave height at the end */
     int i;
     int n;
     float *po;
 
-    k = (float)t->frame[t->sp].arg1;
-    e = g_cloud_side_accel_range * k / 255.0f;
-    g = g_cloud_side_accel_min;
     i = t->frame[t->sp].count;
-    k = g + e;
-    VEC3_SCALE(tmp, g_caster_mtx, k);
+    value = g_cloud_side_accel_min + g_cloud_side_accel_range * (float)t->frame[t->sp].arg1 / 255.0f;
+    VEC3_SCALE(tmp, g_caster_mtx, value);
     if (i == 0) {
         o->acc[0] = tmp[0];
         o->acc[1] = tmp[1];
@@ -266,22 +255,13 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
         n = (int)((x - g_cloud_big_wave_start_frame) * 32768.0f / ((float)g_cloud_path_frames - g_cloud_big_wave_start_frame));
         y = -eff_sin_t[(n & 0xFFFF) >> 4] * 10.0f;
     }
-    old = *(float *)&t->frame[t->sp].arg2;
+    value = *(float *)&t->frame[t->sp].arg2;
     *(float *)&t->frame[t->sp].arg2 = y;
     VEC3_COPY(p, o->pos);
-    dy = y - old;
-    g = p[2];
-    /* DEBT(FAKE): scheduler barrier to preserve p[2] load before p[1]/p[0] */
-    __asm__("" :  : "f"(old));
-    h = p[1];
-    r = p[0];
-    h = h + dy;
-    p[1] = h;
-    o->pos[0] = r;
-    /* DEBT(FAKE): order o->pos[2] store after o->pos[0] */
-    __asm__("" : "+f"(g) : "f"(h));
-    o->pos[2] = g;
-    o->pos[1] = h;
+    p[1] += y - value;
+    o->pos[0] = p[0];
+    o->pos[1] = p[1];
+    o->pos[2] = p[2];
     o->pos[3] = 0;
     i++;
     if (i >= g_cloud_life_frames) {

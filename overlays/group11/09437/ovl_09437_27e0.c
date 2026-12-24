@@ -1,8 +1,7 @@
 #include "common.h"
 
 #include "vector_ops.h"
-#include "externs.h"
-
+#include "scene.h"
 
 static inline void wrap_angle(float *p, float d) {
     float a = *p + d;
@@ -27,16 +26,16 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
 
 void blitz_ace_ball_toss_update(void)
 {
-    u8 *t0 = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     float t;
 
-    if (*(s32 *)(t0 + 0x1F24) > 0) {
-        *(s32 *)(t0 + 0x1F24) -= 1;
-        t = (float)(*(s32 *)(t0 + 0x1F24)) / 45.0f;
+    if (w->ballFrames > 0) {
+        w->ballFrames -= 1;
+        t = (float)w->ballFrames / 45.0f;
     } else {
         t = 1.0f;
     }
-    lerp_vec(t0 + 0x1C00, (float *)(t0 + 0x1C30), (float *)(t0 + 0x1C40), t);
-    wrap_angle((float *)(t0 + 0x1BF0), 0.9424779f);
-    effect_target_make_scale_rot_mtx(1, t0 + 0x1BB0, t0 + 0x1BF0);
+    lerp_vec(&w->ballPosition, w->pathStart.f, w->pathEnd.f, t);
+    wrap_angle(&w->ballRotation.f[0], 0.9424779f);
+    effect_target_make_scale_rot_mtx(1, &w->ballMatrix, &w->ballRotation);
 }

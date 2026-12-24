@@ -63,33 +63,25 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return pc + sizeof(*p);
 }
 
+/* Adds a random number between -arg and arg to the 16-bit field that the channel in the flags selects. */
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
-    register uptr idx __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): idx in $9 holds the animation channel selector used to index the destination offsets. */
-    register s16 *tbl __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): tbl in $10 holds the animation channel-to-offset table base. */
-    register s32 arg __asm__("$11") = p->arg; /* DEBT(REG): arg in $11 holds the animation command scalar passed to the random vector calculation. */
-    s64 r;
-    register s32 rv __asm__("$8"); /* DEBT(REG): rv in $8 holds the random vector result transferred into the integer assignment. */
+    register u32 channel __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): the original leaves $2 free around the random block. */
+    register s16 *table __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): as channel */
+    register s32 range __asm__("$11") = p->arg; /* DEBT(REG): as channel, and not in the register of the result */
+    register s32 value __asm__("$8"); /* DEBT(REG): as channel */
+    s64 random;
     u16 *dst;
 
-    __asm__("" : "+r"(arg)); /* DEBT(ORDER): Keep idx, tbl, arg live here before VU0_QMTC2_NI. */
-    OPP_RANDOM_SCALED(r, arg);
-    rv = r;
-    __asm__(""); /* DEBT(ORDER): Keep idx, rv live here before the update of idx. */
-    idx >>= 11;
-    rv = (s16)rv;
-    {
-        s32 off;
-        OppCmd16 *p6 = p;
-        OppCmd16 *ret;
-        idx += (uptr)tbl;
-        off = *(s16 *)idx;
-        ret = p6 + 1;
-        dst = (u16 *)((u8 *)w + off);
-        rv += *dst;
-        *dst = rv;
-        return ret;
-    }
+    __asm__("" : "+r"(range)); /* DEBT(ORDER): Load the range before the low half of the table address. */
+    OPP_RANDOM_SCALED(random, range);
+    value = random;
+    __asm__(""); /* DEBT(ORDER): Narrow the random number before the table lookup. */
+    value = (s16)value;
+    dst = (u16 *)((u8 *)w + table[channel >> 12]);
+    value += *dst;
+    *dst = value;
+    return p + 1;
 }
 
 u8 *opp_anmm_scale_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)

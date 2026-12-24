@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "yojimbo_scene.h"
 #include "externs.h"
 extern u8 g_caster_motion_seq[];
 
@@ -25,5 +26,5 @@ void yojimbo_summon_short_scene_cleanup(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     effect_camera_free();
-    particle_mgr_free_all(g_particle_mgr);
+    particle_mgr_free_all(&g_particle_mgr);
 }

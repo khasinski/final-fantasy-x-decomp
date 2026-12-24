@@ -93,8 +93,8 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     draw.localMatrix = base->m10;
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
     draw.packet = g_pppPacketPtr;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.x0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;
@@ -442,8 +442,8 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
     draw.packet = g_pppPacketPtr;
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.x0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;

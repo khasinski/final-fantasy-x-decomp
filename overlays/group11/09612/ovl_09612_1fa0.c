@@ -18,6 +18,6 @@ void ifrit_summon_camera_init(void)
     p = effect_camera_get_slot(0);
     p->useTransform = 1;
     sceVu0UnitMatrix(p);
-    sceVu0RotMatrixY(p, p, s->f1800);
-    MMI_COPY_VEC_A3(p->transform.m[3], s->vec1500);
+    sceVu0RotMatrixY(p, p, s->yaw);
+    MMI_COPY_VEC_A3(p->transform.m[3], s->position);
 }

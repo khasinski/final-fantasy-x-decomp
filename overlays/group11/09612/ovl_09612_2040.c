@@ -10,8 +10,8 @@ extern PartScene9612 *g_scene_work;
 extern u8 g_eruption_intro_sound_cmds[];
 
 P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
-void effect_sound_seq_init(void *, void *, void *);
-void effect_screen_fade_gray_start(void *, s32, float, float, s32);
+void effect_sound_seq_init(P8SoundSequence *, void *, void *);
+void effect_screen_fade_gray_start(P8Fade *, int, float, float, int);
 void effect_screen_blur_start(BlurTrack *, s32);
 void effect_screen_shake_start(ParticleShake *, s32);
 
@@ -23,19 +23,19 @@ void dark_ifrit_summon_eruption_intro_start(void) {
 
     s1->w1804 = 0;
     particle_mgr_start(g_particle_mgr_cfg0, s4, 2, 50, 0, 0, 0.003f);
-    copy_vec(s4->trans.f, s1->vec1520);
-    s4->rot.v.y = s1->f1800;
+    copy_vec(s4->trans.f, s1->eruption);
+    s4->rot.v.y = s1->yaw;
     s4->trans.f[1] -= 0.2f;
 
     s4 = &s1->parts.objects[1];
     particle_mgr_start(g_particle_mgr_cfg0, s4, 1, 0, 0, 0, 0.035f);
-    copy_vec(s4->trans.f, s1->vec1520);
-    effect_sound_seq_init(s1->buf17C0, g_tex_se_oef2_data, g_eruption_intro_sound_cmds);
-    s4->attachment = s1->buf17C0;
-    s4->rot.v.y = s1->f1800;
+    copy_vec(s4->trans.f, s1->eruption);
+    effect_sound_seq_init(&s1->sound, g_tex_se_oef2_data, g_eruption_intro_sound_cmds);
+    s4->attachment = &s1->sound;
+    s4->rot.v.y = s1->yaw;
     s4->trans.f[1] -= 0.5f;
     s4->offset.v.x = -0.7f;
-    effect_screen_fade_gray_start(s1->buf15D0, 30, 1.0f, 0.5f, 0);
+    effect_screen_fade_gray_start(&s1->fade, 30, 1.0f, 0.5f, 0);
 
     v1 = &s1->blurs[0];
     v1->onFinish = 0;

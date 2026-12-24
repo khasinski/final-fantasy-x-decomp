@@ -65,6 +65,10 @@ extern char g_OpuCodeNamePartCharaScaleMsg[];
 extern char g_OpuCodeNameMotionIdleMsg[];
 extern char g_OpuCodeNameMotionIdleDeathMsg[];
 
+/* The original calls DebugPrintf here as a function that returns int: as a void function the calls become jumps. The rest of
+ * the file sees the void prototype. */
+#define OPU_PRINT_CODE_NAME EE_PROTO(int (*)(char *, ...), DebugPrintf)
+
 int opu_code_name_print(void *thread, u16 *pc)
 {
     int low;
@@ -72,8 +76,6 @@ int opu_code_name_print(void *thread, u16 *pc)
     int hi;
     HwRegs2008250 *hw = &g_OpDebugControls;
 
-    if (0 && &thread) { /* DEBT(ORDER): Taking the argument address keeps the original stack frame. */
-    }
     if (g_OpDebugMode != 0 && hw->b0A != 0) {
         u16 v = *pc;
         mid = v & 0xE00;
@@ -83,116 +85,116 @@ int opu_code_name_print(void *thread, u16 *pc)
         case 0x5F:
             switch (hi) {
             case 0x1000:
-                DebugPrintf(g_OpuCodeNameVpEnCenterMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpEnCenterMsg);
                 NO_RESULT;
             case 0x2000:
-                DebugPrintf(g_OpuCodeNameVpEnAllMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpEnAllMsg);
                 NO_RESULT;
             case 0x3000:
-                DebugPrintf(g_OpuCodeNameVpEnBaseMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpEnBaseMsg);
                 NO_RESULT;
             case 0x5000:
-                DebugPrintf(g_OpuCodeNameVpEnAllExMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpEnAllExMsg);
                 NO_RESULT;
             }
         case 0x48:
             switch (hi) {
             case 0x3000:
-                DebugPrintf(g_OpuCodeNameEnMoveOnMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameEnMoveOnMsg);
                 NO_RESULT;
             case 0x4000:
-                DebugPrintf(g_OpuCodeNameEnMoveOffMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameEnMoveOffMsg);
                 NO_RESULT;
             case 0x5000:
-                DebugPrintf(g_OpuCodeNameEnMoveBaseMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameEnMoveBaseMsg);
                 NO_RESULT;
             case 0x6000:
-                DebugPrintf(g_OpuCodeNameMoveNormalTargetMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameMoveNormalTargetMsg);
                 NO_RESULT;
             case 0x7000:
-                DebugPrintf(g_OpuCodeNameMoveNormalBaseMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameMoveNormalBaseMsg);
                 NO_RESULT;
             }
         case 0x72:
             switch (hi) {
             case 0x3000:
-                DebugPrintf(g_OpuCodeNameREnNormalMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameREnNormalMsg);
                 NO_RESULT;
             case 0x4000:
-                DebugPrintf(g_OpuCodeNameREnAllGwMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameREnAllGwMsg);
                 NO_RESULT;
             case 0x6000:
-                DebugPrintf(g_OpuCodeNameREnBaseGwMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameREnBaseGwMsg);
                 NO_RESULT;
             }
         case 0x8C:
             switch (hi) {
             case 0x0000:
-                DebugPrintf(g_OpuCodeNameVpYGroundMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpYGroundMsg);
                 NO_RESULT;
             case 0x4000:
-                DebugPrintf(g_OpuCodeNameVpYFlyMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpYFlyMsg);
                 NO_RESULT;
             case 0x6000:
-                DebugPrintf(g_OpuCodeNameVpMapCenterMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameVpMapCenterMsg);
                 NO_RESULT;
             }
         case 0x8E:
             switch (hi) {
             case 0x0000:
-                DebugPrintf(g_OpuCodeNamePyBleGroundMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNamePyBleGroundMsg);
                 NO_RESULT;
             case 0x1000:
-                DebugPrintf(g_OpuCodeNamePyBgeGroundMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNamePyBgeGroundMsg);
                 NO_RESULT;
             }
         case 0xA1:
             switch (hi) {
             case 0x1000:
             case 0x2000:
-                DebugPrintf(g_OpuCodeNameEffectMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameEffectMsg);
                 NO_RESULT;
             case 0x3000:
-                DebugPrintf(g_OpuCodeNameEnNoMoveJMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameEnNoMoveJMsg);
                 NO_RESULT;
             case 0x4000:
-                DebugPrintf(g_OpuCodeNameEnNoJumpJMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameEnNoJumpJMsg);
                 NO_RESULT;
             }
         case 0x1E:
             if (mid == 0x200) {
-                DebugPrintf(g_OpuCodeNameSloopDamagecMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameSloopDamagecMsg);
                 NO_RESULT;
             }
         case 0x22:
         case 0x97:
-            DebugPrintf(g_OpuCodeNameDamageMsg);
+            OPU_PRINT_CODE_NAME(g_OpuCodeNameDamageMsg);
             NO_RESULT;
         case 0x35:
-            DebugPrintf(g_OpuCodeNameDeathMsg);
+            OPU_PRINT_CODE_NAME(g_OpuCodeNameDeathMsg);
             NO_RESULT;
         case 0x4F:
             switch (hi) {
             case 0x0000:
-                DebugPrintf(g_OpuCodeNamePrimOvlAreaMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNamePrimOvlAreaMsg);
                 NO_RESULT;
             case 0x1000:
-                DebugPrintf(g_OpuCodeNamePrimOvlAreaOffMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNamePrimOvlAreaOffMsg);
                 NO_RESULT;
             }
         case 0xDC:
             switch (hi) {
             case 0x1000:
-                DebugPrintf(g_OpuCodeNamePartCharaScaleMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNamePartCharaScaleMsg);
                 NO_RESULT;
             }
         case 0x41:
             switch (hi) {
             case 0x1000:
-                DebugPrintf(g_OpuCodeNameMotionIdleMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameMotionIdleMsg);
                 NO_RESULT;
             case 0x2000:
-                DebugPrintf(g_OpuCodeNameMotionIdleDeathMsg);
+                OPU_PRINT_CODE_NAME(g_OpuCodeNameMotionIdleDeathMsg);
                 NO_RESULT;
             }
         }
@@ -834,7 +836,7 @@ void op_event_effect_init(void) {
 void op_event_effect_free(void)
 {
     DebugPrintf((char *)g_OpEventEffectFreeMsg);
-    EE_PROTO(int (*)(void), op_et_bind_default_water)();
+    op_et_bind_default_water();
     g_OpEventEffect = 0;
 }
 
@@ -1792,8 +1794,9 @@ void op_et_bindeff2_water_on(Chr *key) {
     }
 }
 
-void op_et_bind_default_water(void) {
+int op_et_bind_default_water(void) {
     g_OpSysFlags.h20 = (g_OpSysFlags.h20 & 0xC3FF) | 0x800;
+    NO_RESULT;
 }
 
 void EtBindDefault_setOnlyBit11(void) {
@@ -2188,15 +2191,7 @@ found:
     if (key >= 0x1B00000 && key <= 0x1F00000) {
         int h = e->key;
         opus_free_eff_status(h);
-        {
-            /* DEBT(ORDER)/DEBT(FAKE): the original loads the arguments as `lui a0; move a2; move a1; jal; addiu a0,%lo`
-             * (the %lo add in the delay slot).  The empty asm statement emits no instruction: it ties the third
-             * argument to a 64-bit copy of `e` and names the format string as a memory operand, which only changes
-             * the scheduler's ranking of the argument moves against the %lo add. */
-            long e2 = (sptr)e;
-            __asm__("" : "+r"(e2) : "m"(_oeas_g_OpuEndAllOvlTerminateFmt[0]));
-            DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e2);
-        }
+        DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e);
         MsEffectTerminate(h);
     }
 }
@@ -2210,7 +2205,7 @@ void op_et_astatus_effect_change(Chr *key, int v)
     int i = opus_get_chr_status_index(key, 0, 0);
     int id;
     int e;
-    register ScriptSub *sub __asm__("$16");
+    ScriptSub *sub;
     u16 bits;
     s16 *p;
 

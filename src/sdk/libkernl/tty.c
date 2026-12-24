@@ -76,16 +76,16 @@ INCLUDE_HASM("sdk/libkernl/tty", AddDmacHandler2);
 int RemoveDmacHandler(int irq, int id);
 INCLUDE_HASM("sdk/libkernl/tty", RemoveDmacHandler);
 
-void _EnableIntc(void);
+int _EnableIntc(int cause);
 INCLUDE_HASM("sdk/libkernl/tty", _EnableIntc);
 
-void _DisableIntc(void);
+int _DisableIntc(int cause);
 INCLUDE_HASM("sdk/libkernl/tty", _DisableIntc);
 
-void _EnableDmac(void);
+int _EnableDmac(int channel);
 INCLUDE_HASM("sdk/libkernl/tty", _EnableDmac);
 
-void _DisableDmac(void);
+int _DisableDmac(int channel);
 INCLUDE_HASM("sdk/libkernl/tty", _DisableDmac);
 
 void SetAlarm(int a, void (*fn)(void), int b);
@@ -94,16 +94,16 @@ INCLUDE_HASM("sdk/libkernl/tty", SetAlarm);
 void ReleaseAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", ReleaseAlarm);
 
-void _iEnableIntc(void);
+int _iEnableIntc(int cause);
 INCLUDE_HASM("sdk/libkernl/tty", _iEnableIntc);
 
-void _iDisableIntc(void);
+int _iDisableIntc(int cause);
 INCLUDE_HASM("sdk/libkernl/tty", _iDisableIntc);
 
-void _iEnableDmac(void);
+int _iEnableDmac(int channel);
 INCLUDE_HASM("sdk/libkernl/tty", _iEnableDmac);
 
-void _iDisableDmac(void);
+int _iDisableDmac(int channel);
 INCLUDE_HASM("sdk/libkernl/tty", _iDisableDmac);
 
 void iSetAlarm(void);
@@ -654,7 +654,7 @@ void iInvalidDCache(u32 a, u32 b)
     _sceIDC(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
 }
 
-int DisableIntc(int a)
+int DisableIntc(int cause)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -662,7 +662,7 @@ int DisableIntc(int a)
     if (en) {
         DIntr();
     }
-    r = ((int (*)(int))_DisableIntc)(a);
+    r = _DisableIntc(cause);
     SYNC();
     if (en) {
         EIntr();
@@ -670,7 +670,7 @@ int DisableIntc(int a)
     return r;
 }
 
-int EnableIntc(int a)
+int EnableIntc(int cause)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -678,7 +678,7 @@ int EnableIntc(int a)
     if (en) {
         DIntr();
     }
-    r = ((int (*)(int))_EnableIntc)(a);
+    r = _EnableIntc(cause);
     SYNC();
     if (en) {
         EIntr();
@@ -686,7 +686,7 @@ int EnableIntc(int a)
     return r;
 }
 
-int DisableDmac(int a)
+int DisableDmac(int channel)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -694,7 +694,7 @@ int DisableDmac(int a)
     if (en) {
         DIntr();
     }
-    r = ((int (*)(int))_DisableDmac)(a);
+    r = _DisableDmac(channel);
     SYNC();
     if (en) {
         EIntr();
@@ -702,7 +702,7 @@ int DisableDmac(int a)
     return r;
 }
 
-int EnableDmac(int a)
+int EnableDmac(int channel)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -710,7 +710,7 @@ int EnableDmac(int a)
     if (en) {
         DIntr();
     }
-    r = ((int (*)(int))_EnableDmac)(a);
+    r = _EnableDmac(channel);
     SYNC();
     if (en) {
         EIntr();
@@ -718,30 +718,34 @@ int EnableDmac(int a)
     return r;
 }
 
-void iEnableIntc(void)
+int iEnableIntc(int cause)
 {
-    _iEnableIntc();
+    int result = _iEnableIntc(cause);
     SYNC();
+    return result;
 }
 
 /* Module: EE kernel/syscall wrapper library, SIO, misc libc */
 
-void iDisableIntc(void)
+int iDisableIntc(int cause)
 {
-    _iDisableIntc();
+    int result = _iDisableIntc(cause);
     SYNC();
+    return result;
 }
 
-void iEnableDmac(void)
+int iEnableDmac(int channel)
 {
-    _iEnableDmac();
+    int result = _iEnableDmac(channel);
     SYNC();
+    return result;
 }
 
-void iDisableDmac(void)
+int iDisableDmac(int channel)
 {
-    _iDisableDmac();
+    int result = _iDisableDmac(channel);
     SYNC();
+    return result;
 }
 
 void func_002F9028(void);

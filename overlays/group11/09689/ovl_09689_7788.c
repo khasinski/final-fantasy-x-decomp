@@ -1,25 +1,6 @@
 /* Group 11 effect 09689 (death of a boss): the sprites that fly from a body part. */
-#include "ego_init.h"
-#include "sprite_animation.h"
+#include "death_scene.h"
 #include "ovl_resident.h"
-
-#define DEATH_SPRITES 96
-
-typedef struct DeathSprites {
-    EgoFloat4 previous;                     /* 0x000 not used here */
-    EgoFloat4 position[DEATH_SPRITES];      /* 0x010 */
-    EgoFloat4 velocity[DEATH_SPRITES];      /* 0x610 w = size of the sprite */
-    s16 angle[DEATH_SPRITES];               /* 0xC10 stored, not used here */
-    SpriteFrameCursor frames[DEATH_SPRITES]; /* 0xCD0 */
-    ShapeAnimation *animation;              /* 0xE50 */
-    EgoTask task;                           /* 0xE54 */
-    u32 state;                              /* 0xE6C */
-    s32 timer;                              /* 0xE70 */
-    s32 count;                              /* 0xE74 spawned so far; the oldest sprites are replaced */
-    s32 alpha;                              /* 0xE78 */
-    s32 fading;                             /* 0xE7C */
-    EgoChr *source;                         /* 0xE80 */
-} DeathSprites;
 
 extern void *g_ego_packet_ptr;        /* GS packet */
 extern float g_ego_camera_mtx[4][4], g_ego_screen_mtx[4][4];    /* view, projection */

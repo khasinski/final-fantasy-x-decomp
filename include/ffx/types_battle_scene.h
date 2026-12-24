@@ -221,7 +221,7 @@ typedef struct GameState {
     u8 debugFreeMp;
     s8 forceEffectZero;
     s8 forceEventEffectZero;
-    u8 pad34[0x35 - 0x34];
+    s8 f34; /* tested with noEffectLoad in MsInsertChrCommand; nothing sets it by name */
     s8 debugFull;
     s8 noStatusChange, f37, debugNoVariance, debugNoCrit;
     s8 forceHit;

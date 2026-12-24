@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ego_init.h"
 #include "externs.h"
 
 typedef struct {
@@ -13,14 +13,13 @@ extern s32 g_refract_cache_start;
 extern s32 g_refract_cache_ptr;
 extern s32 g_debris_particle_index;
 extern u8 g_sym_0d30[];
-extern u8 g_task_tag[];
+extern EgoTaskTag g_task_tag;
 extern u8 g_sym_0f70[];
-extern u8 g_sym_0fb0[];
+extern EgoNode g_sym_0fb0;     /* root of the effects */
 extern s32 g_precam_task_tag_flags;
 extern int g_effect_id;
 
 extern void ego_sync_camera_and_pause(void);
-extern void EgoStdMat_visit_thunk(void *msg);
 extern void EgoTaskTag_run_tasks(void *msg);
 extern void EgoCtrl_visit(void *msg);
 extern void MsEffectTerminate(int);
@@ -43,21 +42,21 @@ s32 aerospark_uw_update(void)
     m0.b5 = g_ego_visit_mark;
     EgoStdMat_visit_thunk(&m0);
 
-    p10 = g_task_tag;
+    p10 = &g_task_tag;
     EgoTaskTag_run_tasks(&p10);
 
     m0.p0 = g_sym_0f70;
     m0.b5 = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
 
-    m0.p0 = g_sym_0fb0;
+    m0.p0 = &g_sym_0fb0;
     m0.b5 = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
 
     {
-        s32 v = *(s32 *)(g_task_tag + 16) & 1;
+        s32 v = g_task_tag.flags & 1;
         if (v & g_precam_task_tag_flags) {
-            if (*(u16 *)(g_sym_0fb0 + 24) == 0) {
+            if (g_sym_0fb0.count == 0) {
                 MsEffectTerminate(g_effect_id);
             }
         }
