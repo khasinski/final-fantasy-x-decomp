@@ -3,7 +3,6 @@
 #include "ffx/chr_shade.h"
 
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 
 extern Slot80 g_seymour_parts[];
@@ -87,9 +86,7 @@ int seymour_pyrefly_dark_close(Slot80 *p)
     for (i = 0; i < 9; i++) {
         Ch_DrawSetSituation(g_scene_chrs[i], 0);
     }
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int seymour_pyrefly_seymour_init(Slot80 *p)

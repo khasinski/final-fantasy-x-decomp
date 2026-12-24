@@ -1,6 +1,5 @@
 #include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 extern int g_tt_scene;
 extern float g_ripple2_tidus_surface_y;

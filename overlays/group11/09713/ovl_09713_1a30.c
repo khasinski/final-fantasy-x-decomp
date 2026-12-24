@@ -1,6 +1,5 @@
 #include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 extern float g_spirit_scale;
 extern int g_effect_frame;
 extern u8 g_spirit_path_pos;

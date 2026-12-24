@@ -1,6 +1,5 @@
 #include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 extern float g_swim_float_move_y;
 extern Slot80 g_floatmove_parts[];
 extern int g_effect_frame;

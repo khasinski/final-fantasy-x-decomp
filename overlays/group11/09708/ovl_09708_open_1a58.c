@@ -1,6 +1,5 @@
 #include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 extern float g_ripple_surface_y;
 extern char g_msg_s1_hamon_init[];

@@ -16,7 +16,6 @@ void lake_build_surface_mtx_bone(float (*)[4], void *, int, float, float);
 #define SHARED_S2 g_msg_s1_hamonlight_init
 #define SHARED_S3 g_effect_frame
 #include "shared/func_01B01378_09708.inc.c"
-#include "ovl_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

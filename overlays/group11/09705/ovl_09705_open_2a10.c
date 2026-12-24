@@ -7,7 +7,6 @@ extern float g_second_sparkle_positions[][4];
 extern Slot80 g_sparkle_parts[];
 extern char g_msg_s1_kirakira_init[];
 
-void sceVu0CopyVector(float *, float *);
 int celestial_mirror_find_active_slot(void);
 int effect_debug_log(char *, ...);
 void effect_debug_error(char *);

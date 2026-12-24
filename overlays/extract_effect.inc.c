@@ -23,58 +23,58 @@ extern void *g_target_hsv_palette;
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
 
-void extract_cue_resources(void *res)
+void extract_cue_resources(void *oef2)
 {
-    void **p = &g_extract_sound_cue;
+    void **soundCue = &g_extract_sound_cue;
 
-    op_oef2_set2(res);
-    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
-    op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *p = op_oef2_a_get(res, 6, 0);
+    op_oef2_set2(oef2);
+    op_oef2_tex_clut_cue_multi(oef2, 0, 1000, 0x100);
+    op_oef2_sound_cue_multi(oef2, 0, 1000, 0x100);
+    *soundCue = op_oef2_a_get(oef2, 6, 0);
 }
 
-void particle_slot_start_transform(Slot80 *o, int id,
+void particle_slot_start_transform(Slot80 *slot, int part,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    o->pose.angles[0] = (int)rx;
-    o->pose.angles[1] = (int)ry;
-    o->pose.position.x = x;
-    o->pose.angles[2] = (int)rz;
-    o->pose.position.y = y;
-    o->pose.position.z = z;
-    o->pose.scale[0] = sx;
-    o->pose.scale[1] = sy;
-    o->pose.scale[2] = sz;
-    o->pose.position.w = 1.0f;
-    o->slotIndex = 1;
-    o->pose.angles[3] = 1;
-    o->pose.scale[3] = 1.0f;
+    _pppStartPart(slot, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, part), 1);
+    slot->pose.angles[0] = (int)rx;
+    slot->pose.angles[1] = (int)ry;
+    slot->pose.position.x = x;
+    slot->pose.angles[2] = (int)rz;
+    slot->pose.position.y = y;
+    slot->pose.position.z = z;
+    slot->pose.scale[0] = sx;
+    slot->pose.scale[1] = sy;
+    slot->pose.scale[2] = sz;
+    slot->pose.position.w = 1.0f;
+    slot->slotIndex = 1;
+    slot->pose.angles[3] = 1;
+    slot->pose.scale[3] = 1.0f;
 }
 
-void particle_slot_update_active(Slot80 *o)
+void particle_slot_update_active(Slot80 *slot)
 {
-    if (o->slotIndex != 0) {
-        pppSetMatrix(o);
+    if (slot->slotIndex != 0) {
+        pppSetMatrix(slot);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
-            o->slotIndex = 0;
+        if (_pppRunPart(slot, PARTICLE_STEP_CALLBACKS) != 0) {
+            slot->slotIndex = 0;
         }
     }
 }
 
-int EXTRACT_INIT(int eff_id)
+int EXTRACT_INIT(int effectId)
 {
     int targetCount;
-    int size;
-    void **p30 = &g_target_hsv_palette;
+    int paletteSize;
+    void **palette = &g_target_hsv_palette;
 
-    g_effect_id = eff_id;
-    g_caster_id = MsGetEff2Chr(eff_id);
+    g_effect_id = effectId;
+    g_caster_id = MsGetEff2Chr(effectId);
     g_target_id = *MsGetTargetList(g_effect_id, &targetCount);
     g_caster_chr = MsGetChrHandle(g_caster_id);
     g_target_chr = MsGetChrHandle(g_target_id);
@@ -86,9 +86,9 @@ int EXTRACT_INIT(int eff_id)
     Ch_OptposGet(g_target_chr, 16, &g_extract_part.pose.position.x);
     g_extract_part.pose.position.w = 1.0f;
     Ch_ClutCreate(g_target_chr);
-    size = op_chara_hsv_size_get(g_target_chr);
-    *p30 = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, size + 0x400);
-    op_chara_hsv_make(g_target_chr, *p30);
+    paletteSize = op_chara_hsv_size_get(g_target_chr);
+    *palette = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, paletteSize + 0x400);
+    op_chara_hsv_make(g_target_chr, *palette);
     return 0;
 }
 
@@ -102,14 +102,14 @@ int effect_callback08_stub(void)
     return 0;
 }
 
-void chr_hsv_fade_step(void *chr, void *buf, int frame, int start, int len, int v0, int v1)
+void chr_hsv_fade_step(void *chr, void *palette, int frame, int start, int duration, int from, int to)
 {
-    int val;
+    int value;
 
     frame -= start;
-    if (frame > 0 && frame <= len) {
-        val = ((v1 - v0) * frame) / len + v0;
-        op_chara_hsv(chr, buf, 0, -val, val, 0);
+    if (frame > 0 && frame <= duration) {
+        value = ((to - from) * frame) / duration + from;
+        op_chara_hsv(chr, palette, 0, -value, value, 0);
     }
 }
 

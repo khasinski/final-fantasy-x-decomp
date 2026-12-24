@@ -2,7 +2,6 @@
 /* Battle-effect overlay 09709: 0x01B011B0..0x01B013BC */
 
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 extern float g_ripple_yuna_surface_y;
 extern float g_ripple_tidus_surface_y;

@@ -2,7 +2,6 @@
 /* Battle-effect overlay 09709: 0x01B017B0..0x01B0197C */
 
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 extern float g_swimmove_surface_y;
 extern char g_msg_s1_swimmove_init[];

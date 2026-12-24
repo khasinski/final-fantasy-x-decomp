@@ -1,6 +1,5 @@
 #include "looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B015C0..0x01B0175C */
-#include "ovl_globals.h"
 #include "externs.h"
 
 extern float g_swim_surface_y;

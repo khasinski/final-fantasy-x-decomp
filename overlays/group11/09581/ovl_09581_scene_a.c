@@ -4,7 +4,6 @@
 
 #include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 extern int g_pyreflies_slot_args[];
 extern float g_pyreflies_part_positions[][4];
 extern Slot80 g_pyreflies_parts[];
@@ -35,10 +34,7 @@ void home_pyreflies_part_start(Slot80 *p)
     SetPartPosition(p, 0.0f, 0.0f, 0.0f);
     SetPartAngles(p, 0, 0, 0);
     s = ((float)(rand() & 0x7FFF) / 32767.0f) * (0.1f - 0.07f) + 0.07f;
-    p->pose.scale[0] = s;
-    p->pose.scale[1] = s;
-    p->pose.scale[2] = s;
-    p->pose.scale[3] = 1.0f;
+    SetPartScale(p, s);
 }
 
 int home_pyreflies_slot_start(int *arg)

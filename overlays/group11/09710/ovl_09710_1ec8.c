@@ -5,11 +5,6 @@ extern int g_effect_frame;
 extern int g_yuna_chr;
 extern char g_msg_s1_swimmove_init[];
 
-extern u8 g_pppWorldMatrix;
-extern u8 g_pppCameraMatrix;
-extern u8 g_pppWorldViewMatrix;
-extern u8 g_pppScreenMatrix;
-extern u8 g_pppWorldScreenMatrix;
 
 extern void mtx_make_scale_uniform(void *, float);
 extern int effect_debug_log(char *, ...);

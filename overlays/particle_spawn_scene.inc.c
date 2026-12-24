@@ -30,13 +30,13 @@ void SPAWN_SCENE_WORK_INIT(void);
 
 int SPAWN_SCENE_INIT(void)
 {
-    u8 *p = g_ovl_buf;
+    u8 *mem = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
     P8Task *task;
 
-    g_ppp_packet_buf = p + 0x40000;
-    g_particle_heap_buf = p;
-    g_scene_work = (SPAWN_SCENE_WORK *)(p + 0x140000);
+    g_ppp_packet_buf = mem + 0x40000;
+    g_particle_heap_buf = mem;
+    g_scene_work = (SPAWN_SCENE_WORK *)(mem + 0x140000);
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     SPAWN_SCENE_WORK_INIT();
@@ -52,10 +52,10 @@ int SPAWN_SCENE_INIT(void)
 
 void SPAWN_SCENE_SCRIPT_TASK(P8Task *task)
 {
-    SPAWN_SCENE_WORK *w = g_scene_work;
+    SPAWN_SCENE_WORK *work = g_scene_work;
 
     if (effect_script_run(&g_scene_script) == 1) {
-        w->done = 1;
+        work->done = 1;
         SPAWN_SCENE_CLEANUP();
         effect_task_free(task);
     }
@@ -63,9 +63,9 @@ void SPAWN_SCENE_SCRIPT_TASK(P8Task *task)
 
 void SPAWN_SCENE_PARTICLES_TASK(P8Task *task)
 {
-    SPAWN_SCENE_WORK *w = g_scene_work;
+    SPAWN_SCENE_WORK *work = g_scene_work;
 
-    if (particle_mgr_update(&g_ovl_mgr, g_ppp_packet_buf) == 1 && w->done == 1) {
+    if (particle_mgr_update(&g_ovl_mgr, g_ppp_packet_buf) == 1 && work->done == 1) {
         MsEffectTerminate(g_ovl_arg0);
     }
 }

@@ -6,11 +6,6 @@ extern Slot80 g_s2_ripple_parts[];
 extern struct Chr *g_tidus_chr;
 extern struct Chr *g_yuna_chr;
 
-extern u8 g_pppWorldMatrix;
-extern u8 g_pppCameraMatrix;
-extern u8 g_pppWorldViewMatrix;
-extern u8 g_pppScreenMatrix;
-extern u8 g_pppWorldScreenMatrix;
 
 extern void lake_build_surface_mtx_bone3(void *, struct Chr *, float, float);
 

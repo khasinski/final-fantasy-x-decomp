@@ -8,11 +8,6 @@ extern float g_ripple_light_yuna_surface_y;
 extern Slot80 g_ripple_light_parts[];
 extern char g_msg_s1_hamonlight_init[];
 
-extern u8 g_pppWorldMatrix;
-extern u8 g_pppCameraMatrix;
-extern u8 g_pppWorldViewMatrix;
-extern u8 g_pppScreenMatrix;
-extern u8 g_pppWorldScreenMatrix;
 
 extern void lake_build_surface_mtx_bone3(void *, struct Chr *, float, float);
 extern int effect_debug_log(char *, ...);

@@ -1,6 +1,5 @@
 #include "looping_particle.h"
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 extern Slot80 g_s1_ripple_parts[];
 

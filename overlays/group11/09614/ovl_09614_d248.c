@@ -125,7 +125,7 @@ void dark_ixion_summon_scene_task(EgoTaskCall *call)
 {
     EgoFloat4 matrix[4];
     EgoFloat4 position;
-    EgoFloat4 vector;           /* not used */
+    EgoFloat4 vector;           /* DEBT(PADDING): nothing uses it, but the frame has its 16 bytes */
     s32 i;
     SceneWork *work = call->context;
     EgoNdPart *casterPart = &g_scene_parts[1];
