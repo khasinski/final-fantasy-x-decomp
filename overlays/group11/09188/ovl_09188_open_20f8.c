@@ -6,11 +6,11 @@
  * .text: 0x01B020F8..0x01B02818 (1 function).
  */
 #include "p6_character_group.h"
-#include "model_light_fade.h"
+#include "ego_objects.h"
 
 extern void *g_effect_oef2;
 extern int g_effect_id;
-extern u8 g_root_pos[];
+extern EgoVec g_root_pos;
 extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
@@ -32,33 +32,36 @@ extern EgoNdPart g_part0;
 extern EgoNdPart g_part1;
 extern EgoNdPart g_part2;
 extern ModelLight g_bg_light;
-extern EgoMotionSlot g_auto_life_se;
+extern EgoSe g_auto_life_se;
 extern float g_target_top_offset_y;
 extern struct HeapMgr g_particle_heap_mgr;
 extern void *g_particle_cfg;
 
 extern void EgoTgts_init(EgoTgtsInit *);
-extern void EgoBgVal_init(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoVec_init(void *);
 extern void EgoChrPos2_init(void *);
-extern void EgoStdMat_init(EgoStdMatInit *);
-extern void EgoSe_start_thunk(void *);
-extern void EgoSe_init(EgoGroupMotion *);
-extern void EgoNdPart_init(EgoPartArg *);
-extern void EgoListItm_unlink(void *);
+
+static __inline__ void ego_tgts_init_group(EgoTgts *group, EgoNode *parent, int sourceId, int context, u8 flags)
+{
+    EgoTgtsInit m;
+    m.group = group;
+    m.parent = parent;
+    m.sourceId = sourceId;
+    m.context = context;
+    m.flags = flags;
+    EgoTgts_init(&m);
+}
+
+static __inline__ void ego_pos50_init(EgoPosNode50 *obj, EgoNode *parent, EgoChr *chr)
+{
+    struct { EgoPosNode50 *obj; EgoNode *parent; EgoChr *chr; } m;
+    m.obj = obj;
+    m.parent = parent;
+    m.chr = chr;
+    EgoChrPos2_init(&m);
+}
 
 void auto_life_scene_task(EgoGroupCallback *arg)
 {
-    union {
-        void *p[6];
-        EgoTgtsInit grp;
-        EgoGroupFade fade;
-        EgoStdMatInit link;
-        EgoPartArg part;
-        EgoGroupMotion mot;
-    } msg;
     EgoGroupEffect *eff = arg->effect;
 
     eff->elapsed += 1.0f / 30.0f;
@@ -68,19 +71,8 @@ void auto_life_scene_task(EgoGroupCallback *arg)
 retry:
     switch (eff->state) {
         case 0:
-            {
-                int one;
-            msg.grp.group = &g_target_group;
-            msg.grp.parent = &g_scene_root;
-            msg.grp.sourceId = g_effect_id;
-            msg.grp.context = 0;
-            one = 1;
-            msg.grp.flags = one;
-            EgoTgts_init(&msg.grp);
-
-            msg.p[0] = &g_bg_light;
-            msg.p[1] = &g_scene_root;
-            EgoBgVal_init(&msg);
+            ego_tgts_init_group(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
+            ego_bg_val_init(&g_bg_light, &g_scene_root);
             g_bg_light.currentColor[0] = 1.0f;
             g_bg_light.currentColor[1] = 1.0f;
             g_bg_light.currentColor[2] = 1.0f;
@@ -89,13 +81,8 @@ retry:
             g_bg_light.color[2] = 1.0f / 3.0f;
             g_bg_light.color[1] = 1.0f / 3.0f;
             g_bg_light.color[0] = 1.0f / 3.0f;
-            msg.fade.obj = &g_bg_light;
-            msg.fade.mode = one;
-            msg.fade.step = 0.03f;
-            EgoBgVal_start_fade(&msg);
-
+            ego_bg_val_start_fade(&g_bg_light, 1, 0.03f);
             eff->state = 10;
-            }
             /* fallthrough */
         case 10:
             {
@@ -105,51 +92,22 @@ retry:
                 EgoVec *scl = &g_part3_scale;
                 EgoNdPart *ppp = &g_part3;
 
-                void *slot = P6_GROUP_SLOT(grp, eff->index);
-
-                msg.p[0] = pos;
-                msg.p[1] = &g_scene_root;
-                msg.p[2] = slot;
-                EgoChrPos2_init(&msg);
+                ego_pos50_init(pos, &g_scene_root, &grp->slots[eff->index].character);
                 pos->mode = 0;
                 pos->off_y = -26.0f;
 
-                msg.p[0] = scl;
-                msg.p[1] = &g_scene_root;
-                EgoVec_init(&msg);
+                ego_vec_init(scl, &g_scene_root);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.5f;
 
-                msg.link.obj = xf;
-                msg.link.ringParent = &g_scene_root;
-                msg.link.parent = &g_root_mat;
-                msg.link.n0 = &pos->position;
-                msg.link.n1 = &g_root_rot;
-                msg.link.n2 = scl;
-                EgoStdMat_init(&msg.link);
+                ego_std_mat_init(xf, &g_scene_root, &g_root_mat, &pos->position, &g_root_rot, scl);
                 xf->order = 1;
 
-                msg.part.obj = ppp;
-                msg.part.parent = &g_effect_root;
-                msg.part.transform = xf;
-                msg.part.res = g_particle_cfg;
-                msg.part.heap = &g_particle_heap_mgr;
-                msg.part.idx = 3;
-                EgoNdPart_init(&msg.part);
-
-                msg.mot.obj = &g_auto_life_se;
-                msg.mot.parent = &g_scene_root;
-                msg.mot.transform = xf;
-                msg.mot.data = g_root_pos;
-                msg.mot.resource = g_effect_oef2;
-                msg.mot.mode = 0;
-                EgoSe_init(&msg.mot);
-
-                msg.p[0] = &g_auto_life_se;
-                msg.p[1] = 0;
-                EgoSe_start_thunk(&msg);
+                ego_part_init(ppp, &g_effect_root, xf, g_particle_cfg, &g_particle_heap_mgr, 3);
+                ego_se_init(&g_auto_life_se, &g_scene_root, xf, &g_root_pos, g_effect_oef2, 0);
+                ego_se_start(&g_auto_life_se, 0);
 
                 eff->frame = 0;
                 eff->state++;
@@ -169,39 +127,20 @@ retry:
                 EgoVec *scl = &g_part0_scale;
                 EgoNdPart *ppp = &g_part0;
 
-                void *slot = P6_GROUP_SLOT(grp, eff->index);
-
-                msg.p[0] = pos;
-                msg.p[1] = &g_scene_root;
-                msg.p[2] = slot;
-                EgoChrPos2_init(&msg);
+                ego_pos50_init(pos, &g_scene_root, &grp->slots[eff->index].character);
                 pos->mode = 4;
                 pos->off_y = g_target_top_offset_y;
 
-                msg.p[0] = scl;
-                msg.p[1] = &g_scene_root;
-                EgoVec_init(&msg);
+                ego_vec_init(scl, &g_scene_root);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.0f;
 
-                msg.link.obj = xf;
-                msg.link.ringParent = &g_scene_root;
-                msg.link.parent = &g_root_mat;
-                msg.link.n0 = &pos->position;
-                msg.link.n1 = &g_root_rot;
-                msg.link.n2 = scl;
-                EgoStdMat_init(&msg.link);
+                ego_std_mat_init(xf, &g_scene_root, &g_root_mat, &pos->position, &g_root_rot, scl);
                 xf->order = 1;
 
-                msg.part.obj = ppp;
-                msg.part.parent = &g_effect_root;
-                msg.part.transform = xf;
-                msg.part.res = g_particle_cfg;
-                msg.part.heap = &g_particle_heap_mgr;
-                msg.part.idx = 0;
-                EgoNdPart_init(&msg.part);
+                ego_part_init(ppp, &g_effect_root, xf, g_particle_cfg, &g_particle_heap_mgr, 0);
 
                 eff->frame = 0;
                 eff->state++;
@@ -221,39 +160,20 @@ retry:
                 EgoVec *scl = &g_part1_scale;
                 EgoNdPart *ppp = &g_part1;
 
-                void *slot = P6_GROUP_SLOT(grp, eff->index);
-
-                msg.p[0] = pos;
-                msg.p[1] = &g_scene_root;
-                msg.p[2] = slot;
-                EgoChrPos2_init(&msg);
+                ego_pos50_init(pos, &g_scene_root, &grp->slots[eff->index].character);
                 pos->mode = 3;
                 pos->off_y = -1.5f;
 
-                msg.p[0] = scl;
-                msg.p[1] = &g_scene_root;
-                EgoVec_init(&msg);
+                ego_vec_init(scl, &g_scene_root);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.2f;
 
-                msg.link.obj = xf;
-                msg.link.ringParent = &g_scene_root;
-                msg.link.parent = &g_root_mat;
-                msg.link.n0 = &pos->position;
-                msg.link.n1 = &g_root_rot;
-                msg.link.n2 = scl;
-                EgoStdMat_init(&msg.link);
+                ego_std_mat_init(xf, &g_scene_root, &g_root_mat, &pos->position, &g_root_rot, scl);
                 xf->order = 1;
 
-                msg.part.obj = ppp;
-                msg.part.parent = &g_effect_root;
-                msg.part.transform = xf;
-                msg.part.res = g_particle_cfg;
-                msg.part.heap = &g_particle_heap_mgr;
-                msg.part.idx = 1;
-                EgoNdPart_init(&msg.part);
+                ego_part_init(ppp, &g_effect_root, xf, g_particle_cfg, &g_particle_heap_mgr, 1);
 
                 eff->frame = 0;
                 eff->state++;
@@ -272,30 +192,16 @@ retry:
                 EgoPosNode50 *pos = &g_target_top_pos;
                 EgoNdPart *ppp = &g_part2;
 
-                msg.p[0] = scl;
-                msg.p[1] = &g_scene_root;
-                EgoVec_init(&msg);
+                ego_vec_init(scl, &g_scene_root);
                 scl->v.x = 1.0f;
                 scl->v.y = 1.0f;
                 scl->v.z = 1.0f;
                 scl->v.w = 1.0f;
 
-                msg.link.obj = xf;
-                msg.link.ringParent = &g_scene_root;
-                msg.link.parent = &g_root_mat;
-                msg.link.n0 = &pos->position;
-                msg.link.n1 = &g_root_rot;
-                msg.link.n2 = scl;
-                EgoStdMat_init(&msg.link);
+                ego_std_mat_init(xf, &g_scene_root, &g_root_mat, &pos->position, &g_root_rot, scl);
                 xf->order = 1;
 
-                msg.part.obj = ppp;
-                msg.part.parent = &g_effect_root;
-                msg.part.transform = xf;
-                msg.part.res = g_particle_cfg;
-                msg.part.heap = &g_particle_heap_mgr;
-                msg.part.idx = 2;
-                EgoNdPart_init(&msg.part);
+                ego_part_init(ppp, &g_effect_root, xf, g_particle_cfg, &g_particle_heap_mgr, 2);
 
                 eff->frame = 0;
                 eff->state++;
@@ -307,11 +213,7 @@ retry:
                 g_bg_light.color[1] = 1.0f;
                 g_bg_light.color[2] = 1.0f;
                 g_bg_light.color[3] = 1.0f;
-                msg.fade.obj = &g_bg_light;
-                msg.fade.mode = 0;
-                msg.fade.step = 0.025f;
-                msg.fade.value = 1.0f;
-                EgoBgVal_start_fade_with_threshold(&msg);
+                ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.025f, 1.0f);
                 eff->state = 10000;
                 goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
@@ -323,11 +225,7 @@ retry:
             }
             break;
         case 10000:
-            {
-                void *end_msg[1];
-                end_msg[0] = arg->task;
-                EgoListItm_unlink(end_msg);
-            }
+            ego_task_unlink(arg->task);
             break;
     }
     eff->frame++;
