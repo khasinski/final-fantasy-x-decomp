@@ -4,9 +4,6 @@
  * ovl_09317_32e0.c, which drives monster 1 in the same way 30 frames later and applies the damage. */
 #include "scene.h"
 #include "../../vector_ops.h"
-/* DEBT(ORDER): Keep the camera initialization address independent of the
- * reference saved for the later binding call. Both refer to g_monster2_ego_chr. */
-extern u8 cameraInit[] __asm__("g_monster2_ego_chr");
 extern EgoChrs g_battle_chrs;
 extern EgoVec g_scene_vecs[4];
 extern EgoStdMat g_scene_mats[2];
@@ -100,10 +97,10 @@ static __inline__ void start_camera(void *camera, void *parent, int kind, u8 fla
         int kind;
         u8 flags;
     } m;
-    m.parent = parent;
-    m.flags = flags;
-    m.kind = kind;
     m.camera = camera;
+    m.parent = parent;
+    m.kind = kind;
+    m.flags = flags;
     EgoChr_init(&m);
 }
 
@@ -247,6 +244,21 @@ static __inline__ void quake(void *camera, int a, float b, float c, float d, flo
     EgoShake_start(&m);
 }
 
+static __inline__ void vec3_sub(float *dst, float *a, float *b)
+{
+    OVL_VEC3_SUB(dst, a, b);
+}
+
+static __inline__ void vec3_add(float *dst, float *a, float *b)
+{
+    OVL_VEC3_ADD(dst, a, b);
+}
+
+static __inline__ void vec3_scale(float *dst, float *src, float k)
+{
+    VU0_KE_SCALE_XYZ(dst, src, k);
+}
+
 static __inline__ void calc_center(float *dst)
 {
     float pos[4];
@@ -254,31 +266,22 @@ static __inline__ void calc_center(float *dst)
     float origin[4];
     s32 i;
     s32 n;
-    /* DEBT(REG): retail keeps the hit position address in s4 for the whole scan; without the pin the
-       inlined array address and this pointer get separate registers joined by a copy. */
-    register float *p __asm__("$20");
-
-    /* i is mentioned first so that it is numbered, and allocated, ahead of n. */
-    n = i = 0;
+    n = 0;
     sceVu0CopyVector(origin, g_root_pos_vec);
-    p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
     sum[3] = 1.0f;
-    for (; i < g_target_count; i++) {
+    for (i = 0; i < g_target_count; i++) {
         if (MsEffectGetTargetFlag(g_target_ids[i])) {
             MsGetChrBtlPos(g_target_ids[i], pos);
-            OVL_VEC3_SUB(p, p, origin);
-            OVL_VEC3_ADD(sum, sum, p);
+            vec3_sub(pos, pos, origin);
+            vec3_add(sum, sum, pos);
             n++;
         }
     }
-    {
-        float inv = 1.0f / n;
-        VU0_KE_SCALE_XYZ(p, sum, inv);
-    }
-    OVL_VEC3_ADD(dst, origin, p);
+    vec3_scale(pos, sum, 1.0f / n);
+    vec3_add(dst, origin, pos);
     dst[3] = 1.0f;
 }
 
@@ -297,11 +300,10 @@ again:
         EgoVec *pos;
         float *center;
         void *model = g_monster2_rot;
-        int kind = 21;
         cam = g_monster2_ego_chr;
         data = g_monster2_rot_vec;
-        pos = &g_scene_vecs[3];
         start_collection(c, g_scene_root, g_caster_id, 16);
+        pos = &g_scene_vecs[3];
         list = MsGetTargetList(g_caster_id, &count);
         w->count = 0;
         for (i = 0; i < c->count; i++, list++) {
@@ -316,7 +318,7 @@ again:
             }
         }
         center = &pos->v.x;
-        start_camera(cameraInit, g_scene_root, kind, 0);
+        start_camera(g_monster2_ego_chr, g_scene_root, 21, 0);
         call_EgoShake_init(g_screen_shake, g_scene_root);
         start_group(g_chr_draw, g_effect_root, c, 255);
         call_EgdBlur_init(g_screen_blur, g_effect_root);
