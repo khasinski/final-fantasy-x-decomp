@@ -670,11 +670,10 @@ void Atel_SetLevelVectorsXZ(Actor *a, float x, float z) {
     Atel_SetLevelVectors(a, x, 0.0f, z);
 }
 
-s32 Script_StopMove(Actor *actor, s32 slotIndex)
+void Script_StopMove(Actor *actor, s32 slotIndex)
 {
     ActorBind *bind;
     ActorMovement *destination;
-    s32 more;
     s32 selected;
     s32 i;
     ActorMovement *source;
@@ -689,11 +688,9 @@ s32 Script_StopMove(Actor *actor, s32 slotIndex)
     {
         Script_StopTurn(actor, selected);
     }
-    i = 0;
-    destination = actor->movements;
-    /* DEBT(ORDER): retain the loop condition as the returned completion status. */
-    for (; (more = i < ATEL_ACTOR_SLOTS); i++)
+    for (i = 0; i < ATEL_ACTOR_SLOTS; i++)
     {
+        destination = &actor->movements[i];
         bind = AtelGetSlotBind(actor, i);
         if (bind->movement == source)
         {
@@ -708,17 +705,14 @@ s32 Script_StopMove(Actor *actor, s32 slotIndex)
             destination->progress = source->progress;
             destination->durationOrStep = source->durationOrStep;
         }
-        destination++;
     }
-    return more;
 }
 
-s32 Script_StopTurn(Actor *actor, s32 slotIndex)
+void Script_StopTurn(Actor *actor, s32 slotIndex)
 {
     ActorBind *bind;
     ActorRotation *destination;
     ActorRotation *source;
-    s32 more;
     s32 i;
     s32 selected;
 
@@ -727,12 +721,10 @@ s32 Script_StopTurn(Actor *actor, s32 slotIndex)
     {
         selected = (s32) actor->slotIdx;
     }
-    i = 0;
-    destination = actor->rotations;
     source = AtelGetSlotBind(actor, selected)->rotation;
-    /* DEBT(ORDER): retain the loop condition as the returned completion status. */
-    for (; (more = i < ATEL_ACTOR_SLOTS); i++)
+    for (i = 0; i < ATEL_ACTOR_SLOTS; i++)
     {
+        destination = &actor->rotations[i];
         bind = AtelGetSlotBind(actor, i);
         if (bind->rotation == source)
         {
@@ -747,9 +739,7 @@ s32 Script_StopTurn(Actor *actor, s32 slotIndex)
             destination->durationOrStep = source->durationOrStep;
             destination->progress = source->progress;
         }
-        destination++;
     }
-    return more;
 }
 
 void Atel_ShareMoveBlock(Actor *a, int n, int mask, int flags) {

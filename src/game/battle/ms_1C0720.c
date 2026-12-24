@@ -30,7 +30,6 @@ int MsSetFirstCTB(int mode)
     int i;
     int min;
     int v;
-    u16 flags;
 
     min = -1;
     for (i = 0; i < 0x1F; i++) {
@@ -72,8 +71,10 @@ int MsSetFirstCTB(int mode)
             v = v > -1 ? v : 0;
             break;
         }
-        flags = c->params.abilityFlags[0]; /* DEBT(FAKE): permuter-found temp; matches the monster-loop register use. */
-        c->params.ctb = MsAdjustCTB(c, !((flags >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
+        if ((c->params.abilityFlags[0] >> BTL_AB0_FIRST_STRIKE) & 1) {
+            v = 0;
+        }
+        c->params.ctb = MsAdjustCTB(c, v, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
         if (c->participation.bytes.active != 0) {
             if (min < 0 || c->params.ctb < min) {
                 min = c->params.ctb;

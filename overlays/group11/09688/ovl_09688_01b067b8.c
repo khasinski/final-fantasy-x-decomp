@@ -76,10 +76,10 @@ void seeded_trail_draw_zbias(SeededTrail *tr, EffectVec *basis, EffectVec *curPo
         }
 
         seed = (seed * 0x80D + 7) & 0xFFFF;
-        draw->color.channel[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
-        draw->color.channel[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[0] = (tr->endColor.rgba[0] * i + tr->startColor.rgba[0] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[1] = (tr->endColor.rgba[1] * i + tr->startColor.rgba[1] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[2] = (tr->endColor.rgba[2] * i + tr->startColor.rgba[2] * (tr->steps - i)) / tr->steps;
+        SHAPE_RGBA(*draw)[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
         if (acc >= segLen) {
             MMI_COPY_VEC_A3(&interp, &p0);
@@ -105,7 +105,7 @@ void seeded_trail_draw_zbias(SeededTrail *tr, EffectVec *basis, EffectVec *curPo
             sceVu0MulMatrix(mat0, m1, mat0);
         }
 
-        if (draw->color.channel[3] != 0) {
+        if (SHAPE_RGBA(*draw)[3] != 0) {
             draw->packet = op_shape_draw(SeededTrailImage(tr, seed), draw);
         }
     }

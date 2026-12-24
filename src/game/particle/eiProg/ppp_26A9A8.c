@@ -45,24 +45,19 @@ void *pppAlloc(HHead *h, int size)
     HBlk *nb;
 
     size = ((size + 15) & 0xFFFFFFF0) + sizeof(HBlk);
-    /* DEBT(GOTO): the search loop is entered from three places (layout of the original) */
-    if (h->cur == 0) {
-        goto init; /* DEBT(GOTO): preserve ee-gcc CFG */
+    if (h->cur != 0) {
+        b = h->cur->next;
+    } else {
+        b = h->first->next;
+        h->cur = h->first;
     }
-    b = h->cur->next;
-    goto search; /* DEBT(GOTO): preserve ee-gcc CFG */
-wrap:
-    b = h->last;
-    h->cur = 0;
-    goto search; /* DEBT(GOTO): preserve ee-gcc CFG */
-init:
-    b = h->first->next;
-    h->cur = h->first;
-search:
+retry:
     for (;;) {
         if (b->prev == 0) {
             if (h->cur != 0) {
-                goto wrap; /* DEBT(GOTO): preserve ee-gcc CFG */
+                b = h->last;
+                h->cur = 0;
+                goto retry; /* DEBT(GOTO): search once more from the end (a nested loop is 54 instructions off) */
             }
             return 0;
         }

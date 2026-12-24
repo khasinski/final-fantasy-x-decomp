@@ -20,8 +20,7 @@ void EgoBgVal_visit(register EgoIter *it)
     }
     obj = (ModelLight *)it->cur;
     if ((obj->flags & 1) != 0) {
-        /* DEBT(FAKE): Preserve the handwritten VU interpolation block and its retail instruction scheduling. */
-        OVL_APPROACH_2_NR(obj->currentColor, obj->color, &obj->rate, obj->currentAmbient, obj->factors);
+        OVL_APPROACH_2(obj->currentColor, obj->color, &obj->rate, obj->currentAmbient, obj->factors);
     } else {
         obj->progress += obj->rate;
         if (obj->progress >= 1.0f) {

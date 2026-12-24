@@ -352,7 +352,6 @@ void Enc_ResetAll(int a) {
     Enc_ResetWeights(a, 0);
 }
 
-/* DEBT(CAST): the allocator accepts resident-table pointers as integer handles. */
 void MsBattleAllFree(void)
 {
     MsBattleFree();
@@ -620,7 +619,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     btl.ending.bytes.waitForEffects = 0;
     btl.ending.bytes.gameOver = 0;
     btl.cursorType = 0;
-    btl.f212D = 0;
+    btl.mapCenterOn = 0;
     btl.f58 = 0;
     btl.weaponReadIndex = 0;
     btl.f5B = 0;
@@ -981,11 +980,10 @@ void MsBtlBridgeEvent2Btl(void)
                         int ok = 0;
                         int st = AtelGetEventElemPosFromID(i, w);
                         if (wp->chr == 0) {
-                            volatile BtlChr *target = wp; /* DEBT(FAKE): forces reloads of the target */
-                            target->bindElement = st;
                             ok = 1;
-                            target->chr = attachment.character;
-                            target->modelId = wid;
+                            wp->chr = attachment.character;
+                            wp->modelId = wid;
+                            wp->bindElement = st;
                         }
                         if (!ok) {
                             if (w == 0) {
@@ -1014,15 +1012,15 @@ void MsBtlBridgeBtl2Event(void) {
     int count;
     int i;
     Chr *handle;
+    BtlChr *tmp;
 
     for (i = 0; i < 0x1F; i++) {
         MsStatusEffectClear(i);
     }
     for (i = 0; i < 0x5D; i++) {
-        register BtlChr *c __asm__("$3") = MsGetChr(i); /* DEBT(REG): move the returned battle record to v1 before loading its model. */
-        __asm__("" : "+r"(c)); /* DEBT(ORDER): finish the record move before reading the model pointer. */
-        handle = c->chr;
-        if (handle != 0 && c->isSpecialWeapon == 0) {
+        tmp = MsGetChr(i);
+        handle = tmp->chr;
+        if (handle != 0 && tmp->isSpecialWeapon == 0) {
             Ch_SetThickness(handle, -1.0f);
             Ch_TextureSetAnimTimer(handle, 1);
             Ch_ClutEnable(handle, 0);
@@ -1058,9 +1056,12 @@ void MsBtlBridgeBtl2Event(void) {
             if ((u32)pc != ATEL_PC_NONE) {
                 if (pc >= 0) {
                     if (pc < 0x1C) {
-                        BtlChr *tmp = MsGetChr(pc);
-                        Chr *th = tmp->chr;
-                        int tid = tmp->modelId;
+                        Chr *th;
+                        int tid;
+
+                        tmp = MsGetChr(pc);
+                        th = tmp->chr;
+                        tid = tmp->modelId;
                         if (th != 0 && tid == char_id) {
                             chr_idx = pc;
                             c = tmp;
@@ -1070,9 +1071,12 @@ void MsBtlBridgeBtl2Event(void) {
             }
             if (c == 0) {
                 for (j = 0; j < 0x1F; j++) {
-                    BtlChr *tmp = MsGetChr(j);
-                    Chr *th = tmp->chr;
-                    int tid = tmp->modelId;
+                    Chr *th;
+                    int tid;
+
+                    tmp = MsGetChr(j);
+                    th = tmp->chr;
+                    tid = tmp->modelId;
                     if (th != 0 && tid == char_id) {
                         chr_idx = j;
                         c = tmp;

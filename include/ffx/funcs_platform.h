@@ -191,7 +191,7 @@ int sceSifLoadModuleBuffer(int a, int b, int c);
 int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d);
 int sceSifLoadModule(const char *path, int arglen, const char *args);
 int sceSifLoadStartModule(const char *path, int arglen, const char *args, int *res);
-int sceSifLoadElfPart(const char *a, const char *b, int c);
+int sceSifLoadElfPart(const char *a, const char *b, int *c);
 int TkCheckPlayVoice(void);
 SqsStreamStatus *SqsStraightStreamingRecord(void);
 int SqsMusicDataSend(SqsMusicHeader *music);
@@ -229,7 +229,7 @@ void _sceFsSemInit(void);
 int _sceCallCode(const char *a, int b);
 int _sceSifLoadModuleBuffer(int a, int b, int c, int *d);
 int _sceSifLoadModule(const char *path, int arglen, const char *args, int *res, int rpc);
-int _sceSifLoadElfPart(const char *a, const char *b, int c, int d);
+int _sceSifLoadElfPart(const char *a, const char *b, int *result, int rpc);
 
 /* Development code at 0x02000000 and above; it is not on the disc. */
 void func_20591E8(void);

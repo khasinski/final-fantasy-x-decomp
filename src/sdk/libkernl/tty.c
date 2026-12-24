@@ -396,7 +396,6 @@ INCLUDE_HASM("sdk/libkernl/tty", sceSifSetDChain);
 void isceSifSetDChain(void);
 INCLUDE_HASM("sdk/libkernl/tty", isceSifSetDChain);
 
-void sceSifSetReg(void);
 INCLUDE_HASM("sdk/libkernl/tty", sceSifSetReg);
 
 u32 sceSifGetReg(u32 reg);

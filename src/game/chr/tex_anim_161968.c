@@ -31,24 +31,15 @@ void TexAnim_ResetPos(int slot, int channel, int value)
         TexAnimChannel *entry;
 
         if (channel == 1) {
-            s8 *end;
-            TexAnimChannel *current;
-            int active;
-            s8 *flag;
+            int active = 1;
+            int i;
 
-            end = work->flags + 64;
-            /* DEBT(ORDER): keep the end pointer in a register before setting up the two cursors. */
-            __asm__("");
-            current = work->ent;
-            active = 1;
-            flag = work->flags;
-            do {
-                if (*flag++ == active) {
-                    entry = current;
+            for (i = 0; i < 64; i++) {
+                if (work->flags[i] == active) {
+                    entry = &work->ent[i];
                     set_channel_value(entry, value);
                 }
-                current++;
-            } while ((sptr)flag < (sptr)end);
+            }
         } else {
             entry = &work->ent[channel];
             set_channel_value(entry, value);

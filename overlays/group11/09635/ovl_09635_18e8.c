@@ -9,20 +9,18 @@ float Ch_GetJimen(void *chr);
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
 
 void *effect_target_get_handle(int a0);
-void effect_target_set_rot(float a0);
+void effect_target_set_rot(int index, float yaw);
 float effect_target_get_height(int a0);
 
-void hellbiter_set_target_yaw(float a0)
+void hellbiter_set_target_yaw(int index, float yaw)
 {
-    register float c __asm__("$f1") = 4.712389f; /* DEBT(REG): pin to match ee-gcc register allocation */
-    float f = c - a0;
-
-    if (f > 3.1415927f) {
-        f -= 6.2831855f;
-    } else if (f < -3.1415927f) {
-        f += 6.2831855f;
+    yaw = 4.712389f - yaw;
+    if (yaw > 3.1415927f) {
+        yaw -= 6.2831855f;
+    } else if (yaw < -3.1415927f) {
+        yaw += 6.2831855f;
     }
-    effect_target_set_rot(f);
+    effect_target_set_rot(index, yaw);
 }
 
 void hellbiter_target_get_pos(int a0, float *a1, int a2)

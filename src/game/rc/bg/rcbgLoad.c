@@ -6,6 +6,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_fx_ext.h"
+#include "ffx/gs_image.h"
 
 u8 *rcbgLayerGetPalData(RcbgLayer *v) {
     if (v->palette.img != 0) {
@@ -79,62 +80,48 @@ void rcbgSceneChkLayer(RcbgScene *t) {
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
 
 void rcbgSceneChkSortLayer(RcbgScene *t) {
-    int overflow = 0;
-    int addr = 0;
-    RcbgLayer *e = t->layers;
+    RcbgLayer *e;
+    RcbgTrx *img;
+    RcbgTrx *pal;
     int n = t->count;
-    RcbgLayer *e0 = e;
+    int overflow = 0;
+    int tbp = 0;
+    int tbw;
     int i;
 
+    e = t->layers;
     for (i = 0; i < n; i++, e++) {
         if (e->flags & 0x10) {
-            register int w0 __asm__("$4") = e->i04; /* DEBT(REG): pin to match ee-gcc allocation */
-            register int neg1 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
-            int h;
-            int tmp;
-            int cond;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            neg1 = -1;
-            h = e->i08;
-            tmp = addr + 63;
-            __asm__("" : "+r"(h), "+r"(tmp) : "r"(neg1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            cond = (addr > neg1);
-            w0 += 0x7F;
-            h += 0x3F;
-            __asm__("" : : "r"(h)); /* DEBT(ORDER): keep h rounding before conditional move */
-            if (cond) {
-                tmp = addr;
+            int size = ((e->i04 + 0x7F) & ~0x7F) * ((e->i08 + 0x3F) & ~0x3F);
+            e->tbp0 = tbp / 64;
+            if (overflow) {
+                size /= 4;
             }
-            w0 = (w0 & ~0x7F) * (h & ~0x3F);
-            e->tbp0 = tmp >> 6;
-            if (overflow != 0) {
-                w0 >>= 2;
-            }
-            addr += w0;
-            if (overflow == 0 && addr > 0x67FFF) {
-                addr = 0xBC000;
-                e->tbp0 = 0x2F00;
+            tbp += size;
+            if (!overflow && tbp > 0x67FFF) {
+                tbp = 0xBC000;
+                e->tbp0 = tbp / 64;
                 overflow = 1;
             }
         }
     }
-    if (overflow == 0) {
-        addr = 0xBC000;
+    if (!overflow) {
+        tbp = 0xBC000;
     }
-    for (i = 0, e = e0; i < n; i++, e++) {
+    e = t->layers;
+    for (i = 0; i < n; i++, e++) {
         if (e->flags & 0x10) {
-            s32 prm;
-            RcbgTrx *pA0 = e->sub90.img;
-            RcbgTrx *pBC = e->palette.img;
-            e->cbp = addr / 64;
-            rcCalcTex0Prm(e->i04, e->i08, 0, 0, (u32 *)&prm);
-            addr += 0x100;
-            pA0->bitbltbuf = ((u64)e->tbp0 << 32) | ((u64)(s64)prm << 48) | 0x1B00000000000000ULL;
-            pBC->bitbltbuf = ((u64)e->cbp << 32) | 0x0001000000000000ULL;
-            rcbgTrxSetNo(pA0, 0);
+            img = e->sub90.img;
+            pal = e->palette.img;
+            e->cbp = tbp / 64;
+            tbp += 256;
+            rcCalcTex0Prm(e->i04, e->i08, 0, 0, &tbw);
+            img->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, e->tbp0, tbw, 0x1B);
+            pal->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, e->cbp, 1, 0);
+            rcbgTrxSetNo(img, 0);
             rcbgPalSetNo(&e->palette, 0);
-            rcbgTrxDraw(&pA0->item);
-            rcbgTrxDraw(&pBC->item);
+            rcbgTrxDraw(&img->item);
+            rcbgTrxDraw(&pal->item);
         }
     }
 }
