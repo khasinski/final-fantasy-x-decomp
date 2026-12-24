@@ -60,7 +60,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
         if (o->flags & 0x200) {
             float (*matrix)[4] = t->data.localMatrix;
             op_mul_m33(matrix, o->localMatrix, o);
-            *(volatile u_long128 *)matrix[3] = *(u_long128 *)(o->translation);
+            MMI_COPY_VEC_V0_MEM(matrix[3], o->translation);
         } else {
             op_m_copy(t->data.localMatrix, o);
         }
@@ -951,25 +951,10 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         slot = th->m80[0];
         mC0 = th->mC0[0];
         m100 = &th->scratch.draw;
-        __asm__(""); /* DEBT(ORDER): compute request address before copying rotation */
-        *(u_long128 *)th = OPUS_PARAM_QUAD(sub->params[0]);
+        MMI_COPY_VEC_V0_MEM(th->result.values[0], &sub->params[0]);
         th->result.words[0] = 0;
-        __asm__(""); /* DEBT(ORDER): clear the first component before preparing arguments */
-        {
-            register void *_a0 __asm__("$4") = slot; /* DEBT(REG): pass the actor matrix in a0 */
-            int _t0 = th->inBattle;
-            void *_a2 = th;
-            int _a1;
-            void *_a3;
-            float _f12;
-            __asm__ volatile("" : "+r"(_a2)); /* DEBT(ORDER): prepare matrix and rotation before character fields */
-            _a1 = sub->characterId;
-            _a3 = sub->pos;
-            _f12 = sub->params[0].w;
-            opus_rt_m_chara(_a0, _a1, _f12, _a2, _a3, _t0);
-        }
-        loc = opus_local_get(th, sub);
-        op_mul_m(mC0, loc, slot);
+        opus_rt_m_chara(slot, sub->characterId, sub->params[0].w, th, sub->pos, th->inBattle);
+        op_mul_m(mC0, opus_local_get(th, sub), slot);
         op_mul_m(mC0, th->m2C0[0], mC0);
         mdc = opps_mdc_init(m100, th, pool, sub, (s16)pc[1]);
         m100->flags |= 0x40;
@@ -993,17 +978,11 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
     case 0x6000:
         {
             MdcModelEntry *ent;
-            int entryIndex;
-            float *fp;
-            u_long128 tmp;
 
             slot = th->m80[0];
             mC0 = th->mC0[0];
             m100 = &th->scratch.draw;
-            __asm__(""); /* DEBT(ORDER): form request address before loading rotation */
-            tmp = OPUS_PARAM_QUAD(sub->params[0]);
-            *(u_long128 *)th = tmp;
-            __asm__("" : : "r"(tmp)); /* DEBT(ORDER): finish the rotation copy before testing flags */
+            MMI_COPY_VEC_V0_MEM(th->result.values[0], &sub->params[0]);
             if ((th->flags & 0x200) == 0) {
                 th->result.words[0] = 0;
             } else {
@@ -1019,28 +998,11 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
                 mdc = opps_mdc_init_notc(m100, th, pool, sub, (s16)pc[1]);
             }
             m100->flags |= 0x40;
-            {
-                u16 *_t0 = pc + 1;
-                void *_a1 = th;
-                register void *_a2 __asm__("$6") = pool; /* DEBT(REG): keep pool argument in a2 */
-                void *_a0 = m100;
-                __asm__("" : "+r"(_a1) : "r"(_t0)); /* DEBT(ORDER): prepare operands before thread argument */
-                __asm__("" : "+r"(_a2) : "r"(_a1)); /* DEBT(ORDER): prepare thread before pool */
-                __asm__("" : "+r"(_a0) : "r"(_a2)); /* DEBT(ORDER): prepare pool before draw request */
-                opps_mdc_point4_init(_a0, _a1, _a2, sub, _t0);
-            }
-            {
-                float *fp_v1 = OPUS_FLOAT_AT(sub, (s16)pc[6]);
-                float fv, fv2;
-                m100->matrix = mC0;
-                m100->localMatrix = slot;
-                fv = *fp_v1;
-                pc += 7;
-                fv2 = fv;
-                __asm__("" : "+f"(fv2)); /* DEBT(ORDER): advance pc before converting the index */
-                entryIndex = (int)fv2;
-            }
-            ent = &mdc->entries[entryIndex];
+            opps_mdc_point4_init(m100, th, pool, sub, (s16 *)pc + 1);
+            ent = &mdc->entries[(int)*OPUS_FLOAT_AT(sub, (s16)pc[6])];
+            m100->matrix = mC0;
+            m100->localMatrix = slot;
+            pc += 7;
             op_mul_m(slot, slot, ent->mat);
             op_mul_m(mC0, loc, slot);
             op_mul_m(mC0, th->m2C0[0], mC0);
