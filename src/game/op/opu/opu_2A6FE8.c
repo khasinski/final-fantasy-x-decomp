@@ -1670,9 +1670,7 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
-    void *scaleMatrix = mem->m80;
     OpusPool *pool = w->pool;
-    void *projected = mem->mC0;
     ScriptSub *target = w->target;
     float light;
 
@@ -1691,10 +1689,9 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     request->top = 1;
     request->bottom = 0x19F;
     request->lightLevel = (s32)(light * 0.5f);
-    op_m_copy(scaleMatrix, w->scale);
-    __asm__("" : "=m"(mem->yieldTicks)); /* DEBT(ORDER): the original still uses the temporary thread here; it orders the arguments and gives mem $s3 */
-    op_mul_m(projected, w->local, scaleMatrix);
-    op_mul_m(projected, w->projection, projected);
+    op_m_copy(mem->m80, w->scale);
+    op_mul_m(mem->mC0, w->local, mem->m80);
+    op_mul_m(mem->mC0, w->projection, mem->mC0);
     op_zbuf_fill(0);
     op1_md_draw(&surface->model, request);
     op_spr_free(0x400);
