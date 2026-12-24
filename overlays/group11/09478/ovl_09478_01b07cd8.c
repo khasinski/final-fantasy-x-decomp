@@ -7,14 +7,14 @@
 extern EffectTargetTable g_targets;
 extern Scene9478 *g_scene;
 
-extern void effect_gs_restore_zbuf_clamp_fog(P8Task *unused);
+extern void effect_gs_restore_zbuf_clamp_fog(void);
 extern void effect_gs_restore_zbuf(void);
 extern void mesh_draw_lit(void *mesh, float matrix[4][4], void *vertices, int alpha);
 extern void zanmato_spawn_slice_sparks(int idx, int alpha, float height);
-extern void *effect_target_get_chr_id(int idx);
+extern int effect_target_get_chr_id(int idx);
 extern void *effect_target_get_handle(int idx);
 extern void effect_target_set_motion_speed(int idx, int speed);
-extern void effect_apply_damage(void *p, int a1);
+extern void effect_apply_damage(s32, s32);
 extern void effect_task_free(P8Task *task);
 extern void mtx_rot_zxy(float transform[4][4], float *rot);
 
@@ -42,7 +42,7 @@ void zanmato_sliced_targets_task(P8Task *task) {
     int i;
     void *chr;
 
-    effect_gs_restore_zbuf_clamp_fog(task);
+    effect_gs_restore_zbuf_clamp_fog();
     work = g_scene;
     item = work->scene.effects.items;
 

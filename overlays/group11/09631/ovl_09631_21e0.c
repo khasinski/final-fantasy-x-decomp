@@ -19,7 +19,7 @@ void bahamut_summon_set_back_color_from_script(EffectScript *script)
     bahamut_summon_back_color_lerp_start(color, script->reg[3].number);
 }
 
-void bahamut_summon_wing_trails_task(void)
+void bahamut_summon_wing_trails_task(P8Task *task)
 {
     float basis[4][4];
     float pos[4];

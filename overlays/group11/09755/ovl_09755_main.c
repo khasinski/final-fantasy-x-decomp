@@ -54,7 +54,7 @@ extern int sceGsExecLoadImage(void *, void *);
 extern int sceGsExecStoreImage(void *, void *);
 extern void FlushCache(int);
 
-void vram_swap_draw_cb(void *arg0, void *arg1)
+void vram_swap_draw_cb(void *unused0, void *unused1)
 {
     sceGsSetDefStoreImage(g_vram_store_images, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
@@ -77,39 +77,39 @@ void vram_swap_draw_cb(void *arg0, void *arg1)
     sceGsExecLoadImage(g_vram_load_images + 0x60, g_vram_backup_2);
 }
 
-int billboard_event_part0_start(Slot80 *o)
+int billboard_event_part0_start(Slot80 *part)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    o->pose.position.x = -16.0f;
-    o->pose.position.y = -13.0f;
-    o->pose.position.z = 259.0f;
-    o->pose.position.w = 1.0f;
-    o->pose.angles[0] = 0;
-    o->pose.angles[1] = 0;
-    o->pose.angles[2] = 0;
-    o->pose.angles[3] = 1;
-    o->pose.scale[0] = 0.091646f;
-    o->pose.scale[1] = 0.091646f;
-    o->pose.scale[2] = 0.091646f;
-    o->pose.scale[3] = 1.0f;
+    _pppStartPart(part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
+    part->pose.position.x = -16.0f;
+    part->pose.position.y = -13.0f;
+    part->pose.position.z = 259.0f;
+    part->pose.position.w = 1.0f;
+    part->pose.angles[0] = 0;
+    part->pose.angles[1] = 0;
+    part->pose.angles[2] = 0;
+    part->pose.angles[3] = 1;
+    part->pose.scale[0] = 0.091646f;
+    part->pose.scale[1] = 0.091646f;
+    part->pose.scale[2] = 0.091646f;
+    part->pose.scale[3] = 1.0f;
     return 1;
 }
 
-int billboard_event_part0_update(Slot80 *o)
+int billboard_event_part0_update(Slot80 *part)
 {
     float camera_mtx[16];
     float inv_camera_mtx[16];
     float m2[16];
     float scale_mtx[16];
-    float v[4];
+    float pos[4];
 
     MsCopyCameraMatrix(camera_mtx);
     sceVu0InversMatrix(inv_camera_mtx, camera_mtx);
     sceVu0CopyMatrix(g_billboard_mtx, inv_camera_mtx);
-    sceVu0ApplyMatrix(v, inv_camera_mtx, &o->pose.position.x);
-    sceVu0CopyVector(&g_billboard_mtx[12], v);
-    mtx_make_scale_uniform(scale_mtx, o->pose.scale[0]);
+    sceVu0ApplyMatrix(pos, inv_camera_mtx, &part->pose.position.x);
+    sceVu0CopyVector(&g_billboard_mtx[12], pos);
+    mtx_make_scale_uniform(scale_mtx, part->pose.scale[0]);
     sceVu0MulMatrix(g_billboard_mtx, g_billboard_mtx, scale_mtx);
     sceVu0CopyMatrix(g_pppWorldMatrix, g_billboard_mtx);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -118,25 +118,25 @@ int billboard_event_part0_update(Slot80 *o)
         g_pppUpdatePaused = 1;
     }
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(o);
+        _pppAllFreePObject(part);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
+        _pppStartPart(part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
     return 1;
 }
 
-int billboard_event_part0_end(Slot80 *o)
+int billboard_event_part0_end(Slot80 *part)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(o);
+    _pppAllFreePObject(part);
     return 1;
 }
 
 int billboard_event_init(int effect_id)
 {
-    HeapCfg *c;
+    HeapCfg *cfg;
 
     g_effect_id = effect_id;
     g_particle_heap_buf = g_work_mem;
@@ -150,8 +150,8 @@ int billboard_event_init(int effect_id)
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    c = g_particle_cfg;
-    BindParticleResources(&g_particle_heap_mgr, c);
+    cfg = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, cfg);
     timed_effect_ring_init_quiet(&g_tt_scene, g_effect_timeline, 1);
     return 1;
 }
@@ -220,15 +220,15 @@ int effect_optional_callbacks_stub(void)
     return 1;
 }
 
-void mtx_normalize_3x3(float *m)
+void mtx_normalize_3x3(float *matrix)
 {
-    sceVu0Normalize(m, m);
-    sceVu0Normalize(m + 4, m + 4);
-    sceVu0Normalize(m + 8, m + 8);
+    sceVu0Normalize(matrix, matrix);
+    sceVu0Normalize(matrix + 4, matrix + 4);
+    sceVu0Normalize(matrix + 8, matrix + 8);
 }
 
-void chr_get_elem_mtx_normalized(void *a, int b, float *m)
+void chr_get_elem_mtx_normalized(void *chr, int bone, float *matrix)
 {
-    Ch_ElemGetMatrix(a, b, m);
-    mtx_normalize_3x3(m);
+    Ch_ElemGetMatrix(chr, bone, matrix);
+    mtx_normalize_3x3(matrix);
 }

@@ -30,35 +30,35 @@ extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
 
 void pppGetRotMatrixY(void *mtx, int angle);
-void sceVu0ApplyMatrix(void *out, void *m, void *in);
-void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
-void op_flash_path3(u32 rgba, int a, int b);
+void sceVu0ApplyMatrix(void *out, void *matrix, void *in);
+void op_packet_add_ot_after_ppp(void *pkt, int qwc, int prio, int unused);
+void op_flash_path3(u32 rgba, int blend, int fix);
 float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
-void MsEffectEndMotion(int h, int v);
-int MsEffectSetMotion(int h, int v);
+void MsEffectEndMotion(int id, int motion);
+int MsEffectSetMotion(int id, int motion);
 int MsGetEff2Chr(int id);
-int op_oef2_se_on(void *h, int a, int b);
+int op_oef2_se_on(void *se, int pan, int volumeScale);
 int op_et_cue_busy_check(int id);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
-void Ch_ModelSetHide(void *h, int a, int b);
+void Ch_ModelSetHide(void *chr, int index, int hide);
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-    float m[16];
+    float matrix[16];
     float z;
     float one;
 
-    pppGetRotMatrixY(m, -angle);
+    pppGetRotMatrixY(matrix, -angle);
     one = 1.0f;
     z = 0.0f;
     out[0] = len;
     out[2] = z;
     out[1] = z;
     out[3] = one;
-    sceVu0ApplyMatrix(out, m, out);
+    sceVu0ApplyMatrix(out, matrix, out);
 }
 
 #define SHARED_FN scene_screen_flash_draw
@@ -67,60 +67,60 @@ void vec3_from_yaw_len(float *out, int angle, float len)
 
 void immolation_cue_resources(void *res)
 {
-    void **p0 = &g_sound_cue_0;
-    void **p1 = &g_sound_cue_1;
-    void **p2 = &g_sound_cue_2;
+    void **cue0 = &g_sound_cue_0;
+    void **cue1 = &g_sound_cue_1;
+    void **cue2 = &g_sound_cue_2;
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *p0 = op_oef2_a_get(res, 6, 0);
-    *p1 = op_oef2_a_get(res, 6, 1);
-    *p2 = op_oef2_a_get(res, 6, 2);
+    *cue0 = op_oef2_a_get(res, 6, 0);
+    *cue1 = op_oef2_a_get(res, 6, 1);
+    *cue2 = op_oef2_a_get(res, 6, 2);
 }
 
-void penance_actor_init(PenanceActor *e, int chr)
+void penance_actor_init(PenanceActor *actor, int chr)
 {
-    int v;
-    int pad[4];
+    int yaw;
+    int pad[4]; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
 
-    e->id = chr;
+    actor->id = chr;
     if (chr != 255) {
-        e->handle = MsGetChrHandle(e->id);
-        v = (int)(MsGetChrBtlDir(e->id) * 32768.0f / 3.1415927f);
-        e->yaw = v;
-        e->battleYaw = v;
+        actor->handle = MsGetChrHandle(actor->id);
+        yaw = (int)(MsGetChrBtlDir(actor->id) * 32768.0f / 3.1415927f);
+        actor->yaw = yaw;
+        actor->battleYaw = yaw;
     }
 }
 
-void penance_actor_set_motion(PenanceActor *e, int motion)
+void penance_actor_set_motion(PenanceActor *actor, int motion)
 {
-    if (e->id != 255) {
-        e->frame = 0;
-        e->motion = motion;
-        e->endFrame = MsEffectSetMotion(e->id, motion);
+    if (actor->id != 255) {
+        actor->frame = 0;
+        actor->motion = motion;
+        actor->endFrame = MsEffectSetMotion(actor->id, motion);
     }
 }
 
-void particle_slot_start_transform(OefParticleSlot *o, int id,
+void particle_slot_start_transform(OefParticleSlot *slot, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(&o->runtime, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
-    o->effect.rotation[0] = (int)rx;
-    o->effect.rotation[1] = (int)ry;
-    o->effect.position[0] = x;
-    o->effect.rotation[2] = (int)rz;
-    o->effect.position[1] = y;
-    o->effect.position[2] = z;
-    o->effect.scale[0] = sx;
-    o->effect.scale[1] = sy;
-    o->effect.scale[2] = sz;
-    o->effect.position[3] = 1.0f;
-    o->effect.enabled = 1;
-    o->effect.flag5C = 1;
-    o->effect.scale[3] = 1.0f;
+    _pppStartPart(&slot->runtime, 0x1000, PARTICLE_PART(g_particle_cfg_data.parts, id), 1);
+    slot->effect.rotation[0] = (int)rx;
+    slot->effect.rotation[1] = (int)ry;
+    slot->effect.position[0] = x;
+    slot->effect.rotation[2] = (int)rz;
+    slot->effect.position[1] = y;
+    slot->effect.position[2] = z;
+    slot->effect.scale[0] = sx;
+    slot->effect.scale[1] = sy;
+    slot->effect.scale[2] = sz;
+    slot->effect.position[3] = 1.0f;
+    slot->effect.enabled = 1;
+    slot->effect.flag5C = 1;
+    slot->effect.scale[3] = 1.0f;
 }
 
 #define SHARED_FN particle_slot_update_active
@@ -162,9 +162,9 @@ int effect_callback08_stub(void)
 int immolation_update(void)
 {
     int i;
-    int j;
-    PenanceActor *e;
-    float v[4];
+    int left;
+    PenanceActor *actor;
+    float offset[4];
 
     if (g_cue_done == 0) {
         if (op_et_cue_busy_check(g_effect_id) != 0) {
@@ -198,28 +198,28 @@ int immolation_update(void)
         penance_actor_set_motion(&g_penance_actors[1], 176);
         penance_actor_set_motion(&g_penance_actors[2], 176);
     }
-    e = g_penance_actors;
-    for (i = 0; i < 3; i++, e++) {
-        switch (e->motion) {
+    actor = g_penance_actors;
+    for (i = 0; i < 3; i++, actor++) {
+        switch (actor->motion) {
         case 176:
-            if (e->frame == e->endFrame) {
-                penance_actor_set_motion(e, 177);
+            if (actor->frame == actor->endFrame) {
+                penance_actor_set_motion(actor, 177);
             }
             break;
         case 177:
-            if (i == 0 && e->frame == 34) {
+            if (i == 0 && actor->frame == 34) {
                 particle_slot_start_transform(&g_caster_part, 0, 0.0f, 0.0f, 0.0f, 0.0f,
-                    (float)(-e->yaw - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
+                    (float)(-actor->yaw - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
                 Ch_ElemGetPos(g_penance_actors[0].handle, 38, 0, &g_caster_part.runtime.pose.position);
-                vec3_from_yaw_len(v, g_penance_actors[0].yaw, 10.0f);
-                g_caster_part.effect.position[0] += v[0];
+                vec3_from_yaw_len(offset, g_penance_actors[0].yaw, 10.0f);
+                g_caster_part.effect.position[0] += offset[0];
                 g_caster_part.effect.position[1] -= 20.0f;
-                g_caster_part.effect.position[2] += v[2];
+                g_caster_part.effect.position[2] += offset[2];
                 g_caster_part.effect.position[3] = 1.0f;
                 op_oef2_se_on(g_sound_cue_1, 64, 256);
             }
-            if (e->frame == 90) {
-                penance_actor_set_motion(e, 178);
+            if (actor->frame == 90) {
+                penance_actor_set_motion(actor, 178);
             }
             break;
         case 178:
@@ -240,21 +240,21 @@ int immolation_update(void)
         }
     }
     if (g_pppUpdatePaused == 0) {
-        j = 2;
-        e = g_penance_actors;
+        left = 2;
+        actor = g_penance_actors;
         do {
-            e->frame++;
-            e++;
-        } while (--j >= 0);
+            actor->frame++;
+            actor++;
+        } while (--left >= 0);
     }
     return 0;
 }
 
 int immolation_draw(void)
 {
-    u32 n;
+    u32 frame;
     int i;
-    PenanceActor *e;
+    PenanceActor *actor;
 
     if (g_motion_ready == 0 || g_effect_frame < 0) {
         return 0;
@@ -264,21 +264,21 @@ int immolation_draw(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
     if (g_caster_part.effect.enabled != 0) {
-        n = g_caster_part.runtime.currentTime >> 12;
-        if (n < 30) {
-            op_flash_path3(((n << 6) / 30) << 24, 0x44, 0);
-        } else if (n < 80) {
+        frame = g_caster_part.runtime.currentTime >> 12;
+        if (frame < 30) {
+            op_flash_path3(((frame << 6) / 30) << 24, 0x44, 0);
+        } else if (frame < 80) {
             op_flash_path3(0x40000000, 0x44, 0);
         } else {
-            scene_screen_flash_draw(n, 80, 1, 8, 255, 255, 255, 0x44);
+            scene_screen_flash_draw(frame, 80, 1, 8, 255, 255, 255, 0x44);
         }
     }
     particle_slot_update_active(&g_caster_part);
     particle_slot_update_active(&g_target_part);
     if (g_penance_actors[0].motion == 178 && g_penance_actors[0].frame == g_penance_actors[0].endFrame) {
-        e = g_penance_actors;
-        for (i = 2; i >= 0; i--, e++) {
-            MsEffectEndMotion(e->id, 0);
+        actor = g_penance_actors;
+        for (i = 2; i >= 0; i--, actor++) {
+            MsEffectEndMotion(actor->id, 0);
         }
         MsEffectTerminate(g_effect_id);
     }

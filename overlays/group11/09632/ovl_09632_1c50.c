@@ -23,15 +23,15 @@ extern EffectCamera *effect_camera_get_slot(int);
 
 void yojimbo_summon_camera_init(void)
 {
-    YojimboScene *s = g_scene_work;
-    EffectCamera *m;
+    YojimboScene *scene = g_scene_work;
+    EffectCamera *camera;
 
     effect_camera_init(0);
-    m = effect_camera_get_slot(0);
-    m->useTransform = 1;
-    sceVu0UnitMatrix(m);
-    sceVu0RotMatrixY(m, m, s->yaw);
-    MMI_COPY_VEC_A3(m->transform.m[3], s->casterPosition);
+    camera = effect_camera_get_slot(0);
+    camera->useTransform = 1;
+    sceVu0UnitMatrix(camera);
+    sceVu0RotMatrixY(camera, camera, scene->yaw);
+    MMI_COPY_VEC_A3(camera->transform.m[3], scene->casterPosition);
 }
 
 void dark_yojimbo_summon_scene_cleanup(void)

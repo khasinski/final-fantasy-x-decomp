@@ -1,4 +1,5 @@
 #include "ego_objects.h"
+#include "../../ego_visit.h"
 #include "ovl_resident.h"
 
 extern int g_ovl_state;
@@ -14,22 +15,6 @@ extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 
 extern void ego_sync_camera_and_pause(void);
-extern void EgoTaskTag_run_tasks(void *);
-extern void EgoCtrl_visit(void *);
-
-static __inline__ void ego_task_tag_run_tasks(EgoTaskTag *tag)
-{
-    EgoTaskTag *m = tag;
-    EgoTaskTag_run_tasks(&m);
-}
-
-static __inline__ void ego_ctrl_visit(EgoNode *node, u8 mark)
-{
-    struct { EgoNode *node; u8 done, mark; } m;
-    m.node = node;
-    m.mark = mark;
-    EgoCtrl_visit(&m);
-}
 
 int ego_effect_tick(void)
 {

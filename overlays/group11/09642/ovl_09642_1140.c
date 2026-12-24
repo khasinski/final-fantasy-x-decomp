@@ -10,9 +10,9 @@ extern int particle_mgr_update(void *, void *);
 
 void shiva_summon_particle_task(P8Task *task)
 {
-    Scene9642 *w = g_scene_work;
+    Scene9642 *work = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->finished == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && work->finished == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }

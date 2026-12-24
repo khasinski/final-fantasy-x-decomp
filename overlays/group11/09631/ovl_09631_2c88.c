@@ -33,7 +33,7 @@ void bahamut_summon_descent_spin_step(void) {
     }
 }
 
-void bahamut_summon_fading_model_task(void) {
+void bahamut_summon_fading_model_task(P8Task *task) {
     DarkBahamutWork *scene = g_scene_work;
 
     if (scene->set.fadeFrames > 0) {
