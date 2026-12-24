@@ -1,10 +1,10 @@
 /* Overlay 09559: rank 39 pool80 animation & physics callbacks (0x01B05F18..0x01B06034). */
 #include "scene_objects.h"
 
-void scene_sprite_step_anim(SceneSlot80 *p, ShapeFrame *a1) {
+void scene_sprite_step_anim(SceneSlot80 *p, ShapeFrame *shapeFrame) {
     p->timer += 0x200;
-    if (p->timer >= a1->duration) {
-        p->timer -= a1->duration;
+    if (p->timer >= shapeFrame->duration) {
+        p->timer -= shapeFrame->duration;
         p->frame++;
         if (p->frame >= p->animation->packetCount) {
             p->animation = 0;

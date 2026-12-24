@@ -5,10 +5,10 @@ extern void *effect_target_get_handle(int);
 
 void yojimbo_summon_load_gate_tex(void)
 {
-    void *s0 = effect_target_get_handle(2);
+    void *chr = effect_target_get_handle(2);
 
-    Ch_TextureSetImageBase(s0, -1, 0x3540);
-    Ch_TextureSetClutBase(s0, -1, 0x3BD0);
-    Ch_TextureLoadImage(s0, -1);
-    Ch_TextureLoadClut(s0, -1);
+    Ch_TextureSetImageBase(chr, -1, 0x3540);
+    Ch_TextureSetClutBase(chr, -1, 0x3BD0);
+    Ch_TextureLoadImage(chr, -1);
+    Ch_TextureLoadClut(chr, -1);
 }

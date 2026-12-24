@@ -16,7 +16,7 @@ extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern MagusTargets g_targets;
+extern EffectTargetTable g_targets;
 extern u8 *g_shape_packet_ptr;
 extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
@@ -75,7 +75,7 @@ void magus_summon_cleanup(void);
 s32 dark_magus_summon_scene_init(void)
 {
     u8 *p;
-    MagusTargets *targets;
+    EffectTargetTable *targets;
     s32 id;
     P8PppMgr *mgr;
     P8Task *t;
@@ -238,7 +238,7 @@ void magus_summon_load_sisters(void)
 void magus_summon_spawn_sisters_hidden(void)
 {
     MagusWork *w = g_scene_work;
-    MagusTargets *targets = &g_targets;
+    EffectTargetTable *targets = &g_targets;
     void *p;
 
     p = effect_chr_alloc_with_mgrp(0x301A);

@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
+#include "ffx/particle_work_ext.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/model_draw_types.h"
 #include "op_md_scratch.h"
@@ -59,8 +60,6 @@ void op_md_normal_light4_plus_ffx(OmdH *a0, OpMdDrawReq *a1, ModelRenderScratch 
 
 
 
-extern u_long128 _op_md_vertex_point4_plus_ffx_fog_env[] __asm__("g_OpFogParam");
-
 void op_md_vertex_point4_plus_ffx_fog(OmdH *p0, OpMdDrawReq *p1, ModelRenderScratch *p2)
 {
     u_long128 unused[16];
@@ -71,7 +70,7 @@ void op_md_vertex_point4_plus_ffx_fog(OmdH *p0, OpMdDrawReq *p1, ModelRenderScra
     op_ffxlight_to_omdlight(w + 0x80, w_c0, (u32 *)(w + 0x100));
     op_matrix_light4_vector((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)p1->localMatrix);
     {
-        u_long128 *env = _op_md_vertex_point4_plus_ffx_fog_env;
+        OpFogParam *env = &g_OpFogParam;
         OP_MD_KEEP_FOG(env, p2);
         OP_MD_KEEP_FOG_FADE(env, p2);
     }

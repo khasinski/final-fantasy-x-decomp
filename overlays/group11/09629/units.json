@@ -161,7 +161,7 @@
     "discovered_code_bytes": 460,
     "syms": {
       "draws_sword_light_pulse_task": "0x01B036E0",
-      "g_sym_0a20": "0x01B00A20",
+      "g_task_tag": "0x01B00A20",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458"
     }
@@ -176,12 +176,12 @@
     "functions": 1,
     "discovered_code_bytes": 224,
     "syms": {
-      "g_ptr_0618": "0x01B00618",
-      "g_sym_0a20": "0x01B00A20",
+      "g_effect_oef2": "0x01B00618",
+      "g_task_tag": "0x01B00A20",
       "draws_sword_blade_trail_task": "0x01B02A78",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458",
-      "EgoChr_get_bone_mtx_thunk": "0x01B05E20"
+      "EgoChr_get_bone_mtx": "0x01B05E20"
     }
   },
   {
@@ -194,11 +194,11 @@
     "functions": 1,
     "discovered_code_bytes": 208,
     "syms": {
-      "g_ptr_0618": "0x01B00618",
+      "g_effect_oef2": "0x01B00618",
       "g_root_pos": "0x01B00780",
       "g_root_mat": "0x01B00810",
-      "g_sym_0a20": "0x01B00A20",
-      "g_sym_0a38": "0x01B00A38",
+      "g_task_tag": "0x01B00A20",
+      "g_scene_root": "0x01B00A38",
       "draws_sword_aura_fp_task": "0x01B03238",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458",

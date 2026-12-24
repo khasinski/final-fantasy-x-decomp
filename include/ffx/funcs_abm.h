@@ -218,7 +218,7 @@ void AbmapQuitMenu(void);
 int NkzGetMonsterListNum(void);
 u8 *NkzGetAuronLimitButtonData(int i);
 void pppCallbackListRun(ObjTable *tbl);
-void pppCallbackListInit(ListNode *n);
+void pppCallbackListInit(ObjTable *tbl);
 void pppEffectInitStub(void);
 void pppSMatrix(void);
 void pppFpInitHeapDisplay(HeapMgr *heap);

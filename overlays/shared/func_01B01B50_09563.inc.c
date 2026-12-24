@@ -1,5 +1,5 @@
 /* One function shared by containers 09563, 09711: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-#include "vu0.h"
+#include "vector_ops.h"
 
 void SHARED_FN(SceneCamera *s)
 {
@@ -24,27 +24,26 @@ void SHARED_FN(SceneCamera *s)
         }
     }
     if (s->active == 1) {
-        float *rp;
         if (s->useMatrix == 0) {
-#include "scene_camera_copy.inc"
+            copy_vec(eye, s->eye);
+            copy_vec(ref, s->ref);
         } else {
             sceVu0ApplyMatrix(eye, s->transform, s->eye);
-            rp = ref;
-            sceVu0ApplyMatrix(rp, s->transform, s->ref);
+            sceVu0ApplyMatrix(ref, s->transform, s->ref);
         }
         cam = SHARED_S8;
         MsCameraSetRect(cam, 1, eye);
-        MsCameraSetRect(cam, 0, rp);
+        MsCameraSetRect(cam, 0, ref);
         MsCameraSetRoll(cam, s->roll);
         MsCameraSetScrDpt(cam, s->screenDepth);
         ref[0] = 0.0f;
         ref[1] = 0.0f;
         ref[2] = 0.0f;
         ref[3] = 1.0f;
-        SHARED_S9(rp);
+        SHARED_S9(ref);
         Cam_GetPos(SHARED_S8, 1, &eye[0], &eye[1], &eye[2]);
         eye[3] = 1.0f;
         eye[1] = 0.0f;
-        op_num(SHARED_S10, (double)SHARED_S11(rp, eye));
+        op_num(SHARED_S10, (double)SHARED_S11(ref, eye));
     }
 }

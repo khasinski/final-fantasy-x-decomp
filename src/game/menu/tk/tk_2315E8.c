@@ -42,11 +42,11 @@ void MenuKaizou_AddAbility(SaveEquipment *r, int id) {
     TkMsSetSaveParamAll();
 }
 
-void MenuKaizou_BuildItemList(int a0)
+void MenuKaizou_BuildItemList(int index)
 {
     u8 *buf;
 
-    TkMn2BuildItemList_thunk(5, (sptr)MsGetSaveWeapon(g_MenuKaizouWeaponList[a0], &buf));
+    TkMn2BuildItemList_thunk(5, (sptr)MsGetSaveWeapon(g_MenuKaizouWeaponList[index], &buf));
 }
 
 int MenuEquip_IsSelectable(int id, int b)
@@ -382,7 +382,7 @@ void MenuKaizou_DrawWeaponAbilities(int i)
     }
 }
 
-void MenuKaizou_DrawCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuKaizou_DrawCursor(Task *o, int x, int y) { TkMn2DrawHandCursor(x, y + ((o->selection - o->firstRow) << 5), 0); }
 
 void MenuKaizou_Draw(Task *t)
 {
@@ -509,27 +509,19 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
     }
 }
 
-void MenuKaizouItem_DrawCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuKaizouItem_DrawCursor(Task *o, int x, int y) { TkMn2DrawHandCursor(x, y + ((o->selection - o->firstRow) << 5), 0); }
 
-void MenuKaizouItem_DrawRows(Task *task, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_19;
-    s32 temp_7;
-    s32 var_16;
-    s32 var_17;
-    s32 var_6;
+void MenuKaizouItem_DrawRows(Task *task, int page, int firstRow, int x, int y)
+{
+    int i;
 
-    var_16 = -1;
-    temp_19 = arg3 + g_TkMenuKaizouRowsPos.x;
-    var_17 = arg4 + g_TkMenuKaizouRowsPos.y;
-    var_6 = var_17;
-    do {
-        temp_7 = var_16 + arg2;
-        MenuKaizouItem_DrawRow(task, temp_19, var_6, temp_7, arg1);
-        var_16 += 1;
-        var_17 += 0x20;
+    x += g_TkMenuKaizouRowsPos.x;
+    y += g_TkMenuKaizouRowsPos.y;
+    for (i = -1; i < 10; i++) {
+        MenuKaizouItem_DrawRow(task, x, y, i + firstRow, page);
         TkMn2DrawKickSyncPacket2();
-        var_6 = var_17;
-    } while (var_16 < 0xA);
+        y += 32;
+    }
 }
 
 void TkMn2DrawScissorWipeY(int, int, int, int);

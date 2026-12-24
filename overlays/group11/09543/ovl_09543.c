@@ -79,8 +79,8 @@ void luca_machina_group_init(OefChrPartGroup *grp, int chr_id)
 
 void luca_machina_group_update(OefChrPartGroup *grp)
 {
-    float m0[4][4];
-    float m1[4][4];
+    float elem_mtx[4][4];
+    float rot_x_mtx[4][4];
     float unused[4];
     Slot80 *part;
     HeapMgr *heap;
@@ -90,14 +90,14 @@ void luca_machina_group_update(OefChrPartGroup *grp)
         part = &grp->parts[i];
         if (part->slotIndex != 0) {
             if (i < 3) {
-                Ch_ElemGetMatrix(grp->chr, g_machina_part_bones[i], m0);
-                m0[3][0] = m0[3][1] = m0[3][2] = 0.0f;
-                m0[3][3] = 1.0f;
-                pppGetRotMatrixX(m1, 0x8000);
-                sceVu0MulMatrix(m0, m0, m1);
-                sceVu0ScaleVector(&g_pppWorldMatrix[0], m0[0], part->pose.scale[0]);
-                sceVu0ScaleVector(&g_pppWorldMatrix[16], m0[1], part->pose.scale[1]);
-                sceVu0ScaleVector(&g_pppWorldMatrix[32], m0[2], part->pose.scale[2]);
+                Ch_ElemGetMatrix(grp->chr, g_machina_part_bones[i], elem_mtx);
+                elem_mtx[3][0] = elem_mtx[3][1] = elem_mtx[3][2] = 0.0f;
+                elem_mtx[3][3] = 1.0f;
+                pppGetRotMatrixX(rot_x_mtx, 0x8000);
+                sceVu0MulMatrix(elem_mtx, elem_mtx, rot_x_mtx);
+                sceVu0ScaleVector(&g_pppWorldMatrix[0], elem_mtx[0], part->pose.scale[0]);
+                sceVu0ScaleVector(&g_pppWorldMatrix[16], elem_mtx[1], part->pose.scale[1]);
+                sceVu0ScaleVector(&g_pppWorldMatrix[32], elem_mtx[2], part->pose.scale[2]);
                 Ch_ElemGetPos(grp->chr, g_machina_part_bones[i], 0, (struct Vec4 *)&g_pppWorldMatrix[48]);
                 sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
                 heap = &g_particle_heap_mgr;

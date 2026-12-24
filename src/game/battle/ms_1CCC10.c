@@ -65,6 +65,11 @@ s32 MsEffectFileNumber(s32 a, s32 b) {
     return result;
 }
 
+static inline BattleEffectOverlay *effectOverlayOf(BtlChr *chr)
+{
+    return (BattleEffectOverlay *)chr->effectOverlay;
+}
+
 void op_ovl_effect_init(void);
 extern char g_MsEffectReadErrMsg[];
 extern char g_MsEffectNotReadyErrMsg[];
@@ -107,8 +112,8 @@ int MsEffectRead(int chr_id, int eff_id)
                 chr->effectOverlay = 0;
             } else {
                 btl.effectOverlayBusy = 1;
-                *(BattleEffectOverlay *volatile *)&chr->effectOverlay = (BattleEffectOverlay *)0x01B00000; /* DEBT(ORDER): keep sw before sb */
-                *(volatile s8 *)&chr->readPending = 1;
+                chr->readPending = 1;
+                chr->effectOverlay = 0x01B00000;
                 req.key = chr_id;
                 op_ovl_effect_init();
                 GetCD()->readFile(idx, (void *)0x01B00000, MsEffectReadDone, &req);
@@ -233,7 +238,7 @@ void MsEffectStart(void)
                 btl.effectActor = i;
                 btl.savedCameraSleepOn = btl.debugCameraSleepOn;
                 btl.debugCameraSleepOn = 0;
-                fx = c->effectOverlay;
+                fx = effectOverlayOf(c);
                 eff_id = MsGetEffID(c->magicEffectSerial, 2, i);
                 c->magicEffectSerial++;
                 MsSetChrMoveFlagAll(c->fD3);
@@ -347,7 +352,7 @@ void MsEffectProcess(int mode) {
             c = MsGetChr(i);
             if ((u8)c->effectState == 4 || (u8)c->effectState == 5) {
                 called = 1;
-                obj = c->effectOverlay;
+                obj = effectOverlayOf(c);
                 FlushCache(0);
                 switch (mode) {
                 case EFFECT_BEFORE_CAMERA:
@@ -400,7 +405,7 @@ void MsEffectFree(int id) {
                 g->debugCameraSleepOn = g->savedCameraSleepOn;
                 FlushCache(0);
                 {
-                    BattleEffectOverlay *fx = c->effectOverlay;
+                    BattleEffectOverlay *fx = effectOverlayOf(c);
 
                     fx->release(0);
                 }
@@ -415,7 +420,7 @@ void MsEffectFree(int id) {
 }
 
 void MsEffectCamRegist(BtlChr *o) {
-    BattleEffectOverlay *p = o->effectOverlay;
+    BattleEffectOverlay *p = effectOverlayOf(o);
     if (g_MsDebugEffectScript != 0) {
         MsAtelCamRegist(g_MsDebugEffectScript);
     } else if (p != 0 && p->script != 0) {

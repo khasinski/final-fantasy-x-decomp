@@ -211,7 +211,7 @@ void MenuCursorBlocked(void)
     }
 }
 
-void MenuCursorStep(SaMenuValue *arg0)
+void MenuCursorStep(SaMenuValue *result)
 {
     s32 oldIdx = g_SaMenuCurList;
     u16 pad;
@@ -221,7 +221,7 @@ void MenuCursorStep(SaMenuValue *arg0)
     int played;
     int r;
 
-    arg0->w = 0;
+    result->w = 0;
     if (g_SaMenuRequest != 0) {
         if (g_SaMenuRequest == 1) {
             TOMenuHelpSetExtMode(g_KernelPostRequestKind, g_KernelPostRequestArg);
@@ -314,7 +314,7 @@ void MenuCursorStep(SaMenuValue *arg0)
                                 g_SaMenuPad = 0;
                                 g_SaMenuPadTrg = 0;
                                 g_SaMenuPadRep = 0;
-                                arg0->w = 1;
+                                result->w = 1;
                                 return;
                             } else {
                                 if (g_SaMenuCurRecord->blockedSound != 0) {
@@ -359,7 +359,7 @@ void MenuCursorStep(SaMenuValue *arg0)
                         SndSepPlaySimple(g_SaMenuCurRecord->confirmSound | 0x80000000);
                     }
                     g_SaMenuRequest = 1;
-                    arg0->w = 2;
+                    result->w = 2;
                 } else {
                     if (g_SaMenuCurRecord->blockedSound != 0) {
                         SndSepPlaySimple(g_SaMenuCurRecord->blockedSound | 0x80000000);
@@ -394,7 +394,7 @@ void MenuCursorStep(SaMenuValue *arg0)
                         SndSepPlaySimple(g_SaMenuCurRecord->cancelSound | 0x80000000);
                     }
                     g_SaMenuRequest = 1;
-                    arg0->w = 2;
+                    result->w = 2;
                 } else {
                     if (g_SaMenuCurRecord->blockedSound != 0) {
                         SndSepPlaySimple(g_SaMenuCurRecord->blockedSound | 0x80000000);
@@ -596,12 +596,12 @@ typedef struct {
 extern s32 g_SaMenuNumFlag;
 extern s32 g_SaMenuNumValue;
 
-void MenuTextCode(u8 **a0, u8 **a1, int a2)
+void MenuTextCode(u8 **dstp, u8 **srcp, int textArg)
 {
     u32 maxDigit;
-    u8 *dst = *a0;
+    u8 *dst = *dstp;
     sptr strAddr;
-    u8 *src = *a1;
+    u8 *src = *srcp;
     int val = 0;
     int i;
     To16A048Cmd cmd;
@@ -652,7 +652,7 @@ void MenuTextCode(u8 **a0, u8 **a1, int a2)
         break;
     case 1: {
         u8 *s;
-        strAddr = g_SaMenuCondFuncs[cmd.func](cmd.arg + a2);
+        strAddr = g_SaMenuCondFuncs[cmd.func](cmd.arg + textArg);
         s = (u8 *)strAddr;
 
         for (i = 0; s[i] != 0; i++) {
@@ -661,8 +661,8 @@ void MenuTextCode(u8 **a0, u8 **a1, int a2)
         break;
     }
     }
-    *a0 = dst;
-    *a1 = src;
+    *dstp = dst;
+    *srcp = src;
 }
 
 typedef struct {
@@ -700,7 +700,9 @@ extern void (**g_MsgSetCodeHandlers)(int, int);
 extern void (**g_MsgCallCodeHandlers)(int);
 extern char g_MsgBufferOverMsg[];
 
-u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
+/* jumped: set to 1 when the text goes to another record; 0: the codes that act are skipped.
+   framed: set to 1 when the text wants a frame (code 0xFA0B). */
+u8 *MsgExpandCodes(u8 *dst, u8 *src, int textArg, int *jumped, int *framed)
 {
     To16A268Cond cond;
     To16A268Set setCmd;
@@ -710,8 +712,8 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
     int i;
     u8 c;
 
-    if (arg4 != 0) {
-        *arg4 = 0;
+    if (framed != 0) {
+        *framed = 0;
     }
     for (i = 0; i < 32; i++) {
         stack[i] = 0;
@@ -872,9 +874,9 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                     }
                 }
             } else if (code == 0xF40B) {
-                MenuTextCode(&dst, &src, arg2);
+                MenuTextCode(&dst, &src, textArg);
             } else if (code == 0xF60B) {
-                if (arg3 != 0) {
+                if (jumped != 0) {
                     memcpy(&setCmd, src, 12);
                     switch (setCmd.target) {
                     case 0:
@@ -887,17 +889,17 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                 }
                 src += 12;
             } else if (code == 0xF70B) {
-                if (arg3 != 0) {
+                if (jumped != 0) {
                     int off;
 
                     memcpy(&off, src, 4);
                     *(sptr *)&g_SaMenuCurRecord = g_SaMenuData + off;
-                    *arg3 = 1;
+                    *jumped = 1;
                     return 0;
                 }
                 src += 4;
             } else if (code == 0xF80B) {
-                if (arg3 != 0) {
+                if (jumped != 0) {
                     memcpy(&callCmd, src, 12);
                     switch (callCmd.source) {
                     case 0: {
@@ -923,8 +925,8 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                 }
                 src += 12;
             } else if (code == 0xFA0B) {
-                if (arg4 != 0) {
-                    *arg4 = 1;
+                if (framed != 0) {
+                    *framed = 1;
                 }
                 src += 4;
             } else {
@@ -937,28 +939,37 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
     }
 done:
     *dst++ = c;
-    if (arg3 != 0) {
-        *arg3 = 0;
+    if (jumped != 0) {
+        *jumped = 0;
     }
     return dst;
 }
 
 
-void HddKabe_LoadImage(s32 *a0, s32 *a1, s32 *a2)
-{
-    u8 sp[0x60];
-    int v = g_HddMenuTexVramBase;
+/* A picture of the help menu with 256 colours. */
+typedef struct {
+    /* 0x000 */ s32 w;
+    /* 0x004 */ s32 h;
+    /* 0x008 */ s32 w08[2];
+    /* 0x010 */ u32 clut[0x100];
+    /* 0x410 */ u8 pixels[1]; /* w * h */
+} HddPicture;
 
-    *a1 = a0[0];
-    *a2 = a0[1];
-    sceGsSetDefLoadImage(sp, v, 1, 0, 0, 0, 0x10, 0x10);
-    v += 4;
+void HddKabe_LoadImage(HddPicture *pic, s32 *outW, s32 *outH)
+{
+    u8 image[0x60];
+    int vram = g_HddMenuTexVramBase;
+
+    *outW = pic->w;
+    *outH = pic->h;
+    sceGsSetDefLoadImage(image, vram, 1, 0, 0, 0, 0x10, 0x10);
+    vram += 4;
     FlushCache(0);
-    sceGsExecLoadImage(sp, a0 + 4);
+    sceGsExecLoadImage(image, pic->clut);
     sceGsSyncPath(0, 0);
-    sceGsSetDefLoadImage(sp, v, a0[0] / 64, 0x13, 0, 0, a0[0], a0[1]);
+    sceGsSetDefLoadImage(image, vram, pic->w / 64, 0x13, 0, 0, pic->w, pic->h);
     FlushCache(0);
-    sceGsExecLoadImage(sp, a0 + 0x104);
+    sceGsExecLoadImage(image, pic->pixels);
     sceGsSyncPath(0, 0);
 }
 
@@ -1224,7 +1235,7 @@ void menu_list_draw(void)
                         if (g_CdSys.f8(1) != 0) {
                             break;
                         }
-                        HddKabe_LoadImage((s32 *)g_HelpPictureBuf, &w, &h);
+                        HddKabe_LoadImage((HddPicture *)g_HelpPictureBuf, &w, &h);
                         ent->w = w;
                         ent->h = h;
                         ent->step = 2;
@@ -1309,10 +1320,10 @@ typedef union {
 extern s32 g_SaMenuVramBase;
 extern To16B5B0Tex g_SaMenuTextures[];
 
-int SaMenu_loadSbinTextures(sptr arg0)
+int SaMenu_loadSbinTextures(sptr fileAddr)
 {
-    u8 sp[0x60];
-    SaMenuTexFile *file = (SaMenuTexFile *)arg0;
+    u8 image[0x60];
+    SaMenuTexFile *file = (SaMenuTexFile *)fileAddr;
     To16B5B0Ent *ents = file->entries;
     To16B5B0Ent *e;
     int vram = g_SaMenuVramBase;
@@ -1324,10 +1335,10 @@ int SaMenu_loadSbinTextures(sptr arg0)
         g_SaMenuTextures[i].s.w = e->s.w;
         g_SaMenuTextures[i].s.h = e->s.h;
         g_SaMenuTextures[i].s.cbp = vram;
-        sceGsSetDefLoadImage(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(image, vram, 1, 0, 0, 0, 0x10, 0x10);
         vram += 4;
         FlushCache(0);
-        sceGsExecLoadImage(sp, (u8 *)file + e->s.clutOff);
+        sceGsExecLoadImage(image, (u8 *)file + e->s.clutOff);
         sceGsSyncPath(0, 0);
     }
     e = ents;
@@ -1357,9 +1368,9 @@ int SaMenu_loadSbinTextures(sptr arg0)
         g_SaMenuTextures[i].s.tbp = vram;
         w = e->s.w;
         h = e->s.h;
-        sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
+        sceGsSetDefLoadImage(image, vram, w / 64, psm, 0, 0, w, e->s.h);
         FlushCache(0);
-        sceGsExecLoadImage(sp, (u8 *)file + e->s.imgOff);
+        sceGsExecLoadImage(image, (u8 *)file + e->s.imgOff);
         sceGsSyncPath(0, 0);
         vram += (s32)(w * h * e->s.bpp) / 2048;
     }
@@ -1478,17 +1489,17 @@ void FindRecordAt(void)
 
 extern char g_HelpMemGetAssertMsg[];
 
-sptr HelpMem_Get(int a0, int a1)
+sptr HelpMem_Get(int keep, int size)
 {
     int max = TOMenuGetHelpWorkSize();
     sptr ret;
 
-    if (a0 == 0) {
+    if (keep == 0) {
         g_HelpMemUsed = 0;
     }
-    a1 = ((a1 + 0x3F) / 64) * 64;
+    size = ((size + 0x3F) / 64) * 64;
     ret = TOMenuGetHelpWorkAdrs() + g_HelpMemUsed;
-    g_HelpMemUsed += a1;
+    g_HelpMemUsed += size;
     if (g_HelpMemUsed >= max) {
         yiAssert(0, g_AssertErrPrefix, g_HelpMemGetAssertMsg, g_HelpMemUsed, max);
     }
@@ -1536,18 +1547,18 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned);
 void SetFileTables(void);
 void hdd_ins_size_check(void);
 
-void sa_menu_start(u32 arg0)
+void sa_menu_start(u32 mode)
 {
     u32 flag;
     int size;
 
-    flag = arg0 & 0x8000;
-    arg0 &= 0xFF;
+    flag = mode & 0x8000;
+    mode &= 0xFF; /* without the flag, which files to load */
     TOMenuClearControlPadBuff();
     g_SaMenuPadTrg = 0;
     g_SaMenuPad = 0;
     g_SaMenuPadRep = 0;
-    switch (arg0) {
+    switch (mode) {
     default:
     case 0:
         _to_g_HddMenuEnterFunc.dataFile = 1;
@@ -1635,7 +1646,7 @@ void sa_menu_start(u32 arg0)
     g_HddResourceSize = 0;
     dvd_hdd_copy_system_cnf_buff = 0;
     g_HddSystemCnfSize = 0;
-    if (arg0 == 4) {
+    if (mode == 4) {
         g_HddProgressFrame = -1;
         g_HddWallNextProgress = 0;
         g_HddWallFrameIndex = 0;
@@ -1676,7 +1687,7 @@ void sa_menu_start(u32 arg0)
     g_CdSys.f8(0);
     g_HelpPictureBuf = (u8 *)HelpMem_Get(1, 0x42000);
     SetFileTables();
-    if (arg0 == 4) {
+    if (mode == 4) {
         disk_open_check_set(1);
         hdd_ins_size_check();
     }
@@ -1854,19 +1865,19 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
             ((u64)(w / 64) << 14) | ((u64)th << 30) | (1ULL << 34) |
             ((u64)cbp << 37) | (1ULL << 61)), 0x6);
     {
-        u64 r44 = 0x44;
-        u64 r42 = 0x42;
-        u64 r5001d = 0x5001D;
-        u64 r47 = 0x47;
-        u64 r49 = 0x49;
-        u64 r14 = 0x14;
-        u64 r60 = 0x60AB400000008001UL;
-        u64 r413 = 0x413413;
-        SET_AD(&p[4], r44, r42);
-        SET_AD(&p[5], r5001d, r47);
-        SET_AD(&p[6], 0, r49);
-        SET_AD(&p[7], 0, r14);
-        SET_AD(&p[8], r60, r413);
+        u64 alpha = 0x44;
+        u64 alphaReg = 0x42;
+        u64 test = 0x5001D;
+        u64 testReg = 0x47;
+        u64 pabeReg = 0x49;
+        u64 tex1Reg = 0x14;
+        u64 spriteTag = 0x60AB400000008001UL;
+        u64 spriteRegs = 0x413413;
+        SET_AD(&p[4], alpha, alphaReg);
+        SET_AD(&p[5], test, testReg);
+        SET_AD(&p[6], 0, pabeReg);
+        SET_AD(&p[7], 0, tex1Reg);
+        SET_AD(&p[8], spriteTag, spriteRegs);
     }
     p[0].w.w0 = 0x1000000E;
 
@@ -1874,7 +1885,7 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
     y += 0x730;
 
     {
-        u32 rff = 0xFFFFFF;
+        u32 z = 0xFFFFFF;
         p[9].w.w0 = 8;
         p[9].w.w1 = 8;
         {
@@ -1883,7 +1894,7 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
             _q->w.w3 = 0;
         }
         SET_W4(&p[10], 0x80, 0x80, 0x80, 0x80);
-        SET_W4(&p[11], x << 4, y << 4, rff, 0);
+        SET_W4(&p[11], x << 4, y << 4, z, 0);
         p[12].w.w0 = (w << 4) + 8;
         p[12].w.w1 = (h << 4) + 8;
         {
@@ -1892,7 +1903,7 @@ void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
             _q->w.w3 = 0;
         }
         SET_W4(&p[13], 0x80, 0x80, 0x80, 0x80);
-        SET_W4(&p[14], (x + w) << 4, (y + h) << 4, rff, 0);
+        SET_W4(&p[14], (x + w) << 4, (y + h) << 4, z, 0);
     }
 
     p[0].w.w0 = 0x1000000E;

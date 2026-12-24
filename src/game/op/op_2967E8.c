@@ -310,10 +310,6 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
 }
 
 
-/* DEBT(ORDER): separate symbols for g_OpusResidentStorage.execution[0] and [1]
- * keep the compiler from sharing their high address load. */
-extern OpusResidentList g_OpusResidentExecList0;
-extern OpusResidentList g_OpusResidentExecList1;
 extern char g_OpuEtUnitFmt[];
 
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
@@ -358,13 +354,13 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     } else {
         id = (s16)((entry << 8) + 0x10);
         for (;;) {
-            for (i = 0; (v = g_OpusResidentExecList0[i]) >= 0; i++) {
+            for (i = 0; (v = *(g_OpusResidentStorage.execution[0] + i)) >= 0; i++) {
                 ScriptSub *e = &obj->slots.subs[v];
                 if (e->serial == id && e->resourceIndex == idx) {
                     goto bump; /* DEBT(GOTO): search hit: continue the outer loop from the inner scan */
                 }
             }
-            for (i = 0; (v = g_OpusResidentExecList1[i]) >= 0; i++) {
+            for (i = 0; (v = *(g_OpusResidentStorage.execution[1] + i)) >= 0; i++) {
                 ScriptSub *e = &obj->slots.subs[v];
                 if (e->serial == id && e->resourceIndex == idx) {
                     goto bump; /* DEBT(GOTO): search hit: continue the outer loop from the inner scan */

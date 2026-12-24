@@ -13,6 +13,7 @@
 #include "ffx/particle_light.h"
 #include "ffx/particle_work_ext.h"
 #include "op_vu0.h"
+#include "opp_vu0.h"
 #include "opu/opu_vu0.h"
 
 void opus_chara_rgba_set(Chr *a0, int a1, s32 a2);
@@ -680,54 +681,40 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 }
 
 
-/* DEBT(ORDER)/DEBT(REG): the original builds this GS packet with every value in a fixed register and the stores
- * interleaved by hand-scheduled constants; B() pins a value and keeps the statement order (it emits nothing). */
-#define A38_B(x) __asm__ volatile("" : "+r"(x))
-#define A38_S() __asm__("") /* DEBT(ORDER): keeps the statement order, see above */
-#define A38_FTOI(r, off) \
-    r = *(u32 *)(t + off); \
-    VU0_FTOI0_INPLACE(r)
-#define A38_Q(off) (*(u64 *)((u8 *)p + (off)))
-#define A38_W(off) (*(u32 *)((u8 *)p + (off)))
-#define A38_F(off) (*(float *)((u8 *)p + (off)))
-#define A38_T(off) (*(u_long128 *)((u8 *)p + (off)))
+/* The packet of opus_frame_grab_path3, built over the script thread it gets (scratchpad): one frame buffer goes as a tinted
+ * sprite to block 0x1A00 (FBP 0xD0), then the drawing environment is put back. */
+typedef struct {
+    struct { u64 ul64[2]; } dma;
+    struct { u64 ul64[2]; } setupTag;   /* 0x10 */
+    GsAdPacket texflush;
+    GsAdPacket clamp;                   /* 0x30 */
+    GsAdPacket test;
+    GsAdPacket frame;                   /* 0x50 */
+    GsAdPacket tex0;
+    GsAdPacket texa;                    /* 0x70 */
+    struct { u32 abcd, fix, reg, pad; } alpha;
+    GsAdPacket tex1;                    /* 0x90 */
+    GsAdPacket scissor;
+    struct { u64 ul64[2]; } spriteTag;  /* 0xB0 */
+    struct { float s, t, q, pad; } st0;
+    struct { u_long128 ul128; } rgbaq;  /* 0xD0 */
+    struct { s32 x, y; u32 z, f; } xyz0;
+    struct { float s, t, q, pad; } st1; /* 0xF0 */
+    struct { s32 x, y; u32 z, f; } xyz1;
+    struct { u64 ul64[2]; } restoreTag; /* 0x110 */
+    struct { u_long128 ul128; } restoreTest, restoreFrame, restoreTex1, restoreScissor, restoreTexa;
+} OpFrameGrabPacket;
+VU0_CHECK_OFFSET(OpFrameGrabPacket, rgbaq, 0xD0);
 
-void opus_frame_grab_path3(ScriptThread *p, u8 *t, int flag)
+void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
 {
+    OpFrameGrabPacket *p;
+    ScriptSub *sub;
     GsEnvPacket *g = &g_GsEnvInitPacket;
-    u16 fba;
-    u64 q2;
-    s32 r2;
-    s32 r3;
-    /* DEBT(REG): Keep q4 in $4 through the GS packet stores. */
-    register u64 q4 __asm__("$4");
-    /* DEBT(REG): Keep r4 in $4 through the GS packet stores. */
-    register s32 r4 __asm__("$4");
-    /* DEBT(REG): Keep r5 in $5 through the GS packet stores. */
-    register s32 r5 __asm__("$5");
-    s32 r6;
-    u64 q7;
-    /* DEBT(REG): Keep r8 in $8 through the GS packet stores. */
-    register s32 r8 __asm__("$8");
-    s32 r9;
-    u64 q10;
-    s32 r11;
-    s32 r12;
-    /* DEBT(REG): Keep r13 in $13 through the GS packet stores. */
-    register s32 r13 __asm__("$13");
-    /* DEBT(REG): Keep r14 in $14 through the GS packet stores. */
-    register s32 r14 __asm__("$14");
-    /* DEBT(REG): Keep r15 in $15 through the GS packet stores. */
-    register s32 r15 __asm__("$15");
-    /* DEBT(REG): Keep e in $16 through the GS packet stores. */
-    register u64 e __asm__("$16");
-    float f0;
-    float f1;
-    u_long128 t2;
-    /* DEBT(REG): Keep t3 in $3 through the GS packet stores. */
-    register u_long128 t3 __asm__("$3");
+    u16 fba = g->frame.ad.data & 0x1FF;
+    int x, y, w, h;
+    u32 rgba;
 
-    fba = g->frame.ad.data & 0x1FF;
     if (flag == 0) {
         if (fba != 0) {
             fba = 0xD00;
@@ -739,148 +726,66 @@ void opus_frame_grab_path3(ScriptThread *p, u8 *t, int flag)
             fba = 0xD00;
         }
     }
-    q2 = 0x9000000000000001UL;
-    q4 = 0x264020000UL;
-    A38_Q(0x10) = q2;
-    q4 = fba | q4;
-    A38_B(q4);
-    r5 = 5;
-    A38_B(r5);
-    r2 = 0xD;
-    A38_FTOI(r6, 0x34);
-    A38_Q(0x30) = r5;
-    A38_Q(0x60) = q4;
-    A38_S();
-    r6 = r6 * r2;
-    r3 = 0x3F;
-    A38_B(r3);
-    q7 = 8;
-    A38_B(q7);
-    r8 = 0x30003;
-    A38_B(r8);
-    r9 = 0x47;
-    A38_B(r9);
-    q10 = 0xA0800D0;
-    A38_B(q10);
-    r11 = 0x4C;
-    A38_B(r11);
-    r12 = 6;
-    A38_B(r12);
-    e = 0xEEEEEEEEEEUL;
-    A38_B(e);
-    A38_Q(0x28) = r3;
-    r2 = 0x8000;
-    A38_Q(0x38) = q7;
-    A38_FTOI(r5, 0x90);
-    A38_Q(0x40) = r8;
-    A38_S();
-    A38_FTOI(r4, 0x94);
-    A38_Q(0x48) = r9;
-    r5 += r2;
-    A38_B(r5);
-    A38_Q(0x50) = q10;
-    r4 += r2;
-    A38_B(r4);
-    A38_Q(0x58) = r11;
-    r14 = 0x3B;
-    A38_B(r14);
-    A38_Q(0x68) = r12;
-    A38_FTOI(r3, 0x30);
-    A38_Q(0x18) = e;
-    A38_S();
-    r3 <<= 4;
-    A38_Q(0x20) = 0;
-    r15 = r5 - r3;
-    f0 = 1.0f;
-    /* DEBT(ORDER): Keep f0 live here to preserve instruction scheduling. */
-    __asm__("" :  : "f"(f0));
-    r12 = 0x42;
-    A38_B(r12);
-    r2 = t[0xCB];
-    r13 = 1;
-    A38_B(r13);
-    A38_Q(0x78) = r14;
-    r11 = 0x14;
-    A38_B(r11);
-    A38_Q(0x70) = r2;
-    q10 = 0x019F000001FF0000UL;
-    A38_B(q10);
-    f1 = 0.8125f;
-    r9 = 0x40;
-    A38_B(r9);
-    r2 = t[0xC2];
-    q7 = 0x502B400000000001UL;
-    A38_B(q7);
-    r8 = 0x42412;
-    A38_B(r8);
-    r14 = r4 - r6;
-    A38_W(0x80) = r2;
-    r5 += r3;
-    A38_B(r5);
-    r4 += r6;
-    r3 = 1;
-    A38_B(r3);
-    r2 = t[0xC3];
-    A38_W(0x88) = r12;
-    A38_W(0x84) = r2;
-    A38_Q(0x90) = r13;
-    A38_S();
-    A38_Q(0x98) = r11;
-    A38_Q(0xA0) = q10;
-    A38_Q(0xA8) = r9;
-    A38_Q(0xB0) = q7;
-    A38_Q(0xB8) = r8;
-    A38_S();
-    A38_F(0xF4) = f1;
-    A38_F(0xF8) = f0;
-    A38_W(0xE0) = r15;
-    A38_S();
-    A38_F(0xC8) = f0;
-    A38_S();
-    A38_F(0xF0) = f0;
-    A38_W(0xC0) = 0;
-    A38_W(0xC4) = 0;
-    A38_S();
-    A38_W(0xE4) = r14;
-    A38_W(0x100) = r5;
-    A38_W(0x104) = r4;
-    A38_S();
-    A38_W(0x108) = r3;
-    A38_S();
-    A38_W(0xE8) = r3;
-    A38_W(0xEC) = 0;
-    A38_W(0x10C) = 0;
-    r2 = *(u32 *)(t + 0xC8);
-    MMI_EXPAND_U8X4_SQ(p, 0xD0, r2);
-    t3 = g->frame.quad;
-    q2 = 0x5000000000008001UL;
-    A38_Q(0x110) = q2;
-    A38_S();
-    r6 = 0x70000016;
-    A38_B(r6);
-    A38_T(0x130) = t3;
-    {
-        int z0;
-        int z1;
-        z0 = 0;
-        A38_B(z0);
-        A38_Q(8) = 0;
-        z1 = 0;
-        A38_B(z1);
-        t2 = g->test.quad;
-        A38_Q(0x118) = e;
-        A38_T(0x120) = t2;
-        A38_S();
-        A38_Q(0) = r6;
-        t2 = g->tex1.quad;
-        A38_T(0x140) = t2;
-        t3 = g->scissor.quad;
-        A38_T(0x150) = t3;
-        t2 = g->texa.quad;
-        A38_T(0x160) = t2;
-        sceGsSyncPath(z0, z1);
-    }
-    sceDmaSend(g_OpDmaGif, (void *)((sptr)p - (s32)0x80000000));
+    p = (OpFrameGrabPacket *)th;
+    sub = (ScriptSub *)t;
+    OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
+    h *= 13;
+    p->setupTag.ul64[0] = 0x9000000000000001UL;
+    p->texflush.data = 0;
+    p->texflush.reg = 0x3F;
+    p->setupTag.ul64[1] = 0xEEEEEEEEEEUL;
+    p->clamp.data = 5;
+    p->clamp.reg = 8;
+    p->test.data = 0x30003;
+    p->test.reg = 0x47;
+    p->frame.data = 0xA0800D0;
+    p->frame.reg = 0x4C;
+    p->tex0.data = 0x264020000UL | fba;
+    p->tex0.reg = 6;
+    p->texa.data = sub->data.draw.color.channel[3];
+    p->texa.reg = 0x3B;
+    p->alpha.abcd = sub->data.draw.mode.alpha.low;
+    p->alpha.fix = sub->data.draw.mode.alpha.high;
+    p->alpha.reg = 0x42;
+    p->tex1.data = 1;
+    p->tex1.reg = 0x14;
+    p->scissor.data = 0x019F000001FF0000UL;
+    p->scissor.reg = 0x40;
+    p->spriteTag.ul64[0] = 0x502B400000000001UL;
+    p->spriteTag.ul64[1] = 0x42412;
+    p->st0.s = 0.0f;
+    p->st0.t = 0.0f;
+    p->st0.q = 1.0f;
+    p->st1.s = 1.0f;
+    p->st1.t = 0.8125f;
+    p->st1.q = 1.0f;
+    OPP_LOAD_FTOI0(x, sub, pos[0]);
+    x += 0x8000;
+    OPP_LOAD_FTOI0(y, sub, pos[1]);
+    y += 0x8000;
+    OPP_LOAD_FTOI0(w, sub, params[0].xyz[0]);
+    w <<= 4;
+    p->xyz0.x = x - w;
+    p->xyz0.y = y - h;
+    p->xyz1.x = x + w;
+    p->xyz1.y = y + h;
+    p->xyz0.z = 1;
+    p->xyz1.z = 1;
+    p->xyz0.f = 0;
+    p->xyz1.f = 0;
+    rgba = sub->data.draw.color.word;
+    MMI_EXPAND_U8X4_SQ(p, 0xD0, rgba);
+    p->restoreFrame.ul128 = g->frame.quad;
+    p->restoreTag.ul64[0] = 0x5000000000008001UL;
+    p->dma.ul64[1] = 0;
+    p->restoreTest.ul128 = g->test.quad;
+    p->restoreTag.ul64[1] = 0xEEEEEEEEEEUL;
+    p->dma.ul64[0] = 0x70000016;
+    p->restoreTex1.ul128 = g->tex1.quad;
+    p->restoreScissor.ul128 = g->scissor.quad;
+    p->restoreTexa.ul128 = g->texa.quad;
+    sceGsSyncPath(0, 0);
+    sceDmaSend(g_OpDmaGif, (void *)((uptr)p + 0x80000000U));
     sceGsSyncPath(0, 0);
 }
 

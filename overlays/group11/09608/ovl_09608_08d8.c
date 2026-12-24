@@ -1,24 +1,14 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"
+#include "effect_target_table.h"
 /* Battle-effect overlay 09608: 0x01B008D8..0x01B00C60 */
-
-typedef struct {
-    u8 pad00[0x04];
-    u32 unk04;
-    u8 pad08[0x0C];
-    u8 b14;
-    u8 b15;
-    u8 pad16[0x2E];
-    void *arr44[8];
-} Obj04E0;
-
 
 extern s32 g_withdraw_target_ids[];
 extern u8 g_particle_prop_ops[];
 extern u32 g_hide_delay_frames[];
 extern const P8MotCmd g_withdraw_motion_cmds[];
-extern Obj04E0 g_targets;
+extern EffectTargetTable g_targets;
 extern void party_withdraw_main_task(P8Task *);
 extern P8Motion g_motion_seqs[];
 extern u32 g_hide_countdowns[];
@@ -48,7 +38,7 @@ extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 int party_withdraw_scene_init(void)
 {
     u8 *base;
-    Obj04E0 *obj;
+    EffectTargetTable *targets;
     P8PppMgr *mgr;
     s32 idx;
     int i;
@@ -58,24 +48,24 @@ int party_withdraw_scene_init(void)
     g_particle_heap_buf = base;
     g_ppp_packet_buf = base + 0x40000;
 
-    obj = &g_targets;
+    targets = &g_targets;
     idx = effect_target_get_chr_id(-1);
     if (effect_target_is_party(-1) == 1) {
         idx += 1;
-        obj->b14 = idx;
-        obj->arr44[idx] = MsGetChrHandle(idx);
+        targets->ids[0] = idx;
+        targets->handles[idx] = (uptr)MsGetChrHandle(idx);
         idx += 1;
-        obj->b15 = idx;
-        obj->arr44[idx] = MsGetChrHandle(idx);
+        targets->ids[1] = idx;
+        targets->handles[idx] = (uptr)MsGetChrHandle(idx);
     } else {
         idx -= 1;
-        obj->b14 = idx;
-        obj->arr44[idx] = MsGetChrHandle(idx);
+        targets->ids[0] = idx;
+        targets->handles[idx] = (uptr)MsGetChrHandle(idx);
         idx -= 1;
-        obj->b15 = idx;
-        obj->arr44[idx] = MsGetChrHandle(idx);
+        targets->ids[1] = idx;
+        targets->handles[idx] = (uptr)MsGetChrHandle(idx);
     }
-    obj->unk04 = 2;
+    targets->count = 2;
 
     mgr = &g_particle_mgr;
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);

@@ -269,7 +269,7 @@ void func_002A08D0(void);
 /* DEBT(TYPE): the func_20xxxxx functions are outside the image, their prototypes come from the callers. */
 void MsDamageSetMotion(int a, int b, int c);
 void pppCallbackListAdd(ObjTable *tbl, ListNode *node, ListCallback cb, void *context);
-void pppCallbackListRemove(ObjTable *t, ListNode *n);
+void pppCallbackListRemove(ObjTable *tbl, ListNode *n);
 void *pppAlloc(struct HHead *h, int size);
 /* The callback stores the spawned object in out, or null on allocation failure. */
 typedef void (*ParticlePointCallback)(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out);

@@ -24,8 +24,8 @@ extern float rcAngleDiff(float, float);
 
 void aqua_breath_init_bone4a_seq(W3Task *t)
 {
-    float v0[4];
-    float v1[4];
+    float local_ofs[4];
+    float elem_pos[4];
     float max_ang;
     float base_ang;
     int i;
@@ -35,11 +35,11 @@ void aqua_breath_init_bone4a_seq(W3Task *t)
     g_target_count = g_RcefMainCtx.target_count;
     g_breath_distance = max_ang;
     base_ang = rcefTargetGetOriginAngle();
-    v0[0] = -4.0f;
-    v0[1] = max_ang;
-    v0[2] = max_ang;
-    v0[3] = max_ang;
-    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x4A, v0, v1);
+    local_ofs[0] = -4.0f;
+    local_ofs[1] = max_ang;
+    local_ofs[2] = max_ang;
+    local_ofs[3] = max_ang;
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0x4A, local_ofs, elem_pos);
     for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;

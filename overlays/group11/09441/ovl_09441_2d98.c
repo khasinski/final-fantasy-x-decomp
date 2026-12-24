@@ -2,10 +2,10 @@
 
 extern int g_limit_mode;
 
-u8 *MsGetBattleList(int a0, int *a1);
-int effect_target_get_chr_id(int a0);
-void MsEffectChrMotionOut(int a0);
-void MsEffectChrMotionIn(int a0);
+u8 *MsGetBattleList(int mode, int *out);
+int effect_target_get_chr_id(int idx);
+void MsEffectChrMotionOut(int id);
+void MsEffectChrMotionIn(int id);
 
 void tornado_burst_free(void)
 {

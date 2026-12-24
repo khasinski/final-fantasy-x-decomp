@@ -5,27 +5,27 @@
 extern float vec3_distance(void *, float *);
 
 void energy_rain_plan_approach(void) {
-    float v0[4];
-    float v1[4];
-    float v2[4];
+    float dest_pos[4];
+    float offset[4];
+    float rot[4];
     EnergyRainWork *w = g_scene_work;
     float d;
     s32 n;
 
-    effect_target_get_pos(w->target, v0, 0);
-    v2[0] = 0.0f;
-    v2[1] = w->yaw;
-    v2[2] = 0.0f;
-    v2[3] = 0.0f;
-    v1[0] = 0.0f;
-    v1[1] = 0.0f;
-    v1[2] = effect_target_get_width(w->target) + 20.0f;
-    v1[3] = 1.0f;
-    vec3_add_rotated_offset(v2, v0, v1);
+    effect_target_get_pos(w->target, dest_pos, 0);
+    rot[0] = 0.0f;
+    rot[1] = w->yaw;
+    rot[2] = 0.0f;
+    rot[3] = 0.0f;
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[2] = effect_target_get_width(w->target) + 20.0f;
+    offset[3] = 1.0f;
+    vec3_add_rotated_offset(rot, dest_pos, offset);
 
-    v0[1] = w->origin.f[1];
-    d = vec3_distance(&w->origin, v0);
-    copy_vec(&w->approachEnd, v0);
+    dest_pos[1] = w->origin.f[1];
+    d = vec3_distance(&w->origin, dest_pos);
+    copy_vec(&w->approachEnd, dest_pos);
 
     n = (s32)(d / 3.0f);
     w->approachFrames = n;

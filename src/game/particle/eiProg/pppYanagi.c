@@ -545,7 +545,7 @@ typedef struct YanagiWaveWork {
 
 int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
 {
-    u8 pad[0x20]; /* DEBT(PADDING): preserve the wave initializer stack frame. */
+    u8 pad[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes (without them 18 off, all stack offsets) */
     OmdH *shape;
     RcbgTrxTex *anim;
     void *p;
