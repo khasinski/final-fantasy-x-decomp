@@ -1084,7 +1084,8 @@ Chr *Ch_Allocate(s32 id)
     Ch_NeckSetSpeed(chr, 0.0f);
     Ch_TextureAnimSetEnable(chr, 1);
     Ch_SetOrgMatrixScale(chr, 1.0f);
-    EE_PROTO(int (*)(s32, s32, s32), Cache_SetLock)(1, id, 1); /* DEBT(CAST): called unprototyped in the original (int result assumed) */
+    /* DEBT(CAST): called unprototyped in the original: the code after it needs an int result, the definition can only be void */
+    EE_PROTO(int (*)(s32, s32, s32), Cache_SetLock)(1, id, 1);
     chr->flags.raw |= 1ULL << 42;
     SG_InitBones(chr);
     Ch_TextureSetup(chr);
@@ -1486,7 +1487,7 @@ void Sg_EventjumpInit(s32 n)
     Sg_SetMovieGomiAvoid(0);
     EE_PROTO(int (*)(), Sg_PlayerSetDirFix)(0, 0);
     Ch_SysDrawSetSituation(0);
-    EE_PROTO(void (*)(s32), Sg_SetSuimen)(1000000); /* DEBT(TYPE): the original passes an int in a0, the callee reads f12 */
+    EE_PROTO(int (*)(), Sg_SetSuimen)(1000000); /* DEBT(TYPE): called unprototyped in the original (the int goes in a0, the callee reads f12) */
     Sg_SetWaterLimit(1000000.0f);
     Light_Set(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
     Light_Set(1, 0x37, 0x37, 0x37, 0x136, 0xE);

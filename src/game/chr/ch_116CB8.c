@@ -45,9 +45,10 @@ void Ch_TexDataMapping(ChrParamSub *s)
     }
 }
 
-void Sg_GsloadSetBase(ChrTextureUpload *t)
+s32 Sg_GsloadSetBase(ChrTextureUpload *t)
 {
     t->pk.bitbltbuf.DBP = t->tbp;
+    NO_RESULT;
 }
 
 QwPkt *Ch_TextureUploadPktWrite(QwPkt *pkt, ChrTextureUpload *t)
