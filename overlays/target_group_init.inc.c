@@ -173,21 +173,14 @@ void EgoTgts_init(TargetGroupInit *args)
     group = args->group;
     group->w171C = args->w0C;
     group->sourceId = args->sourceId;
-    {
-        u8 flags = args->flags | 2;
-        /* DEBT(ORDER): Retail evaluates bit 0 before storing the flags and querying the target list. */
-        __asm__("" : : "r"(flags & 1));
-        group->flags = flags;
+    group->flags = args->flags;
+    group->flags |= 2;
+    /* Both cases ask for the same list; the compiler merged the calls but the test of bit 0 is left. */
+    if (group->flags & 1) {
+        group->ids = MsGetTargetList(group->sourceId, &group->count);
+    } else {
+        group->ids = MsGetTargetList(group->sourceId, &group->count);
     }
-    /* DEBT(FAKE): Empty instructions. Retail has more insns at GCSE time, which sizes the expression hash
-       table so PRE numbers the hoisted group field addresses, and so their spill slots, in retail order. */
-    __asm__("");
-#ifdef TARGET_GROUP_SPECIAL_CENTER
-    __asm__("");
-#endif
-    group->ids = MsGetTargetList(group->sourceId, &group->count);
-    /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
-    __asm__("");
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
         attach_character(&target->character, args->parent, group->ids[i]);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
@@ -217,7 +210,7 @@ void EgoTgts_init(TargetGroupInit *args)
     for (i = 0; i < group->count; i++) {
         get_center(&group->targets[i].character, &position);
 #endif
-        OVL_VEC3_ADD_SPLIT(&sum, &sum, &position);
+        OVL_VEC3_ADD(&sum, &sum, &position);
     }
     {
         float invCount = 1.0f / group->count;
@@ -244,26 +237,20 @@ center_ready:
     visit_nodes(&group->drawable.transform.node, 1);
 #endif
 
-    i = 0;
-    target = group->targets;
-    if (group->count > 0) {
-        do {
-            attach_vector(&target->position.node, args->parent);
-            get_position(&target->character, &target->position.v);
-            target->position.v.w = 1.0f;
-            sceVu0ApplyMatrix(&group->positions[i], matrix, &target->position.v);
-            attach_vector(&target->scale.node, args->parent);
-            MsGetChrScale(target->character.id, &target->scale.v.x);
-            target->scale.v.w = Ch_GetDataScale(target->character.chr) * 0.001f;
-            attach_rotation(&target->rotation.node, args->parent);
-            get_rotation(&target->character, &target->rotation.v);
-            link_transform(&target->drawable.components, args->parent, &group->drawable, &target->position, &target->rotation, &target->scale);
+    for (i = 0, target = group->targets; i < group->count; i++, target++) {
+        attach_vector(&target->position.node, args->parent);
+        get_position(&target->character, &target->position.v);
+        target->position.v.w = 1.0f;
+        sceVu0ApplyMatrix(&group->positions[i], matrix, &target->position.v);
+        attach_vector(&target->scale.node, args->parent);
+        MsGetChrScale(target->character.id, &target->scale.v.x);
+        target->scale.v.w = Ch_GetDataScale(target->character.chr) * 0.001f;
+        attach_rotation(&target->rotation.node, args->parent);
+        get_rotation(&target->character, &target->rotation.v);
+        link_transform(&target->drawable.components, args->parent, &group->drawable, &target->position, &target->rotation, &target->scale);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
-            visit_nodes(&target->drawable.transform.node, 0);
+        visit_nodes(&target->drawable.transform.node, 0);
 #endif
-            attach_drawable(&target->character, &target->drawable);
-            i++;
-            target++;
-        } while (i < group->count);
+        attach_drawable(&target->character, &target->drawable);
     }
 }

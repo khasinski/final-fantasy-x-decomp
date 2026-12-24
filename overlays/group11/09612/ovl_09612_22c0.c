@@ -14,17 +14,17 @@ static inline void copy_vec(void *dst, void *src) {
 void dark_ifrit_summon_rock_pillars_start(void) {
     PartScene9612 *s0 = g_scene_work;
     P8PObj *s2 = &s0->parts.objects[3];
-    float f22 = s0->f1800;
+    float yaw = s0->yaw;
 
     particle_mgr_start(g_particle_mgr_cfg1, s2, 0, 0, 0, 0, 0.04f);
-    copy_vec(s2->trans.f, s0->vec1520);
-    s2->rot.v.y = f22;
+    copy_vec(s2->trans.f, s0->eruption);
+    s2->rot.v.y = yaw;
     s2->trans.f[1] += 65.0f;
 
     s2 = &s0->parts.objects[5];
     particle_mgr_start(g_particle_mgr_cfg2, s2, 0, 0, 0, 0, 0.04f);
-    copy_vec(s2->trans.f, s0->vec1520);
-    s2->rot.v.y = f22;
+    copy_vec(s2->trans.f, s0->eruption);
+    s2->rot.v.y = yaw;
     s2->trans.f[1] += 65.0f;
     s0->phase = 0.0f;
 }

@@ -1,58 +1,33 @@
-#include "common.h"
+#include "death_scene.h"
 #include "externs.h"
 
-typedef struct {
-    void *p00;
-    void *p04;
-} OvlCtx_09689_01b086c8;
+extern void ego_death_burst_start(DeathBurst *, void *, float);
 
-typedef struct {
-    u8 pad00[0x18];
-    u32 state18;
-    u8 pad1C[0x2B4];
-} OvlSub2D0_09689_01b086c8;
-
-typedef struct {
-    u8 pad00[0x28];
-    u32 state28;
-    int timer2C;
-    int cnt30;
-    void *p34;
-    u8 pad38[0x08];
-    OvlSub2D0_09689_01b086c8 sub[2];
-} OvlMid;
-
-extern void ego_death_burst_start(void *, void *, float);
-
-void ego_death_burst_spawner_task(OvlCtx_09689_01b086c8 *a0) {
+void ego_death_burst_spawner_task(EgoTaskCall *call) {
     u8 pad[0x60];
-    void *tmp60;
-    void *tmp64;
-    OvlMid *s = a0->p04;
+    DeathBurstSpawner *spawner = call->context;
 
-    switch (s->state28) {
+    switch (spawner->state) {
     case 0:
-        s->state28 = 10;
-        s->timer2C = 40;
+        spawner->state = 10;
+        spawner->timer = 40;
         break;
     case 10:
-        if (s->timer2C <= 0) {
-            int idx = s->cnt30 % 2;
-            if (s->sub[idx].state18 == 20000) {
-                ego_death_burst_start(&s->sub[idx], s, 1.0f);
-                s->timer2C = 55;
-                s->cnt30++;
+        if (spawner->timer <= 0) {
+            int idx = spawner->count % 2;
+            if (spawner->bursts[idx].state == 20000) {
+                ego_death_burst_start(&spawner->bursts[idx], spawner->position, 1.0f);
+                spawner->timer = 55;
+                spawner->count++;
             }
         }
         break;
     case 10000:
-        tmp60 = a0->p00;
-        EgoListItm_unlink(&tmp60);
-        tmp64 = a0->p00;
-        func_01B11980(&tmp64);
-        s->state28 = 20000;
+        ego_task_unlink(call->task);
+        ego_task_free(call->task);
+        spawner->state = 20000;
         break;
     }
-    s->timer2C--;
+    spawner->timer--;
     (void)pad;
 }

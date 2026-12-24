@@ -342,38 +342,26 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         break;
     }
 
-    case 30: {
-        u8 *base = (u8 *)0x01B00000;
-        float f1 = 1.0f;
-        Data6A0 *p6a0;
-        s32 st31;
-        __asm__ volatile("" : "+r"(base) : "f"(f1)); /* DEBT(ORDER): keep lui a1,0x1b0 before 1.0f mtc1 so case 30/31 share section base */
-        p6a0 = (Data6A0 *)(base + 0x06A0);
-        st31 = 31;
-        obj->f1C = (float)p6a0->b03;
-        obj->f20 = (float)p6a0->b07;
-        obj->f24 = f1;
-        obj->state = st31;
-        goto case31_body; /* DEBT(GOTO): share section base lui a1,0x1b0 across case 30/31 fallthrough */
+    case 30:
+        obj->f1C = (float)D_01B006A0.b03;
+        obj->f20 = (float)D_01B006A0.b07;
+        obj->f24 = 1.0f;
+        obj->state = 31;
+        /* fall through */
 
-    case 31:
-        base = (u8 *)0x01B00000;
-    case31_body: {
-        Data6A0 *p6a0_31;
-        __asm__("" : "+r"(base)); /* DEBT(ORDER): keep addiu v1,a1,1696 in bc1t delay slot */
-        p6a0_31 = (Data6A0 *)(base + 0x06A0);
+    case 31: {
+        Data6A0 *p6a0 = &D_01B006A0;
         if (obj->f24 != 0.0f) {
             obj->f24 -= 0.15f;
             if (obj->f24 < 0.0f) {
                 obj->f24 = 0.0f;
             }
-            p6a0_31->b03 = (s32)(obj->f1C * obj->f24);
-            p6a0_31->b07 = (s32)(obj->f20 * obj->f24);
+            p6a0->b03 = (s32)(obj->f1C * obj->f24);
+            p6a0->b07 = (s32)(obj->f20 * obj->f24);
         } else {
             obj->state = 10000;
         }
         break;
-    }
     }
 
     case 10000:

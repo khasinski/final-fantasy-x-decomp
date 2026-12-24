@@ -10,9 +10,7 @@ extern EgoNode g_effect_root;      /* parent of the drawn objects */
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern void ultima_fury_blast_task(EgoTaskCall *);
-
-void ultima_fury_blast_start(UltimaFuryBlast *blast, void *targets, EgoFloat4 *center, int exact, float size)
+void ultima_fury_blast_start(UltimaFuryBlast *blast, EgoTgts *targets, EgoFloat4 *center, int exact, float size)
 {
     ego_task_init(&blast->task, ultima_fury_blast_task, blast);
     ego_task_push_back(&g_task_tag, &blast->task);

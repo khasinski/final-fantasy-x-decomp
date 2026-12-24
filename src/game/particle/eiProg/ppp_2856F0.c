@@ -776,11 +776,12 @@ void pppKeMdlBmpCon(void) {
 void pppKeMdlBmpCon2(void) {
 }
 
-/* DEBT(ORDER): no instruction.  The original VU0 code of the loop body was one asm statement that branched to an asm
- * label at the end of the body by itself; the compiler scheduled the block in front of that label as a unit and never
- * saw the branches (so it did not fill their delay slots from the loop decrement).  An empty asm statement on each
- * side of the C label gives the same two barriers. */
-#define KE_BMP_BARRIER() __asm__("")
+/* DEBT(ORDER): emits no instruction.  In retail the delay slots of the three clip branches hold a nop, not the loop
+ * decrement from the end of the body.  Distances: without the outer barrier 17 (the decrement goes into the slots),
+ * without the inner one 2 (the first argument of the call is set two places too early), without both 19; `continue` and
+ * a while loop with n-- at its end give the same 19.  Assumption, not proven: the original clip branches were part of
+ * the asm text, where the compiler does not see them; our trial of that form did not match retail either. */
+#define KE_BMP_BARRIER() __asm__("") /* DEBT(ORDER): see above */
 
 extern s32 g_KeMdlBmpLastDbg;
 extern char g_KeMdlBmpDbgRuleMsg[], g_KeMdlBmpDbgPosAFmt[], g_KeMdlBmpDbgPosBFmt[], g_KeMdlBmpDbgPosCFmt[], g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[];
@@ -806,7 +807,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
     s16 n;
     s32 clip;
     u64 tex0;
-    u8 *packet;
+    s32 *lastDebug;
 
     wk->tag[0] = 0xE02DC00000000001;
     wk->tag[1] = 0x412412412EEEEE;
@@ -860,8 +861,9 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             wk->pos[2][0] = v->x;
             wk->pos[2][1] = v->y;
             wk->pos[2][2] = v->z;
-            /* Keep the debug flag address in the register shared by both tests. */
-            if (n == req->dbg && *(s32 *)(packet = (u8 *)&g_KeMdlBmpLastDbg) != n) {
+            /* DEBT(FAKE): pointer to the debug flag only for the registers; with a plain read here 6 instructions differ. */
+            lastDebug = &g_KeMdlBmpLastDbg;
+            if (n == req->dbg && *lastDebug != n) {
                 printf(g_KeMdlBmpDbgRuleMsg);
                 printf(g_KeMdlBmpDbgPosAFmt, wk->pos[0][0], wk->pos[0][1], wk->pos[0][2]);
                 printf(g_KeMdlBmpDbgPosBFmt, wk->pos[1][0], wk->pos[1][1], wk->pos[1][2]);
@@ -900,7 +902,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             wk->fn[0] = fc->normal[0];
             wk->fn[1] = fc->normal[1];
             wk->fn[2] = fc->normal[2];
-            if (n == req->dbg && *(s32 *)(packet = (u8 *)&g_KeMdlBmpLastDbg) != n) {
+            if (n == req->dbg && g_KeMdlBmpLastDbg != n) {
                 printf(g_KeMdlBmpDbgTexAFmt, wk->uv[0][0], wk->uv[0][1]);
                 printf(g_KeMdlBmpDbgTexBFmt, wk->uv[1][0], wk->uv[1][1]);
                 printf(g_KeMdlBmpDbgTexCFmt, wk->uv[2][0], wk->uv[2][1]);
@@ -912,8 +914,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
                     KE_BMP_TRI_NEXT(clip, out + 0x10, wk, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2);
                     if (!(clip & 0xC0)) {
                         s32 scratch;
-                        packet = out + 0x10;
-                        KE_BMP_TRI_FINISH(scratch, packet, wk);
+                        KE_BMP_TRI_FINISH(scratch, out + 0x10, wk);
                         op_packet_add_ot_model(out, 0x39, wk->tw[2] / 0x3000, 0);
                         out += 0x390;
                         tri++;

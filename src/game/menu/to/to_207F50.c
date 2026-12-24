@@ -33,8 +33,8 @@ void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4)
     p->col.c[1] = 0x80;
     p->col.c[2] = 0x80;
     p->col.c[3] = a4;
-    p->f12 = 0;
-    p->f13 = a3;
+    p->fontMode = 0;
+    p->clut = a3;
     while (*str != 0) {
         str = TOGetFontInfo(str, q);
         TOMakePktFont1612(p, q);
@@ -90,8 +90,8 @@ void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
     p->col.c[1] = 0x80;
     p->col.c[2] = 0x80;
     p->col.c[3] = 0x80;
-    p->f13 = b13;
-    p->f12 = 0;
+    p->clut = b13;
+    p->fontMode = 0;
     while (*s != 0) {
         switch (TOGetGroup(*s)) {
         case 4:

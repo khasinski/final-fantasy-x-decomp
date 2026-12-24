@@ -176,10 +176,10 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
     if (is_buy != 0) {
         cur = MenuWShop_GetRecord(list->ids[t->selection]);
     } else {
-        int idx = t->selection;
-        uptr ptr = (uptr)SYS_TBL;
-        ptr = (u32)(idx * 4) + ptr;
-        cur = MsGetSaveWeapon(*(u16 *)ptr, &buf0);
+        MenuListRow *row = SYS_TBL;
+
+        row += t->selection;
+        cur = MsGetSaveWeapon(row->id, &buf0);
     }
     if (cur->kind != 0) {
         eq_idx = TkMenuGetArmor(g_MenuWShopStockOwner);
@@ -915,15 +915,15 @@ static inline int MenuWShop_BuySelected(void)
     return 0xF;
 }
 
-void TkMenuCtrlWShop(Sub1C *t)
+void TkMenuCtrlWShop(V5Proc *t)
 {
-    s32 *st_p = &t->f1C;
+    s32 *st_p = &t->state;
     int st;
 
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    st = t->f1C;
+    st = t->state;
 again:
     switch (st) {
         case 0: {
@@ -1175,7 +1175,7 @@ again:
             *st_p = 8;
             return;
         case 0x1C: {
-            u16 id = *(u16 *)&SYS_TBL[g_MenuWShopSubWindow1->selection];
+            u16 id = SYS_TBL[g_MenuWShopSubWindow1->selection].id;
             u8 *msg;
             if (id != 0) {
                 u8 *buf;
@@ -1223,7 +1223,7 @@ again:
             MenuListRow *tbl;
             EE_PROTO(s32 (*)(int), SndSepPlaySimple)(0x8000000E);
             tbl = SYS_TBL;
-            id = *(u16 *)&tbl[g_MenuWShopSubWindow1->selection];
+            id = tbl[g_MenuWShopSubWindow1->selection].id;
             price = MenuShop_WeaponSellPrice(MsGetSaveWeapon(id, &buf));
             MsRemoveSaveWeapon(id);
             MsPayGIL(-price);
@@ -1236,7 +1236,7 @@ again:
             AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, g_TkMn2WShopModelQueueName);
             MenuWShop_CloseSubWindow1();
             MenuWShop_CloseSubWindow0();
-            EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10);
+            TkMn2SetMainFrameRatioDiff(0x10);
             *st_p = 0x23;
             return;
         case 0x23:
@@ -1299,7 +1299,7 @@ void TkMenuDebugPrintProcState(char *label, V5Proc *p)
 {
     char buf[0x20];
 
-    sprintf(buf, g_TkMenuDebugStateFmt, p->w1C);
+    sprintf(buf, g_TkMenuDebugStateFmt, p->state);
     TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, buf);
 }
 

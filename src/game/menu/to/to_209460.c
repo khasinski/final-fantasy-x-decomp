@@ -1,5 +1,6 @@
 /* tu_231 0x209460-0x20cc98: low; ~TOSetExeWindowArea (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_work_addr.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
@@ -555,11 +556,11 @@ void TOInitSceneMessageWindow(void)
     int i;
 
     for (i = 0; i < 8; i++) {
-        R4PT(i)->p10->active = 0;
-        R4PT(i)->p14->open = 0;
+        R4PT(i)->window->active = 0;
+        R4PT(i)->message->open = 0;
         R4PT(i)->input->b0 = 0;
-        R4PT(i)->p10->state = 0;
-        R4PT(i)->p14->state = 0;
+        R4PT(i)->window->state = 0;
+        R4PT(i)->message->state = 0;
         R4PT(i)->input->state = 0;
     }
 }
@@ -570,20 +571,20 @@ void TOTermNop(void) {
 void TOInitMessageWindow(int i)
 {
     memset(g_TOMessageWindows[i], 0, 0x1C);
-    R4PT(i)->p10 = TOGetWindowStructAdrs(i);
-    R4PT(i)->p14 = _TOGetMessageStructAdrs(i);
+    R4PT(i)->window = TOGetWindowStructAdrs(i);
+    R4PT(i)->message = _TOGetMessageStructAdrs(i);
     R4PT(i)->input = _TOGetSelectStructAdrs(i);
-    memset(R4PT(i)->p10, 0, 0x5C);
+    memset(R4PT(i)->window, 0, 0x5C);
     TOInitMessage(i);
-    R4PT(i)->p10->id = i;
-    R4PT(i)->p14->id = i;
-    g_TOMessageWindows[i]->w04 = -1;
-    R4PT(i)->p14->handlePad = TOFuncPadMessageNewPage;
+    R4PT(i)->window->id = i;
+    R4PT(i)->message->id = i;
+    g_TOMessageWindows[i]->priority = -1;
+    R4PT(i)->message->handlePad = TOFuncPadMessageNewPage;
 }
 
 void TOOpenMessageWindow(int w)
 {
-    g_TOMessageWindows[w]->w00 = 1;
+    g_TOMessageWindows[w]->active = 1;
     TOOpenWindow(w);
     TOOpenMessage(w);
 }
@@ -596,11 +597,11 @@ void TOCloseMessageWindow(int i)
 
 void TOClearMessageSlot(int i)
 {
-    R4PT(i)->p10->active = 0;
-    R4PT(i)->p14->open = 0;
+    R4PT(i)->window->active = 0;
+    R4PT(i)->message->open = 0;
     R4PT(i)->input->b0 = 0;
-    R4PT(i)->p10->state = 0;
-    R4PT(i)->p14->state = 0;
+    R4PT(i)->window->state = 0;
+    R4PT(i)->message->state = 0;
     R4PT(i)->input->state = 0;
 }
 
@@ -611,13 +612,13 @@ void TOControlMessageWindow(void)
 
     TOGetPadStatus();
     for (i = 0; i < 8; i++) {
-        if (g_TOMessageWindows[i]->w00 != 0) {
+        if (g_TOMessageWindows[i]->active != 0) {
             r = TOControlWindow(i);
             TOControlMessage(i);
             if (r != 0) {
-                TOSetMessageFunc(i, R4PT(i)->p10->state);
+                TOSetMessageFunc(i, R4PT(i)->window->state);
             }
-            if (g_TOMessageWindows[i]->w06 == 1) {
+            if (g_TOMessageWindows[i]->hasFocus == 1) {
                 TOGetControlPadStatus(i);
             }
         }
@@ -631,15 +632,15 @@ void TODrawMessageWindow(void)
 
     TOSetAddPkt();
     TOTransTexture();
-    TOSetPktBuffAdrs(0x01F00000, 0x100000, 0xF0000);
+    TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
     TOOpenPktbuff();
     TOSortMessageWindowPriority(area);
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
-        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->p14->type != 2
-            || (g_TOMessageWindows[i]->p14->fontMode != 1 && g_TOMessageWindows[i]->p14->fontMode != 3) || g_TOMessageWindows[i]->p14->albhed == 0x4000
-            || g_TOMessageWindows[i]->p14->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
+        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->message->type != 2
+            || (g_TOMessageWindows[i]->message->fontMode != 1 && g_TOMessageWindows[i]->message->fontMode != 3) || g_TOMessageWindows[i]->message->albhed == 0x4000
+            || g_TOMessageWindows[i]->message->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
             TODrawWindow(i);
             TODrawMessage(i);
         }
@@ -665,13 +666,13 @@ void TOControlMessageWindowForMenu(void)
     int r;
 
     for (i = 0; i < 8; i++) {
-        if (g_TOMessageWindows[i]->w00 != 0) {
+        if (g_TOMessageWindows[i]->active != 0) {
             r = TOControlWindow(i);
             TOControlMessage(i);
             if (r != 0) {
-                TOSetMessageFunc(i, R4PT(i)->p10->state);
+                TOSetMessageFunc(i, R4PT(i)->window->state);
             }
-            if (g_TOMessageWindows[i]->w06 == 1) {
+            if (g_TOMessageWindows[i]->hasFocus == 1) {
                 TOGetControlPadStatus(i);
             }
         }
@@ -683,15 +684,15 @@ void TODrawMessageWindowForMenu(void)
     s16 area[8];
     int i;
 
-    TOSetPktBuffAdrs(0x01F00000, 0x100000, 0xF0000);
+    TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
     TOOpenPktbuff();
     TOSortMessageWindowPriority(area);
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
-        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->p14->type != 2
-            || (g_TOMessageWindows[i]->p14->fontMode != 1 && g_TOMessageWindows[i]->p14->fontMode != 3) || g_TOMessageWindows[i]->p14->albhed == 0x4000
-            || g_TOMessageWindows[i]->p14->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
+        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->message->type != 2
+            || (g_TOMessageWindows[i]->message->fontMode != 1 && g_TOMessageWindows[i]->message->fontMode != 3) || g_TOMessageWindows[i]->message->albhed == 0x4000
+            || g_TOMessageWindows[i]->message->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
             TODrawWindow(i);
             TODrawMessage(i);
         }
@@ -717,11 +718,11 @@ void TOAllClearMessageWindow(void)
     int i;
 
     for (i = 0; i < 8; i++) {
-        R4PT(i)->p10->active = 0;
-        R4PT(i)->p14->open = 0;
+        R4PT(i)->window->active = 0;
+        R4PT(i)->message->open = 0;
         R4PT(i)->input->b0 = 0;
-        R4PT(i)->p10->state = 0;
-        R4PT(i)->p14->state = 0;
+        R4PT(i)->window->state = 0;
+        R4PT(i)->message->state = 0;
         R4PT(i)->input->state = 0;
     }
 }
@@ -741,16 +742,16 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
     int tw;
     int th;
 
-    R4PT(i)->hC = align;
-    R4PT(i)->h8 = x;
-    R4PT(i)->hA = y;
-    R4PT(i)->p14->align = align;
-    R4PT(i)->p14->posX = x;
-    R4PT(i)->p14->posY = y;
+    R4PT(i)->align = align;
+    R4PT(i)->x = x;
+    R4PT(i)->y = y;
+    R4PT(i)->message->align = align;
+    R4PT(i)->message->posX = x;
+    R4PT(i)->message->posY = y;
 
-    k = R4PT(i)->p10->style;
-    tw = R4PT(i)->p14->w;
-    th = R4PT(i)->p14->h;
+    k = R4PT(i)->window->style;
+    tw = R4PT(i)->message->w;
+    th = R4PT(i)->message->h;
     w = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
     h = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
     w += tw;
@@ -815,13 +816,13 @@ void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h
 int TOGetMessageWindowWH(int font, u8 *text)
 {
     s16 size[2];
-    int k = R4PT(font)->p10->style;
+    int k = R4PT(font)->window->style;
     s16 x = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
     s16 y = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
 
-    _TOGetMessageWH(font, text, &size[0], &size[1], R4PT(font)->p14->fontMode, 0);
-    x += R4PT(font)->p14->textW;
-    y += R4PT(font)->p14->textH;
+    _TOGetMessageWH(font, text, &size[0], &size[1], R4PT(font)->message->fontMode, 0);
+    x += R4PT(font)->message->textW;
+    y += R4PT(font)->message->textH;
     return (y << 16) | x;
 }
 
@@ -831,7 +832,7 @@ void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
     if (TOGetMessageWindowMode() == 1) {
         TOSetMessageArea(id, x, y, w, h);
     } else {
-        int k = R4PT(id)->p10->style;
+        int k = R4PT(id)->window->style;
         int dx = (s16)g_TOMessageWindowFrameTable[k].x;
         int dy = (s16)g_TOMessageWindowFrameTable[k].y;
 
@@ -841,13 +842,13 @@ void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
 
 void TOSetSelectMessageWindow(int i, int a, int b, int c)
 {
-    R4PT(i)->p14->inputMode = MESSAGE_INPUT_CHOICE;
+    R4PT(i)->message->inputMode = MESSAGE_INPUT_CHOICE;
     R4PT(i)->input->state = 0;
     R4PT(i)->input->cursor = a;
     R4PT(i)->input->cancelCursor = b;
     R4PT(i)->input->choiceCount = 0;
     R4PT(i)->input->requiredChoices = c;
-    R4PT(i)->p14->handlePad = TOFuncPadMessageSelect;
+    R4PT(i)->message->handlePad = TOFuncPadMessageSelect;
 }
 
 void TOSetInputValueMessageWindow(int i, int x, int y, int v)
@@ -872,13 +873,13 @@ void TOSetInputValueMessageWindow(int i, int x, int y, int v)
     R4PT(i)->input->cursor = n;
     R4PT(i)->input->cancelCursor = y;
     R4PT(i)->input->initialValue = v;
-    R4PT(i)->p14->handlePad = TOFuncPadMessageInputValue;
+    R4PT(i)->message->handlePad = TOFuncPadMessageInputValue;
     R4PT(i)->input->value = v;
 }
 
 void TOSetMessageWindowPriority(int i, int v)
 {
-    g_TOMessageWindows[i]->w04 = v;
+    g_TOMessageWindows[i]->priority = v;
 }
 
 void TOSortMessageWindowPriority(s16 *out)
@@ -896,9 +897,9 @@ void TOSortMessageWindowPriority(s16 *out)
     for (i = 0; i < 8; i++) {
         R4Ptrs *p = g_TOMessageWindows[i];
 
-        if (p->w00 == 1) {
+        if (p->active == 1) {
             arr[i].id = i;
-            arr[i].pri = p->w04;
+            arr[i].pri = p->priority;
         }
     }
     for (i = 0; i < 8; i++) {
@@ -924,9 +925,9 @@ void TOSetMessageWindowFocus(int i)
     int j;
 
     for (j = 0; j < 8; j++) {
-        g_TOMessageWindows[j]->w06 = 0;
+        g_TOMessageWindows[j]->hasFocus = 0;
     }
-    g_TOMessageWindows[i]->w06 = 1;
+    g_TOMessageWindows[i]->hasFocus = 1;
 }
 
 void TOSetMessageWindowMode(s32 v)
@@ -1280,7 +1281,7 @@ int TOSwapInternationalEnvExecMenu(void)
         *st = 2;
         break;
     case 2:
-        TODVDFileStartRead(g_TOSwapEnvMenuLanguage, 0xD, (void *)0x1D3EB00);
+        TODVDFileStartRead(g_TOSwapEnvMenuLanguage, 0xD, MENU_ATEL_TEXT);
         *st = 3;
         break;
     case 3:

@@ -812,11 +812,13 @@ int UPDATE_FORMATION_SCENE(void)
                     trail->position = *src;
                 }
                 path[0][0] = x * 8;
+                path[0][1] = y;
                 path[0][2] = z * 8;
                 path[1][0] = x * 4;
+                path[1][1] = y;
                 path[1][2] = z * 4;
                 path[2][0] = x + n[0] * 10;
-                path[2][1] = path[1][1] = path[0][1] = y;
+                path[2][1] = y;
                 path[2][2] = z + n[2] * 10;
                 SCENE_START_SPRITE(&SCENE_SPRITES[i], path, 3, 20, 0, 0, SCENE_FORMATION_TEXTURE, 2, -0.2f, 0.04f,
                             SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 8);
@@ -1070,7 +1072,7 @@ int UPDATE_FORMATION_SCENE(void)
     }
     /* Time the burst effects and target cues. */
     case 21: {
-        int i, frame;
+        int i, burstFrame, frame;
         float scale;
 #ifdef SCENE_SHORT_OPENING
         const int delay = 30;
@@ -1121,15 +1123,15 @@ int UPDATE_FORMATION_SCENE(void)
             if (SCENE_BURST_FRAME == 5)
                 op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
     #endif
-            /* DEBT(TYPE): retail re-reads the counter with lhu here and sign-extends it by hand */
-            if ((s16)*(u16 *)&SCENE_BURST_FRAME == delay) {
+            burstFrame = SCENE_BURST_FRAME;
+            if (burstFrame == delay) {
                 sceVu0CopyVector(SCENE_BURST_POSITIONS[0], formationCenter);
                 sceVu0CopyVector(SCENE_BURST_POSITIONS[1], formationCenter);
                 SCENE_BURST_POSITIONS[0][1] -= 2000;
                 SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE, 5.6f, -0.4f, 0.08f,
                             0x40808ca0, 0x02000000, 4);
             }
-            frame = (s16)*(u16 *)&SCENE_BURST_FRAME;
+            frame = SCENE_BURST_FRAME;
             if (frame >= delay + 15 && frame < delay + 30) {
                 float *layer;
                 {

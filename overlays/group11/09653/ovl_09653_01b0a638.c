@@ -1,112 +1,108 @@
-#include "common.h"
+#include "thors_hammer.h"
 
 extern void EgoChr_check_motion_thunk(void *);
-extern void EgoChr_play_motion_thunk(void *);
-extern void EgoListItm_unlink(void *);
 
+/* Arguments of the calls for the motion of a character. */
 typedef struct {
-    int a;
-    int b;
-    int c;
-    int d;
-} Msg;
+    EgoChr *chr;
+    int motion;                 /* EgoChr_check_motion returns here whether the motion is over */
+    int unused[2];
+} MotionCall;
 
-void thors_hammer_short_caster_task(u8 *a0)
+void thors_hammer_short_caster_task(EgoTaskCall *call)
 {
-    u8 *s0 = *(u8 **)(a0 + 4);
-    Msg msg0;
-    Msg msg1;
-    Msg msg2;
-    Msg msg3;
-    Msg msg4;
+    ShortCaster *w = call->context;
+    MotionCall msg0;
+    MotionCall msg1;
+    MotionCall msg2;
+    MotionCall msg3;
 
 loop:
-    switch (*(u32 *)(s0 + 0x18)) {
+    switch (w->state) {
     case 0:
     case 1:
         break;
     case 10:
-        msg0.a = *(int *)(s0 + 0x1C);
-        msg0.b = 0xB8;
+        msg0.chr = w->chr;
+        msg0.motion = 0xB8;
         EgoChr_play_motion_thunk(&msg0);
-        *(u32 *)(s0 + 0x18) += 1;
+        w->state++;
         break;
     case 11:
-        msg0.a = *(int *)(s0 + 0x1C);
+        msg0.chr = w->chr;
         EgoChr_check_motion_thunk(&msg0);
-        if (msg0.b != 0) {
-            *(u32 *)(s0 + 0x18) = 20;
+        if (msg0.motion != 0) {
+            w->state = 20;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20: {
-        Msg *p = &msg1;
-        p->a = *(int *)(s0 + 0x1C);
-        p->b = 0xB9;
+        MotionCall *p = &msg1;
+        p->chr = w->chr;
+        p->motion = 0xB9;
         EgoChr_play_motion_thunk(p);
-        *(u32 *)(s0 + 0x18) += 1;
+        w->state++;
         break;
     }
     case 21:
         break;
     case 30: {
-        Msg *p = &msg1;
-        p->a = *(int *)(s0 + 0x1C);
-        p->b = 0xBA;
+        MotionCall *p = &msg1;
+        p->chr = w->chr;
+        p->motion = 0xBA;
         EgoChr_play_motion_thunk(p);
-        *(u32 *)(s0 + 0x18) += 1;
+        w->state++;
         break;
     }
     case 31:
-        msg1.a = *(int *)(s0 + 0x1C);
+        msg1.chr = w->chr;
         EgoChr_check_motion_thunk(&msg1);
-        if (msg1.b != 0) {
-            *(u32 *)(s0 + 0x18) = 40;
+        if (msg1.motion != 0) {
+            w->state = 40;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40: {
-        Msg *p = &msg2;
-        p->a = *(int *)(s0 + 0x1C);
-        p->b = 0xBB;
+        MotionCall *p = &msg2;
+        p->chr = w->chr;
+        p->motion = 0xBB;
         EgoChr_play_motion_thunk(p);
-        *(u32 *)(s0 + 0x18) += 1;
+        w->state++;
         break;
     }
     case 41:
         break;
     case 50:
-        *(u32 *)(s0 + 0x18) = 51;
+        w->state = 51;
         break;
     case 51:
         break;
     case 60: {
-        Msg *p = &msg2;
-        p->a = *(int *)(s0 + 0x1C);
-        p->b = 0xBD;
+        MotionCall *p = &msg2;
+        p->chr = w->chr;
+        p->motion = 0xBD;
         EgoChr_play_motion_thunk(p);
-        *(u32 *)(s0 + 0x18) += 1;
+        w->state++;
         break;
     }
     case 61:
-        msg2.a = *(int *)(s0 + 0x1C);
+        msg2.chr = w->chr;
         EgoChr_check_motion_thunk(&msg2);
-        if (msg2.b != 0) {
-            Msg *p = &msg3;
-            p->a = *(int *)(s0 + 0x1C);
-            p->b = 0xBC;
+        if (msg2.motion != 0) {
+            MotionCall *p = &msg3;
+            p->chr = w->chr;
+            p->motion = 0xBC;
             EgoChr_play_motion_thunk(p);
-            *(u32 *)(s0 + 0x18) += 1;
+            w->state++;
         }
         break;
     case 62:
         break;
     case 10000:
-        msg4.a = *(int *)(a0 + 0);
-        EgoListItm_unlink(&msg4);
+        ego_task_unlink(call->task);
         break;
     }
 
-    *(int *)(s0 + 0x2C) += 1;
-    *(int *)(s0 + 0x30) += 1;
+    w->stateFrames++;
+    w->frames++;
 }

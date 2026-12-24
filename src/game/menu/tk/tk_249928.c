@@ -34,13 +34,11 @@ u8 *TkMenuGetCommandHelp(int id) {
 }
 
 void TkMenuDrawShapeXY(int a, int b, int c) {
-    u8 *p = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)p;
+    GsAdPacket *packet = g_TkMenuPacketPtr;
 
-
-    g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktShapeXY(p + 0x10, c, a, b);
-    tkFinishPacket(tag, g_TkMenuPacketPtr);
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = TOAddPktShapeXY(packet + 1, c, a, b);
+    tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
 int TkMenuMainGetCmdSlide(void) {
@@ -157,7 +155,7 @@ void TkMenuCtrlMain(Task *o)
 again:
     switch (st) {
     case 0:
-        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-0x10), state, 1);
+        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(-0x10), state, 1);
         break;
     case 1:
         if (g_TkMenuMainFade >= 0x1000 && g_TkMenuMainRowSlideDone == 0) {
@@ -398,7 +396,7 @@ again:
         *state = 0x24;
     case 36:
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10), state, 0x25);
+            MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x25);
         }
         break;
     case 37:

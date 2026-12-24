@@ -1,12 +1,9 @@
 #include "p8_particle_setup.h"
 /* Battle-effect overlay 09705: 0x01B02FD8..0x01B032A0 */
 #include "particle_runtime.h"
+#include "timed_effect.h"
 
 #include "ovl_resident.h"
-typedef struct TtTask_09705_open_2fd8 {
-    u8 pad[0x110];
-} TtTask_09705_open_2fd8;
-
 extern void *g_pppPacketPtr;
 
 extern T6_PrOps g_particle_prop_ops[];
@@ -22,7 +19,7 @@ extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
-extern TtTask_09705_open_2fd8 g_tt_scenes[14];
+extern TtRing g_tt_scenes[14];
 extern char g_msg_op_effect_init[];
 extern char g_msg_effect_terminate_time[];
 extern u8 g_effect_oef2_data[];
@@ -30,7 +27,7 @@ extern u8 g_work_mem[];
 
 void celestial_mirror_update_weapon_rings(void);
 int effect_debug_log(char *, ...);
-void timed_effect_ring_init(void *, void *, int);
+void timed_effect_ring_init(TtRing *, void *, int);
 int celestial_mirror_effect_init(int a0)
 {
     int arg0 = a0;

@@ -18,7 +18,7 @@ void dark_ifrit_summon_platform_rise_step(void)
     float f4;
     float f1;
 
-    f3 = s->vec1510[1];
+    f3 = s->origin[1];
     f2 = 65.0f;
     f6 = 47.0f;
     f5 = f3;
@@ -43,5 +43,5 @@ void dark_ifrit_summon_platform_rise_step(void)
     *(volatile float *)&s->parts.objects[3].trans.v.y = f3;
     s->phase = f1;
     /* DEBT(ORDER): volatile keeps this store last. */
-    *(volatile float *)&s->vec1500[1] = f4;
+    *(volatile float *)&s->position[1] = f4;
 }

@@ -1,5 +1,5 @@
-/* WIP for PAL overlay 09194 at 0x01B058F0. */
-#include "common.h"
+#include "energy_ray.h"
+#include "model_light_fade.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -50,18 +50,6 @@ typedef struct {
 } PosObj58F0;
 
 typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} FogObj58F0;
-
-typedef struct {
     u8 pad00[0x1C];
     u8 b1C;
     u8 pad1D[3];
@@ -83,7 +71,7 @@ extern u8 g_beam_sweep_start[];
 extern u8 g_beam_sweep_vec[];
 extern void *g_caster_chr;
 extern float g_caster_data_scale;
-extern FogObj58F0 g_bg_light;
+extern ModelLight g_bg_light;
 extern FadeObj58F0 g_screen_blur;
 extern s32 g_step;
 extern s32 g_camera_step_frames;
@@ -109,10 +97,10 @@ extern void EgoCamera_free(void *);
 extern void EgoChr_cloth_reset_thunk(void *);
 extern void EgoChr_set_pos_thunk(void *);
 extern void EgoChr_get_btl_pos_thunk(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
+extern void EgoBgVal_start_fade(LightFadeSetup *);
+extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 
-void energy_ray_camera_task(void **arg0)
+void energy_ray_camera_task(EgoTaskCall *call)
 {
     union {
         float v[4];
@@ -121,6 +109,7 @@ void energy_ray_camera_task(void **arg0)
     union {
         float v[4];
         Msg58F0 m;
+        LightFadeWithThreshold light;
     } u10;
     struct {
         Obj12E0 *p0;
@@ -195,22 +184,22 @@ retry:
     case 3: {
         float invScale;
         {
-            Msg58F0 *p = &u10.m;
+            LightFadeSetup *p = &u10.light.fade;
             float half = 0.5f;
-            register FogObj58F0 *fog __asm__("$2") = &g_bg_light; /* DEBT(REG): pin to match ee-gcc register allocation */
-            register float denom __asm__("$f1") = g_caster_data_scale; /* DEBT(REG): pin to match ee-gcc register allocation */
+            register ModelLight *fog __asm__("$2") = &g_bg_light; /* DEBT(REG): Keep the light base and the divisor live during the fade setup. */
+            register float denom __asm__("$f1") = g_caster_data_scale; /* DEBT(REG): Load the divisor into f1 before the fade rate. */
             float angle = 0.02f;
-            fog->f30 = half;
+            fog->color[0] = half;
             invScale = 1.0f / denom;
-            u10.m.p0 = fog;
-            p->f8 = angle;
-            fog->f68 = half;
-            fog->f64 = half;
-            fog->f60 = half;
-            fog->f38 = half;
-            fog->f34 = half;
-            fog->f6C = half;
-            u10.m.p4 = 0;
+            u10.light.fade.object = fog;
+            p->rate = angle;
+            fog->factors[2] = half;
+            fog->factors[1] = half;
+            fog->factors[0] = half;
+            fog->color[2] = half;
+            fog->color[1] = half;
+            fog->factors[3] = half;
+            u10.light.fade.mode = 0;
             EgoBgVal_start_fade(p);
         }
         {
@@ -314,18 +303,18 @@ retry:
         g_camera_roll_remaining *= 0.9f;
         if (g_time >= 6.3f) {
             if (g_bg_light_restore_pending != 0) {
-                Msg58F0 *p = &u10.m;
-                u10.m.p0 = &g_bg_light;
-                p->f8 = 0.02f;
-                p->fC = 1.0f;
-                g_bg_light.f68 = 1.0f;
-                g_bg_light.f64 = 1.0f;
-                g_bg_light.f60 = 1.0f;
-                g_bg_light.f38 = 1.0f;
-                g_bg_light.f34 = 1.0f;
-                g_bg_light.f30 = 1.0f;
-                g_bg_light.f6C = 1.0f;
-                u10.m.p4 = 0;
+                LightFadeWithThreshold *p = &u10.light;
+                u10.light.fade.object = &g_bg_light;
+                p->fade.rate = 0.02f;
+                p->endThreshold = 1.0f;
+                g_bg_light.factors[2] = 1.0f;
+                g_bg_light.factors[1] = 1.0f;
+                g_bg_light.factors[0] = 1.0f;
+                g_bg_light.color[2] = 1.0f;
+                g_bg_light.color[1] = 1.0f;
+                g_bg_light.color[0] = 1.0f;
+                g_bg_light.factors[3] = 1.0f;
+                u10.light.fade.mode = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 g_bg_light_restore_pending = 0;
             }
@@ -346,7 +335,7 @@ retry:
             EgoCamera_free(m34);
             m38[0] = &g_screen_blur;
             EgoNode_detach(m38);
-            m3C[0] = arg0[0];
+            m3C[0] = call->task;
             EgoListItm_unlink(m3C);
         }
         break;
@@ -453,18 +442,18 @@ retry:
         sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, 0.95f);
         if (g_time >= 6.3f) {
             if (g_bg_light_restore_pending != 0) {
-                Msg58F0 *p = (Msg58F0 *)&m20;
-                g_bg_light.f6C = 1.0f;
-                g_bg_light.f68 = 1.0f;
-                g_bg_light.f64 = 1.0f;
-                g_bg_light.f60 = 1.0f;
-                g_bg_light.f38 = 1.0f;
-                g_bg_light.f34 = 1.0f;
-                g_bg_light.f30 = 1.0f;
-                m20.p0 = (Obj12E0 *)&g_bg_light;
-                p->f8 = 0.02f;
-                p->fC = 1.0f;
-                m20.p4 = (Msg58F0 *)0;
+                LightFadeWithThreshold *p = (LightFadeWithThreshold *)&m20;
+                g_bg_light.factors[3] = 1.0f;
+                g_bg_light.factors[2] = 1.0f;
+                g_bg_light.factors[1] = 1.0f;
+                g_bg_light.factors[0] = 1.0f;
+                g_bg_light.color[2] = 1.0f;
+                g_bg_light.color[1] = 1.0f;
+                g_bg_light.color[0] = 1.0f;
+                p->fade.object = &g_bg_light;
+                p->fade.rate = 0.02f;
+                p->endThreshold = 1.0f;
+                m20.p4 = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 g_bg_light_restore_pending = 0;
             }
@@ -485,7 +474,7 @@ retry:
             EgoCamera_free(m40);
             m44[0] = &g_screen_blur;
             EgoNode_detach(m44);
-            m48[0] = arg0[0];
+            m48[0] = call->task;
             EgoListItm_unlink(m48);
         }
         break;

@@ -1,3 +1,4 @@
+#include "ixion_scene.h"
 #include "p8_particle_setup.h"
 #include "common.h"
 #include "ffx/op_timed.h"
@@ -15,7 +16,7 @@ extern void *g_refract_cache_start;
 extern void *g_packet_buf_start;
 extern u8 g_task_tag[];
 extern u8 g_scene_root[];
-extern u8 g_effect_root[];
+extern u8 g_sym_0fb0[];
 extern struct Oef2Hdr *g_effect_oef2;
 extern P8PppCfg *g_particle_cfg;
 extern u8 g_particle_prop_ops[];
@@ -26,8 +27,8 @@ extern void *g_debris_particle_callbacks[];
 extern u8 g_debris_particle_ids[];
 extern u8 ego_random_debris_particle_step[];
 extern int g_caster_id;
-extern u8 g_scene_task[];
-extern u8 g_camera_task[];
+extern IxionAction g_scene_task;
+extern IxionCamera g_sym_1b1aca8;
 extern void ixion_summon_update(void *arg0, void *arg1);
 extern int g_before_wot_hook_id;
 
@@ -37,8 +38,6 @@ extern void EgoCtrl_init(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
-extern void ixion_summon_scene_start(void *);
-extern void ixion_summon_camera_start(void *);
 
 int ixion_summon_init(void)
 {
@@ -72,7 +71,7 @@ int ixion_summon_init(void)
     EgoCtrl_init(m1);
     g_sym_0f90[0x1B] = 1;
 
-    m1[0] = g_effect_root;
+    m1[0] = g_sym_0fb0;
     m1[1] = 0;
     EgoCtrl_init(m1);
 
@@ -95,8 +94,8 @@ int ixion_summon_init(void)
     op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 5), 0, 2);
     MsSetChrVisibleAppear(g_caster_id, 1);
     MsSetChrVisible(g_caster_id, 0);
-    ixion_summon_scene_start(g_scene_task);
-    ixion_summon_camera_start(g_camera_task);
+    ixion_summon_scene_start(&g_scene_task);
+    ixion_summon_camera_start(&g_sym_1b1aca8);
     Ch_DrawSetSituation(MsGetChrHandle(g_caster_id), 255);
     g_before_wot_hook_id = op_func_before_wot_set(ixion_summon_update, 0, 0, 0);
     return 0;

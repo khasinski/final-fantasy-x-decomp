@@ -675,7 +675,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     case 0x1000: {
         u8 *base;
         sub->drawSelector = 17;
-        EE_PROTO(int (*)(OpPointFifo *, const float *, u16), op_mfifo_reset_data)(sub->work.fifo, sub->pos, 0);
+        op_mfifo_reset_data(sub->work.fifo, sub->pos, 0);
         base = sub->work.bytes;
         cur = base + base_sz;
         for (i = 0; i < cnt; i++) {
