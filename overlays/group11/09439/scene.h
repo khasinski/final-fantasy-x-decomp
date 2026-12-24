@@ -2,6 +2,7 @@
 #define FFX_09439_SCENE_H
 
 #include "p8_types.h"
+#include "p8_effects.h"
 #include "particle_emit_types.h"
 #include "target_track.h"
 
@@ -11,7 +12,7 @@ typedef struct {
     u8 pad10B0[0x10];
     ColorTrack color;
     TargetTrack targets[8];
-    P8EffectTrack tracks[2];
+    P8Fade tracks[2];
     u8 attachment[0x40];
     u8 targetAttachments[8][0x40];
     float yaw;

@@ -298,9 +298,7 @@ out:
 }
 
 /* NOTE: needs `-Btools/cc/ee-as-delay-r5900/` for this unit in config/cflags.txt (the period assembler moves the
- * `cvt.s.w` of the int->float conversions into the unfilled `jal` delay slots); the rest of the unit is unchanged by it.
- * DEBT(ORDER): the record loop is written with gotos: in the original the -1 terminator
- * constant was rematerialised by reload at both loop tests. */
+ * `cvt.s.w` of the int->float conversions into the unfilled `jal` delay slots); the rest of the unit is unchanged by it. */
 void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams *prm, void *m, u_long128 *center, float f)
 {
     u8 mtx[0x40];
@@ -319,7 +317,6 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
     for (i = 0; i < mdc->count; i++, ent++) {
         OmdH *obj;
         s32 w8;
-        u8 c;
         u8 *vtx;
         MdcTriangleGroup *h;
         MdcTriangle *t;
@@ -328,21 +325,13 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
         OPU_BREAK_SET_MATRIX(mtx);
         obj = mdcModel(ent);
         w8 = obj->va;
-        h = mdcTriangleGroups(obj);
         vtx = (u8 *)(sptr)w8 + (sptr)obj;
-        {
-            s32 b = h->type;
-            c = (u8)h->type;
-            if (b == -1) {
-                continue;
-            }
-        }
-    top: {
+        for (h = mdcTriangleGroups(obj); h->type != -1; h = (MdcTriangleGroup *)t) {
             int n;
             int tot;
             int j;
 
-            if ((s8)c != 0x10) {
+            if (h->type != MDC_TRIANGLE_GROUP) {
                 func_002EA328(1);
             }
             n = h->count;
@@ -353,21 +342,16 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
             } else {
                 out->count = tot;
                 for (j = 0; j < h->count; e++) {
-                    u32 w0, w1, w2;
                     float a;
 
-                    w0 = t->uv[0];
-                    w1 = t->uv[1];
-                    w2 = t->uv[2];
-                    __asm__("" : : "r"(w0), "r"(w1), "r"(w2)); /* DEBT(ORDER): load all three UV pairs before unpacking */
-                    OPU_BREAK_UNPACK_UV(e, w0, w1, w2);
+                    OPU_BREAK_UNPACK_UV(e, t);
                     {
                         float x0, y0, z0;
                         float x1, y1, z1;
                         float x2, y2, z2;
                         float cx, cy, cz;
                         float *p;
-                        register int i0 __asm__("$5") = t->vertex[0]; /* DEBT(REG): load the first vertex index into a1 */
+                        int i0 = t->vertex[0];
                         int i1 = t->vertex[1];
                         int i2 = t->vertex[2];
                         p = (float *)(vtx + i0 * 16);
@@ -416,14 +400,6 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
                     e->tex0[0] = h->tex0[0];
                     e->tex0[1] = h->tex0[1];
                     e->color = h->color;
-                }
-            }
-            h = (MdcTriangleGroup *)t;
-            {
-                s32 b = h->type;
-                c = (u8)h->type;
-                if (b != -1) {
-                    goto top; /* DEBT(GOTO): while(h->type!=-1) swaps s1/s2 (prm vs t) in global.c due to loop_depth */
                 }
             }
         }
@@ -1575,11 +1551,11 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             u32 offsets;
             value = (uptr)*(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
             offsets = sub->data.draw.textureOffsets.packed;
-            *(volatile u32 *)&ctx->specular = 0;
+            *(volatile u32 *)&ctx->specular = 0; /* DEBT(FAKE): the plain store gives other code */
             ctx->textureOffsets.packed = offsets;
         }
         __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
-        *(volatile u32 *)&ctx->secondMatrix = 0;
+        *(volatile u32 *)&ctx->secondMatrix = 0; /* DEBT(FAKE): the plain store gives other code */
         {
             u32 w40 = sub->data.draw.params.word;
             ctx->x40 = w40;
@@ -2078,7 +2054,7 @@ void opus_encount4_init(EncModels *w, Oef2Hdr *res, OpusPool *p324, ScriptSub *s
 
 int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no_arg, s16 *pc)
 {
-    u8 unused_mat[0x40];
+    u8 unused_mat[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes, the size of a matrix */
     EncModels *a0 = p_arg;
     ScriptSub *no = no_arg;
     EncModel *p;

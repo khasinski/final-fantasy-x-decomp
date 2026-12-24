@@ -2,19 +2,7 @@
 #define FFX_09464_EFFECT_H
 
 #include "ego_init.h"
-
-/* Thrown object: flies to the target, then falls to the ground (EgoTrwGdHit). */
-typedef struct {
-    EgoNode node;
-    u8 pad1C[4];
-    EgoFloat4 velocity;         /* 0x20 */
-    float factors[2];           /* 0x30 */
-    u8 pad38[0xC];
-    u16 finished;               /* 0x44 */
-    u16 pad46;
-    u16 triggered;              /* 0x48 */
-    u8 pad4A[6];
-} EffectMotion;
+#include "ego_trw_gd_hit.h"
 
 typedef struct {
     EgoNdPart trail;
@@ -26,7 +14,7 @@ typedef struct {
     EgoIVec meshRotation;               /* 0x350 */
     EgoIVec spin;                       /* 0x380 */
     EgoStdMat meshTransform;            /* 0x3B0 */
-    EffectMotion motion;                /* 0x500 */
+    EgoTrwGdHit motion;                 /* 0x500 */
     EgoFloat4 target;                   /* 0x550 */
     s16 phase;                          /* 0x560 */
     u8 pad562[0xE];

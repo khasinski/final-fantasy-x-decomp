@@ -1,56 +1,40 @@
 #include "common.h"
+#include "ffx/shape_animation.h"
+#include "scene_objects.h"
 
 #include "ovl_resident.h"
-typedef struct ChrMin_09711_5f20 {
-    int id;
-    void *hnd;
-} ChrMin_09711_5f20;
 
-typedef struct PartEnt_09711_5f20 {
-    float pos[4];      /* 0x00 */
-    u8 pad10[0x18];
-    int a28;           /* 0x28 */
-    int a2c;           /* 0x2C */
-    void *cb;          /* 0x30 */
-    float f34;         /* 0x34 */
-    u8 pad38[8];
-    s16 s40;           /* 0x40 */
-    u8 pad42[2];
-    int col;           /* 0x44 */
-    s16 s48;           /* 0x48 */
-    s16 s4a;           /* 0x4A */
-} PartEnt_09711_5f20;
-
-unsigned short Ch_GetNbElem(void *);
 struct Chr;
 struct Vec4;
+unsigned short Ch_GetNbElem(void *);
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-PartEnt_09711_5f20 *scene_slot80_pool_alloc(void);
-void scene_sprite_step_anim(void);
+SceneSlot80 *scene_slot80_pool_alloc(void);
+void scene_sprite_step_anim(SceneSlot80 *, ShapeFrame *);
 
-void scene_sprite_pool_spawn_on_bones(ChrMin_09711_5f20 *c, int a1, int n, float scale)
+/* Puts up to n sprites on random bones of the actor. */
+void scene_sprite_pool_spawn_on_bones(SceneActor *actor, ShapeAnimation *animation, int n, float scale)
 {
     int nbones;
-    PartEnt_09711_5f20 *p;
+    SceneSlot80 *p;
     float r;
 
-    nbones = Ch_GetNbElem(c->hnd);
+    nbones = Ch_GetNbElem(actor->handle);
     while (--n != -1) {
         p = scene_slot80_pool_alloc();
         if (p == 0) {
             break;
         }
-        p->a2c = 0;
+        p->inViewSpace = 0;
         p->cb = scene_sprite_step_anim;
-        p->a28 = a1;
-        p->col = 0x40808080;
+        p->animation = animation;
+        p->color = 0x40808080;
         r = frnd() - 1.0f;
-        p->s4a = 0;
-        p->s48 = 0;
-        p->f34 = scale * r;
-        p->s40 = MsRnd();
+        p->frame = 0;
+        p->timer = 0;
+        p->scale = scale * r;
+        p->rotation = MsRnd();
         r = frnd() - 1.0f;
-        Ch_ElemGetPos(c->hnd, (int)(r * (float)nbones), 0, (struct Vec4 *)p);
+        Ch_ElemGetPos(actor->handle, (int)(r * (float)nbones), 0, (struct Vec4 *)p->pos);
         p->pos[3] = 1.0f;
     }
 }

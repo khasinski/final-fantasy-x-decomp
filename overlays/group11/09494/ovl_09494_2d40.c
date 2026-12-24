@@ -19,14 +19,14 @@ void blitz_ace_ball_shot_sparks_emit(void)
     int i;
 
     if (--w->sparkDelay == 0) {
-        P8PObj *s1 = particle_obj_pool_alloc();
-        if (s1 != 0) {
+        P8PObj *particle = particle_obj_pool_alloc();
+        if (particle != 0) {
             float s = (op_random(0.2f) + 1.0f) * 0.02f;
-            particle_mgr_start(&g_particle_mgr, s1, 11, 0, 0, 0, s);
-            copy_vec(s1->trans.f, w->ballPosition.f);
-            s1->rot.f[0] = w->shotRotation.f[0];
-            s1->rot.f[1] = w->shotRotation.f[1];
-            s1->rot.f[2] = op_random(3.1415927410125732f);
+            particle_mgr_start(&g_particle_mgr, particle, 11, 0, 0, 0, s);
+            copy_vec(particle->trans.f, w->ballPosition.f);
+            particle->rot.f[0] = w->shotRotation.f[0];
+            particle->rot.f[1] = w->shotRotation.f[1];
+            particle->rot.f[2] = op_random(3.1415927410125732f);
         }
         w->sparkDelay = 3;
     }

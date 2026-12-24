@@ -1143,7 +1143,7 @@ int MenuPlayer_DamageClass(int chr);
 
 void MenuItem_TargetWindowDraw(Task *t)
 {
-    u8 unused[0x20];
+    u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes here */
     TkPt24DCD0 iconPt;
     TkPt24DCD0 pts[4];
     int count;
@@ -1154,7 +1154,7 @@ void MenuItem_TargetWindowDraw(Task *t)
     int w0;
     int w1;
     int w2;
-    register int y __asm__("$21");
+    register int y __asm__("$21"); /* DEBT(REG): without the pin all saved registers move by one */
     int top;
     int i;
 

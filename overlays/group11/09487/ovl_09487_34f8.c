@@ -16,7 +16,7 @@ extern int g_glow_uv_offset_v;
 extern int g_glow_uv_step_1;
 extern int g_glow_uv_step_2;
 
-int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *matrix, void *camera, void *screen, void *texture, float scale, void *localMatrix);
 
 static __inline__ void set_draw(OvlDraw70 *d, void **tex, int *frame, int intensity, int blend)
 {
@@ -31,26 +31,26 @@ static __inline__ void scroll(int *offset, int step1, int step2)
     *offset = *offset + step1 + step2;
 }
 
-void death_fury_draw_glow_model(float f0) {
-    Mat4 m0;
-    Mat4 m1;
-    Mat4 m2;
+void death_fury_draw_glow_model(float alpha) {
+    Mat4 model_mtx;
+    Mat4 ref_mtx;
+    Mat4 ident_mtx;
     OvlDraw70 d;
-    Mat4 m3;
+    Mat4 scale_mtx;
     void *res;
 
     res = op_oef2_a_get(g_effect_oef2, 2, 5);
-    sceVu0UnitMatrix(m1);
-    sceVu0UnitMatrix(m2);
-    m1[0][0] = 0.0010000001f;
-    m1[1][1] = 0.0010000001f;
-    m1[2][2] = 0.0010000001f;
+    sceVu0UnitMatrix(ref_mtx);
+    sceVu0UnitMatrix(ident_mtx);
+    ref_mtx[0][0] = 0.0010000001f;
+    ref_mtx[1][1] = 0.0010000001f;
+    ref_mtx[2][2] = 0.0010000001f;
     memset(&d, 0, sizeof(d));
     d.w00 = 28;
     d.b18 = 200;
     d.b19 = 30;
     d.b1A = 50;
-    d.b1B = (u8)(f0 * 128.0f);
+    d.b1B = (u8)(alpha * 128.0f);
     set_draw(&d, &g_model_draw_work_buf, &g_glow_uv_offset_v, -128, 68);
     d.b1F = 0;
     d.b1E = 0;
@@ -61,9 +61,9 @@ void death_fury_draw_glow_model(float f0) {
     d.w10 = g_glow_uv_offset_u;
     scroll(&g_glow_uv_offset_u, g_glow_uv_step_1, g_glow_uv_step_2);
 
-    d.p28 = m2;
-    d.p24 = m2;
-    mtx_make_scale_uniform(m3, g_reaper_scale * 0.0010000001f);
-    sceVu0MulMatrix(m0, g_reaper_anchor_mtx, m3);
-    op1_mdc_ref_nolight(g_reaper_mdc, &d, m0, 0, 0, res, 0.0f, m1);
+    d.p28 = ident_mtx;
+    d.p24 = ident_mtx;
+    mtx_make_scale_uniform(scale_mtx, g_reaper_scale * 0.0010000001f);
+    sceVu0MulMatrix(model_mtx, g_reaper_anchor_mtx, scale_mtx);
+    op1_mdc_ref_nolight(g_reaper_mdc, &d, model_mtx, 0, 0, res, 0.0f, ref_mtx);
 }

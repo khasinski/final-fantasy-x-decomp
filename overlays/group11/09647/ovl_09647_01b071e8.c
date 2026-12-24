@@ -1,18 +1,11 @@
-#include "common.h"
-
-#include "ovl_msg_types.h"
+#include "p6_overlay.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    u8 pad00[0x10];
-    u32 f10 : 1;
-    u32 pad10 : 31;
-    u32 pad14;
-    u16 f18;
-} NodeTick_09647_01b071e8;
-
-extern NodeTick_09647_01b071e8 g_task_tag;
-extern NodeTick_09647_01b071e8 g_effect_root;
+extern EgoTaskTag g_task_tag;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern u32 g_precam_task_tag_flags;
 
 extern void ego_sync_camera_and_pause(void);
@@ -20,8 +13,9 @@ extern void EgoStdMat_visit_thunk(void *);
 
 int energy_ray_short_update(void)
 {
-    CtxTick ctx;
+    EgoShortVisit ctx;
     void *m[4];
+    u32 idle;
 
     if (g_start_state < 4) {
         return 0;
@@ -34,20 +28,21 @@ int energy_ray_short_update(void)
     m[0] = &g_task_tag;
     EgoTaskTag_run_tasks(m);
 
-    ctx.node = D_01B00830;
-    ctx.tick = g_ego_visit_mark;
+    ctx.cur = &g_root_mat.node;
+    ctx.mark = g_ego_visit_mark;
     EgoStdMat_visit_thunk(&ctx);
 
-    ctx.node = D_01B00A78;
-    ctx.tick = g_ego_visit_mark;
+    ctx.cur = &g_scene_root;
+    ctx.mark = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    ctx.node = &g_effect_root;
-    ctx.tick = g_ego_visit_mark;
+    ctx.cur = &g_effect_root;
+    ctx.mark = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    if (g_task_tag.f10 & g_precam_task_tag_flags) {
-        if (g_effect_root.f18 == 0) {
+    idle = g_task_tag.flags & 1;
+    if (idle & g_precam_task_tag_flags) {
+        if (g_effect_root.count == 0) {
             MsEffectTerminate(g_effect_id);
         }
     }

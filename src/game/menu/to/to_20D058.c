@@ -44,7 +44,7 @@ void TOInitMovieMessage(int x, int y)
 
 void TODrawMovieMessage(void)
 {
-    s32 unused[4];
+    s32 unused[4]; /* DEBT(PADDING): the original frame has 16 unused bytes here */
     s32 dc;
     SgDBuffDc *db;
 

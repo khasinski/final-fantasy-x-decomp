@@ -1,122 +1,65 @@
-#include "common.h"
+#include "ego_spark.h"
 
-#include "../../types/Ovl09432Ctx.h"
-
-#include "../../types/OvlSub2D0.h"
-#include "externs.h"
-
-typedef struct {
-    u8 pad00[0x18];
-    u32 state18;
-    int timer1C;
-    int cnt20;
-    void *p24;
-    u8 pad28[0xA8];
-    OvlSub2D0 sub[12];
-} Ovl09432A;
-
-typedef struct {
-    u8 pad00[0x18];
-    u32 state18;
-    int timer1C;
-    void *p20;
-} Ovl09432B;
-
-extern u8 g_task_tag;
-
-extern void ego_spark_shower_task(void *);
+extern void ego_spark_shower_task(EgoTaskCall *);
 extern void EgoChr_check_motion_thunk(void *);
 extern void EgoChr_play_motion_thunk(void *);
 
-void ego_spark_shower_start(Ovl09432A *a0, void *a1) {
-    struct {
-        void *p00;
-        void *p04;
-        void *p08;
-    } arg;
+static __inline__ void ego_chr_play_motion(EgoChr *chr, int motion)
+{
+    struct { EgoChr *chr; int motion; } m;
+    m.chr = chr;
+    m.motion = motion;
+    EgoChr_play_motion_thunk(&m);
+}
+
+void ego_spark_shower_start(EgoSparkShower *shower, EgoChr *chr)
+{
     int i;
 
-    arg.p00 = a0;
-    arg.p04 = ego_spark_shower_task;
-    arg.p08 = a0;
-    EgoTask_init(&arg);
+    ego_task_init(&shower->task, ego_spark_shower_task, shower);
+    ego_task_push_back(&g_task_tag, &shower->task);
 
-    arg.p00 = &g_task_tag;
-    arg.p04 = a0;
-    EgoTaskTag_push_back(&arg);
-
-    for (i = 11; i >= 0; i--) {
-        a0->sub[i].state18 = 20000;
+    for (i = 0; i < 12; i++) {
+        shower->sparks[i].state = 20000;
     }
-    a0->p24 = a1;
-    a0->cnt20 = 0;
-    a0->timer1C = 0;
-    a0->state18 = 0;
+    shower->chr = chr;
+    shower->count = 0;
+    shower->timer = 0;
+    shower->state = 0;
 }
 
-void ego_actor_motion_wait_task(Ovl09432Ctx *a0) {
-    struct {
-        void *p00;
-        int res;
-        int pad08;
-        int pad0C;
-    } arg0;
-    struct {
-        void *p00;
-        int p04;
-        int pad08;
-        int pad0C;
-    } arg10;
-    void *tmp20;
-    void *tmp24;
-    Ovl09432B *s = a0->p04;
+void ego_actor_motion_wait_task(EgoTaskCall *call)
+{
+    EgoActorMotion *motion = call->context;
 
-    switch (s->state18) {
-    case 0:
-        arg0.p00 = s->p20;
-        EgoChr_check_motion_thunk(&arg0);
-        if (arg0.res != 0) {
-            void **q = (void **)&arg10;
-            arg10.p00 = s->p20;
-            q[1] = (void *)0x108E101B;
-            EgoChr_play_motion_thunk(q);
-            s->timer1C = 240;
-            s->state18 = 10;
+    switch (motion->state) {
+    case 0: {
+        struct { EgoChr *chr; int done; } check;
+        check.chr = motion->chr;
+        EgoChr_check_motion_thunk(&check);
+        if (check.done != 0) {
+            ego_chr_play_motion(motion->chr, 0x108E101B);
+            motion->timer = 240;
+            motion->state = 10;
         }
         break;
+    }
     case 10:
-        if (s->timer1C == 0) {
-            tmp20 = a0->p00;
-            EgoListItm_unlink(&tmp20);
-            tmp24 = a0->p00;
-            EgoTask_free(&tmp24);
-            s->state18 = 20000;
+        if (motion->timer == 0) {
+            ego_task_unlink(call->task);
+            ego_task_free(call->task);
+            motion->state = 20000;
         }
         break;
     }
-    s->timer1C--;
+    motion->timer--;
 }
 
-void ego_actor_motion_start(Ovl09432B *a0, void *a1) {
-    struct {
-        void *p00;
-        void *p04;
-        void *p08;
-    } arg;
-
-    arg.p00 = a0;
-    arg.p04 = ego_actor_motion_wait_task;
-    arg.p08 = a0;
-    EgoTask_init(&arg);
-
-    arg.p00 = &g_task_tag;
-    arg.p04 = a0;
-    EgoTaskTag_push_back(&arg);
-
-    arg.p00 = a1;
-    arg.p04 = (void *)0x108E101A;
-    EgoChr_play_motion_thunk(&arg);
-
-    a0->p20 = a1;
-    a0->state18 = 0;
+void ego_actor_motion_start(EgoActorMotion *motion, EgoChr *chr)
+{
+    ego_task_init(&motion->task, ego_actor_motion_wait_task, motion);
+    ego_task_push_back(&g_task_tag, &motion->task);
+    ego_chr_play_motion(chr, 0x108E101A);
+    motion->chr = chr;
+    motion->state = 0;
 }

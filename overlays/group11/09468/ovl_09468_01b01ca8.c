@@ -1,46 +1,47 @@
-/* Sunburst scene controller at 0x01B01CA8. It starts the target group and camera, centres the
- * camera target on the selected targets, fades in, hides every battle character that
- * is not a target, runs the second effect wave and fades back out.
+/* Scene task of Sunburst. It starts the target group, centres the
+ * camera on the selected targets, darkens the map, hides every battle character that
+ * is not a target, plays the second sound and brings the light of the map back.
  */
-#include "vector_ops.h"
+#include "ovl_09468_node.h"
 #include "ego_objects.h"
 #include "ego_tgts.h"
+#include "vector_ops.h"
 #include "ovl_resident.h"
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     int frame;
     u8 pad20[8];
-    u16 hidden[32], hiddenCount;
-    u8 pad6a[2];
-    EgoSe first, second;
+    u16 hidden[32], hiddenCount; /* 0x28; battle characters that are not targets */
+    EgoSe sounds[2];            /* 0x6C */
 } SunburstScene;
-
-/* Particle of the wot renderer, see ovl_09468_node.h. */
-typedef struct EgoWotPart EgoWotPart;
 
 extern EgoTgts g_target_group;
 extern int g_effect_id, g_caster_id, g_target_count;
 extern u8 g_target_ids[];
 extern EgoIVec g_root_rot;
-extern EgoStdMat g_root_mat, g_wot_part_mat;
+extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root, g_effect_root;
+extern EgoStdMat g_wot_part_mat;
 extern EgoWotPart g_wot_part;
 extern struct HeapMgr g_particle_heap_mgr;
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoPartRes *g_particle_cfg;
-extern float g_root_pos_vec[], g_center_pos_vec[];
-extern EgoVec g_center_pos_scale_vecs[2];   /* camera target, scale of the particle */
+extern float g_root_pos_vec[];
+extern EgoVec g_center_pos_scale_vecs[2];       /* centre of the targets, scale of the particle */
+extern float g_center_pos_vec[];                /* g_center_pos_scale_vecs[0].v */
 extern ModelLight g_bg_light;
-extern void Sg_EnFocus(int);
+extern void op_wot_triger(int), Sg_EnFocus(int);
+extern s8 MsEffectGetTargetFlag(unsigned char);
+extern u8 *MsGetBattleList(int, int *);
 extern int MsSetChrTransparent(int id, float f, int b);
 extern void EgoWotPart_init(void *);
 
 static __inline__ void ego_wot_part_init(EgoWotPart *part, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res,
                                          struct HeapMgr *heap, int index)
 {
-    struct { EgoWotPart *part; EgoNode *parent; EgoStdMat *transform; EgoPartRes *res; struct HeapMgr *heap; int index; } m;
+    EgoWotPartInit m;
     m.part = part;
     m.parent = parent;
     m.transform = transform;
@@ -50,8 +51,8 @@ static __inline__ void ego_wot_part_init(EgoWotPart *part, EgoNode *parent, EgoS
     EgoWotPart_init(&m);
 }
 
-/* ego_vec_init with the two stores the other way round, as the first call of retail has them. */
-static __inline__ void camera_target_init(EgoVec *vec, EgoNode *parent)
+/* Like ego_vec_init, but the parent is stored first. */
+static __inline__ void ego_vec_init_parent_first(EgoVec *vec, EgoNode *parent)
 {
     struct { EgoVec *vec; EgoNode *parent; } m;
     m.parent = parent;
@@ -59,67 +60,29 @@ static __inline__ void camera_target_init(EgoVec *vec, EgoNode *parent)
     EgoVec_init(&m);
 }
 
-static __inline__ void fade_in(ModelLight *light, float rate, float value)
+static __inline__ void light_set_target(ModelLight *light, float level)
 {
-    light->factors[3] = value;
-    light->factors[2] = value;
-    light->factors[1] = value;
-    light->factors[0] = value;
-    light->color[2] = value;
-    light->color[1] = value;
-    light->color[0] = value;
-    ego_bg_val_start_fade(light, 0, rate);
+    light->factors[0] = light->factors[1] = light->factors[2] = light->factors[3] = level;
+    light->color[0] = light->color[1] = light->color[2] = level;
 }
 
-static __inline__ void fade_out(ModelLight *light, float rate, float value)
-{
-    light->factors[3] = value;
-    light->factors[2] = value;
-    light->factors[1] = value;
-    light->factors[0] = value;
-    light->color[2] = value;
-    light->color[1] = value;
-    light->color[0] = value;
-    ego_bg_val_start_fade_with_threshold(light, 0, rate, value);
-}
-
-static __inline__ void calc_center(float *dst)
-{
-    float pos[4];
-    float sum[4];
-    float origin[4];
-    s32 i;
-    s32 n;
-
-    n = 0;
-    sceVu0CopyVector(origin, g_root_pos_vec);
-    sum[0] = 0.0f;
-    sum[1] = 0.0f;
-    sum[2] = 0.0f;
-    sum[3] = 1.0f;
-    for (i = 0; i < g_target_count; i++) {
-        if (MsEffectGetTargetFlag(g_target_ids[i])) {
-            MsGetChrBtlPos(g_target_ids[i], pos);
-            OVL_VEC3_SUB(pos, pos, origin);
-            OVL_VEC3_ADD(sum, sum, pos);
-            n++;
-        }
-    }
-    {
-        float inv = 1.0f / n;
-        VU0_KE_SCALE_XYZ(pos, sum, inv);
-    }
-    OVL_VEC3_ADD(dst, origin, pos);
-    dst[3] = 1.0f;
-}
+#define SHARED_FN calc_center
+#define SHARED_S1 g_root_pos_vec
+#define SHARED_S2 g_target_count
+#define SHARED_S3 g_target_ids
+#include "shared/calc_center_09150.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
+#undef SHARED_S2
+#undef SHARED_S3
 
 /* Hides a battle character that is not a target, and remembers it for the end of the scene. */
-static __inline__ void hide_other(SunburstScene *scene, EgoTgts *group, u8 *id)
+static __inline__ void hide_other(SunburstScene *scene, EgoTgts *targets, u8 *id)
 {
     int j;
 
-    for (j = 0; j < group->count; j++) {
-        if (group->chrs[j].id == *id) {
+    for (j = 0; j < targets->count; j++) {
+        if (targets->chrs[j].id == *id) {
             return;
         }
     }
@@ -128,56 +91,47 @@ static __inline__ void hide_other(SunburstScene *scene, EgoTgts *group, u8 *id)
     scene->hiddenCount++;
 }
 
-void sunburst_scene_task(EgoTaskCall *task)
+void sunburst_scene_task(EgoTaskCall *call)
 {
-    EgoTgts *group = &g_target_group;
-    SunburstScene *scene = task->context;
+    EgoTgts *targets = &g_target_group;
+    SunburstScene *scene = call->context;
     int i;
 dispatch:
     switch (scene->state) {
     case 0: {
-        /* The camera's address is taken before the group setup, so it stays in a saved
-           across EgoTgts_init. */
-        EgoVec *camera;
+        EgoVec *center;
 
         op_wot_triger(1);
         Sg_EnFocus(0);
-        camera = g_center_pos_scale_vecs;
-        ego_tgts_init(group, &g_scene_root, g_effect_id, 0, 1);
-        camera_target_init(camera, &g_scene_root);
+        center = &g_center_pos_scale_vecs[0];
+        ego_tgts_init(targets, &g_scene_root, g_effect_id, 0, 1);
+        ego_vec_init_parent_first(center, &g_scene_root);
         calc_center(g_center_pos_vec);
-        g_center_pos_scale_vecs[0].v.y -= 10;
+        g_center_pos_scale_vecs[0].v.y -= 10.0f;
         MsEffectSetCameraBufFloat(0, g_center_pos_scale_vecs[0].v.x);
         MsEffectSetCameraBufFloat(1, g_center_pos_scale_vecs[0].v.y);
         MsEffectSetCameraBufFloat(2, g_center_pos_scale_vecs[0].v.z);
         ego_bg_val_init(&g_bg_light, &g_effect_root);
-        g_bg_light.color[3] = 1;
-        g_bg_light.color[2] = 1;
-        g_bg_light.color[1] = 1;
-        g_bg_light.color[0] = 1;
-        g_bg_light.currentColor[3] = 1;
-        g_bg_light.currentColor[2] = 1;
-        g_bg_light.currentColor[1] = 1;
-        g_bg_light.currentColor[0] = 1;
-        ego_se_init(&scene->first, &g_scene_root, &g_root_mat, &g_center_pos_scale_vecs[0], g_effect_oef2, 0);
-        ego_se_start(&scene->first, 0);
+        g_bg_light.currentColor[0] = g_bg_light.currentColor[1] = g_bg_light.currentColor[2] = g_bg_light.currentColor[3] =
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = g_bg_light.color[3] = 1.0f;
+        ego_se_init(&scene->sounds[0], &g_scene_root, &g_root_mat, &g_center_pos_scale_vecs[0], g_effect_oef2, 0);
+        ego_se_start(&scene->sounds[0], 0);
         scene->state = 70;
     }
+        /* fallthrough */
     case 70: {
-        /* The chain effect's address is taken before the trail setup, so it stays in a
-           saved across EgoStdMat_init. */
-        EgoWotPart *chain = &g_wot_part;
+        EgoWotPart *part = &g_wot_part;
         EgoVec *scale = &g_center_pos_scale_vecs[1];
 
         ego_vec_init(scale, &g_scene_root);
-        scale->v.x = 1;
-        scale->v.y = 1;
-        scale->v.z = 1;
+        scale->v.x = 1.0f;
+        scale->v.y = 1.0f;
+        scale->v.z = 1.0f;
         scale->v.w = 0.56f;
-        ego_std_mat_init(&g_wot_part_mat, &g_scene_root, &g_root_mat, &g_center_pos_scale_vecs[0], &g_root_rot,
-                         scale);
-        ego_wot_part_init(chain, &g_effect_root, &g_wot_part_mat, g_particle_cfg, &g_particle_heap_mgr, 0);
-        fade_in(&g_bg_light, 0.0133333337f, 0);
+        ego_std_mat_init(&g_wot_part_mat, &g_scene_root, &g_root_mat, &g_center_pos_scale_vecs[0], &g_root_rot, scale);
+        ego_wot_part_init(part, &g_effect_root, &g_wot_part_mat, g_particle_cfg, &g_particle_heap_mgr, 0);
+        light_set_target(&g_bg_light, 0.0f);
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.0133333337f);
         scene->state++;
         scene->frame = 0;
         break;
@@ -190,7 +144,7 @@ dispatch:
             scene->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
             for (k = 0; k < listCount; k++, list++) {
-                hide_other(scene, group, list);
+                hide_other(scene, targets, list);
             }
             scene->state++;
             scene->frame = 0;
@@ -208,8 +162,8 @@ dispatch:
         break;
     case 81:
         if (scene->frame >= 82) {
-            ego_se_init(&scene->second, &g_scene_root, &g_root_mat, &g_center_pos_scale_vecs[0], g_effect_oef2, 1);
-            ego_se_start(&scene->second, 0);
+            ego_se_init(&scene->sounds[1], &g_scene_root, &g_root_mat, &g_center_pos_scale_vecs[0], g_effect_oef2, 1);
+            ego_se_start(&scene->sounds[1], 0);
             scene->state = 60;
             goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -229,14 +183,15 @@ dispatch:
         break;
     case 62:
         if (scene->frame >= 15) {
-            fade_out(&g_bg_light, 0.05f, 1);
+            light_set_target(&g_bg_light, 1.0f);
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.05f, 1.0f);
             scene->state = 10000;
             goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:
         op_wot_triger(0);
-        ego_task_unlink(task->task);
+        ego_task_unlink(call->task);
         break;
     }
     scene->frame++;

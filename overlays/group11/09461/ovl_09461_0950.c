@@ -1,11 +1,8 @@
 #include "p8_motion.h"
+#include "p8_effects.h"
 #include "impact_particle.h"
 #include "p8_particle_setup.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    u8 pad00[0x40];
-} OvlFade6CD0;
 
 extern u8 g_work_mem[];
 extern u8 g_effect_oef2_data[];
@@ -18,7 +15,7 @@ extern u8 stone_breath_vibrate_cb[];
 extern u8 particle_apply_damage[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_target_hit_particles[];
-extern OvlFade6CD0 g_screen_fades[];
+extern P8Fade g_screen_fades[];
 extern void *g_shape_packet_buf;
 extern int g_breath_travel_frames;
 extern int g_breath_start_delay;
@@ -50,9 +47,9 @@ extern void stone_breath_main_task(P8Task *);
 
 int stone_breath_scene_init(void)
 {
-    float v0[4];
-    float v1[4];
-    float v2[4];
+    float casterPos[4];
+    float targetPos[4];
+    float angles[4];
     u8 *heap = g_work_mem;
     P8PppMgr *mgr;
     P8PObj *ctx;
@@ -78,13 +75,13 @@ int stone_breath_scene_init(void)
     effect_sound_seq_init(heap + 0x1F0000, g_effect_oef2_data, g_caster_sound_cmds);
     ctx->attachment = heap + 0x1F0000;
 
-    effect_target_get_pos(-1, v0, 0);
+    effect_target_get_pos(-1, casterPos, 0);
     maxDist = 0.0f;
     n = g_target_count;
     for (i = 0; i < n; i++) {
         float d;
-        effect_target_get_pos(i, v1, 0);
-        d = vec3_distance(v0, v1);
+        effect_target_get_pos(i, targetPos, 0);
+        d = vec3_distance(casterPos, targetPos);
         if (maxDist < d) {
             maxDist = d;
         }
@@ -97,14 +94,14 @@ int stone_breath_scene_init(void)
 
     ctx = g_target_hit_particles;
     {
-        int t49 = t + 0x49;
+        int baseDelay = t + 0x49;
         for (i = 0; i < n; i++, ctx++) {
             int r = rand() % 10;
-            particle_mgr_start(mgr, ctx, 1, 0.2f, t49 + r, 0, particle_apply_damage);
+            particle_mgr_start(mgr, ctx, 1, 0.2f, baseDelay + r, 0, particle_apply_damage);
             effect_target_get_pos(i, ctx->trans.f, 1);
             ctx->param.chr = effect_target_get_chr_id(i);
-            vec3_dir_to_pitch_yaw(v2, ctx->trans.f, v0);
-            ctx->rot.v.y = v2[1];
+            vec3_dir_to_pitch_yaw(angles, ctx->trans.f, casterPos);
+            ctx->rot.v.y = angles[1];
             effect_sound_seq_init(heap + 0x1F0040 + (i << 6), g_effect_oef2_data, g_target_sound_cmds);
             ctx->attachment = heap + 0x1F0040 + (i << 6);
         }

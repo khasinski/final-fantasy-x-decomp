@@ -46,7 +46,7 @@ void thors_hammer_short_scene_task(EgoTaskCall *call)
     EgoVec *glowScale = &g_scene_vecs[1];
     EgoBoneMat *bone = &g_caster_bone_mat;
     EgoNdPart *leftPart = &g_scene_parts[3];
-    SceneTranslation *hammerPos = &g_arc_origin_pos;
+    SceneTranslation *arcOriginPos = &g_arc_origin_pos;
     EgoStdMat *burstMat = &g_scene_mats[2];
     LinkedEffectNode *lastTarget = &g_arc_targets[1];
     EgoVec *burstPos = &g_scene_vecs[2];
@@ -70,16 +70,16 @@ retry:
         ego_bone_mat_init(bone, &g_precam_scene_root, &g_root_pos, casterRot, &g_ego_unit_scale);
         bone->chr = caster->chr;
         bone->bone = 114;
-        ego_rt_pos2_init(hammerPos, &g_precam_scene_root, &bone->base);
-        hammerPos->translation[0] = -0.25f;
-        hammerPos->translation[1] = 4.0f;
-        hammerPos->translation[2] = -0.1f;
+        ego_rt_pos2_init(arcOriginPos, &g_precam_scene_root, &bone->base);
+        arcOriginPos->translation[0] = -0.25f;
+        arcOriginPos->translation[1] = 4.0f;
+        arcOriginPos->translation[2] = -0.1f;
         ego_th_tgt_init(firstTarget, &g_scene_root, groupPos, 0);
         ego_th_tgt_init(lastTarget, &g_scene_root, &bonePoint->node, firstTarget);
         KeThResHd_Init(pool, 1, 96);
         KeThResHd_Init(thinPool, 4, 64);
-        ego_th_cst_init(arc, &g_effect_root, lastTarget, &hammerPos->node, pool, timing, bone);
-        ego_th_cst_init(thinArcs, &g_effect_root, lastTarget, &hammerPos->node, thinPool, thinTiming, bone);
+        ego_th_cst_init(arc, &g_effect_root, lastTarget, &arcOriginPos->node, pool, timing, bone);
+        ego_th_cst_init(thinArcs, &g_effect_root, lastTarget, &arcOriginPos->node, thinPool, thinTiming, bone);
         ego_th_line_init(head, &g_effect_root, arc);
         ego_th_line_init(cameraHead, &g_effect_root, arc);
         thors_hammer_short_arcs_start(&g_arcs_task, arc, thinArcs, firstTarget, lastTarget, head);
@@ -92,7 +92,7 @@ retry:
         chargeScale->v.y = 1.0f;
         chargeScale->v.z = 1.0f;
         chargeScale->v.w = 0.080000006f;
-        ego_std_mat_init(chargeMat, &g_scene_root, &g_root_mat, &hammerPos->node, casterRot, chargeScale);
+        ego_std_mat_init(chargeMat, &g_scene_root, &g_root_mat, &arcOriginPos->node, casterRot, chargeScale);
         w->state++;
         /* fallthrough */
     case 12:
@@ -128,7 +128,7 @@ retry:
         glowScale->v.y = 1.0f;
         glowScale->v.z = 1.0f;
         glowScale->v.w = 0.03f;
-        ego_std_mat_init(glowMat, &g_scene_root, &g_root_mat, &hammerPos->node, casterRot, glowScale);
+        ego_std_mat_init(glowMat, &g_scene_root, &g_root_mat, &arcOriginPos->node, casterRot, glowScale);
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
@@ -154,20 +154,20 @@ retry:
         flash->target.r = flash->target.g = flash->target.b = 255.0f;
         flash->target.a = 0.0f;
         ego_vec_init(burstPos, &g_scene_root);
-        sceVu0CopyVector(&burstPos->v, &hammerPos->node.v);
+        sceVu0CopyVector(&burstPos->v, &arcOriginPos->node.v);
         ego_vec_init(burstScale, &g_scene_root);
         burstScale->v.x = 1.0f;
         burstScale->v.y = 1.0f;
         burstScale->v.z = 1.0f;
         burstScale->v.w = 0.048f;
-        ego_std_mat_init(burstMat, &g_scene_root, &g_root_mat, &hammerPos->node, casterRot, burstScale);
+        ego_std_mat_init(burstMat, &g_scene_root, &g_root_mat, &arcOriginPos->node, casterRot, burstScale);
         ego_part_init(burstPart, &g_effect_root, burstMat, g_particle_cfg, &g_particle_heap_mgr, 10);
         g_arcs_task.state = 10;
         handScale->v.x = 1.0f;
         handScale->v.y = 1.0f;
         handScale->v.z = 1.0f;
         handScale->v.w = 0.4f;
-        leftMat->n0 = &hammerPos->node;
+        leftMat->n0 = &arcOriginPos->node;
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
@@ -214,7 +214,7 @@ retry:
         chargeScale->v.z = 1.0f;
         chargeScale->v.w = 0.0385f;
         ego_part_init(chargePart, &g_effect_root, chargeMat, g_particle_cfg, &g_particle_heap_mgr, 4);
-        ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat, &hammerPos->node, g_effect_oef2, 2);
+        ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat, &arcOriginPos->node, g_effect_oef2, 2);
         ego_se_start(&g_scene_ses[0], 0);
         w->stateFrames = 0;
         w->state++;

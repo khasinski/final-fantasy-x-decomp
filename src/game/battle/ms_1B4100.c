@@ -16,15 +16,15 @@ void MsBtlChrInitMem(void) {
 }
 
 void MsBtlChrGetMem(void) {
-    void *p = user_malloc(0x17DB0, 5, g_MsBtlChrMemLabel, -1);
+    BtlChr *chr = user_malloc(BTL_CHR_MAX * sizeof(BtlChr), 5, g_MsBtlChrMemLabel, -1);
 
-    g_MsBtlChrMemBase = p;
-    g_MsBtlMonTable = (BtlChr *)((u8 *)p + 0xF640);
-    g_MsBtlChrWeaponMem = user_malloc(0x1360, 5, g_MsBtlWeaponMemLabel, -1);
+    g_MsBtlChrMemBase = chr;
+    g_MsBtlMonTable = &chr[BTL_MON_TOP];
+    g_MsBtlChrWeaponMem = user_malloc(BTL_WEAPON_MAX * sizeof(BtlWeapon), 5, g_MsBtlWeaponMemLabel, -1);
     MsBtlChrInit();
 }
 
-u8 *MsGetChrTop(void) {
+BtlChr *MsGetChrTop(void) {
     return g_MsBtlChrMemBase;
 }
 
@@ -39,37 +39,30 @@ void MsBtlChrFreeMem(void) {
 }
 
 void MsBtlChrInit(void) {
-    int off = 0;
-    int i = 0x1E;
+    int i;
 
-    do {
-        MsStructClear(g_MsBtlChrMemBase + off, 0xC50);
-        i--;
-        off += 0xC50;
-    } while (i >= 0);
-    MsStructClear(g_MsBtlDummyChr, 0xC50);
-    off = 0;
-    i = 0x3D;
-    do {
-        MsStructClear(g_MsBtlChrWeaponMem + off, 0x50);
-        i--;
-        off += 0x50;
-    } while (i >= 0);
+    for (i = 0; i < BTL_CHR_MAX; i++) {
+        MsStructClear(&g_MsBtlChrMemBase[i], sizeof(BtlChr));
+    }
+    MsStructClear(&g_MsBtlDummyChr, sizeof(BtlChr));
+    for (i = 0; i < BTL_WEAPON_MAX; i++) {
+        MsStructClear(&g_MsBtlChrWeaponMem[i], sizeof(BtlWeapon));
+    }
 }
 
 int MsBtlChrNumCheck(int id) {
-    return (u8)id < 0x1F;
+    return (u8)id < BTL_CHR_MAX;
 }
 
 BtlChr *MsGetChr(int id) {
     id &= 0xFF;
-    if (id < 0x1F) {
-        return (BtlChr *)(g_MsBtlChrMemBase + id * 0xC50);
+    if (id < BTL_CHR_MAX) {
+        return &g_MsBtlChrMemBase[id];
     }
-    if (id < 0x5D) {
-        return (BtlChr *)(g_MsBtlChrWeaponMem + (id * 0x50 - 0x9B0));
+    if (id < BTL_CHR_MAX + BTL_WEAPON_MAX) {
+        return (BtlChr *)&g_MsBtlChrWeaponMem[id - BTL_CHR_MAX];
     }
-    return (BtlChr *)g_MsBtlDummyChr;
+    return &g_MsBtlDummyChr;
 }
 
 BtlChr *MsGetMon(int id) {
@@ -78,11 +71,12 @@ BtlChr *MsGetMon(int id) {
 
 BtlChr *MsGetWeapon(int id, int flag) {
     id &= 0xFF;
-    if (id < 0x1F) {
+    if (id < BTL_CHR_MAX) {
         if (flag == 0) {
-            return (BtlChr *)(g_MsBtlChrWeaponMem + id * 0x50); /* DEBT(CAST): the 0x50-byte weapon records are handed out as BtlChr */
+            return (BtlChr *)&g_MsBtlChrWeaponMem[id]; /* DEBT(CAST): a shorter record; MsGetChr returns the same ones for ids 31 to 92 and
+                                                              functions take both kinds, so a type of its own needs more casts */
         }
-        return (BtlChr *)(g_MsBtlChrWeaponMem + (id * 0x50 + 0x9B0));
+        return (BtlChr *)&g_MsBtlChrWeaponMem[id + BTL_CHR_MAX];
     }
     return 0;
 }

@@ -6,7 +6,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void reels_elem_charge_trail_task_gated(P8Task *arg0) {
+void reels_elem_charge_trail_task_gated(P8Task *task) {
     EffectVec mat[4];
     float pos[4];
     TrailGroup *blk = &g_scene->group;
@@ -28,7 +28,7 @@ void reels_elem_charge_trail_task_gated(P8Task *arg0) {
             }
             MMI_COPY_VEC_A3(pos, blk->lastPosition);
         } else {
-            effect_task_free(arg0);
+            effect_task_free(task);
             return;
         }
     } else {
@@ -47,10 +47,10 @@ void reels_elem_charge_trail_task_gated(P8Task *arg0) {
     }
 }
 
-void reels_elem_fire_trail_init(SeededTrail *arg0) {
-    seeded_trail_init(arg0, *particle_mgr_get_shape_anim(&g_particle_mgr, 9));
-    arg0->steps = 0x10;
-    arg0->spacing = 1.0f;
-    arg0->endScale = 0.5f;
-    arg0->startColor.rgba[3] = 0x40;
+void reels_elem_fire_trail_init(SeededTrail *trail) {
+    seeded_trail_init(trail, *particle_mgr_get_shape_anim(&g_particle_mgr, 9));
+    trail->steps = 0x10;
+    trail->spacing = 1.0f;
+    trail->endScale = 0.5f;
+    trail->startColor.rgba[3] = 0x40;
 }

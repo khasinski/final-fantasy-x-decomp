@@ -4,38 +4,38 @@
 extern EffectScriptOpcode g_effect_script_opcode_handlers[];
 
 
-s32 effect_script_run_gated(EffectScript *arg0) {
+s32 effect_script_run_gated(EffectScript *script) {
     EffectScriptWord *p;
 
     if (Sg_GetCurExecFrames() == 0) {
         return 0;
     }
 
-    p = arg0->pc;
-    while (arg0->state == EFFECT_SCRIPT_RUNNING) {
-        p = g_effect_script_opcode_handlers[p->opcode](arg0, p);
+    p = script->pc;
+    while (script->state == EFFECT_SCRIPT_RUNNING) {
+        p = g_effect_script_opcode_handlers[p->opcode](script, p);
     }
-    arg0->pc = p;
+    script->pc = p;
 
-    switch (arg0->state) {
+    switch (script->state) {
         case EFFECT_SCRIPT_STOPPED:
             return 1;
         case EFFECT_SCRIPT_WAIT_FRAMES:
-            if (arg0->wait != EFFECT_SCRIPT_FOREVER) {
-                arg0->wait--;
-                if (arg0->wait == 0) {
-                    arg0->state = EFFECT_SCRIPT_RUNNING;
+            if (script->wait != EFFECT_SCRIPT_FOREVER) {
+                script->wait--;
+                if (script->wait == 0) {
+                    script->state = EFFECT_SCRIPT_RUNNING;
                 }
             }
             break;
         case EFFECT_SCRIPT_WAIT_CALLBACK:
-            arg0->onWait(arg0);
+            script->onWait(script);
             break;
         default:
             return 0;
     }
-    if (arg0->onTick != 0) {
-        arg0->onTick(arg0);
+    if (script->onTick != 0) {
+        script->onTick(script);
     }
     return 0;
 }

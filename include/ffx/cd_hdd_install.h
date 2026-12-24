@@ -20,6 +20,7 @@ typedef struct CdPackedSize {
 } CdPackedSize;
 
 extern u8 *g_CdPackedSizes;
+extern s32 *g_HddModuleSectorCounts; /* size in sectors of every module file */
 
 /* The installation index stores the first 0x24 bytes. The scan appends the file name. */
 typedef struct HddInstallEntry {
@@ -53,7 +54,8 @@ void sa_printf(char *fmt, ...);
 
 extern s8 g_PrintfOutputMode;
 extern s8 g_PrintfInitDone;
-extern u8 g_PrintfLogRing[0x1400];
+extern s32 g_PrintfLogRingIndex;
+extern char g_PrintfLogRing[0x80][0x28];
 extern int g_HddHeadCount;
 
 /* ---- c_14D4B0 ---- */
@@ -142,7 +144,7 @@ extern sptr g_MovieMemWorkAlloc;
 extern sptr g_MovieMemDataAlloc;
 extern int D_0058FE68;
 extern int D_0058FE6C;
-extern u8 g_MovieMemInUse;
+extern s8 g_MovieMemInUse;
 int MsScreenMoveCheck(int h, int which);
 int MsCameraCheckShake(int h, int which);
 void chr_texanim_init(void);

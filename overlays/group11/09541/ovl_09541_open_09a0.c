@@ -24,7 +24,7 @@ extern void effect_debug_error(const char *);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int bevelle_transform_init(void *arg)
+int bevelle_transform_init(void *effect_id)
 {
     HeapCfg *c;
 
@@ -32,7 +32,7 @@ int bevelle_transform_init(void *arg)
     g_particle_heap_buf = g_work_mem;
     g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
     g_effect_oef2 = g_effect_oef2_data;
-    g_effect_id = arg;
+    g_effect_id = effect_id;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);

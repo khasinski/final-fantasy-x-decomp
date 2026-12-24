@@ -2,24 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct ChrInfo {
-    int chr;           /* 0x00 */
-    void *hnd;         /* 0x04 */
-    u8 pad08[0x0C];
-    short a14;         /* 0x14 */
-    short a16;         /* 0x16 */
-    u8 pad18[4];
-    float width;       /* 0x1C */
-    float height;      /* 0x20 */
-    float scale24;     /* 0x24 */
-    float scale28;     /* 0x28 */
-    u8 pad2C[4];
-    u_long128 pos30;   /* 0x30 */
-    u_long128 pos40;   /* 0x40 */
-    float mtx50[16];   /* 0x50 */
-    float mtx90[16];   /* 0x90 */
-} ChrInfo;
-
+#include "scene_objects.h"
 
 struct Chr;
 void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
@@ -29,41 +12,41 @@ float MsGetChrHeight(int);
 int MsGetChrScale(int, float *);
 float Ch_GetDataScale(void *);
 
-void scene_actor_init_from_chr(ChrInfo *c)
+void scene_actor_init_from_chr(SceneActor *c)
 {
     float sc[4];
 
-    if (c->chr != 0xFF) {
-        c->hnd = MsGetChrHandle(c->chr);
-        MsGetChrPos(c->chr, &c->pos30);
+    if (c->id != 0xFF) {
+        c->handle = MsGetChrHandle(c->id);
+        MsGetChrPos(c->id, &c->battlePos.quad);
         {
-            u_long128 tmp = c->pos30;
-            c->pos40 = tmp;
+            u_long128 pos = c->battlePos.quad;
+            c->position.quad = pos;
         }
-        Ch_GetRootGlobalMatrix(c->hnd, c->mtx50);
-        sceVu0CopyMatrix(c->mtx90, c->mtx50);
-        c->a14 = c->a16 = (int)(MsGetChrBtlDir(c->chr) * 32768.0f / 3.1415927f);
-        c->width = MsGetChrWidth(c->chr);
-        c->height = MsGetChrHeight(c->chr);
+        Ch_GetRootGlobalMatrix(c->handle, c->battleMtx);
+        sceVu0CopyMatrix(c->mtx.f, c->battleMtx);
+        c->battleYaw = c->yaw = (int)(MsGetChrBtlDir(c->id) * 32768.0f / 3.1415927f);
+        c->width = MsGetChrWidth(c->id);
+        c->height = MsGetChrHeight(c->id);
         if (c->height < c->width) {
-            c->scale28 = c->width;
+            c->scale = c->width;
         } else {
-            c->scale28 = c->height;
+            c->scale = c->height;
         }
-        if (c->scale28 > 25.0f) {
+        if (c->scale > 25.0f) {
             if (g_is_battle_565_0 != 0) {
-                c->scale28 = 0.025 / (double)c->scale28;
+                c->scale = 0.025 / (double)c->scale;
             } else if (g_is_battle_566_0 != 0) {
-                c->scale28 = 0.025 / (double)c->scale28;
+                c->scale = 0.025 / (double)c->scale;
             } else if (g_is_battle_395_70 != 0) {
-                c->scale28 = 0.0005f;
+                c->scale = 0.0005f;
             } else {
-                c->scale28 = (0.025 / (double)c->scale28) * 0.66f;
+                c->scale = (0.025 / (double)c->scale) * 0.66f;
             }
         } else {
-            c->scale28 = 0.001f;
+            c->scale = 0.001f;
         }
-        MsGetChrScale(c->chr, sc);
-        c->scale24 = c->scale28 = c->scale28 * (Ch_GetDataScale(c->hnd) * sc[1]);
+        MsGetChrScale(c->id, sc);
+        c->baseScale = c->scale = c->scale * (Ch_GetDataScale(c->handle) * sc[1]);
     }
 }
