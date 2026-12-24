@@ -126,7 +126,7 @@ extern void EgoCam_start_screen_offset(CameraLinearAxes *);
 extern void EgoCam_start_eye_ramp(CameraVectorBlend *);
 extern void EgoCam_start_depth_ramp(CameraRange *);
 extern void EgoCam_set_flag(CameraFlag *);
-extern void EgoCam_init(CameraInit *);
+extern int EgoCam_init(CameraInit *);
 extern void EgoCam_free(void *);
 extern void EgoCam_visit(EgoIter *);
 extern void EgoCam_detach(void *);
@@ -180,8 +180,6 @@ void ixion_summon_camera_task(EgoTaskCall *update)
 
     case 150: {
         EgoChr *p4af0 = &g_target_ego_chr;
-        /* DEBT(REG): Retain the position buffer in s4 across the scene lookup. */
-        register float *characterPosition __asm__("$20");
         SceneCommand *first = &work.first;
         SceneVectorNode *translation = p5060 - 9;
         SceneRotationNode *rotationNode = p51e0 - 4;
@@ -198,9 +196,11 @@ void ixion_summon_camera_task(EgoTaskCall *update)
             EgoChr_init(message);
         }
         MsGetMapCenter((u_long128 *)vec40);
-        characterPosition = vec40;
         switch (MsGetBattleScene()) {
         case 0x02350000:
+            vec40[0] -= 40.0f;
+            vec40[2] += 60.0f;
+            break;
         case 0x02360000:
             vec40[0] -= 40.0f;
             vec40[2] += 60.0f;
@@ -209,11 +209,13 @@ void ixion_summon_camera_task(EgoTaskCall *update)
             vec40[2] -= 135.0f;
             break;
         case 0x02380000:
+            vec40[0] -= 40.0f;
+            break;
         case 0x018B0046:
             vec40[0] -= 40.0f;
             break;
         }
-        first->characterVector.vector = characterPosition;
+        first->characterVector.vector = vec40;
         work.first.characterVector.character = p4af0;
         EgoChr_set_pos_thunk(&work.first.characterVector);
         work.first.scalar.character = p4af0;
@@ -582,13 +584,9 @@ void ixion_summon_camera_task(EgoTaskCall *update)
             vec40[2] = 0.025f;
             {
                 CameraAngularAxes *message = &work.withVector.command.angularAxes;
-                SceneCommand *angularCommand = &work.withVector.command;
-                /* DEBT(REG): retail materializes the angular mode in a1. */
-                register s32 modeA1 __asm__("$5");
-                angularCommand->angularAxes.angles = vec60;
-                angularCommand->angularAxes.rates = vec40;
-                modeA1 = 1;
-                message->mode = modeA1;
+                message->angles = vec60;
+                message->rates = vec40;
+                message->mode = CAMERA_ORBIT_CHANGE;
                 vec60[0] = 0;
                 vec40[0] = 0.0f;
                 vec60[1] = 0;
