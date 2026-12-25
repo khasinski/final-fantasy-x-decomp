@@ -31,8 +31,8 @@
       "g_msg_effect_init": "0x01B01188",
       "g_msg_s1_time": "0x01B01198",
       "g_msg_effect_terminate": "0x01B011A8",
-      "D_01B011C0": "0x01B011C0",
-      "D_01B011D0": "0x01B011D0"
+      "g_msg_tt_scene_init": "0x01B011C0",
+      "g_msg_tt_scene_close": "0x01B011D0"
     }
   }
 ]
