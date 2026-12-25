@@ -7,24 +7,17 @@
 
 extern void boss_fire_burst_start(BossFireBurstCtx *a0, int a1);
 
-extern void *g_effect_id;
+extern int g_effect_id;
 extern BossFireBurstCtx g_target_burst_tasks[];
 extern int g_target_group_count;
 
-static __inline__ void call_tgts_init_random(void *tgts, void *root, void *eff_id, void *arg, u8 flag) {
-    struct {
-        void *a;
-        void *b;
-        void *c;
-        void *d;
-        u8 e;
-        u8 pad[3];
-    } m;
-    m.a = tgts;
-    m.b = root;
-    m.c = eff_id;
-    m.d = arg;
-    m.e = flag;
+static __inline__ void ego_tgts64_init_random(EgoTgts64 *group, EgoNode *parent, int sourceId, int context, u8 flags) {
+    EgoTgtsInit64 m;
+    m.group = group;
+    m.parent = parent;
+    m.sourceId = sourceId;
+    m.context = context;
+    m.flags = flags;
     EgoTgts64_init_random(&m);
 }
 
@@ -37,7 +30,7 @@ void boss_fire_scene_task(EgoTaskCall *arg) {
 
     switch (ctx->state) {
     case 0:
-        call_tgts_init_random(g_target_group, g_scene_root, g_effect_id, 0, 1);
+        ego_tgts64_init_random(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
         ctx->state = 10;
         ctx->nextIdx = 0;
     case 10:
