@@ -9,6 +9,7 @@
 
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "p8_math.h"
 #define VEC_COPY(dst, src) do { MMI_COPY_VEC_A3((dst), (src)); } while (0)
 
 extern u8 g_particle_prop_ops[];
@@ -29,16 +30,6 @@ extern u8 g_work_mem[];
 
 extern void voodoo_spawn_clone(void);
 extern void voodoo_set_clone_scale(void);
-
-static inline float wrap_angle(float a)
-{
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    return a;
-}
 
 int voodoo_scene_init(void)
 {
@@ -76,7 +67,7 @@ int voodoo_scene_init(void)
     VU0_ADD_XYZ_INPLACE(&w->clonePos, &v40);
     eff->trans.v.y -= 1.0f;
     w->cloneRot.v.x = 0.0f;
-    w->cloneRot.v.y = wrap_angle(ang + 3.1415927f);
+    w->cloneRot.v.y = wrapped_angle(ang + 3.1415927f);
     w->cloneRot.v.z = 0.0f;
     w->cloneRot.v.w = 0.0f;
     w->phase = 0;

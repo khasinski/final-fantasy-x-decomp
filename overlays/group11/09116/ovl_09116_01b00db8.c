@@ -1,5 +1,6 @@
 #include "impact_particle.h"
 #include "ffx/oef2.h"
+#include "p8_math.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -15,15 +16,6 @@ extern ImpactParticle *impact_particle_pool_alloc(void);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, float *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-
-static __inline__ float wrap_rad_9116(float a) {
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    return a;
-}
 
 void cone_breath_emit_cloud_step(void) {
     float mat0[16];
@@ -73,7 +65,7 @@ void cone_breath_emit_cloud_step(void) {
             }
             sceVu0RotMatrixX(mat0, mat0, a);
         }
-        sceVu0RotMatrixY(mat0, mat0, wrap_rad_9116(ry));
+        sceVu0RotMatrixY(mat0, mat0, wrapped_angle(ry));
     }
 
     effect_target_get_bone_mtx_unscaled(-1, 16, mat1);

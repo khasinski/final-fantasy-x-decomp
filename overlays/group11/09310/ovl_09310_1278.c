@@ -11,6 +11,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 extern P8Targets g_targets;
 extern u8 g_particle_prop_ops[];
@@ -30,16 +31,6 @@ extern u8 g_work_mem[];
 extern void blender_main_task(P8Task *);
 extern void blender_emit_sparks_step(P8Task *);
 extern void blender_build_caster_mdc(void);
-
-static inline float wrap_angle(float v)
-{
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    return v;
-}
 
 int blender_scene_init(void)
 {
@@ -77,14 +68,14 @@ int blender_scene_init(void)
     for (i = 0; i < g_targets.count; i++, e++) {
         effect_target_set_org_mtx(i, e);
         e->rot[0] = 0.0f;
-        e->rot[1] = wrap_angle(w->rot.f[1] + 3.1415927f);
+        e->rot[1] = wrapped_angle(w->rot.f[1] + 3.1415927f);
         e->rot[2] = 0.0f;
         e->rot[3] = 0.0f;
         effect_target_make_scale_rot_mtx(i, e, e->rot);
         effect_target_get_pos(i, e->pos, 0);
         effect_target_get_pos(i, e->base, 0);
         e->ang[0] = -0.5235988f;
-        e->ang[1] = wrap_angle(w->rot.f[1] + 3.1415927f);
+        e->ang[1] = wrapped_angle(w->rot.f[1] + 3.1415927f);
         e->ang[2] = 0.0f;
         e->ang[3] = 0.0f;
 
