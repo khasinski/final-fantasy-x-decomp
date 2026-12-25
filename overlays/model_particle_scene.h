@@ -219,15 +219,6 @@ typedef struct {
     int acknowledged;
 } ParticleScene9351;
 
-static inline void BindSecondBeamModel(ParticleModel *model, ParticleModelUpdate update)
-{
-    /* DEBT(REG): Keep the second joint index in v1 while storing the callback. Only 09351 needs it: v0 still holds the result of
-     * particle_mgr_start there. 09607 returns that result and has plain stores. */
-    register s32 joint __asm__("$3") = 0x37;
-    model->update = update;
-    model->arg.value = joint;
-}
-
 static inline void SetImpactShake(ParticleShake *shake)
 {
     shake->curve[0][0] = 1.5f;
