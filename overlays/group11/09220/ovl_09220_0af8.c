@@ -4,6 +4,7 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"
+#include "p8_math.h"
 /* 09220 effect initializer (560 B). */
 
 extern u8 g_ovl_buf[];
@@ -28,7 +29,6 @@ int gaze_scene_init(void)
     float *pos0;
     float *pos1;
     float rot[4];
-    float ang;
 
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
@@ -51,13 +51,7 @@ int gaze_scene_init(void)
     ctx->offset.v.z = -2.0f;
     vec3_dir_to_pitch_yaw(rot, pos0, pos1);
     g_particles[0].rot.v.x = rot[0];
-    ang = rot[1] + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    g_particles[1].rot.v.y = ang;
+    g_particles[1].rot.v.y = wrapped_angle(rot[1] + 3.1415927f);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;

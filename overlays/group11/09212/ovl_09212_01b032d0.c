@@ -1,6 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 extern BahamutSummonWork *g_scene_work;
 
@@ -14,16 +15,7 @@ void bahamut_summon_lit_descent_step(void)
     float val;
     s32 cnt;
 
-    {
-        float *p = &w->casterRot.f[1];
-        float a = *p + 0.031415928f;
-        if (a > 3.1415927f) {
-            a -= 6.2831855f;
-        } else if (a < -3.1415927f) {
-            a += 6.2831855f;
-        }
-        *p = a;
-    }
+    wrap_angle(&w->casterRot.f[1], 0.031415928f);
 
     effect_target_make_scale_rot_mtx(-1, &w->casterMtx, w->casterRot.f);
 

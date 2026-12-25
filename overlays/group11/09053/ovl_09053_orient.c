@@ -1,4 +1,5 @@
 #include "p9_overlay.h"
+#include "p8_math.h"
 
 /* Direction-to-angles and offset-by-rotation helpers (family F8, TU rank 14 part 2). */
 
@@ -7,16 +8,9 @@ void vec3_dir_to_pitch_yaw(float out[3], float from[3], float to[3])
     float dz = to[2] - from[2];
     float dx = to[0] - from[0];
     float dy = to[1] - from[1];
-    float a;
 
     out[0] = atan2f(dy, sqrt(dx * dx + dz * dz));
-    a = 4.712389f - atan2f(dz, dx);
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    out[1] = a;
+    out[1] = wrapped_angle(4.712389f - atan2f(dz, dx));
     out[2] = 0.0f;
 }
 

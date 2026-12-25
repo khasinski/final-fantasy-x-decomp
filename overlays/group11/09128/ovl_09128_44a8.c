@@ -1,6 +1,7 @@
 /* Shared 09128-family VU0 renderer state helpers (264 B). */
 
 #include "ovl_vec.h"
+#include "p8_math.h"
 
 extern Vec4 g_rot_vec;
 extern void *g_pkt_base;
@@ -22,21 +23,6 @@ void vu0_env_tri_set_rot(float x, float y)
 
 void vu0_env_tri_add_rot(float dx, float dy)
 {
-    float x = g_rot_vec.x + dx;
-    float y;
-
-    if (x > 3.1415927f) {
-        x -= 6.2831855f;
-    } else if (x < -3.1415927f) {
-        x += 6.2831855f;
-    }
-    g_rot_vec.x = x;
-
-    y = g_rot_vec.y + dy;
-    if (y > 3.1415927f) {
-        y -= 6.2831855f;
-    } else if (y < -3.1415927f) {
-        y += 6.2831855f;
-    }
-    g_rot_vec.y = y;
+    g_rot_vec.x = wrapped_angle(g_rot_vec.x + dx);
+    g_rot_vec.y = wrapped_angle(g_rot_vec.y + dy);
 }
