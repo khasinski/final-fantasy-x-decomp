@@ -9,6 +9,7 @@
  * need no casts; return types match the definitions. */
 
 struct ShapeAnimation;
+struct EffectScript;
 
 /* Task queue and pool */
 P8Task *effect_task_alloc(P8TaskFn fn);
@@ -163,7 +164,7 @@ void mtx_rot_zxy(void *m, void *rot);
 void mtx_make_scale_uniform(void *m, float scale);
 void effect_vec_copy(void *dst, void *src);
 void effect_script_start(void *vm, const void *script);
-s32 effect_script_run(void *vm);
+s32 effect_script_run(struct EffectScript *vm);
 void effect_script_particles_poll(P8Task *task);
 int timed_effect_ring_update(void *ring);
 void timed_effect_ring_init_quiet(void *ring, void *tbl, int count);

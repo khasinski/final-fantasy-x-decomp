@@ -11,6 +11,7 @@
 #include "ovl_resident.h"
 #include "vu0.h"
 #include "p8_api.h"
+#include "scene_scripts.h"
 
 static inline void copy_q(void *dst, const void *src)
 {
@@ -25,20 +26,16 @@ static inline void copy_q2(void *dst, const void *src)
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern void *g_shape_packet_ptr;
 extern s32 g_effect_id;
 extern P8PppMgr g_particle_mgr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
-extern EffectScript g_scene_script;
-extern EffectScript g_camera_script;
 extern P8Motion g_summoner_motion_seq;
 extern s32 g_summoner_motion_seq_done;
 extern P8Motion g_caster_motion_seq;
 extern s32 g_caster_motion_seq_done;
 extern BahamutSummonWork *g_scene_work;
 extern void *g_bahamut_mdc;
-extern void *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_stream_oef2_data[];
 extern u8 g_work_mem[];
@@ -93,10 +90,7 @@ void bahamut_summon_script_task(P8Task *a0)
     BahamutSummonWork *w = g_scene_work;
     s32 ret;
 
-    shape_draw_work_reset();
-    g_shape_packet_ptr = g_shape_packet_buf;
-    ret = effect_script_run(&g_scene_script);
-    effect_script_run(&g_camera_script);
+    ret = run_scene_scripts();
     if (ret == 0) {
         copy_q(&w->summonerMtx.r[3].q, &w->summonerPos.q);
         copy_q(&w->casterMtx.r[3].q, &w->casterPos.q);
