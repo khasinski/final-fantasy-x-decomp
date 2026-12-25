@@ -1,27 +1,17 @@
-#include "p6_overlay.h"
+#include "ego_init.h"
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     int state;
 } EgoEffInit9190;
 
-extern EgoNode g_task_tag;
-extern void holy_scene_task(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
+extern EgoTaskTag g_task_tag;
+extern void holy_scene_task(EgoTaskCall *);
 
 void holy_scene_start(EgoEffInit9190 *eff)
 {
-    void *msg[3];
-
-    msg[0] = eff;
-    msg[1] = (void *)holy_scene_task;
-    msg[2] = eff;
-    EgoTask_init(msg);
-
-    msg[0] = &g_task_tag;
-    msg[1] = eff;
-    EgoTaskTag_push_back(msg);
+    ego_task_init(&eff->task, holy_scene_task, eff);
+    ego_task_push_back(&g_task_tag, &eff->task);
 
     eff->state = 0;
 }

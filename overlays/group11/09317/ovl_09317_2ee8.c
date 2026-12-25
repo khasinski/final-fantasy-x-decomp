@@ -5,7 +5,6 @@
 void double_reaper_delay_unlink_task(EgoTaskCall *arg)
 {
     DoubleReaperDelayWork *ctx = (DoubleReaperDelayWork *)arg->context;
-    EgoListItm *m_end;
 
     switch (ctx->state) {
     case 0:
@@ -20,8 +19,7 @@ void double_reaper_delay_unlink_task(EgoTaskCall *arg)
         double_reaper_delay_unlink_task(arg);
         return;
     case 10000:
-        m_end = &arg->task->link;
-        EgoListItm_unlink(&m_end);
+        ego_task_unlink(arg->task);
         break;
     }
     ctx->timer -= 1;

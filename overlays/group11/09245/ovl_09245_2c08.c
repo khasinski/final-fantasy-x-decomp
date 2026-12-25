@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "ego_init.h"
 
 void heave_delay_task(EgoTaskCall *a0)
 {
@@ -16,11 +17,9 @@ void heave_delay_task(EgoTaskCall *a0)
             return;
         }
         break;
-    case 10000: {
-        void *arg = a0->task;
-        EgoListItm_unlink(&arg);
+    case 10000:
+        ego_task_unlink(a0->task);
         break;
-    }
     }
     s0->timer--;
 }
