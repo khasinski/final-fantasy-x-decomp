@@ -10,6 +10,7 @@
 
 struct ShapeAnimation;
 struct EffectScript;
+struct TargetShadePulse;
 
 /* Task queue and pool */
 P8Task *effect_task_alloc(P8TaskFn fn);
@@ -69,6 +70,10 @@ void effect_targets_get_center_pos(void *out);
 void effect_get_map_center(void *out);
 float effect_target_get_yaw(int idx);
 float effect_target_get_ground_y(int idx);
+float effect_target_get_width(int idx);
+float effect_target_get_height_scale(int idx);
+int effect_target_is_flying(int idx);
+int effect_targets_find_chr_index(int chr);
 int effect_target_get_model_id(int idx);
 void effect_target_get_bone_pos(int idx, int bone, void *ofs, void *out);
 void effect_target_get_bone_mtx(int idx, int bone, void *out);
@@ -82,6 +87,7 @@ void effect_target_set_visible_appear(int idx, int visible);
 void effect_target_set_motion_speed(int idx, int speed);
 void effect_target_set_damage_motion(int idx, int motion);
 void effect_target_set_shade_color(int idx, float r, float g, float b, int frames);
+void effect_target_shade_pulse_start(struct TargetShadePulse *pulse);
 void effect_target_set_transparent(int idx, float alpha, int frames);
 void effect_targets_sort_list(int a, int b);
 int effect_targets_pick_weighted_hits(s8 *out);
