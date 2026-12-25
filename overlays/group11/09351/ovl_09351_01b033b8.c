@@ -1,9 +1,8 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "model_particle_scene.h"
 
 #include "ovl_resident.h"
 #include "p8_api.h"
-#define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern ParticleScene9351 *g_scene_work;
 extern P8Targets g_targets;
@@ -91,7 +90,7 @@ void hellfire_ifrit_charge_pose(void)
     g->facing[1] = g->heading;
     g->facing[2] = 0.0f;
     effect_target_make_scale_rot_mtx(-1, g->transform, g->facing);
-    COPY_VEC(g->transform[3], g->offsetPoint);
+    copy_vec(g->transform[3], g->offsetPoint);
     v40[0] = 0.0f;
     v40[1] = 0.0f;
     v40[2] = 120.0f;

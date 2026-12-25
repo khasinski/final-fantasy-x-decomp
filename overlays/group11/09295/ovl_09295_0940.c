@@ -21,7 +21,7 @@ extern P8PppMgr g_particle_mgr;
 extern u8 g_particle_prop_ops[];
 extern P8PObj g_target_center_particle;
 extern P8CharacterPath g_caster_path;
-extern s32 g_targets[];
+extern P8Targets g_targets;
 extern P8PObj g_hit_particles[];
 extern MotionPath9295 g_target_paths[];
 extern P8SoundFollower g_caster_sound_follower;
@@ -73,8 +73,8 @@ s32 thwack_launch_scene_init(void)
 
     e = g_hit_particles;
     s3 = g_target_paths;
-    for (i = 0; i < g_targets[1]; i++, s3++) {
-        particle_mgr_start(mgr, e, 0, 0.3f, 0x25, 0, (void *)effect_apply_damage_all_no_motion);
+    for (i = 0; i < g_targets.count; i++, s3++) {
+        particle_mgr_start(mgr, e, 0, 0.3f, 0x25, 0, effect_apply_damage_all_no_motion);
         effect_target_get_pos(i, e->trans.f, 1);
         e->rot.v.y = effect_target_get_yaw(i);
         effect_target_set_org_mtx(i, s3->transform);

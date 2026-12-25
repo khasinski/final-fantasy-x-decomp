@@ -1,8 +1,6 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "model_particle_scene.h"
 #include "p8_api.h"
-
-#define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern u8 g_particle_mgr[];
 extern ParticleModel g_ground_burst_models[];
@@ -49,13 +47,13 @@ void hellfire_ground_burst_start(void)
 
     model = &g_ground_burst_models[0];
     particle_mgr_start(g_particle_mgr, model, 6, 0.2f, 0, 0, 0);
-    COPY_VEC(model->position, ground);
+    copy_vec(model->position, ground);
     model->heading = scene->heading;
     model->position[1] -= 10.0f;
 
     model = &g_ground_burst_models[6];
     particle_mgr_start(g_particle_mgr, model, 12, 0.11f, 1, 0, 0);
-    COPY_VEC(model->position, ground);
+    copy_vec(model->position, ground);
     model->heading = scene->heading;
     model->position[1] -= 1.0f;
 }

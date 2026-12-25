@@ -57,7 +57,7 @@ int thrown_item_arc_spark_scene_init(void)
     effect_targets_get_center_pos(&v);
 
     ctx++;
-    particle_mgr_start(mgr, ctx, 1, 0.9f, val + 0x13, 0, (void *)effect_apply_damage_all);
+    particle_mgr_start(mgr, ctx, 1, 0.9f, val + 0x13, 0, effect_apply_damage_all);
     effect_target_get_pos(0, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(ctx->trans.f, &v);

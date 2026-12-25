@@ -1,4 +1,5 @@
 #include "particle_runtime.h"
+#include "particle_slot_pose.h"
 #include "animated_particle.h"
 #include "random_unit.h"
 
@@ -133,15 +134,8 @@ int shield_break_hit_init(Slot80 *p)
     effect_debug_log(g_msg_s1_hit_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = -32.0f;
-    p->pose.position.y = -22.0f;
-    p->pose.position.z = 23.0f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = -0x1600;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.329593986f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, -32.0f, -22.0f, 23.0f);
+    SetPartAngles(p, -0x1600, 0, 0);
+    SetPartScale(p, 0.329593986f);
     return 1;
 }

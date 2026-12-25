@@ -30,8 +30,6 @@ extern void meteor_strike_main_task(P8Task *);
 extern void meteor_strike_attach_bone92_cb(P8PObj *);
 extern void meteor_strike_emit_sparks_cb(ParticleProjectile *);
 
-#define COPY_VEC(dst_ptr, src_ptr) copy_vec((dst_ptr), (src_ptr))
-
 int meteor_strike_scene_init(void)
 {
     float v00[4];
@@ -83,11 +81,11 @@ int meteor_strike_scene_init(void)
     {
         ParticleProjectile *proj = &g_meteor_projectile;
         particle_mgr_start(mgr, obj, 4, 0.1f, 24, 0, 0);
-        COPY_VEC(obj->trans.f, p10);
+        copy_vec(obj->trans.f, p10);
         obj->rot.v.y = v00[1];
         effect_sound_seq_init(heap + 0x168000, &g_res_data, g_meteor_sound_cmds);
         obj->attachment = heap + 0x168000;
-        COPY_VEC(proj->target, p20);
+        copy_vec(proj->target, p20);
         proj->manager = mgr;
         proj->onMove = meteor_strike_emit_sparks_cb;
         proj->onHit = 0;
@@ -99,14 +97,14 @@ int meteor_strike_scene_init(void)
     obj = &g_particles[3];
     particle_mgr_start(mgr, obj, 3, 0.08f, 45, 0, 0);
     effect_target_get_pos(-1, obj->trans.f, 0);
-    COPY_VEC(obj->trans.f, p10);
+    copy_vec(obj->trans.f, p10);
     obj->rot.v.y = v00[1];
 
     t = (int)(vec3_distance(p10, p20) / 10.0f) - 1;
 
     obj = &g_particles[1];
     particle_mgr_start(mgr, obj, 1, 0.1f, t + 45, 0, effect_apply_damage_all);
-    COPY_VEC(obj->trans.f, p20);
+    copy_vec(obj->trans.f, p20);
     obj->offset.v.z = -6.0f;
     obj->rot.v.y = wrapped_angle(v00[1] + 3.1415927f);
     effect_sound_seq_init(heap + 0x168040, &g_res_data, g_hit_sound_cmds);
@@ -114,7 +112,7 @@ int meteor_strike_scene_init(void)
 
     obj = &g_particles[0];
     particle_mgr_start(mgr, obj, 0, 0.25f, t + 47, 0, 0);
-    COPY_VEC(obj->trans.f, p20);
+    copy_vec(obj->trans.f, p20);
     obj->offset.v.z = -6.0f;
     obj->rot.v.y = wrapped_angle(v00[1] + 3.1415927f);
 

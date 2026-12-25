@@ -1,10 +1,9 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "scene.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p8_api.h"
-#define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern u8 g_target_sound_cmds[];
 extern VoodooWork *g_scene_work;
@@ -39,7 +38,7 @@ void voodoo_doll_task(void *task)
         if (cnt == 0) {
             eff = &g_particles[3];
             particle_mgr_start(g_particle_mgr, eff, 3, 0.1f, 85, 0, 0);
-            VEC_COPY(&eff->trans, &w->clonePos);
+            copy_vec(&eff->trans, &w->clonePos);
             *(eff->trans.f + 1) -= 4.5f;
             *(eff->rot.f + 1) = w->cloneRot.v.y;
             eff = &g_particles[0];
@@ -73,7 +72,7 @@ void voodoo_doll_task(void *task)
         if (cnt == 0) {
             eff = &g_particles[1];
             particle_mgr_start(g_particle_mgr, eff, 1, 0.05f, 0, 0, 0);
-            VEC_COPY(&eff->trans, &w->clonePos);
+            copy_vec(&eff->trans, &w->clonePos);
             *(eff->rot.f + 1) = w->cloneRot.v.y;
             w->timer = 40;
             w->phase = 3;
@@ -103,6 +102,6 @@ void voodoo_doll_task(void *task)
     sceVu0ScaleVectorXYZ(&mat[0], &mat[0], scale[0]);
     sceVu0ScaleVectorXYZ(&mat[1], &mat[1], scale[1]);
     sceVu0ScaleVectorXYZ(&mat[2], &mat[2], scale[2]);
-    VEC_COPY(&mat[3], &w->clonePos);
+    copy_vec(&mat[3], &w->clonePos);
     voodoo_draw_clone(mat, alpha);
 }

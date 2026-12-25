@@ -10,10 +10,9 @@
  */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
 #include "ovl_vec_helpers.h"
-#include "ovl_resident.h"
 extern int D_01B00418;
 extern int D_01B0041C;
 extern int D_01B00420;
@@ -35,11 +34,6 @@ extern char D_01B00ED8[];
 extern char D_01B00EE8[];
 extern char D_01B00EF0[];
 
-extern u8 g_pppWorldMatrix[];
-extern u8 g_pppCameraMatrix[];
-extern u8 g_pppWorldViewMatrix[];
-extern u8 g_pppScreenMatrix[];
-extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
 int effect_debug_log(char *fmt, ...);
@@ -60,35 +54,18 @@ int landing_part0_start(void)
 
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    p->pose.position.x = 393.8070068359375f;
-    p->pose.position.y = -300.0f;
-    p->pose.position.z = 3130.027099609375f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[0] = 0.26499900221824646f;
-    p->pose.scale[1] = 0.26499900221824646f;
-    p->pose.scale[2] = 0.26499900221824646f;
-    p->pose.scale[3] = 1.0f;
+    particle_pose_set(p, 393.8070068359375f, -300.0f, 3130.027099609375f, 0.26499900221824646f);
 }
 
 int landing_part0_update(void)
 {
-    pppSetMatrix(&g_smoke_part);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    return _pppRunPart(&g_smoke_part, PARTICLE_STEP_CALLBACKS) == 0;
+    return RunPart(&g_smoke_part);
 }
 
 int landing_part0_end(void)
 {
     effect_debug_log(g_msg_smoke_close, g_effect_frame);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(&g_smoke_part);
-    return 1;
+    return FreePart(&g_smoke_part);
 }
 
 #define SHARED_FN timed_effect_single_ring_init

@@ -1,8 +1,9 @@
-#include "../../camera_commands.h"
+#include "camera_commands.h"
+#include "ego_cam_type.h"
 
 void EgoCam_set_target_damp(CameraValue *a)
 {
-    u8 *p = a->object;
-    p[0x139] = 0;
-    *(float *)(p + 0x64) = a->value;
+    EgoCam *cam = a->object;
+    cam->targetMode = 0;
+    cam->targetDamp = a->value;
 }

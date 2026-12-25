@@ -5,13 +5,13 @@
 #include "p8_api.h"
 #include "ovl_resident.h"
 
-extern u8 g_targets[];
+extern P8Targets g_targets;
 
 void hellbiter_bite_strike_task(P8Task *);
 
 void hellbiter_spawn_bite_tasks(void)
 {
-    int n = *(int *)(g_targets + 4) - 3;
+    int n = g_targets.count - 3;
     int i;
     P8Task *t;
 
