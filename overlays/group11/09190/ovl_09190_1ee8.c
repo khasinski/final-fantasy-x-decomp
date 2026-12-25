@@ -1,6 +1,12 @@
 #include "ovl_resident.h"
+#include "ego_init.h"
 #include "externs.h"
 #include "scene.h"
+
+typedef struct {
+    void *obj;
+    EgoNode *parent;
+} EgoNodeInit;
 
 typedef struct {
     void *p00;
@@ -68,7 +74,7 @@ void holy_bolt_task(EgoTaskCall *task)
                 target->offset.x = 50.0f;
 
                 a = &args;
-                *(volatile void **)&a->p04 = pa98;
+                ((EgoNodeInit *)a)->parent = pa98;
                 args.p08 = target;
                 args.p0C = origin;
                 args.p10 = pool;
@@ -99,7 +105,7 @@ void holy_bolt_task(EgoTaskCall *task)
                 emitter->p40 = &g_bolt_hit_path_params;
 
                 args.p00 = hitPosition;
-                *(volatile void **)&a->p04 = pa98;
+                ((EgoNodeInit *)a)->parent = pa98;
                 EgoVec_init(a);
 
                 {
@@ -113,7 +119,7 @@ void holy_bolt_task(EgoTaskCall *task)
                         float r = frnd();
                         hitPosition->v.w = 1.0f;
                         args.p00 = scale;
-                        *(volatile void **)&a->p04 = pa98;
+                        ((EgoNodeInit *)a)->parent = pa98;
                         hitPosition->v.z += 25.0f - (r - 0.99f) * 50.0f;
                         EgoVec_init(a);
                     }
@@ -135,13 +141,16 @@ void holy_bolt_task(EgoTaskCall *task)
 
                     transform->order = 1;
 
-                    args.p00 = particle;
-                    *(volatile void **)&a->p04 = &g_effect_root;
-                    args.p08 = transform;
-                    args.p0C = g_particle_cfg;
-                    *(volatile void **)&a->p10 = &g_particle_heap_mgr;
-                    *(volatile void **)&a->p14 = (void *)2;
-                    EgoNdPart_init(a);
+                    {
+                        EgoPartArg *pa = (EgoPartArg *)a;
+                        args.p00 = particle;
+                        pa->parent = &g_effect_root;
+                        args.p08 = transform;
+                        args.p0C = g_particle_cfg;
+                        pa->heap = &g_particle_heap_mgr;
+                        pa->idx = 2;
+                        EgoNdPart_init(pa);
+                    }
 
                     if (++g_bolt_hit_count >= 8) {
                         MsEffectEndMotion(g_target_ids, 0);
