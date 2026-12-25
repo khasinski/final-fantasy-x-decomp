@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "p8_math.h"
 typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void karma_trail_update_task(P8Task *);
@@ -19,7 +20,6 @@ void karma_spawn_trails_task(P8Task *arg0) {
     HazeScene *w = g_scene_work;
     HazeParticle *e;
     ShapeAnimation *tex;
-    float ang;
     float lim;
 
     w->spawnDelay--;
@@ -48,13 +48,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
     sp50[3] = 1.0f;
     sceVu0UnitMatrix(mat);
 
-    ang = w->yaw + op_random(1.41371667f);
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    sceVu0RotMatrixY(mat, mat, ang);
+    sceVu0RotMatrixY(mat, mat, wrapped_angle(w->yaw + op_random(1.41371667f)));
     sceVu0ApplyMatrix(sp50, mat, sp50);
 
     e->control[3].f[0] += sp50[0];

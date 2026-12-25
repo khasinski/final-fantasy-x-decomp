@@ -11,10 +11,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p8_api.h"
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
+#include "p8_math.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;
@@ -67,12 +64,7 @@ s32 blitzball_rush_scene_init(void)
     v80[3] = 1.0f;
 
     fs0f = effect_target_get_yaw(-1);
-    fs0 = fs0f - 0.7853982f;
-    if (fs0 > 3.1415927f) {
-        fs0 -= 6.2831855f;
-    } else if (fs0 < -3.1415927f) {
-        fs0 += 6.2831855f;
-    }
+    fs0 = wrapped_angle(fs0f - 0.7853982f);
 
     sceVu0UnitMatrix(m40);
     vA0[0] = 0.0f;
@@ -89,7 +81,6 @@ s32 blitzball_rush_scene_init(void)
     vec3_add_rotated_offset(vA0, v90, vB0);
 
     for (s2 = 0; s2 < 14; s2++) {
-        float ang;
         s0 = particle_obj_pool_alloc();
         if (s0 == 0) {
             break;
@@ -100,13 +91,7 @@ s32 blitzball_rush_scene_init(void)
         s0->trans.f[1] += g_launch_y_offsets[s4];
         copy_vec(&s1->pos, s0->trans.f);
         v80[1] = 60.0f - op_random_p(50.0f);
-        ang = fs0 + op_random_p(1.5707964f);
-        if (ang > 3.1415927f) {
-            ang -= 6.2831855f;
-        } else if (ang < -3.1415927f) {
-            ang += 6.2831855f;
-        }
-        sceVu0RotMatrixY(m00, m40, ang);
+        sceVu0RotMatrixY(m00, m40, wrapped_angle(fs0 + op_random_p(1.5707964f)));
         s4++;
         sceVu0ApplyMatrix(&s1->target, m00, v80);
         s1->delay = s3;

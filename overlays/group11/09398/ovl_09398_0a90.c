@@ -7,6 +7,7 @@
 #include "ffx/oef2.h"
 #include "p8_effects.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 #define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -43,7 +44,6 @@ int bulldoze_scene_init(void)
     P8Task *t;
     s32 s0;
     u8 *q;
-    float ang;
 
     g_ppp_packet_buf = heap + 0x40000;
     g_shape_packet_buf = heap + 0x140000;
@@ -70,13 +70,7 @@ int bulldoze_scene_init(void)
     particle_mgr_start(mgr, eff, 2, 0.1f, 10, 0, effect_apply_damage_all);
     effect_target_get_pos(0, &eff->trans, 0);
     eff->trans.v.y -= 15.0f;
-    ang = v2.v.y + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    eff->rot.v.y = ang;
+    eff->rot.v.y = wrapped_angle(v2.v.y + 3.1415927f);
     q = heap + 0x170000;
     effect_sound_seq_init(q, &g_effect_oef2_data, g_hit_sound_cmds);
     eff->attachment = q;
