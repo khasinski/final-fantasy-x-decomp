@@ -4,6 +4,7 @@
  * without a floor and fade out, where 09062 (above water) makes them bounce. */
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
+#include "p8_api.h"
 #include "scene.h"
 
 extern SpareChangeUwScene g_work_mem;
@@ -15,12 +16,6 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern int g_throw_delay_frames[];
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern int effect_motion_seq_update(P8Motion *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern int effect_get_caster_chr_id(void);
 extern void spare_change_uw_drift_coins_task(P8Task *);
 extern void spare_change_uw_throw_coins_task(P8Task *);
 

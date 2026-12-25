@@ -1,14 +1,11 @@
 #include "scene.h"
+#include "p8_api.h"
+#include "p8_math.h"
 #include "ovl_resident.h"
 
 extern u8 g_coin_hit_sound_seq[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_coin_hit_sound_cmds[];
-extern void effect_apply_damage_all(P8PObj *);
-
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void particle_mgr_free(void *, void *);
 
 void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
 {
@@ -17,7 +14,6 @@ void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
     CoinEffect *base;
     P8PObj *sub;
     DriftingCoin *s;
-    float ang;
 
     base = &g_coins[obj->index];
     sub = &base->impact;
@@ -31,13 +27,7 @@ void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
         particle_mgr_start(&g_particle_mgr, sub, 7, base->impactScale, 0, 0, cb);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
-    ang = obj->object.rot.v.y + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    *(sub->rot.f + 1) = ang;
+    *(sub->rot.f + 1) = wrapped_angle(obj->object.rot.v.y + 3.1415927f);
     if (obj->index == 0) {
         effect_sound_seq_init(g_coin_hit_sound_seq, g_effect_oef2_data, g_coin_hit_sound_cmds);
         sub->attachment = g_coin_hit_sound_seq;
@@ -79,8 +69,6 @@ void spare_change_uw_drift_coins_task(P8Task *task)
     DriftingCoin *s;
     ParticleProjectile *obj;
     int i;
-    float *p;
-    float a;
     double d;
 
     s = g_drifting_coins;
@@ -102,41 +90,9 @@ void spare_change_uw_drift_coins_task(P8Task *task)
         }
         obj->object.channels[3] = h;
 
-        {
-            float d0 = s->spin[0];
-            p = &obj->object.rot.v.x;
-            a = *p + d0;
-            if (a > 3.1415927f) {
-                a -= 6.2831855f;
-            } else if (a < -3.1415927f) {
-                a += 6.2831855f;
-            }
-            *p = a;
-        }
-
-        {
-            float d1 = s->spin[1];
-            p = &obj->object.rot.v.y;
-            a = *p + d1;
-            if (a > 3.1415927f) {
-                a -= 6.2831855f;
-            } else if (a < -3.1415927f) {
-                a += 6.2831855f;
-            }
-            *p = a;
-        }
-
-        {
-            float d2 = s->spin[2];
-            p = &obj->object.rot.v.z;
-            a = *p + d2;
-            if (a > 3.1415927f) {
-                a -= 6.2831855f;
-            } else if (a < -3.1415927f) {
-                a += 6.2831855f;
-            }
-            *p = a;
-        }
+        wrap_angle(&obj->object.rot.v.x, s->spin[0]);
+        wrap_angle(&obj->object.rot.v.y, s->spin[1]);
+        wrap_angle(&obj->object.rot.v.z, s->spin[2]);
 
         {
             float vy = s->velocity[1] + s->driftY;
