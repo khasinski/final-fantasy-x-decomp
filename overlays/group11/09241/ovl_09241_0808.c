@@ -6,7 +6,7 @@
 
 extern u8 g_particle_prop_ops[];
 extern P8Targets g_targets;
-extern u8 reappear_show_caster_cb[];
+extern void reappear_show_caster_cb(P8PObj *);
 extern s32 g_effect_id;
 extern P8PppMgr g_particle_mgr;
 extern P8PObj g_caster_particle;

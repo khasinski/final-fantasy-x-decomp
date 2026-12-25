@@ -9,7 +9,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 fade_death_dissolve_cb[];
+extern void fade_death_dissolve_cb(P8PObj *);
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;

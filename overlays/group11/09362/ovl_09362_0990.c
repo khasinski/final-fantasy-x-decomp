@@ -13,7 +13,7 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_targets;
-extern u8 quick_fade_death_dissolve_cb[];
+extern void quick_fade_death_dissolve_cb(P8PObj *);
 extern int g_ovl_w4da0;
 extern P8Motion g_caster_motion_seq;
 extern P8SoundFollower g_caster_sound_follower;
