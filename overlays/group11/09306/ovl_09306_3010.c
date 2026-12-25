@@ -1,40 +1,25 @@
 #include "p6_overlay.h"
+#include "p6_attach.h"
 
 extern EgoClass g_ego_spin_ang_class; /* EgoSpinAng */
 
 typedef struct {
-    EgoNode node;
-    u8 pad1C[0x2C];
+    EgoIVec base;
+    u8 pad30[0x18];
     float f48;
-} Obj3010;
+} EgoSpinAng;
 
 typedef struct {
-    Obj3010 *obj;
+    EgoSpinAng *obj;
     EgoNode *parent;
     float f08;
-} Arg3010;
+} EgoSpinAngInitArg;
 
-void EgoSpinAng_init(Arg3010 *a)
+void EgoSpinAng_init(EgoSpinAngInitArg *a)
 {
-    Obj3010 *o = a->obj;
-    EgoNode *p = a->parent;
+    EgoSpinAng *o = a->obj;
 
-    o->node.mark = 0xFF;
-    o->node.last = &o->node;
-    o->node.first = &o->node;
-    o->node.parent = p;
-    o->node.b1B = 0;
-    if (p != 0) {
-        o->node.next = p;
-        o->node.prev = p->last;
-        if (p->last == p) {
-            p->first = &o->node;
-        } else {
-            p->last->next = &o->node;
-        }
-        p->last = &o->node;
-        p->count++;
-    }
+    EgoLinkChild(&o->base.node, a->parent);
     o->f48 = a->f08;
-    a->obj->node.klass = &g_ego_spin_ang_class;
+    a->obj->base.node.klass = &g_ego_spin_ang_class;
 }
