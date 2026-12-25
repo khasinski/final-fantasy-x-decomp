@@ -9,7 +9,7 @@ extern Slot80 g_hamon2_parts[];
 extern int g_effect_frame;
 extern char g_msg_s1_hamon2_init[];
 
-extern void effect_debug_log(const char *, int);
+extern int effect_debug_log(char *, ...);
 
 int spring_hamon2_init(Slot80 *o)
 {

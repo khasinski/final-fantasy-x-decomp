@@ -11,7 +11,7 @@ extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern char g_msg_s1_hamon_init[];
 
-extern void effect_debug_log(const char *, int);
+extern int effect_debug_log(char *, ...);
 extern void func_01B02430(float *, int, float *, int, float, float);
 
 int spring_hamon_init(Slot80 *o)

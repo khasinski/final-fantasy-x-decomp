@@ -17,7 +17,7 @@ extern char g_msg_s1_tear2_init[];
 
 extern void chr_get_elem_mtx_normalized(void *, int, float *);
 extern void mtx_make_scale_uniform(float *, float);
-extern void effect_debug_log(const char *, int);
+extern int effect_debug_log(char *, ...);
 extern void func_01B02430(float *, int, float *, int, float, float);
 
 int spring_tear2_init(Slot80 *o)

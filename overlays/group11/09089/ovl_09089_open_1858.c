@@ -31,7 +31,7 @@ extern char g_msg_pc_yuna[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern void effect_debug_log(const char *);
+extern int effect_debug_log(char *, ...);
 extern void effect_debug_error(const char *);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);

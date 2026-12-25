@@ -10,7 +10,7 @@ extern void *g_pppPacketPtr;
 extern void *g_ppp_packet_buf;
 extern char g_msg_effect_terminate_time[];
 
-extern int effect_debug_log(const char *, int);
+extern int effect_debug_log(char *, ...);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 int spring_effect_draw(void)
