@@ -4,7 +4,6 @@ void total_annihilation_laser_task(EgoTaskCall *call)
 {
     Laser *laser = call->context;
     EgoFloat4 color;
-    register int timer __asm__("$2"); /* DEBT(REG): the allocator takes another register for the timer */
     int fadeTimer;
 
 retry:
@@ -58,14 +57,12 @@ retry:
                 laser->beam.spriteCount += 3;
             }
             if (laser->beam.spriteCount >= 0x30) {
-                timer = 10;
-                laser->timer = timer;
+                laser->timer = 10;
                 laser->state++;
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
-        timer = laser->timer;
-        goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
+
     case 0x44:
         if (laser->timer <= 0) {
             laser->state = 0x1000;
@@ -88,16 +85,10 @@ retry:
             ego_task_unlink(call->task);
             ego_task_free(call->task);
             laser->state = 0x2000;
-            fadeTimer = laser->fadeTimer;
-            timer = laser->timer;
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            fadeTimer = laser->fadeTimer; /* DEBT(FAKE): the value is not used; without the read 32 off */
         }
         break;
     }
-    timer = laser->timer;
-    fadeTimer = laser->fadeTimer;
-done:
-    laser->timer = timer - 1;
-    timer = fadeTimer - 1;
-    laser->fadeTimer = timer;
+    laser->timer--;
+    laser->fadeTimer--;
 }
