@@ -10,7 +10,6 @@
 #include "ovl_resident.h"
 #include "p8_api.h"
 #include "p8_math.h"
-#define VEC_COPY(dst, src) do { MMI_COPY_VEC_A3((dst), (src)); } while (0)
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
@@ -63,7 +62,7 @@ int voodoo_scene_init(void)
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, ang);
     sceVu0ApplyMatrix(&v40, mat, &v40);
-    VEC_COPY(&w->clonePos, &eff->trans);
+    copy_vec(&w->clonePos, &eff->trans);
     VU0_ADD_XYZ_INPLACE(&w->clonePos, &v40);
     eff->trans.v.y -= 1.0f;
     w->cloneRot.v.x = 0.0f;

@@ -9,8 +9,6 @@
 #include "p8_api.h"
 #include "p8_math.h"
 
-#define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
-
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern u8 g_hit_sound_cmds[];
@@ -77,7 +75,7 @@ int bulldoze_scene_init(void)
     eff = &g_arrival_particle;
     particle_mgr_start(mgr, eff, 1, 0.15f, g_frames_to_arrival_motion + 4, 0, 0);
     effect_target_get_pos(0, &eff->trans, 0);
-    VEC_COPY(&eff->trans, &v1);
+    copy_vec(&eff->trans, &v1);
     {
         float f1 = eff->trans.v.y;
         P8SoundFollower *o6420 = &g_caster_sound_follower;

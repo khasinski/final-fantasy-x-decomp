@@ -1,10 +1,8 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "model_particle_scene.h"
 #include "animated_particle_slot.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
-
-#define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern ParticleScene9351 *g_scene_work;
 extern u8 g_particle_mgr[];
@@ -45,7 +43,7 @@ void hellfire_bezier_beams_task(P8Task *a0)
         v00[1] = bezier_eval_cubic(beam->control[0][1], beam->control[1][1], beam->control[2][1], beam->control[3][1], beam->progress);
         v00[2] = bezier_eval_cubic(beam->control[0][2], beam->control[1][2], beam->control[2][2], beam->control[3][2], beam->progress);
         v00[3] = 1.0f;
-        COPY_VEC(beam->model.position, v00);
+        copy_vec(beam->model.position, v00);
         if (beam->remaining == 0) {
             particle_mgr_free(g_particle_mgr, beam);
             done = 1;
@@ -59,7 +57,7 @@ void hellfire_bezier_beams_task(P8Task *a0)
                 break;
             }
             shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 0));
-            COPY_VEC(p->pos, v00);
+            copy_vec(p->pos, v00);
             p->pos[0] += op_random(8.0f);
             p->pos[1] += op_random(8.0f);
             p->pos[2] += op_random(8.0f);

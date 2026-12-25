@@ -1,8 +1,6 @@
 #include "model_particle_scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
-
-#define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
 extern P8Targets g_targets;
 extern void hellfire_explosion_sparks_update(ParticleModel *);
@@ -59,13 +57,13 @@ void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
 
         s5 = s1 - 7;
         particle_mgr_start(s2, s5, 5, 0.120000005f, 0, 0, 0);
-        COPY_VEC(s5->position, a0->target);
+        copy_vec(s5->position, a0->target);
         s5->heading = s3->heading;
         s5->update = hellfire_explosion_sparks_update;
 
         s5 = s1 - 9;
         particle_mgr_start(s2, s5, 3, 0.10800001f, 0, 0, 0);
-        COPY_VEC(s5->position, a0->target);
+        copy_vec(s5->position, a0->target);
         s5->heading = s3->heading;
         s5->update = hellfire_blast_wave_grow_update;
     }

@@ -1,14 +1,6 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "scene.h"
 #include "externs.h"
-
-
-static inline void copy_vec128(void *dst, void *src)
-{
-    u_long128 *d = (u_long128 *)dst;
-    u_long128 *s = (u_long128 *)src;
-    MMI_COPY_VEC_A3(d, s);
-}
 
 void diamond_dust_freeze_burst_start(void)
 {
@@ -20,14 +12,14 @@ void diamond_dust_freeze_burst_start(void)
     particle_mgr_free(mgr, &scene->particles[2]);
     part = &scene->particles[3];
     particle_mgr_start(mgr, part, 3, 0.13f, 0, 0, 0);
-    copy_vec128(part->position, startPos);
+    copy_vec(part->position, startPos);
     part->rotation[1] = scene->casterYaw;
     part->position[1] -= 15.0f;
     part->offset[2] = -5.0f;
 
     part = &scene->particles[5];
     particle_mgr_start(mgr, part, 5, 0.08f, 0, 0, 0);
-    copy_vec128(part->position, startPos);
+    copy_vec(part->position, startPos);
     scene->particles[scene->iceBlockParticle].flags &= ~1;
     part->rotation[1] = scene->casterYaw;
     part->position[1] -= 15.0f;

@@ -1,10 +1,8 @@
 #include "animated_particle_slot.h"
 #include "scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
-
-#define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
 extern DiamondDustScene *g_scene_work;
 extern u8 g_particle_mgr[];
@@ -41,7 +39,7 @@ void diamond_dust_hand_trail_task(P8Task *task)
         p = animated_particle_pool_alloc();
         if (p != 0) {
             shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 1));
-            COPY_VEC(p->pos, pos);
+            copy_vec(p->pos, pos);
             p->pos[0] += op_random(1.0f);
             p->pos[1] += op_random(1.0f);
             p->pos[2] += op_random(1.0f);

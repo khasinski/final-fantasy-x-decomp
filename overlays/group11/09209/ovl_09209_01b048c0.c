@@ -1,13 +1,8 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "scene.h"
 #include "p8_api.h"
 
 extern DiamondDustScene *g_scene_work;
-
-static inline void copy_vec128(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void diamond_dust_pillar_reset_zoom_blur(void)
 {
@@ -19,7 +14,7 @@ void diamond_dust_pillar_reset_zoom_blur(void)
     pillar->scale[2] = 0.13f;
     pillar->scale[1] = 0.13f;
     pillar->scale[0] = 0.13f;
-    copy_vec128(pillar->position, scene->casterStartPos);
+    copy_vec(pillar->position, scene->casterStartPos);
     pillar->position[1] -= 15.0f;
     pillar->offset[2] = -5.0f;
 

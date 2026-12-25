@@ -3,8 +3,6 @@
 #include "p8_api.h"
 #include "p8_math.h"
 
-#define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
-
 extern void hellfire_foot_sparks_task(P8Task *);
 extern u8 g_particle_mgr[];
 extern ParticleModel g_rear_stance_model[];
@@ -25,11 +23,11 @@ void hellfire_rear_stance_start(void)
     wrap_angle(&s2->facing[1], -0.5235988f);
 
     effect_target_make_scale_rot_mtx(-1, s2->transform, s2->facing);
-    COPY_VEC(s2->transform[3], s2->rear);
+    copy_vec(s2->transform[3], s2->rear);
 
     s0 = g_rear_stance_model;
     particle_mgr_start(g_particle_mgr, s0, 2, 0.12f, 0x11, 0, 0);
-    COPY_VEC(s0->position, s2->rear);
+    copy_vec(s0->position, s2->rear);
     s0->pitch = s2->facing[0];
     s0->heading = s2->facing[1];
     s0->position[1] -= 1.0f;

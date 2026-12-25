@@ -1,10 +1,8 @@
 #include "model_particle_scene.h"
 #include "animated_particle_slot.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "ovl_resident.h"
 #include "externs.h"
-
-#define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
 extern ParticleScene9351 *g_scene_work;
 extern ParticleModel g_blast_wave_models[];
@@ -20,10 +18,10 @@ void hellfire_meteor_launch_start(void)
     ParticleTarget *e;
 
     particle_mgr_start(g_particle_mgr, big, 9, 0.06000000238418579f, 0, 0, 0);
-    COPY_VEC(big->model.position, g->launchPoint);
+    copy_vec(big->model.position, g->launchPoint);
     big->model.pitch = g->facing[0];
     big->model.heading = g->facing[1];
-    COPY_VEC(big->target, g->origin);
+    copy_vec(big->target, g->origin);
     big->resources = g_particle_mgr;
     big->state = 0;
     big->field394 = 0;
@@ -63,7 +61,7 @@ void hellfire_slab_ring_explode(void)
 
     particle_mgr_free(g_particle_mgr, it0);
     particle_mgr_start(g_particle_mgr, it1, 4, 0.18f, 0, 0, 0);
-    COPY_VEC(it1->position, it0->position);
+    copy_vec(it1->position, it0->position);
     it1->heading = g->heading;
 }
 
@@ -101,7 +99,7 @@ void hellfire_foot_sparks_task(P8Task *a0)
             break;
         }
         shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 2));
-        COPY_VEC(p->pos, *pt);
+        copy_vec(p->pos, *pt);
         p->pos[0] += op_random(1.0f);
         p->pos[1] = floor_y - 1.0f;
         p->pos[2] += op_random(1.0f);
