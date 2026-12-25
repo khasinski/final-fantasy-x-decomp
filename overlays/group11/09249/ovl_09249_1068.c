@@ -6,14 +6,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p8_api.h"
-typedef struct {
-    u8 pad00[0x4];
-    s32 w04;
-    u8 pad08[0xD];
-    u8 b15;
-    u8 pad16[0xAE];
-    void *pC4;
-} Obj5E8;
+#include "p8_math.h"
 
 typedef struct {
     u8 pad00[0x390];
@@ -27,7 +20,7 @@ typedef struct {
 } Work62B0_09249_1068;
 
 extern Work62B0_09249_1068 *g_scene_work;
-extern Obj5E8 g_targets;
+extern P8Targets g_targets;
 extern P8Motion g_actor_motion_seq;
 extern const P8MotCmd g_actor_motion_cmds[];
 
@@ -35,25 +28,20 @@ extern const P8MotCmd g_actor_motion_cmds[];
 void rising_actor_spawn(void)
 {
     Work62B0_09249_1068 *s1 = g_scene_work;
-    Obj5E8 *s0 = &g_targets;
+    P8Targets *s0 = &g_targets;
     void *id;
     float ang;
 
     id = effect_chr_alloc_with_mgrp(12308);
-    s0->b15 = 32;
-    s0->pC4 = id;
+    s0->ids[1] = 32;
+    s0->handles[32] = (sptr)id;
     Ch_EnClip(id, 0);
     {
-        s32 next = s0->w04;
+        s32 next = s0->count;
         s1->w3D0 = 0;
-        s0->w04 = next + 1;
+        s0->count = next + 1;
     }
-    ang = effect_target_get_yaw(0) + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
+    ang = wrapped_angle(effect_target_get_yaw(0) + 3.1415927f);
     s1->w3D8 = 0;
     s1->w3DC = 0;
     s1->f3D4 = ang;
