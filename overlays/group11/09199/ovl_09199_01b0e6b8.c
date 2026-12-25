@@ -1,34 +1,16 @@
 #include "p6_short_visit.h"
-
+#include "ego_init.h"
 #include "scene.h"
 #include "ego_children.h"
 
 extern int g_caster_id;
-extern void sceVu0CopyVector(void *, void *);
-extern void EgoChr_get_ground_pos_thunk(void *);
 extern float MsGetChrHeight(s32);
-extern s32 MsGetChrFly(s32);
 extern s32 MsGetChrModelID(s32);
-extern void EgoChr_get_yaw16_thunk(void *);
 extern int MsSetDamage(int, int, int);
-
-static inline void call_1998(void *a, void *b) {
-    void *m[2];
-    m[0] = a;
-    m[1] = b;
-    EgoChr_get_ground_pos_thunk(m);
-}
-
-static inline void call_1ab0(void *a, void *b) {
-    void *m[2];
-    m[0] = a;
-    m[1] = b;
-    EgoChr_get_yaw16_thunk(m);
-}
 
 void EgoTgts_visit_fall(EgoShortVisit *visit)
 {
-    float pos[4];
+    EgoFloat4 pos;
 
     EgoVisitShortChildren(visit);
     if (visit->done & 1) {
@@ -51,17 +33,17 @@ void EgoTgts_visit_fall(EgoShortVisit *visit)
                     continue;
                 }
                 it->f280 += o->f1714;
-                call_1998(&it->character, pos);
-                pos[0] = it->position.v.y;
+                ego_chr_get_ground_pos(&it->character, &pos);
+                pos.x = it->position.v.y;
                 if (it->h284 <= 0) {
-                    pos[1] -= MsGetChrHeight(it->character.id) * 0.5f;
+                    pos.y -= MsGetChrHeight(it->character.id) * 0.5f;
                 } else {
                     if (MsGetChrFly(it->character.id) != 0 || MsGetChrModelID(it->character.id) == 4217) {
-                        pos[1] += it->heightAboveGround;
+                        pos.y += it->heightAboveGround;
                     }
                 }
                 vel = it->f280;
-                if (vel >= 0.0f && (ground = pos[1], pos[0] + vel >= ground)) {
+                if (vel >= 0.0f && (ground = pos.y, pos.x + vel >= ground)) {
                     if (it->h284 > 0) {
                         it->position.v.y = ground;
                         it->age |= 1;
@@ -71,7 +53,7 @@ void EgoTgts_visit_fall(EgoShortVisit *visit)
                         it->f280 = vel * -0.22f;
                         it->position.v.y = ground - vel * t;
                         if (it->h284 > 0) {
-                            call_1ab0(&it->character, &it->rotation.v);
+                            ego_chr_get_yaw16(&it->character, &it->rotation.v);
                             MsSetDamage(g_caster_id, it->character.id, 0);
                         }
                     }
