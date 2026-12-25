@@ -1,33 +1,24 @@
 /* Shared 09145-family color fade task update (212 B). */
+#include "p8_api.h"
+#include "target_shade_pulse.h"
 
-typedef struct {
-    float r0, g0, b0;
-    float r1, g1, b1;
-    int t0, d0, t1, d1, id, d2;
-    unsigned short flags;
-} OvlFade_09145_4508;
-typedef struct { int pad[5]; OvlFade_09145_4508 *arg; } OvlTask_09145_4508;
-
-extern void effect_target_set_shade_color(int, float, float, float, int);
-extern void effect_task_free(OvlTask_09145_4508 *);
-
-void effect_target_shade_pulse_task(OvlTask_09145_4508 *t)
+void effect_target_shade_pulse_task(P8Task *t)
 {
-    OvlFade_09145_4508 *f = t->arg;
+    TargetShadePulse *f = t->arg.work;
 
-    if (f->d0 > 0) {
-        f->d0--;
-    } else if (f->d0 == 0) {
-        effect_target_set_shade_color(f->id, f->r0, f->g0, f->b0, f->t0);
-        f->d0--;
-    } else if (f->d1 > 0) {
-        f->d1--;
-    } else if (f->d1 == 0) {
-        effect_target_set_shade_color(f->id, f->r1, f->g1, f->b1, f->t1);
-        f->d2 = f->t1;
-        f->d1--;
-    } else if (f->d2 > 0) {
-        f->d2--;
+    if (f->shadeFadeDelay > 0) {
+        f->shadeFadeDelay--;
+    } else if (f->shadeFadeDelay == 0) {
+        effect_target_set_shade_color(f->targetIndex, f->shadeR, f->shadeG, f->shadeB, f->shadeFadeFrames);
+        f->shadeFadeDelay--;
+    } else if (f->endFadeDelay > 0) {
+        f->endFadeDelay--;
+    } else if (f->endFadeDelay == 0) {
+        effect_target_set_shade_color(f->targetIndex, f->endR, f->endG, f->endB, f->endFadeFrames);
+        f->endWait = f->endFadeFrames;
+        f->endFadeDelay--;
+    } else if (f->endWait > 0) {
+        f->endWait--;
     } else {
         f->flags |= 0x8000;
         effect_task_free(t);
