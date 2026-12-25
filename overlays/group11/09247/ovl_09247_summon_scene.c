@@ -16,11 +16,17 @@ typedef struct {
 } MeteorRockSlot;
 
 extern struct Oef2Hdr *g_effect_oef2;
-extern void *g_particle_cfg;
+extern EgoPartRes *g_particle_cfg;
 extern int g_caster_id, g_target_count;
 extern float g_caster_ground_y, g_root_pos_vec[4];
-extern u8 g_target_ids[], g_root_pos[], g_ego_unit_scale[], g_root_rot[], g_root_mat[], g_scene_root[], g_effect_root[],
-    g_chr_draw[], g_screen_shake[], g_particle_heap_mgr[];
+extern u8 g_target_ids[];
+extern EgoVec g_root_pos, g_ego_unit_scale;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root, g_effect_root;
+extern EgoChrDrawNode g_chr_draw;
+extern EgoShake g_screen_shake;
+extern struct HeapMgr g_particle_heap_mgr;
 extern EgoStdMat g_scene_mats[3];
 extern EgoNdPart g_meteor_part;
 extern EgoSe g_scene_ses[3];
@@ -39,169 +45,70 @@ extern void meteor_decal_init(void *, EgoVec *, EgoIVec *);
 extern int MsGetSaveChrSummon(int a);
 struct Oef2Hdr;
 
-#include "../../types/Word_09150.h"
-
-#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
-#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
-DEF_CALL1(EgoChrDraw_enable)
-DEF_CALL1(EgoListItm_unlink)
-DEF_CALL2(EgoVec_init)
-DEF_CALL2(EgoIVec_init)
-DEF_CALL2(EgoChr_get_yaw16_thunk)
-DEF_CALL2(EgoShake_init)
-DEF_CALL2(EgoBgVal_init)
-DEF_CALL2(EgoFlash_init)
-
-static __inline__ void start_group(EgoChrs *group, void *parent, int actor, int mode)
+static __inline__ void ego_chrs_init(EgoChrs *group, EgoNode *parent, int actor, int mode)
 {
-    Word_09150 m[4];
-    m[0].p = group;
-    m[1].p = parent;
-    m[2].i = actor;
-    m[3].i = mode;
-    EgoChrs_init(m);
-}
-
-static __inline__ void start_actor(EgoChr *actor, void *parent, int id, u8 flags)
-{
-    struct {
-        EgoChr *actor;
-        void *parent;
-        int id;
-        u8 flags;
-    } m;
-    m.actor = actor;
+    struct { EgoChrs *group; EgoNode *parent; int actor; int mode; } m;
+    m.group = group;
     m.parent = parent;
-    m.id = id;
-    m.flags = flags;
-    EgoChr_init(&m);
+    m.actor = actor;
+    m.mode = mode;
+    EgoChrs_init(&m);
 }
 
-static __inline__ void show_actor(EgoChr *actor, u8 alpha)
+static __inline__ void ego_shake_init(EgoShake *shake, EgoNode *parent)
+{
+    struct { EgoShake *shake; EgoNode *parent; } m;
+    m.shake = shake;
+    m.parent = parent;
+    EgoShake_init(&m);
+}
+
+static __inline__ void ego_lit_part_init(EffectNode *node, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res,
+                                         struct HeapMgr *heap, int index, ModelLight *light)
 {
     struct {
-        EgoChr *actor;
-        u8 alpha;
+        EffectNode *node;
+        EgoNode *parent;
+        EgoStdMat *transform;
+        EgoPartRes *res;
+        struct HeapMgr *heap;
+        int index;
+        ModelLight *light;
     } m;
+    m.node = node;
+    m.parent = parent;
+    m.transform = transform;
+    m.res = res;
+    m.heap = heap;
+    m.index = index;
+    m.light = light;
+    EgoNdPartL_init(&m);
+}
+
+static __inline__ void ego_chr_draw_init(EgoChrDrawNode *node, EgoNode *parent, EgoChr *actor, EgoChrs *group, int alpha)
+{
+    struct { EgoChrDrawNode *node; EgoNode *parent; EgoChr *actor; EgoChrs *group; int alpha; } m;
+    m.node = node;
+    m.parent = parent;
     m.actor = actor;
+    m.group = group;
     m.alpha = alpha;
-    EgoChr_set_draw_situation_thunk(&m);
+    EgoChrDraw_init(&m);
 }
 
-static __inline__ void start_sound(EgoSe *sound, void *parent, void *source, void *target, void *resource, int index)
+static __inline__ void ego_chr_draw_enable(EgoChrDrawNode *node)
 {
-    Word_09150 m[6];
-    m[0].p = sound;
-    m[1].p = parent;
-    m[2].p = source;
-    m[3].p = target;
-    m[4].p = resource;
-    m[5].i = index;
-    EgoSe_init(m);
+    EgoChrDrawNode *m = node;
+    EgoChrDraw_enable(&m);
 }
 
-static __inline__ void play_sound(EgoSe *sound, int delay)
+static __inline__ void ego_chr_play_motion_then_loop(EgoChr *actor, int first, int second)
 {
-    Word_09150 m[2];
-    m[0].p = sound;
-    m[1].i = delay;
-    EgoSe_start_thunk(m);
-}
-
-#define SHARED_FN start_transform
-#define SHARED_S1 EgoStdMat_init
-#include "shared/start_transform_09150.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-
-#define SHARED_FN start_particles
-#define SHARED_S1 EgoNdPart_init
-#include "shared/start_particles_09150.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-
-static __inline__ void start_lit_particles(void *node, void *parent, void *transform, void *resource, void *data,
-                                           int index, ModelLight *light)
-{
-    Word_09150 m[7];
-    m[0].p = node;
-    m[1].p = parent;
-    m[2].p = transform;
-    m[3].p = resource;
-    m[4].p = data;
-    m[5].i = index;
-    m[6].p = light;
-    EgoNdPartL_init(m);
-}
-
-static __inline__ void fade_light(ModelLight *light, int mode, float rate)
-{
-    Word_09150 m[4];
-    m[0].p = light;
-    m[1].i = mode;
-    m[2].f = rate;
-    EgoBgVal_start_fade(m);
-}
-
-static __inline__ void restore_light(ModelLight *light, int mode, float rate, float threshold)
-{
-    Word_09150 m[4];
-    m[0].p = light;
-    m[1].i = mode;
-    m[2].f = rate;
-    m[3].f = threshold;
-    EgoBgVal_start_fade_with_threshold(m);
-}
-
-static __inline__ void start_actor_group(void *node, void *parent, EgoChr *actor, EgoChrs *group, int alpha)
-{
-    Word_09150 m[5];
-    m[0].p = node;
-    m[1].p = parent;
-    m[2].p = actor;
-    m[3].p = group;
-    m[4].i = alpha;
-    EgoChrDraw_init(m);
-}
-
-static __inline__ void set_motion(EgoChr *actor, int first, int second)
-{
-    Word_09150 m[3];
-    m[0].p = actor;
-    m[1].i = first;
-    m[2].i = second;
-    EgoChr_play_motion_then_loop_thunk(m);
-}
-
-static __inline__ void shake(void *node, float a, float b, float c, float d, float e, int mode)
-{
-    Word_09150 m[7];
-    m[0].p = node;
-    m[1].f = a;
-    m[2].f = b;
-    m[3].f = c;
-    m[4].f = d;
-    m[5].f = e;
-    m[6].i = mode;
-    EgoShake_start(m);
-}
-
-static __inline__ void blend_color(ColorTransition *transition, float step, int repetitions)
-{
-    Word_09150 m[3];
-    m[0].p = transition;
-    m[1].f = step;
-    m[2].i = repetitions;
-    EgoFlash_start_fade(m);
-}
-
-static __inline__ void fade_color(ColorTransition *transition, float step, int repetitions)
-{
-    Word_09150 m[3];
-    m[0].p = transition;
-    m[1].f = step;
-    m[2].i = repetitions;
-    EgoFlash_start_fade_and_detach(m);
+    struct { EgoChr *actor; int first; int second; } m;
+    m.actor = actor;
+    m.first = first;
+    m.second = second;
+    EgoChr_play_motion_then_loop_thunk(&m);
 }
 
 static __inline__ void vec3_sub(float *dst, float *a, float *b)
@@ -263,8 +170,8 @@ void meteor_scene_task(EgoTaskCall *update)
            is hoisted ahead of the others in case 22, so its copy lives longest and leaves the register
            to the first impact sound node, as in retail. */
         transform = &g_scene_mats[1];
-        start_group(group, g_scene_root, g_caster_id, 16);
-        start_actor(&g_caster_ego_chr, g_scene_root, g_caster_id, 0);
+        ego_chrs_init(group, &g_scene_root, g_caster_id, 16);
+        ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
         meteor_caster_motion_start(&s->actorMotionTask, &g_caster_ego_chr);
         s->count = 0;
         for (i = 0; i < group->count; i++) {
@@ -284,15 +191,15 @@ void meteor_scene_task(EgoTaskCall *update)
         center = s->center;
         s->center[3] = 1;
         s->center[1] = g_caster_ground_y;
-        call_EgoVec_init(&g_scene_vecs[1], g_scene_root);
+        ego_vec_init(&g_scene_vecs[1], &g_scene_root);
         sceVu0CopyVector(&g_scene_vecs[1].v, center);
         g_scene_vecs[1].v.y -= 0.2f;
-        call_EgoIVec_init(rotation, g_scene_root);
-        call_EgoChr_get_yaw16_thunk(&g_caster_ego_chr, angle);
-        call_EgoShake_init(g_screen_shake, g_effect_root);
-        start_sound(&g_scene_ses[2], g_scene_root, g_root_mat, g_root_pos, g_effect_oef2, 2);
-        play_sound(&g_scene_ses[2], 0);
-        call_EgoBgVal_init(&g_bg_light, g_effect_root);
+        ego_ivec_init(rotation, &g_scene_root);
+        ego_chr_get_yaw16(&g_caster_ego_chr, angle);
+        ego_shake_init(&g_screen_shake, &g_effect_root);
+        ego_se_init(&g_scene_ses[2], &g_scene_root, &g_root_mat, &g_root_pos, g_effect_oef2, 2);
+        ego_se_start(&g_scene_ses[2], 0);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
         g_bg_light.factors[0] = 1;
         g_bg_light.factors[1] = 1;
         g_bg_light.factors[2] = 1;
@@ -301,15 +208,15 @@ void meteor_scene_task(EgoTaskCall *update)
         g_bg_light.color[2] = 0.35f;
         g_bg_light.color[1] = 0.35f;
         g_bg_light.color[3] = 1;
-        fade_light(&g_bg_light, 0, 0.03f);
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
         s->frame = 0;
         s->state++;
         break;
     }
     case 1:
         if (s->frame >= 20) {
-            start_sound(&g_scene_ses[0], g_scene_root, g_root_mat, &g_scene_vecs[1], g_effect_oef2, 0);
-            play_sound(&g_scene_ses[0], 0);
+            ego_se_init(&g_scene_ses[0], &g_scene_root, &g_root_mat, &g_scene_vecs[1], g_effect_oef2, 0);
+            ego_se_start(&g_scene_ses[0], 0);
             s->state = 10;
         }
         break;
@@ -338,18 +245,18 @@ void meteor_scene_task(EgoTaskCall *update)
             s->delay = MsRnd() % 5 + 5;
         break;
     case 20:
-        call_EgoIVec_init(&g_meteor_rot, g_scene_root);
+        ego_ivec_init(&g_meteor_rot, &g_scene_root);
         g_meteor_rot.v.x = 0;
         g_meteor_rot.v.y = s->rotation.v.y - 0x4000;
         g_meteor_rot.v.z = 1820;
-        start_transform(&g_scene_mats[2], g_scene_root, g_root_mat, &g_scene_vecs[1], &g_meteor_rot, g_ego_unit_scale);
-        call_EgoVec_init(&g_scene_vecs[0], g_scene_root);
+        ego_std_mat_init(&g_scene_mats[2], &g_scene_root, &g_root_mat, &g_scene_vecs[1], &g_meteor_rot, &g_ego_unit_scale);
+        ego_vec_init(&g_scene_vecs[0], &g_scene_root);
         g_scene_vecs[0].v.x = 1;
         g_scene_vecs[0].v.y = 1;
         g_scene_vecs[0].v.z = 1;
         g_scene_vecs[0].v.w = 1.25f;
-        start_transform(&g_scene_mats[0], g_scene_root, &g_scene_mats[2], g_root_pos, g_root_rot, &g_scene_vecs[0]);
-        start_particles(&g_meteor_part, g_effect_root, &g_scene_mats[0], g_particle_cfg, g_particle_heap_mgr, 0);
+        ego_std_mat_init(&g_scene_mats[0], &g_scene_root, &g_scene_mats[2], &g_root_pos, &g_root_rot, &g_scene_vecs[0]);
+        ego_part_init(&g_meteor_part, &g_effect_root, &g_scene_mats[0], g_particle_cfg, &g_particle_heap_mgr, 0);
         s->frame = 0;
         s->state++;
         break;
@@ -365,47 +272,47 @@ void meteor_scene_task(EgoTaskCall *update)
         if (s->frame < 40)
             break;
         for (i = 0; i < group->count; i++)
-            show_actor(&group->chrs[i], 255);
+            ego_chr_set_draw_situation(&group->chrs[i], 255);
         rotation = &s->rotation;
         particle = &s->particle;
         effect = s->effect;
         sound = &s->sound;
-        show_actor(&g_caster_ego_chr, 255);
-        start_actor_group(g_chr_draw, g_effect_root, &g_caster_ego_chr, group, 255);
+        ego_chr_set_draw_situation(&g_caster_ego_chr, 255);
+        ego_chr_draw_init(&g_chr_draw, &g_effect_root, &g_caster_ego_chr, group, 255);
         for (i = 0; i < s->count; i++) {
             MsSetDamage(g_caster_id, s->selected[i]->id, 2);
             if (MsGetSaveChrSummon(s->selected[i]->id)) {
-                set_motion(s->selected[i], 24, 25);
+                ego_chr_play_motion_then_loop(s->selected[i], 24, 25);
                 s->selected[i]->i70 = 4;
             } else {
-                set_motion(s->selected[i], 72, 73);
+                ego_chr_play_motion_then_loop(s->selected[i], 72, 73);
                 s->selected[i]->i70 = 5;
             }
         }
-        shake(g_screen_shake, 2, 10, 5, 20, 28, 1);
-        call_EgoVec_init(&g_scene_vecs[2], g_scene_root);
+        ego_shake_start(&g_screen_shake, 2, 10, 5, 20, 28, 1);
+        ego_vec_init(&g_scene_vecs[2], &g_scene_root);
         v_ = &g_scene_ses[1];
         g_scene_vecs[2].v.x = 1;
         g_scene_vecs[2].v.y = 1;
         g_scene_vecs[2].v.z = 1;
         g_scene_vecs[2].v.w = 1;
         transform = &g_scene_mats[1];
-        start_transform(transform, g_scene_root, g_root_mat, &g_scene_vecs[1], rotation, &g_scene_vecs[2]);
-        start_lit_particles(particle, g_effect_root, transform, g_particle_cfg, g_particle_heap_mgr, 1, &g_bg_light);
+        ego_std_mat_init(transform, &g_scene_root, &g_root_mat, &g_scene_vecs[1], rotation, &g_scene_vecs[2]);
+        ego_lit_part_init(particle, &g_effect_root, transform, g_particle_cfg, &g_particle_heap_mgr, 1, &g_bg_light);
         meteor_decal_init(effect, &g_scene_vecs[1], rotation);
-        start_sound(v_, g_scene_root, transform, g_root_pos, g_effect_oef2, 1);
-        play_sound(v_, 0);
-        start_sound(sound, g_scene_root, transform, g_root_pos, g_effect_oef2, 3);
-        play_sound(sound, 0);
+        ego_se_init(v_, &g_scene_root, transform, &g_root_pos, g_effect_oef2, 1);
+        ego_se_start(v_, 0);
+        ego_se_init(sound, &g_scene_root, transform, &g_root_pos, g_effect_oef2, 3);
+        ego_se_start(sound, 0);
         op_oef2_tex_clut_cue_multi(g_effect_oef2, 17, 18, 2);
-        call_EgoFlash_init(flash, g_effect_root);
+        ego_flash_init(flash, &g_effect_root);
         flash->current.r = flash->current.g = flash->current.b = 0;
         flash->current.a = 128;
         flash->target.r = 140;
         flash->target.g = 120;
         flash->target.b = 165;
         flash->target.a = 128;
-        blend_color(flash, 0.125f, 1);
+        ego_flash_start_fade(flash, 0.125f, 1);
         s->frame = 0;
         s->state++;
         break;
@@ -416,7 +323,7 @@ void meteor_scene_task(EgoTaskCall *update)
             flash->target.g = 125;
             flash->target.b = 110;
             flash->target.a = 212;
-            blend_color(flash, 1.f / 30, 1);
+            ego_flash_start_fade(flash, 1.f / 30, 1);
             s->state++;
         }
         /* fall through */
@@ -426,27 +333,27 @@ void meteor_scene_task(EgoTaskCall *update)
             flash->target.g = 120;
             flash->target.b = 64;
             flash->target.a = 0;
-            fade_color(flash, 1.f / 62, 1);
+            ego_flash_start_fade_and_detach(flash, 1.f / 62, 1);
             s->state++;
         }
         break;
     case 25:
         if (s->frame >= 40) {
             g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1;
-            restore_light(&g_bg_light, 0, 0.02f, 1);
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.02f, 1);
             s->state = 10000;
         }
         break;
     case 10000:
         if (!(s->particle.flags & 4))
             break;
-        call_EgoChrDraw_enable(g_chr_draw);
+        ego_chr_draw_enable(&g_chr_draw);
         s->frame = 0;
         s->state++;
         break;
     case 10001:
         if (s->frame >= 3)
-            call_EgoListItm_unlink(update->task);
+            ego_task_unlink(update->task);
         break;
     }
     s->frame++;
