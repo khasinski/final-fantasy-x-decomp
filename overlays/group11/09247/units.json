@@ -117,7 +117,7 @@
       "EgoIVec_detach_thunk": "0x01B0A690",
       "EgoStdMat_free_thunk": "0x01B0B2A0",
       "EgoStdMat_detach_thunk": "0x01B0B348",
-      "func_01B0D3B0": "0x01B0D3B0",
+      "EgoNdPart_init": "0x01B0D3B0",
       "EgoNdPart_stop_thunk": "0x01B0D400",
       "EgoNdPart_free": "0x01B0D508",
       "EgoListItm_unlink": "0x01B0E408"
