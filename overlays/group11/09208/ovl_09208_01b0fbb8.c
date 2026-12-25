@@ -1,5 +1,4 @@
 #include "p6_node.h"
-#include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "ego_api.h"
 #include "ego_init.h"
@@ -9,9 +8,9 @@ extern int g_start_state;
 extern u8 g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
 extern u8 g_ego_visit_mark;
-extern u8 g_root_mat[];
+extern EgoStdMat g_root_mat;
 extern EgoTaskTag g_task_tag;
-extern u8 g_scene_root[];
+extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern u32 g_precam_task_tag_flags;
 extern int g_effect_id;
@@ -19,9 +18,6 @@ extern int g_effect_id;
 
 int thors_hammer_update(void)
 {
-    CtxTick ctx;
-    void *m[4];
-
     if (g_start_state < 4) {
         return 0;
     }
@@ -29,23 +25,10 @@ int thors_hammer_update(void)
     g_PppCurrentHeapMgr = g_particle_heap_mgr;
     ego_sync_camera_and_pause();
 
-    {
-        u32 t = (u8)++g_ego_visit_mark;
-        ctx.node = g_root_mat;
-        ctx.tick = t;
-        EgoStdMat_visit_thunk(&ctx);
-    }
-
-    m[0] = &g_task_tag;
-    EgoTaskTag_run_tasks(m);
-
-    ctx.node = g_scene_root;
-    ctx.tick = g_ego_visit_mark;
-    EgoCtrl_visit(&ctx);
-
-    ctx.node = &g_effect_root;
-    ctx.tick = g_ego_visit_mark;
-    EgoCtrl_visit(&ctx);
+    ego_std_mat_visit(&g_root_mat, (u8)++g_ego_visit_mark);
+    ego_task_tag_run_tasks(&g_task_tag);
+    ego_ctrl_visit(&g_scene_root, g_ego_visit_mark);
+    ego_ctrl_visit(&g_effect_root, g_ego_visit_mark);
 
     {
         u32 empty = g_task_tag.flags & 1;

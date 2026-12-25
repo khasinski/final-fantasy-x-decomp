@@ -1,6 +1,5 @@
 #include "common.h"
-
-#include "ovl_msg_types.h"
+#include "ego_init.h"
 #include "externs.h"
 #include "ovl_resident.h"
 extern u8 g_seed_shot[];
@@ -11,7 +10,7 @@ extern int MsEffectSetMotionAlias(s32, s32);
 extern s32 MsTestCheckMotion(s32);
 extern void seed_cannon_shot_start(void *);
 
-void seed_cannon_scene_task(Arg4 *ctx)
+void seed_cannon_scene_task(EgoTaskCall *ctx)
 {
     switch (g_scene_state) {
     case 0:
@@ -28,10 +27,8 @@ void seed_cannon_scene_task(Arg4 *ctx)
         break;
     case 3:
         if (MsTestCheckMotion(g_caster_id) != 0) {
-            Arg4 arg;
             MsEffectEndMotion(g_caster_id, 0);
-            arg.p00 = ctx->p00;
-            EgoListItm_unlink(&arg);
+            ego_task_unlink(ctx->task);
         }
         break;
     }
