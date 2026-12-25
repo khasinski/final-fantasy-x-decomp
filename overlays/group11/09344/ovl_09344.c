@@ -7,15 +7,16 @@
  *
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "rcef_seq.h"
 
 extern void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
 
 
 extern void rcefGetChrPosOpt(int chr, int a1, float out[4]);
-extern u8 g_particle_prop_ops_tbl[8];
-extern u8 g_particle_heap_mgr[8];
-extern u8 g_effect_oef2_packet[8];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern u8 g_effect_oef2_packet[];
 
 void single_shot_caster_motion_104_wait(W3Task *t);
 void single_shot_caster_motion_105(W3Task *t);
@@ -268,67 +269,13 @@ void single_shot_target_impact_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 0);
-    rcefObjSetMode(o, 16);
-    o->pos[0] = 0;
-    o->pos[1] = -0.1f;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
-    o->scale[0] = 0.06f;
-    o->scale[1] = 0.06f;
-    o->scale[2] = 0.06f;
-    o->scale[3] = 0;
+    rcefObjSetMode(o, RCEF_OBJ_CHR_YAW);
+    rcef_obj_set_pos(o, 0, -0.1f, 0);
+    rcef_obj_set_scale(o, 0.06f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-int rcef_ovl_init(int eff_id)
-{
-    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&g_RcefMainCtx, rcef_seq_stream2_wait_cue_idle);
-    return 0;
-}
-
-int rcef_ovl_fini(void)
-{
-    rcefMainFini(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_set_env(void)
-{
-    rcefMainSetEnv(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_set_env2(void)
-{
-    rcefMainSetEnv2(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_run_after(void)
-{
-    rcefMainProcRunAfter(&g_RcefMainCtx);
-    return 0;
-}
-
-int rcef_ovl_callback14_stub(void)
-{
-    return 0;
-}
-
-int rcef_ovl_callback18_stub(void)
-{
-    return 0;
-}
-
-int rcef_ovl_callback3c_stub(void)
-{
-    return 0;
-}
-
-int rcef_ovl_callback20_stub(void)
-{
-    return 0;
-}
+#define RCEF_FIRST_SEQ rcef_seq_stream2_wait_cue_idle
+#include "rcef_ovl_api.inc.c"
