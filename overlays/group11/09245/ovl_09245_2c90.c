@@ -34,11 +34,11 @@ void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
 
     tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 6);
 
-    ego_vec_init(&a0->pos, (EgoNode *)g_scene_root);
+    ego_vec_init(&a0->pos, &g_scene_root);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
     a0->pos.v.w = 1.0f;
 
-    ego_std_mat_init(&a0->mat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &a0->pos, a2, (EgoVec *)g_ego_unit_scale);
+    ego_std_mat_init(&a0->mat, &g_scene_root, &g_root_mat, &a0->pos, a2, &g_ego_unit_scale);
     set_mat_order(&a0->mat, g_ego_visit_mark);
 
     v0[0] = -4.9f;
