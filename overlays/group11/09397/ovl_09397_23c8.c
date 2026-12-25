@@ -14,7 +14,7 @@
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
-extern int g_targets[];
+extern P8Targets g_targets;
 extern int g_effect_id;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
@@ -47,8 +47,8 @@ int dissolve_death_scene_init(void)
     g_caster_mdc = base + 0x180000;
     g_caster_hsv_palette = base + 0x1C0000;
     g_scene_work = (DissolveDeathWork *)(base + 0x1C6800);
-    g_targets[0] = 0x14;
-    g_targets[1] = 0;
+    g_targets.chr = 0x14;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
     s0 = &g_particle_mgr;

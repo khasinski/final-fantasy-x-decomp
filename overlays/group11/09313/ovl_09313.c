@@ -9,6 +9,7 @@
  * .text: 10 functions (4,000 bytes)
  */
 #include "p8_types.h"
+#include "p8_effects.h"
 #include "mdc_draw.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"
@@ -47,8 +48,8 @@ extern P8PppMgr g_particle_mgr;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 extern u8 g_particle_prop_ops[];
-extern u8 g_screen_fades[];
-extern u8 g_caster_sound_follower[];
+extern P8Fade g_screen_fades[];
+extern P8SoundFollower g_caster_sound_follower;
 extern u8 g_caster_sound_cmds[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
@@ -57,7 +58,7 @@ extern P8PObj D_01B05CB0[3];
 extern P8PObj g_caster_ground_particle;
 extern s8 g_hit_target_indices[];
 extern Spawner9313 g_hit_spawner;
-extern int g_targets[];
+extern P8Targets g_targets;
 
 
 void gatling_gun_shell_draw_init(void);
@@ -84,15 +85,15 @@ int gatling_gun_scene_init(void)
     s0->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
     particle_mgr_init(s0, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.75f, 0x10, 0);
-    effect_screen_fade_gray_start(g_screen_fades + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
+    effect_screen_fade_gray_start(g_screen_fades + 1, 0.75f, 1.0f, 0x10, 0xBD);
     effect_set_map_color_mod(1);
     gatling_gun_shell_draw_init();
     for (i = 0x7F; i >= 0; i--) {
         g_shell_particles[i].active = 0;
     }
     particle_obj_pool_init(base + 0x160000, 0x40);
-    effect_sound_follower_start(g_caster_sound_follower, &g_effect_oef2_data, g_caster_sound_cmds, 1);
-    *(int *)(g_caster_sound_follower + 0x54) = -1;
+    effect_sound_follower_start(&g_caster_sound_follower, &g_effect_oef2_data, g_caster_sound_cmds, 1);
+    g_caster_sound_follower.target = -1;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     t = effect_task_alloc(gatling_gun_packet_reset_task);
     t->group = 1;
@@ -209,7 +210,7 @@ void gatling_gun_wait_end_task(P8Task *a0)
     int i;
 
     if (r1 == 1 && r0 == 1) {
-        for (i = 0; i < g_targets[1]; i++) {
+        for (i = 0; i < g_targets.count; i++) {
             MsEffectEndMotion(effect_target_get_chr_id(i), 0);
         }
         a0->arg.value = 3;
