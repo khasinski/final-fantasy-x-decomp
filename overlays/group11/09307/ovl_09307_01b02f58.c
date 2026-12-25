@@ -31,9 +31,9 @@ extern EgoChr g_caster_ego_chr;
 extern EgoOfsIVec g_caster_ofs_ang;
 extern EgoChrAng g_caster_ang;
 extern EgoBoneMat g_caster_bone_mat;
-extern u8 g_caster_bone_pos[];
-extern u8 g_caster_bone_offset_pos[];
-extern u8 g_caster_bone_neg_z_offset_pos[];
+extern EgoVec g_caster_bone_pos;
+extern EgoVec g_caster_bone_offset_pos;
+extern EgoVec g_caster_bone_neg_z_offset_pos;
 extern EgoVec g_scene_vecs[6];
 extern EgoVec g_target_move_pos;
 extern EgoStdMat g_start_part_mat;
@@ -52,9 +52,9 @@ extern void ego_regurgitate_spit_start(void *);
 extern void EgoRtPos_detach_thunk(void *);
 extern void EgoChr_calc_arc_height_to_pos_thunk(void *);
 
-static __inline__ void call_8de0(void *obj, EgoNode *parent, EgoVec *vec, EgoBoneMat *mat)
+static __inline__ void call_rt_pos_init(EgoVec *obj, EgoNode *parent, EgoVec *vec, EgoBoneMat *mat)
 {
-    struct { void *obj; EgoNode *parent; EgoVec *vec; EgoBoneMat *mat; } m;
+    struct { EgoVec *obj; EgoNode *parent; EgoVec *vec; EgoBoneMat *mat; } m;
     m.obj = obj;
     m.parent = parent;
     m.vec = vec;
@@ -62,9 +62,9 @@ static __inline__ void call_8de0(void *obj, EgoNode *parent, EgoVec *vec, EgoBon
     EgoRtPos_init(&m);
 }
 
-static __inline__ void call_bone_pos_init(void *obj, EgoNode *parent, Chr *chr, int bone)
+static __inline__ void call_bone_pos_init(EgoVec *obj, EgoNode *parent, Chr *chr, int bone)
 {
-    struct { void *obj; EgoNode *parent; Chr *chr; int bone; } m;
+    struct { EgoVec *obj; EgoNode *parent; Chr *chr; int bone; } m;
     m.obj = obj;
     m.parent = parent;
     m.chr = chr;
@@ -72,15 +72,7 @@ static __inline__ void call_bone_pos_init(void *obj, EgoNode *parent, Chr *chr, 
     EgoBonePos_init(&m);
 }
 
-static __inline__ void call_chr_ang_init(EgoChrAng *obj, EgoNode *parent)
-{
-    struct { EgoChrAng *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    EgoChrAng_init(&m);
-}
-
-static __inline__ void call_a2c8(EgoOfsIVec *obj, EgoNode *parent, EgoChrAng *ang)
+static __inline__ void call_ofs_ivec_init(EgoOfsIVec *obj, EgoNode *parent, EgoChrAng *ang)
 {
     struct { EgoOfsIVec *obj; EgoNode *parent; EgoChrAng *ang; } m;
     m.obj = obj;
@@ -89,16 +81,16 @@ static __inline__ void call_a2c8(EgoOfsIVec *obj, EgoNode *parent, EgoChrAng *an
     EgoOfsIVec_init(&m);
 }
 
-static __inline__ void call_target_center(void *tgts, EgoFloat4 *out, void *p7e0)
+static __inline__ void call_target_center(void *tgts, EgoFloat4 *out, void *origin)
 {
-    struct { void *tgts; EgoFloat4 *out; void *p7e0; } m;
+    struct { void *tgts; EgoFloat4 *out; void *origin; } m;
     m.tgts = tgts;
     m.out = out;
-    m.p7e0 = p7e0;
+    m.origin = origin;
     effect_calc_target_group_center(&m);
 }
 
-static __inline__ void call_4f68(EgoChr *chr, EgoFloat4 *vec, float speed)
+static __inline__ void call_chr_start_lerp_offset(EgoChr *chr, EgoFloat4 *vec, float speed)
 {
     struct { EgoChr *chr; EgoFloat4 *vec; float speed; } m;
     m.chr = chr;
@@ -107,9 +99,9 @@ static __inline__ void call_4f68(EgoChr *chr, EgoFloat4 *vec, float speed)
     EgoChr_start_lerp_offset_thunk(&m);
 }
 
-static __inline__ void call_8ed8(void *obj)
+static __inline__ void call_rt_pos_detach(EgoVec *obj)
 {
-    void *m = obj;
+    EgoVec *m = obj;
     EgoRtPos_detach_thunk(&m);
 }
 
@@ -119,41 +111,41 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
 
     switch (work->state) {
     case 0: {
-        EgoBoneMat *p1170 = &g_caster_bone_mat;
-        EgoChrAng *p1130 = &g_caster_ang;
-        u8 *p12d0 = g_caster_bone_pos;
-        EgoOfsIVec *p10a0 = &g_caster_ofs_ang;
-        u8 *p1320 = g_caster_bone_offset_pos;
-        EgoVec *p1490 = &g_scene_vecs[5];
-        u8 *p1360 = g_caster_bone_neg_z_offset_pos;
-        EgoVec *p1400;
+        EgoBoneMat *boneMat = &g_caster_bone_mat;
+        EgoChrAng *casterAng = &g_caster_ang;
+        EgoVec *bonePos = &g_caster_bone_pos;
+        EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
+        EgoVec *boneOffsetPos = &g_caster_bone_offset_pos;
+        EgoVec *boneOffset = &g_scene_vecs[5];
+        EgoVec *boneNegZPos = &g_caster_bone_neg_z_offset_pos;
+        EgoVec *boneNegZOffset;
         float scale;
 
         ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
-        p1400 = &g_scene_vecs[2];
-        ego_bone_mat_init(p1170, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
-        p1170->bone = 0xC;
-        p1170->chr = g_caster_ego_chr.chr;
-        ego_vec_init(p1490, &g_scene_root);
-        p1490->v.x = 0.0f;
-        p1490->v.y = 0.0f;
-        p1490->v.z = 15.0f;
-        p1490->v.w = 1.0f;
-        call_8de0(p1320, &g_scene_root, p1490, p1170);
-        call_bone_pos_init(p12d0, &g_scene_root, MsGetChrHandle(g_caster_id), 0xC);
-        call_chr_ang_init(p1130, &g_scene_root);
-        p1130->chrId = (u8)g_caster_id;
-        call_a2c8(p10a0, &g_scene_root, p1130);
-        p10a0->offset[0] = 0x1555;
-        p10a0->offset[1] = 0;
-        p10a0->offset[2] = 0;
-        ego_vec_init(p1400, &g_scene_root);
-        p1400->v.x = 0.0f;
-        p1400->v.y = 0.0f;
+        boneNegZOffset = &g_scene_vecs[2];
+        ego_bone_mat_init(boneMat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
+        boneMat->bone = 0xC;
+        boneMat->chr = g_caster_ego_chr.chr;
+        ego_vec_init(boneOffset, &g_scene_root);
+        boneOffset->v.x = 0.0f;
+        boneOffset->v.y = 0.0f;
+        boneOffset->v.z = 15.0f;
+        boneOffset->v.w = 1.0f;
+        call_rt_pos_init(boneOffsetPos, &g_scene_root, boneOffset, boneMat);
+        call_bone_pos_init(bonePos, &g_scene_root, MsGetChrHandle(g_caster_id), 0xC);
+        ego_chr_ang_init(casterAng, &g_scene_root);
+        casterAng->chrId = (u8)g_caster_id;
+        call_ofs_ivec_init(ofsAng, &g_scene_root, casterAng);
+        ofsAng->offset[0] = 0x1555;
+        ofsAng->offset[1] = 0;
+        ofsAng->offset[2] = 0;
+        ego_vec_init(boneNegZOffset, &g_scene_root);
+        boneNegZOffset->v.x = 0.0f;
+        boneNegZOffset->v.y = 0.0f;
         scale = Ch_GetDataScale(g_caster_ego_chr.chr);
-        p1400->v.z = -15.0f / scale;
-        p1400->v.w = 1.0f;
-        call_8de0(p1360, &g_scene_root, p1400, p1170);
+        boneNegZOffset->v.z = -15.0f / scale;
+        boneNegZOffset->v.w = 1.0f;
+        call_rt_pos_init(boneNegZPos, &g_scene_root, boneNegZOffset, boneMat);
         ego_regurgitate_spit_start(g_spit_task);
         work->state = 10;
     }
@@ -174,7 +166,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
         v.z = z;
         v.x = z;
         v.y = m0.out;
-        call_4f68(m0.chr, &v, 0.02f);
+        call_chr_start_lerp_offset(m0.chr, &v, 0.02f);
         work->ticks = 0;
         work->state++;
     }
@@ -182,23 +174,23 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
 
     case 11:
         if (work->ticks >= 5) {
-            EgoVec *p13A0 = &g_scene_vecs[0];
-            EgoStdMat *p1580 = &g_start_part_mat;
-            EgoNdPart *p1C10 = &g_start_part;
-            u8 *p12D0 = g_caster_bone_pos;
-            EgoOfsIVec *p10A0 = &g_caster_ofs_ang;
+            EgoVec *startScale = &g_scene_vecs[0];
+            EgoStdMat *startMat = &g_start_part_mat;
+            EgoNdPart *startPart = &g_start_part;
+            EgoVec *bonePos = &g_caster_bone_pos;
+            EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
 
-            ego_vec_init(p13A0, &g_scene_root);
-            p13A0->v.x = 1.0f;
-            p13A0->v.y = 1.0f;
-            p13A0->v.z = 1.0f;
-            p13A0->v.w = 0.05f;
-            ego_std_mat_init(p1580, &g_scene_root, &g_root_mat, (EgoVec *)p12D0, &p10A0->rotation, p13A0);
-            p1580->order = 1;
-            ego_part_init(p1C10, &g_effect_root, p1580, g_particle_cfg, &g_particle_heap_mgr, 3);
-            ego_se_init(&g_scene_ses[0], &g_scene_root, p1580, &g_root_pos, g_effect_oef2, 0);
+            ego_vec_init(startScale, &g_scene_root);
+            startScale->v.x = 1.0f;
+            startScale->v.y = 1.0f;
+            startScale->v.z = 1.0f;
+            startScale->v.w = 0.05f;
+            ego_std_mat_init(startMat, &g_scene_root, &g_root_mat, bonePos, &ofsAng->rotation, startScale);
+            startMat->order = 1;
+            ego_part_init(startPart, &g_effect_root, startMat, g_particle_cfg, &g_particle_heap_mgr, 3);
+            ego_se_init(&g_scene_ses[0], &g_scene_root, startMat, &g_root_pos, g_effect_oef2, 0);
             ego_se_start(&g_scene_ses[0], 0);
-            ego_se_init(&g_scene_ses[1], &g_scene_root, p1580, &g_root_pos, g_effect_oef2, 1);
+            ego_se_init(&g_scene_ses[1], &g_scene_root, startMat, &g_root_pos, g_effect_oef2, 1);
             ego_se_start(&g_scene_ses[1], 0);
             work->ticks = 0;
             work->state++;
@@ -214,19 +206,19 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
 
     case 60:
         if (work->ticks >= 20) {
-            EgoVec *p13D0 = &g_scene_vecs[1];
-            EgoStdMat *p1820 = &g_target_and_spit_part_mats[0];
-            EgoNdPart *p1D10 = &g_target_part;
-            u8 *p1360 = g_caster_bone_neg_z_offset_pos;
+            EgoVec *targetScale = &g_scene_vecs[1];
+            EgoStdMat *targetMat = &g_target_and_spit_part_mats[0];
+            EgoNdPart *targetPart = &g_target_part;
+            EgoVec *boneNegZPos = &g_caster_bone_neg_z_offset_pos;
 
-            ego_vec_init(p13D0, &g_scene_root);
-            p13D0->v.x = 1.0f;
-            p13D0->v.y = 1.0f;
-            p13D0->v.z = 1.0f;
-            p13D0->v.w = 1.0f;
-            ego_std_mat_init(p1820, &g_scene_root, &g_root_mat, (EgoVec *)p1360, &g_root_rot, p13D0);
-            p1820->order = 1;
-            ego_part_init(p1D10, &g_effect_root, p1820, g_particle_cfg, &g_particle_heap_mgr, 0);
+            ego_vec_init(targetScale, &g_scene_root);
+            targetScale->v.x = 1.0f;
+            targetScale->v.y = 1.0f;
+            targetScale->v.z = 1.0f;
+            targetScale->v.w = 1.0f;
+            ego_std_mat_init(targetMat, &g_scene_root, &g_root_mat, boneNegZPos, &g_root_rot, targetScale);
+            targetMat->order = 1;
+            ego_part_init(targetPart, &g_effect_root, targetMat, g_particle_cfg, &g_particle_heap_mgr, 0);
             work->ticks = 0;
             work->state++;
         }
@@ -234,22 +226,22 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
 
     case 61:
         if (work->ticks >= 45) {
-            EgoVec *p1430 = &g_scene_vecs[3];
-            EgoStdMat *p1970 = &g_target_and_spit_part_mats[1];
-            EgoNdPart *p1E10 = &g_spit_part;
-            u8 *p12D0 = g_caster_bone_pos;
-            EgoOfsIVec *p10A0 = &g_caster_ofs_ang;
+            EgoVec *spitScale = &g_scene_vecs[3];
+            EgoStdMat *spitMat = &g_target_and_spit_part_mats[1];
+            EgoNdPart *spitPart = &g_spit_part;
+            EgoVec *bonePos = &g_caster_bone_pos;
+            EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
 
-            ego_vec_init(p1430, &g_scene_root);
-            p1430->v.x = 1.0f;
-            p1430->v.y = 1.0f;
-            p1430->v.z = 1.0f;
-            p1430->v.w = 0.12f;
-            ego_std_mat_init(p1970, &g_scene_root, &g_root_mat, (EgoVec *)p12D0, &p10A0->rotation, p1430);
-            p1970->order = 1;
-            ego_part_init(p1E10, &g_effect_root, p1970, g_particle_cfg, &g_particle_heap_mgr, 1);
+            ego_vec_init(spitScale, &g_scene_root);
+            spitScale->v.x = 1.0f;
+            spitScale->v.y = 1.0f;
+            spitScale->v.z = 1.0f;
+            spitScale->v.w = 0.12f;
+            ego_std_mat_init(spitMat, &g_scene_root, &g_root_mat, bonePos, &ofsAng->rotation, spitScale);
+            spitMat->order = 1;
+            ego_part_init(spitPart, &g_effect_root, spitMat, g_particle_cfg, &g_particle_heap_mgr, 1);
             g_target_and_spit_part_mats[0].n0 = &g_target_move_pos;
-            call_8ed8(g_caster_bone_neg_z_offset_pos);
+            call_rt_pos_detach(&g_caster_bone_neg_z_offset_pos);
             work->ticks = 0;
             work->state++;
         }
