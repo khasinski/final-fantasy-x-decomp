@@ -9,19 +9,9 @@
 #include "scene.h"
 
 #include "ovl_resident.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
 #include "scene_scripts.h"
-
-static inline void copy_q(void *dst, const void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
-static inline void copy_q2(void *dst, const void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
@@ -92,8 +82,8 @@ void bahamut_summon_script_task(P8Task *a0)
 
     ret = run_scene_scripts();
     if (ret == 0) {
-        copy_q(&w->summonerMtx.r[3].q, &w->summonerPos.q);
-        copy_q(&w->casterMtx.r[3].q, &w->casterPos.q);
+        copy_vec(&w->summonerMtx.r[3].q, &w->summonerPos.q);
+        copy_vec(&w->casterMtx.r[3].q, &w->casterPos.q);
         effect_motion_seq_update(&g_summoner_motion_seq);
         effect_motion_seq_update(&g_caster_motion_seq);
         bahamut_summon_back_color_lerp_step(&w->backColorCur);
@@ -121,21 +111,21 @@ void bahamut_summon_work_init(void)
     float rot[4];
 
     effect_target_get_pos(0, pos, 0);
-    copy_q(&w->originPos.q, pos);
+    copy_vec(&w->originPos.q, pos);
     rot[0] = 0.0f;
     rot[1] = effect_target_get_yaw(0);
     rot[2] = 0.0f;
     rot[3] = 0.0f;
-    copy_q2(&w->summonerRot.q, rot);
-    copy_q(&w->summonerPos.q, pos);
+    copy_vec(&w->summonerRot.q, rot);
+    copy_vec(&w->summonerPos.q, pos);
     effect_target_set_org_mtx(0, &w->summonerMtx);
     effect_target_make_scale_rot_mtx(0, &w->summonerMtx, rot);
-    copy_q(&w->summonerMtx.r[3].q, &w->summonerPos.q);
-    copy_q(&w->casterRot.q, rot);
-    copy_q(&w->casterPos.q, pos);
+    copy_vec(&w->summonerMtx.r[3].q, &w->summonerPos.q);
+    copy_vec(&w->casterRot.q, rot);
+    copy_vec(&w->casterPos.q, pos);
     effect_target_set_org_mtx(-1, &w->casterMtx);
     effect_target_make_scale_rot_mtx(-1, &w->casterMtx, rot);
-    copy_q(&w->casterMtx.r[3].q, &w->casterPos.q);
+    copy_vec(&w->casterMtx.r[3].q, &w->casterPos.q);
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
     w->baseYaw = rot[1];
@@ -164,7 +154,7 @@ void bahamut_summon_camera_init(void)
     obj->useTransform = 1;
     sceVu0UnitMatrix(obj);
     sceVu0RotMatrixY(obj, obj, w->baseYaw);
-    copy_q(&obj->transform.q[3], &w->summonerPos.q);
+    copy_vec(&obj->transform.q[3], &w->summonerPos.q);
 }
 
 void bahamut_summon_scene_cleanup(void)
@@ -185,8 +175,8 @@ void bahamut_summon_back_color_lerp_start(void *a0, s32 a1)
     BahamutSummonWork *w = g_scene_work;
     s32 *f = &w->backColorCur.s.r;
 
-    copy_q2(&w->backColorStart, f);
-    copy_q2(&w->backColorEnd, a0);
+    copy_vec(&w->backColorStart, f);
+    copy_vec(&w->backColorEnd, a0);
     f[0x34 / 4] = a1;
     f[0x30 / 4] = a1;
 }
