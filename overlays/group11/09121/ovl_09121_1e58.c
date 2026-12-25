@@ -4,17 +4,16 @@
 #include "ego_targets_init.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
-
+#include "ego_init.h"
 #include "ovl_resident.h"
-extern void EgoTaskTag_init(void *msg);
-extern void EgoCtrl_init(void *msg);
+
 extern void fire_burst_start(void *);
 
 extern void *g_packet_buf_start;
 extern u8 g_packet_buf[];
-extern u8 g_task_tag[];
-extern u8 g_scene_root[];
-extern u8 g_effect_root[];
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern void *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern T6_PrOps g_particle_prop_ops;
@@ -23,24 +22,17 @@ extern u8 g_ovl_buf[];
 extern u8 g_scene_task[];
 
 int fire_uw_init(int id) {
-    void *m0[4];
-    void *m16;
     HeapCfg *p;
 
     ego_targets_init_battle(id);
 
     g_packet_buf_start = g_packet_buf;
-    m16 = g_task_tag;
-    EgoTaskTag_init(&m16);
+    ego_task_tag_init(&g_task_tag);
 
-    m0[0] = g_scene_root;
-    m0[1] = 0;
-    EgoCtrl_init(m0);
-    g_scene_root[27] = 1;
+    ego_ctrl_init(&g_scene_root, 0);
+    g_scene_root.b1B = 1;
 
-    m0[0] = g_effect_root;
-    m0[1] = 0;
-    EgoCtrl_init(m0);
+    ego_ctrl_init(&g_effect_root, 0);
 
     op_oef2_set2(g_effect_oef2);
     p = P8ParticleConfig(g_effect_oef2, 1);
