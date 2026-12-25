@@ -6,8 +6,6 @@ extern EgoVec g_ego_unit_scale;
 extern EgoStdMat g_root_mat;
 extern u8 g_ego_visit_mark;
 
-extern void func_01B0B2D8(void *);
-
 #include "externs.h"
 #include "ffx/oef2.h"
 #include "init_model_emitter.h"
@@ -20,13 +18,6 @@ typedef struct {
     u8 pad80[0x60];
     EgoStdMat mat;
 } GroundOmd_09247;
-
-static __inline__ void set_mat_order(EgoStdMat *obj, u8 order) {
-    struct { EgoStdMat *obj; u8 pad; u8 order; } m;
-    m.obj = obj;
-    m.order = order;
-    func_01B0B2D8(&m);
-}
 
 void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
     float mat[16];
@@ -41,7 +32,7 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
     a0->pos.v.w = 1.0f;
 
     ego_std_mat_init(&a0->mat, &g_scene_root, &g_root_mat, &a0->pos, a2, &g_ego_unit_scale);
-    set_mat_order(&a0->mat, g_ego_visit_mark);
+    ego_std_mat_visit(&a0->mat, g_ego_visit_mark);
 
     v0[0] = -8.0f;
     v0[1] = 0.0f;
