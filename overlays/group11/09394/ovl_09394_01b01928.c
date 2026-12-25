@@ -1,11 +1,9 @@
-#include "scene.h"
 #include "oef_texture.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
 typedef unsigned long u64;
 
-extern Metamorphosis2Work *g_scene_work;
 extern Oef2Hdr g_effect_oef2_data;
 
 void metamorphosis2_uv_shell_task(P8Task *a0)

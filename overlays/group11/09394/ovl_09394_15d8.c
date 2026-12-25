@@ -8,31 +8,18 @@
 #include "p8_types.h"
 #include "p8_api.h"
 #include "ovl_resident.h"
-
-typedef struct {
-    u8 pad000[0x980];
-    int w980;
-    float f984;
-    int w988;
-    int w98C;
-    u8 sub990[0x2A0];
-    u8 subC30[0x28C];
-    int wEBC;
-} Obj9394;
+#include "externs.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern u8 *g_shape_packet_ptr;
 extern int g_effect_id;
-extern P8PppMgr g_particle_mgr;
 extern void *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 extern int g_caster_motion_seq_done;
-extern Obj9394 *g_scene_work;
-extern u8 *g_caster_mdc;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
 
@@ -53,7 +40,7 @@ int metamorphosis2_scene_init(void)
     g_ppp_packet_buf = s1 + 0x40000;
     g_shape_packet_buf = s1 + 0x140000;
     g_caster_mdc = s1 + 0x190000;
-    g_scene_work = (Obj9394 *)(s1 + 0x210000);
+    g_scene_work = (Metamorphosis2Work *)(s1 + 0x210000);
     s0 = &g_particle_mgr;
     s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
@@ -66,7 +53,7 @@ int metamorphosis2_scene_init(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    effect_light_mgr_init(g_scene_work->subC30);
+    effect_light_mgr_init(&g_scene_work->lightMgr);
     animated_particle_pool_init(s1 + 0x1D0000, 0x800);
 
     task = effect_task_alloc(metamorphosis2_particles_task);
@@ -78,7 +65,7 @@ int metamorphosis2_scene_init(void)
 
 void metamorphosis2_script_task(P8Task *a0)
 {
-    Obj9394 *s1 = g_scene_work;
+    Metamorphosis2Work *s1 = g_scene_work;
     int s0;
     int v1;
 
@@ -87,7 +74,7 @@ void metamorphosis2_script_task(P8Task *a0)
     s0 = effect_script_run(&g_scene_script);
     v1 = effect_motion_seq_update(&g_caster_motion_seq);
     if (s0 == 1 && v1 == 1) {
-        s1->wEBC = 1;
+        s1->done = 1;
         metamorphosis2_cleanup();
         effect_task_free(a0);
     }
@@ -95,29 +82,29 @@ void metamorphosis2_script_task(P8Task *a0)
 
 void metamorphosis2_particles_task(P8Task *task)
 {
-    Obj9394 *s0 = g_scene_work;
+    Metamorphosis2Work *s0 = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->wEBC == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->done == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }
 
 void metamorphosis2_work_init(void)
 {
-    Obj9394 *s0 = g_scene_work;
+    Metamorphosis2Work *s0 = g_scene_work;
 
     effect_set_party_visible(0);
     s0->w980 = 0;
-    s0->f984 = effect_target_get_yaw(-1);
+    s0->casterYaw = effect_target_get_yaw(-1);
     s0->w988 = 0;
     s0->w98C = 0;
-    effect_target_get_pos(-1, s0->sub990, 3);
-    s0->wEBC = 0;
+    effect_target_get_pos(-1, &s0->casterPos, 3);
+    s0->done = 0;
     g_caster_motion_seq_done = 1;
 }
 
 void metamorphosis2_cleanup(void)
 {
-    effect_light_mgr_restore(g_scene_work->subC30);
+    effect_light_mgr_restore(&g_scene_work->lightMgr);
     effect_set_party_visible(1);
 }
