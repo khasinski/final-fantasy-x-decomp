@@ -4,8 +4,9 @@
 
 extern void effect_apply_damage(int, int);
 
-void effect_apply_damage_all(void)
+void effect_apply_damage_all(P8PObj *obj)
 {
+    (void)obj;
     effect_apply_damage(-5, 0);
 }
 

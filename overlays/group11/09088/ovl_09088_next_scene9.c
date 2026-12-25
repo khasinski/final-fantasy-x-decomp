@@ -7,13 +7,14 @@ void *particle_mgr_get_resource(SceneResource *r, int i)
     return &r->records[i];
 }
 
-int *particle_mgr_get_shape_anim(SceneResource *r, int i)
+struct ShapeAnimation **particle_mgr_get_shape_anim(SceneResource *r, int i)
 {
     return &r->values[i];
 }
 
-void effect_apply_damage_all(void)
+void effect_apply_damage_all(P8PObj *obj)
 {
+    (void)obj;
     effect_apply_damage(-5, 0);
 }
 

@@ -15,8 +15,8 @@ extern void *g_shape_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern void *g_particle_heap_buf;
 
-extern void shape_draw_work_reset_packet(void);
-extern void drain_beam_particles_task(void);
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void drain_beam_particles_task(P8Task *);
 extern void drain_beam_flight_task(P8Task *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(void *);

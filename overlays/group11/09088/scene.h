@@ -62,10 +62,12 @@ typedef struct {
     u16 flags;
 } SoundSequence;
 
+struct ShapeAnimation;
+
 typedef struct {
     u8 pad00[0x10];
     u8 (*records)[32];
-    int *values;
+    struct ShapeAnimation **values;
 } SceneResource;
 
 typedef int (*SceneCallback)(void);

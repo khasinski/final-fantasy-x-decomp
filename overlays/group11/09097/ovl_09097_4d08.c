@@ -11,10 +11,11 @@ extern s32 g_animated_particle_pool_size;
 extern s32 g_active_particle_count;
 extern ShapeDrawParams g_shape_draw_work;
 
+struct P8Task;
 void effect_copy_screen_camera_mtx(Mtx44 m1, Mtx44 m2);
 void *op_shape_draw(void *p, ShapeDrawParams *ctx);
 
-void animated_particle_pool_update(void)
+void animated_particle_pool_update(struct P8Task *task)
 {
     Mtx44 mtx0;
     Mtx44 mtx1;
@@ -25,6 +26,8 @@ void animated_particle_pool_update(void)
     ShapeDrawParams *ctx;
     s32 i;
     s32 active;
+
+    (void)task;
 
     if (Sg_GetPause() != 0) {
         return;
