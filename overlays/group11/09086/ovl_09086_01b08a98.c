@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
 #include "blur_node.h"
-#include "ovl_qword.h"
+#include "ffx/types.h"
 
 typedef union {
     unsigned long ul;
@@ -128,7 +128,7 @@ void EgdBlur2_visit(BlurVisit *arg0) {
         t1[3].f[0] = 1.0f;
 
         {
-            ((Qword *)&t1[4])->q = ((Qword *)col)->q;
+            ((Qword *)&t1[4])->ul128 = ((Qword *)col)->ul128;
         }
         t1[6].w[0] = xyoff_i[0];
         t1[6].w[1] = xyoff_i[1];
