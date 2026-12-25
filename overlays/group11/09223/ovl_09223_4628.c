@@ -1,26 +1,9 @@
 #include "common.h"
-#include "ego_init.h"
-
-extern EgoStdMat g_root_mat;
-extern EgoTaskTag g_task_tag;
-extern EgoNode g_scene_root;
-extern EgoVec g_seed_scale;
-extern EgoIVec g_seed_rot;
+#include "scene.h"
+#include "externs.h"
 
 extern void seed_burst_seed_task(EgoTaskCall *);
 extern void EgoVecThrow_init(void *);
-
-typedef struct {
-    EgoTask task;        /* 0x000 */
-    float elapsed;       /* 0x018 */
-    s16 state;           /* 0x01C */
-    s16 isFinal;         /* 0x01E */
-    u8 pad020[0x30];
-    EgoVec pos;          /* 0x050 (v at 0x070) */
-    EgoStdMat mat;       /* 0x080 */
-    u8 throwNode[0x40];  /* 0x1D0 */
-    EgoFloat4 targetPos; /* 0x210 */
-} SeedBurstSeed;
 
 static __inline__ void ego_vec_throw_init(void *obj, EgoVec *pos, void *target, float speed, float accel, s32 flags)
 {
