@@ -296,7 +296,7 @@
     "functions": 6,
     "src": "ovl_09250_more_math0.c",
     "syms": {
-      "D_01B02BD0": "0x01B02BD0",
+      "g_look_at_up": "0x01B02BD0",
       "mtx_copy_z_axis": "0x01B01A08",
       "vec3_random_unit": "0x01B01A10",
       "mtx_make_scale_uniform": "0x01B01AE0",
