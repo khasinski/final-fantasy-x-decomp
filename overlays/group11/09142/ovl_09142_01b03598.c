@@ -2,6 +2,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "debug_pad.h"
 #include "externs.h"
 #include "ovl_globals.h"
 extern u16 g_debug_pad_prev_up;
@@ -30,21 +31,21 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
     g_debug_pad_prev_up &= buttons;
     g_debug_pad_trig = g_debug_pad_prev_up;
 
-    if (g_debug_pad_trig & 0x40) {
+    if (g_debug_pad_trig & OP_PAD_CROSS) {
         g_debug_move_mode++;
-        if (g_debug_move_mode >= 3) {
-            g_debug_move_mode = 0;
+        if (g_debug_move_mode >= DEBUG_MOVE_COUNT) {
+            g_debug_move_mode = DEBUG_MOVE_WORLD;
         }
-        if (g_debug_move_mode == 0) {
+        if (g_debug_move_mode == DEBUG_MOVE_WORLD) {
             printf(g_msg_world_move);
-        } else if (g_debug_move_mode == 1) {
+        } else if (g_debug_move_mode == DEBUG_MOVE_VIEW) {
             printf(g_msg_view_move);
-        } else if (g_debug_move_mode == 2) {
+        } else if (g_debug_move_mode == DEBUG_MOVE_LOCK) {
             printf(g_msg_lock_move);
         }
     }
 
-    if (g_debug_pad_trig & 0x10) {
+    if (g_debug_pad_trig & OP_PAD_TRIANGLE) {
         if (pos != 0) {
             printf(g_msg_pos, (double)pos[0], (double)pos[1], (double)pos[2], (double)pos[3]);
         }
@@ -56,12 +57,12 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
         }
     }
 
-    if (g_debug_pad_held & 8) {
+    if (g_debug_pad_held & OP_PAD_R1) {
         step = 0.100000002f;
     }
 
-    if (g_debug_move_mode < 2) {
-        if (g_debug_pad_trig & 4) {
+    if (g_debug_move_mode < DEBUG_MOVE_LOCK) {
+        if (g_debug_pad_trig & OP_PAD_L1) {
             if (pos != 0) {
                 float z = 0.0f;
                 pos[2] = z;
@@ -75,11 +76,11 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
             }
         }
 
-        if (rot != 0 && (g_debug_pad_held & 0x80)) {
+        if (rot != 0 && (g_debug_pad_held & OP_PAD_SQUARE)) {
             *(u_long128 *)dr = 0;
-            if (g_debug_pad_held & 0x8000) {
+            if (g_debug_pad_held & OP_PAD_LEFT) {
                 dr[1] = (int)((float)dr[1] - step * 32768.0f * 0.015625f);
-            } else if (g_debug_pad_held & 0x2000) {
+            } else if (g_debug_pad_held & OP_PAD_RIGHT) {
                 dr[1] = (int)((float)dr[1] + step * 32768.0f * 0.015625f);
             }
             if (rot != 0) {
@@ -87,9 +88,9 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
             }
 
             *(u_long128 *)ds = 0;
-            if (g_debug_pad_held & 0x1000) {
+            if (g_debug_pad_held & OP_PAD_UP) {
                 ds[1] = (float)((double)ds[1] + (double)step * 0.0010000000000000002);
-            } else if (g_debug_pad_held & 0x4000) {
+            } else if (g_debug_pad_held & OP_PAD_DOWN) {
                 ds[1] = (float)((double)ds[1] - (double)step * 0.0010000000000000002);
             }
             if (scale != 0) {
@@ -99,26 +100,26 @@ void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
             }
         } else {
             *(u_long128 *)dp = 0;
-            if (g_debug_pad_held & 0x8000) {
+            if (g_debug_pad_held & OP_PAD_LEFT) {
                 dp[0] -= step;
-            } else if (g_debug_pad_held & 0x2000) {
+            } else if (g_debug_pad_held & OP_PAD_RIGHT) {
                 dp[0] += step;
             }
-            if (g_debug_pad_held & 0x20) {
-                if (g_debug_pad_held & 0x1000) {
+            if (g_debug_pad_held & OP_PAD_CIRCLE) {
+                if (g_debug_pad_held & OP_PAD_UP) {
                     dp[1] -= step;
-                } else if (g_debug_pad_held & 0x4000) {
+                } else if (g_debug_pad_held & OP_PAD_DOWN) {
                     dp[1] += step;
                 }
             } else {
-                if (g_debug_pad_held & 0x1000) {
+                if (g_debug_pad_held & OP_PAD_UP) {
                     dp[2] += step;
-                } else if (g_debug_pad_held & 0x4000) {
+                } else if (g_debug_pad_held & OP_PAD_DOWN) {
                     dp[2] -= step;
                 }
             }
             if (dp[0] != 0.0f || dp[1] != 0.0f || dp[2] != 0.0f) {
-                if (g_debug_move_mode != 0) {
+                if (g_debug_move_mode != DEBUG_MOVE_WORLD) {
                     dp[3] = 0.0f;
                     sceVu0InversMatrix(mtx, g_pppCameraMatrix);
                     sceVu0ApplyMatrix(dp, mtx, dp);
