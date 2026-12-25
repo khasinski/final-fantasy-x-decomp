@@ -38,12 +38,12 @@ static __inline__ void get_targets(u8 **slot, int id, int *count)
     *slot = MsGetTargetLinkList(id, count);
 }
 
-static __inline__ void init_resources(u8 **work, int id, void **middle, u8 *arena, int *id_slot, void **end)
+static __inline__ void init_resources(u8 **work, int id, void **middle, u8 *arena, int *id_slot, void **end, void **oef, u8 *oef_data)
 {
     *work = arena;
     *middle = arena + 0x80000;
     *end = arena + 0x100000;
-    *(void *volatile *)&g_effect_oef2 = g_effect_oef2_data;
+    *oef = oef_data;
     *id_slot = id;
 }
 
@@ -53,7 +53,8 @@ int scan_ovl_init(int id)
     int flags[4] __attribute__((aligned(16)));
     int i;
 
-    init_resources(&g_particle_heap_buf, id, &g_ppp_packet_buf, g_work_mem, &g_effect_id, &g_unused_work_block);
+    init_resources(&g_particle_heap_buf, id, &g_ppp_packet_buf, g_work_mem, &g_effect_id, &g_unused_work_block,
+                   &g_effect_oef2, g_effect_oef2_data);
     op_oef2_set2((char *)g_effect_oef2_data);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     load_se(&g_sound_cue_0, g_effect_oef2, 0);
