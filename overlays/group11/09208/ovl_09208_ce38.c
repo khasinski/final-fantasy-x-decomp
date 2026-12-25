@@ -22,10 +22,6 @@ typedef struct {
 extern int MsGetChrModelID(int);
 extern void ego_task_start_with_arg(void *, EgoChr *);
 extern void EgoTgts_init_special_center(void *);
-extern void func_01B11220(void *);
-extern void func_01B11820(void *);
-extern void func_01B11FF0(void *);
-extern void func_01B125C0(void *);
 
 extern int g_caster_id;
 extern EgoVec g_root_pos;
@@ -57,36 +53,12 @@ static __inline__ void call_tgts_init(TargetGroup *group, EgoNode *parent, int s
     EgoTgts_init_special_center(&m);
 }
 
-static __inline__ void call_chr_138d8(EgoChr *chr, s32 motion)
+static __inline__ void call_chr_play_motion(EgoChr *chr, s32 motion)
 {
     struct { EgoChr *chr; s32 motion; } m;
     m.chr = chr;
     m.motion = motion;
     EgoChr_play_motion_thunk(&m);
-}
-
-static __inline__ void call_blur_detach(BlurNode *blur)
-{
-    BlurNode *m = blur;
-    func_01B125C0(&m);
-}
-
-static __inline__ void call_blur_free(BlurNode *blur)
-{
-    BlurNode *m = blur;
-    func_01B11FF0(&m);
-}
-
-static __inline__ void call_cam_detach(EgoCam *cam)
-{
-    EgoCam *m = cam;
-    func_01B11820(&m);
-}
-
-static __inline__ void call_cam_free(EgoCam *cam)
-{
-    EgoCam *m = cam;
-    func_01B11220(&m);
 }
 
 void thors_hammer_camera_task(EgoTaskCall *call)
@@ -129,7 +101,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         ego_ivec_init(casterRot, &g_precam_scene_root);
         ego_chr_get_yaw16(caster, &casterRot->v);
         ego_std_mat_init(casterMat, &g_precam_scene_root, &g_root_mat, casterPos, casterRot, &g_ego_unit_scale);
-        call_chr_138d8(caster, 0xB8);
+        call_chr_play_motion(caster, 0xB8);
         call_tgts_init(group, &g_precam_scene_root, g_caster_id, 0, 0);
 
         p = MsGetBattleList(0x10, &count);
@@ -482,10 +454,10 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     case 701:
         break;
     case 10000:
-        call_blur_detach(blur);
-        call_blur_free(blur);
-        call_cam_detach(camera);
-        call_cam_free(camera);
+        ego_blur_detach(blur);
+        ego_blur_free(blur);
+        ego_cam_detach(camera);
+        ego_cam_free(camera);
         ego_task_unlink(call->task);
         break;
     }

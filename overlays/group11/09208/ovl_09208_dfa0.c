@@ -68,25 +68,6 @@ extern EgoPartRes *g_particle_cfg;
 extern s32 MsGetSummonerNum(s32);
 
 extern void thors_hammer_arcs_start(void *, void *, void *, void *, void *, void *);
-extern void func_01B13830(void *);
-extern void func_01B13DD8(void *);
-extern void func_01B13EE0(void *);
-extern void func_01B19000(void *);
-extern void func_01B190A8(void *);
-
-static __inline__ void call_bone_pos(EgoChr *obj, s32 bone, float *pos)
-{
-    struct { EgoChr *obj; s32 bone; float *pos; } m;
-    m.obj = obj;
-    m.bone = bone;
-    m.pos = pos;
-    func_01B13830(&m);
-}
-
-static __inline__ void call_190a8(EgoStdMat *p) { EgoStdMat *m = p; func_01B190A8(&m); }
-static __inline__ void call_19000(EgoStdMat *p) { EgoStdMat *m = p; func_01B19000(&m); }
-static __inline__ void call_13ee0(EgoChr *p) { EgoChr *m = p; func_01B13EE0(&m); }
-static __inline__ void call_13dd8(EgoChr *p) { EgoChr *m = p; func_01B13DD8(&m); }
 
 void thors_hammer_scene_task(EgoTaskCall *arg)
 {
@@ -240,7 +221,7 @@ dispatch:
             particleScale->v.z = 1.0f;
             particleScale->v.w = 0.05f;
             ego_vec_init(node91a0, &g_scene_root);
-            call_bone_pos(chr8ea0, g_caster_part_bone_2, &node91a0->v.x);
+            ego_chr_get_bone_pos(chr8ea0, g_caster_part_bone_2, &node91a0->v);
             node91a0->v.w = 1.0f;
             ego_std_mat_init(particleTransform4, &g_scene_root, &g_root_mat, node91a0, rotation, particleScale);
             ego_part_init(particleObject4, &g_effect_root, particleTransform4, g_particle_cfg, &g_particle_heap_mgr, 8);
@@ -251,7 +232,7 @@ dispatch:
     case 13:
         if (object->stateFrames >= 54) {
             ego_vec_init(vectorNode1, &g_scene_root);
-            call_bone_pos(chr8ea0, g_caster_part_bone_1, &vectorNode1->v.x);
+            ego_chr_get_bone_pos(chr8ea0, g_caster_part_bone_1, &vectorNode1->v);
             vectorNode1->v.w = 1.0f;
             ego_std_mat_init(particleTransform3, &g_scene_root, &g_root_mat, vectorNode1, rotation, particleScale);
             ego_part_init(particleObject3, &g_effect_root, particleTransform3, g_particle_cfg, &g_particle_heap_mgr, 8);
@@ -444,8 +425,8 @@ dispatch:
         if (positionEffect0->tracker.flags & 1) {
             ego_part_free(particleObject4);
             ego_part_stop(particleObject4);
-            call_190a8(particleTransform4);
-            call_19000(particleTransform4);
+            ego_std_mat_detach(particleTransform4);
+            ego_std_mat_free(particleTransform4);
             object->state = 60;
             goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -582,8 +563,8 @@ dispatch:
         g_hits_task.state = 10000;
         g_arcs_task.state = 10000;
         g_camera_task.state = 10000;
-        call_13ee0(sceneCharacter);
-        call_13dd8(sceneCharacter);
+        ego_chr_detach(sceneCharacter);
+        ego_chr_restore(sceneCharacter);
         ego_task_unlink(arg->task);
         break;
     }
