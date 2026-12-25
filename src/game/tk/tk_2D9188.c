@@ -105,17 +105,18 @@ int TkCopyIopModuleArgs(char *dst, const char *src)
 
 /* Module: sound driver wrappers (calls into the 0x25xxxx sound library; handle = bit31 flag + 31 bit id) */
 
+/* One IOP module to load, see TkSg_IOPInit. */
 typedef struct {
-    s8 b0;
-    s8 b1;
-    s8 b2;
-    s8 b3;
-    s8 b4;
-    s8 b5;
+    s8 debugOnly;               /* skipped unless ffx_debugmode is set */
+    s8 unused1;
+    s8 hostRoot;                /* on the host: in the root directory, not in that of the project */
+    s8 fromHost;                /* may be loaded from the host */
+    s8 hdd;                     /* 0 no part of the hard disk drivers, 1 if it fails the others are skipped too */
+    s8 retries;                 /* negative: try until it is loaded */
     u8 pad6[2];
     char *name;
     char *arg;
-} IopModEntry; /* DEBT(NAME): 16-byte IOP module entry */
+} IopModEntry;
 
 extern char g_TkIopCdDemoDirPath[];
 extern char g_TkIopCdRootDirPath[];
@@ -195,19 +196,19 @@ void TkSg_IOPInit(void)
 
     for (i = 0; i < cnt; i++) {
         IopModEntry *m = &mods[i];
-        int retry = m->b5;
+        int retry = m->retries;
         int arglen;
         char *argp;
         int r;
 
-        if (ffx_debugmode == 0 && m->b0 != 0) {
+        if (ffx_debugmode == 0 && m->debugOnly != 0) {
             continue;
         }
-        if (m->b4 > 0 && hdd_ok == 0) {
+        if (m->hdd > 0 && hdd_ok == 0) {
             continue;
         }
-        if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || g_FFXPcFlag != 0) {
-                if (m->b2 != 0 && g_TkIopModHostRootFlag != 0) {
+        if ((m->fromHost != 0 && g_TkIopModFromHostFlag != 0) || g_FFXPcFlag != 0) {
+                if (m->hostRoot != 0 && g_TkIopModHostRootFlag != 0) {
                     sprintf(buf, g_TkIopIrxHostPathFmt, m->name);
                 } else {
                     sprintf(buf, g_TkIopIrxHostProjPathFmt, m->name);
@@ -236,11 +237,11 @@ void TkSg_IOPInit(void)
                         retry--;
                     }
                     if (retry == 0) {
-                        if (m->b4 == 1) {
+                        if (m->hdd == 1) {
                             hdd_ok = 0;
                             hdd_flag = 0;
                         }
-                        if (m->b4 != 0) {
+                        if (m->hdd != 0) {
                             hdd_flag = 0;
                         }
                         break;

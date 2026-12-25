@@ -142,13 +142,12 @@ void Sg_MemSetCurrentAddr(void *a)
     }
 }
 
-/* DEBT(TYPE): global type guessed from the access width only */
+/* Both flags are only written: 0 or 1 by the program, Sg_MemSetFast also takes a value from a script. */
 void Sg_MemSetCheck(u8 v)
 {
     g_SgMemCheck = v;
 }
 
-/* DEBT(TYPE): global type guessed from the access width only */
 void Sg_MemSetFast(int v)
 {
     g_SgMemFast = v;
