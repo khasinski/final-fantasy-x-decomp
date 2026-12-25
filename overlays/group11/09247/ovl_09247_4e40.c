@@ -11,6 +11,30 @@ void EgoChrDraw_free(void **a)
     (void)a;
 }
 
+static __inline__ void ego_chrs_detach(EgoChrs *group)
+{
+    void *m = group;
+    EgoChrs_detach(&m);
+}
+
+static __inline__ void ego_chrs_cleanup(EgoChrs *group)
+{
+    void *m = group;
+    EgoChrs_cleanup(&m);
+}
+
+static __inline__ void ego_chr_draw_detach(EgoChrDrawNode *node)
+{
+    void *m = node;
+    EgoChrDraw_detach(&m);
+}
+
+static __inline__ void ego_chr_draw_free(EgoChrDrawNode *node)
+{
+    void *m = node;
+    EgoChrDraw_free(&m);
+}
+
 void EgoChrDraw_visit(EgoShortVisit *a)
 {
     EgoNode *o = a->cur;
@@ -33,23 +57,12 @@ void EgoChrDraw_visit(EgoShortVisit *a)
         EgoChrDrawNode *obj = (EgoChrDrawNode *)a->cur;
         Ch_DrawMainSituation(obj->situation);
         if (obj->flags & 1) {
-            void *t0 = obj->caster;
-            void *t1;
-            void *t2;
-            void *t3;
-            void *t4;
-            void *t5;
-            EgoChr_detach_thunk(&t0);
-            t1 = obj->caster;
-            EgoChr_restore_thunk(&t1);
-            t2 = obj->group;
-            EgoChrs_detach(&t2);
-            t3 = obj->group;
-            EgoChrs_cleanup(&t3);
-            t4 = obj;
-            EgoChrDraw_detach(&t4);
-            t5 = obj;
-            EgoChrDraw_free(&t5);
+            ego_chr_detach(obj->caster);
+            ego_chr_restore(obj->caster);
+            ego_chrs_detach(obj->group);
+            ego_chrs_cleanup(obj->group);
+            ego_chr_draw_detach(obj);
+            ego_chr_draw_free(obj);
         }
     }
 }
