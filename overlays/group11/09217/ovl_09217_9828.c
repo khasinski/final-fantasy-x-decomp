@@ -132,8 +132,6 @@ static __inline__ void ego_th_cst_init(EgoThCst *cst, EgoNode *parent, EgoThTgt 
 void ego_breath_scene_task(EgoTaskCall *ctx)
 {
     BreathSceneWork *obj = ctx->context;
-    register u8 *hv1_a __asm__("$3"); /* DEBT(REG): keep $v1 for split 0x01B00000 base in case 21 */
-    register u8 *ha1 __asm__("$5"); /* DEBT(REG): keep $a1 for split 0x01B10000 base in case 21 */
 
     switch (obj->state) {
     case 0:
@@ -221,71 +219,45 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         break;
 
     case 21: {
-        s32 cnt;
-        u8 *flag;
         s32 j;
+        EgoTgts *list;
+        u8 *flag;
+        BreathStrandParam *strandParam;
+
         if (obj->timer >= 15) {
             obj->state = 30;
             break;
         }
-        {
-            u8 *hv0;
-            EgoTgts *l0;
-            hv1_a = (u8 *)0x01B00000;
-            hv0 = (u8 *)0x01B00000;
-            __asm__ volatile("" : "+r"(hv1_a), "+r"(hv0)); /* DEBT(ORDER): keep lui v1/v0 before addiu 31520/1776 */
-            l0 = (EgoTgts *)(hv1_a + 0x7B20);
-            flag = hv0 + 0x06F0;
-            cnt = l0->count;
-        }
-        j = 0;
-        if (cnt > 0) {
-            float f20;
-            EgoNdPart *part;
-            ha1 = (u8 *)0x01B10000;
-            f20 = 1.0f;
-            __asm__("" : "+r"(ha1)); /* DEBT(ORDER): keep lui a1,0x1b1 before 1.0f mtc1 */
-            part = (EgoNdPart *)(ha1 - 0x7250);
-            __asm__("" : : "r"(j)); /* DEBT(ORDER): keep move s4,zero in blez delay slot */
-            do {
-                if (*flag == 0) {
-                    struct { EgoThCst *cst; u32 out; } m0;
-                    m0.cst = &g_breath_paths[j];
-                    EgoThCst_get_flag_800(&m0);
-                    if (m0.out != 0) {
-                        EgoVec *hitScale = &g_hit_part_scales[j];
-                        EgoStdMat *hitMat = &g_hit_part_mats[j];
-                        EgoChrPos2 *targetPos = &g_target_positions[j];
-                        ego_vec_init(hitScale, &g_scene_root);
-                        hitScale->v.x = f20;
-                        hitScale->v.y = f20;
-                        hitScale->v.z = f20;
-                        hitScale->v.w = 1.3f;
-                        ego_std_mat_init(hitMat, &g_scene_root, &g_root_mat, &targetPos->base, &g_root_rot, hitScale);
-                        hitMat->order = 1;
-                        ego_part_init(part, &g_effect_root, hitMat, g_particle_cfg, &g_particle_heap_mgr, 1);
-                        MsSetDamage(g_effect_id, targetPos->chr->id, 0);
-                        *flag = 1;
-                        cnt = g_target_group.count;
-                    } else {
-                        cnt = g_target_group.count;
-                    }
+        list = &g_target_group;
+        strandParam = &D_01B006A0;
+        flag = D_01B006F0;
+        for (j = 0; j < list->count; flag++, j++) {
+            if (*flag == 0) {
+                struct { EgoThCst *cst; u32 out; } m0;
+                m0.cst = &g_breath_paths[j];
+                EgoThCst_get_flag_800(&m0);
+                if (m0.out != 0) {
+                    EgoVec *hitScale = &g_hit_part_scales[j];
+                    EgoStdMat *hitMat = &g_hit_part_mats[j];
+                    EgoNdPart *part = &D_01B08DB0[j];
+                    EgoChrPos2 *targetPos = &g_target_positions[j];
+                    ego_vec_init(hitScale, &g_scene_root);
+                    hitScale->v.x = 1.0f;
+                    hitScale->v.y = 1.0f;
+                    hitScale->v.z = 1.0f;
+                    hitScale->v.w = 1.3f;
+                    ego_std_mat_init(hitMat, &g_scene_root, &g_root_mat, &targetPos->base, &g_root_rot, hitScale);
+                    hitMat->order = 1;
+                    ego_part_init(part, &g_effect_root, hitMat, g_particle_cfg, &g_particle_heap_mgr, 1);
+                    MsSetDamage(g_effect_id, targetPos->chr->id, 0);
+                    *flag = 1;
                 }
-                flag++;
-                part++;
-            } while (++j < cnt);
+            }
         }
-        {
-            u8 *hv0 = (u8 *)0x01B00000;
-            BreathStrandParam *strandParam;
-            __asm__("" : "+r"(hv0)); /* DEBT(ORDER): keep lui v0 before 0.8f mtc1 */
-            strandParam = (BreathStrandParam *)(hv0 + 0x06A0);
-            if (strandParam->f24 < 0.8f) {
-                float v = strandParam->f24 * 1.2f;
-                strandParam->f24 = v;
-                if (v > 0.8f) {
-                    strandParam->f24 = 0.8f;
-                }
+        if (strandParam->f24 < 0.8f) {
+            strandParam->f24 *= 1.2f;
+            if (strandParam->f24 > 0.8f) {
+                strandParam->f24 = 0.8f;
             }
         }
         break;

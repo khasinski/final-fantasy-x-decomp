@@ -117,6 +117,7 @@
     "syms": {
       "g_effect_oef2": "0x01B00690",
       "D_01B006A0": "0x01B006A0",
+      "D_01B006F0": "0x01B006F0",
       "g_effect_id": "0x01B006F4",
       "g_caster_id": "0x01B006F8",
       "g_root_rot": "0x01B00880",
@@ -135,6 +136,7 @@
       "g_origin_part_mat": "0x01B082D0",
       "g_hit_part_mats": "0x01B086C0",
       "g_origin_part": "0x01B08AB0",
+      "D_01B08DB0": "0x01B08DB0",
       "g_breath_ses": "0x01B090B0",
       "g_particle_heap_mgr": "0x01B15B78",
       "g_particle_cfg": "0x01B15BA4",
