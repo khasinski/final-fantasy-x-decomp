@@ -5,6 +5,8 @@
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_effects.h"
+#include "p8_api.h"
+#include "p8_math.h"
 #include "externs.h"
 
 extern unsigned char g_ovl_buf[];
@@ -12,7 +14,6 @@ extern unsigned char g_particle_prop_ops[];
 extern unsigned char g_caster_sound_cmds[];
 extern unsigned char g_target_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void effect_apply_damage_all(P8PObj *);
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_midpoint_particle;
 extern P8SoundFollower g_caster_sound_follower;
@@ -24,15 +25,6 @@ extern unsigned char g_ovl_res[];
 
 extern void sceVu0InterVectorXYZ(P8Vec *, P8Vec *, P8Vec *, float);
 extern void sonic_wings_main_task(P8Task *);
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
-extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 int sonic_wings_scene_init(void) {
     P8Vec ang;
@@ -67,15 +59,7 @@ int sonic_wings_scene_init(void) {
     obj--;
     particle_mgr_start(mgr, obj, 2, 0.06f, 48, 2, effect_apply_damage_all);
     effect_target_get_pos(0, &obj->trans, 1);
-    {
-        float a1 = ang.v.x + 3.1415927f;
-        if (a1 > 3.1415927f) {
-            a1 -= 6.2831855f;
-        } else if (a1 < -3.1415927f) {
-            a1 += 6.2831855f;
-        }
-        obj->rot.v.x = a1;
-    }
+    obj->rot.v.x = wrapped_angle(ang.v.x + 3.1415927f);
     obj->rot.v.y = ang.v.y;
     obj->offset.v.z = -10.0f;
     slot = p + 0x180040;
@@ -86,12 +70,7 @@ int sonic_wings_scene_init(void) {
     particle_mgr_start(mgr, obj, 0, 0.04f, 48, 0, 0);
     effect_target_get_pos(0, &obj->trans, 3);
     obj->rot.v.x = 1.5707964f;
-    a = ang.v.y + 3.1415927f;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
+    a = wrapped_angle(ang.v.y + 3.1415927f);
     obj->rot.v.y = a;
     obj->trans.v.y -= 12.0f;
     obj->offset.v.y = -15.0f;
