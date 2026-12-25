@@ -9,8 +9,8 @@
     "functions": 9,
     "discovered_code_bytes": 1044,
     "syms": {
-      "D_01B059A0": "0x01B059A0",
-      "D_01B059B0": "0x01B059B0"
+      "g_look_dir_up": "0x01B059A0",
+      "g_look_at_up": "0x01B059B0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -28,8 +28,8 @@
     "functions": 9,
     "discovered_code_bytes": 272,
     "syms": {
-      "D_01B059A0": "0x01B059A0",
-      "D_01B059B0": "0x01B059B0"
+      "g_look_dir_up": "0x01B059A0",
+      "g_look_at_up": "0x01B059B0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -47,8 +47,8 @@
     "functions": 3,
     "discovered_code_bytes": 636,
     "syms": {
-      "D_01B059A0": "0x01B059A0",
-      "D_01B059B0": "0x01B059B0"
+      "g_look_dir_up": "0x01B059A0",
+      "g_look_at_up": "0x01B059B0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
