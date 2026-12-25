@@ -1,15 +1,16 @@
 #ifndef OVL_09138_EXTERNS_H
 #define OVL_09138_EXTERNS_H
 
+#include "ego_objects.h"
+
 /* Shared extern declarations for overlay container 09138. */
 extern unsigned char g_target_ids;
-extern unsigned char g_root_mat[];
-extern unsigned char g_scene_root[];
-extern unsigned char g_effect_root[];
-extern unsigned char g_target_ang[];
-extern unsigned char g_particle_heap_mgr[];
-extern void func_01B07760(void *);
-extern void func_01B09ED0(void *);
-extern void func_01B0C030(void *);
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoIVec g_target_ang;
+extern struct HeapMgr g_particle_heap_mgr;
+extern ModelLight g_bg_light;
+extern EgoPartRes *g_particle_cfg;
 
 #endif /* OVL_09138_EXTERNS_H */
