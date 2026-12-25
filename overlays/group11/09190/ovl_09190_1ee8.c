@@ -16,11 +16,8 @@ extern u8 g_bolt_path_params[];
 extern ParticlePathTiming g_bolt_hit_path_params;
 extern int g_bolt_hit_count;
 extern int g_damage_motion_kinds[4];
-extern u8 g_effect_root[];
 
-extern void EgoIVec_init(void *);
 extern void EgoThTgt_init_with_aux(void *);
-extern void EgoThCst_init(void *);
 extern void EgoThCst_get_flag_2000(HolyPathQuery *);
 extern void KeVu0CopyVecXYZ(void *, void *);
 extern void MsEffectEndMotion(int, int);
@@ -62,7 +59,7 @@ void holy_bolt_task(EgoTaskCall *task)
 
                 msg.args[0] = target;
                 msg.args[1] = pa98;
-                msg.args[2] = g_target_pos;
+                msg.args[2] = &g_target_pos;
                 msg.args[3] = 0;
                 EgoThTgt_init_with_aux(msg.args);
 
@@ -128,9 +125,9 @@ void holy_bolt_task(EgoTaskCall *task)
                         float r = frnd();
                         args.p00 = transform;
                         a->p04 = pa98;
-                        a->p08 = g_root_mat;
+                        a->p08 = &g_root_mat;
                         args.p0C = hitPosition;
-                        a->p10 = g_root_rot;
+                        a->p10 = &g_root_rot;
                         args.p14 = scale;
                         scale->v.w = (r - 0.99f) * 0.2f + 1.0f;
                         EgoStdMat_init(a);
@@ -139,10 +136,10 @@ void holy_bolt_task(EgoTaskCall *task)
                     transform->order = 1;
 
                     args.p00 = particle;
-                    *(volatile void **)&a->p04 = g_effect_root;
+                    *(volatile void **)&a->p04 = &g_effect_root;
                     args.p08 = transform;
                     args.p0C = g_particle_cfg;
-                    *(volatile void **)&a->p10 = g_particle_heap_mgr;
+                    *(volatile void **)&a->p10 = &g_particle_heap_mgr;
                     *(volatile void **)&a->p14 = (void *)2;
                     EgoNdPart_init(a);
 
