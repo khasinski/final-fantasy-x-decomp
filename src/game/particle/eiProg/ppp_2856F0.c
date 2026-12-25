@@ -648,8 +648,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
             }
             p = (OmdPrimH *)(ent + i);
             for (; i > 0; i--, ent++) {
-                /* DEBT(ORDER): the three u coordinates are read again into a, b, c after their first use (the
-                 * original has the raw loads plus register copies; with one read 19 off) */
+                /* DEBT(ORDER): a is set inside the expression, after st[0][0] is read; as a statement of its own 2 off */
                 buf->f[0] = ent->st[2][0] - ent->st[1][0];
                 buf->f[4] = ent->st[0][0] - (a = ent->st[2][0]);
                 b = ent->st[1][0];
