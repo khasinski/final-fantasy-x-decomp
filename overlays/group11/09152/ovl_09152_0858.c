@@ -3,14 +3,13 @@
  * particle frame 10. The map is not dimmed, unlike in Cura (09154) and Curaga (09156). The effect ends when all
  * particles are finished. */
 #include "p8_particle_setup.h"
-#include "ovl_msg_types.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern void particle_apply_damage(P8PObj *);
 extern u8 g_target_sound_cmds[];
-extern OvlHdr g_ovl_hdr;
+extern P8Targets g_ovl_hdr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;

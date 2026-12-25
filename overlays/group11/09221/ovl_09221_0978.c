@@ -4,7 +4,6 @@
  * task waits for motion and particles to end. */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-#include "ovl_msg_types.h"
 #include "p8_api.h"
 /* 09221 effect initializer (652 B). */
 
@@ -13,7 +12,7 @@ extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern OvlHdr g_ovl_hdr;
+extern P8Targets g_ovl_hdr;
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_target_particles[];
 extern P8PppMgr g_ovl_mgr;
