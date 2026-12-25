@@ -2,6 +2,7 @@
  * units above the character's position. The sound belongs to the first part. The effect ends when both parts are
  * finished. */
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -11,14 +12,6 @@ extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];
-
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_poll_particles_and_terminate(P8Task *);
 
 int entrust_scene_init(void)
 {

@@ -4,13 +4,9 @@
 
 extern P8Motion g_caster_motion_seq;
 
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_target_set_motion_speed(int, int);
 extern void threaten_target_shake_step(void);
-extern void effect_apply_damage(int, int);
 extern void threaten_target_draw_blue_aura(void);
 extern void threaten_target_restore_tex(void);
-extern void effect_task_terminate_after_delay(P8Task *);
 
 void threaten_uw_main_task(P8Task *t)
 {

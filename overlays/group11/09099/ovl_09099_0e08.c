@@ -1,5 +1,6 @@
 #include "p8_motion.h"
 #include "p8_effects.h"
+#include "p8_math.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -18,20 +19,7 @@ extern const P8MotCmd g_move_motion_cmds[];
 extern P8SoundFollower g_target_sound_follower;
 extern u8 g_flee_sound_cmds[];
 
-extern int effect_target_get_model_id(int);
-extern float effect_target_get_yaw(int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_apply_damage(int, int);
-extern void effect_task_free(P8Task *);
-extern void effect_target_set_transparent(int, int, float);
-extern float float_table_sample_smooth(float, void *, int, int);
-extern float angle_table_sample_smooth(float, void *, int, int);
-extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
-extern void effect_target_set_pos(int, void *);
 
 void bribe_flee_task(P8Task *task);
 
@@ -108,7 +96,7 @@ void bribe_flee_task(P8Task *task)
     }
 
     if (g_flee_frames_left == 10) {
-        effect_target_set_transparent(0, 10, 0.0f);
+        effect_target_set_transparent(0, 0.0f, 10);
     }
 
     t = g_flee_path_param + 0.1f;
@@ -119,12 +107,7 @@ void bribe_flee_task(P8Task *task)
     pos[3] = 1.0f;
 
     if (g_flee_straight == 0) {
-        float ang = 4.712389f - angle_table_sample_smooth(t, &g_flee_path[0][3], 6, 4);
-        if (ang > 3.1415927f) {
-            ang -= 6.2831855f;
-        } else if (ang < -3.1415927f) {
-            ang += 6.2831855f;
-        }
+        float ang = wrapped_angle(4.712389f - angle_table_sample_smooth(t, &g_flee_path[0][3], 6, 4));
         MsSetChrDirF(effect_target_get_chr_id(0), ang);
     }
     effect_target_set_pos(0, pos);

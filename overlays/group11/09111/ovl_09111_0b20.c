@@ -14,14 +14,8 @@ extern P8PObj g_bribe_particle;
 extern u8 g_particle_sound_seq[];
 extern u8 g_particle_sound_cmds[];
 
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void bribe_attach_caster_bone_cb(P8PObj *);
-extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_0da0(void);
-extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, void *);
-extern void effect_task_terminate_after_delay(P8Task *);
 
 void bribe_main_task(P8Task *task)
 {

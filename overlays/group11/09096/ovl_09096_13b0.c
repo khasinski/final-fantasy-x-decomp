@@ -15,12 +15,7 @@ extern P8SoundFollower g_target_sound_follower;
 extern u8 g_sound_oef2_data[];
 extern u8 g_work_mem[];
 
-extern int effect_get_caster_chr_id(void);
 extern void threaten_target_apply_tex_and_mdc(void);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void voice_start_task(P8Task *);
 extern void threaten_main_task(P8Task *);
 

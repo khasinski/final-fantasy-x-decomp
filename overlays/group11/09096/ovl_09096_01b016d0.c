@@ -4,16 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void *effect_target_get_handle(int);
-struct Chr;
-extern void effect_target_get_root_mtx(int, void *);
-extern void effect_target_get_root_light_mtx(int, void *);
-extern void effect_get_light_color_mtx(void *);
 extern void mesh_draw_height_band(void *, void *, void *, void *, void *, void *, float, float);
-extern void effect_target_set_pos(int, void *);
-extern float effect_target_get_yaw(int);
-extern float bezier_eval_quad(float, float, float, float);
-extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void threaten_target_apply_tex_and_mdc(void)
 {

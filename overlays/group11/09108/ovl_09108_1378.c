@@ -9,18 +9,13 @@
 extern int g_target_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
-extern u8 g_target_base_pos[];
+extern float g_target_base_pos[];
 extern P8SoundFollower g_target_sound_follower;
 extern void *g_target_mdc;
 extern u8 g_sound_oef2_data[];
 extern u8 g_work_mem[];
 
-extern void effect_target_get_pos(int, void *, int);
 extern void threaten_target_apply_tex_and_mdc(void);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void threaten_uw_main_task(P8Task *);
 
 int threaten_uw_scene_init(void)

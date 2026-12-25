@@ -16,14 +16,6 @@ extern int g_target_motion_seq_done;
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_move_motion_cmds[];
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern float effect_target_get_width(int);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern float vec3_distance(void *, void *);
-extern void effect_chr_path_start(P8CharacterPath *, int, void *, float, float, float, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void bribe_main_task(P8Task *);
 
 int bribe_uw_scene_init(void)
