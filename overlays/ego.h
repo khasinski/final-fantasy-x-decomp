@@ -5,7 +5,7 @@
 
 struct EgoIter;
 struct EgoShortVisit;
-struct P5Msg;
+struct EgoChrOriginVisit;
 struct EgoTaskMsg;
 struct EgoListItm;
 struct EgoTaskTag;
@@ -15,7 +15,7 @@ struct EgoTaskTag;
 typedef union EgoMethod {
     void (*visit)(struct EgoIter *);
     void (*visitShort)(struct EgoShortVisit *);
-    void (*visitOrigin)(struct P5Msg *);
+    void (*visitOrigin)(struct EgoChrOriginVisit *);
     void (*unlink)(struct EgoListItm **);
     void (*run)(struct EgoTaskMsg *);
     void (*runTasks)(struct EgoTaskTag **);
