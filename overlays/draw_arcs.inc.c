@@ -132,24 +132,16 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
 #else
         OVL_PUT_ARC(arc, buf, eff_sin_t, vertex_count);
 #endif
-#ifdef ARC_MARKERS
-        {
-            /* DEBT(REG): The empty timing marker func_002B37A0 preserves $a0 across
-             * the call in the original, so the compiler skips $a0 for this comparison. */
-            register int below __asm__("$5") = vertex_count < 32;
-            if (!below) {
-                func_002B37A8();
-                FLUSH_ARCS(1);
-                func_002B37B0();
-                vertex_count = 0;
-            }
-        }
-#else
         if (vertex_count >= 32) {
+#ifdef ARC_MARKERS
+            func_002B37A8();
+#endif
             FLUSH_ARCS(1);
+#ifdef ARC_MARKERS
+            func_002B37B0();
+#endif
             vertex_count = 0;
         }
-#endif
     }
     if (vertex_count) {
 #ifdef ARC_MARKERS
