@@ -35,15 +35,6 @@ extern EgoPartRes *g_particle_cfg;
 
 extern float Ch_GetDataScale(Chr *chr);
 extern void op_et_bindeff_off(Chr *chr);
-extern void EgoChr_set_hide_thunk(void *);
-
-static __inline__ void call_chr_set_hide(EgoChr *chr, int hide)
-{
-    struct { EgoChr *chr; int hide; } m;
-    m.chr = chr;
-    m.hide = hide;
-    EgoChr_set_hide_thunk(&m);
-}
 
 static __inline__ void call_std_mat_init_n0_first(EgoStdMat *mat, EgoNode *parent, EgoStdMat *parentMat,
                                                   EgoVec *position, EgoIVec *rotation, EgoVec *scale)
@@ -83,40 +74,40 @@ void ego_effect_scene_task(EgoTaskCall *task)
         /* fallthrough */
     case 10:
         {
-            EgoVec *pC70 = &g_caster_vecs[2];
-            EgoVec *pC10 = &g_caster_vecs[0];
-            EgoVec *pC40 = &g_caster_vecs[1];
+            EgoVec *groundPos = &g_caster_vecs[2];
+            EgoVec *movePos = &g_caster_vecs[0];
+            EgoVec *moveScale = &g_caster_vecs[1];
 
             ego_chr_init(caster_ego_chr, &g_scene_root, g_caster_id, 0);
 
-            ego_vec_init(pC70, &g_scene_root);
-            ego_chr_get_ground_pos(caster_ego_chr, &pC70->v);
-            pC70->v.w = 1.0f;
+            ego_vec_init(groundPos, &g_scene_root);
+            ego_chr_get_ground_pos(caster_ego_chr, &groundPos->v);
+            groundPos->v.w = 1.0f;
 
             ego_ivec_init(caster_rot, &g_scene_root);
             ego_chr_get_yaw16(caster_ego_chr, &caster_rot->v);
 
             call_std_mat_init_n0_first(caster_mat, &g_scene_root, &g_root_mat,
-                                       pC70, caster_rot, &g_ego_unit_scale);
+                                       groundPos, caster_rot, &g_ego_unit_scale);
             ego_std_mat_visit(caster_mat, g_ego_visit_mark);
 
             {
-                EgoStdMat *pF40 = &g_caster_move_mat;
-                ego_vec_init(pC10, &g_scene_root);
-                pC10->v.x = 0.0f;
-                pC10->v.y = 0.0f;
-                pC10->v.z = 0.0f;
-                pC10->v.w = 1.0f;
+                EgoStdMat *moveMat = &g_caster_move_mat;
+                ego_vec_init(movePos, &g_scene_root);
+                movePos->v.x = 0.0f;
+                movePos->v.y = 0.0f;
+                movePos->v.z = 0.0f;
+                movePos->v.w = 1.0f;
 
-                ego_vec_init(pC40, &g_scene_root);
-                pC40->v.x = 1.0f;
-                pC40->v.y = 1.0f;
-                pC40->v.z = 1.0f;
-                pC40->v.w = Ch_GetDataScale(MsGetChrHandle(g_caster_id)) * 0.001f;
+                ego_vec_init(moveScale, &g_scene_root);
+                moveScale->v.x = 1.0f;
+                moveScale->v.y = 1.0f;
+                moveScale->v.z = 1.0f;
+                moveScale->v.w = Ch_GetDataScale(MsGetChrHandle(g_caster_id)) * 0.001f;
 
-                ego_std_mat_init(pF40, &g_scene_root, caster_mat,
-                                 pC10, &g_root_rot, pC40);
-                ego_chr_set_org_mtx(caster_ego_chr, pF40);
+                ego_std_mat_init(moveMat, &g_scene_root, caster_mat,
+                                 movePos, &g_root_rot, moveScale);
+                ego_chr_set_org_mtx(caster_ego_chr, moveMat);
             }
 
             MsEffectSetMotion(g_caster_id, 0x98);
@@ -129,26 +120,26 @@ void ego_effect_scene_task(EgoTaskCall *task)
             break;
         }
         {
-            EgoVec *pBB0 = &g_part_vecs[0];
-            EgoVec *pBE0 = &g_part_vecs[1];
-            EgoNdPart *p1090 = &g_caster_part;
+            EgoVec *partPos = &g_part_vecs[0];
+            EgoVec *partScale = &g_part_vecs[1];
+            EgoNdPart *casterPart = &g_caster_part;
 
-            ego_vec_init(pBB0, &g_scene_root);
-            ego_chr_get_bone_pos(caster_ego_chr, 0, &pBB0->v);
-            pBB0->v.w = 1.0f;
-            pBB0->v.y -= 0.2f;
+            ego_vec_init(partPos, &g_scene_root);
+            ego_chr_get_bone_pos(caster_ego_chr, 0, &partPos->v);
+            partPos->v.w = 1.0f;
+            partPos->v.y -= 0.2f;
 
-            ego_vec_init(pBE0, &g_scene_root);
-            pBE0->v.x = 1.0f;
-            pBE0->v.y = 1.0f;
-            pBE0->v.z = 1.0f;
-            pBE0->v.w = 1.0f;
+            ego_vec_init(partScale, &g_scene_root);
+            partScale->v.x = 1.0f;
+            partScale->v.y = 1.0f;
+            partScale->v.z = 1.0f;
+            partScale->v.w = 1.0f;
 
             ego_std_mat_init(&g_scene_mats[0], &g_scene_root, &g_root_mat,
-                             pBB0, &g_root_rot, pBE0);
+                             partPos, &g_root_rot, partScale);
             g_scene_mats[0].order = 1;
 
-            ego_part_init(p1090, &g_effect_root, &g_scene_mats[0],
+            ego_part_init(casterPart, &g_effect_root, &g_scene_mats[0],
                           g_particle_cfg, &g_particle_heap_mgr, 0);
             ego_se_init(&g_caster_se, &g_scene_root, &g_scene_mats[0],
                         &g_root_pos, g_effect_oef2, 0);
@@ -173,7 +164,7 @@ void ego_effect_scene_task(EgoTaskCall *task)
     case 10000:
         op_et_bindeff_off(caster_ego_chr->chr);
         caster_ego_chr->i70 = 2;
-        call_chr_set_hide(caster_ego_chr, 1);
+        ego_chr_set_hide(caster_ego_chr, 1);
         ego_chr_detach(caster_ego_chr);
         ego_chr_restore(caster_ego_chr);
         ego_task_unlink(task->task);

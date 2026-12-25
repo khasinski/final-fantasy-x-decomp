@@ -41,7 +41,7 @@
       "EgoSe_init": "0x01B08BF0",
       "EgoSe_start_thunk": "0x01B08BB8",
       "EgoChr_set_transparent_thunk": "0x01B02E60",
-      "EgoChr_set_hide_thunk": "0x01B02C30",
+      "EgoChr_set_hide": "0x01B02C30",
       "EgoChr_detach_thunk": "0x01B03580",
       "EgoChr_restore_thunk": "0x01B03478",
       "EgoListItm_unlink": "0x01B0A4B8"
