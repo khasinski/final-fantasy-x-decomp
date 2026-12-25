@@ -18,5 +18,5 @@ void mind_blast_pre_shatter_lens_start(void)
         int two = 2;
         ctx->mode = two;
     }
-    ctx->on_tick = (P8PObjFn)mind_blast_follow_camera_cb;
+    ctx->on_tick = mind_blast_follow_camera_cb;
 }
