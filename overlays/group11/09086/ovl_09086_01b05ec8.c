@@ -1,5 +1,6 @@
 #include "ffx/oef2.h"
 #include "event_camera.h"
+#include "ego_objects.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -9,82 +10,18 @@ extern EgoSe g_anima_reveal_se;
 
 extern void EgdBlur_detach(void *);
 extern void EgoThTgt_clear_active(void *);
-extern void EgdBlur2_detach(void *);
-extern void ego_color_scalar_fade_start(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoAddIVec_init(void *);
 
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
 
-static __inline__ void call_EgoBgVal_start_fade(ModelLight *obj, s32 mode, float speed) {
-    struct {
-        ModelLight *obj;
-        s32 mode;
-        float speed;
-    } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.speed = speed;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void call_EgoBgVal_start_fade_with_threshold(
-    ModelLight *obj, s32 mode, float speed, float thresh
-) {
-    struct {
-        ModelLight *obj;
-        s32 mode;
-        float speed;
-        float thresh;
-    } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.speed = speed;
-    m.thresh = thresh;
-    EgoBgVal_start_fade_with_threshold(&m);
-}
-
-static __inline__ void call_ego_color_scalar_fade_start(
-    BlurNode *obj, s32 mode, float s1, float s2
-) {
-    struct {
-        BlurNode *obj;
-        s32 mode;
-        float s1;
-        float s2;
-    } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.s1 = s1;
-    m.s2 = s2;
-    ego_color_scalar_fade_start(&m);
-}
-
-static __inline__ void call_fn_01b118c8(EgoIVec *a, EgoIVec *b) {
-    struct {
-        EgoIVec *a;
-        EgoIVec *b;
-    } m;
-    m.a = a;
-    m.b = b;
-    EgoAddIVec_init(&m);
-}
-
-static __inline__ void call_fn_01b08980(void *obj) {
-    void *m = obj;
+static __inline__ void call_egd_blur_detach(EgoNode *obj) {
+    EgoNode *m = obj;
     EgdBlur_detach(&m);
 }
 
 static __inline__ void call_EgoThTgt_clear_active(BlurNode *obj) {
     BlurNode *m = obj;
     EgoThTgt_clear_active(&m);
-}
-
-static __inline__ void call_fn_01b09018(BlurNode *obj) {
-    BlurNode *m = obj;
-    EgdBlur2_detach(&m);
 }
 
 void anima_summon_event_camera_task(EgoTaskCall *arg0) {
@@ -114,7 +51,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 g_bg_light.color[1] = z;
                 g_bg_light.color[0] = z;
                 g_camera_mat.eye = &g_sym_08f0;
-                call_EgoBgVal_start_fade(&g_bg_light, 0, 0.02f);
+                ego_bg_val_start_fade(&g_bg_light, 0, 0.02f);
             }
             g_sym_0b18++;
             s5->frames = 0;
@@ -146,7 +83,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_bg_light.color[0] = 0.6f;
             g_bg_light.color[2] = 0.5f;
             g_bg_light.color[1] = 0.45f;
-            call_EgoBgVal_start_fade(&g_bg_light, 1, 0.01f);
+            ego_bg_val_start_fade(&g_bg_light, 1, 0.01f);
             g_camera_mat.damp = 1.0f;
             g_sym_0b18++;
             break;
@@ -192,7 +129,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_sym_0b18++;
 
         case 11:
-            call_fn_01b118c8(&s5->rotationStep, &s5->rotation);
+            ego_add_ivec_init(&s5->rotationStep, &s5->rotation);
             {
                 float d = 1.0f - s5->weight;
                 float f354;
@@ -272,7 +209,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
             TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
-            call_fn_01b08980(&s5->blur);
+            call_egd_blur_detach(&s5->blur);
 
             MsCameraSetRoll(g_camera_mat.id, 0.0f);
             MsCameraSetScrDpt(g_camera_mat.id, 1024.0f);
@@ -309,7 +246,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_screen_blur.fade.targetColor[3] = 78.0f;
             g_screen_blur.fade.currentScalar = 1.0f;
             g_screen_blur.fade.targetScalar = 0.975f;
-            call_ego_color_scalar_fade_start(&g_screen_blur, 1, 0.05f, 0.05f);
+            ego_blur_start_fade(&g_screen_blur, 1, 0.05f, 0.05f);
             g_sym_0b18++;
             break;
 
@@ -341,10 +278,10 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_bg_light.color[2] = 1.0f;
             g_bg_light.color[1] = 1.0f;
             g_bg_light.color[0] = 1.0f;
-            call_EgoBgVal_start_fade_with_threshold(&g_bg_light, 0, 0.08f, 1.0f);
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.08f, 1.0f);
 
             call_EgoThTgt_clear_active(&g_screen_blur);
-            call_fn_01b09018(&g_screen_blur);
+            ego_blur_detach(&g_screen_blur);
 
             {
                 s32 st = g_sym_0b18;
