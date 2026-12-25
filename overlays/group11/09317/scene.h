@@ -48,9 +48,9 @@ typedef struct EgdBlurNode {
     EgoNode node;               /* 0x00 */
     float f1C;                  /* 0x1C */
     float f20;                  /* 0x20 */
-    u16 h24;                    /* 0x24 */
-    u16 h26;                    /* 0x26 */
-    u16 h28;                    /* 0x28 */
+    s16 h24;                    /* 0x24 */
+    s16 h26;                    /* 0x26 */
+    s16 h28;                    /* 0x28 */
     u8 b2A;                     /* 0x2A */
     u8 flags;                   /* 0x2B */
     float f2C;                  /* 0x2C */

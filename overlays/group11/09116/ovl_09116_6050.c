@@ -1,8 +1,7 @@
 #include "p8_effects.h"
+#include "p8_api.h"
 /* Shared 09116-family fade task starter (68 B, 91 containers). */
 
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void effect_screen_fade_task(P8Task *);
 
 void effect_screen_fade_start(P8Fade *f, int frames)

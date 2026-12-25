@@ -87,7 +87,6 @@
     "functions": 2,
     "discovered_code_bytes": 724,
     "syms": {
-      "fn_ovl_0ee8": "0x01B00EE8",
       "toxic_spray_puddle_alloc": "0x01B01020",
       "effect_target_get_pos": "0x01B01428",
       "effect_task_free": "0x01B03A68",

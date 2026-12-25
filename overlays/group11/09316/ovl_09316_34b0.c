@@ -4,6 +4,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 #include "ego_init.h"
+#include "p6_attach.h"
 
 extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 
@@ -19,25 +20,8 @@ void EgoChrDraw_mark_done(EgoChrDrawLocal **a0)
 void EgoChrDraw_init(EgoChrDrawInitLocal *a0)
 {
     EgoChrDrawLocal *s = a0->draw;
-    EgoNode *p = a0->parent;
 
-    s->node.klass = &g_ego_chr_draw_class;
-    s->node.mark = 0xFF;
-    s->node.last = &s->node;
-    s->node.first = &s->node;
-    s->node.parent = p;
-    s->node.b1B = 0;
-    if (p != 0) {
-        s->node.next = p;
-        s->node.prev = p->last;
-        if (p->last == p) {
-            p->first = &s->node;
-        } else {
-            p->last->next = &s->node;
-        }
-        p->last = &s->node;
-        p->count++;
-    }
+    EgoAttachNode(&s->node, a0->parent, &g_ego_chr_draw_class);
     s->object = a0->object;
     s->situation = a0->situation;
 }
@@ -51,24 +35,9 @@ void EgoChrDraw_visit(EgoShortVisit *a0)
 {
     void *m0;
     void *m1;
-    void *m2;
     void *m3;
-    EgoNode *s = a0->cur;
-    EgoNode *c;
 
-    if (s->mark == a0->mark) {
-        a0->done = 0;
-    } else {
-        c = s->last;
-        while (c != s) {
-            a0->cur = c;
-            c = c->prev;
-            EgoVisitShortNode(a0->cur, a0);
-        }
-        a0->cur = s;
-        s->mark = a0->mark;
-        a0->done = 1;
-    }
+    EgoVisitShortChildren(a0);
 
     if (a0->done & 1) {
         EgoChrDrawLocal *o = (EgoChrDrawLocal *)a0->cur;
@@ -78,8 +47,7 @@ void EgoChrDraw_visit(EgoShortVisit *a0)
             ego_obj_detach(&m0);
             m1 = o->object;
             ego_obj_restore(&m1);
-            m2 = o;
-            EgoNode_detach(&m2);
+            ego_node_detach(&o->node);
             m3 = o;
             EgoChrDraw_free(&m3);
         }

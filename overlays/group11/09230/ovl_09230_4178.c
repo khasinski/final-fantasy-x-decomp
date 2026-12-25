@@ -1,4 +1,5 @@
 #include "ego_ovr_mat.h"
+#include "p6_attach.h"
 
 #include "ovl_resident.h"
 
@@ -24,28 +25,11 @@ static inline void *scale_vec_1e6(void *v)
 void EgoOvrMat_init(EgoOvrMatInit *arg)
 {
     EgoOvrMat *n = arg->node;
-    EgoNode *p = arg->parent;
     sptr chr;
     EgoFloat4 *boneMtx;
     int bone;
 
-    n->base.node.klass = &g_ego_ovr_mat_class;
-    n->base.node.mark = 0xFF;
-    n->base.node.last = &n->base.node;
-    n->base.node.first = &n->base.node;
-    n->base.node.parent = p;
-    n->base.node.b1B = 0;
-    if (p != 0) {
-        n->base.node.next = p;
-        n->base.node.prev = p->last;
-        if (p->last == p) {
-            p->first = &n->base.node;
-        } else {
-            p->last->next = &n->base.node;
-        }
-        p->last = &n->base.node;
-        p->count += 1;
-    }
+    EgoAttachNode(&n->base.node, arg->parent, &g_ego_ovr_mat_class);
 
     chr = arg->chr;
     boneMtx = n->boneMtx;

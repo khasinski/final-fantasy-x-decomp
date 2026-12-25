@@ -8,30 +8,29 @@
 #include "externs.h"
 #include "p8_api.h"
 
-typedef struct Ovl09293Node {
-    u_long128 q00;
+typedef struct DissolveSphere {
+    u_long128 pos;
     u8 pad10[0x10];
-    float f20;
-    float f24;
-    int w28;
-    int w2C;
-    int w30;
+    float radius;
+    float maxRadius;
+    int timer;
+    int duration;
+    int phase;
     u8 pad34[0xC];
-} Ovl09293Node;
+} DissolveSphere;
 
 extern u_long128 g_dissolve_sphere_centers[];
 extern P8Motion g_caster_motion_seq;
-extern Ovl09293Node g_dissolve_spheres[];
+extern DissolveSphere g_dissolve_spheres[];
 extern u8 *g_caster_mdc;
 extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;
 
 struct Chr;
 
-
 int death_aura_draw_update(void);
 int death_aura_nodes_step(void);
-void death_aura_start_fade_out_cb(void);
+void death_aura_start_fade_out_cb(P8PObj *a0);
 
 void death_effect_update_task(P8Task *a0)
 {
@@ -125,27 +124,28 @@ void death_sync_par_to_bone45_cb(P8PObj *a0)
 void death_aura_activate_cb(P8PObj *a0)
 {
     g_dissolve_started = 1;
-    a0->on_frame = (P8PObjFn)death_aura_start_fade_out_cb;
+    a0->on_frame = death_aura_start_fade_out_cb;
     a0->trigger = 0x50;
 }
 
-void death_aura_start_fade_out_cb(void)
+void death_aura_start_fade_out_cb(P8PObj *a0)
 {
+    (void)a0;
     g_dissolve_final_growth = 1;
 }
 
 void death_aura_nodes_init(void)
 {
     int i;
-    Ovl09293Node *d = g_dissolve_spheres;
+    DissolveSphere *d = g_dissolve_spheres;
     u_long128 *s = g_dissolve_sphere_centers;
 
     for (i = 0; i < 6; i++) {
-        MMI_COPY_VEC_A3(&d->q00, s);
-        d->w28 = 1;
+        MMI_COPY_VEC_A3(&d->pos, s);
+        d->timer = 1;
         s++;
-        d->f20 = 0.0f;
-        d->w30 = 0;
+        d->radius = 0.0f;
+        d->phase = 0;
         d++;
     }
 }
@@ -175,7 +175,7 @@ int death_aura_draw_update(void)
 
 int death_aura_nodes_step(void)
 {
-    Ovl09293Node *p;
+    DissolveSphere *p;
     int i;
     int ret;
 
@@ -185,20 +185,20 @@ int death_aura_nodes_step(void)
     ret = 1;
     p = g_dissolve_spheres;
     for (i = 0; i < 6; i++, p++) {
-        if (p->w30 == 0) {
-            if (--p->w28 == 0) {
-                p->f24 = op_random_p(20.0f) + 20.0f;
-                p->w28 = p->w2C = rand() % 21 + 20;
+        if (p->phase == 0) {
+            if (--p->timer == 0) {
+                p->maxRadius = op_random_p(20.0f) + 20.0f;
+                p->timer = p->duration = rand() % 21 + 20;
                 if (g_dissolve_final_growth == 1) {
-                    p->w30 = 1;
+                    p->phase = 1;
                 }
             }
-            p->f20 = bezier_eval_quad(0.0f, p->f24, 0.0f, (float)p->w28 / (float)p->w2C);
+            p->radius = bezier_eval_quad(0.0f, p->maxRadius, 0.0f, (float)p->timer / (float)p->duration);
             ret = 0;
         } else {
-            p->f20 += 0.75f;
-            if (p->f20 > 100.0f) {
-                p->f20 = 100.0f;
+            p->radius += 0.75f;
+            if (p->radius > 100.0f) {
+                p->radius = 100.0f;
             } else {
                 ret = 0;
             }

@@ -1,14 +1,11 @@
 #include "scene.h"
+#include "p8_api.h"
+#include "p8_math.h"
 #include "ovl_resident.h"
 
 extern u8 g_coin_hit_sound_seq[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_coin_hit_sound_cmds[];
-extern void effect_apply_damage_all(P8PObj *);
-
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern float effect_target_get_ground_y(int);
 
 void spare_change_coin_hit_cb(ParticleProjectile *obj)
 {
@@ -17,7 +14,6 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
     CoinEffect *base;
     P8PObj *sub;
     BouncingCoin *s;
-    float ang;
 
     base = &g_coins[obj->index];
     sub = &base->impact;
@@ -31,13 +27,7 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
         particle_mgr_start(&g_particle_mgr, sub, 7, base->impactScale, 0, 0, cb);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
-    ang = obj->object.rot.v.y + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    *(sub->rot.f + 1) = ang;
+    *(sub->rot.f + 1) = wrapped_angle(obj->object.rot.v.y + 3.1415927f);
     if (obj->index == 0) {
         effect_sound_seq_init(g_coin_hit_sound_seq, g_effect_oef2_data, g_coin_hit_sound_cmds);
         sub->attachment = g_coin_hit_sound_seq;

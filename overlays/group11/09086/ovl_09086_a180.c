@@ -1,5 +1,6 @@
 #include "ego_cam_mat.h"
 #include "ego_init.h"
+#include "p6_attach.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
@@ -35,22 +36,7 @@ void EgoCamMat_init(EgoCamMatInit *a0)
         a0->position = &a2->position;
         a0->rotation = &a2->rotation;
         a0->scale = &a2->scale;
-        a2->base.node.mark = 0xFF;
-        a2->base.node.last = &a2->base.node;
-        a2->base.node.first = &a2->base.node;
-        a2->base.node.parent = p;
-        a2->base.node.b1B = 0;
-        if (p != 0) {
-            a2->base.node.next = p;
-            a2->base.node.prev = p->last;
-            if (p->last == p) {
-                p->first = &a2->base.node;
-            } else {
-                p->last->next = &a2->base.node;
-            }
-            p->last = &a2->base.node;
-            p->count++;
-        }
+        EgoLinkChild(&a2->base.node, p);
 
         {
             EgoVec *position = a0->position;

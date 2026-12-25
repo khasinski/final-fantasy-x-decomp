@@ -1,8 +1,7 @@
 /* Shared 09128-family VU0 triangle/env-map renderer (1932 B, 10 containers). */
 #include "common.h"
 #include "ffx/gs_regs.h"
-#include "ovl_qword.h"
-#include "ovl_vec.h"
+#include "ffx/types.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "ovl_resident.h"
@@ -103,27 +102,27 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
             s32 front_facing;
 
             pkt++;
-            pkt->q = 0;
-            pkt->d[0] = 0xC02DC00000008001ULL;
-            pkt->d[1] = 0x41241241268EULL;
+            pkt->ul128 = 0;
+            pkt->ul64[0] = 0xC02DC00000008001ULL;
+            pkt->ul64[1] = 0x41241241268EULL;
             pkt++;
-            pkt->d[0] = 0x8000000044ULL;
-            pkt->d[1] = GS_REG_ALPHA_1;
+            pkt->ul64[0] = 0x8000000044ULL;
+            pkt->ul64[1] = GS_REG_ALPHA_1;
             pkt++;
             front_facing = 0;
-            pkt->d[0] = tex_mode;
+            pkt->ul64[0] = tex_mode;
             pkt++;
-            pkt->d[0] = ((u_long64)group->texHi << 32) | group->texLo;
-            env_pkt->q = 0;
+            pkt->ul64[0] = ((u_long64)group->texHi << 32) | group->texLo;
+            env_pkt->ul128 = 0;
             pkt++;
 
-            env_pkt->d[0] = 0xB02DC00000008001ULL;
-            env_pkt->d[1] = 0x04124124126EULL;
+            env_pkt->ul64[0] = 0xB02DC00000008001ULL;
+            env_pkt->ul64[1] = 0x04124124126EULL;
             env_pkt++;
-            env_pkt->d[0] = 0x8000000048ULL;
-            env_pkt->d[1] = GS_REG_ALPHA_1;
+            env_pkt->ul64[0] = 0x8000000048ULL;
+            env_pkt->ul64[1] = GS_REG_ALPHA_1;
             env_pkt++;
-            env_pkt->d[0] = arg2;
+            env_pkt->ul64[0] = arg2;
             env_pkt++;
 
             /* Vertex 0 */
@@ -135,10 +134,10 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
                 front_facing = 1;
             }
             env_pkt++;
-            pkt->w[0] = face->color[0][0];
-            pkt->w[1] = face->color[0][1];
-            pkt->w[2] = face->color[0][2];
-            pkt->w[3] = div_alpha(face->color[0][3] * alpha_scale_arg, 128);
+            pkt->ui32[0] = face->color[0][0];
+            pkt->ui32[1] = face->color[0][1];
+            pkt->ui32[2] = face->color[0][2];
+            pkt->ui32[3] = div_alpha(face->color[0][3] * alpha_scale_arg, 128);
             MMI_COPY_VEC_A3(env_pkt, pkt);
             env_pkt++;
             pkt++;
@@ -156,10 +155,10 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
                 front_facing = 1;
             }
             env_pkt++;
-            pkt->w[0] = face->color[1][0];
-            pkt->w[1] = face->color[1][1];
-            pkt->w[2] = face->color[1][2];
-            pkt->w[3] = div_alpha(face->color[1][3] * alpha_scale_arg, 128);
+            pkt->ui32[0] = face->color[1][0];
+            pkt->ui32[1] = face->color[1][1];
+            pkt->ui32[2] = face->color[1][2];
+            pkt->ui32[3] = div_alpha(face->color[1][3] * alpha_scale_arg, 128);
             MMI_COPY_VEC_A3(env_pkt, pkt);
             env_pkt++;
             pkt++;
@@ -177,10 +176,10 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
                 front_facing = 1;
             }
             env_pkt++;
-            pkt->w[0] = face->color[2][0];
-            pkt->w[1] = face->color[2][1];
-            pkt->w[2] = face->color[2][2];
-            pkt->w[3] = div_alpha(face->color[2][3] * alpha_scale_arg, 128);
+            pkt->ui32[0] = face->color[2][0];
+            pkt->ui32[1] = face->color[2][1];
+            pkt->ui32[2] = face->color[2][2];
+            pkt->ui32[3] = div_alpha(face->color[2][3] * alpha_scale_arg, 128);
             MMI_COPY_VEC_A3(env_pkt, pkt);
             env_pkt++;
             pkt++;

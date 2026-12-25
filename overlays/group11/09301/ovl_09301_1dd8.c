@@ -32,11 +32,11 @@ void Ch_EffectSetEffectLevel(Chr *a0, s32 a1);
 
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     u8 pad1C[0x10];
     s32 timer;
-} Ovl09301State;
+} EgoDeathScene;
 
 static __inline__ void call_get_center_pos(EgoChr *chr, EgoFloat4 *dst)
 {
@@ -51,7 +51,7 @@ static __inline__ void call_get_center_pos(EgoChr *chr, EgoFloat4 *dst)
 
 void ego_death_scene_task(EgoTaskCall *a0)
 {
-    Ovl09301State *st = a0->context;
+    EgoDeathScene *st = a0->context;
 
     switch (st->state) {
     case 0:

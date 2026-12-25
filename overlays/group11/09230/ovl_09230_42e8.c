@@ -1,5 +1,6 @@
 /* PAL 0x01B042E8: motion node update. */
 #include "ego_ovr_mat.h"
+#include "p6_visit.h"
 #include "ovl_resident.h"
 
 typedef float Vector[4];
@@ -32,32 +33,20 @@ void EgoOvrMat_visit(EgoIter *ctx)
     Vector mats[8];
     Vector scale;
     EgoIter pos, rotation, scaling;
-    EgoNode *self = ctx->cur;
-    if (self->mark == ctx->mark) {
-        ctx->done = 0;
-    } else {
-        EgoNode *child = self->last;
-        while (child != self) {
-            ctx->cur = child;
-            child = child->prev;
-            ctx->cur->klass->methods[EGO_NODE_VISIT].visit(ctx);
-        }
-        ctx->cur = self;
-        self->mark = ctx->mark;
-        ctx->done = 1;
-    }
+
+    EgoVisitChildren(ctx);
 
     if (ctx->done & 1) {
         EgoOvrMat *m = (EgoOvrMat *)ctx->cur;
         pos.cur = &m->base.n0->node;
         pos.mark = ctx->mark;
-        pos.cur->klass->methods[EGO_NODE_VISIT].visit(&pos);
+        EgoVisitNode(&pos);
         rotation.cur = &m->base.n1->node;
         rotation.mark = ctx->mark;
-        rotation.cur->klass->methods[EGO_NODE_VISIT].visit(&rotation);
+        EgoVisitNode(&rotation);
         scaling.cur = &m->base.n2->node;
         scaling.mark = ctx->mark;
-        scaling.cur->klass->methods[EGO_NODE_VISIT].visit(&scaling);
+        EgoVisitNode(&scaling);
         if (m->fading) {
             int elapsed = m->fadeFrame;
             m->fadeFrame = elapsed + 1;

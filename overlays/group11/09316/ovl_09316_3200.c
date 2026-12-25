@@ -4,34 +4,17 @@
 #include "ego_chrs.h"
 #include "ovl_resident.h"
 #include "ego_init.h"
+#include "p6_attach.h"
 
 extern EgoClass g_ego_chrs_class; /* EgoChrs */
-
 
 void EgoChrs_init(EgoChrsInit *a0)
 {
     EgoChrs *s = a0->group;
-    EgoNode *p = a0->parent;
     u8 *list;
     int i;
 
-    s->node.klass = &g_ego_chrs_class;
-    s->node.mark = 0xFF;
-    s->node.last = &s->node;
-    s->node.first = &s->node;
-    s->node.parent = p;
-    s->node.b1B = 0;
-    if (p != 0) {
-        s->node.next = p;
-        s->node.prev = p->last;
-        if (p->last == p) {
-            p->first = &s->node;
-        } else {
-            p->last->next = &s->node;
-        }
-        p->last = &s->node;
-        p->count++;
-    }
+    EgoAttachNode(&s->node, a0->parent, &g_ego_chrs_class);
     s->casterId = a0->casterId;
     s->listMode = a0->listMode;
     list = MsGetBattleList(a0->listMode, &s->count);

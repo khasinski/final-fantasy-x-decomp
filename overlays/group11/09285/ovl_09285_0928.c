@@ -6,17 +6,8 @@
 #include "p8_particle_setup.h"
 #include "vu0.h"
 #include "p8_api.h"
+#include "scene.h"
 /* Shared 09285-family effect initializer (732 B, 5 containers). */
-
-typedef unsigned int u128 __attribute__((mode(TI)));
-
-typedef struct {
-    u128 src;
-    u128 dst;
-    float t;
-    int delay;
-    int idx;
-} OvlArc_09285_0928;
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -27,7 +18,7 @@ extern u8 g_thrown_item_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_ovl_hdr;
 extern P8Motion g_caster_motion_seq;
-extern OvlArc_09285_0928 g_thrown_item_arc;
+extern ThrownItemArc g_thrown_item_arc;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 extern void *g_particle_heap_buf;
@@ -40,9 +31,9 @@ int thrown_item_arc_scene_init(void)
     u8 *p = g_ovl_buf;
     u8 *res;
     P8PppMgr *mgr;
-    OvlArc_09285_0928 *arc;
+    ThrownItemArc *arc;
     P8PObj *ctx;
-    u128 *pos_p;
+    u_long128 *pos_p;
     u8 *q;
     u8 *q2;
     float pos[4];
@@ -87,10 +78,10 @@ int thrown_item_arc_scene_init(void)
     q2 = p + 0x140040;
     effect_sound_seq_init(q2, g_ovl_res, g_hit_sound_cmds);
     ctx->attachment = q2;
-    MMI_COPY_VEC_A3(&arc->src, pos_p);
+    MMI_COPY_VEC_A3(&arc->targetPos.q, pos_p);
     arc->delay = delay;
-    arc->idx = idx;
-    arc->t = 0.0f;
+    arc->casterId = idx;
+    arc->progress = 0.0f;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(thrown_item_arc_task));
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));

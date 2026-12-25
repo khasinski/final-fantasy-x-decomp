@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "p8_api.h"
 #include "vu0.h"
 #include "vector_ops.h"
 
@@ -14,21 +15,8 @@ extern P8PObj g_path_particles[];
 extern u8 g_coin_throw_sound_seq[];
 extern u8 g_effect_oef2_data[];
 
-extern s32 effect_target_get_chr_id(s32);
 extern s32 MsGetBtlGilAmount(s32);
-extern s32 effect_get_caster_chr_id(void);
-extern void effect_target_get_bone_pos(s32, s32, void *, void *);
-extern void effect_target_get_pos(s32, void *, s32);
-extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern float vec3_distance(void *, void *);
 extern void sceVu0DivVectorXYZ(void *, void *, float);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern float effect_target_get_width(s32);
-extern float effect_target_get_ground_y(s32);
-extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void particle_projectile_start(void *, s32, float);
-extern void effect_script_particles_poll(P8Task *);
 extern void particle_step_euler_angles_cb(ParticleProjectile *);
 extern void spare_change_uw_coin_hit_cb(ParticleProjectile *);
 

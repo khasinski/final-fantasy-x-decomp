@@ -1,42 +1,37 @@
 #ifndef OVL_09142_LINE_PACKET_H
 #define OVL_09142_LINE_PACKET_H
 
-#include "ffx/gs_regs.h"
-#include "debug_gif_packet.h"
-
-extern int g_debug_line_pkt_index;
-extern DbgPkt *g_debug_line_pkts[2];
-extern u64 g_GsEnvInitPacket[];
-void effect_gif_dma_send_scratchpad(void *);
+#include "debug_line_packet.h"
 
 static __inline__ void emitLine(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
 {
-    DbgPkt *pkt;
+    DebugLinePacket *pkt;
+    const GsEnvPacket *env = &g_GsEnvInitPacket;
     int *activeBuffer = &g_debug_line_pkt_index;
 
     *activeBuffer ^= 1;
     pkt = g_debug_line_pkts[*activeBuffer];
-    pkt->dma = (u_long128)0x70000008ULL;
-    pkt->q10 = 0x1000000000000002ULL;
-    pkt->q18 = 0xEULL;
-    pkt->q20 = rgba;
-    pkt->q28 = 0x1ULL;
-    pkt->q30 = 0x31000108ULL;
-    pkt->q38 = GS_REG_ZBUF_1;
-    pkt->q40 = 0x2000C00000000001ULL;
-    pkt->q48 = 0x55ULL;
-    pkt->w50 = x0;
-    pkt->w54 = y0;
-    pkt->w58 = z0;
-    pkt->w5c = 0;
-    pkt->w60 = x1;
-    pkt->w64 = y1;
-    pkt->w68 = z1;
-    pkt->w6c = 0;
-    pkt->q70 = 0x1000000000008001ULL;
-    pkt->q78 = 0xEULL;
-    pkt->q80 = g_GsEnvInitPacket[6];
-    pkt->q88 = g_GsEnvInitPacket[7];
+    pkt->dmaTag = (u_long128)0x70000008ULL;
+    pkt->setup.tag = SCE_GIF_SET_TAG(2, 0, 0, 0, 0, 1);
+    pkt->setup.registers = 0xEULL;
+    pkt->color.value = rgba;
+    pkt->color.address = GS_REG_RGBAQ;
+    pkt->zbuf.value = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0);
+    pkt->zbuf.address = GS_REG_ZBUF_1;
+    pkt->line.tag = SCE_GIF_SET_TAG(1, 0, 1, 1, 0, 2);
+    pkt->line.registers = 0x55ULL;
+    pkt->from.x = x0;
+    pkt->from.y = y0;
+    pkt->from.z = z0;
+    pkt->from.w = 0;
+    pkt->to.x = x1;
+    pkt->to.y = y1;
+    pkt->to.z = z1;
+    pkt->to.w = 0;
+    pkt->restore.tag = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    pkt->restore.registers = 0xEULL;
+    pkt->sceneZbuf.value = gsEnvData(&env->zbuf);
+    pkt->sceneZbuf.address = gsEnvRegister(&env->zbuf);
     effect_gif_dma_send_scratchpad(pkt);
 }
 

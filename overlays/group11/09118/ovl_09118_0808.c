@@ -2,6 +2,7 @@
  * each 15 frames after the one before, at the point where the target is aimed at. Frame 18 of each particle effect
  * deals the damage to its target. A task then updates the particles and ends the effect when all are gone. */
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;
@@ -12,17 +13,7 @@ extern u8 g_particle_prop_ops[];
 extern P8Targets g_targets;
 extern P8Dmg g_target_damage[];
 extern P8PObj g_hit_particles[];
-extern void particle_apply_damage(P8PObj *);
 extern u8 g_hit_sound_cmds[];
-extern void effect_poll_particles_and_terminate(P8Task *);
-
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
-extern void effect_target_get_pos(s32, void *, s32);
-extern s32 effect_target_get_chr_id(s32);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 s32 blizzard_scene_init(void)
 {

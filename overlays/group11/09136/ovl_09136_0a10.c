@@ -6,6 +6,7 @@
 #include "vector_ops.h"
 #include "ffx/oef2.h"
 #include "p8_effects.h"
+#include "p8_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;
@@ -22,20 +23,8 @@ extern P8Fade g_screen_fades[];
 extern void effect_env_tri_particles_task_slow(P8Task *);
 extern void blizzaga_draw_ice_outer_cb(struct ScriptWork *, int);
 extern void blizzaga_draw_ice_inner_cb(struct ScriptWork *, int);
-extern void effect_apply_damage_all(P8PObj *);
 
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern int effect_target_is_flying(int);
-extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern float effect_target_get_ground_y(int);
 extern void vu0_env_tri_set_rot(float, float);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 int blizzaga_scene_init(void)
 {
@@ -97,10 +86,10 @@ int blizzaga_scene_init(void)
     }
 
     fade = &g_screen_fades[0];
-    effect_screen_fade_gray_start(fade, 8, 0, 1.0f, 0.33f);
+    effect_screen_fade_gray_start(fade, 1.0f, 0.33f, 8, 0);
     fade->end[2] = 0.45f;
     fade = &g_screen_fades[1];
-    effect_screen_fade_gray_start(fade, 0x10, 0x46, 0.33f, 1.0f);
+    effect_screen_fade_gray_start(fade, 0.33f, 1.0f, 0x10, 0x46);
     fade->start[2] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(effect_env_tri_particles_task_slow));

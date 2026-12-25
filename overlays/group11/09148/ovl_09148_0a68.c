@@ -4,11 +4,11 @@
  * red tint. The underwater version is 09149. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern void effect_apply_damage_all(P8PObj *);
 extern u8 g_target_sound_cmds[];
 extern int g_optpos17_target_models[];
 extern void *g_particle_heap_buf;
@@ -16,18 +16,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_hit_particle[];
 extern P8Fade g_screen_fades[];
-
-extern void particle_mgr_init(void *, void *, void *, int);
-extern int effect_target_get_model_id(int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_ground_y(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_poll_particles_and_terminate(P8Task *);
 
 int flare_scene_init(void)
 {
@@ -62,9 +50,9 @@ int flare_scene_init(void)
     effect_sound_seq_init(q, g_ovl_res, g_target_sound_cmds);
     ctx->attachment = q;
     fade = g_screen_fades;
-    effect_screen_fade_gray_start(&fade[0], 8, 0, 1.0f, 0.33f);
+    effect_screen_fade_gray_start(&fade[0], 1.0f, 0.33f, 8, 0);
     fade[0].end[0] = 0.45f;
-    effect_screen_fade_gray_start(&fade[1], 16, 69, 0.33f, 1.0f);
+    effect_screen_fade_gray_start(&fade[1], 0.33f, 1.0f, 16, 69);
     fade[1].start[0] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));

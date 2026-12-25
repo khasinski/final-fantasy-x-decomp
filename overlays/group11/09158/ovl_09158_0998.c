@@ -3,28 +3,17 @@
  * which applies the result on its first frame. The next target follows 15 frames later. Also used by 09159, the
  * underwater version. */
 #include "p8_particle_setup.h"
-
-#include "../../types/Ovl09158Obj.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern void particle_apply_damage(P8PObj *);
 extern u8 g_target_sound_cmds[];
 extern P8Targets g_targets;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_particles[];
-
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_target_get_pos(int, void *, int);
-extern Ovl09158Obj *particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern int effect_target_get_chr_id(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_poll_particles_and_terminate(P8Task *);
 
 int life_scene_init(void)
 {
@@ -41,13 +30,13 @@ int life_scene_init(void)
     ctx = g_target_particles;
     for (i = 0; i < g_targets.count; i++) {
         float pos[4];
-        Ovl09158Obj *obj;
+        P8PObj *obj;
         u8 *q;
         effect_target_get_pos(i, pos, 0);
         obj = particle_mgr_start(mgr, ctx, 1, 0.025f, delay, 0, 0);
         effect_target_get_pos(i, &ctx->trans.v.x, 5);
         ctx->trans.v.y = pos[1] - 90.0f;
-        obj->f64 += obj->f64;
+        obj->scale.v.y += obj->scale.v.y;
         q = p + ((i << 6) + 0x140000);
         effect_sound_seq_init(q, g_ovl_res, g_target_sound_cmds);
         ctx->attachment = q;

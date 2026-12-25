@@ -1,30 +1,13 @@
 #include "ego_th.h"
+#include "p6_attach.h"
 
 extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
 void EgoThTgt_init_with_aux(EgoThTgtInit *args)
 {
     EgoThTgt *node = args->target;
-    EgoNode *parent = args->parent;
 
-    node->node.klass = &g_ego_th_tgt_class;
-    node->node.mark = 0xFF;
-    node->node.last = &node->node;
-    node->node.first = &node->node;
-    node->node.parent = parent;
-    node->node.b1B = 0;
-
-    if (parent != 0) {
-        node->node.next = parent;
-        node->node.prev = parent->last;
-        if (parent->last == parent) {
-            parent->first = &node->node;
-        } else {
-            parent->last->next = &node->node;
-        }
-        parent->last = &node->node;
-        parent->count++;
-    }
+    EgoAttachNode(&node->node, args->parent, &g_ego_th_tgt_class);
 
     {
         EgoVec *position = args->position;

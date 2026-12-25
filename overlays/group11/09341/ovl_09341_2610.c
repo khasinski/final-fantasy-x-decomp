@@ -12,22 +12,9 @@ extern u8 g_ego_unit_scale_vec;
 
 void EgoChrMat2_visit(EgoShortVisit *s1)
 {
-    EgoNode *s4Node = s1->cur;
-    EgoChrMat2 *s4 = (EgoChrMat2 *)s4Node;
+    EgoChrMat2 *s4 = (EgoChrMat2 *)s1->cur;
 
-    if (s4Node->mark == s1->mark) {
-        s1->done = 0;
-    } else {
-        EgoNode *s0 = s4Node->last;
-        while (s0 != s4Node) {
-            s1->cur = s0;
-            s0 = s0->prev;
-            EgoVisitShortNode(s1->cur, s1);
-        }
-        s1->cur = s4Node;
-        s4Node->mark = s1->mark;
-        s1->done = 1;
-    }
+    EgoVisitShortChildren(s1);
 
     if (s1->done & 1) {
         u8 pad00[0x10];
@@ -47,10 +34,7 @@ void EgoChrMat2_visit(EgoShortVisit *s1)
             m60 = s4->base.m60;
             ta.mark = b05;
             ta.cur = a1;
-            {
-                EgoClass *klass = a1->klass;
-                klass->methods[EGO_NODE_VISIT].visitShort(&ta);
-            }
+            EgoVisitShortNode(a1, &ta);
         }
 
         cp = &c;

@@ -4,6 +4,7 @@
  * dry land, 09136, has separate parts for targets on the ground and in the air. */
 #include "ffx/oef2.h"
 #include "p8_effects.h"
+#include "p8_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;
@@ -18,17 +19,8 @@ extern u8 g_hit_sound_cmds[];
 extern P8Fade g_screen_fades[];
 extern void effect_env_tri_particles_task_slow(P8Task *);
 extern void blizzaga_uw_draw_ice_cb(struct ScriptWork *, int);
-extern void effect_apply_damage_all(P8PObj *);
 
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_sound_seq_init(void *, void *, void *);
 extern void vu0_env_tri_set_rot(float, float);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 int blizzaga_uw_scene_init(void)
 {
@@ -56,9 +48,9 @@ int blizzaga_uw_scene_init(void)
         s1->slotCallbacks = tbl;
         vu0_env_tri_set_rot(0.0f, 0.0f);
     }
-    effect_screen_fade_gray_start(g_screen_fades, 8, 0, 1.0f, 0.33f);
+    effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.33f, 8, 0);
     g_screen_fades[0].end[2] = 0.45f;
-    effect_screen_fade_gray_start(&g_screen_fades[1], 0x10, 0x46, 0.33f, 1.0f);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.33f, 1.0f, 0x10, 0x46);
     g_screen_fades[1].start[2] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(effect_env_tri_particles_task_slow));
