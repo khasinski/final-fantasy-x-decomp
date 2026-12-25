@@ -2,21 +2,9 @@
  * first particle part and two sounds start at the first target and the map is dimmed to a third. At 1.35 seconds the
  * task starts a second part together with the damage, at 1.9 a third part 50 units above the target, and at 2 seconds
  * it brings the map light back. The version for dry land is 09138. */
-#include "ego_init.h"
+#include "ego_objects.h"
 
 #include "ovl_resident.h"
-
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} ObjF30;
 
 typedef struct {
     EgoTask task;       /* 0x000 */
@@ -48,29 +36,9 @@ extern EgoNode g_effect_root;
 extern EgoIVec g_target_ang;
 extern EgoSe g_scene_ses[2];
 extern EgoChr g_target_ego_chr;
-extern ObjF30 g_bg_light;
+extern ModelLight g_bg_light;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
-
-extern void EgoBgVal_init(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-
-static __inline__ void init_bg(ObjF30 *obj, EgoNode *parent) {
-    struct { ObjF30 *obj; EgoNode *parent; } m;
-    m.obj = obj; m.parent = parent;
-    EgoBgVal_init(&m);
-}
-static __inline__ void fade_bg(ObjF30 *obj, int mode, float rate) {
-    struct { ObjF30 *obj; int mode; float rate; } m;
-    m.obj = obj; m.mode = mode; m.rate = rate;
-    EgoBgVal_start_fade(&m);
-}
-static __inline__ void fade_bg_thresh(ObjF30 *obj, int mode, float rate, float thresh) {
-    struct { ObjF30 *obj; int mode; float rate; float thresh; } m;
-    m.obj = obj; m.mode = mode; m.rate = rate; m.thresh = thresh;
-    EgoBgVal_start_fade_with_threshold(&m);
-}
 
 void thundaga_uw_task(EgoTaskCall *a0)
 {
@@ -119,15 +87,15 @@ void thundaga_uw_task(EgoTaskCall *a0)
         break;
     case 2:
         if (t >= 2.0f) {
-            g_bg_light.f6C = 1.0f;
-            g_bg_light.f68 = 1.0f;
-            g_bg_light.f64 = 1.0f;
-            g_bg_light.f60 = 1.0f;
-            g_bg_light.f38 = 1.0f;
-            g_bg_light.f34 = 1.0f;
-            g_bg_light.f30 = 1.0f;
+            g_bg_light.factors[3] = 1.0f;
+            g_bg_light.factors[2] = 1.0f;
+            g_bg_light.factors[1] = 1.0f;
+            g_bg_light.factors[0] = 1.0f;
+            g_bg_light.color[2] = 1.0f;
+            g_bg_light.color[1] = 1.0f;
+            g_bg_light.color[0] = 1.0f;
 
-            fade_bg_thresh(&g_bg_light, 0, 0.05f, 1.0f);
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.05f, 1.0f);
             ego_task_unlink(a0->task);
         }
         break;
@@ -162,15 +130,15 @@ void thundaga_uw_start(Work9139 *w)
     ego_se_init(&g_scene_ses[1], &g_scene_root, &w->mat440, &g_root_pos, g_effect_oef2, 1);
     ego_se_start(&g_scene_ses[1], 0);
 
-    init_bg(&g_bg_light, &g_effect_root);
+    ego_bg_val_init(&g_bg_light, &g_effect_root);
 
-    g_bg_light.f6C = 1.0f / 3.0f;
-    g_bg_light.f68 = 1.0f / 3.0f;
-    g_bg_light.f64 = 1.0f / 3.0f;
-    g_bg_light.f60 = 1.0f / 3.0f;
-    g_bg_light.f38 = 1.0f / 3.0f;
-    g_bg_light.f34 = 1.0f / 3.0f;
-    g_bg_light.f30 = 1.0f / 3.0f;
+    g_bg_light.factors[3] = 1.0f / 3.0f;
+    g_bg_light.factors[2] = 1.0f / 3.0f;
+    g_bg_light.factors[1] = 1.0f / 3.0f;
+    g_bg_light.factors[0] = 1.0f / 3.0f;
+    g_bg_light.color[2] = 1.0f / 3.0f;
+    g_bg_light.color[1] = 1.0f / 3.0f;
+    g_bg_light.color[0] = 1.0f / 3.0f;
 
-    fade_bg(&g_bg_light, 0, 0.1f);
+    ego_bg_val_start_fade(&g_bg_light, 0, 0.1f);
 }
