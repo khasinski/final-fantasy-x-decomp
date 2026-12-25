@@ -2,6 +2,7 @@
 #include "ixion_scene.h"
 #include "p8_particle_setup.h"
 #include "debris_particle.h"
+#include "ego_init.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 
@@ -25,8 +26,6 @@ extern IxionCamera g_sym_1b1aca8;
 extern void ixion_summon_update(void *arg0, void *arg1);
 extern int g_before_wot_hook_id;
 
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
@@ -34,9 +33,6 @@ extern int MsSetChrVisibleAppear(int, int);
 int ixion_summon_init(int id)
 {
     u8 pad00[0x10];
-    void *m1[4];
-    EgoTaskTag *m2_0;
-    EgoTaskTag *m2_1;
     int i;
     (void)pad00;
 
@@ -48,28 +44,17 @@ int ixion_summon_init(int id)
     }
     op_wot_triger(1);
 
-    m2_0 = &g_precam_task_tag;
-    EgoTaskTag_init(&m2_0);
-    m2_1 = &g_task_tag;
-    EgoTaskTag_init(&m2_1);
+    ego_task_tag_init(&g_precam_task_tag);
+    ego_task_tag_init(&g_task_tag);
 
-    m1[0] = &g_scene_root;
-    m1[1] = 0;
-    EgoCtrl_init(m1);
+    ego_ctrl_init(&g_scene_root, 0);
     g_scene_root.b1B = 1;
 
-    m1[0] = &g_sym_0f90;
-    m1[1] = 0;
-    EgoCtrl_init(m1);
+    ego_ctrl_init(&g_sym_0f90, 0);
     g_sym_0f90.b1B = 1;
 
-    m1[0] = &g_sym_0fb0;
-    m1[1] = 0;
-    EgoCtrl_init(m1);
-
-    m1[0] = &g_precam_effect_root;
-    m1[1] = 0;
-    EgoCtrl_init(m1);
+    ego_ctrl_init(&g_sym_0fb0, 0);
+    ego_ctrl_init(&g_precam_effect_root, 0);
 
     op_oef2_set2(g_effect_oef2);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
