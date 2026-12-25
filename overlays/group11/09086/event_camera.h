@@ -2,6 +2,7 @@
 #define FFX_ANIMA_EVENT_CAMERA_H
 
 #include "ego_cam_mat.h"
+#include "ego_screen_blur.h"
 #include "blur_node.h"
 #include "model_light_fade.h"
 
@@ -18,11 +19,7 @@ typedef struct AnimaEventCamera {
     EgoIVec rotationStep;
     EgoVec eyeOffset;             /* 0x330 */
     EgoVec targetOffset;          /* 0x360 */
-    EgoNode blur;                 /* 0x390 EgdBlur */
-    u8 blurAlpha;
-    u8 pad3AD[3];
-    float blurZoom;
-    s32 bufferOffset;
+    EgdBlur blur;                 /* 0x390 */
 } AnimaEventCamera;
 
 extern EgoCamMat g_camera_mat;
@@ -35,7 +32,7 @@ typedef char AnimaEventCameraLayout[
     offsetof(AnimaEventCamera, eye) == 0x180 &&
     offsetof(AnimaEventCamera, eyeOffset) == 0x330 &&
     offsetof(AnimaEventCamera, targetOffset) == 0x360 &&
-    offsetof(AnimaEventCamera, blurAlpha) == 0x3AC &&
+    offsetof(AnimaEventCamera, blur.alpha) == 0x3AC &&
     sizeof(AnimaEventCamera) == 0x3C0 ? 1 : -1];
 #endif
 
