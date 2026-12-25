@@ -277,7 +277,7 @@
       "EgoChr_set_org_mtx_thunk": "0x01B041A8",
       "EgoChr_clear_org_mtx_thunk": "0x01B04410",
       "EgoChr_play_motion_loop_thunk": "0x01B04480",
-      "func_01B044F0": "0x01B044F0",
+      "EgoChr_get_pos_thunk": "0x01B044F0",
       "EgoVec_init": "0x01B07648",
       "EgoOptpos_init": "0x01B080C8",
       "EgoStdMat_init": "0x01B0AA78",

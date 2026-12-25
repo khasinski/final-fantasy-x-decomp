@@ -49,7 +49,6 @@ extern void MsEffectSetSpeed(s32 a0, s32 a1);
 
 extern void EgoTgts_cleanup_simple(void *msg);
 extern void EgoTgts_detach_all(void *msg);
-extern void func_01B044F0(void *msg);
 
 static __inline__ void call_move_vec_init(EgoMoveVec *obj, EgoNode *parent, EgoVec *target)
 {
@@ -87,15 +86,7 @@ static __inline__ void call_optpos_init(EgoVec *obj, EgoNode *parent, void *chr,
     EgoOptpos_init(&m);
 }
 
-static __inline__ void call_44f0(EgoChr *chr, EgoFloat4 *out)
-{
-    struct { EgoChr *chr; EgoFloat4 *out; } m;
-    m.chr = chr;
-    m.out = out;
-    func_01B044F0(&m);
-}
-
-static __inline__ void call_4480(EgoChr *chr, int motion)
+static __inline__ void call_chr_play_motion_loop(EgoChr *chr, int motion)
 {
     struct { EgoChr *chr; int motion; } m;
     m.chr = chr;
@@ -138,27 +129,27 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
 
     case 11:
         if (fp->timer >= 45) {
-            EgoMoveVec *s1340 = &g_target_move_pos;
-            EgoVec *s11e0 = &g_caster_bone_pos;
-            EgoStdMat *s14f0 = &g_target_mat;
-            EgoVec *s12e0 = &g_target_scale;
-            EgoIVec *s0fb0 = &g_caster_ofs_ang;
+            EgoMoveVec *movePos = &g_target_move_pos;
+            EgoVec *bonePos = &g_caster_bone_pos;
+            EgoStdMat *targetMat = &g_target_mat;
+            EgoVec *targetScale = &g_target_scale;
+            EgoIVec *ofsAng = &g_caster_ofs_ang;
 
-            call_move_vec_init(s1340, &g_scene_root, s11e0);
-            call_44f0(tgt, &s1340->startPos);
-            s1340->accel = 0.0005f;
-            ego_vec_init(s12e0, &g_scene_root);
-            s12e0->v.x = 0.001f;
-            s12e0->v.y = 0.001f;
-            s12e0->v.z = 0.001f;
-            s12e0->v.w = 1.0f;
-            ego_std_mat_init(s14f0, &g_scene_root, &g_root_mat, &s1340->base, s0fb0, s12e0);
-            s14f0->order = 1;
-            ego_chr_set_org_mtx(tgt, s14f0);
-            call_4480(tgt, 0x51);
+            call_move_vec_init(movePos, &g_scene_root, bonePos);
+            ego_chr_get_pos(tgt, &movePos->startPos);
+            movePos->accel = 0.0005f;
+            ego_vec_init(targetScale, &g_scene_root);
+            targetScale->v.x = 0.001f;
+            targetScale->v.y = 0.001f;
+            targetScale->v.z = 0.001f;
+            targetScale->v.w = 1.0f;
+            ego_std_mat_init(targetMat, &g_scene_root, &g_root_mat, &movePos->base, ofsAng, targetScale);
+            targetMat->order = 1;
+            ego_chr_set_org_mtx(tgt, targetMat);
+            call_chr_play_motion_loop(tgt, 0x51);
             MsEffectSetMotion(tgt->id, 0x51);
             MsEffectSetSpeed(tgt->id, 0x200);
-            s1340->f50 = 0.000005f;
+            movePos->f50 = 0.000005f;
             fp->state++;
             fp->timer = 0;
         }
@@ -181,33 +172,33 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
         break;
 
     case 20: {
-        EgoVec *s1230 = &g_caster_optpos;
-        EgoNode *s988 = &g_scene_root;
-        EgoMoveVec *s1340 = &g_target_move_pos;
-        EgoVec *s1270 = &g_caster_bone_offset_pos;
-        EgoStdMat *s14f0 = &g_target_mat;
-        EgoSpinAng *s0ff0 = &g_target_spin_ang;
-        EgoIVec *s1040 = &g_caster_ang;
+        EgoVec *optpos = &g_caster_optpos;
+        EgoNode *sceneRoot = &g_scene_root;
+        EgoMoveVec *movePos = &g_target_move_pos;
+        EgoVec *boneOffsetPos = &g_caster_bone_offset_pos;
+        EgoStdMat *targetMat = &g_target_mat;
+        EgoSpinAng *spinAng = &g_target_spin_ang;
+        EgoIVec *casterAng = &g_caster_ang;
         float z;
         s32 r;
 
-        call_optpos_init(s1230, s988, g_caster_chr, 0xF);
-        sceVu0CopyVector(&s1340->startPos, &s1270->v);
-        call_move_vec_rebind(s1340, s1230);
+        call_optpos_init(optpos, sceneRoot, g_caster_chr, 0xF);
+        sceVu0CopyVector(&movePos->startPos, &boneOffsetPos->v);
+        call_move_vec_rebind(movePos, optpos);
         z = 0.0f;
-        s1340->f50 = z;
-        s1340->speed = 0.4f;
-        s1340->accel = z;
-        call_spin_ang_init(s0ff0, s988, 0.95f);
-        s0ff0->angle[0] = s1040->v.x;
-        s0ff0->angle[1] = s1040->v.y;
-        s0ff0->angle[2] = s1040->v.z;
-        s0ff0->speed[0] = (1 - (MsRnd() & 2)) << 16;
-        s0ff0->speed[1] = -((1 - (MsRnd() & 2)) << 15);
+        movePos->f50 = z;
+        movePos->speed = 0.4f;
+        movePos->accel = z;
+        call_spin_ang_init(spinAng, sceneRoot, 0.95f);
+        spinAng->angle[0] = casterAng->v.x;
+        spinAng->angle[1] = casterAng->v.y;
+        spinAng->angle[2] = casterAng->v.z;
+        spinAng->speed[0] = (1 - (MsRnd() & 2)) << 16;
+        spinAng->speed[1] = -((1 - (MsRnd() & 2)) << 15);
         r = MsRnd() & 2;
-        s14f0->n1 = &s0ff0->base;
-        s0ff0->speed[2] = (1 - r) << 14;
-        call_4480(tgt, 0x10);
+        targetMat->n1 = &spinAng->base;
+        spinAng->speed[2] = (1 - r) << 14;
+        call_chr_play_motion_loop(tgt, 0x10);
         fp->state++;
         fp->timer = 0;
         break;
