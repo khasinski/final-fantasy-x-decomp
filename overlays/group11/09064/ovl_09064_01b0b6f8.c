@@ -1,12 +1,6 @@
-#include "common.h"
-#include "externs.h"
+#include "looping_particle.h"
 
-struct PppMngFull;
-extern void _pppAllFreePObject(struct PppMngFull *);
-
-int scan_part_free(struct PppMngFull *slot)
+int scan_part_free(Slot80 *slot)
 {
-    g_PppCurrentHeapMgr = g_particle_heap_mgr;
-    _pppAllFreePObject(slot);
-    return 1;
+    return FreePart(slot);
 }

@@ -1,10 +1,7 @@
-#include "particle_step.h"
 /* Overlay 09232: optional callbacks and particle cleanup. */
-extern void *g_PppCurrentHeapMgr;
-extern unsigned char g_particle_heap_mgr[];
-int particle_free_pobject_done(void *p)
+#include "looping_particle.h"
+
+int particle_free_pobject_done(Slot80 *p)
 {
-    g_PppCurrentHeapMgr = g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
