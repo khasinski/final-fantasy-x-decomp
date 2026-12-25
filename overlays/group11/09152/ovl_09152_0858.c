@@ -8,7 +8,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 particle_apply_damage[];
+extern void particle_apply_damage(P8PObj *);
 extern u8 g_target_sound_cmds[];
 extern OvlHdr g_ovl_hdr;
 extern void *g_particle_heap_buf;

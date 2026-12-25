@@ -12,7 +12,7 @@ extern u8 g_particle_prop_ops[];
 extern P8Targets g_targets;
 extern P8Dmg g_target_damage[];
 extern P8PObj g_hit_particles[];
-extern u8 particle_apply_damage[];
+extern void particle_apply_damage(P8PObj *);
 extern u8 g_hit_sound_cmds[];
 extern void effect_poll_particles_and_terminate(P8Task *);
 

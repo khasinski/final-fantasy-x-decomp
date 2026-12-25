@@ -12,7 +12,7 @@ extern u8 g_beam_sound_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
 extern void lancet_beam_draw_task(P8Task *);
-extern u8 particle_apply_damage[];
+extern void particle_apply_damage(P8PObj *);
 extern u8 *g_shape_packet_buf;
 extern P8PppMgr g_particle_mgr;
 extern P8PObj g_caster_particle;
