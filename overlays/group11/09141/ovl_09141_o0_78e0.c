@@ -2,31 +2,25 @@
  * .text: 0x01B078E0..0x01B079C0 (1 function, 224B).
  */
 #include "common.h"
+#include "ego_init.h"
 
 typedef struct {
-    u8 pad00[0x20];
-    float v20[4];       /* 0x20 */
-    float v30[4];       /* 0x30 */
-    u8 b40;             /* 0x40 */
-} Ovl9141Data78E0;
-
-typedef struct {
-    Ovl9141Data78E0 *p; /* 0x00 */
+    EgoChrScl *p;       /* 0x00 */
     u8 flags;           /* 0x04 */
-} Ovl9141Arg78E0;
+} EgoChrSclVisitArg;
 
-extern void EgoVec_visit(Ovl9141Arg78E0 *arg);
+extern void EgoVec_visit(EgoChrSclVisitArg *arg);
 extern void MsGetChrScale(s32 idx, float *v);
 
-void EgoChrScl_visit(register Ovl9141Arg78E0 *arg)
+void EgoChrScl_visit(register EgoChrSclVisitArg *arg)
 {
     EgoVec_visit(arg);
     if ((u8)(arg->flags & 1) == 0) {
         return;
     }
-    MsGetChrScale(arg->p->b40, arg->p->v20);
-    arg->p->v20[0] = arg->p->v20[0] * arg->p->v30[0];
-    arg->p->v20[1] = arg->p->v20[1] * arg->p->v30[1];
-    arg->p->v20[2] = arg->p->v20[2] * arg->p->v30[2];
-    arg->p->v20[3] = arg->p->v30[3];
+    MsGetChrScale(arg->p->chrId, &arg->p->base.v.x);
+    arg->p->base.v.x = arg->p->base.v.x * arg->p->factor[0];
+    arg->p->base.v.y = arg->p->base.v.y * arg->p->factor[1];
+    arg->p->base.v.z = arg->p->base.v.z * arg->p->factor[2];
+    arg->p->base.v.w = arg->p->factor[3];
 }

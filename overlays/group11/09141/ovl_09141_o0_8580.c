@@ -2,24 +2,23 @@
  * .text: 0x01B08580..0x01B085E8 (1 function, 104B).
  */
 #include "common.h"
+#include "p6_overlay.h"
 
 typedef struct {
-    u8 pad00[0x24];
-    s32 w24;            /* 0x24 */
-    u8 pad28[0x08];
-    s32 w30;            /* 0x30 */
-    u8 b34;             /* 0x34 */
-} Ovl9141Data8580;
+    EgoIVec base;       /* 0x00 */
+    s32 yawOffset;      /* 0x30 */
+    u8 chrId;           /* 0x34 */
+} EgoChrAngState;
 
 typedef struct {
-    Ovl9141Data8580 *p; /* 0x00 */
-} Ovl9141Arg8580;
+    EgoChrAngState *p;  /* 0x00 */
+} EgoChrAngVisitArg;
 
-extern void EgoIVec_visit(Ovl9141Arg8580 *arg);
+extern void EgoIVec_visit(EgoChrAngVisitArg *arg);
 extern s32 ego_chr_get_yaw16(s32 a);
 
-void EgoChrAng_visit(register Ovl9141Arg8580 *arg)
+void EgoChrAng_visit(register EgoChrAngVisitArg *arg)
 {
     EgoIVec_visit(arg);
-    arg->p->w24 = ego_chr_get_yaw16(arg->p->b34) + arg->p->w30;
+    arg->p->base.v.y = ego_chr_get_yaw16(arg->p->chrId) + arg->p->yawOffset;
 }

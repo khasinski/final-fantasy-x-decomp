@@ -2,27 +2,20 @@
  * .text: 0x01B07210..0x01B072E4 (1 function, 212B).
  */
 #include "common.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
 
 typedef struct {
-    u8 pad00[0x20];
-    float v20[3];       /* 0x20 */
-    float f2C;          /* 0x2C */
-    u8 b30;             /* 0x30 */
-    u8 b31;             /* 0x31 */
-} Ovl9141Data7210;
-
-typedef struct {
-    Ovl9141Data7210 *p; /* 0x00 */
+    EgoChrPos *p;       /* 0x00 */
     u8 flags;           /* 0x04 */
-} Ovl9141Arg7210;
+} EgoChrPosVisitArg;
 
-extern void EgoVec_visit(Ovl9141Arg7210 *arg);
+extern void EgoVec_visit(EgoChrPosVisitArg *arg);
 extern void MsGetChrCenterPos(s32 idx, float *v);
 
-void EgoChrPos_visit(register Ovl9141Arg7210 *arg)
+void EgoChrPos_visit(register EgoChrPosVisitArg *arg)
 {
-    Ovl9141Data7210 *d;
+    EgoChrPos *d;
 
     EgoVec_visit(arg);
     if ((u8)(arg->flags & 1) == 0) {
@@ -30,9 +23,9 @@ void EgoChrPos_visit(register Ovl9141Arg7210 *arg)
     }
     d = arg->p;
     if ((u8)(d->b31 & 1) != 0) {
-        MsGetChrCenterPos(d->b30, d->v20);
+        MsGetChrCenterPos(d->chrId, &d->base.v.x);
     } else {
-        MsGetChrPos(d->b30, d->v20);
+        MsGetChrPos(d->chrId, &d->base.v.x);
     }
-    arg->p->f2C = 1.0f;
+    arg->p->base.v.w = 1.0f;
 }
