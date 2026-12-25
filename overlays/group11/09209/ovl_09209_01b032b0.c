@@ -14,25 +14,25 @@ static inline void copy_vec(void *dst, void *src)
 void diamond_dust_ice_block_start(void)
 {
     DiamondDustScene *s = g_scene_work;
-    P8PObj *it = &s->particles[s->iceBlockParticle];
+    FadeActor *it = &s->particles[s->iceBlockParticle];
 
     particle_mgr_start(g_particle_mgr, it, s->iceBlockParticle, 0.18f, 0, 0, 0);
-    copy_vec(&it->trans.f, s->focusPos);
-    it->rot.v.y = s->casterYaw;
-    it->offset.v.z = 90.0f;
-    it->trans.f[1] -= 1.0f;
+    copy_vec(it->position, s->focusPos);
+    it->rotation[1] = s->casterYaw;
+    it->offset[2] = 90.0f;
+    it->position[1] -= 1.0f;
 }
 
 void diamond_dust_shiva_aura_start(void)
 {
-    P8PObj *it = &g_scene_work->particles[1];
+    FadeActor *it = &g_scene_work->particles[1];
     DiamondDustScene *s = g_scene_work;
 
     particle_mgr_start(g_particle_mgr, it, 1, 0.13f, 0, 0, 0);
-    copy_vec(&s->particles[1].trans.f, s->casterStartPos);
-    it->rot.v.y = s->casterYaw;
-    it->offset.v.z = -5.0f;
-    it->trans.f[1] -= 0.5f;
+    copy_vec(s->particles[1].position, s->casterStartPos);
+    it->rotation[1] = s->casterYaw;
+    it->offset[2] = -5.0f;
+    it->position[1] -= 0.5f;
 }
 
 void diamond_dust_track_hand_pos(P8PObj *it)

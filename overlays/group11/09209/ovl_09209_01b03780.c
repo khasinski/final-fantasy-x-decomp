@@ -57,7 +57,7 @@ void diamond_dust_targets_resume_motion(void)
 void diamond_dust_ice_layers_hide(void)
 {
     DiamondDustScene *s = g_scene_work;
-    P8PObj *it = &s->particles[s->iceBlockParticle];
+    FadeActor *it = &s->particles[s->iceBlockParticle];
 
     it->flags |= 1;
     s->particles[4].flags |= 1;
@@ -66,7 +66,7 @@ void diamond_dust_ice_layers_hide(void)
 void diamond_dust_ice_layers_show(void)
 {
     DiamondDustScene *s = g_scene_work;
-    P8PObj *it = &s->particles[s->iceBlockParticle];
+    FadeActor *it = &s->particles[s->iceBlockParticle];
 
     it->flags &= ~1;
     s->particles[4].flags &= ~1;

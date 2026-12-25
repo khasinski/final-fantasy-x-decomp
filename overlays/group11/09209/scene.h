@@ -4,6 +4,7 @@
 #include "common.h"
 #include "p8_types.h"
 #include "p8_effects.h"
+#include "model_trail.h"
 #include "color_track.h"
 #include "blur_track.h"
 #include "animated_trail.h"
@@ -20,7 +21,7 @@ typedef struct {
 
 /* Scene work of Diamond Dust (09209 full, 0x62C0 bytes). */
 typedef struct {
-    P8PObj particles[8];                    /* 0x0000 */
+    FadeActor particles[8];                 /* 0x0000 */
     float casterMtx[4][4];                  /* 0x0980 */
     float casterRot[4];                     /* 0x09C0 */
     float casterPos[4];                     /* 0x09D0 */

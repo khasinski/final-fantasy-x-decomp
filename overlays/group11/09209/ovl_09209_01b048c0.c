@@ -1,8 +1,8 @@
 #include "vu0.h"
-#include "common.h"
+#include "scene.h"
 #include "p8_api.h"
 
-extern u8 *g_scene_work;
+extern DiamondDustScene *g_scene_work;
 
 static inline void copy_vec128(void *dst, void *src)
 {
@@ -11,28 +11,28 @@ static inline void copy_vec128(void *dst, void *src)
 
 void diamond_dust_pillar_reset_zoom_blur(void)
 {
-    u8 *base = g_scene_work;
-    u8 *a = base + 0x390;
-    u8 *p;
+    DiamondDustScene *scene = g_scene_work;
+    FadeActor *pillar = &scene->particles[3];
+    ScreenProjection *blur;
 
-    *(float *)(a + 0x6C) = 0.13f;
-    *(float *)(a + 0x68) = 0.13f;
-    *(float *)(a + 0x64) = 0.13f;
-    *(float *)(a + 0x60) = 0.13f;
-    copy_vec128(base + 0x460, base + 0x9E0);
-    *(float *)(a + 0xD4) -= 15.0f;
-    *(float *)(a + 0xE8) = -5.0f;
+    pillar->scale[3] = 0.13f;
+    pillar->scale[2] = 0.13f;
+    pillar->scale[1] = 0.13f;
+    pillar->scale[0] = 0.13f;
+    copy_vec128(pillar->position, scene->casterStartPos);
+    pillar->position[1] -= 15.0f;
+    pillar->offset[2] = -5.0f;
 
-    p = base + 0x5F00;
-    p[0xF0] = 0x80;
-    p[0xF1] = 0x80;
-    p[0xF2] = 0x80;
-    p[0xF3] = 0x30;
-    *(u16 *)(p + 0x124) = 4;
-    *(s32 *)(p + 0x120) = 0;
-    *(s32 *)(p + 0x110) = 0;
-    *(float *)(p + 0xF8) = 0.03f;
-    *(float *)(p + 0xFC) = 0.03f;
-    *(float *)(p + 0x100) = 0.03f;
-    effect_zoom_blur_start(p, 0x75);
+    blur = &scene->zoomBlurs[1];
+    blur->rgba[0] = 0x80;
+    blur->rgba[1] = 0x80;
+    blur->rgba[2] = 0x80;
+    blur->rgba[3] = 0x30;
+    blur->mode = 4;
+    blur->target = 0;
+    blur->w110 = 0;
+    blur->params[0] = 0.03f;
+    blur->params[1] = 0.03f;
+    blur->params[2] = 0.03f;
+    effect_zoom_blur_start(blur, 0x75);
 }

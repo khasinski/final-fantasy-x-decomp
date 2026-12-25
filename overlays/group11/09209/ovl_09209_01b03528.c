@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "common.h"
+#include "scene.h"
 #include "externs.h"
 
 
@@ -12,58 +12,54 @@ static inline void copy_vec128(void *dst, void *src)
 
 void diamond_dust_freeze_burst_start(void)
 {
-    u8 *s0 = g_scene_work;
-    u8 *s1 = g_particle_mgr;
-    u8 *s2 = s0 + 0x9E0;
-    u8 *s3;
+    DiamondDustScene *scene = (DiamondDustScene *)g_scene_work;
+    u8 *mgr = g_particle_mgr;
+    float *startPos = scene->casterStartPos;
+    FadeActor *part;
 
-    particle_mgr_free(s1, s0 + 0x260);
-    s3 = s0 + 0x390;
-    particle_mgr_start(s1, s3, 3, 0.13f, 0, 0, 0);
-    copy_vec128(s0 + 0x460, s2);
-    *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x6278);
-    *(float *)(s3 + 0xD4) -= 15.0f;
-    *(float *)(s3 + 0xE8) = -5.0f;
+    particle_mgr_free(mgr, &scene->particles[2]);
+    part = &scene->particles[3];
+    particle_mgr_start(mgr, part, 3, 0.13f, 0, 0, 0);
+    copy_vec128(part->position, startPos);
+    part->rotation[1] = scene->casterYaw;
+    part->position[1] -= 15.0f;
+    part->offset[2] = -5.0f;
 
-    s3 = s0 + 0x5F0;
-    particle_mgr_start(s1, s3, 5, 0.08f, 0, 0, 0);
-    copy_vec128(s0 + 0x6C0, s2);
-    {
-        s32 idx = *(s32 *)(s0 + 0x62AC);
-        u8 *cur = s0 + idx * 0x130;
-        *(u16 *)(cur + 0x124) &= ~1;
-    }
-    *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x6278);
-    *(float *)(s3 + 0xD4) -= 15.0f;
-    *(float *)(s3 + 0xE8) = -5.0f;
+    part = &scene->particles[5];
+    particle_mgr_start(mgr, part, 5, 0.08f, 0, 0, 0);
+    copy_vec128(part->position, startPos);
+    scene->particles[scene->iceBlockParticle].flags &= ~1;
+    part->rotation[1] = scene->casterYaw;
+    part->position[1] -= 15.0f;
+    part->offset[2] = -5.0f;
 
     {
-        u8 *p = s0 + 0x5B40;
-        p[0x82] = 0xFF;
-        p[0x81] = 0xFF;
-        p[0x80] = 0xFF;
-        p[0x83] = 0x80;
-        p[0x84] = 0xFF;
-        p[0x85] = 0xFF;
-        p[0x86] = 0xFF;
-        p[0x87] = 0;
-        *(s32 *)(p + 0x88) = 0;
-        p[0x98] = 0x48;
-        p[0x99] = 0;
-        effect_color_flash_start(p, 0x18);
+        ColorTrack *flash = &scene->freezeFlash;
+        flash->start[2] = 0xFF;
+        flash->start[1] = 0xFF;
+        flash->start[0] = 0xFF;
+        flash->start[3] = 0x80;
+        flash->end[0] = 0xFF;
+        flash->end[1] = 0xFF;
+        flash->end[2] = 0xFF;
+        flash->end[3] = 0;
+        flash->delay = 0;
+        flash->blend = 0x48;
+        flash->fix = 0;
+        effect_color_flash_start(flash, 0x18);
     }
     {
-        u8 *p = s0 + 0x5DC0;
-        p[0xF0] = 0x80;
-        p[0xF1] = 0x80;
-        p[0xF2] = 0x80;
-        p[0xF3] = 0x30;
-        *(u16 *)(p + 0x124) = 4;
-        *(float *)(p + 0xFC) = 0.05f;
-        *(s32 *)(p + 0x120) = 0;
-        *(s32 *)(p + 0x110) = 0;
-        *(s32 *)(p + 0xF8) = 0;
-        *(s32 *)(p + 0x100) = 0;
-        effect_zoom_blur_start(p, 0x32);
+        ScreenProjection *blur = &scene->zoomBlurs[0];
+        blur->rgba[0] = 0x80;
+        blur->rgba[1] = 0x80;
+        blur->rgba[2] = 0x80;
+        blur->rgba[3] = 0x30;
+        blur->mode = 4;
+        blur->params[1] = 0.05f;
+        blur->target = 0;
+        blur->w110 = 0;
+        blur->params[0] = 0.0f;
+        blur->params[2] = 0.0f;
+        effect_zoom_blur_start(blur, 0x32);
     }
 }
