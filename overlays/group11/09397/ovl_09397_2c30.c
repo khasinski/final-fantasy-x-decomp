@@ -10,7 +10,7 @@ static inline int lerp_int(int x, int t, int d)
     return (t * x) / d;
 }
 
-void dissolve_death_hsv_desat_task(void *task)
+void dissolve_death_hsv_desat_task(P8Task *task)
 {
     DissolveDeathWork *effect = g_scene_work;
     int t, s, v;

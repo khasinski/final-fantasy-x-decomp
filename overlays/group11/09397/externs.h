@@ -2,9 +2,11 @@
 #define OVL_09397_EXTERNS_H
 
 #include "p8_api.h"
+#include "scene.h"
 
 /* Shared extern declarations for overlay container 09397. */
-extern unsigned char g_particle_mgr[];
+extern P8PppMgr g_particle_mgr;
+extern DissolveDeathWork *g_scene_work;
 extern unsigned char *g_caster_mdc;
 
 #endif /* OVL_09397_EXTERNS_H */

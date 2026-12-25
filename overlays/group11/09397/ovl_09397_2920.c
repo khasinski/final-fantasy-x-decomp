@@ -1,62 +1,22 @@
-#include "color_track.h"
+#include "effect_script.h"
 #include "p8_task_vector.h"
-#include "p8_types.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    u8 pad00[0x10];
-    float f10;
-    u8 pad14[0x2C];
-} Sub1110_9397;
-
-typedef struct {
-    u8 pad00[0xC4];
-    float fC4;
-    u8 padC8[0x8];
-    u_long128 qD0;
-    float fE0;
-    float fE4;
-    float fE8;
-} Spawn9397;
-
-typedef struct {
-    u8 pad00[0x2C];
-    int w2C;
-} TaskArg9397;
-
-typedef struct {
-    u8 pad0000[0xE44];
-    float fE44;
-    u8 pad0E48[0x8];
-    u_long128 qE50;
-    ColorTrack subE60[4];
-    u8 pad10E0[0x30];
-    Sub1110_9397 sub1110;
-    u8 pad1150[0x40];
-    u8 sub1190[0x2B8];
-    float f1448;
-    int w144C;
-    int w1450;
-    int w1454;
-    int w1458;
-} Obj9397_B;
 
 extern int g_flash_delay_frames[];
 extern int g_flash_duration_frames[];
-extern Obj9397_B *g_scene_work;
 extern void dissolve_death_uv_shell_task(P8Task *);
-
 
 /* Start four intro screen flashes, warm directional lighting, and a gray fade for dissolve death. */
 void dissolve_death_intro_flashes_start(void)
 {
     float lightColor[4];
     float lightDir[2];
-    Obj9397_B *work = g_scene_work;
-    ColorTrack *flash = work->subE60;
-    Sub1110_9397 *fade = &work->sub1110;
-    u8 *lightMgr = work->sub1190;
+    DissolveDeathWork *work = g_scene_work;
+    ColorTrack *flash = work->flashes;
+    P8Fade *fade = &work->fades[0];
+    LightMgr *lightMgr = &work->lightMgr;
     int i;
 
     for (i = 0; i < 4; i++, flash++) {
@@ -75,7 +35,7 @@ void dissolve_death_intro_flashes_start(void)
     }
 
     effect_screen_fade_gray_start(fade, 1.0f, 0.5f, 30, 0);
-    fade->f10 = 0.65f;
+    fade->end[0] = 0.65f;
 
     lightColor[0] = 0.0f;
     lightColor[1] = 0.0f;
@@ -97,35 +57,35 @@ void dissolve_death_intro_flashes_start(void)
 /* Arm fade counters and enqueue the animated UV-shell overlay task. */
 void dissolve_death_uv_shell_start(void)
 {
-    Obj9397_B *work = g_scene_work;
+    DissolveDeathWork *work = g_scene_work;
 
-    work->w144C = 120;
-    work->w1454 = 185;
-    work->w1458 = 185;
-    work->w1450 = 120;
-    work->f1448 = 0.0f;
+    work->uvFadeIn = 120;
+    work->uvFadeOut = 185;
+    work->uvFadeOutMax = 185;
+    work->uvFadeInMax = 120;
+    work->uvScroll = 0.0f;
     effect_task_enqueue(effect_task_alloc(dissolve_death_uv_shell_task));
 }
 
 /* Periodically allocate and spawn a rising spark particle around the dissolving character. */
-void dissolve_death_spawn_sparks_step(TaskArg9397 *timer)
+void dissolve_death_spawn_sparks_step(EffectScript *vm)
 {
-    Obj9397_B *work = g_scene_work;
-    Spawn9397 *spark;
+    DissolveDeathWork *work = g_scene_work;
+    P8PObj *spark;
 
-    timer->w2C--;
-    if (timer->w2C > 0) {
+    vm->reg[0].number--;
+    if (vm->reg[0].number > 0) {
         return;
     }
 
-    timer->w2C = (rand() % 11) + 10;
+    vm->reg[0].number = (rand() % 11) + 10;
     spark = particle_obj_pool_alloc();
     if (spark != 0) {
-        particle_mgr_start(g_particle_mgr, spark, 1, 0.2f, 0, 0, 0);
-        P8CopyTaskVector(&spark->qD0, &work->qE50);
-        spark->fC4 = work->fE44;
-        spark->fE0 = op_random(30.0f);
-        spark->fE4 = op_random(10.0f) + -30.0f;
-        spark->fE8 = op_random(30.0f);
+        particle_mgr_start(&g_particle_mgr, spark, 1, 0.2f, 0, 0, 0);
+        P8CopyTaskVector(&spark->trans.q, &work->casterPos.q);
+        spark->rot.v.y = work->casterYaw;
+        spark->offset.v.x = op_random(30.0f);
+        spark->offset.v.y = op_random(10.0f) + -30.0f;
+        spark->offset.v.z = op_random(30.0f);
     }
 }

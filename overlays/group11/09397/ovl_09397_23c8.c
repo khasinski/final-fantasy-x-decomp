@@ -9,34 +9,18 @@
 #include "p8_types.h"
 
 #include "ovl_resident.h"
-#include "p8_api.h"
-typedef struct {
-    u8 pad0000[0xE40];
-    int wE40;
-    float fE44;
-    int wE48;
-    int wE4C;
-    u_long128 qE50;
-    u8 pad0E60[0x330];
-    u8 sub1190[0x2B0];
-    int w1440;
-    u8 pad1444[0x18];
-    int w145C;
-} Obj9397;
+#include "externs.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern int g_targets[];
 extern int g_effect_id;
-extern P8PppMgr g_particle_mgr;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 extern int g_caster_motion_seq_done;
-extern Obj9397 *g_scene_work;
-extern u8 *g_caster_mdc;
 extern u8 *g_caster_hsv_palette;
 extern u8 g_effect_oef2_data[];
 
@@ -62,7 +46,7 @@ int dissolve_death_scene_init(void)
     g_ppp_packet_buf = base + 0x40000;
     g_caster_mdc = base + 0x180000;
     g_caster_hsv_palette = base + 0x1C0000;
-    g_scene_work = (Obj9397 *)(base + 0x1C6800);
+    g_scene_work = (DissolveDeathWork *)(base + 0x1C6800);
     g_targets[0] = 0x14;
     g_targets[1] = 0;
     effect_targets_init_field(g_effect_id);
@@ -81,7 +65,7 @@ int dissolve_death_scene_init(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    effect_light_mgr_init(g_scene_work->sub1190);
+    effect_light_mgr_init(&g_scene_work->lightMgr);
 
     task = effect_task_alloc(dissolve_death_particles_task);
     task->group = 2;
@@ -92,12 +76,12 @@ int dissolve_death_scene_init(void)
 
 void dissolve_death_script_task(P8Task *a0)
 {
-    Obj9397 *s1 = g_scene_work;
+    DissolveDeathWork *s1 = g_scene_work;
     int s0 = effect_script_run(&g_scene_script);
 
     effect_motion_seq_update(&g_caster_motion_seq);
     if (s0 == 1) {
-        s1->w145C = 1;
+        s1->done = 1;
         dissolve_death_cleanup();
         effect_task_free(a0);
     }
@@ -105,30 +89,30 @@ void dissolve_death_script_task(P8Task *a0)
 
 void dissolve_death_particles_task(P8Task *task)
 {
-    Obj9397 *s0 = g_scene_work;
+    DissolveDeathWork *s0 = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->w145C == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->done == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }
 
 void dissolve_death_work_init(void)
 {
-    Obj9397 *s0 = g_scene_work;
+    DissolveDeathWork *s0 = g_scene_work;
 
     s0->wE40 = 0;
-    s0->fE44 = effect_target_get_yaw(-1);
+    s0->casterYaw = effect_target_get_yaw(-1);
     s0->wE48 = 0;
     s0->wE4C = 0;
-    effect_target_get_pos(-1, &s0->qE50, 3);
-    s0->w1440 = 0;
-    s0->w145C = 0;
+    effect_target_get_pos(-1, &s0->casterPos, 3);
+    s0->dissolveTask = 0;
+    s0->done = 0;
     g_caster_motion_seq_done = 1;
 }
 
 void dissolve_death_cleanup(void)
 {
-    effect_light_mgr_restore(g_scene_work->sub1190);
+    effect_light_mgr_restore(&g_scene_work->lightMgr);
     Ch_ClutDispose(effect_target_get_handle(-1));
     effect_target_set_calc_norm(-1, 0);
     effect_target_set_draw_en_effect(-1, 0);
