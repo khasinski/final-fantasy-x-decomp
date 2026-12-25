@@ -1,13 +1,6 @@
 #include "p8_effects.h"
+#include "p8_api.h"
 /* Shared 09193-family follower task update (272 B, ~35 containers). */
-
-extern void effect_target_get_pos(int, float *, int);
-extern float effect_target_get_yaw(int);
-extern void vec3_add_rotated_offset(float *, float *, P8SoundFollower *);
-extern void effect_vec_copy(void *, float *);
-extern void effect_targets_get_center_pos(float *);
-extern int effect_sound_seq_update(P8SoundSequence *);
-extern void effect_task_free(P8Task *);
 
 void effect_sound_follower_task(P8Task *t)
 {
