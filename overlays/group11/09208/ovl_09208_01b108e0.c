@@ -4,48 +4,16 @@
 #include "externs.h"
 #include "ovl_resident.h"
 #include "ego_init.h"
-
-typedef struct {
-    EgoNode *obj;
-    EgoNode *parent;
-} EgoNodeAttachArg;
+#include "ego_children.h"
 
 extern int g_caster_id;
 extern float MsGetChrHeight(s32);
-extern s32 MsGetChrFly(s32);
 extern float MsGetChrBtlPosHeight(s32);
 
-static inline void call_3bb0(void *a, void *b) {
-    void *m[2];
-    m[0] = a;
-    m[1] = b;
-    EgoChr_get_ground_pos_thunk(m);
-}
-
-static inline void call_3cc8(void *a, void *b) {
-    void *m[2];
-    m[0] = a;
-    m[1] = b;
-    EgoChr_get_yaw16_thunk(m);
-}
-
 void EgoTgts_visit_fall(EgoShortVisit *a0) {
-    float pos[4];
-    EgoNode *s2 = a0->cur;
+    EgoFloat4 pos;
 
-    if (s2->mark == a0->mark) {
-        a0->done = 0;
-    } else {
-        EgoNode *s0 = s2->last;
-        while (s0 != s2) {
-            a0->cur = s0;
-            s0 = s0->prev;
-            a0->cur->klass->methods[EGO_NODE_VISIT].visitShort(a0);
-        }
-        a0->cur = s2;
-        s2->mark = a0->mark;
-        a0->done = 1;
-    }
+    EgoVisitShortChildren(a0);
 
     if (a0->done & 1) {
         TargetGroup *o = (TargetGroup *)a0->cur;
@@ -66,17 +34,17 @@ void EgoTgts_visit_fall(EgoShortVisit *a0) {
                     continue;
                 }
                 it->f280 += o->f1714;
-                call_3bb0(&it->character, pos);
-                pos[0] = it->position.v.y;
+                ego_chr_get_ground_pos(&it->character, &pos);
+                pos.x = it->position.v.y;
                 if (it->h284 <= 0) {
-                    pos[1] -= MsGetChrHeight(it->character.id) * 0.5f;
+                    pos.y -= MsGetChrHeight(it->character.id) * 0.5f;
                 } else {
                     if (MsGetChrFly(it->character.id) != 0) {
-                        pos[1] += MsGetChrBtlPosHeight(it->character.id);
+                        pos.y += MsGetChrBtlPosHeight(it->character.id);
                     }
                 }
                 vel = it->f280;
-                if (vel >= 0.0f && (ground = pos[1], pos[0] + vel >= ground)) {
+                if (vel >= 0.0f && (ground = pos.y, pos.x + vel >= ground)) {
                     if (it->h284 > 0) {
                         it->position.v.y = ground;
                         it->age |= 1;
@@ -86,7 +54,7 @@ void EgoTgts_visit_fall(EgoShortVisit *a0) {
                         it->f280 = vel * -0.22f;
                         it->position.v.y = ground - vel * t;
                         if (it->h284 > 0) {
-                            call_3cc8(&it->character, &it->rotation.v);
+                            ego_chr_get_yaw16(&it->character, &it->rotation.v);
                             MsSetDamage(g_caster_id, it->character.id, 0);
                         }
                     }
@@ -101,13 +69,6 @@ void EgoTgts_visit_fall(EgoShortVisit *a0) {
     }
 }
 
-void EgoTgts_push_front(EgoNodeAttachArg *a0) {
-    EgoNode *v0 = a0->obj;
-    EgoNode *a1 = a0->parent;
-    a1->next = v0;
-    v0->count++;
-    a1->prev = v0->last;
-    v0->last->next = a1;
-    v0->last = a1;
-    a1->parent = v0;
+void EgoTgts_push_front(EgoAppendChildArg *a0) {
+    EgoAppendChild(a0);
 }
