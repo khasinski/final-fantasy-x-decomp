@@ -3,10 +3,10 @@
 #include "ovl_vec.h"
 
 extern Vec4 g_rot_vec;
-extern int g_pkt_base;
-extern int g_env_tri_packet_ptr;
+extern void *g_pkt_base;
+extern void *g_env_tri_packet_ptr;
 
-void vu0_env_tri_set_pkt_buf(int pkt)
+void vu0_env_tri_set_pkt_buf(void *pkt)
 {
     g_pkt_base = pkt;
     g_env_tri_packet_ptr = pkt;

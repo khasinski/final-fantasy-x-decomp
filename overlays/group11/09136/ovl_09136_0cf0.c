@@ -2,14 +2,14 @@
 #include "task_transition.h"
 
 extern int g_screen_fade_in_remaining;
-extern int g_env_tri_packet_buf;
+extern void *g_env_tri_packet_buf;
 extern u8 g_particle_mgr[];
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern void effect_task_terminate_after_delay(P8Task *);
 
 extern void vu0_env_tri_add_rot(float, float);
-extern void vu0_env_tri_set_pkt_buf(int);
-extern int particle_mgr_update(void *, int);
+extern void vu0_env_tri_set_pkt_buf(void *);
+extern int particle_mgr_update(void *, void *);
 
 void effect_env_tri_particles_task_slow(P8Task *a0)
 {
