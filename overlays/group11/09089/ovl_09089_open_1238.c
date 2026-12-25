@@ -1,15 +1,9 @@
-#include "particle_step.h"
+#include "looping_particle.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09089
  * .text: 0x01B01238..0x01B014E0 (2 functions).
  */
-#include "particle_runtime.h"
-
-#include "ovl_resident.h"
-#include "ovl_globals.h"
 extern float g_tear_bone_offset[];
 extern float g_tear_bone_index;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern void *g_yuna_chr;
 extern float g_tear_mtx[];
@@ -28,18 +22,9 @@ int spring_tear2_init(Slot80 *o)
     effect_debug_log(g_msg_s1_tear2_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
-    o->pose.position.x = -33.2944336f;
-    o->pose.position.y = -1.60089302f;
-    o->pose.position.z = -17.7085419f;
-    o->pose.position.w = 1.0f;
-    o->pose.angles[0] = 0;
-    o->pose.angles[1] = -0x728B;
-    o->pose.angles[2] = 0;
-    o->pose.angles[3] = 1;
-    o->pose.scale[0] = 0.00865000021f;
-    o->pose.scale[1] = 0.00865000021f;
-    o->pose.scale[2] = 0.00865000021f;
-    o->pose.scale[3] = 1.0f;
+    SetPartPosition(o, -33.2944336f, -1.60089302f, -17.7085419f);
+    SetPartAngles(o, 0, -0x728B, 0);
+    SetPartScale(o, 0.00865000021f);
     MsCopyCameraMatrix(m0);
     sceVu0InversMatrix(m1, m0);
     sceVu0CopyMatrix(g_tear_mtx, m1);
@@ -64,12 +49,5 @@ int spring_tear2_update(Slot80 *o)
     sceVu0CopyMatrix(g_pppWorldMatrix, m1);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(o);
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppStartPart(o, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
-    }
-    return 1;
+    return RunLoopingPart(o, 1);
 }

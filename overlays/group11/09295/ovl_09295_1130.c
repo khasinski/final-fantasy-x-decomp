@@ -7,10 +7,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p8_api.h"
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
+#include "p8_math.h"
 
 
 extern int MsGetChrDir(s32, void *);
@@ -22,7 +19,6 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
     float v20[4];
     float v30[4];
     s32 i;
-    float ang;
 
     if (arg->remaining >= 19) {
         return;
@@ -32,13 +28,7 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
     v30[0] = 0.0f;
     v30[2] = 0.0f;
     MsGetChrDir(arg->characterId, &v30[1]);
-    ang = 4.712389f - v30[1];
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    v30[1] = ang;
+    v30[1] = wrapped_angle(4.712389f - v30[1]);
 
     for (i = 0; i < 3; i++) {
         ShapeParticle *p = simple_particle_pool_alloc();

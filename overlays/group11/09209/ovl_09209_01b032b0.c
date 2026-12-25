@@ -1,15 +1,9 @@
 #include "scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
 
 extern u8 g_particle_mgr[];
 extern DiamondDustScene *g_scene_work;
-
-
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void diamond_dust_ice_block_start(void)
 {

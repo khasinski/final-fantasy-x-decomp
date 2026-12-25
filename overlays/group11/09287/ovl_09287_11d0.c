@@ -1,5 +1,6 @@
 #include "p8_types.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 extern P8Targets g_targets;
 extern P8PObj g_hit_particles[];
@@ -11,13 +12,7 @@ void bash_charge_orient_targets_cb(void)
     P8PObj *s1 = g_hit_particles;
 
     for (i = 0; i < g_targets.count; i++, s1++) {
-        float ang = effect_target_get_yaw(-1) + 3.1415927f;
-        if (ang > 3.1415927f) {
-            ang -= 6.2831855f;
-        } else if (ang < -3.1415927f) {
-            ang += 6.2831855f;
-        }
-        s1->rot.v.y = ang;
+        s1->rot.v.y = wrapped_angle(effect_target_get_yaw(-1) + 3.1415927f);
     }
 }
 

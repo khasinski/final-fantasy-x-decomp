@@ -4,6 +4,7 @@
  * the caster. The effect ends when all particles are done. */
 #include "rotating_beam.h"
 #include "p8_particle_setup.h"
+#include "p8_math.h"
 #include "vu0.h"
 #include "externs.h"
 
@@ -42,7 +43,6 @@ int lancet_scene_init(void)
     P8PppMgr *mgr;
     P8PObj *p;
     P8Task *t;
-    float ang;
 
     g_particle_heap_buf = base;
     g_ppp_packet_buf = base + 0x40000;
@@ -67,13 +67,7 @@ int lancet_scene_init(void)
     p = &g_target_particle;
     particle_mgr_start(mgr, p, 1, 0.07f, 0, 0, particle_apply_damage);
     MMI_COPY_VEC_A3(p->trans.f, v20);
-    ang = v00[1] + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    p->rot.v.y = ang;
+    p->rot.v.y = wrapped_angle(v00[1] + 3.1415927f);
     p->param.chr = effect_target_get_chr_id(0);
 
     p = &g_caster_particle;

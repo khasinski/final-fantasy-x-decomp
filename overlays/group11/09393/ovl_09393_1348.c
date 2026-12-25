@@ -2,6 +2,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "p8_math.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B01348..0x01B0167C, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B01348..0x01B0167C (1 function)
  */
@@ -59,25 +60,11 @@ void hellbiter_bite_strike_task(P8Task *task)
         vec[1] = 0.0f;
         flip = rand() & 1;
         if (flip == 0) {
-            float a = vec[1] + 3.1415927f;
-            if (a > 3.1415927f) {
-                a -= 6.2831855f;
-            } else if (a < -3.1415927f) {
-                a += 6.2831855f;
-            }
-            vec[1] = a;
+            vec[1] = wrapped_angle(vec[1] + 3.1415927f);
         }
 
         effect_motion_seq_init_sys(chr, &g_head_motion_seqs[slot], g_head_bite_motion_cmds);
-        {
-            float b = vec[1] + op_random(0.7853982f);
-            if (b > 3.1415927f) {
-                b -= 6.2831855f;
-            } else if (b < -3.1415927f) {
-                b += 6.2831855f;
-            }
-            w->headRot[slot].v.y = b;
-        }
+        w->headRot[slot].v.y = wrapped_angle(vec[1] + op_random(0.7853982f));
         effect_target_make_scale_rot_mtx(chr, &w->headMtx[slot], w->headRot[slot].f);
         effect_target_set_hide_effect(chr, 0);
 

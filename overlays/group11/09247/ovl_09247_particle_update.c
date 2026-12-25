@@ -31,7 +31,7 @@ void EgoNdPartL_visit(Update *ctx)
         while (child != o) {
             ctx->node = child;
             child = child->prev;
-            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)ctx);
+            EgoVisitShortNode((EgoNode *)ctx->node, (EgoShortVisit *)ctx);
         }
         ctx->node = o;
         o->tick = ctx->tick;

@@ -1,16 +1,12 @@
 #include "particle_part_scene.h"
 #include "animated_particle_slot.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 extern PartScene9348 *g_scene_work;
 extern u8 g_particle_mgr_cfg2[];
 
-
-static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 static inline void copy_vec_r(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);

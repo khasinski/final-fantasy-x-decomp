@@ -13,7 +13,7 @@ void all_attack_impact_se_wait_seq(W3Task *t)
 void all_attack_impact_blast_seq(W3Task *t)
 {
     RcefObj *o=(RcefObj *)t;
-    rcefObjSetMode(o,0x40);
+    rcefObjSetMode(o, RCEF_OBJ_WORLD_AXES);
     o->scale[2]=o->scale[1]=o->scale[0]=0.05f;
     o->scale[3]=0;
     rcefMainKickPar(&g_RcefMainCtx,o,0,2);
@@ -39,5 +39,5 @@ void all_attack_final_damage_seq(W3Task *t)
 {
     int i;
     for(i=0;i<g_RcefMainCtx.target_count;i++)rcefSetDamage(g_RcefMainCtx.targets[i],0);
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }

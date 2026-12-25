@@ -12,7 +12,7 @@ float rcVec3fLength(Vec4 *v);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
-#define RAND_SCALE() ((float)rand() * 4.6566128730773926e-10f * 0.4f + 1.0f)
+#define RAND_SCALE() (RCEF_RANDOM() * 0.4f + 1.0f)
 
 void all_attack_init_targets_seq(W3Task *t)
 {

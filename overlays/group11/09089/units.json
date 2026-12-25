@@ -9,9 +9,9 @@
     "functions": 21,
     "discovered_code_bytes": 2076,
     "syms": {
-      "D_01B02C50": "0x01B02C50",
-      "D_01B02C60": "0x01B02C60",
-      "D_01B02C70": "0x01B02C70"
+      "g_look_at_up": "0x01B02C50",
+      "g_msg_tt_scene_init": "0x01B02C60",
+      "g_msg_tt_scene_close": "0x01B02C70"
     }
   },
   {

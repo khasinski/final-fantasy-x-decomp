@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 extern int g_target_count;
 extern MotionPath9295 g_target_paths[];
@@ -42,8 +43,6 @@ void thwack_launch_path_task(P8Task *task)
     float pos[4];
     MotionPath9295 *e;
     float t;
-    float *angp;
-    float ang;
 
     e = task->arg.work;
     if (e->delay > 0) {
@@ -63,19 +62,9 @@ void thwack_launch_path_task(P8Task *task)
     sceVu0AddVector(pos, e->origin, pos);
     pos[3] = 1.0f;
 
-    {
-        float d = e->angularVelocity;
-        angp = &e->rotation[0];
-        ang = *angp + d;
-        if (ang > 3.1415927f) {
-            ang -= 6.2831855f;
-        } else if (ang < -3.1415927f) {
-            ang += 6.2831855f;
-        }
-        *angp = ang;
-    }
+    wrap_angle(&e->rotation[0], e->angularVelocity);
 
-    effect_target_make_scale_rot_mtx(e->target, e->transform, angp);
+    effect_target_make_scale_rot_mtx(e->target, e->transform, &e->rotation[0]);
     MMI_COPY_VEC_A3(e->position, pos);
 
     if (effect_motion_seq_update(&e->motion) == 1 && e->remaining <= 0) {

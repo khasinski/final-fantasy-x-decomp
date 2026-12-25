@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_math.h"
 
 
 
@@ -13,8 +14,6 @@ void bahamut_summon_approach_spin_step(void)
     float rotMtx[4][4];
     FadeScene *scene = (FadeScene *)g_scene_work;
     FadeActor *ringPart;
-    float *spinYawPtr;
-    float ang;
     int shade;
 
     scene->target[0] -= scene->velocity[0];
@@ -22,17 +21,7 @@ void bahamut_summon_approach_spin_step(void)
     scene->position[0] = scene->target[0] + op_random(0.1f);
     scene->position[2] = scene->target[2] + op_random(0.1f);
     effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
-    spinYawPtr = &scene->velocity[1];
-    {
-        float step = 0.062831856f;
-        ang = scene->velocity[1] + step;
-    }
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    *spinYawPtr = ang;
+    wrap_angle(&scene->velocity[1], 0.062831856f);
     sceVu0UnitMatrix(rotMtx);
     sceVu0RotMatrixY(rotMtx, rotMtx, scene->velocity[1]);
     sceVu0MulMatrix(scene->model, scene->model, rotMtx);

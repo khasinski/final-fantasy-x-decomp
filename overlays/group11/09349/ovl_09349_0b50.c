@@ -8,6 +8,7 @@
 #include "ffx/oef2.h"
 #include "vu0.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_particle_heap_buf;
@@ -29,12 +30,6 @@ extern void meteor_strike_main_task(P8Task *);
 extern void meteor_strike_attach_bone92_cb(P8PObj *);
 extern void meteor_strike_emit_sparks_cb(ParticleProjectile *);
 
-
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
-
 #define COPY_VEC(dst_ptr, src_ptr) copy_vec((dst_ptr), (src_ptr))
 
 int meteor_strike_scene_init(void)
@@ -48,7 +43,6 @@ int meteor_strike_scene_init(void)
     P8PObj *obj;
     float y;
     int t;
-    float ang;
     P8Task *p;
 
     float *p10;
@@ -114,13 +108,7 @@ int meteor_strike_scene_init(void)
     particle_mgr_start(mgr, obj, 1, 0.1f, t + 45, 0, effect_apply_damage_all);
     COPY_VEC(obj->trans.f, p20);
     obj->offset.v.z = -6.0f;
-    ang = v00[1] + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    obj->rot.v.y = ang;
+    obj->rot.v.y = wrapped_angle(v00[1] + 3.1415927f);
     effect_sound_seq_init(heap + 0x168040, &g_res_data, g_hit_sound_cmds);
     obj->attachment = heap + 0x168040;
 
@@ -128,13 +116,7 @@ int meteor_strike_scene_init(void)
     particle_mgr_start(mgr, obj, 0, 0.25f, t + 47, 0, 0);
     COPY_VEC(obj->trans.f, p20);
     obj->offset.v.z = -6.0f;
-    ang = v00[1] + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    obj->rot.v.y = ang;
+    obj->rot.v.y = wrapped_angle(v00[1] + 3.1415927f);
 
     effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.5f, 30, 0);
     effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 16, t + 57);

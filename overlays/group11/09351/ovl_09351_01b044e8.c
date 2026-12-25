@@ -1,6 +1,7 @@
 #include "vu0.h"
 #include "model_particle_scene.h"
 #include "p8_api.h"
+#include "p8_math.h"
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -17,20 +18,11 @@ void hellfire_rear_stance_start(void)
     ParticleShake *s1;
     Burst *impact;
     P8Task *t;
-    float *p;
-    float ang;
 
     s2->facing[0] = 0.0f;
     s2->facing[1] = s2->heading;
     s2->facing[2] = 0.0f;
-    p = &s2->facing[1];
-    ang = *p + -0.5235988f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    *p = ang;
+    wrap_angle(&s2->facing[1], -0.5235988f);
 
     effect_target_make_scale_rot_mtx(-1, s2->transform, s2->facing);
     COPY_VEC(s2->transform[3], s2->rear);

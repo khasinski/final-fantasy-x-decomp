@@ -136,7 +136,7 @@ void rcef_seq_dispatch_finish(W3Task *t)
 
 void rcef_seq_task_finish(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 /* caster motion 106 */
@@ -156,7 +156,7 @@ void rcef_seq_reset_caster_and_finish(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefResetCasterMotion();
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 /* spark, optpos 37, z -17, scale 0.075 */
@@ -165,14 +165,8 @@ void single_shot_bone37_charge_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 37);
-    o->pos[0] = 0;
-    o->pos[1] = -23.0f;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
-    o->scale[0] = 0.075f;
-    o->scale[1] = 0.075f;
-    o->scale[2] = 0.075f;
-    o->scale[3] = 0;
+    rcef_obj_set_pos(o, 0, -23.0f, 0);
+    rcef_obj_set_scale(o, 0.075f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 3);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);

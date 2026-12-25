@@ -32,9 +32,9 @@
     "functions": 21,
     "discovered_code_bytes": 1444,
     "syms": {
-      "D_01B01B40": "0x01B01B40",
-      "D_01B01B50": "0x01B01B50",
-      "D_01B01B60": "0x01B01B60"
+      "g_look_at_up": "0x01B01B40",
+      "g_msg_tt_scene_init": "0x01B01B50",
+      "g_msg_tt_scene_close": "0x01B01B60"
     }
   },
   {

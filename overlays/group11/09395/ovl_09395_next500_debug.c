@@ -1,8 +1,6 @@
 /* Overlay 09395: ring helpers; ee-gcc 2.96 with period assembler. */
 #include "ffx/types.h"
 
-#include "../../types/TtVec.h"
-
 int effect_debug_log(char *fmt, ...)
 {
     return 0;

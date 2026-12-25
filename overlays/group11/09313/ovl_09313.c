@@ -285,15 +285,7 @@ void gatling_gun_shell_spawn_task(P8Task *a0)
     vec3_add_rotated_offset(rot, p->pos, v);
 
     p->pos[1] -= 22.0f;
-    {
-        float ry = rot[1] + op_random(0.15f);
-        if (ry > 3.1415927f) {
-            ry -= 6.2831855f;
-        } else if (ry < -3.1415927f) {
-            ry += 6.2831855f;
-        }
-        rot[1] = ry;
-    }
+    rot[1] = wrapped_angle(rot[1] + op_random(0.15f));
 
     v[0] = op_random(0.15f) + 3.6f;
     v[2] = 0.0f;

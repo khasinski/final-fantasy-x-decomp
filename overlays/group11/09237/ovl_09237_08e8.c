@@ -60,7 +60,7 @@ void rcef_seq_reset_caster_wait_sound(W3Task *t)
 
 void rcef_seq_task_finish(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void bad_breath_bone119_mouth_par_task(W3Task *t)
@@ -68,7 +68,7 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 0x119);
-    rcefObjSetMode(o, 0x10);
+    rcefObjSetMode(o, RCEF_OBJ_CHR_YAW);
     o->pos[0] = 0;
     o->pos[1] = 0;
     o->pos[3] = 0;

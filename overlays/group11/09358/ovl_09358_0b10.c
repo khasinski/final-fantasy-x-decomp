@@ -4,6 +4,7 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"
+#include "p8_math.h"
 /* 09358 effect initializer (612 B). */
 
 extern u8 g_ovl_buf[];
@@ -27,7 +28,6 @@ int convergence_scene_init(void)
     u8 *res = g_ovl_res;
     P8PObj *ctx;
     float ang;
-    float ang2;
     int i;
 
     g_particle_heap_buf = p;
@@ -48,13 +48,7 @@ int convergence_scene_init(void)
     ctx--;
     particle_mgr_start(mgr, ctx, 0, 0.15f, 66, 0, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, 3);
-    ang2 = ang + 3.1415927f;
-    if (ang2 > 3.1415927f) {
-        ang2 -= 6.2831855f;
-    } else if (ang2 < -3.1415927f) {
-        ang2 += 6.2831855f;
-    }
-    ctx->rot.v.y = ang2;
+    ctx->rot.v.y = wrapped_angle(ang + 3.1415927f);
     ctx->trans.v.y -= 13.0f;
     ctx = g_caster_bone_particles;
     for (i = 0; i < 6; i++, ctx++) {

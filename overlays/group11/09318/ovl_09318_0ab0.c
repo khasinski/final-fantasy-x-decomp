@@ -6,6 +6,7 @@
 #include "color_track.h"
 #include "p8_particle_setup.h"
 #include "p8_api.h"
+#include "p8_math.h"
 /* 09318 effect initializer (612 B). */
 
 extern u8 g_ovl_buf[];
@@ -28,7 +29,6 @@ int stone_gaze_scene_init(void)
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
     P8PObj *ctx;
-    float ang;
 
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
@@ -45,13 +45,7 @@ int stone_gaze_scene_init(void)
     ctx--;
     particle_mgr_start(mgr, ctx, 0, 0.2f, 38, 0, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, 1);
-    ang = effect_target_get_yaw(-1) + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    ctx->rot.v.y = ang;
+    ctx->rot.v.y = wrapped_angle(effect_target_get_yaw(-1) + 3.1415927f);
     effect_sound_seq_init(p + 0x140040, g_ovl_res, g_target_sound_cmds);
     ctx->attachment = p + 0x140040;
     g_screen_flash.start[2] = 128;

@@ -67,13 +67,13 @@ void flamethrower_reset_wait_se_seq(W3Task *t)
 
 void rcef_seq_task_finish(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void flamethrower_stream1_init_seq(RcefObj *o)
 {
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 69);
-    rcefObjSetMode(o, 0x140);
+    rcefObjSetMode(o, RCEF_OBJ_FOLLOW | RCEF_OBJ_WORLD_AXES);
     o->pos[0] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = -5.0f;
@@ -133,7 +133,7 @@ void flamethrower_stream1_sweep_back_seq(RcefObj *o)
 void flamethrower_stream2_init_seq(RcefObj *o)
 {
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 69);
-    rcefObjSetMode(o, 0x140);
+    rcefObjSetMode(o, RCEF_OBJ_FOLLOW | RCEF_OBJ_WORLD_AXES);
     o->pos[0] = 0.0f;
     o->pos[1] = 8.5f;
     o->pos[2] = 0.0f;
@@ -222,7 +222,7 @@ void flamethrower_target_hit_seq(RcefObj *o)
     int idx = o->task.frame[o->task.sp].count;
     int tgt = g_RcefMainCtx.targets[idx];
     rcefObjAttachChrOpt(o, tgt, 6);
-    rcefObjSetMode(o, 0x10);
+    rcefObjSetMode(o, RCEF_OBJ_CHR_YAW);
     o->scale[0] = 0.25f;
     o->scale[1] = 0.25f;
     o->scale[2] = 0.25f;

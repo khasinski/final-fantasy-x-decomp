@@ -6,6 +6,7 @@
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B013C0 (27 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "rcef_seq.h"
@@ -151,7 +152,7 @@ void rcef_seq_reset_caster_wait_sound(W3Task *t)
 
 void rcef_seq_task_finish(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void thrust_kick_caster_opt7_par_task(W3Task *t)
@@ -159,20 +160,11 @@ void thrust_kick_caster_opt7_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
     int caster = g_RcefMainCtx.caster;
 
-    rcefObjSetMode(o, 16);
+    rcefObjSetMode(o, RCEF_OBJ_CHR_YAW);
     rcefObjAttachChrOpt(o, caster, 7);
-    o->pos[0] = 0;
-    o->pos[1] = 5.0f;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
-    o->rot[0] = 0;
-    o->rot[1] = 180.0f;
-    o->rot[2] = 0;
-    o->rot[3] = 0;
-    o->scale[0] = 0.1f;
-    o->scale[1] = 0.1f;
-    o->scale[2] = 0.1f;
-    o->scale[3] = 0;
+    rcef_obj_set_pos(o, 0, 5.0f, 0);
+    rcef_obj_set_rot(o, 0, 180.0f, 0);
+    rcef_obj_set_scale(o, 0.1f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -197,11 +189,8 @@ void thrust_kick_target_dust_delay23(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChrOpt(o, g_RcefMainFirstTarget, 6);
-    rcefObjSetMode(o, 64);
-    o->pos[0] = 0;
-    o->pos[1] = -7.0f;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
+    rcefObjSetMode(o, RCEF_OBJ_WORLD_AXES);
+    rcef_obj_set_pos(o, 0, -7.0f, 0);
     o->scale[3] = 0;
     o->scale[0] = 0.1f;
     o->scale[1] = 0.1f;

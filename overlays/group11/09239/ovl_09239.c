@@ -9,6 +9,7 @@
  * fired at a target (or a jittered random target) and finished with a flash.
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "rcef_seq.h"
 
@@ -133,7 +134,7 @@ void rcef_seq_reset_caster_motion(W3Task *t)
 
 void rcef_seq_task_finish(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void full_auto_muzzle_par_task(W3Task *t)
@@ -141,18 +142,9 @@ void full_auto_muzzle_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, g_shot_muzzle_bones[g_shot_index]);
-    o->pos[0] = -1.9f;
-    o->pos[1] = 0;
-    o->pos[2] = 0;
-    o->pos[3] = 0;
-    o->rot[0] = 0;
-    o->rot[1] = 0;
-    o->rot[2] = 90.0f;
-    o->rot[3] = 0;
-    o->scale[0] = 0.1f;
-    o->scale[1] = 0.1f;
-    o->scale[2] = 0.1f;
-    o->scale[3] = 0;
+    rcef_obj_set_pos(o, -1.9f, 0, 0);
+    rcef_obj_set_rot(o, 0, 0, 90.0f);
+    rcef_obj_set_scale(o, 0.1f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -170,7 +162,7 @@ void full_auto_bolt_par_task(W3Task *t)
 
     t->frame[t->sp].count = g_shot_index;
     t->frame[t->sp].arg1 = g_salvo_index;
-    o->flagsBC |= 0x2000;
+    o->flagsBC |= RCEF_OBJ_FACE_VELOCITY;
     rcefGetChrPos(g_RcefMainCtx.caster, g_shot_muzzle_bones[g_shot_index], p);
     VEC3_COPY(q, g_shot_impact_positions[g_shot_index]);
     VEC3_SUB(n, q, p);
@@ -192,10 +184,7 @@ void full_auto_bolt_par_task(W3Task *t)
     o->vel[1] = r[1];
     o->vel[2] = r[2];
     o->vel[3] = 0;
-    o->rot[0] = 90.0f;
-    o->rot[1] = 0;
-    o->rot[2] = 0;
-    o->rot[3] = 0;
+    rcef_obj_set_rot(o, 90.0f, 0, 0);
     o->scale[0] = 0.05f;
     o->scale[1] = 0.4f;
     o->scale[2] = 0.05f;
@@ -219,7 +208,7 @@ void full_auto_spawn_impact_and_finish(W3Task *t)
 
     r->frame[r->sp].count = t->frame[t->sp].count;
     r->frame[r->sp].arg1 = t->frame[t->sp].arg1;
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void full_auto_impact_par_task(W3Task *t)
@@ -271,7 +260,7 @@ void full_auto_se0_delay_32f(W3Task *t)
 void rcef_seq_play_se0_finish(W3Task *t)
 {
     rcefPlaySe(0);
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 int rcef_ovl_init(int eff_id)

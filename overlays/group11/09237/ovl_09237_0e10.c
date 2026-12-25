@@ -76,7 +76,7 @@ void bad_breath_cloud_puff_wave_tick(W3Task *t)
     {
         int lim = g_cloud_life_frames;
         if (i >= lim) {
-            t->flags |= 4;
+            t->flags |= RCEF_TASK_END;
         } else {
             t->frame[t->sp].count = i;
         }

@@ -34,8 +34,6 @@ extern char g_msg_smoke_close[];
 extern char D_01B00ED8[];
 extern char D_01B00EE8[];
 extern char D_01B00EF0[];
-extern char D_01B00F10[];
-extern char D_01B00F20[];
 
 extern u8 g_pppWorldMatrix[];
 extern u8 g_pppCameraMatrix[];
@@ -185,24 +183,7 @@ int effect_optional_callbacks_stub(void)
     return 1;
 }
 
-float vec3_normalize_len(float *v)
-{
-    OVL_VEC3_NORMALIZE_LEN_BODY(v);
-}
-
-int effect_debug_log(char *fmt, ...)
-{
-    return 0;
-}
-
-void effect_debug_error(char *fmt, ...)
-{
-}
-
-int effect_debug_screen_print(char *fmt, ...)
-{
-    return 0;
-}
+#include "effect_debug_output.inc.c"
 
 void func_01B00BD8(void)
 {
@@ -216,25 +197,4 @@ void effect_debug_screen_locate(int a, int b)
 {
 }
 
-#define SHARED_FN timed_effect_ring_init
-#define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B00F10
-#define SHARED_S3 effect_debug_error
-#include "shared/func_01B02158_09089.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-
-int timed_effect_ring_update(TtRing *r)
-{
-#include "timed_effect_update.inc"
-}
-
-#define SHARED_FN timed_effect_ring_end_quiet
-#define SHARED_S1 effect_debug_error
-#define SHARED_S2 D_01B00F20
-#include "shared/func_01B01098_09336.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
+#include "timed_effect_ring_debug_init.inc.c"

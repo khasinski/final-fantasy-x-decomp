@@ -1,10 +1,6 @@
 #include "particle_part_scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
-
-static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern PartScene9348 *g_scene_work;
 extern u8 g_particle_mgr_cfg1[];
