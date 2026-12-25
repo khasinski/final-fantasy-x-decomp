@@ -1,44 +1,41 @@
 #include "ego_targets_init.h"
-#include "externs.h"
-typedef unsigned char u8;
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
-extern void fn_sys_2b4980(void *);
-extern void *fn_sys_2b49a0(void *, int, int);
-extern void fn_sys_2678e0(void *, void *);
-extern void fn_sys_267a68(void *, void *, void *, int);
-extern void fn_sys_2d02e8(void *, int, int, int);
-extern void fn_sys_2944b0(void *, int, int, int);
-extern void fn_sys_294468(void *, int, int);
+#include "p8_particle_setup.h"
+#include "particle_runtime.h"
+#include "ego_init.h"
+#include "ovl_resident.h"
+
 extern void water_start(void *);
 
 extern void *g_packet_buf_start;
-extern u8 g_particle_prop_ops[];
+extern T6_PrOps g_particle_prop_ops;
+extern void *g_effect_oef2;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern u8 g_scene_task[];
+extern HeapMgr g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
 int ego_effect_init_with_stream_2m(int id) {
-    void *m0[2];
-    void *m1;
     ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
-    m1 = g_task_tag;
-    EgoTaskTag_init(&m1);
-    m0[0] = g_scene_root;
-    m0[1] = 0;
-    EgoCtrl_init(m0);
-    g_scene_root[27] = 1;
-    m0[0] = g_effect_root;
-    m0[1] = 0;
-    EgoCtrl_init(m0);
-    fn_sys_2b4980(g_effect_oef2);
-    g_particle_cfg = fn_sys_2b49a0(g_effect_oef2, 8, 0);
-    fn_sys_2678e0(g_particle_cfg, g_particle_prop_ops);
-    fn_sys_267a68(g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x200000);
-    fn_sys_2d02e8(g_effect_oef2, 0, 1000, 2);
-    fn_sys_2944b0(g_effect_oef2, 0, 1000, 2);
-    fn_sys_294468(fn_sys_2b49a0(g_effect_oef2, 6, 1), 0, 2);
+
+    ego_task_tag_init(&g_task_tag);
+
+    ego_ctrl_init(&g_scene_root, 0);
+    g_scene_root.b1B = 1;
+
+    ego_ctrl_init(&g_effect_root, 0);
+
+    op_oef2_set2(g_effect_oef2);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x200000);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 1), 0, 2);
     water_start(g_scene_task);
     return 0;
 }
