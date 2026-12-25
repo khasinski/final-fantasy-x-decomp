@@ -22,7 +22,7 @@ void EgoChrOvr_build_mdc(EgoChrOvrBuildUnchecked *s0)
     struct Chr *s1;
 
     v1->mdc = a0;
-    s1 = v0->chr;
+    s1 = (struct Chr *)v0->chr;
     s0->size = op_mdc_size_get(s1, s0->mode, s0->hide);
     Ch_TextureSetImageBase(s1, -1, s0->texBase >> 6);
     Ch_TextureSetClutBase(s1, -1, s0->clutBase >> 6);

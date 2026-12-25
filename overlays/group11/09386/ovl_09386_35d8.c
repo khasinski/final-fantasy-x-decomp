@@ -22,18 +22,13 @@ extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern EgoChr g_caster_ego_chr;
-extern EgoVec g_caster_bone_pos;
+extern EgoBonePos g_caster_bone_pos;
 extern EgoSe g_shift_se;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void EgoChr_set_shade_color_thunk(void *);
 
-static __inline__ void init_bonepos(EgoVec *obj, EgoNode *parent, sptr chr, int bone) {
-    struct { EgoVec *obj; EgoNode *parent; sptr chr; int bone; } m;
-    m.obj = obj; m.parent = parent; m.chr = chr; m.bone = bone;
-    EgoBonePos_init(&m);
-}
 static __inline__ void set_chr_color(EgoChr *obj, float r, float g, float b, int frames) {
     struct { EgoChr *obj; float r; float g; float b; int frames; } m;
     m.obj = obj; m.r = r; m.g = g; m.b = b; m.frames = frames;
@@ -46,9 +41,9 @@ void elemental_shift_scene_task(EgoTaskCall *call) {
 again:
     switch (st->state) {
     case 0: {
-        EgoVec *bonePos = &g_caster_bone_pos;
+        EgoBonePos *bonePos = &g_caster_bone_pos;
         ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
-        init_bonepos(bonePos, &g_scene_root, g_caster_ego_chr.chr, 1);
+        ego_bone_pos_init(bonePos, &g_scene_root, (Chr *)g_caster_ego_chr.chr, 1);
         st->state = 10;
     }
         /* fallthrough */
@@ -58,9 +53,9 @@ again:
         st->scale.v.y = 1.0f;
         st->scale.v.z = 1.0f;
         st->scale.v.w = 0.2f;
-        ego_std_mat_init(&st->mat, &g_scene_root, &g_root_mat, &g_caster_bone_pos, &g_root_rot, &st->scale);
+        ego_std_mat_init(&st->mat, &g_scene_root, &g_root_mat, &g_caster_bone_pos.position, &g_root_rot, &st->scale);
         ego_part_init(&st->particle, &g_effect_root, &st->mat, g_particle_cfg, &g_particle_heap_mgr, 0);
-        ego_se_init(&g_shift_se, &g_scene_root, &g_root_mat, &g_caster_bone_pos, g_effect_oef2, 0);
+        ego_se_init(&g_shift_se, &g_scene_root, &g_root_mat, &g_caster_bone_pos.position, g_effect_oef2, 0);
         ego_se_start(&g_shift_se, 0);
         st->state = 30;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

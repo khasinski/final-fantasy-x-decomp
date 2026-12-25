@@ -7,7 +7,7 @@
 
 extern char g_msg_part_close[];
 
-extern int effect_debug_log(const char *, int);
+extern int effect_debug_log(char *, ...);
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
 int spring_part_close(void *o)

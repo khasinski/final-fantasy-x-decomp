@@ -4,7 +4,7 @@
 
 int EgoChrOvr_cleanup(EgoChrOvr **a)
 {
-    void *s0 = (*a)->chr->chr;
+    void *s0 = (void *)(*a)->chr->chr;
 
     Ch_TextureSetImageBase(s0, -1, -1);
     return Ch_TextureSetClutBase(s0, -1, -1);

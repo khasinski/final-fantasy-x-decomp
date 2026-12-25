@@ -93,7 +93,7 @@ void ego_death_scene_task(EgoTaskCall *a0)
         s2->order = 1;
 
         ego_part_init(s3, &g_effect_root, s2, g_particle_cfg, &g_particle_heap_mgr, 0);
-        Ch_EffectSetEffectLevel(s5->chr, Ch_EffectGetEffectLevel(s5->chr) & ~3);
+        Ch_EffectSetEffectLevel((Chr *)s5->chr, Ch_EffectGetEffectLevel((Chr *)s5->chr) & ~3);
 
         ego_se_init(&g_start_se, s4, s2, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&g_start_se, 0);

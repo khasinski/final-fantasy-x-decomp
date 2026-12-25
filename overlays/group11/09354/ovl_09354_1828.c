@@ -72,7 +72,7 @@ void dismiss_anima_scene_task(EgoTaskCall *ctx) {
     }
     case 10000:
         if ((g_caster_part_flags & 4) != 0) {
-            op_et_bindeff_off(g_caster_ego_chr.chr);
+            op_et_bindeff_off((Chr *)g_caster_ego_chr.chr);
             g_caster_ego_chr.i70 = 2;
             ego_chr_detach(&g_caster_ego_chr);
             ego_chr_restore(&g_caster_ego_chr);

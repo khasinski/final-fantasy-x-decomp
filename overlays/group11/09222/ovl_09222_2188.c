@@ -24,7 +24,6 @@ extern EgoPartRes *g_particle_cfg;
 extern float Ch_GetJimen(void *);
 extern void seed_cannon_shot_task(EgoTaskCall *);
 extern void EgoTrwGdHit_init(void *);
-extern void func_01B0C360(void *);
 
 static __inline__ void init_traj(
     EgoTrwGdHit *obj, EgoVec *pos, EgoFloat4 *dst, float ground, float gravity, int pickLater, float minTime, float *speed
@@ -40,16 +39,6 @@ static __inline__ void init_traj(
     m.minTime = minTime;
     m.speed = speed;
     EgoTrwGdHit_init(&m);
-}
-
-static __inline__ void init_mdl(EgoOmd *obj, EgoNode *parent, EgoStdMat *mat, void *res)
-{
-    struct { EgoOmd *obj; EgoNode *parent; EgoStdMat *mat; void *res; } m;
-    m.obj = obj;
-    m.parent = parent;
-    m.mat = mat;
-    m.res = res;
-    func_01B0C360(&m);
 }
 
 void seed_cannon_shot_start(SeedCannonShot *s1)
@@ -101,7 +90,7 @@ void seed_cannon_shot_start(SeedCannonShot *s1)
     s1->motion.bounce = 0.5f;
     s1->motion.friction = 0.5f;
     res = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0);
-    init_mdl(&s1->seedModel, &g_effect_root, &s1->seedMat, res);
+    ego_omd_init(&s1->seedModel, &g_effect_root, &s1->seedMat, res);
 
     ego_task_init(&s1->task, seed_cannon_shot_task, s1);
     ego_task_push_back(&g_task_tag, &s1->task);

@@ -1,16 +1,15 @@
 #include "ego_tgts.h"
+#include "ego_init.h"
 
 void EgoTgts_detach_all(EgoTgts **a)
 {
     EgoTgts *o = *a;
     int i;
-    EgoChr *ptr;
     EgoNode *n;
     EgoNode *p;
 
     for (i = 0; i < o->count; i++) {
-        ptr = &o->chrs[i];
-        EgoChr_detach_thunk(&ptr);
+        ego_chr_detach(&o->chrs[i]);
     }
     n = &(*a)->node;
     p = n->parent;

@@ -8,16 +8,8 @@ extern EgoTaskTag g_sym_0b00;
 extern EgoNode g_sym_0b40;
 
 extern void anima_summon_event_camera_task(EgoTaskCall *);
-extern void EgdBlur_init_zero_flag(void *);
 
 extern void MsCameraGetPosNow(s32, float *);
-
-static __inline__ void call_egd_blur_init_zero_flag(EgoNode *blur, EgoNode *parent) {
-    struct { EgoNode *blur; EgoNode *parent; } m;
-    m.blur = blur;
-    m.parent = parent;
-    EgdBlur_init_zero_flag(&m);
-}
 
 void anima_summon_event_camera_start(AnimaEventCamera *s0) {
     ego_task_init(&s0->task, anima_summon_event_camera_task, s0);
@@ -44,8 +36,8 @@ void anima_summon_event_camera_start(AnimaEventCamera *s0) {
     ego_cam_mat_init(&g_camera_mat, &g_sym_0b20, &g_sym_08f0, 0, 0, 0, &s0->targetOffset, &g_sym_1fc0, &s0->eyeOffset, &g_sym_08f0);
     g_camera_mat.damp = 1.0f;
 
-    call_egd_blur_init_zero_flag(&s0->blur, &g_sym_0b40);
-    s0->blurAlpha = 1;
+    ego_screen_blur_init(&s0->blur, &g_sym_0b40);
+    s0->blur.alpha = 1;
 
     ego_blur_init(&g_screen_blur, &g_sym_0b40, &g_sym_22f0, &g_sym_08f0);
 

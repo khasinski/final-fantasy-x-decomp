@@ -11,7 +11,7 @@ extern EgoTaskTag g_task_tag;
 extern EgoStdMat g_target_mat;
 extern EgoSe g_scene_ses[2];
 
-extern int ego_chr_is_flying(u32);
+extern int ego_chr_is_flying(s32);
 
 void fira_start(FiraScene *w)
 {

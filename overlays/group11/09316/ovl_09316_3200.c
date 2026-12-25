@@ -10,12 +10,6 @@ extern EgoClass g_ego_chrs_class; /* EgoChrs */
 
 void EgoChrs_init(EgoChrsInit *a0)
 {
-    struct {
-        EgoChr *item;
-        EgoNode *parent;
-        int idx;
-        u8 flag;
-    } m;
     EgoChrs *s = a0->group;
     EgoNode *p = a0->parent;
     u8 *list;
@@ -42,27 +36,18 @@ void EgoChrs_init(EgoChrsInit *a0)
     s->listMode = a0->listMode;
     list = MsGetBattleList(a0->listMode, &s->count);
     for (i = 0; i < s->count; i++) {
-        int idx = list[i];
-        m.item = &s->chrs[i];
-        m.parent = a0->parent;
-        m.idx = idx;
-        m.flag = 0;
-        EgoChr_init(&m);
+        ego_chr_init(&s->chrs[i], a0->parent, list[i], 0);
     }
 }
 
 void EgoChrs_cleanup(EgoChrs **a0)
 {
-    EgoChr *m0;
-    EgoChr *m1;
     EgoChrs *s = *a0;
     EgoChr *it = s->chrs;
     int i;
 
     for (i = 0; i < s->count; i++, it++) {
-        m0 = it;
-        EgoChr_detach_thunk(&m0);
-        m1 = it;
-        EgoChr_restore_thunk(&m1);
+        ego_chr_detach(it);
+        ego_chr_restore(it);
     }
 }

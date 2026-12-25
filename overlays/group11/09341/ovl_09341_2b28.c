@@ -179,8 +179,8 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
     frame.v130.copy = frame.v120.copy;
 
     if (node->flags & EGO_CHR_OVR_LOAD_TEXTURE) {
-        Ch_TextureLoadImage(node->chr->chr, -1);
-        Ch_TextureLoadClut(node->chr->chr, -1);
+        Ch_TextureLoadImage((P1Chr *)node->chr->chr, -1);
+        Ch_TextureLoadClut((P1Chr *)node->chr->chr, -1);
     }
 
     if (node->flags & EGO_CHR_OVR_ALPHA_FADE) {
@@ -247,7 +247,7 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
 
     sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->mA0);
 
-    scale = Ch_GetDataScale(node->chr->chr);
+    scale = Ch_GetDataScale((P1Chr *)node->chr->chr);
     frame.v130.values[3] = scale;
 
     {

@@ -42,7 +42,7 @@ extern Qword *g_env_tri_packet_ptr;
 extern Vec4 g_rot_vec;
 
 extern u32 fptoui(float z);
-extern void op_packet_add_ot_model(void *pkt, s32 qwc, u32 z, s32 flag);
+extern void op_packet_add_ot_model(void *pkt, s32 qwc, s32 z, s32 flag);
 
 static inline s32 div_alpha(s32 x, s32 d)
 {

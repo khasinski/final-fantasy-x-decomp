@@ -157,23 +157,6 @@ static __inline__ void call_chr_ovr_start_alpha_fade(EgoChrOvr *obj, s32 frames,
     EgoChrOvr_start_alpha_fade(&m);
 }
 
-static __inline__ void call_flash_init(ColorTransition *obj, EgoNode *parent)
-{
-    struct { ColorTransition *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    EgoFlash_init(&m);
-}
-
-static __inline__ void call_flash_start_fade(ColorTransition *obj, float speed, u32 flags)
-{
-    struct { ColorTransition *obj; float speed; u32 flags; } m;
-    m.obj = obj;
-    m.speed = speed;
-    m.flags = flags;
-    EgoFlash_start_fade_and_detach(&m);
-}
-
 void ego_chr_ovr_death_scene_task(EgoTaskCall *ctx)
 {
     Ovl09341Scene *obj = ctx->context;
@@ -197,7 +180,7 @@ again:
         call_chr_ovr_set_blend_params(monsterOvr, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_CLUTS, 6));
         call_chr_ovr_enable(monsterOvr);
 
-        call_flash_init(&g_screen_flash, &g_effect_root);
+        ego_flash_init(&g_screen_flash, &g_effect_root);
         call_chr_pos2_init(monsterPos, sceneRoot, monsterChr);
 
         monsterPos->mode = 0;
@@ -223,7 +206,7 @@ again:
             flash->target.g = fz;
             flash->target.r = fz;
             flash->target.a = f128;
-            call_flash_start_fade(flash, 0.05f, 1);
+            ego_flash_start_fade_and_detach(flash, 0.05f, 1);
         }
         obj->state++;
         break;

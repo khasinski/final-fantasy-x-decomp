@@ -177,12 +177,12 @@ again:
         }
         {
             ego_chr_init(&g_ego_chrs[1], &D_01B00B20, 21, 1);
-            Ch_ResetMotion(g_ego_chrs[1].chr);
+            Ch_ResetMotion((void *)g_ego_chrs[1].chr);
             ego_chr_set_clip(&g_ego_chrs[1], 0);
             ego_chr_set_org_mtx(&g_ego_chrs[1], &D_01B01FC0);
-            Ch_SetHideEvent(g_ego_chrs[1].chr, 0);
+            Ch_SetHideEvent((void *)g_ego_chrs[1].chr, 0);
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1002);
-            Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
+            Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
             ego_add_ivec_init(&w->rotationStep, &g_prop_rot);
             w->rotationStep.v.x = 0;
             w->rotationStep.v.y = 1024;
@@ -245,7 +245,7 @@ again:
             w->timer = 0.0f;
             w->index++;
         }
-        if (Ch_GetWaitMotion(g_ego_chrs[1].chr)) {
+        if (Ch_GetWaitMotion((void *)g_ego_chrs[1].chr)) {
             break;
         }
         {
@@ -260,7 +260,7 @@ again:
             g_prop_pos_base = &D_01B00860;
             g_prop_parent_mat = &D_01B00DE0;
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1003);
-            Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
+            Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
             for (i = 0; i < 4; i++) {
                 ego_omd_detach_thunk(&w->models[i]);
             }
@@ -304,7 +304,7 @@ again:
             w->rotationStep.v.y -= 64;
             break;
         }
-        if (Ch_GetWaitMotion(g_ego_chrs[1].chr)) {
+        if (Ch_GetWaitMotion((void *)g_ego_chrs[1].chr)) {
             break;
         }
         {
@@ -313,7 +313,7 @@ again:
             w->offsetStep.v.y = 0.0f;
             w->offsetAcceleration.v.y = -0.009f;
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1000);
-            Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
+            Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
             ego_se_init(&g_prop_rise_se, &D_01B00B20, &w->eventTransform, &D_01B00860, g_model_se_oef2, 2);
             g_prop_rise_se.flags |= 6;
             ego_se_start(&g_prop_rise_se, 0);
@@ -343,9 +343,9 @@ again:
         break;
 
     case 200:
-        Ch_SetHideEvent(g_ego_chrs[0].chr, 0);
+        Ch_SetHideEvent((void *)g_ego_chrs[0].chr, 0);
         ego_chr_play_motion(&g_ego_chrs[0], 0x3007105A);
-        Ch_MotionSetHokan(g_ego_chrs[0].chr, 0);
+        Ch_MotionSetHokan((void *)g_ego_chrs[0].chr, 0);
         w->state++;
         w->frames = 0;
         w->timer = 0.0f;
@@ -374,7 +374,7 @@ again:
                 d->v.y = g_anima_scale.v.y * -317.0f;
             }
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1001);
-            Ch_MotionSetHokan(g_ego_chrs[1].chr, 0);
+            Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
             w->eventScale.v.w = 0.35f;
             free_particles(&w->eventParticles);
             ego_part_init(&w->eventParticles, &D_01B00B40, &w->eventTransform, (EgoPartRes *)g_particle_cfg, &g_particle_heap_mgr, 2);
@@ -407,14 +407,14 @@ again:
         w->state++;
 
     case 72:
-        if (Ch_GetWaitMotion(g_ego_chrs[0].chr)) {
+        if (Ch_GetWaitMotion((void *)g_ego_chrs[0].chr)) {
             break;
         }
         if (op_oef2_sound_cue_check(2)) {
             break;
         }
         ego_chr_play_motion(&g_ego_chrs[0], 0x3007105B);
-        Ch_MotionSetHokan(g_ego_chrs[0].chr, 0);
+        Ch_MotionSetHokan((void *)g_ego_chrs[0].chr, 0);
         D_01B00B18 = 110;
         w->state = 80;
         break;

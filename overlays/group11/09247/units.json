@@ -165,11 +165,9 @@
       "g_ego_visit_mark": "0x01B00C34",
       "g_scene_root": "0x01B00C38",
       "g_ground_omd": "0x01B0F780",
-      "func_01B0A0C8": "0x01B0A0C8",
-      "func_01B0B250": "0x01B0B250",
-      "func_01B0B2D8": "0x01B0B2D8",
       "EgoVec_init": "0x01B0A0C8",
-      "EgoStdMat_init": "0x01B0B250"
+      "EgoStdMat_init": "0x01B0B250",
+      "EgoStdMat_visit_thunk": "0x01B0B2D8"
     }
   },
   {

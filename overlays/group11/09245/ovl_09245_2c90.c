@@ -4,8 +4,6 @@
 extern void *g_effect_oef2;
 extern u8 g_ego_visit_mark;
 
-extern void func_01B09EF8(void *);
-
 #include "externs.h"
 #include "ffx/oef2.h"
 #include "init_model_emitter.h"
@@ -19,13 +17,6 @@ typedef struct {
     EgoStdMat mat;
 } GroundOmd_09245;
 
-static __inline__ void set_mat_order(EgoStdMat *obj, u8 order) {
-    struct { EgoStdMat *obj; u8 pad; u8 order; } m;
-    m.obj = obj;
-    m.order = order;
-    func_01B09EF8(&m);
-}
-
 void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
     float mat[16];
     float v0[4];
@@ -34,12 +25,12 @@ void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
 
     tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 6);
 
-    ego_vec_init(&a0->pos, (EgoNode *)g_scene_root);
+    ego_vec_init(&a0->pos, &g_scene_root);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
     a0->pos.v.w = 1.0f;
 
-    ego_std_mat_init(&a0->mat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &a0->pos, a2, (EgoVec *)g_ego_unit_scale);
-    set_mat_order(&a0->mat, g_ego_visit_mark);
+    ego_std_mat_init(&a0->mat, &g_scene_root, &g_root_mat, &a0->pos, a2, &g_ego_unit_scale);
+    ego_std_mat_visit(&a0->mat, g_ego_visit_mark);
 
     v0[0] = -4.9f;
     v0[1] = 0.0f;

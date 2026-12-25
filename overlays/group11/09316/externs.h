@@ -3,9 +3,9 @@
 #include "ego_init.h"
 
 /* Shared extern declarations for overlay container 09316. */
-extern unsigned char g_root_mat[];
-extern unsigned char g_scene_root[];
-extern unsigned char g_effect_root[];
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern void *D_01B0E160;
 struct EgoListItm;
 

@@ -12,7 +12,7 @@ extern unsigned char g_particle_prop_ops[];
 extern unsigned char g_caster_sound_cmds[];
 extern unsigned char g_target_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern unsigned char effect_apply_damage_all[];
+extern void effect_apply_damage_all(P8PObj *);
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_midpoint_particle;
 extern P8SoundFollower g_caster_sound_follower;

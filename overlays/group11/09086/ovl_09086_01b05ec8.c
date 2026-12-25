@@ -8,16 +8,10 @@ extern struct Oef2Hdr *g_model_se_oef2;
 extern EgoIVec g_anima_rot;
 extern EgoSe g_anima_reveal_se;
 
-extern void EgdBlur_detach(void *);
 extern void EgoThTgt_clear_active(void *);
 
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
-
-static __inline__ void call_egd_blur_detach(EgoNode *obj) {
-    EgoNode *m = obj;
-    EgdBlur_detach(&m);
-}
 
 static __inline__ void call_EgoThTgt_clear_active(BlurNode *obj) {
     BlurNode *m = obj;
@@ -92,7 +86,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_camera_mat.damp = 0.2f;
             s5->phaseTime = 0.0f;
             MsCameraSetRoll(g_camera_mat.id, 0.47123894f);
-            s5->blurZoom = 0.95f;
+            s5->blur.zoom = 0.95f;
             g_sym_0b18++;
             break;
 
@@ -101,7 +95,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             if (t1C < 2.0f) {
                 break;
             }
-            s5->blurAlpha = (u8)(s32)((t1C - 2.0f) * 37.0f);
+            s5->blur.alpha = (u8)(s32)((t1C - 2.0f) * 37.0f);
             if (t1C >= 3.0f) {
                 g_sym_0b18++;
             }
@@ -120,12 +114,12 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_camera_mat.eye = &g_sym_0de0;
             g_camera_mat.damp = 1.0f;
             MsCameraSetRoll(g_camera_mat.id, 0.0f);
-            s5->blurAlpha = 1;
+            s5->blur.alpha = 1;
             s5->rotation.v.y = 0x1800;
             s5->shakeScale = 30.0f;
             s5->weight = 1.0f;
             s5->phaseTime = 0.0f;
-            s5->blurZoom = 1.0f;
+            s5->blur.zoom = 1.0f;
             g_sym_0b18++;
 
         case 11:
@@ -135,7 +129,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 float f354;
                 float f358;
                 g_camera_mat.eye = &s5->eye;
-                s5->blurAlpha = 0x55;
+                s5->blur.alpha = 0x55;
                 g_sym_0b18++;
                 f354 = -40.0f - d * 20.0f;
                 f358 = d * 90.0f + 80.0f;
@@ -155,15 +149,15 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 s5->eyeOffset.v.y = -40.0f - d * 20.0f;
                 s5->eyeOffset.v.z = d * 90.0f + 80.0f;
                 s5->weight *= 0.85f;
-                if (s5->blurAlpha >= 3) {
+                if (s5->blur.alpha >= 3) {
                     float r = (frnd() - 1.49f) * s5->shakeScale;
                     MsScreenOffset(r, r);
                     s5->shakeScale *= 0.9f;
-                    s5->blurAlpha = (u8)(s32)((float)s5->blurAlpha * 0.98f);
+                    s5->blur.alpha = (u8)(s32)((float)s5->blur.alpha * 0.98f);
                     break;
                 }
                 MsScreenOffset(0.0f, 0.0f);
-                s5->blurAlpha = 1;
+                s5->blur.alpha = 1;
                 g_sym_0b18++;
             }
 
@@ -189,8 +183,8 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             g_camera_mat.target = &g_sym_0de0;
             g_camera_mat.eye = &g_sym_0de0;
             g_camera_mat.damp = 1.0f;
-            s5->blurAlpha = 0x70;
-            s5->bufferOffset = 1;
+            s5->blur.alpha = 0x70;
+            s5->blur.bufferOffset = 1;
             g_sym_0b18++;
             break;
 
@@ -209,7 +203,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
             TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
-            call_egd_blur_detach(&s5->blur);
+            ego_screen_blur_detach(&s5->blur);
 
             MsCameraSetRoll(g_camera_mat.id, 0.0f);
             MsCameraSetScrDpt(g_camera_mat.id, 1024.0f);

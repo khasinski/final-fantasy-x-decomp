@@ -16,7 +16,7 @@ typedef struct {
 } Ovl9141Arg78E0;
 
 extern void EgoVec_visit(Ovl9141Arg78E0 *arg);
-extern void MsGetChrScale(u8 idx, float *v);
+extern void MsGetChrScale(s32 idx, float *v);
 
 void EgoChrScl_visit(register Ovl9141Arg78E0 *arg)
 {

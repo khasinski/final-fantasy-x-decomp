@@ -16,7 +16,7 @@ typedef struct {
 } Ovl9141Arg8580;
 
 extern void EgoIVec_visit(Ovl9141Arg8580 *arg);
-extern s32 ego_chr_get_yaw16(u8 a);
+extern s32 ego_chr_get_yaw16(s32 a);
 
 void EgoChrAng_visit(register Ovl9141Arg8580 *arg)
 {

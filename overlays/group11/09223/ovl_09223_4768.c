@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void seed_burst_seed_start(void *, void *, void *, s32);
+extern void seed_burst_seed_start(SeedBurstSeed *, void *, void *, s32);
 
 void seed_burst_volley_task(EgoTaskCall *a0) {
     float vec[4];
@@ -16,7 +16,7 @@ void seed_burst_volley_task(EgoTaskCall *a0) {
         vec[0] += (frnd() - 1.0f) * 4.0f - 2.0f;
         vec[1] += (frnd() - 1.0f) * 4.0f - 2.0f;
         vec[2] += (frnd() - 1.0f) * 4.0f - 2.0f;
-        seed_burst_seed_start(s0->seeds[s0->firedCount], &s0->pos.v, vec, s0->firedCount >= 7);
+        seed_burst_seed_start(&s0->seeds[s0->firedCount], &s0->pos.v, vec, s0->firedCount >= 7);
         if (++s0->firedCount >= 8) {
             ego_task_unlink(a0->task);
         }
