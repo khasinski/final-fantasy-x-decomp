@@ -244,7 +244,7 @@ center_ready:
         sceVu0ApplyMatrix(&group->positions[i], matrix, &target->position.v);
         attach_vector(&target->scale.node, args->parent);
         MsGetChrScale(target->character.id, &target->scale.v.x);
-        target->scale.v.w = Ch_GetDataScale(target->character.chr) * 0.001f;
+        target->scale.v.w = Ch_GetDataScale((struct Chr *)target->character.chr) * 0.001f;
         attach_rotation(&target->rotation.node, args->parent);
         get_rotation(&target->character, &target->rotation.v);
         link_transform(&target->drawable.components, args->parent, &group->drawable, &target->position, &target->rotation, &target->scale);

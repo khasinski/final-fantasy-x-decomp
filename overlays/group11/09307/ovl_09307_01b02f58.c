@@ -142,7 +142,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
         ego_vec_init(boneNegZOffset, &g_scene_root);
         boneNegZOffset->v.x = 0.0f;
         boneNegZOffset->v.y = 0.0f;
-        scale = Ch_GetDataScale(g_caster_ego_chr.chr);
+        scale = Ch_GetDataScale((Chr *)g_caster_ego_chr.chr);
         boneNegZOffset->v.z = -15.0f / scale;
         boneNegZOffset->v.w = 1.0f;
         call_rt_pos_init(boneNegZPos, &g_scene_root, boneNegZOffset, boneMat);

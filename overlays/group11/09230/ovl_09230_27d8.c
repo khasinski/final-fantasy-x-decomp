@@ -200,7 +200,7 @@ again:
         rot->v.z = 0;
         ego_bone_mat_init(boneMat, &g_scene_root, pos, rot, scale);
         boneMat->base.order = 1;
-        boneMat->chr = MsGetChrHandle(g_caster_id);
+        boneMat->chr = (sptr)MsGetChrHandle(g_caster_id);
         boneMat->bone = 0x63;
         ego_part_init(part, &g_effect_root, &boneMat->base, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_fist_launch_se[1], &g_scene_root, &boneMat->base, &g_root_pos, g_effect_oef2, 0);

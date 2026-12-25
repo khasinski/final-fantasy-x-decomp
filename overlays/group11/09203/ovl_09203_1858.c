@@ -162,7 +162,7 @@ void ego_effect_scene_task(EgoTaskCall *task)
         }
         break;
     case 10000:
-        op_et_bindeff_off(caster_ego_chr->chr);
+        op_et_bindeff_off((Chr *)caster_ego_chr->chr);
         caster_ego_chr->i70 = 2;
         ego_chr_set_hide(caster_ego_chr, 1);
         ego_chr_detach(caster_ego_chr);
