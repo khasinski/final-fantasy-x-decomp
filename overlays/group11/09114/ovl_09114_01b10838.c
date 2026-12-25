@@ -1,46 +1,25 @@
-#include "ego.h"
+#include "ego_screen_blur.h"
 
-typedef struct EgdBlur {
-    EgoClass *klass;
-    struct EgdBlur *prev;
-    struct EgdBlur *next;
-    struct EgdBlur *head;
-    struct EgdBlur *tail;
-    struct EgdBlur *parent;
-    u16 count;
-    u8 b1A;
-    u8 b1B;
-    u8 pad1C[0x08];
-    int w24;
-} EgdBlur;
-
-typedef struct {
-    EgdBlur *n;
-    EgdBlur *p;
-} Arg0838;
-
-extern EgoClass g_egd_blur_class; /* EgdBlur */
-
-void EgdBlur_init_zero_flag(Arg0838 *a)
+void EgdBlur_init_zero_flag(EgdBlurInit *a)
 {
-    EgdBlur *n = a->n;
-    EgdBlur *p = a->p;
+    EgoNode *n = &a->blur->node;
+    EgoNode *p = a->parent;
     n->klass = &g_egd_blur_class;
-    n->b1A = 0xFF;
-    n->tail = n;
-    n->head = n;
+    n->mark = 0xFF;
+    n->last = n;
+    n->first = n;
     n->parent = p;
     n->b1B = 0;
     if (p != 0) {
-        n->prev = p;
-        n->next = p->tail;
-        if (p->tail == p) {
-            p->head = n;
+        n->next = p;
+        n->prev = p->last;
+        if (p->last == p) {
+            p->first = n;
         } else {
-            p->tail->prev = n;
+            p->last->next = n;
         }
-        p->tail = n;
+        p->last = n;
         p->count++;
     }
-    a->n->w24 = 0;
+    a->blur->bufferOffset = 0;
 }
