@@ -10,7 +10,7 @@ extern void func_0206C3B8(int);
 
 void opus_ovl_shutdown_restore_chr_dir(void)
 {
-    volatile int unused; /* DEBT(FAKE): volatile keeps unused stack slot */
+    u8 unused[4]; /* DEBT(PADDING): preserves unused 4-byte stack slot */
     int chr;
     OpRuntimeState *p;
 

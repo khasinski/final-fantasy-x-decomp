@@ -2493,12 +2493,13 @@ static inline void ovl_set_128(void *a, void *b, void *i)
         : "+r"(count) \
         : "r"(arc), "r"(buf), "r"(sine) \
         : "$2", "$3", "$7", "$8", "$9", "$10", "memory")
+/* DEBT(REG): "$4" clobber reserves $a0 after the timing-hook block so draw_arcs needs no $5 pin. */
 #define OVL_PUT_ARC_SINE_A0(arc, buf, sine, count) \
     __asm__ volatile( \
         OVL_ASM_PUT_ARC("$4") \
         : "+r"(count) \
         : "r"(arc), "r"(buf) \
-        : "$2", "$3", "$7", "$8", "$9", "$10", "memory")
+        : "$2", "$3", "$4", "$7", "$8", "$9", "$10", "memory")
 #define OVL_ADDRESS_A0(sym) \
     __asm__ volatile( \
         ".set noreorder\n\t" \

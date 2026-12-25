@@ -11,21 +11,20 @@ typedef struct P5Vec {
     float x, y, z, w;
 } __attribute__((aligned(16))) P5Vec;
 
-/* DEBT(NAME): object the effect script binds to a battle character (names offset-derived) */
-typedef struct P5Org P5Org;
+/* Transform node bound to a battle character (same 0xA0 world matrix prefix as EgoStdMat). */
+typedef struct EgoChrOrigin EgoChrOrigin;
 
-/* DEBT(NAME): message passed to the bound origin object's handler */
-typedef struct P5Msg {
-    P5Org *org;
-    u8 b4;
-    u8 b5;
-} P5Msg;
+/* Short visit message passed to the bound origin node's visit handler. */
+typedef struct EgoChrOriginVisit {
+    EgoChrOrigin *org;
+    u8 pad04;
+    u8 mark;
+} EgoChrOriginVisit;
 
-struct P5Org {
+struct EgoChrOrigin {
     EgoClass *klass;
     u8 pad04[0x9C];
-    u8 mtxA0[0x30];      /* 0xA0: passed to Ch_SetOrgMatrix */
-    P5Vec posD0;         /* 0xD0: passed to MsSetChrPos */
+    P5Vec world[4];      /* 0xA0: passed to Ch_SetOrgMatrix; world[3] (0xD0) passed to MsSetChrPos */
 };
 
 typedef struct EgoChr {
@@ -35,7 +34,7 @@ typedef struct EgoChr {
     P5Vec pos30;         /* 0x30 */
     float scale[3];      /* 0x40: saved Ch scale */
     u8 pad4C[4];
-    P5Org *org;          /* 0x50 */
+    EgoChrOrigin *org;   /* 0x50 */
     int id;              /* 0x54: battle character id (Ms* API) */
     sptr chr;            /* 0x58: handle, a Chr * */
     int i5C;             /* 0x5C */
@@ -58,8 +57,8 @@ typedef struct EgoChr {
     u8 pad9A[6];
 } EgoChr;
 
-/* one script argument word */
-typedef union P5Val {
+/* One script argument word passed to an EgoChr command handler. */
+typedef union EgoChrArg {
     int i;
     float f;
     u8 b;
@@ -69,14 +68,14 @@ typedef union P5Val {
     float *fp;
     int *ip;
     P5Vec *v;
-    P5Org *org;
+    EgoChrOrigin *org;
     Chr *chr;
-} P5Val;
+} EgoChrArg;
 
-/* DEBT(NAME): argument block of a character command */
-typedef struct P5Args {
+/* Argument block passed to an EgoChr command handler. */
+typedef struct EgoChrArgs {
     EgoChr *c;
-    P5Val a[7];
-} P5Args;
+    EgoChrArg a[7];
+} EgoChrArgs;
 
 #endif
