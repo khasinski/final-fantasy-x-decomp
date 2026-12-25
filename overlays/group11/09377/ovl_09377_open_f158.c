@@ -11,7 +11,7 @@
 
 extern void *g_effect_oef2;
 extern int g_effect_id;
-extern u8 g_root_pos[];
+extern EgoVec g_root_pos;
 extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
@@ -20,26 +20,37 @@ extern EgoTgts64 g_target_group;
 extern EgoGroupNodes64 g_target_part_vecs;
 extern EgoStdMat g_target_part_mats[64];
 extern EgoNdPart g_target_parts[64];
-extern EgoMotionSlot g_target_ses[64];
+extern EgoSe g_target_ses[64];
 extern struct HeapMgr g_particle_heap_mgr;
 extern void *g_particle_cfg;
 
 extern int ego_chr_is_flying(int);
 
+static __inline__ void ego_tgts64_init_random(EgoTgts64 *group, EgoNode *parent, int sourceId, int context, u8 flags)
+{
+    EgoTgtsInit64 m;
+    m.group = group;
+    m.parent = parent;
+    m.sourceId = sourceId;
+    m.context = context;
+    m.flags = flags;
+    EgoTgts64_init_random(&m);
+}
+
+static __inline__ void ego_se64_init(EgoSe *se, EgoNode *parent, EgoVec *pos, EgoStdMat *frame, void *res, int mode)
+{
+    struct { EgoSe *se; EgoNode *parent; EgoVec *pos; EgoStdMat *frame; void *res; int mode; } m;
+    m.se = se;
+    m.parent = parent;
+    m.pos = pos;
+    m.frame = frame;
+    m.res = res;
+    m.mode = mode;
+    EgoSe_init(&m);
+}
+
 void boss_water_scene_task(EgoGroupCallback *arg)
 {
-    union {
-        void *p[6];
-        EgoTgtsInit64 grp;
-        struct {
-            void *w00;
-            void *w04;
-            int w08;
-        } pos;
-        EgoStdMatInit link;
-        EgoPartArg part;
-        EgoGroupMotion64 mot;
-    } msg;
     EgoGroupEffect *eff = arg->effect;
 
     eff->elapsed += 1.0f / 30.0f;
@@ -48,12 +59,7 @@ void boss_water_scene_task(EgoGroupCallback *arg)
 
     switch (eff->state) {
     case 0:
-        msg.grp.group = &g_target_group;
-        msg.grp.parent = &g_scene_root;
-        msg.grp.sourceId = g_effect_id;
-        msg.grp.context = 0;
-        msg.grp.flags = 1;
-        EgoTgts64_init_random(&msg.grp);
+        ego_tgts64_init_random(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
         eff->state = 10;
         /* fallthrough */
     case 10:
@@ -70,68 +76,28 @@ void boss_water_scene_task(EgoGroupCallback *arg)
             EgoNdPart *ppp = &g_target_parts[i];
             EgoTgts64 *grp = &g_target_group;
 
-            msg.p[0] = pos;
-            msg.p[1] = &g_scene_root;
-            EgoVec_init(&msg);
-
-            msg.p[0] = scl;
-            msg.p[1] = &g_scene_root;
-            EgoVec_init(&msg);
+            ego_vec_init(pos, &g_scene_root);
+            ego_vec_init(scl, &g_scene_root);
 
             scl->v.x = 1.0f;
             scl->v.y = 1.0f;
             scl->v.z = 1.0f;
             scl->v.w = 1.0f;
 
-            msg.link.obj = xf;
-            msg.link.ringParent = &g_scene_root;
-            msg.link.parent = &g_root_mat;
-            msg.link.n0 = pos;
-            msg.link.n1 = &g_root_rot;
-            msg.link.n2 = scl;
-            EgoStdMat_init(&msg.link);
+            ego_std_mat_init(xf, &g_scene_root, &g_root_mat, pos, &g_root_rot, scl);
             xf->order = 1;
 
-            if (ego_chr_is_flying(P6_GROUP_SLOT(grp, eff->index)->character.id) != 0) {
-                msg.pos.w00 = P6_GROUP_SLOT(grp, eff->index);
-                msg.pos.w04 = &pos->v;
-                msg.pos.w08 = 0;
-                EgoChr_get_optpos17_grounded_thunk(&msg);
-
-                msg.part.obj = ppp;
-                msg.part.parent = &g_effect_root;
-                msg.part.transform = xf;
-                msg.part.res = g_particle_cfg;
-                msg.part.heap = &g_particle_heap_mgr;
-                msg.part.idx = 1;
-                EgoNdPart_init(&msg.part);
+            if (ego_chr_is_flying(grp->slots[eff->index].character.id) != 0) {
+                ego_chr_get_optpos17_grounded(&grp->slots[eff->index].character, &pos->v, 0);
+                ego_part_init(ppp, &g_effect_root, xf, g_particle_cfg, &g_particle_heap_mgr, 1);
             } else {
-                msg.pos.w00 = P6_GROUP_SLOT(grp, eff->index);
-                msg.pos.w04 = &pos->v;
-                msg.pos.w08 = 1;
-                EgoChr_get_optpos17_grounded_thunk(&msg);
+                ego_chr_get_optpos17_grounded(&grp->slots[eff->index].character, &pos->v, 1);
                 pos->v.y -= 0.2f;
-
-                msg.part.obj = ppp;
-                msg.part.parent = &g_effect_root;
-                msg.part.transform = xf;
-                msg.part.res = g_particle_cfg;
-                msg.part.heap = &g_particle_heap_mgr;
-                msg.part.idx = 0;
-                EgoNdPart_init(&msg.part);
+                ego_part_init(ppp, &g_effect_root, xf, g_particle_cfg, &g_particle_heap_mgr, 0);
             }
 
-            msg.mot.obj = &g_target_ses[eff->index];
-            msg.mot.parent = &g_scene_root;
-            msg.mot.data = g_root_pos;
-            msg.mot.transform = xf;
-            msg.mot.resource = g_effect_oef2;
-            msg.mot.mode = 0;
-            EgoSe_init(&msg.mot);
-
-            msg.p[0] = &g_target_ses[eff->index];
-            msg.p[1] = 0;
-            EgoSe_start_thunk(&msg);
+            ego_se64_init(&g_target_ses[eff->index], &g_scene_root, &g_root_pos, xf, g_effect_oef2, 0);
+            ego_se_start(&g_target_ses[eff->index], 0);
 
             eff->frame = 0;
             eff->state++;
@@ -140,14 +106,12 @@ void boss_water_scene_task(EgoGroupCallback *arg)
     case 12:
         if (eff->frame > 20) {
             EgoTgts64 *grp = &g_target_group;
-            MsSetDamage(g_effect_id, P6_GROUP_SLOT(grp, eff->index)->character.id, 0);
+            MsSetDamage(g_effect_id, grp->slots[eff->index].character.id, 0);
             {
                 int next = eff->index + 1;
                 eff->index = next;
                 if (next >= grp->count) {
-                    void *end_msg[1];
-                    end_msg[0] = arg->task;
-                    EgoListItm_unlink(end_msg);
+                    ego_task_unlink(arg->task);
                 }
             }
             eff->state--;
