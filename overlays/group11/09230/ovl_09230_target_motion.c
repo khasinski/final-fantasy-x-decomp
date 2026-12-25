@@ -1,45 +1,31 @@
 #include "p6_node.h"
+#include "p6_visit.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "ego_api.h"
 #include "ego_init.h"
 
 typedef float Vector[4];
-typedef struct Node_09230_target_motion Node_09230_target_motion;
-typedef struct Update_09230_target_motion Update_09230_target_motion;
-struct Node_09230_target_motion {
-    EgoClass *klass;
-    Node_09230_target_motion *prev, *next, *tail, *head, *parent;
-    u16 count;
-    u8 stamp, flags;
-    u32 pad1C;
-    Vector pos;
-};
-struct Update_09230_target_motion {
-    Node_09230_target_motion *node;
-    u8 dirty, stamp;
-    u8 pad06[10];
-};
 
 typedef struct {
-    Node_09230_target_motion base;
+    EgoVec base;
     Vector origin;
     Vector direction;
     float speed;
     float acceleration;
-    Node_09230_target_motion *source;
+    EgoNode *source;
     int index;
     u8 mode;
     u8 finished;
 } EgoGoTgt;
 
 typedef struct {
-    Node_09230_target_motion *source;
+    EgoNode *source;
     float *result;
 } Query_09230_target_motion;
 
 typedef struct {
-    Node_09230_target_motion *source;
+    EgoNode *source;
     int index;
     float *result;
 } IndexedQuery;
@@ -51,35 +37,22 @@ extern void EgoChr_get_top_pos_thunk(Query_09230_target_motion *);
 #define PROJECT_TO_DISTANCE(result, target, origin, distance) \
     OVL_POINT_AT_DISTANCE(result, target, origin, distance)
 
-void EgoGoTgt_visit(Update_09230_target_motion *ctx)
+void EgoGoTgt_visit(EgoIter *ctx)
 {
     Vector target;
-    Update_09230_target_motion sub;
+    EgoIter sub;
     union {
         Query_09230_target_motion basic;
         IndexedQuery indexed;
     } args;
     float traveled;
-    Node_09230_target_motion *self = ctx->node;
-    if (self->stamp == ctx->stamp) {
-        ctx->dirty = 0;
-    } else {
-        Node_09230_target_motion *child = self->head;
-        while (child != self) {
-            ctx->node = child;
-            child = child->next;
-            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
-        }
-        ctx->node = self;
-        self->stamp = ctx->stamp;
-        ctx->dirty = 1;
-    }
+    EgoVisitChildren(ctx);
 
-    if (ctx->dirty & 1) {
-        EgoGoTgt *m = (EgoGoTgt *)ctx->node;
-        sub.node = m->source;
-        sub.stamp = ctx->stamp;
-        sub.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub);
+    if (ctx->done & 1) {
+        EgoGoTgt *m = (EgoGoTgt *)ctx->cur;
+        sub.cur = m->source;
+        sub.mark = ctx->mark;
+        EgoVisitNode(&sub);
         switch (m->mode) {
         case 0:
             args.basic.source = m->source;
@@ -92,7 +65,7 @@ void EgoGoTgt_visit(Update_09230_target_motion *ctx)
             EgoChr_get_bottom_pos_thunk(&args.basic);
             break;
         case 2: {
-            Node_09230_target_motion *source = m->source;
+            EgoNode *source = m->source;
             int index = m->index;
             args.indexed.source = source;
             args.indexed.index = index;
@@ -114,7 +87,7 @@ void EgoGoTgt_visit(Update_09230_target_motion *ctx)
         m->speed += m->acceleration;
         traveled = m->direction[3] + m->speed;
         m->direction[3] = traveled;
-        PROJECT_TO_DISTANCE(m->base.pos, target, m->origin, m->direction);
+        PROJECT_TO_DISTANCE(&m->base.v.x, target, m->origin, m->direction);
         if (traveled >= target[0]) {
             m->finished = 1;
         }
