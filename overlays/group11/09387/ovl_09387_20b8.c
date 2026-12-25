@@ -42,24 +42,13 @@ extern EgoSe g_caster_ground_part_se;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern void func_1B03DB0(void *);
-extern void func_1B04130(void *);
-
-static inline void call_3e90(EgoChr *a0, int a1) {
-    struct { EgoChr *a0; int a1; } c;
-    c.a0 = a0; c.a1 = a1; EgoChr_play_motion_loop_thunk(&c);
+static inline void call_chr_play_motion_loop(EgoChr *chr, int motion) {
+    struct { EgoChr *chr; int motion; } c;
+    c.chr = chr; c.motion = motion; EgoChr_play_motion_loop_thunk(&c);
 }
-static inline void call_3db0(EgoChr *a0, int a1, EgoFloat4 *a2) {
-    struct { EgoChr *a0; int a1; EgoFloat4 *a2; } c;
-    c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B03DB0(&c);
-}
-static inline void call_3c60(EgoChr *a0, float *a1, float a2) {
-    struct { EgoChr *a0; float *a1; float a2; } c;
-    c.a0 = a0; c.a1 = a1; c.a2 = a2; EgoChr_start_lerp_offset_thunk(&c);
-}
-static inline void call_4130(EgoChr *a0, EgoFloat4 *a1) {
-    struct { EgoChr *a0; EgoFloat4 *a1; } c;
-    c.a0 = a0; c.a1 = a1; func_1B04130(&c);
+static inline void call_chr_start_lerp_offset(EgoChr *chr, float *offset, float speed) {
+    struct { EgoChr *chr; float *offset; float speed; } c;
+    c.chr = chr; c.offset = offset; c.speed = speed; EgoChr_start_lerp_offset_thunk(&c);
 }
 
 void ego_vanish_death_scene_task(EgoTaskCall *arg)
@@ -75,7 +64,7 @@ void ego_vanish_death_scene_task(EgoTaskCall *arg)
         p1090 = &g_caster_ego_chr;
         ego_chr_init(p1090, pa48, g_caster_id, 0);
         ego_bg_val_init(&g_bg_light, &g_effect_root);
-        call_3e90(p1090, 0x49);
+        call_chr_play_motion_loop(p1090, 0x49);
         s->phase = 10;
         break;
     }
@@ -104,7 +93,7 @@ void ego_vanish_death_scene_task(EgoTaskCall *arg)
         p1640 = &g_caster_bone_part_1;
 
         ego_vec_init(pa, pa48);
-        call_3db0(&g_caster_ego_chr, 1, &pa->v);
+        ego_chr_get_bone_pos(&g_caster_ego_chr, 1, &pa->v);
         pa->v.w = 1.0f;
 
         ego_vec_init(pb, pa48);
@@ -159,7 +148,7 @@ void ego_vanish_death_scene_task(EgoTaskCall *arg)
         p1740 = &g_caster_bone_part_2;
 
         ego_vec_init(pa, pa48);
-        call_3db0(&g_caster_ego_chr, 1, &pa->v);
+        ego_chr_get_bone_pos(&g_caster_ego_chr, 1, &pa->v);
         pa->v.w = 1.0f;
 
         ego_vec_init(pb, pa48);
@@ -189,7 +178,7 @@ void ego_vanish_death_scene_task(EgoTaskCall *arg)
         }
         memset(buf, 0, 16);
         buf[1] = 30.0f;
-        call_3c60(&g_caster_ego_chr, buf, 0.02f);
+        call_chr_start_lerp_offset(&g_caster_ego_chr, buf, 0.02f);
 
         s->phase++;
         s->timer = 0;
@@ -211,7 +200,7 @@ void ego_vanish_death_scene_task(EgoTaskCall *arg)
         p1840 = &g_caster_ground_part;
 
         ego_vec_init(pa, &g_scene_root);
-        call_4130(&g_caster_ego_chr, &pa->v);
+        ego_chr_get_ground_pos(&g_caster_ego_chr, &pa->v);
         pa->v.w = 1.0f;
         pa->v.y -= 4.0f;
 
