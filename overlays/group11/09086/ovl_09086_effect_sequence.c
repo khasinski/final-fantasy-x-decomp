@@ -21,7 +21,6 @@ extern EgoVecStk g_prop_trail_histories[];
 extern EgoSumVec g_prop_trail_sum_pos[];
 extern EgoVec g_prop_trail_local_pos[];
 extern EgoRtPos g_prop_trail_pos[];
-extern void *g_prop_pos_base;
 extern void *g_prop_parent_mat;
 extern u8 g_prop_world_pos[];
 extern EgoSe g_opening_se;
@@ -201,7 +200,7 @@ again:
                 ego_vec_init(&g_prop_trail_local_pos[i], &D_01B00B20);
                 g_prop_trail_local_pos[i].v.y = 81250.0f;
                 g_prop_trail_local_pos[i].v.w = 1.0f;
-                ego_sum_vec_init(&g_prop_trail_sum_pos[i], &D_01B00B20, &g_prop_trail_local_pos[i], &g_prop_pos);
+                ego_sum_vec_init(&g_prop_trail_sum_pos[i], &D_01B00B20, &g_prop_trail_local_pos[i], &g_prop_pos.base);
                 ego_rt_pos_init(&g_prop_trail_pos[i], &D_01B00B20, &g_prop_trail_local_pos[i], &D_01B01FC0);
                 ego_vec_stk_init(&g_prop_trail_histories[i], &D_01B00B20, g_prop_trail_history_bufs[i], 64, 16, &g_prop_trail_pos[i].node);
                 ego_dtt_tail_init(&g_prop_trails[i], &D_01B00B40, &g_prop_trail_histories[i]);
@@ -257,7 +256,7 @@ again:
                 VU0_6C38_COPY_XYZ(dst, src);
             }
             g_prop_pos_offset.v.y += -200.0f;
-            g_prop_pos_base = &D_01B00860;
+            g_prop_pos.b = &D_01B00860;
             g_prop_parent_mat = &D_01B00DE0;
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1003);
             Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
@@ -361,7 +360,7 @@ again:
 
     case 202:
         {
-            ego_std_mat_init(&g_anima_bone_mat, &D_01B00B20, &D_01B008F0, &D_01B022F0, &g_anima_rot, &D_01B00890);
+            ego_std_mat_init(&g_anima_bone_mat, &D_01B00B20, &D_01B008F0, &D_01B022F0.position, &g_anima_rot, &D_01B00890);
             w->offsetStep.v.y = 0.0f;
             {
                 EgoVec *d = &g_prop_pos_offset;
@@ -370,7 +369,7 @@ again:
                 g_prop_rot.v.y = 0;
                 d->v.x = g_anima_scale.v.x + g_anima_scale.v.x;
                 d->v.z = g_anima_scale.v.z * 15.0f;
-                g_prop_pos_base = &D_01B00860;
+                g_prop_pos.b = &D_01B00860;
                 d->v.y = g_anima_scale.v.y * -317.0f;
             }
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1001);

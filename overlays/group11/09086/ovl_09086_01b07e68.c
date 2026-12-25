@@ -11,6 +11,8 @@
 #include "externs.h"
 #include "scene.h"
 #include "event_camera.h"
+#include "ego_objects.h"
+#include "ego_trail.h"
 #include "ego_vector_copy.h"
 
 extern void *g_packet_buf_start;
@@ -27,28 +29,6 @@ extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
 void anima_summon_event_camera_start(AnimaEventCamera *);
-void EgoBonePos_init(void *);
-void EgoSumVec_init(void *);
-
-static __inline__ void ego_bone_pos_init_handle(EgoVec *pos, EgoNode *parent, sptr chr, int bone)
-{
-    struct { EgoVec *pos; EgoNode *parent; sptr chr; int bone; } m;
-    m.pos = pos;
-    m.parent = parent;
-    m.chr = chr;
-    m.bone = bone;
-    EgoBonePos_init(&m);
-}
-
-static __inline__ void ego_sum_vec_init(EgoVec *sum, EgoNode *parent, EgoVec *a, EgoVec *b)
-{
-    struct { EgoVec *sum; EgoNode *parent; EgoVec *a; EgoVec *b; } m;
-    m.sum = sum;
-    m.parent = parent;
-    m.a = a;
-    m.b = b;
-    EgoSumVec_init(&m);
-}
 
 static __inline__ void init_origin_matrix(EgoStdMat *mat, EgoNode *root, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
 {
@@ -107,7 +87,7 @@ s32 anima_summon_event_init(int id)
     ego_std_mat_init(&g_anima_mat, &D_01B00B20, &D_01B008F0, &g_anima_pos, &g_anima_rot, &g_anima_scale);
     g_anima_mat.order = 1;
 
-    ego_bone_pos_init_handle(&D_01B022F0, &D_01B00B20, g_ego_chrs[0].chr, 0x6B);
+    ego_bone_pos_init(&D_01B022F0, &D_01B00B20, (Chr *)g_ego_chrs[0].chr, 0x6B);
 
     ego_ivec_init(&g_scene_origin_rot, &D_01B00B20);
     g_scene_origin_rot.v.x = g_anima_rot.v.x;
@@ -132,7 +112,7 @@ s32 anima_summon_event_init(int id)
 
     ego_sum_vec_init(&g_prop_pos, &D_01B00B20, &g_prop_pos_offset, &g_above_anima_pos);
 
-    ego_std_mat_init(&D_01B01FC0, &D_01B00B20, &D_01B008F0, &g_prop_pos, &g_prop_rot, &g_prop_scale);
+    ego_std_mat_init(&D_01B01FC0, &D_01B00B20, &D_01B008F0, &g_prop_pos.base, &g_prop_rot, &g_prop_scale);
     D_01B01FC0.order = 1;
 
     anima_summon_event_camera_start(&g_camera_task);
