@@ -18,7 +18,7 @@ typedef struct {
 } Ovl9141Arg7210;
 
 extern void EgoVec_visit(Ovl9141Arg7210 *arg);
-extern void MsGetChrCenterPos(u8 idx, float *v);
+extern void MsGetChrCenterPos(s32 idx, float *v);
 
 void EgoChrPos_visit(register Ovl9141Arg7210 *arg)
 {

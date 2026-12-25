@@ -1,9 +1,10 @@
 /* Shared 09147-family draw/camera callback (76 B). */
+#include "common.h"
 
 extern float g_screen_offset_x;
 extern float g_screen_offset_y;
 
-extern void effect_task_run_group(int);
+extern void effect_task_run_group(u8);
 extern void MsScreenOffset(float, float);
 
 int effect_run_camera_tasks(void)

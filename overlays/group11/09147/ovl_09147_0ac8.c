@@ -1,6 +1,7 @@
 /* Shared 09147-family update callback (40 B). */
+#include "common.h"
 
-extern void effect_task_run_group(int);
+extern void effect_task_run_group(u8);
 
 int effect_run_update_tasks(void)
 {
