@@ -1,17 +1,8 @@
-#include "ego.h"
+#include "p6_overlay.h"
+#include "p6_attach.h"
 
 typedef struct EgoGoTgt {
-    EgoClass *klass;
-    struct EgoGoTgt *prev;
-    struct EgoGoTgt *next;
-    struct EgoGoTgt *tail;
-    struct EgoGoTgt *head;
-    struct EgoGoTgt *parent;
-    u16 count;
-    u8 flag1A;
-    u8 flag1B;
-    u8 pad1C[0x10];
-    float f2C;
+    EgoVec base;
     u8 pad30[0x10];
     float f40;
     float f44;
@@ -25,64 +16,26 @@ typedef struct EgoGoTgt {
     u8 f61;
 } EgoGoTgt;
 
-typedef struct Arg4AE0 {
+typedef struct EgoGoTgtInitArg {
     EgoGoTgt *node;
-    EgoGoTgt *parent;
+    EgoNode *parent;
     int f8;
     float fC;
     float f10;
-} Arg4AE0;
+} EgoGoTgtInitArg;
 
 extern EgoClass g_ego_go_tgt_class; /* EgoGoTgt */
 
-static inline void init_node(EgoGoTgt *n, EgoGoTgt *p, EgoClass *klass)
+void EgoGoTgt_init(EgoGoTgtInitArg *a0)
 {
-    n->klass = klass;
-    n->flag1A = 0xFF;
-    n->head = n;
-    n->tail = n;
-    n->parent = p;
-    n->flag1B = 0;
-    if (p != 0) {
-        n->prev = p;
-        n->next = p->head;
-        if (p->head == p) {
-            p->tail = n;
-        } else {
-            p->head->prev = n;
-        }
-        p->head = n;
-        p->count += 1;
-    }
-}
-
-void EgoGoTgt_init(Arg4AE0 *a0)
-{
-    Arg4AE0 *arg = a0;
+    EgoGoTgtInitArg *arg = a0;
     EgoGoTgt *n = arg->node;
-    EgoGoTgt *p = arg->parent;
 
-    n->klass = &g_ego_go_tgt_class;
-    n->flag1A = 0xFF;
-    n->head = n;
-    n->tail = n;
-    n->parent = p;
-    n->flag1B = 0;
-    if (p != 0) {
-        n->prev = p;
-        n->next = p->head;
-        if (p->head == p) {
-            p->tail = n;
-        } else {
-            p->head->prev = n;
-        }
-        p->head = n;
-        p->count += 1;
-    }
+    EgoAttachNode(&n->base.node, arg->parent, &g_ego_go_tgt_class);
     {
         int f8 = arg->f8;
         int six = 6;
-        n->f2C = 1.0f;
+        n->base.v.w = 1.0f;
         n->f60 = 3;
         n->f40 = 0.0f;
         n->f44 = 0.0f;

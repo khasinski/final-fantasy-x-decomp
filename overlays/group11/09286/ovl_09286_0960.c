@@ -7,16 +7,7 @@
 
 #include "vu0.h"
 #include "p8_api.h"
-
-typedef unsigned int u128 __attribute__((mode(TI)));
-
-typedef struct {
-    u128 vec00;
-    u8 pad10[0x10];
-    int w20;
-    int w24;
-    int w28;
-} Ovl09286State;
+#include "scene.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -26,7 +17,7 @@ extern u8 g_hit_sound_cmds[];
 extern u8 g_thrown_item_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
-extern Ovl09286State g_thrown_item_arc;
+extern ThrownItemArc g_thrown_item_arc;
 extern void *g_shape_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];
@@ -37,10 +28,10 @@ extern void thrown_item_arc_spark_task(P8Task *);
 
 int thrown_item_arc_spark_scene_init(void)
 {
-    u128 v;
+    u_long128 v;
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
-    Ovl09286State *state;
+    ThrownItemArc *state;
     P8PObj *ctx;
     P8Task *t;
     int idx;
@@ -73,10 +64,10 @@ int thrown_item_arc_spark_scene_init(void)
     effect_sound_seq_init(p + 0x163040, g_ovl_res, g_hit_sound_cmds);
     ctx->attachment = p + 0x163040;
 
-    MMI_COPY_VEC_A3_SRC_FIRST(&state->vec00, &v);
-    state->w24 = val;
-    state->w28 = idx;
-    state->w20 = 0;
+    MMI_COPY_VEC_A3_SRC_FIRST(&state->targetPos.q, &v);
+    state->delay = val;
+    state->casterId = idx;
+    state->progress = 0.0f;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
     t = effect_task_alloc(shape_draw_work_reset_packet);

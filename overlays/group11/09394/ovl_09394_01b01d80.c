@@ -1,13 +1,10 @@
 #include "animated_particle_slot.h"
-#include "scene.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-#include "p8_api.h"
+#include "externs.h"
 
-extern Metamorphosis2Work *g_scene_work;
 extern s32 g_mote_bone_ids[5];
-extern u8 g_particle_mgr[];
 
 
 void metamorphosis2_bone_motes_step(void)
@@ -34,7 +31,7 @@ void metamorphosis2_bone_motes_step(void)
             if (p == 0) {
                 return;
             }
-            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 3));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 3));
             MMI_COPY_VEC_A3(p->pos, pos);
             p->pos[0] += op_random(2.0f);
             p->pos[1] += op_random(2.0f);
@@ -57,7 +54,7 @@ void metamorphosis2_bone_motes_step(void)
             if (p == 0) {
                 return;
             }
-            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 2));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 2));
             MMI_COPY_VEC_A3(p->pos, pos);
             p->pos[0] += op_random(2.0f);
             p->pos[1] += op_random(2.0f);
