@@ -1,4 +1,5 @@
 #include "ego_chr_mat2.h"
+#include "p6_attach.h"
 
 /* Constructor view: float at 0x144 between two void * zeros preserves ROM store order
  * (12C, class, 150, 140, 148, 144) and exact 0x88 byte size (names/types/EgoChrMat2.md). */
@@ -21,25 +22,9 @@ extern EgoClass g_ego_chr_mat2_class; /* EgoChrMat2 */
 void EgoChrMat2_init(EgoChrMat2Init *a)
 {
     EgoChrMat2Ctor *a2 = (EgoChrMat2Ctor *)a->obj;
-    EgoNode *v1 = a->parent;
     EgoChr *p08;
 
-    a2->node.mark = 0xFF;
-    a2->node.last = &a2->node;
-    a2->node.first = &a2->node;
-    a2->node.parent = v1;
-    a2->node.b1B = 0;
-    if (v1 != 0) {
-        a2->node.next = v1;
-        a2->node.prev = v1->last;
-        if (v1->last == v1) {
-            v1->first = &a2->node;
-        } else {
-            v1->last->next = &a2->node;
-        }
-        v1->last = &a2->node;
-        v1->count++;
-    }
+    EgoLinkChild(&a2->node, a->parent);
     p08 = a->character;
     a2->order = 0;
     a2->parentMat = &g_root_mat;

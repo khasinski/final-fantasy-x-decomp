@@ -1,23 +1,14 @@
+#include "p6_overlay.h"
 #include "p6_short_visit.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-typedef struct Ctx2E20 Ctx2E20;
+
 typedef struct EgoMoveVec EgoMoveVec;
 
 struct EgoMoveVec {
-    EgoClass *klass;
-    EgoMoveVec *prev;
-    EgoMoveVec *next;
-    EgoMoveVec *first;
-    EgoMoveVec *last;
-    EgoMoveVec *parent;
-    u16 count;
-    u8 unk1A;
-    u8 unk1B;
-    s32 pad1C;
-    float unk20[4];
+    EgoVec base;
     float unk30[4];
     EgoMoveVec *unk40;
     float unk44;
@@ -27,39 +18,20 @@ struct EgoMoveVec {
     float unk54;
 };
 
-struct Ctx2E20 {
-    EgoMoveVec *node;
-    u8 unk04;
-    u8 unk05;
-};
-
-void EgoMoveVec_visit(Ctx2E20 *ctx) {
+void EgoMoveVec_visit(EgoShortVisit *ctx) {
     float tmp[4];
-    Ctx2E20 sub;
-    EgoMoveVec *n = ctx->node;
+    EgoShortVisit sub;
 
-    if (n->unk1A == ctx->unk05) {
-        ctx->unk04 = 0;
-    } else {
-        EgoMoveVec *cur = n->last;
-        while (cur != n) {
-            ctx->node = cur;
-            cur = cur->next;
-            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)ctx);
-        }
-        ctx->node = n;
-        n->unk1A = ctx->unk05;
-        ctx->unk04 = 1;
-    }
+    EgoVisitShortChildren(ctx);
 
-    if (ctx->unk04 & 1) {
+    if (ctx->done & 1) {
+        EgoMoveVec *n = (EgoMoveVec *)ctx->cur;
         EgoMoveVec *child;
         float t;
-        n = ctx->node;
         child = n->unk40;
-        sub.unk05 = ctx->unk05;
-        sub.node = child;
-        child->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
+        sub.mark = ctx->mark;
+        sub.cur = &child->base.node;
+        EgoVisitShortNode(&child->base.node, &sub);
 
         n->unk4C += n->unk50;
         n->unk48 += n->unk4C;
@@ -69,10 +41,10 @@ void EgoMoveVec_visit(Ctx2E20 *ctx) {
         if (t >= 1.0f) {
             n->unk44 = 1.0f;
         }
-        sceVu0SubVector(tmp, n->unk40->unk20, n->unk30);
+        sceVu0SubVector(tmp, &n->unk40->base.v, n->unk30);
         sceVu0ScaleVector(tmp, tmp, n->unk44);
         {
-            float *dst = n->unk20;
+            float *dst = &n->base.v.x;
             OVL_VEC3_ADD_SRC_FIRST(dst, n->unk30, tmp);
         }
     }
