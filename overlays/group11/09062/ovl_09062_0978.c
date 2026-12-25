@@ -17,7 +17,7 @@ extern u8 g_effect_oef2_data[];
 extern s32 effect_target_get_chr_id(s32);
 extern s32 MsGetBtlGilAmount(s32);
 extern s32 effect_get_caster_chr_id(void);
-extern void effect_target_get_bone_pos(s32, s32, s32, void *);
+extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float vec3_distance(void *, void *);

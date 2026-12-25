@@ -1,14 +1,14 @@
 #include "common.h"
 #include "externs.h"
 
-extern s32 g_prop_chr;
-extern s32 g_prop_pair_chrs[2];
+struct Chr;
+extern struct Chr *g_prop_chr;
+extern struct Chr *g_prop_pair_chrs[2];
 extern u8 g_camera_mat[];
 
 void ChN_DataDispose(s32, s32);
-void Ch_Dispose(s32);
+void Ch_Dispose(struct Chr *);
 void ChN_DisposeSystemMGRP(s32, s32);
-struct Chr;
 void Ch_SetOrgMatrix(struct Chr *, float *);
 void Sg_AccSetClear(s32, s32, s32, s32);
 void MsEffectEndMotion(s32, s32);

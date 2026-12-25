@@ -10,7 +10,7 @@ typedef struct { int pad[5]; void *arg; } OvlTask_09145_44b8;
 
 extern OvlTask_09145_44b8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(OvlTask_09145_44b8 *);
-extern void effect_target_shade_pulse_task(void);
+extern void effect_target_shade_pulse_task(OvlTask_09145_44b8 *);
 
 void effect_target_shade_pulse_start(OvlFade_09145_44b8 *f)
 {

@@ -2,6 +2,7 @@
 /* Shared particle emitter task (588 B, 09109 @ 0x01B007E8, 09097 @ 0x01B00900). */
 
 #include "common.h"
+#include "p8_types.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -10,19 +11,19 @@
 extern int g_provoke_frame;
 extern int g_hit_frame;
 
-extern void effect_task_free(void);
+extern void effect_task_free(P8Task *);
 extern void effect_target_get_opt_pos(int, int, EffectVec *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void effect_timed_opt1_particle_burst_task(void)
+void effect_timed_opt1_particle_burst_task(P8Task *task)
 {
     EffectVec pos;
     int i;
     int trigger;
 
     if (g_target_shade_pulse_flags & 0x8000) {
-        effect_task_free();
+        effect_task_free(task);
         return;
     }
     g_provoke_frame++;
