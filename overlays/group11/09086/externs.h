@@ -2,18 +2,20 @@
 #define OVL_09086_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09086. */
-extern unsigned char D_01B00890[];
-extern unsigned char g_root_rot[];
-extern unsigned char D_01B008F0[];
-extern unsigned char D_01B00B00[];
-extern unsigned char D_01B00B40[];
-extern unsigned char D_01B00DE0[];
-extern unsigned char g_prop_pos[];
-extern unsigned char D_01B022F0[];
+struct EgoVec;
+struct EgoIVec;
+struct EgoStdMat;
+struct EgoTaskTag;
+struct EgoNode;
+extern struct EgoVec D_01B00890;
+extern struct EgoIVec g_root_rot;
+extern struct EgoStdMat D_01B008F0;
+extern struct EgoTaskTag D_01B00B00;
+extern struct EgoNode D_01B00B40;
+extern struct EgoStdMat D_01B00DE0;
+extern struct EgoVec g_prop_pos;
+extern struct EgoVec D_01B022F0;
 extern void fn_01b12760(void *);
-extern void EgoChr_set_clip_thunk(void *);
-extern void func_01B0F5A0(void *);
-extern void func_01B11310(void *);
 extern struct EgoVec g_sym_0860;
 extern struct EgoVec g_sym_0890;
 extern struct EgoStdMat g_sym_08f0;

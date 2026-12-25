@@ -27,36 +27,30 @@ extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
 void anima_summon_event_camera_start(AnimaEventCamera *);
-void EgoCtrl_init(void *);
-void EgoChr_get_scale_thunk(void *);
-void EgoChr_set_clip_thunk(void *);
-void EgoChr_get_yaw16_thunk(void *);
-void EgoChr_init(void *);
-void func_01B0F5A0(void *);
 void EgoBonePos_init(void *);
 void EgoSumVec_init(void *);
-void func_01B11310(void *);
-void EgoStdMat_init(void *);
-void EgoTaskTag_init(void *);
 
-#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
-#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
-#define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
-#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
+static __inline__ void ego_bone_pos_init_handle(EgoVec *pos, EgoNode *parent, sptr chr, int bone)
+{
+    struct { EgoVec *pos; EgoNode *parent; sptr chr; int bone; } m;
+    m.pos = pos;
+    m.parent = parent;
+    m.chr = chr;
+    m.bone = bone;
+    EgoBonePos_init(&m);
+}
 
-DEF_CALL1(EgoTaskTag_init)
-DEF_CALL2(EgoCtrl_init)
-DEF_CALL2(EgoChr_get_scale_thunk)
-DEF_CALL2(EgoChr_set_clip_thunk)
-DEF_CALL2(EgoChr_get_pos_thunk)
-DEF_CALL2(EgoChr_get_yaw16_thunk)
-DEF_CALL2(func_01B0F5A0)
-DEF_CALL4(EgoBonePos_init)
-DEF_CALL4(EgoSumVec_init)
-DEF_CALL2(func_01B11310)
-DEF_CALL6(EgoStdMat_init)
+static __inline__ void ego_sum_vec_init(EgoVec *sum, EgoNode *parent, EgoVec *a, EgoVec *b)
+{
+    struct { EgoVec *sum; EgoNode *parent; EgoVec *a; EgoVec *b; } m;
+    m.sum = sum;
+    m.parent = parent;
+    m.a = a;
+    m.b = b;
+    EgoSumVec_init(&m);
+}
 
-static __inline__ void init_origin_matrix(void *mat, EgoNode *root, void *parent, EgoVec *pos, void *rot, void *scale)
+static __inline__ void init_origin_matrix(EgoStdMat *mat, EgoNode *root, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
 {
     EgoStdMatInit m;
     m.obj = mat;
@@ -81,67 +75,64 @@ s32 anima_summon_event_init(int id)
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0xB, 2);
     op_oef2_sound_cue_multi(g_model_se_oef2, 0, 0x3E8, 2);
 
-    {
-        void *v1 = D_01B00B00;
-        call_EgoTaskTag_init(v1);
-    }
+    ego_task_tag_init(&D_01B00B00);
 
-    call_EgoCtrl_init(&D_01B00B20, 0);
+    ego_ctrl_init(&D_01B00B20, 0);
     D_01B00B20.b1B = 1;
-    call_EgoCtrl_init(D_01B00B40, 0);
+    ego_ctrl_init(&D_01B00B40, 0);
 
     ego_chr_init(&g_ego_chrs[0], &D_01B00B20, 0x14, 1);
-    call_EgoChr_get_pos_thunk(&g_ego_chrs[0], &g_anima_start_pos);
+    ego_chr_get_pos(&g_ego_chrs[0], &g_anima_start_pos);
     g_anima_start_pos.w = 1.0f;
 
-    call_func_01B0F5A0(&g_above_anima_pos, &D_01B00B20);
+    ego_vec_init(&g_above_anima_pos, &D_01B00B20);
     sceVu0CopyVector(&g_above_anima_pos.v, &g_anima_start_pos);
     g_above_anima_pos.v.y -= 600.0f;
 
-    call_func_01B0F5A0(&g_scene_origin_pos, &D_01B00B20);
-    call_EgoChr_get_pos_thunk(&g_ego_chrs[0], &g_scene_origin_pos.v);
-    init_origin_matrix(D_01B00DE0, &D_01B00B20, D_01B008F0, &g_scene_origin_pos, g_root_rot, D_01B00890);
+    ego_vec_init(&g_scene_origin_pos, &D_01B00B20);
+    ego_chr_get_pos(&g_ego_chrs[0], &g_scene_origin_pos.v);
+    init_origin_matrix(&D_01B00DE0, &D_01B00B20, &D_01B008F0, &g_scene_origin_pos, &g_root_rot, &D_01B00890);
 
-    call_EgoChr_set_clip_thunk(&g_ego_chrs[0], 0);
+    ego_chr_set_clip(&g_ego_chrs[0], 0);
 
-    call_func_01B0F5A0(&g_anima_pos, &D_01B00B20);
+    ego_vec_init(&g_anima_pos, &D_01B00B20);
     ego_copy_vector(&g_anima_pos.v, &g_anima_start_pos);
 
-    call_func_01B0F5A0(&g_anima_scale, &D_01B00B20);
-    call_EgoChr_get_scale_thunk(&g_ego_chrs[0], &g_anima_scale.v);
+    ego_vec_init(&g_anima_scale, &D_01B00B20);
+    ego_chr_get_scale(&g_ego_chrs[0], &g_anima_scale.v);
 
-    call_func_01B11310(&g_anima_rot, &D_01B00B20);
-    call_EgoChr_get_yaw16_thunk(&g_ego_chrs[0], &g_anima_rot.v);
+    ego_ivec_init(&g_anima_rot, &D_01B00B20);
+    ego_chr_get_yaw16(&g_ego_chrs[0], &g_anima_rot.v);
 
-    call_EgoStdMat_init(&g_anima_mat, &D_01B00B20, D_01B008F0, &g_anima_pos, &g_anima_rot, &g_anima_scale);
+    ego_std_mat_init(&g_anima_mat, &D_01B00B20, &D_01B008F0, &g_anima_pos, &g_anima_rot, &g_anima_scale);
     g_anima_mat.order = 1;
 
-    call_EgoBonePos_init(D_01B022F0, &D_01B00B20, g_ego_chrs[0].chr, (void *)0x6B);
+    ego_bone_pos_init_handle(&D_01B022F0, &D_01B00B20, g_ego_chrs[0].chr, 0x6B);
 
-    call_func_01B11310(&g_scene_origin_rot, &D_01B00B20);
+    ego_ivec_init(&g_scene_origin_rot, &D_01B00B20);
     g_scene_origin_rot.v.x = g_anima_rot.v.x;
     g_scene_origin_rot.v.y = g_anima_rot.v.y;
     g_scene_origin_rot.v.z = g_anima_rot.v.z;
 
-    call_EgoStdMat_init(&g_scene_origin_mat, &D_01B00B20, D_01B008F0, &g_scene_origin_pos, &g_scene_origin_rot, D_01B00890);
+    ego_std_mat_init(&g_scene_origin_mat, &D_01B00B20, &D_01B008F0, &g_scene_origin_pos, &g_scene_origin_rot, &D_01B00890);
 
-    call_func_01B11310(&g_prop_rot, &D_01B00B20);
+    ego_ivec_init(&g_prop_rot, &D_01B00B20);
     g_prop_rot.v.x = 0;
     g_prop_rot.v.y = 0;
     g_prop_rot.v.z = 0;
 
-    call_func_01B0F5A0(&g_prop_scale, &D_01B00B20);
+    ego_vec_init(&g_prop_scale, &D_01B00B20);
     sceVu0CopyVector(&g_prop_scale.v, &g_anima_scale.v);
 
-    call_func_01B0F5A0(&g_prop_pos_offset, &D_01B00B20);
+    ego_vec_init(&g_prop_pos_offset, &D_01B00B20);
     g_prop_pos_offset.v.x = 0.0f;
     g_prop_pos_offset.v.z = 0.0f;
     g_prop_pos_offset.v.y = g_anima_scale.v.y * -350.0f;
     g_prop_pos_offset.v.w = 0.0f;
 
-    call_EgoSumVec_init(g_prop_pos, &D_01B00B20, &g_prop_pos_offset, &g_above_anima_pos);
+    ego_sum_vec_init(&g_prop_pos, &D_01B00B20, &g_prop_pos_offset, &g_above_anima_pos);
 
-    call_EgoStdMat_init(&D_01B01FC0, &D_01B00B20, D_01B008F0, g_prop_pos, &g_prop_rot, &g_prop_scale);
+    ego_std_mat_init(&D_01B01FC0, &D_01B00B20, &D_01B008F0, &g_prop_pos, &g_prop_rot, &g_prop_scale);
     D_01B01FC0.order = 1;
 
     anima_summon_event_camera_start(&g_camera_task);

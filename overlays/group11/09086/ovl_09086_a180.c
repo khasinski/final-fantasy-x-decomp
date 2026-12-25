@@ -1,4 +1,5 @@
 #include "ego_cam_mat.h"
+#include "ego_init.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
@@ -8,26 +9,25 @@ extern void EgoNode_append_child(void *);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraGetID(int);
 
+static __inline__ void ego_node_append_child(void *parent, void *child)
+{
+    struct { void *parent; void *child; } m;
+    m.parent = parent;
+    m.child = child;
+    EgoNode_append_child(&m);
+}
+
 void EgoCamMat_init(EgoCamMatInit *a0)
 {
-    void *m[2];
     EgoCamMat *s0 = a0->cam;
-    void *s2 = &s0->rotation;
-    void *s3 = &s0->scale;
-    void *s4 = &s0->position;
+    EgoIVec *s2 = &s0->rotation;
+    EgoVec *s3 = &s0->scale;
+    EgoVec *s4 = &s0->position;
     EgoNode *p;
 
-    m[0] = s2;
-    m[1] = 0;
-    func_01B11310(m);
-
-    m[0] = s3;
-    m[1] = 0;
-    func_01B0F5A0(m);
-
-    m[0] = s4;
-    m[1] = 0;
-    func_01B0F5A0(m);
+    ego_ivec_init(s2, 0);
+    ego_vec_init(s3, 0);
+    ego_vec_init(s4, 0);
 
     {
         EgoCamMat *a2 = a0->cam;
@@ -64,19 +64,12 @@ void EgoCamMat_init(EgoCamMatInit *a0)
             a2->base.n2 = scale;
             a2->base.parent = parentMat;
             a2->base.n1 = rotation;
-            m[0] = s0;
-            m[1] = s2;
-            EgoNode_append_child(m);
+            ego_node_append_child(s0, s2);
         }
     }
 
-    m[0] = s0;
-    m[1] = s3;
-    EgoNode_append_child(m);
-
-    m[0] = s0;
-    m[1] = s4;
-    EgoNode_append_child(m);
+    ego_node_append_child(s0, s3);
+    ego_node_append_child(s0, s4);
 
     OVL_STORE_UNIT_W_ONE(&s0->rotation.v, &s0->scale.v, &s0->position.v);
 
