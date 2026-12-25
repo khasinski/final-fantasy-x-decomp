@@ -18,7 +18,7 @@ void fire_burst_task(EgoTaskCall *task) {
             MsSetDamage(g_caster_id, -5, 0);
         }
 
-        ego_vec_init(&eff->positions[eff->nextBurst], (EgoNode *)g_scene_root);
+        ego_vec_init(&eff->positions[eff->nextBurst], &g_scene_root);
         sceVu0CopyVector(&eff->positions[eff->nextBurst].v, &eff->basePos.v);
 
         eff->positions[eff->nextBurst].v.x += (frnd() - 1.0f) * 8.0f - 4.0f;
@@ -26,18 +26,18 @@ void fire_burst_task(EgoTaskCall *task) {
         eff->positions[eff->nextBurst].v.z += (frnd() - 1.0f) * 8.0f - 4.0f;
         eff->positions[eff->nextBurst].v.w = 1.0f;
 
-        ego_vec_init(&eff->scales[eff->nextBurst], (EgoNode *)g_scene_root);
+        ego_vec_init(&eff->scales[eff->nextBurst], &g_scene_root);
         eff->scales[eff->nextBurst].v.x = 1.0f;
         eff->scales[eff->nextBurst].v.y = 1.0f;
         eff->scales[eff->nextBurst].v.z = 1.0f;
         eff->scales[eff->nextBurst].v.w = (frnd() - 1.0f) * 0.6f + 0.9f;
 
         ego_std_mat_init(
-            &eff->transforms[eff->nextBurst], (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat,
+            &eff->transforms[eff->nextBurst], &g_scene_root, &g_root_mat,
             &eff->positions[eff->nextBurst], &g_root_rot, &eff->scales[eff->nextBurst]
         );
         ego_part_init(
-            &eff->particles[eff->nextBurst], (EgoNode *)g_effect_root, &eff->transforms[eff->nextBurst],
+            &eff->particles[eff->nextBurst], &g_effect_root, &eff->transforms[eff->nextBurst],
             g_particle_cfg, &g_ovl_mgr, 0
         );
 
