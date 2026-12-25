@@ -207,7 +207,7 @@
       "EgoChr_play_motion_thunk": "0x01B04BC0",
       "EgoChr_get_yaw16_thunk": "0x01B04FB0",
       "EgoChr_init": "0x01B05020",
-      "func_01B050C0": "0x01B050C0",
+      "EgoChr_restore_thunk": "0x01B050C0",
       "EgoVec_init": "0x01B07DC0",
       "EgoChrPos2_init": "0x01B08290",
       "EgoIVec_init": "0x01B08D00",

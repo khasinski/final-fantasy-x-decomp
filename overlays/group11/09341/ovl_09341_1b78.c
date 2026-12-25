@@ -40,9 +40,13 @@ extern void EgoChrOvr_start_alpha_fade(void *);
 extern void EgoChrOvr_enable(void *);
 extern void EgoChrOvr_init(void *);
 extern void EgoChr_set_draw_en_effect_thunk(void *);
-extern void func_01B050C0(void *);
 
-static __inline__ void call_4798(EgoChr *chr, s32 v)
+typedef struct {
+    EgoChr *chr;
+    u32 done;
+} EgoChrMotionCheck;
+
+static __inline__ void call_chr_set_draw_en_effect(EgoChr *chr, s32 v)
 {
     struct { EgoChr *chr; s32 v; } m;
     m.chr = chr;
@@ -50,7 +54,7 @@ static __inline__ void call_4798(EgoChr *chr, s32 v)
     EgoChr_set_draw_en_effect_thunk(&m);
 }
 
-static __inline__ void call_4bc0(EgoChr *chr, u32 motion)
+static __inline__ void call_chr_play_motion(EgoChr *chr, u32 motion)
 {
     struct { EgoChr *chr; u32 motion; } m;
     m.chr = chr;
@@ -58,13 +62,7 @@ static __inline__ void call_4bc0(EgoChr *chr, u32 motion)
     EgoChr_play_motion_thunk(&m);
 }
 
-static __inline__ void call_50c0(EgoChr *chr)
-{
-    EgoChr *m = chr;
-    func_01B050C0(&m);
-}
-
-static __inline__ void call_8290(EgoChrPos2Local *vec, EgoNode *parent, EgoChr *chr)
+static __inline__ void call_chr_pos2_init(EgoChrPos2Local *vec, EgoNode *parent, EgoChr *chr)
 {
     struct { EgoChrPos2Local *vec; EgoNode *parent; EgoChr *chr; } m;
     m.vec = vec;
@@ -183,27 +181,27 @@ void ego_chr_ovr_death_scene_task(EgoTaskCall *ctx)
 again:
     switch (obj->state) {
     case 0: {
-        EgoChr *pA60 = &g_monster_ego_chr;
-        EgoNode *p9b8 = &g_scene_root;
-        EgoChrPos2Local *pB00 = &g_monster_pos;
-        EgoChrOvr *p1240 = &g_monster_chr_ovr;
-        EgoChrMat2 *p1300 = &g_monster_mat;
+        EgoChr *monsterChr = &g_monster_ego_chr;
+        EgoNode *sceneRoot = &g_scene_root;
+        EgoChrPos2Local *monsterPos = &g_monster_pos;
+        EgoChrOvr *monsterOvr = &g_monster_chr_ovr;
+        EgoChrMat2 *monsterMat = &g_monster_mat;
 
-        ego_chr_init(pA60, p9b8, 0x14, 1);
-        pA60->i70 = 1;
-        call_4798(pA60, 0);
-        call_chr_mat2_init(p1300, p9b8, pA60);
-        call_chr_ovr_init(p1240, &g_effect_root, pA60, p1300);
-        call_chr_ovr_build_mdc(p1240, g_monster_mdc, 0x000F0000, 0x000BB800, 1, 0, 1);
-        call_chr_ovr_set_tex_mode(p1240, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 6));
-        call_chr_ovr_set_blend_params(p1240, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_CLUTS, 6));
-        call_chr_ovr_enable(p1240);
+        ego_chr_init(monsterChr, sceneRoot, 0x14, 1);
+        monsterChr->i70 = 1;
+        call_chr_set_draw_en_effect(monsterChr, 0);
+        call_chr_mat2_init(monsterMat, sceneRoot, monsterChr);
+        call_chr_ovr_init(monsterOvr, &g_effect_root, monsterChr, monsterMat);
+        call_chr_ovr_build_mdc(monsterOvr, g_monster_mdc, 0x000F0000, 0x000BB800, 1, 0, 1);
+        call_chr_ovr_set_tex_mode(monsterOvr, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 6));
+        call_chr_ovr_set_blend_params(monsterOvr, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_CLUTS, 6));
+        call_chr_ovr_enable(monsterOvr);
 
         call_flash_init(&g_screen_flash, &g_effect_root);
-        call_8290(pB00, p9b8, pA60);
+        call_chr_pos2_init(monsterPos, sceneRoot, monsterChr);
 
-        pB00->mode = 0;
-        ego_se_init(&g_scene_se, p9b8, &g_root_mat, &pB00->base, g_effect_oef2, 0);
+        monsterPos->mode = 0;
+        ego_se_init(&g_scene_se, sceneRoot, &g_root_mat, &monsterPos->base, g_effect_oef2, 0);
         ego_se_start(&g_scene_se, 0);
 
         obj->state = 10;
@@ -211,32 +209,32 @@ again:
     }
 
     case 10: {
-        call_4bc0(&g_monster_ego_chr, 0x10751051);
+        call_chr_play_motion(&g_monster_ego_chr, 0x10751051);
         {
             float f255 = 255.0f;
-            ColorTransition *pa00 = &g_screen_flash;
+            ColorTransition *flash = &g_screen_flash;
             float fz = 0.0f;
             float f128 = 128.0f;
-            pa00->current.b = f255;
-            pa00->current.g = f255;
-            pa00->current.r = f255;
-            pa00->current.a = f128;
-            pa00->target.b = fz;
-            pa00->target.g = fz;
-            pa00->target.r = fz;
-            pa00->target.a = f128;
-            call_flash_start_fade(pa00, 0.05f, 1);
+            flash->current.b = f255;
+            flash->current.g = f255;
+            flash->current.r = f255;
+            flash->current.a = f128;
+            flash->target.b = fz;
+            flash->target.g = fz;
+            flash->target.r = fz;
+            flash->target.a = f128;
+            call_flash_start_fade(flash, 0.05f, 1);
         }
         obj->state++;
         break;
     }
 
     case 11: {
-        struct { EgoChr *chr; u32 ret; } m;
-        m.chr = &g_monster_ego_chr;
-        EgoChr_check_motion_thunk(&m);
-        if (m.ret != 0) {
-            call_4bc0(&g_monster_ego_chr, 0x10751053);
+        EgoChrMotionCheck check;
+        check.chr = &g_monster_ego_chr;
+        EgoChr_check_motion_thunk(&check);
+        if (check.done != 0) {
+            call_chr_play_motion(&g_monster_ego_chr, 0x10751053);
             obj->state = 20;
             obj->timer = 0;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -246,33 +244,33 @@ again:
 
     case 20: {
         if (obj->timer >= 20) {
-            EgoIVec *p1210 = &g_monster_rot;
-            EgoChr *pA60 = &g_monster_ego_chr;
-            EgoVec *pBB0 = &g_part_vecs[2];
-            EgoStdMat *pBE0 = &g_part_mats[0];
-            EgoChrPos2Local *pB00 = &g_monster_pos;
-            EgoStdMat *pE80 = &g_part_mats[2];
-            EgoVec *pB50 = &g_part_vecs[0];
-            EgoNdPart *pFD0 = &g_scene_parts[0];
+            EgoIVec *monsterRot = &g_monster_rot;
+            EgoChr *monsterChr = &g_monster_ego_chr;
+            EgoVec *partOffset = &g_part_vecs[2];
+            EgoStdMat *partMat0 = &g_part_mats[0];
+            EgoChrPos2Local *monsterPos = &g_monster_pos;
+            EgoStdMat *monsterRootMat = &g_part_mats[2];
+            EgoVec *partScale0 = &g_part_vecs[0];
+            EgoNdPart *part0 = &g_scene_parts[0];
 
-            ego_ivec_init(p1210, &g_scene_root);
-            ego_chr_get_yaw16(pA60, &p1210->v);
-            ego_std_mat_init(pE80, &g_scene_root, &g_root_mat, &pB00->base, p1210, &g_ego_unit_scale);
+            ego_ivec_init(monsterRot, &g_scene_root);
+            ego_chr_get_yaw16(monsterChr, &monsterRot->v);
+            ego_std_mat_init(monsterRootMat, &g_scene_root, &g_root_mat, &monsterPos->base, monsterRot, &g_ego_unit_scale);
 
-            ego_vec_init(pBB0, &g_scene_root);
-            pBB0->v.x = 0.0f;
-            pBB0->v.y = -10.0f;
-            pBB0->v.z = -10.0f;
-            pBB0->v.w = 1.0f;
+            ego_vec_init(partOffset, &g_scene_root);
+            partOffset->v.x = 0.0f;
+            partOffset->v.y = -10.0f;
+            partOffset->v.z = -10.0f;
+            partOffset->v.w = 1.0f;
 
-            ego_vec_init(pB50, &g_scene_root);
-            pB50->v.x = 1.0f;
-            pB50->v.y = 1.0f;
-            pB50->v.z = 1.0f;
-            pB50->v.w = 2.0f;
+            ego_vec_init(partScale0, &g_scene_root);
+            partScale0->v.x = 1.0f;
+            partScale0->v.y = 1.0f;
+            partScale0->v.z = 1.0f;
+            partScale0->v.w = 2.0f;
 
-            ego_std_mat_init(pBE0, &g_scene_root, pE80, pBB0, &g_root_rot, pB50);
-            ego_part_init(pFD0, &g_effect_root, pBE0, g_particle_cfg, &g_particle_heap_mgr, 0);
+            ego_std_mat_init(partMat0, &g_scene_root, monsterRootMat, partOffset, &g_root_rot, partScale0);
+            ego_part_init(part0, &g_effect_root, partMat0, g_particle_cfg, &g_particle_heap_mgr, 0);
             call_chr_ovr_set_fade_range(&g_monster_chr_ovr, 100.0f, 200.0f, -2000.0f, -4.0f);
 
             obj->timer = 0;
@@ -283,20 +281,20 @@ again:
 
     case 21: {
         if (obj->timer >= 125) {
-            EgoVec *pBB0 = &g_part_vecs[2];
-            EgoVec *pB80 = &g_part_vecs[1];
-            EgoStdMat *pD30 = &g_part_mats[1];
-            EgoNdPart *p10D0 = &g_scene_parts[1];
-            EgoStdMat *pE80 = &g_part_mats[2];
+            EgoVec *partOffset = &g_part_vecs[2];
+            EgoVec *partScale1 = &g_part_vecs[1];
+            EgoStdMat *partMat1 = &g_part_mats[1];
+            EgoNdPart *part1 = &g_scene_parts[1];
+            EgoStdMat *monsterRootMat = &g_part_mats[2];
 
-            ego_vec_init(pB80, &g_scene_root);
-            pB80->v.x = 1.0f;
-            pB80->v.y = 1.0f;
-            pB80->v.z = 1.0f;
-            pB80->v.w = 0.325f;
+            ego_vec_init(partScale1, &g_scene_root);
+            partScale1->v.x = 1.0f;
+            partScale1->v.y = 1.0f;
+            partScale1->v.z = 1.0f;
+            partScale1->v.w = 0.325f;
 
-            ego_std_mat_init(pD30, &g_scene_root, pE80, pBB0, &g_root_rot, pB80);
-            ego_part_init(p10D0, &g_effect_root, pD30, g_particle_cfg, &g_particle_heap_mgr, 1);
+            ego_std_mat_init(partMat1, &g_scene_root, monsterRootMat, partOffset, &g_root_rot, partScale1);
+            ego_part_init(part1, &g_effect_root, partMat1, g_particle_cfg, &g_particle_heap_mgr, 1);
             call_chr_ovr_start_alpha_fade(&g_monster_chr_ovr, 0x78, 0x10);
             obj->state++;
         }
@@ -304,11 +302,11 @@ again:
     }
 
     case 22: {
-        struct { EgoChr *chr; u32 ret; } m;
-        m.chr = &g_monster_ego_chr;
-        EgoChr_check_motion_thunk(&m);
-        if (m.ret != 0) {
-            call_4bc0(&g_monster_ego_chr, 0x10751054);
+        EgoChrMotionCheck check;
+        check.chr = &g_monster_ego_chr;
+        EgoChr_check_motion_thunk(&check);
+        if (check.done != 0) {
+            call_chr_play_motion(&g_monster_ego_chr, 0x10751054);
             obj->state++;
         }
         break;
@@ -322,7 +320,7 @@ again:
         break;
 
     case 10000:
-        call_50c0(&g_monster_ego_chr);
+        ego_chr_restore(&g_monster_ego_chr);
         ego_task_unlink(ctx->task);
         break;
     }
