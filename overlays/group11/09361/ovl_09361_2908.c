@@ -52,33 +52,6 @@ extern EgoPartRes *g_particle_cfg;
 
 extern float sceVu0InnerProduct(float *, float *);
 
-static __inline__ void call_bg_val_init(ModelLight *light, EgoNode *parent)
-{
-    ModelLightInit m;
-    m.object = light;
-    m.parent = parent;
-    EgoBgVal_init(&m);
-}
-
-static __inline__ void call_bg_val_start_fade(ModelLight *light, int mode, float rate)
-{
-    LightFadeSetup m;
-    m.object = light;
-    m.mode = mode;
-    m.rate = rate;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void call_bg_val_start_fade_threshold(ModelLight *light, int mode, float rate, float threshold)
-{
-    LightFadeWithThreshold m;
-    m.fade.object = light;
-    m.fade.mode = mode;
-    m.fade.rate = rate;
-    m.endThreshold = threshold;
-    EgoBgVal_start_fade_with_threshold(&m);
-}
-
 static __inline__ void call_chr_play_motion(EgoChr *chr, int motion)
 {
     struct { EgoChr *chr; int motion; } m;
@@ -133,7 +106,7 @@ top:
         float one = 1.0f;
         ego_tgts_init(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
         ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
-        call_bg_val_init(&g_bg_light, &g_effect_root);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
         ego_vec_init(&g_caster_pos_vecs[1], &g_scene_root);
         ego_chr_get_ground_pos(&g_caster_ego_chr, &g_caster_pos_vecs[1].v);
         g_caster_pos_vecs[1].v.y -= 0.2f;
@@ -144,7 +117,7 @@ top:
         g_bg_light.factors[0] = g_bg_light.color[1] = g_bg_light.color[2] = g_bg_light.factors[1] = g_bg_light.factors[2] = 0.5f;
         g_bg_light.color[0] = 0.5f;
         g_bg_light.color[3] = g_bg_light.factors[3] = one;
-        call_bg_val_start_fade(&g_bg_light, 0, 0.03f);
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
         ctx->state = 10;
         break;
     }
@@ -272,7 +245,7 @@ top:
             g_bg_light.color[2] = 1.0f;
             g_bg_light.color[1] = 1.0f;
             g_bg_light.color[0] = 1.0f;
-            call_bg_val_start_fade_threshold(&g_bg_light, 0, 0.02f, 1.0f);
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.02f, 1.0f);
             ctx->state++;
         }
         spinRot->v.y -= 0x1000;

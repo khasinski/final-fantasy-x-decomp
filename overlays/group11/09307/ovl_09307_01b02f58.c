@@ -3,7 +3,7 @@
  * frees the character from attachment point 15 of the caster, throws it spinning at the centre of the targets, starts
  * a fourth particle part there and applies the damage of all targets. */
 struct Oef2Hdr;
-#include "ego_init.h"
+#include "ego_objects.h"
 #include "ego_ofs_ivec.h"
 #include "ovl_resident.h"
 #include "externs.h"
@@ -31,7 +31,7 @@ extern EgoChr g_caster_ego_chr;
 extern EgoOfsIVec g_caster_ofs_ang;
 extern EgoChrAng g_caster_ang;
 extern EgoBoneMat g_caster_bone_mat;
-extern EgoVec g_caster_bone_pos;
+extern EgoBonePos g_caster_bone_pos;
 extern EgoVec g_caster_bone_offset_pos;
 extern EgoVec g_caster_bone_neg_z_offset_pos;
 extern EgoVec g_scene_vecs[6];
@@ -60,16 +60,6 @@ static __inline__ void call_rt_pos_init(EgoVec *obj, EgoNode *parent, EgoVec *ve
     m.vec = vec;
     m.mat = mat;
     EgoRtPos_init(&m);
-}
-
-static __inline__ void call_bone_pos_init(EgoVec *obj, EgoNode *parent, Chr *chr, int bone)
-{
-    struct { EgoVec *obj; EgoNode *parent; Chr *chr; int bone; } m;
-    m.obj = obj;
-    m.parent = parent;
-    m.chr = chr;
-    m.bone = bone;
-    EgoBonePos_init(&m);
 }
 
 static __inline__ void call_ofs_ivec_init(EgoOfsIVec *obj, EgoNode *parent, EgoChrAng *ang)
@@ -113,7 +103,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
     case 0: {
         EgoBoneMat *boneMat = &g_caster_bone_mat;
         EgoChrAng *casterAng = &g_caster_ang;
-        EgoVec *bonePos = &g_caster_bone_pos;
+        EgoBonePos *bonePos = &g_caster_bone_pos;
         EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
         EgoVec *boneOffsetPos = &g_caster_bone_offset_pos;
         EgoVec *boneOffset = &g_scene_vecs[5];
@@ -132,7 +122,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
         boneOffset->v.z = 15.0f;
         boneOffset->v.w = 1.0f;
         call_rt_pos_init(boneOffsetPos, &g_scene_root, boneOffset, boneMat);
-        call_bone_pos_init(bonePos, &g_scene_root, MsGetChrHandle(g_caster_id), 0xC);
+        ego_bone_pos_init(bonePos, &g_scene_root, MsGetChrHandle(g_caster_id), 0xC);
         ego_chr_ang_init(casterAng, &g_scene_root);
         casterAng->chrId = (u8)g_caster_id;
         call_ofs_ivec_init(ofsAng, &g_scene_root, casterAng);
@@ -177,7 +167,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
             EgoVec *startScale = &g_scene_vecs[0];
             EgoStdMat *startMat = &g_start_part_mat;
             EgoNdPart *startPart = &g_start_part;
-            EgoVec *bonePos = &g_caster_bone_pos;
+            EgoBonePos *bonePos = &g_caster_bone_pos;
             EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
 
             ego_vec_init(startScale, &g_scene_root);
@@ -185,7 +175,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
             startScale->v.y = 1.0f;
             startScale->v.z = 1.0f;
             startScale->v.w = 0.05f;
-            ego_std_mat_init(startMat, &g_scene_root, &g_root_mat, bonePos, &ofsAng->rotation, startScale);
+            ego_std_mat_init(startMat, &g_scene_root, &g_root_mat, &bonePos->position, &ofsAng->rotation, startScale);
             startMat->order = 1;
             ego_part_init(startPart, &g_effect_root, startMat, g_particle_cfg, &g_particle_heap_mgr, 3);
             ego_se_init(&g_scene_ses[0], &g_scene_root, startMat, &g_root_pos, g_effect_oef2, 0);
@@ -229,7 +219,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
             EgoVec *spitScale = &g_scene_vecs[3];
             EgoStdMat *spitMat = &g_target_and_spit_part_mats[1];
             EgoNdPart *spitPart = &g_spit_part;
-            EgoVec *bonePos = &g_caster_bone_pos;
+            EgoBonePos *bonePos = &g_caster_bone_pos;
             EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
 
             ego_vec_init(spitScale, &g_scene_root);
@@ -237,7 +227,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
             spitScale->v.y = 1.0f;
             spitScale->v.z = 1.0f;
             spitScale->v.w = 0.12f;
-            ego_std_mat_init(spitMat, &g_scene_root, &g_root_mat, bonePos, &ofsAng->rotation, spitScale);
+            ego_std_mat_init(spitMat, &g_scene_root, &g_root_mat, &bonePos->position, &ofsAng->rotation, spitScale);
             spitMat->order = 1;
             ego_part_init(spitPart, &g_effect_root, spitMat, g_particle_cfg, &g_particle_heap_mgr, 1);
             g_target_and_spit_part_mats[0].n0 = &g_target_move_pos;
