@@ -4,11 +4,11 @@
  * result. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern void particle_apply_damage(P8PObj *);
 extern u8 g_multi_target_sound_cmds[];
 extern u8 g_single_target_sound_cmds[];
 extern P8Targets g_ovl_hdr;
@@ -17,19 +17,6 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_particles[];
 extern P8Fade g_screen_fades[];
-
-extern void particle_mgr_init(void *, void *, void *, int);
-extern float effect_target_get_height_scale(int);
-extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern int effect_target_get_chr_id(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_poll_particles_and_terminate(P8Task *);
 
 int protect_scene_init(void)
 {
@@ -59,8 +46,8 @@ int protect_scene_init(void)
         effect_sound_seq_init(q, g_ovl_res, dat);
         ctx->attachment = q;
     }
-    effect_screen_fade_gray_start(&g_screen_fades[0], 8, 0, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(&g_screen_fades[1], 16, (g_ovl_hdr.count - 1) * 15 + 24, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&g_screen_fades[0], 1.0f, 0.5f, 8, 0);
+    effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 16, (g_ovl_hdr.count - 1) * 15 + 24);
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
