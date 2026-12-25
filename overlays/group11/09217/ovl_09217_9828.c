@@ -4,6 +4,7 @@
  * caster's motion. */
 #include "ffx/oef2.h"
 #include "p6_character_group.h"
+#include "ego_chr_pos2.h"
 #include "ego_init.h"
 #include "ego_th.h"
 #include "ovl_resident.h"
@@ -21,19 +22,11 @@ typedef struct {
 
 typedef struct {
     EgoVec base;
-    u8 pad30[8];
-    float f38;
-    u8 pad3C[0x14];
-} BonePos8190;
-
-typedef struct {
-    EgoVec base;
-    u8 pad30[0xC];
-    EgoChr *chr;
-    u8 pad40[4];
-    u8 mode;
-    u8 pad45[0xB];
-} ChrPos80A0;
+    EgoFloat4 offset;
+    struct Chr *chr;
+    int bone;
+    u8 pad48[8];
+} BreathOriginPos;
 
 typedef struct {
     u8 pad00[3];
@@ -42,10 +35,10 @@ typedef struct {
     u8 b07;
     u8 pad08[0x1C];
     float f24;
-} Data6A0;
+} BreathStrandParam;
 
 extern struct Oef2Hdr *g_effect_oef2;
-extern Data6A0 D_01B006A0;
+extern BreathStrandParam D_01B006A0;
 extern u8 D_01B006F0[4];
 extern u32 g_effect_id;
 extern u32 g_caster_id;
@@ -58,8 +51,8 @@ extern EgoThCst g_breath_paths[8];
 extern EgoThTgt D_01B07A30[8];
 extern EgoTgts g_target_group;
 extern EgoChrAng g_caster_ang;
-extern ChrPos80A0 g_target_positions[8];
-extern BonePos8190 g_breath_origin_pos;
+extern EgoChrPos2 g_target_positions[8];
+extern BreathOriginPos g_breath_origin_pos;
 extern EgoVec g_origin_part_scale;
 extern EgoVec g_hit_part_scales[8];
 extern EgoStdMat g_origin_part_mat;
@@ -73,7 +66,7 @@ extern EgoPartRes *g_particle_cfg;
 extern void EgoThTgt_init_with_aux(void *);
 extern void EgoThCst_get_flag_800(void *);
 
-static __inline__ void call_tgts_init(EgoTgts *group, EgoNode *parent, u32 sourceId, u32 context, u8 flags)
+static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, u32 sourceId, u32 context, u8 flags)
 {
     struct { EgoTgts *group; EgoNode *parent; u32 sourceId; u32 context; u8 flags; } m;
     m.group = group;
@@ -84,9 +77,9 @@ static __inline__ void call_tgts_init(EgoTgts *group, EgoNode *parent, u32 sourc
     EgoTgts_init(&m);
 }
 
-static __inline__ void call_bone_pos_init(BonePos8190 *pos, EgoNode *parent, Chr *chr, int bone)
+static __inline__ void breath_origin_pos_init(BreathOriginPos *pos, EgoNode *parent, Chr *chr, int bone)
 {
-    struct { BonePos8190 *pos; EgoNode *parent; Chr *chr; int bone; } m;
+    struct { BreathOriginPos *pos; EgoNode *parent; Chr *chr; int bone; } m;
     m.pos = pos;
     m.parent = parent;
     m.chr = chr;
@@ -94,18 +87,18 @@ static __inline__ void call_bone_pos_init(BonePos8190 *pos, EgoNode *parent, Chr
     EgoBonePos_init(&m);
 }
 
-static __inline__ void call_chr_pos_init(ChrPos80A0 *pos, EgoNode *parent, EgoChr *chr)
+static __inline__ void ego_chr_pos2_init(EgoChrPos2 *pos, EgoNode *parent, EgoChr *chr)
 {
-    struct { ChrPos80A0 *pos; EgoNode *parent; EgoChr *chr; } m;
-    m.pos = pos;
+    EgoChrPos2Init m;
+    m.obj = pos;
     m.parent = parent;
     m.chr = chr;
     EgoChrPos2_init(&m);
 }
 
-static __inline__ void call_th_tgt_init_mode3(EgoThTgt *tgt, EgoNode *parent, ChrPos80A0 *pos, int aux)
+static __inline__ void ego_th_tgt_init_mode3(EgoThTgt *tgt, EgoNode *parent, EgoChrPos2 *pos, int aux)
 {
-    struct { EgoThTgt *tgt; EgoNode *parent; ChrPos80A0 *pos; int aux; } m;
+    struct { EgoThTgt *tgt; EgoNode *parent; EgoChrPos2 *pos; int aux; } m;
     m.tgt = tgt;
     pos->mode = 3;
     m.pos = pos;
@@ -114,16 +107,16 @@ static __inline__ void call_th_tgt_init_mode3(EgoThTgt *tgt, EgoNode *parent, Ch
     EgoThTgt_init_with_aux(&m);
 }
 
-static __inline__ void call_th_cst_init(EgoThCst *cst, EgoNode *parent, EgoThTgt *tgt,
-                                        BonePos8190 *src, void *resHd, Data6A0 *param, EgoChrAng *ang)
+static __inline__ void ego_th_cst_init(EgoThCst *cst, EgoNode *parent, EgoThTgt *tgt,
+                                       BreathOriginPos *src, void *resHd, BreathStrandParam *param, EgoChrAng *ang)
 {
     struct {
         EgoThCst *cst;
         EgoNode *parent;
         EgoThTgt *tgt;
-        BonePos8190 *src;
+        BreathOriginPos *src;
         void *resHd;
-        Data6A0 *param;
+        BreathStrandParam *param;
         EgoChrAng *ang;
     } m;
     m.cst = cst;
@@ -144,7 +137,7 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
 
     switch (obj->state) {
     case 0:
-        call_tgts_init(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
+        ego_tgts_init(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
         obj->state = 10;
         /* fall through */
 
@@ -155,38 +148,38 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         /* fall through */
 
     case 11: {
-        EgoStdMat *p82d0;
-        EgoVec *p81e0;
-        EgoNdPart *p8ab0;
-        BonePos8190 *p8190;
-        EgoChrAng *p8060;
+        EgoStdMat *originMat;
+        EgoVec *originScale;
+        EgoNdPart *originPart;
+        BreathOriginPos *originPos;
+        EgoChrAng *casterAng;
         if (obj->timer < 5) {
             break;
         }
-        p82d0 = &g_origin_part_mat;
-        p81e0 = &g_origin_part_scale;
-        p8ab0 = &g_origin_part;
-        p8190 = &g_breath_origin_pos;
-        p8060 = &g_caster_ang;
-        call_bone_pos_init(p8190, &g_scene_root, MsGetChrHandle(g_caster_id), 0x16);
+        originMat = &g_origin_part_mat;
+        originScale = &g_origin_part_scale;
+        originPart = &g_origin_part;
+        originPos = &g_breath_origin_pos;
+        casterAng = &g_caster_ang;
+        breath_origin_pos_init(originPos, &g_scene_root, MsGetChrHandle(g_caster_id), 0x16);
 
-        p8190->f38 = -1.0f;
-        ego_chr_ang_init(p8060, &g_scene_root);
+        originPos->offset.z = -1.0f;
+        ego_chr_ang_init(casterAng, &g_scene_root);
 
-        p8060->chrId = (u8)g_caster_id;
-        ego_vec_init(p81e0, &g_scene_root);
+        casterAng->chrId = (u8)g_caster_id;
+        ego_vec_init(originScale, &g_scene_root);
 
-        p81e0->v.x = 1.0f;
-        p81e0->v.y = 1.0f;
-        p81e0->v.z = 1.0f;
-        p81e0->v.w = 0.3f;
+        originScale->v.x = 1.0f;
+        originScale->v.y = 1.0f;
+        originScale->v.z = 1.0f;
+        originScale->v.w = 0.3f;
 
-        ego_std_mat_init(p82d0, &g_scene_root, &g_root_mat, &p8190->base, &p8060->base, p81e0);
+        ego_std_mat_init(originMat, &g_scene_root, &g_root_mat, &originPos->base, &casterAng->base, originScale);
 
-        p82d0->order = 1;
-        ego_part_init(p8ab0, &g_effect_root, p82d0, g_particle_cfg, &g_particle_heap_mgr, 0);
+        originMat->order = 1;
+        ego_part_init(originPart, &g_effect_root, originMat, g_particle_cfg, &g_particle_heap_mgr, 0);
 
-        ego_se_init(&g_breath_ses[0], &g_scene_root, &g_root_mat, &p8190->base, g_effect_oef2, 0);
+        ego_se_init(&g_breath_ses[0], &g_scene_root, &g_root_mat, &originPos->base, g_effect_oef2, 0);
         ego_se_start(&g_breath_ses[0], 0);
 
         obj->timer = 0;
@@ -196,31 +189,31 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
 
     case 20:
         if (obj->timer >= 20) {
-            void *p0b20 = D_01B00B20;
+            void *strandRes = D_01B00B20;
             EgoThCst *cst = g_breath_paths;
             EgoThTgt *tgt = D_01B07A30;
             EgoTgts *list = &g_target_group;
-            ChrPos80A0 *pos = g_target_positions;
-            BonePos8190 *p8190 = &g_breath_origin_pos;
-            Data6A0 *p6a0 = &D_01B006A0;
-            EgoChrAng *p8060 = &g_caster_ang;
+            EgoChrPos2 *pos = g_target_positions;
+            BreathOriginPos *originPos = &g_breath_origin_pos;
+            BreathStrandParam *strandParam = &D_01B006A0;
+            EgoChrAng *casterAng = &g_caster_ang;
             s32 i;
 
-            KeThResHd_Init(p0b20, 6, 0x60);
+            KeThResHd_Init(strandRes, 6, 0x60);
             for (i = 0; i < list->count; i++) {
-                call_chr_pos_init(pos, &g_scene_root, &list->slots[i].character);
-                call_th_tgt_init_mode3(tgt, &g_scene_root, pos, 0);
+                ego_chr_pos2_init(pos, &g_scene_root, &list->slots[i].character);
+                ego_th_tgt_init_mode3(tgt, &g_scene_root, pos, 0);
                 pos++;
                 tgt->homingRadius = 15.0f;
                 tgt->homingGain = 1.0f;
                 tgt->arrivalRadius = 6.0f;
-                call_th_cst_init(cst, &g_scene_root, tgt, p8190, p0b20, p6a0, p8060);
+                ego_th_cst_init(cst, &g_scene_root, tgt, originPos, strandRes, strandParam, casterAng);
                 tgt++;
                 cst->paths.flags |= 0x10;
                 cst->flags |= 0x01;
                 cst++;
             }
-            ego_se_init(&g_breath_ses[1], &g_scene_root, &g_root_mat, &p8190->base, g_effect_oef2, 1);
+            ego_se_init(&g_breath_ses[1], &g_scene_root, &g_root_mat, &originPos->base, g_effect_oef2, 1);
             ego_se_start(&g_breath_ses[1], 0);
             obj->timer = 0;
             obj->state++;
@@ -260,18 +253,18 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
                     m0.cst = &g_breath_paths[j];
                     EgoThCst_get_flag_800(&m0);
                     if (m0.out != 0) {
-                        EgoVec *s0 = &g_hit_part_scales[j];
-                        EgoStdMat *s1 = &g_hit_part_mats[j];
-                        ChrPos80A0 *s2 = &g_target_positions[j];
-                        ego_vec_init(s0, &g_scene_root);
-                        s0->v.x = f20;
-                        s0->v.y = f20;
-                        s0->v.z = f20;
-                        s0->v.w = 1.3f;
-                        ego_std_mat_init(s1, &g_scene_root, &g_root_mat, &s2->base, &g_root_rot, s0);
-                        s1->order = 1;
-                        ego_part_init(part, &g_effect_root, s1, g_particle_cfg, &g_particle_heap_mgr, 1);
-                        MsSetDamage(g_effect_id, s2->chr->id, 0);
+                        EgoVec *hitScale = &g_hit_part_scales[j];
+                        EgoStdMat *hitMat = &g_hit_part_mats[j];
+                        EgoChrPos2 *targetPos = &g_target_positions[j];
+                        ego_vec_init(hitScale, &g_scene_root);
+                        hitScale->v.x = f20;
+                        hitScale->v.y = f20;
+                        hitScale->v.z = f20;
+                        hitScale->v.w = 1.3f;
+                        ego_std_mat_init(hitMat, &g_scene_root, &g_root_mat, &targetPos->base, &g_root_rot, hitScale);
+                        hitMat->order = 1;
+                        ego_part_init(part, &g_effect_root, hitMat, g_particle_cfg, &g_particle_heap_mgr, 1);
+                        MsSetDamage(g_effect_id, targetPos->chr->id, 0);
                         *flag = 1;
                         cnt = g_target_group.count;
                     } else {
@@ -284,14 +277,14 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         }
         {
             u8 *hv0 = (u8 *)0x01B00000;
-            Data6A0 *p6a0;
+            BreathStrandParam *strandParam;
             __asm__("" : "+r"(hv0)); /* DEBT(ORDER): keep lui v0 before 0.8f mtc1 */
-            p6a0 = (Data6A0 *)(hv0 + 0x06A0);
-            if (p6a0->f24 < 0.8f) {
-                float v = p6a0->f24 * 1.2f;
-                p6a0->f24 = v;
+            strandParam = (BreathStrandParam *)(hv0 + 0x06A0);
+            if (strandParam->f24 < 0.8f) {
+                float v = strandParam->f24 * 1.2f;
+                strandParam->f24 = v;
                 if (v > 0.8f) {
-                    p6a0->f24 = 0.8f;
+                    strandParam->f24 = 0.8f;
                 }
             }
         }
@@ -306,14 +299,14 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         /* fall through */
 
     case 31: {
-        Data6A0 *p6a0 = &D_01B006A0;
+        BreathStrandParam *strandParam = &D_01B006A0;
         if (obj->f24 != 0.0f) {
             obj->f24 -= 0.15f;
             if (obj->f24 < 0.0f) {
                 obj->f24 = 0.0f;
             }
-            p6a0->b03 = (s32)(obj->f1C * obj->f24);
-            p6a0->b07 = (s32)(obj->f20 * obj->f24);
+            strandParam->b03 = (s32)(obj->f1C * obj->f24);
+            strandParam->b07 = (s32)(obj->f20 * obj->f24);
         } else {
             obj->state = 10000;
         }

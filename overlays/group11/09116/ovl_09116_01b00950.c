@@ -15,7 +15,7 @@ extern int g_target_count;
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void cone_breath_main_task(P8Task *);
 extern void cone_breath_attach_bone16_cb(P8PObj *);
-extern u8 particle_apply_damage[];
+extern void particle_apply_damage(P8PObj *);
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_target_hit_particles[];
 extern P8Fade g_screen_fades[];

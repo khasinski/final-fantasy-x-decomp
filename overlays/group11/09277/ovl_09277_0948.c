@@ -2,7 +2,6 @@
  * every target, each one 15 frames after the one before; each copy applies the result of the item to its own target
  * on its frame 20. The effect ends when all particles are finished. */
 #include "p8_particle_setup.h"
-#include "ovl_msg_types.h"
 #include "p8_api.h"
 /* Overlay 09277 effect initializer (420 B). */
 
@@ -10,7 +9,7 @@ extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern u8 g_target_sound_cmds[];
-extern OvlHdr g_targets;
+extern P8Targets g_targets;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;

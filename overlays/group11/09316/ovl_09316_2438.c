@@ -1,11 +1,11 @@
 #include "scene.h"
+#include "ego_init.h"
 #include "externs.h"
 
 
 void leaping_swing_delay_task(EgoTaskCall *arg)
 {
     LeapingSwingDelayWork *ctx = (LeapingSwingDelayWork *)arg->context;
-    EgoListItm *m_end;
 
     switch (ctx->state) {
     case 0:
@@ -20,8 +20,7 @@ void leaping_swing_delay_task(EgoTaskCall *arg)
         leaping_swing_delay_task(arg);
         return;
     case 10000:
-        m_end = &arg->task->link;
-        EgoListItm_unlink(&m_end);
+        ego_task_unlink(arg->task);
         break;
     }
     ctx->timer -= 1;

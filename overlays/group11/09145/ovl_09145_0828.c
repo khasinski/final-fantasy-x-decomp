@@ -16,7 +16,7 @@ extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern u8 g_target_sound_cmds[];
-extern u8 effect_apply_damage_all[];
+extern void effect_apply_damage_all(P8PObj *);
 extern P8Fade g_screen_fades[];
 extern OvlColorFade_09145_0828 g_target_shade_pulse;
 extern P8PppMgr g_ovl_mgr;

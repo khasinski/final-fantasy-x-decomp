@@ -1,88 +1,30 @@
-#include "externs.h"
 #include "scene.h"
-#include "character_node_init.h"
-
-extern void EgoTask_init(void *msg);
-extern void EgoTaskTag_push_back(void *msg);
-extern void EgoChr_init(void *msg);
-extern void EgoChr_get_optpos17_grounded_thunk(void *msg);
-extern void EgoSe_init(void *msg);
-extern void EgoSe_start_thunk(void *msg);
+#include "ego_init.h"
 
 extern u8 g_target_ids;
-extern u8 g_target_ego_chr[];
-extern u8 g_burst_ses[];
+extern EgoChr g_target_ego_chr;
+extern EgoSe g_burst_ses[2];
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern struct Oef2Hdr *g_effect_oef2;
 
-void fire_burst_start(FireBurstScene *eff) {
-    union {
-        void *words[10];
-        EgoTaskInit task;
-        CharacterNodeInit character;
-    } message;
+void fire_burst_start(FireBurstScene *eff)
+{
     EgoVec *basePos = &eff->basePos;
-    u8 *p768;
-    u8 *p820;
-    u8 *p7a8;
-    u8 *p7a8_2;
-    u8 *p540;
 
-    message.task.obj = &eff->task;
-    message.task.func = fire_burst_task;
-    message.task.context = eff;
-    EgoTask_init(&message.task);
+    ego_task_init(&eff->task, fire_burst_task, eff);
+    ego_task_push_back(&g_task_tag, &eff->task);
 
-    message.words[0] = g_task_tag;
-    message.words[1] = &eff->task;
-    EgoTaskTag_push_back(message.words);
+    ego_chr_init(&g_target_ego_chr, &g_scene_root, g_target_ids, 0);
+    ego_vec_init(basePos, &g_scene_root);
+    ego_chr_get_optpos17_grounded(&g_target_ego_chr, &basePos->v, 0);
 
-    p820 = g_target_ego_chr;
-    p768 = g_scene_root;
-    message.character.object = p820;
-    message.character.parent = p768;
-    message.character.characterId = g_target_ids;
-    message.character.flags = 0;
-    EgoChr_init(&message.character);
+    ego_se_init(&g_burst_ses[0], &g_scene_root, &g_root_mat, basePos, g_effect_oef2, 0);
+    ego_se_start(&g_burst_ses[0], 0);
 
-    message.words[0] = basePos;
-    message.words[1] = p768;
-    fn_ovl_6280(message.words);
-
-    message.words[0] = p820;
-    message.words[1] = &basePos->v;
-    message.words[2] = 0;
-    EgoChr_get_optpos17_grounded_thunk(message.words);
-
-    {
-        void *p370 = g_effect_oef2;
-        void **v0;
-        p7a8 = g_burst_ses;
-        p540 = g_root_mat;
-        v0 = message.words + 4;
-        message.words[4] = p7a8;
-        message.words[8] = p370;
-        p7a8_2 = p7a8 + 56;
-        v0[1] = p768;
-        v0[2] = p540;
-        message.words[7] = basePos;
-        message.words[9] = 0;
-        EgoSe_init(v0);
-    }
-
-    message.words[0] = p7a8;
-    message.words[1] = 0;
-    EgoSe_start_thunk(message.words);
-
-    message.words[0] = p7a8_2;
-    message.words[1] = p768;
-    message.words[2] = p540;
-    message.words[3] = basePos;
-    message.words[4] = g_effect_oef2;
-    message.words[5] = (void *)1;
-    EgoSe_init(message.words);
-
-    message.words[0] = p7a8_2;
-    message.words[1] = 0;
-    EgoSe_start_thunk(message.words);
+    ego_se_init(&g_burst_ses[1], &g_scene_root, &g_root_mat, basePos, g_effect_oef2, 1);
+    ego_se_start(&g_burst_ses[1], 0);
 
     eff->elapsed = 0.0f;
     eff->nextBurst = 0;

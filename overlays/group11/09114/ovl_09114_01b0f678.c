@@ -1,5 +1,5 @@
-#include "ovl_msg_types.h"
 #include "ovl_resident.h"
+#include "ego_visit.h"
 #include "externs.h"
 
 extern int g_start_state;
@@ -11,14 +11,9 @@ extern void *g_refract_cache_ptr;
 extern int g_debris_particle_index;
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void EgoTaskTag_run_tasks(void *);
-extern void EgoCtrl_visit(void *);
 
 int ego_effect_wait_motion_and_step(void)
 {
-    CtxTick m0;
-    void *m1[4];
-
     for (;;) {
         switch (g_start_state) {
         case 0:
@@ -61,13 +56,8 @@ int ego_effect_wait_motion_and_step(void)
         g_debris_particle_index = 0;
         g_refract_cache_ptr = cache;
     }
-    m1[0] = &g_precam_task_tag;
-    EgoTaskTag_run_tasks(m1);
-    m0.node = &g_sym_0f90;
-    m0.tick = g_tick_0964;
-    EgoCtrl_visit(&m0);
-    m0.node = &g_precam_effect_root;
-    m0.tick = g_tick_0964;
-    EgoCtrl_visit(&m0);
+    ego_task_tag_run_tasks(&g_precam_task_tag);
+    ego_ctrl_visit(&g_sym_0f90, g_tick_0964);
+    ego_ctrl_visit(&g_precam_effect_root, g_tick_0964);
     return 0;
 }

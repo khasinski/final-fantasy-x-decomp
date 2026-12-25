@@ -25,7 +25,7 @@ void waterga_uw_start(ElementalSpell *eff)
     enum { POSITION, SCALE };
 
     ego_task_init(&eff->task, ego_multi_hit_strike_damage_fade_task_095s, eff);
-    ego_task_push_back((EgoTaskTag *)g_task_tag, &eff->task);
+    ego_task_push_back(&g_task_tag, &eff->task);
 
     eff->elapsed = 0.0f;
     eff->state = 0;
@@ -40,17 +40,17 @@ void waterga_uw_start(ElementalSpell *eff)
     eff->vectors[SCALE].v.y = 1.0f;
     eff->vectors[SCALE].v.z = 1.0f;
     eff->vectors[SCALE].v.w = 1.0f;
-    ego_std_mat_init(&eff->transform, &g_scene_root, (EgoStdMat *)g_root_mat, &eff->vectors[POSITION], &g_target_ang, &eff->vectors[SCALE]);
+    ego_std_mat_init(&eff->transform, &g_scene_root, &g_root_mat, &eff->vectors[POSITION], &g_target_ang, &eff->vectors[SCALE]);
 
-    ego_part_init(&eff->particle, (EgoNode *)g_effect_root, &eff->transform, g_particle_cfg, &g_particle_heap_mgr, 0);
+    ego_part_init(&eff->particle, &g_effect_root, &eff->transform, g_particle_cfg, &g_particle_heap_mgr, 0);
 
-    ego_se_init(&g_scene_ses[0], &g_scene_root, &eff->transform, &g_root_pos, (struct Oef2Hdr *)g_effect_oef2, 0);
+    ego_se_init(&g_scene_ses[0], &g_scene_root, &eff->transform, &g_root_pos, g_effect_oef2, 0);
     ego_se_start(&g_scene_ses[0], 0);
 
-    ego_se_init(&g_scene_ses[1], &g_scene_root, &eff->transform, &g_root_pos, (struct Oef2Hdr *)g_effect_oef2, 1);
+    ego_se_init(&g_scene_ses[1], &g_scene_root, &eff->transform, &g_root_pos, g_effect_oef2, 1);
     ego_se_start(&g_scene_ses[1], 0);
 
-    ego_bg_val_init(&g_bg_light, (EgoNode *)g_effect_root);
+    ego_bg_val_init(&g_bg_light, &g_effect_root);
 
     g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f / 3.0f;
     g_bg_light.color[1] = g_bg_light.color[2] = 1.0f / 3.0f;

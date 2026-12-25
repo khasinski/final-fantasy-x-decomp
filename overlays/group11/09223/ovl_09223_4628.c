@@ -1,70 +1,55 @@
 #include "common.h"
+#include "ego_init.h"
 
-#include "ovl_msg_types.h"
-#include "externs.h"
-extern void seed_burst_seed_task(void *);
-/* Keeping void * return here: ovl_resident.h's void prototype differs by 4 insns (16 B) at 0xa0. */
-extern void *sceVu0CopyVector(void *, void *);
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoVec g_seed_scale;
+extern EgoIVec g_seed_rot;
+
+extern void seed_burst_seed_task(EgoTaskCall *);
 extern void EgoVecThrow_init(void *);
 
-
 typedef struct {
-    void *a;
-    void *b;
-    void *c;
-    float d;
-    float e;
-    s32 f;
-} Args6F;
+    EgoTask task;        /* 0x000 */
+    float elapsed;       /* 0x018 */
+    s16 state;           /* 0x01C */
+    s16 isFinal;         /* 0x01E */
+    u8 pad020[0x30];
+    EgoVec pos;          /* 0x050 (v at 0x070) */
+    EgoStdMat mat;       /* 0x080 */
+    u8 throwNode[0x40];  /* 0x1D0 */
+    EgoFloat4 targetPos; /* 0x210 */
+} SeedBurstSeed;
 
-void seed_burst_seed_start(u8 *a0, void *a1, void *a2, s32 a3) {
-    union {
-        Args6F p;
-        struct {
-            u8 pad[0x10];
-            Args6 q;
-        } u;
-    } arg;
-    u8 *s2 = a0 + 0x50;
+static __inline__ void ego_vec_throw_init(void *obj, EgoVec *pos, void *target, float speed, float accel, s32 flags)
+{
+    struct { void *obj; EgoVec *pos; void *target; float speed; float accel; s32 flags; } m;
+    m.obj = obj;
+    m.pos = pos;
+    m.target = target;
+    m.speed = speed;
+    m.accel = accel;
+    m.flags = flags;
+    EgoVecThrow_init(&m);
+}
 
-    arg.p.a = a0;
-    arg.p.b = (void *)seed_burst_seed_task;
-    arg.p.c = a0;
-    EgoTask_init(&arg.p);
+void seed_burst_seed_start(SeedBurstSeed *seed, void *startPos, void *targetPos, s32 isFinal)
+{
+    EgoVec *pos = &seed->pos;
 
-    arg.p.a = g_task_tag;
-    arg.p.b = a0;
-    EgoTaskTag_push_back(&arg.p);
+    ego_task_init(&seed->task, seed_burst_seed_task, seed);
+    ego_task_push_back(&g_task_tag, &seed->task);
 
-    *(s16 *)(a0 + 0x1C) = 0;
-    *(float *)(a0 + 0x18) = 0.0f;
-    sceVu0CopyVector(a0 + 0x210, a2);
+    seed->state = 0;
+    seed->elapsed = 0.0f;
+    sceVu0CopyVector(&seed->targetPos, targetPos);
 
-    arg.p.a = s2;
-    arg.p.b = g_scene_root;
-    func_01B05C60(&arg.p);
+    ego_vec_init(pos, &g_scene_root);
+    sceVu0CopyVector(&pos->v, startPos);
 
-    sceVu0CopyVector(a0 + 0x70, a1);
+    ego_std_mat_init(&seed->mat, &g_scene_root, &g_root_mat, pos, &g_seed_rot, &g_seed_scale);
+    ego_vec_throw_init(seed->throwNode, pos, targetPos, 15.0f, 0.05f, 0);
 
-    {
-        void *t = a0 + 0x80;
-        Args6 *q = &arg.u.q;
-        arg.u.q.a = a0 + 0x80;
-        arg.u.q.d = s2;
-        q->b = g_scene_root;
-        q->c = g_root_mat;
-        q->e = g_seed_rot;
-        q->f = g_seed_scale;
-        func_01B08CB0(q);
-    }
-
-    arg.p.a = a0 + 0x1D0;
-    arg.p.b = s2;
-    arg.p.c = a2;
-    arg.p.d = 15.0f;
-    arg.p.e = 0.05f;
-    arg.p.f = 0;
-    EgoVecThrow_init(&arg.p);
-
-    *(s16 *)(a0 + 0x1E) = a3;
+    seed->isFinal = isFinal;
 }

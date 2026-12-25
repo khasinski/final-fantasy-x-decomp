@@ -1,4 +1,5 @@
 #include "particle_part_scene.h"
+#include "screen_projection.h"
 
 #include "vector_ops.h"
 #include "p8_api.h"
@@ -30,7 +31,7 @@ void ifrit_summon_landing_impact_start(void) {
     P8PObj *obj = &s->parts.objects[7];
     BlurTrack *blur;
     ParticleShake *wave;
-    u8 *p;
+    ScreenProjection *zoom;
     float y;
 
     particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 0.3f, 21, 0, 0);
@@ -60,19 +61,19 @@ void ifrit_summon_landing_impact_start(void) {
     wave->curve[1][1] = 4.0f;
     wave->curve[0][2] = 0.0f;
 
-    p = s->buf16C0;
-    p[0xF0] = 0x80;
-    p[0xF1] = 0x80;
-    p[0xF2] = 0x80;
-    p[0xF3] = 0x40;
-    *(u16 *)(p + 0x124) = 2;
-    *(int *)(p + 0x11C) = -1;
-    *(int *)(p + 0x120) = 0x5C;
-    *(int *)(p + 0x110) = 0x76;
-    *(float *)(p + 0xF8) = 0.0f;
-    *(float *)(p + 0xFC) = 0.05f;
-    *(float *)(p + 0x100) = 0.0f;
-    effect_zoom_blur_start(p, 48);
+    zoom = (ScreenProjection *)s->buf16C0;
+    zoom->rgba[0] = 0x80;
+    zoom->rgba[1] = 0x80;
+    zoom->rgba[2] = 0x80;
+    zoom->rgba[3] = 0x40;
+    zoom->mode = 2;
+    zoom->actor = -1;
+    zoom->target = 0x5C;
+    zoom->w110 = 0x76;
+    zoom->params[0] = 0.0f;
+    zoom->params[1] = 0.05f;
+    zoom->params[2] = 0.0f;
+    effect_zoom_blur_start(zoom, 48);
 
     effect_screen_fade_gray_start(s->buf1630, 0.5f, 1.0f, 16, 180);
 }

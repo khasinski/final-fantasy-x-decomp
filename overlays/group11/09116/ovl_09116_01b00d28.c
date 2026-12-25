@@ -5,11 +5,11 @@ extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern int g_impact_particle_active_count;
 extern u8 g_particle_mgr[];
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 
 void cone_breath_emit_cloud_step(void);
 extern int effect_motion_seq_update(P8Motion *);
-int particle_mgr_update(void *a0, int a1);
+int particle_mgr_update(void *a0, void *a1);
 
 void cone_breath_main_task(P8Task *a0)
 {

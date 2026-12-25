@@ -1,10 +1,9 @@
 #include "p8_motion.h"
 #include "p8_types.h"
-#include "ovl_msg_types.h"
 #include "p8_api.h"
 /* 09289 task update & completion check (284 B). */
 
-extern OvlHdr g_ovl_hdr;
+extern P8Targets g_ovl_hdr;
 extern P8Motion g_caster_motion_seq;
 extern int g_ovl_timers[];
 extern char g_ovl_mgr[];

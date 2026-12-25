@@ -9,7 +9,7 @@ static inline double my_fabs(double x)
     return (x < 0.0) ? -x : x;
 }
 
-void spare_change_bounce_coins_task(void)
+void spare_change_bounce_coins_task(P8Task *task)
 {
     BouncingCoin *c = g_bouncing_coins;
     s32 i;

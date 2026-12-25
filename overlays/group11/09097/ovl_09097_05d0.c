@@ -37,7 +37,7 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void provoke_main_task(P8Task *);
 extern void voice_start_task(P8Task *);
 extern void effect_timed_opt1_particle_burst_task(P8Task *);
-extern int effect_get_caster_chr_id(int);
+extern int effect_get_caster_chr_id(void);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -60,7 +60,7 @@ int provoke_scene_init(void)
     flag = a0 >> 10;
     flag &= 1;
     g_provoke_succeeded = flag;
-    idx = effect_get_caster_chr_id(a0);
+    idx = effect_get_caster_chr_id();
     g_provoke_frame = 0;
     val = g_hit_delay_frames[idx];
     g_hit_frame = val;

@@ -4,15 +4,14 @@
  * until the last target has its result. */
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-#include "ovl_msg_types.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 particle_apply_damage[];
+extern void particle_apply_damage(P8PObj *);
 extern u8 g_multi_target_sound_cmds[];
 extern u8 g_single_target_sound_cmds[];
-extern OvlHdr g_ovl_hdr;
+extern P8Targets g_ovl_hdr;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;

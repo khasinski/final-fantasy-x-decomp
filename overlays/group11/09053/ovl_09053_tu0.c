@@ -13,7 +13,7 @@ int effect_run_camera_tasks(void);
 int effect_run_update_tasks(void);
 int effect_empty_callback_stub(int a);
 void effect_scene_init(void);
-void effect_targets_init_battle(void);
+void effect_targets_init_battle(int a);
 void effect_tex_clut_cue_range(void *a, int b, int c);
 void effect_clear_blur_and_offset(void);
 void effect_save_screen_color(void);
@@ -29,7 +29,7 @@ int effect_ovl_init(int eff_id)
     void *res;
 
     g_effect_id = eff_id;
-    effect_targets_init_battle();
+    effect_targets_init_battle(eff_id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

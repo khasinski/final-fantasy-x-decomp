@@ -1,31 +1,33 @@
 #include "common.h"
+#include "animated_particle.h"
 #include "random_unit.h"
 
 #include "ovl_resident.h"
-#include "p8_api.h"
 
-void mega_death_wisp_spawn(void *a0, void *a1, float *s1)
+extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *pool, ShapeAnimation *anim);
+
+void mega_death_wisp_spawn(AnimatedParticlePool *pool, ShapeAnimation *anim, float *origin)
 {
-    u8 *s0 = anim_particle_pool_alloc(a0, a1);
+    AnimatedParticle *p = anim_particle_pool_alloc(pool, anim);
     float f;
 
-    if (s0 == 0) {
+    if (p == 0) {
         return;
     }
-    *(int *)(s0 + 0x34) = 0x10;
-    *(float *)(s0 + 0x10) = s1[0];
-    *(float *)(s0 + 0x14) = s1[1];
-    *(float *)(s0 + 0x18) = s1[2];
+    p->remaining = 0x10;
+    p->pos[0] = origin[0];
+    p->pos[1] = origin[1];
+    p->pos[2] = origin[2];
 
-    *(float *)(s0 + 0x20) = RANDOM_SIGNED() * 0.75f;
-    *(float *)(s0 + 0x24) = RANDOM_SIGNED() * 0.75f;
-    *(float *)(s0 + 0x28) = RANDOM_SIGNED() * 0.75f;
+    p->velocity[0] = RANDOM_SIGNED() * 0.75f;
+    p->velocity[1] = RANDOM_SIGNED() * 0.75f;
+    p->velocity[2] = RANDOM_SIGNED() * 0.75f;
 
     f = TkDegtoRad(RANDOM_UNIT() * 360.0f);
-    *(float *)(s0 + 0x74) = f;
-    *(float *)(s0 + 0x70) = 0.1875f;
-    *(int *)(s0 + 0x78) = 24;
-    *(int *)(s0 + 0x7C) = 7;
-    *(int *)(s0 + 0x80) = 6;
-    *(float *)(s0 + 0x84) = 1.0f;
+    p->anim.rotation = f;
+    p->anim.scale = 0.1875f;
+    p->anim.r = 24;
+    p->anim.g = 7;
+    p->anim.b = 6;
+    p->anim.alpha = 1.0f;
 }

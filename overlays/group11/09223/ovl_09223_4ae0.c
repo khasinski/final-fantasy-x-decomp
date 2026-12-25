@@ -3,6 +3,7 @@
  * seed shows the hit particle, the last one applies the damage and the others make the target play a hit motion. If
  * MsGetDamageResult gives 1, the first seed applies the damage and there is no hit particle. */
 #include "common.h"
+#include "ego_init.h"
 #include "externs.h"
 #include "ovl_resident.h"
 
@@ -14,7 +15,7 @@ extern u16 g_scene_state;
 extern float g_state_time_sec;
 extern u8 g_seed_volley[];
 
-void seed_burst_scene_task(void **a0) {
+void seed_burst_scene_task(EgoTaskCall *a0) {
     u16 next;
 
     switch (g_scene_state) {
@@ -49,10 +50,8 @@ void seed_burst_scene_task(void **a0) {
             break;
         case 4:
             if (MsTestCheckMotion(g_caster_id) != 0) {
-                void *p;
                 MsEffectEndMotion(g_caster_id, 0);
-                p = *a0;
-                EgoListItm_unlink(&p);
+                ego_task_unlink(a0->task);
             }
             break;
     }

@@ -4,7 +4,6 @@
  * 09697 and 09700 (Sleeping and Dream Powder, Silence Grenade, Smoke Bomb, Petrify Grenade). */
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
-#include "ovl_msg_types.h"
 #include "vu0.h"
 #include "p8_api.h"
 /* Shared 09285-family effect initializer (732 B, 5 containers). */
@@ -26,7 +25,7 @@ extern int g_throw_delay_frames[];
 extern u8 g_hit_sound_cmds[];
 extern u8 g_thrown_item_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern OvlHdr g_ovl_hdr;
+extern P8Targets g_ovl_hdr;
 extern P8Motion g_caster_motion_seq;
 extern OvlArc_09285_0928 g_thrown_item_arc;
 extern P8PppMgr g_ovl_mgr;

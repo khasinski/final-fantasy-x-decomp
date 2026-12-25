@@ -1,11 +1,12 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B01030..0x01B01374)
  * .text: 2 functions (836 bytes)
  */
+#include "scene.h"
 #include "p8_api.h"
 #include "gs_primitive.h"
 #include "externs.h"
 
-extern u8 *g_scene_work;
+extern MindBlastWork *g_scene_work;
 extern u8 *g_screen_capture_buf;
 extern u64 g_GsEnvInitPacket[];
 
@@ -13,13 +14,13 @@ int sceGsSetDefLoadImage(void *loadImg, short dbp, short dbw, short dpsm, short 
 int sceGsExecLoadImage(void *loadImg, void *src);
 
 /* Upload the captured screen buffer to VRAM page 0x1A00 and flush texture cache for shatter pieces. */
-void mind_blast_upload_capture_cb(u8 *obj)
+void mind_blast_upload_capture_cb(P8PObj *obj)
 {
     u8 loadImg[0x60];
     DmaChannel *gifChan;
     Qword *p;
 
-    mind_blast_calc_camera_front_pose(obj + 0x80, (float *)(obj + 0xD0));
+    mind_blast_calc_camera_front_pose(obj->basis.matrix, obj->trans.f);
     sceGsSyncPath(0, 0);
     sceGsSetDefLoadImage(loadImg, 0x1A00, 8, SCE_GS_PSMCT16S, 0, 0, 512, 416);
     FlushCache(0);
@@ -36,19 +37,19 @@ void mind_blast_upload_capture_cb(u8 *obj)
 /* Draw a fading full-screen additive white quad after Mind Blast shatters the screen. */
 void mind_blast_white_fade_task(P8Task *task)
 {
-    u8 *work = g_scene_work;
+    MindBlastWork *work = g_scene_work;
     DmaChannel *gifChan;
     Qword *p;
     int alpha;
 
-    if (*(int *)(work + 0xC04) <= 0) {
-        if (*(int *)(work + 0xC08) <= 0) {
+    if (work->whiteFadeDelay <= 0) {
+        if (work->whiteFadeFrames <= 0) {
             effect_task_free(task);
             return;
         }
-        *(int *)(work + 0xC08) -= 1;
+        work->whiteFadeFrames -= 1;
     } else {
-        *(int *)(work + 0xC04) -= 1;
+        work->whiteFadeDelay -= 1;
     }
 
     gifChan = sceDmaGetChan(2);
@@ -65,7 +66,7 @@ void mind_blast_white_fade_task(P8Task *task)
         GIF_REGS4(GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_XYZ2, GIF_REG_XYZ2) | (GIF_REG_XYZ2 << 16));
     {
         int white = 0xFF;
-        alpha = (*(int *)(work + 0xC08) * white) / 60;
+        alpha = (work->whiteFadeFrames * white) / 60;
         GS_PRIMITIVE_COLOR(p, white, white, white, alpha);
     }
     p->w[0] = GS_SCREEN_X(0);   p->w[1] = GS_SCREEN_Y(0);   p->w[2] = 0x300000; p->w[3] = 0; p++;

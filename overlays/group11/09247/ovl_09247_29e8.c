@@ -1,46 +1,15 @@
 #include "scene.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
-#include "externs.h"
 
 extern u32 g_damage_motion_kinds[];
-extern u8 g_screen_shake[];
+extern EgoNode g_effect_root;
+extern EgoShake g_screen_shake;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
-
-void meteor_rock_task(EgoTaskCall *arg) {
-    union {
-        struct {
-            void *f0;
-            void *f4;
-            void *f8;
-            void *fC;
-            void *f10;
-            void *f14;
-        } p6;
-        struct {
-            void *f0;
-            float f4;
-            float f8;
-            float fC;
-            float f10;
-            float f14;
-            s32 f18;
-        } p7;
-    } u;
-    void *sp20;
-    void *sp24;
-    void *sp28;
-    void *sp2C;
-    void *sp30;
-    void *sp34;
-    void *sp38;
-    void *sp3C;
-    void *sp40;
-    void *sp44;
-    void *sp48;
-    void *sp4C;
-    void *sp50;
-    void *sp54;
-    void *sp58;
+void meteor_rock_task(EgoTaskCall *arg)
+{
     MeteorRock *s = arg->context;
 
 loop:
@@ -55,28 +24,12 @@ loop:
             s->s0B0.v.z = 0;
             s->s020.v.y = 0.1f;
 
-            sp20 = &s->s380;
-            EgoNdPart_free(&sp20);
-            sp24 = &s->s380;
-            EgoNdPart_stop_thunk(&sp24);
-
-            u.p6.f0 = &s->s380;
-            u.p6.f4 = g_effect_root;
-            u.p6.f8 = &s->s0E0;
-            u.p6.fC = g_particle_cfg;
-            u.p6.f10 = g_particle_heap_mgr;
-            u.p6.f14 = (void *)3;
-            func_01B0D3B0(&u.p6);
+            ego_part_free(&s->s380);
+            ego_part_stop(&s->s380);
+            ego_part_init(&s->s380, &g_effect_root, &s->s0E0, g_particle_cfg, &g_particle_heap_mgr, 3);
 
             f = s->f488;
-            u.p7.f0 = g_screen_shake;
-            u.p7.f4 = 1.0f;
-            u.p7.f8 = f * 4.0f + 2.0f;
-            u.p7.fC = 0.2f;
-            u.p7.f10 = f * 8.0f + 4.0f;
-            u.p7.f14 = 30.0f;
-            u.p7.f18 = 0;
-            EgoShake_start(&u.p7);
+            ego_shake_start(&g_screen_shake, 1.0f, f * 4.0f + 2.0f, 0.2f, f * 8.0f + 4.0f, 30.0f, 0);
 
             rnd = MsRnd();
             for (i = 0; i < s->targetCount; i++) {
@@ -92,39 +45,26 @@ loop:
         break;
     case 10000:
         if (s->s380.flags & 4) {
-            sp28 = &s->s020;
-            EgoVec_detach_thunk(&sp28);
-            sp2C = &s->s020;
-            EgoVec_free(&sp2C);
+            ego_vec_detach(&s->s020);
+            ego_vec_free(&s->s020);
 
-            sp30 = &s->s050;
-            EgoVec_detach_thunk(&sp30);
-            sp34 = &s->s050;
-            EgoVec_free(&sp34);
+            ego_vec_detach(&s->s050);
+            ego_vec_free(&s->s050);
 
-            sp38 = &s->s0B0;
-            EgoIVec_detach_thunk(&sp38);
-            sp3C = &s->s0B0;
-            EgoIVec_free_thunk(&sp3C);
+            ego_ivec_detach(&s->s0B0);
+            ego_ivec_free(&s->s0B0);
 
-            sp40 = &s->s080;
-            EgoVec_detach_thunk(&sp40);
-            sp44 = &s->s080;
-            EgoVec_free(&sp44);
+            ego_vec_detach(&s->s080);
+            ego_vec_free(&s->s080);
 
-            sp48 = &s->s0E0;
-            EgoStdMat_detach_thunk(&sp48);
-            sp4C = &s->s0E0;
-            EgoStdMat_free_thunk(&sp4C);
+            ego_std_mat_detach(&s->s0E0);
+            ego_std_mat_free(&s->s0E0);
 
-            sp50 = &s->s230;
-            EgoStdMat_detach_thunk(&sp50);
-            sp54 = &s->s230;
-            EgoStdMat_free_thunk(&sp54);
+            ego_std_mat_detach(&s->s230);
+            ego_std_mat_free(&s->s230);
 
             s->state = 20000;
-            sp58 = arg->task;
-            EgoListItm_unlink(&sp58);
+            ego_task_unlink(arg->task);
         }
         break;
     }

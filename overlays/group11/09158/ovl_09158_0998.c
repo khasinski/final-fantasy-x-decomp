@@ -3,16 +3,15 @@
  * which applies the result on its first frame. The next target follows 15 frames later. Also used by 09159, the
  * underwater version. */
 #include "p8_particle_setup.h"
-#include "ovl_msg_types.h"
 
 #include "../../types/Ovl09158Obj.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
-extern u8 particle_apply_damage[];
+extern void particle_apply_damage(P8PObj *);
 extern u8 g_target_sound_cmds[];
-extern OvlHdr g_targets;
+extern P8Targets g_targets;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;

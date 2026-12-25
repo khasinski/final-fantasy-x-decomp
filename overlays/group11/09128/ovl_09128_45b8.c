@@ -9,6 +9,35 @@
 
 typedef unsigned long u_long64;
 
+typedef struct EnvTriModel {
+    u32 flags;          /* 0x00 */
+    u32 groupOff;       /* 0x04 */
+    u32 vertOff;        /* 0x08 */
+    u32 normOff;        /* 0x0C */
+    s16 faceCount;      /* 0x10 */
+} EnvTriModel;
+
+typedef struct EnvTriFace {
+    u8 color[3][4];     /* 0x00 */
+    u16 vertIdx[3];     /* 0x0C */
+    u16 pad12;          /* 0x12 */
+    s16 uv[3][2];       /* 0x14 */
+    u16 normIdx[3];     /* 0x20 */
+    u16 pad26;          /* 0x26 */
+} EnvTriFace;
+
+typedef struct EnvTriGroup {
+    u8 unk00;           /* 0x00 */
+    s8 kind;            /* 0x01 */
+    s16 count;          /* 0x02 */
+    u32 unk04;          /* 0x04 */
+    u32 texLo;          /* 0x08 */
+    u32 texHi;          /* 0x0C */
+    EnvTriFace faces[1]; /* 0x10 */
+} EnvTriGroup;
+
+typedef s16 EnvTriVec3s[3];
+
 extern Qword *g_env_tri_packet_ptr;
 extern Vec4 g_rot_vec;
 
@@ -20,7 +49,7 @@ static inline s32 div_alpha(s32 x, s32 d)
     return x / d;
 }
 
-void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s32 arg4)
+void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s32 arg4)
 {
     float rot_mtx[16] __attribute__((aligned(16)));
     float vec_one[4] __attribute__((aligned(16)));
@@ -28,20 +57,20 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
     float v_out[3][4] __attribute__((aligned(16)));
     float n_out[4] __attribute__((aligned(16)));
     u_long64 tex_mode;
-    u8 *fp;
-    u8 *s6;
-    u8 *s3;
-    Qword *s2;
+    EnvTriVec3s *verts;
+    EnvTriVec3s *norms;
+    EnvTriGroup *group;
+    Qword *pkt;
     s32 rem;
 
     tex_mode = 5;
-    if (*(u32 *)model & 4) {
+    if (model->flags & 4) {
         tex_mode = 0;
     }
-    s3 = model + *(u32 *)(model + 4);
-    fp = model + *(u32 *)(model + 8);
-    s6 = model + *(u32 *)(model + 12);
-    s2 = g_env_tri_packet_ptr;
+    group = (EnvTriGroup *)((u8 *)model + model->groupOff);
+    verts = (EnvTriVec3s *)((u8 *)model + model->vertOff);
+    norms = (EnvTriVec3s *)((u8 *)model + model->normOff);
+    pkt = g_env_tri_packet_ptr;
 
     sceVu0UnitMatrix(rot_mtx);
     sceVu0RotMatrix(rot_mtx, rot_mtx, &g_rot_vec.x);
@@ -61,103 +90,103 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
     OVL_LOAD_ROWS4(5, 6, 7, 8, rot_mtx);
     VU0_LOAD_MATRIX_ROWS(mtx);
 
-    rem = *(s16 *)(model + 0x10);
+    rem = model->faceCount;
     while (rem > 0) {
-        u8 *s0 = s3 + 0x10;
-        s32 s4;
-        if (*(s8 *)(s3 + 1) != 3) {
+        EnvTriFace *face = group->faces;
+        s32 i;
+        if (group->kind != 3) {
             return;
         }
-        for (s4 = 0; s4 < *(s16 *)(s3 + 2); s4++) {
-            Qword *t3 = s2 + 14;
-            Qword *t5 = s2;
-            s32 s5;
+        for (i = 0; i < group->count; i++) {
+            Qword *env_pkt = pkt + 14;
+            Qword *ot_pkt = pkt;
+            s32 front_facing;
 
-            s2++;
-            s2->q = 0;
-            s2->d[0] = 0xC02DC00000008001ULL;
-            s2->d[1] = 0x41241241268EULL;
-            s2++;
-            s2->d[0] = 0x8000000044ULL;
-            s2->d[1] = GS_REG_ALPHA_1;
-            s2++;
-            s5 = 0;
-            s2->d[0] = tex_mode;
-            s2++;
-            s2->d[0] = ((u_long64)*(u32 *)(s3 + 0xC) << 32) | *(u32 *)(s3 + 0x8);
-            t3->q = 0;
-            s2++;
+            pkt++;
+            pkt->q = 0;
+            pkt->d[0] = 0xC02DC00000008001ULL;
+            pkt->d[1] = 0x41241241268EULL;
+            pkt++;
+            pkt->d[0] = 0x8000000044ULL;
+            pkt->d[1] = GS_REG_ALPHA_1;
+            pkt++;
+            front_facing = 0;
+            pkt->d[0] = tex_mode;
+            pkt++;
+            pkt->d[0] = ((u_long64)group->texHi << 32) | group->texLo;
+            env_pkt->q = 0;
+            pkt++;
 
-            t3->d[0] = 0xB02DC00000008001ULL;
-            t3->d[1] = 0x04124124126EULL;
-            t3++;
-            t3->d[0] = 0x8000000048ULL;
-            t3->d[1] = GS_REG_ALPHA_1;
-            t3++;
-            t3->d[0] = arg2;
-            t3++;
+            env_pkt->d[0] = 0xB02DC00000008001ULL;
+            env_pkt->d[1] = 0x04124124126EULL;
+            env_pkt++;
+            env_pkt->d[0] = 0x8000000048ULL;
+            env_pkt->d[1] = GS_REG_ALPHA_1;
+            env_pkt++;
+            env_pkt->d[0] = arg2;
+            env_pkt++;
 
             /* Vertex 0 */
-            OVL_PROJECT_CORNER_S16(22, v_out[0], fp + *(u16 *)(s0 + 0x0C) * 6);
-            OVL_PUT_STQ_S16(22, s2, s0 + 0x14);
-            s2++;
-            OVL_PUT_STQ_NORMAL_TO(22, n_out, t3, s6 + *(u16 *)(s0 + 0x20) * 6);
+            OVL_PROJECT_CORNER_S16(22, v_out[0], verts[face->vertIdx[0]]);
+            OVL_PUT_STQ_S16(22, pkt, face->uv[0]);
+            pkt++;
+            OVL_PUT_STQ_NORMAL_TO(22, n_out, env_pkt, norms[face->normIdx[0]]);
             if (n_out[2] > 0.0f) {
-                s5 = 1;
+                front_facing = 1;
             }
-            t3++;
-            *(u32 *)((u8 *)s2 + 0) = s0[0];
-            *(u32 *)((u8 *)s2 + 4) = s0[1];
-            *(u32 *)((u8 *)s2 + 8) = s0[2];
-            *(s32 *)((u8 *)s2 + 12) = div_alpha(s0[3] * alpha_scale_arg, 128);
-            MMI_COPY_VEC_A3(t3, s2);
-            t3++;
-            s2++;
-            OVL_PUT_XYZF(22, s2);
-            MMI_COPY_VEC_A3(t3, s2);
-            t3++;
-            s2++;
+            env_pkt++;
+            pkt->w[0] = face->color[0][0];
+            pkt->w[1] = face->color[0][1];
+            pkt->w[2] = face->color[0][2];
+            pkt->w[3] = div_alpha(face->color[0][3] * alpha_scale_arg, 128);
+            MMI_COPY_VEC_A3(env_pkt, pkt);
+            env_pkt++;
+            pkt++;
+            OVL_PUT_XYZF(22, pkt);
+            MMI_COPY_VEC_A3(env_pkt, pkt);
+            env_pkt++;
+            pkt++;
 
             /* Vertex 1 */
-            OVL_PROJECT_CORNER_S16(23, v_out[1], fp + *(u16 *)(s0 + 0x0E) * 6);
-            OVL_PUT_STQ_S16(23, s2, s0 + 0x18);
-            s2++;
-            OVL_PUT_STQ_NORMAL_TO(23, n_out, t3, s6 + *(u16 *)(s0 + 0x22) * 6);
+            OVL_PROJECT_CORNER_S16(23, v_out[1], verts[face->vertIdx[1]]);
+            OVL_PUT_STQ_S16(23, pkt, face->uv[1]);
+            pkt++;
+            OVL_PUT_STQ_NORMAL_TO(23, n_out, env_pkt, norms[face->normIdx[1]]);
             if (n_out[2] > 0.0f) {
-                s5 = 1;
+                front_facing = 1;
             }
-            t3++;
-            *(u32 *)((u8 *)s2 + 0) = s0[4];
-            *(u32 *)((u8 *)s2 + 4) = s0[5];
-            *(u32 *)((u8 *)s2 + 8) = s0[6];
-            *(s32 *)((u8 *)s2 + 12) = div_alpha(s0[7] * alpha_scale_arg, 128);
-            MMI_COPY_VEC_A3(t3, s2);
-            t3++;
-            s2++;
-            OVL_PUT_XYZF(23, s2);
-            MMI_COPY_VEC_A3(t3, s2);
-            t3++;
-            s2++;
+            env_pkt++;
+            pkt->w[0] = face->color[1][0];
+            pkt->w[1] = face->color[1][1];
+            pkt->w[2] = face->color[1][2];
+            pkt->w[3] = div_alpha(face->color[1][3] * alpha_scale_arg, 128);
+            MMI_COPY_VEC_A3(env_pkt, pkt);
+            env_pkt++;
+            pkt++;
+            OVL_PUT_XYZF(23, pkt);
+            MMI_COPY_VEC_A3(env_pkt, pkt);
+            env_pkt++;
+            pkt++;
 
             /* Vertex 2 */
-            OVL_PROJECT_CORNER_S16(24, v_out[2], fp + *(u16 *)(s0 + 0x10) * 6);
-            OVL_PUT_STQ_S16(24, s2, s0 + 0x1C);
-            s2++;
-            OVL_PUT_STQ_NORMAL_TO(24, n_out, t3, s6 + *(u16 *)(s0 + 0x24) * 6);
+            OVL_PROJECT_CORNER_S16(24, v_out[2], verts[face->vertIdx[2]]);
+            OVL_PUT_STQ_S16(24, pkt, face->uv[2]);
+            pkt++;
+            OVL_PUT_STQ_NORMAL_TO(24, n_out, env_pkt, norms[face->normIdx[2]]);
             if (n_out[2] > 0.0f) {
-                s5 = 1;
+                front_facing = 1;
             }
-            t3++;
-            *(u32 *)((u8 *)s2 + 0) = s0[8];
-            *(u32 *)((u8 *)s2 + 4) = s0[9];
-            *(u32 *)((u8 *)s2 + 8) = s0[10];
-            *(s32 *)((u8 *)s2 + 12) = div_alpha(s0[11] * alpha_scale_arg, 128);
-            MMI_COPY_VEC_A3(t3, s2);
-            t3++;
-            s2++;
-            OVL_PUT_XYZF(24, s2);
-            MMI_COPY_VEC_A3(t3, s2);
-            s2++;
+            env_pkt++;
+            pkt->w[0] = face->color[2][0];
+            pkt->w[1] = face->color[2][1];
+            pkt->w[2] = face->color[2][2];
+            pkt->w[3] = div_alpha(face->color[2][3] * alpha_scale_arg, 128);
+            MMI_COPY_VEC_A3(env_pkt, pkt);
+            env_pkt++;
+            pkt++;
+            OVL_PUT_XYZF(24, pkt);
+            MMI_COPY_VEC_A3(env_pkt, pkt);
+            pkt++;
 
             {
                 s32 clip;
@@ -165,21 +194,21 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
                 if (clip == 0) {
                     u32 z = fptoui((v_out[0][2] + v_out[1][2] + v_out[2][2]) * (1.0f / 3.0f));
                     s32 qwc = 0x1A;
-                    if (arg4 == 1 && s5 != 0) {
+                    if (arg4 == 1 && front_facing != 0) {
                         qwc = 0x0E;
                     }
                     if (z <= 0x02FFFFFFU) {
-                        op_packet_add_ot_model(t5, qwc, z / 0x3000U, 0);
+                        op_packet_add_ot_model(ot_pkt, qwc, z / 0x3000U, 0);
                     }
                 }
             }
 
-            s2 += 12;
-            s0 += 0x28;
+            pkt += 12;
+            face++;
         }
-        rem -= *(s16 *)(s3 + 2);
-        s3 = s0;
+        rem -= group->count;
+        group = (EnvTriGroup *)face;
     }
 
-    g_env_tri_packet_ptr = s2;
+    g_env_tri_packet_ptr = pkt;
 }

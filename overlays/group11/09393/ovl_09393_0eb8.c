@@ -86,13 +86,13 @@ void hellbiter_alloc_head_chrs(void)
 
     for (i = 0; i < 3; i++) {
         effect_target_set_org_mtx(i, &w->headMtx[i]);
-        *(int *)&w->headRot[i].f[0] = 0;
-        *(int *)&w->headRot[i].f[1] = 0;
-        *(int *)&w->headRot[i].f[2] = 0;
-        *(int *)&w->headRot[i].f[3] = 0;
-        *(int *)&w->headPos[i].f[0] = 0;
-        *(int *)&w->headPos[i].f[1] = 0;
-        *(int *)&w->headPos[i].f[2] = 0;
+        w->headRot[i].f[0] = 0.0f;
+        w->headRot[i].f[1] = 0.0f;
+        w->headRot[i].f[2] = 0.0f;
+        w->headRot[i].f[3] = 0.0f;
+        w->headPos[i].f[0] = 0.0f;
+        w->headPos[i].f[1] = 0.0f;
+        w->headPos[i].f[2] = 0.0f;
         w->headPos[i].v.w = 1.0f;
         effect_target_set_hide_effect(i, 1);
     }

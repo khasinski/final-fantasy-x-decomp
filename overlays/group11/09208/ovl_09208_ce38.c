@@ -329,7 +329,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         break;
     case 410:
         transform->order = 0;
-        eye->source = (ComponentTransformNode *)&g_root_mat;
+        scene_translation_set_source(eye, &g_root_mat);
         sceVu0CopyVector(eye->translation, motion->position);
         position->v.x = 0.0f;
         position->v.y = -14.0f;
@@ -399,7 +399,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     case 402:
         motion->sampleTime += 13.0f;
         if (motion->flags & 1) {
-            eye->source = (ComponentTransformNode *)&g_root_mat;
+            scene_translation_set_source(eye, &g_root_mat);
             sceVu0CopyVector(eye->translation, motion->position);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;
@@ -414,11 +414,11 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         eye->translation[1] = vector.y - 20.0f;
         sceVu0InversMatrix(inverse, casterMat->mA0);
         sceVu0ApplyMatrix(&position->v, inverse, eye->translation);
-        eye->source = (ComponentTransformNode *)casterMat;
+        scene_translation_set_source(eye, casterMat);
         eye->translation[0] = 50.0f;
         eye->translation[1] = 0.0f;
         eye->translation[2] = -400.0f;
-        target->source = (ComponentTransformNode *)casterMat;
+        scene_translation_set_source(target, casterMat);
         rotation->v.x = 0;
         rotation->v.y = 0;
         rotation->v.z = 0;

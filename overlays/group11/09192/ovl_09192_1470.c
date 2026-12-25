@@ -1,7 +1,7 @@
 #include "ffx/op_runtime.h"
 
 extern int g_OpuKind1EffectKey;
-extern int g_OpusOverlayPool;
+extern void *g_OpusOverlayPool;
 
 extern int MsGetEff2Chr(int);
 extern float MsGetChrBtlDir(int);

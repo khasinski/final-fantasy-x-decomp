@@ -54,15 +54,15 @@ void seed_burst_seed_task(Arg43D8 *a0) {
                 MsDamageSetMotion(g_target_ids, g_hit_motion_kinds[MsRnd() & 1], 1);
             }
             if (g_attack_missed == 0) {
-                ego_vec_init(&s4->pos, (EgoNode *)g_scene_root);
+                ego_vec_init(&s4->pos, &g_scene_root);
                 sceVu0CopyVector(&s4->pos.v.x, s4->f210);
                 ego_std_mat_init(
-                    &s4->mat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat,
-                    &s4->pos, (EgoIVec *)g_hit_effect_rot, (EgoVec *)g_hit_effect_scale
+                    &s4->mat, &g_scene_root, &g_root_mat,
+                    &s4->pos, &g_hit_effect_rot, &g_hit_effect_scale
                 );
                 ego_part_init(
-                    &s4->part, (EgoNode *)g_effect_root, &s4->mat,
-                    (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 0
+                    &s4->part, &g_effect_root, &s4->mat,
+                    g_particle_cfg, &g_particle_heap_mgr, 0
                 );
             }
             s4->f1F0 *= -0.01f;

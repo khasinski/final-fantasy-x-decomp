@@ -4,8 +4,8 @@
 
 void effect_task_terminate_after_delay(P8Task *);
 extern u8 g_particle_mgr[];
-extern int g_ppp_packet_buf;
-int particle_mgr_update(void *a, int b);
+extern void *g_ppp_packet_buf;
+int particle_mgr_update(void *a, void *b);
 
 void effect_poll_particles_and_terminate(P8Task *t)
 {

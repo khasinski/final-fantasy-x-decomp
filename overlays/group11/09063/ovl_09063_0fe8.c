@@ -74,7 +74,7 @@ void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
     s->holdFrames = 30;
 }
 
-void spare_change_uw_drift_coins_task(void)
+void spare_change_uw_drift_coins_task(P8Task *task)
 {
     DriftingCoin *s;
     ParticleProjectile *obj;

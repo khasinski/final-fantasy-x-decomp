@@ -15,8 +15,6 @@ static __inline__ void copy_vec(void *dst, u_long128 *src) {
 void seed_cannon_shot_task(EgoTaskCall *ctx)
 {
     u32 pad00[12];
-    EgoOmd *m60;
-    EgoTask *m64;
     SeedCannonShot *w = (SeedCannonShot *)ctx->context;
     EgoTrwGdHit *motion = &w->motion;
 
@@ -32,21 +30,21 @@ void seed_cannon_shot_task(EgoTaskCall *ctx)
         }
         /* fallthrough */
     case 1:
-        ego_vec_init(&w->hitPos, (EgoNode *)g_scene_root);
+        ego_vec_init(&w->hitPos, &g_scene_root);
         copy_vec(&w->hitPos.v, &g_target_pos_vec);
 
-        ego_ivec_init(&w->hitRot, (EgoNode *)g_scene_root);
+        ego_ivec_init(&w->hitRot, &g_scene_root);
         w->hitRot.v.x = g_caster_ang.v.x;
         w->hitRot.v.y = g_caster_ang.v.y + 0x8000;
         w->hitRot.v.z = g_caster_ang.v.z;
 
-        ego_std_mat_init(&w->hitMat, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &w->hitPos, &w->hitRot, &g_hit_effect_scale);
-        ego_part_init(&w->hitPart, (EgoNode *)g_effect_root, &w->hitMat, (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 0);
+        ego_std_mat_init(&w->hitMat, &g_scene_root, &g_root_mat, &w->hitPos, &w->hitRot, &g_hit_effect_scale);
+        ego_part_init(&w->hitPart, &g_effect_root, &w->hitMat, g_particle_cfg, &g_particle_heap_mgr, 0);
 
         motion->base.v.x *= -0.2f;
         motion->base.v.z *= -0.2f;
 
-        ego_se_init(&g_hit_se, (EgoNode *)g_scene_root, (EgoStdMat *)g_target_mat, (EgoVec *)g_root_pos, g_effect_oef2, 1);
+        ego_se_init(&g_hit_se, &g_scene_root, &g_target_mat, &g_root_pos, g_effect_oef2, 1);
         ego_se_start(&g_hit_se, 0);
 
         MsSetDamage(g_caster_id, -5, 0);
@@ -56,10 +54,8 @@ void seed_cannon_shot_task(EgoTaskCall *ctx)
         if (w->motion.bounceCount != 0) {
             w->seedModel.alpha -= 0x10;
             if (w->seedModel.alpha == 0) {
-                m60 = &w->seedModel;
-                EgoOmd_detach_thunk(&m60);
-                m64 = ctx->task;
-                EgoListItm_unlink(&m64);
+                ego_omd_detach_thunk(&w->seedModel);
+                ego_task_unlink(ctx->task);
             }
         }
         break;

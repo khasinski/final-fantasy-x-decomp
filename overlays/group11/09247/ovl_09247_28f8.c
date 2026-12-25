@@ -1,12 +1,12 @@
 #include "scene.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
-#include "externs.h"
 
+extern EgoTaskTag g_task_tag;
 
 void meteor_caster_motion_task(EgoTaskCall *a)
 {
     MeteorCasterMotion *o = a->context;
-    void *tmp;
 
     if (o->done != 0) {
         return;
@@ -16,23 +16,14 @@ void meteor_caster_motion_task(EgoTaskCall *a)
         MsEffectSetMotion(o->chr->id, 0xB3);
         sub = o->chr;
         MsEffectEndMotion(sub->id, 6);
-        tmp = a->task;
-        EgoListItm_unlink(&tmp);
+        ego_task_unlink(a->task);
     }
 }
 
 void meteor_caster_motion_start(MeteorCasterMotion *o, EgoChr *sub)
 {
-    void *args[3];
-
-    args[0] = o;
-    args[1] = (void *)meteor_caster_motion_task;
-    args[2] = o;
-    EgoTask_init(args);
-
-    args[0] = g_task_tag;
-    args[1] = o;
-    EgoTaskTag_push_back(args);
+    ego_task_init(&o->task, meteor_caster_motion_task, o);
+    ego_task_push_back(&g_task_tag, &o->task);
 
     o->chr = sub;
     MsEffectSetMotion(sub->id, 0xB2);
