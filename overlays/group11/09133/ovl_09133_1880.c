@@ -1,114 +1,57 @@
-#include "p8_particle_setup.h"
-#include "particle_runtime.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09133 (shared by 9132, 9133)
  * .text: 0x01B01880..0x01B01A3C (1 function, 444B).
  */
-#include "p6_overlay.h"
-
+#include "ego_targets_init.h"
+#include "p8_particle_setup.h"
+#include "particle_runtime.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x1B];
-    u8 b1B;             /* 0x1B */
-} Ovl9133S0;
-
-typedef struct {
-    u8 pad00[0x30];
-    u8 b30;             /* 0x30 */
-} Ovl9133S3;
-
-typedef struct {
-    u8 pad00[0x34];
-    u8 b34;             /* 0x34 */
-} Ovl9133S2;
-
-typedef struct {
-    u8 pad00[0x40];
-    u8 b40;             /* 0x40 */
-} Ovl9133S1;
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;
 extern void *g_effect_oef2;
 extern u8 g_target_ids;
-extern u8 g_root_mat[];
-extern u8 g_task_tag[];
-extern Ovl9133S0 g_scene_root;
-extern u8 g_effect_root[];
-extern Ovl9133S3 g_target_pos;
-extern Ovl9133S2 g_target_ang;
-extern Ovl9133S1 g_target_scale;
-extern u8 g_target_mat[];
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoChrPos g_target_pos;
+extern EgoChrAng g_target_ang;
+extern EgoChrScl g_target_scale;
+extern EgoStdMat g_target_mat;
 extern u8 g_scene_task[];
 extern HeapMgr g_particle_heap_mgr;
 extern HeapCfg *g_particle_cfg;
 extern u8 g_work_mem[];
 extern u8 g_packet_buf[];
 
-extern void ego_targets_init_battle(void);
-extern void EgoTaskTag_init(void *);
-extern void EgoCtrl_init(void *);
-extern void EgoChrPos_init(void *);
-extern void EgoChrAng_init(void *);
-extern void EgoChrScl_init(void *);
-extern void EgoStdMat_init(void *);
 extern void ego_effect_start_task(void *);
 
-static __inline__ void call_c760(void *a0)
+int watera_init(int id)
 {
-    void *m[1];
-    m[0] = a0;
-    EgoTaskTag_init(m);
-}
-
-static __inline__ void call_9300(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
-{
-    void *m[6];
-    m[0] = a0;
-    m[1] = a1;
-    m[2] = a2;
-    m[3] = a3;
-    m[4] = a4;
-    m[5] = a5;
-    EgoStdMat_init(m);
-}
-
-int watera_init(void)
-{
-    void *m0[2];
     u8 b;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
 
-    call_c760(g_task_tag);
+    ego_task_tag_init(&g_task_tag);
 
-    m0[0] = &g_scene_root;
-    m0[1] = 0;
-    EgoCtrl_init(m0);
+    ego_ctrl_init(&g_scene_root, 0);
     g_scene_root.b1B = 1;
 
-    m0[0] = g_effect_root;
-    m0[1] = 0;
-    EgoCtrl_init(m0);
+    ego_ctrl_init(&g_effect_root, 0);
 
-    m0[0] = &g_target_pos;
-    m0[1] = &g_scene_root;
-    EgoChrPos_init(m0);
-
-    m0[0] = &g_target_ang;
-    m0[1] = &g_scene_root;
-    EgoChrAng_init(m0);
-
-    m0[0] = &g_target_scale;
-    m0[1] = &g_scene_root;
-    EgoChrScl_init(m0);
+    ego_chr_pos_init(&g_target_pos, &g_scene_root);
+    ego_chr_ang_init(&g_target_ang, &g_scene_root);
+    ego_chr_scl_init(&g_target_scale, &g_scene_root);
 
     b = g_target_ids;
-    g_target_pos.b30 = b;
-    g_target_ang.b34 = b;
-    g_target_scale.b40 = b;
+    g_target_pos.chrId = b;
+    g_target_ang.chrId = b;
+    g_target_scale.chrId = b;
 
-    call_9300(g_target_mat, &g_scene_root, g_root_mat, &g_target_pos, &g_target_ang, &g_target_scale);
+    ego_std_mat_init(&g_target_mat, &g_scene_root, &g_root_mat, &g_target_pos.base, &g_target_ang.base,
+                     &g_target_scale.base);
 
     op_oef2_set2(g_effect_oef2);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
