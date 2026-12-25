@@ -54,8 +54,7 @@
       "g_effect_root": "0x01B00A68",
       "g_launch_rots": "0x01B01000",
       "g_launch_vecs": "0x01B01260",
-      "g_target_spin_mat": "0x01B015C0",
-      "g_target_base_mat": "0x01B01710",
+      "g_launch_mats": "0x01B01470",
       "g_chr_draw": "0x01B02050",
       "heave_launch_task": "0x01B02E70",
       "EgoChrDraw_init": "0x01B042C8",
@@ -65,9 +64,9 @@
       "EgoChr_play_motion_loop_thunk": "0x01B05B20",
       "EgoChr_get_pos_thunk": "0x01B05B90",
       "EgoChr_get_yaw16_thunk": "0x01B05ED8",
-      "func_01B08CE8": "0x01B08CE8",
+      "EgoVec_init": "0x01B08CE8",
       "EgoIVec_init": "0x01B091B8",
-      "func_01B09E70": "0x01B09E70",
+      "EgoStdMat_init": "0x01B09E70",
       "EgoTask_init": "0x01B0CF80",
       "EgoTaskTag_push_back": "0x01B0D388"
     }
