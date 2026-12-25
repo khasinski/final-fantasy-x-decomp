@@ -46,9 +46,9 @@
       "g_seed_scale": "0x01B00D50",
       "g_seed_rot": "0x01B00D80",
       "seed_burst_seed_task": "0x01B043D8",
-      "func_01B05C60": "0x01B05C60",
+      "EgoVec_init": "0x01B05C60",
       "EgoVecThrow_init": "0x01B06EB0",
-      "func_01B08CB0": "0x01B08CB0",
+      "EgoStdMat_init": "0x01B08CB0",
       "EgoTask_init": "0x01B0BDC0",
       "EgoTaskTag_push_back": "0x01B0C1C8"
     }
