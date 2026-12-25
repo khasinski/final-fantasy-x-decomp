@@ -3,7 +3,9 @@
  * background goes almost black and sprites fly out from the caster. At 5.2 seconds a second particle effect appears
  * on the first target, damage goes to all targets and the background comes back. The task ends with the motion. */
 #include "ego_objects.h"
+#include "ego_look_ang.h"
 #include "anchor_emitter.h"
+#include "bg_ambient.h"
 #include "ovl_resident.h"
 #include "ffx/oef2.h"
 
@@ -15,20 +17,6 @@ typedef struct {
     u8 pad24[0x04];
     int frames;
 } PainScene;
-
-typedef struct {
-    EgoNode node;
-    u8 pad1C[0x04];
-    float current[4];
-    float target[4];
-    u8 pad40[0x20];
-} BgAmbient;
-
-typedef struct {
-    EgoNode node;
-    u8 pad1C[0x28];
-    float scale[3];
-} EgoLookAng;
 
 typedef struct {
     SpriteAnchor anchor;
@@ -57,7 +45,7 @@ extern EgoNdPart g_caster_part;
 extern EgoNdPart g_target_part;
 extern CasterBoneMat g_caster_bone_mat;
 extern EgoAncBldAnchor g_sprite_burst;
-extern BgAmbient g_bg_ambient;
+extern EgoBgAmb g_bg_ambient;
 extern ModelLight g_bg_light;
 extern BlurNode g_screen_blur;
 extern struct Chr *g_caster_chr;
@@ -90,17 +78,17 @@ static __inline__ void call_optpos_init(SpriteOrigin *obj, EgoNode *parent, stru
     EgoOptpos_init(&m);
 }
 
-static __inline__ void call_bgamb_init(BgAmbient *obj, EgoNode *parent)
+static __inline__ void call_bgamb_init(EgoBgAmb *obj, EgoNode *parent)
 {
-    struct { BgAmbient *obj; EgoNode *parent; } m;
+    struct { EgoBgAmb *obj; EgoNode *parent; } m;
     m.obj = obj;
     m.parent = parent;
     EgoBgAmb_init(&m);
 }
 
-static __inline__ void call_bgamb_fade(BgAmbient *obj, int mode, float rate)
+static __inline__ void call_bgamb_fade(EgoBgAmb *obj, int mode, float rate)
 {
-    struct { BgAmbient *obj; int mode; float rate; } m;
+    struct { EgoBgAmb *obj; int mode; float rate; } m;
     m.obj = obj;
     m.mode = mode;
     m.rate = rate;
@@ -159,15 +147,15 @@ static __inline__ void call_bgval_restore(ModelLight *obj)
     EgoBgVal_restore_thunk(&m);
 }
 
-static __inline__ void call_bgamb_detach(BgAmbient *obj)
+static __inline__ void call_bgamb_detach(EgoBgAmb *obj)
 {
-    BgAmbient *m = obj;
+    EgoBgAmb *m = obj;
     EgoBgAmb_detach_thunk(&m);
 }
 
-static __inline__ void call_bgamb_cleanup(BgAmbient *obj)
+static __inline__ void call_bgamb_cleanup(EgoBgAmb *obj)
 {
-    BgAmbient *m = obj;
+    EgoBgAmb *m = obj;
     EgoBgAmb_cleanup(&m);
 }
 
@@ -236,9 +224,9 @@ void pain_scene_task(EgoTaskCall *arg)
         ego_ivec_init(&g_scene_rots[0], &g_scene_root);
         call_lookang_init(&g_target_look_ang, &g_scene_rots[0], &g_target_pos, &g_caster_optpos);
 
-        g_target_look_ang.scale[0] = 1.0f;
-        g_target_look_ang.scale[1] = 1.0f;
-        g_target_look_ang.scale[2] = 1.0f;
+        g_target_look_ang.rate[0] = 1.0f;
+        g_target_look_ang.rate[1] = 1.0f;
+        g_target_look_ang.rate[2] = 1.0f;
 
         ego_vec_init(&g_scene_vecs[0], &g_scene_root);
 

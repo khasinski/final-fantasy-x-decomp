@@ -1,18 +1,9 @@
+#include "bg_ambient.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
 typedef struct {
-    u8 pad00[0x20];
-    float current[4];
-    float target[4];
-    float delta[4];
-    float step;
-    float progress;
-    int smooth;
-} ColorEffect_09197;
-
-typedef struct {
-    ColorEffect_09197 *effect;
+    EgoBgAmb *effect;
     u8 flags;
 } ColorCommand;
 
@@ -34,7 +25,7 @@ extern void yiSetColorOffset(int *);
 void EgoBgAmb_visit(ColorCommand *command)
 {
     int packed[4] __attribute__((aligned(16)));
-    ColorEffect_09197 *effect;
+    EgoBgAmb *effect;
     EgoNode_visit(command);
     if (!(u8)(command->flags & 1)) return;
     effect = command->effect;
