@@ -7,14 +7,7 @@
 #include "vu0.h"
 #include "externs.h"
 #include "p8_api.h"
-
-typedef struct {
-    float p0[4];
-    float p1[4];
-    float f20;
-    int w24;
-    int w28;
-} Ovl09290Arc;
+#include "scene.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -23,7 +16,7 @@ extern u8 g_caster_sound_cmds[];
 extern u8 g_hit_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
-extern Ovl09290Arc g_spray_arc;
+extern ToxicSprayArc g_spray_arc;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_particles[];
 extern void *g_particle_heap_buf;
@@ -31,11 +24,6 @@ extern void *g_ppp_packet_buf;
 
 extern void toxic_spray_main_task(P8Task *);
 extern void toxic_spray_arc_task(P8Task *);
-
-static inline void copy_vec(float *dst, float *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 int toxic_spray_scene_init(void)
 {
@@ -45,7 +33,7 @@ int toxic_spray_scene_init(void)
     u8 *res;
     P8PppMgr *mgr;
     P8PObj *ctx;
-    Ovl09290Arc *arc;
+    ToxicSprayArc *arc;
     float *arc_p1;
     u8 *sub;
 
@@ -74,17 +62,17 @@ int toxic_spray_scene_init(void)
 
     ctx->trans.f[1] -= 45.0f;
     arc = &g_spray_arc;
-    arc_p1 = arc->p1;
+    arc_p1 = arc->startPos;
     MMI_COPY_VEC_A3(arc_p1, ctx->trans.f);
     ctx++;
-    effect_target_get_pos(0, arc->p0, 2);
+    effect_target_get_pos(0, arc->targetPos, 2);
     {
         float *pos2;
         pos2 = ctx->trans.f;
-        arc->p0[1] += 4.0f;
-        arc->f20 = 0.0f;
-        arc->w28 = 16;
-        arc->w24 = 19;
+        arc->targetPos[1] += 4.0f;
+        arc->progress = 0.0f;
+        arc->delay = 16;
+        arc->splashTimer = 19;
 
         particle_mgr_start(mgr, ctx, 1, 0.19f, 16, 20, effect_apply_damage_all);
         effect_target_get_pos(0, pos2, 0);
