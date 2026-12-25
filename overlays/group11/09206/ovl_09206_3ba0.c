@@ -1,9 +1,8 @@
-#include "common.h"
-
+#include "p8_motion.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 g_yuna_motion_seq[];
-extern u8 g_shiva_motion_seq[];
+extern P8Motion g_yuna_motion_seq;
+extern P8Motion g_shiva_motion_seq;
 
 
 void shiva_summon_scene_cleanup(void)
@@ -16,8 +15,8 @@ void shiva_summon_scene_cleanup(void)
     effect_chr_dispose_with_mgrp(0x3013);
     effect_target_set_org_mtx(0, 0);
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(g_yuna_motion_seq, 0);
-    effect_motion_seq_end(g_shiva_motion_seq, 0);
+    effect_motion_seq_end(&g_yuna_motion_seq, 0);
+    effect_motion_seq_end(&g_shiva_motion_seq, 0);
     effect_target_set_visible(0, 1);
     effect_target_set_visible(-1, 1);
     effect_target_set_calc_norm(-1, 0);
