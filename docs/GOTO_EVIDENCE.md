@@ -38,14 +38,14 @@ Total: 152 in 20 functions.
 |---|---|---|---|
 | `group11/09086/ovl_09086_effect_sequence.c` | `anima_summon_event_scene_task` | 2 | label at 0x01b06c9c (mod 8 == 4) | 0x01B06C9C, 4 | none |
 | `group11/09114/ovl_09114_d258.c` | `ixion_summon_scene_task` | 2 | label at 0x01b0d2d4 (mod 8 == 4); form D 1518 off | 0x01B0D2D4, 4 | none |
-| `group11/09115/ovl_09115_01b05698.c` | `aerospark_orbit_streams_task` | 2 | forms A/B/C all differ (dist 939/1041/1041): hoisted &D_01B00A88, $sp+16 and floats into extra saved regs ($23, $fp, $f21-$f23) | 0x01B056D8, 0 | none |
+| `group11/09115/ovl_09115_01b05698.c` | `aerospark_orbit_streams_task` | 2 | forms A/B/C all differ (dist 939/1041/1041): hoisted &D_01B00A88, $sp+16 and floats into extra saved regs ($23, $fp, $f21-$f23); form D 654/684 off (hoists g_scene_root, $sp+16 and $f21-$f23) | 0x01B056D8, 0 | none |
 | `group11/09115/ovl_09115_01b06060.c` | `aerospark_scene_task` | 2 | label at 0x01b0609c (mod 8 == 4) | 0x01B0609C, 4 | none |
-| `group11/09150/ovl_09150_1e68.c` | `ultima_scene_task` | 5 | forms A/B/C all differ (dist 781/787/854): frame 272->288 (+sd $20, $f20-$f22) and hoisted &D_01B011B0 before loop; goto nextActor stays DEBT(GOTO) | 0x01B01EA0, 0 | none |
+| `group11/09150/ovl_09150_1e68.c` | `ultima_scene_task` | 5 | forms A/B/C all differ (dist 781/787/854): frame 272->288 (+sd $20, $f20-$f22) and hoisted &D_01B011B0 before loop; form D 466/524 off (frame 272->288, hoists g_bg_light and $f20-$f22); goto nextActor stays DEBT(GOTO) | 0x01B01EA0, 0 | none |
 | `group11/09188/ovl_09188_open_20f8.c` | `auto_life_scene_task` | 5 | label at 0x01b02154 (mod 8 == 4) | 0x01B02154, 4 | none |
 | `group11/09190/ovl_09190_22f8.c` | `holy_scene_task` | 5 | label at 0x01b0232c (mod 8 == 4); non-redispatch goto next_item stays DEBT(GOTO) | 0x01B0232C, 4 | none |
 | `group11/09194/ovl_09194_01b058f0.c` | `energy_ray_camera_task` | 1 | label at 0x01b05954 (mod 8 == 4) | 0x01B05954, 4 | none |
-| `group11/09199/ovl_09199_01b0a628.c` | `ixion_thors_hammer_caster_task` | 2 | label at 0x01b0a644 (mod 8 == 4) | 0x01B0A644, 4 | none |
-| `group11/09199/ovl_09199_c000.c` | `ixion_thors_hammer_scene_task` | 8 | forms A/B/C all differ (dist 2520/2520/2548): frame 432->448 (+sd $23) and hoisted &D_01B06E30, &D_01B06D30 before loop | 0x01B0C060, 0 | none |
+| `group11/09199/ovl_09199_01b0a628.c` | `ixion_thors_hammer_caster_task` | 2 | label at 0x01b0a644 (mod 8 == 4); form D 111/114 off (frame 160->256, hoists constants 188/40 into $fp/$23) | 0x01B0A644, 4 | none |
+| `group11/09199/ovl_09199_c000.c` | `ixion_thors_hammer_scene_task` | 8 | forms A/B/C all differ (dist 2520/2520/2548): frame 432->448 (+sd $23) and hoisted &D_01B06E30, &D_01B06D30 before loop; form D 1076/1224 off (frame 432->448, extra saved reg $23) | 0x01B0C060, 0 | none |
 | `group11/09208/ovl_09208_01b0c458.c` | `thors_hammer_caster_task` | 2 | label at 0x01b0c474 (mod 8 == 4) | 0x01B0C474, 4 | none |
 | `group11/09208/ovl_09208_dfa0.c` | `thors_hammer_scene_task` | 8 | label at 0x01b0dff4 (mod 8 == 4); non-redispatch goto check3F stays DEBT(GOTO) | 0x01B0DFF4, 4 | none |
 | `group11/09230/ovl_09230_27d8.c` | `blast_punch_scene_task` | 2 | forms A/B/C all differ (dist 785/773/779): hoisted &D_01B01780, &D_01B01160 and floats into extra saved regs ($19, $23, $f20-$f21); form D 583 off (hoists g_fist_bone_vecs and g_fist_spins+80) | 0x01B02810, 0 | none |
