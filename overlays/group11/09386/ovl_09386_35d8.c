@@ -10,10 +10,10 @@ typedef struct {
     u8 pad1C[0x10];
     int timer;
     u8 pad30[0x50];
-    EgoVec s80;         /* 0x80 */
-    EgoStdMat sB0;      /* 0xB0 */
-    EgoNdPart s200;     /* 0x200 */
-} St09386;
+    EgoVec scale;       /* 0x80 */
+    EgoStdMat mat;      /* 0xB0 */
+    EgoNdPart particle; /* 0x200 */
+} ElementalShiftScene;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern int g_caster_id;
@@ -29,8 +29,8 @@ extern EgoPartRes *g_particle_cfg;
 
 extern void EgoChr_set_shade_color_thunk(void *);
 
-static __inline__ void init_bonepos(EgoVec *obj, EgoNode *parent, Chr *chr, int bone) {
-    struct { EgoVec *obj; EgoNode *parent; Chr *chr; int bone; } m;
+static __inline__ void init_bonepos(EgoVec *obj, EgoNode *parent, sptr chr, int bone) {
+    struct { EgoVec *obj; EgoNode *parent; sptr chr; int bone; } m;
     m.obj = obj; m.parent = parent; m.chr = chr; m.bone = bone;
     EgoBonePos_init(&m);
 }
@@ -40,26 +40,26 @@ static __inline__ void set_chr_color(EgoChr *obj, float r, float g, float b, int
     EgoChr_set_shade_color_thunk(&m);
 }
 
-void elemental_shift_scene_task(EgoTaskCall *a0) {
-    St09386 *st = (St09386 *)a0->context;
+void elemental_shift_scene_task(EgoTaskCall *call) {
+    ElementalShiftScene *st = (ElementalShiftScene *)call->context;
 
 again:
     switch (st->state) {
     case 0: {
-        EgoVec *p840 = &g_caster_bone_pos;
+        EgoVec *bonePos = &g_caster_bone_pos;
         ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
-        init_bonepos(p840, &g_scene_root, g_caster_ego_chr.chr, 1);
+        init_bonepos(bonePos, &g_scene_root, g_caster_ego_chr.chr, 1);
         st->state = 10;
     }
         /* fallthrough */
     case 10:
-        ego_vec_init(&st->s80, &g_scene_root);
-        st->s80.v.x = 1.0f;
-        st->s80.v.y = 1.0f;
-        st->s80.v.z = 1.0f;
-        st->s80.v.w = 0.2f;
-        ego_std_mat_init(&st->sB0, &g_scene_root, &g_root_mat, &g_caster_bone_pos, &g_root_rot, &st->s80);
-        ego_part_init(&st->s200, &g_effect_root, &st->sB0, g_particle_cfg, &g_particle_heap_mgr, 0);
+        ego_vec_init(&st->scale, &g_scene_root);
+        st->scale.v.x = 1.0f;
+        st->scale.v.y = 1.0f;
+        st->scale.v.z = 1.0f;
+        st->scale.v.w = 0.2f;
+        ego_std_mat_init(&st->mat, &g_scene_root, &g_root_mat, &g_caster_bone_pos, &g_root_rot, &st->scale);
+        ego_part_init(&st->particle, &g_effect_root, &st->mat, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_shift_se, &g_scene_root, &g_root_mat, &g_caster_bone_pos, g_effect_oef2, 0);
         ego_se_start(&g_shift_se, 0);
         st->state = 30;
@@ -124,7 +124,7 @@ again:
     case 10000:
         ego_chr_detach(&g_caster_ego_chr);
         ego_chr_restore(&g_caster_ego_chr);
-        ego_task_unlink(a0->task);
+        ego_task_unlink(call->task);
         break;
     }
 

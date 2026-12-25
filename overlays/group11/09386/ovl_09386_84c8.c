@@ -1,8 +1,6 @@
 #include "ego_bone_pos.h"
 #include "ego_api.h"
-
-extern void fn_sys_107428(struct Chr *, int, int, EgoFloat4 *);
-extern void fn_sys_2dd020(EgoFloat4 *, EgoFloat4 *, EgoFloat4 *);
+#include "ovl_resident.h"
 
 void EgoBonePos_visit(EgoBonePosVisitMsg *msg) {
     EgoBonePosNode *obj;
@@ -11,6 +9,6 @@ void EgoBonePos_visit(EgoBonePosVisitMsg *msg) {
         return;
     }
     obj = msg->obj;
-    fn_sys_107428(obj->chr, obj->bone, 0, &obj->position.v);
-    fn_sys_2dd020(&obj->position.v, &obj->position.v, &obj->offset);
+    Ch_ElemGetPos(obj->chr, obj->bone, 0, (struct Vec4 *)&obj->position.v);
+    sceVu0AddVector(&obj->position.v, &obj->position.v, &obj->offset);
 }
