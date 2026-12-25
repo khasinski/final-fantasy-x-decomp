@@ -5,6 +5,7 @@
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B01150 (26 functions)
  */
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "rcef_seq.h"
@@ -118,7 +119,7 @@ void flame_ball_seq_restore_bindeff_reset(W3Task *t)
 
 void rcef_seq_task_finish(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void flame_ball_bone15_flare_par_task(W3Task *t)
@@ -126,19 +127,10 @@ void flame_ball_bone15_flare_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefObjAttachChr(o, g_RcefMainCtx.caster, 15);
-    rcefObjSetMode(o, 16);
-    o->pos[0] = 0;
-    o->pos[1] = 1.0f;
-    o->pos[2] = -2.5f;
-    o->pos[3] = 0;
-    o->rot[0] = 0;
-    o->rot[1] = 0;
-    o->rot[2] = 0;
-    o->rot[3] = 0;
-    o->scale[0] = 0.55f;
-    o->scale[1] = 0.55f;
-    o->scale[2] = 0.55f;
-    o->scale[3] = 0;
+    rcefObjSetMode(o, RCEF_OBJ_CHR_YAW);
+    rcef_obj_set_pos(o, 0, 1.0f, -2.5f);
+    rcef_obj_set_rot(o, 0, 0, 0);
+    rcef_obj_set_scale(o, 0.55f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
@@ -169,10 +161,7 @@ void flame_ball_stream_par_task(W3Task *t)
     o->vel[1] = n[1];
     o->vel[2] = n[2];
     o->vel[3] = 0;
-    o->scale[0] = 0.17f;
-    o->scale[1] = 0.17f;
-    o->scale[2] = 0.17f;
-    o->scale[3] = 0;
+    rcef_obj_set_scale(o, 0.17f);
     t->frame[t->sp].arg1 = steps;
     rcefPlaySe(0);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
@@ -197,7 +186,7 @@ void fire_breath_stream_trail_tick(W3Task *t)
         r = RcefStartTask(&g_RcefMainCtx, fire_breath_target_impact_par_task);
         c = t->frame[t->sp].count;
         r->frame[r->sp].count = c;
-        t->flags |= 4;
+        t->flags |= RCEF_TASK_END;
     }
 }
 
@@ -213,14 +202,14 @@ void fire_breath_smoke_puff_anime_task(W3Task *t)
     float k;
     int ki;
 
-    a = (float)rand() * 4.656612873077393e-10f * 360.0f;
-    b = (float)rand() * 4.656612873077393e-10f * 0.15f + 0.15f;
-    o->flagsBC |= 0x4000;
+    a = RCEF_RANDOM() * 360.0f;
+    b = RCEF_RANDOM() * 0.15f + 0.15f;
+    o->flagsBC |= RCEF_OBJ_BILLBOARD;
     VEC3_COPY(p, par->pos);
     VEC3_COPY(q, par->vel);
     k = 0.06f;
     VEC3_SCALE_L(q, q, k);
-    c = (float)rand() * 4.656612873077393e-10f * 0.1f + 0.1f;
+    c = RCEF_RANDOM() * 0.1f + 0.1f;
     q[1] = q[1] - c;
     o->rot[2] = a;
     o->scale[0] = b;
@@ -270,9 +259,9 @@ void fire_breath_ember_puff_anime_task(W3Task *t)
     float k;
     int ki;
 
-    a = (float)rand() * 4.656612873077393e-10f * 360.0f;
-    b = (float)rand() * 4.656612873077393e-10f * 0.15f + 0.25f;
-    o->flagsBC |= 0x4000;
+    a = RCEF_RANDOM() * 360.0f;
+    b = RCEF_RANDOM() * 0.15f + 0.25f;
+    o->flagsBC |= RCEF_OBJ_BILLBOARD;
     VEC3_COPY(p, par->pos);
     VEC3_COPY(q, par->vel);
     k = 0.1f;
@@ -321,15 +310,9 @@ void fire_breath_target_impact_par_task(W3Task *t)
 
     rcefSetDamage(chr, 0);
     rcefObjAttachChrOpt(o, chr, 6);
-    rcefObjSetMode(o, 16);
-    o->pos[0] = 0;
-    o->pos[1] = 0;
-    o->pos[2] = -4.0f;
-    o->pos[3] = 0;
-    o->scale[0] = 0.3f;
-    o->scale[1] = 0.3f;
-    o->scale[2] = 0.3f;
-    o->scale[3] = 0;
+    rcefObjSetMode(o, RCEF_OBJ_CHR_YAW);
+    rcef_obj_set_pos(o, 0, 0, -4.0f);
+    rcef_obj_set_scale(o, 0.3f);
     rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);

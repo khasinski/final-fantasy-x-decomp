@@ -34,7 +34,7 @@ void bad_breath_caster_motion_7a_wait(W3Task *t)
 void rcef_seq_end_caster_motion0_finish(W3Task *t)
 {
     MsEffectEndMotion(g_RcefMainCaster, 0);
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 int rcef_ovl_init(int eff_id)

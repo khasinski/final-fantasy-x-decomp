@@ -21,5 +21,5 @@ void all_attack_finish_seq(W3Task *t)
 
 void all_attack_task_end_seq(W3Task *t)
 {
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }

@@ -65,7 +65,7 @@ void all_attack_spawn_muzzle_pair_seq(W3Task *t)
 
     rcefMainCreateTask(c, all_attack_upper_muzzle_burst_seq);
     rcefMainCreateTask(c, all_attack_lower_muzzle_burst_seq);
-    t->flags |= 4;
+    t->flags |= RCEF_TASK_END;
 }
 
 void all_attack_upper_muzzle_burst_seq(W3Task *t)
@@ -178,7 +178,7 @@ void all_attack_impact_blast_se_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjSetMode(o, 0x40);
+    rcefObjSetMode(o, RCEF_OBJ_WORLD_AXES);
     o->scale[0] = 0.05f;
     o->scale[1] = 0.05f;
     o->scale[2] = 0.05f;
