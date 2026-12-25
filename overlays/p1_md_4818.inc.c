@@ -66,7 +66,7 @@ next_prim:
         g_OpDrawStats.submittedTriangles += count;
         prim++;
         P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, P1_MD_4818_VTX_SHIFT);
-        goto next_prim; /* DEBT(GOTO): five loop forms are 4 to 28 bytes longer, a step that calls itself is not measured */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     default:
         break;
     }

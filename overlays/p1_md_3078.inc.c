@@ -119,7 +119,7 @@ next_prim:
 #else
         P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr);
 #endif
-        goto next_prim; /* DEBT(GOTO): five loop forms are 4 to 28 bytes longer, a step that calls itself is not measured */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     default:
         break;
     }
