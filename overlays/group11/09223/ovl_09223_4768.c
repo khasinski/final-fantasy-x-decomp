@@ -10,7 +10,7 @@ void seed_burst_volley_task(EgoTaskCall *a0) {
 
     s0->elapsed += 1.0f / 30.0f;
     if (s0->elapsed >= s0->nextFireTime) {
-        ego_part_init(&s0->muzzleParts[s0->firedCount], (EgoNode *)g_effect_root, &s0->mat, (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 1);
+        ego_part_init(&s0->muzzleParts[s0->firedCount], &g_effect_root, &s0->mat, g_particle_cfg, &g_particle_heap_mgr, 1);
 
         sceVu0CopyVector(vec, &s0->targetPos);
         vec[0] += (frnd() - 1.0f) * 4.0f - 2.0f;
