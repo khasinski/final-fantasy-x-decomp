@@ -25,11 +25,21 @@ extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
 extern void boss_attach_bone151_cb(P8PObj *);
 
+/* Brings an angle back between -pi and pi. */
+static __inline__ float wrap_angle(float a)
+{
+    if (a > 3.1415927f) {
+        a -= 6.2831855f;
+    } else if (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    return a;
+}
+
 int boss_negation_alt_scene_init(void) {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
-    /* DEBT(REG): pin ctx to s1 so res uses s2 and q/q2 use s0 */
-    register P8PObj *ctx __asm__("$17");
+    P8PObj *ctx;
     u8 *q;
     u8 *q2;
     float ang;
@@ -38,12 +48,8 @@ int boss_negation_alt_scene_init(void) {
     g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    ang = effect_target_get_yaw(-1) + 1.5707964f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
+    ang = effect_target_get_yaw(-1);
+    ang = wrap_angle(ang + 1.5707964f);
     ctx = g_caster_particles;
     particle_mgr_start(mgr, ctx, 0, 0.2f, 70, 130, effect_apply_damage_all);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
