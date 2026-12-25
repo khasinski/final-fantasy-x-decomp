@@ -20,24 +20,16 @@ extern u8 g_particle_mgr[];
 
 void bahamut_summon_start_descent(void)
 {
-    u8 *s1 = g_scene_work;
-    FadeScene *scene = (FadeScene *)s1;
-    u8 *s0 = s1 + 0x130;
+    FadeScene *scene = (FadeScene *)g_scene_work;
+    FadeActor *descentPart = &scene->actors[1];
     float ang;
 
-    particle_mgr_start(g_particle_mgr, s0, 1, 0.25f, 0, 0, 0);
-    {
-        u8 *dst = s1 + 0x200;
-        u8 *src = s1 + 0xAC0;
-        MMI_COPY_VEC_A3(dst, src);
-        *(float *)(s0 + 0xC4) = scene->set.yaw;
-        *(float *)(s0 + 0xD4) -= 200.0f;
-        {
-            u8 *dst2 = s1 + 0xAB0;
-            MMI_COPY_VEC_A3(dst2, dst);
-        }
-    }
-    *(float *)(s1 + 0xAB4) -= 260.0f;
+    particle_mgr_start(g_particle_mgr, descentPart, 1, 0.25f, 0, 0, 0);
+    MMI_COPY_VEC_A3(descentPart->position, scene->origin);
+    descentPart->rotation[1] = scene->set.yaw;
+    descentPart->position[1] -= 200.0f;
+    MMI_COPY_VEC_A3(scene->position, descentPart->position);
+    scene->position[1] -= 260.0f;
     effect_target_set_transparent(-1, 0.0f, 1);
     ang = scene->set.yaw + 0.62831855f;
     if (ang > 3.1415927f) {
@@ -45,9 +37,9 @@ void bahamut_summon_start_descent(void)
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    *(float *)(s1 + 0xAA4) = ang;
-    *(float *)(s1 + 0xAE4) = 0.15707964f;
-    *(float *)(s1 + 0xAF4) = 0.0031415927f;
+    scene->angles[1] = ang;
+    scene->velocity[1] = 0.15707964f;
+    scene->target[1] = 0.0031415927f;
     scene->set.enabled = 1;
 }
 
@@ -58,26 +50,26 @@ void bahamut_summon_fade_in_opaque(void)
 
 void bahamut_summon_descent_spin_step(void)
 {
-    u8 *s0 = g_scene_work;
-    float *p;
+    FadeScene *scene = (FadeScene *)g_scene_work;
+    float *yaw;
     float vel;
     float ang;
     ModelTrail *trail;
     int i;
 
-    p = (float *)(s0 + 0xAA4);
-    vel = *(float *)(s0 + 0xAE4) - *(float *)(s0 + 0xAF4);
-    *(float *)(s0 + 0xAE4) = vel;
-    ang = *p + vel;
+    yaw = &scene->angles[1];
+    vel = scene->velocity[1] - scene->target[1];
+    scene->velocity[1] = vel;
+    ang = *yaw + vel;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    *p = ang;
-    effect_target_make_scale_rot_mtx(-1, s0 + 0x9C0, s0 + 0xAA0);
-    *(float *)(s0 + 0xAB4) += 15.0f;
-    trail = ((FadeScene *)s0)->set.trails;
+    *yaw = ang;
+    effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
+    scene->position[1] += 15.0f;
+    trail = scene->set.trails;
     for (i = 3; i >= 0; i--) {
         if (trail->startColor.rgba[3] < 0x18) {
             trail->startColor.rgba[3]++;

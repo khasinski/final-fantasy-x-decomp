@@ -1,30 +1,29 @@
+#include "effect_script.h"
 #include "model_trail.h"
 #include "p8_api.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern u8 *g_scene_work;
 extern int g_wing_trail_bone_ids[];
 
 void model_trail_draw(void *a0, void *a1, void *a2);
 
-void bahamut_summon_set_back_color_from_script(u8 *a0)
+void bahamut_summon_set_back_color_from_script(EffectScript *script)
 {
     int c[4];
 
-    c[0] = *(int *)(a0 + 0x2C);
-    c[1] = *(int *)(a0 + 0x30);
-    c[2] = *(int *)(a0 + 0x34);
+    c[0] = script->reg[0].number;
+    c[1] = script->reg[1].number;
+    c[2] = script->reg[2].number;
     c[3] = 0x80;
-    bahamut_summon_back_color_lerp_start(c, *(int *)(a0 + 0x38));
+    bahamut_summon_back_color_lerp_start(c, script->reg[3].number);
 }
 
 void bahamut_summon_wing_trails_task(void)
 {
     float m[4][4];
     float pos[4];
-    u8 *s3 = g_scene_work;
-    FadeScene *scene = (FadeScene *)s3;
+    FadeScene *scene = (FadeScene *)g_scene_work;
     ModelTrail *trail;
     int i;
 
