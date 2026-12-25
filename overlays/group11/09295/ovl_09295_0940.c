@@ -7,15 +7,11 @@
 #include "blur_track.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 #include "p8_api.h"
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;

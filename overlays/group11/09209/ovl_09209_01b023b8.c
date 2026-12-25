@@ -1,17 +1,11 @@
 #include "effect_camera.h"
 #include "scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "ovl_resident.h"
 #include "p8_api.h"
 
 extern P8Targets g_targets;
 extern DiamondDustScene *g_scene_work;
-
-
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void diamond_dust_camera_init(void)
 {

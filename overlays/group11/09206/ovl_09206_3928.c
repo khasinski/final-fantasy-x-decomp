@@ -1,13 +1,8 @@
 #include "three_pass_mesh_state.h"
 #include "p8_motion.h"
 #include "ovl_vec.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
-
-static __inline__ void copy_vec(void *dst, const void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern MeshEffect09206 *g_scene_work;
 extern P8Motion g_yuna_motion_seq;

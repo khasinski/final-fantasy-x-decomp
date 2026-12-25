@@ -6,7 +6,7 @@
 #include "color_track.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
@@ -26,15 +26,8 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern int effect_target_is_flying(int);
-
 void heavenly_strike_main_task(P8Task *a0);
 void heavenly_strike_fall_cb(P8PObj *a0);
-
-static inline void copy_vec(P8Vec *dst, P8Vec *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 int heavenly_strike_scene_init(void)
 {

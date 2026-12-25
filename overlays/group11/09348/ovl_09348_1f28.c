@@ -1,13 +1,9 @@
 #include "p8_motion.h"
 #include "effect_script.h"
 #include "particle_part_scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
 #include "scene_scripts.h"
-
-static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 extern PartScene9348 *g_scene_work;
 extern P8Motion g_yuna_motion_seq;

@@ -1,17 +1,12 @@
 #include "p8_character_path.h"
 
 #include "ovl_resident.h"
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_api.h"
 extern int MsSetChrPos(int, P8Point *);
 
 
 void effect_chr_path_task(P8Task *a0);
-
-static inline void copy_vec(P8Point *dst, P8Point *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void effect_chr_path_start(void *pathArg, int a1, void *destArg, float f12, float f13, float f14, int a3)
 {
