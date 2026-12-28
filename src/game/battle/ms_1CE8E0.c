@@ -848,3 +848,80 @@ void MsDeathSEfadeAll(int a) {
     MsRegSEfade(0, 0x1C, a);
     MsRegSEfade(0, 0x1B, a);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsEtEffectNumber assigns slots at startup, skipping effect ID 0xff.
+ * Each list ends with a zero record. The two IDs select the regular and
+ * underwater effects respectively. */
+BattleStatusEffect g_StatusTable[12 + 1] __attribute__((section(".data.btl_status"))) = {
+    [BTL_ST_DEATH]        = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_ZOMBIE]       = { 0x2d, 0x2d, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_40 },
+    [BTL_ST_STONE]        = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_POISON]       = { 0x17, 0x17, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_40 },
+    [BTL_ST_POWER_BREAK]  = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_MAGIC_BREAK]  = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_ARMOR_BREAK]  = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_MENTAL_BREAK] = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_CONFUSE]      = { 0x1d, 0x1d, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_40 },
+    [BTL_ST_BERSERK]      = { 0x1b, 0x1b, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_PROVOKE]      = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [BTL_ST_THREATEN]     = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+    [12]                  = { 0 },
+};
+
+BattleEffectTables g_BtlEffectTables __attribute__((section(".data.btl_effects"))) = {
+    .timed = {
+        [BTL_SLEEP]     = { 0x18, 0x18, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_20 |
+                                          BTL_UPDATE_TURN_EFFECT | BTL_TICK_TURN },
+        [BTL_SILENCE]   = { 0x19, 0x19, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_40 |
+                                          BTL_UPDATE_TURN_EFFECT | BTL_TICK_TURN },
+        [BTL_DARKNESS]  = { 0x1a, 0x1a, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_40 |
+                                          BTL_UPDATE_TURN_EFFECT | BTL_TICK_TURN },
+        [BTL_SHELL]     = { 0x0d, 0x0d, 0, BTL_SKIP_EFFECT | BTL_TICK_TURN },
+        [BTL_PROTECT]   = { 0x0e, 0x0e, 0, BTL_SKIP_EFFECT | BTL_TICK_TURN },
+        [BTL_REFLECT]   = { 0x0f, 0x0f, 0, BTL_SKIP_EFFECT | BTL_TICK_TURN },
+        [BTL_NUL_TIDE]  = { 0x13, 0x13, 0, 0 },
+        [BTL_NUL_BLAZE] = { 0x11, 0x11, 0, 0 },
+        [BTL_NUL_SHOCK] = { 0x12, 0x12, 0, 0 },
+        [BTL_NUL_FROST] = { 0x10, 0x10, 0, 0 },
+        [BTL_REGEN]     = { 0x0c, 0x0c, 0, BTL_UPDATE_ROUND_EFFECT | BTL_TICK_ROUND },
+        [BTL_HASTE]     = { 0xff, 0xff, 0, BTL_UPDATE_TURN_EFFECT | BTL_TICK_TURN },
+        [BTL_SLOW]      = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 | BTL_UPDATE_TURN_EFFECT | BTL_TICK_TURN },
+        [BTL_TIMED_COUNT] = { 0 },
+    },
+    /* Also addressed as g_StatusTable2. */
+    .permanent = {
+        [BTL_ST2_SCAN]            = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_DISTILL_POWER]   = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_DISTILL_MANA]    = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_DISTILL_SPEED]   = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_DISTILL_MOVE]    = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_DISTILL_ABILITY] = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_SHIELD]          = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_BOOST]           = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_EJECT]           = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+        [BTL_ST2_AUTO_LIFE]       = { 0x26, 0x26, 0, 0 },
+        [BTL_ST2_CURSE]           = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+        [BTL_ST2_DEFEND]          = { 0x15, 0x15, 0, BTL_SKIP_EFFECT },
+        [BTL_ST2_GUARD]           = { 0xff, 0xff, 0, 0 },
+        [BTL_ST2_SENTINEL]        = { 0x16, 0x16, 0, BTL_SKIP_EFFECT },
+        [BTL_ST2_DOOM]            = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
+        [15]                      = { 0xff, 0xff, 0, 0 },
+        [16]                      = { 0 },
+    },
+    /* Actor IDs 8..17, indexed by MsGetSummonMagicEffect. */
+    .summons = {
+        /* first        repeat        dismiss       death */
+        { { 0x094, 1 }, { 0x253, 1 }, { 0x135, 0 }, { 0x117, 0 } },
+        { { 0x130, 1 }, { 0x254, 1 }, { 0x134, 0 }, { 0x0a1, 0 } },
+        { { 0x046, 1 }, { 0x255, 1 }, { 0x09f, 0 }, { 0x0a0, 0 } },
+        { { 0x0a2, 1 }, { 0x256, 1 }, { 0x0a6, 0 }, { 0x0a7, 0 } },
+        { { 0x0a8, 1 }, { 0x257, 1 }, { 0x143, 0 }, { 0x144, 0 } },
+        { { 0x098, 1 }, { 0x259, 1 }, { 0x136, 0 }, { 0x12e, 0 } },
+        { { 0x1ae, 1 }, { 0x258, 1 }, { 0x1b3, 0 }, { 0x1b4, 0 } },
+        { { 0x1ff, 1 }, { 0x25a, 1 }, { 0x234, 0 }, { 0x204, 0 } },
+        { { 0x1ff, 1 }, { 0x25a, 1 }, { 0x234, 0 }, { 0x204, 0 } },
+        { { 0x1ff, 1 }, { 0x25a, 1 }, { 0x234, 0 }, { 0x204, 0 } },
+    },
+};
+#endif
