@@ -1801,6 +1801,15 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x265de2, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.dma_mfd)");
         . = 0x5662e2 - 0x300500;
         build/build/cut/data.data_005662E2.s.o(.data)
+        . = 0x566300 - 0x300500;
+        D_00566300 = . + 0x0;
+        build/src/game/platform/ffx_2DCE38.c.o(.data.vu0_sin_coeffs)
+        ASSERT(. == ADDR(.data) + 0x265e10, "Wrong size: build/src/game/platform/ffx_2DCE38.c.o(.data.vu0_sin_coeffs)");
+        . = 0x566310 - 0x300500;
+        build/src/game/platform/ffx_2DCE38.c.o(.data.vif0_reset)
+        ASSERT(. == ADDR(.data) + 0x265e30, "Wrong size: build/src/game/platform/ffx_2DCE38.c.o(.data.vif0_reset)");
+        . = 0x566330 - 0x300500;
+        build/build/cut/data.data_00566330.s.o(.data)
         . = 0x566344 - 0x300500;
         build/src/sdk/libpad/libpad.c.o(.data.pad_debug)
         ASSERT(. == ADDR(.data) + 0x265e48, "Wrong size: build/src/sdk/libpad/libpad.c.o(.data.pad_debug)");

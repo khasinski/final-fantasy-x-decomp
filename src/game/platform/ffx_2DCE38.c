@@ -365,3 +365,15 @@ void sceVpu0Reset(void)
     *(volatile u_long128 *)0x10004000 = _ffx_g_Vif0ResetPacket[0]; /* volatile: VIF0_FIFO (HW MMIO) */
     *(u_long128 *)0x10004000 = _ffx_g_Vif0ResetPacket[1];
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Coefficients in VU lane order for the x^9, x^7, x^5 and x^3 terms. */
+float g_Vu0SinCoeffs[4] PAL_DATA("vu0_sin_coeffs") = {
+    2.6018870e-6f, -1.98074136e-4f, 8.3330255e-3f, -1.66666567e-1f
+};
+/* The VIF0 reset path writes both quadwords directly to the FIFO. */
+u_long128 _ffx_g_Vif0ResetPacket[2] PAL_DATA("vif0_reset") = {
+    U128(0500000000000000, 2000000001000404),
+    U128(0000000000000000, 0000000004000000)
+};
+#endif
