@@ -1,5 +1,8 @@
 # PAL initialized data pilot
 
+This page records the pilot at `73e82f2c4`. See [the next 83 objects](PAL_C_DATA_8B.md)
+for the subsequent changes and [the inventory](pal_c_data.tsv) for current placements.
+
 The Opus interpreter in [opus_294CD8.c](../src/game/op/opus_294CD8.c)
 indexes two adjacent tables. Both now come from this translation unit
 in the normal and shifted PAL links. The pilot moves **1,072 bytes**.

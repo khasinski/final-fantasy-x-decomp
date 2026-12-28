@@ -117,6 +117,12 @@ That estimate omits 200 bytes before the first symbol, includes padding
 in the preceding span and cannot establish individual object sizes.
 The packed section has 2,057,785 zero bytes and 467,811 nonzero bytes.
 
+After building the ten EE images, run `python3 -B -m tools.pal_data_report`
+to reproduce [the object inventory](pal_c_data.tsv) for `config/c_data.tsv`.
+It checks section sizes and pointer sites, then traces writes in each
+regional recipe. [The PAL data report](PAL_C_DATA_8B.md) explains the
+columns, the linker fill and the differences from the pilot.
+
 For other targets, `target_image` records each write in packing order. A later
 initializer replaces the provenance of the underlying copied range.
 `source` includes linked data and explicit initializers from code or release
