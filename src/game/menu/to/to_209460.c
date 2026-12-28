@@ -1485,3 +1485,8 @@ R4Frame g_TOMessageWindowFrameTable[12] PAL_DATA("message_frame") = {
 s32 g_TOSwapEnvLanguage PAL_DATA("swap_lang") = 0x12;
 s32 g_TOSwapEnvMenuLanguage PAL_DATA("swap_menu_lang") = 0x12;
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TOInit writes the two-byte name separator and its terminator. */
+u8 g_TONameSeparatorMacro[3] PAL_DATA("menu_name_sep") = { 0 };
+#endif

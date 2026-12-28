@@ -221,6 +221,7 @@ game/menu/to/to_209460	.data.message_frame	0x323848	0x60
 game/menu/to/to_209460	.data.swap_lang	0x3238ac	0x4
 game/menu/to/to_209460	.data.swap_menu_lang	0x3238c0	0x4
 game/menu/to/to_20C188	.data.menu_pad	0x3238d0	0x40	D_003238D0=0x0	g_TOMenuPadHold=0x12	g_TOMenuPadTrigger=0x14	g_TOMenuPadRepeat=0x16	g_TOMenuPadHold2=0x18	g_TOMenuPadTrigger2=0x1a	g_TOMenuPadRepeat2=0x1c
+game/menu/to/to_209460	.data.menu_name_sep	0x323910	0x3	D_00323910=0x0
 game/menu/to/to_207F50	.data.menu_text_item	0x323918	0x14
 game/menu/to/to_207F50	.data.menu_glyph	0x323930	0x20
 game/menu/menu_20E248	.data.ascii_codes	0x3248c0	0xb6	D_003248C1=1
