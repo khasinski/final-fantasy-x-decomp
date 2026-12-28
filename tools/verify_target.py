@@ -106,14 +106,7 @@ def compile_unit(unit, obj, defines, key=None):
 
 
 def unit_defines(key, layout, unit):
-    defines = ["FFX_TARGET_" + key.upper().replace("-", "_"), *layout.get("defines", [])]
-    if unit == "game/main/sg_10DE98":
-        # The pinned-register stores in Sg_MFIFOInitState use split address
-        # constants. Other routines supply both data symbols via relocations.
-        defines.extend(f"FFX_ADDR_{name}={layout['symbols'][name]}"
-                       for name in ("g_SgMfifoSide", "g_SgMfifoFullWaits")
-                       if name in layout.get("symbols", {}))
-    return defines
+    return ["FFX_TARGET_" + key.upper().replace("-", "_"), *layout.get("defines", [])]
 
 
 def compile_units(key, layout, work, units):

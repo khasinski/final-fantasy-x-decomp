@@ -9,39 +9,19 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/atel_actor_table.h"
 
-/* The PAL build uses fixed addresses. The other link maps supply the same
- * symbols used by the MFIFO accessors. The store immediate is signed. */
-#ifndef FFX_ADDR_g_SgMfifoSide
-#define FFX_ADDR_g_SgMfifoSide 0x57EB30
-#endif
-#ifndef FFX_ADDR_g_SgMfifoFullWaits
-#define FFX_ADDR_g_SgMfifoFullWaits 0x57EB3C
-#endif
-#define MFIFO_HI(addr) (((addr) + 0x8000) & 0xFFFF0000)
-#define MFIFO_LO(addr) ((s16)(addr))
-
-/* DEBT(FAKE): ee-gcc 2.9 schedules g_SgMfifoBase=a before g_SgMfifoBusyWaits=0 and lui v0,0x7000 before g_SgMfifoSide=0 when g_SgMfifoSide is non-volatile. */
 s32 Sg_MFIFOInitState(s32 a) {
+    g_SgMfifoBusyWaits = 0;
 #if defined(_R5900) || defined(__R5900__)
-    /* DEBT(REG): retain the g_SgMfifoSide base in a2 across the g_SgMfifoBase store; natural form 9 */
-    register s32 hi2 __asm__("$6") = MFIFO_HI(FFX_ADDR_g_SgMfifoSide);
-    /* DEBT(REG): g_SgMfifoFullWaits clear uses a separate base in a1; natural form 9 */
-    register s32 hi5 __asm__("$5");
-    g_SgMfifoBusyWaits = 0;
-    /* DEBT(ORDER): keep g_SgMfifoBusyWaits=0 ahead of g_SgMfifoBase=a and hi2 live in a2; natural form 9 */
-    __asm__("" : "+r"(a) : "r"(hi2) : "memory");
+    /* DEBT(ORDER): prepare the side address before storing the ring base. */
+    __asm__("" : "+r"(a) : "m"(g_SgMfifoSide) : "memory");
+#endif
     g_SgMfifoBase = a;
-    hi5 = MFIFO_HI(FFX_ADDR_g_SgMfifoFullWaits);
-    /* DEBT(FAKE): prevent folding hi5 into hi2; natural form 9 */
-    __asm__("" : : "r"(hi5));
-    *(s32 *)(uptr)(hi2 + MFIFO_LO(FFX_ADDR_g_SgMfifoSide)) = 0;
-    *(s32 *)(uptr)(hi5 + MFIFO_LO(FFX_ADDR_g_SgMfifoFullWaits)) = 0;
-#else
-    g_SgMfifoBusyWaits = 0;
-    g_SgMfifoBase = a;
+#if defined(_R5900) || defined(__R5900__)
+    /* DEBT(ORDER): keep the final store in the return delay slot. */
+    __asm__("" : : "m"(g_SgMfifoFullWaits) : "memory");
+#endif
     g_SgMfifoSide = 0;
     g_SgMfifoFullWaits = 0;
-#endif
     return 0x70000000;
 }
 
