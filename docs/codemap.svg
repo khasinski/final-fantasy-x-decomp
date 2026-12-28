@@ -4686,7 +4686,7 @@
 <rect x="485.59" y="593" width="2.16" height="13" fill="#22c55e"><title>PcQueueModuleReadStub (+2 more) | sqs | 0x255980 (136 B) | C</title></rect>
 <rect x="487.75" y="593" width="18.73" height="13" fill="#475569"><title>sa_meth01dec (+2 more) | sqs | 0x255A08 (1,180 B) | POLICY | src/game/sqs/sqs_255A08.c</title></rect>
 <rect x="506.48" y="593" width="7.93" height="13" fill="#475569"><title>sa_meth01dec_split_check_end (+2 more) | sqs | 0x255EA4 (500 B) | POLICY | src/game/sqs/sqs_255EA4.c</title></rect>
-<rect x="514.41" y="593" width="0.80" height="13" fill="#22c55e"><title>abmap_spline_get_near_point | abm | 0x256098 (28 B) | C | src/game/abm/abmap_256098.c</title></rect>
+<rect x="514.41" y="593" width="0.80" height="13" fill="#22c55e"><title>abmap_spline_get_near_point | abm | 0x256098 (28 B) | C | src/game/abm/abmap_2d.c</title></rect>
 <rect x="514.92" y="593" width="4.63" height="13" fill="#22c55e"><title>func_002560B8 (+3 more) | abm | 0x2560B8 (292 B) | C</title></rect>
 <rect x="519.62" y="593" width="2.35" height="13" fill="#22c55e"><title>abmap_run_effect_part | abm | 0x2561E0 (148 B) | C</title></rect>
 <rect x="522.03" y="593" width="6.28" height="13" fill="#22c55e"><title>func_00256278 (+2 more) | abm | 0x256278 (396 B) | C</title></rect>
@@ -4721,7 +4721,7 @@
 <rect x="632.86" y="593" width="1.33" height="13" fill="#22c55e"><title>abmap_read_current_node_param | abm | 0x257DC0 (84 B) | C</title></rect>
 <rect x="634.26" y="593" width="10.47" height="13" fill="#22c55e"><title>abmap_get_item_sphere_param (+4 more) | abm | 0x257E18 (660 B) | C</title></rect>
 <rect x="644.79" y="593" width="2.22" height="13" fill="#22c55e"><title>AbmapItemApplyAt | abm | 0x2580B0 (140 B) | C</title></rect>
-<rect x="647.08" y="593" width="3.62" height="13" fill="#22c55e"><title>abmap_find_link (+1 more) | abm | 0x258140 (228 B) | C | src/game/abm/ei_258140.c</title></rect>
+<rect x="647.08" y="593" width="3.62" height="13" fill="#22c55e"><title>abmap_find_link (+1 more) | abm | 0x258140 (228 B) | C | src/game/abm/abmap_data.c</title></rect>
 <rect x="650.76" y="593" width="1.21" height="13" fill="#22c55e"><title>abmap_set_link_flags | abm | 0x258228 (76 B) | C</title></rect>
 <rect x="652.03" y="593" width="14.66" height="13" fill="#22c55e"><title>AbmapFlagConnectedLinks (+5 more) | abm | 0x258278 (924 B) | C</title></rect>
 <rect x="666.76" y="593" width="1.97" height="13" fill="#22c55e"><title>AbmapCalcMoveCosts | abm | 0x258618 (124 B) | C</title></rect>
@@ -4744,7 +4744,7 @@
 <rect x="801.20" y="593" width="11.87" height="13" fill="#22c55e"><title>LoadSaveAbmap (+1 more) | abm | 0x25A730 (748 B) | C</title></rect>
 <rect x="813.13" y="593" width="16.57" height="13" fill="#22c55e"><title>AbmapSetKindSizes (+2 more) | abm | 0x25AA20 (1,044 B) | C</title></rect>
 <rect x="829.76" y="593" width="1.90" height="13" fill="#22c55e"><title>abmap_init_ppp (+1 more) | abm | 0x25AE38 (120 B) | C</title></rect>
-<rect x="831.67" y="593" width="4.76" height="13" fill="#22c55e"><title>abmap_menu_init (+3 more) | abm | 0x25AEB0 (300 B) | C | src/game/abm/abm_25AEB0.c</title></rect>
+<rect x="831.67" y="593" width="4.76" height="13" fill="#22c55e"><title>abmap_menu_init (+3 more) | abm | 0x25AEB0 (300 B) | C | src/game/abm/abmap_draw.c</title></rect>
 <rect x="836.49" y="593" width="0.80" height="13" fill="#22c55e"><title>abmap_menu_get_selected_entry | abm | 0x25AFE0 (44 B) | C</title></rect>
 <rect x="837.25" y="593" width="0.95" height="13" fill="#22c55e"><title>abmap_menu_activate_window | abm | 0x25B010 (60 B) | C</title></rect>
 <rect x="838.27" y="593" width="2.86" height="13" fill="#22c55e"><title>addMenuPrim | abm | 0x25B050 (180 B) | C</title></rect>
@@ -4765,7 +4765,7 @@
 <rect x="151.83" y="608" width="1.97" height="13" fill="#22c55e"><title>abmap_push_zbuf_packet | abm | 0x260758 (124 B) | C</title></rect>
 <rect x="153.87" y="608" width="5.40" height="13" fill="#22c55e"><title>AbmapDrawGridTexture | abm | 0x2607D8 (340 B) | C</title></rect>
 <rect x="159.32" y="608" width="5.01" height="13" fill="#22c55e"><title>abmap_draw_fade_overlay (+1 more) | abm | 0x260930 (316 B) | C</title></rect>
-<rect x="164.40" y="608" width="3.87" height="13" fill="#22c55e"><title>AbmapRunPart | abm | 0x260A70 (244 B) | C | src/game/abm/ei_260A70.c</title></rect>
+<rect x="164.40" y="608" width="3.87" height="13" fill="#22c55e"><title>AbmapRunPart | abm | 0x260A70 (244 B) | C | src/game/abm/abmap_main.c</title></rect>
 <rect x="168.34" y="608" width="7.68" height="13" fill="#22c55e"><title>AbmapZoomScale (+1 more) | abm | 0x260B68 (484 B) | C</title></rect>
 <rect x="176.08" y="608" width="8.32" height="13" fill="#22c55e"><title>abmap_get_tilt_angle (+1 more) | abm | 0x260D50 (524 B) | C</title></rect>
 <rect x="184.46" y="608" width="7.30" height="13" fill="#22c55e"><title>abmap_sync_cursor_position (+1 more) | abm | 0x260F60 (460 B) | C</title></rect>
@@ -4810,12 +4810,12 @@
 <rect x="508.32" y="608" width="0.80" height="13" fill="#22c55e"><title>AbmapGetBuildDateStr | abm | 0x265F18 (12 B) | C</title></rect>
 <rect x="508.57" y="608" width="0.83" height="13" fill="#22c55e"><title>NkzGetMonsterListNum (+2 more) | abm | 0x265F28 (52 B) | C</title></rect>
 <rect x="509.46" y="608" width="0.80" height="13" fill="#22c55e"><title>NkzGetTidusLimitTime | abm | 0x265F60 (24 B) | C</title></rect>
-<rect x="509.84" y="608" width="21.77" height="13" fill="#22c55e"><title>NkzGetTidusLimitCursorSpeed (+4 more) | abm | 0x265F78 (1,372 B) | C | src/game/abm/abm_265F78.c</title></rect>
+<rect x="509.84" y="608" width="21.77" height="13" fill="#22c55e"><title>NkzGetTidusLimitCursorSpeed (+4 more) | abm | 0x265F78 (1,372 B) | C | src/game/abm/nkz_balance.c</title></rect>
 <rect x="531.68" y="608" width="2.86" height="13" fill="#22c55e"><title>AbmapScaledLevelValue | abm | 0x2664D8 (180 B) | C</title></rect>
 <rect x="534.60" y="608" width="16.19" height="13" fill="#22c55e"><title>abmap_special_sphere_select_check (+1 more) | abm | 0x266590 (1,020 B) | C</title></rect>
 <rect x="550.85" y="608" width="1.33" height="13" fill="#22c55e"><title>NkzAeonGainHp | abm | 0x266990 (84 B) | C</title></rect>
 <rect x="552.24" y="608" width="1.52" height="13" fill="#22c55e"><title>NkzAeonGainMp | abm | 0x2669E8 (96 B) | C</title></rect>
-<rect x="553.77" y="608" width="1.71" height="13" fill="#22c55e"><title>NkzAeonGainStr | particle | 0x266A48 (108 B) | C | src/game/particle/particle_266A48.c</title></rect>
+<rect x="553.77" y="608" width="1.71" height="13" fill="#22c55e"><title>NkzAeonGainStr | particle | 0x266A48 (108 B) | C | src/game/abm/nkz_balance_stats.c</title></rect>
 <rect x="555.54" y="608" width="1.71" height="13" fill="#22c55e"><title>NkzAeonGainDef | particle | 0x266AB8 (108 B) | C</title></rect>
 <rect x="557.32" y="608" width="1.71" height="13" fill="#22c55e"><title>NkzAeonGainMag | particle | 0x266B28 (108 B) | C</title></rect>
 <rect x="559.10" y="608" width="1.71" height="13" fill="#22c55e"><title>NkzAeonGainMDef | particle | 0x266B98 (108 B) | C</title></rect>

@@ -301,12 +301,12 @@ SECTIONS
         build/src/game/sqs/read_debug.c.o(.text)
         build/src/game/sqs/sqs_255A08.c.o(.text)
         build/src/game/sqs/sqs_255EA4.c.o(.text)
-        build/src/game/abm/abmap_256098.c.o(.text)
-        build/src/game/abm/ei_258140.c.o(.text)
-        build/src/game/abm/abm_25AEB0.c.o(.text)
-        build/src/game/abm/ei_260A70.c.o(.text)
-        build/src/game/abm/abm_265F78.c.o(.text)
-        build/src/game/particle/particle_266A48.c.o(.text)
+        build/src/game/abm/abmap_2d.c.o(.text)
+        build/src/game/abm/abmap_data.c.o(.text)
+        build/src/game/abm/abmap_draw.c.o(.text)
+        build/src/game/abm/abmap_main.c.o(.text)
+        build/src/game/abm/nkz_balance.c.o(.text)
+        build/src/game/abm/nkz_balance_stats.c.o(.text)
         build/src/game/particle/eiProg/ppp_266F10.c.o(.text)
         build/src/game/particle/eiProg/ppp_268680.c.o(.text)
         build/src/game/particle/eiProg/ppp_26A9A8.c.o(.text)
@@ -2436,204 +2436,204 @@ SECTIONS
         . = 0x3271bc - 0x300500;
         build/build/cut/data.data_003271BC.s.o(.data)
         . = 0x3271c0 - 0x300500;
-        build/src/game/abm/ei_258140.c.o(.data.ppp_abm)
-        ASSERT(. == ADDR(.data) + 0x271c0, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.ppp_abm)");
+        build/src/game/abm/abmap_data.c.o(.data.ppp_abm)
+        ASSERT(. == ADDR(.data) + 0x271c0, "Wrong size: build/src/game/abm/abmap_data.c.o(.data.ppp_abm)");
         . = 0x3276c0 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.map_textures)
-        ASSERT(. == ADDR(.data) + 0x271e0, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.map_textures)");
+        build/src/game/abm/abmap_draw.c.o(.data.map_textures)
+        ASSERT(. == ADDR(.data) + 0x271e0, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.map_textures)");
         . = 0x3276e0 - 0x300500;
-        build/src/game/abm/ei_258140.c.o(.data.icons_primary)
-        ASSERT(. == ADDR(.data) + 0x2722c, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.icons_primary)");
+        build/src/game/abm/abmap_data.c.o(.data.icons_primary)
+        ASSERT(. == ADDR(.data) + 0x2722c, "Wrong size: build/src/game/abm/abmap_data.c.o(.data.icons_primary)");
         . = 0x32772c - 0x300500;
         build/build/cut/data.data_0032772C.s.o(.data)
         . = 0x327730 - 0x300500;
-        build/src/game/abm/ei_258140.c.o(.data.icons_secondary)
-        ASSERT(. == ADDR(.data) + 0x2727c, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.icons_secondary)");
+        build/src/game/abm/abmap_data.c.o(.data.icons_secondary)
+        ASSERT(. == ADDR(.data) + 0x2727c, "Wrong size: build/src/game/abm/abmap_data.c.o(.data.icons_secondary)");
         . = 0x32777c - 0x300500;
         build/build/cut/data.data_0032777C.s.o(.data)
         . = 0x327780 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.grid_textures)
-        ASSERT(. == ADDR(.data) + 0x27284, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.grid_textures)");
+        build/src/game/abm/abmap_draw.c.o(.data.grid_textures)
+        ASSERT(. == ADDR(.data) + 0x27284, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.grid_textures)");
         . = 0x327784 - 0x300500;
         build/build/cut/data.data_00327784.s.o(.data)
         . = 0x327790 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.player_lights)
-        ASSERT(. == ADDR(.data) + 0x27300, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.player_lights)");
+        build/src/game/abm/abmap_main.c.o(.data.player_lights)
+        ASSERT(. == ADDR(.data) + 0x27300, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.player_lights)");
         . = 0x327800 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.cursor_colors)
-        ASSERT(. == ADDR(.data) + 0x2731c, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.cursor_colors)");
+        build/src/game/abm/abmap_draw.c.o(.data.cursor_colors)
+        ASSERT(. == ADDR(.data) + 0x2731c, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.cursor_colors)");
         . = 0x32781c - 0x300500;
         build/build/cut/data.data_0032781C.s.o(.data)
         . = 0x327820 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.link_colors)
-        ASSERT(. == ADDR(.data) + 0x273ac, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.link_colors)");
+        build/src/game/abm/abmap_draw.c.o(.data.link_colors)
+        ASSERT(. == ADDR(.data) + 0x273ac, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.link_colors)");
         . = 0x3278ac - 0x300500;
         build/build/cut/data.data_003278AC.s.o(.data)
         . = 0x3278b0 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.marker_lit)
-        ASSERT(. == ADDR(.data) + 0x273cc, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.marker_lit)");
+        build/src/game/abm/abmap_draw.c.o(.data.marker_lit)
+        ASSERT(. == ADDR(.data) + 0x273cc, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.marker_lit)");
         . = 0x3278cc - 0x300500;
         build/build/cut/data.data_003278CC.s.o(.data)
         . = 0x3278d0 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.marker_unlit)
-        ASSERT(. == ADDR(.data) + 0x273ec, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.marker_unlit)");
+        build/src/game/abm/abmap_draw.c.o(.data.marker_unlit)
+        ASSERT(. == ADDR(.data) + 0x273ec, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.marker_unlit)");
         . = 0x3278ec - 0x300500;
         build/build/cut/data.data_003278EC.s.o(.data)
         . = 0x3278f0 - 0x300500;
-        build/src/game/abm/abm_25AEB0.c.o(.data.chr_ring_colors)
-        ASSERT(. == ADDR(.data) + 0x27410, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.chr_ring_colors)");
+        build/src/game/abm/abmap_draw.c.o(.data.chr_ring_colors)
+        ASSERT(. == ADDR(.data) + 0x27410, "Wrong size: build/src/game/abm/abmap_draw.c.o(.data.chr_ring_colors)");
         . = 0x327910 - 0x300500;
         build/build/cut/data.data_00327910.s.o(.data)
         . = 0x327920 - 0x300500;
-        build/src/game/abm/ei_258140.c.o(.data.node_size_indices)
-        ASSERT(. == ADDR(.data) + 0x27428, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.node_size_indices)");
+        build/src/game/abm/abmap_data.c.o(.data.node_size_indices)
+        ASSERT(. == ADDR(.data) + 0x27428, "Wrong size: build/src/game/abm/abmap_data.c.o(.data.node_size_indices)");
         . = 0x327928 - 0x300500;
         build/build/cut/data.data_00327928.s.o(.data)
         . = 0x36e230 - 0x300500;
         build/src/game/atel/atel_14D940.c.o(.data.capture_groups)
         ASSERT(. == ADDR(.data) + 0x6e188, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.capture_groups)");
         . = 0x36e688 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.auron_times)
-        ASSERT(. == ADDR(.data) + 0x6e198, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.auron_times)");
+        build/src/game/abm/abmap_main.c.o(.data.auron_times)
+        ASSERT(. == ADDR(.data) + 0x6e198, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.auron_times)");
         . = 0x36e698 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.auron_buttons)
-        ASSERT(. == ADDR(.data) + 0x6e218, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.auron_buttons)");
+        build/src/game/abm/abmap_main.c.o(.data.auron_buttons)
+        ASSERT(. == ADDR(.data) + 0x6e218, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.auron_buttons)");
         . = 0x36e718 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.tidus_times)
-        ASSERT(. == ADDR(.data) + 0x6e228, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.tidus_times)");
+        build/src/game/abm/abmap_main.c.o(.data.tidus_times)
+        ASSERT(. == ADDR(.data) + 0x6e228, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.tidus_times)");
         . = 0x36e728 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.start_pos0)
-        ASSERT(. == ADDR(.data) + 0x6e236, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_pos0)");
+        build/src/game/abm/abmap_main.c.o(.data.start_pos0)
+        ASSERT(. == ADDR(.data) + 0x6e236, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.start_pos0)");
         . = 0x36e736 - 0x300500;
         build/build/cut/data.data_0036E736.s.o(.data)
         . = 0x36e738 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.start_pos1)
-        ASSERT(. == ADDR(.data) + 0x6e246, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_pos1)");
+        build/src/game/abm/abmap_main.c.o(.data.start_pos1)
+        ASSERT(. == ADDR(.data) + 0x6e246, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.start_pos1)");
         . = 0x36e746 - 0x300500;
         build/build/cut/data.data_0036E746.s.o(.data)
         . = 0x36e748 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.start_pos2)
-        ASSERT(. == ADDR(.data) + 0x6e256, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_pos2)");
+        build/src/game/abm/abmap_main.c.o(.data.start_pos2)
+        ASSERT(. == ADDR(.data) + 0x6e256, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.start_pos2)");
         . = 0x36e756 - 0x300500;
         build/build/cut/data.data_0036E756.s.o(.data)
         . = 0x36e758 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_0)
-        ASSERT(. == ADDR(.data) + 0x6e25a, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_0)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_0)
+        ASSERT(. == ADDR(.data) + 0x6e25a, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_0)");
         . = 0x36e75a - 0x300500;
         build/build/cut/data.data_0036E75A.s.o(.data)
         . = 0x36e760 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_1)
-        ASSERT(. == ADDR(.data) + 0x6e266, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_1)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_1)
+        ASSERT(. == ADDR(.data) + 0x6e266, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_1)");
         . = 0x36e766 - 0x300500;
         build/build/cut/data.data_0036E766.s.o(.data)
         . = 0x36e768 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_2)
-        ASSERT(. == ADDR(.data) + 0x6e26c, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_2)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_2)
+        ASSERT(. == ADDR(.data) + 0x6e26c, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_2)");
         . = 0x36e76c - 0x300500;
         build/build/cut/data.data_0036E76C.s.o(.data)
         . = 0x36e770 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_3)
-        ASSERT(. == ADDR(.data) + 0x6e274, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_3)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_3)
+        ASSERT(. == ADDR(.data) + 0x6e274, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_3)");
         . = 0x36e774 - 0x300500;
         build/build/cut/data.data_0036E774.s.o(.data)
         . = 0x36e778 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_4)
-        ASSERT(. == ADDR(.data) + 0x6e27c, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_4)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_4)
+        ASSERT(. == ADDR(.data) + 0x6e27c, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_4)");
         . = 0x36e77c - 0x300500;
         build/build/cut/data.data_0036E77C.s.o(.data)
         . = 0x36e780 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_5)
-        ASSERT(. == ADDR(.data) + 0x6e28a, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_5)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_5)
+        ASSERT(. == ADDR(.data) + 0x6e28a, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_5)");
         . = 0x36e78a - 0x300500;
         build/build/cut/data.data_0036E78A.s.o(.data)
         . = 0x36e790 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes0_6)
-        ASSERT(. == ADDR(.data) + 0x6e296, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes0_6)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes0_6)
+        ASSERT(. == ADDR(.data) + 0x6e296, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes0_6)");
         . = 0x36e796 - 0x300500;
         build/build/cut/data.data_0036E796.s.o(.data)
         . = 0x36e798 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.start_nodes0)
-        ASSERT(. == ADDR(.data) + 0x6e2b4, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes0)");
+        build/src/game/abm/abmap_main.c.o(.data.start_nodes0)
+        ASSERT(. == ADDR(.data) + 0x6e2b4, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.start_nodes0)");
         . = 0x36e7b4 - 0x300500;
         build/build/cut/data.data_0036E7B4.s.o(.data)
         . = 0x36e7b8 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_0)
-        ASSERT(. == ADDR(.data) + 0x6e2ba, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_0)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_0)
+        ASSERT(. == ADDR(.data) + 0x6e2ba, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_0)");
         . = 0x36e7ba - 0x300500;
         build/build/cut/data.data_0036E7BA.s.o(.data)
         . = 0x36e7c0 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_1)
-        ASSERT(. == ADDR(.data) + 0x6e2c6, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_1)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_1)
+        ASSERT(. == ADDR(.data) + 0x6e2c6, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_1)");
         . = 0x36e7c6 - 0x300500;
         build/build/cut/data.data_0036E7C6.s.o(.data)
         . = 0x36e7c8 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_2)
-        ASSERT(. == ADDR(.data) + 0x6e2cc, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_2)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_2)
+        ASSERT(. == ADDR(.data) + 0x6e2cc, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_2)");
         . = 0x36e7cc - 0x300500;
         build/build/cut/data.data_0036E7CC.s.o(.data)
         . = 0x36e7d0 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_3)
-        ASSERT(. == ADDR(.data) + 0x6e2d4, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_3)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_3)
+        ASSERT(. == ADDR(.data) + 0x6e2d4, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_3)");
         . = 0x36e7d4 - 0x300500;
         build/build/cut/data.data_0036E7D4.s.o(.data)
         . = 0x36e7d8 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_4)
-        ASSERT(. == ADDR(.data) + 0x6e2dc, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_4)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_4)
+        ASSERT(. == ADDR(.data) + 0x6e2dc, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_4)");
         . = 0x36e7dc - 0x300500;
         build/build/cut/data.data_0036E7DC.s.o(.data)
         . = 0x36e7e0 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_5)
-        ASSERT(. == ADDR(.data) + 0x6e2ea, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_5)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_5)
+        ASSERT(. == ADDR(.data) + 0x6e2ea, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_5)");
         . = 0x36e7ea - 0x300500;
         build/build/cut/data.data_0036E7EA.s.o(.data)
         . = 0x36e7f0 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes1_6)
-        ASSERT(. == ADDR(.data) + 0x6e2f6, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes1_6)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes1_6)
+        ASSERT(. == ADDR(.data) + 0x6e2f6, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes1_6)");
         . = 0x36e7f6 - 0x300500;
         build/build/cut/data.data_0036E7F6.s.o(.data)
         . = 0x36e7f8 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.start_nodes1)
-        ASSERT(. == ADDR(.data) + 0x6e314, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes1)");
+        build/src/game/abm/abmap_main.c.o(.data.start_nodes1)
+        ASSERT(. == ADDR(.data) + 0x6e314, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.start_nodes1)");
         . = 0x36e814 - 0x300500;
         build/build/cut/data.data_0036E814.s.o(.data)
         . = 0x36e818 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_0)
-        ASSERT(. == ADDR(.data) + 0x6e31a, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_0)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_0)
+        ASSERT(. == ADDR(.data) + 0x6e31a, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_0)");
         . = 0x36e81a - 0x300500;
         build/build/cut/data.data_0036E81A.s.o(.data)
         . = 0x36e820 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_1)
-        ASSERT(. == ADDR(.data) + 0x6e326, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_1)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_1)
+        ASSERT(. == ADDR(.data) + 0x6e326, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_1)");
         . = 0x36e826 - 0x300500;
         build/build/cut/data.data_0036E826.s.o(.data)
         . = 0x36e828 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_2)
-        ASSERT(. == ADDR(.data) + 0x6e32c, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_2)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_2)
+        ASSERT(. == ADDR(.data) + 0x6e32c, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_2)");
         . = 0x36e82c - 0x300500;
         build/build/cut/data.data_0036E82C.s.o(.data)
         . = 0x36e830 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_3)
-        ASSERT(. == ADDR(.data) + 0x6e334, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_3)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_3)
+        ASSERT(. == ADDR(.data) + 0x6e334, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_3)");
         . = 0x36e834 - 0x300500;
         build/build/cut/data.data_0036E834.s.o(.data)
         . = 0x36e838 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_4)
-        ASSERT(. == ADDR(.data) + 0x6e33c, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_4)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_4)
+        ASSERT(. == ADDR(.data) + 0x6e33c, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_4)");
         . = 0x36e83c - 0x300500;
         build/build/cut/data.data_0036E83C.s.o(.data)
         . = 0x36e840 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_5)
-        ASSERT(. == ADDR(.data) + 0x6e34a, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_5)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_5)
+        ASSERT(. == ADDR(.data) + 0x6e34a, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_5)");
         . = 0x36e84a - 0x300500;
         build/build/cut/data.data_0036E84A.s.o(.data)
         . = 0x36e850 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.nodes2_6)
-        ASSERT(. == ADDR(.data) + 0x6e356, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.nodes2_6)");
+        build/src/game/abm/abmap_main.c.o(.data.nodes2_6)
+        ASSERT(. == ADDR(.data) + 0x6e356, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.nodes2_6)");
         . = 0x36e856 - 0x300500;
         build/build/cut/data.data_0036E856.s.o(.data)
         . = 0x36e858 - 0x300500;
-        build/src/game/abm/ei_260A70.c.o(.data.start_nodes2)
-        ASSERT(. == ADDR(.data) + 0x6e374, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes2)");
+        build/src/game/abm/abmap_main.c.o(.data.start_nodes2)
+        ASSERT(. == ADDR(.data) + 0x6e374, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.start_nodes2)");
         . = 0x36e874 - 0x300500;
         build/build/cut/data.data_0036E874.s.o(.data)
         . = 0x36e878 - 0x300500;
@@ -4062,49 +4062,49 @@ SECTIONS
         . = 0x573670 - 0x568f00;
         build/asm/data/rodata/piece_00573670.s.o(.rodata)
         . = 0x573a10 - 0x568f00;
-        build/src/game/abm/abm_25AEB0.c.o(.rodata.cjt0)
+        build/src/game/abm/abmap_draw.c.o(.rodata.cjt0)
         . = 0x573a24 - 0x568f00;
         build/asm/data/rodata/piece_00573A24.s.o(.rodata)
         . = 0x573a28 - 0x568f00;
         D_00573A28 = . + 0x0;
         D_00573A30 = . + 0x8;
-        build/src/game/abm/ei_260A70.c.o(.rodata)
+        build/src/game/abm/abmap_main.c.o(.rodata)
         . = 0x573a40 - 0x568f00;
-        build/src/game/abm/ei_260A70.c.o(.rodata.cjt0)
+        build/src/game/abm/abmap_main.c.o(.rodata.cjt0)
         . = 0x573a60 - 0x568f00;
-        build/src/game/abm/ei_260A70.c.o(.rodata.cjt1)
+        build/src/game/abm/abmap_main.c.o(.rodata.cjt1)
         . = 0x573a90 - 0x568f00;
         build/asm/data/rodata/piece_00573A90.s.o(.rodata)
         . = 0x573ad0 - 0x568f00;
-        build/src/game/abm/abm_265F78.c.o(.rodata.cjt0)
+        build/src/game/abm/nkz_balance.c.o(.rodata.cjt0)
         . = 0x573b20 - 0x568f00;
         build/asm/data/rodata/piece_00573B20.s.o(.rodata)
         . = 0x573cc0 - 0x568f00;
-        build/src/game/abm/abm_265F78.c.o(.rodata.cjt1)
+        build/src/game/abm/nkz_balance.c.o(.rodata.cjt1)
         . = 0x573d10 - 0x568f00;
         build/asm/data/rodata/piece_00573D10.s.o(.rodata)
         . = 0x573d30 - 0x568f00;
-        build/src/game/abm/abm_265F78.c.o(.rodata.cjt2)
+        build/src/game/abm/nkz_balance.c.o(.rodata.cjt2)
         . = 0x573d90 - 0x568f00;
-        build/src/game/abm/abm_265F78.c.o(.rodata.cjt3)
+        build/src/game/abm/nkz_balance.c.o(.rodata.cjt3)
         . = 0x573df0 - 0x568f00;
         build/asm/data/rodata/piece_00573DF0.s.o(.rodata)
         . = 0x573e10 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt0)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt0)
         . = 0x573e40 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt1)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt1)
         . = 0x573e70 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt2)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt2)
         . = 0x573ea0 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt3)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt3)
         . = 0x573ed0 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt4)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt4)
         . = 0x573f00 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt5)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt5)
         . = 0x573f30 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt6)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt6)
         . = 0x573f60 - 0x568f00;
-        build/src/game/particle/particle_266A48.c.o(.rodata.cjt7)
+        build/src/game/abm/nkz_balance_stats.c.o(.rodata.cjt7)
         . = 0x573f88 - 0x568f00;
         build/asm/data/rodata/piece_00573F88.s.o(.rodata)
         . = 0x574020 - 0x568f00;

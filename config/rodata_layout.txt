@@ -359,27 +359,27 @@ jtbl jtbl_00573510 game/menu/tk/tk_item 0x573510
 piece piece_005735F8 0x5735f8
 jtbl jtbl_00573620 game/menu/tk/tk_item 0x573620
 piece piece_00573670 0x573670
-jtbl jtbl_00573A10 game/abm/abm_25AEB0 0x573a10
+jtbl jtbl_00573A10 game/abm/abmap_draw 0x573a10
 piece piece_00573A24 0x573a24
 piece piece_00573A28 0x573a28
-jtbl jtbl_00573A40 game/abm/ei_260A70 0x573a40
-jtbl jtbl_00573A60 game/abm/ei_260A70 0x573a60
+jtbl jtbl_00573A40 game/abm/abmap_main 0x573a40
+jtbl jtbl_00573A60 game/abm/abmap_main 0x573a60
 piece piece_00573A90 0x573a90
-jtbl jtbl_00573AD0 game/abm/abm_265F78 0x573ad0
+jtbl jtbl_00573AD0 game/abm/nkz_balance 0x573ad0
 piece piece_00573B20 0x573b20
-jtbl jtbl_00573CC0 game/abm/abm_265F78 0x573cc0
+jtbl jtbl_00573CC0 game/abm/nkz_balance 0x573cc0
 piece piece_00573D10 0x573d10
-jtbl jtbl_00573D30 game/abm/abm_265F78 0x573d30
-jtbl jtbl_00573D90 game/abm/abm_265F78 0x573d90
+jtbl jtbl_00573D30 game/abm/nkz_balance 0x573d30
+jtbl jtbl_00573D90 game/abm/nkz_balance 0x573d90
 piece piece_00573DF0 0x573df0
-jtbl jtbl_00573E10 game/particle/particle_266A48 0x573e10
-jtbl jtbl_00573E40 game/particle/particle_266A48 0x573e40
-jtbl jtbl_00573E70 game/particle/particle_266A48 0x573e70
-jtbl jtbl_00573EA0 game/particle/particle_266A48 0x573ea0
-jtbl jtbl_00573ED0 game/particle/particle_266A48 0x573ed0
-jtbl jtbl_00573F00 game/particle/particle_266A48 0x573f00
-jtbl jtbl_00573F30 game/particle/particle_266A48 0x573f30
-jtbl jtbl_00573F60 game/particle/particle_266A48 0x573f60
+jtbl jtbl_00573E10 game/abm/nkz_balance_stats 0x573e10
+jtbl jtbl_00573E40 game/abm/nkz_balance_stats 0x573e40
+jtbl jtbl_00573E70 game/abm/nkz_balance_stats 0x573e70
+jtbl jtbl_00573EA0 game/abm/nkz_balance_stats 0x573ea0
+jtbl jtbl_00573ED0 game/abm/nkz_balance_stats 0x573ed0
+jtbl jtbl_00573F00 game/abm/nkz_balance_stats 0x573f00
+jtbl jtbl_00573F30 game/abm/nkz_balance_stats 0x573f30
+jtbl jtbl_00573F60 game/abm/nkz_balance_stats 0x573f60
 piece piece_00573F88 0x573f88
 jtbl jtbl_00574020 game/particle/eiProg/ppp_268680 0x574020
 piece piece_00574038 0x574038

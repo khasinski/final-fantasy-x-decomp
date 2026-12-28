@@ -639,7 +639,7 @@
       "start": "0x1688d0",
       "size": "0x980"
     },
-    "game/particle/particle_266A48": {
+    "game/abm/nkz_balance_stats": {
       "start": "0x25bc88",
       "size": "0x4c8",
       "jump_tables": [
@@ -1703,7 +1703,7 @@
       "start": "0x240270",
       "size": "0x2114"
     },
-    "game/abm/ei_258140": {
+    "game/abm/abmap_data": {
       "start": "0x24e010",
       "size": "0x2a98"
     },
@@ -1740,7 +1740,7 @@
         "0x544820"
       ]
     },
-    "game/abm/abm_265F78": {
+    "game/abm/nkz_balance": {
       "start": "0x25b180",
       "size": "0xb08",
       "jump_tables": [
@@ -1861,11 +1861,11 @@
       "start": "0x177388",
       "size": "0x260"
     },
-    "game/abm/abmap_256098": {
+    "game/abm/abmap_2d": {
       "start": "0x24bff8",
       "size": "0x2014"
     },
-    "game/abm/ei_260A70": {
+    "game/abm/abmap_main": {
       "start": "0x2562d8",
       "size": "0x4ea8",
       "rodata": "0x544c28",
@@ -1922,7 +1922,7 @@
       "start": "0x2883f0",
       "size": "0x1a08"
     },
-    "game/abm/abm_25AEB0": {
+    "game/abm/abmap_draw": {
       "start": "0x250aa8",
       "size": "0x582c",
       "jump_tables": [

@@ -1578,22 +1578,22 @@
       "start": "0x254b90",
       "size": "0xfd0"
     },
-    "game/abm/abmap_256098": {
+    "game/abm/abmap_2d": {
       "start": "0x2561f0",
       "size": "0x20a4"
     },
-    "game/abm/ei_258140": {
+    "game/abm/abmap_data": {
       "start": "0x258298",
       "size": "0x2d70"
     },
-    "game/abm/abm_25AEB0": {
+    "game/abm/abmap_draw": {
       "start": "0x25b008",
       "size": "0x5bbc",
       "jump_tables": [
         "0x575890"
       ]
     },
-    "game/abm/ei_260A70": {
+    "game/abm/abmap_main": {
       "start": "0x260bc8",
       "size": "0x5508",
       "rodata": "0x5758a8",
@@ -1602,7 +1602,7 @@
         "0x5758e0"
       ]
     },
-    "game/abm/abm_265F78": {
+    "game/abm/nkz_balance": {
       "start": "0x2660d0",
       "size": "0xad0",
       "jump_tables": [
@@ -1612,7 +1612,7 @@
         "0x575c10"
       ]
     },
-    "game/particle/particle_266A48": {
+    "game/abm/nkz_balance_stats": {
       "start": "0x266ba0",
       "size": "0x4c8",
       "jump_tables": [

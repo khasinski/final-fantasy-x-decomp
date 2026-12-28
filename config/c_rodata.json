@@ -130,7 +130,7 @@
       "D_00578BB8": 16
     }
   },
-  "game/abm/ei_260A70": {
+  "game/abm/abmap_main": {
     "piece": "piece_00573A28",
     "address": 5716520,
     "size": 16,
