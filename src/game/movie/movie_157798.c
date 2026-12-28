@@ -1366,3 +1366,26 @@ int Native_b001_MovieWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
 int MovieIsActive(void) {
     return g_MovieWorkBase != 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "../atel/native_table.h"
+
+AtelOperation g_AtelNativeTableId11[16] __attribute__((section(".data.atel11"))) = {
+    ATEL_WAIT_RESULT(Native_b000_MovieStart),
+    ATEL_WAIT_RESULT(Native_b001_MovieWait),
+    ATEL_INT(Native_b002_DebugPrint),
+    ATEL_INT(Native_b003_MovieGetFrame),
+    ATEL_WAIT_RESULT(Native_b004_MovieClose),
+    ATEL_INT(Native_b005_DebugPrint),
+    ATEL_INT(Native_b006_MovieSetDolby),
+    ATEL_INT(Native_b007_DebugPrint),
+    { Native_b008_DebugPrint, Native_b008_DebugPrint_Poll, 0, Native_b008_MovieStartPath_Result },
+    ATEL_WAIT_RESULT(Native_b009_MovieCameraWait),
+    ATEL_INT(Native_b00a_MovieStartPicture_Result),
+    ATEL_WAIT_RESULT(Native_b00b_MovieDestroyWait),
+    ATEL_INT(Native_b00c_MovieGetTotalFrames),
+    ATEL_INT(Native_b00d_MovieClearFlagBit16),
+    ATEL_INT(Native_b00e_DebugPrint),
+    ATEL_INT(Native_b00f_DebugPrint),
+};
+#endif
