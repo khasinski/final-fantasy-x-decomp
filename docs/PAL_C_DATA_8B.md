@@ -3,8 +3,9 @@
 Steps 1–3 add **83 C objects in 50 owner files** relative to
 [`73e82f2c4`](PAL_C_DATA.md). The [inventory](pal_c_data.tsv) lists each
 owner under `src/` without its `.c` extension, the address, byte count,
-pointer count, nonzero bytes and regional coverage. Its 85 rows include
-the two Opus pilot objects. Two more files, `ppp_2856F0.c` and
+pointer count, nonzero bytes and regional coverage. The 85 rows at this
+stage included the two Opus pilot objects. [Stage 8c](PAL_C_DATA_8C.md)
+expanded the list to 601. Two more files, `ppp_2856F0.c` and
 `particle_26CCE0.c`, supply structure tags for callback declarations.
 
 ## What changed in the packed section
@@ -96,17 +97,18 @@ alignment in the remaining fragments. Optional `name=offset` entries
 keep references such as `g_StatusTable2` and the menu link fields valid.
 No global name common to the pilot and this build changed address.
 
-`FFX_PARTIAL_EE` keeps these definitions out of regional partial links.
-The regional packer still reads shared bytes from the original PAL ELF.
+`FFX_PARTIAL_EE` keeps these definitions out of the regional text pass.
+The [separate data pass](REGIONAL_DATA.md) selects individual sections
+for all nine images. The packer still reads other ranges from the PAL ELF.
 Each column in the inventory counts PAL bytes according to their final
 writer at the corresponding regional address. `L` means regional linked
-input, `P` a PAL copy, `R` a relocated PAL pointer and `I` another
+input, `G` a generated table, `P` a PAL copy, `R` a relocated PAL pointer and `I` another
 initializer or conversion. `M` counts a PAL byte mapped more than once,
 just once. `-` means no corresponding range in the recipe. A release
 can have independent data there. `Z` denotes unwritten space.
 
 For example, all nine other releases use 2,496 linked, 6,672 copied and
-712 relocated bytes for `g_pppPropOpsFull`. All copy the 1,112 capture
+712 relocated bytes for `g_pppPropOpsFull`. All link the 1,112 capture
 bytes. Four use the full 528-byte configuration list (`intl`, `usa`,
 `oct26`, `jp-intl`). Five map 480 of its bytes.
 

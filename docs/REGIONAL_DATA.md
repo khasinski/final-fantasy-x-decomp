@@ -1,4 +1,14 @@
-# Korean International data pilot
+# Regional initialized data
+
+All nine non-PAL images link individual relocation-free sections from
+source. The [README](../README.md#initialized-data) counts final bytes
+for every disc. The [inventory](pal_c_data.tsv) identifies each object.
+Every layout lists the expected object and byte counts and the reasons
+for exclusions under `c_data` in its [recipe](../config/ee_data).
+Objects with relocations remain with their previous writers. See the
+[per-release estimate](REGIONAL_RELOCATIONS.md) for the remaining work.
+
+## Korean International pilot
 
 The `intl` build links **504 individual objects** from 119 owners using
 the addresses already in the regional recipe. The 8c estimate of 254
@@ -6,8 +16,6 @@ objects and 44,605 bytes was the intersection across all nine non-PAL
 images. Korean International has the largest set of eligible objects
 with nonzero contents. It adds 67 such objects and 2,318 bytes to that
 intersection. Of their 101 owner files, 96 have whole-unit text links.
-
-## What changed
 
 * 319 hand-written objects contain 14,155 bytes, of which 8,005 are
   nonzero. Two generated sine arrays contain 32,768 bytes, of which
@@ -22,27 +30,39 @@ intersection. Of their 101 owner files, 96 have whole-unit text links.
   `op_2B33F8`, `op_2B4FF8`, `op_2B6B50`, `op_2CEFF0`, `opu_29DC40`
   and `ffx_2DCE38`.
 
-The [README breakdown](../README.md#international-korea-initialized-data)
-counts final writers. The older 1,296 bytes of whole-unit C and 30,496
+The older 1,296 bytes of whole-unit C and 30,496
 bytes of callback tables are separate from this change. PAL still
 supplies 829,286 bytes directly and 2,528 bytes through pointer relocation.
 The Korean disc supplies the reference for comparison. Its data is never
 copied into the output. The [inventory](pal_c_data.tsv) gives the owner,
-object name and per-release count. The `intl` column uses `G` for the
+object name and per-release count. Each release column uses `G` for the
 generated tables and `L` for linked sections, including older callbacks.
 
 ## Build and verification
 
 ```sh
-make build TARGET=intl
+for target in intl jp-intl usa oct26 sep28 eudemo eubeta opm jp; do
+    make build TARGET="$target" || exit 1
+done
 python3 -B -m unittest discover -s tests -p test_regional_data.py
+python3 -B -m tests.test_regional_source -v
 ```
 
+The [altered-PAL test](../tests/test_regional_source.py) reads each link's
+`progress.json` and joins its unit and input section names to the PAL
+manifest. It verifies the real PAL hash, checks sizes and disjoint extents
+and inverts every selected byte in a temporary in-memory copy, including
+zero buffers and both sine tables. Only the packer's PAL read and expected
+input hash change for that call. The repacked image must match both the
+registered regional digest and the original disc ELF. Running the module
+as shown requires all nine builds. No baserom file is written.
+
 The ordinary EE compilation still uses `FFX_PARTIAL_EE`. A second
-compilation uses the same unit flags, `FFX_TARGET_INTL` and the release
+compilation uses the same unit flags, the disc macro (such as
+`FFX_TARGET_INTL`) and the release
 defines, with `FFX_DATA_ONLY` in place of the partial-text flag. This
-exposes the C definitions behind the existing guards. The only guard
-change is in [asm_include.h](../include/asm_include.h). It suppresses
+exposes the C definitions behind the existing guards.
+[asm_include.h](../include/asm_include.h) suppresses
 handwritten assembly in this pass too, so no PAL assembly split is
 needed for the data inputs. The sine includes are generated from
 [the formulas](PAL_C_DATA_8C.md#sine-tables) before compilation.
@@ -55,7 +75,7 @@ The selector requires exactly one mapped destination for every byte,
 with a constant displacement within each object. It checks the count
 and total size, known aliases, compiler symbols, section sizes and
 absence of relocations. In particular, records containing pointers
-cannot enter the pilot just because some of their bytes are equal.
+cannot enter the selection just because some of their bytes are equal.
 
 Only the selected sections survive `objcopy`. Symbols and all code
 from the second pass are stripped to keep them from changing the text
@@ -86,7 +106,7 @@ or renaming the section field failed at `0x309e79`. Each failure
 invalidated the image and image report. Restoring the part and its
 metadata restored the registered digest.
 
-## Five exclusions
+## Five exclusions for Korean International
 
 These are the only exceptions among the 509 objects free of relocation
 sites. The first three have regional values supplied by the existing
@@ -105,7 +125,7 @@ recipe. Addresses below are PAL origins.
   carries the regional name. The selector rejects multiple projections
   even when both contain zeros.
 
-## What the relocation-bearing objects need
+## Relocations in Korean International
 
 92 objects covering 47,824 bytes contain 3,622 relocation sites. The
 3,404 function references include 27 references to 12 functions whose
@@ -123,37 +143,72 @@ from a copy at `0x30c8fc` because both versions use function address
 `0x133a10`. The relocation inventory preserves that reference. This
 pilot does not change any relocation-bearing definition.
 
-## Other releases
+## Eight additional images
 
-These are estimates from the pre-pilot inventory, the address maps,
-known symbols and direct byte comparisons. The counts exclude zero-only
-storage, which is listed separately. They include both sine arrays.
-Together the eight images have 364,792 candidate bytes, including
-317,320 nonzero bytes. The sum counts shared definitions once per
-image. No other release has opted into the new linker path.
+The eight links take **13,115,448 bytes** from the new sections. This
+counts shared definitions once per image. Entirely zero objects account
+for 12,750,656 bytes. The other objects contribute **364,792 bytes**,
+including **317,320 nonzero bytes**, matching the pilot estimate. Of those
+nonzero bytes, 56,152 come from hand-written C and 261,168 from generated
+arrays. These figures exclude older linked data and callbacks.
 
-* USA has 314 candidates, 45,754 bytes and 39,804 nonzero bytes.
-  Another 1,594,571 bytes are zero storage.
-* October 26 has 309 candidates, 45,707 bytes and 39,763 nonzero bytes.
-  Another 1,594,563 bytes are zero storage.
-* September 28 and OPM each have 293 candidates, 45,453 bytes and
-  39,570 nonzero bytes. Zero storage is 1,594,551 and 1,594,531
-  bytes respectively.
-* The European demo and beta each have 295 candidates, 45,455 bytes
-  and 39,572 nonzero bytes, plus 1,594,551 bytes of zero storage.
-* Japan has 254 candidates, 44,605 bytes and 38,830 nonzero bytes,
-  plus 1,568,423 bytes of zero storage.
-* Japan International has 320 candidates, 46,910 bytes and 40,639
-  nonzero bytes, plus 1,614,915 bytes of zero storage.
+The following links give the full exclusion lists by PAL address. The
+counts include zero buffers. Each layout starts with 509 eligible objects
+before exclusions.
 
-The USA and October 26 estimates already exclude two misleading
-byte matches. The regional address for `g_AtelCardSlotUsedMask` is
-32 bytes before the projection. The mapping splits `toPad` and its
-regional symbol is four bytes later. Japan International is the closest
-next candidate. Each estimate still requires compilation under the
-actual release flags, symbol checks and a complete relink.
+* [Japan International](../config/ee_data/jp-intl.json) links 504.
+  The map duplicates four bytes of `toPad`, omits two save IDs and has
+  separate language and video settings. Unlike Korea it maps the entire
+  524,288-byte particle heap.
+* [USA](../config/ee_data/usa.json) links 494 and
+  [October 26](../config/ee_data/oct26.json) links 487. A byte match
+  would miss two conflicts. `g_AtelCardSlotUsedMask` is 32 bytes before
+  its projection. The map splits `toPad` and its symbol is four bytes
+  later. Both retain US name conversion, HDD title and grid settings.
+  The preview also changes battle settings, grid nodes and module arguments.
+* [September 28](../config/ee_data/sep28.json) links 472. Its card
+  directory maps 48 bytes twice. It shares the early name entry layout,
+  save ID and grid differences with the European previews.
+* [European demo and beta](../config/ee_data/eudemo.json) each link 474.
+  They share a layout and both keep the PAL language and video bytes.
+  Each compiles with its own disc macro and passes an independent comparison.
+  [OPM](../config/ee_data/opm.json) links 471. Its menu lacks the PAL
+  text item and it uses separate language and video settings.
+* [Japan](../config/ee_data/jp.json) links 417. Its 92 exclusions include
+  smaller save register fields, extra menu item IDs and a different CDVD
+  library layout. These exclusions are independent of the 92 objects with
+  relocations filtered out before selection.
 
-## Checks and timing
+The first JP data compile failed in [the movie unit](../src/game/movie/movie_157798.c).
+Its 16-entry callback table references `Native_b00f_DebugPrint`, which
+the JP build omits. The full table now shares the handler's JP guard.
+The existing callback writer still supplies the 15 Japanese entries.
+The same selector takes six independent movie sections (143 bytes)
+without importing that table or changing the text pass.
+
+## Verification of the eight additional images
+
+The last of the eight links passed about 16 minutes after work began.
+The [altered-PAL test](../tests/test_regional_source.py) passed for all
+nine regional images, covering 14,253,058 bytes across the nine copies.
+The 3,793 newly selected input sections matched their regional originals
+individually. All nine regional text images, text placements, function
+addresses and the 92 inventory rows for objects with relocations matched
+the pilot at `03b621abc`.
+
+All ten packed files matched the registered SHA-256 digests and local
+originals after each commit. An independent build from empty target
+directories reproduced all ten `units.elf`, `progress.json`, `hasm.json`
+and `ee.elf` files. It reused the verified PAL load segment and assembly
+split. The entire pass took about 31 minutes including verification.
+
+The PAL control and shifts of 0x100, 0x140 and 0x2000, the pointer review
+and 584 uncompressed effects per shift matched the pilot. Independent
+checks reproduced the ten overlay reports and verified six distinct
+sound drivers. The host and Docker suites covered all 251 tests between
+them, with disjoint skip sets of 14 and 20.
+
+## Pilot checks and timing
 
 The pilot took about 30 minutes including parallel checks. The first
 complete Korean link was ready after 13 minutes. The regional build
@@ -167,9 +222,3 @@ audit and all 584 effect payloads for each shift matched 8c. Independent
 overlay checks passed for all ten releases. The host and Docker runs
 covered all 241 tests between them, with disjoint skip sets of 14 and
 20. The published object inventory was reproduced from the final links.
-
-Allow roughly one to two hours for the other eight images if the
-release-specific defines preserve the candidate layouts. This estimate
-allows several minutes per recipe to check exclusions and symbol
-conflicts, then a shared verification pass. It excludes any work to
-recover differing initializers or relocate address-bearing objects.

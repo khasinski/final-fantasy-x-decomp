@@ -76,7 +76,7 @@ inside `btl` keeps its field address without reserving another word.
 On the early four-link sphere grid, using the new RGBA union member
 changed the instruction order at `0x263878` in `sep28`. The regional
 compilation retains the direct quadword access. PAL uses the union and
-its typed initializer. Regional links still use their previous writers.
+its typed initializer. Regional links kept their previous writers at this stage.
 
 ### Sine tables
 
@@ -182,9 +182,11 @@ argument strings. For example, 160 nonzero bytes remain in the
 field layout. Future investigation should start with the VIF consumer
 and the 20 directory entries at `0x566060`.
 
-## Regional reuse estimate only
+## Regional reuse estimate at stage 8c
 
-Filter the [inventory](pal_c_data.tsv) for objects with at least one
+The [regional builds](REGIONAL_DATA.md) now link these sections. To reproduce
+the original estimate, use `git show 54c5beb76:docs/pal_c_data.tsv`. Filter
+that snapshot for objects with at least one
 nonzero byte, zero relocations and a single `P` count equal to the full
 length in each applicable column. Check the mapped ranges from
 `tools.target_image.regions` for one constant destination offset and

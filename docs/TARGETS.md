@@ -194,11 +194,13 @@ game assets. The International builds relocate 388 function pointers and
 settings and the Korean save identifier, extra draw handler and strip packet.
 Function pointers must resolve to linked or reassembled code.
 
-The [Korean International pilot](REGIONAL_DATA.md) uses the same address
-map to place individual relocation-free `.data.*` sections from a separate
-compilation of their C owners. Each such range in `progress.json` records
-its `input_section`. The loader requires the corresponding linked part and
-excludes it from the PAL copies. Other regions keep their existing recipes.
+All [nine regional links](REGIONAL_DATA.md) use the address maps to place
+individual relocation-free `.data.*` sections from a separate compilation
+of their C owners. The European demo and beta share one placement recipe.
+Each range in `progress.json` records its `input_section`. The packer
+requires the corresponding linked part and excludes it from PAL copies.
+The [per-release estimates](REGIONAL_RELOCATIONS.md) describe what would
+be needed to extend this pass to objects containing pointers.
 
 The [US initializers](../tools/ee_us_data.py) regenerate both directions of
 the name conversion table, the 20-byte HDD title and the disc diagnostics.
