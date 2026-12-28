@@ -1479,3 +1479,9 @@ R4Frame g_TOMessageWindowFrameTable[12] PAL_DATA("message_frame") = {
     {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Initial DVD groups for the two TOSwapInternationalEnvInit paths. */
+s32 g_TOSwapEnvLanguage PAL_DATA("swap_lang") = 0x12;
+s32 g_TOSwapEnvMenuLanguage PAL_DATA("swap_menu_lang") = 0x12;
+#endif

@@ -97,6 +97,8 @@ game/menu/to/to_207648	.data.decimal_weights	0x3236e0	0x24
 game/menu/to/to_204080	.data.macro_fallback	0x323708	0x4
 game/menu/to/to_208448	.data.windows	0x323710	0x138
 game/menu/to/to_209460	.data.message_frame	0x323848	0x60
+game/menu/to/to_209460	.data.swap_lang	0x3238ac	0x4
+game/menu/to/to_209460	.data.swap_menu_lang	0x3238c0	0x4
 game/menu/tk/tk_20EC90	.data.track_lengths	0x324978	0xb
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
 game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
