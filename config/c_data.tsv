@@ -234,6 +234,7 @@ game/abm/abm_25AEB0	.data.link_colors	0x327820	0x8c
 game/abm/abm_25AEB0	.data.marker_lit	0x3278b0	0x1c
 game/abm/abm_25AEB0	.data.marker_unlit	0x3278d0	0x1c
 game/abm/abm_25AEB0	.data.chr_ring_colors	0x3278f0	0x20
+game/abm/ei_258140	.data.node_size_indices	0x327920	0x8
 game/atel/atel_14D940	.data.capture_groups	0x36e230	0x458
 game/abm/ei_260A70	.data.start_nodes0	0x36e798	0x1c
 game/abm/ei_260A70	.data.start_nodes1	0x36e7f8	0x1c

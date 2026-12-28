@@ -1482,3 +1482,11 @@ T6_PrOps g_AbmapPppProps[32] PAL_DATA("ppp_abm") = {
     { PPP_FRAME(pppPointSpawnLocalStep), PPP_CREATE(pppPointSpawnLocalInit), PPP_LOOP(pppPointSpawnLocalInit) }
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* AbmapSetKindSizes gets each node marker's dimensions from this texture
+ * index in group 2 of the OEF2 file. */
+u8 g_AbmapKindSizeIndexTable[8] PAL_DATA("node_size_indices") = {
+    16, 17, 0, 18, 19, 20, 1, 21
+};
+#endif

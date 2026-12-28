@@ -1575,6 +1575,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x27410, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.chr_ring_colors)");
         . = 0x327910 - 0x300500;
         build/build/cut/data.data_00327910.s.o(.data)
+        . = 0x327920 - 0x300500;
+        build/src/game/abm/ei_258140.c.o(.data.node_size_indices)
+        ASSERT(. == ADDR(.data) + 0x27428, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.node_size_indices)");
+        . = 0x327928 - 0x300500;
+        build/build/cut/data.data_00327928.s.o(.data)
         . = 0x36e230 - 0x300500;
         build/src/game/atel/atel_14D940.c.o(.data.capture_groups)
         ASSERT(. == ADDR(.data) + 0x6e188, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.capture_groups)");
