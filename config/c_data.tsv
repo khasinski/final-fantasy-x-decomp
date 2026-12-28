@@ -106,6 +106,8 @@ sdk/libcdvd/libcdvd	.data.cd_search_bind	0x566400	0x4
 sdk/libcdvd/libcdvd	.data.cd_ready_bind	0x566404	0x4
 sdk/libcdvd/libcdvd	.data.cd_scmd_bind	0x566408	0x4
 sdk/libcdvd/libcdvd	.data.cd_init_bind	0x56640c	0x4
+game/platform/ffx_2D9730	.data.tk_language	0x567eb0	0x1
+game/platform/ffx_2D9730	.data.ffx_video_mode	0x567eb1	0x1	D_00567EB1=0
 sdk/libgcc/libgcc2	.data.crt_dtor_cursor	0x567eb4	0x4
 sdk/libkernl/tty	.data.sbrk_cursor	0x568634	0x4
 sdk/libkernl/tty_2F9090	.data.kernel_patch_entries	0x568da0	0x40

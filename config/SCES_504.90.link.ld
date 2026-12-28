@@ -1043,6 +1043,15 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x265f10, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_bind)");
         . = 0x566410 - 0x300500;
         build/build/cut/data.data_00566410.s.o(.data)
+        . = 0x567eb0 - 0x300500;
+        build/src/game/platform/ffx_2D9730.c.o(.data.tk_language)
+        ASSERT(. == ADDR(.data) + 0x2679b1, "Wrong size: build/src/game/platform/ffx_2D9730.c.o(.data.tk_language)");
+        . = 0x567eb1 - 0x300500;
+        D_00567EB1 = . + 0x0;
+        build/src/game/platform/ffx_2D9730.c.o(.data.ffx_video_mode)
+        ASSERT(. == ADDR(.data) + 0x2679b2, "Wrong size: build/src/game/platform/ffx_2D9730.c.o(.data.ffx_video_mode)");
+        . = 0x567eb2 - 0x300500;
+        build/build/cut/data.data_00567EB2.s.o(.data)
         . = 0x567eb4 - 0x300500;
         build/src/sdk/libgcc/libgcc2.c.o(.data.crt_dtor_cursor)
         ASSERT(. == ADDR(.data) + 0x2679b8, "Wrong size: build/src/sdk/libgcc/libgcc2.c.o(.data.crt_dtor_cursor)");

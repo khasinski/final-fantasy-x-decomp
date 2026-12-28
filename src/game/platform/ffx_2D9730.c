@@ -108,3 +108,9 @@ int FFXGetDefaultEventMode(void)
 {
     return 1;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TkGetLang and FFXGetVideoMode read these bytes independently. */
+volatile u8 g_TkLang PAL_DATA("tk_language") = 6;
+volatile u8 g_FFXVideoMode PAL_DATA("ffx_video_mode") = 1;
+#endif
