@@ -1430,3 +1430,408 @@ int Native_7016_btlTerminateMotion(Actor *a, void *op, ScriptCtx *ctx) {
     }
     return 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "../atel/native_table.h"
+
+extern AtelIntHandler Native_7006_btlDirBasic, Native_7007_btlSetMotion, Native_700b_btlSetDirectCommand;
+extern AtelIntHandler Native_700c_btlMove, Native_700d_btlDirPos;
+extern AtelIntHandler Native_7010_btlSearchChr, Native_7013_btlChrSp, Native_7017_btlSetNormalEffect;
+extern AtelIntHandler Native_7018_SetActorsProperty, Native_701a_GetComInfo, Native_701b_btlChangeReCom;
+extern int Native_701d_btlGetMotionLevel(Actor *);
+extern AtelIntHandler Native_701e_btlCountChr;
+extern int Native_7020_btlCheckStartEffect(Actor *), Native_7027_btlGetWeak(Actor *), Native_702a_btlCheckBtlPos(Actor *);
+extern AtelIntHandler Native_7021_btlGetChrNum, Native_7023_btlDistTarget, Native_7025_btlSearchChr2;
+extern AtelIntHandler Native_7028_btlSetScale, Native_702c_btlSetHoming;
+extern AtelFloatHandler Native_702e_btlMoveTargetDist;
+extern int Native_7031_btlStartMotion(Actor *), Native_7039_btlTerminateDeath(Actor *);
+extern AtelIntHandler Native_7032_btlSetChrBtlDir, Native_7036_btlSetTrans, Native_7037_btlAddCom, Native_7038_btlDelCom;
+extern AtelIntHandler Native_703a_btlSetSpeed, Native_703b_btlSetCommandUse;
+extern AtelIntHandler Native_7040_btlMagicStart, Native_7045_btlDistTargetFrame;
+extern int Native_7041_btlMagicEnd(Actor *);
+extern AtelIntHandler Native_7046_btlSplineStart, Native_7047_btlSplineRegist, Native_7048_btlSplineRegistPos;
+extern AtelIntHandler Native_7049_btlSplineMove, Native_704a_btlCheckMove;
+extern void Native_704b_btlReqMotion(Actor *, int *, ScriptCtx *);
+extern int Native_704b_btlReqMotion_Poll(int, int *);
+extern int Native_704d_btlSetDeathLevel(void);
+extern AtelIntHandler Native_704f_btlSetEventChrFlag;
+extern int Native_7050_btlResetParam(Actor *, int *, ScriptCtx *);
+extern int Native_7050_btlResetParam_Poll(int, int *);
+extern AtelIntHandler Native_7052_btlChrLink, Native_7053_btlMoveJump, Native_7054_btlSetChrPosElem;
+extern AtelIntHandler Native_7057_btlDirMove, Native_7058_btlCheckMotionNum, Native_705a_btlSetAbsCommand;
+extern AtelFloatHandler Native_7059_btlMoveTargetDist2D, Native_705b_btlGetCamWidth, Native_705c_btlGetCamHeight;
+extern AtelIntHandler Native_705d_btlSetBindEffect, Native_7062_btlSetHitEffect;
+extern int Native_705e_btlResetBindEffect(Actor *);
+extern int Native_7064_btlVoiceStandby_Poll(void), Native_7064_btlVoiceStandby_Result(Actor *, int *);
+extern int Native_7065_btlVoiceStart_Poll(void), Native_7065_btlVoiceStart_Result(void);
+extern int Native_7066_btlVoiceStop(void), Native_7067_btlGetVoiceStatus(void), Native_7068_btlVoiceSync_Poll(void);
+extern AtelIntHandler Native_7069_btlSearchChrCamera, Native_706a_btlCheckTargetOwn, Native_706b_btlSetModelHide;
+extern AtelIntHandler Native_706c_btlSoundEffectNormal;
+extern int Native_706d_btlSoundStreamNormal(Actor *, int *, ScriptCtx *);
+extern int Native_706d_btlSoundStreamNormal_Poll(void), Native_706d_btlSoundStreamNormal_Result(Actor *, int *);
+extern void Native_706e_btlReqVoice(Actor *, int *, ScriptCtx *);
+extern int Native_706e_btlReqVoice_Poll(int, int *);
+extern AtelIntHandler Native_706f_btlSetMotion2, Native_7073_btlAttachWeapon, Native_7074_btlDetachWeapon;
+extern void Native_7075_btlReqWeaponMotion(Actor *, int *, ScriptCtx *);
+extern int Native_7075_btlReqWeaponMotion_Poll(int, int *);
+extern AtelIntHandler Native_7076_btlBallSplineMove, Native_7077_btlDistTargetFrameBall, Native_7078_ChrGetComInfo;
+extern AtelIntHandler Native_707b_btlSoundEffect, Native_707d_btlSetDebug, Native_707e_btlGetDebug, Native_707f_btlSetBtlPos;
+extern int Native_707c_btlWaitSound(Actor *);
+extern AtelIntHandler Native_7080_btlChangeAuron, Native_7082_btlSetFreeEffect, Native_7083_btlSetAfterImage;
+extern AtelIntHandler Native_7085_btlMoveAttack, Native_7087_btlSoundEffectFade;
+extern int Native_7086_btlUseChrMpLimit(Actor *);
+extern AtelIntHandler Native_7088_btlRegSoundEffect, Native_7089_btlRegSoundEffectFade, Native_708f_btlDirPosBasic;
+extern s8 Native_708d_btlGetLastActionChr(void), Native_708e_btlCheckBtlPos2(Actor *);
+extern AtelIntHandler Native_7090_btlSetCriticalEffect, Native_7091_btlChangeChrName, Native_7092_btlGetGroundDist;
+extern AtelIntHandler Native_7094_btlSetTransVisible, Native_709e_btlSetMotionSignal;
+extern int Native_7093_btlCheckDirFlag(Actor *), Native_7098_btlCheckDefenseMotion(Actor *);
+extern s8 Native_7096_btlGetReflect(void);
+extern int Native_709a_btlCheckPoison(Actor *), Native_709d_btlWaitMotion_avoid(Actor *);
+extern AtelFloatHandler Native_709b_btlGetChrPosY, Native_709c_btlGetTargetDir, Native_709f_btlGetChrTargetDir;
+extern AtelIntHandler Native_70a1_btlGetChrNum2, Native_70a3_btlSetMotionAbs, Native_70a8_ChrSetMotionInfo;
+extern float Native_70ac_ChrGetMotionInfo(Actor *, int, ScriptCtx *);
+extern int Native_70ad_btlCheckWakkaWeapon(void);
+extern s8 Native_70ae_btlGetLastDeathChr(void);
+extern AtelIntHandler Native_70b0_btlDistTargetFrame2, Native_70b2_SetSelfFloatProperty, Native_70b3_btlVoiceSet;
+extern AtelIntHandler Native_70b6_btlDistTargetFrameSpd, Native_70bb_btlMoveLeave, Native_70bf_btlSetBindScale;
+extern AtelFloatHandler Native_70b9_btlGetCamWidth2, Native_70ba_btlGetCamHeight2, Native_70be_btlGetChrDir;
+extern int Native_70bc_btlWaitNomEff(Actor *, int *, ScriptCtx *);
+extern int Native_70bd_btlWaitHitEff(Actor *, int *, ScriptCtx *);
+extern AtelIntHandler Native_70c1_btlDistTarget2, Native_70c4_btlEquipWakkaWeapon, Native_70c6_btlGetCameraBuffer;
+extern AtelFloatHandler Native_70c2_btlGetTargetDirH, Native_70c3_btlGetChrTargetDir2, Native_70c7_btlGetCameraBufferFloat;
+extern int Native_70c5_btlCheckRetBtlPos(void);
+extern AtelIntHandler Native_70c8_btlSoundEffect2, Native_70c9_btlSoundEffect3;
+extern AtelIntHandler Native_70ca_btlRegSoundEffect2, Native_70cb_btlRegSoundEffect3;
+extern AtelIntHandler Native_70cc_btlSetOwnTarget, Native_70cd_btlAddOwnTarget, Native_70ce_btlSubOwnTarget;
+extern s8 Native_70cf_btlGetReverbe(void);
+extern AtelIntHandler Native_70d1_btlGetNomEff, Native_70d2_btlGetHitEff, Native_70d3_btlSetNomEff, Native_70d4_btlSetHitEff;
+extern AtelIntHandler Native_70d5_btlSetSummoner, Native_70d7_btlSetDamageMotion, Native_70d8_btlSetAnimaChainOff;
+extern void Native_70d6_btlGetAssumeDamage(Actor *, void *, ScriptCtx *);
+extern int Native_70d9_btlExeAnimaChainOff(void);
+extern s8 Native_70db_btlGetAnimaChainOff(void);
+extern AtelIntHandler Native_70dc_btlChangeChrNameID;
+extern int Native_70e0_btlGetReaction(Actor *), Native_70e1_btlGetNormalAttack(Actor *);
+extern AtelIntHandler Native_70e2_btlSetTexAnime, Native_70e4_btlGetCalcResultLimit;
+extern AtelIntHandler Native_70e5_btlSetNomEffReg, Native_70e6_btlSetHitEffReg;
+extern void Native_70e7_btlSetRandomTarget(Actor *, void *, ScriptCtx *);
+extern AtelIntHandler Native_70ed_btlGetItem, Native_70ef_btlSetEffSignal;
+extern float Native_70f0_btlGetCameraCount(void);
+extern int Native_70f1_btlCommandClear(Actor *);
+extern AtelIntHandler Native_70f2_btlCommandSet, Native_70f3_btlCheckMegasRandom;
+extern AtelIntHandler Native_70f4_btlGetCommandTarget, Native_70f5_btlCheckUseCommand;
+extern int Native_70f6_btlInitCommandBuffer(void), Native_70f8_btlGetCommandBuffer(void);
+extern AtelIntHandler Native_70f7_btlSetCommandBuffer, Native_70f9_btlSearchChr3, Native_70fa_btlSetMegasRandomCommand;
+extern AtelIntHandler Native_70fb_btlGetCommandTargetSearch, Native_70fd_btlSetUpLimit, Native_70fe_btlSetUpLimit2;
+extern u16 Native_70fc_btlGetMegasRandomCommand(void);
+extern int Native_70ff_btlSetDeltaTarget(Actor *);
+extern AtelIntHandler Native_7102_btlFaseTarget, Native_7103_btlFaseTargetXYZ, Native_7104_btlSetCommandEffect;
+extern AtelIntHandler Native_7106_btlCheckGetCommand, Native_7107_btlDirPosBasic2, Native_7108_btlDirBasic2;
+extern AtelIntHandler Native_7109_btlSetAppear;
+extern s8 Native_710a_btlSetSummonTiming(void);
+extern int Native_710b_btlWaitSummonTiming(Actor *), Native_710c_btlTerminateStone(Actor *);
+extern int Native_710e_btlGetWakkaLimitSkill(void), Native_710f_btlGetWakkaLimitNum(void);
+extern AtelIntHandler Native_7112_btlDirMove2, Native_7117_btlSetDeathCommand;
+extern int Native_7115_btlDirResetLeave(Actor *), Native_7116_btlSetSummonDefenseEffect(Actor *);
+extern AtelIntHandler Native_711a_btlSetWind, Native_711d_btlSetShadowHeight;
+extern void Native_711b_btlSetCameraStandard(Actor *, AtelOpState *, ScriptCtx *);
+extern s8 Native_711e_BtlGetCommand3029Count(void);
+extern AtelIntHandler Native_7124_SetVoiceId;
+
+AtelOperation g_AtelNativeTableId7[295] __attribute__((section(".data.atel7"))) = {
+    ATEL_INT(Native_7000_btlTerminateAction),
+    ATEL_INT(Native_7001_btlSetRandPosFlag),
+    ATEL_WAIT(Native_7002_btlExe),
+    ATEL_INT(Native_7003_btlDirTarget),
+    ATEL_INT(Native_7004_btlSetDirRate),
+    ATEL_INT(Native_7005_btlGetWater),
+    ATEL_INT(Native_7006_btlDirBasic),
+    ATEL_INT(Native_7007_btlSetMotion),
+    { 0, (AtelPoll)Native_7008_btlWaitMotion, 0, 0 },
+    ATEL_INT(Native_7009_ChrSetGravMode),
+    ATEL_INT(Native_700a_btlSetHeight),
+    ATEL_INT(Native_700b_btlSetDirectCommand),
+    ATEL_INT(Native_700c_btlMove),
+    ATEL_INT(Native_700d_btlDirPos),
+    ATEL_INT(Native_700e_btlSetDamage),
+    ATEL_INT(Native_700f_GetActorProperty),
+    ATEL_INT(Native_7010_btlSearchChr),
+    ATEL_INT(Native_7011_btlCameraMode),
+    ATEL_INT(Native_7012_btlTerminateEffect),
+    ATEL_INT(Native_7013_btlChrSp),
+    ATEL_INT(Native_7014_btlGetComNum),
+    ATEL_INT(Native_7015_btlPrint),
+    ATEL_INT(Native_7016_btlTerminateMotion),
+    ATEL_INT(Native_7017_btlSetNormalEffect),
+    ATEL_INT(Native_7018_SetActorsProperty),
+    ATEL_INT(Native_7019_btlGetReCom),
+    ATEL_INT(Native_701a_GetComInfo),
+    ATEL_INT(Native_701b_btlChangeReCom),
+    ATEL_INT(Native_701c_btlSetMotionLevel),
+    ATEL_INT(Native_701d_btlGetMotionLevel),
+    ATEL_INT(Native_701e_btlCountChr),
+    ATEL_INT(Native_701f_btlChgWaitMotion),
+    ATEL_INT(Native_7020_btlCheckStartEffect),
+    ATEL_INT(Native_7021_btlGetChrNum),
+    ATEL_INT(Native_7022_btlSetFirstAttack),
+    ATEL_INT(Native_7023_btlDistTarget),
+    ATEL_INT(Native_7024_btlGetBtlScene),
+    ATEL_INT(Native_7025_btlSearchChr2),
+    ATEL_INT(Native_7026_btlSetWeak),
+    ATEL_INT(Native_7027_btlGetWeak),
+    ATEL_INT(Native_7028_btlSetScale),
+    ATEL_INT(Native_7029_btlSetFlying),
+    ATEL_INT(Native_702a_btlCheckBtlPos),
+    ATEL_INT(Native_702b_btlCheckMotion),
+    ATEL_INT(Native_702c_btlSetHoming),
+    ATEL_INT(Native_702d_btlResetMove),
+    ATEL_FLOAT(Native_702e_btlMoveTargetDist),
+    ATEL_INT(Native_702f_btlOut),
+    ATEL_INT(Native_7030_btlGetMoveFlag),
+    ATEL_INT(Native_7031_btlStartMotion),
+    ATEL_INT(Native_7032_btlSetChrBtlDir),
+    ATEL_INT(Native_7033_btlSetEnMapID),
+    ATEL_INT(Native_7034_btlComplete),
+    ATEL_INT(Native_7035_btlGetCompInfo),
+    ATEL_INT(Native_7036_btlSetTrans),
+    ATEL_INT(Native_7037_btlAddCom),
+    ATEL_INT(Native_7038_btlDelCom),
+    ATEL_INT(Native_7039_btlTerminateDeath),
+    ATEL_INT(Native_703a_btlSetSpeed),
+    ATEL_INT(Native_703b_btlSetCommandUse),
+    ATEL_WAIT(Native_703c_btlOff),
+    ATEL_INT(Native_703d_btlOn),
+    { 0, (AtelPoll)Native_703e_btlWait_Poll, 0, 0 },
+    ATEL_WAIT(Native_703f_camReq),
+    ATEL_INT(Native_7040_btlMagicStart),
+    ATEL_INT(Native_7041_btlMagicEnd),
+    ATEL_INT(Native_7042_btlMes),
+    ATEL_WAIT(Native_7043_btlMesWait),
+    ATEL_INT(Native_7044_btlMesClose),
+    ATEL_INT(Native_7045_btlDistTargetFrame),
+    ATEL_INT(Native_7046_btlSplineStart),
+    ATEL_INT(Native_7047_btlSplineRegist),
+    ATEL_INT(Native_7048_btlSplineRegistPos),
+    ATEL_INT(Native_7049_btlSplineMove),
+    ATEL_INT(Native_704a_btlCheckMove),
+    ATEL_WAIT(Native_704b_btlReqMotion),
+    ATEL_WAIT(Native_704c_btlWaitReqMotion),
+    ATEL_INT(Native_704d_btlSetDeathLevel),
+    ATEL_INT(Native_704e_btlSetDeathPattern),
+    ATEL_INT(Native_704f_btlSetEventChrFlag),
+    ATEL_WAIT(Native_7050_btlResetParam),
+    { 0, (AtelPoll)Native_7051_btlWaitNormalEffect, 0, 0 },
+    ATEL_INT(Native_7052_btlChrLink),
+    ATEL_INT(Native_7053_btlMoveJump),
+    ATEL_INT(Native_7054_btlSetChrPosElem),
+    ATEL_INT(Native_7055_btlSetBodyHit),
+    ATEL_INT(Native_7056_btlSetSpecialBattle),
+    ATEL_INT(Native_7057_btlDirMove),
+    ATEL_INT(Native_7058_btlCheckMotionNum),
+    ATEL_FLOAT(Native_7059_btlMoveTargetDist2D),
+    ATEL_INT(Native_705a_btlSetAbsCommand),
+    ATEL_FLOAT(Native_705b_btlGetCamWidth),
+    ATEL_FLOAT(Native_705c_btlGetCamHeight),
+    ATEL_INT(Native_705d_btlSetBindEffect),
+    ATEL_INT(Native_705e_btlResetBindEffect),
+    ATEL_INT(Native_705f_btlPrintF),
+    ATEL_INT(Native_7060_btlSetStatEff),
+    ATEL_INT(Native_7061_btlClearStatEff),
+    ATEL_INT(Native_7062_btlSetHitEffect),
+    { 0, (AtelPoll)Native_7063_btlWaitHitEffect, 0, 0 },
+    ATEL_WAIT_RESULT(Native_7064_btlVoiceStandby),
+    { 0, (AtelPoll)Native_7065_btlVoiceStart_Poll, 0, (AtelIntResult)Native_7065_btlVoiceStart_Result },
+    ATEL_INT(Native_7066_btlVoiceStop),
+    ATEL_INT(Native_7067_btlGetVoiceStatus),
+    { 0, (AtelPoll)Native_7068_btlVoiceSync_Poll, 0, 0 },
+    ATEL_INT(Native_7069_btlSearchChrCamera),
+    ATEL_INT(Native_706a_btlCheckTargetOwn),
+    ATEL_INT(Native_706b_btlSetModelHide),
+    ATEL_INT(Native_706c_btlSoundEffectNormal),
+    ATEL_WAIT_RESULT(Native_706d_btlSoundStreamNormal),
+    ATEL_WAIT(Native_706e_btlReqVoice),
+    ATEL_INT(Native_706f_btlSetMotion2),
+    ATEL_INT(Native_7070_btlStatusOn),
+    ATEL_INT(Native_7071_btlStatusOff),
+    ATEL_INT(Native_7072_btlmes2),
+    ATEL_INT(Native_7073_btlAttachWeapon),
+    ATEL_INT(Native_7074_btlDetachWeapon),
+    ATEL_WAIT(Native_7075_btlReqWeaponMotion),
+    ATEL_INT(Native_7076_btlBallSplineMove),
+    ATEL_INT(Native_7077_btlDistTargetFrameBall),
+    ATEL_INT(Native_7078_ChrGetComInfo),
+    ATEL_INT(Native_7079_btlResetWeapon),
+    ATEL_INT(Native_707a_btlGetCalcResult),
+    ATEL_INT(Native_707b_btlSoundEffect),
+    { 0, (AtelPoll)Native_707c_btlWaitSound, 0, 0 },
+    ATEL_INT(Native_707d_btlSetDebug),
+    ATEL_INT(Native_707e_btlGetDebug),
+    ATEL_INT(Native_707f_btlSetBtlPos),
+    ATEL_INT(Native_7080_btlChangeAuron),
+    { 0, (AtelPoll)Native_7081_btlWaitExe_Poll, 0, 0 },
+    ATEL_INT(Native_7082_btlSetFreeEffect),
+    ATEL_INT(Native_7083_btlSetAfterImage),
+    ATEL_INT(Native_7084_btlResetAfterImage),
+    ATEL_INT(Native_7085_btlMoveAttack),
+    ATEL_INT(Native_7086_btlUseChrMpLimit),
+    ATEL_INT(Native_7087_btlSoundEffectFade),
+    ATEL_INT(Native_7088_btlRegSoundEffect),
+    ATEL_INT(Native_7089_btlRegSoundEffectFade),
+    ATEL_INT(Native_708a_btlInitEncount),
+    ATEL_INT(Native_708b_btlGetEncount),
+    ATEL_INT(Native_708c_btlSetEncount),
+    ATEL_INT(Native_708d_btlGetLastActionChr),
+    ATEL_INT(Native_708e_btlCheckBtlPos2),
+    ATEL_INT(Native_708f_btlDirPosBasic),
+    ATEL_INT(Native_7090_btlSetCriticalEffect),
+    ATEL_INT(Native_7091_btlChangeChrName),
+    ATEL_INT(Native_7092_btlGetGroundDist),
+    ATEL_INT(Native_7093_btlCheckDirFlag),
+    ATEL_INT(Native_7094_btlSetTransVisible),
+    ATEL_INT(Native_7095_btlGetMoveFrameRest),
+    ATEL_INT(Native_7096_btlGetReflect),
+    ATEL_WAIT(Native_7097_btlOff2),
+    ATEL_INT(Native_7098_btlCheckDefenseMotion),
+    ATEL_INT(Native_7099_btlSetCursorType),
+    ATEL_INT(Native_709a_btlCheckPoison),
+    ATEL_FLOAT(Native_709b_btlGetChrPosY),
+    ATEL_FLOAT(Native_709c_btlGetTargetDir),
+    { 0, (AtelPoll)Native_709d_btlWaitMotion_avoid, 0, 0 },
+    ATEL_INT(Native_709e_btlSetMotionSignal),
+    ATEL_FLOAT(Native_709f_btlGetChrTargetDir),
+    ATEL_INT(Native_70a0_btlSetUpVectorFlag),
+    ATEL_INT(Native_70a1_btlGetChrNum2),
+    ATEL_WAIT(Native_70a2_btlMotionRead),
+    ATEL_INT(Native_70a3_btlSetMotionAbs),
+    ATEL_INT(Native_70a4_btlMotionDispose),
+    ATEL_INT(Native_70a5_btlSetMapCenter),
+    ATEL_INT(Native_70a6_btlSetEscape),
+    ATEL_FLOAT(Native_70a7_btlGetMotionData),
+    ATEL_INT(Native_70a8_ChrSetMotionInfo),
+    ATEL_WAIT(Native_70a9_btlmeswait_voice),
+    ATEL_INT(Native_70aa_GetSelfProperty),
+    ATEL_INT(Native_SetActorProperty),
+    ATEL_FLOAT(Native_70ac_ChrGetMotionInfo),
+    ATEL_INT(Native_70ad_btlCheckWakkaWeapon),
+    ATEL_INT(Native_70ae_btlGetLastDeathChr),
+    ATEL_INT(Native_70af_btlGetVoiceFlag),
+    ATEL_INT(Native_70b0_btlDistTargetFrame2),
+    ATEL_INT(Native_70b1_btlPrintSp),
+    ATEL_INT(Native_70b2_SetSelfFloatProperty),
+    ATEL_INT(Native_70b3_btlVoiceSet),
+    ATEL_INT(Native_70b4_btlFadeOutWeapon),
+    ATEL_INT(Native_70b5_btlResetMotionSpeed),
+    ATEL_INT(Native_70b6_btlDistTargetFrameSpd),
+    ATEL_INT(Native_70b7_btlmesa),
+    ATEL_INT(Native_70b8_btlSetSkipMode),
+    ATEL_FLOAT(Native_70b9_btlGetCamWidth2),
+    ATEL_FLOAT(Native_70ba_btlGetCamHeight2),
+    ATEL_INT(Native_70bb_btlMoveLeave),
+    ATEL_WAIT(Native_70bc_btlWaitNomEff),
+    ATEL_WAIT(Native_70bd_btlWaitHitEff),
+    ATEL_FLOAT(Native_70be_btlGetChrDir),
+    ATEL_INT(Native_70bf_btlSetBindScale),
+    ATEL_FLOAT(Native_70c0_btlGetHeight),
+    ATEL_INT(Native_70c1_btlDistTarget2),
+    ATEL_FLOAT(Native_70c2_btlGetTargetDirH),
+    ATEL_FLOAT(Native_70c3_btlGetChrTargetDir2),
+    ATEL_INT(Native_70c4_btlEquipWakkaWeapon),
+    ATEL_INT(Native_70c5_btlCheckRetBtlPos),
+    ATEL_INT(Native_70c6_btlGetCameraBuffer),
+    ATEL_FLOAT(Native_70c7_btlGetCameraBufferFloat),
+    ATEL_INT(Native_70c8_btlSoundEffect2),
+    ATEL_INT(Native_70c9_btlSoundEffect3),
+    ATEL_INT(Native_70ca_btlRegSoundEffect2),
+    ATEL_INT(Native_70cb_btlRegSoundEffect3),
+    ATEL_INT(Native_70cc_btlSetOwnTarget),
+    ATEL_INT(Native_70cd_btlAddOwnTarget),
+    ATEL_INT(Native_70ce_btlSubOwnTarget),
+    ATEL_INT(Native_70cf_btlGetReverbe),
+    ATEL_INT(Native_70d0_btlSetCameraSelectMode),
+    ATEL_INT(Native_70d1_btlGetNomEff),
+    ATEL_INT(Native_70d2_btlGetHitEff),
+    ATEL_INT(Native_70d3_btlSetNomEff),
+    ATEL_INT(Native_70d4_btlSetHitEff),
+    ATEL_INT(Native_70d5_btlSetSummoner),
+    ATEL_INT(Native_70d6_btlGetAssumeDamage),
+    ATEL_INT(Native_70d7_btlSetDamageMotion),
+    ATEL_INT(Native_70d8_btlSetAnimaChainOff),
+    ATEL_INT(Native_70d9_btlExeAnimaChainOff),
+    ATEL_INT(Native_70da_btlGetFirstAttack),
+    ATEL_INT(Native_70db_btlGetAnimaChainOff),
+    ATEL_INT(Native_70dc_btlChangeChrNameID),
+    ATEL_INT(Native_70dd_btlSetDebugCount),
+    ATEL_INT(Native_70de_btlGetSubTitle),
+    ATEL_INT(Native_70df_btlCheckBtlScene),
+    ATEL_INT(Native_70e0_btlGetReaction),
+    ATEL_INT(Native_70e1_btlGetNormalAttack),
+    ATEL_INT(Native_70e2_btlSetTexAnime),
+    ATEL_INT(Native_70e3_btlGetEffectMemory),
+    ATEL_INT(Native_70e4_btlGetCalcResultLimit),
+    ATEL_INT(Native_70e5_btlSetNomEffReg),
+    ATEL_INT(Native_70e6_btlSetHitEffReg),
+    ATEL_INT(Native_70e7_btlSetRandomTarget),
+    ATEL_INT(Native_70e8_btlGetGold),
+    ATEL_INT(Native_70e9_btlGetYoujinboType),
+    ATEL_INT(Native_70ea_btlSetYoujinboType),
+    ATEL_INT(Native_70eb_btlGetYoujinboRandom),
+    ATEL_INT(Native_70ec_btlGetItemNum),
+    ATEL_INT(Native_70ed_btlGetItem),
+    ATEL_INT(Native_70ee_btlGetYoujinboCommand),
+    ATEL_INT(Native_70ef_btlSetEffSignal),
+    ATEL_FLOAT(Native_70f0_btlGetCameraCount),
+    ATEL_INT(Native_70f1_btlCommandClear),
+    ATEL_INT(Native_70f2_btlCommandSet),
+    ATEL_INT(Native_70f3_btlCheckMegasRandom),
+    ATEL_INT(Native_70f4_btlGetCommandTarget),
+    ATEL_INT(Native_70f5_btlCheckUseCommand),
+    ATEL_INT(Native_70f6_btlInitCommandBuffer),
+    ATEL_INT(Native_70f7_btlSetCommandBuffer),
+    ATEL_INT(Native_70f8_btlGetCommandBuffer),
+    ATEL_INT(Native_70f9_btlSearchChr3),
+    ATEL_INT(Native_70fa_btlSetMegasRandomCommand),
+    ATEL_INT(Native_70fb_btlGetCommandTargetSearch),
+    ATEL_INT(Native_70fc_btlGetMegasRandomCommand),
+    ATEL_INT(Native_70fd_btlSetUpLimit),
+    ATEL_INT(Native_70fe_btlSetUpLimit2),
+    ATEL_INT(Native_70ff_btlSetDeltaTarget),
+    ATEL_INT(Native_7100_btlCheckReqMotion),
+    ATEL_INT(Native_7101_btlGetFullCommand),
+    ATEL_INT(Native_7102_btlFaseTarget),
+    ATEL_INT(Native_7103_btlFaseTargetXYZ),
+    ATEL_INT(Native_7104_btlSetCommandEffect),
+    { 0, (AtelPoll)Native_7105_btlWaitStone, 0, 0 },
+    ATEL_INT(Native_7106_btlCheckGetCommand),
+    ATEL_INT(Native_7107_btlDirPosBasic2),
+    ATEL_INT(Native_7108_btlDirBasic2),
+    ATEL_INT(Native_7109_btlSetAppear),
+    ATEL_INT(Native_710a_btlSetSummonTiming),
+    { 0, (AtelPoll)Native_710b_btlWaitSummonTiming, 0, 0 },
+    ATEL_INT(Native_710c_btlTerminateStone),
+    ATEL_INT(Native_710d_btlDefensePosOff),
+    ATEL_INT(Native_710e_btlGetWakkaLimitSkill),
+    ATEL_INT(Native_710f_btlGetWakkaLimitNum),
+    ATEL_INT(Native_7110_btlMouseOn),
+    ATEL_INT(Native_7111_btlMouseOff),
+    ATEL_INT(Native_7112_btlDirMove2),
+    ATEL_INT(Native_7113_btlMonsterFarm),
+    ATEL_INT(Native_7114_btlSphereMonitor),
+    ATEL_INT(Native_7115_btlDirResetLeave),
+    ATEL_INT(Native_7116_btlSetSummonDefenseEffect),
+    ATEL_INT(Native_7117_btlSetDeathCommand),
+    ATEL_INT(Native_7118_btlSetSummonGameOver),
+    ATEL_INT(Native_7119_btlSetCounterFlag),
+    ATEL_INT(Native_711a_btlSetWind),
+    ATEL_INT(Native_711b_btlSetCameraStandard),
+    ATEL_INT(Native_711c_btlSetGameOverEffNum),
+    ATEL_INT(Native_711d_btlSetShadowHeight),
+    ATEL_INT(Native_711e_BtlGetCommand3029Count),
+    ATEL_INT(Native_711f_BtlMsgDrawAmes),
+    ATEL_INT(Native_7120_BtlMsgShow),
+    ATEL_INT(Native_7121_BtlMsgDrawAlbhed),
+    ATEL_INT(Native_7122_ChrSetAutoTalk),
+    ATEL_INT(Native_7123_ChrAttachWeapon),
+    ATEL_INT(Native_7124_SetVoiceId),
+    ATEL_INT(Native_7125_ChrAttachWeapon),
+    ATEL_INT(Native_7126_btlSetChrNoDispose),
+};
+#endif

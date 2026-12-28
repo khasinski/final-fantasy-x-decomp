@@ -619,6 +619,9 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x130b0, "Wrong size: build/src/game/yi/yi_18D0F8.c.o(.data.atel8)");
         . = 0x3135b0 - 0x300500;
         build/build/cut/data.data_003135B0.s.o(.data)
+        . = 0x3200a8 - 0x300500;
+        build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)
+        ASSERT(. == ADDR(.data) + 0x20e18, "Wrong size: build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)");
         . = 0x321318 - 0x300500;
         build/src/game/battle/battle_1EF4E8.c.o(.data.atel9)
         ASSERT(. == ADDR(.data) + 0x20e28, "Wrong size: build/src/game/battle/battle_1EF4E8.c.o(.data.atel9)");
