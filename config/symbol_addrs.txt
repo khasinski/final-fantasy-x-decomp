@@ -11738,6 +11738,7 @@ g_AtelDigitDivisors = 0x0030ba90;
 g_AtelDigitDivisors64 = 0x0030bac0;
 g_AtelNameConvTableWide = 0x0030bad8;
 g_AtelNameConvTable = 0x0030bbb0;
+g_AtelPartyNameFormats = 0x0030bdb0;
 g_TkCdSizeKBCached = 0x0030bdcc;
 g_AtelActorBuffers = 0x0030bdd0;
 g_AtelBinHdrBuffers = 0x0030bdd8;

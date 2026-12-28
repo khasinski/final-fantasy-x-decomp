@@ -205,7 +205,7 @@ os.makedirs("build", exist_ok=True)
 with open("build/pal_externals.ld", "w") as external:
     for line in open("config/undefined_syms_auto.txt"):
         address = int(line.split()[2].rstrip(";"), 0)
-        if not (DATA_START <= address < DATA_END or address == 0x576479
+        if not (DATA_START <= address < DATA_END or address in (0x576479, 0x578e00, 0x579b00)
                 or 0x795340 <= address <= 0x7953e8):
             external.write(line)
 with open("build/pal_data.ld", "w") as data_symbols:
@@ -303,7 +303,15 @@ for b in sorted(glob.glob("assets/*.bin")):
     wrap = f"build/{b}.s"
     os.makedirs(os.path.dirname(wrap), exist_ok=True)
     with open(wrap, "w") as f:
-        f.write(f'.section .data\n.incbin "{src_bin}"\n')
+        f.write(".section .data\n")
+        if b == "assets/vutext.bin":
+            # The first DMA REF points at this packet's payload. Leave the
+            # VIF codes and both microprograms exactly as assembled.
+            f.write(".globl g_ChrVu1SetupRefTag\ng_ChrVu1SetupRefTag:\n")
+            f.write(f'.incbin "{src_bin}", 0, 4\n.word g_ChrVu1SetupRefTag + 16\n')
+            f.write(f'.incbin "{src_bin}", 8\n')
+        else:
+            f.write(f'.incbin "{src_bin}"\n')
     o = f"build/{b}.o"; n.build(o, "as", wrap, implicit=[src_bin]); objs.append(o)
 
 n.build("build/SCES_504.90.elf", "ld", objs, implicit=["config/SCES_504.90.link.ld", "build/pal_data.ld",

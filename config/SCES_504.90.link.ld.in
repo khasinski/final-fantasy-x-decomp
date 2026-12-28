@@ -48,7 +48,10 @@ SECTIONS
         g_FFXPcFlag = g_FfxVideoModeFmt + 0x11;
     }
     . = 0x578e00;
-    .vutext : { build/assets/vutext.bin.o(.data) }
+    .vutext : {
+        build/assets/vutext.bin.o(.data)
+        g_YiRenderVu1ProgramPacket = g_ChrVu1SetupRefTag + 0xd00;
+    }
     . = 0x57c680;
     _gp = . + 0x7ff0;
     .lit4 : SUBALIGN(4) { @LIT4_OBJS@ }
