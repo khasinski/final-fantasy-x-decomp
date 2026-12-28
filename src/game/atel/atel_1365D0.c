@@ -485,3 +485,8 @@ AtelOperation g_AtelNativeTableId12[94] PAL_DATA("atel12") = {
     ATEL_INT(Native_c05d_SetLang),
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Shared by the debug host save and load commands. */
+char g_AtelSaveEventHostPath[] PAL_DATA("atel_save_path") = "atelsaveram000520.dat";
+#endif
