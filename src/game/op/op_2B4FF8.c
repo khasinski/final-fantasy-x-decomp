@@ -599,3 +599,9 @@ int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0,
     op_rot_point(cx, cy, angle, cx - dx, cy - ly, rx + 1, ry + 1);
     return 2;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Candidate axes for the cross product with the direction vector. */
+float g_OpAxisYVec[4] PAL_DATA("op_axis_y") = { 0, 1, 0, 1 };
+float g_OpAxisZVec[4] PAL_DATA("op_axis_z") = { 0, 0, 1, 1 };
+#endif
