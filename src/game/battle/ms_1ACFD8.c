@@ -1788,3 +1788,13 @@ void MsBtlScriptRecordShift(void) {
     btl.battlePhase = 0;
     btl.sceneBanks[1].handle = 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsDebugInfoRead tries the host and user paths with this filename. */
+u8 g_MsBtlEnvFileName[] PAL_DATA("ms_btl_env_filename") = "btlenv.txt";
+
+/* MsBattlePreloadMenuText stops when it reaches the negative entry. */
+s8 g_MsMenuTextPreloadIds[] PAL_DATA("ms_menu_preload") = {
+    0, 1, 4, 5, 6, 8, 10, 11, 12, -1,
+};
+#endif

@@ -52,6 +52,8 @@ game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/rc/dt/rcdtTm2	.data.rcdt_tm2_psm	0x313c90	0x14
 game/battle/ms_1A56F8	.data.ms_screen_width	0x314250	0x4
 game/battle/ms_1A56F8	.data.ms_screen_height	0x314254	0x4
+game/battle/ms_1ACFD8	.data.ms_btl_env_filename	0x3172d0	0xb
+game/battle/ms_1ACFD8	.data.ms_menu_preload	0x3172e0	0xa
 game/battle/ms_1CE8E0	.data.btl_status	0x31fa18	0x34
 game/battle/ms_1CE8E0	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
 game/battle/ms_1D8078	.data.btl_number_frames	0x31fb90	0x60
