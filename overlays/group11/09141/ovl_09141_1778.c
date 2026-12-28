@@ -6,7 +6,7 @@
  * .text: 0x01B01778..0x01B019E4 (1 function, 620B).
  */
 #include "ego_objects.h"
-#include "ovl_9141_types.h"
+#include "shared/elemental_spell.h"
 #include "externs.h"
 
 extern EgoVec g_root_pos;

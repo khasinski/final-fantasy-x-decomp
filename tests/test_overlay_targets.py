@@ -100,7 +100,7 @@ class OverlayLink(unittest.TestCase):
 
         for key in ("usa", "oct26", "sep28", "opm", "eudemo", "eubeta"):
             self.assertEqual(version(key, 565, "ovl_09609_2248_p1"), "reels")
-            self.assertEqual(version(key, 390, "ovl_09434_0ed8"), "early")
+            self.assertEqual(version(key, 390, "09434_spiral_cut/afterimage"), "early")
             self.assertEqual(version(key, 662, "ovl_09706_0658"), "earlytitle")
             self.assertEqual(version(key, 662, "ovl_09706_0848"), "title")
             self.assertEqual(version(key, 429, "ovl_09473_0c58"), "")
@@ -181,6 +181,7 @@ class OverlayLink(unittest.TestCase):
         self.assertEqual(version("jp", 611, "ovl_09655_formation_scene"), "jpdelta")
         self.assertEqual(version("usa", 611, "ovl_09655_formation_scene"), "delta")
         self.assertEqual(version("jp", 154, "ovl_09198_next500_runtime0"), "quiet")
+        self.assertEqual(version("jp", 148, "09192_valefor_summon/opus_runtime"), "jpstdio")
         self.assertEqual(version("oct26", 700, "ovl_09744"), "extract")
         for release in ("pal", "intl", "jp-intl", "eubeta", "eudemo", "opm"):
             self.assertEqual(version(release, 515, "ovl_09559_formation_scene"),

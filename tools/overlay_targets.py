@@ -140,14 +140,15 @@ def variant(key, effect, unit):
             return "penance"
         if stem in EARLY_REELS:
             return "reels"
-        if stem in ("ovl_09304_5778", "ovl_09434_0ed8", "ovl_09436_1450"):
+        if (stem in ("ovl_09304_5778", "ovl_09436_1450")
+                or unit["src"].endswith("/09434_spiral_cut/afterimage.c")):
             return "early"
     if key == "oct26" and Path(unit["src"]).stem in ("ovl_09065_a008", "ovl_09065_sprites_cmd"):
         return "sprites"
     if (key in ("jp", "sep28", "opm", "eudemo", "eubeta") and not 691 <= effect <= 698
             and unit["src"].endswith("ovl_09053_pool.c")):
         return "pool"
-    if key == "jp" and unit["src"].endswith("_runtime0.c"):
+    if key == "jp" and unit["src"].endswith(("_runtime0.c", "/09192_valefor_summon/opus_runtime.c")):
         if effect in (154, 608):
             return "quiet"
         if effect in (148, 170, 283, 422, 569, 607):

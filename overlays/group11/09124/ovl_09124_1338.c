@@ -2,7 +2,7 @@
  * where it is aimed at; a target on the ground gets another one on the ground below. Two sounds play, and a task
  * deals the damage after 0.5 seconds. */
 #include "ego_init.h"
-#include "ovl_9141_types.h"
+#include "shared/elemental_spell.h"
 #include "externs.h"
 
 extern void ego_multi_hit_strike_damage_task_05s(EgoTaskCall *);

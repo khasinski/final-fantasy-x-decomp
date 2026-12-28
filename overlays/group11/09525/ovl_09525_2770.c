@@ -29,7 +29,7 @@ extern void vu0_ftoi4_xy(s32 *, float *);
 #define SHARED_S2 vu0_ftoi4_xy
 #define SHARED_S3 effect_debug_emit_line_xy
 #define SHARED_S4 effect_debug_line_pkt_free
-#include "shared/func_01B03680_09418.inc.c"
+#include "shared/debug_draw_subdivided_line.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -39,7 +39,7 @@ extern void vu0_ftoi4_xy(s32 *, float *);
 #define SHARED_FN debug_draw_axis_cross
 #define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 debug_draw_subdivided_line
-#include "shared/func_01B03830_09418.inc.c"
+#include "shared/debug_draw_cursor_axes.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -68,7 +68,7 @@ void debug_print_vec4_array(float (*m)[4], int n)
 #define SHARED_S8 g_msg_debug_spline_point
 #define SHARED_S9 debug_draw_axis_cross
 #define SHARED_S10 g_debug_spline_color
-#include "shared/func_01B03AA0_09418.inc.c"
+#include "shared/debug_edit_spline_points.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

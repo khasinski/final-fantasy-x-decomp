@@ -84,7 +84,8 @@ def old_headers(rev):
     """-I options for the shared headers of the revision with the matching code, so that headers can change too."""
     names = subprocess.run(["git", "ls-tree", "--name-only", rev, "include", "overlays/"], cwd=ROOT, capture_output=True, text=True,
                            check=True).stdout.split()
-    names = [n for n in names if n in ("include", "overlays/types") or n.endswith((".h", ".inc.c"))]
+    names = [n for n in names if n in ("include", "overlays/types", "overlays/shared")
+             or n.endswith((".h", ".inc.c", ".inc"))]
     tree = subprocess.run(["git", "ls-tree", rev, *names], cwd=ROOT, capture_output=True, check=True).stdout
     ref = f"build/ctrace/ref-{hashlib.sha1(tree).hexdigest()[:12]}"
     if not (ROOT / ref).exists():

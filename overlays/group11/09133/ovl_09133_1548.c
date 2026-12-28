@@ -2,7 +2,7 @@
  * .text: 0x01B01548..0x01B0164C (1 function, 260B).
  */
 #include "ego_objects.h"
-#include "ovl_9141_types.h"
+#include "shared/elemental_spell.h"
 #include "ovl_resident.h"
 
 extern int g_caster_id;

@@ -219,7 +219,7 @@ int opus_ovl_part_find_cfg(void *target)
 #define SHARED_S1 D_01B7DD30
 #define SHARED_S2 D_01B0D720
 #define SHARED_S3 opus_ovl_init
-#include "shared/func_01B012B8_09065.inc.c"
+#include "shared/opus_start_script.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -1,5 +1,5 @@
 #include "ego_objects.h"
-#include "ovl_9141_types.h"
+#include "shared/elemental_spell.h"
 #include "ovl_resident.h"
 
 extern EgoSe g_scene_ses[];

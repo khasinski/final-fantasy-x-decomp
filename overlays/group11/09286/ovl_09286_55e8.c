@@ -13,7 +13,7 @@ extern void simple_particle_pool_update(P8Task *);
 void *simple_particle_pool_init(void *arg, int count)
 {
     SimpleParticle *buf = arg;
-#include "shared/pool_part_09286_body.inc.c"
+#include "shared/simple_particle_pool_init.inc.c"
 }
 
 void *simple_particle_pool_alloc(void)

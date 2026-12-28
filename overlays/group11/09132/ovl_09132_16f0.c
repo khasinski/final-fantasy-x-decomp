@@ -3,7 +3,7 @@
  * sound plays and the background darkens to half. A task deals the damage after 0.5 seconds and brings the background
  * back after 1 second. */
 #include "ego_objects.h"
-#include "ovl_9141_types.h"
+#include "shared/elemental_spell.h"
 
 extern void ego_multi_hit_strike_damage_fade_task_05s(EgoTaskCall *);
 extern int ego_chr_is_flying(int);
