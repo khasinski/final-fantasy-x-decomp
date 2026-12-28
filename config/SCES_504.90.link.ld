@@ -1302,6 +1302,27 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x26af8, "Wrong size: build/src/game/menu/tk/tk_250F68.c.o(.data.tk_hdd)");
         . = 0x326ff8 - 0x300500;
         build/build/cut/data.data_00326FF8.s.o(.data)
+        . = 0x327018 - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_send)
+        ASSERT(. == ADDR(.data) + 0x26b1c, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_send)");
+        . = 0x32701c - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_standby_send)
+        ASSERT(. == ADDR(.data) + 0x26b20, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_standby_send)");
+        . = 0x327020 - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_receive)
+        ASSERT(. == ADDR(.data) + 0x26b24, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_receive)");
+        . = 0x327024 - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_standby_receive)
+        ASSERT(. == ADDR(.data) + 0x26b28, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_standby_receive)");
+        . = 0x327028 - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_cmd_base)
+        ASSERT(. == ADDR(.data) + 0x26b2c, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_cmd_base)");
+        . = 0x32702c - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_cmd_cursor)
+        ASSERT(. == ADDR(.data) + 0x26b30, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_cmd_cursor)");
+        . = 0x327030 - 0x300500;
+        build/src/game/sqs/sqs_251178.c.o(.data.sqs_adpcm)
+        ASSERT(. == ADDR(.data) + 0x26b58, "Wrong size: build/src/game/sqs/sqs_251178.c.o(.data.sqs_adpcm)");
         . = 0x327058 - 0x300500;
         build/src/game/sqs/decode.c.o(.data.atel13)
         ASSERT(. == ADDR(.data) + 0x26b68, "Wrong size: build/src/game/sqs/decode.c.o(.data.atel13)");

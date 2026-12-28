@@ -1475,3 +1475,25 @@ int SqsInitIop(int a)
     }
     return g_SqsIopMusicBufAddr;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The two SIF RPC clients use separate send and reply buffers. The command
+ * batch starts empty, with the write cursor at its first packet. */
+extern int D_0069C000[], D_0069C400[], D_0069C800[], D_0069C840[];
+int *g_SqsRpcSendBuf PAL_DATA("sqs_send") = D_0069C000;
+int *g_SqsStandbyRpcSendBuf PAL_DATA("sqs_standby_send") = D_0069C800;
+int *g_SqsRpcRecvBuf PAL_DATA("sqs_receive") = D_0069C400;
+int *g_SqsStandbyRpcRecvBuf PAL_DATA("sqs_standby_receive") = D_0069C840;
+SqsCmdPkt *g_SqsCmdPacketBase PAL_DATA("sqs_cmd_base") = (SqsCmdPkt *)g_SqsIopCmdSendBuf;
+SqsCmdPkt *g_SqsCmdPacketCursor PAL_DATA("sqs_cmd_cursor") = (SqsCmdPkt *)g_SqsIopCmdSendBuf;
+
+/* The high nibble of an ADPCM block selects the predictor. SqsAdpcmArrange
+ * multiplies the last two samples by these coefficients and shifts by six. */
+SqsAdpcmCoeff g_SqsAdpcmCoeffTable[5] PAL_DATA("sqs_adpcm") = {
+    {   0,   0 },
+    {  60,   0 },
+    { 115, -52 },
+    {  98, -55 },
+    { 122, -60 }
+};
+#endif
