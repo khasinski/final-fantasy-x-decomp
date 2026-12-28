@@ -38,7 +38,7 @@ Run `make targets` to see which releases are available locally.
 | Assembly from repository sources | 16 | 3,688 |
 | Assembly generated from the retail ELF | 197 | 14,640 |
 
-The catalogue groups some adjacent symbols. It counts 11,409 C entries.
+The catalogue groups some adjacent symbols. It counts 11,410 C entries.
 The table counts 11,412 linked C functions, including local functions.
 An inline assembly instruction from a macro or inlined helper puts the entire
 function in the second row. Pinning a variable to a register emits no inline
