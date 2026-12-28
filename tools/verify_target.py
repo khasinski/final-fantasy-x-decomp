@@ -105,20 +105,23 @@ def compile_unit(unit, obj, defines, key=None):
     subprocess.run([CROSS + "objcopy", obj, obj], check=True)
 
 
-def compile_units(key, layout, work, units):
+def unit_defines(key, layout, unit):
     defines = ["FFX_TARGET_" + key.upper().replace("-", "_"), *layout.get("defines", [])]
+    if unit == "game/main/sg_10DE98":
+        # The pinned-register stores in Sg_MFIFOInitState use split address
+        # constants. Other routines supply both data symbols via relocations.
+        defines.extend(f"FFX_ADDR_{name}={layout['symbols'][name]}"
+                       for name in ("g_SgMfifoSide", "g_SgMfifoFullWaits")
+                       if name in layout.get("symbols", {}))
+    return defines
+
+
+def compile_units(key, layout, work, units):
     objects = {unit: work / f"u{i}.o" for i, unit in enumerate(units)}
 
     def compile_one(item):
         unit, obj = item
-        flags = defines
-        if unit == "game/main/sg_10DE98":
-            # The pinned-register stores in Sg_MFIFOInitState use split address
-            # constants. Other routines supply both data symbols via relocations.
-            flags = defines + [f"FFX_ADDR_{name}={layout['symbols'][name]}"
-                               for name in ("g_SgMfifoSide", "g_SgMfifoFullWaits")
-                               if name in layout.get("symbols", {})]
-        compile_unit(unit, obj, flags, key)
+        compile_unit(unit, obj, unit_defines(key, layout, unit), key)
 
     with ThreadPoolExecutor(max_workers=10) as pool:
         list(pool.map(compile_one, objects.items()))

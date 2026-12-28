@@ -3,62 +3,60 @@
 [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/arQfTWVf95)
 
 A C reconstruction of Final Fantasy X for PlayStation 2 (PAL, `SCES_504.90`).
-The code compiles to the same bytes as the original game.
+The matching build requires a retail ELF extracted from your disc. Most of
+the initialized data still comes from that file. The result is not shiftable.
+Moving code can invalidate fixed addresses in data and in battle effects.
 
-**Nine distinct resident EE executables match byte for byte across ten discs.**
-These cover PAL, Japan, both International editions, US retail, September 28,
-October 26, the OPM demo and the executable shared by the EU demo and beta.
-
-Across the eight distinct [non-PAL programs](docs/TARGETS.md), linking shared
-sources with release-specific variants accounts for 99.29% of EE `.text`.
-Reassembling 57 functions per program and checking alignment brings that
-to 100%. These builds use shared data and assembly from the verified PAL input.
-All six distinct `IOPSOUND.IRX` files also match byte for byte.
-All 710,130 detected battle-effect function instances match across the
-nine distinct sets of overlays. [Coverage and limits](docs/TARGETS.md#battle-effect-overlays)
-describe what the check includes.
-Run `make targets` to see which releases are available locally.
-The progress figures below apply to PAL.
-
-**Status:** every function known to be compiled from C has matching C code. The work now is readability:
-naming things, recovering types and removing compiler workarounds.
+Some units use an assembler rebuilt from Sony's GPL sources with
+[one fix](tools/cc/ee-as-delay/README.md) or
+[two fixes](tools/cc/ee-as-delay-r5900/README.md).
+[Non-PAL builds](docs/TARGETS.md) take both data and assembly from PAL.
 
 [Progress](#progress) · [Getting started](#getting-started) · [Documentation](#documentation) ·
 [Contributing](#contributing) · [Use of AI](#use-of-ai) · [License](#license)
 
+<!-- status.py begin -->
 ## Progress
 
-| Part | Matched | Coverage | Not in C |
-|---|---:|---:|---|
-| Main executable | 11,409 functions | 100% | 213 handwritten assembly functions (18,328 bytes) |
-| Battle-effect overlays (584) | 99,548 function instances | 100% | None |
-| Sound driver (`IOPSOUND.IRX`) | 422 functions | 100% | 67 SDK import stubs |
-| VU1 microcode | 1,788 instructions | 100% | Built from [`vu/*.vsm`](vu) |
+The resident EE executables match byte for byte across 10 identified discs
+(9 distinct layouts). The 6 distinct `IOPSOUND.IRX` drivers also match.
+The [release report](docs/progress.json) lists 8 unverified editions separately.
+Run `make targets` to see which releases are available locally.
 
-Coverage leaves out [proven handwritten assembly](docs/ASM_POLICY.md), which was never C.
-The 24 Sony SDK modules for the IOP are [listed](docs/IOP_VU_INVENTORY.md) but not decompiled.
+### PAL resident code
 
-The [code map](docs/codemap.svg) shows every part of the game as tiles. Open it and hover over a tile for details.
+| Origin | Linked functions | Function bytes |
+|---|---:|---:|
+| C without emitted inline assembly | 10,746 | 1,651,000 |
+| C containing inline assembly | 666 | 403,824 |
+| Assembly from repository sources | 16 | 3,688 |
+| Assembly generated from the retail ELF | 197 | 14,640 |
 
-<details>
-<summary>Coverage in bytes, with handwritten assembly included</summary>
+The catalogue groups some adjacent symbols. It counts 11,409 C entries.
+The table counts 11,412 linked C functions, including local functions.
+An inline assembly instruction from a macro or inlined helper puts the entire
+function in the second row. See [how the counts work](docs/REPORTING.md).
 
-| Scope | Bytes matched in C | Known function bytes | C share |
-|---|---:|---:|---:|
-| Main executable | 2,054,844 | 2,073,172 | 99.12% |
-| Overlays, counting every copy | 17,342,680 | 17,342,680 | 100% |
-| Combined | 19,397,524 | 19,415,852 | 99.91% |
+Most of PAL `.data` is still a blob from the retail executable. Compiled
+sources supply 1,896 of its 2,525,596 bytes in the packed ELF.
+The linker map covers 2,525,696 bytes, including
+100 trailing bytes outside the packed section.
+The link has 514 absolute symbols among 22,416 globals and
+96 bytes between linked `.text` and the fixed start of `.data`.
 
-The main executable includes six C functions and four assembly entries at the start of `.text`.
-The assembly count includes 34 routines (8,240 bytes) with portable C alternatives.
-The PS2 build selects their assembly implementations.
+### Battle effects
 
-Many overlays share code. Counted once each, the overlays have 4,219 distinct function bodies, an estimated
-1,576,788 bytes ([report](docs/overlay-progress.json)).
+Each unit or selected function is checked separately after relocation.
+All 710,130 detected function instances match across the distinct layouts.
+The denominator is heuristic. PAL has 17,342,680 detected function
+bytes including repeated code and 1,576,788 bytes after
+[relocation-aware deduplication](docs/REPORTING.md#battle-effects).
 
-</details>
+PAL VU1 microcode builds from [assembly sources](vu) (1,788 instructions).
+The [Sony SDK modules](docs/IOP_VU_INVENTORY.md) are outside this scope.
 
-For current numbers, run `python3 -P tools/status.py`. To redraw the map, run `python3 -P tools/codemap.py`.
+Run `make progress` to regenerate the report and this section.
+<!-- status.py end -->
 
 ## Getting started
 

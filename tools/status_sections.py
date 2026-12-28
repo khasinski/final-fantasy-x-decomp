@@ -1,0 +1,184 @@
+"""Measure resident code and initialized data from linker artifacts."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+from tools import target_image
+from tools.ee_elf import LAYOUTS
+from tools.target_hasm import sources
+from tools.targets import REGISTRY
+from tools.verify_target import sections
+
+DATA = (".data", ".rodata", ".lit4")
+KINDS = ("c", "c_with_asm", "source_assembly", "retail_assembly")
+
+
+def symbols(elf):
+    parts = sections(elf)
+    strings = parts[".strtab"][1]
+    for off, addr, size, info, _, index in struct.iter_unpack("<IIIBBH", parts[".symtab"][1]):
+        name = strings[off:strings.index(b"\0", off)].decode()
+        yield name, addr, size, info, index
+
+
+def link_facts(elf, script):
+    globals_ = [index for _, _, _, info, index in symbols(elf) if info >> 4 == 1]
+    parts = sections(elf)
+    start, body = parts[".text"]
+    text = re.sub(r"/\*.*?\*/", "", script, flags=re.S)
+    assignment = r"^\s*[\w.$]+\s*=\s*0x[\da-fA-F]+\s*;"
+    includes = {p: len(re.findall(assignment, Path(p).read_text(), re.M))
+                for p in re.findall(r"^INCLUDE\s+(\S+)", text, re.M)}
+    fallback = Path("build/pal_data.ld").read_text()
+    return dict(globals=len(globals_), absolute_globals=globals_.count(0xfff1),
+                symbol_addresses=len(re.findall(assignment, text, re.M)),
+                included_addresses=includes,
+                fallback_addresses=len(re.findall(r"^PROVIDE\(\S+ = 0x\w+\);", fallback, re.M)),
+                section_addresses=len(re.findall(r"^\s*\.\s*=\s*0x\w+\s*;", text, re.M)),
+                relative_placements=len(re.findall(r"^\s*\.\s*=\s*0x\w+\s*-\s*0x\w+\s*;", text, re.M)),
+                after_text_bytes=parts[".data"][0] - start - len(body))
+
+
+def data_totals(tags):
+    counts = Counter(tags)
+    return dict(bytes=len(tags), source=counts[1], retail_elf=counts[2] + counts[3] + counts[4],
+                zero_fill=counts[0], retail_copy=counts[2], retail_relocated=counts[3],
+                retail_converted=counts[4])
+
+
+def pal_data(elf, link_map):
+    """Use actual input section extents. Ignore the discarded section list."""
+    report = {}
+    for name in DATA:
+        base, raw = sections(elf)[name]
+        body = link_map.split("\n" + name + " ", 1)[1].split("\n.", 1)[0]
+        tags = bytearray(len(raw))
+        inputs = re.findall(r"^ (\.\S+)\s+(0x\w+)\s+(0x\w+) (build/\S+\.o)$", body, re.M)
+        for section, addr, size, path in inputs:
+            off, length = int(addr, 0) - base, int(size, 0)
+            if not length:
+                continue
+            if off < 0 or off + length > len(tags) or any(tags[off:off+length]):
+                raise ValueError(f"{name}: invalid map entry for {path}")
+            tag = 1 if path.startswith("build/src/") else 2
+            tags[off:off+length] = bytes([tag]) * length
+        if not inputs or any(x for x, tag in zip(raw, tags) if not tag):
+            raise ValueError(f"Unattributed bytes in {name}")
+        packed = LAYOUTS["pal"].sections()[name][1]
+        report[name] = dict(data_totals(tags[:packed]), link_span=data_totals(tags))
+    return report
+
+
+class Provenance:
+    """Follow writes, including overrides of a previously copied PAL interval."""
+    def __init__(self, spans):
+        self.spans = spans
+        self.tags = {k: bytearray(spans[k][1]) for k in DATA}
+        self.pieces = Counter()
+
+    def place(self, section, addr, size, owner):
+        tag = {"pal_copy": 2, "pal_relocated": 3, "menu_shapes": 4, "grid_particles": 4}.get(owner, 1)
+        off = addr - self.spans[section][0]
+        self.tags[section][off:off+size] = bytes([tag]) * size
+        self.pieces[owner] += 1
+
+    def report(self):
+        return {k: data_totals(v) for k, v in self.tags.items()}
+
+
+def code_totals(records):
+    sizes = Counter()
+    counts = Counter()
+    for kind, size in records:
+        sizes[kind] += size
+        counts[kind] += 1
+    return {k: dict(functions=counts[k], bytes=sizes[k]) for k in KINDS}
+
+
+def resident_code(elf, text, evidence, asm, retail, extra=None):
+    """Charge each nonempty STT_FUNC once. Only .text is in scope."""
+    inline = {n for names in evidence.values() for n, uses in names.items() if uses}
+    emitted = {n for names in evidence.values() for n in names}
+    if len(emitted) != sum(map(len, evidence.values())):
+        raise ValueError("Ambiguous compiler function names across units")
+    start, raw = text
+    tags = bytearray(len(raw))
+    records = []
+
+    def mark(addr, size, tag):
+        off = addr - start
+        if off < 0 or off + size > len(tags) or any(tags[off:off+size]):
+            raise ValueError(f"Overlapping or invalid symbol at {addr:#x}")
+        tags[off:off+size] = bytes([tag]) * size
+
+    for name, addr, size, info, index in symbols(elf):
+        if not size or index == 0xfff1 or not start <= addr < start + len(raw):
+            continue
+        if info & 15 == 1 and name in ("g_YiAsciiFont8x16", "g_YiAsciiFont8x8"):
+            mark(addr, size, 2)
+        if info & 15 != 2:
+            continue
+        if name in retail:
+            kind = "retail_assembly"
+        elif name in asm:
+            kind = "source_assembly"
+        elif name in emitted:
+            kind = "c_with_asm" if name in inline else "c"
+        else:
+            raise ValueError(f"No compiler evidence for {name} at {addr:#x}")
+        mark(addr, size, 1)
+        records.append((kind, size))
+    if extra:
+        for addr, size in extra.values():
+            mark(addr, size, 1)
+            records.append(("retail_assembly", size))
+    if any(b for b, tag in zip(raw, tags) if not tag):
+        raise ValueError("Nonzero .text outside classified symbols")
+    return dict(code_totals(records), text_bytes=len(raw), embedded_data=tags.count(2),
+                zero_fill=tags.count(0))
+
+
+def resident(key, evidence):
+    folder = Path("build/targets") / key
+    spec = REGISTRY[key]
+    layout = LAYOUTS[spec.get("layout", key)]
+    data = Provenance(layout.sections())
+    image, _ = target_image.rebuild(key, folder, layout, trace=data.place)
+    if hashlib.sha256(image).hexdigest() != spec["elf_sha256"] or image != (folder / "ee.elf").read_bytes():
+        raise ValueError(f"{key}: rebuild or saved image differs from registered ELF")
+    text = sections(image)[".text"]
+    catalogue = {n: int(size, 0) for n, addr, size in map(str.split, Path("config/funcs.txt").read_text().splitlines())
+                 if int(addr, 0) not in (0x17a600, 0x186c00)}
+    # The Japanese kernel wrappers have leading underscores. In that
+    # layout the public names are C functions, unlike PAL's syscall stubs.
+    wrappers = set(re.findall(r'INCLUDE_HASM\("sdk/libkernl/tty", (\w+)\)',
+                              Path("src/sdk/libkernl/tty.c").read_text()))
+    services = wrappers - evidence["sdk/libkernl/tty"].keys()
+    if key == "pal":
+        elf = Path("build/SCES_504.90.elf").read_bytes()
+        for name, (_, raw) in sections(image).items():
+            if name in (*DATA, ".text") and sections(elf)[name][1][:len(raw)] != raw:
+                raise ValueError(f"PAL link output differs in {name}")
+        asm = {l.split()[0] for l in Path("config/handwritten.txt").read_text().splitlines()
+               if l.strip() and not l.startswith("#")}
+        code = resident_code(elf, text, evidence, asm, set(sources()) | services)
+        return dict(code=code, data=pal_data(elf, Path("build/SCES_504.90.map").read_text()),
+                    link=link_facts(elf, Path("config/SCES_504.90.link.ld").read_text()),
+                    catalogue=dict(functions=len(catalogue), c_functions=len(catalogue.keys() - asm),
+                                   policy_assembly=len(catalogue.keys() & asm)))
+    progress = json.loads((folder / "progress.json").read_bytes())
+    hasm = json.loads((folder / "hasm.json").read_bytes())
+    split = {n: (int(v, 0), catalogue[n]) for n, v in hasm["functions"].items()}
+    elf = (folder / "units.elf").read_bytes()
+    asm = (set(progress["assembly_functions"]) - wrappers) | services
+    code = resident_code(elf, text, evidence, asm, set(), split)
+    ranges = progress["ranges"]
+    units = sum(r["section"] == ".text" and "function" not in r for r in ranges)
+    singles = sum(r["section"] == ".text" and "function" in r for r in ranges)
+    pieces = dict(whole_units=units, individual_functions=singles, retail_functions=len(split),
+                  text_total=units + singles + len(split), linked_data_ranges=len(ranges)-units-singles,
+                  data_writes_by_origin=dict(data.pieces))
+    return dict(code=code, data=data.report(), fixed=pieces, retail_input="pal")

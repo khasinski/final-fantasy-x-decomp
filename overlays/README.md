@@ -58,14 +58,15 @@ After verification, refresh the reports:
 
 ```sh
 python3 -P tools/overlay_map.py
-python3 -P tools/status.py --write-report docs/progress.json
+make progress
 python3 -P tools/codemap.py
 ```
 
 Coverage counts function bytes, with shared code counted in each container.
 Function boundaries are estimated. Full figures are in
-[overlay-progress.json](../docs/overlay-progress.json); the main [README](../README.md)
-combines overlays with the resident ELF.
+[overlay-progress.json](../docs/overlay-progress.json). The [release report](../docs/progress.json)
+also gives deduplicated bytes per disc, separately from the resident ELF.
+See the [reporting guide](../docs/REPORTING.md) for the inputs to `make progress`.
 
 The model-bounds function shared by the resident executable and 131 overlays is C in both places
 (`func_002B7EA0` in `src/game/op/op_2B6B50.c` and the unit `group11/09044/ovl_09044_p1_bbox.c`).

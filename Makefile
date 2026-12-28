@@ -33,6 +33,16 @@ ifneq ($(strip $(wildcard config/ee_data/$(TARGET).json) $(filter eubeta,$(TARGE
 endif
 endif
 
+# Rebuild the inputs before measuring them. The generator verifies each
+# overlay object during classification, using the same fixed placements.
+.PHONY: progress
+progress:
+	$(MAKE) build TARGET=pal
+	$(MAKE) verify-targets
+	$(MAKE) verify-targets-hasm
+	$(MAKE) verify-targets-iop
+	python3 -B tools/status.py --publish
+
 targets:
 	python3 -B -m tools.targets list
 

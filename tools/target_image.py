@@ -94,13 +94,13 @@ def linked_data(progress, linked):
         yield name, addr, raw
 
 
-def assemble_data(spans, source, recipe, symbols, functions, linked, pointers):
+def assemble_data(spans, source, recipe, symbols, functions, linked, pointers, *, trace=None):
     """Only data sections from the PAL split are shared. Never import code from an ELF."""
     out = {name: bytearray(spans[name][1]) for name in (".data", ".rodata", ".lit4")}
     owned = {n: bytearray(len(buf)) for n, buf in out.items()}
     stats = Counter()
 
-    def place(name, addr, raw, owner):
+    def place(name, addr, raw, owner, *, from_pal=False):
         offset = addr - spans[name][0]
         end = offset + len(raw)
         if not raw or offset < 0 or end > len(out[name]) or any(owned[name][offset:end]):
@@ -108,6 +108,8 @@ def assemble_data(spans, source, recipe, symbols, functions, linked, pointers):
         owned[name][offset:end] = b"\1" * len(raw)
         out[name][offset:end] = raw
         stats[owner] += len(raw)
+        if trace is not None:
+            trace(name, addr, len(raw), "pal_relocated" if from_pal else owner)
 
     mapping = []
     for name, start, end, old in regions(spans, source, recipe, symbols):
@@ -116,6 +118,8 @@ def assemble_data(spans, source, recipe, symbols, functions, linked, pointers):
         base, raw = source[name]
         out[name][start-spans[name][0]:end-spans[name][0]] = raw[old-base:old-base+end-start]
         mapping.append((old, old + end - start, start))
+        if trace is not None:
+            trace(name, start, end - start, "pal_copy")
 
     for name, addr, raw in linked:
         place(name, addr, raw, "linked")
@@ -183,7 +187,7 @@ def assemble_data(spans, source, recipe, symbols, functions, linked, pointers):
             value = int(functions[label], 0)
         else:
             value = translate(old, mapping + bss)
-        place(name, site, struct.pack("<I", value), kind + "_pointers")
+        place(name, site, struct.pack("<I", value), kind + "_pointers", from_pal=True)
 
     if unused:
         raise ValueError(f"Missing native slots for {sorted(unused)}")
@@ -191,7 +195,7 @@ def assemble_data(spans, source, recipe, symbols, functions, linked, pointers):
     return out, dict(stats)
 
 
-def rebuild(key, folder, layout):
+def rebuild(key, folder, layout, *, trace=None):
     spans = layout.sections()
     if key == "pal":
         # The regular PAL build already links the complete load segment.
@@ -220,7 +224,7 @@ def rebuild(key, folder, layout):
     functions = progress["functions"] | assembly["functions"]
     linked = linked_data(progress, sections((folder / "units.elf").read_bytes()))
     parts, stats = assemble_data(spans, source, recipe, symbols, functions, linked,
-                                 pointer_sites(DATA / "pal_pointers.tsv"))
+                                 pointer_sites(DATA / "pal_pointers.tsv"), trace=trace)
     parts[".text"] = text
     parts[".vutext"], _ = vu_programs(spans[".vutext"][0])
     return pack(layout, parts), stats

@@ -17,8 +17,7 @@ Outputs
   docs/overlay-ranking.tsv          top 500 OPEN function groups, sorted by size x containers
   docs/overlay-tus.tsv              top 100 candidate TUs, sorted by bytes x containers
   docs/overlay-families.tsv         chains of adjacent TUs sharing >= 80% of containers
-  docs/overlay-progress.json        function-based matched/open bytes (total + per container),
-                                    read by tools/status.py for docs/progress.json
+  docs/overlay-progress.json        function-based matched/open bytes (total + per container)
 
 Method
   1. Code discovery: control flow traced from the header vectors (0x00..0x18, 0x20..0x3C),

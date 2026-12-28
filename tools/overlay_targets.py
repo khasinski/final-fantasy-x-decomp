@@ -182,9 +182,8 @@ def source_index(key, i):
     return i
 
 
-def compile_one(folder, i, version):
+def compile_options(i, version):
     unit = RELEASE_UNITS[i]
-    obj = folder / object_name(i, version)
     flags = unit.get("cflags", ["-O2"])
     cc = unit.get("cc", CC)
     if version == "sprites":
@@ -230,7 +229,14 @@ def compile_one(folder, i, version):
         cc, flags = CC, ["-O2", "-DFFX_EFFECT_EARLY_TITLE"]
     elif version == "title":
         cc, flags = CC, ["-O2", "-DFFX_TARGET_INTL"]
-    cmd = [cc, "-c", *flags, "-G0", "-g0", "-Iinclude", "-Ioverlays", unit["src"], "-o", obj]
+    return cc, [*flags, "-G0", "-g0", "-Iinclude", "-Ioverlays"]
+
+
+def compile_one(folder, i, version):
+    unit = RELEASE_UNITS[i]
+    obj = folder / object_name(i, version)
+    cc, flags = compile_options(i, version)
+    cmd = [cc, "-c", *flags, unit["src"], "-o", obj]
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode:
         raise ValueError(f"{unit['src']}: {result.stderr}")
@@ -266,6 +272,7 @@ class Placement:
     obj: Object
     offset: int
     symbols: dict
+    object_file: str = ""
 
 
 def read_source(path, funcs):
@@ -328,7 +335,8 @@ def placements(folder, key="pal"):
                     syms[symbol] = symbol
             if None in syms.values():
                 raise ValueError(f"{unit['src']}: unknown symbol or input section")
-            groups[effect].append(Placement(RELEASE_UNITS[source]["src"], obj, start - BASE, syms))
+            groups[effect].append(Placement(RELEASE_UNITS[source]["src"], obj, start - BASE, syms,
+                                            object_name(source, version)))
     for group in groups.values():
         group.sort(key=lambda p: (p.offset, p.src))
     return groups
@@ -612,7 +620,8 @@ def function_entry(entry, name):
             symbols[symbol] = entry.symbols[symbol]
         else:
             raise ValueError(f"{entry.src}: unknown local symbol {symbol}")
-    return Placement(entry.src, obj, entry.offset + entry.obj.definitions[name], symbols)
+    return Placement(entry.src, obj, entry.offset + entry.obj.definitions[name], symbols,
+                     entry.object_file)
 
 
 def selected_entries(entries, item):

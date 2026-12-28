@@ -60,8 +60,8 @@ A function that stays assembly by this policy is included with `INCLUDE_HASM("<u
 This is the counterpart of a splat `hasm` segment (as used by e.g. Paper Mario and the Zelda decompilations): the
 assembly is the final form of that function, not unfinished decompilation. `tools/eeasm.py` writes these functions to
 `build/ee_hasm/<unit>/` at build time; like every other `.s` file derived from the ROM they are never committed.
-`INCLUDE_ASM` in `src/` therefore always means work that is still to be done, and `tools/status.py` reports both
-counts and warns when a function in `config/handwritten.txt` still uses `INCLUDE_ASM` (or the other way round).
+`INCLUDE_ASM` in `src/` therefore means work that is still to be done. The [build report](REPORTING.md)
+distinguishes assembly generated from the PAL ELF from assembly in the repository.
 
 In the battle-effect overlays `tools/overlay_map.py` marks an OPEN function as proven handwritten
 (`HANDWRITTEN`, outside every denominator) in two cases: it is a byte-identical placement of a resident function from
@@ -152,8 +152,8 @@ by `tools/vu0lift.py`.
 Rules:
 
 1. Only whole functions that are leaves and contain at least one VU0/MMI instruction. Nothing that C can express.
-2. The function stays in `config/handwritten.txt`; `tools/status.py` reports it as an **inline-asm wrapper**
-   (byte-exact, listed separately, never counted as C coverage).
+2. The function stays in `config/handwritten.txt`; `tools/status.py` counts these whole-function wrappers
+   as assembly from repository sources.
 3. Verification is bytes, as for everything else: `tools/vu0lift.py --check` compares each wrapper with the original
    encoding and exact size before `--apply` touches `src/`.
 4. Translation units whose wrappers need the period assembler (it fills the `jr $ra` delay slot with the last asm

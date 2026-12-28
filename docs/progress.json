@@ -1,100 +1,2572 @@
 {
-  "metric": "C-body byte coverage; full-game completion is not yet measurable",
-  "resident_elf": {
-    "catalogued_functions": 11612,
-    "c_functions": 11416,
-    "catalogued_function_bytes": 2070928,
-    "c_function_bytes": 2056348,
-    "coverage_percent": 99.29596779801133,
-    "policy_assembly_bytes": 14580,
-    "inline_asm_wrapper_functions": 0,
-    "inline_asm_wrapper_bytes": 0,
-    "decompilable_coverage_percent": 100.0
-  },
-  "ee_overlays": {
-    "containers": 584,
-    "distinct_payloads": 563,
-    "matched_units": 3357,
-    "containers_with_any_match": 584,
-    "containers_fully_matched": 584,
-    "containers_partially_matched": 0,
-    "matched_code_bytes": 17342680,
-    "code_bytes": 17342680,
-    "coverage_percent": 100.0,
-    "policy_assembly_bytes": 0,
-    "proven_handwritten_bytes": 0,
-    "proven_handwritten_functions": 0,
-    "decompilable_coverage_percent": 100.0,
-    "distinct_function_bytes": 1576788,
-    "distinct_matched_bytes": 1576788,
-    "distinct_coverage_percent": 100.0,
-    "distinct_policy_assembly_bytes": 0,
-    "distinct_proven_handwritten_bytes": 0,
-    "distinct_decompilable_coverage_percent": 100.0,
-    "policy_assembly_is_unverified_heuristic": true,
-    "basis": "function bytes from tools/overlay_map.py (linear sweep of each container's code hull; repeated code counted once per container; distinct_* counts each relocation-normalized body once)",
-    "heuristic_detected_instruction_bytes": 15119236,
-    "inventory_is_heuristic": true
-  },
-  "known_ee_estimate": {
-    "c_or_matched_bytes": 19399028,
-    "estimated_total_bytes": 19413608,
-    "coverage_percent": 99.9248980405909,
-    "decompilable_coverage_percent": 100.0,
-    "span_scenario_percent": 98.99309789621982,
-    "span_scenario_is_confidence_interval": false,
-    "basis": "Resident catalogued function bytes plus overlay function bytes, with repeated code counted in both scopes. Span scenario also counts gaps/data within identified code spans; neither is an exact whole-game percentage.",
-    "excluded_scopes": [
-      "IOP",
-      "VU",
-      "undiscovered EE code"
-    ]
-  },
-  "whole_game_coverage_percent": null,
-  "other_scopes": {
-    "IOP": {
-      "status": "game module .text verified byte-for-byte (iop/verify_iopsound.py)",
-      "rebuilt_text_bytes": 90240,
-      "coverage_percent": 99.02,
-      "decompilable_game_coverage_percent": 100.0,
-      "matched_bytes": 89360,
-      "matched_functions": 422,
-      "total_game_functions": 422,
-      "matched_units": 192,
-      "total_modules": 25,
-      "game_modules": 1,
-      "sdk_modules": 24,
-      "total_text_bytes": 439392,
-      "game_text_bytes": 90240,
-      "game_code_bytes": 89360,
-      "sdk_text_bytes": 349152,
-      "total_file_bytes": 664173,
-      "game_file_bytes": 141425
+  "quality": {
+    "debt_markers": {
+      "ALIAS": 1,
+      "CAST": 51,
+      "FAKE": 112,
+      "GOTO": 206,
+      "NAME": 18,
+      "ORDER": 187,
+      "PADDING": 119,
+      "REG": 231,
+      "STACK": 1,
+      "TYPE": 43,
+      "VOLATILE": 1
     },
-    "VU": {
-      "status": "100% built from source (vu/*.vsm -> build/vu/vutext.bin)",
-      "coverage_percent": 100.0,
-      "program_count": 2,
-      "vif_mpg_chunks": 8,
-      "instructions": 1788,
-      "matched_instructions": 1788,
-      "code_bytes": 14304,
-      "matched_code_bytes": 14304,
-      "vutext_section_bytes": 14416
+    "directories": {
+      "include": {
+        "asm_empty_barrier": 1,
+        "asm_plain_mips": 79,
+        "asm_system": 7,
+        "asm_vu0_mmi": 138,
+        "pointer_null": 1
+      },
+      "include/ffx": {
+        "asm_plain_mips": 4,
+        "asm_symbol_alias": 7,
+        "asm_system": 1,
+        "asm_vu0_mmi": 87,
+        "data_names": 44,
+        "func_names": 163,
+        "goto": 1,
+        "pointer_literal": 15,
+        "pointer_mmio": 30,
+        "pointer_null": 1
+      },
+      "iop/iopsound": {
+        "asm_plain_mips": 2,
+        "asm_register_pin": 1,
+        "goto": 19,
+        "offset_deref": 58,
+        "pointer_null": 1
+      },
+      "iop/iopsound/types": {},
+      "overlays": {
+        "asm_empty_barrier": 18,
+        "asm_plain_mips": 28,
+        "asm_register_pin": 15,
+        "asm_symbol_alias": 72,
+        "asm_system": 1,
+        "asm_vu0_mmi": 289,
+        "func_names": 12,
+        "goto": 16,
+        "offset_deref": 16,
+        "pointer_literal": 12,
+        "pointer_mmio": 5,
+        "pointer_null": 4
+      },
+      "overlays/group11": {},
+      "overlays/group11/09044": {
+        "asm_empty_barrier": 5,
+        "asm_register_pin": 10,
+        "asm_symbol_alias": 1,
+        "asm_vu0_mmi": 1,
+        "data_names": 8,
+        "func_names": 3,
+        "goto": 1,
+        "offset_deref": 7,
+        "pointer_literal": 1,
+        "pointer_mmio": 3
+      },
+      "overlays/group11/09047": {
+        "func_names": 1
+      },
+      "overlays/group11/09048": {},
+      "overlays/group11/09049": {},
+      "overlays/group11/09050": {},
+      "overlays/group11/09051": {},
+      "overlays/group11/09052": {},
+      "overlays/group11/09053": {},
+      "overlays/group11/09054": {},
+      "overlays/group11/09062": {},
+      "overlays/group11/09063": {},
+      "overlays/group11/09064": {
+        "offset_deref": 7
+      },
+      "overlays/group11/09065": {
+        "asm_symbol_alias": 1,
+        "data_names": 8,
+        "func_names": 2,
+        "pointer_literal": 1,
+        "pointer_mmio": 1
+      },
+      "overlays/group11/09076": {},
+      "overlays/group11/09086": {
+        "data_names": 93,
+        "goto": 4,
+        "offset_deref": 2
+      },
+      "overlays/group11/09088": {},
+      "overlays/group11/09089": {
+        "data_names": 4,
+        "func_names": 20
+      },
+      "overlays/group11/09090": {},
+      "overlays/group11/09096": {},
+      "overlays/group11/09097": {},
+      "overlays/group11/09098": {},
+      "overlays/group11/09099": {},
+      "overlays/group11/09108": {},
+      "overlays/group11/09109": {},
+      "overlays/group11/09111": {},
+      "overlays/group11/09114": {
+        "data_names": 75,
+        "func_names": 1,
+        "goto": 2,
+        "offset_deref": 1
+      },
+      "overlays/group11/09115": {
+        "func_names": 4,
+        "goto": 4
+      },
+      "overlays/group11/09116": {},
+      "overlays/group11/09118": {},
+      "overlays/group11/09120": {},
+      "overlays/group11/09121": {},
+      "overlays/group11/09122": {},
+      "overlays/group11/09123": {},
+      "overlays/group11/09124": {},
+      "overlays/group11/09125": {
+        "asm_system": 1
+      },
+      "overlays/group11/09126": {},
+      "overlays/group11/09127": {},
+      "overlays/group11/09128": {},
+      "overlays/group11/09129": {},
+      "overlays/group11/09130": {},
+      "overlays/group11/09132": {},
+      "overlays/group11/09133": {},
+      "overlays/group11/09134": {},
+      "overlays/group11/09135": {},
+      "overlays/group11/09136": {},
+      "overlays/group11/09137": {},
+      "overlays/group11/09138": {},
+      "overlays/group11/09139": {},
+      "overlays/group11/09140": {},
+      "overlays/group11/09141": {},
+      "overlays/group11/09142": {
+        "asm_empty_barrier": 1,
+        "data_names": 21,
+        "func_names": 24,
+        "goto": 1
+      },
+      "overlays/group11/09144": {},
+      "overlays/group11/09145": {},
+      "overlays/group11/09146": {},
+      "overlays/group11/09147": {},
+      "overlays/group11/09148": {},
+      "overlays/group11/09149": {},
+      "overlays/group11/09150": {
+        "goto": 5
+      },
+      "overlays/group11/09152": {},
+      "overlays/group11/09154": {},
+      "overlays/group11/09156": {},
+      "overlays/group11/09158": {},
+      "overlays/group11/09160": {},
+      "overlays/group11/09161": {},
+      "overlays/group11/09164": {},
+      "overlays/group11/09165": {},
+      "overlays/group11/09168": {
+        "data_names": 8,
+        "pointer_mmio": 1
+      },
+      "overlays/group11/09169": {
+        "data_names": 8,
+        "pointer_mmio": 1
+      },
+      "overlays/group11/09170": {},
+      "overlays/group11/09171": {},
+      "overlays/group11/09172": {},
+      "overlays/group11/09176": {},
+      "overlays/group11/09177": {},
+      "overlays/group11/09178": {},
+      "overlays/group11/09188": {
+        "goto": 5
+      },
+      "overlays/group11/09190": {
+        "goto": 5
+      },
+      "overlays/group11/09192": {
+        "data_names": 11,
+        "func_names": 7
+      },
+      "overlays/group11/09193": {},
+      "overlays/group11/09194": {
+        "asm_empty_barrier": 21,
+        "asm_register_pin": 12,
+        "data_names": 35,
+        "func_names": 12,
+        "goto": 5
+      },
+      "overlays/group11/09196": {
+        "data_names": 1,
+        "func_names": 1
+      },
+      "overlays/group11/09197": {
+        "asm_register_pin": 1,
+        "data_names": 1,
+        "func_names": 3
+      },
+      "overlays/group11/09198": {
+        "data_names": 12,
+        "func_names": 3
+      },
+      "overlays/group11/09199": {
+        "data_names": 3,
+        "func_names": 1,
+        "goto": 10
+      },
+      "overlays/group11/09203": {},
+      "overlays/group11/09206": {},
+      "overlays/group11/09207": {},
+      "overlays/group11/09208": {
+        "data_names": 1,
+        "goto": 11
+      },
+      "overlays/group11/09209": {},
+      "overlays/group11/09210": {},
+      "overlays/group11/09212": {
+        "asm_register_pin": 1,
+        "goto": 1,
+        "pointer_null": 2
+      },
+      "overlays/group11/09214": {
+        "data_names": 12,
+        "func_names": 3
+      },
+      "overlays/group11/09215": {},
+      "overlays/group11/09216": {},
+      "overlays/group11/09217": {
+        "data_names": 14
+      },
+      "overlays/group11/09218": {},
+      "overlays/group11/09220": {},
+      "overlays/group11/09221": {},
+      "overlays/group11/09222": {},
+      "overlays/group11/09223": {},
+      "overlays/group11/09224": {},
+      "overlays/group11/09226": {},
+      "overlays/group11/09227": {
+        "func_names": 1,
+        "offset_deref": 2
+      },
+      "overlays/group11/09228": {
+        "data_names": 5,
+        "func_names": 3
+      },
+      "overlays/group11/09229": {
+        "data_names": 1,
+        "func_names": 1,
+        "offset_deref": 1
+      },
+      "overlays/group11/09230": {
+        "data_names": 6,
+        "goto": 2
+      },
+      "overlays/group11/09231": {},
+      "overlays/group11/09232": {
+        "asm_register_pin": 2,
+        "data_names": 7,
+        "func_names": 3,
+        "goto": 1
+      },
+      "overlays/group11/09233": {},
+      "overlays/group11/09235": {},
+      "overlays/group11/09237": {
+        "data_names": 6,
+        "pointer_literal": 1
+      },
+      "overlays/group11/09238": {},
+      "overlays/group11/09239": {
+        "pointer_literal": 1
+      },
+      "overlays/group11/09240": {},
+      "overlays/group11/09241": {},
+      "overlays/group11/09242": {},
+      "overlays/group11/09243": {},
+      "overlays/group11/09244": {},
+      "overlays/group11/09245": {
+        "goto": 3
+      },
+      "overlays/group11/09246": {
+        "asm_register_pin": 1,
+        "data_names": 23,
+        "goto": 1
+      },
+      "overlays/group11/09247": {
+        "goto": 2
+      },
+      "overlays/group11/09249": {
+        "data_names": 2
+      },
+      "overlays/group11/09250": {
+        "data_names": 4,
+        "func_names": 3
+      },
+      "overlays/group11/09251": {
+        "goto": 3
+      },
+      "overlays/group11/09261": {},
+      "overlays/group11/09265": {},
+      "overlays/group11/09273": {},
+      "overlays/group11/09275": {},
+      "overlays/group11/09277": {},
+      "overlays/group11/09285": {},
+      "overlays/group11/09286": {},
+      "overlays/group11/09287": {},
+      "overlays/group11/09288": {},
+      "overlays/group11/09289": {},
+      "overlays/group11/09290": {},
+      "overlays/group11/09291": {},
+      "overlays/group11/09292": {},
+      "overlays/group11/09293": {},
+      "overlays/group11/09294": {},
+      "overlays/group11/09295": {},
+      "overlays/group11/09296": {},
+      "overlays/group11/09297": {},
+      "overlays/group11/09299": {
+        "data_names": 9,
+        "func_names": 5
+      },
+      "overlays/group11/09301": {},
+      "overlays/group11/09304": {},
+      "overlays/group11/09306": {
+        "data_names": 6
+      },
+      "overlays/group11/09307": {},
+      "overlays/group11/09310": {
+        "asm_empty_barrier": 1,
+        "asm_register_pin": 1
+      },
+      "overlays/group11/09311": {
+        "pointer_literal": 10
+      },
+      "overlays/group11/09313": {
+        "data_names": 2
+      },
+      "overlays/group11/09314": {},
+      "overlays/group11/09315": {},
+      "overlays/group11/09316": {
+        "data_names": 1,
+        "goto": 4
+      },
+      "overlays/group11/09317": {
+        "goto": 7,
+        "offset_deref": 1
+      },
+      "overlays/group11/09318": {},
+      "overlays/group11/09319": {},
+      "overlays/group11/09320": {
+        "pointer_literal": 8
+      },
+      "overlays/group11/09327": {
+        "data_names": 12,
+        "func_names": 3
+      },
+      "overlays/group11/09328": {
+        "asm_empty_barrier": 1
+      },
+      "overlays/group11/09329": {},
+      "overlays/group11/09332": {},
+      "overlays/group11/09335": {
+        "data_names": 8,
+        "offset_deref": 5,
+        "pointer_mmio": 1
+      },
+      "overlays/group11/09336": {
+        "data_names": 4,
+        "func_names": 2
+      },
+      "overlays/group11/09337": {
+        "data_names": 33,
+        "func_names": 2
+      },
+      "overlays/group11/09339": {},
+      "overlays/group11/09341": {
+        "goto": 4,
+        "pointer_mmio": 1
+      },
+      "overlays/group11/09342": {},
+      "overlays/group11/09343": {},
+      "overlays/group11/09344": {},
+      "overlays/group11/09345": {},
+      "overlays/group11/09347": {},
+      "overlays/group11/09348": {},
+      "overlays/group11/09349": {},
+      "overlays/group11/09351": {
+        "data_names": 2,
+        "func_names": 4
+      },
+      "overlays/group11/09352": {},
+      "overlays/group11/09354": {},
+      "overlays/group11/09355": {},
+      "overlays/group11/09356": {
+        "data_names": 2
+      },
+      "overlays/group11/09357": {
+        "pointer_literal": 1
+      },
+      "overlays/group11/09358": {},
+      "overlays/group11/09360": {},
+      "overlays/group11/09361": {
+        "asm_register_pin": 1,
+        "goto": 1
+      },
+      "overlays/group11/09362": {},
+      "overlays/group11/09369": {},
+      "overlays/group11/09374": {},
+      "overlays/group11/09376": {},
+      "overlays/group11/09377": {},
+      "overlays/group11/09379": {},
+      "overlays/group11/09380": {},
+      "overlays/group11/09381": {},
+      "overlays/group11/09382": {},
+      "overlays/group11/09383": {},
+      "overlays/group11/09385": {},
+      "overlays/group11/09386": {
+        "goto": 1
+      },
+      "overlays/group11/09387": {},
+      "overlays/group11/09391": {},
+      "overlays/group11/09392": {
+        "pointer_literal": 2
+      },
+      "overlays/group11/09393": {},
+      "overlays/group11/09394": {},
+      "overlays/group11/09395": {
+        "asm_empty_barrier": 2,
+        "asm_register_pin": 2,
+        "func_names": 12,
+        "offset_deref": 1
+      },
+      "overlays/group11/09396": {
+        "offset_deref": 1
+      },
+      "overlays/group11/09397": {},
+      "overlays/group11/09398": {},
+      "overlays/group11/09400": {},
+      "overlays/group11/09401": {},
+      "overlays/group11/09403": {},
+      "overlays/group11/09404": {
+        "pointer_literal": 1
+      },
+      "overlays/group11/09405": {},
+      "overlays/group11/09409": {},
+      "overlays/group11/09411": {},
+      "overlays/group11/09412": {
+        "func_names": 2
+      },
+      "overlays/group11/09413": {},
+      "overlays/group11/09414": {},
+      "overlays/group11/09415": {},
+      "overlays/group11/09416": {
+        "func_names": 2
+      },
+      "overlays/group11/09418": {},
+      "overlays/group11/09419": {
+        "func_names": 2
+      },
+      "overlays/group11/09420": {},
+      "overlays/group11/09421": {},
+      "overlays/group11/09422": {},
+      "overlays/group11/09423": {
+        "goto": 2
+      },
+      "overlays/group11/09424": {},
+      "overlays/group11/09425": {},
+      "overlays/group11/09426": {},
+      "overlays/group11/09427": {},
+      "overlays/group11/09428": {
+        "data_names": 2
+      },
+      "overlays/group11/09429": {},
+      "overlays/group11/09431": {
+        "asm_empty_barrier": 1,
+        "data_names": 5,
+        "func_names": 7,
+        "goto": 22,
+        "offset_deref": 6
+      },
+      "overlays/group11/09432": {
+        "goto": 4
+      },
+      "overlays/group11/09433": {
+        "goto": 2
+      },
+      "overlays/group11/09434": {},
+      "overlays/group11/09435": {},
+      "overlays/group11/09436": {},
+      "overlays/group11/09437": {
+        "pointer_literal": 4
+      },
+      "overlays/group11/09438": {},
+      "overlays/group11/09439": {},
+      "overlays/group11/09440": {},
+      "overlays/group11/09441": {},
+      "overlays/group11/09442": {},
+      "overlays/group11/09443": {},
+      "overlays/group11/09444": {},
+      "overlays/group11/09445": {},
+      "overlays/group11/09446": {},
+      "overlays/group11/09448": {},
+      "overlays/group11/09455": {},
+      "overlays/group11/09456": {},
+      "overlays/group11/09457": {},
+      "overlays/group11/09458": {},
+      "overlays/group11/09459": {},
+      "overlays/group11/09460": {},
+      "overlays/group11/09461": {},
+      "overlays/group11/09463": {},
+      "overlays/group11/09464": {},
+      "overlays/group11/09465": {},
+      "overlays/group11/09466": {
+        "func_names": 3
+      },
+      "overlays/group11/09468": {
+        "goto": 3
+      },
+      "overlays/group11/09469": {},
+      "overlays/group11/09470": {
+        "func_names": 1,
+        "pointer_mmio": 1
+      },
+      "overlays/group11/09472": {},
+      "overlays/group11/09473": {},
+      "overlays/group11/09474": {},
+      "overlays/group11/09475": {},
+      "overlays/group11/09476": {},
+      "overlays/group11/09478": {},
+      "overlays/group11/09479": {},
+      "overlays/group11/09483": {},
+      "overlays/group11/09484": {},
+      "overlays/group11/09485": {},
+      "overlays/group11/09486": {},
+      "overlays/group11/09487": {
+        "func_names": 14
+      },
+      "overlays/group11/09488": {},
+      "overlays/group11/09489": {
+        "goto": 3
+      },
+      "overlays/group11/09490": {},
+      "overlays/group11/09491": {},
+      "overlays/group11/09492": {
+        "data_names": 14
+      },
+      "overlays/group11/09493": {},
+      "overlays/group11/09494": {},
+      "overlays/group11/09503": {},
+      "overlays/group11/09513": {},
+      "overlays/group11/09514": {},
+      "overlays/group11/09516": {},
+      "overlays/group11/09517": {
+        "pointer_literal": 7
+      },
+      "overlays/group11/09518": {},
+      "overlays/group11/09519": {},
+      "overlays/group11/09520": {},
+      "overlays/group11/09521": {},
+      "overlays/group11/09522": {
+        "func_names": 1,
+        "goto": 2
+      },
+      "overlays/group11/09523": {},
+      "overlays/group11/09524": {},
+      "overlays/group11/09525": {
+        "data_names": 4
+      },
+      "overlays/group11/09526": {
+        "goto": 2
+      },
+      "overlays/group11/09527": {},
+      "overlays/group11/09528": {
+        "func_names": 2
+      },
+      "overlays/group11/09530": {
+        "func_names": 2
+      },
+      "overlays/group11/09531": {
+        "func_names": 2
+      },
+      "overlays/group11/09532": {},
+      "overlays/group11/09533": {},
+      "overlays/group11/09534": {
+        "func_names": 2
+      },
+      "overlays/group11/09535": {},
+      "overlays/group11/09536": {},
+      "overlays/group11/09537": {},
+      "overlays/group11/09538": {},
+      "overlays/group11/09539": {},
+      "overlays/group11/09540": {
+        "func_names": 2
+      },
+      "overlays/group11/09541": {
+        "func_names": 8
+      },
+      "overlays/group11/09542": {
+        "func_names": 3
+      },
+      "overlays/group11/09543": {},
+      "overlays/group11/09549": {
+        "func_names": 5
+      },
+      "overlays/group11/09551": {},
+      "overlays/group11/09552": {},
+      "overlays/group11/09554": {},
+      "overlays/group11/09555": {},
+      "overlays/group11/09556": {
+        "goto": 12
+      },
+      "overlays/group11/09557": {
+        "data_names": 18,
+        "func_names": 2,
+        "goto": 7
+      },
+      "overlays/group11/09558": {
+        "data_names": 84,
+        "goto": 4
+      },
+      "overlays/group11/09559": {
+        "data_names": 20,
+        "func_names": 4
+      },
+      "overlays/group11/09563": {},
+      "overlays/group11/09565": {},
+      "overlays/group11/09566": {},
+      "overlays/group11/09567": {
+        "func_names": 2
+      },
+      "overlays/group11/09569": {},
+      "overlays/group11/09570": {},
+      "overlays/group11/09571": {
+        "func_names": 2
+      },
+      "overlays/group11/09572": {},
+      "overlays/group11/09573": {},
+      "overlays/group11/09574": {
+        "asm_register_pin": 1,
+        "func_names": 4
+      },
+      "overlays/group11/09575": {
+        "asm_register_pin": 1,
+        "func_names": 5
+      },
+      "overlays/group11/09577": {
+        "data_names": 2
+      },
+      "overlays/group11/09578": {},
+      "overlays/group11/09579": {},
+      "overlays/group11/09580": {
+        "func_names": 3
+      },
+      "overlays/group11/09581": {
+        "func_names": 2
+      },
+      "overlays/group11/09583": {
+        "func_names": 2
+      },
+      "overlays/group11/09584": {
+        "func_names": 5
+      },
+      "overlays/group11/09595": {},
+      "overlays/group11/09598": {},
+      "overlays/group11/09605": {
+        "data_names": 4,
+        "func_names": 3
+      },
+      "overlays/group11/09606": {},
+      "overlays/group11/09607": {},
+      "overlays/group11/09608": {},
+      "overlays/group11/09609": {},
+      "overlays/group11/09612": {},
+      "overlays/group11/09613": {
+        "data_names": 7,
+        "func_names": 3
+      },
+      "overlays/group11/09614": {
+        "goto": 6
+      },
+      "overlays/group11/09615": {},
+      "overlays/group11/09616": {},
+      "overlays/group11/09617": {
+        "func_names": 1,
+        "goto": 7
+      },
+      "overlays/group11/09621": {
+        "data_names": 49,
+        "func_names": 1,
+        "goto": 24
+      },
+      "overlays/group11/09622": {
+        "goto": 5
+      },
+      "overlays/group11/09629": {
+        "goto": 7
+      },
+      "overlays/group11/09630": {},
+      "overlays/group11/09631": {},
+      "overlays/group11/09632": {},
+      "overlays/group11/09633": {},
+      "overlays/group11/09634": {},
+      "overlays/group11/09635": {},
+      "overlays/group11/09640": {},
+      "overlays/group11/09641": {
+        "func_names": 1,
+        "goto": 1
+      },
+      "overlays/group11/09642": {
+        "pointer_null": 3
+      },
+      "overlays/group11/09643": {},
+      "overlays/group11/09644": {},
+      "overlays/group11/09645": {
+        "goto": 1
+      },
+      "overlays/group11/09646": {},
+      "overlays/group11/09647": {
+        "func_names": 1,
+        "goto": 4
+      },
+      "overlays/group11/09649": {
+        "data_names": 1
+      },
+      "overlays/group11/09650": {},
+      "overlays/group11/09651": {
+        "func_names": 3
+      },
+      "overlays/group11/09652": {
+        "func_names": 3
+      },
+      "overlays/group11/09653": {
+        "func_names": 1,
+        "goto": 9
+      },
+      "overlays/group11/09654": {},
+      "overlays/group11/09655": {},
+      "overlays/group11/09656": {},
+      "overlays/group11/09657": {
+        "goto": 7
+      },
+      "overlays/group11/09660": {
+        "func_names": 3
+      },
+      "overlays/group11/09661": {
+        "func_names": 3
+      },
+      "overlays/group11/09662": {},
+      "overlays/group11/09663": {},
+      "overlays/group11/09664": {},
+      "overlays/group11/09665": {},
+      "overlays/group11/09682": {},
+      "overlays/group11/09685": {
+        "func_names": 5
+      },
+      "overlays/group11/09688": {},
+      "overlays/group11/09689": {
+        "goto": 9
+      },
+      "overlays/group11/09693": {
+        "goto": 3
+      },
+      "overlays/group11/09702": {
+        "func_names": 6
+      },
+      "overlays/group11/09705": {
+        "func_names": 5
+      },
+      "overlays/group11/09706": {},
+      "overlays/group11/09708": {
+        "func_names": 5
+      },
+      "overlays/group11/09709": {
+        "func_names": 5
+      },
+      "overlays/group11/09710": {
+        "func_names": 9
+      },
+      "overlays/group11/09711": {
+        "data_names": 2
+      },
+      "overlays/group11/09712": {},
+      "overlays/group11/09713": {
+        "asm_empty_barrier": 1,
+        "asm_register_pin": 2,
+        "func_names": 24
+      },
+      "overlays/group11/09715": {},
+      "overlays/group11/09716": {},
+      "overlays/group11/09717": {},
+      "overlays/group11/09718": {},
+      "overlays/group11/09719": {},
+      "overlays/group11/09722": {},
+      "overlays/group11/09724": {},
+      "overlays/group11/09725": {},
+      "overlays/group11/09726": {},
+      "overlays/group11/09727": {},
+      "overlays/group11/09728": {},
+      "overlays/group11/09729": {},
+      "overlays/group11/09730": {
+        "func_names": 1
+      },
+      "overlays/group11/09732": {},
+      "overlays/group11/09733": {},
+      "overlays/group11/09734": {
+        "func_names": 8,
+        "goto": 1
+      },
+      "overlays/group11/09744": {},
+      "overlays/group11/09745": {},
+      "overlays/group11/09746": {},
+      "overlays/group11/09747": {},
+      "overlays/group11/09748": {},
+      "overlays/group11/09749": {},
+      "overlays/group11/09750": {
+        "func_names": 3
+      },
+      "overlays/group11/09751": {},
+      "overlays/group11/09752": {
+        "goto": 1
+      },
+      "overlays/group11/09754": {
+        "func_names": 3
+      },
+      "overlays/group11/09755": {
+        "func_names": 5
+      },
+      "overlays/group11/jp_060": {},
+      "overlays/shared": {
+        "asm_empty_barrier": 4,
+        "asm_register_pin": 3,
+        "data_names": 3,
+        "func_names": 6,
+        "goto": 4,
+        "pointer_mmio": 4
+      },
+      "overlays/types": {},
+      "src/game": {
+        "asm_empty_barrier": 3,
+        "asm_register_pin": 3,
+        "asm_symbol_alias": 1,
+        "data_names": 1,
+        "goto": 19,
+        "offset_deref": 1
+      },
+      "src/game/abm": {
+        "asm_empty_barrier": 1,
+        "asm_register_pin": 1,
+        "asm_symbol_alias": 1,
+        "asm_vu0_mmi": 28,
+        "func_names": 4,
+        "goto": 6,
+        "offset_deref": 6,
+        "pointer_literal": 10
+      },
+      "src/game/atel": {
+        "asm_empty_barrier": 3,
+        "asm_register_pin": 9,
+        "asm_vu0_mmi": 8,
+        "data_names": 3,
+        "func_names": 22,
+        "goto": 9,
+        "temp": 90,
+        "var": 34
+      },
+      "src/game/battle": {
+        "asm_empty_barrier": 3,
+        "asm_register_pin": 2,
+        "asm_symbol_alias": 1,
+        "asm_vu0_mmi": 24,
+        "data_names": 2,
+        "func_names": 11,
+        "goto": 1,
+        "offset_deref": 5,
+        "pointer_literal": 6,
+        "pointer_null": 1,
+        "temp": 131,
+        "var": 130
+      },
+      "src/game/chr": {
+        "asm_empty_barrier": 5,
+        "asm_plain_mips": 1,
+        "asm_register_pin": 8,
+        "data_names": 20,
+        "func_names": 32,
+        "goto": 7,
+        "offset_deref": 7,
+        "pointer_literal": 14,
+        "pointer_mmio": 19,
+        "temp": 6,
+        "var": 8
+      },
+      "src/game/main": {
+        "asm_empty_barrier": 4,
+        "asm_plain_mips": 2,
+        "asm_register_pin": 5,
+        "asm_symbol_alias": 3,
+        "asm_vu0_mmi": 1,
+        "data_names": 28,
+        "func_names": 14,
+        "goto": 5,
+        "offset_deref": 6,
+        "pointer_literal": 2,
+        "pointer_mmio": 32,
+        "temp": 21
+      },
+      "src/game/menu": {},
+      "src/game/menu/tk": {
+        "asm_empty_barrier": 4,
+        "asm_register_pin": 5,
+        "data_names": 25,
+        "func_names": 20,
+        "goto": 135,
+        "pointer_literal": 7
+      },
+      "src/game/menu/to": {
+        "asm_empty_barrier": 3,
+        "asm_plain_mips": 1,
+        "asm_register_pin": 2,
+        "asm_symbol_alias": 1,
+        "data_names": 18,
+        "func_names": 36,
+        "goto": 3,
+        "pointer_literal": 3,
+        "pointer_null": 1
+      },
+      "src/game/movie": {
+        "asm_empty_barrier": 12,
+        "asm_register_pin": 7,
+        "asm_symbol_alias": 3,
+        "data_names": 13,
+        "func_names": 4,
+        "goto": 5,
+        "offset_deref": 5,
+        "pointer_literal": 5,
+        "pointer_mmio": 23
+      },
+      "src/game/op": {
+        "asm_empty_barrier": 90,
+        "asm_plain_mips": 83,
+        "asm_register_pin": 93,
+        "asm_symbol_alias": 1,
+        "asm_system": 3,
+        "asm_vu0_mmi": 169,
+        "data_names": 9,
+        "func_names": 68,
+        "goto": 106,
+        "offset_deref": 7,
+        "pointer_literal": 9,
+        "pointer_null": 22
+      },
+      "src/game/op/opu": {
+        "asm_empty_barrier": 4,
+        "asm_plain_mips": 8,
+        "asm_register_pin": 3,
+        "asm_vu0_mmi": 36,
+        "func_names": 8,
+        "goto": 21,
+        "pointer_literal": 5
+      },
+      "src/game/particle": {
+        "asm_plain_mips": 1,
+        "asm_vu0_mmi": 25,
+        "func_names": 1,
+        "goto": 10,
+        "offset_deref": 51
+      },
+      "src/game/particle/eiProg": {
+        "asm_empty_barrier": 2,
+        "asm_register_pin": 2,
+        "asm_vu0_mmi": 14,
+        "func_names": 4,
+        "goto": 7,
+        "offset_deref": 42,
+        "temp": 30
+      },
+      "src/game/platform": {
+        "asm_symbol_alias": 1,
+        "func_names": 1,
+        "offset_deref": 44,
+        "pointer_mmio": 36
+      },
+      "src/game/rc": {
+        "func_names": 15,
+        "pointer_literal": 1,
+        "temp": 29,
+        "var": 24
+      },
+      "src/game/rc/bg": {
+        "asm_empty_barrier": 2,
+        "asm_register_pin": 2,
+        "asm_symbol_alias": 1,
+        "data_names": 2,
+        "func_names": 7,
+        "offset_deref": 14,
+        "temp": 14
+      },
+      "src/game/rc/dt": {
+        "func_names": 1,
+        "temp": 19,
+        "var": 6
+      },
+      "src/game/rc/fx": {
+        "func_names": 1
+      },
+      "src/game/sa": {},
+      "src/game/snd": {
+        "asm_empty_barrier": 1,
+        "asm_symbol_alias": 1,
+        "func_names": 2,
+        "temp": 20
+      },
+      "src/game/sqs": {
+        "asm_symbol_alias": 1,
+        "func_names": 2,
+        "goto": 1,
+        "pointer_null": 1
+      },
+      "src/game/tk": {
+        "asm_symbol_alias": 1,
+        "asm_vu0_mmi": 7,
+        "data_names": 1,
+        "func_names": 16,
+        "pointer_mmio": 2,
+        "var": 27
+      },
+      "src/game/yi": {
+        "asm_empty_barrier": 8,
+        "asm_register_pin": 3,
+        "asm_symbol_alias": 1,
+        "data_names": 1,
+        "func_names": 13,
+        "goto": 1,
+        "offset_deref": 24,
+        "pointer_literal": 4,
+        "pointer_mmio": 9,
+        "temp": 77
+      },
+      "src/sdk/libcdvd": {
+        "asm_empty_barrier": 1,
+        "data_names": 1
+      },
+      "src/sdk/libdma": {
+        "asm_empty_barrier": 1,
+        "pointer_mmio": 1
+      },
+      "src/sdk/libgcc": {
+        "asm_plain_mips": 1,
+        "asm_symbol_alias": 1,
+        "func_names": 2,
+        "pointer_null": 2
+      },
+      "src/sdk/libgraph": {
+        "asm_empty_barrier": 2,
+        "asm_register_pin": 2,
+        "asm_symbol_alias": 2,
+        "asm_vu0_mmi": 5,
+        "func_names": 1,
+        "pointer_mmio": 81
+      },
+      "src/sdk/libipu": {
+        "func_names": 5,
+        "pointer_mmio": 46
+      },
+      "src/sdk/libkernl": {
+        "asm_empty_barrier": 5,
+        "asm_plain_mips": 6,
+        "asm_register_pin": 2,
+        "asm_symbol_alias": 2,
+        "asm_system": 29,
+        "data_names": 2,
+        "func_names": 22,
+        "goto": 3,
+        "offset_deref": 3,
+        "pointer_literal": 2,
+        "pointer_mmio": 8,
+        "pointer_null": 1,
+        "temp": 216,
+        "var": 138
+      },
+      "src/sdk/libmc": {
+        "asm_plain_mips": 9,
+        "asm_symbol_alias": 2
+      },
+      "src/sdk/libpad": {
+        "asm_empty_barrier": 1
+      },
+      "src/sdk/newlib/compiler": {
+        "pointer_null": 1
+      },
+      "src/sdk/newlib/libc/ctype": {},
+      "src/sdk/newlib/libc/errno": {},
+      "src/sdk/newlib/libc/include": {},
+      "src/sdk/newlib/libc/include/machine": {},
+      "src/sdk/newlib/libc/include/sys": {},
+      "src/sdk/newlib/libc/locale": {},
+      "src/sdk/newlib/libc/reent": {},
+      "src/sdk/newlib/libc/stdio": {
+        "goto": 66
+      },
+      "src/sdk/newlib/libc/stdlib": {
+        "goto": 56,
+        "pointer_null": 1
+      },
+      "src/sdk/newlib/libc/string": {
+        "goto": 1
+      },
+      "src/sdk/newlib/libm/common": {},
+      "src/sdk/newlib/libm/math": {
+        "goto": 2
+      }
+    },
+    "total": {
+      "asm_empty_barrier": 211,
+      "asm_plain_mips": 225,
+      "asm_register_pin": 203,
+      "asm_symbol_alias": 105,
+      "asm_system": 42,
+      "asm_vu0_mmi": 832,
+      "data_names": 833,
+      "func_names": 808,
+      "goto": 735,
+      "offset_deref": 323,
+      "phi": 0,
+      "pointer_literal": 132,
+      "pointer_mmio": 305,
+      "pointer_null": 42,
+      "temp": 653,
+      "var": 367
     }
   },
-  "debt_markers": {
-    "CAST": 322,
-    "CODEGEN": 1,
-    "CSE": 18,
-    "FAKE": 291,
-    "GOTO": 35,
-    "LOOP": 1,
-    "NAME": 323,
-    "ORDER": 865,
-    "PADDING": 53,
-    "REG": 1092,
-    "TYPE": 367
+  "schema": 2,
+  "targets": {
+    "eubeta": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1623724,
+            "functions": 10578
+          },
+          "c_with_asm": {
+            "bytes": 406964,
+            "functions": 669
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5916,
+            "functions": 156
+          },
+          "text_bytes": 2073708,
+          "zero_fill": 22560
+        },
+        "data": {
+          ".data": {
+            "bytes": 2412948,
+            "retail_converted": 316,
+            "retail_copy": 2376408,
+            "retail_elf": 2379128,
+            "retail_relocated": 2404,
+            "source": 33642,
+            "zero_fill": 178
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 66249,
+            "retail_converted": 0,
+            "retail_copy": 35575,
+            "retail_elf": 35655,
+            "retail_relocated": 80,
+            "source": 29840,
+            "zero_fill": 754
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "battle_settings": 1,
+            "func_pointers": 2,
+            "grid_nodes": 1,
+            "grid_particles": 49,
+            "grid_tags": 2,
+            "hdd": 2,
+            "hdd_title": 1,
+            "linked": 602,
+            "menu_text": 1,
+            "messages": 123,
+            "module_options": 2,
+            "name_entry": 2,
+            "pal_copy": 130,
+            "pal_relocated": 621,
+            "save_product": 1,
+            "settings": 1,
+            "timestamps": 15,
+            "viewer": 1,
+            "viewer_root": 1
+          },
+          "individual_functions": 854,
+          "linked_data_ranges": 602,
+          "retail_functions": 57,
+          "text_total": 1373,
+          "whole_units": 462
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 1082308,
+            "functions": 9376
+          },
+          "c_with_asm": {
+            "bytes": 437648,
+            "functions": 678
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 47,
+        "detected_bytes": 1519956,
+        "detected_functions": 10054,
+        "distinct_bytes": 248616,
+        "distinct_functions": 913,
+        "units_checked": 5408
+      },
+      "elf_sha256": "20373eff01c39a7334e1cee529e496e9da01cd18098bce002e75051ce04ce64b",
+      "iop": {
+        "c_unit_bytes": 89884,
+        "code": {
+          "c": {
+            "bytes": 89884,
+            "functions": 423
+          },
+          "c_with_asm": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 52,
+        "import_stubs": 65,
+        "import_table_bytes": 896,
+        "source_data": {
+          ".data": 9808,
+          ".rodata": 3312
+        },
+        "text_bytes": 90832,
+        "units": 191,
+        "version": "0x212"
+      },
+      "layout": "eudemo",
+      "vu1_instructions": 1788
+    },
+    "eudemo": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1623724,
+            "functions": 10578
+          },
+          "c_with_asm": {
+            "bytes": 406964,
+            "functions": 669
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5916,
+            "functions": 156
+          },
+          "text_bytes": 2073708,
+          "zero_fill": 22560
+        },
+        "data": {
+          ".data": {
+            "bytes": 2412948,
+            "retail_converted": 316,
+            "retail_copy": 2376408,
+            "retail_elf": 2379128,
+            "retail_relocated": 2404,
+            "source": 33642,
+            "zero_fill": 178
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 66249,
+            "retail_converted": 0,
+            "retail_copy": 35575,
+            "retail_elf": 35655,
+            "retail_relocated": 80,
+            "source": 29840,
+            "zero_fill": 754
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "battle_settings": 1,
+            "func_pointers": 2,
+            "grid_nodes": 1,
+            "grid_particles": 49,
+            "grid_tags": 2,
+            "hdd": 2,
+            "hdd_title": 1,
+            "linked": 602,
+            "menu_text": 1,
+            "messages": 123,
+            "module_options": 2,
+            "name_entry": 2,
+            "pal_copy": 130,
+            "pal_relocated": 621,
+            "save_product": 1,
+            "settings": 1,
+            "timestamps": 15,
+            "viewer": 1,
+            "viewer_root": 1
+          },
+          "individual_functions": 854,
+          "linked_data_ranges": 602,
+          "retail_functions": 57,
+          "text_total": 1373,
+          "whole_units": 462
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 1082308,
+            "functions": 9376
+          },
+          "c_with_asm": {
+            "bytes": 437648,
+            "functions": 678
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 47,
+        "detected_bytes": 1519956,
+        "detected_functions": 10054,
+        "distinct_bytes": 248616,
+        "distinct_functions": 913,
+        "units_checked": 5408
+      },
+      "elf_sha256": "20373eff01c39a7334e1cee529e496e9da01cd18098bce002e75051ce04ce64b",
+      "iop": {
+        "c_unit_bytes": 89884,
+        "code": {
+          "c": {
+            "bytes": 89884,
+            "functions": 423
+          },
+          "c_with_asm": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 52,
+        "import_stubs": 65,
+        "import_table_bytes": 896,
+        "source_data": {
+          ".data": 9808,
+          ".rodata": 3312
+        },
+        "text_bytes": 90832,
+        "units": 191,
+        "version": "0x212"
+      },
+      "layout": "eudemo",
+      "vu1_instructions": 1788
+    },
+    "intl": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1651296,
+            "functions": 10749
+          },
+          "c_with_asm": {
+            "bytes": 411012,
+            "functions": 673
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 6456,
+            "functions": 157
+          },
+          "text_bytes": 2106204,
+          "zero_fill": 22896
+        },
+        "data": {
+          ".data": {
+            "bytes": 2525660,
+            "retail_converted": 0,
+            "retail_copy": 1966896,
+            "retail_elf": 1969424,
+            "retail_relocated": 2528,
+            "source": 31848,
+            "zero_fill": 524388
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 65177,
+            "retail_converted": 0,
+            "retail_copy": 37629,
+            "retail_elf": 37709,
+            "retail_relocated": 80,
+            "source": 27468,
+            "zero_fill": 0
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "func_pointers": 1,
+            "linked": 619,
+            "pal_copy": 12,
+            "pal_relocated": 652,
+            "save_product": 1,
+            "settings": 4,
+            "strip_packet": 1,
+            "timestamps": 9
+          },
+          "individual_functions": 341,
+          "linked_data_ranges": 619,
+          "retail_functions": 57,
+          "text_total": 878,
+          "whole_units": 480
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 12032240,
+            "functions": 92572
+          },
+          "c_with_asm": {
+            "bytes": 5310272,
+            "functions": 6975
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 584,
+        "detected_bytes": 17342512,
+        "detected_functions": 99547,
+        "distinct_bytes": 1575936,
+        "distinct_functions": 4215,
+        "units_checked": 58981
+      },
+      "elf_sha256": "af5ab6f39e848b575000f1e9f167def93e23bf222c7ef504ddd8874326d23f1c",
+      "iop": {
+        "c_unit_bytes": 89304,
+        "code": {
+          "c": {
+            "bytes": 89292,
+            "functions": 421
+          },
+          "c_with_asm": {
+            "bytes": 12,
+            "functions": 1
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 56,
+        "import_stubs": 67,
+        "import_table_bytes": 880,
+        "source_data": {
+          ".data": 9792,
+          ".rodata": 3120
+        },
+        "text_bytes": 90240,
+        "units": 192,
+        "version": "0x214"
+      },
+      "layout": "intl",
+      "vu1_instructions": 1788
+    },
+    "jp": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1605948,
+            "functions": 10510
+          },
+          "c_with_asm": {
+            "bytes": 397860,
+            "functions": 672
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5868,
+            "functions": 153
+          },
+          "text_bytes": 2046748,
+          "zero_fill": 22528
+        },
+        "data": {
+          ".data": {
+            "bytes": 2388680,
+            "retail_converted": 8484,
+            "retail_copy": 2344818,
+            "retail_elf": 2355622,
+            "retail_relocated": 2320,
+            "source": 32741,
+            "zero_fill": 317
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 56818,
+            "retail_converted": 0,
+            "retail_copy": 26954,
+            "retail_elf": 27022,
+            "retail_relocated": 68,
+            "source": 28923,
+            "zero_fill": 873
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "battle_settings": 1,
+            "cd_index": 4,
+            "cdvd": 10,
+            "func_pointers": 2,
+            "grid_particles": 36,
+            "grid_tags": 2,
+            "hdd": 2,
+            "hdd_title": 1,
+            "item_order": 1,
+            "linked": 676,
+            "menu_shapes": 2,
+            "menu_text": 1,
+            "messages": 16,
+            "module_options": 2,
+            "name_entry": 3,
+            "pal_copy": 177,
+            "pal_relocated": 597,
+            "register_sizes": 2,
+            "save_product": 3,
+            "sdk_versions": 7,
+            "timestamps": 15,
+            "viewer": 1,
+            "viewer_root": 1
+          },
+          "individual_functions": 1176,
+          "linked_data_ranges": 676,
+          "retail_functions": 57,
+          "text_total": 1683,
+          "whole_units": 450
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 11458012,
+            "functions": 89159
+          },
+          "c_with_asm": {
+            "bytes": 5095648,
+            "functions": 6606
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 563,
+        "detected_bytes": 16553660,
+        "detected_functions": 95765,
+        "distinct_bytes": 1581256,
+        "distinct_functions": 4174,
+        "units_checked": 57106
+      },
+      "elf_sha256": "6222160896e40946d526af5c33608269758fe6f134f8c36f99d2bd3458327eb7",
+      "iop": {
+        "c_unit_bytes": 85864,
+        "code": {
+          "c": {
+            "bytes": 85864,
+            "functions": 406
+          },
+          "c_with_asm": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 72,
+        "import_stubs": 63,
+        "import_table_bytes": 848,
+        "source_data": {
+          ".data": 9728,
+          ".rodata": 3152
+        },
+        "text_bytes": 86784,
+        "units": 181,
+        "version": "0x136"
+      },
+      "layout": "jp",
+      "vu1_instructions": 1788
+    },
+    "jp-intl": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1650376,
+            "functions": 10742
+          },
+          "c_with_asm": {
+            "bytes": 403724,
+            "functions": 666
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5928,
+            "functions": 156
+          },
+          "text_bytes": 2097500,
+          "zero_fill": 22928
+        },
+        "data": {
+          ".data": {
+            "bytes": 2525468,
+            "retail_converted": 0,
+            "retail_copy": 2491296,
+            "retail_elf": 2493824,
+            "retail_relocated": 2528,
+            "source": 31636,
+            "zero_fill": 8
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 65097,
+            "retail_converted": 0,
+            "retail_copy": 37491,
+            "retail_elf": 37571,
+            "retail_relocated": 80,
+            "source": 27466,
+            "zero_fill": 60
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "linked": 618,
+            "pal_copy": 17,
+            "pal_relocated": 652,
+            "settings": 4,
+            "timestamps": 12
+          },
+          "individual_functions": 305,
+          "linked_data_ranges": 618,
+          "retail_functions": 57,
+          "text_total": 840,
+          "whole_units": 478
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 11993860,
+            "functions": 92247
+          },
+          "c_with_asm": {
+            "bytes": 5280080,
+            "functions": 6941
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 581,
+        "detected_bytes": 17273940,
+        "detected_functions": 99188,
+        "distinct_bytes": 1575292,
+        "distinct_functions": 4214,
+        "units_checked": 58824
+      },
+      "elf_sha256": "1db63a575b0987d7f35fa765a6cbbd7aefb115d9271d1b54ff8bdd2a120e1f92",
+      "iop": {
+        "c_unit_bytes": 89304,
+        "code": {
+          "c": {
+            "bytes": 89292,
+            "functions": 421
+          },
+          "c_with_asm": {
+            "bytes": 12,
+            "functions": 1
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 56,
+        "import_stubs": 67,
+        "import_table_bytes": 880,
+        "source_data": {
+          ".data": 9792,
+          ".rodata": 3120
+        },
+        "text_bytes": 90240,
+        "units": 192,
+        "version": "0x214"
+      },
+      "layout": "jp-intl",
+      "vu1_instructions": 1788
+    },
+    "oct26": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1635564,
+            "functions": 10637
+          },
+          "c_with_asm": {
+            "bytes": 405572,
+            "functions": 665
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5928,
+            "functions": 156
+          },
+          "text_bytes": 2084572,
+          "zero_fill": 22964
+        },
+        "data": {
+          ".data": {
+            "bytes": 2423452,
+            "retail_converted": 0,
+            "retail_copy": 2388465,
+            "retail_elf": 2390985,
+            "retail_relocated": 2520,
+            "source": 32410,
+            "zero_fill": 57
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 64441,
+            "retail_converted": 0,
+            "retail_copy": 36236,
+            "retail_elf": 36316,
+            "retail_relocated": 80,
+            "source": 27773,
+            "zero_fill": 352
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "battle_settings": 2,
+            "func_pointers": 1,
+            "grid_nodes": 1,
+            "hdd_title": 1,
+            "linked": 613,
+            "messages": 19,
+            "module_options": 2,
+            "name_tables": 2,
+            "pal_copy": 69,
+            "pal_relocated": 650,
+            "settings": 3,
+            "timestamps": 15,
+            "unused_natives": 2
+          },
+          "individual_functions": 764,
+          "linked_data_ranges": 613,
+          "retail_functions": 57,
+          "text_total": 1286,
+          "whole_units": 465
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 11853836,
+            "functions": 91924
+          },
+          "c_with_asm": {
+            "bytes": 5195680,
+            "functions": 6872
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 574,
+        "detected_bytes": 17049516,
+        "detected_functions": 98796,
+        "distinct_bytes": 1558076,
+        "distinct_functions": 4167,
+        "units_checked": 58537
+      },
+      "elf_sha256": "a95ae62e5206988b335ed4075c0415f12302d794ca8b2609be1098fde4e47b83",
+      "iop": {
+        "c_unit_bytes": 89068,
+        "code": {
+          "c": {
+            "bytes": 89068,
+            "functions": 420
+          },
+          "c_with_asm": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 68,
+        "import_stubs": 64,
+        "import_table_bytes": 848,
+        "source_data": {
+          ".data": 9792,
+          ".rodata": 2928
+        },
+        "text_bytes": 89984,
+        "units": 191,
+        "version": "0x213"
+      },
+      "layout": "oct26",
+      "vu1_instructions": 1788
+    },
+    "opm": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1593952,
+            "functions": 10313
+          },
+          "c_with_asm": {
+            "bytes": 478332,
+            "functions": 933
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5916,
+            "functions": 156
+          },
+          "text_bytes": 2115564,
+          "zero_fill": 22820
+        },
+        "data": {
+          ".data": {
+            "bytes": 2413076,
+            "retail_converted": 316,
+            "retail_copy": 2376370,
+            "retail_elf": 2379090,
+            "retail_relocated": 2404,
+            "source": 33644,
+            "zero_fill": 342
+          },
+          ".lit4": {
+            "bytes": 1636,
+            "retail_converted": 0,
+            "retail_copy": 28,
+            "retail_elf": 28,
+            "retail_relocated": 0,
+            "source": 1608,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 72873,
+            "retail_converted": 0,
+            "retail_copy": 34853,
+            "retail_elf": 34933,
+            "retail_relocated": 80,
+            "source": 36048,
+            "zero_fill": 1892
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "angle_checks": 25,
+            "battle_settings": 1,
+            "diagnostics": 297,
+            "func_pointers": 2,
+            "grid_nodes": 1,
+            "grid_particles": 49,
+            "grid_tags": 2,
+            "hdd": 2,
+            "hdd_title": 1,
+            "linked": 602,
+            "menu_text": 1,
+            "messages": 8,
+            "module_options": 2,
+            "motion_dump": 1,
+            "name_entry": 2,
+            "opm_angles": 1,
+            "pal_copy": 173,
+            "pal_relocated": 621,
+            "save_product": 1,
+            "sequence_dump": 1,
+            "settings": 3,
+            "timestamps": 15,
+            "viewer": 1,
+            "viewer_root": 1
+          },
+          "individual_functions": 916,
+          "linked_data_ranges": 602,
+          "retail_functions": 57,
+          "text_total": 1433,
+          "whole_units": 460
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 1054940,
+            "functions": 9060
+          },
+          "c_with_asm": {
+            "bytes": 435312,
+            "functions": 674
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 45,
+        "detected_bytes": 1490252,
+        "detected_functions": 9734,
+        "distinct_bytes": 247592,
+        "distinct_functions": 909,
+        "units_checked": 5268
+      },
+      "elf_sha256": "8ee9a9e5e8e330ad23d31654d212f0660b9f053d7994962c9c692bd8348b5aac",
+      "iop": {
+        "c_unit_bytes": 87836,
+        "code": {
+          "c": {
+            "bytes": 87836,
+            "functions": 416
+          },
+          "c_with_asm": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 52,
+        "import_stubs": 63,
+        "import_table_bytes": 848,
+        "source_data": {
+          ".data": 9744,
+          ".rodata": 3120
+        },
+        "text_bytes": 88736,
+        "units": 190,
+        "version": "0x20b"
+      },
+      "layout": "opm",
+      "vu1_instructions": 1788
+    },
+    "pal": {
+      "ee": {
+        "catalogue": {
+          "c_functions": 11409,
+          "functions": 11622,
+          "policy_assembly": 213
+        },
+        "code": {
+          "c": {
+            "bytes": 1651000,
+            "functions": 10746
+          },
+          "c_with_asm": {
+            "bytes": 403824,
+            "functions": 666
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 14640,
+            "functions": 197
+          },
+          "source_assembly": {
+            "bytes": 3688,
+            "functions": 16
+          },
+          "text_bytes": 2098332,
+          "zero_fill": 23036
+        },
+        "data": {
+          ".data": {
+            "bytes": 2525596,
+            "link_span": {
+              "bytes": 2525696,
+              "retail_converted": 0,
+              "retail_copy": 2523800,
+              "retail_elf": 2523800,
+              "retail_relocated": 0,
+              "source": 1896,
+              "zero_fill": 0
+            },
+            "retail_converted": 0,
+            "retail_copy": 2523700,
+            "retail_elf": 2523700,
+            "retail_relocated": 0,
+            "source": 1896,
+            "zero_fill": 0
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "link_span": {
+              "bytes": 1164,
+              "retail_converted": 0,
+              "retail_copy": 308,
+              "retail_elf": 308,
+              "retail_relocated": 0,
+              "source": 856,
+              "zero_fill": 0
+            },
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 65177,
+            "link_span": {
+              "bytes": 65277,
+              "retail_converted": 0,
+              "retail_copy": 35885,
+              "retail_elf": 35885,
+              "retail_relocated": 0,
+              "source": 27709,
+              "zero_fill": 1683
+            },
+            "retail_converted": 0,
+            "retail_copy": 35785,
+            "retail_elf": 35785,
+            "retail_relocated": 0,
+            "source": 27709,
+            "zero_fill": 1683
+          }
+        },
+        "link": {
+          "absolute_globals": 514,
+          "after_text_bytes": 96,
+          "fallback_addresses": 4326,
+          "globals": 22416,
+          "included_addresses": {
+            "config/undefined_funcs_auto.txt": 111,
+            "config/undefined_syms_auto.txt": 234
+          },
+          "relative_placements": 514,
+          "section_addresses": 6,
+          "symbol_addresses": 104
+        }
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 12032408,
+            "functions": 92573
+          },
+          "c_with_asm": {
+            "bytes": 5310272,
+            "functions": 6975
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 584,
+        "detected_bytes": 17342680,
+        "detected_functions": 99548,
+        "distinct_bytes": 1576788,
+        "distinct_functions": 4219,
+        "units_checked": 58982
+      },
+      "elf_sha256": "ea9e5039403d98aef21fb9158196b84e39a286b45400693014f5e3bceff94089",
+      "iop": {
+        "c_unit_bytes": 89304,
+        "code": {
+          "c": {
+            "bytes": 89292,
+            "functions": 421
+          },
+          "c_with_asm": {
+            "bytes": 12,
+            "functions": 1
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 56,
+        "import_stubs": 67,
+        "import_table_bytes": 880,
+        "source_data": {
+          ".data": 9792,
+          ".rodata": 3120
+        },
+        "text_bytes": 90240,
+        "units": 192,
+        "version": "0x214"
+      },
+      "layout": "pal",
+      "vu1_instructions": 1788
+    },
+    "sep28": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1655728,
+            "functions": 10586
+          },
+          "c_with_asm": {
+            "bytes": 407476,
+            "functions": 669
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5916,
+            "functions": 156
+          },
+          "text_bytes": 2106476,
+          "zero_fill": 22812
+        },
+        "data": {
+          ".data": {
+            "bytes": 2413204,
+            "retail_converted": 316,
+            "retail_copy": 2376438,
+            "retail_elf": 2379086,
+            "retail_relocated": 2332,
+            "source": 33748,
+            "zero_fill": 370
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 93433,
+            "retail_converted": 0,
+            "retail_copy": 35259,
+            "retail_elf": 35339,
+            "retail_relocated": 80,
+            "source": 53728,
+            "zero_fill": 4366
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "battle_settings": 1,
+            "diagnostics": 222,
+            "func_pointers": 2,
+            "grid_nodes": 1,
+            "grid_particles": 49,
+            "grid_tags": 2,
+            "hdd": 2,
+            "hdd_title": 1,
+            "linked": 1350,
+            "menu_text": 1,
+            "messages": 123,
+            "module_options": 2,
+            "name_entry": 2,
+            "pal_copy": 195,
+            "pal_relocated": 603,
+            "save_product": 1,
+            "settings": 3,
+            "timestamps": 13,
+            "viewer": 1,
+            "viewer_root": 1
+          },
+          "individual_functions": 772,
+          "linked_data_ranges": 1350,
+          "retail_functions": 57,
+          "text_total": 1294,
+          "whole_units": 465
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 11725276,
+            "functions": 91592
+          },
+          "c_with_asm": {
+            "bytes": 5168092,
+            "functions": 6851
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 569,
+        "detected_bytes": 16893368,
+        "detected_functions": 98443,
+        "distinct_bytes": 1555704,
+        "distinct_functions": 4163,
+        "units_checked": 58243
+      },
+      "elf_sha256": "c6a9a876b51063bb1f5251e56e8be319d13b9ce5d7eddaf193c932a142956af7",
+      "iop": {
+        "c_unit_bytes": 88096,
+        "code": {
+          "c": {
+            "bytes": 88096,
+            "functions": 417
+          },
+          "c_with_asm": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 48,
+        "import_stubs": 63,
+        "import_table_bytes": 848,
+        "source_data": {
+          ".data": 9744,
+          ".rodata": 3248
+        },
+        "text_bytes": 88992,
+        "units": 190,
+        "version": "0x20d"
+      },
+      "layout": "sep28",
+      "vu1_instructions": 1788
+    },
+    "usa": {
+      "ee": {
+        "code": {
+          "c": {
+            "bytes": 1636564,
+            "functions": 10641
+          },
+          "c_with_asm": {
+            "bytes": 406220,
+            "functions": 667
+          },
+          "embedded_data": 2144,
+          "retail_assembly": {
+            "bytes": 12400,
+            "functions": 57
+          },
+          "source_assembly": {
+            "bytes": 5928,
+            "functions": 156
+          },
+          "text_bytes": 2086236,
+          "zero_fill": 22980
+        },
+        "data": {
+          ".data": {
+            "bytes": 2423324,
+            "retail_converted": 0,
+            "retail_copy": 2388437,
+            "retail_elf": 2390957,
+            "retail_relocated": 2520,
+            "source": 32346,
+            "zero_fill": 21
+          },
+          ".lit4": {
+            "bytes": 1164,
+            "retail_converted": 0,
+            "retail_copy": 308,
+            "retail_elf": 308,
+            "retail_relocated": 0,
+            "source": 856,
+            "zero_fill": 0
+          },
+          ".rodata": {
+            "bytes": 64425,
+            "retail_converted": 0,
+            "retail_copy": 36448,
+            "retail_elf": 36528,
+            "retail_relocated": 80,
+            "source": 27627,
+            "zero_fill": 270
+          }
+        },
+        "fixed": {
+          "data_writes_by_origin": {
+            "func_pointers": 1,
+            "hdd_title": 1,
+            "linked": 611,
+            "messages": 17,
+            "name_tables": 2,
+            "pal_copy": 49,
+            "pal_relocated": 650,
+            "settings": 3,
+            "timestamps": 15,
+            "unused_natives": 2
+          },
+          "individual_functions": 705,
+          "linked_data_ranges": 611,
+          "retail_functions": 57,
+          "text_total": 1229,
+          "whole_units": 467
+        },
+        "retail_input": "pal"
+      },
+      "effects": {
+        "code": {
+          "c": {
+            "bytes": 11965796,
+            "functions": 92159
+          },
+          "c_with_asm": {
+            "bytes": 5223836,
+            "functions": 6896
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "containers": 579,
+        "detected_bytes": 17189632,
+        "detected_functions": 99055,
+        "distinct_bytes": 1569196,
+        "distinct_functions": 4195,
+        "units_checked": 58715
+      },
+      "elf_sha256": "0fb25540f918e2ea0351a969b8a6267eb10ed5055b7057d30f3c845db862eb68",
+      "iop": {
+        "c_unit_bytes": 89304,
+        "code": {
+          "c": {
+            "bytes": 89292,
+            "functions": 421
+          },
+          "c_with_asm": {
+            "bytes": 12,
+            "functions": 1
+          },
+          "retail_assembly": {
+            "bytes": 0,
+            "functions": 0
+          },
+          "source_assembly": {
+            "bytes": 0,
+            "functions": 0
+          }
+        },
+        "code_alignment": 56,
+        "import_stubs": 67,
+        "import_table_bytes": 880,
+        "source_data": {
+          ".data": 9792,
+          ".rodata": 3120
+        },
+        "text_bytes": 90240,
+        "units": 192,
+        "version": "0x214"
+      },
+      "layout": "usa",
+      "vu1_instructions": 1788
+    }
   },
-  "rom_verified": true
+  "unverified": [
+    "jp-hits",
+    "jp-intl-hits",
+    "jp-intl-slpm",
+    "jp-mega",
+    "pal-de",
+    "pal-es",
+    "pal-fr",
+    "pal-it"
+  ],
+  "whole_game_coverage_percent": null
 }
