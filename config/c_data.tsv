@@ -1,6 +1,7 @@
 # PAL unit, input section, original VA, exact size, optional symbol=offset aliases.
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0
+game/atel/atel_13A940	.data.atel_errors	0x30b928	0x2c
 game/atel/atel_14B260	.data.atel_empty	0x30b9c0	0x80
 game/chr/chr_14F3E0	.data.atel4	0x30bde8	0x470
 game/chr/chr_150550	.data.atel5	0x30c258	0x8f0
