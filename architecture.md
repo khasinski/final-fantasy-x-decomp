@@ -43,7 +43,7 @@ Podział łączy obserwacje o sposobie wykonania, układzie nagłówka i pakowan
 
 Początkowo `+0x0C` wskazuje tę samą pustą funkcję co `+0x08`. Po sprawdzeniu gotowości zasobów i ruchu funkcja z `+0x10` zapisuje do nagłówka dwa nowe adresy. We wszystkich 226 obrazach faza 0 uruchamia grupę 1, a faza 1 kolejno grupy 0 i 2. Wszystkie prowadzą do [wspólnej pętli zadań](overlays/group11/09053/ovl_09053_task_run.c).
 
-Widać to w [09053](overlays/group11/09053/ovl_09053_tu0.c) i [09062](overlays/group11/09062/ovl_09062_06f8.c). Graf wywołań zbudowany wyłącznie z początkowych adresów pomija właściwy przebieg sceny.
+Widać to w [09053](overlays/group11/09053/ovl_09053_tu0.c) i [09062](overlays/shared/effect_wait_ready.c). Graf wywołań zbudowany wyłącznie z początkowych adresów pomija właściwy przebieg sceny.
 
 **80 z tych 226 overlayów ma dodatkowy interpreter z 53 operacjami.** We wszystkich tablicach funkcje mają takie same przesunięcia względem pierwszej. W [09206](overlays/group11/09206/ovl_09206_a930.c) tablica zaczyna się pod `0x01B00FB0`, a w [09478](overlays/group11/09478/ovl_09478_01b0e5c0.c) pod `0x01B01110`. Granice plików C przecinają tę samą rodzinę operacji w różnych miejscach.
 
@@ -51,7 +51,7 @@ Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną,
 
 ### 131 — rozszerzenia Opus
 
-[Rezydent](src/game/op/op_effect.c) tworzy pulę 0. [Overlay](overlays/shared/func_01B012B8_09065.inc.c) używa puli 1 o pojemności 512 i pobiera program z pozycji 0 tabeli 1 OEF2. Dokładnie te 131 obrazów ma niepustą tabelę 1.
+[Rezydent](src/game/op/op_effect.c) tworzy pulę 0. [Overlay](overlays/shared/opus_start_script.inc.c) używa puli 1 o pojemności 512 i pobiera program z pozycji 0 tabeli 1 OEF2. Dokładnie te 131 obrazów ma niepustą tabelę 1.
 
 [OpusCallbacks](include/ffx/types_op.h) rozszerza wspólny nagłówek o rozmiarze `0x40`. [Interpreter](src/game/op/opus.c) używa bitu 8 instrukcji do wyboru tablicy poleceń pod `+0x7C`. [Pętla rysowania](src/game/op/opp_anim.c) używa bitu 7 selektora do wyboru tablicy pod `+0x78`.
 
@@ -71,7 +71,7 @@ W opcjonalnej części nagłówka obsadzone są tylko `+0x20` i `+0x3C`. W 38 ob
 
 ### 40 — klienci RCEF
 
-[09237](overlays/group11/09237/ovl_09237_10f0.c) tworzy zadania za pośrednictwem [rezydentnego schedulera RCEF](src/game/rc/rcefMain.c). We wszystkich 40 obrazach `+0x04` prowadzi do `rcefMainFini`, `+0x08` i `+0x0C` ustawiają środowisko, a `+0x10` wywołuje `rcefMainProcRunAfter`. Rezydent kończy efekt po wykonaniu wszystkich zadań.
+[09237](overlays/group11/09237_bad_breath/target_hit.c) tworzy zadania za pośrednictwem [rezydentnego schedulera RCEF](src/game/rc/rcefMain.c). We wszystkich 40 obrazach `+0x04` prowadzi do `rcefMainFini`, `+0x08` i `+0x0C` ustawiają środowisko, a `+0x10` wywołuje `rcefMainProcRunAfter`. Rezydent kończy efekt po wykonaniu wszystkich zadań.
 
 ### 21 — osobna konfiguracja PPP
 

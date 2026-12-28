@@ -23,7 +23,7 @@ A matching visit mark skips the traversal and the subsequent emitter or tracker 
 [Particle objects](../overlays/p8_types.h) store a [script callback table](../include/ffx/script_slot.h)
 at offset `0x108`. The [dispatcher](../src/game/particle/eiProg/pppHeap.c) uses the script class’s
 `callbackIndex` to select an entry. The [shared effect layouts](../overlays/p8_effects.h) also describe
-how a [sound task](../overlays/group11/09193/ovl_09193_4f28.c) follows a target and how a
+how a [sound task](../overlays/shared/update_sound_follower.c) follows a target and how a
 [fade task](../overlays/group11/09116/ovl_09116_6110.c) interpolates colors after its delay expires.
 
 The [part callback walker](../src/game/particle/eiProg/pppMain.c) passes a context to each live script.

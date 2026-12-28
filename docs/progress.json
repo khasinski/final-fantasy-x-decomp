@@ -48,11 +48,10 @@
         "asm_symbol_alias": 72,
         "asm_system": 1,
         "asm_vu0_mmi": 289,
-        "func_names": 12,
-        "goto": 16,
-        "offset_deref": 16,
+        "func_names": 10,
+        "goto": 14,
+        "offset_deref": 9,
         "pointer_literal": 12,
-        "pointer_mmio": 5,
         "pointer_null": 4
       },
       "overlays/group11": {},
@@ -78,8 +77,8 @@
       "overlays/group11/09052": {},
       "overlays/group11/09053": {},
       "overlays/group11/09054": {},
-      "overlays/group11/09062": {},
-      "overlays/group11/09063": {},
+      "overlays/group11/09062_spare_change": {},
+      "overlays/group11/09063_spare_change_underwater": {},
       "overlays/group11/09064": {
         "offset_deref": 7
       },
@@ -120,17 +119,17 @@
         "goto": 4
       },
       "overlays/group11/09116": {},
-      "overlays/group11/09118": {},
-      "overlays/group11/09120": {},
-      "overlays/group11/09121": {},
-      "overlays/group11/09122": {},
-      "overlays/group11/09123": {},
+      "overlays/group11/09118_blizzard": {},
+      "overlays/group11/09120_fire": {},
+      "overlays/group11/09121_fire_underwater": {},
+      "overlays/group11/09122_thunder": {},
+      "overlays/group11/09123_thunder_underwater": {},
       "overlays/group11/09124": {},
       "overlays/group11/09125": {
         "asm_system": 1
       },
-      "overlays/group11/09126": {},
-      "overlays/group11/09127": {},
+      "overlays/group11/09126_fira": {},
+      "overlays/group11/09127_fira_underwater": {},
       "overlays/group11/09128": {},
       "overlays/group11/09129": {},
       "overlays/group11/09130": {},
@@ -150,8 +149,8 @@
         "func_names": 24,
         "goto": 1
       },
-      "overlays/group11/09144": {},
-      "overlays/group11/09145": {},
+      "overlays/group11/09144_bio": {},
+      "overlays/group11/09145_bio_underwater": {},
       "overlays/group11/09146": {},
       "overlays/group11/09147": {},
       "overlays/group11/09148": {},
@@ -159,7 +158,7 @@
       "overlays/group11/09150": {
         "goto": 5
       },
-      "overlays/group11/09152": {},
+      "overlays/group11/09152_cure": {},
       "overlays/group11/09154": {},
       "overlays/group11/09156": {},
       "overlays/group11/09158": {},
@@ -187,11 +186,11 @@
       "overlays/group11/09190": {
         "goto": 5
       },
-      "overlays/group11/09192": {
+      "overlays/group11/09192_valefor_summon": {
         "data_names": 11,
-        "func_names": 7
+        "func_names": 3
       },
-      "overlays/group11/09193": {},
+      "overlays/group11/09193_sonic_wings": {},
       "overlays/group11/09194": {
         "asm_empty_barrier": 21,
         "asm_register_pin": 12,
@@ -245,7 +244,7 @@
       "overlays/group11/09221": {},
       "overlays/group11/09222": {},
       "overlays/group11/09223": {},
-      "overlays/group11/09224": {},
+      "overlays/group11/09224_water_spurt": {},
       "overlays/group11/09226": {},
       "overlays/group11/09227": {
         "func_names": 1,
@@ -273,7 +272,7 @@
       },
       "overlays/group11/09233": {},
       "overlays/group11/09235": {},
-      "overlays/group11/09237": {
+      "overlays/group11/09237_bad_breath": {
         "data_names": 6,
         "pointer_literal": 1
       },
@@ -453,7 +452,7 @@
       },
       "overlays/group11/09405": {},
       "overlays/group11/09409": {},
-      "overlays/group11/09411": {},
+      "overlays/group11/09411_baaj_klikk_entry": {},
       "overlays/group11/09412": {
         "func_names": 2
       },
@@ -463,7 +462,7 @@
       "overlays/group11/09416": {
         "func_names": 2
       },
-      "overlays/group11/09418": {},
+      "overlays/group11/09418_baaj_platform_collapse": {},
       "overlays/group11/09419": {
         "func_names": 2
       },
@@ -494,7 +493,7 @@
       "overlays/group11/09433": {
         "goto": 2
       },
-      "overlays/group11/09434": {},
+      "overlays/group11/09434_spiral_cut": {},
       "overlays/group11/09435": {},
       "overlays/group11/09436": {},
       "overlays/group11/09437": {
@@ -571,7 +570,7 @@
         "func_names": 1,
         "goto": 2
       },
-      "overlays/group11/09523": {},
+      "overlays/group11/09523_baaj_hall_bursts": {},
       "overlays/group11/09524": {},
       "overlays/group11/09525": {
         "data_names": 4
@@ -840,9 +839,10 @@
         "asm_empty_barrier": 4,
         "asm_register_pin": 3,
         "data_names": 3,
-        "func_names": 6,
-        "goto": 4,
-        "pointer_mmio": 4
+        "func_names": 12,
+        "goto": 6,
+        "offset_deref": 7,
+        "pointer_mmio": 9
       },
       "overlays/types": {},
       "src/game": {

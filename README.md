@@ -119,7 +119,7 @@ and the [IOP guide](iop/README.md).
 | [`src/game/`](src/game) | Game code: battle, menus, characters, event scripts, rendering, sound |
 | [`src/sdk/`](src/sdk) | Libraries linked into the game: Sony SDK, newlib, libgcc |
 | [`include/`](include) | Shared types and declarations |
-| [`overlays/`](overlays) | Battle effects, loaded from disc when needed |
+| [`overlays/`](overlays) | Battle effects, loaded from disc when needed. [Effect and source names](docs/OVERLAY_NAMES.md) |
 | [`iop/`](iop) | Sound driver for the I/O processor |
 | [`vu/`](vu) | VU1 microcode |
 | [`config/`](config) | Symbol names, addresses and link order |

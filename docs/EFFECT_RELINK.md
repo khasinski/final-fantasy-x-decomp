@@ -120,12 +120,12 @@ growth padding. It starts `MsBattleExe(0, 1, 0, 0)` at frame 80, waits
 finishes. This exercises the real disc loader and callbacks. It skips
 menu selection and does not establish combat damage or targeting.
 
-[Fire's initializer](../overlays/group11/09120/ovl_09120_1e38.c) calls
+[Fire's initializer](../overlays/group11/09120_fire/init_scene.c) calls
 `op_oef2_set2` at site `0x1b01eb4`. Its target moved from `0x2b4980` to
 `0x2b6980`. The entry probe recorded the return PC `0x1b01ebc` and
 resource argument `0x1b0d0c0` before replaying the original instructions.
 The actor array and model pointers were `0xd95640` and `0xb930d0`.
-[The burst counter](../overlays/group11/09120/ovl_09120_19f8.c) advanced
+[The burst counter](../overlays/shared/fire_burst.c) advanced
 from 0 to 1, 2, 3 and 4 at frames 261, 266, 274, 276 and 279. State 6
 was sampled at frame 322, the overlay pointer cleared by frame 325, and
 the test continued to frame 477. A longer diagnostic run reached 958.

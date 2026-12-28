@@ -9,14 +9,17 @@ See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callba
 
 ## Files
 
-- `group11/<reference>/`: matching C sources and a `units.json` manifest.
+- `group11/<reference>/` and `group11/<reference>_<effect>/` hold C sources and a `units.json` manifest.
+- `shared/` holds reusable compilation units, headers and included fragments.
 - `wip/<reference>/`: local unfinished drafts, git-ignored and excluded from progress.
 - `resident_symbols.json`: extra names for symbols in the main ELF.
 - `*_overlay.h`: shared types and declarations.
 
-The directory number identifies the reference container. Shared code lives in
-one directory; its manifest lists every container and address where it matches.
-For example, [09237](group11/09237/units.json) contains a callback shared by five overlays.
+The directory number identifies the reference container. For example,
+[09237](group11/09237_bad_breath/units.json) registers
+[a callback unit](shared/finish_callbacks.c) shared by five effects.
+The [name map](../docs/OVERLAY_NAMES.md) distinguishes proposed and current paths.
+Use `python3 -m tools.effect_names ovl_09224_0c48.c` to follow an old name.
 
 ## Verify
 
@@ -28,6 +31,7 @@ under `tools/cc/`. Each manifest records any compiler override.
 ```sh
 python3 overlays/verify_overlays.py --container 9227
 python3 overlays/verify_overlays.py --unit ovl_09228_particle_slot
+python3 overlays/verify_overlays.py --unit 09120_fire__init_scene
 python3 overlays/verify_overlays.py                 # all registered units
 ```
 
@@ -45,8 +49,9 @@ python3 -P tools/overlay_map.py --layout 1
 ```
 
 `--layout` prints a JSON skeleton. Add the entry to the reference directory's
-`units.json` and put the C file beside it. `src` is a filename relative to that
-directory. Addresses may be hexadecimal strings; `container_layouts` records
+`units.json`. Its `src` is a path relative to the manifest, for example
+`scene.c` or `../../shared/fire_burst.c`. Addresses may be hexadecimal
+strings. `container_layouts` records
 addresses that differ between containers. Set `text_end` to the actual end of
 the compiled `.text` section, including any compiler padding.
 

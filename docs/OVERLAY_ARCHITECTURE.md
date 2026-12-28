@@ -64,7 +64,7 @@ delay slots in the replacement functions. Phase 0 runs group 1. Phase 1
 runs group 0 followed by group 2. All lead to the same
 [task runner](../overlays/group11/09053/ovl_09053_task_run.c).
 See the [complete transition in 09053](../overlays/group11/09053/ovl_09053_tu0.c)
-and [another gate in 09062](../overlays/group11/09062/ovl_09062_06f8.c).
+and [another gate in 09062](../overlays/shared/effect_wait_ready.c).
 The readiness argument differs. A static call graph rooted only in the
 initial vectors misses the steady-state schedule.
 
@@ -84,7 +84,7 @@ cross the boundary of one runtime. This VM is an optional component.
 ### 131 Opus extensions
 
 [Resident initialization](../src/game/op/op_effect.c) builds pool 0.
-[Overlay initialization](../overlays/shared/func_01B012B8_09065.inc.c)
+[Overlay initialization](../overlays/shared/opus_start_script.inc.c)
 uses pool 1, capacity 512 and OEF2 table 1, entry 0. Exactly these 131
 images have a nonempty table 1. The relocation source contains the relative
 offset used to recover the program before any runtime fixups.
@@ -191,7 +191,7 @@ until their provenance is clearer.
 
 ### 40 RCEF clients
 
-[09237](../overlays/group11/09237/ovl_09237_10f0.c) creates a task with
+[09237](../overlays/group11/09237_bad_breath/target_hit.c) creates a task with
 the [resident RCEF scheduler](../src/game/rc/rcefMain.c). Across all 40,
 +0x04 calls `rcefMainFini`, +0x08 and +0x0C call the two environment setters
 and +0x10 calls `rcefMainProcRunAfter`. The scheduler advances tasks and
