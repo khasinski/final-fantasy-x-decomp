@@ -1330,3 +1330,14 @@ void TkMenuSummonCloseWindow(void)
         g_TkMenuSummonWindow = 0;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuSummonProcs __attribute__((section(".data.tk_summon"))) = {
+    .update = (int (*)())TkMenuCtrlSummon,
+    .draw = (int (*)())MenuSummon_DrawNop,
+    .onRegister = (void (*)(V5Proc *, int))MenuSummon_InitScene,
+    .activate = (void (*)(V5Proc *, int))MenuSummon_Open,
+    .sleep = (void (*)(V5Proc *))MenuSummon_CloseAll,
+    .remove = (void (*)(V5Proc *))MenuSummon_RemoveNop,
+};
+#endif
