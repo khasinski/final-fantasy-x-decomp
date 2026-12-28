@@ -578,6 +578,15 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xd0b8, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.atel11)");
         . = 0x30d5b8 - 0x300500;
         build/build/cut/data.data_0030D5B8.s.o(.data)
+        . = 0x30e0e8 - 0x300500;
+        build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)
+        ASSERT(. == ADDR(.data) + 0xe360, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)");
+        . = 0x30e860 - 0x300500;
+        build/src/game/menu/to/to_1691C8.c.o(.data.sa_set)
+        ASSERT(. == ADDR(.data) + 0xe3a0, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_set)");
+        . = 0x30e8a0 - 0x300500;
+        build/src/game/menu/to/to_1691C8.c.o(.data.sa_action)
+        ASSERT(. == ADDR(.data) + 0xe3c8, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_action)");
         . = 0x30e8c8 - 0x300500;
         build/src/game/sa/sa_task.c.o(.data.sa_start)
         ASSERT(. == ADDR(.data) + 0xe3e8, "Wrong size: build/src/game/sa/sa_task.c.o(.data.sa_start)");

@@ -2040,3 +2040,245 @@ int PadButtonBit6(void) {
 int SaMenuGetCurRecordFlag(void) {
     return g_SaMenuCurRecordFlag;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The menu records index these three tables independently. Conditions
+ * return an EE register containing either an integer or a text address.
+ * Some callbacks ignore the argument supplied by the dispatcher. */
+typedef sptr (*SaMenuCondition)(int);
+typedef void (*SaMenuSetter)(int, int);
+typedef void (*SaMenuAction)(int);
+
+int hdd_InstallError(void);
+int hdd_InstallPercent(void);
+int hdd_InstallResult(void);
+int hdd_InstalledMb2(int unused);
+s32 KernelGilAfter(int i);
+u8 *KernelGetSlotMonsterName(int i);
+
+SaMenuCondition g_SaMenuCondFuncTable[478] __attribute__((section(".data.sa_cond"))) = {
+    [0x00] = (SaMenuCondition)Ms_BattlesSinceEvent,
+    [0x01] = (SaMenuCondition)MsGetSaveBattleCount_thunk,
+    [0x02] = KernelPlayerBattles,
+    [0x03] = KernelPlayerKnockouts,
+    [0x04] = KernelPlayerKills,
+    [0x05] = MsGetSaveItemNum_thunk,
+    [0x06] = MsImportantGet_thunk,
+    [0x07] = (SaMenuCondition)MsGetGIL_thunk,
+    [0x08] = (SaMenuCondition)KernelEventByte,
+    [0x09] = KernelEventBit,
+    [0x0A] = (SaMenuCondition)AtelGetScenarioFlag_thunk,
+    [0x0B] = (SaMenuCondition)AtelGetSphereMonitor_thunk,
+    [0x0C] = MsGetMonsterCapture_thunk,
+    [0x0D] = Thunk_hdd_rmode_get,
+
+    /* The save-command checks start at slot 0x10. The current record
+     * flag, pad state and HDD queries occupy some slots in this range. */
+    [0x10] = KernelSaveCommand_3000, KernelSaveCommand_3001, KernelSaveCommand_3002, KernelSaveCommand_3003,
+    KernelSaveCommand_3004, KernelSaveCommand_3005, KernelSaveCommand_3006, KernelSaveCommand_3007,
+    KernelSaveCommand_3008, KernelSaveCommand_3009, KernelSaveCommand_300a, KernelSaveCommand_300b,
+    KernelSaveCommand_300c, KernelSaveCommand_300d, KernelSaveCommand_300e, KernelSaveCommand_300f,
+    [0x20] = KernelSaveCommand_3010, KernelSaveCommand_3011, KernelSaveCommand_3012, KernelSaveCommand_3013,
+    KernelSaveCommand_3014, KernelSaveCommand_3015, KernelSaveCommand_3016, KernelSaveCommand_3017,
+    KernelSaveCommand_3018, KernelSaveCommand_3019, KernelSaveCommand_301a, KernelSaveCommand_301b,
+    KernelSaveCommand_301c, KernelSaveCommand_301d, KernelSaveCommand_301e, KernelSaveCommand_301f,
+    [0x30] = KernelSaveCommand_3020, KernelSaveCommand_3021, KernelSaveCommand_3022, KernelSaveCommand_3023,
+    KernelSaveCommand_3024, KernelSaveCommand_3025, KernelSaveCommand_3026, KernelSaveCommand_3027,
+    KernelSaveCommand_3028, KernelSaveCommand_3029, (SaMenuCondition)SaMenuGetCurRecordFlag, KernelSaveCommand_302b,
+    KernelSaveCommand_302c, KernelSaveCommand_302d, KernelSaveCommand_302e, KernelSaveCommand_302f,
+    [0x40] = KernelSaveCommand_3030, KernelSaveCommand_3031, KernelSaveCommand_3032, KernelSaveCommand_3033,
+    KernelSaveCommand_3034, KernelSaveCommand_3035, KernelSaveCommand_3036, KernelSaveCommand_3037,
+    KernelSaveCommand_3038, KernelSaveCommand_3039, KernelSaveCommand_303a, KernelSaveCommand_303b,
+    KernelSaveCommand_303c, KernelSaveCommand_303d, KernelSaveCommand_303e, KernelSaveCommand_303f,
+    [0x50] = KernelSaveCommand_3040, KernelSaveCommand_3041, KernelSaveCommand_3042, KernelSaveCommand_3043,
+    KernelSaveCommand_3044, KernelSaveCommand_3045, KernelSaveCommand_3046, KernelSaveCommand_3047,
+    KernelSaveCommand_3048, KernelSaveCommand_3049, KernelSaveCommand_304a, KernelSaveCommand_304b,
+    KernelSaveCommand_304c, KernelSaveCommand_304d, KernelSaveCommand_304e, KernelSaveCommand_304f,
+    [0x60] = KernelSaveCommand_3050, KernelSaveCommand_3051, KernelSaveCommand_3052, KernelSaveCommand_3053,
+    KernelSaveCommand_3054, KernelSaveCommand_3055, KernelSaveCommand_3056, (SaMenuCondition)PadButtonBit6,
+    KernelSaveCommand_3058, KernelSaveCommand_3059, KernelSaveCommand_305a, KernelSaveCommand_305b,
+    KernelSaveCommand_305c, KernelSaveCommand_305d, KernelSaveCommand_305e, KernelSaveCommand_305f,
+    [0x70] = KernelSaveCommand_3060, KernelSaveCommand_3061, KernelSaveCommand_3062, KernelSaveCommand_3063,
+    KernelSaveCommand_3064, KernelSaveCommand_3065, KernelSaveCommand_3066, KernelSaveCommand_3067,
+    KernelSaveCommand_3068, KernelSaveCommand_3069, KernelSaveCommand_306a, KernelSaveCommand_306b,
+    KernelSaveCommand_306c, KernelSaveCommand_306d, KernelSaveCommand_306e, KernelSaveCommand_306f,
+    [0x80] = KernelSaveCommand_3070, KernelSaveCommand_3071, KernelSaveCommand_3072, KernelSaveCommand_3073,
+    KernelSaveCommand_3074, KernelSaveCommand_3075, KernelSaveCommand_3076, KernelSaveCommand_3077,
+    [0x88] = (SaMenuCondition)hdd_InstallError,
+    [0x89] = (SaMenuCondition)hdd_InstallPercent,
+    [0x8A] = (SaMenuCondition)Thunk_hdd_head_sectors,
+    [0x8B] = (SaMenuCondition)hdd_InstallResult,
+    [0x8C] = hdd_InstalledMb2,
+    [0x8D] = (SaMenuCondition)get_hdd_inst_info_thunk,
+
+    [0x9B] = KernelSaveCommand_308b,
+    KernelSaveCommand_308c, KernelSaveCommand_308d, KernelSaveCommand_308e, KernelSaveCommand_308f,
+    [0xA0] = KernelSaveCommand_3090, KernelSaveCommand_3091, KernelSaveCommand_3092, KernelSaveCommand_3093,
+    KernelSaveCommand_3094, KernelSaveCommand_3095, KernelSaveCommand_3096, KernelSaveCommand_3097,
+    KernelSaveCommand_3098, KernelSaveCommand_3099, KernelSaveCommand_309a, KernelSaveCommand_309b,
+    KernelSaveCommand_309c, KernelSaveCommand_309d, KernelSaveCommand_309e, KernelSaveCommand_309f,
+    [0xB0] = KernelSaveCommand_30a0, KernelSaveCommand_30a1, KernelSaveCommand_30a2, KernelSaveCommand_30a3,
+    KernelSaveCommand_30a4, KernelSaveCommand_30a5, KernelSaveCommand_30a6, KernelSaveCommand_30a7,
+    KernelSaveCommand_30a8, KernelSaveCommand_30a9, KernelSaveCommand_30aa, KernelSaveCommand_30ab,
+    KernelSaveCommand_30ac, KernelSaveCommand_30ad, KernelSaveCommand_30ae, KernelSaveCommand_30af,
+    [0xC0] = KernelSaveCommand_30b0, KernelSaveCommand_30b1, KernelSaveCommand_30b2, KernelSaveCommand_30b3,
+    KernelSaveCommand_30b4, KernelSaveCommand_30b5, KernelSaveCommand_30b6, KernelSaveCommand_30b7,
+    KernelSaveCommand_30b8, KernelSaveCommand_30b9, KernelSaveCommand_30ba, KernelSaveCommand_30bb,
+    KernelSaveCommand_30bc, KernelSaveCommand_30bd, KernelSaveCommand_30be, KernelSaveCommand_30bf,
+    [0xD0] = KernelSaveCommand_30c0, KernelSaveCommand_30c1, KernelSaveCommand_30c2, KernelSaveCommand_30c3,
+    KernelSaveCommand_30c4, KernelSaveCommand_30c5, KernelSaveCommand_30c6, KernelSaveCommand_30c7,
+    KernelSaveCommand_30c8, KernelSaveCommand_30c9, KernelSaveCommand_30ca, KernelSaveCommand_30cb,
+    KernelSaveCommand_30cc, KernelSaveCommand_30cd, KernelSaveCommand_30ce, KernelSaveCommand_30cf,
+    [0xE0] = KernelSaveCommand_30d0, KernelSaveCommand_30d1, KernelSaveCommand_30d2, KernelSaveCommand_30d3,
+    KernelSaveCommand_30d4, KernelSaveCommand_30d5, KernelSaveCommand_30d6, KernelSaveCommand_30d7,
+    KernelSaveCommand_30d8, KernelSaveCommand_30d9, KernelSaveCommand_30da, KernelSaveCommand_30db,
+    KernelSaveCommand_30dc, KernelSaveCommand_30dd, KernelSaveCommand_30de, KernelSaveCommand_30df,
+    [0xF0] = KernelSaveCommand_30e0, KernelSaveCommand_30e1, KernelSaveCommand_30e2, KernelSaveCommand_30e3,
+    KernelSaveCommand_30e4, KernelSaveCommand_30e5, KernelSaveCommand_30e6, KernelSaveCommand_30e7,
+    KernelSaveCommand_30e8, KernelSaveCommand_30e9, KernelSaveCommand_30ea,
+    [0xFB] = KernelGetSlotGilCost,
+    [0xFC] = KernelGilAfter,
+
+    [0x10F] = KernelSaveCommand_30ff,
+    KernelSaveCommand_3100, KernelSaveCommand_3101, KernelSaveCommand_3102, KernelSaveCommand_3103,
+    KernelSaveCommand_3104, KernelSaveCommand_3105, KernelSaveCommand_3106, KernelSaveCommand_3107,
+    KernelSaveCommand_3108, KernelSaveCommand_3109, KernelSaveCommand_311f, KernelSaveCommand_3120,
+    [0x11C] = (SaMenuCondition)PadButtonBit5,
+    [0x11D] = (SaMenuCondition)PadShoulderHeld,
+    [0x11E] = KernelJoined,
+    [0x123] = KernelSaveCommand_3113,
+    KernelSaveCommand_3114, KernelSaveCommand_3115, KernelSaveCommand_3116, KernelSaveCommand_3117,
+    KernelSaveCommand_3118, KernelSaveCommand_3119, KernelSaveCommand_311a, KernelSaveCommand_311b,
+    KernelSaveCommand_311c, KernelSaveCommand_311d, KernelSaveCommand_311e,
+
+    /* KernelSlotRecord fields, item names and equipment ability names. */
+    [0x136] = (SaMenuCondition)KernelGetSlotMonsterName,
+    KernelGetSlotWord20,
+    (SaMenuCondition)KernelGetSlotByte32, (SaMenuCondition)KernelGetSlotByte34,
+    (SaMenuCondition)KernelGetSlotByte43, (SaMenuCondition)KernelGetSlotByte44,
+    (SaMenuCondition)KernelGetSlotByte45, (SaMenuCondition)KernelGetSlotByte46,
+    (SaMenuCondition)KernelGetSlotByte47, (SaMenuCondition)KernelGetSlotByte48,
+    (SaMenuCondition)KernelGetSlotByte49, (SaMenuCondition)KernelGetSlotByte50,
+    (SaMenuCondition)KernelGetSlotByte51, (SaMenuCondition)KernelGetSlotByte52,
+    (SaMenuCondition)KernelGetSlotByte53, (SaMenuCondition)KernelGetSlotByte54,
+    (SaMenuCondition)KernelGetSlotByte55, (SaMenuCondition)KernelGetSlotByte56,
+    (SaMenuCondition)KernelGetSlotByte57, (SaMenuCondition)KernelGetSlotByte58,
+    (SaMenuCondition)KernelGetSlotByte59, (SaMenuCondition)KernelGetSlotByte60,
+    (SaMenuCondition)KernelGetSlotByte61, (SaMenuCondition)KernelGetSlotByte62,
+    (SaMenuCondition)KernelGetSlotByte63, (SaMenuCondition)KernelGetSlotByte64,
+    (SaMenuCondition)KernelGetSlotByte65, (SaMenuCondition)KernelGetSlotByte66,
+    (SaMenuCondition)KernelGetSlotByte67, (SaMenuCondition)KernelGetSlotByte68,
+    (SaMenuCondition)KernelGetSlotByte69, (SaMenuCondition)KernelGetSlotByte70,
+    (SaMenuCondition)KernelGetSlotByte71,
+    (SaMenuCondition)KernelGetSlotHalf78, (SaMenuCondition)KernelGetSlotHalf128,
+    (SaMenuCondition)KernelGetSlotHalf130, (SaMenuCondition)KernelGetSlotHalf132,
+    (SaMenuCondition)KernelGetSlotByte136, (SaMenuCondition)KernelGetSlotByte137,
+    (SaMenuCondition)KernelGetSlotByte138, (SaMenuCondition)KernelGetSlotByte139,
+    [0x15F] = (SaMenuCondition)KernelSlotItemName_8c, (SaMenuCondition)KernelSlotItemName_8e,
+    (SaMenuCondition)KernelSlotItemName_90, (SaMenuCondition)KernelSlotItemName_92,
+    (SaMenuCondition)KernelSlotItemName_98, (SaMenuCondition)KernelSlotItemName_9a,
+    (SaMenuCondition)KernelSlotItemName_9c, (SaMenuCondition)KernelSlotItemName_9e,
+    (SaMenuCondition)KernelSlotItemName_a4, (SaMenuCondition)KernelSlotItemName_a6,
+    (SaMenuCondition)KernelGetSlotByte168, (SaMenuCondition)KernelGetSlotByte169,
+    (SaMenuCondition)KernelSlotAbilityName_aa,
+    (SaMenuCondition)KernelGetSlotByte173, (SaMenuCondition)KernelGetSlotByte177,
+    [0x16E] = (SaMenuCondition)KernelSlotAbilityName_b2,
+    (SaMenuCondition)KernelSlotAbilityName_b4, (SaMenuCondition)KernelSlotAbilityName_b6,
+    (SaMenuCondition)KernelSlotAbilityName_b8, (SaMenuCondition)KernelSlotAbilityName_ba,
+    (SaMenuCondition)KernelSlotAbilityName_bc, (SaMenuCondition)KernelSlotAbilityName_be,
+    (SaMenuCondition)KernelSlotAbilityName_c0, (SaMenuCondition)KernelSlotAbilityName_c2,
+    (SaMenuCondition)KernelSlotAbilityName_c4, (SaMenuCondition)KernelSlotAbilityName_c6,
+    (SaMenuCondition)KernelSlotAbilityName_c8, (SaMenuCondition)KernelSlotAbilityName_ca,
+    (SaMenuCondition)KernelSlotAbilityName_cc, (SaMenuCondition)KernelSlotAbilityName_ce,
+    (SaMenuCondition)KernelSlotAbilityName_d0, (SaMenuCondition)KernelSlotAbilityName_d2,
+    (SaMenuCondition)KernelSlotAbilityName_d4, (SaMenuCondition)KernelSlotAbilityName_d6,
+    (SaMenuCondition)KernelSlotAbilityName_d8, (SaMenuCondition)KernelSlotAbilityName_da,
+    (SaMenuCondition)KernelSlotAbilityName_dc, (SaMenuCondition)KernelSlotAbilityName_de,
+    (SaMenuCondition)KernelSlotAbilityName_e0, (SaMenuCondition)KernelSlotAbilityName_e2,
+    (SaMenuCondition)KernelSlotAbilityName_e4, (SaMenuCondition)KernelSlotAbilityName_e6,
+    (SaMenuCondition)KernelSlotAbilityName_e8, (SaMenuCondition)KernelSlotAbilityName_ea,
+    (SaMenuCondition)KernelSlotAbilityName_ec, (SaMenuCondition)KernelSlotAbilityName_ee,
+    (SaMenuCondition)KernelSlotAbilityName_f0, (SaMenuCondition)KernelSlotAbilityName_f2,
+    (SaMenuCondition)KernelSlotAbilityName_f4, (SaMenuCondition)KernelSlotAbilityName_f6,
+    (SaMenuCondition)KernelSlotAbilityName_f8, (SaMenuCondition)KernelSlotAbilityName_fa,
+    (SaMenuCondition)KernelSlotAbilityName_fc, (SaMenuCondition)KernelSlotAbilityName_fe,
+    [0x195] = (SaMenuCondition)KernelSlotAbilityName_100, (SaMenuCondition)KernelSlotAbilityName_102,
+    (SaMenuCondition)KernelSlotAbilityName_104, (SaMenuCondition)KernelSlotAbilityName_106,
+    (SaMenuCondition)KernelSlotAbilityName_108, (SaMenuCondition)KernelSlotAbilityName_10a,
+    (SaMenuCondition)KernelSlotAbilityName_10c, (SaMenuCondition)KernelSlotAbilityName_10e,
+    (SaMenuCondition)KernelSlotAbilityName_110, (SaMenuCondition)KernelSlotAbilityName_112,
+    (SaMenuCondition)KernelSlotAbilityName_114, (SaMenuCondition)KernelSlotAbilityName_116,
+    (SaMenuCondition)KernelSlotAbilityName_118, (SaMenuCondition)KernelSlotAbilityName_11a,
+    (SaMenuCondition)KernelSlotAbilityName_11c, (SaMenuCondition)KernelSlotAbilityName_11e,
+    (SaMenuCondition)KernelSlotAbilityName_120, (SaMenuCondition)KernelSlotAbilityName_122,
+    (SaMenuCondition)KernelSlotAbilityName_124, (SaMenuCondition)KernelSlotAbilityName_126,
+    (SaMenuCondition)KernelSlotAbilityName_128, (SaMenuCondition)KernelSlotAbilityName_12a,
+    (SaMenuCondition)KernelSlotAbilityName_12c, (SaMenuCondition)KernelSlotAbilityName_12e,
+    (SaMenuCondition)KernelSlotAbilityName_130, (SaMenuCondition)KernelSlotAbilityName_132,
+    (SaMenuCondition)KernelSlotAbilityName_134, (SaMenuCondition)KernelSlotAbilityName_136,
+    (SaMenuCondition)KernelSlotAbilityName_138, (SaMenuCondition)KernelSlotAbilityName_13a,
+    (SaMenuCondition)KernelSlotAbilityName_13c, (SaMenuCondition)KernelSlotAbilityName_13e,
+    (SaMenuCondition)KernelSlotAbilityName_140, (SaMenuCondition)KernelSlotAbilityName_142,
+    (SaMenuCondition)KernelSlotAbilityName_144, (SaMenuCondition)KernelSlotAbilityName_146,
+    (SaMenuCondition)KernelSlotAbilityName_148, (SaMenuCondition)KernelSlotAbilityName_14a,
+    (SaMenuCondition)KernelSlotAbilityName_14c, (SaMenuCondition)KernelSlotAbilityName_14e,
+    (SaMenuCondition)KernelSlotAbilityName_150, (SaMenuCondition)KernelSlotAbilityName_152,
+    (SaMenuCondition)KernelSlotAbilityName_154, (SaMenuCondition)KernelSlotAbilityName_156,
+    (SaMenuCondition)KernelSlotAbilityName_158, (SaMenuCondition)KernelSlotAbilityName_15a,
+    (SaMenuCondition)KernelSlotAbilityName_15c, (SaMenuCondition)KernelSlotAbilityName_15e,
+    (SaMenuCondition)KernelSlotAbilityName_160, (SaMenuCondition)KernelSlotAbilityName_162,
+    (SaMenuCondition)KernelSlotAbilityName_164, (SaMenuCondition)KernelSlotAbilityName_166,
+    (SaMenuCondition)KernelSlotAbilityName_168, (SaMenuCondition)KernelSlotAbilityName_16a,
+    (SaMenuCondition)KernelSlotAbilityName_16c, (SaMenuCondition)KernelSlotAbilityName_16e,
+    (SaMenuCondition)KernelSlotAbilityName_170, (SaMenuCondition)KernelSlotAbilityName_172,
+    (SaMenuCondition)KernelSlotAbilityName_174, (SaMenuCondition)KernelSlotAbilityName_176,
+    (SaMenuCondition)KernelSlotAbilityName_178, (SaMenuCondition)KernelSlotAbilityName_17a,
+    (SaMenuCondition)KernelSlotAbilityName_17c, (SaMenuCondition)KernelSlotAbilityName_17e,
+    (SaMenuCondition)KernelSlotAbilityName_180, (SaMenuCondition)KernelSlotAbilityName_182,
+    (SaMenuCondition)KernelSlotAbilityName_184, (SaMenuCondition)KernelSlotAbilityName_186,
+    (SaMenuCondition)KernelSlotAbilityName_188, (SaMenuCondition)KernelSlotAbilityName_18a,
+    (SaMenuCondition)KernelSlotAbilityName_18c, (SaMenuCondition)KernelSlotAbilityName_18e,
+    (SaMenuCondition)KernelSlotAbilityName_190,
+};
+
+void KernelSetEventByte(int index, int value);
+void KernelSetEventBit(int bit, int on);
+void Thunk_SetTableEntry(int index, int value);
+
+SaMenuSetter g_SaMenuSetFuncTable[16] __attribute__((section(".data.sa_set"))) = {
+    (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
+    (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
+    (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
+    (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
+    [8] = KernelSetEventByte,
+    [9] = KernelSetEventBit,
+    (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
+    (SaMenuSetter)SaMenuSetFuncNop,
+    [13] = Thunk_SetTableEntry,
+    (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
+};
+
+void hdd_install_init(int unused);
+void hdd_install_end(void);
+void Thunk_MsPayGIL(int cost);
+void KernelPostRequest1(int arg);
+void KernelPostRequest0(int arg);
+void KernelPostRequest3(int arg);
+void hdd_format_sub(void);
+void hdd_inst_start_sub(void);
+void KernelPlaySfx(int sound);
+void hdd_SetMode(int mode);
+
+SaMenuAction g_SaMenuActionFuncTable[10] __attribute__((section(".data.sa_action"))) = {
+    hdd_install_init,
+    (SaMenuAction)hdd_install_end,
+    Thunk_MsPayGIL,
+    KernelPostRequest1,
+    KernelPostRequest0,
+    KernelPostRequest3,
+    (SaMenuAction)hdd_format_sub,
+    (SaMenuAction)hdd_inst_start_sub,
+    KernelPlaySfx,
+    hdd_SetMode,
+};
+#endif
