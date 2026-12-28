@@ -1,4 +1,15 @@
 {
+  "c_data": {
+    "objects": 504,
+    "bytes": 1661825,
+    "exclude": {
+      "0x3238d0": "toPad has two projections for its last four bytes",
+      "0x326ec0": "SLPM-65115 product slot omitted from the save ID mapping",
+      "0x326ed0": "Korean test product slot omitted from the save ID mapping",
+      "0x567eb0": "Japanese International language setting",
+      "0x567eb1": "NTSC video mode"
+    }
+  },
   "regions": {
     ".data": [
       ["g_ChrFlag2Ids", "0x300500"],
