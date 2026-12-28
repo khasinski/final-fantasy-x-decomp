@@ -1316,6 +1316,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x73320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)");
         . = 0x373820 - 0x300500;
         build/build/cut/data.data_00373820.s.o(.data)
+        . = 0x3f3900 - 0x300500;
+        build/src/game/op/op_2CEFF0.c.o(.data.op_tex_sizes)
+        ASSERT(. == ADDR(.data) + 0xf3440, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_tex_sizes)");
+        . = 0x3f3940 - 0x300500;
+        build/build/cut/data.data_003F3940.s.o(.data)
         . = 0x4f4120 - 0x300500;
         build/src/game/op/op_2B4FF8.c.o(.data.op_axis_y)
         ASSERT(. == ADDR(.data) + 0x1f3c30, "Wrong size: build/src/game/op/op_2B4FF8.c.o(.data.op_axis_y)");
@@ -1324,6 +1329,14 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x1f3c40, "Wrong size: build/src/game/op/op_2B4FF8.c.o(.data.op_axis_z)");
         . = 0x4f4140 - 0x300500;
         build/build/cut/data.data_004F4140.s.o(.data)
+        . = 0x4f45d0 - 0x300500;
+        build/src/game/op/op_2CEFF0.c.o(.data.op_psm_sizes)
+        ASSERT(. == ADDR(.data) + 0x1f4100, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_psm_sizes)");
+        . = 0x4f4600 - 0x300500;
+        build/src/game/op/op_2CEFF0.c.o(.data.op_tim2_formats)
+        ASSERT(. == ADDR(.data) + 0x1f4106, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_tim2_formats)");
+        . = 0x4f4606 - 0x300500;
+        build/build/cut/data.data_004F4606.s.o(.data)
         . = 0x54b7a0 - 0x300500;
         build/src/game/op/opu/opu_2A43D8.c.o(.data.op_camera_up)
         ASSERT(. == ADDR(.data) + 0x24b2b0, "Wrong size: build/src/game/op/opu/opu_2A43D8.c.o(.data.op_camera_up)");

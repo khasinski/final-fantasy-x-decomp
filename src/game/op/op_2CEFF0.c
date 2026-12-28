@@ -1058,3 +1058,24 @@ void op_map_mode16(struct YiRenderWork *ctx)
 {
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TEX0.TW and TH give four-bit base-two exponents. */
+u32 g_OpTexSizeTable[16] PAL_DATA("op_tex_sizes") = {
+    1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768
+};
+
+/* The texture residency check scales stride times height by this factor
+ * before dividing by 4096 to get the extent in GS blocks. */
+u8 g_OpPsmBlockSizeTable[0x30] PAL_DATA("op_psm_sizes") = {
+    [SCE_GS_PSMCT32] = 0x40, [SCE_GS_PSMCT24] = 0x30, [SCE_GS_PSMCT16] = 0x20,
+    [SCE_GS_PSMCT16S] = 0x20, [SCE_GS_PSMT8] = 0x10, [SCE_GS_PSMT4] = 0x08,
+    [SCE_GS_PSMT8H] = 0x10,
+    /* The original places both factors one slot below PSMT4HL and PSMT4HH. */
+    [0x23] = 0x08, [0x2B] = 0x08
+};
+/* TIM2 image and palette types share this translation to GS formats. */
+u8 g_OpTim2PsmTable[6] PAL_DATA("op_tim2_formats") = {
+    0, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8
+};
+#endif

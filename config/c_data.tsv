@@ -174,8 +174,11 @@ game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
 game/op/opp_2AE5F0	.data.opp_channel_fields	0x373720	0x8
 game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
+game/op/op_2CEFF0	.data.op_tex_sizes	0x3f3900	0x40
 game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
 game/op/op_2B4FF8	.data.op_axis_z	0x4f4130	0x10
+game/op/op_2CEFF0	.data.op_psm_sizes	0x4f45d0	0x30
+game/op/op_2CEFF0	.data.op_tim2_formats	0x4f4600	0x6
 game/op/opu/opu_2A43D8	.data.op_camera_up	0x54b7a0	0x10
 game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
 game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
