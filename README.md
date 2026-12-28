@@ -56,17 +56,18 @@ columns count individual bytes, including zeros inside pointers and records.
 
 | Origin | Bytes | In zero spans | In other spans | Zero bytes | Nonzero bytes |
 |---|---:|---:|---:|---:|---:|
-| Typed C | 51,828 | 120 | 51,708 | 39,057 | 12,771 |
+| Typed C | 1,711,637 | 1,615,116 | 96,521 | 1,659,241 | 52,396 |
 | Identified assets | 543,008 | 0 | 543,008 | 183,196 | 359,812 |
-| Unclassified split | 1,930,752 | 1,763,084 | 167,668 | 1,835,524 | 95,228 |
-| Linker fill | 8 | 8 | 0 | 8 | 0 |
+| Unclassified split | 270,870 | 149,046 | 121,824 | 215,267 | 55,603 |
+| Linker fill | 81 | 81 | 0 | 81 | 0 |
 
-[Identified assets](docs/PAL_C_DATA.md) remain in the disc split. The
-[unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses)
-may include additional assets.
+[Identified assets](docs/PAL_C_DATA.md) remain in the disc split.
+The [PAL data survey](docs/PAL_C_DATA_8C.md) separates generated tables
+from manual definitions and describes the assets still counted in the
+[unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses).
 The linker map covers 2,525,696 bytes, including
 100 trailing bytes outside the packed section.
-The link has 124 absolute symbols among 22,285 globals and
+The link has 124 absolute symbols among 21,273 globals and
 96 bytes between linked `.text` and the fixed start of `.data`.
 
 ### Battle effects

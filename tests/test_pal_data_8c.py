@@ -67,4 +67,3 @@ class SplitSurvey(unittest.TestCase):
                 if path.is_file():
                     base, data = sections(path.read_bytes())[".data"]
                     self.assertEqual(data[start-base:stop-base], bytes(stop-start))
-

@@ -139,9 +139,10 @@ columns count individual bytes, including zeros inside pointers and records.
 |---|---:|---:|---:|---:|---:|
 {chr(10).join(data_rows)}
 
-[Identified assets](docs/PAL_C_DATA.md) remain in the disc split. The
-[unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses)
-may include additional assets.
+[Identified assets](docs/PAL_C_DATA.md) remain in the disc split.
+The [PAL data survey](docs/PAL_C_DATA_8C.md) separates generated tables
+from manual definitions and describes the assets still counted in the
+[unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses).
 The linker map covers {data['link_span']['bytes']:,} bytes, including
 {data['link_span']['bytes'] - data['bytes']:,} trailing bytes outside the packed section.
 The link has {link['absolute_globals']:,} absolute symbols among {link['globals']:,} globals and

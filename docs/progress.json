@@ -868,7 +868,7 @@
         "asm_empty_barrier": 3,
         "asm_register_pin": 9,
         "asm_vu0_mmi": 8,
-        "data_names": 39,
+        "data_names": 42,
         "func_names": 28,
         "goto": 9,
         "temp": 90,
@@ -892,11 +892,11 @@
         "asm_empty_barrier": 5,
         "asm_plain_mips": 1,
         "asm_register_pin": 8,
-        "data_names": 20,
+        "data_names": 23,
         "func_names": 32,
         "goto": 7,
         "offset_deref": 7,
-        "pointer_literal": 14,
+        "pointer_literal": 15,
         "pointer_mmio": 19,
         "temp": 6,
         "var": 8
@@ -907,7 +907,7 @@
         "asm_register_pin": 3,
         "asm_symbol_alias": 3,
         "asm_vu0_mmi": 1,
-        "data_names": 28,
+        "data_names": 62,
         "func_names": 14,
         "goto": 5,
         "offset_deref": 6,
@@ -919,7 +919,7 @@
       "src/game/menu/tk": {
         "asm_empty_barrier": 4,
         "asm_register_pin": 5,
-        "data_names": 29,
+        "data_names": 31,
         "func_names": 20,
         "goto": 135,
         "pointer_literal": 7
@@ -939,7 +939,7 @@
         "asm_empty_barrier": 12,
         "asm_register_pin": 7,
         "asm_symbol_alias": 3,
-        "data_names": 13,
+        "data_names": 15,
         "func_names": 4,
         "goto": 5,
         "offset_deref": 5,
@@ -1002,7 +1002,7 @@
         "asm_empty_barrier": 2,
         "asm_register_pin": 2,
         "asm_symbol_alias": 1,
-        "data_names": 2,
+        "data_names": 28,
         "func_names": 7,
         "offset_deref": 14,
         "temp": 14
@@ -1024,6 +1024,7 @@
       },
       "src/game/sqs": {
         "asm_symbol_alias": 1,
+        "data_names": 8,
         "func_names": 2,
         "goto": 1,
         "pointer_null": 1
@@ -1031,7 +1032,7 @@
       "src/game/tk": {
         "asm_symbol_alias": 1,
         "asm_vu0_mmi": 7,
-        "data_names": 1,
+        "data_names": 25,
         "func_names": 16,
         "pointer_mmio": 2,
         "var": 27
@@ -1039,8 +1040,8 @@
       "src/game/yi": {
         "asm_empty_barrier": 8,
         "asm_register_pin": 3,
-        "asm_symbol_alias": 1,
-        "data_names": 1,
+        "asm_symbol_alias": 2,
+        "data_names": 27,
         "func_names": 13,
         "goto": 1,
         "offset_deref": 24,
@@ -1059,6 +1060,7 @@
       "src/sdk/libgcc": {
         "asm_plain_mips": 1,
         "asm_symbol_alias": 1,
+        "data_names": 2,
         "func_names": 2,
         "pointer_null": 2
       },
@@ -1068,7 +1070,7 @@
         "asm_symbol_alias": 2,
         "asm_vu0_mmi": 5,
         "func_names": 1,
-        "pointer_mmio": 81
+        "pointer_mmio": 91
       },
       "src/sdk/libipu": {
         "func_names": 5,
@@ -1080,7 +1082,7 @@
         "asm_register_pin": 2,
         "asm_symbol_alias": 2,
         "asm_system": 29,
-        "data_names": 2,
+        "data_names": 6,
         "func_names": 22,
         "goto": 3,
         "offset_deref": 3,
@@ -1093,7 +1095,8 @@
         "asm_symbol_alias": 2
       },
       "src/sdk/libpad": {
-        "asm_empty_barrier": 1
+        "asm_empty_barrier": 1,
+        "data_names": 16
       },
       "src/sdk/newlib/compiler": {
         "pointer_null": 1
@@ -1124,16 +1127,16 @@
       "asm_empty_barrier": 211,
       "asm_plain_mips": 225,
       "asm_register_pin": 201,
-      "asm_symbol_alias": 105,
+      "asm_symbol_alias": 106,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 1025,
+      "data_names": 1175,
       "func_names": 814,
       "goto": 735,
       "offset_deref": 323,
       "phi": 0,
-      "pointer_literal": 132,
-      "pointer_mmio": 305,
+      "pointer_literal": 133,
+      "pointer_mmio": 315,
       "pointer_null": 42,
       "temp": 437,
       "var": 229
@@ -2165,41 +2168,41 @@
                 "zero_spans": 0
               },
               "source": {
-                "mixed_spans": 51708,
-                "nonzero_bytes": 12771,
-                "zero_bytes": 39057,
-                "zero_spans": 120
+                "mixed_spans": 96521,
+                "nonzero_bytes": 52396,
+                "zero_bytes": 1659241,
+                "zero_spans": 1615116
               },
               "unclassified_blob": {
-                "mixed_spans": 167668,
-                "nonzero_bytes": 95228,
-                "zero_bytes": 1835524,
-                "zero_spans": 1763084
+                "mixed_spans": 121824,
+                "nonzero_bytes": 55603,
+                "zero_bytes": 215267,
+                "zero_spans": 149046
               },
               "zero_fill": {
                 "mixed_spans": 0,
                 "nonzero_bytes": 0,
-                "zero_bytes": 8,
-                "zero_spans": 8
+                "zero_bytes": 81,
+                "zero_spans": 81
               }
             },
             "extracted_assets": 543008,
             "link_span": {
               "bytes": 2525696,
               "retail_converted": 0,
-              "retail_copy": 2473860,
-              "retail_elf": 2473860,
+              "retail_copy": 813978,
+              "retail_elf": 813978,
               "retail_relocated": 0,
-              "source": 51828,
-              "zero_fill": 8
+              "source": 1711637,
+              "zero_fill": 81
             },
             "retail_converted": 0,
-            "retail_copy": 2473760,
-            "retail_elf": 2473760,
+            "retail_copy": 813878,
+            "retail_elf": 813878,
             "retail_relocated": 0,
-            "source": 51828,
-            "unclassified_blob": 1930752,
-            "zero_fill": 8
+            "source": 1711637,
+            "unclassified_blob": 270870,
+            "zero_fill": 81
           },
           ".lit4": {
             "bytes": 1164,
@@ -2242,11 +2245,11 @@
           "absolute_globals": 124,
           "after_text_bytes": 96,
           "fallback_addresses": 0,
-          "globals": 22285,
+          "globals": 21273,
           "included_addresses": {
             "build/pal_externals.ld": 124
           },
-          "relative_placements": 663,
+          "relative_placements": 1441,
           "section_addresses": 6,
           "symbol_addresses": 0
         }
