@@ -1302,3 +1302,15 @@ void Ch_DrawMain(void)
 s8 g_ChrScreenBoundOptpos[] PAL_DATA("chr_bound_positions") = { 1, 4, 5, 6, 7, 8 };
 s8 EnableClothSystem PAL_DATA("chr_cloth_enabled") = 1;
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Ch_ModelCreateEffectPacket selects the texture links. Ch_DrawSetPacketParams
+ * transforms each model and its projected shadow separately. */
+ChrTextureInfo *g_ChrCurTextureLinks PAL_DATA("chr_texture_links") = 0;
+V2Vec4 g_ChrPacketLocalLightMatrix[4] PAL_DATA("chr_local_light") = { 0 };
+V2Vec4 g_ChrPacketLocalScreenMatrix[4] PAL_DATA("chr_local_screen") = { 0 };
+float g_ChrPacketLocalWorldMatrix[4][4] PAL_DATA("chr_local_world") = { 0 };
+V2Vec4 g_ChrPacketLocalClipMatrix[4] PAL_DATA("chr_local_clip") = { 0 };
+V2Vec4 g_ChrPacketShadowClipMatrix[4] PAL_DATA("chr_shadow_clip") = { 0 };
+V2Vec4 g_ChrPacketShadowScreenMatrix[4] PAL_DATA("chr_shadow_screen") = { 0 };
+#endif

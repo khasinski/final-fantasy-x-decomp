@@ -632,11 +632,39 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x31a5, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_cloth_enabled)");
         . = 0x3036a5 - 0x300500;
         build/build/cut/data.data_003036A5.s.o(.data)
+        . = 0x3036a8 - 0x300500;
+        D_003036A8 = . + 0x0;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_texture_links)
+        ASSERT(. == ADDR(.data) + 0x31ac, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_texture_links)");
+        . = 0x3036ac - 0x300500;
+        build/build/cut/data.data_003036AC.s.o(.data)
+        . = 0x3036b0 - 0x300500;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_local_light)
+        ASSERT(. == ADDR(.data) + 0x31f0, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_local_light)");
+        . = 0x3036f0 - 0x300500;
+        build/build/cut/data.data_003036F0.s.o(.data)
         . = 0x303714 - 0x300500;
         build/src/game/chr/chr_10EA50.c.o(.data.chr_effect_linear)
         ASSERT(. == ADDR(.data) + 0x3218, "Wrong size: build/src/game/chr/chr_10EA50.c.o(.data.chr_effect_linear)");
         . = 0x303718 - 0x300500;
         build/build/cut/data.data_00303718.s.o(.data)
+        . = 0x303720 - 0x300500;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_local_screen)
+        ASSERT(. == ADDR(.data) + 0x3260, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_local_screen)");
+        . = 0x303760 - 0x300500;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_local_world)
+        ASSERT(. == ADDR(.data) + 0x32a0, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_local_world)");
+        . = 0x3037a0 - 0x300500;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_local_clip)
+        ASSERT(. == ADDR(.data) + 0x32e0, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_local_clip)");
+        . = 0x3037e0 - 0x300500;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_shadow_clip)
+        ASSERT(. == ADDR(.data) + 0x3320, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_shadow_clip)");
+        . = 0x303820 - 0x300500;
+        build/src/game/chr/ch_10AD70.c.o(.data.chr_shadow_screen)
+        ASSERT(. == ADDR(.data) + 0x3360, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_shadow_screen)");
+        . = 0x303860 - 0x300500;
+        build/build/cut/data.data_00303860.s.o(.data)
         . = 0x303868 - 0x300500;
         build/src/game/chr/ch_1106A8.c.o(.data.chr_default_moves)
         ASSERT(. == ADDR(.data) + 0x33b8, "Wrong size: build/src/game/chr/ch_1106A8.c.o(.data.chr_default_moves)");

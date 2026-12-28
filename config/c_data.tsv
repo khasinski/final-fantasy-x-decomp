@@ -19,7 +19,14 @@ game/chr/ch_1074A8	.data.chr_mouth_talk	0x303640	0x4
 game/main/sg_106440	.data.sg_light_color_matrix	0x303650	0x40
 game/chr/ch_10AD70	.data.chr_bound_positions	0x303698	0x6
 game/chr/ch_10AD70	.data.chr_cloth_enabled	0x3036a4	0x1
+game/chr/ch_10AD70	.data.chr_texture_links	0x3036a8	0x4	D_003036A8=0
+game/chr/ch_10AD70	.data.chr_local_light	0x3036b0	0x40
 game/chr/chr_10EA50	.data.chr_effect_linear	0x303714	0x4
+game/chr/ch_10AD70	.data.chr_local_screen	0x303720	0x40
+game/chr/ch_10AD70	.data.chr_local_world	0x303760	0x40
+game/chr/ch_10AD70	.data.chr_local_clip	0x3037a0	0x40
+game/chr/ch_10AD70	.data.chr_shadow_clip	0x3037e0	0x40
+game/chr/ch_10AD70	.data.chr_shadow_screen	0x303820	0x40
 game/chr/ch_1106A8	.data.chr_default_moves	0x303868	0x50
 game/chr/ch_1132B8	.data.chr_rom_modules	0x3038c0	0x10
 game/chr/ch_1132B8	.data.chr_rom_file_counts	0x3038d0	0x10
