@@ -18,7 +18,7 @@ os.chdir(ROOT)
 BRANCH = re.compile(r'^(b|beq|bne|beqz|bnez|bgez|bltz|blez|bgtz|bc[012][tf]l?|beql|bnel|bgezal|bltzal|j|jal|jalr)$')
 SHAPES = ('leaf',)
 # TUs where switching to the period assembler changes the size of their compiler-emitted functions
-NO_DELAY_ASM = {'game/op/opp_2AC750'}
+NO_DELAY_ASM = {'game/op/opp_anim'}
 ARGS = ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3']
 
 

@@ -358,7 +358,7 @@ u16 op_oef2_clut_change_monster(Oef2Clut *clut, s32 address)
 u_long128 op_tex0_texel_to_stq(u64 tex0, int a, int b);
 
 #if VU0_ASM
-INCLUDE_HASM("game/op/op_2CEFF0", op_tex0_texel_to_stq);
+INCLUDE_HASM("game/op/op_texture", op_tex0_texel_to_stq);
 #else
 extern u32 g_OpTexSizeTable[];
 

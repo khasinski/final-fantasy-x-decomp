@@ -477,53 +477,53 @@ game/particle/ke_2803C0	.data.ke_end_tag	0x373040	0x10
 game/particle/ke_2803C0	.data.ke_clut_steps	0x373060	0x20
 game/particle/ke_2803C0	.data.ke_clut_block	0x373080	0x20
 game/particle/eiProg/ppp_28B480	.data.ke_translate_identity	0x3730a0	0x10
-game/op/op_2931B0	.data.op_user_name	0x3730f8	0x1c
-game/op/opus_294CD8	.data	0x373118	0x430
-game/op/op_2967E8	.data.op_last_key	0x373554	0x4
-game/op/op_2967E8	.data.op_map_checks	0x373568	0x48
+game/op/op_main	.data.op_user_name	0x3730f8	0x1c
+game/op/opus	.data	0x373118	0x430
+game/op/op_effect	.data.op_last_key	0x373554	0x4
+game/op/op_effect	.data.op_map_checks	0x373568	0x48
 game/op/opu/opu_29DC40	.data.op_vector_offsets	0x3735b0	0xc
 game/op/opu/opu_29DC40	.data.op_vector_scale	0x3735c0	0x60	D_003735C0=0
 game/op/opu/opu_29DC40	.data.op_vector_scale256	0x373620	0x60	D_00373620=0
-game/op/op_2A2220	.data.op_texture_masks	0x373680	0x4
+game/op/opu_color	.data.op_texture_masks	0x373680	0x4
 game/op/opu/opu_2A43D8	.data.op_bone_axes	0x373688	0x18
 game/op/opu/opu_2A43D8	.data.op_motion_ids	0x3736a0	0x18
-game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
-game/op/opp_2AE5F0	.data.opp_channel_fields	0x373720	0x8
-game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
-game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
-game/op/op_2B1720	.data.op_particle_heap	0x373820	0x80000
-game/op/op_2CEFF0	.data.op_tex_sizes	0x3f3900	0x40
-game/op/op_2B1E08	.data.op_effect_base	0x3f3940	0x4
-game/op/op_2B1E08	.data.op_effect_cursor	0x3f3944	0x4
-game/op/op_2B1E08	.data.op_effect_end	0x3f3948	0x4
-game/op/op_2B1E08	.data.op_global_base	0x3f394c	0x4
-game/op/op_2B1E08	.data.op_global_cursor	0x3f3950	0x4
-game/op/op_2B1E08	.data.op_dma_vif0	0x3f3954	0x4
-game/op/op_2B1E08	.data.op_dma_vif1	0x3f3958	0x4
-game/op/op_2B1E08	.data.op_dma_gif	0x3f395c	0x4
-game/op/op_2B1E08	.data.op_dma_from_spr	0x3f3960	0x4
-game/op/op_2B1E08	.data.op_dma_to_spr	0x3f3964	0x4
-game/op/op_2B1720	.data.op_effect_packets	0x3f3a00	0xf0000
-game/op/op_2B33F8	.data.op_stack_index	0x4f3f80	0x1
-game/op/op_2B1720	.data.op_camera_matrix	0x4f3fd0	0x40
-game/op/op_2B1720	.data.op_screen_matrix	0x4f4010	0x40
-game/op/op_2B33F8	.data.op_view_screen	0x4f4050	0x40
-game/op/op_2B33F8	.data.op_tail_index	0x4f4110	0x1
-game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
-game/op/op_2B4FF8	.data.op_axis_z	0x4f4130	0x10
-game/op/op_2B6B50	.data.op_prim_sizes	0x4f4140	0x20	D_004F4140=0
-game/op/op_2B6B50	.data.op_light_colors	0x4f4210	0x40
-game/op/op_2B6B50	.data.op_light_markers	0x4f4250	0x40
-game/op/op_2B6B50	.data.op_light_vec0	0x4f4310	0x10
-game/op/op_2B6B50	.data.op_light_angle1	0x4f4324	0x4
-game/op/op_2B6B50	.data.op_light_vec1	0x4f4330	0x10
-game/op/op_2B6B50	.data.op_light_angle2	0x4f4344	0x4
-game/op/op_2B6B50	.data.op_light_vec2	0x4f4350	0x10
-game/op/op_2B6B50	.data.op_light_angle3	0x4f4364	0x4
-game/op/op_2B6B50	.data.op_light_vec3	0x4f4370	0x10
-game/op/op_2CEFF0	.data.op_psm_sizes	0x4f45d0	0x30
-game/op/op_2CEFF0	.data.op_tim2_formats	0x4f4600	0x6
-game/op/opf_2B0FC0	.data.op_sine	0x4f4610	0x4000	D_004F8000=0x39f0
+game/op/opp_anim	.data.opp_draw	0x3736c0	0x4c
+game/op/opp_anim_cmd	.data.opp_channel_fields	0x373720	0x8
+game/op/opp_anim	.data.opp_anim	0x373728	0x68
+game/op/op_effect_run	.data.opus_callbacks	0x3737a0	0x80
+game/op/op_effect_run	.data.op_particle_heap	0x373820	0x80000
+game/op/op_texture	.data.op_tex_sizes	0x3f3900	0x40
+game/op/op_ot	.data.op_effect_base	0x3f3940	0x4
+game/op/op_ot	.data.op_effect_cursor	0x3f3944	0x4
+game/op/op_ot	.data.op_effect_end	0x3f3948	0x4
+game/op/op_ot	.data.op_global_base	0x3f394c	0x4
+game/op/op_ot	.data.op_global_cursor	0x3f3950	0x4
+game/op/op_ot	.data.op_dma_vif0	0x3f3954	0x4
+game/op/op_ot	.data.op_dma_vif1	0x3f3958	0x4
+game/op/op_ot	.data.op_dma_gif	0x3f395c	0x4
+game/op/op_ot	.data.op_dma_from_spr	0x3f3960	0x4
+game/op/op_ot	.data.op_dma_to_spr	0x3f3964	0x4
+game/op/op_effect_run	.data.op_effect_packets	0x3f3a00	0xf0000
+game/op/op_scratch	.data.op_stack_index	0x4f3f80	0x1
+game/op/op_effect_run	.data.op_camera_matrix	0x4f3fd0	0x40
+game/op/op_effect_run	.data.op_screen_matrix	0x4f4010	0x40
+game/op/op_scratch	.data.op_view_screen	0x4f4050	0x40
+game/op/op_scratch	.data.op_tail_index	0x4f4110	0x1
+game/op/op_math	.data.op_axis_y	0x4f4120	0x10
+game/op/op_math	.data.op_axis_z	0x4f4130	0x10
+game/op/op_md	.data.op_prim_sizes	0x4f4140	0x20	D_004F4140=0
+game/op/op_md	.data.op_light_colors	0x4f4210	0x40
+game/op/op_md	.data.op_light_markers	0x4f4250	0x40
+game/op/op_md	.data.op_light_vec0	0x4f4310	0x10
+game/op/op_md	.data.op_light_angle1	0x4f4324	0x4
+game/op/op_md	.data.op_light_vec1	0x4f4330	0x10
+game/op/op_md	.data.op_light_angle2	0x4f4344	0x4
+game/op/op_md	.data.op_light_vec2	0x4f4350	0x10
+game/op/op_md	.data.op_light_angle3	0x4f4364	0x4
+game/op/op_md	.data.op_light_vec3	0x4f4370	0x10
+game/op/op_texture	.data.op_psm_sizes	0x4f45d0	0x30
+game/op/op_texture	.data.op_tim2_formats	0x4f4600	0x6
+game/op/opf_move	.data.op_sine	0x4f4610	0x4000	D_004F8000=0x39f0
 game/op/opu/opu_29A8A8	.data.op_debug_pos	0x54b780	0x10
 game/op/opu/opu_29A8A8	.data.op_debug_dir	0x54b790	0x10
 game/op/opu/opu_2A43D8	.data.op_camera_up	0x54b7a0	0x10
@@ -531,15 +531,15 @@ game/op/opu/opu_29A8A8	.data.op_debug_target	0x54b7c0	0x10
 game/op/opu/opu_29A8A8	.data.op_debug_dist	0x54b7d0	0x4
 game/op/opu/opu_29A8A8	.data.op_debug_height	0x54b7d4	0x4
 game/op/opu/opu_29A8A8	.data.op_debug_angle	0x54b7d8	0x4
-game/op/op_2967E8	.data.op_chr_status	0x54b7e0	0x1e00
-game/op/op_2967E8	.data.op_active_thread	0x54d5e0	0x4	D_0054D5E0=0
-game/op/op_2967E8	.data.op_pool_pointers	0x54d5e8	0x8	D_0054D5E8=0	D_0054D5EC=4	g_OpusOverlayPool=4
-game/op/op_2967E8	.data.op_eff_status	0x54d630	0x4000
-game/op/op_2967E8	.data.op_chr_handles	0x551630	0x3c0
-game/op/op_2967E8	.data.op_hide_back	0x5519f0	0xf0
-game/op/op_2967E8	.data.op_hide	0x551ae0	0xf0
-game/op/op_2B33F8	.data.op_pads	0x551ca8	0x28	g_OpPad1State=0x14
-game/op/op_2967E8	.data.op_current_sub	0x551f00	0x4
+game/op/op_effect	.data.op_chr_status	0x54b7e0	0x1e00
+game/op/op_effect	.data.op_active_thread	0x54d5e0	0x4	D_0054D5E0=0
+game/op/op_effect	.data.op_pool_pointers	0x54d5e8	0x8	D_0054D5E8=0	D_0054D5EC=4	g_OpusOverlayPool=4
+game/op/op_effect	.data.op_eff_status	0x54d630	0x4000
+game/op/op_effect	.data.op_chr_handles	0x551630	0x3c0
+game/op/op_effect	.data.op_hide_back	0x5519f0	0xf0
+game/op/op_effect	.data.op_hide	0x551ae0	0xf0
+game/op/op_scratch	.data.op_pads	0x551ca8	0x28	g_OpPad1State=0x14
+game/op/op_effect	.data.op_current_sub	0x551f00	0x4
 game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
 game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
 game/tk/tk_2D41A8	.data.tk_sine	0x561f28	0x4000

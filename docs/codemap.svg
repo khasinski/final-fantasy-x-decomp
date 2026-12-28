@@ -5224,7 +5224,7 @@
 <rect x="297.20" y="653" width="25.20" height="13" fill="#22c55e"><title>pppNeiDrawShapePointLightDraw (+5 more) | particle | 0x292B20 (1,588 B) | C</title></rect>
 <rect x="322.46" y="653" width="0.83" height="13" fill="#22c55e"><title>pppEffectMatrixHookStub (+3 more) | particle | 0x293158 (52 B) | C</title></rect>
 <rect x="323.35" y="653" width="0.80" height="13" fill="#22c55e"><title>func_00293190 (+2 more) | particle | 0x293190 (28 B) | C</title></rect>
-<rect x="323.86" y="653" width="9.58" height="13" fill="#22c55e"><title>op_init_ffx | op | 0x2931B0 (604 B) | C | src/game/op/op_2931B0.c</title></rect>
+<rect x="323.86" y="653" width="9.58" height="13" fill="#22c55e"><title>op_init_ffx | op | 0x2931B0 (604 B) | C | src/game/op/op_main.c</title></rect>
 <rect x="333.50" y="653" width="25.20" height="13" fill="#22c55e"><title>ops_init_work (+3 more) | op | 0x293410 (1,588 B) | C</title></rect>
 <rect x="358.77" y="653" width="1.33" height="13" fill="#22c55e"><title>op_heap_init | op | 0x293A48 (84 B) | C</title></rect>
 <rect x="360.16" y="653" width="5.65" height="13" fill="#22c55e"><title>op_malloc | op | 0x293AA0 (356 B) | C</title></rect>
@@ -5245,7 +5245,7 @@
 <rect x="406.76" y="653" width="1.08" height="13" fill="#22c55e"><title>func_00294618 (+1 more) | op | 0x294618 (68 B) | C</title></rect>
 <rect x="407.90" y="653" width="12.25" height="13" fill="#22c55e"><title>op_oef2_sound_cue_loop (+1 more) | op | 0x294660 (772 B) | C</title></rect>
 <rect x="420.21" y="653" width="13.90" height="13" fill="#22c55e"><title>op_oef2_se_3d_on (+4 more) | op | 0x294968 (876 B) | C</title></rect>
-<rect x="434.18" y="653" width="19.49" height="13" fill="#22c55e"><title>opu_main_host | op | 0x294CD8 (1,228 B) | C | src/game/op/opus_294CD8.c</title></rect>
+<rect x="434.18" y="653" width="19.49" height="13" fill="#22c55e"><title>opu_main_host | op | 0x294CD8 (1,228 B) | C | src/game/op/opus.c</title></rect>
 <rect x="453.73" y="653" width="3.24" height="13" fill="#22c55e"><title>opu_end | op | 0x2951A8 (204 B) | C</title></rect>
 <rect x="457.03" y="653" width="4.38" height="13" fill="#22c55e"><title>opu_et_end | op | 0x295278 (276 B) | C</title></rect>
 <rect x="461.47" y="653" width="2.09" height="13" fill="#22c55e"><title>opu_end_no (+1 more) | op | 0x295390 (132 B) | C</title></rect>
@@ -5265,7 +5265,7 @@
 <rect x="540.06" y="653" width="0.95" height="13" fill="#22c55e"><title>opus_chara_center_check | op | 0x2966E8 (60 B) | C</title></rect>
 <rect x="541.07" y="653" width="1.46" height="13" fill="#22c55e"><title>opus_clip_off_all_in_battle | op | 0x296728 (92 B) | C</title></rect>
 <rect x="542.60" y="653" width="1.46" height="13" fill="#22c55e"><title>opus_clip_on_all_in_battle | op | 0x296788 (92 B) | C</title></rect>
-<rect x="544.12" y="653" width="19.49" height="13" fill="#22c55e"><title>opu_code_name_print | op | 0x2967E8 (1,228 B) | C | src/game/op/op_2967E8.c</title></rect>
+<rect x="544.12" y="653" width="19.49" height="13" fill="#22c55e"><title>opu_code_name_print | op | 0x2967E8 (1,228 B) | C | src/game/op/op_effect.c</title></rect>
 <rect x="563.67" y="653" width="18.34" height="13" fill="#22c55e"><title>opu_init (+1 more) | op | 0x296CB8 (1,156 B) | C</title></rect>
 <rect x="582.08" y="653" width="2.73" height="13" fill="#22c55e"><title>opu_et_init | op | 0x297140 (172 B) | C</title></rect>
 <rect x="584.87" y="653" width="0.80" height="13" fill="#22c55e"><title>opu_et_unit_ofs | op | 0x2971F0 (28 B) | C</title></rect>
@@ -5379,7 +5379,7 @@
 <rect x="256.57" y="668" width="1.08" height="13" fill="#22c55e"><title>opus_map_rgba_free | op | 0x2A2120 (68 B) | C</title></rect>
 <rect x="257.71" y="668" width="0.95" height="13" fill="#22c55e"><title>opus_map_back_color_restore | op | 0x2A2168 (60 B) | C</title></rect>
 <rect x="258.73" y="668" width="1.90" height="13" fill="#22c55e"><title>opus_map_back_color_set | op | 0x2A21A8 (120 B) | C</title></rect>
-<rect x="260.63" y="668" width="18.47" height="13" fill="#22c55e"><title>opu_rgba_en (+1 more) | op | 0x2A2220 (1,164 B) | C | src/game/op/op_2A2220.c</title></rect>
+<rect x="260.63" y="668" width="18.47" height="13" fill="#22c55e"><title>opu_rgba_en (+1 more) | op | 0x2A2220 (1,164 B) | C | src/game/op/opu_color.c</title></rect>
 <rect x="279.17" y="668" width="8.70" height="13" fill="#22c55e"><title>opus_chara_weapon_rgba_set (+1 more) | op | 0x2A26B0 (548 B) | C</title></rect>
 <rect x="287.93" y="668" width="13.39" height="13" fill="#22c55e"><title>opu_ffxlight | op | 0x2A28D8 (844 B) | C</title></rect>
 <rect x="301.38" y="668" width="0.95" height="13" fill="#22c55e"><title>opus_ffxfocus_free | op | 0x2A2C28 (60 B) | C</title></rect>
@@ -5424,16 +5424,16 @@
 <rect x="842.97" y="668" width="10.09" height="13" fill="#22c55e"><title>opus_encount4_ref_draw | op | 0x2AB178 (636 B) | C</title></rect>
 <rect x="853.12" y="668" width="68.49" height="13" fill="#22c55e"><title>opus_encount5_make (+6 more) | op | 0x2AB3F8 (4,316 B) | C</title></rect>
 <rect x="921.68" y="668" width="10.03" height="13" fill="#22c55e"><title>opus_mdc_size_get_mimic (+1 more) | op | 0x2AC4D8 (632 B) | C</title></rect>
-<rect x="931.71" y="668" width="23.55" height="13" fill="#22c55e"><title>opp_main (+1 more) | op | 0x2AC750 (1,484 B) | C | src/game/op/opp_2AC750.c</title></rect>
+<rect x="931.71" y="668" width="23.55" height="13" fill="#22c55e"><title>opp_main (+1 more) | op | 0x2AC750 (1,484 B) | C | src/game/op/opp_anim.c</title></rect>
 <rect x="955.32" y="668" width="19.49" height="13" fill="#22c55e"><title>opp_anm_sippo | op | 0x2ACD20 (1,228 B) | C</title></rect>
 <rect x="974.87" y="668" width="28.50" height="13" fill="#22c55e"><title>opp_anm_yodare (+1 more) | op | 0x2AD1F0 (1,796 B) | C</title></rect>
 <rect x="1003.44" y="668" width="37.26" height="13" fill="#22c55e"><title>opp_dtt (+3 more) | op | 0x2AD8F8 (2,348 B) | C</title></rect>
 <rect x="1040.76" y="668" width="0.80" height="13" fill="#22c55e"><title>opp_anmm_jump | op | 0x2AE228 (12 B) | C</title></rect>
 <rect x="1041.01" y="668" width="3.62" height="13" fill="#22c55e"><title>opp_anmm_wait_random (+2 more) | op | 0x2AE238 (228 B) | C</title></rect>
-<rect x="1044.70" y="668" width="2.98" height="13" fill="#475569"><title>opp_anmm_v | op | 0x2AE320 (188 B) | POLICY | src/game/op/opp_2AE320.c</title></rect>
+<rect x="1044.70" y="668" width="2.98" height="13" fill="#475569"><title>opp_anmm_v | op | 0x2AE320 (188 B) | POLICY | src/game/op/opp_anim_vector.c</title></rect>
 <rect x="1047.74" y="668" width="4.76" height="13" fill="#475569"><title>opp_anmm_vran | op | 0x2AE3E0 (300 B) | POLICY</title></rect>
 <rect x="1052.57" y="668" width="3.55" height="13" fill="#475569"><title>opp_anmm_vr | op | 0x2AE510 (224 B) | POLICY</title></rect>
-<rect x="1056.12" y="668" width="2.98" height="13" fill="#22c55e"><title>opp_anmm_scale (+1 more) | op | 0x2AE5F0 (188 B) | C | src/game/op/opp_2AE5F0.c</title></rect>
+<rect x="1056.12" y="668" width="2.98" height="13" fill="#22c55e"><title>opp_anmm_scale (+1 more) | op | 0x2AE5F0 (188 B) | C | src/game/op/opp_anim_cmd.c</title></rect>
 <rect x="1059.17" y="668" width="0.83" height="13" fill="#22c55e"><title>opp_anmm_rgba | op | 0x2AE6B0 (52 B) | C</title></rect>
 <rect x="1060.06" y="668" width="0.95" height="13" fill="#22c55e"><title>opp_anmm_fin | op | 0x2AE6E8 (60 B) | C</title></rect>
 <rect x="1061.07" y="668" width="2.09" height="13" fill="#22c55e"><title>opp_anmm_rgba2 (+2 more) | op | 0x2AE728 (132 B) | C</title></rect>
@@ -5441,7 +5441,7 @@
 <rect x="1065.52" y="668" width="3.75" height="13" fill="#22c55e"><title>opp_anmm_branch_random (+1 more) | op | 0x2AE840 (236 B) | C</title></rect>
 <rect x="1069.32" y="668" width="5.01" height="13" fill="#22c55e"><title>opp_anmm_gw_lf (+2 more) | op | 0x2AE930 (316 B) | C</title></rect>
 <rect x="1074.40" y="668" width="29.96" height="13" fill="#22c55e"><title>opp_anmm_fin_en_bone5 (+6 more) | op | 0x2AEA70 (1,888 B) | C</title></rect>
-<rect x="1104.36" y="668" width="6.41" height="13" fill="#22c55e"><title>opp_dbg (+1 more) | op | 0x2AF1D0 (404 B) | C | src/game/op/opp_2AF1D0.c</title></rect>
+<rect x="1104.36" y="668" width="6.41" height="13" fill="#22c55e"><title>opp_dbg (+1 more) | op | 0x2AF1D0 (404 B) | C | src/game/op/opp_model.c</title></rect>
 <rect x="1110.84" y="668" width="11.62" height="13" fill="#22c55e"><title>opp_dbg_draw_texture (+1 more) | op | 0x2AF368 (732 B) | C</title></rect>
 <rect x="1122.52" y="668" width="12.89" height="13" fill="#22c55e"><title>opp_dbg_line_en_bone3 (+1 more) | op | 0x2AF648 (812 B) | C</title></rect>
 <rect x="1135.47" y="668" width="17.33" height="13" fill="#22c55e"><title>opp_dbg_draw_line_circle | op | 0x2AF978 (1,092 B) | C</title></rect>
@@ -5452,17 +5452,17 @@
 <rect x="162.50" y="683" width="4.63" height="13" fill="#22c55e"><title>opps_mdc_init | op | 0x2B09F8 (292 B) | C</title></rect>
 <rect x="167.20" y="683" width="17.33" height="13" fill="#22c55e"><title>opps_mdc_init_notc (+2 more) | op | 0x2B0B20 (1,092 B) | C</title></rect>
 <rect x="184.59" y="683" width="1.40" height="13" fill="#22c55e"><title>opp_weapon_shadow (+1 more) | op | 0x2B0F68 (88 B) | C</title></rect>
-<rect x="185.98" y="683" width="0.80" height="13" fill="#22c55e"><title>opf_normal | op | 0x2B0FC0 (36 B) | C | src/game/op/opf_2B0FC0.c</title></rect>
+<rect x="185.98" y="683" width="0.80" height="13" fill="#22c55e"><title>opf_normal | op | 0x2B0FC0 (36 B) | C | src/game/op/opf_move.c</title></rect>
 <rect x="186.62" y="683" width="14.79" height="13" fill="#22c55e"><title>opf_cir (+3 more) | op | 0x2B0FE8 (932 B) | C</title></rect>
 <rect x="201.47" y="683" width="2.86" height="13" fill="#22c55e"><title>opf_cirz_gw | op | 0x2B1390 (180 B) | C</title></rect>
 <rect x="204.39" y="683" width="2.86" height="13" fill="#22c55e"><title>opf_sph | op | 0x2B1448 (180 B) | C</title></rect>
 <rect x="207.31" y="683" width="5.40" height="13" fill="#22c55e"><title>opf_rel (+1 more) | op | 0x2B1500 (340 B) | C</title></rect>
 <rect x="212.77" y="683" width="3.17" height="13" fill="#22c55e"><title>opf_spl_gw | op | 0x2B1658 (200 B) | C</title></rect>
-<rect x="215.95" y="683" width="2.35" height="13" fill="#22c55e"><title>op_effect_init | op | 0x2B1720 (148 B) | C | src/game/op/op_2B1720.c</title></rect>
+<rect x="215.95" y="683" width="2.35" height="13" fill="#22c55e"><title>op_effect_init | op | 0x2B1720 (148 B) | C | src/game/op/op_effect_run.c</title></rect>
 <rect x="218.36" y="683" width="0.80" height="13" fill="#22c55e"><title>op_debug_reset | op | 0x2B17B8 (12 B) | C</title></rect>
 <rect x="218.61" y="683" width="11.87" height="13" fill="#22c55e"><title>op_effect_callback08_stub (+5 more) | op | 0x2B17C8 (748 B) | C</title></rect>
 <rect x="230.54" y="683" width="13.46" height="13" fill="#22c55e"><title>op_part_init (+5 more) | op | 0x2B1AB8 (848 B) | C</title></rect>
-<rect x="244.00" y="683" width="0.80" height="13" fill="#22c55e"><title>op_init_draw | op | 0x2B1E08 (36 B) | C | src/game/op/op_2B1E08.c</title></rect>
+<rect x="244.00" y="683" width="0.80" height="13" fill="#22c55e"><title>op_init_draw | op | 0x2B1E08 (36 B) | C | src/game/op/op_ot.c</title></rect>
 <rect x="244.64" y="683" width="17.84" height="13" fill="#22c55e"><title>ops_init_draw_work (+4 more) | op | 0x2B1E30 (1,124 B) | C</title></rect>
 <rect x="262.54" y="683" width="1.46" height="13" fill="#22c55e"><title>op_random_seed (+1 more) | op | 0x2B2298 (92 B) | C</title></rect>
 <rect x="264.06" y="683" width="17.08" height="13" fill="#22c55e"><title>op_vram_clear (+1 more) | op | 0x2B22F8 (1,076 B) | C</title></rect>
@@ -5470,11 +5470,11 @@
 <rect x="281.58" y="683" width="20.38" height="13" fill="#22c55e"><title>op_frame_fill_rgb (+9 more) | op | 0x2B2748 (1,284 B) | C</title></rect>
 <rect x="302.02" y="683" width="3.62" height="13" fill="#22c55e"><title>op_wot_triger (+1 more) | op | 0x2B2C50 (228 B) | C</title></rect>
 <rect x="305.70" y="683" width="4.95" height="13" fill="#22c55e"><title>op_func_before_ot_run (+8 more) | op | 0x2B2D38 (312 B) | C</title></rect>
-<rect x="310.65" y="683" width="2.48" height="13" fill="#22c55e"><title>op_func_ot_free | op | 0x2B2E70 (156 B) | C | src/game/op/op_2B2E70.c</title></rect>
+<rect x="310.65" y="683" width="2.48" height="13" fill="#22c55e"><title>op_func_ot_free | op | 0x2B2E70 (156 B) | C | src/game/op/op_ot_flash.c</title></rect>
 <rect x="313.19" y="683" width="3.49" height="13" fill="#22c55e"><title>op_func_before_ot_free (+4 more) | op | 0x2B2F10 (220 B) | C</title></rect>
 <rect x="316.75" y="683" width="4.76" height="13" fill="#22c55e"><title>op_flash_path3 | op | 0x2B2FF0 (300 B) | C</title></rect>
 <rect x="321.57" y="683" width="11.49" height="13" fill="#22c55e"><title>op_flash_path3_forced (+1 more) | op | 0x2B3120 (724 B) | C</title></rect>
-<rect x="333.12" y="683" width="12.38" height="13" fill="#22c55e"><title>op_spline_draw_path3 | op | 0x2B33F8 (780 B) | C | src/game/op/op_2B33F8.c</title></rect>
+<rect x="333.12" y="683" width="12.38" height="13" fill="#22c55e"><title>op_spline_draw_path3 | op | 0x2B33F8 (780 B) | C | src/game/op/op_scratch.c</title></rect>
 <rect x="345.56" y="683" width="2.35" height="13" fill="#22c55e"><title>op_view_screen_set (+1 more) | op | 0x2B3708 (148 B) | C</title></rect>
 <rect x="347.98" y="683" width="6.41" height="13" fill="#22c55e"><title>func_002B37A0 (+7 more) | op | 0x2B37A0 (404 B) | C</title></rect>
 <rect x="354.45" y="683" width="4.25" height="13" fill="#22c55e"><title>op_spr_rev_alloc (+1 more) | op | 0x2B3938 (268 B) | C</title></rect>
@@ -5496,13 +5496,13 @@
 <rect x="401.30" y="683" width="1.46" height="13" fill="#22c55e"><title>func_002B44C0 | op | 0x2B44C0 (92 B) | C</title></rect>
 <rect x="402.82" y="683" width="1.46" height="13" fill="#22c55e"><title>func_002B4520 | op | 0x2B4520 (92 B) | C</title></rect>
 <rect x="404.34" y="683" width="2.73" height="13" fill="#22c55e"><title>func_002B4580 (+1 more) | op | 0x2B4580 (172 B) | C</title></rect>
-<rect x="407.14" y="683" width="13.39" height="13" fill="#22c55e"><title>op_oef2_set | op | 0x2B4630 (844 B) | C | src/game/op/op_2B4630.c</title></rect>
+<rect x="407.14" y="683" width="13.39" height="13" fill="#22c55e"><title>op_oef2_set | op | 0x2B4630 (844 B) | C | src/game/op/op_oef2.c</title></rect>
 <rect x="420.59" y="683" width="0.80" height="13" fill="#22c55e"><title>op_oef2_set2 | op | 0x2B4980 (12 B) | C</title></rect>
 <rect x="420.85" y="683" width="5.65" height="13" fill="#22c55e"><title>op_oef2_set2_16 (+2 more) | op | 0x2B4990 (356 B) | C</title></rect>
 <rect x="426.56" y="683" width="2.73" height="13" fill="#22c55e"><title>op_oef2_obj_a_get (+1 more) | op | 0x2B4AF8 (172 B) | C</title></rect>
 <rect x="429.35" y="683" width="7.30" height="13" fill="#22c55e"><title>op_oef2_tex0_remap | op | 0x2B4BA8 (460 B) | C</title></rect>
 <rect x="436.72" y="683" width="10.09" height="13" fill="#22c55e"><title>op_oef2_address_change | op | 0x2B4D78 (636 B) | C</title></rect>
-<rect x="446.87" y="683" width="7.55" height="13" fill="#475569"><title>op_rot_m_x (+1 more) | op | 0x2B4FF8 (476 B) | POLICY | src/game/op/op_2B4FF8.c</title></rect>
+<rect x="446.87" y="683" width="7.55" height="13" fill="#475569"><title>op_rot_m_x (+1 more) | op | 0x2B4FF8 (476 B) | POLICY | src/game/op/op_math.c</title></rect>
 <rect x="454.49" y="683" width="3.62" height="13" fill="#475569"><title>op_rot_m_z | op | 0x2B51D8 (228 B) | POLICY</title></rect>
 <rect x="458.17" y="683" width="1.40" height="13" fill="#475569"><title>op_rot_m | op | 0x2B52C0 (88 B) | POLICY</title></rect>
 <rect x="459.57" y="683" width="0.80" height="13" fill="#22c55e"><title>op_trans_m | op | 0x2B5318 (44 B) | C</title></rect>
@@ -5531,7 +5531,7 @@
 <rect x="531.04" y="683" width="10.98" height="13" fill="#22c55e"><title>op_point_mirror_rot_y (+1 more) | op | 0x2B64B0 (692 B) | C</title></rect>
 <rect x="542.09" y="683" width="5.65" height="13" fill="#22c55e"><title>rcAngle2D | op | 0x2B6768 (356 B) | C</title></rect>
 <rect x="547.80" y="683" width="10.09" height="13" fill="#22c55e"><title>op_rot_point (+1 more) | op | 0x2B68D0 (636 B) | C</title></rect>
-<rect x="557.96" y="683" width="2.86" height="13" fill="#22c55e"><title>op_md_size_get | op | 0x2B6B50 (180 B) | C | src/game/op/op_2B6B50.c</title></rect>
+<rect x="557.96" y="683" width="2.86" height="13" fill="#22c55e"><title>op_md_size_get | op | 0x2B6B50 (180 B) | C | src/game/op/op_md.c</title></rect>
 <rect x="560.88" y="683" width="8.44" height="13" fill="#22c55e"><title>op_md_copy (+2 more) | op | 0x2B6C08 (532 B) | C</title></rect>
 <rect x="569.38" y="683" width="2.60" height="13" fill="#22c55e"><title>op_md_tex0_change_tbp_cbp (+2 more) | op | 0x2B6E20 (164 B) | C</title></rect>
 <rect x="572.05" y="683" width="2.98" height="13" fill="#22c55e"><title>op_md_tex0_remap | op | 0x2B6EC8 (188 B) | C</title></rect>
@@ -5551,11 +5551,11 @@
 <rect x="809.32" y="698" width="79.41" height="13" fill="#22c55e"><title>op_md_ref_nolight | op | 0x2CA930 (5,004 B) | C</title></rect>
 <rect x="888.80" y="698" width="100.74" height="13" fill="#22c55e"><title>op_md_draw_zbuf | op | 0x2CBCC0 (6,348 B) | C</title></rect>
 <rect x="989.60" y="698" width="91.22" height="13" fill="#22c55e"><title>op_shape_draw | op | 0x2CD590 (5,748 B) | C</title></rect>
-<rect x="1080.88" y="698" width="9.46" height="13" fill="#22c55e"><title>op_shape_draw_at (+3 more) | op | 0x2CEC08 (596 B) | C | src/game/op/op_2CEC08.c</title></rect>
+<rect x="1080.88" y="698" width="9.46" height="13" fill="#22c55e"><title>op_shape_draw_at (+3 more) | op | 0x2CEC08 (596 B) | C | src/game/op/op_shape.c</title></rect>
 <rect x="1090.40" y="698" width="0.80" height="13" fill="#22c55e"><title>op_shape_tex0_set_all | op | 0x2CEE60 (12 B) | C</title></rect>
 <rect x="1090.65" y="698" width="1.59" height="13" fill="#22c55e"><title>op_shape_tex0_set_uv_range (+1 more) | op | 0x2CEE70 (100 B) | C</title></rect>
 <rect x="1092.30" y="698" width="4.44" height="13" fill="#22c55e"><title>op_shape_tex0_set (+4 more) | op | 0x2CEED8 (280 B) | C</title></rect>
-<rect x="1096.75" y="698" width="1.21" height="13" fill="#22c55e"><title>op_oef2_tex_clut_init | op | 0x2CEFF0 (76 B) | C | src/game/op/op_2CEFF0.c</title></rect>
+<rect x="1096.75" y="698" width="1.21" height="13" fill="#22c55e"><title>op_oef2_tex_clut_init | op | 0x2CEFF0 (76 B) | C | src/game/op/op_texture.c</title></rect>
 <rect x="1098.02" y="698" width="6.28" height="13" fill="#22c55e"><title>op_gs_loadImage | op | 0x2CF040 (396 B) | C</title></rect>
 <rect x="1104.36" y="698" width="6.92" height="13" fill="#22c55e"><title>op_gs_store (+1 more) | op | 0x2CF1D0 (436 B) | C</title></rect>
 <rect x="1111.35" y="698" width="6.54" height="13" fill="#22c55e"><title>op_clut_dma_upload | op | 0x2CF388 (412 B) | C</title></rect>
@@ -5574,7 +5574,7 @@
 <rect x="159.45" y="713" width="2.60" height="13" fill="#22c55e"><title>op_et_battle_tex_load (+2 more) | op | 0x2D0938 (164 B) | C</title></rect>
 <rect x="162.12" y="713" width="3.75" height="13" fill="#22c55e"><title>op_tex_pool_load | op | 0x2D09E0 (236 B) | C</title></rect>
 <rect x="165.93" y="713" width="0.80" height="13" fill="#22c55e"><title>op_gs1_transfer_flush | op | 0x2D0AD0 (32 B) | C</title></rect>
-<rect x="166.43" y="713" width="7.81" height="13" fill="#22c55e"><title>op_matrix_light4_vector | op | 0x2D0AF0 (492 B) | C | src/game/op/op_2D0AF0.c</title></rect>
+<rect x="166.43" y="713" width="7.81" height="13" fill="#22c55e"><title>op_matrix_light4_vector | op | 0x2D0AF0 (492 B) | C | src/game/op/op_md_light.c</title></rect>
 <rect x="174.30" y="713" width="7.68" height="13" fill="#22c55e"><title>op_matrix_light4_vector_noneg | op | 0x2D0CE0 (484 B) | C</title></rect>
 <rect x="182.05" y="713" width="1.08" height="13" fill="#22c55e"><title>op_normal_light44_ffx | op | 0x2D0EC8 (68 B) | C</title></rect>
 <rect x="183.19" y="713" width="7.17" height="13" fill="#22c55e"><title>op_md_white_vectors (+2 more) | op | 0x2D0F10 (452 B) | C</title></rect>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Show why the compiler chose the registers and the instruction order of one function.
 
-    python3 -P tools/ctrace.py src/game/op/op_2B6B50.c op_md_tex0_change_tbp_cbp
+    python3 -P tools/ctrace.py src/game/op/op_md.c op_md_tex0_change_tbp_cbp
     python3 -P tools/ctrace.py FILE.c FUNCTION --all       # also the parts of the trace that agree
     python3 -P tools/ctrace.py FILE.c FUNCTION --rev HEAD~3
     python3 -P tools/ctrace.py FILE.c FUNCTION --dump L      # the compiler's own dump of a pass instead of the trace:

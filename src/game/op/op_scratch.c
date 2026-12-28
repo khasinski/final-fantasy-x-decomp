@@ -362,7 +362,7 @@ float op_random_p(float range)
 
 float op_random_min_ratio(float range, float minimum);
 #if VU0_ASM
-INCLUDE_HASM("game/op/op_2B33F8", op_random_min_ratio);
+INCLUDE_HASM("game/op/op_scratch", op_random_min_ratio);
 #else
 /* A random number whose size is between minimum * range and range, with a random sign */
 float op_random_min_ratio(float range, float minimum)

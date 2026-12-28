@@ -12,16 +12,16 @@
 
 #if VU0_ASM
 void op_rot_m_x(Vec4 *dst, const Vec4 *src, float angle);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_x);
+INCLUDE_HASM("game/op/op_math", op_rot_m_x);
 
 void op_rot_m_y(void *dst, void *src, float angle);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_y);
+INCLUDE_HASM("game/op/op_math", op_rot_m_y);
 
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_z);
+INCLUDE_HASM("game/op/op_math", op_rot_m_z);
 
 void op_rot_m(void *dst, void *src, void *angles);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m);
+INCLUDE_HASM("game/op/op_math", op_rot_m);
 #else
 #include "op_rot_c.h"
 #endif
@@ -33,21 +33,21 @@ void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 
 #if VU0_ASM /* otherwise in op_rot_c.h */
 void op_rt_m(void *dst, void *src, void *angles, void *translation);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m);
+INCLUDE_HASM("game/op/op_math", op_rt_m);
 
 void op_rt_m_xyz(void *dst, void *src, void *angles, void *translation);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xyz);
+INCLUDE_HASM("game/op/op_math", op_rt_m_xyz);
 
 void op_rt_m_xzy(void *dst, void *src, void *angles, void *translation);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xzy);
+INCLUDE_HASM("game/op/op_math", op_rt_m_xzy);
 
-INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yxz);
+INCLUDE_HASM("game/op/op_math", op_rt_m_yxz);
 
 void op_rt_m_yzx(void *dst, void *src, void *angles, void *translation);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yzx);
+INCLUDE_HASM("game/op/op_math", op_rt_m_yzx);
 
 void op_rt_m_zxy(void *dst, void *src, void *angles, void *translation);
-INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_zxy);
+INCLUDE_HASM("game/op/op_math", op_rt_m_zxy);
 #endif
 
 void op_rt_m_6(void *dst, void *src, void *angles, void *translation, int order)

@@ -22,8 +22,8 @@ REG = {n: i for i, n in enumerate("zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t
 GP, STACK, STOP, HOOK = 0x584670, 0x1FF0000, 0xDEAD0000, 0xDEAD1000
 UNITS = {  # source file: folders of its functions in asm/
     "main/sg_vtex_set.c": "main/sg_vtex_set", "main/sg_vtex.c": "main/sg_vtex", "chr/ch_normals.c": "chr/ch_normals",
-    "op/op_2B4FF8.c": "op/op_2B4FF8", "op/op_2B33F8.c": "op/op_2B33F8", "op/op_2B6B50.c": "op/op_2B6B50",
-    "op/op_2CEFF0.c": "op/op_2CEFF0", "op/opp_2AE320.c": "op/opp_2AE320", "op/opu/opu_29DC40.c": "op/opu/opu_29DC40",
+    "op/op_math.c": "op/op_math", "op/op_scratch.c": "op/op_scratch", "op/op_md.c": "op/op_md",
+    "op/op_texture.c": "op/op_texture", "op/opp_anim_vector.c": "op/opp_anim_vector", "op/opu/opu_29DC40.c": "op/opu/opu_29DC40",
     "platform/ffx_2DCE38.c": "platform/ffx_2DCE38", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
     "sa/sa_170BC4.c": "sa/sa_170BC4", "sa/sa_task.c": "sa/sa_task"}
 TABLES = {"eff_sin_t": 0x4000, "g_OpVectorOperandScaleTable": 0x60, "g_OpVector256OperandScaleTable": 0x60, "D_00373710": 0x10, "g_OpuVRevOffsetTable": 0x10,
@@ -33,7 +33,7 @@ EXTRA = {"g_GsEnvInitPacket": 0x100, "g_OpMdGsEnvPacket": 0x100, "g_SgVtexTable"
 
 # C code behind the functions of a unit: converts between the 32-bit layouts of the test data and the structures
 DRIVERS = {
-    "op/op_2B6B50.c": """
+    "op/op_md.c": """
 void t_md_init(OmdH *omd, const u8 *r, u8 *out, u32 eeOmd, const u8 *zbuf)
 {
     static u8 spr[0x400] __attribute__((aligned(16)));
@@ -62,7 +62,7 @@ void t_md_init(OmdH *omd, const u8 *r, u8 *out, u32 eeOmd, const u8 *zbuf)
 }
 GsEnvPacket g_GsEnvInitPacket, g_OpMdGsEnvPacket;
 """,
-    "op/opp_2AE320.c": """
+    "op/opp_anim_vector.c": """
 int t_opp(int which, int flags, u8 *command, u8 *vectors)
 {
     static ScriptThread th;
@@ -384,8 +384,8 @@ def read_asm():
     """All functions of the units by address, and the addresses of their labels"""
     code, symbols = {}, {}
     for folder in UNITS.values():
-        if folder == "op/opp_2AE320" and not os.path.isdir(os.path.join(ASM, folder)):
-            folder = "op/opp_2AC750"  # Older split before the unit moved.
+        if folder == "op/opp_anim_vector" and not os.path.isdir(os.path.join(ASM, folder)):
+            folder = "op/opp_anim"  # Older split before the unit moved.
         for path in glob.glob("%s/%s/*.s" % (ASM, folder)):
             waiting = []
             with open(path) as f:
@@ -425,7 +425,7 @@ def c_unit(path):
 
 
 @unittest.skipUnless(shutil.which("clang"), "needs clang")
-@unittest.skipUnless(os.path.exists(os.path.join(ASM, "op/op_2B4FF8/op_rot_m_x.s")) and glob.glob(DATA + "/*.data.s"),
+@unittest.skipUnless(os.path.exists(os.path.join(ASM, "op/op_math/op_rot_m_x.s")) and glob.glob(DATA + "/*.data.s"),
                      "needs the split assembly (make split)")
 class Handwritten(unittest.TestCase):
     @classmethod

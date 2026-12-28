@@ -1762,26 +1762,26 @@
         "0x5774f0"
       ]
     },
-    "game/op/opp_2AC750": {
+    "game/op/opp_anim": {
       "start": "0x2aca20",
       "size": "0x1bcc",
       "jump_tables": [
         "0x5778f0"
       ]
     },
-    "game/op/opp_2AE5F0": {
+    "game/op/opp_anim_cmd": {
       "start": "0x2ae8c0",
       "size": "0xbe0"
     },
-    "game/op/op_2B2E70": {
+    "game/op/op_ot_flash": {
       "start": "0x2b3520",
       "size": "0x584"
     },
-    "game/op/op_2CEC08": {
+    "game/op/op_shape": {
       "start": "0x2d03d0",
       "size": "0x3e8"
     },
-    "game/op/op_2D0AF0": {
+    "game/op/op_md_light": {
       "start": "0x2d2548",
       "size": "0x1274"
     },
@@ -2287,11 +2287,11 @@
         "0x574070"
       ]
     },
-    "game/op/opus_294CD8": {
+    "game/op/opus": {
       "start": "0x294e38",
       "size": "0x1b0c"
     },
-    "game/op/op_2967E8": {
+    "game/op/op_effect": {
       "start": "0x296948",
       "size": "0x40c0"
     },
@@ -2314,15 +2314,15 @@
         "0x5776e0"
       ]
     },
-    "game/op/opf_2B0FC0": {
+    "game/op/opf_move": {
       "start": "0x2b1550",
       "size": "0x760"
     },
-    "game/op/op_2B1720": {
+    "game/op/op_effect_run": {
       "start": "0x2b1cb0",
       "size": "0x6e8"
     },
-    "game/op/op_2B4630": {
+    "game/op/op_oef2": {
       "start": "0x2b4e00",
       "size": "0x9c4"
     },
@@ -2443,16 +2443,16 @@
         "0x56f190"
       ]
     },
-    "game/op/op_2931B0": {
+    "game/op/op_main": {
       "start": "0x293308",
       "size": "0x1b2c"
     },
-    "game/op/op_2A2220": {
+    "game/op/opu_color": {
       "start": "0x2a2380",
       "size": "0x2324",
       "data": "0x375508"
     },
-    "game/op/opp_2AF1D0": {
+    "game/op/opp_model": {
       "start": "0x2af4a0",
       "size": "0x20b0",
       "jump_tables": [
@@ -6972,117 +6972,117 @@
       "size": "0xc"
     },
     "ops_init_draw_work": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b23c0",
       "size": "0x158"
     },
     "op_gs1_init": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2520",
       "size": "0x250"
     },
     "op_ot_chain_init": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2f90",
       "size": "0x68"
     },
     "op_packet_add_ot_main": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b31e0",
       "size": "0x58"
     },
     "op_gs1_init_thunk": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2770",
       "size": "0x8"
     },
     "op_gs1_transfer": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2778",
       "size": "0xac"
     },
     "op_random_seed": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2828",
       "size": "0x28"
     },
     "op_vram_clear": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2888",
       "size": "0x200"
     },
     "op_vram_fill_rgb": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2a88",
       "size": "0x234"
     },
     "op_zbuf_fill": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2cc0",
       "size": "0x14"
     },
     "op_frame_fill_rgb": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2cd8",
       "size": "0x40"
     },
     "op_texflush": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2d18",
       "size": "0x88"
     },
     "op_wot_chain_init": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2ff8",
       "size": "0x50"
     },
     "op_packet_add_wot": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3048",
       "size": "0x58"
     },
     "op_packet_add_ot_after_ppp": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b30a0",
       "size": "0x58"
     },
     "op_packet_add_ot_model": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b30f8",
       "size": "0x58"
     },
     "op_wot_triger": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3300",
       "size": "0x20"
     },
     "op_func_ot": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3320",
       "size": "0xc4"
     },
     "op_func_ot_set": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3408",
       "size": "0x98"
     },
     "op_func_before_ot_set": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b34a0",
       "size": "0x20"
     },
     "op_func_after_ot3d_set": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b34c0",
       "size": "0x20"
     },
     "op_func_before_wot_set": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b34e0",
       "size": "0x20"
     },
     "op_func_final_set": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3500",
       "size": "0x20"
     },
@@ -7197,42 +7197,42 @@
       "size": "0x60"
     },
     "op_init_draw": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2398",
       "size": "0x24"
     },
     "op_init_draw_stub": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2518",
       "size": "0x8"
     },
     "op_log2_ceil": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b2850",
       "size": "0x34"
     },
     "op_func_before_ot_run": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b33e8",
       "size": "0x8"
     },
     "op_func_after_ot3d_run": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b33f0",
       "size": "0x8"
     },
     "op_func_before_wot_run": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b33f8",
       "size": "0x8"
     },
     "op_func_final_run": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3400",
       "size": "0x8"
     },
     "op_ot_chain_check": {
-      "unit": "game/op/op_2B1E08",
+      "unit": "game/op/op_ot",
       "start": "0x2b3238",
       "size": "0xc4"
     },
@@ -7434,163 +7434,163 @@
       "size": "0x124"
     },
     "op_spline_draw_path3": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3aa8",
       "size": "0x30c",
       "rodata": "0x5779c8"
     },
     "op_view_screen_set": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3db8",
       "size": "0x70"
     },
     "func_002B37A0": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3f70",
       "size": "0x8"
     },
     "func_002B37A8": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3f78",
       "size": "0x8"
     },
     "ops_init_spr": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3f90",
       "size": "0x30"
     },
     "op_pad_set": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3fc8",
       "size": "0x90"
     },
     "op_spr_alloc": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4058",
       "size": "0xac"
     },
     "op_spr_rev_alloc": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4108",
       "size": "0x88"
     },
     "op_spr_free": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4190",
       "size": "0x84"
     },
     "op_spr_rev_free": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4218",
       "size": "0x7c"
     },
     "op_file_read_forced": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4318",
       "size": "0x40"
     },
     "op_file_read": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4358",
       "size": "0xfc"
     },
     "op_debug_file_size_get": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4458",
       "size": "0x88"
     },
     "op_irandom": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b44e0",
       "size": "0x58"
     },
     "op_irandom_p": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4538",
       "size": "0x44"
     },
     "op_random": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4580",
       "size": "0x48"
     },
     "op_random_p": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b45c8",
       "size": "0x3c"
     },
     "op_mfifo_init": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4678",
       "size": "0x24"
     },
     "op_mfifo_reset_data": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b46a0",
       "size": "0x78"
     },
     "op_mfifo_set": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4718",
       "size": "0x1a0"
     },
     "op_dump_words": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b48b8",
       "size": "0xa8"
     },
     "op_num": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4980",
       "size": "0x6c"
     },
     "func_002B4220": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b49f0",
       "size": "0x5c"
     },
     "func_002B4280": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4a50",
       "size": "0x5c"
     },
     "func_002B42E0": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4ab0",
       "size": "0x5c"
     },
     "func_002B4340": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4b10",
       "size": "0x4c"
     },
     "op_num_xy_set": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4b60",
       "size": "0x70"
     },
     "func_002B4520": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4cf0",
       "size": "0x5c"
     },
     "func_002B4580": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4d50",
       "size": "0x60"
     },
     "func_002B45E0": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4db0",
       "size": "0x4c"
     },
     "op_trans_m": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5ae8",
       "size": "0x2c"
     },
     "op_rt_m_6": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5e48",
       "size": "0x60",
       "jump_tables": [
@@ -7598,198 +7598,198 @@
       ]
     },
     "op_mul_m": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5ea8",
       "size": "0x74"
     },
     "op_mul_m33": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5f20",
       "size": "0x54"
     },
     "op_unit_m": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5f78",
       "size": "0x28"
     },
     "op_unit_m_scale": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5fa0",
       "size": "0x28"
     },
     "op_unit_m_scale2": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b5fc8",
       "size": "0x34"
     },
     "op_m_copy": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6000",
       "size": "0x24"
     },
     "op_apply_m_w1": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6050",
       "size": "0x2c"
     },
     "op_rtp_w1": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6080",
       "size": "0x3c"
     },
     "op_m_normalize": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b60c0",
       "size": "0x88"
     },
     "op_xyz_scale": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6148",
       "size": "0x24"
     },
     "op_xyzw_scale": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6170",
       "size": "0x18"
     },
     "op_spline_table": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6188",
       "size": "0x260"
     },
     "op_spline_xyz_table": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b63e8",
       "size": "0x2a8"
     },
     "op_spline": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6690",
       "size": "0x124"
     },
     "op_spline_xyz": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b67b8",
       "size": "0x1a4"
     },
     "op_deg_get": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6960",
       "size": "0xe4"
     },
     "op_vector_m": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6a48",
       "size": "0xdc"
     },
     "op_vector_m_to": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6b28",
       "size": "0x34"
     },
     "op_deg_in_check": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6b60",
       "size": "0x6c"
     },
     "op_length_get": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6bd0",
       "size": "0x3c"
     },
     "op_rot_m_y_apply": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6c10",
       "size": "0x6c"
     },
     "op_point_mirror_rot_y": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6c80",
       "size": "0x80"
     },
     "op_point_get_line_circle": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6d00",
       "size": "0x234"
     },
     "op_circle_cross": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b7178",
       "size": "0x1a4"
     },
     "rcAngle2D": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6f38",
       "size": "0x164",
       "rodata": "0x577b38"
     },
     "op_rot_point": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b70a0",
       "size": "0xd8"
     },
     "op_md_size_get": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7320",
       "size": "0xb4"
     },
     "op_md_copy": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b73d8",
       "size": "0x88"
     },
     "op_md_tex0_reset": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b76c0",
       "size": "0x54"
     },
     "op_md_tex0_remap": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7718",
       "size": "0xbc"
     },
     "op_md_vn_index": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b77e0",
       "size": "0x198"
     },
     "op_md_vn_index_sub": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7978",
       "size": "0xe0"
     },
     "op_ffxlight_to_omdlight": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7a58",
       "size": "0x118"
     },
     "op_ffxambient_to_omdambient": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7b70",
       "size": "0x68"
     },
     "op_oef2_entry_link": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7bd8",
       "size": "0x50"
     },
     "opu_md_etc_draw": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7de0",
       "size": "0x530"
     },
     "op_md_chara_path3": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2ca9e8",
       "size": "0xdb4"
     },
     "op_md_draw_map_test": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b8310",
       "size": "0x5c"
     },
     "op_md_path3_clip": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2c2810",
       "size": "0x44e4",
       "jump_tables": [
@@ -7797,12 +7797,12 @@
       ]
     },
     "op_md_path3_fog": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2c0ed8",
       "size": "0x1938"
     },
     "op_md_one8_fog": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2c8b50",
       "size": "0x1e94",
       "jump_tables": [
@@ -7810,7 +7810,7 @@
       ]
     },
     "op_md_one8": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2c6cf8",
       "size": "0x1e58",
       "jump_tables": [
@@ -7818,32 +7818,32 @@
       ]
     },
     "op1_mdc_draw": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b8698",
       "size": "0xfc"
     },
     "op1_mdc_ref_nolight": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b8798",
       "size": "0x12c"
     },
     "op_md_ref_nolight": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2cb7a0",
       "size": "0x138c"
     },
     "op_mdc_triangle_count": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b88c8",
       "size": "0x84"
     },
     "op_md_list_bounds": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b8950",
       "size": "0x110"
     },
     "op_md_draw_zbuf": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2ccb30",
       "size": "0x18cc",
       "jump_tables": [
@@ -7851,112 +7851,112 @@
       ]
     },
     "op_oef2_tex_clut_init": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d07b8",
       "size": "0x4c"
     },
     "op_gs_loadImage": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d0808",
       "size": "0x18c"
     },
     "op_gs_store": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d0998",
       "size": "0x88"
     },
     "op_tim2_upload": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d0a20",
       "size": "0x12c"
     },
     "op_clut_dma_upload": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d0b50",
       "size": "0x19c"
     },
     "op_oef2_texture_load": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d0cf0",
       "size": "0x2e8"
     },
     "op_oef2_clut_load": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d0fd8",
       "size": "0x40"
     },
     "op_tex_draw_to_frame_packet": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d11e8",
       "size": "0x24c"
     },
     "op_tim2_upload_packet": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1438",
       "size": "0x1c8"
     },
     "op_oef2_tex_clut_ovl_add": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1600",
       "size": "0x344"
     },
     "op_oef2_tex_cue": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1948",
       "size": "0xb4"
     },
     "op_oef2_tex_clut_cue_multi": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1ae8",
       "size": "0x11c"
     },
     "op_oef2_tex_clut_cue_loop": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1c08",
       "size": "0x164"
     },
     "op_oef2_tex_clut_cue_check": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1d70",
       "size": "0x80"
     },
     "op_oef2_tex_clut_cue_trans": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1df0",
       "size": "0xa8"
     },
     "op_oef2_tex_clut_ovl_trans": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1e98",
       "size": "0xb8"
     },
     "op_oef2_tex0_get": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1fe0",
       "size": "0x170"
     },
     "op_et_battle_tex_load": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2178",
       "size": "0x8"
     },
     "op_et_tex_load": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2180",
       "size": "0x90"
     },
     "op_tex_vdisp_load_triger": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2210",
       "size": "0xc"
     },
     "op_tex_pool_load": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2220",
       "size": "0xec"
     },
     "op_gs1_transfer_flush": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2310",
       "size": "0x20"
     },
@@ -8240,42 +8240,42 @@
       "size": "0x3c"
     },
     "op_gif_dma_wait": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3e28",
       "size": "0x24"
     },
     "op_dump_words_256": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4960",
       "size": "0x8"
     },
     "op_dump_words_128": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4968",
       "size": "0x8"
     },
     "op_dump_words_64": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4970",
       "size": "0x8"
     },
     "op_dump_words_32": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4978",
       "size": "0x8"
     },
     "op_md_packet_size_check": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b77d8",
       "size": "0x8"
     },
     "op_oef2_tex_pos_set": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1048",
       "size": "0x34"
     },
     "op_oef2_clut_change_monster": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1098",
       "size": "0x24"
     },
@@ -8450,67 +8450,67 @@
       "size": "0x8"
     },
     "func_002B37B0": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3f80",
       "size": "0x8"
     },
     "func_002B37B8": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3f88",
       "size": "0x8"
     },
     "func_002B37F0": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b3fc0",
       "size": "0x8"
     },
     "op_spr_rev_check": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4298",
       "size": "0x3c"
     },
     "op_spr_check": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b42d8",
       "size": "0x3c"
     },
     "func_002B4400": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4bd0",
       "size": "0x5c"
     },
     "func_002B4460": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4c30",
       "size": "0x5c"
     },
     "func_002B44C0": {
-      "unit": "game/op/op_2B33F8",
+      "unit": "game/op/op_scratch",
       "start": "0x2b4c90",
       "size": "0x5c"
     },
     "op_apply_m_w0": {
-      "unit": "game/op/op_2B4FF8",
+      "unit": "game/op/op_math",
       "start": "0x2b6028",
       "size": "0x24"
     },
     "op_oef2_tex_pos_replace": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1018",
       "size": "0x30"
     },
     "op_oef2_clut_change": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1080",
       "size": "0x18"
     },
     "op_texinfo_copy": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2150",
       "size": "0x14"
     },
     "op_clutinfo_copy": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2168",
       "size": "0xc"
     },
@@ -8590,12 +8590,12 @@
       "size": "0x18"
     },
     "op_md_prim_ot_fog": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2bba18",
       "size": "0x1bf4"
     },
     "op_md_prim_ot": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b8a60",
       "size": "0x2fb8",
       "jump_tables": [
@@ -8633,17 +8633,17 @@
       "size": "0x8"
     },
     "op_shape_draw": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2cec20",
       "size": "0x17b0"
     },
     "op_oef2_tex_clut_ovl_clear": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1f50",
       "size": "0x90"
     },
     "op_map_mode16": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d2330",
       "size": "0x8"
     },
@@ -8668,37 +8668,37 @@
       "size": "0x20"
     },
     "op_oef2_clut_cue": {
-      "unit": "game/op/op_2CEFF0",
+      "unit": "game/op/op_texture",
       "start": "0x2d1a00",
       "size": "0xe8"
     },
     "op_md_tex0_change_limit": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7460",
       "size": "0x1d8"
     },
     "op_md_tex0_change": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7638",
       "size": "0x20"
     },
     "op_md_tex0_change_tbp_cbp": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7658",
       "size": "0x34"
     },
     "op_md_tex0_change_limit_tbp_cbp": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b7690",
       "size": "0x30"
     },
     "op1_md_draw": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2b8370",
       "size": "0x328"
     },
     "op_md_path3": {
-      "unit": "game/op/op_2B6B50",
+      "unit": "game/op/op_md",
       "start": "0x2bd610",
       "size": "0x38c4",
       "jump_tables": [

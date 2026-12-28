@@ -219,7 +219,7 @@
       "D_00574400": 24
     }
   },
-  "game/op/op_2B33F8": {
+  "game/op/op_scratch": {
     "piece": "piece_00575B48",
     "address": 5725000,
     "size": 8,
@@ -227,7 +227,7 @@
       "D_00575B48": 0
     }
   },
-  "game/op/op_2B4FF8": {
+  "game/op/op_math": {
     "piece": "piece_00575CB8",
     "address": 5725368,
     "size": 16,

@@ -471,7 +471,7 @@ void *op_oef2_entry_link(HeapCfg *resource, int index)
 }
 
 #if VU0_ASM
-INCLUDE_HASM("game/op/op_2B6B50", op_md_spr_init);
+INCLUDE_HASM("game/op/op_md", op_md_spr_init);
 #else
 /* Prepares the scratchpad block at spr for one model: copies the request, resolves the vertex and normal tables, splits
  * the work buffer, and writes the constant part of the register packet at 0x100. Returns the copy of the request. */

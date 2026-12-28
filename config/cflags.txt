@@ -7,13 +7,13 @@ game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-as-delay/ -Wa,-mips4
 jp:game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: fills the jr $ra delay slot of whole-function VU0/MMI inline-asm blocks (tools/vu0lift.py).
 game/rc/rcef_19FC00 -Btools/cc/ee-as-delay-r5900/
-game/op/opf_2B0FC0 -Btools/cc/ee-as-delay/
-game/op/op_2B33F8 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/op/opf_move -Btools/cc/ee-as-delay/
+game/op/op_scratch -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Japan's spline and sprite routines retain the original branch delay slots.
-jp:game/op/op_2B33F8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/op/op_2B4FF8 -Btools/cc/ee-as-delay-r5900/
-jp:game/op/op_2B4FF8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/op/op_2B6B50 -Btools/cc/ee-as-delay-r5900/
+jp:game/op/op_scratch -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/op_math -Btools/cc/ee-as-delay-r5900/
+jp:game/op/op_math -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/op_md -Btools/cc/ee-as-delay-r5900/
 game/op/op_deferred -malign-loops=2
 game/rc/fx/rcfxWind -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC110 -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -37,8 +37,8 @@ eubeta:game/menu/to/to_menu -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Only the Japanese save menu needs ee-as listing mode to avoid four extra nops.
 jp:game/menu/tk/tk_save -Wa,-al=/dev/null
 game/main/sg_main -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/op/opus_294CD8 -Btools/cc/ee-as-delay-r5900/
-jp:game/op/opus_294CD8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/opus -Btools/cc/ee-as-delay-r5900/
+jp:game/op/opus -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 jp:game/yi/yi_171EF0 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/chr/tex_anim_old -fno-strict-aliasing -Btools/cc/ee-as-delay-r5900/
@@ -92,8 +92,8 @@ sep28:game/atel/atel_event -Btools/cc/ee-as-delay-r5900/
 game/menu/to/to_btl_hud -Btools/cc/ee-as-delay-r5900/
 game/op/opu/opu_2A0820 -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opu/opu_2A0820 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/op/op_2B2E70 -Btools/cc/ee-as-delay/
-jp:game/op/op_2B2E70 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/op_ot_flash -Btools/cc/ee-as-delay/
+jp:game/op/op_ot_flash -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/chr/ch_anim -Wa,-G4
 game/chr/ch_physics -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/chr/ch_draw -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
@@ -117,14 +117,14 @@ jp:game/yi/yi_187260 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: fills empty jal delay slots (mtc1; jal; cvt.s.w) in opus_mdc_break_make_VitaSafe / opp_mimic.
 game/op/opu/opu_2A6FE8 -Btools/cc/ee-as-delay-r5900/
 # Period assembler: bnez; dsra32 delay slot in op_oef2_tex0_get.
-game/op/op_2CEFF0 -Btools/cc/ee-as-delay/
-jp:game/op/op_2CEFF0 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/op_texture -Btools/cc/ee-as-delay/
+jp:game/op/op_texture -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: delay-slot fills of the asm-internal branches in opp_dbg_draw_line_circle.
-game/op/opp_2AF1D0 -Btools/cc/ee-as-delay-r5900/
-jp:game/op/opp_2AF1D0 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/opp_model -Btools/cc/ee-as-delay-r5900/
+jp:game/op/opp_model -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # The original assembler schedules the status return value in the jr delay slot.
 sdk/libkernl/iopreset -Btools/cc/ee-as-delay/
-game/op/opp_2AE320 -malign-loops=2
+game/op/opp_anim_vector -malign-loops=2
 # newlib, as its configure.host and makefiles set them for the R5900. fabs, memcpy and the like are real calls.
 sdk/newlib/ -fno-builtin -DMALLOC_ALIGNMENT=16 -DMISSING_SYSCALL_NAMES -Isrc/sdk/newlib/compiler -Isrc/sdk/newlib/libc/include -Isrc/sdk/newlib/libm/common
 sdk/newlib/libc/stdlib/mallocr -DINTERNAL_NEWLIB -DDEFINE_MALLOC

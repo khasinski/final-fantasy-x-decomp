@@ -13,7 +13,7 @@ from tools.status_sections import symbols
 from tools.targets import REGISTRY, inputs
 from tools.verify_target import sections
 
-OBJ = Path("build/src/game/op/opus_294CD8.c.o")
+OBJ = Path("build/src/game/op/opus.c.o")
 MAP = Path("build/SCES_504.90.map")
 RETAIL = inputs("pal", REGISTRY["pal"])[0]
 START = 0x373118
@@ -119,7 +119,7 @@ class OpusTables(unittest.TestCase):
     def test_ownership(self):
         rows = [line.split() for line in Path("config/c_data.tsv").read_text().splitlines()
                 if line.strip() and not line.startswith("#")]
-        self.assertIn(["game/op/opus_294CD8", ".data", hex(START), hex(SIZE)], rows)
+        self.assertIn(["game/op/opus", ".data", hex(START), hex(SIZE)], rows)
         script = Path("config/SCES_504.90.link.ld").read_text()
         self.assertIn(f". = {START:#x} - 0x300500;\n        {OBJ}(.data)", script)
         self.assertIn(f". = {START + SIZE:#x} - 0x300500;", script)
