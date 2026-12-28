@@ -2347,3 +2347,13 @@ void op_et_notice3_origin_off(void) {
 void op_et_notice3_origin_on(void) {
     g_OpSysFlags.bE &= 0xFD;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The effect loader records the last key on each successful path. */
+int g_OpEtEffLastKey PAL_DATA("op_last_key") = -1;
+
+/* The map-index scan visits all 18 slots, including the second 38. */
+int g_OpMapIndexCheckList[18] PAL_DATA("op_map_checks") = {
+    30, 32, 33, 38, 50, 65, 66, 38, 106, 226, 254, 313, 322, 334, 350, 410, 491, 492
+};
+#endif

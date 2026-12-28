@@ -1264,6 +1264,16 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x73048, "Wrong size: build/src/game/op/opus_294CD8.c.o(.data)");
         . = 0x373548 - 0x300500;
         build/build/cut/data.data_00373548.s.o(.data)
+        . = 0x373554 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_last_key)
+        ASSERT(. == ADDR(.data) + 0x73058, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_last_key)");
+        . = 0x373558 - 0x300500;
+        build/build/cut/data.data_00373558.s.o(.data)
+        . = 0x373568 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_map_checks)
+        ASSERT(. == ADDR(.data) + 0x730b0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_map_checks)");
+        . = 0x3735b0 - 0x300500;
+        build/build/cut/data.data_003735B0.s.o(.data)
         . = 0x3736c0 - 0x300500;
         build/src/game/op/opp_2AC750.c.o(.data.opp_draw)
         ASSERT(. == ADDR(.data) + 0x7320c, "Wrong size: build/src/game/op/opp_2AC750.c.o(.data.opp_draw)");

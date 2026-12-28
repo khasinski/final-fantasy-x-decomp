@@ -162,6 +162,8 @@ game/particle/eiProg/ppp_291120	.data.ppp_full	0x370918	0x2698	D_00370918=0
 game/particle/ke_2803C0	.data.wobble	0x373000	0xc
 game/op/op_2931B0	.data.op_user_name	0x3730f8	0x1c
 game/op/opus_294CD8	.data	0x373118	0x430
+game/op/op_2967E8	.data.op_last_key	0x373554	0x4
+game/op/op_2967E8	.data.op_map_checks	0x373568	0x48
 game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
 game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
