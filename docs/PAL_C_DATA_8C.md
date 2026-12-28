@@ -215,3 +215,42 @@ a translated placement, alias and extent checks, and exclusive ownership
 of its destination after recipe overrides. Rebuild and compare each
 image before counting the bytes as linked. No regional data writer
 changed in this pass.
+
+## Verification and pace
+
+Each owner commit had a quick PAL comparison. For the manual and sine
+checkpoints (`c88942688` and `aa404b1cf`) the regional checks found the
+instruction scheduling difference described above. Both snapshots
+were rebuilt with the fix from `22771e498`. The uncorrected checkpoints
+fail on sep28. The corrected snapshots and the final zero-storage build
+all passed the following checks.
+
+* The ten complete EE ELFs matched the original files byte for byte
+  and by registered SHA-256. All six distinct IOPSOUND drivers matched.
+* The PAL control and growth variants 0x100, 0x140 and 0x2000 matched
+  their 8b counterparts. All 584 uncompressed effects matched 8b for
+  each shift. The effect relink report also matched.
+* The pointer review was identical across all 8,132 rows. Of these,
+  7,237 have cross-release evidence and 895 lack that specific evidence.
+  The new definitions add 92 verified `R_MIPS_32` sites.
+
+The final link preserves every previously catalogued global and every
+common global address. Of the 1,022 old globals absent from the new
+link, 875 were `.NON_MATCHING` markers and 147 were uncatalogued split
+labels. Ten new global names account for the net change of 1,012.
+
+Run the [8b checks](PAL_C_DATA_8B.md) and regenerate the inventory with
+`python3 -B -m tools.pal_data_report`. The final inventory reproduced
+all 601 rows. The compiler report covers nine distinct EE layouts and
+3,441 effect objects. Across host and Docker runs all 233 tests passed.
+Their 14 and 20 skips were disjoint. The four host syntax checks on
+the 116 changed game units produced the same diagnostics as 8b. Clang
+still rejects the nested functions in `ke_2803C0.c`.
+
+Elapsed time was about 64 minutes with parallel manual work. The initial
+survey took six minutes. Manual initializers were in place after 17
+minutes, the generators after 18 and the zero objects after 32. The rest
+included overlapping rebuilds, compiler measurements and both test runs.
+Most remaining nonzero bytes are embedded resources. Recovering a file
+boundary or proving the use of an unreferenced range requires different
+evidence from an indexed table.
