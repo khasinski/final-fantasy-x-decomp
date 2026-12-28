@@ -26,6 +26,20 @@ class PublishedReport(unittest.TestCase):
     def test_readme_matches_published_report(self):
         self.assertEqual(self.readme, render(self.readme, self.report))
 
+    def test_international_data_origins(self):
+        data = self.report["targets"]["intl"]["ee"]["data"][".data"]
+        rows = data["content"]
+        for row in rows.values():
+            self.assertEqual(row["zero_bytes"] + row["nonzero_bytes"], row["bytes"])
+        self.assertEqual(sum(r["bytes"] for r in rows.values()), data["bytes"])
+        self.assertEqual(sum(r["nonzero_bytes"] for r in rows.values()), 467890)
+        self.assertEqual(rows["c_data"]["nonzero_bytes"], 8005)
+        self.assertEqual(rows["generated"]["nonzero_bytes"], 32646)
+        self.assertEqual(rows["regional_disc"]["bytes"], 0)
+        for key in ("pal_copy", "pal_relocated", "zero_fill"):
+            field = key.replace("pal_", "retail_")
+            self.assertEqual(rows[key]["bytes"], data[field])
+
     def test_pal_asset_accounting(self):
         data = self.report["targets"]["pal"]["ee"]["data"][".data"]
         self.assertEqual(sum(data["assets"].values()), data["extracted_assets"])

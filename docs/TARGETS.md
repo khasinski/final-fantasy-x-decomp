@@ -194,6 +194,12 @@ game assets. The International builds relocate 388 function pointers and
 settings and the Korean save identifier, extra draw handler and strip packet.
 Function pointers must resolve to linked or reassembled code.
 
+The [Korean International pilot](REGIONAL_DATA.md) uses the same address
+map to place individual relocation-free `.data.*` sections from a separate
+compilation of their C owners. Each such range in `progress.json` records
+its `input_section`. The loader requires the corresponding linked part and
+excludes it from the PAL copies. Other regions keep their existing recipes.
+
 The [US initializers](../tools/ee_us_data.py) regenerate both directions of
 the name conversion table, the 20-byte HDD title and the disc diagnostics.
 Two PAL slots for script commands 0x259 and 0x25a are empty. Command 0x1eb

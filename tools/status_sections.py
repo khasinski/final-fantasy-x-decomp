@@ -10,18 +10,10 @@ from tools import target_image
 from tools.ee_elf import LAYOUTS
 from tools.target_hasm import sources
 from tools.targets import REGISTRY
-from tools.verify_target import sections
+from tools.verify_target import elf_symbols as symbols, sections
 
 DATA = (".data", ".rodata", ".lit4")
 KINDS = ("c", "c_with_asm", "source_assembly", "retail_assembly")
-
-
-def symbols(elf):
-    parts = sections(elf)
-    strings = parts[".strtab"][1]
-    for off, addr, size, info, _, index in struct.iter_unpack("<IIIBBH", parts[".symtab"][1]):
-        name = strings[off:strings.index(b"\0", off)].decode()
-        yield name, addr, size, info, index
 
 
 def link_facts(elf, script):
@@ -147,19 +139,37 @@ def pal_data(elf, link_map):
 
 class Provenance:
     """Follow writes, including overrides of a previously copied PAL interval."""
+    DATA_ORIGINS = ("zero_fill", "linked", "c_data", "generated", "callbacks",
+                    "recipe", "pal_copy", "pal_relocated", "regional_disc")
+
     def __init__(self, spans):
         self.spans = spans
         self.tags = {k: bytearray(spans[k][1]) for k in DATA}
+        self.data_origins = bytearray(spans[".data"][1])
         self.pieces = Counter()
 
     def place(self, section, addr, size, owner):
         tag = {"pal_copy": 2, "pal_relocated": 3, "menu_shapes": 4, "grid_particles": 4}.get(owner, 1)
         off = addr - self.spans[section][0]
         self.tags[section][off:off+size] = bytes([tag]) * size
+        if section == ".data":
+            kind = owner if owner in self.DATA_ORIGINS else "recipe"
+            self.data_origins[off:off+size] = bytes([self.DATA_ORIGINS.index(kind)]) * size
         self.pieces[owner] += 1
 
     def report(self):
         return {k: data_totals(v) for k, v in self.tags.items()}
+
+    def content(self, raw):
+        """Count each final byte once, even when an initializer overwrote a copy."""
+        if len(raw) != len(self.data_origins):
+            raise ValueError("Invalid regional .data length")
+        zeros = Counter(tag for tag, value in zip(self.data_origins, raw) if not value)
+        result = {}
+        for i, origin in enumerate(self.DATA_ORIGINS):
+            size = self.data_origins.count(i)
+            result[origin] = dict(bytes=size, zero_bytes=zeros[i], nonzero_bytes=size - zeros[i])
+        return result
 
 
 def code_totals(records):
@@ -254,4 +264,7 @@ def resident(key, evidence):
     pieces = dict(whole_units=units, individual_functions=singles, retail_functions=len(split),
                   text_total=units + singles + len(split), linked_data_ranges=len(ranges)-units-singles,
                   data_writes_by_origin=dict(data.pieces))
-    return dict(code=code, data=data.report(), fixed=pieces, retail_input="pal")
+    report = data.report()
+    if data.pieces["c_data"] or data.pieces["generated"]:
+        report[".data"]["content"] = data.content(sections(image)[".data"][1])
+    return dict(code=code, data=report, fixed=pieces, retail_input="pal")

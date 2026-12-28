@@ -80,6 +80,18 @@ def measure(folder):
                 whole_game_coverage_percent=None)
 
 
+def regional_summary(data):
+    rows = []
+    for key, label in (("c_data", "Shared C definitions"), ("linked", "Other linked C"),
+                       ("generated", "Generated sine tables"), ("callbacks", "Linked callbacks"),
+                       ("recipe", "Regional initializers"), ("pal_copy", "Copied from PAL"),
+                       ("pal_relocated", "Relocated from PAL"), ("regional_disc", "Copied from Korean disc"),
+                       ("zero_fill", "Fill")):
+        row = data["content"][key]
+        rows.append(f"| {label} | {row['bytes']:,} | {row['zero_bytes']:,} | {row['nonzero_bytes']:,} |")
+    return "\n".join(rows)
+
+
 def summary(report):
     """Render the progress section from the published report."""
     targets = report["targets"]
@@ -147,6 +159,17 @@ The linker map covers {data['link_span']['bytes']:,} bytes, including
 {data['link_span']['bytes'] - data['bytes']:,} trailing bytes outside the packed section.
 The link has {link['absolute_globals']:,} absolute symbols among {link['globals']:,} globals and
 {link['after_text_bytes']:,} bytes between linked `.text` and the fixed start of `.data`.
+
+### International (Korea) initialized data
+
+The [regional pilot](docs/REGIONAL_DATA.md) links individual objects from
+source compiled for `intl`. Its packed `.data` still uses the retail PAL
+executable for the copied bytes and the original values of relocated pointers.
+The Korean executable provides the comparison reference.
+
+| Origin | Bytes | Zero bytes | Nonzero bytes |
+|---|---:|---:|---:|
+{regional_summary(targets['intl']['ee']['data']['.data'])}
 
 ### Battle effects
 

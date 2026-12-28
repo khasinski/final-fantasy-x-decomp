@@ -132,6 +132,15 @@ initializer replaces the provenance of the underlying copied range.
 recipes. `retail_elf` is the sum of direct PAL copies, translated pointers
 read from PAL, and converted PAL records. The mixed particle and menu shape
 conversions are charged in full to PAL. Untouched zero fill stays separate.
+
+For Korean International, `ee.data[".data"].content` records final owners
+and counts zero and nonzero bytes for each. `c_data` is the hand-written
+portion of the [regional pilot](REGIONAL_DATA.md), and `generated` is
+the pair of sine tables. `linked` covers the older whole-unit C inputs.
+Callback tables and region-specific initializers have separate rows.
+The regional disc is the comparison reference. Its row counts only
+bytes sourced directly from that disc. In [the inventory](pal_c_data.tsv)
+`G` identifies generated arrays and `L` includes the other linked sections.
 A copied zero still belongs to the input ELF.
 
 `fixed.text_total` adds whole unit placements, individual functions and the

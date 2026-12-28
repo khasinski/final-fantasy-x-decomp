@@ -70,6 +70,25 @@ The linker map covers 2,525,696 bytes, including
 The link has 124 absolute symbols among 21,273 globals and
 96 bytes between linked `.text` and the fixed start of `.data`.
 
+### International (Korea) initialized data
+
+The [regional pilot](docs/REGIONAL_DATA.md) links individual objects from
+source compiled for `intl`. Its packed `.data` still uses the retail PAL
+executable for the copied bytes and the original values of relocated pointers.
+The Korean executable provides the comparison reference.
+
+| Origin | Bytes | Zero bytes | Nonzero bytes |
+|---|---:|---:|---:|
+| Shared C definitions | 1,104,842 | 1,096,837 | 8,005 |
+| Other linked C | 1,296 | 462 | 834 |
+| Generated sine tables | 32,768 | 122 | 32,646 |
+| Linked callbacks | 30,496 | 21,552 | 8,944 |
+| Regional initializers | 56 | 37 | 19 |
+| Copied from PAL | 829,286 | 413,717 | 415,569 |
+| Relocated from PAL | 2,528 | 655 | 1,873 |
+| Copied from Korean disc | 0 | 0 | 0 |
+| Fill | 524,388 | 524,388 | 0 |
+
 ### Battle effects
 
 Each unit or selected function is checked separately after relocation.

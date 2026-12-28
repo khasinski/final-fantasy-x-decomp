@@ -1456,11 +1456,58 @@
         "data": {
           ".data": {
             "bytes": 2525660,
+            "content": {
+              "c_data": {
+                "bytes": 1104842,
+                "nonzero_bytes": 8005,
+                "zero_bytes": 1096837
+              },
+              "callbacks": {
+                "bytes": 30496,
+                "nonzero_bytes": 8944,
+                "zero_bytes": 21552
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1296,
+                "nonzero_bytes": 834,
+                "zero_bytes": 462
+              },
+              "pal_copy": {
+                "bytes": 829286,
+                "nonzero_bytes": 415569,
+                "zero_bytes": 413717
+              },
+              "pal_relocated": {
+                "bytes": 2528,
+                "nonzero_bytes": 1873,
+                "zero_bytes": 655
+              },
+              "recipe": {
+                "bytes": 56,
+                "nonzero_bytes": 19,
+                "zero_bytes": 37
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 524388,
+                "nonzero_bytes": 0,
+                "zero_bytes": 524388
+              }
+            },
             "retail_converted": 0,
-            "retail_copy": 1966896,
-            "retail_elf": 1969424,
+            "retail_copy": 829286,
+            "retail_elf": 831814,
             "retail_relocated": 2528,
-            "source": 31848,
+            "source": 1169458,
             "zero_fill": 524388
           },
           ".lit4": {
@@ -1484,9 +1531,12 @@
         },
         "fixed": {
           "data_writes_by_origin": {
+            "c_data": 502,
+            "callbacks": 264,
             "func_pointers": 1,
-            "linked": 619,
-            "pal_copy": 12,
+            "generated": 2,
+            "linked": 355,
+            "pal_copy": 288,
             "pal_relocated": 652,
             "save_product": 1,
             "settings": 4,
@@ -1494,7 +1544,7 @@
             "timestamps": 9
           },
           "individual_functions": 341,
-          "linked_data_ranges": 619,
+          "linked_data_ranges": 1123,
           "retail_functions": 57,
           "text_total": 878,
           "whole_units": 480
