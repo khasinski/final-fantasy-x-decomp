@@ -30,3 +30,13 @@ void InitAlarm(void)
         }
     }
 }
+
+#if defined(__R5900__) && !defined(FFX_PARTIAL_EE)
+/* InitAlarm installs the copy function and the fixed destination first.
+ * It resolves the remaining six entries by ID at runtime. */
+extern int kCopy(u32 *, u32 *, u32);
+KernelPatch g_KernelPatchTable[8] PAL_DATA("kernel_patch_entries") = {
+    { 90, (int)kCopy }, { 91, 0x80076000 },
+    { 252, 0 }, { 254, 0 }, { 253, 0 }, { 255, 0 }, { 300, 0 }, { 8, 0 }
+};
+#endif

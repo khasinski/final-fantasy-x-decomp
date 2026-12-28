@@ -1055,6 +1055,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x268138, "Wrong size: build/src/sdk/libkernl/tty.c.o(.data.sbrk_cursor)");
         . = 0x568638 - 0x300500;
         build/build/cut/data.data_00568638.s.o(.data)
+        . = 0x568da0 - 0x300500;
+        build/src/sdk/libkernl/tty_2F9090.c.o(.data.kernel_patch_entries)
+        ASSERT(. == ADDR(.data) + 0x2688e0, "Wrong size: build/src/sdk/libkernl/tty_2F9090.c.o(.data.kernel_patch_entries)");
+        . = 0x568de0 - 0x300500;
+        build/build/cut/data.data_00568DE0.s.o(.data)
         . = 0x568de8 - 0x300500;
         build/src/sdk/libkernl/tty_2F9318.c.o(.data.tty_sink)
         ASSERT(. == ADDR(.data) + 0x2688ec, "Wrong size: build/src/sdk/libkernl/tty_2F9318.c.o(.data.tty_sink)");
