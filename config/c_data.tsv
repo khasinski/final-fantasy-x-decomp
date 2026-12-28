@@ -22,6 +22,7 @@ game/battle/ms_1E4CD0	.data.atel7	0x3200a8	0x1270
 game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10
 game/menu/to/to_2021E8	.data.messages	0x323648	0x90
 game/menu/to/to_208448	.data.windows	0x323710	0x138
+game/menu/to/to_209460	.data.message_frame	0x323848	0x60
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
 game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
 game/menu/tk/tk_228B08	.data.tk_status	0x325850	0x20	g_TkMenuStatusLinkDummy=0x1c

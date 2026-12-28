@@ -649,7 +649,10 @@ SECTIONS
         build/src/game/menu/to/to_208448.c.o(.data.windows)
         ASSERT(. == ADDR(.data) + 0x23348, "Wrong size: build/src/game/menu/to/to_208448.c.o(.data.windows)");
         . = 0x323848 - 0x300500;
-        build/build/cut/data.data_00323848.s.o(.data)
+        build/src/game/menu/to/to_209460.c.o(.data.message_frame)
+        ASSERT(. == ADDR(.data) + 0x233a8, "Wrong size: build/src/game/menu/to/to_209460.c.o(.data.message_frame)");
+        . = 0x3238a8 - 0x300500;
+        build/build/cut/data.data_003238A8.s.o(.data)
         . = 0x325678 - 0x300500;
         build/src/game/menu/to/to_21FDD8.c.o(.data.menu_draw)
         ASSERT(. == ADDR(.data) + 0x25194, "Wrong size: build/src/game/menu/to/to_21FDD8.c.o(.data.menu_draw)");
