@@ -2253,3 +2253,25 @@ KeWobbleRotation g_KeThBPWobbleFuncs[3] PAL_DATA("wobble") = {
     (KeWobbleRotation)sceVu0RotMatrixX, (KeWobbleRotation)sceVu0RotMatrixY, (KeWobbleRotation)sceVu0RotMatrixZ
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Setup, body and first strip tags. The ST and XYZ2 pair uses register
+ * list 0x51. The terminator writes one A+D register. */
+KeQw g_KeThGifTagTable[3] PAL_DATA("ke_strip_tags") = {
+    { .w = { 1, 0x20000000, 0xEE, 0 } },
+    { .w = { 10, 0x20264000, 0x51, 0 } },
+    { .w = { 6, 0x2026C000, 0x51, 0 } }
+};
+u_long128 g_KeThGifEndTag PAL_DATA("ke_end_tag") = U128(000000000000000E, 1000000000000001);
+
+/* The middle two groups of eight colors are exchanged in GS memory.
+ * The sequential copy traverses them by deltas, the indexed copy by offset. */
+ParticleClutSteps g_KeMdlClutSteps PAL_DATA("ke_clut_steps") = {
+    .step = { 1,1,1,1,1,1,1,9,  1,1,1,1,1,1,1,-15,
+              1,1,1,1,1,1,1,9,  1,1,1,1,1,1,1,1 }
+};
+s8 g_KeMdlClutBlockOfs[PARTICLE_CLUT_BLOCK] PAL_DATA("ke_clut_block") = {
+    0, 1, 2, 3, 4, 5, 6, 7,           16, 17, 18, 19, 20, 21, 22, 23,
+    8, 9, 10, 11, 12, 13, 14, 15,     24, 25, 26, 27, 28, 29, 30, 31
+};
+#endif

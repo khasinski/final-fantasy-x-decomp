@@ -1671,6 +1671,22 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x72b0c, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.wobble)");
         . = 0x37300c - 0x300500;
         build/build/cut/data.data_0037300C.s.o(.data)
+        . = 0x373010 - 0x300500;
+        build/src/game/particle/ke_2803C0.c.o(.data.ke_strip_tags)
+        ASSERT(. == ADDR(.data) + 0x72b40, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_strip_tags)");
+        . = 0x373040 - 0x300500;
+        build/src/game/particle/ke_2803C0.c.o(.data.ke_end_tag)
+        ASSERT(. == ADDR(.data) + 0x72b50, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_end_tag)");
+        . = 0x373050 - 0x300500;
+        build/build/cut/data.data_00373050.s.o(.data)
+        . = 0x373060 - 0x300500;
+        build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_steps)
+        ASSERT(. == ADDR(.data) + 0x72b80, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_steps)");
+        . = 0x373080 - 0x300500;
+        build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_block)
+        ASSERT(. == ADDR(.data) + 0x72ba0, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_block)");
+        . = 0x3730a0 - 0x300500;
+        build/build/cut/data.data_003730A0.s.o(.data)
         . = 0x3730f8 - 0x300500;
         build/src/game/op/op_2931B0.c.o(.data.op_user_name)
         ASSERT(. == ADDR(.data) + 0x72c14, "Wrong size: build/src/game/op/op_2931B0.c.o(.data.op_user_name)");
