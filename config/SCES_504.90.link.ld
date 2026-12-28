@@ -716,6 +716,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x7af8, "Wrong size: build/src/game/main/sg_11F8D0.c.o(.data.sg_capture_mkdir)");
         . = 0x307ff8 - 0x300500;
         build/build/cut/data.data_00307FF8.s.o(.data)
+        . = 0x307ff9 - 0x300500;
+        build/src/game/main/sg_11FC58.c.o(.data.sg_sjis_classes)
+        ASSERT(. == ADDR(.data) + 0x7bf9, "Wrong size: build/src/game/main/sg_11FC58.c.o(.data.sg_sjis_classes)");
+        . = 0x3080f9 - 0x300500;
+        build/build/cut/data.data_003080F9.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
