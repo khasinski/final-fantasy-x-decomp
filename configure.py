@@ -198,8 +198,7 @@ def rodata_objs():
 names = load_applied()
 APPLIED = {row["old"]: row["new"] for row in names}
 
-# A fresh split may emit an original D_ label or an unnamed offset in a
-# larger data object. Keep real definitions in preference to these aliases.
+# A fresh split may emit an original D_ label. Prefer real definitions.
 os.makedirs("build", exist_ok=True)
 # Keep the retail address catalogue for other releases. PAL already defines
 # the byte fields in the split, including CD, IOP and video state.
@@ -212,7 +211,7 @@ with open("build/pal_externals.ld", "w") as external:
 with open("build/pal_data.ld", "w") as data_symbols:
     for row in names:
         if row["kind"] == "data":
-            data_symbols.write(f'PROVIDE({row["new"]} = {row["addr"]:#x});\n')
+            data_symbols.write(f'PROVIDE({row["new"]} = {row["old"]});\n')
 
 open("config/SCES_504.90.link.ld", "w").write(
     open("config/SCES_504.90.link.ld.in").read().replace("@TEXT_OBJS@", text_objs)
