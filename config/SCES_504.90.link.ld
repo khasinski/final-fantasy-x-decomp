@@ -880,7 +880,14 @@ SECTIONS
         build/src/game/atel/atel_14D940.c.o(.data.tk_cd_size_kb)
         ASSERT(. == ADDR(.data) + 0xb8d0, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.tk_cd_size_kb)");
         . = 0x30bdd0 - 0x300500;
-        build/build/cut/data.data_0030BDD0.s.o(.data)
+        build/src/game/atel/atel_14D940.c.o(.data.atel_actor_buffers)
+        ASSERT(. == ADDR(.data) + 0xb8d8, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_actor_buffers)");
+        . = 0x30bdd8 - 0x300500;
+        build/src/game/atel/atel_14D940.c.o(.data.atel_header_buffers)
+        ASSERT(. == ADDR(.data) + 0xb8e0, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_header_buffers)");
+        . = 0x30bde0 - 0x300500;
+        build/src/game/atel/atel_14D940.c.o(.data.atel_slot_words)
+        ASSERT(. == ADDR(.data) + 0xb8e8, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_slot_words)");
         . = 0x30bde8 - 0x300500;
         build/src/game/chr/chr_14F3E0.c.o(.data.atel4)
         ASSERT(. == ADDR(.data) + 0xbd58, "Wrong size: build/src/game/chr/chr_14F3E0.c.o(.data.atel4)");

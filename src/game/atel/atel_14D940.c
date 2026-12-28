@@ -1551,3 +1551,11 @@ MonsterCaptureEntry g_AtelMonsterCaptureGroups[CAPTURE_GROUP_ENTRY_COUNT]
 /* TkCdSizeKBCached queries the disc only while the cache is negative. */
 int g_TkCdSizeKBCached PAL_DATA("tk_cd_size_kb") = -1;
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Each event slot has an actor allocation and a script image. The
+ * third pair is reset alongside them, its use is unknown. */
+void *g_AtelActorBuffers[2] PAL_DATA("atel_actor_buffers") = { 0 };
+void *g_AtelBinHdrBuffers[2] PAL_DATA("atel_header_buffers") = { 0 };
+int D_0030BDE0[2] PAL_DATA("atel_slot_words") = { 0 };
+#endif
