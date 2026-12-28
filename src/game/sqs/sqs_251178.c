@@ -1497,3 +1497,8 @@ SqsAdpcmCoeff g_SqsAdpcmCoeffTable[5] PAL_DATA("sqs_adpcm") = {
     { 122, -60 }
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* The sender increments slot 0 and the RPC completion callback updates slot 1. */
+volatile int g_SqsStandbyCounts[2] PAL_DATA("sqs_standby_counts") = { 0 };
+#endif

@@ -305,6 +305,7 @@ game/menu/tk/tk_23CBD0	.data.save_space	0x326f38	0x3
 game/menu/tk/tk_23CBD0	.data.save_open	0x326f48	0x3
 game/menu/tk/tk_23CBD0	.data.save_close	0x326f50	0x3
 game/menu/tk/tk_250F68	.data.tk_hdd	0x326fd8	0x20
+game/sqs/sqs_251178	.data.sqs_standby_counts	0x327010	0x8
 game/sqs/sqs_251178	.data.sqs_send	0x327018	0x4
 game/sqs/sqs_251178	.data.sqs_standby_send	0x32701c	0x4
 game/sqs/sqs_251178	.data.sqs_receive	0x327020	0x4
