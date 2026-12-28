@@ -43,6 +43,14 @@ def sections(blob):
     return {name: (address, data) for _, name, address, data in elf_sections(blob)}
 
 
+def elf_symbols(elf):
+    parts = sections(elf)
+    strings = parts[".strtab"][1]
+    for off, addr, size, info, _, index in struct.iter_unpack("<IIIBBH", parts[".symtab"][1]):
+        name = strings[off:strings.index(b"\0", off)].decode()
+        yield name, addr, size, info, index
+
+
 def compare(label, reference, address, actual, size):
     base, data = reference
     offset = address - base
@@ -91,14 +99,14 @@ def unit_flags(key, unit):
     return flags
 
 
-def compile_unit(unit, obj, defines, key=None):
+def compile_unit(unit, obj, defines, key=None, *, data_only=False):
     flags = unit_flags(key, unit)
     if unit.startswith("sdk/newlib/") or unit == "sdk/crt0":
         command = [CC, "-c", unit_source(unit), "-o", obj]
     else:
         command = [sys.executable, "tools/ccwrap.py", CC, f"src/{unit}.c", obj,
                    "--target-literals", "-g0", "-Iinclude", "-DINCLUDE_ASM_USE_MACRO_INC=0",
-                   "-DFFX_PARTIAL_EE"]
+                   "-DFFX_DATA_ONLY" if data_only else "-DFFX_PARTIAL_EE"]
     result = subprocess.run([*command, *flags, *["-D" + d for d in defines]], stderr=subprocess.PIPE, text=True)
     if result.returncode:
         raise ValueError(f"{unit}: compiler failed\n{result.stderr}")
@@ -207,6 +215,10 @@ def build(key, layout, work, reference, compiled=None):
         obj, extra, callbacks = assemble_tables(layout["callback_tables"], work, CROSS + "as")
         objects.append(obj)
         placements.extend(extra)
+    from tools.regional_data import compile_data
+    data_objects, extra = compile_data(key, layout, work)
+    objects.extend(data_objects)
+    placements.extend(extra)
     # Use the definitions in other compiled units first. Only unresolved
     # externals are supplied by the release-specific address map.
     defs = symbols(key, layout)
@@ -220,7 +232,10 @@ def build(key, layout, work, reference, compiled=None):
     placements.sort(key=lambda item: item[0])
     lines.append("SECTIONS {")
     for i, (addr, _, obj, _, _, input_section, _) in enumerate(placements):
-        lines.append(f"  .part{i} {addr:#x} : {{ {obj}({input_section}) }}")
+        # Match the explicit byte placements in the PAL link, including the
+        # unaligned SJIS byte array. Never let ld shift a regional input.
+        align = " SUBALIGN(1)" if input_section.startswith(".data.") else ""
+        lines.append(f"  .part{i} {addr:#x} :{align} {{ {obj}({input_section}) }}")
     # Keep linker metadata outside adjacent pools with different section flags.
     lines.extend(["  .reginfo : { *(.reginfo) }",
                   "  .MIPS.abiflags : { *(.MIPS.abiflags) }", "}"])
@@ -231,7 +246,7 @@ def build(key, layout, work, reference, compiled=None):
     linked = sections(elf.read_bytes())
     checked = []
     end = 0
-    for i, (addr, size, _, section, unit, _, function) in enumerate(placements):
+    for i, (addr, size, _, section, unit, input_section, function) in enumerate(placements):
         name = f".part{i}"
         if name not in linked or linked[name][0] != addr or addr < end:
             raise ValueError(f"{unit}: missing, shifted or overlapping {section} at {addr:#x}")
@@ -239,6 +254,8 @@ def build(key, layout, work, reference, compiled=None):
         region = ".rodata" if section.startswith(".rodata.cjt") else section
         compare((function or unit) + section, reference[region], addr, code, size if size is not None else len(code))
         checked.append(dict(unit=unit, section=section, start=hex(addr), bytes=len(code)))
+        if section == ".data" and input_section.startswith(".data."):
+            checked[-1]["input_section"] = input_section
         if function:
             checked[-1]["function"] = function
         end = addr + len(code)
