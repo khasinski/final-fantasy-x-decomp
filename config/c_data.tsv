@@ -281,6 +281,11 @@ game/op/op_2CEFF0	.data.op_tim2_formats	0x4f4600	0x6
 game/op/opu/opu_2A43D8	.data.op_camera_up	0x54b7a0	0x10
 game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
 game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
+game/tk/tk_2D9188	.data.iop_hdd_args	0x5660b0	0x5	D_005660B0=0
+game/tk/tk_2D9188	.data.iop_pfs_args	0x5660b8	0xf	D_005660B8=0
+game/tk/tk_2D9188	.data.iop_primary	0x5660c8	0xc0
+game/tk/tk_2D9188	.data.iop_secondary	0x566188	0x60
+game/tk/tk_2D9188	.data.iop_reboot	0x5661f1	0x1
 sdk/libgraph/libgraph	.data.gs_params	0x566210	0x10
 sdk/libgraph/libgraph	.data.gs_reset_path	0x566220	0x20
 sdk/libgraph/libgraph	.data.gs_unmask	0x566240	0x10

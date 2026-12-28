@@ -1769,6 +1769,31 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x261a28, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_repeat)");
         . = 0x561f28 - 0x300500;
         build/build/cut/data.data_00561F28.s.o(.data)
+        . = 0x5660b0 - 0x300500;
+        D_005660B0 = . + 0x0;
+        build/src/game/tk/tk_2D9188.c.o(.data.iop_hdd_args)
+        ASSERT(. == ADDR(.data) + 0x265bb5, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_hdd_args)");
+        . = 0x5660b5 - 0x300500;
+        build/build/cut/data.data_005660B5.s.o(.data)
+        . = 0x5660b8 - 0x300500;
+        D_005660B8 = . + 0x0;
+        build/src/game/tk/tk_2D9188.c.o(.data.iop_pfs_args)
+        ASSERT(. == ADDR(.data) + 0x265bc7, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_pfs_args)");
+        . = 0x5660c7 - 0x300500;
+        build/build/cut/data.data_005660C7.s.o(.data)
+        . = 0x5660c8 - 0x300500;
+        build/src/game/tk/tk_2D9188.c.o(.data.iop_primary)
+        ASSERT(. == ADDR(.data) + 0x265c88, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_primary)");
+        . = 0x566188 - 0x300500;
+        build/src/game/tk/tk_2D9188.c.o(.data.iop_secondary)
+        ASSERT(. == ADDR(.data) + 0x265ce8, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_secondary)");
+        . = 0x5661e8 - 0x300500;
+        build/build/cut/data.data_005661E8.s.o(.data)
+        . = 0x5661f1 - 0x300500;
+        build/src/game/tk/tk_2D9188.c.o(.data.iop_reboot)
+        ASSERT(. == ADDR(.data) + 0x265cf2, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_reboot)");
+        . = 0x5661f2 - 0x300500;
+        build/build/cut/data.data_005661F2.s.o(.data)
         . = 0x566210 - 0x300500;
         build/src/sdk/libgraph/libgraph.c.o(.data.gs_params)
         ASSERT(. == ADDR(.data) + 0x265d20, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.gs_params)");

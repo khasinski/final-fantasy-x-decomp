@@ -520,3 +520,42 @@ void TkSg_IOPInit(void)
         func_2031988();
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TkSg_IOPInit loads the named IRX modules in order. With TkGetTGS set
+ * it omits the memory card and HDD stacks. The module names remain
+ * shared with the read-only string pool. */
+extern char D_005763E0[], D_005763D0[], D_005763C8[], D_005763C0[];
+extern char D_005763B8[], D_005763B0[], D_005763A8[], D_005763A0[];
+extern char D_00576398[], D_00576390[], D_00576388[], D_00576378[];
+
+static char hddArgs[] PAL_DATA("iop_hdd_args") = "-o\n1";
+static char pfsArgs[] PAL_DATA("iop_pfs_args") = "-m\n1\n-o\n1\n-n\n8";
+
+#define IOP_INPUT_MODULES \
+    { .debugOnly = 1, .retries = -1, .name = D_005763E0 }, /* usbd */ \
+    { .debugOnly = 1, .retries = -1, .name = D_005763D0 }, /* sg_mouse */ \
+    { .retries = -1, .name = D_005763C8 }, /* sio2man */ \
+    { .retries = -1, .name = D_005763C0 }  /* padman */
+#define IOP_SOUND_MODULES \
+    { .retries = -1, .name = D_00576388 }, /* libsd */ \
+    { .hostRoot = 1, .fromHost = 1, .retries = -1, .name = D_00576378 } /* iopsound */
+
+IopModEntry g_TkIopModListPrimary[12] PAL_DATA("iop_primary") = {
+    IOP_INPUT_MODULES,
+    { .retries = -1, .name = D_005763B8 }, /* mcman */
+    { .retries = -1, .name = D_005763B0 }, /* mcserv */
+    { .unused1 = 1, .hostRoot = 1, .hdd = 1, .retries = 3, .name = D_005763A8 }, /* dev9 */
+    { .unused1 = 1, .hostRoot = 1, .hdd = 1, .retries = 3, .name = D_005763A0 }, /* atad */
+    { .unused1 = 1, .hostRoot = 1, .hdd = 2, .retries = -1, .name = D_00576398, .arg = hddArgs },
+    { .unused1 = 1, .hostRoot = 1, .hdd = 2, .retries = -1, .name = D_00576390, .arg = pfsArgs },
+    IOP_SOUND_MODULES
+};
+IopModEntry g_TkIopModListSecondary[6] PAL_DATA("iop_secondary") = {
+    IOP_INPUT_MODULES, IOP_SOUND_MODULES
+};
+#undef IOP_INPUT_MODULES
+#undef IOP_SOUND_MODULES
+
+s8 g_TkIopRebootFlag PAL_DATA("iop_reboot") = 1;
+#endif
