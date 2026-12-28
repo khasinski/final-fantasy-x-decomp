@@ -1822,6 +1822,40 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x255c0, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.tk_kaizou)");
         . = 0x325ac0 - 0x300500;
         build/build/cut/data.data_00325AC0.s.o(.data)
+        . = 0x325ac8 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_frame)
+        ASSERT(. == ADDR(.data) + 0x255cc, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_frame)");
+        . = 0x325acc - 0x300500;
+        build/build/cut/data.data_00325ACC.s.o(.data)
+        . = 0x325ad0 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_item_plate)
+        ASSERT(. == ADDR(.data) + 0x255e8, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_item_plate)");
+        . = 0x325ae8 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_item)
+        ASSERT(. == ADDR(.data) + 0x255ec, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_item)");
+        . = 0x325aec - 0x300500;
+        build/build/cut/data.data_00325AEC.s.o(.data)
+        . = 0x325af0 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_text4)
+        ASSERT(. == ADDR(.data) + 0x255f8, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_text4)");
+        . = 0x325af8 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_icon)
+        ASSERT(. == ADDR(.data) + 0x255fc, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_icon)");
+        . = 0x325afc - 0x300500;
+        build/build/cut/data.data_00325AFC.s.o(.data)
+        . = 0x325b00 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_text3)
+        ASSERT(. == ADDR(.data) + 0x25608, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_text3)");
+        . = 0x325b08 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_value)
+        ASSERT(. == ADDR(.data) + 0x2560c, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_value)");
+        . = 0x325b0c - 0x300500;
+        build/build/cut/data.data_00325B0C.s.o(.data)
+        . = 0x325b10 - 0x300500;
+        build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_remain)
+        ASSERT(. == ADDR(.data) + 0x25614, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.kaizou_remain)");
+        . = 0x325b14 - 0x300500;
+        build/build/cut/data.data_00325B14.s.o(.data)
         . = 0x325b18 - 0x300500;
         build/src/game/menu/tk/tk_232C88.c.o(.data.names_jp)
         ASSERT(. == ADDR(.data) + 0x25660, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.names_jp)");

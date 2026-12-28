@@ -261,6 +261,14 @@ game/menu/tk/tk_22CE70	.data.summon_cost_value	0x325a68	0x4
 game/menu/tk/tk_22CE70	.data.summon_cost_remain	0x325a70	0x4
 game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
 game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
+game/menu/tk/tk_2315E8	.data.kaizou_frame	0x325ac8	0x4
+game/menu/tk/tk_2315E8	.data.kaizou_item_plate	0x325ad0	0x18
+game/menu/tk/tk_2315E8	.data.kaizou_item	0x325ae8	0x4
+game/menu/tk/tk_2315E8	.data.kaizou_text4	0x325af0	0x8
+game/menu/tk/tk_2315E8	.data.kaizou_icon	0x325af8	0x4
+game/menu/tk/tk_2315E8	.data.kaizou_text3	0x325b00	0x8
+game/menu/tk/tk_2315E8	.data.kaizou_value	0x325b08	0x4
+game/menu/tk/tk_2315E8	.data.kaizou_remain	0x325b10	0x4
 game/menu/tk/tk_232C88	.data.names_jp	0x325b18	0x48
 game/menu/tk/tk_232C88	.data.names_intl	0x325b60	0x48
 game/menu/tk/tk_232C88	.data.name_other_jp	0x325ba8	0x4

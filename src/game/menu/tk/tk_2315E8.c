@@ -682,3 +682,15 @@ V5Proc g_TkMenuKaizouProcs PAL_DATA("tk_kaizou") = {
     .remove = (void (*)(V5Proc *))MenuKaizou_RemoveNop,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMenuKaizouLoadLayout uses four shorts per rectangle and two per offset. */
+s16 g_TkMn2KaizouReqFrameOfs[2] PAL_DATA("kaizou_frame") = { 0 };
+FlagRec g_TkMn2KaizouItemPlate PAL_DATA("kaizou_item_plate") = { 0 };
+s16 g_TkMn2KaizouReqItemOfs[2] PAL_DATA("kaizou_item") = { 0 };
+s16 g_TkMn2KaizouReqMojiPlate4Rect[4] PAL_DATA("kaizou_text4") = { 0 };
+s16 g_TkMn2KaizouReqIconOfs[2] PAL_DATA("kaizou_icon") = { 0 };
+s16 g_TkMenuKaizouMojiPlate3Rect[4] PAL_DATA("kaizou_text3") = { 0 };
+s16 g_TkMn2KaizouReqValueOfs[2] PAL_DATA("kaizou_value") = { 0 };
+s16 g_TkMn2KaizouReqRemainValueOfs[2] PAL_DATA("kaizou_remain") = { 0 };
+#endif
