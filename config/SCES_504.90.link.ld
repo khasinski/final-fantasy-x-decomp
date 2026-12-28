@@ -2234,6 +2234,30 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x24b2dc, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_angle)");
         . = 0x54b7dc - 0x300500;
         build/build/cut/data.data_0054B7DC.s.o(.data)
+        . = 0x54b7e0 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_chr_status)
+        ASSERT(. == ADDR(.data) + 0x24d0e0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_chr_status)");
+        . = 0x54d5e0 - 0x300500;
+        build/build/cut/data.data_0054D5E0.s.o(.data)
+        . = 0x54d630 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_eff_status)
+        ASSERT(. == ADDR(.data) + 0x251130, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_eff_status)");
+        . = 0x551630 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_chr_handles)
+        ASSERT(. == ADDR(.data) + 0x2514f0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_chr_handles)");
+        . = 0x5519f0 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_hide_back)
+        ASSERT(. == ADDR(.data) + 0x2515e0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_hide_back)");
+        . = 0x551ae0 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_hide)
+        ASSERT(. == ADDR(.data) + 0x2516d0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_hide)");
+        . = 0x551bd0 - 0x300500;
+        build/build/cut/data.data_00551BD0.s.o(.data)
+        . = 0x551f00 - 0x300500;
+        build/src/game/op/op_2967E8.c.o(.data.op_current_sub)
+        ASSERT(. == ADDR(.data) + 0x251a04, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_current_sub)");
+        . = 0x551f04 - 0x300500;
+        build/build/cut/data.data_00551F04.s.o(.data)
         . = 0x561f10 - 0x300500;
         build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)
         ASSERT(. == ADDR(.data) + 0x261a19, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)");

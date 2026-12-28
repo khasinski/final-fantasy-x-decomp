@@ -2357,3 +2357,16 @@ int g_OpMapIndexCheckList[18] PAL_DATA("op_map_checks") = {
     30, 32, 33, 38, 50, 65, 66, 38, 106, 226, 254, 313, 322, 334, 350, 410, 491, 492
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* The character scans cover both the battle and extra handles. The
+ * effect loop in opu_unit_free_by_oef2 has its own independent slot bound. */
+OpCharacterStatus owu_chr_status[OP_CHARACTER_COUNT] PAL_DATA("op_chr_status") = { 0 };
+OpEffectStatus owu_eff_status[OP_EFFECT_STATUS_COUNT] PAL_DATA("op_eff_status") = { 0 };
+sptr owu_chr_hd[OP_CHARACTER_COUNT] PAL_DATA("op_chr_handles") = { 0 };
+u8 owu_chr_drawoff_back[OP_CHARACTER_COUNT] PAL_DATA("op_hide_back") = { 0 };
+u8 owu_chr_drawoff[OP_CHARACTER_COUNT] PAL_DATA("op_hide") = { 0 };
+
+/* opu_init and the effect entry path store just one pointer here. */
+ScriptSub *g_OpuCurrentScriptSub PAL_DATA("op_current_sub") = 0;
+#endif
